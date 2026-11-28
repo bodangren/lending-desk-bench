@@ -103,13 +103,21 @@ stays outside the hash lists: scheduling must not invalidate grades.
   rankable runs. Every `trusted_count` equals the independent count. Every new
   row has no run. Mismatch list: empty.
   Failing rows, 27: every run of the row reads `STALE-PROVENANCE` (the 2026w43
-  cohort, the Ark trial runs and 3 tests runs of 2026w46 without `results.json`).
+  cohort, diagnostic trial runs and 3 tests runs of 2026w46 without `results.json`).
   Failing rows, 8: the build rows of deepseek-v4.1-flash, gpt-6-luna,
   minimax-m3.1-flash and claude-haiku-5-5, arms a and b. Each has one TRUSTED run
   and the repeat count is 3, so the class follows the tool rule "fewer TRUSTED
   runs than the repeat count".
-- [ ] 4.2 Full meta suite under a `BENCH_TRACK=change` adversarial
+- [~] 4.2 Full meta suite under a `BENCH_TRACK=change` adversarial
   environment.
+  Evidence, 2026-11-29 at HEAD `2902e28`, through `heavy-run.sh`, with
+  `BENCH_TRACK=change npm run test:meta:logic` (the script excludes
+  `run-executor-provenance.test.ts` and the runtime-isolation tests). Exit code 1.
+  Vitest summary: `Test Files  1 failed | 41 passed (42)` and
+  `Tests  1 failed | 492 passed (493)`, duration 420.65 s. The only failing file is
+  `tests/meta/go-cost.test.ts` ("loads the pinned table and selects High Usage
+  batch models", `expected 0 to be greater than 7000`). It is the known failure
+  from earlier tracks. The log is `.tmp/bench-incremental/meta-logic.log`.
 - [ ] 4.3 `README.md`, `measure/index.md`, `measure/tracks.md` updates.
 - [ ] 4.4 `test-strategy.md` with role re-records; phase acceptance
   evidence.
