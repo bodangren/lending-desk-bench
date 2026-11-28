@@ -40,7 +40,7 @@ Gate commands: test strategy section 2 (`RED_TEST_COMMAND`,
 `NFR10_CHECK`, `NFR10_VERIFY`, `BASE_HASH`, `STATUS_CHECK`, and the
 work-list comparison).
 
-## Phase 1: Contract and setup
+## Phase 1: Contract and setup [checkpoint: 9cb192a]
 
 - [x] 1.1 Strategy artifacts: `spec.md`, `plan.md`, `test-strategy.md`, `corpus.json`, `metadata.json`, `index.md`, and the registry rows in `measure/tracks.md` and `measure/index.md`. 07b4df8
   The strategy role wrote them on 2026-10-25 and did not commit them. The
@@ -91,25 +91,43 @@ work-list comparison).
 
 Run in the worktree. Red commits on the branch `rigor-a-h`.
 
-- [~] 2.1 Registry meta test `harness/tests/meta/scenario-criteria.test.ts`
+- [x] 2.1 Registry meta test `harness/tests/meta/scenario-criteria.test.ts`
   with the 7 checks of test strategy section 3.1. Add the frozen base
-  control list `harness/tests/meta/fixtures/scenario-criteria/base-controls.json`.
+  control list `harness/tests/meta/fixtures/scenario-criteria/base-controls.json`. `25278b8`
+  - Result: Red. `cd harness && BENCH_META=1 npx vitest run tests/meta/scenario-criteria.test.ts --maxWorkers=1`
+    gives `Tests 5 failed | 2 passed (7)`. Each failure names the missing
+    inventory id, derivation, test title, or control (`F.return-race is
+    missing from CRITERIA`, `missing from UNMAPPED_CRITERIA`, `test file is
+    missing: tests/e2e/scenarios.spec.ts`, `needs exactly one sensitivity
+    control`, `scenario test is missing from the playwright list`). Checks 5
+    (existing controls) and 6 (weights) pass. Full record:
+    `measure/runs/rigor_a_h/mid-red-9cb192a.log`.
   - Verify: `cd harness && BENCH_META=1 npx vitest run tests/meta/scenario-criteria.test.ts --maxWorkers=1` fails, and each failure names a missing inventory id, derivation, test title, or control. Checks 5 and 6 pass.
-- [b] 2.2 Sweep meta test `harness/tests/meta/corpus-sweep.test.ts` with the
+- [x] 2.2 Sweep meta test `harness/tests/meta/corpus-sweep.test.ts` with the
   9 cases of test strategy section 3.2 and its synthetic records under
-  `harness/tests/meta/fixtures/corpus-sweep/`. — deferred:mid-red
+  `harness/tests/meta/fixtures/corpus-sweep/`. `25278b8`
+  - Result: Red. `cd harness && BENCH_META=1 npx vitest run tests/meta/corpus-sweep.test.ts --maxWorkers=1`
+    fails at collection with `Error: Cannot find module
+    '../../corpus-sweep'`, because `harness/corpus-sweep.ts` does not exist
+    yet. No other failure. Full record:
+    `measure/runs/rigor_a_h/mid-red-9cb192a.log`.
   - Verify: `cd harness && BENCH_META=1 npx vitest run tests/meta/corpus-sweep.test.ts --maxWorkers=1` fails only because `harness/corpus-sweep.ts` does not exist.
-- [b] 2.3 Red evidence. Run `RED_TEST_COMMAND`. Record the start time, the
+- [x] 2.3 Red evidence. Run `RED_TEST_COMMAND`. Record the start time, the
   end time, the exit code, and the Vitest summary line in this task.
-  — deferred:mid-red
+  `25278b8`
+  - Result: start 2026-11-28T21:37:17Z, end 2026-11-28T21:37:23Z, exit code
+    1. Summary: `Test Files 2 failed (2)`, `Tests 5 failed | 2 passed
+    (7)`. The failures are only those of tasks 2.1 (5 failing checks) and
+    2.2 (missing `harness/corpus-sweep.ts` module). Checks 5 and 6 of 2.1
+    pass. Full record: `measure/runs/rigor_a_h/mid-red-9cb192a.log`.
   - Verify: the recorded exit code is not 0, and the recorded failures are only those of tasks 2.1 and 2.2.
 
 ## Phase 3: Implement (Green)
 
 Run in the worktree. Green commits on the branch `rigor-a-h`.
 
-- [b] 3.1 `G.body-shape` in `harness/tests/api/loans.test.ts` (test
-  strategy section 5.2). — deferred:jr-green
+- [~] 3.1 `G.body-shape` in `harness/tests/api/loans.test.ts` (test
+  strategy section 5.2).
   - Verify: `CANARY build reference` passes, and its `api-raw.json` holds `G.body-shape` as passed.
 - [b] 3.2 The four browser tests in `harness/tests/e2e/scenarios.spec.ts`,
   with helpers and the parser of section 6 in
