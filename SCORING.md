@@ -236,7 +236,7 @@ Before comparing any model runs:
 ## Bugfix track (`lending_desk_bugfix`)
 
 The bugfix track measures finding and repairing undisclosed defects in a working
-application, without regressions. Design reference: `measure/tracks/bugfix_bench/spec.md`.
+application, without regressions. Design reference: `measure/archive/bugfix_bench/spec.md`.
 
 - The clean tree is `fixture/` plus `reference/` over the nine task files. A deterministic
   variant applies the bugs of one frozen set (`harness/bugfix/sets/*.json`).

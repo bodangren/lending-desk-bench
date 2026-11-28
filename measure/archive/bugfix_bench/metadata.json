@@ -2,8 +2,10 @@
   "id": "bugfix_bench",
   "title": "Bug-fixing benchmark — lending_desk_bugfix",
   "type": "Feature",
-  "status": "in_progress",
+  "status": "done",
   "created": "2026-09-11",
+  "completed": "2026-11-29",
+  "description": "The bug-fixing benchmark: seeded bugs, detectors, a grader and scoring, with the clean-set canary and the detector check at 100.",
   "estimated_tasks": 33,
   "actual_tasks": 33,
   "source": {

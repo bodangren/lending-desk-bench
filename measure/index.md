@@ -5,9 +5,9 @@
 | Tracks Registry | measure/tracks.md |
 | Specification (harness_audit) | measure/tracks/harness_audit/spec.md |
 | Implementation Plan (harness_audit) | measure/tracks/harness_audit/plan.md |
-| Specification (bugfix_bench) | measure/tracks/bugfix_bench/spec.md |
-| Implementation Plan (bugfix_bench) | measure/tracks/bugfix_bench/plan.md |
-| Track metadata (bugfix_bench) | measure/tracks/bugfix_bench/metadata.json |
+| Specification (bugfix_bench) | measure/archive/bugfix_bench/spec.md |
+| Implementation Plan (bugfix_bench) | measure/archive/bugfix_bench/plan.md |
+| Track metadata (bugfix_bench) | measure/archive/bugfix_bench/metadata.json |
 | Specification (bench_v2) | measure/archive/bench_v2/spec.md |
 | Implementation Plan (bench_v2) | measure/archive/bench_v2/plan.md |
 | Specification (tests_bench) | measure/archive/tests_bench/spec.md |

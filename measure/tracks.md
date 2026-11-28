@@ -5,9 +5,6 @@
 - [~] **Track: Harder A–H criteria from interleavings, state sequences, and robustness variants** — Status: in progress (PM 2026-11-29)
   - *Link: [rigor_a_h](./tracks/rigor_a_h/)*
 
-- [~] **Track: Bug-fixing benchmark — lending_desk_bugfix** — Status: in progress (PM 2026-11-29)
-  - *Link: [bugfix_bench](./tracks/bugfix_bench/)*
-
 ## All tracks
 
 | ID | Title | Type | Status | Created |
@@ -16,7 +13,6 @@
 | runs_tests_track_20261127 | Tests runs for glm-5.3-flash, kimi-k2.7-code, mimo-v2.6-flash, and qwen3.8-flash | Chore | shelved, waits for the Go month reset 2026-12-18 | 2026-11-27 |
 | runs_go_new_models_20261127 | Current runs for new Go models | Chore | shelved, not done (PM 2026-11-27) | 2026-11-27 |
 | bench_incremental | Incremental benchmark runs — new models and failures only | Feature | shelved, not done (PM 2026-11-27) | 2026-10-17 |
-| bugfix_bench | Bug-fixing benchmark — lending_desk_bugfix | Feature | in progress | 2026-09-11 |
 | rigor_a_h | Harder A–H criteria from interleavings, state sequences, and robustness variants | Feature | in progress | 2026-10-25 |
 
 ## Backlog
@@ -40,6 +36,10 @@ These items have no date and no track yet.
   - *Link: [bench_incremental](./tracks/bench_incremental/)*
 
 ## Archived Tracks
+
+- [x] **Track: Bug-fixing benchmark — lending_desk_bugfix**
+  *Link: [bugfix_bench](./archive/bugfix_bench/)*
+  *The bug-fixing benchmark: seeded bugs, detectors, a grader and scoring, with the clean-set canary and the detector check at 100.*
 
 - [x] **Track: Benchmark v2 — validity, fixture r2, scoring rebalance**
   *Link: [bench_v2](./archive/bench_v2/)*
