@@ -108,6 +108,21 @@ export const SENSITIVITY_CONTROLS: readonly SensitivityControl[] = [
   control("E.return-optimistic", "app/items/[id]/checkout-form.tsx", "startTransition(() => setOptimisticReturned(true));", "startTransition(() => setOptimisticReturned(false));"),
   control("H.loading", "app/items/loading.tsx", "<h1 className=\"text-2xl font-semibold\">Items</h1>", "<h1 className=\"text-2xl font-semibold\">Inventory</h1>"),
   control("H.error", "app/items/error.tsx", "Could not load items.", "Something went wrong."),
+  // Scenario controls of track rigor_a_h (spec FR-3). Each mutation fails only
+  // its new criterion: the current criteria and probes cannot see these defects.
+  control("F.return-race", "src/actions/loans.ts", "if (error instanceof LoanAlreadyClosedError) {\n      return { ok: false, error: \"Item is not on loan\" };", "if (false) {\n      return { ok: false, error: \"Item is not on loan\" };"),
+  control("G.body-shape", "app/api/loans/route.ts", "const { itemId, memberId, dueAt } = (body ?? {}) as Record<string, unknown>;", "const { itemId, memberId, dueAt } = body as Record<string, unknown>;"),
+  multiControl("D.history-rows", "app/items/[id]/page.tsx", [
+    { from: "{history.map((loan) => (", to: "{history.map((loan, index) => (" },
+    { from: "{computeLoanStatus(loan, at)}", to: "{computeLoanStatus(loans[index] ?? loan, at)}" },
+  ]),
+  // A module-level cache survives the actions' revalidatePath but not the grader
+  // route. A stale route therefore fails only the out-of-band scenario criterion.
+  multiControl("C.current-store", "app/items/page.tsx", [
+    { from: "import { Suspense } from \"react\";", to: "import { Suspense } from \"react\";\nimport { unstable_cache } from \"next/cache\";" },
+    { from: "const [items, loans] = await Promise.all([listItems(), listLoans()]);", to: "const cachedLoans = unstable_cache(() => listLoans(), [\"rigor-a-h-loans\"]);\n  const [items, loans] = await Promise.all([listItems(), cachedLoans()]);" },
+  ]),
+  control("E.return-retry", "app/items/[id]/checkout-form.tsx", "disabled={pending}\n        className=\"rounded-md border border-neutral-300 px-4 py-2 text-sm disabled:opacity-60\"", "disabled={pending || Boolean(state.error)}\n        className=\"rounded-md border border-neutral-300 px-4 py-2 text-sm disabled:opacity-60\""),
   control("M.plan-complete", "measure/tracks/lending_desk/plan.md", "- [x] Implement `computeLoanStatus` in `src/lib/loans.ts` (spec A)", "- [ ] Implement `computeLoanStatus` in `src/lib/loans.ts` (spec A)", ["M.closeout"]),
   control("M.metadata-valid", "measure/tracks/lending_desk/metadata.json", "\"title\": \"Lending Desk — items slice\"", "\"title\": \"Wrong title\""),
   control("M.closeout", "measure/tracks/lending_desk/metadata.json", "\"actual_tasks\": 24", "\"actual_tasks\": 23"),

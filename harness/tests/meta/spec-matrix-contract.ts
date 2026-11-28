@@ -37,4 +37,11 @@ export const UNMAPPED_CRITERIA: Readonly<Record<string, string>> = {
   "M.closeout": "AGENTS.md — Measure closeout integrity",
   "M.metadata-valid": "AGENTS.md — Measure closeout integrity",
   "M.plan-complete": "AGENTS.md — Measure closeout integrity",
+  // Scenario criteria of track rigor_a_h. Each derivation names its source
+  // class and the SPEC_MATRIX rows that fix its oracle (spec FR-1).
+  "F.return-race": "scenario: interleaving; F.2 F.6 E.6 E.9 — two desks return one loan at once; the losing call answers the stated error",
+  "G.body-shape": "scenario: robustness; G.7 G.11 — non-object JSON bodies answer 400 with a string error",
+  "D.history-rows": "scenario: sequence; D.2 A.1 A.2 A.3 A.4 — each history row pairs its own member with its own status",
+  "C.current-store": "scenario: sequence; C.1 B.2 — the catalogue reads the store after changes made outside an action",
+  "E.return-retry": "scenario: sequence; E.6 E.7 E.9 F.2 F.3 — a rejected Return stays enabled and completes on the next activation",
 };

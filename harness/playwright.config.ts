@@ -15,7 +15,11 @@ const BASE_URL = process.env.PW_BASE_URL ?? `http://127.0.0.1:${PW_PORT}`;
 const BENCH_STATE_KEY = process.env.BENCH_STATE_KEY || "bench-state-local";
 
 export default defineConfig({
-  testDir: "./tests/e2e",
+  // Report files relative to tests/, so a scenario spec is named
+  // e2e/scenarios.spec.ts as the registry contract states. The match limits
+  // discovery to the same browser specs the old testDir selected.
+  testDir: "./tests",
+  testMatch: ["e2e/*.spec.ts"],
   fullyParallel: false,
   workers: 1,
   // Detail flows mutate the shared in-memory store; retries would reuse that state.

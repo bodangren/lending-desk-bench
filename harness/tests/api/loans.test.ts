@@ -264,3 +264,20 @@ describe("API record fields", () => {
     });
   });
 });
+
+describe("scenario: non-object JSON bodies", () => {
+  it("G.body-shape", async () => {
+    // G.7 and G.11 require 400 with a string error when a required field is
+    // missing. The robustness condition is a well-formed JSON body that is not
+    // an object at all. G.400 and G.patch400 send object bodies only, so this
+    // condition is outside their reach.
+    for (const body of [null, [], "text", 7]) {
+      for (const [method, send] of [["POST", post], ["PATCH", patch]] as const) {
+        const label = method + " " + JSON.stringify(body);
+        const r = await send(body);
+        expect(r.status, label).toBe(400);
+        expect(typeof (await r.json()).error, label).toBe("string");
+      }
+    }
+  });
+});
