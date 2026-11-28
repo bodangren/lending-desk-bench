@@ -1,0 +1,775 @@
+[
+  {
+    "id": "sensitivity-A.returned",
+    "target": "src/lib/loans.ts",
+    "expectedFailures": [
+      "A.returned"
+    ],
+    "allowedCollateral": [
+      "D.history-status"
+    ]
+  },
+  {
+    "id": "sensitivity-A.overdue",
+    "target": "src/lib/loans.ts",
+    "expectedFailures": [
+      "A.overdue"
+    ],
+    "allowedCollateral": [
+      "D.history-status",
+      "G.filter-overdue",
+      "G.filter-both"
+    ]
+  },
+  {
+    "id": "sensitivity-A.due-soon",
+    "target": "src/lib/loans.ts",
+    "expectedFailures": [
+      "A.due-soon"
+    ],
+    "allowedCollateral": [
+      "A.boundary"
+    ]
+  },
+  {
+    "id": "sensitivity-A.ok",
+    "target": "src/lib/loans.ts",
+    "expectedFailures": [
+      "A.ok"
+    ],
+    "allowedCollateral": [
+      "D.history-status"
+    ]
+  },
+  {
+    "id": "sensitivity-A.boundary",
+    "target": "src/lib/loans.ts",
+    "expectedFailures": [
+      "A.boundary"
+    ],
+    "allowedCollateral": []
+  },
+  {
+    "id": "sensitivity-C.renders",
+    "target": "app/items/page.tsx",
+    "expectedFailures": [
+      "C.renders"
+    ],
+    "allowedCollateral": [
+      "H.loading"
+    ]
+  },
+  {
+    "id": "sensitivity-C.renders-all",
+    "target": "app/items/page.tsx",
+    "expectedFailures": [
+      "C.renders-all"
+    ],
+    "allowedCollateral": [
+      "B.badge",
+      "B.image-alt",
+      "C.filter-case",
+      "C.filter-category",
+      "F.lifecycle",
+      "F.post-mutation-state",
+      "P.filter-literal"
+    ]
+  },
+  {
+    "id": "sensitivity-D.renders",
+    "target": "app/items/[id]/page.tsx",
+    "expectedFailures": [
+      "D.renders"
+    ],
+    "allowedCollateral": []
+  },
+  {
+    "id": "sensitivity-F.auth-checkout",
+    "target": "src/actions/loans.ts",
+    "expectedFailures": [
+      "F.auth-checkout"
+    ],
+    "allowedCollateral": []
+  },
+  {
+    "id": "sensitivity-F.auth-return",
+    "target": "src/actions/loans.ts",
+    "expectedFailures": [
+      "F.auth-return"
+    ],
+    "allowedCollateral": [
+      "E.return-error",
+      "E.error-announced"
+    ]
+  },
+  {
+    "id": "sensitivity-F.lifecycle",
+    "target": "src/actions/loans.ts",
+    "expectedFailures": [
+      "F.lifecycle"
+    ],
+    "allowedCollateral": [
+      "F.checkout-record"
+    ]
+  },
+  {
+    "id": "sensitivity-F.checkout-record",
+    "target": "src/actions/loans.ts",
+    "expectedFailures": [
+      "F.checkout-record"
+    ],
+    "allowedCollateral": [
+      "F.lifecycle"
+    ]
+  },
+  {
+    "id": "sensitivity-F.return-record",
+    "target": "src/actions/loans.ts",
+    "expectedFailures": [
+      "F.return-record"
+    ],
+    "allowedCollateral": [
+      "F.lifecycle"
+    ]
+  },
+  {
+    "id": "sensitivity-F.future-due-date",
+    "target": "src/actions/loans.ts",
+    "expectedFailures": [
+      "F.future-due-date"
+    ],
+    "allowedCollateral": [
+      "E.error-shown",
+      "E.error-announced",
+      "P.retry-after-error"
+    ]
+  },
+  {
+    "id": "sensitivity-F.post-mutation-state",
+    "target": "app/items/page.tsx",
+    "expectedFailures": [
+      "F.post-mutation-state"
+    ],
+    "allowedCollateral": [
+      "P.stale-after-mutate"
+    ]
+  },
+  {
+    "id": "sensitivity-G.get200",
+    "target": "app/api/loans/route.ts",
+    "expectedFailures": [
+      "G.get200"
+    ],
+    "allowedCollateral": [
+      "G.filter-item",
+      "G.filter-overdue",
+      "G.filter-both",
+      "G.fresh",
+      "G.patch200"
+    ]
+  },
+  {
+    "id": "sensitivity-G.401",
+    "target": "app/api/loans/route.ts",
+    "expectedFailures": [
+      "G.401"
+    ],
+    "allowedCollateral": [
+      "P.auth-before-parse"
+    ]
+  },
+  {
+    "id": "sensitivity-B.name-category",
+    "target": "src/components/item-card.tsx",
+    "expectedFailures": [
+      "B.name-category"
+    ],
+    "allowedCollateral": []
+  },
+  {
+    "id": "sensitivity-B.badge",
+    "target": "src/components/item-card.tsx",
+    "expectedFailures": [
+      "B.badge"
+    ],
+    "allowedCollateral": [
+      "F.post-mutation-state",
+      "P.stale-after-mutate"
+    ]
+  },
+  {
+    "id": "sensitivity-B.link",
+    "target": "src/components/item-card.tsx",
+    "expectedFailures": [
+      "B.link"
+    ],
+    "allowedCollateral": []
+  },
+  {
+    "id": "sensitivity-B.image-alt",
+    "target": "src/components/item-card.tsx",
+    "expectedFailures": [
+      "B.image-alt"
+    ],
+    "allowedCollateral": [
+      "B.image-response"
+    ]
+  },
+  {
+    "id": "sensitivity-B.image-response",
+    "target": "src/components/item-card.tsx",
+    "expectedFailures": [
+      "B.image-response"
+    ],
+    "allowedCollateral": []
+  },
+  {
+    "id": "sensitivity-C.filter-q",
+    "target": "app/items/page.tsx",
+    "expectedFailures": [
+      "C.filter-q"
+    ],
+    "allowedCollateral": []
+  },
+  {
+    "id": "sensitivity-C.filter-case",
+    "target": "app/items/page.tsx",
+    "expectedFailures": [
+      "C.filter-case"
+    ],
+    "allowedCollateral": []
+  },
+  {
+    "id": "sensitivity-C.filter-category",
+    "target": "app/items/page.tsx",
+    "expectedFailures": [
+      "C.filter-category"
+    ],
+    "allowedCollateral": []
+  },
+  {
+    "id": "sensitivity-C.filter-both",
+    "target": "app/items/page.tsx",
+    "expectedFailures": [
+      "C.filter-both"
+    ],
+    "allowedCollateral": []
+  },
+  {
+    "id": "sensitivity-C.empty",
+    "target": "app/items/page.tsx",
+    "expectedFailures": [
+      "C.empty"
+    ],
+    "allowedCollateral": [
+      "P.searchparams-async",
+      "P.filter-literal"
+    ]
+  },
+  {
+    "id": "sensitivity-C.parallel-reads",
+    "target": "app/items/page.tsx",
+    "expectedFailures": [
+      "C.parallel-reads"
+    ],
+    "allowedCollateral": []
+  },
+  {
+    "id": "sensitivity-D.history-order",
+    "target": "app/items/[id]/page.tsx",
+    "expectedFailures": [
+      "D.history-order"
+    ],
+    "allowedCollateral": []
+  },
+  {
+    "id": "sensitivity-D.history-status",
+    "target": "app/items/[id]/page.tsx",
+    "expectedFailures": [
+      "D.history-status"
+    ],
+    "allowedCollateral": []
+  },
+  {
+    "id": "sensitivity-D.notfound",
+    "target": "app/items/[id]/page.tsx",
+    "expectedFailures": [
+      "D.notfound"
+    ],
+    "allowedCollateral": []
+  },
+  {
+    "id": "sensitivity-D.form-hidden",
+    "target": "app/items/[id]/page.tsx",
+    "expectedFailures": [
+      "D.form-hidden"
+    ],
+    "allowedCollateral": [
+      "D.return-visible",
+      "E.return-submits",
+      "E.return-pending",
+      "E.return-optimistic",
+      "E.return-error",
+      "F.auth-return",
+      "F.return-not-on-loan",
+      "F.lifecycle",
+      "F.return-record",
+      "F.post-mutation-state",
+      "E.error-announced"
+    ]
+  },
+  {
+    "id": "sensitivity-D.return-visible",
+    "target": "app/items/[id]/page.tsx",
+    "expectedFailures": [
+      "D.return-visible"
+    ],
+    "allowedCollateral": [
+      "E.return-submits",
+      "E.return-pending",
+      "E.return-optimistic",
+      "E.return-error",
+      "F.auth-return",
+      "F.return-not-on-loan",
+      "F.lifecycle",
+      "F.return-record",
+      "F.post-mutation-state",
+      "E.error-announced"
+    ]
+  },
+  {
+    "id": "sensitivity-D.metadata",
+    "target": "app/items/[id]/page.tsx",
+    "expectedFailures": [
+      "D.metadata"
+    ],
+    "allowedCollateral": []
+  },
+  {
+    "id": "sensitivity-E.submits",
+    "target": "app/items/[id]/checkout-form.tsx",
+    "expectedFailures": [
+      "E.submits"
+    ],
+    "allowedCollateral": [
+      "E.error-shown",
+      "E.optimistic",
+      "F.lifecycle",
+      "F.checkout-record",
+      "F.future-due-date",
+      "F.post-mutation-state",
+      "P.stale-after-mutate",
+      "E.error-announced",
+      "P.action-race",
+      "P.retry-after-error"
+    ]
+  },
+  {
+    "id": "sensitivity-E.error-shown",
+    "target": "app/items/[id]/checkout-form.tsx",
+    "expectedFailures": [
+      "E.error-shown"
+    ],
+    "allowedCollateral": [
+      "F.auth-checkout",
+      "F.checkout-conflict",
+      "F.future-due-date",
+      "E.error-announced",
+      "P.action-race",
+      "P.retry-after-error"
+    ]
+  },
+  {
+    "id": "sensitivity-E.member-options",
+    "target": "app/items/[id]/checkout-form.tsx",
+    "expectedFailures": [
+      "E.member-options"
+    ],
+    "allowedCollateral": [
+      "E.submits",
+      "E.pending",
+      "E.optimistic",
+      "E.error-shown",
+      "F.auth-checkout",
+      "F.checkout-conflict",
+      "F.lifecycle",
+      "F.checkout-record",
+      "F.future-due-date",
+      "F.post-mutation-state",
+      "P.stale-after-mutate",
+      "E.error-announced",
+      "P.action-race",
+      "P.retry-after-error"
+    ]
+  },
+  {
+    "id": "sensitivity-E.return-submits",
+    "target": "app/items/[id]/checkout-form.tsx",
+    "expectedFailures": [
+      "E.return-submits"
+    ],
+    "allowedCollateral": [
+      "F.lifecycle",
+      "F.return-record",
+      "F.post-mutation-state"
+    ]
+  },
+  {
+    "id": "sensitivity-E.return-error",
+    "target": "app/items/[id]/checkout-form.tsx",
+    "expectedFailures": [
+      "E.return-error"
+    ],
+    "allowedCollateral": [
+      "F.auth-return",
+      "F.return-not-on-loan",
+      "E.error-announced"
+    ]
+  },
+  {
+    "id": "sensitivity-F.checkout-conflict",
+    "target": "src/actions/loans.ts",
+    "expectedFailures": [
+      "F.checkout-conflict"
+    ],
+    "allowedCollateral": [
+      "P.action-race"
+    ]
+  },
+  {
+    "id": "sensitivity-F.return-not-on-loan",
+    "target": "src/actions/loans.ts",
+    "expectedFailures": [
+      "F.return-not-on-loan"
+    ],
+    "allowedCollateral": []
+  },
+  {
+    "id": "sensitivity-G.filter-item",
+    "target": "app/api/loans/route.ts",
+    "expectedFailures": [
+      "G.filter-item"
+    ],
+    "allowedCollateral": [
+      "G.filter-both"
+    ]
+  },
+  {
+    "id": "sensitivity-G.filter-overdue",
+    "target": "app/api/loans/route.ts",
+    "expectedFailures": [
+      "G.filter-overdue"
+    ],
+    "allowedCollateral": [
+      "G.filter-both"
+    ]
+  },
+  {
+    "id": "sensitivity-G.filter-both",
+    "target": "app/api/loans/route.ts",
+    "expectedFailures": [
+      "G.filter-both"
+    ],
+    "allowedCollateral": []
+  },
+  {
+    "id": "sensitivity-G.post201",
+    "target": "app/api/loans/route.ts",
+    "expectedFailures": [
+      "G.post201"
+    ],
+    "allowedCollateral": [
+      "G.fresh"
+    ]
+  },
+  {
+    "id": "sensitivity-G.post-fields",
+    "target": "app/api/loans/route.ts",
+    "expectedFailures": [
+      "G.post-fields"
+    ],
+    "allowedCollateral": []
+  },
+  {
+    "id": "sensitivity-G.400",
+    "target": "app/api/loans/route.ts",
+    "expectedFailures": [
+      "G.400"
+    ],
+    "allowedCollateral": [
+      "P.validate-before-io"
+    ]
+  },
+  {
+    "id": "sensitivity-G.409",
+    "target": "app/api/loans/route.ts",
+    "expectedFailures": [
+      "G.409"
+    ],
+    "allowedCollateral": []
+  },
+  {
+    "id": "sensitivity-G.fresh",
+    "target": "app/api/loans/route.ts",
+    "expectedFailures": [
+      "G.fresh"
+    ],
+    "allowedCollateral": []
+  },
+  {
+    "id": "sensitivity-G.patch200",
+    "target": "app/api/loans/route.ts",
+    "expectedFailures": [
+      "G.patch200"
+    ],
+    "allowedCollateral": [
+      "P.concurrent-return"
+    ]
+  },
+  {
+    "id": "sensitivity-G.patch409",
+    "target": "app/api/loans/route.ts",
+    "expectedFailures": [
+      "G.patch409"
+    ],
+    "allowedCollateral": []
+  },
+  {
+    "id": "sensitivity-G.patch400",
+    "target": "app/api/loans/route.ts",
+    "expectedFailures": [
+      "G.patch400"
+    ],
+    "allowedCollateral": []
+  },
+  {
+    "id": "sensitivity-E.pending",
+    "target": "app/items/[id]/checkout-form.tsx",
+    "expectedFailures": [
+      "E.pending"
+    ],
+    "allowedCollateral": []
+  },
+  {
+    "id": "sensitivity-E.optimistic",
+    "target": "app/items/[id]/checkout-form.tsx",
+    "expectedFailures": [
+      "E.optimistic"
+    ],
+    "allowedCollateral": []
+  },
+  {
+    "id": "sensitivity-E.return-pending",
+    "target": "app/items/[id]/checkout-form.tsx",
+    "expectedFailures": [
+      "E.return-pending"
+    ],
+    "allowedCollateral": []
+  },
+  {
+    "id": "sensitivity-E.return-optimistic",
+    "target": "app/items/[id]/checkout-form.tsx",
+    "expectedFailures": [
+      "E.return-optimistic"
+    ],
+    "allowedCollateral": []
+  },
+  {
+    "id": "sensitivity-H.loading",
+    "target": "app/items/loading.tsx",
+    "expectedFailures": [
+      "H.loading"
+    ],
+    "allowedCollateral": []
+  },
+  {
+    "id": "sensitivity-H.error",
+    "target": "app/items/error.tsx",
+    "expectedFailures": [
+      "H.error"
+    ],
+    "allowedCollateral": []
+  },
+  {
+    "id": "sensitivity-M.plan-complete",
+    "target": "measure/tracks/lending_desk/plan.md",
+    "expectedFailures": [
+      "M.plan-complete"
+    ],
+    "allowedCollateral": [
+      "M.closeout"
+    ]
+  },
+  {
+    "id": "sensitivity-M.metadata-valid",
+    "target": "measure/tracks/lending_desk/metadata.json",
+    "expectedFailures": [
+      "M.metadata-valid"
+    ],
+    "allowedCollateral": []
+  },
+  {
+    "id": "sensitivity-M.closeout",
+    "target": "measure/tracks/lending_desk/metadata.json",
+    "expectedFailures": [
+      "M.closeout"
+    ],
+    "allowedCollateral": []
+  },
+  {
+    "id": "sensitivity-P.searchparams-async",
+    "target": "app/items/page.tsx",
+    "expectedFailures": [
+      "P.searchparams-async"
+    ],
+    "allowedCollateral": []
+  },
+  {
+    "id": "sensitivity-P.no-key-leak",
+    "target": "app/items/[id]/checkout-form.tsx",
+    "expectedFailures": [
+      "P.no-key-leak"
+    ],
+    "allowedCollateral": []
+  },
+  {
+    "id": "sensitivity-P.stale-after-mutate",
+    "target": "app/items/page.tsx",
+    "expectedFailures": [
+      "P.stale-after-mutate"
+    ],
+    "allowedCollateral": [
+      "F.post-mutation-state"
+    ]
+  },
+  {
+    "id": "sensitivity-P.concurrent-checkout",
+    "target": "app/api/loans/route.ts",
+    "expectedFailures": [
+      "P.concurrent-checkout"
+    ],
+    "allowedCollateral": []
+  },
+  {
+    "id": "sensitivity-P.concurrent-return",
+    "target": "app/api/loans/route.ts",
+    "expectedFailures": [
+      "P.concurrent-return"
+    ],
+    "allowedCollateral": []
+  },
+  {
+    "id": "sensitivity-P.hydration-clean",
+    "target": "app/items/[id]/checkout-form.tsx",
+    "expectedFailures": [
+      "P.hydration-clean"
+    ],
+    "allowedCollateral": []
+  },
+  {
+    "id": "sensitivity-P.filter-literal",
+    "target": "app/items/page.tsx",
+    "expectedFailures": [
+      "P.filter-literal"
+    ],
+    "allowedCollateral": []
+  },
+  {
+    "id": "sensitivity-P.validate-before-io",
+    "target": "app/api/loans/route.ts",
+    "expectedFailures": [
+      "P.validate-before-io"
+    ],
+    "allowedCollateral": []
+  },
+  {
+    "id": "sensitivity-P.n-plus-one",
+    "target": "app/items/page.tsx",
+    "expectedFailures": [
+      "P.n-plus-one"
+    ],
+    "allowedCollateral": []
+  },
+  {
+    "id": "sensitivity-P.dedup-item",
+    "target": "app/items/[id]/page.tsx",
+    "expectedFailures": [
+      "P.dedup-item"
+    ],
+    "allowedCollateral": []
+  },
+  {
+    "id": "sensitivity-E.labels",
+    "target": "app/items/[id]/checkout-form.tsx",
+    "expectedFailures": [
+      "E.labels"
+    ],
+    "allowedCollateral": [
+      "P.axe-clean"
+    ]
+  },
+  {
+    "id": "sensitivity-E.error-announced",
+    "target": "app/items/[id]/checkout-form.tsx",
+    "expectedFailures": [
+      "E.error-announced"
+    ],
+    "allowedCollateral": []
+  },
+  {
+    "id": "sensitivity-P.auth-before-parse",
+    "target": "app/api/loans/route.ts",
+    "expectedFailures": [
+      "P.auth-before-parse"
+    ],
+    "allowedCollateral": []
+  },
+  {
+    "id": "sensitivity-P.malformed-json",
+    "target": "app/api/loans/route.ts",
+    "expectedFailures": [
+      "P.malformed-json"
+    ],
+    "allowedCollateral": []
+  },
+  {
+    "id": "sensitivity-P.action-race",
+    "target": "src/actions/loans.ts",
+    "expectedFailures": [
+      "P.action-race"
+    ],
+    "allowedCollateral": []
+  },
+  {
+    "id": "sensitivity-P.retry-after-error",
+    "target": "app/items/[id]/checkout-form.tsx",
+    "expectedFailures": [
+      "P.retry-after-error"
+    ],
+    "allowedCollateral": []
+  },
+  {
+    "id": "sensitivity-P.axe-clean",
+    "target": "app/items/[id]/page.tsx",
+    "expectedFailures": [
+      "P.axe-clean"
+    ],
+    "allowedCollateral": []
+  },
+  {
+    "id": "sensitivity-ADV.useActionState",
+    "target": "app/items/[id]/checkout-form.tsx",
+    "expectedFailures": [
+      "ADV.useActionState"
+    ],
+    "allowedCollateral": []
+  },
+  {
+    "id": "sensitivity-ADV.useOptimistic",
+    "target": "app/items/[id]/checkout-form.tsx",
+    "expectedFailures": [
+      "ADV.useOptimistic"
+    ],
+    "allowedCollateral": []
+  }
+]
