@@ -122,6 +122,21 @@ export async function parseHistoryRows(
     const find = (text: string, pattern: string, flags: string): string[] =>
       [...text.matchAll(new RegExp(pattern, flags))].map((match) => match[1] || match[0]);
 
+    // Match tokens inside individual text nodes. A row built as two inline
+    // spans reads "Silvareturned" as one word through textContent, so a
+    // concatenated read hides a status the browser shows on its own element.
+    const textParts = (element: Element): string[] => {
+      const parts: string[] = [];
+      const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
+      let part: Node | null;
+      while ((part = walker.nextNode())) parts.push(part.textContent ?? "");
+      return parts;
+    };
+    const statusesIn = (element: Element): string[] =>
+      textParts(element).flatMap((part) => find(part, statusPattern, "gi"));
+    const namesIn = (element: Element): string[] =>
+      textParts(element).flatMap((part) => find(part, namePattern, "g"));
+
     const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
     const rows: Array<{ name: string; status: string; el: Element }> = [];
     let node: Node | null;
@@ -129,14 +144,11 @@ export async function parseHistoryRows(
       const text = node.textContent ?? "";
       if (find(text, namePattern, "g").length === 0) continue;
       let element = node.parentElement;
-      while (element && find(element.textContent ?? "", statusPattern, "gi").length === 0) {
-        element = element.parentElement;
-      }
+      while (element && statusesIn(element).length === 0) element = element.parentElement;
       if (!element) continue;
-      const rowText = element.textContent ?? "";
-      const statuses = find(rowText, statusPattern, "gi");
+      const statuses = statusesIn(element);
       if (statuses.length !== 1) continue;
-      const distinct = new Set(find(rowText, namePattern, "g"));
+      const distinct = new Set(namesIn(element));
       if (distinct.size !== 1) continue;
       const raw = statuses[0].toLowerCase();
       rows.push({
