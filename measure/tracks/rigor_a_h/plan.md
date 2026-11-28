@@ -91,9 +91,9 @@ work-list comparison).
 
 Run in the worktree. Red commits on the branch `rigor-a-h`.
 
-- [x] 2.1 Registry meta test `harness/tests/meta/scenario-criteria.test.ts`
+- [x] 2.1 `25278b8` Registry meta test `harness/tests/meta/scenario-criteria.test.ts`
   with the 7 checks of test strategy section 3.1. Add the frozen base
-  control list `harness/tests/meta/fixtures/scenario-criteria/base-controls.json`. `25278b8`
+  control list `harness/tests/meta/fixtures/scenario-criteria/base-controls.json`.
   - Result: Red. `cd harness && BENCH_META=1 npx vitest run tests/meta/scenario-criteria.test.ts --maxWorkers=1`
     gives `Tests 5 failed | 2 passed (7)`. Each failure names the missing
     inventory id, derivation, test title, or control (`F.return-race is
@@ -102,19 +102,19 @@ Run in the worktree. Red commits on the branch `rigor-a-h`.
     control`, `scenario test is missing from the playwright list`). Checks 5
     (existing controls) and 6 (weights) pass. Full record:
     `measure/runs/rigor_a_h/mid-red-9cb192a.log`.
+  - Fix F-G1 `de43ad3`: mainPass excludes the scenario specs, so check 7 can pass; found by Green on d7bef58. Bad-order proof: with `catalogue.spec.ts` temporarily renamed after `scenarios.spec.ts`, check 7 fails with `F.return-race must run after every other main-pass test: expected 43 to be greater than 63`; the rename was reverted before the commit.
   - Verify: `cd harness && BENCH_META=1 npx vitest run tests/meta/scenario-criteria.test.ts --maxWorkers=1` fails, and each failure names a missing inventory id, derivation, test title, or control. Checks 5 and 6 pass.
-- [x] 2.2 Sweep meta test `harness/tests/meta/corpus-sweep.test.ts` with the
+- [x] 2.2 `25278b8` Sweep meta test `harness/tests/meta/corpus-sweep.test.ts` with the
   9 cases of test strategy section 3.2 and its synthetic records under
-  `harness/tests/meta/fixtures/corpus-sweep/`. `25278b8`
+  `harness/tests/meta/fixtures/corpus-sweep/`.
   - Result: Red. `cd harness && BENCH_META=1 npx vitest run tests/meta/corpus-sweep.test.ts --maxWorkers=1`
     fails at collection with `Error: Cannot find module
     '../../corpus-sweep'`, because `harness/corpus-sweep.ts` does not exist
     yet. No other failure. Full record:
     `measure/runs/rigor_a_h/mid-red-9cb192a.log`.
   - Verify: `cd harness && BENCH_META=1 npx vitest run tests/meta/corpus-sweep.test.ts --maxWorkers=1` fails only because `harness/corpus-sweep.ts` does not exist.
-- [x] 2.3 Red evidence. Run `RED_TEST_COMMAND`. Record the start time, the
+- [x] 2.3 `25278b8` Red evidence. Run `RED_TEST_COMMAND`. Record the start time, the
   end time, the exit code, and the Vitest summary line in this task.
-  `25278b8`
   - Result: start 2026-11-28T21:37:17Z, end 2026-11-28T21:37:23Z, exit code
     1. Summary: `Test Files 2 failed (2)`, `Tests 5 failed | 2 passed
     (7)`. The failures are only those of tasks 2.1 (5 failing checks) and
