@@ -98,6 +98,31 @@ WEEKS="2026w37 2026w38 2026w39" ./harness/regrade-all.sh
 python3 harness/export-site-data.py && python3 harness/generate-model-pages.py
 ```
 
+Use `WEEK=all` to rescore every run that has stored results, across all weeks:
+
+```bash
+WEEK=all ./harness/rescore-doctor.sh
+```
+
+## Incremental weekly batch
+
+The weekly batch runs only the models that need a run. `plan-work.ts` reads the
+`runs/` tree and the pricing table. It uses `score-freshness.ts` to decide which
+runs are trusted. It puts each model, track, and arm in one of three classes:
+
+- `new`: the model has no agent run for the track and arm.
+- `failing`: the model has agent runs, but fewer trusted runs than the repeat count.
+- `current`: the trusted runs reach the repeat count.
+
+```bash
+cd harness
+npx tsx plan-work.ts --all                 # the full classification
+npx tsx plan-work.ts --work-list build     # the new and failing rows of one track
+```
+
+`batch.sh` schedules only the work-list rows. Set `FORCE=1` to run the full matrix
+again. `plan-work.ts` only reads `runs/`. It never changes a score or a provenance record.
+
 A regrade keeps the run's identity, transcript, and executor evidence, records a `graft`
 block in provenance, and takes contract violations from the run's original verdict. The
 previous artifacts stay in `artifacts.prev-<stamp>/`. A regraded agent run stays rankable;
