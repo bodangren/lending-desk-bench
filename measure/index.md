@@ -14,8 +14,8 @@
 | Implementation Plan (tests_bench) | measure/archive/tests_bench/plan.md |
 | Specification (change_bench) | measure/archive/change_bench/spec.md |
 | Implementation Plan (change_bench) | measure/archive/change_bench/plan.md |
-| Specification (bench_incremental) | measure/tracks/bench_incremental/spec.md |
-| Implementation Plan (bench_incremental) | measure/tracks/bench_incremental/plan.md |
+| Specification (bench_incremental) | measure/archive/bench_incremental/spec.md |
+| Implementation Plan (bench_incremental) | measure/archive/bench_incremental/plan.md |
 | Specification (opencode_executor) | measure/archive/opencode_executor/spec.md |
 | Implementation Plan (opencode_executor) | measure/archive/opencode_executor/plan.md |
 | Design note (opencode_executor) | measure/archive/opencode_executor/design.md |
