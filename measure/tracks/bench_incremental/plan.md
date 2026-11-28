@@ -89,7 +89,7 @@ stays outside the hash lists: scheduling must not invalidate grades.
 
 ## Phase 4: Verify and document
 
-- [ ] 4.1 Dry run against the real `runs/` tree; cross-check classes
+- [~] 4.1 Dry run against the real `runs/` tree; cross-check classes
   against `score-freshness.ts`.
 - [ ] 4.2 Full meta suite under a `BENCH_TRACK=change` adversarial
   environment.
