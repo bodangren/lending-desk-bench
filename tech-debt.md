@@ -475,3 +475,7 @@ Source: `measure/runs/harness_audit/review-a-23cd701.json`.
 ## 2026-11-29 grader_system_chrome
 
 - `harness/model-guide/update.sh` defaults to the repo manifest `MANIFEST-2026-11-17.txt`, which rewrites `real-work.json` from old data; publication must pass the newest private manifest. Seen in grader_system_chrome task 4.5 (2026-11-29).
+
+## 2026-11-29 bugfix_bench 6.5
+
+- `harness/provenance.ts` hashes untracked and ignored files in the suite folders; a stray file changes `suite_sha256` and marks every run stale (seen 2026-11-29, bugfix_bench 6.5).

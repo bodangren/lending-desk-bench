@@ -201,7 +201,7 @@ registry as rotation headroom beyond the set.
       DONE. `SCORING.md` gains the bugfix section (variant, provenance
       schema 5, axes, calibration, validity). `README.md` documents the
       second track and the bugfix layout rows.
-- [~] 6.5 Run the first cohort.
+- [x] 6.5 `a4d1ec2` Run the first cohort.
       BLOCKED on operator resources: a quiet host window, `OPENCODE_API_KEY`,
       and rootless Podman. This host never settles and the sandbox has no
       Podman; run `BENCH_TRACK=bugfix ARMS="a b" ./harness/batch.sh` on the
@@ -226,8 +226,21 @@ registry as rotation headroom beyond the set.
       from HEAD now, so the tree state that gave `0473685a` is not known.
       Free routes among the 16 (route name ends in `-free`): `beam-free` and
       `iceman-contributor-free` (2026w46, `a` and `b` arms).
-      Open: the step-3 condition "each reads TRUSTED" does not hold. The task
-      stays `[~]`. The harness is not changed.
+      Resolved (2026-11-29). The blocker of this task (Podman, a quiet host,
+      `OPENCODE_API_KEY`) no longer applies. The bugfix track runs inside the
+      daily job with the OpenCode executor. The first cohort ran in 2026w37.
+      The cohorts of 2026w46 to 2026w48 are published and were regraded on
+      2026-11-28 (`measure/archive/grader_system_chrome` task 4.2).
+      Hash event: the suite hash read `0473685a` until 02:32 and reads
+      `25aedcfe` at 03:15 (the hash of HEAD). The cause is an untracked file in
+      a hashed folder that was removed between 02:32 and 03:15. The tracked
+      suite files have not changed since `d695e20`.
+      The rescore (`WEEK=all ./rescore-doctor.sh` through `heavy-run.sh`,
+      03:31 to 03:40 +07, exit 0, no regrade, no model call) restamped the
+      runs, and no stored total changed.
+      Freshness after the rescore (`harness/score-freshness.ts --many`): the 16
+      published `bf-` runs read TRUSTED. The 82 runs of the grader_system_chrome
+      list read TRUSTED. The 6 docs-and-ops runs read TRUSTED.
 - [x] 6.6 Document set rotation.
       DONE. `sets/clean.json` documents the calibration set; v1 notes record
       the freeze. The v2 procedure: add registry entries, run
