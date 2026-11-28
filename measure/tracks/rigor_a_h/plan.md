@@ -128,6 +128,26 @@ Run in the worktree. Green commits on the branch `rigor-a-h`.
 
 - [~] 3.1 `G.body-shape` in `harness/tests/api/loans.test.ts` (test
   strategy section 5.2).
+  - BLOCK: the targeted Red command still exits 1. Its only remaining failure
+    is the immutable check `lists every scenario test after the main pass`
+    (`harness/tests/meta/scenario-criteria.test.ts:148-175`). That check builds
+    `mainPass` from every listed spec whose title does not match
+    `/^(X\.|H\.error)/`, which includes the four scenario specs. It then sets
+    `lastMain` to the largest index in `mainPass` (63, the last scenario) and
+    requires every scenario index (60-63) to be greater than 63. No
+    implementation can satisfy this because each scenario spec is also a
+    main-pass spec. `tests/meta/corpus-sweep.test.ts` now passes 9 of 9.
+    A Mid Red retry of that one check is requested. No Red test was edited.
+  - BLOCK: `npm run test:meta:logic` also fails for an environmental reason. Two
+    runs exited 1. The first gave `Test Files 43 failed | 1 passed (44)` with
+    `Error: Unknown system error -122 ... write`. The second gave
+    `Test Files 19 failed | 25 passed (44)`, `Tests 46 failed | 335 passed (381)`,
+    with `EDQUOT, Disk quota exceeded '/tmp/opencode/exec-route-*/...'`.
+    `/tmp` is a tmpfs with `usrquota`; `/tmp/opencode` holds 8.2 GB in 11,118
+    directories. Files that pass alone (for example `spec-matrix.test.ts` and
+    `corpus-sweep.test.ts`) fail on collection only inside the full run. Full
+    record: `measure/runs/rigor_a_h/jr-green-meta-retry.log`. The quota must be
+    relieved before the Green gate can pass.
   - Verify: `CANARY build reference` passes, and its `api-raw.json` holds `G.body-shape` as passed.
 - [b] 3.2 The four browser tests in `harness/tests/e2e/scenarios.spec.ts`,
   with helpers and the parser of section 6 in
