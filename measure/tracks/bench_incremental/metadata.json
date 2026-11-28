@@ -2,10 +2,12 @@
   "id": "bench_incremental",
   "title": "Incremental benchmark runs — new models and failures only",
   "type": "Feature",
-  "status": "in_progress",
+  "status": "done",
   "created": "2026-10-17",
+  "completed": "2026-11-29",
+  "description": "The batch runs only new models and failing runs, from a work list that the freshness check drives.",
   "estimated_tasks": 16,
-  "actual_tasks": null,
+  "actual_tasks": 16,
   "source": {
     "method": "operator request 2026-10-17: stop weekly full-matrix retests; test new models and previous failures; recost on price-table changes",
     "dependencies": [

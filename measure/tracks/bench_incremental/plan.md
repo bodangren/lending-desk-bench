@@ -89,7 +89,7 @@ stays outside the hash lists: scheduling must not invalidate grades.
 
 ## Phase 4: Verify and document
 
-- [~] 4.1 Dry run against the real `runs/` tree; cross-check classes
+- [x] 4.1 `2902e28` Dry run against the real `runs/` tree; cross-check classes
   against `score-freshness.ts`.
   Evidence, 2026-11-29 at HEAD `6f00471`, through `heavy-run.sh`, no model call:
   `plan-work.ts --all` wrote `.tmp/bench-incremental/plan-work-all.json` and
@@ -108,7 +108,7 @@ stays outside the hash lists: scheduling must not invalidate grades.
   minimax-m3.1-flash and claude-haiku-5-5, arms a and b. Each has one TRUSTED run
   and the repeat count is 3, so the class follows the tool rule "fewer TRUSTED
   runs than the repeat count".
-- [~] 4.2 Full meta suite under a `BENCH_TRACK=change` adversarial
+- [x] 4.2 `5eed30f` Full meta suite under a `BENCH_TRACK=change` adversarial
   environment.
   Evidence, 2026-11-29 at HEAD `2902e28`, through `heavy-run.sh`, with
   `BENCH_TRACK=change npm run test:meta:logic` (the script excludes
@@ -118,8 +118,12 @@ stays outside the hash lists: scheduling must not invalidate grades.
   `tests/meta/go-cost.test.ts` ("loads the pinned table and selects High Usage
   batch models", `expected 0 to be greater than 7000`). It is the known failure
   from earlier tracks. The log is `.tmp/bench-incremental/meta-logic.log`.
-- [ ] 4.3 `README.md`, `measure/index.md`, `measure/tracks.md` updates.
-- [~] 4.4 `test-strategy.md` with role re-records; phase acceptance
+- [x] 4.3 `cbe83e6` `README.md`, `measure/index.md`, `measure/tracks.md` updates.
+  Evidence: `README.md` gains the section "Incremental weekly batch" (`plan-work.ts`,
+  the three classes, `FORCE=1`) and the `WEEK=all` rescore command (`cbe83e6`).
+  `measure/index.md` and `measure/tracks.md` hold nothing more to add: they list the
+  track, and the archive step fixes the links.
+- [x] 4.4 `64577ee` `test-strategy.md` with role re-records; phase acceptance
   evidence.
   Light close by the orchestrator on 2026-11-29: the evidence of 4.1 and 4.2
   replaces the role re-records and phase acceptance.
