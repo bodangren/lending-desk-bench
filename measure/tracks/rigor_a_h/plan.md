@@ -65,6 +65,7 @@ work-list comparison).
     packages `@next/swc-linux-x64-gnu` and `lightningcss-linux-x64-gnu`.
   - Result: CORPUS_SHA=dfd5e3f26a4a813ba25dfe18de97210fa5645e87debb2ea2063cb75e3d71207e.
     All 49 corpus runs had both artifact files. No run folder was missing.
+    Re-recorded d9782196fb56b53a0b9cdffe0df995226524ca3214198fc7beb77f34e04caad5 after the rescore of 2026-11-29 03:31 (restamp, no total change)
   - Result: `BASE_HASH` printed the same line in `main` and in the worktree:
     `ee4819cd0d897f18b29c79d3d58fde7543a6a615a4b39da57b10eb44fc2b02bc	25aedcfe8ef6e330dc00fcb44cfec972583860cf625a719226307e7760c2f152`.
     A stale ignored `fixture/tsconfig.tsbuildinfo` was removed from `main` so
@@ -126,35 +127,36 @@ Run in the worktree. Red commits on the branch `rigor-a-h`.
 
 Run in the worktree. Green commits on the branch `rigor-a-h`.
 
-- [~] 3.1 `G.body-shape` in `harness/tests/api/loans.test.ts` (test
-  strategy section 5.2).
-  - BLOCK: the targeted Red command still exits 1. Its only remaining failure
-    is the immutable check `lists every scenario test after the main pass`
-    (`harness/tests/meta/scenario-criteria.test.ts:148-175`). That check builds
-    `mainPass` from every listed spec whose title does not match
-    `/^(X\.|H\.error)/`, which includes the four scenario specs. It then sets
-    `lastMain` to the largest index in `mainPass` (63, the last scenario) and
-    requires every scenario index (60-63) to be greater than 63. No
-    implementation can satisfy this because each scenario spec is also a
-    main-pass spec. `tests/meta/corpus-sweep.test.ts` now passes 9 of 9.
-    A Mid Red retry of that one check is requested. No Red test was edited.
-  - BLOCK: `npm run test:meta:logic` also fails for an environmental reason. Two
-    runs exited 1. The first gave `Test Files 43 failed | 1 passed (44)` with
-    `Error: Unknown system error -122 ... write`. The second gave
-    `Test Files 19 failed | 25 passed (44)`, `Tests 46 failed | 335 passed (381)`,
-    with `EDQUOT, Disk quota exceeded '/tmp/opencode/exec-route-*/...'`.
-    `/tmp` is a tmpfs with `usrquota`; `/tmp/opencode` holds 8.2 GB in 11,118
-    directories. Files that pass alone (for example `spec-matrix.test.ts` and
-    `corpus-sweep.test.ts`) fail on collection only inside the full run. Full
-    record: `measure/runs/rigor_a_h/jr-green-meta-retry.log`. The quota must be
-    relieved before the Green gate can pass.
-  - Verify: `CANARY build reference` passes, and its `api-raw.json` holds `G.body-shape` as passed.
-- [b] 3.2 The four browser tests in `harness/tests/e2e/scenarios.spec.ts`,
+- [x] 3.1 `G.body-shape` in `harness/tests/api/loans.test.ts` (test
+  strategy section 5.2). eb55918
+  - Result: Red fix de43ad3 (option A) excludes the scenario specs from
+    `mainPass` before it computes `lastMain`. The targeted command exits 0:
+    `Test Files 2 passed (2)`, `Tests 16 passed (16)`. No Red test was edited.
+  - Result: `CANARY build reference` for run
+    `canary-rigor-reference-g2-b` exits 0.
+    `runs/canary-rigor-reference-g2-b/artifacts/score.json` reads
+    `{"valid":true,"total":100,"blocked_by_gate":false,"suite_current":true}`.
+    Its `api-raw.json` holds `{"title":"G.body-shape","status":"passed"}`.
+    Full log: `measure/runs/rigor_a_h/canary-g2-b.log`.
+  - Verify: `CANARY build reference` passes, and its `api-raw.json` holds `G.body-shape` as passed. Result: pass, quoted above.
+- [x] 3.2 The four browser tests in `harness/tests/e2e/scenarios.spec.ts`,
   with helpers and the parser of section 6 in
-  `harness/tests/e2e/_scenario.ts` (test strategy sections 4 to 6).
-  — deferred:jr-green
-  - Verify: `CANARY build reference` passes, and its `e2e-raw.json` holds `F.return-race`, `D.history-rows`, `C.current-store`, and `E.return-retry` as passed.
-- [b] 3.3 Registry. Add the 5 entries to `CRITERIA` (tier 1), the 5
+  `harness/tests/e2e/_scenario.ts` (test strategy sections 4 to 6). eb55918
+  - Result: the same canary's `e2e-raw.json` holds `F.return-race`,
+    `D.history-rows`, `C.current-store`, and `E.return-retry` with `ok=true`,
+    and `results.json` holds no failed criterion. The parser matches status
+    tokens inside individual text nodes, because `textContent` joins
+    `Bruno Silva` and `returned` into one word on the reference markup.
+  - Result: `harness/playwright.config.ts` sets `testDir: "./tests"` and
+    `testMatch: ["e2e/*.spec.ts"]`. This keeps behavior: `playwright test --list`
+    still lists the same 64 specs in the same order, `grade.sh` collects all
+    58 main-pass browser specs with no path error, and the config file path is
+    unchanged. Only the reported file name gains the `e2e/` prefix that the
+    registry check reads.
+    Evidence: `runs/canary-rigor-reference-g2-b/artifacts/e2e-raw.json` holds
+    58 specs with all four browser criteria passed. Review A audits this.
+  - Verify: `CANARY build reference` passes, and its `e2e-raw.json` holds `F.return-race`, `D.history-rows`, `C.current-store`, and `E.return-retry` as passed. Result: pass, quoted above.
+- [~] 3.3 Registry. Add the 5 entries to `CRITERIA` (tier 1), the 5
   `scenario:` derivations to `UNMAPPED_CRITERIA`, and the 5 controls of
   test strategy section 9 to `SENSITIVITY_CONTROLS`. Add the section
   `### Scenario criteria` and its subsection `#### Admission rule` to
