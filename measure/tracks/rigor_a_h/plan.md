@@ -48,7 +48,7 @@ work-list comparison).
   found seven findings, fixed at c73b6d6.
   - Verify: `python3 ~/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --repo . --role strategy --track rigor_a_h --log-file measure/runs/rigor_a_h/strategy.log` prints `PASS: strategy gate passed`.
   - Verify: `jq -c '.counts' measure/tracks/rigor_a_h/corpus.json` prints `{"runs":49,"stored_saturated":22,"stored_saturated_models":10,"opencode_runs":8,"pi_runs":41}`.
-- [~] 1.2 Worktree and toolchain. The precondition is met. The orchestrator
+- [x] 1.2 Worktree and toolchain. The precondition is met. The orchestrator
   committed the untracked hashed sources in `main` at e9fb565, and
   `npm run test:meta:logic` passed 30 files and 238 tests on that commit.
   Now create `../lending-desk-bench-rigor` on the new branch `rigor-a-h`
@@ -57,22 +57,43 @@ work-list comparison).
   rejected draft of these track documents. Install the harness and fixture
   dependencies from their lockfiles. Record `CORPUS_SHA` in `main`. In the
   worktree, run `TIMED_CANARY base<k> base` for each k from 1 to 5. Record the
-  five `GRADE_TIME` lines in this task.
-  - Verify: `git status --short --untracked-files=all -- harness/bugfix harness/change harness/tests-track harness/tests harness/verify-bugs.ts reference-change` prints nothing in `main`.
-  - Verify: `BASE_HASH` prints the same line in `main` and in the worktree.
-  - Verify: `git -C ../lending-desk-bench-rigor rev-parse --abbrev-ref HEAD` prints `rigor-a-h`.
-  - Verify: in the worktree, the records `canary-rigor-reference-base1` to `canary-rigor-reference-base5` have `valid === true` and `total === 100` on the base suite. `measure/runs/rigor_a_h/grade-time.log` holds 5 `GRADE_TIME suite=base` lines with `exit=0`.
-  - Verify: the plan line of this task holds the `CORPUS_SHA` value.
-  - Verify: `STATUS_CHECK` prints `STATUS_CHECK=pass blocked=<n> open=1`.
+  five `GRADE_TIME` lines in this task. 0ec436b
+  - Result: BASE_COMMIT=0ec436b690cbddf75be9b6258e411197d142fb17. The worktree
+    `../lending-desk-bench-rigor` is on branch `rigor-a-h` at that commit.
+    Harness and fixture `npm ci` from their lockfiles exited 0 through
+    `heavy-run.sh`. One fixture install retry restored the optional native
+    packages `@next/swc-linux-x64-gnu` and `lightningcss-linux-x64-gnu`.
+  - Result: CORPUS_SHA=dfd5e3f26a4a813ba25dfe18de97210fa5645e87debb2ea2063cb75e3d71207e.
+    All 49 corpus runs had both artifact files. No run folder was missing.
+  - Result: `BASE_HASH` printed the same line in `main` and in the worktree:
+    `ee4819cd0d897f18b29c79d3d58fde7543a6a615a4b39da57b10eb44fc2b02bc	25aedcfe8ef6e330dc00fcb44cfec972583860cf625a719226307e7760c2f152`.
+    A stale ignored `fixture/tsconfig.tsbuildinfo` was removed from `main` so
+    both trees hash the same file set.
+  - Result: `git -C ../lending-desk-bench-rigor rev-parse --abbrev-ref HEAD`
+    printed `rigor-a-h`.
+  - Result: the records `runs/canary-rigor-reference-base1` to
+    `runs/canary-rigor-reference-base5` each have `valid === true` and
+    `total === 100`. `measure/runs/rigor_a_h/grade-time.log` holds 5
+    `GRADE_TIME suite=base` lines with `exit=0`:
+    GRADE_TIME suite=base tree=reference run=canary-rigor-reference-base1 seconds=102.8 exit=0
+    GRADE_TIME suite=base tree=reference run=canary-rigor-reference-base2 seconds=104.4 exit=0
+    GRADE_TIME suite=base tree=reference run=canary-rigor-reference-base3 seconds=103.0 exit=0
+    GRADE_TIME suite=base tree=reference run=canary-rigor-reference-base4 seconds=103.3 exit=0
+    GRADE_TIME suite=base tree=reference run=canary-rigor-reference-base5 seconds=103.7 exit=0
+  - Verify: `git status --short --untracked-files=all -- harness/bugfix harness/change harness/tests-track harness/tests harness/verify-bugs.ts reference-change` prints nothing in `main`. Result: empty output.
+  - Verify: `BASE_HASH` prints the same line in `main` and in the worktree. Result: both lines equal, quoted above.
+  - Verify: `git -C ../lending-desk-bench-rigor rev-parse --abbrev-ref HEAD` prints `rigor-a-h`. Result: `rigor-a-h`.
+  - Verify: in the worktree, the records `canary-rigor-reference-base1` to `canary-rigor-reference-base5` have `valid === true` and `total === 100` on the base suite. `measure/runs/rigor_a_h/grade-time.log` holds 5 `GRADE_TIME suite=base` lines with `exit=0`. Result: pass, 5 lines quoted above.
+  - Verify: the plan line of this task holds the `CORPUS_SHA` value. Result: `CORPUS_SHA=dfd5e3f26a4a813ba25dfe18de97210fa5645e87debb2ea2063cb75e3d71207e` is on the line above.
+  - Verify: `STATUS_CHECK` prints `STATUS_CHECK=pass blocked=<n> open=1`. Result: `STATUS_CHECK=pass blocked=19 open=1`.
 
 ## Phase 2: Test (Red)
 
 Run in the worktree. Red commits on the branch `rigor-a-h`.
 
-- [b] 2.1 Registry meta test `harness/tests/meta/scenario-criteria.test.ts`
+- [~] 2.1 Registry meta test `harness/tests/meta/scenario-criteria.test.ts`
   with the 7 checks of test strategy section 3.1. Add the frozen base
   control list `harness/tests/meta/fixtures/scenario-criteria/base-controls.json`.
-  — deferred:mid-red
   - Verify: `cd harness && BENCH_META=1 npx vitest run tests/meta/scenario-criteria.test.ts --maxWorkers=1` fails, and each failure names a missing inventory id, derivation, test title, or control. Checks 5 and 6 pass.
 - [b] 2.2 Sweep meta test `harness/tests/meta/corpus-sweep.test.ts` with the
   9 cases of test strategy section 3.2 and its synthetic records under

@@ -1,0 +1,5 @@
+GRADE_TIME suite=base tree=reference run=canary-rigor-reference-base1 seconds=102.8 exit=0
+GRADE_TIME suite=base tree=reference run=canary-rigor-reference-base2 seconds=104.4 exit=0
+GRADE_TIME suite=base tree=reference run=canary-rigor-reference-base3 seconds=103.0 exit=0
+GRADE_TIME suite=base tree=reference run=canary-rigor-reference-base4 seconds=103.3 exit=0
+GRADE_TIME suite=base tree=reference run=canary-rigor-reference-base5 seconds=103.7 exit=0
