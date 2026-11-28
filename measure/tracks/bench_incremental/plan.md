@@ -91,6 +91,23 @@ stays outside the hash lists: scheduling must not invalidate grades.
 
 - [~] 4.1 Dry run against the real `runs/` tree; cross-check classes
   against `score-freshness.ts`.
+  Evidence, 2026-11-29 at HEAD `6f00471`, through `heavy-run.sh`, no model call:
+  `plan-work.ts --all` wrote `.tmp/bench-incremental/plan-work-all.json` and
+  changed nothing in `runs/` or `reports/`. The tool prints one summary line:
+  180 rows over 5 tracks, new 90, failing 35, current 55.
+  Class per track (new / failing / current): build 14 / 8 / 14, bugfix 6 / 20 / 10,
+  tests 14 / 7 / 15, change 26 / 0 / 10, docs-and-ops 30 / 0 / 6.
+  Cross-check: `score-freshness.ts --many` read the 191 OpenCode-executor runs
+  that have a `score.json`, and each run was grouped by its provenance track,
+  arm and model. Every current row has at least the repeat count of TRUSTED
+  rankable runs. Every `trusted_count` equals the independent count. Every new
+  row has no run. Mismatch list: empty.
+  Failing rows, 27: every run of the row reads `STALE-PROVENANCE` (the 2026w43
+  cohort, the Ark trial runs and 3 tests runs of 2026w46 without `results.json`).
+  Failing rows, 8: the build rows of deepseek-v4.1-flash, gpt-6-luna,
+  minimax-m3.1-flash and claude-haiku-5-5, arms a and b. Each has one TRUSTED run
+  and the repeat count is 3, so the class follows the tool rule "fewer TRUSTED
+  runs than the repeat count".
 - [ ] 4.2 Full meta suite under a `BENCH_TRACK=change` adversarial
   environment.
 - [ ] 4.3 `README.md`, `measure/index.md`, `measure/tracks.md` updates.
