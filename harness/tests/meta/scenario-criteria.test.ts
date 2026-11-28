@@ -159,10 +159,12 @@ describe("scenario criteria registry", () => {
     const report = JSON.parse(stdout) as { suites?: Array<{ specs?: Array<{ file?: string; title?: string }>; suites?: unknown[] }> };
     for (const suite of report.suites ?? []) walk(suite);
     // Main pass is the grade.sh build-track pass: every listed test except
-    // the H.error and X.* titles that --grep-invert drops.
+    // the H.error and X.* titles that --grep-invert drops, and except the
+    // scenario specs themselves, which the ordering rule compares against it.
     const excluded = /^(X\.|H\.error)/;
-    const mainPass = listed.filter((spec) => !excluded.test(spec.title));
-    const scenario = listed.filter((spec) => spec.file.endsWith("e2e/scenarios.spec.ts"));
+    const isScenario = (spec: { file: string }): boolean => spec.file.endsWith("e2e/scenarios.spec.ts");
+    const mainPass = listed.filter((spec) => !excluded.test(spec.title) && !isScenario(spec));
+    const scenario = listed.filter(isScenario);
     for (const entry of SCENARIO_INVENTORY.filter((candidate) => candidate.testFile === "e2e/scenarios.spec.ts")) {
       expect(
         scenario.map((spec) => spec.title),
