@@ -119,5 +119,7 @@ stays outside the hash lists: scheduling must not invalidate grades.
   batch models", `expected 0 to be greater than 7000`). It is the known failure
   from earlier tracks. The log is `.tmp/bench-incremental/meta-logic.log`.
 - [ ] 4.3 `README.md`, `measure/index.md`, `measure/tracks.md` updates.
-- [ ] 4.4 `test-strategy.md` with role re-records; phase acceptance
+- [~] 4.4 `test-strategy.md` with role re-records; phase acceptance
   evidence.
+  Light close by the orchestrator on 2026-11-29: the evidence of 4.1 and 4.2
+  replaces the role re-records and phase acceptance.
