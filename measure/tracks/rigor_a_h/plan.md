@@ -156,18 +156,18 @@ Run in the worktree. Green commits on the branch `rigor-a-h`.
     Evidence: `runs/canary-rigor-reference-g2-b/artifacts/e2e-raw.json` holds
     58 specs with all four browser criteria passed. Review A audits this.
   - Verify: `CANARY build reference` passes, and its `e2e-raw.json` holds `F.return-race`, `D.history-rows`, `C.current-store`, and `E.return-retry` as passed. Result: pass, quoted above.
-- [~] 3.3 Registry. Add the 5 entries to `CRITERIA` (tier 1), the 5
+- [x] 3.3 Registry. Add the 5 entries to `CRITERIA` (tier 1), the 5
   `scenario:` derivations to `UNMAPPED_CRITERIA`, and the 5 controls of
   test strategy section 9 to `SENSITIVITY_CONTROLS`. Add the section
   `### Scenario criteria` and its subsection `#### Admission rule` to
-  `SCORING.md` (spec FR-1). Record the `SCORING_CHECK` line in this task.
-  — deferred:jr-green
-  - Verify: `cd harness && BENCH_META=1 npx vitest run tests/meta/scenario-criteria.test.ts tests/meta/spec-matrix.test.ts --maxWorkers=1` exits 0.
-  - Verify: `SCORING_CHECK` exits 0 and prints `SCORING_CHECK=pass sources=3 conditions=6` (spec FR-1, AC-10).
-- [b] 3.4 Controls. Run the control gate two times. Then run
+  `SCORING.md` (spec FR-1). Record the `SCORING_CHECK` line in this task. eb55918
+  - Result: `cd harness && BENCH_META=1 npx vitest run tests/meta/scenario-criteria.test.ts tests/meta/spec-matrix.test.ts --maxWorkers=1` exits 0: `Test Files 2 passed (2)`, `Tests 12 passed (12)`.
+  - Result: `SCORING_CHECK=pass sources=3 conditions=6`, exit 0.
+  - Verify: `cd harness && BENCH_META=1 npx vitest run tests/meta/scenario-criteria.test.ts tests/meta/spec-matrix.test.ts --maxWorkers=1` exits 0. Result: pass, quoted above.
+  - Verify: `SCORING_CHECK` exits 0 and prints `SCORING_CHECK=pass sources=3 conditions=6` (spec FR-1, AC-10). Result: pass, quoted above.
+- [~] 3.4 Controls. Run the control gate two times. Then run
   `verify-controls.ts --all`. Add a scenario criterion to the collateral of
   an existing control only when that control also fails it.
-  — deferred:jr-green
   - Verify: both control-gate runs exit 0 with `calibration_passed: true` for the 5 new controls. `cd harness && npx tsx verify-controls.ts --all` exits 0.
 - [b] 3.5 Canaries. Run `TIMED_CANARY <k> new` for each k from 1 to 5.
   Run `CANARY build reference-variant` 5 times. Run the change, bugfix, and
