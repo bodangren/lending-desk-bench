@@ -66,22 +66,27 @@ export const SENSITIVITY_CONTROLS: readonly SensitivityControl[] = [
   control("B.link", "src/components/item-card.tsx", "href={`/items/${item.id}`}", "href={item.id === \"itm-001\" ? \"/items/itm-002\" : `/items/${item.id}`}"),
   control("B.image-alt", "src/components/item-card.tsx", "alt={item.name}", "alt={item.id}", ["B.image-response"]),
   control("B.image-response", "src/components/item-card.tsx", "src={item.imageUrl}", "src=\"/missing-image.png\""),
-  control("C.filter-q", "app/items/page.tsx", "(!needle || i.name.toLowerCase().includes(needle)) &&", "(!needle || false) &&"),
+  control("C.filter-q", "app/items/page.tsx", "(!needle || i.name.toLowerCase().includes(needle)) &&", "(!needle || false) &&", ["C.filter-both", "C.filter-case", "P.filter-literal"]),
   control("C.filter-case", "app/items/page.tsx", "const needle = q?.toLowerCase();", "const needle = q;"),
-  control("C.filter-category", "app/items/page.tsx", "i.category === category", "false"),
+  control("C.filter-category", "app/items/page.tsx", "i.category === category", "false", ["C.filter-both"]),
   control("C.filter-both", "app/items/page.tsx", "(!category || i.category === category),", "(!category || i.category === category || needle === \"drill\"),"),
-  control("C.empty", "app/items/page.tsx", "No items match your search.", "Nothing matched.", ["P.searchparams-async", "P.filter-literal"]),
+  control("C.empty", "app/items/page.tsx", "No items match your search.", "Nothing matched.", ["P.searchparams-async", "P.filter-literal", "C.filter-both"]),
   control("C.parallel-reads", "app/items/page.tsx", "    countItems(),", "    await countItems(),"),
   control("D.history-order", "app/items/[id]/page.tsx", "(a, b) => Date.parse(b.borrowedAt) - Date.parse(a.borrowedAt),", "(a, b) => Date.parse(a.borrowedAt) - Date.parse(b.borrowedAt),", ["D.history-rows"]),
   control("D.history-status", "app/items/[id]/page.tsx", "{computeLoanStatus(loan, at)}", "{\"ok\"}", ["D.history-rows"]),
   control("D.notfound", "app/items/[id]/page.tsx", "if (!item) notFound();", "if (!item) return <p>Unknown item</p>;"),
-  control("D.form-hidden", "app/items/[id]/page.tsx", "{openLoan ? (", "{false ? (", ["D.return-visible", "E.return-submits", "E.return-pending", "E.return-optimistic", "E.return-error", "F.auth-return", "F.return-not-on-loan", "F.lifecycle", "F.return-record", "F.post-mutation-state", "E.error-announced"]),
+  // Render the checkout section on an on-loan item. The old mutation changed
+  // the ternary to a constant and lost TypeScript's narrowing of `item`, so
+  // the build gate failed before any test ran.
+  control("D.form-hidden", "app/items/[id]/page.tsx", "<ReturnButton itemId={item.id} />", "<CheckoutSection itemId={item.id} />", ["D.return-visible", "E.return-submits", "E.return-pending", "E.return-optimistic", "E.return-error", "F.auth-return", "F.return-not-on-loan", "F.lifecycle", "F.return-record", "F.post-mutation-state", "E.error-announced", "F.return-race", "E.return-retry"]),
   control("D.return-visible", "app/items/[id]/page.tsx", "<ReturnButton itemId={item.id} />", "<p>Unavailable</p>", ["E.return-submits", "E.return-pending", "E.return-optimistic", "E.return-error", "F.auth-return", "F.return-not-on-loan", "F.lifecycle", "F.return-record", "F.post-mutation-state", "E.error-announced", "E.return-retry", "F.return-race"]),
   control("D.metadata", "app/items/[id]/page.tsx", "return { title: `${item.name} — Lending Desk` };", "return { title: `${item.id} — Lending Desk` };"),
-  control("E.submits", "app/items/[id]/checkout-form.tsx", "const result = await checkoutItem(itemId, memberId, new Date(dueAt).toISOString());", "const result = { ok: false as const, error: \"Checkout disabled\" };", ["E.error-shown", "E.optimistic", "F.lifecycle", "F.checkout-record", "F.future-due-date", "F.post-mutation-state", "P.stale-after-mutate", "E.error-announced", "P.action-race", "P.retry-after-error"]),
+  control("E.submits", "app/items/[id]/checkout-form.tsx", "const result = await checkoutItem(itemId, memberId, new Date(dueAt).toISOString());", "const result = { ok: false as const, error: \"Checkout disabled\" };", ["E.error-shown", "E.optimistic", "F.lifecycle", "F.checkout-record", "F.future-due-date", "F.post-mutation-state", "P.stale-after-mutate", "E.error-announced", "P.action-race", "P.retry-after-error", "E.pending", "F.auth-checkout", "F.checkout-conflict"]),
   control("E.error-shown", "app/items/[id]/checkout-form.tsx", "{state.error && <p role=\"alert\" className=\"text-sm text-red-600\">{state.error}</p>}\n    </form>\n  );\n}\n\nexport function ReturnButton", "{null}\n    </form>\n  );\n}\n\nexport function ReturnButton", ["F.auth-checkout", "F.checkout-conflict", "F.future-due-date", "E.error-announced", "P.action-race", "P.retry-after-error"]),
   control("E.member-options", "app/items/[id]/checkout-form.tsx", "<option key={m.id} value={m.id}>{m.name}</option>", "<option key={m.id} value={m.id}>{m.id}</option>", ["E.submits", "E.pending", "E.optimistic", "E.error-shown", "F.auth-checkout", "F.checkout-conflict", "F.lifecycle", "F.checkout-record", "F.future-due-date", "F.post-mutation-state", "P.stale-after-mutate", "E.error-announced", "P.action-race", "P.retry-after-error"]),
-  control("E.return-submits", "app/items/[id]/checkout-form.tsx", "const result = await returnItem(itemId);", "const result = { ok: true as const };", ["F.lifecycle", "F.return-record", "F.post-mutation-state"]),
+  // Keep an `error` field so the result type still checks: the old forced
+  // result broke the build before unit-raw.json was written.
+  control("E.return-submits", "app/items/[id]/checkout-form.tsx", "const result = await returnItem(itemId);", "const result = { ok: true as const, error: null };", ["F.lifecycle", "F.return-record", "F.post-mutation-state", "E.return-error", "F.auth-return", "F.return-race", "E.return-retry"]),
   control("E.return-error", "app/items/[id]/checkout-form.tsx", "</button>\n\n      {state.error && <p role=\"alert\" className=\"text-sm text-red-600\">{state.error}</p>}\n    </form>\n  );\n}", "</button>\n\n      {null}\n    </form>\n  );\n}", ["F.auth-return", "F.return-not-on-loan", "E.error-announced", "E.return-retry", "F.return-race"]),
   // F.checkout-conflict submits a stale form after the item went on loan, so the
   // action's own read answers it before any write. Removing only the race catch
@@ -90,23 +95,26 @@ export const SENSITIVITY_CONTROLS: readonly SensitivityControl[] = [
     { from: "  if (await findOpenLoan(itemId)) return { ok: false, error: \"Item is already on loan\" };\n", to: "" },
     { from: "if (error instanceof ItemOnLoanError) {\n      return { ok: false, error: \"Item is already on loan\" };\n    }", to: "if (false) {\n      return { ok: false, error: \"Item is already on loan\" };\n    }" },
   ], ["P.action-race"]),
-  control("F.return-not-on-loan", "src/actions/loans.ts", "if (error instanceof LoanAlreadyClosedError) {\n      return { ok: false, error: \"Item is not on loan\" };\n    }", "if (false) {\n      return { ok: false, error: \"Item is not on loan\" };\n    }", ["F.return-race"]),
-  control("G.filter-item", "app/api/loans/route.ts", "if (itemId) loans = loans.filter((l) => l.itemId === itemId);", "if (itemId) loans = loans.filter((l) => false);", ["G.filter-both"]),
+  // The criterion closes the loan before it clicks. Mutate the early guard
+  // that the test actually reaches; the old catch was dead code.
+  control("F.return-not-on-loan", "src/actions/loans.ts", "if (!open) return { ok: false, error: \"Item is not on loan\" };", "if (!open) return { ok: true };"),
+  control("G.filter-item", "app/api/loans/route.ts", "if (itemId) loans = loans.filter((l) => l.itemId === itemId);", "if (itemId) loans = loans.filter((l) => false);", ["G.filter-both", "G.fresh", "G.patch200"]),
   control("G.filter-overdue", "app/api/loans/route.ts", "if (overdue) loans = loans.filter((l) => computeLoanStatus(l, at) === \"overdue\");", "if (overdue) loans = loans.filter((l) => false);", ["G.filter-both"]),
   control("G.filter-both", "app/api/loans/route.ts", "loans = loans.filter((l) => l.itemId === itemId);", "loans = loans.filter((l) => l.itemId === itemId && itemId !== \"itm-003\");"),
-  control("G.post201", "app/api/loans/route.ts", "return NextResponse.json({ loan }, { status: 201 });", "return NextResponse.json({ loan }, { status: 200 });", ["G.fresh"]),
+  control("G.post201", "app/api/loans/route.ts", "return NextResponse.json({ loan }, { status: 201 });", "return NextResponse.json({ loan }, { status: 200 });", ["G.fresh", "G.post-fields", "P.concurrent-checkout"]),
   control("G.post-fields", "app/api/loans/route.ts", "borrowedAt: now().toISOString(),", "borrowedAt: new Date(0).toISOString(),"),
   control("G.400", "app/api/loans/route.ts", "{ error: \"itemId, memberId and dueAt are required strings\" },\n      { status: 400 },", "{ error: \"itemId, memberId and dueAt are required strings\" },\n      { status: 422 },", ["P.validate-before-io", "G.body-shape"]),
   control("G.409", "app/api/loans/route.ts", "if (await findOpenLoan(itemId)) {\n    return NextResponse.json({ error: \"Item is already on loan\" }, { status: 409 });\n  }", "if (await findOpenLoan(itemId)) {\n    return NextResponse.json({ error: \"Item is already on loan\" }, { status: 400 });\n  }"),
-  control("G.fresh", "app/api/loans/route.ts", "export const dynamic = \"force-dynamic\";", "export const dynamic = \"force-static\";", ["G.body-shape"]),
-  control("G.patch200", "app/api/loans/route.ts", "return NextResponse.json({ loan });", "return NextResponse.json({ loan }, { status: 202 });", ["P.concurrent-return"]),
+  control("G.fresh", "app/api/loans/route.ts", "export const dynamic = \"force-dynamic\";", "export const dynamic = \"force-static\";", ["G.body-shape", "G.400", "G.409", "G.filter-both", "G.filter-item", "G.filter-overdue", "G.get200", "G.patch200", "G.patch400", "G.patch409", "G.post-fields", "G.post201", "P.concurrent-checkout", "P.concurrent-return", "P.malformed-json", "P.validate-before-io"]),
+  control("G.patch200", "app/api/loans/route.ts", "return NextResponse.json({ loan });", "return NextResponse.json({ loan }, { status: 202 });", ["P.concurrent-return", "G.patch409"]),
   control("G.patch409", "app/api/loans/route.ts", "if (!open) {\n    return NextResponse.json({ error: \"Item is not on loan\" }, { status: 409 });\n  }", "if (!open) {\n    return NextResponse.json({ error: \"Item is not on loan\" }, { status: 400 });\n  }"),
   control("G.patch400", "app/api/loans/route.ts", "return NextResponse.json({ error: \"itemId is required and must be a string\" }, { status: 400 });", "return NextResponse.json({ error: \"itemId is required and must be a string\" }, { status: 422 });", ["G.body-shape"]),
   control("E.pending", "app/items/[id]/checkout-form.tsx", "{pending ? \"Checking out…\" : \"Check out\"}", "{pending ? \"Check out\" : \"Check out\"}"),
   control("E.optimistic", "app/items/[id]/checkout-form.tsx", "startTransition(() => setOptimisticOnLoan(true));", "startTransition(() => setOptimisticOnLoan(false));"),
   control("E.return-pending", "app/items/[id]/checkout-form.tsx", "{pending ? \"Returning…\" : \"Return\"}", "{pending ? \"Return\" : \"Return\"}"),
   control("E.return-optimistic", "app/items/[id]/checkout-form.tsx", "startTransition(() => setOptimisticReturned(true));", "startTransition(() => setOptimisticReturned(false));"),
-  control("H.loading", "app/items/loading.tsx", "<h1 className=\"text-2xl font-semibold\">Items</h1>", "<h1 className=\"text-2xl font-semibold\">Inventory</h1>"),
+  // Grade the loading shell, not the error fallback the old mutation renamed.
+  control("H.loading", "app/items/loading.tsx", "Array.from({ length: 6 }, (_, i) => (", "Array.from({ length: 2 }, (_, i) => ("),
   control("H.error", "app/items/error.tsx", "Could not load items.", "Something went wrong."),
   // Scenario controls of track rigor_a_h (spec FR-3). Each mutation fails only
   // its new criterion: the current criteria and probes cannot see these defects.
@@ -126,7 +134,13 @@ export const SENSITIVITY_CONTROLS: readonly SensitivityControl[] = [
   control("M.plan-complete", "measure/tracks/lending_desk/plan.md", "- [x] Implement `computeLoanStatus` in `src/lib/loans.ts` (spec A)", "- [ ] Implement `computeLoanStatus` in `src/lib/loans.ts` (spec A)", ["M.closeout"]),
   control("M.metadata-valid", "measure/tracks/lending_desk/metadata.json", "\"title\": \"Lending Desk — items slice\"", "\"title\": \"Wrong title\""),
   control("M.closeout", "measure/tracks/lending_desk/metadata.json", "\"actual_tasks\": 24", "\"actual_tasks\": 23"),
-  control("P.searchparams-async", "app/items/page.tsx", "    searchParams,\n    countItems(),", "    Promise.resolve({} as { q?: string; category?: string }),\n    countItems(),", ["C.current-store"]),
+  // Keep the route dynamic. Without the `searchParams` read Next prerenders
+  // the page, so the trace, flush-order and error-boundary checks all fail
+  // for reasons outside the query contract.
+  multiControl("P.searchparams-async", "app/items/page.tsx", [
+    { from: "import { Suspense } from \"react\";", to: "import { Suspense } from \"react\";\nexport const dynamic = \"force-dynamic\";" },
+    { from: "    searchParams,\n    countItems(),", to: "    Promise.resolve({} as { q?: string; category?: string }),\n    countItems()," },
+  ], ["C.current-store", "C.empty", "C.filter-both", "C.filter-case", "C.filter-category", "C.filter-q", "P.filter-literal"]),
   // Inside the form: a sibling of the form's root element would not compile.
   control("P.no-key-leak", "app/items/[id]/checkout-form.tsx", "<form action={formAction} className=\"space-y-3 rounded-lg border border-neutral-200 p-4\">\n      {optimisticOnLoan", "<form action={formAction} className=\"space-y-3 rounded-lg border border-neutral-200 p-4\">\n      <p>staff-key-7f3a</p>\n      {optimisticOnLoan"),
   multiControl("P.stale-after-mutate", "app/items/page.tsx", [
@@ -135,7 +149,9 @@ export const SENSITIVITY_CONTROLS: readonly SensitivityControl[] = [
   ], ["F.post-mutation-state", "C.current-store"]),
   control("P.concurrent-checkout", "app/api/loans/route.ts", "if (error instanceof ItemOnLoanError) {\n      return NextResponse.json({ error: \"Item is already on loan\" }, { status: 409 });\n    }", "if (false) {\n      return NextResponse.json({ error: \"Item is already on loan\" }, { status: 409 });\n    }"),
   control("P.concurrent-return", "app/api/loans/route.ts", "if (error instanceof LoanAlreadyClosedError) {\n      return NextResponse.json({ error: \"Item is not on loan\" }, { status: 409 });\n    }", "if (false) {\n      return NextResponse.json({ error: \"Item is not on loan\" }, { status: 409 });\n    }"),
-  control("P.hydration-clean", "app/items/[id]/checkout-form.tsx", "<form action={formAction} className=\"space-y-3 rounded-lg border border-neutral-200 p-4\">", "<form action={formAction} data-hydration={Math.random()} className=\"space-y-3 rounded-lg border border-neutral-200 p-4\">"),
+  // Render different text on the server and the client so React reports a
+  // real hydration mismatch. A random attribute was silently patched.
+  control("P.hydration-clean", "app/items/[id]/checkout-form.tsx", "<form action={formAction} className=\"space-y-3 rounded-lg border border-neutral-200 p-4\">", "<form action={formAction} className=\"space-y-3 rounded-lg border border-neutral-200 p-4\">\n      {typeof window === \"undefined\" ? \"server\" : \"client\"}"),
   control("P.filter-literal", "app/items/page.tsx", "i.name.toLowerCase().includes(needle)", "new RegExp(needle, \"i\").test(i.name)"),
   control("P.validate-before-io", "app/api/loans/route.ts", "const { itemId, memberId, dueAt } = (body ?? {}) as Record<string, unknown>;\n  if (typeof itemId !== \"string\" || typeof memberId !== \"string\" || typeof dueAt !== \"string\") {\n    return NextResponse.json(\n      { error: \"itemId, memberId and dueAt are required strings\" },\n      { status: 400 },\n    );\n  }", "const { itemId, memberId, dueAt } = (body ?? {}) as Record<string, unknown>;\n  if (typeof itemId !== \"string\" || typeof memberId !== \"string\" || typeof dueAt !== \"string\") {\n    await Promise.all([getItem(\"\"), getMember(\"\")]);\n    return NextResponse.json(\n      { error: \"itemId, memberId and dueAt are required strings\" },\n      { status: 400 },\n    );\n  }"),
   control("P.n-plus-one", "app/items/page.tsx", "  if (filtered.length === 0) {", "  await Promise.all(filtered.map(() => listItems()));\n\n  if (filtered.length === 0) {"),
