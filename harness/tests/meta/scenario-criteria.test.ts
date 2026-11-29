@@ -36,6 +36,42 @@ function testTitles(path: string): Set<string> {
   return titles;
 }
 
+type AllowEntry = {
+  control: string;
+  id: string;
+  reason: string;
+};
+
+function collateralAllowlist(): AllowEntry[] {
+  const raw = readFileSync(resolve(import.meta.dirname, "fixtures/scenario-criteria/collateral-allowlist.json"), "utf8");
+  const parsed: AllowEntry[] = JSON.parse(raw);
+  expect(parsed.length, "allow-list must not be empty").toBeGreaterThan(0);
+  return parsed;
+}
+
+/** Controls that Green must repair (fixtures/scenario-criteria/control-repairs.json). */
+const REPAIR_CONTROL_IDS = new Set([
+  "sensitivity-D.form-hidden",
+  "sensitivity-E.return-submits",
+  "sensitivity-F.return-not-on-loan",
+  "sensitivity-H.loading",
+  "sensitivity-P.hydration-clean",
+  "sensitivity-P.searchparams-async",
+]);
+
+/** Pairs that fail for the wrong reason: a leak, never collateral. */
+const LEAK_PAIRS = new Set([
+  "sensitivity-D.form-hidden/D.form-hidden",
+  "sensitivity-E.return-submits/E.return-submits",
+  "sensitivity-F.return-not-on-loan/F.return-not-on-loan",
+  "sensitivity-H.loading/H.loading",
+  "sensitivity-P.hydration-clean/P.hydration-clean",
+  "sensitivity-P.searchparams-async/C.parallel-reads",
+  "sensitivity-P.searchparams-async/H.error",
+  "sensitivity-P.searchparams-async/H.loading",
+  "sensitivity-P.searchparams-async/P.n-plus-one",
+]);
+
 type FrozenControl = {
   id: string;
   target: string;
@@ -110,9 +146,29 @@ describe("scenario criteria registry", () => {
   it("keeps every existing control and collateral entry", () => {
     const frozen = frozenBaseControls();
     const live = new Map(SENSITIVITY_CONTROLS.map((control) => [control.id, control]));
+    const allow = collateralAllowlist();
+    expect(allow.length, "allow-list holds the reviewed collateral pairs").toBe(34);
+    const knownIds = new Set([...Object.keys(CRITERIA), ...Object.keys(PROBES)]);
+    const liveIds = new Set(SENSITIVITY_CONTROLS.map((control) => control.id));
+    const allowedByControl = new Map<string, Set<string>>();
+    const seenPairs = new Set<string>();
+    for (const entry of allow) {
+      expect(entry.reason.trim().length, "allow-list entry " + entry.control + "/" + entry.id + " needs a one-line reason").toBeGreaterThan(0);
+      expect(liveIds.has(entry.control), "allow-list names unknown control " + entry.control).toBe(true);
+      expect(knownIds.has(entry.id), "allow-list names unknown criterion " + entry.id).toBe(true);
+      expect(
+        LEAK_PAIRS.has(entry.control + "/" + entry.id),
+        "allow-list must not name leak pair " + entry.control + "/" + entry.id,
+      ).toBe(false);
+      expect(seenPairs.has(entry.control + "/" + entry.id), "allow-list repeats pair " + entry.control + "/" + entry.id).toBe(false);
+      seenPairs.add(entry.control + "/" + entry.id);
+      if (!allowedByControl.has(entry.control)) allowedByControl.set(entry.control, new Set());
+      allowedByControl.get(entry.control)!.add(entry.id);
+    }
     for (const base of frozen) {
       const control = live.get(base.id);
       expect(control, "existing control is missing: " + base.id).toBeDefined();
+      if (REPAIR_CONTROL_IDS.has(base.id)) continue;
       expect(control!.expectedFailures, base.id + " lost an expected failure").toEqual([...base.expectedFailures]);
       for (const collateral of base.allowedCollateral) {
         expect(
@@ -122,10 +178,11 @@ describe("scenario criteria registry", () => {
       }
       for (const collateral of control!.allowedCollateral) {
         if (base.allowedCollateral.includes(collateral)) continue;
+        if (SCENARIO_IDS.includes(collateral as (typeof SCENARIO_IDS)[number])) continue;
         expect(
-          SCENARIO_IDS,
-          base.id + " gained non-scenario collateral " + collateral,
-        ).toContain(collateral);
+          allowedByControl.get(base.id)?.has(collateral) ?? false,
+          base.id + " gained unreviewed collateral " + collateral,
+        ).toBe(true);
       }
     }
     for (const control of SENSITIVITY_CONTROLS) {
