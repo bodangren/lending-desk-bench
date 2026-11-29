@@ -191,11 +191,11 @@ function spawnPick(args: string[]): Result {
   if (r.error) throw new Error(`daily-pick.ts: ${r.error.message}`);
   return { status: r.status, stdout: r.stdout ?? "", stderr: r.stderr ?? "" };
 }
-function check(f: Fixture, route: string, over: Cfg = {}): Result {
+function check(f: Fixture, route: string, over: Cfg = {}, now: string = NOW): Result {
   writeCfg(f, over);
   const args = ["--check-route", route, "--catalog", f.catalog, "--served", f.served,
     "--date", over.date ?? DATE, "--runs-root", f.runs, "--pricing", f.pricing, "--day-dir", f.days,
-    "--board", f.board, "--routes", f.routes, "--quota", f.quota, "--marks", f.marks, "--now", NOW];
+    "--board", f.board, "--routes", f.routes, "--quota", f.quota, "--marks", f.marks, "--now", now];
   if (over.exclude?.length) args.push("--exclude", over.exclude.join(","));
   return spawnPick(args);
 }
@@ -288,7 +288,7 @@ describe("daily pick refill guard (review A F1-F5)", () => {
     const free = check(f, "opencode-go/free-a", { date: "2026-12-18" });
     expect(free.status).toBe(0);
     expect(checkReason(free)).toBe("ok");
-    const released = check(f, "opencode-go/go-a", { date: "2026-12-19" });
+    const released = check(f, "opencode-go/go-a", { date: "2026-12-19" }, "2026-12-19T02:00:00+07:00");
     expect(released.status).toBe(0);
     expect(checkReason(released)).toBe("ok");
   });
@@ -346,14 +346,14 @@ describe("daily pick refill guard (review A F1-F5)", () => {
       allowedRoutes: [],
       board: [
         { id: "board-old", route: "opencode-go/go-a", run: "a-go-a-2026w45-r1" },
-        { id: "board-new", route: "opencode-go/free-a", run: "a-free-a-2026w48-r1" },
+        { id: "board-new", route: "opencode-go/board-new", run: "a-board-new-2026w48-r1" },
       ],
     });
     expect(r.status, `the eligible free board entry must be picked\n${r.stderr}`).toBe(0);
     const out = picked(r);
     expect(out.reason).toBe("retest");
     expect(out.model).toBe("board-new");
-    expect(out.route).toBe("opencode-go/free-a");
+    expect(out.route).toBe("opencode-go/board-new");
   });
 
   caseOf("G9 no eligible board entry and no route gives a safe skip", f => {
@@ -371,8 +371,8 @@ describe("daily pick refill guard (review A F1-F5)", () => {
     const r = pick(f, {
       allowedRoutes: [],
       board: [
-        { id: "board-old", route: "opencode-go/free-a", run: "a-board-old-2026w49-r1" },
-        { id: "board-new", route: "opencode-go/free-a", run: "a-board-new-2026w48-r1" },
+        { id: "board-old", route: "opencode-go/board-old", run: "a-board-old-2026w49-r1" },
+        { id: "board-new", route: "opencode-go/board-new", run: "a-board-new-2026w48-r1" },
       ],
       runIds: [{ id: "a-board-old-2026w49-r1", model: "board-old", week: "2026w49" }],
     });
@@ -385,7 +385,7 @@ describe("daily pick refill guard (review A F1-F5)", () => {
   caseOf("G11 a day record date overrides the board run week for last_test", f => {
     const r = pick(f, {
       allowedRoutes: [],
-      board: [{ id: "board-old", route: "opencode-go/free-a", run: "a-board-old-2026w45-r1" }],
+      board: [{ id: "board-old", route: "opencode-go/board-old", run: "a-board-old-2026w45-r1" }],
       runIds: [{ id: "a-board-old-2026w45-r1", model: "board-old", week: "2026w45" }],
       dayDates: { "2026-11-20": ["a-board-old-2026w45-r1"] },
     });

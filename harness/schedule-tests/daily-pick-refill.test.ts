@@ -208,7 +208,7 @@ const dirModel = model.split('/').pop().replaceAll('.', '-');
 const artifacts = path.join(process.env.BENCH_RUNS_ROOT, 'a-' + dirModel + '-' + track + '-' + process.env.WEEK + '-r1', 'artifacts');
 fs.mkdirSync(artifacts, {recursive:true});
 fs.writeFileSync(path.join(artifacts, 'provenance.json'), JSON.stringify({
-  executor: {kind:'opencode'}, model: 'opencode-go/' + model, arm: 'a', track,
+  executor: {kind:'opencode'}, model: model.includes('/') ? model : 'opencode-go/' + model, arm: 'a', track,
 }));
 if (process.env.STUB_UPDATE_BOARD === '1') {
   const boardPath = process.env.STUB_BOARD_PATH;

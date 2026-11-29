@@ -1,0 +1,553 @@
+
+ RUN  v5.1.2 /home/daniebo/Desktop/lending-desk-bench/harness
+
+stdout | schedule-tests/daily-pick-refill-r2.test.ts > daily pick refill r2 (review A F1-F5, F7) > R1a missing config refuses all batches
+=== R1a missing config refuses all batches ===
+
+stdout | schedule-tests/daily-pick-refill-r2.test.ts > daily pick refill r2 (review A F1-F5, F7) > R1b missing quota tool refuses all batches
+=== R1b missing quota tool refuses all batches ===
+
+stdout | schedule-tests/daily-pick-refill-r2.test.ts > daily pick refill r2 (review A F1-F5, F7) > R1c failed quota command refuses all batches
+=== R1c failed quota command refuses all batches ===
+
+stdout | schedule-tests/daily-pick-refill-r2.test.ts > daily pick refill r2 (review A F1-F5, F7) > R1d malformed marks refuse all batches
+=== R1d malformed marks refuse all batches ===
+
+stdout | schedule-tests/daily-pick-refill-r2.test.ts > daily pick refill r2 (review A F1-F5, F7) > R1e held primary and resume are refused in production
+=== R1e held primary and resume are refused in production ===
+
+stdout | schedule-tests/daily-pick-refill-r2.test.ts > daily pick refill r2 (review A F1-F5, F7) > R2 incomplete required windows fail closed
+=== R2 incomplete required windows fail closed ===
+
+stdout | schedule-tests/daily-pick-refill-r2.test.ts > daily pick refill r2 (review A F1-F5, F7) > R2b status uses the fresh supported read
+=== R2b status uses the fresh supported read ===
+
+stdout | schedule-tests/daily-pick-refill-r2.test.ts > daily pick refill r2 (review A F1-F5, F7) > R3 mismatched and malformed board rows are skipped
+=== R3 mismatched and malformed board rows are skipped ===
+
+stdout | schedule-tests/daily-pick-refill-r2.test.ts > daily pick refill r2 (review A F1-F5, F7) > R7 a verified free route outranks an eligible paid route
+=== R7 a verified free route outranks an eligible paid route ===
+
+stdout | schedule-tests/daily-pick-refill-r2.test.ts > daily pick refill r2 (review A F1-F5, F7) > R4 same-day non-high-use resume keeps its route
+=== R4 same-day non-high-use resume keeps its route ===
+
+stdout | schedule-tests/daily-pick-refill-r2.test.ts > daily pick refill r2 (review A F1-F5, F7) > R4b run listing separates providers with the same model id
+=== R4b run listing separates providers with the same model id ===
+
+stdout | schedule-tests/daily-pick-refill-r2.test.ts > daily pick refill r2 (review A F1-F5, F7) > R4c a malformed reason is refused before any batch
+=== R4c a malformed reason is refused before any batch ===
+
+stdout | schedule-tests/daily-pick-refill-r2.test.ts > daily pick refill r2 (review A F1-F5, F7) > R5 four batches run when the executor writes a same-week run
+=== R5 four batches run when the executor writes a same-week run ===
+
+stdout | schedule-tests/daily-pick-refill-r2.test.ts > daily pick refill r2 (review A F1-F5, F7) > R5b a partial resume continues its remaining batches
+=== R5b a partial resume continues its remaining batches ===
+
+stdout | schedule-tests/daily-pick-refill-r2.test.ts > daily pick refill r2 (review A F1-F5, F7) > R5c an earlier-day same-week duplicate is not admitted
+=== R5c an earlier-day same-week duplicate is not admitted ===
+
+stdout | schedule-tests/daily-pick-refill-r2.test.ts
+FAIL: R1a missing config refuses all batches: missing config must skip
+DAILY START 2026-11-30T05:38:26+07:00
+DAILY OPENCODE_HOME /tmp/opencode/refill-r2-L4dGHa/repo/.tmp/opencode-host-daily-3114041
+DAILY CATCHUP local=2026-12-19 run_day=no board=2 due=19
+DAILY HEAVY /tmp/opencode/refill-r2-L4dGHa/bin/fake-heavy.sh
+DAILY GO-GUARD weekly=10 monthly=10
+DAILY GO-GUARD weekly=10 monthly=10
+DAILY GO-GUARD weekly=10 monthly=10
+DAILY GO-GUARD weekly=10 monthly=10
+DAILY RUNNER exit=0
+DAILY RUNS 4
+DAILY PUBLISH skipped
+DAILY END 2026-11-30T05:38:29+07:00
+OPENCODE_HOME CLEANUP stopped=0 path=/tmp/opencode/refill-r2-L4dGHa/repo/.tmp/opencode-host-daily-3114041
+
+DAILY_PICK date=2026-12-19 model=free-a reason=untested last_test=none candidates=5 eligible=3 untested=3 group=1 new=yes
+: expected +0 to be 3 // Object.is equality
+FAIL: R1b missing quota tool refuses all batches: missing tool must skip
+DAILY START 2026-11-30T05:38:30+07:00
+DAILY OPENCODE_HOME /tmp/opencode/refill-r2-1fGpUU/repo/.tmp/opencode-host-daily-3114767
+DAILY CATCHUP local=2026-12-19 run_day=no board=2 due=19
+DAILY HEAVY /tmp/opencode/refill-r2-1fGpUU/bin/fake-heavy.sh
+DAILY GO-GUARD weekly=10 monthly=10
+DAILY GO-GUARD weekly=10 monthly=10
+DAILY GO-GUARD weekly=10 monthly=10
+DAILY GO-GUARD weekly=10 monthly=10
+DAILY RUNNER exit=0
+DAILY RUNS 4
+DAILY PUBLISH skipped
+DAILY END 2026-11-30T05:38:32+07:00
+OPENCODE_HOME CLEANUP stopped=0 path=/tmp/opencode/refill-r2-1fGpUU/repo/.tmp/opencode-host-daily-3114767
+
+DAILY_PICK date=2026-12-19 model=free-a reason=untested last_test=none candidates=5 eligible=3 untested=3 group=1 new=yes
+: expected +0 to be 3 // Object.is equality
+FAIL: R1c failed quota command refuses all batches: failed quota must skip
+DAILY START 2026-11-30T05:38:33+07:00
+DAILY OPENCODE_HOME /tmp/opencode/refill-r2-jRook0/repo/.tmp/opencode-host-daily-3115262
+DAILY CATCHUP local=2026-12-19 run_day=no board=2 due=19
+DAILY HEAVY /tmp/opencode/refill-r2-jRook0/bin/fake-heavy.sh
+DAILY GO-GUARD weekly=10 monthly=10
+DAILY GO-GUARD weekly=10 monthly=10
+DAILY GO-GUARD weekly=10 monthly=10
+DAILY GO-GUARD weekly=10 monthly=10
+DAILY RUNNER exit=0
+DAILY RUNS 4
+DAILY PUBLISH skipped
+DAILY END 2026-11-30T05:38:36+07:00
+OPENCODE_HOME CLEANUP stopped=0 path=/tmp/opencode/refill-r2-jRook0/repo/.tmp/opencode-host-daily-3115262
+
+DAILY_PICK date=2026-12-19 model=free-a reason=untested last_test=none candidates=5 eligible=3 untested=3 group=1 new=yes
+: expected +0 to be 3 // Object.is equality
+FAIL: R1d malformed marks refuse all batches: expected [ 'free-a' ] to deeply equal []
+FAIL: R1e held primary and resume are refused in production: held primary must not run: expected [ 'free-a' ] to deeply equal []
+FAIL: R2 incomplete required windows fail closed: expected +0 to be 3 // Object.is equality
+FAIL: R2b status uses the fresh supported read: expected 'status --json\nstatus --json\nstatus …' to contain 'status --json --fresh'
+FAIL: R3 mismatched and malformed board rows are skipped: expected 'free-a' to be 'board-b' // Object.is equality
+FAIL: R7 a verified free route outranks an eligible paid route: expected 'untested' to be 'widen' // Object.is equality
+PASS: R4 same-day non-high-use resume keeps its route
+FAIL: R4b run listing separates providers with the same model id: expected [] to deeply equal [ 'a-same-id-2026w52-r1' ]
+FAIL: R4c a malformed reason is refused before any batch: a reason with no route must be refused
+DAILY START 2026-11-30T05:38:58+07:00
+
+toolchain: no nvm default alias at /tmp/opencode/refill-r2-kPb0Md/home/.nvm/alias/default
+/tmp/opencode/refill-r2-kPb0Md/repo/harness/cron-daily.sh: line 167: node: command not found
+DAILY FAIL toolchain: invalid date 2026-12-19
+: expected 2 to be 3 // Object.is equality
+FAIL: R5 four batches run when the executor writes a same-week run: four batches must run
+DAILY START 2026-11-30T05:38:58+07:00
+DAILY OPENCODE_HOME /tmp/opencode/refill-r2-nVI7f5/repo/.tmp/opencode-host-daily-3121064
+DAILY CATCHUP local=2026-12-19 run_day=no board=2 due=19
+DAILY HEAVY /tmp/opencode/refill-r2-nVI7f5/bin/fake-heavy.sh
+DAILY GO-GUARD weekly=10 monthly=10
+DAILY GO-GUARD weekly=10 monthly=10
+DAILY SKIP route ineligible: opencode-go/free-a
+DAILY RUNNER exit=0
+DAILY RUNS 1
+DAILY PUBLISH skipped
+DAILY NOTIFY lending-desk-daily SKIP 2026-12-19 exit=3: go-guard route ineligible: opencode-go/free-a; publish=none rows=1 route=opencode-go/free-a model=free-a new=yes board=2 due=19
+DAILY END 2026-11-30T05:39:03+07:00
+OPENCODE_HOME CLEANUP stopped=0 path=/tmp/opencode/refill-r2-nVI7f5/repo/.tmp/opencode-host-daily-3121064
+
+DAILY_PICK date=2026-12-19 model=free-a reason=untested last_test=none candidates=5 eligible=3 untested=3 group=1 new=yes
+: expected 3 to be +0 // Object.is equality
+FAIL: R5b a partial resume continues its remaining batches: partial resume must continue
+DAILY START 2026-11-30T05:39:04+07:00
+DAILY OPENCODE_HOME /tmp/opencode/refill-r2-3yRd8M/repo/.tmp/opencode-host-daily-3121914
+DAILY CATCHUP local=2026-12-19 run_day=no board=2 due=19
+DAILY HEAVY /tmp/opencode/refill-r2-3yRd8M/bin/fake-heavy.sh
+DAILY GO-GUARD weekly=10 monthly=10
+DAILY GO-GUARD weekly=10 monthly=10
+DAILY SKIP route ineligible: opencode-go/free-a
+DAILY RUNNER exit=0
+DAILY RUNS 1
+DAILY PUBLISH skipped
+DAILY NOTIFY lending-desk-daily SKIP 2026-12-19 exit=3: go-guard route ineligible: opencode-go/free-a; publish=none rows=1 route=opencode-go/free-a model=free-a new=no board=2 due=19
+DAILY END 2026-11-30T05:39:09+07:00
+OPENCODE_HOME CLEANUP stopped=0 path=/tmp/opencode/refill-r2-3yRd8M/repo/.tmp/opencode-host-daily-3121914
+
+DAILY_PICK date=2026-12-19 model=free-a reason=resume
+: expected 3 to be +0 // Object.is equality
+FAIL: R5c an earlier-day same-week duplicate is not admitted: a same-week run must block admission
+DAILY_PICK date=2026-12-22 model=free-a reason=untested last_test=none candidates=5 eligible=3 untested=3 group=1 new=yes
+: expected +0 to be 3 // Object.is equality
+=== Total: 15 checks (PASS=1, FAIL=14) ===
+
+ ❯ schedule-tests/daily-pick-refill-r2.test.ts (15 tests | 14 failed) 44380ms
+   ❯ daily pick refill r2 (review A F1-F5, F7) (15)
+     × R1a missing config refuses all batches 3669ms
+     × R1b missing quota tool refuses all batches 3424ms
+     × R1c failed quota command refuses all batches 3886ms
+     × R1d malformed marks refuse all batches 5707ms
+     × R1e held primary and resume are refused in production 5651ms
+     × R2 incomplete required windows fail closed 743ms
+     × R2b status uses the fresh supported read 5925ms
+     × R3 mismatched and malformed board rows are skipped 758ms
+     × R7 a verified free route outranks an eligible paid route 766ms
+     ✓ R4 same-day non-high-use resume keeps its route 755ms
+     × R4b run listing separates providers with the same model id 745ms
+     × R4c a malformed reason is refused before any batch 55ms
+     × R5 four batches run when the executor writes a same-week run 5931ms
+     × R5b a partial resume continues its remaining batches 5625ms
+     × R5c an earlier-day same-week duplicate is not admitted 736ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 14 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  schedule-tests/daily-pick-refill-r2.test.ts > daily pick refill r2 (review A F1-F5, F7) > R1a missing config refuses all batches
+AssertionError: missing config must skip
+DAILY START 2026-11-30T05:38:26+07:00
+DAILY OPENCODE_HOME /tmp/opencode/refill-r2-L4dGHa/repo/.tmp/opencode-host-daily-3114041
+DAILY CATCHUP local=2026-12-19 run_day=no board=2 due=19
+DAILY HEAVY /tmp/opencode/refill-r2-L4dGHa/bin/fake-heavy.sh
+DAILY GO-GUARD weekly=10 monthly=10
+DAILY GO-GUARD weekly=10 monthly=10
+DAILY GO-GUARD weekly=10 monthly=10
+DAILY GO-GUARD weekly=10 monthly=10
+DAILY RUNNER exit=0
+DAILY RUNS 4
+DAILY PUBLISH skipped
+DAILY END 2026-11-30T05:38:29+07:00
+OPENCODE_HOME CLEANUP stopped=0 path=/tmp/opencode/refill-r2-L4dGHa/repo/.tmp/opencode-host-daily-3114041
+
+DAILY_PICK date=2026-12-19 model=free-a reason=untested last_test=none candidates=5 eligible=3 untested=3 group=1 new=yes
+: expected +0 to be 3 // Object.is equality
+
+- Expected
++ Received
+
+- 3
++ 0
+
+ ❯ schedule-tests/daily-pick-refill-r2.test.ts:275:76
+    273|   caseOf("R1a missing config refuses all batches", f => {
+    274|     const r = cronJob(f, {}, { BENCH_DAILY_ROUTES_CONFIG: join(f.root,…
+    275|     expect(r.status, `missing config must skip\n${r.stdout}\n${r.stder…
+       |                                                                            ^
+    276|     expect((r.stdout + r.stderr)).toContain("policy");
+    277|     expect(batchLines(f), "no batch may run").toEqual([]);
+ ❯ schedule-tests/daily-pick-refill-r2.test.ts:31:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/14]⎯
+
+ FAIL  schedule-tests/daily-pick-refill-r2.test.ts > daily pick refill r2 (review A F1-F5, F7) > R1b missing quota tool refuses all batches
+AssertionError: missing tool must skip
+DAILY START 2026-11-30T05:38:30+07:00
+DAILY OPENCODE_HOME /tmp/opencode/refill-r2-1fGpUU/repo/.tmp/opencode-host-daily-3114767
+DAILY CATCHUP local=2026-12-19 run_day=no board=2 due=19
+DAILY HEAVY /tmp/opencode/refill-r2-1fGpUU/bin/fake-heavy.sh
+DAILY GO-GUARD weekly=10 monthly=10
+DAILY GO-GUARD weekly=10 monthly=10
+DAILY GO-GUARD weekly=10 monthly=10
+DAILY GO-GUARD weekly=10 monthly=10
+DAILY RUNNER exit=0
+DAILY RUNS 4
+DAILY PUBLISH skipped
+DAILY END 2026-11-30T05:38:32+07:00
+OPENCODE_HOME CLEANUP stopped=0 path=/tmp/opencode/refill-r2-1fGpUU/repo/.tmp/opencode-host-daily-3114767
+
+DAILY_PICK date=2026-12-19 model=free-a reason=untested last_test=none candidates=5 eligible=3 untested=3 group=1 new=yes
+: expected +0 to be 3 // Object.is equality
+
+- Expected
++ Received
+
+- 3
++ 0
+
+ ❯ schedule-tests/daily-pick-refill-r2.test.ts:282:74
+    280|   caseOf("R1b missing quota tool refuses all batches", f => {
+    281|     const r = cronJob(f, {}, { BENCH_DAILY_RA_QUOTA_BIN: join(f.root, …
+    282|     expect(r.status, `missing tool must skip\n${r.stdout}\n${r.stderr}…
+       |                                                                          ^
+    283|     expect(batchLines(f)).toEqual([]);
+    284|   });
+ ❯ schedule-tests/daily-pick-refill-r2.test.ts:31:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/14]⎯
+
+ FAIL  schedule-tests/daily-pick-refill-r2.test.ts > daily pick refill r2 (review A F1-F5, F7) > R1c failed quota command refuses all batches
+AssertionError: failed quota must skip
+DAILY START 2026-11-30T05:38:33+07:00
+DAILY OPENCODE_HOME /tmp/opencode/refill-r2-jRook0/repo/.tmp/opencode-host-daily-3115262
+DAILY CATCHUP local=2026-12-19 run_day=no board=2 due=19
+DAILY HEAVY /tmp/opencode/refill-r2-jRook0/bin/fake-heavy.sh
+DAILY GO-GUARD weekly=10 monthly=10
+DAILY GO-GUARD weekly=10 monthly=10
+DAILY GO-GUARD weekly=10 monthly=10
+DAILY GO-GUARD weekly=10 monthly=10
+DAILY RUNNER exit=0
+DAILY RUNS 4
+DAILY PUBLISH skipped
+DAILY END 2026-11-30T05:38:36+07:00
+OPENCODE_HOME CLEANUP stopped=0 path=/tmp/opencode/refill-r2-jRook0/repo/.tmp/opencode-host-daily-3115262
+
+DAILY_PICK date=2026-12-19 model=free-a reason=untested last_test=none candidates=5 eligible=3 untested=3 group=1 new=yes
+: expected +0 to be 3 // Object.is equality
+
+- Expected
++ Received
+
+- 3
++ 0
+
+ ❯ schedule-tests/daily-pick-refill-r2.test.ts:288:74
+    286|   caseOf("R1c failed quota command refuses all batches", f => {
+    287|     const r = cronJob(f, {}, { QUOTA_MODE: "fail" });
+    288|     expect(r.status, `failed quota must skip\n${r.stdout}\n${r.stderr}…
+       |                                                                          ^
+    289|     expect(batchLines(f)).toEqual([]);
+    290|   });
+ ❯ schedule-tests/daily-pick-refill-r2.test.ts:31:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/14]⎯
+
+ FAIL  schedule-tests/daily-pick-refill-r2.test.ts > daily pick refill r2 (review A F1-F5, F7) > R1d malformed marks refuse all batches
+AssertionError: expected [ 'free-a' ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "free-a",
++ ]
+
+ ❯ schedule-tests/daily-pick-refill-r2.test.ts:296:27
+    294|     const r = cronJob(f, {}, {});
+    295|     expect(r.status, `bad marks must skip\n${r.stdout}\n${r.stderr}`).…
+    296|     expect(batchLines(f)).toEqual([]);
+       |                           ^
+    297|   });
+    298|
+ ❯ schedule-tests/daily-pick-refill-r2.test.ts:31:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/14]⎯
+
+ FAIL  schedule-tests/daily-pick-refill-r2.test.ts > daily pick refill r2 (review A F1-F5, F7) > R1e held primary and resume are refused in production
+AssertionError: held primary must not run: expected [ 'free-a' ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "free-a",
++ ]
+
+ ❯ schedule-tests/daily-pick-refill-r2.test.ts:303:56
+    301|     const primary = cronJob(f, held, {});
+    302|     expect(primary.status, `held primary must skip\n${primary.stdout}\…
+    303|     expect(batchLines(f), "held primary must not run").toEqual([]);
+       |                                                        ^
+    304|
+    305|     writeFileSync(f.batchLog, "");
+ ❯ schedule-tests/daily-pick-refill-r2.test.ts:31:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/14]⎯
+
+ FAIL  schedule-tests/daily-pick-refill-r2.test.ts > daily pick refill r2 (review A F1-F5, F7) > R2 incomplete required windows fail closed
+AssertionError: expected +0 to be 3 // Object.is equality
+
+- Expected
++ Received
+
+- 3
++ 0
+
+ ❯ schedule-tests/daily-pick-refill-r2.test.ts:320:22
+    318|     } };
+    319|     const r = check(f, "opencode-go/paid-a", over);
+    320|     expect(r.status).toBe(3);
+       |                      ^
+    321|     expect(checkReason(r)).toBe("missing-window");
+    322|   });
+ ❯ schedule-tests/daily-pick-refill-r2.test.ts:31:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/14]⎯
+
+ FAIL  schedule-tests/daily-pick-refill-r2.test.ts > daily pick refill r2 (review A F1-F5, F7) > R2b status uses the fresh supported read
+AssertionError: expected 'status --json\nstatus --json\nstatus …' to contain 'status --json --fresh'
+
+- Expected
++ Received
+
+- status --json --fresh
++ status --json
++ status --json
++ status --json
++ status --json
++
+
+ ❯ schedule-tests/daily-pick-refill-r2.test.ts:327:19
+    325|     cronJob(f, {}, {});
+    326|     const calls = readFileSync(f.quotaLog, "utf8");
+    327|     expect(calls).toContain("status --json --fresh");
+       |                   ^
+    328|   });
+    329|
+ ❯ schedule-tests/daily-pick-refill-r2.test.ts:31:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/14]⎯
+
+ FAIL  schedule-tests/daily-pick-refill-r2.test.ts > daily pick refill r2 (review A F1-F5, F7) > R3 mismatched and malformed board rows are skipped
+AssertionError: expected 'free-a' to be 'board-b' // Object.is equality
+
+Expected: "board-b"
+Received: "free-a"
+
+ ❯ schedule-tests/daily-pick-refill-r2.test.ts:339:29
+    337|     const r = spawnPick(pickArgs(f, over));
+    338|     expect(r.status, `a valid row must be picked\n${r.stderr}`).toBe(0…
+    339|     expect(picked(r).model).toBe("board-b");
+       |                             ^
+    340|     expect(picked(r).reason).toBe("retest");
+    341|   });
+ ❯ schedule-tests/daily-pick-refill-r2.test.ts:31:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/14]⎯
+
+ FAIL  schedule-tests/daily-pick-refill-r2.test.ts > daily pick refill r2 (review A F1-F5, F7) > R7 a verified free route outranks an eligible paid route
+AssertionError: expected 'untested' to be 'widen' // Object.is equality
+
+Expected: "widen"
+Received: "untested"
+
+ ❯ schedule-tests/daily-pick-refill-r2.test.ts:353:32
+    351|       expect(r.status, `order ${order.join(",")}\n${r.stderr}`).toBe(0…
+    352|       expect(picked(r).model).toBe("free-a");
+    353|       expect(picked(r).reason).toBe("widen");
+       |                                ^
+    354|     }
+    355|   });
+ ❯ schedule-tests/daily-pick-refill-r2.test.ts:31:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/14]⎯
+
+ FAIL  schedule-tests/daily-pick-refill-r2.test.ts > daily pick refill r2 (review A F1-F5, F7) > R4b run listing separates providers with the same model id
+AssertionError: expected [] to deeply equal [ 'a-same-id-2026w52-r1' ]
+
+- Expected
++ Received
+
+- [
+-   "a-same-id-2026w52-r1",
+- ]
++ []
+
+ ❯ schedule-tests/daily-pick-refill-r2.test.ts:377:35
+    375|     const go = spawnPick(["--day-runs", "opencode-go/same-id", "--week…
+    376|       "--runs-root", f.runs, "--pricing", f.pricing]);
+    377|     expect(JSON.parse(go.stdout)).toEqual(["a-same-id-2026w52-r1"]);
+       |                                   ^
+    378|     const ark = spawnPick(["--day-runs", "volcengine-agent-plan/same-i…
+    379|       "--runs-root", f.runs, "--pricing", f.pricing]);
+ ❯ schedule-tests/daily-pick-refill-r2.test.ts:31:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/14]⎯
+
+ FAIL  schedule-tests/daily-pick-refill-r2.test.ts > daily pick refill r2 (review A F1-F5, F7) > R4c a malformed reason is refused before any batch
+AssertionError: a reason with no route must be refused
+DAILY START 2026-11-30T05:38:58+07:00
+
+toolchain: no nvm default alias at /tmp/opencode/refill-r2-kPb0Md/home/.nvm/alias/default
+/tmp/opencode/refill-r2-kPb0Md/repo/harness/cron-daily.sh: line 167: node: command not found
+DAILY FAIL toolchain: invalid date 2026-12-19
+: expected 2 to be 3 // Object.is equality
+
+- Expected
++ Received
+
+- 3
++ 2
+
+ ❯ schedule-tests/daily-pick-refill-r2.test.ts:394:90
+    392|       BENCH_DAILY_QUOTA_CMD: join(f.bin, "numeric.cjs"), BENCH_MEMINFO…
+    393|       BATCH_LOG: f.batchLog }, encoding: "utf8", timeout: 30_000 });
+    394|     expect(r.status, `a reason with no route must be refused\n${r.stdo…
+       |                                                                                          ^
+    395|     expect((r.stdout + r.stderr)).toContain("invalid selection");
+    396|     expect(batchLines(f)).toEqual([]);
+ ❯ schedule-tests/daily-pick-refill-r2.test.ts:31:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/14]⎯
+
+ FAIL  schedule-tests/daily-pick-refill-r2.test.ts > daily pick refill r2 (review A F1-F5, F7) > R5 four batches run when the executor writes a same-week run
+AssertionError: four batches must run
+DAILY START 2026-11-30T05:38:58+07:00
+DAILY OPENCODE_HOME /tmp/opencode/refill-r2-nVI7f5/repo/.tmp/opencode-host-daily-3121064
+DAILY CATCHUP local=2026-12-19 run_day=no board=2 due=19
+DAILY HEAVY /tmp/opencode/refill-r2-nVI7f5/bin/fake-heavy.sh
+DAILY GO-GUARD weekly=10 monthly=10
+DAILY GO-GUARD weekly=10 monthly=10
+DAILY SKIP route ineligible: opencode-go/free-a
+DAILY RUNNER exit=0
+DAILY RUNS 1
+DAILY PUBLISH skipped
+DAILY NOTIFY lending-desk-daily SKIP 2026-12-19 exit=3: go-guard route ineligible: opencode-go/free-a; publish=none rows=1 route=opencode-go/free-a model=free-a new=yes board=2 due=19
+DAILY END 2026-11-30T05:39:03+07:00
+OPENCODE_HOME CLEANUP stopped=0 path=/tmp/opencode/refill-r2-nVI7f5/repo/.tmp/opencode-host-daily-3121064
+
+DAILY_PICK date=2026-12-19 model=free-a reason=untested last_test=none candidates=5 eligible=3 untested=3 group=1 new=yes
+: expected 3 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 3
+
+ ❯ schedule-tests/daily-pick-refill-r2.test.ts:403:73
+    401|     const over: Cfg = { allowedRoutes: ["opencode-go/free-a"] };
+    402|     const r = cronJob(f, over, {});
+    403|     expect(r.status, `four batches must run\n${r.stdout}\n${r.stderr}`…
+       |                                                                         ^
+    404|     expect(batchLines(f)).toEqual(["free-a", "free-a", "free-a", "free…
+    405|   });
+ ❯ schedule-tests/daily-pick-refill-r2.test.ts:31:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/14]⎯
+
+ FAIL  schedule-tests/daily-pick-refill-r2.test.ts > daily pick refill r2 (review A F1-F5, F7) > R5b a partial resume continues its remaining batches
+AssertionError: partial resume must continue
+DAILY START 2026-11-30T05:39:04+07:00
+DAILY OPENCODE_HOME /tmp/opencode/refill-r2-3yRd8M/repo/.tmp/opencode-host-daily-3121914
+DAILY CATCHUP local=2026-12-19 run_day=no board=2 due=19
+DAILY HEAVY /tmp/opencode/refill-r2-3yRd8M/bin/fake-heavy.sh
+DAILY GO-GUARD weekly=10 monthly=10
+DAILY GO-GUARD weekly=10 monthly=10
+DAILY SKIP route ineligible: opencode-go/free-a
+DAILY RUNNER exit=0
+DAILY RUNS 1
+DAILY PUBLISH skipped
+DAILY NOTIFY lending-desk-daily SKIP 2026-12-19 exit=3: go-guard route ineligible: opencode-go/free-a; publish=none rows=1 route=opencode-go/free-a model=free-a new=no board=2 due=19
+DAILY END 2026-11-30T05:39:09+07:00
+OPENCODE_HOME CLEANUP stopped=0 path=/tmp/opencode/refill-r2-3yRd8M/repo/.tmp/opencode-host-daily-3121914
+
+DAILY_PICK date=2026-12-19 model=free-a reason=resume
+: expected 3 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 3
+
+ ❯ schedule-tests/daily-pick-refill-r2.test.ts:411:80
+    409|       model: "free-a", route: "opencode-go/free-a" }] };
+    410|     const r = cronJob(f, over, {});
+    411|     expect(r.status, `partial resume must continue\n${r.stdout}\n${r.s…
+       |                                                                                ^
+    412|     expect(batchLines(f)).toHaveLength(4);
+    413|   });
+ ❯ schedule-tests/daily-pick-refill-r2.test.ts:31:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/14]⎯
+
+ FAIL  schedule-tests/daily-pick-refill-r2.test.ts > daily pick refill r2 (review A F1-F5, F7) > R5c an earlier-day same-week duplicate is not admitted
+AssertionError: a same-week run must block admission
+DAILY_PICK date=2026-12-22 model=free-a reason=untested last_test=none candidates=5 eligible=3 untested=3 group=1 new=yes
+: expected +0 to be 3 // Object.is equality
+
+- Expected
++ Received
+
+- 3
++ 0
+
+ ❯ schedule-tests/daily-pick-refill-r2.test.ts:420:75
+    418|     ], date: "2026-12-22" };
+    419|     const r = spawnPick(pickArgs(f, over));
+    420|     expect(r.status, `a same-week run must block admission\n${r.stderr…
+       |                                                                           ^
+    421|     expect(picked(r).reason).toBe("none");
+    422|   });
+ ❯ schedule-tests/daily-pick-refill-r2.test.ts:31:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/14]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  14 failed | 1 passed (15)
+   Start at  05:38:26
+   Duration  44.54s (tests 100%)
+
+JSON report written to /home/daniebo/Desktop/lending-desk-bench/harness/results.json

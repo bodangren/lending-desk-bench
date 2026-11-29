@@ -11,8 +11,9 @@
 //        [--board <benchmark.json>] [--exclude <id1,id2,...>]
 //        [--routes <routes.json>] [--quota <ra-quota-status.json>]
 //        [--marks <ra-quota-marks.json>] [--now <ISO timestamp>]
-//   Check mode (the execution-boundary refresh of cron-daily.sh):
-//     tsx daily-pick.ts --check-route <provider/model> [--catalog ... etc.]
+//   Check mode (the admission and execution refreshes of cron-daily.sh):
+//     tsx daily-pick.ts --check-route <provider/model> --phase admission|execution
+//        [--catalog ... etc.]
 //     Defaults: <repo>/runs, harness/go-pricing.json, <repo>/reports/daily.
 //   Run-list mode:
 //     tsx daily-pick.ts --day-runs <id> --week <YYYYwWW>
@@ -65,7 +66,7 @@ function parseArgs(argv: string[]): Args {
     if (arg === "--catalog" || arg === "--served" || arg === "--date" || arg === "--runs-root"
       || arg === "--pricing" || arg === "--day-dir" || arg === "--day-runs" || arg === "--week"
       || arg === "--board" || arg === "--exclude" || arg === "--routes" || arg === "--quota"
-      || arg === "--marks" || arg === "--now" || arg === "--check-route") {
+      || arg === "--marks" || arg === "--now" || arg === "--check-route" || arg === "--phase") {
       pending = arg.slice(2).replaceAll("-", "_");
       continue;
     }
@@ -145,8 +146,12 @@ function loadBoard(value: string | undefined): Board | null {
   if (!isRecord(parsed)) return board;
   const ranked = Array.isArray(parsed.models) ? parsed.models : [];
   for (const entry of ranked) {
-    if (!isRecord(entry) || typeof entry.id !== "string") continue;
+    if (!isRecord(entry) || typeof entry.id !== "string" || !batchIdentifier(entry.id)) continue;
     const id = entry.id;
+    if (typeof entry.provider_model === "string") {
+      const rowModel = entry.provider_model.slice(entry.provider_model.indexOf("/") + 1);
+      if (rowModel !== id || !batchIdentifier(rowModel)) continue;
+    }
     board.ranked.add(id);
     let date = "0000-00-00";
     const repeats = isRecord(entry.repeats) ? entry.repeats.runs : undefined;
@@ -274,8 +279,14 @@ function runList(args: Args): never {
     if (!isRecord(provenance)) continue;
     const executor = provenance.executor;
     if (!isRecord(executor) || executor.kind !== "opencode") continue;
-    const model = typeof provenance.model === "string" ? resolveGoModelId(provenance.model, pricing) : null;
-    if (model !== args.day_runs) continue;
+    const ref = args.day_runs ?? "";
+    if (ref.includes("/")) {
+      // A full route keeps its provider. Two providers may use one model id.
+      if (provenance.model !== ref) continue;
+    } else {
+      const model = typeof provenance.model === "string" ? resolveGoModelId(provenance.model, pricing) : null;
+      if (model !== ref) continue;
+    }
     if (provenance.arm !== "a" && provenance.arm !== "b") continue;
     if (typeof provenance.track !== "string" || !BENCH_TRACKS.includes(provenance.track as never)) continue;
     const token = WEEK_TOKEN.exec(name);
@@ -292,9 +303,10 @@ function runList(args: Args): never {
 // use it. A route is eligible only when every condition below can be proved
 // from the local read-only inputs. A missing, malformed, or uncertain input
 // leaves the route out; no branch substitutes an unavailable paid route.
-const PAID_GO_HOLD_UNTIL = "2026-12-18";
+const PAID_GO_HOLD_UNTIL = "2026-12-18T20:16:59+07:00";
 const ARK_ROUTE = "volcengine-agent-plan/glm-5.3-flash";
 const VALID_SOURCES = new Set(["free", "quota", "arkcli:agent-plan"]);
+const BATCH_ID = /^[a-z0-9][a-z0-9.-]*$/;
 
 type RefillInput = {
   config: Record<string, unknown> | null;
@@ -314,6 +326,7 @@ type EligCtx = {
   excluded: Set<string>;
   week: string;
   date: string;
+  now: string;
   weeks: Map<string, Set<string>>;
 };
 
@@ -375,6 +388,28 @@ function planInfo(plan: string, config: Record<string, unknown>): { source: stri
   return { source, canonical };
 }
 
+// batch.sh accepts a bare model only in this grammar. A route model outside
+// it cannot be bound to a batch argument, so no branch may select it.
+function batchIdentifier(id: string): boolean {
+  return BATCH_ID.test(id);
+}
+
+// Required windows come from the same rule table the quota tool uses. A
+// strict rule needs every threshold; every rule needs its pace windows.
+// A free source has no windows at all and is verified separately.
+function requiredWindows(plan: string, config: Record<string, unknown>): string[] {
+  const rules = isRecord(config.rules) ? config.rules : {};
+  const table = isRecord(rules[plan]) ? rules[plan] : isRecord(rules.default) ? rules.default : null;
+  if (table === null) return [];
+  const names = new Set<string>();
+  const thresholds = isRecord(table.thresholds) ? table.thresholds : {};
+  for (const name of Object.keys(thresholds)) names.add(name);
+  const pace = isRecord(table.pace) ? table.pace : {};
+  for (const name of Object.keys(pace)) names.add(name);
+  if (names.size === 0) names.add("5h");
+  return [...names];
+}
+
 function markActive(marks: Record<string, unknown>, key: string, now: string): boolean {
   const mark = marks[key];
   if (mark === undefined) return false;
@@ -391,6 +426,7 @@ function routeEligibility(route: string, input: RefillInput, ctx: EligCtx): Elig
   if (!executorSupports(route) || separator < 1) return { ok: false, reason: "unsupported-provider" };
   const provider = route.slice(0, separator);
   const model = route.slice(separator + 1);
+  if (!batchIdentifier(model)) return { ok: false, reason: "bad-model" };
   if (!ctx.served.has(route)) return { ok: false, reason: "not-served" };
   if (!ctx.live.has(model)) return { ok: false, reason: "not-in-catalog" };
   if (provider === "opencode-go") {
@@ -409,7 +445,9 @@ function routeEligibility(route: string, input: RefillInput, ctx: EligCtx): Elig
   if (!VALID_SOURCES.has(info.source)) return { ok: false, reason: "metered-plan" };
   // The paid Go plan stays held until the reset in the PM orders. A verified
   // free source is exempt; a paid route is never a stand-in for a free one.
-  if (info.source === "quota" && info.canonical === "opencode-go" && ctx.date <= PAID_GO_HOLD_UNTIL) {
+  const now = Date.parse(ctx.now);
+  if (info.source === "quota" && info.canonical === "opencode-go"
+    && (!Number.isFinite(now) || now < Date.parse(PAID_GO_HOLD_UNTIL))) {
     return { ok: false, reason: "paid-go-held", plan };
   }
   if (markActive(input.marks, `plan:${plan}`, input.now)
@@ -422,9 +460,25 @@ function routeEligibility(route: string, input: RefillInput, ctx: EligCtx): Elig
   const windows = entry.windows;
   if (!isRecord(windows)) return { ok: false, reason: "no-windows", plan };
   const names = Object.keys(windows);
-  if (names.length === 0) {
-    if (info.source !== "free") return { ok: false, reason: "no-windows", plan };
+  if (info.source === "free") {
+    // A verified free plan may report no windows. Any window it does report
+    // must still be a valid, below-limit reading.
+    for (const name of names) {
+      const window = windows[name];
+      const percent = isRecord(window) ? window.percent : undefined;
+      if (typeof percent !== "number" || !Number.isFinite(percent) || percent < 0 || percent > 100) {
+        return { ok: false, reason: "bad-window", plan };
+      }
+      if (percent >= 80) return { ok: false, reason: "plan-80", plan };
+    }
   } else {
+    for (const name of requiredWindows(plan, input.config)) {
+      const window = windows[name];
+      const percent = isRecord(window) ? window.percent : undefined;
+      if (typeof percent !== "number" || !Number.isFinite(percent) || percent < 0 || percent > 100) {
+        return { ok: false, reason: "missing-window", plan };
+      }
+    }
     for (const name of names) {
       const window = windows[name];
       const percent = isRecord(window) ? window.percent : undefined;
@@ -470,7 +524,7 @@ function widenCandidates(input: RefillInput, ctx: EligCtx): { rows: WidenRow[]; 
   }
   // A verified free route always outranks a paid subscription, even when a
   // paid route appears first in routes.json.
-  picks.sort((a, b) => Number(a.free) - Number(b.free));
+  picks.sort((a, b) => Number(b.free) - Number(a.free));
   return { rows, pick: picks[0] ?? null };
 }
 
@@ -501,7 +555,13 @@ function checkRoute(args: Args): never {
   const base = baseContext(args, date);
   const input = refillInput(args);
   const route = args.check_route ?? "";
-  const verdict = routeEligibility(route, input, base.ctx);
+  // Admission blocks a model with a run in this ISO week. Execution of a
+  // model already admitted must continue through its remaining batches;
+  // cost, plan and marks are still rechecked before each batch.
+  const ctx = args.phase === "execution"
+    ? { ...base.ctx, weeks: new Map<string, Set<string>>() }
+    : base.ctx;
+  const verdict = routeEligibility(route, input, ctx);
   console.log(JSON.stringify({ schema: 1, route, model: route.slice(route.indexOf("/") + 1),
     ok: verdict.ok, reason: verdict.reason, plan: verdict.plan ?? null }));
   console.error(`CHECK_ROUTE route=${route} ok=${verdict.ok ? "yes" : "no"} reason=${verdict.reason}`);
@@ -553,7 +613,8 @@ function baseContext(args: Args, date: string): Base {
   return {
     ctx: {
       board: loadBoard(args.board), live, served, pricing,
-      provider: String(pricing.provider ?? "opencode-go"), excluded, week: isoWeek(date), date, weeks,
+      provider: String(pricing.provider ?? "opencode-go"), excluded, week: isoWeek(date), date,
+      now: args.now ?? "0000-01-01T00:00:00Z", weeks,
     },
     last, today, todayDate: date,
   };
@@ -563,6 +624,8 @@ function selection(args: Args): never {
   const date = parseDay(args.date, "date");
   const { ctx, last, today } = baseContext(args, date);
   const { board, live, served, pricing, provider, excluded, week, weeks } = ctx;
+  const input = refillInput(args);
+  const policyProof = input.config !== null && input.status !== null && input.marks !== null;
   const models = pricing.models;
   // The D26 pick list is active only when the table declares its minimum. A
   // synthetic or older table without the field keeps rule 4 and rule 5.
@@ -574,6 +637,14 @@ function selection(args: Args): never {
   // is empty. The resume keeps the selected route from the record so the job
   // executes the same provider/model it picked (review A F4).
   if (today && excluded.size === 0) {
+    const route = today.route ?? `${provider}/${today.model ?? ""}`;
+    if (policyProof && !routeEligibility(route, input, ctx).ok) {
+      console.log(JSON.stringify({ schema: 1, date, week, model: null, reason: "none",
+        last_test: null, counts: { live: live.size, candidates: 0, eligible: 0, untested: 0 },
+        excluded: { unpriced: [], gone: [], unservable: [], this_week: [] }, order: [] }));
+      console.error(`DAILY_PICK date=${date} model=none reason=none`);
+      process.exit(3);
+    }
     const resume: Record<string, unknown> = { schema: 1, date, week, model: today.model, reason: "resume" };
     if (today.route !== undefined) resume.route = today.route;
     console.log(JSON.stringify(resume));
@@ -587,6 +658,13 @@ function selection(args: Args): never {
   const gone = Object.keys(models).filter((id) => !live.has(id)).sort(byteOrder);
   const priced = liveIds.filter((id) => models[id] && served.has(`${provider}/${id}`)).sort(byteOrder);
   const unservable = liveIds.filter((id) => models[id] && !served.has(`${provider}/${id}`)).sort(byteOrder);
+  // When full policy inputs are present, the existing primary path uses the
+  // same eligible-route proof as the refill paths. Production always passes
+  // them; older synthetic tables without inputs keep their original contract.
+  const proofCtx = { ...ctx, excluded: new Set<string>() };
+  const admissible = policyProof
+    ? priced.filter((id) => routeEligibility(`${provider}/${id}`, input, proofCtx).ok)
+    : priced;
   const requests = (id: string): number => {
     const value = models[id]?.requests_per_month;
     return typeof value === "number" && Number.isFinite(value) ? value : 0;
@@ -611,7 +689,7 @@ function selection(args: Args): never {
     // Rule 4 and rule 5 stay apart. An untested candidate has no run at all,
     // so it has no last test date. A tested candidate whose run id has no week
     // token has the zero date. That candidate competes in the stalest set only.
-    const candidates = priced;
+    const candidates = admissible;
     const thisWeek = candidates.filter((id) => weeks.get(id)?.has(week)).sort(byteOrder);
     const eligible = candidates.filter((id) => !weeks.get(id)?.has(week) && !excluded.has(id));
     const untested = eligible.filter((id) => !last.has(id));
@@ -692,7 +770,7 @@ function selection(args: Args): never {
     return byteOrder(a, b);
   };
 
-  const candidates = priced.filter((id) => onList(id) && onHighUse(id));
+  const candidates = admissible.filter((id) => onList(id) && onHighUse(id));
   const thisWeek = candidates.filter((id) => weeks.get(id)?.has(week)).sort(byteOrder);
   // Newness of D26: not in `models[].id` of the board. A history model counts
   // as new. Without the board flag every list candidate counts as new.
@@ -710,7 +788,6 @@ function selection(args: Args): never {
   // The refill branches run only when the high-use list has no new model.
   // Both use the same fail-closed eligibility rule as the execution check.
   const listPick = eligible[0] ?? null;
-  const input = refillInput(args);
   const refill = listPick === null ? widenCandidates(input, ctx) : { rows: [], pick: null };
   const widen = refill.rows;
   const widenPick = refill.pick;

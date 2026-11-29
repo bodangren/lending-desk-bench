@@ -1,0 +1,4 @@
+daily-pick-refill-r2 rc=0  Test Files  1 passed (1)       Tests  15 passed (15) 
+daily-pick-refill-guard rc=0  Test Files  1 passed (1)       Tests  13 passed (13) 
+daily-pick-refill rc=0  Test Files  1 passed (1)       Tests  10 passed (10) 
+daily-pick-board rc=0  Test Files  1 passed (1)       Tests  14 passed (14) 
