@@ -138,5 +138,22 @@ Purpose: upgrade the harness test runner while the model-visible fixture stays o
   tt-b-deepseek-v4-1-flash-2026w43-r1 | tests | 98
   tt-b-mimo-v2-5-2026w43-r1 | tests | 91.6
   tt-b-muse-spark-1-2-contributor-2026w43-r1 | tests | 93.9
+  Regrade record, block 1 (run id | old total | new total | valid). Old total: newest `artifacts.prev-*/score.json`. New total: `artifacts/score.json`. Regraded 2026-11-29 11:46 to 12:18, no model call.
+  a-hungerg-free-2026w48-r3 | 96.2 | 96.2 | true
+  a-hy4-flash-free-2026w48-r3 | 91.1 | 91.1 | true
+  a-mimo-v2-6-pro-2026w48-r3 | 96.2 | 96.2 | true
+  b-hungerg-free-2026w48-r3 | 100 | 100 | true
+  b-hy4-flash-free-2026w48-r3 | 98.7 | 98.7 | true
+  b-mimo-v2-6-pro-2026w48-r3 | 98.5 | 98.5 | true
+  a-hungerg-free-2026w48-r2 | 96.2 | 96.2 | true
+  a-hy4-flash-free-2026w48-r2 | 96 | 96 | true
+  a-mimo-v2-6-pro-2026w48-r2 | 96.2 | 96.2 | true
+  b-hungerg-free-2026w48-r2 | 100 | 100 | true
+  b-hy4-flash-free-2026w48-r2 | 98.7 | 98.7 | true
+  b-mimo-v2-6-pro-2026w48-r2 | 100 | 100 | true
+  a-hungerg-free-2026w48-r1 | 94.8 | 94.8 | true
+  a-hy4-flash-free-2026w48-r1 | 93.8 | 93.8 | true
+  a-mimo-v2-6-pro-2026w48-r1 | 95 | 95 | true
+  Block 1 result: OK 15, FAIL 0, SKIP 0. No total changed.
 - [ ] 1.6 Export and publish (part B).
 - [ ] 1.7 Report to the PM (part B).
