@@ -189,5 +189,22 @@ Purpose: upgrade the harness test runner while the model-visible fixture stays o
   a-mimo-v2-6-flash-2026w46-r3 | 96.2 | 96.2 | true | OK
   a-muse-spark-1-3-contributor-2026w46-r3 | 94.7 | 94.7 | true | OK
   Block 3 result: OK 15, FAIL 0, SKIP 0. Totals changed: none.
+  Regrade record, block 4 (run id | old total | new total | valid | status).
+  b-glm-5-3-flash-2026w46-r3 | 98.7 | 98.7 | true | OK
+  b-mimo-v2-6-flash-2026w46-r3 | 97.3 | 97.3 | true | OK
+  b-muse-spark-1-3-contributor-2026w46-r3 | 94.8 | 94.8 | true | OK
+  a-glm-5-3-flash-2026w46-r2 | 92.3 | 92.3 | true | OK
+  a-mimo-v2-6-flash-2026w46-r2 | 93.7 | 93.7 | true | OK
+  a-muse-spark-1-3-contributor-2026w46-r2 | 94.8 | 93.7 | true | OK
+  b-glm-5-3-flash-2026w46-r2 | 94.8 | 94.8 | true | OK
+  b-mimo-v2-6-flash-2026w46-r2 | 98.7 | 98.7 | true | OK
+  b-muse-spark-1-3-contributor-2026w46-r2 | 97.2 | 97.2 | true | OK
+  a-glm-5-3-flash-2026w46-r1 | 92.4 | 92.4 | true | OK
+  a-mimo-v2-6-flash-2026w46-r1 | 96.2 | 96.2 | true | OK
+  a-muse-spark-1-3-contributor-2026w46-r1 | 94.8 | 94.8 | true | OK
+  b-glm-5-3-flash-2026w46-r1 | 94.9 | 94.9 | true | OK
+  b-mimo-v2-6-flash-2026w46-r1 | 98.7 | 98.7 | true | OK
+  b-muse-spark-1-3-contributor-2026w46-r1 | 97.2 | 97.2 | true | OK
+  Block 4 result: OK 15, FAIL 0, SKIP 0. Totals changed: a-muse-spark-1-3-contributor-2026w46-r2 94.8 -> 93.7.
 - [ ] 1.6 Export and publish (part B).
 - [ ] 1.7 Report to the PM (part B).
