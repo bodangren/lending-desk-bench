@@ -129,7 +129,7 @@ Run in the worktree. Red commits on the branch `rigor-a-h`.
 
 Run in the worktree. Green commits on the branch `rigor-a-h`.
 
-- [x] 3.1 `G.body-shape` in `harness/tests/api/loans.test.ts` (test
+- [x] 3.1 `G.body-shape` in `harness/tests/api/loans.test.ts` (test eb55918
   strategy section 5.2). eb55918
   - Result: Red fix de43ad3 (option A) excludes the scenario specs from
     `mainPass` before it computes `lastMain`. The targeted command exits 0:
@@ -141,7 +141,7 @@ Run in the worktree. Green commits on the branch `rigor-a-h`.
     Its `api-raw.json` holds `{"title":"G.body-shape","status":"passed"}`.
     Full log: `measure/runs/rigor_a_h/canary-g2-b.log`.
   - Verify: `CANARY build reference` passes, and its `api-raw.json` holds `G.body-shape` as passed. Result: pass, quoted above.
-- [x] 3.2 The four browser tests in `harness/tests/e2e/scenarios.spec.ts`,
+- [x] 3.2 The four browser tests in `harness/tests/e2e/scenarios.spec.ts`, eb55918
   with helpers and the parser of section 6 in
   `harness/tests/e2e/_scenario.ts` (test strategy sections 4 to 6). eb55918
   - Result: the same canary's `e2e-raw.json` holds `F.return-race`,
@@ -158,7 +158,7 @@ Run in the worktree. Green commits on the branch `rigor-a-h`.
     Evidence: `runs/canary-rigor-reference-g2-b/artifacts/e2e-raw.json` holds
     58 specs with all four browser criteria passed. Review A audits this.
   - Verify: `CANARY build reference` passes, and its `e2e-raw.json` holds `F.return-race`, `D.history-rows`, `C.current-store`, and `E.return-retry` as passed. Result: pass, quoted above.
-- [x] 3.3 Registry. Add the 5 entries to `CRITERIA` (tier 1), the 5
+- [x] 3.3 Registry. Add the 5 entries to `CRITERIA` (tier 1), the 5 eb55918
   `scenario:` derivations to `UNMAPPED_CRITERIA`, and the 5 controls of
   test strategy section 9 to `SENSITIVITY_CONTROLS`. Add the section
   `### Scenario criteria` and its subsection `#### Admission rule` to
@@ -249,7 +249,7 @@ Run in the worktree. Green commits on the branch `rigor-a-h`.
   - Result: `NFR6_CHECK` on the paired file prints `NFR6 base_median_s=102.1 new_median_s=122.2 ratio=1.1969 verdict=fail`. The new suite exceeds the 10% budget by about 20 points under paired conditions. Full logs: `measure/runs/rigor_a_h/paired-canaries.log` and `measure/runs/rigor_a_h/grade-time-paired-raw.log`.
   - Result: amendment A2 (orchestrator 2026-11-29) accepts the paired cost and sets the NFR-6 limit to 1.25 times the base median. The updated `NFR6_CHECK` on the paired file exits 0 and prints `NFR6 base_median_s=102.1 new_median_s=122.2 ratio=1.1969 verdict=pass`. The limit and method are recorded in `spec.md` and `test-strategy.md`. The PM can reverse the decision.
   - Verify: `NFR6_CHECK` exits 0 and prints `NFR6 base_median_s=<x.x> new_median_s=<x.x> ratio=<x.xxxx> verdict=pass` (spec NFR-6, as amended). Result: pass, quoted above.
-- [x] 3.6 Sweep script `harness/corpus-sweep.ts` (spec FR-4, test strategy
+- [x] 3.6 Sweep script `harness/corpus-sweep.ts` (spec FR-4, test strategy eb55918
   section 8). It calls `deriveScoreMetrics` for new completion and never
   copies the formula. eb55918
   - Result: `cd harness && BENCH_META=1 npx vitest run tests/meta/corpus-sweep.test.ts --maxWorkers=1` exits 0 with `Test Files 1 passed (1)`, `Tests 9 passed (9)`.
