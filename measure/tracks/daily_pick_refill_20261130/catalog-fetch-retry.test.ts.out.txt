@@ -1,0 +1,11 @@
+
+ RUN  v5.1.2 /home/daniebo/Desktop/lending-desk-bench/harness
+
+ ✓ schedule-tests/catalog-fetch-retry.test.ts (5 tests) 13ms
+
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Start at  01:51:05
+   Duration  121ms (tests 36%, import 33%, transform 20%, worker 11%)
+
+JSON report written to /home/daniebo/Desktop/lending-desk-bench/harness/results.json

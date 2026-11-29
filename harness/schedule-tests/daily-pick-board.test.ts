@@ -248,13 +248,29 @@ describe("daily pick board order", () => {
       .toBe(labeled(oracle, "PICK_ORACLE ").replace(/^PICK_ORACLE /, ""));
   });
 
-  caseOf("P6 no new model gives exit 3", f => {
+  // PM order 2026-11-30: an exhausted high-use list re-tests the oldest board
+  // entry. The old exit-3 case below covers the night when both branches are
+  // empty: no eligible model and no board entry.
+  caseOf("P6 no new model re-tests the oldest board entry", f => {
     writeListPricing(f, [{ id: "ranked-model", rpm: 999999, order: 1 }]);
     writeLive(f, ["ranked-model"]);
     writeBoard(f, ["ranked-model"], []);
     const ts = runTs(f, f.board);
+    expect(ts.status, `the refill must pick a model\n${ts.stderr}`).toBe(0);
+    const output = JSON.parse(ts.stdout) as { model: string | null; reason: string; route: string };
+    expect(output.model, "the re-test must name the board model").toBe("ranked-model");
+    expect(output.reason, "the re-test reason must be labelled").toBe("retest");
+    expect(output.route, "the re-test must keep the board route").toBe("opencode-go/ranked-model");
+    expect(labeled(ts, "DAILY_PICK ", "stderr")).toContain("reason=retest");
+  });
+
+  caseOf("P6b no model and no board entry still gives exit 3", f => {
+    writeListPricing(f, [{ id: "under-limit-model", rpm: 5000, order: 1 }]);
+    writeLive(f, ["under-limit-model"]);
+    writeBoard(f, [], []);
+    const ts = runTs(f, f.board);
     const oracle = runOracle(f, f.board);
-    expect(ts.status, `${D26}: a night with no new model must exit 3\n${ts.stderr}`).toBe(3);
+    expect(ts.status, `a night with no model and no board must exit 3\n${ts.stderr}`).toBe(3);
     expect(oracle.status, `${D26}: the oracle must exit 3\n${oracle.stderr}`).toBe(3);
     const output = JSON.parse(ts.stdout) as { model: string | null };
     expect(output.model, `${D26}: the output must name no model`).toBeNull();

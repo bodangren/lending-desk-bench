@@ -1,0 +1,237 @@
+{
+  "kimi-for-coding": {
+    "state": "WAIT",
+    "windows": {
+      "5h": {
+        "percent": 83.43,
+        "reset_ms": 1795981578000
+      },
+      "weekly": {
+        "percent": 45.17,
+        "reset_ms": 1796471178000
+      }
+    },
+    "reason": "5h 83.4 >= 70%"
+  },
+  "xai": {
+    "state": "UNKNOWN",
+    "windows": {},
+    "reason": "no data"
+  },
+  "minimax-cn-coding-plan": {
+    "state": "GO",
+    "windows": {
+      "5h": {
+        "percent": 7.0,
+        "reset_ms": 1795986000000
+      },
+      "weekly": {
+        "percent": 1.0,
+        "reset_ms": 1796572800000
+      }
+    },
+    "reason": ""
+  },
+  "opencode-go": {
+    "state": "WAIT",
+    "windows": {
+      "5h": {
+        "percent": 2.8320402083333334,
+        "reset_ms": 1795980936000
+      },
+      "weekly": {
+        "percent": 60.11429236666667,
+        "reset_ms": 1795996800000
+      },
+      "monthly": {
+        "percent": 75.5331438875,
+        "reset_ms": 1797599819000
+      }
+    },
+    "reason": "monthly 75.5% >= pace 37.4% (day 11.2 of 30)",
+    "pace": {
+      "monthly": 37.44057708333333
+    },
+    "paceEven": {
+      "monthly": 37.44057708333333
+    },
+    "paceElapsed": {
+      "monthly": 11.232173125
+    }
+  },
+  "codex": {
+    "state": "GO",
+    "windows": {
+      "5h": {
+        "percent": 0.0,
+        "reset_ms": null
+      },
+      "weekly": {
+        "percent": 71.0,
+        "reset_ms": 1796154058000
+      }
+    },
+    "reason": ""
+  },
+  "claude": {
+    "state": "GO",
+    "windows": {
+      "5h": {
+        "percent": 0.0,
+        "reset_ms": null
+      },
+      "7d": {
+        "percent": 92.0,
+        "reset_ms": 1796111999997
+      }
+    },
+    "reason": ""
+  },
+  "deepseek": {
+    "state": "GO",
+    "windows": {},
+    "reason": "",
+    "minBalance": 2,
+    "balance": 40.72,
+    "balanceLabel": "\u00a540.72"
+  },
+  "ark-agent": {
+    "state": "WAIT",
+    "windows": {
+      "5h": {
+        "percent": 0.0,
+        "reset_ms": null
+      },
+      "weekly": {
+        "percent": 0.0,
+        "reset_ms": 1796572800000
+      },
+      "monthly": {
+        "percent": 20.696258099999998,
+        "reset_ms": 1798473599000,
+        "used": 20696.2581,
+        "total": 100000.0
+      }
+    },
+    "reason": "blackout until 04:15",
+    "pace": {
+      "monthly": 3.729891635895838
+    },
+    "paceEven": {
+      "monthly": 3.729891635895838
+    },
+    "paceElapsed": {
+      "monthly": 1.118978680555557
+    }
+  },
+  "codex-light": {
+    "state": "GO",
+    "windows": {
+      "5h": {
+        "percent": 0.0,
+        "reset_ms": null
+      },
+      "weekly": {
+        "percent": 71.0,
+        "reset_ms": 1796154058000
+      }
+    },
+    "reason": ""
+  },
+  "opencode-go-bulk": {
+    "state": "WAIT",
+    "windows": {
+      "5h": {
+        "percent": 2.8320402083333334,
+        "reset_ms": 1795980936000
+      },
+      "weekly": {
+        "percent": 60.11429236666667,
+        "reset_ms": 1795996800000
+      },
+      "monthly": {
+        "percent": 75.5331438875,
+        "reset_ms": 1797599819000
+      }
+    },
+    "reason": "monthly 75.5% >= pace 47.4% (day 11.2 of 30)",
+    "pace": {
+      "monthly": 47.440202677562496
+    },
+    "paceEven": {
+      "monthly": 37.440202677562496
+    },
+    "paceElapsed": {
+      "monthly": 11.232173125
+    }
+  },
+  "claude-light": {
+    "state": "WAIT",
+    "windows": {
+      "5h": {
+        "percent": 0.0,
+        "reset_ms": null
+      },
+      "7d": {
+        "percent": 92.0,
+        "reset_ms": 1796111999997
+      }
+    },
+    "reason": "7d 92 >= 90%"
+  },
+  "nvidia": {
+    "state": "GO",
+    "windows": {},
+    "reason": "free, rate-limited"
+  },
+  "opencode-free-deepseek": {
+    "state": "GO",
+    "windows": {},
+    "reason": "free, rate-limited"
+  },
+  "nvidia-deepseek": {
+    "state": "GO",
+    "windows": {},
+    "reason": "free, rate-limited"
+  },
+  "opencode-free-hy": {
+    "state": "GO",
+    "windows": {},
+    "reason": "free, rate-limited"
+  },
+  "opencode-go-hy-free": {
+    "state": "GO",
+    "windows": {},
+    "reason": "free, rate-limited"
+  },
+  "opencode-free-beam": {
+    "state": "GO",
+    "windows": {},
+    "reason": "free, rate-limited"
+  },
+  "opencode-free-mimo": {
+    "state": "GO",
+    "windows": {},
+    "reason": "free, rate-limited"
+  },
+  "opencode-free-nemotron": {
+    "state": "GO",
+    "windows": {},
+    "reason": "free, rate-limited"
+  },
+  "opencode-go-hungerg-free": {
+    "state": "GO",
+    "windows": {},
+    "reason": "free, rate-limited"
+  },
+  "opencode-go-contributor": {
+    "state": "GO",
+    "windows": {},
+    "reason": "credit, mark to hold"
+  },
+  "opencode-credit": {
+    "state": "GO",
+    "windows": {},
+    "reason": "credit, mark to hold"
+  }
+}

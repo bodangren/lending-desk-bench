@@ -1,0 +1,312 @@
+
+ RUN  v5.1.2 /home/daniebo/Desktop/lending-desk-bench/harness
+
+ ❯ schedule-tests/ingest.test.ts (26 tests | 13 failed) 9043ms
+   ❯ daily real-world ingest (26)
+     × writes the trio with the pinned schema and metric values 81ms
+     ✓ accepts every route in the committed reference 33ms
+     ✓ bounds the route length and the provider-aware segment grammar 32ms
+     × refuses an allowed route beyond the length boundary 75ms
+     × accepts a context suffix and the unknown route 100ms
+     × skips a legacy row and continues with the valid rows 103ms
+     × maps a known legacy route to its canonical route 96ms
+     ✓ associates metrics by the original route before legacy normalization 33ms
+     × succeeds when every outcome row is skipped 79ms
+     × keeps a skipped route out of the public files 101ms
+     × uses the real defaults when path overrides are empty 75ms
+     × replaces an existing output set and keeps the manifest consistent 76ms
+     × stages inside the destination parent and leaves no stage folder 75ms
+     × writes private files with owner-only modes 76ms
+     × tightens owner-only modes on an existing dry-run destination 75ms
+     ✓ refuses a destination that permits group or other access 105ms
+     ✓ a leaking role refuses 97ms
+     ✓ a leaking rating key refuses 98ms
+     ✓ an aa url refuses 71ms
+     × a duplicate aa key gives one fixed diagnostic and no output files 75ms
+     ✓ a leaking allowed route refuses 71ms
+     ✓ --no-commit writes the guide and leaves git HEAD unchanged 2267ms
+     ✓ --no-commit succeeds when every outcome row is skipped 2459ms
+     ✓ resolves every path when called by absolute path from an empty cwd 2171ms
+     ✓ enables the ingest at the daily call and refuses by default 34ms
+     ✓ refuses relative path overrides with a fixed diagnostic 465ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 13 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  schedule-tests/ingest.test.ts > daily real-world ingest > writes the trio with the pinned schema and metric values
+AssertionError: ingest: output path must be private
+
+: expected 2 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 2
+
+ ❯ schedule-tests/ingest.test.ts:197:50
+    195|     const out = join(f.root, "out");
+    196|     const r = runIngest(f, out);
+    197|     expect(r.status, `${r.stdout}\n${r.stderr}`).toBe(0);
+       |                                                  ^
+    198|     expect(sha256(f.db), "the outcomes database is read-only").toBe(be…
+    199|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/13]⎯
+
+ FAIL  schedule-tests/ingest.test.ts > daily real-world ingest > refuses an allowed route beyond the length boundary
+AssertionError: expected 'ingest: output path must be private\n' to be 'ingest: invalid allowedRoutes\n' // Object.is equality
+
+- Expected
++ Received
+
+- ingest: invalid allowedRoutes
++ ingest: output path must be private
+
+
+ ❯ schedule-tests/ingest.test.ts:329:22
+    327|     const r = runIngest(f, out);
+    328|     expect(r.status, `${r.stdout}\n${r.stderr}`).toBe(2);
+    329|     expect(r.stdout).toBe("ingest: invalid allowedRoutes\n");
+       |                      ^
+    330|     expect(existsSync(join(out, `ra-outcomes-${DATE}.json`))).toBe(fal…
+    331|   }, 90_000);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/13]⎯
+
+ FAIL  schedule-tests/ingest.test.ts > daily real-world ingest > accepts a context suffix and the unknown route
+AssertionError: ingest: output path must be private
+
+: expected 2 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 2
+
+ ❯ schedule-tests/ingest.test.ts:341:50
+    339|     const out = join(f.root, "out");
+    340|     const r = runIngest(f, out);
+    341|     expect(r.status, `${r.stdout}\n${r.stderr}`).toBe(0);
+       |                                                  ^
+    342|     const rows = JSON.parse(readFileSync(join(out, `ra-outcomes-${DATE…
+    343|     expect(rows.map((row: any) => row.route)).toContain(CONTEXT_ROUTE);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/13]⎯
+
+ FAIL  schedule-tests/ingest.test.ts > daily real-world ingest > skips a legacy row and continues with the valid rows
+AssertionError: ingest: output path must be private
+
+: expected 2 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 2
+
+ ❯ schedule-tests/ingest.test.ts:352:50
+    350|     const out = join(f.root, "out");
+    351|     const r = runIngest(f, out);
+    352|     expect(r.status, `${r.stdout}\n${r.stderr}`).toBe(0);
+       |                                                  ^
+    353|     const rows = JSON.parse(readFileSync(join(out, `ra-outcomes-${DATE…
+    354|     expect(rows.map((row: any) => row.route)).toContain(NOTE_ROUTE);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/13]⎯
+
+ FAIL  schedule-tests/ingest.test.ts > daily real-world ingest > maps a known legacy route to its canonical route
+AssertionError: ingest: output path must be private
+
+: expected 2 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 2
+
+ ❯ schedule-tests/ingest.test.ts:366:50
+    364|     const out = join(f.root, "out");
+    365|     const r = runIngest(f, out);
+    366|     expect(r.status, `${r.stdout}\n${r.stderr}`).toBe(0);
+       |                                                  ^
+    367|     const rows = JSON.parse(readFileSync(join(out, `ra-outcomes-${DATE…
+    368|     const routes = rows.map((row: any) => row.route);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/13]⎯
+
+ FAIL  schedule-tests/ingest.test.ts > daily real-world ingest > succeeds when every outcome row is skipped
+AssertionError: ingest: output path must be private
+
+: expected 2 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 2
+
+ ❯ schedule-tests/ingest.test.ts:423:50
+    421|     const out = join(f.root, "out");
+    422|     const r = runIngest(f, out);
+    423|     expect(r.status, `${r.stdout}\n${r.stderr}`).toBe(0);
+       |                                                  ^
+    424|     expect(JSON.parse(readFileSync(join(out, `ra-outcomes-${DATE}.json…
+    425|     expect(readFileSync(join(out, `ingest-${DATE}.log`), "utf8")).toBe(
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/13]⎯
+
+ FAIL  schedule-tests/ingest.test.ts > daily real-world ingest > keeps a skipped route out of the public files
+AssertionError: ingest: output path must be private
+
+: expected 2 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 2
+
+ ❯ schedule-tests/ingest.test.ts:434:50
+    432|     const out = join(f.root, "out");
+    433|     const r = runIngest(f, out);
+    434|     expect(r.status, `${r.stdout}\n${r.stderr}`).toBe(0);
+       |                                                  ^
+    435|     const publicOut = join(f.root, "public");
+    436|     const render = spawnSync(TSX,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/13]⎯
+
+ FAIL  schedule-tests/ingest.test.ts > daily real-world ingest > uses the real defaults when path overrides are empty
+AssertionError: ingest: output path must be private
+
+: expected 2 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 2
+
+ ❯ schedule-tests/ingest.test.ts:463:50
+    461|       RA_QUOTA_OUTCOMES: "", OUTCOMES_OPENCODE_DB: "", TASK_COST_DB: "…
+    462|     });
+    463|     expect(r.status, `${r.stdout}\n${r.stderr}`).toBe(0);
+       |                                                  ^
+    464|     expect(existsSync(join(out, `ra-outcomes-${DATE}.json`))).toBe(tru…
+    465|   }, 90_000);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/13]⎯
+
+ FAIL  schedule-tests/ingest.test.ts > daily real-world ingest > replaces an existing output set and keeps the manifest consistent
+AssertionError: ingest: output path must be private
+
+: expected 2 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 2
+
+ ❯ schedule-tests/ingest.test.ts:471:62
+    469|     const out = join(f.root, "out");
+    470|     const first = runIngest(f, out);
+    471|     expect(first.status, `${first.stdout}\n${first.stderr}`).toBe(0);
+       |                                                              ^
+    472|     const before = sha256(join(out, `ra-outcomes-${DATE}.json`));
+    473|     const firstManifest = readFileSync(join(out, `MANIFEST-${DATE}.txt…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/13]⎯
+
+ FAIL  schedule-tests/ingest.test.ts > daily real-world ingest > stages inside the destination parent and leaves no stage folder
+AssertionError: ingest: output path must be private
+
+: expected 2 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 2
+
+ ❯ schedule-tests/ingest.test.ts:498:53
+    496|     const report = join(f.root, "stage.txt");
+    497|     const ok = runIngestFull(f, out, { INGEST_STAGE_REPORT: report });
+    498|     expect(ok.status, `${ok.stdout}\n${ok.stderr}`).toBe(0);
+       |                                                     ^
+    499|     expect(existsSync(report), "the stage-report override is gone").to…
+    500|     expect(readdirSync(f.root).filter((name) => name.startsWith(".inge…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/13]⎯
+
+ FAIL  schedule-tests/ingest.test.ts > daily real-world ingest > writes private files with owner-only modes
+AssertionError: ingest: output path must be private
+
+: expected 2 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 2
+
+ ❯ schedule-tests/ingest.test.ts:518:50
+    516|     const out = join(f.root, "out");
+    517|     const r = runIngestFull(f, out);
+    518|     expect(r.status, `${r.stdout}\n${r.stderr}`).toBe(0);
+       |                                                  ^
+    519|     expect(statSync(out).mode & 0o777, "the destination is 0700").toBe…
+    520|     const names = readdirSync(out);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/13]⎯
+
+ FAIL  schedule-tests/ingest.test.ts > daily real-world ingest > tightens owner-only modes on an existing dry-run destination
+AssertionError: ingest: output path must be private
+
+: expected 2 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 2
+
+ ❯ schedule-tests/ingest.test.ts:536:50
+    534|     chmodSync(stale, 0o644);
+    535|     const r = runIngest(f, out);
+    536|     expect(r.status, `${r.stdout}\n${r.stderr}`).toBe(0);
+       |                                                  ^
+    537|     expect(statSync(stale).mode & 0o777, "the existing file becomes 06…
+    538|     for (const name of readdirSync(out)) {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/13]⎯
+
+ FAIL  schedule-tests/ingest.test.ts > daily real-world ingest > a duplicate aa key gives one fixed diagnostic and no output files
+AssertionError: top: fixed diagnostic: expected 'ingest: output path must be private\n' to be 'ingest: aa reliability duplicate key\n' // Object.is equality
+
+- Expected
++ Received
+
+- ingest: aa reliability duplicate key
++ ingest: output path must be private
+
+
+ ❯ schedule-tests/ingest.test.ts:577:52
+    575|       const r = runIngest(f, out);
+    576|       expect(r.status, `${tag}: ${r.stdout}\n${r.stderr}`).toBe(2);
+    577|       expect(r.stdout, `${tag}: fixed diagnostic`).toBe(
+       |                                                    ^
+    578|         "ingest: aa reliability duplicate key\n");
+    579|       expect(r.stdout + r.stderr, `${tag}: no key text`).not.toContain…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/13]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  13 failed | 13 passed (26)
+   Start at  02:08:14
+   Duration  9.15s (tests 100%)
+
+JSON report written to /home/daniebo/Desktop/lending-desk-bench/harness/results.json

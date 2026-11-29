@@ -19,7 +19,8 @@
 # BENCH_DAILY_BATCH, BENCH_DAILY_POST, BENCH_DAILY_SELECT,
 # BENCH_DAILY_NOTIFY_CMD, BENCH_DAILY_PM_CONFIG, BENCH_DAILY_CGROUP_FILE, and
 # BENCH_DAILY_NOTIFY_LIVE, BENCH_DAILY_ROUTES_CONFIG, and
-# BENCH_DAILY_RA_QUOTA_BIN (the local read-only quota tool). BENCH_DAILY_NOTIFY_CMD names an executable. The job
+# BENCH_DAILY_RA_QUOTA_BIN (the local read-only quota tool).
+# BENCH_DAILY_NOTIFY_CMD names an executable. The job
 # runs it with the notice line as its only argument. Without it, the real send
 # runs only in the timer unit (the cgroup file holds lending-desk-daily.service)
 # or with BENCH_DAILY_NOTIFY_LIVE=1, which marks the line HAND (D20).
