@@ -1,0 +1,302 @@
+
+ RUN  v5.1.2 /home/daniebo/Desktop/lending-desk-bench/harness
+
+stdout | schedule-tests/daily-pick-refill.test.ts > daily pick refill > W1 the widened pick is the first eligible route not on the board
+=== W1 the widened pick is the first eligible route not on the board ===
+
+stdout | schedule-tests/daily-pick-refill.test.ts > daily pick refill > W2 a pin is used after every allowed route is skipped
+=== W2 a pin is used after every allowed route is skipped ===
+
+stdout | schedule-tests/daily-pick-refill.test.ts > daily pick refill > W3 an unreadable routes.json gives an empty widen and a retest
+=== W3 an unreadable routes.json gives an empty widen and a retest ===
+
+stdout | schedule-tests/daily-pick-refill.test.ts > daily pick refill > W4 an empty widen re-tests the oldest board entry with reason=retest
+=== W4 an empty widen re-tests the oldest board entry with reason=retest ===
+
+stdout | schedule-tests/daily-pick-refill.test.ts > daily pick refill > W5 a night with no board and no routes still skips
+=== W5 a night with no board and no routes still skips ===
+
+stdout | schedule-tests/daily-pick-refill.test.ts > daily pick refill > W6 the go-guard still refuses a widened pick over the cost limit
+=== W6 the go-guard still refuses a widened pick over the cost limit ===
+
+stdout | schedule-tests/daily-pick-refill.test.ts > daily pick refill > W7 cron-daily accepts widen and retest but refuses another non-high-use pick
+=== W7 cron-daily accepts widen and retest but refuses another non-high-use pick ===
+
+stdout | schedule-tests/daily-pick-refill.test.ts > daily pick refill > W8 a mismatched route or reason is refused before any batch
+=== W8 a mismatched route or reason is refused before any batch ===
+
+stdout | schedule-tests/daily-pick-refill.test.ts > daily pick refill > W9 the selected route binds to both batch calls
+=== W9 the selected route binds to both batch calls ===
+
+stdout | schedule-tests/daily-pick-refill.test.ts > daily pick refill > W10 a route that loses eligibility before the batch is skipped
+=== W10 a route that loses eligibility before the batch is skipped ===
+
+stdout | schedule-tests/daily-pick-refill.test.ts
+FAIL: W1 the widened pick is the first eligible route not on the board: the pick must succeed
+DAILY_PICK date=2026-11-30 model=none reason=none last_test=none candidates=1 eligible=0 untested=0
+: expected 3 to be +0 // Object.is equality
+FAIL: W2 a pin is used after every allowed route is skipped: the pick must succeed
+DAILY_PICK date=2026-11-30 model=none reason=none last_test=none candidates=1 eligible=0 untested=0
+: expected 3 to be +0 // Object.is equality
+FAIL: W3 an unreadable routes.json gives an empty widen and a retest: the retest must succeed
+DAILY_PICK date=2026-11-30 model=none reason=none last_test=none candidates=1 eligible=0 untested=0
+: expected 3 to be +0 // Object.is equality
+FAIL: W4 an empty widen re-tests the oldest board entry with reason=retest: the retest must succeed
+DAILY_PICK date=2026-11-30 model=none reason=none last_test=none candidates=1 eligible=0 untested=0
+: expected 3 to be +0 // Object.is equality
+PASS: W5 a night with no board and no routes still skips
+PASS: W6 the go-guard still refuses a widened pick over the cost limit
+PASS: W7 cron-daily accepts widen and retest but refuses another non-high-use pick
+FAIL: W8 a mismatched route or reason is refused before any batch: a mismatched route must be refused
+DAILY START 2026-11-30T03:51:20+07:00
+DAILY OPENCODE_HOME /tmp/opencode/daily-pick-refill-ln4zJA/repo/.tmp/opencode-host-daily-2204728
+DAILY CATCHUP local=2026-11-30 run_day=no board=3 due=14
+DAILY HEAVY skipped: test
+DAILY GO-GUARD weekly=10 monthly=10
+DAILY GO-GUARD weekly=10 monthly=10
+DAILY GO-GUARD weekly=10 monthly=10
+DAILY GO-GUARD weekly=10 monthly=10
+DAILY RUNNER exit=0
+DAILY RUNS 4
+DAILY PUBLISH skipped
+DAILY END 2026-11-30T03:51:22+07:00
+OPENCODE_HOME CLEANUP stopped=0 path=/tmp/opencode/daily-pick-refill-ln4zJA/repo/.tmp/opencode-host-daily-2204728
+
+DAILY_PICK date=2026-11-30 model=widen-first reason=widen route=opencode-go/other-model last_test=none candidates=1 eligible=0 untested=0
+: expected +0 to be 3 // Object.is equality
+FAIL: W9 the selected route binds to both batch calls: an Ark route must run
+DAILY START 2026-11-30T03:51:26+07:00
+DAILY OPENCODE_HOME /tmp/opencode/daily-pick-refill-bYaTK9/repo/.tmp/opencode-host-daily-2205945
+DAILY CATCHUP local=2026-11-30 run_day=no board=3 due=14
+DAILY HEAVY skipped: test
+DAILY GO-GUARD weekly=10 monthly=10
+DAILY GO-GUARD weekly=10 monthly=10
+DAILY GO-GUARD weekly=10 monthly=10
+DAILY GO-GUARD weekly=10 monthly=10
+DAILY RUNNER exit=0
+DAILY RUNS 0
+DAILY PUBLISH none
+DAILY NOTIFY lending-desk-daily FAIL 2026-11-30 exit=1: runs: the runner produced no runs log=reports/cron-daily.log model=glm-5.3-flash
+DAILY END 2026-11-30T03:51:28+07:00
+OPENCODE_HOME CLEANUP stopped=0 path=/tmp/opencode/daily-pick-refill-bYaTK9/repo/.tmp/opencode-host-daily-2205945
+
+DAILY_PICK date=2026-11-30 model=glm-5.3-flash reason=widen route=volcengine-agent-plan/glm-5.3-flash last_test=none candidates=1 eligible=0 untested=0
+DAILY FAIL runs: the runner produced no runs
+: expected 1 to be +0 // Object.is equality
+FAIL: W10 a route that loses eligibility before the batch is skipped: expected 'DAILY START 2026-11-30T03:51:29+07:00…' to contain 'route ineligible'
+=== Total: 10 checks (PASS=3, FAIL=7) ===
+
+ ❯ schedule-tests/daily-pick-refill.test.ts (10 tests | 7 failed) 25567ms
+   ❯ daily pick refill (10)
+     × W1 the widened pick is the first eligible route not on the board 706ms
+     × W2 a pin is used after every allowed route is skipped 721ms
+     × W3 an unreadable routes.json gives an empty widen and a retest 723ms
+     × W4 an empty widen re-tests the oldest board entry with reason=retest 701ms
+     ✓ W5 a night with no board and no routes still skips 695ms
+     ✓ W6 the go-guard still refuses a widened pick over the cost limit 2469ms
+     ✓ W7 cron-daily accepts widen and retest but refuses another non-high-use pick 8501ms
+     × W8 a mismatched route or reason is refused before any batch 2768ms
+     × W9 the selected route binds to both batch calls 5918ms
+     × W10 a route that loses eligibility before the batch is skipped 2363ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 7 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  schedule-tests/daily-pick-refill.test.ts > daily pick refill > W1 the widened pick is the first eligible route not on the board
+AssertionError: the pick must succeed
+DAILY_PICK date=2026-11-30 model=none reason=none last_test=none candidates=1 eligible=0 untested=0
+: expected 3 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 3
+
+ ❯ schedule-tests/daily-pick-refill.test.ts:278:60
+    276|   caseOf("W1 the widened pick is the first eligible route not on the b…
+    277|     const r = pick(f, { routes: f.routes, quota: f.quota });
+    278|     expect(r.status, `the pick must succeed\n${r.stderr}`).toBe(0);
+       |                                                            ^
+    279|     const out = output(r);
+    280|     expect(out.model).toBe(WIDEN);
+ ❯ schedule-tests/daily-pick-refill.test.ts:33:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/7]⎯
+
+ FAIL  schedule-tests/daily-pick-refill.test.ts > daily pick refill > W2 a pin is used after every allowed route is skipped
+AssertionError: the pick must succeed
+DAILY_PICK date=2026-11-30 model=none reason=none last_test=none candidates=1 eligible=0 untested=0
+: expected 3 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 3
+
+ ❯ schedule-tests/daily-pick-refill.test.ts:296:60
+    294|     writeFileSync(f.routes, JSON.stringify(routes(false), null, 2) + "…
+    295|     const r = pick(f, { routes: f.routes, quota: f.quota });
+    296|     expect(r.status, `the pick must succeed\n${r.stderr}`).toBe(0);
+       |                                                            ^
+    297|     const out = output(r);
+    298|     expect(out.model).toBe("pinned-later");
+ ❯ schedule-tests/daily-pick-refill.test.ts:33:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/7]⎯
+
+ FAIL  schedule-tests/daily-pick-refill.test.ts > daily pick refill > W3 an unreadable routes.json gives an empty widen and a retest
+AssertionError: the retest must succeed
+DAILY_PICK date=2026-11-30 model=none reason=none last_test=none candidates=1 eligible=0 untested=0
+: expected 3 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 3
+
+ ❯ schedule-tests/daily-pick-refill.test.ts:305:62
+    303|   caseOf("W3 an unreadable routes.json gives an empty widen and a rete…
+    304|     const r = pick(f, { routes: join(f.root, "missing-routes.json"), q…
+    305|     expect(r.status, `the retest must succeed\n${r.stderr}`).toBe(0);
+       |                                                              ^
+    306|     const out = output(r);
+    307|     expect(out.reason).toBe("retest");
+ ❯ schedule-tests/daily-pick-refill.test.ts:33:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/7]⎯
+
+ FAIL  schedule-tests/daily-pick-refill.test.ts > daily pick refill > W4 an empty widen re-tests the oldest board entry with reason=retest
+AssertionError: the retest must succeed
+DAILY_PICK date=2026-11-30 model=none reason=none last_test=none candidates=1 eligible=0 untested=0
+: expected 3 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 3
+
+ ❯ schedule-tests/daily-pick-refill.test.ts:321:62
+    319|     }, null, 2) + "\n");
+    320|     const r = pick(f, { routes: f.routes, quota: f.quota });
+    321|     expect(r.status, `the retest must succeed\n${r.stderr}`).toBe(0);
+       |                                                              ^
+    322|     const out = output(r);
+    323|     expect(out.reason).toBe("retest");
+ ❯ schedule-tests/daily-pick-refill.test.ts:33:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/7]⎯
+
+ FAIL  schedule-tests/daily-pick-refill.test.ts > daily pick refill > W8 a mismatched route or reason is refused before any batch
+AssertionError: a mismatched route must be refused
+DAILY START 2026-11-30T03:51:20+07:00
+DAILY OPENCODE_HOME /tmp/opencode/daily-pick-refill-ln4zJA/repo/.tmp/opencode-host-daily-2204728
+DAILY CATCHUP local=2026-11-30 run_day=no board=3 due=14
+DAILY HEAVY skipped: test
+DAILY GO-GUARD weekly=10 monthly=10
+DAILY GO-GUARD weekly=10 monthly=10
+DAILY GO-GUARD weekly=10 monthly=10
+DAILY GO-GUARD weekly=10 monthly=10
+DAILY RUNNER exit=0
+DAILY RUNS 4
+DAILY PUBLISH skipped
+DAILY END 2026-11-30T03:51:22+07:00
+OPENCODE_HOME CLEANUP stopped=0 path=/tmp/opencode/daily-pick-refill-ln4zJA/repo/.tmp/opencode-host-daily-2204728
+
+DAILY_PICK date=2026-11-30 model=widen-first reason=widen route=opencode-go/other-model last_test=none candidates=1 eligible=0 untested=0
+: expected +0 to be 3 // Object.is equality
+
+- Expected
++ Received
+
+- 3
++ 0
+
+ ❯ schedule-tests/daily-pick-refill.test.ts:372:107
+    370|   caseOf("W8 a mismatched route or reason is refused before any batch"…
+    371|     const mismatch = job(f, { PICK_ROUTE: "opencode-go/other-model" });
+    372|     expect(mismatch.status, `a mismatched route must be refused\n${mis…
+       |                                                                                                           ^
+    373|     expect((mismatch.stdout + mismatch.stderr)).toContain("DAILY SKIP …
+    374|     expect(logLines(f.batchLog), "an invalid selection must not reach …
+ ❯ schedule-tests/daily-pick-refill.test.ts:33:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/7]⎯
+
+ FAIL  schedule-tests/daily-pick-refill.test.ts > daily pick refill > W9 the selected route binds to both batch calls
+AssertionError: an Ark route must run
+DAILY START 2026-11-30T03:51:26+07:00
+DAILY OPENCODE_HOME /tmp/opencode/daily-pick-refill-bYaTK9/repo/.tmp/opencode-host-daily-2205945
+DAILY CATCHUP local=2026-11-30 run_day=no board=3 due=14
+DAILY HEAVY skipped: test
+DAILY GO-GUARD weekly=10 monthly=10
+DAILY GO-GUARD weekly=10 monthly=10
+DAILY GO-GUARD weekly=10 monthly=10
+DAILY GO-GUARD weekly=10 monthly=10
+DAILY RUNNER exit=0
+DAILY RUNS 0
+DAILY PUBLISH none
+DAILY NOTIFY lending-desk-daily FAIL 2026-11-30 exit=1: runs: the runner produced no runs log=reports/cron-daily.log model=glm-5.3-flash
+DAILY END 2026-11-30T03:51:28+07:00
+OPENCODE_HOME CLEANUP stopped=0 path=/tmp/opencode/daily-pick-refill-bYaTK9/repo/.tmp/opencode-host-daily-2205945
+
+DAILY_PICK date=2026-11-30 model=glm-5.3-flash reason=widen route=volcengine-agent-plan/glm-5.3-flash last_test=none candidates=1 eligible=0 untested=0
+DAILY FAIL runs: the runner produced no runs
+: expected 1 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 1
+
+ ❯ schedule-tests/daily-pick-refill.test.ts:393:79
+    391|     writeFileSync(f.batchLog, "");
+    392|     const ark = job(f, { PICK_MODEL: "glm-5.3-flash", PICK_ROUTE: "vol…
+    393|     expect(ark.status, `an Ark route must run\n${ark.stdout}\n${ark.st…
+       |                                                                               ^
+    394|     expect(logLines(f.batchLog).map((line) => JSON.parse(line).model))…
+    395|       "volcengine-agent-plan/glm-5.3-flash", "volcengine-agent-plan/gl…
+ ❯ schedule-tests/daily-pick-refill.test.ts:33:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/7]⎯
+
+ FAIL  schedule-tests/daily-pick-refill.test.ts > daily pick refill > W10 a route that loses eligibility before the batch is skipped
+AssertionError: expected 'DAILY START 2026-11-30T03:51:29+07:00…' to contain 'route ineligible'
+
+- Expected
++ Received
+
+- route ineligible
++ DAILY START 2026-11-30T03:51:29+07:00
++ DAILY OPENCODE_HOME /tmp/opencode/daily-pick-refill-ngmh3V/repo/.tmp/opencode-host-daily-2206450
++ DAILY CATCHUP local=2026-11-30 run_day=no board=3 due=14
++ DAILY HEAVY /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh
++ DAILY SKIP no high-use model
++ DAILY PUBLISH none
++ DAILY END 2026-11-30T03:51:30+07:00
++ OPENCODE_HOME CLEANUP stopped=0 path=/tmp/opencode/daily-pick-refill-ngmh3V/repo/.tmp/opencode-host-daily-2206450
++ DAILY NOTIFY lending-desk-daily SKIP 2026-11-30 exit=3: no high-use model; publish=none rows=0 model=none new=no board=3 due=14
++ DAILY_PICK date=2026-11-30 model=none reason=none last_test=none candidates=1 eligible=0 untested=0
++
+
+ ❯ schedule-tests/daily-pick-refill.test.ts:418:35
+    416|     });
+    417|     expect(r.status, `a route that lost eligibility must skip\n${r.std…
+    418|     expect((r.stdout + r.stderr)).toContain("route ineligible");
+       |                                   ^
+    419|     expect(logLines(f.batchLog), "no batch may run after the refresh f…
+    420|   });
+ ❯ schedule-tests/daily-pick-refill.test.ts:33:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/7]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  7 failed | 3 passed (10)
+   Start at  03:51:06
+   Duration  25.74s (tests 100%)
+
+JSON report written to /home/daniebo/Desktop/lending-desk-bench/harness/results.json

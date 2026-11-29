@@ -45,7 +45,7 @@ type Fixture = {
   root: string; home: string; catalog: string; served: string; runs: string; days: string;
   pricing: string; board: string; routes: string; quota: string; repo: string; origin: string; bin: string;
   selector: string; batch: string; notify: string; sink: string; lock: string; meminfo: string;
-  cron: string; selectorLog: string; batchLog: string;
+  cron: string; selectorLog: string; batchLog: string; marks: string;
 };
 type Result = { status: number | null; stdout: string; stderr: string };
 
@@ -76,6 +76,13 @@ function pricing(lowOnly = false): Record<string, unknown> {
       [WIDEN]: { name: WIDEN, api: "openai-completions", high_usage: true, batch: false,
         requests_per_month: 900, page_order: 3, monthly_usage_usd: 0,
         rates: { input: 0, output: 0, cacheRead: 0, cacheWrite: 0 } },
+      "pinned-later": { name: "pinned-later", api: "openai-completions", high_usage: true, batch: false,
+        requests_per_month: 900, page_order: 4, monthly_usage_usd: 0,
+        rates: { input: 0, output: 0, cacheRead: 0, cacheWrite: 0 } },
+      ...Object.fromEntries(["credit", "wait", "hot", "glm-5.3-flash"].map((id) => [id,
+        { name: id, api: "openai-completions", high_usage: true, batch: false,
+          requests_per_month: 900, page_order: 5, monthly_usage_usd: 0,
+          rates: { input: 0, output: 0, cacheRead: 0, cacheWrite: 0 } }])),
       ...(lowOnly ? {} : {
         "on-board": { name: "on-board", api: "openai-completions", high_usage: true, batch: true,
           requests_per_month: 50000, page_order: 2, monthly_usage_usd: 0,
@@ -147,6 +154,7 @@ function fixture(): Fixture {
   const boardPath = join(root, "benchmark.json");
   const routesPath = join(root, "routes.json");
   const quotaPath = join(root, "quota.json");
+  const marksPath = join(root, "marks.json");
   const lock = join(root, "daily.lock");
   const meminfo = join(root, "meminfo");
   const cron = join(repo, "harness/cron-daily.sh");
@@ -158,11 +166,13 @@ function fixture(): Fixture {
   const batchLog = join(root, "batch.log");
   for (const dir of [home, runs, days, join(repo, "harness"), bin]) mkdirSync(dir, { recursive: true });
   writeFileSync(pricingPath, JSON.stringify(pricing(), null, 2) + "\n");
-  writeFileSync(catalog, JSON.stringify({ live: ["on-board", LOW, WIDEN] }) + "\n");
-  writeFileSync(served, `opencode-go/on-board\nopencode-go/${LOW}\nopencode-go/${WIDEN}\n`);
+  const live = ["on-board", LOW, WIDEN, "pinned-later", "credit", "wait", "hot", "glm-5.3-flash"];
+  writeFileSync(catalog, JSON.stringify({ live }) + "\n");
+  writeFileSync(served, live.map((id) => `opencode-go/${id}`).join("\n") + "\n");
   writeFileSync(boardPath, JSON.stringify(board(), null, 2) + "\n");
   writeFileSync(routesPath, JSON.stringify(routes(true), null, 2) + "\n");
   writeFileSync(quotaPath, JSON.stringify(quota(), null, 2) + "\n");
+  writeFileSync(marksPath, JSON.stringify({ marks: {} }, null, 2) + "\n");
   writeFileSync(meminfo, "MemTotal: 16384000 kB\nMemAvailable: 16000000 kB\n");
   mkdirSync(join(repo, "docs/assets/data"), { recursive: true });
   writeFileSync(join(repo, "docs/assets/data/benchmark.json"), JSON.stringify(board(), null, 2) + "\n");
@@ -194,7 +204,8 @@ const path = require('node:path');
 const track = process.env.BENCH_TRACK || 'build';
 const model = process.argv[process.argv.indexOf('--model') + 1];
 fs.appendFileSync(process.env.BATCH_LOG, JSON.stringify({model, track}) + '\\n');
-const artifacts = path.join(process.env.BENCH_RUNS_ROOT, 'a-' + model.replaceAll('.', '-') + '-' + track + '-' + process.env.WEEK + '-r1', 'artifacts');
+const dirModel = model.split('/').pop().replaceAll('.', '-');
+const artifacts = path.join(process.env.BENCH_RUNS_ROOT, 'a-' + dirModel + '-' + track + '-' + process.env.WEEK + '-r1', 'artifacts');
 fs.mkdirSync(artifacts, {recursive:true});
 fs.writeFileSync(path.join(artifacts, 'provenance.json'), JSON.stringify({
   executor: {kind:'opencode'}, model: 'opencode-go/' + model, arm: 'a', track,
@@ -219,13 +230,15 @@ if (process.env.STUB_UPDATE_BOARD === '1') {
   gitRun(["commit", "-q", "-m", "initial"], early);
   gitRun(["push", "-q", "origin", "main"], early);
   return { root, home, catalog, served, runs, days, pricing: pricingPath, board: boardPath, routes: routesPath,
-    quota: quotaPath, repo, origin, bin, selector, batch, notify, sink, lock, meminfo, cron, selectorLog, batchLog };
+    quota: quotaPath, repo, origin, bin, selector, batch, notify, sink, lock, meminfo, cron, selectorLog, batchLog,
+    marks: marksPath };
 }
 
 function pick(f: Fixture, options: { routes?: string; quota?: string; board?: string } = {}): Result {
   const args = [join(HARNESS, "daily-pick.ts"), "--catalog", f.catalog, "--served", f.served,
     "--date", DATE, "--runs-root", f.runs, "--pricing", f.pricing, "--day-dir", f.days,
     "--board", options.board === undefined ? f.board : options.board];
+  args.push("--marks", f.marks, "--now", "2026-11-30T02:00:00+07:00");
   if (options.routes !== undefined) args.push("--routes", options.routes);
   if (options.quota !== undefined) args.push("--quota", options.quota);
   const r = spawnSync(join(HARNESS, "node_modules/.bin/tsx"), args, {
@@ -300,17 +313,16 @@ describe("daily pick refill", () => {
     expect(out.route).toBe("opencode-go/pinned-later");
   });
 
-  caseOf("W3 an unreadable routes.json gives an empty widen and a retest", f => {
+  caseOf("W3 an unreadable routes.json gives a safe skip, not a retest", f => {
     const r = pick(f, { routes: join(f.root, "missing-routes.json"), quota: f.quota });
-    expect(r.status, `the retest must succeed\n${r.stderr}`).toBe(0);
+    expect(r.status, `no proof of eligibility must skip\n${r.stderr}`).toBe(3);
     const out = output(r);
-    expect(out.reason).toBe("retest");
-    expect(out.model).toBe("oldest");
-    expect(out.route).toBe("opencode-go/oldest");
-    expect(r.stderr).toContain("reason=retest");
+    expect(out.reason).toBe("none");
+    expect(out.model).toBe(null);
+    expect(r.stderr).toContain("reason=none");
   });
 
-  caseOf("W4 an empty widen re-tests the oldest board entry with reason=retest", f => {
+  caseOf("W4 an ineligible widen and board skip safely instead of retesting", f => {
     writeFileSync(f.routes, JSON.stringify(routes(false), null, 2) + "\n");
     writeFileSync(f.quota, JSON.stringify({
       "free-plan": { state: "WAIT", windows: { "5h": { percent: 10 } } },
@@ -318,12 +330,10 @@ describe("daily pick refill", () => {
       "hot-plan": { state: "GO", windows: { weekly: { percent: 85 } } },
     }, null, 2) + "\n");
     const r = pick(f, { routes: f.routes, quota: f.quota });
-    expect(r.status, `the retest must succeed\n${r.stderr}`).toBe(0);
+    expect(r.status, `a held plan must not be retested\n${r.stderr}`).toBe(3);
     const out = output(r);
-    expect(out.reason).toBe("retest");
-    expect(out.model).toBe("oldest");
-    expect(out.route).toBe("opencode-go/oldest");
-    expect(out.last_test).toBe("2026-11-08"); // Sunday of 2026w45
+    expect(out.reason).toBe("none");
+    expect(out.model).toBe(null);
     expect((out.widen ?? []).every((row: { decision: string }) => row.decision === "skip")).toBe(true);
   });
 
@@ -365,5 +375,61 @@ describe("daily pick refill", () => {
     expect(refused.status, `another non-high-use pick must be refused\n${refused.stdout}\n${refused.stderr}`).toBe(3);
     expect((refused.stdout + refused.stderr)).toContain(`DAILY SKIP not high-use: ${WIDEN}`);
     expect(logLines(f.batchLog), "a refused pick must not reach the batches").toEqual([]);
+  });
+
+  caseOf("W8 a mismatched route or reason is refused before any batch", f => {
+    const mismatch = job(f, { PICK_ROUTE: "opencode-go/other-model" });
+    expect(mismatch.status, `a mismatched route must be refused\n${mismatch.stdout}\n${mismatch.stderr}`).toBe(3);
+    expect((mismatch.stdout + mismatch.stderr)).toContain("DAILY SKIP invalid selection");
+    expect(logLines(f.batchLog), "an invalid selection must not reach the batches").toEqual([]);
+
+    writeFileSync(f.batchLog, "");
+    const badReason = job(f, { PICK_REASON: "stalest", PICK_MODEL: LOW, PICK_ROUTE: `opencode-go/${LOW}` });
+    expect(badReason.status).toBe(3);
+    expect((badReason.stdout + badReason.stderr)).toContain("not high-use");
+    expect(logLines(f.batchLog)).toEqual([]);
+  });
+
+  caseOf("W9 the selected route binds to both batch calls", f => {
+    const go = job(f);
+    expect(go.status, `an opencode-go pick must run\n${go.stdout}\n${go.stderr}`).toBe(0);
+    expect(logLines(f.batchLog).map((line) => JSON.parse(line).model)).toEqual([
+      WIDEN, WIDEN, WIDEN, WIDEN,
+    ]);
+
+    rmSync(f.sink, { force: true });
+    writeFileSync(f.batchLog, "");
+    const ark = job(f, { BENCH_DAILY_PUBLISH: "1", STUB_UPDATE_BOARD: "1",
+      STUB_BOARD_PATH: join(f.repo, "docs/assets/data/benchmark.json"),
+      PICK_MODEL: "glm-5.3-flash", PICK_ROUTE: "volcengine-agent-plan/glm-5.3-flash" });
+    expect(ark.status, `an Ark route must run\n${ark.stdout}\n${ark.stderr}`).toBe(0);
+    expect(logLines(f.batchLog).map((line) => JSON.parse(line).model)).toEqual([
+      "volcengine-agent-plan/glm-5.3-flash", "volcengine-agent-plan/glm-5.3-flash",
+      "volcengine-agent-plan/glm-5.3-flash", "volcengine-agent-plan/glm-5.3-flash",
+    ]);
+    expect(sinkLines(f)[0]).toContain("route=volcengine-agent-plan/glm-5.3-flash");
+  });
+
+  caseOf("W10 a route that loses eligibility before the batch is skipped", f => {
+    const countFile = join(f.root, "quota-calls.txt");
+    const quotaBin = join(f.root, "stub-ra-quota.cjs");
+    const heavyBin = join(f.root, "stub-heavy.sh");
+    script(heavyBin, "#!/usr/bin/env bash\nexit 0\n");
+    script(quotaBin, `#!/usr/bin/env node
+const fs = require('node:fs');
+const n = fs.existsSync(process.env.COUNT_FILE) ? Number(fs.readFileSync(process.env.COUNT_FILE, 'utf8')) + 1 : 1;
+fs.writeFileSync(process.env.COUNT_FILE, String(n));
+const state = process.env.QUOTA_MODE === 'flip' && n >= 2 ? 'WAIT' : 'GO';
+process.stdout.write(JSON.stringify({ 'free-plan': { state, windows: { '5h': { percent: 10 } } } }));
+`);
+    const r = job(f, {
+      BENCH_DAILY_SELECT: "", VITEST: "", BENCH_DAILY_HEAVY: heavyBin,
+      BENCH_DAILY_ROUTES_CONFIG: f.routes, BENCH_DAILY_RA_QUOTA_BIN: quotaBin,
+      BENCH_DAILY_RA_MARKS: f.marks, BENCH_DAILY_CHECK_NOW: "2026-11-30T02:00:00+07:00",
+      COUNT_FILE: countFile, QUOTA_MODE: "flip",
+    });
+    expect(r.status, `a route that lost eligibility must skip\n${r.stdout}\n${r.stderr}`).toBe(3);
+    expect((r.stdout + r.stderr)).toContain("route ineligible");
+    expect(logLines(f.batchLog), "no batch may run after the refresh fails").toEqual([]);
   });
 });

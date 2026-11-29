@@ -1,0 +1,359 @@
+
+ RUN  v5.1.2 /home/daniebo/Desktop/lending-desk-bench/harness
+
+stdout | schedule-tests/daily-pick-refill-guard.test.ts > daily pick refill guard (review A F1-F5) > G1 unknown, missing, WAIT and MARKED states fail closed
+=== G1 unknown, missing, WAIT and MARKED states fail closed ===
+
+stdout | schedule-tests/daily-pick-refill-guard.test.ts > daily pick refill guard (review A F1-F5) > G2 malformed and out-of-range windows fail closed
+=== G2 malformed and out-of-range windows fail closed ===
+
+stdout | schedule-tests/daily-pick-refill-guard.test.ts > daily pick refill guard (review A F1-F5) > G3 missing plan, missing source and metered or credit sources fail closed
+=== G3 missing plan, missing source and metered or credit sources fail closed ===
+
+stdout | schedule-tests/daily-pick-refill-guard.test.ts > daily pick refill guard (review A F1-F5) > G4 active plan and route marks fail closed; expired marks are clear
+=== G4 active plan and route marks fail closed; expired marks are clear ===
+
+stdout | schedule-tests/daily-pick-refill-guard.test.ts > daily pick refill guard (review A F1-F5) > G5 paid Go is held through 2026-12-18; verified free routes are exempt
+=== G5 paid Go is held through 2026-12-18; verified free routes are exempt ===
+
+stdout | schedule-tests/daily-pick-refill-guard.test.ts > daily pick refill guard (review A F1-F5) > G6 unsupported, unserved, unpriced, gone, excluded and current-week fail closed
+=== G6 unsupported, unserved, unpriced, gone, excluded and current-week fail closed ===
+
+stdout | schedule-tests/daily-pick-refill-guard.test.ts > daily pick refill guard (review A F1-F5) > G7 widen picks only the first eligible free route and records every skip
+=== G7 widen picks only the first eligible free route and records every skip ===
+
+stdout | schedule-tests/daily-pick-refill-guard.test.ts > daily pick refill guard (review A F1-F5) > G8 retest takes the oldest eligible board entry only
+=== G8 retest takes the oldest eligible board entry only ===
+
+stdout | schedule-tests/daily-pick-refill-guard.test.ts > daily pick refill guard (review A F1-F5) > G9 no eligible board entry and no route gives a safe skip
+=== G9 no eligible board entry and no route gives a safe skip ===
+
+stdout | schedule-tests/daily-pick-refill-guard.test.ts > daily pick refill guard (review A F1-F5) > G10 a current-week board entry is excluded from the retest
+=== G10 a current-week board entry is excluded from the retest ===
+
+stdout | schedule-tests/daily-pick-refill-guard.test.ts > daily pick refill guard (review A F1-F5) > G11 a day record date overrides the board run week for last_test
+=== G11 a day record date overrides the board run week for last_test ===
+
+stdout | schedule-tests/daily-pick-refill-guard.test.ts > daily pick refill guard (review A F1-F5) > G12 missing refill inputs never produce a retest
+=== G12 missing refill inputs never produce a retest ===
+
+stdout | schedule-tests/daily-pick-refill-guard.test.ts > daily pick refill guard (review A F1-F5) > G13 a resume carries the selected route from its day record
+=== G13 a resume carries the selected route from its day record ===
+
+stdout | schedule-tests/daily-pick-refill-guard.test.ts
+FAIL: G1 unknown, missing, WAIT and MARKED states fail closed: unknown: must not run: expected 2 to be 3 // Object.is equality
+FAIL: G2 malformed and out-of-range windows fail closed: no-windows: must not run: expected 2 to be 3 // Object.is equality
+FAIL: G3 missing plan, missing source and metered or credit sources fail closed: expected 2 to be 3 // Object.is equality
+FAIL: G4 active plan and route marks fail closed; expired marks are clear: expected 2 to be 3 // Object.is equality
+FAIL: G5 paid Go is held through 2026-12-18; verified free routes are exempt: expected 2 to be 3 // Object.is equality
+FAIL: G6 unsupported, unserved, unpriced, gone, excluded and current-week fail closed: expected 2 to be 3 // Object.is equality
+FAIL: G7 widen picks only the first eligible free route and records every skip: a free route must be picked
+daily-pick: unknown argument --marks
+: expected 2 to be +0 // Object.is equality
+FAIL: G8 retest takes the oldest eligible board entry only: the eligible free board entry must be picked
+daily-pick: unknown argument --marks
+: expected 2 to be +0 // Object.is equality
+FAIL: G9 no eligible board entry and no route gives a safe skip: a held board entry must not be retested
+daily-pick: unknown argument --marks
+: expected 2 to be 3 // Object.is equality
+FAIL: G10 a current-week board entry is excluded from the retest: expected 2 to be +0 // Object.is equality
+FAIL: G11 a day record date overrides the board run week for last_test: expected 2 to be +0 // Object.is equality
+FAIL: G12 missing refill inputs never produce a retest: no proof of eligibility must skip
+DAILY_PICK date=2026-11-30 model=board-old reason=retest last_test=2026-11-08 candidates=0 eligible=0 untested=0 group=3 new=no route=opencode-go/board-old
+: expected +0 to be 3 // Object.is equality
+FAIL: G13 a resume carries the selected route from its day record: expected 2 to be +0 // Object.is equality
+=== Total: 13 checks (PASS=0, FAIL=13) ===
+
+ ❯ schedule-tests/daily-pick-refill-guard.test.ts (13 tests | 13 failed) 8459ms
+   ❯ daily pick refill guard (review A F1-F5) (13)
+     × G1 unknown, missing, WAIT and MARKED states fail closed 672ms
+     × G2 malformed and out-of-range windows fail closed 633ms
+     × G3 missing plan, missing source and metered or credit sources fail closed 648ms
+     × G4 active plan and route marks fail closed; expired marks are clear 646ms
+     × G5 paid Go is held through 2026-12-18; verified free routes are exempt 647ms
+     × G6 unsupported, unserved, unpriced, gone, excluded and current-week fail closed 652ms
+     × G7 widen picks only the first eligible free route and records every skip 688ms
+     × G8 retest takes the oldest eligible board entry only 680ms
+     × G9 no eligible board entry and no route gives a safe skip 640ms
+     × G10 a current-week board entry is excluded from the retest 635ms
+     × G11 a day record date overrides the board run week for last_test 637ms
+     × G12 missing refill inputs never produce a retest 645ms
+     × G13 a resume carries the selected route from its day record 635ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 13 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  schedule-tests/daily-pick-refill-guard.test.ts > daily pick refill guard (review A F1-F5) > G1 unknown, missing, WAIT and MARKED states fail closed
+AssertionError: unknown: must not run: expected 2 to be 3 // Object.is equality
+
+- Expected
++ Received
+
+- 3
++ 2
+
+ ❯ schedule-tests/daily-pick-refill-guard.test.ts:227:50
+    225|     for (const [state, label] of [["UNKNOWN", "unknown"], ["WAIT", "wa…
+    226|       const r = check(f, "opencode-go/free-a", { quota: { "free-plan":…
+    227|       expect(r.status, `${label}: must not run`).toBe(3);
+       |                                                  ^
+    228|       expect(checkReason(r)).toBe("plan-not-go");
+    229|     }
+ ❯ schedule-tests/daily-pick-refill-guard.test.ts:30:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/13]⎯
+
+ FAIL  schedule-tests/daily-pick-refill-guard.test.ts > daily pick refill guard (review A F1-F5) > G2 malformed and out-of-range windows fail closed
+AssertionError: no-windows: must not run: expected 2 to be 3 // Object.is equality
+
+- Expected
++ Received
+
+- 3
++ 2
+
+ ❯ schedule-tests/daily-pick-refill-guard.test.ts:250:51
+    248|     for (const [entry, reason] of bad) {
+    249|       const r = check(f, "opencode-go/free-a", { quota: { "free-plan":…
+    250|       expect(r.status, `${reason}: must not run`).toBe(3);
+       |                                                   ^
+    251|       expect(checkReason(r), `${reason}: reason`).toBe(reason);
+    252|     }
+ ❯ schedule-tests/daily-pick-refill-guard.test.ts:30:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/13]⎯
+
+ FAIL  schedule-tests/daily-pick-refill-guard.test.ts > daily pick refill guard (review A F1-F5) > G3 missing plan, missing source and metered or credit sources fail closed
+AssertionError: expected 2 to be 3 // Object.is equality
+
+- Expected
++ Received
+
+- 3
++ 2
+
+ ❯ schedule-tests/daily-pick-refill-guard.test.ts:257:25
+    255|   caseOf("G3 missing plan, missing source and metered or credit source…
+    256|     const none = check(f, "opencode-go/free-a", { routeToPlan: {} });
+    257|     expect(none.status).toBe(3);
+       |                         ^
+    258|     expect(checkReason(none)).toBe("no-plan");
+    259|     const noSource = check(f, "opencode-go/free-a", { planSources: {} …
+ ❯ schedule-tests/daily-pick-refill-guard.test.ts:30:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/13]⎯
+
+ FAIL  schedule-tests/daily-pick-refill-guard.test.ts > daily pick refill guard (review A F1-F5) > G4 active plan and route marks fail closed; expired marks are clear
+AssertionError: expected 2 to be 3 // Object.is equality
+
+- Expected
++ Received
+
+- 3
++ 2
+
+ ❯ schedule-tests/daily-pick-refill-guard.test.ts:274:27
+    272|     const past = new Date(nowMs - 3600_000).toISOString();
+    273|     const marked = check(f, "opencode-go/free-a", { marks: { marks: { …
+    274|     expect(marked.status).toBe(3);
+       |                           ^
+    275|     expect(checkReason(marked)).toBe("plan-marked");
+    276|     const routeMark = check(f, "opencode-go/free-a", { marks: { marks:…
+ ❯ schedule-tests/daily-pick-refill-guard.test.ts:30:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/13]⎯
+
+ FAIL  schedule-tests/daily-pick-refill-guard.test.ts > daily pick refill guard (review A F1-F5) > G5 paid Go is held through 2026-12-18; verified free routes are exempt
+AssertionError: expected 2 to be 3 // Object.is equality
+
+- Expected
++ Received
+
+- 3
++ 2
+
+ ❯ schedule-tests/daily-pick-refill-guard.test.ts:286:25
+    284|   caseOf("G5 paid Go is held through 2026-12-18; verified free routes …
+    285|     const held = check(f, "opencode-go/go-a", { date: "2026-12-18" });
+    286|     expect(held.status).toBe(3);
+       |                         ^
+    287|     expect(checkReason(held)).toBe("paid-go-held");
+    288|     const free = check(f, "opencode-go/free-a", { date: "2026-12-18" }…
+ ❯ schedule-tests/daily-pick-refill-guard.test.ts:30:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/13]⎯
+
+ FAIL  schedule-tests/daily-pick-refill-guard.test.ts > daily pick refill guard (review A F1-F5) > G6 unsupported, unserved, unpriced, gone, excluded and current-week fail closed
+AssertionError: expected 2 to be 3 // Object.is equality
+
+- Expected
++ Received
+
+- 3
++ 2
+
+ ❯ schedule-tests/daily-pick-refill-guard.test.ts:298:32
+    296|   caseOf("G6 unsupported, unserved, unpriced, gone, excluded and curre…
+    297|     const unsupported = check(f, "claude-agent/sonnet");
+    298|     expect(unsupported.status).toBe(3);
+       |                                ^
+    299|     expect(checkReason(unsupported)).toBe("unsupported-provider");
+    300|     const unserved = check(f, "opencode-go/unserved", {
+ ❯ schedule-tests/daily-pick-refill-guard.test.ts:30:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/13]⎯
+
+ FAIL  schedule-tests/daily-pick-refill-guard.test.ts > daily pick refill guard (review A F1-F5) > G7 widen picks only the first eligible free route and records every skip
+AssertionError: a free route must be picked
+daily-pick: unknown argument --marks
+: expected 2 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 2
+
+ ❯ schedule-tests/daily-pick-refill-guard.test.ts:333:66
+    331|       priced: ALL.filter((id) => id !== "unpriced"),
+    332|     });
+    333|     expect(r.status, `a free route must be picked\n${r.stderr}`).toBe(…
+       |                                                                  ^
+    334|     const out = picked(r);
+    335|     expect(out.reason).toBe("widen");
+ ❯ schedule-tests/daily-pick-refill-guard.test.ts:30:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/13]⎯
+
+ FAIL  schedule-tests/daily-pick-refill-guard.test.ts > daily pick refill guard (review A F1-F5) > G8 retest takes the oldest eligible board entry only
+AssertionError: the eligible free board entry must be picked
+daily-pick: unknown argument --marks
+: expected 2 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 2
+
+ ❯ schedule-tests/daily-pick-refill-guard.test.ts:352:83
+    350|       ],
+    351|     });
+    352|     expect(r.status, `the eligible free board entry must be picked\n${…
+       |                                                                                   ^
+    353|     const out = picked(r);
+    354|     expect(out.reason).toBe("retest");
+ ❯ schedule-tests/daily-pick-refill-guard.test.ts:30:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/13]⎯
+
+ FAIL  schedule-tests/daily-pick-refill-guard.test.ts > daily pick refill guard (review A F1-F5) > G9 no eligible board entry and no route gives a safe skip
+AssertionError: a held board entry must not be retested
+daily-pick: unknown argument --marks
+: expected 2 to be 3 // Object.is equality
+
+- Expected
++ Received
+
+- 3
++ 2
+
+ ❯ schedule-tests/daily-pick-refill-guard.test.ts:364:78
+    362|       board: [{ id: "board-old", route: "opencode-go/go-a", run: "a-go…
+    363|     });
+    364|     expect(r.status, `a held board entry must not be retested\n${r.std…
+       |                                                                              ^
+    365|     const out = picked(r);
+    366|     expect(out.reason).toBe("none");
+ ❯ schedule-tests/daily-pick-refill-guard.test.ts:30:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/13]⎯
+
+ FAIL  schedule-tests/daily-pick-refill-guard.test.ts > daily pick refill guard (review A F1-F5) > G10 a current-week board entry is excluded from the retest
+AssertionError: expected 2 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 2
+
+ ❯ schedule-tests/daily-pick-refill-guard.test.ts:379:22
+    377|       runIds: [{ id: "a-free-a-2026w49-r1", model: "free-a", week: "20…
+    378|     });
+    379|     expect(r.status).toBe(0);
+       |                      ^
+    380|     const out = picked(r);
+    381|     expect(out.model).toBe("board-new");
+ ❯ schedule-tests/daily-pick-refill-guard.test.ts:30:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/13]⎯
+
+ FAIL  schedule-tests/daily-pick-refill-guard.test.ts > daily pick refill guard (review A F1-F5) > G11 a day record date overrides the board run week for last_test
+AssertionError: expected 2 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 2
+
+ ❯ schedule-tests/daily-pick-refill-guard.test.ts:391:22
+    389|       dayDates: { "2026-11-20": ["a-free-a-2026w45-r1"] },
+    390|     });
+    391|     expect(r.status).toBe(0);
+       |                      ^
+    392|     const out = picked(r);
+    393|     expect(out.last_test).toBe("2026-11-20");
+ ❯ schedule-tests/daily-pick-refill-guard.test.ts:30:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/13]⎯
+
+ FAIL  schedule-tests/daily-pick-refill-guard.test.ts > daily pick refill guard (review A F1-F5) > G12 missing refill inputs never produce a retest
+AssertionError: no proof of eligibility must skip
+DAILY_PICK date=2026-11-30 model=board-old reason=retest last_test=2026-11-08 candidates=0 eligible=0 untested=0 group=3 new=no route=opencode-go/board-old
+: expected +0 to be 3 // Object.is equality
+
+- Expected
++ Received
+
+- 3
++ 0
+
+ ❯ schedule-tests/daily-pick-refill-guard.test.ts:398:72
+    396|   caseOf("G12 missing refill inputs never produce a retest", f => {
+    397|     const r = pick(f, { allowedRoutes: [] }, ["routes", "quota", "mark…
+    398|     expect(r.status, `no proof of eligibility must skip\n${r.stderr}`)…
+       |                                                                        ^
+    399|     expect(picked(r).reason).toBe("none");
+    400|   });
+ ❯ schedule-tests/daily-pick-refill-guard.test.ts:30:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/13]⎯
+
+ FAIL  schedule-tests/daily-pick-refill-guard.test.ts > daily pick refill guard (review A F1-F5) > G13 a resume carries the selected route from its day record
+AssertionError: expected 2 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 2
+
+ ❯ schedule-tests/daily-pick-refill-guard.test.ts:407:22
+    405|     }, null, 2) + "\n");
+    406|     const r = pick(f, { allowedRoutes: ["opencode-go/free-a"] });
+    407|     expect(r.status).toBe(0);
+       |                      ^
+    408|     const out = picked(r);
+    409|     expect(out.reason).toBe("resume");
+ ❯ schedule-tests/daily-pick-refill-guard.test.ts:30:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/13]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  13 failed (13)
+   Start at  03:45:35
+   Duration  8.59s (tests 100%)
+
+JSON report written to /home/daniebo/Desktop/lending-desk-bench/harness/results.json

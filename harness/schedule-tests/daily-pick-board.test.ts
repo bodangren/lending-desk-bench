@@ -53,7 +53,7 @@ afterAll(() => {
 
 type Fixture = {
   root: string; home: string; pricing: string; catalog: string; served: string;
-  runs: string; days: string; board: string;
+  runs: string; days: string; board: string; routes: string; quota: string; marks: string;
 };
 type PickResult = { status: number | null; stdout: string; stderr: string; error: string };
 
@@ -67,15 +67,24 @@ function fixture(): Fixture {
   const runs = join(root, "runs");
   const days = join(root, "reports/daily");
   const board = join(root, "benchmark.json");
+  const routes = join(root, "routes.json");
+  const quota = join(root, "quota.json");
+  const marks = join(root, "marks.json");
   for (const dir of [home, runs, days]) mkdirSync(dir, { recursive: true });
+  writeFileSync(routes, JSON.stringify({
+    routeToPlan: { "opencode-go/": "board-free" },
+    planSources: { "board-free": "free" }, allowedRoutes: [], pins: {},
+  }));
+  writeFileSync(quota, JSON.stringify({ "board-free": { state: "GO", windows: { "5h": { percent: 10 } } } }));
+  writeFileSync(marks, JSON.stringify({ marks: {} }));
 
-  writePricing({ root, home, pricing, catalog, served, runs, days, board } as Fixture,
+  writePricing({ root, home, pricing, catalog, served, runs, days, board, routes, quota, marks } as Fixture,
     ["fresh-model", "history-model", "ranked-model"]);
   writeFileSync(catalog, JSON.stringify({ live: ["fresh-model", "history-model", "ranked-model"] }));
   writeFileSync(served, "opencode-go/fresh-model\nopencode-go/history-model\nopencode-go/ranked-model\n");
-  writeBoard({ root, home, pricing, catalog, served, runs, days, board } as Fixture,
+  writeBoard({ root, home, pricing, catalog, served, runs, days, board, routes, quota, marks } as Fixture,
     ["ranked-model"], ["history-model"]);
-  return { root, home, pricing, catalog, served, runs, days, board };
+  return { root, home, pricing, catalog, served, runs, days, board, routes, quota, marks };
 }
 
 function writePricing(f: Fixture, ids: string[]): void {
@@ -142,6 +151,8 @@ function runTs(f: Fixture, board: string | null, pricing: string = f.pricing, ex
   ];
   if (board !== null) args.push("--board", board);
   if (exclude.length) args.push("--exclude", exclude.join(","));
+  args.push("--routes", f.routes, "--quota", f.quota, "--marks", f.marks,
+    "--now", "2026-11-16T02:00:00+07:00");
   const r = spawnSync(join(HARNESS, "node_modules/.bin/tsx"), args, {
     cwd: HARNESS, env: baseEnv(f), encoding: "utf8", timeout: 20_000, maxBuffer: 4 * 1024 * 1024,
   });
