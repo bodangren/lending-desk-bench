@@ -82,11 +82,18 @@ function writeFakeRunner(cases: FakeCase[]): { script: string; marker: string } 
   const artRoot = join(ROOT, "runs");
   const branches = cases
     .map(({ id, results, exitCode, score }) => {
-      const scoreJson = score ?? `{"valid":true,"run_id":"$4"}`;
+      // The default identity is the exact diagnostic id the runner received:
+      // $ID expands at runtime inside double quotes. A caller-supplied score
+      // stays single-quoted, so a literal "$4" placeholder reaches the file
+      // unchanged and must be rejected. A results payload never holds $.
+      const scoreLine = score === undefined
+        ? `      ID="$4"\n      printf '%s' "{\\"valid\\":true,\\"run_id\\":\\"$ID\\"}" > "$D/score.json"\n`
+        : `      printf '%s' '${score}' > "$D/score.json"\n`;
       return (
         `    "${id}"|"sweep-${id}")\n      D="${artRoot}/$4/artifacts"\n      mkdir -p "$D"\n`
         + `      printf '%s' '${results}' > "$D/results.json"\n`
-        + `      printf '%s' '${scoreJson}' > "$D/score.json"\n      exit ${exitCode} ;;`
+        + scoreLine
+        + `      exit ${exitCode} ;;`
       );
     })
     .join("\n");
@@ -303,7 +310,55 @@ describe("corpus sweep CLI (RA-4, RA-5, RA-12)", () => {
     expect(status, "RA-5: a missing scenario result must fail the CLI instead of exiting 0").not.toBe(0);
   }, 180_000);
 
+  it("rejects a grade with the literal placeholder identity (RA-5)", () => {
+    const runId = `${TAG}-placeholder`;
+    const corpus = writeManifest([{ run_id: runId, model: "x-model", fixture_revision: 2, stored_ah_failed: [] }]);
+    const runsRoot = writeRunsRoot([runId]);
+    const fake = writeFakeRunner([{ id: runId, results: allPassResults(), exitCode: 0, score: '{"valid":true,"run_id":"$4"}' }]);
+    const { status, out } = runCli(corpus, runsRoot, fake.script, isolatedReportDir());
+    expect(out, "RA-5: the CLI output must name the run with the placeholder identity").toContain(runId);
+    expect(out, "RA-5: the literal placeholder $4 must not count as a sweep run").not.toContain(`SWEEP.RUN run=${runId}`);
+    expect(status, "RA-5: a placeholder identity must fail the CLI instead of exiting 0").not.toBe(0);
+  }, 180_000);
+
+  it("saves one consistent verdict for a qualifying partial corpus (RA-5)", () => {
+    const ids = [`${TAG}-rep-a`, `${TAG}-rep-b`, `${TAG}-rep-c`, `${TAG}-rep-absent`];
+    const corpus = writeManifest(ids.map((run_id, index) => ({
+      run_id,
+      model: index === 1 ? "y-model" : "x-model",
+      fixture_revision: 2,
+      stored_ah_failed: [] as string[],
+    })));
+    const runsRoot = writeRunsRoot([ids[0], ids[1], ids[2]]);
+    const fake = writeFakeRunner([
+      { id: ids[0], results: allPassResults(), exitCode: 0 },
+      { id: ids[1], results: allPassResults([], [], ["F.return-race"]), exitCode: 0 },
+      { id: ids[2], results: allPassResults([], [], ["F.return-race", "G.body-shape"]), exitCode: 0 },
+    ]);
+    const reportDir = isolatedReportDir();
+    const { status, out } = runCli(corpus, runsRoot, fake.script, reportDir);
+    expect(status, "RA-5: a partial corpus must fail the CLI instead of exiting 0").not.toBe(0);
+    const gateOut = out.split("\n").filter((line) => line.startsWith("SWEEP.GATE "));
+    expect(gateOut, "RA-5: stdout must print one gate line").toHaveLength(1);
+    expect(gateOut[0], "RA-5: the stdout gate must report fail for a partial corpus").toMatch(/verdict=fail/);
+    const saved = readdirSync(reportDir).filter((name) => /^rigor-sweep-.*\.json$/.test(name));
+    expect(saved, "RA-5: the isolated root must hold the saved report").toHaveLength(1);
+    const report = JSON.parse(readFileSync(join(reportDir, saved[0]), "utf8")) as {
+      gate: { verdict: string };
+      lines: string[];
+    };
+    expect(report.gate.verdict, "RA-5: the saved gate verdict must be fail").toBe("fail");
+    const gateSaved = report.lines.filter((line) => line.startsWith("SWEEP.GATE "));
+    expect(gateSaved.length, "RA-5: the saved lines must hold a gate line").toBeGreaterThan(0);
+    for (const line of gateSaved) {
+      expect(line, "RA-5: every saved gate line must report fail").toMatch(/verdict=fail/);
+    }
+    expect(gateOut, "RA-5: stdout and the saved report must agree on the gate line").toEqual(gateSaved);
+  }, 180_000);
+
   it("reports a failed gate for a qualifying partial corpus (RA-5)", () => {
+    // Three graded runs that pass the gate on their own (3 levels, 2 lowered
+    // models, full repro), with one manifest run absent.
     // Three graded runs that pass the gate on their own (3 levels, 2 lowered
     // models, full repro), with one manifest run absent.
     const ids = [`${TAG}-part-a`, `${TAG}-part-b`, `${TAG}-part-c`, `${TAG}-part-absent`];
