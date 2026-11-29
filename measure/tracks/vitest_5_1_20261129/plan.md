@@ -25,7 +25,9 @@ Purpose: upgrade the harness test runner while the model-visible fixture stays o
   `rg -n "AGENTS\.md" harness/*.sh harness/*.ts`: no script copies the repo-root `AGENTS.md`; matches use candidate or model-visible paths.
   `AGENTS.md` holds the two requested loop rules and no counts, status, or caveats.
   Hash guard: every pre- and post-heavy check showed only `!! fixture/node_modules/`.
-- [~] 1.5 Regrade the public runs on the new hash (part B).
+- [x] `7dd30ea` 1.5 Regrade the public runs on the new hash (part B).
+  Result 2026-11-29: OK 107, FAIL 0, SKIP 0. The 107 runs of the list were regraded in 7 blocks, no model call. Totals changed on 5 runs (old -> new): `b-hungerg-free-2026w48-r1` 95.2 -> 96.3; `a-muse-spark-1-3-contributor-2026w46-r2` 94.8 -> 93.7; `tt-b-glm-5-3-flash-2026w46-r1` 87.7 -> 92.7; `tt-b-muse-spark-1-3-contributor-2026w46-r1` 92.5 -> 97.5; `tt-b-muse-spark-1-2-contributor-2026w43-r1` 93.9 -> 94.4. Changed by more than 1 point: `b-hungerg-free-2026w48-r1`, `a-muse-spark-1-3-contributor-2026w46-r2`, `tt-b-glm-5-3-flash-2026w46-r1`, `tt-b-muse-spark-1-3-contributor-2026w46-r1`.
+  Then `WEEK=all ./rescore-doctor.sh` ran (exit 0, no FAIL). `score-freshness.ts --many` on the 107 runs: TRUSTED 107. No total after the rescore differs from its REGRADED total.
   Published source IDs: 152. Excluded: 42 legacy Pi runs and 3 Tests runs without `results.json`.
   Extra legacy Pi IDs beyond the archived 35: `a-deepseek-v4-1-flash-2026w37`, `a-glm-5-3-flash-2026w37`, `a-longcat-2-0-2026w37`, `a-mimo-v2-5-2026w37`, `a-muse-spark-1-2-contributor-2026w37`, `a-muse-spark-1-3-contributor-2026w37`, `b-qwen3-8-flash-2026w37`.
   Missing-results exclusions: `tt-a-glm-5-3-flash-2026w46-r1`, `tt-a-kimi-k2-7-code-2026w46-r1`, `tt-a-mimo-v2-6-flash-2026w46-r1`.
