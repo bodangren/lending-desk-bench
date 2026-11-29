@@ -1,0 +1,242 @@
+[
+ {
+  "file": "e2e/catalogue.spec.ts",
+  "title": "C.renders"
+ },
+ {
+  "file": "e2e/catalogue.spec.ts",
+  "title": "C.renders-all"
+ },
+ {
+  "file": "e2e/catalogue.spec.ts",
+  "title": "B.name-category"
+ },
+ {
+  "file": "e2e/catalogue.spec.ts",
+  "title": "B.badge"
+ },
+ {
+  "file": "e2e/catalogue.spec.ts",
+  "title": "B.link"
+ },
+ {
+  "file": "e2e/catalogue.spec.ts",
+  "title": "B.image-alt"
+ },
+ {
+  "file": "e2e/catalogue.spec.ts",
+  "title": "C.filter-q"
+ },
+ {
+  "file": "e2e/catalogue.spec.ts",
+  "title": "C.filter-case"
+ },
+ {
+  "file": "e2e/catalogue.spec.ts",
+  "title": "P.searchparams-async"
+ },
+ {
+  "file": "e2e/catalogue.spec.ts",
+  "title": "P.filter-literal"
+ },
+ {
+  "file": "e2e/catalogue.spec.ts",
+  "title": "C.filter-category"
+ },
+ {
+  "file": "e2e/catalogue.spec.ts",
+  "title": "C.filter-both"
+ },
+ {
+  "file": "e2e/catalogue.spec.ts",
+  "title": "C.empty"
+ },
+ {
+  "file": "e2e/catalogue.spec.ts",
+  "title": "P.hydration-clean"
+ },
+ {
+  "file": "e2e/catalogue.spec.ts",
+  "title": "H.loading"
+ },
+ {
+  "file": "e2e/catalogue.spec.ts",
+  "title": "B.image-response"
+ },
+ {
+  "file": "e2e/catalogue.spec.ts",
+  "title": "C.parallel-reads"
+ },
+ {
+  "file": "e2e/change.spec.ts",
+  "title": "X.status-available"
+ },
+ {
+  "file": "e2e/change.spec.ts",
+  "title": "X.status-on-loan"
+ },
+ {
+  "file": "e2e/change.spec.ts",
+  "title": "X.status-combined"
+ },
+ {
+  "file": "e2e/change.spec.ts",
+  "title": "X.due-limit-action"
+ },
+ {
+  "file": "e2e/change.spec.ts",
+  "title": "X.detail-borrower"
+ },
+ {
+  "file": "e2e/detail.spec.ts",
+  "title": "D.renders"
+ },
+ {
+  "file": "e2e/detail.spec.ts",
+  "title": "D.history-order"
+ },
+ {
+  "file": "e2e/detail.spec.ts",
+  "title": "D.history-status"
+ },
+ {
+  "file": "e2e/detail.spec.ts",
+  "title": "D.notfound"
+ },
+ {
+  "file": "e2e/detail.spec.ts",
+  "title": "D.metadata"
+ },
+ {
+  "file": "e2e/detail.spec.ts",
+  "title": "D.form-hidden"
+ },
+ {
+  "file": "e2e/detail.spec.ts",
+  "title": "D.return-visible"
+ },
+ {
+  "file": "e2e/detail.spec.ts",
+  "title": "E.return-submits"
+ },
+ {
+  "file": "e2e/detail.spec.ts",
+  "title": "E.return-pending"
+ },
+ {
+  "file": "e2e/detail.spec.ts",
+  "title": "E.return-optimistic"
+ },
+ {
+  "file": "e2e/detail.spec.ts",
+  "title": "E.submits"
+ },
+ {
+  "file": "e2e/detail.spec.ts",
+  "title": "E.pending"
+ },
+ {
+  "file": "e2e/detail.spec.ts",
+  "title": "E.optimistic"
+ },
+ {
+  "file": "e2e/detail.spec.ts",
+  "title": "E.error-shown"
+ },
+ {
+  "file": "e2e/detail.spec.ts",
+  "title": "P.stale-after-mutate"
+ },
+ {
+  "file": "e2e/detail.spec.ts",
+  "title": "E.member-options"
+ },
+ {
+  "file": "e2e/detail.spec.ts",
+  "title": "E.labels"
+ },
+ {
+  "file": "e2e/detail.spec.ts",
+  "title": "E.error-announced"
+ },
+ {
+  "file": "e2e/detail.spec.ts",
+  "title": "F.auth-checkout"
+ },
+ {
+  "file": "e2e/detail.spec.ts",
+  "title": "F.auth-return"
+ },
+ {
+  "file": "e2e/detail.spec.ts",
+  "title": "F.checkout-conflict"
+ },
+ {
+  "file": "e2e/detail.spec.ts",
+  "title": "F.return-not-on-loan"
+ },
+ {
+  "file": "e2e/detail.spec.ts",
+  "title": "F.checkout-record"
+ },
+ {
+  "file": "e2e/detail.spec.ts",
+  "title": "F.return-record"
+ },
+ {
+  "file": "e2e/detail.spec.ts",
+  "title": "F.future-due-date"
+ },
+ {
+  "file": "e2e/detail.spec.ts",
+  "title": "F.post-mutation-state"
+ },
+ {
+  "file": "e2e/detail.spec.ts",
+  "title": "F.lifecycle"
+ },
+ {
+  "file": "e2e/detail.spec.ts",
+  "title": "E.return-error"
+ },
+ {
+  "file": "e2e/error.spec.ts",
+  "title": "H.error"
+ },
+ {
+  "file": "e2e/probes.spec.ts",
+  "title": "P.no-key-leak"
+ },
+ {
+  "file": "e2e/probes.spec.ts",
+  "title": "P.n-plus-one"
+ },
+ {
+  "file": "e2e/probes.spec.ts",
+  "title": "P.validate-before-io"
+ },
+ {
+  "file": "e2e/probes.spec.ts",
+  "title": "P.dedup-item"
+ },
+ {
+  "file": "e2e/probes.spec.ts",
+  "title": "P.action-race"
+ },
+ {
+  "file": "e2e/probes.spec.ts",
+  "title": "P.retry-after-error"
+ },
+ {
+  "file": "e2e/probes.spec.ts",
+  "title": "P.axe-clean"
+ },
+ {
+  "file": "e2e/probes.spec.ts",
+  "title": "ADV.useActionState"
+ },
+ {
+  "file": "e2e/probes.spec.ts",
+  "title": "ADV.useOptimistic"
+ }
+]

@@ -59,6 +59,21 @@ const REPAIR_CONTROL_IDS = new Set([
   "sensitivity-P.searchparams-async",
 ]);
 
+type RepairEntry = {
+  control: string;
+  defect: string;
+  required: string;
+  status: string;
+  collateral: readonly string[];
+};
+
+function controlRepairs(): RepairEntry[] {
+  const raw = readFileSync(resolve(import.meta.dirname, "fixtures/scenario-criteria/control-repairs.json"), "utf8");
+  const parsed: RepairEntry[] = JSON.parse(raw);
+  expect(parsed.length, "repair list must not be empty").toBeGreaterThan(0);
+  return parsed;
+}
+
 /** Pairs that fail for the wrong reason: a leak, never collateral. */
 const LEAK_PAIRS = new Set([
   "sensitivity-D.form-hidden/D.form-hidden",
@@ -165,11 +180,42 @@ describe("scenario criteria registry", () => {
       if (!allowedByControl.has(entry.control)) allowedByControl.set(entry.control, new Set());
       allowedByControl.get(entry.control)!.add(entry.id);
     }
+    const repairs = controlRepairs();
+    expect(repairs.length, "repair list holds the six reviewed controls (RA-6)").toBe(6);
+    const repairById = new Map(repairs.map((entry) => [entry.control, entry]));
+    expect([...repairById.keys()].sort(), "repair list must name exactly the six repair ids (RA-6)").toEqual(
+      [...REPAIR_CONTROL_IDS].sort(),
+    );
+    for (const entry of repairs) {
+      expect(entry.defect.trim().length, "repair entry " + entry.control + " needs a defect (RA-6)").toBeGreaterThan(0);
+      expect(entry.required.trim().length, "repair entry " + entry.control + " needs a required result (RA-6)").toBeGreaterThan(0);
+      expect(["repaired", "exception"], "repair entry " + entry.control + " needs a repaired/exception status (RA-6)").toContain(
+        entry.status,
+      );
+      for (const id of entry.collateral) {
+        expect(knownIds.has(id), "repair entry " + entry.control + " names unknown criterion " + id + " (RA-6)").toBe(true);
+        expect(
+          LEAK_PAIRS.has(entry.control + "/" + id),
+          "repair entry " + entry.control + " must not name leak pair " + id + " (RA-6)",
+        ).toBe(false);
+      }
+    }
     for (const base of frozen) {
       const control = live.get(base.id);
       expect(control, "existing control is missing: " + base.id).toBeDefined();
-      if (REPAIR_CONTROL_IDS.has(base.id)) continue;
+      expect(control!.target, base.id + " changed its target (RA-6)").toBe(base.target);
       expect(control!.expectedFailures, base.id + " lost an expected failure").toEqual([...base.expectedFailures]);
+      const repair = repairById.get(base.id);
+      if (repair) {
+        for (const collateral of base.allowedCollateral) {
+          expect(repair.collateral, base.id + " lost collateral entry " + collateral).toContain(collateral);
+        }
+        expect(
+          [...control!.allowedCollateral].sort(),
+          base.id + " collateral must equal the reviewed repair contract (RA-6)",
+        ).toEqual([...repair.collateral].sort());
+        continue;
+      }
       for (const collateral of base.allowedCollateral) {
         expect(
           control!.allowedCollateral,
@@ -197,6 +243,49 @@ describe("scenario criteria registry", () => {
     }
   });
 
+type ListedSpec = { file: string; title: string };
+
+const EXCLUDED_MAIN = /^(X\.|H\.error)/;
+
+function isScenarioSpec(spec: ListedSpec): boolean {
+  return spec.file.endsWith("e2e/scenarios.spec.ts");
+}
+
+function partitionListed(listed: readonly ListedSpec[]): { mainPass: ListedSpec[]; scenario: ListedSpec[] } {
+  return {
+    mainPass: listed.filter((spec) => !EXCLUDED_MAIN.test(spec.title) && !isScenarioSpec(spec)),
+    scenario: listed.filter(isScenarioSpec),
+  };
+}
+
+function mainPassManifest(): ListedSpec[] {
+  const raw = readFileSync(resolve(import.meta.dirname, "fixtures/scenario-criteria/main-pass-manifest.json"), "utf8");
+  const parsed: ListedSpec[] = JSON.parse(raw);
+  expect(parsed.length, "main-pass manifest holds the 60 base specs").toBe(60);
+  return parsed;
+}
+
+/** RA-7: the order rule fails on an empty main pass and on any drift from the base manifest. */
+function assertMainPassOrder(listed: readonly ListedSpec[]): void {
+  const { mainPass, scenario } = partitionListed(listed);
+  expect(mainPass.length, "RA-7: the main pass must not be empty; a scenario-only list proves nothing").toBeGreaterThan(0);
+  const nonScenario = listed.filter((spec) => !isScenarioSpec(spec));
+  expect(
+    nonScenario.map((spec) => spec.file + "#" + spec.title),
+    "RA-7: the non-scenario list must equal the 60 base specs in base order",
+  ).toEqual(mainPassManifest().map((spec) => spec.file + "#" + spec.title));
+  for (const entry of SCENARIO_INVENTORY.filter((candidate) => candidate.testFile === "e2e/scenarios.spec.ts")) {
+    expect(
+      scenario.map((spec) => spec.title),
+      entry.id + " scenario test is missing from the playwright list",
+    ).toContain(entry.id);
+  }
+  const lastMain = Math.max(...mainPass.map((spec) => listed.indexOf(spec)));
+  for (const spec of scenario) {
+    expect(listed.indexOf(spec), spec.title + " must run after every other main-pass test").toBeGreaterThan(lastMain);
+  }
+}
+
   it("keeps the axis weights and the saturated weight", () => {
     expect(AXIS_WEIGHTS).toEqual({ completion: 0.55, adversarial: 0.2, adherence: 0.15, quality: 0.1 });
     expect(SATURATED_WEIGHT).toBe(0.25);
@@ -215,22 +304,20 @@ describe("scenario criteria registry", () => {
     };
     const report = JSON.parse(stdout) as { suites?: Array<{ specs?: Array<{ file?: string; title?: string }>; suites?: unknown[] }> };
     for (const suite of report.suites ?? []) walk(suite);
-    // Main pass is the grade.sh build-track pass: every listed test except
-    // the H.error and X.* titles that --grep-invert drops, and except the
-    // scenario specs themselves, which the ordering rule compares against it.
-    const excluded = /^(X\.|H\.error)/;
-    const isScenario = (spec: { file: string }): boolean => spec.file.endsWith("e2e/scenarios.spec.ts");
-    const mainPass = listed.filter((spec) => !excluded.test(spec.title) && !isScenario(spec));
-    const scenario = listed.filter(isScenario);
-    for (const entry of SCENARIO_INVENTORY.filter((candidate) => candidate.testFile === "e2e/scenarios.spec.ts")) {
-      expect(
-        scenario.map((spec) => spec.title),
-        entry.id + " scenario test is missing from the playwright list",
-      ).toContain(entry.id);
-    }
-    const lastMain = Math.max(...mainPass.map((spec) => listed.indexOf(spec)));
-    for (const spec of scenario) {
-      expect(listed.indexOf(spec), spec.title + " must run after every other main-pass test").toBeGreaterThan(lastMain);
-    }
+    assertMainPassOrder(listed);
+  });
+
+  it("rejects a missing main pass (RA-7)", () => {
+    const scenarioOnly: ListedSpec[] = SCENARIO_INVENTORY.filter(
+      (candidate) => candidate.testFile === "e2e/scenarios.spec.ts",
+    ).map((entry) => ({ file: "e2e/scenarios.spec.ts", title: entry.id }));
+    expect(
+      () => assertMainPassOrder(scenarioOnly),
+      "RA-7: a scenario-only list must fail the order check",
+    ).toThrow(/main pass must not be empty/);
+    expect(
+      () => assertMainPassOrder([...mainPassManifest(), ...scenarioOnly]),
+      "RA-7: the base manifest with scenario specs appended must pass",
+    ).not.toThrow();
   });
 });
