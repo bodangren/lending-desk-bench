@@ -1,0 +1,285 @@
+
+ RUN  v5.1.2 /home/daniebo/Desktop/lending-desk-bench/harness
+
+stdout | schedule-tests/daily-catchup.test.ts > nightly catch-up > C1 the timer and script header say every night
+=== C1 the timer and script header say every night ===
+
+stdout | schedule-tests/daily-catchup.test.ts > nightly catch-up > C2 a caught-up night with no list model gives the pinned skip
+=== C2 a caught-up night with no list model gives the pinned skip ===
+
+stdout | schedule-tests/daily-catchup.test.ts > nightly catch-up > C3 a Monday below the due count runs with the board flag
+=== C3 a Monday below the due count runs with the board flag ===
+
+stdout | schedule-tests/daily-catchup.test.ts > nightly catch-up > C4 a run day with no list model gives the pinned skip
+=== C4 a run day with no list model gives the pinned skip ===
+
+stdout | schedule-tests/daily-catchup.test.ts > nightly catch-up > C5 Wednesday always runs even when the board is caught up
+=== C5 Wednesday always runs even when the board is caught up ===
+
+stdout | schedule-tests/daily-catchup.test.ts > nightly catch-up > C6 Sunday always runs even when the board is caught up
+=== C6 Sunday always runs even when the board is caught up ===
+
+stdout | schedule-tests/daily-catchup.test.ts > nightly catch-up > C7 the due count follows the run days
+=== C7 the due count follows the run days ===
+
+stdout | schedule-tests/daily-catchup.test.ts > nightly catch-up > C8 a dry run with no list model prints the pinned skip and exits 0
+=== C8 a dry run with no list model prints the pinned skip and exits 0 ===
+
+stdout | schedule-tests/daily-catchup.test.ts > nightly catch-up > C9 the cron job exports the heavy path and memory floor to every batch
+=== C9 the cron job exports the heavy path and memory floor to every batch ===
+
+stdout | schedule-tests/daily-catchup.test.ts > nightly catch-up > C10 VITEST exports an empty heavy path and skips heavy-run
+=== C10 VITEST exports an empty heavy path and skips heavy-run ===
+
+stdout | schedule-tests/daily-catchup.test.ts > nightly catch-up > C11 a missing heavy-run script fails before the first batch
+=== C11 a missing heavy-run script fails before the first batch ===
+
+stdout | schedule-tests/daily-catchup.test.ts > nightly catch-up > C12 the publish notice carries the model, new flag, board, and due count
+=== C12 the publish notice carries the model, new flag, board, and due count ===
+
+stdout | schedule-tests/daily-catchup.test.ts > nightly catch-up > C13 the job refuses a picked model outside the high-use list
+=== C13 the job refuses a picked model outside the high-use list ===
+
+stdout | schedule-tests/daily-catchup.test.ts > nightly catch-up > C14 a night with no new high-use model skips with exit 3
+=== C14 a night with no new high-use model skips with exit 3 ===
+
+stdout | schedule-tests/daily-catchup.test.ts > nightly catch-up > C15 two new list models in one job run give two batch sets, two publish lines, and two notices
+=== C15 two new list models in one job run give two batch sets, two publish lines, and two notices ===
+
+stdout | schedule-tests/daily-catchup.test.ts > nightly catch-up > C16 the last-start seam stops the loop with the pinned line
+=== C16 the last-start seam stops the loop with the pinned line ===
+
+stdout | schedule-tests/daily-catchup.test.ts > nightly catch-up > C17 the max-models seam stops the loop with the pinned line
+=== C17 the max-models seam stops the loop with the pinned line ===
+
+stdout | schedule-tests/daily-catchup.test.ts > nightly catch-up > C18 the loop ends with the pinned caught-up line after the last model
+=== C18 the loop ends with the pinned caught-up line after the last model ===
+
+stdout | schedule-tests/daily-catchup.test.ts > nightly catch-up > C19 a model-level failure sends one FAIL notice and the loop goes on
+=== C19 a model-level failure sends one FAIL notice and the loop goes on ===
+
+stdout | schedule-tests/daily-catchup.test.ts > nightly catch-up > C20 a harness-level failure sends one FAIL notice and stops the loop
+=== C20 a harness-level failure sends one FAIL notice and stops the loop ===
+
+stdout | schedule-tests/daily-catchup.test.ts > nightly catch-up > C21 the due count does not stop the loop in catch-up
+=== C21 the due count does not stop the loop in catch-up ===
+
+stdout | schedule-tests/daily-catchup.test.ts
+PASS: C1 the timer and script header say every night
+PASS: C2 a caught-up night with no list model gives the pinned skip
+PASS: C3 a Monday below the due count runs with the board flag
+PASS: C4 a run day with no list model gives the pinned skip
+PASS: C5 Wednesday always runs even when the board is caught up
+PASS: C6 Sunday always runs even when the board is caught up
+PASS: C7 the due count follows the run days
+PASS: C8 a dry run with no list model prints the pinned skip and exits 0
+PASS: C9 the cron job exports the heavy path and memory floor to every batch
+PASS: C10 VITEST exports an empty heavy path and skips heavy-run
+PASS: C11 a missing heavy-run script fails before the first batch
+FAIL: C12 the publish notice carries the model, new flag, board, and due count: D25 notice fields: the publish notice must end with the board fields: expected 'lending-desk-daily PUBLISH 2026-11-16…' to match / model=fresh-model new=yes board=10 d…/
+PASS: C13 the job refuses a picked model outside the high-use list
+PASS: C14 a night with no new high-use model skips with exit 3
+PASS: C15 two new list models in one job run give two batch sets, two publish lines, and two notices
+PASS: C16 the last-start seam stops the loop with the pinned line
+PASS: C17 the max-models seam stops the loop with the pinned line
+FAIL: C18 the loop ends with the pinned caught-up line after the last model: D27 catch-up loop: a caught-up stop must exit 0
+DAILY START 2026-11-30T04:03:46+07:00
+DAILY OPENCODE_HOME /tmp/opencode/daily-catchup-qjM4wd/repo/.tmp/opencode-host-daily-2318499
+DAILY CATCHUP local=2026-11-16 run_day=no board=9 due=10
+DAILY HEAVY skipped: test
+DAILY GO-GUARD weekly=10 monthly=10
+DAILY GO-GUARD weekly=10 monthly=10
+DAILY GO-GUARD weekly=10 monthly=10
+DAILY GO-GUARD weekly=10 monthly=10
+DAILY RUNNER exit=0
+DAILY RUNS 4
+DAILY END 2026-11-30T04:03:48+07:00
+OPENCODE_HOME CLEANUP stopped=0 path=/tmp/opencode/daily-catchup-qjM4wd/repo/.tmp/opencode-host-daily-2318499
+DAILY NOTIFY lending-desk-daily FAIL 2026-11-16 exit=1: publish: the publication worktree failed log=reports/cron-daily.log model=fresh-model
+
+DAILY_PICK date=2026-11-16 model=fresh-model reason=untested last_test=none candidates=2 eligible=2 untested=1 group=1 new=yes
+node:fs:2483
+    return binding.writeFileUtf8(
+                   ^
+
+Error: Unknown system error -122: Unknown system error -122, write
+    at Object.writeFileSync (node:fs:2483:20)
+    at [eval]:28:4
+    at runScriptInThisContext (node:internal/vm:219:10)
+    at node:internal/process/execution:451:12
+    at [eval]-wrapper:6:24
+    at runScriptInContext (node:internal/process/execution:449:60)
+    at evalFunction (node:internal/process/execution:283:30)
+    at evalTypeScript (node:internal/process/execution:295:3)
+    at node:internal/main/eval_string:71:3 {
+  errno: -122,
+  code: 'Unknown system error -122',
+  syscall: 'write'
+}
+
+Node.js v24.19.0
+node:fs:2483
+    return binding.writeFileUtf8(
+                   ^
+
+Error: Unknown system error -122: Unknown system error -122, write
+    at Object.writeFileSync (node:fs:2483:20)
+    at [eval]:28:4
+    at runScriptInThisContext (node:internal/vm:219:10)
+    at node:internal/process/execution:451:12
+    at [eval]-wrapper:6:24
+    at runScriptInContext (node:internal/process/execution:449:60)
+    at evalFunction (node:internal/process/execution:283:30)
+    at evalTypeScript (node:internal/process/execution:295:3)
+    at node:internal/main/eval_string:71:3 {
+  errno: -122,
+  code: 'Unknown system error -122',
+  syscall: 'write'
+}
+
+Node.js v24.19.0
+error: couldn't close 'refs/remotes/origin/HEAD.lock'
+fatal: could not write to '.git/worktrees/daily-publication/locked': Disk quota exceeded
+DAILY FAIL publish: the publication worktree failed
+: expected 1 to be +0 // Object.is equality
+PASS: C19 a model-level failure sends one FAIL notice and the loop goes on
+PASS: C20 a harness-level failure sends one FAIL notice and stops the loop
+PASS: C21 the due count does not stop the loop in catch-up
+=== Total: 21 checks (PASS=19, FAIL=2) ===
+
+ ❯ schedule-tests/daily-catchup.test.ts (21 tests | 2 failed) 53361ms
+   ❯ nightly catch-up (21)
+     ✓ C1 the timer and script header say every night 44ms
+     ✓ C2 a caught-up night with no list model gives the pinned skip 1292ms
+     ✓ C3 a Monday below the due count runs with the board flag 2636ms
+     ✓ C4 a run day with no list model gives the pinned skip 1271ms
+     ✓ C5 Wednesday always runs even when the board is caught up 2813ms
+     ✓ C6 Sunday always runs even when the board is caught up 2567ms
+     ✓ C7 the due count follows the run days 4730ms
+     ✓ C8 a dry run with no list model prints the pinned skip and exits 0 1243ms
+     ✓ C9 the cron job exports the heavy path and memory floor to every batch 2564ms
+     ✓ C10 VITEST exports an empty heavy path and skips heavy-run 2536ms
+     ✓ C11 a missing heavy-run script fails before the first batch 1399ms
+     × C12 the publish notice carries the model, new flag, board, and due count 3542ms
+     ✓ C13 the job refuses a picked model outside the high-use list 1357ms
+     ✓ C14 a night with no new high-use model skips with exit 3 1316ms
+     ✓ C15 two new list models in one job run give two batch sets, two publish lines, and two notices 5025ms
+     ✓ C16 the last-start seam stops the loop with the pinned line 1345ms
+     ✓ C17 the max-models seam stops the loop with the pinned line 2572ms
+     × C18 the loop ends with the pinned caught-up line after the last model 2582ms
+     ✓ C19 a model-level failure sends one FAIL notice and the loop goes on 4006ms
+     ✓ C20 a harness-level failure sends one FAIL notice and stops the loop 2309ms
+     ✓ C21 the due count does not stop the loop in catch-up 6207ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  schedule-tests/daily-catchup.test.ts > nightly catch-up > C12 the publish notice carries the model, new flag, board, and due count
+AssertionError: D25 notice fields: the publish notice must end with the board fields: expected 'lending-desk-daily PUBLISH 2026-11-16…' to match / model=fresh-model new=yes board=10 d…/
+
+- Expected:
+/ model=fresh-model new=yes board=10 due=10$/
+
++ Received:
+"lending-desk-daily PUBLISH 2026-11-16 ba4630d range=0cb50aa..ba4630d commits=1 rows=4 model=fresh-model new=yes board=10 due=10 route=opencode-go/fresh-model"
+
+ ❯ schedule-tests/daily-catchup.test.ts:485:8
+    483|     expect(sent, `${D25}: the publish must send one notice`).toHaveLen…
+    484|     expect(sent[0], `${D25}: the publish notice must end with the boar…
+    485|       .toMatch(/ model=fresh-model new=yes board=10 due=10$/);
+       |        ^
+    486|   });
+    487|
+ ❯ schedule-tests/daily-catchup.test.ts:56:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  schedule-tests/daily-catchup.test.ts > nightly catch-up > C18 the loop ends with the pinned caught-up line after the last model
+AssertionError: D27 catch-up loop: a caught-up stop must exit 0
+DAILY START 2026-11-30T04:03:46+07:00
+DAILY OPENCODE_HOME /tmp/opencode/daily-catchup-qjM4wd/repo/.tmp/opencode-host-daily-2318499
+DAILY CATCHUP local=2026-11-16 run_day=no board=9 due=10
+DAILY HEAVY skipped: test
+DAILY GO-GUARD weekly=10 monthly=10
+DAILY GO-GUARD weekly=10 monthly=10
+DAILY GO-GUARD weekly=10 monthly=10
+DAILY GO-GUARD weekly=10 monthly=10
+DAILY RUNNER exit=0
+DAILY RUNS 4
+DAILY END 2026-11-30T04:03:48+07:00
+OPENCODE_HOME CLEANUP stopped=0 path=/tmp/opencode/daily-catchup-qjM4wd/repo/.tmp/opencode-host-daily-2318499
+DAILY NOTIFY lending-desk-daily FAIL 2026-11-16 exit=1: publish: the publication worktree failed log=reports/cron-daily.log model=fresh-model
+
+DAILY_PICK date=2026-11-16 model=fresh-model reason=untested last_test=none candidates=2 eligible=2 untested=1 group=1 new=yes
+node:fs:2483
+    return binding.writeFileUtf8(
+                   ^
+
+Error: Unknown system error -122: Unknown system error -122, write
+    at Object.writeFileSync (node:fs:2483:20)
+    at [eval]:28:4
+    at runScriptInThisContext (node:internal/vm:219:10)
+    at node:internal/process/execution:451:12
+    at [eval]-wrapper:6:24
+    at runScriptInContext (node:internal/process/execution:449:60)
+    at evalFunction (node:internal/process/execution:283:30)
+    at evalTypeScript (node:internal/process/execution:295:3)
+    at node:internal/main/eval_string:71:3 {
+  errno: -122,
+  code: 'Unknown system error -122',
+  syscall: 'write'
+}
+
+Node.js v24.19.0
+node:fs:2483
+    return binding.writeFileUtf8(
+                   ^
+
+Error: Unknown system error -122: Unknown system error -122, write
+    at Object.writeFileSync (node:fs:2483:20)
+    at [eval]:28:4
+    at runScriptInThisContext (node:internal/vm:219:10)
+    at node:internal/process/execution:451:12
+    at [eval]-wrapper:6:24
+    at runScriptInContext (node:internal/process/execution:449:60)
+    at evalFunction (node:internal/process/execution:283:30)
+    at evalTypeScript (node:internal/process/execution:295:3)
+    at node:internal/main/eval_string:71:3 {
+  errno: -122,
+  code: 'Unknown system error -122',
+  syscall: 'write'
+}
+
+Node.js v24.19.0
+error: couldn't close 'refs/remotes/origin/HEAD.lock'
+fatal: could not write to '.git/worktrees/daily-publication/locked': Disk quota exceeded
+DAILY FAIL publish: the publication worktree failed
+: expected 1 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 1
+
+ ❯ [eval]:28:4
+ ❯ [eval]-wrapper:6:24
+ ❯ [eval]:28:4
+ ❯ [eval]-wrapper:6:24
+ ❯ schedule-tests/daily-catchup.test.ts:558:88
+    556|     writeFileSync(f.queue, `${FRESH}\n`);
+    557|     const r = runJob(f, { env: { SELECTOR_QUEUE: f.queue, BENCH_DAILY_…
+    558|     expect(r.status, `${D27}: a caught-up stop must exit 0\n${r.stdout…
+       |                                                                                        ^
+    559|     expect(batchCalls(f).map(call => call.track), `${D27}: the one mod…
+    560|       .toEqual(["build", "bugfix", "tests", "change"]);
+ ❯ schedule-tests/daily-catchup.test.ts:56:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 19 passed (21)
+   Start at  04:03:08
+   Duration  53.48s (tests 100%)
+
+JSON report written to /home/daniebo/Desktop/lending-desk-bench/harness/results.json

@@ -1,0 +1,15 @@
+
+ RUN  v5.1.2 /home/daniebo/Desktop/lending-desk-bench/harness
+
+ ✓ schedule-tests/daily-schedule-green.test.ts (4 tests) 9264ms
+   ✓ daily schedule Green regressions (4)
+     ✓ stops with read failed when the quota compare process fails 2886ms
+     ✓ runs D12 steps 5 to 9 after a stop before batch 2 3197ms
+     ✓ passes one self-check marker to all four batches 3178ms
+
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+   Start at  04:06:47
+   Duration  9.37s (tests 100%)
+
+JSON report written to /home/daniebo/Desktop/lending-desk-bench/harness/results.json

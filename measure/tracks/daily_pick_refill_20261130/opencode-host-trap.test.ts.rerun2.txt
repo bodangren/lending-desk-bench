@@ -1,0 +1,16 @@
+
+ RUN  v5.1.2 /home/daniebo/Desktop/lending-desk-bench/harness
+
+ ✓ schedule-tests/opencode-host-trap.test.ts (4 tests) 19421ms
+   ✓ the trap of the OpenCode job of FR-8 (4)
+     ✓ stops the marked child on a normal exit 3472ms
+     ✓ stops the marked child on a SIGTERM 3312ms
+     ✓ stops the marked child of a dead owner in the sweep 6289ms
+     ✓ keeps a new job folder that has no owner pid 6345ms
+
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+   Start at  04:26:56
+   Duration  19.60s (tests 100%)
+
+JSON report written to /home/daniebo/Desktop/lending-desk-bench/harness/results.json

@@ -1,0 +1,38 @@
+
+ RUN  v5.1.2 /home/daniebo/Desktop/lending-desk-bench/harness
+
+ ❯ schedule-tests/opencode-host-trap.test.ts (4 tests | 1 failed) 69779ms
+   ❯ the trap of the OpenCode job of FR-8 (4)
+     ✓ stops the marked child on a normal exit 2006ms
+     × stops the marked child on a SIGTERM 60045ms
+     ✓ stops the marked child of a dead owner in the sweep 3748ms
+     ✓ keeps a new job folder that has no owner pid 3978ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  schedule-tests/opencode-host-trap.test.ts > the trap of the OpenCode job of FR-8 > stops the marked child on a SIGTERM
+AssertionError: the daily job never reached the quota guard: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ schedule-tests/opencode-host-trap.test.ts:314:68
+    312|         (resolve) => daily.on("close", (code, signal) => resolve({ cod…
+    313|       const ready = await waitUntil(() => existsSync(f.readyFile), 60_…
+    314|       expect(ready, "the daily job never reached the quota guard").toB…
+       |                                                                    ^
+    315|       const pid = readPid(f.childPid);
+    316|       expect(pid, "the fake models call started no child").toBeGreater…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 3 passed (4)
+   Start at  04:23:57
+   Duration  70.04s (tests 100%)
+
+JSON report written to /home/daniebo/Desktop/lending-desk-bench/harness/results.json

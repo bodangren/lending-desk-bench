@@ -1,0 +1,70 @@
+
+ RUN  v5.1.2 /home/daniebo/Desktop/lending-desk-bench/harness
+
+ ❯ schedule-tests/daily-served-retry.test.ts (3 tests | 2 failed) 26070ms
+   ❯ the served-list retry of the daily job of FR-11 (3)
+     × retries the served list once and reaches the dry-run plan 7088ms
+     ✓ fails the daily job after three served-list calls 11978ms
+     × retries the served list after an empty list and reaches the dry-run plan 7002ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  schedule-tests/daily-served-retry.test.ts > the served-list retry of the daily job of FR-11 > retries the served list once and reaches the dry-run plan
+AssertionError: the daily job printed no dry-run plan: expected 'DAILY START 2026-11-30T04:23:29+07:00…' to match /^DAILY DRY-RUN planned=[1-9][0-9]*$/m
+
+- Expected:
+/^DAILY DRY-RUN planned=[1-9][0-9]*$/m
+
++ Received:
+"DAILY START 2026-11-30T04:23:29+07:00
+DAILY OPENCODE_HOME /home/daniebo/Desktop/lending-desk-bench/.tmp/tmp/daily-served-retry-IiyYzR/repo/.tmp/opencode-host-daily-2493693
+DAILY CATCHUP local=2026-11-30 run_day=no board=0 due=14
+DAILY HEAVY /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh
+DAILY SKIP invalid selection: bad schema
+DAILY END 2026-11-30T04:23:35+07:00
+OPENCODE_HOME CLEANUP stopped=0 path=/home/daniebo/Desktop/lending-desk-bench/.tmp/tmp/daily-served-retry-IiyYzR/repo/.tmp/opencode-host-daily-2493693
+"
+
+ ❯ schedule-tests/daily-served-retry.test.ts:285:70
+    283|       }
+    284|       expect(result.status, `the daily job exited ${result.status}\n${…
+    285|       expect(result.stdout, "the daily job printed no dry-run plan").t…
+       |                                                                      ^
+    286|     } finally { rmSync(f.root, { recursive: true, force: true }); }
+    287|   }, TIMEOUT);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  schedule-tests/daily-served-retry.test.ts > the served-list retry of the daily job of FR-11 > retries the served list after an empty list and reaches the dry-run plan
+AssertionError: the daily job printed no dry-run plan: expected 'DAILY START 2026-11-30T04:23:48+07:00…' to match /^DAILY DRY-RUN planned=[1-9][0-9]*$/m
+
+- Expected:
+/^DAILY DRY-RUN planned=[1-9][0-9]*$/m
+
++ Received:
+"DAILY START 2026-11-30T04:23:48+07:00
+DAILY OPENCODE_HOME /home/daniebo/Desktop/lending-desk-bench/.tmp/tmp/daily-served-retry-guEYU9/repo/.tmp/opencode-host-daily-2496646
+DAILY CATCHUP local=2026-11-30 run_day=no board=0 due=14
+DAILY HEAVY /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh
+DAILY SKIP invalid selection: bad schema
+DAILY END 2026-11-30T04:23:54+07:00
+OPENCODE_HOME CLEANUP stopped=0 path=/home/daniebo/Desktop/lending-desk-bench/.tmp/tmp/daily-served-retry-guEYU9/repo/.tmp/opencode-host-daily-2496646
+"
+
+ ❯ schedule-tests/daily-served-retry.test.ts:323:70
+    321|       }
+    322|       expect(result.status, `the daily job exited ${result.status}\n${…
+    323|       expect(result.stdout, "the daily job printed no dry-run plan").t…
+       |                                                                      ^
+    324|     } finally { rmSync(f.root, { recursive: true, force: true }); }
+    325|   }, TIMEOUT);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 1 passed (3)
+   Start at  04:23:29
+   Duration  26.18s (tests 100%)
+
+JSON report written to /home/daniebo/Desktop/lending-desk-bench/harness/results.json

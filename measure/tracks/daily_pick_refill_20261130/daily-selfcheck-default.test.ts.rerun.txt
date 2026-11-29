@@ -1,0 +1,61 @@
+
+ RUN  v5.1.2 /home/daniebo/Desktop/lending-desk-bench/harness
+
+ ❯ schedule-tests/daily-selfcheck-default.test.ts (2 tests | 2 failed) 3745ms
+   ❯ the self-check of the daily job of FR-9 (2)
+     × gives each batch the logic self-check when the caller sets no value 1859ms
+     × keeps the self-check of an explicit caller value 1885ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  schedule-tests/daily-selfcheck-default.test.ts > the self-check of the daily job of FR-9 > gives each batch the logic self-check when the caller sets no value
+AssertionError: the daily job ran no batch
+DAILY START 2026-11-30T04:23:23+07:00
+DAILY OPENCODE_HOME /home/daniebo/Desktop/lending-desk-bench/.tmp/tmp/daily-selfcheck-default-Wl4V65/repo/.tmp/opencode-host-daily-2492900
+DAILY CATCHUP local=2026-11-30 run_day=no board=0 due=14
+DAILY HEAVY /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh
+DAILY SKIP invalid selection: bad schema
+DAILY END 2026-11-30T04:23:24+07:00
+OPENCODE_HOME CLEANUP stopped=0 path=/home/daniebo/Desktop/lending-desk-bench/.tmp/tmp/daily-selfcheck-default-Wl4V65/repo/.tmp/opencode-host-daily-2492900
+DAILY NOTIFY lending-desk-daily SKIP 2026-11-29 exit=3: invalid selection: bad schema; publish=none rows=0
+
+: expected 0 to be greater than 0
+ ❯ schedule-tests/daily-selfcheck-default.test.ts:199:10
+    197|       const values = readSelfcheck(f.selfcheck);
+    198|       expect(values.length, `the daily job ran no batch\n${result.stdo…
+    199|         .toBeGreaterThan(0);
+       |          ^
+    200|       expect(values, "the daily job did not give each batch the logic …
+    201|         .toEqual(values.map(() => "logic"));
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  schedule-tests/daily-selfcheck-default.test.ts > the self-check of the daily job of FR-9 > keeps the self-check of an explicit caller value
+AssertionError: the daily job ran no batch
+DAILY START 2026-11-30T04:23:25+07:00
+DAILY OPENCODE_HOME /home/daniebo/Desktop/lending-desk-bench/.tmp/tmp/daily-selfcheck-default-3arkmQ/repo/.tmp/opencode-host-daily-2493076
+DAILY CATCHUP local=2026-11-30 run_day=no board=0 due=14
+DAILY HEAVY /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh
+DAILY SKIP invalid selection: bad schema
+DAILY END 2026-11-30T04:23:25+07:00
+OPENCODE_HOME CLEANUP stopped=0 path=/home/daniebo/Desktop/lending-desk-bench/.tmp/tmp/daily-selfcheck-default-3arkmQ/repo/.tmp/opencode-host-daily-2493076
+DAILY NOTIFY lending-desk-daily SKIP 2026-11-29 exit=3: invalid selection: bad schema; publish=none rows=0
+
+: expected 0 to be greater than 0
+ ❯ schedule-tests/daily-selfcheck-default.test.ts:215:10
+    213|       const values = readSelfcheck(f.selfcheck);
+    214|       expect(values.length, `the daily job ran no batch\n${result.stdo…
+    215|         .toBeGreaterThan(0);
+       |          ^
+    216|       expect(values, "the daily job did not keep the self-check of the…
+    217|         .toEqual(values.map(() => "meta"));
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed (2)
+   Start at  04:23:23
+   Duration  3.86s (tests 100%)
+
+JSON report written to /home/daniebo/Desktop/lending-desk-bench/harness/results.json

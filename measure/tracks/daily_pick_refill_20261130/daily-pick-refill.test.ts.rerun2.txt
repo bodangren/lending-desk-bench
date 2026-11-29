@@ -1,0 +1,65 @@
+
+ RUN  v5.1.2 /home/daniebo/Desktop/lending-desk-bench/harness
+
+stdout | schedule-tests/daily-pick-refill.test.ts > daily pick refill > W1 the widened pick is the first eligible route not on the board
+=== W1 the widened pick is the first eligible route not on the board ===
+
+stdout | schedule-tests/daily-pick-refill.test.ts > daily pick refill > W2 a pin is used after every allowed route is skipped
+=== W2 a pin is used after every allowed route is skipped ===
+
+stdout | schedule-tests/daily-pick-refill.test.ts > daily pick refill > W3 an unreadable routes.json gives a safe skip, not a retest
+=== W3 an unreadable routes.json gives a safe skip, not a retest ===
+
+stdout | schedule-tests/daily-pick-refill.test.ts > daily pick refill > W4 an ineligible widen and board skip safely instead of retesting
+=== W4 an ineligible widen and board skip safely instead of retesting ===
+
+stdout | schedule-tests/daily-pick-refill.test.ts > daily pick refill > W5 a night with no board and no routes still skips
+=== W5 a night with no board and no routes still skips ===
+
+stdout | schedule-tests/daily-pick-refill.test.ts > daily pick refill > W6 the go-guard still refuses a widened pick over the cost limit
+=== W6 the go-guard still refuses a widened pick over the cost limit ===
+
+stdout | schedule-tests/daily-pick-refill.test.ts > daily pick refill > W7 cron-daily accepts widen and retest but refuses another non-high-use pick
+=== W7 cron-daily accepts widen and retest but refuses another non-high-use pick ===
+
+stdout | schedule-tests/daily-pick-refill.test.ts > daily pick refill > W8 a mismatched route or reason is refused before any batch
+=== W8 a mismatched route or reason is refused before any batch ===
+
+stdout | schedule-tests/daily-pick-refill.test.ts > daily pick refill > W9 the selected route binds to both batch calls
+=== W9 the selected route binds to both batch calls ===
+
+stdout | schedule-tests/daily-pick-refill.test.ts > daily pick refill > W10 a route that loses eligibility before the batch is skipped
+=== W10 a route that loses eligibility before the batch is skipped ===
+
+stdout | schedule-tests/daily-pick-refill.test.ts
+PASS: W1 the widened pick is the first eligible route not on the board
+PASS: W2 a pin is used after every allowed route is skipped
+PASS: W3 an unreadable routes.json gives a safe skip, not a retest
+PASS: W4 an ineligible widen and board skip safely instead of retesting
+PASS: W5 a night with no board and no routes still skips
+PASS: W6 the go-guard still refuses a widened pick over the cost limit
+PASS: W7 cron-daily accepts widen and retest but refuses another non-high-use pick
+PASS: W8 a mismatched route or reason is refused before any batch
+PASS: W9 the selected route binds to both batch calls
+PASS: W10 a route that loses eligibility before the batch is skipped
+=== Total: 10 checks (PASS=10, FAIL=0) ===
+
+ ✓ schedule-tests/daily-pick-refill.test.ts (10 tests) 43529ms
+   ✓ daily pick refill (10)
+     ✓ W1 the widened pick is the first eligible route not on the board 1188ms
+     ✓ W2 a pin is used after every allowed route is skipped 1174ms
+     ✓ W3 an unreadable routes.json gives a safe skip, not a retest 1028ms
+     ✓ W4 an ineligible widen and board skip safely instead of retesting 1138ms
+     ✓ W5 a night with no board and no routes still skips 1010ms
+     ✓ W6 the go-guard still refuses a widened pick over the cost limit 3996ms
+     ✓ W7 cron-daily accepts widen and retest but refuses another non-high-use pick 13426ms
+     ✓ W8 a mismatched route or reason is refused before any batch 5322ms
+     ✓ W9 the selected route binds to both batch calls 10322ms
+     ✓ W10 a route that loses eligibility before the batch is skipped 4921ms
+
+ Test Files  1 passed (1)
+      Tests  10 passed (10)
+   Start at  04:27:17
+   Duration  43.70s (tests 100%)
+
+JSON report written to /home/daniebo/Desktop/lending-desk-bench/harness/results.json
