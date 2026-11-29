@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-11-29T00:32:04",
+  "generated_at": "2026-11-29T20:45:59",
   "benchmark": {
     "name": "Lending Desk Bench",
     "tagline": "Can an OpenCode Go High Usage model finish a real App Router feature under a strict contract?",
@@ -79,7 +79,7 @@
         {
           "id": "muse-spark-1.3-contributor",
           "week": "2026w46",
-          "delta": 2.4,
+          "delta": 2.5,
           "executor": "opencode"
         },
         {
@@ -255,7 +255,7 @@
   "reference": {
     "id": "reference",
     "name": "Reference (canary)",
-    "run_id": "canary-build-preflight-1793915716",
+    "run_id": "canary-build-vitest51-1795919420",
     "score": {
       "total": 100.0,
       "completion": 1,
@@ -4697,10 +4697,10 @@
           "week": "2026w48",
           "n": 3,
           "median": 100.0,
-          "worst": 95.2,
+          "worst": 96.3,
           "best": 100.0,
           "totals": [
-            95.2,
+            96.3,
             100.0,
             100.0
           ],
@@ -6955,11 +6955,11 @@
       "arm_label": "No Skills",
       "summary": "",
       "score": {
-        "total": 94.8,
+        "total": 94.7,
         "completion": 1.0,
         "adversarial": 0.8667,
         "adherence": 0.8333,
-        "quality": 1.0,
+        "quality": 0.9833,
         "weights": {
           "completion": 0.55,
           "adversarial": 0.2,
@@ -7249,27 +7249,27 @@
         "H.error": true
       },
       "usage": {
-        "input": 58957,
-        "output": 21376,
-        "cacheRead": 1178197,
+        "input": 42716,
+        "output": 21069,
+        "cacheRead": 1054677,
         "cacheWrite": 0,
-        "totalTokens": 1258530,
+        "totalTokens": 1118462,
         "costUsd": 0,
-        "assistantTurns": 38,
+        "assistantTurns": 37,
         "toolCalls": 0
       },
       "go": {
         "model_id": "muse-spark-1.3-contributor",
         "pricing_sha256": "56a0488cd3f3aad0682ad92f9bb3fe3c7da0b5f1b277a19260399d18b496cfdf",
-        "usd": 0.012527,
+        "usd": 0.010595,
         "monthly_usage_usd": 60,
-        "monthly_pct": 0.021,
+        "monthly_pct": 0.018,
         "unmapped": false,
         "rate": "off-peak"
       },
       "thinking": "default",
-      "wall_seconds": 278,
-      "historical_score": 94.8,
+      "wall_seconds": 266,
+      "historical_score": 94.7,
       "trust": {
         "valid": true,
         "trusted": true,
@@ -7289,18 +7289,18 @@
         "version": "opencode v2.2.4"
       },
       "sources": {
-        "regrade": "runs/a-muse-spark-1-3-contributor-2026w46-r1",
-        "agent": "runs/a-muse-spark-1-3-contributor-2026w46-r1"
+        "regrade": "runs/a-muse-spark-1-3-contributor-2026w46-r3",
+        "agent": "runs/a-muse-spark-1-3-contributor-2026w46-r3"
       },
       "repeats": {
         "week": "2026w46",
         "n": 3,
-        "median": 94.8,
-        "worst": 94.7,
+        "median": 94.7,
+        "worst": 93.7,
         "best": 94.8,
         "totals": [
+          93.7,
           94.7,
-          94.8,
           94.8
         ],
         "runs": [
@@ -7318,11 +7318,11 @@
         "arm_label": "No Skills",
         "summary": "",
         "score": {
-          "total": 94.8,
+          "total": 94.7,
           "completion": 1.0,
           "adversarial": 0.8667,
           "adherence": 0.8333,
-          "quality": 1.0,
+          "quality": 0.9833,
           "weights": {
             "completion": 0.55,
             "adversarial": 0.2,
@@ -7612,27 +7612,27 @@
           "H.error": true
         },
         "usage": {
-          "input": 58957,
-          "output": 21376,
-          "cacheRead": 1178197,
+          "input": 42716,
+          "output": 21069,
+          "cacheRead": 1054677,
           "cacheWrite": 0,
-          "totalTokens": 1258530,
+          "totalTokens": 1118462,
           "costUsd": 0,
-          "assistantTurns": 38,
+          "assistantTurns": 37,
           "toolCalls": 0
         },
         "go": {
           "model_id": "muse-spark-1.3-contributor",
           "pricing_sha256": "56a0488cd3f3aad0682ad92f9bb3fe3c7da0b5f1b277a19260399d18b496cfdf",
-          "usd": 0.012527,
+          "usd": 0.010595,
           "monthly_usage_usd": 60,
-          "monthly_pct": 0.021,
+          "monthly_pct": 0.018,
           "unmapped": false,
           "rate": "off-peak"
         },
         "thinking": "default",
-        "wall_seconds": 278,
-        "historical_score": 94.8,
+        "wall_seconds": 266,
+        "historical_score": 94.7,
         "trust": {
           "valid": true,
           "trusted": true,
@@ -7652,18 +7652,18 @@
           "version": "opencode v2.2.4"
         },
         "sources": {
-          "regrade": "runs/a-muse-spark-1-3-contributor-2026w46-r1",
-          "agent": "runs/a-muse-spark-1-3-contributor-2026w46-r1"
+          "regrade": "runs/a-muse-spark-1-3-contributor-2026w46-r3",
+          "agent": "runs/a-muse-spark-1-3-contributor-2026w46-r3"
         },
         "repeats": {
           "week": "2026w46",
           "n": 3,
-          "median": 94.8,
-          "worst": 94.7,
+          "median": 94.7,
+          "worst": 93.7,
           "best": 94.8,
           "totals": [
+            93.7,
             94.7,
-            94.8,
             94.8
           ],
           "runs": [
@@ -8038,15 +8038,15 @@
         "ranked": true
       },
       "trend": {
-        "ema": 94.8,
-        "min": 94.8,
-        "max": 94.8,
+        "ema": 94.7,
+        "min": 94.7,
+        "max": 94.7,
         "n": 1,
         "weeks": [
           "2026w46"
         ],
         "medians": [
-          94.8
+          94.7
         ]
       },
       "skills_trend": {
@@ -8061,7 +8061,7 @@
           97.2
         ]
       },
-      "rank_score": 94.8
+      "rank_score": 94.7
     },
     {
       "id": "hy4-flash-free",
@@ -20356,17 +20356,9 @@
             "gaps": []
           },
           "E": {
-            "verdict": "risk",
+            "verdict": "safe",
             "min_coverage": 6,
-            "failures": [
-              {
-                "id": "E.return-submits",
-                "kind": "spec",
-                "text": "return control and action submission",
-                "failed": 1,
-                "graded": 6
-              }
-            ],
+            "failures": [],
             "gaps": []
           },
           "F": {
@@ -21970,9 +21962,17 @@
             "gaps": []
           },
           "E": {
-            "verdict": "safe",
+            "verdict": "risk",
             "min_coverage": 6,
-            "failures": [],
+            "failures": [
+              {
+                "id": "E.return-submits",
+                "kind": "spec",
+                "text": "return control and action submission",
+                "failed": 1,
+                "graded": 9
+              }
+            ],
             "gaps": []
           },
           "F": {
