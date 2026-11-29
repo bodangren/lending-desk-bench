@@ -61,4 +61,60 @@ describe("history-row parser (RA-2)", () => {
       { name: "Chen Wei", status: "overdue" },
     ]);
   });
+
+  it("preserves a contiguous name split with no whitespace", async () => {
+    const rows = await parsedRows(
+      `<div class="row"><span>Chen Wei<b>ming</b></span><span>returned</span></div>`,
+    );
+    expect(rows, "RA-2: a contiguous inline split must read as one name token").toEqual([
+      { name: "Chen Weiming", status: "returned" },
+    ]);
+  });
+
+  it("reads a visible status inside aria-hidden", async () => {
+    const rows = await parsedRows(
+      `<div class="row"><span>Bruno Silva</span><span aria-hidden="true">returned</span></div>`,
+    );
+    expect(rows, "RA-2: aria-hidden does not hide text visually, so the visible status must read").toEqual([
+      { name: "Bruno Silva", status: "returned" },
+    ]);
+  });
+
+  it("ignores a visibility-hidden token", async () => {
+    const rows = await parsedRows(
+      `<div class="row"><span>Ada Okonkwo</span><span>returned</span></div>` +
+        `<div class="row"><span>Bruno Silva</span><span style="visibility: hidden">ok</span></div>`,
+    );
+    expect(rows, "RA-2: a row whose status is visibility-hidden must not count").toEqual([
+      { name: "Ada Okonkwo", status: "returned" },
+    ]);
+  });
+
+  it("ignores a row with the hidden attribute", async () => {
+    const rows = await parsedRows(
+      `<table><tr><td>Ada Okonkwo</td><td>returned</td></tr>` +
+        `<tr hidden><td>Bruno Silva</td><td>ok</td></tr></table>`,
+    );
+    expect(rows, "RA-2: a row with the hidden attribute must not count").toEqual([
+      { name: "Ada Okonkwo", status: "returned" },
+    ]);
+  });
+
+  it("ignores visually-hidden screen-reader text", async () => {
+    const rows = await parsedRows(
+      `<style>.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);}</style>` +
+        `<div class="row"><span>Ada Okonkwo</span><span>returned</span></div>` +
+        `<div class="row"><span class="sr-only">Bruno Silva</span><span>ok</span></div>`,
+    );
+    expect(rows, "RA-2: clipped 1px screen-reader text is not visible and must not count").toEqual([
+      { name: "Ada Okonkwo", status: "returned" },
+    ]);
+  });
+
+  it("splits tokens at a line break element", async () => {
+    const rows = await parsedRows(
+      `<div class="row"><span>Bruno<br>Silva</span><span>returned</span></div>`,
+    );
+    expect(rows, "RA-2: a break splits the name as rendered, so no name token may fuse across it").toEqual([]);
+  });
 });

@@ -186,12 +186,17 @@ describe("scenario criteria registry", () => {
     expect([...repairById.keys()].sort(), "repair list must name exactly the six repair ids (RA-6)").toEqual(
       [...REPAIR_CONTROL_IDS].sort(),
     );
+    const exceptionIds = new Set(["sensitivity-H.loading", "sensitivity-P.hydration-clean"]);
     for (const entry of repairs) {
       expect(entry.defect.trim().length, "repair entry " + entry.control + " needs a defect (RA-6)").toBeGreaterThan(0);
       expect(entry.required.trim().length, "repair entry " + entry.control + " needs a required result (RA-6)").toBeGreaterThan(0);
       expect(["repaired", "exception"], "repair entry " + entry.control + " needs a repaired/exception status (RA-6)").toContain(
         entry.status,
       );
+      expect(
+        entry.status === "exception",
+        "repair entry " + entry.control + " claims exception status, which RA-13 allows only for sensitivity-H.loading and sensitivity-P.hydration-clean",
+      ).toBe(exceptionIds.has(entry.control));
       for (const id of entry.collateral) {
         expect(knownIds.has(id), "repair entry " + entry.control + " names unknown criterion " + id + " (RA-6)").toBe(true);
         expect(
