@@ -66,6 +66,7 @@ work-list comparison).
   - Result: CORPUS_SHA=dfd5e3f26a4a813ba25dfe18de97210fa5645e87debb2ea2063cb75e3d71207e.
     All 49 corpus runs had both artifact files. No run folder was missing.
     Re-recorded d9782196fb56b53a0b9cdffe0df995226524ca3214198fc7beb77f34e04caad5 after the rescore of 2026-11-29 03:31 (restamp, no total change)
+    Re-recorded c3900c41fcb6c08a601371fd3f04acada3a8efdfa5044e7e2b9a0cac22c501e3 after the WEEK=all rescore of 2026-11-29 20:31-20:43 (restamp, no total change; 127 records rescored, zero totals changed)
   - Result: `BASE_HASH` printed the same line in `main` and in the worktree:
     `ee4819cd0d897f18b29c79d3d58fde7543a6a615a4b39da57b10eb44fc2b02bc	25aedcfe8ef6e330dc00fcb44cfec972583860cf625a719226307e7760c2f152`.
     A stale ignored `fixture/tsconfig.tsbuildinfo` was removed from `main` so
@@ -228,7 +229,7 @@ Run in the worktree. Green commits on the branch `rigor-a-h`.
   - Decide: test exception, PM decision 2026-11-29. The 3.4 check for `verify-controls.ts --all` reads: exit 0, except the controls `sensitivity-H.loading` and `sensitivity-P.hydration-clean`, whose failure must be the same as at base (same missing and unexpected lists). Both are pre-existing control defects outside this track's scenario criteria. Neither was added to the allow-list. Both are recorded in `tech-debt.md`. `control-repairs.json` still names them; the reviewer can see that gap.
   - Result: the single round-4 `verify-controls.ts --all` run has 94 controls. Its summary `runs/control-batch-mx1ip0tf-bf8112/artifacts/verify-controls-summary.json` lists exactly two failures: `sensitivity-H.loading` with `unexpected=[]`, `missing=[H.loading]`, and `sensitivity-P.hydration-clean` with `unexpected=[]`, `missing=[P.hydration-clean]`. Both lists match the base reports quoted above. No other control fails. Full log: `measure/runs/rigor_a_h/verify-controls-all-3.log`. This meets the recorded test exception.
   - Verify: both control-gate runs exit 0 with `calibration_passed: true` for the 5 new controls. `cd harness && npx tsx verify-controls.ts --all` exits 0. Result: gates pass; `--all` passes under the recorded exception for the two pre-existing controls.
-- [x] 3.5 Canaries. Run `TIMED_CANARY <k> new` for each k from 1 to 5. ddd6b3c
+- [~] 3.5 Canaries. Run `TIMED_CANARY <k> new` for each k from 1 to 5.
   Run `CANARY build reference-variant` 5 times. Run the change, bugfix, and
   tests canaries. Run `cd harness && npx tsx verify-bugs.ts --all`. Run
   `NFR6_CHECK`. Record the five `GRADE_TIME` lines and the `NFR6` line in
@@ -250,7 +251,8 @@ Run in the worktree. Green commits on the branch `rigor-a-h`.
   copies the formula. eb55918
   - Result: `cd harness && BENCH_META=1 npx vitest run tests/meta/corpus-sweep.test.ts --maxWorkers=1` exits 0 with `Test Files 1 passed (1)`, `Tests 9 passed (9)`.
   - Verify: `cd harness && BENCH_META=1 npx vitest run tests/meta/corpus-sweep.test.ts --maxWorkers=1` exits 0. Result: pass, quoted above.
-- [~] 3.7 Green gate. Run `GREEN_TEST_COMMAND` and `CORPUS_SHA` in `main`.
+- [b] 3.7 Green gate. Run `GREEN_TEST_COMMAND` and `CORPUS_SHA` in `main`.
+  — deferred:jr-green
   - Result: `GREEN_TEST_COMMAND` ran with the worktree TMPDIR and exited 1. Its first command passed: `Test Files 2 passed (2)`, `Tests 16 passed (16)`. The second command `npm run test:meta:logic` gave `Test Files 1 failed | 43 passed (44)`, `Tests 1 failed | 508 passed (509)`. The only failure is `tests/meta/go-cost.test.ts:45`, `expected 0 to be greater than 7000`, on the pinned pricing table. It is unrelated to scenario criteria and was not edited. The third command did not run because of `&&`. No EDQUOT occurred with TMPDIR. Full record: `measure/runs/rigor_a_h/green-gate-ff23f8d.log`.
   - Result: `CORPUS_SHA` in `main` prints `d9782196fb56b53a0b9cdffe0df995226524ca3214198fc7beb77f34e04caad5`, the re-recorded value of task 1.2. No sweep ran in this round.
   - Verify: `GREEN_TEST_COMMAND` exits 0. `CORPUS_SHA` equals the value of task 1.2. Result: `CORPUS_SHA` matches; the command exited 1 as recorded above.
