@@ -18,8 +18,9 @@
 # BENCH_DAILY_PUBLISH, BENCH_DAILY_LOCK, BENCH_DAILY_QUOTA_CMD,
 # BENCH_DAILY_BATCH, BENCH_DAILY_POST, BENCH_DAILY_SELECT,
 # BENCH_DAILY_NOTIFY_CMD, BENCH_DAILY_PM_CONFIG, BENCH_DAILY_CGROUP_FILE, and
-# BENCH_DAILY_NOTIFY_LIVE, BENCH_DAILY_ROUTES_CONFIG, and
-# BENCH_DAILY_RA_QUOTA_BIN (the local read-only quota tool).
+# BENCH_DAILY_NOTIFY_LIVE, BENCH_DAILY_ROUTES_CONFIG,
+# BENCH_DAILY_RA_QUOTA_BIN (the local read-only quota tool),
+# BENCH_DAILY_RA_MARKS, and BENCH_DAILY_CHECK_NOW.
 # BENCH_DAILY_NOTIFY_CMD names an executable. The job
 # runs it with the notice line as its only argument. Without it, the real send
 # runs only in the timer unit (the cgroup file holds lending-desk-daily.service)
@@ -175,6 +176,11 @@ PUBLISH_DIR="$TMP_DIR/daily-publication"
 PUBLISH_DIFF="$TMP_DIR/daily-publish-diff-$$"
 PICK_OUT="$TMP_DIR/daily-pick-$$"
 REFILL_QUOTA="$TMP_DIR/daily-refill-quota-$$"
+REFILL_MARKS="$TMP_DIR/daily-refill-marks-$$"
+ROUTE_FILE="$TMP_DIR/daily-route-$$"
+BATCH_FILE="$TMP_DIR/daily-batch-model-$$"
+ELIG_OUT="$TMP_DIR/daily-eligibility-$$"
+SELERR_FILE="$TMP_DIR/daily-select-error-$$"
 RUNLIST_OUT="$TMP_DIR/daily-runlist-$$"
 CATALOG_TMP="$TMP_DIR/daily-catalog-$$"
 SERVED_TMP="$TMP_DIR/daily-served-$$"
@@ -197,7 +203,9 @@ daily_notify() {
   # with the model. The list mode appends them; Phase 6 lines stay as they were.
   if [ "$LIST_MODE" = "1" ]; then
     BOARD_NEW="$(board_count "$BOARD")"
-    fields=" model=${MODEL:-none} new=$NEW_FLAG board=$BOARD_NEW due=$DUE"
+    fields=""
+    if [ -n "${ROUTE:-}" ]; then fields=" route=$ROUTE"; fi
+    fields+=" model=${MODEL:-none} new=$NEW_FLAG board=$BOARD_NEW due=$DUE"
     case "$PICK_REASON" in
       widen|retest) fields+=" reason=$PICK_REASON" ;;
     esac
@@ -273,7 +281,7 @@ try {
 # so a signal stop sends its line too.
 daily_exit() {
   local rc=$?
-  rm -f "$PICK_OUT" "$RUNLIST_OUT" "$CATALOG_TMP" "$SERVED_TMP" "$REFILL_QUOTA" "$MSG_FILE" "$RECORD_TMP" "$SELFCHECK_MARKER" "$PUBLISH_DIFF" 2>/dev/null
+  rm -f "$PICK_OUT" "$RUNLIST_OUT" "$CATALOG_TMP" "$SERVED_TMP" "$REFILL_QUOTA" "$REFILL_MARKS" "$ROUTE_FILE" "$BATCH_FILE" "$ELIG_OUT" "$SELERR_FILE" "$MSG_FILE" "$RECORD_TMP" "$SELFCHECK_MARKER" "$PUBLISH_DIFF" 2>/dev/null
   rm -rf "$PUBLISH_SCAN"
   publication_worktree_remove
   opencode_host_cleanup
@@ -704,15 +712,53 @@ fi
 # and never reach the quota tool.
 ROUTES_CONFIG="${BENCH_DAILY_ROUTES_CONFIG:-$HOME/.config/ra-quota/routes.json}"
 RA_QUOTA_BIN="${BENCH_DAILY_RA_QUOTA_BIN:-/home/daniebo/Desktop/advantage-pr/scripts/jobs/ra-quota}"
-REFILL_OK=0
-if [ -z "${BENCH_DAILY_SELECT:-}" ] && [ -z "${VITEST:-}" ] && [ -r "$ROUTES_CONFIG" ] && [ -x "$RA_QUOTA_BIN" ]; then
-  if "$RA_QUOTA_BIN" status --json > "$REFILL_QUOTA" 2>/dev/null && node -e '
+# The marks file is ra-quota's supported read-only interface for active plan
+# and route marks. `status --json` omits marks, so the job reads them here and
+# refuses to execute when the file is present but malformed. An absent file
+# is the tool's own "no active marks" state.
+RA_MARKS="${BENCH_DAILY_RA_MARKS:-${RA_QUOTA_MARKS:-/tmp/ra-quota-marks.json}}"
+
+refresh_refill() {
+  "$RA_QUOTA_BIN" status --json > "$REFILL_QUOTA" 2>/dev/null || return 1
+  node -e '
 const doc = JSON.parse(require("node:fs").readFileSync(process.argv[1], "utf8"));
 if (!doc || typeof doc !== "object" || Array.isArray(doc)) process.exit(1);
-' "$REFILL_QUOTA" 2>/dev/null; then
-    REFILL_OK=1
+' "$REFILL_QUOTA" >/dev/null 2>&1 || return 1
+  if [ -r "$RA_MARKS" ]; then
+    node -e '
+const doc = JSON.parse(require("node:fs").readFileSync(process.argv[1], "utf8"));
+if (!doc || typeof doc !== "object" || Array.isArray(doc) || !doc.marks
+  || typeof doc.marks !== "object" || Array.isArray(doc.marks)) process.exit(1);
+process.stdout.write(JSON.stringify({ marks: doc.marks }));
+' "$RA_MARKS" > "$REFILL_MARKS" 2>/dev/null || return 1
+  else
+    printf '{"marks":{}}\n' > "$REFILL_MARKS"
   fi
+}
+
+REFILL_OK=0
+if [ -z "${BENCH_DAILY_SELECT:-}" ] && [ -z "${VITEST:-}" ] && [ -r "$ROUTES_CONFIG" ] && [ -x "$RA_QUOTA_BIN" ]; then
+  if refresh_refill; then REFILL_OK=1; fi
 fi
+
+# The execution-boundary check: re-read status and marks, then ask the same
+# selector that picked the model to prove the route is still eligible.
+check_route() {
+  [ "$REFILL_OK" -eq 1 ] || return 0
+  refresh_refill || return 1
+  local args=(--check-route "$ROUTE" --catalog "$CATALOG" --served "$SERVED" --date "$DAY"
+    --runs-root "$RUNS_ROOT" --pricing "$PRICING" --day-dir "$DAYS_DIR"
+    --routes "$ROUTES_CONFIG" --quota "$REFILL_QUOTA" --marks "$REFILL_MARKS"
+    --now "${BENCH_DAILY_CHECK_NOW:-$(date -Is)}")
+  if [ -n "$BOARD" ]; then args+=(--board "$BOARD"); fi
+  if [ -n "$EXCLUDED" ]; then args+=(--exclude "$EXCLUDED"); fi
+  "$H/node_modules/.bin/tsx" "$H/daily-pick.ts" "${args[@]}" > "$ELIG_OUT" 2>/dev/null || return 1
+  node -e '
+const doc = JSON.parse(require("node:fs").readFileSync(process.argv[1], "utf8"));
+process.exit(doc.ok === true && doc.route === process.argv[2] ? 0 : 1);
+' "$ELIG_OUT" "$ROUTE" >/dev/null 2>&1 || return 1
+  return 0
+}
 
 # ---- Selection -----------------------------------------------------------------
 # A selector seam supports exit-code tests. Production uses daily-pick.ts. The
@@ -725,7 +771,8 @@ select_model() {
   if [ -n "$BOARD" ]; then pick_args+=(--board "$BOARD"); fi
   if [ -n "$EXCLUDED" ]; then pick_args+=(--exclude "$EXCLUDED"); fi
   if [ "$REFILL_OK" -eq 1 ]; then
-    pick_args+=(--routes "$ROUTES_CONFIG" --quota "$REFILL_QUOTA")
+    pick_args+=(--routes "$ROUTES_CONFIG" --quota "$REFILL_QUOTA"
+      --marks "$REFILL_MARKS" --now "${BENCH_DAILY_CHECK_NOW:-$(date -Is)}")
   fi
   if [ -n "${BENCH_DAILY_SELECT:-}" ]; then
     "$BENCH_DAILY_SELECT" "${pick_args[@]}" > "$PICK_OUT" || SELECT_RC=$?
@@ -882,6 +929,8 @@ process.stdout.write("within");
 # passes before the model, the local time is before the last start, and fewer
 # than the maximum number of models ran.
 while :; do
+  ROUTE=""
+  BATCH_MODEL=""
   select_model
   if [ "$SELECT_RC" -eq 3 ]; then
     no_model_end
@@ -899,6 +948,45 @@ process.stdout.write(JSON.parse(require("node:fs").readFileSync(process.argv[1],
   PICK_REASON="$(node -e '
 process.stdout.write(String(JSON.parse(require("node:fs").readFileSync(process.argv[1], "utf8")).reason ?? ""));
 ' "$PICK_OUT")"
+  # Bind the typed selection to one exact route before any write or batch.
+  # A bare reason string never authorises a different model or provider, and
+  # reason=widen/retest must carry a route that matches the model (F4).
+  if ! node -e '
+const fs = require("node:fs");
+const pick = JSON.parse(fs.readFileSync(process.argv[1], "utf8"));
+const price = JSON.parse(fs.readFileSync(process.argv[2], "utf8"));
+const ok = (reason) => { fs.writeFileSync(process.argv[3], reason); process.exit(1); };
+if (!pick || typeof pick !== "object" || typeof pick.model !== "string" || pick.model === "") ok("bad schema");
+if (pick.schema !== undefined && pick.schema !== 1) ok("bad schema");
+if (pick.date !== undefined && typeof pick.date !== "string") ok("bad schema");
+// Older selector seams emit a route as the model and no schema or date. The
+// two refill reasons always need an explicit, typed route.
+const refill = pick.reason === "widen" || pick.reason === "retest";
+if (refill && typeof pick.route !== "string") ok("no route");
+const provider = String(price.provider || "opencode-go");
+let model = pick.model;
+let route = pick.route;
+if (route === undefined && model.includes("/")) { route = model; model = model.slice(model.lastIndexOf("/") + 1); }
+else if (route === undefined) route = `${provider}/${model}`;
+if (typeof route !== "string") ok("bad route");
+const sep = route.indexOf("/");
+if (sep < 1 || sep === route.length - 1) ok("bad route");
+if (route.slice(sep + 1) !== model) ok("route model mismatch");
+const routeProvider = route.slice(0, sep);
+if (routeProvider !== "volcengine-agent-plan" && routeProvider !== provider) ok("route provider mismatch");
+if (routeProvider === "volcengine-agent-plan" && route !== "volcengine-agent-plan/glm-5.3-flash") ok("unsupported route");
+fs.writeFileSync(process.argv[4], route + "\n");
+fs.writeFileSync(process.argv[5], routeProvider === "volcengine-agent-plan" ? route + "\n" : model + "\n");
+process.exit(0);
+' "$PICK_OUT" "$PRICING" "$SELERR_FILE" "$ROUTE_FILE" "$BATCH_FILE" 2>/dev/null; then
+    SELERR="$(cat "$SELERR_FILE" 2>/dev/null || true)"
+    echo "DAILY SKIP invalid selection: $SELERR"
+    SKIP_REASON="invalid selection: $SELERR"
+    echo "DAILY END $(date -Is)"
+    exit "$SKIP_RC"
+  fi
+  ROUTE="$(cat "$ROUTE_FILE")"
+  BATCH_MODEL="$(cat "$BATCH_FILE")"
   if [ -z "$MODEL" ]; then
     daily_fail "pick: the selector returned no model with exit 0"
     exit 2
@@ -941,6 +1029,15 @@ process.stdout.write(String(JSON.parse(require("node:fs").readFileSync(process.a
     exit 2
   fi
 
+  # Execution boundary: the plan, marks and price must still prove this exact
+  # route is eligible before any run is written or started (F1, F4).
+  if ! check_route; then
+    echo "DAILY SKIP route ineligible: $ROUTE"
+    SKIP_REASON="route ineligible: $ROUTE"
+    echo "DAILY END $(date -Is)"
+    exit "$SKIP_RC"
+  fi
+
   # ---- Dry run -----------------------------------------------------------------
   # One guard read precedes the four planned batch dry runs. It never calls a model.
   if [ "$DRY_RUN" = "1" ]; then
@@ -952,7 +1049,7 @@ process.stdout.write(String(JSON.parse(require("node:fs").readFileSync(process.a
     fi
     PLANNED=0
     for track in build bugfix tests change; do
-      track_out="$(BENCH_TRACK="$track" "$BATCH" --dry-run --model "$MODEL" 2>&1)" || {
+      track_out="$(BENCH_TRACK="$track" "$BATCH" --dry-run --model "$BATCH_MODEL" 2>&1)" || {
         daily_fail "dry-run: the $track batch dry run failed"
         exit 1
       }
@@ -1028,7 +1125,13 @@ fs.writeFileSync(process.argv[2], JSON.stringify(pick, null, 2) + "\n");
     if ! guard_read; then
       break
     fi
-    BENCH_TRACK="$track" "$BATCH" --model "$MODEL"
+    if ! check_route; then
+      echo "DAILY SKIP route ineligible: $ROUTE"
+      SKIP_REASON="route ineligible: $ROUTE"
+      GUARD_STOP="route ineligible: $ROUTE"
+      break
+    fi
+    BENCH_TRACK="$track" "$BATCH" --model "$BATCH_MODEL"
     BATCH_RC=$?
     if [ "$BATCH_RC" -ne 0 ] && [ "$RUNNER_EXIT" -eq 0 ]; then
       RUNNER_EXIT="$BATCH_RC"

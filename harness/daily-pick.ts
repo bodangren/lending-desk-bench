@@ -10,6 +10,9 @@
 //        [--runs-root <dir>] [--pricing <file>] [--day-dir <dir>]
 //        [--board <benchmark.json>] [--exclude <id1,id2,...>]
 //        [--routes <routes.json>] [--quota <ra-quota-status.json>]
+//        [--marks <ra-quota-marks.json>] [--now <ISO timestamp>]
+//   Check mode (the execution-boundary refresh of cron-daily.sh):
+//     tsx daily-pick.ts --check-route <provider/model> [--catalog ... etc.]
 //     Defaults: <repo>/runs, harness/go-pricing.json, <repo>/reports/daily.
 //   Run-list mode:
 //     tsx daily-pick.ts --day-runs <id> --week <YYYYwWW>
@@ -61,7 +64,8 @@ function parseArgs(argv: string[]): Args {
     }
     if (arg === "--catalog" || arg === "--served" || arg === "--date" || arg === "--runs-root"
       || arg === "--pricing" || arg === "--day-dir" || arg === "--day-runs" || arg === "--week"
-      || arg === "--board" || arg === "--exclude" || arg === "--routes" || arg === "--quota") {
+      || arg === "--board" || arg === "--exclude" || arg === "--routes" || arg === "--quota"
+      || arg === "--marks" || arg === "--now" || arg === "--check-route") {
       pending = arg.slice(2).replaceAll("-", "_");
       continue;
     }
@@ -167,7 +171,7 @@ function loadBoard(value: string | undefined): Board | null {
   return board;
 }
 
-type DayRecord = { date: string; model?: string; run_ids: string[] };
+type DayRecord = { date: string; model?: string; route?: string; run_ids: string[] };
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
@@ -193,7 +197,9 @@ function loadDayRecords(dayDir: string): DayRecord[] {
       || !rec.run_ids.every((id) => typeof id === "string")) {
       fault(`day record ${name} has no date string or run_ids array`);
     }
-    records.push({ date: rec.date, model: rec.model as string | undefined, run_ids: rec.run_ids as string[] });
+    records.push({ date: rec.date, model: rec.model as string | undefined,
+      route: typeof rec.route === "string" ? rec.route : undefined,
+      run_ids: rec.run_ids as string[] });
   }
   return records;
 }
@@ -280,11 +286,37 @@ function runList(args: Args): never {
   process.exit(0);
 }
 
-// ---- Daily pick refill (PM order 2026-11-30) -----------------------------------
-// The widened set is the union of routes.json "allowedRoutes" and the values of
-// "pins", with a #variant stripped. A route qualifies only when the executor
-// can run its provider, its plan is subscription or free, and its quota has
-// room. Any read or plan fault leaves the route out (fail closed).
+// ---- Daily pick refill (PM order 2026-11-30, review A remediation) -------------
+// One fail-closed rule proves a route is safe to execute. The widened set, the
+// retest, the primary list, the resume, and the execution-boundary check all
+// use it. A route is eligible only when every condition below can be proved
+// from the local read-only inputs. A missing, malformed, or uncertain input
+// leaves the route out; no branch substitutes an unavailable paid route.
+const PAID_GO_HOLD_UNTIL = "2026-12-18";
+const ARK_ROUTE = "volcengine-agent-plan/glm-5.3-flash";
+const VALID_SOURCES = new Set(["free", "quota", "arkcli:agent-plan"]);
+
+type RefillInput = {
+  config: Record<string, unknown> | null;
+  status: Record<string, unknown> | null;
+  marks: Record<string, unknown> | null;
+  now: string;
+};
+
+type Eligibility = { ok: boolean; reason: string; plan?: string; source?: string };
+
+type EligCtx = {
+  board: Board | null;
+  live: Set<string>;
+  served: Set<string>;
+  pricing: GoPricing;
+  provider: string;
+  excluded: Set<string>;
+  week: string;
+  date: string;
+  weeks: Map<string, Set<string>>;
+};
+
 function optionalJson(value: string | undefined): Record<string, unknown> | null {
   if (value === undefined || value === "" || !existsSync(value)) return null;
   try {
@@ -295,16 +327,24 @@ function optionalJson(value: string | undefined): Record<string, unknown> | null
   }
 }
 
+function refillInput(args: Args): RefillInput {
+  const config = optionalJson(args.routes);
+  const status = optionalJson(args.quota);
+  const marksRaw = optionalJson(args.marks);
+  const marks = marksRaw !== null && isRecord(marksRaw.marks) ? marksRaw.marks : null;
+  return { config, status, marks, now: args.now ?? "0000-01-01T00:00:00Z" };
+}
+
 // run.sh supports opencode-go and one Ark Agent Plan route. Every other
 // provider in routes.json is outside the executor; claude-agent is named in
 // the PM order and is excluded here as well.
 function executorSupports(route: string): boolean {
   const separator = route.indexOf("/");
-  if (separator < 1) return false;
+  if (separator < 1 || separator === route.length - 1) return false;
   const provider = route.slice(0, separator);
   const model = route.slice(separator + 1);
   if (provider === "opencode-go") return model !== "";
-  if (provider === "volcengine-agent-plan") return model === "glm-5.3-flash";
+  if (provider === "volcengine-agent-plan") return route === ARK_ROUTE;
   return false;
 }
 
@@ -318,115 +358,172 @@ function routePlan(route: string, config: Record<string, unknown>): string | nul
   return best === "" ? null : table[best] as string;
 }
 
-function planIsFreeOrSubscription(plan: string, config: Record<string, unknown>): boolean {
+// Resolve alias chains to both the verified source type and the canonical
+// plan id. A cycle or a missing source is a fault, not a free pass.
+function planInfo(plan: string, config: Record<string, unknown>): { source: string; canonical: string } | null {
   const sources = isRecord(config.planSources) ? config.planSources : {};
   let source: unknown = sources[plan];
-  const seen = new Set<string>();
+  let canonical = plan;
+  const seen = new Set<string>([plan]);
   while (typeof source === "string" && source.startsWith("alias:")) {
-    const alias = source.slice(6);
-    if (seen.has(alias)) return false;
-    seen.add(alias);
-    source = sources[alias];
+    canonical = source.slice(6);
+    if (seen.has(canonical)) return null;
+    seen.add(canonical);
+    source = sources[canonical];
   }
-  return source === "free" || source === "quota";
+  if (typeof source !== "string" || source === "") return null;
+  return { source, canonical };
 }
 
-function quotaRoom(plan: string, status: Record<string, unknown>): "ok" | "wait" | "full" {
-  const entry = status[plan];
-  if (!isRecord(entry) || typeof entry.state !== "string") return "wait";
-  if (entry.state === "WAIT" || entry.state === "MARKED") return "wait";
-  const windows = isRecord(entry.windows) ? entry.windows : {};
-  for (const window of Object.values(windows)) {
-    if (!isRecord(window)) continue;
-    const percent = window.percent;
-    if (typeof percent === "number" && Number.isFinite(percent) && percent >= 80) return "full";
+function markActive(marks: Record<string, unknown>, key: string, now: string): boolean {
+  const mark = marks[key];
+  if (mark === undefined) return false;
+  if (!isRecord(mark)) return true;
+  const until = typeof mark.until === "string" ? Date.parse(mark.until) : NaN;
+  const current = Date.parse(now);
+  if (!Number.isFinite(until) || !Number.isFinite(current)) return true;
+  return until > current;
+}
+
+// The single eligibility rule. Each return before `ok` is a safe skip.
+function routeEligibility(route: string, input: RefillInput, ctx: EligCtx): Eligibility {
+  const separator = route.indexOf("/");
+  if (!executorSupports(route) || separator < 1) return { ok: false, reason: "unsupported-provider" };
+  const provider = route.slice(0, separator);
+  const model = route.slice(separator + 1);
+  if (!ctx.served.has(route)) return { ok: false, reason: "not-served" };
+  if (!ctx.live.has(model)) return { ok: false, reason: "not-in-catalog" };
+  if (provider === "opencode-go") {
+    if (provider !== ctx.provider || !ctx.pricing.models[model]
+      || resolveGoModelId(model, ctx.pricing) !== model) return { ok: false, reason: "unpriced" };
   }
-  return "ok";
+  if (ctx.excluded.has(model)) return { ok: false, reason: "excluded" };
+  if (ctx.weeks.get(model)?.has(ctx.week)) return { ok: false, reason: "this-week" };
+  if (input.config === null || input.status === null || input.marks === null) {
+    return { ok: false, reason: "no-refill-input" };
+  }
+  const plan = routePlan(route, input.config);
+  if (plan === null) return { ok: false, reason: "no-plan" };
+  const info = planInfo(plan, input.config);
+  if (info === null) return { ok: false, reason: "no-plan-source" };
+  if (!VALID_SOURCES.has(info.source)) return { ok: false, reason: "metered-plan" };
+  // The paid Go plan stays held until the reset in the PM orders. A verified
+  // free source is exempt; a paid route is never a stand-in for a free one.
+  if (info.source === "quota" && info.canonical === "opencode-go" && ctx.date <= PAID_GO_HOLD_UNTIL) {
+    return { ok: false, reason: "paid-go-held", plan };
+  }
+  if (markActive(input.marks, `plan:${plan}`, input.now)
+    || markActive(input.marks, `plan:${info.canonical}`, input.now)) {
+    return { ok: false, reason: "plan-marked", plan };
+  }
+  if (markActive(input.marks, `route:${route}`, input.now)) return { ok: false, reason: "route-marked", plan };
+  const entry = isRecord(input.status[plan]) ? input.status[plan] : input.status[info.canonical];
+  if (!isRecord(entry) || entry.state !== "GO") return { ok: false, reason: "plan-not-go", plan };
+  const windows = entry.windows;
+  if (!isRecord(windows)) return { ok: false, reason: "no-windows", plan };
+  const names = Object.keys(windows);
+  if (names.length === 0) {
+    if (info.source !== "free") return { ok: false, reason: "no-windows", plan };
+  } else {
+    for (const name of names) {
+      const window = windows[name];
+      const percent = isRecord(window) ? window.percent : undefined;
+      if (typeof percent !== "number" || !Number.isFinite(percent) || percent < 0 || percent > 100) {
+        return { ok: false, reason: "bad-window", plan };
+      }
+      if (percent >= 80) return { ok: false, reason: "plan-80", plan };
+    }
+  }
+  return { ok: true, reason: "ok", plan, source: info.source };
 }
 
 type WidenRow = { route: string; model: string; decision: "pick" | "skip"; reason?: string };
+type PickRow = { route: string; model: string; plan: string; free: boolean };
 
-function widenCandidates(
-  config: Record<string, unknown> | null, status: Record<string, unknown> | null,
-  board: Board | null, excluded: Set<string>,
-): WidenRow[] {
-  if (config === null || status === null) return [];
+function widenCandidates(input: RefillInput, ctx: EligCtx): { rows: WidenRow[]; pick: PickRow | null } {
+  if (input.config === null) return { rows: [], pick: null };
   const routes: string[] = [];
   const add = (value: unknown): void => {
     if (typeof value !== "string") return;
     const route = value.split("#")[0];
     if (route !== "" && !routes.includes(route)) routes.push(route);
   };
-  if (Array.isArray(config.allowedRoutes)) config.allowedRoutes.forEach(add);
-  if (isRecord(config.pins)) {
-    for (const value of Object.values(config.pins)) {
+  if (Array.isArray(input.config.allowedRoutes)) input.config.allowedRoutes.forEach(add);
+  if (isRecord(input.config.pins)) {
+    for (const value of Object.values(input.config.pins)) {
       if (Array.isArray(value)) value.forEach(add);
     }
   }
   const rows: WidenRow[] = [];
+  const picks: PickRow[] = [];
   for (const route of routes) {
     const model = route.slice(route.indexOf("/") + 1);
     let reason: string | undefined;
     if (!executorSupports(route)) reason = "unsupported-provider";
-    else if (onBoard(board, model)) reason = "on-board";
-    else if (excluded.has(model)) reason = "excluded";
+    else if (onBoard(ctx.board, model)) reason = "on-board";
     else {
-      const plan = routePlan(route, config);
-      if (plan === null || !planIsFreeOrSubscription(plan, config)) reason = "metered-plan";
-      else {
-        const room = quotaRoom(plan, status);
-        if (room === "wait") reason = "plan-wait";
-        else if (room === "full") reason = "plan-80";
-      }
+      const verdict = routeEligibility(route, input, ctx);
+      if (!verdict.ok) reason = verdict.reason === "plan-not-go" ? "plan-wait" : verdict.reason;
+      else picks.push({ route, model, plan: verdict.plan ?? "", free: verdict.source === "free" });
     }
     rows.push({ route, model, decision: reason === undefined ? "pick" : "skip", reason });
-    if (reason === undefined) break;
   }
-  return rows;
+  // A verified free route always outranks a paid subscription, even when a
+  // paid route appears first in routes.json.
+  picks.sort((a, b) => Number(a.free) - Number(b.free));
+  return { rows, pick: picks[0] ?? null };
 }
 
 function oldestBoardEntry(
-  board: Board, excluded: Set<string>, last: Map<string, string>, provider: string,
+  input: RefillInput, ctx: EligCtx, last: Map<string, string>,
 ): { model: string; route: string; date: string } | null {
-  const ids = [...board.entries.keys()].filter((id) => !excluded.has(id));
-  ids.sort((a, b) => {
-    const left = board.entries.get(a)!;
-    const right = board.entries.get(b)!;
-    const la = left.date > (last.get(a) ?? "") ? left.date : last.get(a) ?? left.date;
-    const lb = right.date > (last.get(b) ?? "") ? right.date : last.get(b) ?? right.date;
-    if (la !== lb) return la < lb ? -1 : 1;
-    return byteOrder(a, b);
+  if (ctx.board === null) return null;
+  const rows: Array<{ model: string; route: string; date: string }> = [];
+  for (const [model, entry] of ctx.board.entries) {
+    if (ctx.excluded.has(model)) continue;
+    const route = entry.route ?? `${ctx.provider}/${model}`;
+    if (!routeEligibility(route, input, ctx).ok) continue;
+    // An authoritative day record wins over the board run's week Sunday.
+    rows.push({ model, route, date: last.get(model) ?? entry.date });
+  }
+  rows.sort((a, b) => {
+    if (a.date !== b.date) return a.date < b.date ? -1 : 1;
+    return byteOrder(a.model, b.model);
   });
-  if (ids.length === 0) return null;
-  const model = ids[0];
-  const entry = board.entries.get(model)!;
-  const date = entry.date > (last.get(model) ?? "") ? entry.date : last.get(model) ?? entry.date;
-  return { model, route: entry.route ?? `${provider}/${model}`, date };
+  return rows[0] ?? null;
 }
 
-function selection(args: Args): never {
+// The execution-boundary refresh used by cron-daily.sh. It re-reads the same
+// local inputs and prints the verdict as JSON, so the job never executes a
+// route whose eligibility can no longer be proved.
+function checkRoute(args: Args): never {
   const date = parseDay(args.date, "date");
-  const week = isoWeek(date);
+  const base = baseContext(args, date);
+  const input = refillInput(args);
+  const route = args.check_route ?? "";
+  const verdict = routeEligibility(route, input, base.ctx);
+  console.log(JSON.stringify({ schema: 1, route, model: route.slice(route.indexOf("/") + 1),
+    ok: verdict.ok, reason: verdict.reason, plan: verdict.plan ?? null }));
+  console.error(`CHECK_ROUTE route=${route} ok=${verdict.ok ? "yes" : "no"} reason=${verdict.reason}`);
+  process.exit(verdict.ok ? 0 : 3);
+}
+
+type Base = { ctx: EligCtx; last: Map<string, string>; today: DayRecord | undefined; todayDate: string };
+
+// One loader for the selection and check modes. Both see the same catalog,
+// served list, price table, day records and run scan.
+function baseContext(args: Args, date: string): Base {
   const runsRoot = requireDir(args.runs_root, "runs root", DEFAULT_RUNS);
   const dayDir = args.day_dir ?? DEFAULT_DAY_DIR;
-  // D26: `--exclude` keeps the tried models out of the pick and the order.
   const excluded = new Set(
     (args.exclude ?? "").split(",").map((id) => id.trim()).filter((id) => id !== ""),
   );
-
   let pricing: GoPricing;
   try {
     pricing = loadPricing(args.pricing ?? DEFAULT_PRICING).pricing;
   } catch (error) {
     fault(`cannot read the price table: ${error instanceof Error ? error.message.split("\n")[0] : error}`);
   }
-  const models = pricing.models;
-  const provider = String(pricing.provider ?? "opencode-go");
-  // The D26 pick list is active only when the table declares its minimum. A
-  // synthetic or older table without the field keeps rule 4 and rule 5.
-  const pickMinRaw = pricing.pick_min_requests_per_month;
-  const pickMin = typeof pickMinRaw === "number" && Number.isFinite(pickMinRaw) ? pickMinRaw : null;
-
   let catalog: unknown;
   try {
     catalog = JSON.parse(readFileSync(requireFile(args.catalog, "catalog"), "utf8"));
@@ -437,27 +534,14 @@ function selection(args: Args): never {
   if (!Array.isArray(liveRaw) || liveRaw.length === 0 || !liveRaw.every((id) => typeof id === "string")) {
     fault("the catalog is empty, not JSON, or has no live models");
   }
-  const live = [...new Set(liveRaw as string[])];
-
+  const live = new Set([...new Set(liveRaw as string[])]);
   const served = new Set(
     readFileSync(requireFile(args.served, "served"), "utf8")
-      .split("\n")
-      .map((line) => line.trim())
-      .filter((line) => line !== ""),
+      .split("\n").map((line) => line.trim()).filter((line) => line !== ""),
   );
   if (served.size === 0) fault("the served list is empty");
-
   const records = loadDayRecords(dayDir);
   const today = records.find((record) => record.date === date);
-  // D26: the selector resumes from the day record only when the exclude list
-  // is empty. A day record with a non-empty exclude list gives a new choice.
-  if (today && excluded.size === 0) {
-    const resume = { schema: 1, date, week, model: today.model, reason: "resume" };
-    console.log(JSON.stringify(resume));
-    console.error(`DAILY_PICK date=${date} model=${today.model} reason=resume`);
-    process.exit(0);
-  }
-
   const rundate = new Map<string, string>();
   for (const record of records) {
     for (const runId of record.run_ids) {
@@ -465,15 +549,44 @@ function selection(args: Args): never {
       if (record.date > previous) rundate.set(runId, record.date);
     }
   }
-
   const { last, weeks } = scanRuns(runsRoot, pricing, rundate);
+  return {
+    ctx: {
+      board: loadBoard(args.board), live, served, pricing,
+      provider: String(pricing.provider ?? "opencode-go"), excluded, week: isoWeek(date), date, weeks,
+    },
+    last, today, todayDate: date,
+  };
+}
+
+function selection(args: Args): never {
+  const date = parseDay(args.date, "date");
+  const { ctx, last, today } = baseContext(args, date);
+  const { board, live, served, pricing, provider, excluded, week, weeks } = ctx;
+  const models = pricing.models;
+  // The D26 pick list is active only when the table declares its minimum. A
+  // synthetic or older table without the field keeps rule 4 and rule 5.
+  const pickMinRaw = pricing.pick_min_requests_per_month;
+  const pickMin = typeof pickMinRaw === "number" && Number.isFinite(pickMinRaw) ? pickMinRaw : null;
+  const liveIds = [...live];
+
+  // D26: the selector resumes from the day record only when the exclude list
+  // is empty. The resume keeps the selected route from the record so the job
+  // executes the same provider/model it picked (review A F4).
+  if (today && excluded.size === 0) {
+    const resume: Record<string, unknown> = { schema: 1, date, week, model: today.model, reason: "resume" };
+    if (today.route !== undefined) resume.route = today.route;
+    console.log(JSON.stringify(resume));
+    console.error(`DAILY_PICK date=${date} model=${today.model} reason=resume`);
+    process.exit(0);
+  }
 
   // A served model matches an exact line <provider>/<id>; a substring is a
   // defect (case 6.1.11). The excluded lists sort in byte order.
-  const unpriced = live.filter((id) => !models[id]).sort(byteOrder);
-  const gone = Object.keys(models).filter((id) => !live.includes(id)).sort(byteOrder);
-  const priced = live.filter((id) => models[id] && served.has(`${provider}/${id}`)).sort(byteOrder);
-  const unservable = live.filter((id) => models[id] && !served.has(`${provider}/${id}`)).sort(byteOrder);
+  const unpriced = liveIds.filter((id) => !models[id]).sort(byteOrder);
+  const gone = Object.keys(models).filter((id) => !live.has(id)).sort(byteOrder);
+  const priced = liveIds.filter((id) => models[id] && served.has(`${provider}/${id}`)).sort(byteOrder);
+  const unservable = liveIds.filter((id) => models[id] && !served.has(`${provider}/${id}`)).sort(byteOrder);
   const requests = (id: string): number => {
     const value = models[id]?.requests_per_month;
     return typeof value === "number" && Number.isFinite(value) ? value : 0;
@@ -523,7 +636,7 @@ function selection(args: Args): never {
       model: pick,
       reason,
       last_test: pick === null ? null : last.get(pick) ?? null,
-      counts: { live: live.length, candidates: candidates.length, eligible: eligible.length, untested: untested.length },
+      counts: { live: live.size, candidates: candidates.length, eligible: eligible.length, untested: untested.length },
       excluded: { unpriced, gone, unservable, this_week: thisWeek },
       order,
     };
@@ -579,7 +692,6 @@ function selection(args: Args): never {
     return byteOrder(a, b);
   };
 
-  const board = loadBoard(args.board);
   const candidates = priced.filter((id) => onList(id) && onHighUse(id));
   const thisWeek = candidates.filter((id) => weeks.get(id)?.has(week)).sort(byteOrder);
   // Newness of D26: not in `models[].id` of the board. A history model counts
@@ -596,13 +708,14 @@ function selection(args: Args): never {
   }));
 
   // The refill branches run only when the high-use list has no new model.
+  // Both use the same fail-closed eligibility rule as the execution check.
   const listPick = eligible[0] ?? null;
-  const widen = listPick === null
-    ? widenCandidates(optionalJson(args.routes), optionalJson(args.quota), board, excluded)
-    : [];
-  const widenPick = widen.find((row) => row.decision === "pick") ?? null;
-  const retest = listPick === null && widenPick === null && board !== null
-    ? oldestBoardEntry(board, excluded, last, provider)
+  const input = refillInput(args);
+  const refill = listPick === null ? widenCandidates(input, ctx) : { rows: [], pick: null };
+  const widen = refill.rows;
+  const widenPick = refill.pick;
+  const retest = listPick === null && widenPick === null
+    ? oldestBoardEntry(input, ctx, last)
     : null;
   const pick = listPick ?? widenPick?.model ?? retest?.model ?? null;
   const reason = listPick !== null
@@ -621,7 +734,7 @@ function selection(args: Args): never {
     model: pick,
     reason,
     last_test: lastTest,
-    counts: { live: live.length, candidates: candidates.length, eligible: eligible.length, untested: untested.length },
+    counts: { live: live.size, candidates: candidates.length, eligible: eligible.length, untested: untested.length },
     excluded: { unpriced, gone, unservable, this_week: thisWeek },
     order,
   };
@@ -653,7 +766,8 @@ function requireFile(value: string | undefined, label: string): string {
 
 const args = parseArgs(process.argv.slice(2));
 try {
-  if (args.day_runs !== undefined) runList(args);
+  if (args.check_route !== undefined) checkRoute(args);
+  else if (args.day_runs !== undefined) runList(args);
   else selection(args);
 } catch (error) {
   fault(error instanceof Error ? error.message.split("\n")[0] : String(error));
