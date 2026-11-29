@@ -4,6 +4,8 @@
 
 - [~] **Track: Harder A–H criteria from interleavings, state sequences, and robustness variants** — Status: in progress (PM 2026-11-29)
   - *Link: [rigor_a_h](./tracks/rigor_a_h/)*
+- [~] **Track: Daily pick refill** — Status: in progress (PM order 2026-11-30 00:45)
+  - *Link: [daily_pick_refill_20261130](./tracks/daily_pick_refill_20261130/)*
 
 ## All tracks
 
@@ -13,6 +15,7 @@
 | runs_tests_track_20261127 | Tests runs for glm-5.3-flash, kimi-k2.7-code, mimo-v2.6-flash, and qwen3.8-flash | Chore | shelved, waits for the Go month reset 2026-12-18 | 2026-11-27 |
 | runs_go_new_models_20261127 | Current runs for new Go models | Chore | shelved, not done (PM 2026-11-27) | 2026-11-27 |
 | rigor_a_h | Harder A–H criteria from interleavings, state sequences, and robustness variants | Feature | in progress | 2026-10-25 |
+| daily_pick_refill_20261130 | Daily pick refill | Bug | in progress | 2026-11-30 |
 
 ## Backlog
 
