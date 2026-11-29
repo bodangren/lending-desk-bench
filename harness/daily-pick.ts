@@ -9,6 +9,7 @@
 //     tsx daily-pick.ts --catalog <file> --served <file> --date <YYYY-MM-DD>
 //        [--runs-root <dir>] [--pricing <file>] [--day-dir <dir>]
 //        [--board <benchmark.json>] [--exclude <id1,id2,...>]
+//        [--routes <routes.json>] [--quota <ra-quota-status.json>]
 //     Defaults: <repo>/runs, harness/go-pricing.json, <repo>/reports/daily.
 //   Run-list mode:
 //     tsx daily-pick.ts --day-runs <id> --week <YYYYwWW>
@@ -60,7 +61,7 @@ function parseArgs(argv: string[]): Args {
     }
     if (arg === "--catalog" || arg === "--served" || arg === "--date" || arg === "--runs-root"
       || arg === "--pricing" || arg === "--day-dir" || arg === "--day-runs" || arg === "--week"
-      || arg === "--board" || arg === "--exclude") {
+      || arg === "--board" || arg === "--exclude" || arg === "--routes" || arg === "--quota") {
       pending = arg.slice(2).replaceAll("-", "_");
       continue;
     }
@@ -109,11 +110,27 @@ function requireDir(value: string | undefined, label: string, fallback: string):
 // The board file of spec D23: the ranked ids (`models[].id`) and the history
 // ids (`history.models[].id`). A board that does not exist yet counts as
 // empty, so the job can pass the file before the first publish (D23).
-type Board = { ranked: Set<string>; history: Set<string> };
+type BoardEntry = { route?: string; date: string };
+type Board = { ranked: Set<string>; history: Set<string>; entries: Map<string, BoardEntry> };
+
+// The board match used by the D26 candidate filter. The widened and retest
+// branches call this helper too, so all three branches use one id rule.
+function onBoard(board: Board | null, id: string): boolean {
+  return board !== null && board.ranked.has(id);
+}
+
+// The date of a published run id: the Sunday of its ISO week, else the zero
+// date. The board holds run ids in `repeats.runs` and in `sources`.
+function publishedRunDate(runId: string): string {
+  const token = WEEK_TOKEN.exec(runId);
+  return token ? sundayOfIsoWeek(`${token[1]}w${token[2]}`) : "0000-00-00";
+}
 
 function loadBoard(value: string | undefined): Board | null {
   if (value === undefined || value === "") return null;
-  const board: Board = { ranked: new Set<string>(), history: new Set<string>() };
+  const board: Board = {
+    ranked: new Set<string>(), history: new Set<string>(), entries: new Map<string, BoardEntry>(),
+  };
   if (!existsSync(value)) return board;
   let parsed: unknown;
   try {
@@ -124,7 +141,23 @@ function loadBoard(value: string | undefined): Board | null {
   if (!isRecord(parsed)) return board;
   const ranked = Array.isArray(parsed.models) ? parsed.models : [];
   for (const entry of ranked) {
-    if (isRecord(entry) && typeof entry.id === "string") board.ranked.add(entry.id);
+    if (!isRecord(entry) || typeof entry.id !== "string") continue;
+    const id = entry.id;
+    board.ranked.add(id);
+    let date = "0000-00-00";
+    const repeats = isRecord(entry.repeats) ? entry.repeats.runs : undefined;
+    for (const run of Array.isArray(repeats) ? repeats : []) {
+      if (typeof run === "string" && publishedRunDate(run) > date) date = publishedRunDate(run);
+    }
+    if (isRecord(entry.sources)) {
+      for (const source of Object.values(entry.sources)) {
+        if (typeof source === "string" && publishedRunDate(source) > date) date = publishedRunDate(source);
+      }
+    }
+    board.entries.set(id, {
+      route: typeof entry.provider_model === "string" ? entry.provider_model : undefined,
+      date,
+    });
   }
   const history = isRecord(parsed.history) ? parsed.history.models : undefined;
   const historyModels = Array.isArray(history) ? history : [];
@@ -245,6 +278,130 @@ function runList(args: Args): never {
   ids.sort(byteOrder);
   console.log(JSON.stringify(ids));
   process.exit(0);
+}
+
+// ---- Daily pick refill (PM order 2026-11-30) -----------------------------------
+// The widened set is the union of routes.json "allowedRoutes" and the values of
+// "pins", with a #variant stripped. A route qualifies only when the executor
+// can run its provider, its plan is subscription or free, and its quota has
+// room. Any read or plan fault leaves the route out (fail closed).
+function optionalJson(value: string | undefined): Record<string, unknown> | null {
+  if (value === undefined || value === "" || !existsSync(value)) return null;
+  try {
+    const parsed: unknown = JSON.parse(readFileSync(value, "utf8"));
+    return isRecord(parsed) ? parsed : null;
+  } catch {
+    return null;
+  }
+}
+
+// run.sh supports opencode-go and one Ark Agent Plan route. Every other
+// provider in routes.json is outside the executor; claude-agent is named in
+// the PM order and is excluded here as well.
+function executorSupports(route: string): boolean {
+  const separator = route.indexOf("/");
+  if (separator < 1) return false;
+  const provider = route.slice(0, separator);
+  const model = route.slice(separator + 1);
+  if (provider === "opencode-go") return model !== "";
+  if (provider === "volcengine-agent-plan") return model === "glm-5.3-flash";
+  return false;
+}
+
+function routePlan(route: string, config: Record<string, unknown>): string | null {
+  const table = isRecord(config.routeToPlan) ? config.routeToPlan : {};
+  if (typeof table[route] === "string") return table[route] as string;
+  let best = "";
+  for (const key of Object.keys(table)) {
+    if (key.endsWith("/") && route.startsWith(key) && key.length > best.length) best = key;
+  }
+  return best === "" ? null : table[best] as string;
+}
+
+function planIsFreeOrSubscription(plan: string, config: Record<string, unknown>): boolean {
+  const sources = isRecord(config.planSources) ? config.planSources : {};
+  let source: unknown = sources[plan];
+  const seen = new Set<string>();
+  while (typeof source === "string" && source.startsWith("alias:")) {
+    const alias = source.slice(6);
+    if (seen.has(alias)) return false;
+    seen.add(alias);
+    source = sources[alias];
+  }
+  return source === "free" || source === "quota";
+}
+
+function quotaRoom(plan: string, status: Record<string, unknown>): "ok" | "wait" | "full" {
+  const entry = status[plan];
+  if (!isRecord(entry) || typeof entry.state !== "string") return "wait";
+  if (entry.state === "WAIT" || entry.state === "MARKED") return "wait";
+  const windows = isRecord(entry.windows) ? entry.windows : {};
+  for (const window of Object.values(windows)) {
+    if (!isRecord(window)) continue;
+    const percent = window.percent;
+    if (typeof percent === "number" && Number.isFinite(percent) && percent >= 80) return "full";
+  }
+  return "ok";
+}
+
+type WidenRow = { route: string; model: string; decision: "pick" | "skip"; reason?: string };
+
+function widenCandidates(
+  config: Record<string, unknown> | null, status: Record<string, unknown> | null,
+  board: Board | null, excluded: Set<string>,
+): WidenRow[] {
+  if (config === null || status === null) return [];
+  const routes: string[] = [];
+  const add = (value: unknown): void => {
+    if (typeof value !== "string") return;
+    const route = value.split("#")[0];
+    if (route !== "" && !routes.includes(route)) routes.push(route);
+  };
+  if (Array.isArray(config.allowedRoutes)) config.allowedRoutes.forEach(add);
+  if (isRecord(config.pins)) {
+    for (const value of Object.values(config.pins)) {
+      if (Array.isArray(value)) value.forEach(add);
+    }
+  }
+  const rows: WidenRow[] = [];
+  for (const route of routes) {
+    const model = route.slice(route.indexOf("/") + 1);
+    let reason: string | undefined;
+    if (!executorSupports(route)) reason = "unsupported-provider";
+    else if (onBoard(board, model)) reason = "on-board";
+    else if (excluded.has(model)) reason = "excluded";
+    else {
+      const plan = routePlan(route, config);
+      if (plan === null || !planIsFreeOrSubscription(plan, config)) reason = "metered-plan";
+      else {
+        const room = quotaRoom(plan, status);
+        if (room === "wait") reason = "plan-wait";
+        else if (room === "full") reason = "plan-80";
+      }
+    }
+    rows.push({ route, model, decision: reason === undefined ? "pick" : "skip", reason });
+    if (reason === undefined) break;
+  }
+  return rows;
+}
+
+function oldestBoardEntry(
+  board: Board, excluded: Set<string>, last: Map<string, string>, provider: string,
+): { model: string; route: string; date: string } | null {
+  const ids = [...board.entries.keys()].filter((id) => !excluded.has(id));
+  ids.sort((a, b) => {
+    const left = board.entries.get(a)!;
+    const right = board.entries.get(b)!;
+    const la = left.date > (last.get(a) ?? "") ? left.date : last.get(a) ?? left.date;
+    const lb = right.date > (last.get(b) ?? "") ? right.date : last.get(b) ?? right.date;
+    if (la !== lb) return la < lb ? -1 : 1;
+    return byteOrder(a, b);
+  });
+  if (ids.length === 0) return null;
+  const model = ids[0];
+  const entry = board.entries.get(model)!;
+  const date = entry.date > (last.get(model) ?? "") ? entry.date : last.get(model) ?? entry.date;
+  return { model, route: entry.route ?? `${provider}/${model}`, date };
 }
 
 function selection(args: Args): never {
@@ -427,8 +584,7 @@ function selection(args: Args): never {
   const thisWeek = candidates.filter((id) => weeks.get(id)?.has(week)).sort(byteOrder);
   // Newness of D26: not in `models[].id` of the board. A history model counts
   // as new. Without the board flag every list candidate counts as new.
-  const newCandidates = (board === null ? candidates : candidates.filter((id) => !board.ranked.has(id)))
-    .filter((id) => !excluded.has(id));
+  const newCandidates = candidates.filter((id) => !onBoard(board, id) && !excluded.has(id));
   const eligible = newCandidates.filter((id) => !weeks.get(id)?.has(week));
   eligible.sort(byListKey);
   const untested = eligible.filter((id) => !last.has(id));
@@ -439,11 +595,24 @@ function selection(args: Args): never {
     requests_per_month: requests(id),
   }));
 
-  const pick = eligible[0] ?? null;
-  const reason = pick === null ? "none" : last.has(pick) ? "stalest" : "untested";
+  // The refill branches run only when the high-use list has no new model.
+  const listPick = eligible[0] ?? null;
+  const widen = listPick === null
+    ? widenCandidates(optionalJson(args.routes), optionalJson(args.quota), board, excluded)
+    : [];
+  const widenPick = widen.find((row) => row.decision === "pick") ?? null;
+  const retest = listPick === null && widenPick === null && board !== null
+    ? oldestBoardEntry(board, excluded, last, provider)
+    : null;
+  const pick = listPick ?? widenPick?.model ?? retest?.model ?? null;
+  const reason = listPick !== null
+    ? last.has(listPick) ? "stalest" : "untested"
+    : widenPick !== null ? "widen" : retest !== null ? "retest" : "none";
+  const route = widenPick?.route ?? retest?.route ?? null;
+  const lastTest = retest !== null ? retest.date : listPick !== null ? last.get(listPick) ?? null : null;
   const group = pick === null || board === null
     ? 0
-    : board.ranked.has(pick) ? 3 : board.history.has(pick) ? 2 : 1;
+    : onBoard(board, pick) ? 3 : board.history.has(pick) ? 2 : 1;
   const isNew = group === 1 || group === 2;
   const output: Record<string, unknown> = {
     schema: 1,
@@ -451,7 +620,7 @@ function selection(args: Args): never {
     week,
     model: pick,
     reason,
-    last_test: pick === null ? null : last.get(pick) ?? null,
+    last_test: lastTest,
     counts: { live: live.length, candidates: candidates.length, eligible: eligible.length, untested: untested.length },
     excluded: { unpriced, gone, unservable, this_week: thisWeek },
     order,
@@ -460,6 +629,10 @@ function selection(args: Args): never {
     output.group = group;
     output.new = isNew;
   }
+  if (reason === "widen" || reason === "retest") {
+    output.route = route;
+    output.widen = widen;
+  }
   console.log(JSON.stringify(output));
   let line = `DAILY_PICK date=${date} model=${pick ?? "none"} reason=${reason}`
     + ` last_test=${output.last_test ?? "none"} candidates=${candidates.length}`
@@ -467,6 +640,7 @@ function selection(args: Args): never {
   if (board !== null && pick !== null) {
     line += ` group=${group} new=${isNew ? "yes" : "no"}`;
   }
+  if (route !== null) line += ` route=${route}`;
   console.error(line);
   process.exit(pick === null ? 3 : 0);
 }

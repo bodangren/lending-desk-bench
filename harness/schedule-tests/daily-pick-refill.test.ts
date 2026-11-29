@@ -43,7 +43,7 @@ afterAll(() => {
 
 type Fixture = {
   root: string; home: string; catalog: string; served: string; runs: string; days: string;
-  pricing: string; board: string; routes: string; quota: string; repo: string; bin: string;
+  pricing: string; board: string; routes: string; quota: string; repo: string; origin: string; bin: string;
   selector: string; batch: string; notify: string; sink: string; lock: string; meminfo: string;
   cron: string; selectorLog: string; batchLog: string;
 };
@@ -53,6 +53,16 @@ function script(path: string, body: string): void {
   mkdirSync(dirname(path), { recursive: true });
   writeFileSync(path, body, { mode: 0o755 });
 }
+function gitRun(args: string[], f: Fixture): string {
+  const r = spawnSync("git", args, {
+    cwd: f.repo,
+    env: { PATH: "/usr/bin:/bin", HOME: f.home, GIT_CONFIG_GLOBAL: "/dev/null", GIT_CONFIG_SYSTEM: "/dev/null" },
+    encoding: "utf8",
+  });
+  if (r.status !== 0) throw new Error(`git ${args.join(" ")}: ${r.stderr}`);
+  return r.stdout.trim();
+}
+
 function pricing(lowOnly = false): Record<string, unknown> {
   return {
     schema: 1, source: "test", retrieved: DATE, provider: "opencode-go",
@@ -62,6 +72,9 @@ function pricing(lowOnly = false): Record<string, unknown> {
     models: {
       [LOW]: { name: LOW, api: "openai-completions", high_usage: true, batch: false,
         requests_per_month: 900, page_order: 1, monthly_usage_usd: 0,
+        rates: { input: 0, output: 0, cacheRead: 0, cacheWrite: 0 } },
+      [WIDEN]: { name: WIDEN, api: "openai-completions", high_usage: true, batch: false,
+        requests_per_month: 900, page_order: 3, monthly_usage_usd: 0,
         rates: { input: 0, output: 0, cacheRead: 0, cacheWrite: 0 } },
       ...(lowOnly ? {} : {
         "on-board": { name: "on-board", api: "openai-completions", high_usage: true, batch: true,
@@ -124,6 +137,7 @@ function fixture(): Fixture {
   const root = mkdtempSync(join(TMP_ROOT, "daily-pick-refill-"));
   const home = join(root, "home");
   const repo = join(root, "repo");
+  const origin = join(root, "origin.git");
   const bin = join(root, "bin");
   const runs = join(root, "runs");
   const days = join(root, "reports/daily");
@@ -144,8 +158,8 @@ function fixture(): Fixture {
   const batchLog = join(root, "batch.log");
   for (const dir of [home, runs, days, join(repo, "harness"), bin]) mkdirSync(dir, { recursive: true });
   writeFileSync(pricingPath, JSON.stringify(pricing(), null, 2) + "\n");
-  writeFileSync(catalog, JSON.stringify({ live: ["on-board", LOW] }) + "\n");
-  writeFileSync(served, `opencode-go/on-board\nopencode-go/${LOW}\n`);
+  writeFileSync(catalog, JSON.stringify({ live: ["on-board", LOW, WIDEN] }) + "\n");
+  writeFileSync(served, `opencode-go/on-board\nopencode-go/${LOW}\nopencode-go/${WIDEN}\n`);
   writeFileSync(boardPath, JSON.stringify(board(), null, 2) + "\n");
   writeFileSync(routesPath, JSON.stringify(routes(true), null, 2) + "\n");
   writeFileSync(quotaPath, JSON.stringify(quota(), null, 2) + "\n");
@@ -155,6 +169,8 @@ function fixture(): Fixture {
 
   copyFileSync(join(HARNESS, "cron-daily.sh"), cron);
   copyFileSync(join(HARNESS, "opencode-host.sh"), join(repo, "harness/opencode-host.sh"));
+  mkdirSync(join(repo, "harness/model-guide"), { recursive: true });
+  copyFileSync(join(HARNESS, "model-guide/leak-check.ts"), join(repo, "harness/model-guide/leak-check.ts"));
   for (const name of ["daily-pick.ts", "go-cost.ts", "candidate-contract.ts", "package.json", "toolchain.sh"])
     symlinkSync(join(HARNESS, name), join(repo, "harness", name));
   symlinkSync(join(HARNESS, "node_modules"), join(repo, "harness/node_modules"));
@@ -163,7 +179,8 @@ function fixture(): Fixture {
 const fs = require('node:fs');
 fs.appendFileSync(process.env.SELECTOR_LOG, JSON.stringify(process.argv.slice(2)) + '\\n');
 const model = process.env.PICK_MODEL || '${WIDEN}';
-const reason = process.env.PICK_REASON || 'widen';
+const reasonFile = process.env.PICK_REASON_FILE || '';
+const reason = reasonFile && fs.existsSync(reasonFile) ? fs.readFileSync(reasonFile, 'utf8').trim() : 'widen';
 const route = process.env.PICK_ROUTE || 'opencode-go/' + model;
 console.log(JSON.stringify({schema:1, date:process.env.BENCH_DAILY_DATE, week:'2026w49', model, reason, route,
   last_test:null, counts:{live:2,candidates:1,eligible:0,untested:0},
@@ -173,13 +190,36 @@ console.error('DAILY_PICK date=' + process.env.BENCH_DAILY_DATE + ' model=' + mo
 `);
   script(batch, `#!/usr/bin/env node
 const fs = require('node:fs');
-fs.appendFileSync(process.env.BATCH_LOG, JSON.stringify({model: process.argv[process.argv.indexOf('--model')+1]}) + '\\n');
+const path = require('node:path');
+const track = process.env.BENCH_TRACK || 'build';
+const model = process.argv[process.argv.indexOf('--model') + 1];
+fs.appendFileSync(process.env.BATCH_LOG, JSON.stringify({model, track}) + '\\n');
+const artifacts = path.join(process.env.BENCH_RUNS_ROOT, 'a-' + model.replaceAll('.', '-') + '-' + track + '-' + process.env.WEEK + '-r1', 'artifacts');
+fs.mkdirSync(artifacts, {recursive:true});
+fs.writeFileSync(path.join(artifacts, 'provenance.json'), JSON.stringify({
+  executor: {kind:'opencode'}, model: 'opencode-go/' + model, arm: 'a', track,
+}));
+if (process.env.STUB_UPDATE_BOARD === '1') {
+  const boardPath = process.env.STUB_BOARD_PATH;
+  const board = JSON.parse(fs.readFileSync(boardPath, 'utf8'));
+  if (!board.models.some((row) => row.id === model)) board.models.push({id: model});
+  fs.writeFileSync(boardPath, JSON.stringify(board, null, 2) + '\\n');
+}
 `);
   script(notify, `#!/usr/bin/env bash\nprintf '%s\\n' "$1" >> ${JSON.stringify(sink)}\n`);
   script(join(bin, "opencode"), "#!/usr/bin/env bash\nexit 0\n");
   script(join(bin, "openchamber"), "#!/usr/bin/env bash\nexit 0\n");
+  const early = { repo, home } as Fixture;
+  gitRun(["init", "-q", "-b", "main", repo], early);
+  gitRun(["init", "-q", "--bare", "-b", "main", origin], early);
+  gitRun(["config", "user.email", "refill@example.invalid"], early);
+  gitRun(["config", "user.name", "Refill Test"], early);
+  gitRun(["remote", "add", "origin", origin], early);
+  gitRun(["add", "docs/"], early);
+  gitRun(["commit", "-q", "-m", "initial"], early);
+  gitRun(["push", "-q", "origin", "main"], early);
   return { root, home, catalog, served, runs, days, pricing: pricingPath, board: boardPath, routes: routesPath,
-    quota: quotaPath, repo, bin, selector, batch, notify, sink, lock, meminfo, cron, selectorLog, batchLog };
+    quota: quotaPath, repo, origin, bin, selector, batch, notify, sink, lock, meminfo, cron, selectorLog, batchLog };
 }
 
 function pick(f: Fixture, options: { routes?: string; quota?: string; board?: string } = {}): Result {
@@ -201,6 +241,8 @@ function output(r: Result): Record<string, any> {
 }
 function job(f: Fixture, env: Record<string, string> = {}): Result {
   const quotaCmd = join(f.root, "quota.cjs");
+  const reasonFile = join(f.root, "pick-reason.txt");
+  writeFileSync(reasonFile, env.PICK_REASON ?? "widen");
   script(quotaCmd, `#!/usr/bin/env node\nprocess.stdout.write(JSON.stringify({usage:{windows:{weekly:{usedPercent:${env.QUOTA_WEEKLY ?? "10"}},monthly:{usedPercent:${env.QUOTA_MONTHLY ?? "10"}}}}}));\n`);
   const base: Record<string, string> = {
     PATH: `${f.bin}:${dirname(process.execPath)}:/usr/bin:/bin`, HOME: f.home, TMPDIR: f.root, TMP: f.root,
@@ -212,7 +254,7 @@ function job(f: Fixture, env: Record<string, string> = {}): Result {
     BENCH_DAILY_SELECT: f.selector, BENCH_DAILY_BATCH: f.batch, BENCH_DAILY_QUOTA_CMD: quotaCmd,
     BENCH_DAILY_POST: "0", BENCH_DAILY_PUBLISH: "0", BENCH_DAILY_LOCK: f.lock,
     BENCH_DAILY_NOTIFY_CMD: f.notify, BENCH_DAILY_NOW: "02:00", BENCH_MEMINFO: f.meminfo,
-    SELECTOR_LOG: f.selectorLog, BATCH_LOG: f.batchLog, PICK_MODEL: WIDEN, PICK_REASON: "widen",
+    SELECTOR_LOG: f.selectorLog, BATCH_LOG: f.batchLog, PICK_MODEL: WIDEN, PICK_REASON_FILE: reasonFile,
   };
   const clean = { ...env };
   delete clean.QUOTA_WEEKLY;
@@ -238,7 +280,8 @@ describe("daily pick refill", () => {
     expect(out.model).toBe(WIDEN);
     expect(out.reason).toBe("widen");
     expect(out.route).toBe(`opencode-go/${WIDEN}`);
-    expect(r.stderr).toContain(`reason=widen route=opencode-go/${WIDEN}`);
+    expect(r.stderr).toContain("reason=widen");
+    expect(r.stderr).toContain(`route=opencode-go/${WIDEN}`);
     const decisions = (out.widen ?? []) as Array<{ route: string; decision: string; reason?: string }>;
     expect(decisions.find((row) => row.route === "opencode-go/on-board")?.reason).toBe("on-board");
     expect(decisions.find((row) => row.route === "claude-agent/sonnet")?.reason).toBe("unsupported-provider");
@@ -270,7 +313,7 @@ describe("daily pick refill", () => {
   caseOf("W4 an empty widen re-tests the oldest board entry with reason=retest", f => {
     writeFileSync(f.routes, JSON.stringify(routes(false), null, 2) + "\n");
     writeFileSync(f.quota, JSON.stringify({
-      "free-plan": { state: "GO", windows: { "5h": { percent: 10 } } },
+      "free-plan": { state: "WAIT", windows: { "5h": { percent: 10 } } },
       "wait-plan": { state: "MARKED", windows: {} },
       "hot-plan": { state: "GO", windows: { weekly: { percent: 85 } } },
     }, null, 2) + "\n");
@@ -280,8 +323,8 @@ describe("daily pick refill", () => {
     expect(out.reason).toBe("retest");
     expect(out.model).toBe("oldest");
     expect(out.route).toBe("opencode-go/oldest");
-    expect(out.last_test).toBe("2026-11-16"); // Sunday of 2026w45
-    expect((out.widen ?? [])).toEqual([]);
+    expect(out.last_test).toBe("2026-11-08"); // Sunday of 2026w45
+    expect((out.widen ?? []).every((row: { decision: string }) => row.decision === "skip")).toBe(true);
   });
 
   caseOf("W5 a night with no board and no routes still skips", f => {
@@ -302,17 +345,19 @@ describe("daily pick refill", () => {
   });
 
   caseOf("W7 cron-daily accepts widen and retest but refuses another non-high-use pick", f => {
-    const widen = job(f);
+    const publishEnv = { BENCH_DAILY_PUBLISH: "1", STUB_UPDATE_BOARD: "1",
+      STUB_BOARD_PATH: join(f.repo, "docs/assets/data/benchmark.json") };
+    const widen = job(f, publishEnv);
     expect(widen.status, `a widened pick must run\n${widen.stdout}\n${widen.stderr}`).toBe(0);
     expect(logLines(f.batchLog).length, "the widened pick must reach the batches").toBe(4);
     expect(sinkLines(f)[0]).toContain("reason=widen");
 
     rmSync(f.sink, { force: true });
     writeFileSync(f.batchLog, "");
-    const retest = job(f, { PICK_REASON: "retest", PICK_MODEL: LOW, PICK_ROUTE: `opencode-go/${LOW}` });
+    const retest = job(f, { ...publishEnv, PICK_REASON: "retest", PICK_MODEL: LOW, PICK_ROUTE: `opencode-go/${LOW}` });
     expect(retest.status, `a retest must run\n${retest.stdout}\n${retest.stderr}`).toBe(0);
     expect(logLines(f.batchLog).length, "the retest must reach the batches").toBe(4);
-    expect(sinkLines(f)[0]).toContain("reason=retest");
+    expect(sinkLines(f)[0], `${retest.stdout}\n${retest.stderr}`).toContain("reason=retest");
 
     rmSync(f.sink, { force: true });
     writeFileSync(f.batchLog, "");

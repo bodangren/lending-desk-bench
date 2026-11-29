@@ -18,7 +18,8 @@
 # BENCH_DAILY_PUBLISH, BENCH_DAILY_LOCK, BENCH_DAILY_QUOTA_CMD,
 # BENCH_DAILY_BATCH, BENCH_DAILY_POST, BENCH_DAILY_SELECT,
 # BENCH_DAILY_NOTIFY_CMD, BENCH_DAILY_PM_CONFIG, BENCH_DAILY_CGROUP_FILE, and
-# BENCH_DAILY_NOTIFY_LIVE. BENCH_DAILY_NOTIFY_CMD names an executable. The job
+# BENCH_DAILY_NOTIFY_LIVE, BENCH_DAILY_ROUTES_CONFIG, and
+# BENCH_DAILY_RA_QUOTA_BIN (the local read-only quota tool). BENCH_DAILY_NOTIFY_CMD names an executable. The job
 # runs it with the notice line as its only argument. Without it, the real send
 # runs only in the timer unit (the cgroup file holds lending-desk-daily.service)
 # or with BENCH_DAILY_NOTIFY_LIVE=1, which marks the line HAND (D20).
@@ -74,6 +75,7 @@ if [ "$DRY_RUN" = "1" ]; then SKIP_RC=0; fi
 LIST_MODE=0
 MODEL=""
 NEW_FLAG="no"
+PICK_REASON=""
 BOARD=""
 BOARD_NEW=0
 DUE=0
@@ -171,6 +173,7 @@ mkdir -p "$TMP_DIR"
 PUBLISH_DIR="$TMP_DIR/daily-publication"
 PUBLISH_DIFF="$TMP_DIR/daily-publish-diff-$$"
 PICK_OUT="$TMP_DIR/daily-pick-$$"
+REFILL_QUOTA="$TMP_DIR/daily-refill-quota-$$"
 RUNLIST_OUT="$TMP_DIR/daily-runlist-$$"
 CATALOG_TMP="$TMP_DIR/daily-catalog-$$"
 SERVED_TMP="$TMP_DIR/daily-served-$$"
@@ -194,6 +197,9 @@ daily_notify() {
   if [ "$LIST_MODE" = "1" ]; then
     BOARD_NEW="$(board_count "$BOARD")"
     fields=" model=${MODEL:-none} new=$NEW_FLAG board=$BOARD_NEW due=$DUE"
+    case "$PICK_REASON" in
+      widen|retest) fields+=" reason=$PICK_REASON" ;;
+    esac
   fi
   if [ "$rc" -eq 0 ] && [ "$PUSH_DONE" = "1" ]; then
     line="lending-desk-daily PUBLISH $DAY $PUSH_NEW range=$PUSH_OLD..$PUSH_NEW commits=$PUSH_COMMITS rows=$rows$fields"
@@ -266,7 +272,7 @@ try {
 # so a signal stop sends its line too.
 daily_exit() {
   local rc=$?
-  rm -f "$PICK_OUT" "$RUNLIST_OUT" "$CATALOG_TMP" "$SERVED_TMP" "$MSG_FILE" "$RECORD_TMP" "$SELFCHECK_MARKER" "$PUBLISH_DIFF" 2>/dev/null
+  rm -f "$PICK_OUT" "$RUNLIST_OUT" "$CATALOG_TMP" "$SERVED_TMP" "$REFILL_QUOTA" "$MSG_FILE" "$RECORD_TMP" "$SELFCHECK_MARKER" "$PUBLISH_DIFF" 2>/dev/null
   rm -rf "$PUBLISH_SCAN"
   publication_worktree_remove
   opencode_host_cleanup
@@ -690,6 +696,23 @@ elif [ ! -s "$SERVED" ]; then
   exit 1
 fi
 
+# ---- Refill inputs (PM order 2026-11-30) ---------------------------------------
+# The picker needs routes.json and the local ra-quota status. Both are read-only.
+# A missing or unreadable input leaves the widened set empty: the picker fails
+# closed and falls through to the oldest board entry. Tests use a selector seam
+# and never reach the quota tool.
+ROUTES_CONFIG="${BENCH_DAILY_ROUTES_CONFIG:-$HOME/.config/ra-quota/routes.json}"
+RA_QUOTA_BIN="${BENCH_DAILY_RA_QUOTA_BIN:-/home/daniebo/Desktop/advantage-pr/scripts/jobs/ra-quota}"
+REFILL_OK=0
+if [ -z "${BENCH_DAILY_SELECT:-}" ] && [ -z "${VITEST:-}" ] && [ -r "$ROUTES_CONFIG" ] && [ -x "$RA_QUOTA_BIN" ]; then
+  if "$RA_QUOTA_BIN" status --json > "$REFILL_QUOTA" 2>/dev/null && node -e '
+const doc = JSON.parse(require("node:fs").readFileSync(process.argv[1], "utf8"));
+if (!doc || typeof doc !== "object" || Array.isArray(doc)) process.exit(1);
+' "$REFILL_QUOTA" 2>/dev/null; then
+    REFILL_OK=1
+  fi
+fi
+
 # ---- Selection -----------------------------------------------------------------
 # A selector seam supports exit-code tests. Production uses daily-pick.ts. The
 # job always passes the board file (D23), and the tried models as the exclude
@@ -700,6 +723,9 @@ select_model() {
     --runs-root "$RUNS_ROOT" --pricing "$PRICING" --day-dir "$DAYS_DIR")
   if [ -n "$BOARD" ]; then pick_args+=(--board "$BOARD"); fi
   if [ -n "$EXCLUDED" ]; then pick_args+=(--exclude "$EXCLUDED"); fi
+  if [ "$REFILL_OK" -eq 1 ]; then
+    pick_args+=(--routes "$ROUTES_CONFIG" --quota "$REFILL_QUOTA")
+  fi
   if [ -n "${BENCH_DAILY_SELECT:-}" ]; then
     "$BENCH_DAILY_SELECT" "${pick_args[@]}" > "$PICK_OUT" || SELECT_RC=$?
   else
@@ -869,6 +895,9 @@ process.stdout.write(String(JSON.parse(require("node:fs").readFileSync(process.a
   NEW_FLAG="$(node -e '
 process.stdout.write(JSON.parse(require("node:fs").readFileSync(process.argv[1], "utf8")).new === true ? "yes" : "no");
 ' "$PICK_OUT")"
+  PICK_REASON="$(node -e '
+process.stdout.write(String(JSON.parse(require("node:fs").readFileSync(process.argv[1], "utf8")).reason ?? ""));
+' "$PICK_OUT")"
   if [ -z "$MODEL" ]; then
     daily_fail "pick: the selector returned no model with exit 0"
     exit 2
@@ -891,14 +920,19 @@ process.stdout.write(JSON.parse(require("node:fs").readFileSync(process.argv[1],
       echo "DAILY END $(date -Is)"
       exit 0
     fi
-    # D26: the chosen model must be on the pick list. The job never falls back
-    # to a model outside the list.
-    if ! model_on_list "$MODEL"; then
-      echo "DAILY SKIP not high-use: $MODEL"
-      SKIP_REASON="not high-use: $MODEL"
-      echo "DAILY END $(date -Is)"
-      exit "$SKIP_RC"
-    fi
+    # D26: the chosen model must be on the pick list, except for the two PM
+    # refill branches. Any other pick outside the list is still refused.
+    case "$PICK_REASON" in
+      widen|retest) ;;
+      *)
+        if ! model_on_list "$MODEL"; then
+          echo "DAILY SKIP not high-use: $MODEL"
+          SKIP_REASON="not high-use: $MODEL"
+          echo "DAILY END $(date -Is)"
+          exit "$SKIP_RC"
+        fi
+        ;;
+    esac
   fi
   if [ -n "$HEAVY" ] && [ ! -x "$HEAVY" ]; then
     daily_fail "heavy: heavy-run.sh is missing"
