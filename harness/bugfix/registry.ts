@@ -36,7 +36,7 @@ export const BUG_REGISTRY: readonly BugEntry[] = [
     from: '  if (loan.returnedAt) return "returned";\n  const due = Date.parse(loan.dueAt);\n  const delta = due - now.getTime();\n  if (delta < 0) return "overdue";',
     to: '  const due = Date.parse(loan.dueAt);\n  const delta = due - now.getTime();\n  if (delta < 0) return "overdue";\n  if (loan.returnedAt) return "returned";',
     detectors: ["A.returned"],
-    collateral: ["D.history-status", "G.filter-overdue", "G.filter-both"],
+    collateral: ["D.history-status", "G.filter-overdue", "G.filter-both", "D.history-rows"],
     realism: "The returned check moves below the overdue check, so a returned loan with a past due date reports overdue.",
   }),
   bug({
@@ -58,7 +58,7 @@ export const BUG_REGISTRY: readonly BugEntry[] = [
     from: "    (a, b) => Date.parse(b.borrowedAt) - Date.parse(a.borrowedAt),",
     to: "    (a, b) => Date.parse(a.borrowedAt) - Date.parse(b.borrowedAt),",
     detectors: ["D.history-order"],
-    collateral: [],
+    collateral: ["D.history-rows"],
     realism: "The history sort comparator is reversed, so the oldest loans render first.",
   }),
   bug({
@@ -80,7 +80,7 @@ export const BUG_REGISTRY: readonly BugEntry[] = [
     from: '      { error: "itemId, memberId and dueAt are required strings" },\n      { status: 400 },',
     to: '      { error: "itemId, memberId and dueAt are required strings" },\n      { status: 422 },',
     detectors: ["G.400"],
-    collateral: ["P.validate-before-io"],
+    collateral: ["P.validate-before-io", "G.body-shape"],
     realism: "A validation failure answers 422 where the API contract states 400.",
   }),
   bug({
