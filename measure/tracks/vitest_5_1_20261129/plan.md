@@ -172,5 +172,22 @@ Purpose: upgrade the harness test runner while the model-visible fixture stays o
   tt-a-mimo-v2-6-pro-2026w48-r1 | 96.7 | 96.7 | true | OK
   tt-b-mimo-v2-6-pro-2026w48-r1 | 94.1 | 94.1 | true | OK
   Block 2 result: OK 15, FAIL 0, SKIP 0. Totals changed: b-hungerg-free-2026w48-r1 95.2 -> 96.3.
+  Regrade record, block 3 (run id | old total | new total | valid | status).
+  a-qwen3-8-flash-2026w47-r3 | 96 | 96 | true | OK
+  b-qwen3-8-flash-2026w47-r3 | 98.7 | 98.7 | true | OK
+  a-qwen3-8-flash-2026w47-r2 | 96.2 | 96.2 | true | OK
+  b-qwen3-8-flash-2026w47-r2 | 98.5 | 98.5 | true | OK
+  a-qwen3-8-flash-2026w47-r1 | 97.5 | 97.5 | true | OK
+  b-qwen3-8-flash-2026w47-r1 | 98.7 | 98.7 | true | OK
+  bf-a-qwen3-8-flash-2026w47-r1 | 100 | 100 | true | OK
+  bf-b-qwen3-8-flash-2026w47-r1 | 100 | 100 | true | OK
+  ch-a-qwen3-8-flash-2026w47-r1 | 100 | 100 | true | OK
+  ch-b-qwen3-8-flash-2026w47-r1 | 100 | 100 | true | OK
+  tt-a-qwen3-8-flash-2026w47-r1 | 96.8 | 96.8 | true | OK
+  tt-b-qwen3-8-flash-2026w47-r1 | 28.3 | 28.3 | true | OK
+  a-glm-5-3-flash-2026w46-r3 | 92.4 | 92.4 | true | OK
+  a-mimo-v2-6-flash-2026w46-r3 | 96.2 | 96.2 | true | OK
+  a-muse-spark-1-3-contributor-2026w46-r3 | 94.7 | 94.7 | true | OK
+  Block 3 result: OK 15, FAIL 0, SKIP 0. Totals changed: none.
 - [ ] 1.6 Export and publish (part B).
 - [ ] 1.7 Report to the PM (part B).
