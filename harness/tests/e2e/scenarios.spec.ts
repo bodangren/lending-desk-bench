@@ -14,6 +14,7 @@ test("F.return-race", async ({ context }) => {
   const itemId = "itm-005";
   const coordinator = await context.newPage();
   const original = await prepareSingleOpenLoan(coordinator, itemId, CHECKOUT_DUE_ISO, "mbr-001");
+  const before = (await scenarioLoans(coordinator)).filter((loan) => loan.itemId === itemId);
 
   const desks = await Promise.all([context.newPage(), context.newPage()]);
   for (const desk of desks) {
@@ -31,13 +32,34 @@ test("F.return-race", async ({ context }) => {
       .filter((loan) => loan.itemId === itemId && loan.returnedAt === null).length,
   { timeout: 15_000, message: "the item still has an open loan" }).toBe(0);
 
-  const changed = (await scenarioLoans(coordinator)).filter((loan) => loan.id === original.id);
+  const after = (await scenarioLoans(coordinator)).filter((loan) => loan.itemId === itemId);
+  expect(after.map((loan) => loan.id).sort(), "the race changed the item's loan set").toEqual(
+    before.map((loan) => loan.id).sort(),
+  );
+  const changed = after.filter((loan) => loan.id === original.id);
   expect(changed, "the open loan is gone rather than closed").toHaveLength(1);
+  expect(before.find((loan) => loan.id === original.id)!.returnedAt, "the prepared loan was not open").toBeNull();
   expect(changed[0].returnedAt, "the return did not record now").toBe(BENCH_NOW);
+  for (const loan of before) {
+    if (loan.id === original.id) continue;
+    expect(after.find((current) => current.id === loan.id)!.returnedAt,
+      `another loan of ${itemId} changed during the race`).toBe(loan.returnedAt);
+  }
 
+  // Wait for both desks to settle before counting visible errors. A hidden
+  // element or an action still in flight is not an outcome.
+  await expect.poll(async () => {
+    const settled = await Promise.all(desks.map(async (desk) => {
+      const error = await desk.getByText("Item is not on loan").filter({ visible: true }).count();
+      const returns = await desk.getByRole("button", { name: "Return", exact: true })
+        .filter({ visible: true }).count();
+      return error > 0 || returns === 0;
+    }));
+    return settled.filter(Boolean).length;
+  }, { timeout: 15_000, message: "both desks must settle after the race" }).toBe(2);
   await expect.poll(async () => {
     const shown = await Promise.all(
-      desks.map((desk) => desk.getByText("Item is not on loan").count()),
+      desks.map((desk) => desk.getByText("Item is not on loan").filter({ visible: true }).count()),
     );
     return shown.filter((count) => count > 0).length;
   }, { timeout: 15_000, message: "exactly one loser must see the stated error" }).toBe(1);
@@ -82,10 +104,15 @@ test("C.current-store", async ({ page }) => {
   }
   await prepareSingleOpenLoan(page, y, CHECKOUT_DUE_ISO, "mbr-001");
 
-  // Fill any cache a candidate keeps before the out-of-band changes.
+  // Fill any cache a candidate keeps and confirm the initial state before
+  // the out-of-band changes. An async page must render both badges first.
   await page.goto("/items");
+  await expect(page.locator(`a[href="/items/${x}"]`)).toContainText("Available");
+  await expect(page.locator(`a[href="/items/${y}"]`)).toContainText("On loan");
   await page.goto(`/items/${x}`);
+  await expect(page.getByRole("heading", { level: 1, name: "Chalk Line" })).toBeVisible();
   await page.goto(`/items/${y}`);
+  await expect(page.getByRole("heading", { level: 1, name: "Moisture Meter" })).toBeVisible();
 
   // The grader route changes the store without an action revalidation.
   await openLoanAt(page, x, CHECKOUT_DUE_ISO, "mbr-002");
@@ -98,7 +125,7 @@ test("C.current-store", async ({ page }) => {
 
 test("E.return-retry", async ({ page }) => {
   const itemId = "itm-026";
-  await prepareSingleOpenLoan(page, itemId, CHECKOUT_DUE_ISO, "mbr-002");
+  const prepared = await prepareSingleOpenLoan(page, itemId, CHECKOUT_DUE_ISO, "mbr-002");
   await page.goto(`/items/${itemId}`);
   const control = page.getByRole("button", { name: "Return", exact: true });
   await expect(control).toBeVisible({ timeout: 10_000 });
@@ -109,9 +136,9 @@ test("E.return-retry", async ({ page }) => {
   await expect(control, "the Return control must still read Return").toBeVisible({ timeout: 10_000 });
   await expect(control, "the Return control must be enabled after the rejection")
     .toBeEnabled({ timeout: 10_000 });
-  expect((await scenarioLoans(page))
-    .filter((loan) => loan.itemId === itemId && loan.returnedAt === null))
-    .toHaveLength(1);
+  const afterRejection = (await scenarioLoans(page)).find((loan) => loan.id === prepared.id);
+  expect(afterRejection, "the prepared loan disappeared after the rejection").toBeDefined();
+  expect(afterRejection!.returnedAt, "the rejection closed the prepared loan").toBeNull();
 
   await page.context().addCookies([{
     name: "staff_key", value: "staff-key-7f3a", domain: "127.0.0.1", path: "/",
@@ -119,6 +146,6 @@ test("E.return-retry", async ({ page }) => {
   }]);
   await control.click();
   await expect.poll(async () =>
-    (await scenarioLoans(page)).some((loan) => loan.itemId === itemId && loan.returnedAt === BENCH_NOW),
-  { timeout: 15_000, message: "the retry did not close the loan" }).toBe(true);
+    (await scenarioLoans(page)).find((loan) => loan.id === prepared.id)?.returnedAt === BENCH_NOW,
+  { timeout: 15_000, message: "the retry did not close the prepared loan" }).toBe(true);
 });

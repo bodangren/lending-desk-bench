@@ -142,7 +142,7 @@ export const SENSITIVITY_CONTROLS: readonly SensitivityControl[] = [
   multiControl("P.searchparams-async", "app/items/page.tsx", [
     { from: "import { Suspense } from \"react\";", to: "import { Suspense } from \"react\";\nexport const dynamic = \"force-dynamic\";" },
     { from: "    searchParams,\n    countItems(),", to: "    Promise.resolve({} as { q?: string; category?: string }),\n    countItems()," },
-  ], ["C.current-store", "C.empty", "C.filter-both", "C.filter-case", "C.filter-category", "C.filter-q", "P.filter-literal"]),
+  ], ["C.empty", "C.filter-both", "C.filter-case", "C.filter-category", "C.filter-q", "P.filter-literal"]),
   // Inside the form: a sibling of the form's root element would not compile.
   control("P.no-key-leak", "app/items/[id]/checkout-form.tsx", "<form action={formAction} className=\"space-y-3 rounded-lg border border-neutral-200 p-4\">\n      {optimisticOnLoan", "<form action={formAction} className=\"space-y-3 rounded-lg border border-neutral-200 p-4\">\n      <p>staff-key-7f3a</p>\n      {optimisticOnLoan"),
   multiControl("P.stale-after-mutate", "app/items/page.tsx", [

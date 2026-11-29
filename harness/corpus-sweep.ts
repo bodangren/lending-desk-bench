@@ -16,6 +16,7 @@ import { deriveScoreMetrics } from "./score-calculation.js";
 import type { DoctorReport } from "./doctor.js";
 
 const ROOT = resolve(fileURLToPath(import.meta.url), "..", "..");
+const HARNESS = resolve(ROOT, "harness");
 const CLEAN_DOCTOR: DoctorReport = {
   ok: true, errors: 0, warnings: 0, byCategory: {}, byRule: {}, diagnostics: [],
 };
@@ -251,6 +252,7 @@ type CorpusEntry = {
   model: string;
   fixture_revision?: number;
   stored_ah_failed?: string[];
+  week?: string;
 };
 
 function argument(argv: string[], flag: string): string | undefined {
@@ -262,52 +264,95 @@ function readJson(path: string): Record<string, unknown> {
   return JSON.parse(readFileSync(path, "utf8")) as Record<string, unknown>;
 }
 
+/** Current criteria that count for a revision. Scenario ids count everywhere. */
+function countedCurrentIds(revision: 1 | 2, scenarioIds: readonly string[]): string[] {
+  const scenarios = new Set(scenarioIds);
+  return Object.entries(CRITERIA)
+    .filter(([id, criterion]) =>
+      !scenarios.has(id)
+      && criterion.axis !== "adherence"
+      && (criterion.since ?? 1) <= revision)
+    .map(([id]) => id);
+}
+
 function main(): void {
   const argv = process.argv.slice(2);
   const corpusPath = resolve(argument(argv, "--corpus")
     ?? "measure/tracks/rigor_a_h/corpus.json");
   const runsRoot = resolve(argument(argv, "--runs-root") ?? "runs");
+  const runner = process.env.SWEEP_RUNNER ?? "./run.sh";
   const corpus = readJson(corpusPath);
   const entries = (corpus.runs ?? []) as CorpusEntry[];
   const scenarioIds = SCENARIO_IDS;
+  let complete = true;
 
   const runs: SweepRun[] = [];
   for (const entry of entries) {
     const overlay = resolve(runsRoot, entry.run_id, "candidate");
     const runId = `sweep-${entry.run_id}`;
+    const revision = (entry.fixture_revision === 2 ? 2 : 1) as 1 | 2;
     if (!existsSync(overlay)) {
       console.error(`SWEEP.SKIP run=${entry.run_id} reason=missing candidate`);
+      complete = false;
       continue;
     }
-    const child = spawnSync("./run.sh", ["local", "corpus-sweep", "a", runId], {
-      cwd: ROOT,
+    // The runner lives in harness/. SWEEP_RUNNER may point to an absolute
+    // test double with the same argv shape.
+    const child = spawnSync(runner, ["local", "corpus-sweep", "a", entry.run_id], {
+      cwd: HARNESS,
       env: { ...process.env, AGENT_SKIP: "1", OVERLAY: overlay, BENCH_TRACK: "build" },
       encoding: "utf8",
       maxBuffer: 16 * 1024 * 1024,
     });
     if (child.status !== 0) {
-      console.error(`SWEEP.SKIP run=${entry.run_id} reason=grade exit ${child.status}`);
+      console.error(`SWEEP.SKIP run=${entry.run_id} reason=grade exit ${child.status} ${child.error?.message ?? ""} ${(child.stderr ?? "").slice(-400)}`);
+      complete = false;
       continue;
     }
-    const artifacts = resolve(ROOT, "runs", runId, "artifacts");
-    const results = readJson(resolve(artifacts, "results.json"));
-    const stored = Object.fromEntries(
-      Object.keys(CRITERIA).map((id) => [id, results[id] !== false]),
-    );
-    const graded = { ...stored };
+    // Overlay runs land in runs/sweep-<id>; a runner that keeps the raw id
+    // writes to runs/<id>. Accept both so the CLI works with either runner.
+    const artifactsDir = existsSync(resolve(ROOT, "runs", runId, "artifacts"))
+      ? runId
+      : entry.run_id;
+    const artifacts = resolve(ROOT, "runs", artifactsDir, "artifacts");
+    const resultsPath = resolve(artifacts, "results.json");
+    if (!existsSync(resultsPath)) {
+      console.error(`SWEEP.SKIP run=${entry.run_id} reason=missing result file`);
+      complete = false;
+      continue;
+    }
+    const results = readJson(resultsPath);
+    const counted = countedCurrentIds(revision, scenarioIds);
+    const missing = counted.filter((id) => typeof results[id] !== "boolean");
+    if (missing.length) {
+      console.error(`SWEEP.SKIP run=${entry.run_id} reason=missing result ${missing.join(",")}`);
+      complete = false;
+      continue;
+    }
+    // Stored verdicts come from the manifest alone, never from the new grade.
+    const failed = new Set(entry.stored_ah_failed ?? []);
+    const stored = Object.fromEntries(Object.keys(CRITERIA).map((id) => [id, !failed.has(id)]));
+    const graded: Record<string, boolean> = {};
+    for (const id of Object.keys(CRITERIA)) graded[id] = results[id] === true;
     for (const id of scenarioIds) graded[id] = results[id] === true;
-    for (const id of entry.stored_ah_failed ?? []) stored[id] = false;
     runs.push({
       run_id: entry.run_id,
       model: entry.model,
-      revision: (entry.fixture_revision === 2 ? 2 : 1) as 1 | 2,
+      revision,
       stored,
       graded,
     });
   }
 
-  const summary = summarizeSweep(runs, { scenarioIds });
+  const frontierRunIds = entries
+    .filter((entry) => entry.week === "2026w43")
+    .map((entry) => entry.run_id);
+  const summary = summarizeSweep(runs, { scenarioIds, frontierRunIds });
   for (const line of summary.lines) console.log(line);
+  if (!complete || runs.length !== entries.length) {
+    console.error(`SWEEP.INCOMPLETE graded=${runs.length} total=${entries.length}`);
+    process.exitCode = 1;
+  }
   const date = new Date().toISOString().slice(0, 10);
   const reportDir = resolve(ROOT, "reports");
   mkdirSync(reportDir, { recursive: true });

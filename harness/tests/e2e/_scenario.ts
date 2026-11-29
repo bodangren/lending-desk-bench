@@ -112,8 +112,7 @@ export async function parseHistoryRows(
   page: Page,
 ): Promise<Array<{ name: string; status: string }>> {
   return page.evaluate((names) => {
-    const root = (document.querySelector("main") ?? document.body).cloneNode(true) as HTMLElement;
-    root.querySelectorAll("select, option, script, template, style").forEach((node) => node.remove());
+    const root = document.querySelector("main") ?? document.body;
 
     const escape = (value: string) => value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
     const ordered = [...names].sort((a, b) => b.length - a.length);
@@ -121,50 +120,61 @@ export async function parseHistoryRows(
     const statusPattern = "\\b(returned|overdue|due[\\s-]soon|ok)\\b";
     const find = (text: string, pattern: string, flags: string): string[] =>
       [...text.matchAll(new RegExp(pattern, flags))].map((match) => match[1] || match[0]);
+    const ignored = new Set(["SELECT", "OPTION", "SCRIPT", "TEMPLATE", "STYLE"]);
 
-    // Match tokens inside individual text nodes. A row built as two inline
-    // spans reads "Silvareturned" as one word through textContent, so a
-    // concatenated read hides a status the browser shows on its own element.
-    const textParts = (element: Element): string[] => {
-      const parts: string[] = [];
-      const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
-      let part: Node | null;
-      while ((part = walker.nextNode())) parts.push(part.textContent ?? "");
-      return parts;
+    // Hidden ancestors hide every descendant, including a row that carries
+    // the right tokens. Check the whole chain, because a child of a
+    // display:none element still reports its own inline display.
+    const hidden = (element: Element): boolean => {
+      for (let node: Element | null = element; node; node = node.parentElement) {
+        if (node.getAttribute("aria-hidden") === "true") return true;
+        const style = getComputedStyle(node);
+        if (style.display === "none" || style.visibility === "hidden" || style.visibility === "collapse") {
+          return true;
+        }
+      }
+      return false;
     };
-    const statusesIn = (element: Element): string[] =>
-      textParts(element).flatMap((part) => find(part, statusPattern, "gi"));
-    const namesIn = (element: Element): string[] =>
-      textParts(element).flatMap((part) => find(part, namePattern, "g"));
 
-    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
-    const rows: Array<{ name: string; status: string; el: Element }> = [];
-    let node: Node | null;
-    while ((node = walker.nextNode())) {
-      const text = node.textContent ?? "";
-      if (find(text, namePattern, "g").length === 0) continue;
-      let element = node.parentElement;
-      while (element && statusesIn(element).length === 0) element = element.parentElement;
-      if (!element) continue;
-      const statuses = statusesIn(element);
-      if (statuses.length !== 1) continue;
-      const distinct = new Set(namesIn(element));
-      if (distinct.size !== 1) continue;
+    // Join visible text nodes with a space. A name or a status split across
+    // inline descendants then reads as one token, and a name beside a status
+    // in one row does not fuse into "Silvareturned".
+    const textOf = (element: Element): string => {
+      const parts: string[] = [];
+      const walk = (node: Node): void => {
+        for (const child of Array.from(node.childNodes)) {
+          if (child.nodeType === Node.TEXT_NODE) parts.push(child.nodeValue ?? "");
+          else if (child.nodeType === Node.ELEMENT_NODE) {
+            const childElement = child as Element;
+            if (ignored.has(childElement.tagName) || hidden(childElement)) continue;
+            walk(childElement);
+          }
+        }
+      };
+      walk(element);
+      return parts.join(" ").replace(/\s+/g, " ").trim();
+    };
+
+    const qualifies = (element: Element): { name: string; status: string } | null => {
+      if (hidden(element) || ignored.has(element.tagName)) return null;
+      const text = textOf(element);
+      const statuses = find(text, statusPattern, "gi");
+      const names = new Set(find(text, namePattern, "g"));
+      if (statuses.length !== 1 || names.size !== 1) return null;
       const raw = statuses[0].toLowerCase();
-      rows.push({
-        name: [...distinct][0],
-        status: /^due/.test(raw) ? "due-soon" : raw,
-        el: element,
-      });
+      return { name: [...names][0], status: /^due/.test(raw) ? "due-soon" : raw };
+    };
+
+    const rows: Array<{ name: string; status: string; el: Element }> = [];
+    for (const element of [root, ...root.querySelectorAll("*")]) {
+      const row = qualifies(element);
+      if (!row) continue;
+      // Keep row boundaries: the lowest qualifying element owns the row.
+      const nested = Array.from(element.querySelectorAll("*")).some((child) => qualifies(child) !== null);
+      if (nested) continue;
+      rows.push({ ...row, el: element });
     }
-    const seen = new Set<Element>();
-    return rows
-      .filter((row) => {
-        if (seen.has(row.el)) return false;
-        seen.add(row.el);
-        return true;
-      })
-      .map(({ name, status }) => ({ name, status }));
+    return rows.map(({ name, status }) => ({ name, status }));
   }, [...MEMBER_NAMES]);
 }
 
