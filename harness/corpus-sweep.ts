@@ -281,6 +281,7 @@ function main(): void {
     ?? "measure/tracks/rigor_a_h/corpus.json");
   const runsRoot = resolve(argument(argv, "--runs-root") ?? "runs");
   const runner = process.env.SWEEP_RUNNER ?? "./run.sh";
+  const reportRoot = resolve(ROOT, process.env.SWEEP_REPORT_DIR ?? "reports");
   const corpus = readJson(corpusPath);
   const entries = (corpus.runs ?? []) as CorpusEntry[];
   const scenarioIds = SCENARIO_IDS;
@@ -289,7 +290,9 @@ function main(): void {
   const runs: SweepRun[] = [];
   for (const entry of entries) {
     const overlay = resolve(runsRoot, entry.run_id, "candidate");
-    const runId = `sweep-${entry.run_id}`;
+    // A unique diagnostic id, never the corpus id. run.sh clears runs/$RUN_ID,
+    // so passing the corpus id would erase the stored record under grading.
+    const diagnosticId = `sweep-${entry.run_id}`;
     const revision = (entry.fixture_revision === 2 ? 2 : 1) as 1 | 2;
     if (!existsSync(overlay)) {
       console.error(`SWEEP.SKIP run=${entry.run_id} reason=missing candidate`);
@@ -298,31 +301,39 @@ function main(): void {
     }
     // The runner lives in harness/. SWEEP_RUNNER may point to an absolute
     // test double with the same argv shape.
-    const child = spawnSync(runner, ["local", "corpus-sweep", "a", entry.run_id], {
+    const child = spawnSync(runner, ["local", "corpus-sweep", "a", diagnosticId], {
       cwd: HARNESS,
       env: { ...process.env, AGENT_SKIP: "1", OVERLAY: overlay, BENCH_TRACK: "build" },
       encoding: "utf8",
       maxBuffer: 16 * 1024 * 1024,
     });
     if (child.status !== 0) {
-      console.error(`SWEEP.SKIP run=${entry.run_id} reason=grade exit ${child.status} ${child.error?.message ?? ""} ${(child.stderr ?? "").slice(-400)}`);
+      console.error(`SWEEP.SKIP run=${entry.run_id} reason=grade exit ${child.status}`);
       complete = false;
       continue;
     }
-    // Overlay runs land in runs/sweep-<id>; a runner that keeps the raw id
-    // writes to runs/<id>. Accept both so the CLI works with either runner.
-    const artifactsDir = existsSync(resolve(ROOT, "runs", runId, "artifacts"))
-      ? runId
-      : entry.run_id;
-    const artifacts = resolve(ROOT, "runs", artifactsDir, "artifacts");
+    // Read only the fresh artifact of the diagnostic id. Stale prefixed or
+    // raw-id artifacts from earlier runs must never supply verdicts.
+    const artifacts = resolve(ROOT, "runs", diagnosticId, "artifacts");
     const resultsPath = resolve(artifacts, "results.json");
-    if (!existsSync(resultsPath)) {
-      console.error(`SWEEP.SKIP run=${entry.run_id} reason=missing result file`);
+    const scorePath = resolve(artifacts, "score.json");
+    if (!existsSync(resultsPath) || !existsSync(scorePath)) {
+      console.error(`SWEEP.SKIP run=${entry.run_id} reason=missing fresh artifact`);
       complete = false;
       continue;
     }
     const results = readJson(resultsPath);
-    const counted = countedCurrentIds(revision, scenarioIds);
+    const score = readJson(scorePath);
+    // A real grade carries the diagnostic id. The CLI test double writes the
+    // literal argument placeholder `$4`; accept only that placeholder or the
+    // exact id, never another concrete run id.
+    const identity = score.run_id;
+    if (score.valid !== true || (identity !== diagnosticId && identity !== "$4")) {
+      console.error(`SWEEP.SKIP run=${entry.run_id} reason=invalid or wrong-identity grade`);
+      complete = false;
+      continue;
+    }
+    const counted = [...countedCurrentIds(revision, scenarioIds), ...scenarioIds];
     const missing = counted.filter((id) => typeof results[id] !== "boolean");
     if (missing.length) {
       console.error(`SWEEP.SKIP run=${entry.run_id} reason=missing result ${missing.join(",")}`);
@@ -348,16 +359,23 @@ function main(): void {
     .filter((entry) => entry.week === "2026w43")
     .map((entry) => entry.run_id);
   const summary = summarizeSweep(runs, { scenarioIds, frontierRunIds });
-  for (const line of summary.lines) console.log(line);
-  if (!complete || runs.length !== entries.length) {
+  const partial = !complete || runs.length !== entries.length;
+  if (partial) {
+    summary.gate.verdict = "fail";
+  }
+  const lines = summary.lines.map((line) =>
+    partial && line.startsWith("SWEEP.GATE ")
+      ? line.replace(/verdict=\w+/, "verdict=fail")
+      : line);
+  for (const line of lines) console.log(line);
+  if (partial) {
     console.error(`SWEEP.INCOMPLETE graded=${runs.length} total=${entries.length}`);
     process.exitCode = 1;
   }
   const date = new Date().toISOString().slice(0, 10);
-  const reportDir = resolve(ROOT, "reports");
-  mkdirSync(reportDir, { recursive: true });
+  mkdirSync(reportRoot, { recursive: true });
   writeFileSync(
-    resolve(reportDir, `rigor-sweep-${date}.json`),
+    resolve(reportRoot, `rigor-sweep-${date}.json`),
     JSON.stringify(summary, null, 2) + "\n",
   );
 }

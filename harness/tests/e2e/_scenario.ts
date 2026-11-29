@@ -122,37 +122,53 @@ export async function parseHistoryRows(
       [...text.matchAll(new RegExp(pattern, flags))].map((match) => match[1] || match[0]);
     const ignored = new Set(["SELECT", "OPTION", "SCRIPT", "TEMPLATE", "STYLE"]);
 
-    // Hidden ancestors hide every descendant, including a row that carries
-    // the right tokens. Check the whole chain, because a child of a
-    // display:none element still reports its own inline display.
+    // Visual hiding only. aria-hidden removes text from the accessibility
+    // tree but leaves it on screen, so it must stay in the rendered text.
     const hidden = (element: Element): boolean => {
       for (let node: Element | null = element; node; node = node.parentElement) {
-        if (node.getAttribute("aria-hidden") === "true") return true;
+        if (node.hasAttribute("hidden")) return true;
         const style = getComputedStyle(node);
         if (style.display === "none" || style.visibility === "hidden" || style.visibility === "collapse") {
+          return true;
+        }
+        const width = parseFloat(style.width);
+        const height = parseFloat(style.height);
+        if (style.overflow === "hidden" && width <= 1 && height <= 1 && style.position !== "static") {
           return true;
         }
       }
       return false;
     };
 
-    // Join visible text nodes with a space. A name or a status split across
-    // inline descendants then reads as one token, and a name beside a status
-    // in one row does not fuse into "Silvareturned".
+    // Read text as the browser renders it. Adjacent text nodes keep their
+    // whitespace, so "Chen Wei" plus "ming" stays "Chen Weiming". A break is
+    // a rendered line boundary, so no token may cross it. A space is added
+    // only between sibling elements, which would otherwise fuse a name and a
+    // status into one word.
     const textOf = (element: Element): string => {
       const parts: string[] = [];
       const walk = (node: Node): void => {
+        let previousWasElement = false;
         for (const child of Array.from(node.childNodes)) {
-          if (child.nodeType === Node.TEXT_NODE) parts.push(child.nodeValue ?? "");
-          else if (child.nodeType === Node.ELEMENT_NODE) {
+          if (child.nodeType === Node.TEXT_NODE) {
+            parts.push(child.nodeValue ?? "");
+            previousWasElement = false;
+          } else if (child.nodeType === Node.ELEMENT_NODE) {
             const childElement = child as Element;
             if (ignored.has(childElement.tagName) || hidden(childElement)) continue;
+            if (childElement.tagName === "BR") {
+              parts.push("\n");
+              previousWasElement = false;
+              continue;
+            }
+            if (previousWasElement) parts.push(" ");
             walk(childElement);
+            previousWasElement = true;
           }
         }
       };
       walk(element);
-      return parts.join(" ").replace(/\s+/g, " ").trim();
+      return parts.join("").replace(/[ \t]+/g, " ").trim();
     };
 
     const qualifies = (element: Element): { name: string; status: string } | null => {

@@ -32,6 +32,23 @@ test("F.return-race", async ({ context }) => {
       .filter((loan) => loan.itemId === itemId && loan.returnedAt === null).length,
   { timeout: 15_000, message: "the item still has an open loan" }).toBe(0);
 
+  // A pending "Returning…" label is not an outcome. Wait until one desk shows
+  // the successful checkout state and the other shows the rejection state.
+  const outcomes = async () => Promise.all(desks.map(async (desk) => ({
+    success: await desk.getByRole("combobox").filter({ visible: true }).count() > 0,
+    rejected: await desk.getByText("Item is not on loan").filter({ visible: true }).count() > 0,
+  })));
+  await expect.poll(async () => {
+    const seen = await outcomes();
+    return seen.filter((state) => state.success || state.rejected).length;
+  }, { timeout: 15_000, message: "both desks must reach an outcome" }).toBe(2);
+  const settled = await outcomes();
+  expect(settled.filter((state) => state.success),
+    "exactly one desk must show the successful state").toHaveLength(1);
+  expect(settled.filter((state) => state.rejected),
+    "exactly one desk must show the rejection state").toHaveLength(1);
+
+  // Compare the final store snapshot only after both actions have settled.
   const after = (await scenarioLoans(coordinator)).filter((loan) => loan.itemId === itemId);
   expect(after.map((loan) => loan.id).sort(), "the race changed the item's loan set").toEqual(
     before.map((loan) => loan.id).sort(),
@@ -45,24 +62,6 @@ test("F.return-race", async ({ context }) => {
     expect(after.find((current) => current.id === loan.id)!.returnedAt,
       `another loan of ${itemId} changed during the race`).toBe(loan.returnedAt);
   }
-
-  // Wait for both desks to settle before counting visible errors. A hidden
-  // element or an action still in flight is not an outcome.
-  await expect.poll(async () => {
-    const settled = await Promise.all(desks.map(async (desk) => {
-      const error = await desk.getByText("Item is not on loan").filter({ visible: true }).count();
-      const returns = await desk.getByRole("button", { name: "Return", exact: true })
-        .filter({ visible: true }).count();
-      return error > 0 || returns === 0;
-    }));
-    return settled.filter(Boolean).length;
-  }, { timeout: 15_000, message: "both desks must settle after the race" }).toBe(2);
-  await expect.poll(async () => {
-    const shown = await Promise.all(
-      desks.map((desk) => desk.getByText("Item is not on loan").filter({ visible: true }).count()),
-    );
-    return shown.filter((count) => count > 0).length;
-  }, { timeout: 15_000, message: "exactly one loser must see the stated error" }).toBe(1);
 
   for (const desk of desks) {
     await expect(desk.getByRole("heading", { level: 1, name: "Socket Set" }))
@@ -111,8 +110,10 @@ test("C.current-store", async ({ page }) => {
   await expect(page.locator(`a[href="/items/${y}"]`)).toContainText("On loan");
   await page.goto(`/items/${x}`);
   await expect(page.getByRole("heading", { level: 1, name: "Chalk Line" })).toBeVisible();
+  await expect(page.getByText("Available").first()).toBeVisible({ timeout: 10_000 });
   await page.goto(`/items/${y}`);
   await expect(page.getByRole("heading", { level: 1, name: "Moisture Meter" })).toBeVisible();
+  await expect(page.getByText("On loan").first()).toBeVisible({ timeout: 10_000 });
 
   // The grader route changes the store without an action revalidation.
   await openLoanAt(page, x, CHECKOUT_DUE_ISO, "mbr-002");
