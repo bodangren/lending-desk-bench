@@ -324,11 +324,10 @@ function main(): void {
     }
     const results = readJson(resultsPath);
     const score = readJson(scorePath);
-    // A real grade carries the diagnostic id. The CLI test double writes the
-    // literal argument placeholder `$4`; accept only that placeholder or the
-    // exact id, never another concrete run id.
+    // The grade must identify this exact diagnostic run. No placeholder and
+    // no other run id may pass, even when the grade itself is marked valid.
     const identity = score.run_id;
-    if (score.valid !== true || (identity !== diagnosticId && identity !== "$4")) {
+    if (score.valid !== true || identity !== diagnosticId) {
       console.error(`SWEEP.SKIP run=${entry.run_id} reason=invalid or wrong-identity grade`);
       complete = false;
       continue;
@@ -360,14 +359,15 @@ function main(): void {
     .map((entry) => entry.run_id);
   const summary = summarizeSweep(runs, { scenarioIds, frontierRunIds });
   const partial = !complete || runs.length !== entries.length;
-  if (partial) {
-    summary.gate.verdict = "fail";
-  }
-  const lines = summary.lines.map((line) =>
-    partial && line.startsWith("SWEEP.GATE ")
-      ? line.replace(/verdict=\w+/, "verdict=fail")
+  // One verdict for stdout, gate.verdict and the saved report. A partial
+  // corpus can never publish a passing gate in any of those places.
+  const finalVerdict = partial ? "fail" : summary.gate.verdict;
+  summary.gate.verdict = finalVerdict;
+  summary.lines = summary.lines.map((line) =>
+    line.startsWith("SWEEP.GATE ")
+      ? line.replace(/verdict=\w+/, `verdict=${finalVerdict}`)
       : line);
-  for (const line of lines) console.log(line);
+  for (const line of summary.lines) console.log(line);
   if (partial) {
     console.error(`SWEEP.INCOMPLETE graded=${runs.length} total=${entries.length}`);
     process.exitCode = 1;

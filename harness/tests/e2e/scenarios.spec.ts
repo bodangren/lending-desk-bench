@@ -24,31 +24,31 @@ test("F.return-race", async ({ context }) => {
   }
 
   // One Promise.all puts both returns inside the same read-then-write window.
+  // Each desk has its own answered request. A pending label or an optimistic
+  // form is not an outcome, so settlement comes from the response, not the UI.
+  // A loser that refreshes to an available page is accepted; no particular
+  // post-rejection form is required.
+  const answered = desks.map((desk) => desk.waitForResponse(
+    (response) => response.request().method() === "POST"
+      && response.url().includes(`/items/${itemId}`),
+    { timeout: 15_000 },
+  ));
   await Promise.all(desks.map((desk) =>
     desk.getByRole("button", { name: "Return", exact: true }).click()));
+  await Promise.all(answered);
 
   await expect.poll(async () =>
     (await scenarioLoans(coordinator))
       .filter((loan) => loan.itemId === itemId && loan.returnedAt === null).length,
   { timeout: 15_000, message: "the item still has an open loan" }).toBe(0);
-
-  // A pending "Returning…" label is not an outcome. Wait until one desk shows
-  // the successful checkout state and the other shows the rejection state.
-  const outcomes = async () => Promise.all(desks.map(async (desk) => ({
-    success: await desk.getByRole("combobox").filter({ visible: true }).count() > 0,
-    rejected: await desk.getByText("Item is not on loan").filter({ visible: true }).count() > 0,
-  })));
   await expect.poll(async () => {
-    const seen = await outcomes();
-    return seen.filter((state) => state.success || state.rejected).length;
-  }, { timeout: 15_000, message: "both desks must reach an outcome" }).toBe(2);
-  const settled = await outcomes();
-  expect(settled.filter((state) => state.success),
-    "exactly one desk must show the successful state").toHaveLength(1);
-  expect(settled.filter((state) => state.rejected),
-    "exactly one desk must show the rejection state").toHaveLength(1);
+    const shown = await Promise.all(
+      desks.map((desk) => desk.getByText("Item is not on loan").filter({ visible: true }).count()),
+    );
+    return shown.filter((count) => count > 0).length;
+  }, { timeout: 15_000, message: "exactly one desk must show the stated error" }).toBe(1);
 
-  // Compare the final store snapshot only after both actions have settled.
+  // Compare the final store fields after both requests have been answered.
   const after = (await scenarioLoans(coordinator)).filter((loan) => loan.itemId === itemId);
   expect(after.map((loan) => loan.id).sort(), "the race changed the item's loan set").toEqual(
     before.map((loan) => loan.id).sort(),
