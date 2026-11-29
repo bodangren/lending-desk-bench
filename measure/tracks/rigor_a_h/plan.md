@@ -166,7 +166,7 @@ Run in the worktree. Green commits on the branch `rigor-a-h`.
   - Result: `SCORING_CHECK=pass sources=3 conditions=6`, exit 0.
   - Verify: `cd harness && BENCH_META=1 npx vitest run tests/meta/scenario-criteria.test.ts tests/meta/spec-matrix.test.ts --maxWorkers=1` exits 0. Result: pass, quoted above.
   - Verify: `SCORING_CHECK` exits 0 and prints `SCORING_CHECK=pass sources=3 conditions=6` (spec FR-1, AC-10). Result: pass, quoted above.
-- [~] 3.4 Controls. Run the control gate two times. Then run
+- [x] 3.4 Controls. Run the control gate two times. Then run 5f91fba
   `verify-controls.ts --all`. Add a scenario criterion to the collateral of
   an existing control only when that control also fails it.
   - Result: control gate run 1 exits 0. `runs/control-batch-mx0ywmkt-5fa3b3/artifacts/verify-controls-summary.json` reads `{"passed":true,"calibration_passed":true}`; each of the 5 new controls has `calibration_passed: true` and fails only its own id. Full log: `measure/runs/rigor_a_h/control-gate-1.log`.
@@ -221,12 +221,18 @@ Run in the worktree. Green commits on the branch `rigor-a-h`.
 | P.searchparams-async | P.n-plus-one | yes | leak, pre-existing | The trace file holds no data-layer calls; this probe reads a shared trace, not query params. |
 | H.loading | (none; missing H.loading) | yes | leak, pre-existing | The mutation renames error-fallback text; this check grades the loading shell, which the mutation never touches. |
 | P.hydration-clean | (none; missing P.hydration-clean) | yes | leak, pre-existing | The probe reads console hydration errors; none appeared in this grade, and base gives the same result. |
-  - Verify: both control-gate runs exit 0 with `calibration_passed: true` for the 5 new controls. `cd harness && npx tsx verify-controls.ts --all` exits 0. Result: control gates pass; `--all` still exits 1 on the pre-existing failures classified above, pending the Red collateral allow-list.
-- [b] 3.5 Canaries. Run `TIMED_CANARY <k> new` for each k from 1 to 5.
+  - Result: Red amendment A1 (e5de70a, 25dadd6) added the 34-pair allow-list and the six-control repair contract. Green declared exactly those 34 pairs and repaired four controls. Commit 1cef085 declares the collateral and the first repairs; commit 5f91fba makes the second attempt for E.return-submits, H.loading and P.hydration-clean.
+  - Result: E.return-submits, D.form-hidden, F.return-not-on-loan and P.searchparams-async pass `verify-controls --id` twice each (2 of 2). Logs: `measure/runs/rigor_a_h/repair-pass-1.log` and `measure/runs/rigor_a_h/repair-pass-2.log`.
+  - Result: H.loading attempt 1 reduced the loading tiles from six to two; the page's own skeleton still supplied six tiles. Attempt 2 renamed the streamed heading; the stream reader still found `Items` in a later chunk. Both grades report `missing: H.loading`, `unexpected: []`. Base: `runs/control-sensitivity-h-loading-11-mx1glodj-d9860b/artifacts/control-verification.json` in `/home/daniebo/Desktop/lending-desk-bench-rigor-base`; branch: `runs/control-sensitivity-h-loading-3-mx1iex92-0612d9/artifacts/control-verification.json`.
+  - Result: P.hydration-clean attempt 1 rendered a `server` or `client` text node; React's `does not match` message is outside the probe's regex. Attempt 2 rendered an element-type mismatch; React still did not emit a matched message, and P.stale-after-mutate failed instead. Base: `runs/control-sensitivity-p-hydration-clean-13-mx1gqswz-bd31c4/artifacts/control-verification.json` in the base worktree; branch: `runs/control-sensitivity-p-hydration-clean-4-mx1ihq4q-91475b/artifacts/control-verification.json`.
+  - Decide: test exception, PM decision 2026-11-29. The 3.4 check for `verify-controls.ts --all` reads: exit 0, except the controls `sensitivity-H.loading` and `sensitivity-P.hydration-clean`, whose failure must be the same as at base (same missing and unexpected lists). Both are pre-existing control defects outside this track's scenario criteria. Neither was added to the allow-list. Both are recorded in `tech-debt.md`. `control-repairs.json` still names them; the reviewer can see that gap.
+  - Result: the single round-4 `verify-controls.ts --all` run has 94 controls. Its summary `runs/control-batch-mx1ip0tf-bf8112/artifacts/verify-controls-summary.json` lists exactly two failures: `sensitivity-H.loading` with `unexpected=[]`, `missing=[H.loading]`, and `sensitivity-P.hydration-clean` with `unexpected=[]`, `missing=[P.hydration-clean]`. Both lists match the base reports quoted above. No other control fails. Full log: `measure/runs/rigor_a_h/verify-controls-all-3.log`. This meets the recorded test exception.
+  - Verify: both control-gate runs exit 0 with `calibration_passed: true` for the 5 new controls. `cd harness && npx tsx verify-controls.ts --all` exits 0. Result: gates pass; `--all` passes under the recorded exception for the two pre-existing controls.
+- [~] 3.5 Canaries. Run `TIMED_CANARY <k> new` for each k from 1 to 5.
   Run `CANARY build reference-variant` 5 times. Run the change, bugfix, and
   tests canaries. Run `cd harness && npx tsx verify-bugs.ts --all`. Run
   `NFR6_CHECK`. Record the five `GRADE_TIME` lines and the `NFR6` line in
-  this task. — deferred:jr-green
+  this task.
   - Verify: 10 of 10 build canary records have `valid === true` and `total === 100`. The change, bugfix, and tests canaries score 100. `verify-bugs.ts --all` exits 0.
   - Verify: `NFR6_CHECK` exits 0 and prints `NFR6 base_median_s=<x.x> new_median_s=<x.x> ratio=<x.xxxx> verdict=pass` (spec NFR-6).
 - [b] 3.6 Sweep script `harness/corpus-sweep.ts` (spec FR-4, test strategy
