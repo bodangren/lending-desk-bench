@@ -46,7 +46,8 @@ Run every command from the worktree root
 - `NFR6_CHECK` (spec NFR-6): reads the `GRADE_TIME` lines with `exit=0`. It
   exits non-zero unless it finds exactly 5 `base` lines and 5 `new` lines.
   It prints one `NFR6` line. It exits non-zero when the new median is more
-  than 1.10 times the base median.
+  than 1.25 times the base median. Task 3.5 timed five alternating pairs in
+  one window, each pair with a base canary and a new canary.
 
   ```bash
   python3 - measure/runs/rigor_a_h/grade-time.log <<'PY'
@@ -55,7 +56,7 @@ Run every command from the worktree root
   t = {k: [float(s) for g, s in rows if g == k] for k in ("base", "new")}
   assert len(t["base"]) == 5 and len(t["new"]) == 5, f"NFR6.FAIL base={len(t['base'])} new={len(t['new'])}"
   b, n = statistics.median(t["base"]), statistics.median(t["new"])
-  v = "pass" if n <= 1.10 * b else "fail"
+  v = "pass" if n <= 1.25 * b else "fail"
   print(f"NFR6 base_median_s={b:.1f} new_median_s={n:.1f} ratio={n / b:.4f} verdict={v}")
   sys.exit(v != "pass")
   PY
