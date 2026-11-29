@@ -223,5 +223,22 @@ Purpose: upgrade the harness test runner while the model-visible fixture stays o
   ch-a-glm-5-3-flash-2026w46-r1 | 100 | 100 | true | OK
   ch-a-iceman-contributor-free-2026w46-r1 | 100 | 100 | true | OK
   Block 5 result: OK 15, FAIL 0, SKIP 0. Totals changed: none.
+  Regrade record, block 6 (run id | old total | new total | valid | status).
+  ch-a-kimi-k2-7-code-2026w46-r1 | 100 | 100 | true | OK
+  ch-a-mimo-v2-6-flash-2026w46-r1 | 100 | 100 | true | OK
+  ch-a-muse-spark-1-3-contributor-2026w46-r1 | 100 | 100 | true | OK
+  ch-b-beam-free-2026w46-r1 | 100 | 100 | true | OK
+  ch-b-glm-5-3-flash-2026w46-r1 | 100 | 100 | true | OK
+  ch-b-iceman-contributor-free-2026w46-r1 | 100 | 100 | true | OK
+  ch-b-kimi-k2-7-code-2026w46-r1 | 100 | 100 | true | OK
+  ch-b-mimo-v2-6-flash-2026w46-r1 | 100 | 100 | true | OK
+  ch-b-muse-spark-1-3-contributor-2026w46-r1 | 100 | 100 | true | OK
+  tt-a-beam-free-2026w46-r1 | 96.3 | 96.3 | true | OK
+  tt-a-iceman-contributor-free-2026w46-r1 | 80.1 | 80.1 | true | OK
+  tt-a-muse-spark-1-3-contributor-2026w46-r1 | 90.9 | 90.9 | true | OK
+  tt-b-glm-5-3-flash-2026w46-r1 | 87.7 | 92.7 | true | OK
+  tt-b-iceman-contributor-free-2026w46-r1 | 89.9 | 89.9 | true | OK
+  tt-b-kimi-k2-7-code-2026w46-r1 | 98.5 | 98.5 | true | OK
+  Block 6 result: OK 15, FAIL 0, SKIP 0. Totals changed: tt-b-glm-5-3-flash-2026w46-r1 87.7 -> 92.7.
 - [ ] 1.6 Export and publish (part B).
 - [ ] 1.7 Report to the PM (part B).
