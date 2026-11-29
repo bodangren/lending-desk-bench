@@ -261,5 +261,6 @@ Purpose: upgrade the harness test runner while the model-visible fixture stays o
   tt-b-mimo-v2-5-2026w43-r1 | 91.6 | 91.6 | true | OK
   tt-b-muse-spark-1-2-contributor-2026w43-r1 | 93.9 | 94.4 | true | OK
   Block 7 result: OK 17, FAIL 0, SKIP 0. Totals changed: tt-b-muse-spark-1-3-contributor-2026w46-r1 92.5 -> 97.5; tt-b-muse-spark-1-2-contributor-2026w43-r1 93.9 -> 94.4.
-- [ ] 1.6 Export and publish (part B).
+- [x] `15a0256` 1.6 Export and publish (part B).
+  Evidence 2026-11-29: `export-site-data.py`, `generate-model-pages.py`, and `model-guide/update.sh` (preview, then `--docs --no-commit`, manifest `MANIFEST-2026-11-27.txt`) ran. Docs commit `15a0256` changes `benchmark.json`, `bugfix.json`, and `tracks.json`; `real-work.json` and `real-work.html` are unchanged. `rg -n -i "ark1128" docs/` prints nothing. Live `benchmark.json` reads `generated_at` 2026-11-29T20:45:59, newer than the last regrade (20:31). Spot-check: `muse-spark-1.3-contributor` build total 94.7 (r1 94.8, r2 93.7, r3 94.7); tests median of the same model 97.5 (run `tt-b-muse-spark-1-3-contributor-2026w46-r1` 92.5 -> 97.5); `muse-spark-1.2-contributor` tests total 94.4 (run `tt-b-muse-spark-1-2-contributor-2026w43-r1` 93.9 -> 94.4).
 - [ ] 1.7 Report to the PM (part B).
