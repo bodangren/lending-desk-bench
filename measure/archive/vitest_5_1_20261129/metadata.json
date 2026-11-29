@@ -1,0 +1,11 @@
+{
+  "id": "vitest_5_1_20261129",
+  "title": "Vitest 5.1 in the harness",
+  "type": "Chore",
+  "status": "done",
+  "created": "2026-11-29",
+  "lane": "light",
+  "completed": "2026-11-29",
+  "actual_tasks": 7,
+  "description": "The harness runs Vitest 5.1; the public runs are regraded on the new suite hash."
+}
