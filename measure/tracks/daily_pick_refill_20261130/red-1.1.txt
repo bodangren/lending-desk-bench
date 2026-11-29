@@ -1,0 +1,244 @@
+
+ RUN  v5.1.2 /home/daniebo/Desktop/lending-desk-bench/harness
+
+stdout | schedule-tests/daily-pick-refill.test.ts > daily pick refill > W1 the widened pick is the first eligible route not on the board
+=== W1 the widened pick is the first eligible route not on the board ===
+
+stdout | schedule-tests/daily-pick-refill.test.ts > daily pick refill > W2 a pin is used after every allowed route is skipped
+=== W2 a pin is used after every allowed route is skipped ===
+
+stdout | schedule-tests/daily-pick-refill.test.ts > daily pick refill > W3 an unreadable routes.json gives an empty widen and a retest
+=== W3 an unreadable routes.json gives an empty widen and a retest ===
+
+stdout | schedule-tests/daily-pick-refill.test.ts > daily pick refill > W4 an empty widen re-tests the oldest board entry with reason=retest
+=== W4 an empty widen re-tests the oldest board entry with reason=retest ===
+
+stdout | schedule-tests/daily-pick-refill.test.ts > daily pick refill > W5 a night with no board and no routes still skips
+=== W5 a night with no board and no routes still skips ===
+
+stdout | schedule-tests/daily-pick-refill.test.ts > daily pick refill > W6 the go-guard still refuses a widened pick over the cost limit
+=== W6 the go-guard still refuses a widened pick over the cost limit ===
+
+stdout | schedule-tests/daily-pick-refill.test.ts > daily pick refill > W7 cron-daily accepts widen and retest but refuses another non-high-use pick
+=== W7 cron-daily accepts widen and retest but refuses another non-high-use pick ===
+
+stdout | schedule-tests/daily-pick-refill.test.ts
+FAIL: W1 the widened pick is the first eligible route not on the board: the pick must succeed
+daily-pick: unknown argument --routes
+: expected 2 to be +0 // Object.is equality
+FAIL: W2 a pin is used after every allowed route is skipped: the pick must succeed
+daily-pick: unknown argument --routes
+: expected 2 to be +0 // Object.is equality
+FAIL: W3 an unreadable routes.json gives an empty widen and a retest: the retest must succeed
+daily-pick: unknown argument --routes
+: expected 2 to be +0 // Object.is equality
+FAIL: W4 an empty widen re-tests the oldest board entry with reason=retest: the retest must succeed
+daily-pick: unknown argument --routes
+: expected 2 to be +0 // Object.is equality
+FAIL: W5 a night with no board and no routes still skips: the empty night must skip
+daily-pick: unknown argument --routes
+: expected 2 to be 3 // Object.is equality
+FAIL: W6 the go-guard still refuses a widened pick over the cost limit: expected 'DAILY START 2026-11-30T01:23:57+07:00…' to contain 'DAILY SKIP go-guard: monthly used 100…'
+FAIL: W7 cron-daily accepts widen and retest but refuses another non-high-use pick: a widened pick must run
+DAILY START 2026-11-30T01:23:59+07:00
+DAILY OPENCODE_HOME /tmp/opencode/daily-pick-refill-3kLw4k/repo/.tmp/opencode-host-daily-1021773
+DAILY CATCHUP local=2026-11-30 run_day=no board=3 due=14
+DAILY HEAVY skipped: test
+DAILY SKIP not high-use: widen-first
+DAILY END 2026-11-30T01:23:59+07:00
+OPENCODE_HOME CLEANUP stopped=0 path=/tmp/opencode/daily-pick-refill-3kLw4k/repo/.tmp/opencode-host-daily-1021773
+DAILY NOTIFY lending-desk-daily SKIP 2026-11-30 exit=3: not high-use: widen-first; publish=none rows=0 model=widen-first new=yes board=3 due=14
+
+DAILY_PICK date=2026-11-30 model=widen-first reason=widen route=opencode-go/widen-first last_test=none candidates=1 eligible=0 untested=0
+: expected 3 to be +0 // Object.is equality
+=== Total: 7 checks (PASS=0, FAIL=7) ===
+
+ ❯ schedule-tests/daily-pick-refill.test.ts (7 tests | 7 failed) 6602ms
+   ❯ daily pick refill (7)
+     × W1 the widened pick is the first eligible route not on the board 688ms
+     × W2 a pin is used after every allowed route is skipped 657ms
+     × W3 an unreadable routes.json gives an empty widen and a retest 670ms
+     × W4 an empty widen re-tests the oldest board entry with reason=retest 666ms
+     × W5 a night with no board and no routes still skips 674ms
+     × W6 the go-guard still refuses a widened pick over the cost limit 1633ms
+     × W7 cron-daily accepts widen and retest but refuses another non-high-use pick 1613ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 7 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  schedule-tests/daily-pick-refill.test.ts > daily pick refill > W1 the widened pick is the first eligible route not on the board
+AssertionError: the pick must succeed
+daily-pick: unknown argument --routes
+: expected 2 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 2
+
+ ❯ schedule-tests/daily-pick-refill.test.ts:236:60
+    234|   caseOf("W1 the widened pick is the first eligible route not on the b…
+    235|     const r = pick(f, { routes: f.routes, quota: f.quota });
+    236|     expect(r.status, `the pick must succeed\n${r.stderr}`).toBe(0);
+       |                                                            ^
+    237|     const out = output(r);
+    238|     expect(out.model).toBe(WIDEN);
+ ❯ schedule-tests/daily-pick-refill.test.ts:33:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/7]⎯
+
+ FAIL  schedule-tests/daily-pick-refill.test.ts > daily pick refill > W2 a pin is used after every allowed route is skipped
+AssertionError: the pick must succeed
+daily-pick: unknown argument --routes
+: expected 2 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 2
+
+ ❯ schedule-tests/daily-pick-refill.test.ts:253:60
+    251|     writeFileSync(f.routes, JSON.stringify(routes(false), null, 2) + "…
+    252|     const r = pick(f, { routes: f.routes, quota: f.quota });
+    253|     expect(r.status, `the pick must succeed\n${r.stderr}`).toBe(0);
+       |                                                            ^
+    254|     const out = output(r);
+    255|     expect(out.model).toBe("pinned-later");
+ ❯ schedule-tests/daily-pick-refill.test.ts:33:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/7]⎯
+
+ FAIL  schedule-tests/daily-pick-refill.test.ts > daily pick refill > W3 an unreadable routes.json gives an empty widen and a retest
+AssertionError: the retest must succeed
+daily-pick: unknown argument --routes
+: expected 2 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 2
+
+ ❯ schedule-tests/daily-pick-refill.test.ts:262:62
+    260|   caseOf("W3 an unreadable routes.json gives an empty widen and a rete…
+    261|     const r = pick(f, { routes: join(f.root, "missing-routes.json"), q…
+    262|     expect(r.status, `the retest must succeed\n${r.stderr}`).toBe(0);
+       |                                                              ^
+    263|     const out = output(r);
+    264|     expect(out.reason).toBe("retest");
+ ❯ schedule-tests/daily-pick-refill.test.ts:33:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/7]⎯
+
+ FAIL  schedule-tests/daily-pick-refill.test.ts > daily pick refill > W4 an empty widen re-tests the oldest board entry with reason=retest
+AssertionError: the retest must succeed
+daily-pick: unknown argument --routes
+: expected 2 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 2
+
+ ❯ schedule-tests/daily-pick-refill.test.ts:278:62
+    276|     }, null, 2) + "\n");
+    277|     const r = pick(f, { routes: f.routes, quota: f.quota });
+    278|     expect(r.status, `the retest must succeed\n${r.stderr}`).toBe(0);
+       |                                                              ^
+    279|     const out = output(r);
+    280|     expect(out.reason).toBe("retest");
+ ❯ schedule-tests/daily-pick-refill.test.ts:33:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/7]⎯
+
+ FAIL  schedule-tests/daily-pick-refill.test.ts > daily pick refill > W5 a night with no board and no routes still skips
+AssertionError: the empty night must skip
+daily-pick: unknown argument --routes
+: expected 2 to be 3 // Object.is equality
+
+- Expected
++ Received
+
+- 3
++ 2
+
+ ❯ schedule-tests/daily-pick-refill.test.ts:291:64
+    289|     const r = pick(f, { routes: join(f.root, "missing-routes.json"), q…
+    290|       board: join(f.root, "no-board.json") });
+    291|     expect(r.status, `the empty night must skip\n${r.stderr}`).toBe(3);
+       |                                                                ^
+    292|     const out = output(r);
+    293|     expect(out.model).toBe(null);
+ ❯ schedule-tests/daily-pick-refill.test.ts:33:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/7]⎯
+
+ FAIL  schedule-tests/daily-pick-refill.test.ts > daily pick refill > W6 the go-guard still refuses a widened pick over the cost limit
+AssertionError: expected 'DAILY START 2026-11-30T01:23:57+07:00…' to contain 'DAILY SKIP go-guard: monthly used 100…'
+
+- Expected
++ Received
+
+- DAILY SKIP go-guard: monthly used 100 percent
++ DAILY START 2026-11-30T01:23:57+07:00
++ DAILY OPENCODE_HOME /tmp/opencode/daily-pick-refill-Ae8TI6/repo/.tmp/opencode-host-daily-1021491
++ DAILY CATCHUP local=2026-11-30 run_day=no board=3 due=14
++ DAILY HEAVY skipped: test
++ DAILY SKIP not high-use: widen-first
++ DAILY END 2026-11-30T01:23:57+07:00
++ OPENCODE_HOME CLEANUP stopped=0 path=/tmp/opencode/daily-pick-refill-Ae8TI6/repo/.tmp/opencode-host-daily-1021491
++ DAILY NOTIFY lending-desk-daily SKIP 2026-11-30 exit=3: not high-use: widen-first; publish=none rows=0 model=widen-first new=yes board=3 due=14
++ DAILY_PICK date=2026-11-30 model=widen-first reason=widen route=opencode-go/widen-first last_test=none candidates=1 eligible=0 untested=0
++
+
+ ❯ schedule-tests/daily-pick-refill.test.ts:300:35
+    298|     const r = job(f, { QUOTA_MONTHLY: "100" });
+    299|     expect(r.status, `the guard must stop the day\n${r.stdout}\n${r.st…
+    300|     expect((r.stdout + r.stderr)).toContain("DAILY SKIP go-guard: mont…
+       |                                   ^
+    301|     expect(logLines(f.batchLog), "the guard must stop before the batch…
+    302|   });
+ ❯ schedule-tests/daily-pick-refill.test.ts:33:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/7]⎯
+
+ FAIL  schedule-tests/daily-pick-refill.test.ts > daily pick refill > W7 cron-daily accepts widen and retest but refuses another non-high-use pick
+AssertionError: a widened pick must run
+DAILY START 2026-11-30T01:23:59+07:00
+DAILY OPENCODE_HOME /tmp/opencode/daily-pick-refill-3kLw4k/repo/.tmp/opencode-host-daily-1021773
+DAILY CATCHUP local=2026-11-30 run_day=no board=3 due=14
+DAILY HEAVY skipped: test
+DAILY SKIP not high-use: widen-first
+DAILY END 2026-11-30T01:23:59+07:00
+OPENCODE_HOME CLEANUP stopped=0 path=/tmp/opencode/daily-pick-refill-3kLw4k/repo/.tmp/opencode-host-daily-1021773
+DAILY NOTIFY lending-desk-daily SKIP 2026-11-30 exit=3: not high-use: widen-first; publish=none rows=0 model=widen-first new=yes board=3 due=14
+
+DAILY_PICK date=2026-11-30 model=widen-first reason=widen route=opencode-go/widen-first last_test=none candidates=1 eligible=0 untested=0
+: expected 3 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 3
+
+ ❯ schedule-tests/daily-pick-refill.test.ts:306:87
+    304|   caseOf("W7 cron-daily accepts widen and retest but refuses another n…
+    305|     const widen = job(f);
+    306|     expect(widen.status, `a widened pick must run\n${widen.stdout}\n${…
+       |                                                                                       ^
+    307|     expect(logLines(f.batchLog).length, "the widened pick must reach t…
+    308|     expect(sinkLines(f)[0]).toContain("reason=widen");
+ ❯ schedule-tests/daily-pick-refill.test.ts:33:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/7]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  7 failed (7)
+   Start at  01:23:54
+   Duration  6.72s (tests 99%)
+
+JSON report written to /home/daniebo/Desktop/lending-desk-bench/harness/results.json
