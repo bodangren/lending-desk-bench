@@ -105,6 +105,7 @@ Run in the worktree. Red commits on the branch `rigor-a-h`.
     `measure/runs/rigor_a_h/mid-red-9cb192a.log`.
   - Fix F-G1 `de43ad3`: mainPass excludes the scenario specs, so check 7 can pass; found by Green on d7bef58. Bad-order proof: with `catalogue.spec.ts` temporarily renamed after `scenarios.spec.ts`, check 7 fails with `F.return-race must run after every other main-pass test: expected 43 to be greater than 63`; the rename was reverted before the commit.
   - Verify: `cd harness && BENCH_META=1 npx vitest run tests/meta/scenario-criteria.test.ts --maxWorkers=1` fails, and each failure names a missing inventory id, derivation, test title, or control. Checks 5 and 6 pass.
+  - Amendment A1 `e5de70a` (PM 2026-11-29): collateral allow-list and control repairs; see spec amendment. Breakage proof: with a leak pair swapped into the allow-list, check 5 fails with `allow-list must not name leak pair sensitivity-P.searchparams-async/H.loading`; with an extra entry, it fails on the pair count. Both inputs were reverted before the commit. `RED_TEST_COMMAND` exits 0 with `Test Files 2 passed (2)`, `Tests 16 passed (16)`.
 - [x] 2.2 `25278b8` Sweep meta test `harness/tests/meta/corpus-sweep.test.ts` with the
   9 cases of test strategy section 3.2 and its synthetic records under
   `harness/tests/meta/fixtures/corpus-sweep/`.
