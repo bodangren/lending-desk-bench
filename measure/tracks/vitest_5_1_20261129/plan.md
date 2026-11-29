@@ -240,5 +240,24 @@ Purpose: upgrade the harness test runner while the model-visible fixture stays o
   tt-b-iceman-contributor-free-2026w46-r1 | 89.9 | 89.9 | true | OK
   tt-b-kimi-k2-7-code-2026w46-r1 | 98.5 | 98.5 | true | OK
   Block 6 result: OK 15, FAIL 0, SKIP 0. Totals changed: tt-b-glm-5-3-flash-2026w46-r1 87.7 -> 92.7.
+  Regrade record, block 7 (run id | old total | new total | valid | status).
+  tt-b-mimo-v2-6-flash-2026w46-r1 | 96 | 96 | true | OK
+  tt-b-muse-spark-1-3-contributor-2026w46-r1 | 92.5 | 97.5 | true | OK
+  a-claude-haiku-5-5-2026w43-r1 | 89.9 | 89.9 | true | OK
+  a-deepseek-v4-1-flash-2026w43-r1 | 96 | 96 | true | OK
+  a-gpt-6-luna-2026w43-r1 | 96 | 96 | true | OK
+  a-minimax-m3-1-flash-2026w43-r1 | 92.4 | 92.4 | true | OK
+  b-claude-haiku-5-5-2026w43-r1 | 98.7 | 98.7 | true | OK
+  b-deepseek-v4-1-flash-2026w43-r1 | 98.7 | 98.7 | true | OK
+  b-gpt-6-luna-2026w43-r1 | 98.7 | 98.7 | true | OK
+  b-minimax-m3-1-flash-2026w43-r1 | 98.7 | 98.7 | true | OK
+  tt-a-claude-haiku-5-5-2026w43-r1 | 98.7 | 98.7 | true | OK
+  tt-a-gpt-5-6-luna-2026w43-r1 | 79.4 | 79.4 | true | OK
+  tt-a-gpt-6-luna-2026w43-r1 | 93.5 | 93.5 | true | OK
+  tt-a-minimax-m3-1-flash-2026w43-r1 | 93.2 | 93.2 | true | OK
+  tt-b-deepseek-v4-1-flash-2026w43-r1 | 98 | 98 | true | OK
+  tt-b-mimo-v2-5-2026w43-r1 | 91.6 | 91.6 | true | OK
+  tt-b-muse-spark-1-2-contributor-2026w43-r1 | 93.9 | 94.4 | true | OK
+  Block 7 result: OK 17, FAIL 0, SKIP 0. Totals changed: tt-b-muse-spark-1-3-contributor-2026w46-r1 92.5 -> 97.5; tt-b-muse-spark-1-2-contributor-2026w43-r1 93.9 -> 94.4.
 - [ ] 1.6 Export and publish (part B).
 - [ ] 1.7 Report to the PM (part B).
