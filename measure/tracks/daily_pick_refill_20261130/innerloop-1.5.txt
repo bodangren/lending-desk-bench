@@ -1,0 +1,210 @@
+
+ RUN  v5.1.2 /home/daniebo/Desktop/lending-desk-bench/harness
+
+stdout | schedule-tests/daily-pick-refill.test.ts > daily pick refill > W1 the widened pick is the first eligible route not on the board
+=== W1 the widened pick is the first eligible route not on the board ===
+
+stdout | schedule-tests/daily-pick-refill.test.ts > daily pick refill > W2 a pin is used after every allowed route is skipped
+=== W2 a pin is used after every allowed route is skipped ===
+
+stdout | schedule-tests/daily-pick-refill.test.ts > daily pick refill > W3 an unreadable routes.json gives a safe skip, not a retest
+=== W3 an unreadable routes.json gives a safe skip, not a retest ===
+
+stdout | schedule-tests/daily-pick-refill.test.ts > daily pick refill > W4 an ineligible widen and board skip safely instead of retesting
+=== W4 an ineligible widen and board skip safely instead of retesting ===
+
+stdout | schedule-tests/daily-pick-refill.test.ts > daily pick refill > W5 a night with no board and no routes still skips
+=== W5 a night with no board and no routes still skips ===
+
+stdout | schedule-tests/daily-pick-refill.test.ts > daily pick refill > W6 the go-guard still refuses a widened pick over the cost limit
+=== W6 the go-guard still refuses a widened pick over the cost limit ===
+
+stdout | schedule-tests/daily-pick-refill.test.ts > daily pick refill > W7 cron-daily accepts widen and retest but refuses another non-high-use pick
+=== W7 cron-daily accepts widen and retest but refuses another non-high-use pick ===
+
+stdout | schedule-tests/daily-pick-refill.test.ts > daily pick refill > W8 a mismatched route or reason is refused before any batch
+=== W8 a mismatched route or reason is refused before any batch ===
+
+stdout | schedule-tests/daily-pick-refill.test.ts > daily pick refill > W9 the selected route binds to both batch calls
+=== W9 the selected route binds to both batch calls ===
+
+stdout | schedule-tests/daily-pick-refill.test.ts > daily pick refill > W10 a route that loses eligibility before the batch is skipped
+=== W10 a route that loses eligibility before the batch is skipped ===
+
+stdout | schedule-tests/daily-pick-refill.test.ts
+PASS: W1 the widened pick is the first eligible route not on the board
+PASS: W2 a pin is used after every allowed route is skipped
+PASS: W3 an unreadable routes.json gives a safe skip, not a retest
+PASS: W4 an ineligible widen and board skip safely instead of retesting
+PASS: W5 a night with no board and no routes still skips
+PASS: W6 the go-guard still refuses a widened pick over the cost limit
+PASS: W7 cron-daily accepts widen and retest but refuses another non-high-use pick
+PASS: W8 a mismatched route or reason is refused before any batch
+PASS: W9 the selected route binds to both batch calls
+PASS: W10 a route that loses eligibility before the batch is skipped
+=== Total: 10 checks (PASS=10, FAIL=0) ===
+
+ ✓ schedule-tests/daily-pick-refill.test.ts (10 tests) 24198ms
+   ✓ daily pick refill (10)
+     ✓ W1 the widened pick is the first eligible route not on the board 762ms
+     ✓ W2 a pin is used after every allowed route is skipped 707ms
+     ✓ W3 an unreadable routes.json gives a safe skip, not a retest 727ms
+     ✓ W4 an ineligible widen and board skip safely instead of retesting 719ms
+     ✓ W5 a night with no board and no routes still skips 715ms
+     ✓ W6 the go-guard still refuses a widened pick over the cost limit 2159ms
+     ✓ W7 cron-daily accepts widen and retest but refuses another non-high-use pick 7614ms
+     ✓ W8 a mismatched route or reason is refused before any batch 2575ms
+     ✓ W9 the selected route binds to both batch calls 5520ms
+     ✓ W10 a route that loses eligibility before the batch is skipped 2697ms
+stdout | schedule-tests/daily-pick-refill-guard.test.ts > daily pick refill guard (review A F1-F5) > G1 unknown, missing, WAIT and MARKED states fail closed
+=== G1 unknown, missing, WAIT and MARKED states fail closed ===
+
+stdout | schedule-tests/daily-pick-refill-guard.test.ts > daily pick refill guard (review A F1-F5) > G2 malformed and out-of-range windows fail closed
+=== G2 malformed and out-of-range windows fail closed ===
+
+stdout | schedule-tests/daily-pick-refill-guard.test.ts > daily pick refill guard (review A F1-F5) > G3 missing plan, missing source and metered or credit sources fail closed
+=== G3 missing plan, missing source and metered or credit sources fail closed ===
+
+stdout | schedule-tests/daily-pick-refill-guard.test.ts > daily pick refill guard (review A F1-F5) > G4 active plan and route marks fail closed; expired marks are clear
+=== G4 active plan and route marks fail closed; expired marks are clear ===
+
+stdout | schedule-tests/daily-pick-refill-guard.test.ts > daily pick refill guard (review A F1-F5) > G5 paid Go is held through 2026-12-18; verified free routes are exempt
+=== G5 paid Go is held through 2026-12-18; verified free routes are exempt ===
+
+stdout | schedule-tests/daily-pick-refill-guard.test.ts > daily pick refill guard (review A F1-F5) > G6 unsupported, unserved, unpriced, gone, excluded and current-week fail closed
+=== G6 unsupported, unserved, unpriced, gone, excluded and current-week fail closed ===
+
+stdout | schedule-tests/daily-pick-refill-guard.test.ts > daily pick refill guard (review A F1-F5) > G7 widen picks only the first eligible free route and records every skip
+=== G7 widen picks only the first eligible free route and records every skip ===
+
+stdout | schedule-tests/daily-pick-refill-guard.test.ts > daily pick refill guard (review A F1-F5) > G8 retest takes the oldest eligible board entry only
+=== G8 retest takes the oldest eligible board entry only ===
+
+stdout | schedule-tests/daily-pick-refill-guard.test.ts > daily pick refill guard (review A F1-F5) > G9 no eligible board entry and no route gives a safe skip
+=== G9 no eligible board entry and no route gives a safe skip ===
+
+stdout | schedule-tests/daily-pick-refill-guard.test.ts > daily pick refill guard (review A F1-F5) > G10 a current-week board entry is excluded from the retest
+=== G10 a current-week board entry is excluded from the retest ===
+
+stdout | schedule-tests/daily-pick-refill-guard.test.ts > daily pick refill guard (review A F1-F5) > G11 a day record date overrides the board run week for last_test
+=== G11 a day record date overrides the board run week for last_test ===
+
+stdout | schedule-tests/daily-pick-refill-guard.test.ts > daily pick refill guard (review A F1-F5) > G12 missing refill inputs never produce a retest
+=== G12 missing refill inputs never produce a retest ===
+
+stdout | schedule-tests/daily-pick-refill-guard.test.ts > daily pick refill guard (review A F1-F5) > G13 a resume carries the selected route from its day record
+=== G13 a resume carries the selected route from its day record ===
+
+stdout | schedule-tests/daily-pick-refill-guard.test.ts
+PASS: G1 unknown, missing, WAIT and MARKED states fail closed
+PASS: G2 malformed and out-of-range windows fail closed
+PASS: G3 missing plan, missing source and metered or credit sources fail closed
+PASS: G4 active plan and route marks fail closed; expired marks are clear
+PASS: G5 paid Go is held through 2026-12-18; verified free routes are exempt
+PASS: G6 unsupported, unserved, unpriced, gone, excluded and current-week fail closed
+PASS: G7 widen picks only the first eligible free route and records every skip
+PASS: G8 retest takes the oldest eligible board entry only
+PASS: G9 no eligible board entry and no route gives a safe skip
+PASS: G10 a current-week board entry is excluded from the retest
+PASS: G11 a day record date overrides the board run week for last_test
+PASS: G12 missing refill inputs never produce a retest
+PASS: G13 a resume carries the selected route from its day record
+=== Total: 13 checks (PASS=13, FAIL=0) ===
+
+ ✓ schedule-tests/daily-pick-refill-guard.test.ts (13 tests) 24865ms
+   ✓ daily pick refill guard (review A F1-F5) (13)
+     ✓ G1 unknown, missing, WAIT and MARKED states fail closed 3277ms
+     ✓ G2 malformed and out-of-range windows fail closed 4634ms
+     ✓ G3 missing plan, missing source and metered or credit sources fail closed 4255ms
+     ✓ G4 active plan and route marks fail closed; expired marks are clear 2009ms
+     ✓ G5 paid Go is held through 2026-12-18; verified free routes are exempt 1933ms
+     ✓ G6 unsupported, unserved, unpriced, gone, excluded and current-week fail closed 3942ms
+     ✓ G7 widen picks only the first eligible free route and records every skip 669ms
+     ✓ G8 retest takes the oldest eligible board entry only 677ms
+     ✓ G9 no eligible board entry and no route gives a safe skip 697ms
+     ✓ G10 a current-week board entry is excluded from the retest 699ms
+     ✓ G11 a day record date overrides the board run week for last_test 702ms
+     ✓ G12 missing refill inputs never produce a retest 673ms
+     ✓ G13 a resume carries the selected route from its day record 695ms
+stdout | schedule-tests/daily-pick-board.test.ts > daily pick board order > P1 output without --board stays byte-for-byte unchanged
+=== P1 output without --board stays byte-for-byte unchanged ===
+
+stdout | schedule-tests/daily-pick-board.test.ts > daily pick board order > P2 the TypeScript picker selects the first new model in the list order
+=== P2 the TypeScript picker selects the first new model in the list order ===
+
+stdout | schedule-tests/daily-pick-board.test.ts > daily pick board order > P3 the Python oracle selects the first new model in the list order
+=== P3 the Python oracle selects the first new model in the list order ===
+
+stdout | schedule-tests/daily-pick-board.test.ts > daily pick board order > P4 the TypeScript and Python labeled lines stay equal
+=== P4 the TypeScript and Python labeled lines stay equal ===
+
+stdout | schedule-tests/daily-pick-board.test.ts > daily pick board order > P5 a model on the board is never picked
+=== P5 a model on the board is never picked ===
+
+stdout | schedule-tests/daily-pick-board.test.ts > daily pick board order > P6 no new model re-tests the oldest board entry
+=== P6 no new model re-tests the oldest board entry ===
+
+stdout | schedule-tests/daily-pick-board.test.ts > daily pick board order > P6b no model and no board entry still gives exit 3
+=== P6b no model and no board entry still gives exit 3 ===
+
+stdout | schedule-tests/daily-pick-board.test.ts > daily pick board order > P7 a history model counts as new
+=== P7 a history model counts as new ===
+
+stdout | schedule-tests/daily-pick-board.test.ts > daily pick board order > Q1 a model at or under 10,000 requests is never picked
+=== Q1 a model at or under 10,000 requests is never picked ===
+
+stdout | schedule-tests/daily-pick-board.test.ts > daily pick board order > Q2 a superseded model with the highest count is never picked
+=== Q2 a superseded model with the highest count is never picked ===
+
+stdout | schedule-tests/daily-pick-board.test.ts > daily pick board order > Q3 the unlimited models come first
+=== Q3 the unlimited models come first ===
+
+stdout | schedule-tests/daily-pick-board.test.ts > daily pick board order > Q4 equal counts keep the page row order
+=== Q4 equal counts keep the page row order ===
+
+stdout | schedule-tests/daily-pick-board.test.ts > daily pick board order > Q5 kimi-k2.7-code and hy4-preview are never picked
+=== Q5 kimi-k2.7-code and hy4-preview are never picked ===
+
+stdout | schedule-tests/daily-pick-board.test.ts > daily pick board order > Q6 the exclude flag keeps the tried models out
+=== Q6 the exclude flag keeps the tried models out ===
+
+stdout | schedule-tests/daily-pick-board.test.ts
+PASS: P1 output without --board stays byte-for-byte unchanged
+PASS: P2 the TypeScript picker selects the first new model in the list order
+PASS: P3 the Python oracle selects the first new model in the list order
+PASS: P4 the TypeScript and Python labeled lines stay equal
+PASS: P5 a model on the board is never picked
+PASS: P6 no new model re-tests the oldest board entry
+PASS: P6b no model and no board entry still gives exit 3
+PASS: P7 a history model counts as new
+PASS: Q1 a model at or under 10,000 requests is never picked
+PASS: Q2 a superseded model with the highest count is never picked
+PASS: Q3 the unlimited models come first
+PASS: Q4 equal counts keep the page row order
+PASS: Q5 kimi-k2.7-code and hy4-preview are never picked
+PASS: Q6 the exclude flag keeps the tried models out
+=== Total: 14 checks (PASS=14, FAIL=0) ===
+
+ ✓ schedule-tests/daily-pick-board.test.ts (14 tests) 9400ms
+   ✓ daily pick board order (14)
+     ✓ P1 output without --board stays byte-for-byte unchanged 719ms
+     ✓ P2 the TypeScript picker selects the first new model in the list order 663ms
+     ✓ P4 the TypeScript and Python labeled lines stay equal 714ms
+     ✓ P5 a model on the board is never picked 742ms
+     ✓ P6 no new model re-tests the oldest board entry 766ms
+     ✓ P6b no model and no board entry still gives exit 3 760ms
+     ✓ P7 a history model counts as new 762ms
+     ✓ Q1 a model at or under 10,000 requests is never picked 749ms
+     ✓ Q2 a superseded model with the highest count is never picked 726ms
+     ✓ Q3 the unlimited models come first 730ms
+     ✓ Q4 equal counts keep the page row order 708ms
+     ✓ Q5 kimi-k2.7-code and hy4-preview are never picked 672ms
+     ✓ Q6 the exclude flag keeps the tried models out 665ms
+
+ Test Files  3 passed (3)
+   Affected  3 of 118 test files (related to 111 changed files)
+      Tests  37 passed (37)
+   Start at  04:43:45
+   Duration  58.75s (tests 100%)
+
+JSON report written to /home/daniebo/Desktop/lending-desk-bench/harness/results.json

@@ -1,0 +1,262 @@
+
+> test:meta:logic
+> BENCH_META=1 vitest run tests/meta --maxWorkers=1 --exclude 'tests/meta/runtime-isolation*.ts' --exclude 'tests/meta/run-executor-provenance.test.ts'
+
+
+ RUN  v5.1.2 /home/daniebo/Desktop/lending-desk-bench/harness
+
+ ❯ tests/meta/go-cost.test.ts (9 tests | 1 failed) 151ms
+   ❯ OpenCode Go recost (9)
+     × loads the pinned table and selects High Usage batch models 5ms
+     ✓ maps historical provider/model ids onto Go ids 0ms
+     ✓ computes percent of monthly usage from tokens 0ms
+     ✓ recalculates percent when the price table changes 1ms
+     ✓ uses the context-length tier when total input exceeds the threshold 0ms
+     ✓ returns an unmapped record for models that are not on Go 0ms
+     ✓ slugifies dotted model ids for run ids 0ms
+     ✓ computes EMA and a 4-week range 6ms
+     ✓ patches go onto an existing score without changing total 137ms
+ ✓ tests/meta/executor-model-route.test.ts (81 tests) 174171ms
+   ✓ F2/FR2: the real run.sh keeps the catalog model unchanged (1)
+     ✓ a catalog-present model gets exact config bytes, no providers key, and no API call 4388ms
+   ✓ F2/FR1: the real run.sh routes a catalog-missing model through the helper (1)
+     ✓ a catalog-missing model gets the three-field provider block with exact bytes 4688ms
+   ✓ F1/F2: every failure class exits 2 through the real run.sh (8)
+     ✓ a disabled entry exits 2 with one reason and no config, staging, provenance, or score 2815ms
+     ✓ an inactive entry exits 2 with one reason and no config, staging, provenance, or score 2878ms
+     ✓ a missing active entry exits 2 with one reason and no config, staging, provenance, or score 2711ms
+     ✓ an unreachable local API base, so no leak can reach the real default API exits 2 with one reason and no config, staging, provenance, or score 2584ms
+     ✓ malformed JSON exits 2 with one reason and no config, staging, provenance, or score 2554ms
+     ✓ a model ID with a space exits 2 with one reason and no config, staging, provenance, or score 2521ms
+     ✓ a model ID with a semicolon exits 2 with one reason and no config, staging, provenance, or score 2510ms
+     ✓ a redirect exits 2 and never calls the valid redirect target 2539ms
+   ✓ F6/D2: the catalog test is scoped to the requested provider object (4)
+     ✓ a model ID present only under another provider is a miss with the provider block 4157ms
+     ✓ a binary with no parseable catalog exits 2 instead of taking the miss path 2440ms
+     ✓ a binary with a truncated catalog object exits 2 instead of taking the miss path 2426ms
+     ✓ a missing provider object is a miss, or exits 2 with one reason 2410ms
+   ✓ F5/FR1: the ten-second deadline covers the whole read (2)
+     ✓ a finite slow response that ends after the deadline exits 2 within a bounded time 10051ms
+     ✓ a never-ending drip exits 2 10162ms
+   ✓ F9/FR3: the route runs in a temp repo with a Podman tripwire (1)
+     ✓ a missing-model run writes its run, config, and Podman record under the temp repo 5440ms
+   ✓ F5/FR1: a slow-header response ends at the ten-second deadline (1)
+     ✓ exits 2 in about 10 s, not about 12 s 10057ms
+   ✓ F10/D2: the catalog scan validates the provider object (18)
+     ✓ a null provider object with an unrelated models object exits 2 2987ms
+     ✓ an empty requested provider object exits 2 3052ms
+     ✓ a truncated provider value after a valid unrelated object exits 2 3205ms
+     ✓ a nested settings object holding the provider and models keys is not the catalog 2890ms
+     ✓ a valid provider object split across the 64 KiB chunk boundary reads present 4759ms
+     ✓ a valid provider object split across the chunk boundary reads missing 5000ms
+     ✓ a complete provider with a missing final root brace exits 2 for a present model 3007ms
+     ✓ a complete provider with a missing final root brace exits 2 for a missing model 3031ms
+     ✓ a root that never closes exits 2 for a present model 3149ms
+     ✓ a root that never closes exits 2 for a missing model 3012ms
+     ✓ a root that closes early exits 2 for a present model 3053ms
+     ✓ a root that closes early exits 2 for a missing model 2998ms
+     ✓ a root with a trailing comma exits 2 for a present model 2938ms
+     ✓ a root with a trailing comma exits 2 for a missing model 3015ms
+     ✓ a valid unrelated root followed by a truncated requested root exits 2 for a present model 3096ms
+     ✓ a valid unrelated root followed by a truncated requested root exits 2 for a missing model 3058ms
+     ✓ a root closed before the requested provider member is a miss for a present model 5060ms
+     ✓ a root closed before the requested provider member is a miss for a missing model 5108ms
+   ✓ F11/FR4: the helper and the config keep integer limits exact (5)
+     ✓ the generated config limit equals the entry values exactly 5298ms
+   ✓ N1/FR4: a model API limit without input is accepted end to end (5)
+     ✓ a missing required key, an extra key, or an invalid value exits 2 with one reason 560ms
+     ✓ run.sh routes a two-key limit and the config holds exactly those keys 4981ms
+   ✓ F12/FR1: a malformed HTTP response exits 2 without a traceback (20)
+     ✓ an invalid truncated chunk exits 2 in entry mode 582ms
+     ✓ an invalid truncated chunk exits 2 in ref-list mode 577ms
+     ✓ an invalid short Content-Length body exits 2 in entry mode 583ms
+     ✓ an invalid short Content-Length body exits 2 in ref-list mode 581ms
+     ✓ a body 20 bytes short exits 2 in entry mode 583ms
+     ✓ a body 20 bytes short exits 2 in ref-list mode 576ms
+     ✓ a malformed response exits 2 through the real run.sh with one reason 2915ms
+     ✓ a short Content-Length body exits 2 through the real run.sh with one reason 3533ms
+     ✓ a complete Content-Length response succeeds through the real run.sh 4793ms
+     ✓ a half-length body exits 2 through the real run.sh with one reason 3127ms
+   ✓ F13/D3: a config generator failure exits 2 with no artifacts (1)
+     ✓ a failing config generator exits 2 with absent config, staging, identity, and provenance 3030ms
+ ✓ tests/meta/opencode-credential.test.ts (21 tests) 76606ms
+   ✓ OpenCode credential delivery (21)
+     ✓ streams only the selected Console access payload to Podman stdin, with an inert refresh 4403ms
+     ✓ keeps Console canaries out of argv, environment, artifacts, logs, provenance, score, and the session export 4384ms
+     ✓ removes credential staging after agent success 4426ms
+     ✓ removes credential staging after agent failure 4396ms
+     ✓ removes credential staging after agent timeout 4411ms
+     ✓ removes credential staging after SIGINT during the fake agent 3107ms
+     ✓ removes credential staging after SIGTERM during the fake agent 3034ms
+     ✓ rejects a missing expires value before Podman or an OpenCode run 2656ms
+     ✓ rejects a null expires value before Podman or an OpenCode run 2564ms
+     ✓ rejects a string expires value before Podman or an OpenCode run 2612ms
+     ✓ rejects a negative expires value before Podman or an OpenCode run 2658ms
+     ✓ rejects a fractional expires value before Podman or an OpenCode run 2639ms
+     ✓ rejects a non-finite expires value before Podman or an OpenCode run 2626ms
+     ✓ rejects two active Console connections before credential delivery 2632ms
+     ✓ keeps every other integration on the host and delivers only the active Console connection 4279ms
+     ✓ batch preflight rejects a short credential before the first run directory 2399ms
+     ✓ a serial batch checks the run window again before a later agent 6822ms
+     ✓ the weekly near-side expiry warning preserves a covered batch 6181ms
+     ✓ the weekly far-side expiry warning preserves a covered batch 5928ms
+     ✓ redacts a canary from session output and the export and records an invalid credential-leak reason 4442ms
+ ✓ tests/meta/preflight-model-api.test.ts (38 tests) 46753ms
+   ✓ Review A F2: the helper bounds the payload size and the total fetch time (4)
+     ✓ a slow-drip server that never ends must exit 2 within the total deadline 10045ms
+   ✓ Review A F6: the real batch preflight block (5)
+     ✓ a reachable API without the ref stops with exit 3 and the exact FR2 message, with no run and no canary 2515ms
+     ✓ an unreachable API retries the helper three times with two five-second delays, then exit 3 and the D6 message 2617ms
+     ✓ only helper exit 2 is retried: exit 1 stops at once with no delay and a distinct exit-3 message 2578ms
+     ✓ a first transient failure then a listed ref passes the preflight and lists hungerg-free (AC6) 6265ms
+     ✓ F9: a malformed base URL retries the helper three times, then exit 3 and the D6 message 3430ms
+   ✓ Ark route preflight (volcengine-agent-plan) (3)
+     ✓ preflight-only accepts the glm-5.3-flash route without an agent run 4135ms
+     ✓ rejects another volcengine model, a route outside the config, and a 95 % window 13690ms
+ ✓ tests/meta/opencode-recorded.test.ts (24 tests) 49459ms
+   ✓ OpenCode recorded executor and environment matrix (24)
+     ✓ the runner records identity schema 2, all OpenCode evidence, and only the credential descriptor 7077ms
+     ✓ an OpenCode upgrade at the recorded path preserves attestation and freshness 2030ms
+     ✓ a changed config snapshot makes the recorded run invalid 1906ms
+     ✓ a changed skill snapshot makes the recorded run invalid 1972ms
+     ✓ O5 keeps exactly five snapshot skills and ignores later changes to their source folders 1910ms
+     ✓ the matrix sensitivity control changes classification after snapshot corruption 1947ms
+     ✓ classification and freshness ignore BENCH_SKILL_ROOT missing 1855ms
+     ✓ classification and freshness ignore BENCH_SKILL_ROOT changed 1622ms
+     ✓ classification and freshness ignore BENCH_AGENT_IMAGE another digest 2051ms
+     ✓ classification and freshness ignore BENCH_EXECUTOR_RUNTIME_FLAGS empty 1999ms
+     ✓ classification and freshness ignore BENCH_EXECUTOR_RUNTIME_FLAGS privileged 1968ms
+     ✓ classification and freshness ignore BENCH_EXECUTOR_RUNTIME_FLAGS invalid JSON 1915ms
+     ✓ classification and freshness ignore BENCH_EXECUTOR_CLI_FLAGS empty 1755ms
+     ✓ classification and freshness ignore BENCH_EXECUTOR_CLI_FLAGS thinking max 1973ms
+     ✓ classification and freshness ignore BENCH_EXECUTOR_CLI_FLAGS invalid JSON 1884ms
+     ✓ classification and freshness ignore BENCH_OPENCODE_BIN missing 1922ms
+     ✓ classification and freshness ignore BENCH_OPENCODE_BIN other version 1983ms
+     ✓ classification and freshness ignore BENCH_PI_ROOT missing 1979ms
+     ✓ classification and freshness ignore BENCH_PI_ROOT fake Pi 1991ms
+     ✓ classification and freshness ignore HOME missing 1676ms
+     ✓ classification and freshness ignore HOME ambient skills 1992ms
+     ✓ classification and freshness ignore PATH fake executors first 2060ms
+ ✓ tests/meta/opencode-executor.test.ts (21 tests) 14363ms
+ ✓ tests/meta/docs-ops-registration.test.ts (11 tests) 12095ms
+   ✓ review-a r2 F7: registration behavior with temporary artifacts (3)
+     ✓ F7 r2: a dry run plans do- run IDs without executing runs 3768ms
+     ✓ F7 r2: rescore-doctor.sh keeps a valid do- run on its total 8193ms
+ ✓ tests/meta/grade-exit.test.ts (2 tests) 17005ms
+   ✓ standalone grade exit semantics (2)
+     ✓ exits nonzero when score.ts produces an invalid record 8850ms
+     ✓ keeps a structurally valid gate-blocked record nonpublishable and nonrankable 8152ms
+ ✓ tests/meta/docs-ops-isolation.test.ts (5 tests) 14109ms
+   ✓ review-a F1: candidate verifier isolation (5)
+     ✓ F1: blocks reads outside the candidate and fails the run, leaving the canary untouched 422ms
+     ✓ F1: blocks writes outside the private temp directory and fails the run 411ms
+     ✓ F1: blocks forgery of the result file and fails the run 373ms
+     ✓ F1: blocks network access to a local listener and fails the run 412ms
+     ✓ F1: bounds the worker lifetime so no detached worker outlives the grade 12477ms
+ ✓ tests/meta/bench-incremental.test.ts (5 tests) 16637ms
+   ✓ bench_incremental selector contracts (3)
+     ✓ classifies new, failing, and current models per track and arm 2764ms
+     ✓ uses provenance identity instead of run-ID shape for diagnostic runs 1308ms
+     ✓ keeps selector output byte-identical when BENCH_TRACK leaks 3678ms
+   ✓ bench_incremental batch consumption (1)
+     ✓ schedules only work-list rows in dry-run and restores the full matrix with FORCE=1 8716ms
+ ✓ tests/meta/opencode-fixture.test.ts (2 tests) 7185ms
+   ✓ OpenCode fixture contract (2)
+     ✓ the runner invokes the fake OpenCode and creates its capture file 6899ms
+ ✓ tests/meta/docs-ops-grader.test.ts (34 tests) 6637ms
+   ✓ review-a F4: absent deliverables fail their execution checks (2)
+     ✓ F4: a missing verifier fails O.environment.clean, O.manifest.parse, O.timeout, and determinism 358ms
+     ✓ F4: an empty runbook fails D.placeholders 599ms
+   ✓ review-a F5: the grader exercises every specified manifest case (5)
+     ✓ F5: the grader exercises malformed JSON 716ms
+     ✓ F5: the grader exercises a read error 640ms
+     ✓ F5: the grader exercises a non-object manifest 676ms
+     ✓ F5: the grader exercises missing fields 669ms
+   ✓ review-a r2 F5: the verifier rejects a non-string environment (9)
+     ✓ F5 r2: the real grader rejects a nested array through the full grade 638ms
+     ✓ F5 r2: the real grader rejects a number entry through the full grade 677ms
+     ✓ F5 r2: the real grader rejects an object entry through the full grade 674ms
+     ✓ F5 r2: the real grader rejects a swapped order through the full grade 654ms
+ ✓ tests/meta/runner-safety.test.ts (13 tests) 2620ms
+   ✓ runner safety contract (8)
+     ✓ rejects a protected-file mutation through the executable candidate contract 959ms
+     ✓ standalone grade rejects a protected candidate mutation before gate or suites 993ms
+ ✓ tests/meta/docs-ops-startup.test.ts (4 tests) 2258ms
+   ✓ review-a r3 F8: worker startup failure invalidates the run (4)
+     ✓ F8 r3: a real worker startup failure after the probe throws instead of grading 447ms
+     ✓ F8 r3: a genuine candidate exit 1 is a graded outcome 620ms
+     ✓ F8 r3: a genuine candidate exit 3 is a graded outcome 546ms
+     ✓ F8 r3: a genuine candidate exit 4 is a graded outcome 635ms
+ ✓ tests/meta/executor-attestation.test.ts (10 tests) 762ms
+ ✓ tests/meta/publication-freshness.test.ts (4 tests) 1343ms
+   ✓ live publication freshness (4)
+     ✓ summary rejects a forged trusted record when its live provenance is stale 1116ms
+ ✓ tests/meta/score-attestation.test.ts (13 tests) 1284ms
+ ✓ tests/meta/due-date-input.test.ts (1 test) 540ms
+   ✓ due-date form helper (1)
+     ✓ finds each accepted control and fills its native value 538ms
+ ✓ tests/meta/docs-ops-env.test.ts (4 tests) 806ms
+   ✓ review-a r3 F5: the grader exercises a wrong-length environment (4)
+     ✓ F5 r3: a verifier with its length comparison removed fails O.result.errors and O.exit-code 703ms
+ ✓ tests/meta/executor-provenance.test.ts (3 tests) 598ms
+   ✓ schema-4 executor provenance (3)
+     ✓ makes score reject stale, incomplete, or mismatched execution bindings 335ms
+ ✓ tests/meta/provenance-validation.test.ts (1 test) 191ms
+ ✓ tests/meta/semantic-public-api.test.ts (34 tests) 616ms
+ ✓ tests/meta/docs-ops-integration.test.ts (3 tests) 685ms
+   ✓ docs-and-ops integration (3)
+     ✓ passes the oracle and fails the untouched stubs on declared checks 599ms
+ ✓ tests/meta/docs-ops-wording.test.ts (58 tests) 342ms
+   ✓ acceptance F-PA1: the grader recognises documented facts (15)
+     ✓ F-PA1 rollback: hy4 arm A wording keeps D.sections.rollback 309ms
+ ✓ tests/meta/candidate-api-contract.test.ts (11 tests) 288ms
+ ✓ tests/meta/bench-v2.test.ts (16 tests) 298ms
+ ✓ tests/meta/bugfix-provenance.test.ts (3 tests) 318ms
+ ✓ tests/meta/bugfix-variant.test.ts (6 tests) 171ms
+stdout | tests/meta/selfcheck-env.test.ts > self-check environment hermeticity > runs the batch self-check with BENCH_TRACK unset
+=== batch self-check invocation removes BENCH_TRACK ===
+
+stdout | tests/meta/selfcheck-env.test.ts > self-check environment hermeticity > keeps a build score trusted when ambient BENCH_TRACK is poisoned
+=== build score remains trusted with BENCH_TRACK=change ===
+
+stdout | tests/meta/selfcheck-env.test.ts
+PASS: batch self-check invocation removes BENCH_TRACK
+PASS: build score remains trusted with BENCH_TRACK=change
+=== Total: 2 checks (PASS=2, FAIL=0) ===
+
+ ✓ tests/meta/selfcheck-env.test.ts (2 tests) 203ms
+ ✓ tests/meta/execution-identity.test.ts (1 test) 151ms
+ ✓ tests/meta/docs-ops-fixture.test.ts (8 tests) 123ms
+ ✓ tests/meta/sensitivity-controls.test.ts (5 tests) 36ms
+ ✓ tests/meta/verify-controls-integrity.test.ts (5 tests) 39ms
+ ✓ tests/meta/bugfix-registry.test.ts (6 tests) 9ms
+ ✓ tests/meta/spec-matrix.test.ts (5 tests) 27ms
+ ✓ tests/meta/score-calculation.test.ts (5 tests) 6ms
+ ✓ tests/meta/bugfix-set.test.ts (4 tests) 9ms
+ ✓ tests/meta/reference-variant.test.ts (3 tests) 8ms
+ ✓ tests/meta/negative-controls.test.ts (1 test) 6ms
+ ✓ tests/meta/bugfix-score.test.ts (6 tests) 11ms
+ ✓ tests/meta/multi-anchor-controls.test.ts (2 tests) 5ms
+ ✓ tests/meta/control-calibration-status.test.ts (3 tests) 7ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/meta/go-cost.test.ts > OpenCode Go recost > loads the pinned table and selects High Usage batch models
+AssertionError: expected 0 to be greater than 7000
+ ❯ tests/meta/go-cost.test.ts:45:53
+     43|     expect(batch).not.toContain("kimi-k2.7-code");
+     44|     for (const id of batch) {
+     45|       expect(pricing.models[id].requests_per_month).toBeGreaterThan(70…
+       |                                                     ^
+     46|     }
+     47|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 41 passed (42)
+      Tests  1 failed | 492 passed (493)
+   Start at  04:44:52
+   Duration  463.88s (tests 98%, import 2%)
+
+JSON report written to /home/daniebo/Desktop/lending-desk-bench/harness/results.json

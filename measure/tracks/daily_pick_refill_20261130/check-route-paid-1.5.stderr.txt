@@ -1,0 +1,1 @@
+CHECK_ROUTE route=opencode-go/glm-5.3 ok=no reason=paid-go-held

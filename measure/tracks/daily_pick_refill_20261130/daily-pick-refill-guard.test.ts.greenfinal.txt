@@ -1,0 +1,80 @@
+
+ RUN  v5.1.2 /home/daniebo/Desktop/lending-desk-bench/harness
+
+stdout | schedule-tests/daily-pick-refill-guard.test.ts > daily pick refill guard (review A F1-F5) > G1 unknown, missing, WAIT and MARKED states fail closed
+=== G1 unknown, missing, WAIT and MARKED states fail closed ===
+
+stdout | schedule-tests/daily-pick-refill-guard.test.ts > daily pick refill guard (review A F1-F5) > G2 malformed and out-of-range windows fail closed
+=== G2 malformed and out-of-range windows fail closed ===
+
+stdout | schedule-tests/daily-pick-refill-guard.test.ts > daily pick refill guard (review A F1-F5) > G3 missing plan, missing source and metered or credit sources fail closed
+=== G3 missing plan, missing source and metered or credit sources fail closed ===
+
+stdout | schedule-tests/daily-pick-refill-guard.test.ts > daily pick refill guard (review A F1-F5) > G4 active plan and route marks fail closed; expired marks are clear
+=== G4 active plan and route marks fail closed; expired marks are clear ===
+
+stdout | schedule-tests/daily-pick-refill-guard.test.ts > daily pick refill guard (review A F1-F5) > G5 paid Go is held through 2026-12-18; verified free routes are exempt
+=== G5 paid Go is held through 2026-12-18; verified free routes are exempt ===
+
+stdout | schedule-tests/daily-pick-refill-guard.test.ts > daily pick refill guard (review A F1-F5) > G6 unsupported, unserved, unpriced, gone, excluded and current-week fail closed
+=== G6 unsupported, unserved, unpriced, gone, excluded and current-week fail closed ===
+
+stdout | schedule-tests/daily-pick-refill-guard.test.ts > daily pick refill guard (review A F1-F5) > G7 widen picks only the first eligible free route and records every skip
+=== G7 widen picks only the first eligible free route and records every skip ===
+
+stdout | schedule-tests/daily-pick-refill-guard.test.ts > daily pick refill guard (review A F1-F5) > G8 retest takes the oldest eligible board entry only
+=== G8 retest takes the oldest eligible board entry only ===
+
+stdout | schedule-tests/daily-pick-refill-guard.test.ts > daily pick refill guard (review A F1-F5) > G9 no eligible board entry and no route gives a safe skip
+=== G9 no eligible board entry and no route gives a safe skip ===
+
+stdout | schedule-tests/daily-pick-refill-guard.test.ts > daily pick refill guard (review A F1-F5) > G10 a current-week board entry is excluded from the retest
+=== G10 a current-week board entry is excluded from the retest ===
+
+stdout | schedule-tests/daily-pick-refill-guard.test.ts > daily pick refill guard (review A F1-F5) > G11 a day record date overrides the board run week for last_test
+=== G11 a day record date overrides the board run week for last_test ===
+
+stdout | schedule-tests/daily-pick-refill-guard.test.ts > daily pick refill guard (review A F1-F5) > G12 missing refill inputs never produce a retest
+=== G12 missing refill inputs never produce a retest ===
+
+stdout | schedule-tests/daily-pick-refill-guard.test.ts > daily pick refill guard (review A F1-F5) > G13 a resume carries the selected route from its day record
+=== G13 a resume carries the selected route from its day record ===
+
+stdout | schedule-tests/daily-pick-refill-guard.test.ts
+PASS: G1 unknown, missing, WAIT and MARKED states fail closed
+PASS: G2 malformed and out-of-range windows fail closed
+PASS: G3 missing plan, missing source and metered or credit sources fail closed
+PASS: G4 active plan and route marks fail closed; expired marks are clear
+PASS: G5 paid Go is held through 2026-12-18; verified free routes are exempt
+PASS: G6 unsupported, unserved, unpriced, gone, excluded and current-week fail closed
+PASS: G7 widen picks only the first eligible free route and records every skip
+PASS: G8 retest takes the oldest eligible board entry only
+PASS: G9 no eligible board entry and no route gives a safe skip
+PASS: G10 a current-week board entry is excluded from the retest
+PASS: G11 a day record date overrides the board run week for last_test
+PASS: G12 missing refill inputs never produce a retest
+PASS: G13 a resume carries the selected route from its day record
+=== Total: 13 checks (PASS=13, FAIL=0) ===
+
+ ✓ schedule-tests/daily-pick-refill-guard.test.ts (13 tests) 24982ms
+   ✓ daily pick refill guard (review A F1-F5) (13)
+     ✓ G1 unknown, missing, WAIT and MARKED states fail closed 3324ms
+     ✓ G2 malformed and out-of-range windows fail closed 4803ms
+     ✓ G3 missing plan, missing source and metered or credit sources fail closed 4052ms
+     ✓ G4 active plan and route marks fail closed; expired marks are clear 1997ms
+     ✓ G5 paid Go is held through 2026-12-18; verified free routes are exempt 2016ms
+     ✓ G6 unsupported, unserved, unpriced, gone, excluded and current-week fail closed 4011ms
+     ✓ G7 widen picks only the first eligible free route and records every skip 680ms
+     ✓ G8 retest takes the oldest eligible board entry only 691ms
+     ✓ G9 no eligible board entry and no route gives a safe skip 657ms
+     ✓ G10 a current-week board entry is excluded from the retest 667ms
+     ✓ G11 a day record date overrides the board run week for last_test 652ms
+     ✓ G12 missing refill inputs never produce a retest 692ms
+     ✓ G13 a resume carries the selected route from its day record 738ms
+
+ Test Files  1 passed (1)
+      Tests  13 passed (13)
+   Start at  04:30:49
+   Duration  25.11s (tests 100%)
+
+JSON report written to /home/daniebo/Desktop/lending-desk-bench/harness/results.json

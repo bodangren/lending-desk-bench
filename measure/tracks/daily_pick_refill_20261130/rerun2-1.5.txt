@@ -1,0 +1,5 @@
+daily-selfcheck-default rc=0  Test Files  1 passed (1)       Tests  2 passed (2) 
+daily-served-retry rc=0  Test Files  1 passed (1)       Tests  3 passed (3) 
+opencode-host-trap rc=0  Test Files  1 passed (1)       Tests  4 passed (4) 
+daily-pick-refill rc=0  Test Files  1 passed (1)       Tests  10 passed (10) 
+daily-pick-refill-guard rc=0  Test Files  1 passed (1)       Tests  13 passed (13) 

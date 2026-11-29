@@ -1,0 +1,16 @@
+
+ RUN  v5.1.2 /home/daniebo/Desktop/lending-desk-bench/harness
+
+ ✓ schedule-tests/ingest.test.ts (26 tests) 8642ms
+   ✓ daily real-world ingest (26)
+     ✓ --no-commit writes the guide and leaves git HEAD unchanged 2039ms
+     ✓ --no-commit succeeds when every outcome row is skipped 2000ms
+     ✓ resolves every path when called by absolute path from an empty cwd 2186ms
+     ✓ refuses relative path overrides with a fixed diagnostic 456ms
+
+ Test Files  1 passed (1)
+      Tests  26 passed (26)
+   Start at  04:42:16
+   Duration  8.75s (tests 100%)
+
+JSON report written to /home/daniebo/Desktop/lending-desk-bench/harness/results.json
