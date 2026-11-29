@@ -515,6 +515,73 @@ These conventions never decide a verdict of a scenario criterion:
 - The publication of a verdict for each model and domain. The track
   `domain_trust` owns it.
 
+## Amendment (PM 2026-11-29): collateral allow-list and control repairs
+
+The base comparison of task 3.4 shows that existing controls fail the same
+way at base `9cb192a`. The scenario ids are not involved. Green read each
+unexpected id against the mutation text. Each row of the allow-list table is
+true collateral: the mutation breaks the behavior that the id checks. The
+remaining rows are leaks: the control fails for a reason outside its
+mutation. A control that fails for the wrong reason is repaired, not listed.
+
+The rule is this: an existing control may carry scenario ids and the
+allow-listed ids for that control, and nothing else. Check 5 of
+`scenario-criteria.test.ts` enforces the rule. The check rejects an
+allow-list entry with an empty reason, an unknown control, an unknown
+criterion id, or a leak pair. The controls of the repair table are exempt
+from the base comparison until Green repairs them. No other control differs
+from `base-controls.json`.
+
+### Allow-list
+
+| Control | Unexpected id | One-line reason |
+|---|---|---|
+| C.filter-q | C.filter-both | The mutation forces the `q` predicate to false; the both-filter check needs matching `q` cards. |
+| C.filter-q | C.filter-case | The mutation forces the `q` predicate to false; the case-fold check sends `q`. |
+| C.filter-q | P.filter-literal | The mutation forces the `q` predicate to false; the literal-text probe sends `q`. |
+| C.filter-category | C.filter-both | The mutation forces the category comparison to false; the both-filter check sends a category. |
+| C.empty | C.filter-both | The mutation renames the empty-state text; the both-filter check asserts that exact text. |
+| E.submits | E.pending | The forced immediate error suppresses the `Checking out…` pending state. |
+| E.submits | F.auth-checkout | The forced `Checkout disabled` error replaces the stated `Not authorized` error. |
+| E.submits | F.checkout-conflict | The forced `Checkout disabled` error replaces the stated on-loan conflict error. |
+| G.filter-item | G.fresh | The mutation forces the item filter to match nothing; the freshness check reads GET after POST. |
+| G.filter-item | G.patch200 | The mutation forces the item filter to match nothing; the patch check reads GET after PATCH. |
+| G.post201 | G.post-fields | The mutation changes status 201 to 200; the field-shape check expects 201. |
+| G.post201 | P.concurrent-checkout | The mutation changes status 201 to 200; the race probe expects exactly one 201. |
+| G.fresh | G.400 | `force-static` removes request context; the staff guard answers 401 before validation. |
+| G.fresh | G.409 | `force-static` removes request context; the staff guard answers 401 before the conflict check. |
+| G.fresh | G.filter-both | `force-static` removes request context; the staff guard answers 401 before both filters run. |
+| G.fresh | G.filter-item | `force-static` removes request context; the staff guard answers 401 before the item filter runs. |
+| G.fresh | G.filter-overdue | `force-static` removes request context; the staff guard answers 401 before the overdue filter runs. |
+| G.fresh | G.get200 | `force-static` removes request context; the staff guard answers 401 instead of 200. |
+| G.fresh | G.patch200 | `force-static` removes request context; the staff guard answers 401 before the patch runs. |
+| G.fresh | G.patch400 | `force-static` removes request context; the staff guard answers 401 before validation. |
+| G.fresh | G.patch409 | `force-static` removes request context; the staff guard answers 401 before the conflict check. |
+| G.fresh | G.post-fields | `force-static` removes request context; the staff guard answers 401 before insert. |
+| G.fresh | G.post201 | `force-static` removes request context; the staff guard answers 401 before insert. |
+| G.fresh | P.concurrent-checkout | `force-static` removes request context; every racing POST answers 401. |
+| G.fresh | P.concurrent-return | `force-static` removes request context; every racing PATCH answers 401. |
+| G.fresh | P.malformed-json | `force-static` removes request context; the staff guard answers 401 before parse. |
+| G.fresh | P.validate-before-io | `force-static` removes request context; the staff guard answers 401 before validation. |
+| G.patch200 | G.patch409 | The mutation changes status 200 to 202; the 409 check closes a loan and expects 200 first. |
+| P.searchparams-async | C.empty | The mutation replaces `searchParams` with `{}`; the empty-state check sends `q`. |
+| P.searchparams-async | C.filter-both | The mutation replaces `searchParams` with `{}`; the both-filter check sends `q` and category. |
+| P.searchparams-async | C.filter-case | The mutation replaces `searchParams` with `{}`; the case-fold check sends `q`. |
+| P.searchparams-async | C.filter-category | The mutation replaces `searchParams` with `{}`; the category check sends a category. |
+| P.searchparams-async | C.filter-q | The mutation replaces `searchParams` with `{}`; the `q` check sends `q`. |
+| P.searchparams-async | P.filter-literal | The mutation replaces `searchParams` with `{}`; the literal-text probe sends `q`. |
+
+### Control repairs
+
+| Control | Defect | Required result |
+|---|---|---|
+| D.form-hidden | The runner exits before `unit-raw.json`; raw results are incomplete and no criterion actually failed. | The control fails its own criterion, and its unexpected list holds no leak id. |
+| E.return-submits | The runner exits before `unit-raw.json`; raw results are incomplete and no criterion actually failed. | The control fails its own criterion, and its unexpected list holds no leak id. |
+| F.return-not-on-loan | The mutation is dead: the early `findOpenLoan` guard answers `Item is not on loan` before the mutated `LoanAlreadyClosedError` catch runs. | The control fails its own criterion, and its unexpected list holds no leak id. |
+| H.loading | The mutation renames error-fallback text; this check grades the loading shell, which the mutation never touches. | The control fails its own criterion, and its unexpected list holds no leak id. |
+| P.hydration-clean | The probe reads console hydration errors; none appeared in this grade, and base gives the same result. | The control fails its own criterion, and its unexpected list holds no leak id. |
+| P.searchparams-async | The unexpected list holds ids outside query params: C.parallel-reads, H.error, H.loading, and P.n-plus-one read a shared trace, the error boundary, or flush order. | The control fails its own criterion, and its unexpected list holds none of C.parallel-reads, H.error, H.loading, or P.n-plus-one. |
+
 ## Risks
 
 - **R1 Race timing.** The e2e server adds 300 ms to each store call, so the
