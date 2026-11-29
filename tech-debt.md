@@ -475,3 +475,8 @@ Source: `measure/runs/harness_audit/review-a-23cd701.json`.
 ## 2026-11-29 grader_system_chrome
 
 - `harness/model-guide/update.sh` defaults to the repo manifest `MANIFEST-2026-11-17.txt`, which rewrites `real-work.json` from old data; publication must pass the newest private manifest. Seen in grader_system_chrome task 4.5 (2026-11-29).
+
+## 2026-11-29 rigor_a_h
+
+- sensitivity-H.loading: pre-existing control defect, fails at base; the control renames error-fallback text while the criterion grades the loading shell, and two attempted mutations (fewer tiles, renamed streamed heading) still do not fail it; seen in rigor_a_h 3.4 (2026-11-29).
+- sensitivity-P.hydration-clean: pre-existing control defect, fails at base; the console probe does not match the hydration message produced by the mutations, and a text and an element-type mismatch both leave the criterion passing; seen in rigor_a_h 3.4 (2026-11-29).
