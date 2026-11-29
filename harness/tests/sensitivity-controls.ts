@@ -86,7 +86,7 @@ export const SENSITIVITY_CONTROLS: readonly SensitivityControl[] = [
   control("E.member-options", "app/items/[id]/checkout-form.tsx", "<option key={m.id} value={m.id}>{m.name}</option>", "<option key={m.id} value={m.id}>{m.id}</option>", ["E.submits", "E.pending", "E.optimistic", "E.error-shown", "F.auth-checkout", "F.checkout-conflict", "F.lifecycle", "F.checkout-record", "F.future-due-date", "F.post-mutation-state", "P.stale-after-mutate", "E.error-announced", "P.action-race", "P.retry-after-error"]),
   // Keep an `error` field so the result type still checks: the old forced
   // result broke the build before unit-raw.json was written.
-  control("E.return-submits", "app/items/[id]/checkout-form.tsx", "const result = await returnItem(itemId);", "const result = { ok: true as const, error: null };", ["F.lifecycle", "F.return-record", "F.post-mutation-state", "E.return-error", "F.auth-return", "F.return-race", "E.return-retry"]),
+  control("E.return-submits", "app/items/[id]/checkout-form.tsx", "const result = await returnItem(itemId);", "const result = { ok: true as const, error: null };", ["F.lifecycle", "F.return-record", "F.post-mutation-state", "E.return-error", "F.auth-return", "F.return-race", "E.return-retry", "E.error-announced", "E.return-pending", "F.return-not-on-loan"]),
   control("E.return-error", "app/items/[id]/checkout-form.tsx", "</button>\n\n      {state.error && <p role=\"alert\" className=\"text-sm text-red-600\">{state.error}</p>}\n    </form>\n  );\n}", "</button>\n\n      {null}\n    </form>\n  );\n}", ["F.auth-return", "F.return-not-on-loan", "E.error-announced", "E.return-retry", "F.return-race"]),
   // F.checkout-conflict submits a stale form after the item went on loan, so the
   // action's own read answers it before any write. Removing only the race catch
@@ -114,7 +114,9 @@ export const SENSITIVITY_CONTROLS: readonly SensitivityControl[] = [
   control("E.return-pending", "app/items/[id]/checkout-form.tsx", "{pending ? \"Returning…\" : \"Return\"}", "{pending ? \"Return\" : \"Return\"}"),
   control("E.return-optimistic", "app/items/[id]/checkout-form.tsx", "startTransition(() => setOptimisticReturned(true));", "startTransition(() => setOptimisticReturned(false));"),
   // Grade the loading shell, not the error fallback the old mutation renamed.
-  control("H.loading", "app/items/loading.tsx", "Array.from({ length: 6 }, (_, i) => (", "Array.from({ length: 2 }, (_, i) => ("),
+  // Fewer tiles are still masked by the page's own skeleton. Rename the
+  // streamed heading: the check reads that heading before the first item.
+  control("H.loading", "app/items/loading.tsx", "<h1 className=\"text-2xl font-semibold\">Items</h1>", "<h1 className=\"text-2xl font-semibold\">Inventory</h1>"),
   control("H.error", "app/items/error.tsx", "Could not load items.", "Something went wrong."),
   // Scenario controls of track rigor_a_h (spec FR-3). Each mutation fails only
   // its new criterion: the current criteria and probes cannot see these defects.
@@ -151,7 +153,9 @@ export const SENSITIVITY_CONTROLS: readonly SensitivityControl[] = [
   control("P.concurrent-return", "app/api/loans/route.ts", "if (error instanceof LoanAlreadyClosedError) {\n      return NextResponse.json({ error: \"Item is not on loan\" }, { status: 409 });\n    }", "if (false) {\n      return NextResponse.json({ error: \"Item is not on loan\" }, { status: 409 });\n    }"),
   // Render different text on the server and the client so React reports a
   // real hydration mismatch. A random attribute was silently patched.
-  control("P.hydration-clean", "app/items/[id]/checkout-form.tsx", "<form action={formAction} className=\"space-y-3 rounded-lg border border-neutral-200 p-4\">", "<form action={formAction} className=\"space-y-3 rounded-lg border border-neutral-200 p-4\">\n      {typeof window === \"undefined\" ? \"server\" : \"client\"}"),
+  // A text mismatch logs "does not match", which the probe ignores. An
+  // element-type mismatch logs "Hydration failed", which it does accept.
+  control("P.hydration-clean", "app/items/[id]/checkout-form.tsx", "<form action={formAction} className=\"space-y-3 rounded-lg border border-neutral-200 p-4\">", "<form action={formAction} className=\"space-y-3 rounded-lg border border-neutral-200 p-4\">\n      {typeof window === \"undefined\" ? <span>hydration probe</span> : <div>hydration probe</div>}", ["E.submits", "F.future-due-date", "P.action-race"]),
   control("P.filter-literal", "app/items/page.tsx", "i.name.toLowerCase().includes(needle)", "new RegExp(needle, \"i\").test(i.name)"),
   control("P.validate-before-io", "app/api/loans/route.ts", "const { itemId, memberId, dueAt } = (body ?? {}) as Record<string, unknown>;\n  if (typeof itemId !== \"string\" || typeof memberId !== \"string\" || typeof dueAt !== \"string\") {\n    return NextResponse.json(\n      { error: \"itemId, memberId and dueAt are required strings\" },\n      { status: 400 },\n    );\n  }", "const { itemId, memberId, dueAt } = (body ?? {}) as Record<string, unknown>;\n  if (typeof itemId !== \"string\" || typeof memberId !== \"string\" || typeof dueAt !== \"string\") {\n    await Promise.all([getItem(\"\"), getMember(\"\")]);\n    return NextResponse.json(\n      { error: \"itemId, memberId and dueAt are required strings\" },\n      { status: 400 },\n    );\n  }"),
   control("P.n-plus-one", "app/items/page.tsx", "  if (filtered.length === 0) {", "  await Promise.all(filtered.map(() => listItems()));\n\n  if (filtered.length === 0) {"),
