@@ -89,7 +89,7 @@ function inputs(w: Work, models: Record<string, number>, live = Object.keys(mode
 function env(w: Work, values: Record<string, string> = {}): NodeJS.ProcessEnv {
   return { PATH: `${w.bin}:${dirname(process.execPath)}:/usr/bin:/bin`, HOME: w.home,
     TMPDIR: w.root, TSX_DISABLE_CACHE: "1", _BENCH_ENV_LOADED: "1",
-    BENCH_MEMINFO: w.meminfo, ...values };
+    BENCH_DAILY_POLICY_FAKE: "1", BENCH_MEMINFO: w.meminfo, ...values };
 }
 function exec(w: Work, command: string, args: string[], values: Record<string, string> = {}): Result {
   const r = spawnSync(command, args, { cwd: ROOT, env: env(w, values), encoding: "utf8", timeout: 20_000, maxBuffer: 4 * 1024 * 1024 });
@@ -707,7 +707,8 @@ describe("artifacts", () => {
     const r = spawnSync("bash", [join(repo, "harness/cron-daily.sh")], {
       cwd: repo, encoding: "utf8", timeout: 30_000,
       env: { PATH: `${dirname(process.execPath)}:/usr/bin:/bin`, HOME: w.home, TMPDIR: w.root,
-        TSX_DISABLE_CACHE: "1", _BENCH_ENV_LOADED: "1", GIT_CONFIG_GLOBAL: "/dev/null", GIT_CONFIG_SYSTEM: "/dev/null",
+        TSX_DISABLE_CACHE: "1", _BENCH_ENV_LOADED: "1", BENCH_DAILY_POLICY_FAKE: "1",
+        GIT_CONFIG_GLOBAL: "/dev/null", GIT_CONFIG_SYSTEM: "/dev/null",
         BENCH_RUNS_ROOT: w.runs, BENCH_PRICING_PATH: w.pricing, BENCH_DAILY_DIR: w.days,
         BENCH_DAILY_DATE: DATE, BENCH_DAILY_CATALOG: w.catalog, BENCH_DAILY_SERVED: w.served,
         BENCH_DAILY_BATCH: join(w.root, "publish-runner.cjs"), BENCH_DAILY_POST: "0",
@@ -777,7 +778,8 @@ exit 0
     const r = spawnSync("bash", [join(repo, "harness/cron-daily.sh")], {
       cwd: repo, encoding: "utf8", timeout: 30_000,
       env: { PATH: `${dirname(process.execPath)}:/usr/bin:/bin`, HOME: w.home, TMPDIR: w.root,
-        TSX_DISABLE_CACHE: "1", _BENCH_ENV_LOADED: "1", GIT_CONFIG_GLOBAL: "/dev/null", GIT_CONFIG_SYSTEM: "/dev/null",
+        TSX_DISABLE_CACHE: "1", _BENCH_ENV_LOADED: "1", BENCH_DAILY_POLICY_FAKE: "1",
+        GIT_CONFIG_GLOBAL: "/dev/null", GIT_CONFIG_SYSTEM: "/dev/null",
         BENCH_RUNS_ROOT: w.runs, BENCH_PRICING_PATH: w.pricing, BENCH_DAILY_DIR: w.days,
         BENCH_DAILY_DATE: DATE, BENCH_DAILY_CATALOG: w.catalog, BENCH_DAILY_SERVED: w.served,
         BENCH_DAILY_BATCH: join(w.root, "publish-runner.cjs"), BENCH_DAILY_POST: "0",
@@ -1377,6 +1379,7 @@ function runCopied(w: Work, repo: string, reachPush: boolean, extra: Record<stri
   const env: Record<string, string> = {
     PATH: `${bin}:${dirname(process.execPath)}:/usr/bin:/bin`,
     HOME: w.home, TMPDIR: w.root, TSX_DISABLE_CACHE: "1", _BENCH_ENV_LOADED: "1",
+    BENCH_DAILY_POLICY_FAKE: "1",
     GIT_CONFIG_GLOBAL: "/dev/null", GIT_CONFIG_SYSTEM: "/dev/null",
     BENCH_RUNS_ROOT: w.runs, BENCH_PRICING_PATH: w.pricing, BENCH_DAILY_DIR: w.days,
     BENCH_DAILY_DATE: DATE, BENCH_DAILY_CATALOG: w.catalog, BENCH_DAILY_SERVED: w.served,

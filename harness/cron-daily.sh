@@ -711,7 +711,9 @@ fi
 # initial read, a failed refresh, a missing config, tool or marks file all
 # stop the job; no paid route can run on an unproven snapshot.
 FAKE_MODE=0
-if [ -n "${BENCH_DAILY_SELECT:-}" ] || [ -n "${VITEST:-}" ]; then FAKE_MODE=1; fi
+if [ -n "${BENCH_DAILY_SELECT:-}" ] || [ -n "${VITEST:-}" ] || [ "${BENCH_DAILY_POLICY_FAKE:-}" = "1" ]; then
+  FAKE_MODE=1
+fi
 ROUTES_CONFIG="${BENCH_DAILY_ROUTES_CONFIG:-$HOME/.config/ra-quota/routes.json}"
 RA_QUOTA_BIN="${BENCH_DAILY_RA_QUOTA_BIN:-/home/daniebo/Desktop/advantage-pr/scripts/jobs/ra-quota}"
 # ra-quota derives the marks path from its cache directory unless
