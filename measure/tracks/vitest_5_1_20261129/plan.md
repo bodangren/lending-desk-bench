@@ -155,5 +155,22 @@ Purpose: upgrade the harness test runner while the model-visible fixture stays o
   a-hy4-flash-free-2026w48-r1 | 93.8 | 93.8 | true
   a-mimo-v2-6-pro-2026w48-r1 | 95 | 95 | true
   Block 1 result: OK 15, FAIL 0, SKIP 0. No total changed.
+  Regrade record, block 2 (run id | old total | new total | valid | status).
+  b-hungerg-free-2026w48-r1 | 95.2 | 96.3 | true | OK
+  b-hy4-flash-free-2026w48-r1 | 98.7 | 98.7 | true | OK
+  b-mimo-v2-6-pro-2026w48-r1 | 100 | 100 | true | OK
+  bf-a-mimo-v2-6-pro-2026w48-r1 | 100 | 100 | true | OK
+  bf-b-mimo-v2-6-pro-2026w48-r1 | 100 | 100 | true | OK
+  ch-a-mimo-v2-6-pro-2026w48-r1 | 100 | 100 | true | OK
+  ch-b-mimo-v2-6-pro-2026w48-r1 | 100 | 100 | true | OK
+  do-a-hungerg-free-2026w48-r1 | 100 | 100 | true | OK
+  do-a-hy4-flash-free-2026w48-r1 | 100 | 100 | true | OK
+  do-a-muse-spark-1-3-contributor-2026w48-r1 | 99.3 | 99.3 | true | OK
+  do-b-hungerg-free-2026w48-r1 | 100 | 100 | true | OK
+  do-b-hy4-flash-free-2026w48-r1 | 100 | 100 | true | OK
+  do-b-muse-spark-1-3-contributor-2026w48-r1 | 100 | 100 | true | OK
+  tt-a-mimo-v2-6-pro-2026w48-r1 | 96.7 | 96.7 | true | OK
+  tt-b-mimo-v2-6-pro-2026w48-r1 | 94.1 | 94.1 | true | OK
+  Block 2 result: OK 15, FAIL 0, SKIP 0. Totals changed: b-hungerg-free-2026w48-r1 95.2 -> 96.3.
 - [ ] 1.6 Export and publish (part B).
 - [ ] 1.7 Report to the PM (part B).
