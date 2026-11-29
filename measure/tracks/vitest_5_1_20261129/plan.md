@@ -206,5 +206,22 @@ Purpose: upgrade the harness test runner while the model-visible fixture stays o
   b-mimo-v2-6-flash-2026w46-r1 | 98.7 | 98.7 | true | OK
   b-muse-spark-1-3-contributor-2026w46-r1 | 97.2 | 97.2 | true | OK
   Block 4 result: OK 15, FAIL 0, SKIP 0. Totals changed: a-muse-spark-1-3-contributor-2026w46-r2 94.8 -> 93.7.
+  Regrade record, block 5 (run id | old total | new total | valid | status).
+  bf-a-beam-free-2026w46-r1 | 100 | 100 | true | OK
+  bf-a-glm-5-3-flash-2026w46-r1 | 100 | 100 | true | OK
+  bf-a-iceman-contributor-free-2026w46-r1 | 100 | 100 | true | OK
+  bf-a-kimi-k2-7-code-2026w46-r1 | 92.9 | 92.9 | true | OK
+  bf-a-mimo-v2-6-flash-2026w46-r1 | 100 | 100 | true | OK
+  bf-a-muse-spark-1-3-contributor-2026w46-r1 | 100 | 100 | true | OK
+  bf-b-beam-free-2026w46-r1 | 100 | 100 | true | OK
+  bf-b-glm-5-3-flash-2026w46-r1 | 100 | 100 | true | OK
+  bf-b-iceman-contributor-free-2026w46-r1 | 100 | 100 | true | OK
+  bf-b-kimi-k2-7-code-2026w46-r1 | 96.4 | 96.4 | true | OK
+  bf-b-mimo-v2-6-flash-2026w46-r1 | 100 | 100 | true | OK
+  bf-b-muse-spark-1-3-contributor-2026w46-r1 | 100 | 100 | true | OK
+  ch-a-beam-free-2026w46-r1 | 100 | 100 | true | OK
+  ch-a-glm-5-3-flash-2026w46-r1 | 100 | 100 | true | OK
+  ch-a-iceman-contributor-free-2026w46-r1 | 100 | 100 | true | OK
+  Block 5 result: OK 15, FAIL 0, SKIP 0. Totals changed: none.
 - [ ] 1.6 Export and publish (part B).
 - [ ] 1.7 Report to the PM (part B).
