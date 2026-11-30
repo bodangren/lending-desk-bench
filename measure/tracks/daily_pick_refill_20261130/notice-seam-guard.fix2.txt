@@ -1,0 +1,39 @@
+
+ RUN  v5.1.2 /home/daniebo/Desktop/lending-desk-bench-retest/harness
+
+stdout | schedule-tests/notice-seam-guard.test.ts > notice seam guard > G1 no test file starts the daily job without the notice seam
+=== G1 no test file starts the daily job without the notice seam ===
+
+stdout | schedule-tests/notice-seam-guard.test.ts > notice seam guard > G2 an agent shell sends nothing: the job skips the notice
+=== G2 an agent shell sends nothing: the job skips the notice ===
+
+stdout | schedule-tests/notice-seam-guard.test.ts > notice seam guard > G3 the timer unit sends the real line
+=== G3 the timer unit sends the real line ===
+
+stdout | schedule-tests/notice-seam-guard.test.ts > notice seam guard > G4 the live flag sends a HAND line
+=== G4 the live flag sends a HAND line ===
+
+stdout | schedule-tests/notice-seam-guard.test.ts > notice seam guard > G5 a test sends nothing under VITEST
+=== G5 a test sends nothing under VITEST ===
+
+stdout | schedule-tests/notice-seam-guard.test.ts
+PASS: G1 no test file starts the daily job without the notice seam
+PASS: G2 an agent shell sends nothing: the job skips the notice
+PASS: G3 the timer unit sends the real line
+PASS: G4 the live flag sends a HAND line
+PASS: G5 a test sends nothing under VITEST
+=== Total: 5 checks (PASS=5, FAIL=0) ===
+
+ ✓ schedule-tests/notice-seam-guard.test.ts (5 tests) 7017ms
+   ✓ notice seam guard (5)
+     ✓ G2 an agent shell sends nothing: the job skips the notice 1705ms
+     ✓ G3 the timer unit sends the real line 1703ms
+     ✓ G4 the live flag sends a HAND line 1769ms
+     ✓ G5 a test sends nothing under VITEST 1830ms
+
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Start at  14:24:55
+   Duration  7.14s (tests 99%)
+
+JSON report written to /home/daniebo/Desktop/lending-desk-bench-retest/harness/results.json

@@ -1,0 +1,154 @@
+
+ RUN  v5.1.2 /home/daniebo/Desktop/lending-desk-bench-retest/harness
+
+stdout | schedule-tests/daily-pick-retest.test.ts > daily pick retest > R1 an empty pick returns the oldest board entry with reason=retest
+=== R1 an empty pick returns the oldest board entry with reason=retest ===
+
+stdout | schedule-tests/daily-pick-retest.test.ts > daily pick retest > R2 the exclude list moves the retest pick to the next oldest entry
+=== R2 the exclude list moves the retest pick to the next oldest entry ===
+
+stdout | schedule-tests/daily-pick-retest.test.ts > daily pick retest > R3 the job accepts reason=retest at the high-use guard and still refuses any other reason
+=== R3 the job accepts reason=retest at the high-use guard and still refuses any other reason ===
+
+stdout | schedule-tests/daily-pick-retest.test.ts > daily pick retest > R4 a gone oldest entry is skipped for the next oldest entry
+=== R4 a gone oldest entry is skipped for the next oldest entry ===
+
+stdout | schedule-tests/daily-pick-retest.test.ts > daily pick retest > R4 an unservable oldest entry is skipped for the next oldest entry
+=== R4 an unservable oldest entry is skipped for the next oldest entry ===
+
+stdout | schedule-tests/daily-pick-retest.test.ts > daily pick retest > R4 an unpriced oldest entry is skipped for the next oldest entry
+=== R4 an unpriced oldest entry is skipped for the next oldest entry ===
+
+stdout | schedule-tests/daily-pick-retest.test.ts > daily pick retest > R4 a this-week oldest entry is skipped for the next oldest entry
+=== R4 a this-week oldest entry is skipped for the next oldest entry ===
+
+stdout | schedule-tests/daily-pick-retest.test.ts > daily pick retest > R5 a paid oldest entry is skipped for the next oldest free entry
+=== R5 a paid oldest entry is skipped for the next oldest free entry ===
+
+stdout | schedule-tests/daily-pick-retest.test.ts > daily pick retest > R6 an excluded-or-paid board keeps the exit-3 skip
+=== R6 an excluded-or-paid board keeps the exit-3 skip ===
+
+stdout | schedule-tests/daily-pick-retest.test.ts > daily pick retest > R7 an off-list current-week entry is skipped for the next oldest entry
+=== R7 an off-list current-week entry is skipped for the next oldest entry ===
+
+stdout | schedule-tests/daily-pick-retest.test.ts > daily pick retest > R8 empty rates are not free
+=== R8 empty rates are not free ===
+
+stdout | schedule-tests/daily-pick-retest.test.ts > daily pick retest > R8 a non-zero input rate is not free
+=== R8 a non-zero input rate is not free ===
+
+stdout | schedule-tests/daily-pick-retest.test.ts > daily pick retest > R8 a non-zero output rate is not free
+=== R8 a non-zero output rate is not free ===
+
+stdout | schedule-tests/daily-pick-retest.test.ts > daily pick retest > R8 a non-zero cacheRead rate is not free
+=== R8 a non-zero cacheRead rate is not free ===
+
+stdout | schedule-tests/daily-pick-retest.test.ts > daily pick retest > R8 a non-zero cacheWrite rate is not free
+=== R8 a non-zero cacheWrite rate is not free ===
+
+stdout | schedule-tests/daily-pick-retest.test.ts > daily pick retest > R8 a string rate is not free
+=== R8 a string rate is not free ===
+
+stdout | schedule-tests/daily-pick-retest.test.ts > daily pick retest > R8 a null rate is not free
+=== R8 a null rate is not free ===
+
+stdout | schedule-tests/daily-pick-retest.test.ts > daily pick retest > R8 an absent price record is not free
+=== R8 an absent price record is not free ===
+
+stdout | schedule-tests/daily-pick-retest.test.ts > daily pick retest > R8 a paid token tier is not free
+=== R8 a paid token tier is not free ===
+
+stdout | schedule-tests/daily-pick-retest.test.ts > daily pick retest > R8 four explicit zero rates with no tiers are free
+=== R8 four explicit zero rates with no tiers are free ===
+
+stdout | schedule-tests/daily-pick-retest.test.ts > daily pick retest > R9 a newer published run beats an older local run
+=== R9 a newer published run beats an older local run ===
+
+stdout | schedule-tests/daily-pick-retest.test.ts > daily pick retest > R9 an older local run does not override a newer published run
+=== R9 an older local run does not override a newer published run ===
+
+stdout | schedule-tests/daily-pick-retest.test.ts > daily pick retest > R9 a day record dates its run id in the merge
+=== R9 a day record dates its run id in the merge ===
+
+stdout | schedule-tests/daily-pick-retest.test.ts > daily pick retest > R9d a day record before the week Sunday rules its run id
+=== R9d a day record before the week Sunday rules its run id ===
+
+stdout | schedule-tests/daily-pick-retest.test.ts
+PASS: R1 an empty pick returns the oldest board entry with reason=retest
+PASS: R2 the exclude list moves the retest pick to the next oldest entry
+PASS: R3 the job accepts reason=retest at the high-use guard and still refuses any other reason
+PASS: R4 a gone oldest entry is skipped for the next oldest entry
+PASS: R4 an unservable oldest entry is skipped for the next oldest entry
+PASS: R4 an unpriced oldest entry is skipped for the next oldest entry
+PASS: R4 a this-week oldest entry is skipped for the next oldest entry
+PASS: R5 a paid oldest entry is skipped for the next oldest free entry
+PASS: R6 an excluded-or-paid board keeps the exit-3 skip
+PASS: R7 an off-list current-week entry is skipped for the next oldest entry
+PASS: R8 empty rates are not free
+PASS: R8 a non-zero input rate is not free
+PASS: R8 a non-zero output rate is not free
+PASS: R8 a non-zero cacheRead rate is not free
+PASS: R8 a non-zero cacheWrite rate is not free
+PASS: R8 a string rate is not free
+PASS: R8 a null rate is not free
+PASS: R8 an absent price record is not free
+PASS: R8 a paid token tier is not free
+PASS: R8 four explicit zero rates with no tiers are free
+PASS: R9 a newer published run beats an older local run
+PASS: R9 an older local run does not override a newer published run
+PASS: R9 a day record dates its run id in the merge
+FAIL: R9d a day record before the week Sunday rules its run id: retest refill: the pre-Sunday day date rules its run id: expected '2026-11-01' to be '2026-10-30' // Object.is equality
+=== Total: 24 checks (PASS=23, FAIL=1) ===
+
+ ❯ schedule-tests/daily-pick-retest.test.ts (24 tests | 1 failed) 33972ms
+   ❯ daily pick retest (24)
+     ✓ R1 an empty pick returns the oldest board entry with reason=retest 1057ms
+     ✓ R2 the exclude list moves the retest pick to the next oldest entry 1037ms
+     ✓ R3 the job accepts reason=retest at the high-use guard and still refuses any other reason 7210ms
+     ✓ R4 a gone oldest entry is skipped for the next oldest entry 1045ms
+     ✓ R4 an unservable oldest entry is skipped for the next oldest entry 1019ms
+     ✓ R4 an unpriced oldest entry is skipped for the next oldest entry 1025ms
+     ✓ R4 a this-week oldest entry is skipped for the next oldest entry 1024ms
+     ✓ R5 a paid oldest entry is skipped for the next oldest free entry 1030ms
+     ✓ R6 an excluded-or-paid board keeps the exit-3 skip 899ms
+     ✓ R7 an off-list current-week entry is skipped for the next oldest entry 3038ms
+     ✓ R8 empty rates are not free 1032ms
+     ✓ R8 a non-zero input rate is not free 930ms
+     ✓ R8 a non-zero output rate is not free 1017ms
+     ✓ R8 a non-zero cacheRead rate is not free 930ms
+     ✓ R8 a non-zero cacheWrite rate is not free 1095ms
+     ✓ R8 a string rate is not free 1090ms
+     ✓ R8 a null rate is not free 1102ms
+     ✓ R8 an absent price record is not free 1142ms
+     ✓ R8 a paid token tier is not free 913ms
+     ✓ R8 four explicit zero rates with no tiers are free 1088ms
+     ✓ R9 a newer published run beats an older local run 1116ms
+     ✓ R9 an older local run does not override a newer published run 1035ms
+     ✓ R9 a day record dates its run id in the merge 2086ms
+     × R9d a day record before the week Sunday rules its run id 1001ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  schedule-tests/daily-pick-retest.test.ts > daily pick retest > R9d a day record before the week Sunday rules its run id
+AssertionError: retest refill: the pre-Sunday day date rules its run id: expected '2026-11-01' to be '2026-10-30' // Object.is equality
+
+Expected: "2026-10-30"
+Received: "2026-11-01"
+
+ ❯ schedule-tests/daily-pick-retest.test.ts:659:87
+    657|       expect(output.model, `${RETEST}: the day-dated run must win`).to…
+    658|       expect(output.reason, `${RETEST}: the reason must be retest`).to…
+    659|       expect(output.last_test, `${RETEST}: the pre-Sunday day date rul…
+       |                                                                                       ^
+    660|       // Without the day record the same run id dates to its week Sund…
+    661|       rmSync(join(f.days, "2026-10-30.json"));
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 23 passed (24)
+   Start at  14:02:37
+   Duration  34.14s (tests 100%)
+
+JSON report written to /home/daniebo/Desktop/lending-desk-bench-retest/harness/results.json

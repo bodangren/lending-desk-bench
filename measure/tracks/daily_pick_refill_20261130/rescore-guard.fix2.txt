@@ -1,0 +1,11 @@
+
+ RUN  v5.1.2 /home/daniebo/Desktop/lending-desk-bench-retest/harness
+
+ ✓ schedule-tests/rescore-guard.test.ts (3 tests) 538ms
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  14:25:47
+   Duration  659ms (tests 94%, transform 4%, import 2%, worker 1%)
+
+JSON report written to /home/daniebo/Desktop/lending-desk-bench-retest/harness/results.json
