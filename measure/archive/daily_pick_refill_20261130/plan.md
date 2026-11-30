@@ -49,4 +49,4 @@ Purpose: when no untested high-use model is left, refill the daily pick from the
   - Red closed the R9 case 3 fixture gap (`6c0614e`, `6852729`) and added R9d (`5b6791c`, `0cdf69f`). This Green round edited no test. The evidence commit SHA is recorded in `measure/runs/daily_pick_refill_20261130/jr-green-0cdf69f.log`.
 - [x] 2.5 One review pass on that change only. bc2fea06c8d1433907f0c731bbc5ebc4dcd05d62
   - Review A re-review passed on retest-fix 1a12cc1: `review-a-1a12cc1.json`. F10 to F12 are withdrawn; retry_recommendation is none. F17 is nonblocking and pre-existing.
-- [ ] 2.6 Report to the PM.
+- [x] 2.6 Report to the PM. the orchestrator sends the report to the PM on 2026-11-30 4f654b94b3dad46a80ab9cd3ccc6d74acfa0130e
