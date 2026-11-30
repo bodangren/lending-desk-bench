@@ -16,10 +16,10 @@ Purpose: when no untested high-use model is left, refill the daily pick from the
 
 ## Phase 2 (PM 2026-11-30 10:45)
 
-- [~] 2.1 Restore the base pick: the widen commits are reverted in the harness.
+- [x] 2.1 Restore the base pick: the widen commits are reverted in the harness. 90b184123736434390a03978c04f9eae2b707aac
   - Restore scope: seven `harness/` paths restored to their `dd33dfc` content with `git checkout dd33dfc -- <paths>`; three new `harness/schedule-tests/daily-pick-refill*.test.ts` files removed with `git rm`. `git log --oneline dd33dfc..HEAD -- harness` lists seven commits, all of this card: `5834512`, `fafbd46`, `8718989`, `b573cfe`, `0986ca8`, `da81616`, `dcd71d9`. No other commit touched `harness/`. `git diff --stat dd33dfc -- harness` prints nothing.
   - Sanity check: `heavy-run.sh` with `cd harness && TMPDIR=/home/daniebo/Desktop/lending-desk-bench/.tmp/tmp BENCH_META=1 npx vitest run schedule-tests/daily-pick-board.test.ts --maxWorkers=1` exited 0 with `Test Files 1 passed (1)` and `Tests 13 passed (13)`. Full log: `measure/tracks/daily_pick_refill_20261130/restore-sanity.txt`. No model call, live cron, batch, or timer change.
-- [ ] 2.2 Red: one test file that the empty pick returns the oldest board entry.
+- [~] 2.2 Red: one test file that the empty pick returns the oldest board entry.
 - [ ] 2.3 Green: the smallest change in the pick.
 - [ ] 2.4 Dry run names tonight's pick.
 - [ ] 2.5 One review pass on that change only.
