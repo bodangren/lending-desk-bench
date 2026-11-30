@@ -24,9 +24,8 @@ test("F.return-race", async ({ context }) => {
   }
 
   // One Promise.all puts both returns inside the same read-then-write window.
-  // Each desk has its own answered request. A pending label or an optimistic
-  // form is not an outcome, so settlement comes from the response, not the UI.
-  // A loser that refreshes to an available page is accepted; no particular
+  // Headers alone are not completion: await each response body as well. A
+  // loser that refreshes to an available page is accepted; no particular
   // post-rejection form is required.
   const answered = desks.map((desk) => desk.waitForResponse(
     (response) => response.request().method() === "POST"
@@ -35,7 +34,17 @@ test("F.return-race", async ({ context }) => {
   ));
   await Promise.all(desks.map((desk) =>
     desk.getByRole("button", { name: "Return", exact: true }).click()));
-  await Promise.all(answered);
+  const responses = await Promise.all(answered);
+  await Promise.all(responses.map((response) => response.finished()));
+
+  // Both actions must also leave the pending state. A "Returning…" control
+  // still in flight is not an outcome, whatever the store reads at that
+  // instant.
+  await expect.poll(async () => {
+    const pending = await Promise.all(desks.map((desk) =>
+      desk.getByRole("button", { name: /Returning/ }).filter({ visible: true }).count()));
+    return pending.filter((count) => count > 0).length;
+  }, { timeout: 15_000, message: "a return is still pending" }).toBe(0);
 
   await expect.poll(async () =>
     (await scenarioLoans(coordinator))
@@ -48,7 +57,10 @@ test("F.return-race", async ({ context }) => {
     return shown.filter((count) => count > 0).length;
   }, { timeout: 15_000, message: "exactly one desk must show the stated error" }).toBe(1);
 
-  // Compare the final store fields after both requests have been answered.
+  // Compare the final store fields only after both bodies finished and both
+  // pending controls cleared. The compared fields are the loan id set and
+  // returnedAt: the prepared loan carries BENCH_NOW and every other loan
+  // keeps its earlier returnedAt.
   const after = (await scenarioLoans(coordinator)).filter((loan) => loan.itemId === itemId);
   expect(after.map((loan) => loan.id).sort(), "the race changed the item's loan set").toEqual(
     before.map((loan) => loan.id).sort(),
