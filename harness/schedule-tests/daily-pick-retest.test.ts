@@ -86,20 +86,21 @@ function pickFixture(): PickFixture {
   return f;
 }
 
-type ListSpec = { id: string; rpm?: number; unlimited?: boolean; order?: number; supersededBy?: string; paid?: boolean };
+type ListSpec = { id: string; rpm?: number; unlimited?: boolean; order?: number; supersededBy?: string; paid?: boolean; rates?: unknown; tiers?: unknown };
 
 function writeListPricing(f: PickFixture, specs: ListSpec[]): void {
   const models: Record<string, unknown> = {};
   for (const spec of specs) {
     const entry: Record<string, unknown> = { name: spec.id, api: "openai-completions", batch: true,
       monthly_usage_usd: 15,
-      rates: spec.paid
+      rates: spec.rates !== undefined ? spec.rates : spec.paid
         ? { input: 2.0, output: 6.0, cacheRead: 0.5, cacheWrite: 0 }
         : { input: 0, output: 0, cacheRead: 0, cacheWrite: 0 } };
     if (spec.unlimited) entry.requests_unlimited = true;
     else entry.requests_per_month = spec.rpm ?? 0;
     if (spec.order !== undefined) entry.page_order = spec.order;
     if (spec.supersededBy) entry.superseded_by = spec.supersededBy;
+    if (spec.tiers !== undefined) entry.tiers = spec.tiers;
     models[spec.id] = entry;
   }
   writeFileSync(f.pricing, JSON.stringify({
@@ -382,6 +383,241 @@ describe("daily pick retest", () => {
       pass("R6 an excluded-or-paid board keeps the exit-3 skip");
     } catch (error) {
       fail("R6 an excluded-or-paid board keeps the exit-3 skip", error);
+      throw error;
+    } finally { rmSync(f.root, { recursive: true, force: true }); }
+  });
+
+  // F10: this_week must cover every retest candidate, not only high-use ones.
+  // OFF_LIST is a free board model below the request floor, so the untested
+  // path never lists it. Its current-week run must still block the retest.
+  // The day record pins that run's date before every board date, so the
+  // entry stays the date-oldest while its run week excludes it.
+  it("R7 an off-list current-week entry is skipped for the next oldest entry", async () => {
+    console.log("=== R7 an off-list current-week entry is skipped for the next oldest entry ===");
+    const off = "off-list-model";
+    const elig = "elig-model";
+    const setup = (): PickFixture => {
+      mkdirSync(TMP_ROOT, { recursive: true });
+      const root = mkdtempSync(join(TMP_ROOT, "daily-pick-retest-"));
+      const home = join(root, "home");
+      const pricing = join(root, "pricing.json");
+      const catalog = join(root, "catalog.json");
+      const served = join(root, "served.txt");
+      const runs = join(root, "runs");
+      const days = join(root, "reports/daily");
+      const board = join(root, "benchmark.json");
+      for (const dir of [home, runs, days]) mkdirSync(dir, { recursive: true });
+      const f = { root, home, pricing, catalog, served, runs, days, board };
+      writeListPricing(f, [
+        { id: off, rpm: 100, order: 1 },
+        { id: elig, rpm: 30000, order: 2 },
+      ]);
+      writeLive(f, [off, elig]);
+      writeRetestBoard(f, [
+        { id: off, week: OLD_WEEK },
+        { id: elig, week: MID_WEEK },
+      ]);
+      return f;
+    };
+    const f = setup();
+    const g = setup();
+    const h = setup();
+    try {
+      // A run in the pick week whose day record pins its date before every
+      // board date: the entry stays the date-oldest while its run week
+      // excludes it.
+      plantPickRun(f, `a-${off}-2026w47-r1`, off);
+      writeDayRecord(f, "2026-10-01", [`a-${off}-2026w47-r1`]);
+      const result = runTs(f);
+      expect(result.error, `${RETEST}: the TypeScript picker must run`).toBe("");
+      expect(result.status, `${RETEST}: the retest pick must exit 0\n${result.stderr}`).toBe(0);
+      const output = JSON.parse(result.stdout) as { model: string | null; reason: string };
+      expect(output.model, `${RETEST}: the current-week entry must stay out of the pick`).toBe(elig);
+      expect(output.reason, `${RETEST}: the reason must be retest`).toBe("retest");
+      // Without the second entry the night keeps the exit-3 skip.
+      rmSync(g.board);
+      writeRetestBoard(g, [{ id: off, week: MID_WEEK }]);
+      writeListPricing(g, [{ id: off, rpm: 100, order: 1 }]);
+      writeLive(g, [off]);
+      plantPickRun(g, `a-${off}-2026w47-r1`, off);
+      writeDayRecord(g, "2026-10-01", [`a-${off}-2026w47-r1`]);
+      const alone = runTs(g);
+      expect(alone.error, `${RETEST}: the TypeScript picker must run`).toBe("");
+      expect(alone.status, `${RETEST}: a night with no eligible retest entry must exit 3\n${alone.stderr}`).toBe(3);
+      expect((JSON.parse(alone.stdout) as { model: string | null }).model,
+        `${RETEST}: the output must name no model`).toBeNull();
+      // Control: the same model with its last run in an earlier ISO week is
+      // still pickable.
+      rmSync(h.board);
+      writeRetestBoard(h, [{ id: off, week: MID_WEEK }]);
+      writeListPricing(h, [{ id: off, rpm: 100, order: 1 }]);
+      writeLive(h, [off]);
+      plantPickRun(h, `a-${off}-2026w40-r1`, off);
+      const control = runTs(h);
+      expect(control.error, `${RETEST}: the TypeScript picker must run`).toBe("");
+      expect(control.status, `${RETEST}: the control pick must exit 0\n${control.stderr}`).toBe(0);
+      expect((JSON.parse(control.stdout) as { model: string | null }).model,
+        `${RETEST}: the earlier-week entry stays pickable`).toBe(off);
+      pass("R7 an off-list current-week entry is skipped for the next oldest entry");
+    } catch (error) {
+      fail("R7 an off-list current-week entry is skipped for the next oldest entry", error);
+      throw error;
+    } finally {
+      rmSync(f.root, { recursive: true, force: true });
+      rmSync(g.root, { recursive: true, force: true });
+      rmSync(h.root, { recursive: true, force: true });
+    }
+  });
+
+  // F11: free means four explicit numeric zero rates and no paid alternative
+  // rates. Each row holds two dated board entries: the row record (oldest) and
+  // a known-free next entry. Malformed or paid-tier oldest entries must be
+  // skipped; only the positive control picks the oldest entry.
+  const R8_ROW = "row-model";
+  const R8_NEXT = "next-model";
+  function r8Fixture(pricing: (f: PickFixture) => void): PickFixture {
+    const f = pickFixture();
+    rmSync(f.board);
+    writeRetestBoard(f, [
+      { id: R8_ROW, week: OLD_WEEK },
+      { id: R8_NEXT, week: MID_WEEK },
+    ]);
+    writeLive(f, [R8_ROW, R8_NEXT]);
+    pricing(f);
+    return f;
+  }
+  function r8Case(label: string, pricing: (f: PickFixture) => void, want: string) {
+    it(label, async () => {
+      console.log(`=== ${label} ===`);
+      const f = r8Fixture(pricing);
+      try {
+        const result = runTs(f);
+        expect(result.error, `${RETEST}: the TypeScript picker must run`).toBe("");
+        expect(result.status, `${RETEST}: the retest pick must exit 0\n${result.stderr}`).toBe(0);
+        const output = JSON.parse(result.stdout) as { model: string | null; reason: string };
+        expect(output.model, `${RETEST}: the free entry must be picked`).toBe(want);
+        expect(output.reason, `${RETEST}: the reason must be retest`).toBe("retest");
+        pass(label);
+      } catch (error) {
+        fail(label, error);
+        throw error;
+      } finally { rmSync(f.root, { recursive: true, force: true }); }
+    });
+  }
+  function r8Pricing(rates: unknown, tiers?: unknown): (f: PickFixture) => void {
+    return (f) => writeListPricing(f, [
+      { id: R8_ROW, rpm: 30000, order: 1, rates, ...(tiers !== undefined ? { tiers } : {}) },
+      { id: R8_NEXT, rpm: 20000, order: 2 },
+    ]);
+  }
+  const ZERO_RATES = { input: 0, output: 0, cacheRead: 0, cacheWrite: 0 };
+  r8Case("R8 empty rates are not free", r8Pricing({}), R8_NEXT);
+  r8Case("R8 a non-zero input rate is not free",
+    r8Pricing({ ...ZERO_RATES, input: 2.0 }), R8_NEXT);
+  r8Case("R8 a non-zero output rate is not free",
+    r8Pricing({ ...ZERO_RATES, output: 6.0 }), R8_NEXT);
+  r8Case("R8 a non-zero cacheRead rate is not free",
+    r8Pricing({ ...ZERO_RATES, cacheRead: 0.5 }), R8_NEXT);
+  r8Case("R8 a non-zero cacheWrite rate is not free",
+    r8Pricing({ ...ZERO_RATES, cacheWrite: 0.3 }), R8_NEXT);
+  r8Case("R8 a string rate is not free",
+    r8Pricing({ ...ZERO_RATES, input: "2.0" }), R8_NEXT);
+  r8Case("R8 a null rate is not free",
+    r8Pricing({ ...ZERO_RATES, input: null }), R8_NEXT);
+  r8Case("R8 an absent price record is not free", (f) => writeListPricing(f, [
+    { id: R8_NEXT, rpm: 20000, order: 2 },
+  ]), R8_NEXT);
+  r8Case("R8 a paid token tier is not free",
+    r8Pricing(ZERO_RATES, [{ inputTokensAbove: 1000, input: 2.0, output: 6.0, cacheRead: 0.5, cacheWrite: 0 }]),
+    R8_NEXT);
+  r8Case("R8 four explicit zero rates with no tiers are free",
+    r8Pricing(ZERO_RATES), R8_ROW);
+
+  // F12: run-specific dates merge from both sources, then the latest date per
+  // model wins. Sundays: 2026w40 is 2026-10-04, 2026w42 is 2026-10-18,
+  // 2026w43 is 2026-10-25, 2026w44 is 2026-11-01, 2026w46 is 2026-11-15,
+  // 2026w48 is 2026-11-29.
+  it("R9 a newer published run beats an older local run", async () => {
+    console.log("=== R9 a newer published run beats an older local run ===");
+    const f = pickFixture();
+    try {
+      writeListPricing(f, [
+        { id: "alpha-model", rpm: 30000, order: 1 },
+        { id: "beta-model", rpm: 20000, order: 2 },
+      ]);
+      writeLive(f, ["alpha-model", "beta-model"]);
+      rmSync(f.board);
+      writeRetestBoard(f, [
+        { id: "alpha-model", week: "2026w48" },
+        { id: "beta-model", week: "2026w44" },
+      ]);
+      plantPickRun(f, "a-alpha-model-2026w40-r1", "alpha-model");
+      const result = runTs(f);
+      expect(result.error, `${RETEST}: the TypeScript picker must run`).toBe("");
+      expect(result.status, `${RETEST}: the retest pick must exit 0\n${result.stderr}`).toBe(0);
+      const output = JSON.parse(result.stdout) as { model: string | null; last_test: string | null };
+      expect(output.model, `${RETEST}: the newer published date must win`).toBe("beta-model");
+      expect(output.last_test, `${RETEST}: the pick date is the Sunday of week 44`).toBe("2026-11-01");
+      pass("R9 a newer published run beats an older local run");
+    } catch (error) {
+      fail("R9 a newer published run beats an older local run", error);
+      throw error;
+    } finally { rmSync(f.root, { recursive: true, force: true }); }
+  });
+
+  it("R9 an older local run does not override a newer published run", async () => {
+    console.log("=== R9 an older local run does not override a newer published run ===");
+    const f = pickFixture();
+    try {
+      writeListPricing(f, [
+        { id: "gamma-model", rpm: 30000, order: 1 },
+        { id: "delta-model", rpm: 20000, order: 2 },
+      ]);
+      writeLive(f, ["gamma-model", "delta-model"]);
+      rmSync(f.board);
+      writeRetestBoard(f, [
+        { id: "gamma-model", week: "2026w46" },
+        { id: "delta-model", week: "2026w44" },
+      ]);
+      plantPickRun(f, "a-gamma-model-2026w42-r1", "gamma-model");
+      const result = runTs(f);
+      expect(result.error, `${RETEST}: the TypeScript picker must run`).toBe("");
+      expect(result.status, `${RETEST}: the retest pick must exit 0\n${result.stderr}`).toBe(0);
+      const output = JSON.parse(result.stdout) as { model: string | null; last_test: string | null };
+      expect(output.model, `${RETEST}: the newer published date must win`).toBe("delta-model");
+      expect(output.last_test, `${RETEST}: the pick date is the Sunday of week 44`).toBe("2026-11-01");
+      pass("R9 an older local run does not override a newer published run");
+    } catch (error) {
+      fail("R9 an older local run does not override a newer published run", error);
+      throw error;
+    } finally { rmSync(f.root, { recursive: true, force: true }); }
+  });
+
+  it("R9 a day record before the run week Sunday sets that run date", async () => {
+    console.log("=== R9 a day record before the run week Sunday sets that run date ===");
+    const f = pickFixture();
+    try {
+      writeListPricing(f, [
+        { id: "epsilon-model", rpm: 30000, order: 1 },
+        { id: "zeta-model", rpm: 20000, order: 2 },
+      ]);
+      writeLive(f, ["epsilon-model", "zeta-model"]);
+      rmSync(f.board);
+      writeRetestBoard(f, [
+        { id: "epsilon-model", week: "2026w43" },
+        { id: "zeta-model", week: "2026w44" },
+      ]);
+      plantPickRun(f, "a-zeta-model-2026w44-r1", "zeta-model");
+      writeDayRecord(f, "2026-10-30", ["a-zeta-model-2026w44-r1"]);
+      const result = runTs(f);
+      expect(result.error, `${RETEST}: the TypeScript picker must run`).toBe("");
+      expect(result.status, `${RETEST}: the retest pick must exit 0\n${result.stderr}`).toBe(0);
+      const output = JSON.parse(result.stdout) as { model: string | null; last_test: string | null };
+      expect(output.model, `${RETEST}: the merged latest date must win`).toBe("zeta-model");
+      expect(output.last_test, `${RETEST}: the published week-44 date beats the day date`).toBe("2026-11-01");
+      pass("R9 a day record before the run week Sunday sets that run date");
+    } catch (error) {
+      fail("R9 a day record before the run week Sunday sets that run date", error);
       throw error;
     } finally { rmSync(f.root, { recursive: true, force: true }); }
   });
