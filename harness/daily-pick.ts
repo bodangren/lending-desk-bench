@@ -44,10 +44,26 @@ function byteOrder(a: string, b: string): number {
   return a < b ? -1 : a > b ? 1 : 0;
 }
 
-// go-cost.ts reads each rate with num(), which maps a missing or non-finite
-// value to zero. The retest uses the same read to name a free route.
-function rateValue(value: unknown): number {
-  return typeof value === "number" && Number.isFinite(value) ? value : 0;
+// A free price record states all four base rates as explicit finite zeros.
+// An absent, malformed, or non-zero field is never free. go-cost.ts:124-138
+// also selects tier rates, so every alternative rate block must be zero too.
+function zeroRates(value: unknown): boolean {
+  if (!isRecord(value)) return false;
+  for (const field of ["input", "output", "cacheRead", "cacheWrite"]) {
+    const rate = value[field];
+    if (typeof rate !== "number" || !Number.isFinite(rate) || rate !== 0) return false;
+  }
+  return true;
+}
+
+function freePrice(spec: GoPricing["models"][string] | undefined): boolean {
+  if (spec === undefined || !zeroRates(spec.rates)) return false;
+  if (spec.peak_rates !== undefined && !zeroRates(spec.peak_rates)) return false;
+  if (spec.tiers !== undefined) {
+    if (!Array.isArray(spec.tiers)) return false;
+    for (const tier of spec.tiers) if (!zeroRates(tier)) return false;
+  }
+  return true;
 }
 
 function fault(reason: string): never {
@@ -115,7 +131,7 @@ function requireDir(value: string | undefined, label: string, fallback: string):
 // The board file of spec D23: the ranked ids (`models[].id`) and the history
 // ids (`history.models[].id`). A board that does not exist yet counts as
 // empty, so the job can pass the file before the first publish (D23).
-type BoardEntry = { route?: string; date: string };
+type BoardEntry = { route?: string; runs: Map<string, string> };
 type Board = { ranked: Set<string>; history: Set<string>; entries: Map<string, BoardEntry> };
 
 // The date of a published run id: the Sunday of its ISO week, else the zero
@@ -143,19 +159,19 @@ function loadBoard(value: string | undefined): Board | null {
     if (!isRecord(entry) || typeof entry.id !== "string") continue;
     const id = entry.id;
     board.ranked.add(id);
-    let date = "0000-00-00";
+    const runs = new Map<string, string>();
     const repeats = isRecord(entry.repeats) ? entry.repeats.runs : undefined;
     for (const run of Array.isArray(repeats) ? repeats : []) {
-      if (typeof run === "string" && publishedRunDate(run) > date) date = publishedRunDate(run);
+      if (typeof run === "string") runs.set(run, publishedRunDate(run));
     }
     if (isRecord(entry.sources)) {
       for (const source of Object.values(entry.sources)) {
-        if (typeof source === "string" && publishedRunDate(source) > date) date = publishedRunDate(source);
+        if (typeof source === "string") runs.set(source, publishedRunDate(source));
       }
     }
     board.entries.set(id, {
       route: typeof entry.provider_model === "string" ? entry.provider_model : undefined,
-      date,
+      runs,
     });
   }
   const history = isRecord(parsed.history) ? parsed.history.models : undefined;
@@ -168,26 +184,30 @@ function loadBoard(value: string | undefined): Board | null {
 
 // The refill path of task 2.3: when the high-use pick is empty, re-test the
 // oldest board entry that survives the selector's own exclusions and has a
-// free price record. The board run ids give the entry date, and an
-// authoritative day record wins. No widen, policy, or quota rule applies here.
-// A missing, empty, or fully blocked board keeps the skip.
+// free price record. Dates merge per run id from the board and the local runs.
+// A day record is authoritative for its run id; the latest date per model
+// wins. No widen, policy, or quota rule applies here.
 function oldestBoardEntry(
-  board: Board | null, provider: string, last: Map<string, string>,
-  models: GoPricing["models"], blocked: Set<string>,
+  board: Board | null, provider: string, models: GoPricing["models"], blocked: Set<string>,
+  rundate: Map<string, string>, localRuns: Map<string, Map<string, string>>,
 ): { model: string; route: string; date: string } | null {
   if (board === null) return null;
   const rows: Array<{ model: string; route: string; date: string }> = [];
   for (const [model, entry] of board.entries) {
     if (blocked.has(model)) continue;
-    const date = last.get(model) ?? entry.date;
-    // An entry with no published run id has no last test date, so it cannot
-    // be re-tested. The old empty-pick skip still applies to such a board.
+    let date = "0000-00-00";
+    for (const [runId, published] of entry.runs) {
+      const runDate = rundate.get(runId) ?? published;
+      if (runDate > date) date = runDate;
+    }
+    for (const [runId, runDate] of localRuns.get(model) ?? []) {
+      const effective = rundate.get(runId) ?? runDate;
+      if (effective > date) date = effective;
+    }
+    // An entry with no dated run has no last test date, so it cannot be
+    // re-tested. The old empty-pick skip still applies to such a board.
     if (date === "0000-00-00") continue;
-    const spec = models[model];
-    if (spec === undefined || !isRecord(spec.rates)) continue;
-    const rates = spec.rates;
-    if (rateValue(rates.input) !== 0 || rateValue(rates.output) !== 0
-      || rateValue(rates.cacheRead) !== 0 || rateValue(rates.cacheWrite) !== 0) continue;
+    if (!freePrice(models[model])) continue;
     rows.push({ model, route: entry.route ?? `${provider}/${model}`, date });
   }
   rows.sort((a, b) => {
@@ -231,11 +251,16 @@ function loadDayRecords(dayDir: string): DayRecord[] {
 // The date of one OpenCode run: the latest day record that lists the run id,
 // else the Sunday of the ISO week in the run id, else the zero date. A
 // directory time is never a test date (spec EV6).
-type RunScan = { last: Map<string, string>; weeks: Map<string, Set<string>> };
+type RunScan = {
+  last: Map<string, string>;
+  weeks: Map<string, Set<string>>;
+  byModel: Map<string, Map<string, string>>;
+};
 
 function scanRuns(runsRoot: string, pricing: GoPricing, rundate: Map<string, string>): RunScan {
   const last = new Map<string, string>();
   const weeks = new Map<string, Set<string>>();
+  const byModel = new Map<string, Map<string, string>>();
   for (const name of readdirSync(runsRoot).sort(byteOrder)) {
     const provenancePath = join(runsRoot, name, "artifacts", "provenance.json");
     if (!existsSync(provenancePath) || !statSync(provenancePath).isFile()) continue;
@@ -263,13 +288,16 @@ function scanRuns(runsRoot: string, pricing: GoPricing, rundate: Map<string, str
     }
     const previous = last.get(model) ?? "";
     if (date > previous) last.set(model, date);
+    const runs = byModel.get(model) ?? new Map<string, string>();
+    runs.set(name, date);
+    byModel.set(model, runs);
     if (token) {
       const set = weeks.get(model) ?? new Set<string>();
       set.add(`${token[1]}w${token[2]}`);
       weeks.set(model, set);
     }
   }
-  return { last, weeks };
+  return { last, weeks, byModel };
 }
 
 // Run-list mode: the sorted run ids of the OpenCode runs of one model in one
@@ -372,7 +400,7 @@ function selection(args: Args): never {
     }
   }
 
-  const { last, weeks } = scanRuns(runsRoot, pricing, rundate);
+  const { last, weeks, byModel } = scanRuns(runsRoot, pricing, rundate);
 
   // A served model matches an exact line <provider>/<id>; a substring is a
   // defect (case 6.1.11). The excluded lists sort in byte order.
@@ -503,10 +531,18 @@ function selection(args: Args): never {
   }));
 
   const pick = eligible[0] ?? null;
-  // The retest may not use a model the selector already set aside. The same
-  // four sets that appear in the JSON output drive this filter.
-  const blocked = new Set([...excluded, ...unpriced, ...gone, ...unservable, ...thisWeek]);
-  const retest = pick === null ? oldestBoardEntry(board, provider, last, models, blocked) : null;
+  // The retest may not use a model the selector already set aside, nor any
+  // model with a run in this ISO week, even when that model is off the list.
+  const retestThisWeek = new Set<string>();
+  for (const [model, modelWeeks] of weeks) {
+    if (modelWeeks.has(week)) retestThisWeek.add(model);
+  }
+  const blocked = new Set([
+    ...excluded, ...unpriced, ...gone, ...unservable, ...thisWeek, ...retestThisWeek,
+  ]);
+  const retest = pick === null
+    ? oldestBoardEntry(board, provider, models, blocked, rundate, byModel)
+    : null;
   const selected = pick ?? retest?.model ?? null;
   const reason = pick !== null
     ? (last.has(pick) ? "stalest" : "untested")
