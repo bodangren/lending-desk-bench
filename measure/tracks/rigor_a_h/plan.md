@@ -305,10 +305,11 @@ Run in the worktree. Green commits on the branch `rigor-a-h`.
   - Result: two `CANARY build reference` runs, `canary-rigor-reference-r3e` and `-r3f`, score `valid=true`, `total=100`. Both `api-raw.json` files hold `G.body-shape` passed and both `e2e-raw.json` files hold all four browser scenario ids as passed. The first two attempts, `-r3a` and `-r3c`, failed on `EADDRINUSE` from other projects' concurrent e2e jobs; no code change was made for those attempts. Full log: `measure/runs/rigor_a_h/ra3-proofs-3.log`.
   - Result: `verify-controls.ts --id sensitivity-F.return-race` passed twice. Summaries `runs/control-batch-mx26q3j8-a25982/artifacts/verify-controls-summary.json` and `runs/control-batch-mx26tf74-52e50d/artifacts/verify-controls-summary.json` both read `{"passed":true,"calibration_passed":true}`.
   - Result: the Green gate ran as three separate `heavy-run.sh` calls with the worktree TMPDIR and a lock check before each. Part 1 exits 0 with `Tests 17 passed (17)`. Part 2 exits 1 with `Test Files 1 failed | 45 passed (46)`, `Tests 1 failed | 534 passed (535)`; the only failure is `tests/meta/go-cost.test.ts`, the agreed exception. Logs: `measure/runs/rigor_a_h/ra3-green-part1.log`, `-part2.log`, `-part3.log`.
-- [~] 3.8 Adversarial fairness. Build the 10 variants of test strategy
+- [b] 3.8 Adversarial fairness. Build the 10 variants of test strategy
   section 7 as overlays of `reference/` and grade each with the build canary
-  command.
+  command. — deferred:lending-desk-bench
   - Verify: each variant record has `valid === true`, and each admitted-candidate id is passed in it. The role writes `measure/runs/rigor_a_h/adversarial-<short head>.json` with the 10 run ids.
+  - Shelved 2026-11-30 by the PM board (review round limit). Immutable failing review: `/home/daniebo/Desktop/lending-desk-bench-rigor/measure/runs/rigor_a_h/review-a-8356508.json`, with `role_base_sha` and `audited_head_sha` `83565081d1090750050630f01f4c2a89389cb9ff`. Blocker: RA-3 is not complete. `F.return-race` waits for POST response headers, not for response bodies; the review executed the installed callback with one response body still pending (`Response.finished` called zero times) and the criterion passed. The remaining work is to wait for both POST response bodies to finish and for the pending state to clear, then assert the visible error count and final loan fields, without requiring a checkout form. No sweep runs and no new acceptance is authorized while the track is shelved. The branch `rigor-a-h` stays at `8356508`; any authorized resume must first sync task status and evidence to that branch. The worktree `/home/daniebo/Desktop/lending-desk-bench-rigor` is not modified by this shelving.
 
 ## Phase 4: Measure separation
 
