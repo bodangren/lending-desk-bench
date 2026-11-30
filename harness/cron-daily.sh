@@ -18,10 +18,7 @@
 # BENCH_DAILY_PUBLISH, BENCH_DAILY_LOCK, BENCH_DAILY_QUOTA_CMD,
 # BENCH_DAILY_BATCH, BENCH_DAILY_POST, BENCH_DAILY_SELECT,
 # BENCH_DAILY_NOTIFY_CMD, BENCH_DAILY_PM_CONFIG, BENCH_DAILY_CGROUP_FILE, and
-# BENCH_DAILY_NOTIFY_LIVE, BENCH_DAILY_ROUTES_CONFIG,
-# BENCH_DAILY_RA_QUOTA_BIN (the local read-only quota tool),
-# BENCH_DAILY_RA_MARKS, and BENCH_DAILY_CHECK_NOW.
-# BENCH_DAILY_NOTIFY_CMD names an executable. The job
+# BENCH_DAILY_NOTIFY_LIVE. BENCH_DAILY_NOTIFY_CMD names an executable. The job
 # runs it with the notice line as its only argument. Without it, the real send
 # runs only in the timer unit (the cgroup file holds lending-desk-daily.service)
 # or with BENCH_DAILY_NOTIFY_LIVE=1, which marks the line HAND (D20).
@@ -77,7 +74,6 @@ if [ "$DRY_RUN" = "1" ]; then SKIP_RC=0; fi
 LIST_MODE=0
 MODEL=""
 NEW_FLAG="no"
-PICK_REASON=""
 BOARD=""
 BOARD_NEW=0
 DUE=0
@@ -175,12 +171,6 @@ mkdir -p "$TMP_DIR"
 PUBLISH_DIR="$TMP_DIR/daily-publication"
 PUBLISH_DIFF="$TMP_DIR/daily-publish-diff-$$"
 PICK_OUT="$TMP_DIR/daily-pick-$$"
-REFILL_QUOTA="$TMP_DIR/daily-refill-quota-$$"
-REFILL_MARKS="$TMP_DIR/daily-refill-marks-$$"
-ROUTE_FILE="$TMP_DIR/daily-route-$$"
-BATCH_FILE="$TMP_DIR/daily-batch-model-$$"
-ELIG_OUT="$TMP_DIR/daily-eligibility-$$"
-SELERR_FILE="$TMP_DIR/daily-select-error-$$"
 RUNLIST_OUT="$TMP_DIR/daily-runlist-$$"
 CATALOG_TMP="$TMP_DIR/daily-catalog-$$"
 SERVED_TMP="$TMP_DIR/daily-served-$$"
@@ -203,12 +193,7 @@ daily_notify() {
   # with the model. The list mode appends them; Phase 6 lines stay as they were.
   if [ "$LIST_MODE" = "1" ]; then
     BOARD_NEW="$(board_count "$BOARD")"
-    fields=""
-    if [ -n "${ROUTE:-}" ]; then fields=" route=$ROUTE"; fi
-    fields+=" model=${MODEL:-none} new=$NEW_FLAG board=$BOARD_NEW due=$DUE"
-    case "$PICK_REASON" in
-      widen|retest) fields+=" reason=$PICK_REASON" ;;
-    esac
+    fields=" model=${MODEL:-none} new=$NEW_FLAG board=$BOARD_NEW due=$DUE"
   fi
   if [ "$rc" -eq 0 ] && [ "$PUSH_DONE" = "1" ]; then
     line="lending-desk-daily PUBLISH $DAY $PUSH_NEW range=$PUSH_OLD..$PUSH_NEW commits=$PUSH_COMMITS rows=$rows$fields"
@@ -281,7 +266,7 @@ try {
 # so a signal stop sends its line too.
 daily_exit() {
   local rc=$?
-  rm -f "$PICK_OUT" "$RUNLIST_OUT" "$CATALOG_TMP" "$SERVED_TMP" "$REFILL_QUOTA" "$REFILL_MARKS" "$ROUTE_FILE" "$BATCH_FILE" "$ELIG_OUT" "$SELERR_FILE" "$MSG_FILE" "$RECORD_TMP" "$SELFCHECK_MARKER" "$PUBLISH_DIFF" 2>/dev/null
+  rm -f "$PICK_OUT" "$RUNLIST_OUT" "$CATALOG_TMP" "$SERVED_TMP" "$MSG_FILE" "$RECORD_TMP" "$SELFCHECK_MARKER" "$PUBLISH_DIFF" 2>/dev/null
   rm -rf "$PUBLISH_SCAN"
   publication_worktree_remove
   opencode_host_cleanup
@@ -705,81 +690,6 @@ elif [ ! -s "$SERVED" ]; then
   exit 1
 fi
 
-# ---- Refill policy (PM order 2026-11-30, review A r2) ---------------------------
-# Production must prove policy before any batch. Only an explicit fake seam
-# (BENCH_DAILY_SELECT or VITEST) may skip that proof in a test. A failed
-# initial read, a failed refresh, a missing config, tool or marks file all
-# stop the job; no paid route can run on an unproven snapshot.
-FAKE_MODE=0
-if [ -n "${BENCH_DAILY_SELECT:-}" ] || [ -n "${VITEST:-}" ] || [ "${BENCH_DAILY_POLICY_FAKE:-}" = "1" ]; then
-  FAKE_MODE=1
-fi
-ROUTES_CONFIG="${BENCH_DAILY_ROUTES_CONFIG:-$HOME/.config/ra-quota/routes.json}"
-RA_QUOTA_BIN="${BENCH_DAILY_RA_QUOTA_BIN:-/home/daniebo/Desktop/advantage-pr/scripts/jobs/ra-quota}"
-# ra-quota derives the marks path from its cache directory unless
-# RA_QUOTA_MARKS overrides it. `status --json` omits marks, so the job reads
-# the marks file itself. An absent file is "no active marks"; an unreadable or
-# malformed file is a policy fault.
-CACHE_FILE="${RA_QUOTA_CACHE:-/tmp/ra-quota-cache.json}"
-MARKS_DIR="${CACHE_FILE%/*}"
-RA_MARKS="${BENCH_DAILY_RA_MARKS:-${RA_QUOTA_MARKS:-$MARKS_DIR/ra-quota-marks.json}}"
-
-refresh_refill() {
-  [ -r "$ROUTES_CONFIG" ] || return 1
-  [ -x "$RA_QUOTA_BIN" ] || return 1
-  "$RA_QUOTA_BIN" --fresh status --json > "$REFILL_QUOTA" 2>/dev/null || return 1
-  node -e '
-const doc = JSON.parse(require("node:fs").readFileSync(process.argv[1], "utf8"));
-if (!doc || typeof doc !== "object" || Array.isArray(doc)) process.exit(1);
-' "$REFILL_QUOTA" >/dev/null 2>&1 || return 1
-  if [ -e "$RA_MARKS" ]; then
-    [ -r "$RA_MARKS" ] || return 1
-    node -e '
-const doc = JSON.parse(require("node:fs").readFileSync(process.argv[1], "utf8"));
-if (!doc || typeof doc !== "object" || Array.isArray(doc) || !doc.marks
-  || typeof doc.marks !== "object" || Array.isArray(doc.marks)) process.exit(1);
-process.stdout.write(JSON.stringify({ marks: doc.marks }));
-' "$RA_MARKS" > "$REFILL_MARKS" 2>/dev/null || return 1
-  else
-    printf '{"marks":{}}\n' > "$REFILL_MARKS"
-  fi
-}
-
-POLICY_OK=0
-# A fake environment without an explicit quota stub never reaches the real
-# quota tool. Production has no seam and always attempts the policy read.
-if [ "$FAKE_MODE" -eq 1 ] && [ -z "${BENCH_DAILY_RA_QUOTA_BIN:-}" ]; then
-  :
-elif refresh_refill; then POLICY_OK=1; fi
-if [ "$FAKE_MODE" -eq 0 ] && [ "$POLICY_OK" -eq 0 ]; then
-  echo "DAILY SKIP policy unavailable"
-  SKIP_REASON="policy unavailable"
-  echo "DAILY PUBLISH none"
-  echo "DAILY END $(date -Is)"
-  exit "$SKIP_RC"
-fi
-
-# Admission proves a new model; execution rechecks cost, plan and marks for
-# each batch without repeating the current-week exclusion after a run exists.
-check_route() {
-  local phase="${1:-admission}"
-  [ "$FAKE_MODE" -eq 1 ] && return 0
-  [ "$POLICY_OK" -eq 1 ] || return 1
-  refresh_refill || return 1
-  local args=(--check-route "$ROUTE" --phase "$phase" --catalog "$CATALOG" --served "$SERVED"
-    --date "$DAY" --runs-root "$RUNS_ROOT" --pricing "$PRICING" --day-dir "$DAYS_DIR"
-    --routes "$ROUTES_CONFIG" --quota "$REFILL_QUOTA" --marks "$REFILL_MARKS"
-    --now "${BENCH_DAILY_CHECK_NOW:-$(date -Is)}")
-  if [ -n "$BOARD" ]; then args+=(--board "$BOARD"); fi
-  if [ -n "$EXCLUDED" ]; then args+=(--exclude "$EXCLUDED"); fi
-  "$H/node_modules/.bin/tsx" "$H/daily-pick.ts" "${args[@]}" > "$ELIG_OUT" 2>/dev/null || return 1
-  node -e '
-const doc = JSON.parse(require("node:fs").readFileSync(process.argv[1], "utf8"));
-process.exit(doc.ok === true && doc.route === process.argv[2] ? 0 : 1);
-' "$ELIG_OUT" "$ROUTE" >/dev/null 2>&1 || return 1
-  return 0
-}
-
 # ---- Selection -----------------------------------------------------------------
 # A selector seam supports exit-code tests. Production uses daily-pick.ts. The
 # job always passes the board file (D23), and the tried models as the exclude
@@ -790,10 +700,6 @@ select_model() {
     --runs-root "$RUNS_ROOT" --pricing "$PRICING" --day-dir "$DAYS_DIR")
   if [ -n "$BOARD" ]; then pick_args+=(--board "$BOARD"); fi
   if [ -n "$EXCLUDED" ]; then pick_args+=(--exclude "$EXCLUDED"); fi
-  if [ "$POLICY_OK" -eq 1 ]; then
-    pick_args+=(--routes "$ROUTES_CONFIG" --quota "$REFILL_QUOTA"
-      --marks "$REFILL_MARKS" --now "${BENCH_DAILY_CHECK_NOW:-$(date -Is)}")
-  fi
   if [ -n "${BENCH_DAILY_SELECT:-}" ]; then
     "$BENCH_DAILY_SELECT" "${pick_args[@]}" > "$PICK_OUT" || SELECT_RC=$?
   else
@@ -949,10 +855,6 @@ process.stdout.write("within");
 # passes before the model, the local time is before the last start, and fewer
 # than the maximum number of models ran.
 while :; do
-  ROUTE=""
-  BATCH_MODEL=""
-  RESUMED=0
-  if [ -f "$RECORD" ]; then RESUMED=1; fi
   select_model
   if [ "$SELECT_RC" -eq 3 ]; then
     no_model_end
@@ -967,50 +869,6 @@ process.stdout.write(String(JSON.parse(require("node:fs").readFileSync(process.a
   NEW_FLAG="$(node -e '
 process.stdout.write(JSON.parse(require("node:fs").readFileSync(process.argv[1], "utf8")).new === true ? "yes" : "no");
 ' "$PICK_OUT")"
-  PICK_REASON="$(node -e '
-process.stdout.write(String(JSON.parse(require("node:fs").readFileSync(process.argv[1], "utf8")).reason ?? ""));
-' "$PICK_OUT")"
-  # Bind the typed selection to one exact route before any write or batch.
-  # A bare reason string never authorises a different model or provider, and
-  # reason=widen/retest must carry a route that matches the model (F4).
-  if ! node -e '
-const fs = require("node:fs");
-const pick = JSON.parse(fs.readFileSync(process.argv[1], "utf8"));
-const price = JSON.parse(fs.readFileSync(process.argv[2], "utf8"));
-const ok = (reason) => { fs.writeFileSync(process.argv[3], reason); process.exit(1); };
-if (!pick || typeof pick !== "object" || typeof pick.model !== "string" || pick.model === "") ok("bad schema");
-if (pick.schema !== undefined && pick.schema !== 1) ok("bad schema");
-if (pick.date !== undefined && typeof pick.date !== "string") ok("bad schema");
-// Older selector seams emit a route as the model and no schema or date. The
-// two refill reasons always need an explicit, typed route.
-const reasons = new Set(["untested", "stalest", "resume", "widen", "retest", "new", "none"]);
-if (typeof pick.reason !== "string" || !reasons.has(pick.reason)) ok("bad reason");
-const refill = pick.reason === "widen" || pick.reason === "retest";
-if (refill && typeof pick.route !== "string") ok("no route");
-const provider = String(price.provider || "opencode-go");
-let model = pick.model;
-let route = pick.route;
-if (route === undefined && model.includes("/")) { route = model; model = model.slice(model.lastIndexOf("/") + 1); }
-else if (route === undefined) route = `${provider}/${model}`;
-if (typeof route !== "string") ok("bad route");
-const sep = route.indexOf("/");
-if (sep < 1 || sep === route.length - 1) ok("bad route");
-if (route.slice(sep + 1) !== model) ok("route model mismatch");
-const routeProvider = route.slice(0, sep);
-if (routeProvider !== "volcengine-agent-plan" && routeProvider !== provider) ok("route provider mismatch");
-if (routeProvider === "volcengine-agent-plan" && route !== "volcengine-agent-plan/glm-5.3-flash") ok("unsupported route");
-fs.writeFileSync(process.argv[4], route + "\n");
-fs.writeFileSync(process.argv[5], routeProvider === "volcengine-agent-plan" ? route + "\n" : model + "\n");
-process.exit(0);
-' "$PICK_OUT" "$PRICING" "$SELERR_FILE" "$ROUTE_FILE" "$BATCH_FILE" 2>/dev/null; then
-    SELERR="$(cat "$SELERR_FILE" 2>/dev/null || true)"
-    echo "DAILY SKIP invalid selection: $SELERR"
-    SKIP_REASON="invalid selection: $SELERR"
-    echo "DAILY END $(date -Is)"
-    exit "$SKIP_RC"
-  fi
-  ROUTE="$(cat "$ROUTE_FILE")"
-  BATCH_MODEL="$(cat "$BATCH_FILE")"
   if [ -z "$MODEL" ]; then
     daily_fail "pick: the selector returned no model with exit 0"
     exit 2
@@ -1033,43 +891,19 @@ process.exit(0);
       echo "DAILY END $(date -Is)"
       exit 0
     fi
-    # D26: the chosen model must be on the pick list, except for the two
-    # refill branches and a same-day resume that keeps a validated route.
-    # Any other pick outside the list is still refused.
-    case "$PICK_REASON" in
-      widen|retest) ;;
-      resume)
-        if [ -z "$ROUTE" ] && ! model_on_list "$MODEL"; then
-          echo "DAILY SKIP not high-use: $MODEL"
-          SKIP_REASON="not high-use: $MODEL"
-          echo "DAILY END $(date -Is)"
-          exit "$SKIP_RC"
-        fi
-        ;;
-      *)
-        if ! model_on_list "$MODEL"; then
-          echo "DAILY SKIP not high-use: $MODEL"
-          SKIP_REASON="not high-use: $MODEL"
-          echo "DAILY END $(date -Is)"
-          exit "$SKIP_RC"
-        fi
-        ;;
-    esac
+    # D26: the chosen model must be on the pick list. The job never falls back
+    # to a model outside the list.
+    if ! model_on_list "$MODEL"; then
+      echo "DAILY SKIP not high-use: $MODEL"
+      SKIP_REASON="not high-use: $MODEL"
+      echo "DAILY END $(date -Is)"
+      exit "$SKIP_RC"
+    fi
   fi
   if [ -n "$HEAVY" ] && [ ! -x "$HEAVY" ]; then
     daily_fail "heavy: heavy-run.sh is missing"
     echo "DAILY END $(date -Is)"
     exit 2
-  fi
-
-  # Admission: a new model must be eligible now, including the current-week
-  # exclusion. A same-day resume was admitted earlier and only needs the
-  # per-batch checks below.
-  if [ "$RESUMED" -eq 0 ] && ! check_route admission; then
-    echo "DAILY SKIP route ineligible: $ROUTE"
-    SKIP_REASON="route ineligible: $ROUTE"
-    echo "DAILY END $(date -Is)"
-    exit "$SKIP_RC"
   fi
 
   # ---- Dry run -----------------------------------------------------------------
@@ -1083,7 +917,7 @@ process.exit(0);
     fi
     PLANNED=0
     for track in build bugfix tests change; do
-      track_out="$(BENCH_TRACK="$track" "$BATCH" --dry-run --model "$BATCH_MODEL" 2>&1)" || {
+      track_out="$(BENCH_TRACK="$track" "$BATCH" --dry-run --model "$MODEL" 2>&1)" || {
         daily_fail "dry-run: the $track batch dry run failed"
         exit 1
       }
@@ -1159,13 +993,7 @@ fs.writeFileSync(process.argv[2], JSON.stringify(pick, null, 2) + "\n");
     if ! guard_read; then
       break
     fi
-    if ! check_route execution; then
-      echo "DAILY SKIP route ineligible: $ROUTE"
-      SKIP_REASON="route ineligible: $ROUTE"
-      GUARD_STOP="route ineligible: $ROUTE"
-      break
-    fi
-    BENCH_TRACK="$track" "$BATCH" --model "$BATCH_MODEL"
+    BENCH_TRACK="$track" "$BATCH" --model "$MODEL"
     BATCH_RC=$?
     if [ "$BATCH_RC" -ne 0 ] && [ "$RUNNER_EXIT" -eq 0 ]; then
       RUNNER_EXIT="$BATCH_RC"
@@ -1191,7 +1019,7 @@ fs.writeFileSync(process.argv[2], JSON.stringify(pick, null, 2) + "\n");
   # ---- Run list ------------------------------------------------------------------
   RL_RC=0
   "$H/node_modules/.bin/tsx" "$H/daily-pick.ts" \
-    --day-runs "${ROUTE:-$MODEL}" --week "$WEEK" --runs-root "$RUNS_ROOT" --pricing "$PRICING" \
+    --day-runs "$MODEL" --week "$WEEK" --runs-root "$RUNS_ROOT" --pricing "$PRICING" \
     > "$RUNLIST_OUT" || RL_RC=$?
   if [ "$RL_RC" -ne 0 ]; then
     daily_fail "run-list: the run list exited $RL_RC"
@@ -1212,8 +1040,7 @@ rec.go_guard_stop = guardText;
 if (process.argv[6] === "1") {
   const pick = JSON.parse(fs.readFileSync(process.argv[7], "utf8"));
   const reason = pick.reason === "resume" ? (rec.reason ?? null) : (pick.reason ?? null);
-  const entry = { model: pick.model ?? rec.model ?? null, reason,
-    route: pick.route ?? rec.route ?? null, run_ids: ids,
+  const entry = { model: pick.model ?? rec.model ?? null, reason, run_ids: ids,
     runner_exit: Number(exitText), go_guard_stop: guardText };
   const models = Array.isArray(rec.models) ? rec.models.slice() : [];
   const last = models.length - 1;

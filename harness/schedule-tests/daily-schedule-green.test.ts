@@ -120,7 +120,6 @@ if (track === 'build') {
   const env = {
     PATH: `${f.bin}:${dirname(REAL_NODE)}:/usr/local/bin:/usr/bin:/bin`,
     HOME: f.home, TMPDIR: f.root, TSX_DISABLE_CACHE: "1", _BENCH_ENV_LOADED: "1",
-    BENCH_DAILY_POLICY_FAKE: "1",
     STEP_LOG: f.log, RECOST_COUNT: join(f.root, "recost.count"),
     BENCH_RUNS_ROOT: f.runs, BENCH_PRICING_PATH: f.pricing, BENCH_DAILY_DIR: f.days,
     BENCH_DAILY_DATE: DAY, BENCH_DAILY_CATALOG: f.catalog, BENCH_DAILY_SERVED: f.served,
