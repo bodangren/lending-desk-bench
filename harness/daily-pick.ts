@@ -141,6 +141,12 @@ function publishedRunDate(runId: string): string {
   return token ? sundayOfIsoWeek(`${token[1]}w${token[2]}`) : "0000-00-00";
 }
 
+// A board source may write the same run id as `runs/<id>`. Day records and the
+// local run scan use the bare id. Normalize so one run keeps one date.
+function boardRunId(value: string): string {
+  return value.startsWith("runs/") ? value.slice(5) : value;
+}
+
 function loadBoard(value: string | undefined): Board | null {
   if (value === undefined || value === "") return null;
   const board: Board = {
@@ -162,11 +168,17 @@ function loadBoard(value: string | undefined): Board | null {
     const runs = new Map<string, string>();
     const repeats = isRecord(entry.repeats) ? entry.repeats.runs : undefined;
     for (const run of Array.isArray(repeats) ? repeats : []) {
-      if (typeof run === "string") runs.set(run, publishedRunDate(run));
+      if (typeof run === "string") {
+        const id = boardRunId(run);
+        runs.set(id, publishedRunDate(id));
+      }
     }
     if (isRecord(entry.sources)) {
       for (const source of Object.values(entry.sources)) {
-        if (typeof source === "string") runs.set(source, publishedRunDate(source));
+        if (typeof source === "string") {
+          const id = boardRunId(source);
+          runs.set(id, publishedRunDate(id));
+        }
       }
     }
     board.entries.set(id, {
