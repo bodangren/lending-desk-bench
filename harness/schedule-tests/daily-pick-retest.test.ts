@@ -633,6 +633,44 @@ describe("daily pick retest", () => {
       throw error;
     } finally { rmSync(f.root, { recursive: true, force: true }); }
   });
+
+  it("R9d a day record before the week Sunday rules its run id", async () => {
+    console.log("=== R9d a day record before the week Sunday rules its run id ===");
+    const f = pickFixture();
+    try {
+      writeListPricing(f, [
+        { id: "epsilon-model", rpm: 30000, order: 1 },
+        { id: "zeta-model", rpm: 20000, order: 2 },
+      ]);
+      writeLive(f, ["epsilon-model", "zeta-model"]);
+      rmSync(f.board);
+      writeRetestBoard(f, [
+        { id: "epsilon-model", week: "2026w46" },
+        { id: "zeta-model", week: "2026w44" },
+      ]);
+      // No local run directory: only the board run id carries the day date.
+      writeDayRecord(f, "2026-10-30", ["a-zeta-model-2026w44-r1"]);
+      const result = runTs(f);
+      expect(result.error, `${RETEST}: the TypeScript picker must run`).toBe("");
+      expect(result.status, `${RETEST}: the retest pick must exit 0\n${result.stderr}`).toBe(0);
+      const output = JSON.parse(result.stdout) as { model: string | null; reason: string; last_test: string | null };
+      expect(output.model, `${RETEST}: the day-dated run must win`).toBe("zeta-model");
+      expect(output.reason, `${RETEST}: the reason must be retest`).toBe("retest");
+      expect(output.last_test, `${RETEST}: the pre-Sunday day date rules its run id`).toBe("2026-10-30");
+      // Without the day record the same run id dates to its week Sunday.
+      rmSync(join(f.days, "2026-10-30.json"));
+      const noRecord = runTs(f);
+      expect(noRecord.error, `${RETEST}: the TypeScript picker must run`).toBe("");
+      expect(noRecord.status, `${RETEST}: the retest pick must exit 0\n${noRecord.stderr}`).toBe(0);
+      const noRecordOutput = JSON.parse(noRecord.stdout) as { model: string | null; last_test: string | null };
+      expect(noRecordOutput.model, `${RETEST}: the pick must stay zeta-model`).toBe("zeta-model");
+      expect(noRecordOutput.last_test, `${RETEST}: the run dates to the Sunday of week 44`).toBe("2026-11-01");
+      pass("R9d a day record before the week Sunday rules its run id");
+    } catch (error) {
+      fail("R9d a day record before the week Sunday rules its run id", error);
+      throw error;
+    } finally { rmSync(f.root, { recursive: true, force: true }); }
+  });
 });
 
 // ---- Job fixtures (the daily-catchup C13 shape) -------------------------------
