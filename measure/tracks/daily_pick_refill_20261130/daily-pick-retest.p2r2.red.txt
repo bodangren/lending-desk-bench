@@ -1,0 +1,166 @@
+
+ RUN  v5.1.2 /home/daniebo/Desktop/lending-desk-bench/harness
+
+stdout | schedule-tests/daily-pick-retest.test.ts > daily pick retest > R1 an empty pick returns the oldest board entry with reason=retest
+=== R1 an empty pick returns the oldest board entry with reason=retest ===
+
+stdout | schedule-tests/daily-pick-retest.test.ts > daily pick retest > R2 the exclude list moves the retest pick to the next oldest entry
+=== R2 the exclude list moves the retest pick to the next oldest entry ===
+
+stdout | schedule-tests/daily-pick-retest.test.ts > daily pick retest > R3 the job accepts reason=retest at the high-use guard and still refuses any other reason
+=== R3 the job accepts reason=retest at the high-use guard and still refuses any other reason ===
+
+stdout | schedule-tests/daily-pick-retest.test.ts > daily pick retest > R4 a gone oldest entry is skipped for the next oldest entry
+=== R4 a gone oldest entry is skipped for the next oldest entry ===
+
+stdout | schedule-tests/daily-pick-retest.test.ts > daily pick retest > R4 an unservable oldest entry is skipped for the next oldest entry
+=== R4 an unservable oldest entry is skipped for the next oldest entry ===
+
+stdout | schedule-tests/daily-pick-retest.test.ts > daily pick retest > R4 an unpriced oldest entry is skipped for the next oldest entry
+=== R4 an unpriced oldest entry is skipped for the next oldest entry ===
+
+stdout | schedule-tests/daily-pick-retest.test.ts > daily pick retest > R4 a this-week oldest entry is skipped for the next oldest entry
+=== R4 a this-week oldest entry is skipped for the next oldest entry ===
+
+stdout | schedule-tests/daily-pick-retest.test.ts > daily pick retest > R5 a paid oldest entry is skipped for the next oldest free entry
+=== R5 a paid oldest entry is skipped for the next oldest free entry ===
+
+stdout | schedule-tests/daily-pick-retest.test.ts > daily pick retest > R6 an excluded-or-paid board keeps the exit-3 skip
+=== R6 an excluded-or-paid board keeps the exit-3 skip ===
+
+stdout | schedule-tests/daily-pick-retest.test.ts
+PASS: R1 an empty pick returns the oldest board entry with reason=retest
+PASS: R2 the exclude list moves the retest pick to the next oldest entry
+PASS: R3 the job accepts reason=retest at the high-use guard and still refuses any other reason
+FAIL: R4 a gone oldest entry is skipped for the next oldest entry: retest refill: the gone entry must stay out of the pick: expected 'retest-old-model' to be 'retest-mid-model' // Object.is equality
+FAIL: R4 an unservable oldest entry is skipped for the next oldest entry: retest refill: the unservable entry must stay out of the pick: expected 'retest-old-model' to be 'retest-mid-model' // Object.is equality
+FAIL: R4 an unpriced oldest entry is skipped for the next oldest entry: retest refill: the unpriced entry must stay out of the pick: expected 'retest-old-model' to be 'retest-mid-model' // Object.is equality
+FAIL: R4 a this-week oldest entry is skipped for the next oldest entry: retest refill: the this-week entry must stay out of the pick: expected 'retest-old-model' to be 'retest-mid-model' // Object.is equality
+FAIL: R5 a paid oldest entry is skipped for the next oldest free entry: retest refill: the paid entry must stay out of the pick: expected 'retest-old-model' to be 'retest-mid-model' // Object.is equality
+FAIL: R6 an excluded-or-paid board keeps the exit-3 skip: retest refill: a night with no eligible retest entry must exit 3
+DAILY_PICK date=2026-11-16 model=retest-old-model reason=retest last_test=2026-10-04 candidates=3 eligible=0 untested=0 group=3 new=no
+: expected +0 to be 3 // Object.is equality
+=== Total: 9 checks (PASS=3, FAIL=6) ===
+
+ ❯ schedule-tests/daily-pick-retest.test.ts (9 tests | 6 failed) 10236ms
+   ❯ daily pick retest (9)
+     ✓ R1 an empty pick returns the oldest board entry with reason=retest 707ms
+     ✓ R2 the exclude list moves the retest pick to the next oldest entry 669ms
+     ✓ R3 the job accepts reason=retest at the high-use guard and still refuses any other reason 4754ms
+     × R4 a gone oldest entry is skipped for the next oldest entry 681ms
+     × R4 an unservable oldest entry is skipped for the next oldest entry 672ms
+     × R4 an unpriced oldest entry is skipped for the next oldest entry 684ms
+     × R4 a this-week oldest entry is skipped for the next oldest entry 664ms
+     × R5 a paid oldest entry is skipped for the next oldest free entry 680ms
+     × R6 an excluded-or-paid board keeps the exit-3 skip 721ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  schedule-tests/daily-pick-retest.test.ts > daily pick retest > R4 a gone oldest entry is skipped for the next oldest entry
+AssertionError: retest refill: the gone entry must stay out of the pick: expected 'retest-old-model' to be 'retest-mid-model' // Object.is equality
+
+Expected: "retest-mid-model"
+Received: "retest-old-model"
+
+ ❯ schedule-tests/daily-pick-retest.test.ts:261:83
+    259|         .toContain(OLD_MODEL);
+    260|       expect(result.status, `${RETEST}: the retest pick must exit 0\n$…
+    261|       expect(output.model, `${RETEST}: the gone entry must stay out of…
+       |                                                                                   ^
+    262|       expect(output.reason, `${RETEST}: the reason must be retest`).to…
+    263|       expect(result.stdout, `${RETEST}: the output must carry the next…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯
+
+ FAIL  schedule-tests/daily-pick-retest.test.ts > daily pick retest > R4 an unservable oldest entry is skipped for the next oldest entry
+AssertionError: retest refill: the unservable entry must stay out of the pick: expected 'retest-old-model' to be 'retest-mid-model' // Object.is equality
+
+Expected: "retest-mid-model"
+Received: "retest-old-model"
+
+ ❯ schedule-tests/daily-pick-retest.test.ts:285:89
+    283|         .toContain(OLD_MODEL);
+    284|       expect(result.status, `${RETEST}: the retest pick must exit 0\n$…
+    285|       expect(output.model, `${RETEST}: the unservable entry must stay …
+       |                                                                                         ^
+    286|       expect(output.reason, `${RETEST}: the reason must be retest`).to…
+    287|       pass("R4 an unservable oldest entry is skipped for the next olde…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/6]⎯
+
+ FAIL  schedule-tests/daily-pick-retest.test.ts > daily pick retest > R4 an unpriced oldest entry is skipped for the next oldest entry
+AssertionError: retest refill: the unpriced entry must stay out of the pick: expected 'retest-old-model' to be 'retest-mid-model' // Object.is equality
+
+Expected: "retest-mid-model"
+Received: "retest-old-model"
+
+ ❯ schedule-tests/daily-pick-retest.test.ts:310:87
+    308|         .toContain(OLD_MODEL);
+    309|       expect(result.status, `${RETEST}: the retest pick must exit 0\n$…
+    310|       expect(output.model, `${RETEST}: the unpriced entry must stay ou…
+       |                                                                                       ^
+    311|       expect(output.reason, `${RETEST}: the reason must be retest`).to…
+    312|       pass("R4 an unpriced oldest entry is skipped for the next oldest…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/6]⎯
+
+ FAIL  schedule-tests/daily-pick-retest.test.ts > daily pick retest > R4 a this-week oldest entry is skipped for the next oldest entry
+AssertionError: retest refill: the this-week entry must stay out of the pick: expected 'retest-old-model' to be 'retest-mid-model' // Object.is equality
+
+Expected: "retest-mid-model"
+Received: "retest-old-model"
+
+ ❯ schedule-tests/daily-pick-retest.test.ts:333:88
+    331|         .toContain(OLD_MODEL);
+    332|       expect(result.status, `${RETEST}: the retest pick must exit 0\n$…
+    333|       expect(output.model, `${RETEST}: the this-week entry must stay o…
+       |                                                                                        ^
+    334|       expect(output.reason, `${RETEST}: the reason must be retest`).to…
+    335|       pass("R4 a this-week oldest entry is skipped for the next oldest…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/6]⎯
+
+ FAIL  schedule-tests/daily-pick-retest.test.ts > daily pick retest > R5 a paid oldest entry is skipped for the next oldest free entry
+AssertionError: retest refill: the paid entry must stay out of the pick: expected 'retest-old-model' to be 'retest-mid-model' // Object.is equality
+
+Expected: "retest-mid-model"
+Received: "retest-old-model"
+
+ ❯ schedule-tests/daily-pick-retest.test.ts:355:83
+    353|       expect(result.status, `${RETEST}: the retest pick must exit 0\n$…
+    354|       const output = JSON.parse(result.stdout) as { model: string | nu…
+    355|       expect(output.model, `${RETEST}: the paid entry must stay out of…
+       |                                                                                   ^
+    356|       expect(output.reason, `${RETEST}: the reason must be retest`).to…
+    357|       expect(result.stdout, `${RETEST}: the output must carry the free…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/6]⎯
+
+ FAIL  schedule-tests/daily-pick-retest.test.ts > daily pick retest > R6 an excluded-or-paid board keeps the exit-3 skip
+AssertionError: retest refill: a night with no eligible retest entry must exit 3
+DAILY_PICK date=2026-11-16 model=retest-old-model reason=retest last_test=2026-10-04 candidates=3 eligible=0 untested=0 group=3 new=no
+: expected +0 to be 3 // Object.is equality
+
+- Expected
++ Received
+
+- 3
++ 0
+
+ ❯ schedule-tests/daily-pick-retest.test.ts:377:111
+    375|       const result = runTs(f);
+    376|       expect(result.error, `${RETEST}: the TypeScript picker must run`…
+    377|       expect(result.status, `${RETEST}: a night with no eligible retes…
+       |                                                                                                               ^
+    378|       const output = JSON.parse(result.stdout) as { model: string | nu…
+    379|       expect(output.model, `${RETEST}: the output must name no model`)…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/6]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  6 failed | 3 passed (9)
+   Start at  12:28:30
+   Duration  10.36s (tests 100%)
+
+JSON report written to /home/daniebo/Desktop/lending-desk-bench/harness/results.json

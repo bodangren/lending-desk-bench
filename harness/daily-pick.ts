@@ -44,6 +44,12 @@ function byteOrder(a: string, b: string): number {
   return a < b ? -1 : a > b ? 1 : 0;
 }
 
+// go-cost.ts reads each rate with num(), which maps a missing or non-finite
+// value to zero. The retest uses the same read to name a free route.
+function rateValue(value: unknown): number {
+  return typeof value === "number" && Number.isFinite(value) ? value : 0;
+}
+
 function fault(reason: string): never {
   console.error(`daily-pick: ${reason}`);
   process.exit(2);
@@ -161,20 +167,27 @@ function loadBoard(value: string | undefined): Board | null {
 }
 
 // The refill path of task 2.3: when the high-use pick is empty, re-test the
-// oldest board entry the caller did not exclude. The board run ids give the
-// entry date, and an authoritative day record wins. No widen or eligibility
-// rule applies here; a missing, empty, or fully excluded board keeps the skip.
+// oldest board entry that survives the selector's own exclusions and has a
+// free price record. The board run ids give the entry date, and an
+// authoritative day record wins. No widen, policy, or quota rule applies here.
+// A missing, empty, or fully blocked board keeps the skip.
 function oldestBoardEntry(
-  board: Board | null, provider: string, excluded: Set<string>, last: Map<string, string>,
+  board: Board | null, provider: string, last: Map<string, string>,
+  models: GoPricing["models"], blocked: Set<string>,
 ): { model: string; route: string; date: string } | null {
   if (board === null) return null;
   const rows: Array<{ model: string; route: string; date: string }> = [];
   for (const [model, entry] of board.entries) {
-    if (excluded.has(model)) continue;
+    if (blocked.has(model)) continue;
     const date = last.get(model) ?? entry.date;
     // An entry with no published run id has no last test date, so it cannot
     // be re-tested. The old empty-pick skip still applies to such a board.
     if (date === "0000-00-00") continue;
+    const spec = models[model];
+    if (spec === undefined || !isRecord(spec.rates)) continue;
+    const rates = spec.rates;
+    if (rateValue(rates.input) !== 0 || rateValue(rates.output) !== 0
+      || rateValue(rates.cacheRead) !== 0 || rateValue(rates.cacheWrite) !== 0) continue;
     rows.push({ model, route: entry.route ?? `${provider}/${model}`, date });
   }
   rows.sort((a, b) => {
@@ -490,7 +503,10 @@ function selection(args: Args): never {
   }));
 
   const pick = eligible[0] ?? null;
-  const retest = pick === null ? oldestBoardEntry(board, provider, excluded, last) : null;
+  // The retest may not use a model the selector already set aside. The same
+  // four sets that appear in the JSON output drive this filter.
+  const blocked = new Set([...excluded, ...unpriced, ...gone, ...unservable, ...thisWeek]);
+  const retest = pick === null ? oldestBoardEntry(board, provider, last, models, blocked) : null;
   const selected = pick ?? retest?.model ?? null;
   const reason = pick !== null
     ? (last.has(pick) ? "stalest" : "untested")

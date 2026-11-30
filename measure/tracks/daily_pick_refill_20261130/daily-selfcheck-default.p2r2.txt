@@ -1,0 +1,15 @@
+heavy-run: lock wait over 600 s — priority p2 — holder PID 2455630: flock -n -E 201 /home/daniebo/Desktop/primary-parity-progress/heavy.lock.1 /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh --locked -c timeout -k 30 1800 node_modules/.bin/vitest run tests/games/magic-defense tests/apk3d/pack-bindings.test.ts tests/apk3d/budget.test.ts --maxWorkers=1 
+
+ RUN  v5.1.2 /home/daniebo/Desktop/lending-desk-bench/harness
+
+ ✓ schedule-tests/daily-selfcheck-default.test.ts (2 tests) 5444ms
+   ✓ the self-check of the daily job of FR-9 (2)
+     ✓ gives each batch the logic self-check when the caller sets no value 2693ms
+     ✓ keeps the self-check of an explicit caller value 2750ms
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  12:54:58
+   Duration  5.56s (tests 100%)
+
+JSON report written to /home/daniebo/Desktop/lending-desk-bench/harness/results.json

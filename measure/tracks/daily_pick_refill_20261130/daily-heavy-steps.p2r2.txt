@@ -1,0 +1,125 @@
+
+ RUN  v5.1.2 /home/daniebo/Desktop/lending-desk-bench/harness
+
+stdout | schedule-tests/daily-heavy-steps.test.ts > the D24 heavy steps > H1 the batch self-check and canary use the heavy seam
+=== H1 the batch self-check and canary use the heavy seam ===
+
+stdout | schedule-tests/daily-heavy-steps.test.ts > the D24 heavy steps > H2 the batch self-check failure names the heavy-run exit code
+=== H2 the batch self-check failure names the heavy-run exit code ===
+
+stdout | schedule-tests/daily-heavy-steps.test.ts > the D24 heavy steps > H3 the batch canary failure names the heavy-run exit code
+=== H3 the batch canary failure names the heavy-run exit code ===
+
+stdout | schedule-tests/daily-heavy-steps.test.ts > the D24 heavy steps > H4 the batch memory gate waits and then skips the candidate
+=== H4 the batch memory gate waits and then skips the candidate ===
+
+stdout | schedule-tests/daily-heavy-steps.test.ts > the D24 heavy steps > H5 each candidate grading step uses heavy-run and the agent step stays outside
+=== H5 each candidate grading step uses heavy-run and the agent step stays outside ===
+
+stdout | schedule-tests/daily-heavy-steps.test.ts > the D24 heavy steps > H6 a heavy grading failure keeps the grade exit code
+=== H6 a heavy grading failure keeps the grade exit code ===
+
+stdout | schedule-tests/daily-heavy-steps.test.ts > the D24 heavy steps > H7 light paths do not call heavy-run
+=== H7 light paths do not call heavy-run ===
+
+stdout | schedule-tests/daily-heavy-steps.test.ts
+PASS: H1 the batch self-check and canary use the heavy seam
+PASS: H2 the batch self-check failure names the heavy-run exit code
+PASS: H3 the batch canary failure names the heavy-run exit code
+PASS: H4 the batch memory gate waits and then skips the candidate
+FAIL: H5 each candidate grading step uses heavy-run and the agent step stays outside: the first grading step must pass
+
+/tmp/opencode/daily-heavy-steps-YQzlNC/repo/harness/run.sh: line 26: /tmp/opencode/daily-heavy-steps-YQzlNC/repo/harness/ark-provider.sh: No such file or directory
+: expected 1 to be +0 // Object.is equality
+FAIL: H6 a heavy grading failure keeps the grade exit code: a heavy grading failure must keep exit 124: expected 1 to be 124 // Object.is equality
+FAIL: H7 light paths do not call heavy-run: the light runner must pass
+
+/tmp/opencode/daily-heavy-steps-nezRu5/repo/harness/run.sh: line 26: /tmp/opencode/daily-heavy-steps-nezRu5/repo/harness/ark-provider.sh: No such file or directory
+: expected 1 to be +0 // Object.is equality
+=== Total: 7 checks (PASS=4, FAIL=3) ===
+
+ ❯ schedule-tests/daily-heavy-steps.test.ts (7 tests | 3 failed) 10857ms
+   ❯ the D24 heavy steps (7)
+     ✓ H1 the batch self-check and canary use the heavy seam 2127ms
+     ✓ H2 the batch self-check failure names the heavy-run exit code 1957ms
+     ✓ H3 the batch canary failure names the heavy-run exit code 1567ms
+     ✓ H4 the batch memory gate waits and then skips the candidate 3583ms
+     × H5 each candidate grading step uses heavy-run and the agent step stays outside 20ms
+     × H6 a heavy grading failure keeps the grade exit code 9ms
+     × H7 light paths do not call heavy-run 1591ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  schedule-tests/daily-heavy-steps.test.ts > the D24 heavy steps > H5 each candidate grading step uses heavy-run and the agent step stays outside
+AssertionError: the first grading step must pass
+
+/tmp/opencode/daily-heavy-steps-YQzlNC/repo/harness/run.sh: line 26: /tmp/opencode/daily-heavy-steps-YQzlNC/repo/harness/ark-provider.sh: No such file or directory
+: expected 1 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 1
+
+ ❯ schedule-tests/daily-heavy-steps.test.ts:360:96
+    358|     const first = runRunner(f, `a-${MODEL}-${WEEK}-r1`, { BENCH_HEAVY:…
+    359|     const second = runRunner(f, `b-${MODEL}-${WEEK}-r1`, { BENCH_HEAVY…
+    360|     expect(first.status, `the first grading step must pass\n${first.st…
+       |                                                                                                ^
+    361|     expect(second.status, `the second grading step must pass\n${second…
+    362|     const calls = heavyCalls(f);
+ ❯ schedule-tests/daily-heavy-steps.test.ts:42:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  schedule-tests/daily-heavy-steps.test.ts > the D24 heavy steps > H6 a heavy grading failure keeps the grade exit code
+AssertionError: a heavy grading failure must keep exit 124: expected 1 to be 124 // Object.is equality
+
+- Expected
++ Received
+
+- 124
++ 1
+
+ ❯ schedule-tests/daily-heavy-steps.test.ts:381:73
+    379|       BENCH_HEAVY: f.heavy, HEAVY_FAIL_MATCH: "grade.sh", HEAVY_FAIL_C…
+    380|     });
+    381|     expect(result.status, "a heavy grading failure must keep exit 124"…
+       |                                                                         ^
+    382|     expect(heavyCalls(f), "the grading step must use heavy-run").toHav…
+    383|   });
+ ❯ schedule-tests/daily-heavy-steps.test.ts:42:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  schedule-tests/daily-heavy-steps.test.ts > the D24 heavy steps > H7 light paths do not call heavy-run
+AssertionError: the light runner must pass
+
+/tmp/opencode/daily-heavy-steps-nezRu5/repo/harness/run.sh: line 26: /tmp/opencode/daily-heavy-steps-nezRu5/repo/harness/ark-provider.sh: No such file or directory
+: expected 1 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 1
+
+ ❯ schedule-tests/daily-heavy-steps.test.ts:399:93
+    397|     chmodSync(runnerPath, 0o755);
+    398|     const runner = runRunner(f, `a-${MODEL}-${WEEK}-r1`);
+    399|     expect(runner.status, `the light runner must pass\n${runner.stdout…
+       |                                                                                             ^
+    400|     expect(heavyCalls(f), "the light runner must not call heavy-run").…
+    401|   });
+ ❯ schedule-tests/daily-heavy-steps.test.ts:42:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 4 passed (7)
+   Start at  12:31:31
+   Duration  10.97s (tests 100%)
+
+JSON report written to /home/daniebo/Desktop/lending-desk-bench/harness/results.json

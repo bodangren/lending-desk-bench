@@ -1,0 +1,60 @@
+
+ RUN  v5.1.2 /home/daniebo/Desktop/lending-desk-bench/harness
+
+stdout | schedule-tests/daily-pick-retest.test.ts > daily pick retest > R1 an empty pick returns the oldest board entry with reason=retest
+=== R1 an empty pick returns the oldest board entry with reason=retest ===
+
+stdout | schedule-tests/daily-pick-retest.test.ts > daily pick retest > R2 the exclude list moves the retest pick to the next oldest entry
+=== R2 the exclude list moves the retest pick to the next oldest entry ===
+
+stdout | schedule-tests/daily-pick-retest.test.ts > daily pick retest > R3 the job accepts reason=retest at the high-use guard and still refuses any other reason
+=== R3 the job accepts reason=retest at the high-use guard and still refuses any other reason ===
+
+stdout | schedule-tests/daily-pick-retest.test.ts > daily pick retest > R4 a gone oldest entry is skipped for the next oldest entry
+=== R4 a gone oldest entry is skipped for the next oldest entry ===
+
+stdout | schedule-tests/daily-pick-retest.test.ts > daily pick retest > R4 an unservable oldest entry is skipped for the next oldest entry
+=== R4 an unservable oldest entry is skipped for the next oldest entry ===
+
+stdout | schedule-tests/daily-pick-retest.test.ts > daily pick retest > R4 an unpriced oldest entry is skipped for the next oldest entry
+=== R4 an unpriced oldest entry is skipped for the next oldest entry ===
+
+stdout | schedule-tests/daily-pick-retest.test.ts > daily pick retest > R4 a this-week oldest entry is skipped for the next oldest entry
+=== R4 a this-week oldest entry is skipped for the next oldest entry ===
+
+stdout | schedule-tests/daily-pick-retest.test.ts > daily pick retest > R5 a paid oldest entry is skipped for the next oldest free entry
+=== R5 a paid oldest entry is skipped for the next oldest free entry ===
+
+stdout | schedule-tests/daily-pick-retest.test.ts > daily pick retest > R6 an excluded-or-paid board keeps the exit-3 skip
+=== R6 an excluded-or-paid board keeps the exit-3 skip ===
+
+stdout | schedule-tests/daily-pick-retest.test.ts
+PASS: R1 an empty pick returns the oldest board entry with reason=retest
+PASS: R2 the exclude list moves the retest pick to the next oldest entry
+PASS: R3 the job accepts reason=retest at the high-use guard and still refuses any other reason
+PASS: R4 a gone oldest entry is skipped for the next oldest entry
+PASS: R4 an unservable oldest entry is skipped for the next oldest entry
+PASS: R4 an unpriced oldest entry is skipped for the next oldest entry
+PASS: R4 a this-week oldest entry is skipped for the next oldest entry
+PASS: R5 a paid oldest entry is skipped for the next oldest free entry
+PASS: R6 an excluded-or-paid board keeps the exit-3 skip
+=== Total: 9 checks (PASS=9, FAIL=0) ===
+
+ ✓ schedule-tests/daily-pick-retest.test.ts (9 tests) 10488ms
+   ✓ daily pick retest (9)
+     ✓ R1 an empty pick returns the oldest board entry with reason=retest 681ms
+     ✓ R2 the exclude list moves the retest pick to the next oldest entry 692ms
+     ✓ R3 the job accepts reason=retest at the high-use guard and still refuses any other reason 4874ms
+     ✓ R4 a gone oldest entry is skipped for the next oldest entry 706ms
+     ✓ R4 an unservable oldest entry is skipped for the next oldest entry 706ms
+     ✓ R4 an unpriced oldest entry is skipped for the next oldest entry 704ms
+     ✓ R4 a this-week oldest entry is skipped for the next oldest entry 697ms
+     ✓ R5 a paid oldest entry is skipped for the next oldest free entry 721ms
+     ✓ R6 an excluded-or-paid board keeps the exit-3 skip 704ms
+
+ Test Files  1 passed (1)
+      Tests  9 passed (9)
+   Start at  12:29:15
+   Duration  10.59s (tests 100%)
+
+JSON report written to /home/daniebo/Desktop/lending-desk-bench/harness/results.json
