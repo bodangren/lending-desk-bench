@@ -488,3 +488,8 @@ Source: `measure/runs/harness_audit/review-a-23cd701.json`.
 - F16: Plan wording needs correction for the rate explanation and the R1 to R6 edge cases. Evidence: `measure/runs/daily_pick_refill_20261130/review-a-61914cb.json`.
 - F17: The weekly set comes only from local run provenance, so a board-only week-49 singleton can be re-tested on December 2. The same result occurs at the phase base. Evidence: `review-a-1a12cc1.json` in the retest worktree.
 - Widen branch: see the Backlog line of `measure/tracks.md`. The plan and F1 to F5 review evidence stay in `measure/archive/daily_pick_refill_20261130/`.
+
+## 2026-11-30 rigor_a_h
+
+- RA-15: The parser meta test launches bundled Chromium; use the system Chrome channel. Evidence: `review-a-8356508.json` in the rigor worktree.
+- RA-8: `G.fresh` is a broad control; `force-static` removes the staff request context and the route answers 401 before any freshness assertion. Narrow the mutation while keeping authorization. Evidence: `review-a-8356508.json` in the rigor worktree.
