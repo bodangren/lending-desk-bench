@@ -86,13 +86,16 @@ function pickFixture(): PickFixture {
   return f;
 }
 
-type ListSpec = { id: string; rpm?: number; unlimited?: boolean; order?: number; supersededBy?: string };
+type ListSpec = { id: string; rpm?: number; unlimited?: boolean; order?: number; supersededBy?: string; paid?: boolean };
 
 function writeListPricing(f: PickFixture, specs: ListSpec[]): void {
   const models: Record<string, unknown> = {};
   for (const spec of specs) {
     const entry: Record<string, unknown> = { name: spec.id, api: "openai-completions", batch: true,
-      monthly_usage_usd: 15, rates: { input: 0.1, output: 0.2, cacheRead: 0, cacheWrite: 0 } };
+      monthly_usage_usd: 15,
+      rates: spec.paid
+        ? { input: 2.0, output: 6.0, cacheRead: 0.5, cacheWrite: 0 }
+        : { input: 0, output: 0, cacheRead: 0, cacheWrite: 0 } };
     if (spec.unlimited) entry.requests_unlimited = true;
     else entry.requests_per_month = spec.rpm ?? 0;
     if (spec.order !== undefined) entry.page_order = spec.order;
@@ -124,7 +127,26 @@ function writeRetestBoard(f: PickFixture, entries: Array<{ id: string; week: str
 
 function writeLive(f: PickFixture, ids: string[]): void {
   writeFileSync(f.catalog, JSON.stringify({ live: ids }));
-  writeFileSync(f.served, ids.map((id) => `opencode-go/${id}`).join("\n") + "\n");
+  writeServed(f, ids);
+}
+
+function writeServed(f: PickFixture, ids: string[]): void {
+  writeFileSync(f.served, ids.length ? ids.map((id) => `opencode-go/${id}`).join("\n") + "\n" : "");
+}
+
+// A run of the board model in the pick week, so the model lands in
+// excluded.this_week. The day record pins its last test date before the
+// board dates, so the entry stays the oldest while this_week excludes it.
+function plantPickRun(f: PickFixture, runId: string, model: string): void {
+  const artifacts = join(f.runs, runId, "artifacts");
+  mkdirSync(artifacts, { recursive: true });
+  writeFileSync(join(artifacts, "provenance.json"), JSON.stringify({
+    executor: { kind: "opencode" }, model: `opencode-go/${model}`, arm: "a", track: "build",
+  }));
+}
+
+function writeDayRecord(f: PickFixture, date: string, runIds: string[]): void {
+  writeFileSync(join(f.days, `${date}.json`), JSON.stringify({ date, run_ids: runIds }));
 }
 
 function baseEnv(f: PickFixture): Record<string, string> {
@@ -222,6 +244,147 @@ describe("daily pick retest", () => {
       rmSync(g.root, { recursive: true, force: true });
     }
   }, 120_000);
+
+  it("R4 a gone oldest entry is skipped for the next oldest entry", async () => {
+    console.log("=== R4 a gone oldest entry is skipped for the next oldest entry ===");
+    const f = pickFixture();
+    try {
+      writeLive(f, [MID_MODEL, NEW_MODEL]);
+      const result = runTs(f);
+      expect(result.error, `${RETEST}: the TypeScript picker must run`).toBe("");
+      const output = JSON.parse(result.stdout) as {
+        model: string | null; reason: string; excluded: { gone: string[] };
+      };
+      expect(output.excluded.gone, `${RETEST}: the oldest entry must sit in excluded.gone`)
+        .toContain(OLD_MODEL);
+      expect(result.status, `${RETEST}: the retest pick must exit 0\n${result.stderr}`).toBe(0);
+      expect(output.model, `${RETEST}: the gone entry must stay out of the pick`).toBe(MID_MODEL);
+      expect(output.reason, `${RETEST}: the reason must be retest`).toBe("retest");
+      expect(result.stdout, `${RETEST}: the output must carry the next oldest board route`)
+        .toContain(`opencode-go/${MID_MODEL}`);
+      pass("R4 a gone oldest entry is skipped for the next oldest entry");
+    } catch (error) {
+      fail("R4 a gone oldest entry is skipped for the next oldest entry", error);
+      throw error;
+    } finally { rmSync(f.root, { recursive: true, force: true }); }
+  });
+
+  it("R4 an unservable oldest entry is skipped for the next oldest entry", async () => {
+    console.log("=== R4 an unservable oldest entry is skipped for the next oldest entry ===");
+    const f = pickFixture();
+    try {
+      writeServed(f, [MID_MODEL, NEW_MODEL]);
+      const result = runTs(f);
+      expect(result.error, `${RETEST}: the TypeScript picker must run`).toBe("");
+      const output = JSON.parse(result.stdout) as {
+        model: string | null; reason: string; excluded: { unservable: string[] };
+      };
+      expect(output.excluded.unservable, `${RETEST}: the oldest entry must sit in excluded.unservable`)
+        .toContain(OLD_MODEL);
+      expect(result.status, `${RETEST}: the retest pick must exit 0\n${result.stderr}`).toBe(0);
+      expect(output.model, `${RETEST}: the unservable entry must stay out of the pick`).toBe(MID_MODEL);
+      expect(output.reason, `${RETEST}: the reason must be retest`).toBe("retest");
+      pass("R4 an unservable oldest entry is skipped for the next oldest entry");
+    } catch (error) {
+      fail("R4 an unservable oldest entry is skipped for the next oldest entry", error);
+      throw error;
+    } finally { rmSync(f.root, { recursive: true, force: true }); }
+  });
+
+  it("R4 an unpriced oldest entry is skipped for the next oldest entry", async () => {
+    console.log("=== R4 an unpriced oldest entry is skipped for the next oldest entry ===");
+    const f = pickFixture();
+    try {
+      writeListPricing(f, [
+        { id: MID_MODEL, rpm: 20000, order: 2 },
+        { id: NEW_MODEL, rpm: 15000, order: 3 },
+      ]);
+      const result = runTs(f);
+      expect(result.error, `${RETEST}: the TypeScript picker must run`).toBe("");
+      const output = JSON.parse(result.stdout) as {
+        model: string | null; reason: string; excluded: { unpriced: string[] };
+      };
+      expect(output.excluded.unpriced, `${RETEST}: the oldest entry must sit in excluded.unpriced`)
+        .toContain(OLD_MODEL);
+      expect(result.status, `${RETEST}: the retest pick must exit 0\n${result.stderr}`).toBe(0);
+      expect(output.model, `${RETEST}: the unpriced entry must stay out of the pick`).toBe(MID_MODEL);
+      expect(output.reason, `${RETEST}: the reason must be retest`).toBe("retest");
+      pass("R4 an unpriced oldest entry is skipped for the next oldest entry");
+    } catch (error) {
+      fail("R4 an unpriced oldest entry is skipped for the next oldest entry", error);
+      throw error;
+    } finally { rmSync(f.root, { recursive: true, force: true }); }
+  });
+
+  it("R4 a this-week oldest entry is skipped for the next oldest entry", async () => {
+    console.log("=== R4 a this-week oldest entry is skipped for the next oldest entry ===");
+    const f = pickFixture();
+    try {
+      plantPickRun(f, `a-${OLD_MODEL}-2026w47-r1`, OLD_MODEL);
+      writeDayRecord(f, "2026-10-01", [`a-${OLD_MODEL}-2026w47-r1`]);
+      const result = runTs(f);
+      expect(result.error, `${RETEST}: the TypeScript picker must run`).toBe("");
+      const output = JSON.parse(result.stdout) as {
+        model: string | null; reason: string; excluded: { this_week: string[] };
+      };
+      expect(output.excluded.this_week, `${RETEST}: the oldest entry must sit in excluded.this_week`)
+        .toContain(OLD_MODEL);
+      expect(result.status, `${RETEST}: the retest pick must exit 0\n${result.stderr}`).toBe(0);
+      expect(output.model, `${RETEST}: the this-week entry must stay out of the pick`).toBe(MID_MODEL);
+      expect(output.reason, `${RETEST}: the reason must be retest`).toBe("retest");
+      pass("R4 a this-week oldest entry is skipped for the next oldest entry");
+    } catch (error) {
+      fail("R4 a this-week oldest entry is skipped for the next oldest entry", error);
+      throw error;
+    } finally { rmSync(f.root, { recursive: true, force: true }); }
+  });
+
+  it("R5 a paid oldest entry is skipped for the next oldest free entry", async () => {
+    console.log("=== R5 a paid oldest entry is skipped for the next oldest free entry ===");
+    const f = pickFixture();
+    try {
+      writeListPricing(f, [
+        { id: OLD_MODEL, rpm: 30000, order: 1, paid: true },
+        { id: MID_MODEL, rpm: 20000, order: 2 },
+        { id: NEW_MODEL, rpm: 15000, order: 3 },
+      ]);
+      const result = runTs(f);
+      expect(result.error, `${RETEST}: the TypeScript picker must run`).toBe("");
+      expect(result.status, `${RETEST}: the retest pick must exit 0\n${result.stderr}`).toBe(0);
+      const output = JSON.parse(result.stdout) as { model: string | null; reason: string };
+      expect(output.model, `${RETEST}: the paid entry must stay out of the pick`).toBe(MID_MODEL);
+      expect(output.reason, `${RETEST}: the reason must be retest`).toBe("retest");
+      expect(result.stdout, `${RETEST}: the output must carry the free board route`)
+        .toContain(`opencode-go/${MID_MODEL}`);
+      pass("R5 a paid oldest entry is skipped for the next oldest free entry");
+    } catch (error) {
+      fail("R5 a paid oldest entry is skipped for the next oldest free entry", error);
+      throw error;
+    } finally { rmSync(f.root, { recursive: true, force: true }); }
+  });
+
+  it("R6 an excluded-or-paid board keeps the exit-3 skip", async () => {
+    console.log("=== R6 an excluded-or-paid board keeps the exit-3 skip ===");
+    const f = pickFixture();
+    try {
+      writeListPricing(f, [
+        { id: OLD_MODEL, rpm: 30000, order: 1, paid: true },
+        { id: MID_MODEL, rpm: 20000, order: 2, paid: true },
+        { id: NEW_MODEL, rpm: 15000, order: 3, paid: true },
+      ]);
+      const result = runTs(f);
+      expect(result.error, `${RETEST}: the TypeScript picker must run`).toBe("");
+      expect(result.status, `${RETEST}: a night with no eligible retest entry must exit 3\n${result.stderr}`).toBe(3);
+      const output = JSON.parse(result.stdout) as { model: string | null };
+      expect(output.model, `${RETEST}: the output must name no model`).toBeNull();
+      expect(labeled(result, "DAILY_PICK "), `${RETEST}: the DAILY_PICK line must name no model`)
+        .toContain("model=none");
+      pass("R6 an excluded-or-paid board keeps the exit-3 skip");
+    } catch (error) {
+      fail("R6 an excluded-or-paid board keeps the exit-3 skip", error);
+      throw error;
+    } finally { rmSync(f.root, { recursive: true, force: true }); }
+  });
 });
 
 // ---- Job fixtures (the daily-catchup C13 shape) -------------------------------
