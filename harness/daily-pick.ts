@@ -109,11 +109,21 @@ function requireDir(value: string | undefined, label: string, fallback: string):
 // The board file of spec D23: the ranked ids (`models[].id`) and the history
 // ids (`history.models[].id`). A board that does not exist yet counts as
 // empty, so the job can pass the file before the first publish (D23).
-type Board = { ranked: Set<string>; history: Set<string> };
+type BoardEntry = { route?: string; date: string };
+type Board = { ranked: Set<string>; history: Set<string>; entries: Map<string, BoardEntry> };
+
+// The date of a published run id: the Sunday of its ISO week, else the zero
+// date. The board holds run ids in `repeats.runs` and in `sources`.
+function publishedRunDate(runId: string): string {
+  const token = WEEK_TOKEN.exec(runId);
+  return token ? sundayOfIsoWeek(`${token[1]}w${token[2]}`) : "0000-00-00";
+}
 
 function loadBoard(value: string | undefined): Board | null {
   if (value === undefined || value === "") return null;
-  const board: Board = { ranked: new Set<string>(), history: new Set<string>() };
+  const board: Board = {
+    ranked: new Set<string>(), history: new Set<string>(), entries: new Map<string, BoardEntry>(),
+  };
   if (!existsSync(value)) return board;
   let parsed: unknown;
   try {
@@ -124,7 +134,23 @@ function loadBoard(value: string | undefined): Board | null {
   if (!isRecord(parsed)) return board;
   const ranked = Array.isArray(parsed.models) ? parsed.models : [];
   for (const entry of ranked) {
-    if (isRecord(entry) && typeof entry.id === "string") board.ranked.add(entry.id);
+    if (!isRecord(entry) || typeof entry.id !== "string") continue;
+    const id = entry.id;
+    board.ranked.add(id);
+    let date = "0000-00-00";
+    const repeats = isRecord(entry.repeats) ? entry.repeats.runs : undefined;
+    for (const run of Array.isArray(repeats) ? repeats : []) {
+      if (typeof run === "string" && publishedRunDate(run) > date) date = publishedRunDate(run);
+    }
+    if (isRecord(entry.sources)) {
+      for (const source of Object.values(entry.sources)) {
+        if (typeof source === "string" && publishedRunDate(source) > date) date = publishedRunDate(source);
+      }
+    }
+    board.entries.set(id, {
+      route: typeof entry.provider_model === "string" ? entry.provider_model : undefined,
+      date,
+    });
   }
   const history = isRecord(parsed.history) ? parsed.history.models : undefined;
   const historyModels = Array.isArray(history) ? history : [];
@@ -132,6 +158,30 @@ function loadBoard(value: string | undefined): Board | null {
     if (isRecord(entry) && typeof entry.id === "string") board.history.add(entry.id);
   }
   return board;
+}
+
+// The refill path of task 2.3: when the high-use pick is empty, re-test the
+// oldest board entry the caller did not exclude. The board run ids give the
+// entry date, and an authoritative day record wins. No widen or eligibility
+// rule applies here; a missing, empty, or fully excluded board keeps the skip.
+function oldestBoardEntry(
+  board: Board | null, provider: string, excluded: Set<string>, last: Map<string, string>,
+): { model: string; route: string; date: string } | null {
+  if (board === null) return null;
+  const rows: Array<{ model: string; route: string; date: string }> = [];
+  for (const [model, entry] of board.entries) {
+    if (excluded.has(model)) continue;
+    const date = last.get(model) ?? entry.date;
+    // An entry with no published run id has no last test date, so it cannot
+    // be re-tested. The old empty-pick skip still applies to such a board.
+    if (date === "0000-00-00") continue;
+    rows.push({ model, route: entry.route ?? `${provider}/${model}`, date });
+  }
+  rows.sort((a, b) => {
+    if (a.date !== b.date) return a.date < b.date ? -1 : 1;
+    return byteOrder(a.model, b.model);
+  });
+  return rows[0] ?? null;
 }
 
 type DayRecord = { date: string; model?: string; run_ids: string[] };
@@ -440,18 +490,23 @@ function selection(args: Args): never {
   }));
 
   const pick = eligible[0] ?? null;
-  const reason = pick === null ? "none" : last.has(pick) ? "stalest" : "untested";
-  const group = pick === null || board === null
+  const retest = pick === null ? oldestBoardEntry(board, provider, excluded, last) : null;
+  const selected = pick ?? retest?.model ?? null;
+  const reason = pick !== null
+    ? (last.has(pick) ? "stalest" : "untested")
+    : retest !== null ? "retest" : "none";
+  const lastTest = retest !== null ? retest.date : pick !== null ? last.get(pick) ?? null : null;
+  const group = selected === null || board === null
     ? 0
-    : board.ranked.has(pick) ? 3 : board.history.has(pick) ? 2 : 1;
+    : board.ranked.has(selected) ? 3 : board.history.has(selected) ? 2 : 1;
   const isNew = group === 1 || group === 2;
   const output: Record<string, unknown> = {
     schema: 1,
     date,
     week,
-    model: pick,
+    model: selected,
     reason,
-    last_test: pick === null ? null : last.get(pick) ?? null,
+    last_test: lastTest,
     counts: { live: live.length, candidates: candidates.length, eligible: eligible.length, untested: untested.length },
     excluded: { unpriced, gone, unservable, this_week: thisWeek },
     order,
@@ -460,15 +515,16 @@ function selection(args: Args): never {
     output.group = group;
     output.new = isNew;
   }
+  if (retest !== null) output.route = retest.route;
   console.log(JSON.stringify(output));
-  let line = `DAILY_PICK date=${date} model=${pick ?? "none"} reason=${reason}`
-    + ` last_test=${output.last_test ?? "none"} candidates=${candidates.length}`
+  let line = `DAILY_PICK date=${date} model=${selected ?? "none"} reason=${reason}`
+    + ` last_test=${lastTest ?? "none"} candidates=${candidates.length}`
     + ` eligible=${eligible.length} untested=${untested.length}`;
-  if (board !== null && pick !== null) {
+  if (board !== null && selected !== null) {
     line += ` group=${group} new=${isNew ? "yes" : "no"}`;
   }
   console.error(line);
-  process.exit(pick === null ? 3 : 0);
+  process.exit(selected === null ? 3 : 0);
 }
 
 function requireFile(value: string | undefined, label: string): string {

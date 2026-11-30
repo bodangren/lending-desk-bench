@@ -1,0 +1,122 @@
+
+ RUN  v5.1.2 /home/daniebo/Desktop/lending-desk-bench/harness
+
+stdout | schedule-tests/daily-pick-retest.test.ts > daily pick retest > R1 an empty pick returns the oldest board entry with reason=retest
+=== R1 an empty pick returns the oldest board entry with reason=retest ===
+
+stdout | schedule-tests/daily-pick-retest.test.ts > daily pick retest > R2 the exclude list moves the retest pick to the next oldest entry
+=== R2 the exclude list moves the retest pick to the next oldest entry ===
+
+stdout | schedule-tests/daily-pick-retest.test.ts > daily pick retest > R3 the job accepts reason=retest at the high-use guard and still refuses any other reason
+=== R3 the job accepts reason=retest at the high-use guard and still refuses any other reason ===
+
+stdout | schedule-tests/daily-pick-retest.test.ts
+FAIL: R1 an empty pick returns the oldest board entry with reason=retest: retest refill: the retest pick must exit 0
+DAILY_PICK date=2026-11-16 model=none reason=none last_test=none candidates=3 eligible=0 untested=0
+: expected 3 to be +0 // Object.is equality
+FAIL: R2 the exclude list moves the retest pick to the next oldest entry: retest refill: the retest pick must exit 0
+DAILY_PICK date=2026-11-16 model=none reason=none last_test=none candidates=3 eligible=0 untested=0
+: expected 3 to be +0 // Object.is equality
+FAIL: R3 the job accepts reason=retest at the high-use guard and still refuses any other reason: retest refill: a retest pick must pass the high-use guard
+DAILY START 2026-11-30T11:41:59+07:00
+DAILY OPENCODE_HOME /tmp/opencode/daily-retest-UzZhyU/repo/.tmp/opencode-host-daily-1996403
+DAILY CATCHUP local=2026-11-16 run_day=no board=9 due=10
+DAILY HEAVY skipped: test
+DAILY SKIP not high-use: low-model
+DAILY END 2026-11-30T11:42:00+07:00
+OPENCODE_HOME CLEANUP stopped=0 path=/tmp/opencode/daily-retest-UzZhyU/repo/.tmp/opencode-host-daily-1996403
+DAILY NOTIFY lending-desk-daily SKIP 2026-11-16 exit=3: not high-use: low-model; publish=none rows=0 model=low-model new=yes board=9 due=10
+
+DAILY_PICK date=2026-11-16 model=low-model reason=retest last_test=none candidates=2 eligible=2 untested=1 group=1 new=yes
+: expected [ Array(1) ] to deeply equal []
+=== Total: 3 checks (PASS=0, FAIL=3) ===
+
+ ❯ schedule-tests/daily-pick-retest.test.ts (3 tests | 3 failed) 3540ms
+   ❯ daily pick retest (3)
+     × R1 an empty pick returns the oldest board entry with reason=retest 780ms
+     × R2 the exclude list moves the retest pick to the next oldest entry 731ms
+     × R3 the job accepts reason=retest at the high-use guard and still refuses any other reason 2027ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  schedule-tests/daily-pick-retest.test.ts > daily pick retest > R1 an empty pick returns the oldest board entry with reason=retest
+AssertionError: retest refill: the retest pick must exit 0
+DAILY_PICK date=2026-11-16 model=none reason=none last_test=none candidates=3 eligible=0 untested=0
+: expected 3 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 3
+
+ ❯ schedule-tests/daily-pick-retest.test.ts:158:89
+    156|       const result = runTs(f);
+    157|       expect(result.error, `${RETEST}: the TypeScript picker must run`…
+    158|       expect(result.status, `${RETEST}: the retest pick must exit 0\n$…
+       |                                                                                         ^
+    159|       const output = JSON.parse(result.stdout) as { model: string | nu…
+    160|       expect(output.model, `${RETEST}: the oldest board entry must be …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  schedule-tests/daily-pick-retest.test.ts > daily pick retest > R2 the exclude list moves the retest pick to the next oldest entry
+AssertionError: retest refill: the retest pick must exit 0
+DAILY_PICK date=2026-11-16 model=none reason=none last_test=none candidates=3 eligible=0 untested=0
+: expected 3 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 3
+
+ ❯ schedule-tests/daily-pick-retest.test.ts:179:89
+    177|       const result = runTs(f, [OLD_MODEL]);
+    178|       expect(result.error, `${RETEST}: the TypeScript picker must run`…
+    179|       expect(result.status, `${RETEST}: the retest pick must exit 0\n$…
+       |                                                                                         ^
+    180|       const output = JSON.parse(result.stdout) as { model: string | nu…
+    181|       expect(output.model, `${RETEST}: the excluded entry must stay ou…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  schedule-tests/daily-pick-retest.test.ts > daily pick retest > R3 the job accepts reason=retest at the high-use guard and still refuses any other reason
+AssertionError: retest refill: a retest pick must pass the high-use guard
+DAILY START 2026-11-30T11:41:59+07:00
+DAILY OPENCODE_HOME /tmp/opencode/daily-retest-UzZhyU/repo/.tmp/opencode-host-daily-1996403
+DAILY CATCHUP local=2026-11-16 run_day=no board=9 due=10
+DAILY HEAVY skipped: test
+DAILY SKIP not high-use: low-model
+DAILY END 2026-11-30T11:42:00+07:00
+OPENCODE_HOME CLEANUP stopped=0 path=/tmp/opencode/daily-retest-UzZhyU/repo/.tmp/opencode-host-daily-1996403
+DAILY NOTIFY lending-desk-daily SKIP 2026-11-16 exit=3: not high-use: low-model; publish=none rows=0 model=low-model new=yes board=9 due=10
+
+DAILY_PICK date=2026-11-16 model=low-model reason=retest last_test=none candidates=2 eligible=2 untested=1 group=1 new=yes
+: expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "DAILY SKIP not high-use: low-model",
++ ]
+
+ ❯ schedule-tests/daily-pick-retest.test.ts:202:102
+    200|       const retest = runJob(f, { env: { PICK_MODEL: LOW_MODEL, PICK_RE…
+    201|       expect(lines(retest, "DAILY SKIP ").filter(line => line.startsWi…
+    202|         `${RETEST}: a retest pick must pass the high-use guard\n${rete…
+       |                                                                                                      ^
+    203|       expect(retest.status, `${RETEST}: a retest night must run\n${ret…
+    204|       expect(batchCalls(f).map(call => call.track), `${RETEST}: a rete…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed (3)
+   Start at  11:41:58
+   Duration  3.66s (tests 99%)
+
+JSON report written to /home/daniebo/Desktop/lending-desk-bench/harness/results.json

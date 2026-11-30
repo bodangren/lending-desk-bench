@@ -1,0 +1,18 @@
+
+ RUN  v5.1.2 /home/daniebo/Desktop/lending-desk-bench/harness
+
+ ✓ schedule-tests/ingest.test.ts (26 tests) 13872ms
+   ✓ daily real-world ingest (26)
+     ✓ writes the trio with the pinned schema and metric values 366ms
+     ✓ keeps a skipped route out of the public files 347ms
+     ✓ --no-commit writes the guide and leaves git HEAD unchanged 3459ms
+     ✓ --no-commit succeeds when every outcome row is skipped 3117ms
+     ✓ resolves every path when called by absolute path from an empty cwd 3315ms
+     ✓ refuses relative path overrides with a fixed diagnostic 647ms
+
+ Test Files  1 passed (1)
+      Tests  26 passed (26)
+   Start at  12:00:04
+   Duration  14.11s (tests 100%)
+
+JSON report written to /home/daniebo/Desktop/lending-desk-bench/harness/results.json

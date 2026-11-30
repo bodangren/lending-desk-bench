@@ -869,6 +869,9 @@ process.stdout.write(String(JSON.parse(require("node:fs").readFileSync(process.a
   NEW_FLAG="$(node -e '
 process.stdout.write(JSON.parse(require("node:fs").readFileSync(process.argv[1], "utf8")).new === true ? "yes" : "no");
 ' "$PICK_OUT")"
+  PICK_REASON="$(node -e '
+process.stdout.write(String(JSON.parse(require("node:fs").readFileSync(process.argv[1], "utf8")).reason ?? ""));
+' "$PICK_OUT")"
   if [ -z "$MODEL" ]; then
     daily_fail "pick: the selector returned no model with exit 0"
     exit 2
@@ -893,7 +896,7 @@ process.stdout.write(JSON.parse(require("node:fs").readFileSync(process.argv[1],
     fi
     # D26: the chosen model must be on the pick list. The job never falls back
     # to a model outside the list.
-    if ! model_on_list "$MODEL"; then
+    if [ "$PICK_REASON" != "retest" ] && ! model_on_list "$MODEL"; then
       echo "DAILY SKIP not high-use: $MODEL"
       SKIP_REASON="not high-use: $MODEL"
       echo "DAILY END $(date -Is)"

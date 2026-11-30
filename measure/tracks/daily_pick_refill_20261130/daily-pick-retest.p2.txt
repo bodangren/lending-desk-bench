@@ -1,0 +1,30 @@
+
+ RUN  v5.1.2 /home/daniebo/Desktop/lending-desk-bench/harness
+
+stdout | schedule-tests/daily-pick-retest.test.ts > daily pick retest > R1 an empty pick returns the oldest board entry with reason=retest
+=== R1 an empty pick returns the oldest board entry with reason=retest ===
+
+stdout | schedule-tests/daily-pick-retest.test.ts > daily pick retest > R2 the exclude list moves the retest pick to the next oldest entry
+=== R2 the exclude list moves the retest pick to the next oldest entry ===
+
+stdout | schedule-tests/daily-pick-retest.test.ts > daily pick retest > R3 the job accepts reason=retest at the high-use guard and still refuses any other reason
+=== R3 the job accepts reason=retest at the high-use guard and still refuses any other reason ===
+
+stdout | schedule-tests/daily-pick-retest.test.ts
+PASS: R1 an empty pick returns the oldest board entry with reason=retest
+PASS: R2 the exclude list moves the retest pick to the next oldest entry
+PASS: R3 the job accepts reason=retest at the high-use guard and still refuses any other reason
+=== Total: 3 checks (PASS=3, FAIL=0) ===
+
+ ✓ schedule-tests/daily-pick-retest.test.ts (3 tests) 5711ms
+   ✓ daily pick retest (3)
+     ✓ R1 an empty pick returns the oldest board entry with reason=retest 690ms
+     ✓ R2 the exclude list moves the retest pick to the next oldest entry 673ms
+     ✓ R3 the job accepts reason=retest at the high-use guard and still refuses any other reason 4344ms
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  12:01:55
+   Duration  5.82s (tests 100%)
+
+JSON report written to /home/daniebo/Desktop/lending-desk-bench/harness/results.json
