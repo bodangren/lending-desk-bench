@@ -593,8 +593,8 @@ describe("daily pick retest", () => {
     } finally { rmSync(f.root, { recursive: true, force: true }); }
   });
 
-  it("R9 a day record before the run week Sunday sets that run date", async () => {
-    console.log("=== R9 a day record before the run week Sunday sets that run date ===");
+  it("R9 a day record dates its run id in the merge", async () => {
+    console.log("=== R9 a day record dates its run id in the merge ===");
     const f = pickFixture();
     try {
       writeListPricing(f, [
@@ -604,20 +604,32 @@ describe("daily pick retest", () => {
       writeLive(f, ["epsilon-model", "zeta-model"]);
       rmSync(f.board);
       writeRetestBoard(f, [
-        { id: "epsilon-model", week: "2026w43" },
+        { id: "epsilon-model", week: "2026w46" },
         { id: "zeta-model", week: "2026w44" },
       ]);
-      plantPickRun(f, "a-zeta-model-2026w44-r1", "zeta-model");
-      writeDayRecord(f, "2026-10-30", ["a-zeta-model-2026w44-r1"]);
+      // Incomplete local history: the only local run is an older week under
+      // a different run id. The day record names the board run id, which has
+      // no local run directory.
+      plantPickRun(f, "a-zeta-model-2026w40-r1", "zeta-model");
+      writeDayRecord(f, "2026-11-10", ["a-zeta-model-2026w44-r1"]);
       const result = runTs(f);
       expect(result.error, `${RETEST}: the TypeScript picker must run`).toBe("");
       expect(result.status, `${RETEST}: the retest pick must exit 0\n${result.stderr}`).toBe(0);
-      const output = JSON.parse(result.stdout) as { model: string | null; last_test: string | null };
+      const output = JSON.parse(result.stdout) as { model: string | null; reason: string; last_test: string | null };
       expect(output.model, `${RETEST}: the merged latest date must win`).toBe("zeta-model");
-      expect(output.last_test, `${RETEST}: the published week-44 date beats the day date`).toBe("2026-11-01");
-      pass("R9 a day record before the run week Sunday sets that run date");
+      expect(output.reason, `${RETEST}: the reason must be retest`).toBe("retest");
+      expect(output.last_test, `${RETEST}: the day date rules its run id`).toBe("2026-11-10");
+      // Without the day record the same run ids date to the week Sunday.
+      rmSync(join(f.days, "2026-11-10.json"));
+      const noRecord = runTs(f);
+      expect(noRecord.error, `${RETEST}: the TypeScript picker must run`).toBe("");
+      expect(noRecord.status, `${RETEST}: the retest pick must exit 0\n${noRecord.stderr}`).toBe(0);
+      const noRecordOutput = JSON.parse(noRecord.stdout) as { model: string | null; last_test: string | null };
+      expect(noRecordOutput.model, `${RETEST}: the pick must stay zeta-model`).toBe("zeta-model");
+      expect(noRecordOutput.last_test, `${RETEST}: the run dates to the Sunday of week 44`).toBe("2026-11-01");
+      pass("R9 a day record dates its run id in the merge");
     } catch (error) {
-      fail("R9 a day record before the run week Sunday sets that run date", error);
+      fail("R9 a day record dates its run id in the merge", error);
       throw error;
     } finally { rmSync(f.root, { recursive: true, force: true }); }
   });
