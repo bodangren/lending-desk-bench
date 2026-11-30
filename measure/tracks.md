@@ -2,8 +2,7 @@
 
 ## Tracks in progress
 
-- [~] **Track: Daily pick refill** — Status: in progress (PM 2026-11-30 10:45)
-  - *Link: [daily_pick_refill_20261130](./tracks/daily_pick_refill_20261130/)*
+- None (PM board 2026-11-30).
 
 ## All tracks
 
@@ -13,7 +12,6 @@
 | runs_tests_track_20261127 | Tests runs for glm-5.3-flash, kimi-k2.7-code, mimo-v2.6-flash, and qwen3.8-flash | Chore | shelved, waits for the Go month reset 2026-12-18 | 2026-11-27 |
 | runs_go_new_models_20261127 | Current runs for new Go models | Chore | shelved, not done (PM 2026-11-27) | 2026-11-27 |
 | rigor_a_h | Harder A–H criteria from interleavings, state sequences, and robustness variants | Feature | shelved, not done (review round limit, 2026-11-30) | 2026-10-25 |
-| daily_pick_refill_20261130 | Daily pick refill | Bug | in progress | 2026-11-30 |
 
 ## Backlog
 
@@ -21,7 +19,7 @@ These items have no date and no track yet.
 
 - **Replay track:** real past tasks with hidden tests (PM 2026-11-14, order item 7). No date.
 
-- Daily pick widen branch (PM 2026-11-30 10:45): widen the pick to the routes in ra-quota allowedRoutes and pins that are not on the board and reachable at no extra cost. Needs plan reachability, a policy refresh before each batch, and the cost rules. Open review findings F1 to F5 are in measure/tracks/daily_pick_refill_20261130/review-a-*.json. No date.
+- Daily pick widen branch (PM 2026-11-30 10:45): widen the pick to the routes in ra-quota allowedRoutes and pins that are not on the board and reachable at no extra cost. Needs plan reachability, a policy refresh before each batch, and the cost rules. Open review findings F1 to F5 are in measure/archive/daily_pick_refill_20261130/review-a-*.json. No date.
 
 ## Shelved Tracks
 
@@ -38,6 +36,10 @@ These items have no date and no track yet.
   - *Link: [rigor_a_h](./tracks/rigor_a_h/)*
 
 ## Archived Tracks
+
+- [x] **Track: Daily pick refill**
+  *Link: [daily_pick_refill_20261130](./archive/daily_pick_refill_20261130/)*
+  *When no untested high-use model is left, the daily pick re-tests the oldest free, served board entry.*
 
 - [x] **Track: Vitest 5.1 in the harness**
   *Link: [vitest_5_1_20261129](./archive/vitest_5_1_20261129/)*

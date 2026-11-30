@@ -1,0 +1,11 @@
+{
+  "id": "daily_pick_refill_20261130",
+  "title": "Daily pick refill",
+  "type": "Bug",
+  "status": "done",
+  "created": "2026-11-30",
+  "completed": "2026-11-30",
+  "actual_tasks": 11,
+  "description": "When no untested high-use model is left, the daily pick re-tests the oldest free, served board entry.",
+  "lane": "light"
+}
