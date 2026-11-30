@@ -479,3 +479,12 @@ Source: `measure/runs/harness_audit/review-a-23cd701.json`.
 ## 2026-11-29 bugfix_bench 6.5
 
 - `harness/provenance.ts` hashes untracked and ignored files in the suite folders; a stray file changes `suite_sha256` and marks every run stale (seen 2026-11-29, bugfix_bench 6.5).
+
+## 2026-11-30 daily_pick_refill
+
+- F13: The selector can report a route that differs from the route the batch serves; the batch uses the price-table provider. Evidence: `measure/runs/daily_pick_refill_20261130/review-a-61914cb.json`.
+- F14: The cron guard converts the reason with `String()`; compare the typed JSON value with `retest`. Evidence: `measure/runs/daily_pick_refill_20261130/review-a-61914cb.json`.
+- F15: A same-day restart of an off-list retest emits `reason=resume`, and the list guard refuses it. Evidence: `measure/runs/daily_pick_refill_20261130/review-a-61914cb.json`.
+- F16: Plan wording needs correction for the rate explanation and the R1 to R6 edge cases. Evidence: `measure/runs/daily_pick_refill_20261130/review-a-61914cb.json`.
+- F17: The weekly set comes only from local run provenance, so a board-only week-49 singleton can be re-tested on December 2. The same result occurs at the phase base. Evidence: `review-a-1a12cc1.json` in the retest worktree.
+- Widen branch: see the Backlog line of `measure/tracks.md`. The plan and F1 to F5 review evidence stay in `measure/archive/daily_pick_refill_20261130/`.
