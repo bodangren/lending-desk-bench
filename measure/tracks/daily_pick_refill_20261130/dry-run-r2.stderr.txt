@@ -1,0 +1,1 @@
+DAILY_PICK date=2026-12-01 model=hy4-flash-free reason=retest last_test=2026-11-29 candidates=1 eligible=0 untested=0 group=3 new=no route=opencode-go/hy4-flash-free

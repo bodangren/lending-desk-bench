@@ -1,0 +1,3 @@
+daily-publish-notice rc=1  Test Files  1 failed (1)       Tests  12 failed | 4 passed (16) 
+daily-schedule-green rc=1  Test Files  1 failed (1)       Tests  3 failed | 1 passed (4) 
+daily-schedule rc=1  Test Files  1 failed (1)       Tests  68 failed | 50 passed (118) 

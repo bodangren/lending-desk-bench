@@ -1,0 +1,468 @@
+
+ RUN  v5.1.2 /home/daniebo/Desktop/lending-desk-bench/harness
+
+stdout | schedule-tests/daily-publish-notice.test.ts > publish and notice > N1 zero-run guard stop: the job commits docs/ and pushes it
+=== N1 zero-run guard stop: the job commits docs/ and pushes it ===
+
+stdout | schedule-tests/daily-publish-notice.test.ts > publish and notice > N2 zero-run guard stop without a docs change: the job publishes nothing
+=== N2 zero-run guard stop without a docs change: the job publishes nothing ===
+
+stdout | schedule-tests/daily-publish-notice.test.ts > publish and notice > N3 a full day: the push carries the other local commit
+=== N3 a full day: the push carries the other local commit ===
+
+stdout | schedule-tests/daily-publish-notice.test.ts > publish and notice > N4 origin/main moved: the push fails and the remote stays unchanged
+=== N4 origin/main moved: the push fails and the remote stays unchanged ===
+
+stdout | schedule-tests/daily-publish-notice.test.ts > publish and notice > N5 failed fetch: the push fails and the commit stays local
+=== N5 failed fetch: the push fails and the commit stays local ===
+
+stdout | schedule-tests/daily-publish-notice.test.ts > publish and notice > N6 branch is not main: the job makes no commit and fails
+=== N6 branch is not main: the job makes no commit and fails ===
+
+stdout | schedule-tests/daily-publish-notice.test.ts > publish and notice > N7 publish and skip notice: the sink holds one line per run
+=== N7 publish and skip notice: the sink holds one line per run ===
+
+stdout | schedule-tests/daily-publish-notice.test.ts > publish and notice > N8 early failure: the job sends one FAIL line to the PM
+=== N8 early failure: the job sends one FAIL line to the PM ===
+
+stdout | schedule-tests/daily-publish-notice.test.ts > publish and notice > N9 failed notice: the job prints the failure and keeps its exit status
+=== N9 failed notice: the job prints the failure and keeps its exit status ===
+
+stdout | schedule-tests/daily-publish-notice.test.ts > publish and notice > N10 dry run: the job sends nothing
+=== N10 dry run: the job sends nothing ===
+
+stdout | schedule-tests/daily-publish-notice.test.ts > publish and notice > N11 test safety: the job never starts openchamber under a test
+=== N11 test safety: the job never starts openchamber under a test ===
+
+stdout | schedule-tests/daily-publish-notice.test.ts > publish and notice > N12 lock held: the job sends one SKIP line and exits 3
+=== N12 lock held: the job sends one SKIP line and exits 3 ===
+
+stdout | schedule-tests/daily-publish-notice.test.ts > publish and notice > N13 no eligible model: the job sends one SKIP line and exits 3
+=== N13 no eligible model: the job sends one SKIP line and exits 3 ===
+
+stdout | schedule-tests/daily-publish-notice.test.ts > publish and notice > N14 monthly 99.9: the day runs and exits 0
+=== N14 monthly 99.9: the day runs and exits 0 ===
+
+stdout | schedule-tests/daily-publish-notice.test.ts > publish and notice > N15 monthly 100: the day stops with the monthly reason
+=== N15 monthly 100: the day stops with the monthly reason ===
+
+stdout | schedule-tests/daily-publish-notice.test.ts > publish and notice > N16 weekly 80.0001: the day still stops with the weekly reason
+=== N16 weekly 80.0001: the day still stops with the weekly reason ===
+
+stdout | schedule-tests/daily-publish-notice.test.ts
+FAIL: N1 zero-run guard stop: the job commits docs/ and pushes it: D15 publish after a zero-run guard stop: the job must print the stop line: expected [] to deeply equal [ Array(1) ]
+FAIL: N2 zero-run guard stop without a docs change: the job publishes nothing: D19 exit codes: the guard stop must send one SKIP line: expected [ Array(1) ] to deeply equal [ Array(1) ]
+FAIL: N3 a full day: the push carries the other local commit: D19 exit codes: a full day must exit 0
+DAILY START 2026-11-30T06:11:01+07:00
+DAILY OPENCODE_HOME /home/daniebo/Desktop/lending-desk-bench/.tmp/tmp/daily-publish-PHT1wH/repo/.tmp/opencode-host-daily-3462504
+DAILY CATCHUP local=2026-11-30 run_day=no board=0 due=14
+DAILY HEAVY /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh
+DAILY SKIP policy unavailable
+DAILY PUBLISH none
+DAILY END 2026-11-30T06:11:01+07:00
+OPENCODE_HOME CLEANUP stopped=0 path=/home/daniebo/Desktop/lending-desk-bench/.tmp/tmp/daily-publish-PHT1wH/repo/.tmp/opencode-host-daily-3462504
+DAILY NOTIFY lending-desk-daily SKIP 2026-10-26 exit=3: policy unavailable; publish=none rows=0
+
+: expected 3 to be +0 // Object.is equality
+FAIL: N4 origin/main moved: the push fails and the remote stays unchanged: D16 fast-forward push: a moved remote must fail the run
+DAILY START 2026-11-30T06:11:02+07:00
+DAILY OPENCODE_HOME /home/daniebo/Desktop/lending-desk-bench/.tmp/tmp/daily-publish-aKGK1U/repo/.tmp/opencode-host-daily-3462755
+DAILY CATCHUP local=2026-11-30 run_day=no board=0 due=14
+DAILY HEAVY /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh
+DAILY SKIP policy unavailable
+DAILY PUBLISH none
+DAILY END 2026-11-30T06:11:02+07:00
+OPENCODE_HOME CLEANUP stopped=0 path=/home/daniebo/Desktop/lending-desk-bench/.tmp/tmp/daily-publish-aKGK1U/repo/.tmp/opencode-host-daily-3462755
+DAILY NOTIFY lending-desk-daily SKIP 2026-10-26 exit=3: policy unavailable; publish=none rows=0
+
+: expected [] to deeply equal [ Array(1) ]
+FAIL: N5 failed fetch: the push fails and the commit stays local: D16 fast-forward push: a failed fetch must fail the run
+DAILY START 2026-11-30T06:11:03+07:00
+DAILY OPENCODE_HOME /home/daniebo/Desktop/lending-desk-bench/.tmp/tmp/daily-publish-sHhMc4/repo/.tmp/opencode-host-daily-3463070
+DAILY CATCHUP local=2026-11-30 run_day=no board=0 due=14
+DAILY HEAVY /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh
+DAILY SKIP policy unavailable
+DAILY PUBLISH none
+DAILY END 2026-11-30T06:11:03+07:00
+OPENCODE_HOME CLEANUP stopped=0 path=/home/daniebo/Desktop/lending-desk-bench/.tmp/tmp/daily-publish-sHhMc4/repo/.tmp/opencode-host-daily-3463070
+DAILY NOTIFY lending-desk-daily SKIP 2026-10-26 exit=3: policy unavailable; publish=none rows=0
+
+: expected [] to deeply equal [ Array(1) ]
+FAIL: N6 branch is not main: the job makes no commit and fails: D16 fast-forward push: a branch other than main must fail the run
+DAILY START 2026-11-30T06:11:04+07:00
+DAILY OPENCODE_HOME /home/daniebo/Desktop/lending-desk-bench/.tmp/tmp/daily-publish-gUGPjR/repo/.tmp/opencode-host-daily-3463300
+DAILY CATCHUP local=2026-11-30 run_day=no board=0 due=14
+DAILY HEAVY /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh
+DAILY SKIP policy unavailable
+DAILY PUBLISH none
+DAILY END 2026-11-30T06:11:05+07:00
+OPENCODE_HOME CLEANUP stopped=0 path=/home/daniebo/Desktop/lending-desk-bench/.tmp/tmp/daily-publish-gUGPjR/repo/.tmp/opencode-host-daily-3463300
+DAILY NOTIFY lending-desk-daily SKIP 2026-10-26 exit=3: policy unavailable; publish=none rows=0
+
+: expected [] to deeply equal [ Array(1) ]
+FAIL: N7 publish and skip notice: the sink holds one line per run: D17 notice to the PM: the full day must send one PUBLISH line: expected [ Array(1) ] to deeply equal [ Array(1) ]
+PASS: N8 early failure: the job sends one FAIL line to the PM
+PASS: N9 failed notice: the job prints the failure and keeps its exit status
+FAIL: N10 dry run: the job sends nothing: D19 exit codes: the dry run must stop at the guard: expected [] to deeply equal [ Array(1) ]
+PASS: N11 test safety: the job never starts openchamber under a test
+PASS: N12 lock held: the job sends one SKIP line and exits 3
+FAIL: N13 no eligible model: the job sends one SKIP line and exits 3: D19 exit codes: the reason none must send one SKIP line: expected [ Array(1) ] to deeply equal [ Array(1) ]
+FAIL: N14 monthly 99.9: the day runs and exits 0: D18 monthly guard 100: a monthly value below 100 must not stop the day
+DAILY START 2026-11-30T06:11:14+07:00
+DAILY OPENCODE_HOME /home/daniebo/Desktop/lending-desk-bench/.tmp/tmp/daily-publish-gYEXcS/repo/.tmp/opencode-host-daily-3465313
+DAILY CATCHUP local=2026-11-30 run_day=no board=0 due=14
+DAILY HEAVY /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh
+DAILY SKIP policy unavailable
+DAILY PUBLISH none
+DAILY END 2026-11-30T06:11:14+07:00
+OPENCODE_HOME CLEANUP stopped=0 path=/home/daniebo/Desktop/lending-desk-bench/.tmp/tmp/daily-publish-gYEXcS/repo/.tmp/opencode-host-daily-3465313
+DAILY NOTIFY lending-desk-daily SKIP 2026-10-26 exit=3: policy unavailable; publish=none rows=0
+
+: expected 3 to be +0 // Object.is equality
+FAIL: N15 monthly 100: the day stops with the monthly reason: D18 monthly guard 100: the job must print the monthly stop line: expected [] to deeply equal [ Array(1) ]
+FAIL: N16 weekly 80.0001: the day still stops with the weekly reason: D18 monthly guard 100: the job must print the weekly stop line: expected [] to deeply equal [ Array(1) ]
+=== Total: 16 checks (PASS=4, FAIL=12) ===
+
+ ❯ schedule-tests/daily-publish-notice.test.ts (16 tests | 12 failed) 19131ms
+   ❯ publish and notice (16)
+     × N1 zero-run guard stop: the job commits docs/ and pushes it 1294ms
+     × N2 zero-run guard stop without a docs change: the job publishes nothing 1267ms
+     × N3 a full day: the push carries the other local commit 1259ms
+     × N4 origin/main moved: the push fails and the remote stays unchanged 1263ms
+     × N5 failed fetch: the push fails and the commit stays local 1235ms
+     × N6 branch is not main: the job makes no commit and fails 1255ms
+     × N7 publish and skip notice: the sink holds one line per run 1294ms
+     ✓ N8 early failure: the job sends one FAIL line to the PM 1211ms
+     ✓ N9 failed notice: the job prints the failure and keeps its exit status 1296ms
+     × N10 dry run: the job sends nothing 1271ms
+     ✓ N11 test safety: the job never starts openchamber under a test 1278ms
+     ✓ N12 lock held: the job sends one SKIP line and exits 3 126ms
+     × N13 no eligible model: the job sends one SKIP line and exits 3 1340ms
+     × N14 monthly 99.9: the day runs and exits 0 1279ms
+     × N15 monthly 100: the day stops with the monthly reason 1205ms
+     × N16 weekly 80.0001: the day still stops with the weekly reason 1254ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 12 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  schedule-tests/daily-publish-notice.test.ts > publish and notice > N1 zero-run guard stop: the job commits docs/ and pushes it
+AssertionError: D15 publish after a zero-run guard stop: the job must print the stop line: expected [] to deeply equal [ Array(1) ]
+
+- Expected
++ Received
+
+- [
+-   "DAILY SKIP go-guard: weekly used 81 percent",
+- ]
++ []
+
+ ❯ schedule-tests/daily-publish-notice.test.ts:232:90
+    230|     const r = runJob(f);
+    231|     expect(r.status, `${D19}: the guard stop must exit 3\n${r.stdout}\…
+    232|     expect(lines(r, "DAILY SKIP go-guard:"), `${D15}: the job must pri…
+       |                                                                                          ^
+    233|     expect(lines(r, "DAILY RUNS "), `${D15}: the guard stop made no ru…
+    234|     const published = lines(r, "DAILY PUBLISH ");
+ ❯ schedule-tests/daily-publish-notice.test.ts:43:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/12]⎯
+
+ FAIL  schedule-tests/daily-publish-notice.test.ts > publish and notice > N2 zero-run guard stop without a docs change: the job publishes nothing
+AssertionError: D19 exit codes: the guard stop must send one SKIP line: expected [ Array(1) ] to deeply equal [ Array(1) ]
+
+- Expected
++ Received
+
+  [
+-   "lending-desk-daily SKIP 2026-10-26 exit=3: go-guard weekly used 81 percent; publish=none rows=0",
++   "lending-desk-daily SKIP 2026-10-26 exit=3: policy unavailable; publish=none rows=0",
+  ]
+
+ ❯ schedule-tests/daily-publish-notice.test.ts:255:76
+    253|     expect(lines(r, "DAILY PUBLISH "), `${D15}: a day with no change p…
+    254|     expect(git(["rev-parse", "HEAD"], f.repo, f.home), `${D15}: the jo…
+    255|     expect(sinkLines(f), `${D19}: the guard stop must send one SKIP li…
+       |                                                                            ^
+    256|       `lending-desk-daily SKIP ${DATE} exit=3: go-guard ${STOP}; publi…
+    257|     ]);
+ ❯ schedule-tests/daily-publish-notice.test.ts:43:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/12]⎯
+
+ FAIL  schedule-tests/daily-publish-notice.test.ts > publish and notice > N3 a full day: the push carries the other local commit
+AssertionError: D19 exit codes: a full day must exit 0
+DAILY START 2026-11-30T06:11:01+07:00
+DAILY OPENCODE_HOME /home/daniebo/Desktop/lending-desk-bench/.tmp/tmp/daily-publish-PHT1wH/repo/.tmp/opencode-host-daily-3462504
+DAILY CATCHUP local=2026-11-30 run_day=no board=0 due=14
+DAILY HEAVY /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh
+DAILY SKIP policy unavailable
+DAILY PUBLISH none
+DAILY END 2026-11-30T06:11:01+07:00
+OPENCODE_HOME CLEANUP stopped=0 path=/home/daniebo/Desktop/lending-desk-bench/.tmp/tmp/daily-publish-PHT1wH/repo/.tmp/opencode-host-daily-3462504
+DAILY NOTIFY lending-desk-daily SKIP 2026-10-26 exit=3: policy unavailable; publish=none rows=0
+
+: expected 3 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 3
+
+ ❯ schedule-tests/daily-publish-notice.test.ts:265:82
+    263|     const other = otherCommit(f);
+    264|     const r = runJob(f);
+    265|     expect(r.status, `${D19}: a full day must exit 0\n${r.stdout}\n${r…
+       |                                                                                  ^
+    266|     expect(lines(r, "DAILY SKIP go-guard:"), `${D18}: a clean guard re…
+    267|     expect(lines(r, "DAILY GO-GUARD ").length, `${D18}: the day needs …
+ ❯ schedule-tests/daily-publish-notice.test.ts:43:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/12]⎯
+
+ FAIL  schedule-tests/daily-publish-notice.test.ts > publish and notice > N4 origin/main moved: the push fails and the remote stays unchanged
+AssertionError: D16 fast-forward push: a moved remote must fail the run
+DAILY START 2026-11-30T06:11:02+07:00
+DAILY OPENCODE_HOME /home/daniebo/Desktop/lending-desk-bench/.tmp/tmp/daily-publish-aKGK1U/repo/.tmp/opencode-host-daily-3462755
+DAILY CATCHUP local=2026-11-30 run_day=no board=0 due=14
+DAILY HEAVY /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh
+DAILY SKIP policy unavailable
+DAILY PUBLISH none
+DAILY END 2026-11-30T06:11:02+07:00
+OPENCODE_HOME CLEANUP stopped=0 path=/home/daniebo/Desktop/lending-desk-bench/.tmp/tmp/daily-publish-aKGK1U/repo/.tmp/opencode-host-daily-3462755
+DAILY NOTIFY lending-desk-daily SKIP 2026-10-26 exit=3: policy unavailable; publish=none rows=0
+
+: expected [] to deeply equal [ Array(1) ]
+
+- Expected
++ Received
+
+- [
+-   "DAILY FAIL push: origin/main is not an ancestor of the docs commit; the commit is local",
+- ]
++ []
+
+ ❯ schedule-tests/daily-publish-notice.test.ts:292:8
+    290|     const r = runJob(f);
+    291|     expect(lines(r, "DAILY FAIL push:"), `${D16}: a moved remote must …
+    292|       .toEqual(["DAILY FAIL push: origin/main is not an ancestor of th…
+       |        ^
+    293|     expect(r.status, `${D16}: a moved remote must exit 1`).toBe(1);
+    294|     expect(git(["rev-parse", "main"], f.origin, f.home), `${D16}: the …
+ ❯ schedule-tests/daily-publish-notice.test.ts:43:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/12]⎯
+
+ FAIL  schedule-tests/daily-publish-notice.test.ts > publish and notice > N5 failed fetch: the push fails and the commit stays local
+AssertionError: D16 fast-forward push: a failed fetch must fail the run
+DAILY START 2026-11-30T06:11:03+07:00
+DAILY OPENCODE_HOME /home/daniebo/Desktop/lending-desk-bench/.tmp/tmp/daily-publish-sHhMc4/repo/.tmp/opencode-host-daily-3463070
+DAILY CATCHUP local=2026-11-30 run_day=no board=0 due=14
+DAILY HEAVY /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh
+DAILY SKIP policy unavailable
+DAILY PUBLISH none
+DAILY END 2026-11-30T06:11:03+07:00
+OPENCODE_HOME CLEANUP stopped=0 path=/home/daniebo/Desktop/lending-desk-bench/.tmp/tmp/daily-publish-sHhMc4/repo/.tmp/opencode-host-daily-3463070
+DAILY NOTIFY lending-desk-daily SKIP 2026-10-26 exit=3: policy unavailable; publish=none rows=0
+
+: expected [] to deeply equal [ Array(1) ]
+
+- Expected
++ Received
+
+- [
+-   "DAILY FAIL push: fetch failed; the commit is local",
+- ]
++ []
+
+ ❯ schedule-tests/daily-publish-notice.test.ts:302:8
+    300|     const r = runJob(f);
+    301|     expect(lines(r, "DAILY FAIL push:"), `${D16}: a failed fetch must …
+    302|       .toEqual(["DAILY FAIL push: fetch failed; the commit is local"]);
+       |        ^
+    303|     expect(r.status, `${D16}: a failed fetch must exit 1`).toBe(1);
+    304|     expect(git(["log", "-1", "--format=%s"], f.repo, f.home), `${D16}:…
+ ❯ schedule-tests/daily-publish-notice.test.ts:43:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/12]⎯
+
+ FAIL  schedule-tests/daily-publish-notice.test.ts > publish and notice > N6 branch is not main: the job makes no commit and fails
+AssertionError: D16 fast-forward push: a branch other than main must fail the run
+DAILY START 2026-11-30T06:11:04+07:00
+DAILY OPENCODE_HOME /home/daniebo/Desktop/lending-desk-bench/.tmp/tmp/daily-publish-gUGPjR/repo/.tmp/opencode-host-daily-3463300
+DAILY CATCHUP local=2026-11-30 run_day=no board=0 due=14
+DAILY HEAVY /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh
+DAILY SKIP policy unavailable
+DAILY PUBLISH none
+DAILY END 2026-11-30T06:11:05+07:00
+OPENCODE_HOME CLEANUP stopped=0 path=/home/daniebo/Desktop/lending-desk-bench/.tmp/tmp/daily-publish-gUGPjR/repo/.tmp/opencode-host-daily-3463300
+DAILY NOTIFY lending-desk-daily SKIP 2026-10-26 exit=3: policy unavailable; publish=none rows=0
+
+: expected [] to deeply equal [ Array(1) ]
+
+- Expected
++ Received
+
+- [
+-   "DAILY FAIL publish: the branch is side, not main",
+- ]
++ []
+
+ ❯ schedule-tests/daily-publish-notice.test.ts:312:8
+    310|     const r = runJob(f);
+    311|     expect(lines(r, "DAILY FAIL publish:"), `${D16}: a branch other th…
+    312|       .toEqual(["DAILY FAIL publish: the branch is side, not main"]);
+       |        ^
+    313|     expect(r.status, `${D16}: a branch other than main must exit 1`).t…
+    314|     expect(git(["rev-parse", "HEAD"], f.repo, f.home), `${D16}: the jo…
+ ❯ schedule-tests/daily-publish-notice.test.ts:43:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/12]⎯
+
+ FAIL  schedule-tests/daily-publish-notice.test.ts > publish and notice > N7 publish and skip notice: the sink holds one line per run
+AssertionError: D17 notice to the PM: the full day must send one PUBLISH line: expected [ Array(1) ] to deeply equal [ Array(1) ]
+
+- Expected
++ Received
+
+  [
+-   "lending-desk-daily PUBLISH 2026-10-26 319e4cd range=d8f806d..319e4cd commits=2 rows=8",
++   "lending-desk-daily SKIP 2026-10-26 exit=3: policy unavailable; publish=none rows=0",
+  ]
+
+ ❯ schedule-tests/daily-publish-notice.test.ts:327:79
+    325|       const docs3 = git(["rev-parse", "HEAD"], f.repo, f.home);
+    326|       const publishLine = `lending-desk-daily PUBLISH ${DATE} ${short(…
+    327|       expect(sinkLines(f), `${D17}: the full day must send one PUBLISH…
+       |                                                                               ^
+    328|       expect(lines(r3, "DAILY NOTIFY "), `${D17}: the job must print D…
+    329|
+ ❯ schedule-tests/daily-publish-notice.test.ts:43:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/12]⎯
+
+ FAIL  schedule-tests/daily-publish-notice.test.ts > publish and notice > N10 dry run: the job sends nothing
+AssertionError: D19 exit codes: the dry run must stop at the guard: expected [] to deeply equal [ Array(1) ]
+
+- Expected
++ Received
+
+- [
+-   "DAILY SKIP go-guard: weekly used 81 percent",
+- ]
++ []
+
+ ❯ schedule-tests/daily-publish-notice.test.ts:366:94
+    364|     const dry = runJob(f, { args: ["--dry-run"] });
+    365|     expect(dry.status, `${D19}: a dry run must exit 0`).toBe(0);
+    366|     expect(lines(dry, "DAILY SKIP go-guard:"), `${D19}: the dry run mu…
+       |                                                                                              ^
+    367|     expect(lines(dry, "DAILY NOTIFY "), `${D17}: a dry run sends nothi…
+    368|     expect(sinkLines(f), `${D17}: a dry run sends nothing`).toEqual([]…
+ ❯ schedule-tests/daily-publish-notice.test.ts:43:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/12]⎯
+
+ FAIL  schedule-tests/daily-publish-notice.test.ts > publish and notice > N13 no eligible model: the job sends one SKIP line and exits 3
+AssertionError: D19 exit codes: the reason none must send one SKIP line: expected [ Array(1) ] to deeply equal [ Array(1) ]
+
+- Expected
++ Received
+
+  [
+-   "lending-desk-daily SKIP 2026-10-26 exit=3: no eligible model; publish=none rows=0",
++   "lending-desk-daily SKIP 2026-10-26 exit=3: policy unavailable; publish=none rows=0",
+  ]
+
+ ❯ schedule-tests/daily-publish-notice.test.ts:414:77
+    412|     expect(r.status, `${D19}: the reason none must exit 3\n${r.stdout}…
+    413|     expect(lines(r, "DAILY PUBLISH "), `${D19}: the reason none publis…
+    414|     expect(sinkLines(f), `${D19}: the reason none must send one SKIP l…
+       |                                                                             ^
+    415|       `lending-desk-daily SKIP ${DATE} exit=3: no eligible model; publ…
+    416|     ]);
+ ❯ schedule-tests/daily-publish-notice.test.ts:43:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/12]⎯
+
+ FAIL  schedule-tests/daily-publish-notice.test.ts > publish and notice > N14 monthly 99.9: the day runs and exits 0
+AssertionError: D18 monthly guard 100: a monthly value below 100 must not stop the day
+DAILY START 2026-11-30T06:11:14+07:00
+DAILY OPENCODE_HOME /home/daniebo/Desktop/lending-desk-bench/.tmp/tmp/daily-publish-gYEXcS/repo/.tmp/opencode-host-daily-3465313
+DAILY CATCHUP local=2026-11-30 run_day=no board=0 due=14
+DAILY HEAVY /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh
+DAILY SKIP policy unavailable
+DAILY PUBLISH none
+DAILY END 2026-11-30T06:11:14+07:00
+OPENCODE_HOME CLEANUP stopped=0 path=/home/daniebo/Desktop/lending-desk-bench/.tmp/tmp/daily-publish-gYEXcS/repo/.tmp/opencode-host-daily-3465313
+DAILY NOTIFY lending-desk-daily SKIP 2026-10-26 exit=3: policy unavailable; publish=none rows=0
+
+: expected 3 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 3
+
+ ❯ schedule-tests/daily-publish-notice.test.ts:422:107
+    420|     writeQuota(f, 0, 99.9);
+    421|     const r = runJob(f);
+    422|     expect(r.status, `${D18}: a monthly value below 100 must not stop …
+       |                                                                                                           ^
+    423|     expect(lines(r, "DAILY SKIP go-guard:"), `${D18}: the monthly valu…
+    424|     expect(lines(r, "DAILY GO-GUARD ").length, `${D18}: the day needs …
+ ❯ schedule-tests/daily-publish-notice.test.ts:43:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/12]⎯
+
+ FAIL  schedule-tests/daily-publish-notice.test.ts > publish and notice > N15 monthly 100: the day stops with the monthly reason
+AssertionError: D18 monthly guard 100: the job must print the monthly stop line: expected [] to deeply equal [ Array(1) ]
+
+- Expected
++ Received
+
+- [
+-   "DAILY SKIP go-guard: monthly used 100 percent",
+- ]
++ []
+
+ ❯ schedule-tests/daily-publish-notice.test.ts:433:8
+    431|     expect(r.status, `${D18}: a monthly value of 100 must stop the day…
+    432|     expect(lines(r, "DAILY SKIP go-guard:"), `${D18}: the job must pri…
+    433|       .toEqual(["DAILY SKIP go-guard: monthly used 100 percent"]);
+       |        ^
+    434|     const sent = sinkLines(f);
+    435|     expect(sent, `${D18}: the stop must send one SKIP line`).toHaveLen…
+ ❯ schedule-tests/daily-publish-notice.test.ts:43:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/12]⎯
+
+ FAIL  schedule-tests/daily-publish-notice.test.ts > publish and notice > N16 weekly 80.0001: the day still stops with the weekly reason
+AssertionError: D18 monthly guard 100: the job must print the weekly stop line: expected [] to deeply equal [ Array(1) ]
+
+- Expected
++ Received
+
+- [
+-   "DAILY SKIP go-guard: weekly used 80.0001 percent",
+- ]
++ []
+
+ ❯ schedule-tests/daily-publish-notice.test.ts:444:8
+    442|     expect(r.status, `${D18}: the weekly stop must stay above 80\n${r.…
+    443|     expect(lines(r, "DAILY SKIP go-guard:"), `${D18}: the job must pri…
+    444|       .toEqual(["DAILY SKIP go-guard: weekly used 80.0001 percent"]);
+       |        ^
+    445|     const sent = sinkLines(f);
+    446|     expect(sent, `${D18}: the stop must send one SKIP line`).toHaveLen…
+ ❯ schedule-tests/daily-publish-notice.test.ts:43:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/12]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  12 failed | 4 passed (16)
+   Start at  06:10:58
+   Duration  19.24s (tests 100%)
+
+JSON report written to /home/daniebo/Desktop/lending-desk-bench/harness/results.json

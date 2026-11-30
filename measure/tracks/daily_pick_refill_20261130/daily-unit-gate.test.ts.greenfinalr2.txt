@@ -1,0 +1,44 @@
+
+ RUN  v5.1.2 /home/daniebo/Desktop/lending-desk-bench/harness
+
+stdout | schedule-tests/daily-unit-gate.test.ts > daily unit start gate > U1 the D9 lock already gives one cron-daily.sh at a time for both unit names
+=== U1 the D9 lock already gives one cron-daily.sh at a time for both unit names ===
+
+stdout | schedule-tests/daily-unit-gate.test.ts > daily unit start gate > U2 a low MemAvailable value skips the day with the pinned line
+=== U2 a low MemAvailable value skips the day with the pinned line ===
+
+stdout | schedule-tests/daily-unit-gate.test.ts > daily unit start gate > U3 a MemAvailable value that recovers during the wait starts the job
+=== U3 a MemAvailable value that recovers during the wait starts the job ===
+
+stdout | schedule-tests/daily-unit-gate.test.ts > daily unit start gate > U4 a dry run with a low MemAvailable value prints the skip line and exits 0
+=== U4 a dry run with a low MemAvailable value prints the skip line and exits 0 ===
+
+stdout | schedule-tests/daily-unit-gate.test.ts > daily unit start gate > U5 a failed memory read fails the job with the pinned line
+=== U5 a failed memory read fails the job with the pinned line ===
+
+stdout | schedule-tests/daily-unit-gate.test.ts > daily unit start gate > U6 a MemAvailable value at the limit skips the day
+=== U6 a MemAvailable value at the limit skips the day ===
+
+stdout | schedule-tests/daily-unit-gate.test.ts
+PASS: U1 the D9 lock already gives one cron-daily.sh at a time for both unit names
+PASS: U2 a low MemAvailable value skips the day with the pinned line
+PASS: U3 a MemAvailable value that recovers during the wait starts the job
+PASS: U4 a dry run with a low MemAvailable value prints the skip line and exits 0
+PASS: U5 a failed memory read fails the job with the pinned line
+PASS: U6 a MemAvailable value at the limit skips the day
+=== Total: 6 checks (PASS=6, FAIL=0) ===
+
+ ✓ schedule-tests/daily-unit-gate.test.ts (6 tests) 13380ms
+   ✓ daily unit start gate (6)
+     ✓ U1 the D9 lock already gives one cron-daily.sh at a time for both unit names 578ms
+     ✓ U2 a low MemAvailable value skips the day with the pinned line 2080ms
+     ✓ U3 a MemAvailable value that recovers during the wait starts the job 6485ms
+     ✓ U4 a dry run with a low MemAvailable value prints the skip line and exits 0 2083ms
+     ✓ U6 a MemAvailable value at the limit skips the day 2081ms
+
+ Test Files  1 passed (1)
+      Tests  6 passed (6)
+   Start at  07:10:18
+   Duration  13.49s (tests 100%)
+
+JSON report written to /home/daniebo/Desktop/lending-desk-bench/harness/results.json

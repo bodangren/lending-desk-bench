@@ -1,0 +1,41 @@
+
+ RUN  v5.1.2 /home/daniebo/Desktop/lending-desk-bench/harness
+
+ ❯ schedule-tests/opencode-host-isolation.test.ts (11 tests | 1 failed) 17471ms
+   ❯ the OpenCode host isolation of FR-7 (11)
+     ✓ keeps every daily job call out of the shared home 2242ms
+     ✓ keeps every batch call out of the shared home 2069ms
+     ✓ keeps every seed call out of the shared home 1834ms
+     ✓ keeps every export call out of the shared home 1905ms
+     ✓ keeps every check-window call out of the shared home 1906ms
+     ✓ keeps every warn call out of the shared home 1824ms
+     ✓ keeps every preflight call out of the shared home 1800ms
+     ✓ keeps every scan-values call out of the shared home 1772ms
+     × keeps every run call out of the shared home 13ms
+     ✓ reads the shared store once for two helper runs in one job folder 170ms
+     ✓ prints the cleanup line of the owner on stderr 1934ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  schedule-tests/opencode-host-isolation.test.ts > the OpenCode host isolation of FR-7 > keeps every run call out of the shared home
+AssertionError: the run made no OpenCode call
+
+/home/daniebo/Desktop/lending-desk-bench/.tmp/tmp/opencode-host-isolation-DpCZog/repo/harness/run.sh: line 26: /home/daniebo/Desktop/lending-desk-bench/.tmp/tmp/opencode-host-isolation-DpCZog/repo/harness/ark-provider.sh: No such file or directory
+: expected 0 to be greater than 0
+ ❯ schedule-tests/opencode-host-isolation.test.ts:431:10
+    429|       const calls = readCalls(f.record);
+    430|       expect(calls.length, `the run made no OpenCode call\n${result.st…
+    431|         .toBeGreaterThan(0);
+       |          ^
+    432|       expectIsolated(calls, f, "the run");
+    433|       expectStandalone(calls, "the run");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 10 passed (11)
+   Start at  06:15:56
+   Duration  17.59s (tests 100%)
+
+JSON report written to /home/daniebo/Desktop/lending-desk-bench/harness/results.json

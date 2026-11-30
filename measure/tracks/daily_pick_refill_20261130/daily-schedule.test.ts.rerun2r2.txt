@@ -1,0 +1,1798 @@
+
+ RUN  v5.1.2 /home/daniebo/Desktop/lending-desk-bench/harness
+
+stdout | schedule-tests/daily-schedule.test.ts > selector > 6.1.1 untested first: daily-pick.ts
+=== 6.1.1 untested first: daily-pick.ts ===
+
+stdout | schedule-tests/daily-schedule.test.ts > selector > 6.1.2 untested tie: daily-pick.ts byte order
+=== 6.1.2 untested tie: daily-pick.ts byte order ===
+
+stdout | schedule-tests/daily-schedule.test.ts > selector > 6.1.3 stalest: daily-pick.ts last_test
+=== 6.1.3 stalest: daily-pick.ts last_test ===
+
+stdout | schedule-tests/daily-schedule.test.ts > selector > 6.1.4 stalest tie: daily-pick.ts requests then byte order
+=== 6.1.4 stalest tie: daily-pick.ts requests then byte order ===
+
+stdout | schedule-tests/daily-schedule.test.ts > selector > 6.1.5 directory time: daily-pick.ts ignores mtime
+=== 6.1.5 directory time: daily-pick.ts ignores mtime ===
+
+stdout | schedule-tests/daily-schedule.test.ts > selector > 6.1.6 day record date: daily-pick.ts last_test
+=== 6.1.6 day record date: daily-pick.ts last_test ===
+
+stdout | schedule-tests/daily-schedule.test.ts > selector > 6.1.7 latest run: daily-pick.ts last_test
+=== 6.1.7 latest run: daily-pick.ts last_test ===
+
+stdout | schedule-tests/daily-schedule.test.ts > selector > 6.1.8 no week: daily-pick.ts zero date
+=== 6.1.8 no week: daily-pick.ts zero date ===
+
+stdout | schedule-tests/daily-schedule.test.ts > selector > 6.1.9 unpriced: daily-pick.ts excluded.unpriced
+=== 6.1.9 unpriced: daily-pick.ts excluded.unpriced ===
+
+stdout | schedule-tests/daily-schedule.test.ts > selector > 6.1.10 gone: daily-pick.ts excluded.gone
+=== 6.1.10 gone: daily-pick.ts excluded.gone ===
+
+stdout | schedule-tests/daily-schedule.test.ts > selector > 6.1.11 unservable: daily-pick.ts exact served line
+=== 6.1.11 unservable: daily-pick.ts exact served line ===
+
+stdout | schedule-tests/daily-schedule.test.ts > selector > 6.1.12 this week: daily-pick.ts excluded.this_week
+=== 6.1.12 this week: daily-pick.ts excluded.this_week ===
+
+stdout | schedule-tests/daily-schedule.test.ts > selector > 6.1.13 none: daily-pick.ts exit 3
+=== 6.1.13 none: daily-pick.ts exit 3 ===
+
+stdout | schedule-tests/daily-schedule.test.ts > selector > 6.1.14 identity: daily-pick.ts OpenCode identity and aliases
+=== 6.1.14 identity: daily-pick.ts OpenCode identity and aliases ===
+
+stdout | schedule-tests/daily-schedule.test.ts > selector > 6.1.15 invalid run: daily-pick.ts tested identity
+=== 6.1.15 invalid run: daily-pick.ts tested identity ===
+
+stdout | schedule-tests/daily-schedule.test.ts > selector > 6.1.16 resume: daily-pick.ts short JSON and line
+=== 6.1.16 resume: daily-pick.ts short JSON and line ===
+
+stdout | schedule-tests/daily-schedule.test.ts > selector > 6.1.17 bad day record: daily-pick.ts exit 2
+=== 6.1.17 bad day record: daily-pick.ts exit 2 ===
+
+stdout | schedule-tests/daily-schedule.test.ts > selector > 6.1.18 input faults: daily-pick.ts exit 2 with no stdout
+=== 6.1.18 input faults: daily-pick.ts exit 2 with no stdout ===
+
+stdout | schedule-tests/daily-schedule.test.ts > selector > 6.1.19 hermetic: daily-pick.ts ignores poisoned environment
+=== 6.1.19 hermetic: daily-pick.ts ignores poisoned environment ===
+
+stdout | schedule-tests/daily-schedule.test.ts > selector > 6.1.20 determinism: daily-pick.ts ignores input order
+=== 6.1.20 determinism: daily-pick.ts ignores input order ===
+
+stdout | schedule-tests/daily-schedule.test.ts > selector > 6.1.21 run-list: daily-pick.ts --day-runs exact IDs
+=== 6.1.21 run-list: daily-pick.ts --day-runs exact IDs ===
+
+stdout | schedule-tests/daily-schedule.test.ts > selector > 6.1.22 labeled line: daily-pick.ts exact stderr
+=== 6.1.22 labeled line: daily-pick.ts exact stderr ===
+
+stdout | schedule-tests/daily-schedule.test.ts > selector > 6.1.23 untested before a no-week run: daily-pick.ts rule 4
+=== 6.1.23 untested before a no-week run: daily-pick.ts rule 4 ===
+
+stdout | schedule-tests/daily-schedule.test.ts > batch pin > 6.2.1 build: batch.sh --model exact six IDs
+=== 6.2.1 build: batch.sh --model exact six IDs ===
+
+stdout | schedule-tests/daily-schedule.test.ts > batch pin > 6.2.2 other tracks: batch.sh --model exact prefixes
+=== 6.2.2 other tracks: batch.sh --model exact prefixes ===
+
+stdout | schedule-tests/daily-schedule.test.ts > batch pin > 6.2.3 unknown ID: batch.sh --model exits 2
+=== 6.2.3 unknown ID: batch.sh --model exits 2 ===
+
+stdout | schedule-tests/daily-schedule.test.ts > batch pin > 6.2.4 no value: batch.sh --model exits 2
+=== 6.2.4 no value: batch.sh --model exits 2 ===
+
+stdout | schedule-tests/daily-schedule.test.ts > batch pin > 6.2.9 empty value: batch.sh --model exits 2
+=== 6.2.9 empty value: batch.sh --model exits 2 ===
+
+stdout | schedule-tests/daily-schedule.test.ts > batch pin > 6.2.5 unsafe IDs: batch.sh --model exits 2
+=== 6.2.5 unsafe IDs: batch.sh --model exits 2 ===
+
+stdout | schedule-tests/daily-schedule.test.ts > batch pin > 6.2.6 pin wins: batch.sh --model ignores FORCE and failing batch model
+=== 6.2.6 pin wins: batch.sh --model ignores FORCE and failing batch model ===
+
+stdout | schedule-tests/daily-schedule.test.ts > batch pin > 6.2.7 no pin: batch.sh preserves exact batch list
+=== 6.2.7 no pin: batch.sh preserves exact batch list ===
+
+stdout | schedule-tests/daily-schedule.test.ts > batch pin > 6.2.8 no variable pin: batch.sh ignores BENCH_MODEL
+=== 6.2.8 no variable pin: batch.sh ignores BENCH_MODEL ===
+
+stdout | schedule-tests/daily-schedule.test.ts > daily job > 6.3.1 dry run: cron-daily.sh exact pick and 12 planned IDs
+=== 6.3.1 dry run: cron-daily.sh exact pick and 12 planned IDs ===
+
+stdout | schedule-tests/daily-schedule.test.ts > daily job > 6.3.2 empty catalog: cron-daily.sh fails before pick
+=== 6.3.2 empty catalog: cron-daily.sh fails before pick ===
+
+stdout | schedule-tests/daily-schedule.test.ts > daily job > 6.3.3 bad inputs: cron-daily.sh catalog and served failure labels
+=== 6.3.3 bad inputs: cron-daily.sh catalog and served failure labels ===
+
+stdout | schedule-tests/daily-schedule.test.ts > daily job > 6.3.4 live mode: cron-daily.sh writes day record before runner
+=== 6.3.4 live mode: cron-daily.sh writes day record before runner ===
+
+stdout | schedule-tests/daily-schedule.test.ts > daily job > 6.3.5 same day: cron-daily.sh resumes the recorded model
+=== 6.3.5 same day: cron-daily.sh resumes the recorded model ===
+
+stdout | schedule-tests/daily-schedule.test.ts > daily job > 6.3.6 next week: cron-daily.sh selects a new model with the recorded date
+=== 6.3.6 next week: cron-daily.sh selects a new model with the recorded date ===
+
+stdout | schedule-tests/daily-schedule.test.ts > daily job > 6.3.7 lock held: cron-daily.sh selects nothing
+=== 6.3.7 lock held: cron-daily.sh selects nothing ===
+
+stdout | schedule-tests/daily-schedule.test.ts > daily job > 6.3.8 bad day record: cron-daily.sh stops before runner
+=== 6.3.8 bad day record: cron-daily.sh stops before runner ===
+
+stdout | schedule-tests/daily-schedule.test.ts > daily job > 6.3.9 none: cron-daily.sh publishes nothing
+=== 6.3.9 none: cron-daily.sh publishes nothing ===
+
+stdout | schedule-tests/daily-schedule.test.ts > daily job > 6.3.10 runner failure: day record runner_exit is 4
+=== 6.3.10 runner failure: day record runner_exit is 4 ===
+
+stdout | schedule-tests/daily-schedule.test.ts > daily job > 6.3.11 shared lock: cron-daily.sh selects nothing
+=== 6.3.11 shared lock: cron-daily.sh selects nothing ===
+
+stdout | schedule-tests/daily-schedule.test.ts > daily job > 6.3.12 zero runs: cron-daily.sh fails the day
+=== 6.3.12 zero runs: cron-daily.sh fails the day ===
+
+stdout | schedule-tests/daily-schedule.test.ts > artifacts > 6.4.1 weekly.sh forwards batch.sh --model arguments
+=== 6.4.1 weekly.sh forwards batch.sh --model arguments ===
+
+stdout | schedule-tests/daily-schedule.test.ts > artifacts > 6.4.2 batch.sh retains the exact self-check scrub list
+=== 6.4.2 batch.sh retains the exact self-check scrub list ===
+
+stdout | schedule-tests/daily-schedule.test.ts > artifacts > 6.4.3 publish scope: cron-daily.sh commits only docs/
+=== 6.4.3 publish scope: cron-daily.sh commits only docs/ ===
+
+stdout | schedule-tests/daily-schedule.test.ts > artifacts > 6.4.4 publish scope: the publish commit holds only docs/
+=== 6.4.4 publish scope: the publish commit holds only docs/ ===
+
+stdout | schedule-tests/daily-schedule.test.ts > artifacts > 6.4.6 a leaking ingest output is dropped; the benchmark still publishes
+=== 6.4.6 a leaking ingest output is dropped; the benchmark still publishes ===
+
+stdout | schedule-tests/daily-schedule.test.ts > artifacts > 6.4.7 a failing scan refuses the whole push
+=== 6.4.7 a failing scan refuses the whole push ===
+
+stdout | schedule-tests/daily-schedule.test.ts > artifacts > 6.4.8 a failed ingest still publishes the benchmark alone
+=== 6.4.8 a failed ingest still publishes the benchmark alone ===
+
+stdout | schedule-tests/daily-schedule.test.ts > artifacts > 6.4.9 a failed publication diff refuses the push
+=== 6.4.9 a failed publication diff refuses the push ===
+
+stdout | schedule-tests/daily-schedule.test.ts > artifacts > 6.4.13 a failed path-list read refuses the push
+=== 6.4.13 a failed path-list read refuses the push ===
+
+stdout | schedule-tests/daily-schedule.test.ts > artifacts > 6.4.14 a copy from the remote base still publishes
+=== 6.4.14 a copy from the remote base still publishes ===
+
+stdout | schedule-tests/daily-schedule.test.ts > artifacts > 6.4.10 a failed blob extraction refuses the push
+=== 6.4.10 a failed blob extraction refuses the push ===
+
+stdout | schedule-tests/daily-schedule.test.ts > artifacts > 6.4.11 a rename from outside the allowlist refuses the push
+=== 6.4.11 a rename from outside the allowlist refuses the push ===
+
+stdout | schedule-tests/daily-schedule.test.ts > artifacts > 6.4.12 stale publication worktree records do not break the next run
+=== 6.4.12 stale publication worktree records do not break the next run ===
+
+stdout | schedule-tests/daily-schedule.test.ts > artifacts > 6.4.5 header: cron-daily.sh names the timer and Persistent=false
+=== 6.4.5 header: cron-daily.sh names the timer and Persistent=false ===
+
+stdout | schedule-tests/daily-schedule.test.ts > artifacts > 6.4.6 live quota source: cron-daily.sh names the local port read
+=== 6.4.6 live quota source: cron-daily.sh names the local port read ===
+
+stdout | schedule-tests/daily-schedule.test.ts > artifacts > 6.4.7 post steps: cron-daily.sh names the steps after the four batches
+=== 6.4.7 post steps: cron-daily.sh names the steps after the four batches ===
+
+stdout | schedule-tests/daily-schedule.test.ts > adversarial > 12.1 two models on one day: cron-daily.sh keeps the recorded model until the operator deletes the record
+=== 12.1 two models on one day: cron-daily.sh keeps the recorded model until the operator deletes the record ===
+
+stdout | schedule-tests/daily-schedule.test.ts > adversarial > 12.2 unpriced id: cron-daily.sh never selects a model that the price table names in aliases only
+=== 12.2 unpriced id: cron-daily.sh never selects a model that the price table names in aliases only ===
+
+stdout | schedule-tests/daily-schedule.test.ts > adversarial > 12.3 stale model: daily-pick.ts ignores a directory time and an unrelated day record
+=== 12.3 stale model: daily-pick.ts ignores a directory time and an unrelated day record ===
+
+stdout | schedule-tests/daily-schedule.test.ts > adversarial > 12.4 invalid runs: cron-daily.sh selects another model on the next day
+=== 12.4 invalid runs: cron-daily.sh selects another model on the next day ===
+
+stdout | schedule-tests/daily-schedule.test.ts > adversarial > 12.5 hostile id: cron-daily.sh never runs an id that came from the endpoint
+=== 12.5 hostile id: cron-daily.sh never runs an id that came from the endpoint ===
+
+stdout | schedule-tests/daily-schedule.test.ts > adversarial > 12.6 dry run writes nothing: cron-daily.sh leaves the temporary root unchanged
+=== 12.6 dry run writes nothing: cron-daily.sh leaves the temporary root unchanged ===
+
+stdout | schedule-tests/daily-schedule.test.ts > adversarial > 12.7 forged date: daily-pick.ts dates only the run that the day record lists
+=== 12.7 forged date: daily-pick.ts dates only the run that the day record lists ===
+
+stdout | schedule-tests/daily-schedule.test.ts > O1 conditions > 6.5.1 stop before batch 1: quota 81 writes an empty record
+=== 6.5.1 stop before batch 1: quota 81 writes an empty record ===
+
+stdout | schedule-tests/daily-schedule.test.ts > O1 conditions > 6.5.2 exactly 80 continues: four batches and go_guard_stop null
+=== 6.5.2 exactly 80 continues: four batches and go_guard_stop null ===
+
+stdout | schedule-tests/daily-schedule.test.ts > O1 conditions > 6.5.3 80.0 continues: a string compare must not stop the day
+=== 6.5.3 80.0 continues: a string compare must not stop the day ===
+
+stdout | schedule-tests/daily-schedule.test.ts > O1 conditions > 6.5.4 failed read: a non-zero quota command stops even with JSON
+=== 6.5.4 failed read: a non-zero quota command stops even with JSON ===
+
+stdout | schedule-tests/daily-schedule.test.ts > O1 conditions > 6.5.5 missing field: absent or null usedPercent stops the day
+=== 6.5.5 missing field: absent or null usedPercent stops the day ===
+
+stdout | schedule-tests/daily-schedule.test.ts > O1 conditions > 6.5.6 not a number: a JSON string must not be coerced
+=== 6.5.6 not a number: a JSON string must not be coerced ===
+
+stdout | schedule-tests/daily-schedule.test.ts > O1 conditions > 6.5.7 empty output: empty or whitespace is a failed read
+=== 6.5.7 empty output: empty or whitespace is a failed read ===
+
+stdout | schedule-tests/daily-schedule.test.ts > O1 conditions > 6.5.8 stop before batch 2: the record keeps the build run ids
+=== 6.5.8 stop before batch 2: the record keeps the build run ids ===
+
+stdout | schedule-tests/daily-schedule.test.ts > O1 conditions > 6.5.9 stop before batch 3: the record keeps build and bugfix run ids
+=== 6.5.9 stop before batch 3: the record keeps build and bugfix run ids ===
+
+stdout | schedule-tests/daily-schedule.test.ts > O1 conditions > 6.5.10 stop before batch 4: the record keeps build, bugfix, and tests run ids
+=== 6.5.10 stop before batch 4: the record keeps build, bugfix, and tests run ids ===
+
+stdout | schedule-tests/daily-schedule.test.ts > O1 conditions > 6.5.11 dry-run clean read: one guard line and no model call
+=== 6.5.11 dry-run clean read: one guard line and no model call ===
+
+stdout | schedule-tests/daily-schedule.test.ts > O1 conditions > 6.5.12 dry-run stop: planned=0 and no batch dry run
+=== 6.5.12 dry-run stop: planned=0 and no batch dry run ===
+
+stdout | schedule-tests/daily-schedule.test.ts > O1 conditions > 6.5.13 per-batch order: quota, build, quota, bugfix, quota, tests, quota, change
+=== 6.5.13 per-batch order: quota, build, quota, bugfix, quota, tests, quota, change ===
+
+stdout | schedule-tests/daily-schedule.test.ts > O1 conditions > 6.5.14 push at the parent: git push origin <sha>:main
+=== 6.5.14 push at the parent: git push origin <sha>:main ===
+
+stdout | schedule-tests/daily-schedule.test.ts > O1 conditions > 6.5.15 other local commits: the push carries only the publication
+=== 6.5.15 other local commits: the push carries only the publication ===
+
+stdout | schedule-tests/daily-schedule.test.ts > O1 conditions > 6.5.16 origin/main moved: the publication starts at the fresh remote
+=== 6.5.16 origin/main moved: the publication starts at the fresh remote ===
+
+stdout | schedule-tests/daily-schedule.test.ts > O1 conditions > 6.5.17 failed fetch: the push fails and the commit stays local
+=== 6.5.17 failed fetch: the push fails and the commit stays local ===
+
+stdout | schedule-tests/daily-schedule.test.ts > O1 conditions > 6.5.18 selector exit 1: the job must not take the no-pick path
+=== 6.5.18 selector exit 1: the job must not take the no-pick path ===
+
+stdout | schedule-tests/daily-schedule.test.ts > O1 conditions > 6.5.19 selector exit 4: the job exits 4 and writes no day record
+=== 6.5.19 selector exit 4: the job exits 4 and writes no day record ===
+
+stdout | schedule-tests/daily-schedule.test.ts > O1 conditions > 6.5.20 selector exit 2: the fail path stays and the job selects no model
+=== 6.5.20 selector exit 2: the fail path stays and the job selects no model ===
+
+stdout | schedule-tests/daily-schedule.test.ts > O1 conditions > 6.5.21 selector exit 3: the no-pick path stays
+=== 6.5.21 selector exit 3: the no-pick path stays ===
+
+stdout | schedule-tests/daily-schedule.test.ts > O1 conditions > 6.5.22 unit files: the service and the timer hold the D11 lines
+=== 6.5.22 unit files: the service and the timer hold the D11 lines ===
+
+stdout | schedule-tests/daily-schedule.test.ts > O1 conditions > 6.5.23 resume record: counts, excluded, order, and last_test stay
+=== 6.5.23 resume record: counts, excluded, order, and last_test stay ===
+
+stdout | schedule-tests/daily-schedule.test.ts > O1 conditions > 6.5.24 value 80.0001: the skip line keeps the full number
+=== 6.5.24 value 80.0001: the skip line keeps the full number ===
+
+stdout | schedule-tests/daily-schedule.test.ts > O1 conditions > 6.5.25 weekly below 0: the skip line keeps the sign
+=== 6.5.25 weekly below 0: the skip line keeps the sign ===
+
+stdout | schedule-tests/daily-schedule.test.ts > O1 conditions > 6.5.26 monthly missing field: absent, empty, or null stops the day
+=== 6.5.26 monthly missing field: absent, empty, or null stops the day ===
+
+stdout | schedule-tests/daily-schedule.test.ts > O1 conditions > 6.5.27 monthly not a number: a string, a boolean, or an array stops the day
+=== 6.5.27 monthly not a number: a string, a boolean, or an array stops the day ===
+
+stdout | schedule-tests/daily-schedule.test.ts > O1 conditions > 6.5.28 monthly below 0: the record keeps the monthly reason
+=== 6.5.28 monthly below 0: the record keeps the monthly reason ===
+
+stdout | schedule-tests/daily-schedule.test.ts > O1 conditions > 6.5.29 monthly above 100: the skip line names the monthly window
+=== 6.5.29 monthly above 100: the skip line names the monthly window ===
+
+stdout | schedule-tests/daily-schedule.test.ts > O1 conditions > 6.5.30 clean-read line: the weekly value comes first and the monthly value second
+=== 6.5.30 clean-read line: the weekly value comes first and the monthly value second ===
+
+stdout | schedule-tests/daily-schedule.test.ts > O1 conditions > 6.5.31 monthly exactly 80 and 80.0 continue: four batches and no skip line
+=== 6.5.31 monthly exactly 80 and 80.0 continue: four batches and no skip line ===
+
+stdout | schedule-tests/daily-schedule.test.ts > O1 conditions > 6.5.32 monthly 80.0001: the day continues under the monthly limit of 100
+=== 6.5.32 monthly 80.0001: the day continues under the monthly limit of 100 ===
+
+stdout | schedule-tests/daily-schedule.test.ts > O1 conditions > 6.5.33 zero for both windows continues: four batches and four guard lines
+=== 6.5.33 zero for both windows continues: four batches and four guard lines ===
+
+stdout | schedule-tests/daily-schedule.test.ts > O1 conditions > 6.5.34 monthly stop before batch 2: the record keeps the build run ids
+=== 6.5.34 monthly stop before batch 2: the record keeps the build run ids ===
+
+stdout | schedule-tests/daily-schedule.test.ts > O1 conditions > 6.5.35 dry-run monthly stop: planned=0 and no batch dry run
+=== 6.5.35 dry-run monthly stop: planned=0 and no batch dry run ===
+
+stdout | schedule-tests/daily-schedule.test.ts > O1 conditions > 6.5.36 weekly first: the weekly check decides the reason
+=== 6.5.36 weekly first: the weekly check decides the reason ===
+
+stdout | schedule-tests/daily-schedule.test.ts > O1 conditions > 6.5.37 monthly 99.9: the day continues
+=== 6.5.37 monthly 99.9: the day continues ===
+
+stdout | schedule-tests/daily-schedule.test.ts > O1 conditions > 6.5.38 monthly 100.0001: the skip line keeps the full number
+=== 6.5.38 monthly 100.0001: the skip line keeps the full number ===
+
+stdout | schedule-tests/daily-schedule.test.ts > adversarial 4b > 12.8 hostile quota output: quota text never reaches shell evaluation
+=== 12.8 hostile quota output: quota text never reaches shell evaluation ===
+
+stdout | schedule-tests/daily-schedule.test.ts > adversarial 4b > 12.9 string number: a quoted number is not coerced
+=== 12.9 string number: a quoted number is not coerced ===
+
+stdout | schedule-tests/daily-schedule.test.ts > adversarial 4b > 12.10 wrong JSON: another window never satisfies the weekly field
+=== 12.10 wrong JSON: another window never satisfies the weekly field ===
+
+stdout | schedule-tests/daily-schedule.test.ts > adversarial 4b > 12.11 value 80.0001 after two clean reads: the third read stops before batch 3
+=== 12.11 value 80.0001 after two clean reads: the third read stops before batch 3 ===
+
+stdout | schedule-tests/daily-schedule.test.ts > adversarial 4b > 12.12 remote rejects the push: three attempts, exit 1, the commit stays local
+=== 12.12 remote rejects the push: three attempts, exit 1, the commit stays local ===
+
+stdout | schedule-tests/daily-schedule.test.ts > adversarial 4b > 12.13 push race: the remote tip is the docs commit, not a later local commit
+=== 12.13 push race: the remote tip is the docs commit, not a later local commit ===
+
+stdout | schedule-tests/daily-schedule.test.ts > adversarial 4b > 12.14 monthly as a JSON string: the job never coerces it
+=== 12.14 monthly as a JSON string: the job never coerces it ===
+
+stdout | schedule-tests/daily-schedule.test.ts > adversarial 4b > 12.15 1e400: a non-finite value stops the day for each window and sign
+=== 12.15 1e400: a non-finite value stops the day for each window and sign ===
+
+stdout | schedule-tests/daily-schedule.test.ts > adversarial 4b > 12.16 monthly absent with a valid weekly value: a neighbor key never satisfies monthly
+=== 12.16 monthly absent with a valid weekly value: a neighbor key never satisfies monthly ===
+
+stdout | schedule-tests/daily-schedule.test.ts > adversarial 4b > 12.17 a weekly stop hides a bad monthly value: the weekly reason stays alone
+=== 12.17 a weekly stop hides a bad monthly value: the weekly reason stays alone ===
+
+stdout | schedule-tests/daily-schedule.test.ts > adversarial 4b > 12.18 monthly compare fault: only the monthly compare process fails (Review A F1)
+=== 12.18 monthly compare fault: only the monthly compare process fails (Review A F1) ===
+
+stdout | schedule-tests/daily-schedule.test.ts > adversarial 4b > 12.19 boundary numbers: exponent forms, zero, and the next double above 80
+=== 12.19 boundary numbers: exponent forms, zero, and the next double above 80 ===
+
+stdout | schedule-tests/daily-schedule.test.ts > adversarial 4b > 12.20 payload shapes: arrays, inherited keys, and bad syntax stop the day
+=== 12.20 payload shapes: arrays, inherited keys, and bad syntax stop the day ===
+
+stdout | schedule-tests/daily-schedule.test.ts
+PASS: 6.1.1 untested first: daily-pick.ts
+PASS: 6.1.2 untested tie: daily-pick.ts byte order
+PASS: 6.1.3 stalest: daily-pick.ts last_test
+PASS: 6.1.4 stalest tie: daily-pick.ts requests then byte order
+PASS: 6.1.5 directory time: daily-pick.ts ignores mtime
+PASS: 6.1.6 day record date: daily-pick.ts last_test
+PASS: 6.1.7 latest run: daily-pick.ts last_test
+PASS: 6.1.8 no week: daily-pick.ts zero date
+PASS: 6.1.9 unpriced: daily-pick.ts excluded.unpriced
+PASS: 6.1.10 gone: daily-pick.ts excluded.gone
+PASS: 6.1.11 unservable: daily-pick.ts exact served line
+PASS: 6.1.12 this week: daily-pick.ts excluded.this_week
+PASS: 6.1.13 none: daily-pick.ts exit 3
+PASS: 6.1.14 identity: daily-pick.ts OpenCode identity and aliases
+PASS: 6.1.15 invalid run: daily-pick.ts tested identity
+PASS: 6.1.16 resume: daily-pick.ts short JSON and line
+PASS: 6.1.17 bad day record: daily-pick.ts exit 2
+PASS: 6.1.18 input faults: daily-pick.ts exit 2 with no stdout
+PASS: 6.1.19 hermetic: daily-pick.ts ignores poisoned environment
+PASS: 6.1.20 determinism: daily-pick.ts ignores input order
+PASS: 6.1.21 run-list: daily-pick.ts --day-runs exact IDs
+PASS: 6.1.22 labeled line: daily-pick.ts exact stderr
+PASS: 6.1.23 untested before a no-week run: daily-pick.ts rule 4
+PASS: 6.2.1 build: batch.sh --model exact six IDs
+PASS: 6.2.2 other tracks: batch.sh --model exact prefixes
+PASS: 6.2.3 unknown ID: batch.sh --model exits 2
+PASS: 6.2.4 no value: batch.sh --model exits 2
+PASS: 6.2.9 empty value: batch.sh --model exits 2
+PASS: 6.2.5 unsafe IDs: batch.sh --model exits 2
+PASS: 6.2.6 pin wins: batch.sh --model ignores FORCE and failing batch model
+PASS: 6.2.7 no pin: batch.sh preserves exact batch list
+PASS: 6.2.8 no variable pin: batch.sh ignores BENCH_MODEL
+FAIL: 6.3.1 dry run: cron-daily.sh exact pick and 12 planned IDs: harness/cron-daily.sh (5.3), day record run_ids/runner_exit (5.4): missing D12 DAILY GO-GUARD weekly=10 monthly=10: expected [] to deeply equal [ Array(1) ]
+PASS: 6.3.2 empty catalog: cron-daily.sh fails before pick
+PASS: 6.3.3 bad inputs: cron-daily.sh catalog and served failure labels
+FAIL: 6.3.4 live mode: cron-daily.sh writes day record before runner: harness/cron-daily.sh (5.3), day record run_ids/runner_exit (5.4): missing D12 BENCH_DAILY_BATCH; : expected 3 to be +0 // Object.is equality
+FAIL: 6.3.5 same day: cron-daily.sh resumes the recorded model: harness/cron-daily.sh (5.3), day record run_ids/runner_exit (5.4): missing D12 BENCH_DAILY_BATCH; : expected 3 to be +0 // Object.is equality
+FAIL: 6.3.6 next week: cron-daily.sh selects a new model with the recorded date: harness/cron-daily.sh (5.3), day record run_ids/runner_exit (5.4): missing D12 BENCH_DAILY_BATCH; : expected 3 to be +0 // Object.is equality
+PASS: 6.3.7 lock held: cron-daily.sh selects nothing
+PASS: 6.3.8 bad day record: cron-daily.sh stops before runner
+FAIL: 6.3.9 none: cron-daily.sh publishes nothing: harness/cron-daily.sh (5.3), day record run_ids/runner_exit (5.4): missing exact DAILY_PICK line: expected [] to deeply equal [ Array(1) ]
+FAIL: 6.3.10 runner failure: day record runner_exit is 4: harness/cron-daily.sh (5.3), day record run_ids/runner_exit (5.4): missing exact DAILY_PICK line: expected [] to deeply equal [ Array(1) ]
+PASS: 6.3.11 shared lock: cron-daily.sh selects nothing
+FAIL: 6.3.12 zero runs: cron-daily.sh fails the day: harness/cron-daily.sh (5.3), day record run_ids/runner_exit (5.4): missing exact DAILY_PICK line: expected [] to deeply equal [ Array(1) ]
+PASS: 6.4.1 weekly.sh forwards batch.sh --model arguments
+FAIL: 6.4.2 batch.sh retains the exact self-check scrub list: harness/batch.sh --model (5.2): self-check must retain BENCH_TRACK and repeat scrubbing: expected [ Array(1) ] to deeply equal [ Array(1) ]
+PASS: 6.4.3 publish scope: cron-daily.sh commits only docs/
+FAIL: 6.4.4 publish scope: the publish commit holds only docs/: harness/cron-daily.sh (5.3), day record run_ids/runner_exit (5.4): missing D12 BENCH_DAILY_BATCH; D16 git push origin <sha>:main; : expected 3 to be +0 // Object.is equality
+FAIL: 6.4.6 a leaking ingest output is dropped; the benchmark still publishes: harness/cron-daily.sh (5.3), day record run_ids/runner_exit (5.4): the benchmark must still publish
+DAILY START 2026-11-30T06:26:19+07:00
+DAILY OPENCODE_HOME /home/daniebo/Desktop/lending-desk-bench/.tmp/tmp/daily-schedule-LBzFrt/pub/.tmp/opencode-host-daily-3600378
+DAILY CATCHUP local=2026-11-30 run_day=no board=0 due=14
+DAILY HEAVY /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh
+DAILY SKIP policy unavailable
+DAILY PUBLISH none
+DAILY END 2026-11-30T06:26:19+07:00
+OPENCODE_HOME CLEANUP stopped=0 path=/home/daniebo/Desktop/lending-desk-bench/.tmp/tmp/daily-schedule-LBzFrt/pub/.tmp/opencode-host-daily-3600378
+DAILY NOTIFY lending-desk-daily SKIP 2026-10-26 exit=3: policy unavailable; publish=none rows=0
+
+: expected 3 to be +0 // Object.is equality
+PASS: 6.4.7 a failing scan refuses the whole push
+PASS: 6.4.8 a failed ingest still publishes the benchmark alone
+PASS: 6.4.9 a failed publication diff refuses the push
+PASS: 6.4.13 a failed path-list read refuses the push
+PASS: 6.4.14 a copy from the remote base still publishes
+PASS: 6.4.10 a failed blob extraction refuses the push
+PASS: 6.4.11 a rename from outside the allowlist refuses the push
+PASS: 6.4.12 stale publication worktree records do not break the next run
+PASS: 6.4.5 header: cron-daily.sh names the timer and Persistent=false
+PASS: 6.4.6 live quota source: cron-daily.sh names the local port read
+PASS: 6.4.7 post steps: cron-daily.sh names the steps after the four batches
+FAIL: 12.1 two models on one day: cron-daily.sh keeps the recorded model until the operator deletes the record: harness/cron-daily.sh (5.3), day record run_ids/runner_exit (5.4): missing D12 BENCH_DAILY_BATCH; : expected 3 to be +0 // Object.is equality
+FAIL: 12.2 unpriced id: cron-daily.sh never selects a model that the price table names in aliases only: harness/cron-daily.sh (5.3), day record run_ids/runner_exit (5.4): missing D12 BENCH_DAILY_BATCH; : expected 3 to be +0 // Object.is equality
+PASS: 12.3 stale model: daily-pick.ts ignores a directory time and an unrelated day record
+FAIL: 12.4 invalid runs: cron-daily.sh selects another model on the next day: harness/cron-daily.sh (5.3), day record run_ids/runner_exit (5.4): missing D12 BENCH_DAILY_BATCH; : expected 3 to be +0 // Object.is equality
+FAIL: 12.5 hostile id: cron-daily.sh never runs an id that came from the endpoint: harness/cron-daily.sh (5.3), day record run_ids/runner_exit (5.4): missing D12 BENCH_DAILY_BATCH; : expected 3 to be +0 // Object.is equality
+PASS: 12.6 dry run writes nothing: cron-daily.sh leaves the temporary root unchanged
+PASS: 12.7 forged date: daily-pick.ts dates only the run that the day record lists
+FAIL: 6.5.1 stop before batch 1: quota 81 writes an empty record: 6.5.1: missing D12 BENCH_DAILY_QUOTA_CMD: expected [] to deeply equal [ Array(1) ]
+FAIL: 6.5.2 exactly 80 continues: four batches and go_guard_stop null: 6.5.2: missing D12 BENCH_DAILY_BATCH: expected [] to deeply equal [ Array(4) ]
+FAIL: 6.5.3 80.0 continues: a string compare must not stop the day: 6.5.3: missing D12 BENCH_DAILY_BATCH: expected [] to deeply equal [ Array(4) ]
+FAIL: 6.5.4 failed read: a non-zero quota command stops even with JSON: 6.5.4: missing D12 BENCH_DAILY_QUOTA_CMD: expected [] to deeply equal [ 'DAILY SKIP go-guard: read failed' ]
+FAIL: 6.5.5 missing field: absent or null usedPercent stops the day: 6.5.5 ok: missing D12 BENCH_DAILY_QUOTA_CMD: expected [] to deeply equal [ Array(1) ]
+6.5.5 null: missing D12 BENCH_DAILY_QUOTA_CMD: expected [] to deeply equal [ Array(1) ]
+FAIL: 6.5.6 not a number: a JSON string must not be coerced: 6.5.6: missing D12 BENCH_DAILY_QUOTA_CMD: expected [] to deeply equal [ 'DAILY SKIP go-guard: not a number' ]
+FAIL: 6.5.7 empty output: empty or whitespace is a failed read: 6.5.7 quota-empty-0.cjs: missing D12 BENCH_DAILY_QUOTA_CMD: expected [] to deeply equal [ 'DAILY SKIP go-guard: read failed' ]
+6.5.7 quota-empty-1.cjs: missing D12 BENCH_DAILY_QUOTA_CMD: expected [] to deeply equal [ 'DAILY SKIP go-guard: read failed' ]
+FAIL: 6.5.8 stop before batch 2: the record keeps the build run ids: 6.5.8: missing D12 BENCH_DAILY_QUOTA_CMD clean reads: expected [] to deeply equal [ Array(1) ]
+FAIL: 6.5.9 stop before batch 3: the record keeps build and bugfix run ids: 6.5.9: missing D12 BENCH_DAILY_QUOTA_CMD clean reads: expected [] to deeply equal [ …(2) ]
+FAIL: 6.5.10 stop before batch 4: the record keeps build, bugfix, and tests run ids: 6.5.10: missing D12 BENCH_DAILY_QUOTA_CMD clean reads: expected [] to deeply equal [ …(3) ]
+FAIL: 6.5.11 dry-run clean read: one guard line and no model call: 6.5.11: missing D12 BENCH_DAILY_QUOTA_CMD DAILY GO-GUARD weekly=10 monthly=10: expected [] to deeply equal [ Array(1) ]
+FAIL: 6.5.12 dry-run stop: planned=0 and no batch dry run: 6.5.12: missing D12 BENCH_DAILY_QUOTA_CMD: expected [] to deeply equal [ Array(1) ]
+FAIL: 6.5.13 per-batch order: quota, build, quota, bugfix, quota, tests, quota, change: 6.5.13: missing D12 BENCH_DAILY_QUOTA_CMD and D12 BENCH_DAILY_BATCH order: expected [] to deeply equal [ 'quota', 'build', 'quota', …(5) ]
+PASS: 6.5.14 push at the parent: git push origin <sha>:main
+PASS: 6.5.15 other local commits: the push carries only the publication
+PASS: 6.5.16 origin/main moved: the publication starts at the fresh remote
+PASS: 6.5.17 failed fetch: the push fails and the commit stays local
+PASS: 6.5.18 selector exit 1: the job must not take the no-pick path
+PASS: 6.5.19 selector exit 4: the job exits 4 and writes no day record
+PASS: 6.5.20 selector exit 2: the fail path stays and the job selects no model
+PASS: 6.5.21 selector exit 3: the no-pick path stays
+PASS: 6.5.22 unit files: the service and the timer hold the D11 lines
+PASS: 6.5.23 resume record: counts, excluded, order, and last_test stay
+FAIL: 6.5.24 value 80.0001: the skip line keeps the full number: 6.5.24: missing D12 BENCH_DAILY_QUOTA_CMD exact 80.0001: expected [] to deeply equal [ Array(1) ]
+FAIL: 6.5.25 weekly below 0: the skip line keeps the sign: 6.5.25 -1: missing D12 BENCH_DAILY_QUOTA_CMD: expected [] to deeply equal [ Array(1) ]
+6.5.25 -0.5: missing D12 BENCH_DAILY_QUOTA_CMD: expected [] to deeply equal [ Array(1) ]
+FAIL: 6.5.26 monthly missing field: absent, empty, or null stops the day: 6.5.26 absent: missing D12 BENCH_DAILY_QUOTA_CMD: expected [] to deeply equal [ Array(1) ]
+6.5.26 empty: missing D12 BENCH_DAILY_QUOTA_CMD: expected [] to deeply equal [ Array(1) ]
+6.5.26 null: missing D12 BENCH_DAILY_QUOTA_CMD: expected [] to deeply equal [ Array(1) ]
+FAIL: 6.5.27 monthly not a number: a string, a boolean, or an array stops the day: 6.5.27 string: missing D12 BENCH_DAILY_QUOTA_CMD: expected [] to deeply equal [ Array(1) ]
+6.5.27 boolean: missing D12 BENCH_DAILY_QUOTA_CMD: expected [] to deeply equal [ Array(1) ]
+6.5.27 array: missing D12 BENCH_DAILY_QUOTA_CMD: expected [] to deeply equal [ Array(1) ]
+FAIL: 6.5.28 monthly below 0: the record keeps the monthly reason: 6.5.28: missing D12 BENCH_DAILY_QUOTA_CMD: expected [] to deeply equal [ Array(1) ]
+FAIL: 6.5.29 monthly above 100: the skip line names the monthly window: 6.5.29: missing D12 BENCH_DAILY_QUOTA_CMD: expected [] to deeply equal [ Array(1) ]
+FAIL: 6.5.30 clean-read line: the weekly value comes first and the monthly value second: 6.5.30: missing D12 BENCH_DAILY_QUOTA_CMD exact weekly=<n> monthly=<m> line: expected [] to deeply equal [ …(4) ]
+FAIL: 6.5.31 monthly exactly 80 and 80.0 continue: four batches and no skip line: 6.5.31 80: missing D12 BENCH_DAILY_BATCH: expected [] to deeply equal [ Array(4) ]
+6.5.31 80.0: missing D12 BENCH_DAILY_BATCH: expected [] to deeply equal [ Array(4) ]
+FAIL: 6.5.32 monthly 80.0001: the day continues under the monthly limit of 100: 6.5.32: missing D12 BENCH_DAILY_BATCH: expected [] to deeply equal [ Array(4) ]
+FAIL: 6.5.33 zero for both windows continues: four batches and four guard lines: 6.5.33: missing D12 BENCH_DAILY_BATCH: expected [] to deeply equal [ Array(4) ]
+FAIL: 6.5.34 monthly stop before batch 2: the record keeps the build run ids: 6.5.34: missing D12 BENCH_DAILY_QUOTA_CMD clean read: expected [] to deeply equal [ Array(1) ]
+FAIL: 6.5.35 dry-run monthly stop: planned=0 and no batch dry run: 6.5.35: missing D12 BENCH_DAILY_QUOTA_CMD monthly stop: expected [] to deeply equal [ Array(1) ]
+FAIL: 6.5.36 weekly first: the weekly check decides the reason: 6.5.36 below 0: missing D12 BENCH_DAILY_QUOTA_CMD: expected [] to deeply equal [ Array(1) ]
+6.5.36 81 and 81: missing D12 BENCH_DAILY_QUOTA_CMD: expected [] to deeply equal [ Array(1) ]
+6.5.36 weekly text: missing D12 BENCH_DAILY_QUOTA_CMD: expected [] to deeply equal [ 'DAILY SKIP go-guard: not a number' ]
+FAIL: 6.5.37 monthly 99.9: the day continues: 6.5.37: missing D12 BENCH_DAILY_BATCH: expected [] to deeply equal [ Array(4) ]
+FAIL: 6.5.38 monthly 100.0001: the skip line keeps the full number: 6.5.38: missing D12 BENCH_DAILY_QUOTA_CMD: expected [] to deeply equal [ Array(1) ]
+FAIL: 12.8 hostile quota output: quota text never reaches shell evaluation: 12.8 weekly JSON string: missing D12 BENCH_DAILY_QUOTA_CMD: expected [] to deeply equal [ 'DAILY SKIP go-guard: not a number' ]
+12.8 monthly JSON string: missing D12 BENCH_DAILY_QUOTA_CMD: expected [] to deeply equal [ Array(1) ]
+12.8 raw command substitution: missing D12 BENCH_DAILY_QUOTA_CMD: expected [] to deeply equal [ 'DAILY SKIP go-guard: read failed' ]
+12.8 raw backticks: missing D12 BENCH_DAILY_QUOTA_CMD: expected [] to deeply equal [ 'DAILY SKIP go-guard: read failed' ]
+12.8 number then command: missing D12 BENCH_DAILY_QUOTA_CMD: expected [] to deeply equal [ 'DAILY SKIP go-guard: read failed' ]
+FAIL: 12.9 string number: a quoted number is not coerced: 12.9 "81": missing D12 BENCH_DAILY_QUOTA_CMD: expected [] to deeply equal [ 'DAILY SKIP go-guard: not a number' ]
+12.9 "80": missing D12 BENCH_DAILY_QUOTA_CMD: expected [] to deeply equal [ 'DAILY SKIP go-guard: not a number' ]
+12.9 "10": missing D12 BENCH_DAILY_QUOTA_CMD: expected [] to deeply equal [ 'DAILY SKIP go-guard: not a number' ]
+12.9 "0": missing D12 BENCH_DAILY_QUOTA_CMD: expected [] to deeply equal [ 'DAILY SKIP go-guard: not a number' ]
+FAIL: 12.10 wrong JSON: another window never satisfies the weekly field: 12.10 daily only: missing D12 BENCH_DAILY_QUOTA_CMD: expected [] to deeply equal [ Array(1) ]
+12.10 daily with a valid monthly: missing D12 BENCH_DAILY_QUOTA_CMD: expected [] to deeply equal [ Array(1) ]
+12.10 Weekly capitalised: missing D12 BENCH_DAILY_QUOTA_CMD: expected [] to deeply equal [ Array(1) ]
+12.10 week: missing D12 BENCH_DAILY_QUOTA_CMD: expected [] to deeply equal [ Array(1) ]
+FAIL: 12.11 value 80.0001 after two clean reads: the third read stops before batch 3: 12.11: missing D12 BENCH_DAILY_QUOTA_CMD two clean reads: expected [] to deeply equal [ …(2) ]
+PASS: 12.12 remote rejects the push: three attempts, exit 1, the commit stays local
+PASS: 12.13 push race: the remote tip is the docs commit, not a later local commit
+FAIL: 12.14 monthly as a JSON string: the job never coerces it: 12.14 "81": missing D12 BENCH_DAILY_QUOTA_CMD: expected [] to deeply equal [ Array(1) ]
+12.14 "high": missing D12 BENCH_DAILY_QUOTA_CMD: expected [] to deeply equal [ Array(1) ]
+12.14 "10": missing D12 BENCH_DAILY_QUOTA_CMD: expected [] to deeply equal [ Array(1) ]
+12.14 "0": missing D12 BENCH_DAILY_QUOTA_CMD: expected [] to deeply equal [ Array(1) ]
+FAIL: 12.15 1e400: a non-finite value stops the day for each window and sign: 12.15 monthly 1e400: missing D12 BENCH_DAILY_QUOTA_CMD: expected [] to deeply equal [ Array(1) ]
+12.15 monthly -1e400: missing D12 BENCH_DAILY_QUOTA_CMD: expected [] to deeply equal [ Array(1) ]
+12.15 weekly 1e400: missing D12 BENCH_DAILY_QUOTA_CMD: expected [] to deeply equal [ 'DAILY SKIP go-guard: not a number' ]
+12.15 weekly -1e400: missing D12 BENCH_DAILY_QUOTA_CMD: expected [] to deeply equal [ 'DAILY SKIP go-guard: not a number' ]
+FAIL: 12.16 monthly absent with a valid weekly value: a neighbor key never satisfies monthly: 12.16 absent: missing D12 BENCH_DAILY_QUOTA_CMD: expected [] to deeply equal [ Array(1) ]
+12.16 month window: missing D12 BENCH_DAILY_QUOTA_CMD: expected [] to deeply equal [ Array(1) ]
+12.16 top-level monthly: missing D12 BENCH_DAILY_QUOTA_CMD: expected [] to deeply equal [ Array(1) ]
+12.16 usage.monthly: missing D12 BENCH_DAILY_QUOTA_CMD: expected [] to deeply equal [ Array(1) ]
+12.16 Monthly capitalised: missing D12 BENCH_DAILY_QUOTA_CMD: expected [] to deeply equal [ Array(1) ]
+FAIL: 12.17 a weekly stop hides a bad monthly value: the weekly reason stays alone: 12.17 weekly 81 and monthly absent: missing D12 BENCH_DAILY_QUOTA_CMD clean reads: expected [] to deeply equal [ Array(1) ]
+12.17 weekly missing and monthly 81: missing D12 BENCH_DAILY_QUOTA_CMD clean reads: expected [] to deeply equal [ Array(1) ]
+12.17 weekly string and monthly -1: missing D12 BENCH_DAILY_QUOTA_CMD clean reads: expected [] to deeply equal [ Array(1) ]
+FAIL: 12.18 monthly compare fault: only the monthly compare process fails (Review A F1): 12.18 monthly only: missing D12 BENCH_DAILY_QUOTA_CMD: expected [] to deeply equal [ 'DAILY SKIP go-guard: read failed' ]
+FAIL: 12.19 boundary numbers: exponent forms, zero, and the next double above 80: 12.19 monthly 0: missing D12 BENCH_DAILY_BATCH: expected [] to deeply equal [ Array(4) ]
+12.19 monthly -0: missing D12 BENCH_DAILY_BATCH: expected [] to deeply equal [ Array(4) ]
+12.19 monthly 8e1: missing D12 BENCH_DAILY_BATCH: expected [] to deeply equal [ Array(4) ]
+12.19 monthly 100.00000000000001: missing D12 BENCH_DAILY_QUOTA_CMD: expected [] to deeply equal [ Array(1) ]
+12.19 monthly 100.00001: missing D12 BENCH_DAILY_QUOTA_CMD: expected [] to deeply equal [ Array(1) ]
+12.19 monthly 100.0001: missing D12 BENCH_DAILY_QUOTA_CMD: expected [] to deeply equal [ Array(1) ]
+12.19 monthly -0.00001: missing D12 BENCH_DAILY_QUOTA_CMD: expected [] to deeply equal [ Array(1) ]
+12.19 monthly -1e-7: missing D12 BENCH_DAILY_QUOTA_CMD: expected [] to deeply equal [ Array(1) ]
+12.19 monthly 1e21: missing D12 BENCH_DAILY_QUOTA_CMD: expected [] to deeply equal [ Array(1) ]
+12.19 weekly 80.00001: missing D12 BENCH_DAILY_QUOTA_CMD: expected [] to deeply equal [ Array(1) ]
+FAIL: 12.20 payload shapes: arrays, inherited keys, and bad syntax stop the day: 12.20 top-level array: missing D12 BENCH_DAILY_QUOTA_CMD: expected [] to deeply equal [ Array(1) ]
+12.20 top-level null: missing D12 BENCH_DAILY_QUOTA_CMD: expected [] to deeply equal [ Array(1) ]
+12.20 windows as array: missing D12 BENCH_DAILY_QUOTA_CMD: expected [] to deeply equal [ Array(1) ]
+12.20 weekly as array: missing D12 BENCH_DAILY_QUOTA_CMD: expected [] to deeply equal [ Array(1) ]
+12.20 monthly as array: missing D12 BENCH_DAILY_QUOTA_CMD: expected [] to deeply equal [ Array(1) ]
+12.20 monthly inherited key: missing D12 BENCH_DAILY_QUOTA_CMD: expected [] to deeply equal [ Array(1) ]
+12.20 weekly inherited key: missing D12 BENCH_DAILY_QUOTA_CMD: expected [] to deeply equal [ Array(1) ]
+12.20 trailing text: missing D12 BENCH_DAILY_QUOTA_CMD: expected [] to deeply equal [ 'DAILY SKIP go-guard: read failed' ]
+12.20 NaN token: missing D12 BENCH_DAILY_QUOTA_CMD: expected [] to deeply equal [ 'DAILY SKIP go-guard: read failed' ]
+12.20 byte order mark: missing D12 BENCH_DAILY_QUOTA_CMD: expected [] to deeply equal [ 'DAILY SKIP go-guard: read failed' ]
+=== Total: 118 checks (PASS=65, FAIL=53) ===
+
+ ❯ schedule-tests/daily-schedule.test.ts (118 tests | 53 failed) 276370ms
+   ✓ selector (23)
+     ✓ 6.1.1 untested first: daily-pick.ts 619ms
+     ✓ 6.1.2 untested tie: daily-pick.ts byte order 656ms
+     ✓ 6.1.3 stalest: daily-pick.ts last_test 682ms
+     ✓ 6.1.4 stalest tie: daily-pick.ts requests then byte order 1367ms
+     ✓ 6.1.5 directory time: daily-pick.ts ignores mtime 704ms
+     ✓ 6.1.6 day record date: daily-pick.ts last_test 1339ms
+     ✓ 6.1.7 latest run: daily-pick.ts last_test 664ms
+     ✓ 6.1.8 no week: daily-pick.ts zero date 673ms
+     ✓ 6.1.9 unpriced: daily-pick.ts excluded.unpriced 664ms
+     ✓ 6.1.10 gone: daily-pick.ts excluded.gone 684ms
+     ✓ 6.1.11 unservable: daily-pick.ts exact served line 665ms
+     ✓ 6.1.12 this week: daily-pick.ts excluded.this_week 696ms
+     ✓ 6.1.13 none: daily-pick.ts exit 3 662ms
+     ✓ 6.1.14 identity: daily-pick.ts OpenCode identity and aliases 677ms
+     ✓ 6.1.15 invalid run: daily-pick.ts tested identity 653ms
+     ✓ 6.1.16 resume: daily-pick.ts short JSON and line 688ms
+     ✓ 6.1.17 bad day record: daily-pick.ts exit 2 684ms
+     ✓ 6.1.18 input faults: daily-pick.ts exit 2 with no stdout 5642ms
+     ✓ 6.1.19 hermetic: daily-pick.ts ignores poisoned environment 1373ms
+     ✓ 6.1.20 determinism: daily-pick.ts ignores input order 1397ms
+     ✓ 6.1.21 run-list: daily-pick.ts --day-runs exact IDs 673ms
+     ✓ 6.1.22 labeled line: daily-pick.ts exact stderr 656ms
+     ✓ 6.1.23 untested before a no-week run: daily-pick.ts rule 4 673ms
+   ✓ batch pin (9)
+     ✓ 6.2.1 build: batch.sh --model exact six IDs 2078ms
+     ✓ 6.2.2 other tracks: batch.sh --model exact prefixes 6008ms
+     ✓ 6.2.3 unknown ID: batch.sh --model exits 2 1992ms
+     ✓ 6.2.4 no value: batch.sh --model exits 2 1318ms
+     ✓ 6.2.9 empty value: batch.sh --model exits 2 1330ms
+     ✓ 6.2.5 unsafe IDs: batch.sh --model exits 2 4046ms
+     ✓ 6.2.6 pin wins: batch.sh --model ignores FORCE and failing batch model 1734ms
+     ✓ 6.2.7 no pin: batch.sh preserves exact batch list 2736ms
+     ✓ 6.2.8 no variable pin: batch.sh ignores BENCH_MODEL 2897ms
+   ❯ daily job (12)
+     × 6.3.1 dry run: cron-daily.sh exact pick and 12 planned IDs 1606ms
+     ✓ 6.3.2 empty catalog: cron-daily.sh fails before pick 1662ms
+     ✓ 6.3.3 bad inputs: cron-daily.sh catalog and served failure labels 4957ms
+     × 6.3.4 live mode: cron-daily.sh writes day record before runner 1205ms
+     × 6.3.5 same day: cron-daily.sh resumes the recorded model 1178ms
+     × 6.3.6 next week: cron-daily.sh selects a new model with the recorded date 1205ms
+     ✓ 6.3.7 lock held: cron-daily.sh selects nothing 69ms
+     ✓ 6.3.8 bad day record: cron-daily.sh stops before runner 1084ms
+     × 6.3.9 none: cron-daily.sh publishes nothing 1194ms
+     × 6.3.10 runner failure: day record runner_exit is 4 1131ms
+     ✓ 6.3.11 shared lock: cron-daily.sh selects nothing 63ms
+     × 6.3.12 zero runs: cron-daily.sh fails the day 1137ms
+   ❯ artifacts (16)
+     ✓ 6.4.1 weekly.sh forwards batch.sh --model arguments 6ms
+     × 6.4.2 batch.sh retains the exact self-check scrub list 2ms
+     ✓ 6.4.3 publish scope: cron-daily.sh commits only docs/ 3ms
+     × 6.4.4 publish scope: the publish commit holds only docs/ 1299ms
+     × 6.4.6 a leaking ingest output is dropped; the benchmark still publishes 1332ms
+     ✓ 6.4.7 a failing scan refuses the whole push 4235ms
+     ✓ 6.4.8 a failed ingest still publishes the benchmark alone 4088ms
+     ✓ 6.4.9 a failed publication diff refuses the push 3448ms
+     ✓ 6.4.13 a failed path-list read refuses the push 3394ms
+     ✓ 6.4.14 a copy from the remote base still publishes 13945ms
+     ✓ 6.4.10 a failed blob extraction refuses the push 3385ms
+     ✓ 6.4.11 a rename from outside the allowlist refuses the push 3328ms
+     ✓ 6.4.12 stale publication worktree records do not break the next run 7797ms
+     ✓ 6.4.5 header: cron-daily.sh names the timer and Persistent=false 2ms
+     ✓ 6.4.6 live quota source: cron-daily.sh names the local port read 1ms
+     ✓ 6.4.7 post steps: cron-daily.sh names the steps after the four batches 2ms
+   ❯ adversarial (7)
+     × 12.1 two models on one day: cron-daily.sh keeps the recorded model until the operator deletes the record 1170ms
+     × 12.2 unpriced id: cron-daily.sh never selects a model that the price table names in aliases only 1154ms
+     ✓ 12.3 stale model: daily-pick.ts ignores a directory time and an unrelated day record 1280ms
+     × 12.4 invalid runs: cron-daily.sh selects another model on the next day 1189ms
+     × 12.5 hostile id: cron-daily.sh never runs an id that came from the endpoint 1165ms
+     ✓ 12.6 dry run writes nothing: cron-daily.sh leaves the temporary root unchanged 1181ms
+     ✓ 12.7 forged date: daily-pick.ts dates only the run that the day record lists 689ms
+   ❯ O1 conditions (38)
+     × 6.5.1 stop before batch 1: quota 81 writes an empty record 1150ms
+     × 6.5.2 exactly 80 continues: four batches and go_guard_stop null 1289ms
+     × 6.5.3 80.0 continues: a string compare must not stop the day 1788ms
+     × 6.5.4 failed read: a non-zero quota command stops even with JSON 1789ms
+     × 6.5.5 missing field: absent or null usedPercent stops the day 3539ms
+     × 6.5.6 not a number: a JSON string must not be coerced 1789ms
+     × 6.5.7 empty output: empty or whitespace is a failed read 3521ms
+     × 6.5.8 stop before batch 2: the record keeps the build run ids 1562ms
+     × 6.5.9 stop before batch 3: the record keeps build and bugfix run ids 1474ms
+     × 6.5.10 stop before batch 4: the record keeps build, bugfix, and tests run ids 1459ms
+     × 6.5.11 dry-run clean read: one guard line and no model call 1161ms
+     × 6.5.12 dry-run stop: planned=0 and no batch dry run 1172ms
+     × 6.5.13 per-batch order: quota, build, quota, bugfix, quota, tests, quota, change 1587ms
+     ✓ 6.5.14 push at the parent: git push origin <sha>:main 4252ms
+     ✓ 6.5.15 other local commits: the push carries only the publication 3875ms
+     ✓ 6.5.16 origin/main moved: the publication starts at the fresh remote 3796ms
+     ✓ 6.5.17 failed fetch: the push fails and the commit stays local 3369ms
+     ✓ 6.5.18 selector exit 1: the job must not take the no-pick path 1250ms
+     ✓ 6.5.19 selector exit 4: the job exits 4 and writes no day record 1172ms
+     ✓ 6.5.20 selector exit 2: the fail path stays and the job selects no model 1172ms
+     ✓ 6.5.21 selector exit 3: the no-pick path stays 1188ms
+     ✓ 6.5.22 unit files: the service and the timer hold the D11 lines 3ms
+     ✓ 6.5.23 resume record: counts, excluded, order, and last_test stay 7778ms
+     × 6.5.24 value 80.0001: the skip line keeps the full number 1203ms
+     × 6.5.25 weekly below 0: the skip line keeps the sign 2376ms
+     × 6.5.26 monthly missing field: absent, empty, or null stops the day 3943ms
+     × 6.5.27 monthly not a number: a string, a boolean, or an array stops the day 4427ms
+     × 6.5.28 monthly below 0: the record keeps the monthly reason 1200ms
+     × 6.5.29 monthly above 100: the skip line names the monthly window 1193ms
+     × 6.5.30 clean-read line: the weekly value comes first and the monthly value second 1167ms
+     × 6.5.31 monthly exactly 80 and 80.0 continue: four batches and no skip line 2339ms
+     × 6.5.32 monthly 80.0001: the day continues under the monthly limit of 100 1169ms
+     × 6.5.33 zero for both windows continues: four batches and four guard lines 1148ms
+     × 6.5.34 monthly stop before batch 2: the record keeps the build run ids 1157ms
+     × 6.5.35 dry-run monthly stop: planned=0 and no batch dry run 1154ms
+     × 6.5.36 weekly first: the weekly check decides the reason 3500ms
+     × 6.5.37 monthly 99.9: the day continues 1156ms
+     × 6.5.38 monthly 100.0001: the skip line keeps the full number 1157ms
+   ❯ adversarial 4b (13)
+     × 12.8 hostile quota output: quota text never reaches shell evaluation 5808ms
+     × 12.9 string number: a quoted number is not coerced 4621ms
+     × 12.10 wrong JSON: another window never satisfies the weekly field 4617ms
+     × 12.11 value 80.0001 after two clean reads: the third read stops before batch 3 1167ms
+     ✓ 12.12 remote rejects the push: three attempts, exit 1, the commit stays local 8971ms
+     ✓ 12.13 push race: the remote tip is the docs commit, not a later local commit 8806ms
+     × 12.14 monthly as a JSON string: the job never coerces it 4619ms
+     × 12.15 1e400: a non-finite value stops the day for each window and sign 4656ms
+     × 12.16 monthly absent with a valid weekly value: a neighbor key never satisfies monthly 5804ms
+     × 12.17 a weekly stop hides a bad monthly value: the weekly reason stays alone 3500ms
+     × 12.18 monthly compare fault: only the monthly compare process fails (Review A F1) 1216ms
+     × 12.19 boundary numbers: exponent forms, zero, and the next double above 80 12708ms
+     × 12.20 payload shapes: arrays, inherited keys, and bad syntax stop the day 12527ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 53 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  schedule-tests/daily-schedule.test.ts > daily job > 6.3.1 dry run: cron-daily.sh exact pick and 12 planned IDs
+AssertionError: harness/cron-daily.sh (5.3), day record run_ids/runner_exit (5.4): missing D12 DAILY GO-GUARD weekly=10 monthly=10: expected [] to deeply equal [ Array(1) ]
+
+- Expected
++ Received
+
+- [
+-   "DAILY GO-GUARD weekly=10 monthly=10",
+- ]
++ []
+
+ ❯ schedule-tests/daily-schedule.test.ts:501:78
+    499|     jobSetup(w); const r = job(w, ["--dry-run"]);
+    500|     const guard = lines(r, "DAILY GO-GUARD ");
+    501|     expect(guard, `${JOB}: missing D12 DAILY GO-GUARD weekly=10 monthl…
+       |                                                                              ^
+    502|     expect(r.status, `${JOB}: missing --dry-run; ${r.stderr}`).toBe(0);
+    503|     assertJobPick(r, jobSelection());
+ ❯ schedule-tests/daily-schedule.test.ts:35:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/53]⎯
+
+ FAIL  schedule-tests/daily-schedule.test.ts > daily job > 6.3.4 live mode: cron-daily.sh writes day record before runner
+AssertionError: harness/cron-daily.sh (5.3), day record run_ids/runner_exit (5.4): missing D12 BENCH_DAILY_BATCH; : expected 3 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 3
+
+ ❯ schedule-tests/daily-schedule.test.ts:530:76
+    528|   caseOf("6.3.4 live mode: cron-daily.sh writes day record before runn…
+    529|     jobSetup(w); const r = job(w); const e = jobSelection();
+    530|     expect(r.status, `${JOB}: missing D12 BENCH_DAILY_BATCH; ${r.stder…
+       |                                                                            ^
+    531|     assertJobPick(r, e); assertStartRecord(w, e);
+    532|     expect(record(w), `${JOB}: missing run_ids and runner_exit update`…
+ ❯ schedule-tests/daily-schedule.test.ts:35:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/53]⎯
+
+ FAIL  schedule-tests/daily-schedule.test.ts > daily job > 6.3.5 same day: cron-daily.sh resumes the recorded model
+AssertionError: harness/cron-daily.sh (5.3), day record run_ids/runner_exit (5.4): missing D12 BENCH_DAILY_BATCH; : expected 3 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 3
+
+ ❯ schedule-tests/daily-schedule.test.ts:540:76
+    538|   caseOf("6.3.5 same day: cron-daily.sh resumes the recorded model", w…
+    539|     jobSetup(w); const a = job(w);
+    540|     expect(a.status, `${JOB}: missing D12 BENCH_DAILY_BATCH; ${a.stder…
+       |                                                                            ^
+    541|     assertJobPick(a, jobSelection()); assertStartRecord(w, jobSelectio…
+    542|     writeFileSync(w.served, "opencode-go/batch-a\n"); const b = job(w);
+ ❯ schedule-tests/daily-schedule.test.ts:35:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/53]⎯
+
+ FAIL  schedule-tests/daily-schedule.test.ts > daily job > 6.3.6 next week: cron-daily.sh selects a new model with the recorded date
+AssertionError: harness/cron-daily.sh (5.3), day record run_ids/runner_exit (5.4): missing D12 BENCH_DAILY_BATCH; : expected 3 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 3
+
+ ❯ schedule-tests/daily-schedule.test.ts:552:76
+    550|   caseOf("6.3.6 next week: cron-daily.sh selects a new model with the …
+    551|     jobSetup(w); const a = job(w);
+    552|     expect(a.status, `${JOB}: missing D12 BENCH_DAILY_BATCH; ${a.stder…
+       |                                                                            ^
+    553|     const e = expected("batch-a", "untested", [row("batch-a", 80), row…
+    554|     const b = job(w, [], {}, "2026-11-02"); expect(b.status, JOB).toBe…
+ ❯ schedule-tests/daily-schedule.test.ts:35:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/53]⎯
+
+ FAIL  schedule-tests/daily-schedule.test.ts > daily job > 6.3.9 none: cron-daily.sh publishes nothing
+AssertionError: harness/cron-daily.sh (5.3), day record run_ids/runner_exit (5.4): missing exact DAILY_PICK line: expected [] to deeply equal [ Array(1) ]
+
+- Expected
++ Received
+
+- [
+-   "DAILY_PICK date=2026-10-26 model=none reason=none last_test=none candidates=2 eligible=0 untested=0",
+- ]
++ []
+
+ ❯ assertJobPick schedule-tests/daily-schedule.test.ts:473:119
+    471| }
+    472| const STUB_IDS = ["a-glm-5-2-2026w44-r1", "b-glm-5-2-2026w44-r1"];
+    473| function assertJobPick(r: Result, e: Json) { expect(lines(r, "DAILY_PI…
+       |                                                                                                                       ^
+    474| function assertStartRecord(w: Work, e: Json, jobIndex = 0) {
+    475|   const c = batchCalls(w);
+ ❯ schedule-tests/daily-schedule.test.ts:591:5
+ ❯ schedule-tests/daily-schedule.test.ts:35:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/53]⎯
+
+ FAIL  schedule-tests/daily-schedule.test.ts > daily job > 6.3.10 runner failure: day record runner_exit is 4
+AssertionError: harness/cron-daily.sh (5.3), day record run_ids/runner_exit (5.4): missing exact DAILY_PICK line: expected [] to deeply equal [ Array(1) ]
+
+- Expected
++ Received
+
+- [
+-   "DAILY_PICK date=2026-10-26 model=glm-5.2 reason=untested last_test=none candidates=2 eligible=2 untested=2",
+- ]
++ []
+
+ ❯ assertJobPick schedule-tests/daily-schedule.test.ts:473:119
+    471| }
+    472| const STUB_IDS = ["a-glm-5-2-2026w44-r1", "b-glm-5-2-2026w44-r1"];
+    473| function assertJobPick(r: Result, e: Json) { expect(lines(r, "DAILY_PI…
+       |                                                                                                                       ^
+    474| function assertStartRecord(w: Work, e: Json, jobIndex = 0) {
+    475|   const c = batchCalls(w);
+ ❯ schedule-tests/daily-schedule.test.ts:599:5
+ ❯ schedule-tests/daily-schedule.test.ts:35:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/53]⎯
+
+ FAIL  schedule-tests/daily-schedule.test.ts > daily job > 6.3.12 zero runs: cron-daily.sh fails the day
+AssertionError: harness/cron-daily.sh (5.3), day record run_ids/runner_exit (5.4): missing exact DAILY_PICK line: expected [] to deeply equal [ Array(1) ]
+
+- Expected
++ Received
+
+- [
+-   "DAILY_PICK date=2026-10-26 model=glm-5.2 reason=untested last_test=none candidates=2 eligible=2 untested=2",
+- ]
++ []
+
+ ❯ assertJobPick schedule-tests/daily-schedule.test.ts:473:119
+    471| }
+    472| const STUB_IDS = ["a-glm-5-2-2026w44-r1", "b-glm-5-2-2026w44-r1"];
+    473| function assertJobPick(r: Result, e: Json) { expect(lines(r, "DAILY_PI…
+       |                                                                                                                       ^
+    474| function assertStartRecord(w: Work, e: Json, jobIndex = 0) {
+    475|   const c = batchCalls(w);
+ ❯ schedule-tests/daily-schedule.test.ts:629:5
+ ❯ schedule-tests/daily-schedule.test.ts:35:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/53]⎯
+
+ FAIL  schedule-tests/daily-schedule.test.ts > artifacts > 6.4.2 batch.sh retains the exact self-check scrub list
+AssertionError: harness/batch.sh --model (5.2): self-check must retain BENCH_TRACK and repeat scrubbing: expected [ Array(1) ] to deeply equal [ Array(1) ]
+
+- Expected
++ Received
+
+  [
+-   "  if ! env -u BENCH_TRACK -u REPS -u REPS_BUILD -u REPS_BUGFIX -u REPS_TESTS -u REPS_CHANGE npm run --silent \"$meta_script\" > \"meta-selfcheck.log\" 2>&1; then",
++   "  if ! env -u BENCH_TRACK -u REPS -u REPS_BUILD -u REPS_BUGFIX -u REPS_TESTS -u REPS_CHANGE -u REPS_DOCS_AND_OPS npm run --silent \"$meta_script\" > \"meta-selfcheck.log\" 2>&1; then",
+  ]
+
+ ❯ schedule-tests/daily-schedule.test.ts:648:92
+    646|     const batch = readFileSync(join(HARNESS, "batch.sh"), "utf8");
+    647|     const invocations = batch.split(/\r?\n/).filter(line => line.inclu…
+    648|     expect(invocations, `${PIN}: self-check must retain BENCH_TRACK an…
+       |                                                                                            ^
+    649|       '  if ! env -u BENCH_TRACK -u REPS -u REPS_BUILD -u REPS_BUGFIX …
+    650|     ]);
+ ❯ schedule-tests/daily-schedule.test.ts:35:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/53]⎯
+
+ FAIL  schedule-tests/daily-schedule.test.ts > artifacts > 6.4.4 publish scope: the publish commit holds only docs/
+AssertionError: harness/cron-daily.sh (5.3), day record run_ids/runner_exit (5.4): missing D12 BENCH_DAILY_BATCH; D16 git push origin <sha>:main; : expected 3 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 3
+
+ ❯ schedule-tests/daily-schedule.test.ts:721:118
+    719|     });
+    720|     const result: Result = { status: r.status, stdout: r.stdout, stder…
+    721|     expect(result.status, `${JOB}: missing D12 BENCH_DAILY_BATCH; D16 …
+       |                                                                                                                      ^
+    722|     const published = lines(result, "DAILY PUBLISH ");
+    723|     expect(published.length, JOB).toBe(1);
+ ❯ schedule-tests/daily-schedule.test.ts:35:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/53]⎯
+
+ FAIL  schedule-tests/daily-schedule.test.ts > artifacts > 6.4.6 a leaking ingest output is dropped; the benchmark still publishes
+AssertionError: harness/cron-daily.sh (5.3), day record run_ids/runner_exit (5.4): the benchmark must still publish
+DAILY START 2026-11-30T06:26:19+07:00
+DAILY OPENCODE_HOME /home/daniebo/Desktop/lending-desk-bench/.tmp/tmp/daily-schedule-LBzFrt/pub/.tmp/opencode-host-daily-3600378
+DAILY CATCHUP local=2026-11-30 run_day=no board=0 due=14
+DAILY HEAVY /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh
+DAILY SKIP policy unavailable
+DAILY PUBLISH none
+DAILY END 2026-11-30T06:26:19+07:00
+OPENCODE_HOME CLEANUP stopped=0 path=/home/daniebo/Desktop/lending-desk-bench/.tmp/tmp/daily-schedule-LBzFrt/pub/.tmp/opencode-host-daily-3600378
+DAILY NOTIFY lending-desk-daily SKIP 2026-10-26 exit=3: policy unavailable; publish=none rows=0
+
+: expected 3 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 3
+
+ ❯ schedule-tests/daily-schedule.test.ts:791:107
+    789|     });
+    790|     const result: Result = { status: r.status, stdout: r.stdout, stder…
+    791|     expect(result.status, `${JOB}: the benchmark must still publish\n$…
+       |                                                                                                           ^
+    792|     expect(lines(result, "DAILY INGEST OK "), result.stdout).toHaveLen…
+    793|     expect(lines(result, "DAILY INGEST SKIPPED"), result.stdout).toHav…
+ ❯ schedule-tests/daily-schedule.test.ts:35:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/53]⎯
+
+ FAIL  schedule-tests/daily-schedule.test.ts > adversarial > 12.1 two models on one day: cron-daily.sh keeps the recorded model until the operator deletes the record
+AssertionError: harness/cron-daily.sh (5.3), day record run_ids/runner_exit (5.4): missing D12 BENCH_DAILY_BATCH; : expected 3 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 3
+
+ ❯ schedule-tests/daily-schedule.test.ts:1039:84
+    1037|     jobSetup(w);
+    1038|     const first = job(w);
+    1039|     expect(first.status, `${JOB}: missing D12 BENCH_DAILY_BATCH; ${fir…
+       |                                                                                    ^
+    1040|     assertJobPick(first, jobSelection());
+    1041|     // A new live list. A new selection would now give another model, …
+ ❯ schedule-tests/daily-schedule.test.ts:35:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/53]⎯
+
+ FAIL  schedule-tests/daily-schedule.test.ts > adversarial > 12.2 unpriced id: cron-daily.sh never selects a model that the price table names in aliases only
+AssertionError: harness/cron-daily.sh (5.3), day record run_ids/runner_exit (5.4): missing D12 BENCH_DAILY_BATCH; : expected 3 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 3
+
+ ❯ schedule-tests/daily-schedule.test.ts:1068:76
+    1066|     inputs(w, { a: 50, b: 100 }, ["x-alias", "a"], ["x-alias", "a", "b…
+    1067|     const r = job(w);
+    1068|     expect(r.status, `${JOB}: missing D12 BENCH_DAILY_BATCH; ${r.stder…
+       |                                                                            ^
+    1069|     const e = expected("a", "untested", [row("a", 50)], [2, 1, 1, 1], …
+    1070|     assertJobPick(r, e);
+ ❯ schedule-tests/daily-schedule.test.ts:35:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/53]⎯
+
+ FAIL  schedule-tests/daily-schedule.test.ts > adversarial > 12.4 invalid runs: cron-daily.sh selects another model on the next day
+AssertionError: harness/cron-daily.sh (5.3), day record run_ids/runner_exit (5.4): missing D12 BENCH_DAILY_BATCH; : expected 3 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 3
+
+ ❯ schedule-tests/daily-schedule.test.ts:1092:84
+    1090|     const invalid = { STUB_INVALID: "1" };
+    1091|     const first = job(w, [], invalid);
+    1092|     expect(first.status, `${JOB}: missing D12 BENCH_DAILY_BATCH; ${fir…
+       |                                                                                    ^
+    1093|     assertJobPick(first, jobSelection());
+    1094|     // The runs of the first day are not valid. They still count as a …
+ ❯ schedule-tests/daily-schedule.test.ts:35:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/53]⎯
+
+ FAIL  schedule-tests/daily-schedule.test.ts > adversarial > 12.5 hostile id: cron-daily.sh never runs an id that came from the endpoint
+AssertionError: harness/cron-daily.sh (5.3), day record run_ids/runner_exit (5.4): missing D12 BENCH_DAILY_BATCH; : expected 3 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 3
+
+ ❯ schedule-tests/daily-schedule.test.ts:1118:76
+    1116|     writeFileSync(join(w.bin, "id"), `#!/usr/bin/env bash\ntouch "${jo…
+    1117|     const r = job(w);
+    1118|     expect(r.status, `${JOB}: missing D12 BENCH_DAILY_BATCH; ${r.stder…
+       |                                                                            ^
+    1119|     const e = expected("safe-model", "untested", [row("safe-model", 10…
+    1120|       { unpriced: ["$(id)", "../../etc", `x; touch ${pwned}`] });
+ ❯ schedule-tests/daily-schedule.test.ts:35:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/53]⎯
+
+ FAIL  schedule-tests/daily-schedule.test.ts > O1 conditions > 6.5.1 stop before batch 1: quota 81 writes an empty record
+AssertionError: 6.5.1: missing D12 BENCH_DAILY_QUOTA_CMD: expected [] to deeply equal [ Array(1) ]
+
+- Expected
++ Received
+
+- [
+-   "DAILY SKIP go-guard: weekly used 81 percent",
+- ]
++ []
+
+ ❯ assertSkip schedule-tests/daily-schedule.test.ts:1250:73
+    1248| }
+    1249| function assertSkip(w: Work, r: Result, reason: string, label: string)…
+    1250|   expect(lines(r, "DAILY SKIP go-guard:"), `${label}: missing ${D12Q}`…
+       |                                                                         ^
+    1251|   expect(lines(r, "DAILY GO-GUARD "), `${label}: a stop must not also …
+    1252|   expect(r.status, `${label}: missing ${D12Q} exit 3`).toBe(3);
+ ❯ schedule-tests/daily-schedule.test.ts:1403:5
+ ❯ schedule-tests/daily-schedule.test.ts:35:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/53]⎯
+
+ FAIL  schedule-tests/daily-schedule.test.ts > O1 conditions > 6.5.2 exactly 80 continues: four batches and go_guard_stop null
+AssertionError: 6.5.2: missing D12 BENCH_DAILY_BATCH: expected [] to deeply equal [ Array(4) ]
+
+- Expected
++ Received
+
+- [
+-   "build",
+-   "bugfix",
+-   "tests",
+-   "change",
+- ]
++ []
+
+ ❯ schedule-tests/daily-schedule.test.ts:1411:109
+    1409|     const r = guardJob(w, [{ value: 80 }, { value: 80 }, { value: 80 }…
+    1410|     expect(lines(r, "DAILY SKIP go-guard:"), `6.5.2: ${D12Q} must not …
+    1411|     expect(orderLog(w).filter(row => row.kind === "batch").map(row => …
+       |                                                                                                             ^
+    1412|     expect(record(w).go_guard_stop, `6.5.2: missing ${D12Q} go_guard_s…
+    1413|   });
+ ❯ schedule-tests/daily-schedule.test.ts:35:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/53]⎯
+
+ FAIL  schedule-tests/daily-schedule.test.ts > O1 conditions > 6.5.3 80.0 continues: a string compare must not stop the day
+AssertionError: 6.5.3: missing D12 BENCH_DAILY_BATCH: expected [] to deeply equal [ Array(4) ]
+
+- Expected
++ Received
+
+- [
+-   "build",
+-   "bugfix",
+-   "tests",
+-   "change",
+- ]
++ []
+
+ ❯ schedule-tests/daily-schedule.test.ts:1419:109
+    1417|     const r = guardJob(w, [{ raw }, { raw }, { raw }, { raw }], "quota…
+    1418|     expect(lines(r, "DAILY SKIP go-guard:"), `6.5.3: missing ${D12Q}; …
+    1419|     expect(orderLog(w).filter(row => row.kind === "batch").map(row => …
+       |                                                                                                             ^
+    1420|     expect(record(w).go_guard_stop, `6.5.3: missing ${D12Q} go_guard_s…
+    1421|   });
+ ❯ schedule-tests/daily-schedule.test.ts:35:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/53]⎯
+
+ FAIL  schedule-tests/daily-schedule.test.ts > O1 conditions > 6.5.4 failed read: a non-zero quota command stops even with JSON
+AssertionError: 6.5.4: missing D12 BENCH_DAILY_QUOTA_CMD: expected [] to deeply equal [ 'DAILY SKIP go-guard: read failed' ]
+
+- Expected
++ Received
+
+- [
+-   "DAILY SKIP go-guard: read failed",
+- ]
++ []
+
+ ❯ assertSkip schedule-tests/daily-schedule.test.ts:1250:73
+    1248| }
+    1249| function assertSkip(w: Work, r: Result, reason: string, label: string)…
+    1250|   expect(lines(r, "DAILY SKIP go-guard:"), `${label}: missing ${D12Q}`…
+       |                                                                         ^
+    1251|   expect(lines(r, "DAILY GO-GUARD "), `${label}: a stop must not also …
+    1252|   expect(r.status, `${label}: missing ${D12Q} exit 3`).toBe(3);
+ ❯ schedule-tests/daily-schedule.test.ts:1425:5
+ ❯ schedule-tests/daily-schedule.test.ts:35:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/53]⎯
+
+ FAIL  schedule-tests/daily-schedule.test.ts > O1 conditions > 6.5.5 missing field: absent or null usedPercent stops the day
+Error: 6.5.5 ok: missing D12 BENCH_DAILY_QUOTA_CMD: expected [] to deeply equal [ Array(1) ]
+6.5.5 null: missing D12 BENCH_DAILY_QUOTA_CMD: expected [] to deeply equal [ Array(1) ]
+ ❯ each schedule-tests/daily-schedule.test.ts:46:30
+     44|     catch (error) { failures.push(error instanceof Error ? error.messa…
+     45|   }
+     46|   if (failures.length) throw new Error(failures.join("\n"));
+       |                              ^
+     47| }
+     48| afterAll(() => {
+ ❯ schedule-tests/daily-schedule.test.ts:1429:5
+ ❯ schedule-tests/daily-schedule.test.ts:35:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/53]⎯
+
+ FAIL  schedule-tests/daily-schedule.test.ts > O1 conditions > 6.5.6 not a number: a JSON string must not be coerced
+AssertionError: 6.5.6: missing D12 BENCH_DAILY_QUOTA_CMD: expected [] to deeply equal [ 'DAILY SKIP go-guard: not a number' ]
+
+- Expected
++ Received
+
+- [
+-   "DAILY SKIP go-guard: not a number",
+- ]
++ []
+
+ ❯ assertSkip schedule-tests/daily-schedule.test.ts:1250:73
+    1248| }
+    1249| function assertSkip(w: Work, r: Result, reason: string, label: string)…
+    1250|   expect(lines(r, "DAILY SKIP go-guard:"), `${label}: missing ${D12Q}`…
+       |                                                                         ^
+    1251|   expect(lines(r, "DAILY GO-GUARD "), `${label}: a stop must not also …
+    1252|   expect(r.status, `${label}: missing ${D12Q} exit 3`).toBe(3);
+ ❯ schedule-tests/daily-schedule.test.ts:1440:5
+ ❯ schedule-tests/daily-schedule.test.ts:35:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[20/53]⎯
+
+ FAIL  schedule-tests/daily-schedule.test.ts > O1 conditions > 6.5.7 empty output: empty or whitespace is a failed read
+Error: 6.5.7 quota-empty-0.cjs: missing D12 BENCH_DAILY_QUOTA_CMD: expected [] to deeply equal [ 'DAILY SKIP go-guard: read failed' ]
+6.5.7 quota-empty-1.cjs: missing D12 BENCH_DAILY_QUOTA_CMD: expected [] to deeply equal [ 'DAILY SKIP go-guard: read failed' ]
+ ❯ each schedule-tests/daily-schedule.test.ts:46:30
+     44|     catch (error) { failures.push(error instanceof Error ? error.messa…
+     45|   }
+     46|   if (failures.length) throw new Error(failures.join("\n"));
+       |                              ^
+     47| }
+     48| afterAll(() => {
+ ❯ schedule-tests/daily-schedule.test.ts:1445:5
+ ❯ schedule-tests/daily-schedule.test.ts:35:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[21/53]⎯
+
+ FAIL  schedule-tests/daily-schedule.test.ts > O1 conditions > 6.5.8 stop before batch 2: the record keeps the build run ids
+AssertionError: 6.5.8: missing D12 BENCH_DAILY_QUOTA_CMD clean reads: expected [] to deeply equal [ Array(1) ]
+
+- Expected
++ Received
+
+- [
+-   "DAILY GO-GUARD weekly=10 monthly=10",
+- ]
++ []
+
+ ❯ assertMidStop schedule-tests/daily-schedule.test.ts:1258:80
+    1256| function assertMidStop(w: Work, r: Result, done: number, label: string…
+    1257|   const tracks = ["build", "bugfix", "tests"].slice(0, done);
+    1258|   expect(lines(r, "DAILY GO-GUARD "), `${label}: missing ${D12Q} clean…
+       |                                                                                ^
+    1259|   expect(lines(r, "DAILY SKIP go-guard:"), `${label}: missing ${D12Q}`…
+    1260|   expect(orderLog(w).filter(row => row.kind === "batch").map(row => ro…
+ ❯ schedule-tests/daily-schedule.test.ts:1458:5
+ ❯ schedule-tests/daily-schedule.test.ts:35:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22/53]⎯
+
+ FAIL  schedule-tests/daily-schedule.test.ts > O1 conditions > 6.5.9 stop before batch 3: the record keeps build and bugfix run ids
+AssertionError: 6.5.9: missing D12 BENCH_DAILY_QUOTA_CMD clean reads: expected [] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+- [
+-   "DAILY GO-GUARD weekly=10 monthly=10",
+-   "DAILY GO-GUARD weekly=10 monthly=10",
+- ]
++ []
+
+ ❯ assertMidStop schedule-tests/daily-schedule.test.ts:1258:80
+    1256| function assertMidStop(w: Work, r: Result, done: number, label: string…
+    1257|   const tracks = ["build", "bugfix", "tests"].slice(0, done);
+    1258|   expect(lines(r, "DAILY GO-GUARD "), `${label}: missing ${D12Q} clean…
+       |                                                                                ^
+    1259|   expect(lines(r, "DAILY SKIP go-guard:"), `${label}: missing ${D12Q}`…
+    1260|   expect(orderLog(w).filter(row => row.kind === "batch").map(row => ro…
+ ❯ schedule-tests/daily-schedule.test.ts:1467:5
+ ❯ schedule-tests/daily-schedule.test.ts:35:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[23/53]⎯
+
+ FAIL  schedule-tests/daily-schedule.test.ts > O1 conditions > 6.5.10 stop before batch 4: the record keeps build, bugfix, and tests run ids
+AssertionError: 6.5.10: missing D12 BENCH_DAILY_QUOTA_CMD clean reads: expected [] to deeply equal [ …(3) ]
+
+- Expected
++ Received
+
+- [
+-   "DAILY GO-GUARD weekly=10 monthly=10",
+-   "DAILY GO-GUARD weekly=10 monthly=10",
+-   "DAILY GO-GUARD weekly=10 monthly=10",
+- ]
++ []
+
+ ❯ assertMidStop schedule-tests/daily-schedule.test.ts:1258:80
+    1256| function assertMidStop(w: Work, r: Result, done: number, label: string…
+    1257|   const tracks = ["build", "bugfix", "tests"].slice(0, done);
+    1258|   expect(lines(r, "DAILY GO-GUARD "), `${label}: missing ${D12Q} clean…
+       |                                                                                ^
+    1259|   expect(lines(r, "DAILY SKIP go-guard:"), `${label}: missing ${D12Q}`…
+    1260|   expect(orderLog(w).filter(row => row.kind === "batch").map(row => ro…
+ ❯ schedule-tests/daily-schedule.test.ts:1475:5
+ ❯ schedule-tests/daily-schedule.test.ts:35:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[24/53]⎯
+
+ FAIL  schedule-tests/daily-schedule.test.ts > O1 conditions > 6.5.11 dry-run clean read: one guard line and no model call
+AssertionError: 6.5.11: missing D12 BENCH_DAILY_QUOTA_CMD DAILY GO-GUARD weekly=10 monthly=10: expected [] to deeply equal [ Array(1) ]
+
+- Expected
++ Received
+
+- [
+-   "DAILY GO-GUARD weekly=10 monthly=10",
+- ]
++ []
+
+ ❯ schedule-tests/daily-schedule.test.ts:1484:104
+    1482|     const quota = writeQuota(w, "quota-dry.cjs", [{ value: 10 }]);
+    1483|     const r = job(w, ["--dry-run"], { BENCH_DAILY_QUOTA_CMD: quota });
+    1484|     expect(lines(r, "DAILY GO-GUARD "), `6.5.11: missing ${D12Q} DAILY…
+       |                                                                                                        ^
+    1485|     expect(lines(r, "DAILY DRY-RUN "), `6.5.11: missing ${D12Q} planne…
+    1486|     expect(readdirSync(w.days), `6.5.11: a dry run writes no day recor…
+ ❯ schedule-tests/daily-schedule.test.ts:35:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[25/53]⎯
+
+ FAIL  schedule-tests/daily-schedule.test.ts > O1 conditions > 6.5.12 dry-run stop: planned=0 and no batch dry run
+AssertionError: 6.5.12: missing D12 BENCH_DAILY_QUOTA_CMD: expected [] to deeply equal [ Array(1) ]
+
+- Expected
++ Received
+
+- [
+-   "DAILY SKIP go-guard: weekly used 81 percent",
+- ]
++ []
+
+ ❯ schedule-tests/daily-schedule.test.ts:1494:73
+    1492|     const quota = writeQuota(w, "quota-dry-stop.cjs", [{ value: 81 }]);
+    1493|     const r = job(w, ["--dry-run"], { BENCH_DAILY_QUOTA_CMD: quota });
+    1494|     expect(lines(r, "DAILY SKIP go-guard:"), `6.5.12: missing ${D12Q}`…
+       |                                                                         ^
+    1495|     expect(lines(r, "DAILY DRY-RUN "), `6.5.12: missing ${D12Q} planne…
+    1496|     expect(r.status, `6.5.12: missing ${D12Q} exit 0`).toBe(0);
+ ❯ schedule-tests/daily-schedule.test.ts:35:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[26/53]⎯
+
+ FAIL  schedule-tests/daily-schedule.test.ts > O1 conditions > 6.5.13 per-batch order: quota, build, quota, bugfix, quota, tests, quota, change
+AssertionError: 6.5.13: missing D12 BENCH_DAILY_QUOTA_CMD and D12 BENCH_DAILY_BATCH order: expected [] to deeply equal [ 'quota', 'build', 'quota', …(5) ]
+
+- Expected
++ Received
+
+- [
+-   "quota",
+-   "build",
+-   "quota",
+-   "bugfix",
+-   "quota",
+-   "tests",
+-   "quota",
+-   "change",
+- ]
++ []
+
+ ❯ schedule-tests/daily-schedule.test.ts:1508:125
+    1506|       BENCH_DAILY_RUNNER: join(w.root, "sentinel-runner.cjs"),
+    1507|     });
+    1508|     expect(orderLog(w).map(row => row.kind === "quota" ? "quota" : row…
+       |                                                                                                                             ^
+    1509|       "quota", "build", "quota", "bugfix", "quota", "tests", "quota", …
+    1510|     ]);
+ ❯ schedule-tests/daily-schedule.test.ts:35:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[27/53]⎯
+
+ FAIL  schedule-tests/daily-schedule.test.ts > O1 conditions > 6.5.24 value 80.0001: the skip line keeps the full number
+AssertionError: 6.5.24: missing D12 BENCH_DAILY_QUOTA_CMD exact 80.0001: expected [] to deeply equal [ Array(1) ]
+
+- Expected
++ Received
+
+- [
+-   "DAILY SKIP go-guard: weekly used 80.0001 percent",
+- ]
++ []
+
+ ❯ schedule-tests/daily-schedule.test.ts:1653:87
+    1651|     jobSetup(w);
+    1652|     const r = guardJob(w, [{ raw: '{"usage":{"windows":{"weekly":{"use…
+    1653|     expect(lines(r, "DAILY SKIP go-guard:"), `6.5.24: missing ${D12Q} …
+       |                                                                                       ^
+    1654|     expect(r.status, `6.5.24: missing ${D12Q} exit 3`).toBe(3);
+    1655|     expect(orderLog(w).filter(row => row.kind === "batch"), `6.5.24: a…
+ ❯ schedule-tests/daily-schedule.test.ts:35:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[28/53]⎯
+
+ FAIL  schedule-tests/daily-schedule.test.ts > O1 conditions > 6.5.25 weekly below 0: the skip line keeps the sign
+Error: 6.5.25 -1: missing D12 BENCH_DAILY_QUOTA_CMD: expected [] to deeply equal [ Array(1) ]
+6.5.25 -0.5: missing D12 BENCH_DAILY_QUOTA_CMD: expected [] to deeply equal [ Array(1) ]
+ ❯ each schedule-tests/daily-schedule.test.ts:46:30
+     44|     catch (error) { failures.push(error instanceof Error ? error.messa…
+     45|   }
+     46|   if (failures.length) throw new Error(failures.join("\n"));
+       |                              ^
+     47| }
+     48| afterAll(() => {
+ ❯ schedule-tests/daily-schedule.test.ts:1659:5
+ ❯ schedule-tests/daily-schedule.test.ts:35:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[29/53]⎯
+
+ FAIL  schedule-tests/daily-schedule.test.ts > O1 conditions > 6.5.26 monthly missing field: absent, empty, or null stops the day
+Error: 6.5.26 absent: missing D12 BENCH_DAILY_QUOTA_CMD: expected [] to deeply equal [ Array(1) ]
+6.5.26 empty: missing D12 BENCH_DAILY_QUOTA_CMD: expected [] to deeply equal [ Array(1) ]
+6.5.26 null: missing D12 BENCH_DAILY_QUOTA_CMD: expected [] to deeply equal [ Array(1) ]
+ ❯ each schedule-tests/daily-schedule.test.ts:46:30
+     44|     catch (error) { failures.push(error instanceof Error ? error.messa…
+     45|   }
+     46|   if (failures.length) throw new Error(failures.join("\n"));
+       |                              ^
+     47| }
+     48| afterAll(() => {
+ ❯ schedule-tests/daily-schedule.test.ts:1673:5
+ ❯ schedule-tests/daily-schedule.test.ts:35:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[30/53]⎯
+
+ FAIL  schedule-tests/daily-schedule.test.ts > O1 conditions > 6.5.27 monthly not a number: a string, a boolean, or an array stops the day
+Error: 6.5.27 string: missing D12 BENCH_DAILY_QUOTA_CMD: expected [] to deeply equal [ Array(1) ]
+6.5.27 boolean: missing D12 BENCH_DAILY_QUOTA_CMD: expected [] to deeply equal [ Array(1) ]
+6.5.27 array: missing D12 BENCH_DAILY_QUOTA_CMD: expected [] to deeply equal [ Array(1) ]
+ ❯ each schedule-tests/daily-schedule.test.ts:46:30
+     44|     catch (error) { failures.push(error instanceof Error ? error.messa…
+     45|   }
+     46|   if (failures.length) throw new Error(failures.join("\n"));
+       |                              ^
+     47| }
+     48| afterAll(() => {
+ ❯ schedule-tests/daily-schedule.test.ts:1687:5
+ ❯ schedule-tests/daily-schedule.test.ts:35:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[31/53]⎯
+
+ FAIL  schedule-tests/daily-schedule.test.ts > O1 conditions > 6.5.28 monthly below 0: the record keeps the monthly reason
+AssertionError: 6.5.28: missing D12 BENCH_DAILY_QUOTA_CMD: expected [] to deeply equal [ Array(1) ]
+
+- Expected
++ Received
+
+- [
+-   "DAILY SKIP go-guard: monthly value -1 is below 0",
+- ]
++ []
+
+ ❯ assertSkip schedule-tests/daily-schedule.test.ts:1250:73
+    1248| }
+    1249| function assertSkip(w: Work, r: Result, reason: string, label: string)…
+    1250|   expect(lines(r, "DAILY SKIP go-guard:"), `${label}: missing ${D12Q}`…
+       |                                                                         ^
+    1251|   expect(lines(r, "DAILY GO-GUARD "), `${label}: a stop must not also …
+    1252|   expect(r.status, `${label}: missing ${D12Q} exit 3`).toBe(3);
+ ❯ schedule-tests/daily-schedule.test.ts:1701:5
+ ❯ schedule-tests/daily-schedule.test.ts:35:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[32/53]⎯
+
+ FAIL  schedule-tests/daily-schedule.test.ts > O1 conditions > 6.5.29 monthly above 100: the skip line names the monthly window
+AssertionError: 6.5.29: missing D12 BENCH_DAILY_QUOTA_CMD: expected [] to deeply equal [ Array(1) ]
+
+- Expected
++ Received
+
+- [
+-   "DAILY SKIP go-guard: monthly used 100.0001 percent",
+- ]
++ []
+
+ ❯ assertSkip schedule-tests/daily-schedule.test.ts:1250:73
+    1248| }
+    1249| function assertSkip(w: Work, r: Result, reason: string, label: string)…
+    1250|   expect(lines(r, "DAILY SKIP go-guard:"), `${label}: missing ${D12Q}`…
+       |                                                                         ^
+    1251|   expect(lines(r, "DAILY GO-GUARD "), `${label}: a stop must not also …
+    1252|   expect(r.status, `${label}: missing ${D12Q} exit 3`).toBe(3);
+ ❯ schedule-tests/daily-schedule.test.ts:1707:5
+ ❯ schedule-tests/daily-schedule.test.ts:35:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[33/53]⎯
+
+ FAIL  schedule-tests/daily-schedule.test.ts > O1 conditions > 6.5.30 clean-read line: the weekly value comes first and the monthly value second
+AssertionError: 6.5.30: missing D12 BENCH_DAILY_QUOTA_CMD exact weekly=<n> monthly=<m> line: expected [] to deeply equal [ …(4) ]
+
+- Expected
++ Received
+
+- [
+-   "DAILY GO-GUARD weekly=10 monthly=20",
+-   "DAILY GO-GUARD weekly=10 monthly=20",
+-   "DAILY GO-GUARD weekly=10 monthly=20",
+-   "DAILY GO-GUARD weekly=10 monthly=20",
+- ]
++ []
+
+ ❯ schedule-tests/daily-schedule.test.ts:1716:102
+    1714|       { value: 10, monthly: 20 }, { value: 10, monthly: 20 }, { value:…
+    1715|     ], "quota-clean.cjs");
+    1716|     expect(lines(r, "DAILY GO-GUARD "), `6.5.30: missing ${D12Q} exact…
+       |                                                                                                      ^
+    1717|       "DAILY GO-GUARD weekly=10 monthly=20", "DAILY GO-GUARD weekly=10…
+    1718|       "DAILY GO-GUARD weekly=10 monthly=20", "DAILY GO-GUARD weekly=10…
+ ❯ schedule-tests/daily-schedule.test.ts:35:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[34/53]⎯
+
+ FAIL  schedule-tests/daily-schedule.test.ts > O1 conditions > 6.5.31 monthly exactly 80 and 80.0 continue: four batches and no skip line
+Error: 6.5.31 80: missing D12 BENCH_DAILY_BATCH: expected [] to deeply equal [ Array(4) ]
+6.5.31 80.0: missing D12 BENCH_DAILY_BATCH: expected [] to deeply equal [ Array(4) ]
+ ❯ each schedule-tests/daily-schedule.test.ts:46:30
+     44|     catch (error) { failures.push(error instanceof Error ? error.messa…
+     45|   }
+     46|   if (failures.length) throw new Error(failures.join("\n"));
+       |                              ^
+     47| }
+     48| afterAll(() => {
+ ❯ schedule-tests/daily-schedule.test.ts:1736:5
+ ❯ schedule-tests/daily-schedule.test.ts:35:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[35/53]⎯
+
+ FAIL  schedule-tests/daily-schedule.test.ts > O1 conditions > 6.5.32 monthly 80.0001: the day continues under the monthly limit of 100
+AssertionError: 6.5.32: missing D12 BENCH_DAILY_BATCH: expected [] to deeply equal [ Array(4) ]
+
+- Expected
++ Received
+
+- [
+-   "build",
+-   "bugfix",
+-   "tests",
+-   "change",
+- ]
++ []
+
+ ❯ schedule-tests/daily-schedule.test.ts:1753:110
+    1751|     const r = guardJob(w, [{ value: 10, monthly: 80.0001 }], "quota-mo…
+    1752|     expect(lines(r, "DAILY SKIP go-guard:"), `6.5.32: ${D12Q} must not…
+    1753|     expect(orderLog(w).filter(row => row.kind === "batch").map(row => …
+       |                                                                                                              ^
+    1754|     expect(record(w).go_guard_stop, `6.5.32: ${D12Q} go_guard_stop nul…
+    1755|   });
+ ❯ schedule-tests/daily-schedule.test.ts:35:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[36/53]⎯
+
+ FAIL  schedule-tests/daily-schedule.test.ts > O1 conditions > 6.5.33 zero for both windows continues: four batches and four guard lines
+AssertionError: 6.5.33: missing D12 BENCH_DAILY_BATCH: expected [] to deeply equal [ Array(4) ]
+
+- Expected
++ Received
+
+- [
+-   "build",
+-   "bugfix",
+-   "tests",
+-   "change",
+- ]
++ []
+
+ ❯ schedule-tests/daily-schedule.test.ts:1762:110
+    1760|     ], "quota-zero.cjs");
+    1761|     expect(lines(r, "DAILY SKIP go-guard:"), `6.5.33: ${D12Q} must not…
+    1762|     expect(orderLog(w).filter(row => row.kind === "batch").map(row => …
+       |                                                                                                              ^
+    1763|     expect(record(w).go_guard_stop, `6.5.33: missing ${D12Q} go_guard_…
+    1764|     expect(lines(r, "DAILY GO-GUARD "), `6.5.33: missing ${D12Q} weekl…
+ ❯ schedule-tests/daily-schedule.test.ts:35:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[37/53]⎯
+
+ FAIL  schedule-tests/daily-schedule.test.ts > O1 conditions > 6.5.34 monthly stop before batch 2: the record keeps the build run ids
+AssertionError: 6.5.34: missing D12 BENCH_DAILY_QUOTA_CMD clean read: expected [] to deeply equal [ Array(1) ]
+
+- Expected
++ Received
+
+- [
+-   "DAILY GO-GUARD weekly=10 monthly=10",
+- ]
++ []
+
+ ❯ schedule-tests/daily-schedule.test.ts:1769:79
+    1767|     jobSetup(w);
+    1768|     const r = guardJob(w, [{ value: 10, monthly: 10 }, { value: 10, mo…
+    1769|     expect(lines(r, "DAILY GO-GUARD "), `6.5.34: missing ${D12Q} clean…
+       |                                                                               ^
+    1770|     expect(lines(r, "DAILY SKIP go-guard:"), `6.5.34: missing ${D12Q} …
+    1771|     expect(orderLog(w).filter(row => row.kind === "batch").map(row => …
+ ❯ schedule-tests/daily-schedule.test.ts:35:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[38/53]⎯
+
+ FAIL  schedule-tests/daily-schedule.test.ts > O1 conditions > 6.5.35 dry-run monthly stop: planned=0 and no batch dry run
+AssertionError: 6.5.35: missing D12 BENCH_DAILY_QUOTA_CMD monthly stop: expected [] to deeply equal [ Array(1) ]
+
+- Expected
++ Received
+
+- [
+-   "DAILY SKIP go-guard: monthly used 100.0001 percent",
+- ]
++ []
+
+ ❯ schedule-tests/daily-schedule.test.ts:1781:86
+    1779|     const quota = writeQuota(w, "quota-monthly-dry-stop.cjs", [{ value…
+    1780|     const r = job(w, ["--dry-run"], { BENCH_DAILY_QUOTA_CMD: quota });
+    1781|     expect(lines(r, "DAILY SKIP go-guard:"), `6.5.35: missing ${D12Q} …
+       |                                                                                      ^
+    1782|     expect(lines(r, "DAILY GO-GUARD "), `6.5.35: a stop must not print…
+    1783|     expect(lines(r, "DAILY DRY-RUN "), `6.5.35: missing ${D12Q} planne…
+ ❯ schedule-tests/daily-schedule.test.ts:35:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[39/53]⎯
+
+ FAIL  schedule-tests/daily-schedule.test.ts > O1 conditions > 6.5.36 weekly first: the weekly check decides the reason
+Error: 6.5.36 below 0: missing D12 BENCH_DAILY_QUOTA_CMD: expected [] to deeply equal [ Array(1) ]
+6.5.36 81 and 81: missing D12 BENCH_DAILY_QUOTA_CMD: expected [] to deeply equal [ Array(1) ]
+6.5.36 weekly text: missing D12 BENCH_DAILY_QUOTA_CMD: expected [] to deeply equal [ 'DAILY SKIP go-guard: not a number' ]
+ ❯ each schedule-tests/daily-schedule.test.ts:46:30
+     44|     catch (error) { failures.push(error instanceof Error ? error.messa…
+     45|   }
+     46|   if (failures.length) throw new Error(failures.join("\n"));
+       |                              ^
+     47| }
+     48| afterAll(() => {
+ ❯ schedule-tests/daily-schedule.test.ts:1791:5
+ ❯ schedule-tests/daily-schedule.test.ts:35:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[40/53]⎯
+
+ FAIL  schedule-tests/daily-schedule.test.ts > O1 conditions > 6.5.37 monthly 99.9: the day continues
+AssertionError: 6.5.37: missing D12 BENCH_DAILY_BATCH: expected [] to deeply equal [ Array(4) ]
+
+- Expected
++ Received
+
+- [
+-   "build",
+-   "bugfix",
+-   "tests",
+-   "change",
+- ]
++ []
+
+ ❯ schedule-tests/daily-schedule.test.ts:1807:110
+    1805|     const r = guardJob(w, [{ value: 10, monthly: 99.9 }], "quota-month…
+    1806|     expect(lines(r, "DAILY SKIP go-guard:"), `6.5.37: ${D12Q} must not…
+    1807|     expect(orderLog(w).filter(row => row.kind === "batch").map(row => …
+       |                                                                                                              ^
+    1808|     expect(record(w).go_guard_stop, `6.5.37: ${D12Q} go_guard_stop nul…
+    1809|   });
+ ❯ schedule-tests/daily-schedule.test.ts:35:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[41/53]⎯
+
+ FAIL  schedule-tests/daily-schedule.test.ts > O1 conditions > 6.5.38 monthly 100.0001: the skip line keeps the full number
+AssertionError: 6.5.38: missing D12 BENCH_DAILY_QUOTA_CMD: expected [] to deeply equal [ Array(1) ]
+
+- Expected
++ Received
+
+- [
+-   "DAILY SKIP go-guard: monthly used 100.0001 percent",
+- ]
++ []
+
+ ❯ assertSkip schedule-tests/daily-schedule.test.ts:1250:73
+    1248| }
+    1249| function assertSkip(w: Work, r: Result, reason: string, label: string)…
+    1250|   expect(lines(r, "DAILY SKIP go-guard:"), `${label}: missing ${D12Q}`…
+       |                                                                         ^
+    1251|   expect(lines(r, "DAILY GO-GUARD "), `${label}: a stop must not also …
+    1252|   expect(r.status, `${label}: missing ${D12Q} exit 3`).toBe(3);
+ ❯ schedule-tests/daily-schedule.test.ts:1813:5
+ ❯ schedule-tests/daily-schedule.test.ts:35:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[42/53]⎯
+
+ FAIL  schedule-tests/daily-schedule.test.ts > adversarial 4b > 12.8 hostile quota output: quota text never reaches shell evaluation
+Error: 12.8 weekly JSON string: missing D12 BENCH_DAILY_QUOTA_CMD: expected [] to deeply equal [ 'DAILY SKIP go-guard: not a number' ]
+12.8 monthly JSON string: missing D12 BENCH_DAILY_QUOTA_CMD: expected [] to deeply equal [ Array(1) ]
+12.8 raw command substitution: missing D12 BENCH_DAILY_QUOTA_CMD: expected [] to deeply equal [ 'DAILY SKIP go-guard: read failed' ]
+12.8 raw backticks: missing D12 BENCH_DAILY_QUOTA_CMD: expected [] to deeply equal [ 'DAILY SKIP go-guard: read failed' ]
+12.8 number then command: missing D12 BENCH_DAILY_QUOTA_CMD: expected [] to deeply equal [ 'DAILY SKIP go-guard: read failed' ]
+ ❯ each schedule-tests/daily-schedule.test.ts:46:30
+     44|     catch (error) { failures.push(error instanceof Error ? error.messa…
+     45|   }
+     46|   if (failures.length) throw new Error(failures.join("\n"));
+       |                              ^
+     47| }
+     48| afterAll(() => {
+ ❯ schedule-tests/daily-schedule.test.ts:1915:5
+ ❯ schedule-tests/daily-schedule.test.ts:35:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[43/53]⎯
+
+ FAIL  schedule-tests/daily-schedule.test.ts > adversarial 4b > 12.9 string number: a quoted number is not coerced
+Error: 12.9 "81": missing D12 BENCH_DAILY_QUOTA_CMD: expected [] to deeply equal [ 'DAILY SKIP go-guard: not a number' ]
+12.9 "80": missing D12 BENCH_DAILY_QUOTA_CMD: expected [] to deeply equal [ 'DAILY SKIP go-guard: not a number' ]
+12.9 "10": missing D12 BENCH_DAILY_QUOTA_CMD: expected [] to deeply equal [ 'DAILY SKIP go-guard: not a number' ]
+12.9 "0": missing D12 BENCH_DAILY_QUOTA_CMD: expected [] to deeply equal [ 'DAILY SKIP go-guard: not a number' ]
+ ❯ each schedule-tests/daily-schedule.test.ts:46:30
+     44|     catch (error) { failures.push(error instanceof Error ? error.messa…
+     45|   }
+     46|   if (failures.length) throw new Error(failures.join("\n"));
+       |                              ^
+     47| }
+     48| afterAll(() => {
+ ❯ schedule-tests/daily-schedule.test.ts:1931:5
+ ❯ schedule-tests/daily-schedule.test.ts:35:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[44/53]⎯
+
+ FAIL  schedule-tests/daily-schedule.test.ts > adversarial 4b > 12.10 wrong JSON: another window never satisfies the weekly field
+Error: 12.10 daily only: missing D12 BENCH_DAILY_QUOTA_CMD: expected [] to deeply equal [ Array(1) ]
+12.10 daily with a valid monthly: missing D12 BENCH_DAILY_QUOTA_CMD: expected [] to deeply equal [ Array(1) ]
+12.10 Weekly capitalised: missing D12 BENCH_DAILY_QUOTA_CMD: expected [] to deeply equal [ Array(1) ]
+12.10 week: missing D12 BENCH_DAILY_QUOTA_CMD: expected [] to deeply equal [ Array(1) ]
+ ❯ each schedule-tests/daily-schedule.test.ts:46:30
+     44|     catch (error) { failures.push(error instanceof Error ? error.messa…
+     45|   }
+     46|   if (failures.length) throw new Error(failures.join("\n"));
+       |                              ^
+     47| }
+     48| afterAll(() => {
+ ❯ schedule-tests/daily-schedule.test.ts:1941:5
+ ❯ schedule-tests/daily-schedule.test.ts:35:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[45/53]⎯
+
+ FAIL  schedule-tests/daily-schedule.test.ts > adversarial 4b > 12.11 value 80.0001 after two clean reads: the third read stops before batch 3
+AssertionError: 12.11: missing D12 BENCH_DAILY_QUOTA_CMD two clean reads: expected [] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+- [
+-   "DAILY GO-GUARD weekly=80 monthly=10",
+-   "DAILY GO-GUARD weekly=80 monthly=10",
+- ]
++ []
+
+ ❯ schedule-tests/daily-schedule.test.ts:1955:83
+    1953|     jobSetup(w);
+    1954|     const r = guardJob(w, [{ value: 80 }, { value: 80 }, { raw: usage(…
+    1955|     expect(lines(r, "DAILY GO-GUARD "), `12.11: missing ${D12Q} two cl…
+       |                                                                                   ^
+    1956|     expect(lines(r, "DAILY SKIP go-guard:"), `12.11: missing ${D12Q} e…
+    1957|     expect(batchTracks(w), `12.11: tests and change must not run (${D1…
+ ❯ schedule-tests/daily-schedule.test.ts:35:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[46/53]⎯
+
+ FAIL  schedule-tests/daily-schedule.test.ts > adversarial 4b > 12.14 monthly as a JSON string: the job never coerces it
+Error: 12.14 "81": missing D12 BENCH_DAILY_QUOTA_CMD: expected [] to deeply equal [ Array(1) ]
+12.14 "high": missing D12 BENCH_DAILY_QUOTA_CMD: expected [] to deeply equal [ Array(1) ]
+12.14 "10": missing D12 BENCH_DAILY_QUOTA_CMD: expected [] to deeply equal [ Array(1) ]
+12.14 "0": missing D12 BENCH_DAILY_QUOTA_CMD: expected [] to deeply equal [ Array(1) ]
+ ❯ each schedule-tests/daily-schedule.test.ts:46:30
+     44|     catch (error) { failures.push(error instanceof Error ? error.messa…
+     45|   }
+     46|   if (failures.length) throw new Error(failures.join("\n"));
+       |                              ^
+     47| }
+     48| afterAll(() => {
+ ❯ schedule-tests/daily-schedule.test.ts:1998:5
+ ❯ schedule-tests/daily-schedule.test.ts:35:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[47/53]⎯
+
+ FAIL  schedule-tests/daily-schedule.test.ts > adversarial 4b > 12.15 1e400: a non-finite value stops the day for each window and sign
+Error: 12.15 monthly 1e400: missing D12 BENCH_DAILY_QUOTA_CMD: expected [] to deeply equal [ Array(1) ]
+12.15 monthly -1e400: missing D12 BENCH_DAILY_QUOTA_CMD: expected [] to deeply equal [ Array(1) ]
+12.15 weekly 1e400: missing D12 BENCH_DAILY_QUOTA_CMD: expected [] to deeply equal [ 'DAILY SKIP go-guard: not a number' ]
+12.15 weekly -1e400: missing D12 BENCH_DAILY_QUOTA_CMD: expected [] to deeply equal [ 'DAILY SKIP go-guard: not a number' ]
+ ❯ each schedule-tests/daily-schedule.test.ts:46:30
+     44|     catch (error) { failures.push(error instanceof Error ? error.messa…
+     45|   }
+     46|   if (failures.length) throw new Error(failures.join("\n"));
+       |                              ^
+     47| }
+     48| afterAll(() => {
+ ❯ schedule-tests/daily-schedule.test.ts:2008:5
+ ❯ schedule-tests/daily-schedule.test.ts:35:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[48/53]⎯
+
+ FAIL  schedule-tests/daily-schedule.test.ts > adversarial 4b > 12.16 monthly absent with a valid weekly value: a neighbor key never satisfies monthly
+Error: 12.16 absent: missing D12 BENCH_DAILY_QUOTA_CMD: expected [] to deeply equal [ Array(1) ]
+12.16 month window: missing D12 BENCH_DAILY_QUOTA_CMD: expected [] to deeply equal [ Array(1) ]
+12.16 top-level monthly: missing D12 BENCH_DAILY_QUOTA_CMD: expected [] to deeply equal [ Array(1) ]
+12.16 usage.monthly: missing D12 BENCH_DAILY_QUOTA_CMD: expected [] to deeply equal [ Array(1) ]
+12.16 Monthly capitalised: missing D12 BENCH_DAILY_QUOTA_CMD: expected [] to deeply equal [ Array(1) ]
+ ❯ each schedule-tests/daily-schedule.test.ts:46:30
+     44|     catch (error) { failures.push(error instanceof Error ? error.messa…
+     45|   }
+     46|   if (failures.length) throw new Error(failures.join("\n"));
+       |                              ^
+     47| }
+     48| afterAll(() => {
+ ❯ schedule-tests/daily-schedule.test.ts:2024:5
+ ❯ schedule-tests/daily-schedule.test.ts:35:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[49/53]⎯
+
+ FAIL  schedule-tests/daily-schedule.test.ts > adversarial 4b > 12.17 a weekly stop hides a bad monthly value: the weekly reason stays alone
+Error: 12.17 weekly 81 and monthly absent: missing D12 BENCH_DAILY_QUOTA_CMD clean reads: expected [] to deeply equal [ Array(1) ]
+12.17 weekly missing and monthly 81: missing D12 BENCH_DAILY_QUOTA_CMD clean reads: expected [] to deeply equal [ Array(1) ]
+12.17 weekly string and monthly -1: missing D12 BENCH_DAILY_QUOTA_CMD clean reads: expected [] to deeply equal [ Array(1) ]
+ ❯ each schedule-tests/daily-schedule.test.ts:46:30
+     44|     catch (error) { failures.push(error instanceof Error ? error.messa…
+     45|   }
+     46|   if (failures.length) throw new Error(failures.join("\n"));
+       |                              ^
+     47| }
+     48| afterAll(() => {
+ ❯ schedule-tests/daily-schedule.test.ts:2040:5
+ ❯ schedule-tests/daily-schedule.test.ts:35:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[50/53]⎯
+
+ FAIL  schedule-tests/daily-schedule.test.ts > adversarial 4b > 12.18 monthly compare fault: only the monthly compare process fails (Review A F1)
+AssertionError: 12.18 monthly only: missing D12 BENCH_DAILY_QUOTA_CMD: expected [] to deeply equal [ 'DAILY SKIP go-guard: read failed' ]
+
+- Expected
++ Received
+
+- [
+-   "DAILY SKIP go-guard: read failed",
+- ]
++ []
+
+ ❯ assertSkip schedule-tests/daily-schedule.test.ts:1250:73
+    1248| }
+    1249| function assertSkip(w: Work, r: Result, reason: string, label: string)…
+    1250|   expect(lines(r, "DAILY SKIP go-guard:"), `${label}: missing ${D12Q}`…
+       |                                                                         ^
+    1251|   expect(lines(r, "DAILY GO-GUARD "), `${label}: a stop must not also …
+    1252|   expect(r.status, `${label}: missing ${D12Q} exit 3`).toBe(3);
+ ❯ schedule-tests/daily-schedule.test.ts:2055:5
+ ❯ schedule-tests/daily-schedule.test.ts:35:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[51/53]⎯
+
+ FAIL  schedule-tests/daily-schedule.test.ts > adversarial 4b > 12.19 boundary numbers: exponent forms, zero, and the next double above 80
+Error: 12.19 monthly 0: missing D12 BENCH_DAILY_BATCH: expected [] to deeply equal [ Array(4) ]
+12.19 monthly -0: missing D12 BENCH_DAILY_BATCH: expected [] to deeply equal [ Array(4) ]
+12.19 monthly 8e1: missing D12 BENCH_DAILY_BATCH: expected [] to deeply equal [ Array(4) ]
+12.19 monthly 100.00000000000001: missing D12 BENCH_DAILY_QUOTA_CMD: expected [] to deeply equal [ Array(1) ]
+12.19 monthly 100.00001: missing D12 BENCH_DAILY_QUOTA_CMD: expected [] to deeply equal [ Array(1) ]
+12.19 monthly 100.0001: missing D12 BENCH_DAILY_QUOTA_CMD: expected [] to deeply equal [ Array(1) ]
+12.19 monthly -0.00001: missing D12 BENCH_DAILY_QUOTA_CMD: expected [] to deeply equal [ Array(1) ]
+12.19 monthly -1e-7: missing D12 BENCH_DAILY_QUOTA_CMD: expected [] to deeply equal [ Array(1) ]
+12.19 monthly 1e21: missing D12 BENCH_DAILY_QUOTA_CMD: expected [] to deeply equal [ Array(1) ]
+12.19 weekly 80.00001: missing D12 BENCH_DAILY_QUOTA_CMD: expected [] to deeply equal [ Array(1) ]
+ ❯ each schedule-tests/daily-schedule.test.ts:46:30
+     44|     catch (error) { failures.push(error instanceof Error ? error.messa…
+     45|   }
+     46|   if (failures.length) throw new Error(failures.join("\n"));
+       |                              ^
+     47| }
+     48| afterAll(() => {
+ ❯ schedule-tests/daily-schedule.test.ts:2078:5
+ ❯ schedule-tests/daily-schedule.test.ts:35:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[52/53]⎯
+
+ FAIL  schedule-tests/daily-schedule.test.ts > adversarial 4b > 12.20 payload shapes: arrays, inherited keys, and bad syntax stop the day
+Error: 12.20 top-level array: missing D12 BENCH_DAILY_QUOTA_CMD: expected [] to deeply equal [ Array(1) ]
+12.20 top-level null: missing D12 BENCH_DAILY_QUOTA_CMD: expected [] to deeply equal [ Array(1) ]
+12.20 windows as array: missing D12 BENCH_DAILY_QUOTA_CMD: expected [] to deeply equal [ Array(1) ]
+12.20 weekly as array: missing D12 BENCH_DAILY_QUOTA_CMD: expected [] to deeply equal [ Array(1) ]
+12.20 monthly as array: missing D12 BENCH_DAILY_QUOTA_CMD: expected [] to deeply equal [ Array(1) ]
+12.20 monthly inherited key: missing D12 BENCH_DAILY_QUOTA_CMD: expected [] to deeply equal [ Array(1) ]
+12.20 weekly inherited key: missing D12 BENCH_DAILY_QUOTA_CMD: expected [] to deeply equal [ Array(1) ]
+12.20 trailing text: missing D12 BENCH_DAILY_QUOTA_CMD: expected [] to deeply equal [ 'DAILY SKIP go-guard: read failed' ]
+12.20 NaN token: missing D12 BENCH_DAILY_QUOTA_CMD: expected [] to deeply equal [ 'DAILY SKIP go-guard: read failed' ]
+12.20 byte order mark: missing D12 BENCH_DAILY_QUOTA_CMD: expected [] to deeply equal [ 'DAILY SKIP go-guard: read failed' ]
+ ❯ each schedule-tests/daily-schedule.test.ts:46:30
+     44|     catch (error) { failures.push(error instanceof Error ? error.messa…
+     45|   }
+     46|   if (failures.length) throw new Error(failures.join("\n"));
+       |                              ^
+     47| }
+     48| afterAll(() => {
+ ❯ schedule-tests/daily-schedule.test.ts:2109:5
+ ❯ schedule-tests/daily-schedule.test.ts:35:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[53/53]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  53 failed | 65 passed (118)
+   Start at  06:25:13
+   Duration  276.55s (tests 100%)
+
+JSON report written to /home/daniebo/Desktop/lending-desk-bench/harness/results.json

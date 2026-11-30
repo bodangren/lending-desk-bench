@@ -1,0 +1,96 @@
+
+ RUN  v5.1.2 /home/daniebo/Desktop/lending-desk-bench/harness
+
+ ❯ schedule-tests/daily-schedule-green.test.ts (4 tests | 3 failed) 4550ms
+   ❯ daily schedule Green regressions (4)
+     ✓ bounds the service and live quota commands 2ms
+     × stops with read failed when the quota compare process fails 1511ms
+     × runs D12 steps 5 to 9 after a stop before batch 2 1504ms
+     × passes one self-check marker to all four batches 1531ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  schedule-tests/daily-schedule-green.test.ts > daily schedule Green regressions > stops with read failed when the quota compare process fails
+AssertionError: expected 'DAILY START 2026-11-30T06:17:29+07:00…' to contain 'DAILY SKIP go-guard: read failed'
+
+- Expected
++ Received
+
+- DAILY SKIP go-guard: read failed
++ DAILY START 2026-11-30T06:17:29+07:00
++ DAILY OPENCODE_HOME /home/daniebo/Desktop/lending-desk-bench/.tmp/tmp/daily-green-AIaXVD/repo/.tmp/opencode-host-daily-3530093
++ DAILY CATCHUP local=2026-11-30 run_day=no board=0 due=14
++ DAILY HEAVY /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh
++ DAILY SKIP policy unavailable
++ DAILY PUBLISH none
++ DAILY END 2026-11-30T06:17:29+07:00
++ OPENCODE_HOME CLEANUP stopped=0 path=/home/daniebo/Desktop/lending-desk-bench/.tmp/tmp/daily-green-AIaXVD/repo/.tmp/opencode-host-daily-3530093
++ DAILY NOTIFY lending-desk-daily SKIP 2026-10-26 exit=3: policy unavailable; publish=none rows=0
++
++
+
+ ❯ schedule-tests/daily-schedule-green.test.ts:154:22
+    152|       const output = `${r.stdout}\n${r.stderr}`;
+    153|       expect(r.status).toBe(3);
+    154|       expect(output).toContain("DAILY SKIP go-guard: read failed");
+       |                      ^
+    155|       expect(output).not.toContain("DAILY GO-GUARD");
+    156|       expect(events(f)).not.toContain("batch-build");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  schedule-tests/daily-schedule-green.test.ts > daily schedule Green regressions > runs D12 steps 5 to 9 after a stop before batch 2
+AssertionError: expected 'DAILY START 2026-11-30T06:17:31+07:00…' to contain 'DAILY SKIP go-guard: weekly used 81 p…'
+
+- Expected
++ Received
+
+- DAILY SKIP go-guard: weekly used 81 percent
++ DAILY START 2026-11-30T06:17:31+07:00
++ DAILY OPENCODE_HOME /home/daniebo/Desktop/lending-desk-bench/.tmp/tmp/daily-green-afKWg3/repo/.tmp/opencode-host-daily-3530270
++ DAILY CATCHUP local=2026-11-30 run_day=no board=0 due=14
++ DAILY HEAVY /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh
++ DAILY SKIP policy unavailable
++ DAILY PUBLISH none
++ DAILY END 2026-11-30T06:17:31+07:00
++ OPENCODE_HOME CLEANUP stopped=0 path=/home/daniebo/Desktop/lending-desk-bench/.tmp/tmp/daily-green-afKWg3/repo/.tmp/opencode-host-daily-3530270
++ DAILY NOTIFY lending-desk-daily SKIP 2026-10-26 exit=3: policy unavailable; publish=none rows=0
++
++
+
+ ❯ schedule-tests/daily-schedule-green.test.ts:167:22
+    165|       const output = `${r.stdout}\n${r.stderr}`;
+    166|       expect(r.status).toBe(3);
+    167|       expect(output).toContain("DAILY SKIP go-guard: weekly used 81 pe…
+       |                      ^
+    168|       expect(events(f).filter(line => !line.startsWith("marker-"))).to…
+    169|       const record = JSON.parse(readFileSync(join(f.days, `${DAY}.json…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  schedule-tests/daily-schedule-green.test.ts > daily schedule Green regressions > passes one self-check marker to all four batches
+AssertionError: expected 3 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 3
+
+ ❯ schedule-tests/daily-schedule-green.test.ts:180:24
+    178|     try {
+    179|       const r = job(f, [10, 10, 10, 10], false);
+    180|       expect(r.status).toBe(0);
+       |                        ^
+    181|       const markers = events(f).filter(line => line.startsWith("marker…
+    182|       expect(markers.map(line => line.split("-")[1])).toEqual(["build"…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 1 passed (4)
+   Start at  06:17:29
+   Duration  4.65s (tests 100%)
+
+JSON report written to /home/daniebo/Desktop/lending-desk-bench/harness/results.json

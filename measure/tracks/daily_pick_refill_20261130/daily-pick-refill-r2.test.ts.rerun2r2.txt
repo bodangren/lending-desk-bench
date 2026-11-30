@@ -1,0 +1,90 @@
+
+ RUN  v5.1.2 /home/daniebo/Desktop/lending-desk-bench/harness
+
+stdout | schedule-tests/daily-pick-refill-r2.test.ts > daily pick refill r2 (review A F1-F5, F7) > R1a missing config refuses all batches
+=== R1a missing config refuses all batches ===
+
+stdout | schedule-tests/daily-pick-refill-r2.test.ts > daily pick refill r2 (review A F1-F5, F7) > R1b missing quota tool refuses all batches
+=== R1b missing quota tool refuses all batches ===
+
+stdout | schedule-tests/daily-pick-refill-r2.test.ts > daily pick refill r2 (review A F1-F5, F7) > R1c failed quota command refuses all batches
+=== R1c failed quota command refuses all batches ===
+
+stdout | schedule-tests/daily-pick-refill-r2.test.ts > daily pick refill r2 (review A F1-F5, F7) > R1d malformed marks refuse all batches
+=== R1d malformed marks refuse all batches ===
+
+stdout | schedule-tests/daily-pick-refill-r2.test.ts > daily pick refill r2 (review A F1-F5, F7) > R1e held primary and resume are refused in production
+=== R1e held primary and resume are refused in production ===
+
+stdout | schedule-tests/daily-pick-refill-r2.test.ts > daily pick refill r2 (review A F1-F5, F7) > R2 incomplete required windows fail closed
+=== R2 incomplete required windows fail closed ===
+
+stdout | schedule-tests/daily-pick-refill-r2.test.ts > daily pick refill r2 (review A F1-F5, F7) > R2b status uses the fresh supported read
+=== R2b status uses the fresh supported read ===
+
+stdout | schedule-tests/daily-pick-refill-r2.test.ts > daily pick refill r2 (review A F1-F5, F7) > R3 mismatched and malformed board rows are skipped
+=== R3 mismatched and malformed board rows are skipped ===
+
+stdout | schedule-tests/daily-pick-refill-r2.test.ts > daily pick refill r2 (review A F1-F5, F7) > R7 a verified free route outranks an eligible paid route
+=== R7 a verified free route outranks an eligible paid route ===
+
+stdout | schedule-tests/daily-pick-refill-r2.test.ts > daily pick refill r2 (review A F1-F5, F7) > R4 same-day non-high-use resume keeps its route
+=== R4 same-day non-high-use resume keeps its route ===
+
+stdout | schedule-tests/daily-pick-refill-r2.test.ts > daily pick refill r2 (review A F1-F5, F7) > R4b run listing separates providers with the same model id
+=== R4b run listing separates providers with the same model id ===
+
+stdout | schedule-tests/daily-pick-refill-r2.test.ts > daily pick refill r2 (review A F1-F5, F7) > R4c a malformed reason is refused before any batch
+=== R4c a malformed reason is refused before any batch ===
+
+stdout | schedule-tests/daily-pick-refill-r2.test.ts > daily pick refill r2 (review A F1-F5, F7) > R5 four batches run when the executor writes a same-week run
+=== R5 four batches run when the executor writes a same-week run ===
+
+stdout | schedule-tests/daily-pick-refill-r2.test.ts > daily pick refill r2 (review A F1-F5, F7) > R5b a partial resume continues its remaining batches
+=== R5b a partial resume continues its remaining batches ===
+
+stdout | schedule-tests/daily-pick-refill-r2.test.ts > daily pick refill r2 (review A F1-F5, F7) > R5c an earlier-day same-week duplicate is not admitted
+=== R5c an earlier-day same-week duplicate is not admitted ===
+
+stdout | schedule-tests/daily-pick-refill-r2.test.ts
+PASS: R1a missing config refuses all batches
+PASS: R1b missing quota tool refuses all batches
+PASS: R1c failed quota command refuses all batches
+PASS: R1d malformed marks refuse all batches
+PASS: R1e held primary and resume are refused in production
+PASS: R2 incomplete required windows fail closed
+PASS: R2b status uses the fresh supported read
+PASS: R3 mismatched and malformed board rows are skipped
+PASS: R7 a verified free route outranks an eligible paid route
+PASS: R4 same-day non-high-use resume keeps its route
+PASS: R4b run listing separates providers with the same model id
+PASS: R4c a malformed reason is refused before any batch
+PASS: R5 four batches run when the executor writes a same-week run
+PASS: R5b a partial resume continues its remaining batches
+PASS: R5c an earlier-day same-week duplicate is not admitted
+=== Total: 15 checks (PASS=15, FAIL=0) ===
+
+ ✓ schedule-tests/daily-pick-refill-r2.test.ts (15 tests) 38805ms
+   ✓ daily pick refill r2 (review A F1-F5, F7) (15)
+     ✓ R1a missing config refuses all batches 1468ms
+     ✓ R1b missing quota tool refuses all batches 1798ms
+     ✓ R1c failed quota command refuses all batches 1386ms
+     ✓ R1d malformed marks refuse all batches 1416ms
+     ✓ R1e held primary and resume are refused in production 4415ms
+     ✓ R2 incomplete required windows fail closed 872ms
+     ✓ R2b status uses the fresh supported read 7362ms
+     ✓ R3 mismatched and malformed board rows are skipped 754ms
+     ✓ R7 a verified free route outranks an eligible paid route 1397ms
+     ✓ R4 same-day non-high-use resume keeps its route 724ms
+     ✓ R4b run listing separates providers with the same model id 1421ms
+     ✓ R4c a malformed reason is refused before any batch 1495ms
+     ✓ R5 four batches run when the executor writes a same-week run 7214ms
+     ✓ R5b a partial resume continues its remaining batches 6379ms
+     ✓ R5c an earlier-day same-week duplicate is not admitted 701ms
+
+ Test Files  1 passed (1)
+      Tests  15 passed (15)
+   Start at  06:30:04
+   Duration  38.91s (tests 100%)
+
+JSON report written to /home/daniebo/Desktop/lending-desk-bench/harness/results.json

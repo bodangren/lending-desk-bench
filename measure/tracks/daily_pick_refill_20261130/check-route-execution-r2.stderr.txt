@@ -1,0 +1,1 @@
+CHECK_ROUTE route=opencode-go/hy4-flash-free ok=yes reason=ok

@@ -1,0 +1,13 @@
+
+ RUN  v5.1.2 /home/daniebo/Desktop/lending-desk-bench/harness
+
+ ✓ schedule-tests/opencode-host-quiet-environ.test.ts (2 tests) 1480ms
+   ✓ the quiet environ read of FR-14 (2)
+     ✓ reads the real proc table with no environ text on stderr 1467ms
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  07:12:51
+   Duration  1.59s (tests 99%, import 1%)
+
+JSON report written to /home/daniebo/Desktop/lending-desk-bench/harness/results.json
