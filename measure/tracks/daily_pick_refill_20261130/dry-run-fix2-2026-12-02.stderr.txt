@@ -1,0 +1,1 @@
+DAILY_PICK date=2026-12-02 model=none reason=none last_test=none candidates=8 eligible=0 untested=0

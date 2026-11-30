@@ -1,0 +1,25 @@
+
+ RUN  v5.1.2 /home/daniebo/Desktop/lending-desk-bench-retest/harness
+
+stdout | schedule-tests/daily-pick-board-filter.test.ts > daily pick board filter > F1 the picker never picks a free requests_unlimited model with high_usage=false and batch=false
+=== F1 the picker never picks a free requests_unlimited model with high_usage=false and batch=false ===
+
+stdout | schedule-tests/daily-pick-board-filter.test.ts > daily pick board filter > F2 shared rule: every model the picker can return for the real go-pricing.json is in batch_models of export-site-data.py
+=== F2 shared rule: every model the picker can return for the real go-pricing.json is in batch_models of export-site-data.py ===
+
+stdout | schedule-tests/daily-pick-board-filter.test.ts
+PASS: F1 the picker never picks a free requests_unlimited model with high_usage=false and batch=false
+PASS: F2 shared rule: every model the picker can return for the real go-pricing.json is in batch_models of export-site-data.py
+=== Total: 2 checks (PASS=2, FAIL=0) ===
+
+ ✓ schedule-tests/daily-pick-board-filter.test.ts (2 tests) 1362ms
+   ✓ daily pick board filter (2)
+     ✓ F1 the picker never picks a free requests_unlimited model with high_usage=false and batch=false 667ms
+     ✓ F2 shared rule: every model the picker can return for the real go-pricing.json is in batch_models of export-site-data.py 693ms
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  14:04:58
+   Duration  1.49s (tests 97%, transform 2%, import 1%)
+
+JSON report written to /home/daniebo/Desktop/lending-desk-bench-retest/harness/results.json
