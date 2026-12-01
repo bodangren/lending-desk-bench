@@ -42,7 +42,14 @@ describe("OpenCode Go recost", () => {
     expect(batch).not.toContain("deepseek-v4-flash");
     expect(batch).not.toContain("kimi-k2.7-code");
     for (const id of batch) {
-      expect(pricing.models[id].requests_per_month).toBeGreaterThan(7000);
+      const spec = pricing.models[id];
+      if (spec.requests_unlimited) {
+        // Free batch models have no request budget: the record must be all zero.
+        expect(spec.requests_per_month).toBe(0);
+        expect(spec.rates).toEqual({ input: 0, output: 0, cacheRead: 0, cacheWrite: 0 });
+      } else {
+        expect(spec.requests_per_month).toBeGreaterThan(7000);
+      }
     }
   });
 
