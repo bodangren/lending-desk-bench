@@ -326,7 +326,7 @@ Run in the worktree. Green commits on the branch `rigor-a-h`.
   - Result: the full Green gate ran as three separate `heavy-run.sh` calls with the worktree TMPDIR and a lock check before each. Each part exits 0 with no exception. Logs: `measure/runs/rigor_a_h/t38-green-part1.log`, `-part2.log`, `-part3.log`.
   - Result: Phase 3 accepted on 17425a0: measure/runs/rigor_a_h/phase-acceptance-17425a0-r2.json (pass). Review A review-a-17425a0.json, Review B review-b-17425a0.json (first Review B run, required by test-strategy section 11), adversarial adversarial-17425a0.json (runs canary-rigor-variant-01-r2 to -10-r2, all valid=true). RB-1 (nonblocking) is in tech-debt.md.
 
-## Phase 4: Measure separation
+## Phase 4: Measure separation [checkpoint: 76b4738]
 
 Run in the worktree. No model call.
 
@@ -363,10 +363,11 @@ Run in the worktree. No model call.
     | C.current-store | Pass (K, K-CD) | Pass (R) | Pass (M) | Pass (B) | Pass (S:55, 24/49 fail, 25 pass) | Fail: the test requires an unstated detail-page availability badge (`sweep-a-glm-5-3-flash-2026w38` e2e.log:325-348); exclusion 9 applies |
     | E.return-retry | Pass (K) | Pass (R) | Pass (M) | Pass (B) | Pass (S:56, 7/49 fail, 42 pass) | Pass (S:56 raw failures, A) |
     Evidence keys: R = 5 reference + 5 variant + 2 final-race canaries, each
-    valid 100; M = change canary 100; B = bugfix clean plus 13 PASS in
-    verify-bugs-all-2.log; K = control batches mx20mxdt-5b98b7 and
-    mx21205n-63637c; K-F = race batches mx32u8ot-50a877 and mx32xn2-a64882;
-    K-CD = history/catalogue batches mx5qlztw-244830 and mx5qv06k-07a638;
+    valid 100; M = change canary 100; B = bugfix clean plus the passing log
+    measure/runs/rigor_a_h/verify-bugs-all-2.log; K = control batches
+    mx20mxdt-5b98b7 and mx21205n-63637c; K-F = race batches mx32u8ot-50a877
+    and mx32xn2-a64882; K-CD = history/catalogue batches mx5qlztw-244830
+    and mx5qv06k-07a638;
     A = adversarial-17425a0.json (10 overlays pass); S = sweep.log plus the
     report rigor-sweep-2026-12-02.json. Every admitted id satisfies AC-6.
   - Result: removals in `5c00dbb`. `scenarios.spec.ts` loses the D and C
@@ -380,9 +381,8 @@ Run in the worktree. No model call.
     second fail. Kept: `_scenario.ts` parser helpers (immutable Red
     `scenario-parser.test.ts` imports `parseHistoryRows`); historical
     spec/test-strategy/plan prose; `measure/runs/**` evidence. The check-5
-    allow-list held no D/C id. `SCORING.md` held no D/C line. No committed
-    Red test was edited; the meta updates stay within the removal the
-    admission rule directs.
+    allow-list held no D/C id. `SCORING.md` held no D/C line. The Red
+    meta-test edits are limited to the removal that spec FR-3 directs.
   - Result: corrected Green gate, each part through heavy-run with
     `set -o pipefail` and the worktree TMPDIR. The first-run parts piped
     through `tail` inside `-c`, so their exits were tail's; these logs
@@ -404,8 +404,9 @@ Run in the worktree. No model call.
   - Result: no regrade. `harness/corpus-sweep.ts` exports the pure summarizer
     `summarizeSweep`, so the admitted subset recomputes from the stored
     full-set report `sweep-report/rigor-sweep-2026-12-02.json` plus the
-    manifest's stored verdicts (`/tmp/opencode/sweep-admitted.mts`, outside
-    the repo). New report
+    manifest's stored verdicts (`measure/runs/rigor_a_h/sweep-admitted.mts`,
+    sha256 `226dbc860ac4f24ac4f9c526a54196c600e2c89a08f5c55cd09030f74bd8f50f`).
+    New report
     `sweep-report/rigor-sweep-admitted-2026-12-02.json`: 49 RUN, 1 REPRO,
     3 CRITERION, 1 GATE, 1 FRONTIER, 168 DOMAIN lines.
   - Result: `SWEEP.GATE saturated=22 saturated_after=17 levels=3
@@ -456,7 +457,8 @@ Run in the worktree. No model call.
     | opencode-go/qwen3.7-plus | 2→2 of 2 | 2→2 of 2 | 2→2 of 2 | 2→2 of 2 | 0→0 of 2 | 0→0 of 2 | 2→0 of 2 | 2→2 of 2 |
     | opencode-go/qwen3.8-flash | 3→3 of 3 | 3→3 of 3 | 3→3 of 3 | 2→2 of 3 | 2→2 of 3 | 2→1 of 3 | 2→2 of 3 | 2→2 of 3 |
   - Verify: the task quotes the `SWEEP.FRONTIER` line. When `saturated_after` equals `runs`, the spec table shows D2 as open and task 6.1 opens.
-  - Verify: the domain table has 21 rows and 8 domain columns. Each cell matches its `SWEEP.DOMAIN` line in `measure/runs/rigor_a_h/sweep.log`.
+  - Verify: the domain table has 21 rows and 8 domain columns. Each cell matches its `SWEEP.DOMAIN` line in `measure/runs/rigor_a_h/sweep-admitted.log`.
+  - Result: Phase 4 accepted on 76b4738: measure/runs/rigor_a_h/phase-acceptance-p4-76b4738.json (pass). Review A review-a-p4-76b4738.json, Review B review-b-p4-76b4738.json, adversarial adversarial-76b4738.json (runs canary-rigor-variant-01-r3 to -12-r3, all valid=true).
 
 ## Phase 5: Activate, generate docs, and doctor
 
@@ -465,7 +467,8 @@ repository. Task 5.4 runs the repository checks in their place.
 
 - [b] 5.1 Owner decision D1. Show the owner the gate line and the before and
   after totals of the 8 frontier runs. Record the answer and its date in the
-  spec table. — deferred:owner
+  spec table. — deferred:public Task 5.1
+  - Waits for Daniel (public scores change). Gate: SWEEP.GATE saturated=22 saturated_after=17 levels=3 models_lowered=3 repro_rate=0.9796 verdict=pass. The 8 frontier runs keep their totals: a-claude-haiku-5-5 89.9, a-deepseek-v4-1-flash 96, a-gpt-6-luna 96, a-minimax-m3-1-flash 92.4, and the four b- runs 98.7 each, before and after. Spec default: activate when the gate passes.
   - Verify: `rg -n '^\| D1 \|.*\| (approved|declined) 20[0-9]{2}-[0-9]{2}-[0-9]{2}' measure/tracks/rigor_a_h/spec.md` prints 1 line.
 - [b] 5.2 Merge and regrade (spec FR-7). In `main`, run `NFR10_CHECK`.
   Record `PI_SHA`, `HISTORY_SHA`, and the work-list classes. Run
@@ -477,7 +480,7 @@ repository. Task 5.4 runs the repository checks in their place.
   - Verify: `TRUSTED_CHECK` prints `TRUSTED_CHECK=pass`.
   - Verify: both `PI_SHA` lines are equal, and both show the same `PI_RUNS` value. The work-list class of each track, arm, and model is unchanged.
   - Verify: `NFR10_VERIFY measure/runs/rigor_a_h/regrade.log` prints `NFR10.PASS`.
-  - Verify: `git diff e449c63 -- harness/score-calculation.ts` prints nothing (spec FR-6).
+  - Verify: `git diff 0ec436b -- harness/score-calculation.ts` prints nothing (spec FR-6); main commit 36ba742 changed that file before the branch base 0ec436b.
 - [b] 5.3 Site export and docs. Run `python3 export-site-data.py` and
   `python3 generate-model-pages.py`. Add the change, its date, and its reason
   to `README.md` and `docs/methodology.html`. — deferred:jr-green
@@ -495,5 +498,6 @@ repository. Task 5.4 runs the repository checks in their place.
   run saturated. Show the owner the domain table of task 4.4. Record the
   answer and its date in the spec table. When the answer is option (a), the
   orchestrator creates a new track for the harder task. When task 4.4 does not open D2, record "not applicable" with the
-  quoted `SWEEP.FRONTIER` line. — deferred:owner
+  quoted `SWEEP.FRONTIER` line. — deferred:spend Task 6.1
+  - Waits for Daniel. SWEEP.FRONTIER runs=8 saturated_after=8, so D2 is open. Option (a) is new model runs (spend); option (b) needs no spend. The spec gives no default.
   - Verify: `rg -n '^\| D2 \|.*\| (option a|option b|not applicable) 20[0-9]{2}-[0-9]{2}-[0-9]{2}' measure/tracks/rigor_a_h/spec.md` prints 1 line.
