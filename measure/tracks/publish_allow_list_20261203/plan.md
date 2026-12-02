@@ -4,8 +4,9 @@ Purpose: the daily publish allow-list (`PUBLISH_ALLOW` in `harness/cron-daily.sh
 
 ## Phase 1
 
-- [~] 1.1 Red: meta tests that a new board model gets its model page and the bugfix data in the publish set, and that other paths stay outside the allow-list.
-- [ ] 1.2 Green: the allow-list and the publish path set in `cron-daily.sh`, a dry publish with no push, and the full meta suite.
+- [x] 1.1 Red: tests that a new board model gets its model page and the bugfix data in the publish set, and that other paths stay outside the allow-list. f2a177d
+  - Result: the new cases in `harness/schedule-tests/publish-allow-list.test.ts` fail for the expected reasons and the guard cases pass. Log: `measure/runs/publish_allow_list_20261203/mid-red-f2a177d.log`. Command: `cd harness && TMPDIR=/home/daniebo/Desktop/lending-desk-bench/.tmp/publish-red BENCH_META=1 npx vitest run schedule-tests/publish-allow-list.test.ts --maxWorkers=1`.
+- [~] 1.2 Green: the allow-list and the publish path set in `cron-daily.sh`, a dry publish with no push, and the full meta suite.
 
 ## Phase 2
 
