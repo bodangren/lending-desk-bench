@@ -4,7 +4,8 @@ Purpose: `run.sh` checks only that each arm-B `SKILL.md` exists (`harness/run.sh
 
 ## Phase 1
 
-- [~] 1.1 Red: meta tests that a drifted skill folder and a missing skill folder each stop the run before any agent or grade step, with a message that names the folder; a matching set passes the check.
-- [ ] 1.2 Green: the pin table and the preflight check in `run.sh` (or its preflight), using the same folder hash as the provenance (`run.sh` `hashTree`); pins equal the newest arm-B provenance; full meta suite passes.
+- [x] 1.1 (d8c153b) Red: meta tests that a drifted skill folder and a missing skill folder each stop the run before any agent or grade step, with a message that names the folder; a matching set passes the check.
+  - Result: 8 expected Red failures and 2 GUARD passes; log measure/runs/preflight_skill_pins_20261202/mid-red-d8c153b.log. RED_TEST_COMMAND: `cd harness && BENCH_META=1 npx vitest run tests/meta/skill-pins.test.ts --maxWorkers=1`.
+- [~] 1.2 Green: the pin table and the preflight check in `run.sh` (or its preflight), using the same folder hash as the provenance (`run.sh` `hashTree`); pins equal the newest arm-B provenance; full meta suite passes.
 - [ ] 1.3 Review A: one review pass on the Green HEAD.
 - [ ] 1.4 Close the tech-debt entry with the commit, and archive the card.

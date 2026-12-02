@@ -1,0 +1,39 @@
+MEASURE_AGENT_RESULT
+role: red
+track: preflight_skill_pins_20261202
+phase: Phase 1
+task: 1.1
+status: pass
+red_kind: failing_first
+baseline_sha: 04a22e47a3a62ae8185be51d280963806f89dd1f
+role_base_sha: 04a22e47a3a62ae8185be51d280963806f89dd1f
+head: d8c153b7cb5fe216b21b65dbd4bf81806e9a7b55
+commits: d8c153b7cb5fe216b21b65dbd4bf81806e9a7b55
+files: harness/tests/meta/skill-pins.test.ts
+red_test_command: cd harness && BENCH_META=1 npx vitest run tests/meta/skill-pins.test.ts --maxWorkers=1
+remaining_failures: 8 expected Red failures (listed below); 2 GUARD cases pass
+END_MEASURE_AGENT_RESULT
+
+Pin table shape chosen by the tests: {schema:1, skills:{<id>:<sha256>}, skill_tree_sha256}. Default path harness/skill-pins.json; BENCH_SKILL_PINS overrides.
+Run through heavy-run.sh, set -o pipefail, TMPDIR=/home/daniebo/Desktop/lending-desk-bench/.tmp/skill-pins-red. Exit 1 (8 failed, 2 passed).
+
+Failing cases and reasons (all at HEAD 04a22e4 production code, no pin check exists):
+1. default pin table: skill-pins.json exists, five ids, 64-hex -> harness/skill-pins.json is missing.
+2. default pin table: tree hash equals sha256(JSON.stringify(skills)) -> harness/skill-pins.json is missing.
+3. default pin table: run.sh reads default table when BENCH_SKILL_PINS unset -> no "arm-B skill ..." message; the run proceeded to the agent step (credential-leak abort of the fixture).
+4. missing folder (build-graph removed) -> stderr is "required Arm B skill unavailable: build-graph" (late check inside run_agent_container), not "arm-B skill missing: build-graph".
+5. drift, changed SKILL.md in next-best-practices -> no drift message; run proceeded to the agent step.
+6. drift, changed nested file in measure -> no drift message; run proceeded.
+7. drift, added file in vercel-react-best-practices -> no drift message; run proceeded.
+8. drift, removed nested file in vercel-composition-patterns -> no drift message; run proceeded.
+Each stop case also asserts (after the message) that the fake opencode binary, the PATH opencode, the fake podman, provenance, and score.json are all untouched. This forces the check before opencode_host_begin and the credential reads.
+
+GUARD cases (pass before Green by design):
+G1. A matching skill set raises no pin message and reaches the agent container (fake podman started).
+G2. Arm A does not check skills (empty skill root, stale pin table) and reaches the agent container.
+
+Notes:
+- No existing test or fixture was edited. The new test sets BENCH_SKILL_ROOT and BENCH_SKILL_PINS on the env that prepareOpencodeRun returns.
+- prepareOpencodeRun keeps its own scratch under /tmp/opencode (existing helper). The new file keeps skill trees and pin tables under the repo-local TMPDIR.
+- Fixture runs exit non-zero today even for a matching set (the fixture canary leak abort). The guards do not assert exit 0.
+- Green must put the check early in run.sh, before opencode_host_begin, because the fake opencode must never be invoked on a stop.
