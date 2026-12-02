@@ -1,0 +1,18 @@
+
+ RUN  v5.1.2 /home/daniebo/Desktop/lending-desk-bench/harness
+
+ ✓ tests/meta/arm-b-frozen-skills.test.ts (10 tests) 13904ms
+   ✓ B. the default skill root is harness/skills-arm-b (1)
+     ✓ an arm-B run with BENCH_SKILL_ROOT and BENCH_SKILL_PINS unset raises no pin message and reaches the agent container 4220ms
+   ✓ D. the snapshot check (F6) (3)
+     ✓ a file added to the measure snapshot copy stops run.sh before the container and names the id 2745ms
+     ✓ a file added to the build-graph snapshot copy stops run.sh before the container and names the id 2741ms
+     ✓ GUARD: a cp wrapper that adds no file leaves a matching copy, and the run reaches the agent container 4181ms
+
+ Test Files  1 passed (1)
+      Tests  10 passed (10)
+   Start at  03:04:13
+   Duration  14.26s (tests 98%, import 1%, transform 1%)
+
+JSON report written to /home/daniebo/Desktop/lending-desk-bench/harness/results.json
+PIPESTATUS=0

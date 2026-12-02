@@ -1,0 +1,32 @@
+MEASURE_AGENT_RESULT
+role: green
+track: arm_b_frozen_skills_20261203
+phase: Phase 1
+task: 1.2
+phase_base_sha: 135014618715de4acb0969e4ac244cf1fb2bfb99
+role_base_sha: 3410fb28a977700c0d2bffd62665cdd862806213
+head_before_evidence_log_commit: eb89ef9d93c12430b7d5c06f8e45fd25641f2fde
+implementation_commit: 2c5e4ac12c6b992ca3d3151031807b450136d991
+plan_evidence_commit: eb89ef9d93c12430b7d5c06f8e45fd25641f2fde
+red_commit: 6948db1977a42806860602c8745e2de8ca4bb0bd
+red_in_phase_range: yes
+targeted_command: cd harness && BENCH_META=1 npx vitest run tests/meta/arm-b-frozen-skills.test.ts --maxWorkers=1
+targeted_output: Test Files 1 passed (1); Tests 10 passed (10); exit 0
+pin_test_command: cd harness && BENCH_META=1 npx vitest run tests/meta/skill-pins.test.ts --maxWorkers=1
+pin_test_output: Test Files 1 passed (1); Tests 24 passed (24); exit 0
+gate_part1: exit 0; 1 file passed; 10 tests passed; PIPESTATUS=0
+gate_part1_log: measure/runs/arm_b_frozen_skills_20261203/green-part1.log
+gate_part1b: exit 0; 1 file passed; 24 tests passed; PIPESTATUS=0
+gate_part1b_log: measure/runs/arm_b_frozen_skills_20261203/green-part1b.log
+gate_part2: exit 0; 44 files passed; 527 tests passed; PIPESTATUS=0
+gate_part2_log: measure/runs/arm_b_frozen_skills_20261203/green-part2.log
+gate_part3: exit 0; 44 files passed; 527 tests passed; PIPESTATUS=0
+gate_part3_log: measure/runs/arm_b_frozen_skills_20261203/green-part3.log
+dry_preflight: exit=0; HOME unset; measure/runs/arm_b_frozen_skills_20261203/dry-preflight.log
+licence_decision: next-best-practices remains ignored and uncommitted; source licence is absent; README records the snapshot restore path.
+ignore_result: .gitignore:4:harness/skills-arm-b/next-best-practices
+task_status: 1.2 [x] with implementation SHA evidence 2c5e4ac; task 2.1 remains [ ].
+doctor: measure/doctor.sh is absent; the strategy's documented live gates passed.
+new_files: harness/arm-b-skills.json; harness/skills-arm-b/README.md; four committed skill folders; dry-preflight.log; green-part1.log; green-part1b.log; green-part2.log; green-part3.log; this role log.
+status: done
+END_MEASURE_AGENT_RESULT
