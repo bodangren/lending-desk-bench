@@ -493,3 +493,7 @@ Source: `measure/runs/harness_audit/review-a-23cd701.json`.
 
 - RA-15: The parser meta test launches bundled Chromium; use the system Chrome channel. Evidence: `review-a-8356508.json` in the rigor worktree.
 - RA-8: `G.fresh` is a broad control; `force-static` removes the staff request context and the route answers 401 before any freshness assertion. Narrow the mutation while keeping authorization. Evidence: `review-a-8356508.json` in the rigor worktree.
+
+## 2026-12-02 go_cost_selfcheck
+
+- The daily publish allow-list (`PUBLISH_ALLOW` in `harness/cron-daily.sh`) omits `docs/assets/data/bugfix.json` and `docs/models/<id>.html`. A new model on the board then has a live 404 model page and stale bugfix data until a hand commit. Fix: add both paths to the allow-list and to `INGEST_ALLOW` handling, with a test. Evidence: commit `84328f3` and `90944e2`.
