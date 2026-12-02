@@ -1,0 +1,38 @@
+Red run, track arm_b_frozen_skills_20261203, Phase 1, task 1.1.
+Command (through heavy-run.sh, exit 1 as expected):
+  cd harness && BENCH_META=1 npx vitest run tests/meta/arm-b-frozen-skills.test.ts --maxWorkers=1
+Test file: harness/tests/meta/arm-b-frozen-skills.test.ts (commit 6948db1)
+Fixture file edited: none.
+
+Failing cases and reasons at HEAD 1350146:
+ A1 harness/skills-arm-b holds a SKILL.md for each of the five ids
+    -> harness/skills-arm-b/measure/SKILL.md is missing (folders not vendored).
+ A2 checkSkillPins(harness/skills-arm-b, harness/skill-pins.json) returns true
+    -> returns false; stderr "arm-B skill missing: measure".
+ B  arm-B run with BENCH_SKILL_ROOT and BENCH_SKILL_PINS unset reaches the container
+    -> stderr "arm-B skill missing: measure"; run.sh defaults to $HOME/.agents/skills.
+ C1 harness/arm-b-skills.json is the five-id array -> file missing.
+ C2 hash-tree.cjs exports ARM_B_SKILLS equal to the JSON -> JSON file missing (and no export yet).
+ C3 execution-identity.ts ARM_B_SKILLS equals the JSON -> JSON file missing.
+ C4 run.sh holds no literal id list -> run.sh holds "vercel-composition-patterns" (lines 374, 496, 901, 977).
+ D1 added file in the measure snapshot copy stops the run, stderr names the id
+    -> stderr lacks "arm-B skill snapshot drifted from pin: measure"; no snapshot check exists.
+ D2 added file in the build-graph snapshot copy -> same reason for build-graph.
+
+Guard case (passes before Green by design):
+ D3 GUARD: a cp wrapper that adds no file leaves a matching copy; run reaches the agent container.
+
+MEASURE_AGENT_RESULT
+role: red
+track: arm_b_frozen_skills_20261203
+phase: Phase 1
+task: 1.1
+baseline_sha: 135014618715de4acb0969e4ac244cf1fb2bfb99
+role_base_sha: 135014618715de4acb0969e4ac244cf1fb2bfb99
+head: 6948db1977a42806860602c8745e2de8ca4bb0bd
+commits: 6948db1977a42806860602c8745e2de8ca4bb0bd
+tests: harness/tests/meta/arm-b-frozen-skills.test.ts
+files: harness/tests/meta/arm-b-frozen-skills.test.ts, measure/tracks/arm_b_frozen_skills_20261203/plan.md
+remaining_failures: A1, A2, B, C1, C2, C3, C4, D1, D2 (9 expected Red failures); guard D3 passes
+status: done
+END_MEASURE_AGENT_RESULT
