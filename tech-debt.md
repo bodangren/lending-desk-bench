@@ -493,6 +493,7 @@ Source: `measure/runs/harness_audit/review-a-23cd701.json`.
 
 - RA-15: The parser meta test launches bundled Chromium; use the system Chrome channel. Evidence: `review-a-8356508.json` in the rigor worktree.
 - RA-8: `G.fresh` is a broad control; `force-static` removes the staff request context and the route answers 401 before any freshness assertion. Narrow the mutation while keeping authorization. Evidence: `review-a-8356508.json` in the rigor worktree.
+- RB-1 (rigor_a_h Review B, 17425a0, nonblocking): harness/corpus-sweep.ts:292 resolves the overlay path from the corpus run_id before it validates the id. run.sh validate_run_id rejects the id before any write, and a synthetic sweep left the target tree unchanged. Fix: validate entry.run_id against the run-id pattern in the CLI before path resolution. Source: measure/runs/rigor_a_h/review-b-17425a0.json on branch rigor-a-h.
 
 ## 2026-12-02 go_cost_selfcheck
 
