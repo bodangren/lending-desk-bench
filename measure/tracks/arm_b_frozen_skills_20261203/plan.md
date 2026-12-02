@@ -6,7 +6,12 @@ Purpose: the live `measure` and `build-graph` folders in `~/.agents/skills` chan
 
 - [x] 1.1 Red: meta tests for the default skill root, the vendored folders against the pins, one id list, and the snapshot check. 6948db1
   - Result: the new cases fail for the expected reasons and the GUARD case passes. Log: `measure/runs/arm_b_frozen_skills_20261203/mid-red-6948db1.log`. Command: `cd harness && BENCH_META=1 npx vitest run tests/meta/arm-b-frozen-skills.test.ts --maxWorkers=1`.
-- [~] 1.2 Green: vendor the five folders at their pinned content, default `BENCH_SKILL_ROOT` in `run.sh`, one exported id list (F5), the snapshot check (F6), a dry preflight that passes the pin check, and the full meta suite.
+- [x] 1.2 Green: vendor the five folders at their pinned content, default `BENCH_SKILL_ROOT` in `run.sh`, one exported id list (F5), the snapshot check (F6), a dry preflight that passes the pin check, and the full meta suite. 2c5e4ac
+  - Result: implementation commit `2c5e4ac`; the five skill folders match `harness/skill-pins.json`.
+  - Result: `green-part1.log` — targeted Red command passed, 1 file and 10 tests; `green-part1b.log` — pin tests passed, 1 file and 24 tests.
+  - Result: `green-part2.log` and `green-part3.log` — both gates passed, 44 files and 527 tests each.
+  - Result: `dry-preflight.log` records `exit=0` with `HOME` unset.
+  - Result: `next-best-practices` remains ignored and uncommitted because its source has no licence. Restore it from a run snapshot or the restored folder noted in `tech-debt.md` (2026-09-22).
 
 ## Phase 2
 
