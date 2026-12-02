@@ -118,7 +118,7 @@ function runJob(w: Work, args: string[]): Result {
   if (!existsSync(script)) writeFileSync(script, JOB_SCRIPT, { mode: 0o755 });
   const r = spawnSync("bash", [script, ...args], {
     cwd: w.root, encoding: "utf8", timeout: 30_000,
-    env: { PATH: "/usr/bin:/bin", HOME: w.home, TMPDIR: w.root },
+    env: { PATH: `${dirname(process.execPath)}:/usr/local/bin:/usr/bin:/bin`, HOME: w.home, TMPDIR: w.root },
   });
   if (r.error) throw new Error(`bash: ${r.error.message}`);
   return { status: r.status, stdout: r.stdout ?? "", stderr: r.stderr ?? "" };
@@ -164,10 +164,22 @@ function commitAll(w: Work, repo: string, message: string): string {
   return gitIn(repo, w, ["rev-parse", "HEAD"]);
 }
 
+// The fixture of docs/assets/data/benchmark.json in the shape
+// harness/generate-model-pages.py reads: the board models in "models" and the
+// history models in "history.models". The generator writes one page per id.
+function benchmarkFixture(board: string[], history: string[] = []) {
+  return JSON.stringify({
+    schema: 1,
+    generated_at: "2026-12-03T00:00:00Z",
+    models: board.map((id) => ({ id, name: id })),
+    history: { models: history.map((id) => ({ id, name: id })) },
+  }) + "\n";
+}
+
 // The site state of a repo before the daily job runs. The model pages of the
 // board models are the files of the site that the job rebuilds.
 const BASE_FILES: Record<string, string> = {
-  "docs/assets/data/benchmark.json": "{}\n",
+  "docs/assets/data/benchmark.json": benchmarkFixture(["existing-model", "new-model-2-1"], ["history-model"]),
   "docs/assets/data/tracks.json": "{}\n",
   "docs/assets/data/bugfix.json": "{}\n",
   "docs/assets/data/real-work.json": "{}\n",
@@ -177,9 +189,22 @@ const BASE_FILES: Record<string, string> = {
   "docs/real-work.html": "<html></html>\n",
   "docs/review.html": "<html></html>\n",
   "docs/models/existing-model.html": "<html></html>\n",
+  "docs/models/history-model.html": "<html></html>\n",
+};
+
+// The same site with the static model index and with a stale model page. The
+// generator writes neither of them.
+const FIXTURE_FILES: Record<string, string> = {
+  ...BASE_FILES,
+  "docs/models/index.html": "<html>the model index</html>\n",
+  "docs/models/stale-model.html": "<html>a stale model page</html>\n",
 };
 
 const NEW_MODEL_PAGE = "docs/models/new-model-2-1.html";
+const STATIC_INDEX = "docs/models/index.html";
+const STALE_MODEL_PAGE = "docs/models/stale-model.html";
+const HIDDEN_MODEL_PAGE = "docs/models/.hidden.html";
+const REMOTE_ONLY_MODEL_PAGE = "docs/models/remote-only-model.html";
 
 function ingestAllow(w: Work): string[] {
   const r = runJob(w, [CRON, w.root, join(w.root, "repo"), "ingest-allow", "", "", "", ""]);
@@ -335,6 +360,88 @@ describe("publish allow-list", () => {
       const commit = gitIn(repo, w, ["commit", "-q", "-m", "the daily site data"]);
       const result = allowCheck(w, repo, base, commit, "");
       expect(result.allowed, `C1: the publish commit of the path set must pass the allow check; ${result.stderr}`).toBe(true);
+    } finally { rmSync(w.root, { recursive: true, force: true }); }
+  });
+
+  caseOf("D1 the static model index is absent from the publish path set", () => {
+    const w = workspace();
+    try {
+      const { repo } = newRepo(w, FIXTURE_FILES);
+      const set = pathSet(w, repo, "0");
+      expect(set, "D1: the static model index must stay out of the publish path set").not.toContain(STATIC_INDEX);
+    } finally { rmSync(w.root, { recursive: true, force: true }); }
+  });
+
+  caseOf("D2 the allow check rejects the static model index", () => {
+    const w = workspace();
+    try {
+      const { repo, base } = newRepo(w, FIXTURE_FILES);
+      writeFiles(repo, { [STATIC_INDEX]: "<html>the model index of the day</html>\n" });
+      const commit = commitAll(w, repo, "the model index");
+      const result = allowCheck(w, repo, base, commit, "");
+      expect(result.allowed, "D2: the static model index must stay out of the publish").toBe(false);
+      expect(result.stderr, "D2: the refusal must name the path").toContain(STATIC_INDEX);
+    } finally { rmSync(w.root, { recursive: true, force: true }); }
+  });
+
+  caseOf("D3 a stale model page is absent from the publish path set", () => {
+    const w = workspace();
+    try {
+      const { repo } = newRepo(w, FIXTURE_FILES);
+      const set = pathSet(w, repo, "0");
+      expect(set, "D3: a model page of a model that is not on the board must stay out of the publish path set")
+        .not.toContain(STALE_MODEL_PAGE);
+    } finally { rmSync(w.root, { recursive: true, force: true }); }
+  });
+
+  caseOf("D4 a model page that only the remote has leaves the path set build and the allow check working", () => {
+    const w = workspace();
+    try {
+      const { repo, base } = newRepo(w, {
+        ...FIXTURE_FILES,
+        "docs/assets/data/benchmark.json": benchmarkFixture(
+          ["existing-model", "new-model-2-1", "remote-only-model"], ["history-model"]),
+        [REMOTE_ONLY_MODEL_PAGE]: "<html>the remote page</html>\n",
+      });
+      // The local checkout is behind the remote base. The page of the board
+      // model is on the remote and not in the local tree.
+      rmSync(join(repo, REMOTE_ONLY_MODEL_PAGE));
+      const set = pathSet(w, repo, "0");
+      expect(set, "D4: a model page that only the remote has must stay out of the publish path set")
+        .not.toContain(REMOTE_ONLY_MODEL_PAGE);
+      // The daily job rebuilds the bugfix data.
+      writeFiles(repo, { "docs/assets/data/bugfix.json": "{\"generated\":true}\n" });
+      gitIn(repo, w, ["add", "--", "docs/assets/data/bugfix.json"]);
+      gitIn(repo, w, ["commit", "-q", "-m", "the daily site data"]);
+      const commit = gitIn(repo, w, ["rev-parse", "HEAD"]);
+      const result = allowCheck(w, repo, base, commit, "");
+      expect(result.allowed, `D4: the allow check must work when a page is missing locally; ${result.stderr}`).toBe(true);
+      expect(gitIn(repo, w, ["show", `${commit}:${REMOTE_ONLY_MODEL_PAGE}`]),
+        "D4: a model page that only the remote has must not be deleted").toBe("<html>the remote page</html>");
+    } finally { rmSync(w.root, { recursive: true, force: true }); }
+  });
+
+  caseOf("D5 the allow check rejects a model page with a hidden name", () => {
+    const w = workspace();
+    try {
+      const { repo, base } = newRepo(w, FIXTURE_FILES);
+      writeFiles(repo, { [HIDDEN_MODEL_PAGE]: "<html></html>\n" });
+      const commit = commitAll(w, repo, "a hidden model page");
+      const result = allowCheck(w, repo, base, commit, "");
+      expect(result.allowed, "D5: a model page with a hidden name must stay out of the publish").toBe(false);
+      expect(result.stderr, "D5: the refusal must name the path").toContain(HIDDEN_MODEL_PAGE);
+      const set = pathSet(w, repo, "0");
+      expect(set, "D5: a model page with a hidden name must stay out of the publish path set").not.toContain(HIDDEN_MODEL_PAGE);
+    } finally { rmSync(w.root, { recursive: true, force: true }); }
+  });
+
+  caseOf("D6 the publish path set holds the page of a new board model and the page of a history model", () => {
+    const w = workspace();
+    try {
+      const { repo } = newRepo(w, { ...FIXTURE_FILES, [NEW_MODEL_PAGE]: "<html></html>\n" });
+      const set = pathSet(w, repo, "0");
+      expect(set, "D6: the page of a new board model must be in the publish path set").toContain(NEW_MODEL_PAGE);
+      expect(set, "D6: the page of a history model must be in the publish path set").toContain("docs/models/history-model.html");
     } finally { rmSync(w.root, { recursive: true, force: true }); }
   });
 });
