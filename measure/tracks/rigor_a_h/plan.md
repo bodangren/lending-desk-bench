@@ -465,7 +465,7 @@ Run in the worktree. No model call.
 `measure/generate.sh` and `measure/doctor.sh` do not exist in this
 repository. Task 5.4 runs the repository checks in their place.
 
-- [x] 5.1 Owner decision D1. Show the owner the gate line and the before and
+- [x] 5.1 Owner decision D1. Show the owner the gate line and the before and f91d905
   after totals of the 8 frontier runs. Record the answer and its date in the
   spec table.
   - Waits for Daniel (public scores change). Gate: SWEEP.GATE saturated=22 saturated_after=17 levels=3 models_lowered=3 repro_rate=0.9796 verdict=pass. The 8 frontier runs keep their totals: a-claude-haiku-5-5 89.9, a-deepseek-v4-1-flash 96, a-gpt-6-luna 96, a-minimax-m3-1-flash 92.4, and the four b- runs 98.7 each, before and after. Spec default: activate when the gate passes.
