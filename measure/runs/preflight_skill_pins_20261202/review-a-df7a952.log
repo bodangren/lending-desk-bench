@@ -1,0 +1,12 @@
+MEASURE_AGENT_RESULT
+role: review-a
+status: complete
+track: preflight_skill_pins_20261202
+phase: Phase 1
+commits: none
+tests_run: cd harness && TMPDIR=/home/daniebo/Desktop/lending-desk-bench/.tmp/skill-pins-review heavy-run.sh -c 'set -o pipefail; BENCH_META=1 npx vitest run tests/meta/skill-pins.test.ts --maxWorkers=1' -> PASS; Test Files 1 passed; Tests 24 passed (24). Node one-liner on checkSkillPins: valid table true; extra id, reordered keys, null skills, array skills false.
+files_changed: measure/runs/preflight_skill_pins_20261202/review-a-df7a952.json, measure/runs/preflight_skill_pins_20261202/review-a-df7a952.log (result artifacts only)
+plan_updates: none
+known_failures: none
+handoff: Verdict PASS on 611e193..df7a952 with 0 findings. F1 and F4 hold. F2 is withdrawn: run_agent_container spans run.sh:591-1092 and holds the credential export and the snapshot copy; run.sh calls it at :1254, after the pin check at :1224. F3 is closed by seven unit cases. The key-order check rejects no table that run.sh, the fixture, or the provenance can produce, because all use the ARM_B_SKILLS order. The tests did not weaken, and the Red file did not change after 415d970. F5 and F6 go to tech-debt.md at close. Live measure and build-graph folders still differ from the pins; the 2026-12-18 arm-B runs stop with exit 2 until the pins or the folders agree.
+END_MEASURE_AGENT_RESULT

@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "role": "review-a",
+  "track": "preflight_skill_pins_20261202",
+  "phase": "Phase 1",
+  "status": "pass",
+  "summary": "The pin check stops arm B with exit 2 before opencode_host_begin and before the agent container on a missing or drifted folder. hash-tree.cjs gives the same value as the old inline hashTree on tricky names and on the five live folders. The pins equal runs/b-longcat-2-5-2026w49-r3. Two Major gaps remain: an extra id in the pin table passes, and the check runs after the credential export at run.sh:943-962.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "F1 [Major] review-a: harness/hash-tree.cjs:37-53 does not reject an extra id in pins.skills. A table with the five valid ids plus one more id returns true. The Red header contract says the keys are exactly the five arm-B ids. Rationale: the extra id lets no drifted folder through, but the table contract is open. Fix: compare Object.keys(pins.skills) to the id list and print \"arm-B skill pin table is invalid\" on a difference. Add one Red case.",
+    "F2 [Major] review-a: harness/run.sh:1224 runs the pin check after the credential export and scan-values at run.sh:943-962, after the skill snapshot copy at run.sh:980, and after the preflight. The brief requires the check before any credential read. The run still stops before opencode_host_begin and before the agent. Fix: move the same block to the arm preflight near harness/run.sh:510, or directly before line 933. The trap cleanup then has no payload to remove.",
+    "F3 [Major] review-a: harness/tests/meta/skill-pins.test.ts has no case for a malformed pin table, a missing id, an extra id, a wrong skill_tree_sha256, a symlink, or an empty folder. Rationale: the fail-closed edges of checkSkillPins have no failing-first test. Fix: add one unit test per edge against checkSkillPins in hash-tree.cjs.",
+    "F4 [Nit] review-a: harness/hash-tree.cjs:42-44 catches every hashTree error and prints \"arm-B skill drifted from pin: <id>\". A symlink or an unsupported entry thus gets the drift message. Fix: print the hashTree error message after the drift line.",
+    "F5 [Nit] review-a: harness/hash-tree.cjs:24 hardcodes the five ids. run.sh:373, run.sh:977, and ARM_B_SKILLS in execution-identity hold the same list. Fix: export the list from one module and use it in all four places.",
+    "F6 [Nit] review-a: harness/run.sh:1224 hashes the host folders, but the agent mounts the copy at $OUT/executor/skills made at run.sh:980, and provenance hashes that copy. A host change between line 980 and line 1224 is not detected. Fix: hash the snapshot folder, or hash both."
+  ],
+  "evidence": [
+    "audited_head_sha 611e19341aa4aeb557e50e72f9f0d76cd04f5ff9 equals git rev-parse HEAD; diff range 04a22e4..611e193 has 6 commits and 12 files",
+    "Check 1 parity: node one-liner compared the old inline hashTree (git show 04a22e4:harness/run.sh) with harness/hash-tree.cjs on a scratch tree with names Zeta.md, alpha.md, a-b/, 'a b/', ä.md, sub/deep/, _x.md, 10.md, 2.md and an empty directory, and on the five live folders. All six values are equal. A symlink and a fifo give the same error text in both.",
+    "Check 2 order: harness/run.sh:1224-1232 is in the else branch of AGENT_SKIP, before opencode_host_begin at run.sh:1235 and before check-window at run.sh:1245. run_agent_container is called only at run.sh:1254, after the check. The credential export at run.sh:943-962 runs before the check (F2).",
+    "Check 2 skipped paths: AGENT_SKIP=1 (run.sh:1203) skips the check and starts no agent. BENCH_RUNTIME_PROBE (run.sh:50, run.sh:439-495) mounts the host skill folders into a probe container without the check; it starts no agent. A regrade uses AGENT_SKIP with OVERLAY (run.sh:1206-1215) and starts no agent.",
+    "Check 3 fail-closed: node one-liner on checkSkillPins with scratch copies under .tmp/skill-pins-review/fc. Returns false for: malformed JSON, missing table, unreadable table (EACCES), schema 2, missing id, wrong tree hash, missing tree hash, wrong skill sha, skills as array, symlink in a folder, empty folder, unreadable file, missing skill root. Returns true for: valid table, reordered keys, a skill folder that is a symlink (same as the old hashTree), and an extra id (F1). run.sh maps false to exit 2 at run.sh:1231.",
+    "Check 3 tree hash: pins.skill_tree_sha256 is compared at harness/hash-tree.cjs:50; a wrong or missing value returns false.",
+    "Check 4 pins: harness/skill-pins.json skills equal runs/b-longcat-2-5-2026w49-r3/artifacts/provenance.json executor.skills (deep equality true), and skill_tree_sha256 0ed126ac... equals executor.skill_tree_sha256. r3 is the newest arm-B provenance by file time (2026-12-02 09:20:08). next-best-practices equals the tech-debt.md line 15 pin 66f7408192818a0742ea30dd1a5b2da7ca272fefcf30f2d5b841fca1f7e85ea8.",
+    "Check 4 drift record: runs b-longcat-2-5-2026w49-r1, r2 and r3 hold three different measure and build-graph hashes each. Live hashes today: measure 3d2e6f3e053b..., build-graph 1c2552bdf1a7..., the other three equal the pins. The Green log reported e764faff... and d60e8c28..., so the live folders changed again after Green. Known fact; not a finding of this card.",
+    "Check 5 fixture: harness/tests/meta/opencode-run-fixtures.ts:154-160 writes a pin table from its own synthetic skill tree with hash-tree.cjs and sets BENCH_SKILL_PINS at line 183. The table keeps the arm-B pass path of every test that uses prepareOpencodeRun. Tests that set their own BENCH_SKILL_ROOT (run-executor-provenance.test.ts:105, executor-attestation.test.ts:346) do not reach the pin check, because the credential export at run.sh:952 fails first. No existing assertion changed. green-part2.log and green-part3.log show 43 files and 503 tests passed with PIPESTATUS[0]=0.",
+    "Check 5 Red file: git diff d8c153b 611e193 -- harness/tests/meta/skill-pins.test.ts is empty (0 lines).",
+    "Check 6 Red proof: skill-pins.test.ts asserts status not 0, the exact message with the folder id, and that the fake opencode capture, the PATH tripwire, podman-started, provenance.json and score.json are all absent. The fake podman writes podman-started on any podman call (opencode-run-fixtures.ts:88), so its absence proves the stop before opencode_host_begin. mid-red-d8c153b.log shows 8 failed and 2 GUARD passed before Green.",
+    "Review run at HEAD: heavy-run.sh -c 'set -o pipefail; BENCH_META=1 npx vitest run tests/meta/skill-pins.test.ts --maxWorkers=1' with TMPDIR=.tmp/skill-pins-review: 1 file passed, 10 tests passed, 22.27s.",
+    "Working tree has untracked harness/harness/model-guide and harness/wt.txt. They are outside the diff. Not a finding.",
+    "No test-strategy.md exists in the repo. The brief asked for it. The audit used the plan and the Red log contract instead."
+  ],
+  "commands": [
+    "git rev-parse HEAD -> 611e19341aa4aeb557e50e72f9f0d76cd04f5ff9",
+    "git diff --stat 04a22e4 611e193 -> 12 files, 1058 insertions, 20 deletions",
+    "git diff d8c153b 611e193 -- harness/tests/meta/skill-pins.test.ts | wc -l -> 0",
+    "node -e <old inline hashTree vs hash-tree.cjs on scratch tree and five live folders> -> all equal",
+    "node -e <checkSkillPins on 16 scratch cases under .tmp/skill-pins-review/fc> -> 13 false, 3 true (valid, reordered keys, extra id)",
+    "node -e <skill-pins.json vs r3 provenance> -> skills equal true, tree equal true, next-best-practices equals tech-debt pin true",
+    "cd harness && TMPDIR=<repo>/.tmp/skill-pins-review heavy-run.sh -c 'set -o pipefail; BENCH_META=1 npx vitest run tests/meta/skill-pins.test.ts --maxWorkers=1' -> 10 passed (10)"
+  ],
+  "changed_files": [
+    "harness/hash-tree.cjs",
+    "harness/run.sh",
+    "harness/skill-pins.json",
+    "harness/tests/meta/opencode-run-fixtures.ts",
+    "harness/tests/meta/skill-pins.test.ts",
+    "measure/tracks/preflight_skill_pins_20261202/plan.md",
+    "measure/runs/preflight_skill_pins_20261202/*.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "volcengine-agent-plan/glm-5.4#high",
+  "baseline_sha": "04a22e47a3a62ae8185be51d280963806f89dd1f",
+  "audited_head_sha": "611e19341aa4aeb557e50e72f9f0d76cd04f5ff9",
+  "ratings": [
+    {"axis": "correctness", "score": 4, "evidence": "checkSkillPins returns false on 13 scratch fail cases; an extra id in pins.skills returns true (harness/hash-tree.cjs:37-53) and the check runs after the credential export (harness/run.sh:943-962, :1224)."},
+    {"axis": "test_meaning", "score": 3, "evidence": "skill-pins.test.ts proves missing and 4 drift cases stop before podman, opencode, provenance and score; the malformed-table, extra-id, tree-hash, symlink and empty-folder edges have no test."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "git diff --stat 04a22e4 611e193 lists only the pin table, hash-tree.cjs, run.sh, the Red test, the shared fixture that the pin check requires, and the plan and logs."},
+    {"axis": "evidence_quality", "score": 4, "evidence": "jr-green-0a3f8af.log gives exit 0 with 43 files and 503 tests for gate 2 and gate 3, and green-part2.log and green-part3.log tails match; the Red test file has 0 changed lines since d8c153b."}
+  ]
+}

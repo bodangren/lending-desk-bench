@@ -1,0 +1,12 @@
+MEASURE_AGENT_RESULT
+role: review-a
+status: complete
+track: preflight_skill_pins_20261202
+phase: Phase 1
+commits: none
+tests_run: cd harness && TMPDIR=/home/daniebo/Desktop/lending-desk-bench/.tmp/skill-pins-review heavy-run.sh -c 'set -o pipefail; BENCH_META=1 npx vitest run tests/meta/skill-pins.test.ts --maxWorkers=1' -> PASS; Test Files 1 passed; Tests 10 passed (10). Node one-liners: old hashTree equals harness/hash-tree.cjs on a scratch tree and on the five live folders; checkSkillPins returns false on 13 fail cases and true on valid, reordered keys, and an extra id.
+files_changed: measure/runs/preflight_skill_pins_20261202/review-a-611e193.json, measure/runs/preflight_skill_pins_20261202/review-a-611e193.log (result artifacts only)
+plan_updates: none
+known_failures: none
+handoff: Verdict PASS on 04a22e4..611e193 with 0 Blocker, 3 Major, 3 Nit. F1 Major: an extra id in pins.skills passes (harness/hash-tree.cjs:37-53). F2 Major: the pin check at harness/run.sh:1224 runs after the credential export at run.sh:943-962 and after the snapshot copy at run.sh:980; move it to the arm preflight near run.sh:510. F3 Major: no test for the fail-closed edges. hash parity holds, pins equal runs/b-longcat-2-5-2026w49-r3, next-best-practices equals the tech-debt pin, the Red file is unchanged since d8c153b, and the fixture change weakens no test. Paths that skip the check (AGENT_SKIP=1, BENCH_RUNTIME_PROBE, regrade with OVERLAY) start no agent. Live measure and build-graph folders differ from the pins again today (3d2e6f3e..., 1c2552bd...); the 2026-12-18 arm-B runs stop with exit 2 until the pins or the folders agree.
+END_MEASURE_AGENT_RESULT

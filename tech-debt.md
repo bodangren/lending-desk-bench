@@ -25,6 +25,16 @@ We restored the last published copy from git history:
 2. Or add a preflight check. Compare each skill folder hash to a pinned table. Fail fast on mismatch.
 3. When the fixture moves to Next.js 16.3+, drop the skill deliberately. Document the cohort change in provenance. The bundled docs replace the knowledge then.
 
+### Closed 2026-12-03
+
+`run.sh` now compares the five arm-B skill folders with the pins in `harness/skill-pins.json` before the agent starts. A missing or drifted folder stops the run with a message that names the folder. Commits 6c047f2 and 45b20bf (track preflight_skill_pins_20261202). The restored folder still sits outside the skills CLI lock file. A deletion now stops the run at the pin check with a clear message.
+
+## 2026-12-03 — Arm-B skill pin check follow-ups
+
+- F5 (Review A, review-a-611e193.json): the five arm-B ids exist in four lists: `harness/hash-tree.cjs:24`, `harness/run.sh:373`, `harness/run.sh:977`, and `ARM_B_SKILLS` in `harness/execution-identity.ts`. Export one list from one module.
+- F6 (Review A): the pin check hashes the host folders. The agent mounts the snapshot copy that `run.sh:980` makes. Hash the snapshot too.
+- The live `measure` and `build-graph` folders in `~/.agents/skills` change often and differ from the pins. Arm-B runs stop at the pin check until `BENCH_SKILL_ROOT` points to a frozen bench-only skill folder that holds the pinned versions, or the pins change.
+
 ## 2026-09-22 — Live freshness scan cost grows with `runs/` and breaks the meta-suite wall clock
 
 `summarize.sh` passes every `runs/*/artifacts/score.json` to one `score-freshness.ts --many` call. The checker re-walks and re-hashes each candidate source tree per record (`assessCandidateContract`, line 157). It ignores `node_modules`, `.next`, and `.git`.

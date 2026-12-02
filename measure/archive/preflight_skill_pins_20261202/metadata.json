@@ -2,8 +2,11 @@
   "id": "preflight_skill_pins_20261202",
   "title": "Preflight pin check for the five arm-B skill folders",
   "type": "Chore",
-  "status": "in_progress",
+  "status": "completed",
   "created": "2026-12-02",
   "lane": "light",
-  "description": "Preflight pin check for the five arm-B skill folders"
+  "description": "Preflight pin check for the five arm-B skill folders",
+  "completed": "2026-12-03",
+  "archived": "2026-12-03",
+  "actual_tasks": 4
 }

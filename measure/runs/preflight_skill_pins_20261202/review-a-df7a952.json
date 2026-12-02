@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "role": "review-a",
+  "track": "preflight_skill_pins_20261202",
+  "phase": "Phase 1",
+  "status": "pass",
+  "summary": "Remediation round 1 holds. F1: checkSkillPins now rejects an extra id, a missing id, a reordered table, and a null or array skills value with one invalid-table message. F4: the hashTree error text prints after the drift line. F2 is withdrawn: the credential export and the snapshot copy are inside run_agent_container (run.sh:591-1092), which run.sh calls at :1254, after the pin check at :1224. F3 is closed by seven unit cases. The tests did not weaken. The Red file did not change after 415d970.",
+  "blocking_findings": [],
+  "nonblocking_findings": [],
+  "evidence": [
+    "F2 withdrawn: I read the function boundaries. run_agent_container() opens at harness/run.sh:591 and closes at run.sh:1092 (return \"$agent_rc\"). The credential export and scan-values (run.sh:943-962), the skill snapshot copy (run.sh:975-981) and the write_opencode_identity call (run.sh:1050) are inside that function. run.sh calls the function only at run.sh:1254, after the pin check at run.sh:1224-1232. The Red F2 guards show the stop leaves no fake-opencode call and no artifacts/executor directory.",
+    "F1 fixed: harness/hash-tree.cjs:33-39 rejects Array.isArray(skills), then compares Object.keys(pins.skills) to the five ids by length and by index, before the tree hash at :50-53. Node one-liner on scratch tables: valid -> true; extra id -> false; reordered keys -> false; skills null -> false; skills array -> false. Each false case prints \"arm-B skill pin table is invalid\".",
+    "F1 order check: the key order must equal the ids list in harness/hash-tree.cjs:24. That list equals ARM_B_SKILLS in harness/execution-identity.ts:19-25, SKILLS in harness/tests/meta/opencode-run-fixtures.ts:11, the write_opencode_identity loop at run.sh:373, and the key order of harness/skill-pins.json. run.sh writes no pin table. The fixture writes the table in SKILLS order. Provenance builds skills in the same order, so sha(JSON.stringify(skills)) matches. No valid table that run.sh, the fixture, or the provenance can produce is rejected.",
+    "F4 fixed: harness/hash-tree.cjs:50-54 catches the hashTree error, prints the drift line, then prints error.message. A symlink in a folder now prints \"skill tree contains a symlink: <path>\" after \"arm-B skill drifted from pin: <id>\".",
+    "F3 closed: skill-pins.test.ts adds seven unit cases on checkSkillPins: a valid control (true), malformed JSON, a missing table, a missing id, a wrong skill_tree_sha256, a symlink, and an empty folder (all false). The F1 cases cover the extra id.",
+    "Tests did not weaken: git diff 611e193 df7a952 -- harness/tests/meta/skill-pins.test.ts only adds cases, one import each for symlinkSync, createRequire and vi, an optional writePins hook on runWith, and one snapshot observable. The existing assertions and expectNothingStarted are unchanged. harness/tests/meta/opencode-run-fixtures.ts and harness/run.sh have no change in the range.",
+    "Red immutability: git diff 415d970 df7a952 -- harness/tests/meta/skill-pins.test.ts harness/tests/meta/opencode-run-fixtures.ts harness/run.sh is empty. mid-red-415d970.log records 4 failed and 20 passed before the fix, with the four failures named.",
+    "Gate claims match the logs: jr-green-45b20bf.log reports gate 1 at 24 tests and gates 2 and 3 at 43 files and 517 tests with exit 0. green-r2-part1.log:27-33 shows 24 passed and PIPESTATUS[0]=0; green-r2-part2.log:248-254 and green-r2-part3.log:251-257 show 43 files and 517 tests passed with PIPESTATUS[0]=0.",
+    "Review run at HEAD df7a952: heavy-run.sh -c 'set -o pipefail; BENCH_META=1 npx vitest run tests/meta/skill-pins.test.ts --maxWorkers=1' with TMPDIR=.tmp/skill-pins-review: 1 file passed, 24 tests passed, 39.19s.",
+    "Live check at HEAD: checkSkillPins on ~/.agents/skills against harness/skill-pins.json returns false with \"arm-B skill drifted from pin: measure\". Known fact; the 2026-12-18 runs need the pins or the folders to agree.",
+    "Scope: git diff --stat 611e193 df7a952 lists harness/hash-tree.cjs (10 lines), harness/tests/meta/skill-pins.test.ts, the plan note, and the six run logs. F5 and F6 stay Nits for tech-debt.md and are not re-raised."
+  ],
+  "commands": [
+    "git rev-parse HEAD -> df7a95202c5acd7261e92ffb7038fc538fe20049",
+    "git diff --stat 611e193 df7a952 -> 8 files, 751 insertions, 5 deletions",
+    "awk '/^[a-z_]+\\(\\) \\{|^}/' harness/run.sh -> run_agent_container() at 591, closes at 1092",
+    "git diff 415d970 df7a952 -- harness/tests/meta/skill-pins.test.ts harness/tests/meta/opencode-run-fixtures.ts harness/run.sh | wc -l -> 0",
+    "node -e <checkSkillPins on 5 scratch tables and on the live folders> -> valid true; extra, reordered, null, array false; live false (measure drift)",
+    "cd harness && TMPDIR=<repo>/.tmp/skill-pins-review heavy-run.sh -c 'set -o pipefail; BENCH_META=1 npx vitest run tests/meta/skill-pins.test.ts --maxWorkers=1' -> 24 passed (24)"
+  ],
+  "changed_files": [
+    "harness/hash-tree.cjs",
+    "harness/tests/meta/skill-pins.test.ts",
+    "measure/tracks/preflight_skill_pins_20261202/plan.md",
+    "measure/runs/preflight_skill_pins_20261202/mid-red-415d970.log",
+    "measure/runs/preflight_skill_pins_20261202/green-r2-part1.log",
+    "measure/runs/preflight_skill_pins_20261202/green-r2-part2.log",
+    "measure/runs/preflight_skill_pins_20261202/green-r2-part3.log",
+    "measure/runs/preflight_skill_pins_20261202/jr-green-45b20bf.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "volcengine-agent-plan/glm-5.4#high",
+  "baseline_sha": "611e19341aa4aeb557e50e72f9f0d76cd04f5ff9",
+  "audited_head_sha": "df7a95202c5acd7261e92ffb7038fc538fe20049",
+  "ratings": [
+    {"axis": "correctness", "score": 5, "evidence": "checkSkillPins returns false with one message on an extra id, a missing id, a reordered table, and a null or array skills value (harness/hash-tree.cjs:33-39), and the pin check precedes run_agent_container (harness/run.sh:1224 before :1254)."},
+    {"axis": "test_meaning", "score": 5, "evidence": "mid-red-415d970.log shows the two F1 cases and the two F4 cases fail at 611e193; the F3 unit cases cover each fail-closed edge with a valid control."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "git diff --stat 611e193 df7a952 changes only harness/hash-tree.cjs, the Red test file, the plan note, and the run logs."},
+    {"axis": "evidence_quality", "score": 5, "evidence": "jr-green-45b20bf.log gives exit 0 with 24, 517 and 517 tests, and green-r2-part1..3.log carry the same counts with PIPESTATUS[0]=0; my run at HEAD gives 24 passed."}
+  ]
+}
