@@ -11,4 +11,5 @@ Purpose: `run.sh` checks only that each arm-B `SKILL.md` exists (`harness/run.sh
   - Result: pins match newest arm-B provenance `runs/b-longcat-2-5-2026w49-r3/artifacts/provenance.json`; `next-best-practices` remains equal to the 2026-09 tech-debt pin.
   - Result: live-folder differences: `measure` and `build-graph`; see Green role log for hashes.
 - [~] 1.3 Review A: one review pass on the Green HEAD.
+  - Remediation round 1: Review A findings F1-F4 (review-a-611e193.json); Red 415d970; F5 and F6 go to tech-debt.md at close.
 - [ ] 1.4 Close the tech-debt entry with the commit, and archive the card.
