@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "role": "phase-acceptance",
+  "track": "rigor_a_h",
+  "phase": "Phase 3: Implement (Green)",
+  "baseline_sha": "17425a0f1b37887a524ee7be0cd95bdd658b69a2",
+  "phase_base_sha": "725db8b4d81e883bc2ac082869b6ae9622c3e9e3",
+  "role_base_sha": "17425a0f1b37887a524ee7be0cd95bdd658b69a2",
+  "audited_head_sha": "17425a0f1b37887a524ee7be0cd95bdd658b69a2",
+  "status": "pass",
+  "summary": "Phase 3 passes on 17425a0. All required reviewers pass on this HEAD. The independent Green gate, focused controls, and current fairness grades pass.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "RB-1 remains nonblocking. Review B recommends early run-id validation in corpus-sweep.ts. The orchestrator owns the debt record.",
+    "The main corpus has a newer artifact hash after external record updates. All 49 stored A–H records still match the manifest. Refresh the baseline before the Phase 4 sweep."
+  ],
+  "evidence": [
+    "F1 withdrawn: Review B JSON and log report pass on 17425a0, with no blocker and retry_recommendation=none. Review B is applicable under test-strategy.md:454.",
+    "F2 withdrawn: Review A and adversarial JSON and logs report pass on 17425a0. Their phase and role bases match the supplied SHAs. Review C and UX review are not applicable under test-strategy.md:455-456.",
+    "The 7198e4b..17425a0 range holds cb03fb7 (one meta test), 5c936bd (plan evidence), and 3090af6 and 17425a0 (run evidence). No graded behavior changes in that range. Current attestations remove the need to invoke the HEAD advance exception.",
+    "Tasks 3.1 through 3.8 and 3.7a have done markers and existing SHAs. d7bef58 introduces the five criteria; eb55918 is a follow-up snapshot. The fairness proof is in 3090af6, not the cb03fb7 meta test alone.",
+    "AC-1 and tasks 3.1–3.3: criteria.ts, spec-matrix-contract.ts, loans.test.ts and scenarios.spec.ts contain the five scenario entries and their tests. The registry and spec matrix tests pass in both full suites.",
+    "The original reference score g2-b is valid and totals 100. Its raw API and browser results pass all five scenario ids. Its browser summary has 58 expected specs and zero unexpected or flaky specs.",
+    "AC-2 and task 3.4: control batches mx0ywmkt-5fa3b3 and mx0za6zt-2cac6e each have five calibrated passing controls. Every raw failure is the expected scenario id, with no unexpected or missing failures.",
+    "Remediation batches mx20mxdt-5b98b7 and mx21205n-63637c repeat the five controls after the first scenario fixes. Final race batches mx32u8ot-50a877 and mx32xn2m-a64882 report calibration and sensitivity pass.",
+    "The independent acceptance runs repeat D.history-rows and C.current-store after their final parser and state-wait changes. Batches mx5qlztw-244830 and mx5qv06k-07a638 pass both controls. Each reports the current suite hash.",
+    "The historical full control batch mx1ip0tf-bf8112 has 94 controls, with exactly two failures. H.loading and P.hydration-clean have the same missing and unexpected lists as the base artifacts. Task 3.4:230 records the PM exception. The run does not exit 0 without that exception.",
+    "AC-3 and task 3.5: reference-pnew1 through pnew5 and reference-variant-1 through -5 have valid=true, total=100 and all five raw scenario verdicts passed. Their suite hash starts b03f8969312d. These are historical task grades, not new current-HEAD grades.",
+    "The change, bugfix, and tests canaries ending -t each score 100 on the correct track. The 13 PASS entries in verify-bugs-all-2.log each point to a bug-verification.json with passed=true.",
+    "The last race remediation has two reference grades ra3-1 and ra3-2 on suite 125bb9956148. Both score 100 and pass all five raw assertions. The current fairness grades extend the live positive proof after the final remediation.",
+    "NFR-6: the exact strategy check on grade-time.log prints NFR6 base_median_s=102.1 new_median_s=122.2 ratio=1.1969 verdict=pass. The log has five base and five new successful lines. Amendment A2 permits 1.25.",
+    "Task 3.6: corpus-sweep.ts:106 calls deriveScoreMetrics. Lines 329-369 validate grade identity and counted results, and keep the final gate verdict consistent. Nine arithmetic and 16 CLI tests pass in each full suite.",
+    "Task 3.7 and A5: the original Green logs and independent reruns agree: 17, 535, and 535 passing tests. All three commands exit 0. The go-cost exception is gone. The earlier failed runs remain labeled historical evidence.",
+    "Task 3.7 corpus evidence: the plan records the 2026-11-29 hash match after a rescore. A read-only current check finds CORPUS_SHA=b578e1d47fad51d8116cab09cd5f4ec22872844a1de518c66837ed519c481ed1, not the old c3900c41 value. All 49 scores have 2026-12-02 update times. All 49 raw A–H counts and revision-filtered failure sets match corpus.json; no sweep has run in this phase.",
+    "Task 3.7a: scenarios.spec.ts:30-58 waits for both response bodies and pending controls before it checks outcomes. Lines 64-76 check the loan ids and returnedAt fields. The final Review A attestation retains its direct callback regression proof.",
+    "AC-4 and task 3.8: all ten current r2 score files have valid=true and five passing scenario criteria. Independent checks of raw API and e2e results agree. All 40 score, provenance, API and e2e artifact hashes match the adversarial JSON.",
+    "The ten current variants share suite SHA-256 876cd3b79dd0912fe117980d13ca88d4da66e7aa32c4927033c24859d16b25dc. Nine total 100; variant 02 totals 99.8 with quality=0.9833333333333333.",
+    "AC-7: score-calculation.ts is byte-identical to both phase_base_sha and worktree base 0ec436b. The phase does not change fixture, reference trees, grade.sh or run.sh. Axis and saturated weight tests pass.",
+    "The older e449c63 scoring diff contains the pre-phase docs-ops commit 36ba742. It does not belong to this phase. Task 5.2 is outside this acceptance scope.",
+    "AC-10: the exact strategy check prints SCORING_CHECK=pass sources=3 conditions=6. SCORING.md contains the six conditions in order.",
+    "The phase changes no Measure framework contract, banned-term filter or tracks registry. A3 and A4 product checks use explicit counts and reject a missing main pass. A6 and A7 framework checks do not apply.",
+    "AC-5, AC-6, AC-8 and AC-9 require the later sweep, admission, regrade or frontier report. They do not gate Phase 3. No activation or separation verdict is issued.",
+    "RA-8 and RA-15 remain recorded in main:tech-debt.md. HEAD remains 17425a0f1b37887a524ee7be0cd95bdd658b69a2. The phase diff passes git diff --check."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git status --short; git diff --check 725db8b4..HEAD",
+    "Read review-a-17425a0.json, review-b-17425a0.json, adversarial-17425a0.json and their role logs; verify identities and verdicts.",
+    "heavy-run.sh -c 'export TMPDIR=/home/daniebo/Desktop/lending-desk-bench-rigor/runs/tmp-accept; mkdir -p \"$TMPDIR\"; cd harness && BENCH_META=1 npx vitest run tests/meta/scenario-criteria.test.ts tests/meta/corpus-sweep.test.ts --maxWorkers=1' — exit 0; 2 files, 17 tests passed.",
+    "heavy-run.sh -c 'export TMPDIR=/home/daniebo/Desktop/lending-desk-bench-rigor/runs/tmp-accept; cd harness && npm run test:meta:logic' — exit 0; 46 files, 535 tests passed.",
+    "heavy-run.sh -c 'export TMPDIR=/home/daniebo/Desktop/lending-desk-bench-rigor/runs/tmp-accept; cd harness && BENCH_TRACK=change npm run test:meta:logic' — exit 0; 46 files, 535 tests passed.",
+    "Run twice: heavy-run.sh -c 'export TMPDIR=/home/daniebo/Desktop/lending-desk-bench-rigor/runs/tmp-accept; cd harness && npx tsx verify-controls.ts --id sensitivity-D.history-rows --id sensitivity-C.current-store' — both exit 0; both controls pass both runs.",
+    "Read phase diff, the registry, scenario tests, helpers, sweep driver and meta tests; inspect commit history and check score-calculation.ts against 725db8b4 and 0ec436b.",
+    "Python read-only verification of canary score and raw API/e2e artifacts, control reports including two base exception artifacts, and all 13 bug-verification reports.",
+    "Python SHA-256 comparison of the 40 current-HEAD fairness artifacts against adversarial-17425a0.json — all match.",
+    "Execute NFR6_CHECK and SCORING_CHECK Python from the strategy text without shell redirection — both exit 0.",
+    "Python read-only CORPUS_SHA calculation and comparison of all 49 stored A–H counts and revision-filtered failure sets against corpus.json — no manifest mismatch. The artifact hash has changed since the recorded rescore."
+  ],
+  "changed_files": [
+    "measure/runs/rigor_a_h/phase-acceptance-17425a0-r2.json",
+    "measure/runs/rigor_a_h/phase-acceptance-17425a0-r2.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis":"correctness","score":4,"evidence":"All ten current fairness grades pass, and the final scenario controls have live proof."},
+    {"axis":"test_meaning","score":4,"evidence":"Both full meta suites pass, with failing-first remediation cases and live control evidence; two pre-existing controls retain exceptions."},
+    {"axis":"scope_discipline","score":5,"evidence":"The phase diff changes no scoring formula, fixture or reference tree; the unrelated meta test has a documented cherry-pick."},
+    {"axis":"evidence_quality","score":4,"evidence":"The current 40 fairness artifact hashes match; historical canary and timing grades retain their earlier suite revisions."}
+  ],
+  "reviewer_ratings": [
+    {"reviewer_role":"review-a","reviewer_route":"openai/gpt-6.2-sol#high","agreed":true,"score":4,"evidence":"The current attestation matches the exact diff and the source of the race wait proof, and the independent full gate passes."},
+    {"reviewer_role":"review-b","reviewer_route":"kimi-code-plan-cn/kimi-for-coding","agreed":true,"score":4,"evidence":"The 16 CLI tests pass in both independent full suites, and corpus-sweep.ts validates grade identity before it counts results."},
+    {"reviewer_role":"adversarial","reviewer_route":"openai/gpt-6.2-sol#high","agreed":true,"score":5,"evidence":"The ten current variants each have five passing raw verdicts, and all 40 file hashes match the report."}
+  ]
+}

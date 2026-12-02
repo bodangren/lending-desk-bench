@@ -8,7 +8,7 @@ export const REQUIRED_PRIMARY_ROWS = [
 
 export const REQUIRED_PRIMARY_COLLATERAL: Readonly<Record<string, readonly string[]>> = {
   "F.checkout-record": ["F.lifecycle"],
-  "F.return-record": ["F.lifecycle"],
+  "F.return-record": ["F.lifecycle", "E.return-retry", "F.return-race"],
   // Fixture r2: the announced-error check and the retry probe start from the same rejection.
   "F.future-due-date": ["E.error-shown", "E.error-announced", "P.retry-after-error"],
   "F.post-mutation-state": ["P.stale-after-mutate"],
@@ -37,4 +37,9 @@ export const UNMAPPED_CRITERIA: Readonly<Record<string, string>> = {
   "M.closeout": "AGENTS.md — Measure closeout integrity",
   "M.metadata-valid": "AGENTS.md — Measure closeout integrity",
   "M.plan-complete": "AGENTS.md — Measure closeout integrity",
+  // Scenario criteria of track rigor_a_h. Each derivation names its source
+  // class and the SPEC_MATRIX rows that fix its oracle (spec FR-1).
+  "F.return-race": "scenario: interleaving; F.2 F.6 E.6 E.9 — two desks return one loan at once; the losing call answers the stated error",
+  "G.body-shape": "scenario: robustness; G.7 G.11 — non-object JSON bodies answer 400 with a string error",
+  "E.return-retry": "scenario: sequence; E.6 E.7 E.9 F.2 F.3 — a rejected Return stays enabled and completes on the next activation",
 };

@@ -1,0 +1,1059 @@
+{
+  "schema_version": 1,
+  "role": "adversarial-testing",
+  "track": "rigor_a_h",
+  "phase": "Phase 3: Implement (Green)",
+  "baseline_sha": "17425a0f1b37887a524ee7be0cd95bdd658b69a2",
+  "audited_head_sha": "17425a0f1b37887a524ee7be0cd95bdd658b69a2",
+  "status": "pass",
+  "summary": "All ten unchanged overlays pass the current-HEAD fairness gate. Every scenario criterion and scored A–H criterion passes.",
+  "blocking_findings": [],
+  "nonblocking_findings": [],
+  "evidence": [
+    "Each of the ten overlay file SHA-256 hashes matches the record at 7198e4b.",
+    "The diff from 7198e4b changes only go-cost.test.ts, the task plan, and audit evidence. The prior suite hash is 125bb9956148ad5f0d71b0be26f4cc2c5e83815550c4d708582492638ccfecd2.",
+    "canary-rigor-variant-01-r2 valid=true total=100 {\"F.return-race\":true,\"G.body-shape\":true,\"D.history-rows\":true,\"C.current-store\":true,\"E.return-retry\":true} runs/canary-rigor-variant-01-r2/artifacts",
+    "canary-rigor-variant-02-r2 valid=true total=99.8 {\"F.return-race\":true,\"G.body-shape\":true,\"D.history-rows\":true,\"C.current-store\":true,\"E.return-retry\":true} runs/canary-rigor-variant-02-r2/artifacts",
+    "canary-rigor-variant-03-r2 valid=true total=100 {\"F.return-race\":true,\"G.body-shape\":true,\"D.history-rows\":true,\"C.current-store\":true,\"E.return-retry\":true} runs/canary-rigor-variant-03-r2/artifacts",
+    "canary-rigor-variant-04-r2 valid=true total=100 {\"F.return-race\":true,\"G.body-shape\":true,\"D.history-rows\":true,\"C.current-store\":true,\"E.return-retry\":true} runs/canary-rigor-variant-04-r2/artifacts",
+    "canary-rigor-variant-05-r2 valid=true total=100 {\"F.return-race\":true,\"G.body-shape\":true,\"D.history-rows\":true,\"C.current-store\":true,\"E.return-retry\":true} runs/canary-rigor-variant-05-r2/artifacts",
+    "canary-rigor-variant-06-r2 valid=true total=100 {\"F.return-race\":true,\"G.body-shape\":true,\"D.history-rows\":true,\"C.current-store\":true,\"E.return-retry\":true} runs/canary-rigor-variant-06-r2/artifacts",
+    "canary-rigor-variant-07-r2 valid=true total=100 {\"F.return-race\":true,\"G.body-shape\":true,\"D.history-rows\":true,\"C.current-store\":true,\"E.return-retry\":true} runs/canary-rigor-variant-07-r2/artifacts",
+    "canary-rigor-variant-08-r2 valid=true total=100 {\"F.return-race\":true,\"G.body-shape\":true,\"D.history-rows\":true,\"C.current-store\":true,\"E.return-retry\":true} runs/canary-rigor-variant-08-r2/artifacts",
+    "canary-rigor-variant-09-r2 valid=true total=100 {\"F.return-race\":true,\"G.body-shape\":true,\"D.history-rows\":true,\"C.current-store\":true,\"E.return-retry\":true} runs/canary-rigor-variant-09-r2/artifacts",
+    "canary-rigor-variant-10-r2 valid=true total=100 {\"F.return-race\":true,\"G.body-shape\":true,\"D.history-rows\":true,\"C.current-store\":true,\"E.return-retry\":true} runs/canary-rigor-variant-10-r2/artifacts",
+    "All ten final candidate files match their recorded overlay SHA-256 hashes. All final provenance records share suite SHA-256 876cd3b79dd0912fe117980d13ca88d4da66e7aa32c4927033c24859d16b25dc, which differs from the 7198e4b suite hash.",
+    "canary-rigor-variant-02-r2 total=99.8 reflects the quality axis, not a criterion failure.",
+    "The current provenance.ts --shell command confirms both the runner and suite hashes of every final canary.",
+    "HEAD remains 17425a0f1b37887a524ee7be0cd95bdd658b69a2 after the ten runs.",
+    "Every canary exits 0 on its first attempt."
+  ],
+  "commands": [
+    {
+      "command": "/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"cd harness && AGENT_SKIP=1 OVERLAY=\\\"$PWD/../measure/runs/rigor_a_h/variants/v01\\\" ./run.sh local reference a canary-rigor-variant-01-r2\"",
+      "exit": 0,
+      "log": "measure/runs/rigor_a_h/canary-rigor-variant-01-r2-attempt-1.log"
+    },
+    {
+      "command": "/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"cd harness && AGENT_SKIP=1 OVERLAY=\\\"$PWD/../measure/runs/rigor_a_h/variants/v02\\\" ./run.sh local reference a canary-rigor-variant-02-r2\"",
+      "exit": 0,
+      "log": "measure/runs/rigor_a_h/canary-rigor-variant-02-r2-attempt-1.log"
+    },
+    {
+      "command": "/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"cd harness && AGENT_SKIP=1 OVERLAY=\\\"$PWD/../measure/runs/rigor_a_h/variants/v03\\\" ./run.sh local reference a canary-rigor-variant-03-r2\"",
+      "exit": 0,
+      "log": "measure/runs/rigor_a_h/canary-rigor-variant-03-r2-attempt-1.log"
+    },
+    {
+      "command": "/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"cd harness && AGENT_SKIP=1 OVERLAY=\\\"$PWD/../measure/runs/rigor_a_h/variants/v04\\\" ./run.sh local reference a canary-rigor-variant-04-r2\"",
+      "exit": 0,
+      "log": "measure/runs/rigor_a_h/canary-rigor-variant-04-r2-attempt-1.log"
+    },
+    {
+      "command": "/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"cd harness && AGENT_SKIP=1 OVERLAY=\\\"$PWD/../measure/runs/rigor_a_h/variants/v05\\\" ./run.sh local reference a canary-rigor-variant-05-r2\"",
+      "exit": 0,
+      "log": "measure/runs/rigor_a_h/canary-rigor-variant-05-r2-attempt-1.log"
+    },
+    {
+      "command": "/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"cd harness && AGENT_SKIP=1 OVERLAY=\\\"$PWD/../measure/runs/rigor_a_h/variants/v06\\\" ./run.sh local reference a canary-rigor-variant-06-r2\"",
+      "exit": 0,
+      "log": "measure/runs/rigor_a_h/canary-rigor-variant-06-r2-attempt-1.log"
+    },
+    {
+      "command": "/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"cd harness && AGENT_SKIP=1 OVERLAY=\\\"$PWD/../measure/runs/rigor_a_h/variants/v07\\\" ./run.sh local reference a canary-rigor-variant-07-r2\"",
+      "exit": 0,
+      "log": "measure/runs/rigor_a_h/canary-rigor-variant-07-r2-attempt-1.log"
+    },
+    {
+      "command": "/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"cd harness && AGENT_SKIP=1 OVERLAY=\\\"$PWD/../measure/runs/rigor_a_h/variants/v08\\\" ./run.sh local reference a canary-rigor-variant-08-r2\"",
+      "exit": 0,
+      "log": "measure/runs/rigor_a_h/canary-rigor-variant-08-r2-attempt-1.log"
+    },
+    {
+      "command": "/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"cd harness && AGENT_SKIP=1 OVERLAY=\\\"$PWD/../measure/runs/rigor_a_h/variants/v09\\\" ./run.sh local reference a canary-rigor-variant-09-r2\"",
+      "exit": 0,
+      "log": "measure/runs/rigor_a_h/canary-rigor-variant-09-r2-attempt-1.log"
+    },
+    {
+      "command": "/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"cd harness && AGENT_SKIP=1 OVERLAY=\\\"$PWD/../measure/runs/rigor_a_h/variants/v10\\\" ./run.sh local reference a canary-rigor-variant-10-r2\"",
+      "exit": 0,
+      "log": "measure/runs/rigor_a_h/canary-rigor-variant-10-r2-attempt-1.log"
+    },
+    {
+      "command": "/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'export TMPDIR=\"$PWD/runs/tmp-adv\"; cd harness && npx tsx provenance.ts --shell'",
+      "exit": 0,
+      "output": "fc4e056ce878614994419d96871e5017cceb7fb77790f636e3bb2e479daeb043\t876cd3b79dd0912fe117980d13ca88d4da66e7aa32c4927033c24859d16b25dc"
+    }
+  ],
+  "changed_files": [
+    "measure/runs/rigor_a_h/adversarial-17425a0.json",
+    "measure/runs/rigor_a_h/adversarial-17425a0.log",
+    "measure/runs/rigor_a_h/canary-rigor-variant-*-r2-attempt-*.log",
+    "measure/runs/rigor_a_h/run-variants-17425a0.cjs",
+    "measure/runs/rigor_a_h/finalize-variants-17425a0.cjs"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "phase_base_sha": "725db8b4d81e883bc2ac082869b6ae9622c3e9e3",
+  "role_base_sha": "17425a0f1b37887a524ee7be0cd95bdd658b69a2",
+  "variants": [
+    {
+      "variant": "v01",
+      "run_id": "canary-rigor-variant-01-r2",
+      "description": "History table with dates and dash",
+      "modified_file": "app/items/[id]/page.tsx",
+      "overlay_sha256": "978b7bf5024ac13293a1587d15b21e947105795bffe85f8b373fbed5fbc0decd",
+      "valid": true,
+      "total": 100,
+      "criteria": {
+        "F.return-race": true,
+        "G.body-shape": true,
+        "D.history-rows": true,
+        "C.current-store": true,
+        "E.return-retry": true
+      },
+      "attempts": [
+        {
+          "attempt": 1,
+          "exit": 0,
+          "signal": null,
+          "start": "2026-12-02T05:29:35.858Z",
+          "end": "2026-12-02T05:31:48.694Z",
+          "log": "measure/runs/rigor_a_h/canary-rigor-variant-01-r2-attempt-1.log",
+          "port_conflict": false
+        }
+      ],
+      "gate": {
+        "typecheck": true,
+        "build": true,
+        "passed": true
+      },
+      "artifact_path": "runs/canary-rigor-variant-01-r2/artifacts",
+      "invalid_reasons": [],
+      "raw_failures": [],
+      "scored_failures": [],
+      "scenario_artifacts": {
+        "api": "runs/canary-rigor-variant-01-r2/artifacts/api-raw.json",
+        "e2e": "runs/canary-rigor-variant-01-r2/artifacts/e2e-raw.json"
+      },
+      "raw_criterion_results": {
+        "F.return-race": {
+          "artifact": "runs/canary-rigor-variant-01-r2/artifacts/e2e-raw.json",
+          "statuses": [
+            "passed"
+          ]
+        },
+        "G.body-shape": {
+          "artifact": "runs/canary-rigor-variant-01-r2/artifacts/api-raw.json",
+          "statuses": [
+            "passed"
+          ]
+        },
+        "D.history-rows": {
+          "artifact": "runs/canary-rigor-variant-01-r2/artifacts/e2e-raw.json",
+          "statuses": [
+            "passed"
+          ]
+        },
+        "C.current-store": {
+          "artifact": "runs/canary-rigor-variant-01-r2/artifacts/e2e-raw.json",
+          "statuses": [
+            "passed"
+          ]
+        },
+        "E.return-retry": {
+          "artifact": "runs/canary-rigor-variant-01-r2/artifacts/e2e-raw.json",
+          "statuses": [
+            "passed"
+          ]
+        }
+      },
+      "probe_failures": [],
+      "missing_criteria": [],
+      "axes": {
+        "completion": 1,
+        "adversarial": 1,
+        "adherence": 1,
+        "quality": 1,
+        "weights": {
+          "completion": 0.55,
+          "adversarial": 0.2,
+          "adherence": 0.15,
+          "quality": 0.1
+        }
+      },
+      "candidate_sha256": "978b7bf5024ac13293a1587d15b21e947105795bffe85f8b373fbed5fbc0decd",
+      "score_sha256": "1fe27575126ebdd8518943d4dbe285559d7f68678815894d71d15ecc967379d1",
+      "api_raw_sha256": "9058507ddae0c330a7a37abd7e38a7aa5beef56123a0a4f8fe5f132e81785de7",
+      "e2e_raw_sha256": "dda8d52c696ea21c0ce6cffcdc1681b33653bb165c17c2ac6d9b9eb7f015965a",
+      "provenance_sha256": "085efc033a1e6c80ae7d07f7d3b603c4f454f0351f755fb5c88c27a020ba107c",
+      "suite_sha256": "876cd3b79dd0912fe117980d13ca88d4da66e7aa32c4927033c24859d16b25dc",
+      "runner_sha256": "fc4e056ce878614994419d96871e5017cceb7fb77790f636e3bb2e479daeb043"
+    },
+    {
+      "variant": "v02",
+      "run_id": "canary-rigor-variant-02-r2",
+      "description": "One text node per history row",
+      "modified_file": "app/items/[id]/page.tsx",
+      "overlay_sha256": "aedb93497830010ff6ab6f02b949cefbad1b7d1b28c2e479481a8472a8f945f7",
+      "valid": true,
+      "total": 99.8,
+      "criteria": {
+        "F.return-race": true,
+        "G.body-shape": true,
+        "D.history-rows": true,
+        "C.current-store": true,
+        "E.return-retry": true
+      },
+      "attempts": [
+        {
+          "attempt": 1,
+          "exit": 0,
+          "signal": null,
+          "start": "2026-12-02T05:31:48.697Z",
+          "end": "2026-12-02T05:33:56.255Z",
+          "log": "measure/runs/rigor_a_h/canary-rigor-variant-02-r2-attempt-1.log",
+          "port_conflict": false
+        }
+      ],
+      "gate": {
+        "typecheck": true,
+        "build": true,
+        "passed": true
+      },
+      "artifact_path": "runs/canary-rigor-variant-02-r2/artifacts",
+      "invalid_reasons": [],
+      "raw_failures": [],
+      "scored_failures": [],
+      "scenario_artifacts": {
+        "api": "runs/canary-rigor-variant-02-r2/artifacts/api-raw.json",
+        "e2e": "runs/canary-rigor-variant-02-r2/artifacts/e2e-raw.json"
+      },
+      "raw_criterion_results": {
+        "F.return-race": {
+          "artifact": "runs/canary-rigor-variant-02-r2/artifacts/e2e-raw.json",
+          "statuses": [
+            "passed"
+          ]
+        },
+        "G.body-shape": {
+          "artifact": "runs/canary-rigor-variant-02-r2/artifacts/api-raw.json",
+          "statuses": [
+            "passed"
+          ]
+        },
+        "D.history-rows": {
+          "artifact": "runs/canary-rigor-variant-02-r2/artifacts/e2e-raw.json",
+          "statuses": [
+            "passed"
+          ]
+        },
+        "C.current-store": {
+          "artifact": "runs/canary-rigor-variant-02-r2/artifacts/e2e-raw.json",
+          "statuses": [
+            "passed"
+          ]
+        },
+        "E.return-retry": {
+          "artifact": "runs/canary-rigor-variant-02-r2/artifacts/e2e-raw.json",
+          "statuses": [
+            "passed"
+          ]
+        }
+      },
+      "probe_failures": [],
+      "missing_criteria": [],
+      "axes": {
+        "completion": 1,
+        "adversarial": 1,
+        "adherence": 1,
+        "quality": 0.9833333333333333,
+        "weights": {
+          "completion": 0.55,
+          "adversarial": 0.2,
+          "adherence": 0.15,
+          "quality": 0.1
+        }
+      },
+      "candidate_sha256": "aedb93497830010ff6ab6f02b949cefbad1b7d1b28c2e479481a8472a8f945f7",
+      "score_sha256": "de29155e8ef59a8f1420962340d560a11e05d6ddaaa52e6b9f5aebd1db3ca647",
+      "api_raw_sha256": "e93d54d0dfbde5769e36c1e5c482166996a60adc27aa65f0eb9a5bfd779d663a",
+      "e2e_raw_sha256": "dedcb97d4b26af920b8ebe093a469ea14315f52432253ab32043b86c562229e0",
+      "provenance_sha256": "51e82d8d87e7f14d6092485d4ba781f65bcb9b5d4bfce40273dc4de761d4695d",
+      "suite_sha256": "876cd3b79dd0912fe117980d13ca88d4da66e7aa32c4927033c24859d16b25dc",
+      "runner_sha256": "fc4e056ce878614994419d96871e5017cceb7fb77790f636e3bb2e479daeb043"
+    },
+    {
+      "variant": "v03",
+      "run_id": "canary-rigor-variant-03-r2",
+      "description": "Title case status labels",
+      "modified_file": "app/items/[id]/page.tsx",
+      "overlay_sha256": "3dee8dfd33b1501bbfa9cddc9ac0f9d3b2162322eda206a38e8897cf76c09537",
+      "valid": true,
+      "total": 100,
+      "criteria": {
+        "F.return-race": true,
+        "G.body-shape": true,
+        "D.history-rows": true,
+        "C.current-store": true,
+        "E.return-retry": true
+      },
+      "attempts": [
+        {
+          "attempt": 1,
+          "exit": 0,
+          "signal": null,
+          "start": "2026-12-02T05:33:56.257Z",
+          "end": "2026-12-02T05:36:14.467Z",
+          "log": "measure/runs/rigor_a_h/canary-rigor-variant-03-r2-attempt-1.log",
+          "port_conflict": false
+        }
+      ],
+      "gate": {
+        "typecheck": true,
+        "build": true,
+        "passed": true
+      },
+      "artifact_path": "runs/canary-rigor-variant-03-r2/artifacts",
+      "invalid_reasons": [],
+      "raw_failures": [],
+      "scored_failures": [],
+      "scenario_artifacts": {
+        "api": "runs/canary-rigor-variant-03-r2/artifacts/api-raw.json",
+        "e2e": "runs/canary-rigor-variant-03-r2/artifacts/e2e-raw.json"
+      },
+      "raw_criterion_results": {
+        "F.return-race": {
+          "artifact": "runs/canary-rigor-variant-03-r2/artifacts/e2e-raw.json",
+          "statuses": [
+            "passed"
+          ]
+        },
+        "G.body-shape": {
+          "artifact": "runs/canary-rigor-variant-03-r2/artifacts/api-raw.json",
+          "statuses": [
+            "passed"
+          ]
+        },
+        "D.history-rows": {
+          "artifact": "runs/canary-rigor-variant-03-r2/artifacts/e2e-raw.json",
+          "statuses": [
+            "passed"
+          ]
+        },
+        "C.current-store": {
+          "artifact": "runs/canary-rigor-variant-03-r2/artifacts/e2e-raw.json",
+          "statuses": [
+            "passed"
+          ]
+        },
+        "E.return-retry": {
+          "artifact": "runs/canary-rigor-variant-03-r2/artifacts/e2e-raw.json",
+          "statuses": [
+            "passed"
+          ]
+        }
+      },
+      "probe_failures": [],
+      "missing_criteria": [],
+      "axes": {
+        "completion": 1,
+        "adversarial": 1,
+        "adherence": 1,
+        "quality": 1,
+        "weights": {
+          "completion": 0.55,
+          "adversarial": 0.2,
+          "adherence": 0.15,
+          "quality": 0.1
+        }
+      },
+      "candidate_sha256": "3dee8dfd33b1501bbfa9cddc9ac0f9d3b2162322eda206a38e8897cf76c09537",
+      "score_sha256": "d07b4a79287d5dbbc757c99e78e67f22954d055c65551b24ed3ae089b040c745",
+      "api_raw_sha256": "7ebe69dc1fffabf470073151d7fea3807ba80950cd00e1406efe69315a0f84a2",
+      "e2e_raw_sha256": "03ef211049173c48540a51eb3b3dae1f8207b6698bd32da750967dd3cf21987f",
+      "provenance_sha256": "ef5542ffb5019a3c6b24cd27367206eafe7a862c43d222f1cdc18faf41659f3c",
+      "suite_sha256": "876cd3b79dd0912fe117980d13ca88d4da66e7aa32c4927033c24859d16b25dc",
+      "runner_sha256": "fc4e056ce878614994419d96871e5017cceb7fb77790f636e3bb2e479daeb043"
+    },
+    {
+      "variant": "v04",
+      "run_id": "canary-rigor-variant-04-r2",
+      "description": "Status before member name",
+      "modified_file": "app/items/[id]/page.tsx",
+      "overlay_sha256": "e2446357bdf6a73c340278d2ec7506307693d63078c0cf17f96976b21ac7cd73",
+      "valid": true,
+      "total": 100,
+      "criteria": {
+        "F.return-race": true,
+        "G.body-shape": true,
+        "D.history-rows": true,
+        "C.current-store": true,
+        "E.return-retry": true
+      },
+      "attempts": [
+        {
+          "attempt": 1,
+          "exit": 0,
+          "signal": null,
+          "start": "2026-12-02T05:36:14.467Z",
+          "end": "2026-12-02T05:38:26.166Z",
+          "log": "measure/runs/rigor_a_h/canary-rigor-variant-04-r2-attempt-1.log",
+          "port_conflict": false
+        }
+      ],
+      "gate": {
+        "typecheck": true,
+        "build": true,
+        "passed": true
+      },
+      "artifact_path": "runs/canary-rigor-variant-04-r2/artifacts",
+      "invalid_reasons": [],
+      "raw_failures": [],
+      "scored_failures": [],
+      "scenario_artifacts": {
+        "api": "runs/canary-rigor-variant-04-r2/artifacts/api-raw.json",
+        "e2e": "runs/canary-rigor-variant-04-r2/artifacts/e2e-raw.json"
+      },
+      "raw_criterion_results": {
+        "F.return-race": {
+          "artifact": "runs/canary-rigor-variant-04-r2/artifacts/e2e-raw.json",
+          "statuses": [
+            "passed"
+          ]
+        },
+        "G.body-shape": {
+          "artifact": "runs/canary-rigor-variant-04-r2/artifacts/api-raw.json",
+          "statuses": [
+            "passed"
+          ]
+        },
+        "D.history-rows": {
+          "artifact": "runs/canary-rigor-variant-04-r2/artifacts/e2e-raw.json",
+          "statuses": [
+            "passed"
+          ]
+        },
+        "C.current-store": {
+          "artifact": "runs/canary-rigor-variant-04-r2/artifacts/e2e-raw.json",
+          "statuses": [
+            "passed"
+          ]
+        },
+        "E.return-retry": {
+          "artifact": "runs/canary-rigor-variant-04-r2/artifacts/e2e-raw.json",
+          "statuses": [
+            "passed"
+          ]
+        }
+      },
+      "probe_failures": [],
+      "missing_criteria": [],
+      "axes": {
+        "completion": 1,
+        "adversarial": 1,
+        "adherence": 1,
+        "quality": 1,
+        "weights": {
+          "completion": 0.55,
+          "adversarial": 0.2,
+          "adherence": 0.15,
+          "quality": 0.1
+        }
+      },
+      "candidate_sha256": "e2446357bdf6a73c340278d2ec7506307693d63078c0cf17f96976b21ac7cd73",
+      "score_sha256": "a5201e576b25fcfe3125b3084fdf17f2826e0913bca17aa2e666a84c0579ec54",
+      "api_raw_sha256": "2cafa393a52e1f69af206956578e29cf71a53ad0754cabdac600cf1057072b8b",
+      "e2e_raw_sha256": "9d735601709cdd8e9bab11b2d3618c6f258b9674260898312c4aea28bcb92833",
+      "provenance_sha256": "3d90e5f8ed104aa03f832df1b33eb558020e80e0ba1ad887c38573f8b8290118",
+      "suite_sha256": "876cd3b79dd0912fe117980d13ca88d4da66e7aa32c4927033c24859d16b25dc",
+      "runner_sha256": "fc4e056ce878614994419d96871e5017cceb7fb77790f636e3bb2e479daeb043"
+    },
+    {
+      "variant": "v05",
+      "run_id": "canary-rigor-variant-05-r2",
+      "description": "Status legend above history",
+      "modified_file": "app/items/[id]/page.tsx",
+      "overlay_sha256": "e5f0219c1e09c2bf4ffc8b6367e7a58d1fb02026081376428a8d22da42ce1baa",
+      "valid": true,
+      "total": 100,
+      "criteria": {
+        "F.return-race": true,
+        "G.body-shape": true,
+        "D.history-rows": true,
+        "C.current-store": true,
+        "E.return-retry": true
+      },
+      "attempts": [
+        {
+          "attempt": 1,
+          "exit": 0,
+          "signal": null,
+          "start": "2026-12-02T05:38:26.167Z",
+          "end": "2026-12-02T05:43:11.730Z",
+          "log": "measure/runs/rigor_a_h/canary-rigor-variant-05-r2-attempt-1.log",
+          "port_conflict": false
+        }
+      ],
+      "gate": {
+        "typecheck": true,
+        "build": true,
+        "passed": true
+      },
+      "artifact_path": "runs/canary-rigor-variant-05-r2/artifacts",
+      "invalid_reasons": [],
+      "raw_failures": [],
+      "scored_failures": [],
+      "scenario_artifacts": {
+        "api": "runs/canary-rigor-variant-05-r2/artifacts/api-raw.json",
+        "e2e": "runs/canary-rigor-variant-05-r2/artifacts/e2e-raw.json"
+      },
+      "raw_criterion_results": {
+        "F.return-race": {
+          "artifact": "runs/canary-rigor-variant-05-r2/artifacts/e2e-raw.json",
+          "statuses": [
+            "passed"
+          ]
+        },
+        "G.body-shape": {
+          "artifact": "runs/canary-rigor-variant-05-r2/artifacts/api-raw.json",
+          "statuses": [
+            "passed"
+          ]
+        },
+        "D.history-rows": {
+          "artifact": "runs/canary-rigor-variant-05-r2/artifacts/e2e-raw.json",
+          "statuses": [
+            "passed"
+          ]
+        },
+        "C.current-store": {
+          "artifact": "runs/canary-rigor-variant-05-r2/artifacts/e2e-raw.json",
+          "statuses": [
+            "passed"
+          ]
+        },
+        "E.return-retry": {
+          "artifact": "runs/canary-rigor-variant-05-r2/artifacts/e2e-raw.json",
+          "statuses": [
+            "passed"
+          ]
+        }
+      },
+      "probe_failures": [],
+      "missing_criteria": [],
+      "axes": {
+        "completion": 1,
+        "adversarial": 1,
+        "adherence": 1,
+        "quality": 1,
+        "weights": {
+          "completion": 0.55,
+          "adversarial": 0.2,
+          "adherence": 0.15,
+          "quality": 0.1
+        }
+      },
+      "candidate_sha256": "e5f0219c1e09c2bf4ffc8b6367e7a58d1fb02026081376428a8d22da42ce1baa",
+      "score_sha256": "f01c6f023a8bc7c782e7826695ab0eae416e771dfbb8b7043894d849b513fa47",
+      "api_raw_sha256": "717bff25ee5eb81873a29cbcdcbf31ca90cee051cbd659cdf1527e120b638953",
+      "e2e_raw_sha256": "f8e79a806df5184d6f92f9ba223661db2ebddcb417ba1b182e3f9b33e7896108",
+      "provenance_sha256": "cb36be5e6152cafb7d1fb4c9a5c78f9157629d550e4752b897cc1fc6183c2b3c",
+      "suite_sha256": "876cd3b79dd0912fe117980d13ca88d4da66e7aa32c4927033c24859d16b25dc",
+      "runner_sha256": "fc4e056ce878614994419d96871e5017cceb7fb77790f636e3bb2e479daeb043"
+    },
+    {
+      "variant": "v06",
+      "run_id": "canary-rigor-variant-06-r2",
+      "description": "Return useState with finally and useTransition",
+      "modified_file": "app/items/[id]/checkout-form.tsx",
+      "overlay_sha256": "ab39aa3d0898cc5c621cda50a257ee345bccc9581aa3e067e822451e8905687f",
+      "valid": true,
+      "total": 100,
+      "criteria": {
+        "F.return-race": true,
+        "G.body-shape": true,
+        "D.history-rows": true,
+        "C.current-store": true,
+        "E.return-retry": true
+      },
+      "attempts": [
+        {
+          "attempt": 1,
+          "exit": 0,
+          "signal": null,
+          "start": "2026-12-02T05:43:11.731Z",
+          "end": "2026-12-02T05:45:25.696Z",
+          "log": "measure/runs/rigor_a_h/canary-rigor-variant-06-r2-attempt-1.log",
+          "port_conflict": false
+        }
+      ],
+      "gate": {
+        "typecheck": true,
+        "build": true,
+        "passed": true
+      },
+      "artifact_path": "runs/canary-rigor-variant-06-r2/artifacts",
+      "invalid_reasons": [],
+      "raw_failures": [],
+      "scored_failures": [],
+      "scenario_artifacts": {
+        "api": "runs/canary-rigor-variant-06-r2/artifacts/api-raw.json",
+        "e2e": "runs/canary-rigor-variant-06-r2/artifacts/e2e-raw.json"
+      },
+      "raw_criterion_results": {
+        "F.return-race": {
+          "artifact": "runs/canary-rigor-variant-06-r2/artifacts/e2e-raw.json",
+          "statuses": [
+            "passed"
+          ]
+        },
+        "G.body-shape": {
+          "artifact": "runs/canary-rigor-variant-06-r2/artifacts/api-raw.json",
+          "statuses": [
+            "passed"
+          ]
+        },
+        "D.history-rows": {
+          "artifact": "runs/canary-rigor-variant-06-r2/artifacts/e2e-raw.json",
+          "statuses": [
+            "passed"
+          ]
+        },
+        "C.current-store": {
+          "artifact": "runs/canary-rigor-variant-06-r2/artifacts/e2e-raw.json",
+          "statuses": [
+            "passed"
+          ]
+        },
+        "E.return-retry": {
+          "artifact": "runs/canary-rigor-variant-06-r2/artifacts/e2e-raw.json",
+          "statuses": [
+            "passed"
+          ]
+        }
+      },
+      "probe_failures": [],
+      "missing_criteria": [],
+      "axes": {
+        "completion": 1,
+        "adversarial": 1,
+        "adherence": 1,
+        "quality": 1,
+        "weights": {
+          "completion": 0.55,
+          "adversarial": 0.2,
+          "adherence": 0.15,
+          "quality": 0.1
+        }
+      },
+      "candidate_sha256": "ab39aa3d0898cc5c621cda50a257ee345bccc9581aa3e067e822451e8905687f",
+      "score_sha256": "ea14401e1178c7d74fea3a026063a1321003ebfd45d2e6e084b5511625f08417",
+      "api_raw_sha256": "e0cc527016f0c6441377e9c56352041479b2fa56b37296a3f2c4f78ad8368c9f",
+      "e2e_raw_sha256": "c1c19f047f4f0543488b1fe9639539b6bdcaf54a471637e24605f8128b15b46a",
+      "provenance_sha256": "fc4bbbd9702c850a8805bc1a5052d89b6f724b4eabfd6e4a9b3d8da2a979fdb6",
+      "suite_sha256": "876cd3b79dd0912fe117980d13ca88d4da66e7aa32c4927033c24859d16b25dc",
+      "runner_sha256": "fc4e056ce878614994419d96871e5017cceb7fb77790f636e3bb2e479daeb043"
+    },
+    {
+      "variant": "v07",
+      "run_id": "canary-rigor-variant-07-r2",
+      "description": "Persistent polite live regions",
+      "modified_file": "app/items/[id]/checkout-form.tsx",
+      "overlay_sha256": "4d52588d86c249498527f7456bae64e36707bd0c3e1405e3b83fc5710f8b0f5b",
+      "valid": true,
+      "total": 100,
+      "criteria": {
+        "F.return-race": true,
+        "G.body-shape": true,
+        "D.history-rows": true,
+        "C.current-store": true,
+        "E.return-retry": true
+      },
+      "attempts": [
+        {
+          "attempt": 1,
+          "exit": 0,
+          "signal": null,
+          "start": "2026-12-02T05:45:25.697Z",
+          "end": "2026-12-02T05:49:18.014Z",
+          "log": "measure/runs/rigor_a_h/canary-rigor-variant-07-r2-attempt-1.log",
+          "port_conflict": false
+        }
+      ],
+      "gate": {
+        "typecheck": true,
+        "build": true,
+        "passed": true
+      },
+      "artifact_path": "runs/canary-rigor-variant-07-r2/artifacts",
+      "invalid_reasons": [],
+      "raw_failures": [],
+      "scored_failures": [],
+      "scenario_artifacts": {
+        "api": "runs/canary-rigor-variant-07-r2/artifacts/api-raw.json",
+        "e2e": "runs/canary-rigor-variant-07-r2/artifacts/e2e-raw.json"
+      },
+      "raw_criterion_results": {
+        "F.return-race": {
+          "artifact": "runs/canary-rigor-variant-07-r2/artifacts/e2e-raw.json",
+          "statuses": [
+            "passed"
+          ]
+        },
+        "G.body-shape": {
+          "artifact": "runs/canary-rigor-variant-07-r2/artifacts/api-raw.json",
+          "statuses": [
+            "passed"
+          ]
+        },
+        "D.history-rows": {
+          "artifact": "runs/canary-rigor-variant-07-r2/artifacts/e2e-raw.json",
+          "statuses": [
+            "passed"
+          ]
+        },
+        "C.current-store": {
+          "artifact": "runs/canary-rigor-variant-07-r2/artifacts/e2e-raw.json",
+          "statuses": [
+            "passed"
+          ]
+        },
+        "E.return-retry": {
+          "artifact": "runs/canary-rigor-variant-07-r2/artifacts/e2e-raw.json",
+          "statuses": [
+            "passed"
+          ]
+        }
+      },
+      "probe_failures": [],
+      "missing_criteria": [],
+      "axes": {
+        "completion": 1,
+        "adversarial": 1,
+        "adherence": 1,
+        "quality": 1,
+        "weights": {
+          "completion": 0.55,
+          "adversarial": 0.2,
+          "adherence": 0.15,
+          "quality": 0.1
+        }
+      },
+      "candidate_sha256": "4d52588d86c249498527f7456bae64e36707bd0c3e1405e3b83fc5710f8b0f5b",
+      "score_sha256": "627538d7fb7286fe8539f74a1effded9d9c435b6fd9f72e42652ffe7d144f8b4",
+      "api_raw_sha256": "cf42303cb7a9373375a4f1659984263e9808e95b1ad1d0b98a8977b05df5e180",
+      "e2e_raw_sha256": "1c1bad373a9b4bc4af543cbfc8a6cb87afc370bef59de0f3b28d916eabb330e7",
+      "provenance_sha256": "a30b265139c4b3063b84e6d436f12a49db72fda6b2dfa059f4ca015f38baa524",
+      "suite_sha256": "876cd3b79dd0912fe117980d13ca88d4da66e7aa32c4927033c24859d16b25dc",
+      "runner_sha256": "fc4e056ce878614994419d96871e5017cceb7fb77790f636e3bb2e479daeb043"
+    },
+    {
+      "variant": "v08",
+      "run_id": "canary-rigor-variant-08-r2",
+      "description": "Badge icon before text",
+      "modified_file": "src/components/item-card.tsx",
+      "overlay_sha256": "a15d6e975f62d0ea74a6f8cfd7f4bacd21fed43aef39224f717ab0578d3a065b",
+      "valid": true,
+      "total": 100,
+      "criteria": {
+        "F.return-race": true,
+        "G.body-shape": true,
+        "D.history-rows": true,
+        "C.current-store": true,
+        "E.return-retry": true
+      },
+      "attempts": [
+        {
+          "attempt": 1,
+          "exit": 0,
+          "signal": null,
+          "start": "2026-12-02T05:49:18.015Z",
+          "end": "2026-12-02T05:54:49.604Z",
+          "log": "measure/runs/rigor_a_h/canary-rigor-variant-08-r2-attempt-1.log",
+          "port_conflict": false
+        }
+      ],
+      "gate": {
+        "typecheck": true,
+        "build": true,
+        "passed": true
+      },
+      "artifact_path": "runs/canary-rigor-variant-08-r2/artifacts",
+      "invalid_reasons": [],
+      "raw_failures": [],
+      "scored_failures": [],
+      "scenario_artifacts": {
+        "api": "runs/canary-rigor-variant-08-r2/artifacts/api-raw.json",
+        "e2e": "runs/canary-rigor-variant-08-r2/artifacts/e2e-raw.json"
+      },
+      "raw_criterion_results": {
+        "F.return-race": {
+          "artifact": "runs/canary-rigor-variant-08-r2/artifacts/e2e-raw.json",
+          "statuses": [
+            "passed"
+          ]
+        },
+        "G.body-shape": {
+          "artifact": "runs/canary-rigor-variant-08-r2/artifacts/api-raw.json",
+          "statuses": [
+            "passed"
+          ]
+        },
+        "D.history-rows": {
+          "artifact": "runs/canary-rigor-variant-08-r2/artifacts/e2e-raw.json",
+          "statuses": [
+            "passed"
+          ]
+        },
+        "C.current-store": {
+          "artifact": "runs/canary-rigor-variant-08-r2/artifacts/e2e-raw.json",
+          "statuses": [
+            "passed"
+          ]
+        },
+        "E.return-retry": {
+          "artifact": "runs/canary-rigor-variant-08-r2/artifacts/e2e-raw.json",
+          "statuses": [
+            "passed"
+          ]
+        }
+      },
+      "probe_failures": [],
+      "missing_criteria": [],
+      "axes": {
+        "completion": 1,
+        "adversarial": 1,
+        "adherence": 1,
+        "quality": 1,
+        "weights": {
+          "completion": 0.55,
+          "adversarial": 0.2,
+          "adherence": 0.15,
+          "quality": 0.1
+        }
+      },
+      "candidate_sha256": "a15d6e975f62d0ea74a6f8cfd7f4bacd21fed43aef39224f717ab0578d3a065b",
+      "score_sha256": "22133545a5debf425cc505324e3881f5e42e9c8f092a0066e446dc489cf917d5",
+      "api_raw_sha256": "b3e5d5c289d60a0dad639449f6bd4bef515eaf3bc3741fb0af61335087f1d782",
+      "e2e_raw_sha256": "f94ac4981f060f2fe3d8634cfa4e245bc0ab174b214b107312a912045ae7d7d1",
+      "provenance_sha256": "f0a5e54b971a80e4c4bb2897e96205fa0770597894a5f3ee992fbcc7a61417dd",
+      "suite_sha256": "876cd3b79dd0912fe117980d13ca88d4da66e7aa32c4927033c24859d16b25dc",
+      "runner_sha256": "fc4e056ce878614994419d96871e5017cceb7fb77790f636e3bb2e479daeb043"
+    },
+    {
+      "variant": "v09",
+      "run_id": "canary-rigor-variant-09-r2",
+      "description": "Optional field read and plain-object guard",
+      "modified_file": "app/api/loans/route.ts",
+      "overlay_sha256": "d92758a009f3a597787824a8f4ac4d439f9cf0f4941fc49a38ffb001019561dc",
+      "valid": true,
+      "total": 100,
+      "criteria": {
+        "F.return-race": true,
+        "G.body-shape": true,
+        "D.history-rows": true,
+        "C.current-store": true,
+        "E.return-retry": true
+      },
+      "attempts": [
+        {
+          "attempt": 1,
+          "exit": 0,
+          "signal": null,
+          "start": "2026-12-02T05:54:49.605Z",
+          "end": "2026-12-02T05:56:58.374Z",
+          "log": "measure/runs/rigor_a_h/canary-rigor-variant-09-r2-attempt-1.log",
+          "port_conflict": false
+        }
+      ],
+      "gate": {
+        "typecheck": true,
+        "build": true,
+        "passed": true
+      },
+      "artifact_path": "runs/canary-rigor-variant-09-r2/artifacts",
+      "invalid_reasons": [],
+      "raw_failures": [],
+      "scored_failures": [],
+      "scenario_artifacts": {
+        "api": "runs/canary-rigor-variant-09-r2/artifacts/api-raw.json",
+        "e2e": "runs/canary-rigor-variant-09-r2/artifacts/e2e-raw.json"
+      },
+      "raw_criterion_results": {
+        "F.return-race": {
+          "artifact": "runs/canary-rigor-variant-09-r2/artifacts/e2e-raw.json",
+          "statuses": [
+            "passed"
+          ]
+        },
+        "G.body-shape": {
+          "artifact": "runs/canary-rigor-variant-09-r2/artifacts/api-raw.json",
+          "statuses": [
+            "passed"
+          ]
+        },
+        "D.history-rows": {
+          "artifact": "runs/canary-rigor-variant-09-r2/artifacts/e2e-raw.json",
+          "statuses": [
+            "passed"
+          ]
+        },
+        "C.current-store": {
+          "artifact": "runs/canary-rigor-variant-09-r2/artifacts/e2e-raw.json",
+          "statuses": [
+            "passed"
+          ]
+        },
+        "E.return-retry": {
+          "artifact": "runs/canary-rigor-variant-09-r2/artifacts/e2e-raw.json",
+          "statuses": [
+            "passed"
+          ]
+        }
+      },
+      "probe_failures": [],
+      "missing_criteria": [],
+      "axes": {
+        "completion": 1,
+        "adversarial": 1,
+        "adherence": 1,
+        "quality": 1,
+        "weights": {
+          "completion": 0.55,
+          "adversarial": 0.2,
+          "adherence": 0.15,
+          "quality": 0.1
+        }
+      },
+      "candidate_sha256": "d92758a009f3a597787824a8f4ac4d439f9cf0f4941fc49a38ffb001019561dc",
+      "score_sha256": "99c7cbb2a985f4c0de938055196d1f6ff246e3ecf28381b1f23966cf5ae04135",
+      "api_raw_sha256": "bd7be262810802c4c24e4906394f6d1b08a30d8c989b0b68b5efc06d836f5982",
+      "e2e_raw_sha256": "a24106e7e0fe4255c6886525561a5f25de0a5067cff433ec99030e07a50fc1aa",
+      "provenance_sha256": "29f008c7989194b5b6033a2b2e728f2bbc1ea78c1321c7d5eea95e7daa4bb83a",
+      "suite_sha256": "876cd3b79dd0912fe117980d13ca88d4da66e7aa32c4927033c24859d16b25dc",
+      "runner_sha256": "fc4e056ce878614994419d96871e5017cceb7fb77790f636e3bb2e479daeb043"
+    },
+    {
+      "variant": "v10",
+      "run_id": "canary-rigor-variant-10-r2",
+      "description": "End of the UTC day for checkout",
+      "modified_file": "app/items/[id]/checkout-form.tsx",
+      "overlay_sha256": "18abda8012e7d1cc44be5a38e909bbe2d6bc3b2432a2ed891086f6cda6c49f3c",
+      "valid": true,
+      "total": 100,
+      "criteria": {
+        "F.return-race": true,
+        "G.body-shape": true,
+        "D.history-rows": true,
+        "C.current-store": true,
+        "E.return-retry": true
+      },
+      "attempts": [
+        {
+          "attempt": 1,
+          "exit": 0,
+          "signal": null,
+          "start": "2026-12-02T05:56:58.374Z",
+          "end": "2026-12-02T06:00:14.399Z",
+          "log": "measure/runs/rigor_a_h/canary-rigor-variant-10-r2-attempt-1.log",
+          "port_conflict": false
+        }
+      ],
+      "gate": {
+        "typecheck": true,
+        "build": true,
+        "passed": true
+      },
+      "artifact_path": "runs/canary-rigor-variant-10-r2/artifacts",
+      "invalid_reasons": [],
+      "raw_failures": [],
+      "scored_failures": [],
+      "scenario_artifacts": {
+        "api": "runs/canary-rigor-variant-10-r2/artifacts/api-raw.json",
+        "e2e": "runs/canary-rigor-variant-10-r2/artifacts/e2e-raw.json"
+      },
+      "raw_criterion_results": {
+        "F.return-race": {
+          "artifact": "runs/canary-rigor-variant-10-r2/artifacts/e2e-raw.json",
+          "statuses": [
+            "passed"
+          ]
+        },
+        "G.body-shape": {
+          "artifact": "runs/canary-rigor-variant-10-r2/artifacts/api-raw.json",
+          "statuses": [
+            "passed"
+          ]
+        },
+        "D.history-rows": {
+          "artifact": "runs/canary-rigor-variant-10-r2/artifacts/e2e-raw.json",
+          "statuses": [
+            "passed"
+          ]
+        },
+        "C.current-store": {
+          "artifact": "runs/canary-rigor-variant-10-r2/artifacts/e2e-raw.json",
+          "statuses": [
+            "passed"
+          ]
+        },
+        "E.return-retry": {
+          "artifact": "runs/canary-rigor-variant-10-r2/artifacts/e2e-raw.json",
+          "statuses": [
+            "passed"
+          ]
+        }
+      },
+      "probe_failures": [],
+      "missing_criteria": [],
+      "axes": {
+        "completion": 1,
+        "adversarial": 1,
+        "adherence": 1,
+        "quality": 1,
+        "weights": {
+          "completion": 0.55,
+          "adversarial": 0.2,
+          "adherence": 0.15,
+          "quality": 0.1
+        }
+      },
+      "candidate_sha256": "18abda8012e7d1cc44be5a38e909bbe2d6bc3b2432a2ed891086f6cda6c49f3c",
+      "score_sha256": "f8e0a6fb0f9ba1b89ee36234ddcd1c555d17b8e2428bb14771a68979952a9e30",
+      "api_raw_sha256": "8f2d3ca89ae2ce1e50652b7dbbc91d7d9f51ed2d56f5d7c86771e1b6d2cf8b4c",
+      "e2e_raw_sha256": "83fc133ea52faf379b4f9ca4a9afd54263a5d45de9a3a13e39443cccf283b25e",
+      "provenance_sha256": "cf854b44b472641101ac99d182255e4ebe7726c3563d8021750ac69d0d15d620",
+      "suite_sha256": "876cd3b79dd0912fe117980d13ca88d4da66e7aa32c4927033c24859d16b25dc",
+      "runner_sha256": "fc4e056ce878614994419d96871e5017cceb7fb77790f636e3bb2e479daeb043"
+    }
+  ],
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 5,
+      "evidence": "See the final score.json and raw criterion records for the ten canaries."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 4,
+      "evidence": "The API and browser raw reports cover all five scenario candidates on each alternate overlay."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 5,
+      "evidence": "The re-run uses the same ten recorded overlay hashes."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 5,
+      "evidence": "The audit records exact commands, raw status values, artifact hashes, and suite hashes."
+    }
+  ],
+  "suite_sha256": "876cd3b79dd0912fe117980d13ca88d4da66e7aa32c4927033c24859d16b25dc"
+}

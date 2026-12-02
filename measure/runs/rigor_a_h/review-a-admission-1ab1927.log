@@ -1,0 +1,12 @@
+MEASURE_AGENT_RESULT
+role: review-a
+status: complete
+track: rigor_a_h
+phase: Phase 4: Measure separation
+commits: none
+tests_run: Read-only evidence checks pass; NFR10.PASS, CORPUS_SHA match, sweep/report agreement, 30 table cells. No control or sweep rerun.
+files_changed: measure/runs/rigor_a_h/admission-table-1ab1927.md, review-a-admission-1ab1927.json, review-a-admission-1ab1927.log
+plan_updates: none
+known_failures: None for this role. Reject D.history-rows and C.current-store under FR-3 condition 6.
+handoff: Green copies the table into task 4.2 and removes rejected criteria and their active references. ADMITTED=F.return-race,G.body-shape,E.return-retry. Accept the existing reproduction mismatch; recompute the admitted-set gate in task 4.3.
+END_MEASURE_AGENT_RESULT

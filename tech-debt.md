@@ -521,3 +521,8 @@ Source: `measure/runs/harness_audit/review-a-23cd701.json`.
 ## 2026-12-03 publish_allow_list
 
 - `harness/schedule-tests/daily-schedule.test.ts` case 6.4.2 expects a `batch.sh` scrub line without `-u REPS_DOCS_AND_OPS`; `batch.sh` holds it. The failure exists at 0182def and is unrelated to the publish allow-list. Fix the test expectation. Evidence: `measure/runs/publish_allow_list_20261203/green-r2-part1b.log` and `review-a-b35c1e6.json`.
+
+## 2026-11-29 rigor_a_h
+
+- sensitivity-H.loading: pre-existing control defect, fails at base; the control renames error-fallback text while the criterion grades the loading shell, and two attempted mutations (fewer tiles, renamed streamed heading) still do not fail it; seen in rigor_a_h 3.4 (2026-11-29).
+- sensitivity-P.hydration-clean: pre-existing control defect, fails at base; the console probe does not match the hydration message produced by the mutations, and a text and an element-type mismatch both leave the criterion passing; seen in rigor_a_h 3.4 (2026-11-29).

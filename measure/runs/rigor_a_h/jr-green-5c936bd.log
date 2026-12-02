@@ -1,0 +1,57 @@
+Green Jr role log · Phase 3 task 3.8 close · rigor_a_h
+Date: 2026-12-02. Branch: rigor-a-h. Role base: 7198e4b21bafe1215c742ef4eb7cff2308cea405.
+
+Entry state: HEAD equaled role_base_sha (7198e4b). Task 3.8 was [~].
+No Red work exists in this round. The committed Red tests stay immutable.
+No coder was delegated.
+
+Step 1: cherry-picked main 252e437 onto rigor-a-h with `git cherry-pick -x`.
+It applied clean and touches only harness/tests/meta/go-cost.test.ts.
+Cherry-pick SHA: cb03fb7a6df97cc3a22f17171ec5f6334fef2a46.
+
+Step 2: ran the full Green gate in three parts through heavy-run.sh.
+Each part ran with TMPDIR=runs/tmp-green and a lock check. No file was excluded.
+Part 1: BENCH_META=1 npx vitest run tests/meta/scenario-criteria.test.ts
+  tests/meta/corpus-sweep.test.ts --maxWorkers=1. Exit 0.
+  Summary: Test Files 2 passed (2), Tests 17 passed (17).
+  Log: measure/runs/rigor_a_h/t38-green-part1.log.
+Part 2: npm run test:meta:logic. Exit 0.
+  Summary: Test Files 46 passed (46), Tests 535 passed (535).
+  Log: measure/runs/rigor_a_h/t38-green-part2.log.
+Part 3: BENCH_TRACK=change npm run test:meta:logic. Exit 0.
+  Summary: Test Files 46 passed (46), Tests 535 passed (535).
+  Log: measure/runs/rigor_a_h/t38-green-part3.log.
+No test failed. No test or production file was changed to make the gate pass.
+The go-cost exception is gone: go-cost.test.ts passes with the cherry-picked fix.
+
+Step 3: marked task 3.8 [x] in measure/tracks/rigor_a_h/plan.md with the
+cherry-pick SHA on the line and result sub-lines for the adversarial artifact,
+the 10 run ids, the v06 first-attempt note, the Review A artifact, and the
+three gate logs. No test count was written in plan.md.
+Plan commit: 5c936bdf8b81268d0d6a0aac5e35b7e7a1d2c8cb
+  message: measure(rigor_a_h): close task 3.8 adversarial fairness.
+
+Evidence cited in plan.md:
+- Adversarial: measure/runs/rigor_a_h/adversarial-7198e4b.json (status pass).
+  Runs canary-rigor-variant-01 through -10, all valid=true, all five scenario
+  criteria passed. Variant 02 totals 99.8 from a quality-axis warning.
+- v06 attempt 1 failed E.return-optimistic because the overlay was not
+  optimistic. The corrected overlay passed. First-attempt artifacts stay at
+  measure/runs/rigor_a_h/v06-initial/.
+- Review A: measure/runs/rigor_a_h/review-a-7198e4b.json (status pass, RA-3 closed).
+
+Scope kept: main was not edited. Nothing was pushed. No variants/ trees,
+v06-initial/, or canary attempt logs were committed. No .opencode/,
+harness/harness/, harness/wt.txt, runs/, or reports/ paths were staged.
+MEASURE_AGENT_RESULT
+role: measure-jr-green
+status: pass
+track: rigor_a_h
+phase: Phase 3: Implement (Green)
+commits: cherry-pick cb03fb7; plan evidence 5c936bd; gate evidence 3090af6
+tests_run: the full Green gate ran as three separate heavy-run.sh calls with the worktree TMPDIR and a lock check before each. Part 1 exits 0 with Test Files 2 passed (2), Tests 17 passed (17). Part 2 exits 0 with Test Files 46 passed (46), Tests 535 passed (535). Part 3 exits 0 with Test Files 46 passed (46), Tests 535 passed (535). No test failed and the go-cost exception is gone.
+files_changed: harness/tests/meta/go-cost.test.ts (cherry-pick of main 252e437 only); measure/tracks/rigor_a_h/plan.md (task 3.8 marked [x] with evidence lines); committed role artifacts measure/runs/rigor_a_h/adversarial-7198e4b.json, adversarial-7198e4b.log, review-a-7198e4b.json, review-a-7198e4b.log, t38-green-part1.log, t38-green-part2.log, t38-green-part3.log, jr-green-5c936bd.log. The variants/ trees, v06-initial/, and canary attempt logs were not committed. No Red test was edited.
+plan_updates: task 3.8 is [x] with the cherry-pick SHA cb03fb7 on the line. Result sub-lines cite the adversarial artifact with its 10 run ids all valid=true, the v06 first-attempt note, the Review A artifact, and the three gate logs. No test count was written in plan.md.
+known_failures: none. Every gate part exits 0.
+handoff: Task 3.8 is closed. The cherry-pick brings main 252e437 onto this branch and touches only harness/tests/meta/go-cost.test.ts. The adversarial artifact reports status pass for runs canary-rigor-variant-01 through -10. Variant 02 totals 99.8 from a quality-axis warning. Variant 06 attempt 1 failed E.return-optimistic because the overlay was not optimistic, and the corrected overlay passed. Review A on 7198e4b reports status pass and closes RA-3. phase_base_sha=725db8b4d81e883bc2ac082869b6ae9622c3e9e3; role_base_sha=7198e4b21bafe1215c742ef4eb7cff2308cea405; final HEAD=3090af6e4c3311582f5881769024b34ca5b16883.
+END_MEASURE_AGENT_RESULT

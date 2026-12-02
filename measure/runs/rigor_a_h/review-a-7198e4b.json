@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "role": "review-a",
+  "track": "rigor_a_h",
+  "phase": "Phase 3: Implement (Green)",
+  "baseline_sha": "7198e4b21bafe1215c742ef4eb7cff2308cea405",
+  "phase_base_sha": "725db8b4d81e883bc2ac082869b6ae9622c3e9e3",
+  "role_base_sha": "7198e4b21bafe1215c742ef4eb7cff2308cea405",
+  "audited_head_sha": "7198e4b21bafe1215c742ef4eb7cff2308cea405",
+  "status": "pass",
+  "summary": "Commit b018afd closes RA-3. The installed scenario callback waits for both response bodies and both pending controls. It rejects the late second error and accepts the refreshed loser. The recorded canaries and controls pass. The remediation introduces no new blocker.",
+  "blocking_findings": [],
+  "nonblocking_findings": [],
+  "evidence": [
+    "HEAD at entry and after the checks is 7198e4b21bafe1215c742ef4eb7cff2308cea405. The phase-base diff covers 22 files and passes git diff --check. The scoped re-review diff from 8356508 changes only scenarios.spec.ts and plan.md. No harness change follows b018afd.",
+    "RA-3 withdrawn: scenarios.spec.ts:30-47 registers a matching POST wait for each desk, awaits both responses, calls finished() on each, and waits for both pending controls to clear before reading the outcome.",
+    "Independent execution of the actual TypeScript callback from 8356508 reproduced the original defect. It passed with finished calls [0,0], two error reads, and the second body still pending.",
+    "Independent execution of the current callback with the same late-error fixture recorded finished calls [1,1], settled=false, and errorReads=0 before the second body finished. After both bodies finished but while one control remained pending, errorReads remained 0. The callback rejected the two-error outcome.",
+    "The independent callback fixture also accepts one visible error with both pending controls clear, and rejects no visible error and a changed earlier returnedAt. It makes no combobox reads.",
+    "Spec exclusion 11 (spec.md:426-427) permits different post-rejection forms. The scenario requires no form after rejection. The model-visible spec at fixture/measure/tracks/lending_desk/spec.md:59 explicitly states the Returning… pending label.",
+    "The scenario matches test-strategy.md:274-285. It retains simultaneous clicks, the store checks, one desk with the stated error, and both item headings. Lines 64-76 compare the loan id set and every returnedAt.",
+    "The supplied race-wait-evidence.mjs exits 0 with all four expected lines. It mirrors the logic rather than importing the callback, so the independent callback execution supplies the direct regression proof.",
+    "Both canary score.json files for canary-rigor-reference-ra3-1 and -ra3-2 have valid=true and total=100. Their API and browser raw results show all five scenario ids passed. The log records host contention, but the raw race results pass.",
+    "Both recorded verify-controls-summary.json files have passed=true, sensitivity_passed=true, and calibration_passed=true. ra4-proofs.log:69-74 records both sensitivity-F.return-race passes.",
+    "The 3.7a plan evidence matches ra4-meta.log (42 passed), ra4-green-part1.log (17 passed), and ra4-green-part2.log and ra4-green-part3.log (534 passed and one go-cost failure each). The plan records the failures, not a false all-pass claim.",
+    "The historical shelved-state evidence predates 7198e4b. The current plan resumes task 3.8 and requires the next full Green gate to pass without the go-cost exception. This review does not accept that later gate.",
+    "The remediation changes no exported symbol, caller contract, orchestration script, contract test, or registry. No framework-wide anti-pattern check or dependency graph rebuild is applicable to the scoped fix. RA-8 and RA-15 remain outside the blocking scope."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git log --oneline -8; git diff --stat 725db8b4..7198e4b; git diff --check 725db8b4..7198e4b — HEAD confirmed, no whitespace errors",
+    "git diff 8356508..b018afd -- harness/; git diff b018afd..HEAD -- harness/; git diff 725db8b4..7198e4b -- harness/tests/e2e/scenarios.spec.ts — only the scoped wait logic changed in the remediation",
+    "node measure/runs/rigor_a_h/race-wait-evidence.mjs — exit 0; A old_headers_only=true finished_calls_before_body=0,0; A new_waited_for_body=true finished_calls=1,1 bodies=2; B two_refreshed_desks_one_error=true; C two_optimistic_forms_no_error=false",
+    "Node in-memory TypeScript transpilation and execution of the original and current F.return-race callbacks with mock responses, pages, and store — exit 0; original passes before the second body, current waits for both bodies and pending clearance, rejects late duplicate error, accepts one-error outcome",
+    "Node read-only inspection of both canary score and raw results and both control-batch summaries — both reference grades 100, all five scenario ids pass, both race controls pass calibration and sensitivity",
+    "Read ra4-proofs.log and inspect ra4-meta.log and ra4-green-part*.log summaries — matches task 3.7a"
+  ],
+  "changed_files": [
+    "harness/tests/e2e/scenarios.spec.ts",
+    "measure/tracks/rigor_a_h/plan.md"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis":"correctness","score":5,"evidence":"The current F.return-race callback waits for both bodies and pending controls, then rejects the previously escaping second error."},
+    {"axis":"test_meaning","score":5,"evidence":"Independent execution of the old and new callbacks demonstrates the original false pass and the corrected failure on the same delayed-response fixture."},
+    {"axis":"scope_discipline","score":5,"evidence":"The 8356508..HEAD diff changes only the scenario wait logic and its plan evidence."},
+    {"axis":"evidence_quality","score":5,"evidence":"Task 3.7a cites two passing reference grades, two calibrated controls, and gate logs whose actual summaries match the record."}
+  ]
+}

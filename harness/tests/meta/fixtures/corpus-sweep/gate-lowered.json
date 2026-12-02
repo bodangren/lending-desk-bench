@@ -1,0 +1,1 @@
+{"runs": [{"gradedFails": [], "model": "syn-mC", "revision": 2, "run_id": "syn-lowered-c1", "scenarioFails": ["F.return-race"], "storedFails": []}, {"gradedFails": [], "model": "syn-mC", "revision": 2, "run_id": "syn-lowered-c2", "scenarioFails": ["G.body-shape"], "storedFails": []}]}

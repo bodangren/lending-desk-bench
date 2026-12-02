@@ -1,0 +1,13 @@
+MEASURE_AGENT_RESULT
+role: adversarial-testing
+status: complete
+track: rigor_a_h
+phase: Phase 4: Measure separation
+commits: none
+tests_run: 12/12 build canaries; see JSON and attempt logs
+files_changed: audit artifacts and v11/v12 overlays under measure/runs/rigor_a_h/
+plan_updates: none
+known_failures: none
+handoff: The twelve current-HEAD canaries pass. The rejected criteria do not appear in any result.
+END_MEASURE_AGENT_RESULT
+RESULT: PASS

@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "role": "review-a",
+  "track": "rigor_a_h",
+  "phase": "Phase 3: Implement (Green)",
+  "baseline_sha": "17425a0f1b37887a524ee7be0cd95bdd658b69a2",
+  "phase_base_sha": "725db8b4d81e883bc2ac082869b6ae9622c3e9e3",
+  "role_base_sha": "17425a0f1b37887a524ee7be0cd95bdd658b69a2",
+  "audited_head_sha": "17425a0f1b37887a524ee7be0cd95bdd658b69a2",
+  "status": "pass",
+  "summary": "Review A attests to HEAD 17425a0. RA-3 remains closed. The only subsequent harness change is a meta test for unlimited free models. Task 3.8 evidence matches the recorded grades and Green gate.",
+  "blocking_findings": [],
+  "nonblocking_findings": [],
+  "evidence": [
+    "Entry and final HEAD equal 17425a0f1b37887a524ee7be0cd95bdd658b69a2. The full phase-base diff covers 31 files and passes git diff --check.",
+    "The 7198e4b..17425a0 delta consists of cb03fb7, 5c936bd, 3090af6 and 17425a0. It changes ten files: one meta test, one plan, and eight audit or gate artifacts.",
+    "The go-cost test change in cb03fb7 is identical to main commit 252e437. It requires zero requests per month and zero rates for unlimited models. The existing request-budget assertion remains for other models.",
+    "The targeted go-cost meta test exits 0 with nine passing tests. harness/grade.sh:239 and :258 run the unit and API suites, not tests/meta. No graded test, criterion, scoring implementation, or control changes in the delta.",
+    "The go-cost test changes the suite hash input because provenance.ts:37 enumerates all harness/tests files. It does not change a candidate's graded behavior. The current attestation binds to the new HEAD rather than claiming the older artifacts originate from it.",
+    "The race scenario, criteria inventory, sensitivity controls and grade script have an empty diff from 7198e4b. The earlier direct callback proof in review-a-7198e4b.json remains applicable. The separate race-wait-evidence.mjs fixture again exits 0 with all four expected results.",
+    "Task 3.8 is [x] in plan.md:315 and cites cb03fb7. Its result lines 321-325 match adversarial-7198e4b.json and jr-green-5c936bd.log.",
+    "Independent read-only inspection confirms all ten variant score files have valid=true and all five scenario criteria true. Nine totals are 100. Variant 02 totals 99.8 with one Maintainability warning and quality=0.9833333333333333.",
+    "The saved v06-initial/score.json has E.return-optimistic=false. The final variant 06 grade passes and totals 100. The adversarial artifact records the correction and the preserved initial artifacts.",
+    "The three final Green logs show 2 files and 17 tests passed, then 46 files and 535 tests passed on each full meta suite. The Green role log records all three exits as 0. Both full-suite logs include the passing go-cost test.",
+    "Task 3.8 introduces no pinned test count. It cites the logs for test evidence and records the fixed ten-variant inventory. Earlier plan sections retain historical test counts, such as lines 312-313; this delta does not add or modify them.",
+    "The change adds no exported symbol or caller contract. It changes no orchestration script, registry, or framework contract test. A graph rebuild and framework-wide anti-pattern checks are not applicable to this delta.",
+    "This attestation resolves the Review A portion of phase-acceptance F2. Review B and the separate adversarial current-HEAD attestation remain phase-acceptance prerequisites outside this role."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git diff 7198e4b..HEAD --stat; git log --oneline 7198e4b..HEAD; git diff --stat 725db8b4..HEAD; git diff --check 725db8b4..HEAD — exact HEAD and scope verified",
+    "git diff 7198e4b..HEAD -- harness/tests/meta/go-cost.test.ts measure/tracks/rigor_a_h/plan.md; git diff 252e437 cb03fb7 -- harness/tests/meta/go-cost.test.ts — identical cherry-pick and bounded plan update",
+    "/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd /home/daniebo/Desktop/lending-desk-bench-rigor/harness && TMPDIR=/home/daniebo/Desktop/lending-desk-bench-rigor/runs/tmp-green RESULT_FILE=/home/daniebo/Desktop/lending-desk-bench-rigor/runs/tmp-green/review-a-go-cost-results.json BENCH_META=1 npx vitest run tests/meta/go-cost.test.ts --maxWorkers=1' — PASS 9/9",
+    "node read-only verification of adversarial-7198e4b.json, ten variant score.json files and v06-initial/score.json — all expected verdicts and totals confirmed",
+    "Read jr-green-5c936bd.log and compare labeled summaries in t38-green-part1.log, t38-green-part2.log and t38-green-part3.log — matches plan evidence",
+    "node measure/runs/rigor_a_h/race-wait-evidence.mjs — PASS; both bodies finish, refreshed desks pass, optimistic forms without error fail",
+    "git diff 7198e4b..HEAD -- harness/tests/e2e/scenarios.spec.ts harness/tests/criteria.ts harness/tests/sensitivity-controls.ts harness/grade.sh harness/provenance.ts — empty"
+  ],
+  "changed_files": [
+    "harness/tests/meta/go-cost.test.ts",
+    "measure/tracks/rigor_a_h/plan.md",
+    "measure/runs/rigor_a_h/adversarial-7198e4b.json",
+    "measure/runs/rigor_a_h/adversarial-7198e4b.log",
+    "measure/runs/rigor_a_h/jr-green-5c936bd.log",
+    "measure/runs/rigor_a_h/review-a-7198e4b.json",
+    "measure/runs/rigor_a_h/review-a-7198e4b.log",
+    "measure/runs/rigor_a_h/t38-green-part1.log",
+    "measure/runs/rigor_a_h/t38-green-part2.log",
+    "measure/runs/rigor_a_h/t38-green-part3.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis":"correctness","score":5,"evidence":"The race callback is unchanged and the go-cost correction passes all nine targeted tests."},
+    {"axis":"test_meaning","score":5,"evidence":"The independent prior callback proof remains applicable, and the new go-cost assertion checks the zero-rate and zero-budget contract."},
+    {"axis":"scope_discipline","score":5,"evidence":"The exact delta changes only the meta test, task 3.8 plan evidence, and role artifacts."},
+    {"axis":"evidence_quality","score":5,"evidence":"All ten variant score files and three Green log summaries match the new plan evidence."}
+  ]
+}

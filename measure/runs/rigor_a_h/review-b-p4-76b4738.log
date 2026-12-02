@@ -1,0 +1,16 @@
+Review B (security) for rigor_a_h, Phase 4, audited HEAD 76b4738d76916d8fe7ea37f2b99eb9a91aff085b.
+Verdict: pass. No blocking findings. One nonblocking Nit (RB-P4-1: the task 4.3 recompute script is not in the repository).
+Full audit: measure/runs/rigor_a_h/review-b-p4-76b4738.json.
+
+MEASURE_AGENT_RESULT
+role: review-b
+status: complete
+track: rigor_a_h
+phase: Phase 4: Measure separation
+commits: none
+tests_run: heavy-run.sh tsx recompute of the task 4.3 admitted-set summary into /tmp/reviewb-p4/out (exit 0, 49 rows, sha256 96bdbdea332dd3a4415132f7f40345f7afc06b3097f1ac957ee9e7d22249c6c1 equal to the committed admitted report); CORPUS_SHA in main at entry and exit (b578e1d47fad51d8116cab09cd5f4ec22872844a1de518c66837ed519c481ed1 both); no test suite run
+files_changed: measure/runs/rigor_a_h/review-b-p4-76b4738.json, measure/runs/rigor_a_h/review-b-p4-76b4738.log
+plan_updates: none
+known_failures: none
+handoff: Security pass at 76b4738. run.sh, grade.sh, and the sweep logic are unchanged since 17425a0, so the isolation holds with no new network or file access. The corpus stayed read-only (CORPUS_SHA equal, 0 of 7706 corpus files newer than the sweep start, 0 sweep- directories in main). Reports use the fixed dated name under SWEEP_REPORT_DIR, and the real reports/ folder is empty. The 4.3 recompute reads stored data only, and my scratch re-run matched the committed report byte for byte. The two removals leave validate_run_id intact in run.sh and grade.sh, and the control runner still checks its generated ids. One nonblocking Nit (RB-P4-1): commit the recompute script or record its sha256. RB-1 from Phase 3 stays open in main tech-debt.md:496. Result JSON: measure/runs/rigor_a_h/review-b-p4-76b4738.json.
+END_MEASURE_AGENT_RESULT

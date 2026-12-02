@@ -80,7 +80,7 @@ export const BUG_REGISTRY: readonly BugEntry[] = [
     from: '      { error: "itemId, memberId and dueAt are required strings" },\n      { status: 400 },',
     to: '      { error: "itemId, memberId and dueAt are required strings" },\n      { status: 422 },',
     detectors: ["G.400"],
-    collateral: ["P.validate-before-io"],
+    collateral: ["P.validate-before-io", "G.body-shape"],
     realism: "A validation failure answers 422 where the API contract states 400.",
   }),
   bug({

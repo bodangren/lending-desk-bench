@@ -84,6 +84,32 @@ logic (A), the item card (B), the catalogue render and filters (C). They weigh
 `SATURATED_WEIGHT = 0.25` inside completion. Tier rates stay count-based, so these criteria
 still gate a broken submission exactly as before. Every other criterion weighs 1.
 
+### Scenario criteria
+
+A scenario criterion grades a stated checkbox in a condition that the current
+criteria skip. There are three sources: an `interleaving` of two actors, a
+`sequence` of state changes, and a `robustness` variant of an input class. Every
+scenario criterion is tier 1. Its derivation in `UNMAPPED_CRITERIA` starts with
+`scenario:` and names the source and the checkboxes that fix the oracle. No
+verdict depends on a convention in the exclusion list of `spec.md`.
+
+#### Admission rule
+
+A scenario criterion enters the set only when all six conditions hold:
+
+1. Its control fails it in 2 of 2 grades. `verify-controls.ts` reports no failure
+   outside the declared collateral, and the collateral names no current criterion
+   and no probe.
+2. `reference/` and `reference-variant/` each pass it in 5 of 5 grades.
+3. The change canary (`reference-change/`) scores 100, or the criterion is in the
+   `superseded` list of the change request that changes its behavior and Review A
+   accepts the reason.
+4. The bugfix clean set scores 100, and `verify-bugs.ts --all` passes. A bug that
+   also fails the criterion declares it as collateral.
+5. It fails fewer than all corpus runs in the sweep.
+6. No corpus failure comes from a convention in the exclusion list, as Review A
+   confirms.
+
 ## Adversarial probes (20%)
 
 Probes are intentionally absent from the fixture spec. They exercise realistic mistakes that
