@@ -330,10 +330,10 @@ Run in the worktree. Green commits on the branch `rigor-a-h`.
 
 Run in the worktree. No model call.
 
-- [x] 4.1 Run `NFR10_CHECK`, then
+- [x] 4.1 Run `NFR10_CHECK`, then 0fdb417
   `cd harness && npx tsx corpus-sweep.ts --corpus ../measure/tracks/rigor_a_h/corpus.json --runs-root <main>/runs`,
   then `NFR10_CHECK` again. Write all output to
-  `measure/runs/rigor_a_h/sweep.log`, and keep the report. 0fdb417
+  `measure/runs/rigor_a_h/sweep.log`, and keep the report.
   - Result: the sweep ran on `e626180` through one heavy-run job with
     `HEAVY_RUN_TIMEOUT_S=14400`. Attempt 1 died at the 5400 s limit under
     host load. Attempt 2 stopped early by orchestrator order. Attempt 3
@@ -497,7 +497,7 @@ repository. Task 5.4 runs the repository checks in their place.
 
 ## Phase 6: Frontier decision
 
-- [x] 6.1 Owner decision D2. It opens only when task 4.4 shows every frontier
+- [x] 6.1 Owner decision D2. It opens only when task 4.4 shows every frontier 9fb17f5
   run saturated. Show the owner the domain table of task 4.4. Record the
   answer and its date in the spec table. When the answer is option (a), the
   orchestrator creates a new track for the harder task. When task 4.4 does not open D2, record "not applicable" with the
