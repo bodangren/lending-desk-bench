@@ -30,7 +30,12 @@ function checkSkillPins(skillRoot, pinsPath) {
     console.error(`arm-B skill pin table unavailable: ${error.message}`);
     return false;
   }
-  if (pins?.schema !== 1 || !pins.skills || typeof pins.skills !== "object") {
+  if (pins?.schema !== 1 || !pins.skills || typeof pins.skills !== "object" || Array.isArray(pins.skills)) {
+    console.error("arm-B skill pin table is invalid");
+    return false;
+  }
+  const pinIds = Object.keys(pins.skills);
+  if (pinIds.length !== ids.length || ids.some((id, index) => pinIds[index] !== id)) {
     console.error("arm-B skill pin table is invalid");
     return false;
   }
@@ -43,8 +48,9 @@ function checkSkillPins(skillRoot, pinsPath) {
     }
     try {
       skills[id] = hashTree(root);
-    } catch {
+    } catch (error) {
       console.error(`arm-B skill drifted from pin: ${id}`);
+      console.error(error.message);
       return false;
     }
     if (!/^[a-f0-9]{64}$/.test(pins.skills[id] || "") || skills[id] !== pins.skills[id]) {
