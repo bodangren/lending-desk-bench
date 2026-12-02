@@ -5,9 +5,6 @@
 - [~] **Track: Harder A–H criteria from interleavings, state sequences, and robustness variants** — Status: in progress (PM 2026-11-30 15:35)
   - *Link: [rigor_a_h](./tracks/rigor_a_h/)*
 
-- [~] **Track: Go cost self-check fix** — Status: in progress (PM 2026-12-02)
-  - *Link: [go_cost_selfcheck_20261202](./tracks/go_cost_selfcheck_20261202/)*
-
 ## All tracks
 
 | ID | Title | Type | Status | Created |
@@ -16,7 +13,6 @@
 | runs_tests_track_20261127 | Tests runs for glm-5.3-flash, kimi-k2.7-code, mimo-v2.6-flash, and qwen3.8-flash | Chore | shelved, waits for the Go month reset 2026-12-18 | 2026-11-27 |
 | runs_go_new_models_20261127 | Current runs for new Go models | Chore | shelved, not done (PM 2026-11-27) | 2026-11-27 |
 | rigor_a_h | Harder A–H criteria from interleavings, state sequences, and robustness variants | Feature | in progress | 2026-10-25 |
-| go_cost_selfcheck_20261202 | Go cost self-check fix | Bug | in progress | 2026-12-02 |
 
 ## Backlog
 
@@ -38,6 +34,10 @@ These items have no date and no track yet.
   - *Link: [runs_go_new_models_20261127](./tracks/runs_go_new_models_20261127/)*
 
 ## Archived Tracks
+
+- [x] **Track: Go cost self-check fix**
+  *Link: [go_cost_selfcheck_20261202](./archive/go_cost_selfcheck_20261202/)*
+  *The self-check exempts free batch models from the 7000 request check, and the nightly pick of 2026-12-01 ran.*
 
 - [x] **Track: Daily pick refill**
   *Link: [daily_pick_refill_20261130](./archive/daily_pick_refill_20261130/)*

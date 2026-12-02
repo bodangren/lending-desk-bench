@@ -1,0 +1,11 @@
+{
+  "id": "go_cost_selfcheck_20261202",
+  "title": "Go cost self-check fix",
+  "type": "Bug",
+  "status": "done",
+  "created": "2026-12-02",
+  "lane": "light",
+  "completed": "2026-12-02",
+  "actual_tasks": 4,
+  "description": "The self-check exempts free batch models from the 7000 request check, and the nightly pick of 2026-12-01 ran."
+}
