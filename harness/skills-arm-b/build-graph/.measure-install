@@ -1,0 +1,6 @@
+# measure install stamp v1
+ref main
+commit c950a02bf32fd22c1c5e091a9c499980baa7affb
+installed_at 2026-12-01T21:17:02Z
+bundle skills/build-graph
+file 7b48554275a8fda31a19bce75da65cd57b96c444c61aa32f1df8b71a56d59280  SKILL.md

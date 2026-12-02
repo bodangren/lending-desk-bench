@@ -16,13 +16,10 @@ import { lstatSync, readdirSync, readFileSync } from "node:fs";
 import { join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
-export const ARM_B_SKILLS = [
-  "measure",
-  "next-best-practices",
-  "vercel-react-best-practices",
-  "vercel-composition-patterns",
-  "build-graph",
-] as const;
+type ArmBSkill = "measure" | "next-best-practices" | "vercel-react-best-practices" | "vercel-composition-patterns" | "build-graph";
+export const ARM_B_SKILLS = JSON.parse(
+  readFileSync(new URL("./arm-b-skills.json", import.meta.url), "utf8"),
+) as readonly ArmBSkill[];
 
 type Arm = "a" | "b";
 type JsonRecord = Record<string, unknown>;

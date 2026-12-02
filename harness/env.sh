@@ -19,8 +19,8 @@ if [ -z "${_BENCH_ENV_LOADED:-}" ]; then
   }
   _bench_load_env_file "$_BENCH_ENV_ROOT/.env"
   _bench_load_env_file "$_BENCH_ENV_ROOT/.env.local"
-  if [ -z "${BENCH_SKILL_ROOT:-}" ] && [ -d "${HOME}/.agents/skills" ]; then
-    export BENCH_SKILL_ROOT="${HOME}/.agents/skills"
+  if [ -z "${BENCH_SKILL_ROOT:-}" ]; then
+    export BENCH_SKILL_ROOT="$_BENCH_ENV_ROOT/harness/skills-arm-b"
   fi
   export _BENCH_ENV_LOADED=1
 fi

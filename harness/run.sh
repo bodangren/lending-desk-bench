@@ -85,6 +85,7 @@ if ! command -v node >/dev/null 2>&1 || [ "$(command -v node)" = "/snap/bin/node
   # shellcheck source=toolchain.sh
   source "$H/toolchain.sh"
 fi
+mapfile -t ARM_B_SKILLS < <(node -e 'for (const skill of require(process.argv[1])) console.log(skill)' "$H/arm-b-skills.json")
 # shellcheck source=env.sh
 source "$H/env.sh"
 # shellcheck source=opencode-host.sh
@@ -371,7 +372,7 @@ const runtimeFlags = JSON.parse(E.RUNTIME_FLAGS_JSON);
 const cliFlags = JSON.parse(E.CLI_FLAGS_JSON);
 const skills = {};
 if (E.ARM === "b") {
-  for (const id of ["measure", "next-best-practices", "vercel-react-best-practices", "vercel-composition-patterns", "build-graph"]) {
+  for (const id of JSON.parse(require("node:fs").readFileSync(require("node:path").join(E.HARNESS_DIR, "arm-b-skills.json"), "utf8"))) {
     skills[id] = hashTree(path.join(E.SKILLS_DIR, id));
   }
 }
@@ -438,7 +439,7 @@ hydrate_candidate_dependencies() {
 
 run_container_probe() {
   local probe_image="${BENCH_AGENT_IMAGE:-docker.io/library/node@sha256:6c74791e557ce11fc957704f6d4fe134a7bc8d6f5ca4403205b2966bd488f6b3}"
-  local skill_root="${BENCH_SKILL_ROOT:-$HOME/.agents/skills}"
+  local skill_root="${BENCH_SKILL_ROOT:-$H/skills-arm-b}"
   local probe_loopback_port="${BENCH_RUNTIME_PROBE_LOOPBACK_PORT:-9}"
   local probe_host_home_path="${BENCH_RUNTIME_PROBE_HOST_HOME_PATH:-${HOME}}"
   local probe_sibling_run_path="${BENCH_RUNTIME_PROBE_SIBLING_RUN_PATH:-$ROOT/runs}"
@@ -493,7 +494,7 @@ run_container_probe() {
       arm_a_agents_backup="$OUT/arm-a-AGENTS.md"
       ;;
     b)
-      for skill in measure next-best-practices vercel-react-best-practices vercel-composition-patterns build-graph; do
+      for skill in "${ARM_B_SKILLS[@]}"; do
         [ -f "$skill_root/$skill/SKILL.md" ] || { echo "required Arm B skill unavailable: $skill" >&2; return 2; }
         podman_args+=(--mount "type=bind,src=$skill_root/$skill,dst=/opt/skills/$skill,ro")
       done
@@ -590,7 +591,7 @@ process.stdout.write(hits.join("\n"));
 
 run_agent_container() {
   local opencode_image="${BENCH_AGENT_IMAGE:-docker.io/library/node@sha256:6c74791e557ce11fc957704f6d4fe134a7bc8d6f5ca4403205b2966bd488f6b3}"
-  local skill_root="${BENCH_SKILL_ROOT:-$HOME/.agents/skills}"
+  local skill_root="${BENCH_SKILL_ROOT:-$H/skills-arm-b}"
   local arm_a_agents_backup="" agent_rc=0 skill
   local opencode_bin opencode_real opencode_version opencode_sha256
   local rg_src rg_sha256="" rg_version="" rg_out="$OUT/rg"
@@ -898,7 +899,7 @@ const config = {
     { action: "read", resource: "/tmp/data/**", effect: "deny" },
     { action: "edit", resource: "/tmp/data/**", effect: "deny" },
     { action: "skill", resource: "*", effect: "deny" },
-    ...(armB ? ["measure", "next-best-practices", "vercel-react-best-practices", "vercel-composition-patterns", "build-graph"]
+    ...(armB ? JSON.parse(fs.readFileSync(require("node:path").join(process.env.HARNESS_DIR, "arm-b-skills.json"), "utf8"))
       .map((resource) => ({ action: "skill", resource, effect: "allow" })) : []),
   ],
 };
@@ -918,7 +919,7 @@ fs.writeFileSync(process.env.CONFIG_TMP, JSON.stringify(config, null, 2) + "\n")
 '
   if ! ARM_B="$([ "$ARM" = "b" ] && echo 1 || echo 0)" MODEL_REF="$PROVIDER/$MODEL" \
     MODEL_MISSING="$model_missing" MODEL_ENTRY_PATH="$model_entry_file" PROVIDER_ENTRY="$provider_entry" \
-    CONFIG_TMP="$config_tmp" node -e "$config_generator" 2>/dev/null; then
+    CONFIG_TMP="$config_tmp" HARNESS_DIR="$H" node -e "$config_generator" 2>/dev/null; then
     rm -f "$model_entry_file" "$config_tmp" "$config_path"
     echo "could not generate OpenCode config" >&2
     exit 2
@@ -974,11 +975,22 @@ fs.writeFileSync(process.env.CONFIG_TMP, JSON.stringify(config, null, 2) + "\n")
   # Arm B mounts a per-run skill snapshot; the host folders are never mounted.
   if [ "$ARM" = "b" ]; then
     mkdir -p "$OUT/executor/skills"
-    for skill in measure next-best-practices vercel-react-best-practices vercel-composition-patterns build-graph; do
+    for skill in "${ARM_B_SKILLS[@]}"; do
       [ -f "$skill_root/$skill/SKILL.md" ] || { echo "required Arm B skill unavailable: $skill" >&2; return 2; }
       rm -rf "$OUT/executor/skills/$skill"
       cp -R "$skill_root/$skill" "$OUT/executor/skills/$skill"
     done
+    if ! HARNESS_DIR="$H" OUT="$OUT" BENCH_SKILL_PINS="${BENCH_SKILL_PINS:-$H/skill-pins.json}" node -e '
+      const path = require("node:path");
+      const { checkSkillPins } = require(path.join(process.env.HARNESS_DIR, "hash-tree.cjs"));
+      process.exit(checkSkillPins(
+        path.join(process.env.OUT, "executor/skills"),
+        process.env.BENCH_SKILL_PINS,
+        "arm-B skill snapshot",
+      ) ? 0 : 1);
+    '; then
+      exit 2
+    fi
   fi
 
   # FR-4 helper supply: resolve the static ripgrep (BENCH_RG_BIN, then the
@@ -1224,7 +1236,7 @@ else
   if [ "$ARM" = "b" ] && ! HARNESS_DIR="$H" node -e '
     const { checkSkillPins } = require(require("node:path").join(process.env.HARNESS_DIR, "hash-tree.cjs"));
     process.exit(checkSkillPins(
-      process.env.BENCH_SKILL_ROOT || require("node:path").join(process.env.HOME, ".agents/skills"),
+      process.env.BENCH_SKILL_ROOT || require("node:path").join(process.env.HARNESS_DIR, "skills-arm-b"),
       process.env.BENCH_SKILL_PINS || require("node:path").join(process.env.HARNESS_DIR, "skill-pins.json"),
     ) ? 0 : 1);
   '; then

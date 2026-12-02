@@ -1,6 +1,7 @@
 const fs = require("node:fs");
 const crypto = require("node:crypto");
 const path = require("node:path");
+const ARM_B_SKILLS = JSON.parse(fs.readFileSync(path.join(__dirname, "arm-b-skills.json"), "utf8"));
 
 const sha = (value) => crypto.createHash("sha256").update(value).digest("hex");
 const shaFile = (file) => sha(fs.readFileSync(file));
@@ -21,8 +22,8 @@ function hashTree(root) {
   return sha(files.sort().map((file) => `${shaFile(file)}  ${path.relative(root, file)}\n`).join(""));
 }
 
-function checkSkillPins(skillRoot, pinsPath) {
-  const ids = ["measure", "next-best-practices", "vercel-react-best-practices", "vercel-composition-patterns", "build-graph"];
+function checkSkillPins(skillRoot, pinsPath, label = "arm-B skill") {
+  const ids = ARM_B_SKILLS;
   let pins;
   try {
     pins = JSON.parse(fs.readFileSync(pinsPath, "utf8"));
@@ -49,12 +50,12 @@ function checkSkillPins(skillRoot, pinsPath) {
     try {
       skills[id] = hashTree(root);
     } catch (error) {
-      console.error(`arm-B skill drifted from pin: ${id}`);
+      console.error(`${label} drifted from pin: ${id}`);
       console.error(error.message);
       return false;
     }
     if (!/^[a-f0-9]{64}$/.test(pins.skills[id] || "") || skills[id] !== pins.skills[id]) {
-      console.error(`arm-B skill drifted from pin: ${id}`);
+      console.error(`${label} drifted from pin: ${id}`);
       return false;
     }
   }
@@ -65,4 +66,4 @@ function checkSkillPins(skillRoot, pinsPath) {
   return true;
 }
 
-module.exports = { hashTree, checkSkillPins };
+module.exports = { hashTree, checkSkillPins, ARM_B_SKILLS };

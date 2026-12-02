@@ -1,6 +1,7 @@
 # Dependencies (keep package-lock files)
 node_modules/
 **/node_modules/
+harness/skills-arm-b/next-best-practices
 
 # Next / TS build noise
 .next/
