@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "role": "review-a",
+  "track": "arm_b_frozen_skills_20261203",
+  "phase": "Phase 2",
+  "baseline_sha": "135014618715de4acb0969e4ac244cf1fb2bfb99",
+  "audited_head_sha": "2cfda04c97c4912326f49fbe2cd53e39860fc0e5",
+  "status": "pass",
+  "summary": "Fix round 1 closes F1 to F4. On this host env.sh now resolves harness/skills-arm-b and the pin check passes through env.sh. Case E fails at a60c085 and passes at 2cfda04. ARM_B_SKILLS has no second literal list, bad JSON throws, and the callers type-check. No test is weaker. One Nit remains: an unused type alias.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "F5 [Nit] review-a: harness/execution-identity.ts:28 declares `type ArmBSkill = (typeof ARM_B_SKILLS)[number]`, and no code uses it. The alias is now `string` and is dead code. Fix: remove the line at the next edit of the file. Rationale: an unused alias implies a narrow id type that does not exist."
+  ],
+  "evidence": [
+    "HEAD == 2cfda04c97c4912326f49fbe2cd53e39860fc0e5 (git rev-parse HEAD). Delta a60c085..2cfda04: harness/execution-identity.ts, harness/tests/meta/arm-b-frozen-skills.test.ts, plan.md, and run logs only.",
+    "F1 withdrawn: `rg -c '^BENCH_SKILL_ROOT=' .env.local` has no match (rc=1); `env -u BENCH_SKILL_ROOT -u _BENCH_ENV_LOADED bash -c 'source harness/env.sh; ...'` prints root=/home/daniebo/Desktop/lending-desk-bench/harness/skills-arm-b and checkSkillPins prints true. I did not read .env.local.",
+    "F2 withdrawn: case E (arm-b-frozen-skills.test.ts:113-136) sources the real harness/env.sh with BENCH_SKILL_ROOT and _BENCH_ENV_LOADED unset and asserts checkSkillPins on the resolved root. mid-red-96b527b.log shows E failed at a60c085 with the live root; it passes now.",
+    "F3 withdrawn: dry-preflight-r2.log records root=/home/daniebo/Desktop/lending-desk-bench/harness/skills-arm-b and exit=0; my env.sh probe gives the same root and a true pin check.",
+    "F4 withdrawn: execution-identity.ts:19-27 parses arm-b-skills.json as unknown, throws 'arm-b-skills.json must contain unique, non-empty skill ids' on a non-array, an empty list, a non-string, an empty id, or a duplicate, and exports it as readonly string[]. No literal id union remains (grep). A strict tsc run (bundler resolution) on execution-identity.ts, schema4-fixtures.ts, executor-attestation.test.ts, legacy-pi-fixtures.ts, arm-b-frozen-skills.test.ts and skill-pins.test.ts reports no error that names a skill, ARM_B_SKILLS, or execution-identity.",
+    "No weaker test: git diff a60c085 2cfda04 -- harness/tests/ adds only the spawnSync and ROOT imports and case E; git diff 96b527b 2cfda04 -- harness/tests/ is empty, so Green did not change the Red test.",
+    "arm-b-frozen-skills.test.ts through heavy-run.sh: 11 passed, exit 0.",
+    "Green gate logs green-r2-part2.log and green-r2-part3.log each show 44 files and 528 tests passed; part1 shows 11 and part1b shows 24, which matches jr-green-f789713.log."
+  ],
+  "commands": [
+    "git diff a60c085 2cfda04 -- harness/ measure/tracks/",
+    "rg -c '^BENCH_SKILL_ROOT=' .env.local -> no output, rc=1",
+    "env -u BENCH_SKILL_ROOT -u _BENCH_ENV_LOADED bash -c 'source harness/env.sh; echo root=$BENCH_SKILL_ROOT; node checkSkillPins' -> harness/skills-arm-b; pin true",
+    "git diff --stat 96b527b 2cfda04 -- harness/tests/ -> empty",
+    "node_modules/.bin/tsc --noEmit --strict --module esnext --moduleResolution bundler --skipLibCheck <6 files> | grep skill/ARM_B/execution-identity -> none",
+    "heavy-run.sh -c 'set -o pipefail; cd harness && BENCH_META=1 npx vitest run tests/meta/arm-b-frozen-skills.test.ts --maxWorkers=1' -> 11 passed, exit 0"
+  ],
+  "changed_files": [
+    "harness/execution-identity.ts",
+    "harness/tests/meta/arm-b-frozen-skills.test.ts",
+    "measure/tracks/arm_b_frozen_skills_20261203/plan.md",
+    "measure/runs/arm_b_frozen_skills_20261203/{dry-preflight-r2,green-r2-part1,green-r2-part1b,green-r2-part2,green-r2-part3,jr-green-f789713,mid-red-96b527b}.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "claude-agent/opus#high",
+  "ratings": [
+    {"axis": "correctness", "score": 5, "evidence": "source harness/env.sh with BENCH_SKILL_ROOT unset resolves harness/skills-arm-b and checkSkillPins returns true; F6 cases D pass."},
+    {"axis": "test_meaning", "score": 5, "evidence": "Case E failed at a60c085 (mid-red-96b527b.log) and passes at 2cfda04; arm-b-frozen-skills.test.ts 11/11."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "git diff a60c085 2cfda04 changes only execution-identity.ts, the Red test file, plan.md, and run logs."},
+    {"axis": "evidence_quality", "score": 5, "evidence": "dry-preflight-r2.log names the resolved root and exit=0; the gate logs show 528/528 twice."}
+  ]
+}

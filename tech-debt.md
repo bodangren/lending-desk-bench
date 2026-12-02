@@ -35,6 +35,13 @@ We restored the last published copy from git history:
 - F6 (Review A): the pin check hashes the host folders. The agent mounts the snapshot copy that `run.sh:980` makes. Hash the snapshot too.
 - The live `measure` and `build-graph` folders in `~/.agents/skills` change often and differ from the pins. Arm-B runs stop at the pin check until `BENCH_SKILL_ROOT` points to a frozen bench-only skill folder that holds the pinned versions, or the pins change.
 
+### Closed 2026-12-03
+
+- F5: `harness/arm-b-skills.json` is the one id list. `hash-tree.cjs`, `run.sh`, and `execution-identity.ts` read it. Commits 2c5e4ac and f789713.
+- F6: `run.sh` checks the mounted snapshot copy against the pins before the agent starts. Commit 2c5e4ac.
+- Live folders: the five pinned folders sit in `harness/skills-arm-b/`, the default `BENCH_SKILL_ROOT`. The local `.env.local` override to the live folder is removed. A dry preflight through `env.sh` passes the pin check. Commits 2c5e4ac and f789713 (track arm_b_frozen_skills_20261203).
+- Open: `next-best-practices` has no licence, so it stays out of git (`.gitignore`). A fresh clone must restore it from a run snapshot; `harness/skills-arm-b/README.md` says how. The unused type `ArmBSkill` in `harness/execution-identity.ts:28` goes at the next edit of that file (review-a-2cfda04.json).
+
 ## 2026-09-22 — Live freshness scan cost grows with `runs/` and breaks the meta-suite wall clock
 
 `summarize.sh` passes every `runs/*/artifacts/score.json` to one `score-freshness.ts --many` call. The checker re-walks and re-hashes each candidate source tree per record (`assessCandidateContract`, line 157). It ignores `node_modules`, `.next`, and `.git`.

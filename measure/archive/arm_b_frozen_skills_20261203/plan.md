@@ -15,7 +15,9 @@ Purpose: the live `measure` and `build-graph` folders in `~/.agents/skills` chan
 
 ## Phase 2
 
-- [~] 2.1 Review A: one review pass on the Green HEAD, with one fix round at most.
+- [x] 2.1 Review A: one review pass on the Green HEAD, with one fix round at most. 2cfda04
   - Fix round 1: Review A F1-F4 (review-a-a60c085.json); Red 96b527b.
   - Green fix round 1: f789713; F1 `.env.local` skill-root line removed (local file, not in git); F3 `dry-preflight-r2.log`; F4 fixed; logs `green-r2-part1.log`, `green-r2-part1b.log`, `green-r2-part2.log`, and `green-r2-part3.log`.
-- [ ] 2.2 Close the three 2026-12-03 tech-debt lines with the commits, archive the card, and push main.
+  - Result: Review A fail on a60c085 (F1 Blocker: .env.local set the live skill root), fix round 1, Review A pass on 2cfda04 (review-a-a60c085.json, review-a-2cfda04.json). Dry preflight through env.sh: dry-preflight-r2.log.
+- [x] 2.2 Close the three 2026-12-03 tech-debt lines with the commits, archive the card, and push main. 2c5e4ac f789713
+  - Result: tech-debt.md entry 2026-12-03 closed; card archived 2026-12-03.

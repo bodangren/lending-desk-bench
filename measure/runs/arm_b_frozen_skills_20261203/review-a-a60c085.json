@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "role": "review-a",
+  "track": "arm_b_frozen_skills_20261203",
+  "phase": "Phase 2",
+  "baseline_sha": "135014618715de4acb0969e4ac244cf1fb2bfb99",
+  "audited_head_sha": "a60c085a547ac8c54973816e6ef38c1873b8100b",
+  "status": "fail",
+  "summary": "The vendored folders, the pins, F5, F6, and provenance are correct. On this host the goal fails: env.sh loads the untracked .env.local first, which sets BENCH_SKILL_ROOT to the live ~/.agents/skills folder, so a real arm-B run still stops at the pin check. The tests do not catch this because the run fixture sets _BENCH_ENV_LOADED=1.",
+  "blocking_findings": [
+    "F1 [Blocker] review-a: harness/env.sh:20-24 loads $_BENCH_ENV_ROOT/.env.local before the new default, and the host .env.local sets BENCH_SKILL_ROOT=/home/daniebo/.agents/skills. run.sh:90 sources env.sh, so a real arm-B run uses the live folder and stops with 'arm-B skill drifted from pin: measure'. The goal 'arm-B runs after 2026-12-18 pass the pin check' is not met on this host. Fix: remove the BENCH_SKILL_ROOT line from the untracked .env.local, or set it to harness/skills-arm-b. Alternatively make env.sh ignore BENCH_SKILL_ROOT from .env files. Then record a dry preflight that sources harness/env.sh with BENCH_SKILL_ROOT and _BENCH_ENV_LOADED unset, and log the command, the resolved root, and the result. Rationale: command `env -u BENCH_SKILL_ROOT -u _BENCH_ENV_LOADED bash -c 'source harness/env.sh; echo $BENCH_SKILL_ROOT'` prints /home/daniebo/.agents/skills, and checkSkillPins on that root returns false."
+  ],
+  "nonblocking_findings": [
+    "F2 [Major] review-a: harness/tests/meta/arm-b-frozen-skills.test.ts:70-80 (case B) runs with _BENCH_ENV_LOADED=1 from harness/tests/meta/opencode-run-fixtures.ts:181. The case proves only the run.sh fallback (run.sh:594, run.sh:1239). It never runs env.sh:22-23 or the .env.local precedence, so F1 passed the gates. Fix: add a case that sources harness/env.sh with _BENCH_ENV_LOADED and BENCH_SKILL_ROOT unset and asserts that checkSkillPins on the resolved root is true. Rationale: the default lives in env.sh first, and no test reads it.",
+    "F3 [Nit] review-a: measure/runs/arm_b_frozen_skills_20261203/dry-preflight.log holds only 'exit=0'. It names no command, no BENCH_SKILL_ROOT, and no env. Plan task 1.2 uses it as proof that a dry preflight passes the pin check, but the real env.sh path fails on this host (F1). Fix: record the command, the resolved root, and the checkSkillPins output in the log. Rationale: the evidence cannot show which root it checked.",
+    "F4 [Nit] review-a: harness/execution-identity.ts:19 repeats the five ids as the ArmBSkill type union, and line 22 casts the parsed JSON to it without a check. An edit to harness/arm-b-skills.json makes the type wrong with no error. Fix: keep the union and add a load-time check that the parsed list equals the union members, or accept this as the type cost. Rationale: F5 asks for one id list; the type is a second list."
+  ],
+  "evidence": [
+    "HEAD == a60c085a547ac8c54973816e6ef38c1873b8100b (git rev-parse HEAD).",
+    "Check 1: git diff --stat 1350146 a60c085 -- harness/skill-pins.json is empty; checkSkillPins('harness/skills-arm-b','harness/skill-pins.json') prints true.",
+    "Check 2: git archive a60c085 harness/skills-arm-b extracted to .tmp/frozen-review/arch; hashTree of measure, vercel-react-best-practices, vercel-composition-patterns, build-graph equals each pin (true true for archive and disk). git ls-files -s: 116 files 100644 and one 100755 (measure/scripts/check_context_budget.sh, executable on disk too). No .gitattributes and no core.autocrlf. git status --ignored shows only next-best-practices/ ignored.",
+    "Check 2 (fresh clone): the four archive hashes plus the disk next-best-practices hash give the pin skill_tree_sha256 0ed126ac... (node one-liner prints true). A cp into .tmp was blocked by the measure guard; the node check is equivalent to checkSkillPins.",
+    "Check 3: run.sh:442, run.sh:594, run.sh:1239 and env.sh:22-23 default to harness/skills-arm-b; BENCH_SKILL_ROOT still overrides; no doc in README.md or docs/ states the old default (rg). Gap: .env.local precedence, see F1.",
+    "Check 4: harness/arm-b-skills.json is read by hash-tree.cjs:4, execution-identity.ts:20-22, run.sh:88, run.sh:375, run.sh:902; run.sh holds no literal id list. (typeof ARM_B_SKILLS)[number] callers in schema4-fixtures.ts:26, executor-attestation.test.ts:31,39 keep a string-literal union type. Test fixtures keep own lists (opencode-run-fixtures.ts:11, runtime-isolation-completion.test.ts:25, run-executor-provenance.test.ts:11); these are outside the F5 scope.",
+    "Check 5: run.sh:977-993 copies the snapshot, then checkSkillPins(OUT/executor/skills, pins, 'arm-B skill snapshot') and exit 2; the only /opt/skills mount for the agent is run.sh:1039, after the check. run_agent_container is called only at run.sh:1266. The EXIT trap at run.sh:173 cleans credentials and the host job.",
+    "Check 6: run.sh:372-377 hashes the snapshot in arm-b-skills.json order and writes skill_tree_sha256 = sha(JSON.stringify(skills)); runs/b-longcat-2-5-2026w49-r3 provenance.json and execution-identity.json both hold 0ed126ac086545afabe054e659e28a918cd800ec633c8ff0db5cd5fdc7cc9ee8, equal to the pin.",
+    "Check 7: git diff 6948db1 a60c085 -- harness/tests/meta/arm-b-frozen-skills.test.ts is empty. arm-b-frozen-skills.test.ts: 10 passed, exit 0. skill-pins.test.ts: 24 passed, exit 0.",
+    "Check 8: rg for key/token/password/private-key patterns in the four committed folders and README finds nothing; no committed file name matches .env, .pem, .key, credential, secret, or token.",
+    "Green log claims (527 tests in 44 files for both gates, 10 and 24 targeted) match green-part1/1b/2/3.log tails.",
+    "measure-guard blocked one cp into .tmp/frozen-review (message names track rigor_a_h). Reported here; the review continued with a node check. The shell also refused one command that read .env.local; I did not read that file and resolved the root through env.sh only."
+  ],
+  "commands": [
+    "git diff 1350146 a60c085 -- . ':!harness/skills-arm-b/measure' ':!harness/skills-arm-b/build-graph' ':!harness/skills-arm-b/vercel-*'",
+    "node -e 'require(\"./harness/hash-tree.cjs\").checkSkillPins(\"harness/skills-arm-b\",\"harness/skill-pins.json\")' -> true",
+    "git archive a60c085 harness/skills-arm-b | tar -x -C .tmp/frozen-review/arch; node hashTree compare -> all true",
+    "env -u BENCH_SKILL_ROOT -u _BENCH_ENV_LOADED bash -c 'source harness/env.sh; echo $BENCH_SKILL_ROOT; node checkSkillPins' -> /home/daniebo/.agents/skills; arm-B skill drifted from pin: measure; false",
+    "heavy-run.sh -c 'set -o pipefail; cd harness && BENCH_META=1 npx vitest run tests/meta/arm-b-frozen-skills.test.ts --maxWorkers=1' -> 10 passed, exit 0",
+    "heavy-run.sh -c 'set -o pipefail; cd harness && BENCH_META=1 npx vitest run tests/meta/skill-pins.test.ts --maxWorkers=1' -> 24 passed, exit 0",
+    "git diff --stat 6948db1 a60c085 -- harness/tests/meta/arm-b-frozen-skills.test.ts -> empty"
+  ],
+  "changed_files": [
+    ".gitignore",
+    "harness/arm-b-skills.json",
+    "harness/env.sh",
+    "harness/execution-identity.ts",
+    "harness/hash-tree.cjs",
+    "harness/run.sh",
+    "harness/skills-arm-b/README.md",
+    "harness/skills-arm-b/{measure,build-graph,vercel-react-best-practices,vercel-composition-patterns}/**",
+    "harness/tests/meta/arm-b-frozen-skills.test.ts",
+    "measure/runs/arm_b_frozen_skills_20261203/*.log",
+    "measure/tracks/arm_b_frozen_skills_20261203/plan.md"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [
+    "F1: the production entry run.sh:90 -> env.sh:20-24 resolves BENCH_SKILL_ROOT to the live ~/.agents/skills on this host, so the vendored default is not wired for real runs."
+  ],
+  "route_parity_violations": [],
+  "retry_recommendation": "retry_implementation",
+  "confidence": "high",
+  "route": "claude-agent/opus#high",
+  "ratings": [
+    {"axis": "correctness", "score": 3, "evidence": "Pins, vendoring, F5 and F6 are right, but source harness/env.sh with BENCH_SKILL_ROOT unset resolves /home/daniebo/.agents/skills and checkSkillPins returns false (F1)."},
+    {"axis": "test_meaning", "score": 3, "evidence": "arm-b-frozen-skills.test.ts case D proves F6 with a drift fixture, but case B runs with _BENCH_ENV_LOADED=1 (opencode-run-fixtures.ts:181) and never tests env.sh (F2)."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "git diff 1350146 a60c085 touches only the planned files, and harness/skill-pins.json is unchanged."},
+    {"axis": "evidence_quality", "score": 3, "evidence": "Gate logs show 527/527 twice, but dry-preflight.log holds only 'exit=0' with no command or root (F3)."}
+  ]
+}
