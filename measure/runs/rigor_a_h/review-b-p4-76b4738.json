@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "role": "review-b",
+  "track": "rigor_a_h",
+  "phase": "Phase 4: Measure separation",
+  "baseline_sha": "76b4738d76916d8fe7ea37f2b99eb9a91aff085b",
+  "phase_base_sha": "d06eb55b735dcee838a272d128427faf51950081",
+  "role_base_sha": "76b4738d76916d8fe7ea37f2b99eb9a91aff085b",
+  "audited_head_sha": "76b4738d76916d8fe7ea37f2b99eb9a91aff085b",
+  "security_applicability": "applicable",
+  "status": "pass",
+  "summary": "Phase 4 adds no new network or file access. The harness diff removes two criteria, two controls, and ten collateral entries, and shrinks one constant. run.sh, grade.sh, and the corpus-sweep logic are byte-identical to the Phase 3 reviewed state 17425a0. The corpus stayed read-only: CORPUS_SHA in main reads b578e1d47fad51d8116cab09cd5f4ec22872844a1de518c66837ed519c481ed1 now, as the plan records before and after tasks 4.1 and 4.3. No corpus file changed after the sweep started. Reports land in the fixed dated name under SWEEP_REPORT_DIR, and the real reports/ folder stays empty. The task 4.3 recompute reads stored report data only. I re-ran it into a scratch folder, and its output is byte-identical to the committed admitted report. The removals open no path around run-id validation: validate_run_id still guards run.sh and grade.sh, and the control runner still builds ids that match the pattern. One nonblocking Nit on the provenance of the 4.3 recompute script.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "RB-P4-1 [Nit] review-b: measure/runs/rigor_a_h/sweep-admitted.log:1 and measure/tracks/rigor_a_h/plan.md (task 4.3) — the admitted-set report comes from /tmp/opencode/sweep-admitted.mts, which is not in the repository. The path sits in a world-writable parent, and the log records no hash of the script. I re-ran the script into a scratch folder, and the output matched the committed report (sha256 96bdbdea332dd3a4415132f7f40345f7afc06b3097f1ac957ee9e7d22249c6c1), so the data is sound today. Fix: commit the script or record its sha256 in the log, so a later reader can verify the derivation."
+  ],
+  "evidence": [
+    "HEAD at entry and at exit is 76b4738d76916d8fe7ea37f2b99eb9a91aff085b, and git status in the worktree is empty. The phase diff d06eb55..HEAD touches 10 files under harness/, all removals except one 2-line import edit and one constant edit.",
+    "Isolation unchanged: git diff 17425a0..HEAD -- harness/run.sh harness/grade.sh prints 0 lines, and only harness/bugfix/registry.ts and harness/corpus-sweep.ts changed outside harness/tests. The corpus-sweep.ts change is one line: SCENARIO_IDS drops two ids (corpus-sweep.ts:383-385). The spawn at corpus-sweep.ts:304-309 still uses an argv array with AGENT_SKIP=1.",
+    "Corpus read-only: I re-ran CORPUS_SHA in main at entry and at exit. Both runs print b578e1d47fad51d8116cab09cd5f4ec22872844a1de518c66837ed519c481ed1, the value the plan records in task 4.1 (before and after the sweep) and task 4.3 (before and after the recompute).",
+    "A node walk of all 7706 files in the 49 corpus run folders in main found max mtime 2026-12-02T02:20:40Z, before the sweep start 15:18 +07 (08:18Z). Zero files are newer than the cutoff, and main runs/ holds zero sweep- directories. The 49 diagnostic directories sit in the worktree runs/ (gitignored).",
+    "Report paths: SWEEP_REPORT_DIR is resolved at corpus-sweep.ts:284 and the file name is fixed and dated (corpus-sweep.ts:375-380). The worktree reports/ folder is empty. The committed reports sit in measure/runs/rigor_a_h/sweep-report/. No /home/ or /tmp/ string appears in either report or either sweep log, and a scan for key, token, password, and bearer patterns over the new measure/runs files found no hit.",
+    "Task 4.3 recompute: /tmp/opencode/sweep-admitted.mts reads only corpus.json and the stored full-set report, and calls the pure summarizeSweep. It has no spawn, fetch, or network call. The latest sweep directory mtime is 17:38 +07, before the task 4.3 commit 18:46 +07, so no regrade happened. Re-run into /tmp/reviewb-p4/out: exit 0, sha256 96bdbdea332dd3a4415132f7f40345f7afc06b3097f1ac957ee9e7d22249c6c1 equals the committed admitted report. Its 49 rows match the full report on the 3 admitted ids with 0 mismatches.",
+    "Run-id validation intact: run.sh:5-16 and grade.sh:12-21 keep RUN_ID_PATTERN and validate_run_id, and corpus-sweep.ts:295 still builds the sweep-prefixed id. verify-controls.ts:121-129 builds control run ids with safeRunPart and checks the same pattern before any write. The removed controls only reuse targets that remain in other controls, so resolveInside has no new input.",
+    "No dangling reference: rg for D.history-rows and C.current-store under harness/ (excluding node_modules) finds no match. Criteria, tests, derivations, controls, collateral lists, and the SCENARIO_IDS constants fell together, so no criterion lacks a test and no control names a removed criterion.",
+    "Green gate logs t42-green-part1.log to part3.log end with exit 0 (17 tests, then 535 tests in 46 files twice). Both admitted canaries read TOTAL 100 with exit 0, and the control gate passes for the three admitted controls. I ran no test suite myself, and the 4.3 recompute was the only job I ran through heavy-run.sh.",
+    "A2 not applicable: the diff flips no draft to published status and names no subject. A6 not applicable: neither measure/tracks.md nor plan.md claims a resolved security state. RB-1 from Phase 3 stays open at corpus-sweep.ts:292 and appears as open tech debt in main tech-debt.md:496, so the record does not overstate.",
+    "Other sessions in the worktree: the adversarial role runs canary-rigor-variant-01-r3 with its own TMPDIR tmp-adv at audit time. It did not touch my checks. I created only runs/tmp-reviewb (gitignored) and /tmp/reviewb-p4/out (outside the repository). One heavy-run call used a pipe to cut and tail with the stderr merge, and no shell wrote a file."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git status --short; git merge-base --is-ancestor 17425a0 HEAD; git log --oneline d06eb55..HEAD — HEAD 76b4738d76916d8fe7ea37f2b99eb9a91aff085b, tree clean at entry and exit",
+    "git diff d06eb55..HEAD -- harness/; git diff d06eb55..HEAD --numstat -- harness/; git diff 17425a0..HEAD -- harness/run.sh harness/grade.sh — 10 files, 20 insertions and 93 deletions; run.sh and grade.sh diff is 0 lines",
+    "cd main && jq -r '.runs[].run_id' measure/tracks/rigor_a_h/corpus.json | while read -r id; do sha256sum runs/$id/artifacts/score.json runs/$id/artifacts/provenance.json; done | sha256sum — b578e1d47fad51d8116cab09cd5f4ec22872844a1de518c66837ed519c481ed1 (twice)",
+    "node -e walk of the 49 corpus run folders in main with a 2026-12-02T15:00+07:00 cutoff — corpus_runs 49 files 7706 files_newer_than_cutoff 0 main_runs_sweep_dirs 0",
+    "node -e check of the worktree runs/ against corpus ids — 49 sweep- diagnostic directories, none missing, one extra gitignored debug directory (sweep-dbg-run)",
+    "heavy-run.sh -c 'set -o pipefail; cd harness && TMPDIR=<worktree>/runs/tmp-reviewb npx tsx --input-type=module -e <sweep-admitted.mts with outDir set to /tmp/reviewb-p4/out>' — RECOMPUTE_EXIT 0, REPORT_WRITTEN rows=49",
+    "sha256sum of the scratch output and the committed admitted report; node deepEqual and graded-column comparison against the full report — equal hash, deepEqual true, 0 mismatches",
+    "rg for key, token, password, bearer, and path patterns over files changed under measure/runs since d06eb55 — no match; rg for D.history-rows and C.current-store under harness/ — no match",
+    "ps -eo pid,etimes,args | rg for the worktree processes — only the adversarial role job (variant-01-r3) runs; no stray sweep process"
+  ],
+  "changed_files": [
+    "harness/bugfix/registry.ts",
+    "harness/corpus-sweep.ts",
+    "harness/tests/criteria.ts",
+    "harness/tests/e2e/scenarios.spec.ts",
+    "harness/tests/meta/corpus-sweep-cli.test.ts",
+    "harness/tests/meta/corpus-sweep.test.ts",
+    "harness/tests/meta/fixtures/corpus-sweep/gate-levels.json",
+    "harness/tests/meta/scenario-criteria.test.ts",
+    "harness/tests/meta/spec-matrix-contract.ts",
+    "harness/tests/sensitivity-controls.ts"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "claude-agent/sonnet#xhigh",
+  "ratings": [
+    {"axis":"correctness","score":5,"evidence":"The corpus hash b578e1d4... matched at entry and exit, and run.sh and grade.sh show a 0-line diff against 17425a0 (run.sh:5-16, grade.sh:12-21)."},
+    {"axis":"test_meaning","score":4,"evidence":"t42-green-part2.log and part3.log show 535 passed with exit 0, but I ran no suite myself and only re-ran the 4.3 recompute."},
+    {"axis":"scope_discipline","score":5,"evidence":"git diff d06eb55..HEAD --numstat -- harness/ shows 20 insertions and 93 deletions, all removals of the two rejected criteria plus ids that reference them."},
+    {"axis":"evidence_quality","score":5,"evidence":"The scratch recompute produced sha256 96bdbdea332dd3a4415132f7f40345f7afc06b3097f1ac957ee9e7d22249c6c1, equal to the committed admitted report."}
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "role": "review-a",
+  "track": "rigor_a_h",
+  "phase": "Phase 4: Measure separation",
+  "baseline_sha": "1ab192765e312d094fb33283e3ac204ac672518e",
+  "phase_base_sha": "d06eb55b735dcee838a272d128427faf51950081",
+  "role_base_sha": "1ab192765e312d094fb33283e3ac204ac672518e",
+  "audited_head_sha": "1ab192765e312d094fb33283e3ac204ac672518e",
+  "status": "pass",
+  "summary": "The admission table has five candidates and six evidence columns. Admit F.return-race, G.body-shape and E.return-retry. Reject D.history-rows and C.current-store under FR-3 condition 6. Accept the existing F.return-not-on-loan mismatch as a timing-sensitive display defect. The full-set sweep passes FR-5. Green must recompute the gate on the admitted set.",
+  "blocking_findings": [],
+  "nonblocking_findings": [],
+  "evidence": [
+    "Entry and final HEAD equal 1ab192765e312d094fb33283e3ac204ac672518e. The Phase 4 boundary is the Phase 3 checkpoint d06eb55, before task 4.1 opened in e626180.",
+    "The Phase 4 diff adds the sweep log, report and Green role log, and updates the plan. It changes no code, exported symbol, contract test or registry. git diff --check passes.",
+    "The task 4.1 log and JSON have identical SWEEP lines: 49 RUN, 1 REPRO, 5 CRITERION, 1 GATE, 1 FRONTIER, 168 DOMAIN. No SKIP occurs. The manifest and report run identities match.",
+    "The two NFR10.CLEAR timestamps are on Wednesday, 2:32:10 apart. The exact strategy assertion passes. The current hash of all 49 stored score/provenance pairs equals the plan's CORPUS_SHA b578e1d47fad51d8116cab09cd5f4ec22872844a1de518c66837ed519c481ed1.",
+    "The two remediation control batches list five calibrated controls with empty collateral, no missing or unexpected failures, and only their own expected raw failures. The final race batches and final acceptance D/C batches confirm the later test changes.",
+    "The ten historical reference grades all have valid=true, total=100 and every candidate true. Both final race reference grades also pass. The ten current adversarial overlays pass all candidates.",
+    "The change and bugfix clean canaries have valid=true, total=100 and the correct track. All 13 bug-verification reports linked by verify-bugs-all-2.log have passed=true. The three necessary candidate collateral entries are in harness/bugfix/registry.ts:39,61,83.",
+    "SWEEP.CRITERION lines 52-56 match the report: 23, 13, 4, 24 and 7 failures out of 49. Every candidate satisfies AC-6. The table makes the separate fairness decisions from the raw errors.",
+    "D.history-rows fails condition 6: sweep-a-qwen3-6-plus-2026w37 e2e.log:486-509 reports one parsed row instead of two. Its page.tsx:68-81 adds a Returned: date label to the correct status, and _scenario.ts:174-181 rejects the extra token.",
+    "C.current-store fails condition 6: sweep-a-glm-5-3-flash-2026w38 e2e.log:325-348 reports a missing detail Available label before either mutation. The detail correctly switches the form without a badge, and the catalogue reads the current loans. The fixture requires a badge only on ItemCard.",
+    "F.return-race raw failures concern the missing stated error or required initial Return control. G.body-shape raw failures are all POST null with status 500 or 501. E.return-retry raw failures concern the stated error or initial Return control.",
+    "The existing reproduction mismatch changes F.return-not-on-loan from passed (2162 ms) to failed (6412 ms). The stored and sweep action, form and detail files have identical hashes. The candidate refreshes before return and after rejection, and the detail unmounts the return form when the loan closes.",
+    "The mismatch run was already unsaturated, so the mismatch cannot change the saturated set. The accepted reason does not change any FR-3 condition. The reproduction rate is 48/49 = 0.9796 and exceeds 0.9000.",
+    "Review B on 17425a0 confirms the sweep's read-only overlay path and isolation. The Phase 4 diff has no harness change since that review.",
+    "The table at measure/runs/rigor_a_h/admission-table-1ab1927.md has exactly five rows and six condition cells per row. The check reports 28 passes and two failures, both on condition 6. The final line is ADMITTED=F.return-race,G.body-shape,E.return-retry."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git log -8 --oneline; git rev-parse d06eb55 — exact HEAD and phase boundary",
+    "git diff --stat d06eb55..HEAD; git diff d06eb55..HEAD -- measure/tracks/rigor_a_h/plan.md; git diff --check d06eb55..HEAD; git diff d06eb55..HEAD -- harness/ SCORING.md — records only, no whitespace errors or harness change",
+    "Python read-only check of sweep.log, sweep report, corpus.json and stored score/provenance files — identical SWEEP lines, 49 manifest identities, NFR10.PASS, CORPUS_SHA=b578e1d47fad51d8116cab09cd5f4ec22872844a1de518c66837ed519c481ed1",
+    "Python and jq read-only review of the remediation, final race and final acceptance control batches and individual control-verification reports — each control passes with only its own expected failure",
+    "Python read-only review of five reference and five reference-variant canaries, two final race canaries, change and bugfix canaries, and 13 bug-verification reports — all expected results confirmed",
+    "Python read-only extraction of every failed candidate's raw API/browser assertion; rg and line-numbered reads of the matching stored candidate code and fixture spec — two condition 6 counterexamples confirmed",
+    "Python SHA-256 and Playwright raw report comparison of the minimax stored and sweep action, form and detail artifacts — identical source hashes, stored passed and sweep failed",
+    "Python admission table structure assertion — ADMISSION_TABLE rows=5 conditions=6 cells=30 pass=28 fail=2; final ADMITTED line matches decision",
+    "git rev-parse HEAD; git status --short — HEAD unchanged and no tracked changes"
+  ],
+  "changed_files": [
+    "measure/runs/rigor_a_h/jr-green-b91d1f5.log",
+    "measure/runs/rigor_a_h/sweep-report/rigor-sweep-2026-12-02.json",
+    "measure/runs/rigor_a_h/sweep.log",
+    "measure/tracks/rigor_a_h/plan.md"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis": "correctness", "score": 5, "evidence": "The table separates admissible criteria from two concrete exclusion counterexamples in the sweep raw reports."},
+    {"axis": "test_meaning", "score": 4, "evidence": "Control-verification reports prove sensitivity; the corpus reveals two gaps in the ten fairness variants."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "git diff d06eb55..HEAD changes only four planned record files."},
+    {"axis": "evidence_quality", "score": 5, "evidence": "All 30 table cells cite specific control batches, canary runs, raw reports, or SWEEP lines."}
+  ]
+}

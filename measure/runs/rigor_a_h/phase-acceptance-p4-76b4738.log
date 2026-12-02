@@ -1,0 +1,12 @@
+MEASURE_AGENT_RESULT
+role: phase-acceptance
+status: complete
+track: rigor_a_h
+phase: Phase 4: Measure separation
+commits: none
+tests_run: heavy-run verify-bugs.ts --id x3 (BUG-fn-status-precedence, BUG-fn-history-order, BUG-fn-contract-400) VB_EXIT:0 3 PASS; heavy-run canaries reference-variant p4a1-5 and reference p4a1 each exit 0 TOTAL 100; heavy-run change-p4a and bugfix-p4a each exit 0 TOTAL 100; read-only NFR10_VERIFY NFR10.PASS, CORPUS_SHA b578e1d4 match, SCORING_CHECK pass, independent gate and 168 SWEEP.DOMAIN recompute match, SWEEP grammar 0 failures
+files_changed: measure/runs/rigor_a_h/phase-acceptance-p4-76b4738.json, measure/runs/rigor_a_h/phase-acceptance-p4-76b4738.log
+plan_updates: none (gate-only role); record commit needed for PA-1 to PA-5 and PA-7, see handoff
+known_failures: none; blocking_findings is empty; 8 nonblocking Nits PA-1 to PA-8 are in the result JSON
+handoff: PASS on HEAD 76b4738 with retry_recommendation none. No Nit blocks acceptance. Reason: each Nit is plan text, an evidence location, or a forward note, and none changes a delivered result. I re-checked every figure the Nits touch. Record commit, in one pass: (1) plan.md:459 cite sweep-admitted.log (PA-1); (2) plan.md:366 drop the pinned count 13 PASS (PA-2); (3) plan.md:382-384 say Red edits are limited to the FR-3 removal (PA-3); (4) copy /tmp/opencode/sweep-admitted.mts (sha256 226dbc860ac4f24ac4f9c526a54196c600e2c89a08f5c55cd09030f74bd8f50f) into measure/runs/rigor_a_h/ and cite path and sha256 in task 4.3 (PA-4); (5) git add -f the untracked artifacts, including admission-table-1ab1927.md, review-a-admission-1ab1927.json, review-a-p4-76b4738.*, review-b-p4-76b4738.*, adversarial-76b4738.*, and phase-acceptance-p4-76b4738.* (PA-5); (6) for task 5.2 and FR-6, use base 0ec436b for the score-calculation.ts diff, because e449c63 prints 79 lines from main commit 36ba742 (PA-7); (7) set the next marker after Phase 4 per the owner wait on D1 and D2 (PA-8); (8) route PA-6, the empty-input sourceHash fields of the sweep report, to measure/tech-debt.md. The record commit changes only plan.md and measure/runs/, so the evidence stays valid for HEAD 76b4738. FR-3 conditions 2 to 4 were re-graded fresh at HEAD because the earlier variant, change, and bugfix canaries predate four F.return-race test edits. Run directories runs/canary-rigor-*-p4a*, runs/bug-adhoc-mx63*, and runs/tmp-accept are gitignored and need no commit. D1 stays open. D2 opens (SWEEP.FRONTIER runs=8 saturated_after=8); I decided neither. Facts changed: none.
+END_MEASURE_AGENT_RESULT
