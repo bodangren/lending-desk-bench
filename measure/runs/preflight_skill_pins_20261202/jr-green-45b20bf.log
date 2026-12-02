@@ -1,0 +1,25 @@
+MEASURE_AGENT_RESULT
+role: green
+track: preflight_skill_pins_20261202
+phase: Phase 1
+task: 1.3 remediation round 1
+status: pass
+phase_base_sha: 04a22e47a3a62ae8185be51d280963806f89dd1f
+role_base_sha: 9fd5fdb0fe11bb18bf245f9efe47ebf2d2f95be7
+red_commit: 415d970b26a943ff6eb4823e1f34ddf3448e05e5
+fix_commit: 45b20bf1b1d68191cc644d9758f9d01efe76cc7d
+plan_commit: c34fca9d476cc72a33d350ed8618612043556436
+head_before_evidence_log_commit: c34fca9d476cc72a33d350ed8618612043556436
+fixed: F1 rejects any pin key set that differs from the five ordered arm-B ids
+fixed: F4 prints the hash error message after the skill drift line
+review_disposition: F2 is not a defect; the Red log confirms the check precedes credential export and snapshot creation
+red_test_command: cd harness && BENCH_META=1 npx vitest run tests/meta/skill-pins.test.ts --maxWorkers=1
+red_result_before_fix: Test Files 1 failed; Tests 4 failed and 20 passed (24)
+inner_loop: exit 0; Test Files 7 passed; Tests 211 passed (211)
+gate1: exit 0; Test Files 1 passed; Tests 24 passed (24); measure/runs/preflight_skill_pins_20261202/green-r2-part1.log
+gate2: exit 0; Test Files 43 passed; Tests 517 passed (517); measure/runs/preflight_skill_pins_20261202/green-r2-part2.log
+gate3: exit 0; Test Files 43 passed; Tests 517 passed (517); measure/runs/preflight_skill_pins_20261202/green-r2-part3.log
+red_test_immutability: harness/tests/meta/skill-pins.test.ts was not edited
+new_files: measure/runs/preflight_skill_pins_20261202/green-r2-part1.log; green-r2-part2.log; green-r2-part3.log; jr-green-45b20bf.log
+handoff: Review A on Green remediation HEAD c34fca9d476cc72a33d350ed8618612043556436
+END_MEASURE_AGENT_RESULT

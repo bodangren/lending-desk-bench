@@ -1,0 +1,33 @@
+
+ RUN  v5.1.2 /home/daniebo/Desktop/lending-desk-bench/harness
+
+ ✓ tests/meta/skill-pins.test.ts (24 tests) 34489ms
+   ✓ arm-B skill pin preflight (24)
+     ✓ default pin table (3)
+       ✓ run.sh reads the default table when BENCH_SKILL_PINS is unset: a fake skill tree is drift 1515ms
+     ✓ missing folder (1)
+       ✓ a missing skill folder stops run.sh before any agent or grade step and names the folder 1404ms
+     ✓ drifted folder (4)
+       ✓ a changed SKILL.md in next-best-practices stops run.sh before any agent or grade step and names the folder 1368ms
+       ✓ a changed nested file in measure stops run.sh before any agent or grade step and names the folder 1325ms
+       ✓ an added file in vercel-react-best-practices stops run.sh before any agent or grade step and names the folder 1449ms
+       ✓ a removed nested file in vercel-composition-patterns stops run.sh before any agent or grade step and names the folder 1441ms
+     ✓ review findings F1-F4 (remediation round 1) (4)
+       ✓ F1: a pin table with an extra id (tree hash over the five) stops run.sh with the invalid-table message 1417ms
+       ✓ F1: a pin table with an extra id and a self-consistent six-id tree hash also stops with the invalid-table message 1403ms
+       ✓ F4: a symlink in a skill folder prints the hash error text (symlink) in addition to the drift line 1390ms
+     ✓ GUARD cases for F2: the stop comes before the credential export and the skill snapshot (pass before this round) (3)
+       ✓ GUARD F2: a missing folder leaves no credential call and no skill snapshot 1422ms
+       ✓ GUARD F2: a drifted folder leaves no credential call and no skill snapshot 1470ms
+       ✓ GUARD F2: a matching set does reach the credential export and the snapshot (the observables are live) 5950ms
+     ✓ GUARD cases (pass before Green by design) (2)
+       ✓ GUARD: a matching skill set raises no pin message and the run reaches the agent container 6186ms
+       ✓ GUARD: arm A does not check skills, even with an empty skill root and a stale pin table 6698ms
+
+ Test Files  1 passed (1)
+      Tests  24 passed (24)
+   Start at  01:14:15
+   Duration  35.08s (tests 99%, import 1%)
+
+JSON report written to /home/daniebo/Desktop/lending-desk-bench/harness/results.json
+PIPESTATUS[0]=0
