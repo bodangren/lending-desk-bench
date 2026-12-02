@@ -1,0 +1,23 @@
+MEASURE_AGENT_RESULT
+role: green
+track: rigor_a_h
+phase: Phase 4 task 4.1 corpus sweep
+phase_base_sha: 725db8b4d81e883bc2ac082869b6ae9622c3e9e3
+role_base_sha: d06eb55b735dcee838a272d128427faf51950081
+final_head: b91d1f5d3f48cdee05cb046d608cf46706157f3d
+status: done
+tasks_closed: 4.1 with evidence commit 0fdb417 and plan commit b91d1f5
+tasks_blocked: none
+corpus_sha_before: b578e1d47fad51d8116cab09cd5f4ec22872844a1de518c66837ed519c481ed1
+corpus_sha_after: b578e1d47fad51d8116cab09cd5f4ec22872844a1de518c66837ed519c481ed1
+sweep_gate: SWEEP.GATE saturated=22 saturated_after=16 levels=4 models_lowered=3 repro_rate=0.9796 verdict=pass
+sweep_frontier: SWEEP.FRONTIER runs=8 saturated_after=8
+sweep_repro: SWEEP.REPRO match=48 total=49 mismatches=a-minimax-m2-7-2026w37:F.return-not-on-loan
+line_counts: RUN=49 REPRO=1 CRITERION=5 GATE=1 FRONTIER=1 DOMAIN=168 SKIP=0
+nfr10_verify: NFR10.PASS
+report: measure/runs/rigor_a_h/sweep-report/rigor-sweep-2026-12-02.json
+new_files: measure/runs/rigor_a_h/sweep.log measure/runs/rigor_a_h/sweep-report/rigor-sweep-2026-12-02.json
+attempts: attempt 1 load-held past the 5400 s limit with partial grades and no summary; attempt 2 stopped by orchestrator order before grading (SIGTERM, process group only); attempt 3 with HEAVY_RUN_TIMEOUT_S=14400 exited 0
+commits: e626180 open 4.1 and re-record CORPUS_SHA; 0fdb417 sweep evidence; b91d1f5 close 4.1
+handoff: 4.1 is [x]. All 49 SWEEP.RUN lines, one SWEEP.GATE with verdict pass, and FRONTIER 8 of 8 saturated, so D2 opens for task 4.4. One REPRO mismatch (a-minimax-m2-7-2026w37 F.return-not-on-loan) goes to Review A in task 4.2. Task 4.2 was not started. No code, test, corpus, or stored run changed. Main is untouched.
+END_MEASURE_AGENT_RESULT
