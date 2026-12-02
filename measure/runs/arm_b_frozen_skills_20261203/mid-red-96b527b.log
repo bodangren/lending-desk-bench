@@ -1,0 +1,27 @@
+Red run, fix round 1, track arm_b_frozen_skills_20261203, task 2.1 (Review A F1/F2).
+Command (through heavy-run.sh, exit 1 as expected):
+  cd harness && BENCH_META=1 npx vitest run tests/meta/arm-b-frozen-skills.test.ts --maxWorkers=1
+Test file: harness/tests/meta/arm-b-frozen-skills.test.ts (commit 96b527b). Cases only added.
+
+Failing case at HEAD a60c085:
+ E harness/env.sh, sourced with BENCH_SKILL_ROOT and _BENCH_ENV_LOADED unset, resolves a root that checkSkillPins accepts
+   -> env.sh resolves /home/daniebo/.agents/skills (the live folder, set by the untracked .env.local);
+      checkSkillPins returns false with "arm-B skill drifted from pin: measure".
+   The case reads the real repo .env and .env.local on purpose. It prints only BENCH_SKILL_ROOT.
+
+Cases A, B, C, D and the D GUARD all pass at HEAD, as before.
+
+MEASURE_AGENT_RESULT
+role: red
+track: arm_b_frozen_skills_20261203
+phase: Phase 2
+task: 2.1 fix round 1
+baseline_sha: 135014618715de4acb0969e4ac244cf1fb2bfb99
+role_base_sha: a60c085a547ac8c54973816e6ef38c1873b8100b
+head: 96b527be4387301212b27e95a858c18d3f178ab2
+commits: 96b527be4387301212b27e95a858c18d3f178ab2
+tests: harness/tests/meta/arm-b-frozen-skills.test.ts
+files: harness/tests/meta/arm-b-frozen-skills.test.ts, measure/tracks/arm_b_frozen_skills_20261203/plan.md
+remaining_failures: E (1 expected Red failure)
+status: done
+END_MEASURE_AGENT_RESULT
