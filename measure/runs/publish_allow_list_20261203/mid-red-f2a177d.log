@@ -1,0 +1,68 @@
+Red run, track publish_allow_list_20261203, phase Phase 1, task 1.1.
+Command (through heavy-run.sh, exit 1 as expected):
+  cd harness && TMPDIR=/home/daniebo/Desktop/lending-desk-bench/.tmp/publish-red BENCH_META=1 npx vitest run schedule-tests/publish-allow-list.test.ts --maxWorkers=1
+Test file: harness/schedule-tests/publish-allow-list.test.ts (commit f2a177d). Cases only added.
+
+The job script was never run. The tests extract the config block and the functions of
+harness/cron-daily.sh with awk. They then run those functions on a throwaway git repo
+under .tmp/publish-red. The extraction keeps every top-level assignment and every
+function of the job script.
+
+Failing case A1 the allow check accepts the bugfix data and a new model page:
+  publish: path outside the allowlist: docs/assets/data/bugfix.json
+  The allow-list of harness/cron-daily.sh holds no bugfix data and no model page.
+  The commit of the daily job changes docs/assets/data/bugfix.json and adds
+  docs/models/new-model-2-1.html. The check refuses that commit.
+
+Failing case B1 the publish path set holds the bugfix data and the model pages, and
+drops the ingest paths:
+  harness/cron-daily.sh must define the shell function publication_path_set
+  The publish path set is inline code at the lines 1141 to 1154 of harness/cron-daily.sh.
+  There is no shell function of that name.
+
+Failing case B2 the publish path set holds the ingest paths when the ingest publishes:
+  same reason as B1.
+
+Failing case C1 a commit built from the publish path set of a new board model passes
+the allow check:
+  same reason as B1.
+
+Guard cases at HEAD. They pass now and must keep passing after Green.
+  A2 the allow check rejects a path outside the site: notes/old.txt stays out.
+     This guard holds the current behavior.
+  A3 the allow check rejects a model page in a sub folder: docs/models/sub/x.html
+     stays out. This guard holds the new model page rule narrow.
+  A4 the allow check rejects a model file that is not a page: docs/models/x.js stays
+     out. This guard holds the new model page rule narrow.
+  A5 the allow check rejects a model page with an empty model id: docs/models/.html
+     stays out. This guard holds the new model page rule narrow.
+  A6 the allow check rejects a path with a parent step: docs/models/../secret.html
+     stays out. This guard holds the new model page rule narrow.
+  A7 the allow check rejects a site page outside the allow-list: docs/other.html stays
+     out. This guard holds the current behavior.
+
+Mutation proof for the guard cases. The edit was local and reverted. It is not in git.
+  A local rule that allowed any docs/models/*.html path made A3, A5 and A6 fail.
+  A strict model id rule keeps them passing. harness/cron-daily.sh is at 0182def.
+
+Reachability proof for the failing cases. The edit was local and reverted. It is not
+in git.
+  A local implementation that added docs/assets/data/bugfix.json to PUBLISH_ALLOW,
+  added a model page rule to the allow check, and added the shell function
+  publication_path_set made every case pass. harness/cron-daily.sh is at 0182def.
+
+MEASURE_AGENT_RESULT
+role: red
+track: publish_allow_list_20261203
+phase: Phase 1
+task: 1.1
+baseline_sha: 0182defabcb471838b75a34731c979b47b2f6d4b
+role_base_sha: 0182defabcb471838b75a34731c979b47b2f6d4b
+head: f2a177d578c6b3da1323bee13bc6111b3d50d098
+commits: f2a177d578c6b3da1323bee13bc6111b3d50d098
+red_test_command: cd harness && TMPDIR=/home/daniebo/Desktop/lending-desk-bench/.tmp/publish-red BENCH_META=1 npx vitest run schedule-tests/publish-allow-list.test.ts --maxWorkers=1
+tests: harness/schedule-tests/publish-allow-list.test.ts
+files: harness/schedule-tests/publish-allow-list.test.ts, measure/tracks/publish_allow_list_20261203/plan.md, measure/runs/publish_allow_list_20261203/mid-red-f2a177d.log
+remaining_failures: A1, B1, B2, C1 (4 expected Red failures)
+status: done
+END_MEASURE_AGENT_RESULT
