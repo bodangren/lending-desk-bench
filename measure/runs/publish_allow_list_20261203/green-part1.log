@@ -1,0 +1,55 @@
+
+ RUN  v5.1.2 /home/daniebo/Desktop/lending-desk-bench/harness
+
+stdout | schedule-tests/publish-allow-list.test.ts > publish allow-list > A1 the allow check accepts the bugfix data and a new model page
+=== A1 the allow check accepts the bugfix data and a new model page ===
+
+stdout | schedule-tests/publish-allow-list.test.ts > publish allow-list > A2 the allow check rejects a path outside the site (guard)
+=== A2 the allow check rejects a path outside the site (guard) ===
+
+stdout | schedule-tests/publish-allow-list.test.ts > publish allow-list > A3 the allow check rejects a model page in a sub folder
+=== A3 the allow check rejects a model page in a sub folder ===
+
+stdout | schedule-tests/publish-allow-list.test.ts > publish allow-list > A4 the allow check rejects a model file that is not a page
+=== A4 the allow check rejects a model file that is not a page ===
+
+stdout | schedule-tests/publish-allow-list.test.ts > publish allow-list > A5 the allow check rejects a model page with an empty model id
+=== A5 the allow check rejects a model page with an empty model id ===
+
+stdout | schedule-tests/publish-allow-list.test.ts > publish allow-list > A6 the allow check rejects a path with a parent step
+=== A6 the allow check rejects a path with a parent step ===
+
+stdout | schedule-tests/publish-allow-list.test.ts > publish allow-list > A7 the allow check rejects a site page outside the allow-list (guard)
+=== A7 the allow check rejects a site page outside the allow-list (guard) ===
+
+stdout | schedule-tests/publish-allow-list.test.ts > publish allow-list > B1 the publish path set holds the bugfix data and the model pages, and drops the ingest paths
+=== B1 the publish path set holds the bugfix data and the model pages, and drops the ingest paths ===
+
+stdout | schedule-tests/publish-allow-list.test.ts > publish allow-list > B2 the publish path set holds the ingest paths when the ingest publishes
+=== B2 the publish path set holds the ingest paths when the ingest publishes ===
+
+stdout | schedule-tests/publish-allow-list.test.ts > publish allow-list > C1 a commit built from the publish path set of a new board model passes the allow check
+=== C1 a commit built from the publish path set of a new board model passes the allow check ===
+
+stdout | schedule-tests/publish-allow-list.test.ts
+PASS: A1 the allow check accepts the bugfix data and a new model page
+PASS: A2 the allow check rejects a path outside the site (guard)
+PASS: A3 the allow check rejects a model page in a sub folder
+PASS: A4 the allow check rejects a model file that is not a page
+PASS: A5 the allow check rejects a model page with an empty model id
+PASS: A6 the allow check rejects a path with a parent step
+PASS: A7 the allow check rejects a site page outside the allow-list (guard)
+PASS: B1 the publish path set holds the bugfix data and the model pages, and drops the ingest paths
+PASS: B2 the publish path set holds the ingest paths when the ingest publishes
+PASS: C1 a commit built from the publish path set of a new board model passes the allow check
+=== Total: 10 checks (PASS=10, FAIL=0) ===
+
+ ✓ schedule-tests/publish-allow-list.test.ts (10 tests) 921ms
+
+ Test Files  1 passed (1)
+      Tests  10 passed (10)
+   Start at  04:53:30
+   Duration  1.09s (tests 97%, import 2%, worker 1%, transform 1%)
+
+JSON report written to /home/daniebo/Desktop/lending-desk-bench/harness/results.json
+PIPESTATUS=0 0

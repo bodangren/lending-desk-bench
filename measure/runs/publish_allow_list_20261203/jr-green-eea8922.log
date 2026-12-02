@@ -1,0 +1,21 @@
+MEASURE_AGENT_RESULT
+role: jr-green
+track: publish_allow_list_20261203
+phase: Phase 1
+task: 1.2
+status: done
+phase_base_sha: 0182defabcb471838b75a34731c979b47b2f6d4b
+role_base_sha: 6567d623b5c3c4014a8e0beffca7820ad26f7b8d
+implementation_sha: eea89228c82c388e852036320d36a38c111687b4
+files_changed: harness/cron-daily.sh
+new_files: none in the repo; logs in measure/runs/publish_allow_list_20261203/ (green-part1.log, green-part1b.log, green-part1b-longtmp.log, green-part2.log, green-part3.log, dry-publish.log)
+tasks_x: 1.2 (eea8922)
+tasks_b: none
+red_command: cd harness && TMPDIR=.tmp/publish-red BENCH_META=1 npx vitest run schedule-tests/publish-allow-list.test.ts --maxWorkers=1
+red_result: Test Files 1 passed (1); Tests 10 passed (10); PIPESTATUS=0 0
+part1b: daily-schedule.test.ts Tests 1 failed | 117 passed (118); PIPESTATUS=1 0; the failure 6.4.2 (batch.sh scrub list, REPS_DOCS_AND_OPS) also fails at 0182def
+part2: test:meta:logic Test Files 44 passed; Tests 528 passed; PIPESTATUS=0 0
+part3: BENCH_TRACK=change test:meta:logic Test Files 44 passed; Tests 528 passed; PIPESTATUS=0 0
+dry_publish: allow result ALLOWED; 30 paths incl. docs/assets/data/bugfix.json and 27 docs/models pages; no push; job not run
+handoff: Review A may read cron-daily.sh publication_model_page, publication_path_set, publication_paths_allowed, and the main flow near BENCH_PATHS. Case 6.4.2 needs its own fix track.
+END_MEASURE_AGENT_RESULT
