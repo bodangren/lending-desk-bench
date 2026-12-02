@@ -4,8 +4,9 @@ Purpose: the live `measure` and `build-graph` folders in `~/.agents/skills` chan
 
 ## Phase 1
 
-- [~] 1.1 Red: meta tests for the default skill root, the vendored folders against the pins, one id list, and the snapshot check.
-- [ ] 1.2 Green: vendor the five folders at their pinned content, default `BENCH_SKILL_ROOT` in `run.sh`, one exported id list (F5), the snapshot check (F6), a dry preflight that passes the pin check, and the full meta suite.
+- [x] 1.1 Red: meta tests for the default skill root, the vendored folders against the pins, one id list, and the snapshot check. 6948db1
+  - Result: the new cases fail for the expected reasons and the GUARD case passes. Log: `measure/runs/arm_b_frozen_skills_20261203/mid-red-6948db1.log`. Command: `cd harness && BENCH_META=1 npx vitest run tests/meta/arm-b-frozen-skills.test.ts --maxWorkers=1`.
+- [~] 1.2 Green: vendor the five folders at their pinned content, default `BENCH_SKILL_ROOT` in `run.sh`, one exported id list (F5), the snapshot check (F6), a dry preflight that passes the pin check, and the full meta suite.
 
 ## Phase 2
 
