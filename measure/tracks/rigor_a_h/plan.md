@@ -345,11 +345,11 @@ Run in the worktree. No model call.
   - Result: the report is `measure/runs/rigor_a_h/sweep-report/rigor-sweep-2026-12-02.json` (committed in `0fdb417`). `NFR10_VERIFY` prints `NFR10.PASS`.
   - Verify: the output has 49 `SWEEP.RUN` lines, one `SWEEP.REPRO` line, 5 `SWEEP.CRITERION` lines, one `SWEEP.GATE` line, one `SWEEP.FRONTIER` line, and 168 `SWEEP.DOMAIN` lines. `CORPUS_SHA` in `main` equals the value of task 1.2.
   - Verify: `NFR10_VERIFY measure/runs/rigor_a_h/sweep.log` prints `NFR10.PASS`.
-- [b] 4.2 Admission table (spec FR-3). Write one row for each candidate and
+- [~] 4.2 Admission table (spec FR-3). Write one row for each candidate and
   one column for each condition, with evidence. Remove each rejected
   criterion, its test, its derivation, and its control. Remove its id from
   the constant of test strategy section 3.1. Record the line
-  `ADMITTED=<id,...>` in this task for `EXPORT_CHECK`. — deferred:review-a
+  `ADMITTED=<id,...>` in this task for `EXPORT_CHECK`.
   - Verify: the table holds 5 rows and 6 condition columns, and each cell names its evidence. `GREEN_TEST_COMMAND` exits 0 after the removals.
   - Verify: the `ADMITTED` ids equal the inventory constant of test strategy section 3.1.
 - [b] 4.3 Gate (spec FR-5). Run the sweep summary again on the admitted set.
