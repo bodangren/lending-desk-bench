@@ -10,10 +10,11 @@ Purpose: the daily publish allow-list (`PUBLISH_ALLOW` in `harness/cron-daily.sh
   - Result: `PUBLISH_ALLOW` gains `docs/assets/data/bugfix.json`. The new function `publication_model_page` accepts `docs/models/<id>.html` for one safe segment. The new function `publication_path_set` builds the publish set, and the main flow uses it. Red file: 10 of 10 pass. Log: `measure/runs/publish_allow_list_20261203/green-part1.log`.
   - Result: dry publish with no push: the allow check returned ALLOWED for a 30-path set (`bugfix.json` and 27 model pages). Log: `measure/runs/publish_allow_list_20261203/dry-publish.log`. The job itself did not run.
   - Result: `npm run test:meta:logic` and `BENCH_TRACK=change npm run test:meta:logic` both pass (44 files, 528 tests each). Logs: `green-part2.log`, `green-part3.log` in the same folder.
-  - Known failure, not caused by this track: `daily-schedule.test.ts` case 6.4.2 (a `batch.sh` scrub list that lacks `REPS_DOCS_AND_OPS`) fails at the phase base `0182def` too. Result with a short `TMPDIR`: 117 of 118 pass (`green-part1b.log`). The first run with the long `TMPDIR` also failed case 12.6 on a socket path that was too long (`green-part1b-longtmp.log`).
+  - Known failure, not caused by this track: `daily-schedule.test.ts` case 6.4.2 fails at the phase base `0182def` too. The expected scrub line in the test lacks `-u REPS_DOCS_AND_OPS`. `harness/batch.sh` already holds it, so the test is stale and `batch.sh` is right. With a short `TMPDIR` this is the only failure (`green-part1b.log`, `green-r2-part1b.log`). The first run with the long `TMPDIR` also failed case 12.6 on a socket path that was too long (`green-part1b-longtmp.log`).
 
 ## Phase 2
 
 - [~] 2.1 Review A: one review pass on the Green HEAD, with one fix round at most.
   - Fix round 1: Review A F1-F3 (review-a-6347b21.json); Red 9a9e468.
+  - Green fix round 1: 5857633; F1 and F2 fixed; F3 corrected; dry-publish-r2.log; logs green-r2-part1..3.log.
 - [ ] 2.2 Close the 2026-12-02 tech-debt line with the commits, archive the card, and push main.
