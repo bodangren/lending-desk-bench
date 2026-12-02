@@ -12,4 +12,5 @@ Purpose: `run.sh` checks only that each arm-B `SKILL.md` exists (`harness/run.sh
   - Result: live-folder differences: `measure` and `build-graph`; see Green role log for hashes.
 - [~] 1.3 Review A: one review pass on the Green HEAD.
   - Remediation round 1: Review A findings F1-F4 (review-a-611e193.json); Red 415d970; F5 and F6 go to tech-debt.md at close.
+  - Green round 1: 45b20bf; F1 and F4 fixed; F2 not a defect (Red log mid-red-415d970.log); logs green-r2-part1..3.log.
 - [ ] 1.4 Close the tech-debt entry with the commit, and archive the card.
