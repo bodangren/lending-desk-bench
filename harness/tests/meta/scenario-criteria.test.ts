@@ -20,8 +20,6 @@ const HARNESS = resolve(import.meta.dirname, "../..");
 const SCENARIO_INVENTORY = [
   { id: "F.return-race", source: "interleaving", testFile: "e2e/scenarios.spec.ts" },
   { id: "G.body-shape", source: "robustness", testFile: "api/loans.test.ts" },
-  { id: "D.history-rows", source: "sequence", testFile: "e2e/scenarios.spec.ts" },
-  { id: "C.current-store", source: "sequence", testFile: "e2e/scenarios.spec.ts" },
   { id: "E.return-retry", source: "sequence", testFile: "e2e/scenarios.spec.ts" },
 ] as const;
 

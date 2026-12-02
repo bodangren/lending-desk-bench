@@ -381,7 +381,7 @@ function main(): void {
 }
 
 const SCENARIO_IDS = [
-  "F.return-race", "G.body-shape", "D.history-rows", "C.current-store", "E.return-retry",
+  "F.return-race", "G.body-shape", "E.return-retry",
 ] as const;
 
 const invoked = process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url);

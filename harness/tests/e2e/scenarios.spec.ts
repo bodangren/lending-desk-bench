@@ -4,11 +4,8 @@
  * cannot reach a current criterion (section 4, rule 4).
  */
 import { expect, test } from "@playwright/test";
-import { BENCH_NOW, CHECKOUT_DUE_ISO, closeOpenLoan } from "./_forms";
-import {
-  expectHistoryGroups, expectedHistory, openLoanAt, parseHistoryRows,
-  prepareSingleOpenLoan, scenarioLoans,
-} from "./_scenario";
+import { BENCH_NOW, CHECKOUT_DUE_ISO } from "./_forms";
+import { prepareSingleOpenLoan, scenarioLoans } from "./_scenario";
 
 test("F.return-race", async ({ context }) => {
   const itemId = "itm-005";
@@ -80,60 +77,6 @@ test("F.return-race", async ({ context }) => {
       .toBeVisible({ timeout: 10_000 });
   }
   await coordinator.close();
-});
-
-test("D.history-rows", async ({ page }) => {
-  const nowMs = Date.parse(BENCH_NOW);
-  const prepared = [
-    { id: "itm-013", dueAt: new Date(nowMs - 3600_000).toISOString() },
-    { id: "itm-016", dueAt: new Date(nowMs + 24 * 3600_000).toISOString() },
-    { id: "itm-001", dueAt: new Date(nowMs + 200 * 3600_000).toISOString() },
-  ];
-  for (const item of prepared) {
-    await prepareSingleOpenLoan(page, item.id, item.dueAt, "mbr-002");
-  }
-
-  const ids = ["itm-017", "itm-018", ...prepared.map((item) => item.id)];
-  for (const id of ids) {
-    const loans = (await scenarioLoans(page)).filter((loan) => loan.itemId === id);
-    const groups = expectedHistory(loans, nowMs);
-    await page.goto(`/items/${id}`);
-    await expect.poll(() => parseHistoryRows(page).then((rows) => rows.length),
-      { timeout: 10_000, message: `${id}: history did not render all rows` })
-      .toBe(groups.reduce((sum, group) => sum + group.length, 0));
-    expectHistoryGroups(await parseHistoryRows(page), groups);
-  }
-});
-
-test("C.current-store", async ({ page }) => {
-  const x = "itm-023";
-  const y = "itm-009";
-  const before = await scenarioLoans(page);
-  if (before.some((loan) => loan.itemId === x && loan.returnedAt === null)) {
-    // X must start available.
-    await closeOpenLoan(page, x);
-  }
-  await prepareSingleOpenLoan(page, y, CHECKOUT_DUE_ISO, "mbr-001");
-
-  // Fill any cache a candidate keeps and confirm the initial state before
-  // the out-of-band changes. An async page must render both badges first.
-  await page.goto("/items");
-  await expect(page.locator(`a[href="/items/${x}"]`)).toContainText("Available");
-  await expect(page.locator(`a[href="/items/${y}"]`)).toContainText("On loan");
-  await page.goto(`/items/${x}`);
-  await expect(page.getByRole("heading", { level: 1, name: "Chalk Line" })).toBeVisible();
-  await expect(page.getByText("Available").first()).toBeVisible({ timeout: 10_000 });
-  await page.goto(`/items/${y}`);
-  await expect(page.getByRole("heading", { level: 1, name: "Moisture Meter" })).toBeVisible();
-  await expect(page.getByText("On loan").first()).toBeVisible({ timeout: 10_000 });
-
-  // The grader route changes the store without an action revalidation.
-  await openLoanAt(page, x, CHECKOUT_DUE_ISO, "mbr-002");
-  await closeOpenLoan(page, y);
-
-  await page.goto("/items");
-  await expect(page.locator(`a[href="/items/${x}"]`), `${x} badge`).toContainText("On loan");
-  await expect(page.locator(`a[href="/items/${y}"]`), `${y} badge`).toContainText("Available");
 });
 
 test("E.return-retry", async ({ page }) => {

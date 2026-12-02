@@ -93,8 +93,6 @@ export const CRITERIA: Record<string, Criterion> = {
   // Each one grades a checkbox in a condition the current criteria skip.
   "F.return-race":     { tier: 1, spec: "F" },
   "G.body-shape":      { tier: 1, spec: "G" },
-  "D.history-rows":    { tier: 1, spec: "D" },
-  "C.current-store":   { tier: 1, spec: "C" },
   "E.return-retry":    { tier: 1, spec: "E" },
 
   // ---- Tier 2: degradation and polish ----

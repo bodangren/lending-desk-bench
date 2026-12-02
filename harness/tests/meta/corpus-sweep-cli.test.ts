@@ -23,8 +23,8 @@ const ROOT = resolve(HARNESS, "..");
 const CLI = resolve(HARNESS, "corpus-sweep.ts");
 const TAG = `cli-${process.pid.toString(36)}-${Date.now().toString(36)}`;
 
-/** The five scenario ids, kept in sync with corpus-sweep.ts and the meta tests. */
-const SCENARIO_IDS = ["F.return-race", "G.body-shape", "D.history-rows", "C.current-store", "E.return-retry"];
+/** The admitted scenario ids, kept in sync with corpus-sweep.ts and the meta tests. */
+const SCENARIO_IDS = ["F.return-race", "G.body-shape", "E.return-retry"];
 
 type ManifestEntry = {
   run_id: string;

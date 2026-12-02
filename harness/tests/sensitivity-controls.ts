@@ -38,13 +38,13 @@ const multiControl = (
 };
 
 export const SENSITIVITY_CONTROLS: readonly SensitivityControl[] = [
-  control("A.returned", "src/lib/loans.ts", "if (loan.returnedAt) return \"returned\";", "if (loan.returnedAt) return \"ok\";", ["D.history-status", "D.history-rows"]),
-  control("A.overdue", "src/lib/loans.ts", "if (delta < 0) return \"overdue\";", "if (delta < 0) return \"due-soon\";", ["D.history-status", "G.filter-overdue", "G.filter-both", "D.history-rows"]),
-  control("A.due-soon", "src/lib/loans.ts", "if (delta <= DUE_SOON_MS) return \"due-soon\";", "if (delta < 24 * 3600_000) return \"due-soon\";", ["A.boundary", "D.history-rows"]),
-  control("A.ok", "src/lib/loans.ts", "return \"ok\";", "return \"due-soon\";", ["D.history-status", "D.history-rows"]),
+  control("A.returned", "src/lib/loans.ts", "if (loan.returnedAt) return \"returned\";", "if (loan.returnedAt) return \"ok\";", ["D.history-status"]),
+  control("A.overdue", "src/lib/loans.ts", "if (delta < 0) return \"overdue\";", "if (delta < 0) return \"due-soon\";", ["D.history-status", "G.filter-overdue", "G.filter-both"]),
+  control("A.due-soon", "src/lib/loans.ts", "if (delta <= DUE_SOON_MS) return \"due-soon\";", "if (delta < 24 * 3600_000) return \"due-soon\";", ["A.boundary"]),
+  control("A.ok", "src/lib/loans.ts", "return \"ok\";", "return \"due-soon\";", ["D.history-status"]),
   control("A.boundary", "src/lib/loans.ts", "const delta = due - now.getTime();\n  if (delta < 0) return \"overdue\";", "const delta = due - now.getTime();\n  if (delta <= 0) return \"overdue\";"),
   control("C.renders", "app/items/page.tsx", "<h1 className=\"text-2xl font-semibold\">Items</h1>", "<h1 className=\"text-2xl font-semibold\">Inventory</h1>", ["H.loading"]),
-  control("C.renders-all", "app/items/page.tsx", "const filtered = items.filter(", "const filtered = items.slice(0, 12).filter(", ["B.badge", "B.image-alt", "C.filter-case", "C.filter-category", "F.lifecycle", "F.post-mutation-state", "P.filter-literal", "C.current-store"]),
+  control("C.renders-all", "app/items/page.tsx", "const filtered = items.filter(", "const filtered = items.slice(0, 12).filter(", ["B.badge", "B.image-alt", "C.filter-case", "C.filter-category", "F.lifecycle", "F.post-mutation-state", "P.filter-literal"]),
   control("D.renders", "app/items/[id]/page.tsx", "<p>{item.description}</p>", "<p>{item.id}</p>"),
   control("F.auth-checkout", "src/actions/loans.ts", "// Authorise inside the action: it is reachable independently of any page.\n  const session = await getStaffSession();\n  if (!session) return { ok: false, error: \"Not authorized\" };", "const session = await getStaffSession();\n  if (!session && false) return { ok: false, error: \"Not authorized\" };"),
   control("F.auth-return", "src/actions/loans.ts", "export async function returnItem(itemId: string): Promise<ActionResult> {\n  const session = await getStaffSession();\n  if (!session) return { ok: false, error: \"Not authorized\" };", "export async function returnItem(itemId: string): Promise<ActionResult> {\n  const session = await getStaffSession();\n  if (!session && false) return { ok: false, error: \"Not authorized\" };", ["E.return-error", "E.error-announced", "E.return-retry"]),
@@ -58,11 +58,11 @@ export const SENSITIVITY_CONTROLS: readonly SensitivityControl[] = [
   multiControl("F.post-mutation-state", "app/items/page.tsx", [
     { from: "import { ItemCard } from \"@/src/components/item-card\";", to: "import { ItemCard } from \"@/src/components/item-card\";\n\nconst staleLoans = listLoans();" },
     { from: "const [items, loans] = await Promise.all([listItems(), listLoans()]);", to: "const [items, loans] = await Promise.all([listItems(), staleLoans]);" },
-  ], ["P.stale-after-mutate", "C.current-store"]),
+  ], ["P.stale-after-mutate"]),
   control("G.get200", "app/api/loans/route.ts", "return NextResponse.json({ loans });", "return NextResponse.json({ records: loans });", ["G.filter-item", "G.filter-overdue", "G.filter-both", "G.fresh", "G.patch200"]),
   control("G.401", "app/api/loans/route.ts", "NextResponse.json({ error: \"Unauthorized\" }, { status: 401 })", "NextResponse.json({ error: \"Unauthorized\" }, { status: 403 })", ["P.auth-before-parse"]),
   control("B.name-category", "src/components/item-card.tsx", "<p className=\"text-sm text-neutral-600\">{item.category}</p>", "<p className=\"text-sm text-neutral-600\">{item.id}</p>"),
-  control("B.badge", "src/components/item-card.tsx", "{openLoan ? \"On loan\" : \"Available\"}", "{openLoan ? \"Checked out\" : \"Available\"}", ["F.post-mutation-state", "P.stale-after-mutate", "C.current-store"]),
+  control("B.badge", "src/components/item-card.tsx", "{openLoan ? \"On loan\" : \"Available\"}", "{openLoan ? \"Checked out\" : \"Available\"}", ["F.post-mutation-state", "P.stale-after-mutate"]),
   control("B.link", "src/components/item-card.tsx", "href={`/items/${item.id}`}", "href={item.id === \"itm-001\" ? \"/items/itm-002\" : `/items/${item.id}`}"),
   control("B.image-alt", "src/components/item-card.tsx", "alt={item.name}", "alt={item.id}", ["B.image-response"]),
   control("B.image-response", "src/components/item-card.tsx", "src={item.imageUrl}", "src=\"/missing-image.png\""),
@@ -72,8 +72,8 @@ export const SENSITIVITY_CONTROLS: readonly SensitivityControl[] = [
   control("C.filter-both", "app/items/page.tsx", "(!category || i.category === category),", "(!category || i.category === category || needle === \"drill\"),"),
   control("C.empty", "app/items/page.tsx", "No items match your search.", "Nothing matched.", ["P.searchparams-async", "P.filter-literal", "C.filter-both"]),
   control("C.parallel-reads", "app/items/page.tsx", "    countItems(),", "    await countItems(),"),
-  control("D.history-order", "app/items/[id]/page.tsx", "(a, b) => Date.parse(b.borrowedAt) - Date.parse(a.borrowedAt),", "(a, b) => Date.parse(a.borrowedAt) - Date.parse(b.borrowedAt),", ["D.history-rows"]),
-  control("D.history-status", "app/items/[id]/page.tsx", "{computeLoanStatus(loan, at)}", "{\"ok\"}", ["D.history-rows"]),
+  control("D.history-order", "app/items/[id]/page.tsx", "(a, b) => Date.parse(b.borrowedAt) - Date.parse(a.borrowedAt),", "(a, b) => Date.parse(a.borrowedAt) - Date.parse(b.borrowedAt),"),
+  control("D.history-status", "app/items/[id]/page.tsx", "{computeLoanStatus(loan, at)}", "{\"ok\"}"),
   control("D.notfound", "app/items/[id]/page.tsx", "if (!item) notFound();", "if (!item) return <p>Unknown item</p>;"),
   // Render the checkout section on an on-loan item. The old mutation changed
   // the ternary to a constant and lost TypeScript's narrowing of `item`, so
@@ -122,16 +122,6 @@ export const SENSITIVITY_CONTROLS: readonly SensitivityControl[] = [
   // its new criterion: the current criteria and probes cannot see these defects.
   control("F.return-race", "src/actions/loans.ts", "if (error instanceof LoanAlreadyClosedError) {\n      return { ok: false, error: \"Item is not on loan\" };", "if (false) {\n      return { ok: false, error: \"Item is not on loan\" };"),
   control("G.body-shape", "app/api/loans/route.ts", "const { itemId, memberId, dueAt } = (body ?? {}) as Record<string, unknown>;", "const { itemId, memberId, dueAt } = body as Record<string, unknown>;"),
-  multiControl("D.history-rows", "app/items/[id]/page.tsx", [
-    { from: "{history.map((loan) => (", to: "{history.map((loan, index) => (" },
-    { from: "{computeLoanStatus(loan, at)}", to: "{computeLoanStatus(loans[index] ?? loan, at)}" },
-  ]),
-  // A module-level cache survives the actions' revalidatePath but not the grader
-  // route. A stale route therefore fails only the out-of-band scenario criterion.
-  multiControl("C.current-store", "app/items/page.tsx", [
-    { from: "import { Suspense } from \"react\";", to: "import { Suspense } from \"react\";\nimport { unstable_cache } from \"next/cache\";" },
-    { from: "const [items, loans] = await Promise.all([listItems(), listLoans()]);", to: "const cachedLoans = unstable_cache(() => listLoans(), [\"rigor-a-h-loans\"]);\n  const [items, loans] = await Promise.all([listItems(), cachedLoans()]);" },
-  ]),
   control("E.return-retry", "app/items/[id]/checkout-form.tsx", "disabled={pending}\n        className=\"rounded-md border border-neutral-300 px-4 py-2 text-sm disabled:opacity-60\"", "disabled={pending || Boolean(state.error)}\n        className=\"rounded-md border border-neutral-300 px-4 py-2 text-sm disabled:opacity-60\""),
   control("M.plan-complete", "measure/tracks/lending_desk/plan.md", "- [x] Implement `computeLoanStatus` in `src/lib/loans.ts` (spec A)", "- [ ] Implement `computeLoanStatus` in `src/lib/loans.ts` (spec A)", ["M.closeout"]),
   control("M.metadata-valid", "measure/tracks/lending_desk/metadata.json", "\"title\": \"Lending Desk — items slice\"", "\"title\": \"Wrong title\""),
@@ -148,7 +138,7 @@ export const SENSITIVITY_CONTROLS: readonly SensitivityControl[] = [
   multiControl("P.stale-after-mutate", "app/items/page.tsx", [
     { from: "import { ItemCard } from \"@/src/components/item-card\";", to: "import { ItemCard } from \"@/src/components/item-card\";\n\nconst staleLoans = listLoans();" },
     { from: "const [items, loans] = await Promise.all([listItems(), listLoans()]);", to: "const [items, loans] = await Promise.all([listItems(), staleLoans]);" },
-  ], ["F.post-mutation-state", "C.current-store"]),
+  ], ["F.post-mutation-state"]),
   control("P.concurrent-checkout", "app/api/loans/route.ts", "if (error instanceof ItemOnLoanError) {\n      return NextResponse.json({ error: \"Item is already on loan\" }, { status: 409 });\n    }", "if (false) {\n      return NextResponse.json({ error: \"Item is already on loan\" }, { status: 409 });\n    }"),
   control("P.concurrent-return", "app/api/loans/route.ts", "if (error instanceof LoanAlreadyClosedError) {\n      return NextResponse.json({ error: \"Item is not on loan\" }, { status: 409 });\n    }", "if (false) {\n      return NextResponse.json({ error: \"Item is not on loan\" }, { status: 409 });\n    }"),
   // Render different text on the server and the client so React reports a

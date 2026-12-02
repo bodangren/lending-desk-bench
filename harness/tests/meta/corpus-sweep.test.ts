@@ -42,7 +42,7 @@ import {
 const FIXTURES = resolve(import.meta.dirname, "fixtures/corpus-sweep");
 
 /** Scenario inventory, kept in sync with scenario-criteria.test.ts. */
-const SCENARIO_IDS = ["F.return-race", "G.body-shape", "D.history-rows", "C.current-store", "E.return-retry"];
+const SCENARIO_IDS = ["F.return-race", "G.body-shape", "E.return-retry"];
 
 const CLEAN_DOCTOR: DoctorReport = { ok: true, errors: 0, warnings: 0, byCategory: {}, byRule: {}, diagnostics: [] };
 
