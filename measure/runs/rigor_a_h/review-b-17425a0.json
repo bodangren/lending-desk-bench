@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "role": "review-b",
+  "track": "rigor_a_h",
+  "phase": "Phase 3: Implement (Green)",
+  "baseline_sha": "17425a0f1b37887a524ee7be0cd95bdd658b69a2",
+  "phase_base_sha": "725db8b4d81e883bc2ac082869b6ae9622c3e9e3",
+  "role_base_sha": "17425a0f1b37887a524ee7be0cd95bdd658b69a2",
+  "audited_head_sha": "17425a0f1b37887a524ee7be0cd95bdd658b69a2",
+  "security_applicability": "applicable",
+  "status": "pass",
+  "summary": "The corpus sweep grades stored model code through the same run.sh and grade.sh pipeline as every grade, with no new network or file access: AGENT_SKIP=1 never stages credentials or starts the agent container, grade.sh writes only under runs/$RUN_ID, and curl targets only 127.0.0.1. The corpus stays read-only: the overlay is copied out of the stored run, the runner clears only the sweep-prefixed diagnostic directory, and a synthetic sweep left the runs-root and a traversal escape target byte-identical. Run-id handling is fail-closed: run.sh validate_run_id rejects traversal and over-length diagnostic ids before any write, the exact-identity check rejects the literal $4 placeholder and wrong-identity grades, and a partial corpus forces verdict=fail on stdout and in the saved report. Reports go to SWEEP_REPORT_DIR or reports/ with a fixed dated name; the isolated report root held the only file written. The new e2e scenarios touch only the app under test. One nonblocking hardening note on early run-id validation in the CLI.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "RB-1 [Nit] review-b: harness/corpus-sweep.ts:292 — the CLI resolves the overlay path from the corpus run_id before any validation, so a traversal id makes it stat a path outside the runs root. Containment holds: run.sh validate_run_id (run.sh:11-16, run.sh:23) rejects the sweep-prefixed id before any write, and a synthetic sweep left the escape target tree byte-identical. Validate entry.run_id against the run-id pattern in the CLI for defense in depth."
+  ],
+  "evidence": [
+    "HEAD at entry and after all checks is 17425a0f1b37887a524ee7be0cd95bdd658b69a2; the worktree is clean. The phase-base diff covers 17 files under harness/ plus SCORING.md; reference*/ is untouched.",
+    "Same isolation as every grade: corpus-sweep.ts:304-309 spawns run.sh with an argv array (no shell) and env AGENT_SKIP=1, OVERLAY=<stored candidate>, BENCH_TRACK=build. run.sh:1217-1235 applies the overlay and never enters run_agent_container, so no credential staging (run.sh:947-976) and no podman run occur. grade.sh:11-31 validates RUN_ID and roots all writes at runs/$RUN_ID; its only network calls are curl to 127.0.0.1 (grade.sh:72, grade.sh:248, grade.sh:257, grade.sh:266, grade.sh:271).",
+    "Corpus read-only: apply_overlay copies from the overlay into the diagnostic candidate (run.sh:422-435) and run.sh clears only the diagnostic WORK (run.sh:1140). My synthetic sweep (4-entry manifest, fake runner via SWEEP_RUNNER) left the runs-root sha256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 unchanged before and after, and the CLI test 'leaves the corpus run folders unchanged (RA-4)' passed. No write reaches a stored run or a stored score.",
+    "Placeholder and identity: corpus-sweep.ts:329-334 requires score.valid===true and run_id exactly equal to the sweep-prefixed diagnostic id. The synthetic sweep rejected a grade carrying the literal string $4 (SWEEP.SKIP reason=invalid or wrong-identity grade); the CLI tests 'rejects a grade with the literal placeholder identity', 'rejects a fresh grade with valid=false', and 'rejects a fresh grade with the wrong run identity' all passed. RA-5 confirmed handled.",
+    "Traversal: a corpus entry ../escape resolved outside the runs root only for an existsSync stat; run.sh validate_run_id rejected the diagnostic id sweep-../escape before any filesystem mutation, the sweep printed SWEEP.SKIP reason=grade exit 1, and the escape target tree hash stayed e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855. All 49 real corpus ids in measure/tracks/rigor_a_h/corpus.json match the run.sh pattern.",
+    "Report paths: SWEEP_REPORT_DIR is honored (corpus-sweep.ts:284) with a fixed dated filename (corpus-sweep.ts:375-380). The synthetic sweep wrote rigor-sweep-2026-12-02.json only into the isolated report root; the real reports/ directory stayed empty; the saved gate verdict=fail matched stdout for the partial corpus. The RA-12 test 'writes reports to the isolated root and keeps the real report' passed.",
+    "Fail-closed environment: corpus-sweep passes process.env through (corpus-sweep.ts:306), but run.sh clears the diagnostic WORK (run.sh:1140) before any BENCH_RUNTIME_PROBE exit (run.sh:1195-1213), so a polluted environment cannot supply stale artifacts; missing artifacts skip the run and force verdict=fail. A non-zero grade exit, a missing candidate, and a missing counted result all skip and fail the gate, as the synthetic sweep showed for absent-run and a results file missing current criteria.",
+    "e2e host access: scenarios.spec.ts and _scenario.ts use page.request, page.goto, in-page evaluate, and a context cookie for 127.0.0.1 only; the staff_key value is the fixture's documented local key (_forms.ts:45). No host file reads, no env secrets, no third-party network in the new e2e files. playwright.config.ts:18-19 keeps testMatch at e2e/*.spec.ts, the same browser set as before.",
+    "No new injection surface: no execSync, shell:true, eval, fetch, or net.connect in corpus-sweep.ts; the sweep writes no temp files. Shell interpolation of ids is impossible through the argv-array spawn, and run.sh re-validates the id.",
+    "A2 not applicable: the diff flips no draft to published status and names no subject for publication. A6 not applicable: measure/tracks.md:20 lists rigor_a_h as in progress and claims no resolved security state.",
+    "The 16 corpus-sweep CLI tests passed at HEAD under heavy-run.sh with --maxWorkers=1 (16 passed, 0 failed). Earlier Review A rounds (00ae3fe through 7198e4b) were read; this audit reports only security findings and duplicates none of their correctness findings."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git log --oneline -8; git status --porcelain — HEAD 17425a0f1b37887a524ee7be0cd95bdd658b69a2 confirmed at entry and exit, tree clean",
+    "git diff --stat 725db8b4..HEAD -- harness/ SCORING.md reference*/; git diff 725db8b4..HEAD -- <each changed file> — 17 files, all read",
+    "heavy-run.sh -c 'cd harness && SWEEP_RUNNER=<scratch fake-runner.sh> SWEEP_REPORT_DIR=<scratch reports> TMPDIR=runs/tmp-reviewb npx tsx corpus-sweep.ts --corpus <scratch corpus.json> --runs-root <scratch runs-root>' — exit 1; SWEEP.RUN for ok-run, SWEEP.SKIP for the $4 placeholder (wrong identity), for ../escape (grade exit 1), and for absent-run (missing candidate); SWEEP.GATE verdict=fail; SWEEP.INCOMPLETE graded=1 total=4",
+    "node hashTree before/after the synthetic sweep — runs-root and escape target both e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855, unchanged; isolated reports dir held only rigor-sweep-2026-12-02.json with gate.verdict=fail; real reports/ empty",
+    "heavy-run.sh -c 'cd harness && BENCH_META=1 TMPDIR=runs/tmp-reviewb npx vitest run tests/meta/corpus-sweep-cli.test.ts --maxWorkers=1' — 16 passed, 0 failed",
+    "node -e hashTree / fs checks and criteria key extraction; rg for execSync|shell:true|eval|fetch|net.connect in corpus-sweep.ts (no matches) and for host access patterns in harness/tests/e2e (new files clean)"
+  ],
+  "changed_files": [
+    "SCORING.md",
+    "harness/bugfix/registry.ts",
+    "harness/corpus-sweep.ts",
+    "harness/playwright.config.ts",
+    "harness/tests/api/loans.test.ts",
+    "harness/tests/criteria.ts",
+    "harness/tests/e2e/_scenario.ts",
+    "harness/tests/e2e/scenarios.spec.ts",
+    "harness/tests/meta/corpus-sweep-cli.test.ts",
+    "harness/tests/meta/fixtures/scenario-criteria/collateral-allowlist.json",
+    "harness/tests/meta/fixtures/scenario-criteria/control-repairs.json",
+    "harness/tests/meta/fixtures/scenario-criteria/main-pass-manifest.json",
+    "harness/tests/meta/go-cost.test.ts",
+    "harness/tests/meta/scenario-criteria.test.ts",
+    "harness/tests/meta/scenario-parser.test.ts",
+    "harness/tests/meta/spec-matrix-contract.ts",
+    "harness/tests/sensitivity-controls.ts"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "kimi-code-plan-cn/kimi-for-coding",
+  "ratings": [
+    {"axis":"correctness","score":5,"evidence":"The synthetic sweep reproduced every specified guard: exact-identity acceptance, $4 and wrong-identity rejection, traversal skip, missing-result skip, and a failed verdict for a partial corpus (corpus-sweep.ts:297-334, 361-374)."},
+    {"axis":"test_meaning","score":5,"evidence":"All 16 corpus-sweep CLI tests passed at HEAD under heavy-run.sh, and an independent synthetic sweep outside the test harness reproduced the same guards with hash-verified read-only behavior."},
+    {"axis":"scope_discipline","score":4,"evidence":"The phase diff stays on the track except the small go-cost.test.ts pricing exemption in cb03fb7, which is unrelated test tooling."},
+    {"axis":"evidence_quality","score":5,"evidence":"Every claim carries a command result or a file:line, including the before/after tree hashes and the 16-test vitest run."}
+  ]
+}

@@ -1,0 +1,16 @@
+Review B (security) for rigor_a_h, Phase 3, audited HEAD 17425a0f1b37887a524ee7be0cd95bdd658b69a2.
+Verdict: pass. No blocking findings. One nonblocking hardening note (RB-1: validate corpus run ids in the CLI before resolving paths).
+Full audit: measure/runs/rigor_a_h/review-b-17425a0.json.
+
+MEASURE_AGENT_RESULT
+role: review-b
+status: complete
+track: rigor_a_h
+phase: Phase 3: Implement (Green)
+commits: none
+tests_run: heavy-run.sh vitest tests/meta/corpus-sweep-cli.test.ts --maxWorkers=1 (16 passed, 0 failed); heavy-run.sh synthetic corpus-sweep CLI against a temp runs-root (exit 1 as designed: placeholder identity, traversal id, and missing candidate all skipped; gate verdict=fail); node tree-hash checks before/after the sweep (runs-root and escape target unchanged)
+files_changed: measure/runs/rigor_a_h/review-b-17425a0.json, measure/runs/rigor_a_h/review-b-17425a0.log
+plan_updates: none
+known_failures: none
+handoff: Security pass at 17425a0. The sweep uses the same run.sh/grade.sh isolation as every grade, keeps the corpus read-only (hash-verified), rejects traversal and $4 placeholder identities, fails closed on partial corpora, and isolates reports through SWEEP_REPORT_DIR. The new e2e scenarios touch only the app under test. One nonblocking Nit (RB-1): validate entry.run_id in corpus-sweep.ts before path resolution for defense in depth; containment already holds via run.sh validate_run_id. Result JSON: measure/runs/rigor_a_h/review-b-17425a0.json.
+END_MEASURE_AGENT_RESULT

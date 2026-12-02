@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "role": "phase-acceptance",
+  "track": "rigor_a_h",
+  "phase": "Phase 3: Implement (Green)",
+  "baseline_sha": "17425a0f1b37887a524ee7be0cd95bdd658b69a2",
+  "phase_base_sha": "725db8b4d81e883bc2ac082869b6ae9622c3e9e3",
+  "role_base_sha": "17425a0f1b37887a524ee7be0cd95bdd658b69a2",
+  "audited_head_sha": "17425a0f1b37887a524ee7be0cd95bdd658b69a2",
+  "status": "fail",
+  "summary": "The phase cannot enter acceptance. The required Review B result is absent. Review A and the adversarial result precede a plan commit outside the permitted HEAD advance.",
+  "blocking_findings": [
+    "F1 [Blocker] phase-acceptance: test-strategy.md:454 requires Review B. No Review B result exists for this track. Run Review B on 17425a0 before acceptance.",
+    "F2 [Blocker] phase-acceptance: Review A and adversarial testing target 7198e4b. Commit 5c936bd changes plan.md, outside the specified test-only or measure/runs/ HEAD advance rule. Obtain current-HEAD attestations before acceptance."
+  ],
+  "nonblocking_findings": [],
+  "evidence": [
+    "Entry and final HEAD equal 17425a0f1b37887a524ee7be0cd95bdd658b69a2. The phase base resolves and is an ancestor of HEAD.",
+    "Test strategy section 11 requires Review A, Review B and adversarial testing. It marks Review C and UX browser review not applicable.",
+    "The track results, main tree and local commit history contain no Review B artifact for rigor_a_h. No decision in the track metadata waives Review B.",
+    "Review A and adversarial JSON files report pass on 7198e4b21bafe1215c742ef4eb7cff2308cea405. The four earlier Review A artifacts report failed remediation rounds.",
+    "The reviewed-to-current range contains cb03fb7 (only go-cost.test.ts), 5c936bd (plan.md), 3090af6 and 17425a0 (only measure/runs/). The first, third and fourth commits meet the allowed path scope individually.",
+    "The plan change records task completion and evidence only. The delta does not change scenario or sweep behavior, so it does not warrant a new full variant run on technical grounds. The strict HEAD advance rule still requires current-HEAD audit results.",
+    "The final Green logs show 2 files and 17 tests passed, then 46 files and 535 tests passed in each full meta suite. These summaries match the Green role log.",
+    "All ten variant score files have valid=true and all five scenario criteria true. Nine totals are 100 and variant 02 is 99.8.",
+    "main:tech-debt.md lists RA-8 and RA-15. Neither is a new blocking finding.",
+    "This is a prerequisite check, not a completed acceptance audit. No independent test gate ran."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git rev-parse --verify 725db8b4d81e883bc2ac082869b6ae9622c3e9e3^{commit}; git merge-base 725db8b4 HEAD",
+    "git diff --stat 725db8b4..HEAD; git diff --check 725db8b4..HEAD",
+    "git diff 7198e4b..HEAD --stat; git log --oneline --name-status 7198e4b..HEAD; git diff 7198e4b..HEAD -- measure/tracks/rigor_a_h/plan.md harness/tests/meta/go-cost.test.ts",
+    "git ls-tree -r --name-only main -- measure/runs/rigor_a_h measure/tracks/rigor_a_h; git log --all --oneline -- 'measure/runs/rigor_a_h/review-b*'; rg -n 'Review B|review-b|security review' measure/tracks/rigor_a_h measure/runs/rigor_a_h",
+    "Read final and earlier Review A results, adversarial result, Green role log and three final Green gate logs.",
+    "jq read score.json files for canary-rigor-variant-01 through -10; git show main:tech-debt.md"
+  ],
+  "changed_files": [
+    "measure/runs/rigor_a_h/phase-acceptance-17425a0.json",
+    "measure/runs/rigor_a_h/phase-acceptance-17425a0.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "retry_audit",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "reviewer_ratings": [
+    {"reviewer_role":"review-a","reviewer_route":"openai/gpt-6.2-sol#high","agreed":true,"score":3,"evidence":"The scoped RA-3 review records direct callback proof, but the prerequisite failure prevents full independent acceptance."},
+    {"reviewer_role":"adversarial","reviewer_route":"openai/gpt-6.2-sol#high","agreed":true,"score":4,"evidence":"All ten score.json files confirm the five passing scenario verdicts and valid=true on the reviewed revision."}
+  ]
+}
