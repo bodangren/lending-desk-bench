@@ -330,10 +330,19 @@ Run in the worktree. Green commits on the branch `rigor-a-h`.
 
 Run in the worktree. No model call.
 
-- [~] 4.1 Run `NFR10_CHECK`, then
+- [x] 4.1 Run `NFR10_CHECK`, then
   `cd harness && npx tsx corpus-sweep.ts --corpus ../measure/tracks/rigor_a_h/corpus.json --runs-root <main>/runs`,
   then `NFR10_CHECK` again. Write all output to
-  `measure/runs/rigor_a_h/sweep.log`, and keep the report.
+  `measure/runs/rigor_a_h/sweep.log`, and keep the report. 0fdb417
+  - Result: the sweep ran on `e626180` through one heavy-run job with
+    `HEAVY_RUN_TIMEOUT_S=14400`. Attempt 1 died at the 5400 s limit under
+    host load. Attempt 2 stopped early by orchestrator order. Attempt 3
+    exited 0. Evidence commit: `0fdb417`.
+  - Result: `SWEEP.GATE saturated=22 saturated_after=16 levels=4 models_lowered=3 repro_rate=0.9796 verdict=pass` in `measure/runs/rigor_a_h/sweep.log`.
+  - Result: `SWEEP.FRONTIER runs=8 saturated_after=8` in `measure/runs/rigor_a_h/sweep.log`. All 8 frontier runs stay saturated, so D2 opens for task 4.4.
+  - Result: `SWEEP.REPRO match=48 total=49 mismatches=a-minimax-m2-7-2026w37:F.return-not-on-loan` in `measure/runs/rigor_a_h/sweep.log`. Review A judges the mismatch in task 4.2.
+  - Result: `CORPUS_SHA` in `main` reads `b578e1d47fad51d8116cab09cd5f4ec22872844a1de518c66837ed519c481ed1` before and after the sweep. The sweep wrote no stored run.
+  - Result: the report is `measure/runs/rigor_a_h/sweep-report/rigor-sweep-2026-12-02.json` (committed in `0fdb417`). `NFR10_VERIFY` prints `NFR10.PASS`.
   - Verify: the output has 49 `SWEEP.RUN` lines, one `SWEEP.REPRO` line, 5 `SWEEP.CRITERION` lines, one `SWEEP.GATE` line, one `SWEEP.FRONTIER` line, and 168 `SWEEP.DOMAIN` lines. `CORPUS_SHA` in `main` equals the value of task 1.2.
   - Verify: `NFR10_VERIFY measure/runs/rigor_a_h/sweep.log` prints `NFR10.PASS`.
 - [b] 4.2 Admission table (spec FR-3). Write one row for each candidate and
