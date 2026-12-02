@@ -398,9 +398,9 @@ Run in the worktree. No model call.
   - `ADMITTED=F.return-race,G.body-shape,E.return-retry`
   - Verify: the table holds 5 rows and 6 condition columns, and each cell names its evidence. `GREEN_TEST_COMMAND` exits 0 after the removals.
   - Verify: the `ADMITTED` ids equal the inventory constant of test strategy section 3.1.
-- [b] 4.3 Gate (spec FR-5). Run the sweep summary again on the admitted set.
+- [~] 4.3 Gate (spec FR-5). Run the sweep summary again on the admitted set.
   Mark each `predicted_new_failures` entry of `corpus.json` as confirmed or
-  refuted in this task. — deferred:jr-green
+  refuted in this task.
   - Verify: the task quotes the `SWEEP.GATE` line. When it shows `verdict=fail`, tasks 5.2 to 5.4 stay blocked, and the orchestrator sends the numbers to the owner.
 - [b] 4.4 Frontier report (spec FR-8). Quote the `SWEEP.FRONTIER` line.
   Turn the `SWEEP.DOMAIN` lines of the admitted set into a domain table.
