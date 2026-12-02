@@ -312,12 +312,17 @@ Run in the worktree. Green commits on the branch `rigor-a-h`.
   - Result: the four Red meta files exit 0 with `Test Files 4 passed (4)`, `Tests 42 passed (42)`. Log: `measure/runs/rigor_a_h/ra4-meta.log`.
   - Result: the Green gate ran as three separate `heavy-run.sh` calls with a lock check before each. Part 1 exits 0 with `Tests 17 passed (17)`. Part 2 exits 1 with `Test Files 1 failed | 45 passed (46)`, `Tests 1 failed | 534 passed (535)`; the only failure is `tests/meta/go-cost.test.ts`, the agreed exception. Logs: `measure/runs/rigor_a_h/ra4-green-part1.log`, `-part2.log`, `-part3.log`.
   - Result: the status checker reads `blocked=10 open=0` and lists the track as a closeout candidate. That is the intended shelved state from the PM board: task 3.8 is `[b]` with `deferred:rigor_a_h` and no `[~]` task is open. Anti-pattern A12 applies, so the closeout listing is not a completion signal.
-- [~] 3.8 Adversarial fairness. Build the 10 variants of test strategy
+- [x] 3.8 Adversarial fairness (cb03fb7). Build the 10 variants of test strategy
   section 7 as overlays of `reference/` and grade each with the build canary
   command.
   - 3.7a done (b018afd)
   - Verify: each variant record has `valid === true`, and each admitted-candidate id is passed in it. The role writes `measure/runs/rigor_a_h/adversarial-<short head>.json` with the 10 run ids.
   - Resumed 2026-12-02 by PM decision: 3.7a is done, one bounded round of the 10 variants graded with the build canary; the go-cost exception is gone, so the full Green gate must pass.
+  - Cherry-pick `cb03fb7` brings main `252e437` onto this branch. It touches only `harness/tests/meta/go-cost.test.ts`.
+  - Result: adversarial artifact `measure/runs/rigor_a_h/adversarial-7198e4b.json` reports status pass. All 10 runs `canary-rigor-variant-01` through `canary-rigor-variant-10` record valid=true and pass all five scenario criteria. Variant 02 totals 99.8 from a quality-axis warning.
+  - Result: variant 06 attempt 1 failed `E.return-optimistic` because the overlay was not optimistic. The corrected overlay passed, and the first-attempt artifacts stay at `measure/runs/rigor_a_h/v06-initial/`.
+  - Result: Review A artifact `measure/runs/rigor_a_h/review-a-7198e4b.json` reports status pass on 7198e4b and closes RA-3.
+  - Result: the full Green gate ran as three separate `heavy-run.sh` calls with the worktree TMPDIR and a lock check before each. Each part exits 0 with no exception. Logs: `measure/runs/rigor_a_h/t38-green-part1.log`, `-part2.log`, `-part3.log`.
 
 ## Phase 4: Measure separation
 
