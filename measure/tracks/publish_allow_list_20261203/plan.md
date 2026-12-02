@@ -14,5 +14,6 @@ Purpose: the daily publish allow-list (`PUBLISH_ALLOW` in `harness/cron-daily.sh
 
 ## Phase 2
 
-- [ ] 2.1 Review A: one review pass on the Green HEAD, with one fix round at most.
+- [~] 2.1 Review A: one review pass on the Green HEAD, with one fix round at most.
+  - Fix round 1: Review A F1-F3 (review-a-6347b21.json); Red 9a9e468.
 - [ ] 2.2 Close the 2026-12-02 tech-debt line with the commits, archive the card, and push main.
