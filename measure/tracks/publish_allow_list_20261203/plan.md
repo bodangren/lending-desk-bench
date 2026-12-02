@@ -6,7 +6,11 @@ Purpose: the daily publish allow-list (`PUBLISH_ALLOW` in `harness/cron-daily.sh
 
 - [x] 1.1 Red: tests that a new board model gets its model page and the bugfix data in the publish set, and that other paths stay outside the allow-list. f2a177d
   - Result: the new cases in `harness/schedule-tests/publish-allow-list.test.ts` fail for the expected reasons and the guard cases pass. Log: `measure/runs/publish_allow_list_20261203/mid-red-f2a177d.log`. Command: `cd harness && TMPDIR=/home/daniebo/Desktop/lending-desk-bench/.tmp/publish-red BENCH_META=1 npx vitest run schedule-tests/publish-allow-list.test.ts --maxWorkers=1`.
-- [~] 1.2 Green: the allow-list and the publish path set in `cron-daily.sh`, a dry publish with no push, and the full meta suite.
+- [x] 1.2 Green: the allow-list and the publish path set in `cron-daily.sh`, a dry publish with no push, and the full meta suite. eea8922
+  - Result: `PUBLISH_ALLOW` gains `docs/assets/data/bugfix.json`. The new function `publication_model_page` accepts `docs/models/<id>.html` for one safe segment. The new function `publication_path_set` builds the publish set, and the main flow uses it. Red file: 10 of 10 pass. Log: `measure/runs/publish_allow_list_20261203/green-part1.log`.
+  - Result: dry publish with no push: the allow check returned ALLOWED for a 30-path set (`bugfix.json` and 27 model pages). Log: `measure/runs/publish_allow_list_20261203/dry-publish.log`. The job itself did not run.
+  - Result: `npm run test:meta:logic` and `BENCH_TRACK=change npm run test:meta:logic` both pass (44 files, 528 tests each). Logs: `green-part2.log`, `green-part3.log` in the same folder.
+  - Known failure, not caused by this track: `daily-schedule.test.ts` case 6.4.2 (a `batch.sh` scrub list that lacks `REPS_DOCS_AND_OPS`) fails at the phase base `0182def` too. Result with a short `TMPDIR`: 117 of 118 pass (`green-part1b.log`). The first run with the long `TMPDIR` also failed case 12.6 on a socket path that was too long (`green-part1b-longtmp.log`).
 
 ## Phase 2
 
