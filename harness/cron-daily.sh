@@ -98,8 +98,9 @@ PUBLISH_ALLOW=(
   "docs/real-work.html"
   "docs/review.html"
 )
-# The model pages docs/models/<id>.html are also allowed. One safe path segment
-# names the id, so publication_model_page accepts them, not a list entry.
+# The model pages docs/models/<id>.html of the ids in benchmark.json are also
+# allowed. publication_model_page accepts them, not a list entry.
+PUBLISH_MODEL_IDS=()
 # The ingest-generated subset is dropped when the ingest is skipped.
 INGEST_ALLOW=(
   "docs/assets/data/real-work.json"
@@ -318,14 +319,51 @@ publication_load_paths() {
   return 0
 }
 
-# True for a model page docs/models/<id>.html. The id is one path segment of
-# letters, digits, dot, dash, and underscore. It has no parent step.
+# Print the model ids of a benchmark.json on stdin, one id for each line: the
+# board ids in "models" and the history ids in "history.models". These are the
+# ids that harness/generate-model-pages.py writes a page for. An id with a
+# parent step, a slash, or a first dot is not printed. A bad document exits 1.
+publication_model_ids() {
+  node -e '
+const fs = require("node:fs");
+let data;
+try { data = JSON.parse(fs.readFileSync(0, "utf8")); } catch { process.exit(1); }
+if (data === null || typeof data !== "object" || !Array.isArray(data.models)) process.exit(1);
+const history = data.history && Array.isArray(data.history.models) ? data.history.models : [];
+const safe = /^[A-Za-z0-9_-][A-Za-z0-9._-]*$/;
+const seen = new Set();
+for (const entry of [...data.models, ...history]) {
+  const id = entry && entry.id;
+  if (typeof id !== "string" || !safe.test(id) || id.includes("..") || seen.has(id)) continue;
+  seen.add(id);
+  console.log(id);
+}
+'
+}
+
+# Load PUBLISH_MODEL_IDS from a benchmark.json on stdin. A bad document leaves
+# the list empty and returns 1.
+publication_load_model_ids() {
+  local out
+  PUBLISH_MODEL_IDS=()
+  if ! out="$(publication_model_ids)"; then return 1; fi
+  if [ -n "$out" ]; then mapfile -t PUBLISH_MODEL_IDS <<< "$out"; fi
+  return 0
+}
+
+# True for the page docs/models/<id>.html of an id in PUBLISH_MODEL_IDS. The
+# id is one path segment of letters, digits, dot, dash, and underscore. It
+# has no parent step and no first dot.
 publication_model_page() {
-  local path="$1"
+  local path="$1" id
   case "$path" in
     *..*) return 1 ;;
   esac
-  [[ "$path" =~ ^docs/models/[A-Za-z0-9._-]+\.html$ ]]
+  if ! [[ "$path" =~ ^docs/models/([A-Za-z0-9_-][A-Za-z0-9._-]*)\.html$ ]]; then return 1; fi
+  for id in "${PUBLISH_MODEL_IDS[@]}"; do
+    if [ "$id" = "${BASH_REMATCH[1]}" ]; then return 0; fi
+  done
+  return 1
 }
 
 # Print the paths of one publish, one path for each line. The benchmark paths
@@ -333,7 +371,7 @@ publication_model_page() {
 # data and the model pages. The ingest paths join only when INGEST_PUBLISH is 1.
 # An argument of 0 or 1 replaces INGEST_PUBLISH. Run it in the repository root.
 publication_path_set() {
-  local with_ingest="${1:-$INGEST_PUBLISH}" rel ing drop page
+  local with_ingest="${1:-$INGEST_PUBLISH}" rel ing drop page id
   for rel in "${PUBLISH_ALLOW[@]}"; do
     drop=0
     for ing in "${INGEST_ALLOW[@]}"; do
@@ -341,9 +379,17 @@ publication_path_set() {
     done
     if [ "$drop" -eq 0 ] && [ -e "$rel" ]; then printf '%s\n' "$rel"; fi
   done
-  for page in docs/models/*.html; do
-    if [ -f "$page" ] && publication_model_page "$page"; then printf '%s\n' "$page"; fi
-  done
+  # Only the generated pages: one for each board id and each history id. A
+  # page that is missing here stays as it is on origin/main.
+  if [ -r docs/assets/data/benchmark.json ] && publication_load_model_ids < docs/assets/data/benchmark.json; then
+    for id in "${PUBLISH_MODEL_IDS[@]}"; do
+      page="docs/models/$id.html"
+      if [ -f "$page" ] && publication_model_page "$page"; then printf '%s\n' "$page"; fi
+    done
+  else
+    PUBLISH_MODEL_IDS=()
+    echo "publish: no model page: docs/assets/data/benchmark.json is missing or unreadable" >&2
+  fi
   if [ "$with_ingest" -eq 1 ]; then
     for rel in "${INGEST_ALLOW[@]}"; do
       if [ -e "$rel" ]; then printf '%s\n' "$rel"; fi
@@ -353,15 +399,27 @@ publication_path_set() {
 
 # True when every changed path of the one outgoing commit is allowlisted.
 publication_paths_allowed() {
-  local base="$1" commit="$2" path allow
+  local base="$1" commit="$2" path allow ids=0
   if ! publication_diff_paths "$base" "$commit"; then return 1; fi
   if ! publication_load_paths; then
     echo "publish: path list read failed" >&2
     return 1
   fi
+  PUBLISH_MODEL_IDS=()
   for path in "${PUBLISH_PATHS_LIST[@]}"; do
     [ -z "$path" ] && continue
-    if publication_model_page "$path"; then continue; fi
+    # A model page needs an id of the benchmark data in the same commit.
+    if [ "${path#docs/models/}" != "$path" ]; then
+      if [ "$ids" -eq 0 ]; then
+        ids=2
+        if publication_load_model_ids < <(git -C "$PUB_WT" show "$commit:docs/assets/data/benchmark.json" 2>/dev/null); then
+          ids=1
+        else
+          echo "publish: model ids unreadable in the benchmark data of $commit" >&2
+        fi
+      fi
+      if [ "$ids" -eq 1 ] && publication_model_page "$path"; then continue; fi
+    fi
     for allow in "${PUBLISH_ALLOW[@]}"; do
       if [ "$path" = "$allow" ]; then continue 2; fi
     done
