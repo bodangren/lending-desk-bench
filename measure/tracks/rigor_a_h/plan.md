@@ -312,12 +312,12 @@ Run in the worktree. Green commits on the branch `rigor-a-h`.
   - Result: the four Red meta files exit 0 with `Test Files 4 passed (4)`, `Tests 42 passed (42)`. Log: `measure/runs/rigor_a_h/ra4-meta.log`.
   - Result: the Green gate ran as three separate `heavy-run.sh` calls with a lock check before each. Part 1 exits 0 with `Tests 17 passed (17)`. Part 2 exits 1 with `Test Files 1 failed | 45 passed (46)`, `Tests 1 failed | 534 passed (535)`; the only failure is `tests/meta/go-cost.test.ts`, the agreed exception. Logs: `measure/runs/rigor_a_h/ra4-green-part1.log`, `-part2.log`, `-part3.log`.
   - Result: the status checker reads `blocked=10 open=0` and lists the track as a closeout candidate. That is the intended shelved state from the PM board: task 3.8 is `[b]` with `deferred:rigor_a_h` and no `[~]` task is open. Anti-pattern A12 applies, so the closeout listing is not a completion signal.
-- [b] 3.8 Adversarial fairness. Build the 10 variants of test strategy
+- [~] 3.8 Adversarial fairness. Build the 10 variants of test strategy
   section 7 as overlays of `reference/` and grade each with the build canary
-  command. — deferred:rigor_a_h
-  - waits for 3.7a
-  - Verify: each variant record has `valid === true`, and each admitted-candidate id is passed in it. The role writes `measure/runs/rigor_a_h/adversarial-<short head>.json` with the 10 run ids. Shelved by the PM board; task 3.8 stays blocked.
-  - Shelved 2026-11-30 by the PM board (review round limit). Immutable failing review: `/home/daniebo/Desktop/lending-desk-bench-rigor/measure/runs/rigor_a_h/review-a-8356508.json`, with `role_base_sha` and `audited_head_sha` `83565081d1090750050630f01f4c2a89389cb9ff`. Blocker: RA-3 is not complete. `F.return-race` waits for POST response headers, not for response bodies; the review executed the installed callback with one response body still pending (`Response.finished` called zero times) and the criterion passed. The remaining work is to wait for both POST response bodies to finish and for the pending state to clear, then assert the visible error count and final loan fields, without requiring a checkout form. No sweep runs and no new acceptance is authorized while the track is shelved. The branch `rigor-a-h` stays at `8356508`; any authorized resume must first sync task status and evidence to that branch. The worktree `/home/daniebo/Desktop/lending-desk-bench-rigor` is not modified by this shelving.
+  command.
+  - 3.7a done (b018afd)
+  - Verify: each variant record has `valid === true`, and each admitted-candidate id is passed in it. The role writes `measure/runs/rigor_a_h/adversarial-<short head>.json` with the 10 run ids.
+  - Resumed 2026-12-02 by PM decision: 3.7a is done, one bounded round of the 10 variants graded with the build canary; the go-cost exception is gone, so the full Green gate must pass.
 
 ## Phase 4: Measure separation
 
