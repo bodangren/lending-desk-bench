@@ -1,0 +1,35 @@
+MEASURE_AGENT_RESULT
+role: red
+track: preflight_skill_pins_20261202
+phase: Phase 1
+task: 1.3 (remediation round 1)
+status: pass
+baseline_sha: 04a22e47a3a62ae8185be51d280963806f89dd1f
+role_base_sha: 611e19341aa4aeb557e50e72f9f0d76cd04f5ff9
+head: 415d970b26a943ff6eb4823e1f34ddf3448e05e5
+commits: 415d970b26a943ff6eb4823e1f34ddf3448e05e5
+files: harness/tests/meta/skill-pins.test.ts
+red_test_command: cd harness && BENCH_META=1 npx vitest run tests/meta/skill-pins.test.ts --maxWorkers=1
+remaining_failures: 4 expected Red failures (listed below); 20 passing cases, of which 10 are new GUARD cases
+END_MEASURE_AGENT_RESULT
+
+Run through heavy-run.sh, set -o pipefail, TMPDIR=/home/daniebo/Desktop/lending-desk-bench/.tmp/skill-pins-red. Exit 1 (4 failed, 20 passed).
+Existing cases are unchanged. The helper runWith gained an optional writePins hook.
+
+New failing cases and reasons (Green HEAD 611e193):
+1. F1: pin table with five ids plus extra-skill, tree hash over the five -> run stops only later with a fixture credential-leak abort; no "arm-B skill pin table is invalid" message. checkSkillPins accepts the table.
+2. F1: pin table with an extra id and a six-id tree hash -> stderr is "arm-B skill pin table tree hash is invalid", not "arm-B skill pin table is invalid".
+3. F4: symlink in build-graph, run.sh -> stderr has the drift line only; the word "symlink" is absent.
+4. F4: checkSkillPins unit, symlink in measure -> console.error carries the drift line only; no line holds "symlink".
+
+New GUARD cases (pass now by design):
+- F2 (3 cases): a missing folder and a drifted folder leave no fake-opencode call (the credential export and scan-values call the fake binary) and no artifacts/executor directory (the skill snapshot copy). A matching set creates both, so the observables are live.
+- F3 (7 cases): checkSkillPins returns true for a valid table (control) and false for malformed JSON, a missing table, a missing id, a wrong skill_tree_sha256, a symlink in a folder, and an empty folder.
+
+F2 observable and result:
+- Observables: opencode-calls.jsonl of the fake binary (credential export, scan-values) and artifacts/executor (snapshot copy).
+- No failing F2 case exists. The F2 finding does not hold at 611e193. run.sh:1224-1232 runs in the main flow. run_agent_container, which holds the credential export (~943-962) and the snapshot copy (~980), starts at run.sh:~1254, after the check. The existing stop cases already asserted the opencode capture absent. The new guard cases add the snapshot observable.
+- The only step before the check is the host preflight.sh (advisory, no credential read).
+
+Notes:
+- Production code was not edited. The two F1 cases and the two F4 cases need Green changes in harness/hash-tree.cjs.
