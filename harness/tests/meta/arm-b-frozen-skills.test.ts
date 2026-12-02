@@ -22,12 +22,13 @@
  * The fixture helper prepareOpencodeRun keeps its own scratch under /tmp/opencode.
  * This file puts only its own scratch (the cp wrapper) under the repo-local TMPDIR.
  */
+import { spawnSync } from "node:child_process";
 import { chmodSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { resolve } from "node:path";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import { ARM_B_SKILLS } from "../../execution-identity";
-import { HARNESS, prepareOpencodeRun } from "./opencode-run-fixtures";
+import { HARNESS, prepareOpencodeRun, ROOT } from "./opencode-run-fixtures";
 
 const hashTreeModule = createRequire(import.meta.url)(resolve(HARNESS, "hash-tree.cjs")) as {
   checkSkillPins: (skillRoot: string, pinsPath: string) => boolean;
@@ -105,6 +106,31 @@ describe("C. one id list (F5)", () => {
     const runSh = readFileSync(resolve(HARNESS, "run.sh"), "utf8");
     for (const id of ["vercel-composition-patterns", "vercel-react-best-practices", "next-best-practices"]) {
       expect(runSh.includes(id), `run.sh still holds the literal id ${id}`).toBe(false);
+    }
+  });
+});
+
+describe("E: the host env resolves a pinned skill root", () => {
+  // Review A F1/F2. Case B runs with _BENCH_ENV_LOADED=1, so it never sources env.sh.
+  // This case sources the real harness/env.sh with the real repo .env and .env.local on
+  // purpose: it guards this host's config. It reads and prints only BENCH_SKILL_ROOT.
+  it("harness/env.sh, sourced with BENCH_SKILL_ROOT and _BENCH_ENV_LOADED unset, resolves a root that checkSkillPins accepts", () => {
+    const env: NodeJS.ProcessEnv = { ...process.env };
+    delete env.BENCH_SKILL_ROOT;
+    delete env._BENCH_ENV_LOADED;
+    const result = spawnSync("bash", ["-c", 'source harness/env.sh; printf %s "$BENCH_SKILL_ROOT"'], {
+      cwd: ROOT, env, encoding: "utf8", timeout: 30_000,
+    });
+    expect(result.status, "sourcing harness/env.sh failed").toBe(0);
+    const root = resolve(ROOT, result.stdout.trim());
+    expect(result.stdout.trim(), "env.sh resolved no BENCH_SKILL_ROOT").not.toBe("");
+    const spy = vi.spyOn(console, "error").mockImplementation(() => {});
+    try {
+      const ok = hashTreeModule.checkSkillPins(root, PINS_PATH);
+      const messages = spy.mock.calls.map((call) => String(call[0])).join("\n");
+      expect(ok, `the env.sh skill root ${root} must match the pins: ${messages}`).toBe(true);
+    } finally {
+      spy.mockRestore();
     }
   });
 });
