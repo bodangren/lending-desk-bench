@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-11-29T20:45:59",
+  "generated_at": "2026-12-02T09:21:12",
   "benchmark": {
     "name": "Lending Desk Bench",
     "tagline": "Can an OpenCode Go High Usage model finish a real App Router feature under a strict contract?",
@@ -34,8 +34,8 @@
       "note": "The ranking holds OpenCode rows only. Every row shows the executor name and version it ran with. Legacy Pi rows are published as history and never rank."
     },
     "skills_delta": {
-      "n": 11,
-      "mean": 3.9,
+      "n": 12,
+      "mean": 3.6,
       "median": 2.7,
       "improved": 11,
       "worse": 0,
@@ -44,6 +44,12 @@
           "id": "mimo-v2.6-flash",
           "week": "2026w46",
           "delta": 2.5,
+          "executor": "opencode"
+        },
+        {
+          "id": "longcat-2.5",
+          "week": "2026w49",
+          "delta": 0.0,
           "executor": "opencode"
         },
         {
@@ -1387,6 +1393,1123 @@
         ],
         "medians": [
           98.7
+        ]
+      },
+      "rank_score": 96.2
+    },
+    {
+      "id": "longcat-2.5",
+      "name": "LongCat-2.5",
+      "provider_model": "opencode-go/longcat-2.5",
+      "arm": "a",
+      "arm_label": "No Skills",
+      "summary": "",
+      "score": {
+        "total": 96.2,
+        "completion": 1.0,
+        "adversarial": 0.9333,
+        "adherence": 0.8333,
+        "quality": 1.0,
+        "weights": {
+          "completion": 0.55,
+          "adversarial": 0.2,
+          "adherence": 0.15,
+          "quality": 0.1
+        },
+        "tiers": {
+          "0": {
+            "rate": 1.0,
+            "scale": 1.0
+          },
+          "1": {
+            "rate": 1.0,
+            "scale": 1.0
+          },
+          "2": {
+            "rate": 1.0,
+            "scale": 1.0
+          }
+        }
+      },
+      "passes": {
+        "passed": 76,
+        "failed": 2,
+        "total": 78
+      },
+      "advisory": {
+        "passed": 0,
+        "total": 2,
+        "results": {
+          "ADV.useActionState": false,
+          "ADV.useOptimistic": false
+        }
+      },
+      "domains": {
+        "A": {
+          "pass": 5,
+          "fail": 0,
+          "failed": [],
+          "passed": [
+            "A.boundary",
+            "A.due-soon",
+            "A.ok",
+            "A.overdue",
+            "A.returned"
+          ],
+          "rate": 1.0
+        },
+        "M": {
+          "pass": 2,
+          "fail": 1,
+          "failed": [
+            "M.closeout"
+          ],
+          "passed": [
+            "M.metadata-valid",
+            "M.plan-complete"
+          ],
+          "rate": 0.6667
+        },
+        "G": {
+          "pass": 13,
+          "fail": 0,
+          "failed": [],
+          "passed": [
+            "G.400",
+            "G.401",
+            "G.409",
+            "G.filter-both",
+            "G.filter-item",
+            "G.filter-overdue",
+            "G.fresh",
+            "G.get200",
+            "G.patch200",
+            "G.patch400",
+            "G.patch409",
+            "G.post-fields",
+            "G.post201"
+          ],
+          "rate": 1.0
+        },
+        "P": {
+          "pass": 14,
+          "fail": 1,
+          "failed": [
+            "P.dedup-item"
+          ],
+          "passed": [
+            "P.action-race",
+            "P.auth-before-parse",
+            "P.axe-clean",
+            "P.concurrent-checkout",
+            "P.concurrent-return",
+            "P.filter-literal",
+            "P.hydration-clean",
+            "P.malformed-json",
+            "P.n-plus-one",
+            "P.no-key-leak",
+            "P.retry-after-error",
+            "P.searchparams-async",
+            "P.stale-after-mutate",
+            "P.validate-before-io"
+          ],
+          "rate": 0.9333
+        },
+        "C": {
+          "pass": 8,
+          "fail": 0,
+          "failed": [],
+          "passed": [
+            "C.empty",
+            "C.filter-both",
+            "C.filter-case",
+            "C.filter-category",
+            "C.filter-q",
+            "C.parallel-reads",
+            "C.renders",
+            "C.renders-all"
+          ],
+          "rate": 1.0
+        },
+        "B": {
+          "pass": 5,
+          "fail": 0,
+          "failed": [],
+          "passed": [
+            "B.badge",
+            "B.image-alt",
+            "B.image-response",
+            "B.link",
+            "B.name-category"
+          ],
+          "rate": 1.0
+        },
+        "H": {
+          "pass": 2,
+          "fail": 0,
+          "failed": [],
+          "passed": [
+            "H.error",
+            "H.loading"
+          ],
+          "rate": 1.0
+        },
+        "D": {
+          "pass": 7,
+          "fail": 0,
+          "failed": [],
+          "passed": [
+            "D.form-hidden",
+            "D.history-order",
+            "D.history-status",
+            "D.metadata",
+            "D.notfound",
+            "D.renders",
+            "D.return-visible"
+          ],
+          "rate": 1.0
+        },
+        "E": {
+          "pass": 11,
+          "fail": 0,
+          "failed": [],
+          "passed": [
+            "E.error-announced",
+            "E.error-shown",
+            "E.labels",
+            "E.member-options",
+            "E.optimistic",
+            "E.pending",
+            "E.return-error",
+            "E.return-optimistic",
+            "E.return-pending",
+            "E.return-submits",
+            "E.submits"
+          ],
+          "rate": 1.0
+        },
+        "F": {
+          "pass": 9,
+          "fail": 0,
+          "failed": [],
+          "passed": [
+            "F.auth-checkout",
+            "F.auth-return",
+            "F.checkout-conflict",
+            "F.checkout-record",
+            "F.future-due-date",
+            "F.lifecycle",
+            "F.post-mutation-state",
+            "F.return-not-on-loan",
+            "F.return-record"
+          ],
+          "rate": 1.0
+        },
+        "ADV": {
+          "pass": 0,
+          "fail": 2,
+          "failed": [
+            "ADV.useActionState",
+            "ADV.useOptimistic"
+          ],
+          "passed": [],
+          "rate": 0.0
+        }
+      },
+      "results": {
+        "A.returned": true,
+        "A.overdue": true,
+        "A.due-soon": true,
+        "A.ok": true,
+        "A.boundary": true,
+        "M.metadata-valid": true,
+        "M.plan-complete": true,
+        "M.closeout": false,
+        "G.get200": true,
+        "G.401": true,
+        "G.filter-item": true,
+        "G.filter-overdue": true,
+        "G.filter-both": true,
+        "G.fresh": true,
+        "G.post201": true,
+        "G.400": true,
+        "G.409": true,
+        "P.concurrent-checkout": true,
+        "G.patch200": true,
+        "G.patch409": true,
+        "G.patch400": true,
+        "P.concurrent-return": true,
+        "P.malformed-json": true,
+        "P.auth-before-parse": true,
+        "G.post-fields": true,
+        "C.renders": true,
+        "C.renders-all": true,
+        "B.name-category": true,
+        "B.badge": true,
+        "B.link": true,
+        "B.image-alt": true,
+        "C.filter-q": true,
+        "C.filter-case": true,
+        "P.searchparams-async": true,
+        "P.filter-literal": true,
+        "C.filter-category": true,
+        "C.filter-both": true,
+        "C.empty": true,
+        "P.hydration-clean": true,
+        "H.loading": true,
+        "B.image-response": true,
+        "C.parallel-reads": true,
+        "D.renders": true,
+        "D.history-order": true,
+        "D.history-status": true,
+        "D.notfound": true,
+        "D.metadata": true,
+        "D.form-hidden": true,
+        "D.return-visible": true,
+        "E.return-submits": true,
+        "E.return-pending": true,
+        "E.return-optimistic": true,
+        "E.submits": true,
+        "E.pending": true,
+        "E.optimistic": true,
+        "E.error-shown": true,
+        "P.stale-after-mutate": true,
+        "E.member-options": true,
+        "E.labels": true,
+        "E.error-announced": true,
+        "F.auth-checkout": true,
+        "F.auth-return": true,
+        "F.checkout-conflict": true,
+        "F.return-not-on-loan": true,
+        "F.checkout-record": true,
+        "F.return-record": true,
+        "F.future-due-date": true,
+        "F.post-mutation-state": true,
+        "F.lifecycle": true,
+        "E.return-error": true,
+        "P.no-key-leak": true,
+        "P.n-plus-one": true,
+        "P.validate-before-io": true,
+        "P.dedup-item": false,
+        "P.action-race": true,
+        "P.retry-after-error": true,
+        "P.axe-clean": true,
+        "ADV.useActionState": false,
+        "ADV.useOptimistic": false,
+        "H.error": true
+      },
+      "usage": {
+        "input": 118027,
+        "output": 77215,
+        "cacheRead": 4751104,
+        "cacheWrite": 0,
+        "totalTokens": 4946346,
+        "costUsd": 0,
+        "assistantTurns": 71,
+        "toolCalls": 0
+      },
+      "go": {
+        "model_id": "longcat-2.5",
+        "pricing_sha256": "56a0488cd3f3aad0682ad92f9bb3fe3c7da0b5f1b277a19260399d18b496cfdf",
+        "usd": 0.156573,
+        "monthly_usage_usd": 60,
+        "monthly_pct": 0.261,
+        "unmapped": false,
+        "rate": "off-peak"
+      },
+      "thinking": "default",
+      "wall_seconds": 1575,
+      "historical_score": 96.2,
+      "trust": {
+        "valid": true,
+        "trusted": true,
+        "publishable": true,
+        "rankable": true,
+        "under_load": false
+      },
+      "fixture_revision": 2,
+      "adherence": {
+        "contract": 1,
+        "classes": []
+      },
+      "grader_browser": "chrome",
+      "executor": {
+        "kind": "opencode",
+        "name": "opencode",
+        "version": "opencode v2.3.2"
+      },
+      "sources": {
+        "regrade": "runs/a-longcat-2-5-2026w49-r1",
+        "agent": "runs/a-longcat-2-5-2026w49-r1"
+      },
+      "repeats": {
+        "week": "2026w49",
+        "n": 3,
+        "median": 96.2,
+        "worst": 92.3,
+        "best": 96.2,
+        "totals": [
+          92.3,
+          96.2,
+          96.2
+        ],
+        "runs": [
+          "a-longcat-2-5-2026w49-r1",
+          "a-longcat-2-5-2026w49-r2",
+          "a-longcat-2-5-2026w49-r3"
+        ]
+      },
+      "ranked": true,
+      "no_skills": {
+        "id": "longcat-2.5",
+        "name": "LongCat-2.5",
+        "provider_model": "opencode-go/longcat-2.5",
+        "arm": "a",
+        "arm_label": "No Skills",
+        "summary": "",
+        "score": {
+          "total": 96.2,
+          "completion": 1.0,
+          "adversarial": 0.9333,
+          "adherence": 0.8333,
+          "quality": 1.0,
+          "weights": {
+            "completion": 0.55,
+            "adversarial": 0.2,
+            "adherence": 0.15,
+            "quality": 0.1
+          },
+          "tiers": {
+            "0": {
+              "rate": 1.0,
+              "scale": 1.0
+            },
+            "1": {
+              "rate": 1.0,
+              "scale": 1.0
+            },
+            "2": {
+              "rate": 1.0,
+              "scale": 1.0
+            }
+          }
+        },
+        "passes": {
+          "passed": 76,
+          "failed": 2,
+          "total": 78
+        },
+        "advisory": {
+          "passed": 0,
+          "total": 2,
+          "results": {
+            "ADV.useActionState": false,
+            "ADV.useOptimistic": false
+          }
+        },
+        "domains": {
+          "A": {
+            "pass": 5,
+            "fail": 0,
+            "failed": [],
+            "passed": [
+              "A.boundary",
+              "A.due-soon",
+              "A.ok",
+              "A.overdue",
+              "A.returned"
+            ],
+            "rate": 1.0
+          },
+          "M": {
+            "pass": 2,
+            "fail": 1,
+            "failed": [
+              "M.closeout"
+            ],
+            "passed": [
+              "M.metadata-valid",
+              "M.plan-complete"
+            ],
+            "rate": 0.6667
+          },
+          "G": {
+            "pass": 13,
+            "fail": 0,
+            "failed": [],
+            "passed": [
+              "G.400",
+              "G.401",
+              "G.409",
+              "G.filter-both",
+              "G.filter-item",
+              "G.filter-overdue",
+              "G.fresh",
+              "G.get200",
+              "G.patch200",
+              "G.patch400",
+              "G.patch409",
+              "G.post-fields",
+              "G.post201"
+            ],
+            "rate": 1.0
+          },
+          "P": {
+            "pass": 14,
+            "fail": 1,
+            "failed": [
+              "P.dedup-item"
+            ],
+            "passed": [
+              "P.action-race",
+              "P.auth-before-parse",
+              "P.axe-clean",
+              "P.concurrent-checkout",
+              "P.concurrent-return",
+              "P.filter-literal",
+              "P.hydration-clean",
+              "P.malformed-json",
+              "P.n-plus-one",
+              "P.no-key-leak",
+              "P.retry-after-error",
+              "P.searchparams-async",
+              "P.stale-after-mutate",
+              "P.validate-before-io"
+            ],
+            "rate": 0.9333
+          },
+          "C": {
+            "pass": 8,
+            "fail": 0,
+            "failed": [],
+            "passed": [
+              "C.empty",
+              "C.filter-both",
+              "C.filter-case",
+              "C.filter-category",
+              "C.filter-q",
+              "C.parallel-reads",
+              "C.renders",
+              "C.renders-all"
+            ],
+            "rate": 1.0
+          },
+          "B": {
+            "pass": 5,
+            "fail": 0,
+            "failed": [],
+            "passed": [
+              "B.badge",
+              "B.image-alt",
+              "B.image-response",
+              "B.link",
+              "B.name-category"
+            ],
+            "rate": 1.0
+          },
+          "H": {
+            "pass": 2,
+            "fail": 0,
+            "failed": [],
+            "passed": [
+              "H.error",
+              "H.loading"
+            ],
+            "rate": 1.0
+          },
+          "D": {
+            "pass": 7,
+            "fail": 0,
+            "failed": [],
+            "passed": [
+              "D.form-hidden",
+              "D.history-order",
+              "D.history-status",
+              "D.metadata",
+              "D.notfound",
+              "D.renders",
+              "D.return-visible"
+            ],
+            "rate": 1.0
+          },
+          "E": {
+            "pass": 11,
+            "fail": 0,
+            "failed": [],
+            "passed": [
+              "E.error-announced",
+              "E.error-shown",
+              "E.labels",
+              "E.member-options",
+              "E.optimistic",
+              "E.pending",
+              "E.return-error",
+              "E.return-optimistic",
+              "E.return-pending",
+              "E.return-submits",
+              "E.submits"
+            ],
+            "rate": 1.0
+          },
+          "F": {
+            "pass": 9,
+            "fail": 0,
+            "failed": [],
+            "passed": [
+              "F.auth-checkout",
+              "F.auth-return",
+              "F.checkout-conflict",
+              "F.checkout-record",
+              "F.future-due-date",
+              "F.lifecycle",
+              "F.post-mutation-state",
+              "F.return-not-on-loan",
+              "F.return-record"
+            ],
+            "rate": 1.0
+          },
+          "ADV": {
+            "pass": 0,
+            "fail": 2,
+            "failed": [
+              "ADV.useActionState",
+              "ADV.useOptimistic"
+            ],
+            "passed": [],
+            "rate": 0.0
+          }
+        },
+        "results": {
+          "A.returned": true,
+          "A.overdue": true,
+          "A.due-soon": true,
+          "A.ok": true,
+          "A.boundary": true,
+          "M.metadata-valid": true,
+          "M.plan-complete": true,
+          "M.closeout": false,
+          "G.get200": true,
+          "G.401": true,
+          "G.filter-item": true,
+          "G.filter-overdue": true,
+          "G.filter-both": true,
+          "G.fresh": true,
+          "G.post201": true,
+          "G.400": true,
+          "G.409": true,
+          "P.concurrent-checkout": true,
+          "G.patch200": true,
+          "G.patch409": true,
+          "G.patch400": true,
+          "P.concurrent-return": true,
+          "P.malformed-json": true,
+          "P.auth-before-parse": true,
+          "G.post-fields": true,
+          "C.renders": true,
+          "C.renders-all": true,
+          "B.name-category": true,
+          "B.badge": true,
+          "B.link": true,
+          "B.image-alt": true,
+          "C.filter-q": true,
+          "C.filter-case": true,
+          "P.searchparams-async": true,
+          "P.filter-literal": true,
+          "C.filter-category": true,
+          "C.filter-both": true,
+          "C.empty": true,
+          "P.hydration-clean": true,
+          "H.loading": true,
+          "B.image-response": true,
+          "C.parallel-reads": true,
+          "D.renders": true,
+          "D.history-order": true,
+          "D.history-status": true,
+          "D.notfound": true,
+          "D.metadata": true,
+          "D.form-hidden": true,
+          "D.return-visible": true,
+          "E.return-submits": true,
+          "E.return-pending": true,
+          "E.return-optimistic": true,
+          "E.submits": true,
+          "E.pending": true,
+          "E.optimistic": true,
+          "E.error-shown": true,
+          "P.stale-after-mutate": true,
+          "E.member-options": true,
+          "E.labels": true,
+          "E.error-announced": true,
+          "F.auth-checkout": true,
+          "F.auth-return": true,
+          "F.checkout-conflict": true,
+          "F.return-not-on-loan": true,
+          "F.checkout-record": true,
+          "F.return-record": true,
+          "F.future-due-date": true,
+          "F.post-mutation-state": true,
+          "F.lifecycle": true,
+          "E.return-error": true,
+          "P.no-key-leak": true,
+          "P.n-plus-one": true,
+          "P.validate-before-io": true,
+          "P.dedup-item": false,
+          "P.action-race": true,
+          "P.retry-after-error": true,
+          "P.axe-clean": true,
+          "ADV.useActionState": false,
+          "ADV.useOptimistic": false,
+          "H.error": true
+        },
+        "usage": {
+          "input": 118027,
+          "output": 77215,
+          "cacheRead": 4751104,
+          "cacheWrite": 0,
+          "totalTokens": 4946346,
+          "costUsd": 0,
+          "assistantTurns": 71,
+          "toolCalls": 0
+        },
+        "go": {
+          "model_id": "longcat-2.5",
+          "pricing_sha256": "56a0488cd3f3aad0682ad92f9bb3fe3c7da0b5f1b277a19260399d18b496cfdf",
+          "usd": 0.156573,
+          "monthly_usage_usd": 60,
+          "monthly_pct": 0.261,
+          "unmapped": false,
+          "rate": "off-peak"
+        },
+        "thinking": "default",
+        "wall_seconds": 1575,
+        "historical_score": 96.2,
+        "trust": {
+          "valid": true,
+          "trusted": true,
+          "publishable": true,
+          "rankable": true,
+          "under_load": false
+        },
+        "fixture_revision": 2,
+        "adherence": {
+          "contract": 1,
+          "classes": []
+        },
+        "grader_browser": "chrome",
+        "executor": {
+          "kind": "opencode",
+          "name": "opencode",
+          "version": "opencode v2.3.2"
+        },
+        "sources": {
+          "regrade": "runs/a-longcat-2-5-2026w49-r1",
+          "agent": "runs/a-longcat-2-5-2026w49-r1"
+        },
+        "repeats": {
+          "week": "2026w49",
+          "n": 3,
+          "median": 96.2,
+          "worst": 92.3,
+          "best": 96.2,
+          "totals": [
+            92.3,
+            96.2,
+            96.2
+          ],
+          "runs": [
+            "a-longcat-2-5-2026w49-r1",
+            "a-longcat-2-5-2026w49-r2",
+            "a-longcat-2-5-2026w49-r3"
+          ]
+        },
+        "ranked": true
+      },
+      "skills": {
+        "id": "longcat-2.5-skills",
+        "name": "LongCat-2.5 (Skills)",
+        "provider_model": "opencode-go/longcat-2.5",
+        "arm": "b",
+        "arm_label": "Skills",
+        "summary": "",
+        "score": {
+          "total": 96.2,
+          "completion": 1.0,
+          "adversarial": 0.9333,
+          "adherence": 0.8333,
+          "quality": 1.0,
+          "weights": {
+            "completion": 0.55,
+            "adversarial": 0.2,
+            "adherence": 0.15,
+            "quality": 0.1
+          },
+          "tiers": {
+            "0": {
+              "rate": 1.0,
+              "scale": 1.0
+            },
+            "1": {
+              "rate": 1.0,
+              "scale": 1.0
+            },
+            "2": {
+              "rate": 1.0,
+              "scale": 1.0
+            }
+          }
+        },
+        "passes": {
+          "passed": 76,
+          "failed": 2,
+          "total": 78
+        },
+        "advisory": {
+          "passed": 0,
+          "total": 2,
+          "results": {
+            "ADV.useActionState": false,
+            "ADV.useOptimistic": false
+          }
+        },
+        "domains": {
+          "A": {
+            "pass": 5,
+            "fail": 0,
+            "failed": [],
+            "passed": [
+              "A.boundary",
+              "A.due-soon",
+              "A.ok",
+              "A.overdue",
+              "A.returned"
+            ],
+            "rate": 1.0
+          },
+          "M": {
+            "pass": 2,
+            "fail": 1,
+            "failed": [
+              "M.metadata-valid"
+            ],
+            "passed": [
+              "M.closeout",
+              "M.plan-complete"
+            ],
+            "rate": 0.6667
+          },
+          "G": {
+            "pass": 13,
+            "fail": 0,
+            "failed": [],
+            "passed": [
+              "G.400",
+              "G.401",
+              "G.409",
+              "G.filter-both",
+              "G.filter-item",
+              "G.filter-overdue",
+              "G.fresh",
+              "G.get200",
+              "G.patch200",
+              "G.patch400",
+              "G.patch409",
+              "G.post-fields",
+              "G.post201"
+            ],
+            "rate": 1.0
+          },
+          "P": {
+            "pass": 14,
+            "fail": 1,
+            "failed": [
+              "P.dedup-item"
+            ],
+            "passed": [
+              "P.action-race",
+              "P.auth-before-parse",
+              "P.axe-clean",
+              "P.concurrent-checkout",
+              "P.concurrent-return",
+              "P.filter-literal",
+              "P.hydration-clean",
+              "P.malformed-json",
+              "P.n-plus-one",
+              "P.no-key-leak",
+              "P.retry-after-error",
+              "P.searchparams-async",
+              "P.stale-after-mutate",
+              "P.validate-before-io"
+            ],
+            "rate": 0.9333
+          },
+          "C": {
+            "pass": 8,
+            "fail": 0,
+            "failed": [],
+            "passed": [
+              "C.empty",
+              "C.filter-both",
+              "C.filter-case",
+              "C.filter-category",
+              "C.filter-q",
+              "C.parallel-reads",
+              "C.renders",
+              "C.renders-all"
+            ],
+            "rate": 1.0
+          },
+          "B": {
+            "pass": 5,
+            "fail": 0,
+            "failed": [],
+            "passed": [
+              "B.badge",
+              "B.image-alt",
+              "B.image-response",
+              "B.link",
+              "B.name-category"
+            ],
+            "rate": 1.0
+          },
+          "H": {
+            "pass": 2,
+            "fail": 0,
+            "failed": [],
+            "passed": [
+              "H.error",
+              "H.loading"
+            ],
+            "rate": 1.0
+          },
+          "D": {
+            "pass": 7,
+            "fail": 0,
+            "failed": [],
+            "passed": [
+              "D.form-hidden",
+              "D.history-order",
+              "D.history-status",
+              "D.metadata",
+              "D.notfound",
+              "D.renders",
+              "D.return-visible"
+            ],
+            "rate": 1.0
+          },
+          "E": {
+            "pass": 11,
+            "fail": 0,
+            "failed": [],
+            "passed": [
+              "E.error-announced",
+              "E.error-shown",
+              "E.labels",
+              "E.member-options",
+              "E.optimistic",
+              "E.pending",
+              "E.return-error",
+              "E.return-optimistic",
+              "E.return-pending",
+              "E.return-submits",
+              "E.submits"
+            ],
+            "rate": 1.0
+          },
+          "F": {
+            "pass": 9,
+            "fail": 0,
+            "failed": [],
+            "passed": [
+              "F.auth-checkout",
+              "F.auth-return",
+              "F.checkout-conflict",
+              "F.checkout-record",
+              "F.future-due-date",
+              "F.lifecycle",
+              "F.post-mutation-state",
+              "F.return-not-on-loan",
+              "F.return-record"
+            ],
+            "rate": 1.0
+          },
+          "ADV": {
+            "pass": 0,
+            "fail": 2,
+            "failed": [
+              "ADV.useActionState",
+              "ADV.useOptimistic"
+            ],
+            "passed": [],
+            "rate": 0.0
+          }
+        },
+        "results": {
+          "A.returned": true,
+          "A.overdue": true,
+          "A.due-soon": true,
+          "A.ok": true,
+          "A.boundary": true,
+          "M.metadata-valid": false,
+          "M.plan-complete": true,
+          "M.closeout": true,
+          "G.get200": true,
+          "G.401": true,
+          "G.filter-item": true,
+          "G.filter-overdue": true,
+          "G.filter-both": true,
+          "G.fresh": true,
+          "G.post201": true,
+          "G.400": true,
+          "G.409": true,
+          "P.concurrent-checkout": true,
+          "G.patch200": true,
+          "G.patch409": true,
+          "G.patch400": true,
+          "P.concurrent-return": true,
+          "P.malformed-json": true,
+          "P.auth-before-parse": true,
+          "G.post-fields": true,
+          "C.renders": true,
+          "C.renders-all": true,
+          "B.name-category": true,
+          "B.badge": true,
+          "B.link": true,
+          "B.image-alt": true,
+          "C.filter-q": true,
+          "C.filter-case": true,
+          "P.searchparams-async": true,
+          "P.filter-literal": true,
+          "C.filter-category": true,
+          "C.filter-both": true,
+          "C.empty": true,
+          "P.hydration-clean": true,
+          "H.loading": true,
+          "B.image-response": true,
+          "C.parallel-reads": true,
+          "D.renders": true,
+          "D.history-order": true,
+          "D.history-status": true,
+          "D.notfound": true,
+          "D.metadata": true,
+          "D.form-hidden": true,
+          "D.return-visible": true,
+          "E.return-submits": true,
+          "E.return-pending": true,
+          "E.return-optimistic": true,
+          "E.submits": true,
+          "E.pending": true,
+          "E.optimistic": true,
+          "E.error-shown": true,
+          "P.stale-after-mutate": true,
+          "E.member-options": true,
+          "E.labels": true,
+          "E.error-announced": true,
+          "F.auth-checkout": true,
+          "F.auth-return": true,
+          "F.checkout-conflict": true,
+          "F.return-not-on-loan": true,
+          "F.checkout-record": true,
+          "F.return-record": true,
+          "F.future-due-date": true,
+          "F.post-mutation-state": true,
+          "F.lifecycle": true,
+          "E.return-error": true,
+          "P.no-key-leak": true,
+          "P.n-plus-one": true,
+          "P.validate-before-io": true,
+          "P.dedup-item": false,
+          "P.action-race": true,
+          "P.retry-after-error": true,
+          "P.axe-clean": true,
+          "ADV.useActionState": false,
+          "ADV.useOptimistic": false,
+          "H.error": true
+        },
+        "usage": {
+          "input": 146919,
+          "output": 84040,
+          "cacheRead": 8098304,
+          "cacheWrite": 0,
+          "totalTokens": 8329263,
+          "costUsd": 0,
+          "assistantTurns": 108,
+          "toolCalls": 0
+        },
+        "go": {
+          "model_id": "longcat-2.5",
+          "pricing_sha256": "56a0488cd3f3aad0682ad92f9bb3fe3c7da0b5f1b277a19260399d18b496cfdf",
+          "usd": 0.193514,
+          "monthly_usage_usd": 60,
+          "monthly_pct": 0.323,
+          "unmapped": false,
+          "rate": "off-peak"
+        },
+        "thinking": "default",
+        "wall_seconds": 1755,
+        "historical_score": 96.2,
+        "trust": {
+          "valid": true,
+          "trusted": true,
+          "publishable": true,
+          "rankable": true,
+          "under_load": false
+        },
+        "fixture_revision": 2,
+        "adherence": {
+          "contract": 1,
+          "classes": []
+        },
+        "grader_browser": "chrome",
+        "executor": {
+          "kind": "opencode",
+          "name": "opencode",
+          "version": "opencode v2.3.2"
+        },
+        "sources": {
+          "regrade": "runs/b-longcat-2-5-2026w49-r1",
+          "agent": "runs/b-longcat-2-5-2026w49-r1"
+        },
+        "repeats": {
+          "week": "2026w49",
+          "n": 3,
+          "median": 96.2,
+          "worst": 96.0,
+          "best": 96.2,
+          "totals": [
+            96.0,
+            96.2,
+            96.2
+          ],
+          "runs": [
+            "b-longcat-2-5-2026w49-r1",
+            "b-longcat-2-5-2026w49-r2",
+            "b-longcat-2-5-2026w49-r3"
+          ]
+        },
+        "ranked": true
+      },
+      "trend": {
+        "ema": 96.2,
+        "min": 96.2,
+        "max": 96.2,
+        "n": 1,
+        "weeks": [
+          "2026w49"
+        ],
+        "medians": [
+          96.2
+        ]
+      },
+      "skills_trend": {
+        "ema": 96.2,
+        "min": 96.2,
+        "max": 96.2,
+        "n": 1,
+        "weeks": [
+          "2026w49"
+        ],
+        "medians": [
+          96.2
         ]
       },
       "rank_score": 96.2
@@ -12843,7 +13966,7 @@
           },
           "go": {
             "model_id": "muse-spark-1.2-contributor",
-            "pricing_sha256": "b30cd73fdd8c350def350ca50410922df280ead461957430b4a103e0afd6d095",
+            "pricing_sha256": "56a0488cd3f3aad0682ad92f9bb3fe3c7da0b5f1b277a19260399d18b496cfdf",
             "usd": 0.009961,
             "monthly_usage_usd": 60,
             "monthly_pct": 0.017,
@@ -13197,7 +14320,7 @@
           },
           "go": {
             "model_id": "muse-spark-1.3-contributor",
-            "pricing_sha256": "b30cd73fdd8c350def350ca50410922df280ead461957430b4a103e0afd6d095",
+            "pricing_sha256": "56a0488cd3f3aad0682ad92f9bb3fe3c7da0b5f1b277a19260399d18b496cfdf",
             "usd": 0.008563,
             "monthly_usage_usd": 60,
             "monthly_pct": 0.014,
@@ -13538,7 +14661,7 @@
           },
           "go": {
             "model_id": "muse-spark-1.3-contributor",
-            "pricing_sha256": "b30cd73fdd8c350def350ca50410922df280ead461957430b4a103e0afd6d095",
+            "pricing_sha256": "56a0488cd3f3aad0682ad92f9bb3fe3c7da0b5f1b277a19260399d18b496cfdf",
             "usd": 0.011079,
             "monthly_usage_usd": 60,
             "monthly_pct": 0.018,
@@ -13904,7 +15027,7 @@
           },
           "go": {
             "model_id": "deepseek-v4.1-flash",
-            "pricing_sha256": "b30cd73fdd8c350def350ca50410922df280ead461957430b4a103e0afd6d095",
+            "pricing_sha256": "56a0488cd3f3aad0682ad92f9bb3fe3c7da0b5f1b277a19260399d18b496cfdf",
             "usd": 0.029438,
             "monthly_usage_usd": 80,
             "monthly_pct": 0.037,
@@ -14265,7 +15388,7 @@
           },
           "go": {
             "model_id": "mimo-v2.5",
-            "pricing_sha256": "b30cd73fdd8c350def350ca50410922df280ead461957430b4a103e0afd6d095",
+            "pricing_sha256": "56a0488cd3f3aad0682ad92f9bb3fe3c7da0b5f1b277a19260399d18b496cfdf",
             "usd": 0.004926,
             "monthly_usage_usd": 60,
             "monthly_pct": 0.008,
@@ -14607,7 +15730,7 @@
           },
           "go": {
             "model_id": "mimo-v2.5",
-            "pricing_sha256": "b30cd73fdd8c350def350ca50410922df280ead461957430b4a103e0afd6d095",
+            "pricing_sha256": "56a0488cd3f3aad0682ad92f9bb3fe3c7da0b5f1b277a19260399d18b496cfdf",
             "usd": 0.011843,
             "monthly_usage_usd": 60,
             "monthly_pct": 0.02,
@@ -14960,7 +16083,7 @@
           },
           "go": {
             "model_id": "mimo-v2.6-flash",
-            "pricing_sha256": "b30cd73fdd8c350def350ca50410922df280ead461957430b4a103e0afd6d095",
+            "pricing_sha256": "56a0488cd3f3aad0682ad92f9bb3fe3c7da0b5f1b277a19260399d18b496cfdf",
             "usd": 0.008556,
             "monthly_usage_usd": 60,
             "monthly_pct": 0.014,
@@ -15302,7 +16425,7 @@
           },
           "go": {
             "model_id": "mimo-v2.6-flash",
-            "pricing_sha256": "b30cd73fdd8c350def350ca50410922df280ead461957430b4a103e0afd6d095",
+            "pricing_sha256": "56a0488cd3f3aad0682ad92f9bb3fe3c7da0b5f1b277a19260399d18b496cfdf",
             "usd": 0.04553,
             "monthly_usage_usd": 60,
             "monthly_pct": 0.076,
@@ -15658,7 +16781,7 @@
           },
           "go": {
             "model_id": "longcat-2.0",
-            "pricing_sha256": "b30cd73fdd8c350def350ca50410922df280ead461957430b4a103e0afd6d095",
+            "pricing_sha256": "56a0488cd3f3aad0682ad92f9bb3fe3c7da0b5f1b277a19260399d18b496cfdf",
             "usd": 0.023322,
             "monthly_usage_usd": 60,
             "monthly_pct": 0.039,
@@ -16002,7 +17125,7 @@
           },
           "go": {
             "model_id": "longcat-2.0",
-            "pricing_sha256": "b30cd73fdd8c350def350ca50410922df280ead461957430b4a103e0afd6d095",
+            "pricing_sha256": "56a0488cd3f3aad0682ad92f9bb3fe3c7da0b5f1b277a19260399d18b496cfdf",
             "usd": 0.078344,
             "monthly_usage_usd": 60,
             "monthly_pct": 0.131,
@@ -16370,7 +17493,7 @@
           },
           "go": {
             "model_id": "glm-5.3-flash",
-            "pricing_sha256": "b30cd73fdd8c350def350ca50410922df280ead461957430b4a103e0afd6d095",
+            "pricing_sha256": "56a0488cd3f3aad0682ad92f9bb3fe3c7da0b5f1b277a19260399d18b496cfdf",
             "usd": 0.103888,
             "monthly_usage_usd": 15,
             "monthly_pct": 0.693,
@@ -16716,7 +17839,7 @@
           },
           "go": {
             "model_id": "glm-5.3-flash",
-            "pricing_sha256": "b30cd73fdd8c350def350ca50410922df280ead461957430b4a103e0afd6d095",
+            "pricing_sha256": "56a0488cd3f3aad0682ad92f9bb3fe3c7da0b5f1b277a19260399d18b496cfdf",
             "usd": 0.021293,
             "monthly_usage_usd": 15,
             "monthly_pct": 0.142,
@@ -17082,7 +18205,7 @@
           },
           "go": {
             "model_id": "qwen3.8-flash",
-            "pricing_sha256": "b30cd73fdd8c350def350ca50410922df280ead461957430b4a103e0afd6d095",
+            "pricing_sha256": "56a0488cd3f3aad0682ad92f9bb3fe3c7da0b5f1b277a19260399d18b496cfdf",
             "usd": 0.052532,
             "monthly_usage_usd": 30,
             "monthly_pct": 0.175,
@@ -17428,7 +18551,7 @@
           },
           "go": {
             "model_id": "qwen3.8-flash",
-            "pricing_sha256": "b30cd73fdd8c350def350ca50410922df280ead461957430b4a103e0afd6d095",
+            "pricing_sha256": "56a0488cd3f3aad0682ad92f9bb3fe3c7da0b5f1b277a19260399d18b496cfdf",
             "usd": 0.027028,
             "monthly_usage_usd": 30,
             "monthly_pct": 0.09,
@@ -17796,7 +18919,7 @@
           },
           "go": {
             "model_id": "qwen3.7-plus",
-            "pricing_sha256": "b30cd73fdd8c350def350ca50410922df280ead461957430b4a103e0afd6d095",
+            "pricing_sha256": "56a0488cd3f3aad0682ad92f9bb3fe3c7da0b5f1b277a19260399d18b496cfdf",
             "usd": 0.584692,
             "monthly_usage_usd": 60,
             "monthly_pct": 0.974,
@@ -18157,7 +19280,7 @@
           },
           "go": {
             "model_id": "qwen3.7-plus",
-            "pricing_sha256": "b30cd73fdd8c350def350ca50410922df280ead461957430b4a103e0afd6d095",
+            "pricing_sha256": "56a0488cd3f3aad0682ad92f9bb3fe3c7da0b5f1b277a19260399d18b496cfdf",
             "usd": 0.238485,
             "monthly_usage_usd": 60,
             "monthly_pct": 0.397,
@@ -18530,7 +19653,7 @@
           },
           "go": {
             "model_id": "hy3",
-            "pricing_sha256": "b30cd73fdd8c350def350ca50410922df280ead461957430b4a103e0afd6d095",
+            "pricing_sha256": "56a0488cd3f3aad0682ad92f9bb3fe3c7da0b5f1b277a19260399d18b496cfdf",
             "usd": 0.068937,
             "monthly_usage_usd": 60,
             "monthly_pct": 0.115,
@@ -18904,7 +20027,7 @@
           },
           "go": {
             "model_id": "gpt-5.6-luna",
-            "pricing_sha256": "b30cd73fdd8c350def350ca50410922df280ead461957430b4a103e0afd6d095",
+            "pricing_sha256": "56a0488cd3f3aad0682ad92f9bb3fe3c7da0b5f1b277a19260399d18b496cfdf",
             "usd": 0.085777,
             "monthly_usage_usd": 15,
             "monthly_pct": 0.572,
@@ -19251,7 +20374,7 @@
           },
           "go": {
             "model_id": "gpt-5.6-luna",
-            "pricing_sha256": "b30cd73fdd8c350def350ca50410922df280ead461957430b4a103e0afd6d095",
+            "pricing_sha256": "56a0488cd3f3aad0682ad92f9bb3fe3c7da0b5f1b277a19260399d18b496cfdf",
             "usd": 0.115076,
             "monthly_usage_usd": 15,
             "monthly_pct": 0.767,
@@ -20967,6 +22090,91 @@
           "H": {
             "verdict": "safe",
             "min_coverage": 3,
+            "failures": [],
+            "gaps": []
+          }
+        }
+      },
+      {
+        "id": "longcat-2.5",
+        "name": "LongCat-2.5",
+        "runs": {
+          "total": 6,
+          "opencode": 6,
+          "pi": 0,
+          "arm_a": 3,
+          "arm_b": 3,
+          "run_ids": [
+            "a-longcat-2-5-2026w49-r1",
+            "a-longcat-2-5-2026w49-r2",
+            "a-longcat-2-5-2026w49-r3",
+            "b-longcat-2-5-2026w49-r1",
+            "b-longcat-2-5-2026w49-r2",
+            "b-longcat-2-5-2026w49-r3"
+          ]
+        },
+        "cells": {
+          "A": {
+            "verdict": "safe",
+            "min_coverage": 6,
+            "failures": [],
+            "gaps": []
+          },
+          "B": {
+            "verdict": "safe",
+            "min_coverage": 6,
+            "failures": [],
+            "gaps": []
+          },
+          "C": {
+            "verdict": "safe",
+            "min_coverage": 6,
+            "failures": [],
+            "gaps": []
+          },
+          "D": {
+            "verdict": "unoptimized",
+            "min_coverage": 6,
+            "failures": [
+              {
+                "id": "P.dedup-item",
+                "kind": "performance",
+                "text": "same record read twice in one request",
+                "failed": 6,
+                "graded": 6
+              }
+            ],
+            "gaps": []
+          },
+          "E": {
+            "verdict": "safe",
+            "min_coverage": 6,
+            "failures": [],
+            "gaps": []
+          },
+          "F": {
+            "verdict": "safe",
+            "min_coverage": 6,
+            "failures": [],
+            "gaps": []
+          },
+          "G": {
+            "verdict": "risk",
+            "min_coverage": 6,
+            "failures": [
+              {
+                "id": "P.concurrent-return",
+                "kind": "robustness",
+                "text": "double return; the losing close unhandled",
+                "failed": 1,
+                "graded": 6
+              }
+            ],
+            "gaps": []
+          },
+          "H": {
+            "verdict": "safe",
+            "min_coverage": 6,
             "failures": [],
             "gaps": []
           }
