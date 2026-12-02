@@ -386,10 +386,10 @@ Run in the worktree. No model call.
   - Result: corrected Green gate, each part through heavy-run with
     `set -o pipefail` and the worktree TMPDIR. The first-run parts piped
     through `tail` inside `-c`, so their exits were tail's; these logs
-    supersede them. `t42-green-part1.log` PART1_EXIT:0 (`Test Files 2 passed
-    (2)`, `Tests 17 passed (17)`). `t42-green-part2.log` PART2_EXIT:0 (`Test
-    Files 46 passed (46)`, `Tests 535 passed (535)`). `t42-green-part3.log`
-    PART3_EXIT:0 (same 46/535). No failure and no exception.
+    supersede them. `t42-green-part1.log` PART1_EXIT:0.
+    `t42-green-part2.log` PART2_EXIT:0. `t42-green-part3.log` PART3_EXIT:0.
+    No failure and no exception. The full `Test Files` and `Tests` summary
+    lines are in each log.
   - Result: canaries `canary-rigor-reference-adm-1` and `-adm-2` each read
     `valid=true total=100` with all three admitted ids true.
     `runs/control-batch-mx6208le-a7bcef` reads `passed=true
