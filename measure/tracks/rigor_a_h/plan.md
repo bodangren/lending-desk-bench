@@ -422,10 +422,39 @@ Run in the worktree. No model call.
     `b578e1d47fad51d8116cab09cd5f4ec22872844a1de518c66837ed519c481ed1`
     before and after. No stored run was touched.
   - Verify: the task quotes the `SWEEP.GATE` line. When it shows `verdict=fail`, tasks 5.2 to 5.4 stay blocked, and the orchestrator sends the numbers to the owner.
-- [~] 4.4 Frontier report (spec FR-8). Quote the `SWEEP.FRONTIER` line.
+- [x] 4.4 Frontier report (spec FR-8). Quote the `SWEEP.FRONTIER` line.
   Turn the `SWEEP.DOMAIN` lines of the admitted set into a domain table.
   The table has one row for each model and one column for each domain. Each
-  cell reads `clean_current → clean_after of runs`.
+  cell reads `clean_current → clean_after of runs`. 2d011cc
+  - Result: `SWEEP.FRONTIER runs=8 saturated_after=8` in
+    `measure/runs/rigor_a_h/sweep-admitted.log`. `saturated_after` equals
+    `runs`, so owner decision D2 opens and task 6.1 opens. This role decides
+    neither D1 nor D2.
+  - Result: domain table from the 168 `SWEEP.DOMAIN` lines of the admitted
+    report `sweep-report/rigor-sweep-admitted-2026-12-02.json` (21 rows,
+    8 domain columns; each cell matches its line):
+    | model | A | B | C | D | E | F | G | H |
+    | opencode-go/claude-haiku-5-5 | 2→2 of 2 | 2→2 of 2 | 2→2 of 2 | 2→2 of 2 | 2→2 of 2 | 2→2 of 2 | 2→2 of 2 | 2→2 of 2 |
+    | opencode-go/deepseek-v4-flash-vision-exp | 3→3 of 3 | 3→3 of 3 | 3→3 of 3 | 3→3 of 3 | 3→3 of 3 | 3→3 of 3 | 3→3 of 3 | 3→3 of 3 |
+    | opencode-go/deepseek-v4.1-flash | 4→4 of 4 | 4→4 of 4 | 4→4 of 4 | 4→4 of 4 | 4→4 of 4 | 4→4 of 4 | 4→4 of 4 | 4→4 of 4 |
+    | opencode-go/glm-5.3-flash | 3→3 of 3 | 3→3 of 3 | 3→3 of 3 | 2→2 of 3 | 1→1 of 3 | 2→2 of 3 | 3→3 of 3 | 2→2 of 3 |
+    | opencode-go/gpt-5.6-luna | 2→2 of 2 | 2→2 of 2 | 2→2 of 2 | 2→2 of 2 | 2→2 of 2 | 0→0 of 2 | 2→2 of 2 | 2→2 of 2 |
+    | opencode-go/gpt-6-luna | 2→2 of 2 | 2→2 of 2 | 2→2 of 2 | 2→2 of 2 | 2→2 of 2 | 2→2 of 2 | 2→2 of 2 | 2→2 of 2 |
+    | opencode-go/hy3 | 1→1 of 1 | 1→1 of 1 | 1→1 of 1 | 1→1 of 1 | 1→1 of 1 | 0→0 of 1 | 1→1 of 1 | 1→1 of 1 |
+    | opencode-go/longcat-2.0 | 3→3 of 3 | 3→3 of 3 | 2→2 of 3 | 3→3 of 3 | 0→0 of 3 | 1→1 of 3 | 0→0 of 3 | 3→3 of 3 |
+    | opencode-go/mimo-v2.5 | 3→3 of 3 | 3→3 of 3 | 3→3 of 3 | 3→3 of 3 | 0→0 of 3 | 1→0 of 3 | 3→1 of 3 | 3→3 of 3 |
+    | opencode-go/mimo-v2.5-pro | 2→2 of 2 | 2→2 of 2 | 2→2 of 2 | 2→2 of 2 | 0→0 of 2 | 1→0 of 2 | 2→1 of 2 | 2→2 of 2 |
+    | opencode-go/mimo-v2.6-flash | 2→2 of 2 | 1→1 of 2 | 1→1 of 2 | 1→1 of 2 | 1→1 of 2 | 1→1 of 2 | 1→1 of 2 | 1→1 of 2 |
+    | opencode-go/minimax-m2.5 | 3→3 of 3 | 3→3 of 3 | 3→3 of 3 | 3→3 of 3 | 0→0 of 3 | 1→0 of 3 | 3→2 of 3 | 3→3 of 3 |
+    | opencode-go/minimax-m2.7 | 3→3 of 3 | 3→3 of 3 | 2→2 of 3 | 2→2 of 3 | 0→0 of 3 | 0→0 of 3 | 3→2 of 3 | 3→3 of 3 |
+    | opencode-go/minimax-m3 | 1→1 of 1 | 1→1 of 1 | 1→1 of 1 | 1→1 of 1 | 1→1 of 1 | 0→0 of 1 | 1→1 of 1 | 1→1 of 1 |
+    | opencode-go/minimax-m3.1-flash | 2→2 of 2 | 2→2 of 2 | 2→2 of 2 | 2→2 of 2 | 2→2 of 2 | 2→2 of 2 | 2→2 of 2 | 2→2 of 2 |
+    | opencode-go/muse-spark-1.2-contributor | 2→2 of 2 | 2→2 of 2 | 2→2 of 2 | 2→2 of 2 | 2→2 of 2 | 2→0 of 2 | 2→0 of 2 | 2→2 of 2 |
+    | opencode-go/muse-spark-1.3-contributor | 3→3 of 3 | 3→3 of 3 | 3→3 of 3 | 3→3 of 3 | 3→3 of 3 | 3→1 of 3 | 3→3 of 3 | 3→3 of 3 |
+    | opencode-go/omen-alpha | 1→1 of 1 | 1→1 of 1 | 1→1 of 1 | 1→1 of 1 | 0→0 of 1 | 1→1 of 1 | 1→1 of 1 | 1→1 of 1 |
+    | opencode-go/qwen3.6-plus | 1→1 of 2 | 2→2 of 2 | 2→2 of 2 | 1→1 of 2 | 0→0 of 2 | 1→0 of 2 | 1→1 of 2 | 1→1 of 2 |
+    | opencode-go/qwen3.7-plus | 2→2 of 2 | 2→2 of 2 | 2→2 of 2 | 2→2 of 2 | 0→0 of 2 | 0→0 of 2 | 2→0 of 2 | 2→2 of 2 |
+    | opencode-go/qwen3.8-flash | 3→3 of 3 | 3→3 of 3 | 3→3 of 3 | 2→2 of 3 | 2→2 of 3 | 2→1 of 3 | 2→2 of 3 | 2→2 of 3 |
   - Verify: the task quotes the `SWEEP.FRONTIER` line. When `saturated_after` equals `runs`, the spec table shows D2 as open and task 6.1 opens.
   - Verify: the domain table has 21 rows and 8 domain columns. Each cell matches its `SWEEP.DOMAIN` line in `measure/runs/rigor_a_h/sweep.log`.
 
