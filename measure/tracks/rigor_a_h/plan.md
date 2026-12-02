@@ -126,7 +126,7 @@ Run in the worktree. Red commits on the branch `rigor-a-h`.
     pass. Full record: `measure/runs/rigor_a_h/mid-red-9cb192a.log`.
   - Verify: the recorded exit code is not 0, and the recorded failures are only those of tasks 2.1 and 2.2.
 
-## Phase 3: Implement (Green)
+## Phase 3: Implement (Green) [checkpoint: 17425a0]
 
 Run in the worktree. Green commits on the branch `rigor-a-h`.
 
@@ -323,6 +323,7 @@ Run in the worktree. Green commits on the branch `rigor-a-h`.
   - Result: variant 06 attempt 1 failed `E.return-optimistic` because the overlay was not optimistic. The corrected overlay passed, and the first-attempt artifacts stay at `measure/runs/rigor_a_h/v06-initial/`.
   - Result: Review A artifact `measure/runs/rigor_a_h/review-a-7198e4b.json` reports status pass on 7198e4b and closes RA-3.
   - Result: the full Green gate ran as three separate `heavy-run.sh` calls with the worktree TMPDIR and a lock check before each. Each part exits 0 with no exception. Logs: `measure/runs/rigor_a_h/t38-green-part1.log`, `-part2.log`, `-part3.log`.
+  - Result: Phase 3 accepted on 17425a0: measure/runs/rigor_a_h/phase-acceptance-17425a0-r2.json (pass). Review A review-a-17425a0.json, Review B review-b-17425a0.json (first Review B run, required by test-strategy section 11), adversarial adversarial-17425a0.json (runs canary-rigor-variant-01-r2 to -10-r2, all valid=true). RB-1 (nonblocking) is in tech-debt.md.
 
 ## Phase 4: Measure separation
 
