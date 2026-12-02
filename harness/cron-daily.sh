@@ -90,6 +90,7 @@ PUB_WT=""
 PUBLISH_ALLOW=(
   "docs/assets/data/benchmark.json"
   "docs/assets/data/tracks.json"
+  "docs/assets/data/bugfix.json"
   "docs/assets/data/real-work.json"
   "docs/assets/data/model-guide.json"
   "docs/assets/data/review.json"
@@ -97,6 +98,8 @@ PUBLISH_ALLOW=(
   "docs/real-work.html"
   "docs/review.html"
 )
+# The model pages docs/models/<id>.html are also allowed. One safe path segment
+# names the id, so publication_model_page accepts them, not a list entry.
 # The ingest-generated subset is dropped when the ingest is skipped.
 INGEST_ALLOW=(
   "docs/assets/data/real-work.json"
@@ -315,6 +318,39 @@ publication_load_paths() {
   return 0
 }
 
+# True for a model page docs/models/<id>.html. The id is one path segment of
+# letters, digits, dot, dash, and underscore. It has no parent step.
+publication_model_page() {
+  local path="$1"
+  case "$path" in
+    *..*) return 1 ;;
+  esac
+  [[ "$path" =~ ^docs/models/[A-Za-z0-9._-]+\.html$ ]]
+}
+
+# Print the paths of one publish, one path for each line. The benchmark paths
+# stay in the set when the ingest is skipped: the daily job rebuilds the bugfix
+# data and the model pages. The ingest paths join only when INGEST_PUBLISH is 1.
+# An argument of 0 or 1 replaces INGEST_PUBLISH. Run it in the repository root.
+publication_path_set() {
+  local with_ingest="${1:-$INGEST_PUBLISH}" rel ing drop page
+  for rel in "${PUBLISH_ALLOW[@]}"; do
+    drop=0
+    for ing in "${INGEST_ALLOW[@]}"; do
+      if [ "$rel" = "$ing" ]; then drop=1; break; fi
+    done
+    if [ "$drop" -eq 0 ] && [ -e "$rel" ]; then printf '%s\n' "$rel"; fi
+  done
+  for page in docs/models/*.html; do
+    if [ -f "$page" ] && publication_model_page "$page"; then printf '%s\n' "$page"; fi
+  done
+  if [ "$with_ingest" -eq 1 ]; then
+    for rel in "${INGEST_ALLOW[@]}"; do
+      if [ -e "$rel" ]; then printf '%s\n' "$rel"; fi
+    done
+  fi
+}
+
 # True when every changed path of the one outgoing commit is allowlisted.
 publication_paths_allowed() {
   local base="$1" commit="$2" path allow
@@ -325,6 +361,7 @@ publication_paths_allowed() {
   fi
   for path in "${PUBLISH_PATHS_LIST[@]}"; do
     [ -z "$path" ] && continue
+    if publication_model_page "$path"; then continue; fi
     for allow in "${PUBLISH_ALLOW[@]}"; do
       if [ "$path" = "$allow" ]; then continue 2; fi
     done
@@ -1139,19 +1176,9 @@ fs.writeFileSync(process.argv[5], JSON.stringify(rec, null, 2) + "\n");
 # commit, staged file, or other path can leave the machine.
 cd "$ROOT"
 BENCH_PATHS=()
-for rel in "${PUBLISH_ALLOW[@]}"; do
-  DROP=0
-  for ing in "${INGEST_ALLOW[@]}"; do
-    if [ "$rel" = "$ing" ]; then DROP=1; break; fi
-  done
-  if [ "$DROP" -eq 0 ] && [ -e "$rel" ]; then BENCH_PATHS+=("$rel"); fi
-done
-PUBLISH_PATHS=("${BENCH_PATHS[@]}")
-if [ "$INGEST_PUBLISH" -eq 1 ]; then
-  for rel in "${INGEST_ALLOW[@]}"; do
-    if [ -e "$rel" ]; then PUBLISH_PATHS+=("$rel"); fi
-  done
-fi
+mapfile -t BENCH_PATHS < <(publication_path_set 0)
+PUBLISH_PATHS=()
+mapfile -t PUBLISH_PATHS < <(publication_path_set "$INGEST_PUBLISH")
 if [ "${#PUBLISH_PATHS[@]}" -eq 0 ]; then publish_none_exit; fi
 
 # The publish runs on main only. A detached HEAD counts as the branch `detached`.
