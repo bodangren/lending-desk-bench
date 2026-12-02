@@ -1,0 +1,34 @@
+MEASURE_AGENT_RESULT
+role: green
+track: preflight_skill_pins_20261202
+phase: Phase 1
+task: 1.2
+status: pass
+phase_base_sha: 04a22e47a3a62ae8185be51d280963806f89dd1f
+role_base_sha: f7c8ae00fc82d76956736f88161eda95a61ec07c
+red_commit: d8c153b7cb5fe216b21b65dbd4bf81806e9a7b55
+implementation_commit: 6c047f2317e8b1cc3420bcb8e69bc62b70b1c724
+plan_evidence_commit: 0a3f8af7fb4a5fe8edc6d0a2d6989c4b48ec6eed
+head_before_evidence_log_commit: 0a3f8af7fb4a5fe8edc6d0a2d6989c4b48ec6eed
+red_test_command: cd harness && BENCH_META=1 npx vitest run tests/meta/skill-pins.test.ts --maxWorkers=1
+red_test_result: PASS; Test Files 1 passed; Tests 10 passed (10)
+red_rerun_before_implementation: expected baseline; Test Files 1 failed; Tests 8 failed and 2 passed (10)
+gate1: exit 0; Test Files 1 passed; Tests 10 passed (10); measure/runs/preflight_skill_pins_20261202/green-part1.log
+gate2: exit 0; Test Files 43 passed; Tests 503 passed (503); measure/runs/preflight_skill_pins_20261202/green-part2.log
+gate3: exit 0; Test Files 43 passed; Tests 503 passed (503); measure/runs/preflight_skill_pins_20261202/green-part3.log
+pin_source: newest arm-B provenance runs/b-longcat-2-5-2026w49-r3/artifacts/provenance.json
+pin_tree_sha256: 0ed126ac086545afabe054e659e28a918cd800ec633c8ff0db5cd5fdc7cc9ee8
+pin_table:
+  measure pinned=18bd5081c3ed3340886764dcc677eea6a60a89d4d331e002beb03d85503baa57 live=e764faff1ebbb2771becd6a1f5e45e9b4c833ff1106b85e39ffd2c8cc3bd0705 match=false
+  next-best-practices pinned=66f7408192818a0742ea30dd1a5b2da7ca272fefcf30f2d5b841fca1f7e85ea8 live=66f7408192818a0742ea30dd1a5b2da7ca272fefcf30f2d5b841fca1f7e85ea8 match=true
+  vercel-react-best-practices pinned=37c1ee962b0e34e374d96fb38b1a3864b6236ccd7d2843dfca98b17341b45ad3 live=37c1ee962b0e34e374d96fb38b1a3864b6236ccd7d2843dfca98b17341b45ad3 match=true
+  vercel-composition-patterns pinned=1e55fcf749a20281cb67483e16e653844030278579da694ea2f7b2605102c486 live=1e55fcf749a20281cb67483e16e653844030278579da694ea2f7b2605102c486 match=true
+  build-graph pinned=b0e24e835c858516e7dc219a8648829174311b4a2e14e83b51ed11e5a1eecda9 live=d60e8c28651c5d29bc2f46894d9ed7a93e2104d21dfeedb7af1ca5a950d01b60 match=false
+tech_debt_comparison: next-best-practices newest provenance pin equals 2026-09 pin 66f7408192818a0742ea30dd1a5b2da7ca272fefcf30f2d5b841fca1f7e85ea8
+new_files: harness/hash-tree.cjs; harness/skill-pins.json; measure/runs/preflight_skill_pins_20261202/green-red-rerun.log; measure/runs/preflight_skill_pins_20261202/green-part1.log; measure/runs/preflight_skill_pins_20261202/green-part2.log; measure/runs/preflight_skill_pins_20261202/green-part3.log
+changed_test_helper: harness/tests/meta/opencode-run-fixtures.ts (keeps synthetic arm-B fixtures pinned to their synthetic tree)
+targeted_red_command_output: 10 passed
+live_skill_mismatches: measure, build-graph; pins remain from the newest provenance; skill folders were not changed
+plan_tasks: 1.2 marked [x] with implementation SHA 6c047f2317e8b1cc3420bcb8e69bc62b70b1c724; 1.3 moved to [~]
+handoff: Review A on Green HEAD 0a3f8af7fb4a5fe8edc6d0a2d6989c4b48ec6eed; report live measure and build-graph mismatches to PM
+END_MEASURE_AGENT_RESULT

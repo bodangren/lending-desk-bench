@@ -1,0 +1,198 @@
+
+ RUN  v5.1.2 /home/daniebo/Desktop/lending-desk-bench/harness
+
+ ❯ tests/meta/skill-pins.test.ts (10 tests | 8 failed) 35374ms
+   ❯ arm-B skill pin preflight (10)
+     ❯ default pin table (3)
+       × harness/skill-pins.json exists and names exactly the five arm-B ids with 64-hex sha256 values 6ms
+       × the tree hash equals sha256(JSON.stringify(skills)) in ARM_B_SKILLS order 1ms
+       × run.sh reads the default table when BENCH_SKILL_PINS is unset: a fake skill tree is drift 5363ms
+     ❯ missing folder (1)
+       × a missing skill folder stops run.sh before any agent or grade step and names the folder 4272ms
+     ❯ drifted folder (4)
+       × a changed SKILL.md in next-best-practices stops run.sh before any agent or grade step and names the folder 4314ms
+       × a changed nested file in measure stops run.sh before any agent or grade step and names the folder 4353ms
+       × an added file in vercel-react-best-practices stops run.sh before any agent or grade step and names the folder 4243ms
+       × a removed nested file in vercel-composition-patterns stops run.sh before any agent or grade step and names the folder 4214ms
+     ✓ GUARD cases (pass before Green by design) (2)
+       ✓ GUARD: a matching skill set raises no pin message and the run reaches the agent container 4356ms
+       ✓ GUARD: arm A does not check skills, even with an empty skill root and a stale pin table 4247ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 8 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/meta/skill-pins.test.ts > arm-B skill pin preflight > default pin table > harness/skill-pins.json exists and names exactly the five arm-B ids with 64-hex sha256 values
+AssertionError: harness/skill-pins.json is missing: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/meta/skill-pins.test.ts:105:74
+    103|
+    104|     it("harness/skill-pins.json exists and names exactly the five arm-…
+    105|       expect(existsSync(pinsPath), "harness/skill-pins.json is missing…
+       |                                                                          ^
+    106|       const pins = JSON.parse(readFileSync(pinsPath, "utf8"));
+    107|       expect(Object.keys(pins.skills)).toEqual([...ARM_B_SKILLS]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/8]⎯
+
+ FAIL  tests/meta/skill-pins.test.ts > arm-B skill pin preflight > default pin table > the tree hash equals sha256(JSON.stringify(skills)) in ARM_B_SKILLS order
+AssertionError: harness/skill-pins.json is missing: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/meta/skill-pins.test.ts:112:74
+    110|
+    111|     it("the tree hash equals sha256(JSON.stringify(skills)) in ARM_B_S…
+    112|       expect(existsSync(pinsPath), "harness/skill-pins.json is missing…
+       |                                                                          ^
+    113|       const pins = JSON.parse(readFileSync(pinsPath, "utf8"));
+    114|       expect(pins.skill_tree_sha256).toMatch(/^[a-f0-9]{64}$/);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/8]⎯
+
+ FAIL  tests/meta/skill-pins.test.ts > arm-B skill pin preflight > default pin table > run.sh reads the default table when BENCH_SKILL_PINS is unset: a fake skill tree is drift
+AssertionError: expected '[meta-opencode-b-1353345-179622989096…' to match /arm-B skill (drifted from pin|missing…/
+
+- Expected:
+/arm-B skill (drifted from pin|missing): [a-z-]+/
+
++ Received:
+"[meta-opencode-b-1353345-1796229890965] Console credential reached run output; redacted:
+  artifacts/executor/session-export.json
+[meta-opencode-b-1353345-1796229890965] ABORT: Console credential reached run output
+"
+
+ ❯ tests/meta/skill-pins.test.ts:122:22
+    120|       const { result, seen, stderr } = runWith("b", "default-table", u…
+    121|       expect(result.status, stderr).not.toBe(0);
+    122|       expect(stderr).toMatch(/arm-B skill (drifted from pin|missing): …
+       |                      ^
+    123|       expectNothingStarted(seen);
+    124|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/8]⎯
+
+ FAIL  tests/meta/skill-pins.test.ts > arm-B skill pin preflight > missing folder > a missing skill folder stops run.sh before any agent or grade step and names the folder
+AssertionError: expected 'required Arm B skill unavailable: bui…' to match /arm-B skill missing: build-graph/
+
+- Expected:
+/arm-B skill missing: build-graph/
+
++ Received:
+"required Arm B skill unavailable: build-graph
+[meta-opencode-b-1353345-1796229896321] ABORT: candidate provenance could not be written
+"
+
+ ❯ tests/meta/skill-pins.test.ts:131:22
+    129|       const { result, seen, stderr } = runWith("b", "missing", (root) …
+    130|       expect(result.status, stderr).not.toBe(0);
+    131|       expect(stderr).toMatch(/arm-B skill missing: build-graph/);
+       |                      ^
+    132|       expectNothingStarted(seen);
+    133|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/8]⎯
+
+ FAIL  tests/meta/skill-pins.test.ts > arm-B skill pin preflight > drifted folder > a changed SKILL.md in next-best-practices stops run.sh before any agent or grade step and names the folder
+AssertionError: expected '[meta-opencode-b-1353345-179622990059…' to match /arm-B skill drifted from pin: next-be…/
+
+- Expected:
+/arm-B skill drifted from pin: next-best-practices/
+
++ Received:
+"[meta-opencode-b-1353345-1796229900596] Console credential reached run output; redacted:
+  artifacts/executor/session-export.json
+[meta-opencode-b-1353345-1796229900596] ABORT: Console credential reached run output
+"
+
+ ❯ tests/meta/skill-pins.test.ts:148:24
+    146|         const { result, seen, stderr } = runWith("b", `drift-${id}`, m…
+    147|         expect(result.status, stderr).not.toBe(0);
+    148|         expect(stderr).toMatch(new RegExp(`arm-B skill drifted from pi…
+       |                        ^
+    149|         expectNothingStarted(seen);
+    150|       });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/8]⎯
+
+ FAIL  tests/meta/skill-pins.test.ts > arm-B skill pin preflight > drifted folder > a changed nested file in measure stops run.sh before any agent or grade step and names the folder
+AssertionError: expected '[meta-opencode-b-1353345-179622990490…' to match /arm-B skill drifted from pin: measure/
+
+- Expected:
+/arm-B skill drifted from pin: measure/
+
++ Received:
+"[meta-opencode-b-1353345-1796229904907] Console credential reached run output; redacted:
+  artifacts/executor/session-export.json
+[meta-opencode-b-1353345-1796229904907] ABORT: Console credential reached run output
+"
+
+ ❯ tests/meta/skill-pins.test.ts:148:24
+    146|         const { result, seen, stderr } = runWith("b", `drift-${id}`, m…
+    147|         expect(result.status, stderr).not.toBe(0);
+    148|         expect(stderr).toMatch(new RegExp(`arm-B skill drifted from pi…
+       |                        ^
+    149|         expectNothingStarted(seen);
+    150|       });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/8]⎯
+
+ FAIL  tests/meta/skill-pins.test.ts > arm-B skill pin preflight > drifted folder > an added file in vercel-react-best-practices stops run.sh before any agent or grade step and names the folder
+AssertionError: expected '[meta-opencode-b-1353345-179622990926…' to match /arm-B skill drifted from pin: vercel-…/
+
+- Expected:
+/arm-B skill drifted from pin: vercel-react-best-practices/
+
++ Received:
+"[meta-opencode-b-1353345-1796229909260] Console credential reached run output; redacted:
+  artifacts/executor/session-export.json
+[meta-opencode-b-1353345-1796229909260] ABORT: Console credential reached run output
+"
+
+ ❯ tests/meta/skill-pins.test.ts:148:24
+    146|         const { result, seen, stderr } = runWith("b", `drift-${id}`, m…
+    147|         expect(result.status, stderr).not.toBe(0);
+    148|         expect(stderr).toMatch(new RegExp(`arm-B skill drifted from pi…
+       |                        ^
+    149|         expectNothingStarted(seen);
+    150|       });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/8]⎯
+
+ FAIL  tests/meta/skill-pins.test.ts > arm-B skill pin preflight > drifted folder > a removed nested file in vercel-composition-patterns stops run.sh before any agent or grade step and names the folder
+AssertionError: expected '[meta-opencode-b-1353345-179622991350…' to match /arm-B skill drifted from pin: vercel-…/
+
+- Expected:
+/arm-B skill drifted from pin: vercel-composition-patterns/
+
++ Received:
+"[meta-opencode-b-1353345-1796229913503] Console credential reached run output; redacted:
+  artifacts/executor/session-export.json
+[meta-opencode-b-1353345-1796229913503] ABORT: Console credential reached run output
+"
+
+ ❯ tests/meta/skill-pins.test.ts:148:24
+    146|         const { result, seen, stderr } = runWith("b", `drift-${id}`, m…
+    147|         expect(result.status, stderr).not.toBe(0);
+    148|         expect(stderr).toMatch(new RegExp(`arm-B skill drifted from pi…
+       |                        ^
+    149|         expectNothingStarted(seen);
+    150|       });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/8]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  8 failed | 2 passed (10)
+   Start at  23:44:50
+   Duration  35.83s (tests 99%, import 1%)
+
+JSON report written to /home/daniebo/Desktop/lending-desk-bench/harness/results.json

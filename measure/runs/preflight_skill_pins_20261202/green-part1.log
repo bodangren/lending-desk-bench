@@ -1,0 +1,25 @@
+
+ RUN  v5.1.2 /home/daniebo/Desktop/lending-desk-bench/harness
+
+ ✓ tests/meta/skill-pins.test.ts (10 tests) 14087ms
+   ✓ arm-B skill pin preflight (10)
+     ✓ default pin table (3)
+       ✓ run.sh reads the default table when BENCH_SKILL_PINS is unset: a fake skill tree is drift 975ms
+     ✓ missing folder (1)
+       ✓ a missing skill folder stops run.sh before any agent or grade step and names the folder 954ms
+     ✓ drifted folder (4)
+       ✓ a changed SKILL.md in next-best-practices stops run.sh before any agent or grade step and names the folder 938ms
+       ✓ a changed nested file in measure stops run.sh before any agent or grade step and names the folder 924ms
+       ✓ an added file in vercel-react-best-practices stops run.sh before any agent or grade step and names the folder 1023ms
+       ✓ a removed nested file in vercel-composition-patterns stops run.sh before any agent or grade step and names the folder 912ms
+     ✓ GUARD cases (pass before Green by design) (2)
+       ✓ GUARD: a matching skill set raises no pin message and the run reaches the agent container 4171ms
+       ✓ GUARD: arm A does not check skills, even with an empty skill root and a stale pin table 4181ms
+
+ Test Files  1 passed (1)
+      Tests  10 passed (10)
+   Start at  00:25:47
+   Duration  14.47s (tests 98%, import 1%, transform 1%)
+
+JSON report written to /home/daniebo/Desktop/lending-desk-bench/harness/results.json
+PIPESTATUS[0]=0
