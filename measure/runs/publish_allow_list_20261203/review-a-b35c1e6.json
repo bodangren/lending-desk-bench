@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "role": "review-a",
+  "track": "publish_allow_list_20261203",
+  "phase": "Phase 2",
+  "baseline_sha": "6347b21999781ed8a7c3083e290493e2d65c009f",
+  "audited_head_sha": "b35c1e6d71be11116136bf24b4afa1790428b6b0",
+  "status": "pass",
+  "summary": "F1, F2 and F3 are resolved. The dry commit contains exactly the bugfix data and the model pages for the current board and history.",
+  "blocking_findings": [],
+  "nonblocking_findings": [],
+  "evidence": [
+    "HEAD at role start is b35c1e6d71be11116136bf24b4afa1790428b6b0, the requested audited HEAD and role_base_sha. The original phase base is 0182defabcb471838b75a34731c979b47b2f6d4b. This re-review covers only the requested delta from 6347b21999781ed8a7c3083e290493e2d65c009f.",
+    "F1 withdrawn: publication_path_set selects existing pages for the model IDs, and publication_paths_allowed checks membership in the committed model data. D1 through D4 and D6 pass. The dry commit contains no static index or stale page.",
+    "F2 withdrawn: cron-daily.sh:333-337 and 357-366 use the same leading-dot restriction. D5 passes. An independent fixture with a listed hidden ID also excludes that ID.",
+    "F3 withdrawn: plan.md:13 now identifies the stale expected scrub line in the test and cites the gate logs instead of pinning the count for that failure.",
+    "The generator and publication helper read benchmark.json models and history.models. Both use a unique set of IDs and map each supported ID directly to docs/models/<id>.html. The helper deliberately excludes unsafe ID forms that the generator does not validate.",
+    "The extracted publication_model_ids matches the generator's ID values and order for all 18 current board and history IDs. A fixture confirms duplicate IDs appear once and unsafe IDs are excluded.",
+    "The committed benchmark data is the intended authority for the page list, not independent proof of the data's origin. Adding a valid new model and its page in the same outgoing commit is the intended publish operation.",
+    "The allow check reads model IDs from the exact commit at cron-daily.sh:415-421. It does not use mutable worktree data. The publication candidate and leak scan remain unchanged from the prior reviewed HEAD, and scan every changed committed blob, including benchmark data and model pages.",
+    "An independent fixture with missing benchmark.json, existing bugfix.json, and a stale local page returns 0 and selects only bugfix.json.",
+    "The prior A1 through C1 assertions remain intact. Red changes the benchmark fixture to a valid data shape and adds D1 through D6. The Red log records D1, D2, D3 and D5 failing first. git diff 9a9e468..b35c1e6 -- harness/schedule-tests/publish-allow-list.test.ts is empty.",
+    "The Green logs show that parts 1, 2 and 3 pass. Part 1b has only the pre-existing case 6.4.2 failure; the log has one FAIL line and PIPESTATUS=1 0. The previous review established that this mismatch also exists at the original phase base.",
+    "Both round 2 dry commit objects exist. The actual diff 035db736..4bd505f equals the expected set of bugfix.json and the 18 model pages. The dry log reports ALLOWED, no push, and worktree removal.",
+    "I reran the 16 publish allow-list tests through heavy-run. All passed. Bash syntax and phase-delta whitespace checks passed. No live daily job, model call, or push ran."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git diff --stat 6347b21..b35c1e6; git diff 6347b21..b35c1e6 -- harness measure/tracks/publish_allow_list_20261203/plan.md",
+    "git diff 9a9e468..b35c1e6 -- harness/schedule-tests/publish-allow-list.test.ts: empty",
+    "git diff --check 6347b21..b35c1e6 -- harness; bash -n harness/cron-daily.sh: no errors",
+    "git cat-file -t 035db73639c619c5c3dc5cb7a4f1944538c76317; git cat-file -t 4bd505ffc8364f7f58a854045e7adf581a0f04de; git diff --name-only 035db736..4bd505f: both commits exist and the 19 changed paths match the expected set",
+    "Python subprocess fixture: extract publication_model_ids and publication_path_set from git show; compare the actual ID list to the generator's mapping; verify duplicate and unsafe IDs and the missing benchmark case: pass",
+    "/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'set -o pipefail; cd harness && TMPDIR=/tmp/opencode BENCH_META=1 RESULT_FILE=/tmp/opencode/publish-review-a-r2-results.json npx vitest run schedule-tests/publish-allow-list.test.ts --maxWorkers=1': 16 passed, exit 0"
+  ],
+  "changed_files": [
+    "harness/cron-daily.sh",
+    "harness/schedule-tests/publish-allow-list.test.ts",
+    "measure/tracks/publish_allow_list_20261203/plan.md",
+    "measure/runs/publish_allow_list_20261203/dry-publish-r2.log",
+    "measure/runs/publish_allow_list_20261203/green-r2-part1.log",
+    "measure/runs/publish_allow_list_20261203/green-r2-part1b.log",
+    "measure/runs/publish_allow_list_20261203/green-r2-part2.log",
+    "measure/runs/publish_allow_list_20261203/green-r2-part3.log",
+    "measure/runs/publish_allow_list_20261203/jr-green-5857633.log",
+    "measure/runs/publish_allow_list_20261203/mid-red-9a9e468.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis": "correctness", "score": 5, "evidence": "The dry commit diff exactly matches the board and history pages plus bugfix.json."},
+    {"axis": "test_meaning", "score": 4, "evidence": "D1, D2, D3 and D5 failed before Green and all 16 cases pass now."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "The delta changes only the publication functions, their tests, and the role records."},
+    {"axis": "evidence_quality", "score": 5, "evidence": "The dry commit diff, Green gate logs, independent ID fixture and rerun support the verdict."}
+  ]
+}

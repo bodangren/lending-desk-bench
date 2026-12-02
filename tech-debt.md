@@ -516,3 +516,8 @@ Source: `measure/runs/harness_audit/review-a-23cd701.json`.
 ## 2026-12-02 go_cost_selfcheck
 
 - The daily publish allow-list (`PUBLISH_ALLOW` in `harness/cron-daily.sh`) omits `docs/assets/data/bugfix.json` and `docs/models/<id>.html`. A new model on the board then has a live 404 model page and stale bugfix data until a hand commit. Fix: add both paths to the allow-list and to `INGEST_ALLOW` handling, with a test. Evidence: commit `84328f3` and `90944e2`.
+- Closed 2026-12-03: the daily publish set and the allow check take `docs/assets/data/bugfix.json` and the model pages of the board and history ids in `benchmark.json`. Commits eea8922 and 5857633 (track publish_allow_list_20261203).
+
+## 2026-12-03 publish_allow_list
+
+- `harness/schedule-tests/daily-schedule.test.ts` case 6.4.2 expects a `batch.sh` scrub line without `-u REPS_DOCS_AND_OPS`; `batch.sh` holds it. The failure exists at 0182def and is unrelated to the publish allow-list. Fix the test expectation. Evidence: `measure/runs/publish_allow_list_20261203/green-r2-part1b.log` and `review-a-b35c1e6.json`.

@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "role": "review-a",
+  "track": "publish_allow_list_20261203",
+  "phase": "Phase 2",
+  "baseline_sha": "0182defabcb471838b75a34731c979b47b2f6d4b",
+  "audited_head_sha": "6347b21999781ed8a7c3083e290493e2d65c009f",
+  "status": "fail",
+  "summary": "The new files publish, but the path set also selects files that the model page generator does not write. The existing schedule test failure is unrelated.",
+  "blocking_findings": [
+    "F1 [Blocker] review-a: harness/cron-daily.sh:323-345 allows and selects the static model index and stale model pages. The dry commit includes docs/models/index.html and eight pages absent from the current board and history. A local change to one of these files can enter the daily commit or stop publication of the benchmark data. Select only pages for the model IDs that the generator processes (harness/generate-model-pages.py:321-335). Keep the static index outside the allow-list and exclude stale local pages. Add tests for the static index, a stale local page, and a remote-only page. Repeat the dry publish."
+  ],
+  "nonblocking_findings": [
+    "F2 [Major] review-a: harness/cron-daily.sh:323-345 accepts .hidden.html in the allow check but omits it from the path set. Use one consistent rule for leading dots in the predicate and the selection. Add cases for the other filename forms that the review checked.",
+    "F3 [Nit] review-a: measure/tracks/publish_allow_list_20261203/plan.md:13 describes the scrub list failure imprecisely. The test expectation lacks REPS_DOCS_AND_OPS, not batch.sh. Correct the description and cite the logs instead of pinning the test counts."
+  ],
+  "evidence": [
+    "Git HEAD at role start and at final inspection was 6347b21999781ed8a7c3083e290493e2d65c009f. This is the role_base_sha; the brief supplied the phase base and audited HEAD.",
+    "The light card has no separate spec.md or test-strategy.md. I read its plan, metadata, the tech-debt entry at line 518, and the applicable archived daily_model_schedule spec and test strategy.",
+    "The exact phase diff changes only cron-daily.sh, the Red test file, the plan, and the role evidence. No exported TypeScript symbols changed. I inspected the shell callers directly; build-graph outcome: no-report-warranted.",
+    "The extracted predicate accepts dotted model versions, underscores, leading dashes, .hidden.html, and a 305-character filename. It rejects an empty ID, a..b.html, a parent step, a nested page, percent encoding, spaces, newlines, and a non-lowercase HTML extension.",
+    "A temporary path-set fixture preserved every old exact path and its order for ingest=0 and ingest=1. The set added bugfix.json and eligible visible pages. It omitted a missing local model page and .hidden.html. It included index.html and an old-model.html fixture.",
+    "The board and history at the audited commit contain 18 unique model IDs. All comply with the current predicate and visible glob. The dry set contains 27 HTML files under docs/models, of which nine are not in those IDs: the static index and eight stale pages.",
+    "At harness/cron-daily.sh:289-300, the worktree resets to the remote base and stages only the path set. A remote page absent locally stays on the remote tree. The generator does not delete old pages, so obsolete local pages remain candidates under the new glob.",
+    "At harness/cron-daily.sh:377-434, the candidate reads each path and its committed blob from the complete outgoing diff. The unchanged leak check recursively scans all files under candidate docs/ (harness/model-guide/leak-check.ts:148-159,243-247). No changed model page bypasses that scan.",
+    "The Red log reports four expected failures (A1, B1, B2, C1), six passing guard cases, and mutation proof. git diff f2a177d..6347b21 -- harness/schedule-tests/publish-allow-list.test.ts is empty. I reran the file through heavy-run; all ten tests passed.",
+    "Parts 1, 2 and 3 logs report successful Vitest summaries and PIPESTATUS=0 0. Part 1b reports the exact 6.4.2 assertion failure with PIPESTATUS=1 0; the long TMPDIR run also reports the socket failure in 12.6.",
+    "The exact 6.4.2 expected line and the actual batch.sh line are identical at 0182def and 6347b21, and already differ at the base. The test reads only batch.sh. This proves the failure is unrelated without running cron-daily.sh.",
+    "The dry log reports ALLOWED, a 30-path selection, 28 changed paths, and a removed throwaway worktree. Both dry commit objects still exist. git diff 92d0bf1..64fe3fd confirms bugfix.json and the 27 HTML files. The log shows no push.",
+    "The guard warning names two active tracks and no in-progress task. I made no plan or production edits and did not run the cron job or push."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git diff --stat 0182def..6347b21; git diff 0182def 6347b21 -- harness",
+    "git diff f2a177d..HEAD -- harness/schedule-tests/publish-allow-list.test.ts: empty",
+    "git diff 0182def..6347b21 -- harness/batch.sh harness/schedule-tests/daily-schedule.test.ts: empty",
+    "git show 0182def:harness/batch.sh; git show 0182def:harness/schedule-tests/daily-schedule.test.ts: same 6.4.2 mismatch as HEAD",
+    "Python subprocess fixture: extract publication_model_page and publication_path_set from git show; probe filename forms, compare both ingest sets, compare benchmark IDs with tracked HTML paths",
+    "/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'set -o pipefail; cd harness && TMPDIR=/tmp/opencode BENCH_META=1 RESULT_FILE=/tmp/opencode/publish-review-a-results.json npx vitest run schedule-tests/publish-allow-list.test.ts --maxWorkers=1': 10 passed, exit 0",
+    "git cat-file -t 92d0bf1b2d3d0beea50c9b1c9bd39367632b0d04; git cat-file -t 64fe3fd6a33485a33728aa4175b52ceb11fe9f98; git diff --name-only 92d0bf1..64fe3fd: both commits exist, 28 changed paths",
+    "git diff --check 0182def..6347b21 -- harness; bash -n harness/cron-daily.sh: exit 0"
+  ],
+  "changed_files": [
+    "harness/cron-daily.sh",
+    "harness/schedule-tests/publish-allow-list.test.ts",
+    "measure/tracks/publish_allow_list_20261203/plan.md",
+    "measure/runs/publish_allow_list_20261203/dry-publish.log",
+    "measure/runs/publish_allow_list_20261203/green-part1.log",
+    "measure/runs/publish_allow_list_20261203/green-part1b-longtmp.log",
+    "measure/runs/publish_allow_list_20261203/green-part1b.log",
+    "measure/runs/publish_allow_list_20261203/green-part2.log",
+    "measure/runs/publish_allow_list_20261203/green-part3.log",
+    "measure/runs/publish_allow_list_20261203/jr-green-eea8922.log",
+    "measure/runs/publish_allow_list_20261203/mid-red-f2a177d.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "retry_implementation",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis": "correctness", "score": 3, "evidence": "The normal model IDs pass, but cron-daily.sh:344-345 selects nine non-generated HTML files."},
+    {"axis": "test_meaning", "score": 3, "evidence": "A1 and B1 prove the main contract but have no static index or stale page case."},
+    {"axis": "scope_discipline", "score": 3, "evidence": "The phase diff changes the planned files, but the dry commit also selects the static index."},
+    {"axis": "evidence_quality", "score": 4, "evidence": "The logs show all requested gates and the dry commit is independently readable from Git."}
+  ]
+}

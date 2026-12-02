@@ -1,0 +1,12 @@
+{
+  "id": "publish_allow_list_20261203",
+  "title": "Daily publish allow-list for bugfix data and model pages",
+  "type": "Chore",
+  "status": "completed",
+  "created": "2026-12-03",
+  "lane": "light",
+  "description": "Daily publish allow-list for bugfix data and model pages",
+  "completed": "2026-12-03",
+  "archived": "2026-12-03",
+  "actual_tasks": 2
+}

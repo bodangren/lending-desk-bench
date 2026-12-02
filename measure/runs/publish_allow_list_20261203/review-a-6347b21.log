@@ -1,0 +1,12 @@
+MEASURE_AGENT_RESULT
+role: review-a
+status: complete
+track: publish_allow_list_20261203
+phase: Phase 2
+commits: none
+tests_run: heavy-run publish-allow-list.test.ts PASS (10 tests); isolated path-set and filename probes; bash syntax PASS; reviewed Green gate logs and baseline 6.4.2 mismatch
+files_changed: review-a-6347b21.json; review-a-6347b21.log
+plan_updates: none
+known_failures: F1 static index and stale model pages enter publication; F2 leading-dot rule mismatch; F3 plan description of pre-existing case 6.4.2
+handoff: FAIL. Route F1 to Green for one fix round. Keep the exact allow-list for unrelated paths and select only generated model pages. Add the missing cases and repeat the no-push dry publish. Case 6.4.2 is unrelated. The guard warning names two tracks; no production or plan edits were made.
+END_MEASURE_AGENT_RESULT

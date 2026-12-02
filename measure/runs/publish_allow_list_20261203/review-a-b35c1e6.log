@@ -1,0 +1,12 @@
+MEASURE_AGENT_RESULT
+role: review-a
+status: complete
+track: publish_allow_list_20261203
+phase: Phase 2
+commits: none
+tests_run: heavy-run publish-allow-list.test.ts PASS (16 tests); isolated ID mapping and missing benchmark fixture PASS; dry commit diff matches; Bash syntax PASS; reviewed Green gate logs
+files_changed: review-a-b35c1e6.json; review-a-b35c1e6.log
+plan_updates: none
+known_failures: pre-existing daily-schedule.test.ts case 6.4.2 only; unrelated to this track
+handoff: PASS. F1, F2 and F3 are resolved. The dry publish selects only the intended model pages, and the leak scan still covers every outgoing blob. No further fix round is necessary.
+END_MEASURE_AGENT_RESULT
