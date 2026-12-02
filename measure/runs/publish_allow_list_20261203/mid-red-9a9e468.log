@@ -1,0 +1,66 @@
+Red run, fix round 1, track publish_allow_list_20261203, phase Phase 2, task 2.1 (Review A F1-F2).
+Command (through heavy-run.sh, exit 1 as expected):
+  cd harness && TMPDIR=/home/daniebo/Desktop/lending-desk-bench/.tmp/publish-red BENCH_META=1 npx vitest run schedule-tests/publish-allow-list.test.ts --maxWorkers=1
+Test file: harness/schedule-tests/publish-allow-list.test.ts (commit 9a9e468). Cases only added.
+The ten cases of the first round still pass. The file holds sixteen cases.
+
+The job script was never run. The tests extract the config block and the functions of
+harness/cron-daily.sh with awk. They then run those functions on a throwaway git repo
+under .tmp/publish-red.
+
+The fixture of docs/assets/data/benchmark.json in the throwaway repo has the shape
+harness/generate-model-pages.py reads: the board models in "models" and the history
+models in "history.models". The fixture site holds the pages of those ids, the static
+model index, and a stale page of a model that is not on the board.
+
+Failing case D1 the static model index is absent from the publish path set:
+  the path set holds docs/models/index.html
+  publication_path_set selects every docs/models/*.html file. The generator writes no
+  page for the id "index". The static index must stay out of the set.
+
+Failing case D2 the allow check rejects the static model index:
+  the allow check accepts docs/models/index.html
+  publication_model_page accepts docs/models/<id>.html for any safe segment. The
+  static index must stay out of the allow check.
+
+Failing case D3 a stale model page is absent from the publish path set:
+  the path set holds docs/models/stale-model.html
+  publication_path_set selects every docs/models/*.html file. The fixture
+  benchmark.json holds no id "stale-model". A stale page must stay out of the set.
+
+Failing case D5 the allow check rejects a model page with a hidden name:
+  the allow check accepts docs/models/.hidden.html
+  publication_model_page accepts an id that starts with a dot. The path set omits the
+  same file because the glob skips dot files. One rule must serve both. The set
+  assertion of this case passes now and is a guard.
+
+Guard cases at HEAD. They pass now and must keep passing after Green.
+  D4 a model page that only the remote has leaves the path set build and the allow
+     check working. The page is on the remote base and not in the local tree. The
+     build must not fail, the check must pass, and the page must not be deleted.
+  D6 the publish path set holds the page of a new board model and the page of a
+     history model. The ids come from the fixture benchmark.json.
+  A1 to C1 of the first round. The fix must not weaken them.
+
+Reachability proof for the failing cases. The edit was local and reverted. It is not
+in git.
+  A local implementation that read the model ids from docs/assets/data/benchmark.json
+  (board and history), that accepted a model page only for such an id, and that built
+  the path set from those ids made every case pass. harness/cron-daily.sh is at
+  6347b21.
+
+MEASURE_AGENT_RESULT
+role: red
+track: publish_allow_list_20261203
+phase: Phase 2
+task: 2.1 fix round 1
+baseline_sha: 0182defabcb471838b75a34731c979b47b2f6d4b
+role_base_sha: 6347b21999781ed8a7c3083e290493e2d65c009f
+head: 916817ef2f9a5f6a91b7e21ffcc0c4aaf2912f2f
+commits: 9a9e468e795efee21220df68dbb53f517e4bd5c6, 916817ef2f9a5f6a91b7e21ffcc0c4aaf2912f2f
+red_test_command: cd harness && TMPDIR=/home/daniebo/Desktop/lending-desk-bench/.tmp/publish-red BENCH_META=1 npx vitest run schedule-tests/publish-allow-list.test.ts --maxWorkers=1
+tests: harness/schedule-tests/publish-allow-list.test.ts
+files: harness/schedule-tests/publish-allow-list.test.ts, measure/tracks/publish_allow_list_20261203/plan.md, measure/runs/publish_allow_list_20261203/mid-red-9a9e468.log
+remaining_failures: D1 (the static index is in the path set), D2 (the allow check accepts the static index), D3 (a stale page is in the path set), D5 (the allow check accepts a hidden model page)
+status: done
+END_MEASURE_AGENT_RESULT
