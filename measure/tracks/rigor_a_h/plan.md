@@ -422,10 +422,10 @@ Run in the worktree. No model call.
     `b578e1d47fad51d8116cab09cd5f4ec22872844a1de518c66837ed519c481ed1`
     before and after. No stored run was touched.
   - Verify: the task quotes the `SWEEP.GATE` line. When it shows `verdict=fail`, tasks 5.2 to 5.4 stay blocked, and the orchestrator sends the numbers to the owner.
-- [b] 4.4 Frontier report (spec FR-8). Quote the `SWEEP.FRONTIER` line.
+- [~] 4.4 Frontier report (spec FR-8). Quote the `SWEEP.FRONTIER` line.
   Turn the `SWEEP.DOMAIN` lines of the admitted set into a domain table.
   The table has one row for each model and one column for each domain. Each
-  cell reads `clean_current → clean_after of runs`. — deferred:jr-green
+  cell reads `clean_current → clean_after of runs`.
   - Verify: the task quotes the `SWEEP.FRONTIER` line. When `saturated_after` equals `runs`, the spec table shows D2 as open and task 6.1 opens.
   - Verify: the domain table has 21 rows and 8 domain columns. Each cell matches its `SWEEP.DOMAIN` line in `measure/runs/rigor_a_h/sweep.log`.
 
