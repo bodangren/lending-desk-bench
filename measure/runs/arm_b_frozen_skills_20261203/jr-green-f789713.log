@@ -1,0 +1,29 @@
+MEASURE_AGENT_RESULT
+role: green
+track: arm_b_frozen_skills_20261203
+phase: Phase 2
+task: 2.1 fix round 1
+phase_base_sha: 135014618715de4acb0969e4ac244cf1fb2bfb99
+role_base_sha: 83e31c8b1f2c6adf99af3da7d7969b9c7e18e06e
+red_commit: 96b527be4387301212b27e95a858c18d3f178ab2
+red_in_phase_range: yes
+fix_commit: f78971383542114f00ac02a8f1c8ccefbc56dd5b
+plan_evidence_commit: cdd962525da9041e8f85f4529ace92f6224740a2
+targeted_command: cd harness && BENCH_META=1 npx vitest run tests/meta/arm-b-frozen-skills.test.ts --maxWorkers=1
+targeted_output: Test Files 1 passed (1); Tests 11 passed (11); exit 0
+gate_part1: exit 0; 1 file passed; 11 tests passed; PIPESTATUS=0
+gate_part1_log: measure/runs/arm_b_frozen_skills_20261203/green-r2-part1.log
+gate_part1b: exit 0; 1 file passed; 24 tests passed; PIPESTATUS=0
+gate_part1b_log: measure/runs/arm_b_frozen_skills_20261203/green-r2-part1b.log
+gate_part2: exit 0; 44 files passed; 528 tests passed; PIPESTATUS=0
+gate_part2_log: measure/runs/arm_b_frozen_skills_20261203/green-r2-part2.log
+gate_part3: exit 0; 44 files passed; 528 tests passed; PIPESTATUS=0
+gate_part3_log: measure/runs/arm_b_frozen_skills_20261203/green-r2-part3.log
+dry_preflight: root=/home/daniebo/Desktop/lending-desk-bench/harness/skills-arm-b; exit=0
+dry_preflight_log: measure/runs/arm_b_frozen_skills_20261203/dry-preflight-r2.log
+host_env_line_check: rg -c '^BENCH_SKILL_ROOT=' .env.local had no match; exit 1
+env_local: removed only the approved skill-root assignment; file was not staged or committed
+task_status: plan task 2.1 remains [~]; round-one fix evidence is recorded
+new_files: measure/runs/arm_b_frozen_skills_20261203/dry-preflight-r2.log; green-r2-part1.log; green-r2-part1b.log; green-r2-part2.log; green-r2-part3.log; this role log.
+status: done
+END_MEASURE_AGENT_RESULT
