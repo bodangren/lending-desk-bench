@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "skills": {
+    "measure": "18bd5081c3ed3340886764dcc677eea6a60a89d4d331e002beb03d85503baa57",
+    "next-best-practices": "66f7408192818a0742ea30dd1a5b2da7ca272fefcf30f2d5b841fca1f7e85ea8",
+    "vercel-react-best-practices": "37c1ee962b0e34e374d96fb38b1a3864b6236ccd7d2843dfca98b17341b45ad3",
+    "vercel-composition-patterns": "1e55fcf749a20281cb67483e16e653844030278579da694ea2f7b2605102c486",
+    "build-graph": "b0e24e835c858516e7dc219a8648829174311b4a2e14e83b51ed11e5a1eecda9"
+  },
+  "skill_tree_sha256": "0ed126ac086545afabe054e659e28a918cd800ec633c8ff0db5cd5fdc7cc9ee8"
+}

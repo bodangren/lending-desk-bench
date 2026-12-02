@@ -1,5 +1,7 @@
 import { spawn, spawnSync } from "node:child_process";
 import { appendFileSync, chmodSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { createHash } from "node:crypto";
+import { createRequire } from "node:module";
 import { dirname, resolve } from "node:path";
 import { createFakeOpencode, TEST_MODEL } from "./schema4-fixtures";
 
@@ -7,6 +9,7 @@ export const ROOT = resolve(import.meta.dirname, "../../..");
 export const HARNESS = resolve(ROOT, "harness");
 export const IMAGE = "docker.io/library/node@sha256:6c74791e557ce11fc957704f6d4fe134a7bc8d6f5ca4403205b2966bd488f6b3";
 export const SKILLS = ["measure", "next-best-practices", "vercel-react-best-practices", "vercel-composition-patterns", "build-graph"];
+const hashTree = createRequire(import.meta.url)(resolve(HARNESS, "hash-tree.cjs")).hashTree as (root: string) => string;
 
 export function jsonIfPresent(path: string): any {
   return existsSync(path) ? JSON.parse(readFileSync(path, "utf8")) : undefined;
@@ -148,6 +151,13 @@ export function prepareOpencodeRun(arm: "a" | "b", opts: ExecutorFixtureOptions 
     mkdirSync(resolve(skillRoot, skill), { recursive: true });
     writeFileSync(resolve(skillRoot, skill, "SKILL.md"), `# ${skill}\n`);
   }
+  const skills = Object.fromEntries(SKILLS.map(skill => [skill, hashTree(resolve(skillRoot, skill))]));
+  const pinsPath = resolve(temp, "skill-pins.json");
+  writeFileSync(pinsPath, JSON.stringify({
+    schema: 1,
+    skills,
+    skill_tree_sha256: createHash("sha256").update(JSON.stringify(skills)).digest("hex"),
+  }, null, 2) + "\n");
   // OpenCode tripwire: a PATH-resolved opencode proves the runner resolves the
   // binary from BENCH_OPENCODE_BIN and never falls back to PATH.
   const tripwireBin = resolve(temp, "tripwire-bin");
@@ -170,7 +180,7 @@ else process.exitCode = 97;
     PATH: `${tripwireBin}:${resolve(temp, "bin")}:${dirname(process.execPath)}:/usr/bin:/bin`,
     HOME: resolve(temp, "home"), LANG: "C.UTF-8", _BENCH_ENV_LOADED: "1",
     BENCH_TRACK: "build", BENCH_IGNORE_LOAD: "1", BENCH_WAIT_FOR_IDLE: "0",
-    BENCH_OPENCODE_BIN: fake.path, BENCH_SKILL_ROOT: skillRoot,
+    BENCH_OPENCODE_BIN: fake.path, BENCH_SKILL_ROOT: skillRoot, BENCH_SKILL_PINS: pinsPath,
     BENCH_AGENT_IMAGE: IMAGE, XDG_RUNTIME_DIR: runtime, AGENT_TIMEOUT: "2",
     BENCH_MODEL_API_BASE: apiFile,
     // Quiet the busy-host preflight so failure-path stderr is deterministic.

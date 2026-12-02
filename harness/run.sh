@@ -359,28 +359,14 @@ write_opencode_identity() {
     RUNTIME_FLAGS_JSON="$runtime_flags_json" CLI_FLAGS_JSON="$cli_flags_json" \
     CREDENTIAL_JSON="$credential_json" ARK_PROVIDER="$ark_provider" \
     COHORT_ID="${BENCH_EXECUTOR_COHORT_ID:-}" \
-    IDENTITY_PATH="$OUT/execution-identity.json" COHORT_PATH="$OUT/executor-cohort.json" \
+    IDENTITY_PATH="$OUT/execution-identity.json" COHORT_PATH="$OUT/executor-cohort.json" HARNESS_DIR="$H" \
     BINARY_RECORD_PATH="$OUT/executor/opencode-binary.json" \
     node -e '
 const fs = require("node:fs"), crypto = require("node:crypto"), path = require("path");
 const E = process.env;
 const sha = (value) => crypto.createHash("sha256").update(value).digest("hex");
 const shaFile = (file) => sha(fs.readFileSync(file));
-function hashTree(root) {
-  const files = [];
-  const visit = (dir) => {
-    for (const entry of fs.readdirSync(dir, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name))) {
-      const full = path.join(dir, entry.name);
-      const stat = fs.lstatSync(full);
-      if (stat.isSymbolicLink()) throw new Error("skill tree contains a symlink: " + full);
-      if (stat.isDirectory()) visit(full);
-      else if (stat.isFile()) files.push(full);
-      else throw new Error("skill tree contains an unsupported entry: " + full);
-    }
-  };
-  visit(root);
-  return sha(files.sort().map((file) => `${shaFile(file)}  ${path.relative(root, file)}\n`).join(""));
-}
+const { hashTree } = require(path.join(E.HARNESS_DIR, "hash-tree.cjs"));
 const runtimeFlags = JSON.parse(E.RUNTIME_FLAGS_JSON);
 const cliFlags = JSON.parse(E.CLI_FLAGS_JSON);
 const skills = {};
@@ -1235,6 +1221,15 @@ if [ "${AGENT_SKIP:-0}" = "1" ]; then
   echo "[$RUN_ID] AGENT_SKIP=1 - seed prepared (track=$BENCH_TRACK${OVERLAY:+, overlay applied})"
 else
   RUN_MODE="agent"; AGENT_ISOLATED=true
+  if [ "$ARM" = "b" ] && ! HARNESS_DIR="$H" node -e '
+    const { checkSkillPins } = require(require("node:path").join(process.env.HARNESS_DIR, "hash-tree.cjs"));
+    process.exit(checkSkillPins(
+      process.env.BENCH_SKILL_ROOT || require("node:path").join(process.env.HOME, ".agents/skills"),
+      process.env.BENCH_SKILL_PINS || require("node:path").join(process.env.HARNESS_DIR, "skill-pins.json"),
+    ) ? 0 : 1);
+  '; then
+    exit 2
+  fi
   # OpenCode host isolation (spec D1): the agent branch owns one OpenCode job
   # folder, before the first Console credential read at the check-window below.
   opencode_host_begin run
