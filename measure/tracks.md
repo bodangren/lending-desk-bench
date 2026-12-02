@@ -5,6 +5,9 @@
 - [~] **Track: Harder A–H criteria from interleavings, state sequences, and robustness variants** — Status: in progress (PM 2026-11-30 15:35)
   - *Link: [rigor_a_h](./tracks/rigor_a_h/)*
 
+- [~] **Track: Frozen arm-B skill folders in the harness** — Status: in progress (PM 2026-12-03 02:45)
+  - *Link: [arm_b_frozen_skills_20261203](./tracks/arm_b_frozen_skills_20261203/)*
+
 ## All tracks
 
 | ID | Title | Type | Status | Created |
@@ -13,6 +16,7 @@
 | runs_tests_track_20261127 | Tests runs for glm-5.3-flash, kimi-k2.7-code, mimo-v2.6-flash, and qwen3.8-flash | Chore | shelved, waits for the Go month reset 2026-12-18 | 2026-11-27 |
 | runs_go_new_models_20261127 | Current runs for new Go models | Chore | shelved, not done (PM 2026-11-27) | 2026-11-27 |
 | rigor_a_h | Harder A–H criteria from interleavings, state sequences, and robustness variants | Feature | in progress | 2026-10-25 |
+| arm_b_frozen_skills_20261203 | Frozen arm-B skill folders in the harness | Chore | in progress | 2026-12-03 |
 
 ## Backlog
 
