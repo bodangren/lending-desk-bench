@@ -465,34 +465,35 @@ Run in the worktree. No model call.
 `measure/generate.sh` and `measure/doctor.sh` do not exist in this
 repository. Task 5.4 runs the repository checks in their place.
 
-- [b] 5.1 Owner decision D1. Show the owner the gate line and the before and — deferred:public Task alpqZVRJYmc2WEZ1aGRZaA
+- [x] 5.1 Owner decision D1. Show the owner the gate line and the before and
   after totals of the 8 frontier runs. Record the answer and its date in the
   spec table.
   - Waits for Daniel (public scores change). Gate: SWEEP.GATE saturated=22 saturated_after=17 levels=3 models_lowered=3 repro_rate=0.9796 verdict=pass. The 8 frontier runs keep their totals: a-claude-haiku-5-5 89.9, a-deepseek-v4-1-flash 96, a-gpt-6-luna 96, a-minimax-m3-1-flash 92.4, and the four b- runs 98.7 each, before and after. Spec default: activate when the gate passes.
   - Gate task alpqZVRJYmc2WEZ1aGRZaA with Drive doc https://docs.google.com/document/d/16Icj90kpeYYWgn4hZ7JzgWa09GIz1QM8sfj7i3ggGpY/edit (PM, 2026-12-02). No merge and no publish before Daniel's answer.
   - Verify: `rg -n '^\| D1 \|.*\| (approved|declined) 20[0-9]{2}-[0-9]{2}-[0-9]{2}' measure/tracks/rigor_a_h/spec.md` prints 1 line.
-- [b] 5.2 Merge and regrade (spec FR-7). In `main`, run `NFR10_CHECK`. — deferred:public Task alpqZVRJYmc2WEZ1aGRZaA
+  - Result: Daniel approved 2026-12-03, Task OTI3aE55WnNhTXozLV84aA (answer to gate Task alpqZVRJYmc2WEZ1aGRZaA). The approval covers Phase 5 until the new scores are live.
+- [~] 5.2 Merge and regrade (spec FR-7). In `main`, run `NFR10_CHECK`.
   Record `PI_SHA`, `HISTORY_SHA`, and the work-list classes. Run
   `TRUSTED_LIST before`. Merge `rigor-a-h`. Run
   `WEEKS="<every week with an OpenCode run>" ./regrade-all.sh`. Run
   `TRUSTED_LIST after`, record `PI_SHA` and the classes again, and run
   `NFR10_CHECK`. Write all output to `measure/runs/rigor_a_h/regrade.log`.
-  - Waits for D1 (task 5.1). Owner role after D1: orchestrator
+  - Owner role: orchestrator (D1 approved 2026-12-03)
   - Verify: `TRUSTED_CHECK` prints `TRUSTED_CHECK=pass`.
   - Verify: both `PI_SHA` lines are equal, and both show the same `PI_RUNS` value. The work-list class of each track, arm, and model is unchanged.
   - Verify: `NFR10_VERIFY measure/runs/rigor_a_h/regrade.log` prints `NFR10.PASS`.
   - Verify: `git diff 0ec436b -- harness/score-calculation.ts` prints nothing (spec FR-6); main commit 36ba742 changed that file before the branch base 0ec436b.
-- [b] 5.3 Site export and docs. Run `python3 export-site-data.py` and — deferred:public Task alpqZVRJYmc2WEZ1aGRZaA
+- [ ] 5.3 Site export and docs. Run `python3 export-site-data.py` and
   `python3 generate-model-pages.py`. Add the change, its date, and its reason
   to `README.md` and `docs/methodology.html`.
-  - Waits for D1 (task 5.1). Owner role after D1: jr-green
+  - Owner role: jr-green (D1 approved 2026-12-03)
   - Verify: `EXPORT_CHECK` with the `ADMITTED` line of task 4.2 prints `true` and exits 0.
   - Verify: `HISTORY_SHA` prints the value that task 5.2 recorded before the merge.
   - Verify: `rg -n -i 'scenario criteri' README.md docs/methodology.html` prints at least 2 lines.
-- [b] 5.4 Doctor. In `main`, run `cd harness && npm run test:meta:logic`, — deferred:public Task alpqZVRJYmc2WEZ1aGRZaA
+- [ ] 5.4 Doctor. In `main`, run `cd harness && npm run test:meta:logic`,
   `BENCH_TRACK=change npm run test:meta:logic`, and the canaries of the four
   tracks.
-  - Waits for D1 (task 5.1). Owner role after D1: jr-green
+  - Owner role: jr-green (D1 approved 2026-12-03)
   - Verify: both meta runs exit 0, and the four canaries score 100.
 
 ## Phase 6: Frontier decision
