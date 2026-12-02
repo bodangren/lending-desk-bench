@@ -15,5 +15,6 @@ Purpose: the live `measure` and `build-graph` folders in `~/.agents/skills` chan
 
 ## Phase 2
 
-- [ ] 2.1 Review A: one review pass on the Green HEAD, with one fix round at most.
+- [~] 2.1 Review A: one review pass on the Green HEAD, with one fix round at most.
+  - Fix round 1: Review A F1-F4 (review-a-a60c085.json); Red 96b527b.
 - [ ] 2.2 Close the three 2026-12-03 tech-debt lines with the commits, archive the card, and push main.
