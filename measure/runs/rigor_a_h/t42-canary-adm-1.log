@@ -1,0 +1,7 @@
+NFR10.CLEAR at=2026-12-02T18:36:02+07:00
+[canary-rigor-reference-adm-1] gate typecheck=true build=true
+[canary-rigor-reference-adm-1] TOTAL 100  gate=True  T0=100% T1=100% T2=100%
+[canary-rigor-reference-adm-1] doctor ran=True err=0 warn=0 penalty=0 | quality=1.00
+[canary-rigor-reference-adm-1] 0s on task | in 0 out 0 cacheR 0 cacheW 0 | $0.0000 | 0 turns
+[canary-rigor-reference-adm-1] SUSPECT: graded under load 5.46 on 12 cpu, 18020MB avail — timing-sensitive failures are advisory under the always-publish policy
+CANARY1_EXIT:0

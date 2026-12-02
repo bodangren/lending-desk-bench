@@ -345,11 +345,57 @@ Run in the worktree. No model call.
   - Result: the report is `measure/runs/rigor_a_h/sweep-report/rigor-sweep-2026-12-02.json` (committed in `0fdb417`). `NFR10_VERIFY` prints `NFR10.PASS`.
   - Verify: the output has 49 `SWEEP.RUN` lines, one `SWEEP.REPRO` line, 5 `SWEEP.CRITERION` lines, one `SWEEP.GATE` line, one `SWEEP.FRONTIER` line, and 168 `SWEEP.DOMAIN` lines. `CORPUS_SHA` in `main` equals the value of task 1.2.
   - Verify: `NFR10_VERIFY measure/runs/rigor_a_h/sweep.log` prints `NFR10.PASS`.
-- [~] 4.2 Admission table (spec FR-3). Write one row for each candidate and
+- [x] 4.2 Admission table (spec FR-3). Write one row for each candidate and
   one column for each condition, with evidence. Remove each rejected
   criterion, its test, its derivation, and its control. Remove its id from
   the constant of test strategy section 3.1. Record the line
-  `ADMITTED=<id,...>` in this task for `EXPORT_CHECK`.
+  `ADMITTED=<id,...>` in this task for `EXPORT_CHECK`. 5c00dbb
+  - Result: admission source
+    `measure/runs/rigor_a_h/admission-table-1ab1927.md` (audited HEAD
+    `1ab1927`, phase base `d06eb55`, role base `1ab1927`).
+    `ADMITTED=F.return-race,G.body-shape,E.return-retry`.
+  - Result: decisions (conditions: 1 control 2/2, 2 both reference trees 5/5,
+    3 change canary 100, 4 bugfix clean, 5 fewer than all corpus runs fail,
+    6 no failure from an excluded convention).
+    | F.return-race | Pass (K-F) | Pass (R) | Pass (M) | Pass (B) | Pass (S:52, 23/49 fail, 26 pass) | Pass (S:52 raw failures, A) |
+    | G.body-shape | Pass (K) | Pass (R) | Pass (M) | Pass (B) | Pass (S:53, 13/49 fail, 36 pass) | Pass (S:53 raw failures, A) |
+    | D.history-rows | Pass (K, K-CD) | Pass (R) | Pass (M) | Pass (B) | Pass (S:54, 4/49 fail, 45 pass) | Fail: the parser counts a `Returned:` date label as another status (`sweep-a-qwen3-6-plus-2026w37` e2e.log:486-509); exclusion 9 applies |
+    | C.current-store | Pass (K, K-CD) | Pass (R) | Pass (M) | Pass (B) | Pass (S:55, 24/49 fail, 25 pass) | Fail: the test requires an unstated detail-page availability badge (`sweep-a-glm-5-3-flash-2026w38` e2e.log:325-348); exclusion 9 applies |
+    | E.return-retry | Pass (K) | Pass (R) | Pass (M) | Pass (B) | Pass (S:56, 7/49 fail, 42 pass) | Pass (S:56 raw failures, A) |
+    Evidence keys: R = 5 reference + 5 variant + 2 final-race canaries, each
+    valid 100; M = change canary 100; B = bugfix clean plus 13 PASS in
+    verify-bugs-all-2.log; K = control batches mx20mxdt-5b98b7 and
+    mx21205n-63637c; K-F = race batches mx32u8ot-50a877 and mx32xn2-a64882;
+    K-CD = history/catalogue batches mx5qlztw-244830 and mx5qv06k-07a638;
+    A = adversarial-17425a0.json (10 overlays pass); S = sweep.log plus the
+    report rigor-sweep-2026-12-02.json. Every admitted id satisfies AC-6.
+  - Result: removals in `5c00dbb`. `scenarios.spec.ts` loses the D and C
+    tests (F and E stay); `criteria.ts` loses the 2 entries;
+    `spec-matrix-contract.ts` loses the 2 derivations and drops
+    `C.current-store` from `F.post-mutation-state`; `sensitivity-controls.ts`
+    loses the 2 scenario controls and 10 collateral entries;
+    `bugfix/registry.ts` loses the `D.history-rows` collateral;
+    `corpus-sweep.ts` SCENARIO_IDS drops to 3 ids; the three Red meta files
+    drop to the same 3 ids; `gate-levels.json` uses `G.body-shape` as the
+    second fail. Kept: `_scenario.ts` parser helpers (immutable Red
+    `scenario-parser.test.ts` imports `parseHistoryRows`); historical
+    spec/test-strategy/plan prose; `measure/runs/**` evidence. The check-5
+    allow-list held no D/C id. `SCORING.md` held no D/C line. No committed
+    Red test was edited; the meta updates stay within the removal the
+    admission rule directs.
+  - Result: corrected Green gate, each part through heavy-run with
+    `set -o pipefail` and the worktree TMPDIR. The first-run parts piped
+    through `tail` inside `-c`, so their exits were tail's; these logs
+    supersede them. `t42-green-part1.log` PART1_EXIT:0 (`Test Files 2 passed
+    (2)`, `Tests 17 passed (17)`). `t42-green-part2.log` PART2_EXIT:0 (`Test
+    Files 46 passed (46)`, `Tests 535 passed (535)`). `t42-green-part3.log`
+    PART3_EXIT:0 (same 46/535). No failure and no exception.
+  - Result: canaries `canary-rigor-reference-adm-1` and `-adm-2` each read
+    `valid=true total=100` with all three admitted ids true.
+    `runs/control-batch-mx6208le-a7bcef` reads `passed=true
+    calibration_passed=true` for all three admitted controls. Logs
+    `t42-canary-adm-1.log`, `t42-canary-adm-2.log`, `t42-control-gate.log`.
+  - `ADMITTED=F.return-race,G.body-shape,E.return-retry`
   - Verify: the table holds 5 rows and 6 condition columns, and each cell names its evidence. `GREEN_TEST_COMMAND` exits 0 after the removals.
   - Verify: the `ADMITTED` ids equal the inventory constant of test strategy section 3.1.
 - [b] 4.3 Gate (spec FR-5). Run the sweep summary again on the admitted set.

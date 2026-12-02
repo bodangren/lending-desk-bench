@@ -1,0 +1,8 @@
+NFR10.CLEAR at=2026-12-02T18:39:52+07:00
+[sensitivity-F.return-race] PASS -> runs/control-sensitivity-f-return-race-0-mx6208lf-701673/artifacts/control-verification.json
+[sensitivity-G.body-shape] running control-sensitivity-g-body-shape-1-mx622x15-0e7cbd
+[sensitivity-G.body-shape] PASS -> runs/control-sensitivity-g-body-shape-1-mx622x15-0e7cbd/artifacts/control-verification.json
+[sensitivity-E.return-retry] running control-sensitivity-e-return-retry-2-mx6256kt-a5eafe
+[sensitivity-E.return-retry] PASS -> runs/control-sensitivity-e-return-retry-2-mx6256kt-a5eafe/artifacts/control-verification.json
+summary -> runs/control-batch-mx6208le-a7bcef/artifacts/verify-controls-summary.json
+CTRL1_EXIT:0
