@@ -467,7 +467,7 @@ repository. Task 5.4 runs the repository checks in their place.
 
 - [b] 5.1 Owner decision D1. Show the owner the gate line and the before and
   after totals of the 8 frontier runs. Record the answer and its date in the
-  spec table. — deferred:public Task 5.1
+  spec table. — deferred:public Task U1Rkc3dNckZ3S3dxeG1GLQ
   - Waits for Daniel (public scores change). Gate: SWEEP.GATE saturated=22 saturated_after=17 levels=3 models_lowered=3 repro_rate=0.9796 verdict=pass. The 8 frontier runs keep their totals: a-claude-haiku-5-5 89.9, a-deepseek-v4-1-flash 96, a-gpt-6-luna 96, a-minimax-m3-1-flash 92.4, and the four b- runs 98.7 each, before and after. Spec default: activate when the gate passes.
   - Verify: `rg -n '^\| D1 \|.*\| (approved|declined) 20[0-9]{2}-[0-9]{2}-[0-9]{2}' measure/tracks/rigor_a_h/spec.md` prints 1 line.
 - [b] 5.2 Merge and regrade (spec FR-7). In `main`, run `NFR10_CHECK`.
@@ -498,6 +498,6 @@ repository. Task 5.4 runs the repository checks in their place.
   run saturated. Show the owner the domain table of task 4.4. Record the
   answer and its date in the spec table. When the answer is option (a), the
   orchestrator creates a new track for the harder task. When task 4.4 does not open D2, record "not applicable" with the
-  quoted `SWEEP.FRONTIER` line. — deferred:spend Task 6.1
+  quoted `SWEEP.FRONTIER` line. — deferred:spend Task RzR5VU10OGlUOTY1bnNYVQ
   - Waits for Daniel. SWEEP.FRONTIER runs=8 saturated_after=8, so D2 is open. Option (a) is new model runs (spend); option (b) needs no spend. The spec gives no default.
   - Verify: `rg -n '^\| D2 \|.*\| (option a|option b|not applicable) 20[0-9]{2}-[0-9]{2}-[0-9]{2}' measure/tracks/rigor_a_h/spec.md` prints 1 line.
