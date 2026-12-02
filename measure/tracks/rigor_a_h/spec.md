@@ -471,7 +471,7 @@ These conventions never decide a verdict of a scenario criterion:
 | ID | Decision | Proposed default | Answer |
 |---|---|---|---|
 | D1 | Activate the admitted criteria, regrade the OpenCode series, and publish it. | Activate when the gate passes. The owner first sees the before and after totals of the 8 frontier runs. | open |
-| D2 | Opens only when all 8 frontier runs stay saturated. (a) Fund a harder task. A new track designs fixture revision 3 with new A–H checkboxes. Every roster model then runs again, which is a spend. The H.2 retry finding (E4) is one input. (b) Accept that A–H separates the roster below the frontier, and that the frontier models differ on the other three axes. The `domain_trust` matrix then gives the fidelity answer for each domain. | No default. The owner chooses. | open |
+| D2 | Opens only when all 8 frontier runs stay saturated. (a) Fund a harder task. A new track designs fixture revision 3 with new A–H checkboxes. Every roster model then runs again, which is a spend. The H.2 retry finding (E4) is one input. (b) Accept that A–H separates the roster below the frontier, and that the frontier models differ on the other three axes. The `domain_trust` matrix then gives the fidelity answer for each domain. | No default. The owner chooses. | option b 2026-12-02 (PM; no spend; Daniel can ask for option a) |
 
 ## Acceptance criteria
 
