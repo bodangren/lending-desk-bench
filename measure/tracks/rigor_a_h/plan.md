@@ -398,9 +398,29 @@ Run in the worktree. No model call.
   - `ADMITTED=F.return-race,G.body-shape,E.return-retry`
   - Verify: the table holds 5 rows and 6 condition columns, and each cell names its evidence. `GREEN_TEST_COMMAND` exits 0 after the removals.
   - Verify: the `ADMITTED` ids equal the inventory constant of test strategy section 3.1.
-- [~] 4.3 Gate (spec FR-5). Run the sweep summary again on the admitted set.
+- [x] 4.3 Gate (spec FR-5). Run the sweep summary again on the admitted set.
   Mark each `predicted_new_failures` entry of `corpus.json` as confirmed or
-  refuted in this task.
+  refuted in this task. 76f0e87
+  - Result: no regrade. `harness/corpus-sweep.ts` exports the pure summarizer
+    `summarizeSweep`, so the admitted subset recomputes from the stored
+    full-set report `sweep-report/rigor-sweep-2026-12-02.json` plus the
+    manifest's stored verdicts (`/tmp/opencode/sweep-admitted.mts`, outside
+    the repo). New report
+    `sweep-report/rigor-sweep-admitted-2026-12-02.json`: 49 RUN, 1 REPRO,
+    3 CRITERION, 1 GATE, 1 FRONTIER, 168 DOMAIN lines.
+  - Result: `SWEEP.GATE saturated=22 saturated_after=17 levels=3
+    models_lowered=3 repro_rate=0.9796 verdict=pass` in
+    `measure/runs/rigor_a_h/sweep-admitted.log`. The gate passes, so tasks
+    5.2 to 5.4 stay on their normal path and task 4.4 runs.
+  - Result: all 6 `predicted_new_failures` entries confirmed (no refutation):
+    `a-muse-spark-1-2-contributor-2026w37` F.return-race confirmed,
+    G.body-shape confirmed; `a-muse-spark-1-2-contributor-2026w38`
+    F.return-race confirmed, G.body-shape confirmed;
+    `a-muse-spark-1-3-contributor-2026w37` F.return-race confirmed;
+    `a-muse-spark-1-3-contributor-2026w38` F.return-race confirmed.
+  - Result: `CORPUS_SHA` in `main` reads
+    `b578e1d47fad51d8116cab09cd5f4ec22872844a1de518c66837ed519c481ed1`
+    before and after. No stored run was touched.
   - Verify: the task quotes the `SWEEP.GATE` line. When it shows `verdict=fail`, tasks 5.2 to 5.4 stay blocked, and the orchestrator sends the numbers to the owner.
 - [b] 4.4 Frontier report (spec FR-8). Quote the `SWEEP.FRONTIER` line.
   Turn the `SWEEP.DOMAIN` lines of the admitted set into a domain table.
