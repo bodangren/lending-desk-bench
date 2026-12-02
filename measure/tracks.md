@@ -5,6 +5,9 @@
 - [~] **Track: Harder A–H criteria from interleavings, state sequences, and robustness variants** — Status: in progress (PM 2026-11-30 15:35)
   - *Link: [rigor_a_h](./tracks/rigor_a_h/)*
 
+- [~] **Track: Preflight pin check for the five arm-B skill folders** — Status: in progress (PM 2026-12-02 23:40)
+  - *Link: [preflight_skill_pins_20261202](./tracks/preflight_skill_pins_20261202/)*
+
 ## All tracks
 
 | ID | Title | Type | Status | Created |
@@ -13,6 +16,7 @@
 | runs_tests_track_20261127 | Tests runs for glm-5.3-flash, kimi-k2.7-code, mimo-v2.6-flash, and qwen3.8-flash | Chore | shelved, waits for the Go month reset 2026-12-18 | 2026-11-27 |
 | runs_go_new_models_20261127 | Current runs for new Go models | Chore | shelved, not done (PM 2026-11-27) | 2026-11-27 |
 | rigor_a_h | Harder A–H criteria from interleavings, state sequences, and robustness variants | Feature | in progress | 2026-10-25 |
+| preflight_skill_pins_20261202 | Preflight pin check for the five arm-B skill folders | Chore | in progress | 2026-12-02 |
 
 ## Backlog
 
