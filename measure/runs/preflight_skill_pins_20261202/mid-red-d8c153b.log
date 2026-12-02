@@ -4,7 +4,6 @@ track: preflight_skill_pins_20261202
 phase: Phase 1
 task: 1.1
 status: pass
-red_kind: failing_first
 baseline_sha: 04a22e47a3a62ae8185be51d280963806f89dd1f
 role_base_sha: 04a22e47a3a62ae8185be51d280963806f89dd1f
 head: d8c153b7cb5fe216b21b65dbd4bf81806e9a7b55
