@@ -1,0 +1,20 @@
+MEASURE_AGENT_RESULT
+role: jr-green
+track: publish_allow_list_20261203
+phase: Phase 2
+task: 2.1 (fix round 1)
+status: done
+phase_base_sha: 0182defabcb471838b75a34731c979b47b2f6d4b
+role_base_sha: cab0df898e92bc64122fdb1fe8bca8799f7a9109
+implementation_sha: 5857633dca9b4a0a7ab3a5391709152a69af5f76
+files_changed: harness/cron-daily.sh; measure/tracks/publish_allow_list_20261203/plan.md (separate commit)
+dispositions: F1=FIX; F2=FIX; F3=FIX
+red_command: cd harness && TMPDIR=.tmp/publish-green BENCH_META=1 npx vitest run schedule-tests/publish-allow-list.test.ts --maxWorkers=1
+part1: Test Files 1 passed (1); Tests 16 passed (16); PIPESTATUS=0 0
+part1b: daily-schedule.test.ts Tests 1 failed | 117 passed (118); PIPESTATUS=1 0; only case 6.4.2 (stale test line, also fails at 0182def)
+part2: test:meta:logic Test Files 44 passed; Tests 528 passed; PIPESTATUS=0 0
+part3: BENCH_TRACK=change test:meta:logic Test Files 44 passed; Tests 528 passed; PIPESTATUS=0 0
+dry_publish: dry-publish-r2.log; 21 paths: benchmark.json, tracks.json, bugfix.json, 18 model pages (board and history ids); no index.html; no stale page; no repeat; allow result ALLOWED; no push; job not run
+no_benchmark_json: publication_path_set prints a stderr note, selects no model page, and exits 0
+handoff: Review A may re-read cron-daily.sh publication_model_ids, publication_load_model_ids, publication_model_page, publication_path_set, publication_paths_allowed. The allow check reads the ids from the benchmark.json of the commit.
+END_MEASURE_AGENT_RESULT

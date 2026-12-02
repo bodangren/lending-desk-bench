@@ -1,0 +1,637 @@
+
+ RUN  v5.1.2 /home/daniebo/Desktop/lending-desk-bench/harness
+
+stdout | schedule-tests/daily-schedule.test.ts > selector > 6.1.1 untested first: daily-pick.ts
+=== 6.1.1 untested first: daily-pick.ts ===
+
+stdout | schedule-tests/daily-schedule.test.ts > selector > 6.1.2 untested tie: daily-pick.ts byte order
+=== 6.1.2 untested tie: daily-pick.ts byte order ===
+
+stdout | schedule-tests/daily-schedule.test.ts > selector > 6.1.3 stalest: daily-pick.ts last_test
+=== 6.1.3 stalest: daily-pick.ts last_test ===
+
+stdout | schedule-tests/daily-schedule.test.ts > selector > 6.1.4 stalest tie: daily-pick.ts requests then byte order
+=== 6.1.4 stalest tie: daily-pick.ts requests then byte order ===
+
+stdout | schedule-tests/daily-schedule.test.ts > selector > 6.1.5 directory time: daily-pick.ts ignores mtime
+=== 6.1.5 directory time: daily-pick.ts ignores mtime ===
+
+stdout | schedule-tests/daily-schedule.test.ts > selector > 6.1.6 day record date: daily-pick.ts last_test
+=== 6.1.6 day record date: daily-pick.ts last_test ===
+
+stdout | schedule-tests/daily-schedule.test.ts > selector > 6.1.7 latest run: daily-pick.ts last_test
+=== 6.1.7 latest run: daily-pick.ts last_test ===
+
+stdout | schedule-tests/daily-schedule.test.ts > selector > 6.1.8 no week: daily-pick.ts zero date
+=== 6.1.8 no week: daily-pick.ts zero date ===
+
+stdout | schedule-tests/daily-schedule.test.ts > selector > 6.1.9 unpriced: daily-pick.ts excluded.unpriced
+=== 6.1.9 unpriced: daily-pick.ts excluded.unpriced ===
+
+stdout | schedule-tests/daily-schedule.test.ts > selector > 6.1.10 gone: daily-pick.ts excluded.gone
+=== 6.1.10 gone: daily-pick.ts excluded.gone ===
+
+stdout | schedule-tests/daily-schedule.test.ts > selector > 6.1.11 unservable: daily-pick.ts exact served line
+=== 6.1.11 unservable: daily-pick.ts exact served line ===
+
+stdout | schedule-tests/daily-schedule.test.ts > selector > 6.1.12 this week: daily-pick.ts excluded.this_week
+=== 6.1.12 this week: daily-pick.ts excluded.this_week ===
+
+stdout | schedule-tests/daily-schedule.test.ts > selector > 6.1.13 none: daily-pick.ts exit 3
+=== 6.1.13 none: daily-pick.ts exit 3 ===
+
+stdout | schedule-tests/daily-schedule.test.ts > selector > 6.1.14 identity: daily-pick.ts OpenCode identity and aliases
+=== 6.1.14 identity: daily-pick.ts OpenCode identity and aliases ===
+
+stdout | schedule-tests/daily-schedule.test.ts > selector > 6.1.15 invalid run: daily-pick.ts tested identity
+=== 6.1.15 invalid run: daily-pick.ts tested identity ===
+
+stdout | schedule-tests/daily-schedule.test.ts > selector > 6.1.16 resume: daily-pick.ts short JSON and line
+=== 6.1.16 resume: daily-pick.ts short JSON and line ===
+
+stdout | schedule-tests/daily-schedule.test.ts > selector > 6.1.17 bad day record: daily-pick.ts exit 2
+=== 6.1.17 bad day record: daily-pick.ts exit 2 ===
+
+stdout | schedule-tests/daily-schedule.test.ts > selector > 6.1.18 input faults: daily-pick.ts exit 2 with no stdout
+=== 6.1.18 input faults: daily-pick.ts exit 2 with no stdout ===
+
+stdout | schedule-tests/daily-schedule.test.ts > selector > 6.1.19 hermetic: daily-pick.ts ignores poisoned environment
+=== 6.1.19 hermetic: daily-pick.ts ignores poisoned environment ===
+
+stdout | schedule-tests/daily-schedule.test.ts > selector > 6.1.20 determinism: daily-pick.ts ignores input order
+=== 6.1.20 determinism: daily-pick.ts ignores input order ===
+
+stdout | schedule-tests/daily-schedule.test.ts > selector > 6.1.21 run-list: daily-pick.ts --day-runs exact IDs
+=== 6.1.21 run-list: daily-pick.ts --day-runs exact IDs ===
+
+stdout | schedule-tests/daily-schedule.test.ts > selector > 6.1.22 labeled line: daily-pick.ts exact stderr
+=== 6.1.22 labeled line: daily-pick.ts exact stderr ===
+
+stdout | schedule-tests/daily-schedule.test.ts > selector > 6.1.23 untested before a no-week run: daily-pick.ts rule 4
+=== 6.1.23 untested before a no-week run: daily-pick.ts rule 4 ===
+
+stdout | schedule-tests/daily-schedule.test.ts > batch pin > 6.2.1 build: batch.sh --model exact six IDs
+=== 6.2.1 build: batch.sh --model exact six IDs ===
+
+stdout | schedule-tests/daily-schedule.test.ts > batch pin > 6.2.2 other tracks: batch.sh --model exact prefixes
+=== 6.2.2 other tracks: batch.sh --model exact prefixes ===
+
+stdout | schedule-tests/daily-schedule.test.ts > batch pin > 6.2.3 unknown ID: batch.sh --model exits 2
+=== 6.2.3 unknown ID: batch.sh --model exits 2 ===
+
+stdout | schedule-tests/daily-schedule.test.ts > batch pin > 6.2.4 no value: batch.sh --model exits 2
+=== 6.2.4 no value: batch.sh --model exits 2 ===
+
+stdout | schedule-tests/daily-schedule.test.ts > batch pin > 6.2.9 empty value: batch.sh --model exits 2
+=== 6.2.9 empty value: batch.sh --model exits 2 ===
+
+stdout | schedule-tests/daily-schedule.test.ts > batch pin > 6.2.5 unsafe IDs: batch.sh --model exits 2
+=== 6.2.5 unsafe IDs: batch.sh --model exits 2 ===
+
+stdout | schedule-tests/daily-schedule.test.ts > batch pin > 6.2.6 pin wins: batch.sh --model ignores FORCE and failing batch model
+=== 6.2.6 pin wins: batch.sh --model ignores FORCE and failing batch model ===
+
+stdout | schedule-tests/daily-schedule.test.ts > batch pin > 6.2.7 no pin: batch.sh preserves exact batch list
+=== 6.2.7 no pin: batch.sh preserves exact batch list ===
+
+stdout | schedule-tests/daily-schedule.test.ts > batch pin > 6.2.8 no variable pin: batch.sh ignores BENCH_MODEL
+=== 6.2.8 no variable pin: batch.sh ignores BENCH_MODEL ===
+
+stdout | schedule-tests/daily-schedule.test.ts > daily job > 6.3.1 dry run: cron-daily.sh exact pick and 12 planned IDs
+=== 6.3.1 dry run: cron-daily.sh exact pick and 12 planned IDs ===
+
+stdout | schedule-tests/daily-schedule.test.ts > daily job > 6.3.2 empty catalog: cron-daily.sh fails before pick
+=== 6.3.2 empty catalog: cron-daily.sh fails before pick ===
+
+stdout | schedule-tests/daily-schedule.test.ts > daily job > 6.3.3 bad inputs: cron-daily.sh catalog and served failure labels
+=== 6.3.3 bad inputs: cron-daily.sh catalog and served failure labels ===
+
+stdout | schedule-tests/daily-schedule.test.ts > daily job > 6.3.4 live mode: cron-daily.sh writes day record before runner
+=== 6.3.4 live mode: cron-daily.sh writes day record before runner ===
+
+stdout | schedule-tests/daily-schedule.test.ts > daily job > 6.3.5 same day: cron-daily.sh resumes the recorded model
+=== 6.3.5 same day: cron-daily.sh resumes the recorded model ===
+
+stdout | schedule-tests/daily-schedule.test.ts > daily job > 6.3.6 next week: cron-daily.sh selects a new model with the recorded date
+=== 6.3.6 next week: cron-daily.sh selects a new model with the recorded date ===
+
+stdout | schedule-tests/daily-schedule.test.ts > daily job > 6.3.7 lock held: cron-daily.sh selects nothing
+=== 6.3.7 lock held: cron-daily.sh selects nothing ===
+
+stdout | schedule-tests/daily-schedule.test.ts > daily job > 6.3.8 bad day record: cron-daily.sh stops before runner
+=== 6.3.8 bad day record: cron-daily.sh stops before runner ===
+
+stdout | schedule-tests/daily-schedule.test.ts > daily job > 6.3.9 none: cron-daily.sh publishes nothing
+=== 6.3.9 none: cron-daily.sh publishes nothing ===
+
+stdout | schedule-tests/daily-schedule.test.ts > daily job > 6.3.10 runner failure: day record runner_exit is 4
+=== 6.3.10 runner failure: day record runner_exit is 4 ===
+
+stdout | schedule-tests/daily-schedule.test.ts > daily job > 6.3.11 shared lock: cron-daily.sh selects nothing
+=== 6.3.11 shared lock: cron-daily.sh selects nothing ===
+
+stdout | schedule-tests/daily-schedule.test.ts > daily job > 6.3.12 zero runs: cron-daily.sh fails the day
+=== 6.3.12 zero runs: cron-daily.sh fails the day ===
+
+stdout | schedule-tests/daily-schedule.test.ts > artifacts > 6.4.1 weekly.sh forwards batch.sh --model arguments
+=== 6.4.1 weekly.sh forwards batch.sh --model arguments ===
+
+stdout | schedule-tests/daily-schedule.test.ts > artifacts > 6.4.2 batch.sh retains the exact self-check scrub list
+=== 6.4.2 batch.sh retains the exact self-check scrub list ===
+
+stdout | schedule-tests/daily-schedule.test.ts > artifacts > 6.4.3 publish scope: cron-daily.sh commits only docs/
+=== 6.4.3 publish scope: cron-daily.sh commits only docs/ ===
+
+stdout | schedule-tests/daily-schedule.test.ts > artifacts > 6.4.4 publish scope: the publish commit holds only docs/
+=== 6.4.4 publish scope: the publish commit holds only docs/ ===
+
+stdout | schedule-tests/daily-schedule.test.ts > artifacts > 6.4.6 a leaking ingest output is dropped; the benchmark still publishes
+=== 6.4.6 a leaking ingest output is dropped; the benchmark still publishes ===
+
+stdout | schedule-tests/daily-schedule.test.ts > artifacts > 6.4.7 a failing scan refuses the whole push
+=== 6.4.7 a failing scan refuses the whole push ===
+
+stdout | schedule-tests/daily-schedule.test.ts > artifacts > 6.4.8 a failed ingest still publishes the benchmark alone
+=== 6.4.8 a failed ingest still publishes the benchmark alone ===
+
+stdout | schedule-tests/daily-schedule.test.ts > artifacts > 6.4.9 a failed publication diff refuses the push
+=== 6.4.9 a failed publication diff refuses the push ===
+
+stdout | schedule-tests/daily-schedule.test.ts > artifacts > 6.4.13 a failed path-list read refuses the push
+=== 6.4.13 a failed path-list read refuses the push ===
+
+stdout | schedule-tests/daily-schedule.test.ts > artifacts > 6.4.14 a copy from the remote base still publishes
+=== 6.4.14 a copy from the remote base still publishes ===
+
+stdout | schedule-tests/daily-schedule.test.ts > artifacts > 6.4.10 a failed blob extraction refuses the push
+=== 6.4.10 a failed blob extraction refuses the push ===
+
+stdout | schedule-tests/daily-schedule.test.ts > artifacts > 6.4.11 a rename from outside the allowlist refuses the push
+=== 6.4.11 a rename from outside the allowlist refuses the push ===
+
+stdout | schedule-tests/daily-schedule.test.ts > artifacts > 6.4.12 stale publication worktree records do not break the next run
+=== 6.4.12 stale publication worktree records do not break the next run ===
+
+stdout | schedule-tests/daily-schedule.test.ts > artifacts > 6.4.5 header: cron-daily.sh names the timer and Persistent=false
+=== 6.4.5 header: cron-daily.sh names the timer and Persistent=false ===
+
+stdout | schedule-tests/daily-schedule.test.ts > artifacts > 6.4.6 live quota source: cron-daily.sh names the local port read
+=== 6.4.6 live quota source: cron-daily.sh names the local port read ===
+
+stdout | schedule-tests/daily-schedule.test.ts > artifacts > 6.4.7 post steps: cron-daily.sh names the steps after the four batches
+=== 6.4.7 post steps: cron-daily.sh names the steps after the four batches ===
+
+stdout | schedule-tests/daily-schedule.test.ts > adversarial > 12.1 two models on one day: cron-daily.sh keeps the recorded model until the operator deletes the record
+=== 12.1 two models on one day: cron-daily.sh keeps the recorded model until the operator deletes the record ===
+
+stdout | schedule-tests/daily-schedule.test.ts > adversarial > 12.2 unpriced id: cron-daily.sh never selects a model that the price table names in aliases only
+=== 12.2 unpriced id: cron-daily.sh never selects a model that the price table names in aliases only ===
+
+stdout | schedule-tests/daily-schedule.test.ts > adversarial > 12.3 stale model: daily-pick.ts ignores a directory time and an unrelated day record
+=== 12.3 stale model: daily-pick.ts ignores a directory time and an unrelated day record ===
+
+stdout | schedule-tests/daily-schedule.test.ts > adversarial > 12.4 invalid runs: cron-daily.sh selects another model on the next day
+=== 12.4 invalid runs: cron-daily.sh selects another model on the next day ===
+
+stdout | schedule-tests/daily-schedule.test.ts > adversarial > 12.5 hostile id: cron-daily.sh never runs an id that came from the endpoint
+=== 12.5 hostile id: cron-daily.sh never runs an id that came from the endpoint ===
+
+stdout | schedule-tests/daily-schedule.test.ts > adversarial > 12.6 dry run writes nothing: cron-daily.sh leaves the temporary root unchanged
+=== 12.6 dry run writes nothing: cron-daily.sh leaves the temporary root unchanged ===
+
+stdout | schedule-tests/daily-schedule.test.ts > adversarial > 12.7 forged date: daily-pick.ts dates only the run that the day record lists
+=== 12.7 forged date: daily-pick.ts dates only the run that the day record lists ===
+
+stdout | schedule-tests/daily-schedule.test.ts > O1 conditions > 6.5.1 stop before batch 1: quota 81 writes an empty record
+=== 6.5.1 stop before batch 1: quota 81 writes an empty record ===
+
+stdout | schedule-tests/daily-schedule.test.ts > O1 conditions > 6.5.2 exactly 80 continues: four batches and go_guard_stop null
+=== 6.5.2 exactly 80 continues: four batches and go_guard_stop null ===
+
+stdout | schedule-tests/daily-schedule.test.ts > O1 conditions > 6.5.3 80.0 continues: a string compare must not stop the day
+=== 6.5.3 80.0 continues: a string compare must not stop the day ===
+
+stdout | schedule-tests/daily-schedule.test.ts > O1 conditions > 6.5.4 failed read: a non-zero quota command stops even with JSON
+=== 6.5.4 failed read: a non-zero quota command stops even with JSON ===
+
+stdout | schedule-tests/daily-schedule.test.ts > O1 conditions > 6.5.5 missing field: absent or null usedPercent stops the day
+=== 6.5.5 missing field: absent or null usedPercent stops the day ===
+
+stdout | schedule-tests/daily-schedule.test.ts > O1 conditions > 6.5.6 not a number: a JSON string must not be coerced
+=== 6.5.6 not a number: a JSON string must not be coerced ===
+
+stdout | schedule-tests/daily-schedule.test.ts > O1 conditions > 6.5.7 empty output: empty or whitespace is a failed read
+=== 6.5.7 empty output: empty or whitespace is a failed read ===
+
+stdout | schedule-tests/daily-schedule.test.ts > O1 conditions > 6.5.8 stop before batch 2: the record keeps the build run ids
+=== 6.5.8 stop before batch 2: the record keeps the build run ids ===
+
+stdout | schedule-tests/daily-schedule.test.ts > O1 conditions > 6.5.9 stop before batch 3: the record keeps build and bugfix run ids
+=== 6.5.9 stop before batch 3: the record keeps build and bugfix run ids ===
+
+stdout | schedule-tests/daily-schedule.test.ts > O1 conditions > 6.5.10 stop before batch 4: the record keeps build, bugfix, and tests run ids
+=== 6.5.10 stop before batch 4: the record keeps build, bugfix, and tests run ids ===
+
+stdout | schedule-tests/daily-schedule.test.ts > O1 conditions > 6.5.11 dry-run clean read: one guard line and no model call
+=== 6.5.11 dry-run clean read: one guard line and no model call ===
+
+stdout | schedule-tests/daily-schedule.test.ts > O1 conditions > 6.5.12 dry-run stop: planned=0 and no batch dry run
+=== 6.5.12 dry-run stop: planned=0 and no batch dry run ===
+
+stdout | schedule-tests/daily-schedule.test.ts > O1 conditions > 6.5.13 per-batch order: quota, build, quota, bugfix, quota, tests, quota, change
+=== 6.5.13 per-batch order: quota, build, quota, bugfix, quota, tests, quota, change ===
+
+stdout | schedule-tests/daily-schedule.test.ts > O1 conditions > 6.5.14 push at the parent: git push origin <sha>:main
+=== 6.5.14 push at the parent: git push origin <sha>:main ===
+
+stdout | schedule-tests/daily-schedule.test.ts > O1 conditions > 6.5.15 other local commits: the push carries only the publication
+=== 6.5.15 other local commits: the push carries only the publication ===
+
+stdout | schedule-tests/daily-schedule.test.ts > O1 conditions > 6.5.16 origin/main moved: the publication starts at the fresh remote
+=== 6.5.16 origin/main moved: the publication starts at the fresh remote ===
+
+stdout | schedule-tests/daily-schedule.test.ts > O1 conditions > 6.5.17 failed fetch: the push fails and the commit stays local
+=== 6.5.17 failed fetch: the push fails and the commit stays local ===
+
+stdout | schedule-tests/daily-schedule.test.ts > O1 conditions > 6.5.18 selector exit 1: the job must not take the no-pick path
+=== 6.5.18 selector exit 1: the job must not take the no-pick path ===
+
+stdout | schedule-tests/daily-schedule.test.ts > O1 conditions > 6.5.19 selector exit 4: the job exits 4 and writes no day record
+=== 6.5.19 selector exit 4: the job exits 4 and writes no day record ===
+
+stdout | schedule-tests/daily-schedule.test.ts > O1 conditions > 6.5.20 selector exit 2: the fail path stays and the job selects no model
+=== 6.5.20 selector exit 2: the fail path stays and the job selects no model ===
+
+stdout | schedule-tests/daily-schedule.test.ts > O1 conditions > 6.5.21 selector exit 3: the no-pick path stays
+=== 6.5.21 selector exit 3: the no-pick path stays ===
+
+stdout | schedule-tests/daily-schedule.test.ts > O1 conditions > 6.5.22 unit files: the service and the timer hold the D11 lines
+=== 6.5.22 unit files: the service and the timer hold the D11 lines ===
+
+stdout | schedule-tests/daily-schedule.test.ts > O1 conditions > 6.5.23 resume record: counts, excluded, order, and last_test stay
+=== 6.5.23 resume record: counts, excluded, order, and last_test stay ===
+
+stdout | schedule-tests/daily-schedule.test.ts > O1 conditions > 6.5.24 value 80.0001: the skip line keeps the full number
+=== 6.5.24 value 80.0001: the skip line keeps the full number ===
+
+stdout | schedule-tests/daily-schedule.test.ts > O1 conditions > 6.5.25 weekly below 0: the skip line keeps the sign
+=== 6.5.25 weekly below 0: the skip line keeps the sign ===
+
+stdout | schedule-tests/daily-schedule.test.ts > O1 conditions > 6.5.26 monthly missing field: absent, empty, or null stops the day
+=== 6.5.26 monthly missing field: absent, empty, or null stops the day ===
+
+stdout | schedule-tests/daily-schedule.test.ts > O1 conditions > 6.5.27 monthly not a number: a string, a boolean, or an array stops the day
+=== 6.5.27 monthly not a number: a string, a boolean, or an array stops the day ===
+
+stdout | schedule-tests/daily-schedule.test.ts > O1 conditions > 6.5.28 monthly below 0: the record keeps the monthly reason
+=== 6.5.28 monthly below 0: the record keeps the monthly reason ===
+
+stdout | schedule-tests/daily-schedule.test.ts > O1 conditions > 6.5.29 monthly above 100: the skip line names the monthly window
+=== 6.5.29 monthly above 100: the skip line names the monthly window ===
+
+stdout | schedule-tests/daily-schedule.test.ts > O1 conditions > 6.5.30 clean-read line: the weekly value comes first and the monthly value second
+=== 6.5.30 clean-read line: the weekly value comes first and the monthly value second ===
+
+stdout | schedule-tests/daily-schedule.test.ts > O1 conditions > 6.5.31 monthly exactly 80 and 80.0 continue: four batches and no skip line
+=== 6.5.31 monthly exactly 80 and 80.0 continue: four batches and no skip line ===
+
+stdout | schedule-tests/daily-schedule.test.ts > O1 conditions > 6.5.32 monthly 80.0001: the day continues under the monthly limit of 100
+=== 6.5.32 monthly 80.0001: the day continues under the monthly limit of 100 ===
+
+stdout | schedule-tests/daily-schedule.test.ts > O1 conditions > 6.5.33 zero for both windows continues: four batches and four guard lines
+=== 6.5.33 zero for both windows continues: four batches and four guard lines ===
+
+stdout | schedule-tests/daily-schedule.test.ts > O1 conditions > 6.5.34 monthly stop before batch 2: the record keeps the build run ids
+=== 6.5.34 monthly stop before batch 2: the record keeps the build run ids ===
+
+stdout | schedule-tests/daily-schedule.test.ts > O1 conditions > 6.5.35 dry-run monthly stop: planned=0 and no batch dry run
+=== 6.5.35 dry-run monthly stop: planned=0 and no batch dry run ===
+
+stdout | schedule-tests/daily-schedule.test.ts > O1 conditions > 6.5.36 weekly first: the weekly check decides the reason
+=== 6.5.36 weekly first: the weekly check decides the reason ===
+
+stdout | schedule-tests/daily-schedule.test.ts > O1 conditions > 6.5.37 monthly 99.9: the day continues
+=== 6.5.37 monthly 99.9: the day continues ===
+
+stdout | schedule-tests/daily-schedule.test.ts > O1 conditions > 6.5.38 monthly 100.0001: the skip line keeps the full number
+=== 6.5.38 monthly 100.0001: the skip line keeps the full number ===
+
+stdout | schedule-tests/daily-schedule.test.ts > adversarial 4b > 12.8 hostile quota output: quota text never reaches shell evaluation
+=== 12.8 hostile quota output: quota text never reaches shell evaluation ===
+
+stdout | schedule-tests/daily-schedule.test.ts > adversarial 4b > 12.9 string number: a quoted number is not coerced
+=== 12.9 string number: a quoted number is not coerced ===
+
+stdout | schedule-tests/daily-schedule.test.ts > adversarial 4b > 12.10 wrong JSON: another window never satisfies the weekly field
+=== 12.10 wrong JSON: another window never satisfies the weekly field ===
+
+stdout | schedule-tests/daily-schedule.test.ts > adversarial 4b > 12.11 value 80.0001 after two clean reads: the third read stops before batch 3
+=== 12.11 value 80.0001 after two clean reads: the third read stops before batch 3 ===
+
+stdout | schedule-tests/daily-schedule.test.ts > adversarial 4b > 12.12 remote rejects the push: three attempts, exit 1, the commit stays local
+=== 12.12 remote rejects the push: three attempts, exit 1, the commit stays local ===
+
+stdout | schedule-tests/daily-schedule.test.ts > adversarial 4b > 12.13 push race: the remote tip is the docs commit, not a later local commit
+=== 12.13 push race: the remote tip is the docs commit, not a later local commit ===
+
+stdout | schedule-tests/daily-schedule.test.ts > adversarial 4b > 12.14 monthly as a JSON string: the job never coerces it
+=== 12.14 monthly as a JSON string: the job never coerces it ===
+
+stdout | schedule-tests/daily-schedule.test.ts > adversarial 4b > 12.15 1e400: a non-finite value stops the day for each window and sign
+=== 12.15 1e400: a non-finite value stops the day for each window and sign ===
+
+stdout | schedule-tests/daily-schedule.test.ts > adversarial 4b > 12.16 monthly absent with a valid weekly value: a neighbor key never satisfies monthly
+=== 12.16 monthly absent with a valid weekly value: a neighbor key never satisfies monthly ===
+
+stdout | schedule-tests/daily-schedule.test.ts > adversarial 4b > 12.17 a weekly stop hides a bad monthly value: the weekly reason stays alone
+=== 12.17 a weekly stop hides a bad monthly value: the weekly reason stays alone ===
+
+stdout | schedule-tests/daily-schedule.test.ts > adversarial 4b > 12.18 monthly compare fault: only the monthly compare process fails (Review A F1)
+=== 12.18 monthly compare fault: only the monthly compare process fails (Review A F1) ===
+
+stdout | schedule-tests/daily-schedule.test.ts > adversarial 4b > 12.19 boundary numbers: exponent forms, zero, and the next double above 80
+=== 12.19 boundary numbers: exponent forms, zero, and the next double above 80 ===
+
+stdout | schedule-tests/daily-schedule.test.ts > adversarial 4b > 12.20 payload shapes: arrays, inherited keys, and bad syntax stop the day
+=== 12.20 payload shapes: arrays, inherited keys, and bad syntax stop the day ===
+
+stdout | schedule-tests/daily-schedule.test.ts
+PASS: 6.1.1 untested first: daily-pick.ts
+PASS: 6.1.2 untested tie: daily-pick.ts byte order
+PASS: 6.1.3 stalest: daily-pick.ts last_test
+PASS: 6.1.4 stalest tie: daily-pick.ts requests then byte order
+PASS: 6.1.5 directory time: daily-pick.ts ignores mtime
+PASS: 6.1.6 day record date: daily-pick.ts last_test
+PASS: 6.1.7 latest run: daily-pick.ts last_test
+PASS: 6.1.8 no week: daily-pick.ts zero date
+PASS: 6.1.9 unpriced: daily-pick.ts excluded.unpriced
+PASS: 6.1.10 gone: daily-pick.ts excluded.gone
+PASS: 6.1.11 unservable: daily-pick.ts exact served line
+PASS: 6.1.12 this week: daily-pick.ts excluded.this_week
+PASS: 6.1.13 none: daily-pick.ts exit 3
+PASS: 6.1.14 identity: daily-pick.ts OpenCode identity and aliases
+PASS: 6.1.15 invalid run: daily-pick.ts tested identity
+PASS: 6.1.16 resume: daily-pick.ts short JSON and line
+PASS: 6.1.17 bad day record: daily-pick.ts exit 2
+PASS: 6.1.18 input faults: daily-pick.ts exit 2 with no stdout
+PASS: 6.1.19 hermetic: daily-pick.ts ignores poisoned environment
+PASS: 6.1.20 determinism: daily-pick.ts ignores input order
+PASS: 6.1.21 run-list: daily-pick.ts --day-runs exact IDs
+PASS: 6.1.22 labeled line: daily-pick.ts exact stderr
+PASS: 6.1.23 untested before a no-week run: daily-pick.ts rule 4
+PASS: 6.2.1 build: batch.sh --model exact six IDs
+PASS: 6.2.2 other tracks: batch.sh --model exact prefixes
+PASS: 6.2.3 unknown ID: batch.sh --model exits 2
+PASS: 6.2.4 no value: batch.sh --model exits 2
+PASS: 6.2.9 empty value: batch.sh --model exits 2
+PASS: 6.2.5 unsafe IDs: batch.sh --model exits 2
+PASS: 6.2.6 pin wins: batch.sh --model ignores FORCE and failing batch model
+PASS: 6.2.7 no pin: batch.sh preserves exact batch list
+PASS: 6.2.8 no variable pin: batch.sh ignores BENCH_MODEL
+PASS: 6.3.1 dry run: cron-daily.sh exact pick and 12 planned IDs
+PASS: 6.3.2 empty catalog: cron-daily.sh fails before pick
+PASS: 6.3.3 bad inputs: cron-daily.sh catalog and served failure labels
+PASS: 6.3.4 live mode: cron-daily.sh writes day record before runner
+PASS: 6.3.5 same day: cron-daily.sh resumes the recorded model
+PASS: 6.3.6 next week: cron-daily.sh selects a new model with the recorded date
+PASS: 6.3.7 lock held: cron-daily.sh selects nothing
+PASS: 6.3.8 bad day record: cron-daily.sh stops before runner
+PASS: 6.3.9 none: cron-daily.sh publishes nothing
+PASS: 6.3.10 runner failure: day record runner_exit is 4
+PASS: 6.3.11 shared lock: cron-daily.sh selects nothing
+PASS: 6.3.12 zero runs: cron-daily.sh fails the day
+PASS: 6.4.1 weekly.sh forwards batch.sh --model arguments
+FAIL: 6.4.2 batch.sh retains the exact self-check scrub list: harness/batch.sh --model (5.2): self-check must retain BENCH_TRACK and repeat scrubbing: expected [ Array(1) ] to deeply equal [ Array(1) ]
+PASS: 6.4.3 publish scope: cron-daily.sh commits only docs/
+PASS: 6.4.4 publish scope: the publish commit holds only docs/
+PASS: 6.4.6 a leaking ingest output is dropped; the benchmark still publishes
+PASS: 6.4.7 a failing scan refuses the whole push
+PASS: 6.4.8 a failed ingest still publishes the benchmark alone
+PASS: 6.4.9 a failed publication diff refuses the push
+PASS: 6.4.13 a failed path-list read refuses the push
+PASS: 6.4.14 a copy from the remote base still publishes
+PASS: 6.4.10 a failed blob extraction refuses the push
+PASS: 6.4.11 a rename from outside the allowlist refuses the push
+PASS: 6.4.12 stale publication worktree records do not break the next run
+PASS: 6.4.5 header: cron-daily.sh names the timer and Persistent=false
+PASS: 6.4.6 live quota source: cron-daily.sh names the local port read
+PASS: 6.4.7 post steps: cron-daily.sh names the steps after the four batches
+PASS: 12.1 two models on one day: cron-daily.sh keeps the recorded model until the operator deletes the record
+PASS: 12.2 unpriced id: cron-daily.sh never selects a model that the price table names in aliases only
+PASS: 12.3 stale model: daily-pick.ts ignores a directory time and an unrelated day record
+PASS: 12.4 invalid runs: cron-daily.sh selects another model on the next day
+PASS: 12.5 hostile id: cron-daily.sh never runs an id that came from the endpoint
+PASS: 12.6 dry run writes nothing: cron-daily.sh leaves the temporary root unchanged
+PASS: 12.7 forged date: daily-pick.ts dates only the run that the day record lists
+PASS: 6.5.1 stop before batch 1: quota 81 writes an empty record
+PASS: 6.5.2 exactly 80 continues: four batches and go_guard_stop null
+PASS: 6.5.3 80.0 continues: a string compare must not stop the day
+PASS: 6.5.4 failed read: a non-zero quota command stops even with JSON
+PASS: 6.5.5 missing field: absent or null usedPercent stops the day
+PASS: 6.5.6 not a number: a JSON string must not be coerced
+PASS: 6.5.7 empty output: empty or whitespace is a failed read
+PASS: 6.5.8 stop before batch 2: the record keeps the build run ids
+PASS: 6.5.9 stop before batch 3: the record keeps build and bugfix run ids
+PASS: 6.5.10 stop before batch 4: the record keeps build, bugfix, and tests run ids
+PASS: 6.5.11 dry-run clean read: one guard line and no model call
+PASS: 6.5.12 dry-run stop: planned=0 and no batch dry run
+PASS: 6.5.13 per-batch order: quota, build, quota, bugfix, quota, tests, quota, change
+PASS: 6.5.14 push at the parent: git push origin <sha>:main
+PASS: 6.5.15 other local commits: the push carries only the publication
+PASS: 6.5.16 origin/main moved: the publication starts at the fresh remote
+PASS: 6.5.17 failed fetch: the push fails and the commit stays local
+PASS: 6.5.18 selector exit 1: the job must not take the no-pick path
+PASS: 6.5.19 selector exit 4: the job exits 4 and writes no day record
+PASS: 6.5.20 selector exit 2: the fail path stays and the job selects no model
+PASS: 6.5.21 selector exit 3: the no-pick path stays
+PASS: 6.5.22 unit files: the service and the timer hold the D11 lines
+PASS: 6.5.23 resume record: counts, excluded, order, and last_test stay
+PASS: 6.5.24 value 80.0001: the skip line keeps the full number
+PASS: 6.5.25 weekly below 0: the skip line keeps the sign
+PASS: 6.5.26 monthly missing field: absent, empty, or null stops the day
+PASS: 6.5.27 monthly not a number: a string, a boolean, or an array stops the day
+PASS: 6.5.28 monthly below 0: the record keeps the monthly reason
+PASS: 6.5.29 monthly above 100: the skip line names the monthly window
+PASS: 6.5.30 clean-read line: the weekly value comes first and the monthly value second
+PASS: 6.5.31 monthly exactly 80 and 80.0 continue: four batches and no skip line
+PASS: 6.5.32 monthly 80.0001: the day continues under the monthly limit of 100
+PASS: 6.5.33 zero for both windows continues: four batches and four guard lines
+PASS: 6.5.34 monthly stop before batch 2: the record keeps the build run ids
+PASS: 6.5.35 dry-run monthly stop: planned=0 and no batch dry run
+PASS: 6.5.36 weekly first: the weekly check decides the reason
+PASS: 6.5.37 monthly 99.9: the day continues
+PASS: 6.5.38 monthly 100.0001: the skip line keeps the full number
+PASS: 12.8 hostile quota output: quota text never reaches shell evaluation
+PASS: 12.9 string number: a quoted number is not coerced
+PASS: 12.10 wrong JSON: another window never satisfies the weekly field
+PASS: 12.11 value 80.0001 after two clean reads: the third read stops before batch 3
+PASS: 12.12 remote rejects the push: three attempts, exit 1, the commit stays local
+PASS: 12.13 push race: the remote tip is the docs commit, not a later local commit
+PASS: 12.14 monthly as a JSON string: the job never coerces it
+PASS: 12.15 1e400: a non-finite value stops the day for each window and sign
+PASS: 12.16 monthly absent with a valid weekly value: a neighbor key never satisfies monthly
+PASS: 12.17 a weekly stop hides a bad monthly value: the weekly reason stays alone
+PASS: 12.18 monthly compare fault: only the monthly compare process fails (Review A F1)
+PASS: 12.19 boundary numbers: exponent forms, zero, and the next double above 80
+PASS: 12.20 payload shapes: arrays, inherited keys, and bad syntax stop the day
+=== Total: 118 checks (PASS=117, FAIL=1) ===
+
+ ❯ schedule-tests/daily-schedule.test.ts (118 tests | 1 failed) 789474ms
+   ✓ selector (23)
+     ✓ 6.1.1 untested first: daily-pick.ts 746ms
+     ✓ 6.1.2 untested tie: daily-pick.ts byte order 704ms
+     ✓ 6.1.3 stalest: daily-pick.ts last_test 722ms
+     ✓ 6.1.4 stalest tie: daily-pick.ts requests then byte order 2185ms
+     ✓ 6.1.5 directory time: daily-pick.ts ignores mtime 992ms
+     ✓ 6.1.6 day record date: daily-pick.ts last_test 2184ms
+     ✓ 6.1.7 latest run: daily-pick.ts last_test 925ms
+     ✓ 6.1.8 no week: daily-pick.ts zero date 937ms
+     ✓ 6.1.9 unpriced: daily-pick.ts excluded.unpriced 937ms
+     ✓ 6.1.10 gone: daily-pick.ts excluded.gone 1133ms
+     ✓ 6.1.11 unservable: daily-pick.ts exact served line 1085ms
+     ✓ 6.1.12 this week: daily-pick.ts excluded.this_week 1012ms
+     ✓ 6.1.13 none: daily-pick.ts exit 3 994ms
+     ✓ 6.1.14 identity: daily-pick.ts OpenCode identity and aliases 1079ms
+     ✓ 6.1.15 invalid run: daily-pick.ts tested identity 1053ms
+     ✓ 6.1.16 resume: daily-pick.ts short JSON and line 1111ms
+     ✓ 6.1.17 bad day record: daily-pick.ts exit 2 1038ms
+     ✓ 6.1.18 input faults: daily-pick.ts exit 2 with no stdout 8926ms
+     ✓ 6.1.19 hermetic: daily-pick.ts ignores poisoned environment 2411ms
+     ✓ 6.1.20 determinism: daily-pick.ts ignores input order 2082ms
+     ✓ 6.1.21 run-list: daily-pick.ts --day-runs exact IDs 1198ms
+     ✓ 6.1.22 labeled line: daily-pick.ts exact stderr 1194ms
+     ✓ 6.1.23 untested before a no-week run: daily-pick.ts rule 4 1245ms
+   ✓ batch pin (9)
+     ✓ 6.2.1 build: batch.sh --model exact six IDs 4132ms
+     ✓ 6.2.2 other tracks: batch.sh --model exact prefixes 12053ms
+     ✓ 6.2.3 unknown ID: batch.sh --model exits 2 4054ms
+     ✓ 6.2.4 no value: batch.sh --model exits 2 2770ms
+     ✓ 6.2.9 empty value: batch.sh --model exits 2 2881ms
+     ✓ 6.2.5 unsafe IDs: batch.sh --model exits 2 8627ms
+     ✓ 6.2.6 pin wins: batch.sh --model ignores FORCE and failing batch model 4232ms
+     ✓ 6.2.7 no pin: batch.sh preserves exact batch list 5653ms
+     ✓ 6.2.8 no variable pin: batch.sh ignores BENCH_MODEL 5579ms
+   ✓ daily job (12)
+     ✓ 6.3.1 dry run: cron-daily.sh exact pick and 12 planned IDs 9444ms
+     ✓ 6.3.2 empty catalog: cron-daily.sh fails before pick 2398ms
+     ✓ 6.3.3 bad inputs: cron-daily.sh catalog and served failure labels 8835ms
+     ✓ 6.3.4 live mode: cron-daily.sh writes day record before runner 6306ms
+     ✓ 6.3.5 same day: cron-daily.sh resumes the recorded model 12617ms
+     ✓ 6.3.6 next week: cron-daily.sh selects a new model with the recorded date 12348ms
+     ✓ 6.3.7 lock held: cron-daily.sh selects nothing 213ms
+     ✓ 6.3.8 bad day record: cron-daily.sh stops before runner 2919ms
+     ✓ 6.3.9 none: cron-daily.sh publishes nothing 4180ms
+     ✓ 6.3.10 runner failure: day record runner_exit is 4 6094ms
+     ✓ 6.3.11 shared lock: cron-daily.sh selects nothing 109ms
+     ✓ 6.3.12 zero runs: cron-daily.sh fails the day 6176ms
+   ❯ artifacts (16)
+     ✓ 6.4.1 weekly.sh forwards batch.sh --model arguments 97ms
+     × 6.4.2 batch.sh retains the exact self-check scrub list 66ms
+     ✓ 6.4.3 publish scope: cron-daily.sh commits only docs/ 7ms
+     ✓ 6.4.4 publish scope: the publish commit holds only docs/ 7574ms
+     ✓ 6.4.6 a leaking ingest output is dropped; the benchmark still publishes 7424ms
+     ✓ 6.4.7 a failing scan refuses the whole push 6924ms
+     ✓ 6.4.8 a failed ingest still publishes the benchmark alone 7525ms
+     ✓ 6.4.9 a failed publication diff refuses the push 6903ms
+     ✓ 6.4.13 a failed path-list read refuses the push 6611ms
+     ✓ 6.4.14 a copy from the remote base still publishes 7610ms
+     ✓ 6.4.10 a failed blob extraction refuses the push 6610ms
+     ✓ 6.4.11 a rename from outside the allowlist refuses the push 6892ms
+     ✓ 6.4.12 stale publication worktree records do not break the next run 14927ms
+     ✓ 6.4.5 header: cron-daily.sh names the timer and Persistent=false 1ms
+     ✓ 6.4.6 live quota source: cron-daily.sh names the local port read 1ms
+     ✓ 6.4.7 post steps: cron-daily.sh names the steps after the four batches 1ms
+   ✓ adversarial (7)
+     ✓ 12.1 two models on one day: cron-daily.sh keeps the recorded model until the operator deletes the record 18234ms
+     ✓ 12.2 unpriced id: cron-daily.sh never selects a model that the price table names in aliases only 6346ms
+     ✓ 12.3 stale model: daily-pick.ts ignores a directory time and an unrelated day record 2207ms
+     ✓ 12.4 invalid runs: cron-daily.sh selects another model on the next day 11923ms
+     ✓ 12.5 hostile id: cron-daily.sh never runs an id that came from the endpoint 6038ms
+     ✓ 12.6 dry run writes nothing: cron-daily.sh leaves the temporary root unchanged 9731ms
+     ✓ 12.7 forged date: daily-pick.ts dates only the run that the day record lists 1224ms
+   ✓ O1 conditions (38)
+     ✓ 6.5.1 stop before batch 1: quota 81 writes an empty record 5483ms
+     ✓ 6.5.2 exactly 80 continues: four batches and go_guard_stop null 6372ms
+     ✓ 6.5.3 80.0 continues: a string compare must not stop the day 6443ms
+     ✓ 6.5.4 failed read: a non-zero quota command stops even with JSON 5597ms
+     ✓ 6.5.5 missing field: absent or null usedPercent stops the day 10468ms
+     ✓ 6.5.6 not a number: a JSON string must not be coerced 3787ms
+     ✓ 6.5.7 empty output: empty or whitespace is a failed read 8842ms
+     ✓ 6.5.8 stop before batch 2: the record keeps the build run ids 3627ms
+     ✓ 6.5.9 stop before batch 3: the record keeps build and bugfix run ids 5359ms
+     ✓ 6.5.10 stop before batch 4: the record keeps build, bugfix, and tests run ids 5342ms
+     ✓ 6.5.11 dry-run clean read: one guard line and no model call 8451ms
+     ✓ 6.5.12 dry-run stop: planned=0 and no batch dry run 3739ms
+     ✓ 6.5.13 per-batch order: quota, build, quota, bugfix, quota, tests, quota, change 5309ms
+     ✓ 6.5.14 push at the parent: git push origin <sha>:main 6577ms
+     ✓ 6.5.15 other local commits: the push carries only the publication 6752ms
+     ✓ 6.5.16 origin/main moved: the publication starts at the fresh remote 6625ms
+     ✓ 6.5.17 failed fetch: the push fails and the commit stays local 4073ms
+     ✓ 6.5.18 selector exit 1: the job must not take the no-pick path 2361ms
+     ✓ 6.5.19 selector exit 4: the job exits 4 and writes no day record 2434ms
+     ✓ 6.5.20 selector exit 2: the fail path stays and the job selects no model 2435ms
+     ✓ 6.5.21 selector exit 3: the no-pick path stays 2428ms
+     ✓ 6.5.22 unit files: the service and the timer hold the D11 lines 3ms
+     ✓ 6.5.23 resume record: counts, excluded, order, and last_test stay 11052ms
+     ✓ 6.5.24 value 80.0001: the skip line keeps the full number 4802ms
+     ✓ 6.5.25 weekly below 0: the skip line keeps the sign 8264ms
+     ✓ 6.5.26 monthly missing field: absent, empty, or null stops the day 10887ms
+     ✓ 6.5.27 monthly not a number: a string, a boolean, or an array stops the day 9212ms
+     ✓ 6.5.28 monthly below 0: the record keeps the monthly reason 3220ms
+     ✓ 6.5.29 monthly above 100: the skip line names the monthly window 3110ms
+     ✓ 6.5.30 clean-read line: the weekly value comes first and the monthly value second 8137ms
+     ✓ 6.5.31 monthly exactly 80 and 80.0 continue: four batches and no skip line 7116ms
+     ✓ 6.5.32 monthly 80.0001: the day continues under the monthly limit of 100 3613ms
+     ✓ 6.5.33 zero for both windows continues: four batches and four guard lines 3497ms
+     ✓ 6.5.34 monthly stop before batch 2: the record keeps the build run ids 3400ms
+     ✓ 6.5.35 dry-run monthly stop: planned=0 and no batch dry run 2872ms
+     ✓ 6.5.36 weekly first: the weekly check decides the reason 10790ms
+     ✓ 6.5.37 monthly 99.9: the day continues 3720ms
+     ✓ 6.5.38 monthly 100.0001: the skip line keeps the full number 3239ms
+   ✓ adversarial 4b (13)
+     ✓ 12.8 hostile quota output: quota text never reaches shell evaluation 18899ms
+     ✓ 12.9 string number: a quoted number is not coerced 20851ms
+     ✓ 12.10 wrong JSON: another window never satisfies the weekly field 22265ms
+     ✓ 12.11 value 80.0001 after two clean reads: the third read stops before batch 3 5926ms
+     ✓ 12.12 remote rejects the push: three attempts, exit 1, the commit stays local 8354ms
+     ✓ 12.13 push race: the remote tip is the docs commit, not a later local commit 6529ms
+     ✓ 12.14 monthly as a JSON string: the job never coerces it 21648ms
+     ✓ 12.15 1e400: a non-finite value stops the day for each window and sign 23439ms
+     ✓ 12.16 monthly absent with a valid weekly value: a neighbor key never satisfies monthly 27577ms
+     ✓ 12.17 a weekly stop hides a bad monthly value: the weekly reason stays alone 12551ms
+     ✓ 12.18 monthly compare fault: only the monthly compare process fails (Review A F1) 15423ms
+     ✓ 12.19 boundary numbers: exponent forms, zero, and the next double above 80 49415ms
+     ✓ 12.20 payload shapes: arrays, inherited keys, and bad syntax stop the day 54729ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  schedule-tests/daily-schedule.test.ts > artifacts > 6.4.2 batch.sh retains the exact self-check scrub list
+AssertionError: harness/batch.sh --model (5.2): self-check must retain BENCH_TRACK and repeat scrubbing: expected [ Array(1) ] to deeply equal [ Array(1) ]
+
+- Expected
++ Received
+
+  [
+-   "  if ! env -u BENCH_TRACK -u REPS -u REPS_BUILD -u REPS_BUGFIX -u REPS_TESTS -u REPS_CHANGE npm run --silent \"$meta_script\" > \"meta-selfcheck.log\" 2>&1; then",
++   "  if ! env -u BENCH_TRACK -u REPS -u REPS_BUILD -u REPS_BUGFIX -u REPS_TESTS -u REPS_CHANGE -u REPS_DOCS_AND_OPS npm run --silent \"$meta_script\" > \"meta-selfcheck.log\" 2>&1; then",
+  ]
+
+ ❯ schedule-tests/daily-schedule.test.ts:648:92
+    646|     const batch = readFileSync(join(HARNESS, "batch.sh"), "utf8");
+    647|     const invocations = batch.split(/\r?\n/).filter(line => line.inclu…
+    648|     expect(invocations, `${PIN}: self-check must retain BENCH_TRACK an…
+       |                                                                                            ^
+    649|       '  if ! env -u BENCH_TRACK -u REPS -u REPS_BUILD -u REPS_BUGFIX …
+    650|     ]);
+ ❯ schedule-tests/daily-schedule.test.ts:35:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 117 passed (118)
+   Start at  05:48:58
+   Duration  789.62s (tests 100%)
+
+JSON report written to /home/daniebo/Desktop/lending-desk-bench/harness/results.json
+PIPESTATUS=1 0
