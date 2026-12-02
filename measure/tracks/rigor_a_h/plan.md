@@ -67,6 +67,7 @@ work-list comparison).
     All 49 corpus runs had both artifact files. No run folder was missing.
     Re-recorded d9782196fb56b53a0b9cdffe0df995226524ca3214198fc7beb77f34e04caad5 after the rescore of 2026-11-29 03:31 (restamp, no total change)
     Re-recorded c3900c41fcb6c08a601371fd3f04acada3a8efdfa5044e7e2b9a0cac22c501e3 after the WEEK=all rescore of 2026-11-29 20:31-20:43 (restamp, no total change; 127 records rescored, zero totals changed)
+    Re-recorded b578e1d47fad51d8116cab09cd5f4ec22872844a1de518c66837ed519c481ed1 after the Vitest 5.1 regrade of 2026-11-29/30 (restamp, no corpus total change)
   - Result: `BASE_HASH` printed the same line in `main` and in the worktree:
     `ee4819cd0d897f18b29c79d3d58fde7543a6a615a4b39da57b10eb44fc2b02bc	25aedcfe8ef6e330dc00fcb44cfec972583860cf625a719226307e7760c2f152`.
     A stale ignored `fixture/tsconfig.tsbuildinfo` was removed from `main` so
@@ -329,11 +330,10 @@ Run in the worktree. Green commits on the branch `rigor-a-h`.
 
 Run in the worktree. No model call.
 
-- [b] 4.1 Run `NFR10_CHECK`, then
+- [~] 4.1 Run `NFR10_CHECK`, then
   `cd harness && npx tsx corpus-sweep.ts --corpus ../measure/tracks/rigor_a_h/corpus.json --runs-root <main>/runs`,
   then `NFR10_CHECK` again. Write all output to
   `measure/runs/rigor_a_h/sweep.log`, and keep the report.
-  — deferred:jr-green
   - Verify: the output has 49 `SWEEP.RUN` lines, one `SWEEP.REPRO` line, 5 `SWEEP.CRITERION` lines, one `SWEEP.GATE` line, one `SWEEP.FRONTIER` line, and 168 `SWEEP.DOMAIN` lines. `CORPUS_SHA` in `main` equals the value of task 1.2.
   - Verify: `NFR10_VERIFY measure/runs/rigor_a_h/sweep.log` prints `NFR10.PASS`.
 - [b] 4.2 Admission table (spec FR-3). Write one row for each candidate and
