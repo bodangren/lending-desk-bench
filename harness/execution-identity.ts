@@ -16,10 +16,16 @@ import { lstatSync, readdirSync, readFileSync } from "node:fs";
 import { join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
-type ArmBSkill = "measure" | "next-best-practices" | "vercel-react-best-practices" | "vercel-composition-patterns" | "build-graph";
-export const ARM_B_SKILLS = JSON.parse(
+const armBSkillsJson: unknown = JSON.parse(
   readFileSync(new URL("./arm-b-skills.json", import.meta.url), "utf8"),
-) as readonly ArmBSkill[];
+);
+if (!Array.isArray(armBSkillsJson) || armBSkillsJson.length === 0
+    || !armBSkillsJson.every((skill) => typeof skill === "string" && skill.length > 0)
+    || new Set(armBSkillsJson).size !== armBSkillsJson.length) {
+  throw new Error("arm-b-skills.json must contain unique, non-empty skill ids");
+}
+export const ARM_B_SKILLS = armBSkillsJson as readonly string[];
+type ArmBSkill = (typeof ARM_B_SKILLS)[number];
 
 type Arm = "a" | "b";
 type JsonRecord = Record<string, unknown>;
