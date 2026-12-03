@@ -497,11 +497,14 @@ repository. Task 5.4 runs the repository checks in their place.
   - Result: `EXPORT_CHECK` with `ADMITTED=F.return-race,G.body-shape,E.return-retry` printed `true`, exit 0.
   - Result: `HISTORY_SHA=df2833d79f16cfaf7fefc6890eaf9940edcfa08dc2fcc47c1c5691068f908938`, equal to the value of task 5.2.
   - Result: `rg -n -i 'scenario criteri' README.md docs/methodology.html` printed 5 lines in the 2 files.
-- [~] 5.4 Doctor. In `main`, run `cd harness && npm run test:meta:logic`,
+- [x] 5.4 Doctor. In `main`, run `cd harness && npm run test:meta:logic`, PLACEHOLDER
   `BENCH_TRACK=change npm run test:meta:logic`, and the canaries of the four
   tracks.
   - Owner role: jr-green (D1 approved 2026-12-03)
   - Verify: both meta runs exit 0, and the four canaries score 100.
+  - Result: `npm run test:meta:logic` exited 0 in `main`. Evidence: measure/runs/rigor_a_h/doctor.log.
+  - Result: `BENCH_TRACK=change npm run test:meta:logic` exited 0. Evidence: measure/runs/rigor_a_h/doctor.log.
+  - Result: the agent-free canaries `canary-rigor-p5-<track>-1` for build, bugfix, tests, change, and docs-and-ops each scored valid true and total 100. Evidence: measure/runs/rigor_a_h/doctor.log.
 
 ## Phase 6: Frontier decision
 
