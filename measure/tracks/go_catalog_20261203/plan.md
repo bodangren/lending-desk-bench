@@ -27,7 +27,10 @@ TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.s
 
 ## Phase 1: Normalize the public catalog
 
-- [ ] 1.1 Red: Add `harness/tests/meta/go-catalog.test.ts` with fixture
+- [x] 1.1 Red: Add `harness/tests/meta/go-catalog.test.ts` with fixture (commit 3b5d42e)
+  Result: Red log at `measure/runs/go_catalog_20261203/red-c83fac6.log`; the
+  parser and fetch cases fail for the missing module and the missing export,
+  and the guard cases pass.
   `harness/tests/meta/fixtures/go-catalog/endpoint-2026-12-04.json`.
   Cover a valid list with chat, decision, and embedding entries; chat-only
   prices; absent optional cache prices; null monthly Usage; zero prices;

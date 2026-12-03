@@ -1,0 +1,12 @@
+MEASURE_AGENT_RESULT
+role: measure-mid-red
+status: red
+track: go_catalog_20261203
+phase: Phase 1: Normalize the public catalog
+commits: 3b5d42eb25272b27b62fc82e1021b5218de07b99 (Red tests and fixture); the plan update and this log sit in the commit that follows it
+tests_run: RED_TEST_COMMAND: TMPDIR=/tmp/pg-green heavy-run.sh -c "cd harness && BENCH_META=1 npx vitest run tests/meta/go-catalog.test.ts --maxWorkers=1" (exit 1). RED: every parsePublicCatalog case fails with "Cannot find module '/go-catalog' imported from harness/tests/meta/go-catalog.test.ts" (missing module harness/go-catalog.ts); every fetchPublicCatalog case fails with "harness/go-cost.ts does not export fetchPublicCatalog: expected 'undefined' to be 'function'" (missing export). GUARD: "go-catalog fixture precondition > holds every required shape by id" and "fetchCatalogIds credential guard > carries the bearer header and reads response.json()" pass at the phase base.
+files_changed: harness/tests/meta/go-catalog.test.ts (new), harness/tests/meta/fixtures/go-catalog/endpoint-2026-12-04.json (new), measure/tracks/go_catalog_20261203/plan.md (task 1.1 marker and result), measure/runs/go_catalog_20261203/red-c83fac6.log (new)
+plan_updates: task 1.1 marked [x] with the Red commit SHA at the end of its first line and an indented Result line citing this log
+known_failures: harness/tests/meta/go-catalog.test.ts fails by design until task 1.2 Green adds harness/go-catalog.ts with parsePublicCatalog and harness/go-cost.ts with fetchPublicCatalog
+handoff: task 1.2 Green (jr-green) may start. The parser contract the tests pin: chat-only priced models with rates {input, output, cacheRead, cacheWrite}, tiers [] or sorted {inputTokensAbove, input, output, cacheRead, cacheWrite} tiers paired by threshold, monthly_usage_usd from go.monthly_usage.go with null preserved, absent cache read or write mapping to zero, whole-line logs "go-catalog: rejecting model=<id> reason=<reason>" (id=<unknown> for a row with no string id) and one "go-catalog: ignoring cost.multipliers for model=<id>" line, whole-catalog throws for non-JSON, non-object, object other than "list", non-array data, and repeated ids; fetchPublicCatalog reads text() with no authorization or cookie header, keeps raw bytes, stamps a UTC fetchedAt, and shares the retry rule of fetchCatalogIds. Fixtures qwen4-max and gpt-5.6-luna hold the TTL and override shapes; deepseek-v4.1-flash holds the multipliers shape and its fixture monthly value is 100. No question for the user.
+END_MEASURE_AGENT_RESULT
