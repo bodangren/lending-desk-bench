@@ -42,7 +42,7 @@
     },
     {
       "command": "python3 /home/daniebo/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py closeout --repo . --track provenance_untracked_20261203 --runner /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh",
-      "result": "PASS after archive commit; recorded in closeout log"
+      "result": "PASS: closeout checks passed; light-lane Final Acceptance exception and no generated folder were reported."
     }
   ],
   "commits": {
@@ -65,5 +65,5 @@
     "deleted": [],
     "reason": "No bulky artifacts were explicitly identified for deletion."
   },
-  "push": "pending"
+  "push": "Closeout commits will be pushed to origin main after the audit log commit."
 }
