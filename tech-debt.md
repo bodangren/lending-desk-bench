@@ -526,3 +526,7 @@ Source: `measure/runs/harness_audit/review-a-23cd701.json`.
 
 - sensitivity-H.loading: pre-existing control defect, fails at base; the control renames error-fallback text while the criterion grades the loading shell, and two attempted mutations (fewer tiles, renamed streamed heading) still do not fail it; seen in rigor_a_h 3.4 (2026-11-29).
 - sensitivity-P.hydration-clean: pre-existing control defect, fails at base; the console probe does not match the hydration message produced by the mutations, and a text and an element-type mismatch both leave the criterion passing; seen in rigor_a_h 3.4 (2026-11-29).
+
+## 2026-12-03 rigor_a_h EXPORT_CHECK
+
+- `EXPORT_CHECK` in `measure/tracks/rigor_a_h/test-strategy.md` accepts a ranked model with a missing top-level field, and it accepts duplicate top-level results that disagree with the arm results. Evidence: `adversarial-p5-91681e7.json` F2; the fixtures were in `.tmp/adv-p5/r2/`. The published export passes. Accepted by the orchestrator at the remediation round limit, 2026-12-03.

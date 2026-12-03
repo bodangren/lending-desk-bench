@@ -524,6 +524,9 @@ repository. Task 5.4 runs the repository checks in their place.
   - Result: changed files: measure/tracks/rigor_a_h/plan.md, measure/tracks/rigor_a_h/test-strategy.md, docs/assets/data/benchmark.json, docs/assets/data/bugfix.json, docs/assets/data/tracks.json (the `generated_at` field only), measure/runs/rigor_a_h/regrade-retry.log.
 - [~] 5.7 Remediation round 3 (review-a-p5-91681e7 F1, adversarial-p5-91681e7 F2).
   - Owner role: jr-green (D1 approved 2026-12-03)
+  - Result: F1: README.md line 71 and docs/methodology.html line 131 now read "Every build-track score on the board uses the scenario criteria." `EXPORT_CHECK` with `ADMITTED=F.return-race,G.body-shape,E.return-retry` printed `true` on docs/assets/data/benchmark.json. `rg -n -i 'scenario criteri' README.md docs/methodology.html` printed 6 lines in the 2 files. `rg -n -i 'every stored' README.md docs/methodology.html` printed nothing.
+  - Result: F2: the orchestrator accepted the finding at the remediation round limit (2026-12-03). The entry "## 2026-12-03 rigor_a_h EXPORT_CHECK" in tech-debt.md records it. No code changed.
+  - Result: changed files: measure/tracks/rigor_a_h/plan.md, README.md, docs/methodology.html, tech-debt.md.
 
 ## Phase 6: Frontier decision
 

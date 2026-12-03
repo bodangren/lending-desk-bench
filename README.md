@@ -68,7 +68,7 @@ track specs under `measure/tracks/`.
 On 2026-12-03 the build track began to grade harder A-H scenario criteria. The admitted ids
 are F.return-race, G.body-shape, and E.return-retry. They come from interleavings, state
 sequences, and robustness variants. Their purpose is to separate models that the earlier
-criteria scored alike. Every stored OpenCode run was regraded under the scenario criteria.
+criteria scored alike. Every build-track score on the board uses the scenario criteria.
 
 ## Harness self-tests (read this before "fixing" scoring)
 
