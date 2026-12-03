@@ -497,7 +497,7 @@ repository. Task 5.4 runs the repository checks in their place.
   - Result: `EXPORT_CHECK` with `ADMITTED=F.return-race,G.body-shape,E.return-retry` printed `true`, exit 0.
   - Result: `HISTORY_SHA=df2833d79f16cfaf7fefc6890eaf9940edcfa08dc2fcc47c1c5691068f908938`, equal to the value of task 5.2.
   - Result: `rg -n -i 'scenario criteri' README.md docs/methodology.html` printed 5 lines in the 2 files.
-- [x] 5.4 Doctor. In `main`, run `cd harness && npm run test:meta:logic`, PLACEHOLDER
+- [x] 5.4 Doctor. In `main`, run `cd harness && npm run test:meta:logic`, f569a20
   `BENCH_TRACK=change npm run test:meta:logic`, and the canaries of the four
   tracks.
   - Owner role: jr-green (D1 approved 2026-12-03)
