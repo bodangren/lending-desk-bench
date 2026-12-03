@@ -1,0 +1,16 @@
+MEASURE_AGENT_RESULT
+status: complete
+task: 5.6
+role_base_sha: c6f9848
+commits: 906dee1 (start 5.6), 5c6bd05 (remediation round 2), 46738b6 (5.6 [x] SHA)
+regrade: RETRY a-doubao-seed-evolving-ark1128p-r1 rc=0; RETRY a-glm-5-3-flash-ark1128p-r1 rc=0 (both REGRADED valid=true)
+MISSED_IDS=none
+NFR10_VERIFY fixed: NFR10.PASS on regrade.log; exit 1 on reversed.log
+EXPORT_CHECK extended: true on benchmark.json; exit 1 on top-level-missing.json and top-level-non-opencode.json
+HISTORY_SHA=df2833d79f16cfaf7fefc6890eaf9940edcfa08dc2fcc47c1c5691068f908938
+ark1128p in docs/assets/data and docs/models: none
+README.md and docs/methodology.html: unchanged
+plan_closeout_feedback: []
+Review B nits RB-P5-1, RB-P5-2: DECLINE (per orchestrator)
+evidence: measure/runs/rigor_a_h/regrade-retry.log
+END_MEASURE_AGENT_RESULT
