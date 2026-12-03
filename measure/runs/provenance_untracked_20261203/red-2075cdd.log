@@ -1,5 +1,6 @@
 # Red log — provenance_untracked_20261203, Phase 1 task 1.1
 - baseline_sha (phase_base_sha = role_base_sha): 2075cdd
+- resulting HEAD: 4b6965a
 - role: measure-mid-red
 - session: Red · P1 1.1 · provenance_untracked
 - route: volcengine-agent-plan/glm-5.3-flash#high (approved subscription deviation; PM asked for no opencode-go on these cards)
@@ -42,16 +43,14 @@ Fixture notes (verified by probe before writing the tests):
 
 `measure/tracks.md` track line used a shape the measure-guard parser rejects (`**Suite hash reads tracked files only**` without the `Track:` prefix), so the guard denied all non-measure edits with "no track is in progress". Repaired to the repo-canonical `- [~] **Track: Suite hash reads tracked files only** — Status: in progress (PM 2026-12-03)`; guard then reported the active track and `[~]` task 1.1 correctly. Content of the registry is unchanged.
 
-## MEASURE_AGENT_RESULT
-role: measure-mid-red
+MEASURE_AGENT_RESULT
+role: mid-red
 status: complete
-baseline_sha: 2075cdd
-head: 6e07cc7
 track: provenance_untracked_20261203
-phase: ## Phase 1
-commits: 5d4b423 (test(provenance): tracked suite files only (red)), 6e07cc7 (measure(provenance_untracked): record red result for 1.1)
+phase: Phase 1
+commits: 5d4b423 (test(provenance): tracked suite files only (red)), 6e07cc7 (measure(provenance_untracked): record red result for 1.1), 4b6965a (measure(provenance_untracked): finalize red log for 1.1)
 tests_run: cd harness && TMPDIR=/home/daniebo/Desktop/lending-desk-bench/.tmp/red BENCH_META=1 npx vitest run tests/meta/provenance-tracked-files.test.ts --maxWorkers=1 — 6 failed (6), all SEAM MISSING as designed
-files_changed: harness/tests/meta/provenance-tracked-files.test.ts (new, red), measure/tracks/provenance_untracked_20261203/plan.md (Result line, 1.1 [x] with test sha, 1.2 [~]), measure/tracks.md (guard-parse repair only), measure/runs/provenance_untracked_20261203/red-2075cdd.log (this log, force-added)
+files_changed: harness/tests/meta/provenance-tracked-files.test.ts (new, red), measure/tracks/provenance_untracked_20261203/plan.md (Result line, 1.1 [x] with sha, 1.2 [~]), measure/tracks.md (guard-parse repair only), measure/runs/provenance_untracked_20261203/red-2075cdd.log (this log, force-added)
 plan_updates: 1.1 [x] with test commit sha 5d4b423 and Result line; 1.2 set [~] with the seam name
 known_failures: all 6 checks fail at baseline 2075cdd with "SEAM MISSING: provenance.ts must export suiteHashes(root: string): string" — expected failing-first red state; Green closes them by implementing the seam
 handoff: Green (jr-green) implements exactly `export function suiteHashes(root: string): string` per the seam contract above and the test file header; wire currentHashes() to delegate the suite part; verify `npx tsx provenance.ts --shell` prints unchanged hashes on the clean tree; then run the same inner loop — all 6 checks must pass. (c) and (d) were allowed to pass pre-fix but fail at baseline only because the seam is absent; (a), (b), (e) fail for the tracked-files-only / fail-closed contract. Dirty unrelated paths `.opencode/`, `harness/harness/`, `harness/wt.txt` were present at baseline and preserved; never stage them.
