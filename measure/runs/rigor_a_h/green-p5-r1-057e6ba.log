@@ -1,0 +1,12 @@
+MEASURE_AGENT_RESULT
+status: complete
+task: 5.5
+role_base_sha: 057e6ba
+commits: eb3f553 (start 5.5), d53d1cc (remediation), 59f9389 (5.5 SHA on the line)
+regrade: six RETRY lines, each rc=0 and REGRADED valid=true (measure/runs/rigor_a_h/regrade-retry.log)
+EXPORT_CHECK: true (exit 0)
+HISTORY_SHA=df2833d79f16cfaf7fefc6890eaf9940edcfa08dc2fcc47c1c5691068f908938
+README.md and docs/methodology.html: unchanged
+plan_closeout_feedback: []
+deferred: none
+END_MEASURE_AGENT_RESULT
