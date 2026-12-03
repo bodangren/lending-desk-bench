@@ -1,0 +1,43 @@
+# Green evidence: provenance_untracked_20261203, Phase 1 task 1.2
+
+Baseline HEAD: 01cc85424c33ff961046ef1447daf046e9ec27ac (role_base_sha)
+Immutable phase_base_sha: 2075cdd
+Red commit 5d4b423 is in 2075cdd..HEAD: confirmed by git merge-base --is-ancestor checks (exit 0).
+Initial git status --short: ?? .opencode/; ?? harness/harness/; ?? harness/wt.txt. Preserved throughout.
+
+Command: (cd harness && npx tsx provenance.ts --shell)
+Output at role_base_sha: 02cd643eb095056cc5b033467ed687649bde2db3a6d35333182cdc9f17e20b87	6ab45e53f4bc7d7648362e97b9a94fa58081703bef315bf1d27ce2b5350964a1
+Exit: 0
+
+Command: TRUSTED_LIST before, using the command shape from measure/archive/rigor_a_h/test-strategy.md:113; wrote sorted TRUSTED run ids to measure/runs/provenance_untracked_20261203/trusted-before.txt.
+Exit: 0
+
+Command: cd harness && TMPDIR=/home/daniebo/Desktop/lending-desk-bench/.tmp/green BENCH_META=1 npx vitest run tests/meta/provenance-tracked-files.test.ts --maxWorkers=1
+Output: Test Files 1 failed (1); Tests 6 failed (6). Every failure reported "SEAM MISSING: provenance.ts must export suiteHashes(root: string): string".
+Exit: 1 (expected Red failure before implementation).
+
+Command after implementation: (cd harness && npx tsx provenance.ts --shell)
+Output: f961341dfe7bd94fedfc18bedfd6ec8cf09725b28302f6230438b4c321a5217a	6ab45e53f4bc7d7648362e97b9a94fa58081703bef315bf1d27ce2b5350964a1
+Exit: 0
+The suite hash equals the baseline. The runner hash differs because harness/provenance.ts is an explicit runner input.
+
+Command: TRUSTED_LIST after, using the command shape from measure/archive/rigor_a_h/test-strategy.md:113; output to measure/runs/provenance_untracked_20261203/trusted-after.txt.
+Exit: 0
+`comm -3 measure/runs/provenance_untracked_20261203/trusted-before.txt measure/runs/provenance_untracked_20261203/trusted-after.txt` output: empty. Both trusted lists contain 0 records.
+
+Command: cd harness && TMPDIR=/home/daniebo/Desktop/lending-desk-bench/.tmp/green BENCH_META=1 npx vitest run tests/meta/provenance-tracked-files.test.ts --maxWorkers=1
+Output: Test Files 1 passed (1); Tests 6 passed (6).
+Exit: 0
+Related provenance meta tests, heavy-run gates, plan evidence, commits, and push were not run because the required full --shell-line equality conflicts with preserving the explicit runner hash list.
+
+Related provenance meta tests: command list came from `rg -l provenance harness/tests/meta | grep -E '\.test\.' | sort`; each Vitest file ran separately under `heavy-run.sh` after the PM lock instruction. Full output: `measure/runs/provenance_untracked_20261203/provenance-meta-tests-locked.log`. Twenty test files passed. `run-executor-provenance.test.ts` failed on existing schema expectations (expected schema 6/executor 1; actual schema 7/executor 2) and a missing execution-identity artifact. The implementation changes only `harness/provenance.ts` suite hash collection.
+
+Gate: `/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'set -o pipefail; cd /home/daniebo/Desktop/lending-desk-bench/harness && TMPDIR=/home/daniebo/Desktop/lending-desk-bench/.tmp/green npm run test:meta:logic 2>&1 | tail -30'`
+Output: Test Files 49 passed (49); Tests 576 passed (576); Duration 440.01s. Exit: 0.
+
+Gate: `/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'set -o pipefail; cd /home/daniebo/Desktop/lending-desk-bench/harness && TMPDIR=/home/daniebo/Desktop/lending-desk-bench/.tmp/green BENCH_TRACK=change npm run test:meta:logic 2>&1 | tail -30'`
+Output: Test Files 49 passed (49); Tests 576 passed (576); Duration 608.46s. Exit: 0.
+
+PM lock compliance: the related meta-test rerun above ran inside `heavy-run.sh`. Its shell loop could not capture individual pipeline statuses because the wrapper rejected `PIPESTATUS[0]` as an environment-variable name. The Vitest result summaries in `provenance-meta-tests-locked.log` show that 20 files passed and `run-executor-provenance.test.ts` failed for its schema 6/executor 1 expectations and missing execution-identity artifact. The two full gates completed with exit 0.
+
+Implementation commit: `39f4176298c210642fb818593538b8721c588d70` (`fix(provenance): hash tracked suite files only`). Plan and tech-debt evidence are in a separate commit.

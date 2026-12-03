@@ -1,0 +1,12 @@
+MEASURE_AGENT_RESULT
+role: measure-jr-green
+status: complete
+track: provenance_untracked_20261203
+phase: ## Phase 1
+commits: 39f4176298c210642fb818593538b8721c588d70 (implementation); separate plan-evidence commit SHA is reported in the final reply
+tests_run: Baseline `npx tsx provenance.ts --shell`: 02cd643eb095056cc5b033467ed687649bde2db3a6d35333182cdc9f17e20b87<TAB>6ab45e53f4bc7d7648362e97b9a94fa58081703bef315bf1d27ce2b5350964a1. After implementation: f961341dfe7bd94fedfc18bedfd6ec8cf09725b28302f6230438b4c321a5217a<TAB>6ab45e53f4bc7d7648362e97b9a94fa58081703bef315bf1d27ce2b5350964a1. `comm -3` was empty; both trusted lists were empty. The targeted Red test passed under the heavy-run lock. The two heavy-run gates passed: 49 test files and 576 tests each. One existing provenance-related meta test failed on stale schema expectations and a missing artifact; see the locked test log.
+files_changed: `harness/provenance.ts`; `tech-debt.md`; `measure/tracks/provenance_untracked_20261203/plan.md`; `measure/runs/provenance_untracked_20261203/green-01cc854-evidence.log`; `green-01cc854.log`; `trusted-before.txt`; `trusted-after.txt`; `provenance-meta-tests-locked.log`. Unrelated untracked `.opencode/`, `harness/harness/`, `harness/wt.txt` were preserved.
+plan_updates: 1.2 marked [x] with implementation SHA 39f4176; Verify wording updated per orchestrator Option A; 1.3 added as [~]; 1.4 added as [ ]; task 1.2 Result lines cite hashes, trusted-list comparison, logs, and Option A.
+known_failures: `run-executor-provenance.test.ts` fails on existing schema expectations (expected schema 6 and executor schema 1; actual schema 7 and executor schema 2) and a missing execution-identity artifact. The Green implementation changes only `harness/provenance.ts`. No model runs or spend occurred.
+handoff: Immutable phase_base_sha: 2075cdd. Red commit 5d4b423 is inside 2075cdd..HEAD. Final Green HEAD is the plan-evidence commit identified in the final reply. Task 1.3 is ready for Mid Red; do not start task 1.4 until its Red contract is complete. Regrade work remains deferred to task 1.4.
+END_MEASURE_AGENT_RESULT

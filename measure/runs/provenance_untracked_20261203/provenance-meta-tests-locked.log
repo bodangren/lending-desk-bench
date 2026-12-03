@@ -1,0 +1,522 @@
+
+COMMAND: TMPDIR=/home/daniebo/Desktop/lending-desk-bench/.tmp/green BENCH_META=1 npx vitest run tests/meta/arm-b-frozen-skills.test.ts --maxWorkers=1
+
+ RUN  v5.1.2 /home/daniebo/Desktop/lending-desk-bench/harness
+
+ ✓ tests/meta/arm-b-frozen-skills.test.ts (11 tests) 15923ms
+   ✓ B. the default skill root is harness/skills-arm-b (1)
+     ✓ an arm-B run with BENCH_SKILL_ROOT and BENCH_SKILL_PINS unset raises no pin message and reaches the agent container 4814ms
+   ✓ D. the snapshot check (F6) (3)
+     ✓ a file added to the measure snapshot copy stops run.sh before the container and names the id 3238ms
+     ✓ a file added to the build-graph snapshot copy stops run.sh before the container and names the id 3127ms
+     ✓ GUARD: a cp wrapper that adds no file leaves a matching copy, and the run reaches the agent container 4687ms
+
+ Test Files  1 passed (1)
+      Tests  11 passed (11)
+   Start at  15:31:25
+   Duration  16.52s (tests 98%, import 2%, transform 1%)
+
+JSON report written to /home/daniebo/Desktop/lending-desk-bench/harness/results.json
+EXIT=see Vitest result above
+
+COMMAND: TMPDIR=/home/daniebo/Desktop/lending-desk-bench/.tmp/green BENCH_META=1 npx vitest run tests/meta/bench-incremental.test.ts --maxWorkers=1
+
+ RUN  v5.1.2 /home/daniebo/Desktop/lending-desk-bench/harness
+
+ ✓ tests/meta/bench-incremental.test.ts (5 tests) 24938ms
+   ✓ bench_incremental selector contracts (3)
+     ✓ classifies new, failing, and current models per track and arm 8236ms
+     ✓ uses provenance identity instead of run-ID shape for diagnostic runs 1412ms
+     ✓ keeps selector output byte-identical when BENCH_TRACK leaks 8532ms
+   ✓ bench_incremental batch consumption (1)
+     ✓ schedules only work-list rows in dry-run and restores the full matrix with FORCE=1 6712ms
+
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Start at  15:31:42
+   Duration  25.42s (tests 98%, import 1%, transform 1%)
+
+JSON report written to /home/daniebo/Desktop/lending-desk-bench/harness/results.json
+EXIT=see Vitest result above
+
+COMMAND: TMPDIR=/home/daniebo/Desktop/lending-desk-bench/.tmp/green BENCH_META=1 npx vitest run tests/meta/bench-v2.test.ts --maxWorkers=1
+
+ RUN  v5.1.2 /home/daniebo/Desktop/lending-desk-bench/harness
+
+ ✓ tests/meta/bench-v2.test.ts (16 tests) 230ms
+
+ Test Files  1 passed (1)
+      Tests  16 passed (16)
+   Start at  15:32:08
+   Duration  634ms (tests 42%, import 40%, transform 17%, worker 1%)
+
+JSON report written to /home/daniebo/Desktop/lending-desk-bench/harness/results.json
+EXIT=see Vitest result above
+
+COMMAND: TMPDIR=/home/daniebo/Desktop/lending-desk-bench/.tmp/green BENCH_META=1 npx vitest run tests/meta/bugfix-provenance.test.ts --maxWorkers=1
+
+ RUN  v5.1.2 /home/daniebo/Desktop/lending-desk-bench/harness
+
+ ✓ tests/meta/bugfix-provenance.test.ts (3 tests) 249ms
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  15:32:09
+   Duration  671ms (tests 42%, import 40%, transform 17%, worker 1%)
+
+JSON report written to /home/daniebo/Desktop/lending-desk-bench/harness/results.json
+EXIT=see Vitest result above
+
+COMMAND: TMPDIR=/home/daniebo/Desktop/lending-desk-bench/.tmp/green BENCH_META=1 npx vitest run tests/meta/docs-ops-registration.test.ts --maxWorkers=1
+
+ RUN  v5.1.2 /home/daniebo/Desktop/lending-desk-bench/harness
+
+ ✓ tests/meta/docs-ops-registration.test.ts (11 tests) 8747ms
+   ✓ review-a r2 F7: registration behavior with temporary artifacts (3)
+     ✓ F7 r2: a dry run plans do- run IDs without executing runs 2861ms
+     ✓ F7 r2: rescore-doctor.sh keeps a valid do- run on its total 5814ms
+
+ Test Files  1 passed (1)
+      Tests  11 passed (11)
+   Start at  15:32:11
+   Duration  9.13s (tests 97%, import 2%, transform 1%)
+
+JSON report written to /home/daniebo/Desktop/lending-desk-bench/harness/results.json
+EXIT=see Vitest result above
+
+COMMAND: TMPDIR=/home/daniebo/Desktop/lending-desk-bench/.tmp/green BENCH_META=1 npx vitest run tests/meta/executor-attestation.test.ts --maxWorkers=1
+
+ RUN  v5.1.2 /home/daniebo/Desktop/lending-desk-bench/harness
+
+ ✓ tests/meta/executor-attestation.test.ts (10 tests) 820ms
+
+ Test Files  1 passed (1)
+      Tests  10 passed (10)
+   Start at  15:32:20
+   Duration  1.25s (tests 71%, import 20%, transform 8%)
+
+JSON report written to /home/daniebo/Desktop/lending-desk-bench/harness/results.json
+EXIT=see Vitest result above
+
+COMMAND: TMPDIR=/home/daniebo/Desktop/lending-desk-bench/.tmp/green BENCH_META=1 npx vitest run tests/meta/executor-model-route.test.ts --maxWorkers=1
+
+ RUN  v5.1.2 /home/daniebo/Desktop/lending-desk-bench/harness
+
+ ✓ tests/meta/executor-model-route.test.ts (81 tests) 171338ms
+   ✓ F2/FR2: the real run.sh keeps the catalog model unchanged (1)
+     ✓ a catalog-present model gets exact config bytes, no providers key, and no API call 5377ms
+   ✓ F2/FR1: the real run.sh routes a catalog-missing model through the helper (1)
+     ✓ a catalog-missing model gets the three-field provider block with exact bytes 5185ms
+   ✓ F1/F2: every failure class exits 2 through the real run.sh (8)
+     ✓ a disabled entry exits 2 with one reason and no config, staging, provenance, or score 3737ms
+     ✓ an inactive entry exits 2 with one reason and no config, staging, provenance, or score 4411ms
+     ✓ a missing active entry exits 2 with one reason and no config, staging, provenance, or score 3517ms
+     ✓ an unreachable local API base, so no leak can reach the real default API exits 2 with one reason and no config, staging, provenance, or score 3579ms
+     ✓ malformed JSON exits 2 with one reason and no config, staging, provenance, or score 3408ms
+     ✓ a model ID with a space exits 2 with one reason and no config, staging, provenance, or score 3251ms
+     ✓ a model ID with a semicolon exits 2 with one reason and no config, staging, provenance, or score 3283ms
+     ✓ a redirect exits 2 and never calls the valid redirect target 3505ms
+   ✓ F6/D2: the catalog test is scoped to the requested provider object (4)
+     ✓ a model ID present only under another provider is a miss with the provider block 5165ms
+     ✓ a binary with no parseable catalog exits 2 instead of taking the miss path 2595ms
+     ✓ a binary with a truncated catalog object exits 2 instead of taking the miss path 2717ms
+     ✓ a missing provider object is a miss, or exits 2 with one reason 2781ms
+   ✓ F3/D9: the temp repo defaults to a present binary and a local seam (2)
+     ✓ the default fake binary is catalog-present and the default seam is a local file 405ms
+   ✓ F4/FR4: the helper validates the entry name and limit (6)
+     ✓ a non-object limit exits 2 311ms
+   ✓ F5/FR1: the ten-second deadline covers the whole read (2)
+     ✓ a finite slow response that ends after the deadline exits 2 within a bounded time 10117ms
+     ✓ a never-ending drip exits 2 10179ms
+   ✓ FR1: the helper keeps the ID grammar of the ref-list mode (2)
+     ✓ a malformed provider ID or model ID exits 2 311ms
+   ✓ F9/FR3: the route runs in a temp repo with a Podman tripwire (1)
+     ✓ a missing-model run writes its run, config, and Podman record under the temp repo 4514ms
+   ✓ F5/FR1: a slow-header response ends at the ten-second deadline (1)
+     ✓ exits 2 in about 10 s, not about 12 s 10046ms
+   ✓ F10/D2: the catalog scan validates the provider object (18)
+     ✓ a null provider object with an unrelated models object exits 2 2602ms
+     ✓ an empty requested provider object exits 2 2516ms
+     ✓ a truncated provider value after a valid unrelated object exits 2 2620ms
+     ✓ a nested settings object holding the provider and models keys is not the catalog 2499ms
+     ✓ a valid provider object split across the 64 KiB chunk boundary reads present 4398ms
+     ✓ a valid provider object split across the chunk boundary reads missing 4117ms
+     ✓ a complete provider with a missing final root brace exits 2 for a present model 2346ms
+     ✓ a complete provider with a missing final root brace exits 2 for a missing model 2358ms
+     ✓ a root that never closes exits 2 for a present model 2325ms
+     ✓ a root that never closes exits 2 for a missing model 2349ms
+     ✓ a root that closes early exits 2 for a present model 2326ms
+     ✓ a root that closes early exits 2 for a missing model 2483ms
+     ✓ a root with a trailing comma exits 2 for a present model 2646ms
+     ✓ a root with a trailing comma exits 2 for a missing model 2492ms
+     ✓ a valid unrelated root followed by a truncated requested root exits 2 for a present model 2588ms
+     ✓ a valid unrelated root followed by a truncated requested root exits 2 for a missing model 2624ms
+     ✓ a root closed before the requested provider member is a miss for a present model 4388ms
+     ✓ a root closed before the requested provider member is a miss for a missing model 4469ms
+   ✓ F11/FR4: the helper and the config keep integer limits exact (5)
+     ✓ the generated config limit equals the entry values exactly 4489ms
+   ✓ N1/FR4: a model API limit without input is accepted end to end (5)
+     ✓ a missing required key, an extra key, or an invalid value exits 2 with one reason 541ms
+     ✓ run.sh routes a two-key limit and the config holds exactly those keys 4349ms
+   ✓ F12/FR1: a malformed HTTP response exits 2 without a traceback (20)
+     ✓ an invalid truncated chunk exits 2 in entry mode 594ms
+     ✓ an invalid truncated chunk exits 2 in ref-list mode 594ms
+     ✓ an invalid short Content-Length body exits 2 in entry mode 580ms
+     ✓ an invalid short Content-Length body exits 2 in ref-list mode 587ms
+     ✓ a body 20 bytes short exits 2 in entry mode 588ms
+     ✓ a body 20 bytes short exits 2 in ref-list mode 580ms
+     ✓ a malformed response exits 2 through the real run.sh with one reason 2597ms
+     ✓ a short Content-Length body exits 2 through the real run.sh with one reason 3106ms
+     ✓ a complete Content-Length response succeeds through the real run.sh 4425ms
+     ✓ a half-length body exits 2 through the real run.sh with one reason 2665ms
+   ✓ F13/D3: a config generator failure exits 2 with no artifacts (1)
+     ✓ a failing config generator exits 2 with absent config, staging, identity, and provenance 2578ms
+
+ Test Files  1 passed (1)
+      Tests  81 passed (81)
+   Start at  15:32:22
+   Duration  171.95s (tests 100%)
+
+JSON report written to /home/daniebo/Desktop/lending-desk-bench/harness/results.json
+EXIT=see Vitest result above
+
+COMMAND: TMPDIR=/home/daniebo/Desktop/lending-desk-bench/.tmp/green BENCH_META=1 npx vitest run tests/meta/executor-provenance.test.ts --maxWorkers=1
+
+ RUN  v5.1.2 /home/daniebo/Desktop/lending-desk-bench/harness
+
+ ✓ tests/meta/executor-provenance.test.ts (3 tests) 444ms
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  15:35:14
+   Duration  827ms (tests 60%, import 28%, transform 11%)
+
+JSON report written to /home/daniebo/Desktop/lending-desk-bench/harness/results.json
+EXIT=see Vitest result above
+
+COMMAND: TMPDIR=/home/daniebo/Desktop/lending-desk-bench/.tmp/green BENCH_META=1 npx vitest run tests/meta/grade-exit.test.ts --maxWorkers=1
+
+ RUN  v5.1.2 /home/daniebo/Desktop/lending-desk-bench/harness
+
+ ✓ tests/meta/grade-exit.test.ts (2 tests) 10300ms
+   ✓ standalone grade exit semantics (2)
+     ✓ exits nonzero when score.ts produces an invalid record 5135ms
+     ✓ keeps a structurally valid gate-blocked record nonpublishable and nonrankable 5164ms
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  15:35:16
+   Duration  10.70s (tests 97%, import 2%, transform 1%)
+
+JSON report written to /home/daniebo/Desktop/lending-desk-bench/harness/results.json
+EXIT=see Vitest result above
+
+COMMAND: TMPDIR=/home/daniebo/Desktop/lending-desk-bench/.tmp/green BENCH_META=1 npx vitest run tests/meta/opencode-credential.test.ts --maxWorkers=1
+
+ RUN  v5.1.2 /home/daniebo/Desktop/lending-desk-bench/harness
+
+ ✓ tests/meta/opencode-credential.test.ts (21 tests) 66723ms
+   ✓ OpenCode credential delivery (21)
+     ✓ streams only the selected Console access payload to Podman stdin, with an inert refresh 4018ms
+     ✓ keeps Console canaries out of argv, environment, artifacts, logs, provenance, score, and the session export 3933ms
+     ✓ removes credential staging after agent success 3830ms
+     ✓ removes credential staging after agent failure 3901ms
+     ✓ removes credential staging after agent timeout 3879ms
+     ✓ removes credential staging after SIGINT during the fake agent 2542ms
+     ✓ removes credential staging after SIGTERM during the fake agent 2577ms
+     ✓ rejects a missing expires value before Podman or an OpenCode run 2085ms
+     ✓ rejects a null expires value before Podman or an OpenCode run 2131ms
+     ✓ rejects a string expires value before Podman or an OpenCode run 2122ms
+     ✓ rejects a negative expires value before Podman or an OpenCode run 2110ms
+     ✓ rejects a fractional expires value before Podman or an OpenCode run 2153ms
+     ✓ rejects a non-finite expires value before Podman or an OpenCode run 2156ms
+     ✓ rejects two active Console connections before credential delivery 2224ms
+     ✓ keeps every other integration on the host and delivers only the active Console connection 3870ms
+     ✓ batch preflight rejects a short credential before the first run directory 1956ms
+     ✓ a serial batch checks the run window again before a later agent 6289ms
+     ✓ the weekly near-side expiry warning preserves a covered batch 5516ms
+     ✓ the weekly far-side expiry warning preserves a covered batch 5676ms
+     ✓ redacts a canary from session output and the export and records an invalid credential-leak reason 3749ms
+
+ Test Files  1 passed (1)
+      Tests  21 passed (21)
+   Start at  15:35:27
+   Duration  67.13s (tests 100%)
+
+JSON report written to /home/daniebo/Desktop/lending-desk-bench/harness/results.json
+EXIT=see Vitest result above
+
+COMMAND: TMPDIR=/home/daniebo/Desktop/lending-desk-bench/.tmp/green BENCH_META=1 npx vitest run tests/meta/opencode-recorded.test.ts --maxWorkers=1
+
+ RUN  v5.1.2 /home/daniebo/Desktop/lending-desk-bench/harness
+
+ ✓ tests/meta/opencode-recorded.test.ts (24 tests) 30849ms
+   ✓ OpenCode recorded executor and environment matrix (24)
+     ✓ the runner records identity schema 2, all OpenCode evidence, and only the credential descriptor 3994ms
+     ✓ an OpenCode upgrade at the recorded path preserves attestation and freshness 1221ms
+     ✓ a changed config snapshot makes the recorded run invalid 1219ms
+     ✓ a changed skill snapshot makes the recorded run invalid 1203ms
+     ✓ O5 keeps exactly five snapshot skills and ignores later changes to their source folders 1194ms
+     ✓ the matrix sensitivity control changes classification after snapshot corruption 1250ms
+     ✓ classification and freshness ignore BENCH_SKILL_ROOT missing 1229ms
+     ✓ classification and freshness ignore BENCH_SKILL_ROOT changed 1192ms
+     ✓ classification and freshness ignore BENCH_AGENT_IMAGE another digest 1183ms
+     ✓ classification and freshness ignore BENCH_EXECUTOR_RUNTIME_FLAGS empty 1231ms
+     ✓ classification and freshness ignore BENCH_EXECUTOR_RUNTIME_FLAGS privileged 1262ms
+     ✓ classification and freshness ignore BENCH_EXECUTOR_RUNTIME_FLAGS invalid JSON 1223ms
+     ✓ classification and freshness ignore BENCH_EXECUTOR_CLI_FLAGS empty 1227ms
+     ✓ classification and freshness ignore BENCH_EXECUTOR_CLI_FLAGS thinking max 1208ms
+     ✓ classification and freshness ignore BENCH_EXECUTOR_CLI_FLAGS invalid JSON 1199ms
+     ✓ classification and freshness ignore BENCH_OPENCODE_BIN missing 1192ms
+     ✓ classification and freshness ignore BENCH_OPENCODE_BIN other version 1203ms
+     ✓ classification and freshness ignore BENCH_PI_ROOT missing 1206ms
+     ✓ classification and freshness ignore BENCH_PI_ROOT fake Pi 1206ms
+     ✓ classification and freshness ignore HOME missing 1202ms
+     ✓ classification and freshness ignore HOME ambient skills 1243ms
+     ✓ classification and freshness ignore PATH fake executors first 1265ms
+
+ Test Files  1 passed (1)
+      Tests  24 passed (24)
+   Start at  15:36:35
+   Duration  31.48s (tests 99%, transform 1%, import 1%)
+
+JSON report written to /home/daniebo/Desktop/lending-desk-bench/harness/results.json
+EXIT=see Vitest result above
+
+COMMAND: TMPDIR=/home/daniebo/Desktop/lending-desk-bench/.tmp/green BENCH_META=1 npx vitest run tests/meta/provenance-tracked-files.test.ts --maxWorkers=1
+
+ RUN  v5.1.2 /home/daniebo/Desktop/lending-desk-bench/harness
+
+ ✓ tests/meta/provenance-tracked-files.test.ts (6 tests) 1298ms
+   ✓ provenance: suite hash reads tracked files only (6)
+     ✓ (a) a stray untracked file in a suite folder leaves suite_sha256 unchanged 320ms
+     ✓ (b) a stray file that .gitignore matches leaves suite_sha256 unchanged 316ms
+     ✓ (f) the tracked reference/doctor-raw.json stays excluded from suite_sha256 305ms
+
+ Test Files  1 passed (1)
+      Tests  6 passed (6)
+   Start at  15:37:07
+   Duration  1.54s (tests 89%, transform 10%, import 1%)
+
+JSON report written to /home/daniebo/Desktop/lending-desk-bench/harness/results.json
+EXIT=see Vitest result above
+
+COMMAND: TMPDIR=/home/daniebo/Desktop/lending-desk-bench/.tmp/green BENCH_META=1 npx vitest run tests/meta/provenance-validation.test.ts --maxWorkers=1
+
+ RUN  v5.1.2 /home/daniebo/Desktop/lending-desk-bench/harness
+
+ ✓ tests/meta/provenance-validation.test.ts (1 test) 537ms
+   ✓ schema-4 provenance validation (1)
+     ✓ invalidates every mismatched provenance binding 536ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  15:37:08
+   Duration  1.04s (tests 56%, transform 23%, import 21%)
+
+JSON report written to /home/daniebo/Desktop/lending-desk-bench/harness/results.json
+EXIT=see Vitest result above
+
+COMMAND: TMPDIR=/home/daniebo/Desktop/lending-desk-bench/.tmp/green BENCH_META=1 npx vitest run tests/meta/publication-freshness.test.ts --maxWorkers=1
+
+ RUN  v5.1.2 /home/daniebo/Desktop/lending-desk-bench/harness
+
+ ✓ tests/meta/publication-freshness.test.ts (4 tests) 1127ms
+   ✓ live publication freshness (4)
+     ✓ summary rejects a forged trusted record when its live provenance is stale 720ms
+
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+   Start at  15:37:10
+   Duration  1.60s (tests 74%, import 13%, transform 12%)
+
+JSON report written to /home/daniebo/Desktop/lending-desk-bench/harness/results.json
+EXIT=see Vitest result above
+
+COMMAND: TMPDIR=/home/daniebo/Desktop/lending-desk-bench/.tmp/green BENCH_META=1 npx vitest run tests/meta/run-executor-provenance.test.ts --maxWorkers=1
+
+ RUN  v5.1.2 /home/daniebo/Desktop/lending-desk-bench/harness
+
+ ❯ tests/meta/run-executor-provenance.test.ts (2 tests | 2 failed) 112264ms
+   ❯ run-level executor provenance (2)
+     × records a skipped safe-reference overlay as a valid but explicitly nonrankable control 112249ms
+     × writes the resolved normal-run runtime inputs before rejecting a missing provider credential 14ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/meta/run-executor-provenance.test.ts > run-level executor provenance > records a skipped safe-reference overlay as a valid but explicitly nonrankable control
+AssertionError: expected { schema: 7, track: 'build', …(27) } to match object { schema: 6, track: 'build', …(9) }
+(22 matching properties omitted from actual)
+
+- Expected
++ Received
+
+@@ -5,15 +5,15 @@
+    "executor": {
+      "arm": "b",
+      "kind": "not-invoked",
+      "reason": "AGENT_SKIP=1",
+      "run_id": "meta-overlay-control-3276385-1796287032659",
+-     "schema": 1,
++     "schema": 2,
+    },
+    "fixture_revision": 2,
+    "graft": null,
+    "mode": "overlay",
+    "model": "local/reference-control",
+    "run_id": "meta-overlay-control-3276385-1796287032659",
+-   "schema": 6,
++   "schema": 7,
+    "track": "build",
+  }
+
+ ❯ tests/meta/run-executor-provenance.test.ts:51:26
+     49|
+     50|       const provenance = parseArtifact(id, "provenance.json");
+     51|       expect(provenance).toMatchObject({
+       |                          ^
+     52|         schema: 6,
+     53|         track: "build",
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/meta/run-executor-provenance.test.ts > run-level executor provenance > writes the resolved normal-run runtime inputs before rejecting a missing provider credential
+Error: ENOENT: no such file or directory, open '/home/daniebo/Desktop/lending-desk-bench/runs/meta-agent-identity-3276385-1796287144908/artifacts/execution-identity.json'
+ ❯ parseArtifact tests/meta/run-executor-provenance.test.ts:33:21
+     31|
+     32| function parseArtifact(runIdValue: string, name: string) {
+     33|   return JSON.parse(readFileSync(resolve(ROOT, "runs", runIdValue, "ar…
+       |                     ^
+     34| }
+     35|
+ ❯ tests/meta/run-executor-provenance.test.ts:115:24
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed (2)
+   Start at  15:37:12
+   Duration  112.42s (tests 100%)
+
+JSON report written to /home/daniebo/Desktop/lending-desk-bench/harness/results.json
+EXIT=see Vitest result above
+
+COMMAND: TMPDIR=/home/daniebo/Desktop/lending-desk-bench/.tmp/green BENCH_META=1 npx vitest run tests/meta/runner-safety.test.ts --maxWorkers=1
+
+ RUN  v5.1.2 /home/daniebo/Desktop/lending-desk-bench/harness
+
+ ✓ tests/meta/runner-safety.test.ts (13 tests) 1755ms
+   ✓ runner safety contract (8)
+     ✓ rejects a protected-file mutation through the executable candidate contract 644ms
+     ✓ standalone grade rejects a protected candidate mutation before gate or suites 645ms
+
+ Test Files  1 passed (1)
+      Tests  13 passed (13)
+   Start at  15:39:05
+   Duration  2.17s (tests 84%, import 11%, transform 5%)
+
+JSON report written to /home/daniebo/Desktop/lending-desk-bench/harness/results.json
+EXIT=see Vitest result above
+
+COMMAND: TMPDIR=/home/daniebo/Desktop/lending-desk-bench/.tmp/green BENCH_META=1 npx vitest run tests/meta/score-attestation.test.ts --maxWorkers=1
+
+ RUN  v5.1.2 /home/daniebo/Desktop/lending-desk-bench/harness
+
+ ✓ tests/meta/score-attestation.test.ts (13 tests) 994ms
+
+ Test Files  1 passed (1)
+      Tests  13 passed (13)
+   Start at  15:39:08
+   Duration  1.39s (tests 76%, import 17%, transform 7%)
+
+JSON report written to /home/daniebo/Desktop/lending-desk-bench/harness/results.json
+EXIT=see Vitest result above
+
+COMMAND: TMPDIR=/home/daniebo/Desktop/lending-desk-bench/.tmp/green BENCH_META=1 npx vitest run tests/meta/selfcheck-env.test.ts --maxWorkers=1
+
+ RUN  v5.1.2 /home/daniebo/Desktop/lending-desk-bench/harness
+
+stdout | tests/meta/selfcheck-env.test.ts > self-check environment hermeticity > runs the batch self-check with BENCH_TRACK unset
+=== batch self-check invocation removes BENCH_TRACK ===
+
+stdout | tests/meta/selfcheck-env.test.ts > self-check environment hermeticity > keeps a build score trusted when ambient BENCH_TRACK is poisoned
+=== build score remains trusted with BENCH_TRACK=change ===
+
+stdout | tests/meta/selfcheck-env.test.ts
+PASS: batch self-check invocation removes BENCH_TRACK
+PASS: build score remains trusted with BENCH_TRACK=change
+=== Total: 2 checks (PASS=2, FAIL=0) ===
+
+ ✓ tests/meta/selfcheck-env.test.ts (2 tests) 169ms
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  15:39:09
+   Duration  577ms (import 45%, tests 35%, transform 19%, worker 1%)
+
+JSON report written to /home/daniebo/Desktop/lending-desk-bench/harness/results.json
+EXIT=see Vitest result above
+
+COMMAND: TMPDIR=/home/daniebo/Desktop/lending-desk-bench/.tmp/green BENCH_META=1 npx vitest run tests/meta/semantic-public-api.test.ts --maxWorkers=1
+
+ RUN  v5.1.2 /home/daniebo/Desktop/lending-desk-bench/harness
+
+ ✓ tests/meta/semantic-public-api.test.ts (34 tests) 418ms
+
+ Test Files  1 passed (1)
+      Tests  34 passed (34)
+   Start at  15:39:11
+   Duration  788ms (tests 60%, import 30%, transform 9%)
+
+JSON report written to /home/daniebo/Desktop/lending-desk-bench/harness/results.json
+EXIT=see Vitest result above
+
+COMMAND: TMPDIR=/home/daniebo/Desktop/lending-desk-bench/.tmp/green BENCH_META=1 npx vitest run tests/meta/skill-pins.test.ts --maxWorkers=1
+
+ RUN  v5.1.2 /home/daniebo/Desktop/lending-desk-bench/harness
+
+ ✓ tests/meta/skill-pins.test.ts (24 tests) 23988ms
+   ✓ arm-B skill pin preflight (24)
+     ✓ default pin table (3)
+       ✓ run.sh reads the default table when BENCH_SKILL_PINS is unset: a fake skill tree is drift 1019ms
+     ✓ missing folder (1)
+       ✓ a missing skill folder stops run.sh before any agent or grade step and names the folder 992ms
+     ✓ drifted folder (4)
+       ✓ a changed SKILL.md in next-best-practices stops run.sh before any agent or grade step and names the folder 1098ms
+       ✓ a changed nested file in measure stops run.sh before any agent or grade step and names the folder 1064ms
+       ✓ an added file in vercel-react-best-practices stops run.sh before any agent or grade step and names the folder 1001ms
+       ✓ a removed nested file in vercel-composition-patterns stops run.sh before any agent or grade step and names the folder 970ms
+     ✓ review findings F1-F4 (remediation round 1) (4)
+       ✓ F1: a pin table with an extra id (tree hash over the five) stops run.sh with the invalid-table message 961ms
+       ✓ F1: a pin table with an extra id and a self-consistent six-id tree hash also stops with the invalid-table message 970ms
+       ✓ F4: a symlink in a skill folder prints the hash error text (symlink) in addition to the drift line 1029ms
+     ✓ GUARD cases for F2: the stop comes before the credential export and the skill snapshot (pass before this round) (3)
+       ✓ GUARD F2: a missing folder leaves no credential call and no skill snapshot 988ms
+       ✓ GUARD F2: a drifted folder leaves no credential call and no skill snapshot 1008ms
+       ✓ GUARD F2: a matching set does reach the credential export and the snapshot (the observables are live) 4143ms
+     ✓ GUARD cases (pass before Green by design) (2)
+       ✓ GUARD: a matching skill set raises no pin message and the run reaches the agent container 4238ms
+       ✓ GUARD: arm A does not check skills, even with an empty skill root and a stale pin table 4471ms
+
+ Test Files  1 passed (1)
+      Tests  24 passed (24)
+   Start at  15:39:12
+   Duration  24.37s (tests 99%, import 1%)
+
+JSON report written to /home/daniebo/Desktop/lending-desk-bench/harness/results.json
+EXIT=see Vitest result above
+
+COMMAND: TMPDIR=/home/daniebo/Desktop/lending-desk-bench/.tmp/green BENCH_META=1 npx vitest run tests/meta/spec-matrix.test.ts --maxWorkers=1
+
+ RUN  v5.1.2 /home/daniebo/Desktop/lending-desk-bench/harness
+
+ ✓ tests/meta/spec-matrix.test.ts (5 tests) 18ms
+
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Start at  15:39:37
+   Duration  190ms (transform 66%, tests 18%, import 12%, worker 4%)
+
+JSON report written to /home/daniebo/Desktop/lending-desk-bench/harness/results.json
+EXIT=see Vitest result above

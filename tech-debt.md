@@ -497,6 +497,10 @@ Source: `measure/runs/harness_audit/review-a-23cd701.json`.
 
 - `harness/provenance.ts` hashes untracked and ignored files in the suite folders; a stray file changes `suite_sha256` and marks every run stale (seen 2026-11-29, bugfix_bench 6.5).
 
+### Closed 2026-12-03
+
+`harness/provenance.ts` now hashes only Git-tracked suite files and keeps the existing exclusions, sort order, and runner inputs. Commit `39f4176` (track provenance_untracked_20261203).
+
 ## 2026-11-30 daily_pick_refill
 
 - F13: The selector can report a route that differs from the route the batch serves; the batch uses the price-table provider. Evidence: `measure/runs/daily_pick_refill_20261130/review-a-61914cb.json`.
