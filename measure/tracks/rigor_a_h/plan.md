@@ -505,7 +505,7 @@ repository. Task 5.4 runs the repository checks in their place.
   - Result: `npm run test:meta:logic` exited 0 in `main`. Evidence: measure/runs/rigor_a_h/doctor.log.
   - Result: `BENCH_TRACK=change npm run test:meta:logic` exited 0. Evidence: measure/runs/rigor_a_h/doctor.log.
   - Result: the agent-free canaries `canary-rigor-p5-<track>-1` for build, bugfix, tests, change, and docs-and-ops each scored valid true and total 100. Evidence: measure/runs/rigor_a_h/doctor.log.
-- [~] 5.5 Final-acceptance remediation (audit final-acceptance-057e6ba.json).
+- [x] 5.5 Final-acceptance remediation (audit final-acceptance-057e6ba.json). d53d1cc
   - Owner role: jr-green (D1 approved 2026-12-03)
   - Decision: F1: Phase 1 (setup) and Phase 2 (Red) are covered by the Phase 3 acceptance on 17425a0, which audited the Red and Green work of one slice. Phases 5 and 6 hold owner-approved operational tasks with mechanical Verify evidence; the final acceptance covers them.
   - Decision: F2: the paths after 76b4738 outside the evidence exception come from three other tracks merged on main (preflight_skill_pins_20261202 8d5b6fc, arm_b_frozen_skills_20261203 cef55cb, publish_allow_list_20261203 3ff3b6c), each with its own review and closeout, and from the Phase 5 activation (export, docs, D1 and D2 records).
