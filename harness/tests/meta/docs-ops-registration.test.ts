@@ -113,13 +113,37 @@ function stageTempRepo(tag: string): { root: string; harness: string } {
       symlinkSync(join(HARNESS, entry.name), join(harness, entry.name), "dir");
     }
   }
-  // currentHashes walks these trees by relative path; symlink them so the
-  // temp repo hashes exactly like the real one.
+  // Give the temp repo small, tracked suite trees so copied score code can
+  // compute provenance without reading the live suite files.
   for (const tree of ["fixture", "reference", "reference-variant", "reference-change"]) {
-    symlinkSync(join(ROOT_DIR, tree), join(root, tree), "dir");
+    const treeRoot = join(root, tree);
+    mkdirSync(treeRoot, { recursive: true });
+    writeFileSync(join(treeRoot, "f7-provenance.json"), '{"fixture":true}\n');
   }
+  cpSync(join(ROOT_DIR, "reference", "doctor.json"), join(root, "reference", "doctor.json"));
   mkdirSync(join(root, "docs", "assets", "data"), { recursive: true });
   mkdirSync(join(root, "runs"), { recursive: true });
+
+  for (const [args, message] of [
+    [["init", "-q", "-b", "main"], "initialize the F7 temp repository"],
+    [["config", "user.email", "f7@fixture.local"], "configure the F7 repository email"],
+    [["config", "user.name", "F7 Fixture"], "configure the F7 repository name"],
+    [
+      [
+        "add",
+        "fixture/f7-provenance.json",
+        "reference/f7-provenance.json",
+        "reference/doctor.json",
+        "reference-variant/f7-provenance.json",
+        "reference-change/f7-provenance.json",
+      ],
+      "track the F7 suite fixtures",
+    ],
+    [["commit", "-q", "-m", "F7 suite fixtures"], "commit the F7 suite fixtures"],
+  ] as const) {
+    const git = spawnSync("git", args, { cwd: root, encoding: "utf8" });
+    if (git.status !== 0) throw new Error(`Could not ${message}: ${git.stderr}`);
+  }
   return { root, harness };
 }
 

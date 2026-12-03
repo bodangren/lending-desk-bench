@@ -1,0 +1,23 @@
+STALE-PROVENANCE	203
+a-beam-free-2026w46-r1	STALE-PROVENANCE	runner or suite provenance does not match this score implementation;score validity fields do not match current artifacts
+a-beam-free-2026w46-r2	STALE-PROVENANCE	runner or suite provenance does not match this score implementation;score validity fields do not match current artifacts
+a-beam-free-2026w46-r3	STALE-PROVENANCE	runner or suite provenance does not match this score implementation;score validity fields do not match current artifacts
+a-claude-haiku-5-5-2026w43-r1	STALE-PROVENANCE	runner or suite provenance does not match this score implementation;score validity fields do not match current artifacts
+a-deepseek-v4-1-flash-2026w43-r1	STALE-PROVENANCE	runner or suite provenance does not match this score implementation;score validity fields do not match current artifacts
+a-doubao-seed-evolving-ark1128p-r1	STALE-PROVENANCE	runner or suite provenance does not match this score implementation;score validity fields do not match current artifacts
+a-glm-5-3-flash-2026w46-r1	STALE-PROVENANCE	runner or suite provenance does not match this score implementation;score validity fields do not match current artifacts
+a-glm-5-3-flash-2026w46-r2	STALE-PROVENANCE	runner or suite provenance does not match this score implementation;score validity fields do not match current artifacts
+a-glm-5-3-flash-2026w46-r3	STALE-PROVENANCE	runner or suite provenance does not match this score implementation;score validity fields do not match current artifacts
+a-glm-5-3-flash-ark1128p-r1	STALE-PROVENANCE	runner or suite provenance does not match this score implementation;score validity fields do not match current artifacts
+a-gpt-6-luna-2026w43-r1	STALE-PROVENANCE	runner or suite provenance does not match this score implementation;score validity fields do not match current artifacts
+a-hungerg-free-2026w48-r1	STALE-PROVENANCE	runner or suite provenance does not match this score implementation;score validity fields do not match current artifacts
+a-hungerg-free-2026w48-r2	STALE-PROVENANCE	runner or suite provenance does not match this score implementation;score validity fields do not match current artifacts
+a-hungerg-free-2026w48-r3	STALE-PROVENANCE	runner or suite provenance does not match this score implementation;score validity fields do not match current artifacts
+a-hy4-flash-free-2026w48-r1	STALE-PROVENANCE	runner or suite provenance does not match this score implementation;score validity fields do not match current artifacts
+a-hy4-flash-free-2026w48-r2	STALE-PROVENANCE	runner or suite provenance does not match this score implementation;score validity fields do not match current artifacts
+a-hy4-flash-free-2026w48-r3	STALE-PROVENANCE	runner or suite provenance does not match this score implementation;score validity fields do not match current artifacts
+a-iceman-contributor-free-2026w46-r1	STALE-PROVENANCE	runner or suite provenance does not match this score implementation;score validity fields do not match current artifacts
+a-iceman-contributor-free-2026w46-r2	STALE-PROVENANCE	runner or suite provenance does not match this score implementation;score validity fields do not match current artifacts
+a-iceman-contributor-free-2026w46-r3	STALE-PROVENANCE	runner or suite provenance does not match this score implementation;score validity fields do not match current artifacts
+TOTAL_RECORDS=203
+FRESHNESS_EXIT=0

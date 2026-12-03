@@ -1,0 +1,12 @@
+MEASURE_AGENT_RESULT
+role: measure-jr-green
+status: blocked
+track: provenance_untracked_20261203
+phase: ## Phase 1
+commits: none; no Green changes committed or pushed. Immutable phase_base_sha `2075cdd`; role_base_sha and HEAD `33201a1caa910644b13740bc7e582311b048dcc4`.
+tests_run: Red retry reproduced the intended failures in checks (l) and (m). The focused tests passed after implementation. `executor-model-route.test.ts` passed. Both full gates passed. `provenance.ts --shell` reported runner `c2f6011324a92e352190cf36a0ece526a18ba190923976ee46833c68f585e7a0` and suite `e5aa28eeb122dbae506ec6721e9a9969ec0f7b85d54fe00e19d35ea309ca159f`. Before any regrade, freshness classified all 203 stored OpenCode runs as `STALE-PROVENANCE`.
+files_changed: Working-tree changes in `harness/provenance.ts`, `harness/tests/meta/docs-ops-registration.test.ts`, `harness/tests/meta/executor-model-route.test.ts`, `tech-debt.md`, and `measure/tracks/provenance_untracked_20261203/plan.md`. Evidence logs: `green-red-retry-2.1.log`, `green-focused-2.1.log`, `green-executor-route-2.1.log`, both gate logs, `green-provenance-hash-2.1.log`, and `green-freshness-2.1.log`.
+plan_updates: Added the Green evidence under task 2.1. Task 2.1 remains `[~]`. No completion SHA was recorded.
+known_failures: Every stored OpenCode run is stale after the runner hash changed. Freshness reasons report a runner-or-suite provenance mismatch and score validity fields that no longer match current artifacts.
+handoff: The requested stop condition was reached. The suite hash stayed unchanged, but the runner hash moved. Do not regrade or commit the implementation without a new instruction. The temporary F7 repo now has a committed Git listing and a copied `reference/doctor.json`. The RA-3 citation now includes `b9655dd`. No committed Red test was edited.
+END_MEASURE_AGENT_RESULT

@@ -1,0 +1,16 @@
+
+ RUN  v5.1.2 /home/daniebo/Desktop/lending-desk-bench/harness
+
+ ✓ tests/meta/docs-ops-registration.test.ts (11 tests) 7028ms
+   ✓ review-a r2 F7: registration behavior with temporary artifacts (3)
+     ✓ F7 r2: a dry run plans do- run IDs without executing runs 1532ms
+     ✓ F7 r2: rescore-doctor.sh keeps a valid do- run on its total 5407ms
+ ✓ tests/meta/provenance-tracked-files.test.ts (14 tests) 423ms
+
+ Test Files  2 passed (2)
+      Tests  25 passed (25)
+   Start at  21:39:11
+   Duration  7.95s (tests 96%, import 3%, transform 2%)
+
+JSON report written to /home/daniebo/Desktop/lending-desk-bench/harness/results.json
+FOCUSED_EXIT=0

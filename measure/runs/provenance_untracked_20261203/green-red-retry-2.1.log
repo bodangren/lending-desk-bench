@@ -1,0 +1,93 @@
+
+ RUN  v5.1.2 /home/daniebo/Desktop/lending-desk-bench/harness
+
+ ❯ tests/meta/provenance-tracked-files.test.ts (14 tests | 2 failed) 369ms
+   ❯ provenance: suite hash reads tracked files only (14)
+     ✓ (a) a stray untracked file in a suite folder leaves suite_sha256 unchanged 33ms
+     ✓ (b) a stray file that .gitignore matches leaves suite_sha256 unchanged 30ms
+     ✓ (c) a change to a tracked suite file moves suite_sha256 30ms
+     ✓ (d) a new file that Git tracks (git add) moves suite_sha256 34ms
+     ✓ (e) fail closed: a suite root that is not a Git work tree throws a clear error 4ms
+     ✓ (f) the tracked reference/doctor-raw.json stays excluded from suite_sha256 29ms
+     ✓ (g) a new tracked file under harness/tests/meta leaves suite_sha256 unchanged 33ms
+     ✓ (h) a change to a tracked file under harness/tests/meta leaves suite_sha256 unchanged 30ms
+     ✓ (i) a change to a tracked file under harness/tests/unit moves suite_sha256 30ms
+     ✓ (j) a change to a tracked file under harness/tests/api moves suite_sha256 31ms
+     ✓ (k) a change to a tracked file under harness/tests/e2e moves suite_sha256 30ms
+     × (l) fail closed: a suite root nested in an ignored folder of an outer repo throws (RA-1) 15ms
+     × (m) fail closed: a Git work tree root whose tracked suite listing is empty throws (RA-1) 14ms
+     ✓ (n) currentHashes() takes its suite part from suiteHashes (RA-2 wiring pin) 24ms
+ ❯ tests/meta/docs-ops-registration.test.ts (11 tests | 1 failed) 4344ms
+   ✓ docs-and-ops registration contract (8)
+     ✓ resolves docs-and-ops as its own benchmark track 2ms
+     ✓ accepts BENCH_TRACK=docs-and-ops in run.sh and grade.sh 0ms
+     ✓ gives do- run IDs with the standard non-build repeat default in batch.sh 0ms
+     ✓ runs the docs-and-ops canary through the normal run.sh path in batch.sh 0ms
+     ✓ keeps the docs-and-ops grade browserless 0ms
+     ✓ survives regrade and rescore on do- run IDs 0ms
+     ✓ binds docs-and-ops provenance to the d1 frozen set 0ms
+     ✓ lists docs-and-ops in the public tracks export 0ms
+   ❯ review-a r2 F7: registration behavior with temporary artifacts (3)
+     ✓ F7 r2: a dry run plans do- run IDs without executing runs 1514ms
+     × F7 r2: rescore-doctor.sh keeps a valid do- run on its total 2771ms
+     ✓ F7 r2: export-site-data.py lists the do- run under docs-and-ops 50ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/meta/docs-ops-registration.test.ts > review-a r2 F7: registration behavior with temporary artifacts > F7 r2: rescore-doctor.sh keeps a valid do- run on its total
+AssertionError: F7 r2: rescore keeps the do- run: expected 'rescore week=2099w01 \nSKIP *-2099w01…' to contain 'OK   do-a-f7rescore-2099w01-r1'
+
+- Expected
++ Received
+
+- OK   do-a-f7rescore-2099w01-r1
++ rescore week=2099w01
++ SKIP *-2099w01 (run id not [prefix]<arm>-<slug>-2099w01[-rN])
++ FAIL do-a-f7rescore-2099w01-r1 (provenance write)
++
++ Node.js v24.19.0
++ RESCORE DONE
++
+
+ ❯ tests/meta/docs-ops-registration.test.ts:215:60
+    213|     });
+    214|     expect(run.status, `F7 r2: rescore exits 0: ${run.stderr}`).toBe(0…
+    215|     expect(run.stdout, "F7 r2: rescore keeps the do- run").toContain(`…
+       |                                                            ^
+    216|     const score = JSON.parse(readFileSync(join(root, "runs", runId, "a…
+    217|     expect(score.valid, "F7 r2: the rescored run stays valid").toBe(tr…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  tests/meta/provenance-tracked-files.test.ts > provenance: suite hash reads tracked files only > (l) fail closed: a suite root nested in an ignored folder of an outer repo throws (RA-1)
+AssertionError: a nested non-top-level root must throw, never return the empty-input hash: expected null to be an instance of Error
+ ❯ tests/meta/provenance-tracked-files.test.ts:294:99
+    292|         thrown = error;
+    293|       }
+    294|       expect(thrown, "a nested non-top-level root must throw, never re…
+       |                                                                                                   ^
+    295|       const message = thrown instanceof Error ? thrown.message : "";
+    296|       expect(message, "the nested-root fail-closed error must mention …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  tests/meta/provenance-tracked-files.test.ts > provenance: suite hash reads tracked files only > (m) fail closed: a Git work tree root whose tracked suite listing is empty throws (RA-1)
+AssertionError: a zero-tracked-suite-file root must throw, never return the empty-input hash: expected null to be an instance of Error
+ ❯ tests/meta/provenance-tracked-files.test.ts:316:102
+    314|         thrown = error;
+    315|       }
+    316|       expect(thrown, "a zero-tracked-suite-file root must throw, never…
+       |                                                                                                      ^
+    317|       const message = thrown instanceof Error ? thrown.message : "";
+    318|       expect(message, "the zero-listing fail-closed error must mention…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  3 failed | 22 passed (25)
+   Start at  21:36:14
+   Duration  5.18s (tests 94%, import 4%, transform 2%)
+
+JSON report written to /home/daniebo/Desktop/lending-desk-bench/harness/results.json
+RED_RETRY_EXIT=1

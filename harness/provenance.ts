@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
 import { spawnSync } from "node:child_process";
-import { readdirSync, readFileSync } from "node:fs";
+import { readdirSync, readFileSync, realpathSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -47,6 +47,21 @@ const SUITE_PATHS = [
 ];
 
 export function suiteHashes(root: string): string {
+  const repository = spawnSync("git", ["rev-parse", "--show-toplevel"], {
+    cwd: root,
+    encoding: "utf8",
+  });
+  if (repository.error || repository.status !== 0) {
+    const detail = repository.error?.message ?? repository.stderr.trim();
+    throw new Error(`Git could not resolve the work-tree root for ${root}: ${detail}`);
+  }
+
+  const resolvedRoot = realpathSync(root);
+  const resolvedRepository = realpathSync(repository.stdout.trim());
+  if (resolvedRepository !== resolvedRoot) {
+    throw new Error(`Git work-tree root ${resolvedRepository} does not match suite root ${resolvedRoot}`);
+  }
+
   const result = spawnSync("git", ["ls-files", "-z", "--", ...SUITE_PATHS], {
     cwd: root,
     encoding: "utf8",
@@ -62,6 +77,9 @@ export function suiteHashes(root: string): string {
     .filter((path) => !path.startsWith("harness/tests/meta/"))
     .filter((path) => !path.split("/").some((part) => IGNORED_DIRECTORIES.has(part)))
     .filter((path) => path !== "reference/doctor-raw.json");
+  if (trackedPaths.length === 0) {
+    throw new Error(`Git listed zero tracked suite files for ${root}`);
+  }
   return hashPaths(trackedPaths, root);
 }
 

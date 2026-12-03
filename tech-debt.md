@@ -499,7 +499,7 @@ Source: `measure/runs/harness_audit/review-a-23cd701.json`.
 
 ### Closed 2026-12-03
 
-`harness/provenance.ts` now hashes only Git-tracked suite files and keeps the existing exclusions, sort order, and runner inputs. Commit `39f4176` (track provenance_untracked_20261203).
+`harness/provenance.ts` now hashes only Git-tracked suite files and keeps the existing exclusions, sort order, and runner inputs. Commits `39f4176` and `b9655dd` (track provenance_untracked_20261203).
 
 ## 2026-11-30 daily_pick_refill
 

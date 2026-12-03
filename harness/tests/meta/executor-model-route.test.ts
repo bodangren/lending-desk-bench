@@ -171,6 +171,17 @@ function stageTempRepo(opts: {
     },
   });
   symlinkSync(resolve(fixtureSrc, "node_modules"), resolve(fixtureDir, "node_modules"), "dir");
+  writeFileSync(resolve(fixtureDir, ".provenance-fixture"), '{"fixture":true}\n');
+  for (const args of [
+    ["init", "-q", "-b", "main"],
+    ["config", "user.email", "route-fixture@fixture.local"],
+    ["config", "user.name", "Route Fixture"],
+    ["add", "fixture/.provenance-fixture", "reference/doctor.json"],
+    ["commit", "-q", "-m", "route suite fixtures"],
+  ]) {
+    const git = spawnSync("git", args, { cwd: repo, encoding: "utf8" });
+    if (git.status !== 0) throw new Error(`Could not set up the route fixture Git tree: ${git.stderr}`);
+  }
   const bin = resolve(repo, "bin");
   mkdirSync(bin, { recursive: true });
   const fake = createFakeOpencode(repo);
