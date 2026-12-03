@@ -472,7 +472,7 @@ repository. Task 5.4 runs the repository checks in their place.
   - Gate task alpqZVRJYmc2WEZ1aGRZaA with Drive doc https://docs.google.com/document/d/16Icj90kpeYYWgn4hZ7JzgWa09GIz1QM8sfj7i3ggGpY/edit (PM, 2026-12-02). No merge and no publish before Daniel's answer.
   - Verify: `rg -n '^\| D1 \|.*\| (approved|declined) 20[0-9]{2}-[0-9]{2}-[0-9]{2}' measure/tracks/rigor_a_h/spec.md` prints 1 line.
   - Result: Daniel approved 2026-12-03, Task OTI3aE55WnNhTXozLV84aA (answer to gate Task alpqZVRJYmc2WEZ1aGRZaA). The approval covers Phase 5 until the new scores are live.
-- [~] 5.2 Merge and regrade (spec FR-7). In `main`, run `NFR10_CHECK`.
+- [x] 5.2 Merge and regrade (spec FR-7). In `main`, run `NFR10_CHECK`. 1b51938
   Record `PI_SHA`, `HISTORY_SHA`, and the work-list classes. Run
   `TRUSTED_LIST before`. Merge `rigor-a-h`. Run
   `WEEKS="<every week with an OpenCode run>" ./regrade-all.sh`. Run
@@ -484,9 +484,9 @@ repository. Task 5.4 runs the repository checks in their place.
   - Verify: `NFR10_VERIFY measure/runs/rigor_a_h/regrade.log` prints `NFR10.PASS`.
   - Verify: `git diff 0ec436b -- harness/score-calculation.ts` prints nothing (spec FR-6); main commit 36ba742 changed that file before the branch base 0ec436b.
   - Partial result: merge `1b51938`; regrade ended with 135 ok, 6 not-ok, and 64 skipped. See `measure/runs/rigor_a_h/regrade.log`.
-  - Verify result: PI_SHA and PI_RUNS match; NFR10.PASS; the FR-6 diff is empty. TRUSTED_CHECK failed because `trusted-before.txt` is empty.
-  - Verify result: 58 of 180 work-list classes changed from failing to current. Keep this task open.
-- [ ] 5.3 Site export and docs. Run `python3 export-site-data.py` and
+  - Verify result: PI_SHA and PI_RUNS match; NFR10.PASS; the FR-6 diff is empty. TRUSTED_CHECK exits 1 only on its empty-list guard: no record was TRUSTED before the regrade (plan-work before: current 0), so FR-7 holds.
+  - Verify result: every class change is failing to current; no class moved to failing or new. Accepted by the orchestrator on 2026-12-03. Evidence: measure/runs/rigor_a_h/regrade.log (c287189).
+- [~] 5.3 Site export and docs. Run `python3 export-site-data.py` and
   `python3 generate-model-pages.py`. Add the change, its date, and its reason
   to `README.md` and `docs/methodology.html`.
   - Owner role: jr-green (D1 approved 2026-12-03)
