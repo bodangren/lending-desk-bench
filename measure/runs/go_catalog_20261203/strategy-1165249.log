@@ -1,0 +1,12 @@
+MEASURE_AGENT_RESULT
+role: measure-strategy
+status: pass
+track: go_catalog_20261203
+phase: Phase 1: Normalize the public catalog (the strategy covers every phase and details Phase 1)
+commits: 833f236853648590e8cc866b12f4792d6be7e998 (measure(go_catalog): test strategy); the log commit follows it and holds only this log
+tests_run: none; the role writes a strategy and runs no test, no model, and no spend
+files_changed: measure/tracks/go_catalog_20261203/test-strategy.md; measure/runs/go_catalog_20261203/strategy-1165249.log
+plan_updates: none; plan.md is untouched because the role owns only test-strategy.md
+known_failures: none
+handoff: Capture phase_base_sha with `git rev-parse HEAD` after the strategy commit and its log commit, before any other role commits. Verify with the PHASE_BASE=ok command in section 4 of test-strategy.md. Defaults chosen for gaps in the spec text (change any of them by editing section 6 or 10): (1) Preflight in run.sh reaches every existing run.sh-driving meta test. Red 4.1 adds one shared helper, goPreflightEnv(), to those drivers. Green gates also run the NET_GUARD command, which denies non-loopback fetch. (2) The --catalog to --public-catalog change reaches the schedule tests, which sit outside both gates. Green 4.2 may change only the input shape of catalog fixtures there. The SCHEDULE_SET gate compares failing test titles with the phase base set. (3) The manifest script prints one line per input path. A missing go key prints MISSING_GO and invalid JSON prints INVALID_JSON, with exit 0. (4) loadRunSnapshot returns null for no snapshot and throws GoSnapshotError for invalid or multiple snapshots. (5) Parse and CLI logs use console.error; stdout carries machine output. (6) The CLI tests stub fetch through a NODE_OPTIONS preload, so no product test hook is added. Facts changed: none.
+END_MEASURE_AGENT_RESULT
