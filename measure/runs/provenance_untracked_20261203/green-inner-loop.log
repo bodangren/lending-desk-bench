@@ -1,0 +1,11 @@
+
+ RUN  v5.1.2 /home/daniebo/Desktop/lending-desk-bench/harness
+
+ ✓ tests/meta/provenance-tracked-files.test.ts (11 tests) 352ms
+
+ Test Files  1 passed (1)
+      Tests  11 passed (11)
+   Start at  16:04:30
+   Duration  517ms (tests 85%, transform 9%, import 5%, worker 1%)
+
+JSON report written to /home/daniebo/Desktop/lending-desk-bench/harness/results.json

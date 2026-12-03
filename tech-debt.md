@@ -539,3 +539,7 @@ Source: `measure/runs/harness_audit/review-a-23cd701.json`.
 
 - Review A F3 (`review-a-p5-5f87fc3.json`): `docs/methodology.html:268` says all weeks share one ruler. The Pi history rows lack the scenario criteria. A one-off fix follows closeout.
 - Review A F4: `measure/runs/rigor_a_h/green-p5-r3-91681e7.log` lacks the standard `MEASURE_AGENT_RESULT` fields.
+
+## 2026-12-03 — doctor.ts ignores candidates under a git-ignored TMPDIR
+
+`doctor.ts` scans zero files and reports a clean result when `TMPDIR` is inside a git-ignored path. It must fail closed.

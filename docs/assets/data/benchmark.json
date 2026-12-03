@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-03T13:00:37",
+  "generated_at": "2026-12-03T21:15:10",
   "benchmark": {
     "name": "Lending Desk Bench",
     "tagline": "Can an OpenCode Go High Usage model finish a real App Router feature under a strict contract?",
@@ -2512,12 +2512,12 @@
           "week": "2026w47",
           "n": 3,
           "median": 97.5,
-          "worst": 97.1,
-          "best": 97.5,
+          "worst": 97.5,
+          "best": 98.2,
           "totals": [
-            97.1,
             97.5,
-            97.5
+            97.5,
+            98.2
           ],
           "runs": [
             "b-qwen3-8-flash-2026w47-r1",
@@ -9295,10 +9295,10 @@
           "week": "2026w48",
           "n": 3,
           "median": 97.7,
-          "worst": 97.2,
+          "worst": 96.1,
           "best": 98.3,
           "totals": [
-            97.2,
+            96.1,
             97.7,
             98.3
           ],
@@ -12699,11 +12699,11 @@
           "n": 3,
           "median": 93.8,
           "worst": 92.3,
-          "best": 95.6,
+          "best": 96.7,
           "totals": [
             92.3,
             93.8,
-            95.6
+            96.7
           ],
           "runs": [
             "b-glm-5-3-flash-2026w46-r1",
@@ -21299,13 +21299,6 @@
             "min_coverage": 6,
             "failures": [
               {
-                "id": "E.return-submits",
-                "kind": "spec",
-                "text": "return control and action submission",
-                "failed": 3,
-                "graded": 9
-              },
-              {
                 "id": "E.pending",
                 "kind": "spec",
                 "text": "checkout pending control",
@@ -21316,6 +21309,13 @@
                 "id": "E.return-pending",
                 "kind": "spec",
                 "text": "return pending control",
+                "failed": 2,
+                "graded": 9
+              },
+              {
+                "id": "E.return-submits",
+                "kind": "spec",
+                "text": "return control and action submission",
                 "failed": 2,
                 "graded": 9
               },
@@ -22125,9 +22125,17 @@
             "gaps": []
           },
           "E": {
-            "verdict": "safe",
+            "verdict": "risk",
             "min_coverage": 6,
-            "failures": [],
+            "failures": [
+              {
+                "id": "E.return-submits",
+                "kind": "spec",
+                "text": "return control and action submission",
+                "failed": 1,
+                "graded": 6
+              }
+            ],
             "gaps": []
           },
           "F": {
@@ -23790,13 +23798,6 @@
             "min_coverage": 6,
             "failures": [
               {
-                "id": "E.return-submits",
-                "kind": "spec",
-                "text": "return control and action submission",
-                "failed": 2,
-                "graded": 9
-              },
-              {
                 "id": "E.error-shown",
                 "kind": "spec",
                 "text": "checkout action error",
@@ -23842,6 +23843,13 @@
                 "id": "E.return-pending",
                 "kind": "spec",
                 "text": "return pending control",
+                "failed": 1,
+                "graded": 9
+              },
+              {
+                "id": "E.return-submits",
+                "kind": "spec",
+                "text": "return control and action submission",
                 "failed": 1,
                 "graded": 9
               },

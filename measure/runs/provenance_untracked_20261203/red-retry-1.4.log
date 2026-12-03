@@ -1,0 +1,58 @@
+
+ RUN  v5.1.2 /home/daniebo/Desktop/lending-desk-bench/harness
+
+ ❯ tests/meta/provenance-tracked-files.test.ts (11 tests | 2 failed) 337ms
+   ❯ provenance: suite hash reads tracked files only (11)
+     ✓ (a) a stray untracked file in a suite folder leaves suite_sha256 unchanged 36ms
+     ✓ (b) a stray file that .gitignore matches leaves suite_sha256 unchanged 32ms
+     ✓ (c) a change to a tracked suite file moves suite_sha256 30ms
+     ✓ (d) a new file that Git tracks (git add) moves suite_sha256 37ms
+     ✓ (e) fail closed: a suite root that is not a Git work tree throws a clear error 6ms
+     ✓ (f) the tracked reference/doctor-raw.json stays excluded from suite_sha256 30ms
+     × (g) a new tracked file under harness/tests/meta leaves suite_sha256 unchanged 40ms
+     × (h) a change to a tracked file under harness/tests/meta leaves suite_sha256 unchanged 31ms
+     ✓ (i) a change to a tracked file under harness/tests/unit moves suite_sha256 32ms
+     ✓ (j) a change to a tracked file under harness/tests/api moves suite_sha256 30ms
+     ✓ (k) a change to a tracked file under harness/tests/e2e moves suite_sha256 31ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/meta/provenance-tracked-files.test.ts > provenance: suite hash reads tracked files only > (g) a new tracked file under harness/tests/meta leaves suite_sha256 unchanged
+AssertionError: a new tracked meta file must not move suite_sha256 (grading never runs tests/meta): expected '421a7f3b3be1b8664e484863140c043f0e736…' to be 'c4386b94398f36026c24c12edb46f4439dc36…' // Object.is equality
+
+Expected: "c4386b94398f36026c24c12edb46f4439dc36eb2db1898c76534e6c33073fd7b"
+Received: "421a7f3b3be1b8664e484863140c043f0e736d84bb51113e50cf8dd72de64cef"
+
+ ❯ tests/meta/provenance-tracked-files.test.ts:192:119
+    190|       writeFileSync(resolve(root, "harness/tests/meta/new-meta.test.ts…
+    191|       git(root, ["add", "harness/tests/meta/new-meta.test.ts"]);
+    192|       expect(suiteHashes(root), "a new tracked meta file must not move…
+       |                                                                                                                       ^
+    193|     } finally {
+    194|       rmSync(root, { recursive: true, force: true });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/meta/provenance-tracked-files.test.ts > provenance: suite hash reads tracked files only > (h) a change to a tracked file under harness/tests/meta leaves suite_sha256 unchanged
+AssertionError: a change to a tracked meta file must not move suite_sha256 (grading never runs tests/meta): expected '0dc9ffac1383a74bf4451387c6d140bf83d5f…' to be 'c4386b94398f36026c24c12edb46f4439dc36…' // Object.is equality
+
+Expected: "c4386b94398f36026c24c12edb46f4439dc36eb2db1898c76534e6c33073fd7b"
+Received: "0dc9ffac1383a74bf4451387c6d140bf83d5f335ede17d058d8ae1815eae8a98"
+
+ ❯ tests/meta/provenance-tracked-files.test.ts:204:127
+    202|       const before = suiteHashes(root);
+    203|       writeFileSync(resolve(root, "harness/tests/meta/one.test.ts"), "…
+    204|       expect(suiteHashes(root), "a change to a tracked meta file must …
+       |                                                                                                                               ^
+    205|     } finally {
+    206|       rmSync(root, { recursive: true, force: true });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 9 passed (11)
+   Start at  16:03:35
+   Duration  461ms (tests 94%, import 4%, transform 1%, worker 1%)
+
+JSON report written to /home/daniebo/Desktop/lending-desk-bench/harness/results.json

@@ -1,0 +1,17 @@
+# Green evidence: provenance_untracked_20261203, Phase 1 task 1.4
+
+Initial git status --short: ?? .opencode/; ?? harness/harness/; ?? harness/wt.txt. Preserved.
+Immutable phase_base_sha: 2075cdd (from red-8f32d12.log).
+role_base_sha: e9ffb0c1d774a42036e4c983a46c1cb1fa335217.
+Red commit ee6a7a5 is inside 2075cdd..HEAD: pending ancestry check recorded below.
+Track spec.md and workflow.md are absent. Task and red contract are in the plan and red log.
+
+phase_base..HEAD Red ancestry: PASS
+HEAD: e9ffb0c1d774a42036e4c983a46c1cb1fa335217
+Red retry through heavy-run exit: 1
+Post-change `npx tsx provenance.ts --shell` exit=0 output=4e485c03f7f3582d05a93d3895ee02c0a045b3d3488cbc6efd0eba55d7946276	e5aa28eeb122dbae506ec6721e9a9969ec0f7b85d54fe00e19d35ea309ca159f
+Green inner loop through heavy-run exit: 0
+Gate default heavy-run exit: 0
+Gate BENCH_TRACK=change heavy-run exit: 0
+
+Green fix commit `b9655dda43a0cbf4bf0841ea9f9e80beececd3c9` was pushed to `main` before regrade. `suiteHashes` now filters only `harness/tests/meta/` paths; the tracked-list, ignored-directory, raw-reference exclusion, sorting, and fail-closed behavior remain unchanged.

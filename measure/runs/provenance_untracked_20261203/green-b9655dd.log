@@ -1,0 +1,12 @@
+MEASURE_AGENT_RESULT
+role: measure-jr-green
+status: blocked
+track: provenance_untracked_20261203
+phase: ## Phase 1
+commits: fix `b9655dda43a0cbf4bf0841ea9f9e80beececd3c9` pushed to main; export and plan evidence not committed
+tests_run: Red retry: 2 failed, 9 passed as expected. Green inner loop: 11 passed under heavy-run. Both heavy-run gates passed (49 files, 581 tests each). Regrade-all ended `REGRADE-ALL END 2026-12-03T20:27:31+07:00 ok=140 not-ok=1 skipped=64`, exit 0. The b-hy4 run remained absent from the trusted list after two individual retries. Exported totals changed: claude-haiku-5-5 Skills 97.7 to 96.6; hy4-flash-free Skills 97.7 to 98.3.
+files_changed: `harness/provenance.ts`; regrade and verification logs under `measure/runs/provenance_untracked_20261203/`; `trusted-after-regrade.txt`. Generated export files were restored to the committed versions and were not committed.
+plan_updates: none; task 1.4 remains [~]; task 2.1 remains [ ].
+known_failures: Trusted-list diff lacks `b-hy4-flash-free-2026w48-r3` after two retries. Board totals moved for two Skills arms. The export was not committed or pushed.
+handoff: Immutable phase_base_sha `2075cdd`; role_base_sha `e9ffb0c`; fix commit `b9655dda43a0cbf4bf0841ea9f9e80beececd3c9` is pushed. Exact moved totals and run ids, the missing trusted id, and the `REGRADE-ALL END` line are in `measure/runs/provenance_untracked_20261203/regrade.log`. Do not commit or publish the export. Task 1.4 remains blocked pending disposition of the moved totals and missing trusted run.
+END_MEASURE_AGENT_RESULT
