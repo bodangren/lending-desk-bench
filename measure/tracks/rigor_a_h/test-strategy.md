@@ -117,21 +117,24 @@ Run every command from the worktree root
   `test -s measure/runs/rigor_a_h/trusted-before.txt && test -z "$(comm -23 measure/runs/rigor_a_h/trusted-before.txt measure/runs/rigor_a_h/trusted-after.txt)" && echo TRUSTED_CHECK=pass`
 - `EXPORT_CHECK` (run in `main` after the export of task 5.3, with
   `ADMITTED` set to the comma-separated ids of task 4.2). It exits non-zero
-  in three cases. A ranked row is not an OpenCode row. A ranked row lacks an
-  admitted id. A history row holds an admitted id. Then `HISTORY_SHA` must
+  in four cases. A ranked row is not an OpenCode row. A ranked row lacks an
+  admitted id. A history row holds an admitted id. A ranked model has a
+  top-level executor kind other than OpenCode, or top-level results that lack
+  an admitted id (each field is checked when it exists). Then `HISTORY_SHA` must
   print the value of task 5.2.
-  `jq -e --arg ids "$ADMITTED" '($ids | split(",")) as $a | [.models[] | (.no_skills, .skills) | select(. != null)] as $r | ($r | length) > 0 and all($r[]; .executor.kind == "opencode" and ((.results | keys) as $k | all($a[]; . as $i | $k | index($i) != null))) and all(.history.models[] | (.no_skills, .skills) | select(. != null); (.results | keys) as $k | all($a[]; . as $i | $k | index($i) == null))' docs/assets/data/benchmark.json`
+  `jq -e --arg ids "$ADMITTED" '($ids | split(",")) as $a | [.models[] | (.no_skills, .skills) | select(. != null)] as $r | ($r | length) > 0 and all($r[]; .executor.kind == "opencode" and ((.results | keys) as $k | all($a[]; . as $i | $k | index($i) != null))) and all(.history.models[] | (.no_skills, .skills) | select(. != null); (.results | keys) as $k | all($a[]; . as $i | $k | index($i) == null)) and all(.models[]; ((has("executor") | not) or .executor.kind == "opencode") and ((has("results") | not) or ((.results | keys) as $k | all($a[]; . as $i | $k | index($i) != null))))' docs/assets/data/benchmark.json`
 - `NFR10_CHECK` (spec NFR-10): exits non-zero on a Sunday or while the
   weekly cron holds its lock. Each job writes its output to its log.
   `[ "$(date +%u)" != 7 ] && flock -n /home/daniebo/Desktop/lending-desk-bench/.tmp/weekly-cron.lock true && echo "NFR10.CLEAR at=$(date -Iseconds)"`
 - `NFR10_VERIFY <log>`: exits non-zero unless the log holds exactly two
-  `NFR10.CLEAR` lines, neither on a Sunday, less than 24 hours apart.
+  `NFR10.CLEAR` lines, neither on a Sunday, in time order and less than 24
+  hours apart.
 
   ```bash
   python3 - <log> <<'PY'
   import datetime, re, sys
   t = [datetime.datetime.fromisoformat(v) for v in re.findall(r"^NFR10\.CLEAR at=(\S+)$", open(sys.argv[1]).read(), re.M)]
-  assert len(t) == 2 and all(v.isoweekday() != 7 for v in t) and t[1] - t[0] < datetime.timedelta(hours=24), t
+  assert len(t) == 2 and all(v.isoweekday() != 7 for v in t) and datetime.timedelta(0) <= t[1] - t[0] < datetime.timedelta(hours=24), t
   print("NFR10.PASS")
   PY
   ```

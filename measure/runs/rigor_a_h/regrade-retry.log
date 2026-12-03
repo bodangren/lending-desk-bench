@@ -196,3 +196,105 @@ true
 EXPORT_CHECK exit=0
 [COMMAND] HISTORY_SHA
 HISTORY_SHA=df2833d79f16cfaf7fefc6890eaf9940edcfa08dc2fcc47c1c5691068f908938
+[COMMAND] (attempt 1) HEAVY_RUN_TIMEOUT_S=3600 /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'set -o pipefail; cd /home/daniebo/Desktop/lending-desk-bench/harness && ./regrade-run.sh a-doubao-seed-evolving-ark1128p-r1'
+ 12:56:32 up 18 days,  8:08,  4 users,  load average: 12.62, 11.08, 8.00
+               total        used        free      shared  buff/cache   available
+Mem:           30991       17568        5866        8841       16846       13422
+Swap:          12287        7766        4521
+[COMMAND] R2-2 NFR10_VERIFY (fixed) measure/runs/rigor_a_h/regrade.log
+NFR10.PASS
+exit=0
+[COMMAND] R2-2 NFR10_VERIFY (fixed) .tmp/adv-p5/reversed.log
+    assert len(t) == 2 and all(v.isoweekday() != 7 for v in t) and datetime.timedelta(0) <= t[1] - t[0] < datetime.timedelta(hours=24), t
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: [datetime.datetime(2026, 12, 4, 6, 0, 1, tzinfo=datetime.timezone(datetime.timedelta(seconds=25200))), datetime.datetime(2026, 12, 3, 6, 0, tzinfo=datetime.timezone(datetime.timedelta(seconds=25200)))]
+exit=1
+[COMMAND] R2-3 EXPORT_CHECK (extended) on docs/assets/data/benchmark.json
+true
+exit=0
+[COMMAND] R2-3 EXPORT_CHECK (extended) on .tmp/adv-p5/top-level-missing.json
+false
+exit=1
+[COMMAND] R2-3 EXPORT_CHECK (extended) on .tmp/adv-p5/top-level-non-opencode.json
+false
+exit=1
+[COMMAND] R2-3 EXPORT_CHECK (extended) on .tmp/adv-p5/non-opencode.json
+false
+exit=1
+[COMMAND] R2-3 EXPORT_CHECK (extended) on .tmp/adv-p5/missing-admitted.json
+false
+exit=1
+[COMMAND] R2-3 EXPORT_CHECK (extended) on .tmp/adv-p5/history-admitted.json
+false
+exit=1
+[a-doubao-seed-evolving-ark1128p-r1] regrade track=build model=volcengine-agent-plan/doubao-seed-evolving arm=a revision=2 contract=none
+[a-doubao-seed-evolving-ark1128p-r1] candidate dependencies are missing; restoring a private copy
+[a-doubao-seed-evolving-ark1128p-r1] HOST NOT READY
+  load        12.90 on 12 cpu = 1.07/cpu   (budget <= 1.0)
+  available   13189MB                    (budget >= 2500MB)
+  swap used   7766MB                    (budget <= 2000MB)
+  top consumers:
+      RSS %CPU COMMAND
+    1586480 9.9 opencode
+    517768 4.7 MainThread
+    304116 11.0 chrome-headless
+    283720 0.6 claude
+    282120 2.7 MainThread
+[a-doubao-seed-evolving-ark1128p-r1] host busy — proceeding under always-publish policy; timing-sensitive assertions are advisory
+[a-doubao-seed-evolving-ark1128p-r1] grading on a contended host — timing assertions are advisory
+[a-doubao-seed-evolving-ark1128p-r1] gate typecheck=true build=true
+[a-doubao-seed-evolving-ark1128p-r1] TOTAL 91.9  gate=True  T0=100% T1=98% T2=78%
+[a-doubao-seed-evolving-ark1128p-r1] doctor ran=True err=0 warn=2 penalty=3 | quality=0.90
+[a-doubao-seed-evolving-ark1128p-r1] 1123s on task | in 161413 out 43695 cacheR 3445120 cacheW 0 | $0.0000 | 81 turns
+[a-doubao-seed-evolving-ark1128p-r1] SUSPECT: graded under load 12.9 on 12 cpu, 13190MB avail — timing-sensitive failures are advisory under the always-publish policy
+[a-doubao-seed-evolving-ark1128p-r1] REGRADED total=91.9 valid=true adherence=1 
+RETRY a-doubao-seed-evolving-ark1128p-r1 rc=0
+[COMMAND] (attempt 1) HEAVY_RUN_TIMEOUT_S=3600 /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'set -o pipefail; cd /home/daniebo/Desktop/lending-desk-bench/harness && ./regrade-run.sh a-glm-5-3-flash-ark1128p-r1'
+ 12:58:44 up 18 days,  8:10,  4 users,  load average: 12.52, 11.44, 8.53
+               total        used        free      shared  buff/cache   available
+Mem:           30991       17495        5482        8843       17305       13496
+Swap:          12287        7765        4522
+[a-glm-5-3-flash-ark1128p-r1] regrade track=build model=volcengine-agent-plan/glm-5.3-flash arm=a revision=2 contract=none
+[a-glm-5-3-flash-ark1128p-r1] candidate dependencies are missing; restoring a private copy
+[a-glm-5-3-flash-ark1128p-r1] HOST NOT READY
+  load        12.91 on 12 cpu = 1.08/cpu   (budget <= 1.0)
+  available   13230MB                    (budget >= 2500MB)
+  swap used   7765MB                    (budget <= 2000MB)
+  top consumers:
+      RSS %CPU COMMAND
+    1586224 9.9 opencode
+    497236 4.7 MainThread
+    306140 12.2 chrome-headless
+    297320 2.6 claude
+    273208 0.9 chrome
+[a-glm-5-3-flash-ark1128p-r1] host busy — proceeding under always-publish policy; timing-sensitive assertions are advisory
+[a-glm-5-3-flash-ark1128p-r1] grading on a contended host — timing assertions are advisory
+[a-glm-5-3-flash-ark1128p-r1] gate typecheck=true build=true
+[a-glm-5-3-flash-ark1128p-r1] TOTAL 95.2  gate=True  T0=100% T1=100% T2=100%
+[a-glm-5-3-flash-ark1128p-r1] doctor ran=True err=0 warn=2 penalty=3 | quality=0.90
+[a-glm-5-3-flash-ark1128p-r1] 1228s on task | in 87247 out 56800 cacheR 3773504 cacheW 0 | $0.0000 | 70 turns
+[a-glm-5-3-flash-ark1128p-r1] SUSPECT: graded under load 12.91 on 12 cpu, 13233MB avail — timing-sensitive failures are advisory under the always-publish policy
+[a-glm-5-3-flash-ark1128p-r1] REGRADED total=95.2 valid=true adherence=1 
+RETRY a-glm-5-3-flash-ark1128p-r1 rc=0
+ALLDONE
+[COMMAND] R2-1 missed-id comparison: runs/*/artifacts/provenance.json with executor.kind=opencode (203 runs; every id matches the agent-run pattern or the trial pattern) against ids with REGRADED or SKIP lines in regrade.log and regrade-retry.log
+MISSED_IDS=none
+[COMMAND] python3 harness/export-site-data.py
+  Hy4 Flash Free         score= 93.0 pass=77/81 monthly=—
+  Muse Spark 1.3 Contributor score= 92.7 pass=77/81 monthly=0.021%
+  MiniMax M3.1 Flash     score= 91.1 pass=79/81 monthly=0.662%
+  GLM-5.3-Flash          score= 89.9 pass=79/81 monthly=0.397%
+  Claude Haiku 5.5       score= 88.9 pass=78/81 monthly=0.205%
+history (Pi executor, not ranked): 11 models, bugfix=16, tests=0, change=0, docs-and-ops=0
+export rc=0
+[COMMAND] python3 harness/generate-model-pages.py
+wrote /home/daniebo/Desktop/lending-desk-bench/docs/models/hy3.html
+wrote /home/daniebo/Desktop/lending-desk-bench/docs/models/gpt-5.6-luna.html
+pages rc=0
+[COMMAND] rg -n ark1128p docs/assets/data docs/models (no output expected)
+rg exit=1 (1 = no match)
+[COMMAND] EXPORT_CHECK (extended, test-strategy.md) ADMITTED=F.return-race,G.body-shape,E.return-retry
+true
+EXPORT_CHECK exit=0
+[COMMAND] HISTORY_SHA
+HISTORY_SHA=df2833d79f16cfaf7fefc6890eaf9940edcfa08dc2fcc47c1c5691068f908938
