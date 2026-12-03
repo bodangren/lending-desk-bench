@@ -537,5 +537,6 @@ repository. Task 5.4 runs the repository checks in their place.
   quoted `SWEEP.FRONTIER` line.
   - Result: D2 option b 2026-12-02 (PM; no spend; Daniel can ask for option a). A–H separates the roster below the frontier; no harder-task track now. Spec table row D2 records the answer.
   - Verify: `rg -n '^\| D2 \|.*\| (option a|option b|not applicable) 20[0-9]{2}-[0-9]{2}-[0-9]{2}' measure/tracks/rigor_a_h/spec.md` prints 1 line.
-- [~] 6.2 Closeout and archive (final acceptance final-acceptance-5f87fc3-r2.json).
+- [x] 6.2 Closeout and archive (final acceptance final-acceptance-5f87fc3-r2.json). 854c095
   - Owner role: closeout
+  - Result: copied missing worktree evidence into `measure/runs/rigor_a_h/` and base canary JSON into `measure/runs/rigor_a_h/base-canaries/`; added Review A F3 and F4 to `tech-debt.md`.

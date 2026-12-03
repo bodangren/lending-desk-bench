@@ -19,11 +19,11 @@
 | Specification (opencode_executor) | measure/archive/opencode_executor/spec.md |
 | Implementation Plan (opencode_executor) | measure/archive/opencode_executor/plan.md |
 | Design note (opencode_executor) | measure/archive/opencode_executor/design.md |
-| Specification (rigor_a_h) | measure/tracks/rigor_a_h/spec.md |
-| Implementation Plan (rigor_a_h) | measure/tracks/rigor_a_h/plan.md |
-| Test strategy (rigor_a_h) | measure/tracks/rigor_a_h/test-strategy.md |
-| Track metadata (rigor_a_h) | measure/tracks/rigor_a_h/metadata.json |
-| Corpus manifest (rigor_a_h) | measure/tracks/rigor_a_h/corpus.json |
+| Specification (rigor_a_h) | measure/archive/rigor_a_h/spec.md |
+| Implementation Plan (rigor_a_h) | measure/archive/rigor_a_h/plan.md |
+| Test strategy (rigor_a_h) | measure/archive/rigor_a_h/test-strategy.md |
+| Track metadata (rigor_a_h) | measure/archive/rigor_a_h/metadata.json |
+| Corpus manifest (rigor_a_h) | measure/archive/rigor_a_h/corpus.json |
 | Specification (domain_trust) | measure/archive/domain_trust/spec.md |
 | Implementation Plan (domain_trust) | measure/archive/domain_trust/plan.md |
 | Test strategy (domain_trust) | measure/archive/domain_trust/test-strategy.md |
