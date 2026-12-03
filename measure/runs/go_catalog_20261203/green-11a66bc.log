@@ -1,0 +1,12 @@
+MEASURE_AGENT_RESULT
+role: measure-jr-green
+status: green
+track: go_catalog_20261203
+phase: Phase 1: Normalize the public catalog
+commits: implementation 25b96c88201d3c914aa0e15b55ff8d02333005e3; plan and evidence commit follows
+tests_run: Targeted Red command `BENCH_META=1 npx vitest run tests/meta/go-catalog.test.ts --maxWorkers=1` passed. Output: `Test Files 1 passed (1); Tests 48 passed (48); Exit code 0`. Regressions `tests/meta/go-cost.test.ts`, `tests/meta/provenance-validation.test.ts`, and `schedule-tests/catalog-fetch-retry.test.ts` passed through heavy-run. `npm run test:meta:logic` passed through heavy-run; `BENCH_TRACK=change npm run test:meta:logic` passed through heavy-run. Gate logs: `measure/runs/go_catalog_20261203/green-gate-default-1.2.log` and `measure/runs/go_catalog_20261203/green-gate-change-1.2.log`. Both `GATE_PARSE` checks passed.
+files_changed: `harness/go-catalog.ts` (new), `harness/go-cost.ts`, `harness/provenance.ts`; the two gate logs; this result log
+plan_updates: Task 1.2 marked [x] with implementation SHA `25b96c8` at the end of its first line. Its Result line cites the evidence logs. Task 1.1 was left unchanged.
+known_failures: none
+handoff: Immutable phase_base_sha `c83fac6`; role_base_sha `11a66bc`. Implementation commit `25b96c88201d3c914aa0e15b55ff8d02333005e`. Focused Red output passed. No regrade, rescore, recost, export, or timer start was run. Review roles can inspect the new parser and the fetch retry refactor. The plan-evidence commit will be the final Green HEAD.
+END_MEASURE_AGENT_RESULT
