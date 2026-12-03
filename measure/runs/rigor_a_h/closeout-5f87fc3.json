@@ -1,16 +1,25 @@
 {
   "schema_version": 1,
-  "status": "inconclusive",
-  "summary": "Closeout underway; final acceptance provenance matches pre-closeout HEAD.",
+  "status": "pass",
+  "summary": "Closeout passed. Final acceptance provenance matches pre-closeout HEAD; archive checks and the post-archive test gate pass.",
   "blocking_findings": [],
   "nonblocking_findings": [],
   "evidence": ["measure/runs/rigor_a_h/final-acceptance-5f87fc3-r2.json audited_head_sha matches 5f87fc37acaecf5fef329e1b4aaf28e6c15b994c"],
-  "commands": [],
-  "changed_files": [],
+  "commands": [
+    "python3 /home/daniebo/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py closeout --repo . --track rigor_a_h: PASS",
+    "/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd /home/daniebo/Desktop/lending-desk-bench/harness && npm run test:meta:logic': PASS; Test Files 48 passed (48); Tests 570 passed (570)"
+  ],
+  "changed_files": [
+    "measure/archive/rigor_a_h/",
+    "measure/tracks.md",
+    "measure/index.md",
+    "tech-debt.md",
+    "measure/runs/rigor_a_h/"
+  ],
   "test_strategy_violations": [],
   "live_contract_violations": [],
   "prod_wiring_violations": [],
   "route_parity_violations": [],
   "retry_recommendation": "none",
-  "confidence": "medium"
+  "confidence": "high"
 }

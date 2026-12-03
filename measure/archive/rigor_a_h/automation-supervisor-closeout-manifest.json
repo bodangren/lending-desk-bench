@@ -63,8 +63,8 @@
   ],
   "artifact_cleanup": "No bulky run artifacts were deleted. The orchestrator did not identify artifacts for deletion.",
   "test_gate": {
-    "command": "heavy-run.sh project test gate after archive move",
-    "status": "not_run",
-    "reason": "The repository has no scripts/jobs/heavy-run.sh or discovered heavy-run wrapper in this project."
+    "command": "/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd /home/daniebo/Desktop/lending-desk-bench/harness && npm run test:meta:logic'",
+    "status": "pass",
+    "summary": "Test Files 48 passed (48); Tests 570 passed (570); Duration 505.82s."
   }
 }
