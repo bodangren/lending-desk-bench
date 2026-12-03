@@ -2,9 +2,11 @@
   "id": "methodology_ruler_20261203",
   "title": "Methodology ruler sentence",
   "type": "Chore",
-  "status": "in progress",
+  "status": "done",
   "created": "2026-12-03",
   "lane": "light",
   "description": "Replace an imprecise methodology sentence about the ruler.",
+  "completed": "2026-12-03",
+  "archived": "2026-12-03",
   "actual_tasks": 1
 }

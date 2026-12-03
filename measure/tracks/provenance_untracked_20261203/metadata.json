@@ -1,0 +1,10 @@
+{
+  "id": "provenance_untracked_20261203",
+  "title": "Suite hash reads tracked files only",
+  "type": "Bug",
+  "status": "in progress",
+  "created": "2026-12-03",
+  "lane": "light",
+  "description": "Hash only Git-tracked files in suite folders.",
+  "actual_tasks": 2
+}

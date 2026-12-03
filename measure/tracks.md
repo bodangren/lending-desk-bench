@@ -2,14 +2,15 @@
 
 ## Tracks in progress
 
-- [~] **Methodology ruler sentence** — Replace the imprecise sentence with the ranked-runs statement.
-  *Link: [methodology_ruler_20261203](./tracks/methodology_ruler_20261203/)*
+- [~] **Suite hash reads tracked files only**
+  *Link: [provenance_untracked_20261203](./tracks/provenance_untracked_20261203/)*
 
 ## All tracks
 
 | ID | Title | Type | Status | Created |
 |---|---|---|---|---|
-| methodology_ruler_20261203 | Methodology ruler sentence | Chore | in progress | 2026-12-03 |
+| provenance_untracked_20261203 | Suite hash reads tracked files only | Bug | in progress | 2026-12-03 |
+| methodology_ruler_20261203 | Methodology ruler sentence | Chore | completed | 2026-12-03 |
 | runs_current_4models_20261127 | Current runs for deepseek-v4.1-flash, gpt-6-luna, minimax-m3.1-flash, and claude-haiku-5-5 | Chore | shelved, waits for the Go month reset 2026-12-18 | 2026-11-27 |
 | runs_tests_track_20261127 | Tests runs for glm-5.3-flash, kimi-k2.7-code, mimo-v2.6-flash, and qwen3.8-flash | Chore | shelved, waits for the Go month reset 2026-12-18 | 2026-11-27 |
 | runs_go_new_models_20261127 | Current runs for new Go models | Chore | shelved, not done (PM 2026-11-27) | 2026-11-27 |
@@ -36,6 +37,10 @@ These items have no date and no track yet.
   - *Link: [runs_go_new_models_20261127](./tracks/runs_go_new_models_20261127/)*
 
 ## Archived Tracks
+
+- [x] **Track: Methodology ruler sentence**
+  *Link: [methodology_ruler_20261203](./archive/methodology_ruler_20261203/)*
+  *Ruler sentence corrected to describe the ranked runs regraded on the r2 tree. Closed and archived 2026-12-03 at 41bde9b7da1bf858b530e95320c03ad92761f586.*
 
 - [x] **Track: Daily publish allow-list for bugfix data and model pages**
   *Link: [publish_allow_list_20261203](./archive/publish_allow_list_20261203/)*
