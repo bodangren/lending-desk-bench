@@ -21,7 +21,8 @@ Goal: `harness/provenance.ts` hashes untracked and ignored files in the suite fo
 
 ## Phase 2
 
-- [ ] 2.1 Review A (correctness), one pass; one fix round if needed. Owner role: review-a.
+- [~] 2.1 Review A (correctness), one pass; one fix round if needed. Owner role: review-a. RA-1 fix-round Red: `23362d1`
+  - Result: Review A at `8cbca37` reported fail (RA-1 Blocker: `suiteHashes` fails open on a root nested in an ignored subfolder — `git ls-files` exits 0 empty and it returns `sha256("")` = `e3b0c442…` instead of an error; RA-2 Nit: no `currentHashes` wiring pin). The fix-round Red adds checks (l), (m), (n) to `harness/tests/meta/provenance-tracked-files.test.ts`; (l) builds the nested case with an outer `git init` repo under `os.tmpdir()` and an ignored subfolder as the root, so it does not depend on this repo's layout. Inner loop at HEAD `23362d1` through `heavy-run.sh` with `TMPDIR=/tmp/pg-green`: `Tests 2 failed | 12 passed (14)`; (l) and (m) fail because `suiteHashes` does not throw (the stated red reason, no throw); (a)-(k) pass; (n) passes as the RA-2 wiring pin. No production code edited. Log: `measure/runs/provenance_untracked_20261203/red-23362d1.log`.
 - [ ] 2.2 Close and archive. Owner role: closeout.
 
 Gate commands:

@@ -1,0 +1,48 @@
+# Red log — provenance_untracked_20261203, Phase 2 task 2.1 (Review A fix round, RA-1)
+- baseline_sha (phase_base_sha): 2075cdd
+- role_base_sha: 8cbca37
+- resulting HEAD: 23362d1 (the log's own finalize commit follows; see the block)
+- role: measure-mid-red
+- session: Red · P2 2.1 fix round · provenance_untracked
+- route: volcengine-agent-plan/glm-5.3-flash#high (guard-approved deviation for role red; ra-quota pick run_id 7602 printed opencode-go/muse-spark-1.3-contributor#high, which the PM excluded today — no Go spend)
+- Green of this phase: openai family (orchestrator)
+
+## What was added
+
+Checks (l), (m), (n) in `harness/tests/meta/provenance-tracked-files.test.ts` (the 1.1/1.3 file, extended; checks (a)-(k) and the seam contract header stay):
+
+- (l) `suiteHashes(root)` throws when `root` sits inside a Git work tree but is not its top level (`git rev-parse --show-toplevel` differs). Fixture: an outer repo built with `git init` under `os.tmpdir()`, with the suite root inside an ignored subfolder `ignored-nested/`, so the case never depends on this repository's layout. Today `git ls-files` exits 0 with an empty listing there and the function returns the empty-input hash `e3b0c442…` silently.
+- (m) `suiteHashes(root)` throws when Git lists zero tracked suite files. Fixture: a real `git init` work tree that is its own top level, suite files on disk, nothing added or committed. Today the empty listing returns `sha256("")` silently.
+- (n) `currentHashes().suite_sha256` equals `suiteHashes(<repo root>)` — the RA-2 wiring pin. It passes at HEAD; it pins the delegation contract so a future disk-walk regression in `currentHashes()` cannot pass the file.
+
+`makeFixture` gained a `commit: false` option (init and config only, no add/commit) for (m). The header contract now states the two fail-closed guards and the wiring pin. No production code was edited.
+
+## Red evidence (inner loop)
+
+Command (heavy-run wrapper only, TMPDIR outside every Git repo):
+
+`/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'set -o pipefail; cd harness && TMPDIR=/tmp/pg-green BENCH_META=1 npx vitest run tests/meta/provenance-tracked-files.test.ts --maxWorkers=1'`
+
+Result at `23362d1`: `Test Files 1 failed (1)`, `Tests 2 failed | 12 passed (14)`. heavy-run exit 0.
+
+| Check | Result | Detail |
+|---|---|---|
+| (l) nested ignored root throws | FAIL (expected red) | no throw: `expected null to be an instance of Error` — `suiteHashes` returned the empty-input hash silently (RA-1) |
+| (m) zero tracked suite files throws | FAIL (expected red) | no throw: `expected null to be an instance of Error` — `suiteHashes` returned the empty-input hash silently (RA-1) |
+| (n) currentHashes wiring pin | PASS | allowed to pass now; it pins the RA-2 contract (`currentHashes().suite_sha256` equals `suiteHashes(<repo root>)`) |
+| (a)-(k) untracked / gitignored / tracked-change / fail-closed / doctor-raw / meta-exclusion contract | PASS | unchanged |
+
+Both failures carry the stated reason in the assertion message: "must throw, never return the empty-input hash". Green closes them with the two guards: throw when `git rev-parse --show-toplevel` differs from the resolved root, and throw when Git lists zero suite files.
+
+MEASURE_AGENT_RESULT
+role: mid-red
+status: complete
+track: provenance_untracked_20261203
+phase: Phase 1 (fix round of Phase 2 task 2.1, Review A)
+commits: 23362d1 (test(provenance): suiteHashes fails closed on nested and empty listings (red)); the log and plan record commit follows this log
+tests_run: /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'set -o pipefail; cd harness && TMPDIR=/tmp/pg-green BENCH_META=1 npx vitest run tests/meta/provenance-tracked-files.test.ts --maxWorkers=1' — Tests 2 failed | 12 passed (14); (l) and (m) fail as designed (no throw), (a)-(k) pass, (n) passes as the wiring pin
+files_changed: harness/tests/meta/provenance-tracked-files.test.ts (checks l, m, n added; commit:false fixture option; header contract extended), measure/tracks/provenance_untracked_20261203/plan.md (task 2.1 [~] with Red sha and Result line), measure/runs/provenance_untracked_20261203/red-23362d1.log (this log, force-added)
+plan_updates: task 2.1 marked [~] before any edit; Red sha 23362d1 and Result line recorded under 2.1; task 2.1 stays [~] for Green and the re-review
+known_failures: (l) and (m) fail at HEAD 23362d1 because suiteHashes does not throw when the root is nested in an ignored subfolder of an outer repo (ls-files exits 0, empty listing) or when the tracked suite listing is empty — it returns sha256("") = e3b0c442… silently (RA-1, fail-open); expected failing-first red state, closed by the Green fix
+handoff: Green (openai family) implements in harness/provenance.ts suiteHashes only: (1) throw a clear Git-mentioning Error when `git rev-parse --show-toplevel` (run in root) differs from the resolved root; (2) throw when Git lists zero suite files (zero tracked suite paths, raw or after the existing exclusions — both fixtures have zero); keep the tracked-files listing, the harness/tests/meta exclusion, the IGNORED_DIRECTORIES and reference/doctor-raw.json filters and the sort order; keep currentHashes() delegating the suite part to suiteHashes (check (n) pins it). Also fix the false comment in harness/tests/meta/docs-ops-registration.test.ts:102-120 (the staged temp repo does not "hash exactly like the real one") and give the staged root a real Git listing of its suite trees, or stop the test from depending on the live suite hash; then run both gates once through heavy-run.sh with TMPDIR=/tmp/pg-green. Do not weaken (a)-(k) or (n). Do not edit the new test's contract. Dirty unrelated paths .opencode/, harness/harness/, harness/wt.txt were present at baseline and preserved; never stage them. Note for the orchestrator: measure-guard reports the Phase 1 heading carries no [checkpoint: <sha>]; run the Phase Completion Verification protocol for Phase 1 at closeout (task 2.2).
+END_MEASURE_AGENT_RESULT
