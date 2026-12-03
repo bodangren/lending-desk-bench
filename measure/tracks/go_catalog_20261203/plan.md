@@ -41,7 +41,7 @@ TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.s
   Edge cases cover a malformed envelope, duplicate ids, missing prices,
   negative or non-finite prices, unknown TTLs, unknown override conditions,
   and differing or unpaired override thresholds. Owner role: mid-red.
-- [ ] 1.2 Green: Add `harness/go-catalog.ts` with exported
+- [~] 1.2 Green: Add `harness/go-catalog.ts` with exported
   `parsePublicCatalog(rawBody: string): NormalizedGoCatalog`. Export
   `fetchPublicCatalog(fetchImpl: typeof fetch = fetch, delaysSeconds: number[] = [5, 15]): Promise<{ rawBody: string; fetchedAt: string }>`
   from `harness/go-cost.ts`. Preserve the credentialed
