@@ -1,0 +1,58 @@
+# Red log — provenance_untracked_20261203, Phase 1 task 1.1
+- baseline_sha (phase_base_sha = role_base_sha): 2075cdd
+- role: measure-mid-red
+- session: Red · P1 1.1 · provenance_untracked
+- route: volcengine-agent-plan/glm-5.3-flash#high (approved subscription deviation; PM asked for no opencode-go on these cards)
+
+## Seam chosen (Green must implement exactly this)
+
+`export function suiteHashes(root: string): string` in `harness/provenance.ts`:
+
+- `root` is an absolute path to a repository root (contains harness/, fixture/, reference/, reference-variant/, reference-change/).
+- Returns the suite_sha256 for that root, hashing ONLY Git-tracked files in the suite folders (harness/tests, fixture, reference, reference-variant, reference-change) plus harness/package.json, harness/package-lock.json, harness/playwright.config.ts, harness/vitest.config.ts. Keeps the existing exclusion (reference/doctor-raw.json) and the existing sort order. Untracked and gitignored files never move the hash.
+- Fails closed: throws a clear Error (message mentions Git) when `root` is not inside a Git work tree or Git is unavailable. Never falls back to a disk walk.
+- `currentHashes()` keeps its signature and delegates the suite part to this helper; the `--shell` CLI keeps its shape.
+
+The seam is named in the header of `harness/tests/meta/provenance-tracked-files.test.ts`.
+
+## Red evidence (inner loop)
+
+Command: `cd harness && TMPDIR=/home/daniebo/Desktop/lending-desk-bench/.tmp/red BENCH_META=1 npx vitest run tests/meta/provenance-tracked-files.test.ts --maxWorkers=1`
+
+Result at HEAD 2075cdd: `Test Files 1 failed (1)`, `Tests 6 failed (6)`. Full output: `.tmp/red/red-vitest-full.txt`.
+
+| Check | Result | Reason at HEAD |
+|---|---|---|
+| (a) stray untracked file in a suite folder leaves suite_sha256 unchanged | FAIL | SEAM MISSING: provenance.ts does not export suiteHashes(root). `rg -n "suiteHashes" harness/provenance.ts` exits 1; only export is `currentHashes` (line 36). The current disk walk (`walkFiles`) cannot be tested per-root without the seam, and it is the bug (it reads every file on disk). |
+| (b) gitignored stray file leaves suite_sha256 unchanged | FAIL | same SEAM MISSING reason |
+| (c) change to a tracked suite file moves suite_sha256 | FAIL | same SEAM MISSING reason (allowed to pass pre-fix; fails only because the seam is absent) |
+| (d) new file that Git tracks (git add) moves suite_sha256 | FAIL | same SEAM MISSING reason |
+| (e) fail closed: non-Git suite root throws a clear error | FAIL | same SEAM MISSING reason (no throw can be observed without the seam; currentHashes has no root parameter and never throws on a fixed ROOT) |
+| (f) tracked reference/doctor-raw.json stays excluded | FAIL | same SEAM MISSING reason |
+
+Underlying bug proof at HEAD (code inspection): `harness/provenance.ts` `walkFiles` uses `readdirSync` over the disk, so any stray or ignored file in the suite folders changes `hashPaths` input and moves `suite_sha256` (tech-debt.md "## 2026-11-29 bugfix_bench 6.5").
+
+Fixture notes (verified by probe before writing the tests):
+
+- Fixtures live under the repo-local `/home/daniebo/Desktop/lending-desk-bench/.tmp/red` (gitignored; /tmp is over its user quota). Nothing is written into the real suite folders.
+- Test (e) uses a `.git` gitfile pointing at a nonexistent gitdir: `git ls-files` then fails with `fatal: not a git repository: /nonexistent/provenance-red-fixture.git` and Git stops upward work-tree discovery (an empty `.git` directory does NOT stop discovery — probed and rejected).
+- Test (d) relies on `git ls-files` listing staged-uncommitted files (probed: yes).
+
+## Guard repair (Measure docs)
+
+`measure/tracks.md` track line used a shape the measure-guard parser rejects (`**Suite hash reads tracked files only**` without the `Track:` prefix), so the guard denied all non-measure edits with "no track is in progress". Repaired to the repo-canonical `- [~] **Track: Suite hash reads tracked files only** — Status: in progress (PM 2026-12-03)`; guard then reported the active track and `[~]` task 1.1 correctly. Content of the registry is unchanged.
+
+## MEASURE_AGENT_RESULT
+role: measure-mid-red
+status: partial
+baseline_sha: 2075cdd
+head: pending-commit
+track: provenance_untracked_20261203
+phase: ## Phase 1
+commits: pending
+tests_run: cd harness && TMPDIR=/home/daniebo/Desktop/lending-desk-bench/.tmp/red BENCH_META=1 npx vitest run tests/meta/provenance-tracked-files.test.ts --maxWorkers=1 — 6 failed (6), all SEAM MISSING as designed
+files_changed: harness/tests/meta/provenance-tracked-files.test.ts (new, red), measure/tracks/provenance_untracked_20261203/plan.md (result + markers), measure/tracks.md (guard-parse repair only)
+plan_updates: 1.1 [x] with test commit sha and Result line; 1.2 set [~] with the seam name
+known_failures: all 6 checks fail at HEAD 2075cdd with "SEAM MISSING: provenance.ts must export suiteHashes(root: string): string" — expected failing-first red state; Green closes them by implementing the seam
+handoff: Green (jr-green) implements exactly `export function suiteHashes(root: string): string` per the seam contract above and the test file header; wire currentHashes() to delegate the suite part; verify `npx tsx provenance.ts --shell` prints unchanged hashes on the clean tree; then run the same inner loop — all 6 checks must pass. (c) and (d) were allowed to pass pre-fix but fail at HEAD only because the seam is absent; (a), (b), (e) fail for the tracked-files-only / fail-closed contract. Dirty unrelated paths `.opencode/`, `harness/harness/`, `harness/wt.txt` were present at baseline and preserved; never stage them.
+END_MEASURE_AGENT_RESULT

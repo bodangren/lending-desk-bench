@@ -2,7 +2,7 @@
 
 ## Tracks in progress
 
-- [~] **Suite hash reads tracked files only** (PM 2026-12-03)
+- [~] **Track: Suite hash reads tracked files only** — Status: in progress (PM 2026-12-03)
   *Link: [provenance_untracked_20261203](./tracks/provenance_untracked_20261203/)*
 
 ## All tracks
