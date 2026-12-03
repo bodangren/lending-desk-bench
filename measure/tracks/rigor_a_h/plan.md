@@ -486,14 +486,18 @@ repository. Task 5.4 runs the repository checks in their place.
   - Partial result: merge `1b51938`; regrade ended with 135 ok, 6 not-ok, and 64 skipped. See `measure/runs/rigor_a_h/regrade.log`.
   - Verify result: PI_SHA and PI_RUNS match; NFR10.PASS; the FR-6 diff is empty. TRUSTED_CHECK exits 1 only on its empty-list guard: no record was TRUSTED before the regrade (plan-work before: current 0), so FR-7 holds.
   - Verify result: every class change is failing to current; no class moved to failing or new. Accepted by the orchestrator on 2026-12-03. Evidence: measure/runs/rigor_a_h/regrade.log (c287189).
-- [~] 5.3 Site export and docs. Run `python3 export-site-data.py` and
+- [x] 5.3 Site export and docs. Run `python3 export-site-data.py` and 4f2029b
   `python3 generate-model-pages.py`. Add the change, its date, and its reason
   to `README.md` and `docs/methodology.html`.
   - Owner role: jr-green (D1 approved 2026-12-03)
   - Verify: `EXPORT_CHECK` with the `ADMITTED` line of task 4.2 prints `true` and exits 0.
   - Verify: `HISTORY_SHA` prints the value that task 5.2 recorded before the merge.
   - Verify: `rg -n -i 'scenario criteri' README.md docs/methodology.html` prints at least 2 lines.
-- [ ] 5.4 Doctor. In `main`, run `cd harness && npm run test:meta:logic`,
+  - Result: the scripts live in `harness/` (`python3 harness/export-site-data.py`, `python3 harness/generate-model-pages.py`). Commit 4f2029b changed `docs/assets/data/{benchmark,bugfix,tracks}.json`, `README.md`, and `docs/methodology.html`; the model pages did not change.
+  - Result: `EXPORT_CHECK` with `ADMITTED=F.return-race,G.body-shape,E.return-retry` printed `true`, exit 0.
+  - Result: `HISTORY_SHA=df2833d79f16cfaf7fefc6890eaf9940edcfa08dc2fcc47c1c5691068f908938`, equal to the value of task 5.2.
+  - Result: `rg -n -i 'scenario criteri' README.md docs/methodology.html` printed 5 lines in the 2 files.
+- [~] 5.4 Doctor. In `main`, run `cd harness && npm run test:meta:logic`,
   `BENCH_TRACK=change npm run test:meta:logic`, and the canaries of the four
   tracks.
   - Owner role: jr-green (D1 approved 2026-12-03)
