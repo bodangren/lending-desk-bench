@@ -1,0 +1,6 @@
+MEASURE CLOSEOUT GATE SUMMARY
+Command: heavy-run.sh -c 'set -o pipefail; cd harness && BENCH_TRACK=change npm run test:meta:logic'
+Result: PASS (exit 0)
+Test Files: 49 passed (49)
+Tests: 584 passed (584)
+Duration: 404.48s

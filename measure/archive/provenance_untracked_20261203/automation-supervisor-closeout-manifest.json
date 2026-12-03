@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "track": "provenance_untracked_20261203",
+  "status": "pass",
+  "completion_date": "2026-12-04",
+  "baseline_head_sha": "1ed9fd58ae955f53efcca2544e4ac31d0a6b5ab6",
+  "review": {
+    "role": "review-a",
+    "status": "pass",
+    "audited_head_sha": "1ed9fd58ae955f53efcca2544e4ac31d0a6b5ab6",
+    "artifact": "measure/runs/provenance_untracked_20261203/review-a-1ed9fd5.json",
+    "evidence": "Review A pass 2; RA-1, RA-2, and RA-3 fixed. RA-4 recorded in tech-debt.md."
+  },
+  "acceptance": {
+    "lane": "light",
+    "final_acceptance": "not required under the light-lane exception",
+    "basis": "Orchestrator decision and canonical Closeout Standard; the track has no final-acceptance plan task."
+  },
+  "audits": [
+    {
+      "name": "A5 false-claim scan",
+      "result": "plan evidence contains no unsupported completion assertion; task results cite committed SHAs and retained evidence"
+    },
+    {
+      "name": "A6 registry note",
+      "result": "archived registry description equals metadata description"
+    },
+    {
+      "name": "A9 archived-track path scan",
+      "command": "git grep -nF 'measure/tracks/provenance_untracked_20261203/' -- ':!measure/runs/**'; rg -nF 'measure/tracks/provenance_untracked_20261203/' --glob '!measure/runs/**' .",
+      "result": "no matches before archive; no test, script, or support-file references required updates"
+    }
+  ],
+  "commands": [
+    {
+      "command": "/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'set -o pipefail; cd harness && npm run test:meta:logic'",
+      "result": "PASS; summary retained in measure/runs/provenance_untracked_20261203/closeout-gate-default.log"
+    },
+    {
+      "command": "/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'set -o pipefail; cd harness && BENCH_TRACK=change npm run test:meta:logic'",
+      "result": "PASS; summary retained in measure/runs/provenance_untracked_20261203/closeout-gate-change.log"
+    },
+    {
+      "command": "python3 /home/daniebo/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py closeout --repo . --track provenance_untracked_20261203 --runner /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh",
+      "result": "PASS after archive commit; recorded in closeout log"
+    }
+  ],
+  "commits": {
+    "audited_head": "1ed9fd58ae955f53efcca2544e4ac31d0a6b5ab6",
+    "phase_1_checkpoint": "fad2211c80f8713018c74e123f280a762a2359b1",
+    "track_work": ["795589c", "79d1153", "1ed9fd5"]
+  },
+  "retained_evidence": [
+    "measure/runs/provenance_untracked_20261203/review-a-1ed9fd5.json",
+    "measure/runs/provenance_untracked_20261203/review-a-1ed9fd5.log",
+    "measure/runs/provenance_untracked_20261203/closeout-gate-default.log",
+    "measure/runs/provenance_untracked_20261203/closeout-gate-change.log"
+  ],
+  "artifact_cleanup": {
+    "deleted": [],
+    "reason": "No bulky artifacts were explicitly identified for deletion."
+  },
+  "push": "pending"
+}

@@ -543,3 +543,9 @@ Source: `measure/runs/harness_audit/review-a-23cd701.json`.
 ## 2026-12-03 — doctor.ts ignores candidates under a git-ignored TMPDIR
 
 `doctor.ts` scans zero files and reports a clean result when `TMPDIR` is inside a git-ignored path. It must fail closed.
+
+## 2026-12-04 — suiteHashes top-level work-tree guard lacks an isolated test
+
+`harness/tests/meta/provenance-tracked-files.test.ts` check (l) trips the zero-listing guard as well as the top-level work-tree guard. It does not isolate the top-level guard in `suiteHashes` (`harness/provenance.ts`).
+
+Fix: add a test with a nested root whose suite files the outer repository tracks, and assert the top-level guard error. Source: `measure/runs/provenance_untracked_20261203/review-a-1ed9fd5.json` (RA-4).

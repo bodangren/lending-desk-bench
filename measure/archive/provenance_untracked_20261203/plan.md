@@ -2,7 +2,7 @@
 
 Goal: `harness/provenance.ts` hashes untracked and ignored files in the suite folders because `walkFiles` reads the disk. A stray file changes `suite_sha256` and marks every run stale. Fix: hash only the files Git tracks in those folders. Source: `tech-debt.md` entry "## 2026-11-29 bugfix_bench 6.5".
 
-## Phase 1
+## Phase 1 [checkpoint: fad2211]
 
 - [x] 1.1 Red: tests that fail before the fix. (a) A stray untracked file in a suite folder leaves `suite_sha256` unchanged. (b) A stray file that `.gitignore` matches leaves it unchanged. (c) A change to a tracked suite file moves it. (d) A new file that Git tracks moves it. Use a temporary Git repo fixture; never write into the real suite folders. Owner role: mid-red. `5d4b423`
   - Result: 6/6 checks fail at HEAD 2075cdd — the red command reports `Tests 6 failed (6)` in `harness/tests/meta/provenance-tracked-files.test.ts`. (a), (b), (e) fail for the tracked-files-only / fail-closed contract (unobservable without the seam); (c), (d) may pass pre-fix but fail here only because the seam is absent; (f) pins the `reference/doctor-raw.json` exclusion. Log: `measure/runs/provenance_untracked_20261203/red-2075cdd.log`. Seam for Green: `export function suiteHashes(root: string): string` in `harness/provenance.ts` (contract in the test file header and in the log).
@@ -21,11 +21,12 @@ Goal: `harness/provenance.ts` hashes untracked and ignored files in the suite fo
 
 ## Phase 2
 
-- [~] 2.1 Review A (correctness), one pass; one fix round if needed. Owner role: review-a. RA-1 fix-round Red: `23362d1`
+- [x] 2.1 Review A (correctness), one pass; one fix round if needed. Owner role: review-a. RA-1 fix-round Red: `23362d1`. Review A pass 2: `1ed9fd5`
+  - Result: Review A pass 2 at `1ed9fd5` passed. RA-1, RA-2, and RA-3 are fixed. Evidence: `measure/runs/provenance_untracked_20261203/review-a-1ed9fd5.json`.
   - Result: Review A at `8cbca37` reported fail (RA-1 Blocker: `suiteHashes` fails open on a root nested in an ignored subfolder — `git ls-files` exits 0 empty and it returns `sha256("")` = `e3b0c442…` instead of an error; RA-2 Nit: no `currentHashes` wiring pin). The fix-round Red adds checks (l), (m), (n) to `harness/tests/meta/provenance-tracked-files.test.ts`; (l) builds the nested case with an outer `git init` repo under `os.tmpdir()` and an ignored subfolder as the root, so it does not depend on this repo's layout. Inner loop at HEAD `23362d1` through `heavy-run.sh` with `TMPDIR=/tmp/pg-green`: `Tests 2 failed | 12 passed (14)`; (l) and (m) fail because `suiteHashes` does not throw (the stated red reason, no throw); (a)-(k) pass; (n) passes as the RA-2 wiring pin. No production code edited. Log: `measure/runs/provenance_untracked_20261203/red-23362d1.log`.
   - Result: Green commit `795589c` adds the Git-root and empty-listing guards, gives F7 temporary repos tracked suite fixtures, and adds `b9655dd` to the closed tech-debt note. Focused tests and both gates passed; logs: `green-focused-2.1.log`, `green-executor-route-2.1.log`, `green-gate-default-2.1.log`, and `green-gate-change-2.1.log`. The suite hash remains `e5aa28eeb122dbae506ec6721e9a9969ec0f7b85d54fe00e19d35ea309ca159f`. The pre-regrade freshness check found the stored runs stale after the runner hash changed; log: `green-freshness-2.1.log`. The orchestrator authorized one regrade.
   - Result: Regrade-all ended `ok=140 not-ok=1 skipped=64`. `b-minimax-m3-1-flash-2026w43-r1` failed once with grade.sh exit 4, then passed its isolated retry with `warn=4`; both ark1128p trials passed with `warn=2`. The final freshness check found 138 TRUSTED records. No record was missing from either the 130-record reference list or the earlier 138-record list. All 36 current `warn=0` doctor lines matched a prior `warn=0` result for the same run. Ranked totals diff against `8cbca37` was empty. Evidence: `regrade-ra1.log`, `trusted-check-ra1-final.log`, `trusted-after-ra1-final.txt`, `export-ra1.log`, and `totals-diff-ra1.log`. Export and evidence commit: `79d1153`.
-- [ ] 2.2 Close and archive. Owner role: closeout.
+- [x] 2.2 Close and archive. Owner role: closeout. `fad2211`
 
 Gate commands:
 
