@@ -1,0 +1,25 @@
+{
+  "id": "go_catalog_20261203",
+  "title": "Refresh the OpenCode Go catalog from the public models endpoint",
+  "description": "Use the public Go models endpoint as the price source, pin a dated catalog snapshot to each new run, preserve historical prices, and re-scope the shelved run cards.",
+  "type": "Chore",
+  "status": "pending",
+  "created": "2026-12-03",
+  "estimated_tasks": 6,
+  "actual_tasks": null,
+  "author_model": "openai/gpt-6-luna",
+  "lane": "light",
+  "source": {
+    "method": "Replace the hand-kept Go price source with the public models endpoint. Preserve historical run economics and schedule no model runs.",
+    "evidence": "PM scope dated 2026-12-03; public endpoint read on 2026-12-04.",
+    "dependencies": [],
+    "related_tracks": [
+      "go_catalog_w43"
+    ],
+    "scope": [
+      "Fixture-backed catalog contract tests",
+      "Dated catalog snapshots per run and run-specific recosting",
+      "Re-scope the three shelved Go run cards against the live list"
+    ]
+  }
+}
