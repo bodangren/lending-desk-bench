@@ -1,0 +1,12 @@
+MEASURE_AGENT_RESULT
+role: measure-mid-red
+status: red
+track: go_catalog_20261203
+phase: Phase 1: Normalize the public catalog
+commits: f614ce3cfbe3ad44f6a4b2b6896d076dd6311456 (corrected Red test); the plan update and this log sit in the commit that follows it
+tests_run: RED_TEST_COMMAND: TMPDIR=/tmp/pg-green heavy-run.sh -c "cd harness && BENCH_META=1 npx vitest run tests/meta/go-catalog.test.ts --maxWorkers=1" (exit 1). RED: every parsePublicCatalog case fails with "Cannot find module '/go-catalog' imported from harness/tests/meta/go-catalog.test.ts" (missing module harness/go-catalog.ts); every fetchPublicCatalog case fails with "harness/go-cost.ts does not export fetchPublicCatalog: expected 'undefined' to be 'function'" (missing export). GUARD: "go-catalog fixture precondition > holds every required shape by id" and "fetchCatalogIds credential guard > carries the bearer header and reads response.json()" pass. The review findings of Green are fixed in the test: the valid-catalog case asserts the single cost.multipliers log line for deepseek-v4.1-flash, the grok-4.7 tier maps cache read 1 from the override, the claude-haiku-5-5 tier maps the paired 100000 override with cache write 0.625, the frozen-table path resolves to harness/go-pricing.json, and the 1e999 cases keep the gt and price keys so the bodies hold literal non-finite numbers.
+files_changed: harness/tests/meta/go-catalog.test.ts (corrected), measure/tracks/go_catalog_20261203/plan.md (task 1.1 SHA and retry result), measure/runs/go_catalog_20261203/red-ab7536d.log (new)
+plan_updates: task 1.1 stays [x], its first line ends with the backticked new SHA, and a second indented Result line cites this log; task 1.2 stays [~]
+known_failures: harness/tests/meta/go-catalog.test.ts fails by design until task 1.2 Green adds harness/go-catalog.ts with parsePublicCatalog and harness/go-cost.ts with fetchPublicCatalog
+handoff: task 1.2 Green may restart from commit f614ce3. The pinned contract is unchanged from the first Red log except for the corrected expectations: every valid parse logs exactly one "go-catalog: ignoring cost.multipliers for model=deepseek-v4.1-flash" line, a tier holds the override's own rates (grok-4.7 tier cache read 1; claude-haiku-5-5 tier at 100000 with input 0.5, output 2.5, cache read 0.05, cache write 0.625), and a non-finite threshold or price arrives as a literal 1e999 JSON number. No question for the user.
+END_MEASURE_AGENT_RESULT
