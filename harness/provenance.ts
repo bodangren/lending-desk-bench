@@ -59,6 +59,7 @@ export function suiteHashes(root: string): string {
   const trackedPaths = result.stdout
     .split("\0")
     .filter(Boolean)
+    .filter((path) => !path.startsWith("harness/tests/meta/"))
     .filter((path) => !path.split("/").some((part) => IGNORED_DIRECTORIES.has(part)))
     .filter((path) => path !== "reference/doctor-raw.json");
   return hashPaths(trackedPaths, root);
