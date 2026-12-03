@@ -48,7 +48,12 @@
   "commits": {
     "audited_head": "1ed9fd58ae955f53efcca2544e4ac31d0a6b5ab6",
     "phase_1_checkpoint": "fad2211c80f8713018c74e123f280a762a2359b1",
-    "track_work": ["795589c", "79d1153", "1ed9fd5"]
+    "track_work": [
+      "795589c",
+      "79d1153",
+      "1ed9fd5"
+    ],
+    "closeout_archive": "8c4d16ea212f0834353e5849338a528a2190d497"
   },
   "retained_evidence": [
     "measure/runs/provenance_untracked_20261203/review-a-1ed9fd5.json",
