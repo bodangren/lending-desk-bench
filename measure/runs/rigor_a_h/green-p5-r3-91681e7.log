@@ -1,0 +1,10 @@
+MEASURE_AGENT_RESULT
+status: complete
+task: 5.7
+role_base_sha: 91681e7
+commits: 5f6f844 (start 5.7), cfb352b (public wording and debt record), follow-up (5.7 [x] SHA and result log)
+EXPORT_CHECK: true (exit 0)
+README.md and docs/methodology.html: sentence replaced with "Every build-track score on the board uses the scenario criteria."
+tech-debt.md: entry "## 2026-12-03 rigor_a_h EXPORT_CHECK" added (F2 accepted by the orchestrator)
+no regrade, no export, no code change
+END_MEASURE_AGENT_RESULT
