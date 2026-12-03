@@ -17,10 +17,18 @@
 // - currentHashes() keeps its signature and delegates the suite part to this
 //   helper, so the CLI (`provenance.ts --shell`) keeps its shape.
 //
-// Red state (HEAD 2075cdd): the export does not exist, so every check below
-// fails with "SEAM MISSING". (a), (b) and (e) pin the tracked-files-only and
-// fail-closed contract that the current disk walk violates; (c) and (d) pin
-// the moves-when-tracked-content-changes contract.
+// Task 1.3 addition (track provenance_untracked_20261203): grading runs only
+// tests/unit, tests/api and the e2e tests (harness/grade.sh); it never runs
+// tests/meta. So the suite hash must leave `harness/tests/meta` out entirely:
+// a new or changed tracked file under harness/tests/meta never moves the hash
+// (checks (g), (h)), while a change under harness/tests/unit, harness/tests/api
+// or harness/tests/e2e moves it (checks (i), (j), (k)). Checks (a), (b), (c)
+// and (d) act on `fixture/` files, which stay in the suite hash across 1.4, so
+// they keep testing the untracked / tracked-changes contract.
+//
+// Red state (role_base_sha 8f32d12, after Green 39f4176): the seam exists, so
+// (a)-(f) and (i)-(k) pass; (g) and (h) fail because harness/tests/meta is
+// still hashed — that is the stated red reason, closed by the 1.4 fix.
 import { mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { spawnSync } from "node:child_process";
@@ -42,7 +50,16 @@ function requireSeam(): SuiteHashes {
 // the fixtures never leak into git status.
 const RED_TMP = resolve(import.meta.dirname, "../../../.tmp/red");
 
-const SUITE_FOLDERS = ["harness/tests/meta", "fixture", "reference", "reference-variant", "reference-change"];
+const SUITE_FOLDERS = [
+  "harness/tests/meta",
+  "harness/tests/unit",
+  "harness/tests/api",
+  "harness/tests/e2e",
+  "fixture",
+  "reference",
+  "reference-variant",
+  "reference-change",
+];
 
 function git(root: string, args: string[]): void {
   const result = spawnSync("git", args, { cwd: root, encoding: "utf8" });
@@ -58,6 +75,9 @@ function makeFixture(name: string, options: { git?: boolean } = {}): string {
   const root = resolve(RED_TMP, `${name}-${Date.now()}-${process.pid}-${fixtureCounter++}`);
   for (const folder of SUITE_FOLDERS) mkdirSync(resolve(root, folder), { recursive: true });
   writeFileSync(resolve(root, "harness/tests/meta/one.test.ts"), "export const one = 1;\n");
+  writeFileSync(resolve(root, "harness/tests/unit/one.unit.test.ts"), "export const unitOne = 1;\n");
+  writeFileSync(resolve(root, "harness/tests/api/one.api.test.ts"), "export const apiOne = 1;\n");
+  writeFileSync(resolve(root, "harness/tests/e2e/one.e2e.spec.ts"), "export const e2eOne = 1;\n");
   writeFileSync(resolve(root, "harness/package.json"), '{"name":"red-fixture"}\n');
   writeFileSync(resolve(root, "harness/package-lock.json"), "{}\n");
   writeFileSync(resolve(root, "harness/playwright.config.ts"), "export default {};\n");
@@ -88,7 +108,7 @@ describe("provenance: suite hash reads tracked files only", () => {
     try {
       const suiteHashes = requireSeam();
       const before = suiteHashes(root);
-      writeFileSync(resolve(root, "harness/tests/meta/stray-scratch.ts"), "// scratch, never git added\n");
+      writeFileSync(resolve(root, "fixture/stray-scratch.ts"), "// scratch, never git added\n");
       expect(suiteHashes(root), "an untracked stray file must not move suite_sha256").toBe(before);
     } finally {
       rmSync(root, { recursive: true, force: true });
@@ -100,7 +120,7 @@ describe("provenance: suite hash reads tracked files only", () => {
     try {
       const suiteHashes = requireSeam();
       const before = suiteHashes(root);
-      writeFileSync(resolve(root, "harness/tests/meta/stray.scratch"), "ignored scratch\n");
+      writeFileSync(resolve(root, "fixture/stray.scratch"), "ignored scratch\n");
       expect(suiteHashes(root), "a gitignored stray file must not move suite_sha256").toBe(before);
     } finally {
       rmSync(root, { recursive: true, force: true });
@@ -112,7 +132,7 @@ describe("provenance: suite hash reads tracked files only", () => {
     try {
       const suiteHashes = requireSeam();
       const before = suiteHashes(root);
-      writeFileSync(resolve(root, "harness/tests/meta/one.test.ts"), "export const one = 2;\n");
+      writeFileSync(resolve(root, "fixture/data.json"), '{"kept":false}\n');
       expect(suiteHashes(root), "editing a tracked suite file must move suite_sha256").not.toBe(before);
     } finally {
       rmSync(root, { recursive: true, force: true });
@@ -124,8 +144,8 @@ describe("provenance: suite hash reads tracked files only", () => {
     try {
       const suiteHashes = requireSeam();
       const before = suiteHashes(root);
-      writeFileSync(resolve(root, "harness/tests/meta/two.test.ts"), "export const two = 2;\n");
-      git(root, ["add", "harness/tests/meta/two.test.ts"]);
+      writeFileSync(resolve(root, "fixture/new-data.json"), '{"new":true}\n');
+      git(root, ["add", "fixture/new-data.json"]);
       expect(suiteHashes(root), "a git-added new suite file must move suite_sha256").not.toBe(before);
     } finally {
       rmSync(root, { recursive: true, force: true });
@@ -157,6 +177,67 @@ describe("provenance: suite hash reads tracked files only", () => {
       const before = suiteHashes(root);
       writeFileSync(resolve(root, "reference/doctor-raw.json"), '{"raw":false}\n');
       expect(suiteHashes(root), "the reference/doctor-raw.json exclusion must survive the Git-based listing").toBe(before);
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
+  });
+
+  it("(g) a new tracked file under harness/tests/meta leaves suite_sha256 unchanged", () => {
+    const root = makeFixture("g");
+    try {
+      const suiteHashes = requireSeam();
+      const before = suiteHashes(root);
+      writeFileSync(resolve(root, "harness/tests/meta/new-meta.test.ts"), "export const metaTwo = 2;\n");
+      git(root, ["add", "harness/tests/meta/new-meta.test.ts"]);
+      expect(suiteHashes(root), "a new tracked meta file must not move suite_sha256 (grading never runs tests/meta)").toBe(before);
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
+  });
+
+  it("(h) a change to a tracked file under harness/tests/meta leaves suite_sha256 unchanged", () => {
+    const root = makeFixture("h");
+    try {
+      const suiteHashes = requireSeam();
+      const before = suiteHashes(root);
+      writeFileSync(resolve(root, "harness/tests/meta/one.test.ts"), "export const one = 2;\n");
+      expect(suiteHashes(root), "a change to a tracked meta file must not move suite_sha256 (grading never runs tests/meta)").toBe(before);
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
+  });
+
+  it("(i) a change to a tracked file under harness/tests/unit moves suite_sha256", () => {
+    const root = makeFixture("i");
+    try {
+      const suiteHashes = requireSeam();
+      const before = suiteHashes(root);
+      writeFileSync(resolve(root, "harness/tests/unit/one.unit.test.ts"), "export const unitOne = 2;\n");
+      expect(suiteHashes(root), "a change to a tracked unit file must move suite_sha256").not.toBe(before);
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
+  });
+
+  it("(j) a change to a tracked file under harness/tests/api moves suite_sha256", () => {
+    const root = makeFixture("j");
+    try {
+      const suiteHashes = requireSeam();
+      const before = suiteHashes(root);
+      writeFileSync(resolve(root, "harness/tests/api/one.api.test.ts"), "export const apiOne = 2;\n");
+      expect(suiteHashes(root), "a change to a tracked api file must move suite_sha256").not.toBe(before);
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
+  });
+
+  it("(k) a change to a tracked file under harness/tests/e2e moves suite_sha256", () => {
+    const root = makeFixture("k");
+    try {
+      const suiteHashes = requireSeam();
+      const before = suiteHashes(root);
+      writeFileSync(resolve(root, "harness/tests/e2e/one.e2e.spec.ts"), "export const e2eOne = 2;\n");
+      expect(suiteHashes(root), "a change to a tracked e2e file must move suite_sha256").not.toBe(before);
     } finally {
       rmSync(root, { recursive: true, force: true });
     }
