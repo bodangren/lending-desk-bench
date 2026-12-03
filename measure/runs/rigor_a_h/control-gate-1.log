@@ -1,0 +1,11 @@
+[sensitivity-F.return-race] running control-sensitivity-f-return-race-0-mx0ywmkt-37047a
+[sensitivity-F.return-race] PASS -> runs/control-sensitivity-f-return-race-0-mx0ywmkt-37047a/artifacts/control-verification.json
+[sensitivity-G.body-shape] running control-sensitivity-g-body-shape-1-mx0yziyv-f0d499
+[sensitivity-G.body-shape] PASS -> runs/control-sensitivity-g-body-shape-1-mx0yziyv-f0d499/artifacts/control-verification.json
+[sensitivity-D.history-rows] running control-sensitivity-d-history-rows-2-mx0z21l0-5202b3
+[sensitivity-D.history-rows] PASS -> runs/control-sensitivity-d-history-rows-2-mx0z21l0-5202b3/artifacts/control-verification.json
+[sensitivity-C.current-store] running control-sensitivity-c-current-store-3-mx0z4ioz-67bcf6
+[sensitivity-C.current-store] PASS -> runs/control-sensitivity-c-current-store-3-mx0z4ioz-67bcf6/artifacts/control-verification.json
+[sensitivity-E.return-retry] running control-sensitivity-e-return-retry-4-mx0z760b-229908
+[sensitivity-E.return-retry] PASS -> runs/control-sensitivity-e-return-retry-4-mx0z760b-229908/artifacts/control-verification.json
+summary -> runs/control-batch-mx0ywmkt-5fa3b3/artifacts/verify-controls-summary.json

@@ -1,0 +1,14 @@
+MEASURE_AGENT_RESULT
+role: phase-acceptance
+status: complete
+track: rigor_a_h
+phase: ## Phase 6: Frontier decision
+commits: none
+tests_run: Exact task 6.1 rg Verify (exit 0, one line); jq frontier and domain table checks (pass); status checker (exit 0). No test suites, canaries, regrades, or model runs.
+files_changed: measure/runs/rigor_a_h/phase-acceptance-p6-c6f9848.json, measure/runs/rigor_a_h/phase-acceptance-p6-c6f9848.log
+plan_updates: none
+known_failures: none for Phase 6; F1 [Nit] separate presentation record not available.
+handoff: PASS on c6f9848 for the Phase 6 decision only; retry_recommendation none. D2 option b is the PM no-spend decision. This does not establish earlier implementation coverage on current HEAD or resolve final-acceptance F2/F3.
+END_MEASURE_AGENT_RESULT
+RESULT: PASS
+superseded_by: measure/runs/rigor_a_h/phase-acceptance-p6-5f87fc3.json (HEAD moved from c6f9848 to 5f87fc3)

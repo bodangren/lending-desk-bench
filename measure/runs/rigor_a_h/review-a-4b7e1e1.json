@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "role": "review-a",
+  "track": "rigor_a_h",
+  "phase": "Phase 3: Implement (Green)",
+  "baseline_sha": "4b7e1e11555b4f451c8cc5c979d688367681d8cc",
+  "phase_base_sha": "725db8b4d81e883bc2ac082869b6ae9622c3e9e3",
+  "role_base_sha": "4b7e1e11555b4f451c8cc5c979d688367681d8cc",
+  "audited_head_sha": "4b7e1e11555b4f451c8cc5c979d688367681d8cc",
+  "status": "fail",
+  "summary": "All 40 targeted tests pass. The original parser, diagnostic-id, report-path, and exception reproductions are fixed. The race settlement still imposes an unstated page state. The sweep report and grade identity checks still disagree with their contracts.",
+  "blocking_findings": [
+    "RA-3 [Blocker] review-a: harness/tests/e2e/scenarios.spec.ts:35-49 — the original pending Return label no longer counts as settled. The replacement counts any visible combobox as success, including an optimistic checkout form before the request settles. It also requires exactly one desk to show a checkout form. A correct loser can render the stated error while its detail page refreshes to the current available state. Spec exclusion 11 does not require the loser to hide that form. An in-memory execution of the actual outcome function returned settled=2, success=2, rejected=1 for two refreshed desks with exactly one visible error. It also returned settled=2, success=2, rejected=0 for two optimistic forms. Both cases fail the new assertion. Wait for both return operations to finish without requiring a particular post-rejection form. Check exactly one visible error and the final store state. The plan's full-snapshot claim should match the fields that the test actually compares.",
+    "RA-5 [Blocker] review-a: harness/corpus-sweep.ts:327-335,361-379 — missing scenario verdicts now fail, and a qualifying partial corpus exits 1 and prints verdict=fail. The saved report still holds two conflicting verdicts: gate.verdict=fail and lines[] containing SWEEP.GATE verdict=pass. An in-memory execution of the current CLI reproduced both values for a four-entry manifest with three qualifying grades. Also, the production identity guard accepts the literal string $4 only because the fake runner writes its shell placeholder inside single quotes (corpus-sweep-cli.test.ts:85-89). A grade with run_id=$4 exits 0 and counts as a successful sweep row, despite not identifying that diagnostic run. Write the exact diagnostic identity in the fake runner; require that exact identity in production. Generate one final verdict for stdout and the saved report. Test both report fields and reject the literal placeholder."
+  ],
+  "nonblocking_findings": [
+    "RA-15 [Nit] review-a: harness/tests/meta/scenario-parser.test.ts:17 — bundled Chromium remains the browser for the meta test. The orchestrator accepted this item for later. The host has Chromium and all nine parser tests pass."
+  ],
+  "evidence": [
+    "HEAD at entry and after testing is 4b7e1e11555b4f451c8cc5c979d688367681d8cc. Previous audited HEAD 4e15cfcba3b7ef790b04990296a523268460393b and immutable phase base 725db8b4d81e883bc2ac082869b6ae9622c3e9e3 resolve. The seven-file remediation diff passes git diff --check.",
+    "RA-2 withdrawn: the actual parser regression tests for contiguous split Chen Weiming and visible aria-hidden status pass. The nine-case parser suite passes, including the prior three cases and hidden-text guards.",
+    "RA-3: the original error-plus-pending-label fixture now returns settled=1. The extracted actual outcome function fails the two alternate state fixtures described in the remaining finding.",
+    "RA-4 withdrawn: the CLI integration diagnostic-id, fresh-artifact, and read-only-corpus tests pass. The independent in-memory runner receives sweep-a as argv[4]; a fresh C.renders failure overrides the seeded stale raw and prefixed results and appears in SWEEP.REPRO. The cwd is harness.",
+    "RA-5: the missing-scenario fixture exits 1 with SWEEP.SKIP reason=missing result F.return-race and no graded row. A qualifying partial manifest exits 1 and prints verdict=fail. The independent in-memory report reproduces the inconsistent stored gate line and literal-placeholder identity acceptance.",
+    "RA-12 withdrawn: the isolated-report integration case passes. The in-memory CLI writes to the supplied SWEEP_REPORT_DIR and leaves the simulated real report unchanged. The worktree reports directory was empty before and after the targeted test run.",
+    "RA-13 withdrawn: scenario-criteria.test.ts now requires status=exception exactly for H.loading and P.hydration-clean. The actual registry check passes.",
+    "RA-14 withdrawn: the two initial detail visits now wait for the visible Available and On loan status, respectively, as well as their headings. The catalogue checks remain intact.",
+    "RA-15 is an accepted nonblocking item. No change in this round.",
+    "The four-file targeted command exits 0: 4 files, 40 tests passed. The CLI suite has 14 passing cases, the scenario registry eight, the parser nine, and the sweep summarizer nine.",
+    "The two recorded remediation canaries have valid=true, total=100, and all five scenario results true. Both sensitivity-F.return-race control reports show calibration_passed=true. Green gate part 1 has 17 passes. Parts 2 and 3 each have 532 passes and exactly the agreed go-cost failure.",
+    "The earlier accepted A2, 34 allow-list pairs, control exceptions, bug-registry pairs, and Playwright configuration do not change in this remediation. This review does not reopen them.",
+    "The remaining findings are in lines changed to remediate prior blockers RA-3 and RA-5. They are not late findings outside the remediation scope. No new blocker outside those lines is raised."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git log --oneline 4e15cfc..HEAD; git diff --stat 4e15cfc..HEAD; git diff --check 4e15cfc..HEAD",
+    "flock -n /home/daniebo/Desktop/lending-desk-bench/.tmp/weekly-cron.lock true && /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd /home/daniebo/Desktop/lending-desk-bench-rigor/harness && TMPDIR=/home/daniebo/Desktop/lending-desk-bench-rigor/.tmp/tmp BENCH_META=1 npx vitest run tests/meta/scenario-criteria.test.ts tests/meta/corpus-sweep.test.ts tests/meta/scenario-parser.test.ts tests/meta/corpus-sweep-cli.test.ts --maxWorkers=1' — PASS 40/40",
+    "Node in-memory execution of the transpiled current corpus-sweep CLI with a fake filesystem, runner and synthetic completion metric — missing scenario and stale artifact reproductions fixed; partial report lines and placeholder identity reproduce RA-5.",
+    "Node in-memory execution of the actual extracted race outcomes function with plain pending, optimistic pending and refreshed loser fixtures — plain pending no longer settles; the latter two are incorrectly counted as two successes.",
+    "Python read-only inspection of two remediation canary records, two control summaries and three Green gate logs — agrees with the recorded evidence."
+  ],
+  "changed_files": [
+    "harness/corpus-sweep.ts",
+    "harness/tests/e2e/_scenario.ts",
+    "harness/tests/e2e/scenarios.spec.ts",
+    "harness/tests/meta/corpus-sweep-cli.test.ts",
+    "harness/tests/meta/scenario-criteria.test.ts",
+    "harness/tests/meta/scenario-parser.test.ts",
+    "measure/tracks/rigor_a_h/plan.md"
+  ],
+  "test_strategy_violations": [
+    "RA-3: spec exclusion 11 and scenario strategy section 5.1 require the stated error and final store state, not a particular form on the rejected desk.",
+    "RA-5: FR-4, FR-5 and strategy section 8 require one consistent report verdict and a grade that belongs to the diagnostic run."
+  ],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "retry_implementation",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis":"correctness","score":3,"evidence":"The diagnostic id and missing-scenario fixes work, but corpus-sweep.ts:361-379 writes contradictory partial verdicts."},
+    {"axis":"test_meaning","score":3,"evidence":"All 40 tests pass, but the CLI fake runner writes the literal $4 identity and the partial case checks stdout only."},
+    {"axis":"scope_discipline","score":5,"evidence":"The seven-file diff restricts changes to the reviewed scenario, sweep, meta tests, and plan."},
+    {"axis":"evidence_quality","score":4,"evidence":"The two canary records and both race-control reports confirm the reported outcomes, but the final report line is not tested."}
+  ]
+}

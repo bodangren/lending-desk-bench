@@ -1,0 +1,12 @@
+MEASURE_AGENT_RESULT
+role: measure-jr-green
+status: pass
+track: rigor_a_h
+phase: Phase 3: Implement (Green)
+commits: implementation dec6a35; plan evidence 4e15cfc; main board sync 8073253
+tests_run: targeted Red remediation command exits 0 with Test Files 4 passed (4) and Tests 26 passed (26). Two CANARY build reference runs each score valid=true total=100 with G.body-shape and all four browser scenario ids passed. Control gate 1 passes 2 of 2 for the five new controls; control gate 2 passes the same five plus sensitivity-P.searchparams-async. Green gate part 1 exits 0 with Tests 17 passed (17); parts 2 and 3 exit 1 with Test Files 1 failed | 45 passed (46), Tests 1 failed | 518 passed (519), the only failure tests/meta/go-cost.test.ts, the agreed exception. STATUS_CHECK=pass blocked=9 open=1.
+files_changed: harness/tests/e2e/_scenario.ts; harness/tests/e2e/scenarios.spec.ts; harness/tests/sensitivity-controls.ts; harness/corpus-sweep.ts; measure/tracks/rigor_a_h/plan.md. No Red test or fixture was edited.
+plan_updates: Review A remediation group under 3.7 holds one record for each RA item with its SHA, the two gate summaries, the two canary results and the three Green-gate summaries. RA-8 is recorded as a future task with no code change. Task 1.2 has 0ec436b on its first line and cites grade-time-unpaired.log. The ratio explanation under 3.5 states 19.69% above base and 9.69 percentage points over the old budget. Task 3.7 cites dec6a35. Task 3.8 is the only [~] task.
+known_failures: tests/meta/go-cost.test.ts is the agreed Green-gate exception. The H.loading and P.hydration-clean control exceptions and the runner-hash change remain recorded from earlier rounds; this round changed no control-repairs.json, Red test or fixture.
+handoff: Review A remediation complete. RA-1 captures the prepared loan; RA-2 parses visible split tokens and skips hidden rows; RA-3 compares the full snapshot and waits for both desks; RA-4 and RA-5 repair the sweep CLI; RA-6 removes the C.current-store allowance; RA-8 is a future task; RA-9 waits for initial states; RA-10 and RA-11 are corrected records. Red owned RA-7. phase_base_sha=725db8b4d81e883bc2ac082869b6ae9622c3e9e3; role_base_sha=74a19ab0d88ec83d474b1304d51e1710748f016f; final Green HEAD=4e15cfc; main board sync 8073253. Task 3.8 remains for the adversarial role.
+END_MEASURE_AGENT_RESULT

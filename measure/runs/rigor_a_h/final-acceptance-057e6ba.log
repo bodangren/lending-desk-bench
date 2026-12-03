@@ -1,0 +1,12 @@
+MEASURE_AGENT_RESULT
+role: final-acceptance
+status: complete
+track: rigor_a_h
+phase: track review
+commits: none
+tests_run: status checker (0 incomplete phases); FR-6 diff empty; EXPORT_CHECK equivalent true; HISTORY_SHA matches; gate variables unset; doctor and regrade logs inspected, no reruns.
+files_changed: measure/runs/rigor_a_h/final-acceptance-057e6ba.json, final-acceptance-057e6ba.log
+plan_updates: none
+known_failures: four missing phase acceptance results; later commits not covered; configured gates unset; exact FR-7 checks failed; six regrade attempts not-ok contradict the docs claim.
+handoff: Final acceptance FAIL. Do not archive. Obtain required phase results and configured gate proof, and align FR-7 and docs with observed outcomes. The preservation claim holds for zero prior TRUSTED records; all 58 class changes are favorable. Retry audit after remediation.
+END_MEASURE_AGENT_RESULT

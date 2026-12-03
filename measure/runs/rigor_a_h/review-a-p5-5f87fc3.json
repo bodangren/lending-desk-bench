@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "role": "review-a",
+  "track": "rigor_a_h",
+  "phase": "## Phase 5: Activate, generate docs, and doctor",
+  "baseline_sha": "5f87fc37acaecf5fef329e1b4aaf28e6c15b994c",
+  "phase_base_sha": "76b4738d76916d8fe7ea37f2b99eb9a91aff085b",
+  "role_base_sha": "5f87fc37acaecf5fef329e1b4aaf28e6c15b994c",
+  "audited_head_sha": "5f87fc37acaecf5fef329e1b4aaf28e6c15b994c",
+  "status": "pass",
+  "summary": "The revised public sentence agrees with every ranked build row. F1 is closed. The third remediation round introduces no blocking defect.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "F3 [Nit] review-a: docs/methodology.html:268 still says that all weeks share one ruler. This older fixture-revision note does not account for the Pi history, which lacks the scenario criteria. Limit the comparison claim to the ranked series. Route this late finding to tech debt.",
+    "F4 [Nit] review-a: measure/runs/rigor_a_h/green-p5-r3-91681e7.log lacks the required role, track, phase, tests_run, files_changed, plan_updates, known_failures and handoff fields. The log records the result, and the independent checks confirm it. Route this record-format finding to tech debt."
+  ],
+  "evidence": [
+    "Entry and exit HEAD equal 5f87fc37acaecf5fef329e1b4aaf28e6c15b994c. The prior audit supplies the exact phase base, 76b4738d76916d8fe7ea37f2b99eb9a91aff085b. The phase diff has 526 paths.",
+    "F1 withdrawn: README.md:71 and docs/methodology.html:131 now refer only to build scores on the board. Independent parsing finds 12 ranked models, 24 arm rows and 12 top-level rows. Each has an OpenCode executor and Boolean results for F.return-race, G.body-shape and E.return-retry. No top-level result or executor disagrees with both arms.",
+    "Every one of the 30 history objects lacks the three admitted keys. The published history note explicitly excludes Pi rows from the leaderboard.",
+    "The exact EXPORT_CHECK from test-strategy.md prints true and exits 0. An in-memory fixture with an empty ranked model list prints false and exits 1 (A4).",
+    "The search of README.md, SCORING.md and docs/**/*.html finds no remaining claim that all stored records received the scenario regrade. The older methodology claim about a common ruler is F3.",
+    "Plan task 5.7 cites cfb352b, which changes both public sentences and the debt record. The scenario-criteria search returns six lines. The search for 'every stored' in the two documents returns no match. The accepted adversarial F2 is recorded in tech-debt.md:530-532.",
+    "F2 remains withdrawn from the earlier Review A result. The phase diff still includes the six unrelated track closeouts and their attributed changes. See review-a-p5-91681e7.json and plan task 5.5.",
+    "The exact 91681e7..5f87fc3 tree diff has five paths and no application code, test code, exported data, strategy, spec or score change. git diff --check reports no issue. No changed TypeScript export requires a graph refresh.",
+    "The exact 76b4738..5f87fc3 diff is empty for the scenario registry, scenario and sweep tests and fixtures, API tests, browser tests, sensitivity controls, sweep implementation, scoring formula, verification tools and Playwright configuration. The three changed files under harness/tests belong to the frozen skills and skill pin tracks. The phase 2-4 evidence remains applicable.",
+    "The exact HISTORY_SHA program produces df2833d79f16cfaf7fefc6890eaf9940edcfa08dc2fcc47c1c5691068f908938, equal to regrade.log:6. The exact NFR10_VERIFY prints NFR10.PASS and exits 0.",
+    "Regrade, retry and doctor evidence is byte-identical to the preceding audit. regrade-retry.log:251, :278 and :281 record both successful retries and MISSED_IDS=none. The prior independent provenance and Pi digest checks remain applicable.",
+    "The plan records the TRUSTED_CHECK exit of 1 and the dated exception in FR-7 and AC-8. D1 is approved and D2 is option b in spec.md. doctor.log:57-64 and :85-91 record both passing suites. doctor.log:119, :130, :141, :152 and :163 record all five valid canaries with total 100.",
+    "No new suite or canary ran, as directed. No new bare-digit assertion or unsupported suite-pass claim occurs in task 5.7."
+  ],
+  "commands": [
+    "git rev-parse HEAD 76b4738 91681e7 5f87fc3; git status --short; git diff --stat 76b4738..5f87fc3; git log --oneline 76b4738..5f87fc3",
+    "git diff 91681e7..5f87fc3; git diff --check 91681e7..5f87fc3; git diff --name-only 91681e7..5f87fc3",
+    "git diff --name-status 76b4738..5f87fc3 -- harness/tests harness/corpus-sweep.ts harness/grade.sh harness/playwright.config.ts harness/bugfix/registry.ts reference reference-change reference-variant fixture",
+    "git diff --name-status 76b4738..5f87fc3 -- harness/tests/criteria.ts harness/tests/meta/scenario-criteria.test.ts harness/tests/meta/scenario-parser.test.ts harness/tests/meta/corpus-sweep.test.ts harness/tests/meta/corpus-sweep-cli.test.ts harness/tests/meta/fixtures/scenario-criteria harness/tests/meta/fixtures/corpus-sweep harness/tests/api harness/tests/e2e harness/tests/sensitivity-controls.ts harness/corpus-sweep.ts harness/score-calculation.ts harness/verify-controls.ts harness/verify-bugs.ts harness/playwright.config.ts",
+    "git diff --name-only 0ec436b..5f87fc3 -- harness/score-calculation.ts",
+    "python3: extract the exact jq EXPORT_CHECK from test-strategy.md, run it against benchmark.json and an in-memory fixture with models=[]",
+    "python3: independently enumerate ranked and history objects, verify executors and admitted Boolean keys, and compare top-level results with arm results",
+    "python3: extract and run the exact HISTORY_SHA jq program and the NFR10_VERIFY body",
+    "rg -n -i 'scenario criteri' README.md docs/methodology.html; rg -n -i 'every stored' README.md docs/methodology.html; rg -n -i 'regrad|scenario.?criteri' README.md SCORING.md docs --glob '*.html' --glob 'README.md' --glob 'SCORING.md'",
+    "rg -n labeled regrade and doctor results; git diff --name-only 91681e7..5f87fc3 -- docs/assets/data measure/runs/rigor_a_h/regrade.log measure/runs/rigor_a_h/regrade-retry.log measure/runs/rigor_a_h/doctor.log measure/tracks/rigor_a_h/test-strategy.md measure/tracks/rigor_a_h/spec.md; git rev-parse HEAD"
+  ],
+  "changed_files": [
+    "README.md",
+    "docs/methodology.html",
+    "measure/runs/rigor_a_h/green-p5-r3-91681e7.log",
+    "measure/tracks/rigor_a_h/plan.md",
+    "tech-debt.md"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis": "correctness", "score": 5, "evidence": "The independent export check verifies all 36 ranked objects against README.md:71 and docs/methodology.html:131."},
+    {"axis": "test_meaning", "score": 4, "evidence": "EXPORT_CHECK rejects an empty board, but the debt entry records its weaker top-level field checks."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "The 91681e7..5f87fc3 diff changes only the two public sentences and their associated records."},
+    {"axis": "evidence_quality", "score": 4, "evidence": "The direct checks and unchanged doctor evidence support task 5.7, but its Green log lacks required fields."}
+  ]
+}

@@ -1,0 +1,67 @@
+Phase 5 report-only adversarial audit. Verdict: FAIL.
+Route: openai/gpt-6.2-sol#high
+Audited HEAD: c6f9848e00cd3fa9b3f594f3fd77f8f639137979
+Phase base: 76b4738d76916d8fe7ea37f2b99eb9a91aff085b
+Role base: c6f9848e00cd3fa9b3f594f3fd77f8f639137979
+
+Findings:
+F1 [Blocker] adversarial-testing: NFR10_VERIFY at test-strategy.md:134 accepts timestamps more than 24 hours apart when the later timestamp occurs first in the log. The fixture .tmp/adv-p5/reversed.log contains 2026-12-04T06:00:01+07:00 followed by 2026-12-03T06:00:00+07:00. The exact check prints NFR10.PASS and exits 0. A negative timedelta satisfies the upper bound. Require a nonnegative duration below 24 hours. The actual recorded regrade passes the correct chronological check.
+F2 [Nit] adversarial-testing: EXPORT_CHECK at test-strategy.md:123 checks the nested arms but not the published top-level ranked model fields. In .tmp/adv-p5/top-level-missing.json and top-level-non-opencode.json, the exact check prints true and exits 0. The second fixture changes the executor that docs/models/longcat-2.5.html:128 displays. The actual export has all three ids and the correct executor in both representations. Add a consistency check for the top-level fields.
+
+Evidence:
+Entry and exit HEAD: c6f9848e00cd3fa9b3f594f3fd77f8f639137979. Phase base: 76b4738d76916d8fe7ea37f2b99eb9a91aff085b. No commits or production edits.
+The benchmark export, strategy, regrade log, retry log and doctor log each match the audited commit byte for byte.
+The requested broad diff of harness/tests and harness/corpus-sweep.ts is not empty. It adds arm-b-frozen-skills.test.ts and skill-pins.test.ts and changes opencode-run-fixtures.ts for other tracks. No scenario test, registry, sensitivity control, scenario meta test or sweep file changed. The Playwright configuration, grade script, score formula and reference trees also have no diff.
+adversarial-17425a0.json records 10 valid passing overlays. adversarial-76b4738.json records 12 valid passing overlays with all admitted criteria true. The scenario-specific evidence remains applicable. This is not a fresh canary run.
+All 24 ranked arms and all 12 top-level ranked model records are OpenCode records with F.return-race, G.body-shape and E.return-retry. None of the 19 history arms holds an admitted id. The exact EXPORT_CHECK exits 0 on the unmodified copy.
+EXPORT_CHECK prints false and exits 1 for a missing admitted id in a ranked arm, a Pi executor in a ranked arm, an admitted id in history, and an empty ranked list.
+HISTORY_SHA on the export is df2833d79f16cfaf7fefc6890eaf9940edcfa08dc2fcc47c1c5691068f908938. It matches the pre-merge digest in regrade.log:6.
+HISTORY_SHA changes to f01a6c791a9430f05959232a45fc70a2f5b46ec0eb4372e467baabeee44f1ece when one history result changes. It changes to 923557370b17feeee249ddb367cc282d431be0a2a625aabb24ab4d1c8a703c3e when one history run id changes.
+HISTORY_SHA exits 1 for empty history. EXPORT_CHECK alone returns true on empty history, but the mandatory subsequent HISTORY_SHA rejects that input.
+NFR10_VERIFY exits 1 for one CLEAR line, a Sunday pair, a chronological pair exactly 24 hours apart, a chronological pair 24 hours and one second apart, and three CLEAR lines. It exits 0 for a valid chronological pair and for the copied actual regrade log.
+NFR10_VERIFY exits 0 for the reversed pair that is 24 hours and one second apart. This contradicts the specified boundary. The real regrade log timestamps are 2026-12-03T06:36:08+07:00 and 2026-12-03T10:57:45+07:00, in order.
+The retry IDs match all six original REGRADE_NOT_OK_IDS in regrade.log:6636. Every retry reports valid=true and rc=0; each corresponding score.json has the exact run_id and Boolean valid=true.
+Retry scores: a-beam-free-2026w46-r1=90.4; b-beam-free-2026w46-r3=97.7; bf-a-glm-5-3-flash-2026w46-r1=100; bf-b-mimo-v2-6-flash-2026w46-r1=100; ch-b-mimo-v2-6-flash-2026w46-r1=100; tt-a-beam-free-2026w46-r1=96.3.
+doctor.log:57-64 and 85-91 record 48 files, 570 tests and rc=0 for both meta suites. Lines 118-163 record five valid canaries at 100. The audit did not rerun them.
+A4: The Phase 5 scope contains no markers-consistent gate. Empty ranked input and empty history fail their respective checks. A7: No banned-term exclusion filter changed in this phase. A5: The Phase 5 plan contains no all-checks-pass formula; the doctor exit lines support its recorded test results.
+The build-graph executable is outside the allowed command list. The phase probes exercise the documented jq and Python commands directly. Build-graph checkpoint: no-report-warranted.
+Probe inputs and exact command results are in .tmp/adv-p5/; probe-results.json records every exit and stdout. The temporary benchmark copy was restored to its original bytes. Its SHA-256 matches the real benchmark: b34528f0be539bd6a35027bf35af0630ee3b2ed211012d61be59c7ef9c346b1f.
+
+Probe results:
+export-good exit=0 expected=0 stdout='true'
+history-good exit=0 expected=0 stdout='HISTORY_SHA=df2833d79f16cfaf7fefc6890eaf9940edcfa08dc2fcc47c1c5691068f908938'
+export-missing-admitted exit=1 expected=1 stdout='false'
+export-non-opencode exit=1 expected=1 stdout='false'
+export-history-admitted exit=1 expected=1 stdout='false'
+history-result-change exit=0 expected=0 stdout='HISTORY_SHA=f01a6c791a9430f05959232a45fc70a2f5b46ec0eb4372e467baabeee44f1ece'
+history-run-change exit=0 expected=0 stdout='HISTORY_SHA=923557370b17feeee249ddb367cc282d431be0a2a625aabb24ab4d1c8a703c3e'
+export-empty-ranked exit=1 expected=1 stdout='false'
+history-empty exit=1 expected=1 stdout=''
+export-empty-history exit=0 expected=0 stdout='true'
+export-top-level-missing exit=0 expected=1 stdout='true'
+export-top-level-non-opencode exit=0 expected=1 stdout='true'
+nfr10-good exit=0 expected=0 stdout='NFR10.PASS'
+nfr10-one exit=1 expected=1 stdout=''
+nfr10-sunday exit=1 expected=1 stdout=''
+nfr10-exact24 exit=1 expected=1 stdout=''
+nfr10-over24 exit=1 expected=1 stdout=''
+nfr10-reversed exit=0 expected=1 stdout='NFR10.PASS'
+nfr10-three exit=1 expected=1 stdout=''
+nfr10-actual exit=0 expected=0 stdout='NFR10.PASS'
+
+Reproduction: Use the fixture indicated by the finding in .tmp/adv-p5/. For F1, execute the Python body at test-strategy.md:131-136 with reversed.log as the argument. For F2, execute the jq command at line 123 with ADMITTED=F.return-race,G.body-shape,E.return-retry and the named JSON fixture as the input path.
+
+MEASURE_AGENT_RESULT
+role: adversarial-testing
+status: complete
+track: rigor_a_h
+phase: Phase 5: Activate, generate docs, and doctor
+commits: none
+tests_run: Exact EXPORT_CHECK, HISTORY_SHA and NFR10_VERIFY on temporary copies; actual export and six retry artifacts checked. NFR10_VERIFY failed one boundary case.
+files_changed: measure/runs/rigor_a_h/adversarial-p5-c6f9848.json; measure/runs/rigor_a_h/adversarial-p5-c6f9848.log; temporary probes under .tmp/adv-p5/
+plan_updates: none
+known_failures: F1 NFR10_VERIFY accepts a reversed interval over 24 hours; F2 EXPORT_CHECK omits the top-level ranked model fields.
+handoff: Audit verdict fail. retry_recommendation=retry_implementation. Route F1 to the owner of the documented check; F2 is nonblocking. Actual regrade and export pass. No production change or new canary ran.
+END_MEASURE_AGENT_RESULT
+
+RESULT: FAIL

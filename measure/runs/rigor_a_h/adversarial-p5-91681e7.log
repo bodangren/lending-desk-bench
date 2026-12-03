@@ -1,0 +1,12 @@
+MEASURE_AGENT_RESULT
+role: adversarial-testing
+status: blocked
+track: rigor_a_h
+phase: ## Phase 5: Activate, generate docs, and doctor
+commits: none
+tests_run: Exact NFR10_VERIFY passes all required cases; EXPORT_CHECK passes actual and rejects original bad fixtures, but accepts new malformed top-level fixtures; history SHA matches; both Ark trial scores valid and absent from docs
+files_changed: measure/runs/rigor_a_h/adversarial-p5-91681e7.json, measure/runs/rigor_a_h/adversarial-p5-91681e7.log; temporary probes .tmp/adv-p5/r2/
+plan_updates: none
+known_failures: F2 residual nit: EXPORT_CHECK accepts absent top-level executor or results and inconsistent duplicate result maps
+handoff: retry_recommendation=escalate_human. Round 2 limit. Question: Accept the actual verified export and record F2 as debt (default), or authorize a third remediation round to require top-level fields and primary-arm equality? No production defect is present in the audited export.
+END_MEASURE_AGENT_RESULT

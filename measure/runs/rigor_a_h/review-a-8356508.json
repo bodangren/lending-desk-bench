@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "role": "review-a",
+  "track": "rigor_a_h",
+  "phase": "Phase 3: Implement (Green)",
+  "baseline_sha": "83565081d1090750050630f01f4c2a89389cb9ff",
+  "phase_base_sha": "725db8b4d81e883bc2ac082869b6ae9622c3e9e3",
+  "role_base_sha": "83565081d1090750050630f01f4c2a89389cb9ff",
+  "audited_head_sha": "83565081d1090750050630f01f4c2a89389cb9ff",
+  "status": "fail",
+  "summary": "RA-5 is fixed, and all 42 targeted meta tests pass. RA-3 no longer imposes a particular form on the losing desk. It still permits the criterion to finish before both request bodies finish.",
+  "blocking_findings": [
+    "RA-3 [Blocker] review-a: harness/tests/e2e/scenarios.spec.ts:31-49 — the new waitForResponse calls wait for POST response headers, not request completion. The installed Playwright API documentation at playwright-core/types/types.d.ts:21840-21843 distinguishes the response event from requestfinished. The actual test callback passed a fixture with two received headers, one visible stated error, the correct store state, and one response body still pending. It called Response.finished zero times. A later second error can therefore escape the exactly-one-error check. Wait for both matching POST responses to finish and for their return operations to leave the pending state, without requiring a checkout form. Then assert the visible error count and final store fields. This is the remaining part of RA-3, not a new finding outside the remediation."
+  ],
+  "nonblocking_findings": [],
+  "evidence": [
+    "HEAD at entry and after the checks is 83565081d1090750050630f01f4c2a89389cb9ff. Prior audited HEAD 4b7e1e11555b4f451c8cc5c979d688367681d8cc and phase base 725db8b4d81e883bc2ac082869b6ae9622c3e9e3 resolve. The four-file remediation diff passes git diff --check.",
+    "RA-5 withdrawn: corpus-sweep.ts:329-333 requires score.valid=true and score.run_id equal to the exact diagnostic id. The fake runner now writes the expanded argument, and the literal-placeholder negative case passes independent review testing.",
+    "RA-5 withdrawn: corpus-sweep.ts:364-370 updates both summary.gate.verdict and summary.lines before it prints the lines and writes summary. The regression test for a qualifying partial corpus compares stdout with the saved gate line and checks the saved gate object. It passes.",
+    "RA-3 fairness fix verified: the actual test callback passes the refreshed-loser fixture with one visible error and zero combobox reads. Two optimistic forms with no error and two visible errors fail. No particular post-rejection form is required.",
+    "RA-3 exact store checks verified: the callback fails on a changed loan id set, an incorrect prepared-loan return time, and a changed earlier loan return time. It checks only these fields as plan.md:302 now states.",
+    "RA-3 remaining request-completion defect reproduced by executing the actual transpiled test callback with mock pages and store. Output: {\"criterionPassed\":true,\"headersReceived\":2,\"finishedCalls\":0,\"secondResponseBodyPending\":true}. A second fixture independently returns passed=true with pending=[false,true]. Playwright documents that Response.finished waits for the body to finish.",
+    "The four-file targeted test run exits 0: 4 files passed, 42 tests passed. The CLI suite has 16 passing cases, including both new RA-5 regressions.",
+    "Both recorded reference canary grades, r3e and r3f, are valid with total=100 and all five scenario ids true. Both recorded sensitivity-F.return-race control summaries have passed=true and calibration_passed=true.",
+    "Green gate part 1 has 17 passes. Parts 2 and 3 each have 534 passes and one agreed go-cost failure. The plan records the earlier port-collision canary attempts separately.",
+    "No new outside-scope finding is raised. The remaining race defect is in the changed settlement lines. Earlier accepted decisions and exceptions remain unchanged."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git log --oneline 4b7e1e1..HEAD; git diff --stat 4b7e1e1..HEAD; git diff --check 4b7e1e1..HEAD",
+    "flock -n /home/daniebo/Desktop/lending-desk-bench/.tmp/weekly-cron.lock true && /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd /home/daniebo/Desktop/lending-desk-bench-rigor/harness && TMPDIR=/home/daniebo/Desktop/lending-desk-bench-rigor/.tmp/tmp BENCH_META=1 npx vitest run tests/meta/scenario-criteria.test.ts tests/meta/corpus-sweep.test.ts tests/meta/scenario-parser.test.ts tests/meta/corpus-sweep-cli.test.ts --maxWorkers=1' — PASS 42/42",
+    "Node TypeScript transpilation and in-memory execution of the actual F.return-race callback with mock pages and store — refreshed loser passes; missing or duplicate error, changed id set, wrong return time, and changed earlier return time fail; unfinished response body incorrectly passes",
+    "Read installed Playwright API documentation, playwright-core/types/types.d.ts:21840-21843 and 22170-22173 — response headers and request completion are separate events",
+    "Python read-only inspection of two reference canary scores and results, two sensitivity control summaries and three Green gate logs — matches the plan"
+  ],
+  "changed_files": [
+    "harness/corpus-sweep.ts",
+    "harness/tests/e2e/scenarios.spec.ts",
+    "harness/tests/meta/corpus-sweep-cli.test.ts",
+    "measure/tracks/rigor_a_h/plan.md"
+  ],
+  "test_strategy_violations": [
+    "RA-3: the interleaving check does not ensure that both requests finish before it counts exactly one visible error."
+  ],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "escalate_human",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis":"correctness","score":4,"evidence":"RA-5 is fixed and the race permits a refreshed loser, but the in-memory callback passes with an unfinished response."},
+    {"axis":"test_meaning","score":4,"evidence":"The 42 meta tests pass and both RA-5 regressions exercise the actual CLI; the race has no request-completion regression."},
+    {"axis":"scope_discipline","score":5,"evidence":"The four-file diff concerns only the remaining findings and plan evidence."},
+    {"axis":"evidence_quality","score":4,"evidence":"Both canaries and both race controls pass in the recorded reports, but those grades do not demonstrate the late-response case."}
+  ]
+}

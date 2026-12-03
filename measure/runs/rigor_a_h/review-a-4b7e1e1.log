@@ -1,0 +1,12 @@
+MEASURE_AGENT_RESULT
+role: review-a
+status: blocked
+track: rigor_a_h
+phase: Phase 3: Implement (Green)
+commits: none
+tests_run: Four targeted meta files, 40 tests passed. Read-only report comparisons pass. In-memory race and CLI cases reproduce remaining RA-3 and RA-5 defects.
+files_changed: measure/runs/rigor_a_h/review-a-4b7e1e1.json and measure/runs/rigor_a_h/review-a-4b7e1e1.log
+plan_updates: none
+known_failures: RA-3 and RA-5 remain blocking in the remediation lines. RA-15 remains an accepted nit. Existing agreed exceptions remain.
+handoff: RA-2, RA-4, RA-12, RA-13 and RA-14 are fixed. Route remaining blockers under the round-limit contract. The sweep report must not store conflicting verdicts; the race must not reject a correct refreshed loser.
+END_MEASURE_AGENT_RESULT

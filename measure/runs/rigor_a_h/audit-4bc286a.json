@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "status": "fail",
+  "summary": "The audit found stale evidence, one false completed-task claim, a blocked-track status defect, and missing scope gates.",
+  "blocking_findings": [
+    "B1: rigor_a_h/spec.md:145 claims 426 stored error.tsx files. The tree has 427 candidate files. The count reaches 426 only after excluding canary-build-2026w43-1792868000. The exclusion is undefined.",
+    "B2: domain_trust/plan.md:56-61 marks task 1.2 complete with SHA 22f1a0d. That commit omits measure/runs/domain_trust/strategy.log. The plan says the orchestrator committed both artifacts.",
+    "B3: status lists both target tracks as closeout candidates. rigor_a_h has 21 blocked tasks. domain_trust has 13 blocked tasks. This is anti-pattern A12.",
+    "B4: domain_trust has no Pi-record hash gate. PATH_CHECK inspects Git paths only. runs/ is ignored. The plan cannot prove byte identity for legacy Pi records.",
+    "B5: rigor_a_h plan task 3.3 checks only two generic SCORING.md lines. It does not check the scenario admission rule required by FR-6 and AC-10.",
+    "B6: domain_trust plan task 3.3 checks only three domain-trust mentions. It does not check the methodology contents required by FR-6 and AC-6.",
+    "B7: rigor_a_h NFR-6 requires a median grade-time threshold. The plan gives no exact command or output format for calculating the median."
+  ],
+  "nonblocking_findings": [
+    "The baseline and HEAD are both 4bc286af868147d6473744edb5860319b7c41828.",
+    "The three required interphase commands passed. Their status output exposes the A12 closeout-candidate defect.",
+    "Both plans use only [x], [~], and [b]. Every [b] task has deferred:<owner>. Neither plan has a legacy [ ] marker.",
+    "The A1-A10 scan found no A6 registry overstatement text. The A5 scan found no false PASS=...FAIL=0 phrase. B2 remains a plan evidence defect.",
+    "A13 was appended for ignored-artifact hash blind spots. It covers scope checks that miss protected records under ignored paths.",
+    "No target-track production file changed from the baseline. The scoring file is unchanged from both 4bc286a and e449c63.",
+    "No sentence exceeded 25 words in the scanned new Markdown prose after excluding tables, commands, code, and quotations.",
+    "The fixture specification has 54 checkbox markers. corpus.json and preview.json match the required counts."
+  ],
+  "evidence": [
+    "corpus.json counts: runs=49, stored_saturated=22, stored_saturated_models=10, opencode_runs=8, pi_runs=41.",
+    "preview.json counts: models=14, runs=34, cells=112; verdicts safe=49, unoptimized=14, risk=32, unproven=17.",
+    "harness/score-calculation.ts defines AXIS_WEIGHTS as completion 0.55, adversarial 0.2, adherence 0.15, and quality 0.1.",
+    "harness/score-calculation.ts defines SATURATED_WEIGHT as 0.25.",
+    "The fixture specification contains 54 checkbox markers.",
+    "The rigor corpus has 21 unique models and 10 stored-saturated models, matching the specification claims.",
+    "Commit 07b4df8 exists and contains the files claimed by rigor_a_h task 1.1 and domain_trust task 1.1.",
+    "Commit 22f1a0d exists and contains domain_trust/test-strategy.md, but not measure/runs/domain_trust/strategy.log.",
+    "The strategy log exists on disk and is ignored by .gitignore:11 through the runs/ pattern.",
+    "The tree has 427 runs/*/candidate/app/items/error.tsx files. It has 426 after excluding the named canary directory.",
+    "The tree has 95 Pi provenance records. The current audit cannot prove byte identity without a before-and-after hash artifact.",
+    "The status command lists domain_trust and rigor_a_h as closeout candidates despite their blocked task counts.",
+    "The current Git diff from baseline is empty before this audit artifact. The audit changed only its result files and the appended A13 catalog entry."
+  ],
+  "commands": [
+    "python3 ~/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py status --repo . -> PASS, exit 0; output lists closeout_candidates: domain_trust and rigor_a_h",
+    "python3 ~/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --repo . --role strategy --track rigor_a_h --log-file measure/runs/rigor_a_h/strategy.log -> PASS, exit 0",
+    "python3 ~/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --repo . --role strategy --track domain_trust --log-file measure/runs/domain_trust/strategy.log -> PASS, exit 0",
+    "jq -c '.counts, (.runs|length), ([.runs[]|select(.stored_saturated)]|length), ([.runs[]|select(.executor==\"opencode\")]|length), ([.runs[]|select(.executor==\"pi\")]|length)' measure/tracks/rigor_a_h/corpus.json -> PASS; 49, 22, 8, 41",
+    "jq -c '(.models|length), ([.models[].runs|length]|add), ([.models[].runs[]]|length)' measure/tracks/domain_trust/preview.json -> PASS; 14, 34, 34",
+    "jq -r '[.models[].cells[] | .verdict] | sort | group_by(.)[] | {verdict: .[0], count:length}' measure/tracks/domain_trust/preview.json -> PASS; safe=49, unoptimized=14, risk=32, unproven=17",
+    "rg -o '\\[[ xX]\\]' fixture/measure/tracks/lending_desk/spec.md | wc -l -> PASS; 54",
+    "git diff --name-only 4bc286a..HEAD; git diff 4bc286a -- harness/score-calculation.ts; git diff e449c63 -- harness/score-calculation.ts -> PASS; empty before audit artifacts",
+    "git grep -n -E 'PASS=[0-9]+.*FAIL=0|all checks pass|all tests pass|API-key encryption.*resolved|encryption.*resolved|completely fixed|fully solved|all (checks |tests )?pass' -- measure/tracks/rigor_a_h/plan.md measure/tracks/domain_trust/plan.md measure/tracks.md -> PASS; no matches",
+    "find runs -path '*/candidate/app/items/error.tsx' -type f | wc -l; find runs -path '*/candidate/app/items/error.tsx' ! -path '*/canary-build-2026w43-1792868000/*' -type f | wc -l -> FAIL for reproducible spec evidence; 427 then 426",
+    "python3 marker and SHA audit script -> PASS for marker vocabulary and commit existence; FAIL for the claimed strategy.log artifact in 22f1a0d",
+    "python3 prose sentence-length audit script -> PASS; no sentence exceeded 25 words under the stated exclusions"
+  ],
+  "changed_files": [
+    "measure/runs/rigor_a_h/audit-4bc286a.json",
+    "measure/runs/rigor_a_h/audit-4bc286a.log",
+    "measure/anti-patterns.md"
+  ],
+  "test_strategy_violations": [
+    "B4: domain_trust does not define a Pi-record hash check, so its scope gate cannot detect changes to ignored runs/ artifacts.",
+    "B5: rigor_a_h does not test the SCORING.md admission rule required by FR-6 and AC-10.",
+    "B6: domain_trust does not test the required methodology contents for FR-6 and AC-6.",
+    "B7: rigor_a_h does not define the command or output format for its median grade-time check."
+  ],
+  "live_contract_violations": [
+    "B1: rigor_a_h contains an evidence count that is not reproducible from the stated scope.",
+    "B2: domain_trust task 1.2 claims that SHA 22f1a0d contains an ignored strategy log that the commit does not contain.",
+    "B3: the status checker exposes blocked target tracks as closeout candidates."
+  ],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "retry_audit",
+  "confidence": "high"
+}

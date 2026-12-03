@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "status": "fail",
+  "summary": "The setup audit found a stale numeric claim and an A6 registry overstatement.",
+  "blocking_findings": [
+    "B1: spec.md Evidence E4 claims 426 stored error.tsx files without defining stored scope. The current tree has 801 total, 797 under runs, and 427 candidate trees. The count reaches 426 only after excluding canary-build-2026w43-1792868000. No file uses router.refresh or unstable_retry, but the claim is not reproducible without that exclusion.",
+    "B2: measure/tracks.md marks bugfix_bench, tests_bench, and change_bench complete. Their track directories are untracked and absent from e449c63. This is anti-pattern A6 registry overstatement."
+  ],
+  "nonblocking_findings": [
+    "N1: AC-8 requires OpenCode records to be current, but spec.md does not define current. The plan names TRUSTED output without binding that term to AC-8.",
+    "N2: NFR-10 requires execution outside the weekly cron window, but it defines no window duration or recorded check.",
+    "N3: FR-7 requires site export rows, but plan task 5.3 verifies only the export summary count and documentation text."
+  ],
+  "evidence": [
+    "Baseline and HEAD are both e449c633fc94bde7cd154bfe156f0de54852d768.",
+    "The plan has 22 tasks: 0 [x], 1 [~], and 21 [b]. It has no legacy [ ] marker. Every blocked task has deferred:<owner> in its task block. No completed task lacks a commit SHA because no task is complete.",
+    "The A5 false-claim scan found no PASS=...FAIL=0 or all checks pass text in plan.md. The A6 regex scan found no matching marketing phrase in measure/tracks.md, but the untracked complete rows still trigger A6.",
+    "corpus.json has 49 runs, 22 saturated runs, and 10 saturated models. All 49 referenced candidate trees and publishable records exist. The saturated model list matches the spec list.",
+    "The completion weight calculation gives 47.25 before activation and 52.25 after five default-weight criteria. AXIS_WEIGHTS is completion 0.55, adversarial 0.20, adherence 0.15, and quality 0.10.",
+    "git diff e449c63 -- harness/score-calculation.ts is empty. The plan forbids model calls, new model runs, and writes to corpus runs. It requires a PI_SHA comparison for legacy Pi records.",
+    "No prose sentence exceeded 25 words after excluding code, commands, tables, and quoted output."
+  ],
+  "commands": [
+    "python3 ~/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py status --repo . -> exit 0",
+    "python3 ~/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --repo . --role strategy --track rigor_a_h --log-file measure/runs/rigor_a_h/strategy.log -> exit 0",
+    "jq -c '.counts' measure/tracks/rigor_a_h/corpus.json -> {\"runs\":49,\"stored_saturated\":22,\"stored_saturated_models\":10,\"opencode_runs\":8,\"pi_runs\":41}",
+    "git diff e449c63 -- harness/score-calculation.ts -> empty diff",
+    "find . -type f -name error.tsx | wc -l -> 801",
+    "find runs -type f -name error.tsx | wc -l -> 797",
+    "find runs -path '*/candidate/app/items/error.tsx' -type f | wc -l -> 427",
+    "find runs -path '*/candidate/app/items/error.tsx' ! -path '*/canary-build-2026w43-1792868000/*' -type f | wc -l -> 426"
+  ],
+  "changed_files": [
+    "measure/runs/rigor_a_h/audit-e449c63.json",
+    "measure/runs/rigor_a_h/audit-e449c63.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "retry_audit",
+  "confidence": "high"
+}

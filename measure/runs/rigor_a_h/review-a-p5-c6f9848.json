@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "role": "review-a",
+  "track": "rigor_a_h",
+  "phase": "## Phase 5: Activate, generate docs, and doctor",
+  "baseline_sha": "c6f9848e00cd3fa9b3f594f3fd77f8f639137979",
+  "phase_base_sha": "76b4738d76916d8fe7ea37f2b99eb9a91aff085b",
+  "role_base_sha": "c6f9848e00cd3fa9b3f594f3fd77f8f639137979",
+  "audited_head_sha": "c6f9848e00cd3fa9b3f594f3fd77f8f639137979",
+  "status": "fail",
+  "summary": "The admitted test code and published ranking pass the scoped checks. Two gradeable OpenCode trial records did not receive the regrade that FR-7 and the public documentation claim.",
+  "blocking_findings": [
+    "F1 [Blocker] review-a: Task 5.2 omits two gradeable OpenCode build runs: a-doubao-seed-evolving-ark1128p-r1 and a-glm-5-3-flash-ark1128p-r1. Both have executor.kind=opencode, valid=true, rankable=true, and publishable=true, but neither has any admitted criterion. The regrade log lists only ISO-week runs. The Ark plan excludes trials from the export, not from FR-7. README.md:71 and docs/methodology.html:131 incorrectly claim that every stored OpenCode run was regraded. Regrade the two gradeable trials without publishing them, or record an authorized exclusion from FR-7. Correct both documentation statements to describe the actual regrade scope, including the non-gradeable skips."
+  ],
+  "nonblocking_findings": [
+    "F2 [Nit] review-a: plan.md:511 omits earlier main-track changes in the full 76b4738..c6f9848 range. SCORING.md changed at 0fcb707 only for the bugfix archive link. README.md also changed at cbe83e6 and 0fcb707. The Vitest, incremental batch, daily pick, Go cost and publication changes are not part of the scenario activation. The exact test-code comparison establishes the relevant coverage without this incomplete attribution."
+  ],
+  "evidence": [
+    "Entry and final HEAD both equal c6f9848e00cd3fa9b3f594f3fd77f8f639137979. The exact phase base is 76b4738d76916d8fe7ea37f2b99eb9a91aff085b. All 523 changed paths have log attribution; 28 are rigor evidence or shared paths, and 495 belong to other work.",
+    "The merge 1b51938 has 76b4738 as an ancestor through its rigor parent. The exact tree diff to HEAD changes no scenario criterion, assertion, control, sweep, bug registry, reference tree, or model-visible fixture. The SCORING.md scenario section is identical.",
+    "The only net changes under harness/tests are meta/arm-b-frozen-skills.test.ts (6948db1, 96b527b), meta/skill-pins.test.ts (d8c153b, 415d970), and meta/opencode-run-fixtures.ts (6c047f2). The fixture change only supplies a skill-pin file to the executor test environment. The go-cost test was touched at 252e437 but has no net tree change from 76b4738. The earlier Review A passes at 17425a0 and 76b4738 therefore retain their scenario assertion and admission evidence.",
+    "The diff from 0ec436b to c6f9848 for harness/score-calculation.ts is empty. No exported TypeScript symbol changes in the scoped Phase 5 work, so no graph refresh was necessary. Read-only source searches establish the regrade and export scope.",
+    "Commit 4f2029b adds the scenario section to README.md and docs/methodology.html. It exports benchmark.json, bugfix.json and tracks.json. Commit d53d1cc updates those same three data files after the retries. The model-guide.json and real-work.json changes are from 84328f3, not rigor. The earlier benchmark, bugfix and tracks data edits are from 15a0256, 84328f3 and 90944e2.",
+    "D1 is approved on 2026-12-03 with the recorded task ID in spec.md:479. D2 option b is recorded at spec.md:480 with the PM decision date and no spend. The admitted report has a passing gate and all eight frontier rows have newCompletion=1 and saturatedAfter=true.",
+    "Task 5.2 log lines 1742 and 4841 show five ISO weeks, 135 successful regrades, six failures and 64 skips. The skips are no gradeable work (62), hard violation (one), or missing execution identity (one). Task 5.5 retry log lines 26-158 records each of the six failed IDs with REGRADED valid=true and rc=0.",
+    "Independent enumeration finds 203 current provenance records with executor.kind=opencode. Two valid build trial runs outside the five ISO weeks have no admitted criterion in score.json and do not occur in the regrade or retry selection. The Ark archive plan line 16 explains only their exclusion from export. This proves F1.",
+    "A read-only recompute of the PI_SHA command with its locale-aware sort finds 95 Pi provenance records and prints cbd3f3860a551ba255ace23454f3ee3f8ef080913e701b5532beddda71484b8c. It matches both regrade.log hashes. The two plan-work JSON objects have identical key sets; every one of the 58 class changes is failing to current. The trusted-before file is empty and trusted-after holds 130 IDs. The dated FR-7 and AC-8 amendment correctly records the empty-list guard failure and class improvement.",
+    "The regrade log NFR10.CLEAR timestamps are 06:36:08 and 10:57:45 on Thursday 2026-12-03, under 24 hours apart. The logged verification exits zero. AC-2 preserves the earlier documented PM exception for H.loading and P.hydration-clean in plan.md:231-232.",
+    "The exact EXPORT_CHECK at test-strategy.md:123 prints true on HEAD. HISTORY_SHA prints df2833d79f16cfaf7fefc6890eaf9940edcfa08dc2fcc47c1c5691068f908938. The ranked arm rows have all three admitted IDs, and the history does not. In-memory missing-ranked-row, missing-criterion and history-contamination fixtures each make the same jq filter print false and exit 1 (A4).",
+    "Doctor.log:57-64 and :85-91 show both meta suites passed, with explicit rc=0 and labeled test summaries. The initial empty PIPESTATUS marker is superseded by the heavy-run rc. Doctor.log:118-163 records valid=true, total=100 and rc=0 for build, bugfix, tests, change and docs-and-ops. No test suite or canary was rerun in this audit.",
+    "Commit f569a20 supplies the doctor log; c287189 supplies regrade.log and trusted lists; d53d1cc supplies retry.log and the dated amendments; c6f9848 supplies the Green role log. The Phase 5 plan completion anchors resolve. No new orchestration checker or test registry changes belong to this phase. Current-phase count and exit checks use labeled or structured evidence, not bare digits.",
+    "Task 5.5 decisions do not replace the missing phase and final gates reported by the current acceptance artifacts. The orchestrator must coordinate those gates separately. The finding about the public text and the omitted gradeable records meets the wrong-result exception if the late-finding stop rule applies."
+  ],
+  "commands": [
+    "git rev-parse HEAD 76b4738 c6f9848; git log --oneline 76b4738..c6f9848; git diff --name-status 76b4738..c6f9848",
+    "git log --format='%h %s' --name-only 76b4738..c6f9848 -- README.md SCORING.md docs/methodology.html docs/assets/data harness/tests harness/corpus-sweep.ts measure/runs/rigor_a_h; git show --stat 4f2029b d53d1cc c287189 f569a20; git show --stat --cc 1b51938",
+    "git diff 76b4738..c6f9848 -- README.md SCORING.md docs/methodology.html measure/tracks/rigor_a_h/spec.md; git diff --name-status 76b4738..c6f9848 -- harness/tests harness/corpus-sweep.ts harness/bugfix/registry.ts; git diff 0ec436b c6f9848 -- harness/score-calculation.ts",
+    "python3 read-only git log attribution of all changed paths; 523 paths, no unattributed paths",
+    "python3 read-only jq invocation of EXPORT_CHECK and HISTORY_SHA from test-strategy.md:109,123; true and matching hash. Three in-memory negative export fixtures exit 1.",
+    "python3 read-only enumeration of provenance, regrade IDs, skip reasons, and the two Ark trial score criteria; two gradeable records omitted",
+    "python3 read-only PI_SHA recompute using sort and sha256sum; 95 records and matching hash",
+    "python3 read-only JSON comparison of both plan-work classifications; identical key sets, 58 failing-to-current transitions only",
+    "rg -n labeled results in regrade.log, regrade-retry.log, doctor.log, plan.md and spec.md; jq prior Review A and current acceptance results; git diff --check scoped paths; git rev-parse HEAD"
+  ],
+  "changed_files": [
+    "README.md",
+    "docs/methodology.html",
+    "docs/assets/data/benchmark.json",
+    "docs/assets/data/bugfix.json",
+    "docs/assets/data/tracks.json",
+    "measure/tracks/rigor_a_h/plan.md",
+    "measure/tracks/rigor_a_h/spec.md",
+    "measure/runs/rigor_a_h/regrade.log",
+    "measure/runs/rigor_a_h/regrade-retry.log",
+    "measure/runs/rigor_a_h/doctor.log",
+    "measure/runs/rigor_a_h/trusted-before.txt",
+    "measure/runs/rigor_a_h/trusted-after.txt",
+    "measure/runs/rigor_a_h/green-p5-a327489.log",
+    "measure/runs/rigor_a_h/green-p5-r1-057e6ba.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "retry_implementation",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis": "correctness", "score": 3, "evidence": "EXPORT_CHECK passes, but the two valid Ark trial scores contain none of the admitted criteria."},
+    {"axis": "test_meaning", "score": 4, "evidence": "Both doctor meta suites passed and the export filter rejects three negative fixtures, but no regrade coverage check detects the non-weekly trials."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "The net diff confirms that no Phase 2-4 scenario behavior changes after 76b4738."},
+    {"axis": "evidence_quality", "score": 4, "evidence": "The logs, independent PI hash, class comparison and export check support the main results, but the regrade log omits gradeable trial IDs."}
+  ]
+}

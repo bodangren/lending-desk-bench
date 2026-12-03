@@ -1,0 +1,15 @@
+MEASURE_AGENT_RESULT
+role: measure-mid-red
+status: pass
+track: rigor_a_h
+phase: Phase 3: Implement (Green), Review A remediation round for Red
+baseline_sha: 9cb192a38a2d5a80c0359f1723c9376c6bd558a6
+role_base_sha: 00ae3fe9b95ffe1ad9d2c6bab99cf77807622939
+head_sha: 74a19ab0d88ec83d474b1304d51e1710748f016f
+commits: a643d41 test(rigor_a_h): Review A remediation tests (RA-2, RA-4..RA-7); 74a19ab measure(rigor_a_h): Review A remediation plan record (RA-2, RA-4..RA-7); main ce6ba4e measure(rigor_a_h): sync plan from rigor-a-h (Review A remediation), pushed
+tests_run: RED_TEST_COMMAND plus the two new files via heavy-run.sh, exit 1: Test Files 3 failed | 1 passed (4), Tests 10 failed | 16 passed (26)
+files_changed: harness/tests/meta/scenario-criteria.test.ts; harness/tests/meta/scenario-parser.test.ts (new); harness/tests/meta/corpus-sweep-cli.test.ts (new); harness/tests/meta/fixtures/scenario-criteria/control-repairs.json; harness/tests/meta/fixtures/scenario-criteria/main-pass-manifest.json (new); measure/tracks/rigor_a_h/plan.md
+plan_updates: Review A remediation group under 3.7 with Red SHA a643d41 and failing tests per finding; 3.8 stays the only [~]; STATUS_CHECK=pass blocked=9 open=1
+known_failures: RA-6 keeps-every-existing-control fails on the C.current-store allowance of sensitivity-P.searchparams-async; RA-2 three parser cases fail (split name, split status, hidden row); RA-4 three CLI cases fail (no SWEEP.RUN, exit 0 on failing runner, FRONTIER runs=0); RA-5 three CLI cases fail (missing C.renders mismatch, exit 0 on missing result, exit 0 on 2-of-3 corpus); RA-7 new missing-main-pass case passes and the amended order check passes on the live manifest
+handoff: Green owns RA-1, RA-3, the C.current-store removal from sensitivity-P.searchparams-async, the corpus-sweep.ts CLI fixes (SWEEP_RUNNER seam, harness cwd, frontier ids from week 2026w43, record-based stored verdicts, missing-result error, incomplete-corpus rejection), and the _scenario.ts parser fix; RA-8 stays a future task and RA-9..RA-11 are Green records. The CLI tests inject the fake runner through SWEEP_RUNNER and derive frontier runs from the manifest week field; the runner argv shape local/corpus-sweep/a/<runId> is unchanged. No implementation file was edited in this round.
+END_MEASURE_AGENT_RESULT

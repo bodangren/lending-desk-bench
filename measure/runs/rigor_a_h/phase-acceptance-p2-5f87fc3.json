@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "role": "phase-acceptance",
+  "track": "rigor_a_h",
+  "phase": "## Phase 2: Test (Red)",
+  "phase_base_sha": "9cb192a38a2d5a80c0359f1723c9376c6bd558a6",
+  "track_base_sha": "0ec436b690cbddf75be9b6258e411197d142fb17",
+  "baseline_sha": "5f87fc37acaecf5fef329e1b4aaf28e6c15b994c",
+  "role_base_sha": "5f87fc37acaecf5fef329e1b4aaf28e6c15b994c",
+  "audited_head_sha": "5f87fc37acaecf5fef329e1b4aaf28e6c15b994c",
+  "status": "pass",
+  "summary": "Phase 2 passes at 5f87fc3. Tasks 2.1 to 2.3 have consistent Red evidence. The later fixes and admission preserve the required tests. Review A, Review B, and adversarial testing pass at the audited HEAD. One Nit remains on the historical Red log.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "F2 [Nit] Red evidence: The cited mid-red-9cb192a.log contains a role result block, not the raw Vitest output. Preserve the original role evidence and any available raw output before worktree removal."
+  ],
+  "evidence": [
+    "F1 withdrawn: review-a-p5-5f87fc3.json, review-b-p5-5f87fc3.json and adversarial-p5-5f87fc3.json report pass at the exact audited HEAD. Each has no blocking finding or contract violation.",
+    "HEAD and role base resolve to 5f87fc37acaecf5fef329e1b4aaf28e6c15b994c. The Phase 1 checkpoint and the parent of 25278b8 resolve to 9cb192a38a2d5a80c0359f1723c9376c6bd558a6. The passing Phase 3 acceptance identifies 725db8b as its phase base. That commit is an ancestor of HEAD. The exact original Phase 2 range is 9cb192a..725db8b.",
+    "The original phase range contains 25278b8 and 725db8b. The first adds nine meta-test paths. The second records all three Red results and opens task 3.1. git diff --check 9cb192a 725db8b exits 0. No fixture, model-visible file, or implementation changes in this range.",
+    "Task 2.1: the seven test cases at 25278b8 match test-strategy.md:189-214. They read the actual criterion registry, mapping, controls, weights, and Playwright list. The frozen base fixture has 80 control entries. The five inventory ids are absent from the Red commit's registry. mid-red-9cb192a.log:7,10 records five failed checks and two passing checks.",
+    "Task 2.2: corpus-sweep.test.ts at 25278b8 has nine cases and six synthetic corpus fixtures. They cover the revision rule, completion, gate counts and thresholds, mismatch identity, grammar, source hash, track environment, and domain output. git show 25278b8^:harness/corpus-sweep.ts confirms the module was absent. The log records the collection failure. The synthetic tests do not claim a live grade.",
+    "Task 2.3: mid-red-9cb192a.log:6-11 in the rigor worktree records the combined RED_TEST_COMMAND, start 2026-11-28T21:37:17Z, end 2026-11-28T21:37:23Z, exit 1, two failed files and five failed/two passed tests. The current plan at lines 98-128 and the plan at 725db8b agree with that record. The log does not contain raw Vitest output (F2).",
+    "F-G1: de43ad3 fixes the scenario order comparison. Worktree mid-red-d7bef58.log:7 records seven passing tests and the failed wrong-order check before restoration. The current test also checks the exact 60-spec main pass and rejects a missing main pass (scenario-criteria.test.ts:267-288,313-323).",
+    "Amendment A1: e5de70a adds the collateral allow-list and repair fixtures. 25dadd6 records the amendment. Worktree mid-red-1ca6830.log:10-15 records 16 passing tests, exit 0, and two failed breakage checks before restoration. The current test validates the 34 pairs, six repairs, and two specific exceptions.",
+    "Later Red changes a643d41 and 3a79372 strengthen the base comparison and order checks. 5c00dbb removes the two rejected criteria in accordance with FR-3 and strategy section 3.1. The fixture still represents zero, one, and two scenario failures. The current Red files contain eight registry tests and nine sweep tests. Their inventories both contain F.return-race, G.body-shape, and E.return-retry.",
+    "AC-1, AC-5 and AC-7 are the acceptance criteria for which Phase 2 prepares tests. The registry and arithmetic assertions match strategy section 3. The original axis weights and saturated weight remain checked. git diff 9cb192a HEAD -- harness/score-calculation.ts is empty. Live controls, canaries, actual separation, admission, reporting, and activation belong to subsequent phases.",
+    "Phase 3 acceptance at 17425a0 records 17 targeted tests and both aggregate suites with 535 passing tests each. Phase 4 acceptance at 76b4738 records the same passing counts after the admission removal at 5c00dbb, with explicit zero exit markers. The current package script includes tests/meta and does not exclude the Phase 2 files. doctor.log:57-64,85-91 records both full suites with 570 passing tests and exit 0. There is no stale intentional-Red suite failure in the recorded aggregate gates. These are historical results, not a new test run.",
+    "Prerequisites target the current HEAD. Review A at 5f87fc3 explicitly confirms the earlier scenario evidence still applies. Review B at 5f87fc3 confirms there is no harness change from c6f9848 and cites its earlier runner review. Its c6f9848 result traces the runner and toolchain changes to other tracks. The current adversarial result confirms the unchanged scenario paths and the later verification evidence.",
+    "Independent git diffs confirm that the registry, Phase 2 tests and fixtures, API and browser tests, controls, sweep logic, scoring, Playwright configuration, fixture and reference trees have no change from 76b4738 to HEAD. The harness changes from 76b4738 to c6f9848 include run.sh and package.json, so the test-only advance exception cannot apply. Current-HEAD attestations replace that exception. No test-only commit allowance is used.",
+    "Earlier review-a-17425a0.json and adversarial-17425a0.json cover the five-candidate implementation and ten fairness grades. review-a-p4-76b4738.json, review-b-p4-76b4738.json and adversarial-76b4738.json cover admission and the 12 fairness grades. The current reviews supplement these earlier results rather than claim that the historical grades ran at 5f87fc3.",
+    "Test strategy section 11, lines 456-460, requires Review A, Review B, and adversarial testing. It marks Review C and UX browser review not applicable because the track changes no product route or page. All applicable roles now have a passing current-HEAD result.",
+    "A5: the Phase 2 plan intentionally records exit 1 for the original Red command. The successful later gap-closing command is explicitly labeled and agrees with mid-red-1ca6830.log. No unsupported all-pass or PASS=N, FAIL=0 claim occurs in this phase. A3, A4, A6 and A7 framework checks do not apply because the exact Phase 2 diff changes no Measure contract test, filter, or tracks registry.",
+    "The status checker identifies HEAD 5f87fc3, incomplete_phases: 0, and closeout_candidates: 1. These are marker results, not proof of acceptance. The untracked files outside this phase remain untouched. No new suite, canary, regrade, or model run occurred."
+  ],
+  "commands": [
+    "git rev-parse HEAD 5f87fc3 9cb192a 25278b8^ 725db8b; git merge-base --is-ancestor 725db8b HEAD; git status --short",
+    "git log --oneline 9cb192a..725db8b; git diff 9cb192a 725db8b -- harness/tests/meta/scenario-criteria.test.ts harness/tests/meta/corpus-sweep.test.ts measure/tracks/rigor_a_h/plan.md; git diff --stat 9cb192a 725db8b; git diff --check 9cb192a 725db8b",
+    "git show 25278b8:harness/tests/meta/fixtures/scenario-criteria/base-controls.json | jq 'length'; git show 25278b8^:harness/corpus-sweep.ts; git show 25278b8:harness/tests/criteria.ts | rg for the five initial ids",
+    "git show --stat --oneline de43ad3 e5de70a 25dadd6 a643d41 3a79372 5c00dbb; jq length for current allow-list, repair and manifest fixtures; rg for current scenario and sweep test assertions",
+    "git show 25278b8:harness/tests/meta/fixtures/corpus-sweep/gate-levels.json; git show HEAD:harness/tests/meta/fixtures/corpus-sweep/gate-levels.json",
+    "rg --no-ignore for historical results; rg -n '.' for the three historical Red logs in the rigor worktree; jq prior review and acceptance results; jq current review identity and violation counts",
+    "git diff --name-status 76b4738 HEAD on registry, scenario, sweep, meta fixtures, controls, API and e2e tests, scoring, verification tools, Playwright configuration, fixture and reference paths (empty); git diff --name-status c6f9848 HEAD -- harness (empty)",
+    "git diff --name-status 76b4738 c6f9848 -- harness/run.sh harness/grade.sh harness/package.json; git diff --name-status 9cb192a HEAD -- harness/score-calculation.ts (empty)",
+    "rg -n 'Test Files|Tests |META_LOGIC' measure/runs/rigor_a_h/doctor.log; rg -n 'test:meta:logic|BENCH_META|exclude' harness/package.json harness/vitest.config.ts; rg -n 'PASS=[0-9]+.*FAIL=0|all checks pass' measure/tracks/rigor_a_h/plan.md (no matches)",
+    "python3 /home/daniebo/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py status --repo . --track '^rigor_a_h$'; git rev-parse HEAD"
+  ],
+  "changed_files": ["measure/runs/rigor_a_h/phase-acceptance-p2-5f87fc3.json", "measure/runs/rigor_a_h/phase-acceptance-p2-5f87fc3.log"],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis":"correctness","score":4,"evidence":"The original seven registry and nine sweep cases at 25278b8 cover the stated tasks, with the ordering fix at de43ad3."},
+    {"axis":"test_meaning","score":4,"evidence":"mid-red-9cb192a.log:7,10 records the required Red failures, but the sweep cases stopped at collection because the implementation was absent."},
+    {"axis":"scope_discipline","score":5,"evidence":"git diff --name-status 9cb192a 725db8b lists only nine meta-test paths and the plan."},
+    {"axis":"evidence_quality","score":4,"evidence":"All three current prerequisite results identify 5f87fc3, but mid-red-9cb192a.log lacks the raw Vitest output."}
+  ],
+  "reviewer_ratings": [
+    {"reviewer_role":"review-a","reviewer_route":"openai/gpt-6.2-sol#high","agreed":true,"score":5,"evidence":"review-a-p5-5f87fc3.json:26 confirms the scenario path diff that I independently find empty."},
+    {"reviewer_role":"review-b","reviewer_route":"volcengine-agent-plan/glm-5.4#high","agreed":true,"score":5,"evidence":"review-b-p5-5f87fc3.json:16 reports a zero-line harness diff from c6f9848, which I independently confirm."},
+    {"reviewer_role":"adversarial","reviewer_route":"openai/gpt-6.2-sol#high","agreed":true,"score":4,"evidence":"adversarial-p5-5f87fc3.json:32 records the unchanged scenario tests, which the Git diff confirms."},
+    {"reviewer_role":"review-a","reviewer_route":"openai/gpt-6.2-sol#high","agreed":true,"score":4,"evidence":"review-a-17425a0.json records 17 focused tests and both 535-test passing gates, consistent with the Phase 3 acceptance."},
+    {"reviewer_role":"review-a","reviewer_route":"openai/gpt-6.2-sol#high","agreed":true,"score":5,"evidence":"review-a-p4-76b4738.json records the exact admitted inventory and gate fixture change, which I confirmed in 5c00dbb."},
+    {"reviewer_role":"review-b","reviewer_route":"claude-agent/sonnet#xhigh","agreed":true,"score":4,"evidence":"review-b-p4-76b4738.json records the unchanged sweep logic and three-criterion admission inventory."},
+    {"reviewer_role":"adversarial","reviewer_route":"openai/gpt-6.2-sol#high","agreed":true,"score":4,"evidence":"adversarial-17425a0.json lists ten successful scenario grades consistent with the Phase 3 acceptance."},
+    {"reviewer_role":"adversarial","reviewer_route":"openai/gpt-6.2-sol#high","agreed":true,"score":4,"evidence":"adversarial-76b4738.json lists twelve passing overlays with the three admitted criteria and no rejected ids."},
+    {"reviewer_role":"review-b","reviewer_route":"volcengine-agent-plan/glm-5.4#high","agreed":true,"score":4,"evidence":"review-b-p5-c6f9848.json identifies the unrelated runner and package changes and the unchanged Phase 2 test paths."}
+  ]
+}

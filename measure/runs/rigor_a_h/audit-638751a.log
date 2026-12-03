@@ -1,0 +1,114 @@
+orchestrator-audit role log — rigor_a_h — 2026-10-25
+audit base: 638751af63a00fd8bc135daa31b7f92f26d95923 (worktree dirty with other tracks' untracked paths)
+result JSON: measure/runs/rigor_a_h/audit-638751a.json (status: fail)
+
+Commands and results:
+
+1. python3 ~/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py status --repo .
+   exit 0. Head 638751a. 6 incomplete phases: bench_incremental, bench_v2,
+   bugfix_bench, harness_audit (2 phases), opencode_executor. rigor_a_h shows
+   no open phase and lists as closeout candidate [C3], although 33 tasks are
+   [b]-blocked. Checker task regex ^- \[([ ~x])\] does not match [b].
+2. python3 ~/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --repo . --role strategy --track rigor_a_h --log-file measure/runs/rigor_a_h/strategy.log
+   PASS: strategy gate passed (exit 0).
+3. python3 ~/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py closeout --repo . --track rigor_a_h
+   exit 1, 6 FAIL lines: active tracks entry, missing archive, active registry
+   entry, missing archive plan, missing metadata done status, missing manifest.
+   The gate fails closed, so the [C3] candidate listing cannot archive the track.
+4. git cat-file -t cb04333 -> commit. git show --stat cb04333 -> 7 files,
+   1180 insertions (spec, plan, test strategy, metadata, index, registry rows).
+   git show --stat 638751a -> plan.md only: task 1.1 flips [~] to [x] and
+   records SHA cb04333. Parent of cb04333 is f4712c6, the declared base.
+5. Marker audit on plan.md: 1 [x] (SHA cb04333), 33 [b] (all with
+   deferred:<owner>), 0 [~], 0 legacy [ ]. 34 tasks total; metadata
+   estimated_tasks 34.
+6. A5 grep on plan.md and A6 grep on measure/tracks.md -> no hits.
+7. JSON read of the 8 runs/[ab]-*-2026w43-r1/artifacts/score.json records:
+   all 60 A-H criteria pass in 8 of 8; P.dedup-item fails in 8 of 8;
+   arm B totals 97.7/97.7/98.7/96.7 with identical M.* and quality
+   0.9/0.9/1.0/0.8; arm A deepseek 95.0 vs gpt-6 94.5 with identical
+   adherence 0.833.
+8. Reads of harness/vitest.config.ts, playwright.config.ts, tests/criteria.ts,
+   tests/spec-matrix.ts, score-calculation.ts, provenance.ts, package.json
+   (harness and fixture), negative-controls.ts, batch.sh, verify-controls.ts,
+   protected-tree.ts, weekly.sh, change/requests.ts, and
+   measure/tracks/opencode_executor/design.md -> every referenced surface
+   exists and matches the checked spec claims.
+
+Findings:
+
+Blocking (1):
+
+B1. spec.md Evidence (lines 26-28) claims "Every published score difference
+comes from the 3 `M.*` criteria" and asserts pre-verification. The stored
+records refute it. Arm B holds identical M.* results (all True) and identical
+contract (1.0) for all four models, yet totals differ: 97.7, 97.7, 98.7, 96.7.
+The quality axis alone differs: 0.9, 0.9, 1.0, 0.8. b-minimax-m3-1-flash adds
+4 "Bugs" warnings over the reference (penalty 6/30); b-gpt-6-luna adds none.
+Arm A: a-deepseek (95.0) vs a-gpt-6 (94.5) hold identical M.* and adherence
+(0.833); the 0.5 gap is quality (0.883 vs 0.833). Adherence differences also
+carry contract classes (a-claude and a-minimax: contract 0.5, surface_changed).
+The Summary sentence "The build track does not separate models on product
+quality" carries the same defect. This misleads the owner at D1/D2 and FR-7
+stage-2 condition 2, which compares rigor variance only against adherence
+variance. Fix: correct the Evidence bullet and the Summary sentence before
+task 1.2; the owner then decides whether stage 2 must also compare against the
+quality variance. A5 class: claim text versus recorded reality.
+
+Nonblocking (5):
+
+N1. Task 4.1 names README.md, but its Verify line checks only SCORING.md and
+docs/methodology.html. AC-11 requires README.md. Add an rg check before Phase 4.
+N2. FR-8 leaves two monitor details open: the per-check line grammar cannot
+print the per-check "insufficient" state, and the suite-level "insufficient"
+verdict has no stated threshold. Review A should pin both before Green.
+N3. Checker blind spot: a plan with only [x] and [b] tasks reports zero
+incomplete phases and lists as a closeout candidate. Appended A12 to
+measure/anti-patterns.md. Closeout fails closed, so the risk is a wrong
+status report, not a wrong archive.
+N4. ASD-STE100 length: spec AC-5 sentence runs 26 words; test-strategy
+section 11 "Record the command..." runs 27 words. Plan Verify lines for
+tasks 3.9, 3.12, 3.13, 4.1 run 27-34 words; they are command listings, so
+the audit does not count them as prose violations.
+N5. ASD-STE100 passive constructions: spec FR-4 ("is admitted only when" x2,
+"candidate is rejected"), FR-5 ("The criterion is rejected."), FR-6
+("A criterion that is flaky ... is rejected"), FR-8 ("A check is saturated
+when", "checks are flagged"), inventory ("Survival is expected, not proven.");
+test-strategy sections 5, 6, 7, 13 ("No admission line is printed.",
+"A criterion ... is rejected" x3, "This is expected."); plan header
+("the canary arm ... run for one track with BENCH_TRACK set"). Several forms
+are stative verdict labels. The agentive ones hide the actor: the rule
+admits, the executor rejects.
+
+Clean checks:
+
+- Plan truthfulness: task 1.1 [x] carries real SHA cb04333; the commit exists
+  and holds exactly the task work. No other task claims completion.
+- Markers: [x], [~], [b] only; every [b] carries deferred:<owner>; no legacy [ ].
+- A1-A10: A5/A6 greps clean; A3 labeled outputs throughout; A4 non-vacuous
+  gates; A7 exclude list frozen; A9 no track paths in harness tests; A10
+  generate/doctor absent, Phase 4 runs the equivalents. A11: the strategy puts
+  the BENCH_TRACK=change gate in GREEN_TEST_COMMAND and the adversarial gate.
+- Spec falsifiability: FR-1 to FR-10 and AC-1 to AC-11 each carry a mechanical
+  check that can fail. The FR-2 section counts match the tree (54 rows, 60
+  criteria, 31 dev mutants, 11 held-out, 16 admitted minimums).
+- Internal consistency: the plan covers every FR and every AC (AC-11 with the
+  N1 gap). The strategy covers the admission rule (5), the canary (6), the
+  pilot (7), and the monitor (8). The matrix row count matches: 54 = 54.
+- Scope safety: both track commits touch only measure/ paths; harness/rigor/
+  does not exist; the runner hash list and the suite hash walk cannot see a
+  rigor file before task 3.13; weekly.sh is outside the runner hash list;
+  legacy Pi rows stay revision 1 and task 3.14 verifies their HISTORY_SHA.
+
+MEASURE_AGENT_RESULT
+role: measure-orchestrator-audit
+status: complete
+track: rigor_a_h
+phase: track setup
+commits: none
+tests_run: measure_interphase_checks.py status --repo . -> exit 0 (rigor_a_h: no open phase, closeout candidate [C3]); measure_interphase_checks.py role-gate --repo . --role strategy --track rigor_a_h --log-file measure/runs/rigor_a_h/strategy.log -> PASS (exit 0); measure_interphase_checks.py closeout --repo . --track rigor_a_h -> exit 1 with 6 FAIL lines (expected fail-closed); git show cb04333 and 638751a -> SHA and contents verified; marker, A5, and A6 greps -> clean; python3 json reads of the 8 w43 score records -> one Evidence bullet refuted; harness surface reads (vitest.config.ts, playwright.config.ts, criteria.ts, spec-matrix.ts, score-calculation.ts, provenance.ts, package.json files, batch.sh, verify-controls.ts, protected-tree.ts, weekly.sh) -> all spec claims match the tree. No product test run; no benchmark run; no model call.
+files_changed: measure/runs/rigor_a_h/audit-638751a.json (new); measure/runs/rigor_a_h/audit-638751a.log (new); measure/anti-patterns.md (appended A12)
+plan_updates: none. The audit is report-only. It did not edit the spec, the plan, the test strategy, the registry rows, or any harness file.
+known_failures: One spec defect awaits remediation: the Evidence bullet "Every published score difference comes from the 3 M.* criteria" is false on the stored w43 records (arm B and the a-deepseek vs a-gpt-6 pair). The spec Summary sentence "The build track does not separate models on product quality" carries the same defect. No harness or production failure exists.
+handoff: (1) Route B1 to a spec remediation before task 1.2: correct the Evidence bullet and the Summary sentence; state that score differences come from the adherence axis (contract classes plus M.*) and from the quality axis (doctor penalty over the reference). (2) The owner must read the corrected Evidence before D1-D6 and decide whether FR-7 stage-2 condition 2 must also compare the rigor variance against the quality variance. (3) A12 now sits in measure/anti-patterns.md; count [b] tasks by hand before trusting a closeout candidate or an "all phases complete" report. (4) Marker discipline and commit evidence are clean; no other remediation blocks Phase 1. (5) Before Phase 4, add the README.md rg check to task 4.1's Verify line (N1), and have Review A pin the FR-8 "insufficient" details (N2). (6) This audit result binds to HEAD 638751a; a remediation commit invalidates it, so re-run this audit after the spec correction.
+END_MEASURE_AGENT_RESULT

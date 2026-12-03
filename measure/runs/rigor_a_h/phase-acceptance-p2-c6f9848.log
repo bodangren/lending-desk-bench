@@ -1,0 +1,12 @@
+MEASURE_AGENT_RESULT
+role: phase-acceptance
+status: blocked
+track: rigor_a_h
+phase: ## Phase 2: Test (Red)
+commits: none
+tests_run: no new tests by brief; historical RED_TEST_COMMAND exit 1 as intended; historical Green and doctor meta suites pass; read-only status checker exits 0
+files_changed: measure/runs/rigor_a_h/phase-acceptance-p2-c6f9848.json, measure/runs/rigor_a_h/phase-acceptance-p2-c6f9848.log
+plan_updates: none
+known_failures: F1 required Review A, Review B and adversarial attestations do not cover c6f9848; F2 raw historical Red output absent from cited role log (Nit)
+handoff: Historical tasks 2.1-2.3 have consistent evidence. Obtain the required current-HEAD review and adversarial results and rerun acceptance; preserve early worktree evidence. Retry recommendation: retry_audit.
+END_MEASURE_AGENT_RESULT

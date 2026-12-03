@@ -1,0 +1,34 @@
+[canary-rigor-variant-07] HOST NOT READY
+  load        3.92 on 12 cpu = 0.33/cpu   (budget <= 1.0)
+  available   18955MB                    (budget >= 2500MB)
+  swap used   9720MB                    (budget <= 2000MB)
+  top consumers:
+      RSS %CPU COMMAND
+    1702704 9.5 opencode
+    512508 4.4 MainThread
+    391356 0.5 chrome
+    389808 0.6 chrome
+    385988 0.8 chrome
+[canary-rigor-variant-07] host busy — proceeding under always-publish policy; timing-sensitive assertions are advisory
+[canary-rigor-variant-07] local/reference arm=a
+[canary-rigor-variant-07] invoking agent...
+[canary-rigor-variant-07] AGENT_SKIP=1 - seed prepared (track=build, overlay applied)
+[canary-rigor-variant-07] agent exit=0 in 0s
+[canary-rigor-variant-07] HOST NOT READY
+  load        3.68 on 12 cpu = 0.31/cpu   (budget <= 1.0)
+  available   18387MB                    (budget >= 2500MB)
+  swap used   9719MB                    (budget <= 2000MB)
+  top consumers:
+      RSS %CPU COMMAND
+    1715316 9.5 opencode
+    513548 4.4 MainThread
+    513328 197 MainThread
+    391476 0.5 chrome
+    389904 0.6 chrome
+[canary-rigor-variant-07] host busy — proceeding under always-publish policy; timing-sensitive assertions are advisory
+[canary-rigor-variant-07] grading on a contended host — timing assertions are advisory
+[canary-rigor-variant-07] gate typecheck=true build=true
+[canary-rigor-variant-07] TOTAL 100  gate=True  T0=100% T1=100% T2=100%
+[canary-rigor-variant-07] doctor ran=True err=0 warn=0 penalty=0 | quality=1.00
+[canary-rigor-variant-07] 0s on task | in 0 out 0 cacheR 0 cacheW 0 | $0.0000 | 0 turns
+[canary-rigor-variant-07] SUSPECT: graded under load 3.68 on 12 cpu, 18378MB avail — timing-sensitive failures are advisory under the always-publish policy

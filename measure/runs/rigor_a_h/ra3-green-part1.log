@@ -1,0 +1,14 @@
+
+ RUN  v4.1.10 /home/daniebo/Desktop/lending-desk-bench-rigor/harness
+
+npm warn allow-scripts .npmrc allow-scripts setting is being ignored because --allow-scripts was passed on the command line
+ ✓ tests/meta/scenario-criteria.test.ts (8 tests) 918ms
+     ✓ lists every scenario test after the main pass  892ms
+ ✓ tests/meta/corpus-sweep.test.ts (9 tests) 18ms
+
+ Test Files  2 passed (2)
+      Tests  17 passed (17)
+   Start at  01:49:13
+   Duration  1.87s (transform 236ms, setup 0ms, import 710ms, tests 936ms, environment 0ms)
+
+JSON report written to /home/daniebo/Desktop/lending-desk-bench-rigor/harness/results.json

@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "role": "phase-acceptance",
+  "track": "rigor_a_h",
+  "phase": "## Phase 5: Activate, generate docs, and doctor",
+  "baseline_sha": "c6f9848e00cd3fa9b3f594f3fd77f8f639137979",
+  "phase_base_sha": "76b4738d76916d8fe7ea37f2b99eb9a91aff085b",
+  "role_base_sha": "c6f9848e00cd3fa9b3f594f3fd77f8f639137979",
+  "audited_head_sha": "c6f9848e00cd3fa9b3f594f3fd77f8f639137979",
+  "route": "openai/gpt-6.2-sol#high",
+  "status": "fail",
+  "summary": "The export and preservation checks pass. The logs support the doctor and regrade results, with the recorded exceptions. Phase 5 lacks required reviews and adversarial results on the audited HEAD. Task 5.5 also leaves final acceptance findings open.",
+  "blocking_findings": [
+    "F1 [Blocker] phase-acceptance: Review A, Review B and adversarial testing have no result for Phase 5 on c6f9848. Their latest results cover Phase 4 at 76b4738. The intervening changes include the export, public documentation and spec amendments, not only tests and run artifacts. The test-only exception cannot apply. Review C and UX applicability must also be assessed for the new public methodology page section.",
+    "F2 [Blocker] phase-acceptance: Task 5.5 marks final-acceptance remediation complete, but final-acceptance-c6f9848.json:13-15 retains F1, F2 and F3. The decisions in plan.md:510-512 cannot replace required phase results, HEAD coverage or configured final gates. Route the missing gates to the orchestrator rather than accept a circular assertion that final acceptance covers Phase 5."
+  ],
+  "nonblocking_findings": [
+    "F3 [Nit] documentation: README.md:71 and docs/methodology.html:131 say every stored OpenCode run was regraded. The regrade completed every eligible attempt, but skipped 64 records. State the eligible scope, as final-acceptance-c6f9848.json F9 also requests.",
+    "F4 [Nit] plan: plan.md:471 records the projected frontier totals for the D1 decision. The activation regrade logs seven changed totals out of eight. Identify the D1 numbers as the projections for scenario admission, not actual activation results."
+  ],
+  "evidence": [
+    "HEAD at entry and exit is c6f9848e00cd3fa9b3f594f3fd77f8f639137979. Phase base is 76b4738d76916d8fe7ea37f2b99eb9a91aff085b. The first-parent activation merge is 1b51938, with parents 6a59fb8 and af66d9f.",
+    "F1: The JSON inventory in main and the rigor worktree has no Phase 5 Review A/B or adversarial result. review-a-p4-76b4738.json, review-b-p4-76b4738.json and adversarial-76b4738.json each pass at 76b4738 only. The latest Phase 4 acceptance also targets that HEAD. No intervening test-only commit exception applies. No Review C or UX result exists for the public docs change. Test strategy section 11 previously excluded these roles because it anticipated no user-facing change.",
+    "F2: final-acceptance-c6f9848.json:13-15 explicitly rejects the decisions in task 5.5. The status checker lists incomplete_phases: 0 and closeout_candidates: 1, but it checks task markers, not the required reviews or final acceptance.",
+    "5.1: spec.md:479 matches the D1 Verify regex in exactly one line. Commit f91d905 records Daniel's approval, Task OTI3aE55WnNhTXozLV84aA, 2026-12-03. It precedes merge 1b51938. Task 5.1 records the gate and projected frontier totals. This audit does not independently retrieve the external task.",
+    "5.2: c287189 commits regrade.log and both TRUSTED lists. a327489 records acceptance of the exception. regrade.log:1726-1742 proves the zero-current baseline, merge and regrade command over w43/w46/w47/w48/w49. The original regrade ends at line 4841 with 135 ok, 6 not-ok and 64 skipped.",
+    "5.2: Independent read of trusted-before.txt and trusted-after.txt finds 0 and 130 IDs, with no lost ID. TRUSTED_CHECK is false, as regrade.log:6565-6566,6635 state. The dated amendment in spec.md:374-379,510-515 explicitly accepts the empty baseline and the class changes. The original command does not pass. The preservation rule holds for the recorded baseline, rather than a nonempty-list proof.",
+    "5.2: regrade.log:4,4844,6634 records equal PI_SHA values and 95 Pi runs before and after. An independent read-only hash at HEAD with the command's system-sort order gives PI_RUNS=95 PI_SHA=cbd3f3860a551ba255ace23454f3ee3f8ef080913e701b5532beddda71484b8c. Python's native lexical sort uses a different order, so that hash does not represent PI_SHA.",
+    "5.2: regrade.log:6574-6633 contains 58 class changes, every one failing to current, with 180 rows before and after. A Python parse confirms all 58 transitions. The classes did not remain unchanged; the spec amendment records the actual result.",
+    "5.2: Python parses the two NFR10.CLEAR timestamps (06:36:08 and 10:57:45 +07:00, Thursday 2026-12-03) and returns NFR10.PASS. git diff 0ec436b HEAD -- harness/score-calculation.ts is empty.",
+    "5.3: 4f2029b changes only the three exported JSON files, README.md and methodology.html. d1d6cc4 records the Verify results. The exact jq EXPORT_CHECK from test-strategy.md:123 with ADMITTED=F.return-race,G.body-shape,E.return-retry returns true at HEAD. The nonempty history guard passes; hashing the exact jq projection from line 109 gives HISTORY_SHA=df2833d79f16cfaf7fefc6890eaf9940edcfa08dc2fcc47c1c5691068f908938, equal to regrade.log:6. The docs regex returns five lines in two files.",
+    "5.4: doctor.log:57-64 shows 48 files and 570 tests passed, META_LOGIC rc=0. Lines 85-91 show the same pass with BENCH_TRACK=change. The initial PIPESTATUS expansion is blank, but the corrected explicit rc and full summary support successful runs. Lines 118-163 show five valid canaries at 100, each with rc=0. The log discloses host contention and advisory timing checks. f569a20 commits the evidence; 057e6ba records the task SHA. No harness path changed after 057e6ba.",
+    "5.5: eb3f553 starts the task; d53d1cc changes plan, spec, three generated JSON files and the retry log; 59f9389 records the SHA; c6f9848 adds the Green log. Python matches the original REGRADE_NOT_OK_IDS to both RETRY rc=0 and REGRADED valid=true lines for all six IDs. regrade-retry.log:160-198 records both generators at rc=0 and successful export/history checks. The six eligible failures are resolved. FR-7, AC-2 and AC-8 contain the dated amendments.",
+    "5.1 context: regrade.log:1764,1786,1808,1830,1852,1874,1984,2006 records actual activation totals 88.9,95,94.5,91.1,97.7,97.7,98.7,96.7 in frontier order. These differ from the decision projections in plan.md:471. No evidence shows a change to the authorized scenario inventory.",
+    "Scope: I grouped each path in git diff --name-only --no-renames 76b4738..HEAD by the subjects in git log --name-only --no-renames for that range. The rigor-owned output paths are README.md, docs/methodology.html, docs/assets/data/{benchmark,bugfix,tracks}.json, measure/tracks/rigor_a_h/{plan,spec}.md, and 19 paths under measure/runs/rigor_a_h/. The shared records are measure/tracks.md and tech-debt.md. No admitted scenario source or test path differs from the Phase 4 tree.",
+    "Scope: preflight_skill_pins (6c047f2,45b20bf,8d5b6fc) owns harness/skill-pins.json, harness/tests/meta/{skill-pins.test.ts,opencode-run-fixtures.ts}, archive and run paths for preflight_skill_pins_20261202. It shares harness/hash-tree.cjs and harness/run.sh with arm_b_frozen_skills.",
+    "Scope: arm_b_frozen_skills (2c5e4ac,f789713,cef55cb) owns .gitignore, harness/arm-b-skills.json, harness/env.sh, harness/execution-identity.ts, harness/skills-arm-b/**, harness/tests/meta/arm-b-frozen-skills.test.ts and its archive/run paths. Publish_allow_list (eea8922,5857633,3ff3b6c) owns harness/schedule-tests/publish-allow-list.test.ts, its archive/run paths and part of harness/cron-daily.sh. Each also changes shared board/debt records.",
+    "Scope: the range contains more than the three cited tracks. Daily_pick_refill owns harness/daily-pick.ts, harness/schedule-tests/daily-pick-retest.test.ts, the other cron-daily.sh changes and the daily_pick_refill_20261130 archive. Vitest_5_1 owns AGENTS.md, harness/package{,-lock}.json and its archive. Go_cost_selfcheck owns docs/index.html, docs/real-work.html, docs/models/longcat-2.5.html, docs/assets/data/{model-guide,real-work}.json and its archive. It and Vitest also touch the three exported JSON files before rigor's 4f2029b and d53d1cc.",
+    "Scope: SCORING.md changes the bugfix archive link at 0fcb707. Bench_incremental and bugfix_bench own their respective archive moves and measure/index.md changes. README.md also contains older bench_incremental and bugfix_bench edits. The registry has multiple archive changes and the go_catalog backlog entry. Tech-debt.md has multiple track records including rigor. This audit does not judge other-track implementation or archived logs.",
+    "A5: the Phase 5 plan has no PASS=N, FAIL=0 or all-checks-pass formula. The doctor claims match the actual logged rc values. The TRUSTED_CHECK and class exceptions are explicit rather than hidden. Task 5.5 nevertheless leaves the final acceptance gate open, as F2 states.",
+    "A3/A4/A7: no Measure framework contract test or filter changed in the rigor Phase 5 scope. The operational checks parse labeled outputs. A6: the registry still labels rigor_a_h in progress and makes no adversarial resolution claim.",
+    "The role ran no test suite, canary, model call or regrade. It inspected recorded outputs and performed only read-only checks. This evidence cannot establish new same-HEAD prerequisite verdicts."
+  ],
+  "commands": [
+    "git rev-parse HEAD 76b4738 c6f9848; git log --format='%h %s%n%b' 76b4738..HEAD; git diff --name-status 76b4738..HEAD",
+    "git log --format='%h %s' --first-parent 76b4738..HEAD; git show --stat --oneline 1b51938 c287189 a327489 4f2029b d1d6cc4 f569a20 057e6ba eb3f553 d53d1cc 59f9389 c6f9848",
+    "Python read-only JSON inventory of phase and audit results in main and rigor worktree",
+    "python3 /home/daniebo/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py status --repo . --track '^rigor_a_h$'",
+    "Python read-only execution of the exact test-strategy.md:123 jq filter and line 109 canonical jq projection plus sha256sum; nonempty history check",
+    "rg -n D1 approval regex in spec.md; rg -n -i 'scenario criteri' README.md docs/methodology.html; rg -n 'PASS=[0-9]+.*FAIL=0|all checks pass' measure/tracks/rigor_a_h/plan.md",
+    "git diff 0ec436b HEAD -- harness/score-calculation.ts; git diff 76b4738 HEAD -- measure/tracks/rigor_a_h/spec.md measure/tracks.md",
+    "Python read-only NFR10 timestamp, TRUSTED lists, class transitions and exact RETRY ID checks; Python PI_SHA with system sort and sha256sum",
+    "git log --name-only --no-renames 76b4738..HEAD; Python group of all changed paths by commit subject; git log on shared README, SCORING, JSON, runner, registry and debt paths",
+    "git diff --name-only 76b4738 HEAD -- harness; git diff --name-only 057e6ba HEAD -- harness; git rev-parse HEAD",
+    "rg and read-only inspection of recorded regrade, doctor, retry and Green logs"
+  ],
+  "changed_files": [
+    "measure/runs/rigor_a_h/phase-acceptance-p5-c6f9848.json",
+    "measure/runs/rigor_a_h/phase-acceptance-p5-c6f9848.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "retry_audit",
+  "confidence": "high",
+  "ratings": [
+    {"axis": "correctness", "score": 4, "evidence": "The exact EXPORT_CHECK and HISTORY_SHA pass at HEAD, and the six regrade retries match the original failure IDs."},
+    {"axis": "test_meaning", "score": 4, "evidence": "doctor.log:57-163 records real suite and canary runs with explicit exit codes, subject to the disclosed advisory timing policy."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "The 057e6ba..HEAD range contains only the planned record, log and generated JSON changes."},
+    {"axis": "evidence_quality", "score": 3, "evidence": "The operational checks have logs, but the required Phase 5 reviews at c6f9848 do not exist."}
+  ],
+  "reviewer_ratings": [
+    {"reviewer_role": "review-a", "reviewer_route": "openai/gpt-6.2-sol#high", "agreed": true, "score": 4, "evidence": "review-a-p4-76b4738.json establishes the admitted inventory, which remains unchanged at HEAD."},
+    {"reviewer_role": "review-b", "reviewer_route": "claude-agent/sonnet#xhigh", "agreed": true, "score": 4, "evidence": "review-b-p4-76b4738.json records the isolation scope at Phase 4, and the recompute script is now committed."},
+    {"reviewer_role": "adversarial", "reviewer_route": "openai/gpt-6.2-sol#high", "agreed": true, "score": 3, "evidence": "adversarial-76b4738.json passes twelve Phase 4 overlays, but it does not cover the Phase 5 activation."}
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "status": "fail",
+  "summary": "B1 through B7 are closed. A new stale registry phase note remains for domain_trust.",
+  "blocking_findings": [
+    "B8: measure/tracks.md says domain_trust test strategy is next. The plan marks task 1.2 complete and task 1.3 as the open worktree task. The registry note is stale."
+  ],
+  "nonblocking_findings": [
+    "B1 closed: H2_SCAN reports all=427 files with 122 stubs and 305 reset calls, plus corpus=49 files with 4 stubs and 45 reset calls.",
+    "B2 closed: 22f1a0d contains the strategy, plan, and index files. It does not contain the ignored strategy log. The plan now states this accurately, and the recorded log hash matches.",
+    "B3 closed: status lists neither rigor_a_h nor domain_trust as a closeout candidate. Both tracks have one [~] task.",
+    "B4 closed: PI_SHA reports 95 Pi records and the recorded hash. A changed score artifact changes the hash. PI_CHECK passes equal files and fails changed files.",
+    "B5 closed: SCORING_CHECK passes a valid synthetic document and fails the current document and a document with a missing condition.",
+    "B6 closed: METHOD_CHECK passes a valid synthetic page and fails the current page and a page missing the missing-key rule.",
+    "B7 closed: NFR6_CHECK passes at ratio 1.1000 and fails at ratio 1.2000 and on missing grade data.",
+    "measure/index.md does not list domain_trust/test-strategy.md, although the track index lists it.",
+    "Six of 95 Pi records lack at least one of score.json, results.json, and provenance.json. The hash command includes every existing protected file and detects additions or removals.",
+    "No prose sentence exceeded 25 words in the scanned target Markdown prose after excluding tables, commands, code, and quotations."
+  ],
+  "evidence": [
+    "HEAD and the new baseline are 9e749ba473baa8551ff0434816771f15570e493f.",
+    "The H2 scan uses every runs/*/candidate/app/items/error.tsx path without exclusion.",
+    "The exact H2 scan output is all=427 stub=122 reset=305 other=0 refresh_or_retry=0 and corpus=49 stub=4 reset=45 other=0 refresh_or_retry=0.",
+    "git show --name-only 22f1a0d lists measure/tracks/domain_trust/index.md, plan.md, and test-strategy.md. It omits the strategy log.",
+    "sha256sum measure/runs/domain_trust/strategy.log equals 246d2be6b7d5e16efad170bcc22f8401c0678053a78669dc00833b45607ab051.",
+    "The exact Pi hash command reports PI_RUNS=95 and PI_SHA=c41f6bae1aacc126e1a0c7f0a73be2758c82eeea97b20485fa0c695a88eab38b.",
+    "The Pi hash command detects a changed score.json in a temporary ignored-runs fixture.",
+    "The current plans have rigor_a_h: 1 [x], 1 [~], 20 [b], and domain_trust: 2 [x], 1 [~], 12 [b]. No legacy [ ] marker exists.",
+    "All target [x] task first lines carry existing SHAs. The claimed files exist in each cited commit.",
+    "corpus.json counts remain runs=49, stored_saturated=22, stored_saturated_models=10, opencode_runs=8, and pi_runs=41.",
+    "preview.json remains models=14, runs=34, and 112 cells. Verdict counts remain safe=49, unoptimized=14, risk=32, and unproven=17.",
+    "The fixture specification contains 54 checkbox markers.",
+    "AXIS_WEIGHTS remains completion 0.55, adversarial 0.20, adherence 0.15, and quality 0.10. SATURATED_WEIGHT remains 0.25.",
+    "The commits from 4bc286a to 9e749ba change only measure track documents. No fixture, model-visible file, harness file, or scoring file changed.",
+    "The A5 and A6 text scan has no matches. A14 records the stale registry phase class."
+  ],
+  "commands": [
+    "python3 ~/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py status --repo . -> PASS, exit 0; no target closeout candidate",
+    "python3 ~/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --repo . --role strategy --track rigor_a_h --log-file measure/runs/rigor_a_h/strategy.log -> PASS, exit 0",
+    "python3 ~/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --repo . --role strategy --track domain_trust --log-file measure/runs/domain_trust/strategy.log -> PASS, exit 0",
+    "The exact H2_SCAN command from rigor_a_h/spec.md -> PASS; all=427 and corpus=49 with the stated counts",
+    "git show --name-only --format= 22f1a0d -> PASS; strategy, plan, and index present; strategy log absent as documented",
+    "sha256sum measure/runs/domain_trust/strategy.log -> PASS; matches the plan hash",
+    "The exact domain_trust PI_SHA command with name audit-9e749ba -> PASS; PI_RUNS=95 and the recorded hash",
+    "PI_SHA temporary ignored-runs mutation test -> PASS; score.json mutation changed PI_SHA",
+    "PI_CHECK equal-file test -> PASS; PI_CHECK changed-file test -> FAIL as required",
+    "SCORING_CHECK copied from domain_trust/test-strategy.md -> PASS on synthetic good input; FAIL on current and malformed inputs",
+    "METHOD_CHECK copied from domain_trust/test-strategy.md -> PASS on synthetic good input; FAIL on current and malformed inputs",
+    "NFR6_CHECK copied from rigor_a_h/test-strategy.md -> PASS at ratio 1.1000; FAIL at ratio 1.2000 and on missing data",
+    "marker and first-line SHA audit script -> PASS; all target markers and closed-task SHAs are valid",
+    "jq corpus and preview count checks -> PASS; all required counts match",
+    "git diff --name-only 4bc286a..9e749ba -- fixture harness/score-calculation.ts harness/tests reference reference-variant reference-change -> PASS; empty",
+    "target Markdown prose sentence audit -> PASS; no sentence exceeded 25 words under the stated exclusions"
+  ],
+  "changed_files": [
+    "measure/runs/rigor_a_h/audit-9e749ba.json",
+    "measure/runs/rigor_a_h/audit-9e749ba.log",
+    "measure/anti-patterns.md"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [
+    "B8: measure/tracks.md has a stale domain_trust phase note."
+  ],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "retry_audit",
+  "confidence": "high"
+}

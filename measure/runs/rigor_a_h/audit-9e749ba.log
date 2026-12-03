@@ -1,0 +1,111 @@
+Measure orchestrator follow-up audit — rigor_a_h and domain_trust — baseline 9e749ba
+
+Verdict: fail.
+
+Finding status:
+
+- B1 closed. The spec defines every `runs/*/candidate/app/items/error.tsx` path.
+  The exact scan reports 427 files. It reports 122 stubs, 305 reset calls, and
+  zero other files. The 49 corpus paths report 4 stubs and 45 reset calls.
+- B2 closed. Commit `22f1a0d` contains the strategy, plan, and index files.
+  It does not contain the ignored strategy log. The plan states this fact and
+  records the matching SHA-256 value.
+- B3 closed. The status command lists neither target track as a closeout
+  candidate. Each target plan has one open `[~]` task.
+- B4 closed. The new Pi gate hashes ignored `runs/` artifacts. It reports 95
+  Pi records and the recorded hash. A temporary `score.json` mutation changes
+  the hash. Equal summary files pass `PI_CHECK`. Changed files fail it.
+- B5 closed. `SCORING_CHECK` passes a valid synthetic document. It fails the
+  current document and a document with a missing admission condition.
+- B6 closed. `METHOD_CHECK` passes a valid synthetic page. It fails the current
+  page and a page missing the missing-key rule.
+- B7 closed. `NFR6_CHECK` passes at ratio 1.1000. It fails at ratio 1.2000 and
+  when grade data is missing.
+- B8 new. `measure/tracks.md` says domain_trust test strategy is next. The plan
+  marks task 1.2 complete and task 1.3 as the open worktree task. A14 records
+  this stale registry phase note.
+
+Additional checks:
+
+- The target plans have valid markers. `rigor_a_h` has 1 `[x]`, 1 `[~]`, and
+  20 `[b]` tasks. `domain_trust` has 2 `[x]`, 1 `[~]`, and 12 `[b]` tasks.
+  No legacy `[ ]` marker exists.
+- Every closed task starts with a valid commit SHA. Each cited commit contains
+  the files claimed by its task.
+- `corpus.json` holds 49 runs, 22 saturated runs, 10 saturated models, 8
+  OpenCode runs, and 41 Pi runs.
+- `preview.json` holds 14 models and 34 runs. It holds 112 cells: 49 safe, 14
+  unoptimized, 32 risk, and 17 unproven.
+- The fixture specification has 54 checkbox markers.
+- The scoring formula, axis weights, SATURATED_WEIGHT, fixture, and
+  model-visible files have no changes from the prior audit base.
+- No model call or paid model run was scheduled by either track.
+- The A5 and A6 text scan is clean. A14 was appended for the new registry
+  phase drift class.
+- `measure/index.md` omits `domain_trust/test-strategy.md`. The track index
+  lists it. This is a nonblocking documentation gap.
+
+Required interphase command outputs:
+
+1. `python3 ~/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py status --repo .`
+
+```text
+repo: /home/daniebo/Desktop/lending-desk-bench
+head: 9e749ba473baa8551ff0434816771f15570e493f
+worktree: dirty
+M measure/anti-patterns.md
+?? .opencode/
+?? tech-debt.md
+incomplete_phases: 8
+[1] bench_incremental -- Phase 4: Verify and document (4/4 remaining)
+[2] bench_v2 -- Phase 7: Calibration and regrade (2/5 remaining)
+[3] bugfix_bench -- Phase 6: Reporting and rollout (1/6 remaining)
+[4] domain_trust -- Phase 1: Contract and setup (1/3 remaining)
+[5] harness_audit -- Phase 1: Make the self-checks run (1/5 remaining)
+[6] harness_audit -- Phase 6: Approved earlier, not started (3/4 remaining)
+[7] opencode_executor -- Phase 4: Verify and document (4/6 remaining)
+[8] rigor_a_h -- Phase 1: Contract and setup (1/2 remaining)
+next_phase: bench_incremental -- Phase 4: Verify and document
+closeout_candidates: 3
+[C1] change_bench
+[C2] go_catalog_w43
+[C3] tests_bench
+```
+
+Result: exit 0.
+
+2. `python3 ~/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --repo . --role strategy --track rigor_a_h --log-file measure/runs/rigor_a_h/strategy.log`
+
+```text
+PASS: strategy gate passed
+```
+
+Result: exit 0.
+
+3. `python3 ~/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --repo . --role strategy --track domain_trust --log-file measure/runs/domain_trust/strategy.log`
+
+```text
+PASS: strategy gate passed
+```
+
+Result: exit 0.
+
+Residual risk:
+
+The stale domain registry note blocks acceptance. The measure index omission
+may hide the domain test strategy from index readers. Six Pi records lack one
+protected artifact, although the hash gate detects changes to existing files,
+additions, and removals.
+
+MEASURE_AGENT_RESULT
+role: measure-orchestrator-audit
+status: complete
+track: rigor_a_h, domain_trust
+phase: track setup
+commits: none
+tests_run: python3 ~/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py status --repo . -> PASS (exit 0); python3 ~/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --repo . --role strategy --track rigor_a_h --log-file measure/runs/rigor_a_h/strategy.log -> PASS (exit 0); python3 ~/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --repo . --role strategy --track domain_trust --log-file measure/runs/domain_trust/strategy.log -> PASS (exit 0); B1 H2_SCAN -> PASS; B2 commit and log hash audit -> PASS; B4 Pi hash and mutation audit -> PASS; B5 SCORING_CHECK bad-input audit -> PASS; B6 METHOD_CHECK bad-input audit -> PASS; B7 NFR6_CHECK bad-input audit -> PASS; registry consistency audit -> FAIL for B8
+files_changed: measure/runs/rigor_a_h/audit-9e749ba.json; measure/runs/rigor_a_h/audit-9e749ba.log; measure/anti-patterns.md
+plan_updates: none
+known_failures: B8 stale domain_trust registry phase note; measure/index.md omits the domain_trust test strategy as a residual documentation gap
+handoff: Update the domain_trust registry phase note. Add the domain test strategy to measure/index.md. Re-run this audit after remediation.
+END_MEASURE_AGENT_RESULT

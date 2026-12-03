@@ -1,0 +1,15 @@
+MEASURE_AGENT_RESULT
+role: measure-mid-red
+status: pass
+track: rigor_a_h
+phase: Phase 3: Implement (Green), Review A round 2 remediation for Red
+baseline_sha: 9cb192a38a2d5a80c0359f1723c9376c6bd558a6
+role_base_sha: 4e15cfcba3b7ef790b04990296a523268460393b
+head_sha: 15167227d3b8cb514092adefe0d02dce39f17188
+commits: 3a79372 test(rigor_a_h): Review A round 2 remediation tests (RA-2, RA-4, RA-5, RA-12, RA-13); 1516722 measure(rigor_a_h): Review A round 2 remediation plan record; main 13d43c2 measure(rigor_a_h): sync plan from rigor-a-h (Review A round 2 remediation), pushed
+tests_run: RED_TEST_COMMAND scope (scenario-criteria, scenario-parser, corpus-sweep-cli, corpus-sweep) via heavy-run.sh, exit 1: Test Files 2 failed | 2 passed (4), Tests 11 failed | 29 passed (40)
+files_changed: harness/tests/meta/scenario-criteria.test.ts; harness/tests/meta/scenario-parser.test.ts; harness/tests/meta/corpus-sweep-cli.test.ts; measure/tracks/rigor_a_h/plan.md
+plan_updates: Review A round 2 remediation group under 3.7 with Red SHA 3a79372 and failing tests per finding; 3.8 stays the only [~]; STATUS_CHECK=pass blocked=9 open=1
+known_failures: RA-2 four parser cases fail (contiguous split reads Chen Wei, aria-hidden status dropped, sr-only text counted, br fused); RA-4 diagnostic-id and fresh-artifact cases fail (fourth arg equals raw id, stale sweep-prefixed artifact hides the new C.renders failure); RA-5 four CLI cases fail (missing scenario grades as pass with exit 0, qualifying partial prints verdict=pass, valid=false counted, wrong identity counted); RA-12 isolation case fails (report lands in real reports, pre-existing bytes change); RA-13 passes with breakage proof (temporary third exception status fails check 5, reverted)
+handoff: Green owns RA-3, RA-14, RA-15, the CLI fixes (unique sweep-prefixed fourth arg, read only the fresh diagnostic artifact, validate every counted current and scenario id, check score.json valid and run identity, fail the gate on partial corpus, honor SWEEP_REPORT_DIR), and the parser fixes for contiguous splits, aria-hidden, sr-only clip, and br boundaries. The fake runner honors $4, matches raw and sweep-prefixed ids, writes results.json plus score.json under runs/$4, and derives the default score identity from $4; Green may rely on that shape. The worktree file reports/rigor-sweep-2026-11-29.json holds a synthetic cli-* run id from the round 1 tests (ignored, not a real sweep); Green can remove it. No implementation file was edited in this round.
+END_MEASURE_AGENT_RESULT

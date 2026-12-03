@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "role": "phase-acceptance",
+  "track": "rigor_a_h",
+  "phase": "## Phase 5: Activate, generate docs, and doctor",
+  "phase_base_sha": "76b4738d76916d8fe7ea37f2b99eb9a91aff085b",
+  "baseline_sha": "5f87fc37acaecf5fef329e1b4aaf28e6c15b994c",
+  "role_base_sha": "5f87fc37acaecf5fef329e1b4aaf28e6c15b994c",
+  "audited_head_sha": "5f87fc37acaecf5fef329e1b4aaf28e6c15b994c",
+  "status": "pass",
+  "summary": "All seven Phase 5 tasks have committed evidence. The current export, preserved history, regrade coverage and doctor evidence meet the amended specification. The applicable reviews pass on the audited HEAD.",
+  "blocking_findings": [],
+  "nonblocking_findings": [],
+  "evidence": [
+    "HEAD at entry and exit: 5f87fc37acaecf5fef329e1b4aaf28e6c15b994c. Phase base 76b4738d76916d8fe7ea37f2b99eb9a91aff085b agrees with the prior acceptance result and all three prerequisite results.",
+    "F1 withdrawn: review-a-p5-5f87fc3.json, review-b-p5-5f87fc3.json and adversarial-p5-5f87fc3.json each pass with empty blocker and violation lists. Each names the audited HEAD and Phase 5. No test-only HEAD advance was necessary. Review C and UX review do not apply under test-strategy.md:452-460.",
+    "F2 withdrawn for Phase 5: current-HEAD prerequisite reviews and this audit replace the prior combined-phase coverage decision. Final-acceptance-c6f9848.json F1-F3 remain final-gate coordination items. The orchestrator is obtaining the other phase results and will run the configured final gates.",
+    "5.1: f91d905 records D1 approved on 2026-12-03 at spec.md:479, with Daniel's task ID. The D1 regex returns one line. sweep-admitted.log:57-58 confirms the passing gate and eight saturated frontier runs. The totals on plan.md:471 belong to the pre-merge decision, not the actual activation regrade.",
+    "5.2: merge 1b51938 follows the D1 approval commit. c287189 records the regrade log and trusted lists. The initial batch reports 135 ok, 6 not-ok and 64 skipped (regrade.log:4841). All six failures and two missed trial runs have successful retries.",
+    "5.2: regrade.log:2,6568 records the two schedule checks at 06:36:08 and 10:57:45 local time on 2026-12-03. The current NFR10_VERIFY code prints NFR10.PASS against this log. The scoring file diff against 0ec436b is empty. The earlier e449c63 difference comes from the pre-branch docs-and-ops commit 36ba742.",
+    "5.2: trusted-before.txt has zero lines and trusted-after.txt has 130 lines. The TRUSTED_CHECK exit of 1 is explicit in regrade.log:6565-6566,6635. All 58 class changes are failing to current (regrade.log:6575-6633). FR-7 and AC-8 amendments at spec.md:374-379,510-515 accept these facts. No gate exit was relabeled as a pass.",
+    "5.2: the read-only PI_SHA calculation uses the same sort order and file list as the strategy. It prints PI_RUNS=95 and PI_SHA=cbd3f3860a551ba255ace23454f3ee3f8ef080913e701b5532beddda71484b8c, equal to both regrade log digests.",
+    "5.3: 4f2029b changes the three data exports and the two public documents. The exact current EXPORT_CHECK command with ADMITTED=F.return-race,G.body-shape,E.return-retry prints true, exit 0. HISTORY_SHA=df2833d79f16cfaf7fefc6890eaf9940edcfa08dc2fcc47c1c5691068f908938, equal to regrade.log:6. History contains 19 arm rows, so it is not empty.",
+    "5.4: f569a20 records doctor.log:57-64,85-91 with both meta runs passing and rc=0. The initial PIPESTATUS diagnostic and blank marker are not the pass evidence. The heavy-run rc and Vitest summaries are the pass evidence. The five agent-free canaries have valid=true, total=100 and rc=0 at lines 118-119,129-130,140-141,151-152,162-163. The harness diff after f569a20 is empty. Some canaries ran under the existing advisory timing policy.",
+    "5.5: d53d1cc records the six failed-run retries, each with REGRADED valid=true and RETRY rc=0 (regrade-retry.log:26-158). The export and model-page generation evidence at lines 159-198 includes the matching history hash and successful export check. The spec amendment also records the pre-existing AC-2 control exception.",
+    "5.6: 5c6bd05 records successful retries of both trial ids at regrade-retry.log:250-251,277-278. A fresh read-only comparison against all 203 stored OpenCode provenance ids found 143 valid regrades and 60 skip ids, with no missing id. The initial batch's 64 skips include four ids outside that OpenCode provenance set. The original skip reasons were 62 no-gradeable-work records, one hard contract violation and one missing execution identity.",
+    "5.6: the current NFR10_VERIFY checks nonnegative elapsed time (test-strategy.md:137). regrade-retry.log:204-229 records its good and reversed-log cases and the expanded export check's good and five bad cases. The six other track closeout SHAs and the SCORING.md and README.md attribution SHAs in plan.md:511 resolve to the named commits. 46738b6 and 91681e7 record the task SHA and Green result.",
+    "5.7: cfb352b changes README.md:71 and docs/methodology.html:131 to the board-only claim. The scenario-criteria search returns six lines. The every-stored search returns none. The ark1128p search in data and model pages returns none. The independent export check finds 24 ranked arm rows and 12 ranked models, all with OpenCode executor and all three admitted Boolean keys. Every top-level executor and results map matches an arm. No ranked arm fails these checks.",
+    "5.7: cfb352b records the declined adversarial Nit at tech-debt.md:530-532. 5f87fc3 records the 5.7 SHA and Green log. Review A's two additional nits are routed to tech debt by the orchestrator. The earlier Phase 5 documentation Nit is resolved by the new sentence.",
+    "Scope: 76b4738..HEAD contains the parallel main-track commits, but the scenario registry, sweep, controls, scoring, reference and scenario test paths do not change. The first-parent merge imports the prior reviewed work. 1b51938..HEAD changes only public exports, public docs, Measure evidence, plan, spec, strategy and debt. The unrelated tracks explain the wider diff and registry changes. No Measure framework contract or banned-term filter changed in Phase 5.",
+    "A5: the current Phase 5 plan has no PASS=N, FAIL=0 or all-checks-pass claim. The explicit exit evidence supports both meta-suite claims. The plan records the earlier regrade failure count and the TRUSTED_CHECK exception. The seven tasks have [x] markers and resolvable evidence commits. Status lists rigor_a_h as a closeout candidate, not an incomplete phase.",
+    "The audit did not run any suite, canary, regrade or model call. It used committed execution evidence and read-only data checks, as directed."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git status --short; git rev-parse 76b4738 0ec436b",
+    "python3 ~/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py status --repo .",
+    "git log --first-parent --oneline 76b4738..HEAD; git show --stat --oneline f91d905 c287189 4f2029b f569a20 d53d1cc 906dee1 5c6bd05 46738b6 91681e7 5f6f844 cfb352b 5f87fc3",
+    "git diff --name-status 76b4738..HEAD -- harness/tests harness/corpus-sweep.ts harness/score-calculation.ts harness/playwright.config.ts reference reference-change reference-variant fixture",
+    "git diff 1b51938..HEAD -- README.md docs/methodology.html measure/tracks/rigor_a_h/spec.md measure/tracks/rigor_a_h/test-strategy.md; git diff --exit-code 0ec436b HEAD -- harness/score-calculation.ts",
+    "git diff --name-only 1b51938^1..1b51938; git diff --name-only 1b51938..HEAD; git diff --name-only f569a20..HEAD -- harness",
+    "jq prerequisite role identity, SHA, phase, status and violation fields; all three applicable results pass on 5f87fc3",
+    "python3 shlex extraction and execution of the exact EXPORT_CHECK jq command from test-strategy.md:125; true, rc=0",
+    "jq -S history projection and sha256sum via Python subprocess; HISTORY_SHA=df2833d79f16cfaf7fefc6890eaf9940edcfa08dc2fcc47c1c5691068f908938",
+    "python3 execution of the dedented NFR10_VERIFY body from test-strategy.md:135-138 against regrade.log; NFR10.PASS",
+    "python3 read-only provenance enumeration, sort and sha256sum; PI_RUNS=95, PI_SHA matches, MISSED_IDS=none",
+    "python3 read-only ranked and history row enumeration, executor, Boolean admitted key and duplicate field equality checks; pass",
+    "python3 read-only log parsing for CLASS_CHANGED, skip reasons, trusted-list lengths and completed Phase 5 tasks",
+    "rg D1 decision pattern; one line; rg scenario-criteria text, every-stored text, trial ids and A5 claims; expected results",
+    "git show -s --format for the six other track closeout SHAs and cbe83e6, 0fcb707, 36ba742; git rev-parse HEAD"
+  ],
+  "changed_files": [
+    "measure/runs/rigor_a_h/phase-acceptance-p5-5f87fc3.json",
+    "measure/runs/rigor_a_h/phase-acceptance-p5-5f87fc3.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis": "correctness", "score": 5, "evidence": "The current export passes all admitted-key checks, and the live artifact digest matches regrade.log:6."},
+    {"axis": "test_meaning", "score": 4, "evidence": "regrade-retry.log:204-229 proves the negative checks, but the reviewed duplicate-field gate Nit remains in debt."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "git diff --name-only 1b51938..HEAD shows only the planned activation and remediation paths."},
+    {"axis": "evidence_quality", "score": 4, "evidence": "doctor.log:57-163 and regrade-retry.log:250-300 hold explicit results; the first meta suite also has a blank PIPESTATUS marker."}
+  ],
+  "reviewer_ratings": [
+    {"reviewer_role": "review-a", "reviewer_route": "openai/gpt-6.2-sol#high", "agreed": true, "score": 5, "evidence": "The independent export check confirms the review's 24 ranked arm rows and matching top-level keys."},
+    {"reviewer_role": "review-b", "reviewer_route": "volcengine-agent-plan/glm-5.4#high", "agreed": true, "score": 4, "evidence": "git diff confirms no harness change after the doctor commit, and the public data search confirms the trial IDs are absent."},
+    {"reviewer_role": "adversarial", "reviewer_route": "openai/gpt-6.2-sol#high", "agreed": true, "score": 5, "evidence": "The actual ranked top-level maps match their arm maps, and tech-debt.md:530-532 records the remaining gate Nit."}
+  ]
+}

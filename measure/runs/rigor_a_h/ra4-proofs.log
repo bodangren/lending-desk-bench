@@ -1,0 +1,74 @@
+[canary-rigor-reference-ra3-1] HOST NOT READY
+  load        7.78 on 12 cpu = 0.65/cpu   (budget <= 1.0)
+  available   15905MB                    (budget >= 2500MB)
+  swap used   9871MB                    (budget <= 2000MB)
+  top consumers:
+      RSS %CPU COMMAND
+    1560436 12.4 opencode
+    491320 5.5 MainThread
+    340440 42.6 chrome
+    307920 1.8 claude
+    303172 1.8 claude
+[canary-rigor-reference-ra3-1] host busy — proceeding under always-publish policy; timing-sensitive assertions are advisory
+[canary-rigor-reference-ra3-1] local/reference arm=a
+[canary-rigor-reference-ra3-1] invoking agent...
+[canary-rigor-reference-ra3-1] AGENT_SKIP=1 - seed prepared (track=build, overlay applied)
+[canary-rigor-reference-ra3-1] agent exit=0 in 1s
+[canary-rigor-reference-ra3-1] HOST NOT READY
+  load        7.95 on 12 cpu = 0.66/cpu   (budget <= 1.0)
+  available   15824MB                    (budget >= 2500MB)
+  swap used   9871MB                    (budget <= 2000MB)
+  top consumers:
+      RSS %CPU COMMAND
+    1568772 12.4 opencode
+    491824 5.5 MainThread
+    395416 20.8 chrome
+    302664 1.7 claude
+    299164 62.8 chrome-headless
+[canary-rigor-reference-ra3-1] host busy — proceeding under always-publish policy; timing-sensitive assertions are advisory
+[canary-rigor-reference-ra3-1] grading on a contended host — timing assertions are advisory
+[canary-rigor-reference-ra3-1] gate typecheck=true build=true
+[canary-rigor-reference-ra3-1] TOTAL 100  gate=True  T0=100% T1=100% T2=100%
+[canary-rigor-reference-ra3-1] doctor ran=True err=0 warn=0 penalty=0 | quality=1.00
+[canary-rigor-reference-ra3-1] 1s on task | in 0 out 0 cacheR 0 cacheW 0 | $0.0000 | 0 turns
+[canary-rigor-reference-ra3-1] SUSPECT: graded under load 7.95 on 12 cpu, 15823MB avail — timing-sensitive failures are advisory under the always-publish policy
+[canary-rigor-reference-ra3-2] HOST NOT READY
+  load        16.60 on 12 cpu = 1.38/cpu   (budget <= 1.0)
+  available   15537MB                    (budget >= 2500MB)
+  swap used   9867MB                    (budget <= 2000MB)
+  top consumers:
+      RSS %CPU COMMAND
+    1749072 12.4 opencode
+    658796 116 chrome-headless
+    521340 37.5 chrome-headless
+    512756 5.5 MainThread
+    323284 70.9 chrome-headless
+[canary-rigor-reference-ra3-2] host busy — proceeding under always-publish policy; timing-sensitive assertions are advisory
+[canary-rigor-reference-ra3-2] local/reference arm=a
+[canary-rigor-reference-ra3-2] invoking agent...
+[canary-rigor-reference-ra3-2] AGENT_SKIP=1 - seed prepared (track=build, overlay applied)
+[canary-rigor-reference-ra3-2] agent exit=0 in 1s
+[canary-rigor-reference-ra3-2] HOST NOT READY
+  load        16.71 on 12 cpu = 1.39/cpu   (budget <= 1.0)
+  available   15064MB                    (budget >= 2500MB)
+  swap used   9867MB                    (budget <= 2000MB)
+  top consumers:
+      RSS %CPU COMMAND
+    1777348 12.4 opencode
+    667524 30.1 chrome-headless
+    614620 373 chrome-headless
+    491956 5.5 MainThread
+    323164 72.9 chrome-headless
+[canary-rigor-reference-ra3-2] host busy — proceeding under always-publish policy; timing-sensitive assertions are advisory
+[canary-rigor-reference-ra3-2] grading on a contended host — timing assertions are advisory
+[canary-rigor-reference-ra3-2] gate typecheck=true build=true
+[canary-rigor-reference-ra3-2] TOTAL 100  gate=True  T0=100% T1=100% T2=100%
+[canary-rigor-reference-ra3-2] doctor ran=True err=0 warn=0 penalty=0 | quality=1.00
+[canary-rigor-reference-ra3-2] 1s on task | in 0 out 0 cacheR 0 cacheW 0 | $0.0000 | 0 turns
+[canary-rigor-reference-ra3-2] SUSPECT: graded under load 16.71 on 12 cpu, 15064MB avail — timing-sensitive failures are advisory under the always-publish policy
+[sensitivity-F.return-race] running control-sensitivity-f-return-race-0-mx32u8ot-bf8f07
+[sensitivity-F.return-race] PASS -> runs/control-sensitivity-f-return-race-0-mx32u8ot-bf8f07/artifacts/control-verification.json
+summary -> runs/control-batch-mx32u8ot-50a877/artifacts/verify-controls-summary.json
+[sensitivity-F.return-race] running control-sensitivity-f-return-race-0-mx32xn2n-967587
+[sensitivity-F.return-race] PASS -> runs/control-sensitivity-f-return-race-0-mx32xn2n-967587/artifacts/control-verification.json
+summary -> runs/control-batch-mx32xn2m-a64882/artifacts/verify-controls-summary.json

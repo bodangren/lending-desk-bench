@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "status": "inconclusive",
+  "summary": "Closeout underway; final acceptance provenance matches pre-closeout HEAD.",
+  "blocking_findings": [],
+  "nonblocking_findings": [],
+  "evidence": ["measure/runs/rigor_a_h/final-acceptance-5f87fc3-r2.json audited_head_sha matches 5f87fc37acaecf5fef329e1b4aaf28e6c15b994c"],
+  "commands": [],
+  "changed_files": [],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "medium"
+}

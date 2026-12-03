@@ -1,0 +1,12 @@
+MEASURE_AGENT_RESULT
+role: review-a
+status: blocked
+track: rigor_a_h
+phase: Phase 3: Implement (Green)
+commits: none
+tests_run: Three targeted meta files, 20 tests passed. In-memory CLI and retry fixtures and browser parser checks run with remaining failures.
+files_changed: measure/runs/rigor_a_h/review-a-4e15cfc.json and measure/runs/rigor_a_h/review-a-4e15cfc.log
+plan_updates: none
+known_failures: RA-2 through RA-5 remain blocking in part. RA-12 is a new blocker in the CLI integration test. Existing agreed exceptions remain.
+handoff: Route five blockers to Green with retry_implementation. Do not start the corpus sweep with raw run ids or stale artifact fallback. The original RA-1, RA-6 and RA-7 reproductions are fixed.
+END_MEASURE_AGENT_RESULT

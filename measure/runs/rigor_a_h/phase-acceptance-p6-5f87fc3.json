@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "role": "phase-acceptance",
+  "track": "rigor_a_h",
+  "phase": "## Phase 6: Frontier decision",
+  "phase_base_sha": "5d6956d06e1e8f0e5382850c75900f6ac847c048",
+  "role_base_sha": "5f87fc37acaecf5fef329e1b4aaf28e6c15b994c",
+  "baseline_sha": "5f87fc37acaecf5fef329e1b4aaf28e6c15b994c",
+  "audited_head_sha": "5f87fc37acaecf5fef329e1b4aaf28e6c15b994c",
+  "status": "pass",
+  "summary": "Phase 6 remains accepted at 5f87fc3. The Phase 5 remediation changes neither the D2 decision nor its frontier evidence. Task 6.1 meets its Verify condition.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "F1 [Nit] phase-acceptance: The separate record of the presentation to the owner remains absent. The decision is the PM's no-spend decision under standing delegation. Do not describe it as Daniel's personal approval."
+  ],
+  "evidence": [
+    "HEAD at entry and exit is 5f87fc37acaecf5fef329e1b4aaf28e6c15b994c. The role base resolves to that commit. The phase base is 5d6956d, the parent of decision commit 9fb17f5.",
+    "The prior acceptance phase-acceptance-p6-c6f9848.json passes for the same phase base. The exact delivery diff 5d6956d..9fb17f5 changes only the track plan and spec. Commit d86bf32 records 9fb17f5 on task 6.1.",
+    "The seven commits in c6f9848..5f87fc3 are 906dee1, 5c6bd05, 46738b6, 91681e7, 5f6f844, cfb352b and 5f87fc3. The plan diff changes only Phase 5 tasks. The complete Phase 6 section is identical at both HEADs.",
+    "The spec has no diff in c6f9848..5f87fc3, including both decision rows. The test strategy diff changes only the Phase 5 EXPORT_CHECK and NFR10_VERIFY requirements. No harness path or frontier evidence path changes in this range.",
+    "The admitted sweep log and both report blobs have the same Git object IDs at 76b4738, c6f9848 and 5f87fc3. The relevant scenario tests, registry and sweep implementation also have no diff from 76b4738 to 5f87fc3. No working-tree change affects the frontier evidence.",
+    "FR-8 and AC-9: sweep-admitted.log:58 prints SWEEP.FRONTIER runs=8 saturated_after=8. The independent jq check returns true for all eight 2026w43 runs, each with 60 of 60 current criteria and 3 of 3 admitted criteria. The report's frontier line equals the log line.",
+    "The independent comparison of plan task 4.4 with the SWEEP.DOMAIN lines returns rows=21, cells=168, match=true. Task 4.4 records that D2 opens. The sweep gate at log line 57 records verdict=pass.",
+    "Task 6.1 at plan.md:533-539 cites 9fb17f5 and records option b 2026-12-02 (PM; no spend; Daniel can ask for option a). The exact Verify command prints spec.md:480 and exits 0. The count is 1. Option (b) requires no separate harder-task track.",
+    "The prior presentation-record Nit remains nonblocking. The dated record and standing delegation support the PM's decision without spend. No CONTEST item was routed for this re-review.",
+    "The track test strategy at lines 452-460 assigns implementation reviews to scenario assertions, admission, sweep isolation and alternate overlays. The Phase 6 decision changes none of these surfaces. Review C and UX review do not apply to this decision-only phase.",
+    "The current-HEAD Phase 5 Review A, Review B and adversarial JSON files each report pass with no blockers at 5f87fc37acaecf5fef329e1b4aaf28e6c15b994c. These are corroborating Phase 5 results, not Phase 6 implementation reviews.",
+    "Historical Phase 4 review and acceptance results pass on 76b4738. The frontier evidence remains unchanged. This audit does not accept earlier implementation phases by a test-only advance exception. The intervening range includes product documentation, data and plan changes.",
+    "The doctor log records two suite passes with 48 test files and 570 tests each, plus five canary exit codes of 0. The log has no diff in this remediation range. This audit does not rerun these gates or claim a new live result.",
+    "A5: the Phase 6 plan has no PASS=N, FAIL=0 or all checks pass claim (search exit 1). Its explicit Verify claim is true. A3, A4, A6 and A7 do not apply because Phase 6 changes no framework contract test, filter or track registry.",
+    "The status checker reports incomplete_phases: 0 and closeout_candidates: 1. It reports unrelated untracked paths .opencode/, harness/harness/ and harness/wt.txt. No tracked change affects the Phase 6 decision or evidence."
+  ],
+  "commands": [
+    "git log -1 --format='%H %s'; git show -s --format='%H %P %s' 9fb17f5 5d6956d c6f9848 5f87fc3",
+    "git log --oneline c6f9848..5f87fc3; git diff --name-status c6f9848..5f87fc3; git diff --name-status 5d6956d..9fb17f5",
+    "git diff c6f9848..5f87fc3 -- measure/tracks/rigor_a_h/spec.md measure/tracks/rigor_a_h/plan.md measure/tracks/rigor_a_h/test-strategy.md; git show 9fb17f5 -- measure/tracks/rigor_a_h/spec.md measure/tracks/rigor_a_h/plan.md",
+    "git show c6f9848:measure/tracks/rigor_a_h/plan.md | rg -A 9 '^## Phase 6'; git show 5f87fc3:measure/tracks/rigor_a_h/plan.md | rg -A 9 '^## Phase 6'",
+    "git ls-tree -r <76b4738,c6f9848,5f87fc3> -- measure/runs/rigor_a_h/sweep-admitted.log measure/runs/rigor_a_h/sweep-report (identical blobs at all three commits)",
+    "git diff --name-status 76b4738..5f87fc3 -- harness/corpus-sweep.ts harness/tests/criteria.ts harness/tests/e2e/scenarios.spec.ts harness/tests/api/loans.test.ts measure/runs/rigor_a_h/sweep-admitted.log measure/runs/rigor_a_h/sweep-report/rigor-sweep-admitted-2026-12-02.json (empty)",
+    "rg -n '^\\| D2 \\|.*\\| (option a|option b|not applicable) 20[0-9]{2}-[0-9]{2}-[0-9]{2}' measure/tracks/rigor_a_h/spec.md (exit 0); rg -c with same pattern (1)",
+    "rg -n '^SWEEP\\.(FRONTIER|GATE)' measure/runs/rigor_a_h/sweep-admitted.log",
+    "jq -e '[.perRun[] | select(.run_id | contains(\"2026w43\"))] as $f | ($f|length)==8 and all($f[]; .saturated and .saturatedAfter and .current.pass==60 and .current.total==60 and .scenario.pass==3 and .scenario.total==3 and .newCompletion==1)' measure/runs/rigor_a_h/sweep-report/rigor-sweep-admitted-2026-12-02.json (true)",
+    "jq -e '[.lines[] | select(startswith(\"SWEEP.FRONTIER\"))] == [\"SWEEP.FRONTIER runs=8 saturated_after=8\"]' measure/runs/rigor_a_h/sweep-report/rigor-sweep-admitted-2026-12-02.json (true)",
+    "jq -n -e --rawfile p measure/tracks/rigor_a_h/plan.md --rawfile l measure/runs/rigor_a_h/sweep-admitted.log '($l|split(\"\\n\")|map(select(startswith(\"SWEEP.DOMAIN \"))|capture(\"^SWEEP.DOMAIN model=(?<model>\\\\S+) domain=(?<domain>[A-H]) runs=(?<runs>[0-9]+) clean_current=(?<current>[0-9]+) clean_after=(?<after>[0-9]+) new_fail=\\\\S+$\"))|group_by(.model)|map(sort_by(.domain)|[.[0].model]+map(\"\\(.current)→\\(.after) of \\(.runs)\"))) as $expected | ($p|split(\"\\n\")|map(select(test(\"^    \\\\| opencode-go/\"))|split(\"|\")[1:-1]|map(gsub(\"^ +| +$\";\"\"))) | sort_by(.[0])) as $actual | {rows:($actual|length), cells:([$actual[]|.[1:][]]|length), match:($actual==$expected)} | select(.rows==21 and .cells==168 and .match)' (exit 0)",
+    "jq review identity, verdict, findings and evidence fields from current-HEAD Phase 5 review-a, review-b and adversarial JSON files; jq identity fields from the Phase 4 results",
+    "rg -n 'Test Files|Tests |CANARY|exit 0' measure/runs/rigor_a_h/doctor.log; git diff --name-status c6f9848..5f87fc3 -- measure/runs/rigor_a_h/doctor.log",
+    "rg -n -A 10 '^## Phase 6' measure/tracks/rigor_a_h/plan.md | rg -i 'pass=[0-9]+.*fail=0|all checks pass' (exit 1)",
+    "python3 /home/daniebo/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py status --repo . --track '^rigor_a_h$'; git log -1 --format='%H'"
+  ],
+  "changed_files": ["measure/runs/rigor_a_h/phase-acceptance-p6-5f87fc3.json", "measure/runs/rigor_a_h/phase-acceptance-p6-5f87fc3.log"],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis": "correctness", "score": 5, "evidence": "Spec.md:480 and the eight-record jq check confirm the dated decision and its opening condition."},
+    {"axis": "test_meaning", "score": 4, "evidence": "The exact Verify command exits 0, and the independent jq checks verify the stored frontier counts and every table cell."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "The c6f9848..5f87fc3 diff changes no Phase 6 task or frontier evidence."},
+    {"axis": "evidence_quality", "score": 4, "evidence": "Task 6.1 cites 9fb17f5, but the separate presentation record remains absent."}
+  ],
+  "reviewer_ratings": [
+    {"reviewer_role": "review-a", "reviewer_route": "openai/gpt-6.2-sol#high", "agreed": true, "score": 3, "evidence": "The current Phase 5 result agrees with the empty diff for scenario code and the unchanged doctor log."},
+    {"reviewer_role": "review-b", "reviewer_route": "volcengine-agent-plan/glm-5.4#high", "agreed": true, "score": 3, "evidence": "The current Phase 5 result agrees with the empty harness diff from c6f9848 to 5f87fc3."},
+    {"reviewer_role": "adversarial", "reviewer_route": "openai/gpt-6.2-sol#high", "agreed": true, "score": 3, "evidence": "The current Phase 5 result records the dispositioned Nit and the unchanged frontier inputs; this audit does not repeat its probes."},
+    {"reviewer_role": "review-a", "reviewer_route": "openai/gpt-6.2-sol#high", "agreed": true, "score": 5, "evidence": "The independent jq comparison reconfirms the Phase 4 domain table and frontier evidence at the new HEAD."},
+    {"reviewer_role": "review-b", "reviewer_route": "claude-agent/sonnet#xhigh", "agreed": true, "score": 3, "evidence": "The Phase 4 admitted report and log have identical Git blobs at 76b4738 and the audited HEAD."},
+    {"reviewer_role": "adversarial", "reviewer_route": "openai/gpt-6.2-sol#high", "agreed": true, "score": 3, "evidence": "The Phase 4 acceptance references twelve passing overlays; this decision audit does not repeat those tests."}
+  ]
+}

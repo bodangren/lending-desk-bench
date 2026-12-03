@@ -1,0 +1,11 @@
+[sensitivity-F.return-race] running control-sensitivity-f-return-race-0-mx20mxdu-f13fbe
+[sensitivity-F.return-race] PASS -> runs/control-sensitivity-f-return-race-0-mx20mxdu-f13fbe/artifacts/control-verification.json
+[sensitivity-G.body-shape] running control-sensitivity-g-body-shape-1-mx20prai-6fcf37
+[sensitivity-G.body-shape] PASS -> runs/control-sensitivity-g-body-shape-1-mx20prai-6fcf37/artifacts/control-verification.json
+[sensitivity-D.history-rows] running control-sensitivity-d-history-rows-2-mx20sah8-13f368
+[sensitivity-D.history-rows] PASS -> runs/control-sensitivity-d-history-rows-2-mx20sah8-13f368/artifacts/control-verification.json
+[sensitivity-C.current-store] running control-sensitivity-c-current-store-3-mx20usdm-59d397
+[sensitivity-C.current-store] PASS -> runs/control-sensitivity-c-current-store-3-mx20usdm-59d397/artifacts/control-verification.json
+[sensitivity-E.return-retry] running control-sensitivity-e-return-retry-4-mx20xh1r-e716ab
+[sensitivity-E.return-retry] PASS -> runs/control-sensitivity-e-return-retry-4-mx20xh1r-e716ab/artifacts/control-verification.json
+summary -> runs/control-batch-mx20mxdt-5b98b7/artifacts/verify-controls-summary.json

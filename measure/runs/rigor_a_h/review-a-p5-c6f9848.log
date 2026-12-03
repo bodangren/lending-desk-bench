@@ -1,0 +1,12 @@
+MEASURE_AGENT_RESULT
+role: review-a
+status: complete
+track: rigor_a_h
+phase: ## Phase 5: Activate, generate docs, and doctor
+commits: none
+tests_run: EXPORT_CHECK true; HISTORY_SHA matches; PI_SHA matches; score-calculation diff empty; three negative export fixtures exit 1; doctor.log shows both meta suites and all five canaries passed; no suites rerun
+files_changed: measure/runs/rigor_a_h/review-a-p5-c6f9848.json; measure/runs/rigor_a_h/review-a-p5-c6f9848.log
+plan_updates: none
+known_failures: F1 Blocker: two gradeable Ark OpenCode trial records omitted from regrade; public documentation overstates scope. F2 Nit: incomplete main-path attribution.
+handoff: Route F1 to Green with retry_implementation. Regrade the two gradeable trial records without publication, or record an authorized scope exclusion. Correct the two public documentation statements. Apply the late-finding and round limits before dispatch. Phase 2-4 scenario review evidence remains valid.
+END_MEASURE_AGENT_RESULT

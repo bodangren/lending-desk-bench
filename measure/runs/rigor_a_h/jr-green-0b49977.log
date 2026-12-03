@@ -1,0 +1,12 @@
+MEASURE_AGENT_RESULT
+role: measure-jr-green
+status: pass
+track: rigor_a_h
+phase: Phase 3: Implement (Green)
+commits: implementation dc120c0; plan evidence 8356508; main board sync 335fb6b
+tests_run: the four-file targeted command exits 0 with Test Files 4 passed (4) and Tests 42 passed (42). Two CANARY build reference runs score valid=true and total=100 with G.body-shape and all four browser scenario ids passed. verify-controls.ts --id sensitivity-F.return-race passes twice with calibration_passed=true. Green gate part 1 exits 0 with Tests 17 passed (17); parts 2 and 3 exit 1 with Test Files 1 failed | 45 passed (46), Tests 1 failed | 534 passed (535), the only failure tests/meta/go-cost.test.ts, the agreed exception. STATUS_CHECK=pass blocked=9 open=1.
+files_changed: harness/tests/e2e/scenarios.spec.ts; harness/corpus-sweep.ts; measure/tracks/rigor_a_h/plan.md. No Red test or fixture was edited.
+plan_updates: Review A round 3 group under 3.7 records RA-3 and RA-5 with SHA dc120c0, the exact compared loan fields, the two review fixtures, and the gate evidence. The earlier full-snapshot claim is corrected to the exact field list. Task 3.8 is the only [~].
+known_failures: tests/meta/go-cost.test.ts is the agreed Green-gate exception. Two early canary attempts hit EADDRINUSE from other projects' concurrent e2e jobs; they were retried with new run ids and no code change. All earlier recorded exceptions remain unchanged.
+handoff: Review A round 3 remediation complete. RA-3 waits for each desk's POST response, requires exactly one visible stated error, and compares the loan id set, the prepared loan's returnedAt and every other loan's returnedAt. RA-5 requires the exact diagnostic identity and writes one verdict to stdout, gate.verdict and every saved SWEEP.GATE line. phase_base_sha=725db8b4d81e883bc2ac082869b6ae9622c3e9e3; role_base_sha=0b49977a14cb84b6f052611dc4136c7d47433d52; final Green HEAD=8356508; main sync 335fb6b. Every heavy call ran through heavy-run.sh with the worktree TMPDIR and a lock check. Task 3.8 remains for the adversarial role.
+END_MEASURE_AGENT_RESULT

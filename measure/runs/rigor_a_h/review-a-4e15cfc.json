@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "role": "review-a",
+  "track": "rigor_a_h",
+  "phase": "Phase 3: Implement (Green)",
+  "baseline_sha": "4e15cfcba3b7ef790b04990296a523268460393b",
+  "phase_base_sha": "725db8b4d81e883bc2ac082869b6ae9622c3e9e3",
+  "role_base_sha": "4e15cfcba3b7ef790b04990296a523268460393b",
+  "audited_head_sha": "4e15cfcba3b7ef790b04990296a523268460393b",
+  "status": "fail",
+  "summary": "The remediation fixes the original retry predicate and the main-pass guard. The sweep now runs from the correct directory, but its output path violates the diagnostic-run contract. The parser and race still have incorrect-result cases.",
+  "blocking_findings": [
+    "RA-2 [Blocker] review-a: harness/tests/e2e/_scenario.ts:128-155 — the original three parser cases now pass. The fix inserts a space between every pair of text nodes. A real browser shows Chen Weiming for <span>Chen Wei<b>ming</b></span>, but the parser returns Chen Wei. It also drops the visible status in <span aria-hidden=\"true\">returned</span>, although aria-hidden does not hide text visually. Preserve contiguous visible text within a token and distinguish visual hiding from exclusion from the accessibility tree. Add both cases to the parser test.",
+    "RA-3 [Blocker] review-a: harness/tests/e2e/scenarios.spec.ts:35-65 — the fix compares loan ids and returnedAt, and counts visible errors. It does not wait for an actual settled outcome: the required pending label Returning… has no exact Return match, so returns===0 classifies a pending desk as settled. One visible error and one pending desk satisfy both polls. A later second error or store write can escape the assertions. Await both action outcomes, require the successful and rejected states, then compare the final loan snapshot. Correct the full-snapshot claim in plan.md:271.",
+    "RA-4 [Blocker] review-a: harness/corpus-sweep.ts:292-317 — the runner cwd, failing-run exit, and frontier ids are fixed. The remediation changes the fourth argument from sweep-<id> to the raw corpus id. This violates FR-4. The real runner assigns WORK=runs/$RUN_ID at run.sh:92 and clears that directory at run.sh:1140. A corpus stored in the output worktree is therefore at risk. The fallback prefers an old sweep-<id> result over the new raw-id grade. An in-memory runner produced a new C.renders failure, but a stale prefixed artifact gave SWEEP.REPRO match=1 and saturated_after=1. Use the unique diagnostic run id as the fourth argument and read only its fresh artifact. Make the fake runner honor the actual argument rather than writing a different directory.",
+    "RA-5 [Blocker] review-a: harness/corpus-sweep.ts:325-354 — both directions of current-criterion mismatch now report correctly, and a missing current result exits 1. The validation excludes scenario ids, so a missing F.return-race in a runner result is accepted as a failed scenario with exit 0. An incomplete synthetic corpus with three qualifying grades emits SWEEP.GATE verdict=pass before it prints SWEEP.INCOMPLETE and exits 1. The report also retains a pass verdict. Validate every counted current and scenario id as a Boolean, check fresh grade identity and validity, and make incomplete output report a failed gate. Add missing-scenario and qualifying-partial fixtures.",
+    "RA-12 [Blocker] review-a: harness/tests/meta/corpus-sweep-cli.test.ts:79-114 and harness/corpus-sweep.ts:356-362 — the new CLI integration test writes to the real dated report path. The cleanup preserves a pre-existing filename but cannot restore its contents. The worktree already contains reports/rigor-sweep-2026-11-29.json with a synthetic cli-* run id, which proves that a fake test report reached the real report directory. A later meta gate could replace a genuine sweep report without notice. Inject an isolated output root for the tests and assert that the source report remains unchanged."
+  ],
+  "nonblocking_findings": [
+    "RA-13 [Nit] review-a: harness/tests/meta/scenario-criteria.test.ts:189-196 — the current repair fixture names exactly H.loading and P.hydration-clean as exceptions, but the check accepts status=exception for any of the six controls. Assert the exact two exception ids, separately from the exact collateral contract.",
+    "RA-14 [Nit] review-a: harness/tests/e2e/scenarios.spec.ts:109-123 — RA-9 now waits for the initial catalogue badges, which fixes the primary cache warm-up gap. The detail visits wait for headings only, not the detail state. Wait for the relevant visible detail status if a later refinement depends on warming its data.",
+    "RA-15 [Nit] review-a: harness/tests/meta/scenario-parser.test.ts:17 — the new meta test launches bundled Chromium rather than system Chrome. The current host has Chromium and the tests pass. Use the existing system Chrome channel to avoid a separate browser installation requirement."
+  ],
+  "evidence": [
+    "HEAD at start and end is 4e15cfcba3b7ef790b04990296a523268460393b. Prior reviewed HEAD is 00ae3fe9b95ffe1ad9d2c6bab99cf77807622939. The immutable phase base remains 725db8b4d81e883bc2ac082869b6ae9622c3e9e3. Read the 10-file remediation diff and the earlier review findings.",
+    "RA-1 withdrawn: extracted the actual new retry predicate from scenarios.spec.ts:149. The fixture with an old returned loan and a prepared open loan prints false. It prints true only after the prepared loan closes. The rejection check also uses the prepared id.",
+    "RA-2 original split-name, split-status and hidden-row test cases pass 3/3. The extra browser fixtures prove the remaining name-split and visible aria-hidden defects.",
+    "RA-3 ids and returnedAt checks preserve the prior returned records at the first snapshot. The new visible-error locator is correct, but the pending label exposes a timing gap in the settlement predicate.",
+    "RA-4 and RA-5 in-memory execution of the real transpiled CLI with a fake filesystem and runner: cwd is harness; runner exit 1 causes CLI exit 1; SWEEP.FRONTIER runs=2 saturated_after=1; SWEEP.REPRO match=0 total=2 mismatches=a:C.renders,b:D.renders. Missing current result exits 1. Missing scenario exits 0, stale prefixed artifact hides the new failure, and three qualifying grades with one absent run emit verdict=pass with exit 1.",
+    "RA-6 withdrawn: the repair JSON lists all six ids, every live target and expected failure is compared with the frozen base, and each repaired collateral set must equal its reviewed contract. P.searchparams-async no longer allows C.current-store. The targeted check passes, and the final six-control gate reports calibration_passed=true.",
+    "RA-7 withdrawn: the actual new scenario-only list regression test passes because assertMainPassOrder throws on an empty main pass. The positive fixture and live 60-spec manifest pass.",
+    "RA-8 recorded as a future task under plan.md:275. The scope preserves the existing A1 decision.",
+    "RA-9 initial catalogue states are now asserted before the mutation. Both detail headings are awaited. The two reference canaries pass the scenario criterion.",
+    "RA-10 and RA-11 withdrawn: plan.md now gives the correct 9.69 percentage-point excess, task 1.2 has the real 0ec436b SHA on its first line, the preserved unpaired log contains the five original base times, and task 3.7 cites dec6a35.",
+    "Targeted review tests: 3 files, 20 tests passed, including the actual parser and missing-main-pass regressions. The new disk-writing CLI test was not re-run because its real output path already exists. The CLI was exercised with in-memory dependencies instead, without writing a report.",
+    "Both remediation canary score records have valid=true, total=100, and all five scenario results true. Both control batches are calibrated: 5/5 and 6/6. Green gate log part 1 shows 17 passes. Parts 2 and 3 show 518 passes and exactly the agreed go-cost failure.",
+    "The remediation does not change the accepted A2 limit, the 34 allow-list pairs, the two recorded control exceptions, the bug registry, or Playwright configuration. No need to re-open these items.",
+    "No tests, plans, or production files were edited by this review. The existing graph is still absent; direct source references establish the changed caller contracts."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git log --oneline 00ae3fe..HEAD; git diff --stat 00ae3fe..HEAD; git diff --check 00ae3fe..HEAD",
+    "flock -n /home/daniebo/Desktop/lending-desk-bench/.tmp/weekly-cron.lock true && /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd /home/daniebo/Desktop/lending-desk-bench-rigor/harness && TMPDIR=/home/daniebo/Desktop/lending-desk-bench-rigor/.tmp/tmp BENCH_META=1 npx vitest run tests/meta/scenario-criteria.test.ts tests/meta/corpus-sweep.test.ts tests/meta/scenario-parser.test.ts --maxWorkers=1' — PASS 20/20",
+    "node in-memory source extraction and execution of the E.return-retry predicate — open=false, closed=true",
+    "node TypeScript transpilation of corpus-sweep.ts in a VM with fake filesystem, runner and completion metric for the partial-gate case — corrected current-id mismatch and missing-current checks; incorrect raw-id, missing-scenario, stale-artifact and partial-gate outcomes",
+    "heavy-run.sh, worktree TMPDIR, npx tsx -e real parser invocation in Chromium with synthetic DOM — Chen Weiming parsed as Chen Wei; visible aria-hidden status produced no row. The standalone tsx browser-evaluate transform requires an inert __name helper; the Vitest parser tests do not.",
+    "Python read-only comparison of remediation canary and control reports and the three Green gate logs — matches the plan"
+  ],
+  "changed_files": [
+    "harness/corpus-sweep.ts",
+    "harness/tests/e2e/_scenario.ts",
+    "harness/tests/e2e/scenarios.spec.ts",
+    "harness/tests/meta/corpus-sweep-cli.test.ts",
+    "harness/tests/meta/fixtures/scenario-criteria/control-repairs.json",
+    "harness/tests/meta/fixtures/scenario-criteria/main-pass-manifest.json",
+    "harness/tests/meta/scenario-criteria.test.ts",
+    "harness/tests/meta/scenario-parser.test.ts",
+    "harness/tests/sensitivity-controls.ts",
+    "measure/tracks/rigor_a_h/plan.md"
+  ],
+  "test_strategy_violations": [
+    "RA-2: excluded markup differences and rendered history oracle, strategy sections 6 and 7.",
+    "RA-3: exactly one finished desk error and final store snapshot, strategy section 5.1.",
+    "RA-4: FR-4 diagnostic id and NFR-4 read-only corpus.",
+    "RA-5: incomplete sweep and graded result validity, FR-4 and FR-5.",
+    "RA-12: synthetic CLI tests overwrite the real sweep report."
+  ],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "retry_implementation",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis":"correctness","score":2,"evidence":"The diagnostic runner receives the raw corpus id at corpus-sweep.ts:301, and the live parser misidentifies Chen Weiming."},
+    {"axis":"test_meaning","score":3,"evidence":"Twenty targeted tests pass and the new CLI tests cover both mismatch directions, but the fake runner does not follow the real output-id contract."},
+    {"axis":"scope_discipline","score":4,"evidence":"The 10-file remediation changes only the reviewed test and sweep surfaces, aside from the unintended report output."},
+    {"axis":"evidence_quality","score":4,"evidence":"The two canaries and control batches agree with the plan, but the new settlement and CLI tests omit the remaining demonstrated cases."}
+  ]
+}

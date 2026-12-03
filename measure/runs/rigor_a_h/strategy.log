@@ -1,0 +1,104 @@
+strategy role log — rigor_a_h — 2026-10-25 (replacement of the rejected draft of commit 638751a)
+role base: e449c633fc94bde7cd154bfe156f0de54852d768 (worktree dirty with other tracks' untracked paths and an unrelated edit of measure/tracks/opencode_executor/plan.md)
+
+Inputs read:
+- /tmp/opencode/brief-opus-fresh.md (task brief), fixture/measure/tracks/lending_desk/spec.md
+- harness/tests/{criteria.ts,spec-matrix.ts,sensitivity-controls.ts,negative-controls.ts}, harness/tests/meta/{spec-matrix-contract.ts,spec-matrix.test.ts}
+- harness/tests/{unit,api,e2e}/*.ts, harness/{grade.sh,run.sh,score-calculation.ts,track-scoring.ts,provenance.ts,plan-work.ts,regrade-run.sh,regrade-all.sh,verify-controls.ts,verify-bugs.ts,export-site-data.py}, SCORING.md
+- reference/, reference-variant/, fixture/app/api/bench-state/route.ts, fixture/node_modules/next/dist/docs/01-app/03-api-reference/03-file-conventions/error.md
+- runs/*/artifacts/{score.json,provenance.json} of all 80 build runs; the 9 task files of the 8 w43 candidates; selected files of the Pi-era saturated candidates
+
+Evidence produced (no benchmark run, no model call, no write under harness/ or fixture/):
+- measure/tracks/rigor_a_h/corpus.json: 49 publishable build runs, 22 saturated (10 models), 8 OpenCode, 41 Pi
+- static read: returnItem without a closeLoan guard in 19 of 49 runs (4 saturated: a-muse-spark-1-2 w37/w38, a-muse-spark-1-3 w37/w38); a null-body crash in POST/PATCH in a-muse-spark-1-2 w37/w38
+- 67 distinct computeLoanStatus texts over 80 build trees, no behavior difference beyond 4 stubs and 1 boundary defect
+- 0 of 426 stored error.tsx files call router.refresh or unstable_retry; Next 16.2.11 documents reset() as "without re-fetching"
+
+Commands and results:
+1. python3 ~/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py status --repo .
+   exit 0; output line: "[7] rigor_a_h -- Phase 1: Contract and setup (1/1 remaining)"
+2. jq -c '.counts' measure/tracks/rigor_a_h/corpus.json
+   {"runs":49,"stored_saturated":22,"stored_saturated_models":10,"opencode_runs":8,"pi_runs":41}
+3. Plan structure check (grep over plan.md): tasks 22; [x] 0; [~] 1; [b] 21; legacy [ ] 0; every [b] task carries deferred:<owner>; every task has a Verify line
+4. Sentence-length check (python over spec.md, plan.md, test-strategy.md; code, inline code, quotes, and Verify lines excluded): 0 sentences over 25 words
+5. python3 ~/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --repo . --role strategy --track rigor_a_h --log-file measure/runs/rigor_a_h/strategy.log
+   see the final report of the role for the result
+
+TURN 1 RESULT (superseded)
+role: strategy
+status: complete
+track: rigor_a_h
+phase: track setup
+commits: none (the orchestrator commits the track files; plan task 1.1 records the SHA)
+tests_run: measure_interphase_checks.py status --repo . -> exit 0, rigor_a_h Phase 1 (1/1 remaining); measure_interphase_checks.py role-gate --role strategy --track rigor_a_h -> PASS; no product test, no meta test, no benchmark run, no model call
+files_changed: measure/tracks/rigor_a_h/{spec.md,plan.md,test-strategy.md,metadata.json,index.md} (rewritten), measure/tracks/rigor_a_h/corpus.json (new), measure/tracks.md (active entry title and table row), measure/index.md (corpus row), measure/runs/rigor_a_h/strategy.log (this file, gitignored)
+plan_updates: new plan, 6 phases (contract and setup, Red, Green, separation measurement, activation with docs and doctor, frontier decision), 22 tasks; 1.1 [~] waits for the orchestrator commit; 21 tasks [b] with deferred:<owner> (orchestrator, mid-red, jr-green, adversarial-testing, review-a, owner)
+known_failures: none
+handoff: (1) Commit the 6 track files and the 2 registry files by explicit path; record the SHA in task 1.1. The rejected draft stays in git at 638751a. (2) Task 1.2 creates the worktree ../lending-desk-bench-rigor on branch rigor-a-h; every harness edit of Phases 2-4 happens there, because any change under harness/tests, fixture, or a reference tree stales every stored record on main and plan-work.ts would then schedule paid reruns (spec NFR-3). (3) Owner decisions: D1 (activation and publication) after the gate; D2 (harder task or accept) only when all 8 frontier runs stay saturated, which the static read predicts. (4) The predicted gate margin is exactly at the threshold (2 models, 3 levels); a failed gate is a valid result for D2.
+END OF TURN 1 RESULT (superseded by the turn 2 result below)
+
+==========================================================================
+strategy role log — rigor_a_h — turn 2 — 2026-10-25
+role base: e449c633fc94bde7cd154bfe156f0de54852d768 (HEAD unchanged; worktree dirty with other tracks' untracked paths and an unrelated edit of measure/tracks/opencode_executor/plan.md)
+
+Requests of turn 2:
+(1) Fold in the owner requirement of 2026-10-25 (fidelity for each domain: to spec, error-free, optimized; safe and risk domains for cheap models).
+(2) Fix the findings of measure/runs/rigor_a_h/audit-e449c63.{json,log}: B2 (A6 registry rows), N1 (AC-8), N2 (NFR-10), N3 (FR-7). B1 stays as it is, by instruction.
+(3) Keep the strategy gate green, the marker vocabulary, and estimated_tasks.
+
+Inputs read (read-only):
+- measure/runs/rigor_a_h/audit-e449c63.{json,log}
+- harness/export-site-data.py (load_entry by_domain, latest_week_entry, main, DOMAINS), docs/results.html, docs/assets/js/site.js, docs/assets/data/benchmark.json
+- harness/provenance.ts (hash file lists), harness/score-calculation.ts (statedUnder, probes), harness/score-freshness.ts (states, --many), harness/cron-weekly.sh (flock lock), reports/weekly-cron-*.log
+- harness/tests/{criteria.ts,spec-matrix.ts}, harness/tests/meta/spec-matrix-contract.ts, harness/tests/{e2e,api}/*.ts (probe surfaces)
+- runs/*/artifacts/{score.json,results.json,provenance.json} of the 49 corpus runs; reference/app/items/[id]/page.tsx; two w43 candidate detail pages
+
+Decision on the owner requirement:
+- rigor_a_h keeps its scope (check strength) and adds one item: SWEEP.DOMAIN lines (FR-8, test strategy sections 3.2 case 9 and 8, plan tasks 2.2, 4.1, 4.4, 6.1). No new task; estimated_tasks stays 22.
+- The publication goes to a new track, domain_trust (spec, plan, preview.json, metadata, index). Reasons: no suite change, regrade, or D1 is needed; its files are outside both hashes; its gate is a data contract review and a browser review; a failed rigor_a_h gate must not hold back the matrix.
+
+Evidence produced (no benchmark run, no model call, no write under harness/ or fixture/):
+- The since rule is missing from the published domain block: 15 r1 corpus records hold E.error-announced or E.labels as false; 4 published history entries list E.error-announced as an E failure (hy3 a, glm-5.3-flash a, qwen3.7-plus a and b).
+- The results page renders domain data for the 4 ranked rows only. The 11 Pi history models carry a domains block that no page renders.
+- 20 Pi records (73 result keys) lack the 5 r2 probes and E.labels and E.error-announced.
+- P.dedup-item fails in 46 of 49 corpus runs, and in all 8 frontier runs; it is the only failed A-H criterion or probe of the frontier runs. The reference uses React cache; the frontier pages call getItem twice.
+- Preview matrix (measure/tracks/domain_trust/preview.json): 34 runs of 14 catalog models, N_MIN 2. Frontier: safe in 7 domains, unoptimized in D. With N_MIN 3, the frontier reads unproven in all 8 domains.
+- 7 of the 21 corpus models are outside the current catalog.
+- The corpus has 21 models, not 22.
+- Of 76 OpenCode records, score-freshness.ts reports 17 TRUSTED, 53 STALE-PROVENANCE, 5 INVALID, 1 GATE-BLOCKED.
+- A defect of turn 1 found and fixed: PI_SHA selected executor.kind == "pi". No record has it (95 Pi records use schema 1 with executor.pi). The old check hashed an empty list and always passed (A4).
+- A defect of turn 1 found and fixed: 54 files in hashed trees are untracked in main. A worktree from a commit lacks them, so task 1.2 now waits for their commit and compares BASE_HASH.
+
+Audit fixes:
+- B2 (A6): measure/tracks.md rows for bugfix_bench, tests_bench, change_bench now say "not committed" (bugfix_bench: in-progress, task 6.5 open). Verified: their track directories and harness code are untracked; no [x] task in the three plans holds a SHA (grep found no 7-40 hex token).
+- N1: spec FR-7 defines "current" as TRUSTED; AC-8 binds TRUSTED_CHECK; plan 5.2 runs TRUSTED_LIST before and after.
+- N2: spec NFR-10 defines the window (all of Sunday local time, and any time the cron lock is held) and the 24-hour job limit; NFR10_CHECK and NFR10_VERIFY in test strategy section 2; plan 4.1 and 5.2 run them.
+- N3: spec FR-7 names the export row conditions; EXPORT_CHECK and HISTORY_SHA in test strategy section 2; plan 5.3 runs them; plan 4.2 records ADMITTED.
+- B1: not changed, by instruction.
+
+Commands and results:
+1. PI_SHA (new selector, read-only, scratch list in /tmp/opencode/rigor) -> PI_RUNS=95, PI_SHA=c41f6bae1aacc126e1a0c7f0a73be2758c82eeea97b20485fa0c695a88eab38b
+2. HISTORY_SHA -> 638283919599e49f08368a41608a64a078cefab034dbd0f75282cb306902f521
+3. EXPORT_CHECK filters with ids G.get200 and X.none -> ranked true/false and history false/true as expected (exit 0 and exit 1)
+4. NFR10_VERIFY on a good and a bad synthetic log -> NFR10.PASS (exit 0) and AssertionError (exit 1)
+5. NFR10_CHECK -> exit 1 (2026-10-25 is a Sunday)
+6. score-freshness.ts --many over the 76 OpenCode score paths -> 17 TRUSTED, 53 STALE-PROVENANCE, 5 INVALID, 1 GATE-BLOCKED
+7. domain_trust FR3_CHECK on the current export -> false (exit 1); PATH_CHECK on HEAD~12..HEAD fails on PLAN.md and SCORING.md; on HEAD~3..HEAD it passes
+8. Sentence-length check (python; code blocks, tables, quotes, and inline code excluded) over rigor_a_h spec, plan, test strategy and domain_trust spec, plan, index -> over25: 0
+9. Plan marker check -> rigor_a_h: 22 tasks, 0 [x], 1 [~], 21 [b], 0 legacy [ ], every [b] has deferred:<owner>; domain_trust: 15 tasks, 0 [x], 1 [~], 14 [b], 0 legacy [ ], every [b] has deferred:<owner>
+10. jq empty over both metadata files and preview.json -> valid JSON; estimated_tasks 22 and 15
+11. python3 ~/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py status --repo . -> exit 0; lists "[4] domain_trust -- Phase 1: Contract and setup (1/1 remaining)" and "[8] rigor_a_h -- Phase 1: Contract and setup (1/1 remaining)"
+12. python3 ~/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --repo . --role strategy --track rigor_a_h --log-file measure/runs/rigor_a_h/strategy.log -> PASS: strategy gate passed
+
+MEASURE_AGENT_RESULT
+role: strategy
+status: complete
+track: rigor_a_h (and the new track domain_trust)
+phase: track setup, turn 2
+commits: none (the orchestrator commits; plan task 1.1 of each track records the SHA)
+tests_run: measure_interphase_checks.py status -> exit 0; role-gate --role strategy --track rigor_a_h -> PASS; read-only dry runs of PI_SHA, HISTORY_SHA, EXPORT_CHECK, NFR10_CHECK, NFR10_VERIFY, FR3_CHECK, PATH_CHECK, each with a pass case and a fail case; no product test, no meta test, no benchmark run, no model call
+files_changed: measure/tracks/rigor_a_h/{spec.md,plan.md,test-strategy.md,metadata.json}; measure/tracks/domain_trust/{spec.md,plan.md,preview.json,metadata.json,index.md} (new); measure/tracks.md (A6 rows, domain_trust entry and row); measure/index.md (domain_trust rows); measure/runs/rigor_a_h/strategy.log (this file, gitignored)
+plan_updates: rigor_a_h stays at 22 tasks (1.2 gains the untracked-file precondition and BASE_HASH; 2.2 has 9 cases; 4.1, 4.2, 4.4, 5.2, 5.3, 6.1 gain the new checks); domain_trust is a new plan of 15 tasks in 4 phases, 1.1 [~] and 14 [b] with deferred:<owner>
+known_failures: none in the track files. Outside the track: 54 untracked files in hashed trees in main block rigor_a_h task 1.2 until their owner commits them.
+handoff: (1) Commit by explicit path: the rigor_a_h files, the domain_trust directory, measure/tracks.md, and measure/index.md; record the SHAs in task 1.1 of each track. (2) Before rigor_a_h task 1.2, the owner of bugfix_bench, tests_bench, and change_bench commits harness/bugfix, harness/change, harness/tests-track, reference-change, harness/verify-bugs.ts, the untracked tests under harness/tests, and the three track directories. (3) domain_trust task 1.2 needs a strategy role for its test strategy. (4) Owner decisions open: rigor_a_h D1 and D2; domain_trust O1 (N_MIN, default 2) and O2 (publication, a deploy).
+END_MEASURE_AGENT_RESULT

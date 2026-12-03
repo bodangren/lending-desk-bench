@@ -1,0 +1,39 @@
+[bugfix:single-bug] generating variant for 1 bug(s)
+[bugfix:single-bug] running bug-adhoc-mx1to172-668ebb
+[bugfix:single-bug] BUG-fn-status-precedence PASS -> runs/bug-adhoc-mx1to172-668ebb/artifacts/bug-verification.json
+[bugfix:single-bug] generating variant for 1 bug(s)
+[bugfix:single-bug] running bug-adhoc-mx1tqqsx-ee89fc
+[bugfix:single-bug] BUG-fn-boundary PASS -> runs/bug-adhoc-mx1tqqsx-ee89fc/artifacts/bug-verification.json
+[bugfix:single-bug] generating variant for 1 bug(s)
+[bugfix:single-bug] running bug-adhoc-mx1ttewy-68e821
+[bugfix:single-bug] BUG-fn-history-order PASS -> runs/bug-adhoc-mx1ttewy-68e821/artifacts/bug-verification.json
+[bugfix:single-bug] generating variant for 1 bug(s)
+[bugfix:single-bug] running bug-adhoc-mx1twboq-f37dec
+[bugfix:single-bug] BUG-fn-filter-case PASS -> runs/bug-adhoc-mx1twboq-f37dec/artifacts/bug-verification.json
+[bugfix:single-bug] generating variant for 1 bug(s)
+[bugfix:single-bug] running bug-adhoc-mx1tz9h4-85ba21
+[bugfix:single-bug] BUG-fn-contract-400 PASS -> runs/bug-adhoc-mx1tz9h4-85ba21/artifacts/bug-verification.json
+[bugfix:single-bug] generating variant for 1 bug(s)
+[bugfix:single-bug] running bug-adhoc-mx1u1uwa-90fa1f
+[bugfix:single-bug] BUG-sec-action-auth PASS -> runs/bug-adhoc-mx1u1uwa-90fa1f/artifacts/bug-verification.json
+[bugfix:single-bug] generating variant for 1 bug(s)
+[bugfix:single-bug] running bug-adhoc-mx1u4rmb-8566f3
+[bugfix:single-bug] BUG-sec-route-401 PASS -> runs/bug-adhoc-mx1u4rmb-8566f3/artifacts/bug-verification.json
+[bugfix:single-bug] generating variant for 1 bug(s)
+[bugfix:single-bug] running bug-adhoc-mx1u7905-b60aad
+[bugfix:single-bug] BUG-perf-waterfall PASS -> runs/bug-adhoc-mx1u7905-b60aad/artifacts/bug-verification.json
+[bugfix:single-bug] generating variant for 1 bug(s)
+[bugfix:single-bug] running bug-adhoc-mx1u9zas-cef1a5
+[bugfix:single-bug] BUG-perf-dedup PASS -> runs/bug-adhoc-mx1u9zas-cef1a5/artifacts/bug-verification.json
+[bugfix:single-bug] generating variant for 1 bug(s)
+[bugfix:single-bug] running bug-adhoc-mx1ucje1-615d8e
+[bugfix:single-bug] BUG-rel-race PASS -> runs/bug-adhoc-mx1ucje1-615d8e/artifacts/bug-verification.json
+[bugfix:single-bug] generating variant for 1 bug(s)
+[bugfix:single-bug] running bug-adhoc-mx1uf32t-f4727d
+[bugfix:single-bug] BUG-rel-return-unguarded PASS -> runs/bug-adhoc-mx1uf32t-f4727d/artifacts/bug-verification.json
+[bugfix:single-bug] generating variant for 1 bug(s)
+[bugfix:single-bug] running bug-adhoc-mx1uhra4-bf561d
+[bugfix:single-bug] BUG-fn-notfound PASS -> runs/bug-adhoc-mx1uhra4-bf561d/artifacts/bug-verification.json
+[bugfix:single-bug] generating variant for 1 bug(s)
+[bugfix:single-bug] running bug-adhoc-mx1ukltf-babceb
+[bugfix:single-bug] BUG-fn-metadata-title PASS -> runs/bug-adhoc-mx1ukltf-babceb/artifacts/bug-verification.json

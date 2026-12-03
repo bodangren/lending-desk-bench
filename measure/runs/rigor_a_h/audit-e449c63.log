@@ -1,0 +1,75 @@
+Measure orchestrator audit — rigor_a_h — baseline e449c63
+
+Verdict: fail.
+
+Blocking findings:
+
+- B1. The spec claims 426 stored error.tsx files without defining stored scope. The current tree has 801 total, 797 under runs, and 427 candidate trees. The count reaches 426 only after excluding canary-build-2026w43-1792868000. No file uses router.refresh or unstable_retry. The claim is not reproducible without that exclusion.
+- B2. measure/tracks.md marks bugfix_bench, tests_bench, and change_bench complete. Their directories are untracked and absent from e449c63. This is anti-pattern A6.
+
+Nonblocking findings:
+
+- N1. AC-8 uses current without a definition. The plan uses TRUSTED without binding that term to AC-8.
+- N2. NFR-10 names the weekly cron time but does not define its execution window.
+- N3. FR-7 requires site export rows. Task 5.3 checks only the export summary count and documentation text.
+
+Required command output:
+
+1. `python3 ~/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py status --repo .`
+
+```text
+repo: /home/daniebo/Desktop/lending-desk-bench
+head: e449c633fc94bde7cd154bfe156f0de54852d768
+worktree: dirty
+incomplete_phases: 7
+[1] bench_incremental -- Phase 4: Verify and document (4/4 remaining)
+[2] bench_v2 -- Phase 7: Calibration and regrade (2/5 remaining)
+[3] bugfix_bench -- Phase 6: Reporting and rollout (1/6 remaining)
+[4] harness_audit -- Phase 1: Make the self-checks run (1/5 remaining)
+[5] harness_audit -- Phase 6: Approved earlier, not started (3/4 remaining)
+[6] opencode_executor -- Phase 4: Verify and document (4/6 remaining)
+[7] rigor_a_h -- Phase 1: Contract and setup (1/1 remaining)
+next_phase: bench_incremental -- Phase 4: Verify and document
+closeout_candidates: 3
+[C1] change_bench
+[C2] go_catalog_w43
+[C3] tests_bench
+```
+
+Result: exit 0.
+
+2. `python3 ~/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --repo . --role strategy --track rigor_a_h --log-file measure/runs/rigor_a_h/strategy.log`
+
+```text
+PASS: strategy gate passed
+```
+
+Result: exit 0.
+
+Verification:
+
+- The corpus count is 49. It has 22 saturated runs from 10 models.
+- The raw candidate count is 427. Excluding the diagnostic canary tree gives 426.
+- The completion weights are 47.25 before activation and 52.25 after five criteria.
+- The scoring file matches the baseline byte-for-byte.
+- The plan has no completed task. It uses only [x], [~], and [b] markers.
+- All blocked task blocks contain deferred:<owner>.
+- The A5 scan is clean. A6 remains due to untracked complete registry rows.
+- No prose sentence exceeded 25 words under the audit counting rule.
+
+Residual risk:
+
+The audit cannot verify future canaries, controls, sweep results, Pi byte identity, or model scheduling. Phase 1 remains open.
+
+MEASURE_AGENT_RESULT
+role: measure-orchestrator-audit
+status: complete
+track: rigor_a_h
+phase: track setup
+commits: none
+tests_run: python3 ~/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py status --repo . -> PASS (exit 0); python3 ~/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --repo . --role strategy --track rigor_a_h --log-file measure/runs/rigor_a_h/strategy.log -> PASS (exit 0); jq -c '.counts' measure/tracks/rigor_a_h/corpus.json -> PASS with runs=49, stored_saturated=22, stored_saturated_models=10, opencode_runs=8, pi_runs=41; git diff e449c63 -- harness/score-calculation.ts -> PASS with empty diff; error.tsx scope check -> FAIL to reproduce 426 without an unstated exclusion because raw candidate count is 427 and exclusion of the diagnostic canary gives 426
+files_changed: measure/runs/rigor_a_h/audit-e449c63.json; measure/runs/rigor_a_h/audit-e449c63.log
+plan_updates: none
+known_failures: B1 undefined stored error.tsx scope; B2 A6 registry overstatement; N1 undefined AC-8 current term; N2 undefined NFR-10 cron window; N3 incomplete FR-7 export-row verification
+handoff: Correct the stale spec evidence and resolve the A6 registry rows before Phase 1 closes. Define current and the cron window. Add an export-row assertion. Re-run this audit after remediation.
+END_MEASURE_AGENT_RESULT

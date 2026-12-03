@@ -1,0 +1,13 @@
+MEASURE_AGENT_RESULT
+role: phase-acceptance
+status: complete
+track: rigor_a_h
+phase: ## Phase 1: Contract and setup [checkpoint: 9cb192a]
+commits: none
+tests_run: Read-only checks only; status checker exit 0; corpus count, hash records, branch creation and five historical base canary results verified. No new suite, canary, regrade or model run.
+files_changed: measure/runs/rigor_a_h/phase-acceptance-p1-c6f9848.json; measure/runs/rigor_a_h/phase-acceptance-p1-c6f9848.log
+plan_updates: none
+known_failures: none blocking; the original e9fb565 meta suite and dependency install transcripts were not located
+handoff: Phase 1 setup passes at c6f9848. Preserve the original worktree timing log and base artifacts at closeout. This result does not replace the later-phase reviews or configured gates.
+END_MEASURE_AGENT_RESULT
+superseded_by: measure/runs/rigor_a_h/phase-acceptance-p1-5f87fc3.json (HEAD moved from c6f9848 to 5f87fc3)

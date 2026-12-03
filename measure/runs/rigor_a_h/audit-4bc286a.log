@@ -1,0 +1,88 @@
+Measure orchestrator audit — rigor_a_h and domain_trust — baseline 4bc286a
+
+Verdict: fail.
+
+Blocking findings:
+
+- B1. `rigor_a_h/spec.md:145` claims 426 stored `error.tsx` files. The tree has 427 candidate files. The count reaches 426 only after excluding `canary-build-2026w43-1792868000`. The exclusion is undefined.
+- B2. `domain_trust/plan.md:56-61` marks task 1.2 complete with SHA `22f1a0d`. That commit omits `measure/runs/domain_trust/strategy.log`. The plan says the orchestrator committed both artifacts.
+- B3. The status checker lists both target tracks as closeout candidates. `rigor_a_h` has 21 blocked tasks. `domain_trust` has 13 blocked tasks. This is anti-pattern A12.
+- B4. `domain_trust` has no Pi-record hash gate. `PATH_CHECK` inspects Git paths only. `runs/` is ignored. The plan cannot prove byte identity for legacy Pi records.
+- B5. `rigor_a_h` plan task 3.3 checks only two generic `SCORING.md` lines. It does not check the scenario admission rule required by FR-6 and AC-10.
+- B6. `domain_trust` plan task 3.3 checks only three `domain trust` mentions. It does not check the methodology contents required by FR-6 and AC-6.
+- B7. `rigor_a_h` NFR-6 requires a median grade-time threshold. The plan gives no exact command or output format for calculating the median.
+
+Verification:
+
+- `corpus.json` holds 49 runs, 22 saturated runs, 10 saturated models, 8 OpenCode runs, and 41 Pi runs.
+- `preview.json` holds 14 models and 34 runs. It holds 112 cells: 49 safe, 14 unoptimized, 32 risk, and 17 unproven.
+- `harness/score-calculation.ts` holds completion 0.55, adversarial 0.20, adherence 0.15, quality 0.10, and `SATURATED_WEIGHT` 0.25.
+- The fixture specification has 54 checkbox markers.
+- Both plans have valid markers. Counts are `rigor_a_h: 1 [x], 21 [b]` and `domain_trust: 2 [x], 13 [b]`. No legacy `[ ]` marker exists.
+- SHA `07b4df8` exists and contains the files claimed by both task 1.1 lines. SHA `22f1a0d` exists and contains `domain_trust/test-strategy.md`, but not its claimed strategy log.
+- The A1-A10 scan found no A6 registry overstatement text. The A5 phrase scan found no false `PASS=...FAIL=0` phrase. B2 remains a plan evidence defect.
+- A13 was appended for ignored-artifact hash blind spots.
+- No sentence exceeded 25 words in the scanned new Markdown prose after excluding tables, commands, code, and quotations.
+- The scoring file has no diff from baseline `4bc286a` or base `e449c63`.
+- No target-track production file changed from baseline before this audit.
+
+Required interphase command outputs:
+
+1. `python3 ~/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py status --repo .`
+
+```text
+repo: /home/daniebo/Desktop/lending-desk-bench
+head: 4bc286af868147d6473744edb5860319b7c41828
+worktree: dirty
+?? .opencode/
+?? tech-debt.md
+incomplete_phases: 6
+[1] bench_incremental -- Phase 4: Verify and document (4/4 remaining)
+[2] bench_v2 -- Phase 7: Calibration and regrade (2/5 remaining)
+[3] bugfix_bench -- Phase 6: Reporting and rollout (1/6 remaining)
+[4] harness_audit -- Phase 1: Make the self-checks run (1/5 remaining)
+[5] harness_audit -- Phase 6: Approved earlier, not started (3/4 remaining)
+[6] opencode_executor -- Phase 4: Verify and document (4/6 remaining)
+next_phase: bench_incremental -- Phase 4: Verify and document
+closeout_candidates: 5
+[C1] change_bench
+[C2] domain_trust
+[C3] go_catalog_w43
+[C4] rigor_a_h
+[C5] tests_bench
+```
+
+Result: exit 0.
+
+2. `python3 ~/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --repo . --role strategy --track rigor_a_h --log-file measure/runs/rigor_a_h/strategy.log`
+
+```text
+PASS: strategy gate passed
+```
+
+Result: exit 0.
+
+3. `python3 ~/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --repo . --role strategy --track domain_trust --log-file measure/runs/domain_trust/strategy.log`
+
+```text
+PASS: strategy gate passed
+```
+
+Result: exit 0.
+
+Residual risk:
+
+The audit cannot prove legacy Pi byte identity without a stored before-and-after hash. The audit cannot accept either track until the blocking findings are corrected.
+
+MEASURE_AGENT_RESULT
+role: measure-orchestrator-audit
+status: complete
+track: rigor_a_h, domain_trust
+phase: track setup
+commits: none
+tests_run: python3 ~/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py status --repo . -> PASS (exit 0); python3 ~/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --repo . --role strategy --track rigor_a_h --log-file measure/runs/rigor_a_h/strategy.log -> PASS (exit 0); python3 ~/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --repo . --role strategy --track domain_trust --log-file measure/runs/domain_trust/strategy.log -> PASS (exit 0); corpus count audit -> PASS; preview count audit -> PASS; scoring scope audit -> PASS; marker and commit audit -> FAIL for the uncommitted domain strategy log claim; evidence and plan coverage audit -> FAIL
+files_changed: measure/runs/rigor_a_h/audit-4bc286a.json; measure/runs/rigor_a_h/audit-4bc286a.log; measure/anti-patterns.md
+plan_updates: none
+known_failures: B1 undefined error.tsx evidence scope; B2 task 1.2 claims an artifact absent from 22f1a0d; B3 A12 status false closeout candidates; B4 missing domain Pi hash gate; B5 missing SCORING admission-rule check; B6 missing methodology-content check; B7 undefined median command and output
+handoff: Correct the stale evidence, completed-task claim, status checker blind spot, scope guard, and coverage gaps. Add the Pi hash guard from A13. Re-run this audit after remediation.
+END_MEASURE_AGENT_RESULT

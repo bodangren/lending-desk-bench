@@ -530,3 +530,8 @@ Source: `measure/runs/harness_audit/review-a-23cd701.json`.
 ## 2026-12-03 rigor_a_h EXPORT_CHECK
 
 - `EXPORT_CHECK` in `measure/tracks/rigor_a_h/test-strategy.md` accepts a ranked model with a missing top-level field, and it accepts duplicate top-level results that disagree with the arm results. Evidence: `adversarial-p5-91681e7.json` F2; the fixtures were in `.tmp/adv-p5/r2/`. The published export passes. Accepted by the orchestrator at the remediation round limit, 2026-12-03.
+
+## 2026-12-03 rigor_a_h closeout
+
+- Review A F3 (`review-a-p5-5f87fc3.json`): `docs/methodology.html:268` says all weeks share one ruler. The Pi history rows lack the scenario criteria. A one-off fix follows closeout.
+- Review A F4: `measure/runs/rigor_a_h/green-p5-r3-91681e7.log` lacks the standard `MEASURE_AGENT_RESULT` fields.

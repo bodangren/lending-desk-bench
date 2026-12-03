@@ -1,0 +1,18 @@
+MEASURE_AGENT_RESULT
+role: measure-mid-red
+status: pass
+track: rigor_a_h
+phase: Phase 2: Test (Red)
+red_kind: gap_closing
+baseline_sha: 9cb192a38a2d5a80c0359f1723c9376c6bd558a6
+role_base_sha: 1ca683050a4858188ea223fd2ed3131467832bf7
+head_sha: 25dadd6cd7e91e7634eab0c7489245f01d82e014
+commits: e5de70a2c68e6c3d49b75780e2b34f7d8e0e98df test(rigor_a_h): check 5 accepts reviewed collateral and names control repairs (A1); 25dadd6cd7e91e7634eab0c7489245f01d82e014 measure(rigor_a_h): collateral allow-list and control repairs (A1); main 5a549f3 measure(rigor_a_h): sync plan and spec from rigor-a-h (A1), pushed
+tests_run: RED_TEST_COMMAND via heavy-run.sh: Test Files 2 passed (2), Tests 16 passed (16), exit 0
+files_changed: harness/tests/meta/scenario-criteria.test.ts; harness/tests/meta/fixtures/scenario-criteria/collateral-allowlist.json (new); harness/tests/meta/fixtures/scenario-criteria/control-repairs.json (new); measure/tracks/rigor_a_h/spec.md; measure/tracks/rigor_a_h/plan.md
+plan_updates: Amendment A1 line under 2.1 with breakage proof and RED result; 3.4 stays the only [~]; STATUS_CHECK=pass blocked=13 open=1
+gaps: check 5 now validates the allow-list (pair count, one-line reason, known control, known criterion id, leak-pair rejection) and permits allow-listed collateral plus scenario ids; the repair list exempts the six named controls from the base comparison
+breakage_proof: temp leak-pair swap (P.searchparams-async/H.loading) failed check 5 with allow-list must not name leak pair; temp extra entry failed on the pair count; both reverted before commit
+known_failures: none in the Red scope; verify-controls --all still exits 1 on the pre-existing failures pending Green repairs
+handoff: Green 3.4 must (a) declare the allow-listed collateral on the matching existing controls so verify-controls --all accepts them, and (b) repair the six listed controls so each fails its own criterion with no leak id in its unexpected list; no spec or Red-test change needed for that work. All 34 allow-list rows were read against the control mutations in sensitivity-controls.ts and hold.
+END_MEASURE_AGENT_RESULT

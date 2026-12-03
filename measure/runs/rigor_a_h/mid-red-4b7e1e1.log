@@ -1,0 +1,15 @@
+MEASURE_AGENT_RESULT
+role: measure-mid-red
+status: pass
+track: rigor_a_h
+phase: Phase 3: Implement (Green), Review A round 3 remediation for Red
+baseline_sha: 9cb192a38a2d5a80c0359f1723c9376c6bd558a6
+role_base_sha: 4b7e1e11555b4f451c8cc5c979d688367681d8cc
+head_sha: 0b49977a14cb84b6f052611dc4136c7d47433d52
+commits: 7296da7 test(rigor_a_h): Review A round 3 remediation tests (RA-5); 0b49977 measure(rigor_a_h): Review A round 3 remediation plan record; main 262adbb measure(rigor_a_h): sync plan from rigor-a-h (Review A round 3 remediation), pushed
+tests_run: scenario-criteria, corpus-sweep, scenario-parser, corpus-sweep-cli via heavy-run.sh, exit 1: Test Files 1 failed | 3 passed (4), Tests 2 failed | 40 passed (42)
+files_changed: harness/tests/meta/corpus-sweep-cli.test.ts; measure/tracks/rigor_a_h/plan.md
+plan_updates: Review A round 3 remediation group under 3.7 with Red SHA 7296da7 and failing tests per finding; 3.8 stays the only [~]; STATUS_CHECK=pass blocked=9 open=1
+known_failures: RA-5 placeholder-identity case fails (literal $4 grade counted with exit 0); RA-5 report-consistency case fails (saved gate.verdict fail while saved and stdout SWEEP.GATE lines print verdict=pass); all other 40 tests pass
+handoff: Green owns RA-3 and the RA-5 production fixes (exact diagnostic identity only, single generated verdict shared by stdout and the saved report). The fake now writes the exact received fourth argument as score.json run_id and keeps a caller-supplied score byte-identical, so a literal "$4" reaches the file unchanged for the rejection case. The worktree reports/ directory is empty after the run; the round 2 synthetic report was already removed by Green. No implementation file was edited in this round.
+END_MEASURE_AGENT_RESULT

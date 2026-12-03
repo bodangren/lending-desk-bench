@@ -1,0 +1,33 @@
+
+ RUN  v4.1.10 /home/daniebo/Desktop/lending-desk-bench-rigor/harness
+
+ ✓ tests/meta/corpus-sweep-cli.test.ts (16 tests) 18583ms
+     ✓ runs the runner from the harness directory (RA-4)  1340ms
+     ✓ reports a failing runner (RA-4)  1119ms
+     ✓ passes frontier ids from the manifest to the summary (RA-4)  1153ms
+     ✓ builds stored verdicts from the record, not the grade (RA-5)  1191ms
+     ✓ treats a missing result for a counted id as an error (RA-5)  1126ms
+     ✓ rejects an incomplete corpus (RA-5)  1156ms
+     ✓ passes a unique diagnostic run id, never the raw corpus id (RA-4)  1155ms
+     ✓ reads only the fresh artifact of the diagnostic id (RA-4)  1173ms
+     ✓ leaves the corpus run folders unchanged (RA-4)  1176ms
+     ✓ treats a missing scenario result as an error (RA-5)  1165ms
+     ✓ rejects a grade with the literal placeholder identity (RA-5)  1087ms
+     ✓ saves one consistent verdict for a qualifying partial corpus (RA-5)  1173ms
+     ✓ reports a failed gate for a qualifying partial corpus (RA-5)  1152ms
+     ✓ rejects a fresh grade with valid=false (RA-5)  1101ms
+     ✓ rejects a fresh grade with the wrong run identity (RA-5)  1141ms
+     ✓ writes reports to the isolated root and keeps the real report (RA-12)  1163ms
+npm warn allow-scripts .npmrc allow-scripts setting is being ignored because --allow-scripts was passed on the command line
+ ✓ tests/meta/scenario-criteria.test.ts (8 tests) 1049ms
+     ✓ lists every scenario test after the main pass  1022ms
+ ✓ tests/meta/scenario-parser.test.ts (9 tests) 1181ms
+     ✓ parses a name split across inline elements  326ms
+ ✓ tests/meta/corpus-sweep.test.ts (9 tests) 24ms
+
+ Test Files  4 passed (4)
+      Tests  42 passed (42)
+   Start at  16:47:00
+   Duration  22.70s (transform 303ms, setup 0ms, import 1.30s, tests 20.84s, environment 0ms)
+
+JSON report written to /home/daniebo/Desktop/lending-desk-bench-rigor/harness/results.json

@@ -1,0 +1,51 @@
+Remediation of audit 4bc286a — rigor_a_h and domain_trust — 2026-10-25T11:25:44+08:00
+Baseline HEAD: 4bc286af868147d6473744edb5860319b7c41828. No commit. Changed files:
+ M measure/tracks/domain_trust/plan.md
+ M measure/tracks/domain_trust/spec.md
+ M measure/tracks/domain_trust/test-strategy.md
+ M measure/tracks/rigor_a_h/plan.md
+ M measure/tracks/rigor_a_h/spec.md
+ M measure/tracks/rigor_a_h/test-strategy.md
+
+$ python3 ~/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --repo . --role strategy --track rigor_a_h --log-file measure/runs/rigor_a_h/strategy.log
+PASS: strategy gate passed
+exit=0
+$ python3 ~/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --repo . --role strategy --track domain_trust --log-file measure/runs/domain_trust/strategy.log
+PASS: strategy gate passed
+exit=0
+
+$ python3 ~/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py status --repo .
+incomplete_phases: 8
+[1] bench_incremental -- Phase 4: Verify and document (4/4 remaining)
+[2] bench_v2 -- Phase 7: Calibration and regrade (2/5 remaining)
+[3] bugfix_bench -- Phase 6: Reporting and rollout (1/6 remaining)
+[4] domain_trust -- Phase 1: Contract and setup (1/3 remaining)
+[5] harness_audit -- Phase 1: Make the self-checks run (1/5 remaining)
+[6] harness_audit -- Phase 6: Approved earlier, not started (3/4 remaining)
+[7] opencode_executor -- Phase 4: Verify and document (4/6 remaining)
+[8] rigor_a_h -- Phase 1: Contract and setup (1/2 remaining)
+next_phase: bench_incremental -- Phase 4: Verify and document
+closeout_candidates: 3
+[C1] change_bench
+[C2] go_catalog_w43
+[C3] tests_bench
+
+STATUS_CHECK (plan text):
+STATUS_CHECK=pass blocked=20 open=1
+exit=0 rigor_a_h
+STATUS_CHECK=pass blocked=12 open=1
+exit=0 domain_trust
+
+H2_SCAN (spec text, B1):
+H2_SCAN scope=all files=427 stub=122 reset=305 other=0 refresh_or_retry=0
+H2_SCAN scope=corpus files=49 stub=4 reset=45 other=0 refresh_or_retry=0
+
+Marker counts:
+rigor_a_h x=1 wip=1 b=20 legacy=0 estimated_tasks=22
+domain_trust x=2 wip=1 b=12 legacy=0 estimated_tasks=15
+
+PI_SHA in main (rigor_a_h command): PI_RUNS=95 PI_SHA=c41f6bae1aacc126e1a0c7f0a73be2758c82eeea97b20485fa0c695a88eab38b
+strategy.log SHA-256 (domain_trust): 246d2be6b7d5e16efad170bcc22f8401c0678053a78669dc00833b45607ab051
+
+Score file scope: git diff e449c63 -- harness/score-calculation.ts -> 0 lines
+Out-of-scope paths changed: 0

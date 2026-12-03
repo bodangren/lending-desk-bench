@@ -1,0 +1,12 @@
+MEASURE_AGENT_RESULT
+role: measure-mid-red
+status: pass
+track: rigor_a_h
+phase: Phase 2: Test (Red)
+commits: de43ad3, ff23f8d (branch rigor-a-h), cb77abe (main sync)
+tests_run: cd harness && BENCH_META=1 npx vitest run tests/meta/scenario-criteria.test.ts --maxWorkers=1, exit 0, 7 passed (7), check 7 lists every scenario test after the main pass in 1057ms; bad-order proof: with catalogue.spec.ts temporarily renamed after scenarios.spec.ts, check 7 fails with F.return-race must run after every other main-pass test: expected 43 to be greater than 63, rename reverted before commit
+files_changed: harness/tests/meta/scenario-criteria.test.ts, measure/tracks/rigor_a_h/plan.md
+plan_updates: 2.1 carries Fix F-G1 de43ad3 with the bad-order proof, 2.1-2.3 SHAs moved to first task lines, 3.1 still [~]
+known_failures: none remaining in this file; the Red failures of mid-red-9cb192a.log stand (checks 1-4 and 7 failed at Red, checks 5 and 6 passed, corpus-sweep failed only on the missing module)
+handoff: F-G1 is fixed at baseline 9cb192a38a2d5a80c0359f1723c9376cbd558a6 with the board synced; Green continues from de43ad3.
+END_MEASURE_AGENT_RESULT

@@ -1,0 +1,329 @@
+{
+  "schema_version": 1,
+  "role": "adversarial-testing",
+  "track": "rigor_a_h",
+  "phase": "Phase 5: Activate, generate docs, and doctor",
+  "baseline_sha": "91681e76179898602f82684240b7644f40a78c34",
+  "audited_head_sha": "91681e76179898602f82684240b7644f40a78c34",
+  "phase_base_sha": "76b4738d76916d8fe7ea37f2b99eb9a91aff085b",
+  "role_base_sha": "91681e76179898602f82684240b7644f40a78c34",
+  "status": "fail",
+  "summary": "F1 is fixed. All original F2 fixtures now fail as required. The new top-level absence fixtures still pass EXPORT_CHECK. Both Ark trials are valid and absent from docs. The actual export and regrade log pass.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "F2 [Nit] adversarial-testing: EXPORT_CHECK at test-strategy.md:125 now rejects both original top-level mutations. It still accepts removal of the entire top-level executor or results field. It also accepts a flipped admitted result or an extra key in the top-level result map alone. The exporter copies both fields from the primary arm (harness/export-site-data.py:757-772). Removing the executor makes the model page show an em dash (docs/models/longcat-2.5.html:63-69,128). The actual export has both fields and exact primary-arm equality for all 12 models. Require both fields and equality with the selected primary arm if this gate must reject every malformed duplicate."
+  ],
+  "evidence": [
+    "F1 withdrawn: the exact updated NFR10_VERIFY exits 1 on reversed.log, a one-second reversed interval, one.log, sunday.log, exact24.log, over24.log and three.log.",
+    "NFR10_VERIFY prints NFR10.PASS on the actual regrade.log, good.log, a same-time pair and a pair one second below 24 hours. The actual log holds two CLEAR lines in time order at 06:36:08 and 10:57:45 on 2026-12-03, UTC+07:00.",
+    "F2 original fixtures fixed: the exact updated EXPORT_CHECK exits 1 on top-level-missing.json (one admitted key removed) and top-level-non-opencode.json. It also exits 1 on missing-admitted.json, non-opencode.json, history-admitted.json and empty-ranked.json.",
+    "F2 residual: EXPORT_CHECK prints true and exits 0 on absent-top-executor.json, absent-top-results.json, mismatched-top-result.json and extra-result-key.json. It exits 1 on null-top-executor.json and 5 on null-top-results.json. The current strategy explicitly checks top-level fields only when present. The requested negative-input gate therefore does not fully pass.",
+    "The extra-key fixture adds a key to the top-level map alone. The specification requires inclusion of admitted IDs, not a closed set of keys. The failure is the missing comparison with the primary arm, not the existence of a new criterion.",
+    "The exact EXPORT_CHECK prints true and exits 0 on the real benchmark. All 12 ranked top-level models have 83 result keys and an OpenCode executor. Each executor and result map equals its primary arm. All 24 ranked arms have the admitted keys. No history arm has an admitted key.",
+    "The mandatory HISTORY_SHA nonempty guard exits 1 on empty history, even though EXPORT_CHECK alone accepts it. Changed history result and run fixtures alter the digest. The actual digest is df2833d79f16cfaf7fefc6890eaf9940edcfa08dc2fcc47c1c5691068f908938, equal to regrade.log and regrade-retry.log.",
+    "runs/a-doubao-seed-evolving-ark1128p-r1/artifacts/score.json has exact run_id, valid=true and total=91.9; SHA-256 dcb6b6c73b18b797fb3ff42f7a6f107a792c2947c3b49774ab49441d14495fe7. The GLM trial has exact run_id, valid=true and total=95.2; SHA-256 8879731082eea637129aae8d49a9fb30420019e5cbaee53d5511762802a0f141. Both results.json files hold all three admitted IDs with true values.",
+    "rg -n ark1128p docs/ exits 1 with no output. The retry log lines 250-251 and 277-278 record valid=true and rc=0. Line 281 records MISSED_IDS=none.",
+    "The strategy, plan, spec, benchmark, regrade log, retry log and doctor log each match git show 91681e7:<path> byte for byte. Benchmark SHA-256 f357566e11e2fc2a372a3c24e9fb80abd0cf8f1c3ed4697949a77f180cc157de.",
+    "The exact c6f9848..91681e7 diff changes seven paths: three export JSON files, the plan, strategy, retry log and Green result log. The scenario-specific diff from phase base 76b4738 to HEAD is empty. The broad phase diff includes other tracks, as plan task 5.5 records.",
+    "A4: no markers-consistent check in the changed strategy. A7: no banned-term filter changed. A5: no all-checks-pass formula in this phase. The original fixture results support the recorded task 5.6 claims, but the new fixtures show the remaining gate limitation.",
+    "The build-graph executable is outside the allowed command list. No suites, canaries, regrades or model runs were started. Entry and exit HEAD are 91681e76179898602f82684240b7644f40a78c34.",
+    "Round limit: F2 concerns the changed test-strategy clause and is not a new product defect. The actual delivered export is consistent. Do not start a third remediation round without authorization. The default is to accept the verified actual export and record the residual nit as debt."
+  ],
+  "commands": [
+    {
+      "command": "nfr-good: python3 - /home/daniebo/Desktop/lending-desk-bench/.tmp/adv-p5/good.log",
+      "exit": 0,
+      "output": "NFR10.PASS",
+      "log": ".tmp/adv-p5/r2/probe-results.json",
+      "expected_exit": 0
+    },
+    {
+      "command": "nfr-reversed: python3 - /home/daniebo/Desktop/lending-desk-bench/.tmp/adv-p5/reversed.log",
+      "exit": 1,
+      "output": "",
+      "log": ".tmp/adv-p5/r2/probe-results.json",
+      "expected_exit": 1
+    },
+    {
+      "command": "nfr-one: python3 - /home/daniebo/Desktop/lending-desk-bench/.tmp/adv-p5/one.log",
+      "exit": 1,
+      "output": "",
+      "log": ".tmp/adv-p5/r2/probe-results.json",
+      "expected_exit": 1
+    },
+    {
+      "command": "nfr-sunday: python3 - /home/daniebo/Desktop/lending-desk-bench/.tmp/adv-p5/sunday.log",
+      "exit": 1,
+      "output": "",
+      "log": ".tmp/adv-p5/r2/probe-results.json",
+      "expected_exit": 1
+    },
+    {
+      "command": "nfr-exact24: python3 - /home/daniebo/Desktop/lending-desk-bench/.tmp/adv-p5/exact24.log",
+      "exit": 1,
+      "output": "",
+      "log": ".tmp/adv-p5/r2/probe-results.json",
+      "expected_exit": 1
+    },
+    {
+      "command": "nfr-over24: python3 - /home/daniebo/Desktop/lending-desk-bench/.tmp/adv-p5/over24.log",
+      "exit": 1,
+      "output": "",
+      "log": ".tmp/adv-p5/r2/probe-results.json",
+      "expected_exit": 1
+    },
+    {
+      "command": "nfr-three: python3 - /home/daniebo/Desktop/lending-desk-bench/.tmp/adv-p5/three.log",
+      "exit": 1,
+      "output": "",
+      "log": ".tmp/adv-p5/r2/probe-results.json",
+      "expected_exit": 1
+    },
+    {
+      "command": "nfr-actual: python3 - measure/runs/rigor_a_h/regrade.log",
+      "exit": 0,
+      "output": "NFR10.PASS",
+      "log": ".tmp/adv-p5/r2/probe-results.json",
+      "expected_exit": 0
+    },
+    {
+      "command": "nfr-reversed-short: python3 - /home/daniebo/Desktop/lending-desk-bench/.tmp/adv-p5/r2/reversed-short.log",
+      "exit": 1,
+      "output": "",
+      "log": ".tmp/adv-p5/r2/probe-results.json",
+      "expected_exit": 1
+    },
+    {
+      "command": "nfr-just-under24: python3 - /home/daniebo/Desktop/lending-desk-bench/.tmp/adv-p5/r2/just-under24.log",
+      "exit": 0,
+      "output": "NFR10.PASS",
+      "log": ".tmp/adv-p5/r2/probe-results.json",
+      "expected_exit": 0
+    },
+    {
+      "command": "nfr-same-time: python3 - /home/daniebo/Desktop/lending-desk-bench/.tmp/adv-p5/r2/same-time.log",
+      "exit": 0,
+      "output": "NFR10.PASS",
+      "log": ".tmp/adv-p5/r2/probe-results.json",
+      "expected_exit": 0
+    },
+    {
+      "command": "export-actual: jq -e --arg ids F.return-race,G.body-shape,E.return-retry '($ids | split(\",\")) as $a | [.models[] | (.no_skills, .skills) | select(. != null)] as $r | ($r | length) > 0 and all($r[]; .executor.kind == \"opencode\" and ((.results | keys) as $k | all($a[]; . as $i | $k | index($i) != null))) and all(.history.models[] | (.no_skills, .skills) | select(. != null); (.results | keys) as $k | all($a[]; . as $i | $k | index($i) == null)) and all(.models[]; ((has(\"executor\") | not) or .executor.kind == \"opencode\") and ((has(\"results\") | not) or ((.results | keys) as $k | all($a[]; . as $i | $k | index($i) != null))))' docs/assets/data/benchmark.json",
+      "exit": 0,
+      "output": "true",
+      "log": ".tmp/adv-p5/r2/probe-results.json",
+      "expected_exit": 0
+    },
+    {
+      "command": "export-missing-admitted: jq -e --arg ids F.return-race,G.body-shape,E.return-retry '($ids | split(\",\")) as $a | [.models[] | (.no_skills, .skills) | select(. != null)] as $r | ($r | length) > 0 and all($r[]; .executor.kind == \"opencode\" and ((.results | keys) as $k | all($a[]; . as $i | $k | index($i) != null))) and all(.history.models[] | (.no_skills, .skills) | select(. != null); (.results | keys) as $k | all($a[]; . as $i | $k | index($i) == null)) and all(.models[]; ((has(\"executor\") | not) or .executor.kind == \"opencode\") and ((has(\"results\") | not) or ((.results | keys) as $k | all($a[]; . as $i | $k | index($i) != null))))' docs/assets/data/benchmark.json",
+      "exit": 1,
+      "output": "false",
+      "log": ".tmp/adv-p5/r2/probe-results.json",
+      "expected_exit": 1
+    },
+    {
+      "command": "export-non-opencode: jq -e --arg ids F.return-race,G.body-shape,E.return-retry '($ids | split(\",\")) as $a | [.models[] | (.no_skills, .skills) | select(. != null)] as $r | ($r | length) > 0 and all($r[]; .executor.kind == \"opencode\" and ((.results | keys) as $k | all($a[]; . as $i | $k | index($i) != null))) and all(.history.models[] | (.no_skills, .skills) | select(. != null); (.results | keys) as $k | all($a[]; . as $i | $k | index($i) == null)) and all(.models[]; ((has(\"executor\") | not) or .executor.kind == \"opencode\") and ((has(\"results\") | not) or ((.results | keys) as $k | all($a[]; . as $i | $k | index($i) != null))))' docs/assets/data/benchmark.json",
+      "exit": 1,
+      "output": "false",
+      "log": ".tmp/adv-p5/r2/probe-results.json",
+      "expected_exit": 1
+    },
+    {
+      "command": "export-history-admitted: jq -e --arg ids F.return-race,G.body-shape,E.return-retry '($ids | split(\",\")) as $a | [.models[] | (.no_skills, .skills) | select(. != null)] as $r | ($r | length) > 0 and all($r[]; .executor.kind == \"opencode\" and ((.results | keys) as $k | all($a[]; . as $i | $k | index($i) != null))) and all(.history.models[] | (.no_skills, .skills) | select(. != null); (.results | keys) as $k | all($a[]; . as $i | $k | index($i) == null)) and all(.models[]; ((has(\"executor\") | not) or .executor.kind == \"opencode\") and ((has(\"results\") | not) or ((.results | keys) as $k | all($a[]; . as $i | $k | index($i) != null))))' docs/assets/data/benchmark.json",
+      "exit": 1,
+      "output": "false",
+      "log": ".tmp/adv-p5/r2/probe-results.json",
+      "expected_exit": 1
+    },
+    {
+      "command": "export-empty-ranked: jq -e --arg ids F.return-race,G.body-shape,E.return-retry '($ids | split(\",\")) as $a | [.models[] | (.no_skills, .skills) | select(. != null)] as $r | ($r | length) > 0 and all($r[]; .executor.kind == \"opencode\" and ((.results | keys) as $k | all($a[]; . as $i | $k | index($i) != null))) and all(.history.models[] | (.no_skills, .skills) | select(. != null); (.results | keys) as $k | all($a[]; . as $i | $k | index($i) == null)) and all(.models[]; ((has(\"executor\") | not) or .executor.kind == \"opencode\") and ((has(\"results\") | not) or ((.results | keys) as $k | all($a[]; . as $i | $k | index($i) != null))))' docs/assets/data/benchmark.json",
+      "exit": 1,
+      "output": "false",
+      "log": ".tmp/adv-p5/r2/probe-results.json",
+      "expected_exit": 1
+    },
+    {
+      "command": "export-top-level-missing: jq -e --arg ids F.return-race,G.body-shape,E.return-retry '($ids | split(\",\")) as $a | [.models[] | (.no_skills, .skills) | select(. != null)] as $r | ($r | length) > 0 and all($r[]; .executor.kind == \"opencode\" and ((.results | keys) as $k | all($a[]; . as $i | $k | index($i) != null))) and all(.history.models[] | (.no_skills, .skills) | select(. != null); (.results | keys) as $k | all($a[]; . as $i | $k | index($i) == null)) and all(.models[]; ((has(\"executor\") | not) or .executor.kind == \"opencode\") and ((has(\"results\") | not) or ((.results | keys) as $k | all($a[]; . as $i | $k | index($i) != null))))' docs/assets/data/benchmark.json",
+      "exit": 1,
+      "output": "false",
+      "log": ".tmp/adv-p5/r2/probe-results.json",
+      "expected_exit": 1
+    },
+    {
+      "command": "export-top-level-non-opencode: jq -e --arg ids F.return-race,G.body-shape,E.return-retry '($ids | split(\",\")) as $a | [.models[] | (.no_skills, .skills) | select(. != null)] as $r | ($r | length) > 0 and all($r[]; .executor.kind == \"opencode\" and ((.results | keys) as $k | all($a[]; . as $i | $k | index($i) != null))) and all(.history.models[] | (.no_skills, .skills) | select(. != null); (.results | keys) as $k | all($a[]; . as $i | $k | index($i) == null)) and all(.models[]; ((has(\"executor\") | not) or .executor.kind == \"opencode\") and ((has(\"results\") | not) or ((.results | keys) as $k | all($a[]; . as $i | $k | index($i) != null))))' docs/assets/data/benchmark.json",
+      "exit": 1,
+      "output": "false",
+      "log": ".tmp/adv-p5/r2/probe-results.json",
+      "expected_exit": 1
+    },
+    {
+      "command": "export-empty-history: jq -e --arg ids F.return-race,G.body-shape,E.return-retry '($ids | split(\",\")) as $a | [.models[] | (.no_skills, .skills) | select(. != null)] as $r | ($r | length) > 0 and all($r[]; .executor.kind == \"opencode\" and ((.results | keys) as $k | all($a[]; . as $i | $k | index($i) != null))) and all(.history.models[] | (.no_skills, .skills) | select(. != null); (.results | keys) as $k | all($a[]; . as $i | $k | index($i) == null)) and all(.models[]; ((has(\"executor\") | not) or .executor.kind == \"opencode\") and ((has(\"results\") | not) or ((.results | keys) as $k | all($a[]; . as $i | $k | index($i) != null))))' docs/assets/data/benchmark.json",
+      "exit": 0,
+      "output": "true",
+      "log": ".tmp/adv-p5/r2/probe-results.json",
+      "expected_exit": 0
+    },
+    {
+      "command": "export-history-result-change: jq -e --arg ids F.return-race,G.body-shape,E.return-retry '($ids | split(\",\")) as $a | [.models[] | (.no_skills, .skills) | select(. != null)] as $r | ($r | length) > 0 and all($r[]; .executor.kind == \"opencode\" and ((.results | keys) as $k | all($a[]; . as $i | $k | index($i) != null))) and all(.history.models[] | (.no_skills, .skills) | select(. != null); (.results | keys) as $k | all($a[]; . as $i | $k | index($i) == null)) and all(.models[]; ((has(\"executor\") | not) or .executor.kind == \"opencode\") and ((has(\"results\") | not) or ((.results | keys) as $k | all($a[]; . as $i | $k | index($i) != null))))' docs/assets/data/benchmark.json",
+      "exit": 0,
+      "output": "true",
+      "log": ".tmp/adv-p5/r2/probe-results.json",
+      "expected_exit": 0
+    },
+    {
+      "command": "export-history-run-change: jq -e --arg ids F.return-race,G.body-shape,E.return-retry '($ids | split(\",\")) as $a | [.models[] | (.no_skills, .skills) | select(. != null)] as $r | ($r | length) > 0 and all($r[]; .executor.kind == \"opencode\" and ((.results | keys) as $k | all($a[]; . as $i | $k | index($i) != null))) and all(.history.models[] | (.no_skills, .skills) | select(. != null); (.results | keys) as $k | all($a[]; . as $i | $k | index($i) == null)) and all(.models[]; ((has(\"executor\") | not) or .executor.kind == \"opencode\") and ((has(\"results\") | not) or ((.results | keys) as $k | all($a[]; . as $i | $k | index($i) != null))))' docs/assets/data/benchmark.json",
+      "exit": 0,
+      "output": "true",
+      "log": ".tmp/adv-p5/r2/probe-results.json",
+      "expected_exit": 0
+    },
+    {
+      "command": "export-absent-top-executor: jq -e --arg ids F.return-race,G.body-shape,E.return-retry '($ids | split(\",\")) as $a | [.models[] | (.no_skills, .skills) | select(. != null)] as $r | ($r | length) > 0 and all($r[]; .executor.kind == \"opencode\" and ((.results | keys) as $k | all($a[]; . as $i | $k | index($i) != null))) and all(.history.models[] | (.no_skills, .skills) | select(. != null); (.results | keys) as $k | all($a[]; . as $i | $k | index($i) == null)) and all(.models[]; ((has(\"executor\") | not) or .executor.kind == \"opencode\") and ((has(\"results\") | not) or ((.results | keys) as $k | all($a[]; . as $i | $k | index($i) != null))))' docs/assets/data/benchmark.json",
+      "exit": 0,
+      "output": "true",
+      "log": ".tmp/adv-p5/r2/probe-results.json",
+      "expected_exit": 1
+    },
+    {
+      "command": "export-absent-top-results: jq -e --arg ids F.return-race,G.body-shape,E.return-retry '($ids | split(\",\")) as $a | [.models[] | (.no_skills, .skills) | select(. != null)] as $r | ($r | length) > 0 and all($r[]; .executor.kind == \"opencode\" and ((.results | keys) as $k | all($a[]; . as $i | $k | index($i) != null))) and all(.history.models[] | (.no_skills, .skills) | select(. != null); (.results | keys) as $k | all($a[]; . as $i | $k | index($i) == null)) and all(.models[]; ((has(\"executor\") | not) or .executor.kind == \"opencode\") and ((has(\"results\") | not) or ((.results | keys) as $k | all($a[]; . as $i | $k | index($i) != null))))' docs/assets/data/benchmark.json",
+      "exit": 0,
+      "output": "true",
+      "log": ".tmp/adv-p5/r2/probe-results.json",
+      "expected_exit": 1
+    },
+    {
+      "command": "export-extra-result-key: jq -e --arg ids F.return-race,G.body-shape,E.return-retry '($ids | split(\",\")) as $a | [.models[] | (.no_skills, .skills) | select(. != null)] as $r | ($r | length) > 0 and all($r[]; .executor.kind == \"opencode\" and ((.results | keys) as $k | all($a[]; . as $i | $k | index($i) != null))) and all(.history.models[] | (.no_skills, .skills) | select(. != null); (.results | keys) as $k | all($a[]; . as $i | $k | index($i) == null)) and all(.models[]; ((has(\"executor\") | not) or .executor.kind == \"opencode\") and ((has(\"results\") | not) or ((.results | keys) as $k | all($a[]; . as $i | $k | index($i) != null))))' docs/assets/data/benchmark.json",
+      "exit": 0,
+      "output": "true",
+      "log": ".tmp/adv-p5/r2/probe-results.json",
+      "expected_exit": 0
+    },
+    {
+      "command": "export-null-top-executor: jq -e --arg ids F.return-race,G.body-shape,E.return-retry '($ids | split(\",\")) as $a | [.models[] | (.no_skills, .skills) | select(. != null)] as $r | ($r | length) > 0 and all($r[]; .executor.kind == \"opencode\" and ((.results | keys) as $k | all($a[]; . as $i | $k | index($i) != null))) and all(.history.models[] | (.no_skills, .skills) | select(. != null); (.results | keys) as $k | all($a[]; . as $i | $k | index($i) == null)) and all(.models[]; ((has(\"executor\") | not) or .executor.kind == \"opencode\") and ((has(\"results\") | not) or ((.results | keys) as $k | all($a[]; . as $i | $k | index($i) != null))))' docs/assets/data/benchmark.json",
+      "exit": 1,
+      "output": "false",
+      "log": ".tmp/adv-p5/r2/probe-results.json",
+      "expected_exit": 1
+    },
+    {
+      "command": "export-null-top-results: jq -e --arg ids F.return-race,G.body-shape,E.return-retry '($ids | split(\",\")) as $a | [.models[] | (.no_skills, .skills) | select(. != null)] as $r | ($r | length) > 0 and all($r[]; .executor.kind == \"opencode\" and ((.results | keys) as $k | all($a[]; . as $i | $k | index($i) != null))) and all(.history.models[] | (.no_skills, .skills) | select(. != null); (.results | keys) as $k | all($a[]; . as $i | $k | index($i) == null)) and all(.models[]; ((has(\"executor\") | not) or .executor.kind == \"opencode\") and ((has(\"results\") | not) or ((.results | keys) as $k | all($a[]; . as $i | $k | index($i) != null))))' docs/assets/data/benchmark.json",
+      "exit": 5,
+      "output": "",
+      "log": ".tmp/adv-p5/r2/probe-results.json"
+    },
+    {
+      "command": "export-mismatched-top-result: jq -e --arg ids F.return-race,G.body-shape,E.return-retry '($ids | split(\",\")) as $a | [.models[] | (.no_skills, .skills) | select(. != null)] as $r | ($r | length) > 0 and all($r[]; .executor.kind == \"opencode\" and ((.results | keys) as $k | all($a[]; . as $i | $k | index($i) != null))) and all(.history.models[] | (.no_skills, .skills) | select(. != null); (.results | keys) as $k | all($a[]; . as $i | $k | index($i) == null)) and all(.models[]; ((has(\"executor\") | not) or .executor.kind == \"opencode\") and ((has(\"results\") | not) or ((.results | keys) as $k | all($a[]; . as $i | $k | index($i) != null))))' docs/assets/data/benchmark.json",
+      "exit": 0,
+      "output": "true",
+      "log": ".tmp/adv-p5/r2/probe-results.json",
+      "expected_exit": 1
+    },
+    {
+      "command": "history-nonempty-actual: jq -e '.history.models | length > 0' docs/assets/data/benchmark.json",
+      "exit": 0,
+      "output": "true",
+      "log": ".tmp/adv-p5/r2/probe-results.json",
+      "expected_exit": 0
+    },
+    {
+      "command": "history-sha-actual: jq -S '[.history.models[] | {id, a: ((.no_skills // {}) | {run: .sources.agent, results}), b: ((.skills // {}) | {run: .sources.agent, results})}]' docs/assets/data/benchmark.json | SHA-256",
+      "exit": 0,
+      "output": "df2833d79f16cfaf7fefc6890eaf9940edcfa08dc2fcc47c1c5691068f908938",
+      "log": ".tmp/adv-p5/r2/probe-results.json"
+    },
+    {
+      "command": "history-nonempty-empty-history: jq -e '.history.models | length > 0' docs/assets/data/benchmark.json",
+      "exit": 1,
+      "output": "false",
+      "log": ".tmp/adv-p5/r2/probe-results.json",
+      "expected_exit": 1
+    },
+    {
+      "command": "history-nonempty-history-result-change: jq -e '.history.models | length > 0' docs/assets/data/benchmark.json",
+      "exit": 0,
+      "output": "true",
+      "log": ".tmp/adv-p5/r2/probe-results.json",
+      "expected_exit": 0
+    },
+    {
+      "command": "history-sha-history-result-change: jq -S '[.history.models[] | {id, a: ((.no_skills // {}) | {run: .sources.agent, results}), b: ((.skills // {}) | {run: .sources.agent, results})}]' docs/assets/data/benchmark.json | SHA-256",
+      "exit": 0,
+      "output": "f01a6c791a9430f05959232a45fc70a2f5b46ec0eb4372e467baabeee44f1ece",
+      "log": ".tmp/adv-p5/r2/probe-results.json"
+    },
+    {
+      "command": "history-nonempty-history-run-change: jq -e '.history.models | length > 0' docs/assets/data/benchmark.json",
+      "exit": 0,
+      "output": "true",
+      "log": ".tmp/adv-p5/r2/probe-results.json",
+      "expected_exit": 0
+    },
+    {
+      "command": "history-sha-history-run-change: jq -S '[.history.models[] | {id, a: ((.no_skills // {}) | {run: .sources.agent, results}), b: ((.skills // {}) | {run: .sources.agent, results})}]' docs/assets/data/benchmark.json | SHA-256",
+      "exit": 0,
+      "output": "923557370b17feeee249ddb367cc282d431be0a2a625aabb24ab4d1c8a703c3e",
+      "log": ".tmp/adv-p5/r2/probe-results.json"
+    },
+    {
+      "command": "jq {run_id,valid,total} runs/<two ark1128p ids>/artifacts/score.json",
+      "exit": 0,
+      "output": "both exact ids; valid=true; total=91.9 and 95.2"
+    },
+    {
+      "command": "rg -n ark1128p docs/",
+      "exit": 1,
+      "expected_exit": 1,
+      "output": ""
+    },
+    {
+      "command": "python3: compare seven input files to git show 91681e7:<path>; compare top-level executor and results with primary arm",
+      "exit": 0,
+      "output": "7 byte-identical inputs; 12/12 exact primary-arm matches"
+    },
+    {
+      "command": "git diff --name-status c6f9848..91681e7",
+      "exit": 0,
+      "output": "7 paths, all task 5.6 changes"
+    },
+    {
+      "command": "git rev-parse HEAD",
+      "exit": 0,
+      "output": "91681e76179898602f82684240b7644f40a78c34"
+    }
+  ],
+  "changed_files": [
+    "measure/runs/rigor_a_h/adversarial-p5-91681e7.json",
+    "measure/runs/rigor_a_h/adversarial-p5-91681e7.log"
+  ],
+  "test_strategy_violations": [
+    "F2: The requested negative-input EXPORT_CHECK gate accepts complete top-level field absence and inconsistent duplicate result maps. The actual export is correct."
+  ],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "escalate_human",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 5,
+      "evidence": "All 12 actual ranked top-level records match the primary arm exactly, and both trial score records are valid."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 3,
+      "evidence": "probe-results.json records that EXPORT_CHECK rejects the original bad inputs but accepts absent-top-executor and mismatched-top-result."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 5,
+      "evidence": "git diff --name-status c6f9848..91681e7 lists only the seven task 5.6 paths."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 5,
+      "evidence": "The extracted commands and the full probe outputs are in .tmp/adv-p5/r2/probe-results.json."
+    }
+  ]
+}

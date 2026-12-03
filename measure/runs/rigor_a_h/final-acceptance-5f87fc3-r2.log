@@ -1,0 +1,12 @@
+MEASURE_AGENT_RESULT
+role: final-acceptance
+status: complete
+track: rigor_a_h
+phase: track review
+commits: none
+tests_run: PROJECT_LINT PASS (exit 0); PROJECT_CHECKS PASS (48 files, 570 tests, exit 0); PROJECT_TESTS PASS (48 files, 570 tests, exit 0)
+files_changed: final-acceptance-5f87fc3-r2.json, final-acceptance-5f87fc3-r2.log
+plan_updates: none
+known_failures: none blocking; F8, F10, F11, F12 remain nonblocking
+handoff: Final acceptance passes on 5f87fc3. Route to measure-closeout. Preserve early worktree evidence and original base canary records. Record Review A F3 and F4 in tech debt. Do not change the audited HEAD before closeout.
+END_MEASURE_AGENT_RESULT

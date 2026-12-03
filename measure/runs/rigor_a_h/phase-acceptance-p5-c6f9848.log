@@ -1,0 +1,12 @@
+MEASURE_AGENT_RESULT
+role: phase-acceptance
+status: blocked
+track: rigor_a_h
+phase: ## Phase 5: Activate, generate docs, and doctor
+commits: none
+tests_run: Read-only EXPORT_CHECK true; HISTORY_SHA matched; PI_SHA matched; NFR10.PASS; six retry IDs matched; D1 and docs regex passed; status checker lists closeout candidate. No test suite or canary rerun.
+files_changed: measure/runs/rigor_a_h/phase-acceptance-p5-c6f9848.json; measure/runs/rigor_a_h/phase-acceptance-p5-c6f9848.log
+plan_updates: none
+known_failures: F1 missing current-HEAD prerequisite reviews and adversarial result; F2 unresolved final-acceptance remediation gates.
+handoff: retry_audit. Obtain Review A/B and adversarial results on c6f9848. Assess Review C and UX applicability for the public docs change. Resolve final-acceptance F1-F3 through the required roles and configured gates. Then rerun phase acceptance on the resulting HEAD.
+END_MEASURE_AGENT_RESULT

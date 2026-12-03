@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "role": "phase-acceptance",
+  "track": "rigor_a_h",
+  "phase": "## Phase 1: Contract and setup [checkpoint: 9cb192a]",
+  "baseline_sha": "5f87fc37acaecf5fef329e1b4aaf28e6c15b994c",
+  "phase_base_sha": "e449c633fc94bde7cd154bfe156f0de54852d768",
+  "role_base_sha": "5f87fc37acaecf5fef329e1b4aaf28e6c15b994c",
+  "audited_head_sha": "5f87fc37acaecf5fef329e1b4aaf28e6c15b994c",
+  "status": "pass",
+  "summary": "Phase 1 remains accepted at 5f87fc3. All seven intervening commits leave both Phase 1 tasks and their Verify lines unchanged. The historical setup evidence still supports both tasks. Two prior Nits remain.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "F1 [Nit] Historical evidence: task 1.2 records the e9fb565 meta suite and both dependency installs, but I did not find their original command transcripts. The five successful base grades corroborate the installed toolchain. The precondition that the sources are committed has direct Git evidence.",
+    "F2 [Nit] Evidence retention: preserve grade-time-unpaired.log and the five original base canary artifact directories from the rigor worktree before removing it. The original timing lines are also committed at 9cb192a."
+  ],
+  "evidence": [
+    "HEAD at entry and exit is 5f87fc37acaecf5fef329e1b4aaf28e6c15b994c. The phase base remains e449c63, the worktree base is 0ec436b, and the Phase 1 checkpoint is 9cb192a.",
+    "The previous Phase 1 acceptance phase-acceptance-p1-c6f9848.json has status pass. Every commit from c6f9848 through 5f87fc3 has the same Phase 1 plan section blob hash: c988818743bb2488b30ddbdcad14ecab5d286b54. The working copy has the same hash.",
+    "The seven commits are 906dee1, 5c6bd05, 46738b6, 91681e7, 5f6f844, cfb352b and 5f87fc3. They change only Phase 5 plan and strategy text, the Phase 5 logs, README.md, docs/methodology.html, technical debt and three data timestamps. The range has no harness, fixture, reference, spec, corpus or registry diff. The only diff-check errors are two trailing spaces in the new regrade log.",
+    "The strategy diff changes only EXPORT_CHECK and NFR10_VERIFY. Neither command belongs to Phase 1. The Phase 1 TIMED_CANARY, CORPUS_SHA, BASE_HASH and STATUS_CHECK definitions remain unchanged.",
+    "Task 1.1: 07b4df8 contains all six track files and the two registry files. strategy.log:91 records PASS; remediation-4bc286a.log:10-12 records the same command and exit=0. audit-9e749ba.json:9-15 closes B1 through B7. These are historical records, not new runs.",
+    "Task 1.1: jq independently counts 49 runs, 49 unique run ids, 22 saturated runs, 10 saturated models, 8 OpenCode runs and 41 Pi runs. These match the manifest counts. The corpus and registry have no diff since the previous acceptance.",
+    "Task 1.2: no harness, fixture or reference path changed in the exact 0ec436b..9cb192a setup diff. The specified source paths have no current dirty output. The branch reflog records creation from 0ec436b and the fast-forward to 9cb192a.",
+    "Task 1.2: all five original worktree base scores have the expected run id, track=build, valid=true, total=100, blocked_by_gate=false and suite_current=true. All five provenance checks return true for the quoted runner and suite SHA-256 values, executor.kind=not-invoked and AGENT_SKIP=1.",
+    "Task 1.2: the five original timing rows are present in both the 9cb192a committed log and the worktree grade-time-unpaired.log. Each exit is 0; times are 102.8, 104.4, 103.0, 103.3 and 103.7 seconds. The median is 103.3 seconds.",
+    "Task 1.2: the recorded CORPUS_SHA and STATUS_CHECK values match the checkpoint plan. The checkpoint has 2 completed, 1 open and 19 blocked tasks. The current checker reports incomplete_phases: 0 and closeout_candidates: 1. The current marker state differs from setup as expected.",
+    "NFR-1, NFR-2, NFR-3 and the base timing part of NFR-6 apply to setup. The original overlay provenance, exact setup diff and worktree reflog support them. AC-1 through AC-10 apply to later phases, not the setup deliverable.",
+    "A5: the plan has no PASS=N, FAIL=0 or all-checks-pass phrase. The historical strategy and canary pass claims match their records. The original suite transcript gap remains F1. The current Phase 5 doctor log records both suites passed with 48 files and 570 tests each; this is not proof of the original e9fb565 suite run.",
+    "A6: the track's setup registry row records strategy completion and setup pending, not an implementation resolution. The strategy gate supports that claim. The current row is in progress and unchanged in the seven commits. A3, A4 and A7 do not apply to this setup diff: it changes no framework contract test or banned-term filter. NFR-7 setup checks use named fields and explicit marker counts.",
+    "The previous Phase 1 result establishes that Review A, Review B and adversarial scenario checks apply to later implementation phases. Test strategy lines 456-460 explicitly exclude Review C and UX. Phase 1 has no scenario implementation or product flow. The setup audits cover its contract work.",
+    "Current-HEAD review-a-p5-5f87fc3.json, review-b-p5-5f87fc3.json and adversarial-p5-5f87fc3.json all target 5f87fc3 and report pass with no blockers or violations. These are Phase 5 reference results, not Phase 1 attestations. No stale prerequisite is accepted under a test-only exception.",
+    "The earlier Nits remain unchanged. Task 5.5 records the plan to copy early logs before closeout. The worktree still has all five original scores, provenance records and the timing log. No new test, canary, regrade or model run took place."
+  ],
+  "commands": [
+    "git rev-parse HEAD e449c63 0ec436b 9cb192a c6f9848; git status --short; git log --oneline c6f9848..5f87fc3; git log --format='%h %s' --name-only c6f9848..5f87fc3",
+    "git diff --name-status c6f9848..5f87fc3; git diff --check c6f9848..5f87fc3; git diff c6f9848..5f87fc3 -- measure/tracks/rigor_a_h/plan.md measure/tracks/rigor_a_h/test-strategy.md docs/assets/data",
+    "git show <each of the eight commits>:measure/tracks/rigor_a_h/plan.md | sed -n '/^## Phase 1:/,/^## Phase 2:/p' | git hash-object --stdin; same pipeline for the working file",
+    "git diff --quiet c6f9848..5f87fc3 -- harness fixture reference reference-variant reference-change (exit 0); git diff --name-only 0ec436b..9cb192a -- harness fixture reference reference-variant reference-change; git show --stat --oneline 9cb192a",
+    "git show --format=oneline --name-only 07b4df8; git show 07b4df8 -- measure/tracks.md; rg -n rigor_a_h measure/tracks.md",
+    "jq -c '.counts' measure/tracks/rigor_a_h/corpus.json; jq independent count and uniqueness check (49,49,22,10,8,41)",
+    "rg historical strategy gate PASS and remediation exit lines; git show e9fb565:harness/package.json | rg -n 'test:meta:logic'; rg historical meta suite and npm ci transcripts",
+    "git status --short --untracked-files=all -- harness/bugfix harness/change harness/tests-track harness/tests harness/verify-bugs.ts reference-change; git -C ../lending-desk-bench-rigor log -g --format='%h %gs' rigor-a-h",
+    "jq score and provenance checks for canary-rigor-reference-base1 through base5; git show 9cb192a:measure/runs/rigor_a_h/grade-time.log; rg '^GRADE_TIME suite=base' in worktree grade-time-unpaired.log",
+    "git show 9cb192a:measure/tracks/rigor_a_h/plan.md | rg -c for [x], [~] and [b]; python3 /home/daniebo/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py status --repo . --track '^rigor_a_h$'",
+    "rg -n 'PASS=[0-9]+.*FAIL=0|all checks pass' measure/tracks/rigor_a_h/plan.md (no hits); rg -n 'Test Files|Tests ' measure/runs/rigor_a_h/doctor.log; git rev-parse HEAD"
+  ],
+  "changed_files": ["measure/runs/rigor_a_h/phase-acceptance-p1-5f87fc3.json", "measure/runs/rigor_a_h/phase-acceptance-p1-5f87fc3.log"],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis": "correctness", "score": 5, "evidence": "The branch reflog and five base canary score and provenance checks agree with task 1.2."},
+    {"axis": "test_meaning", "score": 4, "evidence": "All five original grades have valid scores and matching base timing exit codes."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "Every intervening commit has the same Phase 1 plan blob hash."},
+    {"axis": "evidence_quality", "score": 4, "evidence": "The setup gate and five grades have direct records, but the e9fb565 suite and install transcripts remain missing."}
+  ],
+  "reviewer_ratings": [
+    {"reviewer_role": "review-a", "reviewer_route": "openai/gpt-6.2-sol#high", "agreed": true, "score": 3, "evidence": "The exact current diff confirms the reported scope; this setup audit does not recheck the Phase 5 verdict in full."},
+    {"reviewer_role": "review-b", "reviewer_route": "volcengine-agent-plan/glm-5.4#high", "agreed": true, "score": 3, "evidence": "The harness diff exits 0 and all three public data diffs change only generated_at, as reported."},
+    {"reviewer_role": "adversarial", "reviewer_route": "openai/gpt-6.2-sol#high", "agreed": true, "score": 3, "evidence": "The strategy changes concern Phase 5 only and the Phase 1 plan hash is unchanged; the Phase 5 probes were not rerun."}
+  ]
+}

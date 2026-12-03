@@ -1,0 +1,35 @@
+[canary-rigor-reference-r3c] HOST NOT READY
+  load        5.70 on 12 cpu = 0.48/cpu   (budget <= 1.0)
+  available   17250MB                    (budget >= 2500MB)
+  swap used   10252MB                    (budget <= 2000MB)
+  top consumers:
+      RSS %CPU COMMAND
+    1564292 12.3 opencode
+    507684 5.2 MainThread
+    336196 28.8 MainThread
+    287592 8.8 claude
+    281568 5.6 claude
+[canary-rigor-reference-r3c] host busy — proceeding under always-publish policy; timing-sensitive assertions are advisory
+[canary-rigor-reference-r3c] local/reference arm=a
+[canary-rigor-reference-r3c] invoking agent...
+[canary-rigor-reference-r3c] AGENT_SKIP=1 - seed prepared (track=build, overlay applied)
+[canary-rigor-reference-r3c] agent exit=0 in 0s
+[canary-rigor-reference-r3c] HOST NOT READY
+  load        5.56 on 12 cpu = 0.46/cpu   (budget <= 1.0)
+  available   17200MB                    (budget >= 2500MB)
+  swap used   10252MB                    (budget <= 2000MB)
+  top consumers:
+      RSS %CPU COMMAND
+    1560940 12.3 opencode
+    508140 5.2 MainThread
+    306484 9.5 claude
+    287580 7.2 claude
+    280676 5.1 claude
+[canary-rigor-reference-r3c] host busy — proceeding under always-publish policy; timing-sensitive assertions are advisory
+[canary-rigor-reference-r3c] grading on a contended host — timing assertions are advisory
+[canary-rigor-reference-r3c] gate typecheck=true build=true
+[canary-rigor-reference-r3c] TOTAL None  gate=True  T0=50% T1=29% T2=0%
+[canary-rigor-reference-r3c] doctor ran=False err=0 warn=0 penalty=0 | quality=0.00
+[canary-rigor-reference-r3c] 0s on task | in 0 out 0 cacheR 0 cacheW 0 | $0.0000 | 0 turns
+[canary-rigor-reference-r3c] SUSPECT: 59 declared id(s) never collected -> ADV.useActionState, ADV.useOptimistic, B.badge, B.image-alt, B.image-response, B.link ...
+[canary-rigor-reference-r3c] SUSPECT: graded under load 5.56 on 12 cpu, 17189MB avail — timing-sensitive failures are advisory under the always-publish policy

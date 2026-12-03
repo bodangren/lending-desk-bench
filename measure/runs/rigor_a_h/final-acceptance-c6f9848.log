@@ -1,0 +1,12 @@
+MEASURE_AGENT_RESULT
+role: final-acceptance
+status: blocked
+track: rigor_a_h
+phase: track review
+commits: none
+tests_run: No suites rerun; read-only EXPORT_CHECK equivalent true, HISTORY_SHA matched, plan_closeout_feedback [], status incomplete_phases=0, FR-6 diff empty; doctor evidence shows both full suites passed before remediation.
+files_changed: measure/runs/rigor_a_h/final-acceptance-c6f9848.json, measure/runs/rigor_a_h/final-acceptance-c6f9848.log
+plan_updates: none
+known_failures: F1 missing four phase results; F2 latest phase acceptance does not cover HEAD under the required path rule; F3 mandatory configured gate variables are unset.
+handoff: Obtain one passing phase result per phase, refresh acceptance coverage and configure the mandatory gates before another final acceptance. The task 5.5 implementation remediation is supported. Preserve the early evidence from the rigor worktree during eventual closeout. Do not archive now.
+END_MEASURE_AGENT_RESULT

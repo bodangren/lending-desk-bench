@@ -1,0 +1,143 @@
+[canary-rigor-change] HOST NOT READY
+  load        8.51 on 12 cpu = 0.71/cpu   (budget <= 1.0)
+  available   16824MB                    (budget >= 2500MB)
+  swap used   10890MB                    (budget <= 2000MB)
+  top consumers:
+      RSS %CPU COMMAND
+    1481840 12.4 opencode
+    445048 4.9 MainThread
+    332608 0.7 chrome
+    313432 0.4 chrome
+    306316 0.4 chrome
+[canary-rigor-change] host busy — proceeding under always-publish policy; timing-sensitive assertions are advisory
+[canary-rigor-change] local/reference-change arm=a
+[canary-rigor-change] invoking agent...
+[canary-rigor-change] AGENT_SKIP=1 - seed prepared (track=build, overlay applied)
+[canary-rigor-change] agent exit=0 in 0s
+[canary-rigor-change] contract: soft violation inside writable files; graded with an adherence cost:
+candidate changed a writable public export or type signature; public surface changed in app/items/page.tsx
+[canary-rigor-change] HOST NOT READY
+  load        8.63 on 12 cpu = 0.72/cpu   (budget <= 1.0)
+  available   15868MB                    (budget >= 2500MB)
+  swap used   10803MB                    (budget <= 2000MB)
+  top consumers:
+      RSS %CPU COMMAND
+    1501604 12.4 opencode
+    445860 4.9 MainThread
+    373784 12.8 python3
+    351160 58.2 MainThread
+    329480 0.7 chrome
+[canary-rigor-change] host busy — proceeding under always-publish policy; timing-sensitive assertions are advisory
+[canary-rigor-change] grading on a contended host — timing assertions are advisory
+[canary-rigor-change] gate typecheck=true build=true
+[canary-rigor-change] TOTAL 91.3  gate=True  T0=100% T1=100% T2=100%
+[canary-rigor-change] doctor ran=True err=0 warn=0 penalty=0 | quality=1.00
+[canary-rigor-change] 0s on task | in 0 out 0 cacheR 0 cacheW 0 | $0.0000 | 0 turns
+[canary-rigor-change] SUSPECT: graded under load 8.63 on 12 cpu, 15868MB avail — timing-sensitive failures are advisory under the always-publish policy
+[canary-rigor-bugfix] HOST NOT READY
+  load        10.83 on 12 cpu = 0.90/cpu   (budget <= 1.0)
+  available   15403MB                    (budget >= 2500MB)
+  swap used   10102MB                    (budget <= 2000MB)
+  top consumers:
+      RSS %CPU COMMAND
+    1445648 12.4 opencode
+    444420 4.9 MainThread
+    430244 229 MainThread
+    372248 0.7 chrome
+    345344 0.4 chrome
+[canary-rigor-bugfix] host busy — proceeding under always-publish policy; timing-sensitive assertions are advisory
+[canary-rigor-bugfix] local/reference arm=a
+[canary-rigor-bugfix] invoking agent...
+[canary-rigor-bugfix] AGENT_SKIP=1 - seed prepared (track=build)
+[canary-rigor-bugfix] agent exit=0 in 0s
+[canary-rigor-bugfix] HOST NOT READY
+  load        10.52 on 12 cpu = 0.88/cpu   (budget <= 1.0)
+  available   15442MB                    (budget >= 2500MB)
+  swap used   10101MB                    (budget <= 2000MB)
+  top consumers:
+      RSS %CPU COMMAND
+    1495344 12.4 opencode
+    443416 4.9 MainThread
+    372376 0.7 chrome
+    343684 0.4 chrome
+    343276 0.5 chrome
+[canary-rigor-bugfix] host busy — proceeding under always-publish policy; timing-sensitive assertions are advisory
+[canary-rigor-bugfix] grading on a contended host — timing assertions are advisory
+[canary-rigor-bugfix] gate typecheck=true build=true
+[canary-rigor-bugfix] TOTAL 100  gate=True  T0=100% T1=100% T2=100%
+[canary-rigor-bugfix] doctor ran=True err=0 warn=0 penalty=0 | quality=1.00
+[canary-rigor-bugfix] 0s on task | in 0 out 0 cacheR 0 cacheW 0 | $0.0000 | 0 turns
+[canary-rigor-bugfix] SUSPECT: graded under load 10.52 on 12 cpu, 15442MB avail — timing-sensitive failures are advisory under the always-publish policy
+[canary-rigor-tests] HOST NOT READY
+  load        10.82 on 12 cpu = 0.90/cpu   (budget <= 1.0)
+  available   14469MB                    (budget >= 2500MB)
+  swap used   10055MB                    (budget <= 2000MB)
+  top consumers:
+      RSS %CPU COMMAND
+    1463016 12.4 opencode
+    453056 4.9 MainThread
+    380704 0.7 chrome
+    371584 35.2 MainThread
+    343540 0.4 chrome
+[canary-rigor-tests] host busy — proceeding under always-publish policy; timing-sensitive assertions are advisory
+[canary-rigor-tests] local/oracle arm=a
+[canary-rigor-tests] invoking agent...
+[canary-rigor-tests] AGENT_SKIP=1 - seed prepared (track=build, overlay applied)
+[canary-rigor-tests] agent exit=0 in 1s
+[canary-rigor-tests] HOST NOT READY
+  load        10.43 on 12 cpu = 0.87/cpu   (budget <= 1.0)
+  available   13871MB                    (budget >= 2500MB)
+  swap used   10054MB                    (budget <= 2000MB)
+  top consumers:
+      RSS %CPU COMMAND
+    1456904 12.4 opencode
+    453056 4.9 MainThread
+    441804 204 bun
+    368536 0.7 chrome
+    343540 0.4 chrome
+[canary-rigor-tests] host busy — proceeding under always-publish policy; timing-sensitive assertions are advisory
+[canary-rigor-tests] grading on a contended host — timing assertions are advisory
+[canary-rigor-tests] gate typecheck=true build=true
+[canary-rigor-tests] TOTAL 0  gate=True  T0=0% T1=0% T2=0%
+[canary-rigor-tests] doctor ran=False err=0 warn=0 penalty=0 | quality=0.00
+[canary-rigor-tests] 1s on task | in 0 out 0 cacheR 0 cacheW 0 | $0.0000 | 0 turns
+[canary-rigor-tests] SUSPECT: graded under load 10.43 on 12 cpu, 13856MB avail — timing-sensitive failures are advisory under the always-publish policy
+[bugfix:single-bug] generating variant for 1 bug(s)
+[bugfix:single-bug] running bug-adhoc-mx1sefps-7eb770
+[bugfix:single-bug] BUG-fn-status-precedence FAIL -> runs/bug-adhoc-mx1sefps-7eb770/artifacts/bug-verification.json
+[bugfix:single-bug] generating variant for 1 bug(s)
+[bugfix:single-bug] running bug-adhoc-mx1sh7nx-ca1b05
+[bugfix:single-bug] BUG-fn-boundary PASS -> runs/bug-adhoc-mx1sh7nx-ca1b05/artifacts/bug-verification.json
+[bugfix:single-bug] generating variant for 1 bug(s)
+[bugfix:single-bug] running bug-adhoc-mx1sjv34-7cf386
+[bugfix:single-bug] BUG-fn-history-order FAIL -> runs/bug-adhoc-mx1sjv34-7cf386/artifacts/bug-verification.json
+[bugfix:single-bug] generating variant for 1 bug(s)
+[bugfix:single-bug] running bug-adhoc-mx1smc87-90105d
+[bugfix:single-bug] BUG-fn-filter-case PASS -> runs/bug-adhoc-mx1smc87-90105d/artifacts/bug-verification.json
+[bugfix:single-bug] generating variant for 1 bug(s)
+[bugfix:single-bug] running bug-adhoc-mx1sozb1-d240d7
+[bugfix:single-bug] BUG-fn-contract-400 FAIL -> runs/bug-adhoc-mx1sozb1-d240d7/artifacts/bug-verification.json
+[bugfix:single-bug] generating variant for 1 bug(s)
+[bugfix:single-bug] running bug-adhoc-mx1srhsn-61b417
+[bugfix:single-bug] BUG-sec-action-auth PASS -> runs/bug-adhoc-mx1srhsn-61b417/artifacts/bug-verification.json
+[bugfix:single-bug] generating variant for 1 bug(s)
+[bugfix:single-bug] running bug-adhoc-mx1su51a-c6fc1f
+[bugfix:single-bug] BUG-sec-route-401 PASS -> runs/bug-adhoc-mx1su51a-c6fc1f/artifacts/bug-verification.json
+[bugfix:single-bug] generating variant for 1 bug(s)
+[bugfix:single-bug] running bug-adhoc-mx1swnfj-70a639
+[bugfix:single-bug] BUG-perf-waterfall PASS -> runs/bug-adhoc-mx1swnfj-70a639/artifacts/bug-verification.json
+[bugfix:single-bug] generating variant for 1 bug(s)
+[bugfix:single-bug] running bug-adhoc-mx1szdtn-dc642c
+[bugfix:single-bug] BUG-perf-dedup PASS -> runs/bug-adhoc-mx1szdtn-dc642c/artifacts/bug-verification.json
+[bugfix:single-bug] generating variant for 1 bug(s)
+[bugfix:single-bug] running bug-adhoc-mx1t1xau-d14f6d
+[bugfix:single-bug] BUG-rel-race PASS -> runs/bug-adhoc-mx1t1xau-d14f6d/artifacts/bug-verification.json
+[bugfix:single-bug] generating variant for 1 bug(s)
+[bugfix:single-bug] running bug-adhoc-mx1t4jlm-3126d8
+[bugfix:single-bug] BUG-rel-return-unguarded PASS -> runs/bug-adhoc-mx1t4jlm-3126d8/artifacts/bug-verification.json
+[bugfix:single-bug] generating variant for 1 bug(s)
+[bugfix:single-bug] running bug-adhoc-mx1t76pn-2ee0b2
+[bugfix:single-bug] BUG-fn-notfound PASS -> runs/bug-adhoc-mx1t76pn-2ee0b2/artifacts/bug-verification.json
+[bugfix:single-bug] generating variant for 1 bug(s)
+[bugfix:single-bug] running bug-adhoc-mx1t9vl8-95382f
+[bugfix:single-bug] BUG-fn-metadata-title PASS -> runs/bug-adhoc-mx1t9vl8-95382f/artifacts/bug-verification.json

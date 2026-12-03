@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "role": "review-a",
+  "track": "rigor_a_h",
+  "phase": "## Phase 5: Activate, generate docs, and doctor",
+  "baseline_sha": "91681e76179898602f82684240b7644f40a78c34",
+  "phase_base_sha": "76b4738d76916d8fe7ea37f2b99eb9a91aff085b",
+  "role_base_sha": "91681e76179898602f82684240b7644f40a78c34",
+  "audited_head_sha": "91681e76179898602f82684240b7644f40a78c34",
+  "status": "fail",
+  "summary": "All gradeable OpenCode records received the regrade. The export and the revised checks pass. The public text still claims that the unchanged, non-gradeable records received a regrade.",
+  "blocking_findings": [
+    "F1 [Blocker] review-a: The two Ark trials now have valid current scores and stay out of the site export. But README.md:71 and docs/methodology.html:131 still say that every stored OpenCode run was regraded. Of 203 stored OpenCode runs, 143 received a regrade and 60 received SKIP because they produced no gradeable work. Each skipped score has valid=false, and harness/regrade-run.sh:21 and :67 specify that a skip leaves the record untouched. The prior finding required the public text to describe this scope. Correct both sentences to say that every gradeable stored OpenCode run was regraded. No further regrade is necessary."
+  ],
+  "nonblocking_findings": [],
+  "evidence": [
+    "Entry and exit HEAD equal 91681e76179898602f82684240b7644f40a78c34. The phase base is 76b4738d76916d8fe7ea37f2b99eb9a91aff085b. The exact phase diff has 525 paths and no path lacks commit attribution.",
+    "F1 data defect fixed: regrade-retry.log:250-251 and :277-278 show REGRADED valid=true and RETRY rc=0 for both Ark trials. Each stored score contains all three admitted criteria with true results, valid=true and suite_current=true. The totals are 91.9 and 95.2.",
+    "The independent comparison of provenance IDs against anchored REGRADED and SKIP lines finds 203 OpenCode records, 143 regrades, 60 skips and MISSED_IDS=none. There are no invalid regrades or IDs in both categories. The 60 skips are all non-gradeable OpenCode records with valid=false. Four additional skipped IDs are outside the OpenCode provenance selection.",
+    "The statement that every gradeable OpenCode run received a regrade is true. The unqualified sentence in both documents is false because a SKIP is not a regrade. Task 5.6:520 records the decision to leave these sentences unchanged.",
+    "F2 withdrawn: plan.md:511 now cites six other track closeouts and explicitly identifies the SCORING.md and README.md commits. The six closeout SHAs resolve. Commit cbe83e6 is the incremental batch README change, and 0fcb707 changes the archive links in README.md and SCORING.md.",
+    "The round 2 tree diff has seven paths. The three exported JSON files change only generated_at. No model page, scenario criterion, test, control, formula, or TypeScript export changes in this round.",
+    "The full phase diff under harness/tests has only the arm-B frozen skills and skill pin meta tests and their shared executor fixture changes, as in the prior audit. No reference tree, fixture, scenario registry, sweep, API test or browser test changes. The 0ec436b..91681e7 diff for harness/score-calculation.ts is empty. A graph refresh is not necessary for these remediation changes.",
+    "The exact new EXPORT_CHECK prints true and exits 0 on benchmark.json. Missing ranked input, a missing top-level admitted key, a Pi top-level executor, a missing nested key and history contamination each print false and exit 1 on in-memory fixtures (A4).",
+    "The HISTORY_SHA guard exits 0 and the digest is df2833d79f16cfaf7fefc6890eaf9940edcfa08dc2fcc47c1c5691068f908938. The search for ark1128p in docs/assets/data and docs/models has no match.",
+    "The new NFR10_VERIFY prints NFR10.PASS and exits 0 on the actual regrade log. It exits 1 on reversed timestamps, a missing log body and an interval of exactly 24 hours. The actual start and end are 06:36:08 and 10:57:45 on 2026-12-03.",
+    "A read-only PI_SHA calculation finds 95 records and cbd3f3860a551ba255ace23454f3ee3f8ef080913e701b5532beddda71484b8c. This matches both regrade log digests.",
+    "The prior audit establishes the admitted sweep and the class improvement. The round 2 diff changes neither source. D1 remains approved in spec.md:479, and D2 remains option b in spec.md:480. Task 5.2's six nonzero regrades have matching RETRY rc=0 entries.",
+    "Doctor.log:57-64 and :85-91 record 48 files, 570 tests and rc=0 for both suites. The five canaries retain valid=true and total=100 in the recorded doctor evidence. No suite or canary was rerun. No new bare-digit count assertion or unsupported test exit claim occurs in task 5.6.",
+    "The audit inputs match HEAD byte for byte. git diff --check flags two trailing spaces in the captured REGRADED lines only. The round changes no application output other than export timestamps. No new blocking defect was found in those changes."
+  ],
+  "commands": [
+    "git rev-parse HEAD 76b4738 91681e7 c6f9848; git status --short; git log --oneline 76b4738..91681e7; git diff --name-only 76b4738..91681e7",
+    "git diff c6f9848..91681e7 -- measure/tracks/rigor_a_h/plan.md measure/tracks/rigor_a_h/test-strategy.md measure/runs/rigor_a_h/regrade-retry.log; git diff --check c6f9848..91681e7",
+    "git diff --name-status 76b4738..91681e7 -- harness/tests harness/corpus-sweep.ts harness/grade.sh harness/playwright.config.ts harness/bugfix/registry.ts reference reference-change reference-variant fixture; git diff 0ec436b 91681e7 -- harness/score-calculation.ts",
+    "git show --stat cbe83e6 0fcb707 77c8a78 6a59fb8; git show --format='%h %s' --no-patch 8d5b6fc cef55cb 3ff3b6c e727565 4f654b9 96f8c30",
+    "python3: enumerate stored provenance, parse anchored REGRADED and SKIP lines, inspect both trial scores, and inspect all skipped score validity values",
+    "python3: extract and invoke the exact jq EXPORT_CHECK and HISTORY_SHA programs from test-strategy.md; run five in-memory export mutations",
+    "python3: invoke the NFR10_VERIFY body on the actual log and three in-memory negative fixtures",
+    "python3: compare all three exported JSON objects with c6f9848 and compare tracked audit inputs with HEAD; attribute every phase diff path to a commit",
+    "python3: recompute the PI artifact digest with locale-aware path sorting and sha256sum",
+    "rg -n ark1128p docs/assets/data docs/models; rg -n scenario README.md docs/methodology.html; rg -n labeled results in regrade.log regrade-retry.log doctor.log; git rev-parse HEAD"
+  ],
+  "changed_files": [
+    "docs/assets/data/benchmark.json",
+    "docs/assets/data/bugfix.json",
+    "docs/assets/data/tracks.json",
+    "measure/runs/rigor_a_h/green-p5-r2-c6f9848.log",
+    "measure/runs/rigor_a_h/regrade-retry.log",
+    "measure/tracks/rigor_a_h/plan.md",
+    "measure/tracks/rigor_a_h/test-strategy.md"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "retry_implementation",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis": "correctness", "score": 4, "evidence": "All gradeable runs received the regrade, but README.md:71 omits the non-gradeable restriction."},
+    {"axis": "test_meaning", "score": 5, "evidence": "The revised export and timestamp checks pass on actual inputs and reject the tested negative fixtures."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "The seven-path remediation diff changes only the stated evidence, strategy and export timestamps."},
+    {"axis": "evidence_quality", "score": 4, "evidence": "The independent provenance comparison verifies MISSED_IDS=none, but the documentation claim exceeds the recorded results."}
+  ]
+}

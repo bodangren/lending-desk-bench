@@ -1,0 +1,31 @@
+Review B · rigor_a_h · Phase 5 · r3 · route volcengine-agent-plan/glm-5.4#high
+
+Audited HEAD at entry and at exit: c6f9848e00cd3fa9b3f594f3fd77f8f639137979 (git rev-parse HEAD).
+Phase base: 76b4738d76916d8fe7ea37f2b99eb9a91aff085b. Role base: c6f9848.
+Result JSON: measure/runs/rigor_a_h/review-b-p5-c6f9848.json
+
+Checks (read-only: git log/show/diff, rg, jq, sed, awk; no test, canary, regrade or model run):
+- rigor_a_h commits after 76b4738 touch no harness file.
+- Phase 2-4 harness code is byte-identical to 76b4738 (18 paths, 0-line diff). review-b-p4-76b4738.json still holds.
+- Other harness changes since 76b4738 come from preflight_skill_pins, arm_b_frozen_skills, daily_pick_refill, publish_allow_list, go_cost_selfcheck and vitest_5_1. Each is named in the JSON.
+- The regrade uses the unchanged regrade-all.sh and regrade-run.sh, which call grade.sh. No new network or file access.
+- Public pages and data: no secret, token, email, local path or private name.
+- Public claim "every stored OpenCode run was regraded": 121 of 121 public OpenCode run ids appear in regrade.log. The 26 older ids are legacy Pi runs.
+- A2: D1 approved 2026-12-03 (spec.md:479). A6: no resolved security claim; RB-1 stays open at tech-debt.md:513.
+
+Findings: no Blocker. 2 Nits (RB-P5-1 local absolute path in the committed logs; RB-P5-2 two untracked files in the main working tree).
+Routed findings in the brief: none.
+
+MEASURE_AGENT_RESULT
+role: review-b
+status: complete
+track: rigor_a_h
+phase: ## Phase 5: Activate, generate docs, and doctor
+commits: none (audit only; audited HEAD c6f9848)
+tests_run: none (read-only audit; no test suite, canary, regrade or model run)
+files_changed: measure/runs/rigor_a_h/review-b-p5-c6f9848.json, measure/runs/rigor_a_h/review-b-p5-c6f9848.log
+plan_updates: none
+known_failures: none
+dispositions: none
+handoff: PASS on c6f9848. Phase 2-4 harness code is unchanged since 76b4738, so review-b-p4-76b4738.json still holds. The regrade adds no network or file access. Two Nits: RB-P5-1 local absolute path /home/daniebo in regrade.log, regrade-retry.log and doctor.log (established record convention, no secret); RB-P5-2 untracked harness/harness/model-guide/data/sets/mg-2026-11a.json and harness/wt.txt in the main working tree, outside c6f9848. Both are late findings under the stop rule and go to tech-debt or a DECLINE. No question for the user.
+END_MEASURE_AGENT_RESULT

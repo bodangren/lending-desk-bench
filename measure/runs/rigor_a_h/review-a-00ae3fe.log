@@ -1,0 +1,12 @@
+MEASURE_AGENT_RESULT
+role: review-a
+status: blocked
+track: rigor_a_h
+phase: Phase 3: Implement (Green)
+commits: none
+tests_run: Targeted meta files 4 passed, 26 tests passed. Read-only report comparisons pass. In-memory fixtures reproduce RA-1 and RA-7.
+files_changed: measure/runs/rigor_a_h/review-a-00ae3fe.json and measure/runs/rigor_a_h/review-a-00ae3fe.log
+plan_updates: none
+known_failures: RA-1 through RA-7 block acceptance. Recorded H.loading, P.hydration-clean and go-cost exceptions remain.
+handoff: Route the seven blockers to Green with retry_implementation. The recorded A2 timing and control exceptions are valid. Do not start the corpus sweep until the CLI and oracle defects are fixed.
+END_MEASURE_AGENT_RESULT

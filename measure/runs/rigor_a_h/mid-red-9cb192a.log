@@ -1,0 +1,12 @@
+MEASURE_AGENT_RESULT
+role: measure-mid-red
+status: pass
+track: rigor_a_h
+phase: Phase 2: Test (Red)
+commits: 25278b8, 725db8b (branch rigor-a-h), b5deecb (main sync)
+tests_run: cd harness && BENCH_META=1 npx vitest run tests/meta/scenario-criteria.test.ts tests/meta/corpus-sweep.test.ts --maxWorkers=1, exit 1, start 2026-11-28T21:37:17Z, end 2026-11-28T21:37:23Z, summary: Test Files 2 failed (2); Tests 5 failed | 2 passed (7)
+files_changed: harness/tests/meta/scenario-criteria.test.ts, harness/tests/meta/corpus-sweep.test.ts, harness/tests/meta/fixtures/scenario-criteria/base-controls.json, harness/tests/meta/fixtures/corpus-sweep/since-rule.json, harness/tests/meta/fixtures/corpus-sweep/completion.json, harness/tests/meta/fixtures/corpus-sweep/gate-levels.json, harness/tests/meta/fixtures/corpus-sweep/gate-lowered.json, harness/tests/meta/fixtures/corpus-sweep/repro.json, harness/tests/meta/fixtures/corpus-sweep/domain.json, measure/tracks/rigor_a_h/plan.md
+plan_updates: 2.1-2.3 [x] with 25278b8, 3.1 [~], Phase 1 [checkpoint: 9cb192a]
+known_failures: scenario-criteria checks 1,2,3,4,7 fail naming the missing inventory id, derivation, test title, or control while checks 5 and 6 pass; corpus-sweep fails at collection only because harness/corpus-sweep.ts does not exist
+handoff: Red is complete at baseline 9cb192a38a2d5a80c0359f1723c9376cbd558a6 with the board synced; Green owns 3.1 next per the corpus-sweep.test.ts contract.
+END_MEASURE_AGENT_RESULT

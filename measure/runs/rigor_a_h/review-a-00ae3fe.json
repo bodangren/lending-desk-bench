@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "role": "review-a",
+  "track": "rigor_a_h",
+  "phase": "Phase 3: Implement (Green)",
+  "baseline_sha": "00ae3fe9b95ffe1ad9d2c6bab99cf77807622939",
+  "phase_base_sha": "725db8b4d81e883bc2ac082869b6ae9622c3e9e3",
+  "role_base_sha": "00ae3fe9b95ffe1ad9d2c6bab99cf77807622939",
+  "audited_head_sha": "00ae3fe9b95ffe1ad9d2c6bab99cf77807622939",
+  "status": "fail",
+  "summary": "The recorded grades, control exceptions, and paired timing agree with the evidence. The scenario oracles and sweep driver have defects that can produce incorrect results. The targeted meta tests pass but do not detect these defects.",
+  "blocking_findings": [
+    "RA-1 [Blocker] review-a: harness/tests/e2e/scenarios.spec.ts:101,112-123 — E.return-retry polls for any returned loan on itm-026, not the loan it prepared. E.return-pending already returns itm-026 at BENCH_NOW (detail.spec.ts:125-130); prepareSingleOpenLoan can also close an earlier loan at that instant. A retry that does nothing can pass. An in-memory fixture with one earlier loan returned at now and the prepared loan still open returned retryPredicate=true. Capture the prepared loan id and assert that this loan stays open after rejection and closes on retry.",
+    "RA-2 [Blocker] review-a: harness/tests/e2e/_scenario.ts:115-152 — D.history-rows rejects correct markup under exclusion 9. For example, a visible name rendered as <span>Bruno <b>Silva</b></span> has no name match in either text node. The old history-order reader joins those nodes, so this is a new restriction. A status split into visible 'Due ' and 'soon' nodes has the same problem. The cloned DOM also includes hidden rows. Parse visible name and status tokens across inline descendants while preserving row boundaries. Add correct split-token and hidden-row cases.",
+    "RA-3 [Blocker] review-a: harness/tests/e2e/scenarios.spec.ts:16,29-48 — F.return-race checks the prepared id but does not compare all item loans before and after the race. A change to other returned records can pass despite strategy 5.1 step 5. The error count also includes hidden elements and can pass before the second desk settles. Compare the complete item snapshot and wait for both desk outcomes before counting visible errors.",
+    "RA-4 [Blocker] review-a: harness/corpus-sweep.ts:18,282-291,309 — the sweep invokes ./run.sh from the repository root. The executable exists only at harness/run.sh. Every invocation in the current CLI therefore fails before a grade. The CLI also never passes frontierRunIds to summarizeSweep, so SWEEP.FRONTIER always reports 0/0. Use the harness directory or the absolute runner path. Derive and pass the eight frontier ids from the manifest. Add a CLI integration test with a fake runner, including a failing runner.",
+    "RA-5 [Blocker] review-a: harness/corpus-sweep.ts:293-305 — the CLI constructs stored verdicts from the new results, then overwrites the stored failure ids. A current criterion that passed in the corpus but fails in the sweep is marked false in both maps, so SWEEP.REPRO misses that mismatch. It also treats a missing result as passed. Build stored independently from stored_ah_failed and the revision rule. Require an explicit Boolean for every counted graded id. Verify the grade record and reject incomplete corpus results. A synthetic 3-run summary passed the gate even when 46 of the required 49 runs were absent. Cover both mismatch directions and missing results through the CLI.",
+    "RA-6 [Blocker] review-a: harness/tests/meta/scenario-criteria.test.ts:52-60,169-184 and harness/tests/sensitivity-controls.ts:139-145 — check 5 skips every comparison for all six repair ids. It never reads control-repairs.json, and it does not compare target with the frozen target for other controls. A repaired control can add any leak collateral and pass this check. P.searchparams-async still allows C.current-store even though all three repaired reports show no such failure; the repaired mutation preserves dynamic reads and only ignores filters. Remove that allowance. Replace the blanket skip with exact reviewed repair contracts, preserve expectations and collateral, and enforce explicit exceptions for the two unresolved controls only.",
+    "RA-7 [Blocker] review-a: harness/tests/meta/scenario-criteria.test.ts:219-235 — the F-G1 fix correctly excludes scenario tests from the main-pass comparison, but the check passes on a missing main pass. A four-scenario-only fixture produced mainCount=0, lastMain=-Infinity, check7Pass=true. Require a nonempty main pass and compare against the expected current manifest. Add a missing-main-pass case."
+  ],
+  "nonblocking_findings": [
+    "RA-8 [Nit] review-a: harness/tests/sensitivity-controls.ts:112 and test-strategy.md:12 — the 34 allow-list pairs are causal collateral and all appear in the final control reports. G.fresh is a broad control: force-static removes the staff request context and the route returns 401 before any freshness assertion. It therefore does not independently prove freshness. A1 permits this existing control, but it does not remove duplicate score deductions. Retain a separate future task to narrow the freshness mutation while preserving authorization.",
+    "RA-9 [Nit] review-a: harness/tests/e2e/scenarios.spec.ts:85-96 — C.current-store visits the three pages without first confirming their initial badges or data. A correct asynchronous page and a stale cache can have different warm-up timing. Wait for the initial catalogue and detail states before mutation, then check the visible updated badge.",
+    "RA-10 [Nit] review-a: measure/tracks/rigor_a_h/plan.md:247-250 — ratio 1.1969 is 19.69% above base, not 20 percentage points above a 10% budget. The excess is 9.69 percentage points. Correct the historical explanation; the amended limit and verdict are correct.",
+    "RA-11 [Nit] review-a: measure/tracks/rigor_a_h/plan.md:51,71-80,257-264 — task 1.2 lacks a SHA on its first line, although 0ec436b is a real commit on its continued line. Its historical grade-time.log citation now names the paired data instead of the original base data. Task 3.7 retains an earlier evidence SHA. Put the SHA on the first line and cite the preserved unpaired log and final gate evidence."
+  ],
+  "evidence": [
+    "HEAD at entry and before writing: 00ae3fe9b95ffe1ad9d2c6bab99cf77807622939. Phase base 725db8b4d81e883bc2ac082869b6ae9622c3e9e3 and Red base 9cb192a38a2d5a80c0359f1723c9376c6bd558a6 resolve; the base comparison worktree is at the latter SHA. Role entry SHA is the audited HEAD.",
+    "Read the track spec and amendments, test strategy, plan, routing index and registry, anti-patterns, contract, and both diff ranges. No fixture change or scoring formula change is in the phase diff.",
+    "The G.body-shape POST and PATCH loop sends all four JSON values with the staff header and tests 400 plus string error. The criteria registry and derivations match the five stated ids.",
+    "The four targeted meta files passed: 26 tests, 4 files. The current registry, control anchors and exact primary collateral fixture agree. The two edits to REQUIRED_PRIMARY_COLLATERAL preserve strict equality and add only scenario ids; they are not an independent weakening.",
+    "The final verify-controls summary has 94 entries and exactly two failures. The H.loading and P.hydration-clean missing and unexpected lists match the base reports exactly. The exception is sound for the current record, not a permanent repair.",
+    "The 34 A1 pairs are unique and every pair appears in the final raw failures. The filter, empty state, checkout-result, GET-filter, API-status, static route and search parameter mutations directly explain their groups. Existing controls can still cause several deductions; A1 only permits those explicit causal pairs.",
+    "The D.form-hidden and E.return-submits replacements compile and fail their targets; F.return-not-on-loan now mutates the early guard. The repaired P.searchparams-async keeps the route dynamic. The final reports confirm all four controls pass calibration.",
+    "Bug registry diff changes only three collateral arrays. The reversed order, returned-status precedence and 422 validation mutations directly cause the added failures. verify-bugs-all-2.log has 13 PASS lines and no FAIL line. No detector, mutation, or expected failure changed.",
+    "Playwright list at base: 60 specs. At HEAD: 64 specs, including four scenario specs. All 60 old file basenames and titles retain their order. grade.sh passes no e2e file argument; collect.ts maps the report by title, not file path. The config change does not reinterpret stored results.",
+    "Both new-control batches report five of five calibration passes. All five paired new and five paired base records, all five variants, and the three track-specific canaries have valid=true and total=100.",
+    "grade-time.log and grade-time-paired-raw.log are byte-identical. Five lines per suite have exit=0. Independent calculation: NFR6 base_median_s=102.1 new_median_s=122.2 ratio=1.1969 verdict=pass at limit 1.25.",
+    "Green gate part 1 has 16 passes. Parts 2 and 3 each have 508 passes and exactly one go-cost failure. The recorded exception is explicit; no claim that the actual full commands exited zero is accepted.",
+    "CORPUS_SHA=c3900c41fcb6c08a601371fd3f04acada3a8efdfa5044e7e2b9a0cac22c501e3; all 49 corpus runs have both artifacts. Every SHA named on a completed Phase 3 task resolves to a commit.",
+    "A4 empty sweep fixture prints SWEEP.GATE saturated=0 saturated_after=0 levels=0 models_lowered=0 repro_rate=0.0000 verdict=fail. A4 scenario-only list fixture exposes RA-7. No new bare-digit assertion was found in the changed count gates.",
+    "build-graph is installed but no existing graph database is in the worktree. The audit-only scope does not permit writing a graph. A source-reference search maps the scenario helpers to scenarios.spec.ts, the sweep exports to the sweep meta tests, and registry exports to the existing grade and verification callers."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git log --oneline 9cb192a..00ae3fe; git diff --stat 725db8b..HEAD; git diff --stat 9cb192a..HEAD; git diff 725db8b..HEAD --check",
+    "/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd /home/daniebo/Desktop/lending-desk-bench-rigor/harness && TMPDIR=/home/daniebo/Desktop/lending-desk-bench-rigor/.tmp/tmp BENCH_META=1 npx vitest run tests/meta/scenario-criteria.test.ts tests/meta/corpus-sweep.test.ts tests/meta/sensitivity-controls.test.ts tests/meta/spec-matrix.test.ts --maxWorkers=1' — PASS, 26/26",
+    "PW_PORT=32123 playwright test --list --reporter=json in each worktree; Python JSON comparison of old titles and order — PASS",
+    "Python read-only comparison of recorded score and control JSON reports, timing logs, SHA resolution, and corpus artifact hashes — PASS for the recorded evidence and exceptions",
+    "tsx -e import summarizeSweep; synthetic empty and three-run summaries — empty fails, incomplete three-run set passes",
+    "node -e in-memory scenario-only list and earlier-returned-loan fixtures — both reproduce vacuous assertions"
+  ],
+  "changed_files": [
+    "SCORING.md",
+    "harness/bugfix/registry.ts",
+    "harness/corpus-sweep.ts",
+    "harness/playwright.config.ts",
+    "harness/tests/api/loans.test.ts",
+    "harness/tests/criteria.ts",
+    "harness/tests/e2e/_scenario.ts",
+    "harness/tests/e2e/scenarios.spec.ts",
+    "harness/tests/meta/fixtures/scenario-criteria/collateral-allowlist.json",
+    "harness/tests/meta/fixtures/scenario-criteria/control-repairs.json",
+    "harness/tests/meta/scenario-criteria.test.ts",
+    "harness/tests/meta/spec-matrix-contract.ts",
+    "harness/tests/sensitivity-controls.ts",
+    "measure/runs/rigor_a_h/collateral-candidates.md",
+    "measure/runs/rigor_a_h/grade-time.log",
+    "measure/tracks/rigor_a_h/plan.md",
+    "measure/tracks/rigor_a_h/spec.md",
+    "measure/tracks/rigor_a_h/test-strategy.md",
+    "tech-debt.md"
+  ],
+  "test_strategy_violations": [
+    "RA-1: strategy 5.5 step 8 does not verify the prepared loan.",
+    "RA-2: markup fairness and the rendered history oracle in sections 6 and 7.",
+    "RA-3: strategy 5.1 steps 5 and 6.",
+    "RA-4 and RA-5: FR-4, FR-8 and strategy section 8 CLI report.",
+    "RA-6: A1 repair contract and collateral restrictions.",
+    "RA-7: A4 non-vacuous main-pass order check."
+  ],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "retry_implementation",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis":"correctness","score":2,"evidence":"The sweep cannot start its runner at corpus-sweep.ts:282, and E.return-retry can pass with the prepared loan open."},
+    {"axis":"test_meaning","score":2,"evidence":"The 26 meta tests passed, but the in-memory scenario-only fixture passes check 7 with no main pass."},
+    {"axis":"scope_discipline","score":4,"evidence":"The diff preserves fixture and score formula files; the P.searchparams-async control has one unnecessary scenario collateral entry."},
+    {"axis":"evidence_quality","score":4,"evidence":"The paired timing, 94-control summary, and base comparison agree with the logs, but the CLI has no integration proof."}
+  ]
+}

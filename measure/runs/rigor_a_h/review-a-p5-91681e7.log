@@ -1,0 +1,12 @@
+MEASURE_AGENT_RESULT
+role: review-a
+status: blocked
+track: rigor_a_h
+phase: ## Phase 5: Activate, generate docs, and doctor
+commits: none
+tests_run: Read-only provenance comparison PASS; EXPORT_CHECK PASS; HISTORY_SHA PASS; NFR10_VERIFY PASS; negative fixtures PASS; score formula diff empty; no suites or canaries rerun
+files_changed: measure/runs/rigor_a_h/review-a-p5-91681e7.json; measure/runs/rigor_a_h/review-a-p5-91681e7.log
+plan_updates: none
+known_failures: F1 remains open for the public wording only. Both Ark trials were correctly regraded. F2 is closed.
+handoff: The 143 gradeable OpenCode records received a regrade, and the 60 non-gradeable records received SKIP. MISSED_IDS=none is true. Correct the two public sentences to say every gradeable stored OpenCode run was regraded. No further grades are necessary. Retry recommendation is retry_implementation; the orchestrator applies the round limit before dispatch.
+END_MEASURE_AGENT_RESULT

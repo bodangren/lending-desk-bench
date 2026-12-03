@@ -1,0 +1,98 @@
+[canary-rigor-change-t] HOST NOT READY
+  load        4.25 on 12 cpu = 0.35/cpu   (budget <= 1.0)
+  available   14235MB                    (budget >= 2500MB)
+  swap used   9721MB                    (budget <= 2000MB)
+  top consumers:
+      RSS %CPU COMMAND
+    1594368 12.4 opencode
+    523764 4.9 MainThread
+    388624 0.7 chrome
+    347252 0.4 chrome
+    344960 0.4 chrome
+[canary-rigor-change-t] host busy — proceeding under always-publish policy; timing-sensitive assertions are advisory
+[canary-rigor-change-t] local/reference-change arm=a
+[canary-rigor-change-t] invoking agent...
+[canary-rigor-change-t] AGENT_SKIP=1 - seed prepared (track=change, overlay applied)
+[canary-rigor-change-t] agent exit=0 in 0s
+[canary-rigor-change-t] HOST NOT READY
+  load        4.25 on 12 cpu = 0.35/cpu   (budget <= 1.0)
+  available   14101MB                    (budget >= 2500MB)
+  swap used   9721MB                    (budget <= 2000MB)
+  top consumers:
+      RSS %CPU COMMAND
+    1610268 12.4 opencode
+    524448 4.9 MainThread
+    388896 0.7 chrome
+    347256 0.4 chrome
+    344960 0.4 chrome
+[canary-rigor-change-t] host busy — proceeding under always-publish policy; timing-sensitive assertions are advisory
+[canary-rigor-change-t] grading on a contended host — timing assertions are advisory
+[canary-rigor-change-t] gate typecheck=true build=true
+[canary-rigor-change-t] TOTAL 100  gate=True  T0=100% T1=100% T2=100%
+[canary-rigor-change-t] doctor ran=True err=0 warn=0 penalty=0 | quality=1.00
+[canary-rigor-change-t] 0s on task | in 0 out 0 cacheR 0 cacheW 0 | $0.0000 | 0 turns
+[canary-rigor-change-t] SUSPECT: graded under load 4.25 on 12 cpu, 14150MB avail — timing-sensitive failures are advisory under the always-publish policy
+[canary-rigor-bugfix-t] HOST NOT READY
+  load        6.02 on 12 cpu = 0.50/cpu   (budget <= 1.0)
+  available   13268MB                    (budget >= 2500MB)
+  swap used   9707MB                    (budget <= 2000MB)
+  top consumers:
+      RSS %CPU COMMAND
+    1441408 12.4 opencode
+    531500 4.9 MainThread
+    468900 137 MainThread
+    439796 219 MainThread
+    391484 3.8 MainThread
+[canary-rigor-bugfix-t] host busy — proceeding under always-publish policy; timing-sensitive assertions are advisory
+[canary-rigor-bugfix-t] local/reference arm=a
+[canary-rigor-bugfix-t] invoking agent...
+[canary-rigor-bugfix-t] AGENT_SKIP=1 - seed prepared (track=bugfix)
+[canary-rigor-bugfix-t] agent exit=0 in 1s
+[canary-rigor-bugfix-t] HOST NOT READY
+  load        5.78 on 12 cpu = 0.48/cpu   (budget <= 1.0)
+  available   13796MB                    (budget >= 2500MB)
+  swap used   9707MB                    (budget <= 2000MB)
+  top consumers:
+      RSS %CPU COMMAND
+    1453744 12.4 opencode
+    530816 4.9 MainThread
+    391360 3.7 MainThread
+    388956 0.7 chrome
+    351600 0.4 chrome
+[canary-rigor-bugfix-t] host busy — proceeding under always-publish policy; timing-sensitive assertions are advisory
+[canary-rigor-bugfix-t] grading on a contended host — timing assertions are advisory
+[canary-rigor-bugfix-t] gate typecheck=true build=true
+[canary-rigor-bugfix-t] TOTAL 100  gate=True  T0=100% T1=100% T2=100%
+[canary-rigor-bugfix-t] doctor ran=True err=0 warn=0 penalty=0 | quality=1.00
+[canary-rigor-bugfix-t] 1s on task | in 0 out 0 cacheR 0 cacheW 0 | $0.0000 | 0 turns
+[canary-rigor-bugfix-t] SUSPECT: graded under load 5.78 on 12 cpu, 13787MB avail — timing-sensitive failures are advisory under the always-publish policy
+[canary-rigor-tests-t] HOST NOT READY
+  load        6.05 on 12 cpu = 0.50/cpu   (budget <= 1.0)
+  available   12851MB                    (budget >= 2500MB)
+  swap used   9704MB                    (budget <= 2000MB)
+  top consumers:
+      RSS %CPU COMMAND
+    1509508 12.4 opencode
+    534704 5.0 MainThread
+    388180 0.7 chrome
+    342380 0.4 chrome
+    342072 0.4 chrome
+[canary-rigor-tests-t] host busy — proceeding under always-publish policy; timing-sensitive assertions are advisory
+[canary-rigor-tests-t] local/oracle arm=a
+[canary-rigor-tests-t] invoking agent...
+[canary-rigor-tests-t] AGENT_SKIP=1 - seed prepared (track=tests, overlay applied)
+[canary-rigor-tests-t] agent exit=0 in 0s
+[canary-rigor-tests-t] HOST NOT READY
+  load        6.05 on 12 cpu = 0.50/cpu   (budget <= 1.0)
+  available   12558MB                    (budget >= 2500MB)
+  swap used   9704MB                    (budget <= 2000MB)
+  top consumers:
+      RSS %CPU COMMAND
+    1522392 12.4 opencode
+    534704 5.0 MainThread
+    388216 0.7 chrome
+    342404 0.4 chrome
+    342092 0.4 chrome
+[canary-rigor-tests-t] host busy — proceeding under always-publish policy; timing-sensitive assertions are advisory
+[canary-rigor-tests-t] grading on a contended host — timing assertions are advisory
+[canary-rigor-tests-t] gate typecheck=true build=true

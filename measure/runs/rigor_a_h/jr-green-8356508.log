@@ -1,0 +1,12 @@
+MEASURE_AGENT_RESULT
+role: measure-jr-green
+status: pass
+track: rigor_a_h
+phase: Phase 3: Implement (Green)
+commits: implementation b018afd; plan take from main 54e70b4; plan evidence acd6312; main board sync 157baa6
+tests_run: two CANARY build reference runs (canary-rigor-reference-ra3-1 and -ra3-2) score valid=true and total=100, with G.body-shape passed and all four browser scenario ids passed. verify-controls.ts --id sensitivity-F.return-race passes twice with calibration_passed=true (control batches mx32u8ot-50a877 and mx32xn2m-a64882). The four Red meta files exit 0 with Test Files 4 passed (4), Tests 42 passed (42). Green gate part 1 exits 0 with Tests 17 passed (17); parts 2 and 3 exit 1 with Test Files 1 failed | 45 passed (46), Tests 1 failed | 534 passed (535), the only failure tests/meta/go-cost.test.ts, the agreed exception. The fixture script race-wait-evidence.mjs exits 0 and prints old_headers_only=true finished_calls_before_body=0,0, new_waited_for_body=true finished_calls=1,1 bodies=2, two_refreshed_desks_one_error=true, two_optimistic_forms_no_error=false.
+files_changed: harness/tests/e2e/scenarios.spec.ts; measure/tracks/rigor_a_h/plan.md. The fixture evidence script measure/runs/rigor_a_h/race-wait-evidence.mjs is not committed. No Red test, fixture or model-visible file was edited.
+plan_updates: task 3.7a is [x] with b018afd on its first line and the proof lines. Task 3.8 stays [b] with deferred:rigor_a_h as directed by the PM board. The status checker reads blocked=10 open=0 and lists a closeout candidate; this is the intended shelved state, not a completion signal.
+known_failures: tests/meta/go-cost.test.ts is the agreed Green-gate exception. RA-15 and RA-8 remain in tech-debt as nonblocking findings. No other failure was observed.
+handoff: RA-3 is fixed. F.return-race awaits response.finished() for both matching POST responses, polls until no desk shows a Returning control, then asserts exactly one visible stated error and compares the loan id set and returnedAt values. The refreshed-loser case passes and the optimistic-forms case fails in the fixture evidence. phase_base_sha=725db8b4d81e883bc2ac082869b6ae9622c3e9e3; role_base_sha=83565081d1090750050630f01f4c2a89389cb9ff; final Green HEAD=acd6312; main sync 157baa6. Worktree git status -sb: ## rigor-a-h (clean, no upstream); main git status -sb: ## main...origin/main with three pre-existing untracked paths (.opencode/, harness/harness/, harness/wt.txt). Task 3.8 stays deferred to the adversarial role after the PM decision.
+END_MEASURE_AGENT_RESULT

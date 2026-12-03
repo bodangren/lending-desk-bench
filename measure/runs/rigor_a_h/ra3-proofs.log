@@ -1,0 +1,35 @@
+[canary-rigor-reference-r3a] HOST NOT READY
+  load        4.29 on 12 cpu = 0.36/cpu   (budget <= 1.0)
+  available   18717MB                    (budget >= 2500MB)
+  swap used   10253MB                    (budget <= 2000MB)
+  top consumers:
+      RSS %CPU COMMAND
+    1458468 12.3 opencode
+    506208 5.2 MainThread
+    329336 33.1 chrome-headless
+    278856 4.1 MainThread
+    273084 29.8 chrome-headless
+[canary-rigor-reference-r3a] host busy — proceeding under always-publish policy; timing-sensitive assertions are advisory
+[canary-rigor-reference-r3a] local/reference arm=a
+[canary-rigor-reference-r3a] invoking agent...
+[canary-rigor-reference-r3a] AGENT_SKIP=1 - seed prepared (track=build, overlay applied)
+[canary-rigor-reference-r3a] agent exit=0 in 0s
+[canary-rigor-reference-r3a] HOST NOT READY
+  load        4.27 on 12 cpu = 0.36/cpu   (budget <= 1.0)
+  available   18144MB                    (budget >= 2500MB)
+  swap used   10253MB                    (budget <= 2000MB)
+  top consumers:
+      RSS %CPU COMMAND
+    1446680 12.3 opencode
+    505524 5.2 MainThread
+    328408 33.2 chrome-headless
+    278860 3.7 MainThread
+    275568 24.6 chrome-headless
+[canary-rigor-reference-r3a] host busy — proceeding under always-publish policy; timing-sensitive assertions are advisory
+[canary-rigor-reference-r3a] grading on a contended host — timing assertions are advisory
+[canary-rigor-reference-r3a] gate typecheck=true build=true
+[canary-rigor-reference-r3a] TOTAL None  gate=True  T0=50% T1=29% T2=0%
+[canary-rigor-reference-r3a] doctor ran=False err=0 warn=0 penalty=0 | quality=0.00
+[canary-rigor-reference-r3a] 0s on task | in 0 out 0 cacheR 0 cacheW 0 | $0.0000 | 0 turns
+[canary-rigor-reference-r3a] SUSPECT: 59 declared id(s) never collected -> ADV.useActionState, ADV.useOptimistic, B.badge, B.image-alt, B.image-response, B.link ...
+[canary-rigor-reference-r3a] SUSPECT: graded under load 4.27 on 12 cpu, 18134MB avail — timing-sensitive failures are advisory under the always-publish policy
