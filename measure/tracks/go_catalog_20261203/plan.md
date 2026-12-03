@@ -46,7 +46,7 @@ TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.s
   Edge cases cover a malformed envelope, duplicate ids, missing prices,
   negative or non-finite prices, unknown TTLs, unknown override conditions,
   and differing or unpaired override thresholds. Owner role: mid-red.
-- [x] 1.2 Green: Add `harness/go-catalog.ts` with exported `25b96c8`
+- [~] 1.2 Green: Add `harness/go-catalog.ts` with exported `25b96c8`
   `parsePublicCatalog(rawBody: string): NormalizedGoCatalog`. Export
   `fetchPublicCatalog(fetchImpl: typeof fetch = fetch, delaysSeconds: number[] = [5, 15]): Promise<{ rawBody: string; fetchedAt: string }>`
   from `harness/go-cost.ts`. Preserve the credentialed
@@ -56,6 +56,8 @@ TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.s
   response decoding. Add `harness/go-catalog.ts` to the `runner_sha256` list
   in `harness/provenance.ts` in this same task. Keep `high_usage` and `batch`
   as policy fields. Owner role: jr-green.
+  Fix round 1 Red: `b23fbf8` — RA-1/RC-1, RB-1, RB-2/RC-3, RC-4, RA-5, RA-2,
+  RA-3/RB-3, RA-4, RB-4; log `measure/runs/go_catalog_20261203/red-f89ce05.log`.
   Result: Focused Red test, regression tests, and both logic gates passed.
   Logs: `measure/runs/go_catalog_20261203/green-11a66bc.log`,
   `measure/runs/go_catalog_20261203/green-gate-default-1.2.log`, and
