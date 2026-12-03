@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-03T21:15:10",
+  "generated_at": "2026-12-04T02:21:40",
   "benchmark": {
     "name": "Lending Desk Bench",
     "tagline": "Can an OpenCode Go High Usage model finish a real App Router feature under a strict contract?",
@@ -9295,10 +9295,10 @@
           "week": "2026w48",
           "n": 3,
           "median": 97.7,
-          "worst": 96.1,
+          "worst": 97.2,
           "best": 98.3,
           "totals": [
-            96.1,
+            97.2,
             97.7,
             98.3
           ],
@@ -22125,17 +22125,9 @@
             "gaps": []
           },
           "E": {
-            "verdict": "risk",
+            "verdict": "safe",
             "min_coverage": 6,
-            "failures": [
-              {
-                "id": "E.return-submits",
-                "kind": "spec",
-                "text": "return control and action submission",
-                "failed": 1,
-                "graded": 6
-              }
-            ],
+            "failures": [],
             "gaps": []
           },
           "F": {
