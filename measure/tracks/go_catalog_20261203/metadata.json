@@ -5,8 +5,6 @@
   "type": "Chore",
   "status": "pending",
   "created": "2026-12-03",
-  "estimated_tasks": 6,
-  "actual_tasks": null,
   "author_model": "openai/gpt-6-luna",
   "lane": "light",
   "source": {
@@ -19,7 +17,7 @@
     "scope": [
       "Fixture-backed catalog contract tests",
       "Dated catalog snapshots per run and run-specific recosting",
-      "Re-scope the three shelved Go run cards against the live list"
+      "Re-scope the shelved Go run cards against the live list"
     ]
   }
 }
