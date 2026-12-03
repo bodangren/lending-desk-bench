@@ -371,6 +371,12 @@ plan records the condition and the evidence.
   `TRUSTED` lists, and the two `plan-work.ts` outputs. `TRUSTED_CHECK` exits
   0. Plan task 5.3 runs `EXPORT_CHECK`. Test strategy section 2 gives each
   command, and each one exits non-zero on a violation.
+- Amended 2026-12-03 (orchestrator, final acceptance 057e6ba F4): at the
+  regrade, no OpenCode record was TRUSTED before the merge (plan-work before:
+  current 0), so TRUSTED_CHECK stops on its empty-list guard. The preservation
+  rule holds with zero records. Every work-list class change was failing to
+  current; no class moved to failing or new. Evidence:
+  measure/runs/rigor_a_h/regrade.log.
 
 ### FR-8 — Frontier report
 
@@ -480,6 +486,12 @@ These conventions never decide a verdict of a scenario criterion:
 2. **AC-2** `verify-controls.ts` passes for each admitted control in 2 of 2
    runs, with no current criterion or probe as collateral.
    `verify-controls.ts --all` passes (FR-3, FR-6).
+   Amended 2026-12-03 (F6): H.loading and P.hydration-clean keep the PM
+   exception of 2026-11-29 that plan.md records: "The 3.4 check for
+   `verify-controls.ts --all` reads: exit 0, except the controls
+   `sensitivity-H.loading` and `sensitivity-P.hydration-clean`, whose failure
+   must be the same as at base (same missing and unexpected lists)."
+   `verify-controls.ts --all` passes for every other control.
 3. **AC-3** `reference/` and `reference-variant/` score 100 in 5 of 5
    grades each. The change, bugfix, and tests canaries score 100.
    `verify-bugs.ts --all` passes (FR-3).
@@ -495,6 +507,12 @@ These conventions never decide a verdict of a scenario criterion:
    (`TRUSTED_CHECK` exits 0). `PI_SHA`, `HISTORY_SHA`, and the
    `plan-work.ts --all` classes are unchanged. `EXPORT_CHECK` exits 0
    (FR-7).
+   Amended 2026-12-03 (orchestrator, final acceptance 057e6ba F4): at the
+   regrade, no OpenCode record was TRUSTED before the merge (plan-work
+   before: current 0), so TRUSTED_CHECK stops on its empty-list guard. The
+   preservation rule holds with zero records. Every work-list class change
+   was failing to current; no class moved to failing or new. Evidence:
+   measure/runs/rigor_a_h/regrade.log.
 9. **AC-9** Plan task 4.4 quotes `SWEEP.FRONTIER`. When the line shows all
    frontier runs saturated, the plan records D2 as open or answered (FR-8).
 10. **AC-10** `SCORING.md` states the scenario-criterion rule and the

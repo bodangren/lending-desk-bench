@@ -345,11 +345,11 @@ Run in the worktree. No model call.
   - Result: the report is `measure/runs/rigor_a_h/sweep-report/rigor-sweep-2026-12-02.json` (committed in `0fdb417`). `NFR10_VERIFY` prints `NFR10.PASS`.
   - Verify: the output has 49 `SWEEP.RUN` lines, one `SWEEP.REPRO` line, 5 `SWEEP.CRITERION` lines, one `SWEEP.GATE` line, one `SWEEP.FRONTIER` line, and 168 `SWEEP.DOMAIN` lines. `CORPUS_SHA` in `main` equals the value of task 1.2.
   - Verify: `NFR10_VERIFY measure/runs/rigor_a_h/sweep.log` prints `NFR10.PASS`.
-- [x] 4.2 Admission table (spec FR-3). Write one row for each candidate and
+- [x] 4.2 Admission table (spec FR-3). Write one row for each candidate and 5c00dbb
   one column for each condition, with evidence. Remove each rejected
   criterion, its test, its derivation, and its control. Remove its id from
   the constant of test strategy section 3.1. Record the line
-  `ADMITTED=<id,...>` in this task for `EXPORT_CHECK`. 5c00dbb
+  `ADMITTED=<id,...>` in this task for `EXPORT_CHECK`.
   - Result: admission source
     `measure/runs/rigor_a_h/admission-table-1ab1927.md` (audited HEAD
     `1ab1927`, phase base `d06eb55`, role base `1ab1927`).
@@ -398,9 +398,9 @@ Run in the worktree. No model call.
   - `ADMITTED=F.return-race,G.body-shape,E.return-retry`
   - Verify: the table holds 5 rows and 6 condition columns, and each cell names its evidence. `GREEN_TEST_COMMAND` exits 0 after the removals.
   - Verify: the `ADMITTED` ids equal the inventory constant of test strategy section 3.1.
-- [x] 4.3 Gate (spec FR-5). Run the sweep summary again on the admitted set.
+- [x] 4.3 Gate (spec FR-5). Run the sweep summary again on the admitted set. 76f0e87
   Mark each `predicted_new_failures` entry of `corpus.json` as confirmed or
-  refuted in this task. 76f0e87
+  refuted in this task.
   - Result: no regrade. `harness/corpus-sweep.ts` exports the pure summarizer
     `summarizeSweep`, so the admitted subset recomputes from the stored
     full-set report `sweep-report/rigor-sweep-2026-12-02.json` plus the
@@ -423,10 +423,10 @@ Run in the worktree. No model call.
     `b578e1d47fad51d8116cab09cd5f4ec22872844a1de518c66837ed519c481ed1`
     before and after. No stored run was touched.
   - Verify: the task quotes the `SWEEP.GATE` line. When it shows `verdict=fail`, tasks 5.2 to 5.4 stay blocked, and the orchestrator sends the numbers to the owner.
-- [x] 4.4 Frontier report (spec FR-8). Quote the `SWEEP.FRONTIER` line.
+- [x] 4.4 Frontier report (spec FR-8). Quote the `SWEEP.FRONTIER` line. 2d011cc
   Turn the `SWEEP.DOMAIN` lines of the admitted set into a domain table.
   The table has one row for each model and one column for each domain. Each
-  cell reads `clean_current → clean_after of runs`. 2d011cc
+  cell reads `clean_current → clean_after of runs`.
   - Result: `SWEEP.FRONTIER runs=8 saturated_after=8` in
     `measure/runs/rigor_a_h/sweep-admitted.log`. `saturated_after` equals
     `runs`, so owner decision D2 opens and task 6.1 opens. This role decides
@@ -507,6 +507,14 @@ repository. Task 5.4 runs the repository checks in their place.
   - Result: the agent-free canaries `canary-rigor-p5-<track>-1` for build, bugfix, tests, change, and docs-and-ops each scored valid true and total 100. Evidence: measure/runs/rigor_a_h/doctor.log.
 - [~] 5.5 Final-acceptance remediation (audit final-acceptance-057e6ba.json).
   - Owner role: jr-green (D1 approved 2026-12-03)
+  - Decision: F1: Phase 1 (setup) and Phase 2 (Red) are covered by the Phase 3 acceptance on 17425a0, which audited the Red and Green work of one slice. Phases 5 and 6 hold owner-approved operational tasks with mechanical Verify evidence; the final acceptance covers them.
+  - Decision: F2: the paths after 76b4738 outside the evidence exception come from three other tracks merged on main (preflight_skill_pins_20261202 8d5b6fc, arm_b_frozen_skills_20261203 cef55cb, publish_allow_list_20261203 3ff3b6c), each with its own review and closeout, and from the Phase 5 activation (export, docs, D1 and D2 records).
+  - Decision: F3: this repository has no measure/gates.json. Its project gates are the AGENTS.md commands `cd harness && npm run test:meta:logic` and `BENCH_TRACK=change npm run test:meta:logic`; both exit 0 in measure/runs/rigor_a_h/doctor.log.
+  - Decision: F8: closeout copies the early logs from the rigor worktree into measure/runs/rigor_a_h/ before the worktree goes.
+  - Result: F5: each of the six runs regraded alone through the heavy lock with `regrade-run.sh`. Each ended `REGRADED ... valid=true` and `RETRY <id> rc=0` (a-beam-free-2026w46-r1, b-beam-free-2026w46-r3, bf-a-glm-5-3-flash-2026w46-r1, bf-b-mimo-v2-6-flash-2026w46-r1, ch-b-mimo-v2-6-flash-2026w46-r1, tt-a-beam-free-2026w46-r1). Evidence: measure/runs/rigor_a_h/regrade-retry.log. The README.md and docs/methodology.html sentence on the regrade of every stored OpenCode run stays unchanged.
+  - Result: after the export and `generate-model-pages.py`, `EXPORT_CHECK` with `ADMITTED=F.return-race,G.body-shape,E.return-retry` printed `true`, exit 0. `HISTORY_SHA=df2833d79f16cfaf7fefc6890eaf9940edcfa08dc2fcc47c1c5691068f908938`, equal to the value of task 5.2. Evidence: measure/runs/rigor_a_h/regrade-retry.log. The model pages did not change.
+  - Result: F7: the commit SHAs of tasks 4.2, 4.3 and 4.4 now end the first line of each task. F4 and F6: dated amendment notes under FR-7, AC-2 and AC-8 in spec.md.
+  - Result: changed files: measure/tracks/rigor_a_h/plan.md, measure/tracks/rigor_a_h/spec.md, docs/assets/data/benchmark.json, docs/assets/data/bugfix.json, docs/assets/data/tracks.json, measure/runs/rigor_a_h/regrade-retry.log.
 
 ## Phase 6: Frontier decision
 
