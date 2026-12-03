@@ -483,6 +483,9 @@ repository. Task 5.4 runs the repository checks in their place.
   - Verify: both `PI_SHA` lines are equal, and both show the same `PI_RUNS` value. The work-list class of each track, arm, and model is unchanged.
   - Verify: `NFR10_VERIFY measure/runs/rigor_a_h/regrade.log` prints `NFR10.PASS`.
   - Verify: `git diff 0ec436b -- harness/score-calculation.ts` prints nothing (spec FR-6); main commit 36ba742 changed that file before the branch base 0ec436b.
+  - Partial result: merge `1b51938`; regrade ended with 135 ok, 6 not-ok, and 64 skipped. See `measure/runs/rigor_a_h/regrade.log`.
+  - Verify result: PI_SHA and PI_RUNS match; NFR10.PASS; the FR-6 diff is empty. TRUSTED_CHECK failed because `trusted-before.txt` is empty.
+  - Verify result: 58 of 180 work-list classes changed from failing to current. Keep this task open.
 - [ ] 5.3 Site export and docs. Run `python3 export-site-data.py` and
   `python3 generate-model-pages.py`. Add the change, its date, and its reason
   to `README.md` and `docs/methodology.html`.
