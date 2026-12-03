@@ -505,6 +505,8 @@ repository. Task 5.4 runs the repository checks in their place.
   - Result: `npm run test:meta:logic` exited 0 in `main`. Evidence: measure/runs/rigor_a_h/doctor.log.
   - Result: `BENCH_TRACK=change npm run test:meta:logic` exited 0. Evidence: measure/runs/rigor_a_h/doctor.log.
   - Result: the agent-free canaries `canary-rigor-p5-<track>-1` for build, bugfix, tests, change, and docs-and-ops each scored valid true and total 100. Evidence: measure/runs/rigor_a_h/doctor.log.
+- [~] 5.5 Final-acceptance remediation (audit final-acceptance-057e6ba.json).
+  - Owner role: jr-green (D1 approved 2026-12-03)
 
 ## Phase 6: Frontier decision
 
