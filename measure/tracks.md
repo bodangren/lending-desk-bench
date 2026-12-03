@@ -18,7 +18,7 @@ These items have no date and no track yet.
 
 - Daily pick widen branch (PM 2026-11-30 10:45): widen the pick to the routes in ra-quota allowedRoutes and pins that are not on the board and reachable at no extra cost. Needs plan reachability, a policy refresh before each batch, and the cost rules. Open review findings F1 to F5 are in measure/archive/daily_pick_refill_20261130/review-a-*.json. No date.
 
-- **Go catalog refresh (go_catalog_20261203)** (PM 2026-12-03 06:25): refresh `harness/go-pricing.json` from the live Go list; keep removed models as history; re-scope the shelved run cards; no model runs and no spend. Queued after rigor_a_h Phase 5 and provenance_untracked_20261203.
+- **Go catalog refresh (go_catalog_20261203)** (PM 2026-12-03 06:25): refresh `harness/go-pricing.json` from the live Go list; keep removed models as history; re-scope the shelved run cards; no model runs and no spend. Queued after the A–H Phase 5 closeout and provenance_untracked_20261203.
 
 ## Shelved Tracks
 
