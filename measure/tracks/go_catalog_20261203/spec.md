@@ -25,15 +25,14 @@ fields remain separate from run eligibility.
   `runs/<run-id>/artifacts/go-catalog-<YYYY-MM-DD>.json`.
 - **Matching run snapshot:** the single valid snapshot file in the run's
   artifact directory. No other run's snapshot or latest catalog can match it.
-- **Legacy run:** a run whose artifact directory has no `go-catalog-*.json`
-  snapshot and which does not meet the post-cutoff Go-run rule.
-- **Post-cutoff Go run:** a run whose `execution-identity.json` identifies
-  `route` as `opencode-go` and whose `started_at` is later than
-  `GO_CATALOG_REQUIRED_AFTER`. Set this constant to the UTC committer
-  timestamp of the Green implementation commit that activates preflight.
+- **Prior Go block:** the `go` property in the run's existing
+  `artifacts/score.json`.
+- **Snapshot-required run:** a run with no `go-catalog-*.json` snapshot, no
+  prior Go block, and an `execution-identity.json` `model_ref` that starts
+  with `opencode-go/`.
+- **Legacy run:** a run with no snapshot and an existing `score.json`.
 - **Published ranked totals:** the model and arm totals in
-  `docs/assets/data/benchmark.json` at baseline commit
-  `6000294f53121a86651186fb751e57de2b0a0ebd`.
+  `docs/assets/data/benchmark.json` at the commit recorded in task 5.4.
 - **Run eligibility:** the named `runnable` check that requires membership in
   both the priced public chat catalog and the account's served list.
 
@@ -60,8 +59,9 @@ fields remain separate from run eligibility.
 - Define `GoRunPricing` as
   `{ models: Record<string, GoRunModel>; deepseek_rate: string }`.
 - Define `RecostInput` as the union
-  `{ source: "snapshot" | "legacy"; pricing: GoRunPricing; sha256: string }`
+  `{ source?: "snapshot" | "legacy"; pricing: GoPricing | GoRunPricing; sha256: string }`
   or `{ source: "unmapped"; pricing: null; sha256: null }`.
+  Treat a missing `source` as `"legacy"`.
 - Define `EligibilityResult` as
   `{ runnable: boolean; reason: string | null }`.
 - Export `parsePublicCatalog(rawBody: string): NormalizedGoCatalog` from
@@ -167,46 +167,58 @@ fields remain separate from run eligibility.
 - A legacy run with a prior score keeps its stored `score.go` block
   byte-for-byte during regrade. `recost.sh` logs an explicit legacy skip and
   exits zero.
-- A run with no snapshot and no prior score gets a `go` block with
-  `unmapped: true` and exits zero unless it is a post-cutoff Go run. Set its
+- A snapshot-required run fails with `GO_SNAPSHOT_REQUIRED` and exit code 4.
+- If a prior score file exists without a `go` block and the model reference
+  does not start with `opencode-go/`, fail with `GO_LEGACY_COST_MISSING` and
+  exit code 5.
+- A run with no snapshot, no prior score file, and a `model_ref` that does not
+  start with `opencode-go/` gets an unmapped `go` block and exits zero. Set its
   `pricing_sha256`, `usd`, `monthly_usage_usd`, `monthly_pct`, and `rate` to
   `null`; do not read the frozen table.
-- A post-cutoff Go run without a snapshot returns `GO_SNAPSHOT_REQUIRED` and
-  exit code 4.
+- Check the snapshot-required rule before the legacy-missing-cost rule.
 - A run with an invalid snapshot or multiple snapshot files fails closed with
   `GO_SNAPSHOT_ERROR` and exit code 4.
 - `recostUsage(usage: TokenUsage, model: string | undefined, loaded: RecostInput): GoCost`
-  receives an explicit price source. Snapshot prices never fall back to the
-  frozen table.
+  treats an omitted `source` as `"legacy"`. Snapshot prices never fall back to
+  the frozen table.
 - `buildScoreRecord` in `harness/score.ts` reads an existing
   `input.artifacts/score.json` before writing. It carries the prior `go` block
   into the new score when the run is legacy.
-- `score.ts` writes the complete score to a temporary sibling file. It moves
-  that file to `score.json` only after scoring succeeds. A failure leaves the
-  prior score file unchanged.
-- `grade.sh` does not redirect stdout into `score.json`. It propagates score
-  exit code 4 for `GO_SNAPSHOT_ERROR` or `GO_SNAPSHOT_REQUIRED` and exit code 5
-  for `GO_LEGACY_COST_MISSING`.
+- `score.ts` keeps its JSON stdout output unchanged. The optional
+  `--output <path>` argument also writes the same score to that path after
+  score construction succeeds.
+- `grade.sh` runs `score.ts --output "$OUT/score.json.new"`, validates that
+  file, then replaces `score.json`. A scoring or validation failure leaves the
+  prior score intact.
+- `rescore-doctor.sh` writes stdout to `score.json.new`, validates the score,
+  then replaces `score.json`. Keep the test
+  `F7 r2: rescore-doctor.sh keeps a valid do- run on its total` passing.
+- `grade.sh` propagates exit code 4 for `GO_SNAPSHOT_ERROR` or
+  `GO_SNAPSHOT_REQUIRED`, and exit code 5 for `GO_LEGACY_COST_MISSING`.
 - Add `score.json` and every `go-catalog-*.json` to the existing
   `regrade-run.sh` copy-back list. Preserve all existing list entries.
   Copy these files from `artifacts.prev-<stamp>` into the new artifacts
   directory before grading.
-  It restores the complete prior artifacts directory on any nonzero grade
-  exit or invalid score. It preserves the grade exit code.
+  Expand `"$PREV"/go-catalog-*.json` to enumerate snapshot files from the
+  previous artifacts directory before copying.
+  Restore the prior artifacts directory on grade exits 2, 4, and 5.
+  Preserve the grade exit code. Do not add exit 1 to the restore rule.
 - `rescore-doctor.sh` uses the same snapshot and legacy rules. A rescore never
   reads current table prices for a run with a snapshot.
-- `GO_LEGACY_COST_MISSING` with exit code 5 applies only when a legacy run has
-  a prior score without a `go` block.
+- `GO_LEGACY_COST_MISSING` with exit code 5 applies only when a prior score
+  lacks a `go` block and the model reference does not start with
+  `opencode-go/`.
 - Do not change published ranked totals.
 
 ### FR-5 — Run-start eligibility
 
 - `run.sh` runs
-  `npx tsx go-catalog.ts preflight --model <id> --run-dir <dir> --served-file <path>`
-  before a Go model call. It passes
-  `reports/go-served-<week>.txt` as the served file. The CLI fetches the public
-  catalog once for that run, checks both lists, and writes the run snapshot.
-  `run.sh` starts the model after the CLI succeeds.
+  `npx tsx go-catalog.ts preflight --model <id> --run-dir <artifacts-dir> --served-file <path>`
+  after it resets the run directory and before it calls
+  `run_agent_container`. Pass the artifacts directory and
+  `reports/go-served-<week>.txt`. The CLI fetches the public catalog once,
+  checks both lists, and writes the snapshot. `run.sh` starts the model after
+  the CLI succeeds.
 - The CLI returns `GO_RUN_PREFLIGHT_ERROR` with exit code 2 before any model
   call if the fetch, requested-model validation, eligibility check, or snapshot
   write fails.
@@ -215,11 +227,23 @@ fields remain separate from run eligibility.
   `reports/go-public-catalog-<week>.json` and
   `reports/go-served-<week>.txt`. If the public catalog file is absent, it
   skips Go candidates with the named non-runnable log line.
-- `cron-daily.sh` replaces its existing catalog fetch with the public catalog
-  read and writes `reports/go-public-catalog-<week>.json`. Keep its existing
-  `opencode models --standalone` served-list path. Add no second catalog
-  request. `daily-pick.ts` reads the public file through
-  `--public-catalog <path>` and the sole served list through `--served <path>`.
+- Replace `daily-pick.ts --catalog <path>` with
+  `--public-catalog reports/go-public-catalog-<week>.json`. The file holds the
+  snapshot envelope with `url`, `fetched_at`, `sha256`, and `raw_body`.
+  `daily-pick.ts` derives `live` from all public chat ids, `unpriced` from
+  chat ids without valid prices, `gone` from table ids absent from `live`, and
+  `unservable` from `live` ids absent from the served list. Keep the output
+  fields `counts.live`, `counts.candidates`, `counts.eligible`,
+  `counts.untested`, and `excluded.unpriced`, `excluded.gone`,
+  `excluded.unservable`, and `excluded.this_week`.
+  Set `counts.live` to `live.length`; retain the existing calculations for
+  candidates, eligible, and untested.
+- `cron-daily.sh` replaces its catalog-fetch step with
+  `npx tsx go-catalog.ts public-list --output <path>`. This command fetches
+  the public catalog and writes the envelope to
+  `reports/go-public-catalog-<week>.json`. Keep the existing
+  `opencode models --standalone` served-list step. Add no second catalog
+  request. `daily-pick.ts` reads the sole served list through `--served <path>`.
 - `batch.sh --dry-run` performs no catalog fetch and writes no run snapshot.
 - Export `checkRunEligibility(modelId: string, catalog: NormalizedGoCatalog,
   servedIds: Set<string>): EligibilityResult` from `harness/go-catalog.ts`.
@@ -267,9 +291,10 @@ fields remain separate from run eligibility.
   `runs_current_4models_20261127`.
 - Record the scope edits with
   `measure/runs/go_catalog_20261203/spec-review-c1ac8b0.json`. Use
-  `measure/runs/go_catalog_20261203/spec-review-6000294.json` as the evidence
-  for the exact replacement wording. Do not add catalog membership claims,
-  status text, counts, or caveats to the shelved cards.
+  `measure/runs/go_catalog_20261203/spec-review-1da2131.json` for the review
+  finding. Plan task 3.2 defines the replacement wording.
+  Do not add catalog membership claims, status text, counts, or caveats to the
+  shelved cards.
 
 ## Non-Functional Requirements
 
@@ -286,12 +311,17 @@ fields remain separate from run eligibility.
   cache-write TTL ordering, matching context overrides, ignored fields, and
   invalid payloads.
 - Run eligibility checks both catalogs before a model starts.
+- With no snapshot and no prior Go block, `model_ref` values that start with
+  `opencode-go/` fail with `GO_SNAPSHOT_REQUIRED` and exit code 4.
+- With no snapshot and no prior score file, other model references get an
+  unmapped `go` block and exit zero.
 - Snapshot creation, score generation, and recost use the same raw snapshot
   hash.
 - Legacy runs keep their `score.go` bytes during recost and regrading.
+- Regrade restores the prior artifacts on exit codes 2, 4, and 5.
 - Snapshot errors fail closed. Legacy recost skips exit zero.
 - The three shelved cards receive the scope edits in FR-7.
-- The ranked totals match the baseline data.
+- The ranked totals match the benchmark data at the commit recorded in task 5.4.
 
 ## Out of Scope
 

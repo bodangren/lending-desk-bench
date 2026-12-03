@@ -58,10 +58,11 @@ TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.s
   a hash mismatch, and multiple snapshot files. Owner role: mid-red.
 - [ ] 2.2 Green: Add exported `writeRunSnapshot(runDir, rawBody, fetchedAt)`
   and `loadRunSnapshot(runDir)` in `harness/go-catalog.ts`. Store the envelope
-  at `runs/<run-id>/artifacts/go-catalog-<YYYY-MM-DD>.json`. Enforce one file
-  per run. Return `GO_SNAPSHOT_ERROR` with exit code 4 for invalid or multiple
-  snapshots. Resolve a valid snapshot before table fallback. Owner role:
-  jr-green.
+  at `runs/<run-id>/artifacts/go-catalog-<YYYY-MM-DD>.json`. Here `runDir` is
+  `runs/<run-id>/artifacts`. Enforce one file per run.
+  `loadRunSnapshot` throws `GoSnapshotError` for invalid or multiple
+  snapshots. The CLI maps that error to `GO_SNAPSHOT_ERROR`, exit code 4.
+  Resolve a valid snapshot before table fallback. Owner role: jr-green.
 
 ## Phase 3: Edit shelved card scope
 
@@ -90,8 +91,8 @@ TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.s
   assert all(model in tests for model in ("glm-5.3-flash", "mimo-v2.6-flash", "qwen3.8-flash"))
   assert all(model in new_models for model in ("qwen4-max", "longcat-2.5"))
   assert metadata["title"] == "Tests runs for glm-5.3-flash, mimo-v2.6-flash, and qwen3.8-flash"
-  assert "The run-start runnable check determines whether qwen4-max can run. The run snapshot is stored at runs/<run-id>/artifacts/go-catalog-<YYYY-MM-DD>.json." in new_models
-  assert "The run-start runnable check determines whether longcat-2.5 can run. The run snapshot is stored at runs/<run-id>/artifacts/go-catalog-<YYYY-MM-DD>.json." in new_models
+  assert "Run eligibility for qwen4-max uses the run-start runnable check. The run snapshot is stored at runs/<run-id>/artifacts/go-catalog-<YYYY-MM-DD>.json." in new_models
+  assert "Run eligibility for longcat-2.5 uses the run-start runnable check. The run snapshot is stored at runs/<run-id>/artifacts/go-catalog-<YYYY-MM-DD>.json." in new_models
   assert "is not a priced model in harness/go-pricing.json" not in new_models
   assert "claude-haiku-5-5" in route
   assert "| runs_tests_track_20261127 | Tests runs for glm-5.3-flash, mimo-v2.6-flash, and qwen3.8-flash |" in registry
@@ -103,7 +104,7 @@ TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.s
   ```
 
   Compare the saved output and the changed lines with
-  `measure/runs/go_catalog_20261203/spec-review-6000294.json`. Owner role:
+  `measure/runs/go_catalog_20261203/spec-review-1da2131.json`. Owner role:
   mid-red.
 - [ ] 3.2 Green: Edit only the shelved card files and their registry lines.
   In `runs_tests_track_20261127/plan.md`, remove old task 1.2 for
@@ -119,8 +120,8 @@ TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.s
   `harness/batch.sh --model longcat-2.5` exits 2: `--model longcat-2.5 is not a priced model in harness/go-pricing.json`.
   with:
   `Run eligibility for longcat-2.5 uses the run-start runnable check. The run snapshot is stored at runs/<run-id>/artifacts/go-catalog-<YYYY-MM-DD>.json.`
-  Cite `measure/runs/go_catalog_20261203/spec-review-6000294.json` as the
-  evidence for both replacements.
+  Cite `measure/runs/go_catalog_20261203/spec-review-1da2131.json` for the
+  finding. Use the exact replacement sentences above.
   Keep the `claude-haiku-5-5` route blocker unchanged in
   `runs_current_4models_20261127/plan.md`.
   Add no membership claims, status text, counts, or caveats.
@@ -137,16 +138,23 @@ TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.s
   `npx tsx go-catalog.ts preflight --model <id> --run-dir <dir> --served-file <path>`.
   Stub `fetch`; do not access the network. Verify exit code 2 and that the
   model-call stub does not run on fetch, eligibility, or snapshot-write
-  failure. Verify one public fetch and one snapshot on success. Check that
-  `grade.sh` leaves prior `score.json` bytes unchanged when `score.ts` fails
-  and propagates the failure code. Owner role: mid-red.
+  failure. Verify one public fetch and one snapshot on success.
+  Test `npx tsx go-catalog.ts public-list --output <path>` with a stubbed
+  fetch. Verify the output envelope and `raw_body`. Check that `daily-pick.ts`
+  derives `live`, `unpriced`, `gone`, and `unservable`, and preserves its
+  `counts` and `excluded` output fields.
+  Add `harness/tests/meta/go-catalog-run-wiring.test.ts`. Its run-wiring case
+  confirms the preflight call follows the run-directory reset and precedes
+  `run_agent_container`. Owner role: mid-red.
 - [ ] 4.2 Green: Export
   `checkRunEligibility(modelId: string, catalog: NormalizedGoCatalog,
   servedIds: Set<string>): EligibilityResult`. Wire the preflight CLI into
-  `harness/run.sh` before every Go model call. It fetches the public catalog
-  once, reads `reports/go-served-<week>.txt`, checks eligibility, writes the
-  snapshot, and returns `GO_RUN_PREFLIGHT_ERROR` with exit code 2 before model
-  invocation on failure. Keep the Ark route and non-Go routes outside Go
+  `harness/run.sh` after the run-directory reset near line 1138 and before
+  `run_agent_container` near line 1266. Pass `$OUT` as `--run-dir`; `$OUT` is
+  `runs/<run-id>/artifacts`. It fetches the public catalog once, reads
+  `reports/go-served-<week>.txt`, checks eligibility, writes the snapshot,
+  and returns `GO_RUN_PREFLIGHT_ERROR` with exit code 2 before model invocation
+  on failure. Keep the Ark and non-Go paths outside Go
   preflight. Parse only `opencode-go/<id>` lines from the served file.
   Apply `runnable` to batch list selection, including `FORCE=1`.
   Read `reports/go-public-catalog-<week>.json` and the served file for list
@@ -156,27 +164,48 @@ TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.s
   `go-catalog: skipping non-runnable model=<id> reason=<reason>`.
   Keep the board row and policy values. `batch.sh --dry-run` performs no fetch
   and writes no snapshot. In `cron-daily.sh`, replace the existing catalog
-  fetch with the public catalog read and write
-  `reports/go-public-catalog-<week>.json`. Pass it to
-  `daily-pick.ts --public-catalog <path>`. Keep the existing
-  `opencode models --standalone` served-list path as `--served <path>`.
+  fetch with `npx tsx go-catalog.ts public-list --output <path>`.
+  This writes the envelope `{url, fetched_at, sha256, raw_body}` to
+  `reports/go-public-catalog-<week>.json`. Replace
+  `daily-pick.ts --catalog <path>` with
+  `daily-pick.ts --public-catalog reports/go-public-catalog-<week>.json`.
+  `daily-pick.ts` parses `raw_body`, derives `live` from public chat ids,
+  `unpriced` from chat ids without valid prices, `gone` from table ids absent
+  from `live`, and `unservable` from `live` ids absent from the served list.
+  Keep output fields `counts.live`, `counts.candidates`, `counts.eligible`,
+  `counts.untested`, and `excluded.unpriced`, `excluded.gone`,
+  `excluded.unservable`, and `excluded.this_week`. Keep the existing
+  `opencode models --standalone`
+  served-list path as `--served <path>`.
   Add no second catalog request. `batch.sh` uses only the per-run `run.sh`
   preflight. Owner role: jr-green.
 - [ ] 4.3 Red: Add
   `harness/tests/meta/score-run-snapshot.test.ts` and
   `harness/tests/meta/go-pricing-legacy-consumers.test.ts`.
   Cover snapshot recost and hash; legacy score carry-back; missing legacy
-  `go`; no snapshot and no prior score for reference, oracle, canary, Ark,
-  and meta-fixture inputs; and an `opencode-go` run whose `started_at` is
-  later than `GO_CATALOG_REQUIRED_AFTER` without a snapshot. Verify the first
-  set gets `unmapped: true` and exit zero.
-  Verify its `pricing_sha256`, `usd`, `monthly_usage_usd`, `monthly_pct`, and
-  `rate` fields are null and that the frozen table is not read.
+  `go`; and no snapshot and no prior score file for reference, oracle, canary,
+  Ark, and meta-fixture inputs. Verify those inputs get `unmapped: true` and
+  exit zero. Verify a no-snapshot, no-prior-Go-block run with
+  `model_ref` starting `opencode-go/` gets `GO_SNAPSHOT_REQUIRED` and exit 4.
+  Verify a prior score without `go` follows `GO_LEGACY_COST_MISSING` and
+  exit 5 when the model reference does not start `opencode-go/`.
+  Verify each unmapped block has null `pricing_sha256`, `usd`,
+  `monthly_usage_usd`, `monthly_pct`, and `rate` fields. Verify the frozen
+  table is not read.
+  Verify `recostUsage` treats omitted `source` as legacy. Keep existing calls
+  from `go-cost.test.ts`, including `loadPricing()`,
+  `{ pricing, sha256: "test" }`, and `patchScoreGo(path, loadPricing())`.
   Add a `regrade-run.sh` fixture test that confirms `score.json` and every
   `go-catalog-*.json` return to the new artifacts directory. Cover a legacy
-  prior score without a `go` block and expect exit code 5.
-  Make `score.ts` fail after it begins writing and verify that the old
-  `score.json` bytes remain unchanged. Check frozen-table consumers:
+  prior score without a `go` block and expect exit code 5. Verify regrade
+  restores prior artifacts on exits 2, 4, and 5, and keeps current exit-1
+  behavior.
+  Make `score.ts` fail after it writes `score.json.new` and verify that the
+  old `score.json` bytes remain unchanged. Check that the grade path validates
+  `score.json.new`, replaces only a valid score, and propagates exits 4 and 5.
+  Keep the gate test
+  `F7 r2: rescore-doctor.sh keeps a valid do- run on its total` passing.
+  Check frozen-table consumers:
   `tests/meta/go-cost.test.ts` retains its rates, monthly Usage, tiers, and
   `patchScoreGo` assertions; `daily-pick.ts` `freePrice` uses the public
   catalog's zero price and falls back to the frozen table when the model is
@@ -185,20 +214,28 @@ TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.s
   exists. Owner role: mid-red.
 - [ ] 4.4 Green: In `harness/score.ts`, let `buildScoreRecord` read the prior
   `input.artifacts/score.json` and carry its `go` block for a legacy regrade.
-  Implement the no-snapshot and post-cutoff rules from FR-4.
-  Set `GO_CATALOG_REQUIRED_AFTER` to the UTC committer timestamp of this Green
-  commit. Use `recostUsage(usage: TokenUsage, model: string | undefined,
+  Require a snapshot when the run has no snapshot, no prior Go block, and
+  `model_ref` starts with `opencode-go/`. Treat omitted
+  `RecostInput.source` as `"legacy"`.
+  Use `recostUsage(usage: TokenUsage, model: string | undefined,
   loaded: RecostInput): GoCost`.
   Allow `GoCost.pricing_sha256` to be null for the unmapped source.
-  In `score.ts`, write a temporary sibling score and rename it into place
-  only after success. In `grade.sh`, remove stdout redirection to
-  `score.json` and propagate exit code 4 for
-  `GO_SNAPSHOT_ERROR` or `GO_SNAPSHOT_REQUIRED`; propagate exit code 5 for
-  `GO_LEGACY_COST_MISSING`.
-  Add the prior `score.json` and every `go-catalog-*.json` to the existing
-  `regrade-run.sh` copy-back list. Keep its current entries.
-  Restore the prior artifacts directory for any
-  nonzero grade exit or invalid score, and preserve the exit code.
+  Keep `score.ts` JSON stdout unchanged. Add `--output <path>` to write the
+  same score to a specified path after score construction succeeds.
+  Keep `rescore-doctor.sh` writing stdout to `score.json.new` and validating
+  before replacement. Keep its
+  `F7 r2: rescore-doctor.sh keeps a valid do- run on its total` gate test
+  passing.
+  Make `grade.sh` run
+  `score.ts --output "$OUT/score.json.new"`, validate that file, then replace
+  `score.json`. Propagate exit code 4 for `GO_SNAPSHOT_ERROR` and
+  `GO_SNAPSHOT_REQUIRED`.
+  Propagate exit code 5 for `GO_LEGACY_COST_MISSING`.
+  Add `score.json` to the existing `regrade-run.sh` copy-back list. Preserve
+  its current entries. Copy snapshot files by expanding
+  `"$PREV"/go-catalog-*.json`, checking each path, then copying it.
+  Restore the prior artifacts on grade exits 2, 4, and 5 only. Preserve the
+  grade exit code. Keep the existing exit-1 behavior.
   Wire `harness/rescore-doctor.sh` and `harness/recost.sh` to the snapshot and
   legacy rules. Keep `rates`, `peak_rates`, `tiers`, and `monthly_usage_usd`
   in `harness/go-pricing.json` as frozen data. Keep `tests/meta/go-cost.test.ts`
@@ -209,6 +246,8 @@ TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.s
   table values when no snapshot exists. Update `harness/weekly.sh`,
   `harness/cron-daily.sh`, `harness/cron-weekly.sh`, and `README.md`.
   Retire `reports/go-pricing.sha` and its recost-trigger behavior.
+  Update `harness/schedule-tests/daily-schedule-green.test.ts` to remove
+  `recost-1` from `STEPS` and keep `recost-2`.
   Owner role: jr-green.
 
 ## Phase 5: Verify raw score economics and regrade
@@ -227,7 +266,12 @@ TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.s
   `measure/runs/go_catalog_20261203/gate-logic.log` and
   `measure/runs/go_catalog_20261203/gate-change.log`. Owner role: jr-green.
 - [ ] 5.4 After the final runner-input change, stop the timer with
-  `systemctl --user stop lending-desk-daily.timer`. The timer stays enabled.
+  `systemctl --user stop lending-desk-daily.timer`. Check
+  `systemctl --user is-active lending-desk-daily.service`.
+  Wait until the service is inactive before regrade. Record the current
+  commit with `git rev-parse HEAD` at
+  `measure/runs/go_catalog_20261203/baseline-commit.txt`.
+  This commit supplies the ranked-totals baseline. The timer stays enabled.
   Capture the manifest with
   `python3 harness/score-go-manifest.py runs/*/artifacts/score.json > measure/runs/go_catalog_20261203/score-go-before.sha256`.
   Owner role: jr-green.
@@ -270,11 +314,14 @@ TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.s
   No reference record may be missing. Owner role: jr-green.
 - [ ] 5.7 Run `python3 export-site-data.py` and
   `python3 generate-model-pages.py` from `harness/`. Save output at
-  `measure/runs/go_catalog_20261203/export.log`. From each benchmark JSON,
-  extract sorted `(id, arm, score.total)` rows from each `models[]` row whose
-  `ranked` value is `true`. Use
-  `git show 6000294f53121a86651186fb751e57de2b0a0ebd:docs/assets/data/benchmark.json`
-  for the baseline. Save the before and after rows at
+  `measure/runs/go_catalog_20261203/export.log`. Load the baseline commit from
+  `measure/runs/go_catalog_20261203/baseline-commit.txt`. Save its
+  `docs/assets/data/benchmark.json` as
+  `measure/runs/go_catalog_20261203/benchmark-baseline.json` with
+  `git show "$(cat measure/runs/go_catalog_20261203/baseline-commit.txt):docs/assets/data/benchmark.json" > measure/runs/go_catalog_20261203/benchmark-baseline.json`.
+  From each
+  benchmark JSON, extract sorted `(id, arm, score.total)` rows from each
+  `models[]` row whose `ranked` value is `true`. Save the before and after rows at
   `measure/runs/go_catalog_20261203/ranked-totals-before.json` and
   `measure/runs/go_catalog_20261203/ranked-totals-after.json`. Save their
   `diff -u` output at
