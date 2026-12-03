@@ -1,0 +1,52 @@
+# Red log — provenance_untracked_20261203, Phase 1 task 1.3
+- baseline_sha (phase_base_sha): 2075cdd
+- role_base_sha: 8f32d12
+- resulting HEAD: a9f52f1 (the log's own finalize commit follows; see the block)
+- role: measure-mid-red
+- session: Red · P1 1.3 · provenance_untracked
+- route: volcengine-agent-plan/glm-5.3-flash#high (same approved deviation as 1.1; ra-quota pick run_id 7509 printed opencode-go/muse-spark-1.3-contributor#high, which the PM excluded)
+- Green of this phase: openai/gpt-6-luna#high
+
+## What was added
+
+Checks (g)-(k) in `harness/tests/meta/provenance-tracked-files.test.ts` (the 1.1 file, extended):
+
+- (g) a new tracked file under `harness/tests/meta` (git add) leaves `suiteHashes(root)` unchanged.
+- (h) a change to a tracked file under `harness/tests/meta` leaves it unchanged.
+- (i) a change to a tracked file under `harness/tests/unit` moves it.
+- (j) the same for `harness/tests/api`.
+- (k) the same for `harness/tests/e2e`.
+
+The fixture (`makeFixture`) now creates tracked files in `harness/tests/unit`, `harness/tests/api` and `harness/tests/e2e` alongside the 1.1 layout. Checks (a), (b), (c), (d) were moved from `harness/tests/meta` files onto `fixture/` files: task 1.4 removes `harness/tests/meta` from the suite hash, so meta-based (c)/(d) would have broken after the fix and meta-based (a)/(b) would have passed vacuously. `fixture/` stays in the suite hash, so those checks keep testing the untracked / tracked-changes contract. No production code was edited.
+
+## Red evidence (inner loop)
+
+Command (PM rule 2026-12-03 14:40, through heavy-run.sh):
+
+`/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'set -o pipefail; cd /home/daniebo/Desktop/lending-desk-bench/harness && TMPDIR=/home/daniebo/Desktop/lending-desk-bench/.tmp/red BENCH_META=1 npx vitest run tests/meta/provenance-tracked-files.test.ts --maxWorkers=1 2>&1 | tail -40'`
+
+Result at `8f32d12`: `Test Files 1 failed (1)`, `Tests 2 failed | 9 passed (11)`. Exit code 1.
+
+| Check | Result | Detail |
+|---|---|---|
+| (g) new tracked file under harness/tests/meta leaves the hash unchanged | FAIL (expected red) | hash moved `c4386b94398f36026c24c12edb46f4439dc36eb2db1898c76534e6c33073fd7b` → `421a7f3b3be1b8664e484863140c043f0e736d84bb51113e50cf8dd72de64cef`; meta files are still hashed |
+| (h) changed tracked file under harness/tests/meta leaves the hash unchanged | FAIL (expected red) | hash moved `c4386b94…` → `0dc9ffac1383a74bf4451387c6d140bf83d5f335ede17d058d8ae1815eae8a98`; meta files are still hashed |
+| (a)-(f) untracked / gitignored / fail-closed / doctor-raw contract on fixture files | PASS | unchanged contract, now on `fixture/` paths that survive 1.4 |
+| (i) unit change moves the hash | PASS | allowed to pass now |
+| (j) api change moves the hash | PASS | allowed to pass now |
+| (k) e2e change moves the hash | PASS | allowed to pass now |
+
+Both failures carry the stated reason in the assertion message: "grading never runs tests/meta". Green (1.4) closes them by leaving `harness/tests/meta` out of the suite hash.
+
+MEASURE_AGENT_RESULT
+role: mid-red
+status: complete
+track: provenance_untracked_20261203
+phase: Phase 1
+commits: ee6a7a5 (test(provenance): meta tests stay out of the suite hash (red)), a9f52f1 (measure(provenance_untracked): record red result for 1.3)
+tests_run: /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd harness && TMPDIR=/home/daniebo/Desktop/lending-desk-bench/.tmp/red BENCH_META=1 npx vitest run tests/meta/provenance-tracked-files.test.ts --maxWorkers=1' — Tests 2 failed | 9 passed (11); (g) and (h) fail as designed, (a)-(f) and (i)-(k) pass
+files_changed: harness/tests/meta/provenance-tracked-files.test.ts (checks g-k added; a-d moved onto fixture/ paths), measure/tracks/provenance_untracked_20261203/plan.md (Result line, 1.3 [x] with sha, 1.4 [~]), measure/runs/provenance_untracked_20261203/red-8f32d12.log (this log, force-added)
+plan_updates: 1.3 [x] with test commit sha ee6a7a5 and Result line; 1.4 set [~]
+known_failures: (g) and (h) fail at role_base_sha 8f32d12 because harness/tests/meta is still hashed (hash moved on both a git-added new meta file and a change to a tracked meta file) — expected failing-first red state; Green (1.4) closes them by leaving harness/tests/meta out of the suite hash
+handoff: Green (1.4, openai/gpt-6-luna#high) must leave `harness/tests/meta` out of the suite hash in `provenance.ts` (grading runs only tests/unit, tests/api and e2e per `harness/grade.sh`), then run the same inner loop — all 11 checks must pass, including the moved (a)-(d) on `fixture/` paths — then regrade the stored runs per the 1.4 task text. Do not weaken (i)-(k): unit, api and e2e changes must keep moving the hash. Dirty unrelated paths `.opencode/`, `harness/harness/`, `harness/wt.txt` were present at baseline and preserved; never stage them.
+END_MEASURE_AGENT_RESULT
