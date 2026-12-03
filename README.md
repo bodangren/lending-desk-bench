@@ -63,6 +63,13 @@ BENCH_TRACK=tests  ARMS="a b" ./harness/batch.sh
 Scoring, trust, arms, and provenance machinery are shared; see `SCORING.md` and the
 track specs under `measure/tracks/`.
 
+## Scenario criteria (2026-12-03)
+
+On 2026-12-03 the build track began to grade harder A-H scenario criteria. The admitted ids
+are F.return-race, G.body-shape, and E.return-retry. They come from interleavings, state
+sequences, and robustness variants. Their purpose is to separate models that the earlier
+criteria scored alike. Every stored OpenCode run was regraded under the scenario criteria.
+
 ## Harness self-tests (read this before "fixing" scoring)
 
 There are **two different test layers**. Mixing them up is the usual thrash loop.
