@@ -1,4 +1,5 @@
 import { createHash } from "node:crypto";
+import { spawnSync } from "node:child_process";
 import { readdirSync, readFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -25,22 +26,45 @@ function walkFiles(relativeDir: string): string[] {
   return files.sort();
 }
 
-function hashPaths(relativePaths: string[]): string {
+function hashPaths(relativePaths: string[], root = ROOT): string {
   const rows = relativePaths
     .slice()
     .sort()
-    .map((relativePath) => `${sha256(readFileSync(join(ROOT, relativePath)))}  ${relativePath}\n`);
+    .map((relativePath) => `${sha256(readFileSync(join(root, relativePath)))}  ${relativePath}\n`);
   return sha256(rows.join(""));
 }
 
+const SUITE_PATHS = [
+  "harness/tests",
+  "fixture",
+  "reference",
+  "reference-variant",
+  "reference-change",
+  "harness/package.json",
+  "harness/package-lock.json",
+  "harness/playwright.config.ts",
+  "harness/vitest.config.ts",
+];
+
+export function suiteHashes(root: string): string {
+  const result = spawnSync("git", ["ls-files", "-z", "--", ...SUITE_PATHS], {
+    cwd: root,
+    encoding: "utf8",
+  });
+  if (result.error || result.status !== 0) {
+    const detail = result.error?.message ?? result.stderr.trim();
+    throw new Error(`Git could not list tracked suite files in ${root}: ${detail}`);
+  }
+
+  const trackedPaths = result.stdout
+    .split("\0")
+    .filter(Boolean)
+    .filter((path) => !path.split("/").some((part) => IGNORED_DIRECTORIES.has(part)))
+    .filter((path) => path !== "reference/doctor-raw.json");
+  return hashPaths(trackedPaths, root);
+}
+
 export function currentHashes() {
-  const testFiles = walkFiles("harness/tests");
-  const fixtureFiles = walkFiles("fixture");
-  const referenceFiles = walkFiles("reference").filter((path) => path !== "reference/doctor-raw.json");
-  // The second correct implementation grades tests-track suites; the change
-  // reference is the change track's calibration overlay.
-  const variantReferenceFiles = walkFiles("reference-variant");
-  const changeReferenceFiles = walkFiles("reference-change");
   const testsTrackFiles = [
     ...walkFiles("harness/tests-track/model-visible"),
     ...walkFiles("harness/tests-track/sets"),
@@ -103,17 +127,7 @@ export function currentHashes() {
       ...changeTrackFiles,
       ...docsOpsTrackFiles,
     ]),
-    suite_sha256: hashPaths([
-      ...testFiles,
-      ...fixtureFiles,
-      ...referenceFiles,
-      ...variantReferenceFiles,
-      ...changeReferenceFiles,
-      "harness/package.json",
-      "harness/package-lock.json",
-      "harness/playwright.config.ts",
-      "harness/vitest.config.ts",
-    ]),
+    suite_sha256: suiteHashes(ROOT),
   };
 }
 
