@@ -2,14 +2,14 @@
 
 ## Tracks in progress
 
-- [~] **Suite hash reads tracked files only**
+- [~] **Suite hash reads tracked files only** (PM 2026-12-03)
   *Link: [provenance_untracked_20261203](./tracks/provenance_untracked_20261203/)*
 
 ## All tracks
 
 | ID | Title | Type | Status | Created |
 |---|---|---|---|---|
-| provenance_untracked_20261203 | Suite hash reads tracked files only | Bug | in progress | 2026-12-03 |
+| provenance_untracked_20261203 | Suite hash reads tracked files only (PM 2026-12-03) | Bug | in progress | 2026-12-03 |
 | methodology_ruler_20261203 | Methodology ruler sentence | Chore | completed | 2026-12-03 |
 | runs_current_4models_20261127 | Current runs for deepseek-v4.1-flash, gpt-6-luna, minimax-m3.1-flash, and claude-haiku-5-5 | Chore | shelved, waits for the Go month reset 2026-12-18 | 2026-11-27 |
 | runs_tests_track_20261127 | Tests runs for glm-5.3-flash, kimi-k2.7-code, mimo-v2.6-flash, and qwen3.8-flash | Chore | shelved, waits for the Go month reset 2026-12-18 | 2026-11-27 |
