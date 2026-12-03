@@ -16,6 +16,7 @@ import { GO_CATALOG_URL, fetchCatalogIds } from "../../go-cost";
  */
 
 const FIXTURE_PATH = resolve(import.meta.dirname, "../meta/fixtures/go-catalog/endpoint-2026-12-04.json");
+const PROVENANCE_PATH = resolve(import.meta.dirname, "../../provenance.ts");
 const RAW_FIXTURE = readFileSync(FIXTURE_PATH, "utf8");
 const FIXTURE_DOC = JSON.parse(RAW_FIXTURE) as { object: string; data: Array<Record<string, unknown>> };
 
@@ -69,6 +70,33 @@ async function captureErrorsAsync<T>(run: () => Promise<T>): Promise<{ result: T
 /** Whole-line compare of the rejection log lines (anti-pattern A7). */
 function rejectionLines(lines: string[]): string[] {
   return lines.filter((line) => line.startsWith("go-catalog: rejecting model="));
+}
+
+/**
+ * HTTP header names are case-insensitive, so the check covers plain objects
+ * of any key case, Headers instances, and entry arrays (review RA-3/RB-3).
+ */
+function assertNoCredentialHeaders(init: RequestInit | undefined, label: string): void {
+  const headers = init?.headers;
+  if (headers === undefined) return;
+  const names: string[] = [];
+  if (headers instanceof Headers) {
+    headers.forEach((_value, name) => names.push(name));
+  } else if (Array.isArray(headers)) {
+    names.push(...headers.map((entry) => String(entry[0])));
+  } else {
+    names.push(...Object.keys(headers as Record<string, unknown>));
+  }
+  const lowered = names.map((name) => name.toLowerCase());
+  expect(lowered, `${label} must not send an authorization header`).not.toContain("authorization");
+  expect(lowered, `${label} must not send a cookie header`).not.toContain("cookie");
+}
+
+/** The init of every recorded call must carry no credential header. */
+function assertCallsWithoutCredentials(calls: Array<{ init?: RequestInit }>): void {
+  for (const [index, call] of calls.entries()) {
+    assertNoCredentialHeaders(call.init, `public catalog call ${index + 1}`);
+  }
 }
 
 function rejectionOf(lines: string[], id: string): string[] {
@@ -504,6 +532,93 @@ describe("parsePublicCatalog whole-catalog errors", () => {
   }
 });
 
+describe("parsePublicCatalog hardening (fix round 1)", () => {
+  const DANGEROUS_IDS = ["__proto__", "constructor", "prototype"] as const;
+
+  for (const dangerous of DANGEROUS_IDS) {
+    it(`rejects a chat row with id ${dangerous} and keeps the models record its own prototype`, async () => {
+      const parse = await loadParser();
+      const body = derivedBody((doc) => {
+        row(doc, "grok-4.7")["id"] = dangerous;
+      });
+      const { result, lines } = captureErrors(() => parse(body));
+      expect(Object.hasOwn(result.models, dangerous), `the id ${dangerous} must not become a model`).toBe(false);
+      expect(Object.getPrototypeOf(result.models)).toBe(Object.prototype);
+      expect(result.rejected).toStrictEqual([{ id: dangerous, reason: expect.any(String) }]);
+      expect(result.rejected[0].reason.length).toBeGreaterThan(0);
+      expect(rejectionLines(lines)).toEqual([expect.stringMatching(new RegExp(`^go-catalog: rejecting model=${dangerous} reason=.+$`))]);
+      expect(Object.hasOwn(result.models, "qwen4-max")).toBe(true);
+    });
+  }
+
+  it("escapes a newline in a rejected id so one rejection prints one line", async () => {
+    const parse = await loadParser();
+    const forged = "evil\nforged reason=x";
+    const body = derivedBody((doc) => {
+      const grok = row(doc, "grok-4.7");
+      grok["id"] = forged;
+      ((grok.cost as { text: { input: { price: number } } }).text.input).price = -1;
+    });
+    const { result, lines } = captureErrors(() => parse(body));
+    expect(result.rejected.map((entry) => entry.id)).toEqual([forged]);
+    expect(rejectionLines(lines)).toHaveLength(1);
+    const line = rejectionLines(lines)[0];
+    expect(line, "one rejection must print one line without a raw newline").not.toContain("\n");
+    expect(line, "the id must carry JSON.stringify-style escaping").toContain(JSON.stringify(forged));
+    expect(lines.some((entry) => entry.startsWith("go-catalog: rejecting model=victim"))).toBe(false);
+  });
+
+  it("keeps a priced chat model whose monthly usage fields are null", async () => {
+    const parse = await loadParser();
+    const body = derivedBody((doc) => {
+      row(doc, "grok-4.7")["go"] = { monthly_usage: { go: null, "go-plus": null, "go-teams": null } };
+    });
+    const { result, lines } = captureErrors(() => parse(body));
+    expect(result.models["grok-4.7"]).toStrictEqual({
+      rates: { input: 2, output: 6, cacheRead: 0.5, cacheWrite: 0 },
+      tiers: [{ inputTokensAbove: 200000, input: 4, output: 12, cacheRead: 1, cacheWrite: 0 }],
+      monthly_usage_usd: null,
+    });
+    expect(rejectionLines(lines)).toEqual([]);
+    expect(result.rejected).toEqual([]);
+  });
+
+  const BAD_CACHE_VALUES = ["x", 5] as const;
+
+  for (const cacheValue of BAD_CACHE_VALUES) {
+    it(`rejects only deepseek-v4.1-flash for a non-object cache value (${JSON.stringify(cacheValue)})`, async () => {
+      const parse = await loadParser();
+      const body = derivedBody((doc) => {
+        const deepseek = row(doc, "deepseek-v4.1-flash");
+        ((deepseek.cost as { text: { input: { cache: unknown } } }).text.input).cache = cacheValue;
+      });
+      const { result, lines } = captureErrors(() => parse(body));
+      expect(result.models["deepseek-v4.1-flash"]).toBeUndefined();
+      expect(result.models["qwen4-max"]).toBeDefined();
+      expect(result.rejected).toStrictEqual([{ id: "deepseek-v4.1-flash", reason: expect.any(String) }]);
+      expect(result.rejected[0].reason.length).toBeGreaterThan(0);
+      expect(rejectionLines(lines)).toEqual([expect.stringMatching(/^go-catalog: rejecting model=deepseek-v4\.1-flash reason=.+$/)]);
+    });
+  }
+
+  const BAD_MONTHLY_VALUES = ["60", 60] as const;
+
+  for (const monthlyValue of BAD_MONTHLY_VALUES) {
+    it(`rejects only grok-4.7 for a non-object monthly usage (${JSON.stringify(monthlyValue)})`, async () => {
+      const parse = await loadParser();
+      const body = derivedBody((doc) => {
+        row(doc, "grok-4.7")["go"] = { monthly_usage: monthlyValue };
+      });
+      const { result, lines } = captureErrors(() => parse(body));
+      expect(result.models["grok-4.7"]).toBeUndefined();
+      expect(result.models["qwen4-max"]).toBeDefined();
+      expect(result.rejected).toStrictEqual([{ id: "grok-4.7", reason: expect.any(String) }]);
+      expect(result.rejected[0].reason.length).toBeGreaterThan(0);
+      expect(rejectionLines(lines)).toEqual([expect.stringMatching(/^go-catalog: rejecting model=grok-4\.7 reason=.+$/)]);
+    });
+  }
+});
+
 describe("fetchPublicCatalog", () => {
   it("makes one GET without credentials and reads text() only", async () => {
     const fetchPublicCatalog = await loadPublicFetcher();
@@ -512,9 +627,7 @@ describe("fetchPublicCatalog", () => {
     const { result } = await captureErrorsAsync(() => fetchPublicCatalog(fetchImpl, DELAYS));
     expect(calls).toHaveLength(1);
     expect(calls[0].url).toBe(GO_CATALOG_URL);
-    const headers = (calls[0].init?.headers ?? {}) as Record<string, unknown>;
-    expect(headers, "the public GET must not send an authorization header").not.toHaveProperty("authorization");
-    expect(headers, "the public GET must not send a cookie header").not.toHaveProperty("cookie");
+    assertCallsWithoutCredentials(calls);
     expect(result.rawBody).toBe(RAW_FIXTURE);
   });
 
@@ -524,6 +637,7 @@ describe("fetchPublicCatalog", () => {
     const calls: Array<{ url: string; init?: RequestInit }> = [];
     const fetchImpl = fakeFetch([textResponse(body)], calls);
     const { result } = await captureErrorsAsync(() => fetchPublicCatalog(fetchImpl, DELAYS));
+    assertCallsWithoutCredentials(calls);
     expect(result.rawBody).toBe(body);
   });
 
@@ -533,6 +647,7 @@ describe("fetchPublicCatalog", () => {
     const calls: Array<{ url: string; init?: RequestInit }> = [];
     const fetchImpl = fakeFetch([textResponse(RAW_FIXTURE)], calls);
     const { result } = await captureErrorsAsync(() => fetchPublicCatalog(fetchImpl, DELAYS));
+    assertCallsWithoutCredentials(calls);
     expect(result.fetchedAt).toMatch(/Z$/);
     expect(Date.parse(result.fetchedAt)).toBe(Date.parse("2026-12-04T10:00:00.000Z"));
   });
@@ -544,9 +659,10 @@ describe("fetchPublicCatalog", () => {
     const { result, lines } = await captureErrorsAsync(() => fetchPublicCatalog(fetchImpl, DELAYS));
     expect(result.rawBody).toBe(RAW_FIXTURE);
     expect(calls).toHaveLength(3);
+    assertCallsWithoutCredentials(calls);
     expect(lines).toEqual([
-      expect.stringMatching(/^go-\w+: catalog attempt 1\/3 failed: network error$/),
-      expect.stringMatching(/^go-\w+: catalog attempt 2\/3 failed: HTTP 429$/),
+      expect.stringMatching(/^go-cost: catalog attempt 1\/3 failed: network error$/),
+      expect.stringMatching(/^go-cost: catalog attempt 2\/3 failed: HTTP 429$/),
     ]);
   });
 
@@ -554,10 +670,20 @@ describe("fetchPublicCatalog", () => {
     const fetchPublicCatalog = await loadPublicFetcher();
     const calls: Array<{ url: string; init?: RequestInit }> = [];
     const fetchImpl = fakeFetch([statusResponse(503)], calls);
-    await expect(
-      captureErrorsAsync(() => fetchPublicCatalog(fetchImpl, DELAYS)).then(({ result }) => result),
-    ).rejects.toThrow(/Go catalog HTTP 503/);
+    const spy = vi.spyOn(console, "error").mockImplementation(() => {});
+    try {
+      await expect(fetchPublicCatalog(fetchImpl, DELAYS)).rejects.toThrow(/Go catalog HTTP 503/);
+      const lines = spy.mock.calls.map((args) => args.map(String).join(" "));
+      expect(lines).toEqual([
+        expect.stringMatching(/^go-cost: catalog attempt 1\/3 failed: HTTP 503$/),
+        expect.stringMatching(/^go-cost: catalog attempt 2\/3 failed: HTTP 503$/),
+        expect.stringMatching(/^go-cost: catalog attempt 3\/3 failed: HTTP 503$/),
+      ]);
+    } finally {
+      spy.mockRestore();
+    }
     expect(calls).toHaveLength(DELAYS.length + 1);
+    assertCallsWithoutCredentials(calls);
   });
 
   it("throws at once for HTTP 401 and HTTP 404 with one call", async () => {
@@ -569,6 +695,7 @@ describe("fetchPublicCatalog", () => {
         captureErrorsAsync(() => fetchPublicCatalog(fetchImpl, DELAYS)).then(({ result }) => result),
       ).rejects.toThrow(new RegExp(`Go catalog HTTP ${status}`));
       expect(calls, `HTTP ${status} must not retry`).toHaveLength(1);
+      assertCallsWithoutCredentials(calls);
     }
   });
 });
@@ -587,15 +714,32 @@ describe("fetchCatalogIds credential guard", () => {
     };
   }
 
-  it("carries the bearer header and reads response.json()", async () => {
+  it("carries the bearer header to the catalog URL, reads response.json(), and never prints the token", async () => {
     const calls: Array<{ url: string; init?: RequestInit }> = [];
-    const fetchImpl = fakeFetch([jsonResponse(["a", "b"])], calls);
-    const { lines } = await captureErrorsAsync(() => fetchCatalogIds(TOKEN, fetchImpl, DELAYS));
-    expect(calls).toHaveLength(1);
-    const headers = (calls[0].init?.headers ?? {}) as Record<string, string>;
-    expect(headers.authorization).toBe(`Bearer ${TOKEN}`);
+    const fetchImpl = fakeFetch([statusResponse(503), jsonResponse(["a", "b"])], calls);
+    const { result, lines } = await captureErrorsAsync(() => fetchCatalogIds(TOKEN, fetchImpl, DELAYS));
+    expect(result).toEqual(["a", "b"]);
+    expect(calls).toHaveLength(2);
+    for (const [index, call] of calls.entries()) {
+      expect(call.url, `credentialed call ${index + 1} must target the catalog URL`).toBe(GO_CATALOG_URL);
+      const headers = (call.init?.headers ?? {}) as Record<string, string>;
+      expect(headers.authorization, `credentialed call ${index + 1} must carry the bearer header`).toBe(`Bearer ${TOKEN}`);
+    }
+    expect(lines).toEqual([expect.stringMatching(/^go-cost: catalog attempt 1\/3 failed: HTTP 503$/)]);
     for (const line of lines) {
       expect(line, "a console.error line holds the token").not.toContain(TOKEN);
     }
+  });
+});
+
+describe("ARTIFACT: runner list", () => {
+  it("holds harness/go-catalog.ts in the runner_sha256 list of provenance.ts", () => {
+    const source = readFileSync(PROVENANCE_PATH, "utf8");
+    const start = source.indexOf("runner_sha256: hashPaths([");
+    expect(start, "provenance.ts must hold the runner_sha256 list").toBeGreaterThan(-1);
+    const end = source.indexOf("])", start);
+    expect(end, "the runner_sha256 list must close").toBeGreaterThan(start);
+    const block = source.slice(start, end);
+    expect(block, "the runner_sha256 list must hold harness/go-catalog.ts").toContain('"harness/go-catalog.ts"');
   });
 });
