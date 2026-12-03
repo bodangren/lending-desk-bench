@@ -515,6 +515,8 @@ repository. Task 5.4 runs the repository checks in their place.
   - Result: after the export and `generate-model-pages.py`, `EXPORT_CHECK` with `ADMITTED=F.return-race,G.body-shape,E.return-retry` printed `true`, exit 0. `HISTORY_SHA=df2833d79f16cfaf7fefc6890eaf9940edcfa08dc2fcc47c1c5691068f908938`, equal to the value of task 5.2. Evidence: measure/runs/rigor_a_h/regrade-retry.log. The model pages did not change.
   - Result: F7: the commit SHAs of tasks 4.2, 4.3 and 4.4 now end the first line of each task. F4 and F6: dated amendment notes under FR-7, AC-2 and AC-8 in spec.md.
   - Result: changed files: measure/tracks/rigor_a_h/plan.md, measure/tracks/rigor_a_h/spec.md, docs/assets/data/benchmark.json, docs/assets/data/bugfix.json, docs/assets/data/tracks.json, measure/runs/rigor_a_h/regrade-retry.log.
+- [~] 5.6 Remediation round 2 (review-a-p5-c6f9848, adversarial-p5-c6f9848).
+  - Owner role: jr-green (D1 approved 2026-12-03)
 
 ## Phase 6: Frontier decision
 
