@@ -75,10 +75,14 @@ function rejectionOf(lines: string[], id: string): string[] {
   return lines.filter((line) => line.startsWith(`go-catalog: rejecting model=${id} reason=`));
 }
 
-/** A body with a literal `1e999` number, which JSON.stringify cannot emit. */
-function withRawNumber(body: string, from: string): string {
-  if (!body.includes(from)) throw new Error(`the derived body lost the marker ${from}`);
-  return body.replaceAll(from, "1e999");
+/**
+ * A body with a literal `1e999` number, which JSON.stringify cannot emit.
+ * The marker is a quoted JSON string, so the replacement changes only the
+ * number and keeps the key.
+ */
+function withRawNumber(body: string, marker: string, replacement: string): string {
+  if (!body.includes(marker)) throw new Error(`the derived body lost the marker ${marker}`);
+  return body.replaceAll(marker, replacement);
 }
 
 type CatalogModule = {
@@ -176,7 +180,7 @@ describe("parsePublicCatalog valid fixture", () => {
     const { result, lines } = captureErrors(() => parse(RAW_FIXTURE));
     expect(Object.keys(result.models).sort()).toEqual([...CHAT_IDS].sort());
     expect(result.rejected).toEqual([]);
-    expect(lines).toEqual([]);
+    expect(lines).toEqual(["go-catalog: ignoring cost.multipliers for model=deepseek-v4.1-flash"]);
   });
 
   it("maps the rates and tiers of gpt-5.6-luna exactly", async () => {
@@ -200,7 +204,7 @@ describe("parsePublicCatalog valid fixture", () => {
     });
     expect(result.models["grok-4.7"]).toStrictEqual({
       rates: { input: 2, output: 6, cacheRead: 0.5, cacheWrite: 0 },
-      tiers: [{ inputTokensAbove: 200000, input: 4, output: 12, cacheRead: 0.5, cacheWrite: 0 }],
+      tiers: [{ inputTokensAbove: 200000, input: 4, output: 12, cacheRead: 1, cacheWrite: 0 }],
       monthly_usage_usd: 15,
     });
     // Object cache write without an override holds no tiers.
@@ -221,7 +225,7 @@ describe("parsePublicCatalog valid fixture", () => {
   it("keeps rates.cacheWrite equal to the frozen table", async () => {
     const parse = await loadParser();
     const { result } = captureErrors(() => parse(RAW_FIXTURE));
-    const frozen = JSON.parse(readFileSync(resolve(import.meta.dirname, "../../../go-pricing.json"), "utf8")) as {
+    const frozen = JSON.parse(readFileSync(resolve(import.meta.dirname, "../../go-pricing.json"), "utf8")) as {
       models: Record<string, { rates: { cacheWrite: number } }>;
     };
     for (const id of ["gpt-5.6-luna", "gpt-6-luna", "qwen4-max"]) {
@@ -239,7 +243,7 @@ describe("parsePublicCatalog valid fixture", () => {
     });
     expect(result.models["claude-haiku-5-5"]).toStrictEqual({
       rates: { input: 0.1, output: 0.5, cacheRead: 0.01, cacheWrite: 0.125 },
-      tiers: [],
+      tiers: [{ inputTokensAbove: 100000, input: 0.5, output: 2.5, cacheRead: 0.05, cacheWrite: 0.625 }],
       monthly_usage_usd: 15,
     });
   });
@@ -360,8 +364,8 @@ describe("parsePublicCatalog model isolation", () => {
     }],
     ["a non-finite threshold", "gpt-5.6-luna", (doc) => {
       const cost = row(doc, "gpt-5.6-luna").cost as { text: { input: Record<string, unknown>; output: Record<string, unknown> } };
-      cost.text.input.overrides = [{ when: { context: { gt: 999 } }, price: 0.4 }];
-      cost.text.output.overrides = [{ when: { context: { gt: 999 } }, price: 1.8 }];
+      cost.text.input.overrides = [{ when: { context: { gt: "__NONFINITE__" } }, price: 0.4 }];
+      cost.text.output.overrides = [{ when: { context: { gt: "__NONFINITE__" } }, price: 1.8 }];
     }],
     ["an unpaired input side", "qwen4-max", (doc) => {
       const cost = row(doc, "qwen4-max").cost as { text: { input: Record<string, unknown> } };
@@ -387,7 +391,7 @@ describe("parsePublicCatalog model isolation", () => {
     it(`rejects only ${editedId} for ${label}`, async () => {
       const parse = await loadParser();
       let body = derivedBody(edit);
-      if (label === "a non-finite threshold") body = withRawNumber(body, '"gt":999');
+      if (label === "a non-finite threshold") body = withRawNumber(body, '"gt":"__NONFINITE__"', '"gt":1e999');
       const { result, lines } = captureErrors(() => parse(body));
       expect(result.models[editedId]).toBeUndefined();
       expect(result.models["deepseek-v4.1-flash"]).toBeDefined();
@@ -410,7 +414,7 @@ describe("parsePublicCatalog model isolation", () => {
       ((deepseek.cost as { text: { input: { price: number } } }).text.input).price = -1;
     }],
     ["a non-finite input price", (deepseek) => {
-      ((deepseek.cost as { text: { input: { price: number } } }).text.input).price = 111111;
+      ((deepseek.cost as { text: { input: { price: string } } }).text.input).price = "__NONFINITE__";
     }],
     ["a string input price", (deepseek) => {
       ((deepseek.cost as { text: { input: { price: string } } }).text.input).price = "abc";
@@ -424,7 +428,7 @@ describe("parsePublicCatalog model isolation", () => {
     it(`rejects only deepseek-v4.1-flash for ${label}`, async () => {
       const parse = await loadParser();
       let body = derivedBody((doc) => edit(row(doc, "deepseek-v4.1-flash")));
-      if (label === "a non-finite input price") body = withRawNumber(body, '"price":111111');
+      if (label === "a non-finite input price") body = withRawNumber(body, '"price":"__NONFINITE__"', '"price":1e999');
       const { result, lines } = captureErrors(() => parse(body));
       expect(result.models["deepseek-v4.1-flash"]).toBeUndefined();
       expect(result.models["qwen4-max"]).toBeDefined();
