@@ -1,0 +1,12 @@
+MEASURE_AGENT_RESULT
+role: measure-jr-green
+status: pass
+track: provenance_untracked_20261203
+phase: ## Phase 1
+commits: RA-1 implementation and Green evidence `795589c`; pre-regrade plan evidence `46d5b4d`; regrade and export `79d1153`; final plan evidence `7b68e22`. All pushed to `main`.
+tests_run: Focused gates passed: 25 tests. The executor route fixture passed: 81 tests. Both full meta gates passed: 49 files and 584 tests each. The full regrade ended `ok=140 not-ok=1 skipped=64`; `b-minimax-m3-1-flash-2026w43-r1` passed its isolated retry. The two ark1128p runs passed. Final freshness found 138 TRUSTED records. Both reference-list diffs were empty. All 36 `warn=0` lines matched a prior `warn=0` for the same run. Ranked totals diff against `8cbca37` was empty.
+files_changed: `harness/provenance.ts`; `harness/tests/meta/docs-ops-registration.test.ts`; `harness/tests/meta/executor-model-route.test.ts`; `tech-debt.md`; three site data files; plan and evidence. New evidence includes `regrade-ra1.log`, `trusted-after-ra1-final.txt`, both trusted-check logs, `export-ra1.log`, `totals-diff-ra1.log`, and this result log.
+plan_updates: Task 2.1 remains `[~]` for re-review. The plan records implementation commit `795589c`, the regrade, trusted-list comparisons, warning audit, and unchanged totals.
+known_failures: The batch's one nonzero exit was `b-minimax-m3-1-flash-2026w43-r1`; its isolated retry passed with `warn=4`. `tt-a-longcat-2-5-2026w49-r1` returned exit 0 on its isolated rerun but retained `typecheck=false` and total 0. It was not the batch's nonzero-exit run. The earlier `green-33201a1.log` blocked status predates the orchestrator's regrade authorization and is superseded by this result.
+handoff: Immutable `phase_base_sha` `2075cdd`; `role_base_sha` `33201a1`; final Green HEAD before this result-log commit `7b68e2278de7505c612e0cc1234b62c6e0e6e8b7`. Regrade and doctor details are in `regrade-ra1.log`. The correct-TMPDIR freshness check is in `trusted-check-ra1-final.log`. No model runs were made. No task was moved from `[~]` to `[x]`.
+END_MEASURE_AGENT_RESULT
