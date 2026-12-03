@@ -253,31 +253,47 @@ export async function fetchCatalogIds(
   fetchImpl: typeof fetch = fetch,
   delaysSeconds: number[] = [5, 15],
 ): Promise<string[]> {
+  const response = await fetchWithCatalogRetry(
+    (url) => fetchImpl(url, { headers: { authorization: `Bearer ${token}` } }),
+    delaysSeconds,
+  );
+  const payload = (await response.json()) as { data?: Array<{ id?: string }> };
+  return (payload.data ?? []).map((row) => row.id).filter((id): id is string => typeof id === "string");
+}
+
+async function fetchWithCatalogRetry(
+  request: (url: string) => Promise<Response>,
+  delaysSeconds: number[],
+): Promise<Response> {
   const wait = (seconds: number) => new Promise<void>((waitDone) => setTimeout(waitDone, seconds * 1000));
   const calls = delaysSeconds.length + 1;
   for (let attempt = 1; attempt <= calls; attempt++) {
     let response: Response;
     try {
-      response = await fetchImpl(GO_CATALOG_URL, { headers: { authorization: `Bearer ${token}` } });
+      response = await request(GO_CATALOG_URL);
     } catch {
       console.error(`go-cost: catalog attempt ${attempt}/${calls} failed: network error`);
       if (attempt === calls) throw new Error("Go catalog network error");
       await wait(delaysSeconds[attempt - 1] ?? 0);
       continue;
     }
-    if (!response.ok && response.status !== 429 && !(response.status >= 500 && response.status <= 599)) {
-      console.error(`go-cost: catalog attempt ${attempt}/${calls} failed: HTTP ${response.status}`);
+    if (response.ok) return response;
+    console.error(`go-cost: catalog attempt ${attempt}/${calls} failed: HTTP ${response.status}`);
+    if (response.status !== 429 && !(response.status >= 500 && response.status <= 599)) {
       throw new Error(`Go catalog HTTP ${response.status}`);
     }
-    if (response.ok) {
-      const payload = (await response.json()) as { data?: Array<{ id?: string }> };
-      return (payload.data ?? []).map((row) => row.id).filter((id): id is string => typeof id === "string");
-    }
-    console.error(`go-cost: catalog attempt ${attempt}/${calls} failed: HTTP ${response.status}`);
     if (attempt === calls) throw new Error(`Go catalog HTTP ${response.status}`);
     await wait(delaysSeconds[attempt - 1] ?? 0);
   }
   throw new Error("Go catalog network error");
+}
+
+export async function fetchPublicCatalog(
+  fetchImpl: typeof fetch = fetch,
+  delaysSeconds: number[] = [5, 15],
+): Promise<{ rawBody: string; fetchedAt: string }> {
+  const response = await fetchWithCatalogRetry((url) => fetchImpl(url), delaysSeconds);
+  return { rawBody: await response.text(), fetchedAt: new Date().toISOString() };
 }
 
 export async function catalogDiff(pricing: GoPricing): Promise<{ live: string[]; missing: string[]; extra: string[] }> {

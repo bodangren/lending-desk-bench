@@ -119,6 +119,7 @@ export function currentHashes() {
       "harness/opencode-credential.sh",
       "harness/toolchain.sh",
       "harness/go-cost.ts",
+      "harness/go-catalog.ts",
       "harness/bugfix/registry.ts",
       "harness/bugfix/set-loader.ts",
       "harness/bugfix/make-variant.ts",

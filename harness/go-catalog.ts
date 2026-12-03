@@ -1,0 +1,176 @@
+import type { GoRates } from "./go-cost";
+
+export type GoRunModel = {
+  rates: GoRates;
+  tiers: GoRates[];
+  monthly_usage_usd: number | null;
+};
+
+export type NormalizedGoCatalog = {
+  models: Record<string, GoRunModel>;
+  rejected: Array<{ id: string; reason: string }>;
+};
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === "object" && value !== null && !Array.isArray(value);
+}
+
+function requireRate(value: unknown, label: string): number {
+  if (typeof value !== "number" || !Number.isFinite(value) || value < 0) {
+    throw new Error(`invalid ${label} price`);
+  }
+  return value;
+}
+
+function ttlMinutes(ttl: string): number {
+  const match = /^(\d+)(m|h)$/.exec(ttl);
+  if (!match) throw new Error(`invalid cache-write TTL ${JSON.stringify(ttl)}`);
+  const amount = Number(match[1]);
+  const minutes = amount * (match[2] === "h" ? 60 : 1);
+  if (!Number.isSafeInteger(amount) || amount <= 0 || !Number.isSafeInteger(minutes)) {
+    throw new Error(`invalid cache-write TTL ${JSON.stringify(ttl)}`);
+  }
+  return minutes;
+}
+
+function cacheWriteTiers(value: unknown): Array<{ minutes: number; price: number }> {
+  if (!isRecord(value)) throw new Error("invalid cache-write price");
+  const tiers = Object.entries(value).map(([ttl, rawPrice]) => ({
+    minutes: ttlMinutes(ttl),
+    price: requireRate(rawPrice, "cache write"),
+  }));
+  if (tiers.length === 0) throw new Error("empty cache-write tiers");
+  const seen = new Set<number>();
+  for (const tier of tiers) {
+    if (seen.has(tier.minutes)) throw new Error("duplicate cache-write TTL duration");
+    seen.add(tier.minutes);
+  }
+  return tiers.sort((a, b) => a.minutes - b.minutes);
+}
+
+function cacheWritePrice(value: unknown): number {
+  if (typeof value === "number") return requireRate(value, "cache write");
+  return cacheWriteTiers(value)[0].price;
+}
+
+function ratesFor(input: unknown, output: unknown, label: string): GoRates {
+  if (!isRecord(input) || !isRecord(output)) throw new Error(`missing ${label} price`);
+  const inputPrice = requireRate(input.price, `${label} input`);
+  const outputPrice = requireRate(output.price, `${label} output`);
+  const inputCache = isRecord(input.cache) ? input.cache : {};
+  const cacheRead = inputCache.read === undefined ? 0 : requireRate(inputCache.read, `${label} cache read`);
+  const cacheWrite = inputCache.write === undefined ? 0 : cacheWritePrice(inputCache.write);
+  return { input: inputPrice, output: outputPrice, cacheRead, cacheWrite };
+}
+
+function overrideRows(value: unknown, side: string): Array<Record<string, unknown>> {
+  if (value === undefined) return [];
+  if (!Array.isArray(value) || value.some((entry) => !isRecord(entry))) {
+    throw new Error(`invalid ${side} overrides`);
+  }
+  return value as Array<Record<string, unknown>>;
+}
+
+function overrideThreshold(row: Record<string, unknown>): number {
+  const when = row.when;
+  if (
+    !isRecord(when) ||
+    Object.keys(when).length !== 1 ||
+    !isRecord(when.context) ||
+    Object.keys(when.context).length !== 1 ||
+    typeof when.context.gt !== "number" ||
+    !Number.isFinite(when.context.gt) ||
+    when.context.gt < 0
+  ) {
+    throw new Error("unsupported override condition");
+  }
+  return when.context.gt;
+}
+
+function modelOverrides(input: Record<string, unknown>, output: Record<string, unknown>): GoRates[] {
+  const inputRows = overrideRows(input.overrides, "input");
+  const outputRows = overrideRows(output.overrides, "output");
+  if (inputRows.length !== outputRows.length) throw new Error("unpaired input and output overrides");
+  const inputByThreshold = new Map<number, Record<string, unknown>>();
+  const outputByThreshold = new Map<number, Record<string, unknown>>();
+  for (const row of inputRows) {
+    const threshold = overrideThreshold(row);
+    if (inputByThreshold.has(threshold)) throw new Error("duplicate input override threshold");
+    inputByThreshold.set(threshold, row);
+  }
+  for (const row of outputRows) {
+    const threshold = overrideThreshold(row);
+    if (outputByThreshold.has(threshold)) throw new Error("duplicate output override threshold");
+    outputByThreshold.set(threshold, row);
+  }
+  if ([...inputByThreshold.keys()].some((threshold) => !outputByThreshold.has(threshold))) {
+    throw new Error("input and output override thresholds differ");
+  }
+  return [...inputByThreshold.keys()].sort((a, b) => a - b).map((threshold) => {
+    const inputRow = inputByThreshold.get(threshold)!;
+    const outputRow = outputByThreshold.get(threshold)!;
+    const inputPrice = requireRate(inputRow.price, "override input");
+    const outputPrice = requireRate(outputRow.price, "override output");
+    const cache = isRecord(inputRow.cache) ? inputRow.cache : {};
+    const cacheRead = cache.read === undefined ? 0 : requireRate(cache.read, "override cache read");
+    const cacheWrite = cache.write === undefined ? 0 : cacheWritePrice(cache.write);
+    return { inputTokensAbove: threshold, input: inputPrice, output: outputPrice, cacheRead, cacheWrite };
+  });
+}
+
+function monthlyUsage(row: Record<string, unknown>): number | null {
+  if (!isRecord(row.go) || row.go.monthly_usage === null || row.go.monthly_usage === undefined) return null;
+  if (!isRecord(row.go.monthly_usage) || row.go.monthly_usage.go === undefined) return null;
+  const value = row.go.monthly_usage.go;
+  if (typeof value !== "number" || !Number.isFinite(value) || value < 0) {
+    throw new Error("invalid monthly Usage");
+  }
+  return value;
+}
+
+export function parsePublicCatalog(rawBody: string): NormalizedGoCatalog {
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(rawBody);
+  } catch {
+    throw new Error("Go catalog is not valid JSON");
+  }
+  if (!isRecord(parsed) || parsed.object !== "list" || !Array.isArray(parsed.data)) {
+    throw new Error("Go catalog envelope is malformed");
+  }
+
+  const ids = new Set<string>();
+  for (const item of parsed.data) {
+    if (isRecord(item) && typeof item.id === "string") {
+      if (ids.has(item.id)) throw new Error(`Go catalog has repeated id ${item.id}`);
+      ids.add(item.id);
+    }
+  }
+
+  const models: Record<string, GoRunModel> = {};
+  const rejected: NormalizedGoCatalog["rejected"] = [];
+  for (const item of parsed.data) {
+    const id = isRecord(item) && typeof item.id === "string" ? item.id : "<unknown>";
+    if (isRecord(item) && (item.type === "decision" || item.type === "embedding")) continue;
+    try {
+      if (!isRecord(item) || item.type !== "chat" || typeof item.id !== "string" || !isRecord(item.cost) || !isRecord(item.cost.text)) {
+        throw new Error("malformed model item");
+      }
+      const text = item.cost.text;
+      const input = text.input;
+      const output = text.output;
+      const rates = ratesFor(input, output, "base");
+      if (!isRecord(input) || !isRecord(output)) throw new Error("missing base prices");
+      if (Object.hasOwn(item.cost, "multipliers")) {
+        console.error(`go-catalog: ignoring cost.multipliers for model=${id}`);
+      }
+      const tiers = modelOverrides(input, output);
+      models[id] = { rates, tiers, monthly_usage_usd: monthlyUsage(item) };
+    } catch (error) {
+      const reason = error instanceof Error ? error.message : String(error);
+      rejected.push({ id, reason });
+      console.error(`go-catalog: rejecting model=${id} reason=${reason}`);
+    }
+  }
+  return { models, rejected };
+}
