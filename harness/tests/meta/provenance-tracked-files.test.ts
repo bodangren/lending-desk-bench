@@ -26,11 +26,30 @@
 // and (d) act on `fixture/` files, which stay in the suite hash across 1.4, so
 // they keep testing the untracked / tracked-changes contract.
 //
+// Review A fix round (task 2.1; findings RA-1 [Blocker] and RA-2 [Nit] of
+// measure/runs/provenance_untracked_20261203/review-a-8cbca37.json):
+// - Fails closed too when `root` sits inside a Git work tree but is not its top
+//   level (`git rev-parse --show-toplevel` differs from the resolved root): an
+//   ignored or untracked nested folder must throw, never return the empty-input
+//   hash sha256("") = e3b0c442… (check (l); nested outer repo built with
+//   `git init` under os.tmpdir(), root inside an ignored subfolder).
+// - Throws when Git lists zero tracked suite files, instead of returning the
+//   empty-input hash (check (m)).
+// - currentHashes() takes its suite part from suiteHashes: its suite_sha256
+//   equals suiteHashes(<repo root>) (check (n), RA-2 wiring pin).
+//
 // Red state (role_base_sha 8f32d12, after Green 39f4176): the seam exists, so
 // (a)-(f) and (i)-(k) pass; (g) and (h) fail because harness/tests/meta is
 // still hashed — that is the stated red reason, closed by the 1.4 fix.
-import { mkdirSync, rmSync, writeFileSync } from "node:fs";
-import { resolve } from "node:path";
+//
+// Red state (Review A fix round at role_base_sha 8cbca37, after Green b9655dd):
+// (a)-(k) pass; (l) and (m) fail because suiteHashes returns sha256("")
+// = e3b0c442… without error for a nested ignored root and for a root whose
+// Git listing is empty — that is finding RA-1, closed by the Green fix. (n)
+// passes at HEAD as a wiring pin (RA-2).
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join, resolve } from "node:path";
 import { spawnSync } from "node:child_process";
 import { describe, expect, it } from "vitest";
 import * as provenance from "../../provenance";
@@ -71,7 +90,7 @@ function git(root: string, args: string[]): void {
 let fixtureCounter = 0;
 
 /** Builds a throwaway repository with the suite folder layout currentHashes reads. */
-function makeFixture(name: string, options: { git?: boolean } = {}): string {
+function makeFixture(name: string, options: { git?: boolean; commit?: boolean } = {}): string {
   const root = resolve(RED_TMP, `${name}-${Date.now()}-${process.pid}-${fixtureCounter++}`);
   for (const folder of SUITE_FOLDERS) mkdirSync(resolve(root, folder), { recursive: true });
   writeFileSync(resolve(root, "harness/tests/meta/one.test.ts"), "export const one = 1;\n");
@@ -97,6 +116,11 @@ function makeFixture(name: string, options: { git?: boolean } = {}): string {
   git(root, ["init", "-q", "-b", "main"]);
   git(root, ["config", "user.email", "red@fixture.local"]);
   git(root, ["config", "user.name", "Red Fixture"]);
+  if (options.commit === false) {
+    // A real Git work tree whose suite files exist on disk but are tracked
+    // nowhere: `git ls-files` exits 0 with an empty listing.
+    return root;
+  }
   git(root, ["add", "."]);
   git(root, ["commit", "-q", "-m", "fixture"]);
   return root;
@@ -241,5 +265,68 @@ describe("provenance: suite hash reads tracked files only", () => {
     } finally {
       rmSync(root, { recursive: true, force: true });
     }
+  });
+
+  it("(l) fail closed: a suite root nested in an ignored folder of an outer repo throws (RA-1)", () => {
+    // Built under os.tmpdir() (the heavy-run wrapper sets TMPDIR outside every
+    // Git repo), so the case never depends on this repository's layout: an
+    // outer `git init` repo, with the suite root inside an ignored subfolder.
+    // `git ls-files` there exits 0 with an empty listing, and
+    // `git rev-parse --show-toplevel` resolves to the outer repo, so a
+    // fail-open implementation returns sha256("") = e3b0c442… silently.
+    const outer = mkdtempSync(join(tmpdir(), "provenance-red-outer-"));
+    const root = resolve(outer, "ignored-nested");
+    try {
+      git(outer, ["init", "-q", "-b", "main"]);
+      git(outer, ["config", "user.email", "red@fixture.local"]);
+      git(outer, ["config", "user.name", "Red Fixture"]);
+      writeFileSync(join(outer, ".gitignore"), "ignored-nested/\n");
+      for (const folder of SUITE_FOLDERS) mkdirSync(resolve(root, folder), { recursive: true });
+      writeFileSync(resolve(root, "fixture/data.json"), '{"nested":true}\n');
+      writeFileSync(resolve(root, "harness/package.json"), '{"name":"red-nested-fixture"}\n');
+      const suiteHashes = requireSeam();
+      let thrown: unknown = null;
+      try {
+        suiteHashes(root);
+      } catch (error) {
+        thrown = error;
+      }
+      expect(thrown, "a nested non-top-level root must throw, never return the empty-input hash").toBeInstanceOf(Error);
+      const message = thrown instanceof Error ? thrown.message : "";
+      expect(message, "the nested-root fail-closed error must mention Git so it is clear").toMatch(/git/i);
+    } finally {
+      rmSync(outer, { recursive: true, force: true });
+    }
+  });
+
+  it("(m) fail closed: a Git work tree root whose tracked suite listing is empty throws (RA-1)", () => {
+    // The root is the top level of its own work tree (git init, nothing added
+    // or committed), so the nested-root guard alone cannot catch it: Git lists
+    // zero suite files, and a fail-open implementation returns sha256("")
+    // = e3b0c442… silently.
+    const root = makeFixture("m", { commit: false });
+    try {
+      const suiteHashes = requireSeam();
+      let thrown: unknown = null;
+      try {
+        suiteHashes(root);
+      } catch (error) {
+        thrown = error;
+      }
+      expect(thrown, "a zero-tracked-suite-file root must throw, never return the empty-input hash").toBeInstanceOf(Error);
+      const message = thrown instanceof Error ? thrown.message : "";
+      expect(message, "the zero-listing fail-closed error must mention Git so it is clear").toMatch(/git/i);
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
+  });
+
+  it("(n) currentHashes() takes its suite part from suiteHashes (RA-2 wiring pin)", () => {
+    const suiteHashes = requireSeam();
+    const repoRoot = resolve(import.meta.dirname, "../../..");
+    const hashes = provenance.currentHashes();
+    expect(hashes.suite_sha256, "currentHashes().suite_sha256 must equal suiteHashes(<repo root>)").toBe(
+      suiteHashes(repoRoot),
+    );
   });
 });
