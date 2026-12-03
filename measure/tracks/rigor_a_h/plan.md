@@ -522,6 +522,8 @@ repository. Task 5.4 runs the repository checks in their place.
   - Result: R2-3: `EXPORT_CHECK` in test-strategy.md also checks the top-level executor kind and the top-level result keys of each ranked model, when those fields exist. It printed `true` on docs/assets/data/benchmark.json and exited 1 on .tmp/adv-p5/top-level-missing.json and .tmp/adv-p5/top-level-non-opencode.json. The checks on the earlier fixtures still exit 1. Evidence: measure/runs/rigor_a_h/regrade-retry.log.
   - Result: R2-4: the F2 `Decision:` line of task 5.5 now names the six other tracks and the changes to SCORING.md and README.md. Each SHA was checked with `git log`.
   - Result: changed files: measure/tracks/rigor_a_h/plan.md, measure/tracks/rigor_a_h/test-strategy.md, docs/assets/data/benchmark.json, docs/assets/data/bugfix.json, docs/assets/data/tracks.json (the `generated_at` field only), measure/runs/rigor_a_h/regrade-retry.log.
+- [~] 5.7 Remediation round 3 (review-a-p5-91681e7 F1, adversarial-p5-91681e7 F2).
+  - Owner role: jr-green (D1 approved 2026-12-03)
 
 ## Phase 6: Frontier decision
 
