@@ -1,0 +1,12 @@
+MEASURE_AGENT_RESULT
+role: measure-jr-green
+status: pass
+track: provenance_untracked_20261203
+phase: ## Phase 1
+commits: fix `b9655dda43a0cbf4bf0841ea9f9e80beececd3c9`; regrade, export, and tech-debt `0d83191`; plan evidence `1aa697f12b5483441891de078c7e74ca18209614`; all pushed to `main`
+tests_run: Red retry returned 2 failed and 9 passed as expected. Green inner loop passed 11 tests. Both full gates passed: 49 files and 581 tests each. Regrade-all ended `ok=140 not-ok=1 skipped=64`; the one failing run was corrected with an external TMPDIR and passed individually. The final trust check found 138 TRUSTED records; all 130 reference records were present. The ranked totals diff was empty. Four corrective doctor runs reported 3, 2, 2, and 2 warnings.
+files_changed: `harness/provenance.ts`; `docs/assets/data/benchmark.json`; `docs/assets/data/bugfix.json`; `docs/assets/data/tracks.json`; `tech-debt.md`; plan and evidence files. New files: `gate-change.log`, `gate-default.log`, `green-b9655dd.log`, `green-e9ffb0c-evidence.log`, `green-inner-loop.log`, `red-retry-1.4.log`, `regrade.log`, `trusted-after-regrade.txt`, and this result log, all under `measure/runs/provenance_untracked_20261203/`.
+plan_updates: Task 1.4 is [x] with fix SHA `b9655dd`. Its result cites implementation commit `0d83191`. Phase 2 is unchanged.
+known_failures: The original regrade-all batch had one host-load failure before the corrected retries. The external-TMPDIR retry passed with `warn=3`. Haiku returned 97.7; the prior 96.6 result flipped `E.return-submits` to false. No ranked total moved.
+handoff: Immutable phase_base_sha `2075cdd`; role_base_sha `e9ffb0c`; Green HEAD before this result-log commit `1aa697f12b5483441891de078c7e74ca18209614`. Task 1.4 is complete. Corrective regrade outputs, the empty totals diff, and the trusted-list comparison are in `measure/runs/provenance_untracked_20261203/regrade.log`. The new tech-debt entry records that doctor.ts must fail closed when TMPDIR is git-ignored. No tasks were deferred.
+END_MEASURE_AGENT_RESULT
