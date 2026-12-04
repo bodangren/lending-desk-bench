@@ -22,6 +22,11 @@ function requireRate(value: unknown, label: string): number {
   return value;
 }
 
+function logId(id: string): string {
+  if (id === "<unknown>" || /^[A-Za-z0-9._-]+$/.test(id)) return id;
+  return JSON.stringify(id);
+}
+
 function ttlMinutes(ttl: string): number {
   const match = /^(\d+)(m|h)$/.exec(ttl);
   if (!match) throw new Error(`invalid cache-write TTL ${JSON.stringify(ttl)}`);
@@ -57,6 +62,7 @@ function ratesFor(input: unknown, output: unknown, label: string): GoRates {
   if (!isRecord(input) || !isRecord(output)) throw new Error(`missing ${label} price`);
   const inputPrice = requireRate(input.price, `${label} input`);
   const outputPrice = requireRate(output.price, `${label} output`);
+  if (input.cache !== undefined && !isRecord(input.cache)) throw new Error(`invalid ${label} cache`);
   const inputCache = isRecord(input.cache) ? input.cache : {};
   const cacheRead = inputCache.read === undefined ? 0 : requireRate(inputCache.read, `${label} cache read`);
   const cacheWrite = inputCache.write === undefined ? 0 : cacheWritePrice(inputCache.write);
@@ -111,6 +117,7 @@ function modelOverrides(input: Record<string, unknown>, output: Record<string, u
     const outputRow = outputByThreshold.get(threshold)!;
     const inputPrice = requireRate(inputRow.price, "override input");
     const outputPrice = requireRate(outputRow.price, "override output");
+    if (inputRow.cache !== undefined && !isRecord(inputRow.cache)) throw new Error("invalid override cache");
     const cache = isRecord(inputRow.cache) ? inputRow.cache : {};
     const cacheRead = cache.read === undefined ? 0 : requireRate(cache.read, "override cache read");
     const cacheWrite = cache.write === undefined ? 0 : cacheWritePrice(cache.write);
@@ -120,7 +127,8 @@ function modelOverrides(input: Record<string, unknown>, output: Record<string, u
 
 function monthlyUsage(row: Record<string, unknown>): number | null {
   if (!isRecord(row.go) || row.go.monthly_usage === null || row.go.monthly_usage === undefined) return null;
-  if (!isRecord(row.go.monthly_usage) || row.go.monthly_usage.go === undefined) return null;
+  if (!isRecord(row.go.monthly_usage)) throw new Error("invalid monthly Usage");
+  if (row.go.monthly_usage.go === undefined || row.go.monthly_usage.go === null) return null;
   const value = row.go.monthly_usage.go;
   if (typeof value !== "number" || !Number.isFinite(value) || value < 0) {
     throw new Error("invalid monthly Usage");
@@ -156,20 +164,22 @@ export function parsePublicCatalog(rawBody: string): NormalizedGoCatalog {
       if (!isRecord(item) || item.type !== "chat" || typeof item.id !== "string" || !isRecord(item.cost) || !isRecord(item.cost.text)) {
         throw new Error("malformed model item");
       }
+      if (id === "__proto__" || id === "constructor" || id === "prototype") {
+        throw new Error("unsafe model id");
+      }
       const text = item.cost.text;
       const input = text.input;
       const output = text.output;
       const rates = ratesFor(input, output, "base");
-      if (!isRecord(input) || !isRecord(output)) throw new Error("missing base prices");
       if (Object.hasOwn(item.cost, "multipliers")) {
-        console.error(`go-catalog: ignoring cost.multipliers for model=${id}`);
+        console.error(`go-catalog: ignoring cost.multipliers for model=${logId(id)}`);
       }
       const tiers = modelOverrides(input, output);
       models[id] = { rates, tiers, monthly_usage_usd: monthlyUsage(item) };
     } catch (error) {
       const reason = error instanceof Error ? error.message : String(error);
       rejected.push({ id, reason });
-      console.error(`go-catalog: rejecting model=${id} reason=${reason}`);
+      console.error(`go-catalog: rejecting model=${logId(id)} reason=${reason}`);
     }
   }
   return { models, rejected };
