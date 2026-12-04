@@ -313,7 +313,12 @@ TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.s
   `measure/runs/go_catalog_20261203/green-gate-default-4.2.log`,
   `measure/runs/go_catalog_20261203/green-gate-change-4.2.log`, and
   `measure/runs/go_catalog_20261203/green-ae8187c.log`.
-- [ ] 4.3 Red: Add
+- [x] 4.3 Red: Add `harness/tests/meta/score-run-snapshot.test.ts` and `fbd3a5f`
+  Result: Red log at `measure/runs/go_catalog_20261203/red-8ca15d6.log`; the
+  score, regrade, recost, and consumer cases fail for the missing snapshot
+  and legacy behavior while the recostUsage call forms, the exit-4 restore,
+  the exit-1 and exit-0 keeps, the no-snapshot copy-back rule, and the F7 r2
+  rescore gate stay green.
   `harness/tests/meta/score-run-snapshot.test.ts` and
   `harness/tests/meta/go-pricing-legacy-consumers.test.ts`.
   Cover snapshot recost and hash; legacy score carry-back; missing legacy
