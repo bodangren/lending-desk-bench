@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "role": "measure-adversarial-testing",
+  "track": "go_catalog_20261203",
+  "phase": "Phase 1: Normalize the public catalog",
+  "baseline_sha": "c83fac6",
+  "phase_base_sha": "c83fac6",
+  "role_base_sha": "b7e9755",
+  "audited_head_sha": "b7e9755",
+  "status": "pass",
+  "summary": "The adversarial pass found no implementation defect in parsePublicCatalog or fetchPublicCatalog. The new file harness/tests/meta/go-catalog-adversarial.test.ts holds 264 passing tests and no ADV-DEFECT test. Of 18 mutants of the production code, the new file kills 17, and the one survivor is equivalent. The existing suite kills 4. Four spec-silent gaps are recorded as nonblocking findings. This pass is round 4 of the phase, so each finding is late.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "ADV-1 [Nit] adversarial-testing: parsePublicCatalog returns models as a plain object. A lookup of an id that the catalog lacks, such as toString or constructor, returns an inherited function. recostUsage then throws a TypeError and does not return an unmapped result. Rationale: Phase 4 checkRunEligibility and the snapshot recost must use Object.hasOwn. The existing test pins the Object.prototype prototype, so a null-prototype record needs a test change.",
+    "ADV-2 [Nit] adversarial-testing: The parser accepts every finite non-negative price. A price of 1e308 gives usd Infinity in recostUsage, which JSON writes as null, with unmapped false. A price of 1e-400 reads as 0 and looks free. Rationale: the spec sets no upper bound, so a plausibility cap needs a spec decision.",
+    "ADV-3 [Nit] adversarial-testing: A row with an unknown type, such as image, lands in rejected with the reason malformed model item. A null value for cache or overrides rejects the model, while an absent key passes. Rationale: Phase 4 must derive excluded.unpriced from the raw chat rows and not from rejected. The spec is silent on null.",
+    "ADV-4 [Nit] adversarial-testing: fetchWithCatalogRetry passes no abort signal or timeout to fetch. A stalled connection waits for the platform default and then retries. Rationale: Phase 4 preflight and public-list should bound the wait before they gate a run start. The credentialed path has the same trait."
+  ],
+  "evidence": [
+    "HEAD at the start was b7e975517d11dd1ffdbfd498eba5ec3d24cfad22, equal to audited_head_sha. The test commit is 66f3e5a and it adds only harness/tests/meta/go-catalog-adversarial.test.ts. No production file changed.",
+    "Final run through heavy-run.sh: Test Files 1 passed (1), Tests 264 passed (264), ADV_EXIT=0. Log: measure/runs/go_catalog_20261203/adversarial-vitest-b7e9755.log lines 8-9 and 14.",
+    "No test carries the ADV-DEFECT prefix. grep -c ADV-DEFECT on the test file prints 1, and the one hit is the header comment at harness/tests/meta/go-catalog-adversarial.test.ts:16.",
+    "Mutation check: 18 mutants of go-catalog.ts and go-cost.ts ran through a vitest alias config on copies in /tmp/mut. The new file kills 17. The existing tests/meta/go-catalog.test.ts kills 4 (M12, M14, M15, M16). Log: adversarial-mutants-b7e9755.log.",
+    "Mutant M13 survives both files. It drops the output-side repeated-threshold check. The mutant is equivalent, because the later check at harness/go-catalog.ts:120 rejects the same model for a different reason.",
+    "The new file kills these mutants that the existing suite misses: delay ignored in the retry wait (M01), status range 500-598 (M02), HTTP 408 retried (M03), TTL regex without an end anchor (M04), no safe-integer check on minutes (M05), negative threshold accepted (M06), case-insensitive type (M07), numeric-string monthly Usage (M08), unchecked cache read (M09), case-insensitive envelope value (M10), case-insensitive repeated id (M11), leaked network error text (M17), leaked JSON error text (M18).",
+    "A4 (vacuous pass): expectOnlyRejected in the new file asserts four positive facts for each fault. The model is absent from models, the rejected list holds one entry, the log line equals the expected whole line, and every other model deep-equals the baseline. Nine control tests set each price path to 7.25 and read that value back, so each hostile edit reaches a live field.",
+    "A7 (over-broad filter): the new file compares whole log lines. rejectionLines filters on a fixed prefix, and each test then asserts equality with the full expected line. Forged ids with a newline, a carriage return, a quote, and a fake reason each produce one line. The describe block at lines 354-423 shows it.",
+    "A5 (false-claim text): grep for 'all checks pass' and 'PASS=N, FAIL=0' in plan.md finds no hit. The plan cites green-gate-default-1.2r2.log and green-gate-change-1.2r2.log. Both hold Test Files 50 passed (50), Tests 642 passed (642), and GATE_EXIT=0 at lines 273-279 and 283-289. The focused test file passed 58 of 58 against an unmodified copy of the production code in the mutation control.",
+    "The probe before the tests showed that the parser fails closed on every hostile body tried. These bodies include a BOM, bare NaN and Infinity tokens, a truncated body, a depth of 1000000 nested arrays in an unknown field, and ids that differ by case or by Unicode normal form.",
+    "Duplicate JSON keys: the last key wins, the same as JSON.parse. The test at harness/tests/meta/go-catalog-adversarial.test.ts:253 pins this and also pins that a repeated id is checked on the effective id.",
+    "ADV-1 probe: recostUsage with usage input 1e6 and the model ids toString, constructor, hasOwnProperty, valueOf, and __proto__ throws a TypeError (reading 'input'). The model id no-such-model gives unmapped true. typeof models.toString is function, and Object.hasOwn is false.",
+    "ADV-2 probe: a qwen4-max price of 1e308 on input and output with usage 2e6 on each gives usd Infinity, JSON null, and unmapped false. A price of 1e-400 gives rates.input 0 and no rejection.",
+    "ADV-3 probe: a row {id: img, type: image} gives the rejected entry {id: img, reason: malformed model item}. The same result holds for the type Chat. cache null gives the reason invalid base cache, and overrides null gives invalid input overrides.",
+    "Out of scope, pre-existing: fetchCatalogIds throws a TypeError for data [null] and for a non-array data value. These lines moved in this phase but their behavior did not change, so I record no finding.",
+    "ONE_FETCHER: the production hits are harness/go-cost.ts:257 and :295 only. No hit sits in harness/go-catalog.ts.",
+    "Existing items stay out of this pass: RA-9 to RA-12, RB-5, RC-2, RC-7, and RC-9 are not re-filed. The new file closes the test gaps of RA-9 (override cache-write rejection) and RA-10 (multipliers log escape path) without changing their status.",
+    "The A4 vacuous-pass fixture probe of the brief does not apply: this track holds no plan-marker check script. The all-[~] check targets orchestrator infrastructure."
+  ],
+  "commands": [
+    "git rev-parse HEAD -> b7e975517d11dd1ffdbfd498eba5ec3d24cfad22 (at start)",
+    "TMPDIR=/tmp/pg-green heavy-run.sh -c \"cd harness && set -o pipefail && mkdir -p /tmp/pg-green && BENCH_META=1 npx vitest run tests/meta/go-catalog-adversarial.test.ts --maxWorkers=1\" -> Test Files 1 passed (1), Tests 264 passed (264), exit 0",
+    "heavy-run.sh -c /tmp/mut/run-mutants.sh -> control exit 0 for both files; 18 mutants; adversarial file kills 17; existing file kills 4",
+    "node --experimental-strip-types /tmp/adv-probe/probe.mts and probe2.mts -> probe outputs for ADV-1 to ADV-3 and for the whole-body faults",
+    "rg -n 'fetch\\(|fetchImpl\\(' harness (ONE_FETCHER, production files) -> harness/go-cost.ts:257 and :295 only",
+    "grep -nE 'PASS=[0-9]+.*FAIL=0|all checks pass' measure/tracks/go_catalog_20261203/plan.md -> no hit",
+    "grep -nE 'Test Files|Tests|GATE_EXIT' green-gate-default-1.2r2.log green-gate-change-1.2r2.log -> 50 passed (50), 642 passed (642), GATE_EXIT=0",
+    "git commit -m 'test(go_catalog): adversarial tests for the public catalog parser and fetch' -- harness/tests/meta/go-catalog-adversarial.test.ts -> 66f3e5a"
+  ],
+  "changed_files": [
+    "harness/tests/meta/go-catalog-adversarial.test.ts",
+    "measure/runs/go_catalog_20261203/adversarial-b7e9755.json",
+    "measure/runs/go_catalog_20261203/adversarial-b7e9755.log",
+    "measure/runs/go_catalog_20261203/adversarial-vitest-b7e9755.log",
+    "measure/runs/go_catalog_20261203/adversarial-mutants-b7e9755.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "claude-agent/sonnet#xhigh",
+  "ratings": [
+    {"axis": "correctness", "score": 4, "evidence": "264 adversarial tests pass at harness/tests/meta/go-catalog-adversarial.test.ts and the parser fails closed on every probed fault, but four spec-silent gaps remain (ADV-1 to ADV-4)."},
+    {"axis": "test_meaning", "score": 4, "evidence": "The existing suite kills 4 of 18 mutants and the new file kills 17 of 18 (adversarial-mutants-b7e9755.log), so the existing tests left real gaps that the new file closes."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "git diff --name-only c83fac6 HEAD outside measure/ lists go-catalog.ts, go-cost.ts, provenance.ts, the fixture, the test, and tech-debt.md, which matches the plan and the strategy scope guard."},
+    {"axis": "evidence_quality", "score": 5, "evidence": "adversarial-vitest-b7e9755.log holds 'Tests  264 passed (264)' and ADV_EXIT=0, and every probe result in this file names a command or a log."}
+  ]
+}

@@ -1,0 +1,26 @@
+# Mutation sanity of harness/tests/meta/go-catalog-adversarial.test.ts (test commit 66f3e5a)
+# Method: copy harness/go-catalog.ts and harness/go-cost.ts to /tmp/mut, apply one mutation, and point the test
+# imports at the copy through a vitest alias config. The production files in the repository stay unchanged.
+# Each line: mutant | adversarial file result | existing tests/meta/go-catalog.test.ts result.
+# The mutant runs used the file at 263 tests. A later edit added one repeated-id test (264 tests); no mutant line changes.
+# M13 is an equivalent mutant: an output-side repeated threshold still fails the later "thresholds differ" check.
+CONTROL adversarial exit=0 Tests  263 passed (263) | existing exit=0 Tests  58 passed (58)
+M01 retry wait ignores delays (status path) | adversarial exit=1 Tests  1 failed | 262 passed (263) | existing exit=0 Tests  58 passed (58)
+M02 retry range stops at 598 | adversarial exit=1 Tests  1 failed | 262 passed (263) | existing exit=0 Tests  58 passed (58)
+M03 HTTP 408 retried | adversarial exit=1 Tests  1 failed | 262 passed (263) | existing exit=0 Tests  58 passed (58)
+M04 TTL regex loses end anchor | adversarial exit=1 Tests  7 failed | 256 passed (263) | existing exit=0 Tests  58 passed (58)
+M05 TTL product safe check removed | adversarial exit=1 Tests  5 failed | 258 passed (263) | existing exit=0 Tests  58 passed (58)
+M06 negative threshold accepted | adversarial exit=1 Tests  2 failed | 261 passed (263) | existing exit=0 Tests  58 passed (58)
+M07 type compare case-insensitive | adversarial exit=1 Tests  1 failed | 262 passed (263) | existing exit=0 Tests  58 passed (58)
+M08 monthly usage numeric string accepted | adversarial exit=1 Tests  7 failed | 256 passed (263) | existing exit=0 Tests  58 passed (58)
+M09 cache read not range-checked | adversarial exit=1 Tests  2 failed | 261 passed (263) | existing exit=0 Tests  58 passed (58)
+M10 object value case-insensitive | adversarial exit=1 Tests  2 failed | 261 passed (263) | existing exit=0 Tests  58 passed (58)
+M11 duplicate id compares lower case | adversarial exit=1 Tests  1 failed | 262 passed (263) | existing exit=0 Tests  58 passed (58)
+M12 override cache write tier not validated | adversarial exit=1 Tests  3 failed | 260 passed (263) | existing exit=1 Tests  4 failed | 54 passed (58)
+M13 duplicate output threshold allowed | adversarial exit=0 Tests  263 passed (263) | existing exit=0 Tests  58 passed (58)
+M14 fetchedAt uses local time | adversarial exit=1 Tests  2 failed | 261 passed (263) | existing exit=1 Tests  1 failed | 57 passed (58)
+M15 first tier instead of shortest (insertion order) | adversarial exit=1 Tests  3 failed | 260 passed (263) | existing exit=1 Tests  1 failed | 57 passed (58)
+M16 public path sends credential | adversarial exit=1 Tests  1 failed | 262 passed (263) | existing exit=1 Tests  6 failed | 52 passed (58)
+M17 network error detail leaked | adversarial exit=1 Tests  3 failed | 260 passed (263) | existing exit=0 Tests  58 passed (58)
+M18 JSON error text leaks body | adversarial exit=1 Tests  1 failed | 262 passed (263) | existing exit=0 Tests  58 passed (58)
+EXIT=0

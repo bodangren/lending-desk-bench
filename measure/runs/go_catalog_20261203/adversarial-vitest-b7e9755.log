@@ -1,0 +1,14 @@
+
+ RUN  v5.1.2 /home/daniebo/Desktop/lending-desk-bench/harness
+
+ ✓ tests/meta/go-catalog-adversarial.test.ts (264 tests) 1027ms
+   ✓ adversarial: size and nesting (3)
+     ✓ prices 20000 valid rows and rejects 2000 bad rows with one log line each 690ms
+
+ Test Files  1 passed (1)
+      Tests  264 passed (264)
+   Start at  20:01:19
+   Duration  1.24s (tests 90%, transform 6%, import 4%)
+
+JSON report written to /home/daniebo/Desktop/lending-desk-bench/harness/results.json
+ADV_EXIT=0

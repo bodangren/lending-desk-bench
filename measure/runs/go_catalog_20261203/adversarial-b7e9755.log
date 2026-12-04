@@ -1,0 +1,12 @@
+MEASURE_AGENT_RESULT
+role: measure-adversarial-testing
+status: complete
+track: go_catalog_20261203
+phase: Phase 1: Normalize the public catalog
+commits: 66f3e5a
+tests_run: TMPDIR=/tmp/pg-green heavy-run.sh -c "cd harness && set -o pipefail && mkdir -p /tmp/pg-green && BENCH_META=1 npx vitest run tests/meta/go-catalog-adversarial.test.ts --maxWorkers=1" -> pass: Test Files 1 passed (1), Tests 264 passed (264), exit 0. Mutation check through heavy-run.sh on 18 mutants of copies in /tmp/mut -> the new file kills 17 and the equivalent mutant M13 survives; the existing go-catalog.test.ts kills 4. Control runs pass.
+files_changed: harness/tests/meta/go-catalog-adversarial.test.ts (new, commit 66f3e5a); measure/runs/go_catalog_20261203/adversarial-b7e9755.json, adversarial-b7e9755.log, adversarial-vitest-b7e9755.log, adversarial-mutants-b7e9755.log (second commit, force-added)
+plan_updates: measure-guard blocked the test write while no task was in progress. At its request I set [~] on task 2.1 for the run and set it back to [ ] after the commits. No plan.md line is committed.
+known_failures: none
+handoff: No ADV-DEFECT test exists, no Green retry is needed, and the result is pass. This pass is round 4 of the phase, so each finding is late under the Late-finding stop rule. None meets the wrong-result exception, so route ADV-1 to ADV-4 to measure/tech-debt.md and record each call under the Phase 1 heading of plan.md. ADV-1: models is a plain object, so recostUsage throws a TypeError for the ids toString and constructor; Red 4.1 and Red 4.3 should add those ids to the eligibility and recost cases, and the Phase 4 lookups must use Object.hasOwn. ADV-2: prices of 1e308 and 1e-400 pass; the spec sets no bound. ADV-3: unknown-type rows and null cache or overrides land in rejected; Phase 4 must derive excluded.unpriced from the raw chat rows. ADV-4: the fetch has no timeout; bound it in the Phase 4 preflight. The new file adds a file to test:meta:logic, so run both gate commands again at closeout; the earlier gate logs hold 50 files and 642 tests and will change. Extra evidence logs sit beside the result JSON.
+END_MEASURE_AGENT_RESULT
