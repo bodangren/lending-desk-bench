@@ -27,7 +27,9 @@ TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.s
 
 ## Phase 1: Normalize the public catalog
 
-- [x] 1.1 Red: Add `harness/tests/meta/go-catalog.test.ts` with fixture `f614ce3`
+  Result: Phase 1 accepted at `22b17d7`; evidence measure/runs/go_catalog_20261203/phase-acceptance-22b17d7.json
+
+- [x] 1.1 Red: Add `harness/tests/meta/go-catalog.test.ts` with fixture. `f614ce3`
   Result: Red log at `measure/runs/go_catalog_20261203/red-c83fac6.log`; the
   parser and fetch cases fail for the missing module and the missing export,
   and the guard cases pass.
@@ -46,7 +48,7 @@ TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.s
   Edge cases cover a malformed envelope, duplicate ids, missing prices,
   negative or non-finite prices, unknown TTLs, unknown override conditions,
   and differing or unpaired override thresholds. Owner role: mid-red.
-- [x] 1.2 Green: Add `harness/go-catalog.ts` with exported `a442b81`
+- [x] 1.2 Green: Add `harness/go-catalog.ts`. `a442b81`
   `parsePublicCatalog(rawBody: string): NormalizedGoCatalog`. Export
   `fetchPublicCatalog(fetchImpl: typeof fetch = fetch, delaysSeconds: number[] = [5, 15]): Promise<{ rawBody: string; fetchedAt: string }>`
   from `harness/go-cost.ts`. Preserve the credentialed
@@ -88,6 +90,12 @@ TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.s
   `runs/<run-id>/artifacts`. Enforce one file per run.
   `loadRunSnapshot` throws `GoSnapshotError` for invalid or multiple
   snapshots. The CLI maps that error to `GO_SNAPSHOT_ERROR`, exit code 4.
+  In `harness/go-cost.ts`, define `GoRunPricing` and `RecostInput`, then update
+  `recostUsage` to accept `RecostInput`. Resolve a `GoRunPricing` id by checking
+  the exact id and the id without the `opencode-go/` prefix with
+  `Object.hasOwn`. Do not read `pricing.aliases` for `GoRunPricing`.
+  Preserve alias resolution for legacy `GoPricing`. Add these changes so the
+  valid-load case can call `recostUsage(usage, id, loadRunSnapshot(dir))`.
   Resolve a valid snapshot before table fallback. Owner role: jr-green.
 
 ## Phase 3: Edit shelved card scope
@@ -165,10 +173,18 @@ TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.s
   Stub `fetch`; do not access the network. Verify exit code 2 and that the
   model-call stub does not run on fetch, eligibility, or snapshot-write
   failure. Verify one public fetch and one snapshot on success.
+  Reject price lexemes `1e308` and `1e-400`. Accept zero, `1e-300`, and `1e6`.
+  Test the 10-second per-attempt timeout with a fetch stub that never resolves.
+  It must abort and must not start the model.
   Test `npx tsx go-catalog.ts public-list --output <path>` with a stubbed
   fetch. Verify the output envelope and `raw_body`. Check that `daily-pick.ts`
   derives `live`, `unpriced`, `gone`, and `unservable`, and preserves its
   `counts` and `excluded` output fields.
+  Derive `excluded.unpriced` from raw rows whose type is `chat`, not from
+  `rejected`. Ignore rows with unknown types when deriving `unpriced`. Include
+  chat rows with `cache: null` and `overrides: null`.
+  Add eligibility cases for absent ids `toString` and `constructor`. Each
+  returns `runnable: false` without a `TypeError`.
   Add `harness/tests/meta/go-catalog-run-wiring.test.ts`. Its run-wiring case
   confirms the preflight call follows the run-directory reset and precedes
   `run_agent_container`. Owner role: mid-red.
@@ -182,6 +198,10 @@ TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.s
   and returns `GO_RUN_PREFLIGHT_ERROR` with exit code 2 before model invocation
   on failure. Keep the Ark and non-Go paths outside Go
   preflight. Parse only `opencode-go/<id>` lines from the served file.
+  Use `Object.hasOwn` for model lookups in eligibility. Reject positive price
+  lexemes below `1e-300` or above `1e6` USD per million tokens. Accept zero.
+  Reject a nonzero price lexeme that parses to zero. Use a 10-second timeout
+  for each public catalog fetch attempt.
   Apply `runnable` to batch list selection, including `FORCE=1`.
   Read `reports/go-public-catalog-<week>.json` and the served file for list
   filtering. If the public file is absent, skip Go candidates and log the
@@ -195,12 +215,16 @@ TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.s
   `reports/go-public-catalog-<week>.json`. Replace
   `daily-pick.ts --catalog <path>` with
   `daily-pick.ts --public-catalog reports/go-public-catalog-<week>.json`.
-  `daily-pick.ts` parses `raw_body`, derives `live` from public chat ids,
-  `unpriced` from chat ids without valid prices, `gone` from table ids absent
-  from `live`, and `unservable` from `live` ids absent from the served list.
+  `daily-pick.ts` parses `raw_body` and derives `live` from public chat ids.
+  Derive `unpriced` from raw chat rows without valid prices, not from
+  `rejected`. Ignore rows with unknown types when deriving `unpriced`. Derive
+  `gone` from table ids absent from `live`, and `unservable` from `live` ids
+  absent from the served list.
   Keep output fields `counts.live`, `counts.candidates`, `counts.eligible`,
   `counts.untested`, and `excluded.unpriced`, `excluded.gone`,
   `excluded.unservable`, and `excluded.this_week`. Keep the existing
+  calculation of `excluded.unpriced` based on raw chat rows, including rows
+  rejected for invalid cache or override values.
   `opencode models --standalone`
   served-list path as `--served <path>`.
   Add no second catalog request. `batch.sh` uses only the per-run `run.sh`
@@ -221,6 +245,8 @@ TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.s
   Verify `recostUsage` treats omitted `source` as legacy. Keep existing calls
   from `go-cost.test.ts`, including `loadPricing()`,
   `{ pricing, sha256: "test" }`, and `patchScoreGo(path, loadPricing())`.
+  Recost absent model ids `toString` and `constructor`; return an unmapped
+  result without a `TypeError`.
   Add a `regrade-run.sh` fixture test that confirms `score.json` and every
   `go-catalog-*.json` return to the new artifacts directory. Cover a legacy
   prior score without a `go` block and expect exit code 5. Verify regrade
@@ -241,10 +267,9 @@ TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.s
 - [ ] 4.4 Green: In `harness/score.ts`, let `buildScoreRecord` read the prior
   `input.artifacts/score.json` and carry its `go` block for a legacy regrade.
   Require a snapshot when the run has no snapshot, no prior Go block, and
-  `model_ref` starts with `opencode-go/`. Treat omitted
-  `RecostInput.source` as `"legacy"`.
-  Use `recostUsage(usage: TokenUsage, model: string | undefined,
-  loaded: RecostInput): GoCost`.
+  `model_ref` starts with `opencode-go/`. Use `Object.hasOwn` for model
+  lookups during recost. Use the `GoRunPricing` and `RecostInput` types and the
+  `recostUsage` input defined in task 2.2.
   Allow `GoCost.pricing_sha256` to be null for the unmapped source.
   Keep `score.ts` JSON stdout unchanged. Add `--output <path>` to write the
   same score to a specified path after score construction succeeds.

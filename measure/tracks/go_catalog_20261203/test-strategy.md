@@ -78,7 +78,7 @@ Run every command through `heavy-run.sh`. Set `TMPDIR=/tmp/pg-green` and
 - `ONE_FETCHER` (static guard, from the repository root):
 
   ```bash
-  rg -n '\bfetch\(|fetchImpl\(' harness --glob '!node_modules' --glob '!tests/**' --glob '!schedule-tests/**' --glob '!tests-track/**' -g '*.ts'
+  rg -n -g '*.ts' '\bfetch\(|fetchImpl\(' harness --glob '!node_modules' --glob '!**/tests/**' --glob '!**/schedule-tests/**' --glob '!**/tests-track/**'
   ```
 
   Every hit sits in `harness/go-cost.ts`. No hit sits in `harness/go-catalog.ts`.
@@ -218,7 +218,7 @@ test. One independent cross-check exists: `rates.cacheWrite` of `gpt-5.6-luna`,
 | Bad overrides | A string threshold, `1e999`, an unpaired side, differing thresholds, and `context.lt` each reject only that model. | Acceptance, or whole-catalog rejection |
 | Price faults | Missing input, missing output, `-1`, `1e999`, `"abc"`, and `null` reject only that model. | Acceptance |
 | Isolation | After one bad edit, every other model deep-equals the baseline parse. | The first fault stops the parse |
-| Log lines | `console.error` receives exactly one `go-catalog: rejecting model=<id> reason=<reason>` per rejected model. The reason is non-empty. `id=<unknown>` appears for a row with no string id or a non-object row. | A substring filter hides a wrong line (A7); lines repeat; lines are missing |
+| Log lines | `console.error` receives exactly one `go-catalog: rejecting model=<id> reason=<reason>` per rejected model. JSON-quote ids outside `[A-Za-z0-9._-]`. The reason is non-empty. `id=<unknown>` appears for a row with no string id or a non-object row. | A substring filter hides a wrong line (A7); lines repeat; lines are missing |
 | `rejected` list | Entries are `{ id, reason }` and match the log ids. | The list and the log disagree |
 | Whole-catalog errors | `parsePublicCatalog` throws for non-JSON, a non-object, `object` other than `"list"`, a non-array `data`, and a repeated id (also across types). | A repeated id resolves to first or last |
 | Unknown fields | A row with an unknown field still normalizes. | A strict schema rejects it |
@@ -276,7 +276,7 @@ Red command: `ONE tests/meta/go-catalog-snapshot.test.ts`.
 | File name | `go-catalog-<YYYY-MM-DD>.json` uses the UTC date. With `TZ=Pacific/Kiritimati` and `fetchedAt` `2026-12-04T23:30:00Z`, the name holds `2026-12-04`. | Local date |
 | One file | After two writes with different dates, the directory holds at most one `go-catalog-*.json`. | A second file appears |
 | Write failure | `runDir` below a regular file throws. No snapshot file exists. | A partial file remains |
-| Valid load | `recostUsage(usage, id, loadRunSnapshot(dir))` gives the oracle cost. | The loader result is not a `RecostInput` |
+| Valid load | `recostUsage(usage, id, loadRunSnapshot(dir))` gives the oracle cost for both `id` and `opencode-go/id`. | The loader result is not a `RecostInput`; the provider prefix throws |
 | No snapshot | `loadRunSnapshot` returns `null`. A sibling run directory with a snapshot does not match. | A throw; a cross-run read |
 | Invalid | Invalid JSON, a `sha256` mismatch, a missing key, an extra key, a non-UTC `fetched_at` (offset `+07:00`), and a `raw_body` with a malformed envelope each throw `GoSnapshotError`. | A silent fallback |
 | One bad model | A `raw_body` with one bad model loads. That model is rejected. Others price. | The load fails closed for one bad model |
@@ -286,6 +286,13 @@ Red command: `ONE tests/meta/go-catalog-snapshot.test.ts`.
 Green gate: `ONE tests/meta/go-catalog-snapshot.test.ts tests/meta/go-catalog.test.ts tests/meta/go-cost.test.ts`.
 Closeout gate: `GATE_LOGIC` and `GATE_CHANGE`; `FROZEN_PRICING`; `PKG_SAME`.
 Regression: Phase 1 files stay green.
+
+Task 2.2 defines `GoRunPricing` and `RecostInput` in `go-cost.ts` and updates
+`recostUsage` to accept `RecostInput`. For `GoRunPricing`, resolve the exact
+model id or strip `opencode-go/` and check the key with `Object.hasOwn`.
+Do not read `pricing.aliases` for this pricing shape. Keep alias resolution for
+legacy `GoPricing`. The valid-load case passes the loader result directly to
+`recostUsage`.
 
 Anti-patterns: A3 and A4 as in Phase 1. A13: the snapshot tests never write
 under the real `runs/`. A11: `TZ` is set and restored inside the test. A5:
@@ -378,6 +385,7 @@ Task 4.1 holds no `grade.sh` case. Task 4.3 holds every `grade.sh` case.
 | Empty served set | Every model is not runnable. | An empty set means "no filter" |
 | Substring trap | `glm-5.3` does not match `opencode-go/glm-5.3-flash`. | Substring match |
 | Unrelated bad model | A bad price on another model logs one rejection line. The valid model stays eligible. | Whole-catalog rejection |
+| Inherited object keys | Absent ids `toString` and `constructor` return `runnable: false`. | An inherited function is treated as a model |
 
 `preflight` (spawned, fetch preload stub):
 
@@ -386,6 +394,8 @@ Task 4.1 holds no `grade.sh` case. Task 4.3 holds every `grade.sh` case.
 | Success | Exit 0. The fetch log holds one call with no `authorization` header. The run directory holds one `go-catalog-<date>.json`. `raw_body` equals the stub body. `sha256` equals an independent hash. `loadRunSnapshot` accepts it. | Two fetches; auth sent; a re-serialized body |
 | Raw fields | A body with unknown row and top-level fields is stored byte for byte. | Fields are dropped |
 | Failure matrix | Exit exactly 2. Output holds `GO_RUN_PREFLIGHT_ERROR`. No `go-catalog-*.json` exists. Causes: HTTP 404; malformed envelope; empty list; requested model absent; requested model with a bad price; requested model unserved; served file missing or empty; served file with only other-provider lines; snapshot write failure. | Another exit code; a snapshot after failure |
+| Price bounds | Zero, `1e-300`, and `1e6` USD per million tokens are accepted. Raw JSON lexemes `1e308` and `1e-400` are rejected. | Overflow reaches a score; underflow looks free |
+| Fetch timeout | A fetch that never resolves aborts after 10 seconds. Preflight exits 2 and does not write a snapshot or start the model. | The request waits without a bound |
 | Model argument | Missing `--model`, empty `--model ""`, and `--model ../x` exit 2. | A fault reaches the fetch |
 | Served-file parse | Only `opencode-go/<id>` lines count. Blank lines and CRLF are tolerated. Lines of other providers are ignored. | A substring or loose match |
 | Model-call gate | A wrapper `preflight && stub_model` leaves no stub marker on exit 2 and a marker on exit 0. | The exit code does not gate |
@@ -402,7 +412,7 @@ Task 4.1 holds no `grade.sh` case. Task 4.3 holds every `grade.sh` case.
 
 | Case | Expected | Fails when |
 |---|---|---|
-| Derivation | `counts.live` equals the chat entries of the fixture (the test filters `type === "chat"` over the parsed raw body). `excluded.unpriced` holds chat ids with invalid prices. `excluded.gone` holds table ids absent from `live`. `excluded.unservable` holds `live` ids absent from the served file. The arrays sort in byte order. | Decision rows count as live |
+| Derivation | `counts.live` equals chat entries. Derive `excluded.unpriced` from raw chat rows with invalid prices, not from `rejected`. Include chat rows rejected for `cache: null` or `overrides: null`; exclude rows with unknown types. `excluded.gone` holds table ids absent from `live`. `excluded.unservable` holds `live` ids absent from the served file. The arrays sort in byte order. | Decision or unknown-type rows count as live; rejected chat rows disappear from `unpriced` |
 | Output fields | `counts.live`, `counts.candidates`, `counts.eligible`, `counts.untested`, `excluded.unpriced`, `excluded.gone`, `excluded.unservable`, and `excluded.this_week` exist. | A field disappears |
 | Old flag | `--catalog` alone exits non-zero with a fault line. A missing `--public-catalog` exits non-zero. | The old flag still works |
 | Table-less id | A live priced chat id with no table row is never selected. | A selection without a policy row |
@@ -449,6 +459,7 @@ If a case cannot run behind the fake Podman, Red records the reason and adds an
 | Case | Expected | Fails when |
 |---|---|---|
 | Snapshot cost | Hand-computed `usd` for named usage: input and output at the fixture prices; cache read; rounding to six decimals (5 input tokens at `0.15` give `0.000001`). | Wrong scale or rounding |
+| Inherited object keys | Absent snapshot model ids `toString` and `constructor` return an unmapped result. | An inherited function causes a `TypeError` |
 | Tier boundary | Input + cache read + cache write equal to the threshold uses base rates. Threshold plus one uses tier rates. | `>=` instead of `>` |
 | Monthly percent | `monthly_pct` is `null` for a null or zero monthly value. A positive value gives the hand-computed number. | `null` becomes zero |
 | No fallback | A model in the frozen table and absent from the snapshot is `unmapped: true`. | A table fallback |

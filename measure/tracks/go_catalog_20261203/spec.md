@@ -74,9 +74,13 @@ fields remain separate from run eligibility.
 - Reject only the affected model for a malformed item or invalid price, TTL,
   or override.
   Log `go-catalog: rejecting model=<id> reason=<reason>` and normalize other
-  valid models. Use `id=<unknown>` when the item has no string id.
+  valid models. Use `id=<unknown>` when the item has no string id. JSON-quote
+  ids outside `[A-Za-z0-9._-]` in log lines.
 - A missing input or output price is invalid. A missing cache-read or
   cache-write price maps to zero.
+- Accept price zero. Require each positive price to be between `1e-300` and
+  `1e6` USD per million tokens, inclusive. Reject a nonzero JSON number that
+  underflows to zero during parsing.
 - Preserve all response fields in the raw snapshot, including fields that
   pricing does not use.
 
@@ -181,6 +185,9 @@ fields remain separate from run eligibility.
 - `recostUsage(usage: TokenUsage, model: string | undefined, loaded: RecostInput): GoCost`
   treats an omitted `source` as `"legacy"`. Snapshot prices never fall back to
   the frozen table.
+- For `GoRunPricing`, resolve an exact model id or an id without the
+  `opencode-go/` prefix with `Object.hasOwn`. Do not read `pricing.aliases`.
+  Keep alias resolution for legacy `GoPricing`.
 - `buildScoreRecord` in `harness/score.ts` reads an existing
   `input.artifacts/score.json` before writing. It carries the prior `go` block
   into the new score when the run is legacy.
@@ -222,6 +229,7 @@ fields remain separate from run eligibility.
 - The CLI returns `GO_RUN_PREFLIGHT_ERROR` with exit code 2 before any model
   call if the fetch, requested-model validation, eligibility check, or snapshot
   write fails.
+- The public catalog fetch uses a 10-second timeout for each attempt.
 - `batch.sh` adds no fetch of its own. Its Go runs use the `run.sh` preflight.
 - Automatic batch list selection reads
   `reports/go-public-catalog-<week>.json` and
@@ -231,13 +239,18 @@ fields remain separate from run eligibility.
   `--public-catalog reports/go-public-catalog-<week>.json`. The file holds the
   snapshot envelope with `url`, `fetched_at`, `sha256`, and `raw_body`.
   `daily-pick.ts` derives `live` from all public chat ids, `unpriced` from
-  chat ids without valid prices, `gone` from table ids absent from `live`, and
+  raw chat rows without valid prices, not from `rejected`. Ignore rows with
+  unknown types when deriving `unpriced`. Include chat rows rejected for
+  `cache: null` or `overrides: null` in `unpriced`. Derive `gone` from table
+  ids absent from `live`, and
   `unservable` from `live` ids absent from the served list. Keep the output
   fields `counts.live`, `counts.candidates`, `counts.eligible`,
   `counts.untested`, and `excluded.unpriced`, `excluded.gone`,
   `excluded.unservable`, and `excluded.this_week`.
   Set `counts.live` to `live.length`; retain the existing calculations for
   candidates, eligible, and untested.
+- Use `Object.hasOwn` for eligibility and recost lookups in `models`. An absent
+  id such as `toString` or `constructor` is not a priced model.
 - `cron-daily.sh` replaces its catalog-fetch step with
   `npx tsx go-catalog.ts public-list --output <path>`. This command fetches
   the public catalog and writes the envelope to
@@ -311,6 +324,10 @@ fields remain separate from run eligibility.
   cache-write TTL ordering, matching context overrides, ignored fields, and
   invalid payloads.
 - Run eligibility checks both catalogs before a model starts.
+- Price zero remains valid. Reject positive prices below `1e-300` or above
+  `1e6` USD per million tokens, including nonzero lexemes that underflow to zero.
+- Eligibility and recost treat absent ids such as `toString` and `constructor`
+  as absent model keys.
 - With no snapshot and no prior Go block, `model_ref` values that start with
   `opencode-go/` fail with `GO_SNAPSHOT_REQUIRED` and exit code 4.
 - With no snapshot and no prior score file, other model references get an

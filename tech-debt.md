@@ -560,3 +560,12 @@ Source: `measure/runs/go_catalog_20261203/review-a-e4e2431.json`, `review-b-e4e2
 - RA-12: a non-object `go` value maps to null monthly usage without rejection. Reject malformed `go` values.
 - RC-9: `logId` leaves U+2028, U+2029, U+0085, and DEL unescaped. Escape these characters in log ids.
 - RC-2/RC-7: rejection reasons collapse distinct row faults, and one envelope message covers several envelope faults. Distinguish those faults and wrap `response.text()` failures with a catalog-specific error.
+
+## 2026-12-04 — Go catalog adversarial hardening
+
+Source: `measure/runs/go_catalog_20261203/adversarial-b7e9755.json`.
+
+- ADV-1: model lookup can read inherited keys such as `toString` and `constructor`. Use `Object.hasOwn` in eligibility (plan task 4.2) and recost (plan task 4.4).
+- ADV-2: large prices can overflow recost, and a nonzero price can underflow to zero. Enforce the price bounds and reject underflow in plan task 4.2.
+- ADV-3: rejected chat rows can disappear from `excluded.unpriced`. Derive that field from raw chat rows in plan task 4.2.
+- ADV-4: a stalled public catalog fetch can wait without a bound. Apply the 10-second per-attempt timeout in plan task 4.2.
