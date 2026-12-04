@@ -1,0 +1,9 @@
+ONE_FETCHER
+harness/go-cost.ts:289:    (url) => fetchImpl(url, { headers: { authorization: `Bearer ${token}` } }),
+harness/go-cost.ts:344:  const response = await fetchWithCatalogRetry((url) => withTimeout((signal) => fetchImpl(url, { signal })), delaysSeconds);
+NO_BATCH_FETCH
+NO_OLD_CATALOG_FLAG
+FROZEN_PRICING
+ok
+PKG_SAME
+ok

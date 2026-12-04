@@ -257,7 +257,7 @@ TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.s
   Add `harness/tests/meta/go-catalog-run-wiring.test.ts`. Its run-wiring case
   confirms the preflight call follows the run-directory reset and precedes
   `run_agent_container`. Owner role: mid-red.
-- [~] 4.2 Green: Export
+- [x] 4.2 Green: Export `3913308`
   `checkRunEligibility(modelId: string, catalog: NormalizedGoCatalog,
   servedIds: Set<string>): EligibilityResult`. Wire the preflight CLI into
   `harness/run.sh` after the run-directory reset near line 1138 and before
@@ -298,6 +298,21 @@ TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.s
   served-list path as `--served <path>`.
   Add no second catalog request. `batch.sh` uses only the per-run `run.sh`
   preflight. Owner role: jr-green.
+  Result: The Red state was confirmed with the product files stashed. The
+  eligibility, run-wiring, regression, and `run.sh` driver tests, the strict
+  tsc command, the static guards, and both logic gates passed. The schedule
+  set fails only titles of the base set. The schedule-tests fixtures now use
+  a snapshot envelope (`harness/schedule-tests/public-catalog-fixture.ts`).
+  The seam variables are `BENCH_GO_SERVED_FILE` and
+  `BENCH_GO_PUBLIC_CATALOG`. Logs:
+  `measure/runs/go_catalog_20261203/green-redstate-4.2.log`,
+  `measure/runs/go_catalog_20261203/green-files-4.2.log`,
+  `measure/runs/go_catalog_20261203/green-schedule-4.2.log`,
+  `measure/runs/go_catalog_20261203/green-guards-4.2.log`,
+  `measure/runs/go_catalog_20261203/green-tsc-4.2.log`,
+  `measure/runs/go_catalog_20261203/green-gate-default-4.2.log`,
+  `measure/runs/go_catalog_20261203/green-gate-change-4.2.log`, and
+  `measure/runs/go_catalog_20261203/green-ae8187c.log`.
 - [ ] 4.3 Red: Add
   `harness/tests/meta/score-run-snapshot.test.ts` and
   `harness/tests/meta/go-pricing-legacy-consumers.test.ts`.

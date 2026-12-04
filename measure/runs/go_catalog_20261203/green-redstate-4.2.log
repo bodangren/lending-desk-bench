@@ -1,0 +1,456 @@
+RED STATE (stashed product files): git status clean of product files
+
+ RUN  v5.1.2 /home/daniebo/Desktop/lending-desk-bench/harness
+
+ ❯ tests/meta/go-catalog-eligibility.test.ts (35 tests | 33 failed) 14340ms
+   ❯ checkRunEligibility (12)
+     × accepts a priced chat model that both catalogs hold 7ms
+     × accepts the opencode-go/ prefixed id 1ms
+     × accepts a zero-price free model 1ms
+     × rejects an id that only the served list holds 0ms
+     × rejects a model the public catalog rejected for a bad price 1ms
+     × rejects a priced model that the served list does not hold 0ms
+     × gives the absent, rejected, and unserved reasons different text 0ms
+     × never prices a decision or embedding id 0ms
+     × rejects every model against an empty served set 0ms
+     × matches ids exactly and never by substring 0ms
+     × treats the absent ids toString and constructor as absent models 0ms
+     × keeps a valid model eligible when an unrelated model has a bad price 1ms
+   ❯ price lexeme bounds (3)
+     × rejects the overflow lexeme 1e308 2ms
+     × rejects the underflow lexeme 1e-400 0ms
+     ✓ accepts the boundary lexemes 1e-300 and 1e6 and zero 1ms
+   ❯ go-catalog.ts preflight CLI (13)
+     × fetches once, writes one snapshot, and gates the model call on success 733ms
+     × exits 2 with GO_RUN_PREFLIGHT_ERROR for HTTP 404 and never writes a snapshot 591ms
+     × exits 2 with GO_RUN_PREFLIGHT_ERROR for a malformed envelope and never writes a snapshot 659ms
+     × exits 2 with GO_RUN_PREFLIGHT_ERROR for an empty list and never writes a snapshot 611ms
+     × exits 2 with GO_RUN_PREFLIGHT_ERROR for a requested model that is absent and never writes a snapshot 602ms
+     × exits 2 with GO_RUN_PREFLIGHT_ERROR for a requested model with a bad price and never writes a snapshot 707ms
+     × exits 2 with GO_RUN_PREFLIGHT_ERROR for a requested model that is unserved and never writes a snapshot 608ms
+     × exits 2 with GO_RUN_PREFLIGHT_ERROR for a served file that is missing and never writes a snapshot 608ms
+     × exits 2 with GO_RUN_PREFLIGHT_ERROR for a served file that is empty and never writes a snapshot 604ms
+     × exits 2 with GO_RUN_PREFLIGHT_ERROR for a served file with only other-provider lines and never writes a snapshot 682ms
+     × exits 2 with GO_RUN_PREFLIGHT_ERROR for a snapshot write failure and never writes a snapshot 669ms
+     × rejects a missing, empty, or path-traversal model argument with exit 2 605ms
+     × aborts a never-resolving fetch and never starts the model 645ms
+   ❯ go-catalog.ts public-list CLI (4)
+     × writes the envelope with the stub body and no credential 636ms
+     × exits non-zero for HTTP 404, keeps a prior output file, and leaves no file on a first run 652ms
+     × exits non-zero for a malformed envelope, keeps a prior output file, and leaves no file on a first run 705ms
+     × exits non-zero for an empty list, keeps a prior output file, and leaves no file on a first run 707ms
+   ❯ daily-pick.ts --public-catalog (3)
+     × derives live, unpriced, gone, and unservable from the raw rows and keeps the output fields 1119ms
+     × rejects the old --catalog flag with a fault 1088ms
+     ✓ exits non-zero when --public-catalog is missing 1092ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 33 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/meta/go-catalog-eligibility.test.ts > checkRunEligibility > accepts a priced chat model that both catalogs hold
+AssertionError: harness/go-catalog.ts does not export checkRunEligibility: expected 'undefined' to be 'function' // Object.is equality
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ loadEligibility tests/meta/go-catalog-eligibility.test.ts:40:103
+     38| async function loadEligibility(): Promise<NonNullable<CatalogModule["c…
+     39|   const mod = (await import("../../go-catalog")) as unknown as Catalog…
+     40|   expect(typeof mod.checkRunEligibility, "harness/go-catalog.ts does n…
+       |                                                                                                       ^
+     41|   return mod.checkRunEligibility!;
+     42| }
+ ❯ tests/meta/go-catalog-eligibility.test.ts:72:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/24]⎯
+
+ FAIL  tests/meta/go-catalog-eligibility.test.ts > checkRunEligibility > accepts the opencode-go/ prefixed id
+AssertionError: harness/go-catalog.ts does not export checkRunEligibility: expected 'undefined' to be 'function' // Object.is equality
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ loadEligibility tests/meta/go-catalog-eligibility.test.ts:40:103
+     38| async function loadEligibility(): Promise<NonNullable<CatalogModule["c…
+     39|   const mod = (await import("../../go-catalog")) as unknown as Catalog…
+     40|   expect(typeof mod.checkRunEligibility, "harness/go-catalog.ts does n…
+       |                                                                                                       ^
+     41|   return mod.checkRunEligibility!;
+     42| }
+ ❯ tests/meta/go-catalog-eligibility.test.ts:77:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/24]⎯
+
+ FAIL  tests/meta/go-catalog-eligibility.test.ts > checkRunEligibility > accepts a zero-price free model
+AssertionError: harness/go-catalog.ts does not export checkRunEligibility: expected 'undefined' to be 'function' // Object.is equality
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ loadEligibility tests/meta/go-catalog-eligibility.test.ts:40:103
+     38| async function loadEligibility(): Promise<NonNullable<CatalogModule["c…
+     39|   const mod = (await import("../../go-catalog")) as unknown as Catalog…
+     40|   expect(typeof mod.checkRunEligibility, "harness/go-catalog.ts does n…
+       |                                                                                                       ^
+     41|   return mod.checkRunEligibility!;
+     42| }
+ ❯ tests/meta/go-catalog-eligibility.test.ts:82:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/24]⎯
+
+ FAIL  tests/meta/go-catalog-eligibility.test.ts > checkRunEligibility > rejects an id that only the served list holds
+AssertionError: harness/go-catalog.ts does not export checkRunEligibility: expected 'undefined' to be 'function' // Object.is equality
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ loadEligibility tests/meta/go-catalog-eligibility.test.ts:40:103
+     38| async function loadEligibility(): Promise<NonNullable<CatalogModule["c…
+     39|   const mod = (await import("../../go-catalog")) as unknown as Catalog…
+     40|   expect(typeof mod.checkRunEligibility, "harness/go-catalog.ts does n…
+       |                                                                                                       ^
+     41|   return mod.checkRunEligibility!;
+     42| }
+ ❯ tests/meta/go-catalog-eligibility.test.ts:87:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/24]⎯
+
+ FAIL  tests/meta/go-catalog-eligibility.test.ts > checkRunEligibility > rejects a model the public catalog rejected for a bad price
+AssertionError: harness/go-catalog.ts does not export checkRunEligibility: expected 'undefined' to be 'function' // Object.is equality
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ loadEligibility tests/meta/go-catalog-eligibility.test.ts:40:103
+     38| async function loadEligibility(): Promise<NonNullable<CatalogModule["c…
+     39|   const mod = (await import("../../go-catalog")) as unknown as Catalog…
+     40|   expect(typeof mod.checkRunEligibility, "harness/go-catalog.ts does n…
+       |                                                                                                       ^
+     41|   return mod.checkRunEligibility!;
+     42| }
+ ❯ tests/meta/go-catalog-eligibility.test.ts:95:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/24]⎯
+
+ FAIL  tests/meta/go-catalog-eligibility.test.ts > checkRunEligibility > rejects a priced model that the served list does not hold
+AssertionError: harness/go-catalog.ts does not export checkRunEligibility: expected 'undefined' to be 'function' // Object.is equality
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ loadEligibility tests/meta/go-catalog-eligibility.test.ts:40:103
+     38| async function loadEligibility(): Promise<NonNullable<CatalogModule["c…
+     39|   const mod = (await import("../../go-catalog")) as unknown as Catalog…
+     40|   expect(typeof mod.checkRunEligibility, "harness/go-catalog.ts does n…
+       |                                                                                                       ^
+     41|   return mod.checkRunEligibility!;
+     42| }
+ ❯ tests/meta/go-catalog-eligibility.test.ts:107:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/24]⎯
+
+ FAIL  tests/meta/go-catalog-eligibility.test.ts > checkRunEligibility > gives the absent, rejected, and unserved reasons different text
+AssertionError: harness/go-catalog.ts does not export checkRunEligibility: expected 'undefined' to be 'function' // Object.is equality
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ loadEligibility tests/meta/go-catalog-eligibility.test.ts:40:103
+     38| async function loadEligibility(): Promise<NonNullable<CatalogModule["c…
+     39|   const mod = (await import("../../go-catalog")) as unknown as Catalog…
+     40|   expect(typeof mod.checkRunEligibility, "harness/go-catalog.ts does n…
+       |                                                                                                       ^
+     41|   return mod.checkRunEligibility!;
+     42| }
+ ❯ tests/meta/go-catalog-eligibility.test.ts:114:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/24]⎯
+
+ FAIL  tests/meta/go-catalog-eligibility.test.ts > checkRunEligibility > never prices a decision or embedding id
+AssertionError: harness/go-catalog.ts does not export checkRunEligibility: expected 'undefined' to be 'function' // Object.is equality
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ loadEligibility tests/meta/go-catalog-eligibility.test.ts:40:103
+     38| async function loadEligibility(): Promise<NonNullable<CatalogModule["c…
+     39|   const mod = (await import("../../go-catalog")) as unknown as Catalog…
+     40|   expect(typeof mod.checkRunEligibility, "harness/go-catalog.ts does n…
+       |                                                                                                       ^
+     41|   return mod.checkRunEligibility!;
+     42| }
+ ❯ tests/meta/go-catalog-eligibility.test.ts:130:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/24]⎯
+
+ FAIL  tests/meta/go-catalog-eligibility.test.ts > checkRunEligibility > rejects every model against an empty served set
+AssertionError: harness/go-catalog.ts does not export checkRunEligibility: expected 'undefined' to be 'function' // Object.is equality
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ loadEligibility tests/meta/go-catalog-eligibility.test.ts:40:103
+     38| async function loadEligibility(): Promise<NonNullable<CatalogModule["c…
+     39|   const mod = (await import("../../go-catalog")) as unknown as Catalog…
+     40|   expect(typeof mod.checkRunEligibility, "harness/go-catalog.ts does n…
+       |                                                                                                       ^
+     41|   return mod.checkRunEligibility!;
+     42| }
+ ❯ tests/meta/go-catalog-eligibility.test.ts:136:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/24]⎯
+
+ FAIL  tests/meta/go-catalog-eligibility.test.ts > checkRunEligibility > matches ids exactly and never by substring
+AssertionError: harness/go-catalog.ts does not export checkRunEligibility: expected 'undefined' to be 'function' // Object.is equality
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ loadEligibility tests/meta/go-catalog-eligibility.test.ts:40:103
+     38| async function loadEligibility(): Promise<NonNullable<CatalogModule["c…
+     39|   const mod = (await import("../../go-catalog")) as unknown as Catalog…
+     40|   expect(typeof mod.checkRunEligibility, "harness/go-catalog.ts does n…
+       |                                                                                                       ^
+     41|   return mod.checkRunEligibility!;
+     42| }
+ ❯ tests/meta/go-catalog-eligibility.test.ts:145:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/24]⎯
+
+ FAIL  tests/meta/go-catalog-eligibility.test.ts > checkRunEligibility > treats the absent ids toString and constructor as absent models
+AssertionError: harness/go-catalog.ts does not export checkRunEligibility: expected 'undefined' to be 'function' // Object.is equality
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ loadEligibility tests/meta/go-catalog-eligibility.test.ts:40:103
+     38| async function loadEligibility(): Promise<NonNullable<CatalogModule["c…
+     39|   const mod = (await import("../../go-catalog")) as unknown as Catalog…
+     40|   expect(typeof mod.checkRunEligibility, "harness/go-catalog.ts does n…
+       |                                                                                                       ^
+     41|   return mod.checkRunEligibility!;
+     42| }
+ ❯ tests/meta/go-catalog-eligibility.test.ts:152:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/24]⎯
+
+ FAIL  tests/meta/go-catalog-eligibility.test.ts > checkRunEligibility > keeps a valid model eligible when an unrelated model has a bad price
+AssertionError: harness/go-catalog.ts does not export checkRunEligibility: expected 'undefined' to be 'function' // Object.is equality
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ loadEligibility tests/meta/go-catalog-eligibility.test.ts:40:103
+     38| async function loadEligibility(): Promise<NonNullable<CatalogModule["c…
+     39|   const mod = (await import("../../go-catalog")) as unknown as Catalog…
+     40|   expect(typeof mod.checkRunEligibility, "harness/go-catalog.ts does n…
+       |                                                                                                       ^
+     41|   return mod.checkRunEligibility!;
+     42| }
+ ❯ tests/meta/go-catalog-eligibility.test.ts:161:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/24]⎯
+
+ FAIL  tests/meta/go-catalog-eligibility.test.ts > price lexeme bounds > rejects the overflow lexeme 1e308
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ tests/meta/go-catalog-eligibility.test.ts:188:65
+    186|     const body = bodyWithLexeme('"price":0.15', '"price":1e308');
+    187|     const { result } = captureErrors(() => parsePublicCatalog(body));
+    188|     expect(Object.hasOwn(result.models, "deepseek-v4.1-flash")).toBe(f…
+       |                                                                 ^
+    189|     expect(result.rejected.map((row) => row.id)).toContain("deepseek-v…
+    190|     expect(rejectReason(body, "deepseek-v4.1-flash")!.length).toBeGrea…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/24]⎯
+
+ FAIL  tests/meta/go-catalog-eligibility.test.ts > price lexeme bounds > rejects the underflow lexeme 1e-400
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ tests/meta/go-catalog-eligibility.test.ts:196:65
+    194|     const body = bodyWithLexeme('"price":0.15', '"price":1e-400');
+    195|     const { result } = captureErrors(() => parsePublicCatalog(body));
+    196|     expect(Object.hasOwn(result.models, "deepseek-v4.1-flash")).toBe(f…
+       |                                                                 ^
+    197|     expect(result.rejected.map((row) => row.id)).toContain("deepseek-v…
+    198|     expect(rejectReason(body, "deepseek-v4.1-flash")!.length).toBeGrea…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/24]⎯
+
+ FAIL  tests/meta/go-catalog-eligibility.test.ts > go-catalog.ts preflight CLI > fetches once, writes one snapshot, and gates the model call on success
+AssertionError: expected [] to have a length of 1 but got +0
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ tests/meta/go-catalog-eligibility.test.ts:235:21
+    233|       expect(result.status, `stderr: ${result.stderr.slice(-400)}`).to…
+    234|       const calls = readFetchLog(fetchLog);
+    235|       expect(calls).toHaveLength(1);
+       |                     ^
+    236|       expect(calls[0].url).toBe(GO_CATALOG_URL);
+    237|       expect(calls[0].auth).toBe(false);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/24]⎯
+
+ FAIL  tests/meta/go-catalog-eligibility.test.ts > go-catalog.ts preflight CLI > exits 2 with GO_RUN_PREFLIGHT_ERROR for HTTP 404 and never writes a snapshot
+ FAIL  tests/meta/go-catalog-eligibility.test.ts > go-catalog.ts preflight CLI > exits 2 with GO_RUN_PREFLIGHT_ERROR for a malformed envelope and never writes a snapshot
+ FAIL  tests/meta/go-catalog-eligibility.test.ts > go-catalog.ts preflight CLI > exits 2 with GO_RUN_PREFLIGHT_ERROR for an empty list and never writes a snapshot
+ FAIL  tests/meta/go-catalog-eligibility.test.ts > go-catalog.ts preflight CLI > exits 2 with GO_RUN_PREFLIGHT_ERROR for a requested model that is absent and never writes a snapshot
+ FAIL  tests/meta/go-catalog-eligibility.test.ts > go-catalog.ts preflight CLI > exits 2 with GO_RUN_PREFLIGHT_ERROR for a requested model with a bad price and never writes a snapshot
+ FAIL  tests/meta/go-catalog-eligibility.test.ts > go-catalog.ts preflight CLI > exits 2 with GO_RUN_PREFLIGHT_ERROR for a requested model that is unserved and never writes a snapshot
+ FAIL  tests/meta/go-catalog-eligibility.test.ts > go-catalog.ts preflight CLI > exits 2 with GO_RUN_PREFLIGHT_ERROR for a served file that is missing and never writes a snapshot
+ FAIL  tests/meta/go-catalog-eligibility.test.ts > go-catalog.ts preflight CLI > exits 2 with GO_RUN_PREFLIGHT_ERROR for a served file that is empty and never writes a snapshot
+ FAIL  tests/meta/go-catalog-eligibility.test.ts > go-catalog.ts preflight CLI > exits 2 with GO_RUN_PREFLIGHT_ERROR for a served file with only other-provider lines and never writes a snapshot
+ FAIL  tests/meta/go-catalog-eligibility.test.ts > go-catalog.ts preflight CLI > exits 2 with GO_RUN_PREFLIGHT_ERROR for a snapshot write failure and never writes a snapshot
+AssertionError: stderr:  stdout: : expected +0 to be 2 // Object.is equality
+
+- Expected
++ Received
+
+- 2
++ 0
+
+ ❯ tests/meta/go-catalog-eligibility.test.ts:306:108
+    304|         const fetchLog = join(dir, "fetch.log");
+    305|         const result = spawnGoCli(args, { home: dir, fetchMode, fetchB…
+    306|         expect(result.status, `stderr: ${result.stderr.slice(-400)} st…
+       |                                                                                                            ^
+    307|         expect(result.stderr + result.stdout).toContain("GO_RUN_PREFLI…
+    308|         const runDir = args[args.indexOf("--run-dir") + 1];
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/24]⎯
+
+ FAIL  tests/meta/go-catalog-eligibility.test.ts > go-catalog.ts preflight CLI > rejects a missing, empty, or path-traversal model argument with exit 2
+AssertionError: missing --model must exit 2: : expected +0 to be 2 // Object.is equality
+
+- Expected
++ Received
+
+- 2
++ 0
+
+ ❯ tests/meta/go-catalog-eligibility.test.ts:339:85
+    337|       for (const [label, args] of cases) {
+    338|         const result = spawnGoCli(args, { home: dir });
+    339|         expect(result.status, `${label} must exit 2: ${result.stderr.s…
+       |                                                                                     ^
+    340|         expect(result.stderr + result.stdout).toContain("GO_RUN_PREFLI…
+    341|       }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/24]⎯
+
+ FAIL  tests/meta/go-catalog-eligibility.test.ts > go-catalog.ts preflight CLI > aborts a never-resolving fetch and never starts the model
+AssertionError: a hanging fetch must not exit 0: expected +0 to be 2 // Object.is equality
+
+- Expected
++ Received
+
+- 2
++ 0
+
+ ❯ tests/meta/go-catalog-eligibility.test.ts:357:64
+    355|         `npx tsx go-catalog.ts preflight --model deepseek-v4.1-flash -…
+    356|       ], { cwd: HARNESS, env: cliEnv({ home: dir, fetchMode: "hang", f…
+    357|       expect(result.status, "a hanging fetch must not exit 0").toBe(2);
+       |                                                                ^
+    358|       expect(result.stderr + result.stdout).toContain("GO_RUN_PREFLIGH…
+    359|       expect(existsSync(marker), "the model must not start behind a ha…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/24]⎯
+
+ FAIL  tests/meta/go-catalog-eligibility.test.ts > go-catalog.ts public-list CLI > writes the envelope with the stub body and no credential
+Error: ENOENT: no such file or directory, open '/tmp/pg-green/go-eligibility-FtuDRl/out.json'
+ ❯ tests/meta/go-catalog-eligibility.test.ts:375:35
+    373|       const result = spawnGoCli(["public-list", "--output", output], {…
+    374|       expect(result.status, `stderr: ${result.stderr.slice(-400)}`).to…
+    375|       const envelope = JSON.parse(readFileSync(output, "utf8")) as Rec…
+       |                                   ^
+    376|       expect(Object.keys(envelope).sort()).toEqual(["fetched_at", "raw…
+    377|       expect(envelope.raw_body).toBe(RUN_CATALOG_BODY);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/24]⎯
+
+ FAIL  tests/meta/go-catalog-eligibility.test.ts > go-catalog.ts public-list CLI > exits non-zero for HTTP 404, keeps a prior output file, and leaves no file on a first run
+AssertionError: HTTP 404 must fail: expected +0 not to be +0 // Object.is equality
+ ❯ tests/meta/go-catalog-eligibility.test.ts:400:57
+    398|         writeFileSync(prior, '{"prior": true}\n');
+    399|         const failed = spawnGoCli(["public-list", "--output", prior], …
+    400|         expect(failed.status, `${label} must fail`).not.toBe(0);
+       |                                                         ^
+    401|         expect(readFileSync(prior, "utf8"), "a prior output file must …
+    402|         const fresh = join(dir, "fresh.json");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[20/24]⎯
+
+ FAIL  tests/meta/go-catalog-eligibility.test.ts > go-catalog.ts public-list CLI > exits non-zero for a malformed envelope, keeps a prior output file, and leaves no file on a first run
+AssertionError: a malformed envelope must fail: expected +0 not to be +0 // Object.is equality
+ ❯ tests/meta/go-catalog-eligibility.test.ts:400:57
+    398|         writeFileSync(prior, '{"prior": true}\n');
+    399|         const failed = spawnGoCli(["public-list", "--output", prior], …
+    400|         expect(failed.status, `${label} must fail`).not.toBe(0);
+       |                                                         ^
+    401|         expect(readFileSync(prior, "utf8"), "a prior output file must …
+    402|         const fresh = join(dir, "fresh.json");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[21/24]⎯
+
+ FAIL  tests/meta/go-catalog-eligibility.test.ts > go-catalog.ts public-list CLI > exits non-zero for an empty list, keeps a prior output file, and leaves no file on a first run
+AssertionError: an empty list must fail: expected +0 not to be +0 // Object.is equality
+ ❯ tests/meta/go-catalog-eligibility.test.ts:400:57
+    398|         writeFileSync(prior, '{"prior": true}\n');
+    399|         const failed = spawnGoCli(["public-list", "--output", prior], …
+    400|         expect(failed.status, `${label} must fail`).not.toBe(0);
+       |                                                         ^
+    401|         expect(readFileSync(prior, "utf8"), "a prior output file must …
+    402|         const fresh = join(dir, "fresh.json");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22/24]⎯
+
+ FAIL  tests/meta/go-catalog-eligibility.test.ts > daily-pick.ts --public-catalog > derives live, unpriced, gone, and unservable from the raw rows and keeps the output fields
+AssertionError: exit 2: daily-pick: unknown argument --public-catalog
+: expected [ +0, 3 ] to include 2
+ ❯ tests/meta/go-catalog-eligibility.test.ts:461:77
+    459|         dir,
+    460|       );
+    461|       expect([0, 3], `exit ${result.status}: ${result.stderr.slice(-40…
+       |                                                                             ^
+    462|       const output = JSON.parse(result.stdout) as {
+    463|         counts: Record<string, unknown>;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[23/24]⎯
+
+ FAIL  tests/meta/go-catalog-eligibility.test.ts > daily-pick.ts --public-catalog > rejects the old --catalog flag with a fault
+AssertionError: the old --catalog flag must not work: expected +0 not to be +0 // Object.is equality
+ ❯ tests/meta/go-catalog-eligibility.test.ts:491:73
+    489|       const oldCatalog = writeTempFile(dir, "old-catalog.json", JSON.s…
+    490|       const result = spawnPick(["--catalog", oldCatalog, "--served", s…
+    491|       expect(result.status, "the old --catalog flag must not work").no…
+       |                                                                         ^
+    492|       expect(result.stderr).toMatch(/daily-pick: /);
+    493|     } finally {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[24/24]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  33 failed | 2 passed (35)
+   Start at  23:50:55
+   Duration  14.47s (tests 100%)
+
+JSON report written to /home/daniebo/Desktop/lending-desk-bench/harness/results.json
+RED_EXIT=1

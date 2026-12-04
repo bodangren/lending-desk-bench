@@ -1,0 +1,51 @@
+== tests/meta/go-catalog-eligibility.test.ts
+ Test Files  1 passed (1)
+      Tests  35 passed (35)
+== tests/meta/go-catalog-run-wiring.test.ts
+ Test Files  1 passed (1)
+      Tests  6 passed (6)
+== tests/meta/go-catalog.test.ts
+ Test Files  1 passed (1)
+      Tests  58 passed (58)
+== tests/meta/go-catalog-adversarial.test.ts
+ Test Files  1 passed (1)
+      Tests  264 passed (264)
+== tests/meta/go-catalog-snapshot.test.ts
+ Test Files  1 passed (1)
+      Tests  33 passed (33)
+== tests/meta/go-catalog-snapshot-adversarial.test.ts
+ Test Files  1 passed (1)
+      Tests  75 passed (75)
+== tests/meta/go-cost.test.ts
+ Test Files  1 passed (1)
+      Tests  9 passed (9)
+== tests/meta/opencode-executor.test.ts
+ Test Files  1 passed (1)
+      Tests  21 passed (21)
+== tests/meta/opencode-fixture.test.ts
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+== tests/meta/skill-pins.test.ts
+ Test Files  1 passed (1)
+      Tests  24 passed (24)
+== tests/meta/arm-b-frozen-skills.test.ts
+ Test Files  1 passed (1)
+      Tests  11 passed (11)
+== tests/meta/executor-model-route.test.ts
+ Test Files  1 passed (1)
+      Tests  81 passed (81)
+== tests/meta/runner-safety.test.ts
+ Test Files  1 passed (1)
+      Tests  13 passed (13)
+== tests/meta/preflight-model-api.test.ts
+ Test Files  1 passed (1)
+      Tests  38 passed (38)
+== tests/meta/bench-incremental.test.ts
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+== schedule-tests/catalog-fetch-retry.test.ts
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+== schedule-tests/rescore-guard.test.ts
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
