@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "role": "measure-adversarial-testing",
+  "track": "go_catalog_20261203",
+  "phase": "Phase 4: Gate runs and price each score from its run",
+  "baseline_sha": "8ca15d6",
+  "phase_base_sha": "8ca15d6",
+  "role_base_sha": "3a131a2",
+  "audited_head_sha": "3a131a2",
+  "status": "pass",
+  "summary": "The Phase 4 run gate and the score cost path hold against the adversarial faults. The new file harness/tests/meta/go-catalog-phase4-adversarial.test.ts holds 48 passing tests and no ADV-DEFECT test. Six mutants of the phase code die in the new file. The served list, the preflight steps, the public-list writes, the fetch timeout, the cost rules of one run, the recost exits, the regrade exits, and the daily pick faults all fail closed. Five hardening items stay for tech-debt.md.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "ADV-8 [Nit] adversarial-testing: The 10-second public fetch timeout is reported as a network failure. harness/go-cost.ts:339 rejects with Go catalog attempt exceeded, and harness/go-cost.ts:308 logs every attempt as failed: network error. The final error is Go catalog network error. Rationale: the operator cannot tell a timeout from a network fault. The preflight still stops the run before the model starts.",
+    "ADV-9 [Nit] adversarial-testing: A negative token count gives a negative cost. harness/go-cost.ts:98 accepts any finite number and harness/go-cost.ts:144 sums the usage, so a usage of input -1000000 gives usd -0.45 and monthly_pct -0.45 with unmapped false. A corrupt session export can carry such a count. Rationale: the same trait holds in the legacy path before this track, so the phase does not change it.",
+    "ADV-10 [Nit] adversarial-testing: A Go route whose snapshot holds no chat row gets an unmapped go block and exit zero. The loader accepts the snapshot and the recost finds no model, so harness/go-catalog.ts:526 returns null cost fields. Rationale: the preflight at harness/go-catalog.ts:516 refuses to write such a snapshot, so only a hand-written or stale snapshot reaches this path.",
+    "ADV-11 [Nit] adversarial-testing: recost.sh counts a skipped score file as recosted. harness/recost.sh:44 prints the number of files whose recost returned zero, and the recost-score helper returns zero for a score file that is valid JSON but not an object. The summary then reads recosted 1 score.json files from the run snapshots for a file that was skipped. Rationale: the count line is operator text, not a cost.",
+    "ADV-12 [Nit] adversarial-testing: The preflight follows a symlinked run directory and writes the snapshot into the link target. The model lookup in the filter-runnable command also matches the provider by an exact string, so a batch line with a leading space keeps its Go row. Rationale: run.sh resets the run directory before the preflight and the batch lines come from the pricing table, so the exposure is low."
+  ],
+  "evidence": [
+    "Phase base 8ca15d6, role base and audited pre-test HEAD 3a131a2. The phase diff was read for harness/go-catalog.ts, harness/go-cost.ts, harness/score.ts, harness/grade.sh, harness/regrade-run.sh, harness/recost.sh, harness/rescore-doctor.sh, harness/daily-pick.ts, harness/run.sh, harness/batch.sh, and the schedule fixtures.",
+    "Test commit a683b7c adds only harness/tests/meta/go-catalog-phase4-adversarial.test.ts. No product file changed. The plan task 5.1 was marked in progress for the run and restored before the commit, so plan.md holds no change.",
+    "Focused heavy-run: Test Files 1 passed (1), Tests 48 passed (48). No skip and no failure. The change-track run of the same file reports Test Files 1 passed (1), Tests 48 passed (48).",
+    "Strict tsc on the new file exits 0 with no output.",
+    "Mutation check on a copy of the harness in /tmp/opencode/adv4/mut/harness. Six mutants die in the new file: the served parse with includes instead of startsWith, the model lookup with in instead of Object.hasOwn, the empty-catalog check removed, the two cost rules swapped, the recost exit without the largest code, and the regrade restore rule extended to exit 3.",
+    "Served-list cases cover a space, a semicolon, a quote, a backtick, a carriage return, a path, a case variant, a line of another provider, a line with the prefix in the middle, and the bare provider prefix. The exact id set is asserted and each hostile line leaves every model not runnable.",
+    "The preflight fault matrix covers nine bodies: a JSON array, null, a string, a number, a data field that is not an array, a body without data, a body whose object is not list, a body with no chat row, and a body with a repeated id. Each case asserts exit 2, the whole error line, no snapshot file, and no run directory.",
+    "The preflight filesystem cases cover a snapshot-named directory in the run directory, a run directory that is a symlink to a regular file, a run directory that is a symlink to a directory, a served file that is a directory, a missing or empty run directory and served file, and a prior snapshot that must keep its bytes.",
+    "The public-list cases cover a body that is not a catalog, an output path under a missing directory, and an output path that is a directory. The envelope case checks the four contract keys and an independent SHA256 over the raw body bytes.",
+    "The fetch timeout cases pass their own fetchImpl to fetchPublicCatalog with a 50 ms limit. A fetch that rejects after the timeout and a fetch that never resolves both abort with three attempts, and the late rejection never reaches the process as an unhandled rejection.",
+    "The cost-rule cases cover a prior score that is not JSON, a prior score that is a JSON array, a two-million-byte prior score, a model reference with a trailing space, an uppercase provider prefix, a prior go block, and a snapshot with no chat row. Each case asserts the error code, the exit code, and the unchanged prior bytes.",
+    "The recost cases cover a snapshot price of 0.15 USD with the snapshot hash, a Go route without a snapshot, a prior score without a go block off the Go route, one run that fails with 4 and another with 5, an invalid snapshot, two snapshot files, and an empty and an invalid score file.",
+    "The regrade cases cover a grade exit of 3 and of 127. Both keep the new artifacts, keep the copied snapshot, print no restore line, and return the same code.",
+    "The daily-pick cases cover a hostile served list, a public catalog file whose hash does not match, an empty served list, and a public catalog with no live chat model. The hostile list case asserts counts.live 7, counts.eligible 0, a null model, and the exact unservable array.",
+    "A5: the plan holds no all-checks-pass or PASS=N, FAIL=0 claim. The cited gate logs green-gate-default-4.4.log and green-gate-change-4.4.log hold Test Files 57 passed (57), Tests 1082 passed (1082), and GATE_EXIT=0.",
+    "A7: every log assertion compares whole lines. The preflight errors are compared to the exact expected line, the recost errors to the exact path line, and the daily-pick faults to one exact line. No assertion reads a negated or a partial line.",
+    "A4: the track holds no plan-marker consistency check, so the all-[~] fixture probe does not apply. The new file asserts positive evidence for every fault: an exit code, an error token, an exact error line, and the state of the run directory.",
+    "The Phase 4 plan heading holds no checkpoint line. The guard reports that Phase 5 starts while Phase 4 has no checkpoint. The orchestrator must run the Phase Completion Verification and Checkpointing Protocol for Phase 4.",
+    "No model call, no external fetch, and no real run happened. Every fetch ran through the fetch-stub.mjs preload, and every temp tree sat under the OS temp directory."
+  ],
+  "commands": [
+    "git rev-parse HEAD 3a131a2; git diff --name-only 8ca15d6 HEAD; git diff 8ca15d6 HEAD -- harness/recost.sh harness/rescore-doctor.sh harness/grade.sh harness/regrade-run.sh",
+    "TMPDIR=/tmp/pg-green heavy-run.sh -c \"cd harness && set -o pipefail && mkdir -p /tmp/pg-green && BENCH_META=1 npx vitest run tests/meta/go-catalog-phase4-adversarial.test.ts --maxWorkers=1\" -> Test Files 1 passed (1), Tests 48 passed (48), exit 0",
+    "TMPDIR=/tmp/pg-green heavy-run.sh -c \"cd harness && set -o pipefail && BENCH_META=1 BENCH_TRACK=change npx vitest run tests/meta/go-catalog-phase4-adversarial.test.ts --maxWorkers=1\" -> Test Files 1 passed (1), Tests 48 passed (48), exit 0",
+    "TMPDIR=/tmp/pg-green heavy-run.sh -c \"cd harness && set -o pipefail && npx tsc --noEmit --strict --target es2023 --module esnext --moduleResolution bundler --skipLibCheck --types node tests/meta/go-catalog-phase4-adversarial.test.ts\" -> exit 0, no output",
+    "bash /tmp/opencode/adv4/mutcheck.sh -> 6 mutants, 6 killed; log /tmp/opencode/adv4/mutants.txt",
+    "grep -nE 'all checks pass|PASS=[0-9]+.*FAIL=0' measure/tracks/go_catalog_20261203/plan.md -> no hit",
+    "grep -nE 'Test Files|Tests |GATE_EXIT' measure/runs/go_catalog_20261203/green-gate-default-4.4.log measure/runs/go_catalog_20261203/green-gate-change-4.4.log -> 57 passed (57), 1082 passed (1082), GATE_EXIT=0",
+    "git checkout -- measure/tracks/go_catalog_20261203/plan.md; git commit -m \"test(go_catalog): adversarial tests for the Phase 4 run gate and score cost\" -- harness/tests/meta/go-catalog-phase4-adversarial.test.ts -> a683b7c; git push origin main -> 3a131a2..a683b7c"
+  ],
+  "changed_files": [
+    "harness/tests/meta/go-catalog-phase4-adversarial.test.ts",
+    "measure/runs/go_catalog_20261203/adversarial-3a131a2.json",
+    "measure/runs/go_catalog_20261203/adversarial-3a131a2.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "minimax-cn-coding-plan/MiniMax-M3.1-Flash",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 4,
+      "evidence": "All 48 focused cases pass on 3a131a2 and every probed fault fails closed, but ADV-8 to ADV-12 leave hardening gaps in the timeout message, the negative usage, and the operator counts."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 5,
+      "evidence": "Six mutants of the phase code die in the new file, and each failure case asserts an exit code, an exact error line, and the state of the run directory."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 5,
+      "evidence": "git show --stat a683b7c lists only harness/tests/meta/go-catalog-phase4-adversarial.test.ts, and the mutation check ran on a copy under /tmp."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 5,
+      "evidence": "The focused run, the change-track run, and the strict tsc command each report a pass, and every finding names a file and a line."
+    }
+  ]
+}
