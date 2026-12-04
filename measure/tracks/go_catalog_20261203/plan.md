@@ -353,7 +353,7 @@ TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.s
   absent. Check `export-site-data.py` uses the newest snapshot's `url` and
   `fetched_at`, and uses frozen `source` and `retrieved` when no snapshot
   exists. Owner role: mid-red.
-- [ ] 4.4 Green: In `harness/score.ts`, let `buildScoreRecord` read the prior
+- [~] 4.4 Green: In `harness/score.ts`, let `buildScoreRecord` read the prior
   `input.artifacts/score.json` and carry its `go` block for a legacy regrade.
   Require a snapshot when the run has no snapshot, no prior Go block, and
   `model_ref` starts with `opencode-go/`. Use `Object.hasOwn` for model
