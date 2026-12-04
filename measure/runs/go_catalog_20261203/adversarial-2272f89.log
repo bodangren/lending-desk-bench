@@ -1,0 +1,12 @@
+MEASURE_AGENT_RESULT
+role: measure-adversarial-testing
+status: complete
+track: go_catalog_20261203
+phase: Phase 2: Store and resolve run snapshots
+commits: 084d5cb (test); audit artifact commit follows
+tests_run: heavy-run focused Vitest: 75 passed, exit 0; BENCH_TRACK=change regression: 117 passed, exit 0; strict tsc on both modules and new test: exit 0
+files_changed: harness/tests/meta/go-catalog-snapshot-adversarial.test.ts; measure/runs/go_catalog_20261203/adversarial-2272f89.json; measure/runs/go_catalog_20261203/adversarial-2272f89.log
+plan_updates: none; temporary task 3.1 marker restored before commit
+known_failures: none in the focused tests; ADV-5, ADV-6 and ADV-7 remain late debt
+handoff: Gate passes. No ADV-DEFECT test. Retain ADV-5 (early UTC years), ADV-6 (replacement failure after removal), and ADV-7 (single-writer contract) in tech-debt.md. RA-9 and RC-8 now have explicit permanent coverage for readdir, lstat, cause, root skips, and unchanged entries. The concurrent run left one complete snapshot; serialization remains unproved. Acceptance must rerun both full gates with 084d5cb. Phase base 3290024; role base and audited implementation HEAD 2272f89. No production edit, external fetch, or model call.
+END_MEASURE_AGENT_RESULT

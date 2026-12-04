@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "role": "measure-adversarial-testing",
+  "track": "go_catalog_20261203",
+  "phase": "Phase 2: Store and resolve run snapshots",
+  "baseline_sha": "329002492a3cd51e261d41f8b691352993b6d5f2",
+  "phase_base_sha": "329002492a3cd51e261d41f8b691352993b6d5f2",
+  "role_base_sha": "2272f89f29e37b67a2c003e6aa8f43c0d1d6d9fd",
+  "audited_head_sha": "2272f89f29e37b67a2c003e6aa8f43c0d1d6d9fd",
+  "status": "pass",
+  "summary": "The filesystem boundary tests pass on the audited implementation. The writer and loader reject nonregular candidates and preserve the typed inspection errors. No new implementation defect occurred.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "ADV-5 [Nit] adversarial-testing: The early UTC year boundary remains in tech-debt.md. This run did not change that calendar check.",
+    "ADV-6 [Nit] adversarial-testing: The partial temporary write test preserves the previous snapshot. The existing debt for a failure after removal and before replacement still applies.",
+    "ADV-7 [Nit] adversarial-testing: The writer has no interprocess lock. Two concurrent processes left one complete snapshot in each focused run. This does not prove serialization. Keep the single-writer contract or serialization work in tech-debt.md."
+  ],
+  "evidence": [
+    "Phase base: 329002492a3cd51e261d41f8b691352993b6d5f2. Role base and audited pre-test HEAD: 2272f89f29e37b67a2c003e6aa8f43c0d1d6d9fd. Test commit: 084d5cb6cdf1150072d6759b9a85e900cca2cd98.",
+    "The exact phase diff and the c1de026 and 9e865e2 diffs were reviewed. The writer and loader inspect file types before opening candidates. Inspection failures retain the original cause.",
+    "Focused heavy-run: Test Files 1 passed (1), Tests 75 passed (75), ADV_EXIT=0. All 59 prior tests and 16 new tests passed without skips. UID 1001 exercised the permission tests.",
+    "Change-track regression: Test Files 3 passed (3), Tests 117 passed (117), REGRESSION_EXIT=0. Strict tsc on the two product modules and a separate check with the new test both exit 0.",
+    "Symlink, dangling symlink, directory, and Unix socket cases at lines 255-323 reject both read and replacement. Each case checks the directory entries and the candidate contents or file type. The socket uses local IPC only, without an IP connection.",
+    "The hard link test at lines 293-305 loads a regular linked file and checks that replacement changes the candidate inode only. The independent file retains its original envelope. Cost changes from the original hash to the new price.",
+    "The 255-byte name case rejects a malformed name and replaces it with the dated file. The uppercase and mixed-case cases verify the exact lowercase glob contract and preserve unrelated files.",
+    "Permission tests at lines 346-369 cover modes 000, 0400, and 0100 on both functions. They check EACCES, scandir or lstat, and the entire restored directory. They explicitly skip root and Windows, and restore the mode in finally.",
+    "The disappearance tests at lines 371-403 remove only the test fixture between enumeration and the actual lstat call. They verify the real ENOENT cause identity, syscall, path, and unchanged unrelated file. The spy verifies that the product reaches the intended boundary.",
+    "The partial-write test at lines 413-433 writes a truncated temporary file and injects EIO. The test checks the actual call, exact prior bytes, no temporary file, and the valid prior hash. A separate test rejects truncated snapshot JSON.",
+    "Two child processes ran the real writer in the same temporary directory with different dates. Each observed run left one complete snapshot. The test verifies exact envelope bytes and model cost for the winner, or a typed duplicate error if both files remain. ADV-7 remains open because no lock was proved.",
+    "An initial harness attempt failed because an ESM namespace is immutable. The revised fault injection spies on the built-in object and synchronizes named exports. Every spy is restored in finally. The final tests pass and assert real calls.",
+    "RA-9 and RC-8: the new tests cover the missing readdir branch, retained cause, explicit root skips, and complete directory checks. The original Red file remains unchanged.",
+    "A4: the phase delivers no marker-consistency checker. The new tests assert exact entries, error classes, retained causes, original bytes, and independent prices. A7: no banned-term filter is delivered, and the frozen package exclusion list remains unchanged.",
+    "A5: the plan has no all-checks-pass or PASS=N/FAIL=0 text. Both last Green gate logs report Test Files 53 passed (53), Tests 998 passed (998), and GATE_EXIT=0. Acceptance must rerun full gates with the new tests.",
+    "Build graph: incremental update scanned 41 files and affected 15. The test update scanned 3 files and affected 1. recostUsage callers remain buildScoreRecord, main, and patchScoreGo. No production loadRunSnapshot caller appears yet. Checkpoint: no-report-warranted; no utility defect occurred.",
+    "git diff --check 3290024..HEAD passed. Pricing, package.json, product modules and plan remain unchanged by the test commit. Only the requested test file changed. No model call, external fetch, or real run occurred."
+  ],
+  "commands": [
+    "git rev-parse HEAD 3290024; git diff 3290024..2272f89 -- harness/go-catalog.ts harness/go-cost.ts harness/tests/meta/go-catalog-snapshot.test.ts harness/tests/meta/go-catalog-snapshot-adversarial.test.ts; git show c1de026; git show 9e865e2",
+    "TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && mkdir -p /tmp/pg-green && BENCH_META=1 npx vitest run tests/meta/go-catalog-snapshot-adversarial.test.ts --maxWorkers=1\" -> exit 0, 75 passed",
+    "TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && npx tsc --noEmit --strict --target es2023 --module esnext --moduleResolution bundler --skipLibCheck --types node go-catalog.ts go-cost.ts\" -> exit 0",
+    "TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && npx tsc --noEmit --strict --target es2023 --module esnext --moduleResolution bundler --skipLibCheck --types node go-catalog.ts go-cost.ts tests/meta/go-catalog-snapshot-adversarial.test.ts\" -> exit 0",
+    "TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && BENCH_META=1 BENCH_TRACK=change npx vitest run tests/meta/go-catalog-snapshot-adversarial.test.ts tests/meta/go-catalog-snapshot.test.ts tests/meta/go-cost.test.ts --maxWorkers=1\" -> exit 0, 117 passed",
+    "repo-graph update /tmp/pg-green/measure-adversarial-2272f89-graph.db harness/go-catalog.ts harness/tests/meta/go-catalog-snapshot.test.ts --json; repo-graph callers on recostUsage and loadRunSnapshot; repo-graph update on the new test -> incremental",
+    "git diff --quiet 3290024..2272f89 -- harness/go-pricing.json harness/package.json; git diff --quiet 2272f89..HEAD -- harness/go-catalog.ts harness/go-cost.ts measure/tracks/go_catalog_20261203/plan.md; git diff --check 3290024..HEAD -> exit 0",
+    "git commit -m \"test(go_catalog): cover snapshot filesystem boundaries\" -- harness/tests/meta/go-catalog-snapshot-adversarial.test.ts -> 084d5cb"
+  ],
+  "changed_files": [
+    "harness/tests/meta/go-catalog-snapshot-adversarial.test.ts",
+    "measure/runs/go_catalog_20261203/adversarial-2272f89.json",
+    "measure/runs/go_catalog_20261203/adversarial-2272f89.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 4,
+      "evidence": "All 75 focused cases pass, but ADV-7 still lacks a serialization guarantee."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 4,
+      "evidence": "The permission tests at lines 346-369 check the actual OS error and all directory entries; the concurrency test checks the loader result, not serialization."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 5,
+      "evidence": "git show --stat 084d5cb lists only the requested test file."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 5,
+      "evidence": "The focused and change-track regressions report 75 and 117 passing tests, and strict tsc exits 0."
+    }
+  ]
+}
