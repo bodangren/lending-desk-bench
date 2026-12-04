@@ -1,0 +1,319 @@
+import { createHash } from "node:crypto";
+import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join, resolve } from "node:path";
+import { afterEach, describe, expect, it } from "vitest";
+import { GO_CATALOG_URL, pricingSha256, recostUsage, type GoPricing, type TokenUsage } from "../../go-cost";
+
+/**
+ * Phase 2 Red of the public Go catalog track (go_catalog_20261203).
+ *
+ * The tests cover the run-snapshot envelope `writeRunSnapshot` writes and
+ * the loader `loadRunSnapshot` returns. Every temp tree sits under
+ * `os.tmpdir()` (the heavy-run TMPDIR), no test writes under the real
+ * `runs/` or `reports/`, no test touches the network, and every tree is
+ * removed in `finally`. The new-export cases use dynamic `import()`, so the
+ * guard cases still run before `harness/go-catalog.ts` exports them.
+ */
+
+const FIXTURE_PATH = resolve(import.meta.dirname, "../meta/fixtures/go-catalog/endpoint-2026-12-04.json");
+const RAW_FIXTURE = readFileSync(FIXTURE_PATH, "utf8");
+const FIXTURE_DOC = JSON.parse(RAW_FIXTURE) as { object: string; data: Array<Record<string, unknown>> };
+
+type RecostInputLike = {
+  source: string;
+  pricing: { models: Record<string, unknown>; deepseek_rate: string };
+  sha256: string;
+};
+
+type SnapshotModule = {
+  writeRunSnapshot: (runDir: string, rawBody: string, fetchedAt: string) => Promise<void> | void;
+  loadRunSnapshot: (runDir: string) => Promise<RecostInputLike | null>;
+  GoSnapshotError: new (message: string) => Error;
+};
+
+async function loadSnapshotModule(): Promise<SnapshotModule> {
+  const mod = (await import("../../go-catalog")) as unknown as Partial<SnapshotModule>;
+  expect(typeof mod.writeRunSnapshot, "harness/go-catalog.ts does not export writeRunSnapshot").toBe("function");
+  expect(typeof mod.loadRunSnapshot, "harness/go-catalog.ts does not export loadRunSnapshot").toBe("function");
+  expect(typeof mod.GoSnapshotError, "harness/go-catalog.ts does not export GoSnapshotError").toBe("function");
+  return { writeRunSnapshot: mod.writeRunSnapshot!, loadRunSnapshot: mod.loadRunSnapshot!, GoSnapshotError: mod.GoSnapshotError! };
+}
+
+function makeTempTree(): string {
+  return mkdtempSync(join(tmpdir(), "go-snapshot-"));
+}
+
+function fixtureBody(edit: (doc: typeof FIXTURE_DOC) => void): string {
+  const doc = structuredClone(FIXTURE_DOC);
+  edit(doc);
+  return JSON.stringify(doc);
+}
+
+function row(doc: typeof FIXTURE_DOC, id: string): Record<string, unknown> {
+  const found = doc.data.find((entry) => entry["id"] === id);
+  if (!found) throw new Error(`fixture row ${id} is missing`);
+  return found;
+}
+
+function snapshotFiles(dir: string): string[] {
+  return readdirSync(dir).filter((name) => name.startsWith("go-catalog-") && name.endsWith(".json")).sort();
+}
+
+function readEnvelope(dir: string): Record<string, unknown> {
+  const files = snapshotFiles(dir);
+  expect(files, `the directory must hold one snapshot file, holds ${JSON.stringify(files)}`).toHaveLength(1);
+  return JSON.parse(readFileSync(join(dir, files[0]), "utf8")) as Record<string, unknown>;
+}
+
+/** A UTC date of `fetchedAt` in the file name `go-catalog-<YYYY-MM-DD>.json`. */
+function expectedFileName(fetchedAt: string): string {
+  return `go-catalog-${fetchedAt.slice(0, 10)}.json`;
+}
+
+function hashOf(raw: string): string {
+  return createHash("sha256").update(raw, "utf8").digest("hex");
+}
+
+/** The loader result feeds recostUsage directly at Green; cast through the legacy shape. */
+function asLoaded(loaded: RecostInputLike): { pricing: GoPricing; sha256: string } {
+  return loaded as unknown as { pricing: GoPricing; sha256: string };
+}
+
+/** Writes one hand-built envelope file for the loader validation cases. */
+function writeEnvelopeFile(dir: string, name: string, envelope: Record<string, unknown>): void {
+  writeFileSync(join(dir, name), `${JSON.stringify(envelope, null, 2)}\n`);
+}
+
+function validEnvelope(rawBody: string, fetchedAt: string): Record<string, unknown> {
+  return { url: GO_CATALOG_URL, fetched_at: fetchedAt, sha256: hashOf(rawBody), raw_body: rawBody };
+}
+
+const USAGE: TokenUsage = { input: 1_000_000, output: 0, cacheRead: 0, cacheWrite: 0 };
+const FETCHED_AT = "2026-12-04T10:00:00.000Z";
+
+afterEach(() => {
+  delete process.env.TZ;
+});
+
+describe("go-snapshot guard", () => {
+  it("hashes the exact UTF-8 bytes of a raw body with pricingSha256", () => {
+    const body = `${RAW_FIXTURE}\ncafé ☕\n`;
+    expect(pricingSha256(body)).toBe(hashOf(body));
+  });
+});
+
+describe("writeRunSnapshot envelope", () => {
+  it("writes exactly the contract keys url, fetched_at, sha256, and raw_body", async () => {
+    const { writeRunSnapshot } = await loadSnapshotModule();
+    const dir = makeTempTree();
+    try {
+      await writeRunSnapshot(dir, RAW_FIXTURE, FETCHED_AT);
+      const envelope = readEnvelope(dir);
+      expect(Object.keys(envelope).sort()).toEqual(["fetched_at", "raw_body", "sha256", "url"]);
+      expect(envelope.url).toBe(GO_CATALOG_URL);
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
+  it("stores the raw bytes and an independent UTF-8 hash", async () => {
+    const { writeRunSnapshot } = await loadSnapshotModule();
+    const dir = makeTempTree();
+    try {
+      const bodies = [RAW_FIXTURE, `${JSON.stringify({ object: "list", data: [] }, null, 1)}\ncafé ☕ \n`];
+      for (const [index, body] of bodies.entries()) {
+        const tree = join(dir, `case-${index}`);
+        await writeRunSnapshot(tree, body, FETCHED_AT);
+        const envelope = readEnvelope(tree);
+        expect(envelope.raw_body).toBe(body);
+        expect(envelope.sha256).toBe(hashOf(body));
+        expect(envelope.fetched_at).toBe(FETCHED_AT);
+      }
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
+  it("uses the UTC date in the file name even in a +14 timezone", async () => {
+    const { writeRunSnapshot } = await loadSnapshotModule();
+    const dir = makeTempTree();
+    const previousTz = process.env.TZ;
+    process.env.TZ = "Pacific/Kiritimati";
+    try {
+      const fetchedAt = "2026-12-04T23:30:00Z";
+      await writeRunSnapshot(dir, RAW_FIXTURE, fetchedAt);
+      const files = snapshotFiles(dir);
+      expect(files, "the file name must hold the UTC date").toEqual([expectedFileName(fetchedAt)]);
+    } finally {
+      process.env.TZ = previousTz;
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
+  it("keeps one snapshot file per run across different dates", async () => {
+    const { writeRunSnapshot } = await loadSnapshotModule();
+    const dir = makeTempTree();
+    try {
+      await writeRunSnapshot(dir, RAW_FIXTURE, "2026-12-04T10:00:00.000Z");
+      await writeRunSnapshot(dir, RAW_FIXTURE, "2026-12-05T10:00:00.000Z");
+      expect(snapshotFiles(dir).length).toBeLessThanOrEqual(1);
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
+  it("throws and writes nothing when the run directory sits below a regular file", async () => {
+    const { writeRunSnapshot } = await loadSnapshotModule();
+    const dir = makeTempTree();
+    try {
+      const blocked = join(dir, "blocked");
+      writeFileSync(blocked, "a regular file\n");
+      const runDir = join(blocked, "artifacts");
+      await expect(Promise.resolve().then(() => writeRunSnapshot(runDir, RAW_FIXTURE, FETCHED_AT))).rejects.toThrow();
+      expect(existsSync(runDir)).toBe(false);
+      expect(snapshotFiles(dir)).toEqual([]);
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
+});
+
+describe("loadRunSnapshot valid loads", () => {
+  it("prices both the exact id and the opencode-go/ prefixed id from the snapshot", async () => {
+    const { writeRunSnapshot, loadRunSnapshot } = await loadSnapshotModule();
+    const dir = makeTempTree();
+    try {
+      await writeRunSnapshot(dir, RAW_FIXTURE, FETCHED_AT);
+      const loaded = await loadRunSnapshot(dir);
+      expect(loaded, "the loader must return a RecostInput for a valid snapshot").not.toBeNull();
+      expect(loaded!.source).toBe("snapshot");
+      expect(loaded!.sha256).toBe(hashOf(RAW_FIXTURE));
+      for (const model of ["grok-4.7", "opencode-go/grok-4.7"]) {
+        const go = recostUsage(USAGE, model, asLoaded(loaded!));
+        expect(go.unmapped).toBe(false);
+        expect(go.model_id).toBe("grok-4.7");
+        expect(go.usd).toBe(2);
+        expect(go.monthly_usage_usd).toBe(15);
+        expect(go.monthly_pct).toBe(13.333);
+        expect(go.pricing_sha256).toBe(loaded!.sha256);
+        expect(go.rate).toBe("off-peak");
+      }
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
+  it("loads a snapshot whose raw body holds one bad model and prices the others", async () => {
+    const { writeRunSnapshot, loadRunSnapshot } = await loadSnapshotModule();
+    const dir = makeTempTree();
+    try {
+      const body = fixtureBody((doc) => {
+        ((row(doc, "qwen4-max").cost as { text: { input: { price: number } } }).text.input).price = -1;
+      });
+      await writeRunSnapshot(dir, body, FETCHED_AT);
+      const loaded = await loadRunSnapshot(dir);
+      expect(loaded).not.toBeNull();
+      expect(Object.hasOwn(loaded!.pricing.models, "qwen4-max")).toBe(false);
+      expect(Object.hasOwn(loaded!.pricing.models, "grok-4.7")).toBe(true);
+      expect(Object.hasOwn(loaded!.pricing.models, "constructor")).toBe(false);
+      const go = recostUsage(USAGE, "grok-4.7", asLoaded(loaded!));
+      expect(go.usd).toBe(2);
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
+  it("returns null for a run directory without a snapshot and never reads a sibling run", async () => {
+    const { writeRunSnapshot, loadRunSnapshot } = await loadSnapshotModule();
+    const dir = makeTempTree();
+    try {
+      const runA = join(dir, "run-a");
+      const runB = join(dir, "run-b");
+      await writeRunSnapshot(runA, RAW_FIXTURE, FETCHED_AT);
+      expect(snapshotFiles(runA)).toHaveLength(1);
+      await expect(loadRunSnapshot(runB)).resolves.toBeNull();
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
+  it("leaves the snapshot directory bytes unchanged", async () => {
+    const { writeRunSnapshot, loadRunSnapshot } = await loadSnapshotModule();
+    const dir = makeTempTree();
+    try {
+      await writeRunSnapshot(dir, RAW_FIXTURE, FETCHED_AT);
+      const before = snapshotFiles(dir).map((name) => readFileSync(join(dir, name), "utf8"));
+      await loadRunSnapshot(dir);
+      const after = snapshotFiles(dir).map((name) => readFileSync(join(dir, name), "utf8"));
+      expect(after).toEqual(before);
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
+});
+
+describe("loadRunSnapshot validation", () => {
+  const FETCHED_AT_LOCAL = "2026-12-04T23:30:00+07:00";
+
+  const INVALID: Array<[string, (raw: string) => string]> = [
+    ["invalid JSON", () => "not json at all"],
+    ["a sha256 mismatch", (raw) => JSON.stringify({ ...validEnvelope(raw, FETCHED_AT), sha256: "0".repeat(64) })],
+    ["a missing key", (raw) => {
+      const envelope = validEnvelope(raw, FETCHED_AT);
+      delete envelope.url;
+      return JSON.stringify(envelope);
+    }],
+    ["an extra key", (raw) => JSON.stringify({ ...validEnvelope(raw, FETCHED_AT), note: "extra" })],
+    ["a non-UTC fetched_at", (raw) => JSON.stringify(validEnvelope(raw, FETCHED_AT_LOCAL))],
+    ["a raw_body with a malformed envelope", (raw) => JSON.stringify(validEnvelope("not json", FETCHED_AT))],
+    ["a raw_body that is not a list", (raw) => JSON.stringify(validEnvelope(JSON.stringify({ object: "models", data: [] }), FETCHED_AT))],
+  ];
+
+  for (const [label, makeContent] of INVALID) {
+    it(`throws GoSnapshotError for ${label}`, async () => {
+      const { loadRunSnapshot, GoSnapshotError } = await loadSnapshotModule();
+      const dir = makeTempTree();
+      try {
+        writeFileSync(join(dir, "go-catalog-2026-12-04.json"), makeContent(RAW_FIXTURE));
+        let caught: unknown = null;
+        try {
+          await loadRunSnapshot(dir);
+        } catch (error) {
+          caught = error;
+        }
+        expect(caught, `${label} must fail closed`).toBeInstanceOf(GoSnapshotError);
+      } finally {
+        rmSync(dir, { recursive: true, force: true });
+      }
+    });
+  }
+
+  it("throws GoSnapshotError when two valid snapshot files exist and ignores a notes file", async () => {
+    const { writeRunSnapshot, loadRunSnapshot, GoSnapshotError } = await loadSnapshotModule();
+    const dir = makeTempTree();
+    try {
+      await writeRunSnapshot(dir, RAW_FIXTURE, "2026-12-04T10:00:00.000Z");
+      const second = join(dir, "go-catalog-2026-12-06.json");
+      writeFileSync(second, `${JSON.stringify(validEnvelope(RAW_FIXTURE, "2026-12-06T10:00:00.000Z"), null, 2)}\n`);
+      let caught: unknown = null;
+      try {
+        await loadRunSnapshot(dir);
+      } catch (error) {
+        caught = error;
+      }
+      expect(caught, "two snapshot files must fail closed").toBeInstanceOf(GoSnapshotError);
+      // A notes file is not a snapshot file.
+      const single = makeTempTree();
+      try {
+        await writeRunSnapshot(single, RAW_FIXTURE, FETCHED_AT);
+        writeFileSync(join(single, "go-catalog-notes.txt"), "not a snapshot\n");
+        await expect(loadRunSnapshot(single)).resolves.not.toBeNull();
+      } finally {
+        rmSync(single, { recursive: true, force: true });
+      }
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
+});
