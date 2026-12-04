@@ -46,7 +46,7 @@ TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.s
   Edge cases cover a malformed envelope, duplicate ids, missing prices,
   negative or non-finite prices, unknown TTLs, unknown override conditions,
   and differing or unpaired override thresholds. Owner role: mid-red.
-- [x] 1.2 Green: Add `harness/go-catalog.ts` with exported `fdf4b24`
+- [x] 1.2 Green: Add `harness/go-catalog.ts` with exported `a442b81`
   `parsePublicCatalog(rawBody: string): NormalizedGoCatalog`. Export
   `fetchPublicCatalog(fetchImpl: typeof fetch = fetch, delaysSeconds: number[] = [5, 15]): Promise<{ rawBody: string; fetchedAt: string }>`
   from `harness/go-cost.ts`. Preserve the credentialed
@@ -68,6 +68,12 @@ TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.s
   `measure/runs/go_catalog_20261203/green-catalog-fetch-retry-1.2r1.log`,
   `measure/runs/go_catalog_20261203/green-gate-default-1.2r1.log`, and
   `measure/runs/go_catalog_20261203/green-gate-change-1.2r1.log`.
+  Fix round 2 Green: `a442b81` — RA-8/RC-8 type narrowing; tsc log
+  `measure/runs/go_catalog_20261203/green-tsc-1.2r2.log`. Focused test and
+  both gates passed. Logs:
+  `measure/runs/go_catalog_20261203/green-e4e2431.log`,
+  `measure/runs/go_catalog_20261203/green-gate-default-1.2r2.log`, and
+  `measure/runs/go_catalog_20261203/green-gate-change-1.2r2.log`.
 
 ## Phase 2: Store and resolve run snapshots
 

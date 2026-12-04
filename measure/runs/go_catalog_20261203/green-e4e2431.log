@@ -1,0 +1,13 @@
+MEASURE_AGENT_RESULT
+role: measure-jr-green
+status: green
+track: go_catalog_20261203
+phase: Phase 1: Normalize the public catalog — fix round 2
+commits: implementation `a442b813f98c314adc61953a4513dd11b257108e`; plan and evidence commit follows
+tests_run: Strict TypeScript command through heavy-run exited 0; output is in `measure/runs/go_catalog_20261203/green-tsc-1.2r2.log`. Focused `tests/meta/go-catalog.test.ts` passed (58 tests). Both logic gates passed through background heavy-run: 50 test files and 642 tests each; both have `GATE_EXIT=0` and pass GATE_PARSE. Logs: `measure/runs/go_catalog_20261203/green-gate-default-1.2r2.log` and `green-gate-change-1.2r2.log`.
+files_changed: `harness/go-catalog.ts`; `tech-debt.md`; `measure/tracks/go_catalog_20261203/plan.md`; `measure/runs/go_catalog_20261203/green-tsc-1.2r2.log`; both `green-gate-*-1.2r2.log` files; this result log
+plan_updates: Task 1.2 remains [x] with implementation SHA `a442b81` at the end of its first line. Added a Fix round 2 Green Result line citing the type-check log and gate logs.
+known_failures: none after the fix. The strict compiler error at `go-catalog.ts(177,36)` was reproduced before editing and no longer occurs.
+handoff: Immutable phase_base_sha `c83fac6`; role_base_sha `e4e2431`; implementation commit `a442b813f98c314adc61953a4513dd11b257108e`. Type narrowing now comes from the `ratesFor` return type. The focused test and both gates pass. Open review nits are recorded in the new `tech-debt.md` entry with the review JSON sources. No tests changed. No later-phase wiring, model runs, regrade, rescore, recost, export, or timer start was run. The plan-evidence commit will be the final Green HEAD.
+dispositions: RA-8=FIX; RC-8=FIX; RA-9=DECLINE; RA-10=DECLINE; RB-5=DECLINE; RA-11=DECLINE; RA-12=DECLINE; RC-9=DECLINE; RC-2=DECLINE; RC-7=DECLINE
+END_MEASURE_AGENT_RESULT
