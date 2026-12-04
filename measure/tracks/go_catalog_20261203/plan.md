@@ -92,7 +92,7 @@ TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.s
   `raw_body`; UTC timestamps; raw-body hashing through `pricingSha256`; one
   file per run; and valid loading. Edge cases cover no snapshot, invalid JSON,
   a hash mismatch, and multiple snapshot files. Owner role: mid-red.
-- [~] 2.2 Green: Add exported `writeRunSnapshot(runDir, rawBody, fetchedAt)`
+- [x] 2.2 Green: Add exported `writeRunSnapshot(runDir, rawBody, fetchedAt)` `a933e93`
   and `loadRunSnapshot(runDir)` in `harness/go-catalog.ts`. Store the envelope
   at `runs/<run-id>/artifacts/go-catalog-<YYYY-MM-DD>.json`. Here `runDir` is
   `runs/<run-id>/artifacts`. Enforce one file per run.
@@ -105,6 +105,12 @@ TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.s
   Preserve alias resolution for legacy `GoPricing`. Add these changes so the
   valid-load case can call `recostUsage(usage, id, loadRunSnapshot(dir))`.
   Resolve a valid snapshot before table fallback. Owner role: jr-green.
+  Result: The focused snapshot test, the four regression tests, the strict
+  tsc command, and both logic gates passed. Logs:
+  `measure/runs/go_catalog_20261203/green-cb6d781.log`,
+  `measure/runs/go_catalog_20261203/green-tsc-2.2.log`,
+  `measure/runs/go_catalog_20261203/green-gate-default-2.2.log`, and
+  `measure/runs/go_catalog_20261203/green-gate-change-2.2.log`.
 
 ## Phase 3: Edit shelved card scope
 

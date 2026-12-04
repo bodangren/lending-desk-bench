@@ -1,0 +1,12 @@
+MEASURE_AGENT_RESULT
+role: measure-jr-green
+status: green
+track: go_catalog_20261203
+phase: Phase 2: Store and resolve run snapshots
+commits: a933e93 (implementation); plan-evidence commit follows (this log and plan.md)
+tests_run: heavy-run.sh TMPDIR=/tmp/pg-green; GREEN_TEST_COMMAND BENCH_META=1 npx vitest run tests/meta/go-catalog-snapshot.test.ts --maxWorkers=1 exit 0 (18 of 18 pass); go-catalog.test.ts, go-catalog-adversarial.test.ts, go-cost.test.ts, schedule-tests/catalog-fetch-retry.test.ts each exit 0; strict tsc exit 0 (green-tsc-2.2.log); npm run test:meta:logic GATE_EXIT=0 (green-gate-default-2.2.log); BENCH_TRACK=change npm run test:meta:logic GATE_EXIT=0 (green-gate-change-2.2.log)
+files_changed: harness/go-catalog.ts (GoSnapshotError, writeRunSnapshot, loadRunSnapshot); harness/go-cost.ts (GoRunPricing, RecostInput, recostUsage change, null monthly Usage guard); no new files
+plan_updates: 2.2 marked [x] with a933e93; Result line cites the four logs; no task marked [b]
+known_failures: none
+handoff: Red retry ad4590f fixed the two grok-4.7 tier assertions that contradicted spec FR-2; the earlier blocked draft is green-4a7d103.log (untracked, not committed). Orchestrator deviation: the mid-red gate was not run for the retry because the implementation was already in the tree. phase_base_sha 3290024; role_base_sha cb6d781; implementation commit a933e93. The targeted test now passes with all 18 cases. Phase 4 still wires run.sh, score.ts, recost.sh, and daily-pick.ts. No model run, regrade, rescore, recost, or export ran; the daily timer stays stopped.
+END_MEASURE_AGENT_RESULT
