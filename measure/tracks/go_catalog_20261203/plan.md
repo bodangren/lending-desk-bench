@@ -191,7 +191,7 @@ TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.s
   Compare the saved output and the changed lines with
   `measure/runs/go_catalog_20261203/spec-review-1da2131.json`. Owner role:
   mid-red.
-- [~] 3.2 Green: Edit only the shelved card files and their registry lines.
+- [x] 3.2 Green: Edit only the shelved card files and their registry lines. `3494992`
   In `runs_tests_track_20261127/plan.md`, remove old task 1.2 for
   `kimi-k2.7-code`. Renumber old task 1.3 to 1.2.
   Renumber old task 1.4 to 1.3. In the card's `metadata.json`, change the
@@ -211,6 +211,12 @@ TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.s
   `runs_current_4models_20261127/plan.md`.
   Add no membership claims, status text, counts, or caveats.
   Owner role: jr-green.
+  Result: The card-scope check printed its PASS line and exited 0. The two
+  replacement sentences match the finding F31 sentences of
+  `measure/runs/go_catalog_20261203/spec-review-1da2131.json`. Logs:
+  `measure/runs/go_catalog_20261203/card-scope-check.log`,
+  `measure/runs/go_catalog_20261203/green-diff-3.2.log`, and
+  `measure/runs/go_catalog_20261203/green-7d94145.log`.
 
 ## Phase 4: Gate runs and price each score from its run
 

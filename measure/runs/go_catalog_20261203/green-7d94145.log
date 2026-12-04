@@ -1,0 +1,12 @@
+MEASURE_AGENT_RESULT
+role: measure-jr-green
+status: green
+track: go_catalog_20261203
+phase: Phase 3: Edit shelved card scope
+commits: 3494992 (card edits); plan-evidence commit follows (this log, plan.md, and logs)
+tests_run: python3 -I measure/runs/go_catalog_20261203/card-scope-check.py exit 0, printed "PASS: shelved-card scope and preserved routes and board rows" (card-scope-check.log); git diff --stat and git diff --check exit 0 (green-diff-3.2.log); no full gates (docs only)
+files_changed: measure/tracks/runs_tests_track_20261127/plan.md (old task 1.2 removed, 1.3 and 1.4 renumbered to 1.2 and 1.3); measure/tracks/runs_tests_track_20261127/metadata.json (title); measure/tracks.md (both matching titles); measure/tracks/runs_go_new_models_20261127/plan.md (task 1.3 and 1.4 lines replaced with the exact Run eligibility sentences); runs_current_4models_20261127/plan.md unchanged; no new files
+plan_updates: 3.2 [x] with 3494992 and a Result line citing the check log, the diff log, and spec-review-1da2131.json; no task marked [b]
+known_failures: none
+handoff: The card edits follow plan task 3.2 and FR-7 with no membership claims, status text, counts, or caveats. The metadata.json estimated_tasks field is outside the task edit list and stays unchanged. No model run, regrade, rescore, recost, or export ran; the daily timer stays stopped. phase_base_sha a20e0a6; role_base_sha 7d94145.
+END_MEASURE_AGENT_RESULT
