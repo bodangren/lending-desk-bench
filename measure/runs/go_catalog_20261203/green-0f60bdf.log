@@ -1,0 +1,12 @@
+MEASURE_AGENT_RESULT
+role: measure-jr-green
+status: green
+track: go_catalog_20261203
+phase: Phase 1: Normalize the public catalog
+commits: fix round 1 implementation `fdf4b240fd55dd65682bd20a271d412540964512`; plan and evidence commit follows
+tests_run: Focused `tests/meta/go-catalog.test.ts` passed: 58 tests. Regression `tests/meta/go-cost.test.ts` passed: 9 tests; `schedule-tests/catalog-fetch-retry.test.ts` passed: 5 tests; `tests/meta/provenance-validation.test.ts` passed: 1 test. `npm run test:meta:logic` passed with `GATE_EXIT=0`; `BENCH_TRACK=change npm run test:meta:logic` passed with `GATE_EXIT=0`. Both logs passed GATE_PARSE and hold 50 passing files and 642 passing tests. The first default-gate attempt ended with exit 143 at the shell timeout; the extended-timeout retry passed.
+files_changed: `harness/go-catalog.ts`; `measure/runs/go_catalog_20261203/green-catalog-fetch-retry-1.2r1.log`; `measure/runs/go_catalog_20261203/green-gate-default-1.2r1.log`; `measure/runs/go_catalog_20261203/green-gate-change-1.2r1.log`; this result log
+plan_updates: Task 1.2 marked [x] with implementation SHA `fdf4b24` at the end of its first line. Added a Fix round 1 Green Result line with the new evidence paths.
+known_failures: The first default-gate attempt was terminated by the shell time limit with exit 143 and no test summary. Its extended-timeout retry passed. No test failures remain.
+handoff: Immutable phase_base_sha `c83fac6`; role_base_sha `0f60bdf`. Implementation commit `fdf4b240fd55dd65682bd20a271d412540964512`. Focused Red output: `Test Files 1 passed (1); Tests 58 passed (58); Exit code 0`. New files are `green-catalog-fetch-retry-1.2r1.log`, both `green-gate-*-1.2r1.log` files, and this result log. No later-phase wiring, model runs, regrade, rescore, recost, export, or timer start was run. The plan-evidence commit will be the final Green HEAD.
+END_MEASURE_AGENT_RESULT
