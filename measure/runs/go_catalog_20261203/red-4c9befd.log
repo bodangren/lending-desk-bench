@@ -1,0 +1,12 @@
+MEASURE_AGENT_RESULT
+role: measure-mid-red
+status: red
+track: go_catalog_20261203
+phase: Phase 2: Store and resolve run snapshots
+commits: bd152e7f7a22bf7c89aadba2e5c1661c6ba8e088 (fix round 3 Red tests); the plan update and this log sit in the commit that follows it
+tests_run: RED_TEST_COMMAND: TMPDIR=/tmp/pg-green heavy-run.sh -c "cd harness && BENCH_META=1 npx vitest run tests/meta/go-catalog-snapshot.test.ts --maxWorkers=1" (exit 1). RED (2 fail, each for the stated RA-8/RC-7 behavior): "loadRunSnapshot converts an lstat failure into GoSnapshotError" fails with "a native EACCES must not escape the loader: expected Error: EACCES: permission denied, lstat '...' to be an instance of GoSnapshotError"; "writeRunSnapshot converts an lstat failure into GoSnapshotError and writes nothing" fails with the same native EACCES from the writer. The cases set the run directory to mode 0o400 (readdir works, lstat of an entry fails with EACCES), assert GoSnapshotError, and restore the mode in finally; both skip when process.getuid() is 0. GUARD (31 pass): all earlier Phase 2 cases including the entry-type and regular-file replacement cases.
+files_changed: harness/tests/meta/go-catalog-snapshot.test.ts (extended), measure/tracks/go_catalog_20261203/plan.md (task 2.2 reopened [~] with the fix round 3 Red line), measure/runs/go_catalog_20261203/red-4c9befd.log (new)
+plan_updates: task 2.1 stays [x] with `ad4590f`; task 2.2 set back to [~] with its first-line SHA `c1de026` kept and the indented "Fix round 3 Red" line citing `bd152e7` and this log
+known_failures: the 2 permission-failure cases of harness/tests/meta/go-catalog-snapshot.test.ts fail by design until Green wraps the candidate lstat inspection of loadRunSnapshot and writeRunSnapshot so every native filesystem error becomes GoSnapshotError
+handoff: task 2.2 Green reopens for fix round 3. The contract: every filesystem failure while listing or inspecting snapshot candidates — readdir or lstat, in the loader and in the writer — must surface as GoSnapshotError so the CLI maps it to GO_SNAPSHOT_ERROR exit 4; the failed write must delete nothing and store nothing; the timezone-free cleanup restores directory modes in finally. No question for the user.
+END_MEASURE_AGENT_RESULT
