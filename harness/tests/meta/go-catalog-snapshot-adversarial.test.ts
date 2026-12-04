@@ -1,8 +1,14 @@
 import { createHash } from "node:crypto";
+import { execFile } from "node:child_process";
+import fs from "node:fs";
 import { chmodSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { syncBuiltinESMExports } from "node:module";
+import { createServer } from "node:net";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { fileURLToPath } from "node:url";
+import { promisify } from "node:util";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { GoSnapshotError, loadRunSnapshot, writeRunSnapshot } from "../../go-catalog";
 import { GO_CATALOG_URL, loadPricing, recostUsage, type RecostInput } from "../../go-cost";
 
@@ -240,4 +246,219 @@ describe("snapshot recost boundaries", () => {
     expect(recostUsage(USAGE, alias, legacy)).toStrictEqual(expected);
     expect(recostUsage(USAGE, alias, { ...legacy, source: "legacy" })).toStrictEqual(expected);
   });
+});
+
+describe("snapshot candidate inspection", () => {
+  const nextDate = "2026-12-05T00:00:00Z";
+  const nextName = "go-catalog-2026-12-05.json";
+
+  it.each(["symlink", "dangling symlink", "directory"])(
+    "rejects a %s candidate and preserves its contents",
+    async (kind) => {
+      const path = join(dir, NAME);
+      const other = join(dir, "other.json");
+      if (kind === "directory") {
+        mkdirSync(path);
+        writeFileSync(join(path, "keep"), "keep");
+      } else {
+        if (kind === "symlink") writeFileSync(other, JSON.stringify(envelope()));
+        fs.symlinkSync(other, path);
+      }
+      const entries = readdirSync(dir).sort();
+      await expect(loadRunSnapshot(dir)).rejects.toBeInstanceOf(GoSnapshotError);
+      expect(() => writeRunSnapshot(dir, BODY, nextDate)).toThrow(GoSnapshotError);
+      expect(readdirSync(dir).sort()).toEqual(entries);
+      if (kind === "directory") {
+        expect(fs.lstatSync(path).isDirectory()).toBe(true);
+        expect(readFileSync(join(path, "keep"), "utf8")).toBe("keep");
+      } else {
+        expect(fs.readlinkSync(path)).toBe(other);
+        if (kind === "symlink") expect(readFileSync(other, "utf8")).toBe(JSON.stringify(envelope()));
+        else expect(fs.existsSync(other)).toBe(false);
+      }
+    },
+  );
+
+  it("inspects every candidate before replacing any regular snapshot", async () => {
+    writeRunSnapshot(dir, BODY, DATE);
+    const before = readFileSync(join(dir, NAME));
+    mkdirSync(join(dir, nextName));
+    expect(() => writeRunSnapshot(dir, BODY, nextDate)).toThrow(GoSnapshotError);
+    await expect(loadRunSnapshot(dir)).rejects.toBeInstanceOf(GoSnapshotError);
+    expect(readdirSync(dir).sort()).toEqual([NAME, nextName]);
+    expect(readFileSync(join(dir, NAME))).toEqual(before);
+    expect(fs.lstatSync(join(dir, nextName)).isDirectory()).toBe(true);
+  });
+
+  it("accepts a regular hard link and replaces only the snapshot directory entry", async () => {
+    const other = join(dir, "other.json");
+    writeFileSync(other, JSON.stringify(envelope()));
+    fs.linkSync(other, join(dir, NAME));
+    expect(fs.statSync(other).ino).toBe(fs.statSync(join(dir, NAME)).ino);
+    expect((await loaded()).sha256).toBe(hash(BODY));
+    const updated = BODY.replace('"price":2', '"price":3');
+    writeRunSnapshot(dir, updated, DATE);
+    expect(readdirSync(dir).sort()).toEqual([NAME, "other.json"]);
+    expect(readFileSync(other, "utf8")).toBe(JSON.stringify(envelope()));
+    expect(fs.statSync(other).ino).not.toBe(fs.statSync(join(dir, NAME)).ino);
+    expect(recostUsage(USAGE, "sample", await loaded()).usd).toBe(0.52);
+  });
+
+  it.skipIf(process.platform === "win32")("rejects a local Unix socket candidate without modifying it", async () => {
+    const path = join(dir, NAME);
+    const server = createServer();
+    await new Promise<void>((resolve, reject) => {
+      server.once("error", reject);
+      server.listen(path, resolve);
+    });
+    try {
+      expect(fs.lstatSync(path).isSocket()).toBe(true);
+      await expect(loadRunSnapshot(dir)).rejects.toBeInstanceOf(GoSnapshotError);
+      expect(() => writeRunSnapshot(dir, BODY, nextDate)).toThrow(GoSnapshotError);
+      expect(readdirSync(dir)).toEqual([NAME]);
+      expect(fs.lstatSync(path).isSocket()).toBe(true);
+    } finally {
+      await new Promise<void>((resolve, reject) => server.close(error => error ? reject(error) : resolve()));
+    }
+  });
+
+  it("rejects a malformed long snapshot name and replaces the regular file", async () => {
+    const name = `go-catalog-${"a".repeat(239)}.json`;
+    expect(Buffer.byteLength(name)).toBe(255);
+    put(envelope(), name);
+    await expect(loadRunSnapshot(dir)).rejects.toBeInstanceOf(GoSnapshotError);
+    expect(readdirSync(dir)).toEqual([name]);
+    writeRunSnapshot(dir, BODY, DATE);
+    expect(readdirSync(dir)).toEqual([NAME]);
+    expect((await loaded()).sha256).toBe(hash(BODY));
+  });
+
+  it("ignores case variants outside the exact snapshot naming pattern", async () => {
+    const names = ["GO-CATALOG-2026-12-04.JSON", "go-catalog-2026-12-05.JSON", "GO-CATALOG-2026-12-05.json"];
+    for (const name of names) put(envelope(), name);
+    await expect(loadRunSnapshot(dir)).resolves.toBeNull();
+    writeRunSnapshot(dir, BODY, DATE);
+    expect(readdirSync(dir).sort()).toEqual([...names, NAME].sort());
+    for (const name of names) expect(readFileSync(join(dir, name), "utf8")).toBe(JSON.stringify(envelope()));
+    expect((await loaded()).sha256).toBe(hash(BODY));
+  });
+
+  it.skipIf(process.getuid?.() === 0 || process.platform === "win32").each([
+    [0o000, "scandir"],
+    [0o400, "lstat"],
+    [0o100, "scandir"],
+  ] as const)("wraps inspection errors for mode %i and syscall %s", async (mode, syscall) => {
+    writeRunSnapshot(dir, BODY, DATE);
+    const before = readFileSync(join(dir, NAME));
+    chmodSync(dir, mode);
+    try {
+      for (const call of [
+        () => loadRunSnapshot(dir),
+        () => writeRunSnapshot(dir, BODY, nextDate),
+      ]) {
+        const error = await Promise.resolve().then(async () => call()).catch(error => error);
+        expect(error).toBeInstanceOf(GoSnapshotError);
+        expect(error.cause).toMatchObject({ code: "EACCES", syscall });
+      }
+    } finally {
+      chmodSync(dir, 0o700);
+    }
+    expect(readdirSync(dir)).toEqual([NAME]);
+    expect(readFileSync(join(dir, NAME))).toEqual(before);
+    expect((await loaded()).sha256).toBe(hash(BODY));
+  });
+
+  it.each(["load", "write"])("wraps a candidate that disappears during inspection on %s", async (operation) => {
+    writeRunSnapshot(dir, BODY, DATE);
+    writeFileSync(join(dir, "notes.txt"), "keep");
+    const realStat = fs.lstatSync;
+    let missing: unknown;
+    // Remove the fixture after the list operation, before the real stat operation.
+    const spy = vi.spyOn(fs, "lstatSync").mockImplementationOnce((path) => {
+      expect(path).toBe(join(dir, NAME));
+      rmSync(join(dir, NAME));
+      try {
+        realStat(path);
+      } catch (error) {
+        missing = error;
+        throw error;
+      }
+      throw new Error("Expected a missing candidate");
+    });
+    syncBuiltinESMExports();
+    try {
+      const error = await Promise.resolve().then(async () => operation === "load"
+        ? loadRunSnapshot(dir)
+        : writeRunSnapshot(dir, BODY, nextDate)).catch(error => error);
+      expect(spy).toHaveBeenCalledWith(join(dir, NAME));
+      expect(error).toBeInstanceOf(GoSnapshotError);
+      expect(error.cause).toBe(missing);
+      expect(error.cause).toMatchObject({ code: "ENOENT", syscall: "lstat", path: join(dir, NAME) });
+    } finally {
+      spy.mockRestore();
+      syncBuiltinESMExports();
+    }
+    expect(readdirSync(dir)).toEqual(["notes.txt"]);
+    expect(readFileSync(join(dir, "notes.txt"), "utf8")).toBe("keep");
+  });
+
+  it("rejects a truncated snapshot and leaves its bytes intact", async () => {
+    const partial = JSON.stringify(envelope()).slice(0, -12);
+    writeFileSync(join(dir, NAME), partial);
+    await expect(loadRunSnapshot(dir)).rejects.toBeInstanceOf(GoSnapshotError);
+    expect(readFileSync(join(dir, NAME), "utf8")).toBe(partial);
+    expect(readdirSync(dir)).toEqual([NAME]);
+  });
+
+  it("preserves the prior snapshot after a partial temporary write fails", async () => {
+    writeRunSnapshot(dir, BODY, DATE);
+    const before = readFileSync(join(dir, NAME));
+    const realWrite = fs.writeFileSync;
+    const failure = Object.assign(new Error("partial write"), { code: "EIO" });
+    const spy = vi.spyOn(fs, "writeFileSync").mockImplementationOnce((path, data) => {
+      realWrite(path, String(data).slice(0, 20));
+      throw failure;
+    });
+    syncBuiltinESMExports();
+    try {
+      expect(() => writeRunSnapshot(dir, BODY, nextDate)).toThrow(failure);
+      expect(spy).toHaveBeenCalledTimes(1);
+    } finally {
+      spy.mockRestore();
+      syncBuiltinESMExports();
+    }
+    expect(readdirSync(dir)).toEqual([NAME]);
+    expect(readFileSync(join(dir, NAME))).toEqual(before);
+    expect((await loaded()).sha256).toBe(hash(BODY));
+  });
+
+  it("concurrent processes leave complete snapshots or a typed duplicate error", async () => {
+    const module = new URL("../../go-catalog.ts", import.meta.url);
+    const exec = promisify(execFile);
+    const updated = BODY.replace('"price":2', '"price":3');
+    const script = `import { writeRunSnapshot } from ${JSON.stringify(module.href)};
+      writeRunSnapshot(process.argv[1], process.argv[2], process.argv[3]);`;
+    await Promise.all([
+      exec(process.execPath, ["--import", "tsx", "--input-type=module", "-e", script, dir, BODY, DATE],
+        { cwd: fileURLToPath(new URL("../..", import.meta.url)), timeout: 10_000 }),
+      exec(process.execPath, ["--import", "tsx", "--input-type=module", "-e", script, dir, updated, nextDate],
+        { cwd: fileURLToPath(new URL("../..", import.meta.url)), timeout: 10_000 }),
+    ]);
+    const names = readdirSync(dir).sort();
+    expect(names.length).toBeGreaterThan(0);
+    expect(names.length).toBeLessThanOrEqual(2);
+    for (const name of names) {
+      expect([NAME, nextName]).toContain(name);
+      const expected = name === NAME ? envelope() : envelope(updated, nextDate);
+      expect(JSON.parse(readFileSync(join(dir, name), "utf8"))).toStrictEqual(expected);
+    }
+    if (names.length === 2) await expect(loadRunSnapshot(dir)).rejects.toBeInstanceOf(GoSnapshotError);
+    else {
+      const first = names[0] === NAME;
+      expect(recostUsage(USAGE, "sample", await loaded())).toMatchObject({
+        usd: first ? 0.42 : 0.52, pricing_sha256: hash(first ? BODY : updated),
+      });
+    }
+    console.info(`Concurrent writer observation: ${names.length} complete snapshot(s).`);
+  }, 15_000);
 });
