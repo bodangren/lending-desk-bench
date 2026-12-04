@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "role": "measure-adversarial-testing",
+  "track": "go_catalog_20261203",
+  "phase": "Phase 2: Store and resolve run snapshots",
+  "baseline_sha": "329002492a3cd51e261d41f8b691352993b6d5f2",
+  "phase_base_sha": "329002492a3cd51e261d41f8b691352993b6d5f2",
+  "role_base_sha": "eaecf4a108db18d8166f685df14dc1b300ef034c",
+  "audited_head_sha": "eaecf4a108db18d8166f685df14dc1b300ef034c",
+  "status": "pass",
+  "summary": "The new snapshot tests pass on the audited implementation. Strict TypeScript checking passes. The pass found no tested wrong price or invalid snapshot acceptance. Three late hardening items remain.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "ADV-5 [Nit] adversarial-testing: The calendar check at harness/go-catalog.ts:216 maps years 0000 through 0099 to 1900 through 1999. It rejects these four-digit UTC years. Rationale: the public endpoint does not use dates from these years. This is a late boundary issue, not an observed wrong run cost.",
+    "ADV-6 [Nit] adversarial-testing: The snapshot lifecycle at harness/go-catalog.ts:232-253 and :278 does not explicitly enforce regular-file and directory identity checks. Add defensive path-type checks and preserve existing snapshots when a replacement fails. Rationale: static review only; the regular-file tests pass. This late hardening item needs separate coverage.",
+    "ADV-7 [Nit] adversarial-testing: The writer at harness/go-catalog.ts:248-253 has no interprocess serialization. Clarify the single-writer contract or serialize writes for the same run. Rationale: concurrent writes were not exercised. The loader rejects multiple snapshots; no tested wrong cost occurred."
+  ],
+  "evidence": [
+    "At role start HEAD was eaecf4a108db18d8166f685df14dc1b300ef034c. Phase base 3290024 resolves to 329002492a3cd51e261d41f8b691352993b6d5f2. The test-only commit is 05ff210906415988cd4318026833ca71b0b8f1de.",
+    "Focused heavy-run output: Test Files 1 passed (1), Tests 59 passed (59), ADV_EXIT=0. No skips occurred. The initial 52-case run also passed.",
+    "Strict tsc on the new test and imported modules exits 0. The valid-load test at lines 49-55 assigns the loader result directly to RecostInput without a cast.",
+    "Synthetic control: usage of 100000 input, 50000 output, 20000 read and 10000 write tokens costs 0.42 USD. The test at lines 87-93 updates one input price and hash, then expects 0.52 USD. The stale-hash and whitespace cases reject the modified body.",
+    "Envelope tests remove each contract key separately and reject wrong value types, a changed hash, duplicate model rows, arrays and null. The tests check GoSnapshotError instances and unchanged file bytes.",
+    "Timestamp tests accept leap dates and fractional seconds. Invalid timestamps fail on write and load. A failed write leaves the earlier bytes unchanged. A 1 MB Unicode body round trips with its independent SHA256.",
+    "File lifecycle cases reject a directory in place of a snapshot and a regular file in place of a run directory. Distinct duplicate snapshots fail without changes. The same-date replacement preserves an unrelated score and a different run.",
+    "The read-only directory test passes as uid 1001. It loads the prior snapshot and preserves its bytes after a failed write.",
+    "Recost cases check absent model ids, exact prefix behavior, monthly null and zero, legacy aliases, and the explicit unmapped source. The absent inherited-key cases now pass for snapshot inputs (the scheduled ADV-1 legacy work remains unchanged).",
+    "ADV-5: Node prints 1999-01-01T00:00:00.000Z for Date.UTC(99,0,1), and 0099-01-01T00:00:00.000Z for the ISO parse. No run uses that date.",
+    "ADV-6 and ADV-7 are static hardening observations. No link-based or same-directory concurrent writer test ran. The pass did not change product code.",
+    "A4: The new tests require exact names, full records, independent hashes, explicit errors, and unchanged bytes. The phase does not deliver a marker-consistency checker, so an all-[~] plan fixture does not apply.",
+    "A5: The plan contains no matching all-checks-pass or PASS=N/FAIL=0 claim. Both Green fix-round gate logs hold Test Files 52 passed (52), Tests 932 passed (932), and GATE_EXIT=0 at lines 295-301. Acceptance must run the full gates with the new test file.",
+    "A7: The phase delivers no banned-term filter. The frozen test exclusion list and pricing table remain byte-identical to the phase base.",
+    "Build graph: the updated copy of the prior graph used incremental mode, scanned 41 files, and affected 15. recostUsage callers are buildScoreRecord, main, and patchScoreGo. loadRunSnapshot has no graph callers at the audited HEAD. Phase 4 wires it into product scoring. Checkpoint: no-report-warranted; no utility defect observed.",
+    "git diff --check 3290024..eaecf4a passed. The scope check from the audited HEAD to test commit confirms no change to the plan or product modules. No model call, network fetch, or real run occurred.",
+    "RA-4/RC-4, RA-5/RC-5, and ADV-1 through ADV-4 are not re-filed. The new typed caller test closes the specific cast coverage gap."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git diff 3290024..eaecf4a -- harness/go-catalog.ts harness/go-cost.ts; git diff --stat 3290024..eaecf4a",
+    "TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && mkdir -p /tmp/pg-green && BENCH_META=1 npx vitest run tests/meta/go-catalog-snapshot-adversarial.test.ts --maxWorkers=1\" -> Test Files 1 passed (1), Tests 59 passed (59), exit 0",
+    "TMPDIR=/tmp/pg-green heavy-run.sh -c \"cd harness && set -o pipefail && npx tsc --noEmit --strict --target es2023 --module esnext --moduleResolution bundler --skipLibCheck --types node tests/meta/go-catalog-snapshot-adversarial.test.ts\" -> TSC=0",
+    "repo-graph update /tmp/pg-green/measure-adversarial-eaecf4a-graph.db harness/go-catalog.ts harness/tests/meta/go-catalog-snapshot.test.ts --json -> exit 0; repo-graph callers ... recostUsage --depth 2; repo-graph callers ... loadRunSnapshot --depth 2",
+    "node -e Date.UTC calendar boundary check -> 1999 versus 0099",
+    "grep -nE 'PASS=[0-9]+.*FAIL=0|all checks pass' measure/tracks/go_catalog_20261203/plan.md -> no hit",
+    "grep -nE 'Test Files|Tests |GATE_EXIT' measure/runs/go_catalog_20261203/green-gate-{default,change}-2.2r1.log -> both exit 0",
+    "git diff --quiet 3290024..eaecf4a -- harness/go-pricing.json harness/package.json -> exit 0; git diff --quiet eaecf4a..HEAD -- harness/go-cost.ts harness/go-catalog.ts measure/tracks/go_catalog_20261203/plan.md -> exit 0",
+    "git commit -m \"test(go_catalog): cover snapshot lifecycle and recost boundaries\" -- harness/tests/meta/go-catalog-snapshot-adversarial.test.ts -> 05ff210"
+  ],
+  "changed_files": [
+    "harness/tests/meta/go-catalog-snapshot-adversarial.test.ts",
+    "measure/runs/go_catalog_20261203/adversarial-eaecf4a.json",
+    "measure/runs/go_catalog_20261203/adversarial-eaecf4a.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 4,
+      "evidence": "The 59 focused tests pass on eaecf4a, with static hardening items ADV-5 through ADV-7."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 4,
+      "evidence": "The test at lines 87-93 checks a real price change after the stale-hash tests; the test also uses actual files and the typed loader."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 5,
+      "evidence": "git show --stat 05ff210 lists only the requested new test file."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 4,
+      "evidence": "The heavy-run command reports 59 passing tests and strict tsc exits zero, but concurrent writes have no runtime evidence."
+    }
+  ]
+}

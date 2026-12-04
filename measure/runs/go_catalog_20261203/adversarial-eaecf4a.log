@@ -1,0 +1,12 @@
+MEASURE_AGENT_RESULT
+role: measure-adversarial-testing
+status: complete
+track: go_catalog_20261203
+phase: Phase 2: Store and resolve run snapshots
+commits: 05ff210 (test); audit artifact commit follows
+tests_run: heavy-run.sh TMPDIR=/tmp/pg-green BENCH_META=1 npx vitest run tests/meta/go-catalog-snapshot-adversarial.test.ts --maxWorkers=1: 59 passed, exit 0; strict tsc on new test: exit 0
+files_changed: harness/tests/meta/go-catalog-snapshot-adversarial.test.ts; measure/runs/go_catalog_20261203/adversarial-eaecf4a.json; measure/runs/go_catalog_20261203/adversarial-eaecf4a.log
+plan_updates: none
+known_failures: none in the focused tests
+handoff: Gate passes. Record late ADV-5 (early UTC years), ADV-6 (path type and replacement guards), and ADV-7 (single-writer contract) in tech-debt.md; no ADV-DEFECT tests. Acceptance must use the new test file in the full gates. No product code changed. Phase base 3290024; role base and audited HEAD eaecf4a. No model calls or spend.
+END_MEASURE_AGENT_RESULT
