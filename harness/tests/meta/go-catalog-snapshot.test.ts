@@ -90,6 +90,9 @@ function validEnvelope(rawBody: string, fetchedAt: string): Record<string, unkno
 }
 
 const USAGE: TokenUsage = { input: 1_000_000, output: 0, cacheRead: 0, cacheWrite: 0 };
+// 100000 total tokens sit at or below the 200000 grok-4.7 tier threshold, so
+// the base rates (2 USD per million input tokens) apply.
+const BASE_USAGE: TokenUsage = { input: 100_000, output: 0, cacheRead: 0, cacheWrite: 0 };
 const FETCHED_AT = "2026-12-04T10:00:00.000Z";
 
 afterEach(() => {
@@ -190,15 +193,22 @@ describe("loadRunSnapshot valid loads", () => {
       expect(loaded!.source).toBe("snapshot");
       expect(loaded!.sha256).toBe(hashOf(RAW_FIXTURE));
       for (const model of ["grok-4.7", "opencode-go/grok-4.7"]) {
-        const go = recostUsage(USAGE, model, asLoaded(loaded!));
+        const go = recostUsage(BASE_USAGE, model, asLoaded(loaded!));
         expect(go.unmapped).toBe(false);
         expect(go.model_id).toBe("grok-4.7");
-        expect(go.usd).toBe(2);
+        // Base tier: (100000 / 1000000) * 2 = 0.2; pct = round(100 * 0.2 / 15 * 1000) / 1000 = 1.333.
+        expect(go.usd).toBe(0.2);
         expect(go.monthly_usage_usd).toBe(15);
-        expect(go.monthly_pct).toBe(13.333);
+        expect(go.monthly_pct).toBe(1.333);
         expect(go.pricing_sha256).toBe(loaded!.sha256);
         expect(go.rate).toBe("off-peak");
       }
+      // The selector compares the threshold with input + cache-read + cache-write
+      // tokens, so 1000000 tokens pick the 200000 tier: (1000000 / 1000000) * 4 = 4;
+      // pct = round(100 * 4 / 15 * 1000) / 1000 = 26.667.
+      const tiered = recostUsage(USAGE, "grok-4.7", asLoaded(loaded!));
+      expect(tiered.usd).toBe(4);
+      expect(tiered.monthly_pct).toBe(26.667);
     } finally {
       rmSync(dir, { recursive: true, force: true });
     }
@@ -217,8 +227,9 @@ describe("loadRunSnapshot valid loads", () => {
       expect(Object.hasOwn(loaded!.pricing.models, "qwen4-max")).toBe(false);
       expect(Object.hasOwn(loaded!.pricing.models, "grok-4.7")).toBe(true);
       expect(Object.hasOwn(loaded!.pricing.models, "constructor")).toBe(false);
-      const go = recostUsage(USAGE, "grok-4.7", asLoaded(loaded!));
-      expect(go.usd).toBe(2);
+      const go = recostUsage(BASE_USAGE, "grok-4.7", asLoaded(loaded!));
+      // Base tier: (100000 / 1000000) * 2 = 0.2.
+      expect(go.usd).toBe(0.2);
     } finally {
       rmSync(dir, { recursive: true, force: true });
     }
