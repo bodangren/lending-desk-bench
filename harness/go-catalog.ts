@@ -197,8 +197,8 @@ export function parsePublicCatalog(rawBody: string): NormalizedGoCatalog {
 }
 
 export class GoSnapshotError extends Error {
-  constructor(message: string) {
-    super(message);
+  constructor(message: string, options?: { cause?: unknown }) {
+    super(message, options);
     this.name = "GoSnapshotError";
   }
 }
@@ -235,11 +235,21 @@ function snapshotCandidates(runDir: string): string[] {
     .sort();
 }
 
+function inspectionError(path: string, error: unknown): GoSnapshotError {
+  const reason = error instanceof Error ? error.message : String(error);
+  return new GoSnapshotError(`cannot inspect ${path}: ${reason}`, { cause: error });
+}
+
 /** Throws unless the candidate is a regular file. A symlink or directory is never followed. */
 function requireRegularFile(runDir: string, name: string): void {
-  if (!lstatSync(join(runDir, name)).isFile()) {
-    throw new GoSnapshotError(`${name} is not a regular snapshot file`);
+  const path = join(runDir, name);
+  let isFile: boolean;
+  try {
+    isFile = lstatSync(path).isFile();
+  } catch (error) {
+    throw inspectionError(path, error);
   }
+  if (!isFile) throw new GoSnapshotError(`${name} is not a regular snapshot file`);
 }
 
 /**
@@ -250,7 +260,12 @@ export function writeRunSnapshot(runDir: string, rawBody: string, fetchedAt: str
   if (!isUtcTimestamp(fetchedAt)) throw new GoSnapshotError("fetched_at is not a UTC timestamp");
   const envelope = { url: GO_CATALOG_URL, fetched_at: fetchedAt, sha256: pricingSha256(rawBody), raw_body: rawBody };
   mkdirSync(runDir, { recursive: true });
-  const candidates = snapshotCandidates(runDir);
+  let candidates: string[];
+  try {
+    candidates = snapshotCandidates(runDir);
+  } catch (error) {
+    throw inspectionError(runDir, error);
+  }
   for (const name of candidates) requireRegularFile(runDir, name);
   const target = join(runDir, `go-catalog-${utcDate(fetchedAt)}.json`);
   const temporary = join(runDir, `.go-catalog.tmp-${process.pid}`);
@@ -275,7 +290,7 @@ export async function loadRunSnapshot(
     names = snapshotCandidates(runDir);
   } catch (error) {
     if ((error as NodeJS.ErrnoException).code === "ENOENT") return null;
-    throw new GoSnapshotError(`cannot read the snapshot directory: ${(error as Error).message}`);
+    throw inspectionError(runDir, error);
   }
   if (names.length === 0) return null;
   if (names.length > 1) throw new GoSnapshotError(`the run holds ${names.length} snapshot files`);
