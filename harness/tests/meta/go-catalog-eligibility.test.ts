@@ -148,12 +148,14 @@ describe("checkRunEligibility", () => {
     expect(check("glm-5.3", catalog, UNIT_SERVED).runnable).toBe(false);
   });
 
-  it("treats the absent ids toString and constructor as absent models", async () => {
+  it("treats the absent ids toString and constructor as absent models, with the catalog reason", async () => {
     const check = await loadEligibility();
     for (const id of ["toString", "constructor"]) {
-      const result = check(id, catalog, UNIT_SERVED);
-      expect(result.runnable).toBe(false);
-      expect(result.reason).not.toBeNull();
+      // The served set holds the id itself, so a mutant that treats an
+      // inherited function as a model would flip the verdict to runnable.
+      const result = check(id, catalog, new Set([id, ...UNIT_SERVED]));
+      expect(result.runnable, `the inherited key ${id} must not become a model`).toBe(false);
+      expect(result.reason).toBe(`model ${id} is absent from the public priced chat catalog`);
     }
   });
 

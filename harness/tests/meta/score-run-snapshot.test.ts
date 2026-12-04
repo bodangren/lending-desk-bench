@@ -255,38 +255,103 @@ describe("buildScoreRecord snapshot and legacy rules", () => {
   }
 });
 
-/** The grade.sh exit mapping: one real grade through the gate-blocked fixture. */
-describe("grade.sh snapshot rule", () => {
-  it("propagates GO_SNAPSHOT_REQUIRED as exit 4 and keeps the prior score bytes", async () => {
-    const work = makeWork("grade-snap-required-");
+/** The grade.sh exit mapping: real grades through the gate-blocked fixture. */
+describe("grade.sh snapshot rules", () => {
+  function setupGradeRun(prefix: string, opts: { modelRef: string; snapshots?: number; prior?: boolean }): { work: string; artifacts: string; runId: string; prior: string; cleanup: () => void; candidate: string } {
+    const work = makeWork(prefix);
     const candidate = fixtureCandidate(work);
     const artifacts = resolve(work, "artifacts");
     const runId = basename(work);
+    mkdirSync(artifacts, { recursive: true });
+    writeFileSync(resolve(artifacts, "gate.json"), JSON.stringify({ typecheck: false, build: false }));
+    writeFileSync(resolve(artifacts, "collection.json"), JSON.stringify({ valid: true, status: "blocked_by_gate" }));
+    writeFileSync(resolve(artifacts, "execution-identity.json"), JSON.stringify({ model_ref: opts.modelRef }));
+    const prior = '{"prior": true}\n';
+    if (opts.prior !== false) writeFileSync(resolve(artifacts, "score.json"), prior);
+    for (let index = 0; index < (opts.snapshots ?? 0); index++) {
+      writeFileSync(resolve(artifacts, `go-catalog-2026-12-0${4 + index}.json`), snapshotEnvelope(RUN_CATALOG_BODY, `2026-12-0${4 + index}T10:00:00.000Z`));
+    }
+    return {
+      work, artifacts, runId, prior, candidate,
+      cleanup: () => rmSync(work, { recursive: true, force: true }),
+    };
+  }
+
+  async function grade(run: ReturnType<typeof setupGradeRun>, model: string): Promise<ReturnType<typeof spawnSync>> {
+    const mod = await import("./schema4-fixtures");
+    const live = mod.createCurrentAgentRuntime({ root: run.work, arm: "b", model });
+    writeFileSync(resolve(run.artifacts, "provenance.json"), `${JSON.stringify(mod.currentSchema4Provenance({
+      fixture: FIXTURE, candidate: run.candidate, runId: run.runId, model, arm: "b", live, artifacts: run.artifacts,
+    }))}\n`);
+    return spawnSync(resolve(HARNESS, "grade.sh"), [run.runId, model, "b", "0"], {
+      cwd: HARNESS,
+      encoding: "utf8",
+      env: { ...envWithoutTrack(), ...live.environment, API_PORT: "38101", E2E_PORT: "38102", BENCH_IGNORE_LOAD: "1" },
+      maxBuffer: 16 * 1024 * 1024,
+    });
+  }
+
+  it("propagates GO_SNAPSHOT_REQUIRED as exit 4 and keeps the prior score bytes", async () => {
+    const run = setupGradeRun("grade-snap-required-", { modelRef: "opencode-go/beam-free" });
     try {
-      mkdirSync(artifacts, { recursive: true });
-      writeFileSync(resolve(artifacts, "gate.json"), JSON.stringify({ typecheck: false, build: false }));
-      writeFileSync(resolve(artifacts, "collection.json"), JSON.stringify({ valid: true, status: "blocked_by_gate" }));
-      writeFileSync(resolve(artifacts, "execution-identity.json"), JSON.stringify({ model_ref: "opencode-go/beam-free" }));
-      const prior = '{"prior": true}\n';
-      writeFileSync(resolve(artifacts, "score.json"), prior);
-      const provenance = await import("./schema4-fixtures");
-      const live = provenance.createCurrentAgentRuntime({ root: work, arm: "b", model: "opencode-go/beam-free" });
-      writeFileSync(resolve(artifacts, "provenance.json"), `${JSON.stringify(provenance.currentSchema4Provenance({
-        fixture: FIXTURE, candidate, runId, model: "opencode-go/beam-free", arm: "b", live, artifacts,
-      }))}\n`);
-      const result = spawnSync(resolve(HARNESS, "grade.sh"), [runId, "opencode-go/beam-free", "b", "0"], {
-        cwd: HARNESS,
-        encoding: "utf8",
-        env: { ...envWithoutTrack(), API_PORT: "38101", E2E_PORT: "38102", BENCH_IGNORE_LOAD: "1" },
-        maxBuffer: 16 * 1024 * 1024,
-      });
+      const result = await grade(run, "opencode-go/beam-free");
       expect(result.status, `${result.stdout}\n${result.stderr}`).toBe(4);
       expect(`${result.stdout}\n${result.stderr}`).toContain("GO_SNAPSHOT_REQUIRED");
-      expect(readFileSync(resolve(artifacts, "score.json"), "utf8"), "a scoring failure must keep the prior bytes").toBe(prior);
+      expect(readFileSync(resolve(run.artifacts, "score.json"), "utf8"), "a scoring failure must keep the prior bytes").toBe(run.prior);
     } finally {
-      rmSync(work, { recursive: true, force: true });
+      run.cleanup();
     }
   }, 300_000);
+
+  it("propagates GO_LEGACY_COST_MISSING as exit 5 for a prior score without a go block off the Go route", async () => {
+    const run = setupGradeRun("grade-legacy-missing-", { modelRef: "reference/control-1" });
+    try {
+      const result = await grade(run, "reference/control-1");
+      expect(result.status, `${result.stdout}\n${result.stderr}`).toBe(5);
+      expect(`${result.stdout}\n${result.stderr}`).toContain("GO_LEGACY_COST_MISSING");
+      expect(readFileSync(resolve(run.artifacts, "score.json"), "utf8"), "a scoring failure must keep the prior bytes").toBe(run.prior);
+    } finally {
+      run.cleanup();
+    }
+  }, 300_000);
+
+  it("propagates GO_SNAPSHOT_ERROR as exit 4 for two snapshot files", async () => {
+    const run = setupGradeRun("grade-snap-error-", { modelRef: "opencode-go/beam-free", snapshots: 2 });
+    try {
+      const result = await grade(run, "opencode-go/beam-free");
+      expect(result.status, `${result.stdout}\n${result.stderr}`).toBe(4);
+      expect(`${result.stdout}\n${result.stderr}`).toContain("GO_SNAPSHOT_ERROR");
+      expect(readFileSync(resolve(run.artifacts, "score.json"), "utf8"), "a scoring failure must keep the prior bytes").toBe(run.prior);
+    } finally {
+      run.cleanup();
+    }
+  }, 300_000);
+
+  it("writes the same document to --output as to stdout, byte for byte", async () => {
+    const run = setupGradeRun("score-output-", { modelRef: "reference/control-1", prior: false });
+    try {
+      const output = resolve(run.work, "score-out.json");
+      const result = spawnSync("npx", ["tsx", "score.ts", "--output", output], {
+        cwd: HARNESS,
+        encoding: "utf8",
+        env: {
+          ...envWithoutTrack(),
+          CANDIDATE: run.candidate,
+          ARTIFACTS: run.artifacts,
+          RUN_ID: run.runId,
+          MODEL: "reference/control-1",
+          ARM: "b",
+          BENCH_TRACK: "build",
+        },
+        timeout: 120_000,
+        maxBuffer: 16 * 1024 * 1024,
+      });
+      expect(result.status, `${result.stdout}\n${result.stderr}`).toBe(0);
+      expect(readFileSync(output, "utf8")).toBe(result.stdout);
+    } finally {
+      run.cleanup();
+    }
+  }, 180_000);
 });
 
 /** The regrade fixture: the real regrade-run.sh with a stub grade.sh and tsx. */
