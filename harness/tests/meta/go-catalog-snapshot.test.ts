@@ -1,5 +1,16 @@
 import { createHash } from "node:crypto";
-import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import {
+  existsSync,
+  lstatSync,
+  mkdirSync,
+  mkdtempSync,
+  readdirSync,
+  readFileSync,
+  rmSync,
+  statSync,
+  symlinkSync,
+  writeFileSync,
+} from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { describe, expect, it } from "vitest";
@@ -58,6 +69,11 @@ function row(doc: typeof FIXTURE_DOC, id: string): Record<string, unknown> {
 
 function snapshotFiles(dir: string): string[] {
   return readdirSync(dir).filter((name) => name.startsWith("go-catalog-") && name.endsWith(".json")).sort();
+}
+
+/** The candidate names that are regular files, not directories or symlinks. */
+function snapshotRegularFiles(dir: string): string[] {
+  return snapshotFiles(dir).filter((name) => statSync(join(dir, name)).isFile());
 }
 
 function readEnvelope(dir: string): Record<string, unknown> {
@@ -464,4 +480,107 @@ describe("snapshot date and url validation (fix round 1)", () => {
       }
     });
   }
+});
+
+describe("snapshot entry types (fix round 2)", () => {
+  it("writeRunSnapshot throws for a directory with a snapshot name and deletes nothing", async () => {
+    const { writeRunSnapshot, GoSnapshotError } = await loadSnapshotModule();
+    const dir = makeTempTree();
+    try {
+      const victim = join(dir, expectedFileName(FETCHED_AT));
+      mkdirSync(victim);
+      writeFileSync(join(victim, "marker.txt"), "kept\n");
+      let caught: unknown = null;
+      try {
+        await writeRunSnapshot(dir, RAW_FIXTURE, FETCHED_AT);
+      } catch (error) {
+        caught = error;
+      }
+      expect(caught, "the writer must not remove a directory that holds a snapshot name").toBeInstanceOf(GoSnapshotError);
+      expect(existsSync(join(victim, "marker.txt")), "the directory contents must survive the failed write").toBe(true);
+      expect(snapshotRegularFiles(dir), "the failed write must leave no new snapshot file").toEqual([]);
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
+  it("loadRunSnapshot throws GoSnapshotError for a directory with a snapshot name", async () => {
+    const { loadRunSnapshot, GoSnapshotError } = await loadSnapshotModule();
+    const dir = makeTempTree();
+    try {
+      const victim = join(dir, expectedFileName(FETCHED_AT));
+      mkdirSync(victim);
+      writeFileSync(join(victim, "marker.txt"), "kept\n");
+      let caught: unknown = null;
+      let loaded: unknown = "unset";
+      try {
+        loaded = await loadRunSnapshot(dir);
+      } catch (error) {
+        caught = error;
+      }
+      expect(loaded, "a directory must not read as an absent snapshot").not.toBeNull();
+      expect(caught, "a directory with a snapshot name must fail closed").toBeInstanceOf(GoSnapshotError);
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
+  it("loadRunSnapshot throws GoSnapshotError for a symlink with a snapshot name", async () => {
+    const { loadRunSnapshot, GoSnapshotError } = await loadSnapshotModule();
+    const dir = makeTempTree();
+    try {
+      const target = join(dir, "outside-envelope.json");
+      writeFileSync(target, `${JSON.stringify(validEnvelope(RAW_FIXTURE, FETCHED_AT), null, 2)}\n`);
+      symlinkSync(target, join(dir, expectedFileName(FETCHED_AT)));
+      let caught: unknown = null;
+      let loaded: unknown = "unset";
+      try {
+        loaded = await loadRunSnapshot(dir);
+      } catch (error) {
+        caught = error;
+      }
+      expect(loaded, "a symlink must not load as a snapshot file").not.toBeNull();
+      expect(caught, "the loader must not follow a symlink with a snapshot name").toBeInstanceOf(GoSnapshotError);
+      expect(readFileSync(target, "utf8"), "the symlink target must survive the failed load").toContain("raw_body");
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
+  it("writeRunSnapshot throws for a symlink with a snapshot name and leaves the target untouched", async () => {
+    const { writeRunSnapshot, GoSnapshotError } = await loadSnapshotModule();
+    const dir = makeTempTree();
+    try {
+      const target = join(dir, "outside-envelope.json");
+      writeFileSync(target, `${JSON.stringify(validEnvelope(RAW_FIXTURE, FETCHED_AT), null, 2)}\n`);
+      const link = join(dir, expectedFileName(FETCHED_AT));
+      symlinkSync(target, link);
+      let caught: unknown = null;
+      try {
+        await writeRunSnapshot(dir, RAW_FIXTURE, FETCHED_AT);
+      } catch (error) {
+        caught = error;
+      }
+      expect(caught, "the writer must not replace a symlink that holds a snapshot name").toBeInstanceOf(GoSnapshotError);
+      expect(lstatSync(link).isSymbolicLink(), "the symlink must survive the failed write").toBe(true);
+      expect(readFileSync(target, "utf8"), "the symlink target must keep its bytes").toContain("raw_body");
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
+  it("still replaces an existing regular snapshot file and leaves exactly one file", async () => {
+    const { writeRunSnapshot, loadRunSnapshot } = await loadSnapshotModule();
+    const dir = makeTempTree();
+    try {
+      writeEnvelopeFile(dir, expectedFileName(FETCHED_AT), validEnvelope(RAW_FIXTURE, "2026-12-01T10:00:00.000Z"));
+      await writeRunSnapshot(dir, RAW_FIXTURE, FETCHED_AT);
+      expect(snapshotFiles(dir)).toEqual([expectedFileName(FETCHED_AT)]);
+      const envelope = readEnvelope(dir);
+      expect(envelope.fetched_at).toBe(FETCHED_AT);
+      await expect(loadRunSnapshot(dir)).resolves.not.toBeNull();
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
 });
