@@ -358,7 +358,7 @@ TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.s
   absent. Check `export-site-data.py` uses the newest snapshot's `url` and
   `fetched_at`, and uses frozen `source` and `retrieved` when no snapshot
   exists. Owner role: mid-red.
-- [~] 4.4 Green: In `harness/score.ts`, let `buildScoreRecord` read the prior
+- [x] 4.4 Green: In `harness/score.ts`, let `buildScoreRecord` read the prior `777f2b5`
   `input.artifacts/score.json` and carry its `go` block for a legacy regrade.
   Require a snapshot when the run has no snapshot, no prior Go block, and
   `model_ref` starts with `opencode-go/`. Use `Object.hasOwn` for model
@@ -394,6 +394,18 @@ TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.s
   Update `harness/schedule-tests/daily-schedule-green.test.ts` to remove
   `recost-1` from `STEPS` and keep `recost-2`.
   Owner role: jr-green.
+  Result: The Red state was confirmed with the changed files stashed. The
+  score, legacy-consumer, go-catalog, go-cost, `run.sh` driver, and schedule
+  tests, the strict tsc command, and both logic gates passed. The schedule set
+  fails only titles of the base set. The weekly job writes the public catalog
+  file and the served list. The recost trigger and its readers are retired.
+  Logs: `measure/runs/go_catalog_20261203/green-redstate-4.4.log`,
+  `measure/runs/go_catalog_20261203/green-files-4.4.log`,
+  `measure/runs/go_catalog_20261203/green-schedule-4.4.log`,
+  `measure/runs/go_catalog_20261203/green-tsc-4.4.log`,
+  `measure/runs/go_catalog_20261203/green-gate-default-4.4.log`,
+  `measure/runs/go_catalog_20261203/green-gate-change-4.4.log`, and
+  `measure/runs/go_catalog_20261203/green-a966381.log`.
 
 ## Phase 5: Verify raw score economics and regrade
 
