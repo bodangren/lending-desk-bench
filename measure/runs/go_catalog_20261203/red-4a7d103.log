@@ -1,0 +1,12 @@
+MEASURE_AGENT_RESULT
+role: measure-mid-red
+status: red
+track: go_catalog_20261203
+phase: Phase 2: Store and resolve run snapshots
+commits: ad4590f7a4727190abea9ffd123953498206fe55 (corrected snapshot recost cases); the plan update and this log sit in the commit that follows it
+tests_run: RED_TEST_COMMAND: TMPDIR=/tmp/pg-green heavy-run.sh -c "cd harness && BENCH_META=1 npx vitest run tests/meta/go-catalog-snapshot.test.ts --maxWorkers=1". With Green's uncommitted implementation in the tree the run exits 0 and all 18 cases pass, which confirms the corrected contract against the implementation; at the Red commit ee24e07 the same file fails for the missing exports (missing module state proven in the red-3290024.log run). The tier finding of Green is correct: the FR-2 selector compares the 200000 threshold with input + cache-read + cache-write tokens, so the old 1000000-token usage picked the override tier. Arithmetic: base usage {input 100000} gives (100000 / 1000000) * 2 = 0.2 USD and round(100 * 0.2 / 15 * 1000) / 1000 = 1.333 percent; tier usage {input 1000000} gives (1000000 / 1000000) * 4 = 4 USD and round(100 * 4 / 15 * 1000) / 1000 = 26.667 percent. The other numeric expectations were re-checked: monthly_usage_usd 15 comes straight from the fixture go.monthly_usage.go of grok-4.7, the sha256 values compare the implementation against an independent createHash over the same UTF-8 bytes, and no other hand-computed cost sits in the file.
+files_changed: harness/tests/meta/go-catalog-snapshot.test.ts (corrected recost cases), measure/tracks/go_catalog_20261203/plan.md (task 2.1 SHA replaced and retry result added), measure/runs/go_catalog_20261203/red-4a7d103.log (new)
+plan_updates: task 2.1 stays [x] with its first line ending in the new backticked SHA `ad4590f` and a retry Result line citing this log; task 2.2 stays [~]
+known_failures: none new. At the Red commit the file fails for the missing exports by design; with Green's tree the file passes.
+handoff: task 2.2 Green may continue from ad4590f. The pinned recost contract: a 100000-token usage prices grok-4.7 and opencode-go/grok-4.7 at usd 0.2, monthly_pct 1.333, monthly_usage_usd 15, rate "off-peak"; a 1000000-token usage prices at usd 4, monthly_pct 26.667; pricing_sha256 equals the snapshot sha256. Green's uncommitted go-catalog.ts, go-cost.ts, and its untracked log were not staged, edited, or reverted. No question for the user.
+END_MEASURE_AGENT_RESULT

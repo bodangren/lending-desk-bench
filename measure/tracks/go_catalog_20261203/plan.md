@@ -79,13 +79,16 @@ TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.s
 
 ## Phase 2: Store and resolve run snapshots
 
-- [x] 2.1 Red: Add `harness/tests/meta/go-catalog-snapshot.test.ts` with the
-  endpoint fixture `ee24e07`
+- [x] 2.1 Red: Add `harness/tests/meta/go-catalog-snapshot.test.ts` with the endpoint fixture `ad4590f`
   Result: Red log at `measure/runs/go_catalog_20261203/red-3290024.log`; the
   envelope and loader cases fail for the missing exports `writeRunSnapshot`,
   `loadRunSnapshot`, and `GoSnapshotError`, and the `pricingSha256` guard
   case passes. The ADV-2 price-bound lexemes sit in plan task 4.1, so this
-  Red adds no price-bound case.. Cover the envelope keys `url`, `fetched_at`, `sha256`, and
+  Red adds no price-bound case.
+  Result: Red retry after the tier finding of Green; log at
+  `measure/runs/go_catalog_20261203/red-4a7d103.log`. The recost cases use a
+  100000-token base-tier usage (usd 0.2, monthly_pct 1.333) and one
+  1000000-token case pins the 200000 tier (usd 4, monthly_pct 26.667).. Cover the envelope keys `url`, `fetched_at`, `sha256`, and
   `raw_body`; UTC timestamps; raw-body hashing through `pricingSha256`; one
   file per run; and valid loading. Edge cases cover no snapshot, invalid JSON,
   a hash mismatch, and multiple snapshot files. Owner role: mid-red.
