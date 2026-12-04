@@ -93,7 +93,7 @@ TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.s
   `raw_body`; UTC timestamps; raw-body hashing through `pricingSha256`; one
   file per run; and valid loading. Edge cases cover no snapshot, invalid JSON,
   a hash mismatch, and multiple snapshot files. Owner role: mid-red.
-- [~] 2.2 Green: Add exported `writeRunSnapshot(runDir, rawBody, fetchedAt)` `e699c26`
+- [x] 2.2 Green: Add exported `writeRunSnapshot(runDir, rawBody, fetchedAt)` `c1de026`
   and `loadRunSnapshot(runDir)` in `harness/go-catalog.ts`. Store the envelope
   at `runs/<run-id>/artifacts/go-catalog-<YYYY-MM-DD>.json`. Here `runDir` is
   `runs/<run-id>/artifacts`. Enforce one file per run.
@@ -124,6 +124,14 @@ TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.s
   `measure/runs/go_catalog_20261203/green-tsc-2.2r1.log`,
   `measure/runs/go_catalog_20261203/green-gate-default-2.2r1.log`, and
   `measure/runs/go_catalog_20261203/green-gate-change-2.2r1.log`.
+  Result: Fix round 2 Green: `c1de026`. The writer replaces regular snapshot
+  files only. A snapshot-named directory or symlink makes the writer and the
+  loader throw `GoSnapshotError`. Focused and regression tests, the strict
+  tsc command, and both logic gates passed. Logs:
+  `measure/runs/go_catalog_20261203/green-6376db2.log`,
+  `measure/runs/go_catalog_20261203/green-tsc-2.2r2.log`,
+  `measure/runs/go_catalog_20261203/green-gate-default-2.2r2.log`, and
+  `measure/runs/go_catalog_20261203/green-gate-change-2.2r2.log`.
 
 ## Phase 3: Edit shelved card scope
 
