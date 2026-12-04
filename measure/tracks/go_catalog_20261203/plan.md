@@ -88,11 +88,12 @@ TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.s
   Result: Red retry after the tier finding of Green; log at
   `measure/runs/go_catalog_20261203/red-4a7d103.log`. The recost cases use a
   100000-token base-tier usage (usd 0.2, monthly_pct 1.333) and one
-  1000000-token case pins the 200000 tier (usd 4, monthly_pct 26.667).. Cover the envelope keys `url`, `fetched_at`, `sha256`, and
+  1000000-token case pins the 200000 tier (usd 4, monthly_pct 26.667).
+  Cover the envelope keys `url`, `fetched_at`, `sha256`, and
   `raw_body`; UTC timestamps; raw-body hashing through `pricingSha256`; one
   file per run; and valid loading. Edge cases cover no snapshot, invalid JSON,
   a hash mismatch, and multiple snapshot files. Owner role: mid-red.
-- [x] 2.2 Green: Add exported `writeRunSnapshot(runDir, rawBody, fetchedAt)` `a933e93`
+- [~] 2.2 Green: Add exported `writeRunSnapshot(runDir, rawBody, fetchedAt)` `a933e93`
   and `loadRunSnapshot(runDir)` in `harness/go-catalog.ts`. Store the envelope
   at `runs/<run-id>/artifacts/go-catalog-<YYYY-MM-DD>.json`. Here `runDir` is
   `runs/<run-id>/artifacts`. Enforce one file per run.
@@ -105,6 +106,8 @@ TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.s
   Preserve alias resolution for legacy `GoPricing`. Add these changes so the
   valid-load case can call `recostUsage(usage, id, loadRunSnapshot(dir))`.
   Resolve a valid snapshot before table fallback. Owner role: jr-green.
+  Fix round 1 Red: `d126ca3` — RA-1/RC-1, RA-2/RC-3, RC-2, RA-3, RA-6; log
+  `measure/runs/go_catalog_20261203/red-2cd163b.log`.
   Result: The focused snapshot test, the four regression tests, the strict
   tsc command, and both logic gates passed. Logs:
   `measure/runs/go_catalog_20261203/green-cb6d781.log`,
