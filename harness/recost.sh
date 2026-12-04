@@ -1,6 +1,9 @@
 #!/usr/bin/env bash
-# Rewrite go economics on existing score.json files from the pinned price table.
-# Does not re-run agents or change functional totals.
+# Rewrite go economics on existing score.json files from the run snapshot of
+# each run (artifacts/go-catalog-*.json). A score without a snapshot keeps its
+# stored go block: the script logs a legacy skip and exits zero. A run with an
+# invalid snapshot or no recoverable cost makes the script exit 4 or 5 after
+# the loop. Does not re-run agents or change functional totals.
 set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 H="$ROOT/harness"
@@ -17,6 +20,7 @@ else
   shopt -u nullglob
 fi
 n=0
+failed=0
 for path in "${paths[@]}"; do
   [ -f "$path" ] || continue
   # Skip empty or truncated score files left by crashed runs.
@@ -28,7 +32,14 @@ for path in "${paths[@]}"; do
     echo "SKIP invalid JSON $path" >&2
     continue
   fi
-  "$TSX" "$H/go-cost.ts" --patch-score "$path" >/dev/null
-  n=$((n + 1))
+  rc=0
+  "$TSX" "$H/go-catalog.ts" recost-score "$path" >/dev/null || rc=$?
+  if [ "$rc" -eq 0 ]; then
+    n=$((n + 1))
+  else
+    echo "FAIL $path (recost exit $rc)" >&2
+    if [ "$failed" -eq 0 ] || [ "$rc" -gt "$failed" ]; then failed=$rc; fi
+  fi
 done
-echo "recosted $n score.json files from harness/go-pricing.json"
+echo "recosted $n score.json files from the run snapshots"
+exit "$failed"

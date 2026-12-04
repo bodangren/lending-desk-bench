@@ -18,7 +18,7 @@ import {
 } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { afterAll, describe, expect, it } from "vitest";
-import { publicCatalogJson } from "./public-catalog-fixture";
+import { mirrorFrozenPrices, publicCatalogJson } from "./public-catalog-fixture";
 
 const ROOT = resolve(import.meta.dirname, "../..");
 const HARNESS = join(ROOT, "harness");
@@ -156,6 +156,7 @@ function baseEnv(f: PickFixture): Record<string, string> {
 }
 
 function runTs(f: PickFixture, exclude: string[] = []): PickResult {
+  mirrorFrozenPrices(f.catalog, f.pricing);
   const args = [
     join(HARNESS, "daily-pick.ts"), "--public-catalog", f.catalog, "--served", f.served,
     "--date", DATE, "--runs-root", f.runs, "--pricing", f.pricing, "--day-dir", f.days,
@@ -860,6 +861,7 @@ function setBoard(f: JobFixture, count: number): void {
 }
 
 function runJob(f: JobFixture, options: { args?: string[]; env?: Record<string, string> } = {}): JobResult {
+  mirrorFrozenPrices(f.catalog, f.pricing);
   const env: Record<string, string> = {
     PATH: `${f.bin}:${dirname(process.execPath)}:/usr/bin:/bin`,
     HOME: f.home, TMPDIR: f.root, TMP: f.root, TSX_DISABLE_CACHE: "1", _BENCH_ENV_LOADED: "1",

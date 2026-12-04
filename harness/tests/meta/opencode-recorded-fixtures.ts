@@ -6,6 +6,8 @@ import { assessCandidateContract } from "../../candidate-contract";
 import { executionIdentityFingerprint } from "../../execution-identity";
 import { buildProvenance } from "../../provenance-record";
 import { buildScoreRecord } from "../../score";
+import { writeRunSnapshot } from "../../go-catalog";
+import { RUN_CATALOG_BODY } from "./go-catalog-fixtures";
 import { ADVISORY, CRITERIA, PROBES } from "../criteria";
 import { createFakeOpencode } from "./schema4-fixtures";
 import { HARNESS, IMAGE, ROOT, SKILLS } from "./opencode-run-fixtures";
@@ -73,6 +75,8 @@ export async function makeRecordedWorkspace() {
       writeJson(resolve(artifacts,"provenance.json"),provenance);
       writeJson(resolve(artifacts,"gate.json"),{typecheck:true,build:true}); writeJson(resolve(artifacts,"collection.json"),{valid:true,status:"collected"});
       writeJson(resolve(artifacts,"results.json"),Object.fromEntries([...Object.keys(CRITERIA),...Object.keys(PROBES),...ADVISORY].map(id=>[id,false])));
+      // A Go run prices itself from its run snapshot (go_catalog_20261203).
+      writeRunSnapshot(artifacts,RUN_CATALOG_BODY,"2026-12-04T10:00:00.000Z");
       const score: any = await buildScoreRecord({candidate,artifacts,runId:id,model:`opencode-go/${model}`,arm:"b"});
       if (!trusted) { score.trusted=false; score.publishable=false; score.rankable=false; }
       writeJson(resolve(artifacts,"score.json"),score);

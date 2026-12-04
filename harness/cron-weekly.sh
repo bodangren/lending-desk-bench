@@ -33,6 +33,9 @@ trap 'exit 143' TERM
 WEEK="$(date -u +%Gw%V)"
 LOG="$ROOT/reports/weekly-cron-$WEEK.log"
 MSG_FILE="$ROOT/.tmp/weekly-commit-msg.txt"
+# The credentialed inventory below only reports drift. weekly.sh writes the
+# public catalog file reports/go-public-catalog-$WEEK.json and the served list
+# that decide which Go models run.
 CATALOG="$ROOT/reports/go-catalog-$WEEK.json"
 
 # This host never meets the preflight idle budget, so every run proceeds

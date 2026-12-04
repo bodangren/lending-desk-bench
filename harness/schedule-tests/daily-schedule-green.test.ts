@@ -13,7 +13,7 @@ const HARNESS = join(ROOT, "harness");
 const REAL_NODE = process.execPath;
 const DAILY_SCRIPT = process.env.BENCH_GREEN_CRON_DAILY ?? join(HARNESS, "cron-daily.sh");
 const DAY = "2026-10-26";
-const STEPS = ["recost-1", "rescore-all", "guard-10", "batch-build", "guard-81", "rescore-week", "recost-2", "python-export-site-data.py", "python-generate-model-pages.py", "cleanup"];
+const STEPS = ["rescore-all", "guard-10", "batch-build", "guard-81", "rescore-week", "recost-2", "python-export-site-data.py", "python-generate-model-pages.py", "cleanup"];
 
 type Fixture = { root: string; repo: string; log: string; home: string; bin: string; runs: string; days: string; pricing: string; catalog: string; served: string; chrome: string; meminfo: string };
 
@@ -60,6 +60,9 @@ function fixture(failCompare = false): Fixture {
   writeFileSync(catalog, publicCatalogJson(["glm-5.2"]));
   writeFileSync(served, "opencode-go/glm-5.2\n");
   writeFileSync(log, "");
+  // The pre-batch recost step is retired (go_catalog_20261203). The counter
+  // starts at its retired slot, so the one post-batch call keeps the name recost-2.
+  writeFileSync(join(root, "recost.count"), "1");
   // The D28 memory seam: a fixture file, never the real /proc/meminfo.
   writeFileSync(meminfo, "MemTotal: 16384000 kB\nMemAvailable: 16000000 kB\n");
 

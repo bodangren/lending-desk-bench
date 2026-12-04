@@ -14,8 +14,10 @@
 # execution identity, executor cohort, executor snapshot, and diff are copied
 # forward. The executor snapshot holds the config snapshot and the session
 # export that the score record and the executor attestation read. Without it
-# the new score reads invalid. If grading fails for a harness reason
-# (grade.sh exit 4), the previous artifacts come back.
+# the new score reads invalid. The prior score.json and every go-catalog-*.json
+# snapshot also come forward: the score reads its legacy go block and the run
+# snapshot from them. If grading fails for a harness reason (grade.sh exit 2,
+# 4, or 5), the previous artifacts come back and the script returns that exit.
 # Runs whose agent produced nothing, or whose tree has a hard violation, are
 # skipped and keep their record. A legacy Pi run keeps every artifact byte:
 # the regrade prints one SKIP line and leaves the run untouched (spec FR-8).
@@ -96,6 +98,12 @@ mkdir -p "$OUT"
 for keep in session.json.gz session.json session.err execution-identity.json executor-cohort.json executor candidate.diff pi-agent; do
   [ -e "$PREV/$keep" ] && cp -a "$PREV/$keep" "$OUT/$keep"
 done
+# The prior score and the run snapshot feed the cost rules of score.ts. Expand
+# the snapshot glob inside the previous directory, then check each path.
+[ -f "$PREV/score.json" ] && cp -a "$PREV/score.json" "$OUT/score.json"
+for snapshot in "$PREV"/go-catalog-*.json; do
+  [ -f "$snapshot" ] && cp -a "$snapshot" "$OUT/$(basename "$snapshot")"
+done
 [ -s "$WORK/.regrade-violation.json" ] && mv "$WORK/.regrade-violation.json" "$OUT/contract-violation.json"
 
 restore_previous() {
@@ -103,7 +111,7 @@ restore_previous() {
   rm -rf "$OUT"; mv "$PREV" "$OUT"
   # The agent's tree stays in candidate-original; a later attempt grafts again.
   rm -rf "$WORK/candidate/node_modules" "$WORK/candidate/.next"
-  exit 4
+  exit "${2:-4}"
 }
 
 # Comparison tree: the current fixture, or the track's variant regenerated from
@@ -158,6 +166,6 @@ AGENT_EXIT="$AGENT_EXIT" THINKING="$THINKING" API_PORT="$API_PORT" E2E_PORT="$E2
   "$H/grade.sh" "$RUN_ID" "$MODEL" "$ARM" "$WALL" || RC=$?
 # Drain the private dependency copy: 442MB per regraded run would fill the disk.
 rm -rf "$WORK/candidate/node_modules" "$WORK/candidate/.next"
-if [ "$RC" -eq 4 ] || [ "$RC" -eq 2 ]; then restore_previous "grade.sh stopped with exit $RC"; fi
+if [ "$RC" -eq 4 ] || [ "$RC" -eq 2 ] || [ "$RC" -eq 5 ]; then restore_previous "grade.sh stopped with exit $RC" "$RC"; fi
 node -e 'const s=JSON.parse(require("node:fs").readFileSync(process.argv[1],"utf8")); console.log(`[${s.run_id ?? process.argv[2]}] REGRADED total=${s.total} valid=${s.valid} adherence=${s.adherence?.contract ?? "-"} ${(s.invalid_reasons||[]).slice(0,2).join("; ")}`);' "$OUT/score.json" "$RUN_ID"
 exit "$RC"

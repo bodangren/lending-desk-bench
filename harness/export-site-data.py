@@ -7,6 +7,7 @@ Export presentation data for the GitHub Pages site.
 """
 from __future__ import annotations
 
+import hashlib
 import importlib.util
 import json
 import re
@@ -127,6 +128,33 @@ def series_runs(runs: list[Path], kind: str) -> list[Path]:
 
 def load_go_pricing() -> dict:
     return json.loads((ROOT / "harness/go-pricing.json").read_text(encoding="utf8"))
+
+
+def newest_snapshot_source() -> tuple[str, str] | None:
+    """The (url, fetched_at) of the valid run snapshot with the greatest fetched_at.
+
+    Reads runs/*/artifacts/go-catalog-*.json. A snapshot is valid when it is a
+    JSON object with a string url, a string fetched_at, and a raw_body whose
+    SHA256 equals sha256. No valid snapshot gives None, so the caller keeps the
+    frozen table's source and retrieved values.
+    """
+    best: tuple[str, str] | None = None
+    for path in sorted((ROOT / "runs").glob("*/artifacts/go-catalog-*.json")):
+        try:
+            snapshot = json.loads(path.read_text(encoding="utf8"))
+        except (OSError, ValueError):
+            continue
+        if not isinstance(snapshot, dict):
+            continue
+        url, fetched_at = snapshot.get("url"), snapshot.get("fetched_at")
+        raw_body, digest = snapshot.get("raw_body"), snapshot.get("sha256")
+        if not (isinstance(url, str) and isinstance(fetched_at, str) and isinstance(raw_body, str)):
+            continue
+        if hashlib.sha256(raw_body.encode("utf8")).hexdigest() != digest:
+            continue
+        if best is None or fetched_at > best[1]:
+            best = (url, fetched_at)
+    return best
 
 
 def batch_models(pricing: dict) -> list[tuple[str, dict]]:
@@ -741,6 +769,7 @@ def domain_trust_block(pricing: dict) -> dict:
 
 def main() -> None:
     pricing = load_go_pricing()
+    snapshot_source = newest_snapshot_source()
     models = []
     history_models = []
     for model_id, spec in batch_models(pricing):
@@ -894,8 +923,8 @@ def main() -> None:
             else {}
         ),
         "pricing": {
-            "source": pricing.get("source"),
-            "retrieved": pricing.get("retrieved"),
+            "source": snapshot_source[0] if snapshot_source else pricing.get("source"),
+            "retrieved": snapshot_source[1] if snapshot_source else pricing.get("retrieved"),
             "high_usage_min_requests_per_month": pricing.get("high_usage_min_requests_per_month"),
         },
     }

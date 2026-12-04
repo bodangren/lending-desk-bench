@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Weekly OpenCode Go matrix: catalog fetch, recost if the pinned price table
-# changed, rescore if the harness hashes changed, then No Skills + Skills runs
+# Weekly OpenCode Go matrix: catalog fetch, public catalog and served list,
+# rescore if the harness hashes changed, then No Skills + Skills runs
 # per High Usage model on all four tracks (plan-work.ts work list per track),
 # recost, then refresh the public site. Repeats per track come from batch.sh
 # (build 3, others 1); set REPS to override every track.
@@ -44,17 +44,38 @@ else
   echo "catalog fetch failed; continue with the pinned table" >&2
 fi
 
-# Recost first if the pinned price table changed (bench_incremental FR-4): a
-# price edit is a pure go-pricing.json operation over existing score.json
-# files and schedules no agent runs. The marker under reports/ records the
-# last-seen sha256 after each recost decision.
-PRICE_SHA="$(sha256sum "$H/go-pricing.json" | cut -d" " -f1)"
-PRICE_MARKER="$ROOT/reports/go-pricing.sha"
-if [ ! -f "$PRICE_MARKER" ] || [ "$(cat "$PRICE_MARKER")" != "$PRICE_SHA" ]; then
-  echo "PRICING CHANGED — recost every score.json from harness/go-pricing.json"
-  ./recost.sh
+# The public catalog and the served list decide which Go models the batch
+# runs (run eligibility). One unauthenticated request writes the public file.
+# A failure keeps a prior week file; without a file the batch skips every Go
+# model and logs each skip.
+if "$H/node_modules/.bin/tsx" "$H/go-catalog.ts" public-list --output "$ROOT/reports/go-public-catalog-$WEEK.json"; then
+  echo "public catalog wrote reports/go-public-catalog-$WEEK.json"
+else
+  echo "public catalog fetch failed; the batch skips Go models without a public file" >&2
 fi
-printf "%s\n" "$PRICE_SHA" > "$PRICE_MARKER"
+SERVED_TMP="$ROOT/reports/.go-served-$WEEK.tmp"
+if "$H/opencode-credential.sh" seed; then
+  served_ok=""
+  for attempt in 1 2 3; do
+    if opencode_host_run models --standalone > "$SERVED_TMP" && [ -s "$SERVED_TMP" ]; then
+      served_ok=1
+      break
+    fi
+    [ "$attempt" -lt 3 ] && sleep 5
+  done
+  if [ -n "$served_ok" ]; then
+    mv "$SERVED_TMP" "$ROOT/reports/go-served-$WEEK.txt"
+    echo "served list wrote reports/go-served-$WEEK.txt"
+  else
+    rm -f "$SERVED_TMP"
+    echo "served list failed; the batch skips Go models without a served file" >&2
+  fi
+else
+  echo "Console credential seed failed; the batch skips Go models without a served file" >&2
+fi
+
+# A price change needs no recost trigger: each run prices itself from its own
+# run snapshot, and recost.sh skips a legacy score with its stored go block.
 
 # Rescore next if the harness hashes changed (bench_incremental FR-3): a
 # scoring-only harness change cures provenance staleness for every run with

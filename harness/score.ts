@@ -7,11 +7,11 @@
  * tsx re-pays cold start + full suite hashing on every call (~10s) and is the main
  * reason the meta suite times out and agents thrash on "failed evaluations".
  */
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { extractUsage, extractOpenCodeUsage, emptyUsage } from "./usage.js";
-import { recostUsage } from "./go-cost.js";
+import { GoCostError, resolveRunGoCost } from "./go-catalog.js";
 import { runDoctor, loadBaseline, penaltyOver, PENALTY_FULL, DOCTOR_VERSION, type DoctorReport } from "./doctor.js";
 import { currentHashes } from "./provenance.js";
 import { assessCandidateContract, resolveTrack, type BenchTrack, type CandidateContract } from "./candidate-contract.js";
@@ -207,6 +207,11 @@ export async function buildScoreRecord(input: ScoreEnv): Promise<Record<string, 
     usage = await extractUsage(join(artifacts, "session.json"));
   }
 
+  // FR-4: the run snapshot prices the run; a legacy run keeps its prior go block.
+  // The resolver throws GO_SNAPSHOT_ERROR, GO_SNAPSHOT_REQUIRED, or
+  // GO_LEGACY_COST_MISSING before any score is built.
+  const go = await resolveRunGoCost({ artifacts, usage, model });
+
   const loaded = loadTrackContext(track, artifacts);
   invalidReasons.push(...loaded.reasons);
   const context: TrackContext = loaded.context ?? (
@@ -308,7 +313,7 @@ export async function buildScoreRecord(input: ScoreEnv): Promise<Record<string, 
     time_on_task_seconds: input.wallSeconds ?? 0,
     grading_seconds: input.gradingSeconds ?? 0,
     usage,
-    go: recostUsage(usage, model),
+    go,
     agent_exit: input.agentExit ?? 0,
     gate: { typecheck, build, passed: gatePassed },
     tiers: metrics.tiers,
@@ -363,6 +368,23 @@ export async function mainFromEnv(env: NodeJS.ProcessEnv = process.env): Promise
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1])) {
-  const record = await mainFromEnv();
-  console.log(JSON.stringify(record, null, 2));
+  const outputIndex = process.argv.indexOf("--output");
+  const outputPath = outputIndex >= 0 ? process.argv[outputIndex + 1] : undefined;
+  if (outputIndex >= 0 && !outputPath) {
+    console.error("score: --output requires a path");
+    process.exit(2);
+  }
+  try {
+    const record = await mainFromEnv();
+    const text = JSON.stringify(record, null, 2);
+    // The output file is written only after the whole record exists.
+    if (outputPath) writeFileSync(outputPath, `${text}\n`);
+    console.log(text);
+  } catch (error) {
+    if (error instanceof GoCostError) {
+      console.error(error.message);
+      process.exit(error.exitCode);
+    }
+    throw error;
+  }
 }

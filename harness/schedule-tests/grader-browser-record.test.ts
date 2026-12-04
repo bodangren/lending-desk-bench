@@ -55,7 +55,12 @@ case "$(basename "$1")" in
     echo "browser ready"
     echo '${RECORD_LINE}'
     ;;
-  score.ts) printf '{"valid":true,"total":50,"axes":{"quality":1},"adherence":{"contract":1}}\\n' ;;
+  score.ts)
+    # The stub honors --output like the real score.ts: it writes the file and stdout.
+    json='{"valid":true,"total":50,"axes":{"quality":1},"adherence":{"contract":1}}'
+    if [ "\${2:-}" = "--output" ]; then printf '%s\\n' "$json" > "\${3:?}"; fi
+    printf '%s\\n' "$json"
+    ;;
   *) exit 0 ;;
 esac
 `;

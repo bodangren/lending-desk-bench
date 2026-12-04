@@ -118,13 +118,14 @@ export function loadPricing(path: string = DEFAULT_PRICING_PATH): { pricing: GoP
 
 export function resolveGoModelId(model: string | undefined, pricing: GoPricing): string | null {
   if (!model) return null;
-  if (pricing.models[model]) return model;
-  if (pricing.aliases[model]) return pricing.aliases[model];
+  // Own keys only: an id such as toString or constructor is not a priced model.
+  if (Object.hasOwn(pricing.models, model)) return model;
+  if (Object.hasOwn(pricing.aliases, model)) return pricing.aliases[model];
   const slash = model.lastIndexOf("/");
   if (slash >= 0) {
     const tail = model.slice(slash + 1);
-    if (pricing.models[tail]) return tail;
-    if (pricing.aliases[tail]) return pricing.aliases[tail];
+    if (Object.hasOwn(pricing.models, tail)) return tail;
+    if (Object.hasOwn(pricing.aliases, tail)) return pricing.aliases[tail];
   }
   return null;
 }
@@ -187,8 +188,8 @@ export function recostUsage(
     rate: null,
   };
   if (!modelId) return empty;
+  if (!Object.hasOwn(loaded.pricing.models, modelId)) return empty;
   const spec = loaded.pricing.models[modelId];
-  if (!spec) return empty;
   const usd = goUsd(usage, selectRates(spec, usage));
   const monthly = spec.monthly_usage_usd;
   const monthlyPct = monthly !== null && monthly > 0 ? Math.round((100 * usd) / monthly * 1000) / 1000 : null;

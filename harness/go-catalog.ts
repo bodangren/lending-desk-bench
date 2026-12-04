@@ -1,8 +1,8 @@
 import { existsSync, lstatSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { fetchPublicCatalog, GO_CATALOG_URL, pricingSha256 } from "./go-cost";
-import type { GoRates, GoRunPricing } from "./go-cost";
+import { fetchPublicCatalog, GO_CATALOG_URL, pricingSha256, recostUsage } from "./go-cost";
+import type { GoCost, GoRates, GoRunPricing, TokenUsage } from "./go-cost";
 
 export type GoRunModel = {
   rates: GoRates;
@@ -351,6 +351,63 @@ export async function loadRunSnapshot(
   return { source: "snapshot", pricing: { models: catalog.models, deepseek_rate: "off-peak" }, sha256 };
 }
 
+/** A cost rule failure of a run. The CLI maps `exitCode` to the process exit. */
+export class GoCostError extends Error {
+  readonly code: "GO_SNAPSHOT_ERROR" | "GO_SNAPSHOT_REQUIRED" | "GO_LEGACY_COST_MISSING";
+  readonly exitCode: 4 | 5;
+  constructor(code: GoCostError["code"], message: string, options?: { cause?: unknown }) {
+    super(`${code}: ${message}`, options);
+    this.name = "GoCostError";
+    this.code = code;
+    this.exitCode = code === "GO_LEGACY_COST_MISSING" ? 5 : 4;
+  }
+}
+
+function readJsonRecord(path: string): Record<string, unknown> | null | undefined {
+  // undefined: no file. null: a file that is not a JSON object.
+  if (!existsSync(path)) return undefined;
+  try {
+    const value: unknown = JSON.parse(readFileSync(path, "utf8"));
+    return isRecord(value) ? value : null;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * The `go` block of one run (spec FR-4). A run with a valid snapshot recosts
+ * only from it. A run without a snapshot keeps the `go` block of its prior
+ * score. Otherwise the run fails when it needs a snapshot, fails when its
+ * prior score holds no cost, or gets the unmapped block.
+ */
+export async function resolveRunGoCost(opts: {
+  artifacts: string;
+  usage: TokenUsage;
+  model: string | undefined;
+}): Promise<GoCost> {
+  let snapshot: Awaited<ReturnType<typeof loadRunSnapshot>>;
+  try {
+    snapshot = await loadRunSnapshot(opts.artifacts);
+  } catch (error) {
+    if (error instanceof GoSnapshotError) throw new GoCostError("GO_SNAPSHOT_ERROR", error.message, { cause: error });
+    throw error;
+  }
+  if (snapshot !== null) return recostUsage(opts.usage, opts.model, snapshot);
+  const prior = readJsonRecord(join(opts.artifacts, "score.json"));
+  const priorGo = isRecord(prior) && isRecord(prior.go) ? (prior.go as unknown as GoCost) : null;
+  const identity = readJsonRecord(join(opts.artifacts, "execution-identity.json"));
+  const modelRef = isRecord(identity) && typeof identity.model_ref === "string" ? identity.model_ref : "";
+  const goRoute = modelRef.startsWith(GO_PREFIX);
+  if (priorGo === null && goRoute) {
+    throw new GoCostError("GO_SNAPSHOT_REQUIRED", `the run holds no go-catalog snapshot and no prior go block for ${modelRef}`);
+  }
+  if (priorGo !== null) return priorGo;
+  if (prior !== undefined) {
+    throw new GoCostError("GO_LEGACY_COST_MISSING", `the prior score of ${modelRef || "the run"} holds no go block`);
+  }
+  return recostUsage(opts.usage, opts.model, { source: "unmapped", pricing: null, sha256: null });
+}
+
 export type EligibilityResult = { runnable: boolean; reason: string | null };
 
 const GO_PREFIX = "opencode-go/";
@@ -534,11 +591,59 @@ async function runFilterRunnable(argv: string[]): Promise<void> {
   }
 }
 
+/**
+ * recost.sh helper: refreshes the `go` block of one score.json from the run
+ * snapshot in its directory. A score without a snapshot keeps its block (a
+ * legacy skip). Returns the process exit code.
+ */
+async function runRecostScore(argv: string[]): Promise<number> {
+  const scorePath = argv[0];
+  if (!scorePath || !existsSync(scorePath)) {
+    console.error("go-catalog: recost-score requires a score.json path");
+    return 2;
+  }
+  const artifacts = dirname(resolve(scorePath));
+  const score = readJsonRecord(scorePath);
+  if (!isRecord(score)) {
+    console.error(`SKIP invalid JSON ${scorePath}`);
+    return 0;
+  }
+  const usage = isRecord(score.usage) ? (score.usage as TokenUsage) : {};
+  const model = typeof score.model === "string" ? score.model : undefined;
+  let snapshot: Awaited<ReturnType<typeof loadRunSnapshot>>;
+  try {
+    snapshot = await loadRunSnapshot(artifacts);
+  } catch (error) {
+    console.error(`GO_SNAPSHOT_ERROR: ${scorePath}: ${(error as Error).message}`);
+    return 4;
+  }
+  if (snapshot === null) {
+    if (isRecord(score.go)) {
+      console.error(`recost: legacy skip ${scorePath} (no snapshot; the stored go block stays)`);
+      return 0;
+    }
+    try {
+      score.go = await resolveRunGoCost({ artifacts, usage, model });
+    } catch (error) {
+      if (error instanceof GoCostError) {
+        console.error(`${error.code}: ${scorePath}`);
+        return error.exitCode;
+      }
+      throw error;
+    }
+  } else {
+    score.go = recostUsage(usage, model, snapshot);
+  }
+  writeFileSync(scorePath, JSON.stringify(score, null, 2) + "\n");
+  return 0;
+}
+
 async function main(argv: string[]): Promise<void> {
   const command = argv[0];
   if (command === "preflight") return runPreflight(argv.slice(1));
   if (command === "public-list") return runPublicList(argv.slice(1));
   if (command === "filter-runnable") return runFilterRunnable(argv.slice(1));
+  if (command === "recost-score") process.exit(await runRecostScore(argv.slice(1)));
   console.error("go-catalog: usage: go-catalog.ts preflight|public-list ...");
   process.exit(2);
 }

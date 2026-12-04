@@ -201,7 +201,7 @@ function loadBoard(value: string | undefined): Board | null {
 // A day record is authoritative for its run id; the latest date per model
 // wins. No widen, policy, or quota rule applies here.
 function oldestBoardEntry(
-  board: Board | null, provider: string, models: GoPricing["models"], blocked: Set<string>,
+  board: Board | null, provider: string, isFree: (id: string) => boolean, blocked: Set<string>,
   rundate: Map<string, string>, localRuns: Map<string, Map<string, string>>,
 ): { model: string; route: string; date: string } | null {
   if (board === null) return null;
@@ -220,7 +220,7 @@ function oldestBoardEntry(
     // An entry with no dated run has no last test date, so it cannot be
     // re-tested. The old empty-pick skip still applies to such a board.
     if (date === "0000-00-00") continue;
-    if (!freePrice(models[model])) continue;
+    if (!isFree(model)) continue;
     rows.push({ model, route: entry.route ?? `${provider}/${model}`, date });
   }
   rows.sort((a, b) => {
@@ -386,6 +386,16 @@ function selection(args: Args): never {
   const live = [...new Set(publicCatalog.live)];
   if (live.length === 0) fault("the public catalog has no live chat models");
   const publicPriced = (id: string): boolean => Object.hasOwn(publicCatalog.catalog.models, id);
+  // A free model has explicit zero public prices. A public paid price beats a
+  // frozen free entry. A model that the public file does not hold falls back
+  // to the frozen table.
+  const freeModel = (id: string): boolean => {
+    if (publicPriced(id)) {
+      const row = publicCatalog.catalog.models[id];
+      return zeroRates(row.rates) && row.tiers.every((tier) => zeroRates(tier));
+    }
+    return freePrice(Object.hasOwn(models, id) ? models[id] : undefined);
+  };
 
   const served = new Set(
     readFileSync(requireFile(args.served, "served"), "utf8")
@@ -557,7 +567,7 @@ function selection(args: Args): never {
     ...excluded, ...unpriced, ...gone, ...unservable, ...thisWeek, ...retestThisWeek,
   ]);
   const retest = pick === null
-    ? oldestBoardEntry(board, provider, models, blocked, rundate, byModel)
+    ? oldestBoardEntry(board, provider, freeModel, blocked, rundate, byModel)
     : null;
   const selected = pick ?? retest?.model ?? null;
   const reason = pick !== null

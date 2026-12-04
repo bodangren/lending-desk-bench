@@ -179,8 +179,11 @@ validation succeeds. Host preflight records load and never blocks the replacemen
 Both arms start from the same fixture and receive the same prompt. The only intentional
 difference is the allowed instructional material.
 
-Cost is percent of that model’s monthly Go Usage column. After a price change, update
-`harness/go-pricing.json` and run `./harness/recost.sh`. Do not re-run the agent.
+Cost is percent of that model’s monthly Go Usage column. Each new run stores the public Go
+catalog body at `runs/<run-id>/artifacts/go-catalog-<YYYY-MM-DD>.json` and prices itself from
+that snapshot. A price change needs no recost trigger. `./harness/recost.sh` refreshes the cost of
+a run from its own snapshot and skips a legacy score with its stored cost. The frozen rates in
+`harness/go-pricing.json` stay as legacy data and board policy. Do not re-run the agent.
 
 ### Provider credentials
 

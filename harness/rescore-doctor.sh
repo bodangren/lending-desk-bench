@@ -10,6 +10,10 @@
 # provenance record, never from the run ID. A legacy Pi run keeps its
 # score.json bytes: the rescore prints one SKIP line and leaves the run
 # untouched (spec FR-8). A score.json is replaced only by a valid record.
+# The go block follows the cost rules of score.ts: a run snapshot in the run's
+# artifacts prices the run, a legacy score keeps its stored go block, and a
+# GO_SNAPSHOT_* or GO_LEGACY_COST_MISSING failure prints FAIL and keeps the
+# prior score.json. A rescore never reads the frozen price table.
 # A suite edit that changes what the tests assert needs regrade-run.sh instead:
 # a rescore reuses the old results.
 set -uo pipefail

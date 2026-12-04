@@ -1063,13 +1063,9 @@ fs.writeFileSync(process.argv[2], JSON.stringify(pick, null, 2) + "\n");
       daily_fail "playwright: the system Chrome is missing or does not run at $PW_CHROME"
       exit 2
     fi
-    PRICE_SHA="$(sha256sum "$H/go-pricing.json" | cut -d' ' -f1)"
-    PRICE_MARKER="$ROOT/reports/go-pricing.sha"
-    if [ ! -f "$PRICE_MARKER" ] || [ "$(cat "$PRICE_MARKER")" != "$PRICE_SHA" ]; then
-      ./recost.sh
-    fi
+    # Each run prices itself from its own snapshot, so a table change has no
+    # recost trigger and the pricing marker is retired.
     mkdir -p "$ROOT/reports"
-    printf '%s\n' "$PRICE_SHA" > "$PRICE_MARKER"
     HASHES="$("$H/node_modules/.bin/tsx" "$H/provenance.ts" --shell)"
     HASH_MARKER="$ROOT/reports/harness-hashes.sha"
     if [ ! -f "$HASH_MARKER" ] || [ "$(cat "$HASH_MARKER")" != "$HASHES" ]; then

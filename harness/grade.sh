@@ -95,17 +95,42 @@ write_invalid() {
   node -e 'const fs=require("node:fs"); fs.writeFileSync(process.argv[1], JSON.stringify({schema:3,track:process.argv[6],valid:false,trusted:false,publishable:false,rankable:false,provenance_valid:false,suite_current:false,blocked_by_gate:false,invalid_reasons:[process.argv[5]],run_id:process.argv[2],model:process.argv[3],arm:process.argv[4],invalid:process.argv[5],total:null})+"\n");' "$OUT/score.json" "$RUN_ID" "$MODELFULL" "$ARM" "$reason" "$BENCH_TRACK"
 }
 
+# score_record builds the score into score.json.new, checks that the file is a
+# JSON object, then replaces score.json. A failure keeps the prior score.json.
+# Return: 0 replaced; 4 for GO_SNAPSHOT_ERROR or GO_SNAPSHOT_REQUIRED; 5 for
+# GO_LEGACY_COST_MISSING; 1 for any other failure.
 score_record() {
   GRADE_END=$(date +%s)
+  local rc=0
+  rm -f "$OUT/score.json.new"
   CANDIDATE="$CAND" VARIANT="$CONTRACT_ROOT" BENCH_TRACK="$BENCH_TRACK" ARTIFACTS="$OUT" AGENT_EXIT="${AGENT_EXIT:-0}" \
     WALL_SECONDS="$WALL" GRADING_SECONDS="$((GRADE_END-GRADE_START))" \
     MODEL="$MODELFULL" ARM="$ARM" RUN_ID="$RUN_ID" THINKING="${THINKING:-max}" \
     GATE_BLOCKED="${GATE_BLOCKED:-0}" \
-    "$TSX" score.ts > "$OUT/score.json"
+    "$TSX" score.ts --output "$OUT/score.json.new" > /dev/null || rc=$?
+  if [ "$rc" -ne 0 ]; then
+    rm -f "$OUT/score.json.new"
+    if [ "$rc" -eq 4 ] || [ "$rc" -eq 5 ]; then return "$rc"; fi
+    return 1
+  fi
+  if ! node -e 'const fs=require("node:fs"); const score=JSON.parse(fs.readFileSync(process.argv[1], "utf8")); process.exit(score !== null && typeof score === "object" && !Array.isArray(score) ? 0 : 1);' "$OUT/score.json.new" 2>/dev/null; then
+    rm -f "$OUT/score.json.new"
+    return 1
+  fi
+  mv "$OUT/score.json.new" "$OUT/score.json"
 }
 
 score_is_valid() {
   node -e 'const fs=require("node:fs"); const score=JSON.parse(fs.readFileSync(process.argv[1], "utf8")); process.exit(score.valid === true ? 0 : 1);' "$OUT/score.json"
+}
+
+# Scores, then reports 0 for a valid record. 1 means an invalid record or a
+# failed score; 4 and 5 pass the GO cost rule exits through.
+score_and_validate() {
+  local rc=0
+  score_record || rc=$?
+  [ "$rc" -eq 0 ] || return "$rc"
+  score_is_valid
 }
 TRACE="$OUT/trace.jsonl"
 
@@ -197,7 +222,7 @@ echo "[$RUN_ID] gate typecheck=$TC build=$BD"
 cd "$H"
 if [ "$TC" != true ] || [ "$BD" != true ]; then
   printf '{"valid":true,"status":"blocked_by_gate"}\n' > "$OUT/collection.json"
-  GATE_BLOCKED=1 score_record && score_is_valid
+  GATE_BLOCKED=1 score_and_validate
   exit $?
 fi
 
@@ -210,7 +235,8 @@ if [ "$BENCH_TRACK" = "tests" ]; then
     exit 4
   fi
   printf '{"valid":true,"status":"collected"}\n' > "$OUT/collection.json"
-  if score_record && score_is_valid; then exit 0; else exit 1; fi
+  score_and_validate
+  exit $?
 fi
 
 # The docs-and-ops grader writes its deterministic result map directly.
@@ -221,7 +247,8 @@ if [ "$BENCH_TRACK" = "docs-and-ops" ]; then
     exit 4
   fi
   printf '{"valid":true,"status":"collected"}\n' > "$OUT/collection.json"
-  if score_record && score_is_valid; then exit 0; else exit 1; fi
+  score_and_validate
+  exit $?
 fi
 
 # Suite selection by track:
@@ -288,7 +315,14 @@ if ! "$TSX" collect.ts "$OUT/unit-raw.json" "$OUT/api-raw.json" \
   exit 4
 fi
 printf '{"valid":true,"status":"collected"}\n' > "$OUT/collection.json"
-if score_record && score_is_valid; then
+SCORE_RC=0
+score_record || SCORE_RC=$?
+case "$SCORE_RC" in
+  0) ;;
+  4|5) exit "$SCORE_RC" ;;
+  *) echo "[$RUN_ID] score.ts failed; the prior score.json stays" >&2; exit 1 ;;
+esac
+if score_is_valid; then
   SCORE_VALID=1
 else
   SCORE_VALID=0
