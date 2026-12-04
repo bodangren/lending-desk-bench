@@ -19,6 +19,7 @@ import { createServer as createTcpServer } from "node:net";
 import { tmpdir } from "node:os";
 import { dirname, relative, resolve } from "node:path";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { goPreflightEnv, RUN_CATALOG_BODY } from "./go-catalog-fixtures";
 import {
   activeApiRow,
   catalogComment,
@@ -33,7 +34,21 @@ import { createFakeOpencode, TEST_MODEL } from "./schema4-fixtures";
 const PROVIDER = "opencode-go";
 const PRESENT_MODEL = TEST_MODEL;
 const MISSING_MODEL = "hungerg-free";
-const PRESENT_REF = `${PROVIDER}/${PRESENT_MODEL}`;
+// Phase 4 seam fixtures: the stub catalog prices and serves every model the
+// driver executes, including the fake-opencode catalog-missing hungerg-free
+// row, so the Go preflight never stops a route case.
+const DRIVER_SERVED_TEXT = ["opencode-go/beam-free", "opencode-go/deepseek-v4.1-flash", `opencode-go/${MISSING_MODEL}`].join("\n") + "\n";
+const DRIVER_CATALOG_BODY = JSON.stringify((() => {
+  const doc = JSON.parse(RUN_CATALOG_BODY) as { object: string; data: Array<Record<string, unknown>> };
+  doc.data.push({
+    id: MISSING_MODEL,
+    object: "model",
+    type: "chat",
+    cost: { text: { input: { price: 0 }, output: { price: 0 } } },
+    go: { monthly_usage: null },
+  });
+  return doc;
+})());const PRESENT_REF = `${PROVIDER}/${PRESENT_MODEL}`;
 const MISSING_REF = `${PROVIDER}/${MISSING_MODEL}`;
 const LIMIT = { context: 1000000, input: 1000000, output: 65536 };
 // N1: the real Console API entries for catalog-listed Go models carry only
@@ -220,6 +235,18 @@ function stageTempRepo(opts: {
     MAX_LOAD_PER_CPU: "1000000", MIN_AVAIL_MB: "0", MAX_SWAP_USED_MB: "100000000",
     OPENCODE_API_KEY: "CANARY-ACCESS-99", THINKING: "xhigh",
   };
+  // Phase 4 seam (go_catalog_20261203): the preflight fetch is stubbed and the
+  // served file stays in the staged repo. The driver runs the catalog-missing
+  // model hungerg-free, so the stub body and served list must price and serve
+  // it; the fake-opencode catalog miss that drives the helper route is a
+  // different list and stays missing.
+  writeFileSync(resolve(repo, "go-preflight-catalog.json"), DRIVER_CATALOG_BODY);
+  writeFileSync(resolve(repo, "go-preflight-served.txt"), DRIVER_SERVED_TEXT);
+  Object.assign(env, goPreflightEnv({
+    fetchLog: resolve(repo, "go-preflight-fetch.log"),
+    fetchBody: DRIVER_CATALOG_BODY,
+    servedFile: resolve(repo, "go-preflight-served.txt"),
+  }));
   return {
     repo, harness, bin, runtime, fake, apiFile, podmanControl, podmanCapture,
     podmanCalls, id, out, env,
@@ -263,6 +290,10 @@ const KNOWN_HOST_DIAGNOSTIC = [
   /host busy/,
   /preflight exited/,
   /^\s{2}/,
+  // Phase 4 seam (go_catalog_20261203): the Go preflight success line is
+  // fixture noise, and its failure line is the reason of the two model-id
+  // injection cases that the preflight now stops first.
+  /^go-catalog: preflight ok model=/,
 ];
 
 /**
@@ -401,6 +432,17 @@ describe("F2/FR1: the real run.sh routes a catalog-missing model through the hel
   }, 120_000);
 });
 
+/** The failure contract of the Go preflight: exit 2, the named error, and no artifacts. */
+function expectPreflightRejection(r: RouteResult, label: string): void {
+  expect(r.status, `${label}: the preflight must stop the run with exit 2`).toBe(2);
+  expect(r.stderr, `${label}: the preflight failure names the error token`).toContain("GO_RUN_PREFLIGHT_ERROR");
+  expect(existsSync(resolve(r.run.out, "executor/opencode.json")), `${label}: F1/D3 writes no partial config`).toBe(false);
+  expect(existsSync(resolve(r.run.out, "execution-identity.json")), `${label}: F1 builds no identity on the failure path`).toBe(false);
+  expect(existsSync(resolve(r.run.out, "executor-cohort.json")), `${label}: F1 builds no cohort on the failure path`).toBe(false);
+  expect(existsSync(resolve(r.run.out, "provenance.json")), `${label}: F1 exits before provenance`).toBe(false);
+  expect(existsSync(resolve(r.run.out, "score.json")), `${label}: F1 exits before grading`).toBe(false);
+}
+
 describe("F1/F2: every failure class exits 2 through the real run.sh", () => {
   const cases: { name: string; opts: Parameters<typeof runTempRoute>[0] }[] = [
     { name: "a disabled entry", opts: { model: MISSING_MODEL, catalog: "missing", apiData: [disabledRow()] } },
@@ -420,20 +462,29 @@ describe("F1/F2: every failure class exits 2 through the real run.sh", () => {
         prep: (run) => writeFileSync(run.apiFile, "{not json"),
       },
     },
-    {
-      name: "a model ID with a space",
-      opts: { model: MISSING_MODEL, catalog: "missing", execModel: "bad model" },
-    },
-    {
-      name: "a model ID with a semicolon",
-      opts: { model: MISSING_MODEL, catalog: "missing", execModel: "evil;id" },
-    },
+  ];
+  // The model-id injection cases now stop at the Go preflight before any
+  // route work: the preflight is the first gate that rejects an id that is
+  // not a priced catalog model, so the reason is the preflight token.
+  const preflightCases: { name: string; opts: Parameters<typeof runTempRoute>[0] }[] = [
+    { name: "a model ID with a space", opts: { model: MISSING_MODEL, catalog: "missing", execModel: "bad model" } },
+    { name: "a model ID with a semicolon", opts: { model: MISSING_MODEL, catalog: "missing", execModel: "evil;id" } },
   ];
   for (const failure of cases) {
     it(`${failure.name} exits 2 with one reason and no config, staging, provenance, or score`, async () => {
       const r = await runTempRoute(failure.opts);
       try {
         expectEntryFailure(r, `F1/FR1: ${failure.name}`);
+      } finally {
+        r.run.cleanup();
+      }
+    }, 120_000);
+  }
+  for (const failure of preflightCases) {
+    it(`${failure.name} exits 2 at the Go preflight with no config, staging, provenance, or score`, async () => {
+      const r = await runTempRoute(failure.opts);
+      try {
+        expectPreflightRejection(r, `F1/FR1: ${failure.name}`);
       } finally {
         r.run.cleanup();
       }

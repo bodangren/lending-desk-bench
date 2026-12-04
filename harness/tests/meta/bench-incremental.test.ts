@@ -23,7 +23,7 @@ const EXPORT_SCRIPT = resolve(HARNESS, "export-site-data.py");
 
 type Json = Record<string, unknown>;
 type Arm = "a" | "b";
-type Workspace = { root: string; runs: string; pricing: string };
+type Workspace = { root: string; runs: string; pricing: string; publicCatalog: string; served: string };
 type Template = {
   work: string;
   track: BenchTrack;
@@ -96,7 +96,29 @@ function makeWorkspace(models: Record<string, Json>): Workspace {
   const pricing = join(root, "go-pricing.json");
   mkdirSync(runs);
   writeJson(pricing, pricingFor(models));
-  return { root, runs, pricing };
+  // Phase 4 seam (go_catalog_20261203): the runnable filter of batch.sh reads
+  // a public-catalog envelope and a served file, so the workspace stages both
+  // with every workspace model priced and served.
+  const rawBody = JSON.stringify({
+    object: "list",
+    data: Object.keys(models).map((id) => ({
+      id,
+      object: "model",
+      type: "chat",
+      cost: { text: { input: { price: 0.1, cache: { read: 0.01 } }, output: { price: 0.2 } } },
+      go: { monthly_usage: { go: 15 } },
+    })),
+  });
+  const publicCatalog = join(root, "go-public-catalog.json");
+  writeJson(publicCatalog, {
+    url: "https://opencode.ai/inference/go/v1/models",
+    fetched_at: "2026-12-04T10:00:00.000Z",
+    sha256: createHash("sha256").update(rawBody, "utf8").digest("hex"),
+    raw_body: rawBody,
+  });
+  const served = join(root, "go-served.txt");
+  writeFileSync(served, `${Object.keys(models).map((id) => `opencode-go/${id}`).join("\n")}\n`);
+  return { root, runs, pricing, publicCatalog, served };
 }
 
 function trackSetSource(track: Exclude<BenchTrack, "build">): string {
@@ -428,6 +450,8 @@ function runBatchDry(workspace: Workspace, force: boolean): ReturnType<typeof sp
       DRY_RUN: "1",
       BENCH_RUNS_ROOT: workspace.runs,
       BENCH_PRICING_PATH: workspace.pricing,
+      BENCH_GO_PUBLIC_CATALOG: workspace.publicCatalog,
+      BENCH_GO_SERVED_FILE: workspace.served,
       BENCH_SELFCHECK: "skip",
       BENCH_CANARY: "0",
       WEEK: "2026w50",

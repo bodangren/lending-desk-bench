@@ -3,6 +3,7 @@ import { tmpdir } from "node:os";
 import { basename, resolve } from "node:path";
 import { spawnSync } from "node:child_process";
 import { describe, expect, it } from "vitest";
+import { goPreflightEnv } from "./go-catalog-fixtures";
 
 const ROOT = resolve(import.meta.dirname, "../../..");
 const HARNESS = resolve(ROOT, "harness");
@@ -38,13 +39,18 @@ describe("run-level executor provenance", () => {
     const id = runId("meta-overlay-control");
     const work = resolve(ROOT, "runs", id);
     try {
-      const result = run("local", "reference-control", "b", id, {
+      mkdirSync(work, { recursive: true });
+      // Phase 4 seam (go_catalog_20261203): the driver spreads the shared
+      // preflight fixture; the local provider runs no Go preflight fetch.
+      const env: NodeJS.ProcessEnv = {
         ...process.env,
         AGENT_SKIP: "1",
         OVERLAY: REFERENCE,
         BENCH_IGNORE_LOAD: "1",
         THINKING: "xhigh",
-      });
+      };
+      Object.assign(env, goPreflightEnv({ fetchLog: resolve(work, "go-preflight-fetch.log") }));
+      const result = run("local", "reference-control", "b", id, env);
       expect(result.status, result.stdout + "\n" + result.stderr).toBe(0);
 
       const provenance = parseArtifact(id, "provenance.json");

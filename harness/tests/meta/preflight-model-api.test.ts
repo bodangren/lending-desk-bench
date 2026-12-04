@@ -1,4 +1,5 @@
 import { spawn, spawnSync, type SpawnSyncReturns } from "node:child_process";
+import { createHash } from "node:crypto";
 import {
   chmodSync,
   copyFileSync,
@@ -720,6 +721,28 @@ function preparePreflightBatch(model: string, helperMode = "delegate"): Prefligh
       },
     },
   }));
+  // Phase 4 seam (go_catalog_20261203): the runnable filter of batch.sh reads
+  // a public-catalog envelope and a served file, so the staged batch gets both
+  // with the staged model priced and served.
+  const goRawBody = JSON.stringify({
+    object: "list",
+    data: [{
+      id: model,
+      object: "model",
+      type: "chat",
+      cost: { text: { input: { price: 0.1, cache: { read: 0.01 } }, output: { price: 0.2 } } },
+      go: { monthly_usage: { go: 15 } },
+    }],
+  });
+  const goPublicCatalog = resolve(root, "go-public-catalog.json");
+  writeFileSync(goPublicCatalog, JSON.stringify({
+    url: "https://opencode.ai/inference/go/v1/models",
+    fetched_at: "2026-12-04T10:00:00.000Z",
+    sha256: createHash("sha256").update(goRawBody, "utf8").digest("hex"),
+    raw_body: goRawBody,
+  }));
+  const goServed = resolve(root, "go-served.txt");
+  writeFileSync(goServed, `opencode-go/${model}\n`);
   // A fake sleep on the PATH. The batch calls it between retries; the test
   // never calls it directly.
   const sleepLog = resolve(root, "sleep-calls.txt");
@@ -759,6 +782,8 @@ exec "${realPython3}" "\$@"
           PATH: `${bin}:${run.env.PATH}`,
           HELPER_MODE: helperMode,
           BENCH_PRICING_PATH: pricing,
+          BENCH_GO_PUBLIC_CATALOG: goPublicCatalog,
+          BENCH_GO_SERVED_FILE: goServed,
           BENCH_SELFCHECK: "skip",
           FORCE: "1", ARMS: "a", REPS: "1", WEEK: "2099w01",
           ...extraEnv,

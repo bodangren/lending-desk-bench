@@ -384,20 +384,18 @@ describe("go-catalog.ts public-list CLI", () => {
     }
   }, 120_000);
 
-  const FAILURE_BODIES: Array<[string, string]> = [
-    ["HTTP 404", "__status:404"],
-    ["a malformed envelope", "not json"],
-    ["an empty list", '{"object":"list","data":[]}'],
+  const FAILURE_BODIES: Array<[string, string, string | undefined]> = [
+    ["HTTP 404", "status:404", undefined],
+    ["a malformed envelope", "ok", "not json"],
+    ["an empty list", "ok", '{"object":"list","data":[]}'],
   ];
 
-  for (const [label, body] of FAILURE_BODIES) {
+  for (const [label, mode, fetchBody] of FAILURE_BODIES) {
     it(`exits non-zero for ${label}, keeps a prior output file, and leaves no file on a first run`, async () => {
       const dir = makeTempTree();
       try {
         const prior = join(dir, "prior.json");
         writeFileSync(prior, '{"prior": true}\n');
-        const mode = body.startsWith("__status:") ? body.slice(9) : undefined;
-        const fetchBody = body.startsWith("__status:") ? undefined : body;
         const failed = spawnGoCli(["public-list", "--output", prior], { home: dir, fetchMode: mode, fetchBody });
         expect(failed.status, `${label} must fail`).not.toBe(0);
         expect(readFileSync(prior, "utf8"), "a prior output file must keep its bytes").toBe('{"prior": true}\n');

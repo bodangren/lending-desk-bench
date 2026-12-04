@@ -4,6 +4,7 @@ import { createHash } from "node:crypto";
 import { createRequire } from "node:module";
 import { dirname, resolve } from "node:path";
 import { createFakeOpencode, TEST_MODEL } from "./schema4-fixtures";
+import { goPreflightEnv } from "./go-catalog-fixtures";
 
 export const ROOT = resolve(import.meta.dirname, "../../..");
 export const HARNESS = resolve(ROOT, "harness");
@@ -190,6 +191,10 @@ else process.exitCode = 97;
     // A canary exercises the old API-key forwarding path without a real credential.
     OPENCODE_API_KEY: "CANARY-ACCESS-99", THINKING: "xhigh",
   };
+  // Phase 4 seam (go_catalog_20261203): every run.sh driver spreads the
+  // preflight fixture, so the Go preflight fetch is stubbed and the served
+  // file stays inside the fixture temp (test-strategy section 5).
+  Object.assign(env, goPreflightEnv({ fetchLog: resolve(temp, "go-preflight-fetch.log") }));
   return {
     arm, temp, fake, id, work, out, runtime, skillRoot, opencodeHit, podmanCapture, podmanControl, env,
     model, apiFile,

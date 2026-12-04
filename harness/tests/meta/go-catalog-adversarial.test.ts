@@ -542,15 +542,20 @@ describe("adversarial: hostile price values on every price field", () => {
     });
   }
 
-  it("accepts zero, a denormal, and an exponent form on a price field and keeps the value", () => {
+  it("accepts zero and an exponent form, pins the 1e-300 floor, and rejects a denormal below it", () => {
     const zero = expectAccepted(derivedBody((doc) => { row(doc, "qwen4-max").cost.text.input.price = 0; }), "qwen4-max", "zero");
     expect(zero.rates.input).toBe(0);
-    const denormal = expectAccepted(
+    const floor = expectAccepted(
+      withRaw(derivedBody((doc) => { row(doc, "qwen4-max").cost.text.input.price = "__RAW__"; }), "__RAW__", "1e-300"),
+      "qwen4-max",
+      "floor",
+    );
+    expect(floor.rates.input).toBe(1e-300);
+    expectOnlyRejected(
       withRaw(derivedBody((doc) => { row(doc, "qwen4-max").cost.text.input.price = "__RAW__"; }), "__RAW__", "5e-324"),
       "qwen4-max",
-      "denormal",
+      "denormal below the 1e-300 floor",
     );
-    expect(denormal.rates.input).toBe(5e-324);
     const exponent = expectAccepted(
       withRaw(derivedBody((doc) => { row(doc, "qwen4-max").cost.text.input.price = "__RAW__"; }), "__RAW__", "1.5E0"),
       "qwen4-max",
