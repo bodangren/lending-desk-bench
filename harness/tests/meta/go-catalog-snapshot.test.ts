@@ -2,7 +2,7 @@ import { createHash } from "node:crypto";
 import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
-import { afterEach, describe, expect, it } from "vitest";
+import { describe, expect, it } from "vitest";
 import { GO_CATALOG_URL, pricingSha256, recostUsage, type GoPricing, type TokenUsage } from "../../go-cost";
 
 /**
@@ -89,15 +89,17 @@ function validEnvelope(rawBody: string, fetchedAt: string): Record<string, unkno
   return { url: GO_CATALOG_URL, fetched_at: fetchedAt, sha256: hashOf(rawBody), raw_body: rawBody };
 }
 
+/** Restores the caller timezone exactly: set back, or deleted when unset (RA-6). */
+function restoreTz(previousTz: string | undefined): void {
+  if (previousTz === undefined) delete process.env.TZ;
+  else process.env.TZ = previousTz;
+}
+
 const USAGE: TokenUsage = { input: 1_000_000, output: 0, cacheRead: 0, cacheWrite: 0 };
 // 100000 total tokens sit at or below the 200000 grok-4.7 tier threshold, so
 // the base rates (2 USD per million input tokens) apply.
 const BASE_USAGE: TokenUsage = { input: 100_000, output: 0, cacheRead: 0, cacheWrite: 0 };
 const FETCHED_AT = "2026-12-04T10:00:00.000Z";
-
-afterEach(() => {
-  delete process.env.TZ;
-});
 
 describe("go-snapshot guard", () => {
   it("hashes the exact UTF-8 bytes of a raw body with pricingSha256", () => {
@@ -149,7 +151,7 @@ describe("writeRunSnapshot envelope", () => {
       const files = snapshotFiles(dir);
       expect(files, "the file name must hold the UTC date").toEqual([expectedFileName(fetchedAt)]);
     } finally {
-      process.env.TZ = previousTz;
+      restoreTz(previousTz);
       rmSync(dir, { recursive: true, force: true });
     }
   });
@@ -160,7 +162,9 @@ describe("writeRunSnapshot envelope", () => {
     try {
       await writeRunSnapshot(dir, RAW_FIXTURE, "2026-12-04T10:00:00.000Z");
       await writeRunSnapshot(dir, RAW_FIXTURE, "2026-12-05T10:00:00.000Z");
-      expect(snapshotFiles(dir).length).toBeLessThanOrEqual(1);
+      expect(snapshotFiles(dir)).toEqual(["go-catalog-2026-12-05.json"]);
+      const envelope = readEnvelope(dir);
+      expect(envelope.fetched_at).toBe("2026-12-05T10:00:00.000Z");
     } finally {
       rmSync(dir, { recursive: true, force: true });
     }
@@ -327,4 +331,137 @@ describe("loadRunSnapshot validation", () => {
       rmSync(dir, { recursive: true, force: true });
     }
   });
+});
+
+describe("snapshot file globs (fix round 1)", () => {
+  it("throws GoSnapshotError for a run directory with only go-catalog-bad.json", async () => {
+    const { loadRunSnapshot, GoSnapshotError } = await loadSnapshotModule();
+    const dir = makeTempTree();
+    try {
+      writeFileSync(join(dir, "go-catalog-bad.json"), "not a snapshot\n");
+      let caught: unknown = null;
+      let loaded: unknown = "unset";
+      try {
+        loaded = await loadRunSnapshot(dir);
+      } catch (error) {
+        caught = error;
+      }
+      expect(loaded, "a malformed snapshot name must not read as an absent snapshot").not.toBeNull();
+      expect(caught, "go-catalog-bad.json must fail closed").toBeInstanceOf(GoSnapshotError);
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
+  it("throws GoSnapshotError for a dated snapshot with a malformed-name sibling", async () => {
+    const { writeRunSnapshot, loadRunSnapshot, GoSnapshotError } = await loadSnapshotModule();
+    const dir = makeTempTree();
+    try {
+      await writeRunSnapshot(dir, RAW_FIXTURE, FETCHED_AT);
+      writeFileSync(join(dir, "go-catalog-bad.json"), "not a snapshot\n");
+      let caught: unknown = null;
+      let loaded: unknown = "unset";
+      try {
+        loaded = await loadRunSnapshot(dir);
+      } catch (error) {
+        caught = error;
+      }
+      expect(loaded, "a second candidate snapshot must not load").not.toBeNull();
+      expect(caught, "the run holds two candidate snapshot files").toBeInstanceOf(GoSnapshotError);
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
+  it("replaces every go-catalog-*.json file so exactly one remains after a write", async () => {
+    const { writeRunSnapshot, loadRunSnapshot } = await loadSnapshotModule();
+    const dir = makeTempTree();
+    try {
+      writeFileSync(join(dir, "go-catalog-bad.json"), "not a snapshot\n");
+      await writeRunSnapshot(dir, RAW_FIXTURE, FETCHED_AT);
+      expect(snapshotFiles(dir)).toEqual([expectedFileName(FETCHED_AT)]);
+      await expect(loadRunSnapshot(dir)).resolves.not.toBeNull();
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
+});
+
+describe("snapshot date and url validation (fix round 1)", () => {
+  const IMPOSSIBLE = "2026-02-30T10:00:00Z";
+
+  it("rejects an impossible calendar timestamp and writes nothing", async () => {
+    const { writeRunSnapshot, GoSnapshotError } = await loadSnapshotModule();
+    const dir = makeTempTree();
+    try {
+      let caught: unknown = null;
+      try {
+        await writeRunSnapshot(dir, RAW_FIXTURE, IMPOSSIBLE);
+      } catch (error) {
+        caught = error;
+      }
+      expect(caught, "2026-02-30 is not a calendar date").toBeInstanceOf(GoSnapshotError);
+      const files = existsSync(dir) ? snapshotFiles(dir) : [];
+      expect(files, "the failed write must leave no snapshot file").toEqual([]);
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
+  it("throws GoSnapshotError when fetched_at is an impossible calendar date", async () => {
+    const { loadRunSnapshot, GoSnapshotError } = await loadSnapshotModule();
+    const dir = makeTempTree();
+    try {
+      const envelope = validEnvelope(RAW_FIXTURE, IMPOSSIBLE);
+      writeEnvelopeFile(dir, "go-catalog-2026-03-02.json", envelope);
+      let caught: unknown = null;
+      try {
+        await loadRunSnapshot(dir);
+      } catch (error) {
+        caught = error;
+      }
+      expect(caught, "the stored fetched_at must be a calendar date").toBeInstanceOf(GoSnapshotError);
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
+  it("throws GoSnapshotError when the file date does not match the UTC date of fetched_at", async () => {
+    const { loadRunSnapshot, GoSnapshotError } = await loadSnapshotModule();
+    const dir = makeTempTree();
+    try {
+      writeEnvelopeFile(dir, "go-catalog-2026-12-05.json", validEnvelope(RAW_FIXTURE, FETCHED_AT));
+      let caught: unknown = null;
+      try {
+        await loadRunSnapshot(dir);
+      } catch (error) {
+        caught = error;
+      }
+      expect(caught, "the snapshot file name must hold the UTC date of fetched_at").toBeInstanceOf(GoSnapshotError);
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
+  const BAD_URLS = ["not-a-url", "https://example.invalid/v1/models"] as const;
+
+  for (const badUrl of BAD_URLS) {
+    it(`throws GoSnapshotError when the snapshot url is ${JSON.stringify(badUrl)}`, async () => {
+      const { loadRunSnapshot, GoSnapshotError } = await loadSnapshotModule();
+      const dir = makeTempTree();
+      try {
+        const envelope = { ...validEnvelope(RAW_FIXTURE, FETCHED_AT), url: badUrl };
+        writeEnvelopeFile(dir, expectedFileName(FETCHED_AT), envelope);
+        let caught: unknown = null;
+        try {
+          await loadRunSnapshot(dir);
+        } catch (error) {
+          caught = error;
+        }
+        expect(caught, "the snapshot must come from the public catalog URL").toBeInstanceOf(GoSnapshotError);
+      } finally {
+        rmSync(dir, { recursive: true, force: true });
+      }
+    });
+  }
 });
