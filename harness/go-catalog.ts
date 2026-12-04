@@ -203,16 +203,36 @@ export class GoSnapshotError extends Error {
   }
 }
 
-const SNAPSHOT_FILE = /^go-catalog-\d{4}-\d{2}-\d{2}\.json$/;
+const SNAPSHOT_FILE = /^go-catalog-(\d{4}-\d{2}-\d{2})\.json$/;
 const SNAPSHOT_KEYS = ["fetched_at", "raw_body", "sha256", "url"];
-const UTC_TIMESTAMP = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?Z$/;
+const UTC_TIMESTAMP = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2}):(\d{2})(?:\.(\d+))?Z$/;
 
+/** A UTC timestamp whose date and time fields all name a real calendar instant. */
 function isUtcTimestamp(value: unknown): value is string {
-  return typeof value === "string" && UTC_TIMESTAMP.test(value) && !Number.isNaN(Date.parse(value));
+  if (typeof value !== "string") return false;
+  const match = UTC_TIMESTAMP.exec(value);
+  if (!match) return false;
+  const [year, month, day, hour, minute, second] = match.slice(1, 7).map(Number);
+  const date = new Date(Date.UTC(year, month - 1, day, hour, minute, second));
+  return (
+    date.getUTCFullYear() === year &&
+    date.getUTCMonth() === month - 1 &&
+    date.getUTCDate() === day &&
+    date.getUTCHours() === hour &&
+    date.getUTCMinutes() === minute &&
+    date.getUTCSeconds() === second
+  );
 }
 
-function snapshotNames(runDir: string): string[] {
-  return readdirSync(runDir).filter((name) => SNAPSHOT_FILE.test(name)).sort();
+function utcDate(timestamp: string): string {
+  return new Date(timestamp).toISOString().slice(0, 10);
+}
+
+/** Every file that claims to be a run snapshot, with a well-formed name or not. */
+function snapshotCandidates(runDir: string): string[] {
+  return readdirSync(runDir)
+    .filter((name) => name.startsWith("go-catalog-") && name.endsWith(".json"))
+    .sort();
 }
 
 /**
@@ -223,11 +243,11 @@ export function writeRunSnapshot(runDir: string, rawBody: string, fetchedAt: str
   if (!isUtcTimestamp(fetchedAt)) throw new GoSnapshotError("fetched_at is not a UTC timestamp");
   const envelope = { url: GO_CATALOG_URL, fetched_at: fetchedAt, sha256: pricingSha256(rawBody), raw_body: rawBody };
   mkdirSync(runDir, { recursive: true });
-  const target = join(runDir, `go-catalog-${new Date(fetchedAt).toISOString().slice(0, 10)}.json`);
+  const target = join(runDir, `go-catalog-${utcDate(fetchedAt)}.json`);
   const temporary = join(runDir, `.go-catalog.tmp-${process.pid}`);
   try {
     writeFileSync(temporary, `${JSON.stringify(envelope, null, 2)}\n`);
-    for (const name of snapshotNames(runDir)) rmSync(join(runDir, name));
+    for (const name of snapshotCandidates(runDir)) rmSync(join(runDir, name), { recursive: true, force: true });
     renameSync(temporary, target);
   } finally {
     rmSync(temporary, { force: true });
@@ -243,7 +263,7 @@ export async function loadRunSnapshot(
 ): Promise<{ source: "snapshot"; pricing: GoRunPricing; sha256: string } | null> {
   let names: string[];
   try {
-    names = snapshotNames(runDir);
+    names = snapshotCandidates(runDir);
   } catch (error) {
     if ((error as NodeJS.ErrnoException).code === "ENOENT") return null;
     throw new GoSnapshotError(`cannot read the snapshot directory: ${(error as Error).message}`);
@@ -251,6 +271,8 @@ export async function loadRunSnapshot(
   if (names.length === 0) return null;
   if (names.length > 1) throw new GoSnapshotError(`the run holds ${names.length} snapshot files`);
   const name = names[0];
+  const nameDate = SNAPSHOT_FILE.exec(name)?.[1];
+  if (nameDate === undefined) throw new GoSnapshotError(`${name} is not a snapshot file name`);
   let envelope: unknown;
   try {
     envelope = JSON.parse(readFileSync(join(runDir, name), "utf8"));
@@ -260,8 +282,11 @@ export async function loadRunSnapshot(
   if (!isRecord(envelope) || Object.keys(envelope).sort().join(",") !== SNAPSHOT_KEYS.join(",")) {
     throw new GoSnapshotError(`${name} does not hold the keys url, fetched_at, sha256, and raw_body`);
   }
-  if (typeof envelope.url !== "string" || envelope.url === "") throw new GoSnapshotError(`${name} has an invalid url`);
-  if (!isUtcTimestamp(envelope.fetched_at)) throw new GoSnapshotError(`${name} has a fetched_at that is not UTC`);
+  if (envelope.url !== GO_CATALOG_URL) throw new GoSnapshotError(`${name} does not come from the public catalog url`);
+  if (!isUtcTimestamp(envelope.fetched_at)) throw new GoSnapshotError(`${name} has a fetched_at that is not a UTC timestamp`);
+  if (utcDate(envelope.fetched_at) !== nameDate) {
+    throw new GoSnapshotError(`${name} does not hold the UTC date of its fetched_at`);
+  }
   if (typeof envelope.raw_body !== "string") throw new GoSnapshotError(`${name} has an invalid raw_body`);
   const sha256 = pricingSha256(envelope.raw_body);
   if (envelope.sha256 !== sha256) throw new GoSnapshotError(`${name} has a sha256 that does not match raw_body`);

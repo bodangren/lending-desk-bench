@@ -569,3 +569,11 @@ Source: `measure/runs/go_catalog_20261203/adversarial-b7e9755.json`.
 - ADV-2: large prices can overflow recost, and a nonzero price can underflow to zero. Enforce the price bounds and reject underflow in plan task 4.2.
 - ADV-3: rejected chat rows can disappear from `excluded.unpriced`. Derive that field from raw chat rows in plan task 4.2.
 - ADV-4: a stalled public catalog fetch can wait without a bound. Apply the 10-second per-attempt timeout in plan task 4.2.
+
+## 2026-12-04 — Go catalog Phase 2 snapshot follow-ups
+
+Sources: `measure/runs/go_catalog_20261203/review-a-2cd163b.json` and `measure/runs/go_catalog_20261203/review-c-2cd163b.json`. These are nonblocking items.
+
+- RA-4/RC-4: `loadRunSnapshot` in `harness/go-catalog.ts` sets `deepseek_rate` to the constant `off-peak`. `test-strategy.md` says the value comes from the frozen table. Read the frozen policy field `deepseek_rate` without its prices, or align the strategy with the constant.
+- RA-5/RC-5: `go-catalog-snapshot.test.ts` casts the loader result to the legacy `GoPricing` type. Add a typed caller test that passes the loader result to `recostUsage` as `RecostInput`.
+- RA-3 and RA-6 are closed in the Red fix round (`d126ca3`).
