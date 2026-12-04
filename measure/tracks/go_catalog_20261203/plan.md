@@ -145,12 +145,18 @@ TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.s
 
 ## Phase 3: Edit shelved card scope
 
-- [ ] 3.1 Red: Use a one-time check command. Do not add a permanent gate test
+- [x] 3.1 Red: Use a one-time check command. Do not add a permanent gate test `7a337f9`
   that reads shelved-card text. After task 3.2, run the check below and save
   its output at
   `measure/runs/go_catalog_20261203/card-scope-check.log`.
   The check confirms the target titles, task ids, replacement lines, Claude
   route blocker, and free-model rows.
+  Result: Red log at `measure/runs/go_catalog_20261203/card-scope-check-red.log`
+  (saved from `card-scope-check.py` with `python3 -I` before the task 3.2
+  edits). The check exits nonzero on the first stale assertion; a per-line
+  probe in `measure/runs/go_catalog_20261203/red-a20e0a6.log` lists every
+  failing assertion. The script's field names match the data shapes, so no
+  script fix was needed.
 
   ```bash
   python3 - <<'PY' > measure/runs/go_catalog_20261203/card-scope-check.log

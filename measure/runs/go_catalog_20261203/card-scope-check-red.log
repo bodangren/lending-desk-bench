@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/home/daniebo/Desktop/lending-desk-bench/measure/runs/go_catalog_20261203/card-scope-check.py", line 11, in <module>
+    assert "kimi-k2.7-code" not in tests
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
