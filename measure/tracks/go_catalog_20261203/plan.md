@@ -220,7 +220,12 @@ TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.s
 
 ## Phase 4: Gate runs and price each score from its run
 
-- [ ] 4.1 Red: Add `harness/tests/meta/go-catalog-eligibility.test.ts`.
+- [x] 4.1 Red: Add `harness/tests/meta/go-catalog-eligibility.test.ts` `5b501de`.
+  Result: Red log at `measure/runs/go_catalog_20261203/red-1df133b.log`; the
+  eligibility, price-bound, preflight, public-list, and daily-pick cases fail
+  for the missing export and missing CLI behavior, and the run-wiring cases
+  fail for the missing preflight seam while the local-provider case stays
+  green.
   Cover an eligible model and each `runnable` rejection reason. Confirm that
   a bad price, TTL, or override on an unrelated model logs
   `go-catalog: rejecting model=<id> reason=<reason>` and leaves valid models
