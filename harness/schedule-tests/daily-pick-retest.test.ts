@@ -18,6 +18,7 @@ import {
 } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { afterAll, describe, expect, it } from "vitest";
+import { publicCatalogJson } from "./public-catalog-fixture";
 
 const ROOT = resolve(import.meta.dirname, "../..");
 const HARNESS = join(ROOT, "harness");
@@ -127,7 +128,7 @@ function writeRetestBoard(f: PickFixture, entries: Array<{ id: string; week: str
 }
 
 function writeLive(f: PickFixture, ids: string[]): void {
-  writeFileSync(f.catalog, JSON.stringify({ live: ids }));
+  writeFileSync(f.catalog, publicCatalogJson(ids));
   writeServed(f, ids);
 }
 
@@ -156,7 +157,7 @@ function baseEnv(f: PickFixture): Record<string, string> {
 
 function runTs(f: PickFixture, exclude: string[] = []): PickResult {
   const args = [
-    join(HARNESS, "daily-pick.ts"), "--catalog", f.catalog, "--served", f.served,
+    join(HARNESS, "daily-pick.ts"), "--public-catalog", f.catalog, "--served", f.served,
     "--date", DATE, "--runs-root", f.runs, "--pricing", f.pricing, "--day-dir", f.days,
     "--board", f.board,
   ];
@@ -300,6 +301,8 @@ describe("daily pick retest", () => {
         { id: MID_MODEL, rpm: 20000, order: 2 },
         { id: NEW_MODEL, rpm: 15000, order: 3 },
       ]);
+      // The old oldest entry has no price row; the public catalog lists it without a valid price.
+      writeFileSync(f.catalog, publicCatalogJson([OLD_MODEL, MID_MODEL, NEW_MODEL], { unpriced: [OLD_MODEL] }));
       const result = runTs(f);
       expect(result.error, `${RETEST}: the TypeScript picker must run`).toBe("");
       const output = JSON.parse(result.stdout) as {
@@ -798,7 +801,7 @@ function jobFixture(): JobFixture {
         rates: { input: 0.1, output: 0.2, cacheRead: 0, cacheWrite: 0 } },
     },
   }));
-  writeFileSync(catalog, JSON.stringify({ live: ["fresh-model", LOW_MODEL] }));
+  writeFileSync(catalog, publicCatalogJson(["fresh-model", LOW_MODEL]));
   writeFileSync(served, `opencode-go/fresh-model\nopencode-go/${LOW_MODEL}\n`);
   writeFileSync(meminfo, "MemTotal: 16384000 kB\nMemAvailable: 16000000 kB\n");
 

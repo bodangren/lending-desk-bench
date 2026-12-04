@@ -1263,6 +1263,17 @@ else
   # The API-key provider path is gone (FR-3): the container never receives
   # OPENCODE_API_KEY and the runner ignores BENCH_PROVIDER_ENV.
   unset OPENCODE_API_KEY BENCH_PROVIDER_ENV || true
+  # Go run preflight (spec FR-5): the model must sit in the priced public
+  # catalog and the served list before it starts. The CLI stores the run
+  # snapshot in $OUT. The Ark and non-Go routes skip this step. The served-file
+  # variable only moves the served-list path; it never skips the check.
+  if [ "$PROVIDER" = "opencode-go" ]; then
+    GO_SERVED_FILE="${BENCH_GO_SERVED_FILE:-$ROOT/reports/go-served-${WEEK:-$(date -u +%Gw%V)}.txt}"
+    if ! "$H/node_modules/.bin/tsx" "$H/go-catalog.ts" preflight --model "$MODEL" --run-dir "$OUT" --served-file "$GO_SERVED_FILE"; then
+      echo "[$RUN_ID] GO_RUN_PREFLIGHT_ERROR: the Go run preflight failed; the model did not start" >&2
+      exit 2
+    fi
+  fi
   if run_agent_container; then
     AGENT_EXIT=0
   else

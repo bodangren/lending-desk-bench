@@ -3,6 +3,7 @@ import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdir
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { afterAll, describe, expect, it } from "vitest";
+import { publicCatalogObject } from "./public-catalog-fixture";
 
 const ROOT = resolve(import.meta.dirname, "../..");
 const HARNESS = join(ROOT, "harness");
@@ -83,7 +84,7 @@ function inputs(w: Work, models: Record<string, number>, live = Object.keys(mode
       requests_per_month: requests, monthly_usage_usd: 15,
       rates: { input: 0.1, output: 0.2, cacheRead: 0, cacheWrite: 0 },
     }])) });
-  json(w.catalog, { live });
+  json(w.catalog, publicCatalogObject(live, { unpriced: live.filter(id => !Object.hasOwn(models, id)) }));
   writeFileSync(w.served, served.map(id => `opencode-go/${id}\n`).join(""));
 }
 function env(w: Work, values: Record<string, string> = {}): NodeJS.ProcessEnv {
@@ -114,7 +115,7 @@ function expected(model: string | null, reason: string, order: Row[], counts: nu
     excluded: { unpriced: [], gone: [], unservable: [], this_week: [], ...excluded }, order };
 }
 function pick(w: Work, values: Record<string, string> = {}, date = DATE): Result {
-  return exec(w, TSX, [join(HARNESS, "daily-pick.ts"), "--catalog", w.catalog, "--served", w.served,
+  return exec(w, TSX, [join(HARNESS, "daily-pick.ts"), "--public-catalog", w.catalog, "--served", w.served,
     "--date", date, "--runs-root", w.runs, "--pricing", w.pricing, "--day-dir", w.days], values);
 }
 function pickLine(e: Json): string {
@@ -183,7 +184,7 @@ describe("selector", () => {
   });
   caseOf("6.1.9 unpriced: daily-pick.ts excluded.unpriced", w => {
     inputs(w, { a: 100 }, ["z-unpriced", "a"], ["z-unpriced", "a"]);
-    json(w.catalog, { live: ["z-unpriced", "a"], requests_per_month: { "z-unpriced": 99999 } });
+    json(w.catalog, publicCatalogObject(["z-unpriced", "a"], { unpriced: ["z-unpriced"] }));
     assertPick(pick(w), expected("a", "untested", [row("a", 100)], [2, 1, 1, 1], { unpriced: ["z-unpriced"] }));
   });
   caseOf("6.1.10 gone: daily-pick.ts excluded.gone", w => {
@@ -235,7 +236,7 @@ describe("selector", () => {
       if (fault === "empty catalog") writeFileSync(w.catalog, "");
       if (fault === "non-JSON catalog") writeFileSync(w.catalog, "not JSON");
       if (fault === "no live") json(w.catalog, {});
-      if (fault === "empty live") json(w.catalog, { live: [] });
+      if (fault === "empty live") json(w.catalog, publicCatalogObject([]));
       if (fault === "empty served") writeFileSync(w.served, "");
       if (fault === "missing pricing") rmSync(w.pricing);
       if (fault === "missing runs") rmSync(w.runs, { recursive: true });
@@ -255,7 +256,7 @@ describe("selector", () => {
     const before = pick(w);
     rmSync(w.runs, { recursive: true }); mkdirSync(w.runs);
     run(w, "a-b-2026w41-r1", "b"); run(w, "a-a-2026w41-r1", "a");
-    json(w.catalog, { live: ["b", "a"] }); const after = pick(w);
+    json(w.catalog, publicCatalogObject(["b", "a"])); const after = pick(w);
     const e = expected("b", "stalest", [row("b", 50, "2026-10-06"), row("a", 100, "2026-10-11")], [2, 2, 2, 0]);
     assertPick(before, e); assertPick(after, e); expect(after.stdout, SELECTOR).toBe(before.stdout);
   });
@@ -295,6 +296,7 @@ function batchSetup(w: Work) { inputs(w, { "glm-5.2": 100, "batch-z": 50, "batch
 function batch(w: Work, args: string[] = ["--model", "glm-5.2"], values: Record<string, string> = {}): Result {
   return exec(w, "bash", [join(HARNESS, "batch.sh"), "--dry-run", ...args], {
     BENCH_DRY_RUN: "1", BENCH_RUNS_ROOT: w.runs, BENCH_PRICING_PATH: w.pricing,
+    BENCH_GO_PUBLIC_CATALOG: w.catalog, BENCH_GO_SERVED_FILE: w.served,
     WEEK: "2026w50", ARMS: "a b", BENCH_TRACK: "build", ...values,
   });
 }
@@ -520,7 +522,7 @@ describe("daily job", () => {
     each(["not JSON", "empty live", "empty served"], bad => {
       inputs(w, { "glm-5.2": 100, "batch-a": 80 });
       if (bad === "not JSON") writeFileSync(w.catalog, "not JSON");
-      if (bad === "empty live") json(w.catalog, { live: [] });
+      if (bad === "empty live") json(w.catalog, publicCatalogObject([]));
       if (bad === "empty served") writeFileSync(w.served, "");
       assertStopped(w, job(w), bad === "empty served" ? "served" : "catalog");
     });
@@ -1040,7 +1042,7 @@ describe("adversarial", () => {
     assertJobPick(first, jobSelection());
     // A new live list. A new selection would now give another model, but the
     // record of the day holds the model of the day (spec rule 1).
-    json(w.catalog, { live: ["batch-a"] });
+    json(w.catalog, publicCatalogObject(["batch-a"]));
     const second = job(w);
     expect(second.status, `${JOB}: the second job run must succeed; ${second.stderr}`).toBe(0);
     assertJobPick(second, { schema: 1, date: DATE, week: WEEK, model: "glm-5.2", reason: "resume" });
@@ -1628,7 +1630,7 @@ describe("O1 conditions", () => {
   caseOf("6.5.23 resume record: counts, excluded, order, and last_test stay", w => {
     jobSetup(w);
     inputs(w, { "glm-5.2": 100 }, ["z-unpriced", "glm-5.2"], ["z-unpriced", "glm-5.2"]);
-    json(w.catalog, { live: ["z-unpriced", "glm-5.2"], requests_per_month: { "z-unpriced": 99999 } });
+    json(w.catalog, publicCatalogObject(["z-unpriced", "glm-5.2"], { unpriced: ["z-unpriced"] }));
     const { repo, origin, git } = pushRepo(w);
     runCopied(w, repo, true);
     expect(existsSync(join(w.days, `${DATE}.json`)), "6.5.23 fixture: the first run must write a day record").toBe(true);

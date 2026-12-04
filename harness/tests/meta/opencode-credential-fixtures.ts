@@ -1,9 +1,12 @@
+import { createHash } from "node:crypto";
 import { spawnSync } from "node:child_process";
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, symlinkSync, writeFileSync } from "node:fs";
 import { basename, resolve } from "node:path";
 import { gunzipSync } from "node:zlib";
 import { HARNESS, prepareOpencodeRun, ROOT } from "./opencode-run-fixtures";
 import { TEST_MODEL } from "./schema4-fixtures";
+import { RUN_CATALOG_BODY } from "./go-catalog-fixtures";
+import { GO_CATALOG_URL } from "../../go-cost";
 
 export type CredentialRun = ReturnType<typeof prepareOpencodeRun>;
 export const REASON = "Console credential does not cover the run window";
@@ -56,11 +59,18 @@ export function prepareCredentialBatch(run: CredentialRun, reps = 1) {
   writeFileSync(modelApi, JSON.stringify({ location: { directory: "fake" }, data: [{
     providerID: "opencode-go", modelID: TEST_MODEL, enabled: true, status: "active",
   }] }));
+  // The batch filters its list by run eligibility: the week's public catalog
+  // envelope must hold the model. The served file comes from the run env.
+  const publicCatalog = resolve(root, "go-public-catalog.json");
+  writeFileSync(publicCatalog, JSON.stringify({
+    url: GO_CATALOG_URL, fetched_at: "2026-12-04T10:00:00.000Z",
+    sha256: createHash("sha256").update(RUN_CATALOG_BODY, "utf8").digest("hex"), raw_body: RUN_CATALOG_BODY,
+  }));
   return {
     root, harness,
     execute() { return spawnSync("/bin/bash", [resolve(harness, "batch.sh")], {
       cwd: harness, encoding: "utf8", timeout: 45_000, maxBuffer: 8 * 1024 * 1024,
-      env: { ...run.env, BENCH_PRICING_PATH: pricing, BENCH_MODEL_API_BASE: modelApi, BENCH_SELFCHECK: "skip", BENCH_CANARY: "0", FORCE: "1", ARMS: "a", REPS: String(reps), WEEK: "2099w01" },
+      env: { ...run.env, BENCH_PRICING_PATH: pricing, BENCH_GO_PUBLIC_CATALOG: publicCatalog, BENCH_MODEL_API_BASE: modelApi, BENCH_SELFCHECK: "skip", BENCH_CANARY: "0", FORCE: "1", ARMS: "a", REPS: String(reps), WEEK: "2099w01" },
     }); },
     runDirectories() { const path = resolve(root, "runs"); return existsSync(path) ? readdirSync(path).filter(name => name !== ".port-locks") : []; },
   };

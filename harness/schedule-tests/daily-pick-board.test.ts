@@ -15,6 +15,7 @@ import { spawnSync } from "node:child_process";
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { afterAll, describe, expect, it } from "vitest";
+import { publicCatalogJson } from "./public-catalog-fixture";
 
 const ROOT = resolve(import.meta.dirname, "../..");
 const HARNESS = join(ROOT, "harness");
@@ -57,6 +58,11 @@ type Fixture = {
 };
 type PickResult = { status: number | null; stdout: string; stderr: string; error: string };
 
+// The archived Python oracle still reads the old `{ live: [...] }` catalog file.
+function oracleCatalog(catalog: string): string {
+  return catalog.replace(/\.json$/, "-oracle.json");
+}
+
 function fixture(): Fixture {
   mkdirSync(TMP_ROOT, { recursive: true });
   const root = mkdtempSync(join(TMP_ROOT, "daily-pick-board-"));
@@ -71,7 +77,8 @@ function fixture(): Fixture {
 
   writePricing({ root, home, pricing, catalog, served, runs, days, board } as Fixture,
     ["fresh-model", "history-model", "ranked-model"]);
-  writeFileSync(catalog, JSON.stringify({ live: ["fresh-model", "history-model", "ranked-model"] }));
+  writeFileSync(catalog, publicCatalogJson(["fresh-model", "history-model", "ranked-model"]));
+  writeFileSync(oracleCatalog(catalog), JSON.stringify({ live: ["fresh-model", "history-model", "ranked-model"] }));
   writeFileSync(served, "opencode-go/fresh-model\nopencode-go/history-model\nopencode-go/ranked-model\n");
   writeBoard({ root, home, pricing, catalog, served, runs, days, board } as Fixture,
     ["ranked-model"], ["history-model"]);
@@ -127,7 +134,8 @@ function writeBoard(f: Fixture, ranked: string[], history: string[]): void {
 }
 
 function writeLive(f: Fixture, ids: string[]): void {
-  writeFileSync(f.catalog, JSON.stringify({ live: ids }));
+  writeFileSync(f.catalog, publicCatalogJson(ids));
+  writeFileSync(oracleCatalog(f.catalog), JSON.stringify({ live: ids }));
   writeFileSync(f.served, ids.map((id) => `opencode-go/${id}`).join("\n") + "\n");
 }
 
@@ -137,7 +145,7 @@ function baseEnv(f: Fixture): Record<string, string> {
 
 function runTs(f: Fixture, board: string | null, pricing: string = f.pricing, exclude: string[] = []): PickResult {
   const args = [
-    join(HARNESS, "daily-pick.ts"), "--catalog", f.catalog, "--served", f.served,
+    join(HARNESS, "daily-pick.ts"), "--public-catalog", f.catalog, "--served", f.served,
     "--date", DATE, "--runs-root", f.runs, "--pricing", pricing, "--day-dir", f.days,
   ];
   if (board !== null) args.push("--board", board);
@@ -149,7 +157,7 @@ function runTs(f: Fixture, board: string | null, pricing: string = f.pricing, ex
 }
 
 function runOracle(f: Fixture, board: string | null, pricing: string = f.pricing, exclude: string[] = []): PickResult {
-  const args = [f.catalog, f.served, pricing, f.runs, f.days, DATE];
+  const args = [oracleCatalog(f.catalog), f.served, pricing, f.runs, f.days, DATE];
   if (board !== null) args.push(board);
   // Without a board, an empty 7th argument keeps the exclude list in the 8th
   // slot. The oracle treats an empty board argument as no board.

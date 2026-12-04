@@ -29,6 +29,7 @@ import {
 } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { afterAll, describe, expect, it } from "vitest";
+import { publicCatalogJson } from "./public-catalog-fixture";
 
 const ROOT = resolve(import.meta.dirname, "../..");
 const HARNESS = join(ROOT, "harness");
@@ -213,7 +214,7 @@ function fixture(): Fixture {
       rates: { input: 0.1, output: 0.2, cacheRead: 0, cacheWrite: 0 },
     }])),
   }));
-  writeFileSync(catalog, JSON.stringify({ live: MODELS }));
+  writeFileSync(catalog, publicCatalogJson(MODELS));
   writeFileSync(served, MODELS.map((id) => `opencode-go/${id}`).join("\n") + "\n");
   // The D28 memory seam: a fixture file, never the real /proc/meminfo.
   writeFileSync(meminfo, "MemTotal: 16384000 kB\nMemAvailable: 16000000 kB\n");
@@ -367,7 +368,7 @@ describe("publish label from the run models", () => {
       excluded: { unpriced: ["ghost-model"], gone: ["dead-model"], unservable: ["absent-model"] },
     });
     // Only one live model, so the second pick finds no eligible model and ends the day.
-    writeFileSync(f.catalog, JSON.stringify({ live: [RESUME] }));
+    writeFileSync(f.catalog, publicCatalogJson([RESUME]));
     writeFileSync(f.served, `opencode-go/${RESUME}\n`);
     const r = runJob(f, { env: { BENCH_DAILY_SELECT: "" } });
     expect(r.status, `${D19}: the resumed night must exit 0\n${r.stdout}\n${r.stderr}`).toBe(0);

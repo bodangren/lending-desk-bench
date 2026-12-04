@@ -3,6 +3,7 @@ import { chmodSync, copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSy
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
+import { publicCatalogJson } from "./public-catalog-fixture";
 
 /**
  * The trap test of FR-8.
@@ -177,7 +178,7 @@ function fixture(): Fixture {
       expires: 4102444800000, metadata: { orgID: "fake-org", server: "https://opencode.ai/console" },
     },
   }]) + "\n");
-  writeFileSync(join(root, "catalog.json"), JSON.stringify({ live: [MODEL_REF] }) + "\n");
+  writeFileSync(join(root, "catalog.json"), publicCatalogJson([MODEL_REF]) + "\n");
   writeFileSync(join(root, "pricing.json"), JSON.stringify({ provider: "opencode-go", models: { [MODEL]: {} } }) + "\n");
   // The D28 memory seam: a fixture file, never the real /proc/meminfo.
   writeFileSync(join(root, "meminfo"), "MemTotal: 16384000 kB\nMemAvailable: 16000000 kB\n");

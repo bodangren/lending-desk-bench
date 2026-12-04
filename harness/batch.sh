@@ -212,6 +212,18 @@ else
   echo "WORK LIST $TRACK — ${#MODELS[@]} of ${#ALL_LINES[@]} batch models to schedule"
 fi
 
+# ---- Run eligibility of the list selection (spec FR-5) -------------------------
+# A model of the work list or of FORCE=1 runs only when the priced public
+# catalog and the served list both hold it. The batch reads the week files and
+# adds no fetch. A missing public file skips every Go candidate. A pinned model
+# passes through; run.sh checks it at run start.
+if [ -z "$PIN_MODEL" ]; then
+  RUNNABLE_PUBLIC="${BENCH_GO_PUBLIC_CATALOG:-$PWD/../reports/go-public-catalog-$WEEK.json}"
+  RUNNABLE_SERVED="${BENCH_GO_SERVED_FILE:-$PWD/../reports/go-served-$WEEK.txt}"
+  mapfile -t MODELS < <(printf '%s\n' "${MODELS[@]}" | ./node_modules/.bin/tsx go-catalog.ts filter-runnable \
+    --public-catalog "$RUNNABLE_PUBLIC" --served-file "$RUNNABLE_SERVED")
+fi
+
 # ---- Dry run ------------------------------------------------------------------
 # Print the planned run ids (work list or full matrix) and exit. No self-check,
 # no canary, no agent runs, no writes under runs/.

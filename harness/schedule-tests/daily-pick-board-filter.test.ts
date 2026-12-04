@@ -23,6 +23,7 @@ import { spawnSync } from "node:child_process";
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { afterAll, describe, expect, it } from "vitest";
+import { publicCatalogJson } from "./public-catalog-fixture";
 
 const ROOT = resolve(import.meta.dirname, "../..");
 const HARNESS = join(ROOT, "harness");
@@ -80,7 +81,7 @@ function baseEnv(f: Fixture): Record<string, string> {
 
 function runPicker(f: Fixture, pricing: string): PickResult {
   const args = [
-    join(HARNESS, "daily-pick.ts"), "--catalog", f.catalog, "--served", f.served,
+    join(HARNESS, "daily-pick.ts"), "--public-catalog", f.catalog, "--served", f.served,
     "--date", DATE, "--runs-root", f.runs, "--pricing", pricing, "--day-dir", f.days,
     "--board", f.board,
   ];
@@ -126,7 +127,7 @@ describe("daily pick board filter", () => {
           monthly_usage_usd: 15, rates: { input: 0.1, output: 0.2, cacheRead: 0, cacheWrite: 0 } },
       },
     }));
-    writeFileSync(f.catalog, JSON.stringify({ live: ["free-model", "paid-model"] }));
+    writeFileSync(f.catalog, publicCatalogJson(["free-model", "paid-model"]));
     writeFileSync(f.served, "opencode-go/free-model\nopencode-go/paid-model\n");
     const r = runPicker(f, pricing);
     expect(r.error, "the TypeScript picker must run").toBe("");
@@ -142,7 +143,7 @@ describe("daily pick board filter", () => {
     expect(shared.length, "batch_models of export-site-data.py must return a non-empty list").toBeGreaterThan(0);
     const pricing = JSON.parse(readFileSync(REAL_PRICING, "utf8")) as { models: Record<string, unknown> };
     const ids = Object.keys(pricing.models);
-    writeFileSync(f.catalog, JSON.stringify({ live: ids }));
+    writeFileSync(f.catalog, publicCatalogJson(ids));
     writeFileSync(f.served, ids.map((id) => `opencode-go/${id}`).join("\n") + "\n");
     const r = runPicker(f, REAL_PRICING);
     expect(r.error, "the TypeScript picker must run").toBe("");

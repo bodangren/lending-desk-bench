@@ -730,28 +730,24 @@ process.exit(typeof min === "number" && Number.isFinite(min) ? 0 : 1);
   LIST_MODE=1
 fi
 
-# ---- Catalog fetch (FR-1, D8) --------------------------------------------------
+# ---- Public catalog fetch (FR-1, D8) -------------------------------------------
+# One unauthenticated request writes the snapshot envelope {url, fetched_at,
+# sha256, raw_body} to the week file. A failed fetch keeps the prior file.
 CATALOG="${BENCH_DAILY_CATALOG:-}"
 if [ -z "$CATALOG" ]; then
-  CATALOG_PATH="$ROOT/reports/go-catalog-$WEEK.json"
-  if ! "$H/node_modules/.bin/tsx" "$H/go-cost.ts" --catalog > "$CATALOG_TMP" || [ ! -s "$CATALOG_TMP" ]; then
-    daily_fail "catalog: the catalog fetch failed"
+  CATALOG_PATH="$ROOT/reports/go-public-catalog-$WEEK.json"
+  if ! "$H/node_modules/.bin/tsx" "$H/go-catalog.ts" public-list --output "$CATALOG_PATH" || [ ! -s "$CATALOG_PATH" ]; then
+    daily_fail "catalog: the public catalog fetch failed"
     exit 1
   fi
-  if ! node -e '
-const c = JSON.parse(require("node:fs").readFileSync(process.argv[1], "utf8"));
-if (!Array.isArray(c.live) || c.live.length === 0 || !c.live.every(x => typeof x === "string")) process.exit(1);
-' "$CATALOG_TMP"; then
-    daily_fail "catalog: the fetched catalog is empty, not JSON, or has no live models"
-    exit 1
-  fi
-  mv "$CATALOG_TMP" "$CATALOG_PATH"
   CATALOG="$CATALOG_PATH"
 elif [ ! -s "$CATALOG" ] || ! node -e '
 const c = JSON.parse(require("node:fs").readFileSync(process.argv[1], "utf8"));
-if (!Array.isArray(c.live) || c.live.length === 0 || !c.live.every(x => typeof x === "string")) process.exit(1);
+if (typeof c !== "object" || c === null || typeof c.raw_body !== "string") process.exit(1);
+const body = JSON.parse(c.raw_body);
+if (!Array.isArray(body.data) || !body.data.some(row => row && row.type === "chat" && typeof row.id === "string")) process.exit(1);
 ' "$CATALOG"; then
-  daily_fail "catalog: $CATALOG is empty, not JSON, or has no live models"
+  daily_fail "catalog: $CATALOG is empty, not JSON, or holds no chat models"
   exit 1
 fi
 
@@ -791,7 +787,7 @@ fi
 # list of D26.
 select_model() {
   SELECT_RC=0
-  local pick_args=(--catalog "$CATALOG" --served "$SERVED" --date "$DAY"
+  local pick_args=(--public-catalog "$CATALOG" --served "$SERVED" --date "$DAY"
     --runs-root "$RUNS_ROOT" --pricing "$PRICING" --day-dir "$DAYS_DIR")
   if [ -n "$BOARD" ]; then pick_args+=(--board "$BOARD"); fi
   if [ -n "$EXCLUDED" ]; then pick_args+=(--exclude "$EXCLUDED"); fi

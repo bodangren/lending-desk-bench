@@ -320,12 +320,30 @@ async function fetchWithCatalogRetry(
   throw new Error("Go catalog network error");
 }
 
+/** Each public catalog attempt aborts after this many milliseconds (spec FR-5). */
+export const PUBLIC_CATALOG_TIMEOUT_MS = 10_000;
+
 export async function fetchPublicCatalog(
   fetchImpl: typeof fetch = fetch,
   delaysSeconds: number[] = [5, 15],
+  timeoutMs: number = PUBLIC_CATALOG_TIMEOUT_MS,
 ): Promise<{ rawBody: string; fetchedAt: string }> {
-  const response = await fetchWithCatalogRetry((url) => fetchImpl(url), delaysSeconds);
-  return { rawBody: await response.text(), fetchedAt: new Date().toISOString() };
+  // The stub of a test can ignore the abort signal, so the timer also rejects the wait.
+  const withTimeout = <T>(work: (signal: AbortSignal) => Promise<T>): Promise<T> => {
+    const controller = new AbortController();
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const expired = new Promise<never>((_resolve, reject) => {
+      timer = setTimeout(() => {
+        controller.abort();
+        reject(new Error(`Go catalog attempt exceeded ${timeoutMs} ms`));
+      }, timeoutMs);
+    });
+    return Promise.race([work(controller.signal), expired]).finally(() => clearTimeout(timer));
+  };
+  // One attempt covers the request. The body read gets the same limit.
+  const response = await fetchWithCatalogRetry((url) => withTimeout((signal) => fetchImpl(url, { signal })), delaysSeconds);
+  const rawBody = await withTimeout(() => response.text());
+  return { rawBody, fetchedAt: new Date().toISOString() };
 }
 
 export async function catalogDiff(pricing: GoPricing): Promise<{ live: string[]; missing: string[]; extra: string[] }> {

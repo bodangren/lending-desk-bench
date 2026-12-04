@@ -3,6 +3,7 @@ import { chmodSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, wr
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { describe, expect, it } from "vitest";
+import { publicCatalogJson } from "./public-catalog-fixture";
 
 /**
  * The served-list retry test of FR-11 (spec D15).
@@ -191,7 +192,7 @@ function fixture(): Fixture {
   tsxStub(harness);
   fakeOpencode(bin);
   writeFileSync(join(sharedHome, ".local", "share", "opencode", "fake-auth.json"), fakeExport());
-  writeFileSync(join(root, "catalog.json"), JSON.stringify({ live: [MODEL_REF] }) + "\n");
+  writeFileSync(join(root, "catalog.json"), publicCatalogJson([MODEL_REF]) + "\n");
   writeFileSync(join(root, "pricing.json"), JSON.stringify({ provider: "opencode-go", models: { [MODEL]: {} } }) + "\n");
   // The D28 memory seam: a fixture file, never the real /proc/meminfo.
   writeFileSync(join(root, "meminfo"), "MemTotal: 16384000 kB\nMemAvailable: 16000000 kB\n");

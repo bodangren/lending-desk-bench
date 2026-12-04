@@ -1,6 +1,7 @@
-import { lstatSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
-import { GO_CATALOG_URL, pricingSha256 } from "./go-cost";
+import { existsSync, lstatSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
+import { dirname, join, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+import { fetchPublicCatalog, GO_CATALOG_URL, pricingSha256 } from "./go-cost";
 import type { GoRates, GoRunPricing } from "./go-cost";
 
 export type GoRunModel = {
@@ -18,11 +19,34 @@ function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
 }
 
+/** Positive prices sit between these bounds in USD per million tokens. Zero is a free price. */
+const MIN_POSITIVE_PRICE = 1e-300;
+const MAX_PRICE = 1e6;
+
 function requireRate(value: unknown, label: string): number {
   if (typeof value !== "number" || !Number.isFinite(value) || value < 0) {
     throw new Error(`invalid ${label} price`);
   }
+  if (value !== 0 && (value < MIN_POSITIVE_PRICE || value > MAX_PRICE)) {
+    throw new Error(`${label} price is outside the supported range`);
+  }
   return value;
+}
+
+const JSON_TOKEN = /"[^"\\]*(?:\\.[^"\\]*)*"|-?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?/g;
+
+/**
+ * A nonzero JSON number lexeme that underflows to zero would read as a free
+ * price. The copy that the parser reads carries the string "underflow" in its
+ * place, so the price check rejects the row. The raw body stays unchanged. The
+ * scan is a flat loop, so deep nesting cannot overflow the stack.
+ */
+function neutralizeUnderflow(rawBody: string): string {
+  return rawBody.replace(JSON_TOKEN, (token) => {
+    if (token.startsWith('"')) return token;
+    if (Number(token) === 0 && /[1-9]/.test(token.split(/[eE]/)[0])) return '"underflow"';
+    return token;
+  });
 }
 
 function logId(id: string): string {
@@ -147,10 +171,13 @@ function monthlyUsage(row: Record<string, unknown>): number | null {
   return value;
 }
 
-export function parsePublicCatalog(rawBody: string): NormalizedGoCatalog {
+export function parsePublicCatalog(
+  rawBody: string,
+  log: (line: string) => void = (line) => console.error(line),
+): NormalizedGoCatalog {
   let parsed: unknown;
   try {
-    parsed = JSON.parse(rawBody);
+    parsed = JSON.parse(neutralizeUnderflow(rawBody));
   } catch {
     throw new Error("Go catalog is not valid JSON");
   }
@@ -183,14 +210,14 @@ export function parsePublicCatalog(rawBody: string): NormalizedGoCatalog {
       const output = text.output;
       const base = ratesFor(input, output, "base");
       if (Object.hasOwn(item.cost, "multipliers")) {
-        console.error(`go-catalog: ignoring cost.multipliers for model=${logId(id)}`);
+        log(`go-catalog: ignoring cost.multipliers for model=${logId(id)}`);
       }
       const tiers = modelOverrides(base.input, base.output);
       models[id] = { rates: base.rates, tiers, monthly_usage_usd: monthlyUsage(item) };
     } catch (error) {
       const reason = error instanceof Error ? error.message : String(error);
       rejected.push({ id, reason });
-      console.error(`go-catalog: rejecting model=${logId(id)} reason=${reason}`);
+      log(`go-catalog: rejecting model=${logId(id)} reason=${reason}`);
     }
   }
   return { models, rejected };
@@ -322,4 +349,200 @@ export async function loadRunSnapshot(
     throw new GoSnapshotError(`${name} holds an invalid catalog: ${(error as Error).message}`);
   }
   return { source: "snapshot", pricing: { models: catalog.models, deepseek_rate: "off-peak" }, sha256 };
+}
+
+export type EligibilityResult = { runnable: boolean; reason: string | null };
+
+const GO_PREFIX = "opencode-go/";
+
+function bareModelId(modelId: string): string {
+  return modelId.startsWith(GO_PREFIX) ? modelId.slice(GO_PREFIX.length) : modelId;
+}
+
+/**
+ * Run eligibility: the model is a priced chat model of the public catalog and
+ * the served list holds it. Each refusal has its own reason text.
+ */
+export function checkRunEligibility(
+  modelId: string,
+  catalog: NormalizedGoCatalog,
+  servedIds: Set<string>,
+): EligibilityResult {
+  const id = bareModelId(modelId);
+  if (!Object.hasOwn(catalog.models, id)) {
+    const rejection = catalog.rejected.find((entry) => entry.id === id);
+    if (rejection) return { runnable: false, reason: `model ${id} has an invalid public price entry: ${rejection.reason}` };
+    return { runnable: false, reason: `model ${id} is absent from the public priced chat catalog` };
+  }
+  if (!servedIds.has(id)) return { runnable: false, reason: `model ${id} is absent from the served list` };
+  return { runnable: true, reason: null };
+}
+
+/** The ids of the `opencode-go/<id>` lines of a served-list file. Other lines are ignored. */
+export function parseServedIds(text: string): Set<string> {
+  const ids = new Set<string>();
+  for (const line of text.split("\n")) {
+    const trimmed = line.trim();
+    if (trimmed.startsWith(GO_PREFIX) && trimmed.length > GO_PREFIX.length) ids.add(trimmed.slice(GO_PREFIX.length));
+  }
+  return ids;
+}
+
+/** The envelope of the public catalog file `reports/go-public-catalog-<week>.json`. */
+export function publicCatalogEnvelope(rawBody: string, fetchedAt: string) {
+  return { url: GO_CATALOG_URL, fetched_at: fetchedAt, sha256: pricingSha256(rawBody), raw_body: rawBody };
+}
+
+/**
+ * Reads a public catalog envelope file. Returns the live chat ids, the chat
+ * ids without a valid price, and the priced models. Throws on a file that is
+ * not an envelope, whose hash differs, or whose body is not a catalog.
+ */
+export function readPublicCatalogFile(path: string, opts: { quiet?: boolean } = {}): {
+  live: string[];
+  unpriced: string[];
+  catalog: NormalizedGoCatalog;
+} {
+  let envelope: unknown;
+  try {
+    envelope = JSON.parse(readFileSync(path, "utf8"));
+  } catch {
+    throw new Error(`the public catalog file ${path} is not JSON`);
+  }
+  if (!isRecord(envelope) || typeof envelope.raw_body !== "string" || typeof envelope.sha256 !== "string") {
+    throw new Error(`the public catalog file ${path} is not a catalog envelope`);
+  }
+  if (pricingSha256(envelope.raw_body) !== envelope.sha256) {
+    throw new Error(`the public catalog file ${path} has a sha256 that does not match raw_body`);
+  }
+  const catalog = parsePublicCatalog(envelope.raw_body, opts.quiet ? () => {} : undefined);
+  const parsed = JSON.parse(envelope.raw_body) as { data: unknown[] };
+  const live: string[] = [];
+  for (const item of parsed.data) {
+    if (isRecord(item) && item.type === "chat" && typeof item.id === "string") live.push(item.id);
+  }
+  const unpriced = live.filter((id) => !Object.hasOwn(catalog.models, id));
+  return { live, unpriced, catalog };
+}
+
+function preflightFail(reason: string): never {
+  console.error(`GO_RUN_PREFLIGHT_ERROR: ${reason}`);
+  process.exit(2);
+}
+
+function optionValue(argv: string[], flag: string): string | undefined {
+  const index = argv.indexOf(flag);
+  return index >= 0 ? argv[index + 1] : undefined;
+}
+
+async function runPreflight(argv: string[]): Promise<void> {
+  const model = optionValue(argv, "--model");
+  const runDir = optionValue(argv, "--run-dir");
+  const servedFile = optionValue(argv, "--served-file");
+  if (model === undefined || !/^(opencode-go\/)?[a-z0-9][a-z0-9.-]*$/.test(model)) {
+    preflightFail("--model must be a model id");
+  }
+  if (!runDir) preflightFail("--run-dir is required");
+  if (!servedFile) preflightFail("--served-file is required");
+  let servedText: string;
+  try {
+    servedText = readFileSync(servedFile, "utf8");
+  } catch (error) {
+    preflightFail(`the served file ${servedFile} cannot be read: ${(error as Error).message}`);
+  }
+  const served = parseServedIds(servedText);
+  if (served.size === 0) preflightFail(`the served file ${servedFile} holds no ${GO_PREFIX}<id> line`);
+  try {
+    const { rawBody, fetchedAt } = await fetchPublicCatalog();
+    const catalog = parsePublicCatalog(rawBody);
+    if (Object.keys(catalog.models).length + catalog.rejected.length === 0) {
+      preflightFail("the public catalog holds no chat model");
+    }
+    const eligibility = checkRunEligibility(model, catalog, served);
+    if (!eligibility.runnable) preflightFail(eligibility.reason ?? "the model is not runnable");
+    writeRunSnapshot(runDir, rawBody, fetchedAt);
+  } catch (error) {
+    preflightFail(error instanceof Error ? error.message : String(error));
+  }
+  console.error(`go-catalog: preflight ok model=${bareModelId(model)}`);
+}
+
+async function runPublicList(argv: string[]): Promise<void> {
+  const output = optionValue(argv, "--output");
+  if (!output) {
+    console.error("go-catalog: public-list requires --output <path>");
+    process.exit(2);
+  }
+  try {
+    const { rawBody, fetchedAt } = await fetchPublicCatalog();
+    const catalog = parsePublicCatalog(rawBody);
+    if (Object.keys(catalog.models).length + catalog.rejected.length === 0) {
+      throw new Error("the public catalog holds no chat model");
+    }
+    mkdirSync(dirname(resolve(output)), { recursive: true });
+    const temporary = `${output}.tmp-${process.pid}`;
+    try {
+      writeFileSync(temporary, `${JSON.stringify(publicCatalogEnvelope(rawBody, fetchedAt), null, 2)}\n`);
+      renameSync(temporary, output);
+    } finally {
+      rmSync(temporary, { force: true });
+    }
+  } catch (error) {
+    console.error(`go-catalog: public-list failed: ${error instanceof Error ? error.message : String(error)}`);
+    process.exit(1);
+  }
+}
+
+/**
+ * Filters batch lines `<provider>|<model>|<slug>` from stdin. A Go line stays
+ * only when the model is runnable. Each skipped line writes one log line.
+ */
+async function runFilterRunnable(argv: string[]): Promise<void> {
+  const publicFile = optionValue(argv, "--public-catalog");
+  const servedFile = optionValue(argv, "--served-file");
+  if (!publicFile || !servedFile) {
+    console.error("go-catalog: filter-runnable requires --public-catalog and --served-file");
+    process.exit(2);
+  }
+  const lines = readFileSync(0, "utf8").split("\n").filter((line) => line.trim() !== "");
+  let catalog: NormalizedGoCatalog | null = null;
+  let served = new Set<string>();
+  let absent = "";
+  if (!existsSync(publicFile)) {
+    absent = `the public catalog file ${publicFile} is absent`;
+  } else if (!existsSync(servedFile)) {
+    absent = `the served file ${servedFile} is absent`;
+  } else {
+    try {
+      catalog = readPublicCatalogFile(publicFile, { quiet: true }).catalog;
+      served = parseServedIds(readFileSync(servedFile, "utf8"));
+    } catch (error) {
+      absent = error instanceof Error ? error.message.split("\n")[0] : String(error);
+    }
+  }
+  for (const line of lines) {
+    const [provider, model] = line.split("|");
+    if (provider !== "opencode-go") {
+      console.log(line);
+      continue;
+    }
+    const result = catalog === null
+      ? { runnable: false, reason: absent }
+      : checkRunEligibility(model, catalog, served);
+    if (result.runnable) console.log(line);
+    else console.error(`go-catalog: skipping non-runnable model=${logId(model)} reason=${result.reason}`);
+  }
+}
+
+async function main(argv: string[]): Promise<void> {
+  const command = argv[0];
+  if (command === "preflight") return runPreflight(argv.slice(1));
+  if (command === "public-list") return runPublicList(argv.slice(1));
+  if (command === "filter-runnable") return runFilterRunnable(argv.slice(1));
+  console.error("go-catalog: usage: go-catalog.ts preflight|public-list ...");
+  process.exit(2);
+}
+
+if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1])) {
+  await main(process.argv.slice(2));
 }

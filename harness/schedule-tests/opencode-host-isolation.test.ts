@@ -3,6 +3,7 @@ import { chmodSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, wr
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { describe, expect, it } from "vitest";
+import { publicCatalogJson } from "./public-catalog-fixture";
 
 /**
  * The isolation test of FR-7.
@@ -254,7 +255,7 @@ function dailySeams(f: Fixture): Record<string, string> {
 
 /** The temp files that the daily job and the batch read. */
 function dailyFiles(f: Fixture): void {
-  writeFileSync(join(f.root, "catalog.json"), JSON.stringify({ live: [MODEL_REF] }) + "\n");
+  writeFileSync(join(f.root, "catalog.json"), publicCatalogJson([MODEL_REF]) + "\n");
   writeFileSync(join(f.root, "pricing.json"), JSON.stringify({ provider: "opencode-go", models: { [MODEL]: {} } }) + "\n");
   shellStub(f.bin, "quota", `printf '{"usage":{"windows":{"weekly":{"usedPercent":10},"monthly":{"usedPercent":20}}}}\\n'`);
   shellStub(f.bin, "select", `printf '{"model":"${MODEL_REF}","run_ids":[],"reason":"new"}\\n'`);

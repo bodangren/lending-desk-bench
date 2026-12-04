@@ -6,7 +6,7 @@
 // equal the PICK_ORACLE line for the same inputs.
 //
 //   Selection mode:
-//     tsx daily-pick.ts --catalog <file> --served <file> --date <YYYY-MM-DD>
+//     tsx daily-pick.ts --public-catalog <file> --served <file> --date <YYYY-MM-DD>
 //        [--runs-root <dir>] [--pricing <file>] [--day-dir <dir>]
 //        [--board <benchmark.json>] [--exclude <id1,id2,...>]
 //     Defaults: <repo>/runs, harness/go-pricing.json, <repo>/reports/daily.
@@ -30,6 +30,7 @@ import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { loadPricing, resolveGoModelId, type GoPricing } from "./go-cost.js";
+import { readPublicCatalogFile } from "./go-catalog.js";
 import { BENCH_TRACKS } from "./candidate-contract.js";
 
 const REPO = resolve(fileURLToPath(import.meta.url), "../..");
@@ -80,7 +81,7 @@ function parseArgs(argv: string[]): Args {
       pending = null;
       continue;
     }
-    if (arg === "--catalog" || arg === "--served" || arg === "--date" || arg === "--runs-root"
+    if (arg === "--public-catalog" || arg === "--served" || arg === "--date" || arg === "--runs-root"
       || arg === "--pricing" || arg === "--day-dir" || arg === "--day-runs" || arg === "--week"
       || arg === "--board" || arg === "--exclude") {
       pending = arg.slice(2).replaceAll("-", "_");
@@ -373,17 +374,18 @@ function selection(args: Args): never {
   const pickMinRaw = pricing.pick_min_requests_per_month;
   const pickMin = typeof pickMinRaw === "number" && Number.isFinite(pickMinRaw) ? pickMinRaw : null;
 
-  let catalog: unknown;
+  let publicCatalog: ReturnType<typeof readPublicCatalogFile>;
+  const publicCatalogPath = requireFile(args.public_catalog, "public-catalog");
   try {
-    catalog = JSON.parse(readFileSync(requireFile(args.catalog, "catalog"), "utf8"));
-  } catch {
-    fault("the catalog is empty, not JSON, or has no live models");
+    publicCatalog = readPublicCatalogFile(publicCatalogPath, { quiet: true });
+  } catch (error) {
+    fault(error instanceof Error ? error.message.split("\n")[0] : String(error));
   }
-  const liveRaw = (catalog as Record<string, unknown>)?.live;
-  if (!Array.isArray(liveRaw) || liveRaw.length === 0 || !liveRaw.every((id) => typeof id === "string")) {
-    fault("the catalog is empty, not JSON, or has no live models");
-  }
-  const live = [...new Set(liveRaw as string[])];
+  // `live` holds every chat id of the public catalog. A row without a valid
+  // price stays live and counts as unpriced.
+  const live = [...new Set(publicCatalog.live)];
+  if (live.length === 0) fault("the public catalog has no live chat models");
+  const publicPriced = (id: string): boolean => Object.hasOwn(publicCatalog.catalog.models, id);
 
   const served = new Set(
     readFileSync(requireFile(args.served, "served"), "utf8")
@@ -416,10 +418,12 @@ function selection(args: Args): never {
 
   // A served model matches an exact line <provider>/<id>; a substring is a
   // defect (case 6.1.11). The excluded lists sort in byte order.
-  const unpriced = live.filter((id) => !models[id]).sort(byteOrder);
+  const unpriced = [...new Set(publicCatalog.unpriced)].sort(byteOrder);
   const gone = Object.keys(models).filter((id) => !live.includes(id)).sort(byteOrder);
-  const priced = live.filter((id) => models[id] && served.has(`${provider}/${id}`)).sort(byteOrder);
-  const unservable = live.filter((id) => models[id] && !served.has(`${provider}/${id}`)).sort(byteOrder);
+  const priced = live
+    .filter((id) => publicPriced(id) && Object.hasOwn(models, id) && served.has(`${provider}/${id}`))
+    .sort(byteOrder);
+  const unservable = live.filter((id) => publicPriced(id) && !served.has(`${provider}/${id}`)).sort(byteOrder);
   const requests = (id: string): number => {
     const value = models[id]?.requests_per_month;
     return typeof value === "number" && Number.isFinite(value) ? value : 0;

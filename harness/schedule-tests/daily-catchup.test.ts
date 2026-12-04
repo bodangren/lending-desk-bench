@@ -22,6 +22,7 @@ import {
 } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { afterAll, describe, expect, it } from "vitest";
+import { publicCatalogJson } from "./public-catalog-fixture";
 
 const ROOT = resolve(import.meta.dirname, "../..");
 const HARNESS = join(ROOT, "harness");
@@ -214,7 +215,7 @@ function fixture(): Fixture {
         rates: { input: 0.1, output: 0.2, cacheRead: 0, cacheWrite: 0 } },
     },
   }));
-  writeFileSync(catalog, JSON.stringify({ live: [FRESH, QUEUED, LOW] }));
+  writeFileSync(catalog, publicCatalogJson([FRESH, QUEUED, LOW]));
   writeFileSync(served, `opencode-go/${FRESH}\nopencode-go/${QUEUED}\nopencode-go/${LOW}\n`);
   // The D28 memory seam: a fixture file, never the real /proc/meminfo.
   writeFileSync(meminfo, "MemTotal: 16384000 kB\nMemAvailable: 16000000 kB\n");

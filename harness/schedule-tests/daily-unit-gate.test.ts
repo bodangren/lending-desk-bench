@@ -24,6 +24,7 @@ import {
 } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { afterAll, describe, expect, it } from "vitest";
+import { publicCatalogJson } from "./public-catalog-fixture";
 
 const ROOT = resolve(import.meta.dirname, "../..");
 const HARNESS = join(ROOT, "harness");
@@ -156,7 +157,7 @@ function fixture(): Fixture {
         rates: { input: 0.1, output: 0.2, cacheRead: 0, cacheWrite: 0 } },
     },
   }));
-  writeFileSync(catalog, JSON.stringify({ live: ["fresh-model"] }));
+  writeFileSync(catalog, publicCatalogJson(["fresh-model"]));
   writeFileSync(served, "opencode-go/fresh-model\n");
   writeMeminfo(meminfo, HIGH_KB);
 
