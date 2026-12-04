@@ -1,4 +1,7 @@
-import type { GoRates } from "./go-cost";
+import { mkdirSync, readdirSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
+import { GO_CATALOG_URL, pricingSha256 } from "./go-cost";
+import type { GoRates, GoRunPricing } from "./go-cost";
 
 export type GoRunModel = {
   rates: GoRates;
@@ -191,4 +194,82 @@ export function parsePublicCatalog(rawBody: string): NormalizedGoCatalog {
     }
   }
   return { models, rejected };
+}
+
+export class GoSnapshotError extends Error {
+  constructor(message: string) {
+    super(message);
+    this.name = "GoSnapshotError";
+  }
+}
+
+const SNAPSHOT_FILE = /^go-catalog-\d{4}-\d{2}-\d{2}\.json$/;
+const SNAPSHOT_KEYS = ["fetched_at", "raw_body", "sha256", "url"];
+const UTC_TIMESTAMP = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?Z$/;
+
+function isUtcTimestamp(value: unknown): value is string {
+  return typeof value === "string" && UTC_TIMESTAMP.test(value) && !Number.isNaN(Date.parse(value));
+}
+
+function snapshotNames(runDir: string): string[] {
+  return readdirSync(runDir).filter((name) => SNAPSHOT_FILE.test(name)).sort();
+}
+
+/**
+ * Stores the raw public endpoint body in the run artifacts directory. A run
+ * holds one snapshot file; an earlier snapshot file is replaced.
+ */
+export function writeRunSnapshot(runDir: string, rawBody: string, fetchedAt: string): void {
+  if (!isUtcTimestamp(fetchedAt)) throw new GoSnapshotError("fetched_at is not a UTC timestamp");
+  const envelope = { url: GO_CATALOG_URL, fetched_at: fetchedAt, sha256: pricingSha256(rawBody), raw_body: rawBody };
+  mkdirSync(runDir, { recursive: true });
+  const target = join(runDir, `go-catalog-${new Date(fetchedAt).toISOString().slice(0, 10)}.json`);
+  const temporary = join(runDir, `.go-catalog.tmp-${process.pid}`);
+  try {
+    writeFileSync(temporary, `${JSON.stringify(envelope, null, 2)}\n`);
+    for (const name of snapshotNames(runDir)) rmSync(join(runDir, name));
+    renameSync(temporary, target);
+  } finally {
+    rmSync(temporary, { force: true });
+  }
+}
+
+/**
+ * Loads the single valid snapshot of a run. Returns null when the run has no
+ * snapshot file. Throws GoSnapshotError for an invalid or repeated snapshot.
+ */
+export async function loadRunSnapshot(
+  runDir: string,
+): Promise<{ source: "snapshot"; pricing: GoRunPricing; sha256: string } | null> {
+  let names: string[];
+  try {
+    names = snapshotNames(runDir);
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException).code === "ENOENT") return null;
+    throw new GoSnapshotError(`cannot read the snapshot directory: ${(error as Error).message}`);
+  }
+  if (names.length === 0) return null;
+  if (names.length > 1) throw new GoSnapshotError(`the run holds ${names.length} snapshot files`);
+  const name = names[0];
+  let envelope: unknown;
+  try {
+    envelope = JSON.parse(readFileSync(join(runDir, name), "utf8"));
+  } catch (error) {
+    throw new GoSnapshotError(`${name} is not readable JSON: ${(error as Error).message}`);
+  }
+  if (!isRecord(envelope) || Object.keys(envelope).sort().join(",") !== SNAPSHOT_KEYS.join(",")) {
+    throw new GoSnapshotError(`${name} does not hold the keys url, fetched_at, sha256, and raw_body`);
+  }
+  if (typeof envelope.url !== "string" || envelope.url === "") throw new GoSnapshotError(`${name} has an invalid url`);
+  if (!isUtcTimestamp(envelope.fetched_at)) throw new GoSnapshotError(`${name} has a fetched_at that is not UTC`);
+  if (typeof envelope.raw_body !== "string") throw new GoSnapshotError(`${name} has an invalid raw_body`);
+  const sha256 = pricingSha256(envelope.raw_body);
+  if (envelope.sha256 !== sha256) throw new GoSnapshotError(`${name} has a sha256 that does not match raw_body`);
+  let catalog: NormalizedGoCatalog;
+  try {
+    catalog = parsePublicCatalog(envelope.raw_body);
+  } catch (error) {
+    throw new GoSnapshotError(`${name} holds an invalid catalog: ${(error as Error).message}`);
+  }
+  return { source: "snapshot", pricing: { models: catalog.models, deepseek_rate: "off-peak" }, sha256 };
 }

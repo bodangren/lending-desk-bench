@@ -4,6 +4,7 @@ import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { promisify } from "node:util";
+import type { GoRunModel } from "./go-catalog";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const DEFAULT_PRICING_PATH = resolve(HERE, "go-pricing.json");
@@ -51,6 +52,11 @@ export type GoModel = {
   context_window?: number;
 };
 
+export type GoRunPricing = {
+  models: Record<string, GoRunModel>;
+  deepseek_rate: string;
+};
+
 export type GoPricing = {
   schema: 1;
   source: string;
@@ -70,13 +76,17 @@ export type GoPricing = {
 
 export type GoCost = {
   model_id: string | null;
-  pricing_sha256: string;
+  pricing_sha256: string | null;
   usd: number | null;
   monthly_usage_usd: number | null;
   monthly_pct: number | null;
   unmapped: boolean;
   rate: string | null;
 };
+
+export type RecostInput =
+  | { source?: "snapshot" | "legacy"; pricing: GoPricing | GoRunPricing; sha256: string }
+  | { source: "unmapped"; pricing: null; sha256: null };
 
 export type TrendPoint = { week: string; total: number };
 export type Trend = { ema: number; min: number; max: number; n: number };
@@ -119,7 +129,7 @@ export function resolveGoModelId(model: string | undefined, pricing: GoPricing):
   return null;
 }
 
-function selectRates(model: GoModel, usage: TokenUsage): GoRates {
+function selectRates(model: { rates: GoRates; tiers?: GoRates[] }, usage: TokenUsage): GoRates {
   const inputTokens = num(usage.input) + num(usage.cacheRead) + num(usage.cacheWrite);
   let rates = model.rates;
   if (model.tiers) {
@@ -139,12 +149,34 @@ export function goUsd(usage: TokenUsage, rates: GoRates): number {
   return Math.round(usd * 1e6) / 1e6;
 }
 
+function resolveGoRunModelId(model: string | undefined, pricing: GoRunPricing): string | null {
+  if (!model) return null;
+  if (Object.hasOwn(pricing.models, model)) return model;
+  const prefix = "opencode-go/";
+  if (!model.startsWith(prefix)) return null;
+  const id = model.slice(prefix.length);
+  return Object.hasOwn(pricing.models, id) ? id : null;
+}
+
 export function recostUsage(
   usage: TokenUsage,
   model: string | undefined,
-  loaded: { pricing: GoPricing; sha256: string } = loadPricing(),
+  loaded: RecostInput = loadPricing(),
 ): GoCost {
-  const modelId = resolveGoModelId(model, loaded.pricing);
+  if (loaded.source === "unmapped" || loaded.pricing === null) {
+    return {
+      model_id: null,
+      pricing_sha256: null,
+      usd: null,
+      monthly_usage_usd: null,
+      monthly_pct: null,
+      unmapped: true,
+      rate: null,
+    };
+  }
+  const modelId = "aliases" in loaded.pricing
+    ? resolveGoModelId(model, loaded.pricing)
+    : resolveGoRunModelId(model, loaded.pricing);
   const empty: GoCost = {
     model_id: modelId,
     pricing_sha256: loaded.sha256,
@@ -159,7 +191,7 @@ export function recostUsage(
   if (!spec) return empty;
   const usd = goUsd(usage, selectRates(spec, usage));
   const monthly = spec.monthly_usage_usd;
-  const monthlyPct = monthly > 0 ? Math.round((100 * usd) / monthly * 1000) / 1000 : null;
+  const monthlyPct = monthly !== null && monthly > 0 ? Math.round((100 * usd) / monthly * 1000) / 1000 : null;
   return {
     model_id: modelId,
     pricing_sha256: loaded.sha256,
