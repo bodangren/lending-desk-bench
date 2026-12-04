@@ -1,0 +1,5 @@
+opencode-go/beam-free
+opencode-go/deepseek-v4.1-flash
+console-anthropic/claude-x
+
+opencode-go/ghost-9

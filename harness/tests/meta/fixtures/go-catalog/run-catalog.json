@@ -1,0 +1,65 @@
+{
+ "object": "list",
+ "data": [
+  {
+   "id": "beam-free",
+   "object": "model",
+   "type": "chat",
+   "cost": {
+    "text": {
+     "input": {"price": 0},
+     "output": {"price": 0}
+    }
+   },
+   "go": {"monthly_usage": null}
+  },
+  {
+   "id": "deepseek-v4.1-flash",
+   "object": "model",
+   "type": "chat",
+   "cost": {
+    "text": {
+     "input": {"price": 0.15, "cache": {"read": 0.003}},
+     "output": {"price": 0.6}
+    }
+   },
+   "go": {"monthly_usage": {"go": 100}}
+  },
+  {
+   "id": "grok-4.7",
+   "object": "model",
+   "type": "chat",
+   "cost": {
+    "text": {
+     "input": {"price": 2, "cache": {"read": 0.5}},
+     "output": {"price": 6}
+    }
+   },
+   "go": {"monthly_usage": {"go": 15}}
+  },
+  {
+   "id": "gpt-6-luna-decision",
+   "object": "model",
+   "type": "decision",
+   "cost": {
+    "text": {
+     "input": {"price": 0.1},
+     "output": {"price": 0}
+    }
+   },
+   "go": {"monthly_usage": {"go": 10}}
+  },
+  {
+   "id": "text-embedding-3-small",
+   "object": "model",
+   "type": "embedding",
+   "cost": {
+    "text": {
+     "input": {"price": 0.02},
+     "output": {"price": 0}
+    }
+   },
+   "go": {"monthly_usage": {"go": 10}}
+  }
+ ]
+}

@@ -1,0 +1,125 @@
+{
+ "object": "list",
+ "data": [
+  {
+   "id": "deepseek-v4.1-flash",
+   "object": "model",
+   "type": "chat",
+   "cost": {
+    "text": {
+     "input": {"price": 0.15, "cache": {"read": 0.003}},
+     "output": {"price": 0.6}
+    }
+   },
+   "go": {"monthly_usage": {"go": 100}}
+  },
+  {
+   "id": "grok-4.7",
+   "object": "model",
+   "type": "chat",
+   "cost": {
+    "text": {
+     "input": {"price": 2},
+     "output": {"price": 6}
+    }
+   },
+   "go": {"monthly_usage": {"go": 15}}
+  },
+  {
+   "id": "beam-free",
+   "object": "model",
+   "type": "chat",
+   "cost": {
+    "text": {
+     "input": {"price": 0},
+     "output": {"price": 0}
+    }
+   },
+   "go": {"monthly_usage": null}
+  },
+  {
+   "id": "no-table-9",
+   "object": "model",
+   "type": "chat",
+   "cost": {
+    "text": {
+     "input": {"price": 1},
+     "output": {"price": 2}
+    }
+   },
+   "go": {"monthly_usage": {"go": 15}}
+  },
+  {
+   "id": "unpriced-a",
+   "object": "model",
+   "type": "chat",
+   "cost": {
+    "text": {
+     "input": {"price": "abc"},
+     "output": {"price": 1}
+    }
+   },
+   "go": {"monthly_usage": {"go": 15}}
+  },
+  {
+   "id": "unpriced-b",
+   "object": "model",
+   "type": "chat",
+   "cost": {
+    "text": {
+     "input": {"price": 1, "cache": null},
+     "output": {"price": 1}
+    }
+   },
+   "go": {"monthly_usage": {"go": 15}}
+  },
+  {
+   "id": "unpriced-c",
+   "object": "model",
+   "type": "chat",
+   "cost": {
+    "text": {
+     "input": {"price": 1, "overrides": null},
+     "output": {"price": 1}
+    }
+   },
+   "go": {"monthly_usage": {"go": 15}}
+  },
+  {
+   "id": "decision-1",
+   "object": "model",
+   "type": "decision",
+   "cost": {
+    "text": {
+     "input": {"price": 0.1},
+     "output": {"price": 0}
+    }
+   },
+   "go": {"monthly_usage": {"go": 10}}
+  },
+  {
+   "id": "embedding-1",
+   "object": "model",
+   "type": "embedding",
+   "cost": {
+    "text": {
+     "input": {"price": 0.02},
+     "output": {"price": 0}
+    }
+   },
+   "go": {"monthly_usage": {"go": 10}}
+  },
+  {
+   "id": "whisper-1",
+   "object": "model",
+   "type": "whisper",
+   "cost": {
+    "text": {
+     "input": {"price": "bad"},
+     "output": {"price": 1}
+    }
+   },
+   "go": {"monthly_usage": {"go": 10}}
+  }
+ ]
+}
