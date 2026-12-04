@@ -250,7 +250,7 @@ TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.s
   Add `harness/tests/meta/go-catalog-run-wiring.test.ts`. Its run-wiring case
   confirms the preflight call follows the run-directory reset and precedes
   `run_agent_container`. Owner role: mid-red.
-- [ ] 4.2 Green: Export
+- [~] 4.2 Green: Export
   `checkRunEligibility(modelId: string, catalog: NormalizedGoCatalog,
   servedIds: Set<string>): EligibilityResult`. Wire the preflight CLI into
   `harness/run.sh` after the run-directory reset near line 1138 and before
