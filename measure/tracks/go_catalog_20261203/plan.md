@@ -93,7 +93,7 @@ TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.s
   `raw_body`; UTC timestamps; raw-body hashing through `pricingSha256`; one
   file per run; and valid loading. Edge cases cover no snapshot, invalid JSON,
   a hash mismatch, and multiple snapshot files. Owner role: mid-red.
-- [x] 2.2 Green: Add exported `writeRunSnapshot(runDir, rawBody, fetchedAt)` `e699c26`
+- [~] 2.2 Green: Add exported `writeRunSnapshot(runDir, rawBody, fetchedAt)` `e699c26`
   and `loadRunSnapshot(runDir)` in `harness/go-catalog.ts`. Store the envelope
   at `runs/<run-id>/artifacts/go-catalog-<YYYY-MM-DD>.json`. Here `runDir` is
   `runs/<run-id>/artifacts`. Enforce one file per run.
@@ -108,6 +108,8 @@ TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.s
   Resolve a valid snapshot before table fallback. Owner role: jr-green.
   Fix round 1 Red: `d126ca3` — RA-1/RC-1, RA-2/RC-3, RC-2, RA-3, RA-6; log
   `measure/runs/go_catalog_20261203/red-2cd163b.log`.
+  Fix round 2 Red: `6e3eb5d` — RA-7/RC-6; log
+  `measure/runs/go_catalog_20261203/red-07dbc60.log`.
   Result: The focused snapshot test, the four regression tests, the strict
   tsc command, and both logic gates passed. Logs:
   `measure/runs/go_catalog_20261203/green-cb6d781.log`,
