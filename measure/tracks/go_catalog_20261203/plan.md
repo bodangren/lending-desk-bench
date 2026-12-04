@@ -93,7 +93,7 @@ TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.s
   `raw_body`; UTC timestamps; raw-body hashing through `pricingSha256`; one
   file per run; and valid loading. Edge cases cover no snapshot, invalid JSON,
   a hash mismatch, and multiple snapshot files. Owner role: mid-red.
-- [~] 2.2 Green: Add exported `writeRunSnapshot(runDir, rawBody, fetchedAt)` `c1de026`
+- [x] 2.2 Green: Add exported `writeRunSnapshot(runDir, rawBody, fetchedAt)` `9e865e2`
   and `loadRunSnapshot(runDir)` in `harness/go-catalog.ts`. Store the envelope
   at `runs/<run-id>/artifacts/go-catalog-<YYYY-MM-DD>.json`. Here `runDir` is
   `runs/<run-id>/artifacts`. Enforce one file per run.
@@ -134,6 +134,14 @@ TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.s
   `measure/runs/go_catalog_20261203/green-tsc-2.2r2.log`,
   `measure/runs/go_catalog_20261203/green-gate-default-2.2r2.log`, and
   `measure/runs/go_catalog_20261203/green-gate-change-2.2r2.log`.
+  Result: Fix round 3 Green: `9e865e2`. The writer and the loader convert a
+  `readdir` or `lstat` failure during candidate inspection into
+  `GoSnapshotError` before any delete or write. Focused and regression tests,
+  the strict tsc command, and both logic gates passed. Logs:
+  `measure/runs/go_catalog_20261203/green-fb7e62e.log`,
+  `measure/runs/go_catalog_20261203/green-tsc-2.2r3.log`,
+  `measure/runs/go_catalog_20261203/green-gate-default-2.2r3.log`, and
+  `measure/runs/go_catalog_20261203/green-gate-change-2.2r3.log`.
 
 ## Phase 3: Edit shelved card scope
 

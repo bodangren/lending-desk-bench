@@ -1,0 +1,12 @@
+MEASURE_AGENT_RESULT
+role: measure-jr-green
+status: green
+track: go_catalog_20261203
+phase: Phase 2: Store and resolve run snapshots
+commits: 9e865e2 (implementation); plan-evidence commit follows (this log, plan.md, and logs)
+tests_run: heavy-run.sh TMPDIR=/tmp/pg-green; GREEN_TEST_COMMAND BENCH_META=1 npx vitest run tests/meta/go-catalog-snapshot.test.ts --maxWorkers=1 exit 0 (33 of 33 pass; the process ran as uid 1001, so the chmod cases ran); go-catalog-snapshot-adversarial.test.ts (59 pass), go-catalog.test.ts, go-catalog-adversarial.test.ts, go-cost.test.ts each exit 0; strict tsc exit 0 (green-tsc-2.2r3.log); npm run test:meta:logic GATE_EXIT=0 (green-gate-default-2.2r3.log); BENCH_TRACK=change npm run test:meta:logic GATE_EXIT=0 (green-gate-change-2.2r3.log)
+files_changed: harness/go-catalog.ts (inspectionError helper; readdir and lstat failures in writeRunSnapshot and loadRunSnapshot become GoSnapshotError that names the path and keeps the cause, before any delete or write; GoSnapshotError accepts an optional cause); no new files
+plan_updates: 2.2 [x] now cites 9e865e2 (replaces c1de026); Fix round 3 Green Result line added; no task marked [b]
+known_failures: none
+handoff: Blocker RA-8/RC-7 is fixed; the Red tests from bd152e7 pass and every guard test stays green. The mkdir step of the writer is unchanged. No Red assertion contradicted the spec. Phase 4 wiring is untouched. No model run, regrade, rescore, recost, or export ran; the daily timer stays stopped. phase_base_sha 3290024; role_base_sha fb7e62e.
+END_MEASURE_AGENT_RESULT
