@@ -313,12 +313,17 @@ TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.s
   `measure/runs/go_catalog_20261203/green-gate-default-4.2.log`,
   `measure/runs/go_catalog_20261203/green-gate-change-4.2.log`, and
   `measure/runs/go_catalog_20261203/green-ae8187c.log`.
-- [x] 4.3 Red: Add `harness/tests/meta/score-run-snapshot.test.ts` and `fbd3a5f`
+- [x] 4.3 Red: Add `harness/tests/meta/score-run-snapshot.test.ts` and `c454a66`
   Result: Red log at `measure/runs/go_catalog_20261203/red-8ca15d6.log`; the
   score, regrade, recost, and consumer cases fail for the missing snapshot
   and legacy behavior while the recostUsage call forms, the exit-4 restore,
   the exit-1 and exit-0 keeps, the no-snapshot copy-back rule, and the F7 r2
   rescore gate stay green.
+  Fix round 1 Red: `c454a66` — the five unmapped fixtures now write no prior
+  score.json (`priorScore: null`), so the unmapped rule and the
+  GO_LEGACY_COST_MISSING rule hold different fixtures per spec FR-4. Fixture
+  table in `measure/runs/go_catalog_20261203/red-b545cfb.log`. Against
+  Green's tree both files pass.
   `harness/tests/meta/score-run-snapshot.test.ts` and
   `harness/tests/meta/go-pricing-legacy-consumers.test.ts`.
   Cover snapshot recost and hash; legacy score carry-back; missing legacy
