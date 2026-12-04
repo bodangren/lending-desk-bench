@@ -1,5 +1,6 @@
 import { createHash } from "node:crypto";
 import {
+  chmodSync,
   existsSync,
   lstatSync,
   mkdirSync,
@@ -580,6 +581,70 @@ describe("snapshot entry types (fix round 2)", () => {
       expect(envelope.fetched_at).toBe(FETCHED_AT);
       await expect(loadRunSnapshot(dir)).resolves.not.toBeNull();
     } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
+});
+
+describe("snapshot permission failures (fix round 3)", () => {
+  // A mode of 0o400 keeps directory read permission, so readdirSync lists the
+  // entries, but drops search permission, so lstatSync of an entry fails with
+  // EACCES. The process must not run as root, or chmod has no effect.
+  const READ_ONLY_DIR = 0o400;
+  const RESTORED_DIR = 0o700;
+
+  function canChmod(): boolean {
+    return typeof process.getuid === "function" && process.getuid() !== 0;
+  }
+
+  function snapshotBytes(dir: string): string {
+    return readFileSync(join(dir, expectedFileName(FETCHED_AT)), "utf8");
+  }
+
+  it("loadRunSnapshot converts an lstat failure into GoSnapshotError", async () => {
+    if (!canChmod()) return;
+    const { loadRunSnapshot, GoSnapshotError } = await loadSnapshotModule();
+    const dir = makeTempTree();
+    try {
+      writeEnvelopeFile(dir, expectedFileName(FETCHED_AT), validEnvelope(RAW_FIXTURE, FETCHED_AT));
+      chmodSync(dir, READ_ONLY_DIR);
+      let caught: unknown = null;
+      let loaded: unknown = "unset";
+      try {
+        loaded = await loadRunSnapshot(dir);
+      } catch (error) {
+        caught = error;
+      }
+      expect(loaded, "an unreadable snapshot directory must not read as absent").not.toBeNull();
+      expect(caught, "a native EACCES must not escape the loader").toBeInstanceOf(GoSnapshotError);
+    } finally {
+      chmodSync(dir, RESTORED_DIR);
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
+  it("writeRunSnapshot converts an lstat failure into GoSnapshotError and writes nothing", async () => {
+    if (!canChmod()) return;
+    const { writeRunSnapshot, GoSnapshotError } = await loadSnapshotModule();
+    const dir = makeTempTree();
+    try {
+      writeEnvelopeFile(dir, expectedFileName(FETCHED_AT), validEnvelope(RAW_FIXTURE, FETCHED_AT));
+      const before = snapshotBytes(dir);
+      chmodSync(dir, READ_ONLY_DIR);
+      let caught: unknown = null;
+      try {
+        await writeRunSnapshot(dir, RAW_FIXTURE, FETCHED_AT);
+      } catch (error) {
+        caught = error;
+      }
+      expect(caught, "a native EACCES must not escape the writer").toBeInstanceOf(GoSnapshotError);
+      chmodSync(dir, RESTORED_DIR);
+      expect(readdirSync(dir).filter((name) => !name.startsWith(".")), "the failed write must delete nothing").toEqual([
+        expectedFileName(FETCHED_AT),
+      ]);
+      expect(snapshotBytes(dir), "the stored snapshot must keep its bytes").toBe(before);
+    } finally {
+      chmodSync(dir, RESTORED_DIR);
       rmSync(dir, { recursive: true, force: true });
     }
   });
