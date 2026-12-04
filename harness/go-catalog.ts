@@ -58,7 +58,11 @@ function cacheWritePrice(value: unknown): number {
   return cacheWriteTiers(value)[0].price;
 }
 
-function ratesFor(input: unknown, output: unknown, label: string): GoRates {
+function ratesFor(
+  input: unknown,
+  output: unknown,
+  label: string,
+): { rates: GoRates; input: Record<string, unknown>; output: Record<string, unknown> } {
   if (!isRecord(input) || !isRecord(output)) throw new Error(`missing ${label} price`);
   const inputPrice = requireRate(input.price, `${label} input`);
   const outputPrice = requireRate(output.price, `${label} output`);
@@ -66,7 +70,11 @@ function ratesFor(input: unknown, output: unknown, label: string): GoRates {
   const inputCache = isRecord(input.cache) ? input.cache : {};
   const cacheRead = inputCache.read === undefined ? 0 : requireRate(inputCache.read, `${label} cache read`);
   const cacheWrite = inputCache.write === undefined ? 0 : cacheWritePrice(inputCache.write);
-  return { input: inputPrice, output: outputPrice, cacheRead, cacheWrite };
+  return {
+    rates: { input: inputPrice, output: outputPrice, cacheRead, cacheWrite },
+    input,
+    output,
+  };
 }
 
 function overrideRows(value: unknown, side: string): Array<Record<string, unknown>> {
@@ -170,12 +178,12 @@ export function parsePublicCatalog(rawBody: string): NormalizedGoCatalog {
       const text = item.cost.text;
       const input = text.input;
       const output = text.output;
-      const rates = ratesFor(input, output, "base");
+      const base = ratesFor(input, output, "base");
       if (Object.hasOwn(item.cost, "multipliers")) {
         console.error(`go-catalog: ignoring cost.multipliers for model=${logId(id)}`);
       }
-      const tiers = modelOverrides(input, output);
-      models[id] = { rates, tiers, monthly_usage_usd: monthlyUsage(item) };
+      const tiers = modelOverrides(base.input, base.output);
+      models[id] = { rates: base.rates, tiers, monthly_usage_usd: monthlyUsage(item) };
     } catch (error) {
       const reason = error instanceof Error ? error.message : String(error);
       rejected.push({ id, reason });

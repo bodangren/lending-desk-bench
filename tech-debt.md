@@ -549,3 +549,14 @@ Source: `measure/runs/harness_audit/review-a-23cd701.json`.
 `harness/tests/meta/provenance-tracked-files.test.ts` check (l) trips the zero-listing guard as well as the top-level work-tree guard. It does not isolate the top-level guard in `suiteHashes` (`harness/provenance.ts`).
 
 Fix: add a test with a nested root whose suite files the outer repository tracks, and assert the top-level guard error. Source: `measure/runs/provenance_untracked_20261203/review-a-1ed9fd5.json` (RA-4).
+
+## 2026-12-04 — go_catalog_20261203 Phase 1 review nits
+
+Source: `measure/runs/go_catalog_20261203/review-a-e4e2431.json`, `review-b-e4e2431.json`, `review-c-e4e2431.json`, and `review-c-f89ce05.json`.
+
+- RA-9: `modelOverrides` rejects a non-object override cache, but tests cover only base-cache values. Add an override-cache rejection case.
+- RA-10/RB-5: the repeated-id error includes the raw id. Add safe escaping and a repeated-id case with a line break. The multipliers log uses `logId`, but no test checks that escape path.
+- RA-11: the assertion for a `victim` log line cannot fail because the forged id does not contain `victim`. Make the forged id exercise that condition or remove the assertion.
+- RA-12: a non-object `go` value maps to null monthly usage without rejection. Reject malformed `go` values.
+- RC-9: `logId` leaves U+2028, U+2029, U+0085, and DEL unescaped. Escape these characters in log ids.
+- RC-2/RC-7: rejection reasons collapse distinct row faults, and one envelope message covers several envelope faults. Distinguish those faults and wrap `response.text()` failures with a catalog-specific error.
