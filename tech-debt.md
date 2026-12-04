@@ -577,3 +577,7 @@ Sources: `measure/runs/go_catalog_20261203/review-a-2cd163b.json` and `measure/r
 - RA-4/RC-4: `loadRunSnapshot` in `harness/go-catalog.ts` sets `deepseek_rate` to the constant `off-peak`. `test-strategy.md` says the value comes from the frozen table. Read the frozen policy field `deepseek_rate` without its prices, or align the strategy with the constant.
 - RA-5/RC-5: `go-catalog-snapshot.test.ts` casts the loader result to the legacy `GoPricing` type. Add a typed caller test that passes the loader result to `recostUsage` as `RecostInput`.
 - RA-3 and RA-6 are closed in the Red fix round (`d126ca3`).
+- ADV-5/ADV-6/ADV-7 (`measure/runs/go_catalog_20261203/adversarial-eaecf4a.json`):
+  - ADV-5: `isUtcTimestamp` in `harness/go-catalog.ts` maps the years 0000 through 0099 to 1900 through 1999 and rejects those years. Use `setUTCFullYear` for the calendar check.
+  - ADV-6: the writer keeps the prior snapshot only when the failure happens before the removal step. Add a rollback test for a failed rename.
+  - ADV-7: `writeRunSnapshot` has no interprocess lock. Document the single-writer contract or serialize writes for one run.

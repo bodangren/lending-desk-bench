@@ -1,4 +1,4 @@
-import { mkdirSync, readdirSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
+import { lstatSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { GO_CATALOG_URL, pricingSha256 } from "./go-cost";
 import type { GoRates, GoRunPricing } from "./go-cost";
@@ -235,6 +235,13 @@ function snapshotCandidates(runDir: string): string[] {
     .sort();
 }
 
+/** Throws unless the candidate is a regular file. A symlink or directory is never followed. */
+function requireRegularFile(runDir: string, name: string): void {
+  if (!lstatSync(join(runDir, name)).isFile()) {
+    throw new GoSnapshotError(`${name} is not a regular snapshot file`);
+  }
+}
+
 /**
  * Stores the raw public endpoint body in the run artifacts directory. A run
  * holds one snapshot file; an earlier snapshot file is replaced.
@@ -243,11 +250,13 @@ export function writeRunSnapshot(runDir: string, rawBody: string, fetchedAt: str
   if (!isUtcTimestamp(fetchedAt)) throw new GoSnapshotError("fetched_at is not a UTC timestamp");
   const envelope = { url: GO_CATALOG_URL, fetched_at: fetchedAt, sha256: pricingSha256(rawBody), raw_body: rawBody };
   mkdirSync(runDir, { recursive: true });
+  const candidates = snapshotCandidates(runDir);
+  for (const name of candidates) requireRegularFile(runDir, name);
   const target = join(runDir, `go-catalog-${utcDate(fetchedAt)}.json`);
   const temporary = join(runDir, `.go-catalog.tmp-${process.pid}`);
   try {
     writeFileSync(temporary, `${JSON.stringify(envelope, null, 2)}\n`);
-    for (const name of snapshotCandidates(runDir)) rmSync(join(runDir, name), { recursive: true, force: true });
+    for (const name of candidates) rmSync(join(runDir, name));
     renameSync(temporary, target);
   } finally {
     rmSync(temporary, { force: true });
@@ -273,6 +282,7 @@ export async function loadRunSnapshot(
   const name = names[0];
   const nameDate = SNAPSHOT_FILE.exec(name)?.[1];
   if (nameDate === undefined) throw new GoSnapshotError(`${name} is not a snapshot file name`);
+  requireRegularFile(runDir, name);
   let envelope: unknown;
   try {
     envelope = JSON.parse(readFileSync(join(runDir, name), "utf8"));
