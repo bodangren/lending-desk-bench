@@ -66,7 +66,8 @@ type ScoreRun = {
 
 function setupScoreRun(prefix: string, opts: {
   modelRef: string;
-  priorScore?: Record<string, unknown>;
+  /** `null` writes no prior score.json at all (the unmapped rule needs no prior file). */
+  priorScore?: Record<string, unknown> | null;
   withSnapshot?: boolean;
   withPriorGo?: boolean;
 } = { modelRef: "reference/control-1" }): ScoreRun {
@@ -83,11 +84,13 @@ function setupScoreRun(prefix: string, opts: {
     type: "message_end",
     message: { role: "assistant", usage: { input: USAGE_INPUT, output: 0, cacheRead: 0, cacheWrite: 0 } },
   })}\n`);
-  const prior: Record<string, unknown> = opts.priorScore ?? { run_id: runId, model: opts.modelRef };
-  if (opts.withPriorGo && prior.go === undefined) {
-    prior.go = { model_id: "mimo-v2.5", pricing_sha256: "prior-hash", usd: 0.42, monthly_usage_usd: 60, monthly_pct: 0.7, unmapped: false, rate: "off-peak" };
+  if (opts.priorScore !== null) {
+    const prior: Record<string, unknown> = opts.priorScore ?? { run_id: runId, model: opts.modelRef };
+    if (opts.withPriorGo && prior.go === undefined) {
+      prior.go = { model_id: "mimo-v2.5", pricing_sha256: "prior-hash", usd: 0.42, monthly_usage_usd: 60, monthly_pct: 0.7, unmapped: false, rate: "off-peak" };
+    }
+    writeFileSync(resolve(artifacts, "score.json"), `${JSON.stringify(prior, null, 2)}\n`);
   }
-  writeFileSync(resolve(artifacts, "score.json"), `${JSON.stringify(prior, null, 2)}\n`);
   if (opts.withSnapshot) {
     writeFileSync(resolve(artifacts, "go-catalog-2026-12-04.json"), snapshotEnvelope(RUN_CATALOG_BODY));
   }
@@ -231,7 +234,8 @@ describe("buildScoreRecord snapshot and legacy rules", () => {
 
   for (const modelRef of UNMAPPED_REFS) {
     it(`gives an unmapped go block with exit zero for ${modelRef} without a snapshot or prior score`, async () => {
-      const run = setupScoreRun(`score-unmapped-${modelRef.split("/")[0]}-`, { modelRef });
+      // No prior score file at all: the unmapped rule applies only without one.
+      const run = setupScoreRun(`score-unmapped-${modelRef.split("/")[0]}-`, { modelRef, priorScore: null });
       try {
         const record = await buildScoreRecord({ ...scoreEnv(run), model: modelRef } as Parameters<typeof buildScoreRecord>[0]);
         expect(record).toHaveProperty("go");
