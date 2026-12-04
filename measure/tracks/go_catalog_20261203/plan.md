@@ -191,7 +191,7 @@ TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.s
   Compare the saved output and the changed lines with
   `measure/runs/go_catalog_20261203/spec-review-1da2131.json`. Owner role:
   mid-red.
-- [ ] 3.2 Green: Edit only the shelved card files and their registry lines.
+- [~] 3.2 Green: Edit only the shelved card files and their registry lines.
   In `runs_tests_track_20261127/plan.md`, remove old task 1.2 for
   `kimi-k2.7-code`. Renumber old task 1.3 to 1.2.
   Renumber old task 1.4 to 1.3. In the card's `metadata.json`, change the
