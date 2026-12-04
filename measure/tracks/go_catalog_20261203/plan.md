@@ -89,7 +89,7 @@ TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.s
   `raw_body`; UTC timestamps; raw-body hashing through `pricingSha256`; one
   file per run; and valid loading. Edge cases cover no snapshot, invalid JSON,
   a hash mismatch, and multiple snapshot files. Owner role: mid-red.
-- [ ] 2.2 Green: Add exported `writeRunSnapshot(runDir, rawBody, fetchedAt)`
+- [~] 2.2 Green: Add exported `writeRunSnapshot(runDir, rawBody, fetchedAt)`
   and `loadRunSnapshot(runDir)` in `harness/go-catalog.ts`. Store the envelope
   at `runs/<run-id>/artifacts/go-catalog-<YYYY-MM-DD>.json`. Here `runDir` is
   `runs/<run-id>/artifacts`. Enforce one file per run.
