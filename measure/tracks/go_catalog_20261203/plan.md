@@ -358,9 +358,14 @@ TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.s
   absent. Check `export-site-data.py` uses the newest snapshot's `url` and
   `fetched_at`, and uses frozen `source` and `retrieved` when no snapshot
   exists. Owner role: mid-red.
-- [~] 4.4 Green: In `harness/score.ts`, let `buildScoreRecord` read the prior `777f2b5`
+- [x] 4.4 Green: In `harness/score.ts`, let `buildScoreRecord` read the prior `4fea31a`
   Fix round 1 Red: `1305361` — RB-1, RB-2, RA-1, RA-2/RC-4, RA-3/RC-5, RC-1,
   RC-2, RC-3; log `measure/runs/go_catalog_20261203/red-1341485.log`.
+  Fix round 1 scope: the preflight CLI validates its caller paths. The
+  snapshot writer creates its temporary file with an exclusive, no-follow
+  open, so the write stays inside the run dir. `harness/export-site-data.py`
+  applies the run snapshot validity rules before it selects a snapshot for
+  `pricing.source` and `pricing.retrieved`.
   `input.artifacts/score.json` and carry its `go` block for a legacy regrade.
   Require a snapshot when the run has no snapshot, no prior Go block, and
   `model_ref` starts with `opencode-go/`. Use `Object.hasOwn` for model
@@ -408,6 +413,20 @@ TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.s
   `measure/runs/go_catalog_20261203/green-gate-default-4.4.log`,
   `measure/runs/go_catalog_20261203/green-gate-change-4.4.log`, and
   `measure/runs/go_catalog_20261203/green-a966381.log`.
+  Fix round 1 Green: `4fea31a`. The preflight refuses a run dir with a `..`
+  component, a run dir outside an existing directory, a symlinked run dir, and
+  a served file that is not a regular file. The snapshot writer creates its
+  temporary file with an exclusive, no-follow open. The exporter applies the
+  run snapshot validity rules and keeps the frozen fallback for an invalid or
+  ambiguous snapshot. The focused tests, the regression tests, the strict tsc
+  command, and both logic gates passed. The schedule set fails the same
+  titles as the base set. Logs:
+  `measure/runs/go_catalog_20261203/green-files-4.4r1.log`,
+  `measure/runs/go_catalog_20261203/green-schedule-4.4r1.log`,
+  `measure/runs/go_catalog_20261203/green-schedule-4.4r1-fails.txt`,
+  `measure/runs/go_catalog_20261203/green-tsc-4.4r1.log`,
+  `measure/runs/go_catalog_20261203/green-gate-default-4.4r1.log`, and
+  `measure/runs/go_catalog_20261203/green-gate-change-4.4r1.log`.
 
 ## Phase 5: Verify raw score economics and regrade
 

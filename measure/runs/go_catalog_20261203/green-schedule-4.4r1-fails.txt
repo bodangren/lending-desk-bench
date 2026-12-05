@@ -1,0 +1,17 @@
+daily-heavy-steps.test.ts :: the D24 heavy steps H5 each candidate grading step uses heavy-run and the agent step stays outside
+daily-heavy-steps.test.ts :: the D24 heavy steps H6 a heavy grading failure keeps the grade exit code
+daily-heavy-steps.test.ts :: the D24 heavy steps H7 light paths do not call heavy-run
+daily-publish-label.test.ts :: publish label from the run models L1 a pinned catch-up day: the label names the run model, not the day record model
+daily-publish-label.test.ts :: publish label from the run models L2 a D27 day with two models: each publish names only the model of its own publish range
+daily-publish-label.test.ts :: publish label from the run models L3 a zero-run guard stop keeps the D15 message
+daily-publish-label.test.ts :: publish label from the run models L4 a resume keeps the resume reason and the excluded body lines
+daily-publish-label.test.ts :: publish label from the run models L5 a pinned publish on a record with published entries of other models names only the pinned model
+daily-publish-notice.test.ts :: publish and notice N1 zero-run guard stop: the job commits docs/ and pushes it
+daily-publish-notice.test.ts :: publish and notice N3 a full day: the push carries the other local commit
+daily-publish-notice.test.ts :: publish and notice N4 origin/main moved: the push fails and the remote stays unchanged
+daily-publish-notice.test.ts :: publish and notice N5 failed fetch: the push fails and the commit stays local
+daily-publish-notice.test.ts :: publish and notice N7 publish and skip notice: the sink holds one line per run
+daily-publish-notice.test.ts :: publish and notice N9 failed notice: the job prints the failure and keeps its exit status
+daily-publish-notice.test.ts :: publish and notice N14 monthly 99.9: the day runs and exits 0
+daily-schedule.test.ts :: artifacts 6.4.2 batch.sh retains the exact self-check scrub list
+opencode-host-isolation.test.ts :: the OpenCode host isolation of FR-7 keeps every run call out of the shared home
