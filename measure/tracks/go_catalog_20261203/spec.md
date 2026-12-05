@@ -243,7 +243,8 @@ fields remain separate from run eligibility.
   unknown types when deriving `unpriced`. Include chat rows rejected for
   `cache: null` or `overrides: null` in `unpriced`. Derive `gone` from table
   ids absent from `live`, and
-  `unservable` from `live` ids absent from the served list. Keep the output
+  `unservable` from `live` ids with a valid public price and absent from
+  the served list. Keep the output
   fields `counts.live`, `counts.candidates`, `counts.eligible`,
   `counts.untested`, and `excluded.unpriced`, `excluded.gone`,
   `excluded.unservable`, and `excluded.this_week`.
