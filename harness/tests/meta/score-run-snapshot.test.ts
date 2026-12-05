@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { chmodSync, copyFileSync, cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
+import { chmodSync, copyFileSync, cpSync, existsSync, lstatSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, readlinkSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { basename, join, resolve } from "node:path";
 import { spawnSync } from "node:child_process";
@@ -383,7 +383,15 @@ const out = path.join(root, "runs", process.argv[2], "artifacts");
 const saw = [];
 if (fs.existsSync(path.join(out, "score.json"))) saw.push("score.json");
 for (const entry of fs.readdirSync(out)) {
-  if (entry.startsWith("go-catalog-") && entry.endsWith(".json")) saw.push(entry);
+  if (entry.startsWith("go-catalog-") && entry.endsWith(".json")) {
+    saw.push(entry);
+    // The stub plays the loader: a snapshot candidate that is not a regular
+    // file fails closed, as the real loader does (GO_SNAPSHOT_ERROR, exit 4).
+    if (!fs.lstatSync(path.join(out, entry)).isFile()) {
+      process.stderr.write("GO_SNAPSHOT_ERROR: " + entry + " is not a regular file\\n");
+      process.exit(4);
+    }
+  }
 }
 fs.writeFileSync(process.env.REGRADE_GRADE_SAW ?? "", saw.sort().join("\\n") + "\\n");
 fs.writeFileSync(path.join(out, "stub-ran"), "ran\\n");
@@ -443,6 +451,41 @@ process.exit(Number(fs.readFileSync(process.env.REGRADE_GRADE_EXIT ?? "/nonexist
 
   function treeBytes(dir: string): string {
     return readdirSync(dir).sort().map((name) => `${name}:${readFileSync(resolve(dir, name), "utf8")}`).join("|");
+  }
+
+  /** Names, kinds, file bytes, and link targets of one tree, without following links. */
+  function entryState(dir: string): string {
+    return readdirSync(dir).sort().map((name) => {
+      const p = resolve(dir, name);
+      const info = lstatSync(p);
+      if (info.isSymbolicLink()) return `${name}->${readlinkSync(p)}`;
+      if (info.isDirectory()) return `${name}/`;
+      return `${name}:${readFileSync(p, "utf8")}`;
+    }).join("|");
+  }
+
+  const INVALID_CANDIDATES: Array<[string, (artifacts: string) => void]> = [
+    ["a directory", (artifacts) => mkdirSync(resolve(artifacts, "go-catalog-2026-12-04.json"))],
+    ["a dangling symbolic link", (artifacts) => symlinkSync(resolve(artifacts, "missing-envelope.json"), resolve(artifacts, "go-catalog-2026-12-04.json"))],
+  ];
+
+  for (const [label, stage] of INVALID_CANDIDATES) {
+    it(`fails closed with GO_SNAPSHOT_ERROR and exit 4 when a snapshot candidate is ${label} (RA-20)`, async () => {
+      const repo = stageRegradeRepo({ withSnapshot: false, priorGo: false });
+      try {
+        stage(repo.artifacts);
+        const before = entryState(repo.artifacts);
+        const priorScore = readFileSync(resolve(repo.artifacts, "score.json"), "utf8");
+        const result = runRegrade(repo, 0);
+        expect(result.status, `${result.stdout}\n${result.stderr}`).toBe(4);
+        expect(`${result.stdout}\n${result.stderr}`).toContain("GO_SNAPSHOT_ERROR");
+        expect(existsSync(resolve(repo.artifacts, "stub-ran")), "the run must not be re-graded from stale economics").toBe(false);
+        expect(readFileSync(resolve(repo.artifacts, "score.json"), "utf8"), "the stored record must survive").toBe(priorScore);
+        expect(entryState(repo.artifacts), "the prior artifacts must come back unchanged").toBe(before);
+      } finally {
+        rmSync(repo.root, { recursive: true, force: true });
+      }
+    }, 120_000);
   }
 
   it("copies score.json and every go-catalog-*.json forward and never the decoy", async () => {

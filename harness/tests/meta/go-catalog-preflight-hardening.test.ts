@@ -5,7 +5,11 @@ import { basename, join, resolve } from "node:path";
 import { spawnSync } from "node:child_process";
 import { describe, expect, it } from "vitest";
 import { GO_CATALOG_URL } from "../../go-cost";
+import { parsePublicCatalog } from "../../go-catalog";
 import { cliEnv, RUN_CATALOG_BODY, SERVED_FILE } from "./go-catalog-fixtures";
+
+/** Valid UTF-8 JSON text: the field note holds an escaped lone surrogate. */
+const ESCAPED_SURROGATE_BODY = '{"object":"list","data":[],"note":"\\ud800"}';
 
 /**
  * Phase 4 fix round 1 Red: the preflight path-hardening mutants (RB-1), the
@@ -362,19 +366,34 @@ describe("export-site-data snapshot validity (RB-2)", () => {
     }
   }, 120_000);
 
-  it("ignores a raw_body that holds a lone surrogate and fails closed (RA-15)", () => {
+  it("accepts a raw_body that holds an escaped lone surrogate in an unread field like the loader (RA-19/RB-5/RC-8)", () => {
     const dir = makeTempTree("go-esd-surrogate-");
     try {
-      const rawBody = '{"object":"list","data":[],"note":"\\ud800"}';
-      writeRunSnapshot(dir, "run-a", "go-catalog-2026-12-04.json", `${JSON.stringify({
-        url: GO_CATALOG_URL,
-        fetched_at: "2026-12-04T10:00:00.000Z",
-        sha256: createHash("sha256").update(rawBody, "utf8").digest("hex"),
-        raw_body: rawBody,
-      }, null, 2)}\n`);
+      // The raw body is valid UTF-8 JSON text. The six characters \ud800 sit
+      // inside the field note, which the loader never reads.
+      const rawBody = ESCAPED_SURROGATE_BODY;
+      expect(() => parsePublicCatalog(rawBody, () => undefined), "the loader accepts this body").not.toThrow();
+      writeRunSnapshot(dir, "run-a", "go-catalog-2026-12-04.json", snapshotEnvelope(rawBody, "2026-12-04T10:00:00.000Z"));
+      const { value, error } = callNewestSnapshotSource(dir);
+      expect(error, `the exporter helper failed: ${error}`).toBeNull();
+      expect(value, "the loader prices this run, so the exporter must publish its snapshot").toEqual([GO_CATALOG_URL, "2026-12-04T10:00:00.000Z"]);
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  }, 120_000);
+
+  it("ignores a raw_body that cannot be encoded as UTF-8 and does not crash (RA-15)", () => {
+    const dir = makeTempTree("go-esd-unencodable-");
+    try {
+      // The envelope file text holds the six characters \ud800 in the raw_body
+      // value, so the decoded raw_body holds a lone surrogate character.
+      const rawBody = `{"object":"list","data":[],"note":"${String.fromCharCode(0xd800)}"}`;
+      const envelope = snapshotEnvelope(rawBody, "2026-12-04T10:00:00.000Z");
+      expect(envelope, "the envelope text must hold the escape, not the character").toContain("\\ud800");
+      writeRunSnapshot(dir, "run-a", "go-catalog-2026-12-04.json", envelope);
       const { value, error } = callNewestSnapshotSource(dir);
       expect(error, `the exporter must not crash on a lone surrogate: ${error}`).toBeNull();
-      expect(value, "the surrogate body must not feed pricing.source").toBeNull();
+      expect(value, "an unencodable body must not feed pricing.source").toBeNull();
     } finally {
       rmSync(dir, { recursive: true, force: true });
     }
@@ -422,7 +441,7 @@ describe("export-site-data snapshot validity (RB-2)", () => {
 });
 
 describe("export-site-data publish step (RA-10)", () => {
-  function runExporterMain(dir: string, withSnapshot: boolean): { source: string | null; retrieved: string | null; frozenSource: string; frozenRetrieved: string } {
+  function runExporterMain(dir: string, withSnapshot: boolean, rawBody: string = RUN_CATALOG_BODY): { source: string | null; retrieved: string | null; frozenSource: string; frozenRetrieved: string } {
     const harness = join(dir, "harness");
     mkdirSync(join(harness, "tests"), { recursive: true });
     writeFileSync(join(harness, "export-site-data.py"), readFileSync(resolve(HARNESS, "export-site-data.py"), "utf8"));
@@ -434,7 +453,7 @@ describe("export-site-data publish step (RA-10)", () => {
     if (withSnapshot) {
       const artifacts = join(dir, "runs", "run-a", "artifacts");
       mkdirSync(artifacts, { recursive: true });
-      writeFileSync(join(artifacts, "go-catalog-2026-12-04.json"), snapshotEnvelope(RUN_CATALOG_BODY, "2026-12-04T10:00:00.000Z"));
+      writeFileSync(join(artifacts, "go-catalog-2026-12-04.json"), snapshotEnvelope(rawBody, "2026-12-04T10:00:00.000Z"));
     }
     const runner = join(dir, "runmain.py");
     writeFileSync(runner, `import importlib.util, sys
@@ -465,6 +484,18 @@ mod.main()
       const out = runExporterMain(dir, true);
       expect(out.source).toBe(GO_CATALOG_URL);
       expect(out.retrieved).toBe("2026-12-04T10:00:00.000Z");
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  }, 180_000);
+
+  it("publishes the snapshot url and fetched_at when the raw body holds an escaped lone surrogate (RA-19/RB-5/RC-8)", () => {
+    const dir = makeTempTree("go-esd-main-surrogate-");
+    try {
+      const out = runExporterMain(dir, true, ESCAPED_SURROGATE_BODY);
+      expect(out.source, "the run snapshot must feed pricing.source").toBe(GO_CATALOG_URL);
+      expect(out.retrieved, "the run snapshot must feed pricing.retrieved").toBe("2026-12-04T10:00:00.000Z");
+      expect(out.source, "the frozen source must not be published").not.toBe(out.frozenSource);
     } finally {
       rmSync(dir, { recursive: true, force: true });
     }
