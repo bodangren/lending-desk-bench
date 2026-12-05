@@ -412,7 +412,7 @@ Task 4.1 holds no `grade.sh` case. Task 4.3 holds every `grade.sh` case.
 
 | Case | Expected | Fails when |
 |---|---|---|
-| Derivation | `counts.live` equals chat entries. Derive `excluded.unpriced` from raw chat rows with invalid prices, not from `rejected`. Include chat rows rejected for `cache: null` or `overrides: null`; exclude rows with unknown types. `excluded.gone` holds table ids absent from `live`. `excluded.unservable` holds `live` ids absent from the served file. The arrays sort in byte order. | Decision or unknown-type rows count as live; rejected chat rows disappear from `unpriced` |
+| Derivation | `counts.live` equals chat entries. Derive `excluded.unpriced` from raw chat rows with invalid prices, not from `rejected`. Include chat rows rejected for `cache: null` or `overrides: null`; exclude rows with unknown types. `excluded.gone` holds table ids absent from `live`. `excluded.unservable` holds `live` ids with a valid public price and absent from the served file. The arrays sort in byte order. | Decision or unknown-type rows count as live; rejected chat rows disappear from `unpriced` |
 | Output fields | `counts.live`, `counts.candidates`, `counts.eligible`, `counts.untested`, `excluded.unpriced`, `excluded.gone`, `excluded.unservable`, and `excluded.this_week` exist. | A field disappears |
 | Old flag | `--catalog` alone exits non-zero with a fault line. A missing `--public-catalog` exits non-zero. | The old flag still works |
 | Table-less id | A live priced chat id with no table row is never selected. | A selection without a policy row |

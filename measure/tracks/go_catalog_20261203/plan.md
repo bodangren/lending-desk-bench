@@ -288,7 +288,7 @@ TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.s
   Derive `unpriced` from raw chat rows without valid prices, not from
   `rejected`. Ignore rows with unknown types when deriving `unpriced`. Derive
   `gone` from table ids absent from `live`, and `unservable` from `live` ids
-  absent from the served list.
+  with a valid public price and absent from the served list.
   Keep output fields `counts.live`, `counts.candidates`, `counts.eligible`,
   `counts.untested`, and `excluded.unpriced`, `excluded.gone`,
   `excluded.unservable`, and `excluded.this_week`. Keep the existing
@@ -358,7 +358,7 @@ TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.s
   absent. Check `export-site-data.py` uses the newest snapshot's `url` and
   `fetched_at`, and uses frozen `source` and `retrieved` when no snapshot
   exists. Owner role: mid-red.
-- [x] 4.4 Green: In `harness/score.ts`, let `buildScoreRecord` read the prior `input.artifacts/score.json` and carry its `go` block for a legacy regrade. `a86f511`
+- [~] 4.4 Green: In `harness/score.ts`, let `buildScoreRecord` read the prior `input.artifacts/score.json` and carry its `go` block for a legacy regrade. `a86f511`
   Require a snapshot when the run has no snapshot, no prior Go block, and
   `model_ref` starts with `opencode-go/`. Use `Object.hasOwn` for model
   lookups during recost. Use the `GoRunPricing` and `RecostInput` types and the
@@ -395,6 +395,14 @@ TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.s
   Owner role: jr-green.
   Fix round 2 Red: `7644cfb` — RB-1, RB-2, RA-10, RA-11, RA-12, RA-13/RA-14,
   RA-15, RA-17; log `measure/runs/go_catalog_20261203/red-ef95add.log`.
+  Fix round 3 scope: the exporter accepts a run snapshot whose raw body is
+  valid UTF-8 JSON text that holds an escaped lone surrogate in a field the
+  loader never reads, and publishes the snapshot `url` as `pricing.source` and
+  its `fetched_at` as `pricing.retrieved`. The exporter still refuses a
+  `raw_body` that cannot be encoded as UTF-8. The regrade copies every
+  `go-catalog-*.json` candidate, so a candidate that is a directory or a
+  dangling symbolic link fails closed with `GO_SNAPSHOT_ERROR` and exit 4
+  instead of pricing the run from stale economics.
   Fix round 1 Red: `1305361` — RB-1, RB-2, RA-1, RA-2/RC-4, RA-3/RC-5, RC-1,
   RC-2, RC-3; log `measure/runs/go_catalog_20261203/red-1341485.log`.
   Fix round 1 scope: the preflight CLI validates its caller paths. The
@@ -443,6 +451,18 @@ TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.s
   `measure/runs/go_catalog_20261203/green-gate-default-4.4r2.log`,
   `measure/runs/go_catalog_20261203/green-gate-change-4.4r2.log`, and
   `measure/runs/go_catalog_20261203/green-a8cf887.log`.
+  Late finding RA-11: tech-debt (the finding names test fixtures, and test tooling is not a delivered file under the wrong-result test)
+  Late finding RA-19: one-fix-round (the exporter publishes the frozen pricing.source and pricing.retrieved over a valid snapshot, so a downstream consumer reads the wrong published price)
+  Late finding RA-20: one-fix-round (the regrade drops an invalid snapshot candidate and the score keeps stale economics, so a downstream consumer reads the wrong price)
+  Late finding RA-21: tech-debt (the finding names a test hash comparison, and states no wrong output)
+  Late finding RA-22: tech-debt (the finding names record text, and states no wrong output)
+  Late finding RA-23: tech-debt (the finding names a test guard, and states no wrong output)
+  Late finding RB-5: one-fix-round (the exporter rejects a snapshot that the loader accepts, so the published pricing falls back to the frozen values)
+  Late finding RB-6: tech-debt (the finding names a write window, and an attacker needs write access to the parents of the run directory)
+  Late finding RB-7: tech-debt (the finding names two unlikely input forms, and states no wrong output for a real catalog)
+  Late finding RB-8: tech-debt (the finding names a symlink above the repository root, and states no wrong output for a normal checkout)
+  Late finding RB-9: tech-debt (the finding names test fixtures under the shared runs directory, and states no wrong output for the delivered work)
+  Late finding RC-8: one-fix-round (the exporter rejects a snapshot that the loader accepts, so the published pricing falls back to the frozen values)
 
 ## Phase 5: Verify raw score economics and regrade
 
