@@ -581,3 +581,36 @@ Sources: `measure/runs/go_catalog_20261203/review-a-2cd163b.json` and `measure/r
   - ADV-5: `isUtcTimestamp` in `harness/go-catalog.ts` maps the years 0000 through 0099 to 1900 through 1999 and rejects those years. Use `setUTCFullYear` for the calendar check.
   - ADV-6: the writer keeps the prior snapshot only when the failure happens before the removal step. Add a rollback test for a failed rename.
   - ADV-7: `writeRunSnapshot` has no interprocess lock. Document the single-writer contract or serialize writes for one run.
+
+## 2026-12-05 — Go catalog Phase 4 fix round follow-ups
+
+Sources: `measure/runs/go_catalog_20261203/review-a-3a131a2.json`, `measure/runs/go_catalog_20261203/review-b-3a131a2.json`, `measure/runs/go_catalog_20261203/review-c-3a131a2.json`, and `measure/runs/go_catalog_20261203/adversarial-3a131a2.json`.
+
+Open items:
+
+- RA-4: the MARKER_RETIRED guard of test-strategy section 3 fails its second clause, because the gitignored file `reports/go-pricing.sha` sits on the host. The delivered tree holds no reader and no writer for the file. Fix: the owner runs `rm reports/go-pricing.sha`. The file is untracked, so no code change closes the guard.
+- RA-6: `harness/tests/meta/go-catalog-run-wiring.test.ts` covers the local provider but not the Ark route. The Ark bypass of the Go preflight rests on the provider check of `harness/run.sh`. Fix: add an Ark route case to the wiring file when the fixture supports it.
+- RA-7: `harness/daily-pick.ts` derives `excluded.unservable` from the live ids that carry a valid public price. The spec sentence names the live ids absent from the served list. The owner corrects that spec sentence. The code stays as it is. Fix: none in this phase.
+- RA-9: `harness/run.sh` names the served file by the current UTC week. A run that starts in the first hours of a new week reads a served file that the weekly job has not written yet, and the preflight stops the run with exit 2. Fix: pass the run week from the run id or from `batch.sh` into `run.sh`.
+- RB-3: `harness/go-catalog.ts` keeps every nonempty suffix of a Go-prefixed line of the served list, even a malformed id or a very long line. The model grammar and the exact membership check keep those ids from selecting a model. Fix: add a shared id grammar and input bounds, then cover blank lines, CRLF, duplicates, malformed ids, and a long line.
+- RB-4: `harness/go-cost.ts` bounds the response body wait, but its second abort signal is not connected to the original fetch. A stalled body can stay open in an importing process. Fix: keep the request abort signal active through the body read.
+- ADV-8: the 10-second public fetch timeout is reported as a network failure. `harness/go-cost.ts` logs every attempt as `network error` and rejects with `Go catalog network error`. The operator cannot tell a timeout from a network fault. Fix: report a timeout with its own message.
+- ADV-9: a negative token count gives a negative cost. `harness/go-cost.ts` accepts any finite number, so a usage of input -1000000 gives a negative `usd` and a negative `monthly_pct`. Fix: reject a negative token count.
+- ADV-10: a Go route whose snapshot holds no chat row gets an unmapped `go` block and exit zero. The preflight refuses to write such a snapshot, so only a hand-written or stale snapshot reaches the path. Fix: fail the run when a snapshot holds no priced chat model.
+- ADV-11: `harness/recost.sh` counts a skipped score file as recosted. Its summary then reads `recosted 1 score.json files` for a file that the recost helper skipped. Fix: count only the files that the helper priced.
+- ADV-12: the preflight followed a symlinked run directory and wrote the snapshot into the link target. The fix round of the phase refuses a symlinked run directory, so that part is closed. The `filter-runnable` command still matches the provider by an exact string, so a batch line with a leading space keeps its Go row. Fix: trim a batch line before the provider check.
+
+Closed in the fix round of the phase:
+
+- RB-1: the preflight accepted any run or served path, and the snapshot writer followed a directory link. The fix round validates the caller paths and writes through an exclusive, no-follow create.
+- RB-2: the exporter published the values of an invalid snapshot. The fix round applies the run snapshot validity rules before the selection.
+- RA-1: no test detected a break of the own-key rule of the eligibility lookup. The fix round added a case whose served set holds an inherited key.
+- RA-2: no test drove the `GO_LEGACY_COST_MISSING` exit 5 path of `grade.sh`. The fix round added that case.
+- RA-3: the site export case was an artifact source pin. The fix round added the behavior cases of `newest_snapshot_source`.
+- RA-5: no test compared the `score.ts --output` file with its stdout. The fix round added that case.
+- RA-8: `harness/export-site-data.py` compared `fetched_at` as text. The fix round compares the parsed instants.
+- RC-1: no test drove `filter-runnable` and its skipping line. The fix round added that case.
+- RC-2: no test compared the `score.ts --output` file with its stdout. The fix round added that case.
+- RC-3: no test drove `GO_SNAPSHOT_ERROR` with exit 4 for a run with two snapshot files. The fix round added that case.
+- RC-4: no test drove the real `grade.sh` path of `GO_LEGACY_COST_MISSING`. The fix round added that case.
+- RC-5: the site export case was an artifact source pin. The fix round added the behavior cases of `newest_snapshot_source`.

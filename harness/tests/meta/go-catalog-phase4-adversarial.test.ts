@@ -32,6 +32,8 @@ import { cliEnv, DAILY_CATALOG_BODY, readFetchLog, RUN_CATALOG_BODY, writeTempFi
  *   and the absence of a snapshot file. A case never asserts only that
  *   something is missing.
  * - Log lines are compared as whole lines, never as substrings.
+ * - The Phase 4 fix round 1 rejects a symlinked run directory. The preflight
+ *   case for that path asserts the refusal and the untouched link target.
  * - A test with the title prefix `ADV-DEFECT:` exposes an implementation
  *   defect.
  */
@@ -246,7 +248,7 @@ describe("go-catalog.ts preflight fault matrix", () => {
     }
   }, 180_000);
 
-  it("writes one regular snapshot through a symlinked run directory", async () => {
+  it("exits 2 for a symlinked run directory and leaves the link target unchanged", async () => {
     const dir = tempTree("adv-preflight-link-dir-");
     try {
       const target = join(dir, "target-dir");
@@ -258,13 +260,10 @@ describe("go-catalog.ts preflight fault matrix", () => {
         ["preflight", "--model", "deepseek-v4.1-flash", "--run-dir", runDir, "--served-file", served],
         { home: dir, fetchMode: "ok", fetchBody: RUN_CATALOG_BODY, fetchLog: join(dir, "fetch.log") },
       );
-      expect(result.status, result.stderr.slice(-300)).toBe(0);
+      expect(result.status, result.stderr.slice(-300)).toBe(2);
+      expect(linesWith(`${result.stdout}${result.stderr}`, "GO_RUN_PREFLIGHT_ERROR: ")).toHaveLength(1);
       expect(lstatSync(runDir).isSymbolicLink(), "the run directory link must stay a link").toBe(true);
-      const written = readdirSync(target);
-      expect(written.filter((name) => name.startsWith("go-catalog-"))).toHaveLength(1);
-      expect(lstatSync(join(target, SNAPSHOT_NAME)).isFile(), "the snapshot must be a regular file").toBe(true);
-      const envelope = JSON.parse(readFileSync(join(target, SNAPSHOT_NAME), "utf8")) as Record<string, unknown>;
-      expect(envelope.raw_body).toBe(RUN_CATALOG_BODY);
+      expect(readdirSync(target), "the link target must not gain a snapshot").toEqual([]);
     } finally {
       rmSync(dir, { recursive: true, force: true });
     }

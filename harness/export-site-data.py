@@ -7,6 +7,7 @@ Export presentation data for the GitHub Pages site.
 """
 from __future__ import annotations
 
+import datetime
 import hashlib
 import importlib.util
 import json
@@ -130,30 +131,139 @@ def load_go_pricing() -> dict:
     return json.loads((ROOT / "harness/go-pricing.json").read_text(encoding="utf8"))
 
 
+# The public Go catalog endpoint. A run snapshot carries this url.
+GO_CATALOG_URL = "https://opencode.ai/inference/go/v1/models"
+
+# The name of a snapshot file holds the UTC date of its fetched_at.
+SNAPSHOT_FILE = re.compile(r"^go-catalog-(\d{4}-\d{2}-\d{2})\.json\Z")
+
+# A UTC timestamp with an optional fractional part.
+UTC_TIMESTAMP = re.compile(r"^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2}):(\d{2})(?:\.(\d+))?Z\Z")
+
+# The keys of a run snapshot envelope.
+SNAPSHOT_KEYS = {"fetched_at", "raw_body", "sha256", "url"}
+
+
+def _utc_instant(value: str) -> tuple[datetime.datetime, str] | None:
+    """The sort key of a UTC timestamp, or None when the text names no instant.
+
+    The loader of harness/go-catalog.ts rejects the years 0000 to 0099, and
+    this check rejects them too. The fraction is padded, so two timestamps of
+    the same second compare by their fraction.
+    """
+    match = UTC_TIMESTAMP.match(value)
+    if match is None:
+        return None
+    year, month, day, hour, minute, second = (int(part) for part in match.groups()[:6])
+    fraction = match.group(7) or ""
+    if year < 1000:
+        return None
+    try:
+        instant = datetime.datetime(year, month, day, hour, minute, second, tzinfo=datetime.timezone.utc)
+    except ValueError:
+        return None
+    return (instant, fraction.ljust(12, "0"))
+
+
+def _valid_catalog_body(raw_body: str) -> bool:
+    """True when the raw body is a public catalog. The rules match the loader."""
+    try:
+        parsed = json.loads(raw_body)
+    except ValueError:
+        return False
+    if not isinstance(parsed, dict):
+        return False
+    if parsed.get("object") != "list" or not isinstance(parsed.get("data"), list):
+        return False
+    seen: set[str] = set()
+    for item in parsed["data"]:
+        if isinstance(item, dict) and isinstance(item.get("id"), str):
+            if item["id"] in seen:
+                return False
+            seen.add(item["id"])
+    return True
+
+
+def _run_snapshot_file(artifacts: Path) -> Path | None:
+    """The one regular snapshot file of a run, or None when the run has none."""
+    try:
+        names = sorted(
+            entry.name
+            for entry in artifacts.iterdir()
+            if entry.name.startswith("go-catalog-") and entry.name.endswith(".json")
+        )
+    except OSError:
+        return None
+    if len(names) != 1:
+        return None
+    path = artifacts / names[0]
+    try:
+        if path.is_symlink() or not path.is_file():
+            return None
+    except OSError:
+        return None
+    return path
+
+
+def _valid_snapshot(path: Path) -> tuple[str, str, tuple[datetime.datetime, str]] | None:
+    """The (url, fetched_at, sort key) of a valid run snapshot, or None."""
+    try:
+        envelope = json.loads(path.read_text(encoding="utf8"))
+    except (OSError, ValueError):
+        return None
+    if not isinstance(envelope, dict) or set(envelope) != SNAPSHOT_KEYS:
+        return None
+    url, fetched_at = envelope["url"], envelope["fetched_at"]
+    raw_body, digest = envelope["raw_body"], envelope["sha256"]
+    if not (
+        isinstance(url, str)
+        and isinstance(fetched_at, str)
+        and isinstance(raw_body, str)
+        and isinstance(digest, str)
+    ):
+        return None
+    if url != GO_CATALOG_URL:
+        return None
+    instant = _utc_instant(fetched_at)
+    if instant is None:
+        return None
+    name_date = SNAPSHOT_FILE.match(path.name)
+    if name_date is None or name_date.group(1) != fetched_at[:10]:
+        return None
+    if hashlib.sha256(raw_body.encode("utf8")).hexdigest() != digest:
+        return None
+    if not _valid_catalog_body(raw_body):
+        return None
+    return (url, fetched_at, instant)
+
+
 def newest_snapshot_source() -> tuple[str, str] | None:
     """The (url, fetched_at) of the valid run snapshot with the greatest fetched_at.
 
-    Reads runs/*/artifacts/go-catalog-*.json. A snapshot is valid when it is a
-    JSON object with a string url, a string fetched_at, and a raw_body whose
-    SHA256 equals sha256. No valid snapshot gives None, so the caller keeps the
-    frozen table's source and retrieved values.
+    Reads runs/*/artifacts/go-catalog-*.json. The rules match the loader of
+    harness/go-catalog.ts. A run holds one regular snapshot file. The file
+    carries the catalog url, a UTC timestamp, the sha256 of its raw body, and
+    a raw body that is a public catalog. An invalid or ambiguous run gives no
+    snapshot, so the caller keeps the frozen table's source and retrieved
+    values.
     """
     best: tuple[str, str] | None = None
-    for path in sorted((ROOT / "runs").glob("*/artifacts/go-catalog-*.json")):
-        try:
-            snapshot = json.loads(path.read_text(encoding="utf8"))
-        except (OSError, ValueError):
+    best_key: tuple[datetime.datetime, str] | None = None
+    try:
+        runs = sorted(path for path in (ROOT / "runs").iterdir() if path.is_dir())
+    except OSError:
+        return None
+    for run in runs:
+        path = _run_snapshot_file(run / "artifacts")
+        if path is None:
             continue
-        if not isinstance(snapshot, dict):
+        snapshot = _valid_snapshot(path)
+        if snapshot is None:
             continue
-        url, fetched_at = snapshot.get("url"), snapshot.get("fetched_at")
-        raw_body, digest = snapshot.get("raw_body"), snapshot.get("sha256")
-        if not (isinstance(url, str) and isinstance(fetched_at, str) and isinstance(raw_body, str)):
-            continue
-        if hashlib.sha256(raw_body.encode("utf8")).hexdigest() != digest:
-            continue
-        if best is None or fetched_at > best[1]:
+        url, fetched_at, key = snapshot
+        if best_key is None or key > best_key:
             best = (url, fetched_at)
+            best_key = key
     return best
 
 
