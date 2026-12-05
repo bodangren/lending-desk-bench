@@ -358,7 +358,7 @@ TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.s
   absent. Check `export-site-data.py` uses the newest snapshot's `url` and
   `fetched_at`, and uses frozen `source` and `retrieved` when no snapshot
   exists. Owner role: mid-red.
-- [~] 4.4 Green: In `harness/score.ts`, let `buildScoreRecord` read the prior `input.artifacts/score.json` and carry its `go` block for a legacy regrade.
+- [x] 4.4 Green: In `harness/score.ts`, let `buildScoreRecord` read the prior `input.artifacts/score.json` and carry its `go` block for a legacy regrade. `a86f511`
   Require a snapshot when the run has no snapshot, no prior Go block, and
   `model_ref` starts with `opencode-go/`. Use `Object.hasOwn` for model
   lookups during recost. Use the `GoRunPricing` and `RecostInput` types and the
@@ -428,6 +428,21 @@ TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.s
   `measure/runs/go_catalog_20261203/green-tsc-4.4r1.log`,
   `measure/runs/go_catalog_20261203/green-gate-default-4.4r1.log`, and
   `measure/runs/go_catalog_20261203/green-gate-change-4.4r1.log`.
+  Fix round 2 Green: `a86f511` — the preflight refuses a symbolic link in any
+  caller path component. The snapshot writer refuses a symbolic link component
+  before it creates the run dir. The writer opens the run dir once and writes
+  through the descriptor path. The exporter rejects the nonstandard JSON
+  constants and a lone surrogate in `raw_body`. The exporter accepts the UTC
+  years 0100 to 0999 and compiles both patterns with `re.ASCII`. RA-18
+  correction: the fix round lines now follow the task 4.4 sentence. The RA-3
+  and RC-5 closures rest on the behavior cases because the artifact case
+  stays. Logs:
+  `measure/runs/go_catalog_20261203/green-tsc-4.4r2.log`,
+  `measure/runs/go_catalog_20261203/green-schedule-4.4r2.log`,
+  `measure/runs/go_catalog_20261203/green-schedule-4.4r2-fails.txt`,
+  `measure/runs/go_catalog_20261203/green-gate-default-4.4r2.log`,
+  `measure/runs/go_catalog_20261203/green-gate-change-4.4r2.log`, and
+  `measure/runs/go_catalog_20261203/green-a8cf887.log`.
 
 ## Phase 5: Verify raw score economics and regrade
 
