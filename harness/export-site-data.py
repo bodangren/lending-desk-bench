@@ -135,28 +135,35 @@ def load_go_pricing() -> dict:
 GO_CATALOG_URL = "https://opencode.ai/inference/go/v1/models"
 
 # The name of a snapshot file holds the UTC date of its fetched_at.
-SNAPSHOT_FILE = re.compile(r"^go-catalog-(\d{4}-\d{2}-\d{2})\.json\Z")
+# The ASCII flag keeps the digits of the loader, which match only 0 to 9.
+SNAPSHOT_FILE = re.compile(r"^go-catalog-(\d{4}-\d{2}-\d{2})\.json\Z", re.ASCII)
 
 # A UTC timestamp with an optional fractional part.
-UTC_TIMESTAMP = re.compile(r"^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2}):(\d{2})(?:\.(\d+))?Z\Z")
+UTC_TIMESTAMP = re.compile(r"^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2}):(\d{2})(?:\.(\d+))?Z\Z", re.ASCII)
 
 # The keys of a run snapshot envelope.
 SNAPSHOT_KEYS = {"fetched_at", "raw_body", "sha256", "url"}
+
+
+def _reject_json_constant(name: str) -> None:
+    """Raises on the nonstandard JSON constants. The loader rejects them."""
+    raise ValueError(f"the JSON constant {name} is not standard")
 
 
 def _utc_instant(value: str) -> tuple[datetime.datetime, str] | None:
     """The sort key of a UTC timestamp, or None when the text names no instant.
 
     The loader of harness/go-catalog.ts rejects the years 0000 to 0099, and
-    this check rejects them too. The fraction is padded, so two timestamps of
-    the same second compare by their fraction.
+    this check rejects them too. The loader accepts the years 0100 to 0999,
+    and this check accepts them too. The fraction is padded, so two timestamps
+    of the same second compare by their fraction.
     """
     match = UTC_TIMESTAMP.match(value)
     if match is None:
         return None
     year, month, day, hour, minute, second = (int(part) for part in match.groups()[:6])
     fraction = match.group(7) or ""
-    if year < 1000:
+    if year < 100:
         return None
     try:
         instant = datetime.datetime(year, month, day, hour, minute, second, tzinfo=datetime.timezone.utc)
@@ -165,11 +172,30 @@ def _utc_instant(value: str) -> tuple[datetime.datetime, str] | None:
     return (instant, fraction.ljust(12, "0"))
 
 
+def _holds_lone_surrogate(value: object) -> bool:
+    """True when a decoded body holds a lone surrogate character.
+
+    The JSON decoder keeps a lone surrogate as one character. Such a body
+    cannot be encoded as UTF-8, so the run gives no snapshot.
+    """
+    if isinstance(value, str):
+        return any("\ud800" <= char <= "\udfff" for char in value)
+    if isinstance(value, dict):
+        return any(
+            _holds_lone_surrogate(key) or _holds_lone_surrogate(item) for key, item in value.items()
+        )
+    if isinstance(value, list):
+        return any(_holds_lone_surrogate(item) for item in value)
+    return False
+
+
 def _valid_catalog_body(raw_body: str) -> bool:
     """True when the raw body is a public catalog. The rules match the loader."""
     try:
-        parsed = json.loads(raw_body)
-    except ValueError:
+        parsed = json.loads(raw_body, parse_constant=_reject_json_constant)
+        if _holds_lone_surrogate(parsed):
+            return False
+    except (ValueError, RecursionError):
         return False
     if not isinstance(parsed, dict):
         return False
@@ -208,8 +234,8 @@ def _run_snapshot_file(artifacts: Path) -> Path | None:
 def _valid_snapshot(path: Path) -> tuple[str, str, tuple[datetime.datetime, str]] | None:
     """The (url, fetched_at, sort key) of a valid run snapshot, or None."""
     try:
-        envelope = json.loads(path.read_text(encoding="utf8"))
-    except (OSError, ValueError):
+        envelope = json.loads(path.read_text(encoding="utf8"), parse_constant=_reject_json_constant)
+    except (OSError, ValueError, RecursionError):
         return None
     if not isinstance(envelope, dict) or set(envelope) != SNAPSHOT_KEYS:
         return None
@@ -230,7 +256,11 @@ def _valid_snapshot(path: Path) -> tuple[str, str, tuple[datetime.datetime, str]
     name_date = SNAPSHOT_FILE.match(path.name)
     if name_date is None or name_date.group(1) != fetched_at[:10]:
         return None
-    if hashlib.sha256(raw_body.encode("utf8")).hexdigest() != digest:
+    try:
+        body_bytes = raw_body.encode("utf8")
+    except (ValueError, RecursionError):
+        return None
+    if hashlib.sha256(body_bytes).hexdigest() != digest:
         return None
     if not _valid_catalog_body(raw_body):
         return None

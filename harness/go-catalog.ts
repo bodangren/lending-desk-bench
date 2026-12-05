@@ -1,6 +1,7 @@
 import { randomBytes } from "node:crypto";
-import { closeSync, constants, existsSync, lstatSync, mkdirSync, openSync, readdirSync, readFileSync, readlinkSync, renameSync, rmSync, statSync, writeFileSync } from "node:fs";
-import { dirname, join, resolve } from "node:path";
+import { closeSync, constants, existsSync, lstatSync, mkdirSync, openSync, readdirSync, readFileSync, readlinkSync, renameSync, rmSync, writeFileSync } from "node:fs";
+import type { Stats } from "node:fs";
+import { dirname, join, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { fetchPublicCatalog, GO_CATALOG_URL, pricingSha256, recostUsage } from "./go-cost";
 import type { GoCost, GoRates, GoRunPricing, TokenUsage } from "./go-cost";
@@ -283,63 +284,116 @@ function requireRegularFile(runDir: string, name: string): void {
 /** The flag that keeps an open from following a symlink. Not every platform has it. */
 const NO_FOLLOW = typeof constants.O_NOFOLLOW === "number" ? constants.O_NOFOLLOW : 0;
 
+/** The flag that keeps a directory open from following a symlink. */
+const DIRECTORY = typeof constants.O_DIRECTORY === "number" ? constants.O_DIRECTORY : 0;
+
 /** A caller path may not hold a `..` component. */
 function hasParentComponent(path: string): boolean {
   return path.split(/[\\/]+/).some((part) => part === "..");
 }
 
-/** True when the path is a symbolic link. The check never follows the link. */
-function isSymbolicLink(path: string): boolean {
-  try {
-    readlinkSync(path);
-    return true;
-  } catch {
-    return false;
+/**
+ * Refuses a path with a symbolic link in an existing component. The walk
+ * stops at the first missing component. The check never follows a link.
+ */
+function requireNoSymbolicLinkComponent(path: string): void {
+  const parts = resolve(path).split(sep).filter((part) => part !== "");
+  let current: string = sep;
+  for (const part of parts) {
+    const next = join(current, part);
+    try {
+      readlinkSync(next);
+    } catch (error) {
+      const code = (error as NodeJS.ErrnoException).code;
+      if (code === "EINVAL") {
+        current = next;
+        continue;
+      }
+      if (code === "ENOENT") return;
+      throw new GoSnapshotError(`cannot inspect ${next}: ${(error as Error).message}`, { cause: error });
+    }
+    throw new GoSnapshotError(`the path ${next} is a symbolic link`);
   }
 }
 
+/** The kind of one path component. */
+type PathKind = "directory" | "file" | "other" | "missing";
+
+/** The facts of one caller path. */
+type CallerPathFacts = {
+  /** True when the parent directory exists and is a directory. */
+  parentIsDirectory: boolean;
+  /** The kind of the last component. */
+  leaf: PathKind;
+};
+
 /**
- * The run directory of a caller. The path holds no `..` component, its parent
- * directory exists, and the directory itself is not a symbolic link. The
- * writer creates the directory when it is absent, so a missing parent is a
- * caller error. Returns the reason of a refusal, or null when the path is
- * safe.
+ * Resolves a caller path component by component with lstat. A symbolic link
+ * in any component is refused, so the resolved path is the path the caller
+ * named. The parent directory of the path is its trusted root, and the
+ * resolved path always sits inside that root.
+ */
+function inspectCallerPath(path: string): { ok: true; facts: CallerPathFacts } | { ok: false; reason: string } {
+  const absolute = resolve(path);
+  const parts = absolute.split(sep).filter((part) => part !== "");
+  const kinds: PathKind[] = [];
+  let current: string = sep;
+  for (let index = 0; index < parts.length; index += 1) {
+    const next = join(current, parts[index]!);
+    let stat: Stats;
+    try {
+      stat = lstatSync(next);
+    } catch (error) {
+      if ((error as NodeJS.ErrnoException).code === "ENOENT") break;
+      return { ok: false, reason: `the path ${next} cannot be inspected: ${(error as Error).message}` };
+    }
+    if (stat.isSymbolicLink()) return { ok: false, reason: `the path ${next} is a symbolic link` };
+    const kind: PathKind = stat.isDirectory() ? "directory" : stat.isFile() ? "file" : "other";
+    if (kind !== "directory" && index < parts.length - 1) {
+      return { ok: false, reason: `the path ${next} is not a directory` };
+    }
+    kinds.push(kind);
+    current = next;
+  }
+  const leaf: PathKind = kinds.length === parts.length ? kinds[kinds.length - 1]! : "missing";
+  const parentIndex = parts.length - 2;
+  const parentKind: PathKind = parentIndex < 0 ? "directory" : kinds[parentIndex] ?? "missing";
+  return {
+    ok: true,
+    facts: {
+      parentIsDirectory: kinds.length >= parts.length - 1 && parentKind === "directory",
+      leaf,
+    },
+  };
+}
+
+/**
+ * The run directory of a caller. The path holds no `..` component, no
+ * component is a symbolic link, the parent directory exists, and the last
+ * component is a directory or is absent. The writer creates the directory
+ * when it is absent, so a missing parent is a caller error. Returns the
+ * reason of a refusal, or null when the path is safe.
  */
 function callerRunDirRefusal(runDir: string): string | null {
   if (hasParentComponent(runDir)) return `the run dir ${runDir} must not hold a .. path component`;
-  const parent = dirname(resolve(runDir));
-  let parentIsDirectory = false;
-  try {
-    parentIsDirectory = statSync(parent).isDirectory();
-  } catch {
-    parentIsDirectory = false;
-  }
-  if (!parentIsDirectory) return `the run dir ${runDir} must sit in an existing directory`;
-  if (isSymbolicLink(resolve(runDir))) return `the run dir ${runDir} must not be a symbolic link`;
-  let runIsDirectory = false;
-  try {
-    runIsDirectory = statSync(resolve(runDir)).isDirectory();
-  } catch {
-    runIsDirectory = true;
-  }
-  if (!runIsDirectory) return `the run dir ${runDir} must be a directory`;
+  const inspected = inspectCallerPath(runDir);
+  if (!inspected.ok) return inspected.reason;
+  const facts = inspected.facts;
+  if (!facts.parentIsDirectory) return `the run dir ${runDir} must sit in an existing directory`;
+  if (facts.leaf === "file" || facts.leaf === "other") return `the run dir ${runDir} must be a directory`;
   return null;
 }
 
 /**
- * The served file of a caller. The path holds no `..` component, and the file
- * is a regular file. A link or a directory is refused, so the read never
- * leaves the given path.
+ * The served file of a caller. The path holds no `..` component, no component
+ * is a symbolic link, and the file is a regular file. A link or a directory
+ * is refused, so the read never leaves the given path.
  */
 function servedFileRefusal(servedFile: string): string | null {
   if (hasParentComponent(servedFile)) return `the served file ${servedFile} must not hold a .. path component`;
-  let isFile = false;
-  try {
-    isFile = lstatSync(servedFile).isFile();
-  } catch {
-    isFile = false;
-  }
-  if (!isFile) return `the served file ${servedFile} cannot be read: it is not a regular file`;
+  const inspected = inspectCallerPath(servedFile);
+  if (!inspected.ok) return inspected.reason;
+  if (inspected.facts.leaf !== "file") return `the served file ${servedFile} cannot be read: it is not a regular file`;
   return null;
 }
 
@@ -357,20 +411,64 @@ function writeExclusiveFile(path: string, content: string): void {
   }
 }
 
+/** The run directory of a write. */
+type PinnedDirectory = {
+  /** The descriptor of the open directory. */
+  descriptor: number;
+  /** The path that names the open directory. */
+  base: string;
+};
+
+/**
+ * Opens the run directory once and keeps the descriptor. The file operations
+ * use the descriptor path, so the write stays inside the directory that the
+ * caller named. A host without `/proc` keeps the lexical path, and the
+ * containment check after the write holds the boundary.
+ */
+function pinDirectory(path: string): PinnedDirectory {
+  const descriptor = openSync(path, constants.O_RDONLY | DIRECTORY | NO_FOLLOW);
+  const base = `/proc/self/fd/${descriptor}`;
+  try {
+    readdirSync(base);
+  } catch {
+    return { descriptor, base: path };
+  }
+  return { descriptor, base };
+}
+
+/**
+ * Checks the snapshot after the write. The file is a regular file, and the run
+ * directory still holds it.
+ */
+function requireSnapshotInsideRunDir(runDir: string, name: string): void {
+  requireNoSymbolicLinkComponent(runDir);
+  const target = join(runDir, name);
+  let isFile = false;
+  try {
+    isFile = lstatSync(target).isFile();
+  } catch {
+    isFile = false;
+  }
+  if (!isFile) throw new GoSnapshotError(`the snapshot ${target} is not a regular file after the write`);
+}
+
 /**
  * Stores the raw public endpoint body in the run artifacts directory. A run
  * holds one snapshot file; an earlier snapshot file is replaced.
  *
- * The run dir holds no `..` component and is not a symbolic link. The
- * temporary file is created with an exclusive, no-follow open, so the write
- * never reaches a file outside the run dir.
+ * The run dir holds no `..` component, and no component is a symbolic
+ * link. The directory is opened once, and the write uses the descriptor path, so the
+ * files stay inside the directory that the caller named. The temporary file
+ * uses an exclusive, no-follow open, so the write never reaches a file
+ * outside the run dir.
  */
 export function writeRunSnapshot(runDir: string, rawBody: string, fetchedAt: string): void {
   if (!isUtcTimestamp(fetchedAt)) throw new GoSnapshotError("fetched_at is not a UTC timestamp");
   const envelope = { url: GO_CATALOG_URL, fetched_at: fetchedAt, sha256: pricingSha256(rawBody), raw_body: rawBody };
   if (hasParentComponent(runDir)) throw new GoSnapshotError(`the run dir ${runDir} must not hold a .. path component`);
-  if (isSymbolicLink(resolve(runDir))) throw new GoSnapshotError(`the run dir ${runDir} must not be a symbolic link`);
+  requireNoSymbolicLinkComponent(runDir);
   mkdirSync(runDir, { recursive: true });
+  requireNoSymbolicLinkComponent(runDir);
   let candidates: string[];
   try {
     candidates = snapshotCandidates(runDir);
@@ -378,15 +476,27 @@ export function writeRunSnapshot(runDir: string, rawBody: string, fetchedAt: str
     throw inspectionError(runDir, error);
   }
   for (const name of candidates) requireRegularFile(runDir, name);
-  const target = join(runDir, `go-catalog-${utcDate(fetchedAt)}.json`);
-  const temporary = join(runDir, `.go-catalog.tmp-${process.pid}-${randomBytes(8).toString("hex")}`);
+  let directory: PinnedDirectory;
   try {
-    writeExclusiveFile(temporary, `${JSON.stringify(envelope, null, 2)}\n`);
-    for (const name of candidates) rmSync(join(runDir, name));
-    renameSync(temporary, target);
-  } finally {
-    rmSync(temporary, { force: true });
+    directory = pinDirectory(runDir);
+  } catch (error) {
+    throw inspectionError(runDir, error);
   }
+  const target = `go-catalog-${utcDate(fetchedAt)}.json`;
+  const temporary = `.go-catalog.tmp-${process.pid}-${randomBytes(8).toString("hex")}`;
+  try {
+    writeExclusiveFile(join(directory.base, temporary), `${JSON.stringify(envelope, null, 2)}\n`);
+    for (const name of candidates) rmSync(join(directory.base, name));
+    renameSync(join(directory.base, temporary), join(directory.base, target));
+  } finally {
+    try {
+      rmSync(join(directory.base, temporary), { force: true });
+    } catch {
+      // The directory no longer allows the removal. The write already failed.
+    }
+    closeSync(directory.descriptor);
+  }
+  requireSnapshotInsideRunDir(runDir, target);
 }
 
 /**

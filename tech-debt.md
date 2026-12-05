@@ -606,11 +606,32 @@ Closed in the fix round of the phase:
 - RB-2: the exporter published the values of an invalid snapshot. The fix round applies the run snapshot validity rules before the selection.
 - RA-1: no test detected a break of the own-key rule of the eligibility lookup. The fix round added a case whose served set holds an inherited key.
 - RA-2: no test drove the `GO_LEGACY_COST_MISSING` exit 5 path of `grade.sh`. The fix round added that case.
-- RA-3: the site export case was an artifact source pin. The fix round added the behavior cases of `newest_snapshot_source`.
+- RA-3: the site export case was an artifact source pin. The fix round added the behavior cases of `newest_snapshot_source`. The artifact case in `harness/tests/meta/go-pricing-legacy-consumers.test.ts` stays, so the closure rests on the behavior cases (RA-18).
 - RA-5: no test compared the `score.ts --output` file with its stdout. The fix round added that case.
 - RA-8: `harness/export-site-data.py` compared `fetched_at` as text. The fix round compares the parsed instants.
 - RC-1: no test drove `filter-runnable` and its skipping line. The fix round added that case.
 - RC-2: no test compared the `score.ts --output` file with its stdout. The fix round added that case.
 - RC-3: no test drove `GO_SNAPSHOT_ERROR` with exit 4 for a run with two snapshot files. The fix round added that case.
 - RC-4: no test drove the real `grade.sh` path of `GO_LEGACY_COST_MISSING`. The fix round added that case.
-- RC-5: the site export case was an artifact source pin. The fix round added the behavior cases of `newest_snapshot_source`.
+- RC-5: the site export case was an artifact source pin. The fix round added the behavior cases of `newest_snapshot_source`. The artifact case in `harness/tests/meta/go-pricing-legacy-consumers.test.ts` stays, so the closure rests on the behavior cases (RA-18).
+
+## 2026-12-05 — Go catalog Phase 4 fix round 2 follow-ups
+
+Sources: `measure/runs/go_catalog_20261203/review-a-ef95add.json`, `measure/runs/go_catalog_20261203/review-b-ef95add.json`, and `measure/runs/go_catalog_20261203/review-c-ef95add.json`. These are nonblocking items.
+
+Open items: RB-3, RB-4, RA-6, RA-7, and RA-9 stay open in the section above. `measure/runs/go_catalog_20261203/review-b-ef95add.json` confirms RB-3 and RB-4 as open.
+
+- RC-7: a missing served file gets the text `the served file <path> cannot be read: it is not a regular file`. The text does not say that the file does not exist. A symbolic link gets a symbolic link text from the component walk. Fix: report `does not exist` for a missing file.
+
+### Closed 2026-12-05
+
+- RA-10: the publish step of `harness/export-site-data.py` had no behavior test. `harness/tests/meta/go-catalog-preflight-hardening.test.ts` now runs the exporter and reads the pricing block.
+- RA-11: the five validity rules had no isolating fixture. The same file now holds one fixture for the sha256 rule, the key set, the file-name date, the symlink refusal, and the calendar rule.
+- RA-12: the instant compare had no case. The same file now holds two snapshots of one second, one with a fraction.
+- RA-13: the served-file `..` case now names a path that resolves to a regular file.
+- RA-14: the run-dir `..` case now asserts the resolved target.
+- RA-15: a raw body with a lone surrogate gives no snapshot and no exception.
+- RA-16: the exporter and the loader now use the same year range and the same digit rule. The year has a case. The digit rule has no case.
+- RA-17: the snapshot keeps the mode 0600, and no temporary file stays in the run dir.
+- RC-6: the exporter accepted a raw body with a bare `NaN` token, published a timestamp with Arabic-Indic digits, and ignored the years 0100 to 0999. The exporter now rejects the nonstandard constants, compiles both patterns with `re.ASCII`, and accepts the years 0100 to 0999. The constant and the year have cases. The digit rule has no case.
+- RA-18: the task 4.4 text of `measure/tracks/go_catalog_20261203/plan.md` held the fix round lines inside its own sentence. The plan text now reads in one sentence, and the fix round lines follow it. The Red log `measure/runs/go_catalog_20261203/red-1341485.log` and the closure text for RA-3 and RC-5 said the artifact pin was replaced. The artifact case stays, so the fix round 2 cases for the publish step and the five validity rules now carry that coverage.
