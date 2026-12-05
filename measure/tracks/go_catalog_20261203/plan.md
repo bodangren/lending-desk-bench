@@ -358,7 +358,9 @@ TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.s
   absent. Check `export-site-data.py` uses the newest snapshot's `url` and
   `fetched_at`, and uses frozen `source` and `retrieved` when no snapshot
   exists. Owner role: mid-red.
-- [x] 4.4 Green: In `harness/score.ts`, let `buildScoreRecord` read the prior `4fea31a`
+- [~] 4.4 Green: In `harness/score.ts`, let `buildScoreRecord` read the prior `4fea31a`
+  Fix round 2 Red: `7644cfb` — RB-1, RB-2, RA-10, RA-11, RA-12, RA-13/RA-14,
+  RA-15, RA-17; log `measure/runs/go_catalog_20261203/red-ef95add.log`.
   Fix round 1 Red: `1305361` — RB-1, RB-2, RA-1, RA-2/RC-4, RA-3/RC-5, RC-1,
   RC-2, RC-3; log `measure/runs/go_catalog_20261203/red-1341485.log`.
   Fix round 1 scope: the preflight CLI validates its caller paths. The
