@@ -1,0 +1,64 @@
+Red run, fix round 3, Phase 4, track go_catalog_20261203
+role_base_sha: 96dbe80bbee3af4e3ac2ac935c2248cd575027df
+phase_base_sha: 8ca15d6a3c1c18205c5f809b997fc04a477f0349
+test commit: ea20217f494bbbf67121a3f13ca5bac1db062a33
+
+Command (heavy-run wrapper, TMPDIR=/tmp/pg-green, --maxWorkers=1, one file at a time):
+  BENCH_META=1 npx vitest run tests/meta/go-catalog-preflight-hardening.test.ts --maxWorkers=1
+  BENCH_META=1 npx vitest run tests/meta/score-run-snapshot.test.ts --maxWorkers=1
+Wrapper exit code: 1 (the first file exit 1, the second file exit 1).
+
+go-catalog-preflight-hardening.test.ts: 2 failed, 29 passed (31).
+  x export-site-data snapshot validity (RB-2) > accepts a raw_body that holds an escaped lone
+    surrogate in an unread field like the loader (RA-19/RB-5/RC-8)
+    reason: expected null to deeply equal [GO_CATALOG_URL, "2026-12-04T10:00:00.000Z"]
+  x export-site-data publish step (RA-10) > publishes the snapshot url and fetched_at when the raw
+    body holds an escaped lone surrogate (RA-19/RB-5/RC-8)
+    reason: pricing.source was the frozen 'https://opencode.ai/docs/go/', not the snapshot url
+  The guard case "ignores a raw_body that cannot be encoded as UTF-8 and does not crash (RA-15)"
+  passes at HEAD and keeps passing after the fix (it is a separate rule, kept as a guard).
+
+score-run-snapshot.test.ts: 2 failed, 25 passed (27).
+  x regrade-run.sh snapshot copy-back and restore > fails closed with GO_SNAPSHOT_ERROR and exit 4
+    when a snapshot candidate is a directory (RA-20)
+  x regrade-run.sh snapshot copy-back and restore > fails closed with GO_SNAPSHOT_ERROR and exit 4
+    when a snapshot candidate is a dangling symbolic link (RA-20)
+    reason: expected exit 0 to be 4 (the regrade dropped the candidate and the stub grade ran)
+
+MEASURE_AGENT_RESULT
+role: mid-red
+status: pass
+track: go_catalog_20261203
+phase: Phase 4: Gate runs and price each score from its run
+baseline_sha: 8ca15d6a3c1c18205c5f809b997fc04a477f0349
+role_base_sha: 96dbe80bbee3af4e3ac2ac935c2248cd575027df
+red_kind: failing_first
+commits: ea20217f494bbbf67121a3f13ca5bac1db062a33 (tests); the record commit holds this log and the plan line
+tests_run: the two files above; 4 new or changed cases fail at HEAD, the rest pass
+files_changed: harness/tests/meta/go-catalog-preflight-hardening.test.ts, harness/tests/meta/score-run-snapshot.test.ts, measure/tracks/go_catalog_20261203/plan.md, measure/runs/go_catalog_20261203/red-96dbe80.log
+plan_updates: one "Fix round 3 Red:" line in the 4.4 block; the "- [~] 4.4 Green:" marker is unchanged
+known_failures: the 4 titles listed above fail at HEAD for the stated reasons
+handoff: |
+  Finding 1 (exporter, harness/export-site-data.py). Make _valid_catalog_body accept a body
+  that holds an escaped lone surrogate in a field the loader never reads. Remove the
+  _holds_lone_surrogate rejection of the decoded body. Do not change the loader.
+  Expected values: for the raw body {"object":"list","data":[],"note":"\ud800"} in a valid
+  envelope, newest_snapshot_source() returns [GO_CATALOG_URL, "2026-12-04T10:00:00.000Z"], and
+  main() publishes pricing.source = GO_CATALOG_URL and pricing.retrieved =
+  "2026-12-04T10:00:00.000Z". Keep the guard: when the envelope raw_body value decodes to a
+  lone surrogate character (the envelope text holds backslash u d 8 0 0), the raw body cannot
+  be encoded as UTF-8, so the exporter must not crash and newest_snapshot_source() returns
+  None. The existing raw_body.encode("utf8") step in _valid_snapshot already does this.
+  Keep the sha256, key set, file-name date, symlink, and calendar rules.
+  Finding 2 (regrade, harness/regrade-run.sh lines 104 to 106). A snapshot-named candidate
+  that is a directory, or a dangling symbolic link, in the prior artifacts must make the
+  regrade end with exit code 4 and a GO_SNAPSHOT_ERROR message (on stdout or stderr), with
+  the prior artifacts restored unchanged (score.json bytes, the candidate entry, and the
+  other files), and with no new grade result (the file stub-ran absent). The test fixture
+  stub grade.sh plays the loader: it exits 4 with GO_SNAPSHOT_ERROR when it sees a
+  go-catalog-*.json entry that is not a regular file. So Green may either detect the invalid
+  candidate in regrade-run.sh and fail closed itself, or copy every candidate with cp -a and
+  let the loader fail closed. A regular snapshot file and the no-snapshot case keep their
+  current behavior (existing cases stay green).
+dispositions: none
+END_MEASURE_AGENT_RESULT

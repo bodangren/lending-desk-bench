@@ -403,6 +403,10 @@ TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.s
   `go-catalog-*.json` candidate, so a candidate that is a directory or a
   dangling symbolic link fails closed with `GO_SNAPSHOT_ERROR` and exit 4
   instead of pricing the run from stale economics.
+  Fix round 3 Red: `ea20217` — RA-19/RB-5/RC-8 (the exporter
+  accepts a run snapshot whose raw body holds an escaped lone surrogate) and
+  RA-20 (the regrade fails closed on a snapshot candidate that is not a regular
+  file); log `measure/runs/go_catalog_20261203/red-96dbe80.log`.
   Fix round 1 Red: `1305361` — RB-1, RB-2, RA-1, RA-2/RC-4, RA-3/RC-5, RC-1,
   RC-2, RC-3; log `measure/runs/go_catalog_20261203/red-1341485.log`.
   Fix round 1 scope: the preflight CLI validates its caller paths. The
