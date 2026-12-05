@@ -635,3 +635,27 @@ Open items: RB-3, RB-4, RA-6, RA-7, and RA-9 stay open in the section above. `me
 - RA-17: the snapshot keeps the mode 0600, and no temporary file stays in the run dir.
 - RC-6: the exporter accepted a raw body with a bare `NaN` token, published a timestamp with Arabic-Indic digits, and ignored the years 0100 to 0999. The exporter now rejects the nonstandard constants, compiles both patterns with `re.ASCII`, and accepts the years 0100 to 0999. The constant and the year have cases. The digit rule has no case.
 - RA-18: the task 4.4 text of `measure/tracks/go_catalog_20261203/plan.md` held the fix round lines inside its own sentence. The plan text now reads in one sentence, and the fix round lines follow it. The Red log `measure/runs/go_catalog_20261203/red-1341485.log` and the closure text for RA-3 and RC-5 said the artifact pin was replaced. The artifact case stays, so the fix round 2 cases for the publish step and the five validity rules now carry that coverage.
+
+## 2026-12-06 — go_catalog Phase 4 review round 3 findings (routed 2026-12-06)
+
+Source files: `measure/runs/go_catalog_20261203/review-a-954492f.json`, `measure/runs/go_catalog_20261203/review-b-954492f.json`, and `measure/runs/go_catalog_20261203/review-c-954492f.json`. The three reviews ran on HEAD 954492f. Each review returned a fail verdict. The round 3 findings arrive after round 2 of the phase, so the late-finding rule sends them here.
+
+### Open findings
+
+- RA-11 (Major, kept in part): five validity rules of `harness/export-site-data.py` have no fixture that isolates one rule. The calendar fixture also breaks the file-name date rule, so it does not isolate the calendar rule. The code is correct. Fix: one fixture per rule. Source: `review-a-954492f.json`.
+- RA-21 (Nit): `harness/score.ts:379` and `harness/go-catalog.ts:556-599` parse and reserialize the prior `go` block. The test compares two reserialized objects, not the source bytes. All 536 stored `go` blocks use the canonical format, so no manifest row changes today. Fix: compare the raw bytes. Source: `review-a-954492f.json`.
+- RA-23 (Nit): `harness/tests/meta/executor-model-route.test.ts:968-970` compares shared real-root directory listings across the whole file. Two gate runs failed that hook while other processes wrote to the shared directories. Every test case passed. Fix: isolate the guard from other gate processes. Source: `review-a-954492f.json`.
+- RB-6 (Low): a check-to-pin window remains in the snapshot writer at `harness/go-catalog.ts:428-437`. A swap of an ancestor for a symbolic link between the check and the open moves the snapshot into the link target. The writer throws after the write. An attacker needs write access to the parents of the run directory. Fix: open each component through `/proc/self/fd`. Source: `review-b-954492f.json`.
+- RB-7 (Nit): two body-level parity gaps remain on unlikely input. The loader accepts the invalid JSON lexeme `01e-400`, and it accepts an integer lexeme of 5000 digits while Python stops at 4300 digits. Both cases make the exporter use the frozen values. Fix: reject a leading-zero number and pass a parse_int hook to `json.loads`. Source: `review-b-954492f.json`.
+- RB-8 (Nit): the preflight refuses a symbolic link in any ancestor of the run directory, including the ancestors above the repository. A checkout under a linked home directory makes every Go preflight exit 2. The current host path has no link. Fix: walk only the components below the repository root. Source: `review-b-954492f.json`.
+- RB-9 (Low): `harness/tests/meta/score-run-snapshot.test.ts:37` and `:95` write fixture runs under the real `runs/` directory. A concurrent export can read a fixture as a run snapshot. Overlapping test processes also fail the guards at `harness/tests/meta/docs-ops-registration.test.ts:223` and `harness/tests/meta/executor-model-route.test.ts:970`. Fix: create the fixture runs in a temporary directory. Source: `review-b-954492f.json`.
+
+### Round 3 owns
+
+- RA-19, RB-5, RC-8 (Blocker, one root cause): the exporter rejects a run snapshot whose raw body is valid UTF-8 JSON text that holds an escaped lone surrogate in a field the loader never reads. The loader accepts the same snapshot and prices its chat rows, so the site publishes the frozen `pricing.source` and `pricing.retrieved` over a valid snapshot. The fix round 3 changes the exporter. Sources: `review-a-954492f.json`, `review-b-954492f.json`, `review-c-954492f.json`.
+- RA-20 (Major): `harness/regrade-run.sh:103-106` copies only the snapshot paths that pass `-f`. A snapshot-named directory or a dangling symbolic link is dropped, the loader then treats the run as legacy, and the score can keep stale economics instead of `GO_SNAPSHOT_ERROR` and exit 4. The fix round 3 changes the regrade copy. Source: `review-a-954492f.json`.
+
+### Closed 2026-12-06
+
+- RA-7: the specification now states the `unservable` rule with the valid public price condition. Commit 954492f.
+- RA-22: the plan and the strategy text now match the corrected rule. Commit 996ba78.
