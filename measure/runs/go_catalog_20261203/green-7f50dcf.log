@@ -15,3 +15,16 @@ KEEP_GREEN:
 - npm run test:meta:logic: Test Files 59 passed (59), Tests 1166 passed (1166)
 - BENCH_TRACK=change npm run test:meta:logic: Test Files 59 passed (59), Tests 1166 passed (1166)
 NEW_FILES: none (Red tests immutable; no implementation-owned tests added)
+MEASURE_AGENT_RESULT
+role: jr-green
+status: complete
+track: go_catalog_20261203
+phase: Phase 4: Gate runs and price each score from its run
+commits: 17bf18d, 080cf64
+tests_run: tests/meta/go-catalog-preflight-hardening.test.ts 31 passed; tests/meta/score-run-snapshot.test.ts 27 passed; strict tsc exit 0; npm run test:meta:logic 1166 passed; BENCH_TRACK=change npm run test:meta:logic 1166 passed
+files_changed: harness/export-site-data.py, harness/regrade-run.sh, measure/tracks/go_catalog_20261203/plan.md
+plan_updates: task 4.4 marked [x] with 17bf18d
+known_failures: none
+handoff: Fix round 3 closed; Red tests untouched; reviewers scope to the two changed files
+dispositions: RA-19=FIX; RB-5=FIX; RC-8=FIX; RA-20=FIX
+END_MEASURE_AGENT_RESULT
