@@ -34,8 +34,6 @@ TEMPLATE = """<!DOCTYPE html>
         <a href="../">Overview</a>
         <a href="../methodology.html">Methodology</a>
         <a href="../results.html">Results</a>
-        <a href="../real-work.html">Real work</a>
-        <a href="../review.html">Review</a>
         <a class="active" aria-current="page" href="./">Models</a>
         <a href="../tracks.html">Tracks</a>
       </div>
@@ -43,19 +41,16 @@ TEMPLATE = """<!DOCTYPE html>
   </nav>
 
   <header class="hero hero-model wrap">
-    <p class="kicker" id="kicker">Model · No Skills</p>
+    <p class="kicker" id="kicker"></p>
     <h1 id="name">…</h1>
     <p class="lede" id="summary"></p>
     <div class="chips" id="chips"></div>
   </header>
 
   <main class="wrap stack" id="main">
-    <div class="loading">Loading…</div>
+    <div class="loading"></div>
   </main>
 
-  <footer class="site-footer wrap">
-    <a href="./">← All models</a>
-  </footer>
 
   <script type="module">
     import {{
@@ -104,7 +99,7 @@ TEMPLATE = """<!DOCTYPE html>
         return `
           <section class="card">
             <h2>${{escapeHtml(data.history?.label || "History")}}</h2>
-            <p class="section-lede">${{escapeHtml(data.history?.note || "")}}</p>
+            <p class="muted">${{escapeHtml(data.history?.note || "")}}</p>
             <div class="table-wrap">
               <table class="data">
                 <thead>
@@ -130,7 +125,7 @@ TEMPLATE = """<!DOCTYPE html>
       document.getElementById("kicker").textContent = m ? "Model · No Skills" : "Model · History (not ranked)";
       document.getElementById("summary").textContent = m
         ? m.summary
-        : "This model has no OpenCode run yet. The rows below are history from the Pi executor. They are not ranked.";
+        : "No OpenCode run yet; history table below";
 
       if (m) {{
         document.getElementById("chips").innerHTML = `
@@ -154,10 +149,7 @@ TEMPLATE = """<!DOCTYPE html>
         main.innerHTML = `
           <section class="card">
             <h2>No ranked OpenCode result</h2>
-            <p class="section-lede">
-              The OpenCode series has no run for this model yet. The leaderboard, the trend,
-              the 4-week range, and the paired Skills delta use OpenCode rows only.
-            </p>
+            <p class="section-lede">No ranked table rows exist yet</p>
           </section>
           ${{historyBlock()}}
         `;
@@ -183,17 +175,6 @@ TEMPLATE = """<!DOCTYPE html>
               <div class="stat"><span>% monthly</span><strong>${{fmtMonthlyPct(m.go?.monthly_pct)}}</strong></div>
               <div class="stat"><span>Assistant turns</span><strong>${{m.usage.assistantTurns ?? "—"}}</strong></div>
             </div>
-          </section>
-
-          <section class="grid-2">
-            <article class="card">
-              <h2>Domain profile</h2>
-              <div class="chart-box sm"><canvas id="radar"></canvas></div>
-            </article>
-            <article class="card">
-              <h2>Domain pass rates</h2>
-              <div class="chart-box sm"><canvas id="bars"></canvas></div>
-            </article>
           </section>
 
           <section class="card">
@@ -232,53 +213,6 @@ TEMPLATE = """<!DOCTYPE html>
           `;
         }}).join("");
 
-        new Chart(document.getElementById("radar"), {{
-          type: "radar",
-          data: {{
-            labels: domains,
-            datasets: [{{
-              data: domains.map((d) => Math.round(100 * domainRate(m, d))),
-              borderColor: color,
-              backgroundColor: color + "44",
-              pointBackgroundColor: color,
-              borderWidth: 2,
-              fill: true,
-            }}],
-          }},
-          options: {{
-            responsive: true, maintainAspectRatio: false,
-            plugins: {{ legend: {{ display: false }} }},
-            scales: {{ r: {{
-              min: 0, max: 100,
-              ticks: {{ display: false }},
-              grid: {{ color: grid }},
-              angleLines: {{ color: grid }},
-              pointLabels: {{ color: "#c5d0e0", font: {{ size: 12 }} }},
-            }} }},
-          }},
-        }});
-
-        new Chart(document.getElementById("bars"), {{
-          type: "bar",
-          data: {{
-            labels: domains,
-            datasets: [{{
-              data: domains.map((d) => Math.round(100 * domainRate(m, d))),
-              backgroundColor: color,
-              borderRadius: 6,
-              maxBarThickness: 36,
-            }}],
-          }},
-          options: {{
-            indexAxis: "y",
-            responsive: true, maintainAspectRatio: false,
-            plugins: {{ legend: {{ display: false }} }},
-            scales: {{
-              x: {{ beginAtZero: true, max: 100, grid: {{ color: grid }} }},
-              y: {{ grid: {{ display: false }} }},
-            }},
-          }},
-        }});
 
         // Peer comparison radar
         if (data.models.length) {{

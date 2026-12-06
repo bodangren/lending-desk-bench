@@ -420,58 +420,47 @@ def ema(values: list[float], half_life: float = 2.0) -> float | None:
 DOMAINS = {
     "A": {
         "title": "Business rules",
-        "why": "Pure domain logic with a fixed clock. A wrong result gives wrong status badges and filter results.",
-        "audience": "Backend / domain correctness",
+        "why": "Business rules table shows rates",
     },
     "B": {
         "title": "UI composition",
-        "why": "One reusable card: link, alt text, loan badge. Checks list consistency and accessibility.",
-        "audience": "Frontend / accessibility",
+        "why": "UI composition table shows rates",
     },
     "C": {
         "title": "Catalogue & data fetching",
-        "why": "List page with search filters, category filters, and parallel reads. This is common App Router list work.",
-        "audience": "Full-stack product",
+        "why": "Catalogue fetching table shows rates",
     },
     "D": {
         "title": "Detail & history",
-        "why": "Dynamic route, not-found page, metadata, ordered loan history with live status.",
-        "audience": "Full-stack product",
+        "why": "Detail history table shows rates",
     },
     "E": {
         "title": "Interactive forms",
-        "why": "Checkout and return flows: pending labels, optimistic UI, error display.",
-        "audience": "Frontend / UX",
+        "why": "Interactive forms table shows rates",
     },
     "F": {
         "title": "Mutations & auth",
-        "why": "Server Actions must authorize, validate, and persist correctly.",
-        "audience": "Security / backend",
+        "why": "Mutations auth table shows rates",
     },
     "G": {
         "title": "HTTP API contract",
-        "why": "REST handler filters, status codes, conflicts, and data freshness.",
-        "audience": "API / integration",
+        "why": "HTTP API table shows rates",
     },
     "H": {
         "title": "Resilience UX",
-        "why": "loading.tsx and error.tsx: streaming shells and failure boundaries.",
-        "audience": "Reliability / UX",
+        "why": "Resilience UX table shows rates",
     },
     "M": {
         "title": "Process closeout",
-        "why": "Did the agent finish the phased plan and the metadata?",
-        "audience": "Agent ops / evaluation design",
+        "why": "Process closeout table shows rates",
     },
     "P": {
         "title": "Adversarial probes",
-        "why": "Hidden checks: revalidation, races, waterfalls, N+1 queries, credential leaks.",
-        "audience": "Staff engineering / platform",
+        "why": "Adversarial probes table shows rates",
     },
     "ADV": {
         "title": "Advisory (unscored)",
-        "why": "React 19 form idioms (useActionState / useOptimistic). Never in the numeric total.",
-        "audience": "Framework preference signal",
+        "why": "Advisory table shows signals",
     },
 }
 
@@ -994,11 +983,7 @@ def main() -> None:
         "executor": {"kind": EXECUTOR_PI, "name": EXECUTOR_PI},
         "versions": pi_versions,
         "label": "History: Pi executor (not ranked)",
-        "note": (
-            "These runs used the Pi executor. They stay on disk and are published as "
-            "history. The leaderboard, the EMA trend, the 4-week range, and the paired "
-            "Skills delta use OpenCode rows only."
-        ),
+        "note": "History table shows unranked rows",
         "models": history_models,
     }
 
@@ -1007,20 +992,11 @@ def main() -> None:
         "generated_at": time.strftime("%Y-%m-%dT%H:%M:%S"),
         "benchmark": {
             "name": "Lending Desk Bench",
-            "tagline": "Can an OpenCode Go High Usage model finish a real App Router feature under a strict contract?",
-            "purpose": (
-                "The evaluation measures multi-file Next.js and React product work. "
-                "The work matches practice in the Reading Advantage monorepo. "
-                "The tasks are not trivia and not small demo apps."
-            ),
-            "audiences": [
-                "Engineering leads who choose models for agent coding",
-                "Evaluation and platform teams who measure cost and quality",
-                "Staff engineers who check auth, race conditions, and App Router risks",
-            ],
+            "tagline": "Table shows model scores",
+            "purpose": "for real implementation work",
             "arms": {
-                "a": "No Skills: the fixture and the prompt only. This is the primary comparison.",
-                "b": "Skills: the same task with AGENTS.md and five skills.",
+                "a": "No Skills table shows scores",
+                "b": "Skills arm table shows scores",
             },
             "scoring": {
                 "weights": {"completion": 0.55, "adversarial": 0.2, "adherence": 0.15, "quality": 0.1},
@@ -1029,23 +1005,12 @@ def main() -> None:
                 "tier_mode": "soft",
                 "scored_checks": len(SCORED),
                 "advisory_checks": len(ADVISORY),
-                "note": (
-                    "Each total is the lower median of the week's repeated runs; the worst "
-                    "run and the repeat count are shown beside it. Soft tiers scale "
-                    "higher-tier credit by lower-tier rates. Checks that every competent "
-                    "model passes weigh a quarter. Adherence grades the file contract and "
-                    "the plan closeout. Advisory checks never affect totals. A row marked "
-                    "Unranked failed a trust flag in SCORING.md."
-                ),
+                "note": "Scoring table shows totals",
             },
             "executor": {
                 "series": RANKED_SERIES,
                 "name": RANKED_SERIES,
-                "note": (
-                    "The ranking holds OpenCode rows only. Every row shows the executor "
-                    "name and version it ran with. Legacy Pi rows are published as "
-                    "history and never rank."
-                ),
+                "note": "Executor table shows versions",
             },
             "skills_delta": paired_skills_delta(models),
         },
@@ -1087,10 +1052,7 @@ def main() -> None:
         "executor": {
             "series": RANKED_SERIES,
             "name": RANKED_SERIES,
-            "note": (
-                "The track tables hold OpenCode rows only. Every row shows the executor "
-                "name and version it ran with."
-            ),
+            "note": "Executor table shows versions",
         },
         "tracks": {
             track: {"weights": track_weights[track], "models": rows}
@@ -1099,10 +1061,7 @@ def main() -> None:
         "history": {
             "executor": {"kind": EXECUTOR_PI, "name": EXECUTOR_PI},
             "label": "History: Pi executor (not ranked)",
-            "note": (
-                "These runs used the Pi executor. They stay on disk and are published as "
-                "history. The track tables rank OpenCode rows only."
-            ),
+            "note": "History table shows unranked rows",
             "tracks": {
                 track: {"weights": track_weights[track], "models": rows}
                 for track, rows in track_history.items()

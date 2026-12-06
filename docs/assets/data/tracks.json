@@ -1,10 +1,10 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-04T02:21:40",
+  "generated_at": "2026-12-06T11:19:34",
   "executor": {
     "series": "opencode",
     "name": "opencode",
-    "note": "The track tables hold OpenCode rows only. Every row shows the executor name and version it ran with."
+    "note": "Executor table shows versions"
   },
   "tracks": {
     "bugfix": {
@@ -6831,7 +6831,7 @@
       "name": "pi"
     },
     "label": "History: Pi executor (not ranked)",
-    "note": "These runs used the Pi executor. They stay on disk and are published as history. The track tables rank OpenCode rows only.",
+    "note": "History table shows unranked rows",
     "tracks": {
       "bugfix": {
         "weights": {
