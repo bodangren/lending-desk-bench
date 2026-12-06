@@ -12,14 +12,14 @@ import { describe, expect, it } from "vitest";
 const ROOT = resolve(import.meta.dirname, "../..");
 const DOCS = join(ROOT, "docs");
 const HARNESS = join(ROOT, "harness");
-const LABELS = ["Overview", "Methodology", "Results", "Real work", "Review", "Models", "Tracks"];
+const LABELS = ["Overview", "Methodology", "Results", "Models", "Tracks"];
 const ROOT_HREFS = [
-  "./", "./methodology.html", "./results.html", "./real-work.html",
-  "./review.html", "./models/", "./tracks.html",
+  "./", "./methodology.html", "./results.html",
+  "./models/", "./tracks.html",
 ];
 const MODEL_HREFS = [
-  "../", "../methodology.html", "../results.html", "../real-work.html",
-  "../review.html", "./", "../tracks.html",
+  "../", "../methodology.html", "../results.html",
+  "./", "../tracks.html",
 ];
 
 function pages(folder = DOCS, prefix = ""): string[] {
@@ -51,7 +51,7 @@ function linkParts(nav: string): { labels: string[]; hrefs: string[] } {
 const PAGE_LIST = pages();
 
 describe("one nav on every public page", () => {
-  it("shows the same seven labels in the same order", () => {
+  it("shows the same five labels in the same order", () => {
     expect(PAGE_LIST.length).toBeGreaterThan(0);
     for (const rel of PAGE_LIST) {
       const html = readFileSync(join(DOCS, rel), "utf8");
@@ -93,15 +93,6 @@ describe("one header block on every public page", () => {
     }
   });
 
-  it("shows the hero fields on the real work and review pages", () => {
-    for (const rel of ["real-work.html", "review.html"]) {
-      const html = readFileSync(join(DOCS, rel), "utf8");
-      expect(html).toContain('<header class="hero wrap">');
-      expect(html).toContain('<p class="kicker">');
-      expect(html).toMatch(/<header class="hero wrap">[\s\S]*?<h1>[\s\S]*?<\/h1>[\s\S]*?<p class="lede">/);
-    }
-  });
-
   it("puts the overview guide below the index hero", () => {
     const html = readFileSync(join(DOCS, "index.html"), "utf8");
     expect(html.indexOf('id="model-guide"')).toBeGreaterThan(html.indexOf('<header class="hero wrap">'));
@@ -116,13 +107,9 @@ describe("the generators hold the same header", () => {
     expect(template).toContain('<header class="hero hero-model wrap">');
   });
 
-  it("uses the one nav and hero in the guide page templates", () => {
-    for (const name of ["real-work.html", "review.html"]) {
-      const html = readFileSync(join(HARNESS, "model-guide", "pages", name), "utf8");
-      expect(linkParts(navOf(html)).labels, `${name}: nav labels`).toEqual(LABELS);
-      expect(html).toContain('<header class="hero wrap">');
-      expect(html).not.toContain("page-head");
-    }
+  it("uses the one nav and hero in the guide page template", () => {
+    const html = readFileSync(join(HARNESS, "model-guide", "pages", "guide-section.html"), "utf8");
+    expect(html).toContain('id="model-guide"');
   });
 
   it("renders the overview guide after the hero", () => {

@@ -18,17 +18,12 @@ import { join, resolve } from "node:path";
 import { afterAll, describe, expect, it } from "vitest";
 
 /**
- * Red tests for plan task 1.2: the page refresh (spec FR-3, Review A 5 F2).
- *
- * New contract: after the approval, `update.sh --docs <manifest>` rebuilds
- * the affected pages (`docs/index.html` and `docs/real-work.html`) through
- * `preview.sh` and `guide.ts`. The commit holds the two data files plus
- * those pages, staged by explicit path only. `docs/review.html` joins the
- * commit only when the score file changed. A missing review template
- * with a changed score refuses before any write or commit. A rerun with
- * unchanged data
- * exits 0 and makes no commit. An unrelated dirty file that is not an
- * affected page stays uncommitted.
+ * Red tests for the page refresh: the update commits the two data files plus
+ * docs/index.html through `preview.sh` and `guide.ts`, staged by explicit
+ * path only. The pipeline builds, previews and commits no removed page.
+ * The two removed pages stay out of every commit. A rerun
+ * with unchanged data exits 0 and makes no commit. An unrelated dirty file
+ * that is not an affected page stays uncommitted.
  *
  * Every git action runs in a temp repo under the system temp folder. No
  * case reads or writes the real repo history, the real `docs/`, the real
@@ -272,14 +267,12 @@ function treeHashes(root: string): Record<string, string> {
   walk(root, "");
   return out;
 }
-/** The six docs files a weekly run may change. */
+/** The docs outputs a weekly run may change: the data files plus the page that stays. */
 const SIX_DOCS_FILES = [
   join(DATA_DIR, "real-work.json"),
   join(DATA_DIR, "model-guide.json"),
   join(DATA_DIR, "review.json"),
   join("docs", "index.html"),
-  join("docs", "real-work.html"),
-  join("docs", "review.html"),
 ];
 
 /** The current bytes of the six docs files, null when a file is absent. */
@@ -305,7 +298,6 @@ function updateRepo(tag: string, withScores: boolean): { root: string; manifest:
   mkdirSync(join(root, "docs", "assets", "data"), { recursive: true });
   writeFileSync(join(root, "docs", "index.html"), INDEX_HTML);
   writeFileSync(join(root, "docs", "methodology.html"), METHODOLOGY_HTML);
-  writeFileSync(join(root, "docs", "real-work.html"), STALE_REAL_WORK_HTML);
   writeFileSync(join(root, "docs", "assets", "css", "site.css"), SITE_CSS);
   copyFileSync(BENCHMARK, join(root, DATA_DIR, "benchmark.json"));
   copyFileSync(TRACKS, join(root, DATA_DIR, "tracks.json"));
@@ -362,10 +354,10 @@ const DATA_PATHS = [
   join(DATA_DIR, MODEL_GUIDE_JSON),
   join(DATA_DIR, REAL_WORK_JSON),
 ].sort();
-const PAGE_PATHS = [join("docs", "index.html"), join("docs", "real-work.html")].sort();
+const PAGE_PATHS = [join("docs", "index.html")].sort();
 
 describe("the weekly update page refresh (spec FR-3)", () => {
-  it("P1: the approved run commits the two data files plus index.html and real-work.html", () => {
+  it("P1: the approved run commits the two data files plus index.html and no removed page", () => {
     const { root, manifest } = updateRepo("pages-commit", false);
     approve(root);
     const commits = git(root, ["rev-list", "--count", "HEAD"]);
@@ -379,33 +371,6 @@ describe("the weekly update page refresh (spec FR-3)", () => {
     expect(git(root, ["rev-list", "--count", "HEAD"])).toBe(String(Number(commits) + 1));
   });
 
-  it("P2a: with a changed score file docs/review.html joins the commit", () => {
-    const { root, manifest } = updateRepo("pages-review", true);
-    approve(root);
-
-    const result = runDocsUpdate(root, manifest);
-    expect(result.status, `${result.stdout}\n${result.stderr}`).toBe(0);
-
-    expect(existsSync(join(root, "docs", "review.html")), "review.html is rebuilt").toBe(true);
-    const committed = commitPaths(root);
-    for (const path of [...DATA_PATHS, ...PAGE_PATHS, join("docs", "review.html")]) {
-      expect(committed, `the commit holds ${path}`).toContain(path);
-    }
-  });
-
-  it("P2b: with no score file docs/review.html stays out of the commit", () => {
-    const { root, manifest } = updateRepo("pages-no-review", false);
-    approve(root);
-
-    const result = runDocsUpdate(root, manifest);
-    expect(result.status, `${result.stdout}\n${result.stderr}`).toBe(0);
-
-    expect(existsSync(join(root, "docs", "review.html")), "no review.html appears").toBe(false);
-    expect(commitPaths(root), "review.html is out of the commit").toEqual(
-      [...DATA_PATHS, ...PAGE_PATHS].sort(),
-    );
-  });
-
   it("P3: the rebuild runs through preview.sh and guide.ts, so fixture data reaches the pages", () => {
     const { root, manifest } = updateRepo("pages-marker", false);
     approve(root);
@@ -417,9 +382,8 @@ describe("the weekly update page refresh (spec FR-3)", () => {
     expect(index, "the overview section from guide.ts output is in index.html").toContain(
       'id="model-guide"',
     );
-    const realWork = readFileSync(join(root, "docs", "real-work.html"), "utf8");
-    expect(realWork, "the stale page body is gone").not.toContain("Stale real work page");
-    expect(realWork, "the export date from the fixture manifest is on the page").toContain(DATE);
+    expect(existsSync(join(root, "docs", "real-work.html")), "no removed page is rebuilt").toBe(false);
+    expect(existsSync(join(root, "docs", "review.html")), "no removed page is rebuilt").toBe(false);
   });
 
   it("P4: a rerun with unchanged data exits 0 and makes no commit", () => {
@@ -454,122 +418,10 @@ describe("the weekly update page refresh (spec FR-3)", () => {
     expect(git(root, ["status", "--short"])).toBe(" M docs/methodology.html");
   });
 
-  it("F2a: a changed incomplete score file rebuilds review.html and review.json with the new rendering", () => {
-    const { root, manifest } = updateRepo("pages-changed-score", false);
-    approve(root);
-    const scoreFile = join(scoresDirOf(root), "mg-2026-11a.json");
-    writeFileSync(scoreFile, scoreComplete());
-    const first = runDocsUpdate(root, manifest);
-    expect(first.status, `${first.stdout}\n${first.stderr}`).toBe(0);
-    // The published baseline: the rendered page from the first run plus
-    // the score data the fixed weekly job commits beside it.
-    copyFileSync(scoreFile, join(root, DATA_DIR, "review.json"));
-    git(root, ["add", join(DATA_DIR, "review.json")]);
-    if (git(root, ["status", "--short"]) !== "") {
-      git(root, ["commit", "-q", "-m", "published score baseline"]);
-    }
-    // The score changes to an incomplete route set.
-    writeFileSync(scoreFile, scoreIncomplete());
-    const changed = scoreIncomplete();
-    const beforeBytes = docsBytes(root);
-
-    const result = runDocsUpdate(root, manifest);
-    expect(result.status, `${result.stdout}\n${result.stderr}`).toBe(0);
-
-    const review = readFileSync(join(root, "docs", "review.html"), "utf8");
-    expect(review, "the rebuilt page shows the new incomplete route").toContain("s2-model");
-    expect(review, "the rebuilt page shows the incomplete mark").toContain(
-      "incomplete: 1 of 3 passes",
-    );
-    expect(review, "the rebuilt page shows the new worst score").toContain("78.6");
-    expect(review, "the old rendering is gone").not.toContain("s1-model");
-    expect(
-      readFileSync(join(root, DATA_DIR, "review.json"), "utf8"),
-      "review.json is byte-equal to the consumed score",
-    ).toBe(changed);
-    // The commit holds exactly the files whose bytes changed, measured
-    // from the six docs files instead of a hard-coded set: git never
-    // lists unchanged paths, and a no-op rerun must commit nothing.
-    const afterBytes = docsBytes(root);
-    const changedPaths = SIX_DOCS_FILES.filter((path) => beforeBytes[path] !== afterBytes[path]);
-    expect(changedPaths, "the changed review outputs rebuilt").toEqual(
-      expect.arrayContaining([join("docs", "review.html"), join(DATA_DIR, "review.json")]),
-    );
-    expect(commitPaths(root), "the commit holds exactly the changed files").toEqual(
-      [...changedPaths].sort(),
-    );
-  });
-
-  it("F2b: an unchanged complete score file leaves the published review page alone", () => {
-    const { root, manifest } = updateRepo("pages-same-score", false);
-    approve(root);
-    const scoreFile = join(scoresDirOf(root), "mg-2026-11a.json");
-    const score = scoreComplete();
-    writeFileSync(scoreFile, score);
-    // Publish the rendered page through the preview path, then mark it.
-    const previewTmp = tempDir("preview-baseline");
-    const built = spawnSync(
-      "bash",
-      [join(root, "harness", "model-guide", "preview.sh"), "--manifest", manifest, "--preview", previewTmp],
-      { cwd: root, env: env(), encoding: "utf8", timeout: 180_000 },
-    );
-    expect(built.status, `${built.stdout}\n${built.stderr}`).toBe(0);
-    const published = `${readFileSync(join(previewTmp, "review.html"), "utf8")}<!-- published-baseline -->\n`;
-    writeFileSync(join(root, "docs", "review.html"), published);
-    copyFileSync(scoreFile, join(root, DATA_DIR, "review.json"));
-    git(root, ["add", scoreFile, join("docs", "review.html"), join(DATA_DIR, "review.json")]);
-    git(root, ["commit", "-q", "-m", "published baseline"]);
-
-    const result = runDocsUpdate(root, manifest);
-    expect(result.status, `${result.stdout}\n${result.stderr}`).toBe(0);
-
-    expect(
-      readFileSync(join(root, "docs", "review.html"), "utf8"),
-      "the published page is not rebuilt",
-    ).toBe(published);
-    expect(
-      readFileSync(join(root, DATA_DIR, "review.json"), "utf8"),
-      "the published score data is untouched",
-    ).toBe(score);
-    expect(commitPaths(root), "the review outputs stay out of the commit").toEqual(
-      [...DATA_PATHS, ...PAGE_PATHS].sort(),
-    );
-    expect(git(root, ["status", "--short"]), "the tree is clean").toBe("");
-  });
-
   it("F7: a missing overview template refuses before any commit", () => {
     const { root, manifest } = updateRepo("pages-no-overview", false);
     approve(root);
     rmSync(join(root, "harness", "model-guide", "pages", "guide-section.html"));
-    const before = treeHashes(root);
-    const commits = git(root, ["rev-list", "--count", "HEAD"]);
-
-    const result = runDocsUpdate(root, manifest);
-    expect(result.status, `${result.stdout}\n${result.stderr}`).toBe(2);
-    expect(treeHashes(root), "no file of the repo changes").toEqual(before);
-    expect(git(root, ["rev-list", "--count", "HEAD"]), "no commit").toBe(commits);
-  });
-
-  it("F15: a missing review template with a changed score refuses before any commit", () => {
-    const { root, manifest } = updateRepo("pages-no-review-template", false);
-    approve(root);
-    const scoreFile = join(scoresDirOf(root), "mg-2026-11a.json");
-    writeFileSync(scoreFile, scoreComplete());
-    const first = runDocsUpdate(root, manifest);
-    expect(first.status, `${first.stdout}\n${first.stderr}`).toBe(0);
-    // The published baseline: the rendered page from the first run plus
-    // the score data the fixed weekly job commits beside it.
-    copyFileSync(scoreFile, join(root, DATA_DIR, "review.json"));
-    git(root, ["add", join(DATA_DIR, "review.json")]);
-    if (git(root, ["status", "--short"]) !== "") {
-      git(root, ["commit", "-q", "-m", "published score baseline"]);
-    }
-    // The score changes to a second complete route set, and the review
-    // template goes missing: the preview keeps the stale page, so the
-    // weekly job must refuse instead of publishing fresh score data
-    // beside a stale public page.
-    writeFileSync(scoreFile, scoreCompleteTwo());
-    rmSync(join(root, "harness", "model-guide", "pages", "review.html"));
     const before = treeHashes(root);
     const commits = git(root, ["rev-list", "--count", "HEAD"]);
 
