@@ -1,0 +1,103 @@
+
+ RUN  v5.1.2 /home/daniebo/Desktop/lending-desk-bench/harness
+
+ ❯ site-tests/one-header.test.ts (8 tests | 3 failed) 19ms
+   ❯ one nav on every public page (3)
+     × shows the same five labels in the same order 6ms
+     × uses only the root or the models path prefix 1ms
+     ✓ resolves every nav target on disk 7ms
+   ✓ one header block on every public page (2)
+     ✓ uses the hero header and no page-head style 3ms
+     ✓ puts the overview guide below the index hero 0ms
+   ❯ the generators hold the same header (3)
+     × uses the one nav in the model page template 1ms
+     ✓ uses the one nav and hero in the guide page template 0ms
+     ✓ renders the overview guide after the hero 0ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  site-tests/one-header.test.ts > one nav on every public page > shows the same five labels in the same order
+AssertionError: index.html: nav labels: expected [ 'Overview', 'Methodology', …(5) ] to deeply equal [ 'Overview', 'Methodology', …(3) ]
+
+- Expected
++ Received
+
+  [
+    "Overview",
+    "Methodology",
+    "Results",
++   "Real work",
++   "Review",
+    "Models",
+    "Tracks",
+  ]
+
+ ❯ site-tests/one-header.test.ts:60:59
+     58|       expect(html.match(/<nav class="site-nav">/g)?.length, `${rel}: n…
+     59|       const nav = navOf(html);
+     60|       expect(linkParts(nav).labels, `${rel}: nav labels`).toEqual(LABE…
+       |                                                           ^
+     61|       expect(nav, `${rel}: brand link`).toContain(
+     62|         `<a class="brand" href="${rel.startsWith("models/") ? "../" : …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  site-tests/one-header.test.ts > one nav on every public page > uses only the root or the models path prefix
+AssertionError: index.html: nav targets: expected [ './', './methodology.html', …(5) ] to deeply equal [ './', './methodology.html', …(3) ]
+
+- Expected
++ Received
+
+  [
+    "./",
+    "./methodology.html",
+    "./results.html",
++   "./real-work.html",
++   "./review.html",
+    "./models/",
+    "./tracks.html",
+  ]
+
+ ❯ site-tests/one-header.test.ts:72:67
+     70|       const html = readFileSync(join(DOCS, rel), "utf8");
+     71|       const expected = rel.startsWith("models/") ? MODEL_HREFS : ROOT_…
+     72|       expect(linkParts(navOf(html)).hrefs, `${rel}: nav targets`).toEq…
+       |                                                                   ^
+     73|     }
+     74|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  site-tests/one-header.test.ts > the generators hold the same header > uses the one nav in the model page template
+AssertionError: expected [ 'Overview', 'Methodology', …(5) ] to deeply equal [ 'Overview', 'Methodology', …(3) ]
+
+- Expected
++ Received
+
+  [
+    "Overview",
+    "Methodology",
+    "Results",
++   "Real work",
++   "Review",
+    "Models",
+    "Tracks",
+  ]
+
+ ❯ site-tests/one-header.test.ts:106:47
+    104|     const source = readFileSync(join(HARNESS, "generate-model-pages.py…
+    105|     const template = source.match(/TEMPLATE = """([\s\S]*?)"""/)?.[1] …
+    106|     expect(linkParts(navOf(template)).labels).toEqual(LABELS);
+       |                                               ^
+    107|     expect(template).toContain('<header class="hero hero-model wrap">'…
+    108|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 5 passed (8)
+   Start at  11:03:01
+   Duration  136ms (transform 41%, tests 36%, import 17%, worker 5%)
+
+JSON report written to /home/daniebo/Desktop/lending-desk-bench/harness/results.json

@@ -1,0 +1,113 @@
+
+ RUN  v5.1.2 /home/daniebo/Desktop/lending-desk-bench/harness
+
+ ❯ model-guide-tests/update-pages.test.ts (7 tests | 4 failed) 15323ms
+   ❯ the weekly update page refresh (spec FR-3) (7)
+     × P1: the approved run commits the two data files plus index.html and no removed page 2003ms
+     × P3: the rebuild runs through preview.sh and guide.ts, so fixture data reaches the pages 1961ms
+     ✓ P4: a rerun with unchanged data exits 0 and makes no commit 3610ms
+     × P5: staging uses explicit paths, so an unrelated dirty file stays uncommitted 2005ms
+     ✓ F7: a missing overview template refuses before any commit 104ms
+     × F9a: a commit prints one update: committed line per committed path 1976ms
+     ✓ F9b: a no-op prints update: no change and exits 0 3638ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  model-guide-tests/update-pages.test.ts > the weekly update page refresh (spec FR-3) > P1: the approved run commits the two data files plus index.html and no removed page
+AssertionError: the commit holds the data files plus the rebuilt pages: expected [ …(5) ] to deeply equal [ …(3) ]
+
+- Expected
++ Received
+
+  [
+    "docs/assets/data/model-guide.json",
+    "docs/assets/data/real-work.json",
+    "docs/index.html",
++   "docs/real-work.html",
++   "docs/review.html",
+  ]
+
+ ❯ model-guide-tests/update-pages.test.ts:368:89
+    366|     expect(result.status, `${result.stdout}\n${result.stderr}`).toBe(0…
+    367|
+    368|     expect(commitPaths(root), "the commit holds the data files plus th…
+       |                                                                                         ^
+    369|       [...DATA_PATHS, ...PAGE_PATHS].sort(),
+    370|     );
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  model-guide-tests/update-pages.test.ts > the weekly update page refresh (spec FR-3) > P3: the rebuild runs through preview.sh and guide.ts, so fixture data reaches the pages
+AssertionError: no removed page is rebuilt: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ model-guide-tests/update-pages.test.ts:385:92
+    383|       'id="model-guide"',
+    384|     );
+    385|     expect(existsSync(join(root, "docs", "real-work.html")), "no remov…
+       |                                                                                            ^
+    386|     expect(existsSync(join(root, "docs", "review.html")), "no removed …
+    387|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  model-guide-tests/update-pages.test.ts > the weekly update page refresh (spec FR-3) > P5: staging uses explicit paths, so an unrelated dirty file stays uncommitted
+AssertionError: the unrelated file stays out of the commit: expected [ …(5) ] to deeply equal [ …(3) ]
+
+- Expected
++ Received
+
+  [
+    "docs/assets/data/model-guide.json",
+    "docs/assets/data/real-work.json",
+    "docs/index.html",
++   "docs/real-work.html",
++   "docs/review.html",
+  ]
+
+ ❯ model-guide-tests/update-pages.test.ts:415:77
+    413|     expect(result.status, `${result.stdout}\n${result.stderr}`).toBe(0…
+    414|
+    415|     expect(commitPaths(root), "the unrelated file stays out of the com…
+       |                                                                             ^
+    416|       [...DATA_PATHS, ...PAGE_PATHS].sort(),
+    417|     );
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  model-guide-tests/update-pages.test.ts > the weekly update page refresh (spec FR-3) > F9a: a commit prints one update: committed line per committed path
+AssertionError: expected [ …(5) ] to deeply equal [ …(3) ]
+
+- Expected
++ Received
+
+  [
+    "update: committed docs/assets/data/model-guide.json",
+    "update: committed docs/assets/data/real-work.json",
+    "update: committed docs/index.html",
++   "update: committed docs/real-work.html",
++   "update: committed docs/review.html",
+  ]
+
+ ❯ model-guide-tests/update-pages.test.ts:442:19
+    440|
+    441|     const lines = result.stdout.split("\n").map((line) => line.trim())…
+    442|     expect(lines).toEqual(
+       |                   ^
+    443|       [...DATA_PATHS, ...PAGE_PATHS].sort().map((path) => `update: com…
+    444|     );
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  4 failed | 3 passed (7)
+   Start at  11:03:08
+   Duration  15.45s (tests 100%)
+
+JSON report written to /home/daniebo/Desktop/lending-desk-bench/harness/results.json

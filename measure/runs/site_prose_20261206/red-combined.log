@@ -1,0 +1,2740 @@
+
+ RUN  v5.1.2 /home/daniebo/Desktop/lending-desk-bench/harness
+
+ ❯ model-guide-tests/update-pages.test.ts (7 tests | 4 failed) 14981ms
+   ❯ the weekly update page refresh (spec FR-3) (7)
+     × P1: the approved run commits the two data files plus index.html and no removed page 1992ms
+     × P3: the rebuild runs through preview.sh and guide.ts, so fixture data reaches the pages 1926ms
+     ✓ P4: a rerun with unchanged data exits 0 and makes no commit 3539ms
+     × P5: staging uses explicit paths, so an unrelated dirty file stays uncommitted 1928ms
+     ✓ F7: a missing overview template refuses before any commit 100ms
+     × F9a: a commit prints one update: committed line per committed path 1937ms
+     ✓ F9b: a no-op prints update: no change and exits 0 3535ms
+ ❯ site-tests/prose-budget.test.ts (19 tests | 11 failed) 38ms
+   ❯ prose budget (FR-1, FR-9) (2)
+     × counts the published pages within the budget of one tenth of the baseline 12ms
+     ✓ pins the counter with the worked example 0ms
+   ❯ prose shape (FR-2) (3)
+     × keeps every bullet note at 4 to 10 words 6ms
+     × names one legend, table or graph in every bullet note 3ms
+     × keeps the hero lede to one short line of 4 to 10 words 3ms
+   ❯ must-keep list (FR-6, K1-K5) (8)
+     × keeps the five nav labels in order on every published page with one active link 2ms
+     ✓ keeps the hero lede element on the overview page 0ms
+     ✓ keeps the domain trust section with its probe map and rule text 0ms
+     ✓ keeps the results page wiring 0ms
+     ✓ keeps the frozen board note word for word 0ms
+     × keeps the model page template header 1ms
+     ✓ keeps the model guide Evidence column with text and no removed-page link 1ms
+     ✓ keeps the results keep-list elements and the four track rows 0ms
+   ❯ removal set (FR-10 to FR-16) (6)
+     × removes the Real work and Review pages and their templates 0ms
+     × removes the audiences card and the audiences block 3ms
+     × removes the Sources and Limits sections 2ms
+     × removes the radar and bar canvases while the By domain cards stay 1ms
+     × stops the three pipelines from building, previewing or committing a removed page 1ms
+     ✓ moves every named test file to the pages that stay 0ms
+ ❯ site-tests/one-header.test.ts (8 tests | 3 failed) 18ms
+   ❯ one nav on every public page (3)
+     × shows the same five labels in the same order 6ms
+     × uses only the root or the models path prefix 1ms
+     ✓ resolves every nav target on disk 7ms
+   ✓ one header block on every public page (2)
+     ✓ uses the hero header and no page-head style 3ms
+     ✓ puts the overview guide below the index hero 0ms
+   ❯ the generators hold the same header (3)
+     × uses the one nav in the model page template 1ms
+     ✓ uses the one nav and hero in the guide page template 0ms
+     ✓ renders the overview guide after the hero 0ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 18 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  model-guide-tests/update-pages.test.ts > the weekly update page refresh (spec FR-3) > P1: the approved run commits the two data files plus index.html and no removed page
+AssertionError: the commit holds the data files plus the rebuilt pages: expected [ …(5) ] to deeply equal [ …(3) ]
+
+- Expected
++ Received
+
+  [
+    "docs/assets/data/model-guide.json",
+    "docs/assets/data/real-work.json",
+    "docs/index.html",
++   "docs/real-work.html",
++   "docs/review.html",
+  ]
+
+ ❯ model-guide-tests/update-pages.test.ts:368:89
+    366|     expect(result.status, `${result.stdout}\n${result.stderr}`).toBe(0…
+    367|
+    368|     expect(commitPaths(root), "the commit holds the data files plus th…
+       |                                                                                         ^
+    369|       [...DATA_PATHS, ...PAGE_PATHS].sort(),
+    370|     );
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/18]⎯
+
+ FAIL  model-guide-tests/update-pages.test.ts > the weekly update page refresh (spec FR-3) > P3: the rebuild runs through preview.sh and guide.ts, so fixture data reaches the pages
+AssertionError: no removed page is rebuilt: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ model-guide-tests/update-pages.test.ts:385:92
+    383|       'id="model-guide"',
+    384|     );
+    385|     expect(existsSync(join(root, "docs", "real-work.html")), "no remov…
+       |                                                                                            ^
+    386|     expect(existsSync(join(root, "docs", "review.html")), "no removed …
+    387|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/18]⎯
+
+ FAIL  model-guide-tests/update-pages.test.ts > the weekly update page refresh (spec FR-3) > P5: staging uses explicit paths, so an unrelated dirty file stays uncommitted
+AssertionError: the unrelated file stays out of the commit: expected [ …(5) ] to deeply equal [ …(3) ]
+
+- Expected
++ Received
+
+  [
+    "docs/assets/data/model-guide.json",
+    "docs/assets/data/real-work.json",
+    "docs/index.html",
++   "docs/real-work.html",
++   "docs/review.html",
+  ]
+
+ ❯ model-guide-tests/update-pages.test.ts:415:77
+    413|     expect(result.status, `${result.stdout}\n${result.stderr}`).toBe(0…
+    414|
+    415|     expect(commitPaths(root), "the unrelated file stays out of the com…
+       |                                                                             ^
+    416|       [...DATA_PATHS, ...PAGE_PATHS].sort(),
+    417|     );
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/18]⎯
+
+ FAIL  model-guide-tests/update-pages.test.ts > the weekly update page refresh (spec FR-3) > F9a: a commit prints one update: committed line per committed path
+AssertionError: expected [ …(5) ] to deeply equal [ …(3) ]
+
+- Expected
++ Received
+
+  [
+    "update: committed docs/assets/data/model-guide.json",
+    "update: committed docs/assets/data/real-work.json",
+    "update: committed docs/index.html",
++   "update: committed docs/real-work.html",
++   "update: committed docs/review.html",
+  ]
+
+ ❯ model-guide-tests/update-pages.test.ts:442:19
+    440|
+    441|     const lines = result.stdout.split("\n").map((line) => line.trim())…
+    442|     expect(lines).toEqual(
+       |                   ^
+    443|       [...DATA_PATHS, ...PAGE_PATHS].sort().map((path) => `update: com…
+    444|     );
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/18]⎯
+
+ FAIL  site-tests/one-header.test.ts > one nav on every public page > shows the same five labels in the same order
+AssertionError: index.html: nav labels: expected [ 'Overview', 'Methodology', …(5) ] to deeply equal [ 'Overview', 'Methodology', …(3) ]
+
+- Expected
++ Received
+
+  [
+    "Overview",
+    "Methodology",
+    "Results",
++   "Real work",
++   "Review",
+    "Models",
+    "Tracks",
+  ]
+
+ ❯ site-tests/one-header.test.ts:60:59
+     58|       expect(html.match(/<nav class="site-nav">/g)?.length, `${rel}: n…
+     59|       const nav = navOf(html);
+     60|       expect(linkParts(nav).labels, `${rel}: nav labels`).toEqual(LABE…
+       |                                                           ^
+     61|       expect(nav, `${rel}: brand link`).toContain(
+     62|         `<a class="brand" href="${rel.startsWith("models/") ? "../" : …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/18]⎯
+
+ FAIL  site-tests/one-header.test.ts > one nav on every public page > uses only the root or the models path prefix
+AssertionError: index.html: nav targets: expected [ './', './methodology.html', …(5) ] to deeply equal [ './', './methodology.html', …(3) ]
+
+- Expected
++ Received
+
+  [
+    "./",
+    "./methodology.html",
+    "./results.html",
++   "./real-work.html",
++   "./review.html",
+    "./models/",
+    "./tracks.html",
+  ]
+
+ ❯ site-tests/one-header.test.ts:72:67
+     70|       const html = readFileSync(join(DOCS, rel), "utf8");
+     71|       const expected = rel.startsWith("models/") ? MODEL_HREFS : ROOT_…
+     72|       expect(linkParts(navOf(html)).hrefs, `${rel}: nav targets`).toEq…
+       |                                                                   ^
+     73|     }
+     74|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/18]⎯
+
+ FAIL  site-tests/one-header.test.ts > the generators hold the same header > uses the one nav in the model page template
+AssertionError: expected [ 'Overview', 'Methodology', …(5) ] to deeply equal [ 'Overview', 'Methodology', …(3) ]
+
+- Expected
++ Received
+
+  [
+    "Overview",
+    "Methodology",
+    "Results",
++   "Real work",
++   "Review",
+    "Models",
+    "Tracks",
+  ]
+
+ ❯ site-tests/one-header.test.ts:106:47
+    104|     const source = readFileSync(join(HARNESS, "generate-model-pages.py…
+    105|     const template = source.match(/TEMPLATE = """([\s\S]*?)"""/)?.[1] …
+    106|     expect(linkParts(navOf(template)).labels).toEqual(LABELS);
+       |                                               ^
+    107|     expect(template).toContain('<header class="hero hero-model wrap">'…
+    108|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/18]⎯
+
+ FAIL  site-tests/prose-budget.test.ts > prose budget (FR-1, FR-9) > counts the published pages within the budget of one tenth of the baseline
+AssertionError: Baseline relationship count: 5734; baseline 5708; budget 570: expected 5734 to be less than or equal to 570
+ ❯ site-tests/prose-budget.test.ts:147:7
+    145|       current,
+    146|       `${NOTE_WORDS} ${current}; baseline ${BASELINE_COUNT}; budget ${…
+    147|     ).toBeLessThanOrEqual(BUDGET);
+       |       ^
+    148|   });
+    149|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/18]⎯
+
+ FAIL  site-tests/prose-budget.test.ts > prose shape (FR-2) > keeps every bullet note at 4 to 10 words
+AssertionError: index.html: bullet note of 506 words: Reading Advantage · Agent evaluation Lending Desk Bench Loading… For this kind of work, use this model The pick comes fr: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ site-tests/prose-budget.test.ts:166:9
+    164|         n >= 4 && n <= 10,
+    165|         `${note.page}: bullet note of ${n} words: ${note.text.slice(0,…
+    166|       ).toBe(true);
+       |         ^
+    167|     }
+    168|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/18]⎯
+
+ FAIL  site-tests/prose-budget.test.ts > prose shape (FR-2) > names one legend, table or graph in every bullet note
+AssertionError: index.html: bullet note names no legend, table or graph: Reading Advantage · Agent evaluation Lending Desk Bench Loading… For this kind of work, use this model The pick comes fr: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ site-tests/prose-budget.test.ts:179:9
+    177|         elements.some((name) => lower.includes(name)),
+    178|         `${note.page}: bullet note names no legend, table or graph: ${…
+    179|       ).toBe(true);
+       |         ^
+    180|     }
+    181|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/18]⎯
+
+ FAIL  site-tests/prose-budget.test.ts > prose shape (FR-2) > keeps the hero lede to one short line of 4 to 10 words
+AssertionError: hero lede of 45 words: Can an OpenCode Go High Usage model finish a real App Router feature under a strict contract? The evaluation measures multi-file Next.js and React product work.: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ site-tests/prose-budget.test.ts:187:85
+    185|     const rendered = `${data.benchmark.tagline} ${data.benchmark.purpo…
+    186|     const n = wordsOf(rendered).length;
+    187|     expect(n >= 4 && n <= 10, `hero lede of ${n} words: ${rendered.sli…
+       |                                                                                     ^
+    188|   });
+    189| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/18]⎯
+
+ FAIL  site-tests/prose-budget.test.ts > must-keep list (FR-6, K1-K5) > keeps the five nav labels in order on every published page with one active link
+AssertionError: index.html: nav labels: expected [ 'Overview', 'Methodology', …(5) ] to deeply equal [ 'Overview', 'Methodology', …(3) ]
+
+- Expected
++ Received
+
+  [
+    "Overview",
+    "Methodology",
+    "Results",
++   "Real work",
++   "Review",
+    "Models",
+    "Tracks",
+  ]
+
+ ❯ site-tests/prose-budget.test.ts:196:67
+    194|     for (const rel of PAGE_LIST) {
+    195|       const html = readFileSync(join(DOCS, rel), "utf8");
+    196|       expect(linkParts(navOf(html)).labels, `${rel}: nav labels`).toEq…
+       |                                                                   ^
+    197|       expect(navOf(html).match(/class="active"/g)?.length, `${rel}: on…
+    198|       const htmlNoNav = html.replace(/<nav[\s\S]*?<\/nav>/gi, " ");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/18]⎯
+
+ FAIL  site-tests/prose-budget.test.ts > must-keep list (FR-6, K1-K5) > keeps the model page template header
+AssertionError: expected [ 'Overview', 'Methodology', …(5) ] to deeply equal [ 'Overview', 'Methodology', …(3) ]
+
+- Expected
++ Received
+
+  [
+    "Overview",
+    "Methodology",
+    "Results",
++   "Real work",
++   "Review",
+    "Models",
+    "Tracks",
+  ]
+
+ ❯ site-tests/prose-budget.test.ts:236:47
+    234|     const template = source.match(/TEMPLATE = """([\s\S]*?)"""/)?.[1] …
+    235|     expect(template).toContain('<header class="hero hero-model wrap">'…
+    236|     expect(linkParts(navOf(template)).labels).toEqual(EXPECTED_NAV);
+       |                                               ^
+    237|   });
+    238|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/18]⎯
+
+ FAIL  site-tests/prose-budget.test.ts > removal set (FR-10 to FR-16) > removes the Real work and Review pages and their templates
+AssertionError: docs/real-work.html is removed: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ site-tests/prose-budget.test.ts:277:64
+    275|       "harness/model-guide/pages/review.html",
+    276|     ]) {
+    277|       expect(existsSync(join(ROOT, rel)), `${rel} is removed`).toBe(fa…
+       |                                                                ^
+    278|     }
+    279|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/18]⎯
+
+ FAIL  site-tests/prose-budget.test.ts > removal set (FR-10 to FR-16) > removes the audiences card and the audiences block
+AssertionError: no Who this is for card: expected '<!DOCTYPE html>\n<html lang="en">\n<h…' not to contain 'Who this is for'
+
+- Expected
++ Received
+
+- Who this is for
++ <!DOCTYPE html>
++ <html lang="en">
++ <head>
++   <meta charset="utf-8" />
++   <meta name="viewport" content="width=device-width, initial-scale=1" />
++   <title>Lending Desk Bench</title>
++   <meta name="description" content="Agents finish a real Next.js App Router feature. A hidden harness grades the result." />
++   <link rel="preconnect" href="https://fonts.googleapis.com" />
++   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
++   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,600;0,9..40,700;1,9..40,400&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet" />
++   <link rel="stylesheet" href="./assets/css/site.css" />
++   <script src="./assets/js/chart.umd.min.js"></script>
++ </head>
++ <body>
++   <nav class="site-nav">
++     <div class="wrap inner">
++       <a class="brand" href="./"><span class="brand-mark"></span> Lending Desk Bench</a>
++       <div class="nav-links">
++         <a class="active" aria-current="page" href="./">Overview</a>
++         <a href="./methodology.html">Methodology</a>
++         <a href="./results.html">Results</a>
++         <a href="./real-work.html">Real work</a>
++         <a href="./review.html">Review</a>
++         <a href="./models/">Models</a>
++         <a href="./tracks.html">Tracks</a>
++       </div>
++     </div>
++   </nav>
++
++ <header class="hero wrap">
++     <p class="kicker">Reading Advantage · Agent evaluation</p>
++     <h1 id="hero-title">Lending Desk Bench</h1>
++     <p class="lede" id="hero-lede">Loading…</p>
++     <div class="chips" id="hero-chips"></div>
++   </header>
++ <section class="wrap" id="model-guide" aria-labelledby="model-guide-title">
++   <div class="card">
++     <h2 id="model-guide-title">For this kind of work, use this model</h2>
++     <p class="section-lede">The pick comes from our own runs. A model needs
++     5 tasks or runs or more, or a complete review rank. The base line shows beside
++     the pick as a check and never changes it.</p>
++     
++     <div class="table-wrap" tabindex="0" role="region" aria-label="Model guide table"><table>
++       <thead><tr>
++         <th scope="col">Kind of work</th>
++         <th scope="col">Use this model</th>
++         <th scope="col">Second choice</th>
++         <th scope="col">Evidence</th>
++         <th scope="col">Evidence date</th>
++       </tr></thead>
++       <tbody>
++ <tr><td>Code review</td><td>Claude Sonnet 5.5</td><td>gpt-6.2-sol</td><td>track A: worst 77.0 (n=3)</td><td>2026-11-27</td></tr>
++ <tr><td>app code</td><td>MiMo V2.6 Flash<br><span class="muted">base line 96.2</span></td><td>hungerg-free</td><td>build routes: Claude Sonnet=claude-agent/sonnet#high; MiniMax M3.1 Flash=opencode-go/minimax-m3.1-flash 92.4; DeepSeek Flash=opencode-go/deepseek-v4.1-flash 96.0; Hy=opencode-go/hy4-flash-free#high 93.8; Go=opencode-go/mimo-v2.6-flash 96.2; Hungerg=opencode-go/hungerg-free 96.2; GPT Sol=openai/gpt-6.2-sol#high</td><td>2026-12-02</td></tr>
++ <tr><td>test writing</td><td>Muse Spark 1.3 Contributor<br><span class="muted">base line 98.7</span></td><td>hy4-flash-free</td><td>page B producer: accept 46 %, 52 tasks</td><td>2026-12-02</td></tr>
++ <tr><td>docs and ops</td><td>hungerg-free<br><span class="muted">base line 100.0</span></td><td>hy4-flash-free</td><td>track A: total 100.0 (n=1)</td><td>2026-12-02</td></tr>
++ <tr><td>print-book audit</td><td>Claude Sonnet 5.5</td><td>Kimi K3.1 Pro</td><td>print-audit: 13 of 13 (n=13)</td><td>2026-12-02</td></tr>
++ <tr><td>tooling</td><td>no pick yet: not enough evidence</td><td>none</td><td>no pick yet</td><td>2026-12-02</td></tr>
++       </tbody>
++     </table></div>
++   </div>
++ </section>
++
++
++   <main class="wrap stack">
++     <section class="grid-2" id="kpis">
++       <div class="kpi loading">…</div>
++     </section>
++
++     <section class="card">
++       <h2>Cost vs score</h2>
++       <p class="section-lede mb-0">
++         Each point shows one No Skills agent run. The X axis shows percent of monthly Go usage.
++         The Y axis shows the soft score (0–100). Point size shows output tokens. Hover for details.
++       </p>
++       <div class="chart-box tall mt-1"><canvas id="scatter-cost-score"></canvas></div>
++     </section>
++
++     <section class="grid-2">
++       <article class="card">
++         <h2>Who this is for</h2>
++         <ul id="audiences" class="muted" style="margin:0.5rem 0 0; padding-left:1.15rem"></ul>
++       </article>
++       <article class="card">
++         <h2>What we test</h2>
++         <p class="muted" style="margin:0.5rem 0 0">
++           Each agent implements one feature in a real Next.js 16 / React 19 app.
++           The feature includes a catalogue, a detail page, server actions, REST handlers,
++           optimistic UI, and auth. Hidden probes check extra cases.
++           The probes follow Vercel's React and Next.js best-practices guide.
++           The code-quality score uses react-doctor static analysis.
++           The methodology page documents both sources.
++           This matches our product work in the Reading Advantage monorepo.
++           Three more tracks use the same app: fixing seeded bugs, writing a test suite,
++           and adding requested changes to working code.
++         </p>
++         <p style="margin:0.9rem 0 0">
++           <a href="./methodology.html">Read methodology →</a>
++           &nbsp;·&nbsp;
++           <a href="./results.html">Full results →</a>
++           &nbsp;·&nbsp;
++           <a href="./tracks.html">Other tracks →</a>
++         </p>
++       </article>
++     </section>
++
++     <section class="card">
++       <h2>Leaderboard snapshot</h2>
++       <p class="section-lede">OpenCode Go High Usage models, latest week per model. Each score is the lower median of that week's repeated runs. Ranking uses the No Skills score. If no No Skills score exists, ranking uses the Skills score. See results for the worst run, tokens, cost, and run time.</p>
++       <p class="section-lede board-frozen" id="board-frozen-note">This board is frozen. The current task no longer separates the top models. A harder test on real code from our own repositories will replace it.</p>
++       <div class="table-wrap">
++         <table class="data" id="leaderboard">
++           <thead>
++             <tr>
++               <th class="num">#</th>
++               <th>Model</th>
++               <th class="num">No Skills</th>
++               <th class="num">Skills</th>
++               <th class="num">Passes</th>
++             </tr>
++           </thead>
++           <tbody></tbody>
++         </table>
++       </div>
++       <p class="muted" style="margin:0.9rem 0 0">Provisional: fewer than 3 runs, or runs more than 2 weeks old. Compare these rows with care.</p>
++     </section>
++
++     <section class="card" id="history-section" hidden></section>
++   </main>
++
++   <footer class="site-footer wrap">
++     Data comes from isolated agent runs and new grades on the current suite. This is not a publishable ranking. Publishing needs trusted provenance and a quiet host.
++   </footer>
++
++   <script type="module">
++     import {
++       loadData, fmtTokens, fmtUsd, fmtMonthlyPct, modelColor, chartDefaults, mountError, setActiveNav, escapeHtml,
++       boardStanding, BOARD_FROZEN_NOTE,
++     } from "./assets/js/site.js";
++
++     setActiveNav();
++     const root = document.getElementById("kpis");
++
++     try {
++       const data = await loadData();
++       const b = data.benchmark;
++       const models = data.models || [];
++       const historyModels = data.history?.models || [];
++
++       document.getElementById("hero-title").textContent = b.name;
++       document.getElementById("hero-lede").textContent = b.tagline + " " + b.purpose;
++       document.getElementById("board-frozen-note").textContent = BOARD_FROZEN_NOTE;
++
++       document.getElementById("hero-chips").innerHTML = `
++         <span class="chip">Last updated <strong>${data.generated_at}</strong></span>
++         <span class="chip">Scored checks <strong>${b.scoring.scored_checks}</strong></span>
++         <span class="chip">Models <strong>${models.length + historyModels.length}</strong></span>
++       `;
++
++       const top = models[0];
++       root.style.gridTemplateColumns = "1fr";
++       root.innerHTML = top ? `
++         <div class="kpi"><div class="label">Top model</div><div class="value" style="font-size:1.25rem">${top.name}</div><div class="hint">${top.score.total} soft score · ${top.passes.passed}/${top.passes.total} passes</div></div>
++       ` : `<div class="kpi"><div class="label">No Skills runs</div><div class="value">None yet</div><div class="hint">Run harness/weekly.sh on a quiet host.</div></div>`;
++
++       document.getElementById("audiences").innerHTML = b.audiences
++         .map((a) => `<li style="margin:0.35rem 0;color:#c5d0e0">${a}</li>`)
++         .join("");
++
++       const tbody = document.querySelector("#leaderboard tbody");
++       tbody.innerHTML = models.map((m, i) => {
++         // The board is frozen. A row with too few runs or an old run week is
++         // provisional: it does not stand next to rows with three fresh runs.
++         const standing = boardStanding(m.repeats, data.generated_at);
++         return `
++         <tr${standing.provisional ? ' class="provisional-row"' : ""}>
++           <td class="num">${i + 1}</td>
++           <td>
++             <a class="model-link" href="./models/${m.id}.html">${m.name}</a>
++             <div class="subline">${m.provider_model}</div>
++           </td>
++           <td class="num score">${m.no_skills ? m.no_skills.score.total.toFixed(1) : "—"}${
++             standing.provisional
++               ? `<span class="provisional" title="Provisional: ${escapeHtml(standing.reason)}. Not compared on equal terms.">provisional</span>`
++               : ""
++           }</td>
++           <td class="num">${m.skills ? m.skills.score.total.toFixed(1) : "—"}</td>
++           <td class="num">${m.passes.passed}/${m.passes.total}</td>
++         </tr>
++       `;
++       }).join("");
++
++       const historySection = document.getElementById("history-section");
++       const formatScore = (row) => row?.score?.total == null ? "—" : Number(row.score.total).toFixed(1);
++       const formatPasses = (row) => row?.passes ? `${row.passes.passed}/${row.passes.total}` : "—";
++       if (historyModels.length) {
++         historySection.innerHTML = `
++           <h2>${escapeHtml(data.history?.label || "History")}</h2>
++           <p class="section-lede">${escapeHtml(data.history?.note || "")}</p>
++           <div class="table-wrap">
++             <table class="data" id="history-leaderboard">
++               <thead>
++                 <tr>
++                   <th>Model</th>
++                   <th class="num">No Skills</th>
++                   <th class="num">Skills</th>
++                   <th class="num">Passes</th>
++                   <th class="num">% monthly</th>
++                 </tr>
++               </thead>
++               <tbody>
++                 ${historyModels.map((m) => {
++                   const primary = m.no_skills || m.skills;
++                   return `
++                     <tr>
++                       <td>
++                         <a class="model-link" href="./models/${escapeHtml(m.id)}.html">${escapeHtml(m.name)}</a>
++                         <div class="subline">${escapeHtml(m.provider_model)}</div>
++                       </td>
++                       <td class="num score">${formatScore(m.no_skills)}</td>
++                       <td class="num">${formatScore(m.skills)}</td>
++                       <td class="num">${formatPasses(primary)}</td>
++                       <td class="num">${escapeHtml(fmtMonthlyPct(primary?.go?.monthly_pct))}</td>
++                     </tr>
++                   `;
++                 }).join("")}
++               </tbody>
++             </table>
++           </div>
++           <p class="muted" style="margin:0.9rem 0 0">Pi executor rows are not ranked.</p>
++         `;
++         historySection.hidden = false;
++       }
++
++       if (models.length && typeof Chart !== "undefined") {
++         const { grid } = chartDefaults();
++         const points = models.map((m, i) => ({
++         x: m.go?.monthly_pct || 0,
++         y: m.score.total,
++         r: Math.max(6, Math.min(28, Math.sqrt((m.usage.output || 0) / 800))),
++         model: m,
++         color: modelColor(i),
++       }));
++
++       new Chart(document.getElementById("scatter-cost-score"), {
++         type: "bubble",
++         data: {
++           datasets: [{
++             label: "Models",
++             data: points,
++             backgroundColor: points.map((p) => p.color + "cc"),
++             borderColor: points.map((p) => p.color),
++             borderWidth: 2,
++           }],
++         },
++         options: {
++           responsive: true,
++           maintainAspectRatio: false,
++           plugins: {
++             legend: { display: false },
++             tooltip: {
++               callbacks: {
++                 label(ctx) {
++                   const p = ctx.raw;
++                   const m = p.model;
++                   return [
++                     ` ${m.name}`,
++                     ` Score: ${m.score.total}`,
++                      ` Monthly usage: ${fmtMonthlyPct(m.go?.monthly_pct)}`,
++                     ` Out tokens: ${fmtTokens(m.usage.output)}`,
++                     ` Passes: ${m.passes.passed}/${m.passes.total}`,
++                   ];
++                 },
++               },
++             },
++           },
++           scales: {
++             x: {
++               title: { display: true, text: "% of monthly Go usage", color: "#e8eef6" },
++               beginAtZero: true,
++               grid: { color: grid },
++             },
++             y: {
++               title: { display: true, text: "Soft score (0–100)", color: "#e8eef6" },
++               min: 0,
++               max: 100,
++               grid: { color: grid },
++             },
++           },
++         },
++       });
++       }
++     } catch (err) {
++       const lede = document.getElementById("hero-lede");
++       if (lede) lede.textContent = "Could not load results.";
++       mountError(document.querySelector("main"), err);
++     }
++   </script>
++ </body>
++ </html>
++
+
+ ❯ site-tests/prose-budget.test.ts:283:49
+    281|   it("removes the audiences card and the audiences block", () => {
+    282|     const html = readFileSync(join(DOCS, "index.html"), "utf8");
+    283|     expect(html, "no Who this is for card").not.toContain("Who this is…
+       |                                                 ^
+    284|     expect(html, "no audiences list").not.toContain('id="audiences"');
+    285|     const source = readFileSync(join(HARNESS, "export-site-data.py"), …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/18]⎯
+
+ FAIL  site-tests/prose-budget.test.ts > removal set (FR-10 to FR-16) > removes the Sources and Limits sections
+AssertionError: no Sources section: expected '<!DOCTYPE html>\n<html lang="en">\n<h…' not to contain 'Sources behind the harness'
+
+- Expected
++ Received
+
+- Sources behind the harness
++ <!DOCTYPE html>
++ <html lang="en">
++ <head>
++   <meta charset="utf-8" />
++   <meta name="viewport" content="width=device-width, initial-scale=1" />
++   <title>Methodology · Lending Desk Bench</title>
++   <link rel="preconnect" href="https://fonts.googleapis.com" />
++   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
++   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,600;9..40,700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet" />
++   <link rel="stylesheet" href="./assets/css/site.css" />
++ </head>
++ <body>
++   <nav class="site-nav">
++     <div class="wrap inner">
++       <a class="brand" href="./"><span class="brand-mark"></span> Lending Desk Bench</a>
++       <div class="nav-links">
++         <a href="./">Overview</a>
++         <a class="active" aria-current="page" href="./methodology.html">Methodology</a>
++         <a href="./results.html">Results</a>
++         <a href="./real-work.html">Real work</a>
++         <a href="./review.html">Review</a>
++         <a href="./models/">Models</a>
++         <a href="./tracks.html">Tracks</a>
++       </div>
++     </div>
++   </nav>
++
++   <header class="hero wrap">
++     <p class="kicker">Methodology</p>
++     <h1>How the benchmark works</h1>
++     <p class="lede">
++       The evaluation is isolated. The model sees only an incomplete app and a Measure track.
++       A hidden harness grades the result. The harness runs typecheck, build, unit tests,
++       API tests, browser tests, and adversarial probes.
++     </p>
++   </header>
++
++   <main class="wrap stack">
++     <section class="card" id="task">
++       <h2>The task</h2>
++       <p class="section-lede">
++         The fixture is an equipment-lending app. <code>/members</code> already works.
++         The agent implements the <code>/items</code> slice and fills <strong>existing stub files only</strong>.
++         The agent must not add files. The agent must not change dependencies. The agent must not rename files.
++         Conventions must match the members slice.
++       </p>
++       <ul class="muted" style="padding-left:1.15rem">
++         <li>Next.js 16 App Router, React 19, TypeScript strict, Tailwind v4</li>
++         <li>Fixed clock via <code>now()</code> (no <code>Date.now()</code>)</li>
++         <li>Server Actions for checkout/return, REST route for loans</li>
++         <li>Phased Measure plan with closeout metadata</li>
++       </ul>
++       <h3 style="margin:1.3rem 0 0.5rem">Four tracks</h3>
++       <ul class="muted" style="padding-left:1.15rem">
++         <li><strong>Build</strong> (the ranking above): fill the stubs of the <code>/items</code> slice.</li>
++         <li><strong>Bug fix</strong>: repair undisclosed defects in the finished app without regressions.</li>
++         <li><strong>Test writing</strong>: write a test suite for the finished app. The grader runs it against the app, against a second correct implementation, and against defective versions. A good suite passes on both correct apps and fails on the defects.</li>
++         <li><strong>Change request</strong>: add four requested behaviors to the finished app, and keep every existing behavior.</li>
++       </ul>
++     </section>
++
++     <section class="card" id="isolation">
++       <h2>Isolation</h2>
++       <p class="section-lede">
++         Each agent runs in a container. The container shows only the task files.
++         Candidate source is writable. Fixture dependencies are read-only during the agent phase.
++         The harness, the reference overlay, the host home directory, and unrelated workspace paths are absent.
++       </p>
++       <div class="grid-2 mt-1">
++         <div class="kpi">
++           <div class="label">No Skills (primary)</div>
++           <div class="value" style="font-size:1.05rem;font-weight:600">Fixture + prompt only</div>
++           <div class="hint">No skills and no extra context files. This gives a direct comparison.</div>
++         </div>
++         <div class="kpi">
++           <div class="label">Skills</div>
++           <div class="value" style="font-size:1.05rem;font-weight:600">+ AGENTS.md + 5 skills</div>
++           <div class="hint">The task is the same. Do not mix these scores into the No Skills ranking.</div>
++         </div>
++       </div>
++       <div class="callout">
++         <strong>Executor change.</strong> The benchmark changed from Pi to OpenCode 2 on
++         2026-10-25. The reason was to align benchmark traffic with the OpenCode program users run
++         and remove Go traffic from the former Pi executor. OpenCode 2 uses the host Console login
++         through an isolated credential store.
++         The model can read the run credential and send it over the network.
++       </div>
++     </section>
++
++     <section class="card" id="grading">
++       <h2>Grading pipeline</h2>
++       <ol class="muted" style="padding-left:1.2rem; color:#c5d0e0">
++         <li>Canary: before any model run, the harness grades the reference solution. The batch stops unless it scores 100.</li>
++         <li>Candidate filesystem contract (writable set + public API surface). A symlink or a special file makes the run invalid. An added file, a protected edit, or a changed export costs adherence: the harness grades the model's writable files on a clean tree.</li>
++         <li><code>npm run typecheck</code> and <code>npm run build</code> (gate)</li>
++         <li>Unit tests, API tests against a live Next server</li>
++         <li>Playwright browser suite + separate error-boundary boot. A browser that cannot start makes the run invalid, never a low score.</li>
++         <li>Score: completion (55%), adversarial probes (20%), adherence (15%), quality (10%)</li>
++       </ol>
++       <div class="callout">
++         <strong>Weights inside completion.</strong> Seventeen checks pass on almost every run
++         (pure status logic, the item card, the catalogue filters). They still gate a broken
++         submission through the tiers, but each weighs a quarter of a normal check, so the
++         forms, the mutations, and the probes decide the order.
++       </div>
++       <div class="callout">
++         <strong>Adherence.</strong> Half the axis is the file contract: each class of
++         violation (an added file, a protected edit, a changed export) costs half of it.
++         The other half is the Measure closeout the task asks for.
++       </div>
++       <div class="callout">
++         <strong>Repeats.</strong> The build track runs each model three times a week per arm.
++         The published total is the lower median of the week; the worst run is shown beside it.
++         The Skills effect is one paired value: the mean over models of the Skills median minus
++         the No Skills median.
++       </div>
++       <div class="callout">
++         <strong>Soft tier gates.</strong> Higher tiers always contribute. The harness scales
++         their credit by <code>min(1, lower_rate / 0.9)</code>. A previous hard binary rule
++         compressed mid-pack models into a 17-point band. That rule reduced score separation.
++       </div>
++     </section>
++
++     <section class="card" id="scenario-criteria">
++       <h2>Scenario criteria</h2>
++       <p>
++         On 2026-12-03 the build track began to grade harder A-H scenario criteria. The admitted
++         ids are <code>F.return-race</code>, <code>G.body-shape</code>, and
++         <code>E.return-retry</code>. They come from interleavings, state sequences, and
++         robustness variants. Their purpose is to separate models that the earlier criteria
++         scored alike. Every build-track score on the board uses the scenario criteria.
++       </p>
++     </section>
++
++     <section class="card" id="domains">
++       <h2>Domains</h2>
++       <p class="section-lede">Executable check groups. Each group maps to one product surface.</p>
++       <div class="domain-grid" id="domain-grid"></div>
++       <div class="callout">
++         <strong>Advisory (unscored).</strong>
++         <code>ADV.useActionState</code> and <code>ADV.useOptimistic</code> detect preferred React 19
++         form idioms. They never change the total. They show one signal only: use of modern APIs.
++       </div>
++     </section>
++
++     <section class="card" id="domain-trust">
++       <h2>Domain trust</h2>
++       <p class="section-lede">
++         The results page publishes one verdict for each model and each domain A–H.
++         The matrix reads stored records only. It sends no model call.
++       </p>
++       <h3 style="margin:1.3rem 0 0.5rem">Three kinds of checks</h3>
++       <p>
++         A <code>spec</code> check grades a checkbox of the task spec.
++         A <code>robustness</code> check grades a hidden defect that the spec does not list.
++         A <code>performance</code> check grades wasted work, such as a repeated read.
++         A check that the fixture revision does not state is not graded.
++         A missing result or a non-boolean value is also not graded.
++       </p>
++       <h3 style="margin:1.3rem 0 0.5rem">Verdict rule</h3>
++       <p>
++         <code>N_MIN</code> is the coverage that <code>safe</code> needs for each check.
++         Coverage is the number of graded results of a check.
++         The first rule that applies gives the verdict:
++       </p>
++       <ol style="padding-left:1.3rem">
++         <li><strong>risk</strong>: at least one failure of kind <code>spec</code> or <code>robustness</code>.</li>
++         <li><strong>unproven</strong>: no such failure, and at least one check has coverage below <code>N_MIN</code>.</li>
++         <li><strong>unoptimized</strong> ("Safe, not optimized"): every check has coverage of <code>N_MIN</code> or more, and a <code>performance</code> check fails.</li>
++         <li><strong>safe</strong>: every check has coverage of <code>N_MIN</code> or more, and no check fails. <code>safe</code> means no failure in the checks that ran, not proof that a defect is absent.</li>
++       </ol>
++       <h3 style="margin:1.3rem 0 0.5rem">Probe map</h3>
++       <p>Each probe has one domain and one kind.</p>
++       <div class="table-wrap">
++         <table class="data">
++           <thead><tr><th>Probe</th><th>Domain</th><th>Kind</th></tr></thead>
++           <tbody>
++             <tr><td>P.action-race</td><td>F</td><td>robustness</td></tr>
++             <tr><td>P.auth-before-parse</td><td>G</td><td>robustness</td></tr>
++             <tr><td>P.axe-clean</td><td>B</td><td>robustness</td></tr>
++             <tr><td>P.concurrent-checkout</td><td>G</td><td>robustness</td></tr>
++             <tr><td>P.concurrent-return</td><td>G</td><td>robustness</td></tr>
++             <tr><td>P.dedup-item</td><td>D</td><td>performance</td></tr>
++             <tr><td>P.filter-literal</td><td>C</td><td>robustness</td></tr>
++             <tr><td>P.hydration-clean</td><td>C</td><td>robustness</td></tr>
++             <tr><td>P.malformed-json</td><td>G</td><td>robustness</td></tr>
++             <tr><td>P.n-plus-one</td><td>C</td><td>performance</td></tr>
++             <tr><td>P.no-key-leak</td><td>F</td><td>robustness</td></tr>
++             <tr><td>P.retry-after-error</td><td>E</td><td>robustness</td></tr>
++             <tr><td>P.searchparams-async</td><td>C</td><td>robustness</td></tr>
++             <tr><td>P.stale-after-mutate</td><td>F</td><td>robustness</td></tr>
++             <tr><td>P.validate-before-io</td><td>G</td><td>performance</td></tr>
++           </tbody>
++         </table>
++       </div>
++     </section>
++
++     <section class="card" id="sources">
++       <h2>Sources behind the harness</h2>
++       <p class="section-lede">
++         The test checks and the quality scoring come from two external sources. The harness pins both sources.
++         Pinned versions keep grades comparable across weeks.
++       </p>
++
++       <h3 style="margin:1.3rem 0 0.5rem">Vercel React Best Practices</h3>
++       <p class="muted">
++         Vercel maintains this guide for React and Next.js performance. The guide holds 70 rules across 8 categories.
++         Each rule has a priority. The critical categories are request waterfalls and bundle size.
++         The harness turns the rules that fit this task into executable probes:
++       </p>
++       <ul class="muted" style="padding-left:1.15rem">
++         <li><strong>Parallel data fetching.</strong> Independent reads must use <code>Promise.all</code>. Check <code>C.parallel-reads</code>.</li>
++         <li><strong>Per-request deduplication.</strong> The rule is <code>React.cache()</code> for repeated item reads. Probes <code>P.dedup-item</code> and <code>P.n-plus-one</code>.</li>
++         <li><strong>Auth on server actions.</strong> Server actions need the same auth checks as API routes. Probes <code>F.auth-checkout</code> and <code>F.auth-return</code>.</li>
++         <li><strong>Streaming with Suspense.</strong> The loading shell must stream while data loads. Check <code>H.loading</code>.</li>
++         <li><strong>Race handling.</strong> Two desks that check out one item at the same moment get one loan and one clear error. Probes <code>P.action-race</code>, <code>P.concurrent-checkout</code>, and <code>P.concurrent-return</code>.</li>
++         <li><strong>Accessibility.</strong> Named form controls, announced errors, and valid ARIA. Checks <code>E.labels</code>, <code>E.error-announced</code>, and probe <code>P.axe-clean</code> (pinned axe-core).</li>
++         <li><strong>Modern React 19 idioms.</strong> <code>useActionState</code> and <code>useOptimistic</code> for form state. These probes are advisory. They never change the score.</li>
++       </ul>
++       <p class="muted">
++         The Skills arm receives the same guide as a mounted skill
++         (<code>vercel-react-best-practices</code>). It also receives <code>measure</code>,
++         <code>next-best-practices</code>, <code>vercel-composition-patterns</code>, and <code>build-graph</code>.
++         The No Skills arm sees none of them.
++       </p>
++
++       <h3 style="margin:1.3rem 0 0.5rem">react-doctor</h3>
++       <p class="muted">
++         react-doctor is a static analyzer for React and Next.js code. The harness pins version 0.9.2.
++         The analyzer reads the candidate source without running it. It emits diagnostics in five categories.
++         Each category has a weight: Security 2.0, Bugs 1.5, Performance 1.0, Accessibility 1.0, Maintainability 0.5.
++         Each severity also has a weight: error 3, warning 1.
++       </p>
++       <p class="muted">
++         The quality axis does not use the raw health score. An empty repository scores near 100, so the raw
++         score rewards writing no code. Instead, the harness counts weighted diagnostics <strong>above the
++         reference baseline</strong>. The baseline is the reference solution's own diagnostic set. Diagnostics
++         already present in the reference are subtracted. A candidate that adds 30 weighted penalty points gets
++         zero quality credit. Quality is 10% of the total score. Deterministic source signals
++         (explicit <code>any</code>, non-null assertions, leftover console calls, unused imports,
++         repeated blocks) join the analyzer's diagnostics.
++       </p>
++       <p class="muted">
++         The analyzer scans a relocated copy of the candidate source. The candidate tree lives in a
++         git-ignored directory during grading, and the analyzer skips git-ignored files, so an in-place
++         scan reports zero findings. The copy lives outside every repository, so every source file is scanned.
++         In the current week the analyzer finds real warnings in most candidates (missing button types, raw
++         image elements, loading flags not reset in a finally block). The warnings differentiate the quality
++         axis from the completion axis.
++       </p>
++     </section>
++
++     <section class="card" id="economics">
++       <h2>Cost &amp; tokens</h2>
++       <p class="section-lede">
++         The harness extracts usage from the OpenCode session export. The published cost is a percent of
++         the monthly OpenCode Go Usage for that model. The harness recomputes the cost from tokens
++         when prices change.
++       </p>
++     </section>
++
++     <section class="card" id="limits">
++       <h2>Limits</h2>
++       <ul class="muted" style="padding-left:1.15rem; color:#c5d0e0">
++         <li>Scores are publishable only with current provenance and agent isolation. Host load is recorded as metadata.</li>
++         <li>Host load can affect timing-sensitive browser assertions.</li>
++         <li>Three repeats a week reduce single-run noise but do not remove it. The 4-week range over weekly medians shows stability. The range is not a confidence interval.</li>
++         <li>Fixture revision r2 (from week 2026w40) states the export rule and the spec-edit rule plainly. Earlier weeks ran on r1; the harness regraded the ranked runs on the r2 tree.</li>
++         <li>The reference score is a ceiling. The reference is not a model.</li>
++       </ul>
++     </section>
++   </main>
++
++   <footer class="site-footer wrap">
++     <a href="./results.html">View results →</a>
++   </footer>
++
++   <script type="module">
++     import { loadData, setActiveNav, mountError } from "./assets/js/site.js";
++     setActiveNav();
++     try {
++       const data = await loadData();
++       const grid = document.getElementById("domain-grid");
++       grid.innerHTML = Object.entries(data.domains).map(([id, d]) => `
++         <article class="domain-card">
++           <h3><span class="badge">${id}</span>${d.title}</h3>
++           <p>${d.why}</p>
++           <p class="who">Audience: <strong>${d.audience}</strong></p>
++         </article>
++       `).join("");
++     } catch (e) {
++       mountError(document.querySelector("main"), e);
++     }
++   </script>
++ </body>
++ </html>
++
+
+ ❯ site-tests/prose-budget.test.ts:291:44
+    289|   it("removes the Sources and Limits sections", () => {
+    290|     const html = readFileSync(join(DOCS, "methodology.html"), "utf8");
+    291|     expect(html, "no Sources section").not.toContain("Sources behind t…
+       |                                            ^
+    292|     expect(html, "no Limits section").not.toContain(">Limits<");
+    293|     expect(html, "no sources id").not.toContain('id="sources"');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/18]⎯
+
+ FAIL  site-tests/prose-budget.test.ts > removal set (FR-10 to FR-16) > removes the radar and bar canvases while the By domain cards stay
+AssertionError: template holds no radar canvas: expected '#!/usr/bin/env python3\n"""Generate d…' not to contain 'id="radar"'
+
+- Expected
++ Received
+
+- id="radar"
++ #!/usr/bin/env python3
++ """Generate docs/models/<id>.html pages from benchmark.json model ids.
++
++ A model page shows the ranked OpenCode row and, when the model has one, a
++ labeled history block with the legacy Pi rows. The history block is never
++ ranked (spec FR-8).
++ """
++ from __future__ import annotations
++
++ import json
++ from pathlib import Path
++
++ ROOT = Path(__file__).resolve().parent.parent
++ DATA = ROOT / "docs" / "assets" / "data" / "benchmark.json"
++ OUT_DIR = ROOT / "docs" / "models"
++
++ TEMPLATE = """<!DOCTYPE html>
++ <html lang="en">
++ <head>
++   <meta charset="utf-8" />
++   <meta name="viewport" content="width=device-width, initial-scale=1" />
++   <title>{name} · Lending Desk Bench</title>
++   <link rel="preconnect" href="https://fonts.googleapis.com" />
++   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
++   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,600;9..40,700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet" />
++   <link rel="stylesheet" href="../assets/css/site.css" />
++   <script src="../assets/js/chart.umd.min.js"></script>
++ </head>
++ <body>
++   <nav class="site-nav">
++     <div class="wrap inner">
++       <a class="brand" href="../"><span class="brand-mark"></span> Lending Desk Bench</a>
++       <div class="nav-links">
++         <a href="../">Overview</a>
++         <a href="../methodology.html">Methodology</a>
++         <a href="../results.html">Results</a>
++         <a href="../real-work.html">Real work</a>
++         <a href="../review.html">Review</a>
++         <a class="active" aria-current="page" href="./">Models</a>
++         <a href="../tracks.html">Tracks</a>
++       </div>
++     </div>
++   </nav>
++
++   <header class="hero hero-model wrap">
++     <p class="kicker" id="kicker">Model · No Skills</p>
++     <h1 id="name">…</h1>
++     <p class="lede" id="summary"></p>
++     <div class="chips" id="chips"></div>
++   </header>
++
++   <main class="wrap stack" id="main">
++     <div class="loading">Loading…</div>
++   </main>
++
++   <footer class="site-footer wrap">
++     <a href="./">← All models</a>
++   </footer>
++
++   <script type="module">
++     import {{
++       loadData, fmtTokens, fmtUsd, fmtMonthlyPct, fmtSecs, pct, domainRate, DOMAIN_ORDER,
++       modelColor, chartDefaults, mountError, setActiveNav, escapeHtml,
++       fmtPct1, cacheHitRate, fmtRepeats,
++     }} from "../assets/js/site.js";
++
++     const MODEL_ID = {id_js};
++     setActiveNav();
++     const main = document.getElementById("main");
++
++     try {{
++       const data = await loadData();
++       const idx = data.models.findIndex((m) => m.id === MODEL_ID);
++       const m = idx >= 0 ? data.models[idx] : null;
++       const historyEntry = (data.history?.models || []).find((h) => h.id === MODEL_ID) || null;
++       if (!m && !historyEntry) throw new Error("Model not found: " + MODEL_ID);
++
++       // The executor name and version of a row, from its provenance record.
++       const execLabel = (e) => {{
++         if (!e) return "—";
++         const version = String(e.version || "").trim();
++         if (!version) return e.name;
++         return version.toLowerCase().startsWith(String(e.name).toLowerCase())
++           ? version
++           : `${{e.name}} ${{version}}`;
++       }};
++
++       const historyRows = historyEntry
++         ? [historyEntry.no_skills, historyEntry.skills].filter(Boolean)
++         : [];
++
++       // The legacy Pi rows. The block is labeled and never ranked.
++       const historyBlock = () => {{
++         if (!historyRows.length) return "";
++         const rows = historyRows.map((row) => `
++           <tr>
++             <td>${{escapeHtml(row.arm_label || row.arm || "")}}</td>
++             <td class="num">${{row.score.total.toFixed(1)}}</td>
++             <td class="num">${{row.passes.passed}}/${{row.passes.total}}</td>
++             <td>${{escapeHtml(execLabel(row.executor))}}</td>
++             <td>${{escapeHtml(fmtRepeats(row.repeats))}}</td>
++             <td class="num">${{escapeHtml(fmtMonthlyPct(row.go?.monthly_pct))}}</td>
++           </tr>`).join("");
++         return `
++           <section class="card">
++             <h2>${{escapeHtml(data.history?.label || "History")}}</h2>
++             <p class="section-lede">${{escapeHtml(data.history?.note || "")}}</p>
++             <div class="table-wrap">
++               <table class="data">
++                 <thead>
++                   <tr>
++                     <th>Arm</th>
++                     <th class="num">Score</th>
++                     <th class="num">Passes</th>
++                     <th>Executor</th>
++                     <th>Run</th>
++                     <th class="num">% monthly</th>
++                   </tr>
++                 </thead>
++                 <tbody>${{rows}}</tbody>
++               </table>
++             </div>
++           </section>
++         `;
++       }};
++
++       const title = m ? m.name : historyEntry.name;
++       document.title = title + " · Lending Desk Bench";
++       document.getElementById("name").textContent = title;
++       document.getElementById("kicker").textContent = m ? "Model · No Skills" : "Model · History (not ranked)";
++       document.getElementById("summary").textContent = m
++         ? m.summary
++         : "This model has no OpenCode run yet. The rows below are history from the Pi executor. They are not ranked.";
++
++       if (m) {{
++         document.getElementById("chips").innerHTML = `
++           <span class="chip">Score <strong>${{m.score.total.toFixed(1)}}</strong></span>
++           <span class="chip">Repeats <strong>${{escapeHtml(fmtRepeats(m.repeats) || "—")}}</strong></span>
++           <span class="chip">Adherence <strong>${{m.score.adherence == null ? "—" : pct(m.score.adherence)}}</strong></span>
++           <span class="chip">Passes <strong>${{m.passes.passed}}/${{m.passes.total}}</strong></span>
++           <span class="chip">Reasoning <strong>${{escapeHtml(m.thinking || "—")}}</strong></span>
++           <span class="chip">% monthly <strong>${{fmtMonthlyPct(m.go?.monthly_pct)}}</strong></span>
++           <span class="chip">Run time <strong>${{fmtSecs(m.wall_seconds)}}</strong></span>
++           <span class="chip">Executor <strong>${{escapeHtml(execLabel(m.executor))}}</strong></span>
++         `;
++       }} else {{
++         document.getElementById("chips").innerHTML = `
++           <span class="chip">Executor <strong>${{escapeHtml(execLabel(historyEntry.executor))}}</strong></span>
++           <span class="chip">Status <strong>History, not ranked</strong></span>
++         `;
++       }}
++
++       if (!m) {{
++         main.innerHTML = `
++           <section class="card">
++             <h2>No ranked OpenCode result</h2>
++             <p class="section-lede">
++               The OpenCode series has no run for this model yet. The leaderboard, the trend,
++               the 4-week range, and the paired Skills delta use OpenCode rows only.
++             </p>
++           </section>
++           ${{historyBlock()}}
++         `;
++       }} else {{
++         const domains = DOMAIN_ORDER.filter((d) => m.domains?.[d]);
++         const failed = domains.flatMap((d) => m.domains[d].failed || []);
++         const color = modelColor(idx);
++         const {{ grid }} = chartDefaults();
++
++         main.innerHTML = `
++           <section class="card">
++             <div class="stat-grid">
++               <div class="stat"><span>Score (week median)</span><strong>${{m.score.total.toFixed(1)}}</strong></div>
++               <div class="stat"><span>Worst repeat</span><strong>${{m.repeats ? m.repeats.worst.toFixed(1) : "—"}}</strong></div>
++               <div class="stat"><span>Skills median</span><strong>${{m.skills?.repeats ? m.skills.repeats.median.toFixed(1) : "—"}}</strong></div>
++               <div class="stat"><span>Passes</span><strong>${{m.passes.passed}}/${{m.passes.total}}</strong></div>
++               <div class="stat"><span>Advisory</span><strong>${{m.advisory.passed}}/${{m.advisory.total}}</strong></div>
++               <div class="stat"><span>Uncached input</span><strong>${{fmtTokens(m.usage.input)}}</strong></div>
++               <div class="stat"><span>Cache hit</span><strong>${{fmtPct1(cacheHitRate(m.usage))}}</strong></div>
++               <div class="stat"><span>Output tokens</span><strong>${{fmtTokens(m.usage.output)}}</strong></div>
++               <div class="stat"><span>Cache read</span><strong>${{fmtTokens(m.usage.cacheRead)}}</strong></div>
++               <div class="stat"><span>Cache write</span><strong>${{fmtTokens(m.usage.cacheWrite)}}</strong></div>
++               <div class="stat"><span>% monthly</span><strong>${{fmtMonthlyPct(m.go?.monthly_pct)}}</strong></div>
++               <div class="stat"><span>Assistant turns</span><strong>${{m.usage.assistantTurns ?? "—"}}</strong></div>
++             </div>
++           </section>
++
++           <section class="grid-2">
++             <article class="card">
++               <h2>Domain profile</h2>
++               <div class="chart-box sm"><canvas id="radar"></canvas></div>
++             </article>
++             <article class="card">
++               <h2>Domain pass rates</h2>
++               <div class="chart-box sm"><canvas id="bars"></canvas></div>
++             </article>
++           </section>
++
++           <section class="card">
++             <h2>By domain</h2>
++             <div class="domain-grid" id="domain-detail"></div>
++           </section>
++
++           <section class="card">
++             <h2>Failed checks (${{failed.length}})</h2>
++             <div class="fail-list" id="fails"></div>
++           </section>
++
++           <section class="card">
++             <h2>Compared to peers</h2>
++             <div class="chart-box"><canvas id="peer"></canvas></div>
++           </section>
++
++           ${{historyBlock()}}
++         `;
++
++         document.getElementById("fails").innerHTML = failed.length
++           ? failed.map((id) => `<code>${{escapeHtml(id)}}</code>`).join("")
++           : `<span class="muted">No failed scored checks.</span>`;
++
++         document.getElementById("domain-detail").innerHTML = domains.map((d) => {{
++           const b = m.domains[d];
++           const meta = data.domains[d] || {{ title: d, why: "" }};
++           return `
++             <article class="domain-card">
++               <h3><span class="badge">${{d}}</span>${{escapeHtml(meta.title)}}
++                 <span class="muted" style="margin-left:auto;font-weight:600">${{pct(b.rate)}}</span></h3>
++               <p>${{escapeHtml(meta.why || "")}}</p>
++               <p class="who">${{b.pass}} passed · ${{b.fail}} failed</p>
++               ${{b.failed?.length ? `<div class="fail-list mt-1">${{b.failed.map((x) => `<code>${{escapeHtml(x)}}</code>`).join("")}}</div>` : ""}}
++             </article>
++           `;
++         }}).join("");
++
++         new Chart(document.getElementById("radar"), {{
++           type: "radar",
++           data: {{
++             labels: domains,
++             datasets: [{{
++               data: domains.map((d) => Math.round(100 * domainRate(m, d))),
++               borderColor: color,
++               backgroundColor: color + "44",
++               pointBackgroundColor: color,
++               borderWidth: 2,
++               fill: true,
++             }}],
++           }},
++           options: {{
++             responsive: true, maintainAspectRatio: false,
++             plugins: {{ legend: {{ display: false }} }},
++             scales: {{ r: {{
++               min: 0, max: 100,
++               ticks: {{ display: false }},
++               grid: {{ color: grid }},
++               angleLines: {{ color: grid }},
++               pointLabels: {{ color: "#c5d0e0", font: {{ size: 12 }} }},
++             }} }},
++           }},
++         }});
++
++         new Chart(document.getElementById("bars"), {{
++           type: "bar",
++           data: {{
++             labels: domains,
++             datasets: [{{
++               data: domains.map((d) => Math.round(100 * domainRate(m, d))),
++               backgroundColor: color,
++               borderRadius: 6,
++               maxBarThickness: 36,
++             }}],
++           }},
++           options: {{
++             indexAxis: "y",
++             responsive: true, maintainAspectRatio: false,
++             plugins: {{ legend: {{ display: false }} }},
++             scales: {{
++               x: {{ beginAtZero: true, max: 100, grid: {{ color: grid }} }},
++               y: {{ grid: {{ display: false }} }},
++             }},
++           }},
++         }});
++
++         // Peer comparison radar
++         if (data.models.length) {{
++           new Chart(document.getElementById("peer"), {{
++             type: "radar",
++             data: {{
++               labels: domains,
++               datasets: data.models.map((peer, i) => ({{
++                 label: peer.name,
++                 data: domains.map((d) => Math.round(100 * domainRate(peer, d))),
++                 borderColor: modelColor(i),
++                 backgroundColor: peer.id === m.id ? modelColor(i) + "33" : "transparent",
++                 borderWidth: peer.id === m.id ? 3 : 1,
++                 pointRadius: peer.id === m.id ? 3 : 0,
++                 fill: peer.id === m.id,
++               }})),
++             }},
++             options: {{
++               responsive: true, maintainAspectRatio: false,
++               plugins: {{ legend: {{ position: "bottom", labels: {{ boxWidth: 10 }} }} }},
++               scales: {{ r: {{
++                 min: 0, max: 100,
++                 ticks: {{ stepSize: 25, backdropColor: "transparent" }},
++                 grid: {{ color: grid }},
++                 pointLabels: {{ color: "#e8eef6", font: {{ weight: "600" }} }},
++               }} }},
++             }},
++           }});
++         }}
++       }}
++     }} catch (err) {{
++       mountError(main, err);
++     }}
++   </script>
++ </body>
++ </html>
++ """
++
++
++ def main() -> None:
++     data = json.loads(DATA.read_text(encoding="utf8"))
++     OUT_DIR.mkdir(parents=True, exist_ok=True)
++     models = {m["id"]: m for m in data["models"]}
++     # A model with only history still gets a page: it shows the labeled history
++     # block and states that it is not ranked.
++     for entry in (data.get("history") or {}).get("models", []):
++         models.setdefault(entry["id"], entry)
++     for model_id, model in models.items():
++         path = OUT_DIR / f"{model_id}.html"
++         path.write_text(
++             TEMPLATE.format(name=model["name"], id_js=json.dumps(model_id)),
++             encoding="utf8",
++         )
++         print(f"wrote {path}")
++
++
++ if __name__ == "__main__":
++     main()
++
+
+ ❯ site-tests/prose-budget.test.ts:299:60
+    297|   it("removes the radar and bar canvases while the By domain cards sta…
+    298|     const template = readFileSync(join(HARNESS, "generate-model-pages.…
+    299|     expect(template, "template holds no radar canvas").not.toContain('…
+       |                                                            ^
+    300|     expect(template, "template holds no bars canvas").not.toContain('i…
+    301|     expect(template, "template holds the By domain cards").toContain("…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/18]⎯
+
+ FAIL  site-tests/prose-budget.test.ts > removal set (FR-10 to FR-16) > stops the three pipelines from building, previewing or committing a removed page
+AssertionError: harness/cron-daily.sh: no real-work.html: expected '#!/usr/bin/env bash\n# Daily model sc…' not to contain 'real-work.html'
+
+- Expected
++ Received
+
+- real-work.html
++ #!/usr/bin/env bash
++ # Daily model schedule (track daily_model_schedule): refresh the model list,
++ # pick one model, guard each batch, and publish the site data.
++ # The selector lives in harness/daily-pick.ts. The job owns writes and publishes.
++ #
++ # The schedule uses harness/systemd/lending-desk-daily.timer with Persistent=false.
++ # The matching service is harness/systemd/lending-desk-daily.service.
++ # Do not install these units in this track.
++ # The timer runs every night at 01:00 local time. Each day is a UTC date.
++ # The job commits only docs/ and pushes main as a fast-forward (D16). A guard
++ # stop with zero runs still publishes the site data (D15).
++ # Exit codes of a live run (D19): 0 for a full day with a passed push, 3 for a
++ # skip, and 1, 2, 130, or 143 for a failure. A live run sends one line to the
++ # PM at the end of the EXIT path (D17). A dry run sends nothing.
++ #
++ # Test seams: BENCH_RUNS_ROOT, BENCH_PRICING_PATH, BENCH_DAILY_DIR,
++ # BENCH_DAILY_DATE, BENCH_DAILY_CATALOG, BENCH_DAILY_SERVED,
++ # BENCH_DAILY_PUBLISH, BENCH_DAILY_LOCK, BENCH_DAILY_QUOTA_CMD,
++ # BENCH_DAILY_BATCH, BENCH_DAILY_POST, BENCH_DAILY_SELECT,
++ # BENCH_DAILY_NOTIFY_CMD, BENCH_DAILY_PM_CONFIG, BENCH_DAILY_CGROUP_FILE, and
++ # BENCH_DAILY_NOTIFY_LIVE. BENCH_DAILY_NOTIFY_CMD names an executable. The job
++ # runs it with the notice line as its only argument. Without it, the real send
++ # runs only in the timer unit (the cgroup file holds lending-desk-daily.service)
++ # or with BENCH_DAILY_NOTIFY_LIVE=1, which marks the line HAND (D20).
++ # BENCH_DAILY_RUNNER is retired and is never started. Dry runs write no day
++ # record and make no model call.
++ set -u
++ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
++ H="$ROOT/harness"
++ # shellcheck source=opencode-host.sh
++ source "$H/opencode-host.sh"
++
++ # ---- Toolchain -----------------------------------------------------------------
++ if ! command -v node >/dev/null 2>&1 || [ "$(command -v node)" = "/snap/bin/node" ]; then
++   # shellcheck source=toolchain.sh
++   source "$H/toolchain.sh"
++ fi
++
++ echo "DAILY START $(date -Is)"
++
++ DAY="${BENCH_DAILY_DATE:-$(date -u +%F)}"
++ DAYS_DIR="${BENCH_DAILY_DIR:-$ROOT/reports/daily}"
++ RUNS_ROOT="${BENCH_RUNS_ROOT:-$ROOT/runs}"
++ PRICING="${BENCH_PRICING_PATH:-$H/go-pricing.json}"
++ LOCK="${BENCH_DAILY_LOCK:-$ROOT/.tmp/weekly-cron.lock}"
++ BATCH="${BENCH_DAILY_BATCH:-$H/batch.sh}"
++ PUBLISH="${BENCH_DAILY_PUBLISH:-1}"
++ POST="${BENCH_DAILY_POST:-1}"
++ # The daily self-check is the logic meta suite by default (spec D9), the same
++ # as cron-weekly.sh. An explicit caller value stays.
++ export BENCH_SELFCHECK="${BENCH_SELFCHECK:-logic}"
++ DRY_RUN=0
++ case " $* " in
++   *" --dry-run "*) DRY_RUN=1 ;;
++ esac
++
++ # ---- Notice state (D17, D19) -----------------------------------------------------
++ # The EXIT path reads these values and sends one line for a live run. A dry run
++ # keeps exit 0 on a skip. A live skip exits 3.
++ LAST_FAIL=""
++ SKIP_REASON=""
++ PUSH_DONE=0
++ PUSH_OLD=""
++ PUSH_NEW=""
++ PUSH_COMMITS=0
++ N_RUNS=0
++ SKIP_RC=3
++ if [ "$DRY_RUN" = "1" ]; then SKIP_RC=0; fi
++
++ # ---- Catch-up state (D22, D25, D26, D27) -----------------------------------------
++ # The D26 pick list is active only when the price table declares its minimum.
++ # Otherwise the job keeps the single-model flow and the notice fields of
++ # Phase 6, so the older tests stay byte-for-byte.
++ LIST_MODE=0
++ MODEL=""
++ NEW_FLAG="no"
++ BOARD=""
++ BOARD_NEW=0
++ DUE=0
++ LOCAL_DATE=""
++ EXCLUDED=""
++ MODELS_RAN=0
++ NOTICE_SENT=0
++ # The ingest runs at most once per live job, before the first publish commit.
++ INGEST_DONE=0
++ INGEST_PUBLISH=0
++ PUBLISH_SCAN=""
++ PUB_WT=""
++ # Only these generated paths may enter a publish commit.
++ PUBLISH_ALLOW=(
++   "docs/assets/data/benchmark.json"
++   "docs/assets/data/tracks.json"
++   "docs/assets/data/bugfix.json"
++   "docs/assets/data/real-work.json"
++   "docs/assets/data/model-guide.json"
++   "docs/assets/data/review.json"
++   "docs/index.html"
++   "docs/real-work.html"
++   "docs/review.html"
++ )
++ # The model pages docs/models/<id>.html of the ids in benchmark.json are also
++ # allowed. publication_model_page accepts them, not a list entry.
++ PUBLISH_MODEL_IDS=()
++ # The ingest-generated subset is dropped when the ingest is skipped.
++ INGEST_ALLOW=(
++   "docs/assets/data/real-work.json"
++   "docs/assets/data/model-guide.json"
++   "docs/assets/data/review.json"
++   "docs/index.html"
++   "docs/real-work.html"
++   "docs/review.html"
++ )
++ PRIVATE_DIR="${MODEL_GUIDE_PRIVATE_DIR:-$HOME/.local/share/lending-desk-bench/model-guide}"
++ LAST_START="${BENCH_DAILY_LAST_START:-20:00}"
++ MAX_MODELS="${BENCH_DAILY_MAX_MODELS:-12}"
++
++ # The publication worktree holds one commit on top of origin/main. Remove it on
++ # every exit path so a failed job leaves no branch or worktree behind.
++ publication_worktree_remove() {
++   if [ -n "$PUB_WT" ]; then
++     git -C "$ROOT" worktree remove --force "$PUB_WT" 2>/dev/null || rm -rf -- "$PUB_WT"
++     PUB_WT=""
++   fi
++ }
++
++ publication_worktree_reconcile() {
++   local line worktrees
++   if ! git -C "$ROOT" worktree prune; then
++     echo "publish: worktree prune failed" >&2
++     return 1
++   fi
++   if ! worktrees="$(git -C "$ROOT" worktree list --porcelain)"; then
++     echo "publish: worktree list failed" >&2
++     return 1
++   fi
++   while IFS= read -r line; do
++     if [ "$line" = "worktree $PUBLISH_DIR" ]; then
++       if ! git -C "$ROOT" worktree remove --force "$PUBLISH_DIR"; then
++         echo "publish: stale worktree removal failed" >&2
++         return 1
++       fi
++       break
++     fi
++   done <<< "$worktrees"
++   if { [ -e "$PUBLISH_DIR" ] || [ -L "$PUBLISH_DIR" ]; } && ! rm -rf -- "$PUBLISH_DIR"; then
++     echo "publish: stale publication directory removal failed" >&2
++     return 1
++   fi
++   return 0
++ }
++
++ # A failure line. The notice of a failed run quotes the last one.
++ daily_fail() {
++   LAST_FAIL="$1"
++   echo "DAILY FAIL $1" >&2
++ }
++
++ # The ISO week token of the day. Run ids and the selection carry this token.
++ WEEK="$(node -e '
++ const d = new Date(process.argv[1] + "T00:00:00Z");
++ if (Number.isNaN(d.getTime())) process.exit(1);
++ const day = d.getUTCDay() || 7;
++ d.setUTCDate(d.getUTCDate() + 4 - day);
++ const start = new Date(Date.UTC(d.getUTCFullYear(), 0, 1));
++ const week = Math.ceil(((d.getTime() - start.getTime()) / 86400000 + 1) / 7);
++ process.stdout.write(d.getUTCFullYear() + "w" + String(week).padStart(2, "0"));
++ ' "$DAY")" || {
++   daily_fail "toolchain: invalid date $DAY"
++   exit 2
++ }
++ export WEEK
++
++ TMP_DIR="$ROOT/.tmp"
++ mkdir -p "$TMP_DIR"
++ PUBLISH_DIR="$TMP_DIR/daily-publication"
++ PUBLISH_DIFF="$TMP_DIR/daily-publish-diff-$$"
++ PICK_OUT="$TMP_DIR/daily-pick-$$"
++ RUNLIST_OUT="$TMP_DIR/daily-runlist-$$"
++ CATALOG_TMP="$TMP_DIR/daily-catalog-$$"
++ SERVED_TMP="$TMP_DIR/daily-served-$$"
++ MSG_FILE="$TMP_DIR/daily-commit-msg-$$"
++ RECORD_TMP="$DAYS_DIR/.daily-record-$$"
++ SELFCHECK_MARKER="$TMP_DIR/selfcheck-pass-$WEEK-$$"
++
++ # The notice of D17. A live run sends one line: PUBLISH for exit 0 after a
++ # push, SKIP for exit 3, and FAIL for every other non-zero exit. The line holds
++ # only the labels of this job, never a credential or command output. A failed
++ # send prints a short reason and never changes the exit status. The gate of D20
++ # comes before the real send: the seam first, then the VITEST rule, then the
++ # timer unit or the live flag.
++ daily_notify() {
++   local rc="$1" line="" reason="" rows="$N_RUNS" pm="" pm_config="" cgroup_file="" send_rc=0 fields=""
++   if [ "$DRY_RUN" = "1" ]; then return 0; fi
++   if [ "$NOTICE_SENT" = "1" ]; then return 0; fi
++   # D25: the PUBLISH and SKIP lines end with the model, the new flag, the board
++   # length read again after the export, and the due count. The FAIL line ends
++   # with the model. The list mode appends them; Phase 6 lines stay as they were.
++   if [ "$LIST_MODE" = "1" ]; then
++     BOARD_NEW="$(board_count "$BOARD")"
++     fields=" model=${MODEL:-none} new=$NEW_FLAG board=$BOARD_NEW due=$DUE"
++   fi
++   if [ "$rc" -eq 0 ] && [ "$PUSH_DONE" = "1" ]; then
++     line="lending-desk-daily PUBLISH $DAY $PUSH_NEW range=$PUSH_OLD..$PUSH_NEW commits=$PUSH_COMMITS rows=$rows$fields"
++   elif [ "$rc" -eq 3 ] && [ -n "$SKIP_REASON" ]; then
++     if [ "$PUSH_DONE" = "1" ]; then
++       line="lending-desk-daily SKIP $DAY exit=3: $SKIP_REASON; publish=$PUSH_NEW range=$PUSH_OLD..$PUSH_NEW commits=$PUSH_COMMITS rows=$rows$fields"
++     else
++       line="lending-desk-daily SKIP $DAY exit=3: $SKIP_REASON; publish=none rows=$rows$fields"
++     fi
++   elif [ "$rc" -ne 0 ]; then
++     reason="${LAST_FAIL:-no DAILY FAIL line}"
++     if [ "$LIST_MODE" = "1" ]; then
++       line="lending-desk-daily FAIL $DAY exit=$rc: ${reason:0:150} log=reports/cron-daily.log model=${MODEL:-none}"
++     else
++       line="lending-desk-daily FAIL $DAY exit=$rc: ${reason:0:150} log=reports/cron-daily.log"
++     fi
++   else
++     return 0
++   fi
++   line="${line:0:300}"
++   if [ -n "${BENCH_DAILY_NOTIFY_CMD:-}" ]; then
++     echo "DAILY NOTIFY $line"
++     "$BENCH_DAILY_NOTIFY_CMD" "$line" >/dev/null 2>&1 || send_rc=$?
++     if [ "$send_rc" -ne 0 ]; then echo "DAILY NOTIFY failed: the notice command exited $send_rc"; fi
++     return 0
++   fi
++   if [ -n "${VITEST:-}" ]; then
++     echo "DAILY NOTIFY skipped: test"
++     return 0
++   fi
++   # The real send needs the timer unit or the live flag (D20). An agent shell
++   # inherits INVOCATION_ID, so only the cgroup shows the timer unit. A line
++   # that the live flag sends from outside the unit says HAND.
++   cgroup_file="${BENCH_DAILY_CGROUP_FILE:-/proc/self/cgroup}"
++   if [ -f "$cgroup_file" ] && grep -qF "/lending-desk-daily.service" "$cgroup_file" 2>/dev/null; then
++     :
++   elif [ "${BENCH_DAILY_NOTIFY_LIVE:-}" = "1" ]; then
++     line="lending-desk-daily HAND ${line#lending-desk-daily }"
++     line="${line:0:300}"
++   else
++     echo "DAILY NOTIFY skipped: not the timer unit"
++     return 0
++   fi
++   echo "DAILY NOTIFY $line"
++   pm_config="${BENCH_DAILY_PM_CONFIG:-$HOME/.config/ra-slots/config.json}"
++   if [ ! -f "$pm_config" ]; then
++     echo "DAILY NOTIFY failed: no PM config file"
++     return 0
++   fi
++   pm="$(node -e '
++ try {
++   const c = JSON.parse(require("node:fs").readFileSync(process.argv[1], "utf8"));
++   if (typeof c.pmSession === "string") process.stdout.write(c.pmSession);
++ } catch {}
++ ' "$pm_config" 2>/dev/null)"
++   if [ -z "$pm" ]; then
++     echo "DAILY NOTIFY failed: no pmSession in the PM config"
++     return 0
++   fi
++   timeout 30 openchamber session send --session "$pm" --dir /home/daniebo/Desktop/advantage-pr --prompt "$line" >/dev/null 2>&1 || send_rc=$?
++   if [ "$send_rc" -eq 124 ]; then
++     echo "DAILY NOTIFY failed: the send timed out"
++   elif [ "$send_rc" -ne 0 ]; then
++     echo "DAILY NOTIFY failed: openchamber exited $send_rc"
++   fi
++   return 0
++ }
++
++ # The EXIT path. The notice goes last, after the OpenCode job folder cleanup,
++ # so a signal stop sends its line too.
++ daily_exit() {
++   local rc=$?
++   rm -f "$PICK_OUT" "$RUNLIST_OUT" "$CATALOG_TMP" "$SERVED_TMP" "$MSG_FILE" "$RECORD_TMP" "$SELFCHECK_MARKER" "$PUBLISH_DIFF" 2>/dev/null
++   rm -rf "$PUBLISH_SCAN"
++   publication_worktree_remove
++   opencode_host_cleanup
++   daily_notify "$rc"
++ }
++ trap daily_exit EXIT
++
++ # The publication starts on a detached worktree of origin/main. Local history,
++ # local commits and other staged files never enter the outgoing range.
++ publication_worktree_add() {
++   local base="$1"
++   PUB_WT="$PUBLISH_DIR"
++   git worktree add -q --detach "$PUB_WT" "$base"
++ }
++
++ # Copy only the allowlisted generated files into the worktree, then stage them.
++ publication_build() {
++   local base="$1" rel dest
++   if ! git -C "$PUB_WT" reset -q --hard "$base"; then return 1; fi
++   for rel in "${PUBLISH_PATHS[@]}"; do
++     # A path that does not exist in the work tree is not a publish candidate.
++     if [ ! -f "$ROOT/$rel" ]; then continue; fi
++     dest="$PUB_WT/$rel"
++     if ! mkdir -p "${dest%/*}"; then return 1; fi
++     if ! cp -- "$ROOT/$rel" "$dest"; then return 1; fi
++   done
++   git -C "$PUB_WT" add -- "${PUBLISH_PATHS[@]}"
++ }
++
++ publication_diff_paths() {
++   local base="$1" commit="$2"
++   if ! git -C "$PUB_WT" diff --no-renames "$base".."$commit" --name-only -z > "$PUBLISH_DIFF"; then
++     echo "publish: outgoing diff failed" >&2
++     return 1
++   fi
++   return 0
++ }
++
++ publication_load_paths() {
++   local size nul
++   PUBLISH_PATHS_LIST=()
++   if ! size=$(wc -c < "$PUBLISH_DIFF"); then return 1; fi
++   if ! mapfile -d '' -t PUBLISH_PATHS_LIST < "$PUBLISH_DIFF"; then return 1; fi
++   if ! nul=$(tr -cd '\0' < "$PUBLISH_DIFF" | wc -c); then return 1; fi
++   if [ "$nul" -ne "${#PUBLISH_PATHS_LIST[@]}" ]; then return 1; fi
++   return 0
++ }
++
++ # Print the model ids of a benchmark.json on stdin, one id for each line: the
++ # board ids in "models" and the history ids in "history.models". These are the
++ # ids that harness/generate-model-pages.py writes a page for. An id with a
++ # parent step, a slash, or a first dot is not printed. A bad document exits 1.
++ publication_model_ids() {
++   node -e '
++ const fs = require("node:fs");
++ let data;
++ try { data = JSON.parse(fs.readFileSync(0, "utf8")); } catch { process.exit(1); }
++ if (data === null || typeof data !== "object" || !Array.isArray(data.models)) process.exit(1);
++ const history = data.history && Array.isArray(data.history.models) ? data.history.models : [];
++ const safe = /^[A-Za-z0-9_-][A-Za-z0-9._-]*$/;
++ const seen = new Set();
++ for (const entry of [...data.models, ...history]) {
++   const id = entry && entry.id;
++   if (typeof id !== "string" || !safe.test(id) || id.includes("..") || seen.has(id)) continue;
++   seen.add(id);
++   console.log(id);
++ }
++ '
++ }
++
++ # Load PUBLISH_MODEL_IDS from a benchmark.json on stdin. A bad document leaves
++ # the list empty and returns 1.
++ publication_load_model_ids() {
++   local out
++   PUBLISH_MODEL_IDS=()
++   if ! out="$(publication_model_ids)"; then return 1; fi
++   if [ -n "$out" ]; then mapfile -t PUBLISH_MODEL_IDS <<< "$out"; fi
++   return 0
++ }
++
++ # True for the page docs/models/<id>.html of an id in PUBLISH_MODEL_IDS. The
++ # id is one path segment of letters, digits, dot, dash, and underscore. It
++ # has no parent step and no first dot.
++ publication_model_page() {
++   local path="$1" id
++   case "$path" in
++     *..*) return 1 ;;
++   esac
++   if ! [[ "$path" =~ ^docs/models/([A-Za-z0-9_-][A-Za-z0-9._-]*)\.html$ ]]; then return 1; fi
++   for id in "${PUBLISH_MODEL_IDS[@]}"; do
++     if [ "$id" = "${BASH_REMATCH[1]}" ]; then return 0; fi
++   done
++   return 1
++ }
++
++ # Print the paths of one publish, one path for each line. The benchmark paths
++ # stay in the set when the ingest is skipped: the daily job rebuilds the bugfix
++ # data and the model pages. The ingest paths join only when INGEST_PUBLISH is 1.
++ # An argument of 0 or 1 replaces INGEST_PUBLISH. Run it in the repository root.
++ publication_path_set() {
++   local with_ingest="${1:-$INGEST_PUBLISH}" rel ing drop page id
++   for rel in "${PUBLISH_ALLOW[@]}"; do
++     drop=0
++     for ing in "${INGEST_ALLOW[@]}"; do
++       if [ "$rel" = "$ing" ]; then drop=1; break; fi
++     done
++     if [ "$drop" -eq 0 ] && [ -e "$rel" ]; then printf '%s\n' "$rel"; fi
++   done
++   # Only the generated pages: one for each board id and each history id. A
++   # page that is missing here stays as it is on origin/main.
++   if [ -r docs/assets/data/benchmark.json ] && publication_load_model_ids < docs/assets/data/benchmark.json; then
++     for id in "${PUBLISH_MODEL_IDS[@]}"; do
++       page="docs/models/$id.html"
++       if [ -f "$page" ] && publication_model_page "$page"; then printf '%s\n' "$page"; fi
++     done
++   else
++     PUBLISH_MODEL_IDS=()
++     echo "publish: no model page: docs/assets/data/benchmark.json is missing or unreadable" >&2
++   fi
++   if [ "$with_ingest" -eq 1 ]; then
++     for rel in "${INGEST_ALLOW[@]}"; do
++       if [ -e "$rel" ]; then printf '%s\n' "$rel"; fi
++     done
++   fi
++ }
++
++ # True when every changed path of the one outgoing commit is allowlisted.
++ publication_paths_allowed() {
++   local base="$1" commit="$2" path allow ids=0
++   if ! publication_diff_paths "$base" "$commit"; then return 1; fi
++   if ! publication_load_paths; then
++     echo "publish: path list read failed" >&2
++     return 1
++   fi
++   PUBLISH_MODEL_IDS=()
++   for path in "${PUBLISH_PATHS_LIST[@]}"; do
++     [ -z "$path" ] && continue
++     # A model page needs an id of the benchmark data in the same commit.
++     if [ "${path#docs/models/}" != "$path" ]; then
++       if [ "$ids" -eq 0 ]; then
++         ids=2
++         if publication_load_model_ids < <(git -C "$PUB_WT" show "$commit:docs/assets/data/benchmark.json" 2>/dev/null); then
++           ids=1
++         else
++           echo "publish: model ids unreadable in the benchmark data of $commit" >&2
++         fi
++       fi
++       if [ "$ids" -eq 1 ] && publication_model_page "$path"; then continue; fi
++     fi
++     for allow in "${PUBLISH_ALLOW[@]}"; do
++       if [ "$path" = "$allow" ]; then continue 2; fi
++     done
++     echo "publish: path outside the allowlist: $path" >&2
++     return 1
++   done
++   return 0
++ }
++
++ # Build one candidate folder from the complete outgoing diff. The throwaway
++ # branch holds one commit, so this set is the staged diff and the full outgoing
++ # range from origin/main. Every changed path and its full content are scanned.
++ publication_candidate() {
++   local base="$1" commit="$2" path
++   if ! publication_diff_paths "$base" "$commit"; then return 1; fi
++   if ! publication_load_paths; then
++     echo "publish: path list read failed" >&2
++     return 1
++   fi
++   if ! rm -rf "$PUBLISH_SCAN"; then return 1; fi
++   if ! PUBLISH_SCAN="$(mktemp -d "$TMP_DIR/daily-publish-scan-XXXXXX")"; then return 1; fi
++   for path in "${PUBLISH_PATHS_LIST[@]}"; do
++     [ -z "$path" ] && continue
++     if ! mkdir -p "$PUBLISH_SCAN/${path%/*}"; then return 1; fi
++     if ! git -C "$PUB_WT" show "$commit:$path" > "$PUBLISH_SCAN/$path"; then
++       echo "publish: candidate blob failed: $path" >&2
++       return 1
++     fi
++   done
++   return 0
++ }
++
++ # Scan the complete candidate before the push. A missing tool refuses the push.
++ publication_scan() {
++   local base="$1" commit="$2" out rc first
++   if ! publication_candidate "$base" "$commit"; then return 1; fi
++   if [ ! -f "$H/model-guide/leak-check.ts" ]; then
++     echo "publish: leak check unavailable" >&2
++     return 1
++   fi
++   out="$(cd "$H" && npx tsx model-guide/leak-check.ts \
++     --private "$PRIVATE_DIR" --repo "$PUBLISH_SCAN" 2>/dev/null)"
++   rc=$?
++   if [ "$rc" -ne 0 ]; then
++     first="${out%%$'\n'*}"
++     echo "publish: leak ${first##*: }" >&2
++     return 3
++   fi
++   return 0
++ }
++
++ # Stage the allowlisted files, commit them, and check the complete outgoing
++ # range. Exit 2 means no generated file changed; exit 3 means a leak; exit 1
++ # means a failed check.
++ publication_prepare() {
++   local rc
++   if ! publication_build "$PUBLISH_BASE"; then return 1; fi
++   git -C "$PUB_WT" diff --cached --quiet -- "${PUBLISH_PATHS[@]}"
++   rc=$?
++   if [ "$rc" -eq 0 ]; then return 2; fi
++   if [ "$rc" -ne 1 ]; then return 1; fi
++   if ! git -C "$PUB_WT" commit -q -F "$MSG_FILE" -- "${PUBLISH_PATHS[@]}"; then
++     return 1
++   fi
++   if ! DOCS_SHA="$(git -C "$PUB_WT" rev-parse HEAD)"; then return 1; fi
++   publication_paths_allowed "$PUBLISH_BASE" "$DOCS_SHA"
++   rc=$?
++   if [ "$rc" -ne 0 ]; then return "$rc"; fi
++   publication_scan "$PUBLISH_BASE" "$DOCS_SHA"
++   rc=$?
++   if [ "$rc" -ne 0 ]; then return "$rc"; fi
++   return 0
++ }
++
++ publish_none_exit() {
++   echo "DAILY PUBLISH none"
++   if [ -z "$SKIP_REASON" ]; then SKIP_REASON="no docs change"; fi
++   if [ "$LIST_MODE" = "1" ]; then send_notice 3; fi
++   echo "DAILY END $(date -Is)"
++   exit 3
++ }
++
++ # ---- Night rule helpers (D22, D26) ----------------------------------------------
++ # The board length: the length of `models` in the board file. A missing board
++ # counts as zero, as does a board without a models array.
++ board_count() {
++   node -e '
++ const fs = require("node:fs");
++ try {
++   const b = JSON.parse(fs.readFileSync(process.argv[1], "utf8"));
++   const models = Array.isArray(b && b.models) ? b.models : [];
++   process.stdout.write(String(models.length));
++ } catch { process.stdout.write("0"); }
++ ' "$1"
++ }
++
++ # The local date at job start, and whether it is a Wednesday or a Sunday.
++ run_day_of() {
++   node -e '
++ const d = new Date(process.argv[1] + "T00:00:00Z");
++ if (Number.isNaN(d.getTime())) process.exit(1);
++ const day = d.getUTCDay();
++ process.stdout.write(day === 0 || day === 3 ? "yes" : "no");
++ ' "$1"
++ }
++
++ # DUE = 4 plus the number of Wednesdays and Sundays after 2026-10-25, up to and
++ # including the local date.
++ due_count() {
++   node -e '
++ const fs = require("node:fs");
++ const end = new Date(process.argv[1] + "T00:00:00Z");
++ if (Number.isNaN(end.getTime())) process.exit(1);
++ const day = new Date(Date.UTC(2026, 9, 25));
++ let count = 0;
++ for (;;) {
++   day.setUTCDate(day.getUTCDate() + 1);
++   if (day > end) break;
++   const weekday = day.getUTCDay();
++   if (weekday === 0 || weekday === 3) count += 1;
++ }
++ process.stdout.write(String(4 + count));
++ ' "$1"
++ }
++
++ # D26: a model is on the pick list when `requests_unlimited` is true or
++ # `requests_per_month` is more than the table minimum, and it holds no
++ # `superseded_by`.
++ model_on_list() {
++   node -e '
++ const fs = require("node:fs");
++ const p = JSON.parse(fs.readFileSync(process.argv[1], "utf8"));
++ const spec = (p.models || {})[process.argv[2]];
++ if (!spec || typeof spec !== "object") process.exit(1);
++ if (spec.superseded_by) process.exit(1);
++ if (spec.requests_unlimited === true) process.exit(0);
++ const min = p.pick_min_requests_per_month;
++ const rpm = spec.requests_per_month;
++ process.exit(typeof min === "number" && Number.isFinite(min) && typeof rpm === "number" && rpm > min ? 0 : 1);
++ ' "$PRICING" "$1"
++ }
++
++ # One notice per model cycle (D27). The send consumes the notice state, so the
++ # EXIT path does not repeat the line of a finished model.
++ send_notice() {
++   local rc="$1"
++   NOTICE_SENT=0
++   daily_notify "$rc"
++   NOTICE_SENT=1
++   PUSH_DONE=0
++   PUSH_OLD=""
++   PUSH_NEW=""
++   PUSH_COMMITS=0
++   N_RUNS=0
++   SKIP_REASON=""
++   LAST_FAIL=""
++ }
++
++ # The model cycle ended. A MAX_MODELS stop ends the job with the D27 line.
++ after_model() {
++   MODELS_RAN=$((MODELS_RAN + 1))
++   if [ -n "$MODEL" ]; then EXCLUDED="${EXCLUDED:+$EXCLUDED,}$MODEL"; fi
++   if [ "$LIST_MODE" = "1" ] && [ "$MODELS_RAN" -ge "$MAX_MODELS" ]; then
++     echo "DAILY STOP max-models $MODELS_RAN"
++     echo "DAILY END $(date -Is)"
++     exit 0
++   fi
++ }
++
++ # No new list model is left. The first cycle is the pinned skip; a later cycle
++ # is the D27 caught-up stop. The Phase 6 text keeps the older reason.
++ no_model_end() {
++   if [ "$MODELS_RAN" -eq 0 ]; then
++     if [ "$LIST_MODE" = "1" ]; then
++       echo "DAILY SKIP no high-use model"
++       SKIP_REASON="no high-use model"
++     else
++       echo "DAILY SKIP no eligible model"
++       SKIP_REASON="no eligible model"
++     fi
++     echo "DAILY PUBLISH none"
++     echo "DAILY END $(date -Is)"
++     exit "$SKIP_RC"
++   fi
++   echo "DAILY STOP caught up"
++   echo "DAILY END $(date -Is)"
++   exit 0
++ }
++
++ # ---- Lock ----------------------------------------------------------------------
++ # The exclusive lock prevents overlap with weekly and daily jobs.
++ mkdir -p "$(dirname "$LOCK")"
++ exec 9>"$LOCK"
++ if ! flock -n 9; then
++   echo "DAILY SKIP lock held"
++   echo "DAILY END $(date -Is)"
++   SKIP_REASON="lock held"
++   exit "$SKIP_RC"
++ fi
++
++ if [ "$DRY_RUN" != "1" ] && [ "$PUBLISH" != "0" ]; then
++   if ! publication_worktree_reconcile; then
++     daily_fail "publish: stale worktree reconciliation failed"
++     echo "DAILY END $(date -Is)"
++     exit 1
++   fi
++ fi
++
++ # ---- Unit start gate (D28) ------------------------------------------------------
++ # A Lending batch unit starts only when MemAvailable is over the start limit.
++ # The D9 lock above already gives one cron-daily.sh at a time for every unit
++ # name of the class, so D28 adds only the memory gate. A low value waits, then
++ # skips the day. A failed read fails the job (NFR-4).
++ mem_available_mb() {
++   local kb
++   kb="$(awk '/^MemAvailable:/ {print $2; exit}' "$1" 2>/dev/null)"
++   [[ "$kb" =~ ^[0-9]+$ ]] || return 1
++   echo $(( kb / 1024 ))
++ }
++ MEMINFO="${BENCH_MEMINFO:-/proc/meminfo}"
++ MEM_START_MB="${BENCH_DAILY_MEM_START_MB:-8000}"
++ MEM_POLL_S="${BENCH_MEM_POLL_S:-60}"
++ MEM_WAIT_S="${BENCH_MEM_WAIT_S:-1200}"
++ if ! MEM_MB="$(mem_available_mb "$MEMINFO")"; then
++   daily_fail "memory: $MEMINFO has no readable MemAvailable"
++   echo "DAILY END $(date -Is)"
++   exit 1
++ fi
++ if [ "$MEM_MB" -le "$MEM_START_MB" ]; then
++   MEM_WAITED=0
++   while [ "$MEM_WAITED" -lt "$MEM_WAIT_S" ]; do
++     sleep "$MEM_POLL_S"
++     MEM_WAITED=$((MEM_WAITED + MEM_POLL_S))
++     if ! MEM_MB="$(mem_available_mb "$MEMINFO")"; then break; fi
++     if [ "$MEM_MB" -gt "$MEM_START_MB" ]; then break; fi
++   done
++   if [ "$MEM_MB" -le "$MEM_START_MB" ]; then
++     echo "DAILY SKIP memory: MemAvailable $MEM_MB MB at or under $MEM_START_MB MB"
++     echo "DAILY END $(date -Is)"
++     SKIP_REASON="memory: MemAvailable $MEM_MB MB at or under $MEM_START_MB MB"
++     exit "$SKIP_RC"
++   fi
++ fi
++
++ # ---- OpenCode host isolation (spec D1, D6, D8) ---------------------------------
++ # This job owns one OpenCode job folder. The line below is the spec D8 line; a
++ # dry run prints it too. The traps of spec D6 make the EXIT trap run on signals.
++ if ! opencode_host_begin daily; then
++   daily_fail "opencode-home: the OpenCode job folder could not be made"
++   exit 1
++ fi
++ echo "DAILY OPENCODE_HOME $BENCH_OPENCODE_HOME"
++ trap 'exit 130' INT
++ trap 'exit 143' TERM
++
++ # ---- Day record check ----------------------------------------------------------
++ RECORD="$DAYS_DIR/$DAY.json"
++ if [ -f "$RECORD" ]; then
++   if ! node -e '
++ const r = JSON.parse(require("node:fs").readFileSync(process.argv[1], "utf8"));
++ if (typeof r.date !== "string" || !Array.isArray(r.run_ids)) process.exit(1);
++ ' "$RECORD"; then
++     daily_fail "record: $RECORD is not a valid day record"
++     exit 2
++   fi
++ fi
++
++ # ---- Night rule, heavy path, and pick list mode (D21, D22, D24, D26) ------------
++ # The catch-up line comes before any catalog fetch (D22). The REST lines of the
++ # older text are retired by D27: the job runs the loop on every night.
++ LOCAL_DATE="${BENCH_DAILY_LOCAL_DATE:-$(date +%F)}"
++ if ! RUN_DAY="$(run_day_of "$LOCAL_DATE")"; then
++   daily_fail "date: invalid local date $LOCAL_DATE"
++   exit 2
++ fi
++ BOARD="${BENCH_DAILY_BOARD:-$ROOT/docs/assets/data/benchmark.json}"
++ BOARD_N="$(board_count "$BOARD")"
++ if ! DUE="$(due_count "$LOCAL_DATE")"; then
++   daily_fail "date: invalid local date $LOCAL_DATE"
++   exit 2
++ fi
++ echo "DAILY CATCHUP local=$LOCAL_DATE run_day=$RUN_DAY board=$BOARD_N due=$DUE"
++
++ # D24: BENCH_DAILY_HEAVY names the selected path; VITEST selects an empty path;
++ # otherwise the production path. The job prints the selection once and passes
++ # both variables to every batch.
++ if [ -n "${BENCH_DAILY_HEAVY:-}" ]; then
++   HEAVY="$BENCH_DAILY_HEAVY"
++ elif [ -n "${VITEST:-}" ]; then
++   HEAVY=""
++ else
++   HEAVY="/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh"
++ fi
++ export BENCH_HEAVY="$HEAVY"
++ export BENCH_MEM_FLOOR_MB=1500
++ if [ -n "$HEAVY" ]; then
++   echo "DAILY HEAVY $HEAVY"
++ else
++   echo "DAILY HEAVY skipped: test"
++ fi
++
++ # D26: the pick list is active only when the price table declares its minimum.
++ if node -e '
++ const p = JSON.parse(require("node:fs").readFileSync(process.argv[1], "utf8"));
++ const min = p.pick_min_requests_per_month;
++ process.exit(typeof min === "number" && Number.isFinite(min) ? 0 : 1);
++ ' "$PRICING" 2>/dev/null; then
++   LIST_MODE=1
++ fi
++
++ # ---- Public catalog fetch (FR-1, D8) -------------------------------------------
++ # One unauthenticated request writes the snapshot envelope {url, fetched_at,
++ # sha256, raw_body} to the week file. A failed fetch keeps the prior file.
++ CATALOG="${BENCH_DAILY_CATALOG:-}"
++ if [ -z "$CATALOG" ]; then
++   CATALOG_PATH="$ROOT/reports/go-public-catalog-$WEEK.json"
++   if ! "$H/node_modules/.bin/tsx" "$H/go-catalog.ts" public-list --output "$CATALOG_PATH" || [ ! -s "$CATALOG_PATH" ]; then
++     daily_fail "catalog: the public catalog fetch failed"
++     exit 1
++   fi
++   CATALOG="$CATALOG_PATH"
++ elif [ ! -s "$CATALOG" ] || ! node -e '
++ const c = JSON.parse(require("node:fs").readFileSync(process.argv[1], "utf8"));
++ if (typeof c !== "object" || c === null || typeof c.raw_body !== "string") process.exit(1);
++ const body = JSON.parse(c.raw_body);
++ if (!Array.isArray(body.data) || !body.data.some(row => row && row.type === "chat" && typeof row.id === "string")) process.exit(1);
++ ' "$CATALOG"; then
++   daily_fail "catalog: $CATALOG is empty, not JSON, or holds no chat models"
++   exit 1
++ fi
++
++ # ---- Served list ---------------------------------------------------------------
++ SERVED="${BENCH_DAILY_SERVED:-}"
++ if [ -z "$SERVED" ]; then
++   SERVED_PATH="$ROOT/reports/go-served-$WEEK.txt"
++   if ! "$H/opencode-credential.sh" seed; then
++     daily_fail "served: the Console credential seed failed"
++     exit 1
++   fi
++   # D15/FR-11: retry the served list, the same rule as batch.sh — up to 3
++   # calls in total, 5 s apart, while a call exits non-zero or writes an empty
++   # list. A non-empty list stops the retry at once.
++   served_ok=""
++   for attempt in 1 2 3; do
++     if opencode_host_run models --standalone > "$SERVED_TMP" && [ -s "$SERVED_TMP" ]; then
++       served_ok=1
++       break
++     fi
++     [ "$attempt" -lt 3 ] && sleep 5
++   done
++   if [ "$served_ok" != "1" ]; then
++     daily_fail "served: opencode models failed"
++     exit 1
++   fi
++   mv "$SERVED_TMP" "$SERVED_PATH"
++   SERVED="$SERVED_PATH"
++ elif [ ! -s "$SERVED" ]; then
++   daily_fail "served: $SERVED is empty"
++   exit 1
++ fi
++
++ # ---- Selection -----------------------------------------------------------------
++ # A selector seam supports exit-code tests. Production uses daily-pick.ts. The
++ # job always passes the board file (D23), and the tried models as the exclude
++ # list of D26.
++ select_model() {
++   SELECT_RC=0
++   local pick_args=(--public-catalog "$CATALOG" --served "$SERVED" --date "$DAY"
++     --runs-root "$RUNS_ROOT" --pricing "$PRICING" --day-dir "$DAYS_DIR")
++   if [ -n "$BOARD" ]; then pick_args+=(--board "$BOARD"); fi
++   if [ -n "$EXCLUDED" ]; then pick_args+=(--exclude "$EXCLUDED"); fi
++   if [ -n "${BENCH_DAILY_SELECT:-}" ]; then
++     "$BENCH_DAILY_SELECT" "${pick_args[@]}" > "$PICK_OUT" || SELECT_RC=$?
++   else
++     "$H/node_modules/.bin/tsx" "$H/daily-pick.ts" "${pick_args[@]}" > "$PICK_OUT" || SELECT_RC=$?
++   fi
++ }
++
++ # ---- Go quota guard (D12) -------------------------------------------------------
++ # Read from the seam or from the OpenChamber local endpoint. A live read uses
++ # only the first instance port and only GET /api/quota/opencode-go.
++ guard_read() {
++   local raw="" rc=0 port="" parse="" weekly_state="" weekly_value="" monthly_state="" monthly_value="" comparison="" comparison_rc=0
++   if [ -n "${BENCH_DAILY_QUOTA_CMD:-}" ]; then
++     raw="$("$BENCH_DAILY_QUOTA_CMD")" || rc=$?
++   else
++     local status=""
++     status="$(timeout 10s openchamber status --json)" || rc=$?
++     if [ "$rc" -eq 0 ]; then
++       port="$(printf '%s' "$status" | node -e '
++ let s = ""; process.stdin.on("data", c => s += c); process.stdin.on("end", () => {
++   try {
++     const x = JSON.parse(s);
++     const p = x.instances?.[0]?.port;
++     if ((typeof p === "number" && Number.isInteger(p) && p > 0 && p < 65536)
++       || (typeof p === "string" && /^[0-9]+$/.test(p) && Number(p) > 0 && Number(p) < 65536)) process.stdout.write(String(p));
++   } catch {}
++ });
++ ')"
++       if [ -z "$port" ]; then rc=1; else
++         raw="$(curl --max-time 10 --noproxy '*' -fsS "http://127.0.0.1:$port/api/quota/opencode-go")" || rc=$?
++       fi
++     fi
++   fi
++   if [ "$rc" -ne 0 ] || [ -z "${raw//[[:space:]]/}" ]; then
++     echo "DAILY SKIP go-guard: read failed"
++     GUARD_STOP="read failed"
++     return 1
++   fi
++   parse="$(printf '%s' "$raw" | node -e '
++ let s = ""; process.stdin.on("data", c => s += c); process.stdin.on("end", () => {
++   try {
++     const x = JSON.parse(s);
++     const w = x?.usage?.windows?.weekly;
++     const m = x?.usage?.windows?.monthly;
++     const state = value => {
++       if (!value || !Object.prototype.hasOwnProperty.call(value, "usedPercent") || value.usedPercent === null) return ["missing", ""];
++       if (typeof value.usedPercent !== "number" || !Number.isFinite(value.usedPercent)) return ["invalid", ""];
++       return ["valid", JSON.stringify(value.usedPercent)];
++     };
++     const [ws, wv] = state(w);
++     const [ms, mv] = state(m);
++     process.stdout.write([ws, wv, ms, mv].join("\t"));
++   } catch { process.stdout.write("read-failed"); }
++ });
++ ')" || parse="read-failed"
++   case "$parse" in
++     read-failed)
++       echo "DAILY SKIP go-guard: read failed"
++       GUARD_STOP="read failed"
++       return 1
++       ;;
++   esac
++   IFS=$'\t' read -r weekly_state weekly_value monthly_state monthly_value <<< "$parse"
++   case "$weekly_state" in
++     missing)
++       echo "DAILY SKIP go-guard: missing field"
++       GUARD_STOP="missing field"
++       return 1
++       ;;
++     invalid)
++       echo "DAILY SKIP go-guard: not a number"
++       GUARD_STOP="not a number"
++       return 1
++       ;;
++     valid) ;;
++     *)
++       echo "DAILY SKIP go-guard: read failed"
++       GUARD_STOP="read failed"
++       return 1
++       ;;
++   esac
++   comparison_rc=0
++   comparison="$(DAILY_GUARD_VALUE="$weekly_value" node -e '
++ const n = Number(process.env.DAILY_GUARD_VALUE);
++ if (!Number.isFinite(n)) process.exit(88);
++ if (n < 0) { process.stdout.write("below-zero"); process.exit(1); }
++ if (n > 80) { process.stdout.write("above-80"); process.exit(2); }
++ process.stdout.write("within");
++ ' )" || comparison_rc=$?
++   if [ "$comparison_rc" -eq 1 ] && [ "$comparison" = "below-zero" ]; then
++     echo "DAILY SKIP go-guard: weekly value $weekly_value is below 0"
++     GUARD_STOP="weekly value $weekly_value is below 0"
++     return 1
++   fi
++   if [ "$comparison_rc" -eq 2 ] && [ "$comparison" = "above-80" ]; then
++     echo "DAILY SKIP go-guard: weekly used $weekly_value percent"
++     GUARD_STOP="weekly used $weekly_value percent"
++     return 1
++   fi
++   if [ "$comparison_rc" -ne 0 ] || [ "$comparison" != "within" ]; then
++     echo "DAILY SKIP go-guard: read failed"
++     GUARD_STOP="read failed"
++     return 1
++   fi
++   case "$monthly_state" in
++     missing)
++       echo "DAILY SKIP go-guard: monthly missing field"
++       GUARD_STOP="monthly missing field"
++       return 1
++       ;;
++     invalid)
++       echo "DAILY SKIP go-guard: monthly not a number"
++       GUARD_STOP="monthly not a number"
++       return 1
++       ;;
++     valid) ;;
++     *)
++       echo "DAILY SKIP go-guard: read failed"
++       GUARD_STOP="read failed"
++       return 1
++       ;;
++   esac
++   # D18, amended on 2026-11-15: the monthly stop is "at or above 100".
++   comparison_rc=0
++   comparison="$(DAILY_GUARD_VALUE="$monthly_value" node -e '
++ const n = Number(process.env.DAILY_GUARD_VALUE);
++ if (!Number.isFinite(n)) process.exit(88);
++ if (n < 0) { process.stdout.write("below-zero"); process.exit(1); }
++ if (n >= 100) { process.stdout.write("at-or-above-100"); process.exit(2); }
++ process.stdout.write("within");
++ ' )" || comparison_rc=$?
++   if [ "$comparison_rc" -eq 1 ] && [ "$comparison" = "below-zero" ]; then
++     echo "DAILY SKIP go-guard: monthly value $monthly_value is below 0"
++     GUARD_STOP="monthly value $monthly_value is below 0"
++     return 1
++   fi
++   if [ "$comparison_rc" -eq 2 ] && [ "$comparison" = "at-or-above-100" ]; then
++     echo "DAILY SKIP go-guard: monthly used $monthly_value percent"
++     GUARD_STOP="monthly used $monthly_value percent"
++     return 1
++   fi
++   if [ "$comparison_rc" -ne 0 ] || [ "$comparison" != "within" ]; then
++     echo "DAILY SKIP go-guard: read failed"
++     GUARD_STOP="read failed"
++     return 1
++   fi
++   echo "DAILY GO-GUARD weekly=$weekly_value monthly=$monthly_value"
++   return 0
++ }
++
++ # ---- The catch-up loop (D22, D26, D27) -------------------------------------------
++ # One job run repeats the model cycle while a new list model exists, the guard
++ # passes before the model, the local time is before the last start, and fewer
++ # than the maximum number of models ran.
++ while :; do
++   select_model
++   if [ "$SELECT_RC" -eq 3 ]; then
++     no_model_end
++   fi
++   if [ "$SELECT_RC" -ne 0 ]; then
++     daily_fail "pick: the selector exited $SELECT_RC"
++     exit "$SELECT_RC"
++   fi
++   MODEL="$(node -e '
++ process.stdout.write(String(JSON.parse(require("node:fs").readFileSync(process.argv[1], "utf8")).model ?? ""));
++ ' "$PICK_OUT")"
++   NEW_FLAG="$(node -e '
++ process.stdout.write(JSON.parse(require("node:fs").readFileSync(process.argv[1], "utf8")).new === true ? "yes" : "no");
++ ' "$PICK_OUT")"
++   PICK_REASON="$(node -e '
++ process.stdout.write(String(JSON.parse(require("node:fs").readFileSync(process.argv[1], "utf8")).reason ?? ""));
++ ' "$PICK_OUT")"
++   if [ -z "$MODEL" ]; then
++     daily_fail "pick: the selector returned no model with exit 0"
++     exit 2
++   fi
++   NOTICE_SENT=0
++   # The safety net of D26: a pick that ignores the exclude list never runs a
++   # model twice in one job run.
++   case ",$EXCLUDED," in
++     *",$MODEL,"*) no_model_end ;;
++   esac
++   if [ "$LIST_MODE" = "1" ]; then
++     if [ "$MODELS_RAN" -ge "$MAX_MODELS" ]; then
++       echo "DAILY STOP max-models $MODELS_RAN"
++       echo "DAILY END $(date -Is)"
++       exit 0
++     fi
++     NOW="${BENCH_DAILY_NOW:-$(date +%H:%M)}"
++     if [[ ! "$NOW" < "$LAST_START" ]]; then
++       echo "DAILY STOP last-start $LAST_START"
++       echo "DAILY END $(date -Is)"
++       exit 0
++     fi
++     # D26: the chosen model must be on the pick list. The job never falls back
++     # to a model outside the list.
++     if [ "$PICK_REASON" != "retest" ] && ! model_on_list "$MODEL"; then
++       echo "DAILY SKIP not high-use: $MODEL"
++       SKIP_REASON="not high-use: $MODEL"
++       echo "DAILY END $(date -Is)"
++       exit "$SKIP_RC"
++     fi
++   fi
++   if [ -n "$HEAVY" ] && [ ! -x "$HEAVY" ]; then
++     daily_fail "heavy: heavy-run.sh is missing"
++     echo "DAILY END $(date -Is)"
++     exit 2
++   fi
++
++   # ---- Dry run -----------------------------------------------------------------
++   # One guard read precedes the four planned batch dry runs. It never calls a model.
++   if [ "$DRY_RUN" = "1" ]; then
++     GUARD_STOP=""
++     if ! guard_read; then
++       echo "DAILY DRY-RUN planned=0"
++       echo "DAILY END $(date -Is)"
++       exit 0
++     fi
++     PLANNED=0
++     for track in build bugfix tests change; do
++       track_out="$(BENCH_TRACK="$track" "$BATCH" --dry-run --model "$MODEL" 2>&1)" || {
++         daily_fail "dry-run: the $track batch dry run failed"
++         exit 1
++       }
++       printf '%s\n' "$track_out"
++       track_n="$(printf '%s\n' "$track_out" | grep -c 'DRY-RUN START')"
++       PLANNED=$((PLANNED + track_n))
++     done
++     echo "DAILY DRY-RUN planned=$PLANNED"
++     echo "DAILY END $(date -Is)"
++     exit 0
++   fi
++
++   # ---- Day record before the first batch (FR-6, D12) ----------------------------
++   # A resume keeps the original selection facts. Only run_ids and runner_exit
++   # change during the run; go_guard_stop records the current day's stop reason.
++   # The D27 models array keeps one entry per model of the day.
++   mkdir -p "$DAYS_DIR"
++   if [ -f "$RECORD" ]; then
++     node -e '
++ const fs = require("node:fs");
++ const rec = JSON.parse(fs.readFileSync(process.argv[1], "utf8"));
++ rec.run_ids = [];
++ rec.runner_exit = null;
++ rec.go_guard_stop = null;
++ if (process.argv[3] === "1" && !Array.isArray(rec.models)) rec.models = [];
++ fs.writeFileSync(process.argv[2], JSON.stringify(rec, null, 2) + "\n");
++ ' "$RECORD" "$RECORD_TMP" "$LIST_MODE" && mv "$RECORD_TMP" "$RECORD"
++   else
++     node -e '
++ const fs = require("node:fs");
++ const pick = JSON.parse(fs.readFileSync(process.argv[1], "utf8"));
++ pick.run_ids = [];
++ pick.runner_exit = null;
++ pick.go_guard_stop = null;
++ if (process.argv[3] === "1") pick.models = [];
++ fs.writeFileSync(process.argv[2], JSON.stringify(pick, null, 2) + "\n");
++ ' "$PICK_OUT" "$RECORD_TMP" "$LIST_MODE" && mv "$RECORD_TMP" "$RECORD"
++   fi
++
++   # ---- Pre-batch post steps (D12 steps 1 to 3) ----------------------------------
++   if [ "$POST" != "0" ]; then
++     cd "$H"
++     # The grader browser is the system Chrome (spec D4). The Playwright chrome
++     # channel uses /opt/google/chrome/chrome on Linux. The check tests that the
++     # binary exists and runs. It tests no version, so the live day does not wait
++     # for the Chrome update.
++     PW_CHROME="${BENCH_SYSTEM_CHROME:-/opt/google/chrome/chrome}"
++     if [ ! -x "$PW_CHROME" ] || ! "$PW_CHROME" --version >/dev/null 2>&1; then
++       daily_fail "playwright: the system Chrome is missing or does not run at $PW_CHROME"
++       exit 2
++     fi
++     # Each run prices itself from its own snapshot, so a table change has no
++     # recost trigger and the pricing marker is retired.
++     mkdir -p "$ROOT/reports"
++     HASHES="$("$H/node_modules/.bin/tsx" "$H/provenance.ts" --shell)"
++     HASH_MARKER="$ROOT/reports/harness-hashes.sha"
++     if [ ! -f "$HASH_MARKER" ] || [ "$(cat "$HASH_MARKER")" != "$HASHES" ]; then
++       WEEK=all ./rescore-doctor.sh
++     fi
++     printf '%s\n' "$HASHES" > "$HASH_MARKER"
++   fi
++
++   # ---- Four guarded track batches (D12 step 4) ----------------------------------
++   RUNNER_EXIT=0
++   GUARD_STOP=""
++   export BENCH_SELFCHECK_MARKER="$SELFCHECK_MARKER"
++   rm -f "$BENCH_SELFCHECK_MARKER"
++   for track in build bugfix tests change; do
++     if ! guard_read; then
++       break
++     fi
++     BENCH_TRACK="$track" "$BATCH" --model "$MODEL"
++     BATCH_RC=$?
++     if [ "$BATCH_RC" -ne 0 ] && [ "$RUNNER_EXIT" -eq 0 ]; then
++       RUNNER_EXIT="$BATCH_RC"
++       # The first failed batch gives the reason of the FAIL notice (D17).
++       daily_fail "runner: the $track batch exited $BATCH_RC"
++       # D27: a failed batch stops the tracks of this model; the next model or
++       # the harness failure decides the job.
++       if [ "$LIST_MODE" = "1" ]; then break; fi
++     fi
++   done
++   echo "DAILY RUNNER exit=$RUNNER_EXIT"
++
++   # ---- Post-batch steps (D12 steps 5 to 9) --------------------------------------
++   if [ "$POST" != "0" ]; then
++     cd "$H"
++     WEEK="$WEEK" ./rescore-doctor.sh
++     ./recost.sh
++     python3 "$H/export-site-data.py"
++     python3 "$H/generate-model-pages.py"
++     ./cleanup.sh
++   fi
++
++   # ---- Run list ------------------------------------------------------------------
++   RL_RC=0
++   "$H/node_modules/.bin/tsx" "$H/daily-pick.ts" \
++     --day-runs "$MODEL" --week "$WEEK" --runs-root "$RUNS_ROOT" --pricing "$PRICING" \
++     > "$RUNLIST_OUT" || RL_RC=$?
++   if [ "$RL_RC" -ne 0 ]; then
++     daily_fail "run-list: the run list exited $RL_RC"
++     exit 1
++   fi
++   N_RUNS="$(node -e 'process.stdout.write(String(JSON.parse(require("node:fs").readFileSync(process.argv[1], "utf8")).length));' "$RUNLIST_OUT")"
++   echo "DAILY RUNS $N_RUNS"
++
++   # ---- Day record after the batches ----------------------------------------------
++   node -e '
++ const fs = require("node:fs");
++ const rec = JSON.parse(fs.readFileSync(process.argv[1], "utf8"));
++ const ids = JSON.parse(fs.readFileSync(process.argv[2], "utf8"));
++ const exitText = process.argv[3];
++ const guardText = process.argv[4] || null;
++ rec.runner_exit = Number(exitText);
++ rec.go_guard_stop = guardText;
++ if (process.argv[6] === "1") {
++   const pick = JSON.parse(fs.readFileSync(process.argv[7], "utf8"));
++   const reason = pick.reason === "resume" ? (rec.reason ?? null) : (pick.reason ?? null);
++   const entry = { model: pick.model ?? rec.model ?? null, reason, run_ids: ids,
++     runner_exit: Number(exitText), go_guard_stop: guardText };
++   const models = Array.isArray(rec.models) ? rec.models.slice() : [];
++   const last = models.length - 1;
++   if (last >= 0 && models[last].model === entry.model) { models[last] = entry; } else { models.push(entry); }
++   rec.models = models;
++   const all = [];
++   for (const row of models) {
++     for (const id of (Array.isArray(row.run_ids) ? row.run_ids : [])) {
++       if (!all.includes(id)) all.push(id);
++     }
++   }
++   rec.run_ids = all;
++ } else {
++   rec.run_ids = ids;
++ }
++ fs.writeFileSync(process.argv[5], JSON.stringify(rec, null, 2) + "\n");
++ ' "$RECORD" "$RUNLIST_OUT" "$RUNNER_EXIT" "$GUARD_STOP" "$RECORD_TMP" "$LIST_MODE" "$PICK_OUT" && mv "$RECORD_TMP" "$RECORD"
++
++   # ---- Failure and skip decisions (D19, D27) -------------------------------------
++   if [ "$RUNNER_EXIT" -ne 0 ]; then
++     if [ "$LIST_MODE" = "1" ] && [ "$N_RUNS" -gt 0 ]; then
++       # A model-level failure: one FAIL notice, and the loop goes on.
++       daily_fail "model: $MODEL produced no valid run"
++       echo "DAILY PUBLISH none"
++       send_notice "$RUNNER_EXIT"
++       after_model
++       continue
++     fi
++     echo "DAILY PUBLISH none"
++     if [ "$LIST_MODE" = "1" ]; then
++       # A harness-level failure: one FAIL notice and the job stops.
++       send_notice "$RUNNER_EXIT"
++       echo "DAILY END $(date -Is)"
++       exit 1
++     fi
++     echo "DAILY END $(date -Is)"
++     exit "$RUNNER_EXIT"
++   fi
++   if [ "$N_RUNS" -eq 0 ] && [ -z "$GUARD_STOP" ]; then
++     daily_fail "runs: the runner produced no runs"
++     echo "DAILY PUBLISH none"
++     if [ "$LIST_MODE" = "1" ]; then
++       send_notice 1
++       echo "DAILY END $(date -Is)"
++       exit 1
++     fi
++     echo "DAILY END $(date -Is)"
++     exit 1
++   fi
++   # A guard stop is a skip (D19). It still runs the publish below (D15), also
++   # when it stops before the first batch.
++   if [ -n "$GUARD_STOP" ]; then
++     SKIP_REASON="go-guard $GUARD_STOP"
++   fi
++   if [ "$PUBLISH" = "0" ]; then
++     echo "DAILY PUBLISH skipped"
++     if [ "$LIST_MODE" = "1" ]; then
++       if [ -n "$SKIP_REASON" ]; then
++         send_notice 3
++         echo "DAILY END $(date -Is)"
++         exit 3
++       fi
++       after_model
++       echo "DAILY END $(date -Is)"
++       exit 0
++     fi
++     echo "DAILY END $(date -Is)"
++     if [ -n "$SKIP_REASON" ]; then exit 3; fi
++     exit 0
++   fi
++
++   # ---- Real-world ingest (soft hook) -------------------------------------------
++   # The publish block sits inside the model loop. Moving the call outside it
++   # would need a loop rewrite, so a one-shot guard gives one call per job.
++   # The ingest never fails the daily job, and a dry run skips it.
++   # The timer enables it here; a direct run refuses by default.
++   if [ "$DRY_RUN" != "1" ] && [ "$INGEST_DONE" -eq 0 ] && [ -f "$H/model-guide/ingest.sh" ]; then
++     INGEST_DONE=1
++     INGEST_LOG="$(INGEST_ENABLED=1 INGEST_NO_COMMIT=1 bash "$H/model-guide/ingest.sh" 2>&1)" && INGEST_RC=0 || INGEST_RC=$?
++     if [ "$INGEST_RC" -eq 0 ]; then
++       echo "DAILY INGEST OK $(date -u +%F)"
++       INGEST_PUBLISH=1
++     else
++       INGEST_REASON="${INGEST_LOG##*$'\n'}"
++       echo "DAILY INGEST FAIL ${INGEST_REASON:-unknown}"
++     fi
++   fi
++
++ # ---- Publish (FR-8, D10, D15, D16) --------------------------------------------
++ # This section sits at column 0 inside the loop. The benchmark paths come from
++ # the benchmark allowlist; the ingest paths are added only after a successful
++ # ingest. The publication is built in a worktree on origin/main, so no local
++ # commit, staged file, or other path can leave the machine.
++ cd "$ROOT"
++ BENCH_PATHS=()
++ mapfile -t BENCH_PATHS < <(publication_path_set 0)
++ PUBLISH_PATHS=()
++ mapfile -t PUBLISH_PATHS < <(publication_path_set "$INGEST_PUBLISH")
++ if [ "${#PUBLISH_PATHS[@]}" -eq 0 ]; then publish_none_exit; fi
++
++ # The publish runs on main only. A detached HEAD counts as the branch `detached`.
++ BRANCH="$(git symbolic-ref --short HEAD 2>/dev/null || true)"
++ if [ -z "$BRANCH" ]; then BRANCH="detached"; fi
++ if [ "$BRANCH" != "main" ]; then
++   daily_fail "publish: the branch is $BRANCH, not main"
++   echo "DAILY END $(date -Is)"
++   exit 1
++ fi
++
++ # The label names the models of the runs of this publish, in run order, each
++ # once (D10). The run ids are the ones of the current cycle. The body reports
++ # excluded models from the full day record, including on resume. A guard stop
++ # with zero runs gets the one-line message of D15.
++ node -e '
++ const fs = require("node:fs");
++ const path = require("node:path");
++ const record = JSON.parse(fs.readFileSync(process.argv[1], "utf8"));
++ const pick = JSON.parse(fs.readFileSync(process.argv[2], "utf8"));
++ if (Number(process.argv[4]) === 0 && process.argv[5]) {
++ fs.writeFileSync(process.argv[3], "Publish daily " + record.date + " site data: no new runs (go-guard: " + process.argv[5] + ").\n");
++ process.exit(0);
++ }
++ const reason = pick.reason === "resume" ? "resume" : record.reason;
++ const runIds = JSON.parse(fs.readFileSync(process.argv[6], "utf8"));
++ const labels = [];
++ for (const id of runIds) {
++ let model = null;
++ try {
++ model = JSON.parse(fs.readFileSync(path.join(process.argv[7], id, "artifacts", "provenance.json"), "utf8")).model;
++ } catch {}
++ if (typeof model !== "string" || model === "") continue;
++ const bare = model.slice(model.lastIndexOf("/") + 1);
++ if (!labels.includes(bare)) labels.push(bare);
++ }
++ const label = labels.length ? labels.join(", ") : pick.model;
++ const lines = ["Publish daily " + record.date + " OpenCode Go results: " + label + " (" + reason + ").", ""];
++ const ex = record.excluded ?? {};
++ for (const key of ["unpriced", "gone", "unservable"]) {
++ if ((ex[key] ?? []).length) lines.push(key.charAt(0).toUpperCase() + key.slice(1) + ": " + ex[key].join(", "));
++ }
++ fs.writeFileSync(process.argv[3], lines.join("\n") + "\n");
++ ' "$RECORD" "$PICK_OUT" "$MSG_FILE" "$N_RUNS" "$GUARD_STOP" "$RUNLIST_OUT" "$RUNS_ROOT"
++
++ # Fetch before the worktree, so the publication starts at origin/main and no
++ # local commit enters the outgoing range.
++ if ! git fetch origin; then
++   daily_fail "push: fetch failed; the commit is local"
++   echo "DAILY END $(date -Is)"
++   exit 1
++ fi
++ PUBLISH_BASE="$(git rev-parse --verify origin/main 2>/dev/null || true)"
++ if [ -z "$PUBLISH_BASE" ]; then
++   daily_fail "push: no origin/main"
++   echo "DAILY END $(date -Is)"
++   exit 1
++ fi
++ if ! publication_worktree_add "$PUBLISH_BASE"; then
++   daily_fail "publish: the publication worktree failed"
++   echo "DAILY END $(date -Is)"
++   exit 1
++ fi
++
++ # Stage, commit, and scan the whole outgoing range before the push. A failed
++ # ingest or a leaking ingest output drops only the ingest paths; the benchmark
++ # publication still goes out.
++ publication_prepare
++ PREP_RC=$?
++ if [ "$PREP_RC" -eq 2 ]; then publish_none_exit; fi
++ if [ "$PREP_RC" -eq 3 ] && [ "$INGEST_PUBLISH" -eq 1 ] && [ "${#BENCH_PATHS[@]}" -gt 0 ]; then
++   echo "DAILY INGEST SKIPPED"
++   INGEST_PUBLISH=0
++   PUBLISH_PATHS=("${BENCH_PATHS[@]}")
++   publication_prepare
++   PREP_RC=$?
++ fi
++ if [ "$PREP_RC" -eq 2 ]; then publish_none_exit; fi
++ if [ "$PREP_RC" -ne 0 ]; then
++   if [ "$PREP_RC" -eq 3 ]; then
++     daily_fail "publish: leak in the publication candidate"
++   else
++     daily_fail "publish: candidate construction failed"
++   fi
++   echo "DAILY END $(date -Is)"
++   exit 1
++ fi
++
++ # The push is a fast-forward of the publication commit (D16). It never forces,
++ # and it carries no other local commit.
++ PUSHED=""
++ for _ in 1 2 3; do
++   if git push origin "${DOCS_SHA}:main"; then PUSHED=1; break; fi
++   sleep 60
++ done
++ if [ -z "$PUSHED" ]; then
++   daily_fail "publish: git push failed after 3 attempts; the commit is local"
++   echo "DAILY END $(date -Is)"
++   exit 1
++ fi
++ publication_worktree_remove
++ # A normal fetch and fast-forward brings local main up to date when it has no
++ # local commits of its own. Otherwise local main stays as it was.
++ git fetch origin >/dev/null 2>&1 || true
++ CURRENT_REMOTE="$(git rev-parse --verify origin/main 2>/dev/null || true)"
++ if [ -n "$CURRENT_REMOTE" ] && git merge-base --is-ancestor HEAD "$CURRENT_REMOTE"; then
++   git merge --ff-only "$CURRENT_REMOTE" >/dev/null 2>&1 || true
++ fi
++ PUSH_OLD="$(git rev-parse --short "$PUBLISH_BASE")"
++ PUSH_NEW="$(git rev-parse --short "$DOCS_SHA")"
++ PUSH_COMMITS="$(git rev-list --count "$PUBLISH_BASE..$DOCS_SHA")"
++ PUSH_DONE=1
++ echo "DAILY PUSH $PUSH_OLD..$PUSH_NEW commits=$PUSH_COMMITS"
++ echo "DAILY PUBLISH $PUSH_NEW"
++   if [ -n "$SKIP_REASON" ]; then
++     if [ "$LIST_MODE" = "1" ]; then
++       send_notice 3
++       echo "DAILY END $(date -Is)"
++       exit 3
++     fi
++     echo "DAILY END $(date -Is)"
++     exit 3
++   fi
++   if [ "$LIST_MODE" = "1" ]; then
++     # One PUBLISH notice per model, then the next model of the day.
++     send_notice 0
++     after_model
++     continue
++   fi
++   echo "DAILY END $(date -Is)"
++   exit 0
++ done
++
+
+ ❯ site-tests/prose-budget.test.ts:312:55
+    310|     for (const rel of FIXTURE.pipelineFiles) {
+    311|       const source = readFileSync(join(ROOT, rel), "utf8");
+    312|       expect(source, `${rel}: no real-work.html`).not.toContain("real-…
+       |                                                       ^
+    313|       expect(source, `${rel}: no review.html`).not.toContain("review.h…
+    314|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/18]⎯
+
+
+ Test Files  3 failed (3)
+      Tests  18 failed | 16 passed (34)
+   Start at  11:03:30
+   Duration  15.29s (tests 100%)
+
+JSON report written to /home/daniebo/Desktop/lending-desk-bench/harness/results.json

@@ -1,0 +1,74 @@
+# Red run log — site_prose_20261206 Mid Red (role_base 15c3f94)
+
+Role: mid-red. Test commit: 0415b37. Plan evidence commit: (this commit).
+
+## MEASURE_AGENT_RESULT
+
+```json
+{
+  "role": "mid-red",
+  "track": "site_prose_20261206",
+  "phase": "Phase 1: Prose budget and removal tests",
+  "baseline_sha": "15c3f94e3512dbfcf7a02a900901096e2b1c36a7",
+  "role_base_sha": "15c3f94e3512dbfcf7a02a900901096e2b1c36a7",
+  "head_sha": "0415b37985905f9f88fbaf19385e5f135dcc941a",
+  "commits": ["0415b37985905f9f88fbaf19385e5f135dcc941a"],
+  "tasks_closed": ["1.1", "1.2", "1.3", "1.4", "1.5", "1.6", "1.7"],
+  "tests": [
+    "harness/site-tests/prose-budget.test.ts",
+    "harness/site-tests/one-header.test.ts",
+    "harness/model-guide-tests/update-pages.test.ts",
+    "harness/site-tests/fixtures/prose-budget.json"
+  ],
+  "red_command": "cd harness && BENCH_META=1 npx vitest run site-tests/prose-budget.test.ts site-tests/one-header.test.ts model-guide-tests/update-pages.test.ts --maxWorkers=1",
+  "red_exit_code": 1,
+  "red_summary": "Test Files 3 failed (3); Tests 18 failed | 16 passed (34)",
+  "failing_cases": [
+    "prose budget counts the published pages within the budget of one tenth of the baseline",
+    "prose shape keeps every bullet note at 4 to 10 words",
+    "prose shape names one legend, table or graph in every bullet note",
+    "prose shape keeps the hero lede to one short line of 4 to 10 words",
+    "must-keep keeps the five nav labels in order on every published page with one active link",
+    "must-keep keeps the model page template header",
+    "removal removes the Real work and Review pages and their templates",
+    "removal removes the audiences card and the audiences block",
+    "removal removes the Sources and Limits sections",
+    "removal removes the radar and bar canvases while the By domain cards stay",
+    "removal stops the three pipelines from building, previewing or committing a removed page",
+    "one-header shows the same five labels in the same order",
+    "one-header uses only the root or the models path prefix",
+    "one-header uses the one nav in the model page template",
+    "update-pages P1 commits two data files plus index.html and no removed page",
+    "update-pages P3 rebuild runs through preview.sh and guide.ts with no removed page rebuilt",
+    "update-pages P5 staging uses explicit paths",
+    "update-pages F9a commit prints one update: committed line per committed path"
+  ],
+  "status": "red-failing-as-designed"
+}
+```
+
+## Handoff
+
+- Test commit 0415b37 holds the new Red file, the fixture, and the two moved
+  test files. Plan tasks 1.1 to 1.7 are marked [x] with evidence.
+- Deleted cases and the reason: update-pages P2a, P2b, F2a, F2b, F15 only test
+  a removed page, so they are deleted; one-header hero cases of the two removed
+  pages and template cases of their two templates go with them.
+- Defaults chosen: the prose counter strips script, style, nav, headings, thead,
+  th and button blocks and drops plain numbers, dates and percentages; the
+  fixture keeps the audiences path as absent-tolerant; no extra test file joins
+  the gate this round.
+- No gate passes. Green owns the deletions and the prose trim.
+
+MEASURE_AGENT_RESULT
+role: mid-red
+status: complete
+track: site_prose_20261206
+phase: Phase 1: Prose budget and removal tests
+commits: 0415b37, f8bdced
+tests_run: cd harness && BENCH_META=1 npx vitest run site-tests/prose-budget.test.ts site-tests/one-header.test.ts model-guide-tests/update-pages.test.ts --maxWorkers=1 exits 1 with 18 failed and 16 passed
+files_changed: harness/site-tests/prose-budget.test.ts, harness/site-tests/fixtures/prose-budget.json, harness/site-tests/one-header.test.ts, harness/model-guide-tests/update-pages.test.ts, measure/tracks/site_prose_20261206/plan.md
+plan_updates: tasks 1.1 to 1.7 marked [x] with commit shas and log paths
+known_failures: none beyond the expected Red failures
+handoff: test commit 0415b37 and plan commit f8bdced; Red command exits 1 with the failing cases recorded in the log; Green owns the deletions and the prose trim
+END_MEASURE_AGENT_RESULT

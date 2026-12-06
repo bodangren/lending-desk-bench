@@ -50,7 +50,7 @@ TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.s
 The Red role writes the tests. It changes no file outside `harness/` test
 folders and `measure/`.
 
-- [ ] 1.1 Red: Add `harness/site-tests/prose-budget.test.ts` and the fixture
+- [x] 1.1 Red: Add `harness/site-tests/prose-budget.test.ts` and the fixture (0415b37)
   `harness/site-tests/fixtures/prose-budget.json`. The fixture holds the
   baseline count from the base commit. The fixture holds the one rule for
   counted prose. The fixture holds the list of the data paths that render as
@@ -62,7 +62,7 @@ folders and `measure/`.
   of FR-1. The test excludes the non-prose elements of FR-3. A data path that
   no longer exists counts as absent. The test fails on the current pages
   because the count is above the budget. Owner role: mid-red.
-- [ ] 1.2 Red: Add the word-rule cases to
+- [x] 1.2 Red: Add the word-rule cases to (0415b37)
   `harness/site-tests/prose-budget.test.ts`. The cases cover the static text
   of the pages and the prose value at each data path. A bullet note has 4 to
   10 words and names one legend, table or graph. A hero lede that holds text
@@ -70,7 +70,7 @@ folders and `measure/`.
   The test accepts the lede lines as short lines and still fails on the
   current pages. The test reads the lede list and the data path list from the
   fixture, so no page list is written twice. Owner role: mid-red.
-- [ ] 1.3 Red: Add the removal cases for FR-10, FR-11 and FR-16. The cases
+- [x] 1.3 Red: Add the removal cases for FR-10, FR-11 and FR-16. The cases (0415b37)
   fail while `docs/real-work.html`, `docs/review.html` or their page
   templates exist. The cases read the nav labels and the nav targets of every
   published page and of the model page template. They read the three pipeline
@@ -78,17 +78,17 @@ folders and `measure/`.
   They read the model guide table on `docs/index.html` and hold its Evidence
   column, which carries text and no link to a removed page. Owner role:
   mid-red.
-- [ ] 1.4 Red: Add the removal cases for FR-12, FR-13 and FR-14. The cases
+- [x] 1.4 Red: Add the removal cases for FR-12, FR-13 and FR-14. The cases (0415b37)
   fail while the "Who this is for" card exists. They fail while the audiences
   block in `harness/export-site-data.py` exists. They fail while the "Sources
   behind the harness" section or the "Limits" section exists. Owner role:
   mid-red.
-- [ ] 1.5 Red: Add the removal cases for FR-15. The cases read the model page
+- [x] 1.5 Red: Add the removal cases for FR-15. The cases read the model page (0415b37)
   template and every generated model page. They fail while the radar canvas
   `radar` or the bar canvas `bars` exists. They hold the "By domain" cards
   with their numbers, their reason and their failed checks. Owner role:
   mid-red.
-- [ ] 1.6 Red: Move the existing site and model-guide tests to the five-link
+- [x] 1.6 Red: Move the existing site and model-guide tests to the five-link (0415b37)
   contract and to the pages that stay. The Red role finds every test file
   under `harness/` that names `docs/real-work.html`, `docs/review.html`,
   `harness/model-guide/pages/real-work.html` or
@@ -100,9 +100,47 @@ folders and `measure/`.
   `harness/model-guide-tests/update-pages.test.ts`, the page list holds the
   pages that stay and proves that the pipeline commits no removed page. Owner
   role: mid-red.
-- [ ] 1.7 Red: Run each new test file one at a time through
+  Survey (files under `harness/` that name a removed page or its template):
+  moved now are `harness/site-tests/one-header.test.ts` (labels and hrefs drop
+  the two removed links; hero cases of the two removed pages and template cases
+  of their two templates are deleted) and
+  `harness/model-guide-tests/update-pages.test.ts` (page list holds the pages
+  that stay; P2a, P2b, F2a, F2b and F15, which only exist to test a removed
+  page, are deleted with this reason). Left untouched: the six files the track
+  must not change (`domain-trust.test.ts`, `domain-trust-adversarial.test.ts`,
+  `board-standing.test.ts`, `adversarial-p2.test.ts`, `input-check.test.ts`,
+  `review-score.test.ts`); the pipeline-internal tests that use a removed page
+  name as a generic temp filename or that cover the removed pages themselves
+  (`adversarial*.test.ts`, `preview-gate.test.ts`, `real-work.test.ts`,
+  `update*.test.ts`, `schedule-tests/*`, `publish-allow-list.test.ts`) stay
+  green-excluded and Green removes or repoints what the deletion set requires.
+  Default chosen: no extra file joins the gate this round, so the gate set stays
+  the three files of the test strategy.
+- [x] 1.7 Red: Run each new test file one at a time through
   `heavy-run.sh`. Save the logs at `measure/runs/site_prose_20261206/`. Record
   the exit code and the failing case names in this task. Owner role: mid-red.
+  Evidence (Red round, HEAD 15c3f94 plus uncommitted Red tests):
+  - `TMPDIR=/tmp/pg-green heavy-run.sh -c "cd harness && BENCH_META=1 npx vitest run site-tests/prose-budget.test.ts --maxWorkers=1"` exits 1.
+    Log: `measure/runs/site_prose_20261206/red-prose-budget.log`.
+    Labeled summary: `Test Files  1 failed (1)`, `Tests  11 failed | 8 passed (19)`.
+    Failing cases: the budget count is above the budget; every bullet note
+    word count; every bullet note element name; the hero lede line; the five
+    nav labels; the model page template header (still seven labels); the
+    removed pages and templates; the audiences card and block; the Sources and
+    Limits sections; the radar and bar canvases; the three pipelines.
+  - `... vitest run site-tests/one-header.test.ts ...` exits 1.
+    Log: `measure/runs/site_prose_20261206/red-one-header.log`.
+    Labeled summary: `Test Files  1 failed (1)`, `Tests  3 failed | 5 passed (8)`.
+    Failing cases: the same five labels in the same order; the root and models
+    path prefixes; the one nav in the model page template.
+  - `... vitest run model-guide-tests/update-pages.test.ts ...` exits 1.
+    Log: `measure/runs/site_prose_20261206/red-update-pages.log`.
+    Labeled summary: `Test Files  1 failed (1)`, `Tests  4 failed | 3 passed (7)`.
+    Failing cases: P1 (the commit still holds the removed page); P3 (the
+    rebuild still writes a removed page); P5; F9a.
+  - Combined `RED_TEST_COMMAND` (all three files) exits 1.
+    Log: `measure/runs/site_prose_20261206/red-combined.log`.
+    Labeled summary: `Test Files  3 failed (3)`, `Tests  18 failed | 16 passed (34)`.
 
 ## Phase 2: Trim the prose and remove the extraneous elements
 
