@@ -74,10 +74,11 @@ Read-only inputs (the exporter reads them; this track never writes them):
   `docs/assets/data/review.json`
 - `docs/assets/data/real-work.json` (the committed real-work analysis
   output; the exporter makes no second analysis of the logs)
-- `harness/model-guide/routes.json` (family per route) and the committed
-  public-catalog snapshot `reports/go-public-catalog-<week>.json`
-  (canonical ids); together they are the on-disk serving catalog for part A,
-  which makes no network call
+- `harness/model-guide/routes.json` (family per route) and an optional
+  catalog file (canonical ids; `--catalog` / `BENCH_EVIDENCE_CATALOG`).
+  A missing catalog file is allowed (see FR-2). Tests use the committed
+  fixture `harness/tests/meta/fixtures/evidence/catalog.json`, never a
+  live fetch. Part A makes no network call
 
 ## Definitions
 
@@ -94,8 +95,9 @@ Read-only inputs (the exporter reads them; this track never writes them):
 - **Counted row:** a row that meets the count rule of FR-2.
 - **Request file:** `~/Desktop/advantage-pr/measure/reports/bench-requests.json`
   (read-only; absent until advantage-pr publishes it).
-- **Failed read:** a missing file, a file that is not JSON, or a JSON file
-  that misses the envelope key the exporter reads.
+- **Failed read:** a missing file (except a missing catalog file, which is
+  allowed per FR-2), a file that is not JSON, or a JSON file that misses
+  the envelope key the exporter reads.
 
 ## Round 2 findings fixed by this spec
 
@@ -149,6 +151,56 @@ The spec fixes each one before its own review.
   role type. The check matches request date, not only presence. Until the
   request file exists, `"requests": []`.
 
+## Round 3 findings fixed by this revision
+
+- **F1:** the FR-2 count rule and required-field list are now one row per
+  source file (`benchmark.json`, `tracks.json`, `review.json`,
+  `real-work.json`); review rows count only complete-state passes.
+- **F4:** FR-9a defines `harness/watch-catalog.py` (inputs, output,
+  exit codes, seams, row effects); plan Phase 2 gains a Red task and a
+  Green task for it.
+- **F23:** FR-4 no longer splits by effort; one merged row becomes one
+  `"unrecorded"` row with the aggregates once.
+- **F25:** the catalog file is optional; a missing file is allowed, and
+  tests use the committed fixture
+  `harness/tests/meta/fixtures/evidence/catalog.json`.
+- **F26:** v1 and Part B add no non-Go batch path; FR-9 step 1, FR-6, and
+  FR-10 say so, and the run path is a Backlog follow-up.
+- **F22:** plan task 1.12 names `npm run test:meta:logic` and the
+  schedule-tests gate.
+- **F33:** FR-9 names only steps 1 and 2 as retired.
+- **Card amendment 2026-12-07:** FR-4 states producer-rounds-only
+  `tokens`, fractional `gate_runs`, the `LEFT_PICK` rule with the
+  follow-up reading, and the `note` field; FR-2 states the
+  `"unrecorded"`-for-suffixless-routes rule; FR-6 states the
+  answer-per-request rule.
+
+## Accepted risks
+
+- Each item below is accepted with no fix this round: the review round
+  limit is reached, by owner decision (orchestrator default).
+- **F8:** run-field sources (per-run dates, tokens, regrade marker,
+  review suite revision) stay as written.
+- **F10:** the `scheduled` answer keeps the routine-date rule; no
+  scheduled-run record is added.
+- **F12:** the dirty-tree rule keeps exit 2 with no `--bench-commit`
+  exception.
+- **F14:** the budget keeps the README stop rule with no daily percent
+  and no non-Go meter.
+- **F24:** the token half is fixed by the 2026-12-07 amendment (null
+  `tokens` with reason); the other field-mapping holes stay as written.
+- **F27:** the pick keeps the routed-list-plus-requests rule with no
+  order, cap, or trigger.
+- **F28:** `acceptance` keeps its `real_work` rows against the card line.
+- **F29:** `docs-and-ops` keeps its `build` mapping.
+- **F30:** "file content changed" keeps the revision rule with no key
+  list.
+- **F31:** task 1.7 keeps the commit-with-output order ahead of reviews.
+- **F32:** the schedule-tests gate keeps its deadlock risk; barred files
+  stay barred.
+- **F34:** AGENTS.md keeps no routine pointer, and the part C date is
+  sent only at closeout.
+
 ## Functional Requirements — Part A (evidence file v1)
 
 ### FR-1 — File shape and publication
@@ -174,7 +226,9 @@ The spec fixes each one before its own review.
 - Validation: a source row that misses a required field (FR-2) is excluded.
   Its row becomes `counted: false` with a `not_counted_reason` that names
   the defect (fix for F1).
-- A failed source or catalog read publishes nothing. The last good revision
+- A failed source read publishes nothing, as does a failed read of a
+  catalog file that exists but is unparseable or has a renamed envelope.
+  A missing catalog file is not a failed read. The last good revision
   stays live (fix for F7).
 - A renamed catalog envelope is not an empty list: when the exporter cannot
   find the envelope key it reads (`allowedRoutes` for the routed list), the
@@ -183,7 +237,8 @@ The spec fixes each one before its own review.
   rows with `not_counted_reason` `"no evidence"`, never deleted rows.
 - The exporter reads the previous evidence file (`--previous`) to keep
   `withdrawn` marks, to raise the revision, and to keep a stored
-  `canonical_id` when a model leaves a catalog.
+  `canonical_id` when a model leaves a catalog or when no catalog file
+  is given.
 
 ### FR-2 — Row identity, the count rule, and the suite table
 
@@ -193,9 +248,10 @@ The spec fixes each one before its own review.
   first `" ("` (free-text note), remove `[1m]`, split at `#` (the variant
   becomes the effort; a route with no variant is `"unrecorded"`), drop the
   provider prefix (text before the first `/`), lower-case the rest.
-- `model.canonical_id` and `model.family` come from the serving catalog.
-  Both are `null` when no catalog gives one. The file keeps the stored value
-  when a model leaves a catalog.
+- `model.canonical_id` and `model.family` come from the catalog file when
+  one is given. Both are `null` when no catalog gives one; when the
+  previous evidence file holds a stored value, the exporter keeps it
+  (a model that leaves a catalog, or a run with no catalog file).
 - Rows are keyed by `(model.key, model.canonical_id, effort, role_type,
   area)` plus the sorted routes list. Equal keys with different canonical
   ids never merge. Two providers that serve the same key with null ids still
@@ -203,8 +259,11 @@ The spec fixes each one before its own review.
 - `model.routes` lists each route that produced the evidence, as
   `<provider>/<model>`.
 - `effort` is `high`, `medium`, `low`, `xhigh`, or `"unrecorded"`.
-  Evidence at one effort never counts for another effort. The `unrecorded`
-  rule covers every area and suite (fix for F2).
+  A route with no effort suffix has effort `"unrecorded"`. The exporter
+  never writes a provider default effort in its place. Evidence at one
+  effort never counts for another effort. The `unrecorded` rule covers
+  every area and suite (fix for F2). A real-work row always uses
+  `"unrecorded"`, even when its routes carry `#variant`s (FR-4).
 - `role_type` is `build`, `tests`, `review`, `acceptance`, `record`, or
   `strategy`. The mapping from job roles is: build covers coder and green;
   tests covers red; review covers review-a, review-b, review-c, adversarial,
@@ -225,22 +284,41 @@ The spec fixes each one before its own review.
   `real_work` rows or no-evidence rows. A test-writing score never publishes
   as `build`.
 - `area` is `batch` or `real_work`.
-- The count rule. A batch row is `counted: true` only when all hold:
-  `ranked` is true, `trust.rankable` is true, and `repeats.n >= 1` (at
-  least one recorded run). A review row is `counted: true` only when, in
-  addition, every run carries `blocker_recall` and `false_claims`. A
-  real-work row is `counted: true` only when the merged count reaches
-  `MIN_COUNT` (5, per `harness/model-guide/real-work.ts` `qualifies()`):
-  producer tasks `>= 5`, gate runs `>= 5`, with a non-null rate value. Any
-  other row is `counted: false` with a `not_counted_reason` (fix for F1).
-- Required fields of a source row. A batch model entry must carry `id`,
-  `score.total`, `ranked`, `trust.rankable`, `repeats` (`n`, `runs`,
-  `median`, `worst`), `fixture_revision`, and `usage` (`input`, `output`,
-  `cacheRead`, `cacheWrite`); a regraded entry must also carry
-  `sources.regrade`; a review run must also carry `blocker_recall` and
-  `false_claims`. A real-work entry must carry `model`, `kind`, `routes`,
-  `roles`, and `tasks` (producer) or `runs` (gate) with its rate fields.
-  A row that misses a required field is excluded per FR-1 (fix for F1).
+- The count rule, one row per source file (fix for F1). Red must be able
+  to test `counted` for every suite.
+
+  | Source file | A row is `counted: true` only when |
+  | --- | --- |
+  | `benchmark.json` (build suite) | the entry carries `id`,
+    `score.total`, and `usage` (`input`, `output`, `cacheRead`,
+    `cacheWrite`); `ranked` is true; `trust.rankable` is true; and
+    `repeats.n >= 1` |
+  | `tracks.json` (bugfix, change, tests, docs-and-ops suites) | the
+    entry carries `slug`, `total`, `repeats` (`n`, `runs`, `median`,
+    `worst`), and `fixture_revision`; and `repeats.n >= 1`. This file
+    holds no `usage`, so these rows carry null run tokens |
+  | `review.json` (review suite) | the route entry carries `state`
+    `complete`; at least `MIN_COUNT` (5, per
+    `harness/model-guide/real-work.ts`) of its passes carry `state`
+    `complete`; and every counted pass carries `blocker_recall` and
+    `false_claims`. This file holds no `ranked` or `trust` fields |
+  | `real-work.json` (real-work rows) | the merged count reaches
+    `MIN_COUNT` (5, per `harness/model-guide/real-work.ts`
+    `qualifies()`): producer `tasks >= 5`, gate `runs >= 5`, with a
+    non-null rate value |
+
+  Any other row is `counted: false` with a `not_counted_reason`.
+- Required fields of a source row. A `benchmark.json` model entry must
+  carry `id`, `score.total`, `usage`, `ranked`, `trust.rankable`,
+  `repeats` (`n`, `runs`, `median`, `worst`), and `fixture_revision`; a
+  regraded entry must also carry `sources.regrade`. A `tracks.json`
+  suite-model entry must carry `slug`, `total`, `repeats` (`n`, `runs`,
+  `median`, `worst`), and `fixture_revision`. A `review.json` route entry
+  must carry `route`, `state`, and `passes`; a counted pass must carry
+  `blocker_recall` and `false_claims`. A real-work entry must carry
+  `model`, `kind`, `routes`, `roles`, and `tasks` (producer) or `runs`
+  (gate) with its rate fields. A row that misses a required field is
+  excluded per FR-1 (fix for F1).
 - `counted` is `true` when the row meets the count rule, else `false` with a
   `not_counted_reason`.
 - `evidence_date` is the newest run or task date in the row, never the
@@ -286,24 +364,46 @@ The spec fixes each one before its own review.
   (`~/.local/share/lending-desk-bench/model-guide/input/`, refreshed by
   `ingest.sh`) is the runtime source for the daily job's refresh; the tests
   use fixture copies only.
-- `real-work.ts` merges efforts in one row (routes carry `#variant`;
-  `routeCounts` per route). The exporter splits one merged row into one
-  evidence row per effort variant found in its routes (`#high`, `#medium`,
-  `#low`, `#xhigh`; a route with no variant is `"unrecorded"`). Each split
-  row carries the merged aggregates with `routes` limited to that effort's
-  routes; the counted flag follows the merged count against `MIN_COUNT`.
-- The real-work analysis publishes only the scalar `tokens_per_accepted`,
-  not four classes. A real-work row carries `tokens_total` (the sum over the
-  known tasks only: `tokens_per_accepted` times accepted) and `tokens`
-  `{input, output, cache_read, cache_write}` all null with the reason
-  `"real-work source has no class split"`.
+- `real-work.json` holds no per-route counts (`routeCounts` stays inside
+  `harness/model-guide/real-work.ts`). The exporter does not split by
+  effort: one merged model row becomes one real-work evidence row with
+  effort `"unrecorded"`, listing all its routes, and carrying the merged
+  aggregates once. Aggregates are never copied into several rows. Red
+  checks that the sum of `tasks` over the rows equals the file's `tasks`.
+- In a real-work row, `tokens` (`input`, `output`, `cache_read`,
+  `cache_write`) is the sum for the producer rounds only: every round of
+  the known tasks, never a gate run (a gate runs on another model, and the
+  picker prices it by itself). A task with no gate result is in no sum.
+  The committed `real-work.json` publishes only the scalar
+  `tokens_per_accepted`, not four classes; that scalar appears only on
+  producer outcome rows, so it is already producer-rounds-only, but
+  `tokens_per_accepted` times `accepted` is not a producer-round sum.
+  The exporter cannot build four-class producer-round sums from this
+  source, so `tokens` is `null` with the reason `"real-work source has no
+  four-class producer-round split"`, never an approximation and never 0.
+- `gate_runs` stays a count. A gate run that checked the work of two
+  producers counts as a half for each, so `gate_runs` may be fractional.
+  The committed `real-work.json` carries no shared-run marks, so v1 rows
+  carry the integer sum of `runs`.
+- A run that left its pick (most of its calls ran on another route) is
+  evidence for no model. advantage-pr marks such runs in its outcome
+  export. The exporter reads the optional flag named by the constant
+  `LEFT_PICK = "left_pick"`, treats a missing flag as not marked, and
+  leaves a marked run out of every real-work sum (`tasks`, `known`,
+  `accepted`, `tokens`, `gate_runs`, `escapes`, `provider_errors`).
+  The committed `real-work.json` is aggregated by the existing
+  `real-work.ts` and carries no per-run marks, so the v1 exporter cannot
+  see marked runs: the exclusion is a follow-up for the outcome export
+  (see Backlog), and each real-work row carries `note` stating that no
+  left-pick runs were excluded because the source carries no per-run
+  marks.
 - Field sources: `known` counts tasks with a gate verdict (`pass` plus
   `fail`; `error` and `no_result` are excluded). `gate_runs` is `runs`.
   `provider_errors` is `error`. `window.from` is `source.read_date` and
   `window.to` is `source.export_date` of the `real-work.json` source block.
 - A real-work row adds `window` (`from`, `to`), `tasks`, `known`,
   `accepted`, `first_round_accepted`, `rework_rounds`, `gate_runs`,
-  `escapes`, `provider_errors`, `tokens_total`, and `tokens`.
+  `escapes`, `provider_errors`, `tokens`, and `note`.
 - `real_work` rows exist only for `build`, `tests`, `record`, and
   `acceptance` role types. Outcome-role mapping: red goes to `tests`;
   green and coder go to `build` (producer rows); review-a, review-b,
@@ -334,7 +434,10 @@ The spec fixes each one before its own review.
 
 - Until the request file exists, `"requests": []`.
 - After it exists, each `{id, model_key, effort, role_type, requested_at}`
-  request gets `{id, state, date, reason}`.
+  request gets `{id, state, date, reason}`. The count of answers equals
+  the count of requests, matched by `id`: every request gets an answer,
+  also when the answer is `skipped` (the F26 non-Go `skipped` answers
+  are included).
 - `state` is `scored`, `scheduled`, or `skipped`.
 - The reference date is `requested_at`. `scored` needs a `counted: true`
   row with a newer `evidence_date` for that exact model, effort, and role
@@ -343,7 +446,8 @@ The spec fixes each one before its own review.
 - `scheduled` carries the next routine run date: the daily-job schedule
   once the timer path resumes, else the next launched run.
 - `skipped` carries the exporter rule name as reason: unknown model key,
-  unknown effort, unknown role type, or no evidence with no run scheduled.
+  unknown effort, unknown role type, no evidence with no run scheduled,
+  or no batch path for this provider (a routed non-Go model: FR-9 step 1).
 - A malformed request file (bad JSON or wrong shape) is a failed read:
   the exporter exits 2 and publishes nothing.
 - A model the daily pick cannot take today still gets an answer (fix
@@ -371,7 +475,9 @@ The spec fixes each one before its own review.
   <path>] [--catalog <path>] [--requests <path>]`.
 - Defaults point at the repo inputs named in Governed files and FR-1 to
   FR-6. `--clock` defaults to the current UTC time. `--bench-commit`
-  defaults to `git rev-parse HEAD` at export time.
+  defaults to `git rev-parse HEAD` at export time. `--catalog` defaults
+  to no catalog file; a `--catalog` path that names a missing file is
+  allowed and behaves as no catalog.
 - Env seams follow the `BENCH_DAILY_*` / `INGEST_*` convention:
   `BENCH_EVIDENCE_OUT`, `BENCH_EVIDENCE_PREV`, `BENCH_EVIDENCE_CLOCK`,
   `BENCH_EVIDENCE_COMMIT`, `BENCH_EVIDENCE_BENCHMARK`,
@@ -399,6 +505,8 @@ The spec fixes each one before its own review.
   1. Evidence by role type for each routed model, from the routed list and
      the request file, with review sets as a routine step
      (`harness/model-guide/review-run.sh`, `harness/model-guide/review-set.ts`).
+     The pick schedules only models that have a run path; there is no
+     non-Go batch path in v1 or Part B.
   2. The availability/allowance watch from the public catalogs
      (`harness/watch-catalog.py` over the catalog fetch output): new model,
      left model, new/ended free offer, changed allowance, newer model in a
@@ -415,10 +523,14 @@ The spec fixes each one before its own review.
   5. The daily budget in percent of each subscription used, with the README
      stop rule: stop batches above 80 percent on the Go weekly and monthly
      windows.
-- A batch for a non-Go route runs through the same provider path the bench
-  already uses for non-Go models: `harness/run.sh <provider> <model>
-  <arm> <run-id>`. The served-Go-id-plus-policy-row requirement in
-  `harness/daily-pick.ts` is what Green retires.
+- There is no non-Go batch path in v1 or Part B: `harness/run.sh`
+  accepts only opencode-go (plus local and one Ark route) and is not a
+  governed file. A routed non-Go model gets a `counted: false`
+  `"no evidence"` row, and a request for it answers `skipped` with reason
+  `"no batch path for this provider"` (FR-6). A non-Go run path is outside
+  this track; it is a Backlog follow-up, not a task. The
+  served-Go-id-plus-policy-row requirement in `harness/daily-pick.ts` is
+  what Green retires.
 - The routine names each retired step it replaces (read against the current
   job before the routine was written):
   1. The Go-only pick: `select_model()` in `harness/cron-daily.sh` picks one
@@ -427,20 +539,47 @@ The spec fixes each one before its own review.
      `harness/go-pricing.json`.
   2. The scoreless-run skip: `publish_none_exit` exits 3 on `"no docs
      change"`, so a run with no docs change publishes nothing.
-  3. The multi-file site-data set as the standing record:
-     `publication_path_set` with the `PUBLISH_ALLOW` multi-path set as the
-     record of standing work, replaced by the single evidence file revision
-     (site data still publishes through the same job).
   The Go hand-kept price copy (README: add a price to
   `harness/go-pricing.json`) is not retired here; it belongs to
   `go_catalog_20261203`, which already makes `go-pricing.json` legacy data.
+
+### FR-9a — Catalog watch module
+
+- `harness/watch-catalog.py` (Python 3 standard library only) reads a
+  catalog JSON file and a previous-state JSON file, and reports what
+  changed.
+- Inputs: a catalog JSON path (via `--catalog`, env seam
+  `BENCH_WATCH_CATALOG`), a previous-state JSON path (via `--previous`,
+  env seam `BENCH_WATCH_PREV`), and a clock override (via `--clock`, env
+  seam `BENCH_WATCH_CLOCK`). The `BENCH_WATCH_*` names follow the
+  `BENCH_EVIDENCE_*` convention of FR-12.
+- Output: one watch record JSON plus a list of events. Each event holds
+  `type`, `model_key`, and `detail`.
+- Exit codes: 0 means the read worked (events or none); 2 means a failed
+  read.
+- A missing catalog file is not a failed read: the module records no
+  catalog state and emits no left-model events. A failed read applies
+  only to a file that exists and is unparseable, or whose envelope key
+  was renamed. The module never marks a model as left on a failed or
+  renamed-envelope read.
+- Event effects on evidence rows:
+  - New routed model: a `counted: false` row with `not_counted_reason`
+    `"no evidence"`.
+  - Left model: its rows keep their stored identity (`canonical_id`,
+    `family`) and are marked `counted: false` with a reason that names
+    the departure.
+  - Changed allowance: no row change; the reason is recorded in the day
+    record, and there is no publication.
+  - New or ended free offer, newer model in a routed family: no row
+    change; the model enters the next pick (FR-9 step 2).
 
 ### FR-10 — Go month constraint
 
 - The freeze ends on 2026-12-18. Until then, no new Go batch runs start.
 - The routine states this as a dated rule with its end date, not as
   permanent prose.
-- The freeze is Go-batch-only: non-Go batch runs may run during the freeze.
+- The freeze is Go-batch-only. A non-Go batch path is outside this track
+  (FR-9 step 1), so no non-Go batch runs until a later track adds one.
   The 80 percent stop rule of FR-9 step 5 stays in force for every batch.
 
 ## Functional Requirements — Part C (ratings design note)

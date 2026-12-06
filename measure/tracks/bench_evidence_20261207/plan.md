@@ -82,7 +82,10 @@ test folders, fixtures, and `measure/`.
   real-work row counts only at or above `MIN_COUNT` (5) with a non-null
   rate. `evidence_date` is a run or task date, never the export time. The
   suite-to-role-type table holds, and a test-writing score never publishes
-  as `build`. Owner role: mid-red.
+  as `build`, with one case per source row of the FR-2 count table
+  (`benchmark.json`, `tracks.json`, `review.json`, `real-work.json`).
+  One case pins that a route with no `#variant` takes effort
+  `"unrecorded"` and never a provider default. Owner role: mid-red.
 - [ ] 1.3 Red: Add the batch-row cases. Runs carry `run_id`, `date`,
   `score`, `state`, and four-class `tokens`. States are `counted`,
   `regraded`, `withdrawn`. A regrade keeps `run_id` with the
@@ -96,9 +99,15 @@ test folders, fixtures, and `measure/`.
   and `--bench-commit`. Owner role: mid-red.
 - [ ] 1.4 Red: Add the real-work, coverage, request, and read-failure cases.
   The exporter reads the committed `real-work.json` analysis output as its
-  `real_work` source (no second analysis); one merged row splits into one
-  row per effort variant in its routes; real-work tokens are a total with
-  null classes and a stated reason. Real-work rows exist only for `build`,
+  `real_work` source (no second analysis); one merged model row becomes one
+  row with effort `"unrecorded"` that lists all its routes and carries the
+  merged aggregates once, never copied into several rows; the Red case
+  checks the sum of `tasks` over rows equals the file's `tasks`.
+  Real-work `tokens` is null with the stated reason (no four-class
+  producer-round split, never an approximation and never 0); `gate_runs`
+  may be fractional with halves for shared runs. One Red case uses a
+  fixture run that carries the `LEFT_PICK` flag and pins the missing-flag
+  default with the note field. Real-work rows exist only for `build`,
   `tests`, `record`, and `acceptance`, with checker rows separate (F4);
   `strategy` takes no row. Coverage holds one row or more, or one
   `counted: false` row with `"no evidence"` in the FR-2 shape
@@ -106,11 +115,15 @@ test folders, fixtures, and `measure/`.
   routed model and role type, read from a fixture routes copy. Requests
   are `[]` until the request file exists; then each request gets `scored`,
   `scheduled`, or `skipped` with a `requested_at` reference, a counted-row
-  match, and the FR-6 date and reason sources (F13). The renamed-envelope
-  and empty-list cases hold: a missing envelope key publishes nothing; an
-  empty routed list yields `"no evidence"` rows (F7). A failed source or
-  request read (missing file, bad JSON, missing envelope key) publishes
-  nothing. Owner role: mid-red.
+  match, and the FR-6 date and reason sources (F13); the count of answers
+  equals the count of requests, matched by `id`, and one Red case pins a
+  `skipped` answer (a routed non-Go model: "no batch path for this
+  provider"). The renamed-envelope and empty-list cases hold: a missing
+  envelope key publishes nothing; an empty routed list yields `"no
+  evidence"` rows (F7). A failed source or request read (missing file, bad
+  JSON, missing envelope key) publishes nothing; a missing catalog file is
+  allowed and yields null (or stored) identity, with a catalog fixture at
+  `harness/tests/meta/fixtures/evidence/catalog.json`. Owner role: mid-red.
 - [ ] 1.5 Red: Run the gate test file through `heavy-run.sh`, one file at
   a time. Save the logs at `measure/runs/bench_evidence_20261207/`. Record
   the exit code and the failing case names in this task. Owner role:
@@ -121,8 +134,10 @@ test folders, fixtures, and `measure/`.
   `docs/assets/data/benchmark.json`, `docs/assets/data/tracks.json`,
   `docs/assets/data/review.json`, the committed
   `docs/assets/data/real-work.json` analysis output,
-  `harness/model-guide/routes.json` with the committed public-catalog
-  snapshot, the request file when present, and the previous evidence file.
+  `harness/model-guide/routes.json` with the optional catalog file (a
+  missing file is allowed; fixture
+  `harness/tests/meta/fixtures/evidence/catalog.json` in tests), the
+  request file when present, and the previous evidence file.
   It reads no `ra-outcomes-*.json` and makes no network call. It writes to
   a temp name and renames (FR-1). Part A runs no model and makes no network
   call. Owner role: jr-green.
@@ -146,8 +161,9 @@ test folders, fixtures, and `measure/`.
 - [ ] 1.11 Review B. Check real-work rows, coverage, requests, and ratings
   against spec FR-4 to FR-8 and FR-12. Owner role: review-b.
 - [ ] 1.12 Review C. Check the exporter wiring: sources read, atomic
-  publication, no live file and no network in tests, and the `npm test`
-  membership of each added or changed test file. Owner role: review-c.
+  publication, no live file and no network in tests, and the `npm run
+  test:meta:logic` and schedule-tests gate membership of each added or
+  changed test file. Owner role: review-c.
 - [ ] 1.13 Adversarial. Try to make the file look complete while it hides a
   gap: a merged identity, a carried stale score, a filled gap from a nearby
   model, an averaged cross-suite row, a test-writing score published as
@@ -170,8 +186,8 @@ test folders, fixtures, and `measure/`.
   names each routine step of FR-9, the card sentence "A new or changed model
   enters the next pick", the dated Go rule of FR-10 with its 2026-12-18 end
   date, the daily budget with the 80 percent stop rule, and each retired
-  step the routine replaces (the Go-only pick, the scoreless-run skip, the
-  multi-file site-data set as the standing record). The test fails on the
+  step the routine replaces (the Go-only pick and the scoreless-run skip).
+  The test fails on the
   current tree because the routine does not exist. Owner role: mid-red.
 - [ ] 2.2 Red: Add the follower cases to the same file. The daily job, the
   two routine invokers (the `harness/cron-daily.sh` header comment and the
@@ -183,20 +199,30 @@ test folders, fixtures, and `measure/`.
   a time. Save the logs at `measure/runs/bench_evidence_20261207/`. Record
   the exit code and the failing case names in this task. Owner role:
   mid-red.
-- [ ] 2.4 Green: Rebase on latest `main` first (shared files with
+- [ ] 2.4 Red: Add the watch-module cases with fixtures (catalog copy,
+  previous-state copy, clock override). The cases pin the FR-9a inputs
+  (`BENCH_WATCH_CATALOG`, `BENCH_WATCH_PREV`, `BENCH_WATCH_CLOCK`), the
+  output of one watch record plus events with `type`, `model_key`, and
+  `detail`, exit 0 with or without events, exit 2 on a failed read, no
+  events from a missing catalog file, and no left-model mark on a failed
+  or renamed-envelope read. Fixture-only. Owner role: mid-red.
+- [ ] 2.5 Green: Rebase on latest `main` first (shared files with
   `go_catalog_20261203` and `site_prose_20261206`). Write
   `harness/standing-routine.md` with the steps of FR-9, the watch module
   path `harness/watch-catalog.py`, and the dated Go rule of FR-10. Survey
   the current daily job first and name each retired step the routine
   replaces per FR-9. Owner role: jr-green.
-- [ ] 2.5 Green: Change `harness/cron-daily.sh` (including `PUBLISH_ALLOW`
+- [ ] 2.6 Green: Change `harness/cron-daily.sh` (including `PUBLISH_ALLOW`
   and the header comment), `harness/daily-pick.ts` (retire the
-  served-Go-id-plus-policy-row requirement; non-Go routes run through
-  `harness/run.sh`), `harness/model-guide/review-run.sh`,
+  served-Go-id-plus-policy-row requirement; schedule only models that have
+  a run path; add no non-Go batch path), `harness/model-guide/review-run.sh`,
   `harness/model-guide/review-set.ts`, the README method section and
   schedule link to follow the routine. Each change goes with its routine
   text in matching commits. Owner role: jr-green.
-- [ ] 2.6 Green: Run the routine on two successive days as launched runs
+- [ ] 2.7 Green: Write `harness/watch-catalog.py` (Python 3 standard
+  library only) with the FR-9a interface (flags, `BENCH_WATCH_*` seams,
+  exit codes 0/2) and the FR-9a event-to-row effects. Owner role: jr-green.
+- [ ] 2.8 Green: Run the routine on two successive days as launched runs
   through `heavy-run.sh` (the systemd timer path is not installed, so no
   timer run exists; NFR-4 adds none). Each run ends with one new revision
   of the evidence file, or with no publication and a recorded reason. A
@@ -205,31 +231,31 @@ test folders, fixtures, and `measure/`.
   with no content change records its reason and the PM grants the
   exception (`deferred:pm`). Record both revision numbers (or the recorded
   reason with the PM exception) in this task. Owner role: jr-green.
-- [ ] 2.7 Green: Confirm the committed Red tests at the Green HEAD and run
+- [ ] 2.9 Green: Confirm the committed Red tests at the Green HEAD and run
   the three gate commands from the Test commands section through
   `heavy-run.sh` (including the schedule-tests gate, which pins
   `cron-daily.sh`). Save the logs at
   `measure/runs/bench_evidence_20261207/`. Owner role: jr-green.
-- [ ] 2.8 Review A. Check the routine text against FR-9: the steps, the
+- [ ] 2.10 Review A. Check the routine text against FR-9 and FR-9a: the steps, the
   routed-list and request-file inputs, the watch events, and the named
   retired steps. Owner role: review-a.
-- [ ] 2.9 Review B. Check the budget, the 80 percent stop rule, and the
-  dated Go rule of FR-10 (end date 2026-12-18; non-Go batches may run).
-  Owner role: review-b.
-- [ ] 2.10 Review C. Check that the daily job, the two routine invokers,
+- [ ] 2.11 Review B. Check the budget, the 80 percent stop rule, and the
+  dated Go rule of FR-10 (end date 2026-12-18; no non-Go batch path in
+  this track). Owner role: review-b.
+- [ ] 2.12 Review C. Check that the daily job, the two routine invokers,
   and the README method section all follow the routine text, with no
   parallel path left. Owner role: review-c.
-- [ ] 2.11 Adversarial. Try to keep the old behavior alive: a Go-only pick,
+- [ ] 2.13 Adversarial. Try to keep the old behavior alive: a Go-only pick,
   a skipped watch event, a scoreless run that silently drops real-work
   changes, a budget without a stop. Owner role: adversarial-testing.
-- [ ] 2.12 UX browser review. Open the published results pages at desktop
+- [ ] 2.14 UX browser review. Open the published results pages at desktop
   and mobile widths after a routine publication. Check that the new revision
   renders with no empty box and no broken link. Owner role:
   ux-browser-review.
-- [ ] 2.13 Phase acceptance. Check Phase 2 against the spec and the plan.
+- [ ] 2.15 Phase acceptance. Check Phase 2 against the spec and the plan.
   Run the three gate commands from the Test commands section. Owner role:
   phase-acceptance.
-- [ ] 2.14 Report to the PM tools session: the part B commit ids on `main`,
+- [ ] 2.16 Report to the PM tools session: the part B commit ids on `main`,
   the routine path, and the "facts changed" list (routine live, retired
   steps, follower files changed, two publication days). Send before the
   2026-12-11 due date. Owner role: jr-green.
@@ -252,3 +278,16 @@ test folders, fixtures, and `measure/`.
   entries). It waits for the expected second card with the duel result
   format; when the card arrives the work moves to its own track.
   `deferred:pm` with Task part-C card. Owner role: jr-green.
+
+## Backlog
+
+Follow-up items, not tasks. No item here carries a marker or blocks
+closeout.
+
+- Non-Go batch run path: `harness/run.sh` accepts only opencode-go (plus
+  local and one Ark route). A later track adds a run path for routed
+  non-Go models; until then they get `counted: false` `"no evidence"`
+  rows and `skipped` answers.
+- Left-pick run marks in the outcome export: advantage-pr marks runs that
+  left their pick; when the committed `real-work.json` carries per-run
+  marks, the exporter applies the FR-4 `LEFT_PICK` exclusion.
