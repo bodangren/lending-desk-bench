@@ -1,0 +1,19 @@
+
+ RUN  v5.1.2 /home/daniebo/Desktop/lending-desk-bench/harness
+
+ ✓ tests/meta/docs-ops-registration.test.ts (11 tests) 5794ms
+   ✓ review-a r2 F7: registration behavior with temporary artifacts (3)
+     ✓ F7 r2: a dry run plans do- run IDs without executing runs 1098ms
+     ✓ F7 r2: rescore-doctor.sh keeps a valid do- run on its total 4614ms
+ ✓ tests/meta/go-pricing-legacy-consumers.test.ts (5 tests) 2237ms
+   ✓ daily-pick freePrice (3)
+     ✓ makes a frozen-paid model free when the public catalog prices it at zero 747ms
+     ✓ keeps a frozen-free model paid when the public catalog prices it above zero 736ms
+     ✓ never refills a model the public catalog no longer lists 749ms
+
+ Test Files  2 passed (2)
+      Tests  16 passed (16)
+   Start at  11:26:26
+   Duration  8.46s (tests 97%, import 2%, transform 1%)
+
+JSON report written to /home/daniebo/Desktop/lending-desk-bench/harness/results.json

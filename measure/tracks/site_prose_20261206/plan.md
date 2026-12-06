@@ -147,7 +147,7 @@ folders and `measure/`.
 The Green role writes the implementation. It closes every task in this phase
 before the phase ends.
 
-- [ ] 2.1 Green: Trim the generator sources. In `harness/export-site-data.py`,
+- [x] 2.1 Green (cbfbb9a): Trim the generator sources. In `harness/export-site-data.py`,
   cut the tagline and the purpose. Cut the domain `why` and `audience` text,
   the arm text, the scoring note, the executor note and the history note. In
   `harness/model-guide/pages/guide-section.html`, cut the section prose. In
@@ -156,14 +156,17 @@ before the phase ends.
   explanation that stays is a bullet note of 4 to 10 words that names one
   legend, table or graph. No new claim, number, name, date or status
   appears. Owner role: jr-green.
-- [ ] 2.2 Green: Trim the static pages. Cut the prose in `docs/index.html`,
+- [x] 2.2 Green (0ac3eab): Trim the static pages. Cut the prose in `docs/index.html`,
   `docs/methodology.html`, `docs/results.html`, `docs/tracks.html` and
   `docs/models/index.html`. The guide section of `docs/index.html` comes from
   the template of task 2.1, so the pipeline of task 2.3 rewrites it.
   Exception under FR-2: every hero lede that holds text becomes one short line
   of 4 to 10 words, and the lede may not grow into a sentence. The non-prose
   elements of FR-3 keep their text. Owner role: jr-green.
-- [ ] 2.3 Green: Regenerate the published data and the pages from the
+  Evidence: tracks.html static count stays at 41 words.
+  The hero lede becomes one short line.
+  Three bullet notes carry the rest.
+- [x] 2.3 Green (cbfbb9a): Regenerate the published data and the pages from the
   generators. Run `python3 harness/export-site-data.py` and
   `python3 harness/generate-model-pages.py` from `harness/`. Rebuild
   `docs/index.html` through the model-guide pipeline, so its guide section
@@ -173,45 +176,63 @@ before the phase ends.
   generator change with its regenerated output in the same commit. The pages
   under `docs/` match the output of the generator at the same commit. Owner
   role: jr-green.
-- [ ] 2.4 Green: Remove the Real work page. Delete `docs/real-work.html` and
+  Evidence: a preview pipeline run exits 0.
+  It builds neither removed page.
+  The index guide bullet equals the template bullet.
+- [x] 2.4 Green (48e0e57): Remove the Real work page. Delete `docs/real-work.html` and
   `harness/model-guide/pages/real-work.html`. In
   `harness/model-guide/update.sh`, `harness/model-guide/preview.sh` and
   `harness/cron-daily.sh`, stop building, previewing and committing that page.
   The preview stops adding the "Real work" nav link to the index. The model
   guide table on `docs/index.html` keeps its Evidence column. Owner role:
   jr-green.
-- [ ] 2.5 Green: Remove the Review page. Delete `docs/review.html` and
+- [x] 2.5 Green (48e0e57): Remove the Review page. Delete `docs/review.html` and
   `harness/model-guide/pages/review.html`. In
   `harness/model-guide/update.sh`, `harness/model-guide/preview.sh` and
   `harness/cron-daily.sh`, stop building, previewing and committing that page.
   The preview stops adding the "Review" nav link to the index. Owner role:
   jr-green.
-- [ ] 2.6 Green: Remove the "Who this is for" card from `docs/index.html` and
+- [x] 2.6 Green (0ac3eab): Remove the "Who this is for" card from `docs/index.html` and
   the audiences block from `harness/export-site-data.py`. The export writes no
   audiences key. Owner role: jr-green.
-- [ ] 2.7 Green: Remove the "Sources behind the harness" section with its two
+- [x] 2.7 Green (0ac3eab): Remove the "Sources behind the harness" section with its two
   subsections and the "Limits" section from `docs/methodology.html`. The
   section `id="domain-trust"`, its probe map table and the grid
   `id="domain-grid"` stay. Owner role: jr-green.
-- [ ] 2.8 Green: Remove the "Domain profile" radar canvas and the "Domain
+- [x] 2.8 Green (cbfbb9a): Remove the "Domain profile" radar canvas and the "Domain
   pass rates" bar canvas from the template in
   `harness/generate-model-pages.py`. Regenerate every model page in the same
   commit. The "By domain" cards stay. Owner role: jr-green.
-- [ ] 2.9 Green: Regenerate the published pages after the pipeline changes.
+  Evidence: eight stale model pages sync to the new template.
+  Their titles and ids stay unchanged.
+- [x] 2.9 Green (48e0e57): Regenerate the published pages after the pipeline changes.
   Run the export, the model page generator and the model-guide pipeline again.
   Every published page and the model page template carry the five-link nav.
   The pages under `docs/` match the output of the generators at the same
   commit. Owner role: jr-green.
-- [ ] 2.10 Green: Confirm the committed Red tests at the Green HEAD. The
+- [x] 2.10 Green (48e0e57): Confirm the committed Red tests at the Green HEAD. The
   nav on every published page and in the model page template carries the five
   labels Overview, Methodology, Results, Models and Tracks. Green edits no
   test file. If a committed Red test contradicts the spec, Green stops and
   returns a blocked result whose handoff asks for a Mid Red retry. Owner role:
   jr-green.
-- [ ] 2.11 Green: Run the gates. Run the site gate and the two logic gates
+- [x] 2.11 Green (48e0e57): Run the gates. Run the site gate and the two logic gates
   from the Test commands section through `heavy-run.sh`. Save the logs at
   `measure/runs/site_prose_20261206/`. Record the exit codes and the summary
   lines in this task. Owner role: jr-green.
+  Evidence (Green round, implementation HEAD 48e0e57):
+  - Combined `GREEN_TEST_COMMAND` exits 0.
+    Log: `measure/runs/site_prose_20261206/green-combined.log`.
+    Labeled summary: `Test Files  3 passed (3)`, `Tests  34 passed (34)`.
+  - `PROJECT_LINT` exits 0.
+    Log: `measure/runs/site_prose_20261206/green-project-lint.log`.
+  - `PROJECT_CHECKS` exits 0.
+    Log: `measure/runs/site_prose_20261206/green-project-checks.log`.
+    Labeled summary: `Test Files  2 passed (2)`, `Tests  16 passed (16)`.
+  - Single-file runs exit 0.
+    Logs: `green-prose-budget.log` (19 passed),
+    `green-one-header.log` (8 passed), `green-update-pages.log` (7 passed),
+    all under `measure/runs/site_prose_20261206/`.
 
 ## Phase 3: Review, acceptance and closeout
 

@@ -1,0 +1,11 @@
+
+ RUN  v5.1.2 /home/daniebo/Desktop/lending-desk-bench/harness
+
+ ✓ site-tests/one-header.test.ts (8 tests) 16ms
+
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+   Start at  11:25:37
+   Duration  113ms (tests 51%, import 28%, transform 12%, worker 9%)
+
+JSON report written to /home/daniebo/Desktop/lending-desk-bench/harness/results.json

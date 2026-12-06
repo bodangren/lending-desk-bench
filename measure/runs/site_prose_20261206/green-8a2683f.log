@@ -1,0 +1,21 @@
+MEASURE_AGENT_RESULT
+status: pass
+track_id: site_prose_20261206
+phase: Phase 2: Trim the prose and remove the extraneous elements
+phase_base_sha: 8a2683f320e942db42f16bc5974397fde3a3bdca
+role_base_sha: 8a2683f320e942db42f16bc5974397fde3a3bdca
+red_base_note: Red commits 0415b37 and 8a2683f sit at the role base. The range phase_base_sha..HEAD is empty at role start.
+implementation_head: 48e0e57cb9d1492cc1b6042f6fb628dad3465c98
+implementation_commits: cbfbb9a docs(site_prose) generator trim and regeneration; 0ac3eab docs(site_prose) static trim; 48e0e57 docs(site_prose) pipeline removals
+tasks_closed: 2.1=cbfbb9a; 2.2=0ac3eab; 2.3=cbfbb9a; 2.4=48e0e57; 2.5=48e0e57; 2.6=0ac3eab; 2.7=0ac3eab; 2.8=cbfbb9a; 2.9=48e0e57; 2.10=48e0e57; 2.11=48e0e57
+tasks_deferred: none
+green_test_command: cd harness && BENCH_META=1 npx vitest run site-tests/prose-budget.test.ts site-tests/one-header.test.ts model-guide-tests/update-pages.test.ts --maxWorkers=1
+green_test_output: Test Files  3 passed (3); Tests  34 passed (34); exit 0
+project_lint_output: exit 0
+project_checks_output: Test Files  2 passed (2); Tests  16 passed (16); exit 0
+deleted_files: docs/real-work.html; docs/review.html; harness/model-guide/pages/real-work.html; harness/model-guide/pages/review.html
+new_files: none
+modified_groups: harness/export-site-data.py; harness/generate-model-pages.py; harness/model-guide/pages/guide-section.html; harness/model-guide/update.sh; harness/model-guide/preview.sh; harness/cron-daily.sh; docs/index.html; docs/methodology.html; docs/results.html; docs/tracks.html; docs/models/index.html; docs/models/*.html (26 model pages); docs/assets/data/benchmark.json; docs/assets/data/tracks.json; docs/assets/data/bugfix.json
+handoff: All Phase 2 tasks 2.1 to 2.11 close with commit SHAs in plan.md. The combined gate exits 0 at implementation HEAD 48e0e57. Eight stale model pages sync to the new template. Their titles and ids stay. Tracks worked example stays at 41 words. The hero lede shortens to eight words. Three bullet notes carry the rest. Dynamic and mandated notes use muted or board-frozen classes. Their rendered texts stay short or verbatim. A preview pipeline run exits 0 in a temp folder. It builds neither removed page. Measure doctor.sh does not exist in this repo. Strategy gates PROJECT_LINT and PROJECT_CHECKS pass instead. Reviewers: scope static pages, generators, pipelines, regenerated data, and all 26 model pages.
+END_MEASURE_AGENT_RESULT
+RESULT: PASS
