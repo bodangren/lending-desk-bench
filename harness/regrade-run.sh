@@ -99,10 +99,13 @@ for keep in session.json.gz session.json session.err execution-identity.json exe
   [ -e "$PREV/$keep" ] && cp -a "$PREV/$keep" "$OUT/$keep"
 done
 # The prior score and the run snapshot feed the cost rules of score.ts. Expand
-# the snapshot glob inside the previous directory, then check each path.
+# the snapshot glob inside the previous directory, then copy every candidate.
+# A candidate that is not a regular file (a directory or a dangling link) must
+# reach the grade, where the loader fails closed with GO_SNAPSHOT_ERROR.
 [ -f "$PREV/score.json" ] && cp -a "$PREV/score.json" "$OUT/score.json"
 for snapshot in "$PREV"/go-catalog-*.json; do
-  [ -f "$snapshot" ] && cp -a "$snapshot" "$OUT/$(basename "$snapshot")"
+  [ -e "$snapshot" ] || [ -L "$snapshot" ] || continue
+  cp -a "$snapshot" "$OUT/$(basename "$snapshot")"
 done
 [ -s "$WORK/.regrade-violation.json" ] && mv "$WORK/.regrade-violation.json" "$OUT/contract-violation.json"
 

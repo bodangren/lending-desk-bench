@@ -172,29 +172,16 @@ def _utc_instant(value: str) -> tuple[datetime.datetime, str] | None:
     return (instant, fraction.ljust(12, "0"))
 
 
-def _holds_lone_surrogate(value: object) -> bool:
-    """True when a decoded body holds a lone surrogate character.
-
-    The JSON decoder keeps a lone surrogate as one character. Such a body
-    cannot be encoded as UTF-8, so the run gives no snapshot.
-    """
-    if isinstance(value, str):
-        return any("\ud800" <= char <= "\udfff" for char in value)
-    if isinstance(value, dict):
-        return any(
-            _holds_lone_surrogate(key) or _holds_lone_surrogate(item) for key, item in value.items()
-        )
-    if isinstance(value, list):
-        return any(_holds_lone_surrogate(item) for item in value)
-    return False
-
-
 def _valid_catalog_body(raw_body: str) -> bool:
-    """True when the raw body is a public catalog. The rules match the loader."""
+    """True when the raw body is a public catalog. The rules match the loader.
+
+    The loader of harness/go-catalog.ts reads only the envelope shape and the
+    model rows it prices, so an escaped lone surrogate in a field the loader
+    never reads is valid. A raw_body that cannot be encoded as UTF-8 never
+    reaches this check: the caller refuses it at the encode guard.
+    """
     try:
         parsed = json.loads(raw_body, parse_constant=_reject_json_constant)
-        if _holds_lone_surrogate(parsed):
-            return False
     except (ValueError, RecursionError):
         return False
     if not isinstance(parsed, dict):
