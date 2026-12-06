@@ -358,7 +358,7 @@ TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.s
   absent. Check `export-site-data.py` uses the newest snapshot's `url` and
   `fetched_at`, and uses frozen `source` and `retrieved` when no snapshot
   exists. Owner role: mid-red.
-- [~] 4.4 Green: In `harness/score.ts`, let `buildScoreRecord` read the prior `input.artifacts/score.json` and carry its `go` block for a legacy regrade. `a86f511`
+- [x] 4.4 Green: In `harness/score.ts`, let `buildScoreRecord` read the prior `input.artifacts/score.json` and carry its `go` block for a legacy regrade. `a86f511`
   Require a snapshot when the run has no snapshot, no prior Go block, and
   `model_ref` starts with `opencode-go/`. Use `Object.hasOwn` for model
   lookups during recost. Use the `GoRunPricing` and `RecostInput` types and the
@@ -455,6 +455,15 @@ TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.s
   `measure/runs/go_catalog_20261203/green-gate-default-4.4r2.log`,
   `measure/runs/go_catalog_20261203/green-gate-change-4.4r2.log`, and
   `measure/runs/go_catalog_20261203/green-a8cf887.log`.
+  Fix round 3 Green: `17bf18d` — the exporter drops the `_holds_lone_surrogate`
+  rejection of the decoded body and keeps the UTF-8 encode guard, so a raw body
+  that is valid UTF-8 JSON text with an escaped lone surrogate in an unread
+  field is accepted like the loader accepts it. The regrade copies every
+  `go-catalog-*.json` candidate, so a directory or dangling-link candidate
+  fails closed with `GO_SNAPSHOT_ERROR` and exit 4. The focused tests (31 and
+  27 passed), the strict tsc command (exit 0), and both logic gates (59 files,
+  1166 tests each) passed. Log:
+  `measure/runs/go_catalog_20261203/green-7f50dcf.log`.
   Late finding RA-11: tech-debt (the finding names test fixtures, and test tooling is not a delivered file under the wrong-result test)
   Late finding RA-19: one-fix-round (the exporter publishes the frozen pricing.source and pricing.retrieved over a valid snapshot, so a downstream consumer reads the wrong published price)
   Late finding RA-20: one-fix-round (the regrade drops an invalid snapshot candidate and the score keeps stale economics, so a downstream consumer reads the wrong price)

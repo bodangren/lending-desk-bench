@@ -1,0 +1,17 @@
+GREEN 7f50dcf go_catalog_20261203 phase4-fix-round3
+phase_base_sha: 8ca15d6 (short; task scope confirmed inside 8ca15d6..HEAD, Red ea20217 present)
+role_base_sha: 7f50dcfaed5deab2f312e98a3726ba896655197b
+RED_RERUN_BEFORE_FIX:
+- go-catalog-preflight-hardening.test.ts: 2 failed (escaped-surrogate exporter cases), 29 passed
+- score-run-snapshot.test.ts: 2 failed (RA-20 directory/dangling-link regrade cases), 25 passed
+FIX:
+- harness/export-site-data.py: deleted _holds_lone_surrogate and its call; kept the raw_body.encode utf8 guard and the NaN/Infinity/envelope/date/sha256 rules
+- harness/regrade-run.sh: copy every go-catalog-*.json candidate ([ -e ] || [ -L ] || continue); non-regular candidates reach grade and fail closed
+GREEN_TEST_COMMAND_AFTER_FIX:
+- tests/meta/go-catalog-preflight-hardening.test.ts: Test Files 1 passed (1), Tests 31 passed (31)
+- tests/meta/score-run-snapshot.test.ts: Test Files 1 passed (1), Tests 27 passed (27)
+KEEP_GREEN:
+- npx tsc --noEmit --strict --target es2023 --module esnext --moduleResolution bundler --skipLibCheck --types node go-catalog.ts go-cost.ts: TSC_EXIT=0
+- npm run test:meta:logic: Test Files 59 passed (59), Tests 1166 passed (1166)
+- BENCH_TRACK=change npm run test:meta:logic: Test Files 59 passed (59), Tests 1166 passed (1166)
+NEW_FILES: none (Red tests immutable; no implementation-owned tests added)
