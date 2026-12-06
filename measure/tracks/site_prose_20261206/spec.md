@@ -1,0 +1,292 @@
+# Cut the site prose to short bullet notes — site_prose_20261206
+
+Author model: minimax-cn-coding-plan/MiniMax-M3.1-Flash
+
+## Overview
+
+The published site under `docs/` carries long explanatory prose. The owner
+asked for two changes on 2026-12-06.
+
+First, cut the prose. Keep short bullet notes. Each note has 4 to 10 words and
+names one legend, table or graph. The counted prose across the published pages
+must fall to at most one tenth of the counted prose at the base commit.
+
+Second, remove the elements that do not serve the core objective. The core
+objective is to measure how well each model completes real implementation work
+on the benchmark tracks. The site also publishes the ranked scores with their
+economics. A page, graph, table, card or section that shows neither that
+measurement nor the method that produces it is extraneous and goes.
+
+The track touches the published pages, the generators that write them and the
+tests that pin their contract. It changes no benchmark result, no score and no
+run.
+
+## Governed files
+
+The track may change these files. It changes no other file outside `measure/`.
+
+Published pages and assets:
+
+- `docs/index.html`
+- `docs/methodology.html`
+- `docs/results.html`
+- `docs/tracks.html`
+- `docs/models/index.html`
+- `docs/models/<id>.html`
+- `docs/assets/js/site.js`
+
+Generators and pipelines:
+
+- `harness/export-site-data.py`
+- `harness/generate-model-pages.py`
+- `harness/model-guide/pages/guide-section.html`
+- `harness/model-guide/pages/real-work.html`
+- `harness/model-guide/pages/review.html`
+- `harness/model-guide/update.sh`
+- `harness/model-guide/preview.sh`
+- `harness/cron-daily.sh`
+
+Tests:
+
+- `harness/site-tests/prose-budget.test.ts`
+- `harness/site-tests/fixtures/prose-budget.json`
+- `harness/site-tests/one-header.test.ts`
+- `harness/site-tests/board-standing.test.ts`
+- `harness/site-tests/domain-trust.test.ts`
+- `harness/model-guide-tests/update-pages.test.ts`
+
+FR-10 deletes `harness/model-guide/pages/real-work.html`. FR-11 deletes
+`harness/model-guide/pages/review.html`.
+
+## Definitions
+
+- **Published page:** an HTML file under `docs/` that GitHub Pages serves.
+- **Prose:** the sentences and phrases a reader reads as explanation.
+- **Non-prose element:** the text of a site nav label, a page heading, a table
+  header, a legend label, a chart label, an axis label, a button label or a
+  data value.
+- **Counted prose:** the prose of every published page, measured by the rule in
+  FR-9.
+- **Base commit:** `db3e6ac61ba2b32f7475647957a274ffd684797f`.
+- **Bullet note:** a bullet of 4 to 10 words that names one legend, table or
+  graph.
+- **Generator source:** a file under `harness/` that writes published text or
+  published pages.
+- **Core objective:** measure how well each model completes real implementation
+  work on the benchmark tracks. Publish the ranked scores with their
+  economics.
+- **Extraneous element:** a page, graph, table, card or section that shows
+  neither the measurement nor the method that produces it.
+- **Deletion set:** the six items of FR-10 to FR-15. The track deletes nothing
+  else.
+
+## Functional Requirements
+
+### FR-1 — Prose budget
+
+- The counted prose across every published page is at most one tenth of the
+  counted prose at the base commit.
+- The fixture `harness/site-tests/fixtures/prose-budget.json` holds the
+  baseline count and the current count. This spec holds no count.
+
+### FR-2 — Prose shape
+
+- Every explanation that stays in the published site is a bullet note.
+- A bullet note has 4 to 10 words.
+- A bullet note names one legend, table or graph.
+- Exception: a hero lede that holds text is one short line of 4 to 10 words.
+  The lede may not grow into a sentence.
+- The hero ledes of `docs/real-work.html` and `docs/review.html` use this
+  exception. FR-10 and FR-11 delete both pages, so the exception has no
+  target after Phase 2.
+
+### FR-3 — Non-prose elements stay
+
+- These elements keep their text: site nav labels, page headings, table
+  headers, legend labels, chart labels, axis labels, button labels and data
+  values.
+- FR-16 changes the nav label set. No other rule changes these elements.
+
+### FR-4 — Text-only change
+
+- The trim changes the words of the prose and the list markup that holds them.
+- The trim changes no stylesheet, no script, no data value and no chart.
+- The track removes only the elements of FR-10 to FR-15. It adds no new page,
+  section, card, table or graph.
+
+### FR-5 — Generators are the source of truth
+
+- `harness/export-site-data.py` holds the prose text it publishes.
+- `harness/generate-model-pages.py` holds the model page template.
+- `harness/model-guide/pages/guide-section.html` holds the overview guide
+  section.
+- Change the generator source first. Then run the generator.
+- A published page holds no hand-edited text that a generator overwrites.
+
+### FR-6 — Must-keep list
+
+- The nav carries the five labels Overview, Methodology, Results, Models and
+  Tracks. One nav link per page holds `class="active"`.
+- `docs/index.html` keeps `<p class="lede" id="hero-lede">`.
+- `docs/methodology.html` keeps the section `id="domain-trust"` and its probe
+  map table with the check ids such as `P.action-race`.
+- `docs/methodology.html` keeps the rule text "no failure in the checks that
+  ran" and the grid `id="domain-grid"`.
+- `docs/results.html` keeps the module import from `./assets/js/site.js` and
+  the link `href="./methodology.html#domain-trust"`.
+- `docs/assets/js/site.js` keeps `BOARD_FROZEN_NOTE` and `boardStanding`. The
+  note text stays word for word: "This board is frozen. The current task no
+  longer separates the top models. A harder test on real code from our own
+  repositories will replace it."
+- `harness/generate-model-pages.py` keeps `<header class="hero hero-model
+  wrap">` in its template.
+
+### FR-7 — No new public claims
+
+- The trim adds no claim, number, name, date or status that the base commit
+  did not publish.
+- The trim removes words. It does not replace a removed sentence with a new
+  one.
+- A bullet note names an element that the same page already shows.
+
+### FR-8 — Generators and published pages stay in step
+
+- Each generator change and its regenerated pages go into one commit.
+- The pages under `docs/` match the output of the generator at the same
+  commit.
+
+### FR-9 — Prose measurement defined once
+
+- The fixture `harness/site-tests/fixtures/prose-budget.json` holds the one
+  definition of counted prose, the baseline count from the base commit and the
+  current count.
+- Counted prose covers the sentences and phrases a reader reads as
+  explanation.
+- Counted prose excludes the non-prose elements of FR-3.
+- FR-3 and FR-9 name the same set of excluded elements. No element falls
+  between them.
+- Every test that measures prose reads this rule. No test holds a second
+  rule.
+
+### FR-10 — Remove the Real work page (R1)
+
+- Delete `docs/real-work.html` and its template
+  `harness/model-guide/pages/real-work.html`.
+- Reason: the page publishes real work outcomes. A real work run is not a
+  benchmark track. The page shows neither the measurement nor the method that
+  produces it.
+
+### FR-11 — Remove the Review page (R2)
+
+- Delete `docs/review.html` and its template
+  `harness/model-guide/pages/review.html`.
+- Reason: the page publishes a seeded-defect review. A seeded-defect review is
+  not one of the benchmark tracks. The page shows neither the measurement nor
+  the method that produces it.
+
+### FR-12 — Remove the "Who this is for" card (R3)
+
+- Remove the card and its list from `docs/index.html`.
+- Remove the audiences block from `harness/export-site-data.py`.
+- Reason: the card lists audiences. It shows no result and no method.
+
+### FR-13 — Remove the "Sources behind the harness" section (R4)
+
+- Remove the section and its two subsections from `docs/methodology.html`.
+- Reason: the section describes the harness's influences. It shows neither the
+  measurement nor the method that produces it.
+
+### FR-14 — Remove the "Limits" section (R5)
+
+- Remove the section from `docs/methodology.html`.
+- Reason: the section is a caveat list. It shows no result.
+
+### FR-15 — Remove the two domain graphs on the model pages (R6)
+
+- Remove the "Domain profile" radar canvas and the "Domain pass rates" bar
+  canvas from the template in `harness/generate-model-pages.py`.
+- Regenerate every model page.
+- Reason: the "By domain" cards on the same page show the same rates with the
+  numbers, the reason and the failed checks. The two graphs add no fact.
+
+### FR-16 — Five-link nav and the pipelines that follow
+
+- The nav on every published page carries five links: Overview, Methodology,
+  Results, Models and Tracks.
+- The model page template in `harness/generate-model-pages.py` carries the
+  same five links.
+- `harness/model-guide/update.sh`, `harness/model-guide/preview.sh` and
+  `harness/cron-daily.sh` stop building, previewing and committing the two
+  removed pages.
+- The tests that name the two removed pages or the seven nav labels move to
+  the five-link contract.
+- The model guide table on `docs/index.html` keeps its Evidence column. The
+  column holds text and no link to either removed page.
+
+### FR-17 — Keep list
+
+- K1. The board frozen note on `docs/index.html` and `docs/results.html`, and
+  the `site.js` exports it uses.
+- K2. The domain heatmap, the domain trust matrix and the failure modes on
+  `docs/results.html`.
+- K3. The "For this kind of work, use this model" table on `docs/index.html`.
+- K4. `docs/tracks.html`, which publishes the four track results.
+- K5. The set of model pages. The trim adds and drops no model page.
+
+## Non-Functional Requirements
+
+- NFR-1: The track runs no model and spends no Go usage.
+- NFR-2: The track changes no benchmark suite, no fixture and no runner hash.
+  It changes no run and no score.
+- NFR-3: Every published page keeps one nav, one hero header and one active
+  nav link.
+- NFR-4: The published pages stay static files under `docs/`. The site needs
+  no build step.
+- NFR-5: The deletion set stays reversible. Each deleted file returns from the
+  base commit.
+
+## Acceptance Criteria
+
+- AC-1: The prose budget test passes. It reads the baseline count and the
+  current count from the fixture.
+- AC-2: Every bullet note in the published pages has 4 to 10 words and names
+  one legend, table or graph.
+- AC-3: Every hero lede that holds text is one short line of 4 to 10 words.
+- AC-4: The nav on every published page carries the five labels in order, and
+  every nav target resolves on disk.
+- AC-5: `docs/real-work.html` and `docs/review.html` do not exist. Their page
+  templates do not exist.
+- AC-6: The "Who this is for" card and the audiences block do not exist.
+- AC-7: The "Sources behind the harness" section, its two subsections and the
+  "Limits" section do not exist.
+- AC-8: No model page holds the radar canvas `radar` or the bar canvas
+  `bars`. The "By domain" cards stay.
+- AC-9: The keep list K1 to K5 holds.
+- AC-10: The board frozen note text is unchanged.
+- AC-11: The site gate and the two logic gates pass.
+
+## Deletion gate
+
+Daniel owns deletion. The deletion set is the list R1 to R6 and nothing else.
+
+- R1 (FR-10): the Real work page and its template.
+- R2 (FR-11): the Review page and its template.
+- R3 (FR-12): the "Who this is for" card and the audiences block.
+- R4 (FR-13): the "Sources behind the harness" section with its two
+  subsections.
+- R5 (FR-14): the "Limits" section.
+- R6 (FR-15): the two domain graphs on the model pages.
+
+Daniel may reverse any item before the Phase 2 work starts. A reversal drops
+that requirement and its plan tasks. The other items stay in force.
+
+## Out of Scope
+
+- The benchmark suites, the fixture, the scoring and the runs.
+- The published data values and the charts that show them.
+- The model guide table content and the model pick rows.
+- The domain trust matrix, the domain heatmap and the failure modes.
+- The four track results on `docs/tracks.html`.
+- A new model page and a removed model page.
+- The model guide data files and their pipeline inputs. The track removes no
+  data file.

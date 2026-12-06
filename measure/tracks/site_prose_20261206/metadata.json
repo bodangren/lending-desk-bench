@@ -1,0 +1,28 @@
+{
+  "id": "site_prose_20261206",
+  "title": "Cut the site prose to short bullet notes",
+  "description": "Cut the published site prose to short bullet notes of 4 to 10 words and remove the pages, cards, sections and graphs that show neither the benchmark measurement nor the method behind it.",
+  "type": "Chore",
+  "status": "pending",
+  "created": "2026-12-06",
+  "author_model": "minimax-cn-coding-plan/MiniMax-M3.1-Flash",
+  "source": {
+    "method": "Trim the explanatory prose of every published page to bullet notes of 4 to 10 words, then delete the six elements that do not serve the core objective of the benchmark. Edit the generator sources first, regenerate the pages, and hold the generators and the published pages in step.",
+    "evidence": "PM scope dated 2026-12-06 for the prose trim and the removal of extraneous pages, graphs, tables, cards and sections.",
+    "dependencies": [],
+    "related_tracks": [
+      "model_guide",
+      "domain_trust"
+    ],
+    "scope": [
+      "Prose budget test and its baseline fixture",
+      "Bullet and hero lede word-rule test",
+      "Generator sources of the published text",
+      "Static pages under docs/",
+      "Removal of the Real work page and the Review page with their pipeline paths",
+      "Removal of the audience card, the sources section and the limits section",
+      "Removal of the two domain graphs on the model pages",
+      "Five-link nav contract and the site and model-guide tests"
+    ]
+  }
+}

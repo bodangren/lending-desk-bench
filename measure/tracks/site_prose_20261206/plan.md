@@ -1,0 +1,207 @@
+# Implementation plan — site_prose_20261206
+
+Cut the published prose to short bullet notes and remove the elements that
+show neither the benchmark measurement nor the method behind it. Spec:
+`spec.md`. Base commit: `db3e6ac61ba2b32f7475647957a274ffd684797f`.
+
+The base commit supplies the prose baseline. The fixture
+`harness/site-tests/fixtures/prose-budget.json` holds the baseline count and
+the current count. This plan holds no count.
+
+## Marker use
+
+- `[ ]` marks a task that is open and not started.
+- `[~]` marks the task that is open now.
+- `[b]` marks a task that waits. It carries `deferred:<owner>` on its line.
+- `[x]` marks a task that is done. Its line carries a commit SHA or a path.
+
+## Commit messages
+
+- `test(site_prose):` for the Red test commits.
+- `docs(site_prose):` for the prose commits and the removal commits.
+- `fix(site_prose):` for the review fixes.
+- `measure(site_prose):` for the plan edits and the registry edits.
+
+## Test commands
+
+Run every test command through
+`/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh`. Set
+`TMPDIR=/tmp/pg-green` and `set -o pipefail` for each command.
+
+Run one test file at a time. Exit code 75 means the load guard held the run.
+Stop and retry the same command later.
+
+Inner-loop command form:
+
+```bash
+TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && BENCH_META=1 npx vitest run --changed <phase_base_sha> --maxWorkers=1"
+```
+
+Gate commands:
+
+```bash
+TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && npm run test:meta:logic"
+TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && BENCH_TRACK=change npm run test:meta:logic"
+TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && BENCH_META=1 npx vitest run site-tests model-guide-tests --maxWorkers=1"
+```
+
+## Phase 1: Prose budget and removal tests
+
+The Red role writes the tests. It changes no file outside `harness/` test
+folders and `measure/`.
+
+- [ ] 1.1 Red: Add `harness/site-tests/prose-budget.test.ts` and the fixture
+  `harness/site-tests/fixtures/prose-budget.json`. The fixture holds the
+  baseline count from the base commit and the one rule for counted prose. The
+  test reads every published page under `docs/`, counts the prose and compares
+  the count with the budget of FR-1. The test excludes the non-prose elements
+  of FR-3. The test fails on the current pages because the count is above the
+  budget. Owner role: mid-red.
+- [ ] 1.2 Red: Add the word-rule cases to
+  `harness/site-tests/prose-budget.test.ts`. A bullet note has 4 to 10 words
+  and names one legend, table or graph. A hero lede that holds text is one
+  short line of 4 to 10 words. The lede may not grow into a sentence. The test
+  accepts the lede lines as short lines and still fails on the current pages.
+  The test reads the lede list from the fixture, so no page list is written
+  twice. Owner role: mid-red.
+- [ ] 1.3 Red: Add the removal cases for FR-10, FR-11 and FR-16. The cases
+  fail while `docs/real-work.html`, `docs/review.html` or their page
+  templates exist. The cases read the nav labels and the nav targets of every
+  published page and of the model page template. They read the three pipeline
+  files and fail while those files build, preview or commit a removed page.
+  They read the model guide table on `docs/index.html` and hold its Evidence
+  column, which carries text and no link to a removed page. Owner role:
+  mid-red.
+- [ ] 1.4 Red: Add the removal cases for FR-12, FR-13 and FR-14. The cases
+  fail while the "Who this is for" card exists. They fail while the audiences
+  block in `harness/export-site-data.py` exists. They fail while the "Sources
+  behind the harness" section or the "Limits" section exists. Owner role:
+  mid-red.
+- [ ] 1.5 Red: Add the removal cases for FR-15. The cases read the model page
+  template and every generated model page. They fail while the radar canvas
+  `radar` or the bar canvas `bars` exists. They hold the "By domain" cards
+  with their numbers, their reason and their failed checks. Owner role:
+  mid-red.
+- [ ] 1.6 Red: Move the existing site and model-guide tests to the five-link
+  contract and to the pages that stay. In
+  `harness/site-tests/one-header.test.ts`, the nav labels and the nav targets
+  drop the two removed links. The hero cases of the two removed pages and the
+  template cases of their templates go with them. In
+  `harness/model-guide-tests/update-pages.test.ts`, the page list holds the
+  pages that stay and proves that the pipeline commits no removed page. Owner
+  role: mid-red.
+- [ ] 1.7 Red: Run each new test file one at a time through
+  `heavy-run.sh`. Save the logs at `measure/runs/site_prose_20261206/`. Record
+  the exit code and the failing case names in this task. Owner role: mid-red.
+
+## Phase 2: Trim the prose and remove the extraneous elements
+
+The Green role writes the implementation. It closes every task in this phase
+before the phase ends.
+
+- [ ] 2.1 Green: Trim the generator sources. In `harness/export-site-data.py`,
+  cut the tagline and the purpose. Cut the domain `why` and `audience` text,
+  the arm text, the scoring note, the executor note and the history note. In
+  `harness/model-guide/pages/guide-section.html`, cut the section prose. In
+  `harness/generate-model-pages.py`, cut the prose of the model page template,
+  including the fallback line for a model with no OpenCode run. Every
+  explanation that stays is a bullet note of 4 to 10 words that names one
+  legend, table or graph. No new claim, number, name, date or status
+  appears. Owner role: jr-green.
+- [ ] 2.2 Green: Trim the static pages. Cut the prose in `docs/index.html`,
+  `docs/methodology.html`, `docs/results.html`, `docs/tracks.html` and
+  `docs/models/index.html`. The guide section of `docs/index.html` comes from
+  the template of task 2.1, so the pipeline of task 2.3 rewrites it.
+  Exception under FR-2: every hero lede that holds text becomes one short line
+  of 4 to 10 words, and the lede may not grow into a sentence. The non-prose
+  elements of FR-3 keep their text. Owner role: jr-green.
+- [ ] 2.3 Green: Regenerate the published data and the pages from the
+  generators. Run `python3 harness/export-site-data.py` and
+  `python3 harness/generate-model-pages.py` from `harness/`. Rebuild
+  `docs/index.html` through the model-guide pipeline, so its guide section
+  matches the template of task 2.1. If the pipeline refuses for a missing
+  private input or a missing approval record, record the refusal. Keep the
+  guide section of `docs/index.html` equal to the template. Commit each
+  generator change with its regenerated output in the same commit. The pages
+  under `docs/` match the output of the generator at the same commit. Owner
+  role: jr-green.
+- [ ] 2.4 Green: Remove the Real work page. Delete `docs/real-work.html` and
+  `harness/model-guide/pages/real-work.html`. In
+  `harness/model-guide/update.sh`, `harness/model-guide/preview.sh` and
+  `harness/cron-daily.sh`, stop building, previewing and committing that page.
+  The preview stops adding the "Real work" nav link to the index. The model
+  guide table on `docs/index.html` keeps its Evidence column. Owner role:
+  jr-green.
+- [ ] 2.5 Green: Remove the Review page. Delete `docs/review.html` and
+  `harness/model-guide/pages/review.html`. In
+  `harness/model-guide/update.sh`, `harness/model-guide/preview.sh` and
+  `harness/cron-daily.sh`, stop building, previewing and committing that page.
+  The preview stops adding the "Review" nav link to the index. Owner role:
+  jr-green.
+- [ ] 2.6 Green: Remove the "Who this is for" card from `docs/index.html` and
+  the audiences block from `harness/export-site-data.py`. The export writes no
+  audiences key. Owner role: jr-green.
+- [ ] 2.7 Green: Remove the "Sources behind the harness" section with its two
+  subsections and the "Limits" section from `docs/methodology.html`. The
+  section `id="domain-trust"`, its probe map table and the grid
+  `id="domain-grid"` stay. Owner role: jr-green.
+- [ ] 2.8 Green: Remove the "Domain profile" radar canvas and the "Domain
+  pass rates" bar canvas from the template in
+  `harness/generate-model-pages.py`. Regenerate every model page in the same
+  commit. The "By domain" cards stay. Owner role: jr-green.
+- [ ] 2.9 Green: Regenerate the published pages after the pipeline changes.
+  Run the export, the model page generator and the model-guide pipeline again.
+  Every published page and the model page template carry the five-link nav.
+  The pages under `docs/` match the output of the generators at the same
+  commit. Owner role: jr-green.
+- [ ] 2.10 Green: Update the site and model-guide tests to the five-link
+  contract and to the pages that stay. The nav carries the five labels
+  Overview, Methodology, Results, Models and Tracks on every published page
+  and in the model page template. Owner role: jr-green.
+- [ ] 2.11 Green: Run the gates. Run the site gate and the two logic gates
+  from the Test commands section through `heavy-run.sh`. Save the logs at
+  `measure/runs/site_prose_20261206/`. Record the exit codes and the summary
+  lines in this task. Owner role: jr-green.
+
+## Phase 3: Review, acceptance and closeout
+
+The review roles and the phase acceptance read Phase 2, so Phase 2 holds no
+open task when they run. The final acceptance reads the open tasks of the
+whole plan. Task 3.7 closes with its result.
+
+- [ ] 3.1 Review A. Check the prose trim against spec FR-1 to FR-9. Check
+  that every bullet note has 4 to 10 words and names one legend, table or
+  graph. Check that the measured prose meets the budget. Check that no new
+  public claim appears. The role writes
+  `measure/runs/site_prose_20261206/review-a-<short head>.json`. Owner role:
+  review-a.
+- [ ] 3.2 Review B. Check the removal set against spec FR-10 to FR-17. Check
+  that the track deleted nothing outside the deletion set and that the keep
+  list K1 to K5 holds. The role writes
+  `measure/runs/site_prose_20261206/review-b-<short head>.json`. Owner role:
+  review-b.
+- [ ] 3.3 Review C. Check the nav contract and the page wiring on every
+  published page. Check that every nav target resolves on disk and that the
+  pipelines no longer build, preview or commit a removed page. The role writes
+  `measure/runs/site_prose_20261206/review-c-<short head>.json`. Owner role:
+  review-c.
+- [ ] 3.4 Adversarial. Write cases that try to make the site look trimmed
+  while it still carries prose. The cases cover prose in a data value, prose
+  in a table cell, prose in a chart label and prose split over two elements.
+  They cover a bullet note that names no element on its page. The role writes
+  `measure/runs/site_prose_20261206/adversarial-<short head>.json`. Owner role:
+  adversarial-testing.
+- [ ] 3.5 UX browser review. Open the published pages at desktop and mobile
+  widths. Check that each page shows one nav, one hero and one active nav
+  link, and that the shorter prose leaves no empty box. The role writes
+  `measure/runs/site_prose_20261206/ux-browser-review-<short head>.json`.
+  Owner role: ux-browser-review.
+- [ ] 3.6 Phase acceptance. Check the phase against the spec and the plan.
+  Run the site gate and the two logic gates from the Test commands section.
+  The role writes
+  `measure/runs/site_prose_20261206/phase-acceptance-<short head>.json`.
+  Owner role: phase-acceptance.
+- [ ] 3.7 Final acceptance. Check the whole track at the final HEAD. The role
+  writes
+  `measure/runs/site_prose_20261206/final-acceptance-<short head>.json`. Owner
+  role: final-acceptance.
