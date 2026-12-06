@@ -20,8 +20,7 @@
 # overrides it.
 #
 # A docs run builds the full candidate set in a staging folder: the two data
-# files, index.html, real-work.html, and the two review outputs when the
-# consumed score differs from the published baseline. It renders through
+# files and index.html. It renders through
 # preview.sh and guide.ts. A missing overview template refuses before any
 # write. leak-check.ts scans exactly the candidate files. Only after the render
 # and leak checks pass does the script copy candidates into docs/. A refusal
@@ -73,8 +72,6 @@ REAL_WORK_OUT="$ROOT/docs/assets/data/real-work.json"
 MODEL_GUIDE_OUT="$ROOT/docs/assets/data/model-guide.json"
 REVIEW_JSON_OUT="$ROOT/docs/assets/data/review.json"
 INDEX_OUT="$ROOT/docs/index.html"
-REAL_WORK_PAGE="$ROOT/docs/real-work.html"
-REVIEW_PAGE="$ROOT/docs/review.html"
 PRIVATE_DIR="${MODEL_GUIDE_PRIVATE_DIR:-$HOME/.local/share/lending-desk-bench/model-guide}"
 
 # The newest review score file wins. The whole-path comparison keeps a name
@@ -93,41 +90,6 @@ newest_score_file() {
 }
 SCORES="$(newest_score_file "$GUIDE_DATA/review-scores")"
 
-score_has_complete_route() {
-  local file="$1"
-  [ -n "$file" ] && [ -f "$file" ] || return 1
-  python3 - "$file" <<'PY'
-import json
-import sys
-
-try:
-    with open(sys.argv[1], encoding="utf-8") as handle:
-        doc = json.load(handle)
-except (OSError, ValueError):
-    raise SystemExit(1)
-routes = doc.get("routes") if isinstance(doc, dict) else None
-raise SystemExit(0 if any(
-    isinstance(row, dict) and row.get("state") == "complete"
-    for row in (routes or [])
-) else 1)
-PY
-}
-
-# The review outputs join the candidate set when the consumed score differs
-# from the published baseline. Without a published score, a complete route is
-# the new result worth publishing.
-PUBLISH_REVIEW=0
-PUBLISH_SCORE=0
-if [ -n "$SCORES" ]; then
-  if [ -f "$REVIEW_JSON_OUT" ]; then
-    if ! cmp -s "$SCORES" "$REVIEW_JSON_OUT"; then
-      PUBLISH_REVIEW=1
-      PUBLISH_SCORE=1
-    fi
-  elif score_has_complete_route "$SCORES"; then
-    PUBLISH_REVIEW=1
-  fi
-fi
 
 # A real private input holds seeded-line data. Replicate the folder rule of
 # leak-check.ts: <private>/sets/<set>/diffs/*.diff must carry a line of at
@@ -177,9 +139,8 @@ raise SystemExit(1)
 PY
 }
 
-# A docs write needs the consent record, a real private input, the guide
-# section template and, when a review page will be built, the review template.
-# Refuse before any write.
+# A docs write needs the consent record, a real private input, and the guide
+# section template. Refuse before any write.
 if [ "$DOCS" -eq 1 ] && [ ! -f "$APPROVAL" ]; then
   echo "update: no approval record"
   exit 2
@@ -200,12 +161,6 @@ if [ "$DOCS" -eq 1 ] && [ ! -f "$SCRIPT_DIR/pages/guide-section.html" ]; then
   echo "update: no overview template"
   exit 2
 fi
-if [ "$DOCS" -eq 1 ] && [ "$PUBLISH_REVIEW" -eq 1 ] \
-  && [ ! -f "$SCRIPT_DIR/pages/review.html" ]; then
-  echo "update: no review template"
-  exit 2
-fi
-
 # Refuse a symlink on any path this script writes through, before any write.
 PREVIEW_CHAIN=()
 NEXT="$PREVIEW_ABS"
@@ -214,8 +169,8 @@ while [ "$NEXT" != "$ROOT" ] && [ "$NEXT" != "/" ] && [ "$NEXT" != "." ]; do
   NEXT="${NEXT%/*}"
 done
 for path in "$ROOT/docs" "$ROOT/docs/assets" "$DATA_ABS" "$REAL_WORK_OUT" \
-  "$MODEL_GUIDE_OUT" "$REVIEW_JSON_OUT" "$INDEX_OUT" "$REAL_WORK_PAGE" \
-  "$REVIEW_PAGE" "${PREVIEW_CHAIN[@]}" "$PREVIEW_ABS/real-work.json" \
+  "$MODEL_GUIDE_OUT" "$REVIEW_JSON_OUT" "$INDEX_OUT" \
+  "${PREVIEW_CHAIN[@]}" "$PREVIEW_ABS/real-work.json" \
   "$PREVIEW_ABS/model-guide.json"; do
   if [ -L "$path" ]; then
     echo "update: refused path $path"
@@ -298,25 +253,11 @@ mkdir -p "$CAND/docs/assets/data"
 cp "$STAGING/real-work.json" "$CAND/docs/assets/data/real-work.json"
 cp "$STAGING/model-guide.json" "$CAND/docs/assets/data/model-guide.json"
 cp "$PAGES_PREVIEW/index.html" "$CAND/docs/index.html"
-cp "$PAGES_PREVIEW/real-work.html" "$CAND/docs/real-work.html"
 COMMIT_REL=(
   "docs/assets/data/model-guide.json"
   "docs/assets/data/real-work.json"
   "docs/index.html"
-  "docs/real-work.html"
 )
-if [ "$PUBLISH_REVIEW" -eq 1 ]; then
-  cp "$PAGES_PREVIEW/review.html" "$CAND/docs/review.html"
-  COMMIT_REL+=("docs/review.html")
-fi
-if [ "$PUBLISH_SCORE" -eq 1 ]; then
-  cp "$PAGES_PREVIEW/review.json" "$CAND/docs/assets/data/review.json"
-  COMMIT_REL+=("docs/assets/data/review.json")
-elif [ "$PUBLISH_REVIEW" -eq 1 ]; then
-  # The rendered score is still a candidate for the leak scan before it
-  # becomes a published baseline.
-  cp "$PAGES_PREVIEW/review.json" "$CAND/docs/assets/data/review.json"
-fi
 
 # Scan exactly the candidate files in a throwaway repo. The raw finding never
 # reaches stdout: one `update: leak <path>` line is the public refusal.

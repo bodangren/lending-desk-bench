@@ -95,8 +95,6 @@ PUBLISH_ALLOW=(
   "docs/assets/data/model-guide.json"
   "docs/assets/data/review.json"
   "docs/index.html"
-  "docs/real-work.html"
-  "docs/review.html"
 )
 # The model pages docs/models/<id>.html of the ids in benchmark.json are also
 # allowed. publication_model_page accepts them, not a list entry.
@@ -107,8 +105,6 @@ INGEST_ALLOW=(
   "docs/assets/data/model-guide.json"
   "docs/assets/data/review.json"
   "docs/index.html"
-  "docs/real-work.html"
-  "docs/review.html"
 )
 PRIVATE_DIR="${MODEL_GUIDE_PRIVATE_DIR:-$HOME/.local/share/lending-desk-bench/model-guide}"
 LAST_START="${BENCH_DAILY_LAST_START:-20:00}"
