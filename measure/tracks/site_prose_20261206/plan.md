@@ -52,18 +52,24 @@ folders and `measure/`.
 
 - [ ] 1.1 Red: Add `harness/site-tests/prose-budget.test.ts` and the fixture
   `harness/site-tests/fixtures/prose-budget.json`. The fixture holds the
-  baseline count from the base commit and the one rule for counted prose. The
-  test reads every published page under `docs/`, counts the prose and compares
-  the count with the budget of FR-1. The test excludes the non-prose elements
-  of FR-3. The test fails on the current pages because the count is above the
-  budget. Owner role: mid-red.
+  baseline count from the base commit. The fixture holds the one rule for
+  counted prose. The fixture holds the list of the data paths that render as
+  text. The Red role derives the path list from the generators and the page
+  scripts and records it in the fixture.
+  The test reads every published page under `docs/` and counts two sources.
+  The first source is the static text of the page. The second source is the
+  prose value at each data path. The test compares the count with the budget
+  of FR-1. The test excludes the non-prose elements of FR-3. A data path that
+  no longer exists counts as absent. The test fails on the current pages
+  because the count is above the budget. Owner role: mid-red.
 - [ ] 1.2 Red: Add the word-rule cases to
-  `harness/site-tests/prose-budget.test.ts`. A bullet note has 4 to 10 words
-  and names one legend, table or graph. A hero lede that holds text is one
-  short line of 4 to 10 words. The lede may not grow into a sentence. The test
-  accepts the lede lines as short lines and still fails on the current pages.
-  The test reads the lede list from the fixture, so no page list is written
-  twice. Owner role: mid-red.
+  `harness/site-tests/prose-budget.test.ts`. The cases cover the static text
+  of the pages and the prose value at each data path. A bullet note has 4 to
+  10 words and names one legend, table or graph. A hero lede that holds text
+  is one short line of 4 to 10 words. The lede may not grow into a sentence.
+  The test accepts the lede lines as short lines and still fails on the
+  current pages. The test reads the lede list and the data path list from the
+  fixture, so no page list is written twice. Owner role: mid-red.
 - [ ] 1.3 Red: Add the removal cases for FR-10, FR-11 and FR-16. The cases
   fail while `docs/real-work.html`, `docs/review.html` or their page
   templates exist. The cases read the nav labels and the nav targets of every
@@ -83,7 +89,11 @@ folders and `measure/`.
   with their numbers, their reason and their failed checks. Owner role:
   mid-red.
 - [ ] 1.6 Red: Move the existing site and model-guide tests to the five-link
-  contract and to the pages that stay. In
+  contract and to the pages that stay. The Red role finds every test file
+  under `harness/` that names `docs/real-work.html`, `docs/review.html`,
+  `harness/model-guide/pages/real-work.html` or
+  `harness/model-guide/pages/review.html`. The Red role moves each one to the
+  contract of the pages that stay. In
   `harness/site-tests/one-header.test.ts`, the nav labels and the nav targets
   drop the two removed links. The hero cases of the two removed pages and the
   template cases of their templates go with them. In
@@ -154,10 +164,12 @@ before the phase ends.
   Every published page and the model page template carry the five-link nav.
   The pages under `docs/` match the output of the generators at the same
   commit. Owner role: jr-green.
-- [ ] 2.10 Green: Update the site and model-guide tests to the five-link
-  contract and to the pages that stay. The nav carries the five labels
-  Overview, Methodology, Results, Models and Tracks on every published page
-  and in the model page template. Owner role: jr-green.
+- [ ] 2.10 Green: Confirm the committed Red tests at the Green HEAD. The
+  nav on every published page and in the model page template carries the five
+  labels Overview, Methodology, Results, Models and Tracks. Green edits no
+  test file. If a committed Red test contradicts the spec, Green stops and
+  returns a blocked result whose handoff asks for a Mid Red retry. Owner role:
+  jr-green.
 - [ ] 2.11 Green: Run the gates. Run the site gate and the two logic gates
   from the Test commands section through `heavy-run.sh`. Save the logs at
   `measure/runs/site_prose_20261206/`. Record the exit codes and the summary

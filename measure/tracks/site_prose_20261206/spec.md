@@ -54,6 +54,7 @@ Tests:
 - `harness/site-tests/board-standing.test.ts`
 - `harness/site-tests/domain-trust.test.ts`
 - `harness/model-guide-tests/update-pages.test.ts`
+- every test file under `harness/` that names a removed page or its template
 
 FR-10 deletes `harness/model-guide/pages/real-work.html`. FR-11 deletes
 `harness/model-guide/pages/review.html`.
@@ -62,9 +63,15 @@ FR-10 deletes `harness/model-guide/pages/real-work.html`. FR-11 deletes
 
 - **Published page:** an HTML file under `docs/` that GitHub Pages serves.
 - **Prose:** the sentences and phrases a reader reads as explanation.
+- **Data value:** a value under `docs/assets/data/`. A page renders it as
+  text.
+- **Prose value:** a data value that holds prose.
+- **Plain value:** a data value that holds no prose. It holds a number, a
+  score, a name, a date, a flag, a path or an id.
 - **Non-prose element:** the text of a site nav label, a page heading, a table
-  header, a legend label, a chart label, an axis label, a button label or a
-  data value.
+  header or a legend label.
+- **Non-prose element:** the text of a chart label, an axis label, a button
+  label or a plain value.
 - **Counted prose:** the prose of every published page, measured by the rule in
   FR-9.
 - **Base commit:** `db3e6ac61ba2b32f7475647957a274ffd684797f`.
@@ -86,6 +93,8 @@ FR-10 deletes `harness/model-guide/pages/real-work.html`. FR-11 deletes
 
 - The counted prose across every published page is at most one tenth of the
   counted prose at the base commit.
+- The baseline counts the static text and the prose values in the same way as
+  the current count.
 - The fixture `harness/site-tests/fixtures/prose-budget.json` holds the
   baseline count and the current count. This spec holds no count.
 
@@ -103,14 +112,20 @@ FR-10 deletes `harness/model-guide/pages/real-work.html`. FR-11 deletes
 ### FR-3 — Non-prose elements stay
 
 - These elements keep their text: site nav labels, page headings, table
-  headers, legend labels, chart labels, axis labels, button labels and data
+  headers, legend labels, chart labels, axis labels, button labels and plain
   values.
 - FR-16 changes the nav label set. No other rule changes these elements.
 
 ### FR-4 — Text-only change
 
-- The trim changes the words of the prose and the list markup that holds them.
-- The trim changes no stylesheet, no script, no data value and no chart.
+- The prose trim changes the words of the prose. It changes the static text
+  of the pages, the prose values of the data files and the prose inside the
+  generator templates.
+- The prose trim changes no script logic, no stylesheet, no chart and no
+  plain value.
+- FR-15 is the one removal that edits a script and drops two charts. It is
+  the exception to this rule. FR-16 changes the nav links in the same
+  template and drops no chart.
 - The track removes only the elements of FR-10 to FR-15. It adds no new page,
   section, card, table or graph.
 
@@ -160,8 +175,15 @@ FR-10 deletes `harness/model-guide/pages/real-work.html`. FR-11 deletes
 - The fixture `harness/site-tests/fixtures/prose-budget.json` holds the one
   definition of counted prose, the baseline count from the base commit and the
   current count.
-- Counted prose covers the sentences and phrases a reader reads as
-  explanation.
+- Counted prose is the text a reader sees on a published page. It is the
+  static text of the page plus every prose value that the page renders as
+  text.
+- The fixture holds the list of the data paths that render as text. The test
+  and the implementation read that one list.
+- The Red role derives the list from the generators and the page scripts and
+  records it in the fixture.
+- A data path that no longer exists counts as absent. It never fails the
+  test.
 - Counted prose excludes the non-prose elements of FR-3.
 - FR-3 and FR-9 name the same set of excluded elements. No element falls
   between them.
@@ -188,6 +210,8 @@ FR-10 deletes `harness/model-guide/pages/real-work.html`. FR-11 deletes
 
 - Remove the card and its list from `docs/index.html`.
 - Remove the audiences block from `harness/export-site-data.py`.
+- The fixture path list keeps the audiences path. A path that no longer
+  exists counts as absent, not as a failure.
 - Reason: the card lists audiences. It shows no result and no method.
 
 ### FR-13 — Remove the "Sources behind the harness" section (R4)
@@ -218,8 +242,8 @@ FR-10 deletes `harness/model-guide/pages/real-work.html`. FR-11 deletes
 - `harness/model-guide/update.sh`, `harness/model-guide/preview.sh` and
   `harness/cron-daily.sh` stop building, previewing and committing the two
   removed pages.
-- The tests that name the two removed pages or the seven nav labels move to
-  the five-link contract.
+- Every test under `harness/` that names the two removed pages or the seven
+  nav labels moves to the five-link contract.
 - The model guide table on `docs/index.html` keeps its Evidence column. The
   column holds text and no link to either removed page.
 
@@ -236,8 +260,8 @@ FR-10 deletes `harness/model-guide/pages/real-work.html`. FR-11 deletes
 ## Non-Functional Requirements
 
 - NFR-1: The track runs no model and spends no Go usage.
-- NFR-2: The track changes no benchmark suite, no fixture and no runner hash.
-  It changes no run and no score.
+- NFR-2: The track changes no benchmark suite, no benchmark fixture and no
+  runner hash. It changes no run and no score.
 - NFR-3: Every published page keeps one nav, one hero header and one active
   nav link.
 - NFR-4: The published pages stay static files under `docs/`. The site needs
@@ -247,10 +271,11 @@ FR-10 deletes `harness/model-guide/pages/real-work.html`. FR-11 deletes
 
 ## Acceptance Criteria
 
-- AC-1: The prose budget test passes. It reads the baseline count and the
-  current count from the fixture.
-- AC-2: Every bullet note in the published pages has 4 to 10 words and names
-  one legend, table or graph.
+- AC-1: The prose budget test passes. It counts the static text of the pages
+  and the prose values that the pages render. It reads the baseline count, the
+  current count and the data path list from the fixture.
+- AC-2: Every bullet note in the published pages and in the prose values
+  has 4 to 10 words and names one legend, table or graph.
 - AC-3: Every hero lede that holds text is one short line of 4 to 10 words.
 - AC-4: The nav on every published page carries the five labels in order, and
   every nav target resolves on disk.
@@ -282,8 +307,8 @@ that requirement and its plan tasks. The other items stay in force.
 
 ## Out of Scope
 
-- The benchmark suites, the fixture, the scoring and the runs.
-- The published data values and the charts that show them.
+- The benchmark suites, the benchmark fixture, the scoring and the runs.
+- The plain values in the data files and the charts that show them.
 - The model guide table content and the model pick rows.
 - The domain trust matrix, the domain heatmap and the failure modes.
 - The four track results on `docs/tracks.html`.
