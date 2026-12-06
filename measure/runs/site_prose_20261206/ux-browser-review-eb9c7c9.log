@@ -1,0 +1,28 @@
+UX browser review log — site_prose_20261206 Phase 2 (HEAD eb9c7c9)
+Role base: eb9c7c9 | Phase base: 8a2683f | Audited HEAD: eb9c7c9 (HEAD is current per session git rev-parse)
+
+Method: shell and browser automation were unavailable in this session (permission denied), so the http://127.0.0.1:8765 live open at 1280px/390px could not run. Review used static reads of docs/index.html, methodology.html, results.html, tracks.html, models/index.html, models/muse-spark-1.3-contributor.html, site.css, plus grep sweeps over docs/ and the Green gate log green-combined.log (34 passed).
+
+Static results: one nav, one hero, one active link per page — pass. Five-link nav in order on all pages — pass. Removed pages unreachable — pass. Keep-list containers present — pass. Responsive CSS rules present — pass. Accessibility semantics present — pass.
+
+Blocking: B1 live 1280px/390px verification missing; test-strategy 11.6 says a missing 390px check blocks the phase.
+Non-blocking: N1 tracks hero four-line stack; N2 wide app-code table cell; N3 empty arm-b-note pre-JS.
+No gate is claimed passed. Retry recommendation: escalate_human.
+
+MEASURE_AGENT_RESULT
+role: ux-browser-review
+track: site_prose_20261206
+phase: Phase 2: Trim the prose and remove the extraneous elements
+phase_base_sha: 8a2683f320e942db16f5974397fde3a3bdca
+role_base_sha: eb9c7c95f4c09f0e93fcdeaf3092fda167422fd4
+audited_head_sha: eb9c7c95f4c09f0e93fcdeaf3092fda167422fd4
+head_current: true
+verdict: blocked: live 1280px and 390px browser checks could not run in this session; static DOM, nav, hero, deletion, keep-list, responsive-CSS, and accessibility-semantics checks all pass
+ux_applicability: applicable
+webbridge_status: not_run: browser and shell automation were unavailable in this review session, so no live page was opened
+blocking_findings: B1: live browser verification at 1280px and 390px was not performed; test-strategy 11.6 states a missing 390px check blocks the phase
+nonblocking_findings: N1 tracks hero four-line stack; N2 wide app-code table cell scrolls via table-wrap; N3 empty arm-b-note pre-JS
+retry_recommendation: escalate_human
+handoff: QUESTION: Live 1280px/390px browser evidence is missing because this review session could not run a server or browser (shell permission denied). OPTIONS: (a) orchestrator runs the live browser pass over http://127.0.0.1:8765 for index plus one model page, methodology, results, tracks at 1280px and 390px and appends screenshots/snapshots; (b) orchestrator accepts this static-only UX review as sufficient for Phase 2. Handoff result JSON: measure/runs/site_prose_20261206/ux-browser-review-eb9c7c9.json. No gate is claimed passed.
+status: blocked
+END_MEASURE_AGENT_RESULT

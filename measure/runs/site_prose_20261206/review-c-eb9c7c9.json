@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "status": "pass",
+  "summary": "Review C Phase 2 contract passes with zero blocking findings. All 31 published pages plus the model template hold one five-link nav with one active link and disk-resolving targets. The three pipelines no longer build, preview or commit either removed page, and neither page nor template exists. The Evidence column holds text with no removed-page link. No secret or host path reaches published output and the trimmed templates keep escaping their data. The export guardrail keeps its snapshot validity logic, publish step, pricing source and docs-and-ops string.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "F1 [Major] model-page-wiring: The model page template dropped the footer back-link to the models index, a deletion outside R1 to R6. Rationale: FR-4 says the track removes only the elements of FR-10 to FR-15, and FR-16 changes only the five site-nav links. The footer link is not in the deletion set. The top nav Models link still resolves to the index, so no route breaks. Review B owns the removal-set decision."
+  ],
+  "evidence": [
+    "Provenance: git rev-parse HEAD = eb9c7c95f4c09f0e93fcdeaf3092fda167422fd4; phase base, role base and audited head all resolve; HEAD is current; git status shows only .opencode/, harness/harness/ and harness/wt.txt as untracked and untouched.",
+    "contract_applicability: test-strategy.md section 11 table marks Review C applicable to Phase 2, and section 11.4 names the nav, target resolution and pipeline checks; the exact phase diff 8a2683f..eb9c7c9 changes those published pages, the template and the three pipelines.",
+    "Nav check: read-only Python scan of docs/**/*.html found 31 pages, each with exactly one nav.site-nav, the five labels Overview, Methodology, Results, Models, Tracks in order, exactly one a.active, and every nav target resolving to a file on disk; problems = none.",
+    "Template nav: harness/generate-model-pages.py:30-38 holds nav.site-nav with the same five labels, one active Models link, and header class hero hero-model wrap at line 43.",
+    "Removed pages: docs/real-work.html, docs/review.html, harness/model-guide/pages/real-work.html and harness/model-guide/pages/review.html are absent on disk; grep over the three pipelines finds no real-work.html or review.html reference.",
+    "Evidence column: docs/index.html:43 holds the Evidence header and lines 47-52 hold text cells with no anchor to a removed page; harness/model-guide/pages/guide-section.html carries the same header and the OVERVIEW-ROWS token.",
+    "Secrets and escaping: grep for /home/, /Users/, .local/share, MODEL_GUIDE_PRIVATE and token patterns over docs/ found no match. harness/model-guide/preview.sh:301-302 esc() uses html.escape and lines 364-396 overview_rows() escapes kind, pick, second, evidence and evidence_date; harness/generate-model-pages.py uses escapeHtml for rendered data.",
+    "Export guardrail: Python token check over harness/export-site-data.py found none missing among load_go_pricing, batch_models, _valid_catalog_body, _valid_snapshot, newest_snapshot_source, domain_trust_block, main, docs-and-ops, go-catalog-, fetched_at and retrieved; lines 234-267 hold snapshot validity and lines 899-1044 hold publish, pricing and docs-and-ops.",
+    "Hero ledes: docs/index.html renders b.tagline + b.purpose from docs/assets/data/benchmark.json as 'Table shows model scores for real implementation work' (8 words, one line); docs/tracks.html:29 holds 'Four track tables show latest weekly model scores' (8 words, one line).",
+    "Bullet notes: section-lede lines on docs/methodology.html, docs/results.html, docs/tracks.html and docs/index.html name a table, graph or legend on their own page, for example docs/results.html:94 'Heatmap table shows domain rates'.",
+    "Gate logs reviewed: green-combined.log shows Test Files 3 passed (3), Tests 34 passed (34); green-prose-budget.log 19 passed; green-one-header.log 8 passed; green-update-pages.log 7 passed; green-project-checks.log 2 files and 16 tests passed; green-project-lint.log records project_lint_output exit 0.",
+    "FR-15 canvas check: the model template and all generated model pages hold only the peer canvas; no radar or bars canvas id and no getElementById reference to either remains."
+  ],
+  "commands": [
+    "git rev-parse HEAD && git status --porcelain && git diff --name-status 8a2683f..eb9c7c9",
+    "python3 read-only nav scan over docs/**/*.html (31 pages)",
+    "grep -n -E 'real-work\\.html|review\\.html' harness/cron-daily.sh harness/model-guide/update.sh harness/model-guide/preview.sh",
+    "python3 read-only export guardrail token check and canvas scan",
+    "grep -rn secret and host-path patterns over docs/",
+    "read of measure/runs/site_prose_20261206/green-*.log"
+  ],
+  "changed_files": [
+    "measure/runs/site_prose_20261206/review-c-eb9c7c9.json",
+    "measure/runs/site_prose_20261206/review-c-eb9c7c9.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "opencode/hy4-flash-free#high",
+  "ratings": [
+    {"axis": "correctness", "score": 4, "evidence": "All 31 published pages plus the model template hold the five-link nav, one active link and resolving targets; export guardrail tokens are all present in harness/export-site-data.py."},
+    {"axis": "test_meaning", "score": 4, "evidence": "green-combined.log reports Test Files 3 passed (3) and Tests 34 passed (34) over prose-budget, one-header and update-pages."},
+    {"axis": "scope_discipline", "score": 3, "evidence": "The phase diff touches only governed files and measure/, but the model template dropped the footer back-link outside R1 to R6 (harness/generate-model-pages.py TEMPLATE diff)."},
+    {"axis": "evidence_quality", "score": 5, "evidence": "Every claim rests on a command result or file:line, for example docs/index.html:43 for the Evidence column and preview.sh:301-302 for escaping."}
+  ],
+  "phase_base_sha": "8a2683f320e942db42f16bc5974397fde3a3bdca",
+  "role_base_sha": "eb9c7c95f4c09f0e93fcdeaf3092fda167422fd4",
+  "audited_head_sha": "eb9c7c95f4c09f0e93fcdeaf3092fda167422fd4",
+  "head_current": true,
+  "contract_applicability": "applicable",
+  "ux_applicability": "applicable",
+  "webbridge_status": "not_run",
+  "webbridge_evidence": {
+    "screenshots": [],
+    "accessibility_snapshots": [],
+    "interactions": []
+  },
+  "track": "site_prose_20261206",
+  "phase": "Phase 2: Trim the prose and remove the extraneous elements",
+  "role": "review-c"
+}

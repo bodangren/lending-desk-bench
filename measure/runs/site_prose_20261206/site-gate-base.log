@@ -1,0 +1,356 @@
+
+ RUN  v5.1.2 /home/daniebo/Desktop/lending-desk-bench/harness
+
+ ❯ model-guide-tests/update-pages.test.ts (12 tests | 4 failed) 28070ms
+   ❯ the weekly update page refresh (spec FR-3) (12)
+     × P1: the approved run commits the two data files plus index.html and real-work.html 2013ms
+     ✓ P2a: with a changed score file docs/review.html joins the commit 1987ms
+     × P2b: with no score file docs/review.html stays out of the commit 1998ms
+     ✓ P3: the rebuild runs through preview.sh and guide.ts, so fixture data reaches the pages 2014ms
+     ✓ P4: a rerun with unchanged data exits 0 and makes no commit 3711ms
+     × P5: staging uses explicit paths, so an unrelated dirty file stays uncommitted 2030ms
+     ✓ F2a: a changed incomplete score file rebuilds review.html and review.json with the new rendering 3682ms
+     ✓ F2b: an unchanged complete score file leaves the published review page alone 2690ms
+     ✓ F7: a missing overview template refuses before any commit 103ms
+     ✓ F15: a missing review template with a changed score refuses before any commit 2052ms
+     × F9a: a commit prints one update: committed line per committed path 2020ms
+     ✓ F9b: a no-op prints update: no change and exits 0 3725ms
+ ❯ model-guide-tests/adversarial-p2.test.ts (13 tests | 2 failed) 11784ms
+   ✓ adversarial phase 2: guide tie-break, score freshness, rerun, flags, symlinks (5)
+     ✓ P2ADV-1 tie-break (spec D13): an equal worst score ranks the higher median first, not the alphabetically first route 210ms
+     ✓ P2ADV-2 newest score file (preview.sh/update.sh header): the newest file by date wins, not the alphabetically last glob match 882ms
+     ✓ P2ADV-3 rerun (spec D19): a weekly update with unchanged data exits 0 3706ms
+     ✓ P2ADV-4 unknown flags (guide.ts header `args`): inherited Object.prototype keys are refused 487ms
+     ✓ P2ADV-5 symlinked data dir (spec D21): update.sh writes no file outside the repo 85ms
+   ❯ adversarial phase 2: boundaries, page contract, and input matrix (8)
+     × P2ADV-6 stale page mark (spec D19): evidence older than 14 days shows the stale mark above the table 917ms
+     ✓ P2ADV-8 hostile names (spec D18): every overview cell with a hostile model name is escaped on the page 911ms
+     ✓ P2ADV-9 flag matrix (guide.ts header): each missing flag is refused with args 1359ms
+     ✓ P2ADV-10 failed guide step (update.sh header): a refused guide run writes nothing into the repo 822ms
+     ✓ P2ADV-11 repo path with a space: update.sh runs before the approval with preview-only writes 861ms
+     ✓ P2ADV-12 filter precision (spec D17, anti-pattern A7): a value that names a banned word passes, a banned key is refused 188ms
+     ✓ P2ADV-13 route result form (D17 with the 2.4a ruling): each route maps to `x of y` and the page shows both results 1012ms
+     × P2ADV-14 stale boundary (spec D19, FR-6): 14 days is fresh, 15 days is stale 314ms
+ ❯ model-guide-tests/review-score.test.ts (33 tests | 1 failed) 7328ms
+   ✓ R1 the match (5)
+     ✓ R1 matches a finding in the window and counts the plant weight once 105ms
+     ✓ R1 accepts an alternate class of accepted_classes 96ms
+     ✓ R1 treats a second finding on a found plant as a duplicate 97ms
+     ✓ R1 ignores finding 31 and later 97ms
+     ✓ R1 looks up a verdict by the route-blind claim id, not the output position 196ms
+   ✓ R2 the window and the nearer plant (5)
+     ✓ R2 matches new_lines[0] - 3 and new_lines[1] + 3, and not one line further 297ms
+     ✓ R2 does not find a wrong class at the right line under a real-defect verdict 104ms
+     ✓ R2 does not find a wrong line outside the window under a real-defect verdict 94ms
+     ✓ R2 matches a finding between two plants to the nearer plant 105ms
+     ✓ R2 matches two findings between two plants to each plant 105ms
+   ✓ R3 the score and the counts (3)
+     ✓ R3 applies max(0, 100 F / W - 2 X) and records the counts 106ms
+     ✓ R3 makes a score below 0 become 0 108ms
+     ✓ R3 counts every plant of an invalid review as missed at every level 106ms
+   ✓ R4 invalid reviews and pass states (3)
+     ✓ R4 makes an invalid review with 0 found and 0 false claims 408ms
+     ✓ R4 marks an unclear verdict provisional and keeps the rank 298ms
+     ✓ R4 gives incomplete with fewer than 3 complete passes 203ms
+   ✓ R5 the rank (3)
+     ✓ R5 ranks by the worst pass 592ms
+     ✓ R5 breaks a tie by the higher worst blocker recall 587ms
+     ✓ R5 breaks a remaining tie by the higher median 588ms
+   ❯ R6 the score file shape and the write flags (6)
+     ✓ R6 holds no secret field and no finding text 98ms
+     ✓ R6 writes routes[].passes as the array of that route's pass records 309ms
+     × R6 satisfies the guide.ts reader and names the route in the Code review row 414ms
+     ✓ P3B1-2 refuses a symlink at the score-file target before any write 97ms
+     ✓ P3B1-5 refuses a set id that is not a plain name 91ms
+     ✓ each missing value exits 2 with one named line and writes nothing 95ms
+   ✓ R7 the incomplete reason of task 4.14 (PM ruling 2026-11-22) (4)
+     ✓ R7 writes incomplete_reason on every incomplete route and keeps every other field 789ms
+     ✓ R7 writes no incomplete_reason when the flag is absent (guard) 405ms
+     ✓ R7 refuses a reason with a key shape without printing the value 97ms
+     ✓ R7 needs a value for --incomplete-reason 103ms
+   ✓ 4.13u the scorer reads the real event stream (Review C 2fdb8f8) (2)
+     ✓ scores an event-stream output the same as the same answer in plain text 203ms
+     ✓ still scores a plain-text output 108ms
+   ✓ F1 the zero-pass pilot route (Review A F1, PM 2026-11-22 fix round) (2)
+     ✓ F1 creates a zero-pass route row with null scores and the reason 116ms
+     ✓ F1 creates a zero-pass route row with no reason field when the flag is absent 98ms
+ ❯ model-guide-tests/input-check.test.ts (23 tests | 1 failed) 2105ms
+   ✓ FX1 the committed page B fixture (1)
+     ✓ FX1: the committed MANIFEST holds the SHA-256 and the size of each fixture file 2ms
+   ✓ DS1 integrity of each staged file (4)
+     ✓ DS1: one flipped byte of ra-outcomes-2026-10-20.json with the size and the JSON shape intact gives sha256 and no output file 108ms
+     ✓ DS1: one flipped byte of aa-reliability-2026-10-20.json with the size and the JSON shape intact gives sha256 and no output file 104ms
+     ✓ DS1: one flipped byte of allowed-routes-2026-10-20.json with the size and the JSON shape intact gives sha256 and no output file 98ms
+     ✓ DS1: a MANIFEST size of plus or minus one with the right SHA-256 gives size 96ms
+   ✓ DS2 order and refusals (13)
+     ✓ DS2: a flipped byte that also breaks the JSON gives sha256, not json 101ms
+     ✓ DS2: a right SHA-256 with invalid JSON gives json 101ms
+     ✓ DS2: no MANIFEST gives manifest with the manifest file name 104ms
+     ✓ DS2: a MANIFEST with no line for one file gives manifest with the file name 95ms
+     ✓ DS2: a MANIFEST line that names ../decoy.json gives manifest and the decoy is never read 99ms
+     ✓ DS2: a MANIFEST line that names sub/name.json gives manifest and the decoy is never read 101ms
+     ✓ DS2: a missing data file gives input with the file name 97ms
+     ✓ DS2: an outcomes file that is not an array gives schema with the file name 100ms
+     ✓ DS2: an AA file with no models object gives schema with the file name 98ms
+     ✓ DS2: an allowed file that lacks an array gives schema with the file name 94ms
+     ✓ DS2: no argument gives one usage line on stderr, empty stdout, and no file 94ms
+     ✓ DS2: an empty manifest value gives one usage line on stderr, empty stdout, and no file 94ms
+     ✓ DS2: an unknown flag gives one usage line on stderr, empty stdout, and no file 96ms
+   ✓ RA-3 the MANIFEST line names of spec D16 Inputs (3)
+     ✓ RA-3: a line whose date differs from the manifest date gives manifest with that name 98ms
+     ✓ RA-3: a line name with no kind prefix gives manifest with that name 102ms
+     ✓ RA-3: two lines of the same kind give manifest with that name 102ms
+   ✓ DS3 no copy of an input file (1)
+     ✓ DS3: a passing run writes no input file name and no input bytes outside the staged folder 108ms
+   ❯ FX3 no real dated file name in a test (1)
+     × FX3: no test file names a real dated data file or the real MANIFEST 10ms
+ ❯ site-tests/board-standing.test.ts (9 tests | 1 failed) 12ms
+   ❯ boardStanding (7)
+     ✓ ranks a fresh, repeated row 2ms
+     ✓ marks an old row provisional 0ms
+     ✓ marks a single run provisional 0ms
+     ✓ marks a row without repeats provisional 0ms
+     ✓ marks a bad week text provisional 0ms
+     ✓ handles the ISO year boundary 0ms
+     × marks the four frozen rows of the published board 7ms
+   ✓ BOARD_FROZEN_NOTE (2)
+     ✓ keeps the frozen note exact 0ms
+     ✓ is imported by both pages 0ms
+ ❯ site-tests/domain-trust-adversarial.test.ts (0 test)
+ ❯ site-tests/domain-trust.test.ts (0 test)
+ ✓ site-tests/one-header.test.ts (9 tests) 20ms
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  site-tests/domain-trust-adversarial.test.ts [ site-tests/domain-trust-adversarial.test.ts ]
+Error: ENOENT: no such file or directory, open '/home/daniebo/Desktop/lending-desk-bench/measure/tracks/domain_trust/preview.json'
+ ❯ site-tests/domain-trust-adversarial.test.ts:24:28
+     22| const SITE_JS = resolve(REPO, "docs/assets/js/site.js");
+     23| const PUBLISHED = resolve(REPO, "docs/assets/data/benchmark.json");
+     24| const PREVIEW = JSON.parse(readFileSync(resolve(REPO, "measure/tracks/…
+       |                            ^
+     25|   n_min: number;
+     26|   probe_map: Record<string, { domain: string; kind: string }>;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/11]⎯
+
+ FAIL  site-tests/domain-trust.test.ts [ site-tests/domain-trust.test.ts ]
+Error: ENOENT: no such file or directory, open '/home/daniebo/Desktop/lending-desk-bench/measure/tracks/domain_trust/preview.json'
+ ❯ site-tests/domain-trust.test.ts:14:28
+     12| const EXPORT_SCRIPT = resolve(HARNESS, "export-site-data.py");
+     13| const DOMAIN_TRUST_SRC = resolve(HARNESS, "domain_trust.py");
+     14| const PREVIEW = JSON.parse(readFileSync(resolve(REPO, "measure/tracks/…
+       |                            ^
+     15|   n_min: number;
+     16|   probe_map: Record<string, { domain: string; kind: string }>;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/11]⎯
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 9 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  model-guide-tests/adversarial-p2.test.ts > adversarial phase 2: boundaries, page contract, and input matrix > P2ADV-6 stale page mark (spec D19): evidence older than 14 days shows the stale mark above the table
+AssertionError: 45-day-old evidence is stale: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ model-guide-tests/adversarial-p2.test.ts:464:56
+    462|       readFileSync(join(root, PREVIEW_DIR, "model-guide.json"), "utf8"…
+    463|     );
+    464|     expect(page.stale, "45-day-old evidence is stale").toBe(true);
+       |                                                        ^
+    465|     const index = readFileSync(join(root, PREVIEW_DIR, "index.html"), …
+    466|     expect(index, "the page shows the stale mark").toContain('data-sta…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/11]⎯
+
+ FAIL  model-guide-tests/adversarial-p2.test.ts > adversarial phase 2: boundaries, page contract, and input matrix > P2ADV-14 stale boundary (spec D19, FR-6): 14 days is fresh, 15 days is stale
+AssertionError: evidence 2026-10-20 against --today 2026-11-04: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ model-guide-tests/adversarial-p2.test.ts:776:74
+    774|       const page = JSON.parse(readFileSync(join(run.out, "model-guide.…
+    775|       expect(page.today).toBe(today);
+    776|       expect(page.stale, `evidence 2026-10-20 against --today ${today}…
+       |                                                                          ^
+    777|     }
+    778|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/11]⎯
+
+ FAIL  model-guide-tests/input-check.test.ts > FX3 no real dated file name in a test > FX3: no test file names a real dated data file or the real MANIFEST
+AssertionError: a test must build the real file names from two parts: expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "adversarial-p4g.test.ts: MANIFEST-2026-11-17.txt",
++ ]
+
+ ❯ model-guide-tests/input-check.test.ts:529:79
+    527|     };
+    528|     walk(testsDir);
+    529|     expect(offenders, "a test must build the real file names from two …
+       |                                                                               ^
+    530|   });
+    531| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/11]⎯
+
+ FAIL  model-guide-tests/review-score.test.ts > R6 the score file shape and the write flags > R6 satisfies the guide.ts reader and names the route in the Code review row
+AssertionError: input-check: benchmark
+
+: expected 2 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 2
+
+ ❯ model-guide-tests/review-score.test.ts:705:65
+    703|       { cwd: HARNESS, env: env(tempDir("home-guide")), encoding: "utf8…
+    704|     );
+    705|     expect(result.status, `${result.stdout}\n${result.stderr}`).toBe(0…
+       |                                                                 ^
+    706|     const guide = JSON.parse(readFileSync(join(out, "model-guide.json"…
+    707|     const row = guide.rows.find((entry: any) => entry.kind === "Code r…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/11]⎯
+
+ FAIL  model-guide-tests/update-pages.test.ts > the weekly update page refresh (spec FR-3) > P1: the approved run commits the two data files plus index.html and real-work.html
+AssertionError: the commit holds the data files plus the rebuilt pages: expected [ …(5) ] to deeply equal [ …(4) ]
+
+- Expected
++ Received
+
+  [
+    "docs/assets/data/model-guide.json",
+    "docs/assets/data/real-work.json",
+    "docs/index.html",
+    "docs/real-work.html",
++   "docs/review.html",
+  ]
+
+ ❯ model-guide-tests/update-pages.test.ts:376:89
+    374|     expect(result.status, `${result.stdout}\n${result.stderr}`).toBe(0…
+    375|
+    376|     expect(commitPaths(root), "the commit holds the data files plus th…
+       |                                                                                         ^
+    377|       [...DATA_PATHS, ...PAGE_PATHS].sort(),
+    378|     );
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/11]⎯
+
+ FAIL  model-guide-tests/update-pages.test.ts > the weekly update page refresh (spec FR-3) > P2b: with no score file docs/review.html stays out of the commit
+AssertionError: no review.html appears: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ model-guide-tests/update-pages.test.ts:403:85
+    401|     expect(result.status, `${result.stdout}\n${result.stderr}`).toBe(0…
+    402|
+    403|     expect(existsSync(join(root, "docs", "review.html")), "no review.h…
+       |                                                                                     ^
+    404|     expect(commitPaths(root), "review.html is out of the commit").toEq…
+    405|       [...DATA_PATHS, ...PAGE_PATHS].sort(),
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/11]⎯
+
+ FAIL  model-guide-tests/update-pages.test.ts > the weekly update page refresh (spec FR-3) > P5: staging uses explicit paths, so an unrelated dirty file stays uncommitted
+AssertionError: the unrelated file stays out of the commit: expected [ …(5) ] to deeply equal [ …(4) ]
+
+- Expected
++ Received
+
+  [
+    "docs/assets/data/model-guide.json",
+    "docs/assets/data/real-work.json",
+    "docs/index.html",
+    "docs/real-work.html",
++   "docs/review.html",
+  ]
+
+ ❯ model-guide-tests/update-pages.test.ts:451:77
+    449|     expect(result.status, `${result.stdout}\n${result.stderr}`).toBe(0…
+    450|
+    451|     expect(commitPaths(root), "the unrelated file stays out of the com…
+       |                                                                             ^
+    452|       [...DATA_PATHS, ...PAGE_PATHS].sort(),
+    453|     );
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/11]⎯
+
+ FAIL  model-guide-tests/update-pages.test.ts > the weekly update page refresh (spec FR-3) > F9a: a commit prints one update: committed line per committed path
+AssertionError: expected [ …(5) ] to deeply equal [ …(4) ]
+
+- Expected
++ Received
+
+  [
+    "update: committed docs/assets/data/model-guide.json",
+    "update: committed docs/assets/data/real-work.json",
+    "update: committed docs/index.html",
+    "update: committed docs/real-work.html",
++   "update: committed docs/review.html",
+  ]
+
+ ❯ model-guide-tests/update-pages.test.ts:590:19
+    588|
+    589|     const lines = result.stdout.split("\n").map((line) => line.trim())…
+    590|     expect(lines).toEqual(
+       |                   ^
+    591|       [...DATA_PATHS, ...PAGE_PATHS].sort().map((path) => `update: com…
+    592|     );
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/11]⎯
+
+ FAIL  site-tests/board-standing.test.ts > boardStanding > marks the four frozen rows of the published board
+AssertionError: expected [ 'claude-haiku-5-5', …(6) ] to deeply equal [ 'claude-haiku-5-5', …(3) ]
+
+- Expected
++ Received
+
+  [
+    "claude-haiku-5-5",
+    "deepseek-v4.1-flash",
++   "glm-5.3-flash",
+    "gpt-6-luna",
++   "mimo-v2.6-flash",
+    "minimax-m3.1-flash",
++   "muse-spark-1.3-contributor",
+  ]
+
+ ❯ site-tests/board-standing.test.ts:69:25
+     67|       .map((m: { id: string }) => m.id)
+     68|       .sort();
+     69|     expect(provisional).toEqual([
+       |                         ^
+     70|       "claude-haiku-5-5",
+     71|       "deepseek-v4.1-flash",
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/11]⎯
+
+
+ Test Files  7 failed | 1 passed (8)
+      Tests  9 failed | 90 passed (99)
+   Start at  10:38:01
+   Duration  50.08s (tests 100%)
+
+JSON report written to /home/daniebo/Desktop/lending-desk-bench/harness/results.json
+EXIT_CODE=1

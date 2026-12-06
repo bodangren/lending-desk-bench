@@ -1,0 +1,21 @@
+Review C (UX and API) audit — site_prose_20261206 — Phase 2
+Audited HEAD: eb9c7c95f4c09f0e93fcdeaf3092fda167422fd4 (git rev-parse HEAD confirms current)
+Contract applicability: applicable (test-strategy.md sections 11.1 and 11.4; exact phase diff 8a2683f..eb9c7c9)
+Result artifact: measure/runs/site_prose_20261206/review-c-eb9c7c9.json
+
+F1 [Major] model-page-wiring: The model page template dropped the footer back-link to the models index, a deletion outside R1 to R6. Rationale: FR-4 says the track removes only the elements of FR-10 to FR-15, and FR-16 changes only the five site-nav links. The footer link is not in the deletion set. The top nav Models link still resolves to the index, so no route breaks. Review B owns the removal-set decision.
+
+Nav: 31 published pages plus the model template pass the five-label, one-active, resolving-target check. Pipelines: no removed-page reference remains; all four page/template files are absent. Evidence column: text, no removed-page link. Secrets/host paths: none in docs/. Escaping: preview esc() and overview_rows() plus generator escapeHtml are intact. Export guardrail: all named parts present. Hero ledes: index renders 8 words, tracks holds 8 words.
+
+MEASURE_AGENT_RESULT
+role: review-c
+status: complete
+track: site_prose_20261206
+phase: Phase 2: Trim the prose and remove the extraneous elements
+commits: none (audit only; audited range 8a2683f..eb9c7c9, HEAD eb9c7c9)
+tests_run: read-only python3 artifact scans and greps (no product test run by this role); Green gate logs reviewed: green-combined.log 34 passed, green-prose-budget.log 19 passed, green-one-header.log 8 passed, green-update-pages.log 7 passed, green-project-checks.log 16 passed, PROJECT_LINT exit 0
+files_changed: measure/runs/site_prose_20261206/review-c-eb9c7c9.json; measure/runs/site_prose_20261206/review-c-eb9c7c9.log
+plan_updates: none
+known_failures: none in Review C scope; ux-browser-review B1 (live 1280px/390px check) belongs to that role
+handoff: Verdict pass with zero blocking findings. Files checked: spec.md, plan.md, test-strategy.md sections 7-9 and 11, Green diff 8a2683f..eb9c7c9, docs/**/*.html (31 pages), harness/generate-model-pages.py harness/export-site-data.py harness/model-guide/preview.sh harness/model-guide/update.sh harness/cron-daily.sh harness/model-guide/pages/guide-section.html and Green gate logs. One nonblocking finding F1 about the removed model-page footer back-link (removal-set governance sits with Review B). Audited HEAD eb9c7c9 is current. No product code, test, plan or spec was edited. Both artifacts are written to disk under measure/runs/site_prose_20261206/ but are git-ignored by runs/; git add -f was rejected by this role's shell permissions, so the orchestrator must stage them.
+END_MEASURE_AGENT_RESULT

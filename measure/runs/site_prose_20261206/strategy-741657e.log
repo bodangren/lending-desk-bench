@@ -1,0 +1,66 @@
+role log — strategy — site_prose_20261206
+Date: 2026-12-06
+Role: Measure test strategy for the track `site_prose_20261206`.
+
+WHAT THE ROLE DID
+
+It read `measure/index.md`, `measure/tracks.md`, `measure/anti-patterns.md`,
+`measure/tracks/site_prose_20261206/spec.md` and
+`measure/tracks/site_prose_20261206/plan.md`. It wrote
+`measure/tracks/site_prose_20261206/test-strategy.md` and committed it.
+
+BASE EVIDENCE
+
+The base run ran through `/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh`
+with `TMPDIR=/tmp/pg-green` at HEAD `741657ecc1ccce2684874e06d3d6922ecf0add24`:
+
+  cd harness && BENCH_META=1 npx vitest run site-tests model-guide-tests/update-pages.test.ts model-guide-tests/adversarial-p2.test.ts model-guide-tests/review-score.test.ts model-guide-tests/input-check.test.ts --maxWorkers=1
+
+The full output is at `measure/runs/site_prose_20261206/site-gate-base.log`.
+The labeled counts of that log: `Test Files  7 failed | 1 passed (8)` and
+`Tests  9 failed | 90 passed (99)`. The exit code was 1.
+
+The seven red files and the nine failing cases are listed in section 2.2 of
+the strategy. Six of the seven files are red for a reason no task of this
+track owns. The four cases of `model-guide-tests/update-pages.test.ts` belong
+to this track: FR-11 deletes the Review page and FR-16 stops
+`harness/model-guide/update.sh` from building and committing it.
+
+COMMANDS THAT THE ROLE RAN
+
+  the base evidence command above                  -> exit 1, expected
+  the PROJECT_LINT command of section 3.3          -> exit 0
+  the negative copy with `def _valid_snapshot(` renamed -> exit 1, expected
+  the negative copy with `hero hero-model wrap` changed to `hero wrap` -> exit 1, expected
+  the negative copy with a broken `update.sh`      -> exit 2, expected
+  the PROJECT_CHECKS command of section 3.4        -> exit 0, 2 files and 16 tests passed
+  the two files of the paused track `go_catalog_20261203` -> exit 1, 4 failed and 54 passed
+  the static server on port 8765                   -> HTTP 200 for /index.html, /methodology.html and /models/
+
+NO GATE OF THIS TRACK WAS RUN AGAINST A FINISHED TREE. The track has no
+Green HEAD yet. The role claims no gate result.
+
+THE SIX GATE VALUES
+
+  RED_TEST_COMMAND    cd harness && BENCH_META=1 npx vitest run site-tests/prose-budget.test.ts site-tests/one-header.test.ts model-guide-tests/update-pages.test.ts --maxWorkers=1
+  GREEN_TEST_COMMAND  the same string as RED_TEST_COMMAND
+  PROJECT_LINT        the two Python symbol checks and the three shell syntax checks
+  PROJECT_CHECKS      cd harness && env -u BENCH_TRACK BENCH_META=1 npx vitest run tests/meta/docs-ops-registration.test.ts tests/meta/go-pricing-legacy-consumers.test.ts --maxWorkers=1
+  PROJECT_TESTS       the same string as RED_TEST_COMMAND
+  PROJECT_DEV_URL     cd harness && printf '%s\n' 'http://127.0.0.1:8765/index.html'
+
+The full strings sit in sections 3.1 to 3.6 of the strategy.
+
+MEASURE_AGENT_RESULT
+role: strategy
+status: complete
+track: site_prose_20261206
+phase: track setup
+commits: 15c3f94
+tests_run: base evidence command through heavy-run.sh -> exit 1 (7 files failed, 9 tests failed, 90 passed, log at measure/runs/site_prose_20261206/site-gate-base.log); PROJECT_LINT command -> exit 0; PROJECT_CHECKS command -> exit 0 (2 files, 16 tests passed); three negative copies of the lint command -> exit 1, exit 1, exit 2; static server check on port 8765 -> HTTP 200 on three pages
+files_changed: measure/tracks/site_prose_20261206/test-strategy.md (new, 726 lines); measure/runs/site_prose_20261206/site-gate-base.log (run log, git-ignored); measure/runs/site_prose_20261206/strategy-741657e.log (this log, git-ignored)
+plan_updates: none. The write scope of this role covers only the strategy file. The phase base SHAs of section 1.3 are recorded by the orchestrator.
+known_failures: six base-red test files that no task of this track owns: site-tests/domain-trust.test.ts and site-tests/domain-trust-adversarial.test.ts fail at import on the archived path measure/tracks/domain_trust/preview.json; site-tests/board-standing.test.ts fails its four-frozen-rows case because the published board holds seven provisional rows; model-guide-tests/adversarial-p2.test.ts fails P2ADV-6 and P2ADV-14; model-guide-tests/input-check.test.ts fails FX3; model-guide-tests/review-score.test.ts fails R6. The aggregate suite npm run test:meta:logic is red at base because the paused track go_catalog_20261203 owns two failing Red test files. No gate of this track names any of these files.
+handoff: The Phase 1 base SHA is 15c3f94e3512dbfcf7a02a900901096e2b1c36a7. The orchestrator captures it now with git rev-parse HEAD, right after the commit measure(site_prose): write the test strategy, before the Red role starts. The Phase 2 base SHA is the last Red commit of Phase 1. The Phase 3 base SHA is the last Green commit of Phase 2. The strategy file holds no SHA that predates its own commit. Six documented defaults. First, the gate set holds three files: harness/site-tests/prose-budget.test.ts, harness/site-tests/one-header.test.ts and harness/model-guide-tests/update-pages.test.ts. Second, the gate file rule of section 3.7: when Red task 1.6 moves a further harness test file, that file joins GREEN_TEST_COMMAND and PROJECT_TESTS in the same commit that moves it. Third, PROJECT_DEV_URL is the command form that prints the URL; the browser role reads the last http:// token of the value and starts the server with cd harness && python3 -m http.server 8765 --bind 127.0.0.1 --directory ../docs. Fourth, no gate runs npm run test:meta:logic, and the exclusion list of that script in harness/package.json stays frozen. Fifth, the must-keep assertions of FR-6 and of the keep list K1 to K5 go into harness/site-tests/prose-budget.test.ts, because board-standing.test.ts and the two domain-trust files are red at base and cannot guard them. Sixth, the fixture holds the baseline count from the base commit db3e6ac61ba2b32f7475647957a274ffd684797f, the one rule for counted prose, one worked example with a labeled expected count, the list of the data paths that render as text, the list of the hero ledes, and the list of the harness files that must no longer name a removed page. One open item for Review A: the fixture's data-path list is fixed at Red, so the prose values of docs/assets/data/real-work.json and review.json still count after their pages are deleted. Green must trim those values. A different reading needs the fixture list changed and the Red command re-run, and that change is a spec-review item. The role ran no model and called no model endpoint. The three untracked paths .opencode/, harness/harness/ and harness/wt.txt are not the work of this role and were left alone. The registry row of measure/tracks.md still marks this track with a [ ] marker while its first open plan task is Phase 1 task 1.1. That file is outside the write scope of this role, so the orchestrator sets the marker when it dispatches the Red role (A14).
+dispositions: none
+END_MEASURE_AGENT_RESULT
