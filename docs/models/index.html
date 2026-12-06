@@ -17,8 +17,6 @@
         <a href="../">Overview</a>
         <a href="../methodology.html">Methodology</a>
         <a href="../results.html">Results</a>
-        <a href="../real-work.html">Real work</a>
-        <a href="../review.html">Review</a>
         <a class="active" aria-current="page" href="./">Models</a>
         <a href="../tracks.html">Tracks</a>
       </div>
@@ -28,7 +26,7 @@
   <header class="hero wrap">
     <p class="kicker">Models</p>
     <h1>Individual runs</h1>
-    <p class="lede">No Skills runs, ranked by soft score. Open a model for its domain profile, failed checks, and monthly Go usage.</p>
+    <p class="lede">Table shows scores rates</p>
   </header>
 
   <main class="wrap" id="main">
@@ -72,7 +70,7 @@
           ${historyModels.length ? `
             <section class="card">
               <h2>${escapeHtml(data.history?.label || "History")}</h2>
-              <p class="section-lede">${escapeHtml(data.history?.note || "")}</p>
+              <p class="muted">${escapeHtml(data.history?.note || "")}</p>
               <div class="stack mt-1">
                 ${historyModels.map((m, i) => {
                   const row = bestArm(m);
@@ -95,7 +93,7 @@
                   `;
                 }).join("")}
               </div>
-              <p class="muted" style="margin:0.9rem 0 0">Pi executor rows are not ranked.</p>
+              <p class="muted" style="margin:0.9rem 0 0">History table rows are not ranked</p>
             </section>
           ` : ""}
         </div>

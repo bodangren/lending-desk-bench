@@ -17,8 +17,6 @@
         <a href="./">Overview</a>
         <a class="active" aria-current="page" href="./methodology.html">Methodology</a>
         <a href="./results.html">Results</a>
-        <a href="./real-work.html">Real work</a>
-        <a href="./review.html">Review</a>
         <a href="./models/">Models</a>
         <a href="./tracks.html">Tracks</a>
       </div>
@@ -28,149 +26,52 @@
   <header class="hero wrap">
     <p class="kicker">Methodology</p>
     <h1>How the benchmark works</h1>
-    <p class="lede">
-      The evaluation is isolated. The model sees only an incomplete app and a Measure track.
-      A hidden harness grades the result. The harness runs typecheck, build, unit tests,
-      API tests, browser tests, and adversarial probes.
-    </p>
+    <p class="lede">Grading domain table below</p>
   </header>
 
   <main class="wrap stack">
     <section class="card" id="task">
       <h2>The task</h2>
-      <p class="section-lede">
-        The fixture is an equipment-lending app. <code>/members</code> already works.
-        The agent implements the <code>/items</code> slice and fills <strong>existing stub files only</strong>.
-        The agent must not add files. The agent must not change dependencies. The agent must not rename files.
-        Conventions must match the members slice.
-      </p>
-      <ul class="muted" style="padding-left:1.15rem">
-        <li>Next.js 16 App Router, React 19, TypeScript strict, Tailwind v4</li>
-        <li>Fixed clock via <code>now()</code> (no <code>Date.now()</code>)</li>
-        <li>Server Actions for checkout/return, REST route for loans</li>
-        <li>Phased Measure plan with closeout metadata</li>
-      </ul>
-      <h3 style="margin:1.3rem 0 0.5rem">Four tracks</h3>
-      <ul class="muted" style="padding-left:1.15rem">
-        <li><strong>Build</strong> (the ranking above): fill the stubs of the <code>/items</code> slice.</li>
-        <li><strong>Bug fix</strong>: repair undisclosed defects in the finished app without regressions.</li>
-        <li><strong>Test writing</strong>: write a test suite for the finished app. The grader runs it against the app, against a second correct implementation, and against defective versions. A good suite passes on both correct apps and fails on the defects.</li>
-        <li><strong>Change request</strong>: add four requested behaviors to the finished app, and keep every existing behavior.</li>
-      </ul>
+      <p class="section-lede">Task table lists features</p>
     </section>
 
     <section class="card" id="isolation">
       <h2>Isolation</h2>
-      <p class="section-lede">
-        Each agent runs in a container. The container shows only the task files.
-        Candidate source is writable. Fixture dependencies are read-only during the agent phase.
-        The harness, the reference overlay, the host home directory, and unrelated workspace paths are absent.
-      </p>
+      <p class="section-lede">Isolation precedes trust table</p>
       <div class="grid-2 mt-1">
         <div class="kpi">
           <div class="label">No Skills (primary)</div>
           <div class="value" style="font-size:1.05rem;font-weight:600">Fixture + prompt only</div>
-          <div class="hint">No skills and no extra context files. This gives a direct comparison.</div>
         </div>
         <div class="kpi">
           <div class="label">Skills</div>
           <div class="value" style="font-size:1.05rem;font-weight:600">+ AGENTS.md + 5 skills</div>
-          <div class="hint">The task is the same. Do not mix these scores into the No Skills ranking.</div>
         </div>
-      </div>
-      <div class="callout">
-        <strong>Executor change.</strong> The benchmark changed from Pi to OpenCode 2 on
-        2026-10-25. The reason was to align benchmark traffic with the OpenCode program users run
-        and remove Go traffic from the former Pi executor. OpenCode 2 uses the host Console login
-        through an isolated credential store.
-        The model can read the run credential and send it over the network.
       </div>
     </section>
 
     <section class="card" id="grading">
       <h2>Grading pipeline</h2>
-      <ol class="muted" style="padding-left:1.2rem; color:#c5d0e0">
-        <li>Canary: before any model run, the harness grades the reference solution. The batch stops unless it scores 100.</li>
-        <li>Candidate filesystem contract (writable set + public API surface). A symlink or a special file makes the run invalid. An added file, a protected edit, or a changed export costs adherence: the harness grades the model's writable files on a clean tree.</li>
-        <li><code>npm run typecheck</code> and <code>npm run build</code> (gate)</li>
-        <li>Unit tests, API tests against a live Next server</li>
-        <li>Playwright browser suite + separate error-boundary boot. A browser that cannot start makes the run invalid, never a low score.</li>
-        <li>Score: completion (55%), adversarial probes (20%), adherence (15%), quality (10%)</li>
-      </ol>
-      <div class="callout">
-        <strong>Weights inside completion.</strong> Seventeen checks pass on almost every run
-        (pure status logic, the item card, the catalogue filters). They still gate a broken
-        submission through the tiers, but each weighs a quarter of a normal check, so the
-        forms, the mutations, and the probes decide the order.
-      </div>
-      <div class="callout">
-        <strong>Adherence.</strong> Half the axis is the file contract: each class of
-        violation (an added file, a protected edit, a changed export) costs half of it.
-        The other half is the Measure closeout the task asks for.
-      </div>
-      <div class="callout">
-        <strong>Repeats.</strong> The build track runs each model three times a week per arm.
-        The published total is the lower median of the week; the worst run is shown beside it.
-        The Skills effect is one paired value: the mean over models of the Skills median minus
-        the No Skills median.
-      </div>
-      <div class="callout">
-        <strong>Soft tier gates.</strong> Higher tiers always contribute. The harness scales
-        their credit by <code>min(1, lower_rate / 0.9)</code>. A previous hard binary rule
-        compressed mid-pack models into a 17-point band. That rule reduced score separation.
-      </div>
+      <p class="section-lede">Grading table shows weights</p>
     </section>
 
     <section class="card" id="scenario-criteria">
       <h2>Scenario criteria</h2>
-      <p>
-        On 2026-12-03 the build track began to grade harder A-H scenario criteria. The admitted
-        ids are <code>F.return-race</code>, <code>G.body-shape</code>, and
-        <code>E.return-retry</code>. They come from interleavings, state sequences, and
-        robustness variants. Their purpose is to separate models that the earlier criteria
-        scored alike. Every build-track score on the board uses the scenario criteria.
-      </p>
+      <p class="section-lede">Scenario table shows identifiers</p>
     </section>
 
     <section class="card" id="domains">
       <h2>Domains</h2>
-      <p class="section-lede">Executable check groups. Each group maps to one product surface.</p>
+      <p class="section-lede">Domain table shows titles</p>
       <div class="domain-grid" id="domain-grid"></div>
-      <div class="callout">
-        <strong>Advisory (unscored).</strong>
-        <code>ADV.useActionState</code> and <code>ADV.useOptimistic</code> detect preferred React 19
-        form idioms. They never change the total. They show one signal only: use of modern APIs.
-      </div>
     </section>
 
     <section class="card" id="domain-trust">
       <h2>Domain trust</h2>
-      <p class="section-lede">
-        The results page publishes one verdict for each model and each domain A–H.
-        The matrix reads stored records only. It sends no model call.
-      </p>
-      <h3 style="margin:1.3rem 0 0.5rem">Three kinds of checks</h3>
-      <p>
-        A <code>spec</code> check grades a checkbox of the task spec.
-        A <code>robustness</code> check grades a hidden defect that the spec does not list.
-        A <code>performance</code> check grades wasted work, such as a repeated read.
-        A check that the fixture revision does not state is not graded.
-        A missing result or a non-boolean value is also not graded.
-      </p>
+      <p class="section-lede">Trust table shows verdicts</p>
       <h3 style="margin:1.3rem 0 0.5rem">Verdict rule</h3>
-      <p>
-        <code>N_MIN</code> is the coverage that <code>safe</code> needs for each check.
-        Coverage is the number of graded results of a check.
-        The first rule that applies gives the verdict:
-      </p>
-      <ol style="padding-left:1.3rem">
-        <li><strong>risk</strong>: at least one failure of kind <code>spec</code> or <code>robustness</code>.</li>
-        <li><strong>unproven</strong>: no such failure, and at least one check has coverage below <code>N_MIN</code>.</li>
-        <li><strong>unoptimized</strong> ("Safe, not optimized"): every check has coverage of <code>N_MIN</code> or more, and a <code>performance</code> check fails.</li>
-        <li><strong>safe</strong>: every check has coverage of <code>N_MIN</code> or more, and no check fails. <code>safe</code> means no failure in the checks that ran, not proof that a defect is absent.</li>
-      </ol>
+      <p class="section-lede">safe means no failure in the checks that ran table</p>
       <h3 style="margin:1.3rem 0 0.5rem">Probe map</h3>
-      <p>Each probe has one domain and one kind.</p>
       <div class="table-wrap">
         <table class="data">
           <thead><tr><th>Probe</th><th>Domain</th><th>Kind</th></tr></thead>
@@ -195,79 +96,9 @@
       </div>
     </section>
 
-    <section class="card" id="sources">
-      <h2>Sources behind the harness</h2>
-      <p class="section-lede">
-        The test checks and the quality scoring come from two external sources. The harness pins both sources.
-        Pinned versions keep grades comparable across weeks.
-      </p>
-
-      <h3 style="margin:1.3rem 0 0.5rem">Vercel React Best Practices</h3>
-      <p class="muted">
-        Vercel maintains this guide for React and Next.js performance. The guide holds 70 rules across 8 categories.
-        Each rule has a priority. The critical categories are request waterfalls and bundle size.
-        The harness turns the rules that fit this task into executable probes:
-      </p>
-      <ul class="muted" style="padding-left:1.15rem">
-        <li><strong>Parallel data fetching.</strong> Independent reads must use <code>Promise.all</code>. Check <code>C.parallel-reads</code>.</li>
-        <li><strong>Per-request deduplication.</strong> The rule is <code>React.cache()</code> for repeated item reads. Probes <code>P.dedup-item</code> and <code>P.n-plus-one</code>.</li>
-        <li><strong>Auth on server actions.</strong> Server actions need the same auth checks as API routes. Probes <code>F.auth-checkout</code> and <code>F.auth-return</code>.</li>
-        <li><strong>Streaming with Suspense.</strong> The loading shell must stream while data loads. Check <code>H.loading</code>.</li>
-        <li><strong>Race handling.</strong> Two desks that check out one item at the same moment get one loan and one clear error. Probes <code>P.action-race</code>, <code>P.concurrent-checkout</code>, and <code>P.concurrent-return</code>.</li>
-        <li><strong>Accessibility.</strong> Named form controls, announced errors, and valid ARIA. Checks <code>E.labels</code>, <code>E.error-announced</code>, and probe <code>P.axe-clean</code> (pinned axe-core).</li>
-        <li><strong>Modern React 19 idioms.</strong> <code>useActionState</code> and <code>useOptimistic</code> for form state. These probes are advisory. They never change the score.</li>
-      </ul>
-      <p class="muted">
-        The Skills arm receives the same guide as a mounted skill
-        (<code>vercel-react-best-practices</code>). It also receives <code>measure</code>,
-        <code>next-best-practices</code>, <code>vercel-composition-patterns</code>, and <code>build-graph</code>.
-        The No Skills arm sees none of them.
-      </p>
-
-      <h3 style="margin:1.3rem 0 0.5rem">react-doctor</h3>
-      <p class="muted">
-        react-doctor is a static analyzer for React and Next.js code. The harness pins version 0.9.2.
-        The analyzer reads the candidate source without running it. It emits diagnostics in five categories.
-        Each category has a weight: Security 2.0, Bugs 1.5, Performance 1.0, Accessibility 1.0, Maintainability 0.5.
-        Each severity also has a weight: error 3, warning 1.
-      </p>
-      <p class="muted">
-        The quality axis does not use the raw health score. An empty repository scores near 100, so the raw
-        score rewards writing no code. Instead, the harness counts weighted diagnostics <strong>above the
-        reference baseline</strong>. The baseline is the reference solution's own diagnostic set. Diagnostics
-        already present in the reference are subtracted. A candidate that adds 30 weighted penalty points gets
-        zero quality credit. Quality is 10% of the total score. Deterministic source signals
-        (explicit <code>any</code>, non-null assertions, leftover console calls, unused imports,
-        repeated blocks) join the analyzer's diagnostics.
-      </p>
-      <p class="muted">
-        The analyzer scans a relocated copy of the candidate source. The candidate tree lives in a
-        git-ignored directory during grading, and the analyzer skips git-ignored files, so an in-place
-        scan reports zero findings. The copy lives outside every repository, so every source file is scanned.
-        In the current week the analyzer finds real warnings in most candidates (missing button types, raw
-        image elements, loading flags not reset in a finally block). The warnings differentiate the quality
-        axis from the completion axis.
-      </p>
-    </section>
-
     <section class="card" id="economics">
       <h2>Cost &amp; tokens</h2>
-      <p class="section-lede">
-        The harness extracts usage from the OpenCode session export. The published cost is a percent of
-        the monthly OpenCode Go Usage for that model. The harness recomputes the cost from tokens
-        when prices change.
-      </p>
-    </section>
-
-    <section class="card" id="limits">
-      <h2>Limits</h2>
-      <ul class="muted" style="padding-left:1.15rem; color:#c5d0e0">
-        <li>Scores are publishable only with current provenance and agent isolation. Host load is recorded as metadata.</li>
-        <li>Host load can affect timing-sensitive browser assertions.</li>
-        <li>Three repeats a week reduce single-run noise but do not remove it. The 4-week range over weekly medians shows stability. The range is not a confidence interval.</li>
-        <li>Fixture revision r2 (from week 2026w40) states the export rule and the spec-edit rule plainly. Earlier weeks ran on r1; the harness regraded the ranked runs on the r2 tree.</li>
-        <li>The reference score is a ceiling. The reference is not a model.</li>
-      </ul>
+      <p class="section-lede">Economics table shows costs</p>
     </section>
   </main>
 
@@ -285,7 +116,6 @@
         <article class="domain-card">
           <h3><span class="badge">${id}</span>${d.title}</h3>
           <p>${d.why}</p>
-          <p class="who">Audience: <strong>${d.audience}</strong></p>
         </article>
       `).join("");
     } catch (e) {

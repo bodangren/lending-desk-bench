@@ -19,8 +19,6 @@
         <a class="active" aria-current="page" href="./">Overview</a>
         <a href="./methodology.html">Methodology</a>
         <a href="./results.html">Results</a>
-        <a href="./real-work.html">Real work</a>
-        <a href="./review.html">Review</a>
         <a href="./models/">Models</a>
         <a href="./tracks.html">Tracks</a>
       </div>
@@ -28,7 +26,6 @@
   </nav>
 
 <header class="hero wrap">
-    <p class="kicker">Reading Advantage · Agent evaluation</p>
     <h1 id="hero-title">Lending Desk Bench</h1>
     <p class="lede" id="hero-lede">Loading…</p>
     <div class="chips" id="hero-chips"></div>
@@ -36,9 +33,7 @@
 <section class="wrap" id="model-guide" aria-labelledby="model-guide-title">
   <div class="card">
     <h2 id="model-guide-title">For this kind of work, use this model</h2>
-    <p class="section-lede">The pick comes from our own runs. A model needs
-    5 tasks or runs or more, or a complete review rank. The base line shows beside
-    the pick as a check and never changes it.</p>
+    <p class="section-lede">Guide table shows picks and evidence</p>
     
     <div class="table-wrap" tabindex="0" role="region" aria-label="Model guide table"><table>
       <thead><tr>
@@ -68,45 +63,21 @@
 
     <section class="card">
       <h2>Cost vs score</h2>
-      <p class="section-lede mb-0">
-        Each point shows one No Skills agent run. The X axis shows percent of monthly Go usage.
-        The Y axis shows the soft score (0–100). Point size shows output tokens. Hover for details.
-      </p>
+      <p class="section-lede mb-0">Scatter graph shows score and usage</p>
       <div class="chart-box tall mt-1"><canvas id="scatter-cost-score"></canvas></div>
     </section>
 
     <section class="grid-2">
       <article class="card">
-        <h2>Who this is for</h2>
-        <ul id="audiences" class="muted" style="margin:0.5rem 0 0; padding-left:1.15rem"></ul>
-      </article>
-      <article class="card">
         <h2>What we test</h2>
-        <p class="muted" style="margin:0.5rem 0 0">
-          Each agent implements one feature in a real Next.js 16 / React 19 app.
-          The feature includes a catalogue, a detail page, server actions, REST handlers,
-          optimistic UI, and auth. Hidden probes check extra cases.
-          The probes follow Vercel's React and Next.js best-practices guide.
-          The code-quality score uses react-doctor static analysis.
-          The methodology page documents both sources.
-          This matches our product work in the Reading Advantage monorepo.
-          Three more tracks use the same app: fixing seeded bugs, writing a test suite,
-          and adding requested changes to working code.
-        </p>
-        <p style="margin:0.9rem 0 0">
-          <a href="./methodology.html">Read methodology →</a>
-          &nbsp;·&nbsp;
-          <a href="./results.html">Full results →</a>
-          &nbsp;·&nbsp;
-          <a href="./tracks.html">Other tracks →</a>
-        </p>
+        <p class="muted" style="margin:0.5rem 0 0">Leaderboard table shows implementation scores</p>
       </article>
     </section>
 
     <section class="card">
       <h2>Leaderboard snapshot</h2>
-      <p class="section-lede">OpenCode Go High Usage models, latest week per model. Each score is the lower median of that week's repeated runs. Ranking uses the No Skills score. If no No Skills score exists, ranking uses the Skills score. See results for the worst run, tokens, cost, and run time.</p>
-      <p class="section-lede board-frozen" id="board-frozen-note">This board is frozen. The current task no longer separates the top models. A harder test on real code from our own repositories will replace it.</p>
+      <p class="section-lede">Leaderboard table shows latest scores</p>
+      <p class="board-frozen muted" id="board-frozen-note">This board is frozen. The current task no longer separates the top models. A harder test on real code from our own repositories will replace it.</p>
       <div class="table-wrap">
         <table class="data" id="leaderboard">
           <thead>
@@ -121,15 +92,13 @@
           <tbody></tbody>
         </table>
       </div>
-      <p class="muted" style="margin:0.9rem 0 0">Provisional: fewer than 3 runs, or runs more than 2 weeks old. Compare these rows with care.</p>
+      <p class="muted" style="margin:0.9rem 0 0">Provisional rows show fewer runs</p>
     </section>
 
     <section class="card" id="history-section" hidden></section>
   </main>
 
-  <footer class="site-footer wrap">
-    Data comes from isolated agent runs and new grades on the current suite. This is not a publishable ranking. Publishing needs trusted provenance and a quiet host.
-  </footer>
+  <footer class="site-footer wrap"></footer>
 
   <script type="module">
     import {
@@ -162,10 +131,6 @@
         <div class="kpi"><div class="label">Top model</div><div class="value" style="font-size:1.25rem">${top.name}</div><div class="hint">${top.score.total} soft score · ${top.passes.passed}/${top.passes.total} passes</div></div>
       ` : `<div class="kpi"><div class="label">No Skills runs</div><div class="value">None yet</div><div class="hint">Run harness/weekly.sh on a quiet host.</div></div>`;
 
-      document.getElementById("audiences").innerHTML = b.audiences
-        .map((a) => `<li style="margin:0.35rem 0;color:#c5d0e0">${a}</li>`)
-        .join("");
-
       const tbody = document.querySelector("#leaderboard tbody");
       tbody.innerHTML = models.map((m, i) => {
         // The board is frozen. A row with too few runs or an old run week is
@@ -195,7 +160,7 @@
       if (historyModels.length) {
         historySection.innerHTML = `
           <h2>${escapeHtml(data.history?.label || "History")}</h2>
-          <p class="section-lede">${escapeHtml(data.history?.note || "")}</p>
+          <p class="muted">${escapeHtml(data.history?.note || "")}</p>
           <div class="table-wrap">
             <table class="data" id="history-leaderboard">
               <thead>
@@ -226,7 +191,7 @@
               </tbody>
             </table>
           </div>
-          <p class="muted" style="margin:0.9rem 0 0">Pi executor rows are not ranked.</p>
+          <p class="muted" style="margin:0.9rem 0 0">History table rows are not ranked</p>
         `;
         historySection.hidden = false;
       }

@@ -17,8 +17,6 @@
         <a href="./">Overview</a>
         <a href="./methodology.html">Methodology</a>
         <a href="./results.html">Results</a>
-        <a href="./real-work.html">Real work</a>
-        <a href="./review.html">Review</a>
         <a href="./models/">Models</a>
         <a class="active" aria-current="page" href="./tracks.html">Tracks</a>
       </div>
@@ -28,10 +26,10 @@
   <header class="hero wrap">
     <p class="kicker">Tracks</p>
     <h1>Bug fix, test writing, change requests, and documentation</h1>
-    <p class="lede">
-      The same models on more tasks in the same app. Each total is the lower median of
-      the latest week's runs. Axes are shown as percentages of their maximum.
-    </p>
+    <p class="lede">Four track tables show latest weekly model scores</p>
+    <p class="section-lede">Tables show repair kill change documentation scores</p>
+    <p class="section-lede">Track legend shows axes percentages of maximum</p>
+    <p class="section-lede">Table totals use lower median weekly runs</p>
   </header>
 
   <main class="wrap stack" id="main">
@@ -50,28 +48,28 @@
       {
         key: "bugfix",
         title: "Bug fix",
-        lede: "The finished app with seeded, undisclosed defects. Repair counts security bugs twice; regression and robustness guard the rest of the app. An untouched app scores about 35, so read repair first.",
+        lede: "Bug fix table shows repair regression robustness scores",
         axes: ["repair", "regression", "robustness", "adherence", "quality"],
         evidence: (row) => Object.entries(row.class_rates || {}).map(([k, v]) => `${k} ${pct(v)}`).join(" · "),
       },
       {
         key: "tests",
         title: "Test writing",
-        lede: "The model writes tests for the finished app. Kill is the share of defective versions that a valid test catches; validity is the share of tests that pass on both correct implementations.",
+        lede: "Test writing table shows kill validity scores",
         axes: ["kill", "validity", "adherence", "quality"],
         evidence: (row) => row.tests ? `${row.tests.valid}/${row.tests.total} valid tests` : "",
       },
       {
         key: "change",
         title: "Change request",
-        lede: "Four new behaviors in the finished app. Change grades the requests; regression and robustness grade everything that must keep working. An untouched app scores about 35.",
+        lede: "Change request table shows requested behavior scores",
         axes: ["change", "regression", "robustness", "adherence", "quality"],
         evidence: (row) => Object.entries(row.request_rates || {}).map(([k, v]) => `${k} ${pct(v)}`).join(" · "),
       },
       {
         key: "docs-and-ops",
         title: "Documentation and operations",
-        lede: "The model writes the runbook for the app and the verifier for its operations. Documentation and operations are the main axes; adherence and quality follow.",
+        lede: "Docs operations table shows documentation scores",
         axes: ["documentation", "operations", "adherence", "quality"],
         evidence: (row) => row.churn_lines != null ? `${row.churn_lines} lines changed` : "",
       },
@@ -97,7 +95,7 @@
       return `
         <section class="card">
           <h2>${track.title}</h2>
-          <p class="section-lede">${track.lede}</p>
+          <p class="muted">${track.lede}</p>
           <div class="table-wrap">
             <table class="data">
               <thead><tr>
@@ -126,7 +124,7 @@
       return `
         <section class="card">
           <h3>${escapeHtml(data.history?.label || "History")}</h3>
-          <p class="section-lede">${escapeHtml(data.history?.note || "")}</p>
+          <p class="muted">${escapeHtml(data.history?.note || "")}</p>
           <div class="table-wrap">
             <table class="data">
               <thead><tr>
