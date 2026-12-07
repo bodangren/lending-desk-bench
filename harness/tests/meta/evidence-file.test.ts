@@ -6891,3 +6891,505 @@ describe("EV-170 to EV-179 FR-22 revision 10 hardening round", () => {
     });
   });
 });
+
+/* FR-23 revision 10 helpers. Fixture copies only. */
+
+function fr23Attempt(failures: string[], label: string, fn: () => void): void {
+  try {
+    fn();
+  } catch (error) {
+    failures.push(`${label}: ${error instanceof Error ? error.message : String(error)}`);
+  }
+}
+
+function fr23Finish(failures: string[], ev: string): void {
+  if (failures.length > 0) throw new Error(`${ev} FR-23 failures (${failures.length}): ${failures.join(" | ")}`);
+}
+
+function fr23PrevRow(key: string, role: string, suite: string, route: string, withdrawnIds: string[]): Json {
+  return {
+    model: { key, canonical_id: null, family: null },
+    effort: "high",
+    role_type: role,
+    area: "batch",
+    suite: { id: suite, revision: 2 },
+    evidence_date: null,
+    routes: [route],
+    counted: true,
+    not_counted_reason: null,
+    runs: withdrawnIds.map((run_id) => ({ run_id, date: null, score: 1, state: "withdrawn", tokens: null })),
+    n: withdrawnIds.length,
+    worst: 1,
+    median: 1,
+    tokens: null,
+  };
+}
+
+function fr23PrevDoc(rows: Json[]): Json {
+  return {
+    schema: "bench-evidence/1",
+    revision: 9,
+    published_at: "2026-12-08T05:30:00Z",
+    bench_commit: "9".repeat(40),
+    suites: [],
+    requests: [],
+    ratings: [],
+    rows,
+  };
+}
+
+interface Fr23T1Occ { score: number; regraded: boolean }
+interface Fr23T1Row {
+  name: string;
+  source: "benchmark" | "tracks" | "review";
+  form: "one" | "two";
+  occ: Fr23T1Occ[];
+  revs: number[];
+  sticky: boolean;
+  wantScore: number;
+  wantState: string;
+  wantN: number;
+  wantWorst: number | null;
+  wantMedian: number | null;
+}
+
+const FR23_T1_ROWS: Fr23T1Row[] = [
+  { name: "R-T1-1", source: "benchmark", form: "two", occ: [{ score: 20, regraded: false }, { score: 90, regraded: true }], revs: [2, 2], sticky: false, wantScore: 90, wantState: "regraded", wantN: 1, wantWorst: 90, wantMedian: 90 },
+  { name: "R-T1-2", source: "benchmark", form: "two", occ: [{ score: 20, regraded: false }, { score: 90, regraded: true }], revs: [2, 2], sticky: true, wantScore: 90, wantState: "withdrawn", wantN: 0, wantWorst: null, wantMedian: null },
+  { name: "R-T1-3", source: "benchmark", form: "two", occ: [{ score: 90, regraded: true }, { score: 20, regraded: false }], revs: [2, 2], sticky: false, wantScore: 90, wantState: "regraded", wantN: 1, wantWorst: 90, wantMedian: 90 },
+  { name: "R-T1-4", source: "benchmark", form: "two", occ: [{ score: 90, regraded: true }, { score: 20, regraded: false }], revs: [2, 2], sticky: true, wantScore: 90, wantState: "withdrawn", wantN: 0, wantWorst: null, wantMedian: null },
+  { name: "R-T1-5", source: "benchmark", form: "two", occ: [{ score: 90, regraded: true }, { score: 70, regraded: true }], revs: [2, 2], sticky: false, wantScore: 70, wantState: "regraded", wantN: 1, wantWorst: 70, wantMedian: 70 },
+  { name: "R-T1-6", source: "benchmark", form: "two", occ: [{ score: 90, regraded: true }, { score: 70, regraded: true }], revs: [2, 2], sticky: true, wantScore: 70, wantState: "withdrawn", wantN: 0, wantWorst: null, wantMedian: null },
+  { name: "R-T1-7", source: "benchmark", form: "two", occ: [{ score: 70, regraded: true }, { score: 90, regraded: true }], revs: [2, 2], sticky: false, wantScore: 90, wantState: "regraded", wantN: 1, wantWorst: 90, wantMedian: 90 },
+  { name: "R-T1-8", source: "benchmark", form: "two", occ: [{ score: 70, regraded: true }, { score: 90, regraded: true }], revs: [2, 2], sticky: true, wantScore: 90, wantState: "withdrawn", wantN: 0, wantWorst: null, wantMedian: null },
+  { name: "R-T1-9", source: "benchmark", form: "two", occ: [{ score: 20, regraded: false }, { score: 90, regraded: false }], revs: [2, 2], sticky: false, wantScore: 20, wantState: "counted", wantN: 1, wantWorst: 20, wantMedian: 20 },
+  { name: "R-T1-10", source: "benchmark", form: "two", occ: [{ score: 20, regraded: false }, { score: 90, regraded: false }], revs: [2, 2], sticky: true, wantScore: 20, wantState: "withdrawn", wantN: 0, wantWorst: null, wantMedian: null },
+  { name: "R-T1-11", source: "benchmark", form: "two", occ: [{ score: 90, regraded: false }, { score: 20, regraded: false }], revs: [2, 2], sticky: false, wantScore: 90, wantState: "counted", wantN: 1, wantWorst: 90, wantMedian: 90 },
+  { name: "R-T1-12", source: "benchmark", form: "two", occ: [{ score: 90, regraded: false }, { score: 20, regraded: false }], revs: [2, 2], sticky: true, wantScore: 90, wantState: "withdrawn", wantN: 0, wantWorst: null, wantMedian: null },
+  { name: "R-T1-13", source: "benchmark", form: "one", occ: [{ score: 20, regraded: false }, { score: 90, regraded: false }], revs: [2], sticky: false, wantScore: 20, wantState: "counted", wantN: 1, wantWorst: 20, wantMedian: 20 },
+  { name: "R-T1-14", source: "benchmark", form: "one", occ: [{ score: 20, regraded: false }, { score: 90, regraded: false }], revs: [2], sticky: true, wantScore: 20, wantState: "withdrawn", wantN: 0, wantWorst: null, wantMedian: null },
+  { name: "R-T1-15", source: "benchmark", form: "one", occ: [{ score: 90, regraded: false }, { score: 20, regraded: false }], revs: [2], sticky: false, wantScore: 90, wantState: "counted", wantN: 1, wantWorst: 90, wantMedian: 90 },
+  { name: "R-T1-16", source: "benchmark", form: "one", occ: [{ score: 90, regraded: false }, { score: 20, regraded: false }], revs: [2], sticky: true, wantScore: 90, wantState: "withdrawn", wantN: 0, wantWorst: null, wantMedian: null },
+  { name: "R-T1-17", source: "benchmark", form: "one", occ: [{ score: 20, regraded: true }, { score: 90, regraded: true }], revs: [2], sticky: false, wantScore: 90, wantState: "regraded", wantN: 1, wantWorst: 90, wantMedian: 90 },
+  { name: "R-T1-18", source: "benchmark", form: "one", occ: [{ score: 20, regraded: true }, { score: 90, regraded: true }], revs: [2], sticky: true, wantScore: 90, wantState: "withdrawn", wantN: 0, wantWorst: null, wantMedian: null },
+  { name: "R-T1-19", source: "benchmark", form: "one", occ: [{ score: 90, regraded: true }, { score: 70, regraded: true }], revs: [2], sticky: false, wantScore: 70, wantState: "regraded", wantN: 1, wantWorst: 70, wantMedian: 70 },
+  { name: "R-T1-20", source: "benchmark", form: "one", occ: [{ score: 90, regraded: true }, { score: 70, regraded: true }], revs: [2], sticky: true, wantScore: 70, wantState: "withdrawn", wantN: 0, wantWorst: null, wantMedian: null },
+  { name: "R-T1-21", source: "tracks", form: "one", occ: [{ score: 20, regraded: false }, { score: 90, regraded: false }], revs: [2], sticky: false, wantScore: 20, wantState: "counted", wantN: 1, wantWorst: 20, wantMedian: 20 },
+  { name: "R-T1-22", source: "tracks", form: "one", occ: [{ score: 20, regraded: false }, { score: 90, regraded: false }], revs: [2], sticky: true, wantScore: 20, wantState: "withdrawn", wantN: 0, wantWorst: null, wantMedian: null },
+  { name: "R-T1-23", source: "tracks", form: "one", occ: [{ score: 90, regraded: false }, { score: 20, regraded: false }], revs: [2], sticky: false, wantScore: 90, wantState: "counted", wantN: 1, wantWorst: 90, wantMedian: 90 },
+  { name: "R-T1-24", source: "tracks", form: "one", occ: [{ score: 90, regraded: false }, { score: 20, regraded: false }], revs: [2], sticky: true, wantScore: 90, wantState: "withdrawn", wantN: 0, wantWorst: null, wantMedian: null },
+  { name: "R-T1-25", source: "tracks", form: "two", occ: [{ score: 20, regraded: false }, { score: 90, regraded: false }], revs: [2, 2], sticky: false, wantScore: 20, wantState: "counted", wantN: 1, wantWorst: 20, wantMedian: 20 },
+  { name: "R-T1-26", source: "tracks", form: "two", occ: [{ score: 20, regraded: false }, { score: 90, regraded: false }], revs: [2, 2], sticky: true, wantScore: 20, wantState: "withdrawn", wantN: 0, wantWorst: null, wantMedian: null },
+  { name: "R-T1-27", source: "tracks", form: "two", occ: [{ score: 90, regraded: false }, { score: 20, regraded: false }], revs: [2, 2], sticky: false, wantScore: 90, wantState: "counted", wantN: 1, wantWorst: 90, wantMedian: 90 },
+  { name: "R-T1-28", source: "tracks", form: "two", occ: [{ score: 90, regraded: false }, { score: 20, regraded: false }], revs: [2, 2], sticky: true, wantScore: 90, wantState: "withdrawn", wantN: 0, wantWorst: null, wantMedian: null },
+  { name: "R-T1-29", source: "review", form: "one", occ: [{ score: 90, regraded: false }, { score: 10, regraded: false }], revs: [2], sticky: false, wantScore: 90, wantState: "counted", wantN: 1, wantWorst: 90, wantMedian: 90 },
+  { name: "R-T1-30", source: "review", form: "one", occ: [{ score: 90, regraded: false }, { score: 10, regraded: false }], revs: [2], sticky: true, wantScore: 90, wantState: "withdrawn", wantN: 0, wantWorst: null, wantMedian: null },
+  { name: "R-T1-31", source: "review", form: "two", occ: [{ score: 90, regraded: false }, { score: 10, regraded: false }], revs: [2, 2], sticky: false, wantScore: 90, wantState: "counted", wantN: 1, wantWorst: 90, wantMedian: 90 },
+  { name: "R-T1-32", source: "review", form: "two", occ: [{ score: 10, regraded: false }, { score: 90, regraded: false }], revs: [2, 2], sticky: false, wantScore: 10, wantState: "counted", wantN: 1, wantWorst: 10, wantMedian: 10 },
+  { name: "R-T1-33", source: "benchmark", form: "one", occ: [{ score: 20, regraded: true }, { score: 90, regraded: true }], revs: [1], sticky: false, wantScore: 90, wantState: "withdrawn", wantN: 0, wantWorst: null, wantMedian: null },
+  { name: "R-T1-34", source: "benchmark", form: "two", occ: [{ score: 20, regraded: false }, { score: 90, regraded: true }], revs: [2, 1], sticky: false, wantScore: 90, wantState: "withdrawn", wantN: 0, wantWorst: null, wantMedian: null },
+  { name: "R-T1-35", source: "benchmark", form: "two", occ: [{ score: 20, regraded: false }, { score: 90, regraded: true }], revs: [1, 2], sticky: false, wantScore: 90, wantState: "regraded", wantN: 1, wantWorst: 90, wantMedian: 90 },
+  { name: "R-T1-36", source: "benchmark", form: "two", occ: [{ score: 90, regraded: true }, { score: 70, regraded: true }], revs: [1, 2], sticky: false, wantScore: 70, wantState: "regraded", wantN: 1, wantWorst: 70, wantMedian: 70 },
+  { name: "R-T1-37", source: "benchmark", form: "one", occ: [{ score: 20, regraded: false }, { score: 90, regraded: false }], revs: [1], sticky: false, wantScore: 20, wantState: "withdrawn", wantN: 0, wantWorst: null, wantMedian: null },
+];
+
+function fr23BenchT1Entry(key: string, runIds: string[], totals: number[], regraded: boolean, rev: number): Json {
+  const agg = fr21Aggregates(totals);
+  return {
+    id: key,
+    name: key,
+    provider_model: `opencode-go/${key}#high`,
+    score: { total: totals[0] },
+    usage: { input: 1000, output: 2000, cacheRead: 3000, cacheWrite: 400 },
+    ranked: true,
+    trust: { rankable: true },
+    fixture_revision: rev,
+    sources: { agent: `runs/${runIds[0]}`, regrade: regraded ? "runs/regrade-fr23" : `runs/${runIds[0]}` },
+    repeats: { n: runIds.length, runs: [...runIds], totals: [...totals], median: agg.median, worst: agg.worst },
+  };
+}
+
+describe("EV-180 to EV-184 FR-23 Part A final fix round", () => {
+  const emptyRealWork: Json = {
+    schema: "model-guide-real-work/2",
+    source: { read_date: "2026-12-01", export_date: "2026-12-05" },
+    producer: [],
+    checker: [],
+  };
+  const t1Num = (row: Fr23T1Row): number => Number(row.name.split("-").pop());
+  const t1Key = (row: Fr23T1Row): string => `fr23-t1-${t1Num(row)}`;
+  const t1RunId = (row: Fr23T1Row): string => `fr23t1r${t1Num(row)}`;
+
+  const checkT1Row = (failures: string[], row: Fr23T1Row, found: Row, wantRunId: string): void => {
+    fr23Attempt(failures, row.name, () => {
+      const runs = (found.runs as Json[]) ?? [];
+      expect(runs.length, `EV-180 ${row.name}: one published run`).toBe(1);
+      expect(String(runs[0].run_id), `EV-180 ${row.name}: published run id`).toBe(wantRunId);
+      expect(runs[0].score ?? null, `EV-180 ${row.name}: published score`).toBe(row.wantScore);
+      expect(String(runs[0].state), `EV-180 ${row.name}: published state`).toBe(row.wantState);
+      expect(found.n, `EV-180 ${row.name}: n`).toBe(row.wantN);
+      expect(found.worst ?? null, `EV-180 ${row.name}: worst`).toBe(row.wantWorst);
+      expect(found.median ?? null, `EV-180 ${row.name}: median`).toBe(row.wantMedian);
+    });
+  };
+
+  // EV-180 falsified by: a state mark or an old revision on a losing occurrence keeping its score (T1 table).
+  it("EV-180 T1 run-id dedup looped over the permutation matrix and the source shapes", async () => {
+    await check("EV-180 T1 run-id dedup", () => {
+      const failures: string[] = [];
+      fr23Attempt(failures, "EV-180 benchmark rows", () => {
+        const rows = FR23_T1_ROWS.filter((r) => r.source === "benchmark");
+        const models: Json[] = [];
+        const prevRows: Json[] = [];
+        for (const row of rows) {
+          const key = t1Key(row);
+          const runId = t1RunId(row);
+          const route = `opencode-go/${key}#high`;
+          if (row.form === "one") {
+            models.push(fr23BenchT1Entry(key, [runId, runId], row.occ.map((o) => o.score), row.occ[0].regraded, row.revs[0]));
+          } else {
+            row.occ.forEach((occ, i) => {
+              models.push(fr23BenchT1Entry(key, [runId], [occ.score], occ.regraded, row.revs[i]));
+            });
+          }
+          if (row.sticky) prevRows.push(fr23PrevRow(key, "build", "build", route, [runId]));
+        }
+        const scratch = makeScratch({
+          overrides: {
+            "docs/assets/data/benchmark.json": { schema: 1, models },
+            "docs/assets/data/tracks.json": { tracks: {} },
+            "docs/assets/data/real-work.json": emptyRealWork,
+            "docs/assets/data/review.json": { set_id: "fixture-fr23", passes: [], routes: [] },
+          },
+        });
+        const prevPath = join(scratch.inputs, "prev-fr23-180-benchmark.json");
+        writeJson(prevPath, fr23PrevDoc(prevRows));
+        const doc = runFr13(scratch, ["--previous", prevPath], "evidence-fr23-180-benchmark.json").doc;
+        for (const row of rows) {
+          const found = fr22BenchRow(doc, t1Key(row), "build", `EV-180 ${row.name}`);
+          checkT1Row(failures, row, found, t1RunId(row));
+        }
+      });
+      fr23Attempt(failures, "EV-180 tracks rows", () => {
+        const rows = FR23_T1_ROWS.filter((r) => r.source === "tracks");
+        const models: Json[] = [];
+        const prevRows: Json[] = [];
+        for (const row of rows) {
+          const key = t1Key(row);
+          const runId = t1RunId(row);
+          const route = `opencode-go/${key}#high`;
+          if (row.form === "one") {
+            models.push(fr21TracksEntry(key, route, [runId, runId], row.occ.map((o) => o.score), row.revs[0]));
+          } else {
+            row.occ.forEach((occ, i) => {
+              models.push(fr21TracksEntry(key, route, [runId], [occ.score], row.revs[i]));
+            });
+          }
+          if (row.sticky) prevRows.push(fr23PrevRow(key, "tests", "tests", route, [runId]));
+        }
+        const scratch = makeScratch({
+          overrides: {
+            "docs/assets/data/benchmark.json": { schema: 1, models: [] },
+            "docs/assets/data/tracks.json": { tracks: { tests: { models } } },
+            "docs/assets/data/real-work.json": emptyRealWork,
+            "docs/assets/data/review.json": { set_id: "fixture-fr23", passes: [], routes: [] },
+          },
+        });
+        const prevPath = join(scratch.inputs, "prev-fr23-180-tracks.json");
+        writeJson(prevPath, fr23PrevDoc(prevRows));
+        const doc = runFr13(scratch, ["--previous", prevPath], "evidence-fr23-180-tracks.json").doc;
+        for (const row of rows) {
+          const found = fr22BenchRow(doc, t1Key(row), "tests", `EV-180 ${row.name}`);
+          checkT1Row(failures, row, found, t1RunId(row));
+        }
+      });
+      fr23Attempt(failures, "EV-180 review rows", () => {
+        const rows = FR23_T1_ROWS.filter((r) => r.source === "review");
+        const routes: Json[] = [];
+        const prevRows: Json[] = [];
+        for (const row of rows) {
+          const key = t1Key(row);
+          const route = `opencode-go/${key}#high`;
+          const pass = (score: number): Json => fr17Pass(route, 1, "complete", "2026-12-03", score);
+          if (row.form === "one") {
+            routes.push(fr17Route(route, "complete", row.occ.map((o) => pass(o.score))));
+          } else {
+            for (const occ of row.occ) routes.push(fr17Route(route, "complete", [pass(occ.score)]));
+          }
+          if (row.sticky) prevRows.push(fr23PrevRow(key, "review", "review", route, [`${route}#pass1`]));
+        }
+        const reviewDoc = { set_id: "fixture-fr23", passes: routes.flatMap((r) => (r.passes as Json[]) ?? []), routes };
+        const scratch = makeScratch({
+          overrides: {
+            "docs/assets/data/benchmark.json": { schema: 1, models: [] },
+            "docs/assets/data/tracks.json": { tracks: {} },
+            "docs/assets/data/real-work.json": emptyRealWork,
+            "docs/assets/data/review.json": reviewDoc,
+          },
+        });
+        const prevPath = join(scratch.inputs, "prev-fr23-180-review.json");
+        writeJson(prevPath, fr23PrevDoc(prevRows));
+        const doc = runFr13(scratch, ["--previous", prevPath], "evidence-fr23-180-review.json").doc;
+        for (const row of rows) {
+          const key = t1Key(row);
+          const route = `opencode-go/${key}#high`;
+          const found = fr17ReviewRow(doc, key);
+          checkT1Row(failures, row, found, `${route}#pass1`);
+        }
+      });
+      fr23Finish(failures, "EV-180");
+    });
+  });
+
+  // EV-181 falsified by: duplicate pass runs counted, or merged aggregates kept from one entry (T2 table).
+  it("EV-181 T2 one aggregate looped over the pass lists in source order", async () => {
+    await check("EV-181 T2 one aggregate", () => {
+      const failures: string[] = [];
+      interface T2Pass { pass: number; state: string; score: number; date: string }
+      interface T2Row {
+        name: string;
+        entries: T2Pass[][];
+        stickyPass?: number;
+        n: number;
+        worst: number | null;
+        median: number | null;
+        date: string | null;
+        counted: boolean;
+        reason: string | null;
+        runsLen: number;
+      }
+      const p = (pass: number, score: number, date: string, state = "complete"): T2Pass => ({ pass, state, score, date });
+      const FLOOR = "fewer than 3 counted passes";
+      const rows: T2Row[] = [
+        { name: "R-T2-1", entries: [[p(1, 80, "2026-12-03"), p(1, 80, "2026-12-03"), p(2, 90, "2026-12-03")]], n: 2, worst: 80, median: 85, date: "2026-12-03", counted: false, reason: FLOOR, runsLen: 2 },
+        { name: "R-T2-2", entries: [[p(1, 90, "2026-12-03"), p(1, 10, "2026-12-07"), p(2, 80, "2026-12-03")]], n: 2, worst: 80, median: 85, date: "2026-12-03", counted: false, reason: FLOOR, runsLen: 2 },
+        { name: "R-T2-3", entries: [[p(1, 90, "2026-12-03"), p(2, 10, "2026-12-05"), p(3, 50, "2026-12-04")]], n: 3, worst: 10, median: 50, date: "2026-12-05", counted: true, reason: null, runsLen: 3 },
+        { name: "R-T2-4", entries: [[p(1, 30, "2026-12-03"), p(1, 99, "2026-12-07"), p(2, 10, "2026-12-04"), p(3, 20, "2026-12-05")]], n: 3, worst: 10, median: 20, date: "2026-12-05", counted: true, reason: null, runsLen: 3 },
+        { name: "R-T2-5", entries: [[p(1, 70, "2026-12-03"), p(1, 70, "2026-12-03"), p(1, 70, "2026-12-03")]], n: 1, worst: 70, median: 70, date: "2026-12-03", counted: false, reason: FLOOR, runsLen: 1 },
+        { name: "R-T2-6", entries: [[]], n: 0, worst: null, median: null, date: null, counted: false, reason: "no evidence", runsLen: 0 },
+        { name: "R-T2-7", entries: [[p(1, 70, "2026-12-03", "other"), p(2, 70, "2026-12-03", "other"), p(3, 70, "2026-12-03", "other")]], n: 0, worst: null, median: null, date: null, counted: false, reason: FLOOR, runsLen: 0 },
+        { name: "R-T2-8", entries: [[p(1, 5, "2026-12-01", "other"), p(1, 91, "2026-12-04"), p(2, 60, "2026-12-02"), p(3, 40, "2026-12-03", "provisional")]], n: 3, worst: 40, median: 60, date: "2026-12-04", counted: true, reason: null, runsLen: 3 },
+        { name: "R-T2-9", entries: [[p(1, 90, "2026-12-03"), p(1, 10, "2026-12-07", "provisional"), p(2, 80, "2026-12-03"), p(3, 70, "2026-12-03")]], n: 3, worst: 70, median: 80, date: "2026-12-03", counted: true, reason: null, runsLen: 3 },
+        { name: "R-T2-10", entries: [[p(1, 10, "2026-12-07", "provisional"), p(1, 90, "2026-12-03"), p(2, 80, "2026-12-03"), p(3, 70, "2026-12-03")]], n: 3, worst: 10, median: 70, date: "2026-12-07", counted: true, reason: null, runsLen: 3 },
+        { name: "R-T2-11", entries: [[p(1, 90, "2026-12-03"), p(2, 90, "2026-12-03"), p(3, 90, "2026-12-03")], [p(4, 10, "2026-12-07"), p(5, 10, "2026-12-07"), p(6, 10, "2026-12-07")]], n: 6, worst: 10, median: 50, date: "2026-12-07", counted: true, reason: null, runsLen: 6 },
+        { name: "R-T2-12", entries: [[p(4, 10, "2026-12-07"), p(5, 10, "2026-12-07"), p(6, 10, "2026-12-07")], [p(1, 90, "2026-12-03"), p(2, 90, "2026-12-03"), p(3, 90, "2026-12-03")]], n: 6, worst: 10, median: 50, date: "2026-12-07", counted: true, reason: null, runsLen: 6 },
+        { name: "R-T2-13", entries: [[p(1, 90, "2026-12-03"), p(2, 80, "2026-12-03"), p(3, 70, "2026-12-03")], [p(1, 10, "2026-12-07"), p(2, 20, "2026-12-07"), p(3, 30, "2026-12-07")]], n: 3, worst: 70, median: 80, date: "2026-12-03", counted: true, reason: null, runsLen: 3 },
+        { name: "R-T2-14", entries: [[p(1, 10, "2026-12-07"), p(2, 20, "2026-12-07"), p(3, 30, "2026-12-07")], [p(1, 90, "2026-12-03"), p(2, 80, "2026-12-03"), p(3, 70, "2026-12-03")]], n: 3, worst: 10, median: 20, date: "2026-12-07", counted: true, reason: null, runsLen: 3 },
+        { name: "R-T2-15", entries: [[p(1, 90, "2026-12-03"), p(2, 80, "2026-12-03"), p(3, 10, "2026-12-07")]], stickyPass: 3, n: 2, worst: 80, median: 85, date: "2026-12-03", counted: false, reason: FLOOR, runsLen: 3 },
+      ];
+      const routeOf = (row: T2Row): string => `opencode-go/fr23-${row.name.toLowerCase()}#high`;
+      const keyOf = (row: T2Row): string => `fr23-${row.name.toLowerCase()}`;
+      const routes: Json[] = [];
+      const prevRows: Json[] = [];
+      for (const row of rows) {
+        const route = routeOf(row);
+        for (const entryPasses of row.entries) {
+          routes.push(fr17Route(route, "complete", entryPasses.map((x) => fr17Pass(route, x.pass, x.state, x.date, x.score))));
+        }
+        if (row.stickyPass !== undefined) {
+          prevRows.push(fr23PrevRow(keyOf(row), "review", "review", route, [`${route}#pass${row.stickyPass}`]));
+        }
+      }
+      const reviewDoc = { set_id: "fixture-fr23", passes: routes.flatMap((r) => (r.passes as Json[]) ?? []), routes };
+      const scratch = makeScratch({
+        overrides: {
+          "docs/assets/data/benchmark.json": { schema: 1, models: [] },
+          "docs/assets/data/tracks.json": { tracks: {} },
+          "docs/assets/data/real-work.json": emptyRealWork,
+          "docs/assets/data/review.json": reviewDoc,
+        },
+      });
+      const prevPath = join(scratch.inputs, "prev-fr23-181.json");
+      writeJson(prevPath, fr23PrevDoc(prevRows));
+      const doc = runFr13(scratch, ["--previous", prevPath], "evidence-fr23-181.json").doc;
+      for (const row of rows) {
+        fr23Attempt(failures, row.name, () => {
+          const found = fr17ReviewRow(doc, keyOf(row));
+          const runs = (found.runs as Json[]) ?? [];
+          expect(found.n, `EV-181 ${row.name}: n`).toBe(row.n);
+          expect(found.worst ?? null, `EV-181 ${row.name}: worst`).toBe(row.worst);
+          expect(found.median ?? null, `EV-181 ${row.name}: median`).toBe(row.median);
+          expect(found.evidence_date ?? null, `EV-181 ${row.name}: evidence_date`).toBe(row.date);
+          expect(found.counted, `EV-181 ${row.name}: counted`).toBe(row.counted);
+          expect(found.not_counted_reason ?? null, `EV-181 ${row.name}: not_counted_reason`).toBe(row.reason);
+          expect(runs.length, `EV-181 ${row.name}: published runs`).toBe(row.runsLen);
+          const ids = runs.map((r) => String(r.run_id));
+          expect(new Set(ids).size, `EV-181 ${row.name}: one run per pass id`).toBe(ids.length);
+        });
+      }
+      fr23Finish(failures, "EV-181");
+    });
+  });
+
+  // EV-182 falsified by: a last-segment or row-key match scoring a request, or a sibling batch path (T3 table).
+  it("EV-182 T3 request matching looped over the requested keys and routed route sets", async () => {
+    await check("EV-182 T3 request matching", () => {
+      const failures: string[] = [];
+      const NEXT_ROUTINE = "2027-01-16";
+      const routeA = "opencode-go/family-a/sibling#high";
+      const routeB = "opencode-go/family-b/sibling#high";
+      const routeAClaude = "claude-agent/family-a/sibling#high";
+      const routeBClaude = "claude-agent/family-b/sibling#high";
+      const countedEntry = (route: string, date: string): Json => fr17Route(route, "complete", [
+        fr17Pass(route, 1, "complete", date, 90),
+        fr17Pass(route, 2, "provisional", date, 80),
+        fr17Pass(route, 3, "provisional", date, 70),
+      ]);
+      const onePassEntry = (route: string): Json => fr17Route(route, "complete", [
+        fr17Pass(route, 1, "complete", "2026-12-07", 90),
+      ]);
+      interface T3Row {
+        name: string;
+        requestKey: string;
+        routed: string[];
+        reviews: Json[];
+        catalog?: Json[];
+        effort?: string;
+        role?: string;
+        state: string;
+        date: string | null;
+        reason?: string;
+      }
+      const rows: T3Row[] = [
+        { name: "R-T3-1", requestKey: "unrouted", routed: ["opencode-go/control#high"], reviews: [countedEntry("opencode-go/unrouted#high", "2026-12-07")], state: "skipped", date: null, reason: "unknown model key" },
+        { name: "R-T3-2", requestKey: "sibling", routed: [routeA], reviews: [countedEntry(routeA, "2026-12-07")], state: "skipped", date: null, reason: "unknown model key" },
+        { name: "R-T3-3", requestKey: "opencode-go/family-a/sibling", routed: [routeA], reviews: [countedEntry(routeA, "2026-12-07")], state: "skipped", date: null, reason: "unknown model key" },
+        { name: "R-T3-4", requestKey: "family-b/sibling", routed: [routeA, routeBClaude], reviews: [], state: "skipped", date: null, reason: "no batch path for this provider" },
+        { name: "R-T3-5", requestKey: "family-b/sibling", routed: [routeAClaude, routeB], catalog: [{ id: "claude-agent/family-a/sibling", go: false }, { id: "opencode-go/family-b/sibling", go: true }], reviews: [], state: "scheduled", date: NEXT_ROUTINE },
+        { name: "R-T3-6", requestKey: "family-b/sibling", routed: [routeBClaude], reviews: [onePassEntry(routeB)], state: "scheduled", date: NEXT_ROUTINE },
+        { name: "R-T3-7", requestKey: "family-b/sibling", routed: [routeBClaude], catalog: [{ id: "family-b/sibling", go: true }, { id: "opencode-go/family-b/sibling", go: true }], reviews: [], state: "scheduled", date: NEXT_ROUTINE },
+        { name: "R-T3-8", requestKey: "family-b/sibling", routed: [routeBClaude], catalog: [{ id: "other/family-b/sibling", go: true }], reviews: [], state: "skipped", date: null, reason: "no batch path for this provider" },
+        { name: "R-T3-9", requestKey: "family-a/sibling", routed: [routeA], reviews: [countedEntry(routeA, "2026-12-07")], state: "scored", date: "2026-12-07" },
+        { name: "R-T3-10", requestKey: "family-b/sibling", routed: [routeB], reviews: [], state: "scheduled", date: NEXT_ROUTINE },
+        { name: "R-T3-11", requestKey: "family-b/sibling", routed: [routeB, routeA], reviews: [countedEntry(routeA, "2026-12-07")], state: "scheduled", date: NEXT_ROUTINE },
+        { name: "R-T3-12-count", requestKey: "family-a/sibling", routed: [routeA], reviews: [onePassEntry(routeA)], state: "scheduled", date: NEXT_ROUTINE },
+        { name: "R-T3-12-date", requestKey: "family-a/sibling", routed: [routeA], reviews: [countedEntry(routeA, "2026-12-03")], state: "scheduled", date: NEXT_ROUTINE },
+        { name: "R-T3-12-effort", requestKey: "family-a/sibling", routed: [routeA], reviews: [countedEntry(routeA, "2026-12-07")], effort: "medium", state: "scheduled", date: NEXT_ROUTINE },
+        { name: "R-T3-12-role", requestKey: "family-a/sibling", routed: [routeA], reviews: [countedEntry(routeA, "2026-12-07")], role: "build", state: "scheduled", date: NEXT_ROUTINE },
+      ];
+      for (const row of rows) {
+        fr23Attempt(failures, row.name, () => {
+          const scratch = makeScratch({
+            homeRoutesRoutes: row.routed,
+            overrides: {
+              "docs/assets/data/benchmark.json": { schema: 1, models: [] },
+              "docs/assets/data/tracks.json": { tracks: {} },
+              "docs/assets/data/real-work.json": emptyRealWork,
+              "docs/assets/data/review.json": { set_id: "fixture-fr23", passes: row.reviews.flatMap((r) => (r.passes as Json[]) ?? []), routes: row.reviews },
+            },
+          });
+          const reqPath = join(scratch.inputs, `requests-${row.name.toLowerCase()}.json`);
+          writeJson(reqPath, [{
+            id: `fr23-${row.name.toLowerCase()}`,
+            model_key: row.requestKey,
+            effort: row.effort ?? "high",
+            role_type: row.role ?? "review",
+            requested_at: "2026-12-05",
+          }]);
+          let catalogPath = catalogArg();
+          if (row.catalog) {
+            catalogPath = join(scratch.inputs, `catalog-${row.name.toLowerCase()}.json`);
+            writeJson(catalogPath, { object: "list", data: row.catalog });
+          }
+          const result = runExporter(scratch, [
+            "--clock", String(EXPECTED.clock), "--bench-commit", scratch.head,
+            "--catalog", catalogPath, "--requests", reqPath,
+          ], {}, `evidence-fr23-182-${row.name.toLowerCase()}.json`);
+          const doc = expectGood(result, `EV-182 ${row.name} run`);
+          const answers = doc.requests as Json[];
+          expect(answers.length, `EV-182 ${row.name}: one answer`).toBe(1);
+          expect(answers[0].state, `EV-182 ${row.name}: state`).toBe(row.state);
+          expect(answers[0].date ?? null, `EV-182 ${row.name}: date`).toBe(row.date);
+          if (row.reason) expect(answers[0].reason, `EV-182 ${row.name}: reason`).toBe(row.reason);
+        });
+      }
+      fr23Finish(failures, "EV-182");
+    });
+  });
+
+  // EV-183 falsified by: an object or list usage token counted or given invalid usage (T4 tables).
+  it("EV-183 T4 usage wrong-type tokens looped over each field and each kind", async () => {
+    await check("EV-183 T4 usage wrong-type cells", () => {
+      const failures: string[] = [];
+      const fields: Array<{ src: string; pub: string; valid: number }> = [
+        { src: "input", pub: "input", valid: 1000 },
+        { src: "output", pub: "output", valid: 2000 },
+        { src: "cacheRead", pub: "cache_read", valid: 3000 },
+        { src: "cacheWrite", pub: "cache_write", valid: 400 },
+      ];
+      const kinds: Array<{ name: string; value: unknown }> = [
+        { name: "object", value: { x: 1 } },
+        { name: "object-empty", value: {} },
+        { name: "list", value: [12] },
+        { name: "list-empty", value: [] },
+      ];
+      const entries: Json[] = [];
+      interface T4Want { name: string; key: string; pub: string; valids: Json }
+      const wanted: T4Want[] = [];
+      for (const field of fields) {
+        for (const kind of kinds) {
+          const name = `R-T4-${field.pub}-${kind.name}`;
+          const key = `fr23-t4-${field.pub}-${kind.name}`;
+          entries.push(fr22BenchEntry(key, (e) => { e.usage[field.src] = kind.value; }));
+          wanted.push({ name, key, pub: field.pub, valids: { input: 1000, output: 2000, cache_read: 3000, cache_write: 400 } });
+        }
+      }
+      const combos: Array<{ name: string; key: string; mutate: (e: Json) => void; tokens: Json }> = [
+        {
+          name: "R-T4-combo-input-object-output-nan",
+          key: "fr23-t4-combo-input-object-output-nan",
+          mutate: (e) => { e.usage.input = { x: 1 }; e.usage.output = FR20_NAN; },
+          tokens: { input: null, output: null, cache_read: 3000, cache_write: 400 },
+        },
+        {
+          name: "R-T4-combo-cachewrite-list",
+          key: "fr23-t4-combo-cachewrite-list",
+          mutate: (e) => { e.usage.cacheWrite = [12]; },
+          tokens: { input: 1000, output: 2000, cache_read: 3000, cache_write: null },
+        },
+      ];
+      for (const combo of combos) entries.push(fr22BenchEntry(combo.key, combo.mutate));
+      const scratch = makeScratch({ overrideText: { "docs/assets/data/benchmark.json": fr22Text({ schema: 1, models: entries }) } });
+      const result = runExporter(scratch, ["--clock", String(EXPECTED.clock), "--bench-commit", scratch.head, "--catalog", catalogArg()], {}, "evidence-fr23-183.json");
+      const doc = fr20LooseDoc(result);
+      for (const want of wanted) {
+        fr23Attempt(failures, want.name, () => {
+          const row = fr22BenchRow(doc, want.key, "build", `EV-183 ${want.name}`);
+          expect(row.counted, `EV-183 ${want.name}: counted`).toBe(false);
+          expect(rowReason(row) || null, `EV-183 ${want.name}: reason`).toBe("missing usage");
+          const tokens = fr22Tokens(row);
+          expect(tokens[want.pub] ?? null, `EV-183 ${want.name}: token ${want.pub}`).toBeNull();
+          for (const field of fields) {
+            if (field.pub !== want.pub) {
+              expect(tokens[field.pub] ?? null, `EV-183 ${want.name}: valid token ${field.pub} keeps its value`).toBe(field.valid);
+            }
+          }
+        });
+      }
+      for (const combo of combos) {
+        fr23Attempt(failures, combo.name, () => {
+          const row = fr22BenchRow(doc, combo.key, "build", `EV-183 ${combo.name}`);
+          expect(row.counted, `EV-183 ${combo.name}: counted`).toBe(false);
+          expect(rowReason(row) || null, `EV-183 ${combo.name}: reason`).toBe("missing usage");
+          expect(fr22Tokens(row), `EV-183 ${combo.name}: tokens`).toEqual(combo.tokens);
+        });
+      }
+      fr23Attempt(failures, "EV-183 strict-json", () => fr20AssertStrictJson(result.out, "EV-183"));
+      fr23Finish(failures, "EV-183");
+    });
+  });
+
+  // EV-184 falsified by: a revision other than 10 over a previous revision 9 file (FR-23 pin).
+  it("EV-184 revision 10 over a previous revision 9 file", async () => {
+    await check("EV-184 revision 10", () => {
+      const scratch = makeScratch();
+      const result = runExporter(scratch, [
+        "--clock", String(EXPECTED.clock), "--bench-commit", scratch.head, "--catalog", catalogArg(),
+        "--previous", join(FIX, "previous-rev9.json"),
+      ], {}, "evidence-fr23-184.json");
+      const doc = expectGood(result, "EV-184 previous rev9 run");
+      expect(doc.revision, "EV-184 revision rises by 1 over revision 9 to revision 10").toBe(10);
+      fr20AssertStrictJson(result.out, "EV-184");
+    });
+  });
+});
