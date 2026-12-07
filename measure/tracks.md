@@ -5,19 +5,16 @@
 - [~] **Track: Refresh the OpenCode Go catalog from the public models endpoint**
   *Link: [go_catalog_20261203](./tracks/go_catalog_20261203/)*
 
-- [ ] **Track: Publish the bench evidence file and rewrite the standing routine**
+- [~] **Track: Publish the bench evidence file and rewrite the standing routine**
   *Link: [bench_evidence_20261207](./tracks/bench_evidence_20261207/)*
-
-- [ ] **Track: Cut the site prose to short bullet notes**
-  *Link: [site_prose_20261206](./tracks/site_prose_20261206/)*
 
 ## All tracks
 
 | ID | Title | Type | Status | Created |
 |---|---|---|---|---|
 | go_catalog_20261203 | Refresh the OpenCode Go catalog from the public models endpoint | Chore | in progress | 2026-12-03 |
-| bench_evidence_20261207 | Publish the bench evidence file and rewrite the standing routine | Feature | pending | 2026-12-07 |
-| site_prose_20261206 | Cut the site prose to short bullet notes | Chore | pending | 2026-12-06 |
+| bench_evidence_20261207 | Publish the bench evidence file and rewrite the standing routine | Feature | in progress | 2026-12-07 |
+| site_prose_20261206 | Cut the site prose to short bullet notes | Chore | waits, not done (PM 2026-12-07) | 2026-12-06 |
 | methodology_ruler_20261203 | Methodology ruler sentence | Chore | completed | 2026-12-03 |
 | runs_current_4models_20261127 | Current runs for deepseek-v4.1-flash, gpt-6-luna, minimax-m3.1-flash, and claude-haiku-5-5 | Chore | shelved, waits for the Go month reset 2026-12-18 | 2026-11-27 |
 | runs_tests_track_20261127 | Tests runs for glm-5.3-flash, mimo-v2.6-flash, and qwen3.8-flash | Chore | shelved, waits for the Go month reset 2026-12-18 | 2026-11-27 |
@@ -41,6 +38,9 @@ These items have no date and no track yet.
 
 - [ ] **Track: Current runs for new Go models** — Status: shelved, not done (PM 2026-11-27)
   - *Link: [runs_go_new_models_20261127](./tracks/runs_go_new_models_20261127/)*
+
+- [ ] **Track: Cut the site prose to short bullet notes** — Status: waits, not done (PM 2026-12-07); resumes after go_catalog_20261203 closes, with its Review A first
+  - *Link: [site_prose_20261206](./tracks/site_prose_20261206/)*
 
 ## Archived Tracks
 
