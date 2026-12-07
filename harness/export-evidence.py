@@ -252,6 +252,9 @@ def run_arm(run_id):
     return match.group(1) if match else None
 
 
+ALL_WITHDRAWN = "all runs withdrawn"
+
+
 def is_number(value):
     return isinstance(value, (int, float)) and not isinstance(value, bool)
 
@@ -273,7 +276,7 @@ def recompute_live(row):
     if not live:
         row["counted"] = False
         if not row.get("not_counted_reason"):
-            row["not_counted_reason"] = "all runs withdrawn"
+            row["not_counted_reason"] = ALL_WITHDRAWN
 
 
 class Fail(Exception):
@@ -823,9 +826,9 @@ def tracks_rows(tracks_doc, catalog, prev_rows_list, current_rev, runs_dir):
         raise Fail("tracks: renamed envelope: need the tracks object")
     for suite_id in ("bugfix", "tests", "change", "docs-and-ops"):
         role = TRACK_SUITES[suite_id]
-        suite_doc = tracks.get(suite_id)
-        if suite_doc is None:
+        if suite_id not in tracks:
             continue
+        suite_doc = tracks.get(suite_id)
         if not isinstance(suite_doc, dict):
             raise Fail("tracks: wrong shape in suite %s" % suite_id)
         if "models" not in suite_doc:
@@ -950,6 +953,9 @@ def review_rows(review_doc, catalog, prev_rows_list):
                 break
             if item.get("false_claims") is None:
                 missing_field = "pass %s missing false_claims" % item.get("pass")
+                break
+            if not is_number(item.get("score")):
+                missing_field = "pass %s missing score" % item.get("pass")
                 break
         row["runs"] = runs
         recompute_live(row)
@@ -1208,10 +1214,25 @@ def apply_stored_identity(rows, catalog, prev_rows_list, family_routes):
                     break
 
 
+def source_defect(row):
+    """The source validation defect of a batch row, as a 1-tuple, or None.
+
+    A row that is not counted for "all runs withdrawn" holds no defect
+    (FR-19): withdrawal eligibility comes from the merged live runs.
+    """
+    if row.get("counted") is True:
+        return None
+    reason = row.get("not_counted_reason")
+    if reason == ALL_WITHDRAWN:
+        return None
+    return (reason,)
+
+
 def merge_row_groups(rows):
     grouped = {}
     order = []
     merged_keys = set()
+    defects = {}
     for row in rows:
         model = row.get("model", {})
         suite = row.get("suite") if isinstance(row.get("suite"), dict) else None
@@ -1228,6 +1249,7 @@ def merge_row_groups(rows):
         if group_key not in grouped:
             grouped[group_key] = row
             order.append(group_key)
+            defects[group_key] = source_defect(row)
         else:
             target = grouped[group_key]
             existing_ids = set(run.get("run_id") for run in target.get("runs", [])
@@ -1239,12 +1261,29 @@ def merge_row_groups(rows):
             if (group_key[4] == "batch" and group_key[5] in SUITE_IDS
                     and group_key[5] != "review"):
                 merged_keys.add(group_key)
-                if row.get("counted") is not True and target.get("counted") is True:
-                    target["counted"] = False
-                    target["not_counted_reason"] = row.get("not_counted_reason")
+                if defects[group_key] is None:
+                    defects[group_key] = source_defect(row)
     for group_key in merged_keys:
-        recompute_live(grouped[group_key])
+        target = grouped[group_key]
+        if defects[group_key] is not None:
+            target["counted"] = False
+            target["not_counted_reason"] = defects[group_key][0]
+        else:
+            target["counted"] = True
+            target["not_counted_reason"] = None
+        recompute_live(target)
     return [grouped[key] for key in order]
+
+
+def guard_counted_aggregates(rows):
+    """A counted row never carries a null n, worst or median (FR-19)."""
+    for row in rows:
+        if row.get("counted") is not True:
+            continue
+        if any(field in row and row[field] is None
+               for field in ("n", "worst", "median")):
+            row["counted"] = False
+            row["not_counted_reason"] = "missing score"
 
 
 def coverage_rows(rows, routed, catalog):
@@ -1328,9 +1367,11 @@ def load_requests(path, default_path=None):
     `requests` list; `version` is optional. Any other shape fails.
     """
     if path is None:
-        if default_path is None or not os.path.isfile(default_path):
+        if default_path is None or not os.path.lexists(default_path):
             return []
         path = default_path
+    if os.path.exists(path) and not os.path.isfile(path):
+        raise Fail("requests: not a regular file: %s" % path)
     doc = load_json_file(path, "requests")
     if isinstance(doc, dict):
         if not isinstance(doc.get("generated_at"), str):
@@ -1694,8 +1735,8 @@ def build_outcomes_rows(outcome_rows, run_check_map, catalog, prev_rows_list,
         routes = sorted(group["routes"])
         canonical = None
         family = None
+        canonical_hits = []
         if catalog is not None:
-            canonical_hits = []
             for route in routes:
                 hit_canonical, hit_family = catalog_identity(catalog, route)
                 canonical_hits.append(hit_canonical)
@@ -1706,7 +1747,10 @@ def build_outcomes_rows(outcome_rows, run_check_map, catalog, prev_rows_list,
             if (canonical_hits and None not in canonical_hits
                     and len(set(canonical_hits)) == 1):
                 canonical = canonical_hits[0]
-        if canonical is None and family is None:
+        # FR-19: a stored id applies only when the current catalog
+        # resolves none of the routes.
+        if (canonical is None and family is None
+                and all(hit is None for hit in canonical_hits)):
             stored_canonical, stored_family = stored_identity(
                 prev_rows_list, (group["key"], group["effort"],
                                  group["role_type"], "real_work", None),
@@ -1965,6 +2009,7 @@ def build_document(args, script_harness, repo, home):
     real_rows, _window = real_work_rows(real_doc, catalog, prev_rows_list, family_routes)
 
     rows = merge_row_groups(batch + real_rows + fresh_rows)
+    guard_counted_aggregates(rows)
     apply_stored_identity(rows, catalog, prev_rows_list, family_routes)
 
     if len(routed) == 0:
