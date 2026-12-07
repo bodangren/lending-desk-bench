@@ -1,0 +1,53 @@
+Phase 1g Green, blocked at task 1.35 (no revision 6 published, pushed nothing).
+
+Work kept: WIP exporter commit e38d10d (harness/export-evidence.py only).
+It implements FR-17: arms, live-run recompute, withdrawn review passes,
+required-field reasons, identity restore on key plus exact route list,
+nested envelope failures, default request file with both shapes, outcome
+providers and canonical-id rule, the order rule and the missing-tasks rule.
+
+Gate file after the change: 107 passed, 2 failed (109 total).
+Log: green-p1g-evidence-file-blocked.log.
+All 13 Red cases now pass: EV-123, EV-127, EV-128, EV-141 to EV-150.
+Two older cases fail: EV-10 and EV-53 (committed Red, immutable).
+
+Contradiction proof (python3 -I check of the literals):
+- fixtures/evidence/previous.json holds one alpha-1 row. Its routes are
+  ["opencode-go/alpha-1#high"], effort high, suite build.
+- fixtures/evidence/benchmark.json holds two alpha-1 high build entries:
+  alpha-1 (opencode-go/alpha-1#high) and alpha-1-claude
+  (claude-agent/alpha-1#high). Run records give the first row effort
+  "default", so the only batch build row with effort high is the claude-agent
+  row. The exporter at 4f202b2 gives that row old-corp/alpha-1 and OldAlpha.
+- EV-10 (line 779) and EV-53 (lines 1597-1598) pick that row with
+  findRows(... effort === "high" ...)[0] and expect old-corp/alpha-1 and
+  OldAlpha.
+- FR-17 (A-F5) allows a stored identity only when the model key and the
+  exact route list match. The claude-agent route list differs from the
+  stored opencode-go route list. EV-146 pins the same rule: a different
+  provider route takes no stored canonical id.
+- No exporter satisfies EV-146 and EV-10/EV-53 for a different provider route.
+
+Request for the Mid Red retry: change EV-10 and EV-53 so they pin the
+restored identity on a row whose routes equal the stored routes, or change
+previous.json so the stored alpha-1 row carries the claude-agent route and
+effort high. Then resume Green at task 1.35 on e38d10d. The export, the gates
+and tasks 1.35 and 1.36 stay open.
+
+MEASURE_AGENT_RESULT
+status: blocked
+phase: Phase 1g: Part A fix round 1 (review findings at b9907f1)
+commits:
+  - e38d10d wip(bench_evidence): implement FR-17 in the exporter (EV-10 and EV-53 blocked)
+phase_base_sha: f7ea654fe8893e9e2d9ebad5c10c5dba7e3dc074
+role_base_sha: 4f202b21cafa7cd62ffddbf29de322cef8009cc5
+tests_run:
+  - gate file via heavy-run.sh: exit 1, 107 passed, 2 failed (EV-10, EV-53)
+files_changed:
+  - harness/export-evidence.py (e38d10d)
+plan_updates:
+  - none (1.35 and 1.36 stay open; Red cases of 1.33 untouched)
+known_failures:
+  - EV-10 and EV-53 contradict FR-17 A-F5 and EV-146 (see proof above)
+handoff: Mid Red retry needed for EV-10 and EV-53 in harness/tests/meta/evidence-file.test.ts (and the previous.json fixture if the retry chooses that route). Revision 6 is not published. Pushed nothing.
+END_MEASURE_AGENT_RESULT
