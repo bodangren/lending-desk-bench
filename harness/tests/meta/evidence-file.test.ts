@@ -884,7 +884,13 @@ describe("EV-20 to EV-26 identity and count rule", () => {
       const suiteIds = new Set(alphaBuild.map((r) => rowSuiteId(r)));
       expect(suiteIds.has("build")).toBe(true);
       expect(suiteIds.has("bugfix")).toBe(true);
-      expect(suiteIds.has("docs-and-ops")).toBe(true);
+      expect(suiteIds.has("docs-and-ops")).toBe(false);
+      const docsRows = findRows(doc, (r) => rowSuiteId(r) === "docs-and-ops");
+      expect(docsRows.length).toBeGreaterThan(0);
+      for (const row of docsRows) {
+        expect(rowKey(row)).toBe("gamma-3");
+        expect(row.role_type).toBe("build");
+      }
       const scores = alphaBuild.map((r) => (Array.isArray(r.runs) ? r.runs.map((run: Json) => run.score) : []));
       expect(scores.flat()).toContain(88);
       expect(scores.flat()).not.toContain(999);

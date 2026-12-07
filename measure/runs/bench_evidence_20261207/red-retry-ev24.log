@@ -1,0 +1,39 @@
+Mid Red retry log for the EV-24 suite expectation.
+The Green claim was checked by hand against the committed fixtures.
+Fixture enumeration by suite follows.
+build (benchmark.json): alpha-1 high, alpha-1 unrecorded, beta-2, gamma-3 high, zeta-6, eta-7, theta-8, shared-1 twice, delta-4.
+bugfix (tracks.json): alpha-1 only.
+tests (tracks.json): alpha-1 only.
+change (tracks.json): beta-2 only.
+docs-and-ops (tracks.json): gamma-3 only.
+review (review.json): gamma-3, beta-2, theta-8, zeta-6, eta-7.
+Alpha-1 has no docs-and-ops fixture entry. The Green claim is true.
+Option A was applied. No fixture file was edited.
+EV-24 now asserts no alpha-1 docs-and-ops row.
+EV-24 now asserts each docs-and-ops row is gamma-3 with role_type build.
+No other model-to-suite expectation in the file was wrong.
+The audit checked every rowSuiteId filter against the enumeration.
+The uncommitted Green draft harness/export-evidence.py exists in the tree.
+That draft was not touched, staged, or deleted by this role.
+The Red command ran through heavy-run.sh with TMPDIR=/tmp/pg-green.
+The result file sat under /tmp, so harness/results.json stayed untouched.
+With the draft present, EV-24 passes and only EV-90 fails.
+EV-90 fails because docs/assets/data/evidence.json is not yet published.
+In the committed state without the draft, cases fail for the missing exporter.
+Extracted run lines follow.
+PASS: EV-24 suite role mapping
+FAIL: EV-90 committed file shape: EV-90 docs/assets/data/evidence.json must exist (Green task 1.7): expected false to be true // Object.is equality
+      Tests  1 failed | 57 passed (58)
+RED_EXIT_CODE=1
+MEASURE_AGENT_RESULT
+role: mid-red
+status: done
+track: bench_evidence_20261207
+phase: Phase 1: Evidence file version 1 (Part A, due 2026-12-09)
+commits: this commit test(bench_evidence): fix the EV-24 suite expectation on parent f3e66ee36bff77312d7225de237ea2befb75b617
+tests_run: cd harness && BENCH_META=1 npx vitest run tests/meta/evidence-file.test.ts --maxWorkers=1 via heavy-run.sh TMPDIR=/tmp/pg-green RESULT_FILE=/tmp/red-retry-ev24.json with uncommitted Green draft present; exit 1; Tests 1 failed | 57 passed (58); only EV-90 failed (evidence file absent); committed state without draft fails for missing exporter
+files_changed: harness/tests/meta/evidence-file.test.ts; measure/tracks/bench_evidence_20261207/plan.md; measure/runs/bench_evidence_20261207/red-retry-ev24.log
+plan_updates: task 1.6 set from [b] deferred:mid-red back to [~]; every other marker kept
+known_failures: committed state EV-1 to EV-11, EV-20 to EV-26, EV-30 to EV-35, EV-40 to EV-44, EV-50 to EV-53, EV-60 to EV-66, EV-70, EV-80, EV-81, EV-82, EV-90 (missing exporter, EV-90 missing evidence file); local draft run only EV-90 failed
+handoff: Green resumes task 1.6 from its uncommitted draft; claim verified true; Option A applied; no other suite expectation changed; no gate claimed passed
+END_MEASURE_AGENT_RESULT
