@@ -1,5 +1,5 @@
 /**
- * Part A gate tests for the bench evidence file (spec FR-1 to FR-8, FR-12 to FR-15).
+ * Part A gate tests for the bench evidence file (spec FR-1 to FR-8, FR-12 to FR-16).
  *
  * The exporter runs as a child process on fixture copies only.
  * No case reads a live file, HOME, or the network (NFR-2).
@@ -995,7 +995,7 @@ describe("EV-20 to EV-26 identity and count rule", () => {
       const reviewCounted = findRows(main, (r) => rowSuiteId(r) === "review" && rowKey(r) === "gamma-3")[0];
       expect(reviewCounted?.counted, "EV-25 review row with five complete passes must count").toBe(true);
       const reviewFour = findRows(main, (r) => rowSuiteId(r) === "review" && rowKey(r) === "beta-2")[0];
-      expect(reviewFour?.counted).toBe(false);
+      expect(reviewFour?.counted, "EV-25 review row with four complete passes meets the FR-16 floor of 3").toBe(true);
       const reviewDefect = findRows(main, (r) => rowSuiteId(r) === "review" && rowKey(r) === "theta-8")[0];
       expect(reviewDefect?.counted).toBe(false);
       expect(rowReason(reviewDefect)).toMatch(/false_claims|calls/i);
@@ -1120,10 +1120,14 @@ describe("EV-30 to EV-35 batch rows", () => {
       }
       const eta = findRows(doc, (r) => rowSuiteId(r) === "review" && rowKey(r) === "eta-7")[0];
       expect(eta?.counted).toBe(true);
-      for (const run of (eta!.runs as Json[]) ?? []) {
+      const etaRuns = (eta!.runs as Json[]) ?? [];
+      expect(etaRuns.length, "EV-34 provisional pass counts under FR-16").toBe(6);
+      for (const run of etaRuns) {
         expect(typeof run.blocker_recall).toBe("number");
         expect(typeof run.false_claims).toBe("number");
+        expect(["complete", "provisional"], "EV-34 run pass_state").toContain(run.pass_state);
       }
+      expect(etaRuns.filter((run) => run.pass_state === "provisional").length).toBe(1);
     });
   });
 
@@ -3047,6 +3051,203 @@ describe("EV-120 to EV-132 FR-15 revision 4 outcomes rows", () => {
       const betaAccept = oneRow(doc, (r) => r.area === "real_work" && r.role_type === "acceptance" && rowKey(r) === "beta-2", "EV-132 beta acceptance");
       expect("runs_checked" in betaAccept).toBe(false);
       expect("runs_unchecked" in betaAccept).toBe(false);
+    });
+  });
+});
+
+describe("EV-133 to EV-140 FR-16 provisional review passes", () => {
+  function fr16Pass(route: string, pass: number, state: string, date: string, score: number, fields: Json = {}): Json {
+    return { route, pass, date, state, score, blocker_recall: 0.9, false_claims: 1, weight: 100, found_weight: 90, ...fields };
+  }
+
+  function fr16Route(route: string, state: string, passes: Json[]): Json {
+    return { route, state, passes, worst: 0, median: 0 };
+  }
+
+  function fr16Run(routes: Json[], extraArgs: string[] = []): Json {
+    const reviewDoc = { set_id: "fixture-fr16", passes: routes.flatMap((r) => r.passes as Json[]), routes };
+    const scratch = makeScratch({ overrides: { "docs/assets/data/review.json": reviewDoc } });
+    return goodRun(scratch, extraArgs).doc;
+  }
+
+  function fr16Row(doc: Json, key: string): Row {
+    return oneRow(doc, (r) => rowSuiteId(r) === "review" && rowKey(r) === key, `FR-16 row ${key}`);
+  }
+
+  function fr16Runs(row: Row): Json[] {
+    return (row.runs as Json[]) ?? [];
+  }
+
+  // EV-133 falsified by: provisional passes excluded, or the floor kept at 5.
+  it("EV-133 three counted passes at floor 3 count; value 0 is carried; each run carries pass_state", async () => {
+    await check("EV-133 provisional passes count", () => {
+      const route = "prov/fr16-prov#high";
+      const doc = fr16Run([fr16Route(route, "complete", [
+        fr16Pass(route, 1, "complete", "2026-12-01", 70),
+        fr16Pass(route, 2, "provisional", "2026-12-04", 90, { blocker_recall: 0, false_claims: 0 }),
+        fr16Pass(route, 3, "provisional", "2026-12-02", 80, { blocker_recall: 0.8, false_claims: 2 }),
+        fr16Pass(route, 4, "failed", "2026-12-09", 10),
+      ])]);
+      const row = fr16Row(doc, "fr16-prov");
+      expect(row.counted, "EV-133 three counted passes must count").toBe(true);
+      expect(row.not_counted_reason ?? null).toBeNull();
+      expect(row.n).toBe(3);
+      expect(row.worst).toBe(70);
+      expect(row.median).toBe(80);
+      expect(row.evidence_date).toBe("2026-12-04");
+      const runs = fr16Runs(row);
+      expect(runs.map((run) => run.run_id)).toEqual([`${route}#pass1`, `${route}#pass2`, `${route}#pass3`]);
+      expect(runs.map((run) => run.pass_state)).toEqual(["complete", "provisional", "provisional"]);
+      for (const run of runs) expect(run.state).toBe("counted");
+      expect(Object.keys(runs[0]).sort()).toEqual(["blocker_recall", "date", "false_claims", "pass_state", "run_id", "score", "state", "tokens"]);
+      expect(runs[1].blocker_recall).toBe(0);
+      expect(runs[1].false_claims).toBe(0);
+      const source = readFileSync(EXPORTER, "utf8");
+      expect(/REVIEW_MIN_COUNT\s*=\s*3\b/.test(source), "EV-133 exporter must name REVIEW_MIN_COUNT 3").toBe(true);
+    });
+  });
+
+  // EV-134 falsified by: two counted passes counted, or the old floor text kept.
+  it("EV-134 two counted passes give fewer than 3 counted passes", async () => {
+    await check("EV-134 floor of three counted passes", () => {
+      const route = "prov/fr16-two#high";
+      const doc = fr16Run([fr16Route(route, "complete", [
+        fr16Pass(route, 1, "complete", "2026-12-01", 70),
+        fr16Pass(route, 2, "provisional", "2026-12-02", 80),
+      ])]);
+      const row = fr16Row(doc, "fr16-two");
+      expect(row.counted).toBe(false);
+      expect(rowReason(row)).toBe("fewer than 3 counted passes");
+      expect(row.n).toBe(2);
+      expect(fr16Runs(row).map((run) => run.pass_state)).toEqual(["complete", "provisional"]);
+    });
+  });
+
+  // EV-135 falsified by: a provisional pass counted without recall or false-claim values.
+  it("EV-135 a provisional pass missing a field fails the row with the missing-field reason", async () => {
+    await check("EV-135 provisional missing fields", () => {
+      const routeB = "prov/fr16-missb#high";
+      const missB = fr16Pass(routeB, 3, "provisional", "2026-12-03", 90);
+      delete missB.blocker_recall;
+      const routeF = "prov/fr16-missf#high";
+      const missF = fr16Pass(routeF, 3, "provisional", "2026-12-03", 90);
+      delete missF.false_claims;
+      const doc = fr16Run([
+        fr16Route(routeB, "complete", [
+          fr16Pass(routeB, 1, "complete", "2026-12-01", 70),
+          fr16Pass(routeB, 2, "provisional", "2026-12-02", 80),
+          missB,
+        ]),
+        fr16Route(routeF, "complete", [
+          fr16Pass(routeF, 1, "complete", "2026-12-01", 70),
+          fr16Pass(routeF, 2, "provisional", "2026-12-02", 80),
+          missF,
+        ]),
+      ]);
+      const missBlocker = fr16Row(doc, "fr16-missb");
+      expect(missBlocker.counted).toBe(false);
+      expect(rowReason(missBlocker)).toBe("pass 3 missing blocker_recall");
+      const missFalse = fr16Row(doc, "fr16-missf");
+      expect(missFalse.counted).toBe(false);
+      expect(rowReason(missFalse)).toBe("pass 3 missing false_claims");
+    });
+  });
+
+  // EV-136 falsified by: provisional passes counted on a non-complete route.
+  it("EV-136 a non-complete route stays uncounted with the route state reason", async () => {
+    await check("EV-136 route state not complete", () => {
+      const route = "prov/fr16-inc#high";
+      const doc = fr16Run([fr16Route(route, "incomplete", [
+        fr16Pass(route, 1, "provisional", "2026-12-01", 70),
+        fr16Pass(route, 2, "provisional", "2026-12-02", 80),
+        fr16Pass(route, 3, "provisional", "2026-12-03", 90),
+      ])]);
+      const row = fr16Row(doc, "fr16-inc");
+      expect(row.counted).toBe(false);
+      expect(rowReason(row)).toBe("route state is not complete");
+      expect(fr16Runs(row).map((run) => run.pass_state)).toEqual(["provisional", "provisional", "provisional"]);
+    });
+  });
+
+  // EV-137 falsified by: a failed or pending pass counted toward the floor.
+  it("EV-137 a pass with another state does not count", async () => {
+    await check("EV-137 other pass states do not count", () => {
+      const route = "prov/fr16-other#high";
+      const doc = fr16Run([fr16Route(route, "complete", [
+        fr16Pass(route, 1, "complete", "2026-12-01", 70),
+        fr16Pass(route, 2, "provisional", "2026-12-02", 80),
+        fr16Pass(route, 3, "failed", "2026-12-03", 90),
+        fr16Pass(route, 4, "pending", "2026-12-04", 95),
+      ])]);
+      const row = fr16Row(doc, "fr16-other");
+      expect(row.counted).toBe(false);
+      expect(rowReason(row)).toBe("fewer than 3 counted passes");
+      expect(row.n).toBe(2);
+      expect(fr16Runs(row).map((run) => run.run_id)).toEqual([`${route}#pass1`, `${route}#pass2`]);
+    });
+  });
+
+  // EV-138 falsified by: a record batch row or a no-pass route given another reason text.
+  it("EV-138 record batch rows and a route with no passes keep no evidence", async () => {
+    await check("EV-138 record and no-pass routes keep no evidence", () => {
+      const main = goodRun(makeScratch()).doc;
+      const recordRows = findRows(main, (r) => r.area === "batch" && r.role_type === "record");
+      expect(recordRows.length).toBeGreaterThan(0);
+      for (const row of recordRows) {
+        expect(row.counted).toBe(false);
+        expect(rowReason(row)).toBe("no evidence");
+        expect(row.evidence_date ?? null).toBeNull();
+      }
+      expect(fr16Row(main, "beta-2").counted, "EV-138 beta-2 meets the floor of 3").toBe(true);
+      const emptyRoute = "prov/fr16-empty#high";
+      const okRoute = "prov/fr16-ok#high";
+      const doc = fr16Run([
+        fr16Route(emptyRoute, "complete", []),
+        fr16Route(okRoute, "complete", [
+          fr16Pass(okRoute, 1, "provisional", "2026-12-01", 70),
+          fr16Pass(okRoute, 2, "provisional", "2026-12-02", 80),
+          fr16Pass(okRoute, 3, "complete", "2026-12-03", 90),
+        ]),
+      ]);
+      const empty = fr16Row(doc, "fr16-empty");
+      expect(empty.counted).toBe(false);
+      expect(rowReason(empty)).toBe("no evidence");
+      expect(empty.evidence_date ?? null).toBeNull();
+      expect(fr16Row(doc, "fr16-ok").counted).toBe(true);
+    });
+  });
+
+  // EV-139 falsified by: the review floor of 3 applied to real-work rows.
+  it("EV-139 the real-work floor stays at MIN_COUNT 5", async () => {
+    await check("EV-139 real-work floor stays five", () => {
+      const { doc } = goodRun(makeScratch());
+      const gamma = findRows(doc, (r) => r.area === "real_work" && r.role_type === "build" && rowKey(r) === "gamma-3")[0];
+      expect(gamma?.counted, "EV-139 gamma at four tasks must not count").toBe(false);
+      expect(rowReason(gamma!)).toMatch(/MIN_COUNT 5/);
+      const acceptance = findRows(doc, (r) => r.area === "real_work" && r.role_type === "acceptance" && rowKey(r) === "beta-2")[0];
+      expect(acceptance?.counted, "EV-139 acceptance at five runs must count").toBe(true);
+      expect(fr16Row(doc, "beta-2").counted, "EV-139 the floor of 3 holds for review only").toBe(true);
+    });
+  });
+
+  // EV-140 falsified by: a revision other than 5, or a withdrawn mark lost on a provisional run.
+  it("EV-140 revision 5 over previous rev4 and a withdrawn mark sticks", async () => {
+    await check("EV-140 revision 5 and withdrawn provisional run", () => {
+      const route = "prov/fr16-wd#high";
+      const doc = fr16Run([fr16Route(route, "complete", [
+        fr16Pass(route, 1, "complete", "2026-12-01", 70),
+        fr16Pass(route, 2, "provisional", "2026-12-02", 80),
+        fr16Pass(route, 3, "provisional", "2026-12-03", 90),
+        fr16Pass(route, 4, "complete", "2026-12-04", 85),
+      ])], ["--previous", join(FIX, "previous-rev4.json")]);
+      expect(doc.revision).toBe(5);
+      const row = fr16Row(doc, "fr16-wd");
+      expect(row.counted).toBe(true);
+      const runs = fr16Runs(row);
+      expect(runs.map((run) => run.pass_state)).toEqual(["complete", "provisional", "provisional", "complete"]);
+      for (const run of runs) {
+        expect(run.state, `EV-140 state of ${run.run_id}`).toBe(run.run_id === `${route}#pass2` ? "withdrawn" : "counted");
+      }
     });
   });
 });

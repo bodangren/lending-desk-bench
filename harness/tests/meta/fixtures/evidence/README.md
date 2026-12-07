@@ -8,7 +8,7 @@ No file holds a secret.
 
 ## Labeled counts
 
-- JSON fixture files: 63
+- JSON fixture files: 64
 - Routed list entries in `routes.json`: 8
 - Routed model keys in `expected.json`: 6
 - Coverage cells (keys 6 times role types 6): 36
@@ -63,6 +63,9 @@ FR-13 cases also pass this folder through `--runs-dir` or `BENCH_EVIDENCE_RUNS`.
 It holds a stale `beta-2` twin row at effort `unrecorded`.
 It holds a stale `alpha-1` acceptance row and a `gone-15` row.
 It holds a stale `stale-rw` real-work row with 999 tasks.
+
+`previous-rev4.json` holds an evidence file at revision 4.
+It holds a withdrawn mark for run `prov/fr16-wd#high#pass2`.
 
 Run `fr14-noident-r1` holds a session export and no identity file.
 Run `fr14-novar-r1` holds an identity file with no `variant` field.

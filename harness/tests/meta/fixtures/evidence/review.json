@@ -270,6 +270,8 @@
       "date": "2026-12-03",
       "state": "provisional",
       "score": 50,
+      "blocker_recall": 0.8,
+      "false_claims": 0,
       "weight": 100,
       "found_weight": 90
     }
@@ -580,6 +582,8 @@
           "date": "2026-12-03",
           "state": "provisional",
           "score": 50,
+          "blocker_recall": 0.8,
+          "false_claims": 0,
           "weight": 100,
           "found_weight": 90
         }

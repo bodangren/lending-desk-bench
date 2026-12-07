@@ -1,0 +1,77 @@
+{
+  "schema": "bench-evidence/1",
+  "revision": 4,
+  "published_at": "2026-12-07T01:00:00Z",
+  "bench_commit": "4444444444444444444444444444444444444444",
+  "suites": [
+    {
+      "id": "build",
+      "revision": 2,
+      "hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    {
+      "id": "bugfix",
+      "revision": 2,
+      "hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    {
+      "id": "tests",
+      "revision": 2,
+      "hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    {
+      "id": "change",
+      "revision": 2,
+      "hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    {
+      "id": "review",
+      "revision": null,
+      "hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    {
+      "id": "docs-and-ops",
+      "revision": 2,
+      "hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    }
+  ],
+  "rows": [
+    {
+      "model": {
+        "key": "fr16-wd",
+        "canonical_id": null,
+        "family": null
+      },
+      "effort": "high",
+      "role_type": "review",
+      "area": "batch",
+      "suite": {
+        "id": "review",
+        "revision": null
+      },
+      "evidence_date": "2026-12-02",
+      "routes": [
+        "prov/fr16-wd#high"
+      ],
+      "counted": true,
+      "not_counted_reason": null,
+      "runs": [
+        {
+          "run_id": "prov/fr16-wd#high#pass2",
+          "date": "2026-12-02",
+          "score": 80,
+          "state": "withdrawn",
+          "tokens": null,
+          "blocker_recall": 0.9,
+          "false_claims": 1
+        }
+      ],
+      "n": 1,
+      "worst": 80,
+      "median": 80,
+      "tokens": null
+    }
+  ],
+  "requests": [],
+  "ratings": []
+}
