@@ -1,0 +1,122 @@
+role: red fix round 4
+track: go_catalog_20261203
+phase: Phase 4: Gate runs and price each score from its run
+phase_base_sha: 8ca15d6a3c1c18205c5f809b997fc04a477f0349
+role_base_sha: 9a944570b9c1bf318a8b1db594fed6ba192f8919
+head_at_run_start: 05924eca13a8511e1789cba0ed37c2315c3b7a4e
+uid: 1001 (not root; mode 000 and mode 0555 rows are effective)
+test_file_choice: harness/tests/meta/score-run-snapshot.test.ts (existing file; no new file)
+RED_TEST_COMMAND: cd harness && BENCH_META=1 npx vitest run tests/meta/score-run-snapshot.test.ts --maxWorkers=1
+heavy_command: TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && BENCH_META=1 npx vitest run tests/meta/score-run-snapshot.test.ts --maxWorkers=1"
+rows_without_new_case: regular readable file (control exists), empty directory (covered), dangling symlink (covered)
+rows_could_not_create: none
+--- vitest output ---
+
+ RUN  v5.1.2 /home/daniebo/Desktop/lending-desk-bench/harness
+
+ ❯ tests/meta/score-run-snapshot.test.ts (33 tests | 2 failed) 19702ms
+   ✓ recostUsage seam (3)
+     ✓ treats an omitted source as legacy 3ms
+     ✓ prices a snapshot model from the snapshot, not from the frozen table 0ms
+     ✓ treats the absent ids toString and constructor as absent models 0ms
+   ✓ buildScoreRecord snapshot and legacy rules (10)
+     ✓ prices from the run snapshot with the snapshot hash 60ms
+     ✓ carries a prior legacy go block byte for byte 21ms
+     ✓ fails with GO_SNAPSHOT_REQUIRED for an opencode-go model_ref without a snapshot 25ms
+     ✓ gives GO_SNAPSHOT_REQUIRED, not GO_LEGACY_COST_MISSING, when the opencode-go prior score has no go block 17ms
+     ✓ fails with GO_LEGACY_COST_MISSING for a prior score without a go block off the Go route 15ms
+     ✓ gives an unmapped go block with exit zero for reference/control-1 without a snapshot or prior score 15ms
+     ✓ gives an unmapped go block with exit zero for oracle/fixture-1 without a snapshot or prior score 17ms
+     ✓ gives an unmapped go block with exit zero for canary/smoke-1 without a snapshot or prior score 15ms
+     ✓ gives an unmapped go block with exit zero for ark/model-x without a snapshot or prior score 16ms
+     ✓ gives an unmapped go block with exit zero for meta-fixture/local-1 without a snapshot or prior score 15ms
+   ✓ grade.sh snapshot rules (4)
+     ✓ propagates GO_SNAPSHOT_REQUIRED as exit 4 and keeps the prior score bytes 5420ms
+     ✓ propagates GO_LEGACY_COST_MISSING as exit 5 for a prior score without a go block off the Go route 4820ms
+     ✓ propagates GO_SNAPSHOT_ERROR as exit 4 for two snapshot files 4696ms
+     ✓ writes the same document to --output as to stdout, byte for byte 815ms
+   ❯ regrade-run.sh snapshot copy-back and restore (15)
+     ✓ fails closed with GO_SNAPSHOT_ERROR and exit 4 when a snapshot candidate is a directory (RA-20) 244ms
+     ✓ fails closed with GO_SNAPSHOT_ERROR and exit 4 when a snapshot candidate is a dangling symbolic link (RA-20) 234ms
+     × fails closed with GO_SNAPSHOT_ERROR and exit 4 when a snapshot candidate is a regular unreadable file (mode 000) (RA-20c) 253ms
+     ✓ fails closed with GO_SNAPSHOT_ERROR and exit 4 when a snapshot candidate is a non-empty directory (RA-20b) 233ms
+     × fails closed with GO_SNAPSHOT_ERROR and exit 4 when a snapshot candidate is a non-empty directory with mode 0555 (RA-20b) 226ms
+     ✓ fails closed with GO_SNAPSHOT_ERROR and exit 4 when a snapshot candidate is a symlink to a regular file 231ms
+     ✓ fails closed with GO_SNAPSHOT_ERROR and exit 4 when a snapshot candidate is a symlink to a directory 240ms
+     ✓ fails closed with GO_SNAPSHOT_ERROR and exit 4 when a snapshot candidate is a FIFO 239ms
+     ✓ copies score.json and every go-catalog-*.json forward and never the decoy 250ms
+     ✓ writes no go-catalog file when the prior artifacts hold no snapshot 251ms
+     ✓ restores the prior artifacts for grade exit 2 and preserves the exit code 232ms
+     ✓ restores the prior artifacts for grade exit 5 and preserves the exit code 221ms
+     ✓ restores the prior artifacts for grade exit 4 226ms
+     ✓ keeps the new artifacts on grade exit 1 and returns 1 280ms
+     ✓ keeps the new artifacts on grade exit 0 242ms
+   ✓ recost.sh legacy skip (1)
+     ✓ keeps a legacy go block byte for byte and logs the skip 128ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/meta/score-run-snapshot.test.ts > regrade-run.sh snapshot copy-back and restore > fails closed with GO_SNAPSHOT_ERROR and exit 4 when a snapshot candidate is a regular unreadable file (mode 000) (RA-20c)
+AssertionError: [meta-regrade-1] regrade track=build model=opencode-go/beam-free arm=b revision=1 contract=none
+[meta-regrade-1] REGRADED total=undefined valid=undefined adherence=- 
+
+cp: cannot open '/tmp/pg-green/regrade-fixture-XU0tlY/runs/meta-regrade-1/artifacts.prev-20261207071324/go-catalog-2026-12-04.json' for reading: Permission denied
+: expected +0 to be 4 // Object.is equality
+
+- Expected
++ Received
+
+- 4
++ 0
+
+ ❯ tests/meta/score-run-snapshot.test.ts:606:41
+    604|           const result = runRegrade(repo, 0);
+    605|           const output = `${result.stdout}\n${result.stderr}`;
+    606|           expect(result.status, output).toBe(4);
+       |                                         ^
+    607|           if (candidate.notZero) expect(result.status, output).not.toB…
+    608|           expect(output).toContain("GO_SNAPSHOT_ERROR");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/meta/score-run-snapshot.test.ts > regrade-run.sh snapshot copy-back and restore > fails closed with GO_SNAPSHOT_ERROR and exit 4 when a snapshot candidate is a non-empty directory with mode 0555 (RA-20b)
+AssertionError: the prior score must return at the original path: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/meta/score-run-snapshot.test.ts:610:121
+    608|           expect(output).toContain("GO_SNAPSHOT_ERROR");
+    609|           expect(existsSync(resolve(repo.artifacts, "stub-ran")), "the…
+    610|           expect(existsSync(resolve(repo.artifacts, "score.json")), "t…
+       |                                                                                                                         ^
+    611|           expect(readFileSync(resolve(repo.artifacts, "score.json"), "…
+    612|           expect(
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 31 passed (33)
+   Start at  07:13:07
+   Duration  20.17s (tests 98%, import 1%, transform 1%)
+
+JSON report written to /home/daniebo/Desktop/lending-desk-bench/harness/results.json
+vitest_exit=1
+--- interpretation ---
+concurrent_head_note: HEAD moved during this role from 9a944570b9c1bf318a8b1db594fed6ba192f8919 to 05924eca13a8511e1789cba0ed37c2315c3b7a4e. The move is a bench_evidence docs commit. It changes no harness file.
+existing_cases: 27 passed (31 passed total minus 4 new passing rows)
+new_cases_fail_at_head:
+- fails closed with GO_SNAPSHOT_ERROR and exit 4 when a snapshot candidate is a regular unreadable file (mode 000) (RA-20c) -- regrade exits 0; cp cannot open the candidate for reading; the candidate is dropped
+- fails closed with GO_SNAPSHOT_ERROR and exit 4 when a snapshot candidate is a non-empty directory with mode 0555 (RA-20b) -- regrade exits 4; artifacts/score.json is missing at the original path after the restore
+new_cases_pass_at_head (already satisfied at HEAD; kept as guards for the Green change):
+- fails closed with GO_SNAPSHOT_ERROR and exit 4 when a snapshot candidate is a non-empty directory (RA-20b)
+- fails closed with GO_SNAPSHOT_ERROR and exit 4 when a snapshot candidate is a symlink to a regular file
+- fails closed with GO_SNAPSHOT_ERROR and exit 4 when a snapshot candidate is a symlink to a directory
+- fails closed with GO_SNAPSHOT_ERROR and exit 4 when a snapshot candidate is a FIFO
+rows_could_not_create: none
+uid_note: uid is 1001, not root; the mode 000 row runs and does not skip
+vitest_exit: 1

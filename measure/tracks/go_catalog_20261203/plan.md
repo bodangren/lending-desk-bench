@@ -358,7 +358,7 @@ TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.s
   absent. Check `export-site-data.py` uses the newest snapshot's `url` and
   `fetched_at`, and uses frozen `source` and `retrieved` when no snapshot
   exists. Owner role: mid-red.
-- [x] 4.4 Green: In `harness/score.ts`, let `buildScoreRecord` read the prior `input.artifacts/score.json` and carry its `go` block for a legacy regrade. `a86f511`
+- [~] 4.4 Green: In `harness/score.ts`, let `buildScoreRecord` read the prior `input.artifacts/score.json` and carry its `go` block for a legacy regrade. `a86f511`
   Require a snapshot when the run has no snapshot, no prior Go block, and
   `model_ref` starts with `opencode-go/`. Use `Object.hasOwn` for model
   lookups during recost. Use the `GoRunPricing` and `RecostInput` types and the
@@ -488,6 +488,18 @@ TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.s
   Fix round 4 Red: add cases for each table row not already covered by the
   committed cases, in the existing test files or a new file under
   `harness/tests/meta/`.
+  Fix round 4 Red evidence: `2d6709a` — RA-20b and RA-20c; log
+  `measure/runs/go_catalog_20261203/red-9a94457.log`; exit 1 with Tests 2
+  failed and 31 passed (33). The 27 prior cases pass. RED_TEST_COMMAND:
+  `cd harness && BENCH_META=1 npx vitest run tests/meta/score-run-snapshot.test.ts --maxWorkers=1`.
+  Failing case 1: `fails closed with GO_SNAPSHOT_ERROR and exit 4 when a
+  snapshot candidate is a regular unreadable file (mode 000) (RA-20c)`
+  (the regrade exits 0 after cp cannot open the candidate for reading).
+  Failing case 2: `fails closed with GO_SNAPSHOT_ERROR and exit 4 when a
+  snapshot candidate is a non-empty directory with mode 0555 (RA-20b)`
+  (`artifacts/score.json` is missing at the original path after exit 4).
+  Passing at HEAD: the non-empty directory, symlink-to-file,
+  symlink-to-directory, and FIFO rows.
   Fix round 4 Green: fix `harness/regrade-run.sh` so the copy cannot leave an
   unremovable tree (for example refuse a non-regular candidate before copying
   and fail through the same `GO_SNAPSHOT_ERROR` path, or copy without
