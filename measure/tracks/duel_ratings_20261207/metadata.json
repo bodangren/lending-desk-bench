@@ -1,0 +1,19 @@
+{
+  "id": "duel_ratings_20261207",
+  "title": "Duel ratings for the evidence file (part C)",
+  "type": "Chore",
+  "status": "pending",
+  "created": "2026-12-07",
+  "estimated_tasks": 3,
+  "actual_tasks": null,
+  "author_model": "opencode/tinsel-alpha-free",
+  "lane": "light",
+  "source": {
+    "method": "Fit Bradley-Terry ratings by model, effort, and role type over a rolling window from counted duel results. Publish the ratings with an interval in the evidence file.",
+    "evidence": "PM card part C of the evidence card, 2026-12-07. Source file duel-results.json in advantage-pr (schema duel-results/1), read only. The work starts after the Go reset of 2026-12-18. The date for part C is 2026-12-20.",
+    "dependencies": [],
+    "related_tracks": [
+      "bench_evidence_20261207"
+    ]
+  }
+}

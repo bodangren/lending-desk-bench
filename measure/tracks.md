@@ -14,6 +14,7 @@
 |---|---|---|---|---|
 | go_catalog_20261203 | Refresh the OpenCode Go catalog from the public models endpoint | Chore | in progress | 2026-12-03 |
 | bench_evidence_20261207 | Publish the bench evidence file and rewrite the standing routine | Feature | in progress | 2026-12-07 |
+| duel_ratings_20261207 | Duel ratings for the evidence file (part C) | Chore | planned, starts after the Go reset 2026-12-18 | 2026-12-07 |
 | site_prose_20261206 | Cut the site prose to short bullet notes | Chore | waits, not done (PM 2026-12-07) | 2026-12-06 |
 | methodology_ruler_20261203 | Methodology ruler sentence | Chore | completed | 2026-12-03 |
 | runs_current_4models_20261127 | Current runs for deepseek-v4.1-flash, gpt-6-luna, minimax-m3.1-flash, and claude-haiku-5-5 | Chore | shelved, waits for the Go month reset 2026-12-18 | 2026-11-27 |
