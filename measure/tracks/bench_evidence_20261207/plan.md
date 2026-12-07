@@ -136,7 +136,7 @@ test folders, fixtures, and `measure/`.
   JSON, missing envelope key) publishes nothing; a missing catalog file is
   allowed and yields null (or stored) identity, with a catalog fixture at
   `harness/tests/meta/fixtures/evidence/catalog.json`. Owner role: mid-red. Evidence: b0c0aaae8c22b11d1b063838d0e2656b4ed22398 (real-work, coverage, request and read-failure cases).
-- [x] 1.5 Red: Run the gate test file through `heavy-run.sh`, one file at
+- [~] 1.5 Red: Run the gate test file (stays [~] until Green starts) through `heavy-run.sh`, one file at
   a time. Save the logs at `measure/runs/bench_evidence_20261207/`. Record
   the exit code and the failing case names in this task. Owner role:
   mid-red. Evidence: b0c0aaae8c22b11d1b063838d0e2656b4ed22398. Red exit code: 1. Failing families: EV-1 to EV-11, EV-20 to EV-26, EV-30 to EV-35, EV-40 to EV-44 (EV-43a to EV-43g), EV-50 to EV-53, EV-60 to EV-66, EV-70, EV-80, EV-81, EV-82, EV-90. Log: measure/runs/bench_evidence_20261207/red-evidence-file.log.
