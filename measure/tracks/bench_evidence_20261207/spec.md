@@ -366,7 +366,8 @@ The spec fixes each one before its own review.
   `docs/assets/data/real-work.json` analysis output as its `real_work`
   source, as today. When the database exists, the exporter reads the
   outcome export input (the per-run outcome rows, which carry the run
-  ids), keeps only the runs the filter passes, and feeds those rows into
+  ids) from the `--outcomes-input` / `BENCH_EVIDENCE_OUTCOMES` seam
+  (FR-12), keeps only the runs the filter passes, and feeds those rows into
   the existing `real-work.ts` aggregation unchanged: the filter is a
   documented input filter that chooses which runs enter the analysis,
   and it does not recompute rates differently. The exporter then maps
@@ -375,7 +376,12 @@ The spec fixes each one before its own review.
   second analysis"). The live outcome input dir
   (`~/.local/share/lending-desk-bench/model-guide/input/`, refreshed by
   `ingest.sh`) is the runtime source for the daily job's refresh; the tests
-  use fixture copies only.
+  use fixture copies only. Each outcome row the filter reads must carry an
+  integer `run_id`, the join key to `run_check.run_id`. A row with no
+  integer `run_id` is excluded from the filtered sums and the exporter
+  records that in its run output. The exact field names beyond `run_id`
+  are fixed by the Red fixture and follow the committed `real-work.ts`
+  input shape.
 - `real-work.json` holds no per-route counts (`routeCounts` stays inside
   `harness/model-guide/real-work.ts`). The exporter does not split by
   effort: one merged model row becomes one real-work evidence row with
@@ -499,10 +505,13 @@ The spec fixes each one before its own review.
 - Usage: `python3 harness/export-evidence.py --out <path> [--previous
   <path>] [--clock <ISO-8601>] [--bench-commit <sha>] [--benchmark <path>]
   [--tracks <path>] [--review <path>] [--real-work <path>] [--routes
-  <path>] [--catalog <path>] [--requests <path>] [--run-check <path>]`.
+  <path>] [--catalog <path>] [--requests <path>] [--run-check <path>]
+  [--outcomes-input <dir>]`.
 - Defaults point at the repo inputs named in Governed files and FR-1 to
   FR-6. `--run-check` defaults to
-  `~/.local/state/ra-quota/cost/cost-order.sqlite`. `--clock` defaults to
+  `~/.local/state/ra-quota/cost/cost-order.sqlite`. `--outcomes-input`
+  defaults to `~/.local/share/lending-desk-bench/model-guide/input/`
+  (the live input dir named in FR-4) resolved through HOME. `--clock` defaults to
   the current UTC time. `--bench-commit`
   defaults to `git rev-parse HEAD` at export time. `--catalog` defaults
   to no catalog file; a `--catalog` path that names a missing file is
@@ -512,7 +521,11 @@ The spec fixes each one before its own review.
   `BENCH_EVIDENCE_COMMIT`, `BENCH_EVIDENCE_BENCHMARK`,
   `BENCH_EVIDENCE_TRACKS`, `BENCH_EVIDENCE_REAL_WORK`,
   `BENCH_EVIDENCE_ROUTES`, `BENCH_EVIDENCE_CATALOG`,
-  `BENCH_EVIDENCE_REQUESTS`, `BENCH_EVIDENCE_RUN_CHECK`. An explicit flag beats its env seam.
+  `BENCH_EVIDENCE_REQUESTS`, `BENCH_EVIDENCE_RUN_CHECK`,
+  `BENCH_EVIDENCE_OUTCOMES`. An explicit flag beats its env seam, which
+  beats the default. The `--outcomes-input` / `BENCH_EVIDENCE_OUTCOMES`
+  seam is read only when the run_check database exists; when the database
+  is absent the exporter never opens this directory.
 - Exit codes: 0 means a new revision was written; 3 means no content change,
   nothing written, reason on stdout; 2 means a usage error, a bad input, a
   failed read, or a dirty tree; 1 means an internal error.

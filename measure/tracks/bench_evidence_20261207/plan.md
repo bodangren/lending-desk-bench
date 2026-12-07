@@ -111,7 +111,8 @@ test folders, fixtures, and `measure/`.
   as before; (b) database present with a `checked` / `left_pick = 0`
   run, a `left_pick = 1` run, and a run whose state is not `checked` ->
   only the first is summed and the key equals
-  `"cost-order/run_check/1"`; (c) database present but missing the
+  `"cost-order/run_check/1"`, with the fixture directory passed through
+  `--outcomes-input` / `BENCH_EVIDENCE_OUTCOMES`; (c) database present but missing the
   table or a column -> exit 2, nothing published; (d) the filter never
   reads for writing (opened with `mode=ro`; a test with a read-only
   file). Real-work rows exist only for `build`,
@@ -148,7 +149,7 @@ test folders, fixtures, and `measure/`.
   the run_check database through the `BENCH_EVIDENCE_RUN_CHECK` seam
   when present (fixture copies only in tests; the database is absent in
   v1, so the key stays absent).
-  With no run_check database it reads no outcome export and no `ra-outcomes-*.json` file in the repository (the `real_work` rows come from the committed `real-work.json`); with the database present it reads the outcome export input FR-4 names (fixture copies only in tests, never a live file) through the seam FR-4 names; it makes no network call in either case. It writes to
+  With no run_check database it reads no outcome export and no `ra-outcomes-*.json` file in the repository (the `real_work` rows come from the committed `real-work.json`); with the database present it reads the outcome export input FR-4 names (fixture copies only in tests, never a live file) through `--outcomes-input` / `BENCH_EVIDENCE_OUTCOMES`; it makes no network call in either case. It writes to
   a temp name and renames (FR-1). Part A runs no model and makes no network
   call. Owner role: jr-green.
 - [ ] 1.7 Green: Add `docs/assets/data/evidence.json` to `PUBLISH_ALLOW`
