@@ -690,7 +690,7 @@ Escalations:
   row per model key, effort and role type. The spec changes in
   FR-2 and FR-15. No open escalation stays on the merge.
 
-- [~] 1.33 Red: Extend `harness/tests/meta/evidence-file.test.ts`
+- [x] 1.33 `5d31d9d` Red: Extend `harness/tests/meta/evidence-file.test.ts`
   with the FR-17 cases and fixtures. The cases cover: a merged
   track row recomputes `n`, `worst`, `median` and `evidence_date`
   over live runs and each run carries `arm`; a withdrawn review
@@ -710,11 +710,37 @@ Escalations:
   no hit on review or strategy outcome rows); the scratch git
   helper runs with a scratch `HOME` and isolated git config.
   Owner role: mid-red.
-- [ ] 1.34 Red: Run the gate test file (stays `[~]` until Green
+  Evidence: 5d31d9d4d90086d5568ad4ccd8f45720d4279cc7 (test file and
+  fixtures). New cases are EV-141 to EV-151.
+  EV-141 pins merged arm aggregates, arms on runs and review runs
+  with no arm. EV-142 pins withdrawn review passes.
+  EV-143 and EV-144 pin each FR-17 required-fields table row.
+  EV-145 pins the order reason and the missing-tasks reason.
+  EV-146 pins identity restore on the exact route list.
+  EV-147 pins the nested envelope fix rows.
+  EV-148 pins the request default path, both shapes and duplicates.
+  EV-149 pins providers and the canonical-id rule.
+  EV-150 pins revision 6 and no network import.
+  EV-151 pins the scratch git helper isolation.
+  The helper fix ships in this commit.
+  Changed cases: EV-123 gains providers, loses counted true and
+  pins missing tasks.
+  EV-127 and EV-128 gain the missing-tasks pins for outcome rows.
+  EV-128 keeps the max reason as one of two named defects.
+  EV-23 is unchanged and passes.
+  The JSON fixture count label is now 79.
+- [~] 1.34 Red: Run the gate test file (stays `[~]` until Green
   starts) through `heavy-run.sh`, one file at a time. Save the
   logs under `measure/runs/bench_evidence_20261207/`. Record the
   exit code and the failing case names in this task. Owner
   role: mid-red.
+  Evidence: 5d31d9d4d90086d5568ad4ccd8f45720d4279cc7. Red exit
+  code: 1. The summary is 13 failed, 96 passed, 109 total.
+  The failing cases are EV-123, EV-127, EV-128 and EV-141 to
+  EV-150. Each case fails on a counted value, a reason text,
+  an aggregate, an arm, a providers field or an exit code.
+  No case fails on a fixture fault or a syntax fault.
+  Log: measure/runs/bench_evidence_20261207/red-p1g-evidence-file.log.
 - [ ] 1.35 Green: Implement FR-17 in `harness/export-evidence.py`.
   Publish revision 6 from a clean detached worktree of the Green
   base with an explicit `--bench-commit`, `--runs-dir` at the
