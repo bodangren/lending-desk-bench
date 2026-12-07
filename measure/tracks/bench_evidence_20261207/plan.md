@@ -977,7 +977,7 @@ Finding dispositions:
   Changed cases: none. EV-141, EV-146, EV-147, EV-148, EV-149
   and EV-150 keep their pins. EV-150 stays revision 6 over
   revision 5. EV-157 adds revision 7 over revision 6.
-- [~] 1.38 Red: Run the gate test file (stays `[~]` until Green starts) through `heavy-run.sh`, one file at a time. Save the
+- [x] 1.38 `037c0cb` Red: Run the gate test file through `heavy-run.sh`, one file at a time. Save the
   logs under `measure/runs/bench_evidence_20261207/`. Record the
   exit code and the failing case names in this task. Owner
   role: mid-red.
@@ -989,7 +989,7 @@ Finding dispositions:
   EV-156 fails on a counted value. No case fails on a
   fixture fault or a syntax fault.
   Log: measure/runs/bench_evidence_20261207/red-p1h-evidence-file.log.
-- [ ] 1.39 Green: Implement FR-19 in `harness/export-evidence.py`.
+- [x] 1.39 `d426a54` Green: Implement FR-19 in `harness/export-evidence.py`.
   Publish revision 7 from a clean detached worktree of the Green
   base. Use an explicit `--bench-commit` flag.
   Use `--runs-dir` at the real runs folder.
@@ -1004,7 +1004,55 @@ Finding dispositions:
   Phase 1g recorded that split already.
   Make exactly one evidence-file commit for revision 7.
   Do not push anything. Owner role: jr-green.
-- [ ] 1.40 Green: Run the gate commands from the Test commands
+  Evidence: revision 7 is commit d426a54cec9fab794e29669430676fd8b2939f8f.
+  Pushed nothing. The exporter is commit
+  2610eb1f9c69beb9e1a295c32ab376df85cabb01. The exporter was
+  committed first, as soon as the gate file passed. The revision-7
+  commit holds the evidence file only. This is the same recorded
+  split as Phase 1g. Green route: claude-agent/sonnet#high (ra-quota
+  run 9020). No coder spawned. Red model: opencode/tinsel-alpha-free.
+  - Fixes in `harness/export-evidence.py`. Merged rows keep only the
+    source validation defects of every arm. A merged row is `all runs
+    withdrawn` only when no live run remains (A-F6). A stored
+    canonical id applies to an outcome row only when the current
+    catalog resolves no route, on the exact route list (A-F7, C-F8).
+    A non-regular file at the default request path or at the seam path
+    is a failed read, exit 2 (C-F2). A present tracks suite that is
+    null or not an object is a failed read, exit 2; an absent suite key
+    is skipped (C-F4). A live counted review pass with a missing or
+    non-numeric score gives `counted: false` with `pass <n> missing
+    score`; a counted row never keeps a null `n`, `worst` or `median`
+    (C-F9). Part A runs no model and no network call.
+  - Export. Clean detached worktree of 2610eb1 (removed after the
+    run). Flags: `--bench-commit` 2610eb1f9c69beb9e1a295c32ab376df85cabb01
+    (the Green code commit), `--previous` the committed revision-6
+    file (9c89a31), `--runs-dir` the real runs folder, `--outcomes-db`
+    the real `outcomes.sqlite`, `--requests` the real request file, the
+    live run_check database. No catalog, as in revision 6. Exit 0.
+    Stderr: `outcomes: excluded decided runs: route_shape=1045
+    left_pick=1 ran_on_differs=0 role_no_row=1326`
+    (green-p1h-export.log).
+  - Leak check (`model-guide/leak-check.ts`, file staged): exit 0.
+    The file holds 0 matches for `substitution`, `ra-quota pick`, `PM
+    override`, `/home/` and `/Users/`.
+  - Diff against revision 6, `python3 -I`, 247 rows each. Top level:
+    `revision` 6 to 7, `published_at` and `bench_commit` only. Suites,
+    `ratings` and `real_work_filter` are equal. Requests: 90 each, all
+    equal (no request added, removed or changed). 245 rows are
+    identical. 2 rows differ, both from new live data after 9c89a31:
+    (1) gpt-6.2-sol high review real_work: `runs_checked` 0 to 1 and
+    `runs_unchecked` 631 to 630. Cause: run_check row 8983 was checked
+    at 2026-12-07T17:16:13Z, after the revision-6 clock. `decided`
+    stays 631. (2) The coverage row tinsel-alpha-free unrecorded tests
+    (`no evidence`) is now a real_work row: tinsel-alpha-free default
+    tests, decided 11, pass 11, window 2026-12-06 to 2026-12-07,
+    counted true. Cause: the Phase 1h Red run (outcomes run started
+    2026-12-07T17:18:04Z) is the eleventh decided run; the row needs
+    10. The relative order of the other 245 rows is unchanged. No
+    other difference. No defect found. The kimi-k2.7-code default tests
+    row (revision-6 value `n` 2, `worst` 0.0, `median` 49.25) is
+    identical.
+- [x] 1.40 `d426a54` Green: Run the gate commands from the Test commands
   section through `heavy-run.sh`. Save the logs under
   `measure/runs/bench_evidence_20261207/`.
   Record the exit codes in this task. Owner role: jr-green.
@@ -1029,6 +1077,58 @@ Finding dispositions:
   The new log holds commits and tests_run fields.
   The new log holds files_changed and plan_updates fields.
   The new log holds known_failures and handoff fields.
+  Evidence: the gates ran on d426a54 with TMPDIR=/tmp/pg-green
+  through `heavy-run.sh`, one at a time, exit code captured by
+  `echo $?`. Logs: green-p1h-evidence-file.log,
+  green-p1h-meta-logic.log, green-p1h-meta-logic-track-change.log,
+  green-p1h-schedule.log.
+  - Gate exit codes. Gate file: exit 0, 115 passed, 0 failed.
+    `npm run test:meta:logic`: exit 1, 1327 passed, 1 failed (1328
+    total). `BENCH_TRACK=change npm run test:meta:logic`: exit 1,
+    1327 passed, 1 failed. `BENCH_META=1 npx vitest run
+    schedule-tests --maxWorkers=1`: exit 1, 286 passed, 19 failed
+    (305 total). The one meta-logic failure is the known go_catalog
+    RA-24 case (`keeps the preflight running when the served-file
+    seam is absent`). The 19 schedule failures are the known reds.
+    None comes from this track.
+  - FR-19 acceptance facts, committed file, revision 7, 247 rows
+    (170 batch, 77 real_work). Columns: rows, counted, real effort in
+    the allowed set (high, medium, low, xhigh), `default`,
+    `unrecorded`, dated.
+    By role type and area: tests batch 35, 16, 0, 16, 19, 16;
+    real_work 6, 6, 3, 3, 0, 6. review batch 20, 6, 4, 0, 16, 7;
+    real_work 29, 26, 20, 6, 0, 29. record batch 25, 0, 0, 0, 25, 0;
+    real_work 4, 4, 2, 2, 0, 4. strategy batch 25, 0, 0, 0, 25, 0;
+    real_work 3, 3, 3, 0, 0, 3. build batch 51, 33, 0, 33, 18, 33;
+    real_work 9, 0, 1, 6, 2, 9. acceptance batch 14, 0, 0, 0, 14, 0;
+    real_work 26, 13, 13, 3, 10, 26.
+    By role type: tests 41, 22, 3, 19, 19, 22. review 49, 32, 24, 6,
+    16, 36. record 29, 4, 2, 2, 25, 4. strategy 28, 3, 3, 0, 25, 3.
+    build 60, 33, 1, 39, 20, 42. acceptance 40, 13, 13, 3, 24, 26.
+    All rows: 247, 107, 46, 69, 129, 133. Three rows hold an effort
+    outside the set and outside `default` and `unrecorded` (`max` 2,
+    `thinking` 1); they are in no column.
+    Change against revision 6: tests counted 21 to 22, tests
+    real_work rows 5 to 6, tests batch rows 36 to 35 (the coverage row
+    became the new outcome row), dated rows 132 to 133. No other
+    count changes.
+  - Unchanged-row result versus revision 6: 245 of 247 rows are
+    identical. The 2 differing rows and their causes are in task 1.39.
+    Top-level differences: `revision`, `published_at`, `bench_commit`
+    only.
+  - Track and build batch rows whose `n` differs from the live run
+    count: 0. Counted rows with a null `n`, `worst` or `median`: 0.
+  - Requests answered: 90 (the 90 requests of the real file; equal to
+    revision 6). By state: scored 0, scheduled 45, skipped 45. Skip
+    reason: `no batch path for this provider` (45). Scheduled reason:
+    `next routine run` (45).
+  - Tests and record outcome rows: 10 (6 tests, 4 record), all
+    `counted: true`. Revision 6 held 9 (5 and 4). The new row is
+    tinsel-alpha-free default tests.
+  - Record defect C-F10 (log supersession). The role log
+    `green-d426a54.log` supersedes the malformed `green-9c89a31.log`
+    from Phase 1g. The old log lacks the Agent Result Block template.
+    The new log holds the full template.
 
 ## Phase 1b: Part A reviews, acceptance and publication (Part A, due 2026-12-09)
 
