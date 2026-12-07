@@ -358,7 +358,7 @@ TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.s
   absent. Check `export-site-data.py` uses the newest snapshot's `url` and
   `fetched_at`, and uses frozen `source` and `retrieved` when no snapshot
   exists. Owner role: mid-red.
-- [~] 4.4 Green: In `harness/score.ts`, let `buildScoreRecord` read the prior `input.artifacts/score.json` and carry its `go` block for a legacy regrade. `a86f511`
+- [x] 4.4 Green: In `harness/score.ts`, let `buildScoreRecord` read the prior `input.artifacts/score.json` and carry its `go` block for a legacy regrade. `db3a908`
   Require a snapshot when the run has no snapshot, no prior Go block, and
   `model_ref` starts with `opencode-go/`. Use `Object.hasOwn` for model
   lookups during recost. Use the `GoRunPricing` and `RecostInput` types and the
@@ -517,6 +517,8 @@ TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.s
   `go-catalog-run-wiring.test.ts` seam-absent case, which fails the same way
   with this change stashed, so it is pre-existing and unrelated to the
   regrade. Log: `measure/runs/go_catalog_20261203/green-09424a0.log`.
+  The full logic gates carry the run-wiring seam-absent failure for the ISO
+  week rollover cause recorded in the repo-root tech-debt.md; same log.
   Late finding RA-11: tech-debt (the finding names test fixtures, and test tooling is not a delivered file under the wrong-result test)
   Late finding RA-19: one-fix-round (the exporter publishes the frozen pricing.source and pricing.retrieved over a valid snapshot, so a downstream consumer reads the wrong published price)
   Late finding RA-20: one-fix-round (the regrade drops an invalid snapshot candidate and the score keeps stale economics, so a downstream consumer reads the wrong price)

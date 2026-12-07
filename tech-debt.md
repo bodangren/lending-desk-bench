@@ -659,3 +659,7 @@ Source files: `measure/runs/go_catalog_20261203/review-a-954492f.json`, `measure
 
 - RA-7: the specification now states the `unservable` rule with the valid public price condition. Commit 954492f.
 - RA-22: the plan and the strategy text now match the corrected rule. Commit 996ba78.
+
+## 2026-12-07 — go_catalog run-wiring test reads a live week file
+
+- RA-24 (Major): `harness/tests/meta/go-catalog-run-wiring.test.ts` "keeps the preflight running when the served-file seam is absent" deletes `BENCH_GO_SERVED_FILE`, so `harness/run.sh:1271` reads the live file `reports/go-served-<ISO week>.txt`. The ISO week rolled over to 2026w50 at UTC midnight; `reports/` holds served files up to 2026w49 only, so the preflight makes no fetch and the case fails. It passed at e909959 during week 49. It is not a delivered product file of Phase 4 and not a review finding. Fix: give the test its own served-file path (a temp file via the fixture) instead of deleting the seam.
