@@ -1,0 +1,47 @@
+Mid Red retry r2 role log for bench_evidence_20261207 Phase 1e.
+The phase heading is "Phase 1e: Evidence file revision 5 (card amendment, 2026-12-07 23:45)".
+role_base_sha at retry start was d051a260b9c1ddbf6fe44f4a4f299cf19e4bd3ec.
+phase_base_sha is fa337231afe6fd3f16a83c101af4f54387f220c7.
+Dirty paths at retry start held the uncommitted Green edits.
+Those paths are harness/export-evidence.py and the untracked paths .opencode/, harness/harness/ and harness/wt.txt.
+This role did not touch, stage, stash, reset, checkout or commit the exporter edits.
+plan.md was not edited in this role.
+Green was blocked by EV-23.
+EV-23 required every counted beta-2 row to have effort default.
+Under FR-16 the beta-2 review row counts with effort low.
+EV-25, EV-138 and EV-139 require that review row to count.
+No exporter change can satisfy both pins.
+This role changed the EV-23 beta-2 filter only.
+The filter now selects batch rows with role build and counted true.
+EV-23 keeps its FR-14 meaning on build batch rows.
+No assertion was weakened.
+EV-25, EV-138 and EV-139 were not changed.
+No sorted-list literal was touched in this role.
+A scan of EV-1 to EV-140 found no other assertion of the same shape.
+Checked shapes: every rowKey filter for beta-2, gamma-3, theta-8, zeta-6 and eta-7; every counted === true filter; every effort equality assertion outside the FR-13, FR-14 and FR-15 custom-key cases.
+All other beta-2 filters already scope by role build, role tests, role acceptance, area real_work, or suite review.
+The unscoped subq-savant-1.4-free case EV-51 holds no review route in the fixture.
+The unscoped shared-1, gone-1, gone-15 and alpha-1 batch cases hold no review route for those keys.
+The gamma-3 review-counted case EV-23 line 878 already scopes by suite review.
+The worktree run held the committed exporter at HEAD.
+The worktree held no uncommitted Green exporter code.
+EV-23 passes in the worktree run.
+The same 10 FR-16 cases fail in the worktree run.
+No case fails on a fixture fault or a syntax fault.
+The summary is 10 failed, 88 passed, 98 total.
+The run log sits at measure/runs/bench_evidence_20261207/red-p1e-r2-evidence-file.log.
+The worktree was removed after the run.
+MEASURE_AGENT_RESULT
+role: mid-red
+status: done
+track: bench_evidence_20261207
+phase: Phase 1e: Evidence file revision 5 (card amendment, 2026-12-07 23:45)
+baseline_sha: fa337231afe6fd3f16a83c101af4f54387f220c7
+role_base_sha: d051a260b9c1ddbf6fe44f4a4f299cf19e4bd3ec
+resulting_head: d1b562c829fea3b85580df32c5d9055f5fce88e9 (role log commit follows this file)
+commits: d7a1387a3ab66a1621200285517cfa171cc98cc5 test(bench_evidence): fix EV-23 beta-2 filter for the FR-16 review row; d1b562c829fea3b85580df32c5d9055f5fce88e9 measure(bench_evidence): record Phase 1e Red retry run log; role log commit adds this file
+tests_run: detached worktree of HEAD d7a1387a3ab66a1621200285517cfa171cc98cc5 with harness/node_modules symlinked from the main checkout and the fixed test file copied in; TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "cd /tmp/opencode/red-p1e-r2-wt/harness && set -o pipefail && BENCH_META=1 npx vitest run tests/meta/evidence-file.test.ts --maxWorkers=1"; exit 1; Tests 10 failed | 88 passed (98); EV-23 passes; EV-25, EV-34 and EV-133 to EV-140 fail on the missing FR-16 behaviour; log measure/runs/bench_evidence_20261207/red-p1e-r2-evidence-file.log; worktree removed after the run
+files_changed: harness/tests/meta/evidence-file.test.ts; measure/runs/bench_evidence_20261207/red-p1e-r2-evidence-file.log; this role log
+known_failures: EV-25 (beta-2 review counted false at the floor of 5), EV-34 (eta-7 has 5 runs, not 6), EV-133 (three counted passes counted false), EV-134 (reason fewer than 5 complete passes), EV-135 (reason fewer than 5 complete passes), EV-136 (no provisional runs), EV-137 (reason fewer than 5 complete passes), EV-138 (beta-2 counted false), EV-139 (beta-2 review counted false), EV-140 (fr16-wd counted false); all other 88 cases pass, EV-23 included
+handoff: Green owns tasks 1.30 and 1.31 and reuses the untouched uncommitted exporter edits; this role changed the EV-23 beta-2 filter only (batch, role build, counted true) so EV-23 keeps its FR-14 default-effort meaning; the EV-1 to EV-140 scan found no other unscoped counted-filter assertion of the same shape; EV-25, EV-138 and EV-139 are unchanged; plan.md is unchanged in this retry; task 1.29 stays [~] until Green starts; no gate is claimed passed by this role
+END_MEASURE_AGENT_RESULT
