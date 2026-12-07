@@ -1,0 +1,15 @@
+MEASURE_AGENT_RESULT
+role: jr-green
+status: complete
+track: bench_evidence_20261207
+phase: Phase 1k: Part A hardening round (open findings at a308268 and 3c66bc9)
+baseline_sha: d92b71a2ebb2dcc839990da3e2c00cc8da478758
+role_base_sha: 92068e0c489074bf87557b8dbb9cf27f49e76cf8
+resulting_head: 228c93abb7714628f48a576d5b5fc9b359ad8b2a
+commits: cc8a47ea24f896714aef91a6e2acb1b074d1129f fix(bench_evidence): implement FR-22 evidence hardening; 228c93abb7714628f48a576d5b5fc9b359ad8b2a measure(bench_evidence): record Phase 1k green evidence; on main; pushed nothing
+tests_run: targeted Red command before implementation exited 1: 11 failed, 126 passed; targeted Green command exited 0: 137 passed; export dry run exited 3 with “no content change: the evidence file is current” and wrote no candidate; npm run test:meta:logic exited 1 (known RA-24); BENCH_TRACK=change npm run test:meta:logic exited 1 (known RA-24); schedule-tests exited 1 (19 known failures); bash measure/doctor.sh could not run because the script is absent (exit 127)
+files_changed: harness/export-evidence.py; measure/tracks/bench_evidence_20261207/plan.md; measure/runs/bench_evidence_20261207/green-p1k-evidence-file.log; measure/runs/bench_evidence_20261207/green-p1k-meta-logic.log; measure/runs/bench_evidence_20261207/green-p1k-meta-logic-change.log; measure/runs/bench_evidence_20261207/green-p1k-schedule-tests.log; measure/runs/bench_evidence_20261207/green-cc8a47e.log
+plan_updates: tasks 1.52 and 1.53 are [x] with implementation SHA cc8a47e; task 1.51 is [x] with Red SHA 1358c26; Phase 1f and Phase 1b now record revision 10 because Phase 1k published no revision; plan evidence commit is 228c93a
+known_failures: both aggregate runs had 1 failed and 61 passed files, with 1,349 passed and 1 failed tests; the only failure was the known go_catalog RA-24 run-wiring case; schedule tests had 19 failed and 286 passed cases across 5 failed and 19 passed files; these match known failures; measure/doctor.sh is absent
+handoff: Revision 9 remains published. The exporter commit cc8a47e passed the targeted gate. The clean detached export used the requested live sources and returned exit 3. A second clean-worktree dry run returned exit 3 and wrote no candidate, confirming no content change apart from revision, published_at and bench_commit. Current request input has no subq-savant-1.4 model key; revision 9 has no subq answer, so S5 changes no current request answer. No live row is affected by FR-22 S1 to S8. Revision 10 was not published. No evidence-file commit was made. No new production or test files were added. New run logs: green-p1k-evidence-file.log, green-p1k-meta-logic.log, green-p1k-meta-logic-change.log, green-p1k-schedule-tests.log, and this role log. Immutable phase_base_sha: d92b71a2ebb2dcc839990da3e2c00cc8da478758. Final Green HEAD after the role-log commit is reported in the handoff. Untracked .opencode/, harness/harness/ and harness/wt.txt were preserved. Nothing was pushed.
+END_MEASURE_AGENT_RESULT
