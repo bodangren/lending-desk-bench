@@ -878,7 +878,7 @@ Escalations:
     high review; hy4-flash-free high review). Each has canonical_id
     null, because the routes do not resolve to one id.
 
-## Phase 1f: Evidence file revision 11 (tests repeats)
+## Phase 1f: Evidence file revision 10 (tests repeats)
 
 - [ ] 1.32 Write FR-18 after revision 6 publishes. Orchestrator
   decision 2026-12-08 (default; the PM can reverse it). Scope:
@@ -1571,8 +1571,9 @@ Finding dispositions:
 
 ## Phase 1k: Part A hardening round (open findings at a308268 and 3c66bc9)
 
-Revision 10 adds the FR-22 rules.
-It publishes before phase acceptance in Phase 1b.
+Exporter commit `cc8a47e` adds the FR-22 rules.
+The export returned exit 3, so revision 9 stays published.
+The PM decision of 2026-12-08 preserves FR-12 exit 3.
 The PM decision of 2026-12-08 04:45 ICT orders the fixes.
 That decision reverses the orchestrator default of 2026-12-08.
 The review artifacts sit under
@@ -1675,7 +1676,7 @@ Orchestrator default for S7:
   R-S5-1, R-S5-2, R-S5-3, R-S5-7, and R-S5-8; EV-176 R-S6-1, R-S6-3,
   and R-S6-4; EV-177 EV-127-pin and R-S7-1 to R-S7-5 and R-S7-8;
   EV-178 R-S8-1, R-S8-3, R-S8-5, R-S8-6, and R-S8-7; EV-179.
-- [~] 1.51 Red: Run the gate test file through `heavy-run.sh`,
+- [x] 1.51 `1358c26` Red: Run the gate test file through `heavy-run.sh`,
   one file at a time. Save the logs under
   `measure/runs/bench_evidence_20261207/`.
   Record the exit code and the failing case names in this task.
@@ -1698,55 +1699,77 @@ Orchestrator default for S7:
   case fails on a fixture fault or a syntax fault. This task stays
   `[~]` until Green starts. Log:
   measure/runs/bench_evidence_20261207/red-p1k-evidence-file.log.
-- [ ] 1.52 Green: Implement FR-22 in `harness/export-evidence.py`.
-  Publish revision 10 from a clean detached worktree of the
-  Green base.
-  Use an explicit `--bench-commit` flag.
-  Use `--previous` at the committed revision 9 file.
-  Use `--runs-dir` at the real runs folder.
-  Use `--outcomes-db` at the real `outcomes.sqlite`.
-  The path is `~/.local/state/ra-quota/outcomes.sqlite`.
-  Use `--requests` at the real request file.
-  The path is `/home/daniebo/Desktop/advantage-pr/measure/reports/bench-requests.json`.
-  Run the leak check (`harness/model-guide/leak-check.ts`) over
-  the candidate.
-  Commit the exporter first on local `main`.
-  Copy the generated evidence file to the main checkout.
-  Commit the evidence file in its own commit on local `main`.
-  Make exactly one evidence-file commit for revision 10.
+- [x] 1.52 `cc8a47e` Green: Implement FR-22 in
+  `harness/export-evidence.py`.
+  Evidence: exporter commit `cc8a47e` is on `main`.
+  The targeted gate passed: exit 0, 137 passed.
+  The clean detached export used an explicit `--bench-commit`, the
+  committed revision 9 as `--previous`, the real runs folder,
+  `outcomes.sqlite`, run_check database and request file.
+  The export returned exit 3 with `no content change: the evidence file is current`.
+  The read-only export check wrote no candidate file.
+  FR-12 exit 3 is preserved by orchestrator decision option A.
+  The sentence is: exit 3, no content change, revision 9 stays published (orchestrator decision option A).
+  No revision 10 file was published.
+  No evidence-file commit was made.
+  No leak check was needed because no candidate was written.
   Do not push anything.
   Owner role: jr-green.
-- [ ] 1.53 Green: Run the gate commands from the Test commands
-  section through `heavy-run.sh`. Save the logs under
-  `measure/runs/bench_evidence_20261207/`.
-  Record the exit codes in this task. Owner role: jr-green.
-  Record the FR-22 acceptance facts from the committed file.
-  Compare revision 10 with revision 9 row by row.
-  Each row equals revision 9 apart from revision,
-  `published_at` and `bench_commit`.
-  List each row changed by new live data with its cause.
-  Report any other live row change as a defect.
-  Report rows by role type and area.
-  Report rows, counted, real effort in the allowed set,
-  `default`, unrecorded and dated rows the same way.
-  Report requests by state.
-  Write a proper Green role log in this task.
-  The log name is `green-<sha>.log` under the runs folder.
-  The log holds the exact `MEASURE_AGENT_RESULT` template.
-  The status word is `complete`, `blocked` or `partial`.
-  No other status word stands in that log.
-  The log holds role, status, track and phase fields.
-  The log holds commits and tests_run fields.
-  The log holds files_changed and plan_updates fields.
-  The log holds known_failures and handoff fields.
-  The log ends with the whole line
+- [x] 1.53 `cc8a47e` Green: Run the Phase 1 gates through
+  `heavy-run.sh`. Logs are under
+  `measure/runs/bench_evidence_20261207/`. Owner role: jr-green.
+  Gate exits: evidence-file test 0 (137 passed); `npm run
+  test:meta:logic` 1; `BENCH_TRACK=change npm run
+  test:meta:logic` 1; schedule tests 1 (19 known failures).
+  Both aggregate runs had 1 failed and 61 passed files, with 1,349
+  passed and 1 failed tests. The only failure was the known go_catalog
+  RA-24 run-wiring case. Schedule tests had 19 failed and 286 passed
+  cases across 5 failed and 19 passed files. These are the 19 known
+  schedule failures. No new test failure was found.
+  Export dry run exit 3 confirms the exporter document equals revision 9
+  apart from `revision`, `published_at` and `bench_commit`.
+  The dry run wrote no candidate. Revision 9 remains published.
+  The current request input has 77 requests and no
+  `subq-savant-1.4` model key. Revision 9 has no subq answer.
+  The S5 exact-key behavior therefore changes no current request answer.
+  No live row is affected by FR-22 S1 to S8.
+  Acceptance facts from committed revision 9:
+  - acceptance batch: 14 rows, 0 counted; effort unrecorded 14; 0 dated.
+  - acceptance real_work: 26 rows, 13 counted; high 13, default 3,
+    unrecorded 10; 26 dated.
+  - build batch: 51 rows, 33 counted; default 33, unrecorded 18;
+    33 dated.
+  - build real_work: 9 rows, 0 counted; high 1, default 6,
+    unrecorded 2; 9 dated.
+  - record batch: 24 rows, 0 counted; unrecorded 24; 0 dated.
+  - record real_work: 5 rows, 5 counted; high 2, default 3; 5 dated.
+  - review batch: 20 rows, 6 counted; high 4, unrecorded 16;
+    7 dated.
+  - review real_work: 29 rows, 26 counted; high 19, xhigh 1,
+    default 6; 29 dated.
+  - strategy batch: 24 rows, 0 counted; unrecorded 24; 0 dated.
+  - strategy real_work: 4 rows, 4 counted; high 2, xhigh 1,
+    default 1; 4 dated.
+  - tests batch: 35 rows, 16 counted; default 16, unrecorded 19;
+    16 dated.
+  - tests real_work: 6 rows, 6 counted; high 3, default 3; 6 dated.
+  - The only effort values outside the allowed set are `max` 2 and
+    `thinking` 1, both in review real_work.
+  Requests by state: 77 total; scheduled 39; skipped 38.
+  FR-22 changes tested: S1 usage tokens; S2 defect ordering and derived
+  nulls; S3 effort suffixes; S4 run-id deduplication; S5 exact model
+  keys; S6 coverage identity; S7 legacy/outcome identity; S8 UTC dates.
+  No live row affected.
+  The role log is
+  `measure/runs/bench_evidence_20261207/green-cc8a47e.log`.
+  It uses the exact `MEASURE_AGENT_RESULT` template and ends with
   `END_MEASURE_AGENT_RESULT`.
 
 ## Phase 1b: Part A reviews, acceptance and publication (Part A, due 2026-12-09)
 
 Tasks 1.10 to 1.14 re-run on the HEAD after task 1.53, not to
-9255df7. Task 1.7p pushes the last revision (revision 11 if step 3
-in Phase 1f runs, else revision 10).
+9255df7. Task 1.7p pushes the last revision. The tests-repeats
+revision is 10 because Phase 1k published no revision.
 
 ### Part A review result (2026-12-08)
 
@@ -1760,7 +1783,7 @@ in Phase 1f runs, else revision 10).
   The PM decision of 2026-12-08 04:45 ICT reverses that default.
   Phase 1k fixes the findings in FR-22 S1 to S3 before acceptance.
 - The adversarial pass and phase acceptance continue after Phase 1k.
-- The tests-repeats revision moves to 11.
+- The tests-repeats revision reads 10 because Phase 1k published no revision.
 - Tasks 1.14, 1.7p and 1.15 stay open.
 - The adversarial pass at `3c66bc9` FAILED with findings F1 to F5.
 - Phase 1k fixes those findings in FR-22 S4 to S8.
@@ -1794,8 +1817,8 @@ in Phase 1f runs, else revision 10).
   A, due 2026-12-09)" against the spec and the plan. Run the three gate
   commands from the Test commands section. Owner role: phase-acceptance.
 - [ ] 1.7p Publish. Push local `main` with the last revision
-  `docs/assets/data/evidence.json` (revision 11 if step 3 in
-  Phase 1f runs, else revision 10) after tasks 1.10 to 1.14 pass. Owner:
+  `docs/assets/data/evidence.json` (revision 10 because Phase 1k
+  published no revision) after tasks 1.10 to 1.14 pass. Owner:
   orchestrator through a one-off coder session with the PM card as
   authorization. Record the pushed range and `git rev-parse origin/main`.
 - [ ] 1.15 Report to the PM tools session: the part A commit id on `main`
