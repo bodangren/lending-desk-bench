@@ -1,0 +1,12 @@
+MEASURE_AGENT_RESULT
+role: review-a
+status: complete
+track: bench_evidence_20261207
+phase: Phase 1: Evidence file version 1 (Part A, due 2026-12-09)
+commits: none
+tests_run: BENCH_META=1 npx vitest run tests/meta/evidence-file.test.ts --maxWorkers=1 via heavy-run.sh: exit 0, 125 passed. Read-only live row, source and request comparisons pass; two FR-20 rule checks fail.
+files_changed: review-a-e0cf57b.json, review-a-e0cf57b.log
+plan_updates: none
+known_failures: F6 single-entry effort changes on withdrawal; F10 non-finite score aggregates and first-defect reason. Known RA-24 and 19 schedule failures remain in the Green reports.
+handoff: Revision 8 has exactly two changed rows and 13 removed request IDs. The original F6 reproducer passes, and F9 closes. Two explicit FR-20 rules still fail. Route the blockers under the remediation round limit. No code, test, plan or spec changed.
+END_MEASURE_AGENT_RESULT

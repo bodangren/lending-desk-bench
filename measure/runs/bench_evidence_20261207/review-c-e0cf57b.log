@@ -1,0 +1,12 @@
+MEASURE_AGENT_RESULT
+role: review-c
+status: complete
+track: bench_evidence_20261207
+phase: Phase 1: Evidence file version 1 (Part A, due 2026-12-09)
+commits: none
+tests_run: Allowed evidence-file gate: 125 passed, 0 failed. Picker: 80 ok, 167 skip, 0 faults. Read-error matrix: 114 cases, corrected results 111 exit 2 and 3 publication cases. Direct FR-20 effort and numeric checks identify two blockers.
+files_changed: review-c-e0cf57b.json, review-c-e0cf57b.log
+plan_updates: none
+known_failures: F-C12 finite aggregate and defect precedence rules; F-C13 single-entry batch effort rule. Accepted RA-24 and 19 schedule failures remain. F-C14 is late hardening.
+handoff: F-C11 and F-C10 close. Original F-C12 invalid-JSON reproducers close, but FR-20 numeric behavior remains incomplete. F-C13 also concerns changed FR-20 lines and the Review A F6 cause class. Green owns the code fixes. Escalate both blockers under the round limit; do not start another remediation round without authorization. Route F-C14 to tech debt. The live revision 8 has zero picker faults.
+END_MEASURE_AGENT_RESULT

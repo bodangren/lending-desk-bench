@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "role": "review-a",
+  "track": "bench_evidence_20261207",
+  "phase": "Phase 1: Evidence file version 1 (Part A, due 2026-12-09)",
+  "baseline_sha": "3cbbe5a0f8d5600ec99c8687f32a5aeb9d252fee",
+  "phase_base_sha": "3cbbe5a0f8d5600ec99c8687f32a5aeb9d252fee",
+  "role_base_sha": "e0cf57b68eb9601cd24bad2f774856560d0294d0",
+  "audited_head_sha": "e0cf57b68eb9601cd24bad2f774856560d0294d0",
+  "status": "fail",
+  "summary": "Revision 8 has the two expected row changes and 13 removed requests. The 125-case gate passes. The exact F6 reproducer closes, but the FR-20 effort rule fails on single source entries. Non-finite run scores also leave incorrect aggregates.",
+  "blocking_findings": [
+    "F6 [Blocker] review-a: harness/export-evidence.py:222-240,1360-1392 applies the FR-20 all-run effort rule only to merged groups. The live revision-8 rows[0] is the single build entry for opencode-go/longcat-2.5. Its three run records all give default. Mark all three runs withdrawn in an in-memory previous row. The exporter changes the row effort to unrecorded, contrary to spec.md:1311-1339. A second reproducer uses one entry from tracks-two-arms.json, with repeats.runs [xh-a-fr20-r1, xl-b-fr20-r1] and plain route opencode-go/kimi-fr17. Both live runs correctly give mixed run effort. Withdraw the low run in the previous row. The exporter incorrectly counts the row at high, n=1, worst=98.5, median=98.5. FR-20 requires mixed run effort regardless of withdrawal. The new _giving_efforts list is discarded for single-entry groups. The wrong count can qualify evidence for an effort that FR-20 excludes. The original two-arm reproducer now passes.",
+    "F10 [Blocker] review-a: harness/export-evidence.py:734-747,772-824,843-860 does not meet the FR-20 numeric aggregate and reason rules at spec.md:1463-1468. Use benchmark.json fixture alpha-1 with repeats.totals [NaN, NaN] and keep its existing aggregate fields. The exporter publishes both run scores as null, but worst=88 and median=90. Both aggregates must be null. With totals [NaN, 90], worst must be 90, but the exporter keeps 88. A second check removes id and sets score.total to NaN. The reason is non-finite score.total instead of missing id, the first defect in the FR-17 table. The serializer is strict and the rows do not count, but these published values and reason break the explicit FR-20 rules. This defect is in the round-3 remediation."
+  ],
+  "nonblocking_findings": [],
+  "evidence": [
+    "HEAD and role base match e0cf57b68eb9601cd24bad2f774856560d0294d0 before and after checks. Live evidence bytes equal the HEAD blob. The three pre-existing untracked paths are unchanged.",
+    "F6 original case fixed: revision-7 rows[22], live tracks.json and a sticky arm-b mark rebuild one kimi-k2.7-code tests row. Effort default, counted true, n=1, worst=0, median=0, date 2026-11-14. Both run IDs stay. Reverse withdrawal gives 98.5 for both aggregates. Both withdrawals give default, counted false, all runs withdrawn, n=0. The single-entry FR-20 rule remains open as F6 above.",
+    "Independent FR-20 two-entry table: named, default, suffix-only and no-record cases all preserve identity under sticky and old-revision withdrawal. A withdrawn arm leaves n=1 and score 98.5 in the fixture. Mixed records stay uncounted with the mixed reason even when one arm is withdrawn. Both uniform-effort withdrawals leave one correct-effort row with all runs withdrawn. The one-entry named and default controls lose effort on either withdrawal path.",
+    "F9 withdrawn: EV-160 now uses both totals arrays [null] and asserts counted false, missing score, n=2 and null aggregates. It passes on this HEAD. EV-156 remains a review score check.",
+    "Revision comparison: 247 unique full identities, same order, 245 equal row values. Rows[122] and [133] are the only changed rows. No suite, rating, schema or filter change. Metadata changes from revision 7 to 8, clock 2026-12-07T17:57:26Z to 2026-12-07T19:01:53Z, and bench_commit 2610eb1 to 9da2534.",
+    "Rows[122], gpt-6.2-sol high review real_work: decided 631 to 633, pass 311 to 313, unchecked 630 to 632, rate 0.4929 to 0.4945. Other fields match. Read-only SQL confirms two new passes, run 9017 ended 17:57:45Z and run 9026 ended 18:36:18Z. Neither has a run_check mark.",
+    "Rows[133], tinsel-alpha-free default tests real_work: decided and pass 11 to 13, unchecked 7 to 9. Other fields match. SQL confirms red passes 9021 ended 18:11:06Z and 9046 ended 18:56:57Z. Neither has a run_check mark.",
+    "Requests: live producer IDs match all 77 published answers. No additions or retained answer changes. The removed IDs are deepseek-flash|high|review, deepseek-v4.1-flash|high|review, glm-5.3|high|review, glm-5.4|high|review, gpt-6-luna|high|review, gpt-6.2-sol|high|review, hy4-flash-free|high|review, minimax-m3.1-flash|unrecorded|review, minimax-m3|high|review, muse-spark-1.3-contributor|high|tests, opus|high|review, sonnet|high|review and sonnet|high|tests. These account for the complete request difference.",
+    "The current outcome database is not a historical snapshot. Rebuild using ended_at at or before the publication clock gives 42 groups, with seven changed groups and exclusion tally 1055/1/0/1342. It includes records with IDs through 9124. Many post-9046 IDs have earlier timestamps. A cutoff at 9046 still gives three changed groups and tally 1045/1/0/1334. The cutoff cannot recover the historical set of results and marks. These facts limit historical verification; they do not establish an exporter defect in the published snapshot. The four new pass records and exact artifact comparison support the Green change report.",
+    "All 57 suite rows rebuild from current sources and run records with no field difference outside identity metadata. All 57 run lists obey n, worst, median and evidence_date invariants. There are no duplicate run IDs within the suite rows. All 42 published outcome rows satisfy decided, pass, fail, checked, unchecked, pass_rate and provider invariants. All nine build real_work rows fail the order rule and remain uncounted. Every counted row has a null reason; every uncounted row has a reason.",
+    "Plan 1.44 acceptance counts match all twelve role and area groups. Total 247, counted 107, named effort 46, default 69, unrecorded 129, dated 133. Requests 77: 39 scheduled, 38 skipped, zero scored. No leak marker appears in the five-string scan. EV-80, EV-81, EV-82 and EV-129 pass.",
+    "Plan 1.41-1.44: 89 JSON fixture files. Red log: 9 failed, 116 passed, with exactly the nine listed IDs. EV-158 and EV-159 now pass. EV-161 through EV-166 pass; named path failure and strict JSON behavior are covered. EV-165 does not cover the incorrect aggregate or first-defect combinations in F10. The prior F1-F5 and F7 pins pass.",
+    "Targeted run returns exit 0 with 125 passed. The full meta and schedule logs are three-line summaries, not raw test output. They record exit 1, 1337 passed and known RA-24 in each meta gate, and 286 passed with 19 known schedule failures. These match the plan and accepted exceptions. The review did not rerun those gates. The export record names the correct exporter SHA and leak-check exit 0.",
+    "F-C10 record fix: green-242f64c.log has the required block and status complete. A3: fixture and gate checks use labeled counts. A5: plan 1.44 records the nonzero aggregate and schedule exits, not a false pass. A4: the phase baseline has no evidence.json. red-evidence-file.log:276,1531 records EV-90 failing on that missing artifact. EV-90 still requires existence at line 1969; EV-G6 rejects ten bad copies.",
+    "Scope: git show confirms f1fdc34 adds tests and fixtures, 9da2534 changes only the exporter, 242f64c changes only evidence.json and e0cf57b records plan evidence. The exact phase range includes go_catalog changes from another track and registry updates. The Part A cron-daily change is one allow-list path. No TypeScript production export changed for this track. Neither root nor harness has graph.db. Read-only scope excludes a new graph build. build-graph checkpoint: no-report-warranted.",
+    "Route deviation: Review A and the last Green share the OpenAI provider family. The roles remain independent. The two findings concern the changed FR-20 logic and explicit spec rules. The remediation round limit applies; send the results to the orchestrator before authorizing any next code round."
+  ],
+  "commands": [
+    "git log -1 --format=%H; git status --short; git diff --stat 3cbbe5a0f8d5600ec99c8687f32a5aeb9d252fee..e0cf57b68eb9601cd24bad2f774856560d0294d0",
+    "git diff bc76629..e0cf57b -- harness/export-evidence.py; git diff 3cbbe5a..e0cf57b -- harness/cron-daily.sh measure/tracks.md",
+    "git show --stat --oneline f1fdc34; git show --stat --oneline 9da2534; git show --stat --oneline 242f64c",
+    "python3 -I read-only row-by-row comparison of git show d426a54:docs/assets/data/evidence.json and live revision 8, counts and request IDs",
+    "python3 -I runpy.run_path: live tracks_rows and merge_row_groups with revision-7 row 22 and either or both arms withdrawn; FR-20 in-memory fixture table with sticky and old-revision withdrawal; single-entry mixed-effort and live longcat-2.5 all-withdrawn controls",
+    "python3 -I runpy.run_path: benchmark_rows with non-finite totals and missing id plus non-finite score.total; no files written",
+    "python3 -I read-only suite row rebuild, per-run aggregate, provider, count, reason, leakage and fixture-count checks",
+    "python3 -I sqlite URI mode=ro: read four new pass runs, current run_check marks and outcome reconstruction at publication clock and ID cutoffs",
+    "TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && BENCH_META=1 npx vitest run tests/meta/evidence-file.test.ts --maxWorkers=1\" : 125 passed, exit 0",
+    "rg Red log summaries, Green log records and test existence check; git show 3cbbe5a:docs/assets/data/evidence.json (missing)"
+  ],
+  "changed_files": [
+    "measure/runs/bench_evidence_20261207/review-a-e0cf57b.json",
+    "measure/runs/bench_evidence_20261207/review-a-e0cf57b.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "retry_implementation",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis": "correctness", "score": 3, "evidence": "The 57 live suite rows rebuild exactly, but exporter:1360 skips all-run effort resolution for single-entry groups."},
+    {"axis": "test_meaning", "score": 4, "evidence": "All 125 tests pass, but EV-159 covers two-entry groups and EV-165 misses incorrect non-finite aggregate values."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "Commits f1fdc34, 9da2534 and 242f64c separate the planned tests, exporter and evidence file."},
+    {"axis": "evidence_quality", "score": 4, "evidence": "Plan 1.44 counts match the artifact and targeted run, but the three full gate logs contain only summaries."}
+  ]
+}

@@ -1,0 +1,54 @@
+# Review B (security and data handling) — bench_evidence_20261207 — round 4
+
+Audited HEAD: e0cf57b68eb9601cd24bad2f774856560d0294d0 (equals git HEAD; working
+tree holds only untracked debris). Phase baseline: 3cbbe5a0f8d5600ec99c8687f32a5aeb9d252fee.
+role_base_sha: e0cf57b68eb9601cd24bad2f774856560d0294d0. Remediation under review:
+FR-20 fix round 3 (Red f1fdc34, Green exporter 9da2534, evidence revision 8 in 242f64c,
+plan evidence e0cf57b). No CONTEST item is routed to review-b this round: my earlier
+findings F1-F3 were fixed in prior rounds and my bc76629 review passed clean.
+
+Checks run (all read-only; databases opened mode=ro; no production file touched):
+
+1. Recomputed all outcome rows from outcomes.sqlite + cost-order.sqlite through the
+   production builder (importlib load of harness/export-evidence.py at HEAD;
+   build_outcomes_rows with previous rows from git show d426a54, catalog None).
+   Result: 44 live rows vs 42 file rows; 9 rows differ by counts only; 2 rows exist
+   only live (minimax-m3.1-flash default strategy, tinsel-alpha-free default record).
+2. Classified every delta as post-export drift, structurally: outcomes.sqlite ids are
+   AUTOINCREMENT-ordered; the file excludes every late-batch run (8984-9040 ended
+   18:52:11Z, 9061-9106 ended 18:31:02Z, 9110-9124 start=end backfills); run 9125
+   started 19:32:10Z and runs 9136-9138 started 19:48-19:50Z, all with higher ids,
+   so the late batches were inserted after the 19:01:53Z export read. No defect.
+3. run_check side: 9028/9040 checked_at 19:33:46Z (after export); 8983 at 17:16:13Z
+   (explains the file's gpt-6.2-sol runs_checked=1).
+4. Requests: 77 current requests, all 77 answered, no missing or extra id;
+   39 scheduled (date 2026-12-08, 'next routine run') + 38 skipped
+   ('no batch path for this provider').
+5. Privacy grep: file and exporter log clean; exporter reads only the five allowed
+   run columns and four run_check columns; stderr tally is counts-only.
+6. Named-path security review: fail-closed reads; mkstemp + os.replace publish;
+   a symlinked --out is replaced itself and its target is never written; writes are
+   confined to --out. One hardening Nit (run_id join, export-evidence.py:67 and :125).
+7. Non-finite handling matches the FR-20 table; serializer uses allow_nan=False with
+   exit 2; the live file holds zero NaN/Infinity.
+8. Coverage: 28 routed keys x 6 role types, zero gaps; 113 honest no-evidence rows.
+9. Rule rows: 4 order-rule, 11 mixed-effort, 4 outside-set rows, unchanged from
+   revision 7; effort histogram matches Green's acceptance facts.
+10. Row-by-row revision 7 vs revision 8: 245 identical; rows 122 and 133 changed by
+    counts only; top-level revision/published_at/bench_commit only.
+11. Gate (run once per brief): 125 passed, 0 failed, including EV-158 to EV-167.
+
+Verdict: PASS. No blocking finding. One late Nit for measure/tech-debt.md.
+
+MEASURE_AGENT_RESULT
+role: review-b
+status: complete
+track: bench_evidence_20261207
+phase: Phase 1: Evidence file version 1 (Part A, due 2026-12-09)
+commits: none (audit-only)
+tests_run: TMPDIR=/tmp/pg-green heavy-run.sh -c "cd harness && BENCH_META=1 npx vitest run tests/meta/evidence-file.test.ts --maxWorkers=1" -> 125 passed, 0 failed (log above in this round's evidence)
+files_changed: measure/runs/bench_evidence_20261207/review-b-e0cf57b.json; measure/runs/bench_evidence_20261207/review-b-e0cf57b.log
+plan_updates: none (audit-only)
+known_failures: none
+handoff: Revision 8 passes the security and data-handling re-review; all live deltas are proven post-export drift by AUTOINCREMENT id ordering (late batches inserted after the 19:01:53Z export, before run 9125 at 19:32:10Z). One late Nit goes to measure/tech-debt.md per the late-finding stop rule: run_record_date/run_record_effort join runs_dir with the raw run_id (export-evidence.py:67, :125); a crafted run_id could read outside runs_dir, extraction is limited to a date and a variant, the spec states no run_id shape rule, and it hides no wrong result. No CONTEST items to keep or withdraw. A2 and A6 checks are clean.
+END_MEASURE_AGENT_RESULT
