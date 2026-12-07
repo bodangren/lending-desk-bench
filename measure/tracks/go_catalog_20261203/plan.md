@@ -464,6 +464,35 @@ TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.s
   27 passed), the strict tsc command (exit 0), and both logic gates (59 files,
   1166 tests each) passed. Log:
   `measure/runs/go_catalog_20261203/green-7f50dcf.log`.
+  Fix round 4 scope: the round 4 re-review found two defects in the lines that
+  fix round 3 changed (the regrade snapshot candidate restore and the
+  unreadable-candidate drop). The input class is found one form at a time, so
+  this round covers the whole candidate-type table. The regrade fails closed
+  with `GO_SNAPSHOT_ERROR` and exit 4 for each snapshot-named candidate type
+  below, restores the prior artifacts at their original path in every case
+  (also when the candidate directory is non-empty and read-only), and never
+  ends exit 0 on a candidate it could not read.
+  Candidate at `$PREV/go-catalog-*.json`:
+  | candidate type | expected result |
+  | regular readable file | passes through as today |
+  | regular unreadable file (mode 000) | `GO_SNAPSHOT_ERROR`, exit 4, prior artifacts restored at the original path |
+  | empty directory | `GO_SNAPSHOT_ERROR`, exit 4, prior artifacts restored at the original path |
+  | non-empty directory | `GO_SNAPSHOT_ERROR`, exit 4, prior artifacts restored at the original path |
+  | non-empty directory with mode 0555 | `GO_SNAPSHOT_ERROR`, exit 4, prior artifacts restored at the original path |
+  | symlink to a regular file | `GO_SNAPSHOT_ERROR`, exit 4, prior artifacts restored at the original path |
+  | symlink to a directory | `GO_SNAPSHOT_ERROR`, exit 4, prior artifacts restored at the original path |
+  | dangling symlink | `GO_SNAPSHOT_ERROR`, exit 4, prior artifacts restored at the original path |
+  | FIFO | `GO_SNAPSHOT_ERROR`, exit 4, prior artifacts restored at the original path |
+  A symlink to a regular file fails closed as well, because the loader uses
+  `lstat`.
+  Fix round 4 Red: add cases for each table row not already covered by the
+  committed cases, in the existing test files or a new file under
+  `harness/tests/meta/`.
+  Fix round 4 Green: fix `harness/regrade-run.sh` so the copy cannot leave an
+  unremovable tree (for example refuse a non-regular candidate before copying
+  and fail through the same `GO_SNAPSHOT_ERROR` path, or copy without
+  preserving directory modes, and check the exit status of `cp`), with no
+  other behavior change.
   Late finding RA-11: tech-debt (the finding names test fixtures, and test tooling is not a delivered file under the wrong-result test)
   Late finding RA-19: one-fix-round (the exporter publishes the frozen pricing.source and pricing.retrieved over a valid snapshot, so a downstream consumer reads the wrong published price)
   Late finding RA-20: one-fix-round (the regrade drops an invalid snapshot candidate and the score keeps stale economics, so a downstream consumer reads the wrong price)
@@ -476,6 +505,8 @@ TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.s
   Late finding RB-8: tech-debt (the finding names a symlink above the repository root, and states no wrong output for a normal checkout)
   Late finding RB-9: tech-debt (the finding names test fixtures under the shared runs directory, and states no wrong output for the delivered work)
   Late finding RC-8: one-fix-round (the exporter rejects a snapshot that the loader accepts, so the published pricing falls back to the frozen values)
+  Late finding RA-20b: one-fix-round (the regrade leaves artifacts/score.json missing after exit 4, so a downstream consumer finds no score at the expected path)
+  Late finding RA-20c: one-fix-round (the regrade drops an unreadable candidate and ends exit 0 with the prior stale go block, so a downstream consumer reads the wrong price)
 
 ## Phase 5: Verify raw score economics and regrade
 

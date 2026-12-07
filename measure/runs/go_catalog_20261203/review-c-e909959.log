@@ -1,0 +1,13 @@
+MEASURE_AGENT_RESULT
+role: review-c
+status: complete
+track: go_catalog_20261203
+phase: Phase 4: Gate runs and price each score from its run
+commits: none
+tests_run: heavy-run.sh with TMPDIR=/tmp/pg-green, BENCH_META=1 vitest run --maxWorkers=1, one file per call: go-catalog-preflight-hardening.test.ts 31 passed; score-run-snapshot.test.ts 27 passed; go-catalog-snapshot.test.ts 33 passed
+files_changed: review-c-e909959.json, review-c-e909959.log
+plan_updates: none
+known_failures: none
+handoff: PASS at e9099590a1747ddea64a3eefd9241727c418c5ab. RA-19, RB-5, RC-8 and RA-20 fixed. No new findings. Checked export-site-data.py, regrade-run.sh, go-catalog.ts, score.ts, grade.sh, the two Red files and the loader test.
+dispositions: none
+END_MEASURE_AGENT_RESULT

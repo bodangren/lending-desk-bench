@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "role": "review-a",
+  "track": "go_catalog_20261203",
+  "phase": "Phase 4: Gate runs and price each score from its run",
+  "baseline_sha": "8ca15d6a3c1c18205c5f809b997fc04a477f0349",
+  "audited_head_sha": "e9099590a1747ddea64a3eefd9241727c418c5ab",
+  "status": "fail",
+  "summary": "The exporter fix passes. The regrade fix fails to restore the prior artifacts when an invalid snapshot directory contains files and has no write permission. All 91 focused tests pass, but an additional temporary fixture reproduces the restore failure.",
+  "blocking_findings": [
+    "F1 [Blocker] review-a: RA-20 remains open at harness/regrade-run.sh:106-108 and 112-117. The new copy operation preserves the mode and contents of a non-writable snapshot directory. On grade exit 4, removal of the new artifacts fails. The restore then moves the prior artifacts inside the incomplete artifacts directory. Rationale: A temporary fixture with a mode-0555 snapshot directory containing one file returned GO_SNAPSHOT_ERROR and exit 4, but artifacts/score.json was missing. The prior score was inside artifacts/artifacts.prev-<stamp>/score.json. FR-4 requires the prior artifacts at their original path. Refuse invalid candidate types before the copy or ensure that restoration succeeds. Add a case that verifies restoration for a non-empty, non-writable directory."
+  ],
+  "nonblocking_findings": [],
+  "evidence": [
+    "Initial and final HEAD checks returned e9099590a1747ddea64a3eefd9241727c418c5ab. This is also the review role base. The phase base is 8ca15d6a3c1c18205c5f809b997fc04a477f0349. The Green role base resolves to 7f50dcfaed5deab2f312e98a3726ba896655197b.",
+    "The exact phase range was inspected. Other tracks have commits in this range, including site_prose and bench_evidence. The implementation commit 17bf18d250e5fd7f97374b1d8148c3310c9296b9 changes only harness/export-site-data.py and harness/regrade-run.sh. The two Red test files have no diff from ea20217f494bbbf67121a3f13ca5bac1db062a33 to HEAD.",
+    "RA-19/RB-5/RC-8 fixed: harness/export-site-data.py:175-197 accepts escaped surrogate content in valid UTF-8 JSON. Lines 221-254 retain the hash, envelope, timestamp, and UTF-8 guards. Lines 1015-1020 use the selected source and retrieval timestamp.",
+    "An independent temporary snapshot probe used the real loadRunSnapshot and the exporter validation helper. Both accepted a priced chat row with an escaped lone surrogate in its unknown note field. The loader returned input 1, output 2.",
+    "The same probe returned exporter False and loader GoSnapshotError for NaN, Infinity, negative Infinity, a bad envelope, a repeated id, a bad date, and a bad hash. The unencodable raw-body string returned exporter False without an exception, as required by the routed fix.",
+    "RA-20 is partially fixed: score-run-snapshot.test.ts:467-488 proves that an empty directory and a dangling link produce GO_SNAPSHOT_ERROR, exit 4, and restoration. The real loader uses lstat at go-catalog.ts:273-281 and 517-521. resolveRunGoCost maps the error at lines 582-587; grade.sh:102-134 propagates exit 4.",
+    "F1 proof: A Python temporary-repo probe copied the real regrade-run.sh and used the same stub seam as the committed Red fixture. The snapshot directory contained entry.txt and had mode 0555. The shell printed GO_SNAPSHOT_ERROR, then 'restoring the previous artifacts', then a permission-denied error. Before the call the artifacts contained score.json and six other entries. After exit 4 the directory contained only go-catalog-2026-12-04.json and artifacts.prev-20261207064835. The original score existed only inside that nested previous directory.",
+    "All focused commands returned exit 0: go-catalog-preflight-hardening.test.ts (31/31), score-run-snapshot.test.ts (27/27), and go-catalog-snapshot.test.ts (33/33). The committed RA-20 cases omit directory contents and permission modes. Thus those tests do not exercise the F1 restore fault.",
+    "Plan task 4.4 lines 458-466 cites green-7f50dcf.log. Its focused results match the fresh test totals. Its full gate claims match the labeled totals in the Green summary, not an independently repeated full gate. The prior full gate logs for 4.2, 4.4, and rounds 1 and 2 contain equal labeled totals and GATE_EXIT=0. The brief limits fresh tests to one file at a time.",
+    "The plan and test strategy unservable text now matches spec.md:246-247. Frozen pricing and package files have no diff from the phase base. No known tech-debt finding was re-raised.",
+    "repo-graph is installed, but graph.db is absent. No graph was created outside the audit write scope. Text caller inspection covered score.ts, go-catalog.ts, grade.sh, regrade-all.sh and export-site-data.py. No TypeScript exported signature changed in the remediation. Build-graph checkpoint: no-report-warranted.",
+    "No model, network access, real regrade, or real site export ran. The additional probes used temporary directories only."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git rev-parse 8ca15d6; git rev-parse 17bf18d; git rev-parse ea20217; git rev-parse 7f50dcf",
+    "git log --oneline 8ca15d6..e909959; git diff --stat 8ca15d6..e909959; git diff 7f50dcf..e909959 -- harness/export-site-data.py harness/regrade-run.sh",
+    "git diff 8ca15d6..e909959 -- README.md harness/cron-daily.sh harness/cron-weekly.sh harness/daily-pick.ts harness/export-site-data.py harness/go-catalog.ts harness/go-cost.ts harness/grade.sh harness/recost.sh harness/regrade-run.sh harness/rescore-doctor.sh harness/score.ts harness/weekly.sh harness/schedule-tests",
+    "git show ea20217 -- harness/tests/meta/go-catalog-preflight-hardening.test.ts harness/tests/meta/score-run-snapshot.test.ts; git diff --name-only ea20217..e909959 -- harness/tests/meta/go-catalog-preflight-hardening.test.ts harness/tests/meta/score-run-snapshot.test.ts",
+    "TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && BENCH_META=1 npx vitest run tests/meta/go-catalog-preflight-hardening.test.ts --maxWorkers=1' (exit 0, 31 passed)",
+    "TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && BENCH_META=1 npx vitest run tests/meta/score-run-snapshot.test.ts --maxWorkers=1' (exit 0, 27 passed)",
+    "TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && BENCH_META=1 npx vitest run tests/meta/go-catalog-snapshot.test.ts --maxWorkers=1' (exit 0, 33 passed)",
+    "TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh python3 -c <temporary regrade fixture with mode-0555 non-empty snapshot directory, real regrade script, stub grade and tsx> (probe exit 0, regrade exit 4, score_at_expected_path False)",
+    "TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh python3 -B -c <temporary snapshot validation matrix using runpy.run_path, _valid_snapshot and node --import tsx loadRunSnapshot> (exit 0, expected acceptance and rejection results)",
+    "git diff --quiet 8ca15d6..e909959 -- harness/go-pricing.json harness/package.json (exit 0); git rev-parse HEAD (unchanged)"
+  ],
+  "changed_files": [
+    "measure/runs/go_catalog_20261203/review-a-e909959.json",
+    "measure/runs/go_catalog_20261203/review-a-e909959.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "retry_implementation",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis":"correctness","score":3,"evidence":"The non-writable directory probe returns exit 4 but loses the expected score path because regrade-run.sh:114 cannot remove the copied tree."},
+    {"axis":"test_meaning","score":3,"evidence":"score-run-snapshot.test.ts:467-488 covers two invalid entry types, but omits non-empty directories with preserved read-only modes."},
+    {"axis":"scope_discipline","score":5,"evidence":"git show --name-only 17bf18d lists only the two routed product files."},
+    {"axis":"evidence_quality","score":4,"evidence":"Three fresh focused tests and two independent fixture probes substantiate the verdict, and the prior gate logs have labeled results."}
+  ]
+}

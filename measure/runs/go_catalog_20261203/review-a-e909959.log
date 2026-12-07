@@ -1,0 +1,14 @@
+MEASURE_AGENT_RESULT
+role: review-a
+status: complete
+track: go_catalog_20261203
+phase: Phase 4: Gate runs and price each score from its run
+commits: none
+tests_run: heavy-run Vitest go-catalog-preflight-hardening.test.ts 31 passed; score-run-snapshot.test.ts 27 passed; go-catalog-snapshot.test.ts 33 passed; independent exporter matrix pass; temporary regrade restore probe FAIL
+files_changed: review-a-e909959.json, review-a-e909959.log
+plan_updates: none
+known_failures: F1 (RA-20) regrade exit 4 leaves the prior score inside a nested artifacts.prev directory when the copied invalid snapshot directory is non-empty and mode 0555.
+handoff: FAIL at HEAD e9099590a1747ddea64a3eefd9241727c418c5ab. RA-19/RB-5/RC-8 fixed; RA-20 not fully fixed. Route F1 to Green subject to the round limit. Checked both changed product files, both Red tests, loader, grade caller, phase records, and test strategy. No model or network access.
+dispositions: none
+END_MEASURE_AGENT_RESULT
+RESULT: FAIL

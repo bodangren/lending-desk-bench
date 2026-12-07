@@ -7,7 +7,7 @@
   "created": "2026-12-03",
   "author_model": "openai/gpt-6-luna",
   "lane": "light",
-  "escalation": "third round: the fix2 re-review found a defect in the changed lines; the exporter surrogate rule and the regrade snapshot copy each learned one form at a time",
+  "escalation": "fourth round: the round 4 re-review found two defects in the lines that fix round 3 changed (regrade snapshot candidate restore and unreadable-candidate drop); the input class is found one form at a time, so this round covers the whole candidate-type table; owner PM default 2026-12-07",
   "source": {
     "method": "Replace the hand-kept Go price source with the public models endpoint. Preserve historical run economics and schedule no model runs.",
     "evidence": "PM scope dated 2026-12-03; public endpoint read on 2026-12-04.",
