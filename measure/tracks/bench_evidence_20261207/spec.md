@@ -831,8 +831,9 @@ The spec fixes each one before its own review.
   run only when `run_check` holds a row for its `id` and the row proves
   a left pick. A row proves a left pick when `left_pick = 1`. It proves
   a left pick when `ran_on` is non-null and the cleaned `ran_on` differs
-  from the cleaned `route`. The exporter keeps each run with no
-  `run_check` row. It keeps each run with `left_pick = 0` and null
+  from the cleaned `route`. The exporter opens `run_check` read-only.
+  A differing `ran_on` still excludes the run. The exporter keeps each
+  run with no `run_check` row. It keeps each run with `left_pick = 0` and null
   `ran_on`. Live effect on 2026-12-07: one decided run takes exclusion
   (run 8824, `left_pick = 1`, result `pass`). Zero kept runs show a
   differing `ran_on`.
@@ -840,8 +841,9 @@ The spec fixes each one before its own review.
   above. The card sentence alone excludes each run with no `checked`
   row. That reading drops the unchecked majority of decided runs. It
   drops decided passes with state `unknown` live (runs 8813, 8821-8823).
-  The rule above keeps those runs. The PM must confirm this narrower
-  reading. Until the PM confirms, the Green report flags the conflict.
+  The rule above keeps those runs. The PM confirmed this narrower
+  reading on 2026-12-07 (reply 21:35 ICT).
+  The strict card reading is not used.
 - **`real_work_filter` key (revision 4 meaning).** The exporter writes
   `"real_work_filter": "cost-order/run_check/1"` when it consulted the
   `run_check` database. The value then means: left-pick exclusions
@@ -878,13 +880,25 @@ The spec fixes each one before its own review.
   `model` (`key`, `canonical_id`, `family`), `effort`, `role_type`,
   `area` `real_work`, `suite` null, `evidence_date`, `routes`,
   `counted`, `not_counted_reason`, `window` (`from`, `to`), `decided`,
-  `pass`, `fail`, `pass_rate`, `roles`, `tokens` null and
-  `tokens_note`. `evidence_date` is the UTC date part of the newest
-  `started_at` in the group. `window.from` is the oldest decided run
-  date. `window.to` is the newest decided run date. `routes` holds the
+  `runs_checked`, `runs_unchecked`, `pass`, `fail`, `pass_rate`, `roles`,
+  `tokens` null and `tokens_note`. `evidence_date` is the UTC date part
+  of the newest `started_at` in the group. `window.from` is the oldest
+  decided run date. `window.to` is the newest decided run date. `routes` holds the
   cleaned route strings, sorted, with duplicates removed. `decided`
   counts pass plus fail. `pass_rate` is `pass` over `decided`, rounded
-  to 4 decimals. `roles` holds the sorted source roles in the group.
+  to 4 decimals. `runs_checked` and `runs_unchecked` are integers.
+  The count uses the decided runs that remain after the left-pick exclusion.
+  `runs_checked` counts the remaining decided runs with a `run_check` row
+  in state `checked` and with `left_pick` 0. `runs_unchecked` counts
+  every other remaining decided run. A remaining decided run with no
+  `run_check` row counts as unchecked. A remaining decided run with a
+  `run_check` state other than `checked` counts as unchecked.
+  `runs_checked` plus `runs_unchecked` equals `decided`. A run with
+  `left_pick` 1 takes exclusion before the count. It stands in neither
+  field. The existing `build` and `acceptance` real-work rows from
+  `real-work.json` carry no per-run data. They do not get `runs_checked`
+  or `runs_unchecked`. They stay as they are.
+  `roles` holds the sorted source roles in the group.
   `tokens_note` reads `outcome database holds no token counts`.
   `canonical_id` and `family` come from the catalog when one is given.
   They hold stored values per FR-2 otherwise, else null.
@@ -907,6 +921,8 @@ The spec fixes each one before its own review.
   the new rows. It states counted rows. It states rows with a real
   effort (`high`, `medium`, `low`, `xhigh`). It states rows with
   `default`. It states rows with a date. It states outside-set rows.
+  It states, per role type, the sum of `runs_checked` across the new rows.
+  It states, per role type, the sum of `runs_unchecked` across the new rows.
   It also states the stderr tally by exclusion reason. It states the
   existing `build` and `acceptance` row counts under FR-14.
 - **Seam addition.** FR-12 gains `--outcomes-db` and
