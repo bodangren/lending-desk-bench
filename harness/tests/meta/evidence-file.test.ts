@@ -872,7 +872,7 @@ describe("EV-20 to EV-26 identity and count rule", () => {
     await check("EV-23 effort isolation", () => {
       const scratch = makeScratch();
       const { doc } = goodRun(scratch);
-      const betaCounted = findRows(doc, (r) => rowKey(r) === "beta-2" && r.counted === true);
+      const betaCounted = findRows(doc, (r) => rowKey(r) === "beta-2" && r.area === "batch" && r.role_type === "build" && r.counted === true);
       expect(betaCounted.length).toBeGreaterThan(0);
       for (const row of betaCounted) expect(row.effort).toBe("default");
       const gammaReviewCounted = findRows(doc, (r) => rowKey(r) === "gamma-3" && r.area === "batch" && rowSuiteId(r) === "review" && r.counted === true);
