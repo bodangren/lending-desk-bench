@@ -1,0 +1,60 @@
+# Green role log, Phase 1g (FR-17 revision 6)
+
+Revision-6 commit: 9c89a31. Pushed nothing. All commits stay on local main.
+The earlier role log green-e38d10d.log belongs to the blocked attempt.
+
+## Base SHAs and route
+- phase_base_sha (immutable): f7ea654fe8893e9e2d9ebad5c10c5dba7e3dc074
+- role_base_sha: 45e12a1f0ad2cad94a34e5b2c85baa21f2448dda (first attempt: 4f202b2)
+- Red commits inside phase_base_sha..HEAD: 5d31d9d (tests), 457edcc, 4f202b2, r2 237072b, r3 4059a4a, and their run and role logs.
+- Route: claude-agent/sonnet#high (ra-quota run 8995). No coder spawned. Red model: opencode/tinsel-alpha-free.
+
+## Implementation (harness/export-evidence.py)
+- e38d10d: first FR-17 code (blocked on EV-10 and EV-53, fixed by Red retry r2).
+- 66a046f: removes the missing-tasks block (PM correction ec26fc2). The order rule stays.
+- 9c89a31: the revision-6 evidence file only. The exporter was already committed, so one combined commit was not possible.
+
+## Verification
+- Gate file after 66a046f: exit 0, 109 of 109.
+- Export from a clean detached worktree of 66a046f: exit 0. Stderr in green-p1g-export.log.
+- Leak check over the staged file: exit 0.
+- Gates on 9c89a31 (heavy-run.sh, one at a time): gate file exit 0 (109 passed); test:meta:logic exit 1 (1321 passed, 1 failed: known go_catalog RA-24); BENCH_TRACK=change exit 1 (same); schedule-tests exit 1 (286 passed, 19 failed: known reds).
+
+## Diff against revision 5 and acceptance facts
+See plan tasks 1.35 and 1.36 (commit b7ad87d). Short form: 247 rows each; 49 arm-affected rows (21 arm field only, 18 n 1 to 2, 9 aggregates recomputed, 1 with a new evidence_date); 4 build real-work rows go counted false by the order rule; 41 outcome rows gain providers (4 hold more than one provider); requests 0 to 90 (45 scheduled, 45 skipped); track rows with n differing from the live run count: 0; 9 of 9 tests and record outcome rows counted true; all rows counted 110 to 106.
+
+MEASURE_AGENT_RESULT
+status: pass
+phase: Phase 1g: Part A fix round 1 (review findings at b9907f1)
+commits:
+  - e38d10d wip(bench_evidence): implement FR-17 in the exporter (blocked attempt)
+  - 66a046f fix(bench_evidence): drop the missing tasks rule from the exporter (PM correction)
+  - 9c89a31 fix(bench_evidence): publish evidence revision 6 (FR-17 Part A fix round)
+  - b7ad87d measure(bench_evidence): record Phase 1g Green evidence for tasks 1.34 to 1.36 (plan evidence)
+phase_base_sha: f7ea654fe8893e9e2d9ebad5c10c5dba7e3dc074
+role_base_sha: 45e12a1f0ad2cad94a34e5b2c85baa21f2448dda
+tests_run:
+  - gate file via heavy-run.sh: exit 0, 109 passed, 0 failed
+  - npm run test:meta:logic: exit 1, 1321 passed, 1 failed (known go_catalog RA-24)
+  - BENCH_TRACK=change npm run test:meta:logic: exit 1, 1321 passed, 1 failed (same)
+  - schedule-tests: exit 1, 286 passed, 19 failed (19 known reds)
+  - leak-check over staged file: exit 0
+files_changed:
+  - harness/export-evidence.py (e38d10d, 66a046f)
+  - docs/assets/data/evidence.json (9c89a31)
+  - measure/tracks/bench_evidence_20261207/plan.md (b7ad87d)
+  - measure/runs/bench_evidence_20261207/green-p1g-*.log, green-e38d10d.log, green-9c89a31.log
+plan_updates:
+  - 1.34 [x] 457edcc, 1.35 [x] 9c89a31, 1.36 [x] 9c89a31
+  - no task flipped to [b]
+known_failures:
+  - go_catalog RA-24 (tests/meta/go-catalog-run-wiring.test.ts), unrelated
+  - 19 schedule-tests reds, known at base, unrelated
+handoff: |
+  Revision-6 commit: 9c89a31. Pushed nothing.
+  New files: none beyond the logs. Reviewers: scope to harness/export-evidence.py and docs/assets/data/evidence.json.
+  Rows changed against revision 5: arms (49 rows), 4 build real-work rows by the order rule, providers on 41 outcome rows, 90 request answers (45 scheduled, 45 skipped, 0 scored).
+  Arms are not repeats: two arms with one run each give n 2. The PM floor n >= 3 wants repeats. Phase 1f (FR-18) stays open.
+  Phase baseline f7ea654f; final Green HEAD is the log commit that follows this log.
+RESULT: PASS
+END_MEASURE_AGENT_RESULT
