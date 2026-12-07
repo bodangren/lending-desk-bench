@@ -1,0 +1,45 @@
+Mid Red role log for bench_evidence_20261207 Phase 1a.
+The phase heading is "Phase 1a: Evidence file revision 2 (card amendment, 2026-12-07)".
+The role_base_sha at start was 50c11460a62df97c58553fde8d4b5e00a834e33d.
+The phase_base_sha (the supplied gate baseline) was 50c11460a62df97c58553fde8d4b5e00a834e33d.
+Dirty paths at start were .opencode/, harness/harness/, and harness/wt.txt.
+Those paths are unrelated user work. They stayed untouched.
+The test commit adds cases EV-100 to EV-111 and the fixture runs folder.
+No production file was edited in this role.
+The exporter reads no runs folder in the current tree.
+Each new case uses BENCH_EVIDENCE_RUNS at the fixture folder.
+EV-110 also uses the --runs-dir flag.
+The fixture runs hold execution-identity.json and session-export.json files.
+A naming run agrees in both records.
+The identity variant and the session variant hold the same effort value.
+Silent runs hold null in the identity and default in the session.
+The scratch builder copies the fixture runs into each scratch repo.
+The scratch builder also copies harness/revisions.ts.
+The existing cases keep their source-matching dates under strict FR-13.
+The Red command ran through heavy-run.sh with TMPDIR=/tmp/pg-green.
+RESULT_FILE sat under /tmp/opencode, so harness/results.json stayed untouched.
+The full Red run exited with code 1.
+The summary is 12 failed, 58 passed, 70 total.
+All 58 existing cases pass.
+Each new case fails on a date or effort value.
+The exporter returns the source decoy date or effort.
+No case fails on a fixture fault or a syntax fault.
+Plan tasks 1.16 and 1.17 carry the test commit SHA on the first line.
+The Red console log sits at measure/runs/bench_evidence_20261207/red-p1a-evidence-file.log.
+The root ignore rule runs/ covers the fixture runs folder and the logs folder.
+Both were added by explicit force-add paths.
+MEASURE_AGENT_RESULT
+role: mid-red
+status: done
+track: bench_evidence_20261207
+phase: Phase 1a: Evidence file revision 2 (card amendment, 2026-12-07)
+baseline_sha: 50c11460a62df97c58553fde8d4b5e00a834e33d
+role_base_sha: 50c11460a62df97c58553fde8d4b5e00a834e33d
+resulting_head: cb33f7c68640febb68b7acc220f5b30c0a7188b1 (role log commit follows this file)
+commits: a2fb7dfab7ce6dbc33cab77ef0915a14ad2714a8 test(bench_evidence) FR-13 Red cases and fixtures; cb33f7c68640febb68b7acc220f5b30c0a7188b1 measure(bench_evidence) plan evidence and Red run log; role log commit adds this file
+tests_run: TMPDIR=/tmp/pg-green RESULT_FILE=/tmp/opencode/red-p1a-evidence.json heavy-run.sh -c "cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && BENCH_META=1 npx vitest run tests/meta/evidence-file.test.ts --maxWorkers=1"; exit 1; Tests 12 failed | 58 passed (70); log measure/runs/bench_evidence_20261207/red-p1a-evidence-file.log
+files_changed: harness/tests/meta/evidence-file.test.ts; harness/tests/meta/fixtures/evidence/expected.json; harness/tests/meta/fixtures/evidence/README.md; harness/tests/meta/fixtures/evidence/previous-rev1.json; harness/tests/meta/fixtures/evidence/runs/ (20 run folders, 39 JSON files); measure/tracks/bench_evidence_20261207/plan.md; measure/runs/bench_evidence_20261207/red-p1a-evidence-file.log; this role log
+plan_updates: tasks 1.16 and 1.17 marked [x] with commit a2fb7dfab7ce6dbc33cab77ef0915a14ad2714a8 on the first line; task 1.17 records exit code 1, the failing case names EV-100 to EV-111, and the log path
+known_failures: EV-100 (source decoy date 2026-12-01 in place of session UTC date 2026-12-05), EV-101 (source decoy date 2026-12-02 in place of null), EV-102 (source decoy date 2026-12-05 in place of agent date 2026-11-30), EV-103 (withdrawn run date and row date from source, not session), EV-104 (effort unrecorded in place of medium), EV-105 (effort unrecorded in place of xhigh), EV-106 (row counted true in place of mixed run effort), EV-107 (null date in place of session date 2026-12-01), EV-108 (null date in place of session date 2026-12-02), EV-109 (source decoy date in place of session date at revision 2), EV-110 (env seam ignored, flag not yet implemented), EV-111 (source decoy date in place of session date); all 58 existing cases pass
+handoff: Green owns task 1.18 (implement FR-13 in harness/export-evidence.py and publish revision 2) and task 1.19; a naming run must agree in execution-identity.json variant and session-export info.model.variant in these fixtures; silent runs (null identity, default session) keep the route-suffix effort or unrecorded; the mixed-effort row effort field is not pinned by EV-106, only counted false and the exact reason mixed run effort; withdrawn runs keep their session date in the run list but give no row evidence_date and no row effort; no gate is claimed passed by this role
+END_MEASURE_AGENT_RESULT
