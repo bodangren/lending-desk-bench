@@ -1,0 +1,19 @@
+{
+ "schema": "bench-evidence-known-red/1",
+ "base_head": "09424a0dc914811699b92f4be82161ef0fa1ba6c",
+ "command": "cd harness && npm run test:meta:logic (G-META-1 and G-META-2)",
+ "owner_of_known_red": "go_catalog_20261203: the two RA-20 keys are its fix round 4 Red cases in tests/meta/score-run-snapshot.test.ts (red at the committed HEAD, green while its uncommitted regrade-run.sh edit sits in the tree); the wiring key is its Phase 4 test, red since the ISO week rolled to 2026w50 on 2026-12-07 00:00 UTC, because run.sh reads reports/go-served-<ISO week>.txt when BENCH_GO_SERVED_FILE is absent and only 2026w49 exists",
+ "files": 59,
+ "tests_min": 1172,
+ "known_red": [
+  "tests/meta/go-catalog-run-wiring.test.ts::run.sh Go preflight wiring keeps the preflight running when the served-file seam is absent",
+  "tests/meta/score-run-snapshot.test.ts::regrade-run.sh snapshot copy-back and restore fails closed with GO_SNAPSHOT_ERROR and exit 4 when a snapshot candidate is a non-empty directory with mode 0555 (RA-20b)",
+  "tests/meta/score-run-snapshot.test.ts::regrade-run.sh snapshot copy-back and restore fails closed with GO_SNAPSHOT_ERROR and exit 4 when a snapshot candidate is a regular unreadable file (mode 000) (RA-20c)"
+ ],
+ "flaky_suite_guard": {
+  "keys": [
+   "tests/meta/executor-model-route.test.ts::<suite>"
+  ],
+  "rule": "this key may be cleared by one alone run of its file through heavy-run.sh that gives exit 0; it failed in a contended checkout and passed alone twice (81 of 81)"
+ }
+}

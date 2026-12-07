@@ -1,0 +1,12 @@
+
+ RUN  v5.1.2 /home/daniebo/Desktop/lending-desk-bench/harness
+
+ ✓ schedule-tests/grader-browser-record.test.ts (4 tests) 237ms
+
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+   Start at  06:57:26
+   Duration  623ms (tests 51%, transform 45%, import 3%, worker 1%)
+
+JSON report written to /tmp/be-strategy/res-grader-browser-record.json
+EXIT_CODE=0

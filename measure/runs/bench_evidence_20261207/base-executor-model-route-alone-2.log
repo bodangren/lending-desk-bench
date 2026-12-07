@@ -1,0 +1,74 @@
+
+ RUN  v5.1.2 /home/daniebo/Desktop/lending-desk-bench/harness
+
+ ✓ tests/meta/executor-model-route.test.ts (81 tests) 152607ms
+   ✓ F2/FR2: the real run.sh keeps the catalog model unchanged (1)
+     ✓ a catalog-present model gets exact config bytes, no providers key, and no API call 4189ms
+   ✓ F2/FR1: the real run.sh routes a catalog-missing model through the helper (1)
+     ✓ a catalog-missing model gets the three-field provider block with exact bytes 3949ms
+   ✓ F1/F2: every failure class exits 2 through the real run.sh (8)
+     ✓ a disabled entry exits 2 with one reason and no config, staging, provenance, or score 2282ms
+     ✓ an inactive entry exits 2 with one reason and no config, staging, provenance, or score 2527ms
+     ✓ a missing active entry exits 2 with one reason and no config, staging, provenance, or score 2230ms
+     ✓ an unreachable local API base, so no leak can reach the real default API exits 2 with one reason and no config, staging, provenance, or score 2190ms
+     ✓ malformed JSON exits 2 with one reason and no config, staging, provenance, or score 2616ms
+     ✓ a model ID with a space exits 2 at the Go preflight with no config, staging, provenance, or score 2151ms
+     ✓ a model ID with a semicolon exits 2 at the Go preflight with no config, staging, provenance, or score 2067ms
+     ✓ a redirect exits 2 and never calls the valid redirect target 2685ms
+   ✓ F6/D2: the catalog test is scoped to the requested provider object (4)
+     ✓ a model ID present only under another provider is a miss with the provider block 4046ms
+     ✓ a binary with no parseable catalog exits 2 instead of taking the miss path 2156ms
+     ✓ a binary with a truncated catalog object exits 2 instead of taking the miss path 2215ms
+     ✓ a missing provider object is a miss, or exits 2 with one reason 2351ms
+   ✓ F5/FR1: the ten-second deadline covers the whole read (2)
+     ✓ a finite slow response that ends after the deadline exits 2 within a bounded time 10051ms
+     ✓ a never-ending drip exits 2 10045ms
+   ✓ F9/FR3: the route runs in a temp repo with a Podman tripwire (1)
+     ✓ a missing-model run writes its run, config, and Podman record under the temp repo 4053ms
+   ✓ F5/FR1: a slow-header response ends at the ten-second deadline (1)
+     ✓ exits 2 in about 10 s, not about 12 s 10047ms
+   ✓ F10/D2: the catalog scan validates the provider object (18)
+     ✓ a null provider object with an unrelated models object exits 2 2190ms
+     ✓ an empty requested provider object exits 2 2214ms
+     ✓ a truncated provider value after a valid unrelated object exits 2 2114ms
+     ✓ a nested settings object holding the provider and models keys is not the catalog 2465ms
+     ✓ a valid provider object split across the 64 KiB chunk boundary reads present 4122ms
+     ✓ a valid provider object split across the chunk boundary reads missing 4197ms
+     ✓ a complete provider with a missing final root brace exits 2 for a present model 2204ms
+     ✓ a complete provider with a missing final root brace exits 2 for a missing model 2272ms
+     ✓ a root that never closes exits 2 for a present model 2213ms
+     ✓ a root that never closes exits 2 for a missing model 2241ms
+     ✓ a root that closes early exits 2 for a present model 2187ms
+     ✓ a root that closes early exits 2 for a missing model 2342ms
+     ✓ a root with a trailing comma exits 2 for a present model 2772ms
+     ✓ a root with a trailing comma exits 2 for a missing model 2856ms
+     ✓ a valid unrelated root followed by a truncated requested root exits 2 for a present model 2804ms
+     ✓ a valid unrelated root followed by a truncated requested root exits 2 for a missing model 2810ms
+     ✓ a root closed before the requested provider member is a miss for a present model 4587ms
+     ✓ a root closed before the requested provider member is a miss for a missing model 4687ms
+   ✓ F11/FR4: the helper and the config keep integer limits exact (5)
+     ✓ the generated config limit equals the entry values exactly 4356ms
+   ✓ N1/FR4: a model API limit without input is accepted end to end (5)
+     ✓ a missing required key, an extra key, or an invalid value exits 2 with one reason 553ms
+     ✓ run.sh routes a two-key limit and the config holds exactly those keys 4358ms
+   ✓ F12/FR1: a malformed HTTP response exits 2 without a traceback (20)
+     ✓ an invalid truncated chunk exits 2 in entry mode 581ms
+     ✓ an invalid truncated chunk exits 2 in ref-list mode 593ms
+     ✓ an invalid short Content-Length body exits 2 in entry mode 581ms
+     ✓ an invalid short Content-Length body exits 2 in ref-list mode 582ms
+     ✓ a body 20 bytes short exits 2 in entry mode 591ms
+     ✓ a body 20 bytes short exits 2 in ref-list mode 584ms
+     ✓ a malformed response exits 2 through the real run.sh with one reason 2343ms
+     ✓ a short Content-Length body exits 2 through the real run.sh with one reason 2793ms
+     ✓ a complete Content-Length response succeeds through the real run.sh 4260ms
+     ✓ a half-length body exits 2 through the real run.sh with one reason 2327ms
+   ✓ F13/D3: a config generator failure exits 2 with no artifacts (1)
+     ✓ a failing config generator exits 2 with absent config, staging, identity, and provenance 2343ms
+
+ Test Files  1 passed (1)
+      Tests  81 passed (81)
+   Start at  08:03:02
+   Duration  153.16s (tests 100%)
+
+JSON report written to /tmp/be-strategy/res-emr-alone2.json
+EXIT_CODE=0

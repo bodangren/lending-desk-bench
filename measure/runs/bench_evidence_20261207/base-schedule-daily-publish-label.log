@@ -1,0 +1,318 @@
+
+ RUN  v5.1.2 /home/daniebo/Desktop/lending-desk-bench/harness
+
+stdout | schedule-tests/daily-publish-label.test.ts > publish label from the run models > L1 a pinned catch-up day: the label names the run model, not the day record model
+=== L1 a pinned catch-up day: the label names the run model, not the day record model ===
+
+stdout | schedule-tests/daily-publish-label.test.ts > publish label from the run models > L2 a D27 day with two models: each publish names only the model of its own publish range
+=== L2 a D27 day with two models: each publish names only the model of its own publish range ===
+
+stdout | schedule-tests/daily-publish-label.test.ts > publish label from the run models > L3 a zero-run guard stop keeps the D15 message
+=== L3 a zero-run guard stop keeps the D15 message ===
+
+stdout | schedule-tests/daily-publish-label.test.ts > publish label from the run models > L4 a resume keeps the resume reason and the excluded body lines
+=== L4 a resume keeps the resume reason and the excluded body lines ===
+
+stdout | schedule-tests/daily-publish-label.test.ts > publish label from the run models > L5 a pinned publish on a record with published entries of other models names only the pinned model
+=== L5 a pinned publish on a record with published entries of other models names only the pinned model ===
+
+stdout | schedule-tests/daily-publish-label.test.ts
+FAIL: L1 a pinned catch-up day: the label names the run model, not the day record model: D19 exit codes: the pinned night must exit 0
+DAILY START 2026-12-07T06:40:11+07:00
+DAILY OPENCODE_HOME /tmp/opencode/daily-publish-label-ss9sRn/repo/.tmp/opencode-host-daily-892210
+DAILY CATCHUP local=2026-11-16 run_day=no board=0 due=10
+DAILY HEAVY skipped: test
+DAILY GO-GUARD weekly=10 monthly=10
+DAILY GO-GUARD weekly=10 monthly=10
+DAILY GO-GUARD weekly=10 monthly=10
+DAILY GO-GUARD weekly=10 monthly=10
+DAILY RUNNER exit=0
+DAILY RUNS 4
+DAILY END 2026-12-07T06:40:13+07:00
+OPENCODE_HOME CLEANUP stopped=0 path=/tmp/opencode/daily-publish-label-ss9sRn/repo/.tmp/opencode-host-daily-892210
+DAILY NOTIFY lending-desk-daily FAIL 2026-11-16 exit=1: publish: candidate construction failed log=reports/cron-daily.log model=pinned-run-model
+
+DAILY_PICK date=2026-11-16 model=pinned-run-model reason=untested last_test=none candidates=2 eligible=2 untested=1 new=yes
+publish: leak check unavailable
+DAILY FAIL publish: candidate construction failed
+: expected 1 to be +0 // Object.is equality
+FAIL: L2 a D27 day with two models: each publish names only the model of its own publish range: D27 catch-up loop: the catch-up night must exit 0
+DAILY START 2026-12-07T06:40:14+07:00
+DAILY OPENCODE_HOME /tmp/opencode/daily-publish-label-wOrGt5/repo/.tmp/opencode-host-daily-893435
+DAILY CATCHUP local=2026-11-16 run_day=no board=0 due=10
+DAILY HEAVY skipped: test
+DAILY GO-GUARD weekly=10 monthly=10
+DAILY GO-GUARD weekly=10 monthly=10
+DAILY GO-GUARD weekly=10 monthly=10
+DAILY GO-GUARD weekly=10 monthly=10
+DAILY RUNNER exit=0
+DAILY RUNS 4
+DAILY END 2026-12-07T06:40:16+07:00
+OPENCODE_HOME CLEANUP stopped=0 path=/tmp/opencode/daily-publish-label-wOrGt5/repo/.tmp/opencode-host-daily-893435
+DAILY NOTIFY lending-desk-daily FAIL 2026-11-16 exit=1: publish: candidate construction failed log=reports/cron-daily.log model=alpha-model
+
+DAILY_PICK date=2026-11-16 model=alpha-model reason=untested last_test=none candidates=2 eligible=2 untested=1 new=yes
+publish: leak check unavailable
+DAILY FAIL publish: candidate construction failed
+: expected 1 to be +0 // Object.is equality
+FAIL: L3 a zero-run guard stop keeps the D15 message: D19 exit codes: the guard stop must exit 3
+DAILY START 2026-12-07T06:40:17+07:00
+DAILY OPENCODE_HOME /tmp/opencode/daily-publish-label-ZnhQX2/repo/.tmp/opencode-host-daily-894852
+DAILY CATCHUP local=2026-11-16 run_day=no board=1 due=10
+DAILY HEAVY skipped: test
+DAILY SKIP go-guard: weekly used 81 percent
+DAILY RUNNER exit=0
+DAILY RUNS 0
+DAILY END 2026-12-07T06:40:18+07:00
+OPENCODE_HOME CLEANUP stopped=0 path=/tmp/opencode/daily-publish-label-ZnhQX2/repo/.tmp/opencode-host-daily-894852
+DAILY NOTIFY lending-desk-daily FAIL 2026-11-16 exit=1: publish: candidate construction failed log=reports/cron-daily.log model=guard-model
+
+DAILY_PICK date=2026-11-16 model=guard-model reason=untested last_test=none candidates=2 eligible=2 untested=1 new=yes
+publish: leak check unavailable
+DAILY FAIL publish: candidate construction failed
+: expected 1 to be 3 // Object.is equality
+FAIL: L4 a resume keeps the resume reason and the excluded body lines: D19 exit codes: the resumed night must exit 0
+DAILY START 2026-12-07T06:40:19+07:00
+DAILY OPENCODE_HOME /tmp/opencode/daily-publish-label-p7yy3M/repo/.tmp/opencode-host-daily-895876
+DAILY CATCHUP local=2026-11-16 run_day=no board=0 due=10
+DAILY HEAVY skipped: test
+DAILY GO-GUARD weekly=10 monthly=10
+DAILY GO-GUARD weekly=10 monthly=10
+DAILY GO-GUARD weekly=10 monthly=10
+DAILY GO-GUARD weekly=10 monthly=10
+DAILY RUNNER exit=0
+DAILY RUNS 4
+DAILY END 2026-12-07T06:40:21+07:00
+OPENCODE_HOME CLEANUP stopped=0 path=/tmp/opencode/daily-publish-label-p7yy3M/repo/.tmp/opencode-host-daily-895876
+DAILY NOTIFY lending-desk-daily FAIL 2026-11-16 exit=1: publish: candidate construction failed log=reports/cron-daily.log model=resume-model
+
+DAILY_PICK date=2026-11-16 model=resume-model reason=resume
+publish: leak check unavailable
+DAILY FAIL publish: candidate construction failed
+: expected 1 to be +0 // Object.is equality
+FAIL: L5 a pinned publish on a record with published entries of other models names only the pinned model: D19 exit codes: the pinned publish must exit 0
+DAILY START 2026-12-07T06:40:22+07:00
+DAILY OPENCODE_HOME /tmp/opencode/daily-publish-label-UFU8dy/repo/.tmp/opencode-host-daily-897830
+DAILY CATCHUP local=2026-11-16 run_day=no board=0 due=10
+DAILY HEAVY skipped: test
+DAILY GO-GUARD weekly=10 monthly=10
+DAILY GO-GUARD weekly=10 monthly=10
+DAILY GO-GUARD weekly=10 monthly=10
+DAILY GO-GUARD weekly=10 monthly=10
+DAILY RUNNER exit=0
+DAILY RUNS 4
+DAILY END 2026-12-07T06:40:24+07:00
+OPENCODE_HOME CLEANUP stopped=0 path=/tmp/opencode/daily-publish-label-UFU8dy/repo/.tmp/opencode-host-daily-897830
+DAILY NOTIFY lending-desk-daily FAIL 2026-11-16 exit=1: publish: candidate construction failed log=reports/cron-daily.log model=pinned-run-model
+
+DAILY_PICK date=2026-11-16 model=pinned-run-model reason=untested last_test=none candidates=2 eligible=2 untested=1 new=yes
+publish: leak check unavailable
+DAILY FAIL publish: candidate construction failed
+: expected 1 to be +0 // Object.is equality
+=== Total: 5 checks (PASS=0, FAIL=5) ===
+
+ ❯ schedule-tests/daily-publish-label.test.ts (5 tests | 5 failed) 14048ms
+   ❯ publish label from the run models (5)
+     × L1 a pinned catch-up day: the label names the run model, not the day record model 2667ms
+     × L2 a D27 day with two models: each publish names only the model of its own publish range 2717ms
+     × L3 a zero-run guard stop keeps the D15 message 2395ms
+     × L4 a resume keeps the resume reason and the excluded body lines 3440ms
+     × L5 a pinned publish on a record with published entries of other models names only the pinned model 2826ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  schedule-tests/daily-publish-label.test.ts > publish label from the run models > L1 a pinned catch-up day: the label names the run model, not the day record model
+AssertionError: D19 exit codes: the pinned night must exit 0
+DAILY START 2026-12-07T06:40:11+07:00
+DAILY OPENCODE_HOME /tmp/opencode/daily-publish-label-ss9sRn/repo/.tmp/opencode-host-daily-892210
+DAILY CATCHUP local=2026-11-16 run_day=no board=0 due=10
+DAILY HEAVY skipped: test
+DAILY GO-GUARD weekly=10 monthly=10
+DAILY GO-GUARD weekly=10 monthly=10
+DAILY GO-GUARD weekly=10 monthly=10
+DAILY GO-GUARD weekly=10 monthly=10
+DAILY RUNNER exit=0
+DAILY RUNS 4
+DAILY END 2026-12-07T06:40:13+07:00
+OPENCODE_HOME CLEANUP stopped=0 path=/tmp/opencode/daily-publish-label-ss9sRn/repo/.tmp/opencode-host-daily-892210
+DAILY NOTIFY lending-desk-daily FAIL 2026-11-16 exit=1: publish: candidate construction failed log=reports/cron-daily.log model=pinned-run-model
+
+DAILY_PICK date=2026-11-16 model=pinned-run-model reason=untested last_test=none candidates=2 eligible=2 untested=1 new=yes
+publish: leak check unavailable
+DAILY FAIL publish: candidate construction failed
+: expected 1 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 1
+
+ ❯ schedule-tests/daily-publish-label.test.ts:315:88
+    313|     writeFileSync(f.queue, `${PINNED}\n`);
+    314|     const r = runJob(f, { env: { SELECTOR_QUEUE: f.queue } });
+    315|     expect(r.status, `${D19}: the pinned night must exit 0\n${r.stdout…
+       |                                                                                        ^
+    316|     const subjects = publishSubjects(f);
+    317|     expect(subjects.length, `${D10}: the pinned night must make one pu…
+ ❯ schedule-tests/daily-publish-label.test.ts:66:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  schedule-tests/daily-publish-label.test.ts > publish label from the run models > L2 a D27 day with two models: each publish names only the model of its own publish range
+AssertionError: D27 catch-up loop: the catch-up night must exit 0
+DAILY START 2026-12-07T06:40:14+07:00
+DAILY OPENCODE_HOME /tmp/opencode/daily-publish-label-wOrGt5/repo/.tmp/opencode-host-daily-893435
+DAILY CATCHUP local=2026-11-16 run_day=no board=0 due=10
+DAILY HEAVY skipped: test
+DAILY GO-GUARD weekly=10 monthly=10
+DAILY GO-GUARD weekly=10 monthly=10
+DAILY GO-GUARD weekly=10 monthly=10
+DAILY GO-GUARD weekly=10 monthly=10
+DAILY RUNNER exit=0
+DAILY RUNS 4
+DAILY END 2026-12-07T06:40:16+07:00
+OPENCODE_HOME CLEANUP stopped=0 path=/tmp/opencode/daily-publish-label-wOrGt5/repo/.tmp/opencode-host-daily-893435
+DAILY NOTIFY lending-desk-daily FAIL 2026-11-16 exit=1: publish: candidate construction failed log=reports/cron-daily.log model=alpha-model
+
+DAILY_PICK date=2026-11-16 model=alpha-model reason=untested last_test=none candidates=2 eligible=2 untested=1 new=yes
+publish: leak check unavailable
+DAILY FAIL publish: candidate construction failed
+: expected 1 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 1
+
+ ❯ schedule-tests/daily-publish-label.test.ts:330:90
+    328|     writeFileSync(f.queue, `${ALPHA}\n${BETA}\n`);
+    329|     const r = runJob(f, { env: { SELECTOR_QUEUE: f.queue } });
+    330|     expect(r.status, `${D27}: the catch-up night must exit 0\n${r.stdo…
+       |                                                                                          ^
+    331|     expect(lines(r, "DAILY PUBLISH ").length, `${D27}: each model must…
+    332|     const subjects = publishSubjects(f);
+ ❯ schedule-tests/daily-publish-label.test.ts:66:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  schedule-tests/daily-publish-label.test.ts > publish label from the run models > L3 a zero-run guard stop keeps the D15 message
+AssertionError: D19 exit codes: the guard stop must exit 3
+DAILY START 2026-12-07T06:40:17+07:00
+DAILY OPENCODE_HOME /tmp/opencode/daily-publish-label-ZnhQX2/repo/.tmp/opencode-host-daily-894852
+DAILY CATCHUP local=2026-11-16 run_day=no board=1 due=10
+DAILY HEAVY skipped: test
+DAILY SKIP go-guard: weekly used 81 percent
+DAILY RUNNER exit=0
+DAILY RUNS 0
+DAILY END 2026-12-07T06:40:18+07:00
+OPENCODE_HOME CLEANUP stopped=0 path=/tmp/opencode/daily-publish-label-ZnhQX2/repo/.tmp/opencode-host-daily-894852
+DAILY NOTIFY lending-desk-daily FAIL 2026-11-16 exit=1: publish: candidate construction failed log=reports/cron-daily.log model=guard-model
+
+DAILY_PICK date=2026-11-16 model=guard-model reason=untested last_test=none candidates=2 eligible=2 untested=1 new=yes
+publish: leak check unavailable
+DAILY FAIL publish: candidate construction failed
+: expected 1 to be 3 // Object.is equality
+
+- Expected
++ Received
+
+- 3
++ 1
+
+ ❯ schedule-tests/daily-publish-label.test.ts:355:86
+    353|     }, null, 2) + "\n");
+    354|     const r = runJob(f, { env: { SELECTOR_QUEUE: f.queue } });
+    355|     expect(r.status, `${D19}: the guard stop must exit 3\n${r.stdout}\…
+       |                                                                                      ^
+    356|     expect(lines(r, "DAILY SKIP go-guard:"), `${D15}: the job must pri…
+    357|       .toEqual(["DAILY SKIP go-guard: weekly used 81 percent"]);
+ ❯ schedule-tests/daily-publish-label.test.ts:66:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  schedule-tests/daily-publish-label.test.ts > publish label from the run models > L4 a resume keeps the resume reason and the excluded body lines
+AssertionError: D19 exit codes: the resumed night must exit 0
+DAILY START 2026-12-07T06:40:19+07:00
+DAILY OPENCODE_HOME /tmp/opencode/daily-publish-label-p7yy3M/repo/.tmp/opencode-host-daily-895876
+DAILY CATCHUP local=2026-11-16 run_day=no board=0 due=10
+DAILY HEAVY skipped: test
+DAILY GO-GUARD weekly=10 monthly=10
+DAILY GO-GUARD weekly=10 monthly=10
+DAILY GO-GUARD weekly=10 monthly=10
+DAILY GO-GUARD weekly=10 monthly=10
+DAILY RUNNER exit=0
+DAILY RUNS 4
+DAILY END 2026-12-07T06:40:21+07:00
+OPENCODE_HOME CLEANUP stopped=0 path=/tmp/opencode/daily-publish-label-p7yy3M/repo/.tmp/opencode-host-daily-895876
+DAILY NOTIFY lending-desk-daily FAIL 2026-11-16 exit=1: publish: candidate construction failed log=reports/cron-daily.log model=resume-model
+
+DAILY_PICK date=2026-11-16 model=resume-model reason=resume
+publish: leak check unavailable
+DAILY FAIL publish: candidate construction failed
+: expected 1 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 1
+
+ ❯ schedule-tests/daily-publish-label.test.ts:374:89
+    372|     writeFileSync(f.served, `opencode-go/${RESUME}\n`);
+    373|     const r = runJob(f, { env: { BENCH_DAILY_SELECT: "" } });
+    374|     expect(r.status, `${D19}: the resumed night must exit 0\n${r.stdou…
+       |                                                                                         ^
+    375|     const subjects = publishSubjects(f);
+    376|     expect(subjects.length, `${D10}: the resumed night must publish on…
+ ❯ schedule-tests/daily-publish-label.test.ts:66:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+ FAIL  schedule-tests/daily-publish-label.test.ts > publish label from the run models > L5 a pinned publish on a record with published entries of other models names only the pinned model
+AssertionError: D19 exit codes: the pinned publish must exit 0
+DAILY START 2026-12-07T06:40:22+07:00
+DAILY OPENCODE_HOME /tmp/opencode/daily-publish-label-UFU8dy/repo/.tmp/opencode-host-daily-897830
+DAILY CATCHUP local=2026-11-16 run_day=no board=0 due=10
+DAILY HEAVY skipped: test
+DAILY GO-GUARD weekly=10 monthly=10
+DAILY GO-GUARD weekly=10 monthly=10
+DAILY GO-GUARD weekly=10 monthly=10
+DAILY GO-GUARD weekly=10 monthly=10
+DAILY RUNNER exit=0
+DAILY RUNS 4
+DAILY END 2026-12-07T06:40:24+07:00
+OPENCODE_HOME CLEANUP stopped=0 path=/tmp/opencode/daily-publish-label-UFU8dy/repo/.tmp/opencode-host-daily-897830
+DAILY NOTIFY lending-desk-daily FAIL 2026-11-16 exit=1: publish: candidate construction failed log=reports/cron-daily.log model=pinned-run-model
+
+DAILY_PICK date=2026-11-16 model=pinned-run-model reason=untested last_test=none candidates=2 eligible=2 untested=1 new=yes
+publish: leak check unavailable
+DAILY FAIL publish: candidate construction failed
+: expected 1 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 1
+
+ ❯ schedule-tests/daily-publish-label.test.ts:410:90
+    408|     writeFileSync(f.queue, `${PINNED}\n`);
+    409|     const r = runJob(f, { env: { SELECTOR_QUEUE: f.queue } });
+    410|     expect(r.status, `${D19}: the pinned publish must exit 0\n${r.stdo…
+       |                                                                                          ^
+    411|     const subjects = publishSubjects(f);
+    412|     expect(subjects.length, `${D10}: the pinned night must make one pu…
+ ❯ schedule-tests/daily-publish-label.test.ts:66:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  5 failed (5)
+   Start at  06:40:11
+   Duration  14.17s (tests 100%)
+
+JSON report written to /tmp/be-strategy/res-daily-publish-label.json
+EXIT_CODE=1

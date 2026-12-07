@@ -1,0 +1,510 @@
+
+ RUN  v5.1.2 /home/daniebo/Desktop/lending-desk-bench/harness
+
+ ✓ model-guide-tests/review-run.test.ts (134 tests) 182622ms
+   ✓ P4 R1 the pass shape of the review runner (3)
+     ✓ R1 calls the fake once for each diff, stores one raw output per diff in the private folder, and writes one pass record 1674ms
+     ✓ R2 calls the model with run --standalone --format json --model <route> 1193ms
+     ✓ R3 writes a job config that denies read, edit, bash, webfetch, websearch, question, subagent, and skill 1174ms
+   ✓ P4 R5 the quota start rule of a non-Go source (1)
+     ✓ R5 starts no pass at a window of 70 % and starts the pass at 69.9 % 1976ms
+   ✓ P4 R6 the quota stop rule of a non-Go source (2)
+     ✓ R6 stops the pass at 80 % and leaves the pass open with the two stored outputs 1624ms
+     ✓ R6 runs the pass to the end at 79 % 1678ms
+   ✓ P4 the Go plan thresholds of the review runner (task 4.13g) (3)
+     ✓ G1 the pass starts on a Go route at week 97 % with a low 5h and refuses at week 100 % 2054ms
+     ✓ G2 the pass stops before the next diff at the Go thresholds but not at 80 % 3258ms
+     ✓ G4 the pass starts with the real window set at weekly 97 % and refuses at weekly 100 % 1968ms
+   ✓ P4 R7 the transient retry (2)
+     ✓ R7 retries a transport error twice and completes the pass 1274ms
+     ✓ R7 leaves the pass open after three transport errors 1272ms
+   ✓ P4 R9 the value scan (1)
+     ✓ R9 deletes a raw output that holds a credential value and stops the pass 1156ms
+   ✓ P4 R10 the large raw output (2)
+     ✓ R10 stores a 2 MiB raw output whole on the isolated path 1167ms
+     ✓ R10 finds a credential value in the last 1000 bytes of a 2 MiB raw output 1158ms
+   ✓ P4 R11 the region rule (1)
+     ✓ R11 marks a Go route with the region error as region-blocked 1146ms
+   ✓ P4 R12 the trap of the job folder (1)
+     ✓ R12 stops the fake child, removes the job folder, and leaves no fake process 3222ms
+   ✓ P4 R13 the no write rule (1)
+     ✓ R13 writes no file in the temp repo and no file under docs 1641ms
+   ✓ P4 R14 the call timeout (1)
+     ✓ R14 ends the call at MG_CALL_TIMEOUT_S 3259ms
+   ✓ P4 the fake binary of every spawn (1)
+     ✓ resolves the opencode of the spawn to the fake and leaves no fake process 1217ms
+   ✓ P4 the check 4.9 fixes F1 and F2 (2)
+     ✓ F1 a route with no quota source runs at most one pass per night, and the second run refuses before any call 1781ms
+     ✓ F2 a stopped quota read before the pass leaves the pass open with no call 337ms
+   ✓ P4 probe mode, the token log, and routes.json (task 4.9a) (11)
+     ✓ P1 the probe calls the first control diff once, prints reachable, and writes a probe record with the tokens 1148ms
+     ✓ P2 the probe prints unreachable with the error line and exits 3 1251ms
+     ✓ P3 the probe prints region-blocked with the D22 error line and exits 3 1156ms
+     ✓ P5 the probe takes the lock of the route, the set, and the date 1657ms
+     ✓ P6 the probe obeys the 70 % quota rule of a non-Go source and makes no call 320ms
+     ✓ P7 the probe runs the credential scan and stores no value 1083ms
+     ✓ G3 the probe starts on a Go route at week 97 % and refuses at week 100 % 1432ms
+     ✓ T1 the pass record holds the token sums and each diff entry holds its own tokens 1783ms
+     ✓ T2 a call with no token field adds 0 and sets tokens_complete false 1712ms
+   ✓ P4 the seeded diffs of the set (task 4.9c) (4)
+     ✓ S1 the pass sends the seeded copy of every diff to the model and no source-only text 1725ms
+     ✓ S2 a diff that is only in src/ gets no call and no entry in the pass record 1176ms
+     ✓ S4 the probe uses the control diff of diffs/ and its call holds the seeded copy 1076ms
+   ✓ P4 the message line of the prompt (task 4.9e) (4)
+     ✓ M1 the pass call holds the prompt, the message line, and the seeded diff in that order 1641ms
+     ✓ M2 the probe call holds the prompt, the message line, and the seeded diff in that order 1054ms
+   ✓ P4 the message file checks (task 4.13e) (6)
+     ✓ P2b the probe makes exactly 3 calls on a persistent transport error (guard: holds at HEAD) 1274ms
+   ✓ P4 the daemon guard of the review runner (task 4.13o) (3)
+     ✓ D1 the pass stops the daemon child, writes the INFRA line to stderr and the pass record, and leaves the decoy alive 1190ms
+     ✓ D3 a daemon that ignores SIGTERM is KILLed after the guard 6212ms
+     ✓ D4 a process whose HOME or cwd resolves outside the job root survives, and the sibling folder survives 660ms
+   ✓ P4 the daemon guard of the probe (task 4.13o) (1)
+     ✓ D2 the probe stops the daemon child and records the INFRA line and field 1045ms
+   ✓ P4 the seed HOME of the review runner (task 4.13o) (7)
+     ✓ S1 the seed export uses the real HOME with the exact exempt form, timeout 60, and a cwd outside the runner cwd 1336ms
+     ✓ S2 the seed succeeds when the fake real-HOME store holds the provider entry 1363ms
+     ✓ S3 the import call has the job HOME and --standalone 1367ms
+     ✓ S4 the scan-values export reads the job store 1366ms
+     ✓ S5 exactly one real-HOME call, the exempt seed export 1357ms
+     ✓ R1 an empty shared store refuses the pass with exit 2, one line, no call, and no record 1001ms
+     ✓ S6 the seed export cwd sits outside any git repo when TMPDIR points inside one 1370ms
+   ✓ P4 the real step_finish token event (task 4.13w, Review A 2fdb8f8) (3)
+     ✓ W1 the pass record holds the summed tokens of the real step_finish events 1703ms
+     ✓ W2 the probe record holds the tokens of the real step_finish event 1018ms
+     ✓ W3 a pass that mixes the old shape and the real shape sums both 1450ms
+   ✓ P4 task 4.13y error-line scan, strict tokens, stdout error events (Review B ff4e009 N16 N17 N18 N20, Review C N3) (13)
+     ✓ Y1 a key on the first stderr line of a failed probe call never reaches stdout or the probe record 1244ms
+     ✓ Y2 a key on the stderr line of a region probe call never reaches stdout or the probe record 1026ms
+     ✓ Y3 a key on the stderr line of a region-blocked pass never reaches the pass record 1101ms
+     ✓ Y4 a hostile token number is not counted and sets tokens_complete false 1523ms
+     ✓ Y5 two events of one call add the valid numbers only and set tokens_complete false 1502ms
+     ✓ Y6 a single hostile field keeps the valid fields of the call and sets tokens_complete false 1313ms
+     ✓ Y7 a step_finish event with no tokens field marks the call incomplete 1426ms
+     ✓ Y8 guard: a non-number token field sets tokens_complete false 1223ms
+     ✓ Y9 guard: the sums add several step_finish events of one call 1291ms
+     ✓ Y10 a hostile number keeps the record valid JSON and sets tokens_complete false 1220ms
+     ✓ Y11 a region error event on stdout gives the region-blocked state 1291ms
+     ✓ Y12 a key in a stdout error event never reaches the pass record 1279ms
+     ✓ Y13 a region error event on stdout gives the region-blocked probe state 1186ms
+   ✓ P4 task 4.13aa failed scan and decoded-text scan (Review B f26965d N22 N23 N25, Review A NA2, Review C N1) (5)
+     ✓ AA1 a failed value scan prints the fixed text on a failed probe instead of the raw line 1304ms
+     ✓ AA2 a failed value scan stores the fixed text in a region-blocked pass record 1213ms
+     ✓ AA3 a key with a quote, a backslash, and a tab never reaches the probe line or record 1420ms
+     ✓ AA4 guard: a key in a stdout error event of a probe never reaches the probe line or record 1406ms
+     ✓ AA5 a region error event with an escaped key never reaches the pass record 1303ms
+   ✓ P4b task 4.15 backlog (Review B c0a26d7, Review A F1/F2) (10)
+     ✓ N9 stop_daemons logs no INFRA line when the start time changed 14526ms
+     ✓ N27 a token sum above 2^53 clears tokens_complete 1162ms
+     ✓ N28 a probe that fails once then succeeds stores no error line 1103ms
+     ✓ N31 a failed scan prints a distinct text on a failed probe 1136ms
+     ✓ N31 a failed scan stores a distinct text in a region-blocked pass record 1156ms
+     ✓ N30/F1 a key in a probe region stdout error event never reaches the record 1105ms
+   ✓ P4b row 4.15 r6: the runner carries the seed reason (1)
+     ✓ R-SR1 an empty shared store refuses the pass and names the no-entry reason 1020ms
+   ✓ P4b row 4.15 r7: the N26 and G2 runner paths (3)
+     ✓ N26 a 300 KB error line gives a record and exit 0 with a bounded line 1635ms
+   ✓ P4b row 4.16 the live-server path of the review runner (12)
+     ✓ L1 a pilot pass creates one session with the job root and the route provider, model, and variant 956ms
+     ✓ L2 a project config missing one deny refuses with exit 2 before any session create 524ms
+     ✓ L3 a pilot pass makes no auth export, no auth import, and no seed call 933ms
+     ✓ L3 a pilot probe makes no auth export, no auth import, and no seed call 835ms
+     ✓ L4 the runner reads the answer text and native token fields of the assistant message 963ms
+     ✓ L5 a message send past MG_CALL_TIMEOUT_S stops the call and writes no pass record 1754ms
+     ✓ L6 a probe retries a transport error up to 3 calls and reports unreachable 1120ms
+     ✓ L6 a probe that fails once and then succeeds reports reachable with no error line 930ms
+     ✓ L7 a pilot pass, probe, and judge path make no DELETE request 893ms
+     ✓ L8 a known key shape in a message part is refused and no value-list seam is called 874ms
+     ✓ L9 the quota rules stay: wait makes no live call, ready makes one session 1403ms
+     ✓ L10 the probe prints the state line and keeps the exit codes on the live path 871ms
+   ✓ P4b row 4.16r3 the real API contract of the review runner (12)
+     ✓ F12 a session whose returned location is not the job root is refused before the pass 745ms
+     ✓ F13 a queued answer that completes later passes and a partial answer at the deadline does not 7788ms
+     ✓ F15 a pilot route with no base uses the default loopback base and never the isolated seed 634ms
+     ✓ F15 the Claude Agent route uses the live-server path and the Claude quota source 805ms
+     ✓ F15 the Hungerg route uses the live-server path and never the isolated seed 853ms
+     ✓ F16 a failed message GET leaves the pass not complete 1049ms
+     ✓ F16 a failed message GET makes the probe unreachable 1018ms
+     ✓ F17 a native region error on a Go probe is region-blocked, not reachable 816ms
+     ✓ F19 L2 a missing config is refused, an unreadable config is refused, and no session is created 1067ms
+     ✓ F19 L5 a send timeout prints the exact fixed text and exits 2 1715ms
+     ✓ F19 L7 a pilot probe makes no DELETE request 723ms
+   ✓ P4b row 4.16r4 deadline, unset base, and newest answer (6)
+     ✓ F13 a queued answer that completes at 11 s is accepted inside a 30 s deadline 13149ms
+     ✓ F13 a completion after the deadline is refused with the timeout text 2898ms
+     ✓ F13 an empty probe answer is not reachable 7004ms
+     ✓ F20 the newest terminal answer wins and current-call tokens are summed 873ms
+     ✓ F20 an older partial answer does not hide a newer final answer 889ms
+   ✓ P4b row 4.16r6 deadline expiry and newest partial in the review runner (2)
+     ✓ F13 an answer due at 1.5 s is refused under a 1 s deadline, with no request after expiry 2764ms
+     ✓ F20 a newest partial answer blocks an older completed answer 646ms
+ ✓ model-guide-tests/leak-check.test.ts (22 tests) 2803ms
+ ✓ model-guide-tests/review-set.test.ts (18 tests) 2637ms
+   ✓ S2 the plant refusals (8)
+     ✓ S2 rejects a D7 key plant without new_lines, file, or witness, or with a bad severity 448ms
+ ❯ model-guide-tests/real-work.test.ts (16 tests | 16 failed) 8273ms
+   ❯ DS4 to DS13: the page built from the page B fixture (11)
+     × DS4: a route note strips at the first space-paren, so keys stay whole and the footer route count is 36 512ms
+     × DS5: the producer merge weights the first-round rate by accepted and the averages by their own denominators 489ms
+     × DS6: a null cell leaves the average denominator, an empty average shows a dash, and a zero-task row has no row 507ms
+     × DS7: the checker merge sums decided, not runs 534ms
+     × DS8: the minimum is 5 tasks or runs, and a row with 5 tasks and no rate sits in Too few tasks 503ms
+     × DS9: the producer rank orders by accept %, then lower rework, then more tasks 498ms
+     × DS10: the checker rank orders by AA net score with not-rated rows last, then findings per run, more runs, and the model key, and the route unknown never shows 501ms
+     × DS11: the AA net score uses byEffort of the busiest variant, an alias, and the -free suffix 493ms
+     × DS12: the marks not-for-verdicts and not-allowed sit on the model rows as attributes 505ms
+     × DS13: each of the ten top lines starts with its role label and a colon, in the given order 539ms
+     × DS25: a gate pick follows the checker rank order, so a 100 % pass row with a lower net score does not pick 520ms
+   ❯ DS26 the footer row count and the zero net gate (task 4.13e) (2)
+     × DS26: the footer row count equals the outcomes array length, even with a malformed row 489ms
+     × DS26: a net score of 0 carries the verdict mark and gives no pick (guard: holds at HEAD) 527ms
+   ❯ DS17: plain names and the routes of a row (2)
+     × DS17: two providers with one plain name stay two rows, the default table has no Routes column, and the routes sit in More columns 506ms
+     × DS17: a key in model-names.json shows its plain name and an unnamed key drops the plan prefix 490ms
+   ❯ RA-4: the checker More columns Roles cell (1)
+     × RA-4: the Roles cell lists a gate role that is not in GATE_ROLES 644ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 16 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  model-guide-tests/real-work.test.ts > DS4 to DS13: the page built from the page B fixture > DS4: a route note strips at the first space-paren, so keys stay whole and the footer route count is 36
+AssertionError: missing /tmp/pg-green/model-guide-real-work-repo-base-Ojoims/.tmp/model-guide-preview/real-work.html: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ buildPage model-guide-tests/real-work.test.ts:167:47
+    165|   expect(result.status, `${result.stdout}\n${result.stderr}`).toBe(0);
+    166|   const file = join(previewFolder(root), "real-work.html");
+    167|   expect(existsSync(file), `missing ${file}`).toBe(true);
+       |                                               ^
+    168|   return readFileSync(file, "utf8");
+    169| }
+ ❯ basePage model-guide-tests/real-work.test.ts:174:31
+ ❯ model-guide-tests/real-work.test.ts:369:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/16]⎯
+
+ FAIL  model-guide-tests/real-work.test.ts > DS4 to DS13: the page built from the page B fixture > DS5: the producer merge weights the first-round rate by accepted and the averages by their own denominators
+AssertionError: missing /tmp/pg-green/model-guide-real-work-repo-base-I8lpqS/.tmp/model-guide-preview/real-work.html: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ buildPage model-guide-tests/real-work.test.ts:167:47
+    165|   expect(result.status, `${result.stdout}\n${result.stderr}`).toBe(0);
+    166|   const file = join(previewFolder(root), "real-work.html");
+    167|   expect(existsSync(file), `missing ${file}`).toBe(true);
+       |                                               ^
+    168|   return readFileSync(file, "utf8");
+    169| }
+ ❯ basePage model-guide-tests/real-work.test.ts:174:31
+ ❯ model-guide-tests/real-work.test.ts:383:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/16]⎯
+
+ FAIL  model-guide-tests/real-work.test.ts > DS4 to DS13: the page built from the page B fixture > DS6: a null cell leaves the average denominator, an empty average shows a dash, and a zero-task row has no row
+AssertionError: missing /tmp/pg-green/model-guide-real-work-repo-base-gjinYr/.tmp/model-guide-preview/real-work.html: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ buildPage model-guide-tests/real-work.test.ts:167:47
+    165|   expect(result.status, `${result.stdout}\n${result.stderr}`).toBe(0);
+    166|   const file = join(previewFolder(root), "real-work.html");
+    167|   expect(existsSync(file), `missing ${file}`).toBe(true);
+       |                                               ^
+    168|   return readFileSync(file, "utf8");
+    169| }
+ ❯ basePage model-guide-tests/real-work.test.ts:174:31
+ ❯ model-guide-tests/real-work.test.ts:394:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/16]⎯
+
+ FAIL  model-guide-tests/real-work.test.ts > DS4 to DS13: the page built from the page B fixture > DS7: the checker merge sums decided, not runs
+AssertionError: missing /tmp/pg-green/model-guide-real-work-repo-base-p6DOQg/.tmp/model-guide-preview/real-work.html: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ buildPage model-guide-tests/real-work.test.ts:167:47
+    165|   expect(result.status, `${result.stdout}\n${result.stderr}`).toBe(0);
+    166|   const file = join(previewFolder(root), "real-work.html");
+    167|   expect(existsSync(file), `missing ${file}`).toBe(true);
+       |                                               ^
+    168|   return readFileSync(file, "utf8");
+    169| }
+ ❯ basePage model-guide-tests/real-work.test.ts:174:31
+ ❯ model-guide-tests/real-work.test.ts:407:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/16]⎯
+
+ FAIL  model-guide-tests/real-work.test.ts > DS4 to DS13: the page built from the page B fixture > DS8: the minimum is 5 tasks or runs, and a row with 5 tasks and no rate sits in Too few tasks
+AssertionError: missing /tmp/pg-green/model-guide-real-work-repo-base-MrfNGp/.tmp/model-guide-preview/real-work.html: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ buildPage model-guide-tests/real-work.test.ts:167:47
+    165|   expect(result.status, `${result.stdout}\n${result.stderr}`).toBe(0);
+    166|   const file = join(previewFolder(root), "real-work.html");
+    167|   expect(existsSync(file), `missing ${file}`).toBe(true);
+       |                                               ^
+    168|   return readFileSync(file, "utf8");
+    169| }
+ ❯ basePage model-guide-tests/real-work.test.ts:174:31
+ ❯ model-guide-tests/real-work.test.ts:430:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/16]⎯
+
+ FAIL  model-guide-tests/real-work.test.ts > DS4 to DS13: the page built from the page B fixture > DS9: the producer rank orders by accept %, then lower rework, then more tasks
+AssertionError: missing /tmp/pg-green/model-guide-real-work-repo-base-5lU097/.tmp/model-guide-preview/real-work.html: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ buildPage model-guide-tests/real-work.test.ts:167:47
+    165|   expect(result.status, `${result.stdout}\n${result.stderr}`).toBe(0);
+    166|   const file = join(previewFolder(root), "real-work.html");
+    167|   expect(existsSync(file), `missing ${file}`).toBe(true);
+       |                                               ^
+    168|   return readFileSync(file, "utf8");
+    169| }
+ ❯ basePage model-guide-tests/real-work.test.ts:174:31
+ ❯ model-guide-tests/real-work.test.ts:447:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/16]⎯
+
+ FAIL  model-guide-tests/real-work.test.ts > DS4 to DS13: the page built from the page B fixture > DS10: the checker rank orders by AA net score with not-rated rows last, then findings per run, more runs, and the model key, and the route unknown never shows
+AssertionError: missing /tmp/pg-green/model-guide-real-work-repo-base-7AK1Oo/.tmp/model-guide-preview/real-work.html: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ buildPage model-guide-tests/real-work.test.ts:167:47
+    165|   expect(result.status, `${result.stdout}\n${result.stderr}`).toBe(0);
+    166|   const file = join(previewFolder(root), "real-work.html");
+    167|   expect(existsSync(file), `missing ${file}`).toBe(true);
+       |                                               ^
+    168|   return readFileSync(file, "utf8");
+    169| }
+ ❯ basePage model-guide-tests/real-work.test.ts:174:31
+ ❯ model-guide-tests/real-work.test.ts:468:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/16]⎯
+
+ FAIL  model-guide-tests/real-work.test.ts > DS4 to DS13: the page built from the page B fixture > DS11: the AA net score uses byEffort of the busiest variant, an alias, and the -free suffix
+AssertionError: missing /tmp/pg-green/model-guide-real-work-repo-base-K85aeq/.tmp/model-guide-preview/real-work.html: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ buildPage model-guide-tests/real-work.test.ts:167:47
+    165|   expect(result.status, `${result.stdout}\n${result.stderr}`).toBe(0);
+    166|   const file = join(previewFolder(root), "real-work.html");
+    167|   expect(existsSync(file), `missing ${file}`).toBe(true);
+       |                                               ^
+    168|   return readFileSync(file, "utf8");
+    169| }
+ ❯ basePage model-guide-tests/real-work.test.ts:174:31
+ ❯ model-guide-tests/real-work.test.ts:504:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/16]⎯
+
+ FAIL  model-guide-tests/real-work.test.ts > DS4 to DS13: the page built from the page B fixture > DS12: the marks not-for-verdicts and not-allowed sit on the model rows as attributes
+AssertionError: missing /tmp/pg-green/model-guide-real-work-repo-base-W0R6iV/.tmp/model-guide-preview/real-work.html: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ buildPage model-guide-tests/real-work.test.ts:167:47
+    165|   expect(result.status, `${result.stdout}\n${result.stderr}`).toBe(0);
+    166|   const file = join(previewFolder(root), "real-work.html");
+    167|   expect(existsSync(file), `missing ${file}`).toBe(true);
+       |                                               ^
+    168|   return readFileSync(file, "utf8");
+    169| }
+ ❯ basePage model-guide-tests/real-work.test.ts:174:31
+ ❯ model-guide-tests/real-work.test.ts:541:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/16]⎯
+
+ FAIL  model-guide-tests/real-work.test.ts > DS4 to DS13: the page built from the page B fixture > DS13: each of the ten top lines starts with its role label and a colon, in the given order
+AssertionError: missing /tmp/pg-green/model-guide-real-work-repo-base-T2y6h6/.tmp/model-guide-preview/real-work.html: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ buildPage model-guide-tests/real-work.test.ts:167:47
+    165|   expect(result.status, `${result.stdout}\n${result.stderr}`).toBe(0);
+    166|   const file = join(previewFolder(root), "real-work.html");
+    167|   expect(existsSync(file), `missing ${file}`).toBe(true);
+       |                                               ^
+    168|   return readFileSync(file, "utf8");
+    169| }
+ ❯ basePage model-guide-tests/real-work.test.ts:174:31
+ ❯ model-guide-tests/real-work.test.ts:582:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/16]⎯
+
+ FAIL  model-guide-tests/real-work.test.ts > DS4 to DS13: the page built from the page B fixture > DS25: a gate pick follows the checker rank order, so a 100 % pass row with a lower net score does not pick
+AssertionError: missing /tmp/pg-green/model-guide-real-work-repo-base-pNL3Jc/.tmp/model-guide-preview/real-work.html: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ buildPage model-guide-tests/real-work.test.ts:167:47
+    165|   expect(result.status, `${result.stdout}\n${result.stderr}`).toBe(0);
+    166|   const file = join(previewFolder(root), "real-work.html");
+    167|   expect(existsSync(file), `missing ${file}`).toBe(true);
+       |                                               ^
+    168|   return readFileSync(file, "utf8");
+    169| }
+ ❯ basePage model-guide-tests/real-work.test.ts:174:31
+ ❯ model-guide-tests/real-work.test.ts:634:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/16]⎯
+
+ FAIL  model-guide-tests/real-work.test.ts > DS26 the footer row count and the zero net gate (task 4.13e) > DS26: the footer row count equals the outcomes array length, even with a malformed row
+AssertionError: missing /tmp/pg-green/model-guide-real-work-repo-row-count-ATTNka/.tmp/model-guide-preview/real-work.html: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ buildPage model-guide-tests/real-work.test.ts:167:47
+    165|   expect(result.status, `${result.stdout}\n${result.stderr}`).toBe(0);
+    166|   const file = join(previewFolder(root), "real-work.html");
+    167|   expect(existsSync(file), `missing ${file}`).toBe(true);
+       |                                               ^
+    168|   return readFileSync(file, "utf8");
+    169| }
+ ❯ model-guide-tests/real-work.test.ts:668:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/16]⎯
+
+ FAIL  model-guide-tests/real-work.test.ts > DS26 the footer row count and the zero net gate (task 4.13e) > DS26: a net score of 0 carries the verdict mark and gives no pick (guard: holds at HEAD)
+AssertionError: missing /tmp/pg-green/model-guide-real-work-repo-net-zero-Sx9S92/.tmp/model-guide-preview/real-work.html: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ buildPage model-guide-tests/real-work.test.ts:167:47
+    165|   expect(result.status, `${result.stdout}\n${result.stderr}`).toBe(0);
+    166|   const file = join(previewFolder(root), "real-work.html");
+    167|   expect(existsSync(file), `missing ${file}`).toBe(true);
+       |                                               ^
+    168|   return readFileSync(file, "utf8");
+    169| }
+ ❯ model-guide-tests/real-work.test.ts:693:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/16]⎯
+
+ FAIL  model-guide-tests/real-work.test.ts > DS17: plain names and the routes of a row > DS17: two providers with one plain name stay two rows, the default table has no Routes column, and the routes sit in More columns
+AssertionError: missing /tmp/pg-green/model-guide-real-work-repo-base-GuCmnb/.tmp/model-guide-preview/real-work.html: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ buildPage model-guide-tests/real-work.test.ts:167:47
+    165|   expect(result.status, `${result.stdout}\n${result.stderr}`).toBe(0);
+    166|   const file = join(previewFolder(root), "real-work.html");
+    167|   expect(existsSync(file), `missing ${file}`).toBe(true);
+       |                                               ^
+    168|   return readFileSync(file, "utf8");
+    169| }
+ ❯ basePage model-guide-tests/real-work.test.ts:174:31
+ ❯ model-guide-tests/real-work.test.ts:712:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/16]⎯
+
+ FAIL  model-guide-tests/real-work.test.ts > DS17: plain names and the routes of a row > DS17: a key in model-names.json shows its plain name and an unnamed key drops the plan prefix
+AssertionError: missing /tmp/pg-green/model-guide-real-work-repo-names-8LbSo3/.tmp/model-guide-preview/real-work.html: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ buildPage model-guide-tests/real-work.test.ts:167:47
+    165|   expect(result.status, `${result.stdout}\n${result.stderr}`).toBe(0);
+    166|   const file = join(previewFolder(root), "real-work.html");
+    167|   expect(existsSync(file), `missing ${file}`).toBe(true);
+       |                                               ^
+    168|   return readFileSync(file, "utf8");
+    169| }
+ ❯ namedKeyPage model-guide-tests/real-work.test.ts:182:18
+ ❯ model-guide-tests/real-work.test.ts:737:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/16]⎯
+
+ FAIL  model-guide-tests/real-work.test.ts > RA-4: the checker More columns Roles cell > RA-4: the Roles cell lists a gate role that is not in GATE_ROLES
+AssertionError: missing /tmp/pg-green/model-guide-real-work-repo-base-k6EkR0/.tmp/model-guide-preview/real-work.html: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ buildPage model-guide-tests/real-work.test.ts:167:47
+    165|   expect(result.status, `${result.stdout}\n${result.stderr}`).toBe(0);
+    166|   const file = join(previewFolder(root), "real-work.html");
+    167|   expect(existsSync(file), `missing ${file}`).toBe(true);
+       |                                               ^
+    168|   return readFileSync(file, "utf8");
+    169| }
+ ❯ basePage model-guide-tests/real-work.test.ts:174:31
+ ❯ model-guide-tests/real-work.test.ts:756:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/16]⎯
+
+
+ Test Files  1 failed | 3 passed (4)
+      Tests  16 failed | 174 passed (190)
+   Start at  06:59:31
+   Duration  196.77s (tests 100%)
+
+JSON report written to /tmp/be-strategy/res-model-guide-guards.json
+EXIT_CODE=1

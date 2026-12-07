@@ -1,0 +1,79 @@
+
+ RUN  v5.1.2 /home/daniebo/Desktop/lending-desk-bench/harness
+
+stdout | schedule-tests/publish-allow-list.test.ts > publish allow-list > A1 the allow check accepts the bugfix data and a new model page
+=== A1 the allow check accepts the bugfix data and a new model page ===
+
+stdout | schedule-tests/publish-allow-list.test.ts > publish allow-list > A2 the allow check rejects a path outside the site (guard)
+=== A2 the allow check rejects a path outside the site (guard) ===
+
+stdout | schedule-tests/publish-allow-list.test.ts > publish allow-list > A3 the allow check rejects a model page in a sub folder
+=== A3 the allow check rejects a model page in a sub folder ===
+
+stdout | schedule-tests/publish-allow-list.test.ts > publish allow-list > A4 the allow check rejects a model file that is not a page
+=== A4 the allow check rejects a model file that is not a page ===
+
+stdout | schedule-tests/publish-allow-list.test.ts > publish allow-list > A5 the allow check rejects a model page with an empty model id
+=== A5 the allow check rejects a model page with an empty model id ===
+
+stdout | schedule-tests/publish-allow-list.test.ts > publish allow-list > A6 the allow check rejects a path with a parent step
+=== A6 the allow check rejects a path with a parent step ===
+
+stdout | schedule-tests/publish-allow-list.test.ts > publish allow-list > A7 the allow check rejects a site page outside the allow-list (guard)
+=== A7 the allow check rejects a site page outside the allow-list (guard) ===
+
+stdout | schedule-tests/publish-allow-list.test.ts > publish allow-list > B1 the publish path set holds the bugfix data and the model pages, and drops the ingest paths
+=== B1 the publish path set holds the bugfix data and the model pages, and drops the ingest paths ===
+
+stdout | schedule-tests/publish-allow-list.test.ts > publish allow-list > B2 the publish path set holds the ingest paths when the ingest publishes
+=== B2 the publish path set holds the ingest paths when the ingest publishes ===
+
+stdout | schedule-tests/publish-allow-list.test.ts > publish allow-list > C1 a commit built from the publish path set of a new board model passes the allow check
+=== C1 a commit built from the publish path set of a new board model passes the allow check ===
+
+stdout | schedule-tests/publish-allow-list.test.ts > publish allow-list > D1 the static model index is absent from the publish path set
+=== D1 the static model index is absent from the publish path set ===
+
+stdout | schedule-tests/publish-allow-list.test.ts > publish allow-list > D2 the allow check rejects the static model index
+=== D2 the allow check rejects the static model index ===
+
+stdout | schedule-tests/publish-allow-list.test.ts > publish allow-list > D3 a stale model page is absent from the publish path set
+=== D3 a stale model page is absent from the publish path set ===
+
+stdout | schedule-tests/publish-allow-list.test.ts > publish allow-list > D4 a model page that only the remote has leaves the path set build and the allow check working
+=== D4 a model page that only the remote has leaves the path set build and the allow check working ===
+
+stdout | schedule-tests/publish-allow-list.test.ts > publish allow-list > D5 the allow check rejects a model page with a hidden name
+=== D5 the allow check rejects a model page with a hidden name ===
+
+stdout | schedule-tests/publish-allow-list.test.ts > publish allow-list > D6 the publish path set holds the page of a new board model and the page of a history model
+=== D6 the publish path set holds the page of a new board model and the page of a history model ===
+
+stdout | schedule-tests/publish-allow-list.test.ts
+PASS: A1 the allow check accepts the bugfix data and a new model page
+PASS: A2 the allow check rejects a path outside the site (guard)
+PASS: A3 the allow check rejects a model page in a sub folder
+PASS: A4 the allow check rejects a model file that is not a page
+PASS: A5 the allow check rejects a model page with an empty model id
+PASS: A6 the allow check rejects a path with a parent step
+PASS: A7 the allow check rejects a site page outside the allow-list (guard)
+PASS: B1 the publish path set holds the bugfix data and the model pages, and drops the ingest paths
+PASS: B2 the publish path set holds the ingest paths when the ingest publishes
+PASS: C1 a commit built from the publish path set of a new board model passes the allow check
+PASS: D1 the static model index is absent from the publish path set
+PASS: D2 the allow check rejects the static model index
+PASS: D3 a stale model page is absent from the publish path set
+PASS: D4 a model page that only the remote has leaves the path set build and the allow check working
+PASS: D5 the allow check rejects a model page with a hidden name
+PASS: D6 the publish path set holds the page of a new board model and the page of a history model
+=== Total: 16 checks (PASS=16, FAIL=0) ===
+
+ ✓ schedule-tests/publish-allow-list.test.ts (16 tests) 1351ms
+
+ Test Files  1 passed (1)
+      Tests  16 passed (16)
+   Start at  06:59:04
+   Duration  1.46s (tests 99%, import 1%, transform 1%)
+
+JSON report written to /tmp/be-strategy/res-publish-allow-list.json
+EXIT_CODE=0

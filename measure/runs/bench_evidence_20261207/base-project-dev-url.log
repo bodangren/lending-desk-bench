@@ -1,0 +1,3 @@
+cd harness && printf '%s\n' 'http://127.0.0.1:8765/index.html'
+http://127.0.0.1:8765/index.html
+EXIT_CODE=0

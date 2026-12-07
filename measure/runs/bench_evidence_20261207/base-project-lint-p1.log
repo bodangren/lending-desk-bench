@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    import ast,sys,glob,json,pathlib;net={'socket','ssl','requests','aiohttp','httpx','ftplib','smtplib','telnetlib','urllib.request','http.client','http.server','xmlrpc.client'};mods=lambda t:['.'*n.level+(n.module or '') for n in ast.walk(t) if isinstance(n,ast.ImportFrom)]+[n.module+'.'+a.name for n in ast.walk(t) if isinstance(n,ast.ImportFrom) and n.level==0 and n.module for a in n.names]+[a.name for n in ast.walk(t) if isinstance(n,ast.Import) for a in n.names];bad=[(p,m) for p in sys.argv[2:] for m in mods(ast.parse(pathlib.Path(p).read_text(encoding='utf-8'),filename=p)) if m.split('.')[0] not in sys.stdlib_module_names or m in net or m.split('.')[0] in net];fx=sorted(glob.glob(sys.argv[1]+'/**/*.json',recursive=True));[json.load(open(f,encoding='utf-8')) for f in fx];sys.exit('lint: '+str(bad)) if bad else sys.exit('lint: fewer than 12 evidence fixtures: '+str(len(fx))) if len(fx)<12 else None
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/pathlib/__init__.py", line 788, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/pathlib/__init__.py", line 772, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'export-evidence.py'
+EXIT_CODE=1

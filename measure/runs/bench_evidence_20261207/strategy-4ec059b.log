@@ -1,0 +1,132 @@
+role log — strategy — bench_evidence_20261207
+Date: 2026-12-07
+Role: Measure test strategy for the track `bench_evidence_20261207`.
+Route: claude-agent/sonnet#xhigh. Quota pick run_id: 8599.
+
+WHAT THE ROLE DID
+
+It read `measure/index.md`, `measure/tracks.md`, `measure/anti-patterns.md`,
+`measure/tracks/bench_evidence_20261207/spec.md`, `plan.md` and the spec review
+`measure/runs/bench_evidence_20261207/spec-review-7f50dcf.json`. It wrote
+`measure/tracks/bench_evidence_20261207/test-strategy.md`. It followed the spec
+and plan at commit `05924ec` (the final card amendment, the run_check filter).
+Two orchestrator follow-ups were folded into the one strategy commit:
+
+- the PM scoring request `pm-20261207-subq` as the requests fixture, expanded to
+  one entry for each of six role types, plus one scorable synthetic request;
+- the final card amendment that replaced the left-pick rule with the run_check
+  filter (sqlite builder in the test, four Red case families, the optional
+  `real_work_filter` key, the eleventh seam `BENCH_EVIDENCE_RUN_CHECK`).
+
+The strategy holds no line that depends on a LEFT_PICK flag in an outcome export.
+
+COMMIT STATE
+
+HEAD was `4ec059b` at the role start (`role_base_sha`). Other sessions landed
+commits during the role. HEAD was `ec58ddb06a840ce0d6626b82ca498a9ead973cf1`
+when the closing steps began. The range `4ec059b..ec58ddb` holds ten
+`go_catalog` commits and `05924ec` (this track's amendment). The files outside
+`measure/` that changed in that range are `harness/export-site-data.py`,
+`harness/regrade-run.sh`, `harness/tests/meta/score-run-snapshot.test.ts` and
+`tech-debt.md`. No file that a schedule test reads changed. The Phase 1 base is
+the strategy commit, found by its subject. Its SHA is in the final message.
+
+BASE EVIDENCE
+
+Every run went through `/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh`
+with `TMPDIR=/tmp/pg-green`. Each used a private `RESULT_FILE` under `/tmp`.
+
+  PROJECT_CHECKS value (one command)        exit 0; files=28 tests=495 failed=35 known_red=35 new_red=0; 803.72 s
+                                            base-project-checks.log
+  schedule-tests, 24 files, one at a time   19 failed cases in 5 files
+                                            base-schedule-<name>.log
+  model-guide guard files (4 files)         Test Files  1 failed | 3 passed (4); Tests  16 failed | 174 passed (190)
+                                            base-model-guide-guards.log
+  test:meta:logic at e909959                exit 0; Test Files  59 passed (59); Tests  1166 passed (1166)
+                                            base-meta-logic.log
+  BENCH_TRACK=change aggregate at e909959   exit 1; one suite-level failure in executor-model-route.test.ts
+                                            (guard F9/FR3 under a parallel run); Tests  1166 passed (1166)
+                                            base-meta-logic-track-change.log
+  go_catalog Red files at 09424a0           exit 1; Tests  2 failed | 62 passed (64); both in score-run-snapshot
+                                            base-go-catalog-red-files.log
+  G-META-1 (later tree, beside another session's aggregate)
+                                            exit 1; files=59 tests=1172 failed=1 known_red=2 new_red=1 with the first
+                                            baseline; known_red=3 new_red=0 against the final baseline (offline compare)
+                                            base-g-meta-1.log
+  G-META-2 (same tree)                      exit 1; failed=2; new_red=1 against the final baseline (the
+                                            executor-model-route suite guard)
+                                            base-g-meta-2.log
+  go-catalog-run-wiring alone               exit 1; Tests  1 failed | 5 passed (6); not a flake
+                                            base-go-catalog-run-wiring-alone.log
+  executor-model-route alone, twice         exit 0 both times; Tests  81 passed (81)
+                                            base-executor-model-route-alone.log, base-executor-model-route-alone-2.log
+  RED_TEST_COMMAND at base                  exit 1; "No test files found" (the three test files do not exist yet)
+                                            base-red-command.log (run with RESULT_FILE under /tmp)
+  PROJECT_LINT at base                      exit 1; export-evidence.py is absent (expected before Green)
+                                            base-project-lint.log, base-project-lint-p1.log
+  bash -n cron-daily.sh, review-run.sh      exit 0
+  PROJECT_DEV_URL                           exit 0
+                                            base-project-dev-url.log
+
+Two baselines hold the exact failing case names:
+`measure/runs/bench_evidence_20261207/base-known-red.json` (35 keys, 28 files,
+495 cases minimum) and `base-known-red-meta.json` (3 keys, 59 files, 1172 cases
+minimum, plus `flaky_suite_guard`). The compare logic was tested offline on the
+merged real reports: exit 0 on the base report and on an all-green report; exit 1
+on a new red case, a new suite failure, three missing files and an empty report.
+
+THE BASE FAILURE SET AND ITS OWNERS
+
+No task of this track owns any of these failures:
+
+- schedule-tests (19 cases, 5 files): daily-heavy-steps H5 to H7 (the scratch repo lacks
+  `ark-provider.sh`); daily-publish-label L1 to L5 and daily-publish-notice N1, N3, N4,
+  N5, N7, N9, N14 (the scratch repo lacks `leak-check.ts`); daily-schedule 6.4.2, 6.4.11,
+  6.4.14; opencode-host-isolation (the FR-7 case).
+- model-guide-tests/real-work.test.ts (16 cases): the page builder left with `site_prose`.
+- the meta aggregate, `go_catalog` reasons: RA-20b and RA-20c (fixed by `db3a908`), and the
+  run-wiring case that fails since the ISO week became 2026w50 (no
+  `reports/go-served-2026w50.txt`; recorded in `tech-debt.md` by `ec58ddb`).
+- the `executor-model-route` suite guard, a concurrency flake (passes alone).
+
+NO AGGREGATE PASS IS CLAIMED AT BASE. G-META-1 and G-META-2 never ran on a quiet,
+clean tree. Other sessions ran aggregates and reviews in the same checkout.
+
+COMMANDS THAT THE ROLE RAN (besides the base runs above)
+
+  the PROJECT_LINT python half on 12 constructed cases           -> expected exits (0, 0, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1)
+  the scope guard on 9f4ff1f..HEAD                                -> out_of_scope=0, exit 0; with a narrow allow-list -> out_of_scope=8, exit 1
+  the AC-4 two-day check on a scratch git repository              -> exit 0 on consecutive days; exit 1 on one commit, same day, skipped day, revision jump
+  the Phase 3 note check on six scratch notes                     -> exit 0 on the good note; exit 1 on five bad ones
+  the dev server form on port 8766                                -> HTTP 200 for /index.html, /methodology.html, /assets/data/benchmark.json
+  the blob check of section 4.5 on constructed JSON               -> exit 0 on the good file; exit 1 with the filter key, null filter key, revision 0, missing key
+
+The role ran no model and made no network call. It left `.opencode/`,
+`harness/harness/`, `harness/wt.txt`, the `go_catalog` files and the `site_prose`
+files alone. It never edited `plan.md` or `spec.md`.
+
+THE SIX GATE VALUES
+
+They live in `test-strategy.md` section 3.1 (track-end forms). Section 3.2 holds the
+per-phase Red and Green forms. Section 3.3 holds the Phase 1 lint form.
+
+  RED_TEST_COMMAND    cd harness && BENCH_META=1 npx vitest run tests/meta/evidence-file.test.ts tests/meta/standing-routine.test.ts tests/meta/watch-catalog.test.ts --maxWorkers=1
+  GREEN_TEST_COMMAND  the same string
+  PROJECT_LINT        python import, fixture and shell syntax check (section 3.1)
+  PROJECT_CHECKS      schedule-tests plus four model-guide files, compared with base-known-red.json (section 3.1)
+  PROJECT_TESTS       the same string as RED_TEST_COMMAND
+  PROJECT_DEV_URL     cd harness && printf '%s\n' 'http://127.0.0.1:8765/index.html'
+
+MEASURE_AGENT_RESULT
+role: strategy
+status: complete
+track: bench_evidence_20261207
+phase: track setup
+commits: the commit that adds this log, subject "measure(bench_evidence): write the test strategy"; its SHA is in the final message of the role
+tests_run: PROJECT_CHECKS value through heavy-run.sh -> exit 0 (files=28 tests=495 failed=35 known_red=35 new_red=0); 24 schedule files one at a time -> 19 failed cases in 5 files; 4 model-guide guard files -> 16 failed, 174 passed; test:meta:logic at e909959 -> exit 0 (59 files, 1166 cases); G-META-1 and G-META-2 on a contended tree -> exit 1 each (not a clean base); executor-model-route alone twice -> 81 of 81; go-catalog-run-wiring alone -> 1 failed of 6; RED_TEST_COMMAND -> exit 1, no test files found; PROJECT_LINT -> exit 1, export-evidence.py absent; bash -n of the two shell followers -> exit 0; PROJECT_DEV_URL -> exit 0; offline tests of the lint, compare, scope guard, AC-4 check and note check as listed above
+files_changed: measure/tracks/bench_evidence_20261207/test-strategy.md (new); measure/runs/bench_evidence_20261207/strategy-4ec059b.log (this log); measure/runs/bench_evidence_20261207/base-known-red.json and base-known-red-meta.json (new); measure/runs/bench_evidence_20261207/base-*.log (new run logs); all under git-ignored measure/runs force-added
+plan_updates: none; this role does not edit plan.md
+known_failures: 35 base-red cases in 6 files with no owner in this track (19 in 5 schedule-tests files, 16 in model-guide-tests/real-work.test.ts); in the meta aggregate three go_catalog-owned cases (RA-20b and RA-20c, fixed by db3a908; the run-wiring case red since the ISO week rolled to 2026w50) and one executor-model-route suite guard that flakes under a parallel run and passes alone; no aggregate pass is claimed at base
+handoff: The six gate values live in test-strategy.md section 3.1 (per-phase forms in 3.2, Phase 1 lint form in 3.3). The Phase 1 base is the strategy commit; find it with git log -1 --format=%H --grep='^measure(bench_evidence): write the test strategy$' right after it lands and before Red starts; the Phase 1 Green base is the last Part A Red commit; Phase 2 base is the commit that closes plan task 1.15; Phase 2 Green base is the last Part B Red commit including the watch Red log; Phase 3 base is the commit that closes task 2.16. Base failure set and logs, all in measure/runs/bench_evidence_20261207/: base-known-red.json (35 keys over the 24 schedule files and 4 guard files, used by PROJECT_CHECKS), base-known-red-meta.json (3 go_catalog keys plus flaky_suite_guard, used by the two aggregate gates), base-schedule-<name>.log (24 files), base-model-guide-guards.log, base-project-checks.log, base-meta-logic.log, base-meta-logic-track-change.log, base-go-catalog-red-files.log, base-g-meta-1.log, base-g-meta-2.log, base-go-catalog-run-wiring-alone.log, base-executor-model-route-alone.log, base-executor-model-route-alone-2.log, base-red-command.log, base-project-lint.log, base-project-lint-p1.log, base-project-dev-url.log. Open items: O1 the live answer for the PM request pm-20261207-subq is "unknown model key" unless routes.json lists the route or the daily job passes a catalog that holds the model, while the PM expects "no batch path for this provider"; tell the PM. O2 test:meta:logic is red now for go_catalog reasons (RA-20b and RA-20c fixed by db3a908, plus the run-wiring case that fails each Monday until reports/go-served-<week>.txt exists, recorded in tech-debt.md); the baseline carries them as known_red; no aggregate pass is claimed at base; keep other heavy jobs out of the checkout during an aggregate gate (rule T3). O3 plan task 1.6 still says the exporter reads no ra-outcomes-*.json, which conflicts with FR-4 when the run_check database exists (O8 in test-strategy.md); the build session that owns plan.md must fix that sentence before Red; this role did not edit plan.md. Also see test-strategy.md section 9: defaults D1 to D13 (watch test file name, content versus metadata, missing --previous, watch event names, regrade marker, null evidence_date, baseline compare, per-run outcome row shape, tokens reason field, browser review not applicable, PM request expansion, run_check rules, HOME-relative default paths) and open items O4 to O10, among them that no plan task changes export-evidence.py in Part B for the left-model mark. The role ran no model and made no network call, and left .opencode/, harness/harness/, harness/wt.txt, the go_catalog files and the site_prose files alone.
+dispositions: none
+END_MEASURE_AGENT_RESULT

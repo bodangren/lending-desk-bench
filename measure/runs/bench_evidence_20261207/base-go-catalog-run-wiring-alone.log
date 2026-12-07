@@ -1,0 +1,34 @@
+
+ RUN  v5.1.2 /home/daniebo/Desktop/lending-desk-bench/harness
+
+ ❯ tests/meta/go-catalog-run-wiring.test.ts (6 tests | 1 failed) 12735ms
+   ❯ run.sh Go preflight wiring (6)
+     ✓ resets the stale snapshot, runs the preflight, and starts the model after the snapshot exists 3501ms
+     ✓ stops the run with exit 2 on an HTTP 404 and never starts the container 1802ms
+     ✓ stops the run with exit 2 for a model the catalog does not hold 1967ms
+     ✓ stops the run with exit 2 for a priced model the served list does not hold 1843ms
+     ✓ runs no fetch for the local provider 1838ms
+     × keeps the preflight running when the served-file seam is absent 1781ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/meta/go-catalog-run-wiring.test.ts > run.sh Go preflight wiring > keeps the preflight running when the served-file seam is absent
+AssertionError: the seam must not skip the preflight: expected 0 to be greater than or equal to 1
+ ❯ tests/meta/go-catalog-run-wiring.test.ts:138:85
+    136|       const result = fixture.execute();
+    137|       expect(result.status).toBeDefined();
+    138|       expect(readFetchLog(fetchLog).length, "the seam must not skip th…
+       |                                                                                     ^
+    139|     } finally {
+    140|       fixture.cleanup();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 5 passed (6)
+   Start at  08:02:47
+   Duration  13.11s (tests 98%, import 1%, transform 1%)
+
+JSON report written to /tmp/be-strategy/res-wiring-alone.json
+EXIT_CODE=1

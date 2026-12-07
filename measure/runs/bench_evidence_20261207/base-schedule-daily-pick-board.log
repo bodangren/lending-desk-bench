@@ -1,0 +1,80 @@
+
+ RUN  v5.1.2 /home/daniebo/Desktop/lending-desk-bench/harness
+
+stdout | schedule-tests/daily-pick-board.test.ts > daily pick board order > P1 output without --board stays byte-for-byte unchanged
+=== P1 output without --board stays byte-for-byte unchanged ===
+
+stdout | schedule-tests/daily-pick-board.test.ts > daily pick board order > P2 the TypeScript picker selects the first new model in the list order
+=== P2 the TypeScript picker selects the first new model in the list order ===
+
+stdout | schedule-tests/daily-pick-board.test.ts > daily pick board order > P3 the Python oracle selects the first new model in the list order
+=== P3 the Python oracle selects the first new model in the list order ===
+
+stdout | schedule-tests/daily-pick-board.test.ts > daily pick board order > P4 the TypeScript and Python labeled lines stay equal
+=== P4 the TypeScript and Python labeled lines stay equal ===
+
+stdout | schedule-tests/daily-pick-board.test.ts > daily pick board order > P5 a model on the board is never picked
+=== P5 a model on the board is never picked ===
+
+stdout | schedule-tests/daily-pick-board.test.ts > daily pick board order > P6 no new model gives exit 3
+=== P6 no new model gives exit 3 ===
+
+stdout | schedule-tests/daily-pick-board.test.ts > daily pick board order > P7 a history model counts as new
+=== P7 a history model counts as new ===
+
+stdout | schedule-tests/daily-pick-board.test.ts > daily pick board order > Q1 a model at or under 10,000 requests is never picked
+=== Q1 a model at or under 10,000 requests is never picked ===
+
+stdout | schedule-tests/daily-pick-board.test.ts > daily pick board order > Q2 a superseded model with the highest count is never picked
+=== Q2 a superseded model with the highest count is never picked ===
+
+stdout | schedule-tests/daily-pick-board.test.ts > daily pick board order > Q3 the unlimited models come first
+=== Q3 the unlimited models come first ===
+
+stdout | schedule-tests/daily-pick-board.test.ts > daily pick board order > Q4 equal counts keep the page row order
+=== Q4 equal counts keep the page row order ===
+
+stdout | schedule-tests/daily-pick-board.test.ts > daily pick board order > Q5 kimi-k2.7-code and hy4-preview are never picked
+=== Q5 kimi-k2.7-code and hy4-preview are never picked ===
+
+stdout | schedule-tests/daily-pick-board.test.ts > daily pick board order > Q6 the exclude flag keeps the tried models out
+=== Q6 the exclude flag keeps the tried models out ===
+
+stdout | schedule-tests/daily-pick-board.test.ts
+PASS: P1 output without --board stays byte-for-byte unchanged
+PASS: P2 the TypeScript picker selects the first new model in the list order
+PASS: P3 the Python oracle selects the first new model in the list order
+PASS: P4 the TypeScript and Python labeled lines stay equal
+PASS: P5 a model on the board is never picked
+PASS: P6 no new model gives exit 3
+PASS: P7 a history model counts as new
+PASS: Q1 a model at or under 10,000 requests is never picked
+PASS: Q2 a superseded model with the highest count is never picked
+PASS: Q3 the unlimited models come first
+PASS: Q4 equal counts keep the page row order
+PASS: Q5 kimi-k2.7-code and hy4-preview are never picked
+PASS: Q6 the exclude flag keeps the tried models out
+=== Total: 13 checks (PASS=13, FAIL=0) ===
+
+ ✓ schedule-tests/daily-pick-board.test.ts (13 tests) 7850ms
+   ✓ daily pick board order (13)
+     ✓ P1 output without --board stays byte-for-byte unchanged 653ms
+     ✓ P2 the TypeScript picker selects the first new model in the list order 614ms
+     ✓ P4 the TypeScript and Python labeled lines stay equal 633ms
+     ✓ P5 a model on the board is never picked 644ms
+     ✓ P6 no new model gives exit 3 634ms
+     ✓ P7 a history model counts as new 609ms
+     ✓ Q1 a model at or under 10,000 requests is never picked 680ms
+     ✓ Q2 a superseded model with the highest count is never picked 650ms
+     ✓ Q3 the unlimited models come first 660ms
+     ✓ Q4 equal counts keep the page row order 676ms
+     ✓ Q5 kimi-k2.7-code and hy4-preview are never picked 657ms
+     ✓ Q6 the exclude flag keeps the tried models out 717ms
+
+ Test Files  1 passed (1)
+      Tests  13 passed (13)
+   Start at  06:39:23
+   Duration  8.00s (tests 100%)
+
+JSON report written to /tmp/be-strategy/res-daily-pick-board.json
+EXIT_CODE=0

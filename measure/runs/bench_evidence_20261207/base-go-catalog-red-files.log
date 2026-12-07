@@ -1,0 +1,108 @@
+
+ RUN  v5.1.2 /home/daniebo/Desktop/lending-desk-bench/harness
+
+ ❯ tests/meta/score-run-snapshot.test.ts (33 tests | 2 failed) 21068ms
+   ✓ recostUsage seam (3)
+     ✓ treats an omitted source as legacy 3ms
+     ✓ prices a snapshot model from the snapshot, not from the frozen table 0ms
+     ✓ treats the absent ids toString and constructor as absent models 0ms
+   ✓ buildScoreRecord snapshot and legacy rules (10)
+     ✓ prices from the run snapshot with the snapshot hash 60ms
+     ✓ carries a prior legacy go block byte for byte 22ms
+     ✓ fails with GO_SNAPSHOT_REQUIRED for an opencode-go model_ref without a snapshot 24ms
+     ✓ gives GO_SNAPSHOT_REQUIRED, not GO_LEGACY_COST_MISSING, when the opencode-go prior score has no go block 19ms
+     ✓ fails with GO_LEGACY_COST_MISSING for a prior score without a go block off the Go route 18ms
+     ✓ gives an unmapped go block with exit zero for reference/control-1 without a snapshot or prior score 20ms
+     ✓ gives an unmapped go block with exit zero for oracle/fixture-1 without a snapshot or prior score 17ms
+     ✓ gives an unmapped go block with exit zero for canary/smoke-1 without a snapshot or prior score 18ms
+     ✓ gives an unmapped go block with exit zero for ark/model-x without a snapshot or prior score 17ms
+     ✓ gives an unmapped go block with exit zero for meta-fixture/local-1 without a snapshot or prior score 12ms
+   ✓ grade.sh snapshot rules (4)
+     ✓ propagates GO_SNAPSHOT_REQUIRED as exit 4 and keeps the prior score bytes 5681ms
+     ✓ propagates GO_LEGACY_COST_MISSING as exit 5 for a prior score without a go block off the Go route 5207ms
+     ✓ propagates GO_SNAPSHOT_ERROR as exit 4 for two snapshot files 5134ms
+     ✓ writes the same document to --output as to stdout, byte for byte 848ms
+   ❯ regrade-run.sh snapshot copy-back and restore (15)
+     ✓ fails closed with GO_SNAPSHOT_ERROR and exit 4 when a snapshot candidate is a directory (RA-20) 254ms
+     ✓ fails closed with GO_SNAPSHOT_ERROR and exit 4 when a snapshot candidate is a dangling symbolic link (RA-20) 251ms
+     × fails closed with GO_SNAPSHOT_ERROR and exit 4 when a snapshot candidate is a regular unreadable file (mode 000) (RA-20c) 273ms
+     ✓ fails closed with GO_SNAPSHOT_ERROR and exit 4 when a snapshot candidate is a non-empty directory (RA-20b) 277ms
+     × fails closed with GO_SNAPSHOT_ERROR and exit 4 when a snapshot candidate is a non-empty directory with mode 0555 (RA-20b) 267ms
+     ✓ fails closed with GO_SNAPSHOT_ERROR and exit 4 when a snapshot candidate is a symlink to a regular file 263ms
+     ✓ fails closed with GO_SNAPSHOT_ERROR and exit 4 when a snapshot candidate is a symlink to a directory 251ms
+     ✓ fails closed with GO_SNAPSHOT_ERROR and exit 4 when a snapshot candidate is a FIFO 239ms
+     ✓ copies score.json and every go-catalog-*.json forward and never the decoy 250ms
+     ✓ writes no go-catalog file when the prior artifacts hold no snapshot 255ms
+     ✓ restores the prior artifacts for grade exit 2 and preserves the exit code 237ms
+     ✓ restores the prior artifacts for grade exit 5 and preserves the exit code 243ms
+     ✓ restores the prior artifacts for grade exit 4 244ms
+     ✓ keeps the new artifacts on grade exit 1 and returns 1 255ms
+     ✓ keeps the new artifacts on grade exit 0 267ms
+   ✓ recost.sh legacy skip (1)
+     ✓ keeps a legacy go block byte for byte and logs the skip 141ms
+ ✓ tests/meta/go-catalog-preflight-hardening.test.ts (31 tests) 6679ms
+   ✓ preflight caller path hardening (RB-1) (9)
+     ✓ rejects a run-dir with a .. path component and writes nothing outside 568ms
+     ✓ rejects a run-dir outside the given sandbox path 589ms
+     ✓ rejects a served-file path with a .. component that resolves to a real file 573ms
+     ✓ rejects a run dir whose parent is a symlink and writes nothing through the link 586ms
+     ✓ rejects a served file whose parent is a symlink 586ms
+     ✓ rejects a run dir that leaves the trusted root through a symlinked parent 591ms
+     ✓ rejects a run dir that is a symlink and leaves the target unchanged 581ms
+     ✓ rejects a snapshot-named symlink inside the run dir and leaves the outside target untouched 571ms
+     ✓ keeps every write inside the run dir on success 575ms
+   ✓ batch list selection skip line (RC-1) (1)
+     ✓ prints the skipping line for a non-runnable Go row and passes the rest 618ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/meta/score-run-snapshot.test.ts > regrade-run.sh snapshot copy-back and restore > fails closed with GO_SNAPSHOT_ERROR and exit 4 when a snapshot candidate is a regular unreadable file (mode 000) (RA-20c)
+AssertionError: [meta-regrade-1] regrade track=build model=opencode-go/beam-free arm=b revision=1 contract=none
+[meta-regrade-1] REGRADED total=undefined valid=undefined adherence=- 
+
+cp: cannot open '/tmp/pg-green/regrade-fixture-vVFwrS/runs/meta-regrade-1/artifacts.prev-20261207071950/go-catalog-2026-12-04.json' for reading: Permission denied
+: expected +0 to be 4 // Object.is equality
+
+- Expected
++ Received
+
+- 4
++ 0
+
+ ❯ tests/meta/score-run-snapshot.test.ts:606:41
+    604|           const result = runRegrade(repo, 0);
+    605|           const output = `${result.stdout}\n${result.stderr}`;
+    606|           expect(result.status, output).toBe(4);
+       |                                         ^
+    607|           if (candidate.notZero) expect(result.status, output).not.toB…
+    608|           expect(output).toContain("GO_SNAPSHOT_ERROR");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/meta/score-run-snapshot.test.ts > regrade-run.sh snapshot copy-back and restore > fails closed with GO_SNAPSHOT_ERROR and exit 4 when a snapshot candidate is a non-empty directory with mode 0555 (RA-20b)
+AssertionError: the prior score must return at the original path: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/meta/score-run-snapshot.test.ts:610:121
+    608|           expect(output).toContain("GO_SNAPSHOT_ERROR");
+    609|           expect(existsSync(resolve(repo.artifacts, "stub-ran")), "the…
+    610|           expect(existsSync(resolve(repo.artifacts, "score.json")), "t…
+       |                                                                                                                         ^
+    611|           expect(readFileSync(resolve(repo.artifacts, "score.json"), "…
+    612|           expect(
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  2 failed | 62 passed (64)
+   Start at  07:19:32
+   Duration  28.48s (tests 98%, transform 1%, import 1%)
+
+JSON report written to /tmp/be-strategy/res-gc-red.json
+EXIT_CODE=1

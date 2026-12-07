@@ -1,0 +1,15 @@
+RED_TEST_COMMAND: cd harness && BENCH_META=1 npx vitest run tests/meta/evidence-file.test.ts tests/meta/standing-routine.test.ts tests/meta/watch-catalog.test.ts --maxWorkers=1
+run form: RESULT_FILE=/tmp/be-strategy/res-red.json set in front of the vitest call
+HEAD: ec58ddb06a840ce0d6626b82ca498a9ead973cf1
+
+
+ RUN  v5.1.2 /home/daniebo/Desktop/lending-desk-bench/harness
+
+No test files found, exiting with code 1
+
+filter: tests/meta/evidence-file.test.ts, tests/meta/standing-routine.test.ts, tests/meta/watch-catalog.test.ts
+include: **/*.{test,spec}.?(c|m)[jt]s?(x)
+exclude:  **/node_modules/**, tests-track/**
+
+JSON report written to /tmp/be-strategy/res-red.json
+EXIT_CODE=1

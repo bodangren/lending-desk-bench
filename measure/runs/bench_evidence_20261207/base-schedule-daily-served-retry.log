@@ -1,0 +1,16 @@
+
+ RUN  v5.1.2 /home/daniebo/Desktop/lending-desk-bench/harness
+
+ ✓ schedule-tests/daily-served-retry.test.ts (3 tests) 23095ms
+   ✓ the served-list retry of the daily job of FR-11 (3)
+     ✓ retries the served list once and reaches the dry-run plan 6067ms
+     ✓ fails the daily job after three served-list calls 10923ms
+     ✓ retries the served list after an empty list and reaches the dry-run plan 6103ms
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  06:50:35
+   Duration  23.25s (tests 100%)
+
+JSON report written to /tmp/be-strategy/res-daily-served-retry.json
+EXIT_CODE=0
