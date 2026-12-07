@@ -376,7 +376,7 @@ of Phase 1b.
   with the Python 3 standard library. The fixture
   `previous-rev3.json` holds revision 3 with stale twins. The JSON
   fixture count label is now 63. The seam count label is now 14.
-- [~] 1.25 Red: Run the gate test file (stays `[~]` until Green starts)
+- [x] 1.25 `dc1c515` Red: Run the gate test file (stays `[~]` until Green starts)
   through `heavy-run.sh`, one file at a time. Save the logs under
   `measure/runs/bench_evidence_20261207/`. Record the exit code and
   the failing case names in this task. Owner role: mid-red.
@@ -387,22 +387,103 @@ of Phase 1b.
   missing `--outcomes-db` seam. No case fails on a fixture fault
   or a syntax fault. Log:
   measure/runs/bench_evidence_20261207/red-p1d-evidence-file.log.
-- [ ] 1.26 Green: Implement FR-15 in `harness/export-evidence.py`.
+  Red retry dc1c515 fixed the EV-123 key-order literal
+  ("effort" before "evidence_date"); clean-worktree rerun keeps 14
+  failed / 76 passed with EV-123 failing on the missing seam only
+  (log red-p1d-r2-evidence-file.log, role log d0aa405). Green rerun
+  at 8d052cf: 90 passed, 0 failed.
+- [x] 1.26 `8d052cf` Green: Implement FR-15 in `harness/export-evidence.py`.
   Publish revision 4 from a clean detached worktree of the Green base
   with an explicit `--bench-commit`, `--runs-dir` at the real runs
   folder and `--outcomes-db` at the real `outcomes.sqlite`
   (`~/.local/state/ra-quota/outcomes.sqlite`). Run the leak check
   (`harness/model-guide/leak-check.ts`) over the candidate. Commit
   the exporter and the revision-4 file in one commit on local `main`.
-  Do not push. Owner role: jr-green.
-- [ ] 1.27 Green: Run the gate commands from the Test commands section
+  Do not push. Owner role: jr-green. Evidence: 8d052cf (exporter
+  plus revision-4 evidence file in one commit). Export ran in a clean
+  detached worktree of d0aa405 with --bench-commit
+  d0aa4056295b92e6f5090d24549f183a7818a0de (recorded value),
+  --runs-dir at the real runs folder and --outcomes-db at the real
+  outcomes database; the worktree carried a throwaway exporter commit.
+  Exit 0 with stderr tally route_shape=1045 left_pick=1
+  ran_on_differs=0 role_no_row=1321. Leak check over the staged
+  candidate exited 0 (worktree and main). The candidate holds none
+  of "notes", "plan", "directory", "session_id", "task_tag",
+  "ended_at", "/home/", "/Users/", "private". Revision 4 holds 247
+  rows: 41 new outcomes rows (tests 5, review 29 with 3 outside-set,
+  record 4, strategy 3, exactly the predicted counts) and the 35
+  rebuilt real-work.json rows (build 9, acceptance 26). Zero twin
+  groups. Targeted gate file exits 0 (90 passed).
+- [x] 1.27 `8d052cf` Green: Run the gate commands from the Test commands section
   through `heavy-run.sh`. Save the logs under
   `measure/runs/bench_evidence_20261207/`. Record the exit codes in
   this task. Record the FR-15 acceptance facts per role type
   (counted rows, real-effort rows, `default` rows, dated rows,
   outside-set rows), the stderr excluded tally by reason, and the
   existing build and acceptance counts from the committed file.
-  Owner role: jr-green.
+  Owner role: jr-green. Evidence: the gates ran on 8d052cf with
+  TMPDIR=/tmp/pg-green through `heavy-run.sh`, one at a time. Logs:
+  green-p1d-evidence-file.log, green-p1d-meta-logic.log,
+  green-p1d-meta-logic-track-change.log, green-p1d-schedule.log.
+  - Gate exit codes. Targeted gate file: exit 0, 90 passed, 0 failed
+    (rerun by the finishing Green at 22:28: exit 0, same counts).
+    `npm run test:meta:logic`: exit 1, 1302 passed, 1 failed.
+    `BENCH_TRACK=change npm run test:meta:logic`: exit 1, 1302 passed,
+    1 failed. Schedule gate: exit 1, 286 passed, 19 failed. The three
+    logs hold no exit line. The exit 1 follows from the failed counts.
+  - Failure names. The one meta-logic failure is the known unrelated
+    go_catalog RA-24 case (tests/meta/go-catalog-run-wiring.test.ts,
+    served-file seam absent, ISO week rollover). The 19 schedule
+    failures equal the 19 known reds of Phase 1c (H5, H6, H7, L1 to
+    L5, N1, N3, N4, N5, N7, N9, N14, 6.4.2, 6.4.11, 6.4.14, the FR-7
+    host-isolation case). None comes from this track. No gate is fully
+    green, so no gate passes the full rule of the Test commands
+    section. The owner of the base reds is not this track.
+  - Verification by the finishing Green on the committed file. A
+    `python3 -I` read-only check found revision 4 with 247 rows, zero
+    twin groups, and 41 new outcomes rows. Each new row holds
+    decided >= 10, runs_checked + runs_unchecked = decided, pass +
+    fail = decided, the exact 19-field set of FR-15 g, tokens null
+    with the tokens_note, suite null, and sorted routes and roles.
+    The 35 build and acceptance rows carry neither runs_checked nor
+    runs_unchecked. The 3 outside-set rows have counted false with
+    reason `variant outside effort set`. The file holds no match for
+    "substitution", "ra-quota pick", "PM override", "/home/" or
+    "/Users/". The leak check (`harness/model-guide/leak-check.ts`,
+    `--repo` the main checkout) exited 0 over the committed file.
+  - FR-15 i facts, new outcomes rows per role type: total, counted,
+    real effort (high, medium, low, xhigh), default, unrecorded,
+    dated, outside-set, sum runs_checked, sum runs_unchecked.
+    tests: 5, 5, 3, 2, 0, 5, 0, 11, 370.
+    review: 29, 26, 20, 6, 0, 29, 3, 1, 2843.
+    record: 4, 4, 2, 2, 0, 4, 0, 0, 121.
+    strategy: 3, 3, 3, 0, 0, 3, 0, 0, 81.
+    build: 0 new rows. acceptance: 0 new rows. The new rows hold 41
+    decided-run groups, all with a non-null evidence_date and none
+    with effort unrecorded. These counts equal the predicted counts.
+  - Counts per role type over all rows of the committed file: total,
+    counted, real effort, default, unrecorded, dated.
+    tests 41, 21, 3, 18, 20, 21. review 49, 26, 24, 6, 16, 30.
+    record 29, 4, 2, 2, 25, 4. strategy 28, 3, 3, 0, 25, 3.
+    build 60, 37, 1, 39, 20, 42. acceptance 40, 13, 13, 3, 24, 26.
+    The file holds 247 rows: 171 batch and 76 real_work. Of the 76
+    real_work rows, 64 hold an effort other than unrecorded (41 new,
+    23 rebuilt). The 35 rebuilt build and acceptance rows split as
+    build 9 and acceptance 26 under FR-14.
+  - Stderr excluded tally of the revision-4 export (from the 1.26
+    record; the export stdout log is not kept): route_shape=1045,
+    left_pick=1, ran_on_differs=0, role_no_row=1321.
+  - Red retry record. Commit dc1c515 fixed the EV-123 key-order
+    literal in the committed Red test. It is a Mid Red retry, owned
+    by the Red role.
+  - Deviation (route change). The first Green route
+    (opencode-go/muse-spark-1.3-contributor#high) hit a workspace
+    usage limit mid-task. ra-quota run 8971 chose claude-agent/sonnet#high
+    to finish tasks 1.26 and 1.27. The pick excluded muse, tinsel and
+    deepseek. The Red model of this phase was opencode/tinsel-alpha-free,
+    a different family. The implementation commit 8d052cf came from
+    the first route. This finishing route made no code change and no
+    delegation.
 
 ## Phase 1e: Evidence file revision 5 (card amendment, 2026-12-07 23:45)
 
