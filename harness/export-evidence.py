@@ -315,6 +315,28 @@ def recompute_live(row):
     dates = [run["date"] for run in live if isinstance(run.get("date"), str)]
     row["n"], row["worst"], row["median"] = run_aggregate(runs)
     row["evidence_date"] = max(dates) if dates else None
+    if row.get("role_type") == "review" and row.get("area") == "batch":
+        route_state = row.pop("_review_route_state", None)
+        has_passes = row.pop("_review_has_passes", False)
+        missing_field = row.pop("_review_missing_field", None)
+        counted = [run for run in live
+                   if run.get("state") == "counted"]
+        if route_state != "complete":
+            row["counted"] = False
+            row["not_counted_reason"] = "route state is not complete"
+        elif not has_passes:
+            row["counted"] = False
+            row["not_counted_reason"] = "no evidence"
+        elif len(counted) < REVIEW_MIN_COUNT:
+            row["counted"] = False
+            row["not_counted_reason"] = (
+                "fewer than %d counted passes" % REVIEW_MIN_COUNT)
+        elif missing_field is not None:
+            row["counted"] = False
+            row["not_counted_reason"] = missing_field
+        else:
+            row["counted"] = True
+            row["not_counted_reason"] = None
 
 
 def set_batch_state(row, defect, mixed):
@@ -563,10 +585,10 @@ def usage_defect(usage):
     if not isinstance(usage, dict):
         return "missing usage"
     for field in ("input", "output", "cacheRead", "cacheWrite"):
-        if field not in usage or usage[field] is None or isinstance(usage[field], (str, bool)):
+        if field not in usage or not is_number(usage[field]):
             return "missing usage"
         value = usage[field]
-        if isinstance(value, (int, float)) and not math.isfinite(value):
+        if not math.isfinite(value):
             return "non-finite usage.%s" % field
         if type(value) is not int or value < 0:
             return "invalid usage"
@@ -791,7 +813,6 @@ def make_batch_row(key, canonical, family, effort, role, suite_id,
 
 def finish_batch_runs(row, runs, defect, mixed):
     row["runs"] = runs
-    recompute_live(row)
     set_batch_state(row, defect, mixed)
     return row
 
@@ -815,8 +836,17 @@ def batch_runs(run_ids, totals, state_of, arm_tokens):
     return runs
 
 
-def dedupe_entry_runs(runs, regraded):
-    """Keep one occurrence per id, preferring regraded and then first plain."""
+def run_wins(candidate, current):
+    """Choose an occurrence before applying its withdrawal state."""
+    candidate_regraded = candidate.get("_regraded") is True
+    current_regraded = current.get("_regraded") is True
+    if candidate_regraded != current_regraded:
+        return candidate_regraded
+    return candidate_regraded
+
+
+def dedupe_entry_runs(runs):
+    """Keep one occurrence per id using the FR-23 score winner rule."""
     chosen = {}
     order = []
     for run in runs:
@@ -824,7 +854,7 @@ def dedupe_entry_runs(runs, regraded):
         if run_id not in chosen:
             chosen[run_id] = run
             order.append(run_id)
-        elif regraded:
+        elif run_wins(run, chosen[run_id]):
             chosen[run_id] = run
     return [chosen[run_id] for run_id in order]
 
@@ -921,18 +951,22 @@ def benchmark_rows(models, catalog, prev_rows_list, current_rev, runs_dir):
         regraded = bool(sources) and sources.get("regrade") != sources.get("agent")
         run_ids = repeats.get("runs") if isinstance(repeats.get("runs"), list) else []
         totals = repeats.get("totals") if isinstance(repeats.get("totals"), list) else []
-        if type(entry.get("fixture_revision")) is int and entry["fixture_revision"] < current_rev:
-            state = "withdrawn"
-        elif regraded:
+        old_revision = (type(entry.get("fixture_revision")) is int
+                        and entry["fixture_revision"] < current_rev)
+        if regraded:
             state = "regraded"
         else:
             state = "counted"
-        runs = dedupe_entry_runs(batch_runs(run_ids, totals, state, row_tokens), regraded)
+        runs = batch_runs(run_ids, totals, state, row_tokens)
+        for run in runs:
+            run["_regraded"] = regraded
+            run["_old_revision"] = old_revision
+        runs = dedupe_entry_runs(runs)
         match = withdrawn_match(row)
         sticky = withdrawn_run_ids(prev_rows_list, match)
         for run in runs:
             if run.get("run_id") in sticky:
-                run["state"] = "withdrawn"
+                run["_sticky"] = True
         mixed = apply_run_records(row, runs, runs_dir)
         finish_batch_runs(row, runs, defect, mixed)
         rows.append(row)
@@ -1008,16 +1042,19 @@ def tracks_rows(tracks_doc, catalog, prev_rows_list, current_rev, runs_dir):
             defect = tracks_defect(entry)
             run_ids = repeats.get("runs") if isinstance(repeats.get("runs"), list) else []
             totals = repeats.get("totals") if isinstance(repeats.get("totals"), list) else []
-            if type(entry.get("fixture_revision")) is int and entry["fixture_revision"] < current_rev:
-                state = "withdrawn"
-            else:
-                state = "counted"
-            runs = dedupe_entry_runs(batch_runs(run_ids, totals, state, None), False)
+            old_revision = (type(entry.get("fixture_revision")) is int
+                            and entry["fixture_revision"] < current_rev)
+            state = "counted"
+            runs = batch_runs(run_ids, totals, state, None)
+            for run in runs:
+                run["_regraded"] = False
+                run["_old_revision"] = old_revision
+            runs = dedupe_entry_runs(runs)
             match = withdrawn_match(row)
             sticky = withdrawn_run_ids(prev_rows_list, match)
             for run in runs:
                 if run.get("run_id") in sticky:
-                    run["state"] = "withdrawn"
+                    run["_sticky"] = True
             mixed = apply_run_records(row, runs, runs_dir)
             finish_batch_runs(row, runs, defect, mixed)
             rows.append(row)
@@ -1057,19 +1094,24 @@ def review_rows(review_doc, catalog, prev_rows_list):
                 "blocker_recall": finite_or_none(item.get("blocker_recall")),
                 "false_claims": finite_or_none(item.get("false_claims")),
                 "pass_state": item.get("state"),
+                "_regraded": False,
             }
             if is_number(item.get("score")) and not finite_number(item.get("score")):
                 run["_nonfinite"] = True
             runs.append(run)
+        runs = dedupe_entry_runs(runs)
         match = withdrawn_match(row)
         sticky = withdrawn_run_ids(prev_rows_list, match)
         for run in runs:
             if run.get("run_id") in sticky:
-                run["state"] = "withdrawn"
-        live = [item for item, run in zip(complete, runs)
-                if run.get("state") != "withdrawn"]
+                run["_sticky"] = True
         missing_field = None
-        for item in live:
+        for run in runs:
+            if run.get("_sticky"):
+                continue
+            item = next((candidate for candidate in complete
+                         if "%s#pass%s" % (route, candidate.get("pass"))
+                         == run.get("run_id")), {})
             for field in ("blocker_recall", "false_claims", "score"):
                 value = item.get(field)
                 if is_number(value) and not finite_number(value):
@@ -1081,24 +1123,9 @@ def review_rows(review_doc, catalog, prev_rows_list):
             if missing_field is not None:
                 break
         row["runs"] = runs
-        recompute_live(row)
-        row["counted"] = True
-        row["not_counted_reason"] = None
-        if entry.get("state") != "complete":
-            row["counted"] = False
-            row["not_counted_reason"] = "route state is not complete"
-        elif not passes:
-            row["counted"] = False
-            row["not_counted_reason"] = "no evidence"
-        elif len(live) < REVIEW_MIN_COUNT:
-            row["counted"] = False
-            row["not_counted_reason"] = "fewer than %d counted passes" % REVIEW_MIN_COUNT
-        elif missing_field is not None:
-            row["counted"] = False
-            row["not_counted_reason"] = missing_field
-        else:
-            row["counted"] = True
-            row["not_counted_reason"] = None
+        row["_review_route_state"] = entry.get("state")
+        row["_review_has_passes"] = bool(passes)
+        row["_review_missing_field"] = missing_field
         rows.append(row)
     return rows
 
@@ -1416,8 +1443,7 @@ def merge_row_groups(rows):
         suite = row.get("suite") if isinstance(row.get("suite"), dict) else None
         suite_id = suite.get("id") if isinstance(suite, dict) else None
         merge_effort = row.get("effort")
-        if (row.get("area") == "batch" and row.get("role_type") != "review"
-                and suite_id in SUITE_IDS):
+        if row.get("area") == "batch" and suite_id in SUITE_IDS:
             merge_effort = None
         group_key = (
             model.get("key"),
@@ -1433,8 +1459,18 @@ def merge_row_groups(rows):
             grouped[group_key] = row
             order.append(group_key)
             defects[group_key] = source_defect(row)
+            if row.get("area") == "batch" and suite_id in SUITE_IDS:
+                merged_keys.add(group_key)
         else:
             target = grouped[group_key]
+            if group_key[4] == "batch" and group_key[5] in SUITE_IDS:
+                merged_keys.add(group_key)
+                target["_review_has_passes"] = (
+                    target.get("_review_has_passes", False)
+                    or row.get("_review_has_passes", False))
+                if (target.get("_review_missing_field") is None
+                        and row.get("_review_missing_field") is not None):
+                    target["_review_missing_field"] = row["_review_missing_field"]
             target.setdefault("_giving_efforts", []).extend(
                 row.get("_giving_efforts", []))
             existing_ids = {run.get("run_id"): index
@@ -1450,31 +1486,40 @@ def merge_row_groups(rows):
                     continue
                 index = existing_ids[run_id]
                 old = target["runs"][index]
-                rank = {"counted": 0, "regraded": 1, "withdrawn": 2}
-                old_rank = rank.get(old.get("state"), 0)
-                new_rank = rank.get(run.get("state"), 0)
-                if new_rank > old_rank or (new_rank == 1 and old_rank == 1):
+                if run_wins(run, old):
                     target["runs"][index] = run
-            if (group_key[4] == "batch" and group_key[5] in SUITE_IDS
-                    and group_key[5] != "review"):
-                merged_keys.add(group_key)
                 if defects[group_key] is None:
                     defects[group_key] = source_defect(row)
     for group_key in merged_keys:
         target = grouped[group_key]
-        if not (group_key[4] == "batch" and group_key[5] in SUITE_IDS
-                and group_key[5] != "review"):
+        if not (group_key[4] == "batch" and group_key[5] in SUITE_IDS):
             continue
         giving = set(target.pop("_giving_efforts", []))
-        target["effort"], mixed = resolve_effort(giving, target.get("routes", []))
+        if group_key[5] != "review":
+            target["effort"], mixed = resolve_effort(
+                giving, target.get("routes", []))
+        else:
+            mixed = False
+        for run in target.get("runs", []):
+            if not isinstance(run, dict):
+                continue
+            if (run.pop("_old_revision", False)
+                    or run.pop("_sticky", False)):
+                run["state"] = "withdrawn"
+            run.pop("_regraded", None)
         recompute_live(target)
-        set_batch_state(target, defects[group_key][0] if defects[group_key] else None,
-                        mixed)
+        if group_key[5] != "review":
+            set_batch_state(
+                target, defects[group_key][0] if defects[group_key] else None,
+                mixed)
     for row in grouped.values():
         row.pop("_giving_efforts", None)
         for run in row.get("runs", []):
             if isinstance(run, dict):
                 run.pop("_nonfinite", None)
+                run.pop("_regraded", None)
+                run.pop("_old_revision", None)
+                run.pop("_sticky", None)
     result = [grouped[key] for key in order]
     outcomes = {
         (row.get("model", {}).get("key"),
@@ -1612,25 +1657,24 @@ def load_requests(path, default_path=None):
 
 
 def has_batch_path(model_key, routed, row_routes, catalog):
-    wanted = norm_key(model_key)
     if catalog is not None:
         for base, entry in catalog.items():
             if not isinstance(entry, dict):
                 continue
             candidates = set()
             if isinstance(base, str):
-                candidates.add(norm_key(base))
+                candidates.add(base)
             for field in ("canonical_id", "id"):
                 value = entry.get(field)
                 if isinstance(value, str):
-                    candidates.add(norm_key(value))
-            if wanted in candidates:
-                return bool(entry.get("go"))
+                    candidates.add(value)
+            if model_key in candidates and entry.get("go") is True:
+                return True
     for route in list(routed) + list(row_routes):
         if not isinstance(route, str):
             continue
         key, _effort = derive_route(route)
-        if norm_key(key) == wanted and route_provider(route) == "opencode-go":
+        if key == model_key and route_provider(route) == "opencode-go":
             return True
     return False
 
@@ -1642,7 +1686,7 @@ def known_model(model_key, routed, row_keys, catalog):
         key, _effort = derive_route(route)
         if key == model_key:
             return True
-    return model_key in row_keys
+    return False
 
 
 def answer_requests(requests, rows, routed, catalog, clock):
