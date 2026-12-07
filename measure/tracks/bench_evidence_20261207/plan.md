@@ -1814,7 +1814,7 @@ Role log note (F-C19):
 - Green adds no provenance field before the commits field.
 - resulting_head names the last commit before the log commit.
 
-- [ ] 1.54 Red: Extend `harness/tests/meta/evidence-file.test.ts`
+- [x] 1.54 `c4e62ee` Red: Extend `harness/tests/meta/evidence-file.test.ts`
   with the FR-23 cases and fixtures. Owner role: mid-red.
   Generate the T1 cases from the T1 table.
   Loop over each T1 row in the table.
@@ -1839,12 +1839,70 @@ Role log note (F-C19):
   Pin a publish over the fixture revision 9 file.
   Keep fixture copies only in each case.
   Run no model and no network call in each case.
-- [ ] 1.55 Red: Run the gate test file through `heavy-run.sh`,
+  Evidence: commit `c4e62ee` adds EV-180 to EV-184 at the end of
+  `harness/tests/meta/evidence-file.test.ts`.
+  No fixture file under `harness/tests/meta/fixtures/evidence/` changed.
+  Each case builds its inputs in a scratch folder.
+  EV-180 loops over R-T1-1 to R-T1-37 in one data array.
+  Benchmark entries hold `sources.regrade` apart from `sources.agent`
+  for a regraded occurrence. Tracks occurrences stay plain.
+  Run ids hold no fixture run record.
+  Route suffix `#high` agrees with the row effort in each case.
+  Each one-entry run list matches its totals list length.
+  EV-180 fails at Red on R-T1-2, R-T1-6, R-T1-8, R-T1-29, R-T1-30,
+  R-T1-35 and R-T1-36.
+  The other 30 T1 rows pass at Red as pins.
+  EV-181 loops over R-T2-1 to R-T2-15 in source order.
+  EV-181 fails at Red on R-T2-1, R-T2-2, R-T2-4, R-T2-5, R-T2-9,
+  R-T2-10, R-T2-11 and R-T2-12.
+  R-T2-3, R-T2-6, R-T2-7, R-T2-8, R-T2-13, R-T2-14 and R-T2-15
+  pass at Red as pins.
+  EV-182 loops over R-T3-1 to R-T3-12.
+  R-T3-12 runs as count, date, effort and role subcases.
+  The R-T3-7 catalog holds the table entry in bare key form and in
+  provider-qualified form, each with `go` true.
+  EV-182 fails at Red on R-T3-1, R-T3-4, R-T3-5 and R-T3-8.
+  R-T3-2, R-T3-3, R-T3-6, R-T3-7, R-T3-9, R-T3-10, R-T3-11 and the
+  four R-T3-12 subcases pass at Red as pins.
+  EV-183 loops over each usage field and the object and list kinds.
+  The object kinds are `{}` and `{"x": 1}`.
+  The list kinds are `[]` and `[12]`.
+  EV-183 adds the two T4 combination rows.
+  All 18 EV-183 rows fail at Red on the reason only.
+  The current reason reads `invalid usage`.
+  The table reason reads `missing usage`.
+  EV-184 pins revision 10 over `previous-rev9.json`.
+  EV-184 passes at Red as a pin.
+  No old case changed its expectation in commit `c4e62ee`.
+  EV-62 and EV-148 keep the `unknown model key` pin.
+  FR-23 T3 keeps that outcome for the subq request.
+  EV-170 stays unchanged.
+  EV-183 covers the two inserted S1 kind rows.
+  EV-174 stays unchanged.
+  FR-23 T1 keeps the single-occurrence cells of R-S4-1, R-S4-2,
+  R-S4-9 and R-S4-10.
+  EV-175 stays unchanged.
+  FR-23 T3 restates R-S5-1 to R-S5-8 with the same outcomes.
+- [~] 1.55 Red: Run the gate test file through `heavy-run.sh`,
   one file at a time. Save the logs under
   `measure/runs/bench_evidence_20261207/`.
   Record the exit code and the failing case names in this task.
   Each failing case names a FR-23 table row.
   Owner role: mid-red.
+  Evidence: exit code 1.
+  The summary is 4 failed, 138 passed, 142 total.
+  The failing cases are EV-180, EV-181, EV-182 and EV-183.
+  EV-180 fails on R-T1-2, R-T1-6, R-T1-8, R-T1-29, R-T1-30,
+  R-T1-35 and R-T1-36.
+  EV-181 fails on R-T2-1, R-T2-2, R-T2-4, R-T2-5, R-T2-9, R-T2-10,
+  R-T2-11 and R-T2-12.
+  EV-182 fails on R-T3-1, R-T3-4, R-T3-5 and R-T3-8.
+  EV-183 fails on all 16 field and kind rows and both combination
+  rows, each on `invalid usage` in place of `missing usage`.
+  EV-184 and all 137 earlier cases pass.
+  The log sits at
+  `measure/runs/bench_evidence_20261207/red-p1l-evidence-file.log`.
+  This task stays `[~]` until Green starts task 1.56.
 - [ ] 1.56 Green: Implement FR-23 in `harness/export-evidence.py`.
   Commit the Green work on `main`.
   Run the exporter on the live inputs.
