@@ -1,0 +1,1478 @@
+#!/usr/bin/env python3
+"""Publish the bench evidence file (spec FR-1 to FR-8, FR-12).
+
+Reads the batch score files, the committed real-work analysis (or the
+filtered outcome export when the run_check database exists), the routed
+list, an optional catalog file, an optional request file and an optional
+previous evidence file, then writes the evidence file atomically.
+
+Python 3 standard library only. No network call.
+
+Exit codes: 0 means a new revision was written; 3 means no content
+change, nothing written, reason on stdout; 2 means a usage error, a bad
+input, a failed read, or a dirty tree; 1 means an internal error.
+"""
+
+import argparse
+import hashlib
+import json
+import os
+import re
+import sqlite3
+import subprocess
+import sys
+import tempfile
+from datetime import datetime, timedelta, timezone
+
+SCHEMA = "bench-evidence/1"
+SUITE_IDS = ("build", "bugfix", "tests", "change", "review", "docs-and-ops")
+TRACK_SUITES = {
+    "bugfix": "build",
+    "tests": "tests",
+    "change": "build",
+    "docs-and-ops": "build",
+}
+ROLE_TYPES = ("build", "tests", "review", "acceptance", "record", "strategy")
+EFFORTS = ("high", "medium", "low", "xhigh", "unrecorded")
+MIN_COUNT = 5
+FILTER_VALUE = "cost-order/run_check/1"
+TOKENS_NOTE = "real-work source has no four-class producer-round split"
+HEX40 = re.compile(r"^[0-9a-f]{40}$")
+DATE_RE = re.compile(r"^(\d{4})-(\d{2})-(\d{2})$")
+
+
+class Fail(Exception):
+    """A controlled failure: exit 2 with a clean one-line message."""
+
+
+def parse_args(argv):
+    parser = argparse.ArgumentParser(
+        prog="export-evidence",
+        description="Publish the bench evidence file.",
+    )
+    parser.add_argument("--out", default=None)
+    parser.add_argument("--previous", default=None)
+    parser.add_argument("--clock", default=None)
+    parser.add_argument("--bench-commit", default=None)
+    parser.add_argument("--benchmark", default=None)
+    parser.add_argument("--tracks", default=None)
+    parser.add_argument("--review", default=None)
+    parser.add_argument("--real-work", default=None)
+    parser.add_argument("--routes", default=None)
+    parser.add_argument("--catalog", default=None)
+    parser.add_argument("--requests", default=None)
+    parser.add_argument("--run-check", default=None)
+    parser.add_argument("--outcomes-input", default=None)
+    return parser.parse_args(argv)
+
+
+def pick(flag_value, env_name, default):
+    if flag_value is not None:
+        return flag_value
+    value = os.environ.get(env_name)
+    if value is not None and value != "":
+        return value
+    return default
+
+
+def run_git(repo, args):
+    try:
+        result = subprocess.run(
+            ["git"] + args,
+            cwd=repo,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
+            text=True,
+            timeout=60,
+        )
+    except OSError as exc:
+        raise Fail("git unavailable: %s" % exc)
+    return result
+
+
+def find_repo():
+    try:
+        result = subprocess.run(
+            ["git", "rev-parse", "--show-toplevel"],
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
+            text=True,
+            timeout=60,
+        )
+    except OSError as exc:
+        raise Fail("git unavailable: %s" % exc)
+    if result.returncode != 0:
+        raise Fail("not a git repository")
+    return result.stdout.strip()
+
+
+def check_clean_tree(repo):
+    result = run_git(repo, ["status", "--porcelain"])
+    if result.returncode != 0:
+        raise Fail("dirty tree: git status failed")
+    for line in result.stdout.splitlines():
+        if line.startswith("??"):
+            continue
+        if line.strip() == "":
+            continue
+        raise Fail("dirty tree: the repository has uncommitted changes")
+
+
+def head_commit(repo):
+    result = run_git(repo, ["rev-parse", "HEAD"])
+    if result.returncode != 0:
+        raise Fail("cannot read HEAD")
+    return result.stdout.strip()
+
+
+def parse_clock(value):
+    if value is None:
+        return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    text = value.strip()
+    probe = text
+    if probe.endswith("Z"):
+        probe = probe[:-1] + "+00:00"
+    try:
+        datetime.fromisoformat(probe)
+    except ValueError:
+        raise Fail("clock: bad ISO-8601 value")
+    return text
+
+
+def clock_date(clock):
+    match = DATE_RE.match(clock[:10])
+    if not match:
+        raise Fail("clock: bad ISO-8601 value")
+    return clock[:10]
+
+
+def next_day(date_text):
+    year, month, day = (int(part) for part in date_text.split("-"))
+    try:
+        shifted = datetime(year, month, day) + timedelta(days=1)
+    except ValueError:
+        raise Fail("clock: bad ISO-8601 value")
+    return shifted.strftime("%Y-%m-%d")
+
+
+def valid_commit(value):
+    return isinstance(value, str) and HEX40.match(value) is not None
+
+
+def load_json_file(path, source):
+    if not os.path.exists(path):
+        raise Fail("%s: missing file %s" % (source, path))
+    try:
+        with open(path, encoding="utf-8") as handle:
+            return json.load(handle)
+    except (OSError, UnicodeDecodeError) as exc:
+        raise Fail("%s: cannot read file: %s" % (source, exc))
+    except json.JSONDecodeError as exc:
+        raise Fail("%s: bad JSON: %s" % (source, exc))
+
+
+def require_dict(doc, source):
+    if not isinstance(doc, dict):
+        raise Fail("%s: wrong shape: need a JSON object" % source)
+    return doc
+
+
+def derive_route(route):
+    """Split a route into (model key, effort) per FR-2."""
+    text = route
+    at = text.find(" (")
+    if at >= 0:
+        text = text[:at]
+    text = text.replace("[1m]", "")
+    if "#" in text:
+        base, effort = text.split("#", 1)
+    else:
+        base, effort = text, "unrecorded"
+    if "/" in base:
+        rest = base.split("/", 1)[1]
+    else:
+        rest = base
+    return rest.lower(), effort
+
+
+def catalog_base(route):
+    """The catalog id form of a route: no note, no variant."""
+    text = route
+    at = text.find(" (")
+    if at >= 0:
+        text = text[:at]
+    return text.split("#", 1)[0]
+
+
+def route_provider(route):
+    text = route
+    at = text.find(" (")
+    if at >= 0:
+        text = text[:at]
+    if "/" in text:
+        return text.split("/", 1)[0]
+    return ""
+
+
+def norm_key(value):
+    text = value
+    if "/" in text:
+        text = text.split("/")[-1]
+    text = text.lower()
+    if text.endswith("-free"):
+        text = text[: -len("-free")]
+    return text
+
+
+def map_usage(usage):
+    if not isinstance(usage, dict):
+        return None
+    try:
+        return {
+            "input": usage["input"],
+            "output": usage["output"],
+            "cache_read": usage["cacheRead"],
+            "cache_write": usage["cacheWrite"],
+        }
+    except KeyError:
+        return None
+
+
+def tokens_of(usage):
+    mapped = map_usage(usage) if usage is not None else None
+    if mapped is None and usage is not None:
+        return None
+    return mapped
+
+
+def number_or_none(value):
+    if isinstance(value, bool):
+        return None
+    if isinstance(value, (int, float)) and value >= 0:
+        return value
+    return None
+
+
+def median_of(values):
+    ordered = sorted(values)
+    count = len(ordered)
+    if count == 0:
+        return None
+    middle = count // 2
+    if count % 2 == 1:
+        return ordered[middle]
+    return (ordered[middle - 1] + ordered[middle]) / 2
+
+
+def canonical_json(value):
+    return json.dumps(value, sort_keys=True, separators=(",", ":"), ensure_ascii=True)
+
+
+def suite_hash(payload):
+    return hashlib.sha256(canonical_json(payload).encode("utf-8")).hexdigest()
+
+
+def current_fixture_revision(script_harness, benchmark_doc, tracks_doc):
+    path = os.path.join(script_harness, "revisions.ts")
+    try:
+        with open(path, encoding="utf-8") as handle:
+            text = handle.read()
+    except OSError:
+        text = ""
+    match = re.search(r"FIXTURE_REVISION\s*=\s*(\d+)", text)
+    if match:
+        return int(match.group(1))
+    seen = []
+    try:
+        for entry in benchmark_doc.get("models", []):
+            if isinstance(entry, dict) and isinstance(entry.get("fixture_revision"), int):
+                seen.append(entry["fixture_revision"])
+        for suite_doc in tracks_doc.get("tracks", {}).values():
+            if not isinstance(suite_doc, dict):
+                continue
+            for entry in suite_doc.get("models", []):
+                if isinstance(entry, dict) and isinstance(entry.get("fixture_revision"), int):
+                    seen.append(entry["fixture_revision"])
+    except AttributeError:
+        pass
+    return max(seen) if seen else 2
+
+
+def load_catalog(path):
+    if path is None:
+        return None
+    if not os.path.exists(path):
+        return None
+    doc = load_json_file(path, "catalog")
+    require_dict(doc, "catalog")
+    data = doc.get("data")
+    if not isinstance(data, list):
+        raise Fail("catalog: renamed envelope: need the data list")
+    table = {}
+    for entry in data:
+        if not isinstance(entry, dict):
+            continue
+        base = entry.get("id")
+        if not isinstance(base, str) or base == "":
+            continue
+        if base not in table:
+            table[base] = entry
+    return table
+
+
+def load_family_routes(repo):
+    """The model-guide family list. Lenient: a missing file means no hints."""
+    path = os.path.join(repo, "harness", "model-guide", "routes.json")
+    try:
+        with open(path, encoding="utf-8") as handle:
+            doc = json.load(handle)
+    except (OSError, UnicodeDecodeError, ValueError):
+        return {}
+    table = {}
+    if isinstance(doc, list):
+        for entry in doc:
+            if not isinstance(entry, dict):
+                continue
+            route = entry.get("route")
+            family = entry.get("family")
+            if isinstance(route, str) and isinstance(family, str):
+                table.setdefault(route, family)
+    return table
+
+
+def catalog_identity(table, route):
+    if table is None:
+        return None, None
+    entry = table.get(catalog_base(route))
+    if not isinstance(entry, dict):
+        return None, None
+    canonical = entry.get("canonical_id")
+    family = entry.get("family")
+    if not isinstance(canonical, str):
+        canonical = None
+    if not isinstance(family, str):
+        family = None
+    return canonical, family
+
+
+def stored_identity(prev_rows, match):
+    canonicals = set()
+    families = set()
+    for row in prev_rows:
+        if row_identity_tuple(row) != match:
+            continue
+        model = row.get("model") if isinstance(row, dict) else None
+        if not isinstance(model, dict):
+            continue
+        if isinstance(model.get("canonical_id"), str):
+            canonicals.add(model["canonical_id"])
+        if isinstance(model.get("family"), str):
+            families.add(model["family"])
+    canonical = next(iter(canonicals)) if len(canonicals) == 1 else None
+    family = next(iter(families)) if len(families) == 1 else None
+    return canonical, family
+
+
+def row_match_tuple(row):
+    model = row.get("model") if isinstance(row, dict) else None
+    key = model.get("key") if isinstance(model, dict) else None
+    canonical = model.get("canonical_id") if isinstance(model, dict) else None
+    suite = row.get("suite") if isinstance(row, dict) else None
+    suite_id = suite.get("id") if isinstance(suite, dict) else None
+    return (
+        key,
+        canonical,
+        row.get("effort") if isinstance(row, dict) else None,
+        row.get("role_type") if isinstance(row, dict) else None,
+        row.get("area") if isinstance(row, dict) else None,
+        suite_id,
+    )
+
+
+def row_identity_tuple(row):
+    model = row.get("model") if isinstance(row, dict) else None
+    key = model.get("key") if isinstance(model, dict) else None
+    suite = row.get("suite") if isinstance(row, dict) else None
+    suite_id = suite.get("id") if isinstance(suite, dict) else None
+    return (
+        key,
+        row.get("effort"),
+        row.get("role_type"),
+        row.get("area"),
+        suite_id,
+    )
+
+
+def withdrawn_run_ids(prev_rows, match):
+    """Run ids that a previous row with the same identity marks withdrawn."""
+    found = set()
+    for row in prev_rows:
+        if row_identity_tuple(row) != match:
+            continue
+        runs = row.get("runs")
+        if not isinstance(runs, list):
+            continue
+        for run in runs:
+            if isinstance(run, dict) and run.get("state") == "withdrawn":
+                run_id = run.get("run_id")
+                if run_id is not None:
+                    found.add(run_id)
+    return found
+
+
+def make_batch_row(key, canonical, family, effort, role, suite_id,
+                    suite_revision, evidence_date, routes):
+    return {
+        "model": {"key": key, "canonical_id": canonical, "family": family},
+        "effort": effort,
+        "role_type": role,
+        "area": "batch",
+        "suite": {"id": suite_id, "revision": suite_revision},
+        "evidence_date": evidence_date,
+        "routes": sorted(routes),
+        "counted": True,
+        "not_counted_reason": None,
+        "runs": [],
+        "n": 0,
+        "worst": None,
+        "median": None,
+        "tokens": None,
+    }
+
+
+def finish_batch_runs(row, runs, repeat_n, repeat_worst, repeat_median):
+    live = [run for run in runs if run.get("state") != "withdrawn"]
+    if len(live) != len(runs):
+        scores = [run["score"] for run in live
+                  if isinstance(run.get("score"), (int, float))
+                  and not isinstance(run.get("score"), bool)]
+        row["n"] = len(live)
+        row["worst"] = min(scores) if scores else None
+        row["median"] = median_of(scores) if scores else None
+    else:
+        row["n"] = repeat_n if isinstance(repeat_n, int) else len(runs)
+        row["worst"] = repeat_worst
+        row["median"] = repeat_median
+    row["runs"] = runs
+    if not live:
+        row["counted"] = False
+        if not row.get("not_counted_reason"):
+            row["not_counted_reason"] = "all runs withdrawn"
+    return row
+
+
+def benchmark_rows(models, catalog, prev_rows_list, current_rev):
+    rows = []
+    for entry in models:
+        if not isinstance(entry, dict):
+            continue
+        route = entry.get("provider_model")
+        if not isinstance(route, str) or route == "":
+            key = str(entry.get("id", "unknown")).lower()
+            effort = "unrecorded"
+            routes = []
+        else:
+            key, effort = derive_route(route)
+            routes = [route]
+        canonical, family = catalog_identity(catalog, route) if routes else (None, None)
+        evidence = entry.get("evidence_date")
+        if not isinstance(evidence, str):
+            evidence = None
+        usage = entry.get("usage")
+        row_tokens = tokens_of(usage) if "usage" in entry else None
+        if "usage" in entry and not isinstance(usage, dict):
+            row_tokens = None
+        row = make_batch_row(key, canonical, family, effort, "build",
+                             "build", current_rev, evidence, routes)
+        row["tokens"] = row_tokens
+        defect = None
+        if not isinstance(entry.get("id"), str) or entry.get("id") == "":
+            defect = "missing id"
+        elif not isinstance(entry.get("score"), dict) or not isinstance(
+                entry.get("score", {}).get("total"), (int, float)):
+            defect = "missing score.total"
+        elif not isinstance(usage, dict) or not all(
+                field in usage for field in ("input", "output", "cacheRead", "cacheWrite")):
+            defect = "missing usage"
+        elif entry.get("ranked") is not True:
+            defect = "ranked is not true"
+        elif not isinstance(entry.get("trust"), dict) or entry.get("trust", {}).get("rankable") is not True:
+            defect = "trust.rankable is not true"
+        elif not isinstance(entry.get("repeats"), dict) or not isinstance(
+                entry.get("repeats", {}).get("n"), int) or entry["repeats"]["n"] < 1:
+            defect = "repeats.n below 1"
+        elif not isinstance(entry.get("fixture_revision"), int):
+            defect = "missing fixture_revision"
+        repeats = entry.get("repeats") if isinstance(entry.get("repeats"), dict) else {}
+        sources = entry.get("sources") if isinstance(entry.get("sources"), dict) else {}
+        regraded = bool(sources) and sources.get("regrade") != sources.get("agent")
+        run_ids = repeats.get("runs") if isinstance(repeats.get("runs"), list) else []
+        totals = repeats.get("totals") if isinstance(repeats.get("totals"), list) else []
+        runs = []
+        for index, run_id in enumerate(run_ids):
+            score = totals[index] if index < len(totals) else None
+            if isinstance(entry.get("fixture_revision"), int) and entry["fixture_revision"] < current_rev:
+                state = "withdrawn"
+            elif regraded:
+                state = "regraded"
+            else:
+                state = "counted"
+            runs.append({
+                "run_id": run_id,
+                "date": evidence,
+                "score": score,
+                "state": state,
+                "tokens": row_tokens,
+            })
+        match = row_identity_tuple(row)
+        sticky = withdrawn_run_ids(prev_rows_list, match)
+        for run in runs:
+            if run.get("run_id") in sticky:
+                run["state"] = "withdrawn"
+        if defect is not None:
+            row["counted"] = False
+            row["not_counted_reason"] = defect
+        finish_batch_runs(row, runs, repeats.get("n"),
+                           repeats.get("worst"), repeats.get("median"))
+        if defect is not None:
+            row["counted"] = False
+            row["not_counted_reason"] = defect
+        rows.append(row)
+    return rows
+
+
+def tracks_rows(tracks_doc, catalog, prev_rows_list, current_rev):
+    rows = []
+    tracks = tracks_doc.get("tracks")
+    if not isinstance(tracks, dict):
+        raise Fail("tracks: renamed envelope: need the tracks object")
+    for suite_id in ("bugfix", "tests", "change", "docs-and-ops"):
+        role = TRACK_SUITES[suite_id]
+        suite_doc = tracks.get(suite_id)
+        if suite_doc is None:
+            continue
+        if not isinstance(suite_doc, dict):
+            raise Fail("tracks: wrong shape in suite %s" % suite_id)
+        models = suite_doc.get("models", [])
+        if not isinstance(models, list):
+            raise Fail("tracks: wrong shape in suite %s" % suite_id)
+        for entry in models:
+            if not isinstance(entry, dict):
+                continue
+            route = entry.get("model")
+            if not isinstance(route, str) or route == "":
+                slug = entry.get("slug")
+                key = str(slug).lower() if isinstance(slug, str) and slug else "unknown"
+                effort = "unrecorded"
+                routes = []
+            else:
+                key, effort = derive_route(route)
+                routes = [route]
+            canonical, family = catalog_identity(catalog, route) if routes else (None, None)
+            evidence = entry.get("evidence_date")
+            if not isinstance(evidence, str):
+                evidence = None
+            row = make_batch_row(key, canonical, family, effort, role,
+                                 suite_id, current_rev, evidence, routes)
+            row["tokens"] = None
+            defect = None
+            if not isinstance(entry.get("slug"), str) or entry.get("slug") == "":
+                defect = "missing slug"
+            elif not isinstance(entry.get("total"), (int, float)) or isinstance(entry.get("total"), bool):
+                defect = "missing total"
+            elif not isinstance(entry.get("repeats"), dict) or not isinstance(
+                    entry.get("repeats", {}).get("n"), int) or entry["repeats"]["n"] < 1:
+                defect = "repeats.n below 1"
+            elif not isinstance(entry.get("fixture_revision"), int):
+                defect = "missing fixture_revision"
+            repeats = entry.get("repeats") if isinstance(entry.get("repeats"), dict) else {}
+            run_ids = repeats.get("runs") if isinstance(repeats.get("runs"), list) else []
+            totals = repeats.get("totals") if isinstance(repeats.get("totals"), list) else []
+            runs = []
+            for index, run_id in enumerate(run_ids):
+                score = totals[index] if index < len(totals) else None
+                if isinstance(entry.get("fixture_revision"), int) and entry["fixture_revision"] < current_rev:
+                    state = "withdrawn"
+                else:
+                    state = "counted"
+                runs.append({
+                    "run_id": run_id,
+                    "date": evidence,
+                    "score": score,
+                    "state": state,
+                    "tokens": None,
+                })
+            match = row_identity_tuple(row)
+            sticky = withdrawn_run_ids(prev_rows_list, match)
+            for run in runs:
+                if run.get("run_id") in sticky:
+                    run["state"] = "withdrawn"
+            if defect is not None:
+                row["counted"] = False
+                row["not_counted_reason"] = defect
+            finish_batch_runs(row, runs, repeats.get("n"),
+                               repeats.get("worst"), repeats.get("median"))
+            if defect is not None:
+                row["counted"] = False
+                row["not_counted_reason"] = defect
+            rows.append(row)
+    return rows
+
+
+def review_rows(review_doc, catalog, prev_rows_list):
+    rows = []
+    routes = review_doc.get("routes")
+    if not isinstance(routes, list):
+        raise Fail("review: renamed envelope: need the routes list")
+    for entry in routes:
+        if not isinstance(entry, dict):
+            continue
+        route = entry.get("route")
+        if not isinstance(route, str) or route == "":
+            continue
+        key, effort = derive_route(route)
+        canonical, family = catalog_identity(catalog, route)
+        passes = entry.get("passes")
+        if not isinstance(passes, list):
+            passes = []
+        complete = [item for item in passes
+                    if isinstance(item, dict) and item.get("state") == "complete"]
+        missing_field = None
+        for item in complete:
+            if item.get("blocker_recall") is None:
+                missing_field = "pass %s missing blocker_recall" % item.get("pass")
+                break
+            if item.get("false_claims") is None:
+                missing_field = "pass %s missing false_claims" % item.get("pass")
+                break
+        dates = [item.get("date") for item in complete if isinstance(item.get("date"), str)]
+        evidence = max(dates) if dates else None
+        row = make_batch_row(key, canonical, family, effort, "review",
+                             "review", None, evidence, [route])
+        row["tokens"] = None
+        runs = []
+        for item in complete:
+            runs.append({
+                "run_id": "%s#pass%s" % (route, item.get("pass")),
+                "date": item.get("date") if isinstance(item.get("date"), str) else None,
+                "score": item.get("score"),
+                "state": "counted",
+                "tokens": None,
+                "blocker_recall": item.get("blocker_recall"),
+                "false_claims": item.get("false_claims"),
+            })
+        match = row_identity_tuple(row)
+        sticky = withdrawn_run_ids(prev_rows_list, match)
+        for run in runs:
+            if run.get("run_id") in sticky:
+                run["state"] = "withdrawn"
+        scores = [item.get("score") for item in complete
+                  if isinstance(item.get("score"), (int, float))
+                  and not isinstance(item.get("score"), bool)]
+        row["runs"] = runs
+        row["n"] = len(complete)
+        row["worst"] = min(scores) if scores else None
+        row["median"] = median_of(scores) if scores else None
+        if entry.get("state") != "complete":
+            row["counted"] = False
+            row["not_counted_reason"] = "route state is not complete"
+        elif len(complete) < MIN_COUNT:
+            row["counted"] = False
+            row["not_counted_reason"] = "fewer than %d complete passes" % MIN_COUNT
+        elif missing_field is not None:
+            row["counted"] = False
+            row["not_counted_reason"] = missing_field
+        else:
+            row["counted"] = True
+            row["not_counted_reason"] = None
+        rows.append(row)
+    return rows
+
+
+def round_int(value):
+    try:
+        return int(round(value))
+    except (TypeError, ValueError, OverflowError):
+        return None
+
+
+def real_work_rows(real_doc, catalog, prev_rows_list, family_routes):
+    if "producer" not in real_doc:
+        raise Fail("real-work: renamed envelope: need the producer list")
+    producer = real_doc.get("producer", [])
+    checker = real_doc.get("checker", [])
+    if not isinstance(producer, list):
+        raise Fail("real-work: renamed envelope: need the producer list")
+    if not isinstance(checker, list):
+        raise Fail("real-work: renamed envelope: need the checker list")
+    source = real_doc.get("source", {})
+    if not isinstance(source, dict):
+        source = {}
+    window = {
+        "from": source.get("read_date") if isinstance(source.get("read_date"), str) else None,
+        "to": source.get("export_date") if isinstance(source.get("export_date"), str) else None,
+    }
+    evidence_date = window["to"]
+    rows = []
+
+    def identity_for(model_value):
+        if not isinstance(model_value, str) or model_value == "":
+            return None, "unrecorded", []
+        key, _effort = derive_route(model_value)
+        canonical, family = catalog_identity(catalog, model_value)
+        return (key, canonical, family)
+
+    for entry in producer:
+        if not isinstance(entry, dict):
+            continue
+        model_value = entry.get("model")
+        if not isinstance(model_value, str) or model_value == "":
+            continue
+        key, canonical, family = identity_for(model_value)
+        roles = entry.get("roles")
+        if not isinstance(roles, list):
+            roles = []
+        role_set = set(item for item in roles if isinstance(item, str))
+        if role_set & {"green", "coder"}:
+            role = "build"
+        elif "red" in role_set:
+            role = "tests"
+        elif role_set & {"record", "small"}:
+            role = "record"
+        elif role_set & {"acceptance", "phase-acceptance", "final-acceptance"}:
+            role = "acceptance"
+        else:
+            continue
+        routes = entry.get("routes")
+        if not isinstance(routes, list):
+            routes = []
+        routes = sorted(item for item in routes if isinstance(item, str))
+        tasks = entry.get("tasks")
+        accepted = entry.get("accepted")
+        first_round = entry.get("first_round")
+        rate = first_round.get("value") if isinstance(first_round, dict) else None
+        if not isinstance(rate, (int, float)) or isinstance(rate, bool):
+            rate = None
+        mean_rework = entry.get("mean_rework")
+        if not isinstance(mean_rework, (int, float)) or isinstance(mean_rework, bool):
+            mean_rework = None
+        pass_count = entry.get("pass") if isinstance(entry.get("pass"), int) else 0
+        fail_count = entry.get("fail") if isinstance(entry.get("fail"), int) else 0
+        error_count = entry.get("error") if isinstance(entry.get("error"), int) else 0
+        escapes = entry.get("escapes")
+        if escapes is None:
+            escapes = entry.get("escaped_findings")
+        if not isinstance(escapes, int):
+            escapes = 0
+        gate_runs = entry.get("runs") if isinstance(entry.get("runs"), int) else 0
+        tasks_int = tasks if isinstance(tasks, int) else 0
+        accepted_int = accepted if isinstance(accepted, int) else 0
+        first_round_accepted = round_int(rate * accepted_int) if rate is not None else None
+        rework_rounds = round_int(mean_rework * tasks_int) if mean_rework is not None else None
+        if canonical is None:
+            stored_canonical, stored_family = stored_identity(
+                prev_rows_list, (key, "unrecorded", role, "real_work", None))
+            canonical = stored_canonical
+            family = stored_family
+        if family is None:
+            for route in routes:
+                if route in family_routes:
+                    family = family_routes[route]
+                    break
+        counted = tasks_int >= MIN_COUNT and rate is not None
+        if counted:
+            reason = None
+        elif tasks_int < MIN_COUNT:
+            reason = "tasks %d below MIN_COUNT %d" % (tasks_int, MIN_COUNT)
+        else:
+            reason = "null rate"
+        rows.append({
+            "model": {"key": key, "canonical_id": canonical, "family": family},
+            "effort": "unrecorded",
+            "role_type": role,
+            "area": "real_work",
+            "suite": None,
+            "evidence_date": evidence_date,
+            "routes": routes,
+            "counted": counted,
+            "not_counted_reason": reason,
+            "window": dict(window),
+            "tasks": tasks_int,
+            "known": pass_count + fail_count,
+            "accepted": accepted_int,
+            "first_round_accepted": first_round_accepted,
+            "rework_rounds": rework_rounds,
+            "gate_runs": gate_runs,
+            "escapes": escapes,
+            "provider_errors": error_count,
+            "tokens": None,
+            "tokens_note": TOKENS_NOTE,
+        })
+
+    for entry in checker:
+        if not isinstance(entry, dict):
+            continue
+        model_value = entry.get("model")
+        if not isinstance(model_value, str) or model_value == "":
+            continue
+        key, canonical, family = identity_for(model_value)
+        roles = entry.get("roles")
+        if not isinstance(roles, list):
+            roles = []
+        role_set = set(item for item in roles if isinstance(item, str))
+        if role_set & {"acceptance", "phase-acceptance", "final-acceptance"}:
+            role = "acceptance"
+        elif role_set & {"record", "small"}:
+            role = "record"
+        else:
+            continue
+        routes = entry.get("routes")
+        if not isinstance(routes, list):
+            routes = []
+        routes = sorted(item for item in routes if isinstance(item, str))
+        pass_count = entry.get("pass") if isinstance(entry.get("pass"), int) else 0
+        fail_count = entry.get("fail") if isinstance(entry.get("fail"), int) else 0
+        error_count = entry.get("error") if isinstance(entry.get("error"), int) else 0
+        escapes = entry.get("escapes")
+        if escapes is None:
+            escapes = entry.get("escaped_findings")
+        if not isinstance(escapes, int):
+            escapes = 0
+        gate_runs = entry.get("runs") if isinstance(entry.get("runs"), int) else 0
+        pass_rate = entry.get("pass_rate")
+        rate = pass_rate.get("value") if isinstance(pass_rate, dict) else None
+        if not isinstance(rate, (int, float)) or isinstance(rate, bool):
+            rate = None
+        if canonical is None:
+            stored_canonical, stored_family = stored_identity(
+                prev_rows_list, (key, "unrecorded", role, "real_work", None))
+            canonical = stored_canonical
+            family = stored_family
+        if family is None:
+            for route in routes:
+                if route in family_routes:
+                    family = family_routes[route]
+                    break
+        counted = gate_runs >= MIN_COUNT and rate is not None
+        if counted:
+            reason = None
+        elif gate_runs < MIN_COUNT:
+            reason = "runs %d below MIN_COUNT %d" % (gate_runs, MIN_COUNT)
+        else:
+            reason = "null rate"
+        rows.append({
+            "model": {"key": key, "canonical_id": canonical, "family": family},
+            "effort": "unrecorded",
+            "role_type": role,
+            "area": "real_work",
+            "suite": None,
+            "evidence_date": evidence_date,
+            "routes": routes,
+            "counted": counted,
+            "not_counted_reason": reason,
+            "window": dict(window),
+            "tasks": None,
+            "known": pass_count + fail_count,
+            "accepted": None,
+            "first_round_accepted": None,
+            "rework_rounds": None,
+            "gate_runs": gate_runs,
+            "escapes": escapes,
+            "provider_errors": error_count,
+            "tokens": None,
+            "tokens_note": TOKENS_NOTE,
+        })
+    return rows, window
+
+
+def apply_stored_identity(rows, catalog, prev_rows_list, family_routes):
+    for row in rows:
+        if row.get("area") != "batch":
+            continue
+        model = row.get("model")
+        if not isinstance(model, dict):
+            continue
+        if model.get("canonical_id") is None:
+            match = row_identity_tuple(row)
+            canonical, family = stored_identity(prev_rows_list, match)
+            model["canonical_id"] = canonical
+            if family is not None:
+                model["family"] = family
+        if model.get("family") is None:
+            for route in row.get("routes", []):
+                if route in family_routes:
+                    model["family"] = family_routes[route]
+                    break
+
+
+def merge_row_groups(rows):
+    grouped = {}
+    order = []
+    for row in rows:
+        model = row.get("model", {})
+        suite = row.get("suite") if isinstance(row.get("suite"), dict) else None
+        suite_id = suite.get("id") if isinstance(suite, dict) else None
+        group_key = (
+            model.get("key"),
+            model.get("canonical_id"),
+            row.get("effort"),
+            row.get("role_type"),
+            row.get("area"),
+            suite_id,
+            tuple(row.get("routes", [])),
+        )
+        if group_key not in grouped:
+            grouped[group_key] = row
+            order.append(group_key)
+        else:
+            target = grouped[group_key]
+            existing_ids = set(run.get("run_id") for run in target.get("runs", [])
+                               if isinstance(run, dict))
+            for run in row.get("runs", []):
+                if isinstance(run, dict) and run.get("run_id") not in existing_ids:
+                    target.setdefault("runs", []).append(run)
+                    existing_ids.add(run.get("run_id"))
+    return [grouped[key] for key in order]
+
+
+def coverage_rows(rows, routed, catalog):
+    seen = set()
+    for row in rows:
+        model = row.get("model", {})
+        seen.add((model.get("key"), row.get("role_type")))
+    keys = []
+    for route in routed:
+        key, _effort = derive_route(route)
+        if key not in keys:
+            keys.append(key)
+    base_of_key = {}
+    for route in routed:
+        key, _effort = derive_route(route)
+        if key not in base_of_key:
+            base_of_key[key] = route
+    added = []
+    for key in keys:
+        for role in ROLE_TYPES:
+            if (key, role) in seen:
+                continue
+            canonical, family = (None, None)
+            if base_of_key.get(key):
+                canonical, family = catalog_identity(catalog, base_of_key[key])
+            added.append({
+                "model": {"key": key, "canonical_id": canonical, "family": family},
+                "effort": "unrecorded",
+                "role_type": role,
+                "area": "batch",
+                "suite": None,
+                "evidence_date": None,
+                "routes": [],
+                "counted": False,
+                "not_counted_reason": "no evidence",
+                "runs": [],
+                "n": 0,
+                "worst": None,
+                "median": None,
+                "tokens": None,
+            })
+            seen.add((key, role))
+    return added
+
+
+def force_no_evidence(rows):
+    for row in rows:
+        row["counted"] = False
+        row["not_counted_reason"] = "no evidence"
+
+
+def load_previous(path):
+    if path is None or not os.path.exists(path):
+        return None
+    doc = load_json_file(path, "previous")
+    require_dict(doc, "previous")
+    revision = doc.get("revision")
+    if isinstance(revision, bool) or not isinstance(revision, int) or revision < 1:
+        raise Fail("previous: bad revision")
+    return doc
+
+
+def request_date(value):
+    if not isinstance(value, str):
+        return None
+    match = DATE_RE.match(value[:10])
+    if not match:
+        return None
+    try:
+        datetime(int(match.group(1)), int(match.group(2)), int(match.group(3)))
+    except ValueError:
+        return None
+    return value[:10]
+
+
+def load_requests(path):
+    if path is None:
+        return []
+    doc = load_json_file(path, "requests")
+    if not isinstance(doc, list):
+        raise Fail("requests: wrong shape: need a JSON list")
+    seen = set()
+    for item in doc:
+        if not isinstance(item, dict):
+            raise Fail("requests: wrong shape: need request objects")
+        for field in ("id", "model_key", "effort", "role_type", "requested_at"):
+            if not isinstance(item.get(field), str) or item.get(field) == "":
+                raise Fail("requests: wrong shape: field %s" % field)
+        if item["id"] in seen:
+            raise Fail("requests: duplicate id %s" % item["id"])
+        seen.add(item["id"])
+        if request_date(item["requested_at"]) is None:
+            raise Fail("requests: bad requested_at for %s" % item["id"])
+    return doc
+
+
+def has_batch_path(model_key, routed, row_routes, catalog):
+    wanted = norm_key(model_key)
+    if catalog is not None:
+        for base, entry in catalog.items():
+            if not isinstance(entry, dict):
+                continue
+            candidates = set()
+            if isinstance(base, str):
+                candidates.add(norm_key(base))
+            for field in ("canonical_id", "id"):
+                value = entry.get(field)
+                if isinstance(value, str):
+                    candidates.add(norm_key(value))
+            if wanted in candidates:
+                return bool(entry.get("go"))
+    for route in list(routed) + list(row_routes):
+        if not isinstance(route, str):
+            continue
+        key, _effort = derive_route(route)
+        if norm_key(key) == wanted and route_provider(route) == "opencode-go":
+            return True
+    return False
+
+
+def known_model(model_key, routed, row_keys, catalog):
+    wanted = norm_key(model_key)
+    for route in routed:
+        if not isinstance(route, str):
+            continue
+        key, _effort = derive_route(route)
+        if norm_key(key) == wanted:
+            return True
+    if catalog is not None:
+        for base, entry in catalog.items():
+            if not isinstance(entry, dict):
+                continue
+            candidates = set()
+            if isinstance(base, str):
+                candidates.add(norm_key(base))
+            for field in ("canonical_id", "id"):
+                value = entry.get(field)
+                if isinstance(value, str):
+                    candidates.add(norm_key(value))
+            if wanted in candidates:
+                return True
+    return wanted in row_keys
+
+
+def answer_requests(requests, rows, routed, catalog, clock):
+    answers = []
+    row_keys = set()
+    row_routes = []
+    for row in rows:
+        model = row.get("model", {})
+        if isinstance(model.get("key"), str):
+            row_keys.add(norm_key(model["key"]))
+        for route in row.get("routes", []):
+            row_routes.append(route)
+    for item in requests:
+        model_key = item["model_key"]
+        effort = item["effort"]
+        role = item["role_type"]
+        requested_at = request_date(item["requested_at"])
+        if role not in ROLE_TYPES:
+            answers.append({"id": item["id"], "state": "skipped",
+                            "date": None, "reason": "unknown role type"})
+            continue
+        if effort not in EFFORTS:
+            answers.append({"id": item["id"], "state": "skipped",
+                            "date": None, "reason": "unknown effort"})
+            continue
+        if not known_model(model_key, routed, row_keys, catalog):
+            answers.append({"id": item["id"], "state": "skipped",
+                            "date": None, "reason": "unknown model key"})
+            continue
+        best = None
+        for row in rows:
+            if row.get("counted") is not True:
+                continue
+            model = row.get("model", {})
+            if norm_key(str(model.get("key", ""))) != norm_key(model_key):
+                continue
+            if row.get("effort") != effort or row.get("role_type") != role:
+                continue
+            date = row.get("evidence_date")
+            if not isinstance(date, str) or request_date(date) is None:
+                continue
+            if date <= requested_at:
+                continue
+            if best is None or date > best:
+                best = date
+        if best is not None:
+            answers.append({"id": item["id"], "state": "scored",
+                            "date": best, "reason": "counted row with newer evidence_date"})
+            continue
+        if has_batch_path(model_key, routed, row_routes, catalog):
+            answers.append({"id": item["id"], "state": "scheduled",
+                            "date": next_day(clock_date(clock)),
+                            "reason": "next routine run"})
+        else:
+            answers.append({"id": item["id"], "state": "skipped",
+                            "date": None, "reason": "no batch path for this provider"})
+    return answers
+
+
+def read_run_check(db_path):
+    if not os.path.exists(db_path):
+        return None
+    quoted = db_path.replace("%", "%25").replace("?", "%3F").replace("#", "%23")
+    try:
+        connection = sqlite3.connect("file:%s?mode=ro" % quoted, uri=True)
+    except sqlite3.Error as exc:
+        raise Fail("run_check: cannot open database: %s" % exc)
+    try:
+        try:
+            cursor = connection.execute("SELECT run_id, state, left_pick FROM run_check")
+            fetched = cursor.fetchall()
+        except sqlite3.Error as exc:
+            raise Fail("run_check: cannot read table run_check: %s" % exc)
+    finally:
+        connection.close()
+    allowed = set()
+    for run_id, state, left_pick in fetched:
+        if type(run_id) is not int:
+            continue
+        if state != "checked" or left_pick != 0:
+            continue
+        allowed.add(run_id)
+    return allowed
+
+
+def find_outcome_date(outcomes_dir):
+    try:
+        names = os.listdir(outcomes_dir)
+    except OSError:
+        raise Fail("outcomes: missing directory")
+    dates = []
+    for name in names:
+        match = re.fullmatch(r"ra-outcomes-(\d{4}-\d{2}-\d{2})\.json", name)
+        if match:
+            dates.append(match.group(1))
+    dates.sort()
+    for date in reversed(dates):
+        wanted = ["ra-outcomes-%s.json" % date,
+                  "aa-reliability-%s.json" % date,
+                  "allowed-routes-%s.json" % date]
+        if all(os.path.isfile(os.path.join(outcomes_dir, name)) for name in wanted):
+            return date
+    raise Fail("outcomes: no complete dated input set")
+
+
+def filtered_real_work(allowed_ids, outcomes_dir, script_harness):
+    date = find_outcome_date(outcomes_dir)
+    names = ["ra-outcomes-%s.json" % date,
+             "aa-reliability-%s.json" % date,
+             "allowed-routes-%s.json" % date]
+    outcomes_path = os.path.join(outcomes_dir, names[0])
+    outcome_rows = load_json_file(outcomes_path, "outcomes")
+    if not isinstance(outcome_rows, list):
+        raise Fail("outcomes: wrong shape: need a JSON list")
+    kept = []
+    no_id = 0
+    for item in outcome_rows:
+        run_id = item.get("run_id") if isinstance(item, dict) else None
+        if type(run_id) is not int:
+            no_id += 1
+            continue
+        if run_id in allowed_ids:
+            kept.append(item)
+    if no_id > 0:
+        print("outcomes: excluded %d rows without an integer run_id" % no_id)
+    work_dir = tempfile.mkdtemp(prefix="bench-evidence-outcomes-")
+    try:
+        for name in names[1:]:
+            with open(os.path.join(outcomes_dir, name), "rb") as handle:
+                blob = handle.read()
+            with open(os.path.join(work_dir, name), "wb") as handle:
+                handle.write(blob)
+        with open(os.path.join(work_dir, names[0]), "w", encoding="utf-8") as handle:
+            json.dump(kept, handle)
+        lines = []
+        for name in names:
+            with open(os.path.join(work_dir, name), "rb") as handle:
+                blob = handle.read()
+            digest = hashlib.sha256(blob).hexdigest()
+            lines.append("%s  %d  %s" % (digest, len(blob), name))
+        manifest = os.path.join(work_dir, "MANIFEST-%s.txt" % date)
+        with open(manifest, "w", encoding="utf-8") as handle:
+            handle.write("\n".join(lines) + "\n")
+        tsx = os.path.join(script_harness, "node_modules", ".bin", "tsx")
+        real_work_ts = os.path.join(script_harness, "model-guide", "real-work.ts")
+        if not (os.path.isfile(tsx) and os.access(tsx, os.X_OK)):
+            raise Fail("outcomes: tsx tool is missing")
+        if not os.path.isfile(real_work_ts):
+            raise Fail("outcomes: real-work.ts is missing")
+        out_dir = tempfile.mkdtemp(prefix="bench-evidence-realwork-")
+        try:
+            result = subprocess.run(
+                [tsx, real_work_ts, "--manifest", manifest, "--out", out_dir],
+                cwd=script_harness,
+                stdout=subprocess.PIPE,
+                stderr=subprocess.PIPE,
+                text=True,
+                timeout=180,
+            )
+        except OSError as exc:
+            raise Fail("outcomes: cannot run real-work.ts: %s" % exc)
+        if result.returncode != 0:
+            raise Fail("outcomes: real-work.ts refused the filtered input")
+        doc = load_json_file(os.path.join(out_dir, "real-work.json"), "outcomes")
+        final_doc = require_dict(doc, "outcomes")
+        try:
+            os.remove(os.path.join(out_dir, "real-work.json"))
+            os.rmdir(out_dir)
+        except OSError:
+            pass
+        return final_doc
+    finally:
+        for path in (work_dir,):
+            try:
+                for name in os.listdir(path):
+                    try:
+                        os.remove(os.path.join(path, name))
+                    except OSError:
+                        pass
+                os.rmdir(path)
+            except OSError:
+                pass
+
+
+def build_document(args, script_harness, repo, home):
+    out_path = pick(args.out, "BENCH_EVIDENCE_OUT", None)
+    if out_path is None:
+        raise Fail("out: need --out or BENCH_EVIDENCE_OUT")
+    previous_path = pick(args.previous, "BENCH_EVIDENCE_PREV", None)
+    clock = parse_clock(pick(args.clock, "BENCH_EVIDENCE_CLOCK", None))
+    commit = pick(getattr(args, "bench_commit", None),
+                  "BENCH_EVIDENCE_COMMIT", None)
+    if commit is None:
+        commit = head_commit(repo)
+    if not valid_commit(commit):
+        raise Fail("bench-commit: need 40 lowercase hex")
+
+    check_clean_tree(repo)
+
+    benchmark_path = pick(args.benchmark, "BENCH_EVIDENCE_BENCHMARK",
+                          os.path.join(repo, "docs", "assets", "data", "benchmark.json"))
+    tracks_path = pick(args.tracks, "BENCH_EVIDENCE_TRACKS",
+                       os.path.join(repo, "docs", "assets", "data", "tracks.json"))
+    review_path = pick(args.review, "BENCH_EVIDENCE_REVIEW",
+                       os.path.join(repo, "docs", "assets", "data", "review.json"))
+    real_work_path = pick(args.real_work, "BENCH_EVIDENCE_REAL_WORK",
+                          os.path.join(repo, "docs", "assets", "data", "real-work.json"))
+    routes_path = pick(args.routes, "BENCH_EVIDENCE_ROUTES",
+                       os.path.join(home, ".config", "ra-quota", "routes.json"))
+    catalog_path = pick(args.catalog, "BENCH_EVIDENCE_CATALOG", None)
+    requests_path = pick(args.requests, "BENCH_EVIDENCE_REQUESTS", None)
+    run_check_path = pick(args.run_check, "BENCH_EVIDENCE_RUN_CHECK",
+                          os.path.join(home, ".local", "state", "ra-quota",
+                                       "cost", "cost-order.sqlite"))
+    outcomes_dir = pick(args.outcomes_input, "BENCH_EVIDENCE_OUTCOMES",
+                        os.path.join(home, ".local", "share", "lending-desk-bench",
+                                     "model-guide", "input"))
+
+    benchmark_doc = require_dict(load_json_file(benchmark_path, "benchmark"), "benchmark")
+    if not isinstance(benchmark_doc.get("models"), list):
+        raise Fail("benchmark: renamed envelope: need the models list")
+    tracks_doc = require_dict(load_json_file(tracks_path, "tracks"), "tracks")
+    review_doc = require_dict(load_json_file(review_path, "review"), "review")
+    catalog = load_catalog(catalog_path)
+    routes_doc = require_dict(load_json_file(routes_path, "routes"), "routes")
+    if not isinstance(routes_doc.get("allowedRoutes"), list):
+        raise Fail("routes: renamed envelope: need the allowedRoutes list")
+    routed = routes_doc["allowedRoutes"]
+    for route in routed:
+        if not isinstance(route, str):
+            raise Fail("routes: wrong shape: need route strings")
+    requests = load_requests(requests_path)
+
+    prev_doc = load_previous(previous_path)
+    prev_rows_list = prev_doc.get("rows", []) if prev_doc else []
+    if not isinstance(prev_rows_list, list):
+        prev_rows_list = []
+    if prev_doc is None and os.path.exists(out_path):
+        try:
+            with open(out_path, encoding="utf-8") as handle:
+                candidate = json.load(handle)
+            if isinstance(candidate, dict):
+                revision = candidate.get("revision")
+                if type(revision) is int and revision >= 1:
+                    prev_doc = candidate
+                    prev_rows_list = candidate.get("rows", [])
+                    if not isinstance(prev_rows_list, list):
+                        prev_rows_list = []
+        except (OSError, UnicodeDecodeError, json.JSONDecodeError):
+            prev_doc = None
+            prev_rows_list = []
+
+    current_rev = current_fixture_revision(script_harness, benchmark_doc, tracks_doc)
+
+    allowed_ids = read_run_check(run_check_path)
+    filter_active = allowed_ids is not None
+    if filter_active:
+        real_doc = filtered_real_work(allowed_ids, outcomes_dir, script_harness)
+    else:
+        real_doc = require_dict(load_json_file(real_work_path, "real-work"), "real-work")
+
+    batch = []
+    batch.extend(benchmark_rows(benchmark_doc.get("models", []), catalog,
+                                prev_rows_list, current_rev))
+    batch.extend(tracks_rows(tracks_doc, catalog, prev_rows_list, current_rev))
+    batch.extend(review_rows(review_doc, catalog, prev_rows_list))
+    family_routes = load_family_routes(repo)
+    real_rows, _window = real_work_rows(real_doc, catalog, prev_rows_list, family_routes)
+
+    rows = merge_row_groups(batch + real_rows)
+    apply_stored_identity(rows, catalog, prev_rows_list, family_routes)
+
+    current_tuples = set(row_identity_tuple(row) for row in rows)
+    for prev_row in prev_rows_list:
+        if not isinstance(prev_row, dict):
+            continue
+        if row_identity_tuple(prev_row) not in current_tuples:
+            rows.append(prev_row)
+
+    if len(routed) == 0:
+        force_no_evidence(rows)
+    else:
+        rows.extend(coverage_rows(rows, routed, catalog))
+
+    weights = {}
+    benchmark_block = benchmark_doc.get("benchmark")
+    if isinstance(benchmark_block, dict):
+        scoring = benchmark_block.get("scoring")
+        if isinstance(scoring, dict) and isinstance(scoring.get("weights"), dict):
+            weights = scoring["weights"]
+    build_payload = {
+        "weights": weights,
+        "models": sorted(
+            (canonical_json(entry) for entry in benchmark_doc["models"]
+             if isinstance(entry, dict)),
+        ),
+    }
+    track_payloads = {}
+    tracks_block = tracks_doc.get("tracks", {})
+    for suite_id in ("bugfix", "tests", "change", "docs-and-ops"):
+        suite_doc = tracks_block.get(suite_id) if isinstance(tracks_block, dict) else None
+        suite_weights = {}
+        suite_models = []
+        if isinstance(suite_doc, dict):
+            if isinstance(suite_doc.get("weights"), dict):
+                suite_weights = suite_doc["weights"]
+            for entry in suite_doc.get("models", []):
+                if isinstance(entry, dict):
+                    suite_models.append(canonical_json(entry))
+        track_payloads[suite_id] = {"weights": suite_weights,
+                                    "models": sorted(suite_models)}
+    suites = [
+        {"id": "build", "revision": current_rev, "hash": suite_hash(build_payload)},
+        {"id": "bugfix", "revision": current_rev,
+         "hash": suite_hash(track_payloads["bugfix"])},
+        {"id": "tests", "revision": current_rev,
+         "hash": suite_hash(track_payloads["tests"])},
+        {"id": "change", "revision": current_rev,
+         "hash": suite_hash(track_payloads["change"])},
+        {"id": "review", "revision": None, "hash": suite_hash(review_doc)},
+        {"id": "docs-and-ops", "revision": current_rev,
+         "hash": suite_hash(track_payloads["docs-and-ops"])},
+    ]
+
+    answers = answer_requests(requests, rows, routed, catalog, clock)
+
+    if prev_doc is not None:
+        revision = prev_doc.get("revision", 0) + 1
+    else:
+        revision = 1
+    doc = {
+        "schema": SCHEMA,
+        "revision": revision,
+        "published_at": clock,
+        "bench_commit": commit,
+        "suites": suites,
+        "rows": rows,
+        "requests": answers,
+        "ratings": [],
+    }
+    if filter_active:
+        doc["real_work_filter"] = FILTER_VALUE
+    return doc, out_path, commit, prev_doc
+
+
+def documents_equal_except_meta(new_doc, old_doc):
+    def canonical(doc):
+        reduced = {key: value for key, value in doc.items()
+                   if key not in ("published_at", "bench_commit", "revision")}
+        return canonical_json(reduced)
+    try:
+        return canonical(new_doc) == canonical(old_doc)
+    except (TypeError, ValueError):
+        return False
+
+
+def main(argv=None):
+    args = parse_args(sys.argv[1:] if argv is None else argv)
+    script_harness = os.path.dirname(os.path.abspath(__file__))
+    repo = find_repo()
+    home = os.environ.get("HOME", "")
+    try:
+        doc, out_path, _commit, prev_doc = build_document(args, script_harness, repo, home)
+    except Fail as exc:
+        print(str(exc), file=sys.stderr)
+        return 2
+    except Exception as exc:  # noqa: BLE001 - fail closed, never a traceback
+        print("internal error: %s" % exc, file=sys.stderr)
+        return 1
+    if prev_doc is not None and documents_equal_except_meta(doc, prev_doc):
+        print("no content change: the evidence file is current")
+        return 3
+    parent = os.path.dirname(os.path.abspath(out_path))
+    try:
+        os.makedirs(parent, exist_ok=True)
+    except OSError as exc:
+        print("out: cannot make parent directory: %s" % exc, file=sys.stderr)
+        return 2
+    text = json.dumps(doc, indent=2, sort_keys=False, ensure_ascii=True) + "\n"
+    tmp_path = None
+    try:
+        handle, tmp_path = tempfile.mkstemp(
+            dir=parent, prefix=".evidence-", suffix=".tmp")
+        with os.fdopen(handle, "w", encoding="utf-8") as stream:
+            stream.write(text)
+        os.replace(tmp_path, out_path)
+        tmp_path = None
+    except OSError as exc:
+        print("out: cannot write file: %s" % exc, file=sys.stderr)
+        return 2
+    finally:
+        if tmp_path is not None:
+            try:
+                os.remove(tmp_path)
+            except OSError:
+                pass
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

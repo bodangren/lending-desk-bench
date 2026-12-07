@@ -94,6 +94,7 @@ PUBLISH_ALLOW=(
   "docs/assets/data/real-work.json"
   "docs/assets/data/model-guide.json"
   "docs/assets/data/review.json"
+  "docs/assets/data/evidence.json"
   "docs/index.html"
 )
 # The model pages docs/models/<id>.html of the ids in benchmark.json are also
