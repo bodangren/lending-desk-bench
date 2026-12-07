@@ -648,6 +648,11 @@ reviews of Phase 1b. The Part A reviews at `b9907f1` failed.
 The review artifacts sit under
 `measure/runs/bench_evidence_20261207/review-*-b9907f1.*`.
 
+PM correction 00:30 ICT, 2026-12-08: item 1(b) of the PM decision
+of 2026-12-07 23:35 ICT is superseded. FR-17 keeps the bench
+order rule only. Tests and record outcome rows stay counted by
+the FR-15 count rule.
+
 Finding dispositions:
 
 - A-F1 [Blocker] review-a: FIX (arm merge recompute, FR-17).
@@ -678,12 +683,15 @@ Finding dispositions:
 
 Escalations:
 
-- C-F1 split by owner (PM decision 2026-12-07 23:35 ICT). Bench
-  side FIX: the order rule and the missing-tasks rule in FR-17.
-  Tools side, not bench work: null tokens on batch rows, the
-  picker real-work role types (acceptance, review, strategy),
-  docs-and-ops absent from the picker `suiteRoleTypes`, and the
-  date window. The PM passes that list to the tools session.
+- C-F1 split by owner (PM decision 2026-12-07 23:35 ICT, corrected
+  2026-12-08 00:30 ICT). Bench side FIX: the order rule only in
+  FR-17. The correction replaces item 1(b) of the 23:35 decision.
+  The tools reader now accepts outcome rows for build, tests,
+  review and record. Tools side, not bench work: null tokens on
+  batch rows, the picker real-work role types (acceptance,
+  review, strategy), docs-and-ops absent from the picker
+  `suiteRoleTypes`, and the date window. The PM passes that list
+  to the tools session.
 - A-F1 arm note for the PM: arms are not repeats. Two arms with
   one run each give `n` 2. The PM floor `n >= 3` wants repeats.
 - Provider merge (A-F2, C-F5): the PM decision keeps one outcome
@@ -705,10 +713,11 @@ Escalations:
   rule, both envelope shapes, the duplicate-id failed read, and
   fixture copies only; one merged outcome row with the
   `providers` list and the FR-2 canonical-id rule; the bench
-  picker rules (the order reason on a counted build row, the
-  `missing tasks` reason on tests and record outcome rows, and
-  no hit on review or strategy outcome rows); the scratch git
-  helper runs with a scratch `HOME` and isolated git config.
+  picker rules (the order reason on a counted build row, tests
+  and record outcome rows stay counted by the FR-15 count rule,
+  and outcome rows of every role type take no tasks fault); the
+  scratch git helper runs with a scratch `HOME` and isolated
+  git config.
   Owner role: mid-red.
   Evidence: 5d31d9d4d90086d5568ad4ccd8f45720d4279cc7 (test file and
   fixtures). New cases are EV-141 to EV-151.
@@ -742,6 +751,7 @@ Escalations:
   No case fails on a fixture fault or a syntax fault.
   Log: measure/runs/bench_evidence_20261207/red-p1g-evidence-file.log.
 - [ ] 1.35 Green: Implement FR-17 in `harness/export-evidence.py`.
+  Tests and record outcome rows count by the FR-15 count rule.
   Publish revision 6 from a clean detached worktree of the Green
   base with an explicit `--bench-commit`, `--runs-dir` at the
   real runs folder, `--outcomes-db` at the real `outcomes.sqlite`
@@ -758,8 +768,10 @@ Escalations:
   committed file: per role type rows, counted, real effort,
   `default`, unrecorded and dated; the number of track rows
   whose `n` differs from the live run count (must be 0); the
-  requests answered by state; and the counted counts after the
-  bench picker rules. Owner role: jr-green.
+  requests answered by state. Record the counted counts after
+  the bench order rule. Tests and record outcome rows count as
+  before. Report how many of the 9 tests and record outcome
+  rows are `counted: true`. Owner role: jr-green.
 
 ## Phase 1f: Evidence file revision 7 (tests repeats)
 

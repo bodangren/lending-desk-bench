@@ -1041,6 +1041,9 @@ The spec fixes each one before its own review.
   Review A holds F1 to F5. Review B holds F1, F2 and F3.
   Review C holds F-C1 to F-C7. FR-17 fixes the bench defects.
   PM decisions of 2026-12-07 23:35 ICT settle the picker split.
+  PM correction 2026-12-08 00:30 ICT replaces item 1(b) of that
+  decision. The correction withdraws the tasks fault for outcome
+  rows.
   The same decisions keep the outcome provider merge. This
   requirement publishes revision 6.
 - **Arms (A-F1).** The exporter merges the two arms of each track
@@ -1105,7 +1108,6 @@ The spec fixes each one before its own review.
   | `real-work.json` checker | `runs` | `runs <n> below MIN_COUNT 5` |
   | `real-work.json` checker | `pass_rate.value` rate | `null rate` |
   | `real_work` build row (producer) | `accepted <= known <= tasks` | `accepted, known and tasks out of order` |
-  | outcome `real_work` row, role build, tests, record or acceptance | integer `tasks` | `missing tasks` |
 - **Identity restore (A-F5).** Stored identity restores from the
   previous file only when the model key matches. The exact route
   list must match too. A mismatch takes null. A mismatch can take
@@ -1151,20 +1153,33 @@ The spec fixes each one before its own review.
   provider ban stays for batch and `real-work.json` rows.
 - **Picker rules, bench side (C-F1 split).** A row that breaks the
   card rules is not counted. No tokens, dates or tasks get invented.
-  First, a build `real_work` row from the producer must satisfy
+  A build `real_work` row from `real-work.json` must satisfy
   `accepted <= known <= tasks`. The three values come straight
   from the producer source. `known` is `pass` plus `fail`. A
   broken order gives `counted: false` with reason `accepted,
   known and tasks out of order`. Four live build rows break the
-  order at revision 5. Second, an outcome `real_work` row of role
-  build, tests, record or acceptance with no integer `tasks`
-  field gives `counted: false` with reason `missing tasks`. The
-  card lists those four role types at FR-4. This rule makes the
-  9 live tests and record outcome rows `counted: false`. Review
-  and strategy outcome rows take no hit from this rule. Consumer-owned,
-  out of bench scope: null batch tokens, picker real-work role
-  types (acceptance, review, strategy), docs-and-ops absent from
-  the picker `suiteRoleTypes`, and the date window.
+  order at revision 5 (evidence rows 58 to 61). They take
+  `counted: false` with that reason.
+  Outcome rows of every role type count by the FR-15 count rule.
+  Tests and record outcome rows take part in that rule. The rule
+  needs 10 or more decided runs. It needs an effort in the
+  allowed set. An outcome row has no `tasks` field by design.
+  The FR-15 field list for a new row holds no `tasks` field.
+  An outcome row needs no `tasks` field. A row with no `tasks`
+  field is a valid outcome row. It is not a fault.
+  The 9 live tests and record outcome rows (5 tests and 4 record)
+  have the same valid shape as the 26 review outcome rows. Each
+  shape holds decided, pass, fail and roles. The 9 rows count as
+  the FR-15 count rule says. The 9 rows are the only real-work
+  evidence for the roles red, record and small.
+  The fault was in the tools reader, not in these rows. The tools
+  reader now accepts outcome rows for build, tests, review and
+  record. That reader sits in advantage-pr. It is consumer-owned.
+  Consumer-owned, out of bench scope: null batch tokens, picker
+  real-work role types (acceptance, review, strategy),
+  docs-and-ops absent from the picker `suiteRoleTypes`, and the
+  date window. The reader no longer rejects an outcome row for
+  lack of a `tasks` field.
 - **Test helper (C-F6).** The scratch git helper in
   `harness/tests/meta/evidence-file.test.ts` runs with a scratch
   `HOME`. It isolates git config, as the exporter helper does.
@@ -1177,9 +1192,10 @@ The spec fixes each one before its own review.
   unrecorded and dated rows. It reports the number of track rows
   whose `n` differs from the live run count. That number must
   be 0. It reports requests answered by state (`scored`,
-  `scheduled`, `skipped`). It reports the new counted counts
-  after the picker rules in this requirement. The picker fault
-  count is not a bench acceptance fact.
+  `scheduled`, `skipped`). It reports the counted counts
+  after the bench order rule. Tests and record outcome rows
+  count as before. It reports how many of the 9 tests and
+  record outcome rows are `counted: true`.
 - **No model, no network.** Part A still runs no model and makes
   no network call. The request file read is a local file read.
 
