@@ -263,10 +263,44 @@ before the reviews of Phase 1b.
   from this track. Phase 1 lint form exits 0. FR-13 f counts: 4 real
   effort, 219 unrecorded, 50 dated batch rows and 138 null.
 
+## Phase 1c: Evidence file revision 3 (card amendment, 2026-12-07 22:30)
+
+Revision 3 adds the FR-14 effort rules. It publishes before the reviews
+of Phase 1b.
+
+- [ ] 1.20 Red: Update EV-100 to EV-111 where they pin the old FR-13 rule
+  (EV-105 named plus default, EV-107 silent runs, EV-108 suffix against
+  record, EV-109 revision). Update effort assertions elsewhere in the
+  same file that FR-14 changes (real-work rows and silent batch runs).
+  Add FR-14 cases with fixtures: real-work uniform route effort, default
+  for no-variant routes, real-work routes of mixed effort with aggregates
+  once and never copied, real-work variant outside the value set, a batch
+  run with a default record, a batch run with no launch record (row takes
+  the suffix else `unrecorded`), default runs plus missing-record runs
+  (row takes `default`), a named run plus a default run (`mixed run
+  effort`), suffix against record (record wins), revision 3 over a
+  previous revision 2 file, and no network call. Owner role: mid-red.
+- [ ] 1.21 Red: Run the gate test file (stays `[~]` until Green starts)
+  through `heavy-run.sh`, one file at a time. Save the logs under
+  `measure/runs/bench_evidence_20261207/`. Record the exit code and the
+  failing case names in this task. Owner role: mid-red.
+- [ ] 1.22 Green: Implement FR-14 in `harness/export-evidence.py`.
+  Publish revision 3 from a clean detached worktree of the Green base
+  with an explicit `--bench-commit` and `--runs-dir` at the real runs
+  folder. Run the leak check (`harness/model-guide/leak-check.ts`) over
+  the candidate. Commit the exporter and the revision-3 file in one
+  commit on local `main`. Do not push. Owner role: jr-green.
+- [ ] 1.23 Green: Run the gate commands from the Test commands section
+  through `heavy-run.sh`. Save the logs under
+  `measure/runs/bench_evidence_20261207/`. Record the exit codes in this
+  task. Record the four FR-14 acceptance counts and the
+  suffix-against-record flag count from the committed file. Owner role:
+  jr-green.
+
 ## Phase 1b: Part A reviews, acceptance and publication (Part A, due 2026-12-09)
 
-Tasks 1.10 to 1.14 bind to the HEAD after task 1.19, not to 9255df7,
-and task 1.7p pushes revision 2.
+Tasks 1.10 to 1.14 bind to the HEAD after task 1.23, not to 9255df7,
+and task 1.7p pushes revision 3.
 
 - [ ] 1.10 Review A. Check the file shape, row identity, the count rule,
   and the batch rows against spec FR-1 to FR-3. Owner role: review-a.

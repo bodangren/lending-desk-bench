@@ -97,6 +97,10 @@ Read-only inputs (the exporter reads them; this track never writes them):
   final acceptance), `record` (record, small), `strategy`.
 - **Area:** `batch` or `real_work`.
 - **Row:** one model, one effort, one role type, one area.
+- **Effort:** `high`, `medium`, `low`, `xhigh`, `default`, or
+  `unrecorded` (FR-14).
+- **Default effort:** launched with no variant. The value is the literal
+  string `"default"` (FR-14).
 - **Counted row:** a row that meets the count rule of FR-2.
 - **Request file:** `~/Desktop/advantage-pr/measure/reports/bench-requests.json`
   (read-only; absent until advantage-pr publishes it).
@@ -273,6 +277,8 @@ The spec fixes each one before its own review.
   effort never counts for another effort. The `unrecorded` rule covers
   every area and suite (fix for F2). A real-work row always uses
   `"unrecorded"`, even when its routes carry `#variant`s (FR-4).
+- Superseded in part by FR-14 from revision 3: the suffixless-route rule
+  and the always-`"unrecorded"` real-work rule in this bullet.
 - `role_type` is `build`, `tests`, `review`, `acceptance`, `record`, or
   `strategy`. The mapping from job roles is: build covers coder and green;
   tests covers red; review covers review-a, review-b, review-c, adversarial,
@@ -393,6 +399,9 @@ The spec fixes each one before its own review.
   effort `"unrecorded"`, listing all its routes, and carrying the merged
   aggregates once. Aggregates are never copied into several rows. Red
   checks that the sum of `tasks` over the rows equals the file's `tasks`.
+- Superseded in part by FR-14 from revision 3: the no-split rule and the
+  `tasks` sum rule stay. The always-`"unrecorded"` rule in the bullet
+  above ends at revision 3.
 - In a real-work row, `tokens` (`input`, `output`, `cache_read`,
   `cache_write`) is the sum for the producer rounds only: every round of
   the known tasks, never a gate run (a gate runs on another model, and the
@@ -563,6 +572,9 @@ The spec fixes each one before its own review.
   `"unrecorded"`. When the runs name two different efforts, the row is
   `counted: false` with `not_counted_reason` `"mixed run effort"`. The
   exporter never merges two efforts and never guesses one effort.
+- Superseded by FR-14 (batch bullet) from revision 3: `null` with a plain
+  launched route and a `"default"` session variant gives effort
+  `"default"`.
 - **Today.** Today no run record proves a named effort. Every
   `execution-identity.json` under `runs/` holds `variant` `null`. Every
   readable session export holds `"default"` in `info.model.variant`.
@@ -582,6 +594,123 @@ The spec fixes each one before its own review.
   states the number of rows whose effort stays `"unrecorded"`
   ("left out"). It states the number of batch rows that gained an
   `evidence_date`.
+
+### FR-14 — Revision 3: effort default and real-work effort from the route variant
+
+- **Effort values.** The effort value set is `high`, `medium`, `low`,
+  `xhigh`, `default`, and `unrecorded`. `default` means that the run was
+  launched with no variant. `unrecorded` means that the launch record is
+  missing for the batch row (see the batch bullet below). A real-work row
+  with routes of mixed effort also takes `unrecorded` (see the real-work
+  bullet below). A no-evidence row takes `unrecorded` (FR-2).
+- **Replacement.** This requirement replaces two earlier rules. The first
+  rule is the revision-1 rule in FR-2: a route with no suffix has effort
+  `unrecorded`. The second rule is the FR-13 rule: `null` and `"default"`
+  never become an effort. The PM card amendment of 2026-12-07 22:30 ICT
+  amends the card sentence "Do not write the default effort of a provider
+  in its place". The value is the literal string `"default"`. It means
+  launched with no variant. It is not the provider default effort name.
+- **Real-work effort source.** The effort of a real-work row comes from
+  the route variant. Derivation follows FR-2. The exporter strips the
+  note, removes `[1m]`, and splits at `#`. A route with `#variant` gives
+  that variant as the effort. A route with no `#` gives `default`.
+- **Real-work finding: no per-route figures.** The source holds no
+  per-route figures and no per-effort figures. Exact paths:
+  `docs/assets/data/real-work.json` `producer[]` and `checker[]` entries
+  hold one aggregate set per model entry and one `routes` list. No entry
+  holds a per-route count or a per-effort count. `by_role[]` entries hold
+  the same shape. The exporter reads `producer[]` and `checker[]` only.
+- **Real-work finding: internal counts only.** In
+  `harness/model-guide/real-work.ts`, the accumulators hold `routeCounts`
+  internally. The output rows from `producerRow` and `gateRow` do not emit
+  `routeCounts`. `byEffort` exists only in the AA input index for the net
+  score. No output row emits `byEffort`. In `harness/export-evidence.py`,
+  the real-work row builder sets `"effort": "unrecorded"` for producer and
+  checker entries. Revision 2 holds 35 `real_work` rows. Of these rows, 11
+  rows merge routes of different efforts today. One row has one variant
+  outside the value set. The other 23 rows have one in-set effort each
+  (14 `high` rows and 9 `default` rows).
+- **Real-work rows: no split.** The exporter does not split a real-work
+  row by effort. The source gives no per-effort figures for a split. The
+  exporter copies no aggregate into several rows. The exporter sums
+  nothing across efforts. One mapped source entry stays one evidence row.
+  Aggregates stay on that row once. A row whose routes all give one
+  in-set effort takes that effort. Its counted value follows the FR-2
+  count rule, as in revision 2.
+- **Real-work rows: mixed and outside-set routes.** A row whose routes
+  give different efforts takes effort `unrecorded`. The row is
+  `counted: false` with reason `routes of mixed effort`. A row whose
+  routes all give one variant outside the value set takes effort
+  `unrecorded`. The row is `counted: false` with reason `route variant
+  outside effort value set`. A mixed or outside-set reason replaces a
+  count-rule reason when both apply. A row with no routes takes effort
+  `unrecorded` and the FR-2 count rule. Window, evidence date, and tokens
+  stay as in revision 2.
+- **Batch launch record.** The launch record of a batch run is
+  `runs/<run_id>/artifacts/execution-identity.json`. The record holds
+  `variant` and `model_ref`. Live records also hold `cli_flags`. The
+  `cli_flags` `--model` value names the launched route when the record
+  carries it. The row route is the third source. It names the intended
+  route of the row.
+- **Batch run effort.** A batch run gets a named effort only under the
+  FR-13 rule. The record holds `variant` in the named set. The session
+  export confirms the same variant in `info.model.variant`. A batch run
+  gets effort `default` only when all conditions hold. The identity file
+  is readable and holds `variant` with value `null`. Field `model_ref` is
+  a plain route with no `#`. The `cli_flags` `--model` value is absent or
+  a plain route. The session export holds `"default"` in
+  `info.model.variant`. A run with no readable identity file gets no
+  effort. A run with an unconfirmed variant gets no effort. A run with a
+  missing variant field gets no effort.
+- **Batch row effort.** The exporter collects efforts from non-withdrawn
+  runs only. When the runs give one effort only, the row effort is that
+  effort. Runs with no effort do not block that effort. A row with
+  `default` runs and missing-record runs takes `default`. The launch
+  records that exist agree in that case. When the runs give two different
+  efforts, the row is `counted: false` with reason `mixed run effort`. A
+  named effort and `default` are two different efforts under this rule.
+  The row effort then is the route-suffix effort when the suffix is in the
+  named set, else `unrecorded`. When no non-withdrawn run gives an effort,
+  the row effort is the route-suffix effort when the suffix is in the
+  named set, else `unrecorded`. A plain route gives no suffix effort. A
+  suffix outside the named set gives no route effort. A request with
+  effort `default` matches rows with effort `default` (FR-6).
+- **Batch finding: live records.** Revision 2 live evidence rows hold 93
+  non-withdrawn batch runs with a full default record. Each such record
+  holds `variant` `null`, a plain `model_ref`, a plain `cli_flags`
+  `--model` value, and session variant `"default"`. These runs sit in 49
+  rows. Those rows take `default` at revision 3 under this rule.
+- **Suffix against record.** The route suffix names the intended effort.
+  The run record is the launch evidence. The record wins when a record
+  gives an effort. The suffix applies only when no run gives an effort.
+  The Green report flags rows where a named suffix and a giving record
+  disagree. The revision 2 live file holds no such row.
+- **Review and no-evidence rows.** Review rows stay as in revision 2. The
+  review builder reads no launch record. A review suffix in the named set
+  gives the row effort. A plain review route gives `unrecorded`.
+  No-evidence rows stay in the FR-2 shape with effort `unrecorded`.
+- **Dates.** The FR-13 run-date rule and row-date rule stay unchanged.
+  Revision 3 keeps every date of revision 2. Real-work dates, review pass
+  dates, and batch run dates stay as they are.
+- **Revision.** The exporter revision rule of FR-1 stays unchanged. The
+  revision rises by 1 over the previous published revision. The live
+  publication therefore rises from revision 2 to revision 3. No score, no
+  token count, and no count threshold changes. Counted changes only from
+  the mixed and outside-set reasons of this requirement.
+- **Acceptance facts.** The Green report states four counts from the
+  committed file. It states the number of rows with a variant effort
+  (`high`, `medium`, `low`, `xhigh`). It states the number of rows with
+  effort `default`. It states the number of rows still `unrecorded`. It
+  states the number of rows with a non-null `evidence_date` for all areas
+  and for batch rows only. It also states the suffix-against-record flag
+  count of the suffix bullet above.
+- **Tests that pin the old rule.** The EV-100 to EV-111 cases that pin the
+  old FR-13 rule must change in the Red task (plan task 1.20). Cases
+  elsewhere in `harness/tests/meta/evidence-file.test.ts` that assert
+  `unrecorded` for real-work rows or for silent batch runs must change
+  under this requirement too.
+- **No model, no network.** Part A still runs no model and makes no
+  network call.
 
 ## Functional Requirements — Part B (standing routine)
 
