@@ -1,0 +1,94 @@
+
+ RUN  v5.1.2 /home/daniebo/Desktop/lending-desk-bench/harness
+
+ ❯ tests/meta/go-catalog-loader-parity.test.ts (17 tests | 2 failed) 2239ms
+   ❯ loader and exporter snapshot verdict parity (fix round 5) (15)
+     × table UTF-8 encodability: an actual lone surrogate in an unread raw_body field is rejected by both readers (ADV-1) 142ms
+     ✓ table NaN constant in raw_body is rejected by both readers 135ms
+     ✓ table Infinity constant in the envelope is rejected by both readers 134ms
+     ✓ table envelope shape: an extra envelope key is rejected by both readers 133ms
+     ✓ table repeated model ids: a repeated model id in raw_body is rejected by both readers 128ms
+     ✓ table date shape: an impossible calendar fetched_at is rejected by both readers 134ms
+     ✓ table sha256: a sha256 that does not match the exact raw_body bytes is rejected by both readers 136ms
+     ✓ table escaped lone surrogate: escaped lone surrogate text in an unread raw_body field is accepted by both readers 132ms
+     × extra actual lone surrogate: an actual lone surrogate in a raw_body object key is rejected by both readers 136ms
+     ✓ extra escaped lone surrogate: an escaped lone surrogate in a raw_body object key is accepted by both readers 136ms
+     ✓ extra lone surrogate in url: a lone surrogate in the envelope url field is rejected by both readers 139ms
+     ✓ extra BOM: a UTF-8 BOM at the start of raw_body is rejected by both readers 136ms
+     ✓ extra CRLF: CRLF line ends in raw_body are accepted by both readers 132ms
+     ✓ extra duplicate keys: duplicate JSON keys in raw_body are accepted by both readers 137ms
+     ✓ the parity helper compares the verdicts of a fixture list 267ms
+   ✓ exporter main publication for parity fixtures (2)
+     ✓ publishes the snapshot url and fetched_at for an escaped lone surrogate body 39ms
+     ✓ keeps the frozen source and retrieved for a sha256 mismatch 40ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/meta/go-catalog-loader-parity.test.ts > loader and exporter snapshot verdict parity (fix round 5) > table UTF-8 encodability: an actual lone surrogate in an unread raw_body field is rejected by both readers (ADV-1)
+AssertionError: table UTF-8 encodability: an actual lone surrogate in an unread raw_body field is rejected by both readers (ADV-1): the loader verdict (exit 0, stderr: ): expected 'accept' to be 'reject' // Object.is equality
+
+Expected: "reject"
+Received: "accept"
+
+ ❯ assertParity tests/meta/go-catalog-loader-parity.test.ts:329:5
+    327|     loader.verdict,
+    328|     `${fixture.label}: the loader verdict (exit ${loader.exitCode}, st…
+    329|   ).toBe(fixture.expected);
+       |     ^
+    330|   expect(loader.verdict, `${fixture.label}: the readers must agree`).t…
+    331|   // The published pair follows the exporter main rule: the newest val…
+ ❯ tests/meta/go-catalog-loader-parity.test.ts:361:29
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/meta/go-catalog-loader-parity.test.ts > loader and exporter snapshot verdict parity (fix round 5) > extra actual lone surrogate: an actual lone surrogate in a raw_body object key is rejected by both readers
+AssertionError: extra actual lone surrogate: an actual lone surrogate in a raw_body object key is rejected by both readers: the loader verdict (exit 0, stderr: ): expected 'accept' to be 'reject' // Object.is equality
+
+Expected: "reject"
+Received: "accept"
+
+ ❯ assertParity tests/meta/go-catalog-loader-parity.test.ts:329:5
+    327|     loader.verdict,
+    328|     `${fixture.label}: the loader verdict (exit ${loader.exitCode}, st…
+    329|   ).toBe(fixture.expected);
+       |     ^
+    330|   expect(loader.verdict, `${fixture.label}: the readers must agree`).t…
+    331|   // The published pair follows the exporter main rule: the newest val…
+ ❯ tests/meta/go-catalog-loader-parity.test.ts:361:29
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 15 passed (17)
+   Start at  08:39:46
+   Duration  2.35s (tests 99%, import 1%)
+
+JSON report written to /tmp/opencode/parity-results.json
+exit=1
+
+Red interpretation (fix round 5, ADV-1):
+RED_TEST_COMMAND: cd harness && BENCH_META=1 npx vitest run tests/meta/go-catalog-loader-parity.test.ts --maxWorkers=1
+Exit: 1. The file collects. Two cases fail at HEAD for the expected reason.
+The loader accepts a snapshot whose raw_body cannot be encoded as UTF-8.
+The CLI exits 0 and replaces the prior score. The exporter rejects it.
+Expected: GO_SNAPSHOT_ERROR, exit 4, prior score unchanged.
+Failing case 1: table UTF-8 encodability: an actual lone surrogate in an unread raw_body field is rejected by both readers (ADV-1)
+Failing case 2: extra actual lone surrogate: an actual lone surrogate in a raw_body object key is rejected by both readers
+Guard rows that pass at HEAD (the readers already agree, and each case asserts the priced cost or the exit 4 outcome of both readers):
+- table NaN constant in raw_body is rejected by both readers
+- table Infinity constant in the envelope is rejected by both readers
+- table envelope shape: an extra envelope key is rejected by both readers
+- table repeated model ids: a repeated model id in raw_body is rejected by both readers
+- table date shape: an impossible calendar fetched_at is rejected by both readers
+- table sha256: a sha256 that does not match the exact raw_body bytes is rejected by both readers
+- table escaped lone surrogate: escaped lone surrogate text in an unread raw_body field is accepted by both readers
+- extra escaped lone surrogate: an escaped lone surrogate in a raw_body object key is accepted by both readers
+- extra lone surrogate in url: a lone surrogate in the envelope url field is rejected by both readers
+- extra BOM: a UTF-8 BOM at the start of raw_body is rejected by both readers
+- extra CRLF: CRLF line ends in raw_body are accepted by both readers
+- extra duplicate keys: duplicate JSON keys in raw_body are accepted by both readers
+- exporter main publication guards (snapshot values on accept, frozen values on the sha256 mismatch)
+Extra forms where the readers differ at HEAD: an actual lone surrogate in a field value, and one in a raw_body object key. The loader accepts both. The exporter rejects both.
+Extra forms where the readers agree at HEAD: an escaped lone surrogate in a raw_body object key (both accept), a lone surrogate in the envelope url field (both reject), a BOM body (both reject), CRLF (both accept), and duplicate JSON keys (both accept, last wins).
+Existing committed files pass unchanged: go-catalog-regrade-adversarial.test.ts and go-catalog-preflight-hardening.test.ts passed together (55 tests).

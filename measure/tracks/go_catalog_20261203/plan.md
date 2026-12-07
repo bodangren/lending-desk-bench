@@ -542,6 +542,16 @@ TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.s
   `harness/tests/meta/go-catalog-regrade-adversarial.test.ts` only by adding a
   new file, since committed tests are immutable: use
   `harness/tests/meta/go-catalog-loader-parity.test.ts`.
+  Fix round 5 Red: `4536620` — ADV-1 parity cases; log
+  `measure/runs/go_catalog_20261203/red-faba820-parity.log`; exit 1.
+  RED_TEST_COMMAND:
+  `cd harness && BENCH_META=1 npx vitest run tests/meta/go-catalog-loader-parity.test.ts --maxWorkers=1`.
+  Failing case 1: `table UTF-8 encodability: an actual lone surrogate in an
+  unread raw_body field is rejected by both readers (ADV-1)` (the loader
+  accepts the unencodable body).
+  Failing case 2: `extra actual lone surrogate: an actual lone surrogate in
+  a raw_body object key is rejected by both readers` (the loader accepts
+  it). The other table rows pass at HEAD as guards. The log names them.
   Fix round 5 Green: fix `harness/go-catalog.ts` only, with no behavior change
   for accepted snapshots.
   Late finding RA-11: tech-debt (the finding names test fixtures, and test tooling is not a delivered file under the wrong-result test)
