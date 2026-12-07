@@ -268,7 +268,7 @@ before the reviews of Phase 1b.
 Revision 3 adds the FR-14 effort rules. It publishes before the reviews
 of Phase 1b.
 
-- [~] 1.20 Red: Update EV-100 to EV-111 where they pin the old FR-13 rule
+- [x] 1.20 `b0fc0a9` Red: Update EV-100 to EV-111 where they pin the old FR-13 rule
   (EV-105 named plus default, EV-107 silent runs, EV-108 suffix against
   record, EV-109 revision). Update effort assertions elsewhere in the
   same file that FR-14 changes (real-work rows and silent batch runs).
@@ -280,10 +280,24 @@ of Phase 1b.
   (row takes `default`), a named run plus a default run (`mixed run
   effort`), suffix against record (record wins), revision 3 over a
   previous revision 2 file, and no network call. Owner role: mid-red.
-- [ ] 1.21 Red: Run the gate test file (stays `[~]` until Green starts)
+  Evidence: b0fc0a9c9a67a93c4675ee40160daeb76c2100b1 (test file and
+  fixtures). EV-101 stays `medium`. EV-105 is `mixed run effort`. EV-107
+  and EV-108 give `default`. EV-109 gives revision 3. New cases are
+  EV-112 to EV-118. The fixture `previous-rev2.json` holds revision 2.
+  Runs `fr14-noident-r1` and `fr14-novar-r1` hold the no-effort records.
+  The JSON fixture count label is now 62.
+- [~] 1.21 `b0fc0a9` Red: Run the gate test file (stays `[~]` until Green starts)
   through `heavy-run.sh`, one file at a time. Save the logs under
   `measure/runs/bench_evidence_20261207/`. Record the exit code and the
-  failing case names in this task. Owner role: mid-red.
+  failing case names in this task. Owner role: mid-red. Evidence:
+  b0fc0a9c9a67a93c4675ee40160daeb76c2100b1. Red exit code: 1. The
+  summary is 20 failed, 57 passed, 77 total. The failing cases are
+  EV-23, EV-40, EV-42, EV-43b, EV-44, EV-63, EV-64, EV-100, EV-102,
+  EV-103, EV-105, EV-107, EV-108, EV-109, EV-113, EV-114, EV-115,
+  EV-116, EV-117 and EV-118. Each case fails on an effort value, a
+  counted value, or a request state. No case fails on a fixture fault
+  or a syntax fault. Log:
+  measure/runs/bench_evidence_20261207/red-p1c-evidence-file.log.
 - [ ] 1.22 Green: Implement FR-14 in `harness/export-evidence.py`.
   Publish revision 3 from a clean detached worktree of the Green base
   with an explicit `--bench-commit` and `--runs-dir` at the real runs
