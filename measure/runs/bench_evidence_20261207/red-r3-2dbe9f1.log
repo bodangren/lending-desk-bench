@@ -1,0 +1,69 @@
+Mid Red retry r3 role log for bench_evidence_20261207 Phase 1j.
+The phase heading is "Phase 1j: Part A fix round 4 (review findings at e0cf57b)".
+role_base_sha is the HEAD at role start: 234f784e912146cbe29a38334f9ad9c2d28762b6.
+phase_base_sha stays 6d9deee81a654d332a0254102055908605520c26.
+The tree held one dirty path at start: harness/export-evidence.py.
+That file holds the uncommitted Green FR-21 edits.
+This role did not touch, stage or commit that file.
+Untracked .opencode/, harness/harness/ and harness/wt.txt stayed untouched.
+This role edited one file only: harness/tests/meta/evidence-file.test.ts.
+This role edited no plan line and no production code.
+Finding 1 re-verified: EV-103 fr13-wd route holds #high suffix.
+Its one run record fr13-wd-r1 gives low.
+FR-14 uses the suffix only with no giving run.
+FR-21 collects giving efforts from all runs.
+The correct row effort is low.
+The case name and comment stated the old rule.
+This role fixed the name, the comment and the literal.
+Finding 2 re-verified: fr20-bt-runscore and fr20-tt-runscore each set one total.
+Each template entry holds two run ids.
+The second run score is missing under FR-21.
+A missing live score counts in n.
+A non-finite live score leaves n.
+Choice: this role made each entry a one-run entry.
+The repeats.runs fields now hold one run id each.
+The repeats.n fields now hold 1 each.
+Reason: the case intent is one non-finite run score.
+Missing-score counting in n stays pinned by EV-160.
+The expected n 0, worst null and median null stay correct.
+Self-check scan, runs against totals length: lines 840, 950 and 992 to 995 hold matched lengths or empty matched lists.
+fr13Entry maps totals from run ids, so lengths match by construction.
+fr17BenchmarkEntry callers hold matched lengths (two runs with two totals; one run with one total).
+EV-143 and EV-144 defect builders hold matched lengths, except the missing-runs defect rows, which assert a reason only.
+EV-160 sets one null total per one-run entry.
+All FR-21 builders pass matched run and total lists.
+EV-168 entries hold matched lists.
+Only the two EV-165 run-score entries mismatched.
+Self-check scan, suffix effort against a giving record: EV-100 expects default from default records over a #high suffix.
+EV-101 expects medium from the suffix with no giving run (no readable session export).
+EV-102 expects default from a default record over a #medium suffix.
+EV-104, EV-105, EV-106, EV-107 and EV-108 expect record efforts or mixed reasons per FR-14.
+EV-112 expects suffix efforts only with no giving run.
+EV-113 expects default from a giving default record.
+EV-114 expects the suffix effort on a mixed row, per FR-14 and FR-21.
+EV-115 to EV-118 hold route-derived real-work efforts, not batch records.
+EV-121, EV-141, EV-152, EV-157 and EV-158 expect record efforts that match their routes.
+No other suffix slip exists in EV-100 to EV-169.
+Shared-tree run with the Green WIP exporter: exit 0, 127 passed, 0 failed.
+Log: measure/runs/bench_evidence_20261207/red-p1j-r3-shared.log.
+Detached worktree run at HEAD 2dbe9f1 on the pre-Green exporter: exit 1, 4 failed, 123 passed, 127 total.
+Failing cases: EV-103, EV-159, EV-165 and EV-168.
+EV-103 fails there by design: the old exporter reads effort from live runs only, so the corrected low pin fails until Green lands.
+EV-159, EV-165 and EV-168 fail there as in the first Red run.
+The worktree stood removed after the run.
+Log: measure/runs/bench_evidence_20261207/red-p1j-r3-evidence-file.log.
+MEASURE_AGENT_RESULT
+role: mid-red
+status: complete
+track: bench_evidence_20261207
+phase: Phase 1j: Part A fix round 4 (review findings at e0cf57b)
+baseline_sha: 6d9deee81a654d332a0254102055908605520c26
+role_base_sha: 234f784e912146cbe29a38334f9ad9c2d28762b6
+resulting_head: 2dbe9f18af8a39f7169173cef71bc68db23819ca (run log and role log commits follow this file)
+commits: 2dbe9f18af8a39f7169173cef71bc68db23819ca test(bench_evidence): fix EV-103 and EV-165 literals for FR-21; run log commit and role log commit follow
+tests_run: shared tree with Green WIP exporter: TMPDIR=/tmp/pg-green heavy-run.sh vitest run tests/meta/evidence-file.test.ts --maxWorkers=1; exit 0; Tests 127 passed (127); log red-p1j-r3-shared.log. Detached worktree of 2dbe9f1 (pre-Green exporter, fixed test file copied in, harness/node_modules symlinked): same command; exit 1; Tests 4 failed | 123 passed (127); log red-p1j-r3-evidence-file.log; worktree removed
+files_changed: harness/tests/meta/evidence-file.test.ts; measure/runs/bench_evidence_20261207/red-p1j-r3-evidence-file.log; measure/runs/bench_evidence_20261207/red-p1j-r3-shared.log; measure/runs/bench_evidence_20261207/red-r3-2dbe9f1.log
+plan_updates: none in this retry; plan.md untouched; Green WIP in harness/export-evidence.py untouched and uncommitted
+known_failures: worktree pre-Green run fails EV-103 (expected low, old exporter gives high from the suffix), EV-159 (12 FR-21 effort combinations), EV-165 (17 numeric sub-failures) and EV-168 (R-E-A1, R-E-C1, R-E-A2, R-E-C2-oldrev); shared-tree run with the Green WIP exporter passes all 127 cases
+handoff: Green re-runs its gate on this test file; EV-103 now pins effort low from the withdrawn run record over the #high suffix; EV-165 fr20-bt-runscore and fr20-tt-runscore are now one-run entries (runs lists hold one run id, repeats.n 1), so n 0 with null worst and median stays the FR-21 expectation; no other literal changed; this role edited no plan line and no production code
+END_MEASURE_AGENT_RESULT
