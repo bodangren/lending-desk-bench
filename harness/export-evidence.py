@@ -236,6 +236,47 @@ def apply_run_records(row, runs, runs_dir):
     return giving
 
 
+ARM_RE = re.compile(r"^(?:[a-z]+-)?([ab])-")
+DEFAULT_REQUESTS = ("Desktop", "advantage-pr", "measure", "reports",
+                    "bench-requests.json")
+PICKER_TASK_ROLES = ("build", "tests", "record", "acceptance")
+
+
+def run_arm(run_id):
+    """The arm of a batch run from its id prefix (FR-17): "a", "b" or None.
+
+    Track run ids read `bf-a-...`; build run ids read `a-...`.
+    """
+    if not isinstance(run_id, str):
+        return None
+    match = ARM_RE.match(run_id)
+    return match.group(1) if match else None
+
+
+def is_number(value):
+    return isinstance(value, (int, float)) and not isinstance(value, bool)
+
+
+def recompute_live(row):
+    """Recompute n, worst, median and evidence_date over the live runs.
+
+    Live means not withdrawn (FR-17). The row keeps its reason when it
+    holds one; a row with no live run is not counted.
+    """
+    runs = [run for run in row.get("runs", []) if isinstance(run, dict)]
+    live = [run for run in runs if run.get("state") != "withdrawn"]
+    scores = [run["score"] for run in live if is_number(run.get("score"))]
+    dates = [run["date"] for run in live if isinstance(run.get("date"), str)]
+    row["n"] = len(live)
+    row["worst"] = min(scores) if scores else None
+    row["median"] = median_of(scores) if scores else None
+    row["evidence_date"] = max(dates) if dates else None
+    if not live:
+        row["counted"] = False
+        if not row.get("not_counted_reason"):
+            row["not_counted_reason"] = "all runs withdrawn"
+
+
 class Fail(Exception):
     """A controlled failure: exit 2 with a clean one-line message."""
 
@@ -552,11 +593,22 @@ def catalog_identity(table, route):
     return canonical, family
 
 
-def stored_identity(prev_rows, match):
+def same_routes(row, routes):
+    """True when the previous row lists exactly the same routes (FR-17)."""
+    prev_routes = row.get("routes") if isinstance(row, dict) else None
+    if not isinstance(prev_routes, list):
+        return False
+    return sorted(str(item) for item in prev_routes) == sorted(
+        str(item) for item in routes)
+
+
+def stored_identity(prev_rows, match, routes):
     canonicals = set()
     families = set()
     for row in prev_rows:
         if row_identity_tuple(row) != match:
+            continue
+        if not same_routes(row, routes):
             continue
         model = row.get("model") if isinstance(row, dict) else None
         if not isinstance(model, dict):
@@ -714,8 +766,17 @@ def benchmark_rows(models, catalog, prev_rows_list, current_rev, runs_dir):
         elif not isinstance(entry.get("repeats"), dict) or not isinstance(
                 entry.get("repeats", {}).get("n"), int) or entry["repeats"]["n"] < 1:
             defect = "repeats.n below 1"
+        elif not isinstance(entry["repeats"].get("runs"), list):
+            defect = "missing repeats.runs"
+        elif not is_number(entry["repeats"].get("median")):
+            defect = "missing repeats.median"
+        elif not is_number(entry["repeats"].get("worst")):
+            defect = "missing repeats.worst"
         elif not isinstance(entry.get("fixture_revision"), int):
             defect = "missing fixture_revision"
+        elif (isinstance(entry.get("sources"), dict)
+              and not isinstance(entry["sources"].get("regrade"), str)):
+            defect = "missing sources.regrade"
         repeats = entry.get("repeats") if isinstance(entry.get("repeats"), dict) else {}
         sources = entry.get("sources") if isinstance(entry.get("sources"), dict) else {}
         regraded = bool(sources) and sources.get("regrade") != sources.get("agent")
@@ -732,6 +793,7 @@ def benchmark_rows(models, catalog, prev_rows_list, current_rev, runs_dir):
                 state = "counted"
             runs.append({
                 "run_id": run_id,
+                "arm": run_arm(run_id),
                 "date": None,
                 "score": score,
                 "state": state,
@@ -767,7 +829,10 @@ def tracks_rows(tracks_doc, catalog, prev_rows_list, current_rev, runs_dir):
             continue
         if not isinstance(suite_doc, dict):
             raise Fail("tracks: wrong shape in suite %s" % suite_id)
-        models = suite_doc.get("models", [])
+        if "models" not in suite_doc:
+            raise Fail("tracks: renamed envelope: suite %s needs the models list"
+                       % suite_id)
+        models = suite_doc.get("models")
         if not isinstance(models, list):
             raise Fail("tracks: wrong shape in suite %s" % suite_id)
         for entry in models:
@@ -794,6 +859,12 @@ def tracks_rows(tracks_doc, catalog, prev_rows_list, current_rev, runs_dir):
             elif not isinstance(entry.get("repeats"), dict) or not isinstance(
                     entry.get("repeats", {}).get("n"), int) or entry["repeats"]["n"] < 1:
                 defect = "repeats.n below 1"
+            elif not isinstance(entry["repeats"].get("runs"), list):
+                defect = "missing repeats.runs"
+            elif not is_number(entry["repeats"].get("median")):
+                defect = "missing repeats.median"
+            elif not is_number(entry["repeats"].get("worst")):
+                defect = "missing repeats.worst"
             elif not isinstance(entry.get("fixture_revision"), int):
                 defect = "missing fixture_revision"
             repeats = entry.get("repeats") if isinstance(entry.get("repeats"), dict) else {}
@@ -808,6 +879,7 @@ def tracks_rows(tracks_doc, catalog, prev_rows_list, current_rev, runs_dir):
                     state = "counted"
                 runs.append({
                     "run_id": run_id,
+                    "arm": run_arm(run_id),
                     "date": None,
                     "score": score,
                     "state": state,
@@ -850,18 +922,8 @@ def review_rows(review_doc, catalog, prev_rows_list):
         complete = [item for item in passes
                     if isinstance(item, dict)
                     and item.get("state") in ("complete", "provisional")]
-        missing_field = None
-        for item in complete:
-            if item.get("blocker_recall") is None:
-                missing_field = "pass %s missing blocker_recall" % item.get("pass")
-                break
-            if item.get("false_claims") is None:
-                missing_field = "pass %s missing false_claims" % item.get("pass")
-                break
-        dates = [item.get("date") for item in complete if isinstance(item.get("date"), str)]
-        evidence = max(dates) if dates else None
         row = make_batch_row(key, canonical, family, effort, "review",
-                             "review", None, evidence, [route])
+                             "review", None, None, [route])
         row["tokens"] = None
         runs = []
         for item in complete:
@@ -880,20 +942,27 @@ def review_rows(review_doc, catalog, prev_rows_list):
         for run in runs:
             if run.get("run_id") in sticky:
                 run["state"] = "withdrawn"
-        scores = [item.get("score") for item in complete
-                  if isinstance(item.get("score"), (int, float))
-                  and not isinstance(item.get("score"), bool)]
+        live = [item for item, run in zip(complete, runs)
+                if run.get("state") != "withdrawn"]
+        missing_field = None
+        for item in live:
+            if item.get("blocker_recall") is None:
+                missing_field = "pass %s missing blocker_recall" % item.get("pass")
+                break
+            if item.get("false_claims") is None:
+                missing_field = "pass %s missing false_claims" % item.get("pass")
+                break
         row["runs"] = runs
-        row["n"] = len(complete)
-        row["worst"] = min(scores) if scores else None
-        row["median"] = median_of(scores) if scores else None
+        recompute_live(row)
+        row["counted"] = True
+        row["not_counted_reason"] = None
         if entry.get("state") != "complete":
             row["counted"] = False
             row["not_counted_reason"] = "route state is not complete"
         elif not passes:
             row["counted"] = False
             row["not_counted_reason"] = "no evidence"
-        elif len(complete) < REVIEW_MIN_COUNT:
+        elif len(live) < REVIEW_MIN_COUNT:
             row["counted"] = False
             row["not_counted_reason"] = "fewer than %d counted passes" % REVIEW_MIN_COUNT
         elif missing_field is not None:
@@ -916,6 +985,8 @@ def round_int(value):
 def real_work_rows(real_doc, catalog, prev_rows_list, family_routes):
     if "producer" not in real_doc:
         raise Fail("real-work: renamed envelope: need the producer list")
+    if "checker" not in real_doc:
+        raise Fail("real-work: renamed envelope: need the checker list")
     producer = real_doc.get("producer", [])
     checker = real_doc.get("checker", [])
     if not isinstance(producer, list):
@@ -989,7 +1060,8 @@ def real_work_rows(real_doc, catalog, prev_rows_list, family_routes):
         rework_rounds = round_int(mean_rework * tasks_int) if mean_rework is not None else None
         if canonical is None:
             stored_canonical, stored_family = stored_identity(
-                prev_rows_list, (key, "unrecorded", role, "real_work", None))
+                prev_rows_list, (key, "unrecorded", role, "real_work", None),
+                routes)
             canonical = stored_canonical
             family = stored_family
         if family is None:
@@ -997,6 +1069,7 @@ def real_work_rows(real_doc, catalog, prev_rows_list, family_routes):
                 if route in family_routes:
                     family = family_routes[route]
                     break
+        known_count = pass_count + fail_count
         counted = tasks_int >= MIN_COUNT and rate is not None
         if counted:
             reason = None
@@ -1004,6 +1077,10 @@ def real_work_rows(real_doc, catalog, prev_rows_list, family_routes):
             reason = "tasks %d below MIN_COUNT %d" % (tasks_int, MIN_COUNT)
         else:
             reason = "null rate"
+        if (counted and role == "build"
+                and not (accepted_int <= known_count <= tasks_int)):
+            counted = False
+            reason = "accepted, known and tasks out of order"
         if effort_reason is not None:
             counted = False
             reason = effort_reason
@@ -1067,7 +1144,8 @@ def real_work_rows(real_doc, catalog, prev_rows_list, family_routes):
             rate = None
         if canonical is None:
             stored_canonical, stored_family = stored_identity(
-                prev_rows_list, (key, "unrecorded", role, "real_work", None))
+                prev_rows_list, (key, "unrecorded", role, "real_work", None),
+                routes)
             canonical = stored_canonical
             family = stored_family
         if family is None:
@@ -1119,7 +1197,8 @@ def apply_stored_identity(rows, catalog, prev_rows_list, family_routes):
             continue
         if model.get("canonical_id") is None:
             match = row_identity_tuple(row)
-            canonical, family = stored_identity(prev_rows_list, match)
+            canonical, family = stored_identity(
+                prev_rows_list, match, row.get("routes", []))
             model["canonical_id"] = canonical
             if family is not None:
                 model["family"] = family
@@ -1133,6 +1212,7 @@ def apply_stored_identity(rows, catalog, prev_rows_list, family_routes):
 def merge_row_groups(rows):
     grouped = {}
     order = []
+    merged_keys = set()
     for row in rows:
         model = row.get("model", {})
         suite = row.get("suite") if isinstance(row.get("suite"), dict) else None
@@ -1157,6 +1237,14 @@ def merge_row_groups(rows):
                 if isinstance(run, dict) and run.get("run_id") not in existing_ids:
                     target.setdefault("runs", []).append(run)
                     existing_ids.add(run.get("run_id"))
+            if (group_key[4] == "batch" and group_key[5] in SUITE_IDS
+                    and group_key[5] != "review"):
+                merged_keys.add(group_key)
+                if row.get("counted") is not True and target.get("counted") is True:
+                    target["counted"] = False
+                    target["not_counted_reason"] = row.get("not_counted_reason")
+    for group_key in merged_keys:
+        recompute_live(grouped[group_key])
     return [grouped[key] for key in order]
 
 
@@ -1233,12 +1321,26 @@ def request_date(value):
     return value[:10]
 
 
-def load_requests(path):
+def load_requests(path, default_path=None):
+    """Read the request file: a bare list or the envelope (FR-17).
+
+    The explicit path (flag or env seam) wins. The default path is read
+    only when it exists. The envelope holds `generated_at` and a
+    `requests` list; `version` is optional. Any other shape fails.
+    """
     if path is None:
-        return []
+        if default_path is None or not os.path.isfile(default_path):
+            return []
+        path = default_path
     doc = load_json_file(path, "requests")
+    if isinstance(doc, dict):
+        if not isinstance(doc.get("generated_at"), str):
+            raise Fail("requests: wrong shape: envelope needs generated_at")
+        doc = doc.get("requests")
+        if not isinstance(doc, list):
+            raise Fail("requests: wrong shape: envelope needs the requests list")
     if not isinstance(doc, list):
-        raise Fail("requests: wrong shape: need a JSON list")
+        raise Fail("requests: wrong shape: need a JSON list or an envelope")
     seen = set()
     for item in doc:
         if not isinstance(item, dict):
@@ -1487,12 +1589,12 @@ def read_outcomes_db(db_path):
     return rows
 
 
-def stored_identity_loose(prev_rows_list, key, role_type):
+def stored_identity_loose(prev_rows_list, key, role_type, routes):
     """Stored identity for a new row across efforts (FR-15).
 
-    Matches previous real-work rows with the same key and role type whose
-    suite is null, whatever their effort. Returns (None, None) unless
-    exactly one stored value is found.
+    Matches previous real-work rows with the same key, role type and exact
+    route list (FR-17) whose suite is null, whatever their effort. Returns
+    (None, None) unless exactly one stored value is found.
     """
     canonicals = set()
     families = set()
@@ -1502,6 +1604,8 @@ def stored_identity_loose(prev_rows_list, key, role_type):
         if row.get("role_type") != role_type or row.get("area") != "real_work":
             continue
         if row.get("suite") is not None:
+            continue
+        if not same_routes(row, routes):
             continue
         model = row.get("model")
         if not isinstance(model, dict) or model.get("key") != key:
@@ -1592,21 +1696,25 @@ def build_outcomes_rows(outcome_rows, run_check_map, catalog, prev_rows_list,
         canonical = None
         family = None
         if catalog is not None:
+            canonical_hits = []
             for route in routes:
                 hit_canonical, hit_family = catalog_identity(catalog, route)
-                if canonical is None and hit_canonical is not None:
-                    canonical = hit_canonical
+                canonical_hits.append(hit_canonical)
                 if family is None and hit_family is not None:
                     family = hit_family
-                if canonical is not None and family is not None:
-                    break
+            # FR-2: a canonical id stands only when every route resolves
+            # to that same id.
+            if (canonical_hits and None not in canonical_hits
+                    and len(set(canonical_hits)) == 1):
+                canonical = canonical_hits[0]
         if canonical is None and family is None:
             stored_canonical, stored_family = stored_identity(
                 prev_rows_list, (group["key"], group["effort"],
-                                 group["role_type"], "real_work", None))
+                                 group["role_type"], "real_work", None),
+                routes)
             if stored_canonical is None and stored_family is None:
                 stored_canonical, stored_family = stored_identity_loose(
-                    prev_rows_list, group["key"], group["role_type"])
+                    prev_rows_list, group["key"], group["role_type"], routes)
             canonical = stored_canonical
             family = stored_family
         if family is None:
@@ -1625,6 +1733,10 @@ def build_outcomes_rows(outcome_rows, run_check_map, catalog, prev_rows_list,
         else:
             counted = False
             reason = "variant outside effort set"
+        if counted and group["role_type"] in PICKER_TASK_ROLES:
+            # Outcome rows hold no integer tasks field (FR-17).
+            counted = False
+            reason = "missing tasks"
         rows.append({
             "model": {"key": group["key"], "canonical_id": canonical,
                       "family": family},
@@ -1634,6 +1746,7 @@ def build_outcomes_rows(outcome_rows, run_check_map, catalog, prev_rows_list,
             "suite": None,
             "evidence_date": evidence,
             "routes": routes,
+            "providers": sorted(set(route_provider(route) for route in routes)),
             "counted": counted,
             "not_counted_reason": reason,
             "window": window,
@@ -1802,7 +1915,8 @@ def build_document(args, script_harness, repo, home):
     for route in routed:
         if not isinstance(route, str):
             raise Fail("routes: wrong shape: need route strings")
-    requests = load_requests(requests_path)
+    requests = load_requests(requests_path,
+                             os.path.join(home, *DEFAULT_REQUESTS))
 
     prev_doc = load_previous(previous_path)
     prev_rows_list = prev_doc.get("rows", []) if prev_doc else []
