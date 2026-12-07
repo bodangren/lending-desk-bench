@@ -1,0 +1,13 @@
+{
+  "info": {
+    "time": {
+      "created": 1796014800000,
+      "updated": 1796014860000
+    },
+    "model": {
+      "id": "fr13-regrade",
+      "providerID": "opencode-go",
+      "variant": "default"
+    }
+  }
+}

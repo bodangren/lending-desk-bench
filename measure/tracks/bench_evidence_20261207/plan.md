@@ -195,7 +195,7 @@ test folders, fixtures, and `measure/`.
 Revision 2 adds the run date and the run effort of FR-13. It publishes
 before the reviews of Phase 1b.
 
-- [ ] 1.16 Red: Extend `harness/tests/meta/evidence-file.test.ts` with
+- [~] 1.16 Red: Extend `harness/tests/meta/evidence-file.test.ts` with
   the FR-13 cases and fixture `runs/` copies. The cases cover a dated
   run and a run with no session export. They cover a regraded run and
   a withdrawn run. They cover a named effort on all runs and on some
@@ -204,7 +204,7 @@ before the reviews of Phase 1b.
   pin that a route-suffix effort stays and that the revision is 2.
   They pin that no network call runs. The cases fail on the current
   tree. Owner role: mid-red.
-- [ ] 1.17 Red: Run the gate test file through `heavy-run.sh`, one
+- [~] 1.17 Red: Run the gate test file through `heavy-run.sh`, one
   file at a time. Save the logs under
   `measure/runs/bench_evidence_20261207/`. Record the exit code and
   the failing case names in this task. Owner role: mid-red.

@@ -1,0 +1,13 @@
+{
+  "info": {
+    "time": {
+      "created": 1796434200000,
+      "updated": 1796434260000
+    },
+    "model": {
+      "id": "fr13-date",
+      "providerID": "opencode-go",
+      "variant": "default"
+    }
+  }
+}

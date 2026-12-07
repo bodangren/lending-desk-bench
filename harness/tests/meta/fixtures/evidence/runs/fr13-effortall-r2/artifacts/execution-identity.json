@@ -1,0 +1,7 @@
+{
+  "schema": 2,
+  "kind": "opencode",
+  "run_id": "fr13-effortall-r2",
+  "model_ref": "opencode-go/fr13-effortall",
+  "variant": "medium"
+}

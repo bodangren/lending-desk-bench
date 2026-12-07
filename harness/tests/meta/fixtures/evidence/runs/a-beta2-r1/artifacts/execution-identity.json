@@ -1,0 +1,7 @@
+{
+  "schema": 2,
+  "kind": "opencode",
+  "run_id": "a-beta2-r1",
+  "model_ref": "opencode-go/beta-2",
+  "variant": null
+}

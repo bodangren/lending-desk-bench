@@ -1,5 +1,5 @@
 /**
- * Part A gate tests for the bench evidence file (spec FR-1 to FR-8, FR-12).
+ * Part A gate tests for the bench evidence file (spec FR-1 to FR-8, FR-12, FR-13).
  *
  * The exporter runs as a child process on fixture copies only.
  * No case reads a live file, HOME, or the network (NFR-2).
@@ -229,6 +229,14 @@ function makeScratch(options: ScratchOptions = {}): Scratch {
     cpSync(EXPORTER, join(repo, "harness/export-evidence.py"));
   }
   cpSync(REAL_WORK_TS, join(repo, "harness/model-guide/real-work.ts"));
+  const revisionsTs = resolve(HARNESS, "revisions.ts");
+  if (existsSync(revisionsTs)) {
+    cpSync(revisionsTs, join(repo, "harness/revisions.ts"));
+  }
+  const fixtureRuns = join(FIX, "runs");
+  if (existsSync(fixtureRuns)) {
+    cpSync(fixtureRuns, join(repo, "runs"), { recursive: true });
+  }
   try {
     symlinkSync(resolve(HARNESS, "node_modules"), join(repo, "harness/node_modules"), "dir");
   } catch {
@@ -662,7 +670,7 @@ describe("EV-1 to EV-11 file shape and publication", () => {
   // EV-10 falsified by: a seam that is ignored, or a seam that beats a flag.
   it("EV-10 each BENCH_EVIDENCE seam works alone and a flag beats its seam", async () => {
     await check("EV-10 env seams table", () => {
-      expect(EXPECTED.seam_count).toBe(12);
+      expect(EXPECTED.seam_count).toBe(13);
       const scratch = makeScratch();
       const seamClock = "2027-02-02T00:00:00Z";
       const clockRun = runExporter(scratch, ["--bench-commit", scratch.head, "--catalog", catalogArg()], {
@@ -2001,6 +2009,287 @@ describe("guards that pass at Red", () => {
   it("EV-G7 the suite does not run as root", async () => {
     await check("EV-G7 not root", () => {
       if (typeof process.getuid === "function") expect(process.getuid()).not.toBe(0);
+    });
+  });
+});
+
+const RUNS_FIX = join(FIX, "runs");
+
+function fr13Entry(
+  id: string,
+  route: string,
+  runIds: string[],
+  opts: { fixtureRevision?: number; regraded?: boolean; decoyDate?: string } = {},
+): Json {
+  return {
+    id,
+    name: id,
+    provider_model: route,
+    score: { total: 80 },
+    usage: { input: 1, output: 2, cacheRead: 3, cacheWrite: 4 },
+    ranked: true,
+    trust: { rankable: true },
+    fixture_revision: opts.fixtureRevision ?? 2,
+    sources: {
+      agent: `runs/${runIds[0]}`,
+      regrade: opts.regraded ? "runs/regrade-fr13" : `runs/${runIds[0]}`,
+    },
+    repeats: {
+      n: runIds.length,
+      runs: runIds,
+      totals: runIds.map(() => 80),
+      median: 80,
+      worst: 80,
+    },
+    ...(opts.decoyDate ? { evidence_date: opts.decoyDate } : {}),
+  };
+}
+
+function fr13Scratch(models: Json[]): Scratch {
+  return makeScratch({
+    overrides: { "docs/assets/data/benchmark.json": { schema: 1, models } },
+  });
+}
+
+/** Run with BENCH_EVIDENCE_RUNS at the fixture runs folder (FR-13 seam). */
+function runFr13(
+  scratch: Scratch,
+  extraArgs: string[] = [],
+  outName = "evidence-fr13.json",
+): { result: RunResult; doc: Json } {
+  const result = runExporter(
+    scratch,
+    ["--clock", String(EXPECTED.clock), "--bench-commit", scratch.head, "--catalog", catalogArg(), ...extraArgs],
+    { BENCH_EVIDENCE_RUNS: RUNS_FIX },
+    outName,
+  );
+  return { result, doc: expectGood(result, "FR-13 run") };
+}
+
+function fr13Row(doc: Json, topic: string): Row {
+  return oneRow(
+    doc,
+    (r) => r.area === "batch" && rowSuiteId(r) === "build" && rowKey(r) === topic,
+    `FR-13 ${topic}`,
+  );
+}
+
+function runById(row: Row, runId: string): Json {
+  const run = ((row.runs as Json[]) ?? []).find((r) => r.run_id === runId);
+  expect(run, `run ${runId} must stay in the row`).toBeDefined();
+  return run!;
+}
+
+describe("EV-100 to EV-111 FR-13 run date and run effort", () => {
+  // EV-100 falsified by: a source date or a local-time date used in place of the UTC session date.
+  it("EV-100 a dated run takes the UTC date of info.time.created; row evidence_date is the newest", async () => {
+    await check("EV-100 dated run and row date", () => {
+      const scratch = fr13Scratch([
+        fr13Entry("fr13-date", "opencode-go/fr13-date#high", ["fr13-date-r1", "fr13-date-r2"], { decoyDate: "2026-12-01" }),
+      ]);
+      const { doc } = runFr13(scratch);
+      const row = fr13Row(doc, "fr13-date");
+      // fr13-date-r1 starts 2026-12-05T01:30:00Z, so its UTC date is 2026-12-05.
+      expect(runById(row, "fr13-date-r1").date).toBe("2026-12-05");
+      expect(runById(row, "fr13-date-r2").date).toBe("2026-12-03");
+      expect(row.evidence_date).toBe("2026-12-05");
+      expect(row.counted).toBe(true);
+    });
+  });
+
+  // EV-101 falsified by: a run with no session export dropped, or given the source date.
+  it("EV-101 a run with no session export gets date null and stays in the row", async () => {
+    await check("EV-101 no session export gives null date", () => {
+      const scratch = fr13Scratch([
+        fr13Entry("fr13-nodate", "opencode-go/fr13-nodate#medium", ["fr13-nodate-r1", "fr13-nodate-r2"], { decoyDate: "2026-12-02" }),
+      ]);
+      const { doc } = runFr13(scratch);
+      const row = fr13Row(doc, "fr13-nodate");
+      expect(runById(row, "fr13-nodate-r1").date ?? null).toBeNull();
+      expect(runById(row, "fr13-nodate-r2").date ?? null).toBeNull();
+      expect(row.evidence_date ?? null).toBeNull();
+      expect(row.counted).toBe(true);
+      expect(row.effort).toBe("medium");
+    });
+  });
+
+  // EV-102 falsified by: the regrade or export date used in place of the agent run date.
+  it("EV-102 a regraded run keeps the agent run date from its session export", async () => {
+    await check("EV-102 regraded run keeps agent date", () => {
+      const scratch = fr13Scratch([
+        fr13Entry("fr13-regrade", "opencode-go/fr13-regrade#medium", ["fr13-regrade-r1"], { regraded: true, decoyDate: "2026-12-05" }),
+      ]);
+      const { doc } = runFr13(scratch);
+      const row = fr13Row(doc, "fr13-regrade");
+      const run = runById(row, "fr13-regrade-r1");
+      expect(run.state).toBe("regraded");
+      expect(run.date).toBe("2026-11-30");
+      expect(row.evidence_date).toBe("2026-11-30");
+    });
+  });
+
+  // EV-103 falsified by: a withdrawn run date or effort becoming the row evidence.
+  it("EV-103 a withdrawn run is ignored for row evidence_date and row effort", async () => {
+    await check("EV-103 withdrawn run ignored", () => {
+      const scratch = makeScratch();
+      const { doc } = runFr13(scratch, ["--previous", previousArg()], "evidence-fr13-withdrawn.json");
+      const gamma = oneRow(
+        doc,
+        (r) => r.area === "batch" && rowSuiteId(r) === "build" && rowKey(r) === "gamma-3",
+        "EV-103 gamma",
+      );
+      const oldRun = runById(gamma, "g-run-old");
+      expect(oldRun.state).toBe("withdrawn");
+      expect(oldRun.date).toBe("2026-12-06");
+      expect(runById(gamma, "g-run-new").date).toBe("2026-12-02");
+      expect(gamma.evidence_date).toBe("2026-12-02");
+
+      const scratch2 = fr13Scratch([
+        fr13Entry("fr13-wd", "opencode-go/fr13-wd#high", ["fr13-wd-r1"], { fixtureRevision: 1, decoyDate: "2026-12-01" }),
+      ]);
+      const { doc: doc2 } = runFr13(scratch2, [], "evidence-fr13-allwithdrawn.json");
+      const wdRow = fr13Row(doc2, "fr13-wd");
+      const wdRun = runById(wdRow, "fr13-wd-r1");
+      expect(wdRun.state).toBe("withdrawn");
+      expect(wdRun.date).toBe("2026-12-06");
+      expect(wdRow.evidence_date ?? null).toBeNull();
+      expect(wdRow.effort).toBe("high");
+      expect(wdRow.counted).toBe(false);
+    });
+  });
+
+  // EV-104 falsified by: the route effort kept over a named run effort on every run.
+  it("EV-104 a named effort on all runs becomes the row effort", async () => {
+    await check("EV-104 named effort on all runs", () => {
+      const scratch = fr13Scratch([
+        fr13Entry("fr13-effortall", "opencode-go/fr13-effortall", ["fr13-effortall-r1", "fr13-effortall-r2"], { decoyDate: "2026-12-01" }),
+      ]);
+      const { doc } = runFr13(scratch);
+      const row = fr13Row(doc, "fr13-effortall");
+      expect(row.effort).toBe("medium");
+      expect(row.counted).toBe(true);
+      expect(runById(row, "fr13-effortall-r1").date).toBe("2026-12-02");
+      expect(runById(row, "fr13-effortall-r2").date).toBe("2026-12-03");
+      expect(row.evidence_date).toBe("2026-12-03");
+    });
+  });
+
+  // EV-105 falsified by: a silent run (null variant, default session variant) blocking the named effort.
+  it("EV-105 a named effort on some runs only wins; silent runs do not block", async () => {
+    await check("EV-105 named effort on some runs", () => {
+      const scratch = fr13Scratch([
+        fr13Entry("fr13-effortsome", "opencode-go/fr13-effortsome", ["fr13-effortsome-r1", "fr13-effortsome-r2"]),
+      ]);
+      const { doc } = runFr13(scratch);
+      const row = fr13Row(doc, "fr13-effortsome");
+      expect(row.effort).toBe("xhigh");
+      expect(row.counted).toBe(true);
+      expect(runById(row, "fr13-effortsome-r1").date).toBe("2026-12-03");
+      expect(runById(row, "fr13-effortsome-r2").date).toBe("2026-12-04");
+    });
+  });
+
+  // EV-106 falsified by: two named efforts merged or guessed into one counted row.
+  it("EV-106 two different named efforts give counted false with mixed run effort", async () => {
+    await check("EV-106 mixed run effort", () => {
+      const scratch = fr13Scratch([
+        fr13Entry("fr13-mixed", "opencode-go/fr13-mixed", ["fr13-mixed-r1", "fr13-mixed-r2"]),
+      ]);
+      const { doc } = runFr13(scratch);
+      const row = fr13Row(doc, "fr13-mixed");
+      expect(row.counted).toBe(false);
+      expect(rowReason(row)).toBe("mixed run effort");
+      expect(runById(row, "fr13-mixed-r1").date).toBe("2026-12-02");
+      expect(runById(row, "fr13-mixed-r2").date).toBe("2026-12-03");
+    });
+  });
+
+  // EV-107 falsified by: default or null written as an effort value.
+  it("EV-107 default and null never become an effort", async () => {
+    await check("EV-107 silent runs name no effort", () => {
+      const scratch = fr13Scratch([
+        fr13Entry("fr13-silent", "opencode-go/fr13-silent", ["fr13-silent-r1"]),
+      ]);
+      const { doc } = runFr13(scratch);
+      const row = fr13Row(doc, "fr13-silent");
+      expect(row.effort).toBe("unrecorded");
+      expect(row.effort).not.toBe("default");
+      expect(row.counted).toBe(true);
+      expect(runById(row, "fr13-silent-r1").date).toBe("2026-12-01");
+      expect(row.evidence_date).toBe("2026-12-01");
+    });
+  });
+
+  // EV-108 falsified by: a route-suffix effort lost when no run names an effort.
+  it("EV-108 the route-suffix effort stays when no run names one", async () => {
+    await check("EV-108 route suffix effort kept", () => {
+      const scratch = fr13Scratch([
+        fr13Entry("fr13-suffix", "opencode-go/fr13-suffix#high", ["fr13-suffix-r1"]),
+      ]);
+      const { doc } = runFr13(scratch);
+      const row = fr13Row(doc, "fr13-suffix");
+      expect(row.effort).toBe("high");
+      expect(row.counted).toBe(true);
+      expect(row.evidence_date).toBe("2026-12-02");
+    });
+  });
+
+  // EV-109 falsified by: a revision reset, a jump over 2, or FR-13 dates ignored under a rev1 previous.
+  it("EV-109 revision rises by 1 over a previous revision 1 file to revision 2", async () => {
+    await check("EV-109 revision 2 over previous rev1", () => {
+      const scratch = fr13Scratch([
+        fr13Entry("fr13-date", "opencode-go/fr13-date#high", ["fr13-date-r1", "fr13-date-r2"], { decoyDate: "2026-12-01" }),
+      ]);
+      const { doc } = runFr13(scratch, ["--previous", join(FIX, "previous-rev1.json")], "evidence-fr13-rev2.json");
+      expect(doc.revision).toBe(2);
+      const row = fr13Row(doc, "fr13-date");
+      expect(runById(row, "fr13-date-r1").date).toBe("2026-12-05");
+      expect(row.evidence_date).toBe("2026-12-05");
+    });
+  });
+
+  // EV-110 falsified by: the env seam ignored, or the env seam beating the --runs-dir flag.
+  it("EV-110 BENCH_EVIDENCE_RUNS works and the --runs-dir flag beats the seam", async () => {
+    await check("EV-110 runs seam flag and env", () => {
+      const entry = fr13Entry("fr13-date", "opencode-go/fr13-date#high", ["fr13-date-r1", "fr13-date-r2"], { decoyDate: "2026-12-01" });
+      const envScratch = fr13Scratch([entry]);
+      const envRun = runFr13(envScratch, [], "evidence-fr13-env.json");
+      expect(runById(fr13Row(envRun.doc, "fr13-date"), "fr13-date-r1").date).toBe("2026-12-05");
+
+      const flagScratch = fr13Scratch([entry]);
+      const flagDir = join(flagScratch.inputs, "runs-flag");
+      cpSync(RUNS_FIX, flagDir, { recursive: true });
+      const emptyDir = join(flagScratch.inputs, "runs-empty");
+      mkdirSync(emptyDir, { recursive: true });
+      const flagResult = runExporter(
+        flagScratch,
+        ["--clock", String(EXPECTED.clock), "--bench-commit", flagScratch.head, "--catalog", catalogArg(), "--runs-dir", flagDir],
+        { BENCH_EVIDENCE_RUNS: emptyDir },
+        "evidence-fr13-flag.json",
+      );
+      const flagDoc = expectGood(flagResult, "EV-110 flag run");
+      expect(runById(fr13Row(flagDoc, "fr13-date"), "fr13-date-r1").date).toBe("2026-12-05");
+    });
+  });
+
+  // EV-111 falsified by: a network import in the exporter, or FR-13 dates read from a live source.
+  it("EV-111 the FR-13 run makes no network call (no network import in the exporter)", async () => {
+    await check("EV-111 no network import", () => {
+      const scratch = fr13Scratch([
+        fr13Entry("fr13-date", "opencode-go/fr13-date#high", ["fr13-date-r1", "fr13-date-r2"], { decoyDate: "2026-12-01" }),
+      ]);
+      const { doc } = runFr13(scratch, [], "evidence-fr13-nonet.json");
+      expect(runById(fr13Row(doc, "fr13-date"), "fr13-date-r1").date).toBe("2026-12-05");
+      if (!existsSync(EXPORTER)) throw new Error("EV-111 exporter source is missing");
+      const source = readFileSync(EXPORTER, "utf8");
+      const netMods = ["socket", "ssl", "urllib.request", "http.client", "http.server", "requests", "httpx", "aiohttp", "ftplib", "smtplib", "telnetlib", "xmlrpc.client"];
+      for (const mod of netMods) {
+        const hit = source.split("\n").some((line) => {
+          const s = line.trim();
+          return s === `import ${mod}` || s.startsWith(`import ${mod} `) || s === `from ${mod} import` || s.startsWith(`from ${mod} import `);
+        });
+        expect(hit, `EV-111 exporter must not import ${mod}`).toBe(false);
+      }
     });
   });
 });

@@ -8,12 +8,12 @@ No file holds a secret.
 
 ## Labeled counts
 
-- JSON fixture files: 18
+- JSON fixture files: 58
 - Routed list entries in `routes.json`: 8
 - Routed model keys in `expected.json`: 6
 - Coverage cells (keys 6 times role types 6): 36
 - Requests in `requests.json`: 7
-- Env seams in FR-12: 12
+- Env seams in FR-12: 13
 - Key table rows in `expected.json`: 8
 - Read-failure matrix rows: 15
 - Producer tasks for build and tests: 25
@@ -47,6 +47,17 @@ The outcomes file holds per-run rows.
 Each run row holds the `real-work.ts` input keys.
 Each run row also holds one integer `run_id`.
 The test writes the manifest file at run time.
+
+`runs/<run_id>/artifacts/` holds fixture run records (FR-13).
+Each run holds `execution-identity.json` with a `variant` field.
+A run with a session export also holds `executor/session-export.json`.
+That file holds `info.time.created` as epoch milliseconds.
+It also holds `info.model.variant`.
+Run `fr13-nodate-r1` holds no session export.
+The suite copies `runs/` into each scratch repo at the default path.
+FR-13 cases also pass this folder through `--runs-dir` or `BENCH_EVIDENCE_RUNS`.
+
+`previous-rev1.json` holds an evidence file at revision 1.
 
 `run-check-rows.json` holds `run_id`, `state`, and `left_pick`.
 Run 105 holds no row in that file.

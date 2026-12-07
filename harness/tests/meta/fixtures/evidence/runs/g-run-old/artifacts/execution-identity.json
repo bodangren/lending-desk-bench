@@ -1,0 +1,7 @@
+{
+  "schema": 2,
+  "kind": "opencode",
+  "run_id": "g-run-old",
+  "model_ref": "claude-agent/gamma-3",
+  "variant": null
+}
