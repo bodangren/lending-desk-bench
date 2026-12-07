@@ -1,0 +1,36 @@
+{
+  "object": "list",
+  "data": [
+    {
+      "id": "opencode-go/alpha-1",
+      "canonical_id": "acme/alpha-1",
+      "family": "Alpha",
+      "go": {
+        "provider": "opencode-go"
+      }
+    },
+    {
+      "id": "claude-agent/alpha-1",
+      "canonical_id": "anthropic/alpha-1",
+      "family": "Alpha"
+    },
+    {
+      "id": "opencode/subq-savant-1.4-free",
+      "canonical_id": "subquadratic/subq-savant-1.4",
+      "family": "subq-savant"
+    },
+    {
+      "id": "opencode-go/beta-2",
+      "canonical_id": "acme/beta-2",
+      "family": "Beta",
+      "go": {
+        "provider": "opencode-go"
+      }
+    },
+    {
+      "id": "claude-agent/gamma-3",
+      "canonical_id": "anthropic/gamma-3",
+      "family": "Gamma"
+    }
+  ]
+}

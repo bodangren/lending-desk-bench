@@ -1,0 +1,591 @@
+{
+  "set_id": "fixture-1",
+  "passes": [
+    {
+      "route": "claude-agent/gamma-3#high",
+      "pass": 1,
+      "date": "2026-11-30",
+      "state": "complete",
+      "score": 80,
+      "blocker_recall": 0.9,
+      "false_claims": 1,
+      "weight": 100,
+      "found_weight": 90
+    },
+    {
+      "route": "claude-agent/gamma-3#high",
+      "pass": 2,
+      "date": "2026-12-01",
+      "state": "complete",
+      "score": 81,
+      "blocker_recall": 0.9,
+      "false_claims": 1,
+      "weight": 100,
+      "found_weight": 90
+    },
+    {
+      "route": "claude-agent/gamma-3#high",
+      "pass": 3,
+      "date": "2026-12-02",
+      "state": "complete",
+      "score": 82,
+      "blocker_recall": 0.9,
+      "false_claims": 1,
+      "weight": 100,
+      "found_weight": 90
+    },
+    {
+      "route": "claude-agent/gamma-3#high",
+      "pass": 4,
+      "date": "2026-12-03",
+      "state": "complete",
+      "score": 83,
+      "blocker_recall": 0.9,
+      "false_claims": 1,
+      "weight": 100,
+      "found_weight": 90
+    },
+    {
+      "route": "claude-agent/gamma-3#high",
+      "pass": 5,
+      "date": "2026-12-04",
+      "state": "complete",
+      "score": 84,
+      "blocker_recall": 0.9,
+      "false_claims": 1,
+      "weight": 100,
+      "found_weight": 90
+    },
+    {
+      "route": "opencode-go/beta-2#low",
+      "pass": 1,
+      "date": "2026-12-01",
+      "state": "complete",
+      "score": 71,
+      "blocker_recall": 0.9,
+      "false_claims": 1,
+      "weight": 100,
+      "found_weight": 90
+    },
+    {
+      "route": "opencode-go/beta-2#low",
+      "pass": 2,
+      "date": "2026-12-02",
+      "state": "complete",
+      "score": 72,
+      "blocker_recall": 0.9,
+      "false_claims": 1,
+      "weight": 100,
+      "found_weight": 90
+    },
+    {
+      "route": "opencode-go/beta-2#low",
+      "pass": 3,
+      "date": "2026-12-03",
+      "state": "complete",
+      "score": 73,
+      "blocker_recall": 0.9,
+      "false_claims": 1,
+      "weight": 100,
+      "found_weight": 90
+    },
+    {
+      "route": "opencode-go/beta-2#low",
+      "pass": 4,
+      "date": "2026-12-04",
+      "state": "complete",
+      "score": 74,
+      "blocker_recall": 0.9,
+      "false_claims": 1,
+      "weight": 100,
+      "found_weight": 90
+    },
+    {
+      "route": "opencode-go/theta-8#high",
+      "pass": 1,
+      "date": "2026-12-01",
+      "state": "complete",
+      "score": 61,
+      "blocker_recall": 0.9,
+      "false_claims": 1,
+      "weight": 100,
+      "found_weight": 90
+    },
+    {
+      "route": "opencode-go/theta-8#high",
+      "pass": 2,
+      "date": "2026-12-02",
+      "state": "complete",
+      "score": 62,
+      "blocker_recall": 0.9,
+      "false_claims": 1,
+      "weight": 100,
+      "found_weight": 90
+    },
+    {
+      "route": "opencode-go/theta-8#high",
+      "pass": 3,
+      "date": "2026-12-03",
+      "state": "complete",
+      "score": 63,
+      "blocker_recall": 0.9,
+      "weight": 100,
+      "found_weight": 90
+    },
+    {
+      "route": "opencode-go/theta-8#high",
+      "pass": 4,
+      "date": "2026-12-04",
+      "state": "complete",
+      "score": 64,
+      "blocker_recall": 0.9,
+      "false_claims": 1,
+      "weight": 100,
+      "found_weight": 90
+    },
+    {
+      "route": "opencode-go/theta-8#high",
+      "pass": 5,
+      "date": "2026-12-05",
+      "state": "complete",
+      "score": 65,
+      "blocker_recall": 0.9,
+      "false_claims": 1,
+      "weight": 100,
+      "found_weight": 90
+    },
+    {
+      "route": "opencode-go/zeta-6#high",
+      "pass": 1,
+      "date": "2026-12-01",
+      "state": "complete",
+      "score": 66,
+      "blocker_recall": 0.9,
+      "false_claims": 1,
+      "weight": 100,
+      "found_weight": 90
+    },
+    {
+      "route": "opencode-go/zeta-6#high",
+      "pass": 2,
+      "date": "2026-12-02",
+      "state": "complete",
+      "score": 67,
+      "blocker_recall": 0.9,
+      "false_claims": 1,
+      "weight": 100,
+      "found_weight": 90
+    },
+    {
+      "route": "opencode-go/zeta-6#high",
+      "pass": 3,
+      "date": "2026-12-03",
+      "state": "complete",
+      "score": 68,
+      "blocker_recall": 0.9,
+      "false_claims": 1,
+      "weight": 100,
+      "found_weight": 90
+    },
+    {
+      "route": "opencode-go/zeta-6#high",
+      "pass": 4,
+      "date": "2026-12-04",
+      "state": "complete",
+      "score": 69,
+      "blocker_recall": 0.9,
+      "false_claims": 1,
+      "weight": 100,
+      "found_weight": 90
+    },
+    {
+      "route": "opencode-go/zeta-6#high",
+      "pass": 5,
+      "date": "2026-12-05",
+      "state": "complete",
+      "score": 70,
+      "blocker_recall": 0.9,
+      "false_claims": 1,
+      "weight": 100,
+      "found_weight": 90
+    },
+    {
+      "route": "opencode-go/eta-7#high",
+      "pass": 1,
+      "date": "2026-12-01",
+      "state": "complete",
+      "score": 76,
+      "blocker_recall": 0.9,
+      "false_claims": 1,
+      "weight": 100,
+      "found_weight": 90
+    },
+    {
+      "route": "opencode-go/eta-7#high",
+      "pass": 2,
+      "date": "2026-12-02",
+      "state": "complete",
+      "score": 77,
+      "blocker_recall": 0.9,
+      "false_claims": 1,
+      "weight": 100,
+      "found_weight": 90
+    },
+    {
+      "route": "opencode-go/eta-7#high",
+      "pass": 3,
+      "date": "2026-12-03",
+      "state": "complete",
+      "score": 78,
+      "blocker_recall": 0.9,
+      "false_claims": 1,
+      "weight": 100,
+      "found_weight": 90
+    },
+    {
+      "route": "opencode-go/eta-7#high",
+      "pass": 4,
+      "date": "2026-12-04",
+      "state": "complete",
+      "score": 79,
+      "blocker_recall": 0.9,
+      "false_claims": 1,
+      "weight": 100,
+      "found_weight": 90
+    },
+    {
+      "route": "opencode-go/eta-7#high",
+      "pass": 5,
+      "date": "2026-12-05",
+      "state": "complete",
+      "score": 80,
+      "blocker_recall": 0.9,
+      "false_claims": 1,
+      "weight": 100,
+      "found_weight": 90
+    },
+    {
+      "route": "opencode-go/eta-7#high",
+      "pass": 6,
+      "date": "2026-12-03",
+      "state": "provisional",
+      "score": 50,
+      "weight": 100,
+      "found_weight": 90
+    }
+  ],
+  "routes": [
+    {
+      "route": "claude-agent/gamma-3#high",
+      "state": "complete",
+      "passes": [
+        {
+          "route": "claude-agent/gamma-3#high",
+          "pass": 1,
+          "date": "2026-11-30",
+          "state": "complete",
+          "score": 80,
+          "blocker_recall": 0.9,
+          "false_claims": 1,
+          "weight": 100,
+          "found_weight": 90
+        },
+        {
+          "route": "claude-agent/gamma-3#high",
+          "pass": 2,
+          "date": "2026-12-01",
+          "state": "complete",
+          "score": 81,
+          "blocker_recall": 0.9,
+          "false_claims": 1,
+          "weight": 100,
+          "found_weight": 90
+        },
+        {
+          "route": "claude-agent/gamma-3#high",
+          "pass": 3,
+          "date": "2026-12-02",
+          "state": "complete",
+          "score": 82,
+          "blocker_recall": 0.9,
+          "false_claims": 1,
+          "weight": 100,
+          "found_weight": 90
+        },
+        {
+          "route": "claude-agent/gamma-3#high",
+          "pass": 4,
+          "date": "2026-12-03",
+          "state": "complete",
+          "score": 83,
+          "blocker_recall": 0.9,
+          "false_claims": 1,
+          "weight": 100,
+          "found_weight": 90
+        },
+        {
+          "route": "claude-agent/gamma-3#high",
+          "pass": 5,
+          "date": "2026-12-04",
+          "state": "complete",
+          "score": 84,
+          "blocker_recall": 0.9,
+          "false_claims": 1,
+          "weight": 100,
+          "found_weight": 90
+        }
+      ],
+      "worst": 80,
+      "median": 82
+    },
+    {
+      "route": "opencode-go/beta-2#low",
+      "state": "complete",
+      "passes": [
+        {
+          "route": "opencode-go/beta-2#low",
+          "pass": 1,
+          "date": "2026-12-01",
+          "state": "complete",
+          "score": 71,
+          "blocker_recall": 0.9,
+          "false_claims": 1,
+          "weight": 100,
+          "found_weight": 90
+        },
+        {
+          "route": "opencode-go/beta-2#low",
+          "pass": 2,
+          "date": "2026-12-02",
+          "state": "complete",
+          "score": 72,
+          "blocker_recall": 0.9,
+          "false_claims": 1,
+          "weight": 100,
+          "found_weight": 90
+        },
+        {
+          "route": "opencode-go/beta-2#low",
+          "pass": 3,
+          "date": "2026-12-03",
+          "state": "complete",
+          "score": 73,
+          "blocker_recall": 0.9,
+          "false_claims": 1,
+          "weight": 100,
+          "found_weight": 90
+        },
+        {
+          "route": "opencode-go/beta-2#low",
+          "pass": 4,
+          "date": "2026-12-04",
+          "state": "complete",
+          "score": 74,
+          "blocker_recall": 0.9,
+          "false_claims": 1,
+          "weight": 100,
+          "found_weight": 90
+        }
+      ],
+      "worst": 71,
+      "median": 73
+    },
+    {
+      "route": "opencode-go/theta-8#high",
+      "state": "complete",
+      "passes": [
+        {
+          "route": "opencode-go/theta-8#high",
+          "pass": 1,
+          "date": "2026-12-01",
+          "state": "complete",
+          "score": 61,
+          "blocker_recall": 0.9,
+          "false_claims": 1,
+          "weight": 100,
+          "found_weight": 90
+        },
+        {
+          "route": "opencode-go/theta-8#high",
+          "pass": 2,
+          "date": "2026-12-02",
+          "state": "complete",
+          "score": 62,
+          "blocker_recall": 0.9,
+          "false_claims": 1,
+          "weight": 100,
+          "found_weight": 90
+        },
+        {
+          "route": "opencode-go/theta-8#high",
+          "pass": 3,
+          "date": "2026-12-03",
+          "state": "complete",
+          "score": 63,
+          "blocker_recall": 0.9,
+          "weight": 100,
+          "found_weight": 90
+        },
+        {
+          "route": "opencode-go/theta-8#high",
+          "pass": 4,
+          "date": "2026-12-04",
+          "state": "complete",
+          "score": 64,
+          "blocker_recall": 0.9,
+          "false_claims": 1,
+          "weight": 100,
+          "found_weight": 90
+        },
+        {
+          "route": "opencode-go/theta-8#high",
+          "pass": 5,
+          "date": "2026-12-05",
+          "state": "complete",
+          "score": 65,
+          "blocker_recall": 0.9,
+          "false_claims": 1,
+          "weight": 100,
+          "found_weight": 90
+        }
+      ],
+      "worst": 61,
+      "median": 63
+    },
+    {
+      "route": "opencode-go/zeta-6#high",
+      "state": "provisional",
+      "passes": [
+        {
+          "route": "opencode-go/zeta-6#high",
+          "pass": 1,
+          "date": "2026-12-01",
+          "state": "complete",
+          "score": 66,
+          "blocker_recall": 0.9,
+          "false_claims": 1,
+          "weight": 100,
+          "found_weight": 90
+        },
+        {
+          "route": "opencode-go/zeta-6#high",
+          "pass": 2,
+          "date": "2026-12-02",
+          "state": "complete",
+          "score": 67,
+          "blocker_recall": 0.9,
+          "false_claims": 1,
+          "weight": 100,
+          "found_weight": 90
+        },
+        {
+          "route": "opencode-go/zeta-6#high",
+          "pass": 3,
+          "date": "2026-12-03",
+          "state": "complete",
+          "score": 68,
+          "blocker_recall": 0.9,
+          "false_claims": 1,
+          "weight": 100,
+          "found_weight": 90
+        },
+        {
+          "route": "opencode-go/zeta-6#high",
+          "pass": 4,
+          "date": "2026-12-04",
+          "state": "complete",
+          "score": 69,
+          "blocker_recall": 0.9,
+          "false_claims": 1,
+          "weight": 100,
+          "found_weight": 90
+        },
+        {
+          "route": "opencode-go/zeta-6#high",
+          "pass": 5,
+          "date": "2026-12-05",
+          "state": "complete",
+          "score": 70,
+          "blocker_recall": 0.9,
+          "false_claims": 1,
+          "weight": 100,
+          "found_weight": 90
+        }
+      ],
+      "worst": 66,
+      "median": 68
+    },
+    {
+      "route": "opencode-go/eta-7#high",
+      "state": "complete",
+      "passes": [
+        {
+          "route": "opencode-go/eta-7#high",
+          "pass": 1,
+          "date": "2026-12-01",
+          "state": "complete",
+          "score": 76,
+          "blocker_recall": 0.9,
+          "false_claims": 1,
+          "weight": 100,
+          "found_weight": 90
+        },
+        {
+          "route": "opencode-go/eta-7#high",
+          "pass": 2,
+          "date": "2026-12-02",
+          "state": "complete",
+          "score": 77,
+          "blocker_recall": 0.9,
+          "false_claims": 1,
+          "weight": 100,
+          "found_weight": 90
+        },
+        {
+          "route": "opencode-go/eta-7#high",
+          "pass": 3,
+          "date": "2026-12-03",
+          "state": "complete",
+          "score": 78,
+          "blocker_recall": 0.9,
+          "false_claims": 1,
+          "weight": 100,
+          "found_weight": 90
+        },
+        {
+          "route": "opencode-go/eta-7#high",
+          "pass": 4,
+          "date": "2026-12-04",
+          "state": "complete",
+          "score": 79,
+          "blocker_recall": 0.9,
+          "false_claims": 1,
+          "weight": 100,
+          "found_weight": 90
+        },
+        {
+          "route": "opencode-go/eta-7#high",
+          "pass": 5,
+          "date": "2026-12-05",
+          "state": "complete",
+          "score": 80,
+          "blocker_recall": 0.9,
+          "false_claims": 1,
+          "weight": 100,
+          "found_weight": 90
+        },
+        {
+          "route": "opencode-go/eta-7#high",
+          "pass": 6,
+          "date": "2026-12-03",
+          "state": "provisional",
+          "score": 50,
+          "weight": 100,
+          "found_weight": 90
+        }
+      ],
+      "worst": 50,
+      "median": 78
+    }
+  ]
+}

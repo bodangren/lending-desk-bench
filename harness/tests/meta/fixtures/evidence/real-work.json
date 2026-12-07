@@ -1,0 +1,278 @@
+{
+  "schema": "model-guide-real-work/2",
+  "source": {
+    "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "generated_on": "2026-12-05",
+    "read_date": "2026-12-01",
+    "export_date": "2026-12-05",
+    "files": []
+  },
+  "coverage": {
+    "rows": 4,
+    "routes": 4,
+    "unknown_rows": 0,
+    "unknown_share": 0,
+    "escapes_total": 3
+  },
+  "producer": [
+    {
+      "model": "opencode-go/alpha-1",
+      "kind": "producer",
+      "routes": [
+        "opencode-go/alpha-1#xhigh",
+        "opencode-go/alpha-1#high"
+      ],
+      "roles": [
+        "green",
+        "strategy"
+      ],
+      "tasks": 10,
+      "accepted": 10,
+      "first_round": {
+        "value": 0.8,
+        "n": 10
+      },
+      "mean_rework": 0.5,
+      "cleanup_share": 0.1,
+      "tokens_per_accepted": 1234,
+      "runs": 7,
+      "pass": 8,
+      "fail": 2,
+      "error": 1,
+      "no_result": 0,
+      "blocking_findings": 0,
+      "escapes": 1,
+      "pass_rate": {
+        "value": 0.8,
+        "n": 10
+      },
+      "net_score": 10.0,
+      "allowed": true,
+      "not_for_verdicts": false,
+      "rank": 1,
+      "rate_count": 10
+    },
+    {
+      "model": "opencode-go/beta-2",
+      "kind": "producer",
+      "routes": [
+        "opencode-go/beta-2"
+      ],
+      "roles": [
+        "red"
+      ],
+      "tasks": 6,
+      "accepted": 6,
+      "first_round": {
+        "value": 0.5,
+        "n": 6
+      },
+      "mean_rework": 1.0,
+      "cleanup_share": 0.2,
+      "tokens_per_accepted": 500,
+      "runs": 3,
+      "pass": 3,
+      "fail": 3,
+      "error": 0,
+      "no_result": 0,
+      "blocking_findings": 0,
+      "escapes": 0,
+      "pass_rate": {
+        "value": 0.5,
+        "n": 6
+      },
+      "net_score": 5.0,
+      "allowed": true,
+      "not_for_verdicts": false,
+      "rank": 2,
+      "rate_count": 6
+    },
+    {
+      "model": "claude-agent/gamma-3",
+      "kind": "producer",
+      "routes": [
+        "claude-agent/gamma-3#high"
+      ],
+      "roles": [
+        "coder"
+      ],
+      "tasks": 4,
+      "accepted": 4,
+      "first_round": {
+        "value": 0.75,
+        "n": 4
+      },
+      "mean_rework": 0.25,
+      "cleanup_share": 0.0,
+      "tokens_per_accepted": 700,
+      "runs": 2,
+      "pass": 4,
+      "fail": 0,
+      "error": 0,
+      "no_result": 0,
+      "blocking_findings": 0,
+      "escapes": 0,
+      "pass_rate": {
+        "value": 1.0,
+        "n": 4
+      },
+      "net_score": 3.0,
+      "allowed": true,
+      "not_for_verdicts": false,
+      "rank": null,
+      "rate_count": 4
+    },
+    {
+      "model": "opencode-go/delta-4",
+      "kind": "producer",
+      "routes": [
+        "opencode-go/delta-4[1m]#medium (note)"
+      ],
+      "roles": [
+        "green"
+      ],
+      "tasks": 5,
+      "accepted": 5,
+      "first_round": {
+        "value": null,
+        "n": 0
+      },
+      "mean_rework": null,
+      "cleanup_share": null,
+      "tokens_per_accepted": null,
+      "runs": 5,
+      "pass": 5,
+      "fail": 0,
+      "error": 2,
+      "no_result": 0,
+      "blocking_findings": 0,
+      "escapes": 0,
+      "pass_rate": {
+        "value": 1.0,
+        "n": 5
+      },
+      "net_score": null,
+      "allowed": true,
+      "not_for_verdicts": true,
+      "rank": null,
+      "rate_count": 5
+    }
+  ],
+  "checker": [
+    {
+      "model": "opencode-go/alpha-1",
+      "kind": "gate",
+      "routes": [
+        "opencode-go/alpha-1#high"
+      ],
+      "roles": [
+        "acceptance",
+        "phase-acceptance"
+      ],
+      "runs": 6,
+      "pass": 5,
+      "fail": 1,
+      "error": 0,
+      "no_result": 0,
+      "blocking_findings": 3,
+      "escapes": 2,
+      "findings": 12,
+      "findings_per_run": 2.0,
+      "pass_rate": {
+        "value": 0.8333333333333334,
+        "n": 6
+      },
+      "net_score": 8.0,
+      "allowed": true,
+      "not_for_verdicts": false,
+      "rank": 1,
+      "rate_count": 6
+    },
+    {
+      "model": "opencode-go/delta-4",
+      "kind": "gate",
+      "routes": [
+        "opencode-go/delta-4[1m]#medium (note)"
+      ],
+      "roles": [
+        "record"
+      ],
+      "runs": 4,
+      "pass": 4,
+      "fail": 0,
+      "error": 0,
+      "no_result": 0,
+      "blocking_findings": 0,
+      "escapes": 0,
+      "findings": 4,
+      "findings_per_run": 1.0,
+      "pass_rate": {
+        "value": 1.0,
+        "n": 4
+      },
+      "net_score": 4.0,
+      "allowed": true,
+      "not_for_verdicts": false,
+      "rank": null,
+      "rate_count": 4
+    },
+    {
+      "model": "claude-agent/gamma-3",
+      "kind": "gate",
+      "routes": [
+        "claude-agent/gamma-3#high"
+      ],
+      "roles": [
+        "review-a"
+      ],
+      "runs": 9,
+      "pass": 9,
+      "fail": 0,
+      "error": 0,
+      "no_result": 0,
+      "blocking_findings": 0,
+      "escapes": 0,
+      "findings": 9,
+      "findings_per_run": 1.0,
+      "pass_rate": {
+        "value": 1.0,
+        "n": 9
+      },
+      "net_score": 9.0,
+      "allowed": true,
+      "not_for_verdicts": false,
+      "rank": 1,
+      "rate_count": 9
+    },
+    {
+      "model": "opencode-go/beta-2",
+      "kind": "gate",
+      "routes": [
+        "opencode-go/beta-2"
+      ],
+      "roles": [
+        "final-acceptance"
+      ],
+      "runs": 5,
+      "pass": 5,
+      "fail": 0,
+      "error": 0,
+      "no_result": 0,
+      "blocking_findings": 0,
+      "escapes": 1,
+      "findings": 5,
+      "findings_per_run": 1.0,
+      "pass_rate": {
+        "value": 1.0,
+        "n": 5
+      },
+      "net_score": 6.0,
+      "allowed": true,
+      "not_for_verdicts": false,
+      "rank": 2,
+      "rate_count": 5
+    }
+  ],
+  "top": [],
+  "by_role": {}
+}

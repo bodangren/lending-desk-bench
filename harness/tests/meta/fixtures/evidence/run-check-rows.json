@@ -1,0 +1,72 @@
+[
+  {
+    "run_id": 101,
+    "state": "checked",
+    "left_pick": 0
+  },
+  {
+    "run_id": 102,
+    "state": "checked",
+    "left_pick": 1
+  },
+  {
+    "run_id": 103,
+    "state": "pending",
+    "left_pick": 0
+  },
+  {
+    "run_id": 104,
+    "state": "failed",
+    "left_pick": 0
+  },
+  {
+    "run_id": 106,
+    "state": "checked",
+    "left_pick": null
+  },
+  {
+    "run_id": 107,
+    "state": "CHECKED",
+    "left_pick": 0
+  },
+  {
+    "run_id": 108,
+    "state": null,
+    "left_pick": 0
+  },
+  {
+    "run_id": 201,
+    "state": "checked",
+    "left_pick": 0
+  },
+  {
+    "run_id": 202,
+    "state": "checked",
+    "left_pick": 0
+  },
+  {
+    "run_id": 203,
+    "state": "checked",
+    "left_pick": 0
+  },
+  {
+    "run_id": 204,
+    "state": "checked",
+    "left_pick": 0
+  },
+  {
+    "run_id": 205,
+    "state": "checked",
+    "left_pick": 0
+  },
+  {
+    "run_id": 301,
+    "state": "checked",
+    "left_pick": 1
+  },
+  {
+    "run_id": 302,
+    "state": "pending",
+    "left_pick": 0
+  }
+]

@@ -1,0 +1,92 @@
+{
+  "fixture_json_count": 18,
+  "routes_count": 8,
+  "routed_keys": [
+    "alpha-1",
+    "beta-2",
+    "gamma-3",
+    "subq-savant-1.4-free",
+    "shared-1",
+    "delta-4"
+  ],
+  "role_types": [
+    "build",
+    "tests",
+    "review",
+    "acceptance",
+    "record",
+    "strategy"
+  ],
+  "grid_cells": 36,
+  "requests_count": 7,
+  "seam_count": 12,
+  "key_table_min": 8,
+  "key_table": [
+    {
+      "route": "opencode-go/alpha-1#high",
+      "key": "alpha-1",
+      "effort": "high"
+    },
+    {
+      "route": "provider-b/shared-1#high",
+      "key": "shared-1",
+      "effort": "high"
+    },
+    {
+      "route": "Opencode-Go/Delta-4[1m]#medium (note)",
+      "key": "delta-4",
+      "effort": "medium"
+    },
+    {
+      "route": "claude-agent/gamma-3",
+      "key": "gamma-3",
+      "effort": "unrecorded"
+    },
+    {
+      "route": "opencode/subq-savant-1.4-free",
+      "key": "subq-savant-1.4-free",
+      "effort": "unrecorded"
+    },
+    {
+      "route": "openai/gpt-6.2-sol#xhigh",
+      "key": "gpt-6.2-sol",
+      "effort": "xhigh"
+    },
+    {
+      "route": "opencode-go/beta-2#low",
+      "key": "beta-2",
+      "effort": "low"
+    },
+    {
+      "route": "volcengine-agent-plan/GLM-5.3-Flash",
+      "key": "glm-5.3-flash",
+      "effort": "unrecorded"
+    }
+  ],
+  "matrix_rows": 15,
+  "producer_tasks_sum_build_tests": 25,
+  "window": {
+    "from": "2026-12-01",
+    "to": "2026-12-05"
+  },
+  "clock": "2027-01-15T12:00:00Z",
+  "clock_alt": "2027-01-16T12:00:00Z",
+  "bench_commit_override": "0123456789abcdef0123456789abcdef01234567",
+  "evidence_dates": {
+    "alpha_high": "2026-12-03",
+    "alpha_unrecorded": "2026-12-05",
+    "beta": "2026-12-04",
+    "gamma_review": "2026-12-04"
+  },
+  "clean_run_sums": {
+    "tasks": 2,
+    "known": 2,
+    "accepted": 1,
+    "first_round_accepted": 1,
+    "rework_rounds": 1,
+    "gate_runs": 3,
+    "escapes": 1,
+    "provider_errors": 1
+  },
+  "syn_request_date": "2026-12-05"
+}

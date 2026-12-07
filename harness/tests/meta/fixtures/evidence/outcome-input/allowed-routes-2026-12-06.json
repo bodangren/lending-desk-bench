@@ -1,0 +1,9 @@
+{
+  "allowedRoutes": [
+    "opencode-go/filt-1#high",
+    "opencode-go/filt-2#high",
+    "opencode-go/filt-3#high",
+    "opencode/subq-savant-1.4-free"
+  ],
+  "orchestratorRoutes": []
+}

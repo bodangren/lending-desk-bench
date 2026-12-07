@@ -1,0 +1,411 @@
+{
+  "schema": 1,
+  "generated_at": "2026-12-01T00:00:00Z",
+  "benchmark": {
+    "scoring": {
+      "weights": {
+        "completion": 0.55,
+        "adversarial": 0.2,
+        "adherence": 0.15,
+        "quality": 0.1
+      }
+    }
+  },
+  "models": [
+    {
+      "id": "alpha-1",
+      "name": "alpha-1",
+      "provider_model": "opencode-go/alpha-1#high",
+      "score": {
+        "total": 90
+      },
+      "usage": {
+        "input": 1000,
+        "output": 2000,
+        "cacheRead": 3000,
+        "cacheWrite": 400
+      },
+      "ranked": true,
+      "trust": {
+        "rankable": true,
+        "valid": true
+      },
+      "fixture_revision": 2,
+      "sources": {
+        "agent": "runs/a-alpha1-r1",
+        "regrade": "runs/a-alpha1-r1"
+      },
+      "repeats": {
+        "n": 2,
+        "runs": [
+          "a-alpha1-r1",
+          "a-alpha1-r2"
+        ],
+        "totals": [
+          88,
+          90
+        ],
+        "median": 90,
+        "worst": 88
+      },
+      "evidence_date": "2026-12-03"
+    },
+    {
+      "id": "alpha-1-u",
+      "name": "alpha-1-u",
+      "provider_model": "opencode-go/alpha-1",
+      "score": {
+        "total": 91
+      },
+      "usage": {
+        "input": 1000,
+        "output": 2000,
+        "cacheRead": 3000,
+        "cacheWrite": 400
+      },
+      "ranked": true,
+      "trust": {
+        "rankable": true,
+        "valid": true
+      },
+      "fixture_revision": 2,
+      "sources": {
+        "agent": "runs/a-alpha1-u-r1",
+        "regrade": "runs/a-alpha1-u-r1"
+      },
+      "repeats": {
+        "n": 1,
+        "runs": [
+          "a-alpha1-u-r1"
+        ],
+        "totals": [
+          91
+        ],
+        "median": 91,
+        "worst": 91
+      },
+      "evidence_date": "2026-12-05"
+    },
+    {
+      "id": "beta-2",
+      "name": "beta-2",
+      "provider_model": "opencode-go/beta-2",
+      "score": {
+        "total": 80
+      },
+      "usage": {
+        "input": 1000,
+        "output": 2000,
+        "cacheRead": 3000,
+        "cacheWrite": 400
+      },
+      "ranked": true,
+      "trust": {
+        "rankable": true,
+        "valid": true
+      },
+      "fixture_revision": 2,
+      "sources": {
+        "agent": "runs/a-beta2-r1",
+        "regrade": "runs/a-beta2-r1"
+      },
+      "repeats": {
+        "n": 1,
+        "runs": [
+          "a-beta2-r1"
+        ],
+        "totals": [
+          80
+        ],
+        "median": 80,
+        "worst": 80
+      },
+      "evidence_date": "2026-12-04"
+    },
+    {
+      "id": "gamma-3",
+      "name": "gamma-3",
+      "provider_model": "claude-agent/gamma-3#high",
+      "score": {
+        "total": 85
+      },
+      "usage": {
+        "input": 1000,
+        "output": 2000,
+        "cacheRead": 3000,
+        "cacheWrite": 400
+      },
+      "ranked": true,
+      "trust": {
+        "rankable": true,
+        "valid": true
+      },
+      "fixture_revision": 2,
+      "sources": {
+        "agent": "runs/g-run-old",
+        "regrade": "runs/g-run-old"
+      },
+      "repeats": {
+        "n": 2,
+        "runs": [
+          "g-run-old",
+          "g-run-new"
+        ],
+        "totals": [
+          70,
+          85
+        ],
+        "median": 85,
+        "worst": 70
+      },
+      "evidence_date": "2026-12-02"
+    },
+    {
+      "id": "alpha-1-claude",
+      "name": "alpha-1-claude",
+      "provider_model": "claude-agent/alpha-1#high",
+      "score": {
+        "total": 89
+      },
+      "usage": {
+        "input": 1000,
+        "output": 2000,
+        "cacheRead": 3000,
+        "cacheWrite": 400
+      },
+      "ranked": true,
+      "trust": {
+        "rankable": true,
+        "valid": true
+      },
+      "fixture_revision": 2,
+      "sources": {
+        "agent": "runs/a-alpha1-cl-r1",
+        "regrade": "runs/a-alpha1-cl-r1"
+      },
+      "repeats": {
+        "n": 1,
+        "runs": [
+          "a-alpha1-cl-r1"
+        ],
+        "totals": [
+          89
+        ],
+        "median": 89,
+        "worst": 89
+      },
+      "evidence_date": "2026-12-03"
+    },
+    {
+      "id": "zeta-6",
+      "name": "zeta-6",
+      "provider_model": "opencode-go/zeta-6#high",
+      "score": {
+        "total": 55
+      },
+      "usage": {
+        "input": 1000,
+        "output": 2000,
+        "cacheRead": 3000,
+        "cacheWrite": 400
+      },
+      "ranked": true,
+      "trust": {
+        "rankable": true,
+        "valid": true
+      },
+      "fixture_revision": 1,
+      "sources": {
+        "agent": "runs/z-old-1",
+        "regrade": "runs/z-old-1"
+      },
+      "repeats": {
+        "n": 2,
+        "runs": [
+          "z-old-1",
+          "z-old-2"
+        ],
+        "totals": [
+          50,
+          55
+        ],
+        "median": 55,
+        "worst": 50
+      },
+      "evidence_date": "2026-11-01"
+    },
+    {
+      "id": "eta-7",
+      "name": "eta-7",
+      "provider_model": "opencode-go/eta-7#medium",
+      "score": {
+        "total": 77
+      },
+      "usage": {
+        "input": 1000,
+        "output": 2000,
+        "cacheRead": 3000,
+        "cacheWrite": 400
+      },
+      "ranked": true,
+      "trust": {
+        "rankable": true,
+        "valid": true
+      },
+      "fixture_revision": 2,
+      "sources": {
+        "agent": "runs/a-eta7-r1",
+        "regrade": "runs/regrade-eta7-r1"
+      },
+      "repeats": {
+        "n": 1,
+        "runs": [
+          "a-eta7-r1"
+        ],
+        "totals": [
+          77
+        ],
+        "median": 77,
+        "worst": 77
+      },
+      "evidence_date": "2026-12-02"
+    },
+    {
+      "id": "theta-8",
+      "name": "theta-8",
+      "provider_model": "opencode-go/theta-8#low",
+      "score": {
+        "total": 66
+      },
+      "usage": {
+        "input": 11,
+        "output": 22,
+        "cacheRead": 33,
+        "cacheWrite": 44
+      },
+      "ranked": true,
+      "trust": {
+        "rankable": true,
+        "valid": true
+      },
+      "fixture_revision": 2,
+      "sources": {
+        "agent": "runs/a-theta8-r1",
+        "regrade": "runs/a-theta8-r1"
+      },
+      "repeats": {
+        "n": 1,
+        "runs": [
+          "a-theta8-r1"
+        ],
+        "totals": [
+          66
+        ],
+        "median": 66,
+        "worst": 66
+      }
+    },
+    {
+      "id": "shared-1-a",
+      "name": "shared-1-a",
+      "provider_model": "provider-a/shared-1#high",
+      "score": {
+        "total": 70
+      },
+      "usage": {
+        "input": 1000,
+        "output": 2000,
+        "cacheRead": 3000,
+        "cacheWrite": 400
+      },
+      "ranked": true,
+      "trust": {
+        "rankable": true,
+        "valid": true
+      },
+      "fixture_revision": 2,
+      "sources": {
+        "agent": "runs/s-a-1",
+        "regrade": "runs/s-a-1"
+      },
+      "repeats": {
+        "n": 1,
+        "runs": [
+          "s-a-1"
+        ],
+        "totals": [
+          70
+        ],
+        "median": 70,
+        "worst": 70
+      },
+      "evidence_date": "2026-12-04"
+    },
+    {
+      "id": "shared-1-b",
+      "name": "shared-1-b",
+      "provider_model": "provider-b/shared-1#high",
+      "score": {
+        "total": 71
+      },
+      "usage": {
+        "input": 1000,
+        "output": 2000,
+        "cacheRead": 3000,
+        "cacheWrite": 400
+      },
+      "ranked": true,
+      "trust": {
+        "rankable": true,
+        "valid": true
+      },
+      "fixture_revision": 2,
+      "sources": {
+        "agent": "runs/s-b-1",
+        "regrade": "runs/s-b-1"
+      },
+      "repeats": {
+        "n": 1,
+        "runs": [
+          "s-b-1"
+        ],
+        "totals": [
+          71
+        ],
+        "median": 71,
+        "worst": 71
+      },
+      "evidence_date": "2026-12-04"
+    },
+    {
+      "id": "delta-4",
+      "name": "delta-4",
+      "provider_model": "opencode-go/delta-4[1m]#medium (note)",
+      "score": {
+        "total": 60
+      },
+      "ranked": true,
+      "trust": {
+        "rankable": true,
+        "valid": true
+      },
+      "fixture_revision": 2,
+      "sources": {
+        "agent": "runs/d-1",
+        "regrade": "runs/d-1"
+      },
+      "repeats": {
+        "n": 1,
+        "runs": [
+          "d-1"
+        ],
+        "totals": [
+          60
+        ],
+        "median": 60,
+        "worst": 60
+      },
+      "evidence_date": "2026-12-01"
+    }
+  ]
+}

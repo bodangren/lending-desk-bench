@@ -1,0 +1,22 @@
+[
+  {
+    "route": "opencode-go/alpha-1#high",
+    "family": "Alpha"
+  },
+  {
+    "route": "opencode-go/beta-2",
+    "family": "Beta"
+  },
+  {
+    "route": "claude-agent/gamma-3#high",
+    "family": "Gamma"
+  },
+  {
+    "route": "opencode-go/delta-4[1m]#medium (note)",
+    "family": "Delta"
+  },
+  {
+    "route": "opencode/subq-savant-1.4-free",
+    "family": "subq-savant"
+  }
+]

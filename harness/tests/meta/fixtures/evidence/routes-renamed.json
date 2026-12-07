@@ -1,0 +1,12 @@
+{
+  "allowed_routes": [
+    "opencode-go/alpha-1#high",
+    "opencode-go/alpha-1#xhigh",
+    "opencode-go/beta-2",
+    "claude-agent/gamma-3#high",
+    "opencode/subq-savant-1.4-free",
+    "provider-a/shared-1#high",
+    "provider-b/shared-1#high",
+    "opencode-go/delta-4[1m]#medium (note)"
+  ]
+}

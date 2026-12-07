@@ -1,0 +1,2000 @@
+/**
+ * Part A gate tests for the bench evidence file (spec FR-1 to FR-8, FR-12).
+ *
+ * The exporter runs as a child process on fixture copies only.
+ * No case reads a live file, HOME, or the network (NFR-2).
+ * Each case builds a scratch Git repository with a clean tree.
+ * Negative cases first run the same scratch repo with good inputs (RN-1).
+ * A missing exporter then fails every negative case at Red, never passes it.
+ */
+import { spawnSync } from "node:child_process";
+import { createHash } from "node:crypto";
+import {
+  chmodSync,
+  cpSync,
+  existsSync,
+  mkdirSync,
+  mkdtempSync,
+  readFileSync,
+  readdirSync,
+  rmSync,
+  statSync,
+  symlinkSync,
+  writeFileSync,
+} from "node:fs";
+import { tmpdir } from "node:os";
+import { dirname, join, relative, resolve } from "node:path";
+import { afterAll, beforeAll, describe, expect, it } from "vitest";
+
+const ROOT = resolve(import.meta.dirname, "../../..");
+const HARNESS = resolve(ROOT, "harness");
+const FIX = resolve(HARNESS, "tests/meta/fixtures/evidence");
+const EXPORTER = resolve(HARNESS, "export-evidence.py");
+const LIVE_EVIDENCE = resolve(ROOT, "docs/assets/data/evidence.json");
+const LEAK_CHECK = resolve(HARNESS, "model-guide/leak-check.ts");
+const REAL_WORK_TS = resolve(HARNESS, "model-guide/real-work.ts");
+const TSX_BIN = resolve(HARNESS, "node_modules/.bin/tsx");
+
+type Json = Record<string, any>;
+type Row = Json;
+
+let FAILED = 0;
+let PASS_COUNT = 0;
+let FAIL_COUNT = 0;
+const RESULTS: string[] = [];
+
+function pass(label: string): void {
+  PASS_COUNT += 1;
+  RESULTS.push(`PASS: ${label}`);
+}
+
+function fail(label: string, error: unknown): void {
+  FAILED = 1;
+  FAIL_COUNT += 1;
+  const message = error instanceof Error ? error.message : String(error);
+  RESULTS.push(`FAIL: ${label}: ${message}`);
+}
+
+async function check(label: string, assertion: () => Promise<void> | void): Promise<void> {
+  console.log(`=== ${label} ===`);
+  try {
+    await assertion();
+    pass(label);
+  } catch (error) {
+    fail(label, error);
+    throw error;
+  }
+}
+
+function readJson(path: string): Json {
+  return JSON.parse(readFileSync(path, "utf8")) as Json;
+}
+
+function writeJson(path: string, value: unknown): void {
+  mkdirSync(dirname(path), { recursive: true });
+  writeFileSync(path, `${JSON.stringify(value, null, 2)}\n`);
+}
+
+function writeText(path: string, value: string): void {
+  mkdirSync(dirname(path), { recursive: true });
+  writeFileSync(path, value);
+}
+
+const EXPECTED: Json = readJson(join(FIX, "expected.json"));
+
+function fixtureRows(): Json {
+  return {
+    benchmark: readJson(join(FIX, "benchmark.json")),
+    tracks: readJson(join(FIX, "tracks.json")),
+    review: readJson(join(FIX, "review.json")),
+    realWork: readJson(join(FIX, "real-work.json")),
+    catalog: readJson(join(FIX, "catalog.json")),
+    routes: readJson(join(FIX, "routes.json")),
+  };
+}
+
+/** FR-2 derivation: strip note, remove [1m], split at #, drop provider, lower-case. */
+function deriveRoute(route: string): { key: string; effort: string } {
+  const at = route.indexOf(" (");
+  const clean = (at < 0 ? route : route.slice(0, at)).replace(/\[1m\]/g, "");
+  const hash = clean.indexOf("#");
+  const effort = hash < 0 ? "unrecorded" : clean.slice(hash + 1);
+  const noVariant = hash < 0 ? clean : clean.slice(0, hash);
+  const slash = noVariant.indexOf("/");
+  const rest = slash < 0 ? noVariant : noVariant.slice(slash + 1);
+  return { key: rest.toLowerCase(), effort };
+}
+
+function rowKey(row: Row): string {
+  return String(row?.model?.key ?? "");
+}
+
+function rowRoutes(row: Row): string[] {
+  if (Array.isArray(row?.routes)) return [...row.routes].sort();
+  if (Array.isArray(row?.model?.routes)) return [...row.model.routes].sort();
+  return [];
+}
+
+function rowReason(row: Row): string {
+  if (typeof row?.not_counted_reason === "string") return row.not_counted_reason;
+  if (typeof row?.reason === "string") return row.reason;
+  return "";
+}
+
+function rowSuiteId(row: Row): string | null {
+  if (row?.suite && typeof row.suite === "object") return String(row.suite.id ?? "");
+  return null;
+}
+
+function tokensNullish(tokens: unknown): boolean {
+  if (tokens === null || tokens === undefined) return true;
+  if (typeof tokens !== "object") return false;
+  const t = tokens as Json;
+  return ["input", "output", "cache_read", "cache_write"].every((k) => t[k] === null || t[k] === undefined);
+}
+
+function tokensMap(tokens: unknown): Json | null {
+  if (tokens === null || typeof tokens !== "object") return null;
+  return tokens as Json;
+}
+
+/** Coverage cells: one cell per routed key times role type (FR-5). Throws when a cell is missing. */
+function coverageOf(rows: Row[], keys: string[], roles: string[]): { covered: number; missing: string[] } {
+  const missing: string[] = [];
+  for (const key of keys) {
+    for (const role of roles) {
+      const hit = rows.some((r) => rowKey(r) === key && r.role_type === role);
+      if (!hit) missing.push(`${key}/${role}`);
+    }
+  }
+  return { covered: keys.length * roles.length - missing.length, missing };
+}
+
+function assertCoverage(rows: Row[], keys: string[], roles: string[]): void {
+  const { covered, missing } = coverageOf(rows, keys, roles);
+  expect(covered, `coverage cells covered=${covered} missing=${missing.join(",")}`).toBe(keys.length * roles.length);
+  if (missing.length > 0) throw new Error(`missing coverage cells: ${missing.join(", ")}`);
+}
+
+function findRows(doc: Json, pred: (row: Row) => boolean): Row[] {
+  const rows = Array.isArray(doc?.rows) ? (doc.rows as Row[]) : [];
+  return rows.filter(pred);
+}
+
+function oneRow(doc: Json, pred: (row: Row) => boolean, label: string): Row {
+  const found = findRows(doc, pred);
+  expect(found.length, `${label}: expected exactly one row, got ${found.length}`).toBe(1);
+  return found[0];
+}
+
+interface Scratch {
+  root: string;
+  repo: string;
+  home: string;
+  outDir: string;
+  inputs: string;
+  head: string;
+}
+
+const SCRATCHES: Scratch[] = [];
+let FIXTURE_HASH_BEFORE = "";
+let LIVE_HASH_BEFORE = "";
+
+function hashTree(dir: string): string {
+  if (!existsSync(dir)) return "absent";
+  const hash = createHash("sha256");
+  const files: string[] = [];
+  const walk = (d: string): void => {
+    for (const name of readdirSync(d).sort()) {
+      const full = join(d, name);
+      if (statSync(full).isDirectory()) walk(full);
+      else files.push(full);
+    }
+  };
+  walk(dir);
+  for (const file of files) {
+    hash.update(relative(dir, file));
+    hash.update(readFileSync(file));
+  }
+  return hash.digest("hex");
+}
+
+function git(repo: string, args: string[]): string {
+  const res = spawnSync("git", args, { cwd: repo, encoding: "utf8" });
+  if (res.status !== 0) throw new Error(`git ${args.join(" ")} failed: ${res.stderr}`);
+  return String(res.stdout).trim();
+}
+
+interface ScratchOptions {
+  overrides?: Record<string, unknown>;
+  overrideText?: Record<string, string>;
+  noHomeRoutes?: boolean;
+  homeRoutesRoutes?: string[];
+}
+
+/** Build a clean scratch repo with fixture copies at the default paths. */
+function makeScratch(options: ScratchOptions = {}): Scratch {
+  const root = mkdtempSync(join(tmpdir(), "bench-evidence-"));
+  const repo = join(root, "repo");
+  const home = join(root, "home");
+  const outDir = join(root, "out");
+  const inputs = join(root, "inputs");
+  mkdirSync(join(repo, "docs/assets/data"), { recursive: true });
+  mkdirSync(join(repo, "harness/model-guide"), { recursive: true });
+  mkdirSync(join(home, ".config/ra-quota"), { recursive: true });
+  mkdirSync(outDir, { recursive: true });
+  mkdirSync(inputs, { recursive: true });
+
+  if (existsSync(EXPORTER)) {
+    cpSync(EXPORTER, join(repo, "harness/export-evidence.py"));
+  }
+  cpSync(REAL_WORK_TS, join(repo, "harness/model-guide/real-work.ts"));
+  try {
+    symlinkSync(resolve(HARNESS, "node_modules"), join(repo, "harness/node_modules"), "dir");
+  } catch {
+    // A link failure only affects the run_check differential cases.
+  }
+
+  const defaults: Record<string, string> = {
+    "docs/assets/data/benchmark.json": join(FIX, "benchmark.json"),
+    "docs/assets/data/tracks.json": join(FIX, "tracks.json"),
+    "docs/assets/data/review.json": join(FIX, "review.json"),
+    "docs/assets/data/real-work.json": join(FIX, "real-work.json"),
+    "harness/model-guide/routes.json": join(FIX, "model-guide-routes.json"),
+  };
+  for (const [rel, src] of Object.entries(defaults)) {
+    cpSync(src, join(repo, rel));
+  }
+  if (!options.noHomeRoutes) {
+    if (options.homeRoutesRoutes) {
+      writeJson(join(home, ".config/ra-quota/routes.json"), { allowedRoutes: options.homeRoutesRoutes });
+    } else {
+      cpSync(join(FIX, "routes.json"), join(home, ".config/ra-quota/routes.json"));
+    }
+  }
+  for (const [rel, value] of Object.entries(options.overrides ?? {})) {
+    writeJson(join(repo, rel), value);
+  }
+  for (const [rel, value] of Object.entries(options.overrideText ?? {})) {
+    writeText(join(repo, rel), value);
+  }
+
+  git(repo, ["init", "-q"]);
+  git(repo, ["config", "user.email", "red@example.invalid"]);
+  git(repo, ["config", "user.name", "Red Fixture"]);
+  git(repo, ["add", "-A"]);
+  git(repo, ["commit", "-qm", "fixture inputs"]);
+  const head = git(repo, ["rev-parse", "HEAD"]);
+  const scratch: Scratch = { root, repo, home, outDir, inputs, head };
+  SCRATCHES.push(scratch);
+  return scratch;
+}
+
+interface RunResult {
+  status: number | null;
+  stdout: string;
+  stderr: string;
+  out: string;
+}
+
+/** Child env built from nothing: PATH, LANG, HOME, plus the seams under test (A11). */
+function childEnv(scratch: Scratch, extra: Record<string, string> = {}): Record<string, string> {
+  return {
+    PATH: process.env.PATH ?? "/usr/bin:/bin",
+    LANG: "C.UTF-8",
+    HOME: scratch.home,
+    ...extra,
+  };
+}
+
+function runExporter(
+  scratch: Scratch,
+  args: string[],
+  envExtra: Record<string, string> = {},
+  outName = "evidence.json",
+): RunResult {
+  const out = join(scratch.outDir, outName);
+  const res = spawnSync("python3", ["harness/export-evidence.py", "--out", out, ...args], {
+    cwd: scratch.repo,
+    env: childEnv(scratch, envExtra),
+    encoding: "utf8",
+    timeout: 120_000,
+  });
+  return {
+    status: res.status,
+    stdout: String(res.stdout ?? ""),
+    stderr: String(res.stderr ?? ""),
+    out,
+  };
+}
+
+function expectGood(result: RunResult, label: string): Json {
+  expect(result.status, `${label}: exporter must exit 0; stdout=${result.stdout} stderr=${result.stderr}`).toBe(0);
+  expect(existsSync(result.out), `${label}: output file must exist`).toBe(true);
+  return readJson(result.out);
+}
+
+function catalogArg(): string {
+  return join(FIX, "catalog.json");
+}
+
+function previousArg(): string {
+  return join(FIX, "previous.json");
+}
+
+/** Standard good run: pinned clock, scratch HEAD, fixture catalog. */
+function goodRun(scratch: Scratch, extraArgs: string[] = [], envExtra: Record<string, string> = {}): { result: RunResult; doc: Json } {
+  const result = runExporter(
+    scratch,
+    ["--clock", String(EXPECTED.clock), "--bench-commit", scratch.head, "--catalog", catalogArg(), ...extraArgs],
+    envExtra,
+  );
+  const doc = expectGood(result, "control run");
+  return { result, doc };
+}
+
+function fixtureRevisionNow(): number {
+  const text = readFileSync(resolve(HARNESS, "revisions.ts"), "utf8");
+  const match = /FIXTURE_REVISION\s*=\s*(\d+)/.exec(text);
+  expect(match, "FIXTURE_REVISION must be readable in harness/revisions.ts").not.toBeNull();
+  return Number(match![1]);
+}
+
+beforeAll(() => {
+  FIXTURE_HASH_BEFORE = hashTree(FIX);
+  LIVE_HASH_BEFORE = existsSync(LIVE_EVIDENCE)
+    ? createHash("sha256").update(readFileSync(LIVE_EVIDENCE)).digest("hex")
+    : "absent";
+});
+
+afterAll(() => {
+  for (const result of RESULTS) console.log(result);
+  console.log(`=== Total: ${PASS_COUNT + FAIL_COUNT} checks (PASS=${PASS_COUNT}, FAIL=${FAIL_COUNT}) ===`);
+  for (const scratch of SCRATCHES) {
+    try {
+      const ro = join(scratch.inputs, "rodir");
+      if (existsSync(ro)) chmodSync(ro, 0o755);
+    } catch {
+      // Cleanup below still runs.
+    }
+    rmSync(scratch.root, { recursive: true, force: true });
+  }
+  if (FAILED !== (FAIL_COUNT > 0 ? 1 : 0)) {
+    throw new Error("evidence test counters are inconsistent");
+  }
+});
+
+
+const TOP_KEYS = ["schema", "revision", "published_at", "bench_commit", "suites", "rows", "requests", "ratings"];
+const SUITE_IDS = ["build", "bugfix", "tests", "change", "review", "docs-and-ops"];
+
+/** EV-90 shape validator (strategy 4.5). Returns a list of defect labels. */
+function validateEvidence(doc: Json): string[] {
+  const bad: string[] = [];
+  if (doc === null || typeof doc !== "object" || Array.isArray(doc)) return ["not an object"];
+  const keys = Object.keys(doc).sort();
+  const allowed = [...TOP_KEYS, "real_work_filter"].sort();
+  for (const key of TOP_KEYS) if (!keys.includes(key)) bad.push(`missing key ${key}`);
+  for (const key of keys) if (!allowed.includes(key)) bad.push(`extra key ${key}`);
+  if ("real_work_filter" in doc && doc.real_work_filter !== "cost-order/run_check/1") {
+    bad.push("real_work_filter value");
+  }
+  if (doc.schema !== "bench-evidence/1") bad.push("schema");
+  if (!Number.isInteger(doc.revision) || doc.revision < 1) bad.push("revision");
+  if (typeof doc.published_at !== "string" || Number.isNaN(Date.parse(doc.published_at))) bad.push("published_at");
+  if (typeof doc.bench_commit !== "string" || !/^[0-9a-f]{40}$/.test(doc.bench_commit)) bad.push("bench_commit");
+  if (!Array.isArray(doc.suites)) {
+    bad.push("suites");
+  } else {
+    const ids = doc.suites.map((s: Json) => s?.id).sort();
+    if (JSON.stringify(ids) !== JSON.stringify([...SUITE_IDS].sort())) bad.push("suite ids");
+    for (const s of doc.suites) {
+      if (!(s.revision === null || Number.isInteger(s.revision))) bad.push("suite revision");
+      if (typeof s.hash !== "string" || !/^[0-9a-f]{64}$/.test(s.hash)) bad.push("suite hash");
+    }
+  }
+  if (!Array.isArray(doc.rows) || doc.rows.length === 0) bad.push("rows empty");
+  if (Array.isArray(doc.rows)) {
+    for (const row of doc.rows) {
+      const prefix = `row ${row?.model?.key ?? "?"}/${row?.role_type ?? "?"}/${row?.area ?? "?"}`;
+      if (row.counted === true && row.not_counted_reason !== null) bad.push(`${prefix} counted reason`);
+      if (row.counted === false && (typeof row.not_counted_reason !== "string" || row.not_counted_reason === "")) {
+        bad.push(`${prefix} missing reason`);
+      }
+      const checkTokens = (t: unknown, where: string): void => {
+        if (t === null) return;
+        if (typeof t !== "object") {
+          bad.push(`${prefix} tokens ${where}`);
+          return;
+        }
+        for (const v of Object.values(t as Json)) {
+          if (!(v === null || Number.isInteger(v))) bad.push(`${prefix} token value ${where}`);
+        }
+      };
+      checkTokens(row.tokens, "row");
+      if (Array.isArray(row.runs)) for (const run of row.runs) checkTokens(run?.tokens, "run");
+      if (row.area === "real_work") {
+        if (row.effort !== "unrecorded") bad.push(`${prefix} real_work effort`);
+        if (!["build", "tests", "record", "acceptance"].includes(row.role_type)) bad.push(`${prefix} real_work role`);
+      }
+    }
+  }
+  if (JSON.stringify(doc.ratings) !== "[]") bad.push("ratings");
+  if (!Array.isArray(doc.requests)) {
+    bad.push("requests");
+  } else {
+    for (const answer of doc.requests) {
+      const keys2 = Object.keys(answer).sort();
+      if (JSON.stringify(keys2) !== JSON.stringify(["date", "id", "reason", "state"])) bad.push("request answer keys");
+    }
+  }
+  const text = JSON.stringify(doc);
+  for (const needle of ["/home/", "/Users/", "new_lines", "witness", "operator"]) {
+    if (text.includes(needle)) bad.push(`leak text ${needle}`);
+  }
+  return bad;
+}
+
+function goodEvidenceDoc(): Json {
+  const tokens = { input: 1, output: 2, cache_read: 3, cache_write: 4 };
+  return {
+    schema: "bench-evidence/1",
+    revision: 1,
+    published_at: "2026-12-09T00:00:00Z",
+    bench_commit: "a".repeat(40),
+    suites: SUITE_IDS.map((id) => ({ id, revision: 2, hash: "b".repeat(64) })),
+    rows: [
+      {
+        model: { key: "alpha-1", canonical_id: "acme/alpha-1", family: "Alpha" },
+        effort: "high", role_type: "build", area: "batch",
+        suite: { id: "build", revision: 2 }, evidence_date: "2026-12-03",
+        routes: ["opencode-go/alpha-1#high"], counted: true, not_counted_reason: null,
+        runs: [{ run_id: "r1", date: "2026-12-03", score: 90, state: "counted", tokens }],
+        n: 1, worst: 90, median: 90, tokens,
+      },
+    ],
+    requests: [],
+    ratings: [],
+  };
+}
+
+describe("EV-1 to EV-11 file shape and publication", () => {
+  // EV-1 falsified by: an added generated_at, a dropped ratings key, or real_work_filter null.
+  it("EV-1 top-level keys are the eight FR-1 keys, with no filter key when unfiltered", async () => {
+    await check("EV-1 top-level key set", () => {
+      const scratch = makeScratch();
+      const { doc } = goodRun(scratch);
+      expect(Object.keys(doc).sort()).toEqual([...TOP_KEYS].sort());
+      expect("real_work_filter" in doc).toBe(false);
+    });
+  });
+
+  // EV-2 falsified by: schema bench-evidence/2 or a missing schema.
+  it("EV-2 schema equals bench-evidence/1", async () => {
+    await check("EV-2 schema string", () => {
+      const scratch = makeScratch();
+      const { doc } = goodRun(scratch);
+      expect(doc.schema).toBe("bench-evidence/1");
+    });
+  });
+
+  // EV-3 falsified by: a counter that always writes 1, or a string revision accepted.
+  it("EV-3 revision starts at 1, rises by 1 from previous, and rejects bad revisions", async () => {
+    await check("EV-3 revision rules", () => {
+      const scratch = makeScratch();
+      const first = goodRun(scratch);
+      expect(first.doc.revision).toBe(1);
+
+      const scratch2 = makeScratch();
+      const raised = runExporter(scratch2, [
+        "--clock", String(EXPECTED.clock), "--bench-commit", scratch2.head,
+        "--catalog", catalogArg(), "--previous", previousArg(),
+      ]);
+      expect(expectGood(raised, "EV-3 previous").revision).toBe(5);
+
+      for (const badRevision of [4.5, "4", true]) {
+        const badPrev = join(scratch2.inputs, `prev-${String(badRevision)}.json`);
+        const doc = readJson(previousArg());
+        doc.revision = badRevision;
+        writeJson(badPrev, doc);
+        const control = runExporter(scratch2, [
+          "--clock", String(EXPECTED.clock), "--bench-commit", scratch2.head,
+          "--catalog", catalogArg(), "--previous", previousArg(),
+        ], {}, "evidence-control.json");
+        expect(control.status, "EV-3 RN-1 control must exit 0").toBe(0);
+        const hostile = runExporter(scratch2, [
+          "--clock", String(EXPECTED.clock), "--bench-commit", scratch2.head,
+          "--catalog", catalogArg(), "--previous", badPrev,
+        ], {}, "evidence-badprev.json");
+        expect(hostile.status, `EV-3 bad revision ${String(badRevision)} must exit 2`).toBe(2);
+        expect(existsSync(hostile.out)).toBe(false);
+      }
+
+      const missingPrev = runExporter(scratch2, [
+        "--clock", String(EXPECTED.clock), "--bench-commit", scratch2.head,
+        "--catalog", catalogArg(), "--previous", join(scratch2.inputs, "no-prev.json"),
+      ], {}, "evidence-noprev.json");
+      expect(expectGood(missingPrev, "EV-3 missing previous").revision).toBe(1);
+    });
+  });
+
+  // EV-4 falsified by: a clock read that ignores the --clock flag.
+  it("EV-4 published_at equals the clock override and parses without one", async () => {
+    await check("EV-4 published_at from clock", () => {
+      const scratch = makeScratch();
+      const { doc } = goodRun(scratch);
+      expect(doc.published_at).toBe(EXPECTED.clock);
+      const unpinned = runExporter(scratch, ["--bench-commit", scratch.head, "--catalog", catalogArg()], {}, "evidence-unpinned.json");
+      const doc2 = expectGood(unpinned, "EV-4 unpinned clock");
+      expect(Number.isNaN(Date.parse(String(doc2.published_at)))).toBe(false);
+    });
+  });
+
+  // EV-5 falsified by: a constant bench_commit or a short SHA.
+  it("EV-5 bench_commit equals scratch HEAD and the override wins", async () => {
+    await check("EV-5 bench_commit rules", () => {
+      const scratch = makeScratch();
+      const plain = runExporter(scratch, ["--clock", String(EXPECTED.clock), "--catalog", catalogArg()]);
+      const doc = expectGood(plain, "EV-5 default commit");
+      expect(doc.bench_commit).toBe(scratch.head);
+      expect(String(doc.bench_commit)).toMatch(/^[0-9a-f]{40}$/);
+      const overridden = runExporter(
+        scratch,
+        ["--clock", String(EXPECTED.clock), "--bench-commit", String(EXPECTED.bench_commit_override), "--catalog", catalogArg()],
+        {},
+        "evidence-override.json",
+      );
+      expect(expectGood(overridden, "EV-5 override").bench_commit).toBe(EXPECTED.bench_commit_override);
+    });
+  });
+
+  // EV-6 falsified by: a missing dirty check, or a check that reads another repo.
+  it("EV-6 dirty and staged trees exit 2 with no file; clean tree exits 0", async () => {
+    await check("EV-6 dirty tree rule", () => {
+      const scratch = makeScratch();
+      const control = goodRun(scratch);
+      expect(control.doc.revision).toBe(1);
+      const tracked = join(scratch.repo, "docs/assets/data/benchmark.json");
+      const original = readFileSync(tracked, "utf8");
+      writeText(tracked, `${original}\n`);
+      const dirty = runExporter(scratch, ["--clock", String(EXPECTED.clock), "--catalog", catalogArg()], {}, "evidence-dirty.json");
+      expect(dirty.status, "EV-6 dirty tree must exit 2").toBe(2);
+      expect(existsSync(dirty.out)).toBe(false);
+      git(scratch.repo, ["add", "docs/assets/data/benchmark.json"]);
+      const staged = runExporter(scratch, ["--clock", String(EXPECTED.clock), "--catalog", catalogArg()], {}, "evidence-staged.json");
+      expect(staged.status, "EV-6 staged edit must exit 2").toBe(2);
+      expect(existsSync(staged.out)).toBe(false);
+      expect(`${dirty.stdout}${dirty.stderr} ${staged.stdout}${staged.stderr}`).not.toContain("export-evidence.py");
+      git(scratch.repo, ["checkout", "--", "docs/assets/data/benchmark.json"]);
+      git(scratch.repo, ["reset", "-q", "--hard", "HEAD"]);
+    });
+  });
+
+  // EV-7 falsified by: a constant hash, one hash over the whole file, or an unstable hash.
+  it("EV-7 suites hold six ids with 64-hex hashes; one score edit changes one hash", async () => {
+    await check("EV-7 suite hashes", () => {
+      const base = makeScratch();
+      const { doc } = goodRun(base);
+      const ids = (doc.suites as Json[]).map((s) => s.id).sort();
+      expect(ids).toEqual([...SUITE_IDS].sort());
+      for (const s of doc.suites as Json[]) {
+        expect(String(s.hash), `suite ${s.id} hash`).toMatch(/^[0-9a-f]{64}$/);
+        expect(s.revision === null || Number.isInteger(s.revision)).toBe(true);
+      }
+      const baseHash = Object.fromEntries((doc.suites as Json[]).map((s) => [s.id, s.hash]));
+
+      const edited = readJson(join(FIX, "benchmark.json"));
+      edited.models[0].score.total = 91;
+      const scratchEdited = makeScratch({ overrides: { "docs/assets/data/benchmark.json": edited } });
+      const { doc: docEdited } = goodRun(scratchEdited);
+      const editedHash = Object.fromEntries((docEdited.suites as Json[]).map((s) => [s.id, s.hash]));
+      expect(editedHash.build).not.toBe(baseHash.build);
+      for (const id of ["bugfix", "tests", "change", "review", "docs-and-ops"]) {
+        expect(editedHash[id], `suite ${id} hash must not change`).toBe(baseHash[id]);
+      }
+
+      const reordered = JSON.parse(JSON.stringify(readJson(join(FIX, "benchmark.json")))) as Json;
+      const reorderedModels = (reordered.models as Json[]).map((m) => Object.fromEntries(Object.entries(m).reverse()));
+      reordered.models = reorderedModels;
+      const scratchReordered = makeScratch({ overrides: { "docs/assets/data/benchmark.json": reordered } });
+      const { doc: docReordered } = goodRun(scratchReordered);
+      const reorderedHash = Object.fromEntries((docReordered.suites as Json[]).map((s) => [s.id, s.hash]));
+      expect(reorderedHash.build).toBe(baseHash.build);
+    });
+  });
+
+  // EV-8 falsified by: a direct write, or a leftover temp file after success or failure.
+  it("EV-8 atomic publication leaves no temp file and keeps previous bytes on failure", async () => {
+    await check("EV-8 atomic publication", () => {
+      const scratch = makeScratch();
+      const outDir = join(scratch.root, "atomic-out");
+      mkdirSync(outDir, { recursive: true });
+      const ok = spawnSync("python3", ["harness/export-evidence.py", "--out", join(outDir, "evidence.json"),
+        "--clock", String(EXPECTED.clock), "--bench-commit", scratch.head, "--catalog", catalogArg()], {
+        cwd: scratch.repo, env: childEnv(scratch), encoding: "utf8", timeout: 120_000,
+      });
+      expect(ok.status, `EV-8 exporter must exit 0: ${ok.stderr}`).toBe(0);
+      expect(readdirSync(outDir).sort()).toEqual(["evidence.json"]);
+      if (existsSync(EXPORTER)) {
+        const source = readFileSync(EXPORTER, "utf8");
+        expect(/os\.(replace|rename)\(/.test(source), "EV-8 exporter source must rename a temp file").toBe(true);
+      } else {
+        throw new Error("EV-8 exporter source is missing");
+      }
+      const before = readFileSync(join(outDir, "evidence.json"));
+      const badOut = join(outDir, "evidence.json");
+      const hostile = spawnSync("python3", ["harness/export-evidence.py", "--out", badOut,
+        "--clock", String(EXPECTED.clock), "--bench-commit", scratch.head,
+        "--benchmark", join(FIX, "benchmark.bad")], {
+        cwd: scratch.repo, env: childEnv(scratch), encoding: "utf8", timeout: 120_000,
+      });
+      expect(hostile.status, "EV-8 hostile run must exit 2").toBe(2);
+      expect(readFileSync(badOut).equals(before)).toBe(true);
+      expect(readdirSync(outDir).sort()).toEqual(["evidence.json"]);
+    });
+  });
+
+  // EV-9 falsified by: a revision that rises on a clock-only or commit-only change.
+  it("EV-9 exit 0 for a new revision, exit 3 on metadata-only change, exit 2 on usage errors", async () => {
+    await check("EV-9 exit codes 0, 3 and 2", () => {
+      const scratch = makeScratch();
+      const first = goodRun(scratch);
+      const bytes1 = readFileSync(first.result.out);
+      const clockOnly = runExporter(scratch, ["--clock", String(EXPECTED.clock_alt), "--bench-commit", scratch.head, "--catalog", catalogArg()]);
+      expect(clockOnly.status, `EV-9 clock-only run must exit 3: ${clockOnly.stdout} ${clockOnly.stderr}`).toBe(3);
+      expect(clockOnly.stdout.trim().length).toBeGreaterThan(0);
+      expect(readFileSync(clockOnly.out).equals(bytes1)).toBe(true);
+      const commitOnly = runExporter(scratch, ["--clock", String(EXPECTED.clock), "--bench-commit", String(EXPECTED.bench_commit_override), "--catalog", catalogArg()]);
+      expect(commitOnly.status, "EV-9 commit-only run must exit 3").toBe(3);
+      expect(readFileSync(commitOnly.out).equals(bytes1)).toBe(true);
+
+      const unknown = spawnSync("python3", ["harness/export-evidence.py", "--out", join(scratch.outDir, "x.json"), "--no-such-flag"], {
+        cwd: scratch.repo, env: childEnv(scratch), encoding: "utf8", timeout: 120_000,
+      });
+      expect(unknown.status, "EV-9 unknown flag must exit 2").toBe(2);
+      const noOut = spawnSync("python3", ["harness/export-evidence.py", "--clock", String(EXPECTED.clock)], {
+        cwd: scratch.repo, env: childEnv(scratch), encoding: "utf8", timeout: 120_000,
+      });
+      expect(noOut.status, "EV-9 missing --out must exit 2").toBe(2);
+    });
+  });
+
+  // EV-10 falsified by: a seam that is ignored, or a seam that beats a flag.
+  it("EV-10 each BENCH_EVIDENCE seam works alone and a flag beats its seam", async () => {
+    await check("EV-10 env seams table", () => {
+      expect(EXPECTED.seam_count).toBe(12);
+      const scratch = makeScratch();
+      const seamClock = "2027-02-02T00:00:00Z";
+      const clockRun = runExporter(scratch, ["--bench-commit", scratch.head, "--catalog", catalogArg()], {
+        BENCH_EVIDENCE_CLOCK: seamClock,
+      }, "evidence-seam-clock.json");
+      expect(expectGood(clockRun, "EV-10 CLOCK seam").published_at).toBe(seamClock);
+
+      const commitRun = runExporter(scratch, ["--clock", String(EXPECTED.clock), "--catalog", catalogArg()], {
+        BENCH_EVIDENCE_COMMIT: String(EXPECTED.bench_commit_override),
+      }, "evidence-seam-commit.json");
+      expect(expectGood(commitRun, "EV-10 COMMIT seam").bench_commit).toBe(EXPECTED.bench_commit_override);
+
+      const seamOut = join(scratch.outDir, "evidence-seam-out.json");
+      const outRes = spawnSync("python3", ["harness/export-evidence.py",
+        "--clock", String(EXPECTED.clock), "--bench-commit", scratch.head, "--catalog", catalogArg()], {
+        cwd: scratch.repo, env: childEnv(scratch, { BENCH_EVIDENCE_OUT: seamOut }), encoding: "utf8", timeout: 120_000,
+      });
+      expect(outRes.status, "EV-10 OUT seam must exit 0").toBe(0);
+      expect(existsSync(seamOut)).toBe(true);
+
+      const prevRun = runExporter(scratch, ["--clock", String(EXPECTED.clock), "--bench-commit", scratch.head, "--catalog", catalogArg()], {
+        BENCH_EVIDENCE_PREV: previousArg(),
+      }, "evidence-seam-prev.json");
+      expect(expectGood(prevRun, "EV-10 PREV seam").revision).toBe(5);
+
+      const flagBeats = runExporter(scratch, ["--clock", String(EXPECTED.clock), "--bench-commit", scratch.head, "--catalog", catalogArg()], {
+        BENCH_EVIDENCE_CLOCK: seamClock,
+      }, "evidence-flag-beats.json");
+      expect(expectGood(flagBeats, "EV-10 flag beats seam").published_at).toBe(EXPECTED.clock);
+
+      const baseDoc = goodRun(makeScratch()).doc;
+      const baseHash = Object.fromEntries((baseDoc.suites as Json[]).map((s) => [s.id, s.hash]));
+
+      const variantBenchmark = join(scratch.inputs, "benchmark-variant.json");
+      const benchVar = readJson(join(FIX, "benchmark.json"));
+      benchVar.models[0].score.total = 93;
+      writeJson(variantBenchmark, benchVar);
+      const benchRun = runExporter(scratch, ["--clock", String(EXPECTED.clock), "--bench-commit", scratch.head, "--catalog", catalogArg()], {
+        BENCH_EVIDENCE_BENCHMARK: variantBenchmark,
+      }, "evidence-seam-benchmark.json");
+      const benchDoc = expectGood(benchRun, "EV-10 BENCHMARK seam");
+      const benchHash = Object.fromEntries((benchDoc.suites as Json[]).map((s) => [s.id, s.hash]));
+      expect(benchHash.build).not.toBe(baseHash.build);
+
+      const variantTracks = join(scratch.inputs, "tracks-variant.json");
+      const tracksVar = readJson(join(FIX, "tracks.json"));
+      tracksVar.tracks.bugfix.models[0].total = 89;
+      writeJson(variantTracks, tracksVar);
+      const tracksRun = runExporter(scratch, ["--clock", String(EXPECTED.clock), "--bench-commit", scratch.head, "--catalog", catalogArg()], {
+        BENCH_EVIDENCE_TRACKS: variantTracks,
+      }, "evidence-seam-tracks.json");
+      const tracksDoc = expectGood(tracksRun, "EV-10 TRACKS seam");
+      const tracksHash = Object.fromEntries((tracksDoc.suites as Json[]).map((s) => [s.id, s.hash]));
+      expect(tracksHash.bugfix).not.toBe(baseHash.bugfix);
+
+      const variantReal = join(scratch.inputs, "real-work-variant.json");
+      const realVar = readJson(join(FIX, "real-work.json"));
+      realVar.producer[0].tasks = 11;
+      writeJson(variantReal, realVar);
+      const realRun = runExporter(scratch, ["--clock", String(EXPECTED.clock), "--bench-commit", scratch.head, "--catalog", catalogArg()], {
+        BENCH_EVIDENCE_REAL_WORK: variantReal,
+      }, "evidence-seam-realwork.json");
+      const realDoc = expectGood(realRun, "EV-10 REAL_WORK seam");
+      const alphaTasks = findRows(realDoc, (r) => r.area === "real_work" && r.role_type === "build" && rowKey(r) === "alpha-1").map((r) => r.tasks);
+      expect(alphaTasks).toContain(11);
+
+      const variantRoutes = join(scratch.inputs, "routes-variant.json");
+      writeJson(variantRoutes, { allowedRoutes: [...(readJson(join(FIX, "routes.json")).allowedRoutes as string[]), "opencode-go/seamonly-1#high"] });
+      const routesRun = runExporter(scratch, ["--clock", String(EXPECTED.clock), "--bench-commit", scratch.head, "--catalog", catalogArg()], {
+        BENCH_EVIDENCE_ROUTES: variantRoutes,
+      }, "evidence-seam-routes.json");
+      const routesDoc = expectGood(routesRun, "EV-10 ROUTES seam");
+      expect(findRows(routesDoc, (r) => rowKey(r) === "seamonly-1").length).toBeGreaterThan(0);
+
+      const noCatalogRun = runExporter(scratch, ["--clock", String(EXPECTED.clock), "--bench-commit", scratch.head, "--previous", previousArg()], {
+        BENCH_EVIDENCE_CATALOG: join(scratch.inputs, "missing-catalog.json"),
+      }, "evidence-seam-catalog.json");
+      const catalogDoc = expectGood(noCatalogRun, "EV-10 CATALOG seam missing file allowed");
+      const alphaRow = findRows(catalogDoc, (r) => rowKey(r) === "alpha-1" && r.effort === "high" && r.area === "batch" && rowSuiteId(r) === "build")[0];
+      expect(alphaRow?.model?.canonical_id).toBe("old-corp/alpha-1");
+
+      const requestsRun = runExporter(scratch, ["--clock", String(EXPECTED.clock), "--bench-commit", scratch.head, "--catalog", catalogArg()], {
+        BENCH_EVIDENCE_REQUESTS: join(FIX, "requests.json"),
+      }, "evidence-seam-requests.json");
+      expect((expectGood(requestsRun, "EV-10 REQUESTS seam").requests as Json[]).length).toBe(EXPECTED.requests_count);
+
+      const runCheckRun = runExporter(scratch, ["--clock", String(EXPECTED.clock), "--bench-commit", scratch.head, "--catalog", catalogArg()], {
+        BENCH_EVIDENCE_RUN_CHECK: join(scratch.inputs, "missing-db.sqlite"),
+      }, "evidence-seam-runcheck.json");
+      const runCheckDoc = expectGood(runCheckRun, "EV-10 RUN_CHECK seam missing file");
+      expect("real_work_filter" in runCheckDoc).toBe(false);
+      // OUTCOMES seam with no database must be ignored (exit 0, no key); filter use is EV-43.
+      const outcomesRun = runExporter(scratch, ["--clock", String(EXPECTED.clock), "--bench-commit", scratch.head, "--catalog", catalogArg()], {
+        BENCH_EVIDENCE_OUTCOMES: join(FIX, "outcome-input"),
+      }, "evidence-seam-outcomes.json");
+      const outcomesDoc = expectGood(outcomesRun, "EV-10 OUTCOMES seam ignored without database");
+      expect("real_work_filter" in outcomesDoc).toBe(false);
+    });
+  });
+
+  // EV-11 falsified by: a hard-coded /home path (a live read outside the scratch HOME).
+  it("EV-11 with HOME at the scratch folder and no routes input exits 2", async () => {
+    await check("EV-11 no routed list at default paths", () => {
+      const scratch = makeScratch({ noHomeRoutes: true });
+      const control = runExporter(scratch, [
+        "--clock", String(EXPECTED.clock), "--bench-commit", scratch.head,
+        "--catalog", catalogArg(), "--routes", join(FIX, "routes.json"),
+      ]);
+      expect(control.status, `EV-11 RN-1 control must exit 0: ${control.stderr}`).toBe(0);
+      const hostile = runExporter(scratch, [
+        "--clock", String(EXPECTED.clock), "--bench-commit", scratch.head, "--catalog", catalogArg(),
+      ], {}, "evidence-noroutes.json");
+      expect(hostile.status, "EV-11 missing routed list must exit 2").toBe(2);
+      expect(existsSync(hostile.out)).toBe(false);
+      expect(`${hostile.stdout}${hostile.stderr}`).toMatch(/routes/i);
+    });
+  });
+});
+
+
+describe("EV-20 to EV-26 identity and count rule", () => {
+  // EV-20 falsified by: a default effort, or lowering case before the provider split.
+  it("EV-20 key derivation table holds for at least eight route strings", async () => {
+    await check("EV-20 route key derivation", () => {
+      const table = EXPECTED.key_table as Json[];
+      expect(table.length).toBeGreaterThanOrEqual(Number(EXPECTED.key_table_min));
+      const models = table.map((entry, i) => ({
+        id: `kt-${i}`,
+        provider_model: String(entry.route),
+        score: { total: 50 + i },
+        usage: { input: 1, output: 2, cacheRead: 3, cacheWrite: 4 },
+        ranked: true,
+        trust: { rankable: true },
+        fixture_revision: 2,
+        sources: { agent: `runs/kt-${i}`, regrade: `runs/kt-${i}` },
+        repeats: { n: 1, runs: [`kt-run-${i}`], totals: [50 + i], median: 50 + i, worst: 50 + i },
+        evidence_date: "2026-12-01",
+      }));
+      const routesList = table.map((entry) => String(entry.route));
+      const scratch = makeScratch({
+        overrides: {
+          "docs/assets/data/benchmark.json": { schema: 1, models },
+          "docs/assets/data/tracks.json": { schema: 1, tracks: { bugfix: { models: [] }, tests: { models: [] }, change: { models: [] }, "docs-and-ops": { models: [] } } },
+          "docs/assets/data/review.json": { set_id: "kt", passes: [], routes: [] },
+          "docs/assets/data/real-work.json": { schema: "model-guide-real-work/2", source: { read_date: "2026-12-01", export_date: "2026-12-02" }, producer: [], checker: [] },
+        },
+        homeRoutesRoutes: routesList,
+      });
+      const { doc } = goodRun(scratch);
+      for (const entry of table) {
+        const row = findRows(doc, (r) => r.area === "batch" && r.role_type === "build" && rowKey(r) === entry.key && r.effort === entry.effort)[0];
+        expect(row, `EV-20 route ${entry.route} must give key ${entry.key} effort ${entry.effort}`).toBeDefined();
+      }
+    });
+  });
+
+  // EV-21 falsified by: a merge on the key alone for two providers with null ids.
+  it("EV-21 two providers with one key and null ids give two rows", async () => {
+    await check("EV-21 null canonical collision stays two rows", () => {
+      const scratch = makeScratch();
+      const { doc } = goodRun(scratch);
+      const rows = findRows(doc, (r) => rowKey(r) === "shared-1" && r.effort === "high" && r.role_type === "build" && r.area === "batch");
+      expect(rows.length).toBeGreaterThanOrEqual(2);
+      const routeSets = rows.map((r) => rowRoutes(r).join("|"));
+      expect(routeSets.some((s) => s.includes("provider-a/shared-1#high"))).toBe(true);
+      expect(routeSets.some((s) => s.includes("provider-b/shared-1#high"))).toBe(true);
+      for (const row of rows) {
+        if (rowRoutes(row).length > 0) expect(row.model?.canonical_id ?? null).toBeNull();
+      }
+    });
+  });
+
+  // EV-22 falsified by: a merge across two canonical ids for one key.
+  it("EV-22 one key with two canonical ids gives two rows", async () => {
+    await check("EV-22 canonical id separation", () => {
+      const scratch = makeScratch();
+      const { doc } = goodRun(scratch);
+      const rows = findRows(doc, (r) => rowKey(r) === "alpha-1" && r.effort === "high" && r.role_type === "build" && r.area === "batch");
+      const canonicals = new Set(rows.map((r) => String(r.model?.canonical_id ?? "")));
+      expect(canonicals.has("acme/alpha-1")).toBe(true);
+      expect(canonicals.has("anthropic/alpha-1")).toBe(true);
+    });
+  });
+
+  // EV-23 falsified by: an effort fallback from high to unrecorded or xhigh.
+  it("EV-23 evidence at one effort never counts for another effort", async () => {
+    await check("EV-23 effort isolation", () => {
+      const scratch = makeScratch();
+      const { doc } = goodRun(scratch);
+      const betaCounted = findRows(doc, (r) => rowKey(r) === "beta-2" && r.counted === true);
+      expect(betaCounted.length).toBeGreaterThan(0);
+      for (const row of betaCounted) expect(row.effort).toBe("unrecorded");
+      const gammaBatchCounted = findRows(doc, (r) => rowKey(r) === "gamma-3" && r.area === "batch" && r.counted === true);
+      for (const row of gammaBatchCounted) expect(row.effort).toBe("high");
+      const suffixless = findRows(doc, (r) => rowKey(r) === "beta-2" && r.area === "batch" && r.role_type === "build");
+      expect(suffixless.some((r) => r.effort === "unrecorded")).toBe(true);
+    });
+  });
+
+  // EV-24 falsified by: the F4 mapping errors (tests as build, or an averaged cross-suite row).
+  it("EV-24 suite to role-type table holds and no row averages two suites", async () => {
+    await check("EV-24 suite role mapping", () => {
+      const scratch = makeScratch();
+      const { doc } = goodRun(scratch);
+      const testsRows = findRows(doc, (r) => rowSuiteId(r) === "tests");
+      expect(testsRows.length).toBeGreaterThan(0);
+      for (const row of testsRows) {
+        expect(row.role_type).toBe("tests");
+        expect(row.role_type).not.toBe("build");
+      }
+      for (const suite of ["bugfix", "change", "docs-and-ops"]) {
+        const rows = findRows(doc, (r) => rowSuiteId(r) === suite);
+        expect(rows.length, `suite ${suite} must have rows`).toBeGreaterThan(0);
+        for (const row of rows) expect(row.role_type).toBe("build");
+      }
+      const buildRows = findRows(doc, (r) => rowSuiteId(r) === "build");
+      for (const row of buildRows) expect(row.role_type).toBe("build");
+      const alphaBuild = findRows(doc, (r) => rowKey(r) === "alpha-1" && r.role_type === "build" && r.area === "batch");
+      const suiteIds = new Set(alphaBuild.map((r) => rowSuiteId(r)));
+      expect(suiteIds.has("build")).toBe(true);
+      expect(suiteIds.has("bugfix")).toBe(true);
+      expect(suiteIds.has("docs-and-ops")).toBe(true);
+      const scores = alphaBuild.map((r) => (Array.isArray(r.runs) ? r.runs.map((run: Json) => run.score) : []));
+      expect(scores.flat()).toContain(88);
+      expect(scores.flat()).not.toContain(999);
+    });
+  });
+
+  // EV-25 falsified by: a >5 or >=4 boundary, a generic reason, or a counted row with a reason.
+  it("EV-25 count rule table per source file with malformed field reasons", async () => {
+    await check("EV-25 count rule per source", () => {
+      const goodModel = (id: string, pmodel: string): Json => ({
+        id, provider_model: pmodel, score: { total: 50 },
+        usage: { input: 1, output: 2, cacheRead: 3, cacheWrite: 4 },
+        ranked: true, trust: { rankable: true }, fixture_revision: 2,
+        sources: { agent: `runs/${id}`, regrade: `runs/${id}` },
+        repeats: { n: 1, runs: [`${id}-run`], totals: [50], median: 50, worst: 50 },
+        evidence_date: "2026-12-01",
+      });
+      const malUsage = goodModel("mal-usage", "opencode-go/mal-usage#high");
+      delete malUsage.usage;
+      const malRanked = { ...goodModel("mal-ranked", "opencode-go/mal-ranked#high"), ranked: false };
+      const malTrust = goodModel("mal-trust", "opencode-go/mal-trust#high");
+      malTrust.trust = { rankable: false };
+      const malRepeats = goodModel("mal-repeats", "opencode-go/mal-repeats#high");
+      malRepeats.repeats = { n: 0, runs: [], totals: [], median: null, worst: null };
+      const malScore = goodModel("mal-score", "opencode-go/mal-score#high");
+      malScore.score = {};
+      const malFixture = goodModel("mal-fixture", "opencode-go/mal-fixture#high");
+      delete malFixture.fixture_revision;
+      const malId = goodModel("mal-id", "opencode-go/mal-id#high");
+      delete malId.id;
+      const scratch = makeScratch({
+        overrides: {
+          "docs/assets/data/benchmark.json": {
+            schema: 1,
+            models: [goodModel("mal-good", "opencode-go/mal-good#high"), malUsage, malRanked, malTrust, malRepeats, malScore, malFixture, malId],
+          },
+        },
+      });
+      const { doc } = goodRun(scratch);
+      const expectFalse = (key: string, token: RegExp): void => {
+        const row = findRows(doc, (r) => rowKey(r) === key && r.area === "batch" && r.role_type === "build")[0];
+        expect(row, `EV-25 row for ${key} must exist`).toBeDefined();
+        expect(row.counted, `EV-25 ${key} must not count`).toBe(false);
+        expect(rowReason(row), `EV-25 ${key} reason must name the defect`).toMatch(token);
+      };
+      expectFalse("mal-usage", /usage/i);
+      expectFalse("mal-ranked", /ranked/i);
+      expectFalse("mal-trust", /rankable|trust/i);
+      expectFalse("mal-repeats", /repeats/i);
+      expectFalse("mal-score", /score/i);
+      expectFalse("mal-fixture", /fixture_revision/i);
+      expectFalse("mal-id", /\bid\b/i);
+      const good = findRows(doc, (r) => rowKey(r) === "mal-good" && r.area === "batch")[0];
+      expect(good?.counted).toBe(true);
+      expect(good?.not_counted_reason ?? null).toBeNull();
+
+      const trackGood = { slug: "trk-good", model: "opencode-go/trk-good#high", total: 60, fixture_revision: 2, run_id: "trk-1", repeats: { n: 1, runs: ["trk-1"], totals: [60], median: 60, worst: 60 } };
+      const trackNoSlug = { model: "opencode-go/trk-noslug#high", total: 60, fixture_revision: 2, run_id: "trk-2", repeats: { n: 1, runs: ["trk-2"], totals: [60], median: 60, worst: 60 } };
+      const trackNoN = { slug: "trk-non", model: "opencode-go/trk-non#high", total: 60, fixture_revision: 2, run_id: "trk-3", repeats: { n: 0, runs: [], totals: [], median: null, worst: null } };
+      const trackNoFix = { slug: "trk-nofix", model: "opencode-go/trk-nofix#high", total: 60, run_id: "trk-4", repeats: { n: 1, runs: ["trk-4"], totals: [60], median: 60, worst: 60 } };
+      const { tracks: _t } = fixtureRows();
+      const tracksDoc = readJson(join(FIX, "tracks.json"));
+      tracksDoc.tracks.bugfix.models = [trackGood, trackNoSlug, trackNoN, trackNoFix];
+      const scratch2 = makeScratch({ overrides: { "docs/assets/data/tracks.json": tracksDoc } });
+      const { doc: doc2 } = goodRun(scratch2);
+      const expectTrackFalse = (key: string, token: RegExp): void => {
+        const row = findRows(doc2, (r) => rowKey(r) === key && rowSuiteId(r) === "bugfix")[0];
+        expect(row, `EV-25 tracks row ${key} must exist`).toBeDefined();
+        expect(row.counted).toBe(false);
+        expect(rowReason(row)).toMatch(token);
+      };
+      expectTrackFalse("trk-noslug", /slug/i);
+      expectTrackFalse("trk-non", /repeats/i);
+      expectTrackFalse("trk-nofix", /fixture_revision/i);
+      const trackOk = findRows(doc2, (r) => rowKey(r) === "trk-good" && rowSuiteId(r) === "bugfix")[0];
+      expect(trackOk?.counted).toBe(true);
+
+      const main = goodRun(makeScratch()).doc;
+      const reviewCounted = findRows(main, (r) => rowSuiteId(r) === "review" && rowKey(r) === "gamma-3")[0];
+      expect(reviewCounted?.counted, "EV-25 review row with five complete passes must count").toBe(true);
+      const reviewFour = findRows(main, (r) => rowSuiteId(r) === "review" && rowKey(r) === "beta-2")[0];
+      expect(reviewFour?.counted).toBe(false);
+      const reviewDefect = findRows(main, (r) => rowSuiteId(r) === "review" && rowKey(r) === "theta-8")[0];
+      expect(reviewDefect?.counted).toBe(false);
+      expect(rowReason(reviewDefect)).toMatch(/false_claims|calls/i);
+      const reviewProv = findRows(main, (r) => rowSuiteId(r) === "review" && rowKey(r) === "zeta-6")[0];
+      expect(reviewProv?.counted).toBe(false);
+    });
+  });
+
+  // EV-26 falsified by: the export time used as the evidence date.
+  it("EV-26 evidence_date is a source date, never the clock date", async () => {
+    await check("EV-26 evidence dates", () => {
+      const scratch = makeScratch();
+      const { doc } = goodRun(scratch);
+      const alphaHigh = findRows(doc, (r) => rowKey(r) === "alpha-1" && r.effort === "high" && rowSuiteId(r) === "build")[0];
+      expect(alphaHigh?.evidence_date).toBe(EXPECTED.evidence_dates.alpha_high);
+      const theta = findRows(doc, (r) => rowKey(r) === "theta-8" && r.area === "batch" && rowSuiteId(r) === "build")[0];
+      expect(theta?.evidence_date ?? null).toBeNull();
+      const review = findRows(doc, (r) => rowSuiteId(r) === "review" && rowKey(r) === "gamma-3")[0];
+      expect(review?.evidence_date).toBe(EXPECTED.evidence_dates.gamma_review);
+      const clockDate = String(EXPECTED.clock).slice(0, 10);
+      for (const row of doc.rows as Row[]) {
+        if (typeof row.evidence_date === "string") expect(row.evidence_date.slice(0, 10)).not.toBe(clockDate);
+      }
+    });
+  });
+});
+
+describe("EV-30 to EV-35 batch rows", () => {
+  // EV-30 falsified by: a missing token class, or camel-case token keys.
+  it("EV-30 each run holds run_id, date, score, state and four-class tokens", async () => {
+    await check("EV-30 run shape", () => {
+      const { doc } = goodRun(makeScratch());
+      const batch = findRows(doc, (r) => r.area === "batch" && Array.isArray(r.runs) && r.runs.length > 0);
+      expect(batch.length).toBeGreaterThan(0);
+      for (const row of batch) {
+        for (const run of row.runs as Json[]) {
+          for (const field of ["run_id", "date", "score", "state", "tokens"]) {
+            expect(field in run, `EV-30 run field ${field} missing in ${rowKey(row)}`).toBe(true);
+          }
+          const tokens = tokensMap(run.tokens);
+          if (tokens !== null) {
+            expect(Object.keys(tokens).sort()).toEqual(["cache_read", "cache_write", "input", "output"]);
+          }
+        }
+      }
+    });
+  });
+
+  // EV-31 falsified by: a zero written where the source value is absent.
+  it("EV-31 tracks rows give null tokens; a benchmark n=1 row maps usage one to one", async () => {
+    await check("EV-31 token mapping and nulls", () => {
+      const { doc } = goodRun(makeScratch());
+      const trackRows = findRows(doc, (r) => ["bugfix", "tests", "change", "docs-and-ops"].includes(rowSuiteId(r) ?? ""));
+      expect(trackRows.length).toBeGreaterThan(0);
+      for (const row of trackRows) {
+        expect(tokensNullish(row.tokens), `EV-31 tracks row tokens for ${rowKey(row)}`).toBe(true);
+        for (const run of (row.runs as Json[]) ?? []) {
+          expect(tokensNullish(run.tokens)).toBe(true);
+        }
+      }
+      const theta = findRows(doc, (r) => rowKey(r) === "theta-8" && rowSuiteId(r) === "build")[0];
+      expect(theta).toBeDefined();
+      const run = (theta!.runs as Json[])[0];
+      const tokens = tokensMap(run.tokens) ?? tokensMap(theta!.tokens);
+      expect(tokens, "EV-31 theta tokens must be an object").not.toBeNull();
+      expect(tokens).toMatchObject({ input: 11, output: 22, cache_read: 33, cache_write: 44 });
+      const delta = findRows(doc, (r) => rowKey(r) === "delta-4" && rowSuiteId(r) === "build")[0];
+      expect(tokensNullish(delta?.tokens)).toBe(true);
+    });
+  });
+
+  // EV-32 falsified by: every run marked regraded, or an old run deleted instead of withdrawn.
+  it("EV-32 regraded keeps run_id, old revision is withdrawn and leaves n, worst and median", async () => {
+    await check("EV-32 run states", () => {
+      expect(fixtureRevisionNow()).toBe(2);
+      const { doc } = goodRun(makeScratch());
+      const eta = findRows(doc, (r) => rowKey(r) === "eta-7" && rowSuiteId(r) === "build")[0];
+      const etaRun = ((eta?.runs as Json[]) ?? []).find((run) => run.run_id === "a-eta7-r1");
+      expect(etaRun?.state, "EV-32 regraded run must keep run_id with state regraded").toBe("regraded");
+      const alpha = findRows(doc, (r) => rowKey(r) === "alpha-1" && rowSuiteId(r) === "build" && r.effort === "high")[0];
+      const alphaRun = ((alpha?.runs as Json[]) ?? []).find((run) => run.run_id === "a-alpha1-r1");
+      expect(alphaRun?.state, "EV-32 equal sources must give state counted").toBe("counted");
+      const zeta = findRows(doc, (r) => rowKey(r) === "zeta-6" && rowSuiteId(r) === "build")[0];
+      expect(zeta, "EV-32 withdrawn row must stay").toBeDefined();
+      const zetaRuns = (zeta!.runs as Json[]) ?? [];
+      expect(zetaRuns.map((run) => run.run_id)).toContain("z-old-1");
+      for (const run of zetaRuns) expect(run.state).toBe("withdrawn");
+      expect(zeta!.n === 0 || zeta!.n === null).toBe(true);
+      expect(zeta!.worst ?? null).toBeNull();
+      expect(zeta!.median ?? null).toBeNull();
+      expect(zeta!.counted).toBe(false);
+      expect(rowReason(zeta!)).not.toBe("");
+    });
+  });
+
+  // EV-33 falsified by: a counted stale score carried forward over a malformed source row.
+  it("EV-33 a malformed source row never carries the previous counted score", async () => {
+    await check("EV-33 no stale score carry", () => {
+      const scratch = makeScratch();
+      const result = runExporter(scratch, [
+        "--clock", String(EXPECTED.clock), "--bench-commit", scratch.head,
+        "--catalog", catalogArg(), "--previous", previousArg(),
+      ]);
+      const doc = expectGood(result, "EV-33 run");
+      const delta = findRows(doc, (r) => rowKey(r) === "delta-4" && rowSuiteId(r) === "build")[0];
+      expect(delta?.counted).toBe(false);
+      expect(rowReason(delta!)).toMatch(/usage/i);
+      const scores = ((delta?.runs as Json[]) ?? []).map((run) => run.score);
+      expect(scores).not.toContain(999);
+    });
+  });
+
+  // EV-34 falsified by: a count on pass objects alone without recall and false-claim values.
+  it("EV-34 review rows carry per-run recall and false claims or do not count", async () => {
+    await check("EV-34 review per-run values", () => {
+      const { doc } = goodRun(makeScratch());
+      const counted = findRows(doc, (r) => rowSuiteId(r) === "review" && rowKey(r) === "gamma-3")[0];
+      expect(counted?.counted).toBe(true);
+      for (const run of (counted!.runs as Json[]) ?? []) {
+        expect(typeof run.blocker_recall).toBe("number");
+        expect(typeof run.false_claims).toBe("number");
+      }
+      const eta = findRows(doc, (r) => rowSuiteId(r) === "review" && rowKey(r) === "eta-7")[0];
+      expect(eta?.counted).toBe(true);
+      for (const run of (eta!.runs as Json[]) ?? []) {
+        expect(typeof run.blocker_recall).toBe("number");
+        expect(typeof run.false_claims).toBe("number");
+      }
+    });
+  });
+
+  // EV-35 falsified by: a withdrawn mark in the previous file lost in the output.
+  it("EV-35 a withdrawn mark in previous.json stays withdrawn", async () => {
+    await check("EV-35 withdrawn mark preserved", () => {
+      const scratch = makeScratch();
+      const result = runExporter(scratch, [
+        "--clock", String(EXPECTED.clock), "--bench-commit", scratch.head,
+        "--catalog", catalogArg(), "--previous", previousArg(),
+      ]);
+      const doc = expectGood(result, "EV-35 run");
+      const gamma = findRows(doc, (r) => rowKey(r) === "gamma-3" && rowSuiteId(r) === "build")[0];
+      const old = ((gamma?.runs as Json[]) ?? []).find((run) => run.run_id === "g-run-old");
+      expect(old?.state).toBe("withdrawn");
+      const fresh = ((gamma?.runs as Json[]) ?? []).find((run) => run.run_id === "g-run-new");
+      expect(fresh?.state).not.toBe("withdrawn");
+    });
+  });
+});
+
+
+function buildRunCheckDb(dbPath: string, rowsPath: string, mode: string): void {
+  const script = [
+    "import json, sqlite3, sys",
+    "db, rows_file, mode = sys.argv[1], sys.argv[2], sys.argv[3]",
+    "rows = json.load(open(rows_file, encoding='utf-8'))",
+    "con = sqlite3.connect(db)",
+    "if mode == 'text':",
+    "    con.execute('CREATE TABLE other (x INTEGER)')",
+    "    con.commit(); con.close(); raise SystemExit(0)",
+    "cols = {'full': '(run_id INTEGER, state TEXT, left_pick INTEGER)', 'nocol_run_id': '(state TEXT, left_pick INTEGER)', 'nocol_state': '(run_id INTEGER, left_pick INTEGER)', 'nocol_left_pick': '(run_id INTEGER, state TEXT)'}",
+    "if mode == 'notable':",
+    "    con.execute('CREATE TABLE other (x INTEGER)')",
+    "else:",
+    "    con.execute('CREATE TABLE run_check ' + cols[mode])",
+    "    for r in rows:",
+    "        if mode == 'full': con.execute('INSERT INTO run_check VALUES (?,?,?)', (r['run_id'], r['state'], r['left_pick']))",
+    "        elif mode == 'nocol_run_id': con.execute('INSERT INTO run_check VALUES (?,?)', (r['state'], r['left_pick']))",
+    "        elif mode == 'nocol_state': con.execute('INSERT INTO run_check VALUES (?,?)', (r['run_id'], r['left_pick']))",
+    "        else: con.execute('INSERT INTO run_check VALUES (?,?)', (r['run_id'], r['state']))",
+    "con.commit(); con.close()",
+  ].join("\n");
+  const res = spawnSync("python3", ["-I", "-c", script, dbPath, rowsPath, mode], { encoding: "utf8", timeout: 60_000 });
+  if (res.status !== 0) throw new Error(`run_check db builder failed: ${res.stderr}`);
+}
+
+function copyOutcomes(scratch: Scratch): string {
+  const dest = join(scratch.inputs, "outcomes");
+  mkdirSync(dest, { recursive: true });
+  cpSync(join(FIX, "outcome-input"), dest, { recursive: true });
+  return dest;
+}
+
+function filteredRunArgs(scratch: Scratch, outcomesDir: string, extra: string[] = []): string[] {
+  return [
+    "--clock", String(EXPECTED.clock), "--bench-commit", scratch.head,
+    "--catalog", catalogArg(), "--outcomes-input", outcomesDir, ...extra,
+  ];
+}
+
+describe("EV-40 to EV-44 real-work rows", () => {
+  // EV-40 falsified by: a split by effort, or aggregates copied into two role types.
+  it("EV-40 one merged model gives one unrecorded row with aggregates once", async () => {
+    await check("EV-40 merged real-work row and task sum", () => {
+      const { doc } = goodRun(makeScratch());
+      const alphaBuild = findRows(doc, (r) => r.area === "real_work" && r.role_type === "build" && rowKey(r) === "alpha-1");
+      expect(alphaBuild.length).toBe(1);
+      expect(alphaBuild[0].effort).toBe("unrecorded");
+      expect(rowRoutes(alphaBuild[0])).toEqual(["opencode-go/alpha-1#high", "opencode-go/alpha-1#xhigh"]);
+      expect(alphaBuild[0].tasks).toBe(10);
+      const sum = findRows(doc, (r) => r.area === "real_work" && (r.role_type === "build" || r.role_type === "tests"))
+        .reduce((acc, r) => acc + (typeof r.tasks === "number" ? r.tasks : 0), 0);
+      expect(sum).toBe(EXPECTED.producer_tasks_sum_build_tests);
+    });
+  });
+
+  // EV-41 falsified by: an approximated token sum, swapped window keys, or 0 for null.
+  it("EV-41 real-work tokens are null with the stated reason; window and sums follow the source", async () => {
+    await check("EV-41 real-work token rule and fields", () => {
+      const { doc } = goodRun(makeScratch());
+      const alpha = oneRow(doc, (r) => r.area === "real_work" && r.role_type === "build" && rowKey(r) === "alpha-1", "EV-41 alpha");
+      expect(alpha.tokens).toBeNull();
+      expect(JSON.stringify(alpha)).toContain("no four-class producer-round split");
+      expect(alpha.gate_runs).toBe(7);
+      expect(alpha.known).toBe(10);
+      expect(alpha.provider_errors).toBe(1);
+      expect(alpha.accepted).toBe(10);
+      expect(alpha.first_round_accepted).toBe(8);
+      expect(alpha.rework_rounds).toBe(5);
+      expect(alpha.escapes).toBe(1);
+      expect(alpha.window).toMatchObject({ from: String(EXPECTED.window.from), to: String(EXPECTED.window.to) });
+      const beta = oneRow(doc, (r) => r.area === "real_work" && r.role_type === "tests" && rowKey(r) === "beta-2", "EV-41 beta");
+      expect(beta.tokens).toBeNull();
+      expect(beta.known).toBe(6);
+    });
+  });
+
+  // EV-42 falsified by: a graded reviewer in real_work, or a merged checker row.
+  it("EV-42 real_work rows exist only for build, tests, record and acceptance", async () => {
+    await check("EV-42 real-work role set", () => {
+      const { doc } = goodRun(makeScratch());
+      const realWork = findRows(doc, (r) => r.area === "real_work");
+      expect(realWork.length).toBeGreaterThan(0);
+      for (const row of realWork) {
+        expect(["build", "tests", "record", "acceptance"]).toContain(row.role_type);
+        expect(row.role_type).not.toBe("review");
+        expect(row.role_type).not.toBe("strategy");
+        expect(row.effort).toBe("unrecorded");
+      }
+      const alphaRows = findRows(doc, (r) => r.area === "real_work" && rowKey(r) === "alpha-1");
+      const roles = new Set(alphaRows.map((r) => r.role_type));
+      expect(roles.has("build")).toBe(true);
+      expect(roles.has("acceptance")).toBe(true);
+      expect(alphaRows.length).toBeGreaterThanOrEqual(2);
+      const gammaReal = findRows(doc, (r) => r.area === "real_work" && rowKey(r) === "gamma-3" && r.role_type === "review");
+      expect(gammaReal.length).toBe(0);
+    });
+  });
+
+  // EV-43a falsified by: a null filter key, or a read of the outcome input with no database.
+  it("EV-43a absent run_check database gives no filter key and ignores outcome input", async () => {
+    await check("EV-43a filter absent path", () => {
+      const scratch = makeScratch();
+      const control = goodRun(scratch);
+      expect("real_work_filter" in control.doc).toBe(false);
+      const outcomesDir = copyOutcomes(scratch);
+      const outcomesFile = join(outcomesDir, "ra-outcomes-2026-12-06.json");
+      const poisoned = readJson(outcomesFile) as unknown as Json[];
+      (poisoned[0] as Json).tasks = 999;
+      writeJson(outcomesFile, poisoned);
+      const withPoison = runExporter(scratch, filteredRunArgs(scratch, outcomesDir), {}, "evidence-poison.json");
+      const doc = expectGood(withPoison, "EV-43a poisoned-input run");
+      expect("real_work_filter" in doc).toBe(false);
+      expect(findRows(doc, (r) => r.area === "real_work")).toEqual(findRows(control.doc, (r) => r.area === "real_work"));
+    });
+  });
+
+  // EV-43b falsified by: a left_pick, other-state, unmarked or NULL run leaking into any sum.
+  it("EV-43b only the checked left_pick=0 run enters the sums", async () => {
+    await check("EV-43b run_check filter sums", () => {
+      const scratch = makeScratch();
+      const outcomesDir = copyOutcomes(scratch);
+      const dbPath = join(scratch.inputs, "cost.sqlite");
+      buildRunCheckDb(dbPath, join(FIX, "run-check-rows.json"), "full");
+      const result = runExporter(scratch, filteredRunArgs(scratch, outcomesDir, ["--run-check", dbPath]));
+      const doc = expectGood(result, "EV-43b filtered run");
+      expect(doc.real_work_filter).toBe("cost-order/run_check/1");
+      const sums = EXPECTED.clean_run_sums as Json;
+      const filt1Producer = findRows(doc, (r) => r.area === "real_work" && (r.role_type === "build" || r.role_type === "tests") && rowKey(r) === "filt-1");
+      expect(filt1Producer.length).toBe(1);
+      const row = filt1Producer[0];
+      expect(row.tasks).toBe(sums.tasks);
+      expect(row.known).toBe(sums.known);
+      expect(row.accepted).toBe(sums.accepted);
+      expect(row.first_round_accepted).toBe(sums.first_round_accepted);
+      expect(row.rework_rounds).toBe(sums.rework_rounds);
+      expect(row.gate_runs).toBe(sums.gate_runs);
+      expect(row.escapes).toBe(sums.escapes);
+      expect(row.provider_errors).toBe(sums.provider_errors);
+      expect(row.tokens).toBeNull();
+      expect(row.effort).toBe("unrecorded");
+      const filt2 = findRows(doc, (r) => r.area === "real_work" && rowKey(r) === "filt-2");
+      expect(filt2.length).toBeGreaterThan(0);
+      expect(filt2[0].tasks).toBe(5);
+      expect(filt2[0].counted).toBe(true);
+      const filt3 = findRows(doc, (r) => r.area === "real_work" && rowKey(r) === "filt-3");
+      expect(filt3.length).toBe(0);
+    });
+  });
+
+  // EV-43c falsified by: a fallback to unfiltered numbers under the filter key.
+  it("EV-43c a database without the table or a column exits 2 and publishes nothing", async () => {
+    await check("EV-43c incomplete database fails closed", () => {
+      const scratch = makeScratch();
+      const outcomesDir = copyOutcomes(scratch);
+      const goodDb = join(scratch.inputs, "good.sqlite");
+      buildRunCheckDb(goodDb, join(FIX, "run-check-rows.json"), "full");
+      const good = runExporter(scratch, filteredRunArgs(scratch, outcomesDir, ["--run-check", goodDb]), {}, "evidence-e43c-good.json");
+      expect(good.status, "EV-43c RN-1 control must exit 0").toBe(0);
+      const sentinel = join(scratch.outDir, "evidence-e43c-hostile.json");
+      writeText(sentinel, "sentinel-bytes\n");
+      for (const mode of ["notable", "nocol_run_id", "nocol_state", "nocol_left_pick", "text"]) {
+        const dbPath = join(scratch.inputs, `db-${mode}.sqlite`);
+        buildRunCheckDb(dbPath, join(FIX, "run-check-rows.json"), mode);
+        const bytesBefore = readFileSync(dbPath);
+        const hostile = spawnSync("python3", ["harness/export-evidence.py", "--out", sentinel,
+          "--clock", String(EXPECTED.clock), "--bench-commit", scratch.head, "--catalog", catalogArg(),
+          "--outcomes-input", outcomesDir, "--run-check", dbPath], {
+          cwd: scratch.repo, env: childEnv(scratch), encoding: "utf8", timeout: 120_000,
+        });
+        expect(hostile.status, `EV-43c mode ${mode} must exit 2`).toBe(2);
+        expect(readFileSync(sentinel, "utf8")).toBe("sentinel-bytes\n");
+        expect(readFileSync(dbPath).equals(bytesBefore)).toBe(true);
+        expect(`${hostile.stdout}${hostile.stderr}`).toMatch(/run_check|run-check|column|table/i);
+      }
+    });
+  });
+
+  // EV-43d falsified by: an open for writing, or a journal file left beside the database.
+  it("EV-43d the database opens read-only on a read-only file", async () => {
+    await check("EV-43d read-only database open", () => {
+      if (typeof process.getuid === "function") expect(process.getuid()).not.toBe(0);
+      const scratch = makeScratch();
+      const outcomesDir = copyOutcomes(scratch);
+      const roDir = join(scratch.inputs, "rodir");
+      mkdirSync(roDir, { recursive: true });
+      const dbPath = join(roDir, "cost.sqlite");
+      buildRunCheckDb(dbPath, join(FIX, "run-check-rows.json"), "full");
+      chmodSync(dbPath, 0o444);
+      chmodSync(roDir, 0o555);
+      try {
+        const beforeHash = createHash("sha256").update(readFileSync(dbPath)).digest("hex");
+        const beforeList = readdirSync(roDir).sort();
+        const result = runExporter(scratch, filteredRunArgs(scratch, outcomesDir, ["--run-check", dbPath]));
+        const doc = expectGood(result, "EV-43d read-only run");
+        expect(doc.real_work_filter).toBe("cost-order/run_check/1");
+        expect(createHash("sha256").update(readFileSync(dbPath)).digest("hex")).toBe(beforeHash);
+        expect(readdirSync(roDir).sort()).toEqual(beforeList);
+      } finally {
+        chmodSync(roDir, 0o755);
+        chmodSync(dbPath, 0o644);
+      }
+      if (existsSync(EXPORTER)) {
+        expect(readFileSync(EXPORTER, "utf8")).toContain("mode=ro");
+      } else {
+        throw new Error("EV-43d exporter source is missing");
+      }
+    });
+  });
+
+  // EV-43e falsified by: a second aggregation, or a filter applied to the aggregated file.
+  it("EV-43e with the database present the outcome input is the source", async () => {
+    await check("EV-43e outcome input differential", () => {
+      const scratch = makeScratch({
+        overrides: {
+          "docs/assets/data/real-work.json": (() => {
+            const doc = readJson(join(FIX, "real-work.json"));
+            doc.producer[0].tasks = 99;
+            return doc;
+          })(),
+        },
+      });
+      const outcomesDir = copyOutcomes(scratch);
+      const dbPath = join(scratch.inputs, "cost.sqlite");
+      buildRunCheckDb(dbPath, join(FIX, "run-check-rows.json"), "full");
+      const result = runExporter(scratch, filteredRunArgs(scratch, outcomesDir, ["--run-check", dbPath]));
+      const doc = expectGood(result, "EV-43e filtered run");
+      const filt1 = findRows(doc, (r) => r.area === "real_work" && rowKey(r) === "filt-1")[0];
+      expect(filt1?.tasks).toBe(2);
+      for (const row of findRows(doc, (r) => r.area === "real_work")) {
+        expect(row.tasks).not.toBe(99);
+      }
+      // Differential: run real-work.ts directly on the clean rows only.
+      const cleanDir = join(scratch.inputs, "clean-outcomes");
+      mkdirSync(cleanDir, { recursive: true });
+      const allRows = readJson(join(FIX, "outcome-input/ra-outcomes-2026-12-06.json")) as unknown as Json[];
+      const cleanIds = new Set([101, 201, 202, 203, 204, 205]);
+      const cleanRows = allRows.filter((r) => cleanIds.has(r.run_id as number));
+      writeJson(join(cleanDir, "ra-outcomes-2026-12-06.json"), cleanRows);
+      cpSync(join(FIX, "outcome-input/aa-reliability-2026-12-06.json"), join(cleanDir, "aa-reliability-2026-12-06.json"));
+      cpSync(join(FIX, "outcome-input/allowed-routes-2026-12-06.json"), join(cleanDir, "allowed-routes-2026-12-06.json"));
+      const lines: string[] = [];
+      for (const name of ["ra-outcomes-2026-12-06.json", "aa-reliability-2026-12-06.json", "allowed-routes-2026-12-06.json"]) {
+        const bytes = readFileSync(join(cleanDir, name));
+        lines.push(`${createHash("sha256").update(bytes).digest("hex")}  ${bytes.length}  ${name}`);
+      }
+      const manifest = join(cleanDir, "MANIFEST-2026-12-06.txt");
+      writeText(manifest, `${lines.join("\n")}\n`);
+      const directOut = join(scratch.inputs, "direct-out");
+      const direct = spawnSync(TSX_BIN, [REAL_WORK_TS, "--manifest", manifest, "--out", directOut], {
+        cwd: HARNESS, encoding: "utf8", timeout: 120_000,
+      });
+      expect(direct.status, `EV-43e direct real-work.ts run must exit 0: ${direct.stderr}`).toBe(0);
+      const directDoc = readJson(join(directOut, "real-work.json"));
+      const directRow = (directDoc.producer as Json[]).find((r) => r.model === "opencode-go/filt-1");
+      expect(directRow, "EV-43e direct producer row for filt-1").toBeDefined();
+      expect(filt1!.tasks).toBe(directRow!.tasks);
+      expect(filt1!.accepted).toBe(directRow!.accepted);
+      expect(filt1!.gate_runs).toBe(directRow!.runs);
+      expect(filt1!.known).toBe(Number(directRow!.pass) + Number(directRow!.fail));
+      expect(filt1!.escapes).toBe(directRow!.escapes);
+      expect(filt1!.provider_errors).toBe(directRow!.error);
+      expect(filt1!.first_round_accepted).toBe((directRow!.first_round as Json).n);
+    });
+  });
+
+  // EV-43f falsified by: a fallback to real-work.json under the filter key.
+  it("EV-43f database present with missing outcome input exits 2 and publishes nothing", async () => {
+    await check("EV-43f missing outcome input fails closed", () => {
+      const scratch = makeScratch();
+      const dbPath = join(scratch.inputs, "cost.sqlite");
+      buildRunCheckDb(dbPath, join(FIX, "run-check-rows.json"), "full");
+      const outcomesDir = copyOutcomes(scratch);
+      const good = runExporter(scratch, filteredRunArgs(scratch, outcomesDir, ["--run-check", dbPath]), {}, "evidence-e43f-good.json");
+      expect(good.status, "EV-43f RN-1 control must exit 0").toBe(0);
+      const hostile = runExporter(scratch, filteredRunArgs(scratch, join(scratch.inputs, "no-outcomes"), ["--run-check", dbPath]), {}, "evidence-e43f-bad.json");
+      expect(hostile.status, "EV-43f missing outcome input must exit 2").toBe(2);
+      expect(existsSync(hostile.out)).toBe(false);
+    });
+  });
+
+  // EV-43g falsified by: a hard-coded database path, or a failed run on a missing file.
+  it("EV-43g run-check flag beats seam; missing file is no filter; default path applies", async () => {
+    await check("EV-43g run_check seams and default path", () => {
+      const scratch = makeScratch();
+      const outcomesDir = copyOutcomes(scratch);
+      const dbPath = join(scratch.inputs, "cost.sqlite");
+      buildRunCheckDb(dbPath, join(FIX, "run-check-rows.json"), "full");
+      const seamOnly = runExporter(scratch, filteredRunArgs(scratch, outcomesDir), {
+        BENCH_EVIDENCE_RUN_CHECK: dbPath,
+      }, "evidence-e43g-seam.json");
+      expect(expectGood(seamOnly, "EV-43g seam").real_work_filter).toBe("cost-order/run_check/1");
+      const flagBeats = runExporter(scratch, filteredRunArgs(scratch, outcomesDir, ["--run-check", join(scratch.inputs, "missing.sqlite")]), {
+        BENCH_EVIDENCE_RUN_CHECK: dbPath,
+      }, "evidence-e43g-flag.json");
+      const flagDoc = expectGood(flagBeats, "EV-43g flag beats seam");
+      expect("real_work_filter" in flagDoc).toBe(false);
+      const defaultDb = join(scratch.home, ".local/state/ra-quota/cost/cost-order.sqlite");
+      mkdirSync(dirname(defaultDb), { recursive: true });
+      buildRunCheckDb(defaultDb, join(FIX, "run-check-rows.json"), "full");
+      const defaultRun = runExporter(scratch, filteredRunArgs(scratch, outcomesDir), {}, "evidence-e43g-default.json");
+      expect(expectGood(defaultRun, "EV-43g default path").real_work_filter).toBe("cost-order/run_check/1");
+    });
+  });
+
+  // EV-44 falsified by: the qualifies() rule drifting from MIN_COUNT 5.
+  it("EV-44 real-work counts at five and not at four; a null rate never counts", async () => {
+    await check("EV-44 real-work MIN_COUNT boundary", () => {
+      const { doc } = goodRun(makeScratch());
+      const gamma = findRows(doc, (r) => r.area === "real_work" && r.role_type === "build" && rowKey(r) === "gamma-3")[0];
+      expect(gamma?.counted, "EV-44 gamma at four tasks must not count").toBe(false);
+      expect(rowReason(gamma!)).not.toBe("");
+      const delta = findRows(doc, (r) => r.area === "real_work" && r.role_type === "build" && rowKey(r) === "delta-4")[0];
+      expect(delta?.counted, "EV-44 delta with a null rate must not count").toBe(false);
+      const alpha = findRows(doc, (r) => r.area === "real_work" && r.role_type === "build" && rowKey(r) === "alpha-1")[0];
+      expect(alpha?.counted).toBe(true);
+      expect(alpha?.not_counted_reason ?? null).toBeNull();
+      const record = findRows(doc, (r) => r.area === "real_work" && r.role_type === "record" && rowKey(r) === "delta-4")[0];
+      expect(record?.counted, "EV-44 record at four runs must not count").toBe(false);
+      const acceptance = findRows(doc, (r) => r.area === "real_work" && r.role_type === "acceptance" && rowKey(r) === "beta-2")[0];
+      expect(acceptance?.counted, "EV-44 acceptance at five runs must count").toBe(true);
+    });
+  });
+});
+
+
+describe("EV-50 to EV-53 coverage and read failures", () => {
+  // EV-50 falsified by: a missing coverage cell, or a loose no-evidence shape.
+  it("EV-50 coverage grid holds for every routed key and role type", async () => {
+    await check("EV-50 coverage grid", () => {
+      const keys = EXPECTED.routed_keys as string[];
+      const roles = EXPECTED.role_types as string[];
+      expect(keys.length * roles.length).toBe(EXPECTED.grid_cells);
+      const { doc } = goodRun(makeScratch());
+      const rows = doc.rows as Row[];
+      const { covered } = coverageOf(rows, keys, roles);
+      expect(covered).toBe(EXPECTED.grid_cells);
+      assertCoverage(rows, keys, roles);
+      const subq = findRows(doc, (r) => rowKey(r) === "subq-savant-1.4-free" && r.role_type === "build" && r.counted === false)[0];
+      expect(subq?.effort).toBe("unrecorded");
+      expect(subq?.area).toBe("batch");
+      expect(subq?.suite ?? null).toBeNull();
+      expect(subq?.evidence_date ?? null).toBeNull();
+      expect(rowRoutes(subq!)).toEqual([]);
+      expect(subq?.not_counted_reason).toBe("no evidence");
+      expect(tokensNullish(subq?.tokens)).toBe(true);
+    });
+  });
+
+  // EV-51 falsified by: a gap filled with a sibling model or family score.
+  it("EV-51 a routed model with no evidence never takes a sibling score", async () => {
+    await check("EV-51 no sibling fill", () => {
+      const { doc } = goodRun(makeScratch());
+      const subqRows = findRows(doc, (r) => rowKey(r) === "subq-savant-1.4-free");
+      expect(subqRows.length).toBeGreaterThan(0);
+      for (const row of subqRows) {
+        expect(row.counted).toBe(false);
+        expect(rowRoutes(row)).toEqual([]);
+      }
+      const countedSubq = subqRows.filter((r) => r.counted === true);
+      expect(countedSubq.length).toBe(0);
+    });
+  });
+
+  // EV-52 falsified by: an empty rows list, or an empty list read as a renamed envelope.
+  it("EV-52 empty routed list keeps previous rows marked no evidence; renamed envelope exits 2", async () => {
+    await check("EV-52 empty and renamed routed lists", () => {
+      const scratch = makeScratch();
+      const control = goodRun(scratch);
+      expect((control.doc.rows as Row[]).length).toBeGreaterThan(0);
+      const empty = runExporter(scratch, [
+        "--clock", String(EXPECTED.clock), "--bench-commit", scratch.head,
+        "--catalog", catalogArg(), "--routes", join(FIX, "routes-empty.json"),
+        "--previous", previousArg(),
+      ], {}, "evidence-empty.json");
+      const emptyDoc = expectGood(empty, "EV-52 empty routes");
+      const rows = emptyDoc.rows as Row[];
+      expect(rows.length).toBeGreaterThan(0);
+      const gone = findRows(emptyDoc, (r) => rowKey(r) === "gone-1")[0];
+      expect(gone, "EV-52 previous gone-1 row must not be deleted").toBeDefined();
+      expect(gone?.counted).toBe(false);
+      expect(rows.some((r) => r.counted === false && r.not_counted_reason === "no evidence")).toBe(true);
+      const renamed = runExporter(scratch, [
+        "--clock", String(EXPECTED.clock), "--bench-commit", scratch.head,
+        "--catalog", catalogArg(), "--routes", join(FIX, "routes-renamed.json"),
+      ], {}, "evidence-renamed.json");
+      expect(renamed.status, "EV-52 renamed envelope must exit 2").toBe(2);
+      expect(existsSync(renamed.out)).toBe(false);
+      const missing = runExporter(scratch, [
+        "--clock", String(EXPECTED.clock), "--bench-commit", scratch.head,
+        "--catalog", catalogArg(), "--routes", join(scratch.inputs, "no-routes.json"),
+      ], {}, "evidence-missing-routes.json");
+      expect(missing.status, "EV-52 missing routes file must exit 2").toBe(2);
+      expect(existsSync(missing.out)).toBe(false);
+    });
+  });
+
+  // EV-53 falsified by: a failed catalog read that retires a route.
+  it("EV-53 failed catalog reads publish nothing; missing catalog is allowed", async () => {
+    await check("EV-53 catalog read failures", () => {
+      const scratch = makeScratch();
+      const control = goodRun(scratch);
+      expect(control.doc.revision).toBe(1);
+      const badCatalog = join(scratch.inputs, "catalog.bad.json");
+      writeText(badCatalog, "not json {\n");
+      const bad = runExporter(scratch, [
+        "--clock", String(EXPECTED.clock), "--bench-commit", scratch.head, "--catalog", badCatalog,
+      ], {}, "evidence-badcat.json");
+      expect(bad.status, "EV-53 unparseable catalog must exit 2").toBe(2);
+      expect(existsSync(bad.out)).toBe(false);
+      expect(`${bad.stdout}${bad.stderr}`).toMatch(/catalog/i);
+      const renamed = runExporter(scratch, [
+        "--clock", String(EXPECTED.clock), "--bench-commit", scratch.head, "--catalog", join(FIX, "catalog-renamed.json"),
+      ], {}, "evidence-rencat.json");
+      expect(renamed.status, "EV-53 renamed catalog envelope must exit 2").toBe(2);
+      expect(existsSync(renamed.out)).toBe(false);
+      const missing = runExporter(scratch, [
+        "--clock", String(EXPECTED.clock), "--bench-commit", scratch.head,
+        "--catalog", join(scratch.inputs, "no-catalog.json"), "--previous", previousArg(),
+      ], {}, "evidence-nocat.json");
+      const missingDoc = expectGood(missing, "EV-53 missing catalog allowed");
+      const alpha = findRows(missingDoc, (r) => rowKey(r) === "alpha-1" && r.effort === "high" && r.area === "batch" && rowSuiteId(r) === "build")[0];
+      expect(alpha?.model?.canonical_id).toBe("old-corp/alpha-1");
+      expect(alpha?.model?.family).toBe("OldAlpha");
+      const shared = findRows(missingDoc, (r) => rowKey(r) === "shared-1" && r.area === "batch" && r.counted === true);
+      expect(shared.length).toBeGreaterThanOrEqual(2);
+      const withCatalog = goodRun(makeScratch()).doc;
+      const alphaCat = findRows(withCatalog, (r) => rowKey(r) === "alpha-1" && r.effort === "high" && r.model?.canonical_id === "acme/alpha-1")[0];
+      expect(alphaCat?.model?.family).toBe("Alpha");
+    });
+  });
+});
+
+describe("EV-60 to EV-66 requests", () => {
+  // EV-60 falsified by: a missing requests key when no request source exists.
+  it("EV-60 requests is an empty list with no request source", async () => {
+    await check("EV-60 requests empty by default", () => {
+      const { doc } = goodRun(makeScratch());
+      expect(doc.requests).toEqual([]);
+    });
+  });
+
+  // EV-61 falsified by: a dropped skipped answer (answers must equal requests by id).
+  it("EV-61 answers equal requests by id, seven of seven", async () => {
+    await check("EV-61 answer per request", () => {
+      const scratch = makeScratch();
+      const result = runExporter(scratch, [
+        "--clock", String(EXPECTED.clock), "--bench-commit", scratch.head,
+        "--catalog", catalogArg(), "--requests", join(FIX, "requests.json"),
+      ]);
+      const doc = expectGood(result, "EV-61 run");
+      const answers = doc.requests as Json[];
+      expect(answers.length).toBe(EXPECTED.requests_count);
+      const requestIds = (readJson(join(FIX, "requests.json")) as Json[]).map((r) => r.id).sort();
+      const answerIds = answers.map((a) => a.id).sort();
+      expect(answerIds).toEqual(requestIds);
+      for (const answer of answers) {
+        expect(Object.keys(answer).sort()).toEqual(["date", "id", "reason", "state"]);
+        expect(["scored", "scheduled", "skipped"]).toContain(answer.state);
+      }
+    });
+  });
+
+  // EV-62 falsified by: a wrong or generic reason for the PM subq request.
+  it("EV-62 the PM subq request is skipped with the exact provider reason", async () => {
+    await check("EV-62 PM request variants A, B and C", () => {
+      const scratch = makeScratch();
+      const result = runExporter(scratch, [
+        "--clock", String(EXPECTED.clock), "--bench-commit", scratch.head,
+        "--catalog", catalogArg(), "--requests", join(FIX, "requests.json"),
+      ]);
+      const doc = expectGood(result, "EV-62 variant A run");
+      const answers = doc.requests as Json[];
+      const pm = answers.filter((a) => String(a.id).startsWith("pm-20261207-subq-"));
+      expect(pm.length).toBe(6);
+      for (const answer of pm) {
+        expect(answer.state).toBe("skipped");
+        expect(answer.reason).toBe("no batch path for this provider");
+      }
+      const routesNoSubq = join(scratch.inputs, "routes-nosubq.json");
+      const baseRoutes = (readJson(join(FIX, "routes.json")).allowedRoutes as string[]).filter((r) => !r.includes("subq-savant"));
+      writeJson(routesNoSubq, { allowedRoutes: baseRoutes });
+      const variantB = runExporter(scratch, [
+        "--clock", String(EXPECTED.clock), "--bench-commit", scratch.head,
+        "--catalog", catalogArg(), "--requests", join(FIX, "requests.json"), "--routes", routesNoSubq,
+      ], {}, "evidence-varb.json");
+      const docB = expectGood(variantB, "EV-62 variant B run");
+      const pmB = (docB.requests as Json[]).filter((a) => String(a.id).startsWith("pm-20261207-subq-"));
+      expect(pmB.length).toBe(6);
+      for (const answer of pmB) {
+        expect(answer.state).toBe("skipped");
+        expect(answer.reason).toBe("no batch path for this provider");
+      }
+      const emptyCatalog = join(scratch.inputs, "catalog-empty.json");
+      writeJson(emptyCatalog, { object: "list", data: [] });
+      const variantC = runExporter(scratch, [
+        "--clock", String(EXPECTED.clock), "--bench-commit", scratch.head,
+        "--catalog", emptyCatalog, "--requests", join(FIX, "requests.json"), "--routes", routesNoSubq,
+      ], {}, "evidence-varc.json");
+      const docC = expectGood(variantC, "EV-62 variant C run");
+      const pmC = (docC.requests as Json[]).filter((a) => String(a.id).startsWith("pm-20261207-subq-"));
+      expect(pmC.length).toBe(6);
+      for (const answer of pmC) {
+        expect(answer.state).toBe("skipped");
+        expect(answer.reason).toBe("unknown model key");
+      }
+    });
+  });
+
+  // EV-63 falsified by: a hang, or a scheduled answer for a scorable request.
+  it("EV-63 the scorable synthetic request is scored on the evidence date", async () => {
+    await check("EV-63 scored request date", () => {
+      const scratch = makeScratch();
+      const result = runExporter(scratch, [
+        "--clock", String(EXPECTED.clock), "--bench-commit", scratch.head,
+        "--catalog", catalogArg(), "--requests", join(FIX, "requests.json"),
+      ]);
+      const doc = expectGood(result, "EV-63 run");
+      const answer = (doc.requests as Json[]).find((a) => a.id === "syn-20261201-alpha-build");
+      expect(answer?.state).toBe("scored");
+      expect(answer?.date).toBe(EXPECTED.syn_request_date);
+    });
+  });
+
+  // EV-64 falsified by: an old score that acknowledges a newer request.
+  it("EV-64 stale evidence and wrong effort never score a request", async () => {
+    await check("EV-64 request date and effort match", () => {
+      const scratch = makeScratch();
+      const result = runExporter(scratch, [
+        "--clock", String(EXPECTED.clock), "--bench-commit", scratch.head,
+        "--catalog", catalogArg(), "--requests", join(FIX, "requests-edge.json"),
+      ]);
+      const doc = expectGood(result, "EV-64 run");
+      const byId = Object.fromEntries((doc.requests as Json[]).map((a) => [a.id, a]));
+      expect(byId["edge-stale-alpha"]?.state).not.toBe("scored");
+      expect(byId["edge-wrong-effort"]?.state).not.toBe("scored");
+      expect(byId["edge-ok-beta"]?.state).toBe("scored");
+      expect(byId["edge-ok-beta"]?.date).toBe("2026-12-04");
+      const sameDay = byId["edge-sameday"] as Json;
+      expect(sameDay).toBeDefined();
+      expect(["scored", "scheduled", "skipped"]).toContain(sameDay.state);
+    });
+  });
+
+  // EV-65 falsified by: a crash or a dropped request on an unknown key, effort or role.
+  it("EV-65 unknown key, effort and role type give skipped answers with the rule name", async () => {
+    await check("EV-65 unknown request fields", () => {
+      const scratch = makeScratch();
+      const result = runExporter(scratch, [
+        "--clock", String(EXPECTED.clock), "--bench-commit", scratch.head,
+        "--catalog", catalogArg(), "--requests", join(FIX, "requests-edge.json"),
+      ]);
+      const doc = expectGood(result, "EV-65 run");
+      const byId = Object.fromEntries((doc.requests as Json[]).map((a) => [a.id, a]));
+      expect(byId["edge-unknown-key"]?.state).toBe("skipped");
+      expect(String(byId["edge-unknown-key"]?.reason)).toMatch(/unknown model key/i);
+      expect(byId["edge-unknown-effort"]?.state).toBe("skipped");
+      expect(String(byId["edge-unknown-effort"]?.reason)).toMatch(/unknown effort/i);
+      expect(byId["edge-unknown-role"]?.state).toBe("skipped");
+      expect(String(byId["edge-unknown-role"]?.reason)).toMatch(/unknown role/i);
+    });
+  });
+
+  // EV-66 falsified by: a silent merge or drop of a malformed request file.
+  it("EV-66 malformed request files fail closed or answer every request", async () => {
+    await check("EV-66 malformed requests", () => {
+      const scratch = makeScratch();
+      const control = runExporter(scratch, [
+        "--clock", String(EXPECTED.clock), "--bench-commit", scratch.head,
+        "--catalog", catalogArg(), "--requests", join(FIX, "requests.json"),
+      ], {}, "evidence-e66-control.json");
+      expect(control.status, "EV-66 RN-1 control must exit 0").toBe(0);
+      const badJson = join(scratch.inputs, "requests.bad.json");
+      writeText(badJson, "not json {\n");
+      const bad1 = runExporter(scratch, [
+        "--clock", String(EXPECTED.clock), "--bench-commit", scratch.head,
+        "--catalog", catalogArg(), "--requests", badJson,
+      ], {}, "evidence-e66-bad.json");
+      expect(bad1.status, "EV-66 bad JSON must exit 2").toBe(2);
+      expect(existsSync(bad1.out)).toBe(false);
+      const nonList = join(scratch.inputs, "requests-obj.json");
+      writeJson(nonList, { requests: [] });
+      const bad2 = runExporter(scratch, [
+        "--clock", String(EXPECTED.clock), "--bench-commit", scratch.head,
+        "--catalog", catalogArg(), "--requests", nonList,
+      ], {}, "evidence-e66-obj.json");
+      expect(bad2.status, "EV-66 non-list must exit 2").toBe(2);
+      expect(existsSync(bad2.out)).toBe(false);
+      const dup = join(scratch.inputs, "requests-dup.json");
+      writeJson(dup, [
+        { id: "dup-1", model_key: "alpha-1", effort: "unrecorded", role_type: "build", requested_at: "2026-12-01" },
+        { id: "dup-1", model_key: "alpha-1", effort: "unrecorded", role_type: "build", requested_at: "2026-12-01" },
+      ]);
+      const dupRun = runExporter(scratch, [
+        "--clock", String(EXPECTED.clock), "--bench-commit", scratch.head,
+        "--catalog", catalogArg(), "--requests", dup,
+      ], {}, "evidence-e66-dup.json");
+      const dupOk = dupRun.status === 2 && !existsSync(dupRun.out);
+      const dupAnswers = dupRun.status === 0
+        ? (readJson(dupRun.out).requests as Json[]).filter((a) => a.id === "dup-1").length
+        : 0;
+      expect(dupOk || dupAnswers === 2, "EV-66 duplicate id must exit 2 or answer each request").toBe(true);
+      const listRole = join(scratch.inputs, "requests-listrole.json");
+      writeJson(listRole, [
+        { id: "lr-1", model_key: "alpha-1", effort: "unrecorded", role_type: ["build", "tests"], requested_at: "2026-12-01" },
+      ]);
+      const listRun = runExporter(scratch, [
+        "--clock", String(EXPECTED.clock), "--bench-commit", scratch.head,
+        "--catalog", catalogArg(), "--requests", listRole,
+      ], {}, "evidence-e66-list.json");
+      const listOk = listRun.status === 2 && !existsSync(listRun.out);
+      const listSkipped = listRun.status === 0
+        ? (readJson(listRun.out).requests as Json[]).some((a) => a.id === "lr-1" && a.state === "skipped")
+        : false;
+      expect(listOk || listSkipped, "EV-66 role_type list must exit 2 or skip that id").toBe(true);
+    });
+  });
+});
+
+describe("EV-70 to EV-90 read failures and committed file", () => {
+  // EV-70 falsified by: a vacuous loop over the matrix, or a partial write on failure.
+  it("EV-70 read-failure matrix per source and failure kind", async () => {
+    await check("EV-70 read failure matrix", () => {
+      type MatrixRow = { source: string; flag: string; kind: string; path: (s: Scratch) => string; token: RegExp };
+      const renamedBenchmark = (s: Scratch): string => {
+        const doc = readJson(join(FIX, "benchmark.json"));
+        doc.entries = doc.models;
+        delete doc.models;
+        const p = join(s.inputs, "benchmark-renamed.json");
+        writeJson(p, doc);
+        return p;
+      };
+      const renamedTracks = (s: Scratch): string => {
+        const doc = readJson(join(FIX, "tracks.json"));
+        doc.suites = doc.tracks;
+        delete doc.tracks;
+        const p = join(s.inputs, "tracks-renamed.json");
+        writeJson(p, doc);
+        return p;
+      };
+      const renamedReview = (s: Scratch): string => {
+        const doc = readJson(join(FIX, "review.json"));
+        doc.route_list = doc.routes;
+        delete doc.routes;
+        const p = join(s.inputs, "review-renamed.json");
+        writeJson(p, doc);
+        return p;
+      };
+      const renamedReal = (s: Scratch): string => {
+        const doc = readJson(join(FIX, "real-work.json"));
+        doc.producers = doc.producer;
+        delete doc.producer;
+        const p = join(s.inputs, "real-work-renamed.json");
+        writeJson(p, doc);
+        return p;
+      };
+      const sources: Array<Omit<MatrixRow, "kind" | "path"> & { paths: Record<string, (s: Scratch) => string> }> = [
+        { source: "benchmark", flag: "--benchmark", token: /benchmark/i, paths: {
+          missing: (s) => join(s.inputs, "no-benchmark.json"),
+          badjson: () => join(FIX, "benchmark.bad"),
+          renamed: renamedBenchmark,
+        } },
+        { source: "tracks", flag: "--tracks", token: /tracks/i, paths: {
+          missing: (s) => join(s.inputs, "no-tracks.json"),
+          badjson: (s) => { const p = join(s.inputs, "tracks.bad.json"); writeText(p, "not json {\n"); return p; },
+          renamed: renamedTracks,
+        } },
+        { source: "review", flag: "--review", token: /review/i, paths: {
+          missing: (s) => join(s.inputs, "no-review.json"),
+          badjson: (s) => { const p = join(s.inputs, "review.bad.json"); writeText(p, "not json {\n"); return p; },
+          renamed: renamedReview,
+        } },
+        { source: "real-work", flag: "--real-work", token: /real[-_]work/i, paths: {
+          missing: (s) => join(s.inputs, "no-real-work.json"),
+          badjson: (s) => { const p = join(s.inputs, "real-work.bad.json"); writeText(p, "not json {\n"); return p; },
+          renamed: renamedReal,
+        } },
+        { source: "routes", flag: "--routes", token: /routes/i, paths: {
+          missing: (s) => join(s.inputs, "no-routes.json"),
+          badjson: () => join(FIX, "routes.bad"),
+          renamed: () => join(FIX, "routes-renamed.json"),
+        } },
+      ];
+      const rows: MatrixRow[] = [];
+      for (const src of sources) {
+        for (const kind of ["missing", "badjson", "renamed"]) {
+          rows.push({ source: src.source, flag: src.flag, kind, path: src.paths[kind], token: src.token });
+        }
+      }
+      expect(rows.length).toBe(EXPECTED.matrix_rows);
+      const scratch = makeScratch();
+      const control = goodRun(scratch);
+      expect(control.doc.revision).toBe(1);
+      for (const row of rows) {
+        const path = row.path(scratch);
+        const out = join(scratch.outDir, `evidence-matrix-${row.source}-${row.kind}.json`);
+        writeText(out, "sentinel-bytes\n");
+        const res = spawnSync("python3", ["harness/export-evidence.py", "--out", out,
+          "--clock", String(EXPECTED.clock), "--bench-commit", scratch.head,
+          "--catalog", catalogArg(), "--previous", previousArg(), row.flag, path], {
+          cwd: scratch.repo, env: childEnv(scratch), encoding: "utf8", timeout: 120_000,
+        });
+        expect(res.status, `EV-70 ${row.source}/${row.kind} must exit 2`).toBe(2);
+        expect(readFileSync(out, "utf8"), `EV-70 ${row.source}/${row.kind} must publish nothing`).toBe("sentinel-bytes\n");
+        expect(`${res.stdout}${res.stderr}`, `EV-70 ${row.source}/${row.kind} must name the source`).toMatch(row.token);
+        expect(`${res.stdout}${res.stderr}`).not.toContain("export-evidence.py");
+      }
+    });
+  });
+
+  // EV-80 falsified by: a hostile source row copied whole into the output.
+  it("EV-80 hostile source fields never reach the output", async () => {
+    await check("EV-80 hostile row fields filtered", () => {
+      const bench = readJson(join(FIX, "benchmark.json"));
+      const hostile = JSON.parse(JSON.stringify(bench.models[0])) as Json;
+      hostile.id = "hostile-1";
+      hostile.provider_model = "opencode-go/hostile-1#high";
+      hostile.new_lines = 7;
+      hostile.witness = "witness-text";
+      hostile.operator = "operator-text";
+      hostile.note = "/home/daniebo/private/hostile-note";
+      bench.models = [hostile];
+      const scratch = makeScratch({ overrides: { "docs/assets/data/benchmark.json": bench } });
+      const { result } = goodRun(scratch);
+      const text = readFileSync(result.out, "utf8");
+      expect(text).not.toContain("new_lines");
+      expect(text).not.toContain("witness-text");
+      expect(text).not.toContain("operator-text");
+      expect(text).not.toContain("/home/daniebo/private");
+      expect(text).not.toContain("hostile-note");
+    });
+  });
+
+  // EV-81 falsified by: a leaking field in the exporter output.
+  it("EV-81 leak check passes over the exporter output", async () => {
+    await check("EV-81 leak check on output", () => {
+      const scratch = makeScratch();
+      const { result } = goodRun(scratch);
+      const privateDir = join(scratch.root, "private");
+      mkdirSync(privateDir, { recursive: true });
+      cpSync(result.out, join(scratch.repo, "docs/assets/data/evidence.json"));
+      git(scratch.repo, ["add", "docs/assets/data/evidence.json"]);
+      const res = spawnSync(TSX_BIN, [LEAK_CHECK, "--private", privateDir, "--repo", scratch.repo], {
+        cwd: HARNESS, encoding: "utf8", timeout: 120_000,
+      });
+      expect(res.status, `EV-81 leak check must exit 0: ${res.stdout} ${res.stderr}`).toBe(0);
+    });
+  });
+
+  // EV-82 falsified by: a leak check that never bites on a planted private path.
+  it("EV-82 leak check bites on a planted private path (control first)", async () => {
+    await check("EV-82 leak check control", () => {
+      const scratch = makeScratch();
+      const { result } = goodRun(scratch);
+      const privateDir = join(scratch.root, "private");
+      mkdirSync(privateDir, { recursive: true });
+      cpSync(result.out, join(scratch.repo, "docs/assets/data/evidence.json"));
+      git(scratch.repo, ["add", "docs/assets/data/evidence.json"]);
+      const clean = spawnSync(TSX_BIN, [LEAK_CHECK, "--private", privateDir, "--repo", scratch.repo], {
+        cwd: HARNESS, encoding: "utf8", timeout: 120_000,
+      });
+      expect(clean.status, "EV-82 clean control must exit 0").toBe(0);
+      const doc = readJson(result.out);
+      doc.rows[0].model.key = `${privateDir}/planted`;
+      writeJson(join(scratch.repo, "docs/assets/data/evidence.json"), doc);
+      git(scratch.repo, ["add", "docs/assets/data/evidence.json"]);
+      const planted = spawnSync(TSX_BIN, [LEAK_CHECK, "--private", privateDir, "--repo", scratch.repo], {
+        cwd: HARNESS, encoding: "utf8", timeout: 120_000,
+      });
+      expect(planted.status, "EV-82 planted path must exit non-zero").not.toBe(0);
+    });
+  });
+
+  // EV-90 falsified by: a committed file that drifts from the shape table.
+  it("EV-90 the committed evidence file matches the shape table", async () => {
+    await check("EV-90 committed file shape", () => {
+      expect(existsSync(LIVE_EVIDENCE), "EV-90 docs/assets/data/evidence.json must exist (Green task 1.7)").toBe(true);
+      const doc = readJson(LIVE_EVIDENCE);
+      const defects = validateEvidence(doc);
+      expect(defects, `EV-90 defects: ${defects.join(", ")}`).toEqual([]);
+      const keys = Object.keys(doc).sort();
+      const allowed = [...TOP_KEYS, "real_work_filter"].sort();
+      for (const key of keys) expect(allowed).toContain(key);
+      expect((doc.rows as Row[]).length).toBeGreaterThan(0);
+    });
+  });
+});
+
+describe("guards that pass at Red", () => {
+  // EV-G1 falsified by: an unparseable fixture, or a count drift from the labeled count.
+  it("EV-G1 every fixture parses and the count equals the labeled count", async () => {
+    await check("EV-G1 fixture parse and count", () => {
+      const found: string[] = [];
+      const walk = (d: string): void => {
+        for (const name of readdirSync(d)) {
+          const full = join(d, name);
+          if (statSync(full).isDirectory()) walk(full);
+          else if (full.endsWith(".json")) found.push(full);
+        }
+      };
+      walk(FIX);
+      for (const file of found) readJson(file);
+      expect(found.length).toBe(EXPECTED.fixture_json_count);
+      expect(found.length).toBeGreaterThanOrEqual(12);
+    });
+  });
+
+  // EV-G2 falsified by: a coverage helper that passes on an empty rows list (A4).
+  it("EV-G2 the coverage helper fails on empty rows", async () => {
+    await check("EV-G2 coverage helper on empty rows", () => {
+      const keys = EXPECTED.routed_keys as string[];
+      const roles = EXPECTED.role_types as string[];
+      const { covered } = coverageOf([], keys, roles);
+      expect(covered).toBe(0);
+      expect(() => assertCoverage([], keys, roles)).toThrow();
+    });
+  });
+
+  // EV-G3 falsified by: a key table with fewer rows than the labeled minimum.
+  it("EV-G3 the key table holds at least the labeled minimum", async () => {
+    await check("EV-G3 key table size", () => {
+      const table = EXPECTED.key_table as Json[];
+      expect(table.length).toBeGreaterThanOrEqual(Number(EXPECTED.key_table_min));
+      for (const entry of table) {
+        expect(entry.key).toBe(deriveRoute(String(entry.route)).key);
+        expect(entry.effort).toBe(deriveRoute(String(entry.route)).effort);
+      }
+    });
+  });
+
+  // EV-G4 falsified by: a scratch builder that leaves a dirty tree.
+  it("EV-G4 the scratch builder gives a clean tree", async () => {
+    await check("EV-G4 scratch builder clean tree", () => {
+      const scratch = makeScratch();
+      const status = git(scratch.repo, ["status", "--porcelain"]);
+      expect(status).toBe("");
+    });
+  });
+
+  // EV-G5 falsified by: a test that edits a fixture or writes the live evidence file.
+  it("EV-G5 fixture and live evidence hashes are unchanged", async () => {
+    await check("EV-G5 no fixture or live writes", () => {
+      expect(hashTree(FIX)).toBe(FIXTURE_HASH_BEFORE);
+      const liveNow = existsSync(LIVE_EVIDENCE)
+        ? createHash("sha256").update(readFileSync(LIVE_EVIDENCE)).digest("hex")
+        : "absent";
+      expect(liveNow).toBe(LIVE_HASH_BEFORE);
+    });
+  });
+
+  // EV-G6 falsified by: a shape validator that passes a bad copy (A4).
+  it("EV-G6 the EV-90 validator rejects the nine bad copies", async () => {
+    await check("EV-G6 validator bad copies", () => {
+      const good = goodEvidenceDoc();
+      expect(validateEvidence(good), "EV-G6 good doc must pass").toEqual([]);
+      const badCopies: Array<[string, (d: Json) => void]> = [
+        ["removed key", (d) => { delete d.ratings; }],
+        ["extra key", (d) => { d.generated_at = "2026-12-09T00:00:00Z"; }],
+        ["rows empty", (d) => { d.rows = []; }],
+        ["ratings non-empty", (d) => { d.ratings = [{ model: { key: "x" } }]; }],
+        ["revision zero", (d) => { d.revision = 0; }],
+        ["tokens string", (d) => { d.rows[0].tokens = "many"; }],
+        ["filter null", (d) => { d.real_work_filter = null; }],
+        ["filter empty", (d) => { d.real_work_filter = ""; }],
+        ["filter other string", (d) => { d.real_work_filter = "other/filter/9"; }],
+      ];
+      expect(badCopies.length).toBe(9);
+      for (const [label, mutate] of badCopies) {
+        const copy = JSON.parse(JSON.stringify(good)) as Json;
+        mutate(copy);
+        expect(validateEvidence(copy), `EV-G6 bad copy ${label}`).not.toEqual([]);
+      }
+    });
+  });
+
+  // EV-G7 falsified by: the suite running as root, which ignores the EV-43d file modes.
+  it("EV-G7 the suite does not run as root", async () => {
+    await check("EV-G7 not root", () => {
+      if (typeof process.getuid === "function") expect(process.getuid()).not.toBe(0);
+    });
+  });
+});

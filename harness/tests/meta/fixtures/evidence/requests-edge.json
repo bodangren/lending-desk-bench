@@ -1,0 +1,51 @@
+[
+  {
+    "id": "edge-stale-alpha",
+    "model_key": "alpha-1",
+    "effort": "unrecorded",
+    "role_type": "build",
+    "requested_at": "2026-12-10"
+  },
+  {
+    "id": "edge-wrong-effort",
+    "model_key": "beta-2",
+    "effort": "high",
+    "role_type": "build",
+    "requested_at": "2026-12-01"
+  },
+  {
+    "id": "edge-ok-beta",
+    "model_key": "beta-2",
+    "effort": "unrecorded",
+    "role_type": "build",
+    "requested_at": "2026-12-01"
+  },
+  {
+    "id": "edge-unknown-key",
+    "model_key": "nosuchmodel-9",
+    "effort": "unrecorded",
+    "role_type": "build",
+    "requested_at": "2026-12-01"
+  },
+  {
+    "id": "edge-unknown-effort",
+    "model_key": "alpha-1",
+    "effort": "banana",
+    "role_type": "build",
+    "requested_at": "2026-12-01"
+  },
+  {
+    "id": "edge-unknown-role",
+    "model_key": "alpha-1",
+    "effort": "unrecorded",
+    "role_type": "banana",
+    "requested_at": "2026-12-01"
+  },
+  {
+    "id": "edge-sameday",
+    "model_key": "alpha-1",
+    "effort": "unrecorded",
+    "role_type": "build",
+    "requested_at": "2026-12-05"
+  }
+]

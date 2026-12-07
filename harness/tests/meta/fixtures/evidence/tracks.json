@@ -1,0 +1,106 @@
+{
+  "schema": 1,
+  "generated_at": "2026-12-01T00:00:00Z",
+  "tracks": {
+    "bugfix": {
+      "weights": {
+        "repair": 0.45
+      },
+      "models": [
+        {
+          "slug": "alpha-1",
+          "model": "opencode-go/alpha-1#high",
+          "total": 88,
+          "fixture_revision": 2,
+          "run_id": "bf-1",
+          "repeats": {
+            "n": 2,
+            "runs": [
+              "bf-1",
+              "bf-2"
+            ],
+            "totals": [
+              80,
+              88
+            ],
+            "median": 88,
+            "worst": 80
+          },
+          "evidence_date": "2026-12-03"
+        }
+      ]
+    },
+    "tests": {
+      "weights": {},
+      "models": [
+        {
+          "slug": "alpha-1",
+          "model": "opencode-go/alpha-1#high",
+          "total": 92,
+          "fixture_revision": 2,
+          "run_id": "t-1",
+          "repeats": {
+            "n": 1,
+            "runs": [
+              "t-1"
+            ],
+            "totals": [
+              92
+            ],
+            "median": 92,
+            "worst": 92
+          },
+          "evidence_date": "2026-12-04"
+        }
+      ]
+    },
+    "change": {
+      "weights": {},
+      "models": [
+        {
+          "slug": "beta-2",
+          "model": "opencode-go/beta-2",
+          "total": 75,
+          "fixture_revision": 2,
+          "run_id": "c-1",
+          "repeats": {
+            "n": 1,
+            "runs": [
+              "c-1"
+            ],
+            "totals": [
+              75
+            ],
+            "median": 75,
+            "worst": 75
+          },
+          "evidence_date": "2026-12-04"
+        }
+      ]
+    },
+    "docs-and-ops": {
+      "weights": {},
+      "models": [
+        {
+          "slug": "gamma-3",
+          "model": "claude-agent/gamma-3#high",
+          "total": 70,
+          "fixture_revision": 2,
+          "run_id": "do-1",
+          "repeats": {
+            "n": 1,
+            "runs": [
+              "do-1"
+            ],
+            "totals": [
+              70
+            ],
+            "median": 70,
+            "worst": 70
+          },
+          "evidence_date": "2026-12-02"
+        }
+      ]
+    }
+  }
+}
