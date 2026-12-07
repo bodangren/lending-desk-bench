@@ -1765,11 +1765,123 @@ Orchestrator default for S7:
   It uses the exact `MEASURE_AGENT_RESULT` template and ends with
   `END_MEASURE_AGENT_RESULT`.
 
+## Phase 1l: Part A final fix round (findings at fa7a630)
+
+The PM decision of 2026-12-08 04:45 ICT fixes the classes below.
+The orchestrator default orders one last fix round for all items.
+No new fix round starts for reviewer findings after this round.
+A later finding starts a round only on a live input fault.
+A later hypothetical finding goes to `measure/tech-debt.md`.
+The next re-review is a closure check on the listed findings.
+The closure check also covers the live file.
+The review artifacts sit under
+`measure/runs/bench_evidence_20261207/*-fa7a630.*`.
+Commit `724972c` holds the four audit records.
+The replay script sits at
+`harness/tests/meta/adversarial/evidence_replay2.py`.
+Commit `724972c` holds that script.
+
+Finding dispositions:
+
+- F11 [Blocker] review-a: FIX (score rule before state, FR-23 T1).
+- F-C16 [Blocker] review-c: FIX (score rule before state, FR-23 T1).
+- F1 [Blocker] adversarial: FIX (permutation matrix, FR-23 T1).
+- F12 [Blocker] review-a: FIX (one run per pass id, FR-23 T2).
+- F-C18 [Nit] review-c: FIX (one run per pass id, FR-23 T2).
+- F6 [Blocker] adversarial: FIX (one aggregate function, FR-23 T2).
+- F13 [Blocker] review-a: FIX (full key batch path, FR-23 T3).
+- F-C17 [Nit] review-c: FIX (full key batch path, FR-23 T3).
+- F2 [Blocker] adversarial: FIX (full key request match, FR-23 T3).
+- F7 [Blocker] adversarial: FIX (routed keys only, FR-23 T3).
+- F14 [Blocker] review-a: FIX (object and list tokens, FR-23 T4).
+- F15 [Nit] review-a: FIX (revision numbers in Phase 1b below).
+- F-C19 [Nit] review-c: FIX (Green role log form in task 1.57).
+
+Revision note (F15):
+
+- The live file is revision 9 at `fa7a630`.
+- Phase 1k published no revision.
+- The tests-repeats revision reads 10 on the exit 3 path.
+- A Phase 1l publish of revision 10 moves that revision to 11.
+- Phase 1b text now states the two numbers apart.
+- Phase 1b calls the pushed file the last published revision.
+
+Role log note (F-C19):
+
+- Green writes the Phase 1l role log last.
+- The last commit before the log commit holds the Green code.
+- The log uses exactly the template fields.
+- Green adds no provenance field before the commits field.
+- resulting_head names the last commit before the log commit.
+
+- [ ] 1.54 Red: Extend `harness/tests/meta/evidence-file.test.ts`
+  with the FR-23 cases and fixtures. Owner role: mid-red.
+  Generate the T1 cases from the T1 table.
+  Loop over each T1 row in the table.
+  Cover R-T1-1 to R-T1-37 with the named reproducers A-F11,
+  C-F16 and the `evidence_replay2.py:55` matrix cells.
+  Cover one entry and two entries in each source kind.
+  Cover the sticky mark and the old-revision rows.
+  Generate the T2 cases from the T2 table.
+  Loop over each pass list in source order.
+  Cover R-T2-1 to R-T2-15 with A-F12 and adversarial F6.
+  Cover entry order in each two-entry row.
+  Generate the T3 cases from the T3 table.
+  Loop over each requested key and routed route set.
+  Cover R-T3-1 to R-T3-12 with A-F13, C-F17 and adversarial F7.
+  Cover the B-F4 historical-route row R-T3-6.
+  Generate the T4 cases from the T4 tables.
+  Loop over each usage field and each value kind row.
+  Cover the object and list rows in the S1 insert.
+  Put the table row name in each failure message.
+  Take each expected value from the FR-23 tables.
+  Parse each output document as strict JSON in the cases.
+  Pin a publish over the fixture revision 9 file.
+  Keep fixture copies only in each case.
+  Run no model and no network call in each case.
+- [ ] 1.55 Red: Run the gate test file through `heavy-run.sh`,
+  one file at a time. Save the logs under
+  `measure/runs/bench_evidence_20261207/`.
+  Record the exit code and the failing case names in this task.
+  Each failing case names a FR-23 table row.
+  Owner role: mid-red.
+- [ ] 1.56 Green: Implement FR-23 in `harness/export-evidence.py`.
+  Commit the Green work on `main`.
+  Run the exporter on the live inputs.
+  Exit 3 publishes no revision and revision 9 stays published.
+  A live-row change publishes the next revision 10.
+  A publish changes a row only in a T1 to T4 class on that path.
+  T1 rows may change in batch and review run lists.
+  T2 rows may change in review aggregates, dates and floors.
+  T3 rows may change in request answers only.
+  T4 rows may change in usage tokens and counted values.
+  Do not push anything.
+  Owner role: jr-green.
+- [ ] 1.57 Green: Run the Phase 1 gates through
+  `heavy-run.sh`. Logs are under
+  `measure/runs/bench_evidence_20261207/`. Owner role: jr-green.
+  Record each gate exit and each failing case name in this task.
+  State the exporter outcome on the live inputs in this task.
+  State exit 3 and revision 9 on the no-publish path.
+  State each changed row with its T-number cause on a publish.
+  State each row changed by new live data with that cause.
+  Report rows by role type and area for the published revision.
+  Report rows, counted, real effort, `default`, unrecorded
+  and dated rows in that report.
+  Report requests by state in that report.
+  Write the role log last with exactly the template fields.
+  resulting_head names the last commit before the log commit.
+  Do not push anything.
+
 ## Phase 1b: Part A reviews, acceptance and publication (Part A, due 2026-12-09)
 
-Tasks 1.10 to 1.14 re-run on the HEAD after task 1.53, not to
-9255df7. Task 1.7p pushes the last revision. The tests-repeats
-revision is 10 because Phase 1k published no revision.
+Tasks 1.10 to 1.14 re-run as a closure check on the HEAD after
+task 1.57, not to 9255df7. The closure check covers the FR-23
+findings and the live file. Task 1.7p pushes the last revision.
+The live file is revision 9. Phase 1k published no revision.
+Phase 1l publishes revision 10 only on a live-row change.
+The tests-repeats revision reads 10 on the exit 3 path.
+A Phase 1l publish moves the tests-repeats revision to 11.
 
 ### Part A review result (2026-12-08)
 
@@ -1783,7 +1895,9 @@ revision is 10 because Phase 1k published no revision.
   The PM decision of 2026-12-08 04:45 ICT reverses that default.
   Phase 1k fixes the findings in FR-22 S1 to S3 before acceptance.
 - The adversarial pass and phase acceptance continue after Phase 1k.
-- The tests-repeats revision reads 10 because Phase 1k published no revision.
+- The tests-repeats revision reads 10 on the Phase 1l exit 3 path.
+- Phase 1l publishes revision 10 only on a live-row change.
+- A Phase 1l publish moves the tests-repeats revision to 11.
 - Tasks 1.14, 1.7p and 1.15 stay open.
 - The adversarial pass at `3c66bc9` FAILED with findings F1 to F5.
 - Phase 1k fixes those findings in FR-22 S4 to S8.
@@ -1816,9 +1930,10 @@ revision is 10 because Phase 1k published no revision.
 - [ ] 1.14 Phase acceptance. Check "Phase 1: Evidence file version 1 (Part
   A, due 2026-12-09)" against the spec and the plan. Run the three gate
   commands from the Test commands section. Owner role: phase-acceptance.
-- [ ] 1.7p Publish. Push local `main` with the last revision
-  `docs/assets/data/evidence.json` (revision 10 because Phase 1k
-  published no revision) after tasks 1.10 to 1.14 pass. Owner:
+- [ ] 1.7p Publish. Push local `main` with the last published
+  revision of `docs/assets/data/evidence.json` (revision 9 on
+  the Phase 1l exit 3 path; revision 10 only if Phase 1l
+  publishes it) after tasks 1.10 to 1.14 pass. Owner:
   orchestrator through a one-off coder session with the PM card as
   authorization. Record the pushed range and `git rev-parse origin/main`.
 - [ ] 1.15 Report to the PM tools session: the part A commit id on `main`

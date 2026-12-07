@@ -1891,6 +1891,8 @@ The spec fixes each one before its own review.
   | Null | null | `missing usage` | false |
   | String, for example `"12"` | null | `missing usage` | false |
   | Boolean, `true` or `false` | null | `missing usage` | false |
+  | Object, for example `{}` or `{"x": 1}` | null | `missing usage` | false |
+  | List, for example `[]` or `[12]` | null | `missing usage` | false |
   | NaN | null | `non-finite usage.<field>` | false |
   | Infinity, also the text `1e309` | null | `non-finite usage.<field>` | false |
   | Missing key in the `usage` object | null | `missing usage` | false |
@@ -2273,6 +2275,275 @@ The spec fixes each one before its own review.
   Green reports real effort in the allowed set the same way.
   Green reports `default`, unrecorded and dated rows the same way.
   Green reports requests by state.
+- **No model, no network.** Part A still runs no model and makes
+  no network call.
+
+### FR-23 — Part A final fix round (findings at fa7a630)
+
+- **Authority.** The PM decision of 2026-12-08 04:45 ICT fixes
+  the finding classes below in the card.
+  The classes take no accepted-risk disposition.
+  The orchestrator default orders one last fix round for all
+  open items below.
+  No new fix round starts for reviewer findings after this round.
+  A later finding starts a round only on a live input fault
+  in a published row.
+  A later hypothetical finding goes to `measure/tech-debt.md`.
+  The next re-review is a closure check only.
+  The closure check covers the findings below and the live file.
+- **Number used.** FR-23 is the next free number after FR-22.
+  FR-18 stays reserved for the tests-repeats requirement.
+- **Findings fixed.** Review A holds F11 to F14 at `fa7a630`.
+  Review A holds the nit F15 at `fa7a630`.
+  Review B passes at `fa7a630` and holds no finding.
+  Review C holds F-C16 at `fa7a630`.
+  Review C holds the nits F-C17 to F-C19 at `fa7a630`.
+  Adversarial testing holds F6 and F7 at `fa7a630`.
+  Adversarial F1 and F2 stay open in the cells T1 and T3 name.
+  FR-23 fixes the findings in T1 to T4 below.
+  The plan carries F15 and F-C19.
+- **Table rule.** Each rule T1 to T4 holds a complete table.
+  Each table cell holds an expected value.
+  Red generates the test for a cell by looping over the table rows.
+  A cell with no expected value blocks Red.
+  Each table states its premise in the text before the table.
+
+- **T1 run-id dedup (A-F11, C-F16, adversarial F1).** The exporter
+  chooses the winner of one run id by the score rule first.
+  A regraded occurrence beats a plain occurrence.
+  The last regraded occurrence beats an earlier regraded one.
+  The first plain occurrence beats a later plain one.
+  The exporter applies the state to the winner next.
+  A sticky withdrawn mark sets state `withdrawn` on the winner.
+  An old suite revision on the winner entry sets `withdrawn`.
+  An old suite revision on the losing entry takes no part.
+  State `withdrawn` beats state `regraded` on the winner.
+  State `regraded` beats state `counted` on the winner.
+  `P<score>` denotes a plain occurrence with that score.
+  `R<score>` denotes a regraded occurrence with that score.
+  Source order reads left to right in each row.
+  A benchmark regraded entry holds `sources.regrade` as a string.
+  That string differs from `sources.agent` per FR-22 S4.
+  A tracks entry holds no regrade marker.
+  Each tracks occurrence is a plain occurrence.
+  The regrade flag is an entry flag in one benchmark entry.
+  Both occurrences in one entry hold the same kind.
+  A mixed-kind pair in one entry is no possible source shape.
+  The table holds one run id in the row premise.
+  The table assumes finite scores and valid other fields.
+  The table assumes no run-record effort or date effect.
+  A live winner gives `n` 1 and `worst` and `median` at its score.
+  A withdrawn winner gives `n` 0 and null `worst` and `median`.
+  A review pass pair takes the first counted-state occurrence per T2.
+  Rows R-T1-1 to R-T1-12 hold the permutation matrix cells.
+  The matrix sits at `evidence_replay2.py:55`.
+  Rows R-T1-13 to R-T1-20 hold the one-entry benchmark shapes.
+  Rows R-T1-21 to R-T1-28 hold the tracks shapes.
+  Rows R-T1-29 to R-T1-32 hold the review-pass shapes.
+  Rows R-T1-33 to R-T1-37 hold the old-revision shapes.
+
+  | Case | Run source and placement | Occurrences in source order | Sticky mark | Published score | Published state | Aggregates basis |
+  | --- | --- | --- | --- | --- | --- | --- |
+  | R-T1-1 | benchmark, two entries | `P20`, `R90` | none | 90 | `regraded` | live: `n` 1, worst and median 90 |
+  | R-T1-2 (A-F11, C-F16) | benchmark, two entries | `P20`, `R90` | set | 90 | `withdrawn` | withdrawn: `n` 0, worst and median null |
+  | R-T1-3 (C-F16 reverse) | benchmark, two entries | `R90`, `P20` | none | 90 | `regraded` | live: `n` 1, worst and median 90 |
+  | R-T1-4 (C-F16 reverse) | benchmark, two entries | `R90`, `P20` | set | 90 | `withdrawn` | withdrawn: `n` 0, worst and median null |
+  | R-T1-5 | benchmark, two entries | `R90`, `R70` | none | 70 | `regraded` | live: `n` 1, worst and median 70 |
+  | R-T1-6 (A-F11) | benchmark, two entries | `R90`, `R70` | set | 70 | `withdrawn` | withdrawn: `n` 0, worst and median null |
+  | R-T1-7 | benchmark, two entries | `R70`, `R90` | none | 90 | `regraded` | live: `n` 1, worst and median 90 |
+  | R-T1-8 | benchmark, two entries | `R70`, `R90` | set | 90 | `withdrawn` | withdrawn: `n` 0, worst and median null |
+  | R-T1-9 | benchmark, two entries | `P20`, `P90` | none | 20 | `counted` | live: `n` 1, worst and median 20 |
+  | R-T1-10 | benchmark, two entries | `P20`, `P90` | set | 20 | `withdrawn` | withdrawn: `n` 0, worst and median null |
+  | R-T1-11 | benchmark, two entries | `P90`, `P20` | none | 90 | `counted` | live: `n` 1, worst and median 90 |
+  | R-T1-12 | benchmark, two entries | `P90`, `P20` | set | 90 | `withdrawn` | withdrawn: `n` 0, worst and median null |
+  | R-T1-13 | benchmark, one entry, id twice | `P20`, `P90` | none | 20 | `counted` | live: `n` 1, worst and median 20 |
+  | R-T1-14 | benchmark, one entry, id twice | `P20`, `P90` | set | 20 | `withdrawn` | withdrawn: `n` 0, worst and median null |
+  | R-T1-15 | benchmark, one entry, id twice | `P90`, `P20` | none | 90 | `counted` | live: `n` 1, worst and median 90 |
+  | R-T1-16 | benchmark, one entry, id twice | `P90`, `P20` | set | 90 | `withdrawn` | withdrawn: `n` 0, worst and median null |
+  | R-T1-17 | benchmark, one entry, id twice | `R20`, `R90` | none | 90 | `regraded` | live: `n` 1, worst and median 90 |
+  | R-T1-18 | benchmark, one entry, id twice | `R20`, `R90` | set | 90 | `withdrawn` | withdrawn: `n` 0, worst and median null |
+  | R-T1-19 | benchmark, one entry, id twice | `R90`, `R70` | none | 70 | `regraded` | live: `n` 1, worst and median 70 |
+  | R-T1-20 | benchmark, one entry, id twice | `R90`, `R70` | set | 70 | `withdrawn` | withdrawn: `n` 0, worst and median null |
+  | R-T1-21 | tracks, one entry, id twice | `P20`, `P90` | none | 20 | `counted` | live: `n` 1, worst and median 20 |
+  | R-T1-22 | tracks, one entry, id twice | `P20`, `P90` | set | 20 | `withdrawn` | withdrawn: `n` 0, worst and median null |
+  | R-T1-23 | tracks, one entry, id twice | `P90`, `P20` | none | 90 | `counted` | live: `n` 1, worst and median 90 |
+  | R-T1-24 | tracks, one entry, id twice | `P90`, `P20` | set | 90 | `withdrawn` | withdrawn: `n` 0, worst and median null |
+  | R-T1-25 | tracks, two entries | `P20`, `P90` | none | 20 | `counted` | live: `n` 1, worst and median 20 |
+  | R-T1-26 | tracks, two entries | `P20`, `P90` | set | 20 | `withdrawn` | withdrawn: `n` 0, worst and median null |
+  | R-T1-27 | tracks, two entries | `P90`, `P20` | none | 90 | `counted` | live: `n` 1, worst and median 90 |
+  | R-T1-28 | tracks, two entries | `P90`, `P20` | set | 90 | `withdrawn` | withdrawn: `n` 0, worst and median null |
+  | R-T1-29 | review, one entry, pass id twice | complete 90, complete 10 | none | 90 | `counted` | live: `n` 1, worst and median 90 |
+  | R-T1-30 | review, one entry, pass id twice | complete 90, complete 10 | set | 90 | `withdrawn` | withdrawn: `n` 0, worst and median null |
+  | R-T1-31 | review, two entries | complete 90, complete 10 | none | 90 | `counted` | live: `n` 1, worst and median 90 |
+  | R-T1-32 | review, two entries | complete 10, complete 90 | none | 10 | `counted` | live: `n` 1, worst and median 10 |
+  | R-T1-33 | benchmark, one entry old revision | `R20`, `R90` | none | 90 | `withdrawn` | withdrawn: `n` 0, worst and median null |
+  | R-T1-34 | benchmark, two entries; old revision on regraded entry | `P20` current, `R90` old | none | 90 | `withdrawn` | withdrawn: `n` 0, worst and median null |
+  | R-T1-35 | benchmark, two entries; old revision on plain entry | `P20` old, `R90` current | none | 90 | `regraded` | live: `n` 1, worst and median 90 |
+  | R-T1-36 | benchmark, two entries; old revision on first entry | `R90` old, `R70` current | none | 70 | `regraded` | live: `n` 1, worst and median 70 |
+  | R-T1-37 | benchmark, one entry old revision | `P20`, `P90` | none | 20 | `withdrawn` | withdrawn: `n` 0, worst and median null |
+
+  A regraded tracks occurrence is no possible source shape.
+  A mixed-kind pair in one benchmark entry is no possible shape.
+  Red generates no case for a shape with no possible source.
+  FR-22 R-S4-1, R-S4-2, R-S4-9 and R-S4-10 keep their cells.
+  A single occurrence is the winner in those cells.
+  The sticky mark in R-S4-9 sets `withdrawn` on that winner.
+
+- **T2 one aggregate function (adversarial F6, A-F12, C-F18).**
+  The exporter computes the aggregates in one function.
+  The function runs once for each suite row.
+  The function runs after the entry merge step.
+  The function runs after the run-id dedup step.
+  The function reads the deduplicated live run list.
+  Live means state is not `withdrawn` per FR-17.
+  The function sets `n`, `worst`, `median` and `evidence_date`.
+  The function sets the review floor from that same list.
+  Each suite keeps its floor rule in FR-2 and FR-21.
+  The review floor is 3 unique counted passes per FR-16.
+  A review run id is `<route>#pass<n>` for pass number `<n>`.
+  One run per pass id publishes inside one entry.
+  One run per pass id publishes across merged entries.
+  The first counted-state occurrence wins a pass id.
+  A counted-state pass is `complete` or `provisional` per FR-16.
+  FR-16 gives `complete` and `provisional` the same count value.
+  FR-16 sets no rank of `complete` over `provisional`.
+  A pass in another state makes no run and takes no count.
+  A second counted-state occurrence of that pass id wins then.
+  The table assumes route state `complete` in each row.
+  The table assumes valid pass fields in each counted pass.
+  The table assumes finite scores in each counted pass.
+  The table states a sticky mark in a row that names one.
+  `evidence_date` is the newest date among live runs.
+  A discarded duplicate gives no date to the row.
+  A withdrawn run gives no date to the row.
+
+  | Case | Pass list in source order | `n` | `worst` | `median` | `evidence_date` | counted | not_counted_reason |
+  | --- | --- | --- | --- | --- | --- | --- | --- |
+  | R-T2-1 (A-F12) | one entry: pass 1 score 80 date `2026-12-03`; pass 1 score 80 date `2026-12-03`; pass 2 score 90 date `2026-12-03` | 2 | 80 | 85 | `2026-12-03` | false | `fewer than 3 counted passes` |
+  | R-T2-2 | one entry: pass 1 score 90 date `2026-12-03`; pass 1 score 10 date `2026-12-07`; pass 2 score 80 date `2026-12-03` | 2 | 80 | 85 | `2026-12-03` | false | `fewer than 3 counted passes` |
+  | R-T2-3 | one entry: pass 1 score 90 date `2026-12-03`; pass 2 score 10 date `2026-12-05`; pass 3 score 50 date `2026-12-04` | 3 | 10 | 50 | `2026-12-05` | true | null |
+  | R-T2-4 | one entry: pass 1 score 30 date `2026-12-03`; pass 1 score 99 date `2026-12-07`; pass 2 score 10 date `2026-12-04`; pass 3 score 20 date `2026-12-05` | 3 | 10 | 20 | `2026-12-05` | true | null |
+  | R-T2-5 | one entry: pass 1 score 70 date `2026-12-03` three times | 1 | 70 | 70 | `2026-12-03` | false | `fewer than 3 counted passes` |
+  | R-T2-6 | one entry: no passes | 0 | null | null | null | false | `no evidence` |
+  | R-T2-7 | one entry: three passes in a non-counted state, score 70 date `2026-12-03` each | 0 | null | null | null | false | `fewer than 3 counted passes` |
+  | R-T2-8 | one entry: pass 1 state other score 5 date `2026-12-01`; pass 1 `complete` score 91 date `2026-12-04`; pass 2 `complete` score 60 date `2026-12-02`; pass 3 `provisional` score 40 date `2026-12-03` | 3 | 40 | 60 | `2026-12-04` | true | null |
+  | R-T2-9 | one entry: pass 1 `complete` score 90 date `2026-12-03`; pass 1 `provisional` score 10 date `2026-12-07`; pass 2 score 80 date `2026-12-03`; pass 3 score 70 date `2026-12-03` | 3 | 70 | 80 | `2026-12-03` | true | null |
+  | R-T2-10 | one entry: pass 1 `provisional` score 10 date `2026-12-07`; pass 1 `complete` score 90 date `2026-12-03`; pass 2 score 80 date `2026-12-03`; pass 3 score 70 date `2026-12-03` | 3 | 10 | 70 | `2026-12-07` | true | null |
+  | R-T2-11 (adversarial F6) | two entries: first entry passes 1 to 3 scores 90, 90, 90 date `2026-12-03`; second entry passes 4 to 6 scores 10, 10, 10 date `2026-12-07` | 6 | 10 | 50 | `2026-12-07` | true | null |
+  | R-T2-12 (adversarial F6 reverse) | two entries in reverse order: passes 4 to 6 scores 10, 10, 10 date `2026-12-07` first; passes 1 to 3 scores 90, 90, 90 date `2026-12-03` second | 6 | 10 | 50 | `2026-12-07` | true | null |
+  | R-T2-13 | two entries: first entry passes 1 to 3 scores 90, 80, 70 date `2026-12-03`; second entry passes 1 to 3 scores 10, 20, 30 date `2026-12-07` | 3 | 70 | 80 | `2026-12-03` | true | null |
+  | R-T2-14 | two entries in reverse order: passes 1 to 3 scores 10, 20, 30 date `2026-12-07` first; passes 1 to 3 scores 90, 80, 70 date `2026-12-03` second | 3 | 10 | 20 | `2026-12-07` | true | null |
+  | R-T2-15 | one entry: pass 1 score 90 date `2026-12-03`; pass 2 score 80 date `2026-12-03`; pass 3 score 10 date `2026-12-07` with sticky mark on pass 3 | 2 | 80 | 85 | `2026-12-03` | false | `fewer than 3 counted passes` |
+
+  A merged review row publishes six runs in R-T2-11 and R-T2-12.
+  A merged review row publishes three runs in R-T2-13 and R-T2-14.
+  Entry order changes no aggregate in R-T2-11 and R-T2-12.
+  Entry order changes the winner in R-T2-13 and R-T2-14.
+
+- **T3 request matching (A-F13, C-F17, adversarial F7).**
+  The exporter matches the full requested model key.
+  The scored check compares the full key string.
+  The known-model check compares the full key string.
+  The batch-path check compares the full key string.
+  No last-segment comparison takes part in any check.
+  No provider stripping takes part in any check.
+  No `-free` stripping takes part in any check.
+  The known-model check reads the routed keys only.
+  A key is known on a routed derived key with full equality.
+  A row key alone makes no key known.
+  A catalog entry alone makes no key known.
+  An unknown key takes `skipped` before the scored check.
+  The skipped reason then reads `unknown model key`.
+  The scored check keeps FR-6 in full after that check.
+  A counted row needs full key, effort and role type equality.
+  A counted row needs a newer `evidence_date` than `requested_at`.
+  The batch-path check runs only with no scored match.
+  A batch path holds on an `opencode-go` route with full equality.
+  The routed routes take part in that check.
+  The row routes take part in that check per B-F4.
+  A catalog entry takes part with full string equality only.
+  A catalog entry gives a batch path on `go` true only.
+  A catalog match never makes an unknown key known.
+  The table assumes a known effort and a known role type.
+  The table sets `requested_at` to `2026-12-05` in each row.
+  The table sets a newer row date to `2026-12-07` in each row.
+  `next routine run date` denotes the FR-6 scheduled date.
+
+  | Case | Requested key and routed route providers | Catalog premise | Evidence rows | State | date or reason |
+  | --- | --- | --- | --- | --- | --- |
+  | R-T3-1 (adversarial F7) | requested `unrouted`; routed keys: `control` on `opencode-go` only | no catalog entry for `unrouted` | counted row key `unrouted`, matching effort and role, date `2026-12-07` | `skipped` | `unknown model key` |
+  | R-T3-2 | requested `sibling`; routed keys: `family-a/sibling` on `opencode-go` only | no catalog entry for `sibling` | counted row key `family-a/sibling`, matching effort and role, date `2026-12-07` | `skipped` | `unknown model key` |
+  | R-T3-3 | requested `opencode-go/family-a/sibling`; routed keys: `family-a/sibling` on `opencode-go` | no catalog entry for the requested key | counted row key `family-a/sibling`, matching effort and role, date `2026-12-07` | `skipped` | `unknown model key` |
+  | R-T3-4 (A-F13) | requested `family-b/sibling`; routed: `family-a/sibling` on `opencode-go`, `family-b/sibling` on `claude-agent` | no catalog entry for `family-b/sibling` | no counted matching row | `skipped` | `no batch path for this provider` |
+  | R-T3-5 (A-F13 inverse) | requested `family-b/sibling`; routed: `family-a/sibling` on `claude-agent` first, `family-b/sibling` on `opencode-go` second | catalog in order: `family-a/sibling` with `go` false, then `family-b/sibling` with `go` true | no counted matching row | `scheduled` | next routine run date |
+  | R-T3-6 (B-F4) | requested `family-b/sibling`; routed: `family-b/sibling` on `claude-agent` only | no catalog entry for `family-b/sibling` | no counted matching row; row route `opencode-go/family-b/sibling#high` held | `scheduled` | next routine run date |
+  | R-T3-7 | requested `family-b/sibling`; routed: `family-b/sibling` on `claude-agent` only | catalog entry `family-b/sibling` with `go` true | no counted matching row | `scheduled` | next routine run date |
+  | R-T3-8 | requested `family-b/sibling`; routed: `family-b/sibling` on `claude-agent` only | catalog entry `other/family-b/sibling` with `go` true only | no counted matching row | `skipped` | `no batch path for this provider` |
+  | R-T3-9 | requested `family-a/sibling`; routed: `family-a/sibling` on `opencode-go` | no catalog entry needed | counted row key `family-a/sibling`, matching effort and role, date `2026-12-07` | `scored` | `2026-12-07` |
+  | R-T3-10 | requested `family-b/sibling`; routed: `family-b/sibling` on `opencode-go` | no catalog entry needed | no row with a newer date for that key, effort and role | `scheduled` | next routine run date |
+  | R-T3-11 (FR-22 R-S5-4) | requested `family-b/sibling`; routed: `family-b/sibling` on `opencode-go`, `family-a/sibling` on `opencode-go` | no catalog entry needed | counted row key `family-a/sibling` only, date `2026-12-07` | `scheduled` | next routine run date |
+  | R-T3-12 (FR-22 R-S5-2, R-S5-3, R-S5-7, R-S5-8) | requested `family-a/sibling`; routed with a batch path for that key | no catalog entry needed | row for that key fails count, date, effort or role in turn | `scheduled` | next routine run date |
+
+  FR-22 R-S5-1 to R-S5-8 keep their cells under this rule.
+  R-T3-9 to R-T3-12 restate the FR-22 cells in this table.
+  R-T3-1 to R-T3-8 add the unrouted and batch-path cells.
+  B-F4 keeps its meaning in R-T3-6.
+  B-F4 covers a same-key historical `opencode-go` route only.
+  B-F4 covers a different sibling key in no row.
+
+- **T4 usage wrong-type cells (A-F14).** The FR-22 S1 table gains
+  the object and list rows in the next table.
+  The rule applies to each usage field in turn.
+  The fields are `input`, `output`, `cacheRead` and `cacheWrite`.
+  A wrong-type token is a missing token per FR-22 S2.
+  A wrong-type token publishes null for that field.
+  A wrong-type token gives `counted: false` on a premise row.
+  Only numeric kinds take `invalid usage` or a non-finite reason.
+  A finite integer at 0 or more publishes its value.
+  A negative integer or a finite float takes `invalid usage`.
+  NaN or Infinity takes `non-finite usage.<field>`.
+  Each other kind takes `missing usage`.
+  The other kinds are null, string and boolean values.
+  The other kinds are object and list values.
+  The other kinds are a missing key in the `usage` object.
+  A boolean is a wrong type in this rule.
+  A boolean never counts as an integer in this rule.
+
+  | Value kind for one usage field | Published token for that field | Reason when that field is the first defect | counted effect |
+  | --- | --- | --- | --- |
+  | Object, for example `{}` or `{"x": 1}` | null | `missing usage` | false |
+  | List, for example `[]` or `[12]` | null | `missing usage` | false |
+
+  The next table holds two combination rows for the same loop.
+
+  | Defective usage fields, in field order | Reason | counted | Published tokens |
+  | --- | --- | --- | --- |
+  | `input` object; `output` NaN; other fields valid | `missing usage` | false | `input` null; `output` null; valid fields keep values |
+  | `cacheWrite` list; other fields valid | `missing usage` | false | `cache_write` null; valid fields keep values |
+
+  Red loops each field over the object and list kinds.
+  Red takes each expected value from the T4 tables.
+  FR-23 inserts the two kind rows into the FR-22 S1 table.
+  The inserted rows hold the values in the first T4 table.
+
+- **Revision.** The revision rises by 1 to 10 on a publish.
+  No publish holds on the exit 3 path in FR-12.
+  The live file at `fa7a630` is revision 9.
+  Revision 9 stays published on the exit 3 path.
+  No schema number changes on a publish.
+  No field gets removed or renamed on a publish.
+- **Acceptance facts.** Green runs the hardened exporter on
+  the live inputs.
+  Green reports exit 3 with no revision on that path.
+  Green reports each changed row on a publish path.
+  Each changed row names its T1 to T4 cause.
+  Each row changed by new live data states that cause.
+  A live row change in no T1 to T4 class states its cause.
+  Green reports rows by role type and area for the
+  published revision.
+  Green reports counted, real effort, `default`, unrecorded
+  and dated rows in that report.
+  Green reports requests by state in that report.
 - **No model, no network.** Part A still runs no model and makes
   no network call.
 
