@@ -878,7 +878,7 @@ Escalations:
     high review; hy4-flash-free high review). Each has canonical_id
     null, because the routes do not resolve to one id.
 
-## Phase 1f: Evidence file revision 8 (tests repeats)
+## Phase 1f: Evidence file revision 9 (tests repeats)
 
 - [ ] 1.32 Write FR-18 after revision 6 publishes. Orchestrator
   decision 2026-12-08 (default; the PM can reverse it). Scope:
@@ -1130,11 +1130,124 @@ Finding dispositions:
     from Phase 1g. The old log lacks the Agent Result Block template.
     The new log holds the full template.
 
+## Phase 1i: Part A fix round 3 (review findings at bc76629)
+
+Revision 8 adds the FR-20 rules.
+It publishes before the re-run reviews of Phase 1b.
+The Part A reviews at `bc76629` failed in part.
+Review A failed on F6.
+Review A records F9 as a nit.
+Review B passed at `bc76629` with no findings.
+Review C failed on F-C11 and F-C12.
+Review C records F-C10 as a nit.
+The review artifacts sit under
+`measure/runs/bench_evidence_20261207/review-*-bc76629.*`.
+
+Finding dispositions:
+
+- F6 [Blocker] review-a: FIX (merged row identity and effort
+  from all runs, FR-20).
+- F9 [Nit] review-a: FIX (one Red case for the aggregate guard
+  in task 1.41).
+- F-C11 [Blocker] review-c: FIX (named path required table,
+  FR-20).
+- F-C12 [Blocker] review-c: FIX (non-finite malformed values
+  and the serializer backstop, FR-20).
+- F-C10 [Nit] review-c: FIX (record only; task 1.44 gives the
+  log rule; old logs keep their text).
+
+- [ ] 1.41 Red: Extend `harness/tests/meta/evidence-file.test.ts`
+  with the FR-20 cases and fixtures. Owner role: mid-red.
+  The plain-route case uses a `tracks-two-arms.json` copy.
+  The copy holds no route suffix.
+  The previous file marks the arm-b run withdrawn.
+  The fixture records for both runs give `default`.
+  The exporter emits one row with effort `default`.
+  The row is `counted: true` with `n` 1.
+  Worst and median hold the live arm values.
+  The run list holds the arm-b run with state `withdrawn`.
+  A control case withdraws the runs by old suite revision.
+  The control gives the same one-row result.
+  A case gives two giving efforts across all runs.
+  The case pins `mixed run effort` on one row.
+  The guard case uses a `tracks-two-arms.json` copy.
+  Both totals arrays in that copy hold only null.
+  The row gets `counted: false` with reason `missing score`.
+  The named-absent cases cover `--outcomes-db`,
+  `BENCH_EVIDENCE_OUTCOMES_DB`, `--catalog`, `--run-check` and
+  `--runs-dir`.
+  Each case gives exit 2 and keeps the sentinel bytes.
+  The outcomes case uses a previous file with outcome rows.
+  The default-absent cases keep their present results.
+  The absent default request file gives `requests` `[]`.
+  The unnamed catalog path gives no catalog.
+  The absent default run_check database gives no filter key.
+  The absent default outcomes database gives no new rows.
+  Spot cases pin the directory, empty, invalid, wrong
+  top-level and null nested cells of the FR-20 table.
+  The non-finite cases cover each row of the FR-20 numeric
+  fields table.
+  A complete review route holds three passes with score `NaN`.
+  A second case holds score `1e309` on the same route shape.
+  Each row gets `counted: false`.
+  The reason reads `pass <n> non-finite score`.
+  Each output parses as strict JSON.
+  The cases pin revision 8 over a previous revision 7 file.
+  Changed cases in this task: EV-10, EV-43g and EV-53 give
+  exit 2 for a named absent catalog or run_check path.
+  EV-3 keeps the missing previous pin unchanged.
+- [ ] 1.42 Red: Run the gate test file through `heavy-run.sh`,
+  one file at a time. Save the logs under
+  `measure/runs/bench_evidence_20261207/`. Record the exit
+  code and the failing case names in this task.
+  Owner role: mid-red.
+- [ ] 1.43 Green: Implement FR-20 in `harness/export-evidence.py`.
+  Publish revision 8 from a clean detached worktree of the
+  Green base.
+  Use an explicit `--bench-commit` flag.
+  Use `--runs-dir` at the real runs folder.
+  Use `--outcomes-db` at the real `outcomes.sqlite`.
+  The path is `~/.local/state/ra-quota/outcomes.sqlite`.
+  Use `--requests` at the real request file.
+  The path is `/home/daniebo/Desktop/advantage-pr/measure/reports/bench-requests.json`.
+  Run the leak check (`harness/model-guide/leak-check.ts`) over
+  the candidate.
+  Commit the exporter as soon as the gate file passes.
+  Commit the evidence file in its own commit after that commit.
+  Make exactly one evidence-file commit for revision 8.
+  Do not push anything.
+  Owner role: jr-green.
+- [ ] 1.44 Green: Run the gate commands from the Test commands
+  section through `heavy-run.sh`. Save the logs under
+  `measure/runs/bench_evidence_20261207/`.
+  Record the exit codes in this task. Owner role: jr-green.
+  Record the FR-20 acceptance facts from the committed file.
+  Every row equals revision 7 apart from `revision`,
+  `published_at` and `bench_commit`.
+  List each row changed by new live data with its cause.
+  Report rows by role type and area.
+  Report counted rows the same way.
+  Report real effort in the allowed set the same way.
+  Report `default`, unrecorded and dated rows the same way.
+  Report requests answered by state (`scored`, `scheduled`,
+  `skipped`).
+  Write a proper Green role log in this task.
+  The log name is `green-<sha>.log` under the runs folder.
+  The log holds the exact `MEASURE_AGENT_RESULT` template.
+  The status word is `complete`, `blocked` or `partial`.
+  No other status word stands in that log.
+  The log holds role, status, track and phase fields.
+  The log holds commits and tests_run fields.
+  The log holds files_changed and plan_updates fields.
+  The log holds known_failures and handoff fields.
+  The log ends with the whole line
+  `END_MEASURE_AGENT_RESULT`.
+
 ## Phase 1b: Part A reviews, acceptance and publication (Part A, due 2026-12-09)
 
-Tasks 1.10 to 1.14 re-run on the HEAD after task 1.40, not to
-9255df7. Task 1.7p pushes the last revision (revision 8 if step 3
-in Phase 1f runs, else revision 7).
+Tasks 1.10 to 1.14 re-run on the HEAD after task 1.44, not to
+9255df7. Task 1.7p pushes the last revision (revision 9 if step 3
+in Phase 1f runs, else revision 8).
 
 - [ ] 1.10 Review A. Check the file shape, row identity, the count rule,
   and the batch rows against spec FR-1 to FR-3. Owner role: review-a.
@@ -1152,8 +1265,8 @@ in Phase 1f runs, else revision 7).
   A, due 2026-12-09)" against the spec and the plan. Run the three gate
   commands from the Test commands section. Owner role: phase-acceptance.
 - [ ] 1.7p Publish. Push local `main` with the last revision
-  `docs/assets/data/evidence.json` (revision 8 if step 3 in
-  Phase 1f runs, else revision 7) after tasks 1.10 to 1.14 pass. Owner:
+  `docs/assets/data/evidence.json` (revision 9 if step 3 in
+  Phase 1f runs, else revision 8) after tasks 1.10 to 1.14 pass. Owner:
   orchestrator through a one-off coder session with the PM card as
   authorization. Record the pushed range and `git rev-parse origin/main`.
 - [ ] 1.15 Report to the PM tools session: the part A commit id on `main`

@@ -1293,6 +1293,210 @@ The spec fixes each one before its own review.
 - **No model, no network.** Part A still runs no model and makes
   no network call.
 
+### FR-20 — Revision 8: Part A fix round 3 (review findings at bc76629)
+
+- **Authority.** Reviews A and C at `bc76629` failed Part A.
+  Review B passed at `bc76629` with no findings.
+  This requirement publishes revision 8.
+- **Authority (findings).** Review A holds F6 and F9.
+  F6 stays partly open after FR-19.
+  Review C holds F-C11, F-C12 and F-C10.
+  FR-20 fixes the three blockers.
+  FR-20 records the two nits in the plan.
+  FR-18 stays reserved for the tests-repeats requirement.
+- **Merged row identity (A-F6).** The identity of a merged row
+  comes from its source entries.
+  The identity holds model key, canonical id, effort, role type,
+  area and suite.
+  The identity comes from all runs of the source entries.
+  Withdrawn runs take part in the identity.
+  A withdrawn mark changes the state of its run only.
+  The mark removes the run from `n`, `worst`, `median`,
+  `evidence_date` and the floor.
+  The mark never changes the effort of the row.
+  The mark never splits the row.
+  Each withdrawn run stays in the run list with state `withdrawn`.
+- **Effort from all runs (A-F6).** The exporter collects giving
+  efforts from all runs of the row.
+  Live state takes no part in that collection.
+  One giving effort gives the row effort.
+  Two giving efforts give `counted: false` with reason
+  `mixed run effort`.
+  The record wins over the route suffix per FR-14.
+  With no giving run, a named suffix gives the row effort.
+  With no giving run and no named suffix, the row effort is
+  `unrecorded`.
+  `unrecorded` therefore needs no giving run and no named suffix.
+  This requirement supersedes the non-withdrawn-runs clause in
+  the FR-14 batch row effort rule.
+
+  | Effort case | Sticky mark withdraws a run | Old suite revision withdraws runs |
+  | --- | --- | --- |
+  | Runs give one named effort | One row with that effort | One row with that effort |
+  | Runs give `default` only | One row with effort `default` | One row with effort `default` |
+  | No run gives an effort; route suffix is named | One row with the suffix effort | One row with the suffix effort |
+  | No run gives an effort; route has no named suffix | One row with effort `unrecorded` | One row with effort `unrecorded` |
+  | Runs give two efforts, live or withdrawn | One row, `mixed run effort` | One row, `mixed run effort` |
+  | Every run is withdrawn | One row, `all runs withdrawn` | One row, `all runs withdrawn` |
+
+- **Review rows.** Review effort keeps the FR-14 route rule.
+  The review builder reads no launch record.
+  A sticky withdrawn pass leaves `n`, `worst`, `median`,
+  `evidence_date` and the floor per FR-17.
+  A withdrawn pass never splits a review row.
+  Old suite revision withdrawal does not apply to review rows.
+- **Reproducer (A-F6).** The live `tracks.json` plus the
+  revision-7 row for `opencode-go/kimi-k2.7-code` tests gives
+  the case.
+  The previous row marks the arm-b run withdrawn.
+  The route holds no suffix.
+  The exporter emits one row for that model, role type and suite.
+  The row effort is `default`.
+  The row is `counted: true`.
+  `n` is 1.
+  Worst and median hold the live arm values.
+  The run list holds the withdrawn arm-b run with state
+  `withdrawn`.
+  The same result holds for a `tracks-two-arms.json` copy with
+  no route suffix.
+  The fixture records for both runs give `default` in that copy.
+- **Named paths are required (C-F11).** A flag or an env seam
+  names a path.
+  A named path that is absent is a failed read.
+  A named path that is not a regular file is a failed read.
+  A named runs folder that is not a directory is a failed read.
+  A named empty file is a failed read.
+  A named path with invalid content for its type is a failed
+  read.
+  A failed read gives exit 2.
+  Nothing publishes after a failed read.
+  The last good file stays unchanged.
+- **Default paths (C-F11).** Only an unnamed default path can
+  mean no input.
+  An absent default request file gives `"requests": []`.
+  An absent default outcomes database gives no new rows.
+  An absent default run_check database gives no filter and no
+  filter key.
+  An absent catalog is allowed only with no named catalog path.
+  A named catalog path that is absent is a failed read.
+  These defaults keep the FR-2, FR-4 and FR-6 results for
+  unnamed paths only.
+
+  `2` means a failed read with exit 2. A named cell gives that
+  result for a flag path and for an env seam path. The requests
+  row covers the named seam and the unnamed default path.
+
+  | Source and seam | Absent | Directory or not a regular file | Empty file | Invalid content | Wrong top-level type | Null nested envelope |
+  | --- | --- | --- | --- | --- | --- | --- |
+  | `benchmark.json` (`--benchmark`) | `2`, named or default | `2` | `2` | `2` | `2` | `2` (`models` null or not a list) |
+  | `tracks.json` (`--tracks`) | `2`, named or default | `2` | `2` | `2` | `2` | `2` (`tracks`, suite, or `models` null or wrong type) |
+  | `review.json` (`--review`) | `2`, named or default | `2` | `2` | `2` | `2` | `2` (`routes` null or not a list) |
+  | `real-work.json` (`--real-work`) | `2`, named or default | `2` | `2` | `2` | `2` | `2` (`producer` or `checker` null or not a list) |
+  | routes (`--routes`) | `2`, named or default | `2` | `2` | `2` | `2` | `2` (`allowedRoutes` null or not a list) |
+  | catalog (`--catalog`) | `2` if named; no catalog if unnamed | `2` | `2` | `2` | `2` | `2` (`data` null or not a list) |
+  | requests (`--requests`; default path) | `2` if named; `requests` `[]` if the default path is absent | `2` | `2` | `2` | `2` | `2` (`generated_at` or `requests` null or wrong type) |
+  | runs folder (`--runs-dir`) | `2` if named; no run records if the default path is absent | `2` if not a directory; publication if a directory | `2` for a file; publication for an empty directory | Publication per run record | Publication per run record | Publication per run record |
+  | outcomes database (`--outcomes-db`) | `2` if named; no new rows if the default path is absent | `2` | `2` | `2` | not applicable | not applicable |
+  | run_check database (`--run-check`) | `2` if named; no filter if the default path is absent | `2` | `2` | `2` | not applicable | not applicable |
+
+- **Changed cells (C-F11).** Four absent cells change from
+  publication to exit 2.
+  The cells are catalog, outcomes database, run_check database
+  and runs folder with a named absent path.
+  A named runs-folder path that is a regular file also changes
+  to exit 2.
+  The bc76629 code reaches publication in each changed cell.
+  This requirement supersedes the FR-12 sentence that allows a
+  named missing catalog file.
+- **Database and nested notes (C-F11).** SQLite sources hold no
+  JSON envelope.
+  A missing `runs` or `run_check` table is a failed read.
+  A missing required column is a failed read.
+  The required run_check columns are `run_id`, `state` and
+  `left_pick`.
+  `ran_on` stays optional in the reader as today.
+  An absent suite key in `tracks.json` stays skipped per FR-17
+  and FR-19.
+  A present suite with a null or non-object value is a failed
+  read per FR-19.
+  Missing or unreadable records inside a present runs folder
+  keep the FR-13 result.
+  Each such run gets date null and no effort.
+- **Paths outside the table (C-F11).** Paths outside this table
+  keep their present rules.
+  `--out` already needs a path per FR-12.
+  An absent `--previous` path still gives no previous document.
+  `--outcomes-input` opens only on the FR-4 filtered path per
+  FR-12.
+- **Reproducer (C-F11).** A missing path in `--outcomes-db` or
+  `BENCH_EVIDENCE_OUTCOMES_DB` gives exit 2.
+  The previous file holds 42 outcome rows in the reproducer.
+  The last file stays byte-identical after that run.
+- **Non-finite numbers (C-F12).** Python JSON reading accepts
+  `NaN`, `Infinity` and `-Infinity`.
+  JSON text `1e309` also reads as infinity in Python.
+  A non-finite numeric field of a source entry is a malformed
+  value.
+  The row gets `counted: false`.
+  The reason names the field as `non-finite <field>`.
+  The published value of that field is null where the field
+  publishes directly.
+  No document contains `NaN` or `Infinity`.
+
+  | Source entry | Numeric fields | Reason and published result |
+  | --- | --- | --- |
+  | `benchmark.json` model | `score.total` | `non-finite score.total`; `counted: false` |
+  | `benchmark.json` model | `usage.input`, `usage.output`, `usage.cacheRead`, `usage.cacheWrite` | `non-finite usage.<field>`; that token value is null |
+  | `benchmark.json` model | `repeats.totals` run scores | `non-finite score`; run score is null |
+  | `tracks.json` model | `total` | `non-finite total`; `counted: false` |
+  | `tracks.json` model | `repeats.totals` run scores | `non-finite score`; run score is null |
+  | `benchmark.json` and `tracks.json` models | `repeats.n` | `non-finite repeats.n`; `counted: false` |
+  | `benchmark.json` and `tracks.json` models | `repeats.median`, `repeats.worst` | `non-finite repeats.median` or `non-finite repeats.worst`; `counted: false` |
+  | `review.json` counted pass | `score` | `pass <n> non-finite score`; run score is null |
+  | `review.json` counted pass | `blocker_recall`, `false_claims` | `pass <n> non-finite <field>`; run value is null |
+  | `real-work.json` producer | `tasks`, `accepted`, `pass`, `fail`, `error`, `escapes`, `runs` | `non-finite <field>`; `counted: false`; the published count is null |
+  | `real-work.json` producer | `first_round.value`, `mean_rework` | `non-finite <field>`; `counted: false`; the derived value is null |
+  | `real-work.json` checker | `runs`, `pass`, `fail`, `error`, `escapes` | `non-finite <field>`; `counted: false`; the published count is null |
+  | `real-work.json` checker | `pass_rate.value` | `non-finite pass_rate.value`; `counted: false` |
+  | outcomes database | `decided`, `pass`, `fail`, `pass_rate` | No copied numeric field; computed values stay finite |
+
+- **Non-finite precedence (C-F12).** A missing or null field
+  keeps its FR-17 reason.
+  A non-finite field takes the non-finite reason for that field.
+  One row takes the first defect in the FR-17 field order.
+  Worst and median cover finite live scores only.
+  Worst and median are null when no finite live score remains.
+- **Serializer backstop (C-F12).** The publication serializer
+  uses `allow_nan` false.
+  A serialization violation is a failed read.
+  The exporter exits 2 and publishes nothing for that violation.
+  The last good file stays unchanged.
+- **Reproducers (C-F12).** A complete review route holds three
+  passes with score `NaN` in one case.
+  The same route holds score `1e309` in the second case.
+  Each row is `counted: false` with reason
+  `pass <n> non-finite score`.
+  The output document parses as strict JSON.
+- **Aggregate guard (A-F9).** The FR-19 guard stays in force.
+  A counted row with null `n`, `worst` or `median` gets
+  `counted: false`.
+  The reason is `missing score`.
+- **Revision.** The revision rises by 1 to 8.
+  No schema number changes.
+  The tests-repeats revision moves to 9.
+- **Acceptance facts.** Green compares every row of revision 8
+  with revision 7.
+  Each row equals revision 7 apart from revision,
+  `published_at` and `bench_commit`.
+  A row changed by new live data lists its cause in the Green
+  report.
+  Green reports rows by role type and area.
+  Green reports counted, real effort in the allowed set,
+  `default`, unrecorded and dated rows.
+  Green reports requests by state.
+- **No model, no network.** Part A still runs no model and makes
+  no network call.
+
 ## Functional Requirements — Part B (standing routine)
 
 ### FR-9 — The routine text and its followers
