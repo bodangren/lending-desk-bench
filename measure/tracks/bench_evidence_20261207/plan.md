@@ -506,7 +506,7 @@ of Phase 1b.
   with a withdrawn mark on run `prov/fr16-wd#high#pass2`. The
   eta-7 pass 6 fixture carries `blocker_recall` 0.8 and
   `false_claims` 0. The JSON fixture count label is now 64.
-- [~] 1.29 Red: Run the gate test file (stays `[~]` until Green starts)
+- [x] 1.29 `24928d4` Red: Run the gate test file (stays `[~]` until Green starts)
   through `heavy-run.sh`, one file at a time. Save the logs under
   `measure/runs/bench_evidence_20261207/`. Record the exit code and
   the failing case names in this task. Owner role: mid-red. Evidence:
@@ -516,7 +516,16 @@ of Phase 1b.
   value, a floor reason, a missing-field reason, or a run list. No
   case fails on a fixture fault or a syntax fault. Log:
   measure/runs/bench_evidence_20261207/red-p1e-evidence-file.log.
-- [ ] 1.30 Green: Implement FR-16 in `harness/export-evidence.py`.
+  - Red retry r2 record. Green found a contradiction in the committed
+    Red test: EV-23 required every counted `beta-2` row to have effort
+    `default`, but EV-25, EV-138 and EV-139 require the review row
+    `opencode-go/beta-2#low` to count at the floor of 3. A `python3 -I`
+    check of `derive_route("opencode-go/beta-2#low")` returned
+    `('beta-2', 'low')`, so the literal was correct. Green returned
+    blocked and asked for a Mid Red retry. Commit d7a1387 fixed the
+    EV-23 filter (batch, role build, counted true). It is a Mid Red
+    retry, owned by the Red role. Run log d1b562c, role log 61b6f91.
+- [x] 1.30 `4231ddb` Green: Implement FR-16 in `harness/export-evidence.py`.
   Publish revision 5 from a clean detached worktree of the Green base
   with an explicit `--bench-commit`, `--runs-dir` at the real runs
   folder and `--outcomes-db` at the real `outcomes.sqlite`
@@ -524,12 +533,113 @@ of Phase 1b.
   (`harness/model-guide/leak-check.ts`) over the candidate. Commit
   the exporter and the revision-5 file in one commit on local `main`.
   Do not push. Owner role: jr-green.
-- [ ] 1.31 Green: Run the gate commands from the Test commands section
+  Evidence: 4231ddb (exporter plus revision-5 evidence file in one
+  commit on local `main`; pushed nothing). The exporter now holds
+  `REVIEW_MIN_COUNT = 3`. A review pass counts when its state is
+  `complete` or `provisional`. Each review run carries `pass_state`.
+  The floor reason is `fewer than 3 counted passes`. A route with an
+  empty `passes` list keeps `no evidence`. A non-complete route keeps
+  `route state is not complete`. Real-work rows keep `MIN_COUNT = 5`.
+  The export ran in a clean detached worktree of 61b6f91 with a
+  throwaway exporter commit (the worktree was removed afterwards).
+  It used `--bench-commit 61b6f91853b73ab5811a312f3194427b2b001e81`
+  (recorded value), `--previous` the committed revision-4 file,
+  `--runs-dir` at the real runs folder and `--outcomes-db` at the real
+  `outcomes.sqlite`, with the live run_check database. Exit 0. Stderr
+  tally: route_shape=1045 left_pick=1 ran_on_differs=0
+  role_no_row=1322 (log: green-p1e-export.log). The leak check
+  (`harness/model-guide/leak-check.ts`, `--repo` the main checkout,
+  file staged) exited 0. The candidate holds none of "notes", "plan",
+  "directory", "session_id", "task_tag", "ended_at", "/home/",
+  "/Users/", "private", "substitution", "ra-quota pick" and
+  "PM override". The gate file exits 0 (98 passed, 0 failed).
+  - Diff against revision 4 (`python3 -I`). Both files hold 247 rows.
+    The top-level fields that changed are `revision` (4 to 5),
+    `published_at` and `bench_commit` (d0aa405 to 61b6f91). Eight rows
+    differ. Seven are review batch rows: six now count (route state
+    `complete`, 3 passes) and `deepseek-v4.1-flash` (`incomplete`, 1
+    provisional pass) stays uncounted but gains `n` 1 and the date
+    2026-11-22. One row differs outside the batch review rows: the
+    real-work review row `deepseek-v4.1-flash` `high` has
+    `model.family` `DeepSeek Flash` where revision 4 held null. This is
+    an environment change, not an exporter change: the revision-4
+    exporter (61b6f91) run in the same worktree gives the same family.
+    The live `~/.config/ra-quota/routes.json` changed at 19:32 after
+    the revision-4 export. Every other row is identical.
+  - Deviation (route change). The first Green route
+    (opencode-go/muse-spark-1.3-contributor#high, ra-quota run 8974)
+    hit a workspace usage limit before any edit. ra-quota run 8975
+    chose claude-agent/sonnet#high. The pick excluded muse, tinsel and
+    deepseek. The Red model of this phase was
+    opencode/tinsel-alpha-free, a different family. This route made
+    the code change and spawned no coder.
+
+- [x] 1.31 `4231ddb` Green: Run the gate commands from the Test commands section
   through `heavy-run.sh`. Save the logs under
   `measure/runs/bench_evidence_20261207/`. Record the exit codes in
   this task. Record the FR-16 acceptance facts from the committed
   file (counted and dated rows for `review` and `record`, pass-state
   counts). Owner role: jr-green.
+  Evidence: the gates ran on 4231ddb with TMPDIR=/tmp/pg-green through
+  `heavy-run.sh`, one at a time, with the exit code of each command
+  captured by `echo $?` in the same shell. Logs: green-p1e-evidence-file.log,
+  green-p1e-meta-logic.log, green-p1e-meta-logic-track-change.log,
+  green-p1e-schedule.log.
+  - Gate exit codes. Gate file: exit 0, 98 passed, 0 failed.
+    `npm run test:meta:logic`: exit 1, 1310 passed, 1 failed (1311
+    total). `BENCH_TRACK=change npm run test:meta:logic`: exit 1, 1310
+    passed, 1 failed. `BENCH_META=1 npx vitest run schedule-tests
+    --maxWorkers=1`: exit 1, 286 passed, 19 failed (305 total).
+  - Failure names. The one meta-logic failure is the known unrelated
+    go_catalog RA-24 case (tests/meta/go-catalog-run-wiring.test.ts,
+    served-file seam absent). The 19 schedule failures equal the 19
+    known reds (H5, H6, H7, L1 to L5, N1, N3, N4, N5, N7, N9, N14,
+    6.4.2, 6.4.11, 6.4.14, the FR-7 host-isolation case). None comes
+    from this track. No gate except the gate file is fully green.
+  - FR-16 acceptance facts, committed file, revision 5, 247 rows (171
+    batch, 76 real_work). Columns: total, counted, with real effort
+    (not `default`, not `unrecorded`), `default`, `unrecorded`, dated.
+    Review batch rows: 20, 6, 4, 0, 16, 7. Record batch rows: 25, 0, 0,
+    0, 25, 0. Review batch rows hold 8 rows with the review suite and
+    12 rows with `suite` null and reason `no evidence`. All 25 record
+    batch rows hold `no evidence` and no date. The record reason text
+    stays `no evidence`.
+  - Review batch rows now counted (route, passes, evidence_date).
+    claude-agent/sonnet#high, 3, 2026-11-27.
+    openai/gpt-6.2-sol#high, 3, 2026-11-25.
+    opencode-go/hy4-flash-free#high, 3, 2026-11-25.
+    minimax-cn-coding-plan/MiniMax-M3.1-Flash, 3, 2026-11-25.
+    opencode-go/muse-spark-1.3-contributor#high, 3, 2026-11-27.
+    opencode-go/hungerg-free, 3, 2026-11-27.
+  - Uncounted review batch rows with passes. deepseek-v4.1-flash
+    (`opencode-go/deepseek-v4.1-flash`): 1 pass, reason `route state is
+    not complete`, date 2026-11-22. mimo-v2.6-flash
+    (`opencode-go/mimo-v2.6-flash`): 0 passes, reason `route state is
+    not complete`, no date. The other 12 review batch rows hold `no
+    evidence` with no date.
+  - Pass states of review runs: 19 runs, 18 `provisional` and 1
+    `complete`. The 6 counted rows hold 18 runs: 17 `provisional` and
+    1 `complete` (the `complete` pass belongs to hy4-flash-free#high).
+    The 19th run is the deepseek-v4.1-flash provisional pass.
+  - Counts over all rows by role type: total, counted, real effort,
+    `default`, `unrecorded`, dated.
+    tests 41, 21, 3, 18, 20, 21. review 49, 32, 27, 6, 16, 36.
+    record 29, 4, 2, 2, 25, 4. strategy 28, 3, 3, 0, 25, 3.
+    build 60, 37, 1, 39, 20, 42. acceptance 40, 13, 13, 3, 24, 26.
+    All rows: 247, 110, 49, 68, 130, 132.
+  - Counts by role type and area (batch / real_work), same columns.
+    tests batch 36, 16, 0, 16, 20, 16; real_work 5, 5, 3, 2, 0, 5.
+    review batch 20, 6, 4, 0, 16, 7; real_work 29, 26, 23, 6, 0, 29.
+    record batch 25, 0, 0, 0, 25, 0; real_work 4, 4, 2, 2, 0, 4.
+    strategy batch 25, 0, 0, 0, 25, 0; real_work 3, 3, 3, 0, 0, 3.
+    build batch 51, 33, 0, 33, 18, 33; real_work 9, 4, 1, 6, 2, 9.
+    acceptance batch 14, 0, 0, 0, 14, 0; real_work 26, 13, 13, 3, 10, 26.
+    Change against revision 4: review counted 26 to 32 (+6) and review
+    dated 30 to 36 (+6 from the 7 changed batch rows, one of which
+    already held a date). No other role type changes.
+  - Red retry record. Commit d7a1387 (Mid Red retry r2, owner Red
+    role). See task 1.29.
+  - Phase 1c checkpoint: owed, handoff line only.
 
 ## Phase 1f: Evidence file revision 6 (tests repeats): planned, spec after steps 1 and 2
 
