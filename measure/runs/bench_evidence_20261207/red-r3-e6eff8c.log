@@ -1,0 +1,38 @@
+Mid Red retry r3 role log for bench_evidence_20261207 Phase 1g.
+The phase heading is "Phase 1g: Part A fix round 1 (review findings at b9907f1)".
+HEAD at start was ec26fc2 with the PM correction in spec and plan.
+The tree was clean at start apart from untracked .opencode/, harness/harness/ and harness/wt.txt paths.
+Those paths are unrelated user work and stayed untouched.
+The PM correction removes the missing-tasks rule from FR-17.
+Outcome rows count by the FR-15 count rule now.
+An outcome row has no tasks field by design.
+The bench order rule for build real-work rows stays.
+EV-123 now pins counted true with no reason on a tests outcome row.
+EV-127 now pins counted true with no reason on tests and record outcome rows.
+EV-128 now pins the single variant reason on the max record row.
+EV-128 now pins counted true with no reason on the in-set tests row.
+EV-145 keeps the order-rule half unchanged.
+EV-145 now pins counted true and no tasks field on tests and record outcome rows.
+EV-145 keeps counted true on review and strategy outcome rows.
+No missing-tasks text remains in the test file or fixtures.
+EV-143 and EV-144 hold no missing-tasks pin.
+The Green WIP exporter still implements the removed rule.
+The gate run exited 1 with 4 failed and 105 passed cases.
+Each failure names the missing-tasks reason.
+No other case fails.
+The run log is measure/runs/bench_evidence_20261207/red-p1g-r3-evidence-file.log.
+No production file and no plan file was edited in this retry.
+MEASURE_AGENT_RESULT
+role: mid-red
+status: done
+track: bench_evidence_20261207
+phase: Phase 1g: Part A fix round 1 (review findings at b9907f1)
+baseline_sha: f7ea654fe8893e9e2d9ebad5c10c5dba7e3dc074
+role_base_sha: ec26fc27dc3feb890a382101426b3c2d66373916
+resulting_head: e6eff8ca5efebb375f3cf4a1a160bf024180318b (role log commit follows this file)
+commits: 4059a4a8ead0bd6cc736a2a56318951cfea9f8b7 test(bench_evidence): count tests and record outcome rows without a tasks field (PM correction); e6eff8ca5efebb375f3cf4a1a160bf024180318b measure(bench_evidence): record Phase 1g Red retry r3 run log; role log commit adds this file
+tests_run: TMPDIR=/tmp/pg-green heavy-run.sh -c "cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && BENCH_META=1 npx vitest run tests/meta/evidence-file.test.ts --maxWorkers=1"; exit 1; Tests 4 failed | 105 passed (109); log measure/runs/bench_evidence_20261207/red-p1g-r3-evidence-file.log
+files_changed: harness/tests/meta/evidence-file.test.ts; measure/runs/bench_evidence_20261207/red-p1g-r3-evidence-file.log; this role log
+known_failures: EV-123 (expected null reason, got missing tasks), EV-127 (expected null reason, got missing tasks), EV-128 (expected null reason, got missing tasks), EV-145 (expected null reason, got missing tasks); all other 105 cases pass on the Green WIP tree
+handoff: Green removes the missing-tasks block from harness/export-evidence.py (PICKER_TASK_ROLES outcome rule) and keeps the build order rule; EV-128 max reason is now pinned as the single variant outside effort set text; task 1.34 stays [~] until Green starts; this role edited no production code and no plan file
+END_MEASURE_AGENT_RESULT
