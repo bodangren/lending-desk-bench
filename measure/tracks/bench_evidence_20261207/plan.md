@@ -211,8 +211,8 @@ before the reviews of Phase 1b.
   force-add path. The scratch builder copies the fixture runs and
   `revisions.ts` into each scratch repo. The seam count label is now
   13. The fixture JSON count label is now 58.
-- [x] 1.17 `a2fb7df` Red: Run the gate test file through `heavy-run.sh`, one
-  file at a time. Save the logs under
+- [~] 1.17 `a2fb7df` Red: Run the gate test file (stays `[~]` until
+  Green starts) through `heavy-run.sh`, one file at a time. Save the logs under
   `measure/runs/bench_evidence_20261207/`. Record the exit code and
   the failing case names in this task. Owner role: mid-red. Evidence:
   a2fb7dfab7ce6dbc33cab77ef0915a14ad2714a8. Red exit code: 1. The
