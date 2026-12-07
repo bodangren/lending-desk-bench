@@ -1,0 +1,50 @@
+Mid Red role log for bench_evidence_20261207 Phase 1l.
+The phase heading is "Phase 1l: Part A final fix round (findings at fa7a630)".
+The role_base_sha at start was ddf9422f39034d0e40b2cac65ff92388224125d7.
+The phase_base_sha was ddf9422f39034d0e40b2cac65ff92388224125d7.
+HEAD matched the supplied base at role start.
+Dirty paths at start were .opencode/, harness/harness/ and harness/wt.txt.
+Those paths are unrelated user work. They stayed untouched.
+Commit c4e62ee adds cases EV-180 to EV-184 for FR-23.
+No fixture file changed in this role.
+No production file changed in this role.
+Each case builds scratch inputs only.
+No case opens a live file, a live database or the live runs folder.
+Each scratch uses a scratch HOME and isolated git config.
+No case runs a model. No case makes a network call.
+EV-180 loops over the 37 T1 rows in one data array.
+EV-181 loops over the 15 T2 rows in source order.
+EV-182 loops over the 12 T3 rows.
+R-T3-12 runs as count, date, effort and role subcases.
+EV-183 loops over each usage field and the object and list kinds.
+EV-183 adds both T4 combination rows.
+EV-184 pins revision 10 over the revision 9 fixture file.
+The R-T3-7 catalog holds the table entry in bare key form.
+It also holds the provider-qualified form.
+Each form carries go true.
+The full gate run exited with code 1.
+The summary is 4 failed, 138 passed, 142 total.
+EV-180, EV-181, EV-182 and EV-183 fail on the named FR-23 rows.
+EV-184 passes. All 137 earlier cases pass.
+No case fails on a fixture fault or a syntax fault.
+Plan task 1.54 carries commit c4e62ee on the first line.
+Plan task 1.55 stays [~] until Green starts task 1.56.
+Phase 1l holds exactly one [~] task at this HEAD.
+The gate log sits at measure/runs/bench_evidence_20261207/red-p1l-evidence-file.log.
+The log files sit under the runs ignore rule.
+Each log was added by an explicit force-add path.
+MEASURE_AGENT_RESULT
+role: mid-red
+status: complete
+track: bench_evidence_20261207
+phase: Phase 1l: Part A final fix round (findings at fa7a630)
+baseline_sha: ddf9422f39034d0e40b2cac65ff92388224125d7
+role_base_sha: ddf9422f39034d0e40b2cac65ff92388224125d7
+resulting_head: 53f132db9ed40b3cb910eea9bf6058827a8ac87d
+commits: c4e62eee5f2f2adfdd4321331cc43138bdb3c5e8 test(bench_evidence): add FR-23 T1 to T4 cases for Phase 1l; 53f132db9ed40b3cb910eea9bf6058827a8ac87d measure(bench_evidence): record Phase 1l Red evidence; on main; pushed nothing
+tests_run: TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && BENCH_META=1 npx vitest run tests/meta/evidence-file.test.ts --maxWorkers=1"; exit 1; Tests 4 failed | 138 passed (142); log measure/runs/bench_evidence_20261207/red-p1l-evidence-file.log
+files_changed: harness/tests/meta/evidence-file.test.ts; measure/tracks/bench_evidence_20261207/plan.md; measure/runs/bench_evidence_20261207/red-p1l-evidence-file.log; measure/runs/bench_evidence_20261207/red-c4e62ee.log
+plan_updates: task 1.54 is [x] with commit c4e62ee on the first line and the pin and failure lists per table; task 1.55 is [~] until Green starts and records exit code 1, the failing case names and the log path; Phase 1l holds exactly one [~] task
+known_failures: EV-180 fails on R-T1-2, R-T1-6 and R-T1-8 (sticky score kept from the first occurrence), R-T1-29 and R-T1-30 (two published runs for one pass id) and R-T1-35 and R-T1-36 (old revision on the losing occurrence wins); EV-181 fails on R-T2-1, R-T2-2, R-T2-4, R-T2-5, R-T2-9 and R-T2-10 (duplicate pass ids counted) and R-T2-11 and R-T2-12 (merged review aggregates not recomputed); EV-182 fails on R-T3-1 (row key alone makes the key known), R-T3-4 and R-T3-8 (last-segment batch path) and R-T3-5 (first catalog match short-circuits the routed Go path); EV-183 fails on all 18 rows with invalid usage in place of missing usage; the other 30 T1 rows, R-T2-3, R-T2-6, R-T2-7, R-T2-8, R-T2-13, R-T2-14, R-T2-15, R-T3-2, R-T3-3, R-T3-6, R-T3-7, R-T3-9, R-T3-10, R-T3-11, the four R-T3-12 subcases and EV-184 pass as pins; EV-62, EV-148, EV-170, EV-174 and EV-175 needed no expectation change
+handoff: Green owns task 1.56 (implement FR-23 in harness/export-evidence.py) and task 1.57; T1 selects the winner by the score rule before any state applies, with the sticky mark and the winner entry revision applied to the winner only; T2 dedupes review passes by pass id inside and across entries, the first counted-state occurrence wins, and one aggregate function sets n, worst, median, evidence_date and the floor after the merge; T3 compares full key strings in the scored, known-model and batch-path checks, the known check reads routed derived keys only, and a catalog entry gives a batch path on go true only under full string equality (R-T3-7 holds the entry in bare and provider-qualified id forms, each go true); T4 treats object and list usage values as missing usage in field order; no fixture file changed, so no fixture revision case needs a new previous file; untracked .opencode/, harness/harness/ and harness/wt.txt were preserved; nothing was pushed
+END_MEASURE_AGENT_RESULT
