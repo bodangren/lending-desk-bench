@@ -1,8 +1,8 @@
 {
   "schema": "bench-evidence/1",
-  "revision": 3,
-  "published_at": "2026-12-07T13:37:02Z",
-  "bench_commit": "985aa9cd013bcba984a4e22372f0b5ce5e19760b",
+  "revision": 4,
+  "published_at": "2026-12-07T14:56:31Z",
+  "bench_commit": "d0aa4056295b92e6f5090d24549f183a7818a0de",
   "suites": [
     {
       "id": "build",
@@ -2373,2131 +2373,6 @@
     },
     {
       "model": {
-        "key": "longcat-2.5",
-        "canonical_id": null,
-        "family": null
-      },
-      "effort": "unrecorded",
-      "role_type": "build",
-      "area": "batch",
-      "suite": {
-        "id": "build",
-        "revision": 2
-      },
-      "evidence_date": "2026-12-01",
-      "routes": [
-        "opencode-go/longcat-2.5"
-      ],
-      "counted": true,
-      "not_counted_reason": null,
-      "runs": [
-        {
-          "run_id": "a-longcat-2-5-2026w49-r1",
-          "date": "2026-12-01",
-          "score": 90.2,
-          "state": "counted",
-          "tokens": {
-            "input": 118027,
-            "output": 77215,
-            "cache_read": 4751104,
-            "cache_write": 0
-          }
-        },
-        {
-          "run_id": "a-longcat-2-5-2026w49-r2",
-          "date": "2026-12-01",
-          "score": 95.2,
-          "state": "counted",
-          "tokens": {
-            "input": 118027,
-            "output": 77215,
-            "cache_read": 4751104,
-            "cache_write": 0
-          }
-        },
-        {
-          "run_id": "a-longcat-2-5-2026w49-r3",
-          "date": "2026-12-01",
-          "score": 95.2,
-          "state": "counted",
-          "tokens": {
-            "input": 118027,
-            "output": 77215,
-            "cache_read": 4751104,
-            "cache_write": 0
-          }
-        }
-      ],
-      "n": 3,
-      "worst": 90.2,
-      "median": 95.2,
-      "tokens": {
-        "input": 118027,
-        "output": 77215,
-        "cache_read": 4751104,
-        "cache_write": 0
-      }
-    },
-    {
-      "model": {
-        "key": "qwen3.8-flash",
-        "canonical_id": null,
-        "family": null
-      },
-      "effort": "unrecorded",
-      "role_type": "build",
-      "area": "batch",
-      "suite": {
-        "id": "build",
-        "revision": 2
-      },
-      "evidence_date": "2026-11-16",
-      "routes": [
-        "opencode-go/qwen3.8-flash"
-      ],
-      "counted": true,
-      "not_counted_reason": null,
-      "runs": [
-        {
-          "run_id": "a-qwen3-8-flash-2026w47-r1",
-          "date": "2026-11-16",
-          "score": 94.8,
-          "state": "counted",
-          "tokens": {
-            "input": 831,
-            "output": 55874,
-            "cache_read": 2828415,
-            "cache_write": 81075
-          }
-        },
-        {
-          "run_id": "a-qwen3-8-flash-2026w47-r2",
-          "date": "2026-11-16",
-          "score": 95.2,
-          "state": "counted",
-          "tokens": {
-            "input": 831,
-            "output": 55874,
-            "cache_read": 2828415,
-            "cache_write": 81075
-          }
-        },
-        {
-          "run_id": "a-qwen3-8-flash-2026w47-r3",
-          "date": "2026-11-16",
-          "score": 96.5,
-          "state": "counted",
-          "tokens": {
-            "input": 831,
-            "output": 55874,
-            "cache_read": 2828415,
-            "cache_write": 81075
-          }
-        }
-      ],
-      "n": 3,
-      "worst": 94.8,
-      "median": 95.2,
-      "tokens": {
-        "input": 831,
-        "output": 55874,
-        "cache_read": 2828415,
-        "cache_write": 81075
-      }
-    },
-    {
-      "model": {
-        "key": "hungerg-free",
-        "canonical_id": null,
-        "family": "Hungerg"
-      },
-      "effort": "unrecorded",
-      "role_type": "build",
-      "area": "batch",
-      "suite": {
-        "id": "build",
-        "revision": 2
-      },
-      "evidence_date": "2026-11-26",
-      "routes": [
-        "opencode-go/hungerg-free"
-      ],
-      "counted": true,
-      "not_counted_reason": null,
-      "runs": [
-        {
-          "run_id": "a-hungerg-free-2026w48-r1",
-          "date": "2026-11-26",
-          "score": 92.9,
-          "state": "counted",
-          "tokens": {
-            "input": 135721,
-            "output": 30432,
-            "cache_read": 1542144,
-            "cache_write": 0
-          }
-        },
-        {
-          "run_id": "a-hungerg-free-2026w48-r2",
-          "date": "2026-11-26",
-          "score": 95.2,
-          "state": "counted",
-          "tokens": {
-            "input": 135721,
-            "output": 30432,
-            "cache_read": 1542144,
-            "cache_write": 0
-          }
-        },
-        {
-          "run_id": "a-hungerg-free-2026w48-r3",
-          "date": "2026-11-26",
-          "score": 95.7,
-          "state": "counted",
-          "tokens": {
-            "input": 135721,
-            "output": 30432,
-            "cache_read": 1542144,
-            "cache_write": 0
-          }
-        }
-      ],
-      "n": 3,
-      "worst": 92.9,
-      "median": 95.2,
-      "tokens": {
-        "input": 135721,
-        "output": 30432,
-        "cache_read": 1542144,
-        "cache_write": 0
-      }
-    },
-    {
-      "model": {
-        "key": "deepseek-v4.1-flash",
-        "canonical_id": null,
-        "family": "DeepSeek Flash"
-      },
-      "effort": "unrecorded",
-      "role_type": "build",
-      "area": "batch",
-      "suite": {
-        "id": "build",
-        "revision": 2
-      },
-      "evidence_date": "2026-10-24",
-      "routes": [
-        "opencode-go/deepseek-v4.1-flash"
-      ],
-      "counted": true,
-      "not_counted_reason": null,
-      "runs": [
-        {
-          "run_id": "a-deepseek-v4-1-flash-2026w43-r1",
-          "date": "2026-10-24",
-          "score": 95.0,
-          "state": "counted",
-          "tokens": {
-            "input": 170562,
-            "output": 51684,
-            "cache_read": 2253952,
-            "cache_write": 0
-          }
-        }
-      ],
-      "n": 1,
-      "worst": 95.0,
-      "median": 95.0,
-      "tokens": {
-        "input": 170562,
-        "output": 51684,
-        "cache_read": 2253952,
-        "cache_write": 0
-      }
-    },
-    {
-      "model": {
-        "key": "mimo-v2.6-flash",
-        "canonical_id": null,
-        "family": "Go"
-      },
-      "effort": "unrecorded",
-      "role_type": "build",
-      "area": "batch",
-      "suite": {
-        "id": "build",
-        "revision": 2
-      },
-      "evidence_date": "2026-11-15",
-      "routes": [
-        "opencode-go/mimo-v2.6-flash"
-      ],
-      "counted": true,
-      "not_counted_reason": null,
-      "runs": [
-        {
-          "run_id": "a-mimo-v2-6-flash-2026w46-r1",
-          "date": "2026-11-15",
-          "score": 91.7,
-          "state": "counted",
-          "tokens": {
-            "input": 92370,
-            "output": 63924,
-            "cache_read": 3094144,
-            "cache_write": 0
-          }
-        },
-        {
-          "run_id": "a-mimo-v2-6-flash-2026w46-r2",
-          "date": "2026-11-15",
-          "score": 95.0,
-          "state": "counted",
-          "tokens": {
-            "input": 92370,
-            "output": 63924,
-            "cache_read": 3094144,
-            "cache_write": 0
-          }
-        },
-        {
-          "run_id": "a-mimo-v2-6-flash-2026w46-r3",
-          "date": "2026-11-15",
-          "score": 95.7,
-          "state": "counted",
-          "tokens": {
-            "input": 92370,
-            "output": 63924,
-            "cache_read": 3094144,
-            "cache_write": 0
-          }
-        }
-      ],
-      "n": 3,
-      "worst": 91.7,
-      "median": 95.0,
-      "tokens": {
-        "input": 92370,
-        "output": 63924,
-        "cache_read": 3094144,
-        "cache_write": 0
-      }
-    },
-    {
-      "model": {
-        "key": "mimo-v2.6-pro",
-        "canonical_id": null,
-        "family": null
-      },
-      "effort": "unrecorded",
-      "role_type": "build",
-      "area": "batch",
-      "suite": {
-        "id": "build",
-        "revision": 2
-      },
-      "evidence_date": "2026-11-25",
-      "routes": [
-        "opencode-go/mimo-v2.6-pro"
-      ],
-      "counted": true,
-      "not_counted_reason": null,
-      "runs": [
-        {
-          "run_id": "a-mimo-v2-6-pro-2026w48-r1",
-          "date": "2026-11-25",
-          "score": 94.2,
-          "state": "counted",
-          "tokens": {
-            "input": 149013,
-            "output": 114390,
-            "cache_read": 7520000,
-            "cache_write": 0
-          }
-        },
-        {
-          "run_id": "a-mimo-v2-6-pro-2026w48-r2",
-          "date": "2026-11-25",
-          "score": 94.6,
-          "state": "counted",
-          "tokens": {
-            "input": 149013,
-            "output": 114390,
-            "cache_read": 7520000,
-            "cache_write": 0
-          }
-        },
-        {
-          "run_id": "a-mimo-v2-6-pro-2026w48-r3",
-          "date": "2026-11-25",
-          "score": 94.7,
-          "state": "counted",
-          "tokens": {
-            "input": 149013,
-            "output": 114390,
-            "cache_read": 7520000,
-            "cache_write": 0
-          }
-        }
-      ],
-      "n": 3,
-      "worst": 94.2,
-      "median": 94.6,
-      "tokens": {
-        "input": 149013,
-        "output": 114390,
-        "cache_read": 7520000,
-        "cache_write": 0
-      }
-    },
-    {
-      "model": {
-        "key": "gpt-6-luna",
-        "canonical_id": null,
-        "family": null
-      },
-      "effort": "unrecorded",
-      "role_type": "build",
-      "area": "batch",
-      "suite": {
-        "id": "build",
-        "revision": 2
-      },
-      "evidence_date": "2026-10-24",
-      "routes": [
-        "opencode-go/gpt-6-luna"
-      ],
-      "counted": true,
-      "not_counted_reason": null,
-      "runs": [
-        {
-          "run_id": "a-gpt-6-luna-2026w43-r1",
-          "date": "2026-10-24",
-          "score": 94.5,
-          "state": "counted",
-          "tokens": {
-            "input": 534,
-            "output": 11601,
-            "cache_read": 202043,
-            "cache_write": 31410
-          }
-        }
-      ],
-      "n": 1,
-      "worst": 94.5,
-      "median": 94.5,
-      "tokens": {
-        "input": 534,
-        "output": 11601,
-        "cache_read": 202043,
-        "cache_write": 31410
-      }
-    },
-    {
-      "model": {
-        "key": "hy4-flash-free",
-        "canonical_id": null,
-        "family": null
-      },
-      "effort": "unrecorded",
-      "role_type": "build",
-      "area": "batch",
-      "suite": {
-        "id": "build",
-        "revision": 2
-      },
-      "evidence_date": "2026-11-27",
-      "routes": [
-        "opencode-go/hy4-flash-free"
-      ],
-      "counted": true,
-      "not_counted_reason": null,
-      "runs": [
-        {
-          "run_id": "a-hy4-flash-free-2026w48-r1",
-          "date": "2026-11-27",
-          "score": 89.5,
-          "state": "counted",
-          "tokens": {
-            "input": 59266,
-            "output": 31647,
-            "cache_read": 1864960,
-            "cache_write": 0
-          }
-        },
-        {
-          "run_id": "a-hy4-flash-free-2026w48-r2",
-          "date": "2026-11-27",
-          "score": 93.0,
-          "state": "counted",
-          "tokens": {
-            "input": 59266,
-            "output": 31647,
-            "cache_read": 1864960,
-            "cache_write": 0
-          }
-        },
-        {
-          "run_id": "a-hy4-flash-free-2026w48-r3",
-          "date": "2026-11-27",
-          "score": 94.5,
-          "state": "counted",
-          "tokens": {
-            "input": 59266,
-            "output": 31647,
-            "cache_read": 1864960,
-            "cache_write": 0
-          }
-        }
-      ],
-      "n": 3,
-      "worst": 89.5,
-      "median": 93.0,
-      "tokens": {
-        "input": 59266,
-        "output": 31647,
-        "cache_read": 1864960,
-        "cache_write": 0
-      }
-    },
-    {
-      "model": {
-        "key": "muse-spark-1.3-contributor",
-        "canonical_id": null,
-        "family": null
-      },
-      "effort": "unrecorded",
-      "role_type": "build",
-      "area": "batch",
-      "suite": {
-        "id": "build",
-        "revision": 2
-      },
-      "evidence_date": "2026-11-15",
-      "routes": [
-        "opencode-go/muse-spark-1.3-contributor"
-      ],
-      "counted": true,
-      "not_counted_reason": null,
-      "runs": [
-        {
-          "run_id": "a-muse-spark-1-3-contributor-2026w46-r1",
-          "date": "2026-11-15",
-          "score": 92.6,
-          "state": "counted",
-          "tokens": {
-            "input": 58957,
-            "output": 21376,
-            "cache_read": 1178197,
-            "cache_write": 0
-          }
-        },
-        {
-          "run_id": "a-muse-spark-1-3-contributor-2026w46-r2",
-          "date": "2026-11-15",
-          "score": 92.7,
-          "state": "counted",
-          "tokens": {
-            "input": 58957,
-            "output": 21376,
-            "cache_read": 1178197,
-            "cache_write": 0
-          }
-        },
-        {
-          "run_id": "a-muse-spark-1-3-contributor-2026w46-r3",
-          "date": "2026-11-15",
-          "score": 92.7,
-          "state": "counted",
-          "tokens": {
-            "input": 58957,
-            "output": 21376,
-            "cache_read": 1178197,
-            "cache_write": 0
-          }
-        }
-      ],
-      "n": 3,
-      "worst": 92.6,
-      "median": 92.7,
-      "tokens": {
-        "input": 58957,
-        "output": 21376,
-        "cache_read": 1178197,
-        "cache_write": 0
-      }
-    },
-    {
-      "model": {
-        "key": "minimax-m3.1-flash",
-        "canonical_id": null,
-        "family": null
-      },
-      "effort": "unrecorded",
-      "role_type": "build",
-      "area": "batch",
-      "suite": {
-        "id": "build",
-        "revision": 2
-      },
-      "evidence_date": "2026-10-24",
-      "routes": [
-        "opencode-go/minimax-m3.1-flash"
-      ],
-      "counted": true,
-      "not_counted_reason": null,
-      "runs": [
-        {
-          "run_id": "a-minimax-m3-1-flash-2026w43-r1",
-          "date": "2026-10-24",
-          "score": 91.1,
-          "state": "counted",
-          "tokens": {
-            "input": 109535,
-            "output": 82564,
-            "cache_read": 4426450,
-            "cache_write": 0
-          }
-        }
-      ],
-      "n": 1,
-      "worst": 91.1,
-      "median": 91.1,
-      "tokens": {
-        "input": 109535,
-        "output": 82564,
-        "cache_read": 4426450,
-        "cache_write": 0
-      }
-    },
-    {
-      "model": {
-        "key": "glm-5.3-flash",
-        "canonical_id": null,
-        "family": null
-      },
-      "effort": "unrecorded",
-      "role_type": "build",
-      "area": "batch",
-      "suite": {
-        "id": "build",
-        "revision": 2
-      },
-      "evidence_date": "2026-11-15",
-      "routes": [
-        "opencode-go/glm-5.3-flash"
-      ],
-      "counted": true,
-      "not_counted_reason": null,
-      "runs": [
-        {
-          "run_id": "a-glm-5-3-flash-2026w46-r1",
-          "date": "2026-11-15",
-          "score": 89.8,
-          "state": "counted",
-          "tokens": {
-            "input": 69532,
-            "output": 26974,
-            "cache_read": 1189184,
-            "cache_write": 0
-          }
-        },
-        {
-          "run_id": "a-glm-5-3-flash-2026w46-r2",
-          "date": "2026-11-15",
-          "score": 89.9,
-          "state": "counted",
-          "tokens": {
-            "input": 69532,
-            "output": 26974,
-            "cache_read": 1189184,
-            "cache_write": 0
-          }
-        },
-        {
-          "run_id": "a-glm-5-3-flash-2026w46-r3",
-          "date": "2026-11-15",
-          "score": 90.8,
-          "state": "counted",
-          "tokens": {
-            "input": 69532,
-            "output": 26974,
-            "cache_read": 1189184,
-            "cache_write": 0
-          }
-        }
-      ],
-      "n": 3,
-      "worst": 89.8,
-      "median": 89.9,
-      "tokens": {
-        "input": 69532,
-        "output": 26974,
-        "cache_read": 1189184,
-        "cache_write": 0
-      }
-    },
-    {
-      "model": {
-        "key": "claude-haiku-5-5",
-        "canonical_id": null,
-        "family": null
-      },
-      "effort": "unrecorded",
-      "role_type": "build",
-      "area": "batch",
-      "suite": {
-        "id": "build",
-        "revision": 2
-      },
-      "evidence_date": "2026-10-24",
-      "routes": [
-        "opencode-go/claude-haiku-5-5"
-      ],
-      "counted": true,
-      "not_counted_reason": null,
-      "runs": [
-        {
-          "run_id": "a-claude-haiku-5-5-2026w43-r1",
-          "date": "2026-10-24",
-          "score": 88.9,
-          "state": "counted",
-          "tokens": {
-            "input": 535,
-            "output": 34094,
-            "cache_read": 722481,
-            "cache_write": 51787
-          }
-        }
-      ],
-      "n": 1,
-      "worst": 88.9,
-      "median": 88.9,
-      "tokens": {
-        "input": 535,
-        "output": 34094,
-        "cache_read": 722481,
-        "cache_write": 51787
-      }
-    },
-    {
-      "model": {
-        "key": "beam-free",
-        "canonical_id": null,
-        "family": null
-      },
-      "effort": "unrecorded",
-      "role_type": "build",
-      "area": "batch",
-      "suite": {
-        "id": "bugfix",
-        "revision": 2
-      },
-      "evidence_date": "2026-11-15",
-      "routes": [
-        "opencode-go/beam-free"
-      ],
-      "counted": true,
-      "not_counted_reason": null,
-      "runs": [
-        {
-          "run_id": "bf-a-beam-free-2026w46-r1",
-          "date": "2026-11-15",
-          "score": 100.0,
-          "state": "counted",
-          "tokens": null
-        },
-        {
-          "run_id": "bf-b-beam-free-2026w46-r1",
-          "date": "2026-11-15",
-          "score": 100.0,
-          "state": "counted",
-          "tokens": null
-        }
-      ],
-      "n": 1,
-      "worst": 100.0,
-      "median": 100.0,
-      "tokens": null
-    },
-    {
-      "model": {
-        "key": "glm-5.3-flash",
-        "canonical_id": null,
-        "family": null
-      },
-      "effort": "unrecorded",
-      "role_type": "build",
-      "area": "batch",
-      "suite": {
-        "id": "bugfix",
-        "revision": 2
-      },
-      "evidence_date": "2026-11-15",
-      "routes": [
-        "opencode-go/glm-5.3-flash"
-      ],
-      "counted": true,
-      "not_counted_reason": null,
-      "runs": [
-        {
-          "run_id": "bf-a-glm-5-3-flash-2026w46-r1",
-          "date": "2026-11-15",
-          "score": 100.0,
-          "state": "counted",
-          "tokens": null
-        },
-        {
-          "run_id": "bf-b-glm-5-3-flash-2026w46-r1",
-          "date": "2026-11-15",
-          "score": 100.0,
-          "state": "counted",
-          "tokens": null
-        }
-      ],
-      "n": 1,
-      "worst": 100.0,
-      "median": 100.0,
-      "tokens": null
-    },
-    {
-      "model": {
-        "key": "iceman-contributor-free",
-        "canonical_id": null,
-        "family": null
-      },
-      "effort": "unrecorded",
-      "role_type": "build",
-      "area": "batch",
-      "suite": {
-        "id": "bugfix",
-        "revision": 2
-      },
-      "evidence_date": "2026-11-15",
-      "routes": [
-        "opencode-go/iceman-contributor-free"
-      ],
-      "counted": true,
-      "not_counted_reason": null,
-      "runs": [
-        {
-          "run_id": "bf-a-iceman-contributor-free-2026w46-r1",
-          "date": "2026-11-15",
-          "score": 100.0,
-          "state": "counted",
-          "tokens": null
-        },
-        {
-          "run_id": "bf-b-iceman-contributor-free-2026w46-r1",
-          "date": "2026-11-15",
-          "score": 100.0,
-          "state": "counted",
-          "tokens": null
-        }
-      ],
-      "n": 1,
-      "worst": 100.0,
-      "median": 100.0,
-      "tokens": null
-    },
-    {
-      "model": {
-        "key": "longcat-2.5",
-        "canonical_id": null,
-        "family": null
-      },
-      "effort": "unrecorded",
-      "role_type": "build",
-      "area": "batch",
-      "suite": {
-        "id": "bugfix",
-        "revision": 2
-      },
-      "evidence_date": "2026-12-01",
-      "routes": [
-        "opencode-go/longcat-2.5"
-      ],
-      "counted": true,
-      "not_counted_reason": null,
-      "runs": [
-        {
-          "run_id": "bf-a-longcat-2-5-2026w49-r1",
-          "date": "2026-12-01",
-          "score": 100.0,
-          "state": "counted",
-          "tokens": null
-        },
-        {
-          "run_id": "bf-b-longcat-2-5-2026w49-r1",
-          "date": "2026-12-01",
-          "score": 100.0,
-          "state": "counted",
-          "tokens": null
-        }
-      ],
-      "n": 1,
-      "worst": 100.0,
-      "median": 100.0,
-      "tokens": null
-    },
-    {
-      "model": {
-        "key": "mimo-v2.6-flash",
-        "canonical_id": null,
-        "family": "Go"
-      },
-      "effort": "unrecorded",
-      "role_type": "build",
-      "area": "batch",
-      "suite": {
-        "id": "bugfix",
-        "revision": 2
-      },
-      "evidence_date": "2026-11-15",
-      "routes": [
-        "opencode-go/mimo-v2.6-flash"
-      ],
-      "counted": true,
-      "not_counted_reason": null,
-      "runs": [
-        {
-          "run_id": "bf-a-mimo-v2-6-flash-2026w46-r1",
-          "date": "2026-11-15",
-          "score": 100.0,
-          "state": "counted",
-          "tokens": null
-        },
-        {
-          "run_id": "bf-b-mimo-v2-6-flash-2026w46-r1",
-          "date": "2026-11-15",
-          "score": 100.0,
-          "state": "counted",
-          "tokens": null
-        }
-      ],
-      "n": 1,
-      "worst": 100.0,
-      "median": 100.0,
-      "tokens": null
-    },
-    {
-      "model": {
-        "key": "mimo-v2.6-pro",
-        "canonical_id": null,
-        "family": null
-      },
-      "effort": "unrecorded",
-      "role_type": "build",
-      "area": "batch",
-      "suite": {
-        "id": "bugfix",
-        "revision": 2
-      },
-      "evidence_date": "2026-11-25",
-      "routes": [
-        "opencode-go/mimo-v2.6-pro"
-      ],
-      "counted": true,
-      "not_counted_reason": null,
-      "runs": [
-        {
-          "run_id": "bf-a-mimo-v2-6-pro-2026w48-r1",
-          "date": "2026-11-25",
-          "score": 100.0,
-          "state": "counted",
-          "tokens": null
-        },
-        {
-          "run_id": "bf-b-mimo-v2-6-pro-2026w48-r1",
-          "date": "2026-11-25",
-          "score": 100.0,
-          "state": "counted",
-          "tokens": null
-        }
-      ],
-      "n": 1,
-      "worst": 100.0,
-      "median": 100.0,
-      "tokens": null
-    },
-    {
-      "model": {
-        "key": "muse-spark-1.3-contributor",
-        "canonical_id": null,
-        "family": null
-      },
-      "effort": "unrecorded",
-      "role_type": "build",
-      "area": "batch",
-      "suite": {
-        "id": "bugfix",
-        "revision": 2
-      },
-      "evidence_date": "2026-11-15",
-      "routes": [
-        "opencode-go/muse-spark-1.3-contributor"
-      ],
-      "counted": true,
-      "not_counted_reason": null,
-      "runs": [
-        {
-          "run_id": "bf-a-muse-spark-1-3-contributor-2026w46-r1",
-          "date": "2026-11-15",
-          "score": 100.0,
-          "state": "counted",
-          "tokens": null
-        },
-        {
-          "run_id": "bf-b-muse-spark-1-3-contributor-2026w46-r1",
-          "date": "2026-11-15",
-          "score": 100.0,
-          "state": "counted",
-          "tokens": null
-        }
-      ],
-      "n": 1,
-      "worst": 100.0,
-      "median": 100.0,
-      "tokens": null
-    },
-    {
-      "model": {
-        "key": "qwen3.8-flash",
-        "canonical_id": null,
-        "family": null
-      },
-      "effort": "unrecorded",
-      "role_type": "build",
-      "area": "batch",
-      "suite": {
-        "id": "bugfix",
-        "revision": 2
-      },
-      "evidence_date": "2026-11-16",
-      "routes": [
-        "opencode-go/qwen3.8-flash"
-      ],
-      "counted": true,
-      "not_counted_reason": null,
-      "runs": [
-        {
-          "run_id": "bf-a-qwen3-8-flash-2026w47-r1",
-          "date": "2026-11-16",
-          "score": 100.0,
-          "state": "counted",
-          "tokens": null
-        },
-        {
-          "run_id": "bf-b-qwen3-8-flash-2026w47-r1",
-          "date": "2026-11-16",
-          "score": 100.0,
-          "state": "counted",
-          "tokens": null
-        }
-      ],
-      "n": 1,
-      "worst": 100.0,
-      "median": 100.0,
-      "tokens": null
-    },
-    {
-      "model": {
-        "key": "kimi-k2.7-code",
-        "canonical_id": null,
-        "family": null
-      },
-      "effort": "unrecorded",
-      "role_type": "build",
-      "area": "batch",
-      "suite": {
-        "id": "bugfix",
-        "revision": 2
-      },
-      "evidence_date": "2026-11-14",
-      "routes": [
-        "opencode-go/kimi-k2.7-code"
-      ],
-      "counted": true,
-      "not_counted_reason": null,
-      "runs": [
-        {
-          "run_id": "bf-b-kimi-k2-7-code-2026w46-r1",
-          "date": "2026-11-14",
-          "score": 96.4,
-          "state": "counted",
-          "tokens": null
-        },
-        {
-          "run_id": "bf-a-kimi-k2-7-code-2026w46-r1",
-          "date": "2026-11-14",
-          "score": 92.9,
-          "state": "counted",
-          "tokens": null
-        }
-      ],
-      "n": 1,
-      "worst": 96.4,
-      "median": 96.4,
-      "tokens": null
-    },
-    {
-      "model": {
-        "key": "claude-haiku-5-5",
-        "canonical_id": null,
-        "family": null
-      },
-      "effort": "unrecorded",
-      "role_type": "tests",
-      "area": "batch",
-      "suite": {
-        "id": "tests",
-        "revision": 2
-      },
-      "evidence_date": "2026-10-24",
-      "routes": [
-        "opencode-go/claude-haiku-5-5"
-      ],
-      "counted": true,
-      "not_counted_reason": null,
-      "runs": [
-        {
-          "run_id": "tt-a-claude-haiku-5-5-2026w43-r1",
-          "date": "2026-10-24",
-          "score": 98.7,
-          "state": "counted",
-          "tokens": null
-        }
-      ],
-      "n": 1,
-      "worst": 98.7,
-      "median": 98.7,
-      "tokens": null
-    },
-    {
-      "model": {
-        "key": "kimi-k2.7-code",
-        "canonical_id": null,
-        "family": null
-      },
-      "effort": "unrecorded",
-      "role_type": "tests",
-      "area": "batch",
-      "suite": {
-        "id": "tests",
-        "revision": 2
-      },
-      "evidence_date": "2026-11-14",
-      "routes": [
-        "opencode-go/kimi-k2.7-code"
-      ],
-      "counted": true,
-      "not_counted_reason": null,
-      "runs": [
-        {
-          "run_id": "tt-b-kimi-k2-7-code-2026w46-r1",
-          "date": "2026-11-14",
-          "score": 98.5,
-          "state": "counted",
-          "tokens": null
-        },
-        {
-          "run_id": "tt-a-kimi-k2-7-code-2026w46-r1",
-          "date": "2026-11-14",
-          "score": 0.0,
-          "state": "counted",
-          "tokens": null
-        }
-      ],
-      "n": 1,
-      "worst": 98.5,
-      "median": 98.5,
-      "tokens": null
-    },
-    {
-      "model": {
-        "key": "longcat-2.5",
-        "canonical_id": null,
-        "family": null
-      },
-      "effort": "unrecorded",
-      "role_type": "tests",
-      "area": "batch",
-      "suite": {
-        "id": "tests",
-        "revision": 2
-      },
-      "evidence_date": "2026-12-01",
-      "routes": [
-        "opencode-go/longcat-2.5"
-      ],
-      "counted": true,
-      "not_counted_reason": null,
-      "runs": [
-        {
-          "run_id": "tt-b-longcat-2-5-2026w49-r1",
-          "date": "2026-12-01",
-          "score": 98.1,
-          "state": "counted",
-          "tokens": null
-        },
-        {
-          "run_id": "tt-a-longcat-2-5-2026w49-r1",
-          "date": "2026-12-01",
-          "score": 0.0,
-          "state": "counted",
-          "tokens": null
-        }
-      ],
-      "n": 1,
-      "worst": 98.1,
-      "median": 98.1,
-      "tokens": null
-    },
-    {
-      "model": {
-        "key": "deepseek-v4.1-flash",
-        "canonical_id": null,
-        "family": "DeepSeek Flash"
-      },
-      "effort": "unrecorded",
-      "role_type": "tests",
-      "area": "batch",
-      "suite": {
-        "id": "tests",
-        "revision": 2
-      },
-      "evidence_date": "2026-10-24",
-      "routes": [
-        "opencode-go/deepseek-v4.1-flash"
-      ],
-      "counted": true,
-      "not_counted_reason": null,
-      "runs": [
-        {
-          "run_id": "tt-b-deepseek-v4-1-flash-2026w43-r1",
-          "date": "2026-10-24",
-          "score": 98.0,
-          "state": "counted",
-          "tokens": null
-        }
-      ],
-      "n": 1,
-      "worst": 98.0,
-      "median": 98.0,
-      "tokens": null
-    },
-    {
-      "model": {
-        "key": "muse-spark-1.3-contributor",
-        "canonical_id": null,
-        "family": null
-      },
-      "effort": "unrecorded",
-      "role_type": "tests",
-      "area": "batch",
-      "suite": {
-        "id": "tests",
-        "revision": 2
-      },
-      "evidence_date": "2026-11-15",
-      "routes": [
-        "opencode-go/muse-spark-1.3-contributor"
-      ],
-      "counted": true,
-      "not_counted_reason": null,
-      "runs": [
-        {
-          "run_id": "tt-b-muse-spark-1-3-contributor-2026w46-r1",
-          "date": "2026-11-15",
-          "score": 97.5,
-          "state": "counted",
-          "tokens": null
-        },
-        {
-          "run_id": "tt-a-muse-spark-1-3-contributor-2026w46-r1",
-          "date": "2026-11-15",
-          "score": 90.9,
-          "state": "counted",
-          "tokens": null
-        }
-      ],
-      "n": 1,
-      "worst": 97.5,
-      "median": 97.5,
-      "tokens": null
-    },
-    {
-      "model": {
-        "key": "qwen3.8-flash",
-        "canonical_id": null,
-        "family": null
-      },
-      "effort": "unrecorded",
-      "role_type": "tests",
-      "area": "batch",
-      "suite": {
-        "id": "tests",
-        "revision": 2
-      },
-      "evidence_date": "2026-11-16",
-      "routes": [
-        "opencode-go/qwen3.8-flash"
-      ],
-      "counted": true,
-      "not_counted_reason": null,
-      "runs": [
-        {
-          "run_id": "tt-a-qwen3-8-flash-2026w47-r1",
-          "date": "2026-11-16",
-          "score": 96.8,
-          "state": "counted",
-          "tokens": null
-        },
-        {
-          "run_id": "tt-b-qwen3-8-flash-2026w47-r1",
-          "date": "2026-11-16",
-          "score": 28.3,
-          "state": "counted",
-          "tokens": null
-        }
-      ],
-      "n": 1,
-      "worst": 96.8,
-      "median": 96.8,
-      "tokens": null
-    },
-    {
-      "model": {
-        "key": "mimo-v2.6-pro",
-        "canonical_id": null,
-        "family": null
-      },
-      "effort": "unrecorded",
-      "role_type": "tests",
-      "area": "batch",
-      "suite": {
-        "id": "tests",
-        "revision": 2
-      },
-      "evidence_date": "2026-11-25",
-      "routes": [
-        "opencode-go/mimo-v2.6-pro"
-      ],
-      "counted": true,
-      "not_counted_reason": null,
-      "runs": [
-        {
-          "run_id": "tt-a-mimo-v2-6-pro-2026w48-r1",
-          "date": "2026-11-25",
-          "score": 96.7,
-          "state": "counted",
-          "tokens": null
-        },
-        {
-          "run_id": "tt-b-mimo-v2-6-pro-2026w48-r1",
-          "date": "2026-11-26",
-          "score": 94.1,
-          "state": "counted",
-          "tokens": null
-        }
-      ],
-      "n": 1,
-      "worst": 96.7,
-      "median": 96.7,
-      "tokens": null
-    },
-    {
-      "model": {
-        "key": "beam-free",
-        "canonical_id": null,
-        "family": null
-      },
-      "effort": "unrecorded",
-      "role_type": "tests",
-      "area": "batch",
-      "suite": {
-        "id": "tests",
-        "revision": 2
-      },
-      "evidence_date": "2026-11-15",
-      "routes": [
-        "opencode-go/beam-free"
-      ],
-      "counted": true,
-      "not_counted_reason": null,
-      "runs": [
-        {
-          "run_id": "tt-a-beam-free-2026w46-r1",
-          "date": "2026-11-15",
-          "score": 96.3,
-          "state": "counted",
-          "tokens": null
-        }
-      ],
-      "n": 1,
-      "worst": 96.3,
-      "median": 96.3,
-      "tokens": null
-    },
-    {
-      "model": {
-        "key": "mimo-v2.6-flash",
-        "canonical_id": null,
-        "family": "Go"
-      },
-      "effort": "unrecorded",
-      "role_type": "tests",
-      "area": "batch",
-      "suite": {
-        "id": "tests",
-        "revision": 2
-      },
-      "evidence_date": "2026-11-15",
-      "routes": [
-        "opencode-go/mimo-v2.6-flash"
-      ],
-      "counted": true,
-      "not_counted_reason": null,
-      "runs": [
-        {
-          "run_id": "tt-b-mimo-v2-6-flash-2026w46-r1",
-          "date": "2026-11-15",
-          "score": 96.0,
-          "state": "counted",
-          "tokens": null
-        },
-        {
-          "run_id": "tt-a-mimo-v2-6-flash-2026w46-r1",
-          "date": "2026-11-15",
-          "score": 0.0,
-          "state": "counted",
-          "tokens": null
-        }
-      ],
-      "n": 1,
-      "worst": 96.0,
-      "median": 96.0,
-      "tokens": null
-    },
-    {
-      "model": {
-        "key": "muse-spark-1.2-contributor",
-        "canonical_id": null,
-        "family": null
-      },
-      "effort": "unrecorded",
-      "role_type": "tests",
-      "area": "batch",
-      "suite": {
-        "id": "tests",
-        "revision": 2
-      },
-      "evidence_date": "2026-10-24",
-      "routes": [
-        "opencode-go/muse-spark-1.2-contributor"
-      ],
-      "counted": true,
-      "not_counted_reason": null,
-      "runs": [
-        {
-          "run_id": "tt-b-muse-spark-1-2-contributor-2026w43-r1",
-          "date": "2026-10-24",
-          "score": 94.4,
-          "state": "counted",
-          "tokens": null
-        }
-      ],
-      "n": 1,
-      "worst": 94.4,
-      "median": 94.4,
-      "tokens": null
-    },
-    {
-      "model": {
-        "key": "gpt-6-luna",
-        "canonical_id": null,
-        "family": null
-      },
-      "effort": "unrecorded",
-      "role_type": "tests",
-      "area": "batch",
-      "suite": {
-        "id": "tests",
-        "revision": 2
-      },
-      "evidence_date": "2026-10-24",
-      "routes": [
-        "opencode-go/gpt-6-luna"
-      ],
-      "counted": true,
-      "not_counted_reason": null,
-      "runs": [
-        {
-          "run_id": "tt-a-gpt-6-luna-2026w43-r1",
-          "date": "2026-10-24",
-          "score": 93.5,
-          "state": "counted",
-          "tokens": null
-        }
-      ],
-      "n": 1,
-      "worst": 93.5,
-      "median": 93.5,
-      "tokens": null
-    },
-    {
-      "model": {
-        "key": "minimax-m3.1-flash",
-        "canonical_id": null,
-        "family": null
-      },
-      "effort": "unrecorded",
-      "role_type": "tests",
-      "area": "batch",
-      "suite": {
-        "id": "tests",
-        "revision": 2
-      },
-      "evidence_date": "2026-10-24",
-      "routes": [
-        "opencode-go/minimax-m3.1-flash"
-      ],
-      "counted": true,
-      "not_counted_reason": null,
-      "runs": [
-        {
-          "run_id": "tt-a-minimax-m3-1-flash-2026w43-r1",
-          "date": "2026-10-24",
-          "score": 93.2,
-          "state": "counted",
-          "tokens": null
-        }
-      ],
-      "n": 1,
-      "worst": 93.2,
-      "median": 93.2,
-      "tokens": null
-    },
-    {
-      "model": {
-        "key": "glm-5.3-flash",
-        "canonical_id": null,
-        "family": null
-      },
-      "effort": "unrecorded",
-      "role_type": "tests",
-      "area": "batch",
-      "suite": {
-        "id": "tests",
-        "revision": 2
-      },
-      "evidence_date": "2026-11-15",
-      "routes": [
-        "opencode-go/glm-5.3-flash"
-      ],
-      "counted": true,
-      "not_counted_reason": null,
-      "runs": [
-        {
-          "run_id": "tt-b-glm-5-3-flash-2026w46-r1",
-          "date": "2026-11-15",
-          "score": 92.7,
-          "state": "counted",
-          "tokens": null
-        },
-        {
-          "run_id": "tt-a-glm-5-3-flash-2026w46-r1",
-          "date": "2026-11-15",
-          "score": 0.0,
-          "state": "counted",
-          "tokens": null
-        }
-      ],
-      "n": 1,
-      "worst": 92.7,
-      "median": 92.7,
-      "tokens": null
-    },
-    {
-      "model": {
-        "key": "mimo-v2.5",
-        "canonical_id": null,
-        "family": null
-      },
-      "effort": "unrecorded",
-      "role_type": "tests",
-      "area": "batch",
-      "suite": {
-        "id": "tests",
-        "revision": 2
-      },
-      "evidence_date": "2026-10-24",
-      "routes": [
-        "opencode-go/mimo-v2.5"
-      ],
-      "counted": true,
-      "not_counted_reason": null,
-      "runs": [
-        {
-          "run_id": "tt-b-mimo-v2-5-2026w43-r1",
-          "date": "2026-10-24",
-          "score": 91.6,
-          "state": "counted",
-          "tokens": null
-        }
-      ],
-      "n": 1,
-      "worst": 91.6,
-      "median": 91.6,
-      "tokens": null
-    },
-    {
-      "model": {
-        "key": "iceman-contributor-free",
-        "canonical_id": null,
-        "family": null
-      },
-      "effort": "unrecorded",
-      "role_type": "tests",
-      "area": "batch",
-      "suite": {
-        "id": "tests",
-        "revision": 2
-      },
-      "evidence_date": "2026-11-15",
-      "routes": [
-        "opencode-go/iceman-contributor-free"
-      ],
-      "counted": true,
-      "not_counted_reason": null,
-      "runs": [
-        {
-          "run_id": "tt-b-iceman-contributor-free-2026w46-r1",
-          "date": "2026-11-15",
-          "score": 89.9,
-          "state": "counted",
-          "tokens": null
-        },
-        {
-          "run_id": "tt-a-iceman-contributor-free-2026w46-r1",
-          "date": "2026-11-15",
-          "score": 80.1,
-          "state": "counted",
-          "tokens": null
-        }
-      ],
-      "n": 1,
-      "worst": 89.9,
-      "median": 89.9,
-      "tokens": null
-    },
-    {
-      "model": {
-        "key": "gpt-5.6-luna",
-        "canonical_id": null,
-        "family": null
-      },
-      "effort": "unrecorded",
-      "role_type": "tests",
-      "area": "batch",
-      "suite": {
-        "id": "tests",
-        "revision": 2
-      },
-      "evidence_date": "2026-10-24",
-      "routes": [
-        "opencode-go/gpt-5.6-luna"
-      ],
-      "counted": true,
-      "not_counted_reason": null,
-      "runs": [
-        {
-          "run_id": "tt-a-gpt-5-6-luna-2026w43-r1",
-          "date": "2026-10-24",
-          "score": 79.4,
-          "state": "counted",
-          "tokens": null
-        }
-      ],
-      "n": 1,
-      "worst": 79.4,
-      "median": 79.4,
-      "tokens": null
-    },
-    {
-      "model": {
-        "key": "beam-free",
-        "canonical_id": null,
-        "family": null
-      },
-      "effort": "unrecorded",
-      "role_type": "build",
-      "area": "batch",
-      "suite": {
-        "id": "change",
-        "revision": 2
-      },
-      "evidence_date": "2026-11-15",
-      "routes": [
-        "opencode-go/beam-free"
-      ],
-      "counted": true,
-      "not_counted_reason": null,
-      "runs": [
-        {
-          "run_id": "ch-a-beam-free-2026w46-r1",
-          "date": "2026-11-15",
-          "score": 100.0,
-          "state": "counted",
-          "tokens": null
-        },
-        {
-          "run_id": "ch-b-beam-free-2026w46-r1",
-          "date": "2026-11-15",
-          "score": 100.0,
-          "state": "counted",
-          "tokens": null
-        }
-      ],
-      "n": 1,
-      "worst": 100.0,
-      "median": 100.0,
-      "tokens": null
-    },
-    {
-      "model": {
-        "key": "glm-5.3-flash",
-        "canonical_id": null,
-        "family": null
-      },
-      "effort": "unrecorded",
-      "role_type": "build",
-      "area": "batch",
-      "suite": {
-        "id": "change",
-        "revision": 2
-      },
-      "evidence_date": "2026-11-15",
-      "routes": [
-        "opencode-go/glm-5.3-flash"
-      ],
-      "counted": true,
-      "not_counted_reason": null,
-      "runs": [
-        {
-          "run_id": "ch-a-glm-5-3-flash-2026w46-r1",
-          "date": "2026-11-15",
-          "score": 100.0,
-          "state": "counted",
-          "tokens": null
-        },
-        {
-          "run_id": "ch-b-glm-5-3-flash-2026w46-r1",
-          "date": "2026-11-15",
-          "score": 100.0,
-          "state": "counted",
-          "tokens": null
-        }
-      ],
-      "n": 1,
-      "worst": 100.0,
-      "median": 100.0,
-      "tokens": null
-    },
-    {
-      "model": {
-        "key": "iceman-contributor-free",
-        "canonical_id": null,
-        "family": null
-      },
-      "effort": "unrecorded",
-      "role_type": "build",
-      "area": "batch",
-      "suite": {
-        "id": "change",
-        "revision": 2
-      },
-      "evidence_date": "2026-11-15",
-      "routes": [
-        "opencode-go/iceman-contributor-free"
-      ],
-      "counted": true,
-      "not_counted_reason": null,
-      "runs": [
-        {
-          "run_id": "ch-a-iceman-contributor-free-2026w46-r1",
-          "date": "2026-11-15",
-          "score": 100.0,
-          "state": "counted",
-          "tokens": null
-        },
-        {
-          "run_id": "ch-b-iceman-contributor-free-2026w46-r1",
-          "date": "2026-11-15",
-          "score": 100.0,
-          "state": "counted",
-          "tokens": null
-        }
-      ],
-      "n": 1,
-      "worst": 100.0,
-      "median": 100.0,
-      "tokens": null
-    },
-    {
-      "model": {
-        "key": "kimi-k2.7-code",
-        "canonical_id": null,
-        "family": null
-      },
-      "effort": "unrecorded",
-      "role_type": "build",
-      "area": "batch",
-      "suite": {
-        "id": "change",
-        "revision": 2
-      },
-      "evidence_date": "2026-11-14",
-      "routes": [
-        "opencode-go/kimi-k2.7-code"
-      ],
-      "counted": true,
-      "not_counted_reason": null,
-      "runs": [
-        {
-          "run_id": "ch-a-kimi-k2-7-code-2026w46-r1",
-          "date": "2026-11-14",
-          "score": 100.0,
-          "state": "counted",
-          "tokens": null
-        },
-        {
-          "run_id": "ch-b-kimi-k2-7-code-2026w46-r1",
-          "date": "2026-11-14",
-          "score": 100.0,
-          "state": "counted",
-          "tokens": null
-        }
-      ],
-      "n": 1,
-      "worst": 100.0,
-      "median": 100.0,
-      "tokens": null
-    },
-    {
-      "model": {
-        "key": "longcat-2.5",
-        "canonical_id": null,
-        "family": null
-      },
-      "effort": "unrecorded",
-      "role_type": "build",
-      "area": "batch",
-      "suite": {
-        "id": "change",
-        "revision": 2
-      },
-      "evidence_date": "2026-12-02",
-      "routes": [
-        "opencode-go/longcat-2.5"
-      ],
-      "counted": true,
-      "not_counted_reason": null,
-      "runs": [
-        {
-          "run_id": "ch-b-longcat-2-5-2026w49-r1",
-          "date": "2026-12-02",
-          "score": 100.0,
-          "state": "counted",
-          "tokens": null
-        }
-      ],
-      "n": 1,
-      "worst": 100.0,
-      "median": 100.0,
-      "tokens": null
-    },
-    {
-      "model": {
-        "key": "mimo-v2.6-flash",
-        "canonical_id": null,
-        "family": "Go"
-      },
-      "effort": "unrecorded",
-      "role_type": "build",
-      "area": "batch",
-      "suite": {
-        "id": "change",
-        "revision": 2
-      },
-      "evidence_date": "2026-11-15",
-      "routes": [
-        "opencode-go/mimo-v2.6-flash"
-      ],
-      "counted": true,
-      "not_counted_reason": null,
-      "runs": [
-        {
-          "run_id": "ch-a-mimo-v2-6-flash-2026w46-r1",
-          "date": "2026-11-15",
-          "score": 100.0,
-          "state": "counted",
-          "tokens": null
-        },
-        {
-          "run_id": "ch-b-mimo-v2-6-flash-2026w46-r1",
-          "date": "2026-11-15",
-          "score": 100.0,
-          "state": "counted",
-          "tokens": null
-        }
-      ],
-      "n": 1,
-      "worst": 100.0,
-      "median": 100.0,
-      "tokens": null
-    },
-    {
-      "model": {
-        "key": "mimo-v2.6-pro",
-        "canonical_id": null,
-        "family": null
-      },
-      "effort": "unrecorded",
-      "role_type": "build",
-      "area": "batch",
-      "suite": {
-        "id": "change",
-        "revision": 2
-      },
-      "evidence_date": "2026-11-26",
-      "routes": [
-        "opencode-go/mimo-v2.6-pro"
-      ],
-      "counted": true,
-      "not_counted_reason": null,
-      "runs": [
-        {
-          "run_id": "ch-a-mimo-v2-6-pro-2026w48-r1",
-          "date": "2026-11-26",
-          "score": 100.0,
-          "state": "counted",
-          "tokens": null
-        },
-        {
-          "run_id": "ch-b-mimo-v2-6-pro-2026w48-r1",
-          "date": "2026-11-26",
-          "score": 100.0,
-          "state": "counted",
-          "tokens": null
-        }
-      ],
-      "n": 1,
-      "worst": 100.0,
-      "median": 100.0,
-      "tokens": null
-    },
-    {
-      "model": {
-        "key": "muse-spark-1.3-contributor",
-        "canonical_id": null,
-        "family": null
-      },
-      "effort": "unrecorded",
-      "role_type": "build",
-      "area": "batch",
-      "suite": {
-        "id": "change",
-        "revision": 2
-      },
-      "evidence_date": "2026-11-15",
-      "routes": [
-        "opencode-go/muse-spark-1.3-contributor"
-      ],
-      "counted": true,
-      "not_counted_reason": null,
-      "runs": [
-        {
-          "run_id": "ch-a-muse-spark-1-3-contributor-2026w46-r1",
-          "date": "2026-11-15",
-          "score": 100.0,
-          "state": "counted",
-          "tokens": null
-        },
-        {
-          "run_id": "ch-b-muse-spark-1-3-contributor-2026w46-r1",
-          "date": "2026-11-15",
-          "score": 100.0,
-          "state": "counted",
-          "tokens": null
-        }
-      ],
-      "n": 1,
-      "worst": 100.0,
-      "median": 100.0,
-      "tokens": null
-    },
-    {
-      "model": {
-        "key": "qwen3.8-flash",
-        "canonical_id": null,
-        "family": null
-      },
-      "effort": "unrecorded",
-      "role_type": "build",
-      "area": "batch",
-      "suite": {
-        "id": "change",
-        "revision": 2
-      },
-      "evidence_date": "2026-11-16",
-      "routes": [
-        "opencode-go/qwen3.8-flash"
-      ],
-      "counted": true,
-      "not_counted_reason": null,
-      "runs": [
-        {
-          "run_id": "ch-a-qwen3-8-flash-2026w47-r1",
-          "date": "2026-11-16",
-          "score": 100.0,
-          "state": "counted",
-          "tokens": null
-        },
-        {
-          "run_id": "ch-b-qwen3-8-flash-2026w47-r1",
-          "date": "2026-11-16",
-          "score": 100.0,
-          "state": "counted",
-          "tokens": null
-        }
-      ],
-      "n": 1,
-      "worst": 100.0,
-      "median": 100.0,
-      "tokens": null
-    },
-    {
-      "model": {
-        "key": "hungerg-free",
-        "canonical_id": null,
-        "family": "Hungerg"
-      },
-      "effort": "unrecorded",
-      "role_type": "build",
-      "area": "batch",
-      "suite": {
-        "id": "docs-and-ops",
-        "revision": 2
-      },
-      "evidence_date": "2026-11-28",
-      "routes": [
-        "opencode-go/hungerg-free"
-      ],
-      "counted": true,
-      "not_counted_reason": null,
-      "runs": [
-        {
-          "run_id": "do-a-hungerg-free-2026w48-r1",
-          "date": "2026-11-28",
-          "score": 100.0,
-          "state": "counted",
-          "tokens": null
-        },
-        {
-          "run_id": "do-b-hungerg-free-2026w48-r1",
-          "date": "2026-11-28",
-          "score": 100.0,
-          "state": "counted",
-          "tokens": null
-        }
-      ],
-      "n": 1,
-      "worst": 100.0,
-      "median": 100.0,
-      "tokens": null
-    },
-    {
-      "model": {
-        "key": "hy4-flash-free",
-        "canonical_id": null,
-        "family": null
-      },
-      "effort": "unrecorded",
-      "role_type": "build",
-      "area": "batch",
-      "suite": {
-        "id": "docs-and-ops",
-        "revision": 2
-      },
-      "evidence_date": "2026-11-27",
-      "routes": [
-        "opencode-go/hy4-flash-free"
-      ],
-      "counted": true,
-      "not_counted_reason": null,
-      "runs": [
-        {
-          "run_id": "do-a-hy4-flash-free-2026w48-r1",
-          "date": "2026-11-27",
-          "score": 100.0,
-          "state": "counted",
-          "tokens": null
-        },
-        {
-          "run_id": "do-b-hy4-flash-free-2026w48-r1",
-          "date": "2026-11-27",
-          "score": 100.0,
-          "state": "counted",
-          "tokens": null
-        }
-      ],
-      "n": 1,
-      "worst": 100.0,
-      "median": 100.0,
-      "tokens": null
-    },
-    {
-      "model": {
-        "key": "muse-spark-1.3-contributor",
-        "canonical_id": null,
-        "family": null
-      },
-      "effort": "unrecorded",
-      "role_type": "build",
-      "area": "batch",
-      "suite": {
-        "id": "docs-and-ops",
-        "revision": 2
-      },
-      "evidence_date": "2026-11-27",
-      "routes": [
-        "opencode-go/muse-spark-1.3-contributor"
-      ],
-      "counted": true,
-      "not_counted_reason": null,
-      "runs": [
-        {
-          "run_id": "do-b-muse-spark-1-3-contributor-2026w48-r1",
-          "date": "2026-11-27",
-          "score": 100.0,
-          "state": "counted",
-          "tokens": null
-        },
-        {
-          "run_id": "do-a-muse-spark-1-3-contributor-2026w48-r1",
-          "date": "2026-11-27",
-          "score": 99.3,
-          "state": "counted",
-          "tokens": null
-        }
-      ],
-      "n": 1,
-      "worst": 100.0,
-      "median": 100.0,
-      "tokens": null
-    },
-    {
-      "model": {
         "key": "sonnet",
         "canonical_id": null,
         "family": "Claude Sonnet"
@@ -4511,8 +2386,8 @@
         "claude-agent/sonnet#high",
         "claude-agent/sonnet#xhigh"
       ],
-      "counted": true,
-      "not_counted_reason": null,
+      "counted": false,
+      "not_counted_reason": "routes of mixed effort",
       "window": {
         "from": "2026-12-02",
         "to": "2026-12-02"
@@ -4534,7 +2409,7 @@
         "canonical_id": null,
         "family": null
       },
-      "effort": "unrecorded",
+      "effort": "default",
       "role_type": "build",
       "area": "real_work",
       "suite": null,
@@ -4565,7 +2440,7 @@
         "canonical_id": null,
         "family": "Hungerg"
       },
-      "effort": "unrecorded",
+      "effort": "default",
       "role_type": "build",
       "area": "real_work",
       "suite": null,
@@ -4596,7 +2471,7 @@
         "canonical_id": null,
         "family": "MiniMax M3.1 Flash"
       },
-      "effort": "unrecorded",
+      "effort": "default",
       "role_type": "build",
       "area": "real_work",
       "suite": null,
@@ -4627,7 +2502,7 @@
         "canonical_id": null,
         "family": "Go"
       },
-      "effort": "unrecorded",
+      "effort": "high",
       "role_type": "build",
       "area": "real_work",
       "suite": null,
@@ -4668,8 +2543,8 @@
         "opencode-go/hy4-flash-free#medium",
         "opencode-go/hy4-flash-free#none"
       ],
-      "counted": true,
-      "not_counted_reason": null,
+      "counted": false,
+      "not_counted_reason": "routes of mixed effort",
       "window": {
         "from": "2026-12-02",
         "to": "2026-12-02"
@@ -4691,7 +2566,7 @@
         "canonical_id": null,
         "family": null
       },
-      "effort": "unrecorded",
+      "effort": "default",
       "role_type": "build",
       "area": "real_work",
       "suite": null,
@@ -4722,7 +2597,7 @@
         "canonical_id": null,
         "family": "DeepSeek Flash"
       },
-      "effort": "unrecorded",
+      "effort": "default",
       "role_type": "build",
       "area": "real_work",
       "suite": null,
@@ -4753,7 +2628,7 @@
         "canonical_id": null,
         "family": "Go"
       },
-      "effort": "unrecorded",
+      "effort": "default",
       "role_type": "build",
       "area": "real_work",
       "suite": null,
@@ -4784,7 +2659,7 @@
         "canonical_id": null,
         "family": null
       },
-      "effort": "unrecorded",
+      "effort": "high",
       "role_type": "acceptance",
       "area": "real_work",
       "suite": null,
@@ -4826,8 +2701,8 @@
         "claude-code/claude-opus-5-5[1m]#high",
         "claude-code/claude-opus-5-5[1m]#medium"
       ],
-      "counted": true,
-      "not_counted_reason": null,
+      "counted": false,
+      "not_counted_reason": "routes of mixed effort",
       "window": {
         "from": "2026-12-02",
         "to": "2026-12-02"
@@ -4849,7 +2724,7 @@
         "canonical_id": null,
         "family": null
       },
-      "effort": "unrecorded",
+      "effort": "high",
       "role_type": "acceptance",
       "area": "real_work",
       "suite": null,
@@ -4880,7 +2755,7 @@
         "canonical_id": null,
         "family": "GPT Sol"
       },
-      "effort": "unrecorded",
+      "effort": "high",
       "role_type": "acceptance",
       "area": "real_work",
       "suite": null,
@@ -4920,8 +2795,8 @@
         "kimi-code-plan-cn/k3.1-pro",
         "kimi-code-plan-cn/k3.1-pro#high"
       ],
-      "counted": true,
-      "not_counted_reason": null,
+      "counted": false,
+      "not_counted_reason": "routes of mixed effort",
       "window": {
         "from": "2026-12-02",
         "to": "2026-12-02"
@@ -4952,8 +2827,8 @@
         "opencode-go/muse-spark-1.3-contributor",
         "opencode-go/muse-spark-1.3-contributor#high"
       ],
-      "counted": true,
-      "not_counted_reason": null,
+      "counted": false,
+      "not_counted_reason": "routes of mixed effort",
       "window": {
         "from": "2026-12-02",
         "to": "2026-12-02"
@@ -4975,7 +2850,7 @@
         "canonical_id": null,
         "family": null
       },
-      "effort": "unrecorded",
+      "effort": "high",
       "role_type": "acceptance",
       "area": "real_work",
       "suite": null,
@@ -5015,8 +2890,8 @@
         "claude-agent/sonnet#max",
         "claude-agent/sonnet#xhigh"
       ],
-      "counted": true,
-      "not_counted_reason": null,
+      "counted": false,
+      "not_counted_reason": "routes of mixed effort",
       "window": {
         "from": "2026-12-02",
         "to": "2026-12-02"
@@ -5048,8 +2923,8 @@
         "claude-code/claude-sonnet-5-5#high",
         "claude-code/claude-sonnet-5-5#max"
       ],
-      "counted": true,
-      "not_counted_reason": null,
+      "counted": false,
+      "not_counted_reason": "routes of mixed effort",
       "window": {
         "from": "2026-12-02",
         "to": "2026-12-02"
@@ -5080,8 +2955,8 @@
         "nvidia/stepfun-ai/step-5-preview",
         "nvidia/stepfun-ai/step-5-preview#high"
       ],
-      "counted": true,
-      "not_counted_reason": null,
+      "counted": false,
+      "not_counted_reason": "routes of mixed effort",
       "window": {
         "from": "2026-12-02",
         "to": "2026-12-02"
@@ -5103,7 +2978,7 @@
         "canonical_id": null,
         "family": null
       },
-      "effort": "unrecorded",
+      "effort": "high",
       "role_type": "acceptance",
       "area": "real_work",
       "suite": null,
@@ -5134,7 +3009,7 @@
         "canonical_id": null,
         "family": null
       },
-      "effort": "unrecorded",
+      "effort": "high",
       "role_type": "acceptance",
       "area": "real_work",
       "suite": null,
@@ -5165,7 +3040,7 @@
         "canonical_id": null,
         "family": null
       },
-      "effort": "unrecorded",
+      "effort": "high",
       "role_type": "acceptance",
       "area": "real_work",
       "suite": null,
@@ -5196,7 +3071,7 @@
         "canonical_id": null,
         "family": null
       },
-      "effort": "unrecorded",
+      "effort": "high",
       "role_type": "acceptance",
       "area": "real_work",
       "suite": null,
@@ -5227,7 +3102,7 @@
         "canonical_id": null,
         "family": "DeepSeek Flash"
       },
-      "effort": "unrecorded",
+      "effort": "default",
       "role_type": "acceptance",
       "area": "real_work",
       "suite": null,
@@ -5267,8 +3142,8 @@
         "opencode/glm-5.3-flash-free",
         "opencode/glm-5.3-flash-free#high"
       ],
-      "counted": true,
-      "not_counted_reason": null,
+      "counted": false,
+      "not_counted_reason": "routes of mixed effort",
       "window": {
         "from": "2026-12-02",
         "to": "2026-12-02"
@@ -5290,7 +3165,7 @@
         "canonical_id": null,
         "family": null
       },
-      "effort": "unrecorded",
+      "effort": "high",
       "role_type": "acceptance",
       "area": "real_work",
       "suite": null,
@@ -5330,8 +3205,8 @@
         "minimax-cn-coding-plan/MiniMax-M3",
         "minimax-cn-coding-plan/MiniMax-M3#high"
       ],
-      "counted": true,
-      "not_counted_reason": null,
+      "counted": false,
+      "not_counted_reason": "routes of mixed effort",
       "window": {
         "from": "2026-12-02",
         "to": "2026-12-02"
@@ -5353,7 +3228,7 @@
         "canonical_id": null,
         "family": "MiniMax M3.1 Flash"
       },
-      "effort": "unrecorded",
+      "effort": "default",
       "role_type": "acceptance",
       "area": "real_work",
       "suite": null,
@@ -5392,8 +3267,8 @@
       "routes": [
         "nvidia/minimaxai/minimax-m3.1-flash#thinking"
       ],
-      "counted": true,
-      "not_counted_reason": null,
+      "counted": false,
+      "not_counted_reason": "route variant outside effort value set",
       "window": {
         "from": "2026-12-02",
         "to": "2026-12-02"
@@ -5415,7 +3290,7 @@
         "canonical_id": null,
         "family": null
       },
-      "effort": "unrecorded",
+      "effort": "high",
       "role_type": "acceptance",
       "area": "real_work",
       "suite": null,
@@ -5446,7 +3321,7 @@
         "canonical_id": null,
         "family": "Go"
       },
-      "effort": "unrecorded",
+      "effort": "default",
       "role_type": "acceptance",
       "area": "real_work",
       "suite": null,
@@ -5486,8 +3361,8 @@
         "kimi-code-plan-cn/kimi-for-coding",
         "kimi-code-plan-cn/kimi-for-coding#high"
       ],
-      "counted": true,
-      "not_counted_reason": null,
+      "counted": false,
+      "not_counted_reason": "routes of mixed effort",
       "window": {
         "from": "2026-12-02",
         "to": "2026-12-02"
@@ -5509,7 +3384,7 @@
         "canonical_id": null,
         "family": null
       },
-      "effort": "unrecorded",
+      "effort": "high",
       "role_type": "acceptance",
       "area": "real_work",
       "suite": null,
@@ -5540,7 +3415,7 @@
         "canonical_id": null,
         "family": null
       },
-      "effort": "unrecorded",
+      "effort": "high",
       "role_type": "acceptance",
       "area": "real_work",
       "suite": null,
@@ -5571,7 +3446,7 @@
         "canonical_id": null,
         "family": null
       },
-      "effort": "unrecorded",
+      "effort": "high",
       "role_type": "acceptance",
       "area": "real_work",
       "suite": null,
@@ -5598,23 +3473,1406 @@
     },
     {
       "model": {
+        "key": "minimax-m3.1-flash",
+        "canonical_id": null,
+        "family": "MiniMax M3.1 Flash"
+      },
+      "effort": "default",
+      "role_type": "review",
+      "area": "real_work",
+      "suite": null,
+      "evidence_date": "2026-12-06",
+      "routes": [
+        "minimax-cn-coding-plan/MiniMax-M3.1-Flash"
+      ],
+      "counted": true,
+      "not_counted_reason": null,
+      "window": {
+        "from": "2026-10-28",
+        "to": "2026-12-06"
+      },
+      "decided": 138,
+      "runs_checked": 0,
+      "runs_unchecked": 138,
+      "pass": 99,
+      "fail": 39,
+      "pass_rate": 0.7174,
+      "roles": [
+        "adversarial",
+        "review-a",
+        "review-c"
+      ],
+      "tokens": null,
+      "tokens_note": "outcome database holds no token counts"
+    },
+    {
+      "model": {
+        "key": "claude-sonnet-5-5",
+        "canonical_id": null,
+        "family": null
+      },
+      "effort": "high",
+      "role_type": "review",
+      "area": "real_work",
+      "suite": null,
+      "evidence_date": "2026-11-17",
+      "routes": [
+        "claude-code/claude-sonnet-5-5#high"
+      ],
+      "counted": true,
+      "not_counted_reason": null,
+      "window": {
+        "from": "2026-10-29",
+        "to": "2026-11-17"
+      },
+      "decided": 164,
+      "runs_checked": 0,
+      "runs_unchecked": 164,
+      "pass": 119,
+      "fail": 45,
+      "pass_rate": 0.7256,
+      "roles": [
+        "adversarial",
+        "review-a",
+        "review-b",
+        "review-c"
+      ],
+      "tokens": null,
+      "tokens_note": "outcome database holds no token counts"
+    },
+    {
+      "model": {
+        "key": "kimi-for-coding",
+        "canonical_id": null,
+        "family": null
+      },
+      "effort": "high",
+      "role_type": "review",
+      "area": "real_work",
+      "suite": null,
+      "evidence_date": "2026-11-29",
+      "routes": [
+        "kimi-code-plan-cn/kimi-for-coding#high"
+      ],
+      "counted": true,
+      "not_counted_reason": null,
+      "window": {
+        "from": "2026-11-02",
+        "to": "2026-11-29"
+      },
+      "decided": 38,
+      "runs_checked": 0,
+      "runs_unchecked": 38,
+      "pass": 35,
+      "fail": 3,
+      "pass_rate": 0.9211,
+      "roles": [
+        "adversarial",
+        "review-a",
+        "review-b",
+        "review-c"
+      ],
+      "tokens": null,
+      "tokens_note": "outcome database holds no token counts"
+    },
+    {
+      "model": {
+        "key": "deepseek-v4.1-flash",
+        "canonical_id": null,
+        "family": "DeepSeek Flash"
+      },
+      "effort": "default",
+      "role_type": "review",
+      "area": "real_work",
+      "suite": null,
+      "evidence_date": "2026-11-22",
+      "routes": [
+        "opencode-go/deepseek-v4.1-flash"
+      ],
+      "counted": true,
+      "not_counted_reason": null,
+      "window": {
+        "from": "2026-11-01",
+        "to": "2026-11-22"
+      },
+      "decided": 79,
+      "runs_checked": 0,
+      "runs_unchecked": 79,
+      "pass": 62,
+      "fail": 17,
+      "pass_rate": 0.7848,
+      "roles": [
+        "adversarial",
+        "review-a",
+        "review-b",
+        "review-c",
+        "spec-review"
+      ],
+      "tokens": null,
+      "tokens_note": "outcome database holds no token counts"
+    },
+    {
+      "model": {
+        "key": "minimax-m3",
+        "canonical_id": null,
+        "family": null
+      },
+      "effort": "high",
+      "role_type": "review",
+      "area": "real_work",
+      "suite": null,
+      "evidence_date": "2026-12-07",
+      "routes": [
+        "minimax-cn-coding-plan/MiniMax-M3#high",
+        "volcengine-agent-plan/minimax-m3#high"
+      ],
+      "counted": true,
+      "not_counted_reason": null,
+      "window": {
+        "from": "2026-10-26",
+        "to": "2026-12-07"
+      },
+      "decided": 32,
+      "runs_checked": 0,
+      "runs_unchecked": 32,
+      "pass": 24,
+      "fail": 8,
+      "pass_rate": 0.75,
+      "roles": [
+        "adversarial",
+        "review-a",
+        "review-b",
+        "review-c"
+      ],
+      "tokens": null,
+      "tokens_note": "outcome database holds no token counts"
+    },
+    {
+      "model": {
+        "key": "mimo-v2.6-flash",
+        "canonical_id": null,
+        "family": "Go"
+      },
+      "effort": "default",
+      "role_type": "review",
+      "area": "real_work",
+      "suite": null,
+      "evidence_date": "2026-11-24",
+      "routes": [
+        "opencode-go/mimo-v2.6-flash"
+      ],
+      "counted": true,
+      "not_counted_reason": null,
+      "window": {
+        "from": "2026-11-01",
+        "to": "2026-11-24"
+      },
+      "decided": 108,
+      "runs_checked": 0,
+      "runs_unchecked": 108,
+      "pass": 84,
+      "fail": 24,
+      "pass_rate": 0.7778,
+      "roles": [
+        "adversarial",
+        "review-a",
+        "review-b",
+        "review-c"
+      ],
+      "tokens": null,
+      "tokens_note": "outcome database holds no token counts"
+    },
+    {
+      "model": {
+        "key": "kimi-k3.1-pro",
+        "canonical_id": null,
+        "family": null
+      },
+      "effort": "high",
+      "role_type": "review",
+      "area": "real_work",
+      "suite": null,
+      "evidence_date": "2026-11-15",
+      "routes": [
+        "coding-plan/kimi-k3.1-pro#high",
+        "opencode-go/kimi-k3.1-pro#high",
+        "volcengine-agent-plan/kimi-k3.1-pro#high"
+      ],
+      "counted": true,
+      "not_counted_reason": null,
+      "window": {
+        "from": "2026-10-26",
+        "to": "2026-11-15"
+      },
+      "decided": 18,
+      "runs_checked": 0,
+      "runs_unchecked": 18,
+      "pass": 9,
+      "fail": 9,
+      "pass_rate": 0.5,
+      "roles": [
+        "adversarial",
+        "review-b",
+        "review-c"
+      ],
+      "tokens": null,
+      "tokens_note": "outcome database holds no token counts"
+    },
+    {
+      "model": {
+        "key": "claude-opus-5-5",
+        "canonical_id": null,
+        "family": null
+      },
+      "effort": "high",
+      "role_type": "review",
+      "area": "real_work",
+      "suite": null,
+      "evidence_date": "2026-11-20",
+      "routes": [
+        "claude-code/claude-opus-5-5#high"
+      ],
+      "counted": true,
+      "not_counted_reason": null,
+      "window": {
+        "from": "2026-10-28",
+        "to": "2026-11-20"
+      },
+      "decided": 38,
+      "runs_checked": 0,
+      "runs_unchecked": 38,
+      "pass": 29,
+      "fail": 9,
+      "pass_rate": 0.7632,
+      "roles": [
+        "adversarial",
+        "review-a",
+        "review-b",
+        "review-c"
+      ],
+      "tokens": null,
+      "tokens_note": "outcome database holds no token counts"
+    },
+    {
+      "model": {
+        "key": "deepseek-flash",
+        "canonical_id": null,
+        "family": null
+      },
+      "effort": "high",
+      "role_type": "review",
+      "area": "real_work",
+      "suite": null,
+      "evidence_date": "2026-11-14",
+      "routes": [
+        "deepseek/deepseek-flash#high"
+      ],
+      "counted": true,
+      "not_counted_reason": null,
+      "window": {
+        "from": "2026-10-29",
+        "to": "2026-11-14"
+      },
+      "decided": 50,
+      "runs_checked": 0,
+      "runs_unchecked": 50,
+      "pass": 45,
+      "fail": 5,
+      "pass_rate": 0.9,
+      "roles": [
+        "adversarial",
+        "review-a",
+        "review-b",
+        "review-c"
+      ],
+      "tokens": null,
+      "tokens_note": "outcome database holds no token counts"
+    },
+    {
+      "model": {
+        "key": "muse-spark-1.3-contributor",
+        "canonical_id": null,
+        "family": "Go"
+      },
+      "effort": "high",
+      "role_type": "review",
+      "area": "real_work",
+      "suite": null,
+      "evidence_date": "2026-11-18",
+      "routes": [
+        "opencode-go/muse-spark-1.3-contributor#high"
+      ],
+      "counted": true,
+      "not_counted_reason": null,
+      "window": {
+        "from": "2026-10-30",
+        "to": "2026-11-18"
+      },
+      "decided": 140,
+      "runs_checked": 0,
+      "runs_unchecked": 140,
+      "pass": 117,
+      "fail": 23,
+      "pass_rate": 0.8357,
+      "roles": [
+        "adversarial",
+        "review-a",
+        "review-b",
+        "review-c",
+        "spec-review"
+      ],
+      "tokens": null,
+      "tokens_note": "outcome database holds no token counts"
+    },
+    {
+      "model": {
+        "key": "gpt-6-luna",
+        "canonical_id": null,
+        "family": null
+      },
+      "effort": "high",
+      "role_type": "review",
+      "area": "real_work",
+      "suite": null,
+      "evidence_date": "2026-11-26",
+      "routes": [
+        "openai/gpt-6-luna#high"
+      ],
+      "counted": true,
+      "not_counted_reason": null,
+      "window": {
+        "from": "2026-11-02",
+        "to": "2026-11-26"
+      },
+      "decided": 277,
+      "runs_checked": 0,
+      "runs_unchecked": 277,
+      "pass": 188,
+      "fail": 89,
+      "pass_rate": 0.6787,
+      "roles": [
+        "adversarial",
+        "review-a",
+        "review-c"
+      ],
+      "tokens": null,
+      "tokens_note": "outcome database holds no token counts"
+    },
+    {
+      "model": {
+        "key": "kimi-for-coding",
+        "canonical_id": null,
+        "family": null
+      },
+      "effort": "default",
+      "role_type": "review",
+      "area": "real_work",
+      "suite": null,
+      "evidence_date": "2026-12-07",
+      "routes": [
+        "kimi-code-plan-cn/kimi-for-coding"
+      ],
+      "counted": true,
+      "not_counted_reason": null,
+      "window": {
+        "from": "2026-10-31",
+        "to": "2026-12-07"
+      },
+      "decided": 155,
+      "runs_checked": 0,
+      "runs_unchecked": 155,
+      "pass": 120,
+      "fail": 35,
+      "pass_rate": 0.7742,
+      "roles": [
+        "adversarial",
+        "review-a",
+        "review-b",
+        "review-c",
+        "spec-review"
+      ],
+      "tokens": null,
+      "tokens_note": "outcome database holds no token counts"
+    },
+    {
+      "model": {
+        "key": "qwen3.8-max",
+        "canonical_id": null,
+        "family": null
+      },
+      "effort": "high",
+      "role_type": "review",
+      "area": "real_work",
+      "suite": null,
+      "evidence_date": "2026-11-16",
+      "routes": [
+        "bailian-token-plan/qwen3.8-max#high"
+      ],
+      "counted": true,
+      "not_counted_reason": null,
+      "window": {
+        "from": "2026-10-31",
+        "to": "2026-11-16"
+      },
+      "decided": 24,
+      "runs_checked": 0,
+      "runs_unchecked": 24,
+      "pass": 22,
+      "fail": 2,
+      "pass_rate": 0.9167,
+      "roles": [
+        "review-a",
+        "review-b",
+        "review-c"
+      ],
+      "tokens": null,
+      "tokens_note": "outcome database holds no token counts"
+    },
+    {
+      "model": {
+        "key": "minimax-m3.1-flash",
+        "canonical_id": null,
+        "family": "MiniMax M3.1 Flash"
+      },
+      "effort": "default",
+      "role_type": "tests",
+      "area": "real_work",
+      "suite": null,
+      "evidence_date": "2026-12-05",
+      "routes": [
+        "minimax-cn-coding-plan/MiniMax-M3.1-Flash"
+      ],
+      "counted": true,
+      "not_counted_reason": null,
+      "window": {
+        "from": "2026-11-07",
+        "to": "2026-12-05"
+      },
+      "decided": 30,
+      "runs_checked": 0,
+      "runs_unchecked": 30,
+      "pass": 30,
+      "fail": 0,
+      "pass_rate": 1.0,
+      "roles": [
+        "red"
+      ],
+      "tokens": null,
+      "tokens_note": "outcome database holds no token counts"
+    },
+    {
+      "model": {
+        "key": "glm-5.3",
+        "canonical_id": null,
+        "family": null
+      },
+      "effort": "high",
+      "role_type": "review",
+      "area": "real_work",
+      "suite": null,
+      "evidence_date": "2026-12-05",
+      "routes": [
+        "bailian-token-plan/glm-5.3#high",
+        "opencode-go/glm-5.3#high"
+      ],
+      "counted": true,
+      "not_counted_reason": null,
+      "window": {
+        "from": "2026-11-07",
+        "to": "2026-12-05"
+      },
+      "decided": 231,
+      "runs_checked": 0,
+      "runs_unchecked": 231,
+      "pass": 175,
+      "fail": 56,
+      "pass_rate": 0.7576,
+      "roles": [
+        "adversarial",
+        "review-a",
+        "review-b",
+        "review-c",
+        "spec-review"
+      ],
+      "tokens": null,
+      "tokens_note": "outcome database holds no token counts"
+    },
+    {
+      "model": {
+        "key": "stepfun-ai/step-5-preview",
+        "canonical_id": null,
+        "family": null
+      },
+      "effort": "high",
+      "role_type": "review",
+      "area": "real_work",
+      "suite": null,
+      "evidence_date": "2026-11-30",
+      "routes": [
+        "nvidia/stepfun-ai/step-5-preview#high"
+      ],
+      "counted": true,
+      "not_counted_reason": null,
+      "window": {
+        "from": "2026-11-08",
+        "to": "2026-11-30"
+      },
+      "decided": 54,
+      "runs_checked": 0,
+      "runs_unchecked": 54,
+      "pass": 49,
+      "fail": 5,
+      "pass_rate": 0.9074,
+      "roles": [
+        "adversarial",
+        "review-a",
+        "review-b",
+        "review-c"
+      ],
+      "tokens": null,
+      "tokens_note": "outcome database holds no token counts"
+    },
+    {
+      "model": {
+        "key": "minimaxai/minimax-m3.1-flash",
+        "canonical_id": null,
+        "family": null
+      },
+      "effort": "thinking",
+      "role_type": "review",
+      "area": "real_work",
+      "suite": null,
+      "evidence_date": "2026-11-14",
+      "routes": [
+        "nvidia/minimaxai/minimax-m3.1-flash#thinking"
+      ],
+      "counted": false,
+      "not_counted_reason": "variant outside effort set",
+      "window": {
+        "from": "2026-11-09",
+        "to": "2026-11-14"
+      },
+      "decided": 15,
+      "runs_checked": 0,
+      "runs_unchecked": 15,
+      "pass": 12,
+      "fail": 3,
+      "pass_rate": 0.8,
+      "roles": [
+        "review-a",
+        "review-b",
+        "review-c"
+      ],
+      "tokens": null,
+      "tokens_note": "outcome database holds no token counts"
+    },
+    {
+      "model": {
+        "key": "minimax-m3.1-flash",
+        "canonical_id": null,
+        "family": "MiniMax M3.1 Flash"
+      },
+      "effort": "default",
+      "role_type": "record",
+      "area": "real_work",
+      "suite": null,
+      "evidence_date": "2026-12-06",
+      "routes": [
+        "minimax-cn-coding-plan/MiniMax-M3.1-Flash"
+      ],
+      "counted": true,
+      "not_counted_reason": null,
+      "window": {
+        "from": "2026-11-09",
+        "to": "2026-12-06"
+      },
+      "decided": 56,
+      "runs_checked": 0,
+      "runs_unchecked": 56,
+      "pass": 51,
+      "fail": 5,
+      "pass_rate": 0.9107,
+      "roles": [
+        "record",
+        "small"
+      ],
+      "tokens": null,
+      "tokens_note": "outcome database holds no token counts"
+    },
+    {
+      "model": {
+        "key": "claude-sonnet-5-5",
+        "canonical_id": null,
+        "family": null
+      },
+      "effort": "high",
+      "role_type": "record",
+      "area": "real_work",
+      "suite": null,
+      "evidence_date": "2026-11-14",
+      "routes": [
+        "claude-code/claude-sonnet-5-5#high"
+      ],
+      "counted": true,
+      "not_counted_reason": null,
+      "window": {
+        "from": "2026-11-10",
+        "to": "2026-11-14"
+      },
+      "decided": 12,
+      "runs_checked": 0,
+      "runs_unchecked": 12,
+      "pass": 12,
+      "fail": 0,
+      "pass_rate": 1.0,
+      "roles": [
+        "record",
+        "small"
+      ],
+      "tokens": null,
+      "tokens_note": "outcome database holds no token counts"
+    },
+    {
+      "model": {
+        "key": "minimax-m3.1-flash-free",
+        "canonical_id": null,
+        "family": null
+      },
+      "effort": "high",
+      "role_type": "review",
+      "area": "real_work",
+      "suite": null,
+      "evidence_date": "2026-11-21",
+      "routes": [
+        "opencode/minimax-m3.1-flash-free#high"
+      ],
+      "counted": true,
+      "not_counted_reason": null,
+      "window": {
+        "from": "2026-11-11",
+        "to": "2026-11-21"
+      },
+      "decided": 23,
+      "runs_checked": 0,
+      "runs_unchecked": 23,
+      "pass": 12,
+      "fail": 11,
+      "pass_rate": 0.5217,
+      "roles": [
+        "adversarial",
+        "review-a",
+        "review-c"
+      ],
+      "tokens": null,
+      "tokens_note": "outcome database holds no token counts"
+    },
+    {
+      "model": {
+        "key": "deepseek-v4.1-flash-free",
+        "canonical_id": null,
+        "family": null
+      },
+      "effort": "high",
+      "role_type": "review",
+      "area": "real_work",
+      "suite": null,
+      "evidence_date": "2026-12-05",
+      "routes": [
+        "opencode/deepseek-v4.1-flash-free#high"
+      ],
+      "counted": true,
+      "not_counted_reason": null,
+      "window": {
+        "from": "2026-11-13",
+        "to": "2026-12-05"
+      },
+      "decided": 49,
+      "runs_checked": 0,
+      "runs_unchecked": 49,
+      "pass": 14,
+      "fail": 35,
+      "pass_rate": 0.2857,
+      "roles": [
+        "adversarial",
+        "review-a",
+        "review-b",
+        "review-c",
+        "spec-review"
+      ],
+      "tokens": null,
+      "tokens_note": "outcome database holds no token counts"
+    },
+    {
+      "model": {
+        "key": "deepseek-v4.1-flash",
+        "canonical_id": null,
+        "family": "DeepSeek Flash"
+      },
+      "effort": "default",
+      "role_type": "tests",
+      "area": "real_work",
+      "suite": null,
+      "evidence_date": "2026-11-18",
+      "routes": [
+        "opencode-go/deepseek-v4.1-flash"
+      ],
+      "counted": true,
+      "not_counted_reason": null,
+      "window": {
+        "from": "2026-11-14",
+        "to": "2026-11-18"
+      },
+      "decided": 24,
+      "runs_checked": 0,
+      "runs_unchecked": 24,
+      "pass": 22,
+      "fail": 2,
+      "pass_rate": 0.9167,
+      "roles": [
+        "red"
+      ],
+      "tokens": null,
+      "tokens_note": "outcome database holds no token counts"
+    },
+    {
+      "model": {
+        "key": "deepseek-v4.1-flash",
+        "canonical_id": null,
+        "family": "DeepSeek Flash"
+      },
+      "effort": "default",
+      "role_type": "record",
+      "area": "real_work",
+      "suite": null,
+      "evidence_date": "2026-11-18",
+      "routes": [
+        "opencode-go/deepseek-v4.1-flash"
+      ],
+      "counted": true,
+      "not_counted_reason": null,
+      "window": {
+        "from": "2026-11-15",
+        "to": "2026-11-18"
+      },
+      "decided": 12,
+      "runs_checked": 0,
+      "runs_unchecked": 12,
+      "pass": 10,
+      "fail": 2,
+      "pass_rate": 0.8333,
+      "roles": [
+        "record",
+        "small"
+      ],
+      "tokens": null,
+      "tokens_note": "outcome database holds no token counts"
+    },
+    {
+      "model": {
+        "key": "muse-spark-1.3-contributor",
+        "canonical_id": null,
+        "family": "Go"
+      },
+      "effort": "high",
+      "role_type": "tests",
+      "area": "real_work",
+      "suite": null,
+      "evidence_date": "2026-12-07",
+      "routes": [
+        "opencode-go/muse-spark-1.3-contributor#high"
+      ],
+      "counted": true,
+      "not_counted_reason": null,
+      "window": {
+        "from": "2026-11-15",
+        "to": "2026-12-07"
+      },
+      "decided": 266,
+      "runs_checked": 11,
+      "runs_unchecked": 255,
+      "pass": 254,
+      "fail": 12,
+      "pass_rate": 0.9549,
+      "roles": [
+        "red"
+      ],
+      "tokens": null,
+      "tokens_note": "outcome database holds no token counts"
+    },
+    {
+      "model": {
+        "key": "hy4-flash-free",
+        "canonical_id": null,
+        "family": "Hy"
+      },
+      "effort": "high",
+      "role_type": "tests",
+      "area": "real_work",
+      "suite": null,
+      "evidence_date": "2026-11-30",
+      "routes": [
+        "opencode-go/hy4-flash-free#high"
+      ],
+      "counted": true,
+      "not_counted_reason": null,
+      "window": {
+        "from": "2026-11-16",
+        "to": "2026-11-30"
+      },
+      "decided": 43,
+      "runs_checked": 0,
+      "runs_unchecked": 43,
+      "pass": 42,
+      "fail": 1,
+      "pass_rate": 0.9767,
+      "roles": [
+        "red"
+      ],
+      "tokens": null,
+      "tokens_note": "outcome database holds no token counts"
+    },
+    {
+      "model": {
+        "key": "hy4-flash-free",
+        "canonical_id": null,
+        "family": "Hy"
+      },
+      "effort": "high",
+      "role_type": "record",
+      "area": "real_work",
+      "suite": null,
+      "evidence_date": "2026-11-24",
+      "routes": [
+        "opencode-go/hy4-flash-free#high"
+      ],
+      "counted": true,
+      "not_counted_reason": null,
+      "window": {
+        "from": "2026-11-16",
+        "to": "2026-11-24"
+      },
+      "decided": 41,
+      "runs_checked": 0,
+      "runs_unchecked": 41,
+      "pass": 39,
+      "fail": 2,
+      "pass_rate": 0.9512,
+      "roles": [
+        "record",
+        "small"
+      ],
+      "tokens": null,
+      "tokens_note": "outcome database holds no token counts"
+    },
+    {
+      "model": {
+        "key": "deepseek-v4.1-flash-free",
+        "canonical_id": null,
+        "family": null
+      },
+      "effort": "high",
+      "role_type": "strategy",
+      "area": "real_work",
+      "suite": null,
+      "evidence_date": "2026-12-04",
+      "routes": [
+        "opencode/deepseek-v4.1-flash-free#high"
+      ],
+      "counted": true,
+      "not_counted_reason": null,
+      "window": {
+        "from": "2026-11-17",
+        "to": "2026-12-04"
+      },
+      "decided": 11,
+      "runs_checked": 0,
+      "runs_unchecked": 11,
+      "pass": 6,
+      "fail": 5,
+      "pass_rate": 0.5455,
+      "roles": [
+        "strategy"
+      ],
+      "tokens": null,
+      "tokens_note": "outcome database holds no token counts"
+    },
+    {
+      "model": {
+        "key": "claude-sonnet-5-5",
+        "canonical_id": null,
+        "family": null
+      },
+      "effort": "max",
+      "role_type": "review",
+      "area": "real_work",
+      "suite": null,
+      "evidence_date": "2026-11-22",
+      "routes": [
+        "claude-code/claude-sonnet-5-5#max"
+      ],
+      "counted": false,
+      "not_counted_reason": "variant outside effort set",
+      "window": {
+        "from": "2026-11-17",
+        "to": "2026-11-22"
+      },
+      "decided": 46,
+      "runs_checked": 0,
+      "runs_unchecked": 46,
+      "pass": 36,
+      "fail": 10,
+      "pass_rate": 0.7826,
+      "roles": [
+        "adversarial",
+        "review-a",
+        "review-b",
+        "review-c",
+        "spec-review"
+      ],
+      "tokens": null,
+      "tokens_note": "outcome database holds no token counts"
+    },
+    {
+      "model": {
+        "key": "hy4-flash-free",
+        "canonical_id": null,
+        "family": "Hy"
+      },
+      "effort": "high",
+      "role_type": "strategy",
+      "area": "real_work",
+      "suite": null,
+      "evidence_date": "2026-11-30",
+      "routes": [
+        "opencode-go/hy4-flash-free#high"
+      ],
+      "counted": true,
+      "not_counted_reason": null,
+      "window": {
+        "from": "2026-11-18",
+        "to": "2026-11-30"
+      },
+      "decided": 40,
+      "runs_checked": 0,
+      "runs_unchecked": 40,
+      "pass": 39,
+      "fail": 1,
+      "pass_rate": 0.975,
+      "roles": [
+        "strategy"
+      ],
+      "tokens": null,
+      "tokens_note": "outcome database holds no token counts"
+    },
+    {
+      "model": {
+        "key": "hy4-flash-free",
+        "canonical_id": null,
+        "family": "Hy"
+      },
+      "effort": "high",
+      "role_type": "review",
+      "area": "real_work",
+      "suite": null,
+      "evidence_date": "2026-12-06",
+      "routes": [
+        "opencode-go/hy4-flash-free#high",
+        "opencode/hy4-flash-free#high"
+      ],
+      "counted": true,
+      "not_counted_reason": null,
+      "window": {
+        "from": "2026-11-17",
+        "to": "2026-12-06"
+      },
+      "decided": 95,
+      "runs_checked": 0,
+      "runs_unchecked": 95,
+      "pass": 66,
+      "fail": 29,
+      "pass_rate": 0.6947,
+      "roles": [
+        "adversarial",
+        "review-b",
+        "review-c"
+      ],
+      "tokens": null,
+      "tokens_note": "outcome database holds no token counts"
+    },
+    {
+      "model": {
+        "key": "gpt-6.2-sol",
+        "canonical_id": null,
+        "family": "GPT Sol"
+      },
+      "effort": "high",
+      "role_type": "review",
+      "area": "real_work",
+      "suite": null,
+      "evidence_date": "2026-12-07",
+      "routes": [
+        "openai/gpt-6.2-sol#high"
+      ],
+      "counted": true,
+      "not_counted_reason": null,
+      "window": {
+        "from": "2026-11-19",
+        "to": "2026-12-07"
+      },
+      "decided": 630,
+      "runs_checked": 1,
+      "runs_unchecked": 629,
+      "pass": 310,
+      "fail": 320,
+      "pass_rate": 0.4921,
+      "roles": [
+        "adversarial",
+        "review-a",
+        "review-b",
+        "review-c",
+        "spec-review"
+      ],
+      "tokens": null,
+      "tokens_note": "outcome database holds no token counts"
+    },
+    {
+      "model": {
+        "key": "gpt-6.1-sol",
+        "canonical_id": null,
+        "family": null
+      },
+      "effort": "high",
+      "role_type": "review",
+      "area": "real_work",
+      "suite": null,
+      "evidence_date": "2026-11-22",
+      "routes": [
+        "openai/gpt-6.1-sol#high"
+      ],
+      "counted": true,
+      "not_counted_reason": null,
+      "window": {
+        "from": "2026-11-19",
+        "to": "2026-11-22"
+      },
+      "decided": 189,
+      "runs_checked": 0,
+      "runs_unchecked": 189,
+      "pass": 117,
+      "fail": 72,
+      "pass_rate": 0.619,
+      "roles": [
+        "adversarial",
+        "review-a",
+        "review-b",
+        "review-c",
+        "spec-review"
+      ],
+      "tokens": null,
+      "tokens_note": "outcome database holds no token counts"
+    },
+    {
+      "model": {
+        "key": "beam-free",
+        "canonical_id": null,
+        "family": null
+      },
+      "effort": "default",
+      "role_type": "review",
+      "area": "real_work",
+      "suite": null,
+      "evidence_date": "2026-12-05",
+      "routes": [
+        "opencode/beam-free"
+      ],
+      "counted": true,
+      "not_counted_reason": null,
+      "window": {
+        "from": "2026-11-21",
+        "to": "2026-12-05"
+      },
+      "decided": 41,
+      "runs_checked": 0,
+      "runs_unchecked": 41,
+      "pass": 38,
+      "fail": 3,
+      "pass_rate": 0.9268,
+      "roles": [
+        "review-b",
+        "review-c"
+      ],
+      "tokens": null,
+      "tokens_note": "outcome database holds no token counts"
+    },
+    {
+      "model": {
+        "key": "mimo-v2.6-flash-free",
+        "canonical_id": null,
+        "family": null
+      },
+      "effort": "default",
+      "role_type": "review",
+      "area": "real_work",
+      "suite": null,
+      "evidence_date": "2026-12-05",
+      "routes": [
+        "opencode/mimo-v2.6-flash-free"
+      ],
+      "counted": true,
+      "not_counted_reason": null,
+      "window": {
+        "from": "2026-11-24",
+        "to": "2026-12-05"
+      },
+      "decided": 18,
+      "runs_checked": 0,
+      "runs_unchecked": 18,
+      "pass": 14,
+      "fail": 4,
+      "pass_rate": 0.7778,
+      "roles": [
+        "adversarial",
+        "review-a",
+        "review-b",
+        "review-c"
+      ],
+      "tokens": null,
+      "tokens_note": "outcome database holds no token counts"
+    },
+    {
+      "model": {
+        "key": "opus",
+        "canonical_id": null,
+        "family": null
+      },
+      "effort": "high",
+      "role_type": "review",
+      "area": "real_work",
+      "suite": null,
+      "evidence_date": "2026-12-04",
+      "routes": [
+        "claude-agent/opus#high"
+      ],
+      "counted": true,
+      "not_counted_reason": null,
+      "window": {
+        "from": "2026-11-24",
+        "to": "2026-12-04"
+      },
+      "decided": 42,
+      "runs_checked": 0,
+      "runs_unchecked": 42,
+      "pass": 24,
+      "fail": 18,
+      "pass_rate": 0.5714,
+      "roles": [
+        "review-a",
+        "review-c"
+      ],
+      "tokens": null,
+      "tokens_note": "outcome database holds no token counts"
+    },
+    {
+      "model": {
+        "key": "sonnet",
+        "canonical_id": null,
+        "family": null
+      },
+      "effort": "max",
+      "role_type": "review",
+      "area": "real_work",
+      "suite": null,
+      "evidence_date": "2026-11-24",
+      "routes": [
+        "claude-agent/sonnet#max"
+      ],
+      "counted": false,
+      "not_counted_reason": "variant outside effort set",
+      "window": {
+        "from": "2026-11-24",
+        "to": "2026-11-24"
+      },
+      "decided": 11,
+      "runs_checked": 0,
+      "runs_unchecked": 11,
+      "pass": 8,
+      "fail": 3,
+      "pass_rate": 0.7273,
+      "roles": [
+        "adversarial",
+        "review-b",
+        "spec-review"
+      ],
+      "tokens": null,
+      "tokens_note": "outcome database holds no token counts"
+    },
+    {
+      "model": {
+        "key": "sonnet",
+        "canonical_id": null,
+        "family": null
+      },
+      "effort": "xhigh",
+      "role_type": "review",
+      "area": "real_work",
+      "suite": null,
+      "evidence_date": "2026-12-06",
+      "routes": [
+        "claude-agent/sonnet#xhigh"
+      ],
+      "counted": true,
+      "not_counted_reason": null,
+      "window": {
+        "from": "2026-11-24",
+        "to": "2026-12-06"
+      },
+      "decided": 90,
+      "runs_checked": 0,
+      "runs_unchecked": 90,
+      "pass": 59,
+      "fail": 31,
+      "pass_rate": 0.6556,
+      "roles": [
+        "adversarial",
+        "review-a",
+        "review-b",
+        "review-c",
+        "spec-review"
+      ],
+      "tokens": null,
+      "tokens_note": "outcome database holds no token counts"
+    },
+    {
+      "model": {
+        "key": "sonnet",
+        "canonical_id": null,
+        "family": null
+      },
+      "effort": "xhigh",
+      "role_type": "strategy",
+      "area": "real_work",
+      "suite": null,
+      "evidence_date": "2026-12-07",
+      "routes": [
+        "claude-agent/sonnet#xhigh"
+      ],
+      "counted": true,
+      "not_counted_reason": null,
+      "window": {
+        "from": "2026-11-28",
+        "to": "2026-12-07"
+      },
+      "decided": 30,
+      "runs_checked": 0,
+      "runs_unchecked": 30,
+      "pass": 30,
+      "fail": 0,
+      "pass_rate": 1.0,
+      "roles": [
+        "strategy"
+      ],
+      "tokens": null,
+      "tokens_note": "outcome database holds no token counts"
+    },
+    {
+      "model": {
+        "key": "glm-5.4",
+        "canonical_id": null,
+        "family": null
+      },
+      "effort": "high",
+      "role_type": "review",
+      "area": "real_work",
+      "suite": null,
+      "evidence_date": "2026-12-05",
+      "routes": [
+        "volcengine-agent-plan/glm-5.4#high"
+      ],
+      "counted": true,
+      "not_counted_reason": null,
+      "window": {
+        "from": "2026-11-28",
+        "to": "2026-12-05"
+      },
+      "decided": 14,
+      "runs_checked": 0,
+      "runs_unchecked": 14,
+      "pass": 14,
+      "fail": 0,
+      "pass_rate": 1.0,
+      "roles": [
+        "review-a",
+        "review-b"
+      ],
+      "tokens": null,
+      "tokens_note": "outcome database holds no token counts"
+    },
+    {
+      "model": {
+        "key": "sonnet",
+        "canonical_id": null,
+        "family": "Claude Sonnet"
+      },
+      "effort": "high",
+      "role_type": "tests",
+      "area": "real_work",
+      "suite": null,
+      "evidence_date": "2026-12-05",
+      "routes": [
+        "claude-agent/sonnet#high"
+      ],
+      "counted": true,
+      "not_counted_reason": null,
+      "window": {
+        "from": "2026-12-02",
+        "to": "2026-12-05"
+      },
+      "decided": 18,
+      "runs_checked": 0,
+      "runs_unchecked": 18,
+      "pass": 18,
+      "fail": 0,
+      "pass_rate": 1.0,
+      "roles": [
+        "red"
+      ],
+      "tokens": null,
+      "tokens_note": "outcome database holds no token counts"
+    },
+    {
+      "model": {
         "key": "deepseek-v4.1-flash",
         "canonical_id": null,
         "family": null
       },
-      "effort": "unrecorded",
-      "role_type": "record",
-      "area": "batch",
+      "effort": "high",
+      "role_type": "review",
+      "area": "real_work",
       "suite": null,
-      "evidence_date": null,
-      "routes": [],
-      "counted": false,
-      "not_counted_reason": "no evidence",
-      "runs": [],
-      "n": 0,
-      "worst": null,
-      "median": null,
-      "tokens": null
+      "evidence_date": "2026-12-05",
+      "routes": [
+        "opencode/deepseek-v4.1-flash#high"
+      ],
+      "counted": true,
+      "not_counted_reason": null,
+      "window": {
+        "from": "2026-12-04",
+        "to": "2026-12-05"
+      },
+      "decided": 35,
+      "runs_checked": 0,
+      "runs_unchecked": 35,
+      "pass": 25,
+      "fail": 10,
+      "pass_rate": 0.7143,
+      "roles": [
+        "review-a",
+        "review-b",
+        "review-c",
+        "spec-review"
+      ],
+      "tokens": null,
+      "tokens_note": "outcome database holds no token counts"
     },
     {
       "model": {
@@ -5704,26 +4962,6 @@
       },
       "effort": "unrecorded",
       "role_type": "tests",
-      "area": "batch",
-      "suite": null,
-      "evidence_date": null,
-      "routes": [],
-      "counted": false,
-      "not_counted_reason": "no evidence",
-      "runs": [],
-      "n": 0,
-      "worst": null,
-      "median": null,
-      "tokens": null
-    },
-    {
-      "model": {
-        "key": "mimo-v2.6-flash-free",
-        "canonical_id": null,
-        "family": null
-      },
-      "effort": "unrecorded",
-      "role_type": "review",
       "area": "batch",
       "suite": null,
       "evidence_date": null,
@@ -5883,26 +5121,6 @@
         "family": null
       },
       "effort": "unrecorded",
-      "role_type": "review",
-      "area": "batch",
-      "suite": null,
-      "evidence_date": null,
-      "routes": [],
-      "counted": false,
-      "not_counted_reason": "no evidence",
-      "runs": [],
-      "n": 0,
-      "worst": null,
-      "median": null,
-      "tokens": null
-    },
-    {
-      "model": {
-        "key": "glm-5.3",
-        "canonical_id": null,
-        "family": null
-      },
-      "effort": "unrecorded",
       "role_type": "record",
       "area": "batch",
       "suite": null,
@@ -5983,67 +5201,7 @@
         "family": null
       },
       "effort": "unrecorded",
-      "role_type": "review",
-      "area": "batch",
-      "suite": null,
-      "evidence_date": null,
-      "routes": [],
-      "counted": false,
-      "not_counted_reason": "no evidence",
-      "runs": [],
-      "n": 0,
-      "worst": null,
-      "median": null,
-      "tokens": null
-    },
-    {
-      "model": {
-        "key": "deepseek-v4.1-flash-free",
-        "canonical_id": null,
-        "family": null
-      },
-      "effort": "unrecorded",
       "role_type": "record",
-      "area": "batch",
-      "suite": null,
-      "evidence_date": null,
-      "routes": [],
-      "counted": false,
-      "not_counted_reason": "no evidence",
-      "runs": [],
-      "n": 0,
-      "worst": null,
-      "median": null,
-      "tokens": null
-    },
-    {
-      "model": {
-        "key": "deepseek-v4.1-flash-free",
-        "canonical_id": null,
-        "family": null
-      },
-      "effort": "unrecorded",
-      "role_type": "strategy",
-      "area": "batch",
-      "suite": null,
-      "evidence_date": null,
-      "routes": [],
-      "counted": false,
-      "not_counted_reason": "no evidence",
-      "runs": [],
-      "n": 0,
-      "worst": null,
-      "median": null,
-      "tokens": null
-    },
-    {
-      "model": {
-        "key": "hy4-flash-free",
-        "canonical_id": null,
-        "family": null
-      },
-      "effort": "unrecorded",
-      "role_type": "tests",
       "area": "batch",
       "suite": null,
       "evidence_date": null,
@@ -6064,46 +5222,6 @@
       },
       "effort": "unrecorded",
       "role_type": "acceptance",
-      "area": "batch",
-      "suite": null,
-      "evidence_date": null,
-      "routes": [],
-      "counted": false,
-      "not_counted_reason": "no evidence",
-      "runs": [],
-      "n": 0,
-      "worst": null,
-      "median": null,
-      "tokens": null
-    },
-    {
-      "model": {
-        "key": "hy4-flash-free",
-        "canonical_id": null,
-        "family": null
-      },
-      "effort": "unrecorded",
-      "role_type": "record",
-      "area": "batch",
-      "suite": null,
-      "evidence_date": null,
-      "routes": [],
-      "counted": false,
-      "not_counted_reason": "no evidence",
-      "runs": [],
-      "n": 0,
-      "worst": null,
-      "median": null,
-      "tokens": null
-    },
-    {
-      "model": {
-        "key": "hy4-flash-free",
-        "canonical_id": null,
-        "family": null
-      },
-      "effort": "unrecorded",
-      "role_type": "strategy",
       "area": "batch",
       "suite": null,
       "evidence_date": null,
@@ -6243,26 +5361,6 @@
         "family": null
       },
       "effort": "unrecorded",
-      "role_type": "record",
-      "area": "batch",
-      "suite": null,
-      "evidence_date": null,
-      "routes": [],
-      "counted": false,
-      "not_counted_reason": "no evidence",
-      "runs": [],
-      "n": 0,
-      "worst": null,
-      "median": null,
-      "tokens": null
-    },
-    {
-      "model": {
-        "key": "minimax-m3.1-flash",
-        "canonical_id": null,
-        "family": null
-      },
-      "effort": "unrecorded",
       "role_type": "strategy",
       "area": "batch",
       "suite": null,
@@ -6283,47 +5381,7 @@
         "family": null
       },
       "effort": "unrecorded",
-      "role_type": "tests",
-      "area": "batch",
-      "suite": null,
-      "evidence_date": null,
-      "routes": [],
-      "counted": false,
-      "not_counted_reason": "no evidence",
-      "runs": [],
-      "n": 0,
-      "worst": null,
-      "median": null,
-      "tokens": null
-    },
-    {
-      "model": {
-        "key": "sonnet",
-        "canonical_id": null,
-        "family": null
-      },
-      "effort": "unrecorded",
       "role_type": "record",
-      "area": "batch",
-      "suite": null,
-      "evidence_date": null,
-      "routes": [],
-      "counted": false,
-      "not_counted_reason": "no evidence",
-      "runs": [],
-      "n": 0,
-      "worst": null,
-      "median": null,
-      "tokens": null
-    },
-    {
-      "model": {
-        "key": "sonnet",
-        "canonical_id": null,
-        "family": null
-      },
-      "effort": "unrecorded",
-      "role_type": "strategy",
       "area": "batch",
       "suite": null,
       "evidence_date": null,
@@ -6364,26 +5422,6 @@
       },
       "effort": "unrecorded",
       "role_type": "tests",
-      "area": "batch",
-      "suite": null,
-      "evidence_date": null,
-      "routes": [],
-      "counted": false,
-      "not_counted_reason": "no evidence",
-      "runs": [],
-      "n": 0,
-      "worst": null,
-      "median": null,
-      "tokens": null
-    },
-    {
-      "model": {
-        "key": "opus",
-        "canonical_id": null,
-        "family": null
-      },
-      "effort": "unrecorded",
-      "role_type": "review",
       "area": "batch",
       "suite": null,
       "evidence_date": null,
@@ -6483,26 +5521,6 @@
         "family": null
       },
       "effort": "unrecorded",
-      "role_type": "review",
-      "area": "batch",
-      "suite": null,
-      "evidence_date": null,
-      "routes": [],
-      "counted": false,
-      "not_counted_reason": "no evidence",
-      "runs": [],
-      "n": 0,
-      "worst": null,
-      "median": null,
-      "tokens": null
-    },
-    {
-      "model": {
-        "key": "kimi-for-coding",
-        "canonical_id": null,
-        "family": null
-      },
-      "effort": "unrecorded",
       "role_type": "record",
       "area": "batch",
       "suite": null,
@@ -6664,26 +5682,6 @@
       },
       "effort": "unrecorded",
       "role_type": "tests",
-      "area": "batch",
-      "suite": null,
-      "evidence_date": null,
-      "routes": [],
-      "counted": false,
-      "not_counted_reason": "no evidence",
-      "runs": [],
-      "n": 0,
-      "worst": null,
-      "median": null,
-      "tokens": null
-    },
-    {
-      "model": {
-        "key": "minimax-m3",
-        "canonical_id": null,
-        "family": null
-      },
-      "effort": "unrecorded",
-      "role_type": "review",
       "area": "batch",
       "suite": null,
       "evidence_date": null,
@@ -6924,26 +5922,6 @@
       },
       "effort": "unrecorded",
       "role_type": "strategy",
-      "area": "batch",
-      "suite": null,
-      "evidence_date": null,
-      "routes": [],
-      "counted": false,
-      "not_counted_reason": "no evidence",
-      "runs": [],
-      "n": 0,
-      "worst": null,
-      "median": null,
-      "tokens": null
-    },
-    {
-      "model": {
-        "key": "gpt-6-luna",
-        "canonical_id": null,
-        "family": null
-      },
-      "effort": "unrecorded",
-      "role_type": "review",
       "area": "batch",
       "suite": null,
       "evidence_date": null,
@@ -7484,26 +6462,6 @@
       },
       "effort": "unrecorded",
       "role_type": "tests",
-      "area": "batch",
-      "suite": null,
-      "evidence_date": null,
-      "routes": [],
-      "counted": false,
-      "not_counted_reason": "no evidence",
-      "runs": [],
-      "n": 0,
-      "worst": null,
-      "median": null,
-      "tokens": null
-    },
-    {
-      "model": {
-        "key": "glm-5.4",
-        "canonical_id": null,
-        "family": null
-      },
-      "effort": "unrecorded",
-      "role_type": "review",
       "area": "batch",
       "suite": null,
       "evidence_date": null,
@@ -7784,26 +6742,6 @@
       },
       "effort": "unrecorded",
       "role_type": "tests",
-      "area": "batch",
-      "suite": null,
-      "evidence_date": null,
-      "routes": [],
-      "counted": false,
-      "not_counted_reason": "no evidence",
-      "runs": [],
-      "n": 0,
-      "worst": null,
-      "median": null,
-      "tokens": null
-    },
-    {
-      "model": {
-        "key": "deepseek-flash",
-        "canonical_id": null,
-        "family": null
-      },
-      "effort": "unrecorded",
-      "role_type": "review",
       "area": "batch",
       "suite": null,
       "evidence_date": null,

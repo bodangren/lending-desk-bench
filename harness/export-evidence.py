@@ -35,6 +35,19 @@ TRACK_SUITES = {
 ROLE_TYPES = ("build", "tests", "review", "acceptance", "record", "strategy")
 EFFORTS = ("high", "medium", "low", "xhigh", "default", "unrecorded")
 VALUE_EFFORTS = ("high", "medium", "low", "xhigh", "default")
+OUTCOME_EFFORTS = ("high", "medium", "low", "xhigh", "default")
+OUTCOME_TOKENS_NOTE = "outcome database holds no token counts"
+NEW_ROLE_MAP = {
+    "red": "tests",
+    "review-a": "review",
+    "review-b": "review",
+    "review-c": "review",
+    "spec-review": "review",
+    "adversarial": "review",
+    "record": "record",
+    "small": "record",
+    "strategy": "strategy",
+}
 MIN_COUNT = 5
 FILTER_VALUE = "cost-order/run_check/1"
 TOKENS_NOTE = "real-work source has no four-class producer-round split"
@@ -244,6 +257,7 @@ def parse_args(argv):
     parser.add_argument("--requests", default=None)
     parser.add_argument("--run-check", default=None)
     parser.add_argument("--outcomes-input", default=None)
+    parser.add_argument("--outcomes-db", default=None)
     parser.add_argument("--runs-dir", default=None)
     return parser.parse_args(argv)
 
@@ -585,11 +599,30 @@ def row_identity_tuple(row):
     )
 
 
+def withdrawn_match(row):
+    """Identity for a withdrawn mark: key, role, area and suite (FR-15).
+
+    The effort takes no part, so a mark from an older revision still binds
+    a rebuilt row with a new effort.
+    """
+    model = row.get("model") if isinstance(row, dict) else None
+    key = model.get("key") if isinstance(model, dict) else None
+    suite = row.get("suite") if isinstance(row, dict) else None
+    suite_id = suite.get("id") if isinstance(suite, dict) else None
+    return (
+        key,
+        row.get("role_type") if isinstance(row, dict) else None,
+        row.get("area") if isinstance(row, dict) else None,
+        suite_id,
+    )
+
+
 def withdrawn_run_ids(prev_rows, match):
-    """Run ids that a previous row with the same identity marks withdrawn."""
+    """Run ids that a previous row with the same key, role, area and suite
+    marks withdrawn."""
     found = set()
     for row in prev_rows:
-        if row_identity_tuple(row) != match:
+        if withdrawn_match(row) != match:
             continue
         runs = row.get("runs")
         if not isinstance(runs, list):
@@ -703,7 +736,7 @@ def benchmark_rows(models, catalog, prev_rows_list, current_rev, runs_dir):
                 "state": state,
                 "tokens": row_tokens,
             })
-        match = row_identity_tuple(row)
+        match = withdrawn_match(row)
         sticky = withdrawn_run_ids(prev_rows_list, match)
         for run in runs:
             if run.get("run_id") in sticky:
@@ -779,7 +812,7 @@ def tracks_rows(tracks_doc, catalog, prev_rows_list, current_rev, runs_dir):
                     "state": state,
                     "tokens": None,
                 })
-            match = row_identity_tuple(row)
+            match = withdrawn_match(row)
             sticky = withdrawn_run_ids(prev_rows_list, match)
             for run in runs:
                 if run.get("run_id") in sticky:
@@ -839,7 +872,7 @@ def review_rows(review_doc, catalog, prev_rows_list):
                 "blocker_recall": item.get("blocker_recall"),
                 "false_claims": item.get("false_claims"),
             })
-        match = row_identity_tuple(row)
+        match = withdrawn_match(row)
         sticky = withdrawn_run_ids(prev_rows_list, match)
         for run in runs:
             if run.get("run_id") in sticky:
@@ -1320,7 +1353,14 @@ def answer_requests(requests, rows, routed, catalog, clock):
     return answers
 
 
-def read_run_check(db_path):
+def read_run_check_map(db_path):
+    """Map run_check run_id to (state, left_pick, ran_on).
+
+    Returns None when the database file is missing (no filter, no key).
+    A database that exists but cannot be read, or that lacks the table or
+    a column, is a failed read. The `ran_on` column is optional: older
+    databases without it read with `ran_on` None for every row.
+    """
     if not os.path.exists(db_path):
         return None
     quoted = db_path.replace("%", "%25").replace("?", "%3F").replace("#", "%23")
@@ -1330,20 +1370,278 @@ def read_run_check(db_path):
         raise Fail("run_check: cannot open database: %s" % exc)
     try:
         try:
-            cursor = connection.execute("SELECT run_id, state, left_pick FROM run_check")
+            cursor = connection.execute(
+                "SELECT run_id, state, left_pick, ran_on FROM run_check")
             fetched = cursor.fetchall()
-        except sqlite3.Error as exc:
-            raise Fail("run_check: cannot read table run_check: %s" % exc)
+        except sqlite3.Error:
+            try:
+                cursor = connection.execute(
+                    "SELECT run_id, state, left_pick FROM run_check")
+                fetched = [(run_id, state, left_pick, None)
+                           for run_id, state, left_pick in cursor.fetchall()]
+            except sqlite3.Error as exc:
+                raise Fail("run_check: cannot read table run_check: %s" % exc)
     finally:
         connection.close()
-    allowed = set()
-    for run_id, state, left_pick in fetched:
+    table = {}
+    for run_id, state, left_pick, ran_on in fetched:
         if type(run_id) is not int:
             continue
-        if state != "checked" or left_pick != 0:
+        table[run_id] = (state, left_pick, ran_on)
+    return table
+
+
+def strict_allowed_ids(run_check_map):
+    """Run ids summed by the FR-4 filter: state checked and left_pick 0."""
+    if run_check_map is None:
+        return None
+    return set(run_id for run_id, (state, left_pick, _ran_on)
+               in run_check_map.items()
+               if state == "checked" and left_pick == 0)
+
+
+def clean_outcome_route(route):
+    """First token of an outcome route, or None when the shape is excluded.
+
+    Excluded: no "/", an empty provider part, an empty model part, and the
+    literal route "x/y". The effort keeps trailing punctuation.
+    """
+    if not isinstance(route, str):
+        return None
+    stripped = route.strip()
+    if stripped == "":
+        return None
+    token = stripped.split()[0]
+    token = token.replace("[1m]", "")
+    if token == "" or token == "x/y":
+        return None
+    if "/" not in token:
+        return None
+    provider, rest = token.split("/", 1)
+    if provider == "":
+        return None
+    if rest.split("#", 1)[0] == "":
+        return None
+    return token
+
+
+def outcome_identity(token):
+    """(model key, effort) of a cleaned outcome route (FR-15).
+
+    The provider prefix is stripped and the model part is lower-cased per
+    FR-2. A route with no "#" gives effort "default". A key may hold a
+    slash: nested provider routes keep the slash in the key.
+    """
+    if "#" in token:
+        base, effort = token.split("#", 1)
+        if effort == "":
+            effort = "default"
+    else:
+        base, effort = token, "default"
+    if "/" in base:
+        rest = base.split("/", 1)[1]
+    else:
+        rest = base
+    return rest.lower(), effort
+
+
+def read_outcomes_db(db_path):
+    """Outcome rows for the new-row builder (FR-15).
+
+    Returns None when the database file is missing: no new rows. Only the
+    columns id, started_at, role, route and result are read; no other
+    column reaches the evidence file or stderr. The database opens
+    read-only.
+    """
+    if db_path is None or not os.path.exists(db_path):
+        return None
+    quoted = db_path.replace("%", "%25").replace("?", "%3F").replace("#", "%23")
+    try:
+        connection = sqlite3.connect("file:%s?mode=ro" % quoted, uri=True)
+    except sqlite3.Error as exc:
+        raise Fail("outcomes-db: cannot open database: %s" % exc)
+    try:
+        try:
+            cursor = connection.execute(
+                "SELECT id, started_at, role, route, result FROM runs")
+            fetched = cursor.fetchall()
+        except sqlite3.Error as exc:
+            raise Fail("outcomes-db: cannot read table runs: %s" % exc)
+    finally:
+        connection.close()
+    rows = []
+    for run_id, started_at, role, route, result in fetched:
+        rows.append({
+            "id": run_id,
+            "started_at": started_at,
+            "role": role,
+            "route": route,
+            "result": result,
+        })
+    return rows
+
+
+def stored_identity_loose(prev_rows_list, key, role_type):
+    """Stored identity for a new row across efforts (FR-15).
+
+    Matches previous real-work rows with the same key and role type whose
+    suite is null, whatever their effort. Returns (None, None) unless
+    exactly one stored value is found.
+    """
+    canonicals = set()
+    families = set()
+    for row in prev_rows_list:
+        if not isinstance(row, dict):
             continue
-        allowed.add(run_id)
-    return allowed
+        if row.get("role_type") != role_type or row.get("area") != "real_work":
+            continue
+        if row.get("suite") is not None:
+            continue
+        model = row.get("model")
+        if not isinstance(model, dict) or model.get("key") != key:
+            continue
+        if isinstance(model.get("canonical_id"), str):
+            canonicals.add(model["canonical_id"])
+        if isinstance(model.get("family"), str):
+            families.add(model["family"])
+    canonical = next(iter(canonicals)) if len(canonicals) == 1 else None
+    family = next(iter(families)) if len(families) == 1 else None
+    return canonical, family
+
+
+def build_outcomes_rows(outcome_rows, run_check_map, catalog, prev_rows_list,
+                         family_routes):
+    """New real-work rows from decided outcome runs (FR-15).
+
+    Returns (rows, tally). The tally counts decided runs by first exclusion
+    reason: route_shape, left_pick, ran_on_differs, role_no_row. A run with
+    no run_check row stays in the sums; a run is excluded only when the
+    run_check row proves a left pick (left_pick 1, or a differing ran_on).
+    Groups with fewer than 10 decided runs get no row.
+    """
+    tally = {"route_shape": 0, "left_pick": 0, "ran_on_differs": 0,
+             "role_no_row": 0}
+    groups = {}
+    order = []
+    for item in outcome_rows:
+        if not isinstance(item, dict):
+            continue
+        result = item.get("result")
+        if result != "pass" and result != "fail":
+            continue
+        token = clean_outcome_route(item.get("route"))
+        if token is None:
+            tally["route_shape"] += 1
+            continue
+        run_id = item.get("id")
+        mark = run_check_map.get(run_id) if isinstance(run_check_map, dict) else None
+        if mark is not None:
+            _state, left_pick, ran_on = mark
+            if left_pick == 1:
+                tally["left_pick"] += 1
+                continue
+            if (isinstance(ran_on, str) and ran_on != ""
+                    and clean_outcome_route(ran_on) != token):
+                tally["ran_on_differs"] += 1
+                continue
+        role_type = NEW_ROLE_MAP.get(item.get("role"))
+        if role_type is None:
+            tally["role_no_row"] += 1
+            continue
+        key, effort = outcome_identity(token)
+        started = item.get("started_at")
+        if (isinstance(started, str) and len(started) >= 10
+                and DATE_RE.match(started[:10])):
+            date = started[:10]
+        else:
+            date = None
+        group_key = (key, effort, role_type)
+        group = groups.get(group_key)
+        if group is None:
+            group = {"key": key, "effort": effort, "role_type": role_type,
+                     "routes": set(), "roles": set(), "pass": 0, "fail": 0,
+                     "dates": [], "checked": 0, "unchecked": 0}
+            groups[group_key] = group
+            order.append(group_key)
+        group["routes"].add(token)
+        if isinstance(item.get("role"), str):
+            group["roles"].add(item["role"])
+        if result == "pass":
+            group["pass"] += 1
+        else:
+            group["fail"] += 1
+        if date is not None:
+            group["dates"].append(date)
+        if mark is not None and mark[0] == "checked" and mark[1] == 0:
+            group["checked"] += 1
+        else:
+            group["unchecked"] += 1
+    rows = []
+    for group_key in order:
+        group = groups[group_key]
+        decided = group["pass"] + group["fail"]
+        if decided < 10:
+            continue
+        routes = sorted(group["routes"])
+        canonical = None
+        family = None
+        if catalog is not None:
+            for route in routes:
+                hit_canonical, hit_family = catalog_identity(catalog, route)
+                if canonical is None and hit_canonical is not None:
+                    canonical = hit_canonical
+                if family is None and hit_family is not None:
+                    family = hit_family
+                if canonical is not None and family is not None:
+                    break
+        if canonical is None and family is None:
+            stored_canonical, stored_family = stored_identity(
+                prev_rows_list, (group["key"], group["effort"],
+                                 group["role_type"], "real_work", None))
+            if stored_canonical is None and stored_family is None:
+                stored_canonical, stored_family = stored_identity_loose(
+                    prev_rows_list, group["key"], group["role_type"])
+            canonical = stored_canonical
+            family = stored_family
+        if family is None:
+            for route in routes:
+                if route in family_routes:
+                    family = family_routes[route]
+                    break
+        evidence = max(group["dates"]) if group["dates"] else None
+        if group["dates"]:
+            window = {"from": min(group["dates"]), "to": max(group["dates"])}
+        else:
+            window = {"from": None, "to": None}
+        if group["effort"] in OUTCOME_EFFORTS:
+            counted = True
+            reason = None
+        else:
+            counted = False
+            reason = "variant outside effort set"
+        rows.append({
+            "model": {"key": group["key"], "canonical_id": canonical,
+                      "family": family},
+            "effort": group["effort"],
+            "role_type": group["role_type"],
+            "area": "real_work",
+            "suite": None,
+            "evidence_date": evidence,
+            "routes": routes,
+            "counted": counted,
+            "not_counted_reason": reason,
+            "window": window,
+            "decided": decided,
+            "runs_checked": group["checked"],
+            "runs_unchecked": group["unchecked"],
+            "pass": group["pass"],
+            "fail": group["fail"],
+            "pass_rate": round(group["pass"] / decided, 4),
+            "roles": sorted(group["roles"]),
+            "tokens": None,
+            "tokens_note": OUTCOME_TOKENS_NOTE,
+        })
+    return rows, tally
 
 
 def find_outcome_date(outcomes_dir):
@@ -1478,6 +1776,10 @@ def build_document(args, script_harness, repo, home):
     outcomes_dir = pick(args.outcomes_input, "BENCH_EVIDENCE_OUTCOMES",
                         os.path.join(home, ".local", "share", "lending-desk-bench",
                                      "model-guide", "input"))
+    outcomes_db_path = pick(getattr(args, "outcomes_db", None),
+                            "BENCH_EVIDENCE_OUTCOMES_DB",
+                            os.path.join(home, ".local", "state", "ra-quota",
+                                         "outcomes.sqlite"))
     runs_dir = pick(getattr(args, "runs_dir", None), "BENCH_EVIDENCE_RUNS",
                     os.path.join(repo, "runs"))
 
@@ -1517,12 +1819,27 @@ def build_document(args, script_harness, repo, home):
 
     current_rev = current_fixture_revision(script_harness, benchmark_doc, tracks_doc)
 
-    allowed_ids = read_run_check(run_check_path)
-    filter_active = allowed_ids is not None
-    if filter_active:
-        real_doc = filtered_real_work(allowed_ids, outcomes_dir, script_harness)
-    else:
+    family_routes = load_family_routes(repo)
+    run_check_map = read_run_check_map(run_check_path)
+    outcome_rows = read_outcomes_db(outcomes_db_path)
+    fresh_rows = []
+    if outcome_rows is not None:
         real_doc = require_dict(load_json_file(real_work_path, "real-work"), "real-work")
+        fresh_rows, tally = build_outcomes_rows(
+            outcome_rows, run_check_map, catalog, prev_rows_list, family_routes)
+        print("outcomes: excluded decided runs: route_shape=%d left_pick=%d "
+              "ran_on_differs=%d role_no_row=%d"
+              % (tally["route_shape"], tally["left_pick"],
+                 tally["ran_on_differs"], tally["role_no_row"]),
+              file=sys.stderr)
+        filter_active = run_check_map is not None
+    else:
+        allowed_ids = strict_allowed_ids(run_check_map)
+        filter_active = allowed_ids is not None
+        if filter_active:
+            real_doc = filtered_real_work(allowed_ids, outcomes_dir, script_harness)
+        else:
+            real_doc = require_dict(load_json_file(real_work_path, "real-work"), "real-work")
 
     batch = []
     batch.extend(benchmark_rows(benchmark_doc.get("models", []), catalog,
@@ -1530,18 +1847,10 @@ def build_document(args, script_harness, repo, home):
     batch.extend(tracks_rows(tracks_doc, catalog, prev_rows_list, current_rev,
                              runs_dir))
     batch.extend(review_rows(review_doc, catalog, prev_rows_list))
-    family_routes = load_family_routes(repo)
     real_rows, _window = real_work_rows(real_doc, catalog, prev_rows_list, family_routes)
 
-    rows = merge_row_groups(batch + real_rows)
+    rows = merge_row_groups(batch + real_rows + fresh_rows)
     apply_stored_identity(rows, catalog, prev_rows_list, family_routes)
-
-    current_tuples = set(row_identity_tuple(row) for row in rows)
-    for prev_row in prev_rows_list:
-        if not isinstance(prev_row, dict):
-            continue
-        if row_identity_tuple(prev_row) not in current_tuples:
-            rows.append(prev_row)
 
     if len(routed) == 0:
         force_no_evidence(rows)
