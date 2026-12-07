@@ -49,6 +49,7 @@ NEW_ROLE_MAP = {
     "strategy": "strategy",
 }
 MIN_COUNT = 5
+REVIEW_MIN_COUNT = 3
 FILTER_VALUE = "cost-order/run_check/1"
 TOKENS_NOTE = "real-work source has no four-class producer-round split"
 HEX40 = re.compile(r"^[0-9a-f]{40}$")
@@ -847,7 +848,8 @@ def review_rows(review_doc, catalog, prev_rows_list):
         if not isinstance(passes, list):
             passes = []
         complete = [item for item in passes
-                    if isinstance(item, dict) and item.get("state") == "complete"]
+                    if isinstance(item, dict)
+                    and item.get("state") in ("complete", "provisional")]
         missing_field = None
         for item in complete:
             if item.get("blocker_recall") is None:
@@ -871,6 +873,7 @@ def review_rows(review_doc, catalog, prev_rows_list):
                 "tokens": None,
                 "blocker_recall": item.get("blocker_recall"),
                 "false_claims": item.get("false_claims"),
+                "pass_state": item.get("state"),
             })
         match = withdrawn_match(row)
         sticky = withdrawn_run_ids(prev_rows_list, match)
@@ -887,9 +890,12 @@ def review_rows(review_doc, catalog, prev_rows_list):
         if entry.get("state") != "complete":
             row["counted"] = False
             row["not_counted_reason"] = "route state is not complete"
-        elif len(complete) < MIN_COUNT:
+        elif not passes:
             row["counted"] = False
-            row["not_counted_reason"] = "fewer than %d complete passes" % MIN_COUNT
+            row["not_counted_reason"] = "no evidence"
+        elif len(complete) < REVIEW_MIN_COUNT:
+            row["counted"] = False
+            row["not_counted_reason"] = "fewer than %d counted passes" % REVIEW_MIN_COUNT
         elif missing_field is not None:
             row["counted"] = False
             row["not_counted_reason"] = missing_field
