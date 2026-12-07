@@ -39,6 +39,99 @@ FILTER_VALUE = "cost-order/run_check/1"
 TOKENS_NOTE = "real-work source has no four-class producer-round split"
 HEX40 = re.compile(r"^[0-9a-f]{40}$")
 DATE_RE = re.compile(r"^(\d{4})-(\d{2})-(\d{2})$")
+NAMED_EFFORTS = ("high", "medium", "low", "xhigh")
+
+
+def run_record_date(runs_dir, run_id):
+    """Return the UTC session date of a run, or None when unreadable."""
+    if not isinstance(run_id, str) or run_id == "":
+        return None
+    if not isinstance(runs_dir, str) or runs_dir == "":
+        return None
+    path = os.path.join(runs_dir, run_id, "artifacts",
+                        "executor", "session-export.json")
+    try:
+        with open(path, encoding="utf-8") as handle:
+            doc = json.load(handle)
+    except (OSError, UnicodeDecodeError, ValueError):
+        return None
+    if not isinstance(doc, dict):
+        return None
+    info = doc.get("info")
+    if not isinstance(info, dict):
+        return None
+    timing = info.get("time")
+    if not isinstance(timing, dict):
+        return None
+    created = timing.get("created")
+    if isinstance(created, bool):
+        return None
+    if not isinstance(created, (int, float)):
+        return None
+    try:
+        moment = datetime.fromtimestamp(created / 1000, tz=timezone.utc)
+    except (OverflowError, OSError, ValueError):
+        return None
+    return moment.strftime("%Y-%m-%d")
+
+
+def run_record_effort(runs_dir, run_id):
+    """Return the named run effort, or None when the run is silent."""
+    if not isinstance(run_id, str) or run_id == "":
+        return None
+    if not isinstance(runs_dir, str) or runs_dir == "":
+        return None
+    ident_path = os.path.join(runs_dir, run_id, "artifacts",
+                              "execution-identity.json")
+    try:
+        with open(ident_path, encoding="utf-8") as handle:
+            ident = json.load(handle)
+    except (OSError, UnicodeDecodeError, ValueError):
+        return None
+    if not isinstance(ident, dict):
+        return None
+    variant = ident.get("variant")
+    if variant not in NAMED_EFFORTS:
+        return None
+    sess_path = os.path.join(runs_dir, run_id, "artifacts",
+                             "executor", "session-export.json")
+    try:
+        with open(sess_path, encoding="utf-8") as handle:
+            sess = json.load(handle)
+    except (OSError, UnicodeDecodeError, ValueError):
+        return None
+    if not isinstance(sess, dict):
+        return None
+    info = sess.get("info")
+    if not isinstance(info, dict):
+        return None
+    model = info.get("model")
+    if not isinstance(model, dict):
+        return None
+    if model.get("variant") != variant:
+        return None
+    return variant
+
+
+def apply_run_records(row, runs, runs_dir):
+    """Set run dates, the row date and the row effort from run records."""
+    for run in runs:
+        if not isinstance(run, dict):
+            continue
+        run["date"] = run_record_date(runs_dir, run.get("run_id"))
+    live = [run for run in runs
+            if isinstance(run, dict) and run.get("state") != "withdrawn"]
+    dates = [run.get("date") for run in live
+             if isinstance(run.get("date"), str)]
+    row["evidence_date"] = max(dates) if dates else None
+    named = set()
+    for run in live:
+        effort = run_record_effort(runs_dir, run.get("run_id"))
+        if effort is not None:
+            named.add(effort)
+    if len(named) == 1:
+        row["effort"] = next(iter(named))
+    return named
 
 
 class Fail(Exception):
@@ -63,6 +156,7 @@ def parse_args(argv):
     parser.add_argument("--requests", default=None)
     parser.add_argument("--run-check", default=None)
     parser.add_argument("--outcomes-input", default=None)
+    parser.add_argument("--runs-dir", default=None)
     return parser.parse_args(argv)
 
 
@@ -461,7 +555,7 @@ def finish_batch_runs(row, runs, repeat_n, repeat_worst, repeat_median):
     return row
 
 
-def benchmark_rows(models, catalog, prev_rows_list, current_rev):
+def benchmark_rows(models, catalog, prev_rows_list, current_rev, runs_dir):
     rows = []
     for entry in models:
         if not isinstance(entry, dict):
@@ -475,15 +569,12 @@ def benchmark_rows(models, catalog, prev_rows_list, current_rev):
             key, effort = derive_route(route)
             routes = [route]
         canonical, family = catalog_identity(catalog, route) if routes else (None, None)
-        evidence = entry.get("evidence_date")
-        if not isinstance(evidence, str):
-            evidence = None
         usage = entry.get("usage")
         row_tokens = tokens_of(usage) if "usage" in entry else None
         if "usage" in entry and not isinstance(usage, dict):
             row_tokens = None
         row = make_batch_row(key, canonical, family, effort, "build",
-                             "build", current_rev, evidence, routes)
+                             "build", current_rev, None, routes)
         row["tokens"] = row_tokens
         defect = None
         if not isinstance(entry.get("id"), str) or entry.get("id") == "":
@@ -519,7 +610,7 @@ def benchmark_rows(models, catalog, prev_rows_list, current_rev):
                 state = "counted"
             runs.append({
                 "run_id": run_id,
-                "date": evidence,
+                "date": None,
                 "score": score,
                 "state": state,
                 "tokens": row_tokens,
@@ -529,6 +620,7 @@ def benchmark_rows(models, catalog, prev_rows_list, current_rev):
         for run in runs:
             if run.get("run_id") in sticky:
                 run["state"] = "withdrawn"
+        apply_run_records(row, runs, runs_dir)
         if defect is not None:
             row["counted"] = False
             row["not_counted_reason"] = defect
@@ -537,11 +629,20 @@ def benchmark_rows(models, catalog, prev_rows_list, current_rev):
         if defect is not None:
             row["counted"] = False
             row["not_counted_reason"] = defect
+        live_efforts = set()
+        for run in runs:
+            if isinstance(run, dict) and run.get("state") != "withdrawn":
+                effort = run_record_effort(runs_dir, run.get("run_id"))
+                if effort is not None:
+                    live_efforts.add(effort)
+        if len(live_efforts) > 1:
+            row["counted"] = False
+            row["not_counted_reason"] = "mixed run effort"
         rows.append(row)
     return rows
 
 
-def tracks_rows(tracks_doc, catalog, prev_rows_list, current_rev):
+def tracks_rows(tracks_doc, catalog, prev_rows_list, current_rev, runs_dir):
     rows = []
     tracks = tracks_doc.get("tracks")
     if not isinstance(tracks, dict):
@@ -569,11 +670,8 @@ def tracks_rows(tracks_doc, catalog, prev_rows_list, current_rev):
                 key, effort = derive_route(route)
                 routes = [route]
             canonical, family = catalog_identity(catalog, route) if routes else (None, None)
-            evidence = entry.get("evidence_date")
-            if not isinstance(evidence, str):
-                evidence = None
             row = make_batch_row(key, canonical, family, effort, role,
-                                 suite_id, current_rev, evidence, routes)
+                                 suite_id, current_rev, None, routes)
             row["tokens"] = None
             defect = None
             if not isinstance(entry.get("slug"), str) or entry.get("slug") == "":
@@ -597,7 +695,7 @@ def tracks_rows(tracks_doc, catalog, prev_rows_list, current_rev):
                     state = "counted"
                 runs.append({
                     "run_id": run_id,
-                    "date": evidence,
+                    "date": None,
                     "score": score,
                     "state": state,
                     "tokens": None,
@@ -607,6 +705,7 @@ def tracks_rows(tracks_doc, catalog, prev_rows_list, current_rev):
             for run in runs:
                 if run.get("run_id") in sticky:
                     run["state"] = "withdrawn"
+            apply_run_records(row, runs, runs_dir)
             if defect is not None:
                 row["counted"] = False
                 row["not_counted_reason"] = defect
@@ -615,6 +714,15 @@ def tracks_rows(tracks_doc, catalog, prev_rows_list, current_rev):
             if defect is not None:
                 row["counted"] = False
                 row["not_counted_reason"] = defect
+            live_efforts = set()
+            for run in runs:
+                if isinstance(run, dict) and run.get("state") != "withdrawn":
+                    effort = run_record_effort(runs_dir, run.get("run_id"))
+                    if effort is not None:
+                        live_efforts.add(effort)
+            if len(live_efforts) > 1:
+                row["counted"] = False
+                row["not_counted_reason"] = "mixed run effort"
             rows.append(row)
     return rows
 
@@ -1292,6 +1400,8 @@ def build_document(args, script_harness, repo, home):
     outcomes_dir = pick(args.outcomes_input, "BENCH_EVIDENCE_OUTCOMES",
                         os.path.join(home, ".local", "share", "lending-desk-bench",
                                      "model-guide", "input"))
+    runs_dir = pick(getattr(args, "runs_dir", None), "BENCH_EVIDENCE_RUNS",
+                    os.path.join(repo, "runs"))
 
     benchmark_doc = require_dict(load_json_file(benchmark_path, "benchmark"), "benchmark")
     if not isinstance(benchmark_doc.get("models"), list):
@@ -1338,8 +1448,9 @@ def build_document(args, script_harness, repo, home):
 
     batch = []
     batch.extend(benchmark_rows(benchmark_doc.get("models", []), catalog,
-                                prev_rows_list, current_rev))
-    batch.extend(tracks_rows(tracks_doc, catalog, prev_rows_list, current_rev))
+                                prev_rows_list, current_rev, runs_dir))
+    batch.extend(tracks_rows(tracks_doc, catalog, prev_rows_list, current_rev,
+                             runs_dir))
     batch.extend(review_rows(review_doc, catalog, prev_rows_list))
     family_routes = load_family_routes(repo)
     real_rows, _window = real_work_rows(real_doc, catalog, prev_rows_list, family_routes)

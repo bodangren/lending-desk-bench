@@ -1,8 +1,8 @@
 {
   "schema": "bench-evidence/1",
-  "revision": 1,
-  "published_at": "2026-12-07T02:02:05Z",
-  "bench_commit": "3b4deb575a0e0a28e4a363e2b3cdd43b10529ebc",
+  "revision": 2,
+  "published_at": "2026-12-07T12:35:17Z",
+  "bench_commit": "21d317afe2e0ef4889b5cdaa14320b049710b625",
   "suites": [
     {
       "id": "build",
@@ -49,7 +49,7 @@
         "id": "build",
         "revision": 2
       },
-      "evidence_date": null,
+      "evidence_date": "2026-12-01",
       "routes": [
         "opencode-go/longcat-2.5"
       ],
@@ -58,7 +58,7 @@
       "runs": [
         {
           "run_id": "a-longcat-2-5-2026w49-r1",
-          "date": null,
+          "date": "2026-12-01",
           "score": 90.2,
           "state": "counted",
           "tokens": {
@@ -70,7 +70,7 @@
         },
         {
           "run_id": "a-longcat-2-5-2026w49-r2",
-          "date": null,
+          "date": "2026-12-01",
           "score": 95.2,
           "state": "counted",
           "tokens": {
@@ -82,7 +82,7 @@
         },
         {
           "run_id": "a-longcat-2-5-2026w49-r3",
-          "date": null,
+          "date": "2026-12-01",
           "score": 95.2,
           "state": "counted",
           "tokens": {
@@ -116,7 +116,7 @@
         "id": "build",
         "revision": 2
       },
-      "evidence_date": null,
+      "evidence_date": "2026-11-16",
       "routes": [
         "opencode-go/qwen3.8-flash"
       ],
@@ -125,7 +125,7 @@
       "runs": [
         {
           "run_id": "a-qwen3-8-flash-2026w47-r1",
-          "date": null,
+          "date": "2026-11-16",
           "score": 94.8,
           "state": "counted",
           "tokens": {
@@ -137,7 +137,7 @@
         },
         {
           "run_id": "a-qwen3-8-flash-2026w47-r2",
-          "date": null,
+          "date": "2026-11-16",
           "score": 95.2,
           "state": "counted",
           "tokens": {
@@ -149,7 +149,7 @@
         },
         {
           "run_id": "a-qwen3-8-flash-2026w47-r3",
-          "date": null,
+          "date": "2026-11-16",
           "score": 96.5,
           "state": "counted",
           "tokens": {
@@ -183,7 +183,7 @@
         "id": "build",
         "revision": 2
       },
-      "evidence_date": null,
+      "evidence_date": "2026-11-26",
       "routes": [
         "opencode-go/hungerg-free"
       ],
@@ -192,7 +192,7 @@
       "runs": [
         {
           "run_id": "a-hungerg-free-2026w48-r1",
-          "date": null,
+          "date": "2026-11-26",
           "score": 92.9,
           "state": "counted",
           "tokens": {
@@ -204,7 +204,7 @@
         },
         {
           "run_id": "a-hungerg-free-2026w48-r2",
-          "date": null,
+          "date": "2026-11-26",
           "score": 95.2,
           "state": "counted",
           "tokens": {
@@ -216,7 +216,7 @@
         },
         {
           "run_id": "a-hungerg-free-2026w48-r3",
-          "date": null,
+          "date": "2026-11-26",
           "score": 95.7,
           "state": "counted",
           "tokens": {
@@ -250,7 +250,7 @@
         "id": "build",
         "revision": 2
       },
-      "evidence_date": null,
+      "evidence_date": "2026-10-24",
       "routes": [
         "opencode-go/deepseek-v4.1-flash"
       ],
@@ -259,7 +259,7 @@
       "runs": [
         {
           "run_id": "a-deepseek-v4-1-flash-2026w43-r1",
-          "date": null,
+          "date": "2026-10-24",
           "score": 95.0,
           "state": "counted",
           "tokens": {
@@ -293,7 +293,7 @@
         "id": "build",
         "revision": 2
       },
-      "evidence_date": null,
+      "evidence_date": "2026-11-15",
       "routes": [
         "opencode-go/mimo-v2.6-flash"
       ],
@@ -302,7 +302,7 @@
       "runs": [
         {
           "run_id": "a-mimo-v2-6-flash-2026w46-r1",
-          "date": null,
+          "date": "2026-11-15",
           "score": 91.7,
           "state": "counted",
           "tokens": {
@@ -314,7 +314,7 @@
         },
         {
           "run_id": "a-mimo-v2-6-flash-2026w46-r2",
-          "date": null,
+          "date": "2026-11-15",
           "score": 95.0,
           "state": "counted",
           "tokens": {
@@ -326,7 +326,7 @@
         },
         {
           "run_id": "a-mimo-v2-6-flash-2026w46-r3",
-          "date": null,
+          "date": "2026-11-15",
           "score": 95.7,
           "state": "counted",
           "tokens": {
@@ -360,7 +360,7 @@
         "id": "build",
         "revision": 2
       },
-      "evidence_date": null,
+      "evidence_date": "2026-11-25",
       "routes": [
         "opencode-go/mimo-v2.6-pro"
       ],
@@ -369,7 +369,7 @@
       "runs": [
         {
           "run_id": "a-mimo-v2-6-pro-2026w48-r1",
-          "date": null,
+          "date": "2026-11-25",
           "score": 94.2,
           "state": "counted",
           "tokens": {
@@ -381,7 +381,7 @@
         },
         {
           "run_id": "a-mimo-v2-6-pro-2026w48-r2",
-          "date": null,
+          "date": "2026-11-25",
           "score": 94.6,
           "state": "counted",
           "tokens": {
@@ -393,7 +393,7 @@
         },
         {
           "run_id": "a-mimo-v2-6-pro-2026w48-r3",
-          "date": null,
+          "date": "2026-11-25",
           "score": 94.7,
           "state": "counted",
           "tokens": {
@@ -427,7 +427,7 @@
         "id": "build",
         "revision": 2
       },
-      "evidence_date": null,
+      "evidence_date": "2026-10-24",
       "routes": [
         "opencode-go/gpt-6-luna"
       ],
@@ -436,7 +436,7 @@
       "runs": [
         {
           "run_id": "a-gpt-6-luna-2026w43-r1",
-          "date": null,
+          "date": "2026-10-24",
           "score": 94.5,
           "state": "counted",
           "tokens": {
@@ -470,7 +470,7 @@
         "id": "build",
         "revision": 2
       },
-      "evidence_date": null,
+      "evidence_date": "2026-11-27",
       "routes": [
         "opencode-go/hy4-flash-free"
       ],
@@ -479,7 +479,7 @@
       "runs": [
         {
           "run_id": "a-hy4-flash-free-2026w48-r1",
-          "date": null,
+          "date": "2026-11-27",
           "score": 89.5,
           "state": "counted",
           "tokens": {
@@ -491,7 +491,7 @@
         },
         {
           "run_id": "a-hy4-flash-free-2026w48-r2",
-          "date": null,
+          "date": "2026-11-27",
           "score": 93.0,
           "state": "counted",
           "tokens": {
@@ -503,7 +503,7 @@
         },
         {
           "run_id": "a-hy4-flash-free-2026w48-r3",
-          "date": null,
+          "date": "2026-11-27",
           "score": 94.5,
           "state": "counted",
           "tokens": {
@@ -537,7 +537,7 @@
         "id": "build",
         "revision": 2
       },
-      "evidence_date": null,
+      "evidence_date": "2026-11-15",
       "routes": [
         "opencode-go/muse-spark-1.3-contributor"
       ],
@@ -546,7 +546,7 @@
       "runs": [
         {
           "run_id": "a-muse-spark-1-3-contributor-2026w46-r1",
-          "date": null,
+          "date": "2026-11-15",
           "score": 92.6,
           "state": "counted",
           "tokens": {
@@ -558,7 +558,7 @@
         },
         {
           "run_id": "a-muse-spark-1-3-contributor-2026w46-r2",
-          "date": null,
+          "date": "2026-11-15",
           "score": 92.7,
           "state": "counted",
           "tokens": {
@@ -570,7 +570,7 @@
         },
         {
           "run_id": "a-muse-spark-1-3-contributor-2026w46-r3",
-          "date": null,
+          "date": "2026-11-15",
           "score": 92.7,
           "state": "counted",
           "tokens": {
@@ -604,7 +604,7 @@
         "id": "build",
         "revision": 2
       },
-      "evidence_date": null,
+      "evidence_date": "2026-10-24",
       "routes": [
         "opencode-go/minimax-m3.1-flash"
       ],
@@ -613,7 +613,7 @@
       "runs": [
         {
           "run_id": "a-minimax-m3-1-flash-2026w43-r1",
-          "date": null,
+          "date": "2026-10-24",
           "score": 91.1,
           "state": "counted",
           "tokens": {
@@ -647,7 +647,7 @@
         "id": "build",
         "revision": 2
       },
-      "evidence_date": null,
+      "evidence_date": "2026-11-15",
       "routes": [
         "opencode-go/glm-5.3-flash"
       ],
@@ -656,7 +656,7 @@
       "runs": [
         {
           "run_id": "a-glm-5-3-flash-2026w46-r1",
-          "date": null,
+          "date": "2026-11-15",
           "score": 89.8,
           "state": "counted",
           "tokens": {
@@ -668,7 +668,7 @@
         },
         {
           "run_id": "a-glm-5-3-flash-2026w46-r2",
-          "date": null,
+          "date": "2026-11-15",
           "score": 89.9,
           "state": "counted",
           "tokens": {
@@ -680,7 +680,7 @@
         },
         {
           "run_id": "a-glm-5-3-flash-2026w46-r3",
-          "date": null,
+          "date": "2026-11-15",
           "score": 90.8,
           "state": "counted",
           "tokens": {
@@ -714,7 +714,7 @@
         "id": "build",
         "revision": 2
       },
-      "evidence_date": null,
+      "evidence_date": "2026-10-24",
       "routes": [
         "opencode-go/claude-haiku-5-5"
       ],
@@ -723,7 +723,7 @@
       "runs": [
         {
           "run_id": "a-claude-haiku-5-5-2026w43-r1",
-          "date": null,
+          "date": "2026-10-24",
           "score": 88.9,
           "state": "counted",
           "tokens": {
@@ -757,7 +757,7 @@
         "id": "bugfix",
         "revision": 2
       },
-      "evidence_date": null,
+      "evidence_date": "2026-11-15",
       "routes": [
         "opencode-go/beam-free"
       ],
@@ -766,14 +766,14 @@
       "runs": [
         {
           "run_id": "bf-a-beam-free-2026w46-r1",
-          "date": null,
+          "date": "2026-11-15",
           "score": 100.0,
           "state": "counted",
           "tokens": null
         },
         {
           "run_id": "bf-b-beam-free-2026w46-r1",
-          "date": null,
+          "date": "2026-11-15",
           "score": 100.0,
           "state": "counted",
           "tokens": null
@@ -797,7 +797,7 @@
         "id": "bugfix",
         "revision": 2
       },
-      "evidence_date": null,
+      "evidence_date": "2026-11-15",
       "routes": [
         "opencode-go/glm-5.3-flash"
       ],
@@ -806,14 +806,14 @@
       "runs": [
         {
           "run_id": "bf-a-glm-5-3-flash-2026w46-r1",
-          "date": null,
+          "date": "2026-11-15",
           "score": 100.0,
           "state": "counted",
           "tokens": null
         },
         {
           "run_id": "bf-b-glm-5-3-flash-2026w46-r1",
-          "date": null,
+          "date": "2026-11-15",
           "score": 100.0,
           "state": "counted",
           "tokens": null
@@ -837,7 +837,7 @@
         "id": "bugfix",
         "revision": 2
       },
-      "evidence_date": null,
+      "evidence_date": "2026-11-15",
       "routes": [
         "opencode-go/iceman-contributor-free"
       ],
@@ -846,14 +846,14 @@
       "runs": [
         {
           "run_id": "bf-a-iceman-contributor-free-2026w46-r1",
-          "date": null,
+          "date": "2026-11-15",
           "score": 100.0,
           "state": "counted",
           "tokens": null
         },
         {
           "run_id": "bf-b-iceman-contributor-free-2026w46-r1",
-          "date": null,
+          "date": "2026-11-15",
           "score": 100.0,
           "state": "counted",
           "tokens": null
@@ -877,7 +877,7 @@
         "id": "bugfix",
         "revision": 2
       },
-      "evidence_date": null,
+      "evidence_date": "2026-12-01",
       "routes": [
         "opencode-go/longcat-2.5"
       ],
@@ -886,14 +886,14 @@
       "runs": [
         {
           "run_id": "bf-a-longcat-2-5-2026w49-r1",
-          "date": null,
+          "date": "2026-12-01",
           "score": 100.0,
           "state": "counted",
           "tokens": null
         },
         {
           "run_id": "bf-b-longcat-2-5-2026w49-r1",
-          "date": null,
+          "date": "2026-12-01",
           "score": 100.0,
           "state": "counted",
           "tokens": null
@@ -917,7 +917,7 @@
         "id": "bugfix",
         "revision": 2
       },
-      "evidence_date": null,
+      "evidence_date": "2026-11-15",
       "routes": [
         "opencode-go/mimo-v2.6-flash"
       ],
@@ -926,14 +926,14 @@
       "runs": [
         {
           "run_id": "bf-a-mimo-v2-6-flash-2026w46-r1",
-          "date": null,
+          "date": "2026-11-15",
           "score": 100.0,
           "state": "counted",
           "tokens": null
         },
         {
           "run_id": "bf-b-mimo-v2-6-flash-2026w46-r1",
-          "date": null,
+          "date": "2026-11-15",
           "score": 100.0,
           "state": "counted",
           "tokens": null
@@ -957,7 +957,7 @@
         "id": "bugfix",
         "revision": 2
       },
-      "evidence_date": null,
+      "evidence_date": "2026-11-25",
       "routes": [
         "opencode-go/mimo-v2.6-pro"
       ],
@@ -966,14 +966,14 @@
       "runs": [
         {
           "run_id": "bf-a-mimo-v2-6-pro-2026w48-r1",
-          "date": null,
+          "date": "2026-11-25",
           "score": 100.0,
           "state": "counted",
           "tokens": null
         },
         {
           "run_id": "bf-b-mimo-v2-6-pro-2026w48-r1",
-          "date": null,
+          "date": "2026-11-25",
           "score": 100.0,
           "state": "counted",
           "tokens": null
@@ -997,7 +997,7 @@
         "id": "bugfix",
         "revision": 2
       },
-      "evidence_date": null,
+      "evidence_date": "2026-11-15",
       "routes": [
         "opencode-go/muse-spark-1.3-contributor"
       ],
@@ -1006,14 +1006,14 @@
       "runs": [
         {
           "run_id": "bf-a-muse-spark-1-3-contributor-2026w46-r1",
-          "date": null,
+          "date": "2026-11-15",
           "score": 100.0,
           "state": "counted",
           "tokens": null
         },
         {
           "run_id": "bf-b-muse-spark-1-3-contributor-2026w46-r1",
-          "date": null,
+          "date": "2026-11-15",
           "score": 100.0,
           "state": "counted",
           "tokens": null
@@ -1037,7 +1037,7 @@
         "id": "bugfix",
         "revision": 2
       },
-      "evidence_date": null,
+      "evidence_date": "2026-11-16",
       "routes": [
         "opencode-go/qwen3.8-flash"
       ],
@@ -1046,14 +1046,14 @@
       "runs": [
         {
           "run_id": "bf-a-qwen3-8-flash-2026w47-r1",
-          "date": null,
+          "date": "2026-11-16",
           "score": 100.0,
           "state": "counted",
           "tokens": null
         },
         {
           "run_id": "bf-b-qwen3-8-flash-2026w47-r1",
-          "date": null,
+          "date": "2026-11-16",
           "score": 100.0,
           "state": "counted",
           "tokens": null
@@ -1077,7 +1077,7 @@
         "id": "bugfix",
         "revision": 2
       },
-      "evidence_date": null,
+      "evidence_date": "2026-11-14",
       "routes": [
         "opencode-go/kimi-k2.7-code"
       ],
@@ -1086,14 +1086,14 @@
       "runs": [
         {
           "run_id": "bf-b-kimi-k2-7-code-2026w46-r1",
-          "date": null,
+          "date": "2026-11-14",
           "score": 96.4,
           "state": "counted",
           "tokens": null
         },
         {
           "run_id": "bf-a-kimi-k2-7-code-2026w46-r1",
-          "date": null,
+          "date": "2026-11-14",
           "score": 92.9,
           "state": "counted",
           "tokens": null
@@ -1117,7 +1117,7 @@
         "id": "tests",
         "revision": 2
       },
-      "evidence_date": null,
+      "evidence_date": "2026-10-24",
       "routes": [
         "opencode-go/claude-haiku-5-5"
       ],
@@ -1126,7 +1126,7 @@
       "runs": [
         {
           "run_id": "tt-a-claude-haiku-5-5-2026w43-r1",
-          "date": null,
+          "date": "2026-10-24",
           "score": 98.7,
           "state": "counted",
           "tokens": null
@@ -1150,7 +1150,7 @@
         "id": "tests",
         "revision": 2
       },
-      "evidence_date": null,
+      "evidence_date": "2026-11-14",
       "routes": [
         "opencode-go/kimi-k2.7-code"
       ],
@@ -1159,14 +1159,14 @@
       "runs": [
         {
           "run_id": "tt-b-kimi-k2-7-code-2026w46-r1",
-          "date": null,
+          "date": "2026-11-14",
           "score": 98.5,
           "state": "counted",
           "tokens": null
         },
         {
           "run_id": "tt-a-kimi-k2-7-code-2026w46-r1",
-          "date": null,
+          "date": "2026-11-14",
           "score": 0.0,
           "state": "counted",
           "tokens": null
@@ -1190,7 +1190,7 @@
         "id": "tests",
         "revision": 2
       },
-      "evidence_date": null,
+      "evidence_date": "2026-12-01",
       "routes": [
         "opencode-go/longcat-2.5"
       ],
@@ -1199,14 +1199,14 @@
       "runs": [
         {
           "run_id": "tt-b-longcat-2-5-2026w49-r1",
-          "date": null,
+          "date": "2026-12-01",
           "score": 98.1,
           "state": "counted",
           "tokens": null
         },
         {
           "run_id": "tt-a-longcat-2-5-2026w49-r1",
-          "date": null,
+          "date": "2026-12-01",
           "score": 0.0,
           "state": "counted",
           "tokens": null
@@ -1230,7 +1230,7 @@
         "id": "tests",
         "revision": 2
       },
-      "evidence_date": null,
+      "evidence_date": "2026-10-24",
       "routes": [
         "opencode-go/deepseek-v4.1-flash"
       ],
@@ -1239,7 +1239,7 @@
       "runs": [
         {
           "run_id": "tt-b-deepseek-v4-1-flash-2026w43-r1",
-          "date": null,
+          "date": "2026-10-24",
           "score": 98.0,
           "state": "counted",
           "tokens": null
@@ -1263,7 +1263,7 @@
         "id": "tests",
         "revision": 2
       },
-      "evidence_date": null,
+      "evidence_date": "2026-11-15",
       "routes": [
         "opencode-go/muse-spark-1.3-contributor"
       ],
@@ -1272,14 +1272,14 @@
       "runs": [
         {
           "run_id": "tt-b-muse-spark-1-3-contributor-2026w46-r1",
-          "date": null,
+          "date": "2026-11-15",
           "score": 97.5,
           "state": "counted",
           "tokens": null
         },
         {
           "run_id": "tt-a-muse-spark-1-3-contributor-2026w46-r1",
-          "date": null,
+          "date": "2026-11-15",
           "score": 90.9,
           "state": "counted",
           "tokens": null
@@ -1303,7 +1303,7 @@
         "id": "tests",
         "revision": 2
       },
-      "evidence_date": null,
+      "evidence_date": "2026-11-16",
       "routes": [
         "opencode-go/qwen3.8-flash"
       ],
@@ -1312,14 +1312,14 @@
       "runs": [
         {
           "run_id": "tt-a-qwen3-8-flash-2026w47-r1",
-          "date": null,
+          "date": "2026-11-16",
           "score": 96.8,
           "state": "counted",
           "tokens": null
         },
         {
           "run_id": "tt-b-qwen3-8-flash-2026w47-r1",
-          "date": null,
+          "date": "2026-11-16",
           "score": 28.3,
           "state": "counted",
           "tokens": null
@@ -1343,7 +1343,7 @@
         "id": "tests",
         "revision": 2
       },
-      "evidence_date": null,
+      "evidence_date": "2026-11-25",
       "routes": [
         "opencode-go/mimo-v2.6-pro"
       ],
@@ -1352,14 +1352,14 @@
       "runs": [
         {
           "run_id": "tt-a-mimo-v2-6-pro-2026w48-r1",
-          "date": null,
+          "date": "2026-11-25",
           "score": 96.7,
           "state": "counted",
           "tokens": null
         },
         {
           "run_id": "tt-b-mimo-v2-6-pro-2026w48-r1",
-          "date": null,
+          "date": "2026-11-26",
           "score": 94.1,
           "state": "counted",
           "tokens": null
@@ -1383,7 +1383,7 @@
         "id": "tests",
         "revision": 2
       },
-      "evidence_date": null,
+      "evidence_date": "2026-11-15",
       "routes": [
         "opencode-go/beam-free"
       ],
@@ -1392,7 +1392,7 @@
       "runs": [
         {
           "run_id": "tt-a-beam-free-2026w46-r1",
-          "date": null,
+          "date": "2026-11-15",
           "score": 96.3,
           "state": "counted",
           "tokens": null
@@ -1416,7 +1416,7 @@
         "id": "tests",
         "revision": 2
       },
-      "evidence_date": null,
+      "evidence_date": "2026-11-15",
       "routes": [
         "opencode-go/mimo-v2.6-flash"
       ],
@@ -1425,14 +1425,14 @@
       "runs": [
         {
           "run_id": "tt-b-mimo-v2-6-flash-2026w46-r1",
-          "date": null,
+          "date": "2026-11-15",
           "score": 96.0,
           "state": "counted",
           "tokens": null
         },
         {
           "run_id": "tt-a-mimo-v2-6-flash-2026w46-r1",
-          "date": null,
+          "date": "2026-11-15",
           "score": 0.0,
           "state": "counted",
           "tokens": null
@@ -1456,7 +1456,7 @@
         "id": "tests",
         "revision": 2
       },
-      "evidence_date": null,
+      "evidence_date": "2026-10-24",
       "routes": [
         "opencode-go/muse-spark-1.2-contributor"
       ],
@@ -1465,7 +1465,7 @@
       "runs": [
         {
           "run_id": "tt-b-muse-spark-1-2-contributor-2026w43-r1",
-          "date": null,
+          "date": "2026-10-24",
           "score": 94.4,
           "state": "counted",
           "tokens": null
@@ -1489,7 +1489,7 @@
         "id": "tests",
         "revision": 2
       },
-      "evidence_date": null,
+      "evidence_date": "2026-10-24",
       "routes": [
         "opencode-go/gpt-6-luna"
       ],
@@ -1498,7 +1498,7 @@
       "runs": [
         {
           "run_id": "tt-a-gpt-6-luna-2026w43-r1",
-          "date": null,
+          "date": "2026-10-24",
           "score": 93.5,
           "state": "counted",
           "tokens": null
@@ -1522,7 +1522,7 @@
         "id": "tests",
         "revision": 2
       },
-      "evidence_date": null,
+      "evidence_date": "2026-10-24",
       "routes": [
         "opencode-go/minimax-m3.1-flash"
       ],
@@ -1531,7 +1531,7 @@
       "runs": [
         {
           "run_id": "tt-a-minimax-m3-1-flash-2026w43-r1",
-          "date": null,
+          "date": "2026-10-24",
           "score": 93.2,
           "state": "counted",
           "tokens": null
@@ -1555,7 +1555,7 @@
         "id": "tests",
         "revision": 2
       },
-      "evidence_date": null,
+      "evidence_date": "2026-11-15",
       "routes": [
         "opencode-go/glm-5.3-flash"
       ],
@@ -1564,14 +1564,14 @@
       "runs": [
         {
           "run_id": "tt-b-glm-5-3-flash-2026w46-r1",
-          "date": null,
+          "date": "2026-11-15",
           "score": 92.7,
           "state": "counted",
           "tokens": null
         },
         {
           "run_id": "tt-a-glm-5-3-flash-2026w46-r1",
-          "date": null,
+          "date": "2026-11-15",
           "score": 0.0,
           "state": "counted",
           "tokens": null
@@ -1595,7 +1595,7 @@
         "id": "tests",
         "revision": 2
       },
-      "evidence_date": null,
+      "evidence_date": "2026-10-24",
       "routes": [
         "opencode-go/mimo-v2.5"
       ],
@@ -1604,7 +1604,7 @@
       "runs": [
         {
           "run_id": "tt-b-mimo-v2-5-2026w43-r1",
-          "date": null,
+          "date": "2026-10-24",
           "score": 91.6,
           "state": "counted",
           "tokens": null
@@ -1628,7 +1628,7 @@
         "id": "tests",
         "revision": 2
       },
-      "evidence_date": null,
+      "evidence_date": "2026-11-15",
       "routes": [
         "opencode-go/iceman-contributor-free"
       ],
@@ -1637,14 +1637,14 @@
       "runs": [
         {
           "run_id": "tt-b-iceman-contributor-free-2026w46-r1",
-          "date": null,
+          "date": "2026-11-15",
           "score": 89.9,
           "state": "counted",
           "tokens": null
         },
         {
           "run_id": "tt-a-iceman-contributor-free-2026w46-r1",
-          "date": null,
+          "date": "2026-11-15",
           "score": 80.1,
           "state": "counted",
           "tokens": null
@@ -1668,7 +1668,7 @@
         "id": "tests",
         "revision": 2
       },
-      "evidence_date": null,
+      "evidence_date": "2026-10-24",
       "routes": [
         "opencode-go/gpt-5.6-luna"
       ],
@@ -1677,7 +1677,7 @@
       "runs": [
         {
           "run_id": "tt-a-gpt-5-6-luna-2026w43-r1",
-          "date": null,
+          "date": "2026-10-24",
           "score": 79.4,
           "state": "counted",
           "tokens": null
@@ -1701,7 +1701,7 @@
         "id": "change",
         "revision": 2
       },
-      "evidence_date": null,
+      "evidence_date": "2026-11-15",
       "routes": [
         "opencode-go/beam-free"
       ],
@@ -1710,14 +1710,14 @@
       "runs": [
         {
           "run_id": "ch-a-beam-free-2026w46-r1",
-          "date": null,
+          "date": "2026-11-15",
           "score": 100.0,
           "state": "counted",
           "tokens": null
         },
         {
           "run_id": "ch-b-beam-free-2026w46-r1",
-          "date": null,
+          "date": "2026-11-15",
           "score": 100.0,
           "state": "counted",
           "tokens": null
@@ -1741,7 +1741,7 @@
         "id": "change",
         "revision": 2
       },
-      "evidence_date": null,
+      "evidence_date": "2026-11-15",
       "routes": [
         "opencode-go/glm-5.3-flash"
       ],
@@ -1750,14 +1750,14 @@
       "runs": [
         {
           "run_id": "ch-a-glm-5-3-flash-2026w46-r1",
-          "date": null,
+          "date": "2026-11-15",
           "score": 100.0,
           "state": "counted",
           "tokens": null
         },
         {
           "run_id": "ch-b-glm-5-3-flash-2026w46-r1",
-          "date": null,
+          "date": "2026-11-15",
           "score": 100.0,
           "state": "counted",
           "tokens": null
@@ -1781,7 +1781,7 @@
         "id": "change",
         "revision": 2
       },
-      "evidence_date": null,
+      "evidence_date": "2026-11-15",
       "routes": [
         "opencode-go/iceman-contributor-free"
       ],
@@ -1790,14 +1790,14 @@
       "runs": [
         {
           "run_id": "ch-a-iceman-contributor-free-2026w46-r1",
-          "date": null,
+          "date": "2026-11-15",
           "score": 100.0,
           "state": "counted",
           "tokens": null
         },
         {
           "run_id": "ch-b-iceman-contributor-free-2026w46-r1",
-          "date": null,
+          "date": "2026-11-15",
           "score": 100.0,
           "state": "counted",
           "tokens": null
@@ -1821,7 +1821,7 @@
         "id": "change",
         "revision": 2
       },
-      "evidence_date": null,
+      "evidence_date": "2026-11-14",
       "routes": [
         "opencode-go/kimi-k2.7-code"
       ],
@@ -1830,14 +1830,14 @@
       "runs": [
         {
           "run_id": "ch-a-kimi-k2-7-code-2026w46-r1",
-          "date": null,
+          "date": "2026-11-14",
           "score": 100.0,
           "state": "counted",
           "tokens": null
         },
         {
           "run_id": "ch-b-kimi-k2-7-code-2026w46-r1",
-          "date": null,
+          "date": "2026-11-14",
           "score": 100.0,
           "state": "counted",
           "tokens": null
@@ -1861,7 +1861,7 @@
         "id": "change",
         "revision": 2
       },
-      "evidence_date": null,
+      "evidence_date": "2026-12-02",
       "routes": [
         "opencode-go/longcat-2.5"
       ],
@@ -1870,7 +1870,7 @@
       "runs": [
         {
           "run_id": "ch-b-longcat-2-5-2026w49-r1",
-          "date": null,
+          "date": "2026-12-02",
           "score": 100.0,
           "state": "counted",
           "tokens": null
@@ -1894,7 +1894,7 @@
         "id": "change",
         "revision": 2
       },
-      "evidence_date": null,
+      "evidence_date": "2026-11-15",
       "routes": [
         "opencode-go/mimo-v2.6-flash"
       ],
@@ -1903,14 +1903,14 @@
       "runs": [
         {
           "run_id": "ch-a-mimo-v2-6-flash-2026w46-r1",
-          "date": null,
+          "date": "2026-11-15",
           "score": 100.0,
           "state": "counted",
           "tokens": null
         },
         {
           "run_id": "ch-b-mimo-v2-6-flash-2026w46-r1",
-          "date": null,
+          "date": "2026-11-15",
           "score": 100.0,
           "state": "counted",
           "tokens": null
@@ -1934,7 +1934,7 @@
         "id": "change",
         "revision": 2
       },
-      "evidence_date": null,
+      "evidence_date": "2026-11-26",
       "routes": [
         "opencode-go/mimo-v2.6-pro"
       ],
@@ -1943,14 +1943,14 @@
       "runs": [
         {
           "run_id": "ch-a-mimo-v2-6-pro-2026w48-r1",
-          "date": null,
+          "date": "2026-11-26",
           "score": 100.0,
           "state": "counted",
           "tokens": null
         },
         {
           "run_id": "ch-b-mimo-v2-6-pro-2026w48-r1",
-          "date": null,
+          "date": "2026-11-26",
           "score": 100.0,
           "state": "counted",
           "tokens": null
@@ -1974,7 +1974,7 @@
         "id": "change",
         "revision": 2
       },
-      "evidence_date": null,
+      "evidence_date": "2026-11-15",
       "routes": [
         "opencode-go/muse-spark-1.3-contributor"
       ],
@@ -1983,14 +1983,14 @@
       "runs": [
         {
           "run_id": "ch-a-muse-spark-1-3-contributor-2026w46-r1",
-          "date": null,
+          "date": "2026-11-15",
           "score": 100.0,
           "state": "counted",
           "tokens": null
         },
         {
           "run_id": "ch-b-muse-spark-1-3-contributor-2026w46-r1",
-          "date": null,
+          "date": "2026-11-15",
           "score": 100.0,
           "state": "counted",
           "tokens": null
@@ -2014,7 +2014,7 @@
         "id": "change",
         "revision": 2
       },
-      "evidence_date": null,
+      "evidence_date": "2026-11-16",
       "routes": [
         "opencode-go/qwen3.8-flash"
       ],
@@ -2023,14 +2023,14 @@
       "runs": [
         {
           "run_id": "ch-a-qwen3-8-flash-2026w47-r1",
-          "date": null,
+          "date": "2026-11-16",
           "score": 100.0,
           "state": "counted",
           "tokens": null
         },
         {
           "run_id": "ch-b-qwen3-8-flash-2026w47-r1",
-          "date": null,
+          "date": "2026-11-16",
           "score": 100.0,
           "state": "counted",
           "tokens": null
@@ -2054,7 +2054,7 @@
         "id": "docs-and-ops",
         "revision": 2
       },
-      "evidence_date": null,
+      "evidence_date": "2026-11-28",
       "routes": [
         "opencode-go/hungerg-free"
       ],
@@ -2063,14 +2063,14 @@
       "runs": [
         {
           "run_id": "do-a-hungerg-free-2026w48-r1",
-          "date": null,
+          "date": "2026-11-28",
           "score": 100.0,
           "state": "counted",
           "tokens": null
         },
         {
           "run_id": "do-b-hungerg-free-2026w48-r1",
-          "date": null,
+          "date": "2026-11-28",
           "score": 100.0,
           "state": "counted",
           "tokens": null
@@ -2094,7 +2094,7 @@
         "id": "docs-and-ops",
         "revision": 2
       },
-      "evidence_date": null,
+      "evidence_date": "2026-11-27",
       "routes": [
         "opencode-go/hy4-flash-free"
       ],
@@ -2103,14 +2103,14 @@
       "runs": [
         {
           "run_id": "do-a-hy4-flash-free-2026w48-r1",
-          "date": null,
+          "date": "2026-11-27",
           "score": 100.0,
           "state": "counted",
           "tokens": null
         },
         {
           "run_id": "do-b-hy4-flash-free-2026w48-r1",
-          "date": null,
+          "date": "2026-11-27",
           "score": 100.0,
           "state": "counted",
           "tokens": null
@@ -2134,7 +2134,7 @@
         "id": "docs-and-ops",
         "revision": 2
       },
-      "evidence_date": null,
+      "evidence_date": "2026-11-27",
       "routes": [
         "opencode-go/muse-spark-1.3-contributor"
       ],
@@ -2143,14 +2143,14 @@
       "runs": [
         {
           "run_id": "do-b-muse-spark-1-3-contributor-2026w48-r1",
-          "date": null,
+          "date": "2026-11-27",
           "score": 100.0,
           "state": "counted",
           "tokens": null
         },
         {
           "run_id": "do-a-muse-spark-1-3-contributor-2026w48-r1",
-          "date": null,
+          "date": "2026-11-27",
           "score": 99.3,
           "state": "counted",
           "tokens": null
@@ -6093,5 +6093,6 @@
     }
   ],
   "requests": [],
-  "ratings": []
+  "ratings": [],
+  "real_work_filter": "cost-order/run_check/1"
 }
