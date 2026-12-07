@@ -8,7 +8,7 @@ No file holds a secret.
 
 ## Labeled counts
 
-- JSON fixture files: 58
+- JSON fixture files: 62
 - Routed list entries in `routes.json`: 8
 - Routed model keys in `expected.json`: 6
 - Coverage cells (keys 6 times role types 6): 36
@@ -58,6 +58,12 @@ The suite copies `runs/` into each scratch repo at the default path.
 FR-13 cases also pass this folder through `--runs-dir` or `BENCH_EVIDENCE_RUNS`.
 
 `previous-rev1.json` holds an evidence file at revision 1.
+`previous-rev2.json` holds an evidence file at revision 2.
+
+Run `fr14-noident-r1` holds a session export and no identity file.
+Run `fr14-novar-r1` holds an identity file with no `variant` field.
+FR-14 effort cases use both runs. A session variant alone gives no effort.
+A missing `variant` field gives no effort.
 
 `run-check-rows.json` holds `run_id`, `state`, and `left_pick`.
 Run 105 holds no row in that file.

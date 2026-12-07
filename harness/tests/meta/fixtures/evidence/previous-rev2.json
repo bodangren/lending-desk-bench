@@ -1,0 +1,191 @@
+{
+  "schema": "bench-evidence/1",
+  "revision": 2,
+  "published_at": "2026-12-06T00:00:00Z",
+  "bench_commit": "1111111111111111111111111111111111111111",
+  "suites": [
+    {
+      "id": "build",
+      "revision": 2,
+      "hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    {
+      "id": "bugfix",
+      "revision": 2,
+      "hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    {
+      "id": "tests",
+      "revision": 2,
+      "hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    {
+      "id": "change",
+      "revision": 2,
+      "hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    {
+      "id": "review",
+      "revision": 2,
+      "hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    {
+      "id": "docs-and-ops",
+      "revision": 2,
+      "hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    }
+  ],
+  "rows": [
+    {
+      "model": {
+        "key": "alpha-1",
+        "canonical_id": "old-corp/alpha-1",
+        "family": "OldAlpha"
+      },
+      "effort": "high",
+      "role_type": "build",
+      "area": "batch",
+      "suite": {
+        "id": "build",
+        "revision": 2
+      },
+      "evidence_date": "2026-12-03",
+      "routes": [
+        "opencode-go/alpha-1#high"
+      ],
+      "counted": true,
+      "not_counted_reason": null,
+      "runs": [
+        {
+          "run_id": "a-alpha1-r1",
+          "date": "2026-12-03",
+          "score": 88,
+          "state": "counted",
+          "tokens": {
+            "input": 1,
+            "output": 2,
+            "cache_read": 3,
+            "cache_write": 4
+          }
+        }
+      ],
+      "n": 2,
+      "worst": 88,
+      "median": 90,
+      "tokens": {
+        "input": 1,
+        "output": 2,
+        "cache_read": 3,
+        "cache_write": 4
+      }
+    },
+    {
+      "model": {
+        "key": "gamma-3",
+        "canonical_id": "anthropic/gamma-3",
+        "family": "Gamma"
+      },
+      "effort": "high",
+      "role_type": "build",
+      "area": "batch",
+      "suite": {
+        "id": "build",
+        "revision": 2
+      },
+      "evidence_date": "2026-12-02",
+      "routes": [
+        "claude-agent/gamma-3#high"
+      ],
+      "counted": true,
+      "not_counted_reason": null,
+      "runs": [
+        {
+          "run_id": "g-run-old",
+          "date": "2026-12-01",
+          "score": 70,
+          "state": "withdrawn",
+          "tokens": null
+        },
+        {
+          "run_id": "g-run-new",
+          "date": "2026-12-02",
+          "score": 85,
+          "state": "counted",
+          "tokens": null
+        }
+      ],
+      "n": 1,
+      "worst": 85,
+      "median": 85,
+      "tokens": null
+    },
+    {
+      "model": {
+        "key": "delta-4",
+        "canonical_id": null,
+        "family": "Delta"
+      },
+      "effort": "medium",
+      "role_type": "build",
+      "area": "batch",
+      "suite": {
+        "id": "build",
+        "revision": 2
+      },
+      "evidence_date": "2026-12-01",
+      "routes": [
+        "opencode-go/delta-4[1m]#medium (note)"
+      ],
+      "counted": true,
+      "not_counted_reason": null,
+      "runs": [
+        {
+          "run_id": "d-prev-1",
+          "date": "2026-12-01",
+          "score": 999,
+          "state": "counted",
+          "tokens": null
+        }
+      ],
+      "n": 1,
+      "worst": 999,
+      "median": 999,
+      "tokens": null
+    },
+    {
+      "model": {
+        "key": "gone-1",
+        "canonical_id": "gone/corp",
+        "family": "Gone"
+      },
+      "effort": "unrecorded",
+      "role_type": "build",
+      "area": "batch",
+      "suite": {
+        "id": "build",
+        "revision": 2
+      },
+      "evidence_date": "2026-11-01",
+      "routes": [
+        "opencode-go/gone-1"
+      ],
+      "counted": true,
+      "not_counted_reason": null,
+      "runs": [
+        {
+          "run_id": "gone-1-r1",
+          "date": "2026-11-01",
+          "score": 50,
+          "state": "counted",
+          "tokens": null
+        }
+      ],
+      "n": 1,
+      "worst": 50,
+      "median": 50,
+      "tokens": null
+    }
+  ],
+  "requests": [],
+  "ratings": []
+}

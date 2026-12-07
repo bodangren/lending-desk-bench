@@ -1,0 +1,13 @@
+{
+  "info": {
+    "time": {
+      "created": 1796284800000,
+      "updated": 1796284860000
+    },
+    "model": {
+      "id": "fr14-noident",
+      "providerID": "opencode-go",
+      "variant": "default"
+    }
+  }
+}

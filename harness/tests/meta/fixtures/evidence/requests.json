@@ -50,7 +50,7 @@
   {
     "id": "syn-20261201-alpha-build",
     "model_key": "alpha-1",
-    "effort": "unrecorded",
+    "effort": "default",
     "role_type": "build",
     "requested_at": "2026-12-01"
   }

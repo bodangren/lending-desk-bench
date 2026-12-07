@@ -268,7 +268,7 @@ before the reviews of Phase 1b.
 Revision 3 adds the FR-14 effort rules. It publishes before the reviews
 of Phase 1b.
 
-- [ ] 1.20 Red: Update EV-100 to EV-111 where they pin the old FR-13 rule
+- [~] 1.20 Red: Update EV-100 to EV-111 where they pin the old FR-13 rule
   (EV-105 named plus default, EV-107 silent runs, EV-108 suffix against
   record, EV-109 revision). Update effort assertions elsewhere in the
   same file that FR-14 changes (real-work rows and silent batch runs).

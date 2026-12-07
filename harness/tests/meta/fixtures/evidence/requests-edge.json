@@ -16,7 +16,7 @@
   {
     "id": "edge-ok-beta",
     "model_key": "beta-2",
-    "effort": "unrecorded",
+    "effort": "default",
     "role_type": "build",
     "requested_at": "2026-12-01"
   },

@@ -1,5 +1,5 @@
 /**
- * Part A gate tests for the bench evidence file (spec FR-1 to FR-8, FR-12, FR-13).
+ * Part A gate tests for the bench evidence file (spec FR-1 to FR-8, FR-12 to FR-14).
  *
  * The exporter runs as a child process on fixture copies only.
  * No case reads a live file, HOME, or the network (NFR-2).
@@ -421,8 +421,10 @@ function validateEvidence(doc: Json): string[] {
       };
       checkTokens(row.tokens, "row");
       if (Array.isArray(row.runs)) for (const run of row.runs) checkTokens(run?.tokens, "run");
+      if (!["high", "medium", "low", "xhigh", "default", "unrecorded"].includes(row.effort)) {
+        bad.push(`${prefix} effort value set`);
+      }
       if (row.area === "real_work") {
-        if (row.effort !== "unrecorded") bad.push(`${prefix} real_work effort`);
         if (!["build", "tests", "record", "acceptance"].includes(row.role_type)) bad.push(`${prefix} real_work role`);
       }
     }
@@ -459,6 +461,16 @@ function goodEvidenceDoc(): Json {
         routes: ["opencode-go/alpha-1#high"], counted: true, not_counted_reason: null,
         runs: [{ run_id: "r1", date: "2026-12-03", score: 90, state: "counted", tokens }],
         n: 1, worst: 90, median: 90, tokens,
+      },
+      {
+        model: { key: "beta-2", canonical_id: "acme/beta-2", family: "Beta" },
+        effort: "default", role_type: "tests", area: "real_work",
+        suite: null, evidence_date: "2026-12-05",
+        routes: ["opencode-go/beta-2"], counted: true, not_counted_reason: null,
+        window: { from: "2026-12-01", to: "2026-12-05" },
+        tasks: 6, known: 6, accepted: 6, first_round_accepted: 6,
+        rework_rounds: 0, gate_runs: 3, escapes: 0, provider_errors: 0,
+        tokens: null,
       },
     ],
     requests: [],
@@ -848,25 +860,28 @@ describe("EV-20 to EV-26 identity and count rule", () => {
     await check("EV-22 canonical id separation", () => {
       const scratch = makeScratch();
       const { doc } = goodRun(scratch);
-      const rows = findRows(doc, (r) => rowKey(r) === "alpha-1" && r.effort === "high" && r.role_type === "build" && r.area === "batch");
+      const rows = findRows(doc, (r) => rowKey(r) === "alpha-1" && r.role_type === "build" && r.area === "batch");
       const canonicals = new Set(rows.map((r) => String(r.model?.canonical_id ?? "")));
       expect(canonicals.has("acme/alpha-1")).toBe(true);
       expect(canonicals.has("anthropic/alpha-1")).toBe(true);
     });
   });
 
-  // EV-23 falsified by: an effort fallback from high to unrecorded or xhigh.
+  // EV-23 falsified by: a silent default record ignored, or a suffix kept over a record.
   it("EV-23 evidence at one effort never counts for another effort", async () => {
     await check("EV-23 effort isolation", () => {
       const scratch = makeScratch();
       const { doc } = goodRun(scratch);
       const betaCounted = findRows(doc, (r) => rowKey(r) === "beta-2" && r.counted === true);
       expect(betaCounted.length).toBeGreaterThan(0);
-      for (const row of betaCounted) expect(row.effort).toBe("unrecorded");
-      const gammaBatchCounted = findRows(doc, (r) => rowKey(r) === "gamma-3" && r.area === "batch" && r.counted === true);
-      for (const row of gammaBatchCounted) expect(row.effort).toBe("high");
+      for (const row of betaCounted) expect(row.effort).toBe("default");
+      const gammaReviewCounted = findRows(doc, (r) => rowKey(r) === "gamma-3" && r.area === "batch" && rowSuiteId(r) === "review" && r.counted === true);
+      expect(gammaReviewCounted.length).toBeGreaterThan(0);
+      for (const row of gammaReviewCounted) expect(row.effort).toBe("high");
+      const gammaRecordRow = findRows(doc, (r) => rowKey(r) === "gamma-3" && rowSuiteId(r) === "build" && ((r.runs as Json[]) ?? []).some((run) => run.run_id === "g-run-new"))[0];
+      expect(gammaRecordRow?.effort).toBe("default");
       const suffixless = findRows(doc, (r) => rowKey(r) === "beta-2" && r.area === "batch" && r.role_type === "build");
-      expect(suffixless.some((r) => r.effort === "unrecorded")).toBe(true);
+      expect(suffixless.some((r) => r.effort === "default")).toBe(true);
     });
   });
 
@@ -994,8 +1009,8 @@ describe("EV-20 to EV-26 identity and count rule", () => {
     await check("EV-26 evidence dates", () => {
       const scratch = makeScratch();
       const { doc } = goodRun(scratch);
-      const alphaHigh = findRows(doc, (r) => rowKey(r) === "alpha-1" && r.effort === "high" && rowSuiteId(r) === "build")[0];
-      expect(alphaHigh?.evidence_date).toBe(EXPECTED.evidence_dates.alpha_high);
+      const alphaRunRow = findRows(doc, (r) => ((r.runs as Json[]) ?? []).some((run) => run.run_id === "a-alpha1-r1"))[0];
+      expect(alphaRunRow?.evidence_date).toBe(EXPECTED.evidence_dates.alpha_high);
       const theta = findRows(doc, (r) => rowKey(r) === "theta-8" && r.area === "batch" && rowSuiteId(r) === "build")[0];
       expect(theta?.evidence_date ?? null).toBeNull();
       const review = findRows(doc, (r) => rowSuiteId(r) === "review" && rowKey(r) === "gamma-3")[0];
@@ -1060,7 +1075,7 @@ describe("EV-30 to EV-35 batch rows", () => {
       const eta = findRows(doc, (r) => rowKey(r) === "eta-7" && rowSuiteId(r) === "build")[0];
       const etaRun = ((eta?.runs as Json[]) ?? []).find((run) => run.run_id === "a-eta7-r1");
       expect(etaRun?.state, "EV-32 regraded run must keep run_id with state regraded").toBe("regraded");
-      const alpha = findRows(doc, (r) => rowKey(r) === "alpha-1" && rowSuiteId(r) === "build" && r.effort === "high")[0];
+      const alpha = findRows(doc, (r) => rowSuiteId(r) === "build" && ((r.runs as Json[]) ?? []).some((run) => run.run_id === "a-alpha1-r1"))[0];
       const alphaRun = ((alpha?.runs as Json[]) ?? []).find((run) => run.run_id === "a-alpha1-r1");
       expect(alphaRun?.state, "EV-32 equal sources must give state counted").toBe("counted");
       const zeta = findRows(doc, (r) => rowKey(r) === "zeta-6" && rowSuiteId(r) === "build")[0];
@@ -1172,12 +1187,14 @@ function filteredRunArgs(scratch: Scratch, outcomesDir: string, extra: string[] 
 
 describe("EV-40 to EV-44 real-work rows", () => {
   // EV-40 falsified by: a split by effort, or aggregates copied into two role types.
-  it("EV-40 one merged model gives one unrecorded row with aggregates once", async () => {
+  it("EV-40 one merged model gives one mixed-effort row with aggregates once", async () => {
     await check("EV-40 merged real-work row and task sum", () => {
       const { doc } = goodRun(makeScratch());
       const alphaBuild = findRows(doc, (r) => r.area === "real_work" && r.role_type === "build" && rowKey(r) === "alpha-1");
       expect(alphaBuild.length).toBe(1);
       expect(alphaBuild[0].effort).toBe("unrecorded");
+      expect(alphaBuild[0].counted).toBe(false);
+      expect(rowReason(alphaBuild[0])).toBe("routes of mixed effort");
       expect(rowRoutes(alphaBuild[0])).toEqual(["opencode-go/alpha-1#high", "opencode-go/alpha-1#xhigh"]);
       expect(alphaBuild[0].tasks).toBe(10);
       const sum = findRows(doc, (r) => r.area === "real_work" && (r.role_type === "build" || r.role_type === "tests"))
@@ -1217,8 +1234,16 @@ describe("EV-40 to EV-44 real-work rows", () => {
         expect(["build", "tests", "record", "acceptance"]).toContain(row.role_type);
         expect(row.role_type).not.toBe("review");
         expect(row.role_type).not.toBe("strategy");
-        expect(row.effort).toBe("unrecorded");
+        expect(["high", "medium", "low", "xhigh", "default", "unrecorded"]).toContain(row.effort);
       }
+      const betaTests = oneRow(doc, (r) => r.area === "real_work" && r.role_type === "tests" && rowKey(r) === "beta-2", "EV-42 beta tests");
+      expect(betaTests.effort).toBe("default");
+      expect(betaTests.counted).toBe(true);
+      const gammaBuild42 = oneRow(doc, (r) => r.area === "real_work" && r.role_type === "build" && rowKey(r) === "gamma-3", "EV-42 gamma build");
+      expect(gammaBuild42.effort).toBe("high");
+      const alphaBuild42 = oneRow(doc, (r) => r.area === "real_work" && r.role_type === "build" && rowKey(r) === "alpha-1", "EV-42 alpha build");
+      expect(alphaBuild42.effort).toBe("unrecorded");
+      expect(alphaBuild42.counted).toBe(false);
       const alphaRows = findRows(doc, (r) => r.area === "real_work" && rowKey(r) === "alpha-1");
       const roles = new Set(alphaRows.map((r) => r.role_type));
       expect(roles.has("build")).toBe(true);
@@ -1270,7 +1295,7 @@ describe("EV-40 to EV-44 real-work rows", () => {
       expect(row.escapes).toBe(sums.escapes);
       expect(row.provider_errors).toBe(sums.provider_errors);
       expect(row.tokens).toBeNull();
-      expect(row.effort).toBe("unrecorded");
+      expect(row.effort).toBe("high");
       const filt2 = findRows(doc, (r) => r.area === "real_work" && rowKey(r) === "filt-2");
       expect(filt2.length).toBeGreaterThan(0);
       expect(filt2[0].tasks).toBe(5);
@@ -1445,8 +1470,8 @@ describe("EV-40 to EV-44 real-work rows", () => {
       const delta = findRows(doc, (r) => r.area === "real_work" && r.role_type === "build" && rowKey(r) === "delta-4")[0];
       expect(delta?.counted, "EV-44 delta with a null rate must not count").toBe(false);
       const alpha = findRows(doc, (r) => r.area === "real_work" && r.role_type === "build" && rowKey(r) === "alpha-1")[0];
-      expect(alpha?.counted).toBe(true);
-      expect(alpha?.not_counted_reason ?? null).toBeNull();
+      expect(alpha?.counted, "EV-44 alpha routes mix high and xhigh").toBe(false);
+      expect(rowReason(alpha!)).toBe("routes of mixed effort");
       const record = findRows(doc, (r) => r.area === "real_work" && r.role_type === "record" && rowKey(r) === "delta-4")[0];
       expect(record?.counted, "EV-44 record at four runs must not count").toBe(false);
       const acceptance = findRows(doc, (r) => r.area === "real_work" && r.role_type === "acceptance" && rowKey(r) === "beta-2")[0];
@@ -1981,7 +2006,7 @@ describe("guards that pass at Red", () => {
   });
 
   // EV-G6 falsified by: a shape validator that passes a bad copy (A4).
-  it("EV-G6 the EV-90 validator rejects the nine bad copies", async () => {
+  it("EV-G6 the EV-90 validator rejects the ten bad copies", async () => {
     await check("EV-G6 validator bad copies", () => {
       const good = goodEvidenceDoc();
       expect(validateEvidence(good), "EV-G6 good doc must pass").toEqual([]);
@@ -1995,8 +2020,9 @@ describe("guards that pass at Red", () => {
         ["filter null", (d) => { d.real_work_filter = null; }],
         ["filter empty", (d) => { d.real_work_filter = ""; }],
         ["filter other string", (d) => { d.real_work_filter = "other/filter/9"; }],
+        ["effort outside value set", (d) => { d.rows[0].effort = "thinking"; }],
       ];
-      expect(badCopies.length).toBe(9);
+      expect(badCopies.length).toBe(10);
       for (const [label, mutate] of badCopies) {
         const copy = JSON.parse(JSON.stringify(good)) as Json;
         mutate(copy);
@@ -2080,7 +2106,48 @@ function runById(row: Row, runId: string): Json {
   return run!;
 }
 
-describe("EV-100 to EV-111 FR-13 run date and run effort", () => {
+function fr14Producer(model: string, routes: string[], tasks = 6): Json {
+  return {
+    model,
+    kind: "producer",
+    routes,
+    roles: ["green"],
+    tasks,
+    accepted: tasks,
+    first_round: { value: 1, n: tasks },
+    mean_rework: 0,
+    cleanup_share: 0,
+    tokens_per_accepted: null,
+    runs: 3,
+    pass: tasks,
+    fail: 0,
+    error: 0,
+    no_result: 0,
+    blocking_findings: 0,
+    escapes: 0,
+    pass_rate: { value: 1, n: tasks },
+    net_score: 1,
+    allowed: true,
+    not_for_verdicts: false,
+    rank: null,
+    rate_count: tasks,
+  };
+}
+
+function fr14RealWorkScratch(producers: Json[]): Scratch {
+  return makeScratch({
+    overrides: {
+      "docs/assets/data/real-work.json": {
+        schema: "model-guide-real-work/2",
+        source: { read_date: "2026-12-01", export_date: "2026-12-05" },
+        producer: producers,
+        checker: [],
+      },
+    },
+  });
+}
+
+describe("EV-100 to EV-118 FR-13 run date and FR-14 run effort", () => {
   // EV-100 falsified by: a source date or a local-time date used in place of the UTC session date.
   it("EV-100 a dated run takes the UTC date of info.time.created; row evidence_date is the newest", async () => {
     await check("EV-100 dated run and row date", () => {
@@ -2094,6 +2161,7 @@ describe("EV-100 to EV-111 FR-13 run date and run effort", () => {
       expect(runById(row, "fr13-date-r2").date).toBe("2026-12-03");
       expect(row.evidence_date).toBe("2026-12-05");
       expect(row.counted).toBe(true);
+      expect(row.effort).toBe("default");
     });
   });
 
@@ -2125,6 +2193,8 @@ describe("EV-100 to EV-111 FR-13 run date and run effort", () => {
       expect(run.state).toBe("regraded");
       expect(run.date).toBe("2026-11-30");
       expect(row.evidence_date).toBe("2026-11-30");
+      expect(row.effort).toBe("default");
+      expect(row.counted).toBe(true);
     });
   });
 
@@ -2133,16 +2203,17 @@ describe("EV-100 to EV-111 FR-13 run date and run effort", () => {
     await check("EV-103 withdrawn run ignored", () => {
       const scratch = makeScratch();
       const { doc } = runFr13(scratch, ["--previous", previousArg()], "evidence-fr13-withdrawn.json");
-      const gamma = oneRow(
+      const gamma = findRows(
         doc,
-        (r) => r.area === "batch" && rowSuiteId(r) === "build" && rowKey(r) === "gamma-3",
-        "EV-103 gamma",
-      );
-      const oldRun = runById(gamma, "g-run-old");
+        (r) => r.area === "batch" && rowSuiteId(r) === "build" && rowKey(r) === "gamma-3" && ((r.runs as Json[]) ?? []).some((run) => run.run_id === "g-run-new"),
+      )[0];
+      expect(gamma, "EV-103 gamma row with g-run-new must exist").toBeDefined();
+      const oldRun = runById(gamma!, "g-run-old");
       expect(oldRun.state).toBe("withdrawn");
       expect(oldRun.date).toBe("2026-12-06");
-      expect(runById(gamma, "g-run-new").date).toBe("2026-12-02");
-      expect(gamma.evidence_date).toBe("2026-12-02");
+      expect(runById(gamma!, "g-run-new").date).toBe("2026-12-02");
+      expect(gamma!.evidence_date).toBe("2026-12-02");
+      expect(gamma!.effort).toBe("default");
 
       const scratch2 = fr13Scratch([
         fr13Entry("fr13-wd", "opencode-go/fr13-wd#high", ["fr13-wd-r1"], { fixtureRevision: 1, decoyDate: "2026-12-01" }),
@@ -2174,16 +2245,17 @@ describe("EV-100 to EV-111 FR-13 run date and run effort", () => {
     });
   });
 
-  // EV-105 falsified by: a silent run (null variant, default session variant) blocking the named effort.
-  it("EV-105 a named effort on some runs only wins; silent runs do not block", async () => {
-    await check("EV-105 named effort on some runs", () => {
+  // EV-105 falsified by: a named effort and a default run merged into one counted row.
+  it("EV-105 a named effort plus a default run gives mixed run effort", async () => {
+    await check("EV-105 named plus default is mixed", () => {
       const scratch = fr13Scratch([
         fr13Entry("fr13-effortsome", "opencode-go/fr13-effortsome", ["fr13-effortsome-r1", "fr13-effortsome-r2"]),
       ]);
       const { doc } = runFr13(scratch);
       const row = fr13Row(doc, "fr13-effortsome");
-      expect(row.effort).toBe("xhigh");
-      expect(row.counted).toBe(true);
+      expect(row.counted).toBe(false);
+      expect(rowReason(row)).toBe("mixed run effort");
+      expect(row.effort).toBe("unrecorded");
       expect(runById(row, "fr13-effortsome-r1").date).toBe("2026-12-03");
       expect(runById(row, "fr13-effortsome-r2").date).toBe("2026-12-04");
     });
@@ -2199,52 +2271,53 @@ describe("EV-100 to EV-111 FR-13 run date and run effort", () => {
       const row = fr13Row(doc, "fr13-mixed");
       expect(row.counted).toBe(false);
       expect(rowReason(row)).toBe("mixed run effort");
+      expect(row.effort).toBe("unrecorded");
       expect(runById(row, "fr13-mixed-r1").date).toBe("2026-12-02");
       expect(runById(row, "fr13-mixed-r2").date).toBe("2026-12-03");
     });
   });
 
-  // EV-107 falsified by: default or null written as an effort value.
-  it("EV-107 default and null never become an effort", async () => {
-    await check("EV-107 silent runs name no effort", () => {
+  // EV-107 falsified by: a null identity variant with a default session variant ignored.
+  it("EV-107 a null record variant with a default session variant gives effort default", async () => {
+    await check("EV-107 silent record gives default effort", () => {
       const scratch = fr13Scratch([
         fr13Entry("fr13-silent", "opencode-go/fr13-silent", ["fr13-silent-r1"]),
       ]);
       const { doc } = runFr13(scratch);
       const row = fr13Row(doc, "fr13-silent");
-      expect(row.effort).toBe("unrecorded");
-      expect(row.effort).not.toBe("default");
+      expect(row.effort).toBe("default");
       expect(row.counted).toBe(true);
       expect(runById(row, "fr13-silent-r1").date).toBe("2026-12-01");
       expect(row.evidence_date).toBe("2026-12-01");
     });
   });
 
-  // EV-108 falsified by: a route-suffix effort lost when no run names an effort.
-  it("EV-108 the route-suffix effort stays when no run names one", async () => {
-    await check("EV-108 route suffix effort kept", () => {
+  // EV-108 falsified by: a route-suffix effort kept over a giving default record.
+  it("EV-108 a default record wins over the route-suffix effort", async () => {
+    await check("EV-108 record wins over suffix", () => {
       const scratch = fr13Scratch([
         fr13Entry("fr13-suffix", "opencode-go/fr13-suffix#high", ["fr13-suffix-r1"]),
       ]);
       const { doc } = runFr13(scratch);
       const row = fr13Row(doc, "fr13-suffix");
-      expect(row.effort).toBe("high");
+      expect(row.effort).toBe("default");
       expect(row.counted).toBe(true);
       expect(row.evidence_date).toBe("2026-12-02");
     });
   });
 
-  // EV-109 falsified by: a revision reset, a jump over 2, or FR-13 dates ignored under a rev1 previous.
-  it("EV-109 revision rises by 1 over a previous revision 1 file to revision 2", async () => {
-    await check("EV-109 revision 2 over previous rev1", () => {
+  // EV-109 falsified by: a revision reset, a jump over 3, or FR-13 dates changed at revision 3.
+  it("EV-109 revision rises by 1 over a previous revision 2 file to revision 3", async () => {
+    await check("EV-109 revision 3 over previous rev2", () => {
       const scratch = fr13Scratch([
         fr13Entry("fr13-date", "opencode-go/fr13-date#high", ["fr13-date-r1", "fr13-date-r2"], { decoyDate: "2026-12-01" }),
       ]);
-      const { doc } = runFr13(scratch, ["--previous", join(FIX, "previous-rev1.json")], "evidence-fr13-rev2.json");
-      expect(doc.revision).toBe(2);
+      const { doc } = runFr13(scratch, ["--previous", join(FIX, "previous-rev2.json")], "evidence-fr13-rev3.json");
+      expect(doc.revision).toBe(3);
       const row = fr13Row(doc, "fr13-date");
       expect(runById(row, "fr13-date-r1").date).toBe("2026-12-05");
       expect(row.evidence_date).toBe("2026-12-05");
+      expect(row.effort).toBe("default");
     });
   });
 
@@ -2272,8 +2345,8 @@ describe("EV-100 to EV-111 FR-13 run date and run effort", () => {
     });
   });
 
-  // EV-111 falsified by: a network import in the exporter, or FR-13 dates read from a live source.
-  it("EV-111 the FR-13 run makes no network call (no network import in the exporter)", async () => {
+  // EV-111 falsified by: a network import in the exporter, or FR-14 effort read from a live source.
+  it("EV-111 the FR-14 run makes no network call (no network import in the exporter)", async () => {
     await check("EV-111 no network import", () => {
       const scratch = fr13Scratch([
         fr13Entry("fr13-date", "opencode-go/fr13-date#high", ["fr13-date-r1", "fr13-date-r2"], { decoyDate: "2026-12-01" }),
@@ -2290,6 +2363,150 @@ describe("EV-100 to EV-111 FR-13 run date and run effort", () => {
         });
         expect(hit, `EV-111 exporter must not import ${mod}`).toBe(false);
       }
+    });
+  });
+
+  // EV-112 falsified by: a session default alone, or a missing variant field, read as a default record.
+  it("EV-112 a run with no readable identity file gives no effort", async () => {
+    await check("EV-112 no readable identity file", () => {
+      const plainScratch = fr13Scratch([
+        fr13Entry("fr14-noident", "opencode-go/fr14-noident", ["fr14-noident-r1"]),
+      ]);
+      const plainDoc = runFr13(plainScratch, [], "evidence-fr14-noident.json").doc;
+      const plainRow = fr13Row(plainDoc, "fr14-noident");
+      expect(plainRow.effort).toBe("unrecorded");
+      expect(plainRow.counted).toBe(true);
+      expect(runById(plainRow, "fr14-noident-r1").date).toBe("2026-12-03");
+
+      const suffixScratch = fr13Scratch([
+        fr13Entry("fr14-noident", "opencode-go/fr14-noident#medium", ["fr14-noident-r1"]),
+      ]);
+      const suffixDoc = runFr13(suffixScratch, [], "evidence-fr14-noident-suffix.json").doc;
+      const suffixRow = fr13Row(suffixDoc, "fr14-noident");
+      expect(suffixRow.effort).toBe("medium");
+      expect(suffixRow.counted).toBe(true);
+
+      const novarScratch = fr13Scratch([
+        fr13Entry("fr14-novar", "opencode-go/fr14-novar", ["fr14-novar-r1"]),
+      ]);
+      const novarDoc = runFr13(novarScratch, [], "evidence-fr14-novar.json").doc;
+      const novarRow = fr13Row(novarDoc, "fr14-novar");
+      expect(novarRow.effort).toBe("unrecorded");
+      expect(novarRow.counted).toBe(true);
+      expect(runById(novarRow, "fr14-novar-r1").date).toBe("2026-12-02");
+    });
+  });
+
+  // EV-113 falsified by: a missing-record run blocking a giving default record.
+  it("EV-113 default runs plus missing-record runs give effort default", async () => {
+    await check("EV-113 default plus missing record", () => {
+      const scratch = fr13Scratch([
+        fr13Entry("fr14-mixdefault", "opencode-go/fr14-mixdefault", ["fr13-silent-r1", "fr14-noident-r1"]),
+      ]);
+      const { doc } = runFr13(scratch, [], "evidence-fr14-mixdefault.json");
+      const row = fr13Row(doc, "fr14-mixdefault");
+      expect(row.effort).toBe("default");
+      expect(row.counted).toBe(true);
+      expect(row.evidence_date).toBe("2026-12-03");
+    });
+  });
+
+  // EV-114 falsified by: a mixed row effort guessed as a named effort over a suffix.
+  it("EV-114 a named run plus a default run with a named suffix gives mixed run effort and suffix effort", async () => {
+    await check("EV-114 mixed named plus default with suffix", () => {
+      const scratch = fr13Scratch([
+        fr13Entry("fr14-mixedsuffix", "opencode-go/fr14-mixedsuffix#low", ["fr13-effortall-r1", "fr13-silent-r1"]),
+      ]);
+      const { doc } = runFr13(scratch, [], "evidence-fr14-mixedsuffix.json");
+      const row = fr13Row(doc, "fr14-mixedsuffix");
+      expect(row.counted).toBe(false);
+      expect(rowReason(row)).toBe("mixed run effort");
+      expect(row.effort).toBe("low");
+    });
+  });
+
+  // EV-115 falsified by: a uniform route effort ignored in a real-work row.
+  it("EV-115 real-work routes with one in-set effort keep counted true", async () => {
+    await check("EV-115 real-work uniform effort", () => {
+      const scratch = fr14RealWorkScratch([
+        fr14Producer("opencode-go/rw-high", ["opencode-go/rw-high#high"]),
+        fr14Producer("opencode-go/rw-default", ["opencode-go/rw-default"]),
+      ]);
+      const { doc } = goodRun(scratch);
+      const high = oneRow(doc, (r) => r.area === "real_work" && rowKey(r) === "rw-high", "EV-115 rw-high");
+      expect(high.effort).toBe("high");
+      expect(high.counted).toBe(true);
+      expect(high.tasks).toBe(6);
+      const dflt = oneRow(doc, (r) => r.area === "real_work" && rowKey(r) === "rw-default", "EV-115 rw-default");
+      expect(dflt.effort).toBe("default");
+      expect(dflt.counted).toBe(true);
+      expect(dflt.tasks).toBe(6);
+    });
+  });
+
+  // EV-116 falsified by: mixed real-work routes counted, or aggregates copied by effort.
+  it("EV-116 real-work routes of mixed effort give counted false with aggregates once", async () => {
+    await check("EV-116 real-work mixed routes", () => {
+      const scratch = fr14RealWorkScratch([
+        fr14Producer("opencode-go/rw-mixed", ["opencode-go/rw-mixed#high", "opencode-go/rw-mixed#low"]),
+        fr14Producer("opencode-go/rw-mixedlow", ["opencode-go/rw-mixedlow#high", "opencode-go/rw-mixedlow#low"], 4),
+      ]);
+      const { doc } = goodRun(scratch);
+      const mixed = findRows(doc, (r) => r.area === "real_work" && rowKey(r) === "rw-mixed");
+      expect(mixed.length).toBe(1);
+      expect(mixed[0].effort).toBe("unrecorded");
+      expect(mixed[0].counted).toBe(false);
+      expect(rowReason(mixed[0])).toBe("routes of mixed effort");
+      expect(mixed[0].tasks).toBe(6);
+      const mixedLow = oneRow(doc, (r) => r.area === "real_work" && rowKey(r) === "rw-mixedlow", "EV-116 rw-mixedlow");
+      expect(mixedLow.counted).toBe(false);
+      expect(rowReason(mixedLow)).toBe("routes of mixed effort");
+    });
+  });
+
+  // EV-117 falsified by: a variant outside the value set counted or kept as an effort.
+  it("EV-117 a uniform variant outside the value set gives counted false and effort unrecorded", async () => {
+    await check("EV-117 real-work outside-set variant", () => {
+      const scratch = fr14RealWorkScratch([
+        fr14Producer("opencode-go/rw-thinking", ["opencode-go/rw-thinking#thinking"]),
+        fr14Producer("opencode-go/rw-thinklow", ["opencode-go/rw-thinklow#thinking"], 4),
+        fr14Producer("opencode-go/rw-noroute", []),
+      ]);
+      const { doc } = goodRun(scratch);
+      const thinking = oneRow(doc, (r) => r.area === "real_work" && rowKey(r) === "rw-thinking", "EV-117 rw-thinking");
+      expect(thinking.effort).toBe("unrecorded");
+      expect(thinking.counted).toBe(false);
+      expect(rowReason(thinking)).toBe("route variant outside effort value set");
+      const thinkLow = oneRow(doc, (r) => r.area === "real_work" && rowKey(r) === "rw-thinklow", "EV-117 rw-thinklow");
+      expect(thinkLow.effort).toBe("unrecorded");
+      expect(thinkLow.counted).toBe(false);
+      expect(rowReason(thinkLow)).toBe("route variant outside effort value set");
+      const noroute = oneRow(doc, (r) => r.area === "real_work" && rowKey(r) === "rw-noroute", "EV-117 rw-noroute");
+      expect(noroute.effort).toBe("unrecorded");
+      expect(noroute.counted).toBe(true);
+    });
+  });
+
+  // EV-118 falsified by: an effort value outside the FR-14 set, or a default request unmatched.
+  it("EV-118 the effort set holds and a default request matches a default row", async () => {
+    await check("EV-118 effort value set and default request", () => {
+      const scratch = makeScratch();
+      const { doc } = goodRun(scratch);
+      const efforts = new Set((doc.rows as Row[]).map((r) => r.effort));
+      for (const effort of efforts) {
+        expect(["high", "medium", "low", "xhigh", "default", "unrecorded"], `effort ${String(effort)} in set`).toContain(effort);
+      }
+      expect(efforts.has("default")).toBe(true);
+      expect(efforts.has("high")).toBe(true);
+      expect(efforts.has("unrecorded")).toBe(true);
+      const result = runExporter(scratch, [
+        "--clock", String(EXPECTED.clock), "--bench-commit", scratch.head,
+        "--catalog", catalogArg(), "--requests", join(FIX, "requests.json"),
+      ], {}, "evidence-fr14-default-request.json");
+      const reqDoc = expectGood(result, "EV-118 default request run");
+      const answer = (reqDoc.requests as Json[]).find((a) => a.id === "syn-20261201-alpha-build");
+      expect(answer?.state).toBe("scored");
+      expect(answer?.date).toBe(EXPECTED.syn_request_date);
     });
   });
 });
