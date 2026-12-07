@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "role": "review-c",
+  "track": "bench_evidence_20261207",
+  "phase": "Phase 1: Evidence file version 1 (Part A, due 2026-12-09)",
+  "baseline_sha": "3cbbe5a0f8d5600ec99c8687f32a5aeb9d252fee",
+  "phase_base_sha": "3cbbe5a0f8d5600ec99c8687f32a5aeb9d252fee",
+  "role_base_sha": "a308268415673be91830a41dacf9ad4c1ea459b5",
+  "audited_head_sha": "a308268415673be91830a41dacf9ad4c1ea459b5",
+  "contract_applicability": "applicable",
+  "status": "fail",
+  "summary": "Revision 9 passes 127 tests and the picker reports zero faults. All original F-C12 and F-C13 reproducers now pass. The FR-21 numeric fix still permits false counted rows and false zero values on missing numeric inputs.",
+  "blocking_findings": [
+    "F-C12 [Blocker] review-c: harness/export-evidence.py:1154-1180,1192-1229,1256-1297,1310-1317 does not meet FR-21:1638-1650,1675-1684,1699-1700 for missing numeric values and first-defect order. In a uniform-effort producer fixture, remove tasks and set accepted to Infinity. The exporter gives non-finite accepted instead of tasks 0 below MIN_COUNT 5. In a checker fixture, remove runs and set pass_rate.value to Infinity. The exporter gives non-finite pass_rate.value instead of runs 0 below MIN_COUNT 5. Remove accepted alone from the producer. The complete build_document output has a counted build real_work row with accepted 0 and first_round_accepted 0. The missing input cannot prove either zero. FR-21 requires a null derived field when an input is missing. The original table reproducers pass, but the remediation's first-defect and null rule remains incomplete. Green owns the fix, subject to the round limit.",
+    "F-C15 [Blocker] review-c: harness/export-evidence.py:830-839,884-895 accepts null and non-numeric required usage values. In the first benchmark fixture model, set usage.input to null. The complete build_document output has counted true, reason null and tokens.input null. A string or boolean in usage.input also counts. FR-2 and FR-17:1084 require usage, and FR-21:1638-1650 specifies that a null required field or invalid value is a defect. The reason must be missing usage. The changed benchmark_defect function only tests presence and non-finite numeric values. This is a false eligibility row, not a picker shape issue. Green owns the fix, subject to the round limit."
+  ],
+  "nonblocking_findings": [],
+  "evidence": [
+    "Contract applicability: measure/tracks/bench_evidence_20261207/test-strategy.md:45 marks Review C applicable to Part A. The exact phase diff adds harness/export-evidence.py and docs/assets/data/evidence.json and changes harness/cron-daily.sh. Part B daily invocation and browser review are outside Part A.",
+    "Provenance: git log -1 reports a308268415673be91830a41dacf9ad4c1ea459b5 before and after verification. git status shows only the three accepted untracked paths. The audit writes only its two result artifacts.",
+    "F-C13 withdrawn: EV-159 and EV-168 pass. Independent fixture checks exercise 96 combinations of benchmark and tracks, six giving-effort classes, one or several entries, and live, sticky, all-withdrawn or old-revision states. All 96 match their effort, eligibility, reason, group size and n. The original plain-route high/low sticky case gives unrecorded, false, mixed run effort, n 1. Two default records with an old entry revision give default, false, all runs withdrawn, n 0. The sticky default form gives default, true, null reason, n 1.",
+    "F-C12 original reproducers now pass: N-B3 yields scores [null,90], n 1, worst and median 90. N-T1 gives n 0 and null aggregates. N-B5 yields missing score.total with n 2, worst 80 and median 85. N-R1 yields pass 1 missing blocker_recall, n 2, worst 80, median 85. N-P1 gives tasks and accepted null, known 10, and null round fields. The remaining failure is the neighboring missing-input class in the changed numeric code.",
+    "Independent FR-21 numeric combination sweep: N-B1 through N-B9, N-T1 through N-T2, N-R1 through N-R3, N-P1 and N-P2 match the table's reason, counted value and relevant aggregates or counts. EV-164 and EV-165 cover the 1e309 form. N-C1 gives the expected reason and finite counts. The old checker shape has no pass_rate field; EV-165:5496 treats absent and null alike. This is a record or shape gap, not a separate false published count in revision 9.",
+    "Numeric source sweep: F-C12 remains open for mixed missing and non-finite real-work inputs. Removing tasks with accepted Infinity returns non-finite accepted. Removing runs with pass_rate.value Infinity returns non-finite pass_rate.value. Both violate the earlier required-field reason order in FR-17 and FR-21. A producer with missing accepted alone passes full document construction with counted true and false zeros; a missing tasks alone gives rework_rounds 0.",
+    "F-C15 direct checks: benchmark usage.input values null, string and false all produce counted true. The null case passes full document construction and json.dumps(..., allow_nan=False). Required usage validation at exporter:835-839 does not reject these values. The source fixture provides valid values for all other fields. This concerns bench-side required-field validation, not consumer-owned treatment of valid null token shapes.",
+    "F-C14 remains tech debt: measure/tech-debt.md:8 and plan.md:1353-1354 record the 401-digit integer overflow. This audit requests no code change for that nit.",
+    "FR-20 failed-read matrix: 114 independent main calls with fixture inputs, virtual paths and a write boundary. The live evidence SHA-256 remains unchanged. Results: 111 exit 2 and 3 reach publication. No unexpected result. The flag and env cells agree.",
+    "Matrix rows, column order absent | directory | empty | invalid content | wrong top-level type | null nested: benchmark, tracks, review, real-work, routes, catalog and requests, each flag and env, all [2,2,2,2,2,2]. The default request row is [P,2,2,2,2,2]. Runs-dir flag and env are [2,P,2,2] for absent, directory, empty file and invalid regular file. Both database seams are [2,2,2,2] for absent, directory, empty and invalid. P means the write boundary, not an actual write.",
+    "Source isolation and input classes: EV-147, EV-155, EV-161 and EV-162 cover null and renamed envelopes. EV-163 covers default absent paths. EV-112, EV-101 and EV-162 cover missing or malformed run records. EV-43c and EV-129 cover missing database columns and read-only inputs. EV-66/148 cover malformed and duplicate requests, EV-53 catalog read failures, and EV-52 empty routes. The legacy filtered input path uses an argument list at exporter:2018-2019.",
+    "Atomic publication: exporter:2276-2298 creates a temp file in the output parent, writes, calls os.replace and removes a leftover file on failure. EV-8 and EV-9 pass. A direct main call with a NaN at the serializer boundary gives exit 2, no mkstemp call and identical live SHA-256. EV-166 passes. The valid output document is strict JSON.",
+    "Picker: read-only execution of advantage-pr/scripts/jobs/cost-order:820-846 _support_evidence and costorder.py:1595-1739 _row_state on revision 9 at its publication time, with factory/live/ra-quota/cost-order.json. Envelope fault none. Rows: 81 ok, 166 skip, 0 faults. Bench-owned picker faults: 0. Counted skips comprise 13 acceptance, 4 strategy, 7 tests and 4 build outside the window. The other 138 skips are uncounted. Outcome rows need no tasks field.",
+    "Live revision 9: 247 rows, 109 counted, 135 dated, 46 named allowed effort, 71 default, 127 unrecorded, 3 outside-set effort. All 44 outcome rows have pass plus fail equal to decided and providers equal the distinct route prefixes. Zero counted batch rows have null required aggregates or a live count mismatch. The file has no forbidden strings /home/, /Users/, private, new_lines, witness or operator. SHA-256 04d3fe63917a205fedc5817148435a5f0997ec56b2e5db8fcb10099173163fb4.",
+    "Revision comparison: 237 of 247 identities match revision 8 exactly. All 168 shared batch rows match. Eight outcome rows change decided counts: minimax-m3.1-flash review 138 to 143, kimi-for-coding review 155 to 163, muse-spark-1.3-contributor tests 266 to 269, gpt-6.2-sol review 633 to 668, mimo-v2.6-flash-free review 18 to 19, opus review 42 to 44, sonnet review 90 to 98, tinsel-alpha-free tests 13 to 21. Two batch coverage rows become outcome rows: minimax-m3.1-flash strategy 10 and tinsel-alpha-free record 17. Top-level fields other than rows, revision, published_at and bench_commit match. Requests stay 39 scheduled and 38 skipped. Plan task 1.48 agrees.",
+    "History: no merge in the phase range. git log and branch --contains confirm both 92f745b and e68a12f on main. The former changes only the exporter; the latter changes only evidence.json. a308268 records the plan and logs. Revision 9 bench_commit is 92f745b8f6060821c929d7d2e3920bb8f18740c2. The history agrees with the reported detached worktree and copy; the checkout's past clean state is a record claim, not a fact recoverable from the graph.",
+    "Red and Green records: red-5c3a1ef.log and red-r3-2dbe9f1.log show status complete and the required fields and end marker. Red retry reports 4 failed and 123 passed with the pre-Green exporter. green-e68a12f.log has status complete, all required fields and end marker, plus three provenance fields. Those extra lines differ from the literal template. This is a late record issue, not a product blocker. The earlier blocked Green log is superseded.",
+    "Gate membership: harness/package.json:10 includes tests/meta/evidence-file.test.ts in test:meta:logic; the exclusion list does not match it. The independent allowed gate passes 127 of 127. EV-G5, EV-151, EV-81/82 and EV-129 pass. The scratch HOME and isolated Git configuration are in the test helper at lines 202 onward. The gate writes its normal ignored results report, not an input file.",
+    "Green full-gate evidence: both green-p1j-meta-logic logs record 1339 passed and 1 failed, go_catalog RA-24. Both include PASS=127, FAIL=0 for the evidence file. green-p1j-schedule.log records 286 passed and 19 known failures. The publish allow-list checks pass. These results agree with task 1.48. Per the brief this audit does not rerun the full gates.",
+    "Publication wiring: harness/cron-daily.sh:97 includes the exact evidence path. Lines 453-488 scan the candidate before push. Green export log records exit 0 and leak check exit 0. Part A adds no daily exporter invocation. That is Part B work.",
+    "Late finding call: F-C12 and F-C15 concern FR-21 remediation lines and the delivered exporter. Their false eligibility or false count values reach the complete document. The stop rule does not convert defects in remediation lines into nits. The round limit prevents another automatic fix round. Escalate to the orchestrator and user; the live revision has no picker fault."
+  ],
+  "commands": [
+    "git log -1 --format=%H; git status --short; git diff --name-status 3cbbe5a0f8d5600ec99c8687f32a5aeb9d252fee a308268",
+    "git log --oneline a308268; git log --oneline --merges 3cbbe5a..a308268; git branch --contains 92f745b; git branch --contains e68a12f; git show --stat --oneline 92f745b e68a12f a308268; git diff e0cf57b..a308268 -- harness/export-evidence.py",
+    "TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && BENCH_META=1 npx vitest run tests/meta/evidence-file.test.ts --maxWorkers=1\" (127 passed)",
+    "python3 -I -B -c (direct calls to the exporter numeric builders with committed fixtures, FR-21 combinations and missing or invalid numeric values)",
+    "python3 -I -B -c (96 independent effort combinations with fixture run records; corrected named fixture choice and a single merge call; all 96 meet the table)",
+    "python3 -I -B -c (114 main calls, virtual paths and write boundary; 111 exit 2, 3 publication cases; live hash unchanged)",
+    "python3 -I -B -c (build_document with fixture sources and in-memory benchmark usage.input null and producer missing accepted; strict JSON succeeds and both rows count)",
+    "python3 -I -B -c (main serializer boundary NaN; exit 2, zero temp-file calls, live hash unchanged)",
+    "python3 -I -B -c (read-only picker functions against revision 9; envelope healthy, 81 ok, 166 skip, no fault)",
+    "python3 -I -B -c (strict JSON, revision 8 comparison, row counts, provider identities and leak strings)",
+    "rg, cat, read (spec, plan, strategy, tests, role and gate logs, publication wiring)"
+  ],
+  "changed_files": [
+    "measure/runs/bench_evidence_20261207/review-c-a308268.json",
+    "measure/runs/bench_evidence_20261207/review-c-a308268.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "escalate_human",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis": "correctness", "score": 3, "evidence": "The live picker reports zero faults, but exporter:835-839 and 1154-1229 permit false counted rows on malformed inputs."},
+    {"axis": "test_meaning", "score": 4, "evidence": "EV-159, EV-165 and EV-168 pass their table cases; they miss the null usage and missing producer count cases."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "git show confirms separate exporter, evidence and record commits as planned."},
+    {"axis": "evidence_quality", "score": 5, "evidence": "The 127-case gate, 114-cell read matrix, 96-case effort sweep and strict document reproducers support the findings."}
+  ]
+}

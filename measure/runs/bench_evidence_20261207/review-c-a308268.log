@@ -1,0 +1,12 @@
+MEASURE_AGENT_RESULT
+role: review-c
+status: complete
+track: bench_evidence_20261207
+phase: Phase 1: Evidence file version 1 (Part A, due 2026-12-09)
+commits: none
+tests_run: Allowed evidence-file gate 127 passed, 0 failed. Independent effort sweep 96 of 96. Failed-read matrix 114 cases, 111 exit 2 and 3 publication boundary calls. Picker 81 ok, 166 skip, 0 faults. Direct numeric checks show two remaining contract defects.
+files_changed: review-c-a308268.json, review-c-a308268.log
+plan_updates: none
+known_failures: F-C12 missing-value precedence and derived null rule; F-C15 required usage field validation. Accepted RA-24 and 19 schedule failures remain. F-C14 stays tech debt.
+handoff: F-C13 closes and all original F-C12 reproducers pass. The FR-21 numeric remediation still publishes false counted values on missing inputs. Green owns the code findings. Escalate under the round limit; do not start another automatic fix round. Revision 9 has zero picker faults.
+END_MEASURE_AGENT_RESULT

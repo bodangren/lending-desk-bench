@@ -1,0 +1,12 @@
+MEASURE_AGENT_RESULT
+role: review-a
+status: complete
+track: bench_evidence_20261207
+phase: Phase 1: Evidence file version 1 (Part A, due 2026-12-09)
+commits: none
+tests_run: evidence-file.test.ts via heavy-run.sh exit 0 (127 passed); independent read-only Python effort matrix (96 passed), numeric combinations and field sweeps (named cases pass, supplemental cases fail), revision comparison and live source rebuild (pass)
+files_changed: review-a-a308268.json, review-a-a308268.log
+plan_updates: none
+known_failures: F6 named suffix fallback; F10 missing-field precedence and derived null rule. Known unrelated RA-24 and 19 schedule failures remain accepted.
+handoff: Audit fails on two explicit rules in the remediated exporter. All original reproducers pass and revision 9 matches live sources. Refer to the result JSON. Route to Green only after the orchestrator resolves the round limit.
+END_MEASURE_AGENT_RESULT

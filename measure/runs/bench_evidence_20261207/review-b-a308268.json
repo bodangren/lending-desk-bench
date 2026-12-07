@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "role": "review-b",
+  "track": "bench_evidence_20261207",
+  "phase": "Phase 1: Evidence file version 1 (Part A, due 2026-12-09)",
+  "baseline_sha": "3cbbe5a0f8d5600ec99c8687f32a5aeb9d252fee",
+  "phase_base_sha": "3cbbe5a0f8d5600ec99c8687f32a5aeb9d252fee",
+  "role_base_sha": "a308268415673be91830a41dacf9ad4c1ea459b5",
+  "audited_head_sha": "a308268415673be91830a41dacf9ad4c1ea459b5",
+  "security_applicability": "applicable",
+  "contract_applicability": "applicable",
+  "status": "fail",
+  "summary": "Revision 9 passes the security and data-handling re-review on every live data flow. The published file reconciles exactly with the four source files and the two read-only databases. The privacy scan is clean. The exporter keeps one input-validation gap in the remediation lines. A null or wrong-type usage token passes as valid and reaches the published tokens block.",
+  "blocking_findings": [
+    "F-B1 [Blocker] review-b: harness/export-evidence.py:835-839 (added by remediation commit 92f745b), 537-548 and 883-891 break FR-17 and FR-21. The usage loop reports a defect only when a usage key is absent or its value is a non-finite number. A null, string or boolean usage token passes as valid. map_usage copies the value verbatim into the published tokens block. In a copy of the live benchmark entry longcat-2.5, set usage.input to null: the row publishes counted true, no reason, and tokens.input null. Set usage.input to the string 12: the row publishes counted true and tokens.input \"12\". Set usage.input to false: the row publishes counted true and tokens.input false. The same entry with score.total null publishes counted false with reason missing score.total, because number_defect at 808-815 rejects a null number. Spec FR-17 at measure/tracks/bench_evidence_20261207/spec.md:1084 makes usage (input, output, cacheRead, cacheWrite) a required field of a benchmark model entry with reason missing usage. FR-21 at spec.md:1641-1642 makes a null required field and an invalid field value a defect. The published evidence file can therefore carry a counted row whose numeric token field holds null, a string or a boolean. No live row is wrong today: the published file holds 0 non-numeric token values. The defect sits in the lines the remediation changed, so it keeps the re-review scope treatment of contracts.md:158. Review A at the same HEAD reports the same defect as F10 in review-a-a308268.json. This finding is an independent reproduction."
+  ],
+  "nonblocking_findings": [],
+  "evidence": [
+    "Provenance: git rev-parse HEAD returns a308268415673be91830a41dacf9ad4c1ea459b5, equal to role_base_sha and audited_head_sha. git status --short lists only the three untracked paths .opencode/, harness/harness/ and harness/wt.txt. The audited diff 3cbbe5a..a308268 holds 237 files.",
+    "Gate: TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && BENCH_META=1 npx vitest run tests/meta/evidence-file.test.ts --maxWorkers=1\" exited 0. harness/results.json records numTotalTests 127, numPassedTests 127, numFailedTests 0, success true. The gate ran once for this audit.",
+    "Live rebuild: the production builder loaded from harness/export-evidence.py rebuilt every published row from docs/assets/data/benchmark.json, tracks.json, review.json and real-work.json plus the outcomes and run_check databases opened mode=ro, with the revision 8 file as the previous document. The rebuilt multiset equals the published multiset: 247 rows, 0 only in rebuilt, 0 only in published. The exclusion tally route_shape=1056 left_pick=1 ran_on_differs=0 role_no_row=1376 matches measure/runs/bench_evidence_20261207/green-p1j-export.log.",
+    "F-B1 reproducer: the in-memory call of benchmark_rows on a copy of the live entry longcat-2.5 gives counted true and tokens.input null for usage.input null, counted true and tokens.input \"12\" for the string 12, counted true and tokens.input false for the boolean false, and counted false with reason non-finite usage.input for Infinity. The same entry with score.total null gives counted false with reason missing score.total.",
+    "Remediation lines: git log -L 830,845:harness/export-evidence.py shows the usage loop was added by commit 92f745b (fix(bench_evidence): implement FR-21 effort, finite aggregate and null rule in the exporter). The defect is in a changed line, so contracts.md:168 keeps the re-review scope treatment and the finding is not a new late finding.",
+    "Spec basis: measure/tracks/bench_evidence_20261207/spec.md:1084 lists usage (input, output, cacheRead, cacheWrite) as a required field of a benchmark.json model entry with reason missing usage. spec.md:1641 makes a null required field a defect. spec.md:1642 makes an invalid field value a defect. spec.md:1696 places the four usage fields in the FR-21 field order after score.total.",
+    "Live impact check: the published revision 9 file holds 0 non-numeric token values across all 247 rows, and the live benchmark.json holds no null usage token. The defect is latent and reaches a published row only when a source token is null or of the wrong type.",
+    "Privacy scan of docs/assets/data/evidence.json: 0 hits for absolute paths, /Users/, private folder names, session ids, emails, tokens, keys, .sqlite paths, notes, directory, session_id, plan and task_tag, and 0 raw NaN or Infinity tokens. The published field set holds 65 distinct paths, all allowed.",
+    "Data flow: read_outcomes_db at harness/export-evidence.py:1740 opens the outcomes database read-only and copies only id, started_at, role, route and result. read_run_check_map at 1645 opens the run_check database read-only. The exporter makes no network call, writes one temporary file next to the target, and publishes with os.replace, so the last good file stays unchanged on a failed read.",
+    "Requests: the published requests array holds 77 records. The ids match the 77 requests in the advantage-pr report file, and the recomputed answer_requests result reproduces every published answer from the live rows and the allowedRoutes list. 39 records are scheduled and 38 are skipped. The reason text holds only next routine run and no batch path for this provider. No prompt, request body or user data is published.",
+    "A2 consent check: the published file names no person, school, client or other subject. The rows hold model keys, routes, aggregates, dates and reason text only. No named subject can reach publication, so no consent artifact applies to this artifact.",
+    "A6 registry check: measure/tracks.md:16 records the track as in progress and carries no security state claim. The leak-check claims at measure/tracks/bench_evidence_20261207/plan.md:797, 1035 and 1477 are backed by the green adversarial control EV-82 at harness/tests/meta/evidence-file.test.ts:1943-1962, which plants a private path and requires a non-zero exit. The gate run at HEAD includes that case and passed.",
+    "F1 withdrawn: the prior-round nit F1 (raw run_id joins runs_dir) was routed to tech debt in Phase 1j at measure/tracks/bench_evidence_20261207/plan.md:1355 and is recorded at measure/tech-debt.md:20-36 with owner bench_evidence. No CONTEST item reached review-b, so no keep decision is pending. The code still joins runs_dir with the raw run_id at harness/export-evidence.py:67-68 and 125-126, so the nit stays open in tech debt.",
+    "F-B2 nit on committed logs: 85 of the 135 committed files under measure/runs/ in the audited diff hold the operator local path, for example measure/runs/bench_evidence_20261207/green-p1j-export.log with /home/daniebo/.local/state/ra-quota/outcomes.sqlite. The leak-check scope covers staged files and docs/ only, so the gate does not read measure/ logs. A grep over the diff for api key, secret, password, authorization, bearer and key prefixes found only narrative text. No credential appears, and the published file holds no local path.",
+    "Scope check: the audited diff holds no tenant, organization, credential, authorization or migration change. The track commits separate the exporter change (92f745b) from the data change (e68a12f). The baseline diff also holds unrelated go_catalog and registry changes."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git status --short; git diff --name-only and --stat 3cbbe5a0f8d5600ec99c8687f32a5aeb9d252fee..a308268415673be91830a41dacf9ad4c1ea459b5",
+    "git log --oneline -- harness/export-evidence.py; git log -L 830,845:harness/export-evidence.py --oneline",
+    "TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && BENCH_META=1 npx vitest run tests/meta/evidence-file.test.ts --maxWorkers=1\" (exit 0, 127 passed, 0 failed)",
+    "python3 -I in-memory production builder rebuild of all 247 published rows with the outcomes and run_check databases opened mode=ro (multiset equal, 0 differences)",
+    "python3 -I usage null, string, boolean and Infinity reproducer against benchmark_rows, with the score.total null contrast",
+    "python3 -I strict JSON privacy scan, published field-set check, token type scan and requests recount of docs/assets/data/evidence.json",
+    "grep and cat: spec.md FR-17 and FR-21 tables, plan.md Phase 1j dispositions, measure/tracks.md, measure/tech-debt.md and the committed export log"
+  ],
+  "changed_files": [
+    "measure/runs/bench_evidence_20261207/review-b-a308268.json",
+    "measure/runs/bench_evidence_20261207/review-b-a308268.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "escalate_human",
+  "confidence": "high",
+  "route": "minimax-cn-coding-plan/MiniMax-M3#high",
+  "ratings": [
+    {"axis": "correctness", "score": 3, "evidence": "All 247 published rows rebuild exactly, but exporter:835-839 accepts a null and a wrong-type usage token."},
+    {"axis": "test_meaning", "score": 3, "evidence": "The gate proves 127 real cases with the EV-82 leak control green, and no case covers a null usage token."},
+    {"axis": "scope_discipline", "score": 4, "evidence": "Commit 92f745b changes only harness/export-evidence.py and e68a12f changes only docs/assets/data/evidence.json."},
+    {"axis": "evidence_quality", "score": 4, "evidence": "Each claim cites a file:line, a gate result, or a read-only rebuild that matches the export log tally."}
+  ]
+}

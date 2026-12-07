@@ -1,0 +1,48 @@
+Review B — security and data handling — re-review round 5
+Track: bench_evidence_20261207
+Phase: Phase 1: Evidence file version 1 (Part A, due 2026-12-09)
+Audited HEAD: a308268415673be91830a41dacf9ad4c1ea459b5
+Baseline: 3cbbe5a0f8d5600ec99c8687f32a5aeb9d252fee
+Role: review-b (audit only, no production change, no commit)
+
+Provenance
+- git rev-parse HEAD returns a308268415673be91830a41dacf9ad4c1ea459b5. It equals role_base_sha and audited_head_sha.
+- git status --short lists only the untracked paths .opencode/, harness/harness/ and harness/wt.txt.
+- The audited diff 3cbbe5a..a308268 holds 237 files.
+
+Gate
+- TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && BENCH_META=1 npx vitest run tests/meta/evidence-file.test.ts --maxWorkers=1"
+- Exit 0. harness/results.json: numTotalTests 127, numPassedTests 127, numFailedTests 0, success true. The gate ran once for this audit.
+
+Data handling
+- The production builder rebuilt all 247 published rows from the four source files plus the outcomes and run_check databases opened mode=ro. The rebuilt multiset equals the published multiset. The exclusion tally matches green-p1j-export.log.
+- read_outcomes_db (exporter:1740) opens the database read-only and copies only id, started_at, role, route and result. read_run_check_map (1645) opens the run_check database read-only.
+- The exporter makes no network call. It writes one temporary file next to the target and publishes with os.replace, so the last good file stays unchanged after a failed read.
+- The published requests array holds 77 records. The recomputed answer_requests result reproduces every published answer from the live rows and the allowedRoutes list. No prompt, request body or user data is published.
+
+Privacy and consent
+- The privacy scan of docs/assets/data/evidence.json returns 0 hits for absolute paths, /Users/, private folder names, session ids, emails, tokens, keys, .sqlite paths, notes, directory, session_id, plan and task_tag, and 0 raw NaN or Infinity tokens.
+- A2: the published file names no person, school, client or other subject. No consent artifact applies to this artifact.
+- A6: measure/tracks.md:16 records the track as in progress and carries no security state claim. The leak-check claims in plan.md are backed by the green adversarial control EV-82 (evidence-file.test.ts:1943-1962).
+
+Finding
+- F-B1 [Blocker] review-b: harness/export-evidence.py:835-839 (added by remediation commit 92f745b), 537-548 and 883-891 break FR-17 and FR-21. The usage loop accepts a null or a wrong-type usage token and map_usage copies the value verbatim into the published tokens block. A copy of the live entry longcat-2.5 with usage.input null publishes counted true with tokens.input null. The same entry with score.total null publishes counted false with reason missing score.total. Spec basis: spec.md:1084, 1641-1642, 1696. No live row is wrong today: the published file holds 0 non-numeric token values. The defect sits in the lines the remediation changed, so it keeps the re-review scope treatment of contracts.md:158. Review A at the same HEAD reports the same defect as F10; this review reproduced it independently.
+
+Nits and prior items
+- F-B2 [Nit]: 85 of the 135 committed files under measure/runs/ hold the operator local path, for example green-p1j-export.log with /home/daniebo/.local/state/ra-quota/outcomes.sqlite. The leak-check scope covers staged files and docs/ only. No credential appears. The published file holds no local path.
+- F1 withdrawn: the prior-round nit F1 (raw run_id joins runs_dir) was routed to tech debt in Phase 1j at plan.md:1355 and is recorded at measure/tech-debt.md:20-36. No CONTEST item reached review-b, so no keep decision is pending. The code still joins runs_dir with the raw run_id at exporter:67-68 and 125-126, so the nit stays open in tech debt.
+
+Verdict: fail. One blocking finding in the remediation lines. The round-limit rule and the late-finding stop rule leave the next call to the orchestrator and the user. The recommended next step is escalate_human.
+
+MEASURE_AGENT_RESULT
+role: review-b
+status: complete
+track: bench_evidence_20261207
+phase: Phase 1: Evidence file version 1 (Part A, due 2026-12-09)
+commits: none
+tests_run: TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && BENCH_META=1 npx vitest run tests/meta/evidence-file.test.ts --maxWorkers=1" (exit 0, 127 passed, 0 failed); python3 -I read-only rebuild of all 247 published rows (multiset equal, 0 differences); python3 -I usage null, string, boolean and Infinity reproducer (F-B1 confirmed)
+files_changed: measure/runs/bench_evidence_20261207/review-b-a308268.json; measure/runs/bench_evidence_20261207/review-b-a308268.log
+plan_updates: none (audit-only role)
+known_failures: F-B1 [Blocker] review-b: harness/export-evidence.py:835-839 accepts a null or wrong-type usage token and publishes it in the tokens block, against spec.md:1084 and spec.md:1641-1642; the defect is in the lines changed by commit 92f745b
+handoff: The live revision 9 file is clean on every data flow and matches the sources exactly. Green needs one change in benchmark_defect: treat a null or non-numeric usage token as the FR-17 defect missing usage, and add a gate case for it. The orchestrator and the user must decide the next round, because the round limit and the late-finding stop rule apply. F-B2 (local paths in committed measure/ logs) goes to tech debt. F1 stays in tech debt at measure/tech-debt.md:20-36.
+END_MEASURE_AGENT_RESULT
