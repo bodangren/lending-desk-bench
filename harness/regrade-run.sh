@@ -93,6 +93,15 @@ process.stdout.write("soft");' "$OUT/candidate-contract.json" "$WORK/.regrade-vi
 
 STAMP=$(date +%Y%m%d%H%M%S)
 PREV="$WORK/artifacts.prev-$STAMP"
+
+restore_previous() {
+  echo "[$RUN_ID] $1; restoring the previous artifacts" >&2
+  chmod -R u+rwx "$OUT" 2>/dev/null || true
+  rm -rf "$OUT"; mv "$PREV" "$OUT"
+  # The agent's tree stays in candidate-original; a later attempt grafts again.
+  rm -rf "$WORK/candidate/node_modules" "$WORK/candidate/.next"
+  exit "${2:-4}"
+}
 mv "$OUT" "$PREV"
 mkdir -p "$OUT"
 for keep in session.json.gz session.json session.err execution-identity.json executor-cohort.json executor candidate.diff pi-agent; do
@@ -100,22 +109,21 @@ for keep in session.json.gz session.json session.err execution-identity.json exe
 done
 # The prior score and the run snapshot feed the cost rules of score.ts. Expand
 # the snapshot glob inside the previous directory, then copy every candidate.
-# A candidate that is not a regular file (a directory or a dangling link) must
-# reach the grade, where the loader fails closed with GO_SNAPSHOT_ERROR.
+# Fail closed before copying a candidate the loader could not read as a
+# regular file (a directory, a symlink, a FIFO, a dangling link, or an
+# unreadable file): the loader uses lstat, so a symlink never counts, even
+# to a regular file. Refusing before the copy keeps no mode-preserving
+# directory tree that could block the restore and never silently drops an
+# unreadable candidate onto the legacy path.
 [ -f "$PREV/score.json" ] && cp -a "$PREV/score.json" "$OUT/score.json"
 for snapshot in "$PREV"/go-catalog-*.json; do
   [ -e "$snapshot" ] || [ -L "$snapshot" ] || continue
-  cp -a "$snapshot" "$OUT/$(basename "$snapshot")"
+  if [ -L "$snapshot" ] || [ ! -f "$snapshot" ] || [ ! -r "$snapshot" ]; then
+    restore_previous "GO_SNAPSHOT_ERROR snapshot candidate $(basename "$snapshot") is not a readable regular file" 4
+  fi
+  cp -a "$snapshot" "$OUT/$(basename "$snapshot")" || restore_previous "GO_SNAPSHOT_ERROR cannot copy snapshot candidate $(basename "$snapshot")" 4
 done
 [ -s "$WORK/.regrade-violation.json" ] && mv "$WORK/.regrade-violation.json" "$OUT/contract-violation.json"
-
-restore_previous() {
-  echo "[$RUN_ID] $1; restoring the previous artifacts" >&2
-  rm -rf "$OUT"; mv "$PREV" "$OUT"
-  # The agent's tree stays in candidate-original; a later attempt grafts again.
-  rm -rf "$WORK/candidate/node_modules" "$WORK/candidate/.next"
-  exit "${2:-4}"
-}
 
 # Comparison tree: the current fixture, or the track's variant regenerated from
 # the run's own frozen set.
