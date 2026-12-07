@@ -1,8 +1,8 @@
 {
   "schema": "bench-evidence/1",
-  "revision": 6,
-  "published_at": "2026-12-07T16:58:46Z",
-  "bench_commit": "45e12a1f0ad2cad94a34e5b2c85baa21f2448dda",
+  "revision": 7,
+  "published_at": "2026-12-07T17:57:26Z",
+  "bench_commit": "2610eb1f9c69beb9e1a295c32ab376df85cabb01",
   "suites": [
     {
       "id": "build",
@@ -4898,8 +4898,8 @@
         "to": "2026-12-07"
       },
       "decided": 631,
-      "runs_checked": 0,
-      "runs_unchecked": 631,
+      "runs_checked": 1,
+      "runs_unchecked": 630,
       "pass": 311,
       "fail": 320,
       "pass_rate": 0.4929,
@@ -5278,6 +5278,41 @@
         "review-b",
         "review-c",
         "spec-review"
+      ],
+      "tokens": null,
+      "tokens_note": "outcome database holds no token counts"
+    },
+    {
+      "model": {
+        "key": "tinsel-alpha-free",
+        "canonical_id": null,
+        "family": null
+      },
+      "effort": "default",
+      "role_type": "tests",
+      "area": "real_work",
+      "suite": null,
+      "evidence_date": "2026-12-07",
+      "routes": [
+        "opencode/tinsel-alpha-free"
+      ],
+      "providers": [
+        "opencode"
+      ],
+      "counted": true,
+      "not_counted_reason": null,
+      "window": {
+        "from": "2026-12-06",
+        "to": "2026-12-07"
+      },
+      "decided": 11,
+      "runs_checked": 4,
+      "runs_unchecked": 7,
+      "pass": 11,
+      "fail": 0,
+      "pass_rate": 1.0,
+      "roles": [
+        "red"
       ],
       "tokens": null,
       "tokens_note": "outcome database holds no token counts"
@@ -7210,26 +7245,6 @@
       },
       "effort": "unrecorded",
       "role_type": "build",
-      "area": "batch",
-      "suite": null,
-      "evidence_date": null,
-      "routes": [],
-      "counted": false,
-      "not_counted_reason": "no evidence",
-      "runs": [],
-      "n": 0,
-      "worst": null,
-      "median": null,
-      "tokens": null
-    },
-    {
-      "model": {
-        "key": "tinsel-alpha-free",
-        "canonical_id": null,
-        "family": null
-      },
-      "effort": "unrecorded",
-      "role_type": "tests",
       "area": "batch",
       "suite": null,
       "evidence_date": null,
