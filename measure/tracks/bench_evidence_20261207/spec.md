@@ -197,6 +197,7 @@ The spec fixes each one before its own review.
 - **C-F7 retained:** untracked paths stay ignored by the clean-tree
   check. F12 stays accepted.
 - **B-F3 accepted:** the review suite revision stays null.
+- **B-F4 accepted:** `has_batch_path` counts a historical opencode-go route as a batch path. The picker owns provider availability. The part B routine wiring notes this edge.
 - **F14:** the budget keeps the README stop rule with no daily percent
   and no non-Go meter.
 - **F24:** the token half is fixed by the 2026-12-07 amendment (null
@@ -1101,6 +1102,7 @@ The spec fixes each one before its own review.
   | `review.json` route | `passes` | `no evidence` on a complete route with no passes |
   | `review.json` counted pass | `blocker_recall` | `pass <n> missing blocker_recall` |
   | `review.json` counted pass | `false_claims` | `pass <n> missing false_claims` |
+  | `review.json` counted pass | `score` numeric | `pass <n> missing score` |
   | `real-work.json` producer | `model` | entry makes no row |
   | `real-work.json` producer | `tasks` | `tasks <n> below MIN_COUNT 5` |
   | `real-work.json` producer | `first_round.value` rate | `null rate` |
@@ -1123,6 +1125,7 @@ The spec fixes each one before its own review.
   | `benchmark.json` | `models` | failed read, exit 2 (today) |
   | `tracks.json` | `tracks` object | failed read, exit 2 (today) |
   | `tracks.json` present suite | `tracks.<suite>.models` | failed read, exit 2 (fix) |
+  | `tracks.json` present suite, null or non-object value | `tracks.<suite>` object | failed read, exit 2 (fix, FR-19) |
   | `review.json` | `routes` | failed read, exit 2 (today) |
   | `real-work.json` | `producer` | failed read, exit 2 (today) |
   | `real-work.json` | `checker` | failed read, exit 2 (fix) |
@@ -1198,6 +1201,97 @@ The spec fixes each one before its own review.
   record outcome rows are `counted: true`.
 - **No model, no network.** Part A still runs no model and makes
   no network call. The request file read is a local file read.
+
+### FR-19 — Revision 7: Part A fix round 2 (review findings at 0a0bcf9)
+
+- **Authority.** Reviews A and C at `0a0bcf9` failed Part A.
+  Review A holds F6, F7 and F8.
+  Review B passed at `0a0bcf9` and holds F4.
+  Review C holds F-C2, F-C4, F-C8, F-C9 and F-C10.
+  Review C withdraws F-C1.
+  The picker accepts revision 6 with zero bench-owned faults.
+  FR-19 fixes the five code defects.
+  FR-19 records the two record defects in the plan.
+  FR-18 stays reserved for the tests-repeats requirement.
+  This requirement publishes revision 7.
+- **Merged withdrawal eligibility (A-F6).** The defect sits at
+  `harness/export-evidence.py:1239-1246`.
+  That code propagates `all runs withdrawn` from one arm.
+  It applies the reason to a merged row with live runs.
+  Withdrawal eligibility comes from the merged live runs.
+  A row is `all runs withdrawn` only when no live run remains.
+  Source validation defects of any arm still apply.
+  The reproducer uses `tracks-two-arms.json`.
+  The previous row marks `tt-b-kimi-r1` withdrawn.
+  The rebuilt row gets `counted` true.
+  The rebuilt row gets `n` 1, `worst` 98.5 and `median` 98.5.
+  The rebuilt row gets `evidence_date` 2026-12-02.
+  The run list holds the arm-b run with state `withdrawn`.
+- **Stored canonical id (A-F7, C-F8).** A stored canonical id never
+  overrides the current catalog on an outcome row.
+  The current catalog resolves each route of the row.
+  Different routes can resolve to different canonical ids.
+  The row then gets `canonical_id` null.
+  This rule holds with an exact-route previous row.
+  This rule holds even when that row held an id.
+  A stored id applies only with no current resolution.
+  The current catalog must give no resolution for any route.
+  A stored id then applies only on the exact route list.
+  That limit is the FR-17 identity-restore rule.
+  The reproducer holds ten decided runs.
+  The runs use `provider-a/same#high` and `provider-b/same#high`.
+  The previous row holds `old/id` on the same routes.
+  The current catalog resolves `new/a` and `new/b`.
+  The row gets `canonical_id` null.
+- **Request path file type (C-F2).** A non-regular file at the
+  default request path is a failed read.
+  A directory at that path is a failed read.
+  A socket at that path is a failed read.
+  The exit code is 2 for a failed read.
+  Nothing publishes after a failed read.
+  Only an absent default path gives `requests` `[]`.
+  The same rule applies to the seam path.
+- **Present null suite (C-F4).** A present suite in `tracks.json`
+  must hold an object value.
+  A null suite value is a failed read.
+  Any non-object suite value is a failed read.
+  The exit code is 2 for a failed read.
+  Nothing publishes after a failed read.
+  Only an absent suite key is skipped.
+  The FR-17 nested-envelope table holds the new row.
+- **Review pass score (C-F9).** A counted review pass must carry
+  a numeric `score`.
+  A missing score gives `counted` false.
+  A non-numeric score gives `counted` false.
+  The reason reads `pass <n> missing score`.
+  This reason uses the blocker_recall mechanism.
+  This reason uses the false_claims mechanism too.
+  The FR-17 required-fields table holds the new row.
+  A counted row never carries a null required aggregate.
+  This rule covers every suite.
+  A review row never counts with null `n`.
+  A review row never counts with null `worst`.
+  A review row never counts with null `median`.
+- **Accepted edge (B-F4).** The Accepted risks list records B-F4.
+  `has_batch_path` counts a historical opencode-go route as a batch path.
+  The picker owns provider availability.
+  The part B routine wiring notes this edge.
+- **Record defects (A-F8, C-F10).** The plan records both defects.
+  The defects need no code change.
+  Phase 1g in the plan holds the clarification.
+  Phase 1h in the plan holds the log supersession.
+- **Revision.** The revision rises by 1 to 7.
+  No schema number changes.
+  The tests-repeats revision moves to 8.
+- **Acceptance facts.** Green reports facts per role type and area.
+  Green reports rows, counted and dated rows.
+  Green reports real effort in the allowed set.
+  Green reports `default` rows and unrecorded rows.
+  Green compares every row with revision 6.
+  Every row equals revision 6 apart from the named fields.
+  Green reports requests answered by state.
+- **No model, no network.** Part A still runs no model and makes
+  no network call.
 
 ## Functional Requirements — Part B (standing routine)
 

@@ -653,6 +653,25 @@ of 2026-12-07 23:35 ICT is superseded. FR-17 keeps the bench
 order rule only. Tests and record outcome rows stay counted by
 the FR-15 count rule.
 
+Record clarification (review findings at `0a0bcf9`, A-F8 and C-F10):
+
+- Task 1.36 keeps its text. This note corrects its counts.
+  The text says 27 review rows with a real effort.
+  The text says 49 rows with a real effort.
+  Those counts mean the allowed set plus `max` and `thinking`.
+  The file has 24 review rows in the allowed set.
+  The allowed set is `high`, `medium`, `low` and `xhigh`.
+  The file has 46 rows in the allowed set.
+- The text says four order failures.
+  Nine build real-work rows fail the order rule.
+  Four of those rows counted before revision 6.
+  Five of those rows already had count reasons.
+- The Green role log `green-9c89a31.log` lacks the template.
+  It uses status pass with no role and no track.
+  It uses multiline fields in place of the template.
+  Green supersedes that log in Phase 1h task 1.40.
+  Green writes a new `green-<sha>.log` role log there.
+
 Finding dispositions:
 
 - A-F1 [Blocker] review-a: FIX (arm merge recompute, FR-17).
@@ -859,7 +878,7 @@ Escalations:
     high review; hy4-flash-free high review). Each has canonical_id
     null, because the routes do not resolve to one id.
 
-## Phase 1f: Evidence file revision 7 (tests repeats)
+## Phase 1f: Evidence file revision 8 (tests repeats)
 
 - [ ] 1.32 Write FR-18 after revision 6 publishes. Orchestrator
   decision 2026-12-08 (default; the PM can reverse it). Scope:
@@ -880,11 +899,121 @@ Escalations:
   repeats of one arm. FR-18 itself is written after revision 6
   publishes. Owner: orchestrator.
 
+## Phase 1h: Part A fix round 2 (review findings at 0a0bcf9)
+
+Revision 7 adds the FR-19 rules.
+It publishes before the re-run reviews of Phase 1b.
+The Part A reviews at `0a0bcf9` failed in part.
+Review A failed on F6 and F7.
+Review C failed on F-C2, F-C4, F-C8 and F-C9.
+Review B passed at `0a0bcf9`.
+Review C withdrew F-C1.
+The picker accepts revision 6 with zero bench-owned faults.
+The review artifacts sit under
+`measure/runs/bench_evidence_20261207/review-*-0a0bcf9.*`.
+
+Finding dispositions:
+
+- A-F6 [Blocker] review-a: FIX (merged withdrawal eligibility
+  from the merged live runs, FR-19).
+- A-F7 [Blocker] review-a: FIX (a stored canonical id never
+  overrides a current catalog conflict, FR-19).
+- A-F8 [Nit] review-a: FIX (record; the Phase 1g clarification
+  above corrects the effort counts and the order counts).
+- B-F4 [Nit] review-b: ACCEPT (`has_batch_path` counts a
+  historical opencode-go route as a batch path; the picker
+  owns provider availability; note for the part B routine
+  wiring; one line in Accepted risks).
+- C-F1 [Blocker] review-c: WITHDRAWN (the picker accepts
+  revision 6 with zero bench-owned faults).
+- C-F2 [Blocker] review-c: FIX (a non-regular file at the
+  default request path is a failed read, FR-19).
+- C-F4 [Blocker] review-c: FIX (a present null or non-object
+  suite is a failed read, FR-19).
+- C-F8 [Blocker] review-c: FIX (a stored canonical id never
+  overrides a current catalog conflict, FR-19).
+- C-F9 [Blocker] review-c: FIX (a missing or non-numeric score
+  gives `counted: false`, FR-19).
+- C-F10 [Nit] review-c: FIX (record; the Phase 1g clarification
+  above records the log defect, and task 1.40 supersedes it).
+
+- [ ] 1.37 Red: Extend `harness/tests/meta/evidence-file.test.ts`
+  with the FR-19 cases and fixtures. Owner role: mid-red.
+  The merged-row case marks `tt-b-kimi-r1` withdrawn.
+  The case uses `tracks-two-arms.json` as its base.
+  The row counts true with `n` 1 after that mark.
+  The row holds `worst` 98.5 and `median` 98.5.
+  The row holds `evidence_date` 2026-12-02.
+  The list holds the arm-b run with state `withdrawn`.
+  The stored-id case holds ten decided runs.
+  The runs use `provider-a/same#high` and `provider-b/same#high`.
+  The previous row holds `old/id` on the same routes.
+  The current catalog resolves `new/a` and `new/b`.
+  The row gets `canonical_id` null in that case.
+  The request-path case puts a directory at the default path.
+  The case also covers a socket at the default path.
+  Each case gives exit 2 and publishes nothing.
+  The absent-default case still gives `requests` `[]`.
+  The same file-type rule covers the seam path.
+  The null-suite case sets one `tracks.json` suite to null.
+  The case also covers a non-object suite value.
+  Each case gives exit 2 and publishes nothing.
+  Only an absent suite key stays skipped.
+  The score case gives live counted passes with no score.
+  The case also covers a non-numeric score value.
+  Each row gets `counted` false in that case.
+  The reason reads `pass <n> missing score`.
+  No counted row carries a null required aggregate.
+- [ ] 1.38 Red: Run the gate test file through `heavy-run.sh`, one file at a time. Save the
+  logs under `measure/runs/bench_evidence_20261207/`. Record the
+  exit code and the failing case names in this task. Owner
+  role: mid-red.
+- [ ] 1.39 Green: Implement FR-19 in `harness/export-evidence.py`.
+  Publish revision 7 from a clean detached worktree of the Green
+  base. Use an explicit `--bench-commit` flag.
+  Use `--runs-dir` at the real runs folder.
+  Use `--outcomes-db` at the real `outcomes.sqlite`.
+  The path is `~/.local/state/ra-quota/outcomes.sqlite`.
+  Use `--requests` at the real request file.
+  The path is `/home/daniebo/Desktop/advantage-pr/measure/reports/bench-requests.json`.
+  Run the leak check (`harness/model-guide/leak-check.ts`) over
+  the candidate. Commit the exporter as soon as the gate file
+  passes. The evidence file may form one separate commit.
+  That split holds when the exporter is already committed.
+  Phase 1g recorded that split already.
+  Make exactly one evidence-file commit for revision 7.
+  Do not push anything. Owner role: jr-green.
+- [ ] 1.40 Green: Run the gate commands from the Test commands
+  section through `heavy-run.sh`. Save the logs under
+  `measure/runs/bench_evidence_20261207/`.
+  Record the exit codes in this task. Owner role: jr-green.
+  Record the FR-19 acceptance facts from the committed file.
+  Report rows by role type and area.
+  Report counted rows per role type and area.
+  Report real effort in the allowed set per role type and area.
+  Report `default`, unrecorded and dated rows the same way.
+  Compare every row with revision 6.
+  The five fixes change no live row.
+  Every row equals revision 6 apart from named fields.
+  The named fields are revision and `published_at`.
+  The named fields are `bench_commit` and request data.
+  The requests list may change if the request file grew.
+  Report any such change in those terms.
+  Report requests answered by state (`scored`, `scheduled`,
+  `skipped`). Write a proper Green role log in this task.
+  The log name is `green-<sha>.log` under the runs folder.
+  That log supersedes `green-9c89a31.log` from Phase 1g.
+  The old log lacks the Agent Result Block template.
+  The new log holds role, status, track and phase fields.
+  The new log holds commits and tests_run fields.
+  The new log holds files_changed and plan_updates fields.
+  The new log holds known_failures and handoff fields.
+
 ## Phase 1b: Part A reviews, acceptance and publication (Part A, due 2026-12-09)
 
-Tasks 1.10 to 1.14 re-run on the HEAD after task 1.36, not to
-9255df7. Task 1.7p pushes the last revision (revision 7 if step 3
-in Phase 1f runs, else revision 6).
+Tasks 1.10 to 1.14 re-run on the HEAD after task 1.40, not to
+9255df7. Task 1.7p pushes the last revision (revision 8 if step 3
+in Phase 1f runs, else revision 7).
 
 - [ ] 1.10 Review A. Check the file shape, row identity, the count rule,
   and the batch rows against spec FR-1 to FR-3. Owner role: review-a.
@@ -902,8 +1031,8 @@ in Phase 1f runs, else revision 6).
   A, due 2026-12-09)" against the spec and the plan. Run the three gate
   commands from the Test commands section. Owner role: phase-acceptance.
 - [ ] 1.7p Publish. Push local `main` with the last revision
-  `docs/assets/data/evidence.json` (revision 7 if step 3 in
-  Phase 1f runs, else revision 6) after tasks 1.10 to 1.14 pass. Owner:
+  `docs/assets/data/evidence.json` (revision 8 if step 3 in
+  Phase 1f runs, else revision 7) after tasks 1.10 to 1.14 pass. Owner:
   orchestrator through a one-off coder session with the PM card as
   authorization. Record the pushed range and `git rev-parse origin/main`.
 - [ ] 1.15 Report to the PM tools session: the part A commit id on `main`
