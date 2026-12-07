@@ -239,7 +239,6 @@ def apply_run_records(row, runs, runs_dir):
 ARM_RE = re.compile(r"^(?:[a-z]+-)?([ab])-")
 DEFAULT_REQUESTS = ("Desktop", "advantage-pr", "measure", "reports",
                     "bench-requests.json")
-PICKER_TASK_ROLES = ("build", "tests", "record", "acceptance")
 
 
 def run_arm(run_id):
@@ -1733,10 +1732,6 @@ def build_outcomes_rows(outcome_rows, run_check_map, catalog, prev_rows_list,
         else:
             counted = False
             reason = "variant outside effort set"
-        if counted and group["role_type"] in PICKER_TASK_ROLES:
-            # Outcome rows hold no integer tasks field (FR-17).
-            counted = False
-            reason = "missing tasks"
         rows.append({
             "model": {"key": group["key"], "canonical_id": canonical,
                       "family": family},
