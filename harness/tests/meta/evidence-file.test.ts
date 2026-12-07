@@ -2766,8 +2766,8 @@ describe("EV-120 to EV-132 FR-15 revision 4 outcomes rows", () => {
       expect(row.routes).toEqual(["opencode-go/fr15-red1#high", "other/fr15-red1#high"]);
       expect(row.window).toEqual({ from: "2026-12-01", to: "2026-12-04" });
       expect(row.evidence_date).toBe("2026-12-04");
-      expect(row.counted, "EV-123 a tests outcome row has no integer tasks field").toBe(false);
-      expect(row.not_counted_reason).toBe("missing tasks");
+      expect(row.not_counted_reason ?? null, "EV-123 a tests outcome row counts by decided runs").toBeNull();
+      expect(row.counted).toBe(true);
       expect(row.providers).toEqual(["opencode-go", "other"]);
       expect(row.tokens ?? null).toBeNull();
       expect(row.tokens_note).toBe("outcome database holds no token counts");
@@ -2902,16 +2902,16 @@ describe("EV-120 to EV-132 FR-15 revision 4 outcomes rows", () => {
       const { doc } = runOutcomes(scratch, dbPath);
       const redRow = decidedRow(doc, "fr15-role-red", "tests", "EV-127 red");
       expect(redRow.roles).toEqual(["red"]);
-      expect(redRow.counted, "EV-127 a tests outcome row has no integer tasks field").toBe(false);
-      expect(rowReason(redRow)).toBe("missing tasks");
+      expect(redRow.not_counted_reason ?? null, "EV-127 a tests outcome row counts by decided runs").toBeNull();
+      expect(redRow.counted).toBe(true);
       const rev = decidedRow(doc, "fr15-role-rev", "review", "EV-127 review");
       expect(rev.decided).toBe(10);
       expect(rev.roles).toEqual(["adversarial", "review-a", "review-b", "review-c", "spec-review"]);
       const rec = decidedRow(doc, "fr15-role-rec", "record", "EV-127 record");
       expect(rec.effort).toBe("default");
       expect(rec.roles).toEqual(["record"]);
-      expect(rec.counted, "EV-127 a record outcome row has no integer tasks field").toBe(false);
-      expect(rowReason(rec)).toBe("missing tasks");
+      expect(rec.not_counted_reason ?? null, "EV-127 a record outcome row counts by decided runs").toBeNull();
+      expect(rec.counted).toBe(true);
       expect(decidedRow(doc, "fr15-role-small", "record", "EV-127 small").roles).toEqual(["small"]);
       const strat = decidedRow(doc, "fr15-role-strat", "strategy", "EV-127 strategy");
       expect(strat.effort).toBe("medium");
@@ -2945,7 +2945,7 @@ describe("EV-120 to EV-132 FR-15 revision 4 outcomes rows", () => {
       const max = decidedRow(doc, "fr15-max", "record", "EV-128 fr15-max");
       expect(max.effort).toBe("max");
       expect(max.counted).toBe(false);
-      expect(["missing tasks", "variant outside effort set"], "EV-128 max reason names a defect").toContain(rowReason(max));
+      expect(rowReason(max)).toBe("variant outside effort set");
       expect(max.decided).toBe(10);
       expect(max.pass).toBe(7);
       expect(max.fail).toBe(3);
@@ -2958,8 +2958,8 @@ describe("EV-120 to EV-132 FR-15 revision 4 outcomes rows", () => {
       expect(rowReason(think)).toBe("variant outside effort set");
       expect(think.decided).toBe(11);
       const inset = decidedRow(doc, "fr15-inset", "tests", "EV-128 fr15-inset");
-      expect(inset.counted, "EV-128 a tests outcome row has no integer tasks field").toBe(false);
-      expect(inset.not_counted_reason).toBe("missing tasks");
+      expect(inset.not_counted_reason ?? null, "EV-128 a tests outcome row counts by decided runs").toBeNull();
+      expect(inset.counted).toBe(true);
     });
   });
 
@@ -3694,8 +3694,8 @@ describe("EV-141 to EV-151 FR-17 revision 6 fix round", () => {
     });
   });
 
-  // EV-145 falsified by: a broken accepted/known/tasks order counted, or a missing-tasks outcome row counted.
-  it("EV-145 the bench picker rules give out-of-order and missing-tasks reasons; review and strategy stay counted", async () => {
+  // EV-145 falsified by: a broken accepted/known/tasks order counted, or a tests or record outcome row uncounted.
+  it("EV-145 the bench order rule gives the out-of-order reason; outcome rows of each role type stay counted", async () => {
     await check("EV-145 picker bench rules", () => {
       const goodOrder = fr17Producer("opencode-go/fr17-ordok", ["opencode-go/fr17-ordok#high"]);
       goodOrder.pass = 4;
@@ -3734,15 +3734,17 @@ describe("EV-141 to EV-151 FR-17 revision 6 fix round", () => {
       const outcome = outcomesScratch(runs);
       const outcomeDoc = runOutcomes(outcome.scratch, outcome.dbPath).doc;
       const reviewRow = decidedRow(outcomeDoc, "fr17-mt-review", "review", "EV-145 review outcome");
-      expect(reviewRow.counted, "EV-145 a review outcome row takes no missing-tasks hit").toBe(true);
+      expect(reviewRow.counted, "EV-145 a review outcome row counts by decided runs").toBe(true);
       const stratRow = decidedRow(outcomeDoc, "fr17-mt-strat", "strategy", "EV-145 strategy outcome");
-      expect(stratRow.counted, "EV-145 a strategy outcome row takes no missing-tasks hit").toBe(true);
+      expect(stratRow.counted, "EV-145 a strategy outcome row counts by decided runs").toBe(true);
       const testsRow = decidedRow(outcomeDoc, "fr17-mt-tests", "tests", "EV-145 tests outcome");
-      expect(testsRow.counted).toBe(false);
-      expect(rowReason(testsRow)).toBe("missing tasks");
+      expect(testsRow.not_counted_reason ?? null, "EV-145 a tests outcome row counts by decided runs").toBeNull();
+      expect(testsRow.counted).toBe(true);
+      expect("tasks" in testsRow, "EV-145 a tests outcome row holds no tasks field by design").toBe(false);
       const recordRow = decidedRow(outcomeDoc, "fr17-mt-record", "record", "EV-145 record outcome");
-      expect(recordRow.counted).toBe(false);
-      expect(rowReason(recordRow)).toBe("missing tasks");
+      expect(recordRow.not_counted_reason ?? null, "EV-145 a record outcome row counts by decided runs").toBeNull();
+      expect(recordRow.counted).toBe(true);
+      expect("tasks" in recordRow, "EV-145 a record outcome row holds no tasks field by design").toBe(false);
     });
   });
 
