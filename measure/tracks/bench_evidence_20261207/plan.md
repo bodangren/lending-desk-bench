@@ -1356,7 +1356,7 @@ Finding dispositions:
   at exporter lines 67 and 125; reject a path separator and
   `..` later; no code in this round).
 
-- [ ] 1.45 Red: Extend `harness/tests/meta/evidence-file.test.ts`
+- [x] 1.45 `5c3a1ef` Red: Extend `harness/tests/meta/evidence-file.test.ts`
   with the FR-21 cases and fixtures. Owner role: mid-red.
   Generate the effort cases from the FR-21 effort table.
   Generate the cases from reproducer rows R-E-A1, R-E-A2,
@@ -1384,12 +1384,52 @@ Finding dispositions:
   Update EV-165 published values to the FR-21 computed rule.
   Keep the EV-160 missing-score pin unchanged.
   Pin revision 9 over a previous revision 8 file.
-- [ ] 1.46 Red: Run the gate test file through `heavy-run.sh`,
+  Evidence: commit `5c3a1ef` adds EV-168 and EV-169. It rewrites
+  EV-159 as the FR-21 effort table loop (30 rows; one or several
+  entries per row as the table states; benchmark.json and
+  tracks.json sources; single-entry OLDREV rows built with an old
+  entry revision and expect all runs withdrawn; several-entry
+  OLDREV rows built with one old entry). It updates EV-165 to the
+  FR-21 numeric loop (rows N-B1 to N-B9, N-T1, N-T2, N-R1, N-R2 in
+  NaN and 1e309 forms, N-R3, N-P1, N-P2 and N-C1) and to the FR-21
+  computed published values for repeats.n, repeats.median and
+  repeats.worst (benchmark n 2, worst 88, median 89; tracks n 2,
+  worst 80, median 84) and for non-finite run scores (n 0, worst
+  and median null). EV-160 keeps its pin unchanged (n 2 for
+  `[null, null]`). EV-168 pins R-E-A1 with three default records
+  and all runs withdrawn, R-E-C1 on a plain benchmark route with
+  sticky withdrawal, R-E-A2 on tracks-two-arms runs, and R-E-C2 in
+  old-revision and sticky forms. EV-169 pins revision 9 over
+  `previous-rev8.json`. The JSON fixture count label is now 90.
+  Sorted-list check: `python3 -I` parsed each fixture. Each new
+  sorted literal sorts to itself.
+  Already satisfied at `5c3a1ef`: EV-160 and EV-169 pass at HEAD.
+  In EV-159, 84 of 96 row-form-source combinations pass at HEAD;
+  the 12 failing combinations are named in task 1.46. In EV-165,
+  rows N-B9, N-R3 and N-C1 pass at HEAD. In EV-168, the R-E-C2
+  sticky form passes at HEAD.
+- [~] 1.46 Red: Run the gate test file through `heavy-run.sh`,
   one file at a time. Save the logs under
   `measure/runs/bench_evidence_20261207/`. Record the exit
   code and the failing case names in this task.
   Owner role: mid-red.
   Each failing case names a FR-21 row or a changed EV case.
+  Evidence: the gate ran at `5c3a1ef` through `heavy-run.sh`.
+  Exit code is 1. Tests: 3 failed, 124 passed, 127 total.
+  Failing cases: EV-159, EV-165 and EV-168. EV-159 fails on 12
+  combinations: E-DEF-OLDREV-1 and E-DEF-ALLWD in one-entry
+  benchmark and tracks forms (effort unrecorded, not default);
+  E-MIXHL-STICKY and E-MIXDEF-STICKY in one-entry benchmark and
+  tracks forms (a withdrawn effort counts); E-MIXHL-ALLWD and
+  E-MIXDEF-ALLWD in several-entry benchmark and tracks forms
+  (reason mixed run effort, not all runs withdrawn). EV-165
+  fails on the benchmark and tracks non-finite run-score counts
+  and on rows N-B1, N-B2, N-B3, N-B4, N-B5, N-B6, N-B7, N-B8,
+  N-T1, N-T2, N-R1, N-R2-NaN, N-R2-1e309, N-P1 and N-P2. EV-168
+  fails on R-E-A1 (effort), R-E-C1 (effort), R-E-A2 (effort) and
+  R-E-C2-oldrev (effort). No case fails on a fixture fault or a
+  syntax fault. Log:
+  `measure/runs/bench_evidence_20261207/red-p1j-evidence-file.log`.
 - [ ] 1.47 Green: Implement FR-21 in `harness/export-evidence.py`.
   Use one effort function for every suite and group size.
   Use one aggregate function over finite live scores.

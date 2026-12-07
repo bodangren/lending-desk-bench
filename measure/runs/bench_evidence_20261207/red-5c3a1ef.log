@@ -1,0 +1,49 @@
+Mid Red role log for bench_evidence_20261207 Phase 1j.
+The phase heading is "Phase 1j: Part A fix round 4 (review findings at e0cf57b)".
+phase_base_sha = 6d9deee81a654d332a0254102055908605520c26.
+role_base_sha = ae31298ccc39c3b11d928b65650fa8cdb5ff7202.
+The tree was clean at start apart from untracked .opencode/, harness/harness/ and harness/wt.txt.
+Those paths are unrelated user work.
+They stayed untouched.
+Task 1.45 was marked [~] before any file outside measure/ changed.
+Task 1.45 is [x] with commit 5c3a1efa63c531c7e4cc232967a5adbd6e884750 on its first line.
+Task 1.46 stays [~] until Green starts.
+No production file was edited in this role.
+No live file, live database or live runs folder was opened by the new cases.
+The new cases read fixture copies only.
+Scratch HOME and isolated git config apply to every helper run.
+EV-159 now loops the 30 FR-21 effort rows.
+Each row runs for one entry and for several entries as the table states.
+Each row runs for benchmark.json and for tracks.json sources.
+Single-entry OLDREV rows use an old entry revision.
+Those rows expect all runs withdrawn.
+Several-entry OLDREV rows use one old entry.
+EV-165 now loops the FR-21 numeric rows N-B1 to N-B9, N-T1, N-T2, N-R1, N-R2, N-R3, N-P1, N-P2 and N-C1.
+EV-165 published values follow the computed rule.
+EV-160 keeps its pin unchanged.
+EV-168 pins R-E-A1, R-E-A2, R-E-C1 and both R-E-C2 forms.
+EV-169 pins revision 9 over previous-rev8.json.
+The JSON fixture count label is now 90.
+A python3 -I check parsed each fixture.
+Each new sorted literal sorts to itself.
+The gate run exited 1.
+The summary is 3 failed, 124 passed, 127 total.
+The failing cases are EV-159, EV-165 and EV-168.
+Each failing case names FR-21 rows in its failure messages.
+No case fails on a fixture fault or a syntax fault.
+Log: measure/runs/bench_evidence_20261207/red-p1j-evidence-file.log.
+MEASURE_AGENT_RESULT
+role: mid-red
+status: complete
+track: bench_evidence_20261207
+phase: Phase 1j: Part A fix round 4 (review findings at e0cf57b)
+baseline_sha: 6d9deee81a654d332a0254102055908605520c26
+role_base_sha: ae31298ccc39c3b11d928b65650fa8cdb5ff7202
+resulting_head: 5c3a1efa63c531c7e4cc232967a5adbd6e884750 (plan and role log commit follows this file)
+commits: 5c3a1efa63c531c7e4cc232967a5adbd6e884750 test(bench_evidence): add FR-21 effort and numeric table cases; plan and role log commit adds plan.md, red-p1j-evidence-file.log and this file
+tests_run: TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && BENCH_META=1 npx vitest run tests/meta/evidence-file.test.ts --maxWorkers=1"; exit 1; Tests 3 failed | 124 passed (127); log measure/runs/bench_evidence_20261207/red-p1j-evidence-file.log; python3 -I fixture parse pass (fixture_json_count=90)
+files_changed: harness/tests/meta/evidence-file.test.ts; harness/tests/meta/fixtures/evidence/previous-rev8.json; harness/tests/meta/fixtures/evidence/expected.json; harness/tests/meta/fixtures/evidence/README.md; measure/tracks/bench_evidence_20261207/plan.md; measure/runs/bench_evidence_20261207/red-p1j-evidence-file.log; measure/runs/bench_evidence_20261207/red-5c3a1ef.log
+plan_updates: task 1.45 [x] with commit 5c3a1ef on its first line and evidence; task 1.46 [~] with exit code, failing case names and log path
+known_failures: EV-159 fails on E-DEF-OLDREV-1, E-DEF-ALLWD, E-MIXHL-STICKY and E-MIXDEF-STICKY in one-entry forms and on E-MIXHL-ALLWD and E-MIXDEF-ALLWD in several-entry forms (benchmark and tracks); EV-165 fails on the benchmark and tracks non-finite run-score counts and on rows N-B1, N-B2, N-B3, N-B4, N-B5, N-B6, N-B7, N-B8, N-T1, N-T2, N-R1, N-R2-NaN, N-R2-1e309, N-P1 and N-P2; EV-168 fails on R-E-A1, R-E-C1, R-E-A2 and R-E-C2-oldrev; all other 124 cases pass, including EV-160, EV-169, rows N-B9, N-R3 and N-C1, and the R-E-C2 sticky form
+handoff: Green owns tasks 1.47 and 1.48; implement FR-21 in harness/export-evidence.py (one all-runs effort function for every suite and group size, one finite-live aggregate function, first-defect order, published null rule with no null/0 pair); publish revision 9; task 1.46 stays [~] until Green starts; this role edited no production code; no gate is claimed passed by this role
+END_MEASURE_AGENT_RESULT
