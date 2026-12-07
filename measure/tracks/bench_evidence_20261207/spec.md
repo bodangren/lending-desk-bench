@@ -194,6 +194,9 @@ The spec fixes each one before its own review.
   scheduled-run record is added.
 - **F12:** the dirty-tree rule keeps exit 2 with no `--bench-commit`
   exception.
+- **C-F7 retained:** untracked paths stay ignored by the clean-tree
+  check. F12 stays accepted.
+- **B-F3 accepted:** the review suite revision stays null.
 - **F14:** the budget keeps the README stop rule with no daily percent
   and no non-Go meter.
 - **F24:** the token half is fixed by the 2026-12-07 amendment (null
@@ -272,6 +275,14 @@ The spec fixes each one before its own review.
   area)` plus the sorted routes list. Equal keys with different canonical
   ids never merge. Two providers that serve the same key with null ids still
   give two rows, because their routes differ (fix for F2).
+- Exception for outcome rows (FR-17): a `real_work` row built from
+  `outcomes.sqlite` has identity `(model.key, effort, role_type, area)`.
+  The row merges providers by the PM instruction quoted in FR-15. It lists
+  every provider in `providers` (the sorted distinct provider prefixes of
+  its `routes`). The ban on merging equal keys across providers stays for
+  batch rows and for `real-work.json` rows. A catalog canonical id stands
+  on an outcome row only when every route of the row resolves to that same
+  canonical id. Otherwise `canonical_id` is null.
 - `model.routes` lists each route that produced the evidence, as
   `<provider>/<model>`.
 - `effort` is `high`, `medium`, `low`, `xhigh`, or `"unrecorded"`.
@@ -879,12 +890,14 @@ The spec fixes each one before its own review.
   role type. The group holds 10 or more decided runs. The row holds:
   `model` (`key`, `canonical_id`, `family`), `effort`, `role_type`,
   `area` `real_work`, `suite` null, `evidence_date`, `routes`,
-  `counted`, `not_counted_reason`, `window` (`from`, `to`), `decided`,
+  `providers`, `counted`, `not_counted_reason`, `window` (`from`, `to`), `decided`,
   `runs_checked`, `runs_unchecked`, `pass`, `fail`, `pass_rate`, `roles`,
   `tokens` null and `tokens_note`. `evidence_date` is the UTC date part
   of the newest `started_at` in the group. `window.from` is the oldest
   decided run date. `window.to` is the newest decided run date. `routes` holds the
-  cleaned route strings, sorted, with duplicates removed. `decided`
+  cleaned route strings, sorted, with duplicates removed. `providers`
+  holds the sorted distinct provider prefixes of those routes (FR-17).
+  `decided`
   counts pass plus fail. `pass_rate` is `pass` over `decided`, rounded
   to 4 decimals. `runs_checked` and `runs_unchecked` are integers.
   The count uses the decided runs that remain after the left-pick exclusion.
@@ -1021,6 +1034,154 @@ The spec fixes each one before its own review.
   states pass-state counts for review runs (`complete`, `provisional`).
 - **No model, no network.** Part A still runs no model and makes no
   network call.
+
+### FR-17 — Revision 6: Part A fix round 1 (review findings at b9907f1)
+
+- **Authority.** Reviews A, B and C at `b9907f1` failed Part A.
+  Review A holds F1 to F5. Review B holds F1, F2 and F3.
+  Review C holds F-C1 to F-C7. FR-17 fixes the bench defects.
+  PM decisions of 2026-12-07 23:35 ICT settle the picker split.
+  The same decisions keep the outcome provider merge. This
+  requirement publishes revision 6.
+- **Arms (A-F1).** The exporter merges the two arms of each track
+  suite into one row today. It keeps the first arm's aggregates.
+  The row keeps one row per FR-2 identity. Every run carries `arm`:
+  `a` or `b`. The run id prefix gives the arm. Track run ids read
+  `bf-a-...` and `tt-b-...`. Build run ids read `a-...` and `b-...`.
+  `n`, `worst`, `median` and `evidence_date` recompute over the live
+  runs of the merged row. Live means not withdrawn. `n` equals the
+  live run count. `worst` and `median` match the live run scores.
+  Note for the PM: arms are not repeats. Two arms with one run each
+  give `n` 2. The PM floor `n >= 3` wants repeats. The picker
+  meaning of repeat stays out of scope in this round.
+
+  | Suite | Source | Arm source | Arms merge today |
+  | --- | --- | --- | --- |
+  | build | `benchmark.json` models | `repeats.runs` ids `a-` and `b-` | No duplicate route entries live |
+  | bugfix | `tracks.json` | run ids `bf-a-` and `bf-b-` | Yes, without recompute |
+  | tests | `tracks.json` | run ids `tt-a-` and `tt-b-` | Yes, without recompute |
+  | change | `tracks.json` | run ids `ch-a-` and `ch-b-` | Yes, without recompute |
+  | docs-and-ops | `tracks.json` | run ids `do-a-` and `do-b-` | Yes, without recompute |
+  | review | `review.json` | none; pass numbers only | No arms exist |
+- **Withdrawn review passes (A-F3, C-F3).** A withdrawn review pass
+  stays in the run list with state `withdrawn`. It leaves `n`,
+  `worst`, `median`, `evidence_date` and the floor. The floor is
+  `REVIEW_MIN_COUNT` 3 live passes. FR-3 excludes withdrawn runs
+  for build and track rows the same way.
+- **Required fields (A-F4).** FR-2 requires the fields in this table.
+  A missing field gives `counted: false`. The reason names the
+  defect. No row counts with a null required aggregate. Tests cover
+  each table row.
+
+  | Source entry | Required field | Reason when missing or invalid |
+  | --- | --- | --- |
+  | `benchmark.json` | `id` | `missing id` |
+  | `benchmark.json` | `score.total` | `missing score.total` |
+  | `benchmark.json` | `usage` (`input`, `output`, `cacheRead`, `cacheWrite`) | `missing usage` |
+  | `benchmark.json` | `ranked` true | `ranked is not true` |
+  | `benchmark.json` | `trust.rankable` true | `trust.rankable is not true` |
+  | `benchmark.json` | `repeats.n` integer, at least 1 | `repeats.n below 1` |
+  | `benchmark.json` | `repeats.runs` | `missing repeats.runs` |
+  | `benchmark.json` | `repeats.median` | `missing repeats.median` |
+  | `benchmark.json` | `repeats.worst` | `missing repeats.worst` |
+  | `benchmark.json` | `fixture_revision` | `missing fixture_revision` |
+  | `benchmark.json` regraded entry | `sources.regrade` | `missing sources.regrade` |
+  | `tracks.json` | `slug` | `missing slug` |
+  | `tracks.json` | `total` | `missing total` |
+  | `tracks.json` | `repeats.n` integer, at least 1 | `repeats.n below 1` |
+  | `tracks.json` | `repeats.runs` | `missing repeats.runs` |
+  | `tracks.json` | `repeats.median` | `missing repeats.median` |
+  | `tracks.json` | `repeats.worst` | `missing repeats.worst` |
+  | `tracks.json` | `fixture_revision` | `missing fixture_revision` |
+  | `review.json` route | `route` | entry makes no row |
+  | `review.json` route | `state` complete | `route state is not complete` |
+  | `review.json` route | `passes` | `no evidence` on a complete route with no passes |
+  | `review.json` counted pass | `blocker_recall` | `pass <n> missing blocker_recall` |
+  | `review.json` counted pass | `false_claims` | `pass <n> missing false_claims` |
+  | `real-work.json` producer | `model` | entry makes no row |
+  | `real-work.json` producer | `tasks` | `tasks <n> below MIN_COUNT 5` |
+  | `real-work.json` producer | `first_round.value` rate | `null rate` |
+  | `real-work.json` checker | `model` | entry makes no row |
+  | `real-work.json` checker | `runs` | `runs <n> below MIN_COUNT 5` |
+  | `real-work.json` checker | `pass_rate.value` rate | `null rate` |
+  | `real_work` build row (producer) | `accepted <= known <= tasks` | `accepted, known and tasks out of order` |
+  | outcome `real_work` row, role build, tests, record or acceptance | integer `tasks` | `missing tasks` |
+- **Identity restore (A-F5).** Stored identity restores from the
+  previous file only when the model key matches. The exact route
+  list must match too. A mismatch takes null. A mismatch can take
+  the current catalog identity. No stored value crosses a route
+  change.
+- **Nested envelopes (C-F4).** A present source file with a missing
+  nested envelope key is a failed read per FR-1. The exit code is
+  2. Nothing publishes. The last good file stays live. A suite
+  absent from `tracks.json` stays skipped, as today.
+
+  | Source file | Nested envelope key | Missing key result |
+  | --- | --- | --- |
+  | `benchmark.json` | `models` | failed read, exit 2 (today) |
+  | `tracks.json` | `tracks` object | failed read, exit 2 (today) |
+  | `tracks.json` present suite | `tracks.<suite>.models` | failed read, exit 2 (fix) |
+  | `review.json` | `routes` | failed read, exit 2 (today) |
+  | `real-work.json` | `producer` | failed read, exit 2 (today) |
+  | `real-work.json` | `checker` | failed read, exit 2 (fix) |
+- **Request file (B-F1, B-F2, C-F2).** The orchestrator acts on
+  this default. The PM can reverse it. The exporter reads requests
+  by default from
+  `/home/daniebo/Desktop/advantage-pr/measure/reports/bench-requests.json`.
+  The file is read only. The seam `--requests` and
+  `BENCH_EVIDENCE_REQUESTS` keep priority over the default. A
+  missing default file gives `"requests": []`, as before. The
+  exporter accepts a bare JSON list. It accepts the envelope
+  `{"version"?, "generated_at", "requests": [...]}` too. Any other
+  shape is a failed read with exit 2. Tests use a fixture copy
+  only. Tests never read the live request file.
+  Every request gets one answer per FR-6. A duplicate request id
+  is a failed read under the existing rule. `scored` needs a
+  counted row with a newer `evidence_date`. `scheduled` carries
+  the next routine run date per FR-6. `skipped` carries the rule
+  name: `unknown model key`, `unknown effort`, `unknown role
+  type`, or `no batch path for this provider`.
+- **Outcome provider merge (A-F2, C-F5).** The PM decision keeps
+  one outcome row per model key, effort and role type. FR-15
+  quotes the PM instruction of 2026-12-07 23:45 ICT. FR-2 states
+  the outcome identity now. Each new outcome row carries
+  `providers`. The list holds sorted distinct provider prefixes
+  of its routes. `routes` lists every provider route. The
+  canonical rule in FR-2 governs the row identity value. The FR-2
+  provider ban stays for batch and `real-work.json` rows.
+- **Picker rules, bench side (C-F1 split).** A row that breaks the
+  card rules is not counted. No tokens, dates or tasks get invented.
+  First, a build `real_work` row from the producer must satisfy
+  `accepted <= known <= tasks`. The three values come straight
+  from the producer source. `known` is `pass` plus `fail`. A
+  broken order gives `counted: false` with reason `accepted,
+  known and tasks out of order`. Four live build rows break the
+  order at revision 5. Second, an outcome `real_work` row of role
+  build, tests, record or acceptance with no integer `tasks`
+  field gives `counted: false` with reason `missing tasks`. The
+  card lists those four role types at FR-4. This rule makes the
+  9 live tests and record outcome rows `counted: false`. Review
+  and strategy outcome rows take no hit from this rule. Consumer-owned,
+  out of bench scope: null batch tokens, picker real-work role
+  types (acceptance, review, strategy), docs-and-ops absent from
+  the picker `suiteRoleTypes`, and the date window.
+- **Test helper (C-F6).** The scratch git helper in
+  `harness/tests/meta/evidence-file.test.ts` runs with a scratch
+  `HOME`. It isolates git config, as the exporter helper does.
+- **Retained items.** C-F7 stays accepted under F12. B-F3 stays
+  accepted. The Accepted risks list holds one line for each.
+- **Revision.** The revision rises by 1 to 6. No schema number
+  changes. `providers` adds to outcome rows only.
+- **Acceptance facts.** Green reports facts per role type after
+  the export. It reports rows, counted, real effort, `default`,
+  unrecorded and dated rows. It reports the number of track rows
+  whose `n` differs from the live run count. That number must
+  be 0. It reports requests answered by state (`scored`,
+  `scheduled`, `skipped`). It reports the new counted counts
+  after the picker rules in this requirement. The picker fault
+  count is not a bench acceptance fact.
+- **No model, no network.** Part A still runs no model and makes
+  no network call. The request file read is a local file read.
 
 ## Functional Requirements — Part B (standing routine)
 

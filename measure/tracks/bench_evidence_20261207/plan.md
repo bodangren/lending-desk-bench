@@ -641,15 +641,110 @@ of Phase 1b.
     role). See task 1.29.
   - Phase 1c checkpoint: owed, handoff line only.
 
-## Phase 1f: Evidence file revision 6 (tests repeats): planned, spec after steps 1 and 2
+## Phase 1g: Part A fix round 1 (review findings at b9907f1)
 
-- [b] 1.32 Write FR-17 after revision 5 publishes: batch path per
+Revision 6 adds the FR-17 rules. It publishes before the re-run
+reviews of Phase 1b. The Part A reviews at `b9907f1` failed.
+The review artifacts sit under
+`measure/runs/bench_evidence_20261207/review-*-b9907f1.*`.
+
+Finding dispositions:
+
+- A-F1 [Blocker] review-a: FIX (arm merge recompute, FR-17).
+- A-F2 [Blocker] review-a: FIX of the spec (FR-2 identity and
+  FR-15 `providers`; the merge stays by PM decision).
+- A-F3 [Blocker] review-a: FIX (withdrawn review passes leave
+  the aggregates and the floor).
+- A-F4 [Blocker] review-a: FIX (required fields table in FR-17).
+- A-F5 [Blocker] review-a: FIX (identity restore needs the
+  model key and the exact route list).
+- B-F1 [Blocker] review-b: FIX (default request path, FR-17).
+- B-F2 [Major] review-b: FIX (request envelope shapes, FR-17).
+- B-F3 [Nit] review-b: ACCEPT (review suite revision null; one
+  line in Accepted risks).
+- C-F1 [Blocker] review-c: ESCALATE split (bench picker rules
+  FIX in FR-17; picker shapes stay consumer-owned, see below).
+- C-F2 [Blocker] review-c: FIX (default request path and both
+  envelope shapes).
+- C-F3 [Blocker] review-c: FIX (withdrawn review passes leave
+  the aggregates and the floor).
+- C-F4 [Blocker] review-c: FIX (nested envelope keys fail the
+  read, FR-17 table).
+- C-F5 [Blocker] review-c: FIX of the spec (FR-2 identity and
+  FR-15 `providers`; the merge stays by PM decision).
+- C-F6 [Nit] review-c: FIX (scratch git helper isolation).
+- C-F7 [Nit] review-c: ACCEPT (untracked paths ignored; F12
+  stays, one line in Accepted risks).
+
+Escalations:
+
+- C-F1 split by owner (PM decision 2026-12-07 23:35 ICT). Bench
+  side FIX: the order rule and the missing-tasks rule in FR-17.
+  Tools side, not bench work: null tokens on batch rows, the
+  picker real-work role types (acceptance, review, strategy),
+  docs-and-ops absent from the picker `suiteRoleTypes`, and the
+  date window. The PM passes that list to the tools session.
+- A-F1 arm note for the PM: arms are not repeats. Two arms with
+  one run each give `n` 2. The PM floor `n >= 3` wants repeats.
+- Provider merge (A-F2, C-F5): the PM decision keeps one outcome
+  row per model key, effort and role type. The spec changes in
+  FR-2 and FR-15. No open escalation stays on the merge.
+
+- [ ] 1.33 Red: Extend `harness/tests/meta/evidence-file.test.ts`
+  with the FR-17 cases and fixtures. The cases cover: a merged
+  track row recomputes `n`, `worst`, `median` and `evidence_date`
+  over live runs and each run carries `arm`; a withdrawn review
+  pass leaves `n`, `worst`, `median`, `evidence_date` and the
+  `REVIEW_MIN_COUNT` floor; each row of the FR-17 required-fields
+  table (benchmark and tracks `repeats.median` and
+  `repeats.worst` give `counted: false` with the named reason,
+  never counted with null); stored identity restores only on the
+  model key and the exact route list; each nested envelope key
+  in the FR-17 table gives exit 2 and publishes nothing; the
+  request file answers every request under the default path
+  rule, both envelope shapes, the duplicate-id failed read, and
+  fixture copies only; one merged outcome row with the
+  `providers` list and the FR-2 canonical-id rule; the bench
+  picker rules (the order reason on a counted build row, the
+  `missing tasks` reason on tests and record outcome rows, and
+  no hit on review or strategy outcome rows); the scratch git
+  helper runs with a scratch `HOME` and isolated git config.
+  Owner role: mid-red.
+- [ ] 1.34 Red: Run the gate test file (stays `[~]` until Green
+  starts) through `heavy-run.sh`, one file at a time. Save the
+  logs under `measure/runs/bench_evidence_20261207/`. Record the
+  exit code and the failing case names in this task. Owner
+  role: mid-red.
+- [ ] 1.35 Green: Implement FR-17 in `harness/export-evidence.py`.
+  Publish revision 6 from a clean detached worktree of the Green
+  base with an explicit `--bench-commit`, `--runs-dir` at the
+  real runs folder, `--outcomes-db` at the real `outcomes.sqlite`
+  (`~/.local/state/ra-quota/outcomes.sqlite`) and `--requests`
+  at the real request file
+  (`/home/daniebo/Desktop/advantage-pr/measure/reports/bench-requests.json`).
+  Run the leak check (`harness/model-guide/leak-check.ts`) over
+  the candidate. Commit the exporter and the revision-6 file in
+  one commit on local `main`. Do not push. Owner role: jr-green.
+- [ ] 1.36 Green: Run the gate commands from the Test commands
+  section through `heavy-run.sh`. Save the logs under
+  `measure/runs/bench_evidence_20261207/`. Record the exit codes
+  in this task. Record the FR-17 acceptance facts from the
+  committed file: per role type rows, counted, real effort,
+  `default`, unrecorded and dated; the number of track rows
+  whose `n` differs from the live run count (must be 0); the
+  requests answered by state; and the counted counts after the
+  bench picker rules. Owner role: jr-green.
+
+## Phase 1f: Evidence file revision 7 (tests repeats): planned, spec after steps 1 and 2
+
+- [b] 1.32 Write FR-18 after revision 6 publishes: batch path per
   role-list model, arms, run plan (deferred:orchestrator).
 
 ## Phase 1b: Part A reviews, acceptance and publication (Part A, due 2026-12-09)
 
-Tasks 1.10 to 1.14 bind to the HEAD after task 1.31, not to 9255df7,
-and task 1.7p pushes the last revision (revision 5).
+Tasks 1.10 to 1.14 re-run on the HEAD after task 1.36, not to
+9255df7. Task 1.7p pushes the last revision (revision 7 if step 3
+in Phase 1f runs, else revision 6).
 
 - [ ] 1.10 Review A. Check the file shape, row identity, the count rule,
   and the batch rows against spec FR-1 to FR-3. Owner role: review-a.
@@ -666,8 +761,9 @@ and task 1.7p pushes the last revision (revision 5).
 - [ ] 1.14 Phase acceptance. Check "Phase 1: Evidence file version 1 (Part
   A, due 2026-12-09)" against the spec and the plan. Run the three gate
   commands from the Test commands section. Owner role: phase-acceptance.
-- [ ] 1.7p Publish. Push local `main` with the revision-5
-  `docs/assets/data/evidence.json` after tasks 1.10 to 1.14 pass. Owner:
+- [ ] 1.7p Publish. Push local `main` with the last revision
+  `docs/assets/data/evidence.json` (revision 7 if step 3 in
+  Phase 1f runs, else revision 6) after tasks 1.10 to 1.14 pass. Owner:
   orchestrator through a one-off coder session with the PM card as
   authorization. Record the pushed range and `git rev-parse origin/main`.
 - [ ] 1.15 Report to the PM tools session: the part A commit id on `main`
