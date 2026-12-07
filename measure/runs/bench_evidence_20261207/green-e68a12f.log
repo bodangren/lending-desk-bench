@@ -1,0 +1,33 @@
+Jr Green role log for bench_evidence_20261207 Phase 1j. Status: complete.
+The phase heading is "Phase 1j: Part A fix round 4 (review findings at e0cf57b)".
+phase_base_sha = 6d9deee81a654d332a0254102055908605520c26.
+role_base_sha = 4b534ec4523b10f7ff688374d32d6174c36ba14e (HEAD at the retry start, verified).
+The first Green attempt stopped as blocked at 234f784. Mid Red retry r3 (2dbe9f1) fixed EV-103 and two EV-165 literals.
+The file green-p1j-blocked.log belongs to the blocked attempt.
+The tree held the uncommitted exporter change, and untracked .opencode/, harness/harness/ and harness/wt.txt. The untracked paths stayed untouched.
+Gate file run: exit 0, PASS=127, FAIL=0. Exporter commit 92f745b.
+Revision 9 was made in a clean detached worktree of 92f745b with --bench-commit 92f745b8f6060821c929d7d2e3920bb8f18740c2.
+Flags: real runs folder, real outcomes.sqlite, real request file, live run_check database. Export exit 0. Leak check exit 0.
+The generated file was copied to the main checkout and committed there: e68a12f. The worktree was removed. Nothing was pushed.
+Revision 9 against revision 8: top-level equal except revision, published_at, bench_commit. 237 of 247 rows identical.
+All 168 shared batch rows are identical. 8 real_work rows changed through new decided outcome runs and run_check results.
+2 batch coverage rows with no evidence became 2 new real_work rows (10 and 17 decided runs). Requests unchanged: 39 scheduled, 38 skipped.
+Gates: the test:meta:logic script exit 1 (1 failed, 1339 passed; go_catalog RA-24 only).
+Gates: the test:meta:logic script with BENCH_TRACK=change exit 1 (same single go_catalog RA-24 failure).
+Gates: the schedule-tests gate exit 1 (19 failed, 286 passed; the 19 known schedule reds).
+Tasks 1.46 [x] 5c3a1ef (retry r3 2dbe9f1), 1.47 [x] 92f745b, 1.48 [x] e68a12f. No task is [b].
+MEASURE_AGENT_RESULT
+role: jr-green
+status: complete
+track: bench_evidence_20261207
+phase: Phase 1j: Part A fix round 4 (review findings at e0cf57b)
+baseline_sha: 6d9deee81a654d332a0254102055908605520c26
+role_base_sha: 4b534ec4523b10f7ff688374d32d6174c36ba14e
+resulting_head: plan and role log commit on main after e68a12f (see handoff)
+commits: 92f745b8f6060821c929d7d2e3920bb8f18740c2 fix(bench_evidence): implement FR-21 effort, finite aggregate and null rule in the exporter; e68a12f028e48923dc984975db6fc39dd10456a4 data(bench_evidence): publish evidence revision 9; earlier blocked-attempt commit 234f784e912146cbe29a38334f9ad9c2d28762b6; plan and role log commit follows this file
+tests_run: gate file via heavy-run.sh exit 0 (127 of 127); test:meta:logic exit 1 (1 known go_catalog RA-24 failure, 1339 passed); BENCH_TRACK=change test:meta:logic exit 1 (same 1 known failure); schedule-tests gate exit 1 (19 known schedule reds, 286 passed); logs green-p1j-*.log in measure/runs/bench_evidence_20261207
+files_changed: harness/export-evidence.py; docs/assets/data/evidence.json; measure/tracks/bench_evidence_20261207/plan.md; measure/runs/bench_evidence_20261207/green-e68a12f.log; green-p1j-evidence-file.log; green-p1j-export.log; green-p1j-meta-logic.log; green-p1j-meta-logic-track-change.log; green-p1j-schedule.log
+plan_updates: tasks 1.46 [x] 5c3a1ef with retry record; 1.47 [x] 92f745b with export evidence; 1.48 [x] e68a12f with gate exit codes, acceptance facts, row comparison with revision 8 and requests by state
+known_failures: go_catalog RA-24 (tests/meta/go-catalog-run-wiring.test.ts, unrelated); 19 schedule reds (unrelated); no failure in the evidence-file gate
+handoff: Revision 9 is e68a12f (exporter 92f745b), pushed nothing. New files: none besides the evidence file change and logs. Reviewers scope: harness/export-evidence.py (effort, aggregate, defect order, real-work null rule) and docs/assets/data/evidence.json revision 9. Rows by role type and area, the revision 8 comparison and requests by state are in plan task 1.48. phase_base_sha 6d9deee81a654d332a0254102055908605520c26. Final Green HEAD is the plan and role log commit that follows e68a12f.
+END_MEASURE_AGENT_RESULT

@@ -1430,7 +1430,15 @@ Finding dispositions:
   R-E-C2-oldrev (effort). No case fails on a fixture fault or a
   syntax fault. Log:
   `measure/runs/bench_evidence_20261207/red-p1j-evidence-file.log`.
-- [~] 1.47 Green: Implement FR-21 in `harness/export-evidence.py`.
+  Retry record (r3, Mid Red retry after the blocked Green
+  attempt): commit `2dbe9f1` fixed two Red literals. EV-103 now
+  expects effort `low` for the withdrawn run record that gives
+  `low`. The EV-165 run-score cases now use one-run entries, so
+  `n` 0 stays right. Commits `822d305` and `4b534ec` hold the
+  retry logs. The file `green-p1j-blocked.log` belongs to the
+  blocked Green attempt (HEAD `234f784`), not to the final
+  result.
+- [x] 1.47 `92f745b` Green: Implement FR-21 in `harness/export-evidence.py`.
   Use one effort function for every suite and group size.
   Use one aggregate function over finite live scores.
   Apply the first-defect order and the published null rule.
@@ -1449,30 +1457,28 @@ Finding dispositions:
   Make exactly one evidence-file commit for revision 9.
   Do not push anything.
   Owner role: jr-green.
-  Status (blocked, Mid Red retry needed): the FR-21 exporter work
-  exists as an uncommitted change and as the patch
-  `measure/runs/bench_evidence_20261207/green-p1j-wip.patch`.
-  With that change the gate file shows 2 failed, 125 passed.
-  EV-168, EV-159 and the other FR-21 rows now pass.
-  Two Red literals contradict the spec; Green cannot edit them.
-  1. EV-103 (line 2262 of the test file): one entry with route
-  suffix `high`, one run withdrawn by old suite revision, and a
-  run record that gives `low`. EV-103 expects effort `high`.
-  FR-21 says giving efforts come from live and withdrawn runs
-  alike, and the record wins over the suffix (FR-14). FR-21
-  row E-NAMED-OLDREV-1 and reproducer R-E-C2 take the effort
-  from the withdrawn runs. The right value is `low`.
-  2. EV-165 (lines 5102 and 5144): cases `fr20-bt-runscore` and
-  `fr20-tt-runscore` set `repeats.totals` to one non-finite value
-  while the fixture entry holds two run ids (`a-alpha1-r1`,
-  `a-alpha1-r2` and `bf-1`, `bf-2`). The second run has no score.
-  FR-21 says `n` counts live runs with a missing score. The right
-  `n` is 1, with worst and median null. The literal expects 0.
-  The literal fits a single-run entry, as in row N-T1.
-  A dry run of the changed exporter on the live inputs gave 168
-  batch rows with no change from revision 8 apart from the two
-  rows replaced by new real-work rows (new outcome data).
-- [ ] 1.48 Green: Run the gate commands from the Test commands
+  Evidence: exporter commit `92f745b` on main. The gate file
+  passed after the Red retry: exit 0, 127 checks, PASS=127,
+  FAIL=0 (log `green-p1j-evidence-file.log`).
+  Exporter change: one all-runs effort function (`all_run_efforts`
+  and `resolve_effort`), one `set_batch_state` (first defect, then
+  all runs withdrawn, then mixed run effort), one `run_aggregate`
+  over finite live scores, field-order defect checks for
+  benchmark, tracks and review, and null for each non-finite
+  real-work count with null derived round fields.
+  Revision 9: commit `e68a12f` on main holds
+  `docs/assets/data/evidence.json` (revision 9, previous revision
+  8 at `242f64c`). A clean detached worktree of `92f745b` made the
+  file with `--bench-commit 92f745b8f6060821c929d7d2e3920bb8f18740c2`,
+  the real runs folder, the real `outcomes.sqlite`, the real
+  request file and the live run_check database. Exit 0. Stderr is
+  `outcomes: excluded decided runs: route_shape=1056 left_pick=1
+  ran_on_differs=0 role_no_row=1376` in `green-p1j-export.log`.
+  The leak check (`model-guide/leak-check.ts`) exited 0 over the
+  candidate and over the committed file. Nothing was pushed.
+  The earlier file `green-p1j-blocked.log` and the patch
+  `green-p1j-wip.patch` belong to the blocked attempt.
+- [x] 1.48 `e68a12f` Green: Run the gate commands from the Test commands
   section through `heavy-run.sh`. Save the logs under
   `measure/runs/bench_evidence_20261207/`.
   Record the exit codes in this task. Owner role: jr-green.
@@ -1496,6 +1502,72 @@ Finding dispositions:
   The log holds known_failures and handoff fields.
   The log ends with the whole line
   `END_MEASURE_AGENT_RESULT`.
+  Evidence (gates through `heavy-run.sh`, one at a time, cwd
+  `harness`, `TMPDIR=/tmp/pg-green`; logs under
+  `measure/runs/bench_evidence_20261207/`):
+  - Gate file `tests/meta/evidence-file.test.ts`: exit 0, PASS=127,
+    FAIL=0 (`green-p1j-evidence-file.log`).
+  - `npm run test:meta:logic`: exit 1. Tests: 1 failed, 1339
+    passed (1340). Files: 1 failed, 61 passed (62). The one failure
+    is the known unrelated go_catalog RA-24 case
+    ("keeps the preflight running when the served-file seam is
+    absent", `tests/meta/go-catalog-run-wiring.test.ts`).
+    The evidence-file gate shows PASS=127, FAIL=0 in this run
+    (`green-p1j-meta-logic.log`).
+  - `BENCH_TRACK=change npm run test:meta:logic`: exit 1. The same
+    1 failed, 1339 passed (1340), the same go_catalog RA-24 case
+    (`green-p1j-meta-logic-track-change.log`).
+  - `BENCH_META=1 npx vitest run schedule-tests --maxWorkers=1`:
+    exit 1. Tests: 19 failed, 286 passed (305). Files: 5 failed,
+    19 passed (24). These are the 19 known schedule reds
+    (`green-p1j-schedule.log`).
+  Acceptance facts from the committed file `e68a12f` (python3 -I
+  read-only check; 247 rows, equal to revision 8):
+  - Rows by role type and area: rows, counted, real effort
+    (high, medium, low, xhigh), `default`, unrecorded, dated.
+    acceptance batch: 14, 0, 0, 0, 14, 0.
+    acceptance real_work: 26, 13, 13, 3, 10, 26.
+    build batch: 51, 33, 0, 33, 18, 33.
+    build real_work: 9, 0, 1, 6, 2, 9.
+    record batch: 24, 0, 0, 0, 24, 0.
+    record real_work: 5, 5, 2, 3, 0, 5.
+    review batch: 20, 6, 4, 0, 16, 7.
+    review real_work: 29, 26, 20, 6, 0, 29.
+    strategy batch: 24, 0, 0, 0, 24, 0.
+    strategy real_work: 4, 4, 3, 1, 0, 4.
+    tests batch: 35, 16, 0, 16, 19, 16.
+    tests real_work: 6, 6, 3, 3, 0, 6.
+    Totals: 247 rows, 109 counted. Effort values over all rows:
+    unrecorded 127, `default` 71, high 44, xhigh 2, max 2,
+    thinking 1. The `max` and `thinking` rows are outside the
+    allowed set.
+  - Revision 9 against revision 8 (row identity: key, role type,
+    area, suite, effort, routes): top-level fields equal apart
+    from `revision` (8 to 9), `published_at` and `bench_commit`.
+    `suites`, `requests`, `ratings` and `real_work_filter` are
+    equal. 237 of 247 rows are identical. All 168 batch rows that
+    exist in both files are identical. The 10 other rows differ
+    only through new live data:
+    - 8 real_work rows hold new decided outcome runs and new
+      run_check results since `242f64c` (fields decided, pass,
+      fail, pass_rate, runs_checked, runs_unchecked, and for 4
+      review rows window and evidence_date): minimax-m3.1-flash
+      review (decided 138 to 143), kimi-for-coding review (155 to
+      163), muse-spark-1.3-contributor tests (266 to 269),
+      gpt-6.2-sol review (633 to 668), mimo-v2.6-flash-free review
+      (18 to 19), opus review (42 to 44), sonnet review (90 to 98),
+      tinsel-alpha-free tests (13 to 21). Each row holds pass plus
+      fail equal to decided.
+    - 2 batch coverage rows with reason `no evidence`
+      (minimax-m3.1-flash strategy and tinsel-alpha-free record)
+      are replaced by 2 new real_work rows. The new rows hold 10
+      and 17 decided runs from the outcomes database.
+    - No request-file change and no exporter-rule change shows in
+      any row. FR-21 changes no revision 8 batch row.
+  - Requests by state: 77 requests. scheduled 39 (reason
+    `next routine run`), skipped 38 (reason `no batch path for
+    this provider`). Equal to revision 8.
+  - Role log: `measure/runs/bench_evidence_20261207/green-e68a12f.log`.
 
 ## Phase 1b: Part A reviews, acceptance and publication (Part A, due 2026-12-09)
 

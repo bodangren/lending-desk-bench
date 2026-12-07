@@ -1,0 +1,2052 @@
+
+ RUN  v5.1.2 /home/daniebo/Desktop/lending-desk-bench/harness
+
+stdout | schedule-tests/daily-schedule.test.ts > selector > 6.1.1 untested first: daily-pick.ts
+=== 6.1.1 untested first: daily-pick.ts ===
+
+stdout | schedule-tests/daily-schedule.test.ts > selector > 6.1.2 untested tie: daily-pick.ts byte order
+=== 6.1.2 untested tie: daily-pick.ts byte order ===
+
+stdout | schedule-tests/daily-schedule.test.ts > selector > 6.1.3 stalest: daily-pick.ts last_test
+=== 6.1.3 stalest: daily-pick.ts last_test ===
+
+stdout | schedule-tests/daily-schedule.test.ts > selector > 6.1.4 stalest tie: daily-pick.ts requests then byte order
+=== 6.1.4 stalest tie: daily-pick.ts requests then byte order ===
+
+stdout | schedule-tests/daily-schedule.test.ts > selector > 6.1.5 directory time: daily-pick.ts ignores mtime
+=== 6.1.5 directory time: daily-pick.ts ignores mtime ===
+
+stdout | schedule-tests/daily-schedule.test.ts > selector > 6.1.6 day record date: daily-pick.ts last_test
+=== 6.1.6 day record date: daily-pick.ts last_test ===
+
+stdout | schedule-tests/daily-schedule.test.ts > selector > 6.1.7 latest run: daily-pick.ts last_test
+=== 6.1.7 latest run: daily-pick.ts last_test ===
+
+stdout | schedule-tests/daily-schedule.test.ts > selector > 6.1.8 no week: daily-pick.ts zero date
+=== 6.1.8 no week: daily-pick.ts zero date ===
+
+stdout | schedule-tests/daily-schedule.test.ts > selector > 6.1.9 unpriced: daily-pick.ts excluded.unpriced
+=== 6.1.9 unpriced: daily-pick.ts excluded.unpriced ===
+
+stdout | schedule-tests/daily-schedule.test.ts > selector > 6.1.10 gone: daily-pick.ts excluded.gone
+=== 6.1.10 gone: daily-pick.ts excluded.gone ===
+
+stdout | schedule-tests/daily-schedule.test.ts > selector > 6.1.11 unservable: daily-pick.ts exact served line
+=== 6.1.11 unservable: daily-pick.ts exact served line ===
+
+stdout | schedule-tests/daily-schedule.test.ts > selector > 6.1.12 this week: daily-pick.ts excluded.this_week
+=== 6.1.12 this week: daily-pick.ts excluded.this_week ===
+
+stdout | schedule-tests/daily-schedule.test.ts > selector > 6.1.13 none: daily-pick.ts exit 3
+=== 6.1.13 none: daily-pick.ts exit 3 ===
+
+stdout | schedule-tests/daily-schedule.test.ts > selector > 6.1.14 identity: daily-pick.ts OpenCode identity and aliases
+=== 6.1.14 identity: daily-pick.ts OpenCode identity and aliases ===
+
+stdout | schedule-tests/daily-schedule.test.ts > selector > 6.1.15 invalid run: daily-pick.ts tested identity
+=== 6.1.15 invalid run: daily-pick.ts tested identity ===
+
+stdout | schedule-tests/daily-schedule.test.ts > selector > 6.1.16 resume: daily-pick.ts short JSON and line
+=== 6.1.16 resume: daily-pick.ts short JSON and line ===
+
+stdout | schedule-tests/daily-schedule.test.ts > selector > 6.1.17 bad day record: daily-pick.ts exit 2
+=== 6.1.17 bad day record: daily-pick.ts exit 2 ===
+
+stdout | schedule-tests/daily-schedule.test.ts > selector > 6.1.18 input faults: daily-pick.ts exit 2 with no stdout
+=== 6.1.18 input faults: daily-pick.ts exit 2 with no stdout ===
+
+stdout | schedule-tests/daily-schedule.test.ts > selector > 6.1.19 hermetic: daily-pick.ts ignores poisoned environment
+=== 6.1.19 hermetic: daily-pick.ts ignores poisoned environment ===
+
+stdout | schedule-tests/daily-schedule.test.ts > selector > 6.1.20 determinism: daily-pick.ts ignores input order
+=== 6.1.20 determinism: daily-pick.ts ignores input order ===
+
+stdout | schedule-tests/daily-schedule.test.ts > selector > 6.1.21 run-list: daily-pick.ts --day-runs exact IDs
+=== 6.1.21 run-list: daily-pick.ts --day-runs exact IDs ===
+
+stdout | schedule-tests/daily-schedule.test.ts > selector > 6.1.22 labeled line: daily-pick.ts exact stderr
+=== 6.1.22 labeled line: daily-pick.ts exact stderr ===
+
+stdout | schedule-tests/daily-schedule.test.ts > selector > 6.1.23 untested before a no-week run: daily-pick.ts rule 4
+=== 6.1.23 untested before a no-week run: daily-pick.ts rule 4 ===
+
+stdout | schedule-tests/daily-schedule.test.ts > batch pin > 6.2.1 build: batch.sh --model exact six IDs
+=== 6.2.1 build: batch.sh --model exact six IDs ===
+
+stdout | schedule-tests/daily-schedule.test.ts > batch pin > 6.2.2 other tracks: batch.sh --model exact prefixes
+=== 6.2.2 other tracks: batch.sh --model exact prefixes ===
+
+stdout | schedule-tests/daily-schedule.test.ts > batch pin > 6.2.3 unknown ID: batch.sh --model exits 2
+=== 6.2.3 unknown ID: batch.sh --model exits 2 ===
+
+stdout | schedule-tests/daily-schedule.test.ts > batch pin > 6.2.4 no value: batch.sh --model exits 2
+=== 6.2.4 no value: batch.sh --model exits 2 ===
+
+stdout | schedule-tests/daily-schedule.test.ts > batch pin > 6.2.9 empty value: batch.sh --model exits 2
+=== 6.2.9 empty value: batch.sh --model exits 2 ===
+
+stdout | schedule-tests/daily-schedule.test.ts > batch pin > 6.2.5 unsafe IDs: batch.sh --model exits 2
+=== 6.2.5 unsafe IDs: batch.sh --model exits 2 ===
+
+stdout | schedule-tests/daily-schedule.test.ts > batch pin > 6.2.6 pin wins: batch.sh --model ignores FORCE and failing batch model
+=== 6.2.6 pin wins: batch.sh --model ignores FORCE and failing batch model ===
+
+stdout | schedule-tests/daily-schedule.test.ts > batch pin > 6.2.7 no pin: batch.sh preserves exact batch list
+=== 6.2.7 no pin: batch.sh preserves exact batch list ===
+
+stdout | schedule-tests/daily-schedule.test.ts > batch pin > 6.2.8 no variable pin: batch.sh ignores BENCH_MODEL
+=== 6.2.8 no variable pin: batch.sh ignores BENCH_MODEL ===
+
+stdout | schedule-tests/daily-schedule.test.ts > daily job > 6.3.1 dry run: cron-daily.sh exact pick and 12 planned IDs
+=== 6.3.1 dry run: cron-daily.sh exact pick and 12 planned IDs ===
+
+stdout | schedule-tests/daily-schedule.test.ts > daily job > 6.3.2 empty catalog: cron-daily.sh fails before pick
+=== 6.3.2 empty catalog: cron-daily.sh fails before pick ===
+
+stdout | schedule-tests/daily-schedule.test.ts > daily job > 6.3.3 bad inputs: cron-daily.sh catalog and served failure labels
+=== 6.3.3 bad inputs: cron-daily.sh catalog and served failure labels ===
+
+stdout | schedule-tests/daily-schedule.test.ts > daily job > 6.3.4 live mode: cron-daily.sh writes day record before runner
+=== 6.3.4 live mode: cron-daily.sh writes day record before runner ===
+
+stdout | schedule-tests/daily-schedule.test.ts > daily job > 6.3.5 same day: cron-daily.sh resumes the recorded model
+=== 6.3.5 same day: cron-daily.sh resumes the recorded model ===
+
+stdout | schedule-tests/daily-schedule.test.ts > daily job > 6.3.6 next week: cron-daily.sh selects a new model with the recorded date
+=== 6.3.6 next week: cron-daily.sh selects a new model with the recorded date ===
+
+stdout | schedule-tests/daily-schedule.test.ts > daily job > 6.3.7 lock held: cron-daily.sh selects nothing
+=== 6.3.7 lock held: cron-daily.sh selects nothing ===
+
+stdout | schedule-tests/daily-schedule.test.ts > daily job > 6.3.8 bad day record: cron-daily.sh stops before runner
+=== 6.3.8 bad day record: cron-daily.sh stops before runner ===
+
+stdout | schedule-tests/daily-schedule.test.ts > daily job > 6.3.9 none: cron-daily.sh publishes nothing
+=== 6.3.9 none: cron-daily.sh publishes nothing ===
+
+stdout | schedule-tests/daily-schedule.test.ts > daily job > 6.3.10 runner failure: day record runner_exit is 4
+=== 6.3.10 runner failure: day record runner_exit is 4 ===
+
+stdout | schedule-tests/daily-schedule.test.ts > daily job > 6.3.11 shared lock: cron-daily.sh selects nothing
+=== 6.3.11 shared lock: cron-daily.sh selects nothing ===
+
+stdout | schedule-tests/daily-schedule.test.ts > daily job > 6.3.12 zero runs: cron-daily.sh fails the day
+=== 6.3.12 zero runs: cron-daily.sh fails the day ===
+
+stdout | schedule-tests/daily-schedule.test.ts > artifacts > 6.4.1 weekly.sh forwards batch.sh --model arguments
+=== 6.4.1 weekly.sh forwards batch.sh --model arguments ===
+
+stdout | schedule-tests/daily-schedule.test.ts > artifacts > 6.4.2 batch.sh retains the exact self-check scrub list
+=== 6.4.2 batch.sh retains the exact self-check scrub list ===
+
+stdout | schedule-tests/daily-schedule.test.ts > artifacts > 6.4.3 publish scope: cron-daily.sh commits only docs/
+=== 6.4.3 publish scope: cron-daily.sh commits only docs/ ===
+
+stdout | schedule-tests/daily-schedule.test.ts > artifacts > 6.4.4 publish scope: the publish commit holds only docs/
+=== 6.4.4 publish scope: the publish commit holds only docs/ ===
+
+stdout | schedule-tests/daily-schedule.test.ts > artifacts > 6.4.6 a leaking ingest output is dropped; the benchmark still publishes
+=== 6.4.6 a leaking ingest output is dropped; the benchmark still publishes ===
+
+stdout | schedule-tests/daily-schedule.test.ts > artifacts > 6.4.7 a failing scan refuses the whole push
+=== 6.4.7 a failing scan refuses the whole push ===
+
+stdout | schedule-tests/daily-schedule.test.ts > artifacts > 6.4.8 a failed ingest still publishes the benchmark alone
+=== 6.4.8 a failed ingest still publishes the benchmark alone ===
+
+stdout | schedule-tests/daily-schedule.test.ts > artifacts > 6.4.9 a failed publication diff refuses the push
+=== 6.4.9 a failed publication diff refuses the push ===
+
+stdout | schedule-tests/daily-schedule.test.ts > artifacts > 6.4.13 a failed path-list read refuses the push
+=== 6.4.13 a failed path-list read refuses the push ===
+
+stdout | schedule-tests/daily-schedule.test.ts > artifacts > 6.4.14 a copy from the remote base still publishes
+=== 6.4.14 a copy from the remote base still publishes ===
+
+stdout | schedule-tests/daily-schedule.test.ts > artifacts > 6.4.10 a failed blob extraction refuses the push
+=== 6.4.10 a failed blob extraction refuses the push ===
+
+stdout | schedule-tests/daily-schedule.test.ts > artifacts > 6.4.11 a rename from outside the allowlist refuses the push
+=== 6.4.11 a rename from outside the allowlist refuses the push ===
+
+stdout | schedule-tests/daily-schedule.test.ts > artifacts > 6.4.12 stale publication worktree records do not break the next run
+=== 6.4.12 stale publication worktree records do not break the next run ===
+
+stdout | schedule-tests/daily-schedule.test.ts > artifacts > 6.4.5 header: cron-daily.sh names the timer and Persistent=false
+=== 6.4.5 header: cron-daily.sh names the timer and Persistent=false ===
+
+stdout | schedule-tests/daily-schedule.test.ts > artifacts > 6.4.6 live quota source: cron-daily.sh names the local port read
+=== 6.4.6 live quota source: cron-daily.sh names the local port read ===
+
+stdout | schedule-tests/daily-schedule.test.ts > artifacts > 6.4.7 post steps: cron-daily.sh names the steps after the four batches
+=== 6.4.7 post steps: cron-daily.sh names the steps after the four batches ===
+
+stdout | schedule-tests/daily-schedule.test.ts > adversarial > 12.1 two models on one day: cron-daily.sh keeps the recorded model until the operator deletes the record
+=== 12.1 two models on one day: cron-daily.sh keeps the recorded model until the operator deletes the record ===
+
+stdout | schedule-tests/daily-schedule.test.ts > adversarial > 12.2 unpriced id: cron-daily.sh never selects a model that the price table names in aliases only
+=== 12.2 unpriced id: cron-daily.sh never selects a model that the price table names in aliases only ===
+
+stdout | schedule-tests/daily-schedule.test.ts > adversarial > 12.3 stale model: daily-pick.ts ignores a directory time and an unrelated day record
+=== 12.3 stale model: daily-pick.ts ignores a directory time and an unrelated day record ===
+
+stdout | schedule-tests/daily-schedule.test.ts > adversarial > 12.4 invalid runs: cron-daily.sh selects another model on the next day
+=== 12.4 invalid runs: cron-daily.sh selects another model on the next day ===
+
+stdout | schedule-tests/daily-schedule.test.ts > adversarial > 12.5 hostile id: cron-daily.sh never runs an id that came from the endpoint
+=== 12.5 hostile id: cron-daily.sh never runs an id that came from the endpoint ===
+
+stdout | schedule-tests/daily-schedule.test.ts > adversarial > 12.6 dry run writes nothing: cron-daily.sh leaves the temporary root unchanged
+=== 12.6 dry run writes nothing: cron-daily.sh leaves the temporary root unchanged ===
+
+stdout | schedule-tests/daily-schedule.test.ts > adversarial > 12.7 forged date: daily-pick.ts dates only the run that the day record lists
+=== 12.7 forged date: daily-pick.ts dates only the run that the day record lists ===
+
+stdout | schedule-tests/daily-schedule.test.ts > O1 conditions > 6.5.1 stop before batch 1: quota 81 writes an empty record
+=== 6.5.1 stop before batch 1: quota 81 writes an empty record ===
+
+stdout | schedule-tests/daily-schedule.test.ts > O1 conditions > 6.5.2 exactly 80 continues: four batches and go_guard_stop null
+=== 6.5.2 exactly 80 continues: four batches and go_guard_stop null ===
+
+stdout | schedule-tests/daily-schedule.test.ts > O1 conditions > 6.5.3 80.0 continues: a string compare must not stop the day
+=== 6.5.3 80.0 continues: a string compare must not stop the day ===
+
+stdout | schedule-tests/daily-schedule.test.ts > O1 conditions > 6.5.4 failed read: a non-zero quota command stops even with JSON
+=== 6.5.4 failed read: a non-zero quota command stops even with JSON ===
+
+stdout | schedule-tests/daily-schedule.test.ts > O1 conditions > 6.5.5 missing field: absent or null usedPercent stops the day
+=== 6.5.5 missing field: absent or null usedPercent stops the day ===
+
+stdout | schedule-tests/daily-schedule.test.ts > O1 conditions > 6.5.6 not a number: a JSON string must not be coerced
+=== 6.5.6 not a number: a JSON string must not be coerced ===
+
+stdout | schedule-tests/daily-schedule.test.ts > O1 conditions > 6.5.7 empty output: empty or whitespace is a failed read
+=== 6.5.7 empty output: empty or whitespace is a failed read ===
+
+stdout | schedule-tests/daily-schedule.test.ts > O1 conditions > 6.5.8 stop before batch 2: the record keeps the build run ids
+=== 6.5.8 stop before batch 2: the record keeps the build run ids ===
+
+stdout | schedule-tests/daily-schedule.test.ts > O1 conditions > 6.5.9 stop before batch 3: the record keeps build and bugfix run ids
+=== 6.5.9 stop before batch 3: the record keeps build and bugfix run ids ===
+
+stdout | schedule-tests/daily-schedule.test.ts > O1 conditions > 6.5.10 stop before batch 4: the record keeps build, bugfix, and tests run ids
+=== 6.5.10 stop before batch 4: the record keeps build, bugfix, and tests run ids ===
+
+stdout | schedule-tests/daily-schedule.test.ts > O1 conditions > 6.5.11 dry-run clean read: one guard line and no model call
+=== 6.5.11 dry-run clean read: one guard line and no model call ===
+
+stdout | schedule-tests/daily-schedule.test.ts > O1 conditions > 6.5.12 dry-run stop: planned=0 and no batch dry run
+=== 6.5.12 dry-run stop: planned=0 and no batch dry run ===
+
+stdout | schedule-tests/daily-schedule.test.ts > O1 conditions > 6.5.13 per-batch order: quota, build, quota, bugfix, quota, tests, quota, change
+=== 6.5.13 per-batch order: quota, build, quota, bugfix, quota, tests, quota, change ===
+
+stdout | schedule-tests/daily-schedule.test.ts > O1 conditions > 6.5.14 push at the parent: git push origin <sha>:main
+=== 6.5.14 push at the parent: git push origin <sha>:main ===
+
+stdout | schedule-tests/daily-schedule.test.ts > O1 conditions > 6.5.15 other local commits: the push carries only the publication
+=== 6.5.15 other local commits: the push carries only the publication ===
+
+stdout | schedule-tests/daily-schedule.test.ts > O1 conditions > 6.5.16 origin/main moved: the publication starts at the fresh remote
+=== 6.5.16 origin/main moved: the publication starts at the fresh remote ===
+
+stdout | schedule-tests/daily-schedule.test.ts > O1 conditions > 6.5.17 failed fetch: the push fails and the commit stays local
+=== 6.5.17 failed fetch: the push fails and the commit stays local ===
+
+stdout | schedule-tests/daily-schedule.test.ts > O1 conditions > 6.5.18 selector exit 1: the job must not take the no-pick path
+=== 6.5.18 selector exit 1: the job must not take the no-pick path ===
+
+stdout | schedule-tests/daily-schedule.test.ts > O1 conditions > 6.5.19 selector exit 4: the job exits 4 and writes no day record
+=== 6.5.19 selector exit 4: the job exits 4 and writes no day record ===
+
+stdout | schedule-tests/daily-schedule.test.ts > O1 conditions > 6.5.20 selector exit 2: the fail path stays and the job selects no model
+=== 6.5.20 selector exit 2: the fail path stays and the job selects no model ===
+
+stdout | schedule-tests/daily-schedule.test.ts > O1 conditions > 6.5.21 selector exit 3: the no-pick path stays
+=== 6.5.21 selector exit 3: the no-pick path stays ===
+
+stdout | schedule-tests/daily-schedule.test.ts > O1 conditions > 6.5.22 unit files: the service and the timer hold the D11 lines
+=== 6.5.22 unit files: the service and the timer hold the D11 lines ===
+
+stdout | schedule-tests/daily-schedule.test.ts > O1 conditions > 6.5.23 resume record: counts, excluded, order, and last_test stay
+=== 6.5.23 resume record: counts, excluded, order, and last_test stay ===
+
+stdout | schedule-tests/daily-schedule.test.ts > O1 conditions > 6.5.24 value 80.0001: the skip line keeps the full number
+=== 6.5.24 value 80.0001: the skip line keeps the full number ===
+
+stdout | schedule-tests/daily-schedule.test.ts > O1 conditions > 6.5.25 weekly below 0: the skip line keeps the sign
+=== 6.5.25 weekly below 0: the skip line keeps the sign ===
+
+stdout | schedule-tests/daily-schedule.test.ts > O1 conditions > 6.5.26 monthly missing field: absent, empty, or null stops the day
+=== 6.5.26 monthly missing field: absent, empty, or null stops the day ===
+
+stdout | schedule-tests/daily-schedule.test.ts > O1 conditions > 6.5.27 monthly not a number: a string, a boolean, or an array stops the day
+=== 6.5.27 monthly not a number: a string, a boolean, or an array stops the day ===
+
+stdout | schedule-tests/daily-schedule.test.ts > O1 conditions > 6.5.28 monthly below 0: the record keeps the monthly reason
+=== 6.5.28 monthly below 0: the record keeps the monthly reason ===
+
+stdout | schedule-tests/daily-schedule.test.ts > O1 conditions > 6.5.29 monthly above 100: the skip line names the monthly window
+=== 6.5.29 monthly above 100: the skip line names the monthly window ===
+
+stdout | schedule-tests/daily-schedule.test.ts > O1 conditions > 6.5.30 clean-read line: the weekly value comes first and the monthly value second
+=== 6.5.30 clean-read line: the weekly value comes first and the monthly value second ===
+
+stdout | schedule-tests/daily-schedule.test.ts > O1 conditions > 6.5.31 monthly exactly 80 and 80.0 continue: four batches and no skip line
+=== 6.5.31 monthly exactly 80 and 80.0 continue: four batches and no skip line ===
+
+stdout | schedule-tests/daily-schedule.test.ts > O1 conditions > 6.5.32 monthly 80.0001: the day continues under the monthly limit of 100
+=== 6.5.32 monthly 80.0001: the day continues under the monthly limit of 100 ===
+
+stdout | schedule-tests/daily-schedule.test.ts > O1 conditions > 6.5.33 zero for both windows continues: four batches and four guard lines
+=== 6.5.33 zero for both windows continues: four batches and four guard lines ===
+
+stdout | schedule-tests/daily-schedule.test.ts > O1 conditions > 6.5.34 monthly stop before batch 2: the record keeps the build run ids
+=== 6.5.34 monthly stop before batch 2: the record keeps the build run ids ===
+
+stdout | schedule-tests/daily-schedule.test.ts > O1 conditions > 6.5.35 dry-run monthly stop: planned=0 and no batch dry run
+=== 6.5.35 dry-run monthly stop: planned=0 and no batch dry run ===
+
+stdout | schedule-tests/daily-schedule.test.ts > O1 conditions > 6.5.36 weekly first: the weekly check decides the reason
+=== 6.5.36 weekly first: the weekly check decides the reason ===
+
+stdout | schedule-tests/daily-schedule.test.ts > O1 conditions > 6.5.37 monthly 99.9: the day continues
+=== 6.5.37 monthly 99.9: the day continues ===
+
+stdout | schedule-tests/daily-schedule.test.ts > O1 conditions > 6.5.38 monthly 100.0001: the skip line keeps the full number
+=== 6.5.38 monthly 100.0001: the skip line keeps the full number ===
+
+stdout | schedule-tests/daily-schedule.test.ts > adversarial 4b > 12.8 hostile quota output: quota text never reaches shell evaluation
+=== 12.8 hostile quota output: quota text never reaches shell evaluation ===
+
+stdout | schedule-tests/daily-schedule.test.ts > adversarial 4b > 12.9 string number: a quoted number is not coerced
+=== 12.9 string number: a quoted number is not coerced ===
+
+stdout | schedule-tests/daily-schedule.test.ts > adversarial 4b > 12.10 wrong JSON: another window never satisfies the weekly field
+=== 12.10 wrong JSON: another window never satisfies the weekly field ===
+
+stdout | schedule-tests/daily-schedule.test.ts > adversarial 4b > 12.11 value 80.0001 after two clean reads: the third read stops before batch 3
+=== 12.11 value 80.0001 after two clean reads: the third read stops before batch 3 ===
+
+stdout | schedule-tests/daily-schedule.test.ts > adversarial 4b > 12.12 remote rejects the push: three attempts, exit 1, the commit stays local
+=== 12.12 remote rejects the push: three attempts, exit 1, the commit stays local ===
+
+stdout | schedule-tests/daily-schedule.test.ts > adversarial 4b > 12.13 push race: the remote tip is the docs commit, not a later local commit
+=== 12.13 push race: the remote tip is the docs commit, not a later local commit ===
+
+stdout | schedule-tests/daily-schedule.test.ts > adversarial 4b > 12.14 monthly as a JSON string: the job never coerces it
+=== 12.14 monthly as a JSON string: the job never coerces it ===
+
+stdout | schedule-tests/daily-schedule.test.ts > adversarial 4b > 12.15 1e400: a non-finite value stops the day for each window and sign
+=== 12.15 1e400: a non-finite value stops the day for each window and sign ===
+
+stdout | schedule-tests/daily-schedule.test.ts > adversarial 4b > 12.16 monthly absent with a valid weekly value: a neighbor key never satisfies monthly
+=== 12.16 monthly absent with a valid weekly value: a neighbor key never satisfies monthly ===
+
+stdout | schedule-tests/daily-schedule.test.ts > adversarial 4b > 12.17 a weekly stop hides a bad monthly value: the weekly reason stays alone
+=== 12.17 a weekly stop hides a bad monthly value: the weekly reason stays alone ===
+
+stdout | schedule-tests/daily-schedule.test.ts > adversarial 4b > 12.18 monthly compare fault: only the monthly compare process fails (Review A F1)
+=== 12.18 monthly compare fault: only the monthly compare process fails (Review A F1) ===
+
+stdout | schedule-tests/daily-schedule.test.ts > adversarial 4b > 12.19 boundary numbers: exponent forms, zero, and the next double above 80
+=== 12.19 boundary numbers: exponent forms, zero, and the next double above 80 ===
+
+stdout | schedule-tests/daily-schedule.test.ts > adversarial 4b > 12.20 payload shapes: arrays, inherited keys, and bad syntax stop the day
+=== 12.20 payload shapes: arrays, inherited keys, and bad syntax stop the day ===
+
+stdout | schedule-tests/daily-schedule.test.ts
+PASS: 6.1.1 untested first: daily-pick.ts
+PASS: 6.1.2 untested tie: daily-pick.ts byte order
+PASS: 6.1.3 stalest: daily-pick.ts last_test
+PASS: 6.1.4 stalest tie: daily-pick.ts requests then byte order
+PASS: 6.1.5 directory time: daily-pick.ts ignores mtime
+PASS: 6.1.6 day record date: daily-pick.ts last_test
+PASS: 6.1.7 latest run: daily-pick.ts last_test
+PASS: 6.1.8 no week: daily-pick.ts zero date
+PASS: 6.1.9 unpriced: daily-pick.ts excluded.unpriced
+PASS: 6.1.10 gone: daily-pick.ts excluded.gone
+PASS: 6.1.11 unservable: daily-pick.ts exact served line
+PASS: 6.1.12 this week: daily-pick.ts excluded.this_week
+PASS: 6.1.13 none: daily-pick.ts exit 3
+PASS: 6.1.14 identity: daily-pick.ts OpenCode identity and aliases
+PASS: 6.1.15 invalid run: daily-pick.ts tested identity
+PASS: 6.1.16 resume: daily-pick.ts short JSON and line
+PASS: 6.1.17 bad day record: daily-pick.ts exit 2
+PASS: 6.1.18 input faults: daily-pick.ts exit 2 with no stdout
+PASS: 6.1.19 hermetic: daily-pick.ts ignores poisoned environment
+PASS: 6.1.20 determinism: daily-pick.ts ignores input order
+PASS: 6.1.21 run-list: daily-pick.ts --day-runs exact IDs
+PASS: 6.1.22 labeled line: daily-pick.ts exact stderr
+PASS: 6.1.23 untested before a no-week run: daily-pick.ts rule 4
+PASS: 6.2.1 build: batch.sh --model exact six IDs
+PASS: 6.2.2 other tracks: batch.sh --model exact prefixes
+PASS: 6.2.3 unknown ID: batch.sh --model exits 2
+PASS: 6.2.4 no value: batch.sh --model exits 2
+PASS: 6.2.9 empty value: batch.sh --model exits 2
+PASS: 6.2.5 unsafe IDs: batch.sh --model exits 2
+PASS: 6.2.6 pin wins: batch.sh --model ignores FORCE and failing batch model
+PASS: 6.2.7 no pin: batch.sh preserves exact batch list
+PASS: 6.2.8 no variable pin: batch.sh ignores BENCH_MODEL
+PASS: 6.3.1 dry run: cron-daily.sh exact pick and 12 planned IDs
+PASS: 6.3.2 empty catalog: cron-daily.sh fails before pick
+PASS: 6.3.3 bad inputs: cron-daily.sh catalog and served failure labels
+PASS: 6.3.4 live mode: cron-daily.sh writes day record before runner
+PASS: 6.3.5 same day: cron-daily.sh resumes the recorded model
+PASS: 6.3.6 next week: cron-daily.sh selects a new model with the recorded date
+PASS: 6.3.7 lock held: cron-daily.sh selects nothing
+PASS: 6.3.8 bad day record: cron-daily.sh stops before runner
+PASS: 6.3.9 none: cron-daily.sh publishes nothing
+PASS: 6.3.10 runner failure: day record runner_exit is 4
+PASS: 6.3.11 shared lock: cron-daily.sh selects nothing
+PASS: 6.3.12 zero runs: cron-daily.sh fails the day
+PASS: 6.4.1 weekly.sh forwards batch.sh --model arguments
+FAIL: 6.4.2 batch.sh retains the exact self-check scrub list: harness/batch.sh --model (5.2): self-check must retain BENCH_TRACK and repeat scrubbing: expected [ Array(1) ] to deeply equal [ Array(1) ]
+PASS: 6.4.3 publish scope: cron-daily.sh commits only docs/
+PASS: 6.4.4 publish scope: the publish commit holds only docs/
+PASS: 6.4.6 a leaking ingest output is dropped; the benchmark still publishes
+PASS: 6.4.7 a failing scan refuses the whole push
+PASS: 6.4.8 a failed ingest still publishes the benchmark alone
+PASS: 6.4.9 a failed publication diff refuses the push
+PASS: 6.4.13 a failed path-list read refuses the push
+FAIL: 6.4.14 a copy from the remote base still publishes: DAILY START 2026-12-08T04:00:53+07:00
+DAILY OPENCODE_HOME /tmp/pg-green/daily-schedule-PmrnTk/pub/.tmp/opencode-host-daily-3668840
+DAILY CATCHUP local=2026-12-08 run_day=no board=0 due=16
+DAILY HEAVY /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh
+DAILY GO-GUARD weekly=10 monthly=10
+DAILY GO-GUARD weekly=10 monthly=10
+DAILY GO-GUARD weekly=10 monthly=10
+DAILY GO-GUARD weekly=10 monthly=10
+DAILY RUNNER exit=0
+DAILY RUNS 8
+DAILY INGEST OK 2026-12-07
+DAILY END 2026-12-08T04:00:56+07:00
+OPENCODE_HOME CLEANUP stopped=0 path=/tmp/pg-green/daily-schedule-PmrnTk/pub/.tmp/opencode-host-daily-3668840
+DAILY NOTIFY lending-desk-daily FAIL 2026-10-26 exit=1: publish: candidate construction failed log=reports/cron-daily.log
+
+DAILY_PICK date=2026-10-26 model=glm-5.2 reason=untested last_test=none candidates=2 eligible=2 untested=2
+publish: no model page: docs/assets/data/benchmark.json is missing or unreadable
+publish: no model page: docs/assets/data/benchmark.json is missing or unreadable
+publish: path outside the allowlist: docs/real-work.html
+DAILY FAIL publish: candidate construction failed
+: expected 1 to be +0 // Object.is equality
+PASS: 6.4.10 a failed blob extraction refuses the push
+FAIL: 6.4.11 a rename from outside the allowlist refuses the push: harness/cron-daily.sh (5.3), day record run_ids/runner_exit (5.4): both rename paths must be checked: expected 'DAILY_PICK date=2026-10-26 model=glm-…' to contain 'publish: path outside the allowlist: …'
+PASS: 6.4.12 stale publication worktree records do not break the next run
+PASS: 6.4.5 header: cron-daily.sh names the timer and Persistent=false
+PASS: 6.4.6 live quota source: cron-daily.sh names the local port read
+PASS: 6.4.7 post steps: cron-daily.sh names the steps after the four batches
+PASS: 12.1 two models on one day: cron-daily.sh keeps the recorded model until the operator deletes the record
+PASS: 12.2 unpriced id: cron-daily.sh never selects a model that the price table names in aliases only
+PASS: 12.3 stale model: daily-pick.ts ignores a directory time and an unrelated day record
+PASS: 12.4 invalid runs: cron-daily.sh selects another model on the next day
+PASS: 12.5 hostile id: cron-daily.sh never runs an id that came from the endpoint
+PASS: 12.6 dry run writes nothing: cron-daily.sh leaves the temporary root unchanged
+PASS: 12.7 forged date: daily-pick.ts dates only the run that the day record lists
+PASS: 6.5.1 stop before batch 1: quota 81 writes an empty record
+PASS: 6.5.2 exactly 80 continues: four batches and go_guard_stop null
+PASS: 6.5.3 80.0 continues: a string compare must not stop the day
+PASS: 6.5.4 failed read: a non-zero quota command stops even with JSON
+PASS: 6.5.5 missing field: absent or null usedPercent stops the day
+PASS: 6.5.6 not a number: a JSON string must not be coerced
+PASS: 6.5.7 empty output: empty or whitespace is a failed read
+PASS: 6.5.8 stop before batch 2: the record keeps the build run ids
+PASS: 6.5.9 stop before batch 3: the record keeps build and bugfix run ids
+PASS: 6.5.10 stop before batch 4: the record keeps build, bugfix, and tests run ids
+PASS: 6.5.11 dry-run clean read: one guard line and no model call
+PASS: 6.5.12 dry-run stop: planned=0 and no batch dry run
+PASS: 6.5.13 per-batch order: quota, build, quota, bugfix, quota, tests, quota, change
+PASS: 6.5.14 push at the parent: git push origin <sha>:main
+PASS: 6.5.15 other local commits: the push carries only the publication
+PASS: 6.5.16 origin/main moved: the publication starts at the fresh remote
+PASS: 6.5.17 failed fetch: the push fails and the commit stays local
+PASS: 6.5.18 selector exit 1: the job must not take the no-pick path
+PASS: 6.5.19 selector exit 4: the job exits 4 and writes no day record
+PASS: 6.5.20 selector exit 2: the fail path stays and the job selects no model
+PASS: 6.5.21 selector exit 3: the no-pick path stays
+PASS: 6.5.22 unit files: the service and the timer hold the D11 lines
+PASS: 6.5.23 resume record: counts, excluded, order, and last_test stay
+PASS: 6.5.24 value 80.0001: the skip line keeps the full number
+PASS: 6.5.25 weekly below 0: the skip line keeps the sign
+PASS: 6.5.26 monthly missing field: absent, empty, or null stops the day
+PASS: 6.5.27 monthly not a number: a string, a boolean, or an array stops the day
+PASS: 6.5.28 monthly below 0: the record keeps the monthly reason
+PASS: 6.5.29 monthly above 100: the skip line names the monthly window
+PASS: 6.5.30 clean-read line: the weekly value comes first and the monthly value second
+PASS: 6.5.31 monthly exactly 80 and 80.0 continue: four batches and no skip line
+PASS: 6.5.32 monthly 80.0001: the day continues under the monthly limit of 100
+PASS: 6.5.33 zero for both windows continues: four batches and four guard lines
+PASS: 6.5.34 monthly stop before batch 2: the record keeps the build run ids
+PASS: 6.5.35 dry-run monthly stop: planned=0 and no batch dry run
+PASS: 6.5.36 weekly first: the weekly check decides the reason
+PASS: 6.5.37 monthly 99.9: the day continues
+PASS: 6.5.38 monthly 100.0001: the skip line keeps the full number
+PASS: 12.8 hostile quota output: quota text never reaches shell evaluation
+PASS: 12.9 string number: a quoted number is not coerced
+PASS: 12.10 wrong JSON: another window never satisfies the weekly field
+PASS: 12.11 value 80.0001 after two clean reads: the third read stops before batch 3
+PASS: 12.12 remote rejects the push: three attempts, exit 1, the commit stays local
+PASS: 12.13 push race: the remote tip is the docs commit, not a later local commit
+PASS: 12.14 monthly as a JSON string: the job never coerces it
+PASS: 12.15 1e400: a non-finite value stops the day for each window and sign
+PASS: 12.16 monthly absent with a valid weekly value: a neighbor key never satisfies monthly
+PASS: 12.17 a weekly stop hides a bad monthly value: the weekly reason stays alone
+PASS: 12.18 monthly compare fault: only the monthly compare process fails (Review A F1)
+PASS: 12.19 boundary numbers: exponent forms, zero, and the next double above 80
+PASS: 12.20 payload shapes: arrays, inherited keys, and bad syntax stop the day
+=== Total: 118 checks (PASS=115, FAIL=3) ===
+
+ ❯ schedule-tests/daily-schedule.test.ts (118 tests | 3 failed) 330021ms
+   ✓ selector (23)
+     ✓ 6.1.1 untested first: daily-pick.ts 594ms
+     ✓ 6.1.2 untested tie: daily-pick.ts byte order 579ms
+     ✓ 6.1.3 stalest: daily-pick.ts last_test 598ms
+     ✓ 6.1.4 stalest tie: daily-pick.ts requests then byte order 1175ms
+     ✓ 6.1.5 directory time: daily-pick.ts ignores mtime 613ms
+     ✓ 6.1.6 day record date: daily-pick.ts last_test 1174ms
+     ✓ 6.1.7 latest run: daily-pick.ts last_test 597ms
+     ✓ 6.1.8 no week: daily-pick.ts zero date 626ms
+     ✓ 6.1.9 unpriced: daily-pick.ts excluded.unpriced 591ms
+     ✓ 6.1.10 gone: daily-pick.ts excluded.gone 601ms
+     ✓ 6.1.11 unservable: daily-pick.ts exact served line 597ms
+     ✓ 6.1.12 this week: daily-pick.ts excluded.this_week 580ms
+     ✓ 6.1.13 none: daily-pick.ts exit 3 603ms
+     ✓ 6.1.14 identity: daily-pick.ts OpenCode identity and aliases 593ms
+     ✓ 6.1.15 invalid run: daily-pick.ts tested identity 615ms
+     ✓ 6.1.16 resume: daily-pick.ts short JSON and line 579ms
+     ✓ 6.1.17 bad day record: daily-pick.ts exit 2 585ms
+     ✓ 6.1.18 input faults: daily-pick.ts exit 2 with no stdout 4735ms
+     ✓ 6.1.19 hermetic: daily-pick.ts ignores poisoned environment 1192ms
+     ✓ 6.1.20 determinism: daily-pick.ts ignores input order 1204ms
+     ✓ 6.1.21 run-list: daily-pick.ts --day-runs exact IDs 586ms
+     ✓ 6.1.22 labeled line: daily-pick.ts exact stderr 599ms
+     ✓ 6.1.23 untested before a no-week run: daily-pick.ts rule 4 595ms
+   ✓ batch pin (9)
+     ✓ 6.2.1 build: batch.sh --model exact six IDs 1167ms
+     ✓ 6.2.2 other tracks: batch.sh --model exact prefixes 3446ms
+     ✓ 6.2.3 unknown ID: batch.sh --model exits 2 1236ms
+     ✓ 6.2.4 no value: batch.sh --model exits 2 509ms
+     ✓ 6.2.9 empty value: batch.sh --model exits 2 509ms
+     ✓ 6.2.5 unsafe IDs: batch.sh --model exits 2 1444ms
+     ✓ 6.2.6 pin wins: batch.sh --model ignores FORCE and failing batch model 1191ms
+     ✓ 6.2.7 no pin: batch.sh preserves exact batch list 2018ms
+     ✓ 6.2.8 no variable pin: batch.sh ignores BENCH_MODEL 2047ms
+   ✓ daily job (12)
+     ✓ 6.3.1 dry run: cron-daily.sh exact pick and 12 planned IDs 4306ms
+     ✓ 6.3.2 empty catalog: cron-daily.sh fails before pick 601ms
+     ✓ 6.3.3 bad inputs: cron-daily.sh catalog and served failure labels 1888ms
+     ✓ 6.3.4 live mode: cron-daily.sh writes day record before runner 2365ms
+     ✓ 6.3.5 same day: cron-daily.sh resumes the recorded model 4791ms
+     ✓ 6.3.6 next week: cron-daily.sh selects a new model with the recorded date 4708ms
+     ✓ 6.3.7 lock held: cron-daily.sh selects nothing 66ms
+     ✓ 6.3.8 bad day record: cron-daily.sh stops before runner 534ms
+     ✓ 6.3.9 none: cron-daily.sh publishes nothing 1228ms
+     ✓ 6.3.10 runner failure: day record runner_exit is 4 2377ms
+     ✓ 6.3.11 shared lock: cron-daily.sh selects nothing 63ms
+     ✓ 6.3.12 zero runs: cron-daily.sh fails the day 2385ms
+   ❯ artifacts (16)
+     ✓ 6.4.1 weekly.sh forwards batch.sh --model arguments 1ms
+     × 6.4.2 batch.sh retains the exact self-check scrub list 12ms
+     ✓ 6.4.3 publish scope: cron-daily.sh commits only docs/ 2ms
+     ✓ 6.4.4 publish scope: the publish commit holds only docs/ 3207ms
+     ✓ 6.4.6 a leaking ingest output is dropped; the benchmark still publishes 3598ms
+     ✓ 6.4.7 a failing scan refuses the whole push 3224ms
+     ✓ 6.4.8 a failed ingest still publishes the benchmark alone 3217ms
+     ✓ 6.4.9 a failed publication diff refuses the push 2543ms
+     ✓ 6.4.13 a failed path-list read refuses the push 2604ms
+     × 6.4.14 a copy from the remote base still publishes 2629ms
+     ✓ 6.4.10 a failed blob extraction refuses the push 2597ms
+     × 6.4.11 a rename from outside the allowlist refuses the push 2613ms
+     ✓ 6.4.12 stale publication worktree records do not break the next run 6430ms
+     ✓ 6.4.5 header: cron-daily.sh names the timer and Persistent=false 1ms
+     ✓ 6.4.6 live quota source: cron-daily.sh names the local port read 1ms
+     ✓ 6.4.7 post steps: cron-daily.sh names the steps after the four batches 1ms
+   ✓ adversarial (7)
+     ✓ 12.1 two models on one day: cron-daily.sh keeps the recorded model until the operator deletes the record 7002ms
+     ✓ 12.2 unpriced id: cron-daily.sh never selects a model that the price table names in aliases only 2308ms
+     ✓ 12.3 stale model: daily-pick.ts ignores a directory time and an unrelated day record 1189ms
+     ✓ 12.4 invalid runs: cron-daily.sh selects another model on the next day 4793ms
+     ✓ 12.5 hostile id: cron-daily.sh never runs an id that came from the endpoint 2402ms
+     ✓ 12.6 dry run writes nothing: cron-daily.sh leaves the temporary root unchanged 4152ms
+     ✓ 12.7 forged date: daily-pick.ts dates only the run that the day record lists 619ms
+   ✓ O1 conditions (38)
+     ✓ 6.5.1 stop before batch 1: quota 81 writes an empty record 2188ms
+     ✓ 6.5.2 exactly 80 continues: four batches and go_guard_stop null 2448ms
+     ✓ 6.5.3 80.0 continues: a string compare must not stop the day 2446ms
+     ✓ 6.5.4 failed read: a non-zero quota command stops even with JSON 1999ms
+     ✓ 6.5.5 missing field: absent or null usedPercent stops the day 3946ms
+     ✓ 6.5.6 not a number: a JSON string must not be coerced 1908ms
+     ✓ 6.5.7 empty output: empty or whitespace is a failed read 3831ms
+     ✓ 6.5.8 stop before batch 2: the record keeps the build run ids 2086ms
+     ✓ 6.5.9 stop before batch 3: the record keeps build and bugfix run ids 2193ms
+     ✓ 6.5.10 stop before batch 4: the record keeps build, bugfix, and tests run ids 2322ms
+     ✓ 6.5.11 dry-run clean read: one guard line and no model call 4102ms
+     ✓ 6.5.12 dry-run stop: planned=0 and no batch dry run 1344ms
+     ✓ 6.5.13 per-batch order: quota, build, quota, bugfix, quota, tests, quota, change 2294ms
+     ✓ 6.5.14 push at the parent: git push origin <sha>:main 3203ms
+     ✓ 6.5.15 other local commits: the push carries only the publication 3196ms
+     ✓ 6.5.16 origin/main moved: the publication starts at the fresh remote 3275ms
+     ✓ 6.5.17 failed fetch: the push fails and the commit stays local 2504ms
+     ✓ 6.5.18 selector exit 1: the job must not take the no-pick path 628ms
+     ✓ 6.5.19 selector exit 4: the job exits 4 and writes no day record 649ms
+     ✓ 6.5.20 selector exit 2: the fail path stays and the job selects no model 643ms
+     ✓ 6.5.21 selector exit 3: the no-pick path stays 647ms
+     ✓ 6.5.22 unit files: the service and the timer hold the D11 lines 2ms
+     ✓ 6.5.23 resume record: counts, excluded, order, and last_test stay 6097ms
+     ✓ 6.5.24 value 80.0001: the skip line keeps the full number 1909ms
+     ✓ 6.5.25 weekly below 0: the skip line keeps the sign 3851ms
+     ✓ 6.5.26 monthly missing field: absent, empty, or null stops the day 5718ms
+     ✓ 6.5.27 monthly not a number: a string, a boolean, or an array stops the day 5725ms
+     ✓ 6.5.28 monthly below 0: the record keeps the monthly reason 1915ms
+     ✓ 6.5.29 monthly above 100: the skip line names the monthly window 1929ms
+     ✓ 6.5.30 clean-read line: the weekly value comes first and the monthly value second 6177ms
+     ✓ 6.5.31 monthly exactly 80 and 80.0 continue: four batches and no skip line 4490ms
+     ✓ 6.5.32 monthly 80.0001: the day continues under the monthly limit of 100 2253ms
+     ✓ 6.5.33 zero for both windows continues: four batches and four guard lines 2238ms
+     ✓ 6.5.34 monthly stop before batch 2: the record keeps the build run ids 2017ms
+     ✓ 6.5.35 dry-run monthly stop: planned=0 and no batch dry run 1288ms
+     ✓ 6.5.36 weekly first: the weekly check decides the reason 5762ms
+     ✓ 6.5.37 monthly 99.9: the day continues 2321ms
+     ✓ 6.5.38 monthly 100.0001: the skip line keeps the full number 1938ms
+   ✓ adversarial 4b (13)
+     ✓ 12.8 hostile quota output: quota text never reaches shell evaluation 9495ms
+     ✓ 12.9 string number: a quoted number is not coerced 7676ms
+     ✓ 12.10 wrong JSON: another window never satisfies the weekly field 7742ms
+     ✓ 12.11 value 80.0001 after two clean reads: the third read stops before batch 3 2155ms
+     ✓ 12.12 remote rejects the push: three attempts, exit 1, the commit stays local 3169ms
+     ✓ 12.13 push race: the remote tip is the docs commit, not a later local commit 3182ms
+     ✓ 12.14 monthly as a JSON string: the job never coerces it 7790ms
+     ✓ 12.15 1e400: a non-finite value stops the day for each window and sign 7754ms
+     ✓ 12.16 monthly absent with a valid weekly value: a neighbor key never satisfies monthly 9537ms
+     ✓ 12.17 a weekly stop hides a bad monthly value: the weekly reason stays alone 5961ms
+     ✓ 12.18 monthly compare fault: only the monthly compare process fails (Review A F1) 5931ms
+     ✓ 12.19 boundary numbers: exponent forms, zero, and the next double above 80 20428ms
+     ✓ 12.20 payload shapes: arrays, inherited keys, and bad syntax stop the day 21468ms
+stdout | schedule-tests/daily-publish-notice.test.ts > publish and notice > N1 zero-run guard stop: the job commits docs/ and pushes it
+=== N1 zero-run guard stop: the job commits docs/ and pushes it ===
+
+stdout | schedule-tests/daily-publish-notice.test.ts > publish and notice > N2 zero-run guard stop without a docs change: the job publishes nothing
+=== N2 zero-run guard stop without a docs change: the job publishes nothing ===
+
+stdout | schedule-tests/daily-publish-notice.test.ts > publish and notice > N3 a full day: the push carries the other local commit
+=== N3 a full day: the push carries the other local commit ===
+
+stdout | schedule-tests/daily-publish-notice.test.ts > publish and notice > N4 origin/main moved: the push fails and the remote stays unchanged
+=== N4 origin/main moved: the push fails and the remote stays unchanged ===
+
+stdout | schedule-tests/daily-publish-notice.test.ts > publish and notice > N5 failed fetch: the push fails and the commit stays local
+=== N5 failed fetch: the push fails and the commit stays local ===
+
+stdout | schedule-tests/daily-publish-notice.test.ts > publish and notice > N6 branch is not main: the job makes no commit and fails
+=== N6 branch is not main: the job makes no commit and fails ===
+
+stdout | schedule-tests/daily-publish-notice.test.ts > publish and notice > N7 publish and skip notice: the sink holds one line per run
+=== N7 publish and skip notice: the sink holds one line per run ===
+
+stdout | schedule-tests/daily-publish-notice.test.ts > publish and notice > N8 early failure: the job sends one FAIL line to the PM
+=== N8 early failure: the job sends one FAIL line to the PM ===
+
+stdout | schedule-tests/daily-publish-notice.test.ts > publish and notice > N9 failed notice: the job prints the failure and keeps its exit status
+=== N9 failed notice: the job prints the failure and keeps its exit status ===
+
+stdout | schedule-tests/daily-publish-notice.test.ts > publish and notice > N10 dry run: the job sends nothing
+=== N10 dry run: the job sends nothing ===
+
+stdout | schedule-tests/daily-publish-notice.test.ts > publish and notice > N11 test safety: the job never starts openchamber under a test
+=== N11 test safety: the job never starts openchamber under a test ===
+
+stdout | schedule-tests/daily-publish-notice.test.ts > publish and notice > N12 lock held: the job sends one SKIP line and exits 3
+=== N12 lock held: the job sends one SKIP line and exits 3 ===
+
+stdout | schedule-tests/daily-publish-notice.test.ts > publish and notice > N13 no eligible model: the job sends one SKIP line and exits 3
+=== N13 no eligible model: the job sends one SKIP line and exits 3 ===
+
+stdout | schedule-tests/daily-publish-notice.test.ts > publish and notice > N14 monthly 99.9: the day runs and exits 0
+=== N14 monthly 99.9: the day runs and exits 0 ===
+
+stdout | schedule-tests/daily-publish-notice.test.ts > publish and notice > N15 monthly 100: the day stops with the monthly reason
+=== N15 monthly 100: the day stops with the monthly reason ===
+
+stdout | schedule-tests/daily-publish-notice.test.ts > publish and notice > N16 weekly 80.0001: the day still stops with the weekly reason
+=== N16 weekly 80.0001: the day still stops with the weekly reason ===
+
+stdout | schedule-tests/daily-publish-notice.test.ts
+FAIL: N1 zero-run guard stop: the job commits docs/ and pushes it: D19 exit codes: the guard stop must exit 3
+DAILY START 2026-12-08T04:05:06+07:00
+DAILY OPENCODE_HOME /tmp/pg-green/daily-publish-YRw6go/repo/.tmp/opencode-host-daily-3710919
+DAILY CATCHUP local=2026-12-08 run_day=no board=0 due=16
+DAILY HEAVY /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh
+DAILY SKIP go-guard: weekly used 81 percent
+DAILY RUNNER exit=0
+DAILY RUNS 0
+DAILY END 2026-12-08T04:05:08+07:00
+OPENCODE_HOME CLEANUP stopped=0 path=/tmp/pg-green/daily-publish-YRw6go/repo/.tmp/opencode-host-daily-3710919
+DAILY NOTIFY lending-desk-daily FAIL 2026-10-26 exit=1: publish: candidate construction failed log=reports/cron-daily.log
+
+DAILY_PICK date=2026-10-26 model=glm-5.2 reason=untested last_test=none candidates=1 eligible=1 untested=1
+publish: no model page: docs/assets/data/benchmark.json is missing or unreadable
+publish: no model page: docs/assets/data/benchmark.json is missing or unreadable
+publish: leak check unavailable
+DAILY FAIL publish: candidate construction failed
+: expected 1 to be 3 // Object.is equality
+PASS: N2 zero-run guard stop without a docs change: the job publishes nothing
+FAIL: N3 a full day: the push carries the other local commit: D19 exit codes: a full day must exit 0
+DAILY START 2026-12-08T04:05:10+07:00
+DAILY OPENCODE_HOME /tmp/pg-green/daily-publish-0dtLwb/repo/.tmp/opencode-host-daily-3711850
+DAILY CATCHUP local=2026-12-08 run_day=no board=0 due=16
+DAILY HEAVY /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh
+DAILY GO-GUARD weekly=10 monthly=10
+DAILY GO-GUARD weekly=10 monthly=10
+DAILY GO-GUARD weekly=10 monthly=10
+DAILY GO-GUARD weekly=10 monthly=10
+DAILY RUNNER exit=0
+DAILY RUNS 8
+DAILY END 2026-12-08T04:05:12+07:00
+OPENCODE_HOME CLEANUP stopped=0 path=/tmp/pg-green/daily-publish-0dtLwb/repo/.tmp/opencode-host-daily-3711850
+DAILY NOTIFY lending-desk-daily FAIL 2026-10-26 exit=1: publish: candidate construction failed log=reports/cron-daily.log
+
+DAILY_PICK date=2026-10-26 model=glm-5.2 reason=untested last_test=none candidates=1 eligible=1 untested=1
+publish: no model page: docs/assets/data/benchmark.json is missing or unreadable
+publish: no model page: docs/assets/data/benchmark.json is missing or unreadable
+publish: leak check unavailable
+DAILY FAIL publish: candidate construction failed
+: expected 1 to be +0 // Object.is equality
+FAIL: N4 origin/main moved: the push fails and the remote stays unchanged: D16 fast-forward push: a moved remote must fail the run
+DAILY START 2026-12-08T04:05:13+07:00
+DAILY OPENCODE_HOME /tmp/pg-green/daily-publish-mx0s4a/repo/.tmp/opencode-host-daily-3712492
+DAILY CATCHUP local=2026-12-08 run_day=no board=0 due=16
+DAILY HEAVY /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh
+DAILY GO-GUARD weekly=10 monthly=10
+DAILY GO-GUARD weekly=10 monthly=10
+DAILY GO-GUARD weekly=10 monthly=10
+DAILY GO-GUARD weekly=10 monthly=10
+DAILY RUNNER exit=0
+DAILY RUNS 8
+DAILY END 2026-12-08T04:05:15+07:00
+OPENCODE_HOME CLEANUP stopped=0 path=/tmp/pg-green/daily-publish-mx0s4a/repo/.tmp/opencode-host-daily-3712492
+DAILY NOTIFY lending-desk-daily FAIL 2026-10-26 exit=1: publish: candidate construction failed log=reports/cron-daily.log
+
+DAILY_PICK date=2026-10-26 model=glm-5.2 reason=untested last_test=none candidates=1 eligible=1 untested=1
+publish: no model page: docs/assets/data/benchmark.json is missing or unreadable
+publish: no model page: docs/assets/data/benchmark.json is missing or unreadable
+publish: leak check unavailable
+DAILY FAIL publish: candidate construction failed
+: expected [] to deeply equal [ Array(1) ]
+FAIL: N5 failed fetch: the push fails and the commit stays local: D16 fast-forward push: the docs commit must stay local: expected 'initial' to match /^Publish daily /
+PASS: N6 branch is not main: the job makes no commit and fails
+FAIL: N7 publish and skip notice: the sink holds one line per run: D17 notice to the PM: the full day must send one PUBLISH line: expected [ Array(1) ] to deeply equal [ Array(1) ]
+PASS: N8 early failure: the job sends one FAIL line to the PM
+FAIL: N9 failed notice: the job prints the failure and keeps its exit status: D17 notice to the PM: a failed send must not change the exit status: expected 1 to be 3 // Object.is equality
+PASS: N10 dry run: the job sends nothing
+PASS: N11 test safety: the job never starts openchamber under a test
+PASS: N12 lock held: the job sends one SKIP line and exits 3
+PASS: N13 no eligible model: the job sends one SKIP line and exits 3
+FAIL: N14 monthly 99.9: the day runs and exits 0: D18 monthly guard 100: a monthly value below 100 must not stop the day
+DAILY START 2026-12-08T04:05:28+07:00
+DAILY OPENCODE_HOME /tmp/pg-green/daily-publish-YFOdPQ/repo/.tmp/opencode-host-daily-3715395
+DAILY CATCHUP local=2026-12-08 run_day=no board=0 due=16
+DAILY HEAVY /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh
+DAILY GO-GUARD weekly=0 monthly=99.9
+DAILY GO-GUARD weekly=0 monthly=99.9
+DAILY GO-GUARD weekly=0 monthly=99.9
+DAILY GO-GUARD weekly=0 monthly=99.9
+DAILY RUNNER exit=0
+DAILY RUNS 8
+DAILY END 2026-12-08T04:05:30+07:00
+OPENCODE_HOME CLEANUP stopped=0 path=/tmp/pg-green/daily-publish-YFOdPQ/repo/.tmp/opencode-host-daily-3715395
+DAILY NOTIFY lending-desk-daily FAIL 2026-10-26 exit=1: publish: candidate construction failed log=reports/cron-daily.log
+
+DAILY_PICK date=2026-10-26 model=glm-5.2 reason=untested last_test=none candidates=1 eligible=1 untested=1
+publish: no model page: docs/assets/data/benchmark.json is missing or unreadable
+publish: no model page: docs/assets/data/benchmark.json is missing or unreadable
+publish: leak check unavailable
+DAILY FAIL publish: candidate construction failed
+: expected 1 to be +0 // Object.is equality
+PASS: N15 monthly 100: the day stops with the monthly reason
+PASS: N16 weekly 80.0001: the day still stops with the weekly reason
+=== Total: 16 checks (PASS=9, FAIL=7) ===
+
+ ❯ schedule-tests/daily-publish-notice.test.ts (16 tests | 7 failed) 28785ms
+   ❯ publish and notice (16)
+     × N1 zero-run guard stop: the job commits docs/ and pushes it 2142ms
+     ✓ N2 zero-run guard stop without a docs change: the job publishes nothing 2069ms
+     × N3 a full day: the push carries the other local commit 2529ms
+     × N4 origin/main moved: the push fails and the remote stays unchanged 2564ms
+     × N5 failed fetch: the push fails and the commit stays local 2368ms
+     ✓ N6 branch is not main: the job makes no commit and fails 2352ms
+     × N7 publish and skip notice: the sink holds one line per run 2481ms
+     ✓ N8 early failure: the job sends one FAIL line to the PM 600ms
+     × N9 failed notice: the job prints the failure and keeps its exit status 2094ms
+     ✓ N10 dry run: the job sends nothing 1311ms
+     ✓ N11 test safety: the job never starts openchamber under a test 602ms
+     ✓ N12 lock held: the job sends one SKIP line and exits 3 98ms
+     ✓ N13 no eligible model: the job sends one SKIP line and exits 3 1198ms
+     × N14 monthly 99.9: the day runs and exits 0 2431ms
+     ✓ N15 monthly 100: the day stops with the monthly reason 1986ms
+     ✓ N16 weekly 80.0001: the day still stops with the weekly reason 1957ms
+stdout | schedule-tests/daily-publish-label.test.ts > publish label from the run models > L1 a pinned catch-up day: the label names the run model, not the day record model
+=== L1 a pinned catch-up day: the label names the run model, not the day record model ===
+
+stdout | schedule-tests/daily-publish-label.test.ts > publish label from the run models > L2 a D27 day with two models: each publish names only the model of its own publish range
+=== L2 a D27 day with two models: each publish names only the model of its own publish range ===
+
+stdout | schedule-tests/daily-publish-label.test.ts > publish label from the run models > L3 a zero-run guard stop keeps the D15 message
+=== L3 a zero-run guard stop keeps the D15 message ===
+
+stdout | schedule-tests/daily-publish-label.test.ts > publish label from the run models > L4 a resume keeps the resume reason and the excluded body lines
+=== L4 a resume keeps the resume reason and the excluded body lines ===
+
+stdout | schedule-tests/daily-publish-label.test.ts > publish label from the run models > L5 a pinned publish on a record with published entries of other models names only the pinned model
+=== L5 a pinned publish on a record with published entries of other models names only the pinned model ===
+
+stdout | schedule-tests/daily-publish-label.test.ts
+FAIL: L1 a pinned catch-up day: the label names the run model, not the day record model: D19 exit codes: the pinned night must exit 0
+DAILY START 2026-12-08T04:05:35+07:00
+DAILY OPENCODE_HOME /tmp/opencode/daily-publish-label-VvEhDu/repo/.tmp/opencode-host-daily-3716363
+DAILY CATCHUP local=2026-11-16 run_day=no board=0 due=10
+DAILY HEAVY skipped: test
+DAILY GO-GUARD weekly=10 monthly=10
+DAILY GO-GUARD weekly=10 monthly=10
+DAILY GO-GUARD weekly=10 monthly=10
+DAILY GO-GUARD weekly=10 monthly=10
+DAILY RUNNER exit=0
+DAILY RUNS 4
+DAILY END 2026-12-08T04:05:36+07:00
+OPENCODE_HOME CLEANUP stopped=0 path=/tmp/opencode/daily-publish-label-VvEhDu/repo/.tmp/opencode-host-daily-3716363
+DAILY NOTIFY lending-desk-daily FAIL 2026-11-16 exit=1: publish: candidate construction failed log=reports/cron-daily.log model=pinned-run-model
+
+DAILY_PICK date=2026-11-16 model=pinned-run-model reason=untested last_test=none candidates=2 eligible=2 untested=1 new=yes
+publish: leak check unavailable
+DAILY FAIL publish: candidate construction failed
+: expected 1 to be +0 // Object.is equality
+FAIL: L2 a D27 day with two models: each publish names only the model of its own publish range: D27 catch-up loop: the catch-up night must exit 0
+DAILY START 2026-12-08T04:05:37+07:00
+DAILY OPENCODE_HOME /tmp/opencode/daily-publish-label-qhd5Rg/repo/.tmp/opencode-host-daily-3716819
+DAILY CATCHUP local=2026-11-16 run_day=no board=0 due=10
+DAILY HEAVY skipped: test
+DAILY GO-GUARD weekly=10 monthly=10
+DAILY GO-GUARD weekly=10 monthly=10
+DAILY GO-GUARD weekly=10 monthly=10
+DAILY GO-GUARD weekly=10 monthly=10
+DAILY RUNNER exit=0
+DAILY RUNS 4
+DAILY END 2026-12-08T04:05:38+07:00
+OPENCODE_HOME CLEANUP stopped=0 path=/tmp/opencode/daily-publish-label-qhd5Rg/repo/.tmp/opencode-host-daily-3716819
+DAILY NOTIFY lending-desk-daily FAIL 2026-11-16 exit=1: publish: candidate construction failed log=reports/cron-daily.log model=alpha-model
+
+DAILY_PICK date=2026-11-16 model=alpha-model reason=untested last_test=none candidates=2 eligible=2 untested=1 new=yes
+publish: leak check unavailable
+DAILY FAIL publish: candidate construction failed
+: expected 1 to be +0 // Object.is equality
+FAIL: L3 a zero-run guard stop keeps the D15 message: D19 exit codes: the guard stop must exit 3
+DAILY START 2026-12-08T04:05:39+07:00
+DAILY OPENCODE_HOME /tmp/opencode/daily-publish-label-GimYPP/repo/.tmp/opencode-host-daily-3717272
+DAILY CATCHUP local=2026-11-16 run_day=no board=1 due=10
+DAILY HEAVY skipped: test
+DAILY SKIP go-guard: weekly used 81 percent
+DAILY RUNNER exit=0
+DAILY RUNS 0
+DAILY END 2026-12-08T04:05:40+07:00
+OPENCODE_HOME CLEANUP stopped=0 path=/tmp/opencode/daily-publish-label-GimYPP/repo/.tmp/opencode-host-daily-3717272
+DAILY NOTIFY lending-desk-daily FAIL 2026-11-16 exit=1: publish: candidate construction failed log=reports/cron-daily.log model=guard-model
+
+DAILY_PICK date=2026-11-16 model=guard-model reason=untested last_test=none candidates=2 eligible=2 untested=1 new=yes
+publish: leak check unavailable
+DAILY FAIL publish: candidate construction failed
+: expected 1 to be 3 // Object.is equality
+FAIL: L4 a resume keeps the resume reason and the excluded body lines: D19 exit codes: the resumed night must exit 0
+DAILY START 2026-12-08T04:05:40+07:00
+DAILY OPENCODE_HOME /tmp/opencode/daily-publish-label-6sp3oB/repo/.tmp/opencode-host-daily-3717577
+DAILY CATCHUP local=2026-11-16 run_day=no board=0 due=10
+DAILY HEAVY skipped: test
+DAILY GO-GUARD weekly=10 monthly=10
+DAILY GO-GUARD weekly=10 monthly=10
+DAILY GO-GUARD weekly=10 monthly=10
+DAILY GO-GUARD weekly=10 monthly=10
+DAILY RUNNER exit=0
+DAILY RUNS 4
+DAILY END 2026-12-08T04:05:42+07:00
+OPENCODE_HOME CLEANUP stopped=0 path=/tmp/opencode/daily-publish-label-6sp3oB/repo/.tmp/opencode-host-daily-3717577
+DAILY NOTIFY lending-desk-daily FAIL 2026-11-16 exit=1: publish: candidate construction failed log=reports/cron-daily.log model=resume-model
+
+DAILY_PICK date=2026-11-16 model=resume-model reason=resume
+publish: leak check unavailable
+DAILY FAIL publish: candidate construction failed
+: expected 1 to be +0 // Object.is equality
+FAIL: L5 a pinned publish on a record with published entries of other models names only the pinned model: D19 exit codes: the pinned publish must exit 0
+DAILY START 2026-12-08T04:05:43+07:00
+DAILY OPENCODE_HOME /tmp/opencode/daily-publish-label-BkIWtx/repo/.tmp/opencode-host-daily-3718053
+DAILY CATCHUP local=2026-11-16 run_day=no board=0 due=10
+DAILY HEAVY skipped: test
+DAILY GO-GUARD weekly=10 monthly=10
+DAILY GO-GUARD weekly=10 monthly=10
+DAILY GO-GUARD weekly=10 monthly=10
+DAILY GO-GUARD weekly=10 monthly=10
+DAILY RUNNER exit=0
+DAILY RUNS 4
+DAILY END 2026-12-08T04:05:44+07:00
+OPENCODE_HOME CLEANUP stopped=0 path=/tmp/opencode/daily-publish-label-BkIWtx/repo/.tmp/opencode-host-daily-3718053
+DAILY NOTIFY lending-desk-daily FAIL 2026-11-16 exit=1: publish: candidate construction failed log=reports/cron-daily.log model=pinned-run-model
+
+DAILY_PICK date=2026-11-16 model=pinned-run-model reason=untested last_test=none candidates=2 eligible=2 untested=1 new=yes
+publish: leak check unavailable
+DAILY FAIL publish: candidate construction failed
+: expected 1 to be +0 // Object.is equality
+=== Total: 5 checks (PASS=0, FAIL=5) ===
+
+ ❯ schedule-tests/daily-publish-label.test.ts (5 tests | 5 failed) 9802ms
+   ❯ publish label from the run models (5)
+     × L1 a pinned catch-up day: the label names the run model, not the day record model 1968ms
+     × L2 a D27 day with two models: each publish names only the model of its own publish range 1909ms
+     × L3 a zero-run guard stop keeps the D15 message 1544ms
+     × L4 a resume keeps the resume reason and the excluded body lines 2469ms
+     × L5 a pinned publish on a record with published entries of other models names only the pinned model 1909ms
+ ❯ schedule-tests/opencode-host-isolation.test.ts (11 tests | 1 failed) 6072ms
+   ❯ the OpenCode host isolation of FR-7 (11)
+     ✓ keeps every daily job call out of the shared home 923ms
+     ✓ keeps every batch call out of the shared home 785ms
+     ✓ keeps every seed call out of the shared home 580ms
+     ✓ keeps every export call out of the shared home 602ms
+     ✓ keeps every check-window call out of the shared home 601ms
+     ✓ keeps every warn call out of the shared home 602ms
+     ✓ keeps every preflight call out of the shared home 600ms
+     ✓ keeps every scan-values call out of the shared home 615ms
+     × keeps every run call out of the shared home 11ms
+     ✓ reads the shared store once for two helper runs in one job folder 147ms
+     ✓ prints the cleanup line of the owner on stderr 603ms
+stdout | schedule-tests/daily-heavy-steps.test.ts > the D24 heavy steps > H1 the batch self-check and canary use the heavy seam
+=== H1 the batch self-check and canary use the heavy seam ===
+
+stdout | schedule-tests/daily-heavy-steps.test.ts > the D24 heavy steps > H2 the batch self-check failure names the heavy-run exit code
+=== H2 the batch self-check failure names the heavy-run exit code ===
+
+stdout | schedule-tests/daily-heavy-steps.test.ts > the D24 heavy steps > H3 the batch canary failure names the heavy-run exit code
+=== H3 the batch canary failure names the heavy-run exit code ===
+
+stdout | schedule-tests/daily-heavy-steps.test.ts > the D24 heavy steps > H4 the batch memory gate waits and then skips the candidate
+=== H4 the batch memory gate waits and then skips the candidate ===
+
+stdout | schedule-tests/daily-heavy-steps.test.ts > the D24 heavy steps > H5 each candidate grading step uses heavy-run and the agent step stays outside
+=== H5 each candidate grading step uses heavy-run and the agent step stays outside ===
+
+stdout | schedule-tests/daily-heavy-steps.test.ts > the D24 heavy steps > H6 a heavy grading failure keeps the grade exit code
+=== H6 a heavy grading failure keeps the grade exit code ===
+
+stdout | schedule-tests/daily-heavy-steps.test.ts > the D24 heavy steps > H7 light paths do not call heavy-run
+=== H7 light paths do not call heavy-run ===
+
+stdout | schedule-tests/daily-heavy-steps.test.ts
+PASS: H1 the batch self-check and canary use the heavy seam
+PASS: H2 the batch self-check failure names the heavy-run exit code
+PASS: H3 the batch canary failure names the heavy-run exit code
+PASS: H4 the batch memory gate waits and then skips the candidate
+FAIL: H5 each candidate grading step uses heavy-run and the agent step stays outside: the first grading step must pass
+
+/tmp/opencode/daily-heavy-steps-cXxXpH/repo/harness/run.sh: line 26: /tmp/opencode/daily-heavy-steps-cXxXpH/repo/harness/ark-provider.sh: No such file or directory
+: expected 1 to be +0 // Object.is equality
+FAIL: H6 a heavy grading failure keeps the grade exit code: a heavy grading failure must keep exit 124: expected 1 to be 124 // Object.is equality
+FAIL: H7 light paths do not call heavy-run: the light runner must pass
+
+/tmp/opencode/daily-heavy-steps-i3AD4N/repo/harness/run.sh: line 26: /tmp/opencode/daily-heavy-steps-i3AD4N/repo/harness/ark-provider.sh: No such file or directory
+: expected 1 to be +0 // Object.is equality
+=== Total: 7 checks (PASS=4, FAIL=3) ===
+
+ ❯ schedule-tests/daily-heavy-steps.test.ts (7 tests | 3 failed) 4798ms
+   ❯ the D24 heavy steps (7)
+     ✓ H1 the batch self-check and canary use the heavy seam 644ms
+     ✓ H2 the batch self-check failure names the heavy-run exit code 466ms
+     ✓ H3 the batch canary failure names the heavy-run exit code 556ms
+     ✓ H4 the batch memory gate waits and then skips the candidate 2549ms
+     × H5 each candidate grading step uses heavy-run and the agent step stays outside 19ms
+     × H6 a heavy grading failure keeps the grade exit code 8ms
+     × H7 light paths do not call heavy-run 553ms
+stdout | schedule-tests/daily-catchup.test.ts > nightly catch-up > C1 the timer and script header say every night
+=== C1 the timer and script header say every night ===
+
+stdout | schedule-tests/daily-catchup.test.ts > nightly catch-up > C2 a caught-up night with no list model gives the pinned skip
+=== C2 a caught-up night with no list model gives the pinned skip ===
+
+stdout | schedule-tests/daily-catchup.test.ts > nightly catch-up > C3 a Monday below the due count runs with the board flag
+=== C3 a Monday below the due count runs with the board flag ===
+
+stdout | schedule-tests/daily-catchup.test.ts > nightly catch-up > C4 a run day with no list model gives the pinned skip
+=== C4 a run day with no list model gives the pinned skip ===
+
+stdout | schedule-tests/daily-catchup.test.ts > nightly catch-up > C5 Wednesday always runs even when the board is caught up
+=== C5 Wednesday always runs even when the board is caught up ===
+
+stdout | schedule-tests/daily-catchup.test.ts > nightly catch-up > C6 Sunday always runs even when the board is caught up
+=== C6 Sunday always runs even when the board is caught up ===
+
+stdout | schedule-tests/daily-catchup.test.ts > nightly catch-up > C7 the due count follows the run days
+=== C7 the due count follows the run days ===
+
+stdout | schedule-tests/daily-catchup.test.ts > nightly catch-up > C8 a dry run with no list model prints the pinned skip and exits 0
+=== C8 a dry run with no list model prints the pinned skip and exits 0 ===
+
+stdout | schedule-tests/daily-catchup.test.ts > nightly catch-up > C9 the cron job exports the heavy path and memory floor to every batch
+=== C9 the cron job exports the heavy path and memory floor to every batch ===
+
+stdout | schedule-tests/daily-catchup.test.ts > nightly catch-up > C10 VITEST exports an empty heavy path and skips heavy-run
+=== C10 VITEST exports an empty heavy path and skips heavy-run ===
+
+stdout | schedule-tests/daily-catchup.test.ts > nightly catch-up > C11 a missing heavy-run script fails before the first batch
+=== C11 a missing heavy-run script fails before the first batch ===
+
+stdout | schedule-tests/daily-catchup.test.ts > nightly catch-up > C12 the publish notice carries the model, new flag, board, and due count
+=== C12 the publish notice carries the model, new flag, board, and due count ===
+
+stdout | schedule-tests/daily-catchup.test.ts > nightly catch-up > C13 the job refuses a picked model outside the high-use list
+=== C13 the job refuses a picked model outside the high-use list ===
+
+stdout | schedule-tests/daily-catchup.test.ts > nightly catch-up > C14 a night with no new high-use model skips with exit 3
+=== C14 a night with no new high-use model skips with exit 3 ===
+
+stdout | schedule-tests/daily-catchup.test.ts > nightly catch-up > C15 two new list models in one job run give two batch sets, two publish lines, and two notices
+=== C15 two new list models in one job run give two batch sets, two publish lines, and two notices ===
+
+stdout | schedule-tests/daily-catchup.test.ts > nightly catch-up > C16 the last-start seam stops the loop with the pinned line
+=== C16 the last-start seam stops the loop with the pinned line ===
+
+stdout | schedule-tests/daily-catchup.test.ts > nightly catch-up > C17 the max-models seam stops the loop with the pinned line
+=== C17 the max-models seam stops the loop with the pinned line ===
+
+stdout | schedule-tests/daily-catchup.test.ts > nightly catch-up > C18 the loop ends with the pinned caught-up line after the last model
+=== C18 the loop ends with the pinned caught-up line after the last model ===
+
+stdout | schedule-tests/daily-catchup.test.ts > nightly catch-up > C19 a model-level failure sends one FAIL notice and the loop goes on
+=== C19 a model-level failure sends one FAIL notice and the loop goes on ===
+
+stdout | schedule-tests/daily-catchup.test.ts > nightly catch-up > C20 a harness-level failure sends one FAIL notice and stops the loop
+=== C20 a harness-level failure sends one FAIL notice and stops the loop ===
+
+stdout | schedule-tests/daily-catchup.test.ts > nightly catch-up > C21 the due count does not stop the loop in catch-up
+=== C21 the due count does not stop the loop in catch-up ===
+
+stdout | schedule-tests/daily-catchup.test.ts
+PASS: C1 the timer and script header say every night
+PASS: C2 a caught-up night with no list model gives the pinned skip
+PASS: C3 a Monday below the due count runs with the board flag
+PASS: C4 a run day with no list model gives the pinned skip
+PASS: C5 Wednesday always runs even when the board is caught up
+PASS: C6 Sunday always runs even when the board is caught up
+PASS: C7 the due count follows the run days
+PASS: C8 a dry run with no list model prints the pinned skip and exits 0
+PASS: C9 the cron job exports the heavy path and memory floor to every batch
+PASS: C10 VITEST exports an empty heavy path and skips heavy-run
+PASS: C11 a missing heavy-run script fails before the first batch
+PASS: C12 the publish notice carries the model, new flag, board, and due count
+PASS: C13 the job refuses a picked model outside the high-use list
+PASS: C14 a night with no new high-use model skips with exit 3
+PASS: C15 two new list models in one job run give two batch sets, two publish lines, and two notices
+PASS: C16 the last-start seam stops the loop with the pinned line
+PASS: C17 the max-models seam stops the loop with the pinned line
+PASS: C18 the loop ends with the pinned caught-up line after the last model
+PASS: C19 a model-level failure sends one FAIL notice and the loop goes on
+PASS: C20 a harness-level failure sends one FAIL notice and stops the loop
+PASS: C21 the due count does not stop the loop in catch-up
+=== Total: 21 checks (PASS=21, FAIL=0) ===
+
+ ✓ schedule-tests/daily-catchup.test.ts (21 tests) 36375ms
+   ✓ nightly catch-up (21)
+     ✓ C2 a caught-up night with no list model gives the pinned skip 650ms
+     ✓ C3 a Monday below the due count runs with the board flag 1774ms
+     ✓ C4 a run day with no list model gives the pinned skip 639ms
+     ✓ C5 Wednesday always runs even when the board is caught up 1767ms
+     ✓ C6 Sunday always runs even when the board is caught up 1757ms
+     ✓ C7 the due count follows the run days 2595ms
+     ✓ C8 a dry run with no list model prints the pinned skip and exits 0 631ms
+     ✓ C9 the cron job exports the heavy path and memory floor to every batch 1763ms
+     ✓ C10 VITEST exports an empty heavy path and skips heavy-run 1776ms
+     ✓ C11 a missing heavy-run script fails before the first batch 721ms
+     ✓ C12 the publish notice carries the model, new flag, board, and due count 2649ms
+     ✓ C13 the job refuses a picked model outside the high-use list 728ms
+     ✓ C14 a night with no new high-use model skips with exit 3 659ms
+     ✓ C15 two new list models in one job run give two batch sets, two publish lines, and two notices 4184ms
+     ✓ C16 the last-start seam stops the loop with the pinned line 701ms
+     ✓ C17 the max-models seam stops the loop with the pinned line 1768ms
+     ✓ C18 the loop ends with the pinned caught-up line after the last model 2546ms
+     ✓ C19 a model-level failure sends one FAIL notice and the loop goes on 3380ms
+     ✓ C20 a harness-level failure sends one FAIL notice and stops the loop 1459ms
+     ✓ C21 the due count does not stop the loop in catch-up 4185ms
+ ✓ schedule-tests/daily-served-retry.test.ts (3 tests) 22623ms
+   ✓ the served-list retry of the daily job of FR-11 (3)
+     ✓ retries the served list once and reaches the dry-run plan 5920ms
+     ✓ fails the daily job after three served-list calls 10789ms
+     ✓ retries the served list after an empty list and reaches the dry-run plan 5913ms
+stdout | schedule-tests/daily-pick-retest.test.ts > daily pick retest > R1 an empty pick returns the oldest board entry with reason=retest
+=== R1 an empty pick returns the oldest board entry with reason=retest ===
+
+stdout | schedule-tests/daily-pick-retest.test.ts > daily pick retest > R2 the exclude list moves the retest pick to the next oldest entry
+=== R2 the exclude list moves the retest pick to the next oldest entry ===
+
+stdout | schedule-tests/daily-pick-retest.test.ts > daily pick retest > R3 the job accepts reason=retest at the high-use guard and still refuses any other reason
+=== R3 the job accepts reason=retest at the high-use guard and still refuses any other reason ===
+
+stdout | schedule-tests/daily-pick-retest.test.ts > daily pick retest > R4 a gone oldest entry is skipped for the next oldest entry
+=== R4 a gone oldest entry is skipped for the next oldest entry ===
+
+stdout | schedule-tests/daily-pick-retest.test.ts > daily pick retest > R4 an unservable oldest entry is skipped for the next oldest entry
+=== R4 an unservable oldest entry is skipped for the next oldest entry ===
+
+stdout | schedule-tests/daily-pick-retest.test.ts > daily pick retest > R4 an unpriced oldest entry is skipped for the next oldest entry
+=== R4 an unpriced oldest entry is skipped for the next oldest entry ===
+
+stdout | schedule-tests/daily-pick-retest.test.ts > daily pick retest > R4 a this-week oldest entry is skipped for the next oldest entry
+=== R4 a this-week oldest entry is skipped for the next oldest entry ===
+
+stdout | schedule-tests/daily-pick-retest.test.ts > daily pick retest > R5 a paid oldest entry is skipped for the next oldest free entry
+=== R5 a paid oldest entry is skipped for the next oldest free entry ===
+
+stdout | schedule-tests/daily-pick-retest.test.ts > daily pick retest > R6 an excluded-or-paid board keeps the exit-3 skip
+=== R6 an excluded-or-paid board keeps the exit-3 skip ===
+
+stdout | schedule-tests/daily-pick-retest.test.ts > daily pick retest > R7 an off-list current-week entry is skipped for the next oldest entry
+=== R7 an off-list current-week entry is skipped for the next oldest entry ===
+
+stdout | schedule-tests/daily-pick-retest.test.ts > daily pick retest > R8 empty rates are not free
+=== R8 empty rates are not free ===
+
+stdout | schedule-tests/daily-pick-retest.test.ts > daily pick retest > R8 a non-zero input rate is not free
+=== R8 a non-zero input rate is not free ===
+
+stdout | schedule-tests/daily-pick-retest.test.ts > daily pick retest > R8 a non-zero output rate is not free
+=== R8 a non-zero output rate is not free ===
+
+stdout | schedule-tests/daily-pick-retest.test.ts > daily pick retest > R8 a non-zero cacheRead rate is not free
+=== R8 a non-zero cacheRead rate is not free ===
+
+stdout | schedule-tests/daily-pick-retest.test.ts > daily pick retest > R8 a non-zero cacheWrite rate is not free
+=== R8 a non-zero cacheWrite rate is not free ===
+
+stdout | schedule-tests/daily-pick-retest.test.ts > daily pick retest > R8 a string rate is not free
+=== R8 a string rate is not free ===
+
+stdout | schedule-tests/daily-pick-retest.test.ts > daily pick retest > R8 a null rate is not free
+=== R8 a null rate is not free ===
+
+stdout | schedule-tests/daily-pick-retest.test.ts > daily pick retest > R8 an absent price record is not free
+=== R8 an absent price record is not free ===
+
+stdout | schedule-tests/daily-pick-retest.test.ts > daily pick retest > R8 a paid token tier is not free
+=== R8 a paid token tier is not free ===
+
+stdout | schedule-tests/daily-pick-retest.test.ts > daily pick retest > R8 four explicit zero rates with no tiers are free
+=== R8 four explicit zero rates with no tiers are free ===
+
+stdout | schedule-tests/daily-pick-retest.test.ts > daily pick retest > R9 a newer published run beats an older local run
+=== R9 a newer published run beats an older local run ===
+
+stdout | schedule-tests/daily-pick-retest.test.ts > daily pick retest > R9 an older local run does not override a newer published run
+=== R9 an older local run does not override a newer published run ===
+
+stdout | schedule-tests/daily-pick-retest.test.ts > daily pick retest > R9 a day record dates its run id in the merge
+=== R9 a day record dates its run id in the merge ===
+
+stdout | schedule-tests/daily-pick-retest.test.ts > daily pick retest > R9d a day record before the week Sunday rules its run id
+=== R9d a day record before the week Sunday rules its run id ===
+
+stdout | schedule-tests/daily-pick-retest.test.ts
+PASS: R1 an empty pick returns the oldest board entry with reason=retest
+PASS: R2 the exclude list moves the retest pick to the next oldest entry
+PASS: R3 the job accepts reason=retest at the high-use guard and still refuses any other reason
+PASS: R4 a gone oldest entry is skipped for the next oldest entry
+PASS: R4 an unservable oldest entry is skipped for the next oldest entry
+PASS: R4 an unpriced oldest entry is skipped for the next oldest entry
+PASS: R4 a this-week oldest entry is skipped for the next oldest entry
+PASS: R5 a paid oldest entry is skipped for the next oldest free entry
+PASS: R6 an excluded-or-paid board keeps the exit-3 skip
+PASS: R7 an off-list current-week entry is skipped for the next oldest entry
+PASS: R8 empty rates are not free
+PASS: R8 a non-zero input rate is not free
+PASS: R8 a non-zero output rate is not free
+PASS: R8 a non-zero cacheRead rate is not free
+PASS: R8 a non-zero cacheWrite rate is not free
+PASS: R8 a string rate is not free
+PASS: R8 a null rate is not free
+PASS: R8 an absent price record is not free
+PASS: R8 a paid token tier is not free
+PASS: R8 four explicit zero rates with no tiers are free
+PASS: R9 a newer published run beats an older local run
+PASS: R9 an older local run does not override a newer published run
+PASS: R9 a day record dates its run id in the merge
+PASS: R9d a day record before the week Sunday rules its run id
+=== Total: 24 checks (PASS=24, FAIL=0) ===
+
+ ✓ schedule-tests/daily-pick-retest.test.ts (24 tests) 17988ms
+   ✓ daily pick retest (24)
+     ✓ R1 an empty pick returns the oldest board entry with reason=retest 576ms
+     ✓ R2 the exclude list moves the retest pick to the next oldest entry 570ms
+     ✓ R3 the job accepts reason=retest at the high-use guard and still refuses any other reason 2464ms
+     ✓ R4 a gone oldest entry is skipped for the next oldest entry 567ms
+     ✓ R4 an unservable oldest entry is skipped for the next oldest entry 595ms
+     ✓ R4 an unpriced oldest entry is skipped for the next oldest entry 575ms
+     ✓ R4 a this-week oldest entry is skipped for the next oldest entry 575ms
+     ✓ R5 a paid oldest entry is skipped for the next oldest free entry 571ms
+     ✓ R6 an excluded-or-paid board keeps the exit-3 skip 577ms
+     ✓ R7 an off-list current-week entry is skipped for the next oldest entry 1731ms
+     ✓ R8 empty rates are not free 576ms
+     ✓ R8 a non-zero input rate is not free 572ms
+     ✓ R8 a non-zero output rate is not free 578ms
+     ✓ R8 a non-zero cacheRead rate is not free 573ms
+     ✓ R8 a non-zero cacheWrite rate is not free 583ms
+     ✓ R8 a string rate is not free 574ms
+     ✓ R8 a null rate is not free 569ms
+     ✓ R8 an absent price record is not free 572ms
+     ✓ R8 a paid token tier is not free 565ms
+     ✓ R8 four explicit zero rates with no tiers are free 575ms
+     ✓ R9 a newer published run beats an older local run 574ms
+     ✓ R9 an older local run does not override a newer published run 576ms
+     ✓ R9 a day record dates its run id in the merge 1149ms
+     ✓ R9d a day record before the week Sunday rules its run id 1148ms
+stdout | schedule-tests/daily-unit-gate.test.ts > daily unit start gate > U1 the D9 lock already gives one cron-daily.sh at a time for both unit names
+=== U1 the D9 lock already gives one cron-daily.sh at a time for both unit names ===
+
+stdout | schedule-tests/daily-unit-gate.test.ts > daily unit start gate > U2 a low MemAvailable value skips the day with the pinned line
+=== U2 a low MemAvailable value skips the day with the pinned line ===
+
+stdout | schedule-tests/daily-unit-gate.test.ts > daily unit start gate > U3 a MemAvailable value that recovers during the wait starts the job
+=== U3 a MemAvailable value that recovers during the wait starts the job ===
+
+stdout | schedule-tests/daily-unit-gate.test.ts > daily unit start gate > U4 a dry run with a low MemAvailable value prints the skip line and exits 0
+=== U4 a dry run with a low MemAvailable value prints the skip line and exits 0 ===
+
+stdout | schedule-tests/daily-unit-gate.test.ts > daily unit start gate > U5 a failed memory read fails the job with the pinned line
+=== U5 a failed memory read fails the job with the pinned line ===
+
+stdout | schedule-tests/daily-unit-gate.test.ts > daily unit start gate > U6 a MemAvailable value at the limit skips the day
+=== U6 a MemAvailable value at the limit skips the day ===
+
+stdout | schedule-tests/daily-unit-gate.test.ts
+PASS: U1 the D9 lock already gives one cron-daily.sh at a time for both unit names
+PASS: U2 a low MemAvailable value skips the day with the pinned line
+PASS: U3 a MemAvailable value that recovers during the wait starts the job
+PASS: U4 a dry run with a low MemAvailable value prints the skip line and exits 0
+PASS: U5 a failed memory read fails the job with the pinned line
+PASS: U6 a MemAvailable value at the limit skips the day
+=== Total: 6 checks (PASS=6, FAIL=0) ===
+
+ ✓ schedule-tests/daily-unit-gate.test.ts (6 tests) 11683ms
+   ✓ daily unit start gate (6)
+     ✓ U1 the D9 lock already gives one cron-daily.sh at a time for both unit names 569ms
+     ✓ U2 a low MemAvailable value skips the day with the pinned line 2076ms
+     ✓ U3 a MemAvailable value that recovers during the wait starts the job 4819ms
+     ✓ U4 a dry run with a low MemAvailable value prints the skip line and exits 0 2073ms
+     ✓ U6 a MemAvailable value at the limit skips the day 2079ms
+ ✓ schedule-tests/ingest.test.ts (26 tests) 8492ms
+   ✓ daily real-world ingest (26)
+     ✓ --no-commit writes the guide and leaves git HEAD unchanged 2034ms
+     ✓ --no-commit succeeds when every outcome row is skipped 2040ms
+     ✓ resolves every path when called by absolute path from an empty cwd 2080ms
+     ✓ refuses relative path overrides with a fixed diagnostic 417ms
+stdout | schedule-tests/daily-pick-board.test.ts > daily pick board order > P1 output without --board stays byte-for-byte unchanged
+=== P1 output without --board stays byte-for-byte unchanged ===
+
+stdout | schedule-tests/daily-pick-board.test.ts > daily pick board order > P2 the TypeScript picker selects the first new model in the list order
+=== P2 the TypeScript picker selects the first new model in the list order ===
+
+stdout | schedule-tests/daily-pick-board.test.ts > daily pick board order > P3 the Python oracle selects the first new model in the list order
+=== P3 the Python oracle selects the first new model in the list order ===
+
+stdout | schedule-tests/daily-pick-board.test.ts > daily pick board order > P4 the TypeScript and Python labeled lines stay equal
+=== P4 the TypeScript and Python labeled lines stay equal ===
+
+stdout | schedule-tests/daily-pick-board.test.ts > daily pick board order > P5 a model on the board is never picked
+=== P5 a model on the board is never picked ===
+
+stdout | schedule-tests/daily-pick-board.test.ts > daily pick board order > P6 no new model gives exit 3
+=== P6 no new model gives exit 3 ===
+
+stdout | schedule-tests/daily-pick-board.test.ts > daily pick board order > P7 a history model counts as new
+=== P7 a history model counts as new ===
+
+stdout | schedule-tests/daily-pick-board.test.ts > daily pick board order > Q1 a model at or under 10,000 requests is never picked
+=== Q1 a model at or under 10,000 requests is never picked ===
+
+stdout | schedule-tests/daily-pick-board.test.ts > daily pick board order > Q2 a superseded model with the highest count is never picked
+=== Q2 a superseded model with the highest count is never picked ===
+
+stdout | schedule-tests/daily-pick-board.test.ts > daily pick board order > Q3 the unlimited models come first
+=== Q3 the unlimited models come first ===
+
+stdout | schedule-tests/daily-pick-board.test.ts > daily pick board order > Q4 equal counts keep the page row order
+=== Q4 equal counts keep the page row order ===
+
+stdout | schedule-tests/daily-pick-board.test.ts > daily pick board order > Q5 kimi-k2.7-code and hy4-preview are never picked
+=== Q5 kimi-k2.7-code and hy4-preview are never picked ===
+
+stdout | schedule-tests/daily-pick-board.test.ts > daily pick board order > Q6 the exclude flag keeps the tried models out
+=== Q6 the exclude flag keeps the tried models out ===
+
+stdout | schedule-tests/daily-pick-board.test.ts
+PASS: P1 output without --board stays byte-for-byte unchanged
+PASS: P2 the TypeScript picker selects the first new model in the list order
+PASS: P3 the Python oracle selects the first new model in the list order
+PASS: P4 the TypeScript and Python labeled lines stay equal
+PASS: P5 a model on the board is never picked
+PASS: P6 no new model gives exit 3
+PASS: P7 a history model counts as new
+PASS: Q1 a model at or under 10,000 requests is never picked
+PASS: Q2 a superseded model with the highest count is never picked
+PASS: Q3 the unlimited models come first
+PASS: Q4 equal counts keep the page row order
+PASS: Q5 kimi-k2.7-code and hy4-preview are never picked
+PASS: Q6 the exclude flag keeps the tried models out
+=== Total: 13 checks (PASS=13, FAIL=0) ===
+
+ ✓ schedule-tests/daily-pick-board.test.ts (13 tests) 7114ms
+   ✓ daily pick board order (13)
+     ✓ P1 output without --board stays byte-for-byte unchanged 597ms
+     ✓ P2 the TypeScript picker selects the first new model in the list order 586ms
+     ✓ P4 the TypeScript and Python labeled lines stay equal 593ms
+     ✓ P5 a model on the board is never picked 592ms
+     ✓ P6 no new model gives exit 3 585ms
+     ✓ P7 a history model counts as new 592ms
+     ✓ Q1 a model at or under 10,000 requests is never picked 588ms
+     ✓ Q2 a superseded model with the highest count is never picked 593ms
+     ✓ Q3 the unlimited models come first 598ms
+     ✓ Q4 equal counts keep the page row order 592ms
+     ✓ Q5 kimi-k2.7-code and hy4-preview are never picked 589ms
+     ✓ Q6 the exclude flag keeps the tried models out 586ms
+ ✓ schedule-tests/daily-schedule-green.test.ts (4 tests) 6484ms
+   ✓ daily schedule Green regressions (4)
+     ✓ stops with read failed when the quota compare process fails 1920ms
+     ✓ runs D12 steps 5 to 9 after a stop before batch 2 2230ms
+     ✓ passes one self-check marker to all four batches 2330ms
+ ✓ schedule-tests/opencode-host-trap.test.ts (4 tests) 4543ms
+   ✓ the trap of the OpenCode job of FR-8 (4)
+     ✓ stops the marked child on a normal exit 935ms
+     ✓ stops the marked child on a SIGTERM 865ms
+     ✓ stops the marked child of a dead owner in the sweep 1368ms
+     ✓ keeps a new job folder that has no owner pid 1374ms
+ ✓ schedule-tests/credential-seed-backoff.test.ts (4 tests) 2491ms
+   ✓ the seed back-off of FR-12 (4)
+     ✓ retries three failed exports and seeds on the fourth call 651ms
+     ✓ fails after five calls when every export exits 1 with no stderr 638ms
+     ✓ reports timeout for a 124 exit and seeds on the next call 602ms
+     ✓ reports exit 1 for a good print with a non-zero exit and does not leak 599ms
+stdout | schedule-tests/notice-seam-guard.test.ts > notice seam guard > G1 no test file starts the daily job without the notice seam
+=== G1 no test file starts the daily job without the notice seam ===
+
+stdout | schedule-tests/notice-seam-guard.test.ts > notice seam guard > G2 an agent shell sends nothing: the job skips the notice
+=== G2 an agent shell sends nothing: the job skips the notice ===
+
+stdout | schedule-tests/notice-seam-guard.test.ts > notice seam guard > G3 the timer unit sends the real line
+=== G3 the timer unit sends the real line ===
+
+stdout | schedule-tests/notice-seam-guard.test.ts > notice seam guard > G4 the live flag sends a HAND line
+=== G4 the live flag sends a HAND line ===
+
+stdout | schedule-tests/notice-seam-guard.test.ts > notice seam guard > G5 a test sends nothing under VITEST
+=== G5 a test sends nothing under VITEST ===
+
+stdout | schedule-tests/notice-seam-guard.test.ts
+PASS: G1 no test file starts the daily job without the notice seam
+PASS: G2 an agent shell sends nothing: the job skips the notice
+PASS: G3 the timer unit sends the real line
+PASS: G4 the live flag sends a HAND line
+PASS: G5 a test sends nothing under VITEST
+=== Total: 5 checks (PASS=5, FAIL=0) ===
+
+ ✓ schedule-tests/notice-seam-guard.test.ts (5 tests) 2225ms
+   ✓ notice seam guard (5)
+     ✓ G2 an agent shell sends nothing: the job skips the notice 541ms
+     ✓ G3 the timer unit sends the real line 572ms
+     ✓ G4 the live flag sends a HAND line 569ms
+     ✓ G5 a test sends nothing under VITEST 535ms
+ ✓ schedule-tests/daily-selfcheck-default.test.ts (2 tests) 2100ms
+   ✓ the self-check of the daily job of FR-9 (2)
+     ✓ gives each batch the logic self-check when the caller sets no value 1053ms
+     ✓ keeps the self-check of an explicit caller value 1045ms
+ ✓ schedule-tests/credential-seed-classes.test.ts (3 tests) 1729ms
+   ✓ the seed failure classes of FR-12 (3)
+     ✓ retries a no-JSON export that exits 0 and seeds on the second call 627ms
+     ✓ fails closed after one call when two active Console connections exist 552ms
+     ✓ fails closed after one call when no active Console connection exists 547ms
+stdout | schedule-tests/publish-allow-list.test.ts > publish allow-list > A1 the allow check accepts the bugfix data and a new model page
+=== A1 the allow check accepts the bugfix data and a new model page ===
+
+stdout | schedule-tests/publish-allow-list.test.ts > publish allow-list > A2 the allow check rejects a path outside the site (guard)
+=== A2 the allow check rejects a path outside the site (guard) ===
+
+stdout | schedule-tests/publish-allow-list.test.ts > publish allow-list > A3 the allow check rejects a model page in a sub folder
+=== A3 the allow check rejects a model page in a sub folder ===
+
+stdout | schedule-tests/publish-allow-list.test.ts > publish allow-list > A4 the allow check rejects a model file that is not a page
+=== A4 the allow check rejects a model file that is not a page ===
+
+stdout | schedule-tests/publish-allow-list.test.ts > publish allow-list > A5 the allow check rejects a model page with an empty model id
+=== A5 the allow check rejects a model page with an empty model id ===
+
+stdout | schedule-tests/publish-allow-list.test.ts > publish allow-list > A6 the allow check rejects a path with a parent step
+=== A6 the allow check rejects a path with a parent step ===
+
+stdout | schedule-tests/publish-allow-list.test.ts > publish allow-list > A7 the allow check rejects a site page outside the allow-list (guard)
+=== A7 the allow check rejects a site page outside the allow-list (guard) ===
+
+stdout | schedule-tests/publish-allow-list.test.ts > publish allow-list > B1 the publish path set holds the bugfix data and the model pages, and drops the ingest paths
+=== B1 the publish path set holds the bugfix data and the model pages, and drops the ingest paths ===
+
+stdout | schedule-tests/publish-allow-list.test.ts > publish allow-list > B2 the publish path set holds the ingest paths when the ingest publishes
+=== B2 the publish path set holds the ingest paths when the ingest publishes ===
+
+stdout | schedule-tests/publish-allow-list.test.ts > publish allow-list > C1 a commit built from the publish path set of a new board model passes the allow check
+=== C1 a commit built from the publish path set of a new board model passes the allow check ===
+
+stdout | schedule-tests/publish-allow-list.test.ts > publish allow-list > D1 the static model index is absent from the publish path set
+=== D1 the static model index is absent from the publish path set ===
+
+stdout | schedule-tests/publish-allow-list.test.ts > publish allow-list > D2 the allow check rejects the static model index
+=== D2 the allow check rejects the static model index ===
+
+stdout | schedule-tests/publish-allow-list.test.ts > publish allow-list > D3 a stale model page is absent from the publish path set
+=== D3 a stale model page is absent from the publish path set ===
+
+stdout | schedule-tests/publish-allow-list.test.ts > publish allow-list > D4 a model page that only the remote has leaves the path set build and the allow check working
+=== D4 a model page that only the remote has leaves the path set build and the allow check working ===
+
+stdout | schedule-tests/publish-allow-list.test.ts > publish allow-list > D5 the allow check rejects a model page with a hidden name
+=== D5 the allow check rejects a model page with a hidden name ===
+
+stdout | schedule-tests/publish-allow-list.test.ts > publish allow-list > D6 the publish path set holds the page of a new board model and the page of a history model
+=== D6 the publish path set holds the page of a new board model and the page of a history model ===
+
+stdout | schedule-tests/publish-allow-list.test.ts
+PASS: A1 the allow check accepts the bugfix data and a new model page
+PASS: A2 the allow check rejects a path outside the site (guard)
+PASS: A3 the allow check rejects a model page in a sub folder
+PASS: A4 the allow check rejects a model file that is not a page
+PASS: A5 the allow check rejects a model page with an empty model id
+PASS: A6 the allow check rejects a path with a parent step
+PASS: A7 the allow check rejects a site page outside the allow-list (guard)
+PASS: B1 the publish path set holds the bugfix data and the model pages, and drops the ingest paths
+PASS: B2 the publish path set holds the ingest paths when the ingest publishes
+PASS: C1 a commit built from the publish path set of a new board model passes the allow check
+PASS: D1 the static model index is absent from the publish path set
+PASS: D2 the allow check rejects the static model index
+PASS: D3 a stale model page is absent from the publish path set
+PASS: D4 a model page that only the remote has leaves the path set build and the allow check working
+PASS: D5 the allow check rejects a model page with a hidden name
+PASS: D6 the publish path set holds the page of a new board model and the page of a history model
+=== Total: 16 checks (PASS=16, FAIL=0) ===
+
+ ✓ schedule-tests/publish-allow-list.test.ts (16 tests) 1256ms
+stdout | schedule-tests/daily-pick-board-filter.test.ts > daily pick board filter > F1 the picker never picks a free requests_unlimited model with high_usage=false and batch=false
+=== F1 the picker never picks a free requests_unlimited model with high_usage=false and batch=false ===
+
+stdout | schedule-tests/daily-pick-board-filter.test.ts > daily pick board filter > F2 shared rule: every model the picker can return for the real go-pricing.json is in batch_models of export-site-data.py
+=== F2 shared rule: every model the picker can return for the real go-pricing.json is in batch_models of export-site-data.py ===
+
+stdout | schedule-tests/daily-pick-board-filter.test.ts
+PASS: F1 the picker never picks a free requests_unlimited model with high_usage=false and batch=false
+PASS: F2 shared rule: every model the picker can return for the real go-pricing.json is in batch_models of export-site-data.py
+=== Total: 2 checks (PASS=2, FAIL=0) ===
+
+ ✓ schedule-tests/daily-pick-board-filter.test.ts (2 tests) 1188ms
+   ✓ daily pick board filter (2)
+     ✓ F1 the picker never picks a free requests_unlimited model with high_usage=false and batch=false 580ms
+     ✓ F2 shared rule: every model the picker can return for the real go-pricing.json is in batch_models of export-site-data.py 605ms
+ ✓ schedule-tests/rescore-guard.test.ts (3 tests) 469ms
+ ✓ schedule-tests/opencode-host-quiet-environ.test.ts (2 tests) 370ms
+   ✓ the quiet environ read of FR-14 (2)
+     ✓ reads the real proc table with no environ text on stderr 360ms
+ ✓ schedule-tests/grader-browser-record.test.ts (4 tests) 220ms
+stdout | schedule-tests/go-pick-list.test.ts > go pick list > computes the D26 on-list set from the real table
+=== G1 the on-list set equals the 16 models in EV32 order ===
+=== G2 the superseded and under-limit models are off the list ===
+=== G3 the oracle picks the first high-use batch model off the board, never beam-free ===
+
+stdout | schedule-tests/go-pick-list.test.ts
+PASS: G1 the on-list set equals the 16 models in EV32 order
+PASS: G2 the superseded and under-limit models are off the list
+PASS: G3 the oracle picks the first high-use batch model off the board, never beam-free
+=== Total: 3 checks (PASS=3, FAIL=0) ===
+
+ ✓ schedule-tests/go-pick-list.test.ts (1 test) 28ms
+ ✓ schedule-tests/catalog-fetch-retry.test.ts (5 tests) 14ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 19 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  schedule-tests/daily-heavy-steps.test.ts > the D24 heavy steps > H5 each candidate grading step uses heavy-run and the agent step stays outside
+AssertionError: the first grading step must pass
+
+/tmp/opencode/daily-heavy-steps-cXxXpH/repo/harness/run.sh: line 26: /tmp/opencode/daily-heavy-steps-cXxXpH/repo/harness/ark-provider.sh: No such file or directory
+: expected 1 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 1
+
+ ❯ schedule-tests/daily-heavy-steps.test.ts:360:96
+    358|     const first = runRunner(f, `a-${MODEL}-${WEEK}-r1`, { BENCH_HEAVY:…
+    359|     const second = runRunner(f, `b-${MODEL}-${WEEK}-r1`, { BENCH_HEAVY…
+    360|     expect(first.status, `the first grading step must pass\n${first.st…
+       |                                                                                                ^
+    361|     expect(second.status, `the second grading step must pass\n${second…
+    362|     const calls = heavyCalls(f);
+ ❯ schedule-tests/daily-heavy-steps.test.ts:42:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/19]⎯
+
+ FAIL  schedule-tests/daily-heavy-steps.test.ts > the D24 heavy steps > H6 a heavy grading failure keeps the grade exit code
+AssertionError: a heavy grading failure must keep exit 124: expected 1 to be 124 // Object.is equality
+
+- Expected
++ Received
+
+- 124
++ 1
+
+ ❯ schedule-tests/daily-heavy-steps.test.ts:381:73
+    379|       BENCH_HEAVY: f.heavy, HEAVY_FAIL_MATCH: "grade.sh", HEAVY_FAIL_C…
+    380|     });
+    381|     expect(result.status, "a heavy grading failure must keep exit 124"…
+       |                                                                         ^
+    382|     expect(heavyCalls(f), "the grading step must use heavy-run").toHav…
+    383|   });
+ ❯ schedule-tests/daily-heavy-steps.test.ts:42:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/19]⎯
+
+ FAIL  schedule-tests/daily-heavy-steps.test.ts > the D24 heavy steps > H7 light paths do not call heavy-run
+AssertionError: the light runner must pass
+
+/tmp/opencode/daily-heavy-steps-i3AD4N/repo/harness/run.sh: line 26: /tmp/opencode/daily-heavy-steps-i3AD4N/repo/harness/ark-provider.sh: No such file or directory
+: expected 1 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 1
+
+ ❯ schedule-tests/daily-heavy-steps.test.ts:399:93
+    397|     chmodSync(runnerPath, 0o755);
+    398|     const runner = runRunner(f, `a-${MODEL}-${WEEK}-r1`);
+    399|     expect(runner.status, `the light runner must pass\n${runner.stdout…
+       |                                                                                             ^
+    400|     expect(heavyCalls(f), "the light runner must not call heavy-run").…
+    401|   });
+ ❯ schedule-tests/daily-heavy-steps.test.ts:42:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/19]⎯
+
+ FAIL  schedule-tests/daily-publish-label.test.ts > publish label from the run models > L1 a pinned catch-up day: the label names the run model, not the day record model
+AssertionError: D19 exit codes: the pinned night must exit 0
+DAILY START 2026-12-08T04:05:35+07:00
+DAILY OPENCODE_HOME /tmp/opencode/daily-publish-label-VvEhDu/repo/.tmp/opencode-host-daily-3716363
+DAILY CATCHUP local=2026-11-16 run_day=no board=0 due=10
+DAILY HEAVY skipped: test
+DAILY GO-GUARD weekly=10 monthly=10
+DAILY GO-GUARD weekly=10 monthly=10
+DAILY GO-GUARD weekly=10 monthly=10
+DAILY GO-GUARD weekly=10 monthly=10
+DAILY RUNNER exit=0
+DAILY RUNS 4
+DAILY END 2026-12-08T04:05:36+07:00
+OPENCODE_HOME CLEANUP stopped=0 path=/tmp/opencode/daily-publish-label-VvEhDu/repo/.tmp/opencode-host-daily-3716363
+DAILY NOTIFY lending-desk-daily FAIL 2026-11-16 exit=1: publish: candidate construction failed log=reports/cron-daily.log model=pinned-run-model
+
+DAILY_PICK date=2026-11-16 model=pinned-run-model reason=untested last_test=none candidates=2 eligible=2 untested=1 new=yes
+publish: leak check unavailable
+DAILY FAIL publish: candidate construction failed
+: expected 1 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 1
+
+ ❯ schedule-tests/daily-publish-label.test.ts:315:88
+    313|     writeFileSync(f.queue, `${PINNED}\n`);
+    314|     const r = runJob(f, { env: { SELECTOR_QUEUE: f.queue } });
+    315|     expect(r.status, `${D19}: the pinned night must exit 0\n${r.stdout…
+       |                                                                                        ^
+    316|     const subjects = publishSubjects(f);
+    317|     expect(subjects.length, `${D10}: the pinned night must make one pu…
+ ❯ schedule-tests/daily-publish-label.test.ts:66:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/19]⎯
+
+ FAIL  schedule-tests/daily-publish-label.test.ts > publish label from the run models > L2 a D27 day with two models: each publish names only the model of its own publish range
+AssertionError: D27 catch-up loop: the catch-up night must exit 0
+DAILY START 2026-12-08T04:05:37+07:00
+DAILY OPENCODE_HOME /tmp/opencode/daily-publish-label-qhd5Rg/repo/.tmp/opencode-host-daily-3716819
+DAILY CATCHUP local=2026-11-16 run_day=no board=0 due=10
+DAILY HEAVY skipped: test
+DAILY GO-GUARD weekly=10 monthly=10
+DAILY GO-GUARD weekly=10 monthly=10
+DAILY GO-GUARD weekly=10 monthly=10
+DAILY GO-GUARD weekly=10 monthly=10
+DAILY RUNNER exit=0
+DAILY RUNS 4
+DAILY END 2026-12-08T04:05:38+07:00
+OPENCODE_HOME CLEANUP stopped=0 path=/tmp/opencode/daily-publish-label-qhd5Rg/repo/.tmp/opencode-host-daily-3716819
+DAILY NOTIFY lending-desk-daily FAIL 2026-11-16 exit=1: publish: candidate construction failed log=reports/cron-daily.log model=alpha-model
+
+DAILY_PICK date=2026-11-16 model=alpha-model reason=untested last_test=none candidates=2 eligible=2 untested=1 new=yes
+publish: leak check unavailable
+DAILY FAIL publish: candidate construction failed
+: expected 1 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 1
+
+ ❯ schedule-tests/daily-publish-label.test.ts:330:90
+    328|     writeFileSync(f.queue, `${ALPHA}\n${BETA}\n`);
+    329|     const r = runJob(f, { env: { SELECTOR_QUEUE: f.queue } });
+    330|     expect(r.status, `${D27}: the catch-up night must exit 0\n${r.stdo…
+       |                                                                                          ^
+    331|     expect(lines(r, "DAILY PUBLISH ").length, `${D27}: each model must…
+    332|     const subjects = publishSubjects(f);
+ ❯ schedule-tests/daily-publish-label.test.ts:66:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/19]⎯
+
+ FAIL  schedule-tests/daily-publish-label.test.ts > publish label from the run models > L3 a zero-run guard stop keeps the D15 message
+AssertionError: D19 exit codes: the guard stop must exit 3
+DAILY START 2026-12-08T04:05:39+07:00
+DAILY OPENCODE_HOME /tmp/opencode/daily-publish-label-GimYPP/repo/.tmp/opencode-host-daily-3717272
+DAILY CATCHUP local=2026-11-16 run_day=no board=1 due=10
+DAILY HEAVY skipped: test
+DAILY SKIP go-guard: weekly used 81 percent
+DAILY RUNNER exit=0
+DAILY RUNS 0
+DAILY END 2026-12-08T04:05:40+07:00
+OPENCODE_HOME CLEANUP stopped=0 path=/tmp/opencode/daily-publish-label-GimYPP/repo/.tmp/opencode-host-daily-3717272
+DAILY NOTIFY lending-desk-daily FAIL 2026-11-16 exit=1: publish: candidate construction failed log=reports/cron-daily.log model=guard-model
+
+DAILY_PICK date=2026-11-16 model=guard-model reason=untested last_test=none candidates=2 eligible=2 untested=1 new=yes
+publish: leak check unavailable
+DAILY FAIL publish: candidate construction failed
+: expected 1 to be 3 // Object.is equality
+
+- Expected
++ Received
+
+- 3
++ 1
+
+ ❯ schedule-tests/daily-publish-label.test.ts:355:86
+    353|     }, null, 2) + "\n");
+    354|     const r = runJob(f, { env: { SELECTOR_QUEUE: f.queue } });
+    355|     expect(r.status, `${D19}: the guard stop must exit 3\n${r.stdout}\…
+       |                                                                                      ^
+    356|     expect(lines(r, "DAILY SKIP go-guard:"), `${D15}: the job must pri…
+    357|       .toEqual(["DAILY SKIP go-guard: weekly used 81 percent"]);
+ ❯ schedule-tests/daily-publish-label.test.ts:66:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/19]⎯
+
+ FAIL  schedule-tests/daily-publish-label.test.ts > publish label from the run models > L4 a resume keeps the resume reason and the excluded body lines
+AssertionError: D19 exit codes: the resumed night must exit 0
+DAILY START 2026-12-08T04:05:40+07:00
+DAILY OPENCODE_HOME /tmp/opencode/daily-publish-label-6sp3oB/repo/.tmp/opencode-host-daily-3717577
+DAILY CATCHUP local=2026-11-16 run_day=no board=0 due=10
+DAILY HEAVY skipped: test
+DAILY GO-GUARD weekly=10 monthly=10
+DAILY GO-GUARD weekly=10 monthly=10
+DAILY GO-GUARD weekly=10 monthly=10
+DAILY GO-GUARD weekly=10 monthly=10
+DAILY RUNNER exit=0
+DAILY RUNS 4
+DAILY END 2026-12-08T04:05:42+07:00
+OPENCODE_HOME CLEANUP stopped=0 path=/tmp/opencode/daily-publish-label-6sp3oB/repo/.tmp/opencode-host-daily-3717577
+DAILY NOTIFY lending-desk-daily FAIL 2026-11-16 exit=1: publish: candidate construction failed log=reports/cron-daily.log model=resume-model
+
+DAILY_PICK date=2026-11-16 model=resume-model reason=resume
+publish: leak check unavailable
+DAILY FAIL publish: candidate construction failed
+: expected 1 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 1
+
+ ❯ schedule-tests/daily-publish-label.test.ts:374:89
+    372|     writeFileSync(f.served, `opencode-go/${RESUME}\n`);
+    373|     const r = runJob(f, { env: { BENCH_DAILY_SELECT: "" } });
+    374|     expect(r.status, `${D19}: the resumed night must exit 0\n${r.stdou…
+       |                                                                                         ^
+    375|     const subjects = publishSubjects(f);
+    376|     expect(subjects.length, `${D10}: the resumed night must publish on…
+ ❯ schedule-tests/daily-publish-label.test.ts:66:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/19]⎯
+
+ FAIL  schedule-tests/daily-publish-label.test.ts > publish label from the run models > L5 a pinned publish on a record with published entries of other models names only the pinned model
+AssertionError: D19 exit codes: the pinned publish must exit 0
+DAILY START 2026-12-08T04:05:43+07:00
+DAILY OPENCODE_HOME /tmp/opencode/daily-publish-label-BkIWtx/repo/.tmp/opencode-host-daily-3718053
+DAILY CATCHUP local=2026-11-16 run_day=no board=0 due=10
+DAILY HEAVY skipped: test
+DAILY GO-GUARD weekly=10 monthly=10
+DAILY GO-GUARD weekly=10 monthly=10
+DAILY GO-GUARD weekly=10 monthly=10
+DAILY GO-GUARD weekly=10 monthly=10
+DAILY RUNNER exit=0
+DAILY RUNS 4
+DAILY END 2026-12-08T04:05:44+07:00
+OPENCODE_HOME CLEANUP stopped=0 path=/tmp/opencode/daily-publish-label-BkIWtx/repo/.tmp/opencode-host-daily-3718053
+DAILY NOTIFY lending-desk-daily FAIL 2026-11-16 exit=1: publish: candidate construction failed log=reports/cron-daily.log model=pinned-run-model
+
+DAILY_PICK date=2026-11-16 model=pinned-run-model reason=untested last_test=none candidates=2 eligible=2 untested=1 new=yes
+publish: leak check unavailable
+DAILY FAIL publish: candidate construction failed
+: expected 1 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 1
+
+ ❯ schedule-tests/daily-publish-label.test.ts:410:90
+    408|     writeFileSync(f.queue, `${PINNED}\n`);
+    409|     const r = runJob(f, { env: { SELECTOR_QUEUE: f.queue } });
+    410|     expect(r.status, `${D19}: the pinned publish must exit 0\n${r.stdo…
+       |                                                                                          ^
+    411|     const subjects = publishSubjects(f);
+    412|     expect(subjects.length, `${D10}: the pinned night must make one pu…
+ ❯ schedule-tests/daily-publish-label.test.ts:66:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/19]⎯
+
+ FAIL  schedule-tests/daily-publish-notice.test.ts > publish and notice > N1 zero-run guard stop: the job commits docs/ and pushes it
+AssertionError: D19 exit codes: the guard stop must exit 3
+DAILY START 2026-12-08T04:05:06+07:00
+DAILY OPENCODE_HOME /tmp/pg-green/daily-publish-YRw6go/repo/.tmp/opencode-host-daily-3710919
+DAILY CATCHUP local=2026-12-08 run_day=no board=0 due=16
+DAILY HEAVY /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh
+DAILY SKIP go-guard: weekly used 81 percent
+DAILY RUNNER exit=0
+DAILY RUNS 0
+DAILY END 2026-12-08T04:05:08+07:00
+OPENCODE_HOME CLEANUP stopped=0 path=/tmp/pg-green/daily-publish-YRw6go/repo/.tmp/opencode-host-daily-3710919
+DAILY NOTIFY lending-desk-daily FAIL 2026-10-26 exit=1: publish: candidate construction failed log=reports/cron-daily.log
+
+DAILY_PICK date=2026-10-26 model=glm-5.2 reason=untested last_test=none candidates=1 eligible=1 untested=1
+publish: no model page: docs/assets/data/benchmark.json is missing or unreadable
+publish: no model page: docs/assets/data/benchmark.json is missing or unreadable
+publish: leak check unavailable
+DAILY FAIL publish: candidate construction failed
+: expected 1 to be 3 // Object.is equality
+
+- Expected
++ Received
+
+- 3
++ 1
+
+ ❯ schedule-tests/daily-publish-notice.test.ts:232:86
+    230|     plantDocs(f);
+    231|     const r = runJob(f);
+    232|     expect(r.status, `${D19}: the guard stop must exit 3\n${r.stdout}\…
+       |                                                                                      ^
+    233|     expect(lines(r, "DAILY SKIP go-guard:"), `${D15}: the job must pri…
+    234|     expect(lines(r, "DAILY RUNS "), `${D15}: the guard stop made no ru…
+ ❯ schedule-tests/daily-publish-notice.test.ts:44:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/19]⎯
+
+ FAIL  schedule-tests/daily-publish-notice.test.ts > publish and notice > N3 a full day: the push carries the other local commit
+AssertionError: D19 exit codes: a full day must exit 0
+DAILY START 2026-12-08T04:05:10+07:00
+DAILY OPENCODE_HOME /tmp/pg-green/daily-publish-0dtLwb/repo/.tmp/opencode-host-daily-3711850
+DAILY CATCHUP local=2026-12-08 run_day=no board=0 due=16
+DAILY HEAVY /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh
+DAILY GO-GUARD weekly=10 monthly=10
+DAILY GO-GUARD weekly=10 monthly=10
+DAILY GO-GUARD weekly=10 monthly=10
+DAILY GO-GUARD weekly=10 monthly=10
+DAILY RUNNER exit=0
+DAILY RUNS 8
+DAILY END 2026-12-08T04:05:12+07:00
+OPENCODE_HOME CLEANUP stopped=0 path=/tmp/pg-green/daily-publish-0dtLwb/repo/.tmp/opencode-host-daily-3711850
+DAILY NOTIFY lending-desk-daily FAIL 2026-10-26 exit=1: publish: candidate construction failed log=reports/cron-daily.log
+
+DAILY_PICK date=2026-10-26 model=glm-5.2 reason=untested last_test=none candidates=1 eligible=1 untested=1
+publish: no model page: docs/assets/data/benchmark.json is missing or unreadable
+publish: no model page: docs/assets/data/benchmark.json is missing or unreadable
+publish: leak check unavailable
+DAILY FAIL publish: candidate construction failed
+: expected 1 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 1
+
+ ❯ schedule-tests/daily-publish-notice.test.ts:266:82
+    264|     const other = otherCommit(f);
+    265|     const r = runJob(f);
+    266|     expect(r.status, `${D19}: a full day must exit 0\n${r.stdout}\n${r…
+       |                                                                                  ^
+    267|     expect(lines(r, "DAILY SKIP go-guard:"), `${D18}: a clean guard re…
+    268|     expect(lines(r, "DAILY GO-GUARD ").length, `${D18}: the day needs …
+ ❯ schedule-tests/daily-publish-notice.test.ts:44:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/19]⎯
+
+ FAIL  schedule-tests/daily-publish-notice.test.ts > publish and notice > N4 origin/main moved: the push fails and the remote stays unchanged
+AssertionError: D16 fast-forward push: a moved remote must fail the run
+DAILY START 2026-12-08T04:05:13+07:00
+DAILY OPENCODE_HOME /tmp/pg-green/daily-publish-mx0s4a/repo/.tmp/opencode-host-daily-3712492
+DAILY CATCHUP local=2026-12-08 run_day=no board=0 due=16
+DAILY HEAVY /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh
+DAILY GO-GUARD weekly=10 monthly=10
+DAILY GO-GUARD weekly=10 monthly=10
+DAILY GO-GUARD weekly=10 monthly=10
+DAILY GO-GUARD weekly=10 monthly=10
+DAILY RUNNER exit=0
+DAILY RUNS 8
+DAILY END 2026-12-08T04:05:15+07:00
+OPENCODE_HOME CLEANUP stopped=0 path=/tmp/pg-green/daily-publish-mx0s4a/repo/.tmp/opencode-host-daily-3712492
+DAILY NOTIFY lending-desk-daily FAIL 2026-10-26 exit=1: publish: candidate construction failed log=reports/cron-daily.log
+
+DAILY_PICK date=2026-10-26 model=glm-5.2 reason=untested last_test=none candidates=1 eligible=1 untested=1
+publish: no model page: docs/assets/data/benchmark.json is missing or unreadable
+publish: no model page: docs/assets/data/benchmark.json is missing or unreadable
+publish: leak check unavailable
+DAILY FAIL publish: candidate construction failed
+: expected [] to deeply equal [ Array(1) ]
+
+- Expected
++ Received
+
+- [
+-   "DAILY FAIL push: origin/main is not an ancestor of the docs commit; the commit is local",
+- ]
++ []
+
+ ❯ schedule-tests/daily-publish-notice.test.ts:293:8
+    291|     const r = runJob(f);
+    292|     expect(lines(r, "DAILY FAIL push:"), `${D16}: a moved remote must …
+    293|       .toEqual(["DAILY FAIL push: origin/main is not an ancestor of th…
+       |        ^
+    294|     expect(r.status, `${D16}: a moved remote must exit 1`).toBe(1);
+    295|     expect(git(["rev-parse", "main"], f.origin, f.home), `${D16}: the …
+ ❯ schedule-tests/daily-publish-notice.test.ts:44:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/19]⎯
+
+ FAIL  schedule-tests/daily-publish-notice.test.ts > publish and notice > N5 failed fetch: the push fails and the commit stays local
+AssertionError: D16 fast-forward push: the docs commit must stay local: expected 'initial' to match /^Publish daily /
+
+- Expected:
+/^Publish daily /
+
++ Received:
+"initial"
+
+ ❯ schedule-tests/daily-publish-notice.test.ts:305:106
+    303|       .toEqual(["DAILY FAIL push: fetch failed; the commit is local"]);
+    304|     expect(r.status, `${D16}: a failed fetch must exit 1`).toBe(1);
+    305|     expect(git(["log", "-1", "--format=%s"], f.repo, f.home), `${D16}:…
+       |                                                                                                          ^
+    306|   });
+    307|
+ ❯ schedule-tests/daily-publish-notice.test.ts:44:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/19]⎯
+
+ FAIL  schedule-tests/daily-publish-notice.test.ts > publish and notice > N7 publish and skip notice: the sink holds one line per run
+AssertionError: D17 notice to the PM: the full day must send one PUBLISH line: expected [ Array(1) ] to deeply equal [ Array(1) ]
+
+- Expected
++ Received
+
+  [
+-   "lending-desk-daily PUBLISH 2026-10-26 30c7948 range=2654007..30c7948 commits=2 rows=8",
++   "lending-desk-daily FAIL 2026-10-26 exit=1: publish: candidate construction failed log=reports/cron-daily.log",
+  ]
+
+ ❯ schedule-tests/daily-publish-notice.test.ts:328:79
+    326|       const docs3 = git(["rev-parse", "HEAD"], f.repo, f.home);
+    327|       const publishLine = `lending-desk-daily PUBLISH ${DATE} ${short(…
+    328|       expect(sinkLines(f), `${D17}: the full day must send one PUBLISH…
+       |                                                                               ^
+    329|       expect(lines(r3, "DAILY NOTIFY "), `${D17}: the job must print D…
+    330|
+ ❯ schedule-tests/daily-publish-notice.test.ts:44:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/19]⎯
+
+ FAIL  schedule-tests/daily-publish-notice.test.ts > publish and notice > N9 failed notice: the job prints the failure and keeps its exit status
+AssertionError: D17 notice to the PM: a failed send must not change the exit status: expected 1 to be 3 // Object.is equality
+
+- Expected
++ Received
+
+- 3
++ 1
+
+ ❯ schedule-tests/daily-publish-notice.test.ts:357:79
+    355|     plantDocs(f);
+    356|     const r = runJob(f, { notify: f.notifyFail });
+    357|     expect(r.status, `${D17}: a failed send must not change the exit s…
+       |                                                                               ^
+    358|     expect(lines(r, "DAILY NOTIFY failed:"), `${D17}: the job must pri…
+    359|     expect(lines(r, "DAILY PUBLISH "), `${D17}: the publish must still…
+ ❯ schedule-tests/daily-publish-notice.test.ts:44:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/19]⎯
+
+ FAIL  schedule-tests/daily-publish-notice.test.ts > publish and notice > N14 monthly 99.9: the day runs and exits 0
+AssertionError: D18 monthly guard 100: a monthly value below 100 must not stop the day
+DAILY START 2026-12-08T04:05:28+07:00
+DAILY OPENCODE_HOME /tmp/pg-green/daily-publish-YFOdPQ/repo/.tmp/opencode-host-daily-3715395
+DAILY CATCHUP local=2026-12-08 run_day=no board=0 due=16
+DAILY HEAVY /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh
+DAILY GO-GUARD weekly=0 monthly=99.9
+DAILY GO-GUARD weekly=0 monthly=99.9
+DAILY GO-GUARD weekly=0 monthly=99.9
+DAILY GO-GUARD weekly=0 monthly=99.9
+DAILY RUNNER exit=0
+DAILY RUNS 8
+DAILY END 2026-12-08T04:05:30+07:00
+OPENCODE_HOME CLEANUP stopped=0 path=/tmp/pg-green/daily-publish-YFOdPQ/repo/.tmp/opencode-host-daily-3715395
+DAILY NOTIFY lending-desk-daily FAIL 2026-10-26 exit=1: publish: candidate construction failed log=reports/cron-daily.log
+
+DAILY_PICK date=2026-10-26 model=glm-5.2 reason=untested last_test=none candidates=1 eligible=1 untested=1
+publish: no model page: docs/assets/data/benchmark.json is missing or unreadable
+publish: no model page: docs/assets/data/benchmark.json is missing or unreadable
+publish: leak check unavailable
+DAILY FAIL publish: candidate construction failed
+: expected 1 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 1
+
+ ❯ schedule-tests/daily-publish-notice.test.ts:423:107
+    421|     writeQuota(f, 0, 99.9);
+    422|     const r = runJob(f);
+    423|     expect(r.status, `${D18}: a monthly value below 100 must not stop …
+       |                                                                                                           ^
+    424|     expect(lines(r, "DAILY SKIP go-guard:"), `${D18}: the monthly valu…
+    425|     expect(lines(r, "DAILY GO-GUARD ").length, `${D18}: the day needs …
+ ❯ schedule-tests/daily-publish-notice.test.ts:44:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/19]⎯
+
+ FAIL  schedule-tests/daily-schedule.test.ts > artifacts > 6.4.2 batch.sh retains the exact self-check scrub list
+AssertionError: harness/batch.sh --model (5.2): self-check must retain BENCH_TRACK and repeat scrubbing: expected [ Array(1) ] to deeply equal [ Array(1) ]
+
+- Expected
++ Received
+
+  [
+-   "  if ! env -u BENCH_TRACK -u REPS -u REPS_BUILD -u REPS_BUGFIX -u REPS_TESTS -u REPS_CHANGE npm run --silent \"$meta_script\" > \"meta-selfcheck.log\" 2>&1; then",
++   "  if ! env -u BENCH_TRACK -u REPS -u REPS_BUILD -u REPS_BUGFIX -u REPS_TESTS -u REPS_CHANGE -u REPS_DOCS_AND_OPS npm run --silent \"$meta_script\" > \"meta-selfcheck.log\" 2>&1; then",
+  ]
+
+ ❯ schedule-tests/daily-schedule.test.ts:650:92
+    648|     const batch = readFileSync(join(HARNESS, "batch.sh"), "utf8");
+    649|     const invocations = batch.split(/\r?\n/).filter(line => line.inclu…
+    650|     expect(invocations, `${PIN}: self-check must retain BENCH_TRACK an…
+       |                                                                                            ^
+    651|       '  if ! env -u BENCH_TRACK -u REPS -u REPS_BUILD -u REPS_BUGFIX …
+    652|     ]);
+ ❯ schedule-tests/daily-schedule.test.ts:36:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/19]⎯
+
+ FAIL  schedule-tests/daily-schedule.test.ts > artifacts > 6.4.14 a copy from the remote base still publishes
+AssertionError: DAILY START 2026-12-08T04:00:53+07:00
+DAILY OPENCODE_HOME /tmp/pg-green/daily-schedule-PmrnTk/pub/.tmp/opencode-host-daily-3668840
+DAILY CATCHUP local=2026-12-08 run_day=no board=0 due=16
+DAILY HEAVY /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh
+DAILY GO-GUARD weekly=10 monthly=10
+DAILY GO-GUARD weekly=10 monthly=10
+DAILY GO-GUARD weekly=10 monthly=10
+DAILY GO-GUARD weekly=10 monthly=10
+DAILY RUNNER exit=0
+DAILY RUNS 8
+DAILY INGEST OK 2026-12-07
+DAILY END 2026-12-08T04:00:56+07:00
+OPENCODE_HOME CLEANUP stopped=0 path=/tmp/pg-green/daily-schedule-PmrnTk/pub/.tmp/opencode-host-daily-3668840
+DAILY NOTIFY lending-desk-daily FAIL 2026-10-26 exit=1: publish: candidate construction failed log=reports/cron-daily.log
+
+DAILY_PICK date=2026-10-26 model=glm-5.2 reason=untested last_test=none candidates=2 eligible=2 untested=2
+publish: no model page: docs/assets/data/benchmark.json is missing or unreadable
+publish: no model page: docs/assets/data/benchmark.json is missing or unreadable
+publish: path outside the allowlist: docs/real-work.html
+DAILY FAIL publish: candidate construction failed
+: expected 1 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 1
+
+ ❯ schedule-tests/daily-schedule.test.ts:910:65
+    908|     const wrap = publicationFaultGit(w, "copy");
+    909|     const { result } = runCopied(w, repo, true, { PATH: wrap.path });
+    910|     expect(result.status, `${result.stdout}\n${result.stderr}`).toBe(0…
+       |                                                                 ^
+    911|     expect(lines(result, "DAILY FAIL "), `${result.stderr}`).toEqual([…
+    912|     expect(lines(result, "DAILY PUBLISH "), JOB).toHaveLength(1);
+ ❯ schedule-tests/daily-schedule.test.ts:36:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/19]⎯
+
+ FAIL  schedule-tests/daily-schedule.test.ts > artifacts > 6.4.11 a rename from outside the allowlist refuses the push
+AssertionError: harness/cron-daily.sh (5.3), day record run_ids/runner_exit (5.4): both rename paths must be checked: expected 'DAILY_PICK date=2026-10-26 model=glm-…' to contain 'publish: path outside the allowlist: …'
+
+- Expected
++ Received
+
+- publish: path outside the allowlist: notes/old.txt
++ DAILY_PICK date=2026-10-26 model=glm-5.2 reason=untested last_test=none candidates=2 eligible=2 untested=2
++ publish: no model page: docs/assets/data/benchmark.json is missing or unreadable
++ publish: no model page: docs/assets/data/benchmark.json is missing or unreadable
++ publish: path outside the allowlist: docs/real-work.html
++ DAILY FAIL publish: candidate construction failed
++
+
+ ❯ schedule-tests/daily-schedule.test.ts:951:8
+    949|     expect(result.status, `${result.stdout}\n${result.stderr}`).toBe(1…
+    950|     expect(result.stderr, `${JOB}: both rename paths must be checked`)
+    951|       .toContain("publish: path outside the allowlist: notes/old.txt");
+       |        ^
+    952|     expect(lines(result, "DAILY PUBLISH "), `${JOB}: no publish after …
+    953|     expect(lines(result, "DAILY PUSH "), `${JOB}: no push after a refu…
+ ❯ schedule-tests/daily-schedule.test.ts:36:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/19]⎯
+
+ FAIL  schedule-tests/opencode-host-isolation.test.ts > the OpenCode host isolation of FR-7 > keeps every run call out of the shared home
+AssertionError: the run made no OpenCode call
+
+/tmp/pg-green/opencode-host-isolation-GQFA2p/repo/harness/run.sh: line 26: /tmp/pg-green/opencode-host-isolation-GQFA2p/repo/harness/ark-provider.sh: No such file or directory
+: expected 0 to be greater than 0
+ ❯ schedule-tests/opencode-host-isolation.test.ts:432:10
+    430|       const calls = readCalls(f.record);
+    431|       expect(calls.length, `the run made no OpenCode call\n${result.st…
+    432|         .toBeGreaterThan(0);
+       |          ^
+    433|       expectIsolated(calls, f, "the run");
+    434|       expectStandalone(calls, "the run");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/19]⎯
+
+
+ Test Files  5 failed | 19 passed (24)
+      Tests  19 failed | 286 passed (305)
+   Start at  03:59:36
+   Duration  509.00s (tests 100%)
+
+JSON report written to /home/daniebo/Desktop/lending-desk-bench/harness/results.json
