@@ -1,0 +1,48 @@
+Mid Red retry r2 role log for bench_evidence_20261207 Phase 1d.
+The phase heading is "Phase 1d: Evidence file revision 4 (card amendment, 2026-12-07 23:45)".
+The role_base_sha at start was 185610ede1884fd2141b47e149b21d46d2cdb946.
+The phase_base_sha was e2d36cc522fff66de5de51579247f384766c962b.
+That phase base comes from the prior Phase 1d role log at HEAD.
+Dirty paths at start held the uncommitted Green edits.
+Those paths are harness/export-evidence.py and the track plan.md.
+This role did not touch, stage, stash, reset, checkout or commit them.
+The paths .opencode/, harness/harness/ and harness/wt.txt are unrelated user work.
+They stayed untouched.
+Green blocked EV-123 on an unwinnable key order literal.
+The literal put evidence_date before effort under a sorted comparison.
+This role swapped the two names in that one literal.
+The literal now holds the FR-15 g field set in sorted order.
+The set holds 19 fields and matches the spec set exactly.
+No other field name changed in the literal.
+A python3 -I scan found no other unsorted sorted-list literal.
+The scan covered keys, tokens, routes and roles literals.
+A node check confirmed the fixed literal sorts to itself.
+No assertion weakened in EV-52 or EV-120 to EV-132.
+No production file was edited in this role.
+No plan.md edit was made in this role.
+The gate test ran in a detached worktree of HEAD.
+The worktree held no uncommitted Green exporter code.
+The worktree node_modules was a symlink to the main harness folder.
+The worktree was removed after the run.
+EV-123 fails there on the missing --outcomes-db seam.
+No case fails on the fixed key order literal.
+The summary is 14 failed, 76 passed, 90 total.
+EV-52, EV-120, EV-121 and EV-122 fail on a copied previous row.
+EV-123 to EV-132 fail on the missing --outcomes-db seam.
+No case fails on a fixture fault or a syntax fault.
+The run log sits at measure/runs/bench_evidence_20261207/red-p1d-r2-evidence-file.log.
+The orchestrator records this retry in plan.md through Green.
+MEASURE_AGENT_RESULT
+role: mid-red
+status: done
+track: bench_evidence_20261207
+phase: Phase 1d: Evidence file revision 4 (card amendment, 2026-12-07 23:45)
+baseline_sha: e2d36cc522fff66de5de51579247f384766c962b
+role_base_sha: 185610ede1884fd2141b47e149b21d46d2cdb946
+resulting_head: dd3376ddfef9b7a654f263759e185c895f1b21c8 (role log commit follows this file)
+commits: dc1c5154049dacbad36da1bee6d713a091f7331d test(bench_evidence): fix EV-123 key order literal; dd3376ddfef9b7a654f263759e185c895f1b21c8 measure(bench_evidence): record Phase 1d Red retry run log; role log commit adds this file
+tests_run: detached worktree of dc1c515 with copied fixed test file and symlinked node_modules; TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "cd /tmp/opencode/red-p1d-r2-wt/harness && set -o pipefail && BENCH_META=1 npx vitest run tests/meta/evidence-file.test.ts --maxWorkers=1"; exit 1; Tests 14 failed | 76 passed (90); EV-123 fails on unrecognized --outcomes-db at the exporter seam, not on the key literal; log measure/runs/bench_evidence_20261207/red-p1d-r2-evidence-file.log; python3 -I and node sorted-literal scans pass after the fix (unsorted_literals=0)
+files_changed: harness/tests/meta/evidence-file.test.ts; measure/runs/bench_evidence_20261207/red-p1d-r2-evidence-file.log; this role log
+known_failures: EV-52 (previous gone-1 row copied), EV-120 (beta-2 build has two rows), EV-121 (fr15-wd has two rows), EV-122 (fr15-wd has two rows), EV-123 to EV-132 (exporter exits 2 on unrecognized --outcomes-db); all other 76 cases pass
+handoff: Green owns task 1.26 and task 1.27 and reuses the untouched uncommitted exporter and plan edits; this role changed no production code and no plan text; the EV-123 literal now sorts effort before evidence_date and holds exactly the 19 FR-15 g fields; no other sorted literal in the file is unsorted; no gate is claimed passed by this role
+END_MEASURE_AGENT_RESULT
