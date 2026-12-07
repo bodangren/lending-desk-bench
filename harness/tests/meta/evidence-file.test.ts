@@ -2757,7 +2757,7 @@ describe("EV-120 to EV-132 FR-15 revision 4 outcomes rows", () => {
       expect(row.model.canonical_id ?? null).toBeNull();
       expect(row.model.family ?? null).toBeNull();
       expect(Object.keys(row).sort()).toEqual([
-        "area", "counted", "decided", "evidence_date", "effort", "fail", "model",
+        "area", "counted", "decided", "effort", "evidence_date", "fail", "model",
         "not_counted_reason", "pass", "pass_rate", "role_type", "roles", "routes",
         "runs_checked", "runs_unchecked", "suite", "tokens", "tokens_note", "window",
       ]);
