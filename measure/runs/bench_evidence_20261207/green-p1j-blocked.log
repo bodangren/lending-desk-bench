@@ -1,0 +1,42 @@
+Jr Green role log for bench_evidence_20261207 Phase 1j. Status: blocked.
+The phase heading is "Phase 1j: Part A fix round 4 (review findings at e0cf57b)".
+phase_base_sha = 6d9deee81a654d332a0254102055908605520c26.
+role_base_sha = 80e6452187785072f8e3d9ab28bc0edc66a5ce2c (HEAD at start, verified).
+Red commits 5c3a1ef and 80e6452 are inside phase_base_sha..HEAD.
+The tree was clean at start apart from untracked .opencode/, harness/harness/ and harness/wt.txt.
+Those paths stayed untouched.
+Task 1.46 is [x] with sha 5c3a1ef. Task 1.47 is [~] and blocked. Task 1.48 did not start.
+No exporter commit exists. No revision-9 file exists. Nothing was pushed.
+The FR-21 exporter change is uncommitted in harness/export-evidence.py.
+A copy is in measure/runs/bench_evidence_20261207/green-p1j-wip.patch.
+Change summary: one all-runs effort function (all_run_efforts, resolve_effort) used by the single-entry path and by the merge path.
+Change summary: one set_batch_state (first defect, then all runs withdrawn, then mixed run effort).
+Change summary: one run_aggregate (finite live scores; n skips non-finite runs and counts missing scores).
+Change summary: benchmark_defect and tracks_defect check each field in FR-17 order; review checks per pass and per field.
+Change summary: producer and checker publish each non-finite count as null, with derived round fields null.
+Gate file run with the change: 2 failed, 125 passed, 127 total (log green-p1j-evidence-file-blocked.log).
+EV-159, EV-165 (all FR-21 rows) and EV-168 pass. EV-103 and two EV-165 literals fail.
+Contradiction 1: EV-103, test file line 2262. One entry, route suffix high, one run withdrawn by old suite revision.
+The run record of that run gives low. The case expects effort high.
+FR-21 takes effort from live and withdrawn runs, and the record wins (FR-14, rows E-NAMED-OLDREV-1 and R-E-C2). The right value is low.
+Contradiction 2: EV-165, test file lines 5102 and 5144, cases fr20-bt-runscore and fr20-tt-runscore.
+Each case sets repeats.totals to one non-finite value, but the fixture entry holds two run ids.
+The second run has no score. FR-21 says n counts live runs with a missing score. The right n is 1.
+The literal expects n 0, which fits a one-run entry only (row N-T1).
+Dry run of the changed exporter on the live inputs (run only to a temp file, not published): 168 batch rows equal revision 8.
+Two coverage rows with no evidence changed. New outcome data adds two real-work rows. Real-work rows changed only through new decided outcome runs.
+MEASURE_AGENT_RESULT
+role: jr-green
+status: blocked
+track: bench_evidence_20261207
+phase: Phase 1j: Part A fix round 4 (review findings at e0cf57b)
+baseline_sha: 6d9deee81a654d332a0254102055908605520c26
+role_base_sha: 80e6452187785072f8e3d9ab28bc0edc66a5ce2c
+resulting_head: plan and log commit on main (see handoff)
+commits: plan and role log commit only; no exporter commit; no evidence commit
+tests_run: BENCH_META=1 npx vitest run tests/meta/evidence-file.test.ts --maxWorkers=1 through heavy-run.sh; exit 1; 2 failed, 125 passed (127); log measure/runs/bench_evidence_20261207/green-p1j-evidence-file-blocked.log
+files_changed: measure/tracks/bench_evidence_20261207/plan.md; measure/runs/bench_evidence_20261207/green-p1j-blocked.log; measure/runs/bench_evidence_20261207/green-p1j-wip.patch; measure/runs/bench_evidence_20261207/green-p1j-evidence-file-blocked.log; harness/export-evidence.py (uncommitted)
+plan_updates: task 1.46 [x] with sha 5c3a1ef; task 1.47 [~] with the blocked status and the two contradictions
+known_failures: EV-103 (expects effort high, FR-21 gives low); EV-165 cases fr20-bt-runscore and fr20-tt-runscore (expect n 0, FR-21 gives 1)
+handoff: Request a Mid Red retry. Fix EV-103 to expect effort low for the withdrawn run record low (or change the fixture record to high). Fix the two EV-165 run-score cases to a single-run fixture entry (n 0) or to n 1 with worst and median null. Edit tests only. Then run Green again: apply measure/runs/bench_evidence_20261207/green-p1j-wip.patch (or keep the uncommitted harness/export-evidence.py change), pass the gate file, commit the exporter, publish revision 9 from a clean detached worktree, and run tasks 1.48 gates.
+END_MEASURE_AGENT_RESULT

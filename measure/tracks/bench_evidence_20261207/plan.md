@@ -1408,7 +1408,7 @@ Finding dispositions:
   the 12 failing combinations are named in task 1.46. In EV-165,
   rows N-B9, N-R3 and N-C1 pass at HEAD. In EV-168, the R-E-C2
   sticky form passes at HEAD.
-- [~] 1.46 Red: Run the gate test file through `heavy-run.sh`,
+- [x] 1.46 `5c3a1ef` Red: Run the gate test file through `heavy-run.sh`,
   one file at a time. Save the logs under
   `measure/runs/bench_evidence_20261207/`. Record the exit
   code and the failing case names in this task.
@@ -1430,7 +1430,7 @@ Finding dispositions:
   R-E-C2-oldrev (effort). No case fails on a fixture fault or a
   syntax fault. Log:
   `measure/runs/bench_evidence_20261207/red-p1j-evidence-file.log`.
-- [ ] 1.47 Green: Implement FR-21 in `harness/export-evidence.py`.
+- [~] 1.47 Green: Implement FR-21 in `harness/export-evidence.py`.
   Use one effort function for every suite and group size.
   Use one aggregate function over finite live scores.
   Apply the first-defect order and the published null rule.
@@ -1449,6 +1449,29 @@ Finding dispositions:
   Make exactly one evidence-file commit for revision 9.
   Do not push anything.
   Owner role: jr-green.
+  Status (blocked, Mid Red retry needed): the FR-21 exporter work
+  exists as an uncommitted change and as the patch
+  `measure/runs/bench_evidence_20261207/green-p1j-wip.patch`.
+  With that change the gate file shows 2 failed, 125 passed.
+  EV-168, EV-159 and the other FR-21 rows now pass.
+  Two Red literals contradict the spec; Green cannot edit them.
+  1. EV-103 (line 2262 of the test file): one entry with route
+  suffix `high`, one run withdrawn by old suite revision, and a
+  run record that gives `low`. EV-103 expects effort `high`.
+  FR-21 says giving efforts come from live and withdrawn runs
+  alike, and the record wins over the suffix (FR-14). FR-21
+  row E-NAMED-OLDREV-1 and reproducer R-E-C2 take the effort
+  from the withdrawn runs. The right value is `low`.
+  2. EV-165 (lines 5102 and 5144): cases `fr20-bt-runscore` and
+  `fr20-tt-runscore` set `repeats.totals` to one non-finite value
+  while the fixture entry holds two run ids (`a-alpha1-r1`,
+  `a-alpha1-r2` and `bf-1`, `bf-2`). The second run has no score.
+  FR-21 says `n` counts live runs with a missing score. The right
+  `n` is 1, with worst and median null. The literal expects 0.
+  The literal fits a single-run entry, as in row N-T1.
+  A dry run of the changed exporter on the live inputs gave 168
+  batch rows with no change from revision 8 apart from the two
+  rows replaced by new real-work rows (new outcome data).
 - [ ] 1.48 Green: Run the gate commands from the Test commands
   section through `heavy-run.sh`. Save the logs under
   `measure/runs/bench_evidence_20261207/`.
