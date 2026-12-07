@@ -68,14 +68,14 @@ a schedule test fails.
 The Red role writes the tests. It changes no file outside `harness/`
 test folders, fixtures, and `measure/`.
 
-- [ ] 1.1 Red: Add `harness/tests/meta/evidence-file.test.ts` with
+- [x] 1.1 Red: Add `harness/tests/meta/evidence-file.test.ts` with
   fixtures under `harness/tests/meta/fixtures/evidence/`. The test checks
   the FR-1 top-level keys, the `bench-evidence/1` schema, whole-number
   revision starting at 1, ISO `published_at` from the exporter clock
   override, `bench_commit` as export-time HEAD, and one suite entry per
   suite in the suite list with `id`, `revision`, and `hash`. The test fails
-  on the current tree because the file does not exist. Owner role: mid-red.
-- [ ] 1.2 Red: Add the row-identity and count-rule cases to the same file.
+  on the current tree because the file does not exist. Owner role: mid-red. Evidence: b0c0aaae8c22b11d1b063838d0e2656b4ed22398 (test file and fixtures).
+- [x] 1.2 Red: Add the row-identity and count-rule cases to the same file.
   One row is one model, one effort, one role type, one area. Keys derive
   from route strings per FR-2 (strip note, `[1m]`, `#variant`, provider;
   lower case). Equal keys with different canonical ids never merge; two
@@ -89,8 +89,8 @@ test folders, fixtures, and `measure/`.
   as `build`, with one case per source row of the FR-2 count table
   (`benchmark.json`, `tracks.json`, `review.json`, `real-work.json`).
   One case pins that a route with no `#variant` takes effort
-  `"unrecorded"` and never a provider default. Owner role: mid-red.
-- [ ] 1.3 Red: Add the batch-row cases. Runs carry `run_id`, `date`,
+  `"unrecorded"` and never a provider default. Owner role: mid-red. Evidence: b0c0aaae8c22b11d1b063838d0e2656b4ed22398 (row identity and count-rule cases).
+- [x] 1.3 Red: Add the batch-row cases. Runs carry `run_id`, `date`,
   `score`, `state`, and four-class `tokens`. States are `counted`,
   `regraded`, `withdrawn`. A regrade keeps `run_id` with the
   `sources.regrade` marker. An old-revision run (below `FIXTURE_REVISION`)
@@ -100,8 +100,8 @@ test folders, fixtures, and `measure/`.
   missing required field of FR-2) yields `counted: false` with a named
   reason, never a carried stale score (F1). Uncomputable is `null`, never
   0. The exporter runs against fixture dirs only, with a pinned `--clock`
-  and `--bench-commit`. Owner role: mid-red.
-- [ ] 1.4 Red: Add the real-work, coverage, request, and read-failure cases.
+  and `--bench-commit`. Owner role: mid-red. Evidence: b0c0aaae8c22b11d1b063838d0e2656b4ed22398 (batch-row cases).
+- [x] 1.4 Red: Add the real-work, coverage, request, and read-failure cases.
   The exporter reads the committed `real-work.json` analysis output as its
   `real_work` source (no second analysis); one merged model row becomes one
   row with effort `"unrecorded"` that lists all its routes and carries the
@@ -135,11 +135,11 @@ test folders, fixtures, and `measure/`.
   evidence"` rows (F7). A failed source or request read (missing file, bad
   JSON, missing envelope key) publishes nothing; a missing catalog file is
   allowed and yields null (or stored) identity, with a catalog fixture at
-  `harness/tests/meta/fixtures/evidence/catalog.json`. Owner role: mid-red.
-- [ ] 1.5 Red: Run the gate test file through `heavy-run.sh`, one file at
+  `harness/tests/meta/fixtures/evidence/catalog.json`. Owner role: mid-red. Evidence: b0c0aaae8c22b11d1b063838d0e2656b4ed22398 (real-work, coverage, request and read-failure cases).
+- [x] 1.5 Red: Run the gate test file through `heavy-run.sh`, one file at
   a time. Save the logs at `measure/runs/bench_evidence_20261207/`. Record
   the exit code and the failing case names in this task. Owner role:
-  mid-red.
+  mid-red. Evidence: b0c0aaae8c22b11d1b063838d0e2656b4ed22398. Red exit code: 1. Failing families: EV-1 to EV-11, EV-20 to EV-26, EV-30 to EV-35, EV-40 to EV-44 (EV-43a to EV-43g), EV-50 to EV-53, EV-60 to EV-66, EV-70, EV-80, EV-81, EV-82, EV-90. Log: measure/runs/bench_evidence_20261207/red-evidence-file.log.
 - [ ] 1.6 Green: Write `harness/export-evidence.py` (Python 3 standard
   library only) with the FR-12 interface (flags, env seams, `--clock`,
   `--bench-commit`, exit codes 0/1/2/3). It reads

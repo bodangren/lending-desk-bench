@@ -1,0 +1,1558 @@
+
+ RUN  v5.1.2 /home/daniebo/Desktop/lending-desk-bench/harness
+
+stdout | tests/meta/evidence-file.test.ts > EV-1 to EV-11 file shape and publication > EV-1 top-level keys are the eight FR-1 keys, with no filter key when unfiltered
+=== EV-1 top-level key set ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-1 to EV-11 file shape and publication > EV-2 schema equals bench-evidence/1
+=== EV-2 schema string ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-1 to EV-11 file shape and publication > EV-3 revision starts at 1, rises by 1 from previous, and rejects bad revisions
+=== EV-3 revision rules ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-1 to EV-11 file shape and publication > EV-4 published_at equals the clock override and parses without one
+=== EV-4 published_at from clock ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-1 to EV-11 file shape and publication > EV-5 bench_commit equals scratch HEAD and the override wins
+=== EV-5 bench_commit rules ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-1 to EV-11 file shape and publication > EV-6 dirty and staged trees exit 2 with no file; clean tree exits 0
+=== EV-6 dirty tree rule ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-1 to EV-11 file shape and publication > EV-7 suites hold six ids with 64-hex hashes; one score edit changes one hash
+=== EV-7 suite hashes ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-1 to EV-11 file shape and publication > EV-8 atomic publication leaves no temp file and keeps previous bytes on failure
+=== EV-8 atomic publication ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-1 to EV-11 file shape and publication > EV-9 exit 0 for a new revision, exit 3 on metadata-only change, exit 2 on usage errors
+=== EV-9 exit codes 0, 3 and 2 ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-1 to EV-11 file shape and publication > EV-10 each BENCH_EVIDENCE seam works alone and a flag beats its seam
+=== EV-10 env seams table ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-1 to EV-11 file shape and publication > EV-11 with HOME at the scratch folder and no routes input exits 2
+=== EV-11 no routed list at default paths ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-20 to EV-26 identity and count rule > EV-20 key derivation table holds for at least eight route strings
+=== EV-20 route key derivation ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-20 to EV-26 identity and count rule > EV-21 two providers with one key and null ids give two rows
+=== EV-21 null canonical collision stays two rows ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-20 to EV-26 identity and count rule > EV-22 one key with two canonical ids gives two rows
+=== EV-22 canonical id separation ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-20 to EV-26 identity and count rule > EV-23 evidence at one effort never counts for another effort
+=== EV-23 effort isolation ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-20 to EV-26 identity and count rule > EV-24 suite to role-type table holds and no row averages two suites
+=== EV-24 suite role mapping ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-20 to EV-26 identity and count rule > EV-25 count rule table per source file with malformed field reasons
+=== EV-25 count rule per source ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-20 to EV-26 identity and count rule > EV-26 evidence_date is a source date, never the clock date
+=== EV-26 evidence dates ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-30 to EV-35 batch rows > EV-30 each run holds run_id, date, score, state and four-class tokens
+=== EV-30 run shape ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-30 to EV-35 batch rows > EV-31 tracks rows give null tokens; a benchmark n=1 row maps usage one to one
+=== EV-31 token mapping and nulls ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-30 to EV-35 batch rows > EV-32 regraded keeps run_id, old revision is withdrawn and leaves n, worst and median
+=== EV-32 run states ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-30 to EV-35 batch rows > EV-33 a malformed source row never carries the previous counted score
+=== EV-33 no stale score carry ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-30 to EV-35 batch rows > EV-34 review rows carry per-run recall and false claims or do not count
+=== EV-34 review per-run values ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-30 to EV-35 batch rows > EV-35 a withdrawn mark in previous.json stays withdrawn
+=== EV-35 withdrawn mark preserved ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-40 to EV-44 real-work rows > EV-40 one merged model gives one unrecorded row with aggregates once
+=== EV-40 merged real-work row and task sum ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-40 to EV-44 real-work rows > EV-41 real-work tokens are null with the stated reason; window and sums follow the source
+=== EV-41 real-work token rule and fields ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-40 to EV-44 real-work rows > EV-42 real_work rows exist only for build, tests, record and acceptance
+=== EV-42 real-work role set ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-40 to EV-44 real-work rows > EV-43a absent run_check database gives no filter key and ignores outcome input
+=== EV-43a filter absent path ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-40 to EV-44 real-work rows > EV-43b only the checked left_pick=0 run enters the sums
+=== EV-43b run_check filter sums ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-40 to EV-44 real-work rows > EV-43c a database without the table or a column exits 2 and publishes nothing
+=== EV-43c incomplete database fails closed ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-40 to EV-44 real-work rows > EV-43d the database opens read-only on a read-only file
+=== EV-43d read-only database open ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-40 to EV-44 real-work rows > EV-43e with the database present the outcome input is the source
+=== EV-43e outcome input differential ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-40 to EV-44 real-work rows > EV-43f database present with missing outcome input exits 2 and publishes nothing
+=== EV-43f missing outcome input fails closed ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-40 to EV-44 real-work rows > EV-43g run-check flag beats seam; missing file is no filter; default path applies
+=== EV-43g run_check seams and default path ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-40 to EV-44 real-work rows > EV-44 real-work counts at five and not at four; a null rate never counts
+=== EV-44 real-work MIN_COUNT boundary ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-50 to EV-53 coverage and read failures > EV-50 coverage grid holds for every routed key and role type
+=== EV-50 coverage grid ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-50 to EV-53 coverage and read failures > EV-51 a routed model with no evidence never takes a sibling score
+=== EV-51 no sibling fill ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-50 to EV-53 coverage and read failures > EV-52 empty routed list keeps previous rows marked no evidence; renamed envelope exits 2
+=== EV-52 empty and renamed routed lists ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-50 to EV-53 coverage and read failures > EV-53 failed catalog reads publish nothing; missing catalog is allowed
+=== EV-53 catalog read failures ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-60 to EV-66 requests > EV-60 requests is an empty list with no request source
+=== EV-60 requests empty by default ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-60 to EV-66 requests > EV-61 answers equal requests by id, seven of seven
+=== EV-61 answer per request ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-60 to EV-66 requests > EV-62 the PM subq request is skipped with the exact provider reason
+=== EV-62 PM request variants A, B and C ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-60 to EV-66 requests > EV-63 the scorable synthetic request is scored on the evidence date
+=== EV-63 scored request date ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-60 to EV-66 requests > EV-64 stale evidence and wrong effort never score a request
+=== EV-64 request date and effort match ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-60 to EV-66 requests > EV-65 unknown key, effort and role type give skipped answers with the rule name
+=== EV-65 unknown request fields ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-60 to EV-66 requests > EV-66 malformed request files fail closed or answer every request
+=== EV-66 malformed requests ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-70 to EV-90 read failures and committed file > EV-70 read-failure matrix per source and failure kind
+=== EV-70 read failure matrix ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-70 to EV-90 read failures and committed file > EV-80 hostile source fields never reach the output
+=== EV-80 hostile row fields filtered ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-70 to EV-90 read failures and committed file > EV-81 leak check passes over the exporter output
+=== EV-81 leak check on output ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-70 to EV-90 read failures and committed file > EV-82 leak check bites on a planted private path (control first)
+=== EV-82 leak check control ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-70 to EV-90 read failures and committed file > EV-90 the committed evidence file matches the shape table
+=== EV-90 committed file shape ===
+
+stdout | tests/meta/evidence-file.test.ts > guards that pass at Red > EV-G1 every fixture parses and the count equals the labeled count
+=== EV-G1 fixture parse and count ===
+
+stdout | tests/meta/evidence-file.test.ts > guards that pass at Red > EV-G2 the coverage helper fails on empty rows
+=== EV-G2 coverage helper on empty rows ===
+
+stdout | tests/meta/evidence-file.test.ts > guards that pass at Red > EV-G3 the key table holds at least the labeled minimum
+=== EV-G3 key table size ===
+
+stdout | tests/meta/evidence-file.test.ts > guards that pass at Red > EV-G4 the scratch builder gives a clean tree
+=== EV-G4 scratch builder clean tree ===
+
+stdout | tests/meta/evidence-file.test.ts > guards that pass at Red > EV-G5 fixture and live evidence hashes are unchanged
+=== EV-G5 no fixture or live writes ===
+
+stdout | tests/meta/evidence-file.test.ts > guards that pass at Red > EV-G6 the EV-90 validator rejects the nine bad copies
+=== EV-G6 validator bad copies ===
+
+stdout | tests/meta/evidence-file.test.ts > guards that pass at Red > EV-G7 the suite does not run as root
+=== EV-G7 not root ===
+
+stdout | tests/meta/evidence-file.test.ts
+FAIL: EV-1 top-level key set: control run: exporter must exit 0; stdout= stderr=python3: can't open file '/tmp/pg-green/bench-evidence-bWSw9E/repo/harness/export-evidence.py': [Errno 2] No such file or directory
+: expected 2 to be +0 // Object.is equality
+FAIL: EV-2 schema string: control run: exporter must exit 0; stdout= stderr=python3: can't open file '/tmp/pg-green/bench-evidence-ivqCVZ/repo/harness/export-evidence.py': [Errno 2] No such file or directory
+: expected 2 to be +0 // Object.is equality
+FAIL: EV-3 revision rules: control run: exporter must exit 0; stdout= stderr=python3: can't open file '/tmp/pg-green/bench-evidence-l4qKRx/repo/harness/export-evidence.py': [Errno 2] No such file or directory
+: expected 2 to be +0 // Object.is equality
+FAIL: EV-4 published_at from clock: control run: exporter must exit 0; stdout= stderr=python3: can't open file '/tmp/pg-green/bench-evidence-7riwKY/repo/harness/export-evidence.py': [Errno 2] No such file or directory
+: expected 2 to be +0 // Object.is equality
+FAIL: EV-5 bench_commit rules: EV-5 default commit: exporter must exit 0; stdout= stderr=python3: can't open file '/tmp/pg-green/bench-evidence-D3uchM/repo/harness/export-evidence.py': [Errno 2] No such file or directory
+: expected 2 to be +0 // Object.is equality
+FAIL: EV-6 dirty tree rule: control run: exporter must exit 0; stdout= stderr=python3: can't open file '/tmp/pg-green/bench-evidence-Dpij2m/repo/harness/export-evidence.py': [Errno 2] No such file or directory
+: expected 2 to be +0 // Object.is equality
+FAIL: EV-7 suite hashes: control run: exporter must exit 0; stdout= stderr=python3: can't open file '/tmp/pg-green/bench-evidence-iPFqOS/repo/harness/export-evidence.py': [Errno 2] No such file or directory
+: expected 2 to be +0 // Object.is equality
+FAIL: EV-8 atomic publication: EV-8 exporter must exit 0: python3: can't open file '/tmp/pg-green/bench-evidence-yYE1zk/repo/harness/export-evidence.py': [Errno 2] No such file or directory
+: expected 2 to be +0 // Object.is equality
+FAIL: EV-9 exit codes 0, 3 and 2: control run: exporter must exit 0; stdout= stderr=python3: can't open file '/tmp/pg-green/bench-evidence-ak2Uuu/repo/harness/export-evidence.py': [Errno 2] No such file or directory
+: expected 2 to be +0 // Object.is equality
+FAIL: EV-10 env seams table: EV-10 CLOCK seam: exporter must exit 0; stdout= stderr=python3: can't open file '/tmp/pg-green/bench-evidence-OTwrND/repo/harness/export-evidence.py': [Errno 2] No such file or directory
+: expected 2 to be +0 // Object.is equality
+FAIL: EV-11 no routed list at default paths: EV-11 RN-1 control must exit 0: python3: can't open file '/tmp/pg-green/bench-evidence-iExmf2/repo/harness/export-evidence.py': [Errno 2] No such file or directory
+: expected 2 to be +0 // Object.is equality
+FAIL: EV-20 route key derivation: control run: exporter must exit 0; stdout= stderr=python3: can't open file '/tmp/pg-green/bench-evidence-Ee5S1b/repo/harness/export-evidence.py': [Errno 2] No such file or directory
+: expected 2 to be +0 // Object.is equality
+FAIL: EV-21 null canonical collision stays two rows: control run: exporter must exit 0; stdout= stderr=python3: can't open file '/tmp/pg-green/bench-evidence-GzlZS0/repo/harness/export-evidence.py': [Errno 2] No such file or directory
+: expected 2 to be +0 // Object.is equality
+FAIL: EV-22 canonical id separation: control run: exporter must exit 0; stdout= stderr=python3: can't open file '/tmp/pg-green/bench-evidence-BnpyZL/repo/harness/export-evidence.py': [Errno 2] No such file or directory
+: expected 2 to be +0 // Object.is equality
+FAIL: EV-23 effort isolation: control run: exporter must exit 0; stdout= stderr=python3: can't open file '/tmp/pg-green/bench-evidence-sAmlgH/repo/harness/export-evidence.py': [Errno 2] No such file or directory
+: expected 2 to be +0 // Object.is equality
+FAIL: EV-24 suite role mapping: control run: exporter must exit 0; stdout= stderr=python3: can't open file '/tmp/pg-green/bench-evidence-mTRIQz/repo/harness/export-evidence.py': [Errno 2] No such file or directory
+: expected 2 to be +0 // Object.is equality
+FAIL: EV-25 count rule per source: control run: exporter must exit 0; stdout= stderr=python3: can't open file '/tmp/pg-green/bench-evidence-K23a6r/repo/harness/export-evidence.py': [Errno 2] No such file or directory
+: expected 2 to be +0 // Object.is equality
+FAIL: EV-26 evidence dates: control run: exporter must exit 0; stdout= stderr=python3: can't open file '/tmp/pg-green/bench-evidence-8fRpPS/repo/harness/export-evidence.py': [Errno 2] No such file or directory
+: expected 2 to be +0 // Object.is equality
+FAIL: EV-30 run shape: control run: exporter must exit 0; stdout= stderr=python3: can't open file '/tmp/pg-green/bench-evidence-X20RsQ/repo/harness/export-evidence.py': [Errno 2] No such file or directory
+: expected 2 to be +0 // Object.is equality
+FAIL: EV-31 token mapping and nulls: control run: exporter must exit 0; stdout= stderr=python3: can't open file '/tmp/pg-green/bench-evidence-1N3OJc/repo/harness/export-evidence.py': [Errno 2] No such file or directory
+: expected 2 to be +0 // Object.is equality
+FAIL: EV-32 run states: control run: exporter must exit 0; stdout= stderr=python3: can't open file '/tmp/pg-green/bench-evidence-vqcO4p/repo/harness/export-evidence.py': [Errno 2] No such file or directory
+: expected 2 to be +0 // Object.is equality
+FAIL: EV-33 no stale score carry: EV-33 run: exporter must exit 0; stdout= stderr=python3: can't open file '/tmp/pg-green/bench-evidence-lAd2fY/repo/harness/export-evidence.py': [Errno 2] No such file or directory
+: expected 2 to be +0 // Object.is equality
+FAIL: EV-34 review per-run values: control run: exporter must exit 0; stdout= stderr=python3: can't open file '/tmp/pg-green/bench-evidence-5G6WEV/repo/harness/export-evidence.py': [Errno 2] No such file or directory
+: expected 2 to be +0 // Object.is equality
+FAIL: EV-35 withdrawn mark preserved: EV-35 run: exporter must exit 0; stdout= stderr=python3: can't open file '/tmp/pg-green/bench-evidence-X76l1E/repo/harness/export-evidence.py': [Errno 2] No such file or directory
+: expected 2 to be +0 // Object.is equality
+FAIL: EV-40 merged real-work row and task sum: control run: exporter must exit 0; stdout= stderr=python3: can't open file '/tmp/pg-green/bench-evidence-e33XEd/repo/harness/export-evidence.py': [Errno 2] No such file or directory
+: expected 2 to be +0 // Object.is equality
+FAIL: EV-41 real-work token rule and fields: control run: exporter must exit 0; stdout= stderr=python3: can't open file '/tmp/pg-green/bench-evidence-jGNdL3/repo/harness/export-evidence.py': [Errno 2] No such file or directory
+: expected 2 to be +0 // Object.is equality
+FAIL: EV-42 real-work role set: control run: exporter must exit 0; stdout= stderr=python3: can't open file '/tmp/pg-green/bench-evidence-sEnl7l/repo/harness/export-evidence.py': [Errno 2] No such file or directory
+: expected 2 to be +0 // Object.is equality
+FAIL: EV-43a filter absent path: control run: exporter must exit 0; stdout= stderr=python3: can't open file '/tmp/pg-green/bench-evidence-j86Gc5/repo/harness/export-evidence.py': [Errno 2] No such file or directory
+: expected 2 to be +0 // Object.is equality
+FAIL: EV-43b run_check filter sums: EV-43b filtered run: exporter must exit 0; stdout= stderr=python3: can't open file '/tmp/pg-green/bench-evidence-HSVdF9/repo/harness/export-evidence.py': [Errno 2] No such file or directory
+: expected 2 to be +0 // Object.is equality
+FAIL: EV-43c incomplete database fails closed: EV-43c RN-1 control must exit 0: expected 2 to be +0 // Object.is equality
+FAIL: EV-43d read-only database open: EV-43d read-only run: exporter must exit 0; stdout= stderr=python3: can't open file '/tmp/pg-green/bench-evidence-z10QCQ/repo/harness/export-evidence.py': [Errno 2] No such file or directory
+: expected 2 to be +0 // Object.is equality
+FAIL: EV-43e outcome input differential: EV-43e filtered run: exporter must exit 0; stdout= stderr=python3: can't open file '/tmp/pg-green/bench-evidence-uTUkpx/repo/harness/export-evidence.py': [Errno 2] No such file or directory
+: expected 2 to be +0 // Object.is equality
+FAIL: EV-43f missing outcome input fails closed: EV-43f RN-1 control must exit 0: expected 2 to be +0 // Object.is equality
+FAIL: EV-43g run_check seams and default path: EV-43g seam: exporter must exit 0; stdout= stderr=python3: can't open file '/tmp/pg-green/bench-evidence-pKHjS1/repo/harness/export-evidence.py': [Errno 2] No such file or directory
+: expected 2 to be +0 // Object.is equality
+FAIL: EV-44 real-work MIN_COUNT boundary: control run: exporter must exit 0; stdout= stderr=python3: can't open file '/tmp/pg-green/bench-evidence-zemm9x/repo/harness/export-evidence.py': [Errno 2] No such file or directory
+: expected 2 to be +0 // Object.is equality
+FAIL: EV-50 coverage grid: control run: exporter must exit 0; stdout= stderr=python3: can't open file '/tmp/pg-green/bench-evidence-Zej3tt/repo/harness/export-evidence.py': [Errno 2] No such file or directory
+: expected 2 to be +0 // Object.is equality
+FAIL: EV-51 no sibling fill: control run: exporter must exit 0; stdout= stderr=python3: can't open file '/tmp/pg-green/bench-evidence-AeG83r/repo/harness/export-evidence.py': [Errno 2] No such file or directory
+: expected 2 to be +0 // Object.is equality
+FAIL: EV-52 empty and renamed routed lists: control run: exporter must exit 0; stdout= stderr=python3: can't open file '/tmp/pg-green/bench-evidence-ndgnfO/repo/harness/export-evidence.py': [Errno 2] No such file or directory
+: expected 2 to be +0 // Object.is equality
+FAIL: EV-53 catalog read failures: control run: exporter must exit 0; stdout= stderr=python3: can't open file '/tmp/pg-green/bench-evidence-dWpMPM/repo/harness/export-evidence.py': [Errno 2] No such file or directory
+: expected 2 to be +0 // Object.is equality
+FAIL: EV-60 requests empty by default: control run: exporter must exit 0; stdout= stderr=python3: can't open file '/tmp/pg-green/bench-evidence-AE47e7/repo/harness/export-evidence.py': [Errno 2] No such file or directory
+: expected 2 to be +0 // Object.is equality
+FAIL: EV-61 answer per request: EV-61 run: exporter must exit 0; stdout= stderr=python3: can't open file '/tmp/pg-green/bench-evidence-usnyCX/repo/harness/export-evidence.py': [Errno 2] No such file or directory
+: expected 2 to be +0 // Object.is equality
+FAIL: EV-62 PM request variants A, B and C: EV-62 variant A run: exporter must exit 0; stdout= stderr=python3: can't open file '/tmp/pg-green/bench-evidence-6jlBVn/repo/harness/export-evidence.py': [Errno 2] No such file or directory
+: expected 2 to be +0 // Object.is equality
+FAIL: EV-63 scored request date: EV-63 run: exporter must exit 0; stdout= stderr=python3: can't open file '/tmp/pg-green/bench-evidence-3hz7HO/repo/harness/export-evidence.py': [Errno 2] No such file or directory
+: expected 2 to be +0 // Object.is equality
+FAIL: EV-64 request date and effort match: EV-64 run: exporter must exit 0; stdout= stderr=python3: can't open file '/tmp/pg-green/bench-evidence-y96HNy/repo/harness/export-evidence.py': [Errno 2] No such file or directory
+: expected 2 to be +0 // Object.is equality
+FAIL: EV-65 unknown request fields: EV-65 run: exporter must exit 0; stdout= stderr=python3: can't open file '/tmp/pg-green/bench-evidence-wgUiSq/repo/harness/export-evidence.py': [Errno 2] No such file or directory
+: expected 2 to be +0 // Object.is equality
+FAIL: EV-66 malformed requests: EV-66 RN-1 control must exit 0: expected 2 to be +0 // Object.is equality
+FAIL: EV-70 read failure matrix: control run: exporter must exit 0; stdout= stderr=python3: can't open file '/tmp/pg-green/bench-evidence-dfXIFy/repo/harness/export-evidence.py': [Errno 2] No such file or directory
+: expected 2 to be +0 // Object.is equality
+FAIL: EV-80 hostile row fields filtered: control run: exporter must exit 0; stdout= stderr=python3: can't open file '/tmp/pg-green/bench-evidence-Wn8Hfg/repo/harness/export-evidence.py': [Errno 2] No such file or directory
+: expected 2 to be +0 // Object.is equality
+FAIL: EV-81 leak check on output: control run: exporter must exit 0; stdout= stderr=python3: can't open file '/tmp/pg-green/bench-evidence-Lrx25Q/repo/harness/export-evidence.py': [Errno 2] No such file or directory
+: expected 2 to be +0 // Object.is equality
+FAIL: EV-82 leak check control: control run: exporter must exit 0; stdout= stderr=python3: can't open file '/tmp/pg-green/bench-evidence-BfP3qY/repo/harness/export-evidence.py': [Errno 2] No such file or directory
+: expected 2 to be +0 // Object.is equality
+FAIL: EV-90 committed file shape: EV-90 docs/assets/data/evidence.json must exist (Green task 1.7): expected false to be true // Object.is equality
+PASS: EV-G1 fixture parse and count
+PASS: EV-G2 coverage helper on empty rows
+PASS: EV-G3 key table size
+PASS: EV-G4 scratch builder clean tree
+PASS: EV-G5 no fixture or live writes
+PASS: EV-G6 validator bad copies
+PASS: EV-G7 not root
+=== Total: 58 checks (PASS=7, FAIL=51) ===
+
+ ❯ tests/meta/evidence-file.test.ts (58 tests | 51 failed) 1980ms
+   ❯ EV-1 to EV-11 file shape and publication (11)
+     × EV-1 top-level keys are the eight FR-1 keys, with no filter key when unfiltered 47ms
+     × EV-2 schema equals bench-evidence/1 36ms
+     × EV-3 revision starts at 1, rises by 1 from previous, and rejects bad revisions 35ms
+     × EV-4 published_at equals the clock override and parses without one 36ms
+     × EV-5 bench_commit equals scratch HEAD and the override wins 35ms
+     × EV-6 dirty and staged trees exit 2 with no file; clean tree exits 0 35ms
+     × EV-7 suites hold six ids with 64-hex hashes; one score edit changes one hash 35ms
+     × EV-8 atomic publication leaves no temp file and keeps previous bytes on failure 34ms
+     × EV-9 exit 0 for a new revision, exit 3 on metadata-only change, exit 2 on usage errors 35ms
+     × EV-10 each BENCH_EVIDENCE seam works alone and a flag beats its seam 36ms
+     × EV-11 with HOME at the scratch folder and no routes input exits 2 36ms
+   ❯ EV-20 to EV-26 identity and count rule (7)
+     × EV-20 key derivation table holds for at least eight route strings 34ms
+     × EV-21 two providers with one key and null ids give two rows 35ms
+     × EV-22 one key with two canonical ids gives two rows 37ms
+     × EV-23 evidence at one effort never counts for another effort 35ms
+     × EV-24 suite to role-type table holds and no row averages two suites 36ms
+     × EV-25 count rule table per source file with malformed field reasons 35ms
+     × EV-26 evidence_date is a source date, never the clock date 35ms
+   ❯ EV-30 to EV-35 batch rows (6)
+     × EV-30 each run holds run_id, date, score, state and four-class tokens 36ms
+     × EV-31 tracks rows give null tokens; a benchmark n=1 row maps usage one to one 35ms
+     × EV-32 regraded keeps run_id, old revision is withdrawn and leaves n, worst and median 35ms
+     × EV-33 a malformed source row never carries the previous counted score 34ms
+     × EV-34 review rows carry per-run recall and false claims or do not count 35ms
+     × EV-35 a withdrawn mark in previous.json stays withdrawn 34ms
+   ❯ EV-40 to EV-44 real-work rows (11)
+     × EV-40 one merged model gives one unrecorded row with aggregates once 35ms
+     × EV-41 real-work tokens are null with the stated reason; window and sums follow the source 35ms
+     × EV-42 real_work rows exist only for build, tests, record and acceptance 35ms
+     × EV-43a absent run_check database gives no filter key and ignores outcome input 35ms
+     × EV-43b only the checked left_pick=0 run enters the sums 61ms
+     × EV-43c a database without the table or a column exits 2 and publishes nothing 56ms
+     × EV-43d the database opens read-only on a read-only file 58ms
+     × EV-43e with the database present the outcome input is the source 57ms
+     × EV-43f database present with missing outcome input exits 2 and publishes nothing 56ms
+     × EV-43g run-check flag beats seam; missing file is no filter; default path applies 58ms
+     × EV-44 real-work counts at five and not at four; a null rate never counts 37ms
+   ❯ EV-50 to EV-53 coverage and read failures (4)
+     × EV-50 coverage grid holds for every routed key and role type 35ms
+     × EV-51 a routed model with no evidence never takes a sibling score 36ms
+     × EV-52 empty routed list keeps previous rows marked no evidence; renamed envelope exits 2 36ms
+     × EV-53 failed catalog reads publish nothing; missing catalog is allowed 36ms
+   ❯ EV-60 to EV-66 requests (7)
+     × EV-60 requests is an empty list with no request source 35ms
+     × EV-61 answers equal requests by id, seven of seven 35ms
+     × EV-62 the PM subq request is skipped with the exact provider reason 34ms
+     × EV-63 the scorable synthetic request is scored on the evidence date 35ms
+     × EV-64 stale evidence and wrong effort never score a request 33ms
+     × EV-65 unknown key, effort and role type give skipped answers with the rule name 35ms
+     × EV-66 malformed request files fail closed or answer every request 36ms
+   ❯ EV-70 to EV-90 read failures and committed file (5)
+     × EV-70 read-failure matrix per source and failure kind 35ms
+     × EV-80 hostile source fields never reach the output 35ms
+     × EV-81 leak check passes over the exporter output 35ms
+     × EV-82 leak check bites on a planted private path (control first) 33ms
+     × EV-90 the committed evidence file matches the shape table 1ms
+   ✓ guards that pass at Red (7)
+     ✓ EV-G1 every fixture parses and the count equals the labeled count 1ms
+     ✓ EV-G2 the coverage helper fails on empty rows 1ms
+     ✓ EV-G3 the key table holds at least the labeled minimum 0ms
+     ✓ EV-G4 the scratch builder gives a clean tree 26ms
+     ✓ EV-G5 fixture and live evidence hashes are unchanged 1ms
+     ✓ EV-G6 the EV-90 validator rejects the nine bad copies 2ms
+     ✓ EV-G7 the suite does not run as root 0ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 51 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/meta/evidence-file.test.ts > EV-1 to EV-11 file shape and publication > EV-1 top-level keys are the eight FR-1 keys, with no filter key when unfiltered
+AssertionError: control run: exporter must exit 0; stdout= stderr=python3: can't open file '/tmp/pg-green/bench-evidence-bWSw9E/repo/harness/export-evidence.py': [Errno 2] No such file or directory
+: expected 2 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 2
+
+ ❯ expectGood tests/meta/evidence-file.test.ts:312:108
+    310|
+    311| function expectGood(result: RunResult, label: string): Json {
+    312|   expect(result.status, `${label}: exporter must exit 0; stdout=${resu…
+       |                                                                                                            ^
+    313|   expect(existsSync(result.out), `${label}: output file must exist`).t…
+    314|   return readJson(result.out);
+ ❯ goodRun tests/meta/evidence-file.test.ts:332:15
+ ❯ tests/meta/evidence-file.test.ts:466:23
+ ❯ check tests/meta/evidence-file.test.ts:61:11
+ ❯ tests/meta/evidence-file.test.ts:464:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/51]⎯
+
+ FAIL  tests/meta/evidence-file.test.ts > EV-1 to EV-11 file shape and publication > EV-2 schema equals bench-evidence/1
+AssertionError: control run: exporter must exit 0; stdout= stderr=python3: can't open file '/tmp/pg-green/bench-evidence-ivqCVZ/repo/harness/export-evidence.py': [Errno 2] No such file or directory
+: expected 2 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 2
+
+ ❯ expectGood tests/meta/evidence-file.test.ts:312:108
+    310|
+    311| function expectGood(result: RunResult, label: string): Json {
+    312|   expect(result.status, `${label}: exporter must exit 0; stdout=${resu…
+       |                                                                                                            ^
+    313|   expect(existsSync(result.out), `${label}: output file must exist`).t…
+    314|   return readJson(result.out);
+ ❯ goodRun tests/meta/evidence-file.test.ts:332:15
+ ❯ tests/meta/evidence-file.test.ts:476:23
+ ❯ check tests/meta/evidence-file.test.ts:61:11
+ ❯ tests/meta/evidence-file.test.ts:474:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/51]⎯
+
+ FAIL  tests/meta/evidence-file.test.ts > EV-1 to EV-11 file shape and publication > EV-3 revision starts at 1, rises by 1 from previous, and rejects bad revisions
+AssertionError: control run: exporter must exit 0; stdout= stderr=python3: can't open file '/tmp/pg-green/bench-evidence-l4qKRx/repo/harness/export-evidence.py': [Errno 2] No such file or directory
+: expected 2 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 2
+
+ ❯ expectGood tests/meta/evidence-file.test.ts:312:108
+    310|
+    311| function expectGood(result: RunResult, label: string): Json {
+    312|   expect(result.status, `${label}: exporter must exit 0; stdout=${resu…
+       |                                                                                                            ^
+    313|   expect(existsSync(result.out), `${label}: output file must exist`).t…
+    314|   return readJson(result.out);
+ ❯ goodRun tests/meta/evidence-file.test.ts:332:15
+ ❯ tests/meta/evidence-file.test.ts:485:21
+ ❯ check tests/meta/evidence-file.test.ts:61:11
+ ❯ tests/meta/evidence-file.test.ts:483:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/51]⎯
+
+ FAIL  tests/meta/evidence-file.test.ts > EV-1 to EV-11 file shape and publication > EV-4 published_at equals the clock override and parses without one
+AssertionError: control run: exporter must exit 0; stdout= stderr=python3: can't open file '/tmp/pg-green/bench-evidence-7riwKY/repo/harness/export-evidence.py': [Errno 2] No such file or directory
+: expected 2 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 2
+
+ ❯ expectGood tests/meta/evidence-file.test.ts:312:108
+    310|
+    311| function expectGood(result: RunResult, label: string): Json {
+    312|   expect(result.status, `${label}: exporter must exit 0; stdout=${resu…
+       |                                                                                                            ^
+    313|   expect(existsSync(result.out), `${label}: output file must exist`).t…
+    314|   return readJson(result.out);
+ ❯ goodRun tests/meta/evidence-file.test.ts:332:15
+ ❯ tests/meta/evidence-file.test.ts:525:23
+ ❯ check tests/meta/evidence-file.test.ts:61:11
+ ❯ tests/meta/evidence-file.test.ts:523:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/51]⎯
+
+ FAIL  tests/meta/evidence-file.test.ts > EV-1 to EV-11 file shape and publication > EV-5 bench_commit equals scratch HEAD and the override wins
+AssertionError: EV-5 default commit: exporter must exit 0; stdout= stderr=python3: can't open file '/tmp/pg-green/bench-evidence-D3uchM/repo/harness/export-evidence.py': [Errno 2] No such file or directory
+: expected 2 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 2
+
+ ❯ expectGood tests/meta/evidence-file.test.ts:312:108
+    310|
+    311| function expectGood(result: RunResult, label: string): Json {
+    312|   expect(result.status, `${label}: exporter must exit 0; stdout=${resu…
+       |                                                                                                            ^
+    313|   expect(existsSync(result.out), `${label}: output file must exist`).t…
+    314|   return readJson(result.out);
+ ❯ tests/meta/evidence-file.test.ts:538:19
+ ❯ check tests/meta/evidence-file.test.ts:61:11
+ ❯ tests/meta/evidence-file.test.ts:535:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/51]⎯
+
+ FAIL  tests/meta/evidence-file.test.ts > EV-1 to EV-11 file shape and publication > EV-6 dirty and staged trees exit 2 with no file; clean tree exits 0
+AssertionError: control run: exporter must exit 0; stdout= stderr=python3: can't open file '/tmp/pg-green/bench-evidence-Dpij2m/repo/harness/export-evidence.py': [Errno 2] No such file or directory
+: expected 2 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 2
+
+ ❯ expectGood tests/meta/evidence-file.test.ts:312:108
+    310|
+    311| function expectGood(result: RunResult, label: string): Json {
+    312|   expect(result.status, `${label}: exporter must exit 0; stdout=${resu…
+       |                                                                                                            ^
+    313|   expect(existsSync(result.out), `${label}: output file must exist`).t…
+    314|   return readJson(result.out);
+ ❯ goodRun tests/meta/evidence-file.test.ts:332:15
+ ❯ tests/meta/evidence-file.test.ts:555:23
+ ❯ check tests/meta/evidence-file.test.ts:61:11
+ ❯ tests/meta/evidence-file.test.ts:553:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/51]⎯
+
+ FAIL  tests/meta/evidence-file.test.ts > EV-1 to EV-11 file shape and publication > EV-7 suites hold six ids with 64-hex hashes; one score edit changes one hash
+AssertionError: control run: exporter must exit 0; stdout= stderr=python3: can't open file '/tmp/pg-green/bench-evidence-iPFqOS/repo/harness/export-evidence.py': [Errno 2] No such file or directory
+: expected 2 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 2
+
+ ❯ expectGood tests/meta/evidence-file.test.ts:312:108
+    310|
+    311| function expectGood(result: RunResult, label: string): Json {
+    312|   expect(result.status, `${label}: exporter must exit 0; stdout=${resu…
+       |                                                                                                            ^
+    313|   expect(existsSync(result.out), `${label}: output file must exist`).t…
+    314|   return readJson(result.out);
+ ❯ goodRun tests/meta/evidence-file.test.ts:332:15
+ ❯ tests/meta/evidence-file.test.ts:577:23
+ ❯ check tests/meta/evidence-file.test.ts:61:11
+ ❯ tests/meta/evidence-file.test.ts:575:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/51]⎯
+
+ FAIL  tests/meta/evidence-file.test.ts > EV-1 to EV-11 file shape and publication > EV-8 atomic publication leaves no temp file and keeps previous bytes on failure
+AssertionError: EV-8 exporter must exit 0: python3: can't open file '/tmp/pg-green/bench-evidence-yYE1zk/repo/harness/export-evidence.py': [Errno 2] No such file or directory
+: expected 2 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 2
+
+ ❯ tests/meta/evidence-file.test.ts:616:68
+    614|         cwd: scratch.repo, env: childEnv(scratch), encoding: "utf8", t…
+    615|       });
+    616|       expect(ok.status, `EV-8 exporter must exit 0: ${ok.stderr}`).toB…
+       |                                                                    ^
+    617|       expect(readdirSync(outDir).sort()).toEqual(["evidence.json"]);
+    618|       if (existsSync(EXPORTER)) {
+ ❯ check tests/meta/evidence-file.test.ts:61:11
+ ❯ tests/meta/evidence-file.test.ts:608:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/51]⎯
+
+ FAIL  tests/meta/evidence-file.test.ts > EV-1 to EV-11 file shape and publication > EV-9 exit 0 for a new revision, exit 3 on metadata-only change, exit 2 on usage errors
+AssertionError: control run: exporter must exit 0; stdout= stderr=python3: can't open file '/tmp/pg-green/bench-evidence-ak2Uuu/repo/harness/export-evidence.py': [Errno 2] No such file or directory
+: expected 2 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 2
+
+ ❯ expectGood tests/meta/evidence-file.test.ts:312:108
+    310|
+    311| function expectGood(result: RunResult, label: string): Json {
+    312|   expect(result.status, `${label}: exporter must exit 0; stdout=${resu…
+       |                                                                                                            ^
+    313|   expect(existsSync(result.out), `${label}: output file must exist`).t…
+    314|   return readJson(result.out);
+ ❯ goodRun tests/meta/evidence-file.test.ts:332:15
+ ❯ tests/meta/evidence-file.test.ts:641:21
+ ❯ check tests/meta/evidence-file.test.ts:61:11
+ ❯ tests/meta/evidence-file.test.ts:639:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/51]⎯
+
+ FAIL  tests/meta/evidence-file.test.ts > EV-1 to EV-11 file shape and publication > EV-10 each BENCH_EVIDENCE seam works alone and a flag beats its seam
+AssertionError: EV-10 CLOCK seam: exporter must exit 0; stdout= stderr=python3: can't open file '/tmp/pg-green/bench-evidence-OTwrND/repo/harness/export-evidence.py': [Errno 2] No such file or directory
+: expected 2 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 2
+
+ ❯ expectGood tests/meta/evidence-file.test.ts:312:108
+    310|
+    311| function expectGood(result: RunResult, label: string): Json {
+    312|   expect(result.status, `${label}: exporter must exit 0; stdout=${resu…
+       |                                                                                                            ^
+    313|   expect(existsSync(result.out), `${label}: output file must exist`).t…
+    314|   return readJson(result.out);
+ ❯ tests/meta/evidence-file.test.ts:671:14
+ ❯ check tests/meta/evidence-file.test.ts:61:11
+ ❯ tests/meta/evidence-file.test.ts:664:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/51]⎯
+
+ FAIL  tests/meta/evidence-file.test.ts > EV-1 to EV-11 file shape and publication > EV-11 with HOME at the scratch folder and no routes input exits 2
+AssertionError: EV-11 RN-1 control must exit 0: python3: can't open file '/tmp/pg-green/bench-evidence-iExmf2/repo/harness/export-evidence.py': [Errno 2] No such file or directory
+: expected 2 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 2
+
+ ❯ tests/meta/evidence-file.test.ts:774:83
+    772|         "--catalog", catalogArg(), "--routes", join(FIX, "routes.json"…
+    773|       ]);
+    774|       expect(control.status, `EV-11 RN-1 control must exit 0: ${contro…
+       |                                                                                   ^
+    775|       const hostile = runExporter(scratch, [
+    776|         "--clock", String(EXPECTED.clock), "--bench-commit", scratch.h…
+ ❯ check tests/meta/evidence-file.test.ts:61:11
+ ❯ tests/meta/evidence-file.test.ts:768:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/51]⎯
+
+ FAIL  tests/meta/evidence-file.test.ts > EV-20 to EV-26 identity and count rule > EV-20 key derivation table holds for at least eight route strings
+AssertionError: control run: exporter must exit 0; stdout= stderr=python3: can't open file '/tmp/pg-green/bench-evidence-Ee5S1b/repo/harness/export-evidence.py': [Errno 2] No such file or directory
+: expected 2 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 2
+
+ ❯ expectGood tests/meta/evidence-file.test.ts:312:108
+    310|
+    311| function expectGood(result: RunResult, label: string): Json {
+    312|   expect(result.status, `${label}: exporter must exit 0; stdout=${resu…
+       |                                                                                                            ^
+    313|   expect(existsSync(result.out), `${label}: output file must exist`).t…
+    314|   return readJson(result.out);
+ ❯ goodRun tests/meta/evidence-file.test.ts:332:15
+ ❯ tests/meta/evidence-file.test.ts:814:23
+ ❯ check tests/meta/evidence-file.test.ts:61:11
+ ❯ tests/meta/evidence-file.test.ts:789:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/51]⎯
+
+ FAIL  tests/meta/evidence-file.test.ts > EV-20 to EV-26 identity and count rule > EV-21 two providers with one key and null ids give two rows
+AssertionError: control run: exporter must exit 0; stdout= stderr=python3: can't open file '/tmp/pg-green/bench-evidence-GzlZS0/repo/harness/export-evidence.py': [Errno 2] No such file or directory
+: expected 2 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 2
+
+ ❯ expectGood tests/meta/evidence-file.test.ts:312:108
+    310|
+    311| function expectGood(result: RunResult, label: string): Json {
+    312|   expect(result.status, `${label}: exporter must exit 0; stdout=${resu…
+       |                                                                                                            ^
+    313|   expect(existsSync(result.out), `${label}: output file must exist`).t…
+    314|   return readJson(result.out);
+ ❯ goodRun tests/meta/evidence-file.test.ts:332:15
+ ❯ tests/meta/evidence-file.test.ts:826:23
+ ❯ check tests/meta/evidence-file.test.ts:61:11
+ ❯ tests/meta/evidence-file.test.ts:824:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/51]⎯
+
+ FAIL  tests/meta/evidence-file.test.ts > EV-20 to EV-26 identity and count rule > EV-22 one key with two canonical ids gives two rows
+AssertionError: control run: exporter must exit 0; stdout= stderr=python3: can't open file '/tmp/pg-green/bench-evidence-BnpyZL/repo/harness/export-evidence.py': [Errno 2] No such file or directory
+: expected 2 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 2
+
+ ❯ expectGood tests/meta/evidence-file.test.ts:312:108
+    310|
+    311| function expectGood(result: RunResult, label: string): Json {
+    312|   expect(result.status, `${label}: exporter must exit 0; stdout=${resu…
+       |                                                                                                            ^
+    313|   expect(existsSync(result.out), `${label}: output file must exist`).t…
+    314|   return readJson(result.out);
+ ❯ goodRun tests/meta/evidence-file.test.ts:332:15
+ ❯ tests/meta/evidence-file.test.ts:842:23
+ ❯ check tests/meta/evidence-file.test.ts:61:11
+ ❯ tests/meta/evidence-file.test.ts:840:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/51]⎯
+
+ FAIL  tests/meta/evidence-file.test.ts > EV-20 to EV-26 identity and count rule > EV-23 evidence at one effort never counts for another effort
+AssertionError: control run: exporter must exit 0; stdout= stderr=python3: can't open file '/tmp/pg-green/bench-evidence-sAmlgH/repo/harness/export-evidence.py': [Errno 2] No such file or directory
+: expected 2 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 2
+
+ ❯ expectGood tests/meta/evidence-file.test.ts:312:108
+    310|
+    311| function expectGood(result: RunResult, label: string): Json {
+    312|   expect(result.status, `${label}: exporter must exit 0; stdout=${resu…
+       |                                                                                                            ^
+    313|   expect(existsSync(result.out), `${label}: output file must exist`).t…
+    314|   return readJson(result.out);
+ ❯ goodRun tests/meta/evidence-file.test.ts:332:15
+ ❯ tests/meta/evidence-file.test.ts:854:23
+ ❯ check tests/meta/evidence-file.test.ts:61:11
+ ❯ tests/meta/evidence-file.test.ts:852:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/51]⎯
+
+ FAIL  tests/meta/evidence-file.test.ts > EV-20 to EV-26 identity and count rule > EV-24 suite to role-type table holds and no row averages two suites
+AssertionError: control run: exporter must exit 0; stdout= stderr=python3: can't open file '/tmp/pg-green/bench-evidence-mTRIQz/repo/harness/export-evidence.py': [Errno 2] No such file or directory
+: expected 2 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 2
+
+ ❯ expectGood tests/meta/evidence-file.test.ts:312:108
+    310|
+    311| function expectGood(result: RunResult, label: string): Json {
+    312|   expect(result.status, `${label}: exporter must exit 0; stdout=${resu…
+       |                                                                                                            ^
+    313|   expect(existsSync(result.out), `${label}: output file must exist`).t…
+    314|   return readJson(result.out);
+ ❯ goodRun tests/meta/evidence-file.test.ts:332:15
+ ❯ tests/meta/evidence-file.test.ts:869:23
+ ❯ check tests/meta/evidence-file.test.ts:61:11
+ ❯ tests/meta/evidence-file.test.ts:867:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/51]⎯
+
+ FAIL  tests/meta/evidence-file.test.ts > EV-20 to EV-26 identity and count rule > EV-25 count rule table per source file with malformed field reasons
+AssertionError: control run: exporter must exit 0; stdout= stderr=python3: can't open file '/tmp/pg-green/bench-evidence-K23a6r/repo/harness/export-evidence.py': [Errno 2] No such file or directory
+: expected 2 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 2
+
+ ❯ expectGood tests/meta/evidence-file.test.ts:312:108
+    310|
+    311| function expectGood(result: RunResult, label: string): Json {
+    312|   expect(result.status, `${label}: exporter must exit 0; stdout=${resu…
+       |                                                                                                            ^
+    313|   expect(existsSync(result.out), `${label}: output file must exist`).t…
+    314|   return readJson(result.out);
+ ❯ goodRun tests/meta/evidence-file.test.ts:332:15
+ ❯ tests/meta/evidence-file.test.ts:926:23
+ ❯ check tests/meta/evidence-file.test.ts:61:11
+ ❯ tests/meta/evidence-file.test.ts:896:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/51]⎯
+
+ FAIL  tests/meta/evidence-file.test.ts > EV-20 to EV-26 identity and count rule > EV-26 evidence_date is a source date, never the clock date
+AssertionError: control run: exporter must exit 0; stdout= stderr=python3: can't open file '/tmp/pg-green/bench-evidence-8fRpPS/repo/harness/export-evidence.py': [Errno 2] No such file or directory
+: expected 2 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 2
+
+ ❯ expectGood tests/meta/evidence-file.test.ts:312:108
+    310|
+    311| function expectGood(result: RunResult, label: string): Json {
+    312|   expect(result.status, `${label}: exporter must exit 0; stdout=${resu…
+       |                                                                                                            ^
+    313|   expect(existsSync(result.out), `${label}: output file must exist`).t…
+    314|   return readJson(result.out);
+ ❯ goodRun tests/meta/evidence-file.test.ts:332:15
+ ❯ tests/meta/evidence-file.test.ts:982:23
+ ❯ check tests/meta/evidence-file.test.ts:61:11
+ ❯ tests/meta/evidence-file.test.ts:980:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/51]⎯
+
+ FAIL  tests/meta/evidence-file.test.ts > EV-30 to EV-35 batch rows > EV-30 each run holds run_id, date, score, state and four-class tokens
+AssertionError: control run: exporter must exit 0; stdout= stderr=python3: can't open file '/tmp/pg-green/bench-evidence-X20RsQ/repo/harness/export-evidence.py': [Errno 2] No such file or directory
+: expected 2 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 2
+
+ ❯ expectGood tests/meta/evidence-file.test.ts:312:108
+    310|
+    311| function expectGood(result: RunResult, label: string): Json {
+    312|   expect(result.status, `${label}: exporter must exit 0; stdout=${resu…
+       |                                                                                                            ^
+    313|   expect(existsSync(result.out), `${label}: output file must exist`).t…
+    314|   return readJson(result.out);
+ ❯ goodRun tests/meta/evidence-file.test.ts:332:15
+ ❯ tests/meta/evidence-file.test.ts:1001:23
+ ❯ check tests/meta/evidence-file.test.ts:61:11
+ ❯ tests/meta/evidence-file.test.ts:1000:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/51]⎯
+
+ FAIL  tests/meta/evidence-file.test.ts > EV-30 to EV-35 batch rows > EV-31 tracks rows give null tokens; a benchmark n=1 row maps usage one to one
+AssertionError: control run: exporter must exit 0; stdout= stderr=python3: can't open file '/tmp/pg-green/bench-evidence-1N3OJc/repo/harness/export-evidence.py': [Errno 2] No such file or directory
+: expected 2 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 2
+
+ ❯ expectGood tests/meta/evidence-file.test.ts:312:108
+    310|
+    311| function expectGood(result: RunResult, label: string): Json {
+    312|   expect(result.status, `${label}: exporter must exit 0; stdout=${resu…
+       |                                                                                                            ^
+    313|   expect(existsSync(result.out), `${label}: output file must exist`).t…
+    314|   return readJson(result.out);
+ ❯ goodRun tests/meta/evidence-file.test.ts:332:15
+ ❯ tests/meta/evidence-file.test.ts:1021:23
+ ❯ check tests/meta/evidence-file.test.ts:61:11
+ ❯ tests/meta/evidence-file.test.ts:1020:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[20/51]⎯
+
+ FAIL  tests/meta/evidence-file.test.ts > EV-30 to EV-35 batch rows > EV-32 regraded keeps run_id, old revision is withdrawn and leaves n, worst and median
+AssertionError: control run: exporter must exit 0; stdout= stderr=python3: can't open file '/tmp/pg-green/bench-evidence-vqcO4p/repo/harness/export-evidence.py': [Errno 2] No such file or directory
+: expected 2 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 2
+
+ ❯ expectGood tests/meta/evidence-file.test.ts:312:108
+    310|
+    311| function expectGood(result: RunResult, label: string): Json {
+    312|   expect(result.status, `${label}: exporter must exit 0; stdout=${resu…
+       |                                                                                                            ^
+    313|   expect(existsSync(result.out), `${label}: output file must exist`).t…
+    314|   return readJson(result.out);
+ ❯ goodRun tests/meta/evidence-file.test.ts:332:15
+ ❯ tests/meta/evidence-file.test.ts:1045:23
+ ❯ check tests/meta/evidence-file.test.ts:61:11
+ ❯ tests/meta/evidence-file.test.ts:1043:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[21/51]⎯
+
+ FAIL  tests/meta/evidence-file.test.ts > EV-30 to EV-35 batch rows > EV-33 a malformed source row never carries the previous counted score
+AssertionError: EV-33 run: exporter must exit 0; stdout= stderr=python3: can't open file '/tmp/pg-green/bench-evidence-lAd2fY/repo/harness/export-evidence.py': [Errno 2] No such file or directory
+: expected 2 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 2
+
+ ❯ expectGood tests/meta/evidence-file.test.ts:312:108
+    310|
+    311| function expectGood(result: RunResult, label: string): Json {
+    312|   expect(result.status, `${label}: exporter must exit 0; stdout=${resu…
+       |                                                                                                            ^
+    313|   expect(existsSync(result.out), `${label}: output file must exist`).t…
+    314|   return readJson(result.out);
+ ❯ tests/meta/evidence-file.test.ts:1073:19
+ ❯ check tests/meta/evidence-file.test.ts:61:11
+ ❯ tests/meta/evidence-file.test.ts:1067:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22/51]⎯
+
+ FAIL  tests/meta/evidence-file.test.ts > EV-30 to EV-35 batch rows > EV-34 review rows carry per-run recall and false claims or do not count
+AssertionError: control run: exporter must exit 0; stdout= stderr=python3: can't open file '/tmp/pg-green/bench-evidence-5G6WEV/repo/harness/export-evidence.py': [Errno 2] No such file or directory
+: expected 2 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 2
+
+ ❯ expectGood tests/meta/evidence-file.test.ts:312:108
+    310|
+    311| function expectGood(result: RunResult, label: string): Json {
+    312|   expect(result.status, `${label}: exporter must exit 0; stdout=${resu…
+       |                                                                                                            ^
+    313|   expect(existsSync(result.out), `${label}: output file must exist`).t…
+    314|   return readJson(result.out);
+ ❯ goodRun tests/meta/evidence-file.test.ts:332:15
+ ❯ tests/meta/evidence-file.test.ts:1085:23
+ ❯ check tests/meta/evidence-file.test.ts:61:11
+ ❯ tests/meta/evidence-file.test.ts:1084:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[23/51]⎯
+
+ FAIL  tests/meta/evidence-file.test.ts > EV-30 to EV-35 batch rows > EV-35 a withdrawn mark in previous.json stays withdrawn
+AssertionError: EV-35 run: exporter must exit 0; stdout= stderr=python3: can't open file '/tmp/pg-green/bench-evidence-X76l1E/repo/harness/export-evidence.py': [Errno 2] No such file or directory
+: expected 2 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 2
+
+ ❯ expectGood tests/meta/evidence-file.test.ts:312:108
+    310|
+    311| function expectGood(result: RunResult, label: string): Json {
+    312|   expect(result.status, `${label}: exporter must exit 0; stdout=${resu…
+       |                                                                                                            ^
+    313|   expect(existsSync(result.out), `${label}: output file must exist`).t…
+    314|   return readJson(result.out);
+ ❯ tests/meta/evidence-file.test.ts:1109:19
+ ❯ check tests/meta/evidence-file.test.ts:61:11
+ ❯ tests/meta/evidence-file.test.ts:1103:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[24/51]⎯
+
+ FAIL  tests/meta/evidence-file.test.ts > EV-40 to EV-44 real-work rows > EV-40 one merged model gives one unrecorded row with aggregates once
+AssertionError: control run: exporter must exit 0; stdout= stderr=python3: can't open file '/tmp/pg-green/bench-evidence-e33XEd/repo/harness/export-evidence.py': [Errno 2] No such file or directory
+: expected 2 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 2
+
+ ❯ expectGood tests/meta/evidence-file.test.ts:312:108
+    310|
+    311| function expectGood(result: RunResult, label: string): Json {
+    312|   expect(result.status, `${label}: exporter must exit 0; stdout=${resu…
+       |                                                                                                            ^
+    313|   expect(existsSync(result.out), `${label}: output file must exist`).t…
+    314|   return readJson(result.out);
+ ❯ goodRun tests/meta/evidence-file.test.ts:332:15
+ ❯ tests/meta/evidence-file.test.ts:1163:23
+ ❯ check tests/meta/evidence-file.test.ts:61:11
+ ❯ tests/meta/evidence-file.test.ts:1162:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[25/51]⎯
+
+ FAIL  tests/meta/evidence-file.test.ts > EV-40 to EV-44 real-work rows > EV-41 real-work tokens are null with the stated reason; window and sums follow the source
+AssertionError: control run: exporter must exit 0; stdout= stderr=python3: can't open file '/tmp/pg-green/bench-evidence-jGNdL3/repo/harness/export-evidence.py': [Errno 2] No such file or directory
+: expected 2 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 2
+
+ ❯ expectGood tests/meta/evidence-file.test.ts:312:108
+    310|
+    311| function expectGood(result: RunResult, label: string): Json {
+    312|   expect(result.status, `${label}: exporter must exit 0; stdout=${resu…
+       |                                                                                                            ^
+    313|   expect(existsSync(result.out), `${label}: output file must exist`).t…
+    314|   return readJson(result.out);
+ ❯ goodRun tests/meta/evidence-file.test.ts:332:15
+ ❯ tests/meta/evidence-file.test.ts:1178:23
+ ❯ check tests/meta/evidence-file.test.ts:61:11
+ ❯ tests/meta/evidence-file.test.ts:1177:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[26/51]⎯
+
+ FAIL  tests/meta/evidence-file.test.ts > EV-40 to EV-44 real-work rows > EV-42 real_work rows exist only for build, tests, record and acceptance
+AssertionError: control run: exporter must exit 0; stdout= stderr=python3: can't open file '/tmp/pg-green/bench-evidence-sEnl7l/repo/harness/export-evidence.py': [Errno 2] No such file or directory
+: expected 2 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 2
+
+ ❯ expectGood tests/meta/evidence-file.test.ts:312:108
+    310|
+    311| function expectGood(result: RunResult, label: string): Json {
+    312|   expect(result.status, `${label}: exporter must exit 0; stdout=${resu…
+       |                                                                                                            ^
+    313|   expect(existsSync(result.out), `${label}: output file must exist`).t…
+    314|   return readJson(result.out);
+ ❯ goodRun tests/meta/evidence-file.test.ts:332:15
+ ❯ tests/meta/evidence-file.test.ts:1199:23
+ ❯ check tests/meta/evidence-file.test.ts:61:11
+ ❯ tests/meta/evidence-file.test.ts:1198:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[27/51]⎯
+
+ FAIL  tests/meta/evidence-file.test.ts > EV-40 to EV-44 real-work rows > EV-43a absent run_check database gives no filter key and ignores outcome input
+AssertionError: control run: exporter must exit 0; stdout= stderr=python3: can't open file '/tmp/pg-green/bench-evidence-j86Gc5/repo/harness/export-evidence.py': [Errno 2] No such file or directory
+: expected 2 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 2
+
+ ❯ expectGood tests/meta/evidence-file.test.ts:312:108
+    310|
+    311| function expectGood(result: RunResult, label: string): Json {
+    312|   expect(result.status, `${label}: exporter must exit 0; stdout=${resu…
+       |                                                                                                            ^
+    313|   expect(existsSync(result.out), `${label}: output file must exist`).t…
+    314|   return readJson(result.out);
+ ❯ goodRun tests/meta/evidence-file.test.ts:332:15
+ ❯ tests/meta/evidence-file.test.ts:1222:23
+ ❯ check tests/meta/evidence-file.test.ts:61:11
+ ❯ tests/meta/evidence-file.test.ts:1220:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[28/51]⎯
+
+ FAIL  tests/meta/evidence-file.test.ts > EV-40 to EV-44 real-work rows > EV-43b only the checked left_pick=0 run enters the sums
+AssertionError: EV-43b filtered run: exporter must exit 0; stdout= stderr=python3: can't open file '/tmp/pg-green/bench-evidence-HSVdF9/repo/harness/export-evidence.py': [Errno 2] No such file or directory
+: expected 2 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 2
+
+ ❯ expectGood tests/meta/evidence-file.test.ts:312:108
+    310|
+    311| function expectGood(result: RunResult, label: string): Json {
+    312|   expect(result.status, `${label}: exporter must exit 0; stdout=${resu…
+       |                                                                                                            ^
+    313|   expect(existsSync(result.out), `${label}: output file must exist`).t…
+    314|   return readJson(result.out);
+ ❯ tests/meta/evidence-file.test.ts:1244:19
+ ❯ check tests/meta/evidence-file.test.ts:61:11
+ ❯ tests/meta/evidence-file.test.ts:1238:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[29/51]⎯
+
+ FAIL  tests/meta/evidence-file.test.ts > EV-40 to EV-44 real-work rows > EV-43c a database without the table or a column exits 2 and publishes nothing
+AssertionError: EV-43c RN-1 control must exit 0: expected 2 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 2
+
+ ❯ tests/meta/evidence-file.test.ts:1277:62
+    1275|       buildRunCheckDb(goodDb, join(FIX, "run-check-rows.json"), "full"…
+    1276|       const good = runExporter(scratch, filteredRunArgs(scratch, outco…
+    1277|       expect(good.status, "EV-43c RN-1 control must exit 0").toBe(0);
+       |                                                              ^
+    1278|       const sentinel = join(scratch.outDir, "evidence-e43c-hostile.jso…
+    1279|       writeText(sentinel, "sentinel-bytes\n");
+ ❯ check tests/meta/evidence-file.test.ts:61:11
+ ❯ tests/meta/evidence-file.test.ts:1271:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[30/51]⎯
+
+ FAIL  tests/meta/evidence-file.test.ts > EV-40 to EV-44 real-work rows > EV-43d the database opens read-only on a read-only file
+AssertionError: EV-43d read-only run: exporter must exit 0; stdout= stderr=python3: can't open file '/tmp/pg-green/bench-evidence-z10QCQ/repo/harness/export-evidence.py': [Errno 2] No such file or directory
+: expected 2 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 2
+
+ ❯ expectGood tests/meta/evidence-file.test.ts:312:108
+    310|
+    311| function expectGood(result: RunResult, label: string): Json {
+    312|   expect(result.status, `${label}: exporter must exit 0; stdout=${resu…
+       |                                                                                                            ^
+    313|   expect(existsSync(result.out), `${label}: output file must exist`).t…
+    314|   return readJson(result.out);
+ ❯ tests/meta/evidence-file.test.ts:1313:21
+ ❯ check tests/meta/evidence-file.test.ts:61:11
+ ❯ tests/meta/evidence-file.test.ts:1299:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[31/51]⎯
+
+ FAIL  tests/meta/evidence-file.test.ts > EV-40 to EV-44 real-work rows > EV-43e with the database present the outcome input is the source
+AssertionError: EV-43e filtered run: exporter must exit 0; stdout= stderr=python3: can't open file '/tmp/pg-green/bench-evidence-uTUkpx/repo/harness/export-evidence.py': [Errno 2] No such file or directory
+: expected 2 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 2
+
+ ❯ expectGood tests/meta/evidence-file.test.ts:312:108
+    310|
+    311| function expectGood(result: RunResult, label: string): Json {
+    312|   expect(result.status, `${label}: exporter must exit 0; stdout=${resu…
+       |                                                                                                            ^
+    313|   expect(existsSync(result.out), `${label}: output file must exist`).t…
+    314|   return readJson(result.out);
+ ❯ tests/meta/evidence-file.test.ts:1345:19
+ ❯ check tests/meta/evidence-file.test.ts:61:11
+ ❯ tests/meta/evidence-file.test.ts:1331:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[32/51]⎯
+
+ FAIL  tests/meta/evidence-file.test.ts > EV-40 to EV-44 real-work rows > EV-43f database present with missing outcome input exits 2 and publishes nothing
+AssertionError: EV-43f RN-1 control must exit 0: expected 2 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 2
+
+ ❯ tests/meta/evidence-file.test.ts:1393:62
+    1391|       const outcomesDir = copyOutcomes(scratch);
+    1392|       const good = runExporter(scratch, filteredRunArgs(scratch, outco…
+    1393|       expect(good.status, "EV-43f RN-1 control must exit 0").toBe(0);
+       |                                                              ^
+    1394|       const hostile = runExporter(scratch, filteredRunArgs(scratch, jo…
+    1395|       expect(hostile.status, "EV-43f missing outcome input must exit 2…
+ ❯ check tests/meta/evidence-file.test.ts:61:11
+ ❯ tests/meta/evidence-file.test.ts:1387:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[33/51]⎯
+
+ FAIL  tests/meta/evidence-file.test.ts > EV-40 to EV-44 real-work rows > EV-43g run-check flag beats seam; missing file is no filter; default path applies
+AssertionError: EV-43g seam: exporter must exit 0; stdout= stderr=python3: can't open file '/tmp/pg-green/bench-evidence-pKHjS1/repo/harness/export-evidence.py': [Errno 2] No such file or directory
+: expected 2 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 2
+
+ ❯ expectGood tests/meta/evidence-file.test.ts:312:108
+    310|
+    311| function expectGood(result: RunResult, label: string): Json {
+    312|   expect(result.status, `${label}: exporter must exit 0; stdout=${resu…
+       |                                                                                                            ^
+    313|   expect(existsSync(result.out), `${label}: output file must exist`).t…
+    314|   return readJson(result.out);
+ ❯ tests/meta/evidence-file.test.ts:1410:14
+ ❯ check tests/meta/evidence-file.test.ts:61:11
+ ❯ tests/meta/evidence-file.test.ts:1402:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[34/51]⎯
+
+ FAIL  tests/meta/evidence-file.test.ts > EV-40 to EV-44 real-work rows > EV-44 real-work counts at five and not at four; a null rate never counts
+AssertionError: control run: exporter must exit 0; stdout= stderr=python3: can't open file '/tmp/pg-green/bench-evidence-zemm9x/repo/harness/export-evidence.py': [Errno 2] No such file or directory
+: expected 2 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 2
+
+ ❯ expectGood tests/meta/evidence-file.test.ts:312:108
+    310|
+    311| function expectGood(result: RunResult, label: string): Json {
+    312|   expect(result.status, `${label}: exporter must exit 0; stdout=${resu…
+       |                                                                                                            ^
+    313|   expect(existsSync(result.out), `${label}: output file must exist`).t…
+    314|   return readJson(result.out);
+ ❯ goodRun tests/meta/evidence-file.test.ts:332:15
+ ❯ tests/meta/evidence-file.test.ts:1427:23
+ ❯ check tests/meta/evidence-file.test.ts:61:11
+ ❯ tests/meta/evidence-file.test.ts:1426:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[35/51]⎯
+
+ FAIL  tests/meta/evidence-file.test.ts > EV-50 to EV-53 coverage and read failures > EV-50 coverage grid holds for every routed key and role type
+AssertionError: control run: exporter must exit 0; stdout= stderr=python3: can't open file '/tmp/pg-green/bench-evidence-Zej3tt/repo/harness/export-evidence.py': [Errno 2] No such file or directory
+: expected 2 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 2
+
+ ❯ expectGood tests/meta/evidence-file.test.ts:312:108
+    310|
+    311| function expectGood(result: RunResult, label: string): Json {
+    312|   expect(result.status, `${label}: exporter must exit 0; stdout=${resu…
+       |                                                                                                            ^
+    313|   expect(existsSync(result.out), `${label}: output file must exist`).t…
+    314|   return readJson(result.out);
+ ❯ goodRun tests/meta/evidence-file.test.ts:332:15
+ ❯ tests/meta/evidence-file.test.ts:1452:23
+ ❯ check tests/meta/evidence-file.test.ts:61:11
+ ❯ tests/meta/evidence-file.test.ts:1448:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[36/51]⎯
+
+ FAIL  tests/meta/evidence-file.test.ts > EV-50 to EV-53 coverage and read failures > EV-51 a routed model with no evidence never takes a sibling score
+AssertionError: control run: exporter must exit 0; stdout= stderr=python3: can't open file '/tmp/pg-green/bench-evidence-AeG83r/repo/harness/export-evidence.py': [Errno 2] No such file or directory
+: expected 2 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 2
+
+ ❯ expectGood tests/meta/evidence-file.test.ts:312:108
+    310|
+    311| function expectGood(result: RunResult, label: string): Json {
+    312|   expect(result.status, `${label}: exporter must exit 0; stdout=${resu…
+       |                                                                                                            ^
+    313|   expect(existsSync(result.out), `${label}: output file must exist`).t…
+    314|   return readJson(result.out);
+ ❯ goodRun tests/meta/evidence-file.test.ts:332:15
+ ❯ tests/meta/evidence-file.test.ts:1471:23
+ ❯ check tests/meta/evidence-file.test.ts:61:11
+ ❯ tests/meta/evidence-file.test.ts:1470:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[37/51]⎯
+
+ FAIL  tests/meta/evidence-file.test.ts > EV-50 to EV-53 coverage and read failures > EV-52 empty routed list keeps previous rows marked no evidence; renamed envelope exits 2
+AssertionError: control run: exporter must exit 0; stdout= stderr=python3: can't open file '/tmp/pg-green/bench-evidence-ndgnfO/repo/harness/export-evidence.py': [Errno 2] No such file or directory
+: expected 2 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 2
+
+ ❯ expectGood tests/meta/evidence-file.test.ts:312:108
+    310|
+    311| function expectGood(result: RunResult, label: string): Json {
+    312|   expect(result.status, `${label}: exporter must exit 0; stdout=${resu…
+       |                                                                                                            ^
+    313|   expect(existsSync(result.out), `${label}: output file must exist`).t…
+    314|   return readJson(result.out);
+ ❯ goodRun tests/meta/evidence-file.test.ts:332:15
+ ❯ tests/meta/evidence-file.test.ts:1487:23
+ ❯ check tests/meta/evidence-file.test.ts:61:11
+ ❯ tests/meta/evidence-file.test.ts:1485:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[38/51]⎯
+
+ FAIL  tests/meta/evidence-file.test.ts > EV-50 to EV-53 coverage and read failures > EV-53 failed catalog reads publish nothing; missing catalog is allowed
+AssertionError: control run: exporter must exit 0; stdout= stderr=python3: can't open file '/tmp/pg-green/bench-evidence-dWpMPM/repo/harness/export-evidence.py': [Errno 2] No such file or directory
+: expected 2 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 2
+
+ ❯ expectGood tests/meta/evidence-file.test.ts:312:108
+    310|
+    311| function expectGood(result: RunResult, label: string): Json {
+    312|   expect(result.status, `${label}: exporter must exit 0; stdout=${resu…
+       |                                                                                                            ^
+    313|   expect(existsSync(result.out), `${label}: output file must exist`).t…
+    314|   return readJson(result.out);
+ ❯ goodRun tests/meta/evidence-file.test.ts:332:15
+ ❯ tests/meta/evidence-file.test.ts:1520:23
+ ❯ check tests/meta/evidence-file.test.ts:61:11
+ ❯ tests/meta/evidence-file.test.ts:1518:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[39/51]⎯
+
+ FAIL  tests/meta/evidence-file.test.ts > EV-60 to EV-66 requests > EV-60 requests is an empty list with no request source
+AssertionError: control run: exporter must exit 0; stdout= stderr=python3: can't open file '/tmp/pg-green/bench-evidence-AE47e7/repo/harness/export-evidence.py': [Errno 2] No such file or directory
+: expected 2 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 2
+
+ ❯ expectGood tests/meta/evidence-file.test.ts:312:108
+    310|
+    311| function expectGood(result: RunResult, label: string): Json {
+    312|   expect(result.status, `${label}: exporter must exit 0; stdout=${resu…
+       |                                                                                                            ^
+    313|   expect(existsSync(result.out), `${label}: output file must exist`).t…
+    314|   return readJson(result.out);
+ ❯ goodRun tests/meta/evidence-file.test.ts:332:15
+ ❯ tests/meta/evidence-file.test.ts:1556:23
+ ❯ check tests/meta/evidence-file.test.ts:61:11
+ ❯ tests/meta/evidence-file.test.ts:1555:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[40/51]⎯
+
+ FAIL  tests/meta/evidence-file.test.ts > EV-60 to EV-66 requests > EV-61 answers equal requests by id, seven of seven
+AssertionError: EV-61 run: exporter must exit 0; stdout= stderr=python3: can't open file '/tmp/pg-green/bench-evidence-usnyCX/repo/harness/export-evidence.py': [Errno 2] No such file or directory
+: expected 2 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 2
+
+ ❯ expectGood tests/meta/evidence-file.test.ts:312:108
+    310|
+    311| function expectGood(result: RunResult, label: string): Json {
+    312|   expect(result.status, `${label}: exporter must exit 0; stdout=${resu…
+       |                                                                                                            ^
+    313|   expect(existsSync(result.out), `${label}: output file must exist`).t…
+    314|   return readJson(result.out);
+ ❯ tests/meta/evidence-file.test.ts:1569:19
+ ❯ check tests/meta/evidence-file.test.ts:61:11
+ ❯ tests/meta/evidence-file.test.ts:1563:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[41/51]⎯
+
+ FAIL  tests/meta/evidence-file.test.ts > EV-60 to EV-66 requests > EV-62 the PM subq request is skipped with the exact provider reason
+AssertionError: EV-62 variant A run: exporter must exit 0; stdout= stderr=python3: can't open file '/tmp/pg-green/bench-evidence-6jlBVn/repo/harness/export-evidence.py': [Errno 2] No such file or directory
+: expected 2 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 2
+
+ ❯ expectGood tests/meta/evidence-file.test.ts:312:108
+    310|
+    311| function expectGood(result: RunResult, label: string): Json {
+    312|   expect(result.status, `${label}: exporter must exit 0; stdout=${resu…
+       |                                                                                                            ^
+    313|   expect(existsSync(result.out), `${label}: output file must exist`).t…
+    314|   return readJson(result.out);
+ ❯ tests/meta/evidence-file.test.ts:1590:19
+ ❯ check tests/meta/evidence-file.test.ts:61:11
+ ❯ tests/meta/evidence-file.test.ts:1584:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[42/51]⎯
+
+ FAIL  tests/meta/evidence-file.test.ts > EV-60 to EV-66 requests > EV-63 the scorable synthetic request is scored on the evidence date
+AssertionError: EV-63 run: exporter must exit 0; stdout= stderr=python3: can't open file '/tmp/pg-green/bench-evidence-3hz7HO/repo/harness/export-evidence.py': [Errno 2] No such file or directory
+: expected 2 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 2
+
+ ❯ expectGood tests/meta/evidence-file.test.ts:312:108
+    310|
+    311| function expectGood(result: RunResult, label: string): Json {
+    312|   expect(result.status, `${label}: exporter must exit 0; stdout=${resu…
+       |                                                                                                            ^
+    313|   expect(existsSync(result.out), `${label}: output file must exist`).t…
+    314|   return readJson(result.out);
+ ❯ tests/meta/evidence-file.test.ts:1636:19
+ ❯ check tests/meta/evidence-file.test.ts:61:11
+ ❯ tests/meta/evidence-file.test.ts:1630:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[43/51]⎯
+
+ FAIL  tests/meta/evidence-file.test.ts > EV-60 to EV-66 requests > EV-64 stale evidence and wrong effort never score a request
+AssertionError: EV-64 run: exporter must exit 0; stdout= stderr=python3: can't open file '/tmp/pg-green/bench-evidence-y96HNy/repo/harness/export-evidence.py': [Errno 2] No such file or directory
+: expected 2 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 2
+
+ ❯ expectGood tests/meta/evidence-file.test.ts:312:108
+    310|
+    311| function expectGood(result: RunResult, label: string): Json {
+    312|   expect(result.status, `${label}: exporter must exit 0; stdout=${resu…
+       |                                                                                                            ^
+    313|   expect(existsSync(result.out), `${label}: output file must exist`).t…
+    314|   return readJson(result.out);
+ ❯ tests/meta/evidence-file.test.ts:1651:19
+ ❯ check tests/meta/evidence-file.test.ts:61:11
+ ❯ tests/meta/evidence-file.test.ts:1645:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[44/51]⎯
+
+ FAIL  tests/meta/evidence-file.test.ts > EV-60 to EV-66 requests > EV-65 unknown key, effort and role type give skipped answers with the rule name
+AssertionError: EV-65 run: exporter must exit 0; stdout= stderr=python3: can't open file '/tmp/pg-green/bench-evidence-wgUiSq/repo/harness/export-evidence.py': [Errno 2] No such file or directory
+: expected 2 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 2
+
+ ❯ expectGood tests/meta/evidence-file.test.ts:312:108
+    310|
+    311| function expectGood(result: RunResult, label: string): Json {
+    312|   expect(result.status, `${label}: exporter must exit 0; stdout=${resu…
+       |                                                                                                            ^
+    313|   expect(existsSync(result.out), `${label}: output file must exist`).t…
+    314|   return readJson(result.out);
+ ❯ tests/meta/evidence-file.test.ts:1671:19
+ ❯ check tests/meta/evidence-file.test.ts:61:11
+ ❯ tests/meta/evidence-file.test.ts:1665:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[45/51]⎯
+
+ FAIL  tests/meta/evidence-file.test.ts > EV-60 to EV-66 requests > EV-66 malformed request files fail closed or answer every request
+AssertionError: EV-66 RN-1 control must exit 0: expected 2 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 2
+
+ ❯ tests/meta/evidence-file.test.ts:1690:64
+    1688|         "--catalog", catalogArg(), "--requests", join(FIX, "requests.j…
+    1689|       ], {}, "evidence-e66-control.json");
+    1690|       expect(control.status, "EV-66 RN-1 control must exit 0").toBe(0);
+       |                                                                ^
+    1691|       const badJson = join(scratch.inputs, "requests.bad.json");
+    1692|       writeText(badJson, "not json {\n");
+ ❯ check tests/meta/evidence-file.test.ts:61:11
+ ❯ tests/meta/evidence-file.test.ts:1684:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[46/51]⎯
+
+ FAIL  tests/meta/evidence-file.test.ts > EV-70 to EV-90 read failures and committed file > EV-70 read-failure matrix per source and failure kind
+AssertionError: control run: exporter must exit 0; stdout= stderr=python3: can't open file '/tmp/pg-green/bench-evidence-dfXIFy/repo/harness/export-evidence.py': [Errno 2] No such file or directory
+: expected 2 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 2
+
+ ❯ expectGood tests/meta/evidence-file.test.ts:312:108
+    310|
+    311| function expectGood(result: RunResult, label: string): Json {
+    312|   expect(result.status, `${label}: exporter must exit 0; stdout=${resu…
+       |                                                                                                            ^
+    313|   expect(existsSync(result.out), `${label}: output file must exist`).t…
+    314|   return readJson(result.out);
+ ❯ goodRun tests/meta/evidence-file.test.ts:332:15
+ ❯ tests/meta/evidence-file.test.ts:1810:23
+ ❯ check tests/meta/evidence-file.test.ts:61:11
+ ❯ tests/meta/evidence-file.test.ts:1741:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[47/51]⎯
+
+ FAIL  tests/meta/evidence-file.test.ts > EV-70 to EV-90 read failures and committed file > EV-80 hostile source fields never reach the output
+AssertionError: control run: exporter must exit 0; stdout= stderr=python3: can't open file '/tmp/pg-green/bench-evidence-Wn8Hfg/repo/harness/export-evidence.py': [Errno 2] No such file or directory
+: expected 2 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 2
+
+ ❯ expectGood tests/meta/evidence-file.test.ts:312:108
+    310|
+    311| function expectGood(result: RunResult, label: string): Json {
+    312|   expect(result.status, `${label}: exporter must exit 0; stdout=${resu…
+       |                                                                                                            ^
+    313|   expect(existsSync(result.out), `${label}: output file must exist`).t…
+    314|   return readJson(result.out);
+ ❯ goodRun tests/meta/evidence-file.test.ts:332:15
+ ❯ tests/meta/evidence-file.test.ts:1842:26
+ ❯ check tests/meta/evidence-file.test.ts:61:11
+ ❯ tests/meta/evidence-file.test.ts:1831:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[48/51]⎯
+
+ FAIL  tests/meta/evidence-file.test.ts > EV-70 to EV-90 read failures and committed file > EV-81 leak check passes over the exporter output
+AssertionError: control run: exporter must exit 0; stdout= stderr=python3: can't open file '/tmp/pg-green/bench-evidence-Lrx25Q/repo/harness/export-evidence.py': [Errno 2] No such file or directory
+: expected 2 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 2
+
+ ❯ expectGood tests/meta/evidence-file.test.ts:312:108
+    310|
+    311| function expectGood(result: RunResult, label: string): Json {
+    312|   expect(result.status, `${label}: exporter must exit 0; stdout=${resu…
+       |                                                                                                            ^
+    313|   expect(existsSync(result.out), `${label}: output file must exist`).t…
+    314|   return readJson(result.out);
+ ❯ goodRun tests/meta/evidence-file.test.ts:332:15
+ ❯ tests/meta/evidence-file.test.ts:1856:26
+ ❯ check tests/meta/evidence-file.test.ts:61:11
+ ❯ tests/meta/evidence-file.test.ts:1854:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[49/51]⎯
+
+ FAIL  tests/meta/evidence-file.test.ts > EV-70 to EV-90 read failures and committed file > EV-82 leak check bites on a planted private path (control first)
+AssertionError: control run: exporter must exit 0; stdout= stderr=python3: can't open file '/tmp/pg-green/bench-evidence-BfP3qY/repo/harness/export-evidence.py': [Errno 2] No such file or directory
+: expected 2 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 2
+
+ ❯ expectGood tests/meta/evidence-file.test.ts:312:108
+    310|
+    311| function expectGood(result: RunResult, label: string): Json {
+    312|   expect(result.status, `${label}: exporter must exit 0; stdout=${resu…
+       |                                                                                                            ^
+    313|   expect(existsSync(result.out), `${label}: output file must exist`).t…
+    314|   return readJson(result.out);
+ ❯ goodRun tests/meta/evidence-file.test.ts:332:15
+ ❯ tests/meta/evidence-file.test.ts:1872:26
+ ❯ check tests/meta/evidence-file.test.ts:61:11
+ ❯ tests/meta/evidence-file.test.ts:1870:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[50/51]⎯
+
+ FAIL  tests/meta/evidence-file.test.ts > EV-70 to EV-90 read failures and committed file > EV-90 the committed evidence file matches the shape table
+AssertionError: EV-90 docs/assets/data/evidence.json must exist (Green task 1.7): expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/meta/evidence-file.test.ts:1895:109
+    1893|   it("EV-90 the committed evidence file matches the shape table", asyn…
+    1894|     await check("EV-90 committed file shape", () => {
+    1895|       expect(existsSync(LIVE_EVIDENCE), "EV-90 docs/assets/data/eviden…
+       |                                                                                                             ^
+    1896|       const doc = readJson(LIVE_EVIDENCE);
+    1897|       const defects = validateEvidence(doc);
+ ❯ check tests/meta/evidence-file.test.ts:61:11
+ ❯ tests/meta/evidence-file.test.ts:1894:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[51/51]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  51 failed | 7 passed (58)
+   Start at  08:30:32
+   Duration  2.16s (tests 96%, transform 3%, import 1%)
+
+JSON report written to /tmp/red-evidence-file.json
+RED_EXIT_CODE=1
