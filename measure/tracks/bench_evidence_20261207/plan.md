@@ -1156,7 +1156,7 @@ Finding dispositions:
 - F-C10 [Nit] review-c: FIX (record only; task 1.44 gives the
   log rule; old logs keep their text).
 
-- [ ] 1.41 Red: Extend `harness/tests/meta/evidence-file.test.ts`
+- [~] 1.41 Red: Extend `harness/tests/meta/evidence-file.test.ts`
   with the FR-20 cases and fixtures. Owner role: mid-red.
   The plain-route case uses a `tracks-two-arms.json` copy.
   The copy holds no route suffix.

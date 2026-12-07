@@ -1,0 +1,84 @@
+{
+  "schema": "bench-evidence/1",
+  "revision": 7,
+  "published_at": "2026-12-07T17:00:00Z",
+  "bench_commit": "6666666666666666666666666666666666666666",
+  "suites": [
+    {
+      "id": "build",
+      "revision": 2,
+      "hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    {
+      "id": "bugfix",
+      "revision": 2,
+      "hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    {
+      "id": "tests",
+      "revision": 2,
+      "hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    {
+      "id": "change",
+      "revision": 2,
+      "hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    {
+      "id": "review",
+      "revision": null,
+      "hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    {
+      "id": "docs-and-ops",
+      "revision": 2,
+      "hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    }
+  ],
+  "rows": [
+    {
+      "model": {
+        "key": "kimi-fr17",
+        "canonical_id": null,
+        "family": null
+      },
+      "effort": "high",
+      "role_type": "tests",
+      "area": "batch",
+      "suite": {
+        "id": "tests",
+        "revision": 2
+      },
+      "evidence_date": "2026-12-04",
+      "routes": [
+        "opencode-go/kimi-fr17#high"
+      ],
+      "counted": true,
+      "not_counted_reason": null,
+      "runs": [
+        {
+          "run_id": "tt-a-kimi-r1",
+          "date": "2026-12-02",
+          "score": 98.5,
+          "state": "counted",
+          "arm": "a",
+          "tokens": null
+        },
+        {
+          "run_id": "tt-b-kimi-r1",
+          "date": "2026-12-04",
+          "score": 0,
+          "state": "withdrawn",
+          "arm": "b",
+          "tokens": null
+        }
+      ],
+      "n": 2,
+      "worst": 0,
+      "median": 49.25,
+      "tokens": null
+    }
+  ],
+  "requests": [],
+  "ratings": []
+}

@@ -1,0 +1,13 @@
+{
+  "info": {
+    "time": {
+      "created": 1796385600000,
+      "updated": 1796385660000
+    },
+    "model": {
+      "id": "kimi-fr20",
+      "providerID": "opencode-go",
+      "variant": "low"
+    }
+  }
+}

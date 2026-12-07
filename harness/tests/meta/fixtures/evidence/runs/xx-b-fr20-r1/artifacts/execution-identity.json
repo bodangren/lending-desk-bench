@@ -1,0 +1,7 @@
+{
+  "schema": 2,
+  "kind": "opencode",
+  "run_id": "xx-b-fr20-r1",
+  "model_ref": "opencode-go/kimi-fr20",
+  "variant": null
+}
