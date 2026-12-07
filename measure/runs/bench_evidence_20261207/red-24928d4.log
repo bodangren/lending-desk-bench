@@ -1,0 +1,46 @@
+Mid Red role log for bench_evidence_20261207 Phase 1e.
+The phase heading is "Phase 1e: Evidence file revision 5 (card amendment, 2026-12-07 23:45)".
+role_base_sha = phase_base_sha = fa337231afe6fd3f16a83c101af4f54387f220c7.
+The tree was clean at start apart from untracked .opencode/, harness/harness/ and harness/wt.txt.
+Those paths are unrelated user work.
+They stayed untouched.
+Task 1.28 was marked [~] before any file outside measure/ changed.
+Task 1.28 is [x] with commit a4318dc1bbc6a5897dd42aa3f5f474faad94af1b on its first line.
+Task 1.29 stays [~] until Green starts.
+No production file was edited in this role.
+No live docs file or live database was read or written by the new cases.
+The new cases read fixture copies only.
+EV-25 now pins the floor of 3 for beta-2 (four complete passes).
+EV-34 now pins six eta-7 runs with one provisional pass_state.
+The eta-7 pass 6 fixture now carries blocker_recall 0.8 and false_claims 0.
+New cases EV-133 to EV-140 pin FR-16.
+EV-133 pins three counted passes, value 0 carried, newest counted date, pass_state and REVIEW_MIN_COUNT 3.
+EV-134 pins the reason fewer than 3 counted passes.
+EV-135 pins the missing-field reasons on provisional passes.
+EV-136 pins the route state reason on an incomplete route.
+EV-137 pins that failed and pending passes do not count.
+EV-138 pins no evidence on record batch rows and on a route with no passes.
+EV-139 pins the real-work MIN_COUNT 5 floor.
+EV-140 pins revision 5 over previous-rev4.json and a sticky withdrawn mark.
+A python3 -I check parsed every JSON fixture.
+The fixture count is 64 and matches expected.json.
+The same check confirmed the one new sorted literal sorts to itself.
+The gate run exited 1.
+The summary is 10 failed, 88 passed, 98 total.
+Each failing case fails on a counted value, a reason text, or a run list.
+No case fails on a fixture fault or a syntax fault.
+The run log sits at measure/runs/bench_evidence_20261207/red-p1e-evidence-file.log.
+MEASURE_AGENT_RESULT
+role: mid-red
+status: done
+track: bench_evidence_20261207
+phase: Phase 1e: Evidence file revision 5 (card amendment, 2026-12-07 23:45)
+baseline_sha: fa337231afe6fd3f16a83c101af4f54387f220c7
+role_base_sha: fa337231afe6fd3f16a83c101af4f54387f220c7
+resulting_head: 24928d460cc1b06b6da324d89688be5e326dce3e (role log commit follows this file)
+commits: a4318dc1bbc6a5897dd42aa3f5f474faad94af1b test(bench_evidence): add FR-16 provisional review pass cases; 24928d460cc1b06b6da324d89688be5e326dce3e measure(bench_evidence): record Phase 1e Red gate run; role log commit adds this file
+tests_run: TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && BENCH_META=1 npx vitest run tests/meta/evidence-file.test.ts --maxWorkers=1"; exit 1; Tests 10 failed | 88 passed (98); log measure/runs/bench_evidence_20261207/red-p1e-evidence-file.log; python3 -I fixture parse and sorted-literal check pass (fixture_files=64)
+files_changed: harness/tests/meta/evidence-file.test.ts; harness/tests/meta/fixtures/evidence/review.json; harness/tests/meta/fixtures/evidence/expected.json; harness/tests/meta/fixtures/evidence/README.md; harness/tests/meta/fixtures/evidence/previous-rev4.json; measure/tracks/bench_evidence_20261207/plan.md; measure/runs/bench_evidence_20261207/red-p1e-evidence-file.log; this role log
+known_failures: EV-25 (beta-2 review counted false at the floor of 5), EV-34 (eta-7 has 5 runs, not 6), EV-133 (three counted passes counted false), EV-134 (reason fewer than 5 complete passes), EV-135 (reason fewer than 5 complete passes), EV-136 (no provisional runs), EV-137 (reason fewer than 5 complete passes), EV-138 (beta-2 counted false), EV-139 (beta-2 review counted false), EV-140 (fr16-wd counted false); all other 88 cases pass
+handoff: Green owns tasks 1.30 and 1.31; implement FR-16 in harness/export-evidence.py (REVIEW_MIN_COUNT 3, complete or provisional counted passes, pass_state on review runs, reasons fewer than 3 counted passes / route state is not complete / missing-field texts, no evidence kept on record batch rows and no-pass routes); task 1.29 stays [~] until Green starts; this role edited no production code; no gate is claimed passed by this role
+END_MEASURE_AGENT_RESULT
