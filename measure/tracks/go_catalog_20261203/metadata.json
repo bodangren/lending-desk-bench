@@ -7,7 +7,7 @@
   "created": "2026-12-03",
   "author_model": "openai/gpt-6-luna",
   "lane": "light",
-  "escalation": "fourth round: the round 4 re-review found two defects in the lines that fix round 3 changed (regrade snapshot candidate restore and unreadable-candidate drop); the input class is found one form at a time, so this round covers the whole candidate-type table; owner PM default 2026-12-07",
+  "escalation": "fifth round: the round 5 adversarial pass found a loader and exporter parity gap in snapshot validity (the loader accepts a raw_body that cannot be encoded as UTF-8); the exporter and the loader must accept the same snapshots, so this round covers the parity table; PM decision 2026-12-07 08:30",
   "source": {
     "method": "Replace the hand-kept Go price source with the public models endpoint. Preserve historical run economics and schedule no model runs.",
     "evidence": "PM scope dated 2026-12-03; public endpoint read on 2026-12-04.",

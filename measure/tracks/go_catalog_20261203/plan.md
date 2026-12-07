@@ -358,7 +358,7 @@ TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.s
   absent. Check `export-site-data.py` uses the newest snapshot's `url` and
   `fetched_at`, and uses frozen `source` and `retrieved` when no snapshot
   exists. Owner role: mid-red.
-- [x] 4.4 Green: In `harness/score.ts`, let `buildScoreRecord` read the prior `input.artifacts/score.json` and carry its `go` block for a legacy regrade. `db3a908`
+- [~] 4.4 Green: In `harness/score.ts`, let `buildScoreRecord` read the prior `input.artifacts/score.json` and carry its `go` block for a legacy regrade. `db3a908`
   Require a snapshot when the run has no snapshot, no prior Go block, and
   `model_ref` starts with `opencode-go/`. Use `Object.hasOwn` for model
   lookups during recost. Use the `GoRunPricing` and `RecostInput` types and the
@@ -519,6 +519,31 @@ TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.s
   regrade. Log: `measure/runs/go_catalog_20261203/green-09424a0.log`.
   The full logic gates carry the run-wiring seam-absent failure for the ISO
   week rollover cause recorded in the repo-root tech-debt.md; same log.
+  Fix round 5 scope: the loader (`harness/go-catalog.ts`, lines near 536-545
+  and 813-836, and any twin reader the audit names) rejects a snapshot whose
+  `raw_body` cannot be encoded as UTF-8 with `GO_SNAPSHOT_ERROR`, exit 4, and
+  the recost CLI keeps the prior score, exactly as the exporter rejects it.
+  Read the adversarial artifact
+  `measure/runs/go_catalog_20261203/adversarial-ec58ddb.json` and
+  `harness/export-site-data.py` (the snapshot validity function) and cover one
+  row per rule the exporter enforces on a snapshot body or envelope, so the
+  round fixes the class and not the one reported form.
+  | exporter rule | expected loader result | expected exporter result |
+  | UTF-8 encodability of `raw_body` | rejects with `GO_SNAPSHOT_ERROR`, exit 4, prior score kept | rejects, frozen fallback |
+  | NaN/Infinity constants in body or envelope | rejects with `GO_SNAPSHOT_ERROR`, exit 4, prior score kept | rejects, frozen fallback |
+  | envelope shape (`url`, `fetched_at`, `sha256`, `raw_body` keys, types, catalog url) | rejects with `GO_SNAPSHOT_ERROR`, exit 4, prior score kept | rejects, frozen fallback |
+  | repeated model ids in the catalog body | rejects with `GO_SNAPSHOT_ERROR`, exit 4, prior score kept | rejects, frozen fallback |
+  | date shape (UTC timestamp, year 0100 to 9999 calendar date, file-name date match) | rejects with `GO_SNAPSHOT_ERROR`, exit 4, prior score kept | rejects, frozen fallback |
+  | sha256 over the exact UTF-8 bytes of `raw_body` | rejects with `GO_SNAPSHOT_ERROR`, exit 4, prior score kept | rejects, frozen fallback |
+  | escaped lone surrogate inside valid JSON text in a field the loader never reads | accepted and priced | accepted, snapshot `url` as `pricing.source` and `fetched_at` as `pricing.retrieved` |
+  Fix round 5 Red: add cases for every table row not already covered by
+  committed cases; the adversarial reproducer for ADV-1 becomes a committed
+  failing case; Red may reuse
+  `harness/tests/meta/go-catalog-regrade-adversarial.test.ts` only by adding a
+  new file, since committed tests are immutable: use
+  `harness/tests/meta/go-catalog-loader-parity.test.ts`.
+  Fix round 5 Green: fix `harness/go-catalog.ts` only, with no behavior change
+  for accepted snapshots.
   Late finding RA-11: tech-debt (the finding names test fixtures, and test tooling is not a delivered file under the wrong-result test)
   Late finding RA-19: one-fix-round (the exporter publishes the frozen pricing.source and pricing.retrieved over a valid snapshot, so a downstream consumer reads the wrong published price)
   Late finding RA-20: one-fix-round (the regrade drops an invalid snapshot candidate and the score keeps stale economics, so a downstream consumer reads the wrong price)
@@ -533,7 +558,7 @@ TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.s
   Late finding RC-8: one-fix-round (the exporter rejects a snapshot that the loader accepts, so the published pricing falls back to the frozen values)
   Late finding RA-20b: one-fix-round (the regrade leaves artifacts/score.json missing after exit 4, so a downstream consumer finds no score at the expected path)
   Late finding RA-20c: one-fix-round (the regrade drops an unreadable candidate and ends exit 0 with the prior stale go block, so a downstream consumer reads the wrong price)
-- Late finding ADV-1: one-fix-round (the recost CLI replaces the stored economics from a snapshot body that cannot be encoded as UTF-8 and exits 0, so a downstream consumer reads a wrong price); NOT STARTED: escalated to the PM under the round limit, recommendation one more fix round that makes the loader reject the body the way the exporter does
+- Late finding ADV-1: one-fix-round (the recost CLI replaces the stored economics from a snapshot body that cannot be encoded as UTF-8 and exits 0, so a downstream consumer reads a wrong price); STARTED by PM decision 2026-12-07 08:30
 
 ## Phase 5: Verify raw score economics and regrade
 

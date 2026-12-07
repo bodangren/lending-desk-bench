@@ -663,3 +663,7 @@ Source files: `measure/runs/go_catalog_20261203/review-a-954492f.json`, `measure
 ## 2026-12-07 — go_catalog run-wiring test reads a live week file
 
 - RA-24 (Major): `harness/tests/meta/go-catalog-run-wiring.test.ts` "keeps the preflight running when the served-file seam is absent" deletes `BENCH_GO_SERVED_FILE`, so `harness/run.sh:1271` reads the live file `reports/go-served-<ISO week>.txt`. The ISO week rolled over to 2026w50 at UTC midnight; `reports/` holds served files up to 2026w49 only, so the preflight makes no fetch and the case fails. It passed at e909959 during week 49. It is not a delivered product file of Phase 4 and not a review finding. Fix: give the test its own served-file path (a temp file via the fixture) instead of deleting the seam.
+
+## 2026-12-07 — go_catalog fix round 5 loader/exporter parity gap
+
+- ADV-P4-1 (Major, IN FIX ROUND 5): `harness/go-catalog.ts` near lines 536-545 and 813-836 accepts a run snapshot whose `raw_body` cannot be encoded as UTF-8, while `harness/export-site-data.py` (`_valid_snapshot`, encode guard) rejects it; the recost CLI then replaces the stored economics and exits 0 instead of `GO_SNAPSHOT_ERROR` with exit 4 and the prior score kept. Reproducer in `measure/runs/go_catalog_20261203/adversarial-ec58ddb.json` (F1). Fix: make the loader reject an unencodable `raw_body` the way the exporter does, covering the whole parity table in plan task 4.4; no behavior change for accepted snapshots.
