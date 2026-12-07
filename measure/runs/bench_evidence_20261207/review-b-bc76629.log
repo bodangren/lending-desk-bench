@@ -1,0 +1,13 @@
+MEASURE_AGENT_RESULT
+role: review-b
+status: complete
+track: bench_evidence_20261207
+phase: Phase 1: Evidence file version 1 (Part A, due 2026-12-09)
+commits: none
+tests_run: BENCH_META=1 npx vitest run tests/meta/evidence-file.test.ts --maxWorkers=1 via heavy-run.sh on HEAD bc76629 -> 115 passed, 0 failed (includes FR-19 cases EV-152 to EV-157)
+files_changed: measure/runs/bench_evidence_20261207/review-b-bc76629.json, measure/runs/bench_evidence_20261207/review-b-bc76629.log
+plan_updates: none
+known_failures: none
+handoff: Revision 7 (d426a54, exporter 2610eb1) passes the review-b re-review at HEAD bc76629. All 42 outcome rows recompute exactly through the production builder from mode=ro databases; the only live deltas are post-export drift, proven by timestamps (gpt-6.2-sol run 9017 ended 17:57:45Z, 19 seconds after the 17:57:26Z export; tinsel run 9021 started 17:58:41Z). The 90 request answers answer every current request id; the current 77-request file regenerated at 18:03:09Z after the export, so the 13 extra answers are drift. Revision 7 differs from revision 6 (9c89a31) only in the two rows Green named (gpt-6.2-sol runs_checked 0 to 1; tinsel coverage row replaced by the 11-decided outcome row). Order-rule, mixed-effort and outside-set rows unchanged; coverage 28 keys x 6 role types with zero gaps; leak grep clean; FR-19 exporter changes all fail closed and match the spec words; gate 115/115. A2 not applicable (no status flip, no named subjects); A6 clean (tracks.md says in progress only). No findings; no routed CONTEST items this round (round-2 F4 was owner-accepted). Verdict: PASS.
+dispositions: none
+END_MEASURE_AGENT_RESULT

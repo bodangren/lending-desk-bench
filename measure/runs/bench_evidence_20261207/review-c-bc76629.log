@@ -1,0 +1,13 @@
+MEASURE_AGENT_RESULT
+role: review-c
+status: complete
+track: bench_evidence_20261207
+phase: Phase 1: Evidence file version 1 (Part A, due 2026-12-09)
+commits: none
+tests_run: Permitted evidence-file gate through heavy-run.sh: 115 passed, 0 failed. Picker: 80 ok, 167 skip, 0 faults. Read-only matrix: 114 cases; 99 exit 2, 15 reach the publication boundary. Additional in-memory checks confirm two contract defects.
+files_changed: review-c-bc76629.json, review-c-bc76629.log
+plan_updates: none
+known_failures: F-C11 missing outcomes database can publish without outcome evidence; F-C12 non-finite review scores can publish invalid JSON; F-C10 role log template nit. Accepted unrelated gates: RA-24 and 19 schedule reds.
+handoff: F-C2, F-C4, F-C8 and the original F-C9 reproducer close. Revision 7 has zero bench-owned picker faults. Green owns F-C11 and F-C12. The round limit requires escalation to the user before another fix round. See the JSON for the read-error matrix, the exact reproducer results and the record nit.
+END_MEASURE_AGENT_RESULT
+RESULT: FAIL

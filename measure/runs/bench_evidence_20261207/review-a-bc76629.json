@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "role": "review-a",
+  "track": "bench_evidence_20261207",
+  "phase": "Phase 1: Evidence file version 1 (Part A, due 2026-12-09)",
+  "baseline_sha": "3cbbe5a0f8d5600ec99c8687f32a5aeb9d252fee",
+  "phase_base_sha": "3cbbe5a0f8d5600ec99c8687f32a5aeb9d252fee",
+  "role_base_sha": "bc7662936a56f18e2700651358aacd346f5a6010",
+  "audited_head_sha": "bc7662936a56f18e2700651358aacd346f5a6010",
+  "status": "fail",
+  "summary": "Revision 7 matches the current sources. The 115-case gate passes. F7 is closed. F6 remains partly open when a withdrawn arm loses its effort identity.",
+  "blocking_findings": [
+    "F6 [Blocker] review-a: harness/export-evidence.py:210-236, 1240-1274 splits a merged row when one arm is withdrawn and has no suffix. The FR-19 fix handles equal effort keys only. Use the live tracks.json and revision-7 rows[22] as previous evidence. In memory, mark its arm-b run withdrawn. The exporter emits two rows for opencode-go/kimi-k2.7-code in tests. One is unrecorded, counted false, n=0, with reason all runs withdrawn. The other is default, counted true, n=1, worst=0, median=0. FR-14 derives effort from all live runs of the row. FR-17 and FR-19 keep a merged run list and derive withdrawal eligibility from that list. The withdrawn mark makes an extra identity and splits the run list. The named-suffix EV-152 and EV-157 cases pass. The same defect occurs with tracks-two-arms.json when its route has no suffix. Both live arms have one effort before withdrawal. The current published row is correct because neither arm is withdrawn."
+  ],
+  "nonblocking_findings": [
+    "F9 [Nit] review-a: EV-156 at evidence-file.test.ts:4356-4366 checks the aggregate invariant on documents that do not exercise guard_counted_aggregates directly. A copy of tracks-two-arms.json with both totals arrays [null] gives counted true and null aggregates before the guard. The guard correctly sets counted false with reason missing score. No live row fails. Add this distinct case in later test maintenance."
+  ],
+  "evidence": [
+    "HEAD and role base match bc7662936a56f18e2700651358aacd346f5a6010 before and after the tests. The live evidence bytes equal the committed blob.",
+    "F6 partly closed: the exact previous-rev6.json fixture rebuilds kimi-fr17 as one high row, counted true, n=1, worst=98.5, median=98.5, date 2026-12-02. Both runs remain, with arm b withdrawn. The reverse withdrawal leaves score 0. Both withdrawals give counted false, all runs withdrawn, n=0. A missing repeats.median on the withdrawn arm keeps its source reason. The plain-route case still splits as F6 describes.",
+    "F7 withdrawn: the ten-run previous old/id reproducer with current new/a and new/b gives canonical_id null. A partial current resolution on either route also gives null. An empty or absent catalog restores old/id on the exact routes. Two current new/same ids give new/same. A previous route mismatch gives null. EV-153 passes.",
+    "F8 withdrawn: plan.md:656-673 corrects the effort and order counts. Task 1.40 reports 24 review rows and 46 total rows within the named effort set.",
+    "C-F2 and C-F4: EV-154 rejects directories and sockets at the request path and permits an absent default. EV-155 rejects present null and non-object suites. C-F8 shares the F7 controls above. C-F9: scores null, string and boolean on a live third review pass give counted false and pass 3 missing score. A score of 0 counts with numeric aggregates.",
+    "The new guard at exporter:1278-1286 matches FR-19:1270-1274. It rejects counted rows with null n, worst or median, keeps prior uncounted reasons, and does not require batch fields on outcome rows. Direct merged-fixture proof: before guard counted true, n=2, worst=null, median=null; after guard counted false, missing score.",
+    "Revision comparison by full identity: 247 unique identities in each file, 245 unchanged rows in the same relative order. Revision, published_at and bench_commit are the only changed metadata. Suites, ratings, filter key and all 90 request answers match.",
+    "Rows[122] in both revisions: gpt-6.2-sol high review real_work changes runs_checked 0 to 1 and runs_unchecked 631 to 630. Decided stays 631. SQL read-only confirms run 8983 checked at 2026-12-07T17:16:13Z with left_pick=0 and the picked route.",
+    "Revision 6 rows[230] is the removed tinsel-alpha-free unrecorded tests coverage row. Revision 7 rows[133] is the new default tests outcome row: decided=pass=11, fail=0, checked=4, unchecked=7, pass_rate=1, window 2026-12-06 to 2026-12-07. SQL confirms nine decided runs at the revision-6 clock. Run 8999 ended at 17:13:54Z. Run 9009 started at 17:18:04Z and ended at 17:24:57Z. The latter is the eleventh decided run. These two decisions explain the row replacement.",
+    "Read-only outcome reconstruction at revision-7 publication time from runs with ended_at at or before the clock and current run_check marks: 42 keys match, with no differences outside identity metadata. The exclusion tally matches the Green log exactly. Filtering current marks by checked_at instead changes one tinsel check because run 8976 now has checked_at 18:03:12Z. The current database is not a historical snapshot.",
+    "Live row counts match plan 1.40 in every role/area group: 247 total, 170 batch, 77 real_work, 107 counted, 46 named effort, 69 default, 129 unrecorded, 133 dated. Three outside-set efforts stay uncounted. Ten tests and record outcome rows count. All nine build real_work rows fail the order and remain uncounted.",
+    "All 57 suite rows rebuild from the current benchmark, tracks, review and run records with no differences outside model identity metadata. All live batch run counts, dates, medians and worst scores match the run lists. There are no duplicate run ids within those rows. All 42 outcome rows satisfy the provider, pass-rate and count invariants. All counted rows have null reasons and all uncounted rows have reasons.",
+    "Requests: 90 answers, 45 scheduled, 45 skipped and zero scored. Ratings remain empty. No cross-suite change or new stale row appears in revision 7.",
+    "Plan 1.37-1.40 verified. Fixture count is 80. Red log reports six failures EV-152 to EV-157 and 109 passes. Each failed assertion names the intended defect. Both meta gate logs report 1327 passes and one accepted RA-24 failure. Schedule log reports 286 passes and 19 accepted failures. The export tally matches. The new Green role log supersedes the malformed one.",
+    "The targeted gate run on bc76629 reports 115 passed, exit 0. A3 uses labeled counts. A5: the plan reports the failing aggregate and schedule exits, not an all-pass claim. A4: the exact phase-base tree has no evidence.json; Red log lines 276 and 1531 show EV-90 fails on this missing deliverable. Current EV-90 at line 1951 still asserts existence. EV-G6 rejects ten bad copies. No fixture file was written by this audit.",
+    "Scope: git show confirms 2610eb1 changes the exporter only, d426a54 changes the evidence only and bc76629 adds the Green logs. The exact phase diff includes other-track go_catalog changes and registry rows. No package.json change. The Part A cron-daily.sh change adds one allow-list path. No TypeScript production export changed for this track. Neither root nor harness has graph.db; read-only scope excludes a new graph build. build-graph checkpoint: no-report-warranted."
+  ],
+  "commands": [
+    "git log -1 --format=%H; git status --short; git diff --stat 3cbbe5a0f8d5600ec99c8687f32a5aeb9d252fee..bc7662936a56f18e2700651358aacd346f5a6010",
+    "git diff 0a0bcf9..bc76629 -- harness/export-evidence.py; git diff 3cbbe5a..bc76629 -- harness/cron-daily.sh harness/package.json measure/tracks.md; git show --stat --oneline 2610eb1, d426a54, bc76629",
+    "python3 -I read-only exact identity and field comparison of git show 9c89a31:docs/assets/data/evidence.json with the live revision 7; 245 unchanged, 1 changed, 1 replaced",
+    "python3 -I runpy.run_path: tracks_rows and merge_row_groups with tracks-two-arms.json and previous-rev6.json; controls for either mark, both marks, a source defect and a plain route",
+    "python3 -I runpy.run_path: tracks_rows and merge_row_groups with live tracks.json and in-memory copy of live rows[22] with arm b withdrawn; two rows instead of one",
+    "python3 -I runpy.run_path: build_outcomes_rows with ten decided runs, two routes and catalog conflict, partial resolution, full resolution, no resolution and route mismatch controls",
+    "python3 -I runpy.run_path: review_rows with null, string, boolean and zero score; guard_counted_aggregates with merged missing-score fixture and outcome row controls",
+    "python3 -I read-only reconstruction of all 57 suite rows from current source data and run records; all fields outside model identity match",
+    "python3 -I sqlite URI mode=ro checks: tinsel decided runs, run_check row 8983, outcome rebuild at publication clock and current marks; 42 matching groups",
+    "TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && BENCH_META=1 npx vitest run tests/meta/evidence-file.test.ts --maxWorkers=1\" : 115 passed, exit 0",
+    "rg log summaries and failure names; git show 3cbbe5a:docs/assets/data/evidence.json (missing); git log -1 --format=%H"
+  ],
+  "changed_files": [
+    "measure/runs/bench_evidence_20261207/review-a-bc76629.json",
+    "measure/runs/bench_evidence_20261207/review-a-bc76629.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "retry_implementation",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis": "correctness", "score": 3, "evidence": "All 57 live batch rows match the source, but the F6 plain-route withdrawal reproducer splits a merged row."},
+    {"axis": "test_meaning", "score": 4, "evidence": "The 115-case gate passes; EV-152 covers a named suffix but not a plain route."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "Commits 2610eb1 and d426a54 change only the exporter and published evidence respectively."},
+    {"axis": "evidence_quality", "score": 5, "evidence": "Plan task 1.40 counts match the rows and committed gate logs, and every changed row has a source record."}
+  ]
+}

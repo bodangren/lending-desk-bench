@@ -1,0 +1,12 @@
+MEASURE_AGENT_RESULT
+role: review-a
+status: complete
+track: bench_evidence_20261207
+phase: Phase 1: Evidence file version 1 (Part A, due 2026-12-09)
+commits: none
+tests_run: BENCH_META=1 npx vitest run tests/meta/evidence-file.test.ts --maxWorkers=1 via heavy-run.sh: exit 0, 115 passed; read-only row and source comparisons passed; F6 neighbouring plain-route case failed
+files_changed: review-a-bc76629.json, review-a-bc76629.log
+plan_updates: none
+known_failures: F6 remains partly open for a plain route when one arm is withdrawn; accepted RA-24 and 19 schedule failures in the committed gate logs
+handoff: The live revision 7 file matches the sources. F7 is closed. F6 passes the named-suffix fixture but splits the live kimi-k2.7-code tests row in an in-memory withdrawal case. Route the open finding under the remediation round limit. F9 is a late test nit for technical debt. No code or plan changed.
+END_MEASURE_AGENT_RESULT
