@@ -120,3 +120,15 @@ new_cases_pass_at_head (already satisfied at HEAD; kept as guards for the Green 
 rows_could_not_create: none
 uid_note: uid is 1001, not root; the mode 000 row runs and does not skip
 vitest_exit: 1
+MEASURE_AGENT_RESULT
+role: mid-red
+status: complete
+track: go_catalog_20261203
+phase: Phase 4: Gate runs and price each score from its run
+commits: 2d6709a, 8bd5ff5
+tests_run: cd harness && BENCH_META=1 npx vitest run tests/meta/score-run-snapshot.test.ts --maxWorkers=1 exits 1 with 2 failed and 31 passed
+files_changed: harness/tests/meta/score-run-snapshot.test.ts, measure/tracks/go_catalog_20261203/plan.md
+plan_updates: task 4.4 fix round 4 Red evidence lines record the exit code, the two failing case names and the command
+known_failures: RA-20c unreadable file exits 0 after cp cannot open it; RA-20b non-empty directory mode 0555 leaves artifacts/score.json missing after exit 4
+handoff: RED_TEST_COMMAND is cd harness && BENCH_META=1 npx vitest run tests/meta/score-run-snapshot.test.ts --maxWorkers=1; Red fails as designed; Green fixes harness/regrade-run.sh only
+END_MEASURE_AGENT_RESULT
