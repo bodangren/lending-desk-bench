@@ -1,8 +1,8 @@
 {
   "schema": "bench-evidence/1",
-  "revision": 7,
-  "published_at": "2026-12-07T17:57:26Z",
-  "bench_commit": "2610eb1f9c69beb9e1a295c32ab376df85cabb01",
+  "revision": 8,
+  "published_at": "2026-12-07T19:01:53Z",
+  "bench_commit": "9da253446a79ae6409554deb78385202cdd56b1e",
   "suites": [
     {
       "id": "build",
@@ -4897,12 +4897,12 @@
         "from": "2026-11-19",
         "to": "2026-12-07"
       },
-      "decided": 631,
+      "decided": 633,
       "runs_checked": 1,
-      "runs_unchecked": 630,
-      "pass": 311,
+      "runs_unchecked": 632,
+      "pass": 313,
       "fail": 320,
-      "pass_rate": 0.4929,
+      "pass_rate": 0.4945,
       "roles": [
         "adversarial",
         "review-a",
@@ -5305,10 +5305,10 @@
         "from": "2026-12-06",
         "to": "2026-12-07"
       },
-      "decided": 11,
+      "decided": 13,
       "runs_checked": 4,
-      "runs_unchecked": 7,
-      "pass": 11,
+      "runs_unchecked": 9,
+      "pass": 13,
       "fail": 0,
       "pass_rate": 1.0,
       "roles": [
@@ -7604,12 +7604,6 @@
       "reason": "no batch path for this provider"
     },
     {
-      "id": "deepseek-flash|high|review",
-      "state": "skipped",
-      "date": null,
-      "reason": "no batch path for this provider"
-    },
-    {
       "id": "deepseek-flash|high|strategy",
       "state": "skipped",
       "date": null,
@@ -7635,12 +7629,6 @@
     },
     {
       "id": "deepseek-v4.1-flash|high|record",
-      "state": "scheduled",
-      "date": "2026-12-08",
-      "reason": "next routine run"
-    },
-    {
-      "id": "deepseek-v4.1-flash|high|review",
       "state": "scheduled",
       "date": "2026-12-08",
       "reason": "next routine run"
@@ -7736,19 +7724,7 @@
       "reason": "next routine run"
     },
     {
-      "id": "glm-5.3|high|review",
-      "state": "scheduled",
-      "date": "2026-12-08",
-      "reason": "next routine run"
-    },
-    {
       "id": "glm-5.4|high|acceptance",
-      "state": "skipped",
-      "date": null,
-      "reason": "no batch path for this provider"
-    },
-    {
-      "id": "glm-5.4|high|review",
       "state": "skipped",
       "date": null,
       "reason": "no batch path for this provider"
@@ -7767,12 +7743,6 @@
     },
     {
       "id": "gpt-6-luna|high|record",
-      "state": "scheduled",
-      "date": "2026-12-08",
-      "reason": "next routine run"
-    },
-    {
-      "id": "gpt-6-luna|high|review",
       "state": "scheduled",
       "date": "2026-12-08",
       "reason": "next routine run"
@@ -7802,12 +7772,6 @@
       "reason": "no batch path for this provider"
     },
     {
-      "id": "gpt-6.2-sol|high|review",
-      "state": "skipped",
-      "date": null,
-      "reason": "no batch path for this provider"
-    },
-    {
       "id": "haiku|unrecorded|build",
       "state": "skipped",
       "date": null,
@@ -7827,12 +7791,6 @@
     },
     {
       "id": "hy4-flash-free|high|build",
-      "state": "scheduled",
-      "date": "2026-12-08",
-      "reason": "next routine run"
-    },
-    {
-      "id": "hy4-flash-free|high|review",
       "state": "scheduled",
       "date": "2026-12-08",
       "reason": "next routine run"
@@ -7946,12 +7904,6 @@
       "reason": "next routine run"
     },
     {
-      "id": "minimax-m3.1-flash|unrecorded|review",
-      "state": "scheduled",
-      "date": "2026-12-08",
-      "reason": "next routine run"
-    },
-    {
       "id": "minimax-m3.1-flash|unrecorded|strategy",
       "state": "scheduled",
       "date": "2026-12-08",
@@ -7970,12 +7922,6 @@
       "reason": "no batch path for this provider"
     },
     {
-      "id": "minimax-m3|high|review",
-      "state": "skipped",
-      "date": null,
-      "reason": "no batch path for this provider"
-    },
-    {
       "id": "muse-spark-1.3-contributor|high|build",
       "state": "scheduled",
       "date": "2026-12-08",
@@ -7983,12 +7929,6 @@
     },
     {
       "id": "muse-spark-1.3-contributor|high|record",
-      "state": "scheduled",
-      "date": "2026-12-08",
-      "reason": "next routine run"
-    },
-    {
-      "id": "muse-spark-1.3-contributor|high|tests",
       "state": "scheduled",
       "date": "2026-12-08",
       "reason": "next routine run"
@@ -8036,12 +7976,6 @@
       "reason": "no batch path for this provider"
     },
     {
-      "id": "opus|high|review",
-      "state": "skipped",
-      "date": null,
-      "reason": "no batch path for this provider"
-    },
-    {
       "id": "opus|high|strategy",
       "state": "skipped",
       "date": null,
@@ -8066,19 +8000,7 @@
       "reason": "no batch path for this provider"
     },
     {
-      "id": "sonnet|high|review",
-      "state": "skipped",
-      "date": null,
-      "reason": "no batch path for this provider"
-    },
-    {
       "id": "sonnet|high|strategy",
-      "state": "skipped",
-      "date": null,
-      "reason": "no batch path for this provider"
-    },
-    {
-      "id": "sonnet|high|tests",
       "state": "skipped",
       "date": null,
       "reason": "no batch path for this provider"
