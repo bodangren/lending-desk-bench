@@ -1338,6 +1338,7 @@ Review C failed on F-C12 and F-C13.
 Review C records F-C14 as a nit.
 The review artifacts sit under
 `measure/runs/bench_evidence_20261207/review-*-e0cf57b.*`.
+Red block 2026-12-08 resolved by option A (orchestrator default).
 
 Finding dispositions:
 
@@ -1364,6 +1365,11 @@ Finding dispositions:
   Run one assertion group for each table row.
   Put the row name in each failure message.
   Cover one source entry and several source entries per row.
+  Build single-entry OLDREV rows with an old entry revision.
+  Expect all runs withdrawn for each single-entry OLDREV row.
+  Build several-entry OLDREV rows with one old entry.
+  Expect only the runs of that entry withdrawn for those rows.
+  Build the R-E-C2 one-withdrawn form with a sticky mark.
   Cover R-E-A1 with three default records and all runs withdrawn.
   Cover R-E-C1 on a plain benchmark route with sticky withdrawal.
   Generate the numeric cases from the FR-21 numeric tables.

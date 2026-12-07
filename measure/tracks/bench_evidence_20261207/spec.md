@@ -1538,12 +1538,22 @@ The spec fixes each one before its own review.
   A named suffix gives the suffix effort in that case.
   No named suffix gives effort `unrecorded` in that case.
   The record wins over the route suffix per FR-14.
-- **Effort table premise.** Each row in the next table applies
-  with one source entry and with several source entries.
+- **Effort table premise.** The LIVE, STICKY and ALLWD rows
+  apply with one source entry and with several entries.
   The expected effort, counted value and reason are the same.
+  The OLDREV rows split by entry count in the next table.
+  `fixture_revision` is an entry-level field in both sources.
+  An old suite revision on a single entry withdraws every run.
+  A single-entry OLDREV row therefore takes the all-withdrawn form.
+  An old suite revision on several entries can withdraw
+  the runs of one entry only.
+  A several-entry OLDREV row keeps the one-withdrawn form.
+  One withdrawn run in a single entry comes only from
+  a sticky mark in the previous file.
   The table assumes that all other count rules pass.
   The table assumes that at least one live run remains.
   The all-withdrawn rows state the exception to that assumption.
+  The single-entry OLDREV rows state that exception too.
   Mixed-effort rows in the table use a plain route.
   A mixed row takes effort `unrecorded` on a plain route.
   A mixed row with a named suffix takes the suffix effort.
@@ -1553,32 +1563,38 @@ The spec fixes each one before its own review.
   Field defects keep the first-defect reason in the numeric rule.
   The effort table excludes rows with a field defect.
 
-  | Case | Giving efforts over all runs | Run state | Effort | counted | Reason |
-  | --- | --- | --- | --- | --- | --- |
-  | E-DEF-LIVE | all `default` | all live | `default` | true | null |
-  | E-DEF-STICKY | all `default` | one withdrawn by sticky mark | `default` | true | null |
-  | E-DEF-OLDREV | all `default` | one withdrawn by old suite revision | `default` | true | null |
-  | E-DEF-ALLWD | all `default` | all withdrawn | `default` | false | `all runs withdrawn` |
-  | E-NAMED-LIVE | all one named effort, high | all live | `high` | true | null |
-  | E-NAMED-STICKY | all one named effort, high | one withdrawn by sticky mark | `high` | true | null |
-  | E-NAMED-OLDREV | all one named effort, high | one withdrawn by old suite revision | `high` | true | null |
-  | E-NAMED-ALLWD | all one named effort, high | all withdrawn | `high` | false | `all runs withdrawn` |
-  | E-MIXHL-LIVE | high and low | all live | `unrecorded` | false | `mixed run effort` |
-  | E-MIXHL-STICKY | high and low | one withdrawn by sticky mark | `unrecorded` | false | `mixed run effort` |
-  | E-MIXHL-OLDREV | high and low | one withdrawn by old suite revision | `unrecorded` | false | `mixed run effort` |
-  | E-MIXHL-ALLWD | high and low | all withdrawn | `unrecorded` | false | `all runs withdrawn` |
-  | E-MIXDEF-LIVE | `default` and high | all live | `unrecorded` | false | `mixed run effort` |
-  | E-MIXDEF-STICKY | `default` and high | one withdrawn by sticky mark | `unrecorded` | false | `mixed run effort` |
-  | E-MIXDEF-OLDREV | `default` and high | one withdrawn by old suite revision | `unrecorded` | false | `mixed run effort` |
-  | E-MIXDEF-ALLWD | `default` and high | all withdrawn | `unrecorded` | false | `all runs withdrawn` |
-  | E-NOREC-SUFFIX-LIVE | no giving run; named suffix high | all live | `high` | true | null |
-  | E-NOREC-SUFFIX-STICKY | no giving run; named suffix high | one withdrawn by sticky mark | `high` | true | null |
-  | E-NOREC-SUFFIX-OLDREV | no giving run; named suffix high | one withdrawn by old suite revision | `high` | true | null |
-  | E-NOREC-SUFFIX-ALLWD | no giving run; named suffix high | all withdrawn | `high` | false | `all runs withdrawn` |
-  | E-NOREC-PLAIN-LIVE | no giving run; plain route | all live | `unrecorded` | true | null |
-  | E-NOREC-PLAIN-STICKY | no giving run; plain route | one withdrawn by sticky mark | `unrecorded` | true | null |
-  | E-NOREC-PLAIN-OLDREV | no giving run; plain route | one withdrawn by old suite revision | `unrecorded` | true | null |
-  | E-NOREC-PLAIN-ALLWD | no giving run; plain route | all withdrawn | `unrecorded` | false | `all runs withdrawn` |
+  | Case | Entries | Giving efforts over all runs | Run state | Effort | counted | Reason |
+  | --- | --- | --- | --- | --- | --- | --- |
+  | E-DEF-LIVE | one or several | all `default` | all live | `default` | true | null |
+  | E-DEF-STICKY | one or several | all `default` | one withdrawn by sticky mark | `default` | true | null |
+  | E-DEF-OLDREV-1 | one | all `default` | all runs withdrawn by old suite revision | `default` | false | `all runs withdrawn` |
+  | E-DEF-OLDREV-N | several | all `default` | runs of one entry withdrawn by old suite revision | `default` | true | null |
+  | E-DEF-ALLWD | one or several | all `default` | all withdrawn | `default` | false | `all runs withdrawn` |
+  | E-NAMED-LIVE | one or several | all one named effort, high | all live | `high` | true | null |
+  | E-NAMED-STICKY | one or several | all one named effort, high | one withdrawn by sticky mark | `high` | true | null |
+  | E-NAMED-OLDREV-1 | one | all one named effort, high | all runs withdrawn by old suite revision | `high` | false | `all runs withdrawn` |
+  | E-NAMED-OLDREV-N | several | all one named effort, high | runs of one entry withdrawn by old suite revision | `high` | true | null |
+  | E-NAMED-ALLWD | one or several | all one named effort, high | all withdrawn | `high` | false | `all runs withdrawn` |
+  | E-MIXHL-LIVE | one or several | high and low | all live | `unrecorded` | false | `mixed run effort` |
+  | E-MIXHL-STICKY | one or several | high and low | one withdrawn by sticky mark | `unrecorded` | false | `mixed run effort` |
+  | E-MIXHL-OLDREV-1 | one | high and low | all runs withdrawn by old suite revision | `unrecorded` | false | `all runs withdrawn` |
+  | E-MIXHL-OLDREV-N | several | high and low | runs of one entry withdrawn by old suite revision | `unrecorded` | false | `mixed run effort` |
+  | E-MIXHL-ALLWD | one or several | high and low | all withdrawn | `unrecorded` | false | `all runs withdrawn` |
+  | E-MIXDEF-LIVE | one or several | `default` and high | all live | `unrecorded` | false | `mixed run effort` |
+  | E-MIXDEF-STICKY | one or several | `default` and high | one withdrawn by sticky mark | `unrecorded` | false | `mixed run effort` |
+  | E-MIXDEF-OLDREV-1 | one | `default` and high | all runs withdrawn by old suite revision | `unrecorded` | false | `all runs withdrawn` |
+  | E-MIXDEF-OLDREV-N | several | `default` and high | runs of one entry withdrawn by old suite revision | `unrecorded` | false | `mixed run effort` |
+  | E-MIXDEF-ALLWD | one or several | `default` and high | all withdrawn | `unrecorded` | false | `all runs withdrawn` |
+  | E-NOREC-SUFFIX-LIVE | one or several | no giving run; named suffix high | all live | `high` | true | null |
+  | E-NOREC-SUFFIX-STICKY | one or several | no giving run; named suffix high | one withdrawn by sticky mark | `high` | true | null |
+  | E-NOREC-SUFFIX-OLDREV-1 | one | no giving run; named suffix high | all runs withdrawn by old suite revision | `high` | false | `all runs withdrawn` |
+  | E-NOREC-SUFFIX-OLDREV-N | several | no giving run; named suffix high | runs of one entry withdrawn by old suite revision | `high` | true | null |
+  | E-NOREC-SUFFIX-ALLWD | one or several | no giving run; named suffix high | all withdrawn | `high` | false | `all runs withdrawn` |
+  | E-NOREC-PLAIN-LIVE | one or several | no giving run; plain route | all live | `unrecorded` | true | null |
+  | E-NOREC-PLAIN-STICKY | one or several | no giving run; plain route | one withdrawn by sticky mark | `unrecorded` | true | null |
+  | E-NOREC-PLAIN-OLDREV-1 | one | no giving run; plain route | all runs withdrawn by old suite revision | `unrecorded` | false | `all runs withdrawn` |
+  | E-NOREC-PLAIN-OLDREV-N | several | no giving run; plain route | runs of one entry withdrawn by old suite revision | `unrecorded` | true | null |
+  | E-NOREC-PLAIN-ALLWD | one or several | no giving run; plain route | all withdrawn | `unrecorded` | false | `all runs withdrawn` |
 
 - **Effort reproducers.** The Red cases take these rows verbatim.
   Each reproducer is a named row for the generated tests.
@@ -1606,11 +1622,13 @@ The spec fixes each one before its own review.
   The row effort is `unrecorded`.
   R-E-C2 (Review C F-C13): a single entry holds two runs.
   The two records both give `default`.
-  An old suite revision withdraws one run.
+  An old suite revision on that entry withdraws every run.
   The exporter emits one row with effort `default`.
-  The row is `counted: true` with a null reason.
-  The all-withdrawn form of R-E-C2 keeps effort `default`.
-  That form takes reason `all runs withdrawn`.
+  The row is `counted: false` with `all runs withdrawn`.
+  The one-withdrawn form of R-E-C2 uses a sticky mark.
+  That form withdraws one run by sticky mark only.
+  That form emits effort `default` with `counted: true`.
+  That form takes a null reason.
 - **Non-finite values (A-F10, C-F12).** Python JSON reading
   accepts `NaN`, `Infinity` and `-Infinity`.
   JSON text `1e309` also reads as infinity in Python.
