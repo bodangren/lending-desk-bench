@@ -68,14 +68,14 @@ a schedule test fails.
 The Red role writes the tests. It changes no file outside `harness/`
 test folders, fixtures, and `measure/`.
 
-- [x] 1.1 Red: Add `harness/tests/meta/evidence-file.test.ts` with
+- [x] 1.1 `b0c0aaa` Red: Add `harness/tests/meta/evidence-file.test.ts` with
   fixtures under `harness/tests/meta/fixtures/evidence/`. The test checks
   the FR-1 top-level keys, the `bench-evidence/1` schema, whole-number
   revision starting at 1, ISO `published_at` from the exporter clock
   override, `bench_commit` as export-time HEAD, and one suite entry per
   suite in the suite list with `id`, `revision`, and `hash`. The test fails
   on the current tree because the file does not exist. Owner role: mid-red. Evidence: b0c0aaae8c22b11d1b063838d0e2656b4ed22398 (test file and fixtures).
-- [x] 1.2 Red: Add the row-identity and count-rule cases to the same file.
+- [x] 1.2 `b0c0aaa` Red: Add the row-identity and count-rule cases to the same file.
   One row is one model, one effort, one role type, one area. Keys derive
   from route strings per FR-2 (strip note, `[1m]`, `#variant`, provider;
   lower case). Equal keys with different canonical ids never merge; two
@@ -90,7 +90,7 @@ test folders, fixtures, and `measure/`.
   (`benchmark.json`, `tracks.json`, `review.json`, `real-work.json`).
   One case pins that a route with no `#variant` takes effort
   `"unrecorded"` and never a provider default. Owner role: mid-red. Evidence: b0c0aaae8c22b11d1b063838d0e2656b4ed22398 (row identity and count-rule cases).
-- [x] 1.3 Red: Add the batch-row cases. Runs carry `run_id`, `date`,
+- [x] 1.3 `b0c0aaa` Red: Add the batch-row cases. Runs carry `run_id`, `date`,
   `score`, `state`, and four-class `tokens`. States are `counted`,
   `regraded`, `withdrawn`. A regrade keeps `run_id` with the
   `sources.regrade` marker. An old-revision run (below `FIXTURE_REVISION`)
@@ -101,7 +101,7 @@ test folders, fixtures, and `measure/`.
   reason, never a carried stale score (F1). Uncomputable is `null`, never
   0. The exporter runs against fixture dirs only, with a pinned `--clock`
   and `--bench-commit`. Owner role: mid-red. Evidence: b0c0aaae8c22b11d1b063838d0e2656b4ed22398 (batch-row cases).
-- [x] 1.4 Red: Add the real-work, coverage, request, and read-failure cases.
+- [x] 1.4 `b0c0aaa` Red: Add the real-work, coverage, request, and read-failure cases.
   The exporter reads the committed `real-work.json` analysis output as its
   `real_work` source (no second analysis); one merged model row becomes one
   row with effort `"unrecorded"` that lists all its routes and carries the
@@ -136,11 +136,11 @@ test folders, fixtures, and `measure/`.
   JSON, missing envelope key) publishes nothing; a missing catalog file is
   allowed and yields null (or stored) identity, with a catalog fixture at
   `harness/tests/meta/fixtures/evidence/catalog.json`. Owner role: mid-red. Evidence: b0c0aaae8c22b11d1b063838d0e2656b4ed22398 (real-work, coverage, request and read-failure cases).
-- [x] 1.5 Red: Run the gate test file (stays [~] until Green starts) through `heavy-run.sh`, one file at
+- [x] 1.5 `b0c0aaa` Red: Run the gate test file (stays [~] until Green starts) through `heavy-run.sh`, one file at
   a time. Save the logs at `measure/runs/bench_evidence_20261207/`. Record
   the exit code and the failing case names in this task. Owner role:
   mid-red. Evidence: b0c0aaae8c22b11d1b063838d0e2656b4ed22398. Red exit code: 1. Failing families: EV-1 to EV-11, EV-20 to EV-26, EV-30 to EV-35, EV-40 to EV-44 (EV-43a to EV-43g), EV-50 to EV-53, EV-60 to EV-66, EV-70, EV-80, EV-81, EV-82, EV-90. Log: measure/runs/bench_evidence_20261207/red-evidence-file.log. Green rerun at 24b9786: 51 failed | 7 passed (guards EV-G1 to EV-G7 pass), log measure/runs/bench_evidence_20261207/green-red-rerun.json.
-- [x] 1.6 Green: Write `harness/export-evidence.py` (Python 3 standard
+- [x] 1.6 `2c4237c` Green: Write `harness/export-evidence.py` (Python 3 standard
   library only) with the FR-12 interface (flags, env seams, `--clock`,
   `--bench-commit`, exit codes 0/1/2/3). It reads
   `docs/assets/data/benchmark.json`, `docs/assets/data/tracks.json`,
@@ -159,7 +159,7 @@ test folders, fixtures, and `measure/`.
   alpha-1 docs-and-ops row; docs-and-ops rows are gamma-3 build).
   Evidence: 2c4237cf7b76011727d56bedb20053fa2ff4374d (exporter,
   PUBLISH_ALLOW entry, revision-1 evidence file in one commit).
-- [x] 1.7 Green: Add `docs/assets/data/evidence.json` to `PUBLISH_ALLOW`
+- [x] 1.7 `2c4237c` Green: Add `docs/assets/data/evidence.json` to `PUBLISH_ALLOW`
   in `harness/cron-daily.sh`, and run the leak check
   (`harness/model-guide/leak-check.ts`) over the candidate before
   publication. Generate `docs/assets/data/evidence.json` revision 1 on
@@ -174,12 +174,12 @@ test folders, fixtures, and `measure/`.
   strategy rule T2). Leak check over the candidate exited 0. Blob
   check on the commit (requests [], ratings [], revision 1, 8 keys, no
   filter) exited 0.
-- [x] 1.8 Green: Confirm the committed Red tests at the Green HEAD. Green
+- [x] 1.8 `2c4237c` Green: Confirm the committed Red tests at the Green HEAD. Green
   edits no test file. If a committed Red test contradicts the spec, Green
   stops and returns a blocked result whose handoff asks for a Mid Red retry.
   Owner role: jr-green. Evidence: diff 3b4deb5..2c4237c on
   harness/tests/ is empty; 2c4237cf7b76011727d56bedb20053fa2ff4374d.
-- [x] 1.9 Green: Run the gates. Run the three gate commands from the Test
+- [x] 1.9 `2c4237c` Green: Run the gates. Run the three gate commands from the Test
   commands section through `heavy-run.sh`. Save the logs at
   `measure/runs/bench_evidence_20261207/`. Record the exit codes and the
   summary lines in this task. Owner role: jr-green. Evidence:
