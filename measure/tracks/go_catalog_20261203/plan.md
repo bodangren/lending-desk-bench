@@ -358,7 +358,7 @@ TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.s
   absent. Check `export-site-data.py` uses the newest snapshot's `url` and
   `fetched_at`, and uses frozen `source` and `retrieved` when no snapshot
   exists. Owner role: mid-red.
-- [~] 4.4 Green: In `harness/score.ts`, let `buildScoreRecord` read the prior `input.artifacts/score.json` and carry its `go` block for a legacy regrade. `db3a908`
+- [x] 4.4 Green: In `harness/score.ts`, let `buildScoreRecord` read the prior `input.artifacts/score.json` and carry its `go` block for a legacy regrade. `db3a908` `3f89307`
   Require a snapshot when the run has no snapshot, no prior Go block, and
   `model_ref` starts with `opencode-go/`. Use `Object.hasOwn` for model
   lookups during recost. Use the `GoRunPricing` and `RecostInput` types and the
@@ -519,6 +519,16 @@ TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.s
   regrade. Log: `measure/runs/go_catalog_20261203/green-09424a0.log`.
   The full logic gates carry the run-wiring seam-absent failure for the ISO
   week rollover cause recorded in the repo-root tech-debt.md; same log.
+  Fix round 5 Green: `3f89307` — ADV-1. The loader gains a lone-surrogate
+  scan and rejects a `raw_body` that cannot be encoded as UTF-8 with
+  `GO_SNAPSHOT_ERROR` and exit 4 before the sha256 check, mirroring the
+  exporter encode guard. The recost CLI keeps the prior score bytes on
+  reject. The escaped-surrogate guard rows stay accepted. `parsePublicCatalog`
+  and the exporter are unchanged. The targeted Red command exits 0, the
+  focused regression files and the strict tsc command exit 0, and both
+  logic gates reach their recorded tallies with only the pre-existing
+  run-wiring seam-absent failure and the bench_evidence checkout-state
+  failure. Log: `measure/runs/go_catalog_20261203/green-b6ef9bc.log`.
   Fix round 5 scope: the loader (`harness/go-catalog.ts`, lines near 536-545
   and 813-836, and any twin reader the audit names) rejects a snapshot whose
   `raw_body` cannot be encoded as UTF-8 with `GO_SNAPSHOT_ERROR`, exit 4, and

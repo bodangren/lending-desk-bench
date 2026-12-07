@@ -1,0 +1,89 @@
+role: measure-jr-green fix round 5
+track: go_catalog_20261203
+phase: Phase 4: Gate runs and price each score from its run
+phase_base_sha: 8ca15d6a3c1c18205c5f809b997fc04a477f0349
+role_base_sha: b6ef9bcc350814f69e580240affa0c565ea8119f
+head_at_start: b6ef9bcc350814f69e580240affa0c565ea8119f
+implementation_commit: 3f893072a36690688d065a7d500b148533747031
+red_commit_in_scope: 4536620 is inside phase_base_sha..HEAD (merge-base --is-ancestor exits 0)
+red_model_family: tinsel (independent; implemented directly, no coder, no delegation)
+
+Red rerun before the fix (through heavy-run.sh, TMPDIR=/tmp/pg-green,
+RESULT_FILE under /tmp):
+`cd harness && BENCH_META=1 npx vitest run tests/meta/go-catalog-loader-parity.test.ts --maxWorkers=1`
+exits 1 with 2 failed and 15 passed, the same two cases as red-faba820-parity.log:
+- table UTF-8 encodability: an actual lone surrogate in an unread raw_body
+  field is rejected by both readers (ADV-1) — the loader accepts the
+  unencodable body, exits 0, and replaces the prior score.
+- extra actual lone surrogate: an actual lone surrogate in a raw_body object
+  key is rejected by both readers — same loader acceptance.
+The other table rows pass at HEAD as guards. The Red file is untouched.
+
+Fix (harness/go-catalog.ts only, 18 insertions):
+- New helper hasLoneSurrogate scans the string code unit by code unit and
+  reports an unpaired high or low surrogate. Only a lone surrogate makes a
+  JavaScript string unencodable as UTF-8, which is exactly the Python
+  strict-UTF-8 encode guard in harness/export-site-data.py _valid_snapshot.
+- loadRunSnapshot rejects a raw_body holding a lone surrogate with
+  GoSnapshotError before the sha256 check, mirroring the exporter order
+  (encode guard, then hash compare). The recost-score CLI maps it to
+  GO_SNAPSHOT_ERROR with exit 4 and leaves the prior score bytes unchanged.
+- parsePublicCatalog is untouched, so an ESCAPED lone surrogate (six ASCII
+  characters of JSON text in a field the loader never reads) stays accepted,
+  exactly as the exporter accepts it. No behavior change for any snapshot
+  the loader accepted before and the exporter also accepts. The exporter is
+  untouched. No new files.
+
+Gates after the fix (each through heavy-run.sh, TMPDIR=/tmp/pg-green,
+RESULT_FILE under /tmp):
+- Targeted Red command: exit 0, Test Files 1 passed, Tests 17 passed (17).
+- tests/meta/score-run-snapshot.test.ts: exit 0, 33 passed (33).
+- tests/meta/go-catalog-preflight-hardening.test.ts: exit 0, 31 passed (31).
+- tests/meta/go-catalog-regrade-adversarial.test.ts: exit 0, 24 passed (24).
+- tests/meta/go-catalog-snapshot.test.ts: exit 0, 33 passed (33).
+- tests/meta/go-catalog.test.ts: exit 0, 58 passed (58).
+- Strict tsc `npx tsc --noEmit --strict --target es2023 --module esnext
+  --moduleResolution bundler --skipLibCheck --types node go-catalog.ts
+  go-cost.ts`: TSC_EXIT=0.
+- npm run test:meta:logic: 2 failed files of 62, 6 failed tests of 1271
+  (1265 passed). The failures are evidence-file.test.ts (5 cases, all in the
+  bench_evidence track's EV file shape/publication area) and
+  go-catalog-run-wiring.test.ts (the RA-24 seam-absent case, fetch log holds
+  0 calls).
+- BENCH_TRACK=change npm run test:meta:logic: 2 failed files of 62,
+  2 failed tests of 1271 (1269 passed): EV-90 and the same run-wiring case.
+- evidence-file.test.ts alone: 1 failed of 58 (EV-90: the committed
+  docs/assets/data/evidence.json of bench_evidence Green task 1.7 does not
+  exist yet in this checkout). The same single failure occurs with this
+  implementation stashed, so it is the other role's in-progress state, not
+  this change. The 5-case full-run form is contention from the parallel
+  bench_evidence role writing in the same checkout.
+- The run-wiring seam-absent failure is the recorded RA-24 week rollover:
+  `date -u +%V` is 50 while reports/ holds served files only up to 2026w49,
+  so the preflight makes no fetch. It is unrelated to the loader change
+  (loadRunSnapshot is never reached when the served file is absent).
+- No build-graph update: one added private helper beside loadRunSnapshot,
+  no export or structural change. measure/doctor.sh does not exist in this
+  repo; the strategy live gates above apply.
+
+Anti-pattern check: no "all checks pass" or PASS/FAIL claim in plan text
+(the two gate failures are recorded above); tracks.md untouched; no filter
+changed; nothing fabricated; committed Red tests untouched.
+
+Plan update: task 4.4 flips to [x] with the implementation sha on its task
+line and gains the Fix round 5 Green evidence line in the plan-evidence
+commit that follows. tech-debt.md ADV-P4-1 moves IN FIX ROUND 5 to CLOSED
+by the implementation sha in the same commit.
+MEASURE_AGENT_RESULT
+role: jr-green
+status: complete
+track: go_catalog_20261203
+phase: Phase 4: Gate runs and price each score from its run
+commits: 3f893072a36690688d065a7d500b148533747031 (implementation); the plan-evidence commit follows (this log, plan.md, tech-debt.md)
+tests_run: BENCH_META=1 npx vitest run tests/meta/go-catalog-loader-parity.test.ts --maxWorkers=1 exits 0 with 17 passed; score-run-snapshot 33 passed; go-catalog-preflight-hardening 31 passed; go-catalog-regrade-adversarial 24 passed; go-catalog-snapshot 33 passed; go-catalog 58 passed; strict tsc exits 0; npm run test:meta:logic 1265 passed 6 failed of 1271; BENCH_TRACK=change npm run test:meta:logic 1269 passed 2 failed of 1271
+files_changed: harness/go-catalog.ts
+plan_updates: task 4.4 flips to [x] with the implementation sha; Fix round 5 Green evidence line; tech-debt.md ADV-P4-1 CLOSED by the implementation sha
+known_failures: go-catalog-run-wiring.test.ts seam-absent case fails on the RA-24 week rollover (served files end at 2026w49, week is 50), unrelated to this change; evidence-file.test.ts EV cases fail on the bench_evidence role's in-progress state in this shared checkout (EV-90 fails identically with this change stashed)
+handoff: implementation 3f893072a36690688d065a7d500b148533747031 makes the two ADV-1 Red cases reject with GO_SNAPSHOT_ERROR exit 4 and keeps the escaped-surrogate guard rows accepted; prior score bytes unchanged on reject; exporter untouched
+dispositions: ADV-1=FIX
+END_MEASURE_AGENT_RESULT
