@@ -1,5 +1,5 @@
 /**
- * Part A gate tests for the bench evidence file (spec FR-1 to FR-8, FR-12 to FR-14).
+ * Part A gate tests for the bench evidence file (spec FR-1 to FR-8, FR-12 to FR-15).
  *
  * The exporter runs as a child process on fixture copies only.
  * No case reads a live file, HOME, or the network (NFR-2).
@@ -421,11 +421,11 @@ function validateEvidence(doc: Json): string[] {
       };
       checkTokens(row.tokens, "row");
       if (Array.isArray(row.runs)) for (const run of row.runs) checkTokens(run?.tokens, "run");
-      if (!["high", "medium", "low", "xhigh", "default", "unrecorded"].includes(row.effort)) {
-        bad.push(`${prefix} effort value set`);
+      if (typeof row.effort !== "string" || row.effort === "") {
+        bad.push(`${prefix} effort value`);
       }
       if (row.area === "real_work") {
-        if (!["build", "tests", "record", "acceptance"].includes(row.role_type)) bad.push(`${prefix} real_work role`);
+        if (!["build", "tests", "review", "acceptance", "record", "strategy"].includes(row.role_type)) bad.push(`${prefix} real_work role`);
       }
     }
   }
@@ -682,7 +682,7 @@ describe("EV-1 to EV-11 file shape and publication", () => {
   // EV-10 falsified by: a seam that is ignored, or a seam that beats a flag.
   it("EV-10 each BENCH_EVIDENCE seam works alone and a flag beats its seam", async () => {
     await check("EV-10 env seams table", () => {
-      expect(EXPECTED.seam_count).toBe(13);
+      expect(EXPECTED.seam_count).toBe(14);
       const scratch = makeScratch();
       const seamClock = "2027-02-02T00:00:00Z";
       const clockRun = runExporter(scratch, ["--bench-commit", scratch.head, "--catalog", catalogArg()], {
@@ -1519,8 +1519,8 @@ describe("EV-50 to EV-53 coverage and read failures", () => {
     });
   });
 
-  // EV-52 falsified by: an empty rows list, or an empty list read as a renamed envelope.
-  it("EV-52 empty routed list keeps previous rows marked no evidence; renamed envelope exits 2", async () => {
+  // EV-52 falsified by: an empty rows list, a copied previous row, or an empty list read as a renamed envelope.
+  it("EV-52 empty routed list keeps rebuilt rows marked no evidence; a vanished previous row is not copied; renamed envelope exits 2", async () => {
     await check("EV-52 empty and renamed routed lists", () => {
       const scratch = makeScratch();
       const control = goodRun(scratch);
@@ -1533,9 +1533,8 @@ describe("EV-50 to EV-53 coverage and read failures", () => {
       const emptyDoc = expectGood(empty, "EV-52 empty routes");
       const rows = emptyDoc.rows as Row[];
       expect(rows.length).toBeGreaterThan(0);
-      const gone = findRows(emptyDoc, (r) => rowKey(r) === "gone-1")[0];
-      expect(gone, "EV-52 previous gone-1 row must not be deleted").toBeDefined();
-      expect(gone?.counted).toBe(false);
+      const gone = findRows(emptyDoc, (r) => rowKey(r) === "gone-1");
+      expect(gone.length, "EV-52 a previous row with no current source must not be copied").toBe(0);
       expect(rows.some((r) => r.counted === false && r.not_counted_reason === "no evidence")).toBe(true);
       const renamed = runExporter(scratch, [
         "--clock", String(EXPECTED.clock), "--bench-commit", scratch.head,
@@ -2020,7 +2019,7 @@ describe("guards that pass at Red", () => {
         ["filter null", (d) => { d.real_work_filter = null; }],
         ["filter empty", (d) => { d.real_work_filter = ""; }],
         ["filter other string", (d) => { d.real_work_filter = "other/filter/9"; }],
-        ["effort outside value set", (d) => { d.rows[0].effort = "thinking"; }],
+        ["effort empty", (d) => { d.rows[0].effort = ""; }],
       ];
       expect(badCopies.length).toBe(10);
       for (const [label, mutate] of badCopies) {
@@ -2507,6 +2506,547 @@ describe("EV-100 to EV-118 FR-13 run date and FR-14 run effort", () => {
       const answer = (reqDoc.requests as Json[]).find((a) => a.id === "syn-20261201-alpha-build");
       expect(answer?.state).toBe("scored");
       expect(answer?.date).toBe(EXPECTED.syn_request_date);
+    });
+  });
+});
+
+/* FR-15 outcomes-db helpers. The test builds fixture databases only. */
+interface OutcomeRunInput {
+  id: number;
+  started_at: string;
+  role: string;
+  route: string;
+  result: string | null;
+  ended_at?: string;
+  plan?: string;
+  directory?: string;
+  session_id?: string;
+  task_tag?: string;
+  notes?: string;
+}
+
+function outcomeRun(id: number, role: string, route: string, result: string | null, date: string): OutcomeRunInput {
+  return { id, started_at: `${date}T10:00:00Z`, role, route, result };
+}
+
+function decidedRuns(
+  firstId: number,
+  roles: string | string[],
+  route: string,
+  passCount: number,
+  failCount: number,
+  date: string,
+): OutcomeRunInput[] {
+  const total = passCount + failCount;
+  return Array.from({ length: total }, (_, i) =>
+    outcomeRun(firstId + i, Array.isArray(roles) ? roles[i] : roles, route, i < passCount ? "pass" : "fail", date));
+}
+
+function buildOutcomesDb(dbPath: string, runs: OutcomeRunInput[]): void {
+  mkdirSync(dirname(dbPath), { recursive: true });
+  const script = [
+    "import json, sqlite3, sys",
+    "db = sys.argv[1]",
+    "runs = json.load(sys.stdin)",
+    "con = sqlite3.connect(db)",
+    "con.execute('CREATE TABLE runs (id INTEGER PRIMARY KEY, started_at TEXT, role TEXT, route TEXT, result TEXT, ended_at TEXT, plan TEXT, directory TEXT, session_id TEXT, task_tag TEXT, notes TEXT)')",
+    "for r in runs:",
+    "    con.execute('INSERT INTO runs VALUES (?,?,?,?,?,?,?,?,?,?,?)', (r['id'], r['started_at'], r['role'], r['route'], r['result'], r.get('ended_at') or '2029-01-01T00:00:00Z', r.get('plan') or ('PLAN-POISON-%s' % r['id']), r.get('directory') or ('/private/DIR-POISON-%s' % r['id']), r.get('session_id') or ('SESSION-POISON-%s' % r['id']), r.get('task_tag') or ('TAG-POISON-%s' % r['id']), r.get('notes') or ('NOTES-POISON-%s' % r['id'])))",
+    "con.commit(); con.close()",
+  ].join("\n");
+  const res = spawnSync("python3", ["-I", "-c", script, dbPath], {
+    encoding: "utf8", timeout: 60_000, input: JSON.stringify(runs),
+  });
+  if (res.status !== 0) throw new Error(`outcomes db builder failed: ${res.stderr}`);
+}
+
+function buildOutcomesRunCheckDb(
+  dbPath: string,
+  rows: Array<{ run_id: number; state: string | null; left_pick: number | null; ran_on?: string | null }>,
+): void {
+  mkdirSync(dirname(dbPath), { recursive: true });
+  const script = [
+    "import json, sqlite3, sys",
+    "db = sys.argv[1]",
+    "rows = json.load(sys.stdin)",
+    "con = sqlite3.connect(db)",
+    "con.execute('CREATE TABLE run_check (run_id INTEGER, state TEXT, left_pick INTEGER, ran_on TEXT)')",
+    "for r in rows:",
+    "    con.execute('INSERT INTO run_check VALUES (?,?,?,?)', (r['run_id'], r['state'], r['left_pick'], r.get('ran_on')))",
+    "con.commit(); con.close()",
+  ].join("\n");
+  const res = spawnSync("python3", ["-I", "-c", script, dbPath], {
+    encoding: "utf8", timeout: 60_000, input: JSON.stringify(rows),
+  });
+  if (res.status !== 0) throw new Error(`outcomes run_check db builder failed: ${res.stderr}`);
+}
+
+let OUT_COUNTER = 0;
+
+function runOutcomes(
+  scratch: Scratch,
+  dbPath: string | null,
+  extraArgs: string[] = [],
+  envExtra: Record<string, string> = {},
+  label = "FR-15 outcomes run",
+): { result: RunResult; doc: Json } {
+  OUT_COUNTER += 1;
+  const flagArgs = dbPath === null ? [] : ["--outcomes-db", dbPath];
+  const result = runExporter(
+    scratch,
+    ["--clock", String(EXPECTED.clock), "--bench-commit", scratch.head, "--catalog", catalogArg(), ...flagArgs, ...extraArgs],
+    envExtra,
+    `evidence-fr15-${OUT_COUNTER}.json`,
+  );
+  return { result, doc: expectGood(result, label) };
+}
+
+function decidedRow(doc: Json, key: string, roleType: string, label: string): Row {
+  return oneRow(
+    doc,
+    (r) => r.area === "real_work" && rowKey(r) === key && r.role_type === roleType && "decided" in r,
+    label,
+  );
+}
+
+function tallyCount(stderr: string, label: string): number {
+  const match = new RegExp(`${label}=([0-9]+)`).exec(stderr);
+  expect(match, `tally ${label}=<count> must be in stderr: ${stderr}`).not.toBeNull();
+  return Number(match![1]);
+}
+
+function outcomesScratch(runs: OutcomeRunInput[], name = "outcomes.sqlite"): { scratch: Scratch; dbPath: string } {
+  const scratch = makeScratch();
+  const dbPath = join(scratch.inputs, name);
+  buildOutcomesDb(dbPath, runs);
+  return { scratch, dbPath };
+}
+
+describe("EV-120 to EV-132 FR-15 revision 4 outcomes rows", () => {
+  // EV-120 falsified by: a previous row copied when its effort changed or its source vanished.
+  it("EV-120 a previous rev3 row takes no copy (no stale twin, no vanished row)", async () => {
+    await check("EV-120 no stale twin or vanished previous row", () => {
+      const scratch = makeScratch();
+      const result = runExporter(
+        scratch,
+        ["--clock", String(EXPECTED.clock), "--bench-commit", scratch.head, "--catalog", catalogArg(), "--previous", join(FIX, "previous-rev3.json")],
+        {},
+        "evidence-fr15-twin.json",
+      );
+      const doc = expectGood(result, "EV-120 run");
+      const betaBuild = findRows(doc, (r) => rowKey(r) === "beta-2" && r.area === "batch" && rowSuiteId(r) === "build");
+      expect(betaBuild.length, "EV-120 beta build must have one current row only").toBe(1);
+      expect(betaBuild[0].effort).toBe("default");
+      const alphaAccept = findRows(doc, (r) => rowKey(r) === "alpha-1" && r.area === "real_work" && r.role_type === "acceptance");
+      expect(alphaAccept.length, "EV-120 alpha acceptance must have one current row only").toBe(1);
+      expect(alphaAccept[0].effort).toBe("high");
+      expect(alphaAccept[0].gate_runs).toBe(6);
+      expect(findRows(doc, (r) => rowKey(r) === "gone-15").length).toBe(0);
+      const alphaScores = findRows(doc, (r) => rowKey(r) === "alpha-1" && r.area === "batch")
+        .flatMap((r) => ((r.runs as Json[]) ?? []).map((run) => run.score));
+      expect(alphaScores).not.toContain(999);
+    });
+  });
+
+  // EV-121 falsified by: a withdrawn mark lost when the row effort changed.
+  it("EV-121 withdrawn marks carry by run_id across an effort change", async () => {
+    await check("EV-121 withdrawn across effort change", () => {
+      const scratch = fr13Scratch([
+        fr13Entry("fr15-wd", "opencode-go/fr15-wd#high", ["fr15-wd-r1", "fr15-wd-r2"]),
+      ]);
+      const prev = {
+        schema: "bench-evidence/1", revision: 3, published_at: "2026-12-07T00:00:00Z",
+        bench_commit: "2".repeat(40), suites: [], requests: [], ratings: [],
+        rows: [{
+          model: { key: "fr15-wd", canonical_id: null, family: null },
+          effort: "unrecorded", role_type: "build", area: "batch",
+          suite: { id: "build", revision: 2 }, evidence_date: null,
+          routes: ["opencode-go/fr15-wd"], counted: true, not_counted_reason: null,
+          runs: [{ run_id: "fr15-wd-r1", date: null, score: 80, state: "withdrawn", tokens: null }],
+          n: 1, worst: 80, median: 80, tokens: null,
+        }],
+      };
+      const prevPath = join(scratch.inputs, "prev-fr15-wd.json");
+      writeJson(prevPath, prev);
+      const { doc } = runFr13(scratch, ["--previous", prevPath], "evidence-fr15-withdrawn.json");
+      const row = fr13Row(doc, "fr15-wd");
+      expect(row.effort).toBe("high");
+      expect(runById(row, "fr15-wd-r1").state).toBe("withdrawn");
+      expect(runById(row, "fr15-wd-r2").state).not.toBe("withdrawn");
+      expect(row.n).toBe(1);
+      expect(row.worst).toBe(80);
+      expect(row.median).toBe(80);
+      expect(row.counted).toBe(true);
+    });
+  });
+
+  // EV-122 falsified by: an all-withdrawn entry dropped, or rebuilt as counted.
+  it("EV-122 an all-withdrawn suite entry rebuilds counted false", async () => {
+    await check("EV-122 all runs withdrawn rebuilds", () => {
+      const scratch = fr13Scratch([
+        fr13Entry("fr15-wd", "opencode-go/fr15-wd#high", ["fr15-wd-r1", "fr15-wd-r2"]),
+      ]);
+      const prev = {
+        schema: "bench-evidence/1", revision: 3, published_at: "2026-12-07T00:00:00Z",
+        bench_commit: "2".repeat(40), suites: [], requests: [], ratings: [],
+        rows: [{
+          model: { key: "fr15-wd", canonical_id: null, family: null },
+          effort: "unrecorded", role_type: "build", area: "batch",
+          suite: { id: "build", revision: 2 }, evidence_date: null,
+          routes: ["opencode-go/fr15-wd"], counted: true, not_counted_reason: null,
+          runs: [
+            { run_id: "fr15-wd-r1", date: null, score: 80, state: "withdrawn", tokens: null },
+            { run_id: "fr15-wd-r2", date: null, score: 80, state: "withdrawn", tokens: null },
+          ],
+          n: 0, worst: null, median: null, tokens: null,
+        }],
+      };
+      const prevPath = join(scratch.inputs, "prev-fr15-wd-all.json");
+      writeJson(prevPath, prev);
+      const { doc } = runFr13(scratch, ["--previous", prevPath], "evidence-fr15-allwithdrawn.json");
+      const row = fr13Row(doc, "fr15-wd");
+      expect(runById(row, "fr15-wd-r1").state).toBe("withdrawn");
+      expect(runById(row, "fr15-wd-r2").state).toBe("withdrawn");
+      expect([0, null]).toContain(row.n ?? null);
+      expect(row.worst ?? null).toBeNull();
+      expect(row.median ?? null).toBeNull();
+      expect(row.counted).toBe(false);
+      expect(rowReason(row)).toBe("all runs withdrawn");
+    });
+  });
+
+  // EV-123 falsified by: a missing field, a wrong rate, or an undecided run counted.
+  it("EV-123 a new row holds the FR-15 fields with decided pass and fail counts", async () => {
+    await check("EV-123 new row fields and rate", () => {
+      const runs: OutcomeRunInput[] = [];
+      for (let i = 1; i <= 7; i += 1) {
+        const route = i % 2 === 1 ? "opencode-go/fr15-red1#high trailing words" : "other/fr15-red1#high";
+        runs.push(outcomeRun(i, "red", route, "pass", i === 1 ? "2026-12-01" : "2026-12-02"));
+      }
+      runs[6] = outcomeRun(7, "red", "opencode-go/fr15-red1#high", "pass", "2026-12-04");
+      for (let i = 8; i <= 12; i += 1) {
+        runs.push(outcomeRun(i, "red", "opencode-go/fr15-red1#high", "fail", "2026-12-03"));
+      }
+      const undecided = ["error", "timeout", "abandoned", "no_verdict", null] as Array<string | null>;
+      undecided.forEach((result, index) => {
+        runs.push(outcomeRun(13 + index, "red", "opencode-go/fr15-red1#high", result, "2026-12-20"));
+      });
+      const { scratch, dbPath } = outcomesScratch(runs);
+      const { doc } = runOutcomes(scratch, dbPath);
+      const row = decidedRow(doc, "fr15-red1", "tests", "EV-123 fr15-red1");
+      expect(row.effort).toBe("high");
+      expect(row.area).toBe("real_work");
+      expect(row.suite ?? null).toBeNull();
+      expect(row.decided).toBe(12);
+      expect(row.pass).toBe(7);
+      expect(row.fail).toBe(5);
+      expect(row.pass_rate).toBe(0.5833);
+      expect(row.runs_checked).toBe(0);
+      expect(row.runs_unchecked).toBe(12);
+      expect(Number(row.runs_checked) + Number(row.runs_unchecked)).toBe(row.decided);
+      expect(row.roles).toEqual(["red"]);
+      expect(row.routes).toEqual(["opencode-go/fr15-red1#high", "other/fr15-red1#high"]);
+      expect(row.window).toEqual({ from: "2026-12-01", to: "2026-12-04" });
+      expect(row.evidence_date).toBe("2026-12-04");
+      expect(row.counted).toBe(true);
+      expect(row.not_counted_reason ?? null).toBeNull();
+      expect(row.tokens ?? null).toBeNull();
+      expect(row.tokens_note).toBe("outcome database holds no token counts");
+      expect(Object.keys(row.model).sort()).toEqual(["canonical_id", "family", "key"]);
+      expect(row.model.key).toBe("fr15-red1");
+      expect(row.model.canonical_id ?? null).toBeNull();
+      expect(row.model.family ?? null).toBeNull();
+      expect(Object.keys(row).sort()).toEqual([
+        "area", "counted", "decided", "evidence_date", "effort", "fail", "model",
+        "not_counted_reason", "pass", "pass_rate", "role_type", "roles", "routes",
+        "runs_checked", "runs_unchecked", "suite", "tokens", "tokens_note", "window",
+      ]);
+    });
+  });
+
+  // EV-124 falsified by: a row at nine decided runs, or no row at ten.
+  it("EV-124 a group needs ten decided runs; nine gives no row", async () => {
+    await check("EV-124 threshold exactly ten decided", () => {
+      const runs: OutcomeRunInput[] = [
+        ...decidedRuns(1, "red", "prov/fr15-nine", 6, 3, "2026-12-02"),
+        outcomeRun(20, "red", "prov/fr15-nine", "error", "2026-12-09"),
+        outcomeRun(21, "red", "prov/fr15-nine", "timeout", "2026-12-09"),
+        outcomeRun(22, "red", "prov/fr15-nine", null, "2026-12-09"),
+        ...decidedRuns(101, "review-a", "prov/fr15-ten#low", 6, 4, "2026-12-02"),
+      ];
+      const { scratch, dbPath } = outcomesScratch(runs);
+      const { doc } = runOutcomes(scratch, dbPath);
+      expect(findRows(doc, (r) => rowKey(r) === "fr15-nine").length).toBe(0);
+      const ten = decidedRow(doc, "fr15-ten", "review", "EV-124 fr15-ten");
+      expect(ten.effort).toBe("low");
+      expect(ten.decided).toBe(10);
+      expect(ten.pass).toBe(6);
+      expect(ten.fail).toBe(4);
+      expect(ten.pass_rate).toBe(0.6);
+      expect(ten.runs_checked).toBe(0);
+      expect(ten.runs_unchecked).toBe(10);
+    });
+  });
+
+  // EV-125 falsified by: a bad route shape counted, or the tally written to the file.
+  it("EV-125 route cleaning excludes bad shapes and tallies them on stderr only", async () => {
+    await check("EV-125 route cleaning and excluded tally", () => {
+      const runs: OutcomeRunInput[] = [];
+      for (let i = 1; i <= 10; i += 1) {
+        const route = i <= 4 ? "prov/fr15-clean#high trailing text" : "prov/fr15-clean#high";
+        runs.push(outcomeRun(i, "red", route, i <= 7 ? "pass" : "fail", "2026-12-02"));
+      }
+      const badRoutes = ["unknown", "x/y", "fr15bare", "/fr15-emptyprov#high", "prov/#high", "PM override 2026-12-02 20:50, GLM (note)"];
+      badRoutes.forEach((route, index) => {
+        runs.push(outcomeRun(20 + index, "red", route, "pass", "2026-12-02"));
+      });
+      runs.push(outcomeRun(26, "red", "unknown", "error", "2026-12-02"));
+      runs.push(outcomeRun(30, "vision-review", "prov/fr15-clean#high", "pass", "2026-12-02"));
+      runs.push(outcomeRun(31, "mystery-role", "prov/fr15-clean#high", "pass", "2026-12-02"));
+      runs.push(...decidedRuns(40, "red", "prov/fr15-1m[1m]#low", 10, 0, "2026-12-02"));
+      const { scratch, dbPath } = outcomesScratch(runs);
+      const { result, doc } = runOutcomes(scratch, dbPath);
+      const row = decidedRow(doc, "fr15-clean", "tests", "EV-125 fr15-clean");
+      expect(row.decided).toBe(10);
+      expect(row.routes).toEqual(["prov/fr15-clean#high"]);
+      const oneM = decidedRow(doc, "fr15-1m", "tests", "EV-125 fr15-1m");
+      expect(oneM.effort).toBe("low");
+      expect(oneM.decided).toBe(10);
+      for (const key of ["unknown", "y", "fr15bare", "pm", ""]) {
+        expect(findRows(doc, (r) => rowKey(r) === key).length, `EV-125 no row for key ${key}`).toBe(0);
+      }
+      expect(tallyCount(result.stderr, "route_shape")).toBe(6);
+      expect(tallyCount(result.stderr, "role_no_row")).toBe(2);
+      const text = readFileSync(result.out, "utf8");
+      expect(text).not.toContain("route_shape");
+      expect(text).not.toContain("PM override");
+      expect(text).not.toContain("fr15-emptyprov");
+      expect(text).not.toContain("vision-review");
+      expect(text).not.toContain("mystery-role");
+    });
+  });
+
+  // EV-126 falsified by: a no-row run dropped, or a left-pick run kept.
+  it("EV-126 left-pick exclusion keeps runs with no run_check row", async () => {
+    await check("EV-126 narrow left-pick rule", () => {
+      const results = ["pass", "pass", "pass", "fail", "fail", "pass", "pass", "pass", "pass", "pass", "fail", "fail"];
+      const runs = results.map((result, index) => outcomeRun(index + 1, "review-a", "prov/fr15-left#medium", result, "2026-12-02"));
+      const { scratch, dbPath } = outcomesScratch(runs);
+      const checkDb = join(scratch.inputs, "run-check.sqlite");
+      buildOutcomesRunCheckDb(checkDb, [
+        { run_id: 1, state: "checked", left_pick: 1, ran_on: "prov/fr15-left#medium" },
+        { run_id: 2, state: "checked", left_pick: 0, ran_on: "prov/other-model#medium" },
+        { run_id: 3, state: "checked", left_pick: 0, ran_on: "prov/fr15-left#medium trailing" },
+        { run_id: 5, state: "unknown", left_pick: 0, ran_on: null },
+      ]);
+      const { result, doc } = runOutcomes(scratch, dbPath, ["--run-check", checkDb]);
+      const row = decidedRow(doc, "fr15-left", "review", "EV-126 fr15-left");
+      expect(row.decided).toBe(10);
+      expect(row.pass).toBe(6);
+      expect(row.fail).toBe(4);
+      expect(row.effort).toBe("medium");
+      expect(row.roles).toEqual(["review-a"]);
+      expect(row.runs_checked).toBe(1);
+      expect(row.runs_unchecked).toBe(9);
+      expect(doc.real_work_filter).toBe("cost-order/run_check/1");
+      expect(tallyCount(result.stderr, "left_pick")).toBe(1);
+      expect(tallyCount(result.stderr, "ran_on_differs")).toBe(1);
+      const noCheck = runOutcomes(scratch, dbPath, [], {}, "EV-126 no run_check run");
+      const row2 = decidedRow(noCheck.doc, "fr15-left", "review", "EV-126 fr15-left no check");
+      expect(row2.decided).toBe(12);
+      expect(row2.pass).toBe(8);
+      expect(row2.runs_checked).toBe(0);
+      expect(row2.runs_unchecked).toBe(12);
+      expect("real_work_filter" in noCheck.doc).toBe(false);
+    });
+  });
+
+  // EV-127 falsified by: a role mapped wrong, or a green outcome run split by effort.
+  it("EV-127 role mapping holds and build and acceptance keep real-work.json rows", async () => {
+    await check("EV-127 role-type mapping", () => {
+      const reviewRoles = [
+        "review-a", "review-a", "review-a", "review-b", "review-b", "review-b",
+        "review-c", "spec-review", "spec-review", "adversarial",
+      ];
+      const runs: OutcomeRunInput[] = [
+        ...decidedRuns(1, "red", "prov/fr15-role-red#high", 6, 4, "2026-12-02"),
+        ...decidedRuns(101, reviewRoles, "prov/fr15-role-rev#high", 6, 4, "2026-12-02"),
+        ...decidedRuns(201, "record", "prov/fr15-role-rec", 5, 5, "2026-12-02"),
+        ...decidedRuns(301, "small", "prov/fr15-role-small#low", 10, 0, "2026-12-02"),
+        ...decidedRuns(401, "strategy", "prov/fr15-role-strat#medium", 10, 0, "2026-12-02"),
+        ...decidedRuns(501, "vision-review", "prov/fr15-role-vis#high", 10, 0, "2026-12-02"),
+        ...decidedRuns(601, "green", "prov/fr15-role-green#high", 10, 0, "2026-12-02"),
+        ...decidedRuns(701, "coder", "prov/fr15-role-coder#high", 10, 0, "2026-12-02"),
+        ...decidedRuns(801, "phase-acceptance", "prov/fr15-role-acc#high", 10, 0, "2026-12-02"),
+      ];
+      const { scratch, dbPath } = outcomesScratch(runs);
+      const { doc } = runOutcomes(scratch, dbPath);
+      expect(decidedRow(doc, "fr15-role-red", "tests", "EV-127 red").roles).toEqual(["red"]);
+      const rev = decidedRow(doc, "fr15-role-rev", "review", "EV-127 review");
+      expect(rev.decided).toBe(10);
+      expect(rev.roles).toEqual(["adversarial", "review-a", "review-b", "review-c", "spec-review"]);
+      const rec = decidedRow(doc, "fr15-role-rec", "record", "EV-127 record");
+      expect(rec.effort).toBe("default");
+      expect(rec.roles).toEqual(["record"]);
+      expect(decidedRow(doc, "fr15-role-small", "record", "EV-127 small").roles).toEqual(["small"]);
+      const strat = decidedRow(doc, "fr15-role-strat", "strategy", "EV-127 strategy");
+      expect(strat.effort).toBe("medium");
+      expect(strat.counted).toBe(true);
+      expect(findRows(doc, (r) => rowKey(r) === "fr15-role-vis").length).toBe(0);
+      expect(findRows(doc, (r) => rowKey(r) === "fr15-role-green").length).toBe(0);
+      expect(findRows(doc, (r) => rowKey(r) === "fr15-role-coder").length).toBe(0);
+      expect(findRows(doc, (r) => rowKey(r) === "fr15-role-acc").length).toBe(0);
+      const alphaBuild = oneRow(doc, (r) => r.area === "real_work" && r.role_type === "build" && rowKey(r) === "alpha-1", "EV-127 alpha build");
+      expect(alphaBuild.tasks).toBe(10);
+      expect(alphaBuild.effort).toBe("unrecorded");
+      expect(rowReason(alphaBuild)).toBe("routes of mixed effort");
+      const betaAccept = oneRow(doc, (r) => r.area === "real_work" && r.role_type === "acceptance" && rowKey(r) === "beta-2", "EV-127 beta acceptance");
+      expect(betaAccept.counted).toBe(true);
+      expect(betaAccept.gate_runs).toBe(5);
+      const betaTests = findRows(doc, (r) => r.area === "real_work" && r.role_type === "tests" && rowKey(r) === "beta-2");
+      expect(betaTests.some((r) => r.tasks === 6 && !("decided" in r))).toBe(true);
+    });
+  });
+
+  // EV-128 falsified by: an outside-set variant merged, dropped, or counted.
+  it("EV-128 an outside-set effort gets a row counted false", async () => {
+    await check("EV-128 outside-set effort rows", () => {
+      const runs: OutcomeRunInput[] = [
+        ...decidedRuns(1, "record", "prov/fr15-max#max", 7, 3, "2026-12-02"),
+        ...decidedRuns(101, "review-b", "prov/fr15-think#thinking", 4, 7, "2026-12-03"),
+        ...decidedRuns(201, "red", "prov/fr15-inset#xhigh", 10, 0, "2026-12-02"),
+      ];
+      const { scratch, dbPath } = outcomesScratch(runs);
+      const { doc } = runOutcomes(scratch, dbPath);
+      const max = decidedRow(doc, "fr15-max", "record", "EV-128 fr15-max");
+      expect(max.effort).toBe("max");
+      expect(max.counted).toBe(false);
+      expect(rowReason(max)).toBe("variant outside effort set");
+      expect(max.decided).toBe(10);
+      expect(max.pass).toBe(7);
+      expect(max.fail).toBe(3);
+      expect(max.pass_rate).toBe(0.7);
+      expect(max.evidence_date).toBe("2026-12-02");
+      expect(max.window).toEqual({ from: "2026-12-02", to: "2026-12-02" });
+      const think = decidedRow(doc, "fr15-think", "review", "EV-128 fr15-think");
+      expect(think.effort).toBe("thinking");
+      expect(think.counted).toBe(false);
+      expect(rowReason(think)).toBe("variant outside effort set");
+      expect(think.decided).toBe(11);
+      const inset = decidedRow(doc, "fr15-inset", "tests", "EV-128 fr15-inset");
+      expect(inset.counted).toBe(true);
+      expect(inset.not_counted_reason ?? null).toBeNull();
+    });
+  });
+
+  // EV-129 falsified by: a forbidden column value in the file, or a write to the database.
+  it("EV-129 no column beyond the five allowed reaches the file; the database stays unchanged", async () => {
+    await check("EV-129 leak columns and read-only outcomes open", () => {
+      const scratch = makeScratch();
+      const dbDir = join(scratch.inputs, "leakdb");
+      mkdirSync(dbDir, { recursive: true });
+      const dbPath = join(dbDir, "outcomes.sqlite");
+      const runs = decidedRuns(1, "red", "prov/fr15-leak#high tail-NOTES-POISON", 6, 4, "2026-12-02");
+      buildOutcomesDb(dbPath, runs);
+      chmodSync(dbPath, 0o444);
+      chmodSync(dbDir, 0o555);
+      try {
+        const beforeHash = createHash("sha256").update(readFileSync(dbPath)).digest("hex");
+        const beforeList = readdirSync(dbDir).sort();
+        const { result, doc } = runOutcomes(scratch, dbPath);
+        expect(decidedRow(doc, "fr15-leak", "tests", "EV-129 fr15-leak").decided).toBe(10);
+        const text = readFileSync(result.out, "utf8");
+        for (const needle of ["PLAN-POISON", "DIR-POISON", "SESSION-POISON", "TAG-POISON", "NOTES-POISON", "tail-NOTES-POISON", "2029-01-01"]) {
+          expect(text, `EV-129 file must not hold ${needle}`).not.toContain(needle);
+        }
+        for (const column of ["plan", "directory", "session_id", "task_tag", "notes", "ended_at"]) {
+          expect(text, `EV-129 file must not hold column ${column}`).not.toContain(`"${column}":`);
+        }
+        expect(createHash("sha256").update(readFileSync(dbPath)).digest("hex")).toBe(beforeHash);
+        expect(readdirSync(dbDir).sort()).toEqual(beforeList);
+      } finally {
+        chmodSync(dbDir, 0o755);
+        chmodSync(dbPath, 0o644);
+      }
+      if (!existsSync(EXPORTER)) throw new Error("EV-129 exporter source is missing");
+      const source = readFileSync(EXPORTER, "utf8");
+      expect(source).toContain("mode=ro");
+      const netMods = ["socket", "ssl", "urllib.request", "http.client", "http.server", "requests", "httpx", "aiohttp", "ftplib", "smtplib", "telnetlib", "xmlrpc.client"];
+      for (const mod of netMods) {
+        const hit = source.split("\n").some((line) => {
+          const s = line.trim();
+          return s === `import ${mod}` || s.startsWith(`import ${mod} `) || s === `from ${mod} import` || s.startsWith(`from ${mod} import `);
+        });
+        expect(hit, `EV-129 exporter must not import ${mod}`).toBe(false);
+      }
+    });
+  });
+
+  // EV-130 falsified by: a revision other than 4, or a carried real-work row.
+  it("EV-130 revision 4 over previous rev3 and real-work rows rebuilt", async () => {
+    await check("EV-130 revision 4 and rebuilt rows", () => {
+      const runs = decidedRuns(1, "red", "prov/fr15-rev4#high", 8, 4, "2026-12-03");
+      const { scratch, dbPath } = outcomesScratch(runs);
+      const { doc } = runOutcomes(scratch, dbPath, ["--previous", join(FIX, "previous-rev3.json")]);
+      expect(doc.revision).toBe(4);
+      expect(findRows(doc, (r) => rowKey(r) === "stale-rw").length).toBe(0);
+      expect(findRows(doc, (r) => rowKey(r) === "gone-15").length).toBe(0);
+      const alphaAccept = oneRow(doc, (r) => r.area === "real_work" && r.role_type === "acceptance" && rowKey(r) === "alpha-1", "EV-130 alpha acceptance");
+      expect(alphaAccept.gate_runs).toBe(6);
+      const alphaBuild = oneRow(doc, (r) => r.area === "real_work" && r.role_type === "build" && rowKey(r) === "alpha-1", "EV-130 alpha build");
+      expect(alphaBuild.tasks).toBe(10);
+      expect(decidedRow(doc, "fr15-rev4", "tests", "EV-130 fr15-rev4").decided).toBe(12);
+    });
+  });
+
+  // EV-131 falsified by: the env seam ignored, or the env seam beating the flag.
+  it("EV-131 BENCH_EVIDENCE_OUTCOMES_DB works and the flag beats the seam", async () => {
+    await check("EV-131 outcomes-db seam and flag", () => {
+      const scratch = makeScratch();
+      const flagDb = join(scratch.inputs, "flag.sqlite");
+      const envDb = join(scratch.inputs, "env.sqlite");
+      buildOutcomesDb(flagDb, decidedRuns(1, "red", "prov/fr15-seam-flag#high", 10, 0, "2026-12-02"));
+      buildOutcomesDb(envDb, decidedRuns(1, "red", "prov/fr15-seam-env#high", 10, 0, "2026-12-02"));
+      const flagged = runOutcomes(scratch, flagDb, [], { BENCH_EVIDENCE_OUTCOMES_DB: envDb });
+      expect(decidedRow(flagged.doc, "fr15-seam-flag", "tests", "EV-131 flag").decided).toBe(10);
+      expect(findRows(flagged.doc, (r) => rowKey(r) === "fr15-seam-env").length).toBe(0);
+      const envOnly = runOutcomes(scratch, null, [], { BENCH_EVIDENCE_OUTCOMES_DB: envDb });
+      expect(decidedRow(envOnly.doc, "fr15-seam-env", "tests", "EV-131 env").decided).toBe(10);
+    });
+  });
+
+  // EV-132 falsified by: a wrong checked split, a broken invariant, or fields on merged rows.
+  it("EV-132 runs_checked counts checked left_pick 0 runs only", async () => {
+    await check("EV-132 checked and unchecked counts", () => {
+      const results = ["pass", "pass", "fail", "pass", "fail", "pass", "pass", "fail", "pass", "fail", "pass", "fail"];
+      const runs = results.map((result, index) => outcomeRun(index + 1, "red", "prov/fr15-checked#high", result, "2026-12-02"));
+      const { scratch, dbPath } = outcomesScratch(runs);
+      const checkDb = join(scratch.inputs, "checked.sqlite");
+      buildOutcomesRunCheckDb(checkDb, [
+        { run_id: 1, state: "checked", left_pick: 0, ran_on: null },
+        { run_id: 2, state: "checked", left_pick: 0, ran_on: null },
+        { run_id: 3, state: "unknown", left_pick: 0, ran_on: null },
+        { run_id: 4, state: "no messages", left_pick: 0, ran_on: null },
+        { run_id: 6, state: "checked", left_pick: 1, ran_on: null },
+        { run_id: 7, state: "checked", left_pick: 0, ran_on: "prov/other-model#high" },
+        { run_id: 8, state: "pending", left_pick: 0, ran_on: null },
+      ]);
+      const { result, doc } = runOutcomes(scratch, dbPath, ["--run-check", checkDb]);
+      const row = decidedRow(doc, "fr15-checked", "tests", "EV-132 fr15-checked");
+      expect(row.decided).toBe(10);
+      expect(row.pass).toBe(5);
+      expect(row.fail).toBe(5);
+      expect(row.runs_checked).toBe(2);
+      expect(row.runs_unchecked).toBe(8);
+      expect(Number(row.runs_checked) + Number(row.runs_unchecked)).toBe(row.decided);
+      expect(tallyCount(result.stderr, "left_pick")).toBe(1);
+      expect(tallyCount(result.stderr, "ran_on_differs")).toBe(1);
+      const alphaBuild = oneRow(doc, (r) => r.area === "real_work" && r.role_type === "build" && rowKey(r) === "alpha-1", "EV-132 alpha build");
+      expect("runs_checked" in alphaBuild).toBe(false);
+      expect("runs_unchecked" in alphaBuild).toBe(false);
+      const betaAccept = oneRow(doc, (r) => r.area === "real_work" && r.role_type === "acceptance" && rowKey(r) === "beta-2", "EV-132 beta acceptance");
+      expect("runs_checked" in betaAccept).toBe(false);
+      expect("runs_unchecked" in betaAccept).toBe(false);
     });
   });
 });

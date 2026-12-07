@@ -1,0 +1,180 @@
+{
+  "schema": "bench-evidence/1",
+  "revision": 3,
+  "published_at": "2026-12-07T00:00:00Z",
+  "bench_commit": "2222222222222222222222222222222222222222",
+  "suites": [
+    {
+      "id": "build",
+      "revision": 2,
+      "hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    {
+      "id": "bugfix",
+      "revision": 2,
+      "hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    {
+      "id": "tests",
+      "revision": 2,
+      "hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    {
+      "id": "change",
+      "revision": 2,
+      "hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    {
+      "id": "review",
+      "revision": 2,
+      "hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    {
+      "id": "docs-and-ops",
+      "revision": 2,
+      "hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    }
+  ],
+  "rows": [
+    {
+      "model": {
+        "key": "beta-2",
+        "canonical_id": "acme/beta-2",
+        "family": "Beta"
+      },
+      "effort": "unrecorded",
+      "role_type": "build",
+      "area": "batch",
+      "suite": {
+        "id": "build",
+        "revision": 2
+      },
+      "evidence_date": "2026-12-03",
+      "routes": [
+        "opencode-go/beta-2"
+      ],
+      "counted": true,
+      "not_counted_reason": null,
+      "runs": [
+        {
+          "run_id": "a-beta2-r1",
+          "date": "2026-12-03",
+          "score": 80,
+          "state": "counted",
+          "tokens": {
+            "input": 1,
+            "output": 2,
+            "cache_read": 3,
+            "cache_write": 4
+          }
+        }
+      ],
+      "n": 1,
+      "worst": 80,
+      "median": 80,
+      "tokens": {
+        "input": 1,
+        "output": 2,
+        "cache_read": 3,
+        "cache_write": 4
+      }
+    },
+    {
+      "model": {
+        "key": "alpha-1",
+        "canonical_id": "acme/alpha-1",
+        "family": "Alpha"
+      },
+      "effort": "unrecorded",
+      "role_type": "acceptance",
+      "area": "real_work",
+      "suite": null,
+      "evidence_date": "2026-12-05",
+      "routes": [
+        "opencode-go/alpha-1#high"
+      ],
+      "counted": true,
+      "not_counted_reason": null,
+      "window": {
+        "from": "2026-12-01",
+        "to": "2026-12-05"
+      },
+      "tasks": null,
+      "known": 999,
+      "accepted": null,
+      "first_round_accepted": null,
+      "rework_rounds": null,
+      "gate_runs": 999,
+      "escapes": 0,
+      "provider_errors": 0,
+      "tokens": null,
+      "tokens_note": "real-work source has no four-class producer-round split"
+    },
+    {
+      "model": {
+        "key": "gone-15",
+        "canonical_id": "gone/corp",
+        "family": "Gone"
+      },
+      "effort": "unrecorded",
+      "role_type": "build",
+      "area": "batch",
+      "suite": {
+        "id": "build",
+        "revision": 2
+      },
+      "evidence_date": "2026-11-01",
+      "routes": [
+        "opencode-go/gone-15"
+      ],
+      "counted": true,
+      "not_counted_reason": null,
+      "runs": [
+        {
+          "run_id": "gone-15-r1",
+          "date": "2026-11-01",
+          "score": 50,
+          "state": "counted",
+          "tokens": null
+        }
+      ],
+      "n": 1,
+      "worst": 50,
+      "median": 50,
+      "tokens": null
+    },
+    {
+      "model": {
+        "key": "stale-rw",
+        "canonical_id": null,
+        "family": null
+      },
+      "effort": "unrecorded",
+      "role_type": "tests",
+      "area": "real_work",
+      "suite": null,
+      "evidence_date": "2026-11-01",
+      "routes": [
+        "opencode-go/stale-rw"
+      ],
+      "counted": true,
+      "not_counted_reason": null,
+      "window": {
+        "from": "2026-11-01",
+        "to": "2026-11-01"
+      },
+      "tasks": 999,
+      "known": 999,
+      "accepted": 999,
+      "first_round_accepted": 999,
+      "rework_rounds": 0,
+      "gate_runs": 0,
+      "escapes": 0,
+      "provider_errors": 0,
+      "tokens": null,
+      "tokens_note": "real-work source has no four-class producer-round split"
+    }
+  ],
+  "requests": [],
+  "ratings": []
+}

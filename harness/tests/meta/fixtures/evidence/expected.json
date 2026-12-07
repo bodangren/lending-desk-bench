@@ -1,5 +1,5 @@
 {
-  "fixture_json_count": 62,
+  "fixture_json_count": 63,
   "routes_count": 8,
   "routed_keys": [
     "alpha-1",
@@ -19,7 +19,7 @@
   ],
   "grid_cells": 36,
   "requests_count": 7,
-  "seam_count": 13,
+  "seam_count": 14,
   "key_table_min": 8,
   "key_table": [
     {

@@ -342,7 +342,7 @@ of Phase 1b.
 Revision 4 adds the FR-15 rules. It publishes before the reviews
 of Phase 1b.
 
-- [ ] 1.24 Red: Extend `harness/tests/meta/evidence-file.test.ts` with
+- [~] 1.24 Red: Extend `harness/tests/meta/evidence-file.test.ts` with
   the FR-15 cases and fixture outcome and run-check databases. The
   cases cover: a previous row with a changed effort takes no copy
   (no stale twin); withdrawn marks carry by `run_id` across an effort
