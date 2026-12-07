@@ -937,7 +937,7 @@ Finding dispositions:
 - C-F10 [Nit] review-c: FIX (record; the Phase 1g clarification
   above records the log defect, and task 1.40 supersedes it).
 
-- [ ] 1.37 Red: Extend `harness/tests/meta/evidence-file.test.ts`
+- [~] 1.37 Red: Extend `harness/tests/meta/evidence-file.test.ts`
   with the FR-19 cases and fixtures. Owner role: mid-red.
   The merged-row case marks `tt-b-kimi-r1` withdrawn.
   The case uses `tracks-two-arms.json` as its base.

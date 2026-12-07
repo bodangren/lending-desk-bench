@@ -4088,3 +4088,300 @@ describe("EV-141 to EV-151 FR-17 revision 6 fix round", () => {
     });
   });
 });
+
+/* FR-19 revision 7 helpers. Fixture copies only. */
+
+function fr19PrevDoc(rows: Json[]): Json {
+  return {
+    schema: "bench-evidence/1",
+    revision: 6,
+    published_at: "2026-12-07T17:00:00Z",
+    bench_commit: "6".repeat(40),
+    suites: [],
+    requests: [],
+    ratings: [],
+    rows,
+  };
+}
+
+function fr19KimiPrev(withdrawnIds: string[]): Json {
+  return fr19PrevDoc([{
+    model: { key: "kimi-fr17", canonical_id: null, family: null },
+    effort: "high",
+    role_type: "tests",
+    area: "batch",
+    suite: { id: "tests", revision: 2 },
+    evidence_date: "2026-12-04",
+    routes: ["opencode-go/kimi-fr17#high"],
+    counted: true,
+    not_counted_reason: null,
+    runs: withdrawnIds.map((run_id) => ({
+      run_id,
+      date: run_id.startsWith("tt-b") ? "2026-12-04" : "2026-12-02",
+      score: run_id.startsWith("tt-b") ? 0 : 98.5,
+      state: "withdrawn",
+      arm: run_id.startsWith("tt-b") ? "b" : "a",
+      tokens: null,
+    })),
+    n: withdrawnIds.length,
+    worst: 0,
+    median: 49.25,
+    tokens: null,
+  }]);
+}
+
+describe("EV-152 to EV-157 FR-19 revision 7 fix round 2", () => {
+  // EV-152 falsified by: one withdrawn arm marks the merged row all runs withdrawn.
+  it("EV-152 merged withdrawal eligibility comes from the merged live runs", async () => {
+    await check("EV-152 merged withdrawal eligibility", () => {
+      const scratch = makeScratch({
+        overrides: { "docs/assets/data/tracks.json": readJson(join(FIX, "tracks-two-arms.json")) },
+      });
+      const runWithPrev = (withdrawnIds: string[], outName: string): Row => {
+        const prevPath = join(scratch.inputs, `prev-fr19-${outName}.json`);
+        writeJson(prevPath, fr19KimiPrev(withdrawnIds));
+        const doc = runFr13(scratch, ["--previous", prevPath], outName).doc;
+        return oneRow(doc, (r) => rowKey(r) === "kimi-fr17" && rowSuiteId(r) === "tests", `EV-152 ${outName}`);
+      };
+
+      const single = runWithPrev(["tt-b-kimi-r1"], "evidence-fr19-wd-b.json");
+      const singleRuns = (single.runs as Json[]) ?? [];
+      expect(single.counted, "EV-152 one live arm counts the merged row").toBe(true);
+      expect(single.not_counted_reason ?? null, "EV-152 one live arm takes no withdrawal reason").toBeNull();
+      expect(single.n, "EV-152 n counts the live arm run only").toBe(1);
+      expect(single.worst, "EV-152 worst is the live arm score").toBe(98.5);
+      expect(single.median, "EV-152 median is the live arm score").toBe(98.5);
+      expect(single.evidence_date, "EV-152 evidence_date is the newest live run date").toBe("2026-12-02");
+      expect(singleRuns.map((run) => run.run_id)).toEqual(["tt-a-kimi-r1", "tt-b-kimi-r1"]);
+      expect(singleRuns.map((run) => run.arm)).toEqual(["a", "b"]);
+      expect(singleRuns.map((run) => run.state)).toEqual(["counted", "withdrawn"]);
+
+      const both = runWithPrev(["tt-a-kimi-r1", "tt-b-kimi-r1"], "evidence-fr19-wd-both.json");
+      expect(both.counted, "EV-152 no live run remains").toBe(false);
+      expect(rowReason(both)).toBe("all runs withdrawn");
+      expect(((both.runs as Json[]) ?? []).map((run) => run.state)).toEqual(["withdrawn", "withdrawn"]);
+    });
+  });
+
+  // EV-153 falsified by: a stored canonical id overrides a current catalog conflict.
+  it("EV-153 a stored canonical id never overrides a current catalog conflict on an outcome row", async () => {
+    await check("EV-153 stored canonical id and current catalog", () => {
+      const scratch = makeScratch();
+      const runs: OutcomeRunInput[] = [
+        ...decidedRuns(1, "review-a", "provider-a/same#high", 5, 0, "2026-12-02"),
+        ...decidedRuns(101, "review-a", "provider-b/same#high", 5, 0, "2026-12-02"),
+      ];
+      const dbPath = join(scratch.inputs, "outcomes-fr19.sqlite");
+      buildOutcomesDb(dbPath, runs);
+      const routes = ["provider-a/same#high", "provider-b/same#high"];
+      const prev = fr19PrevDoc([{
+        model: { key: "same", canonical_id: "old/id", family: null },
+        effort: "high",
+        role_type: "review",
+        area: "real_work",
+        suite: null,
+        evidence_date: "2026-12-02",
+        routes,
+        providers: ["provider-a", "provider-b"],
+        counted: true,
+        not_counted_reason: null,
+        window: { from: "2026-12-02", to: "2026-12-02" },
+        decided: 10,
+        runs_checked: 0,
+        runs_unchecked: 10,
+        pass: 10,
+        fail: 0,
+        pass_rate: 1,
+        roles: ["review-a"],
+        tokens: null,
+      }]);
+      const runCase = (label: string, catalog: Json): Row => {
+        const catalogPath = join(scratch.inputs, `catalog-fr19-${label}.json`);
+        writeJson(catalogPath, catalog);
+        const prevPath = join(scratch.inputs, `prev-fr19-${label}.json`);
+        writeJson(prevPath, prev);
+        const result = runExporter(scratch, [
+          "--clock", String(EXPECTED.clock), "--bench-commit", scratch.head,
+          "--catalog", catalogPath, "--outcomes-db", dbPath, "--previous", prevPath,
+        ], {}, `evidence-fr19-${label}.json`);
+        const doc = expectGood(result, `EV-153 ${label} run`);
+        return decidedRow(doc, "same", "review", `EV-153 ${label}`);
+      };
+
+      const conflict = runCase("conflict", {
+        object: "list",
+        data: [
+          { id: "provider-a/same", canonical_id: "new/a" },
+          { id: "provider-b/same", canonical_id: "new/b" },
+        ],
+      });
+      expect(conflict.model.canonical_id ?? null, "EV-153 conflicting current ids give null, not the stored id").toBeNull();
+      expect(conflict.providers).toEqual(["provider-a", "provider-b"]);
+      expect(conflict.routes).toEqual(routes);
+      expect(conflict.decided).toBe(10);
+      expect(conflict.counted).toBe(true);
+
+      const unresolved = runCase("unresolved", { object: "list", data: [] });
+      expect(unresolved.model.canonical_id, "EV-153 no current resolution restores the stored id on the exact routes").toBe("old/id");
+
+      const sameId = runCase("same-id", {
+        object: "list",
+        data: [
+          { id: "provider-a/same", canonical_id: "new/same" },
+          { id: "provider-b/same", canonical_id: "new/same" },
+        ],
+      });
+      expect(sameId.model.canonical_id, "EV-153 one current id on every route wins over the stored id").toBe("new/same");
+    });
+  });
+
+  // EV-154 falsified by: a non-regular file at a request path reads as an absent file.
+  it("EV-154 a directory or socket at a request path fails the read with exit 2 and publishes nothing", async () => {
+    await check("EV-154 request path file type", () => {
+      const scratch = makeScratch();
+      expect(goodRun(scratch).doc.requests, "EV-154 control run publishes").toEqual([]);
+
+      const hostile = (label: string, args: string[]): void => {
+        const outName = `evidence-fr19-${label}.json`;
+        writeText(join(scratch.outDir, outName), "sentinel-bytes\n");
+        const result = runExporter(scratch, [
+          "--clock", String(EXPECTED.clock), "--bench-commit", scratch.head, "--catalog", catalogArg(), ...args,
+        ], {}, outName);
+        expect(result.status, `EV-154 ${label} must exit 2`).toBe(2);
+        expect(readFileSync(result.out, "utf8"), `EV-154 ${label} must publish nothing`).toBe("sentinel-bytes\n");
+        expect(`${result.stdout}${result.stderr}`, `EV-154 ${label} must name the source`).toMatch(/requests/i);
+        expect(`${result.stdout}${result.stderr}`).not.toContain("export-evidence.py");
+      };
+
+      const defaultFile = join(scratch.home, "Desktop/advantage-pr/measure/reports/bench-requests.json");
+      mkdirSync(defaultFile, { recursive: true });
+      hostile("req-dir-default", []);
+
+      const seamDir = join(scratch.inputs, "requests-dir");
+      mkdirSync(seamDir, { recursive: true });
+      hostile("req-dir-seam", ["--requests", seamDir]);
+
+      rmSync(defaultFile, { recursive: true, force: true });
+      const socketScript = "import socket, sys\ns = socket.socket(socket.AF_UNIX)\ns.bind(sys.argv[1])\ns.close()\n";
+      const made = spawnSync("python3", ["-I", "-c", socketScript, defaultFile], { encoding: "utf8", timeout: 60_000 });
+      expect(made.status, `EV-154 socket fixture must build: ${made.stderr}`).toBe(0);
+      hostile("req-socket-default", []);
+
+      rmSync(defaultFile, { force: true });
+      const absentRun = runExporter(scratch, [
+        "--clock", String(EXPECTED.clock), "--bench-commit", scratch.head, "--catalog", catalogArg(),
+      ], {}, "evidence-fr19-req-absent.json");
+      expect(expectGood(absentRun, "EV-154 absent default run").requests, "EV-154 only an absent default path gives no requests").toEqual([]);
+    });
+  });
+
+  // EV-155 falsified by: a present null or non-object suite in tracks.json reads as absent.
+  it("EV-155 a present null or non-object tracks suite fails the read with exit 2 and publishes nothing", async () => {
+    await check("EV-155 present null suite", () => {
+      const scratch = makeScratch();
+      expect(goodRun(scratch).doc.revision).toBe(1);
+
+      const hostile = (label: string, value: unknown): void => {
+        const doc = readJson(join(FIX, "tracks.json"));
+        doc.tracks.tests = value;
+        const path = join(scratch.inputs, `tracks-fr19-${label}.json`);
+        writeJson(path, doc);
+        const outName = `evidence-fr19-${label}.json`;
+        writeText(join(scratch.outDir, outName), "sentinel-bytes\n");
+        const result = runExporter(scratch, [
+          "--clock", String(EXPECTED.clock), "--bench-commit", scratch.head, "--catalog", catalogArg(), "--tracks", path,
+        ], {}, outName);
+        expect(result.status, `EV-155 ${label} must exit 2`).toBe(2);
+        expect(readFileSync(result.out, "utf8"), `EV-155 ${label} must publish nothing`).toBe("sentinel-bytes\n");
+        expect(`${result.stdout}${result.stderr}`, `EV-155 ${label} must name the source`).toMatch(/tracks/i);
+        expect(`${result.stdout}${result.stderr}`).not.toContain("export-evidence.py");
+      };
+      hostile("suite-null", null);
+      hostile("suite-list", []);
+      hostile("suite-string", "tests");
+
+      const absent = readJson(join(FIX, "tracks.json"));
+      delete absent.tracks.change;
+      const absentPath = join(scratch.inputs, "tracks-fr19-absent.json");
+      writeJson(absentPath, absent);
+      const absentRun = runExporter(scratch, [
+        "--clock", String(EXPECTED.clock), "--bench-commit", scratch.head, "--catalog", catalogArg(), "--tracks", absentPath,
+      ], {}, "evidence-fr19-suite-absent.json");
+      const absentDoc = expectGood(absentRun, "EV-155 suite absent from tracks.json is skipped");
+      expect(findRows(absentDoc, (r) => rowSuiteId(r) === "change").length).toBe(0);
+      expect(findRows(absentDoc, (r) => rowSuiteId(r) === "tests").length).toBeGreaterThan(0);
+    });
+  });
+
+  // EV-156 falsified by: a counted review row with a missing or non-numeric score and null aggregates.
+  it("EV-156 a counted pass without a numeric score gives the missing-score reason; no counted row carries null aggregates", async () => {
+    await check("EV-156 review pass score", () => {
+      const routeMiss = "prov/fr19-noscore#high";
+      const miss = fr17Pass(routeMiss, 2, "provisional", "2026-12-02", 80);
+      delete miss.score;
+      const routeBad = "prov/fr19-badscore#high";
+      const bad = fr17Pass(routeBad, 3, "provisional", "2026-12-03", 90);
+      bad.score = "90";
+      const routeGood = "prov/fr19-goodscore#high";
+      const doc = fr17ReviewRun([
+        fr17Route(routeMiss, "complete", [
+          fr17Pass(routeMiss, 1, "complete", "2026-12-01", 70),
+          miss,
+          fr17Pass(routeMiss, 3, "provisional", "2026-12-03", 90),
+        ]),
+        fr17Route(routeBad, "complete", [
+          fr17Pass(routeBad, 1, "complete", "2026-12-01", 70),
+          fr17Pass(routeBad, 2, "provisional", "2026-12-02", 80),
+          bad,
+        ]),
+        fr17Route(routeGood, "complete", [
+          fr17Pass(routeGood, 1, "complete", "2026-12-01", 70),
+          fr17Pass(routeGood, 2, "provisional", "2026-12-02", 80),
+          fr17Pass(routeGood, 3, "provisional", "2026-12-03", 90),
+        ]),
+      ]);
+
+      const missRow = fr17ReviewRow(doc, "fr19-noscore");
+      expect(missRow.counted, "EV-156 a pass with no score must not count").toBe(false);
+      expect(rowReason(missRow)).toBe("pass 2 missing score");
+      const badRow = fr17ReviewRow(doc, "fr19-badscore");
+      expect(badRow.counted, "EV-156 a pass with a non-numeric score must not count").toBe(false);
+      expect(rowReason(badRow)).toBe("pass 3 missing score");
+      const goodRow = fr17ReviewRow(doc, "fr19-goodscore");
+      expect(goodRow.counted, "EV-156 a route with numeric scores counts").toBe(true);
+      expect(goodRow.n).toBe(3);
+      expect(goodRow.worst).toBe(70);
+      expect(goodRow.median).toBe(80);
+
+      const mainDoc = goodRun(makeScratch()).doc;
+      for (const [label, candidate] of [["EV-156 review document", doc], ["EV-156 fixture document", mainDoc]] as Array<[string, Json]>) {
+        for (const row of findRows(candidate, (r) => r.counted === true)) {
+          if ("n" in row || "worst" in row || "median" in row) {
+            const where = `${label} counted row ${rowKey(row)}`;
+            expect(typeof row.n, `${where} carries a numeric n`).toBe("number");
+            expect(typeof row.worst, `${where} carries a numeric worst`).toBe("number");
+            expect(typeof row.median, `${where} carries a numeric median`).toBe("number");
+          }
+        }
+      }
+    });
+  });
+
+  // EV-157 falsified by: a revision other than 7 over revision 6, or the one-arm withdrawal propagation.
+  it("EV-157 revision 7 over previous rev6 with the merged live arm counted", async () => {
+    await check("EV-157 revision 7", () => {
+      const scratch = makeScratch({
+        overrides: { "docs/assets/data/tracks.json": readJson(join(FIX, "tracks-two-arms.json")) },
+      });
+      const doc = runFr13(scratch, ["--previous", join(FIX, "previous-rev6.json")], "evidence-fr19-rev7.json").doc;
+      expect(doc.revision, "EV-157 revision rises by 1 over revision 6").toBe(7);
+      const kimi = oneRow(doc, (r) => rowKey(r) === "kimi-fr17" && rowSuiteId(r) === "tests", "EV-157 kimi-fr17");
+      expect(kimi.counted, "EV-157 the live arm counts at revision 7").toBe(true);
+      expect(kimi.n).toBe(1);
+      expect(kimi.worst).toBe(98.5);
+      expect(kimi.median).toBe(98.5);
+      expect(kimi.evidence_date).toBe("2026-12-02");
+      expect(((kimi.runs as Json[]) ?? []).map((run) => run.state)).toEqual(["counted", "withdrawn"]);
+    });
+  });
+});

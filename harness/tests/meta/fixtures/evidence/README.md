@@ -8,7 +8,7 @@ No file holds a secret.
 
 ## Labeled counts
 
-- JSON fixture files: 79
+- JSON fixture files: 80
 - Routed list entries in `routes.json`: 8
 - Routed model keys in `expected.json`: 6
 - Coverage cells (keys 6 times role types 6): 36
@@ -68,6 +68,8 @@ It holds a stale `stale-rw` real-work row with 999 tasks.
 It holds a withdrawn mark for run `prov/fr16-wd#high#pass2`.
 
 `previous-rev5.json` holds an evidence file at revision 5.
+`previous-rev6.json` holds an evidence file at revision 6.
+It holds a withdrawn mark for run `tt-b-kimi-r1` on the `kimi-fr17` tests row.
 `requests-envelope.json` holds the requests in an envelope object.
 The envelope holds `version`, `generated_at` and `requests`.
 `tracks-two-arms.json` holds one two-arm tests entry and one one-arm bugfix entry.
