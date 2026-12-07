@@ -33,7 +33,8 @@ TRACK_SUITES = {
     "docs-and-ops": "build",
 }
 ROLE_TYPES = ("build", "tests", "review", "acceptance", "record", "strategy")
-EFFORTS = ("high", "medium", "low", "xhigh", "unrecorded")
+EFFORTS = ("high", "medium", "low", "xhigh", "default", "unrecorded")
+VALUE_EFFORTS = ("high", "medium", "low", "xhigh", "default")
 MIN_COUNT = 5
 FILTER_VALUE = "cost-order/run_check/1"
 TOKENS_NOTE = "real-work source has no four-class producer-round split"
@@ -75,8 +76,33 @@ def run_record_date(runs_dir, run_id):
     return moment.strftime("%Y-%m-%d")
 
 
+def cli_model_value(cli_flags):
+    """The launched route from the identity cli_flags, or None when absent."""
+    if cli_flags is None:
+        return None
+    if isinstance(cli_flags, dict):
+        value = cli_flags.get("--model")
+        return value if isinstance(value, str) else None
+    if isinstance(cli_flags, list):
+        for index, flag in enumerate(cli_flags):
+            if flag == "--model" and index + 1 < len(cli_flags):
+                value = cli_flags[index + 1]
+                return value if isinstance(value, str) else None
+        return None
+    return None
+
+
 def run_record_effort(runs_dir, run_id):
-    """Return the named run effort, or None when the run is silent."""
+    """Return the record effort of a run: a named effort, "default", or None.
+
+    A named effort needs the FR-13 rule: the identity variant holds it and
+    the session export confirms the same variant. The "default" effort needs
+    a readable identity with variant null, a plain model_ref with no "#",
+    an absent or plain cli_flags --model value, and a session export that
+    holds "default" in info.model.variant. A missing identity file, a
+    missing variant field, an unconfirmed variant, or a missing session
+    export gives no effort.
+    """
     if not isinstance(run_id, str) or run_id == "":
         return None
     if not isinstance(runs_dir, str) or runs_dir == "":
@@ -90,9 +116,9 @@ def run_record_effort(runs_dir, run_id):
         return None
     if not isinstance(ident, dict):
         return None
-    variant = ident.get("variant")
-    if variant not in NAMED_EFFORTS:
+    if "variant" not in ident:
         return None
+    variant = ident.get("variant")
     sess_path = os.path.join(runs_dir, run_id, "artifacts",
                              "executor", "session-export.json")
     try:
@@ -108,9 +134,63 @@ def run_record_effort(runs_dir, run_id):
     model = info.get("model")
     if not isinstance(model, dict):
         return None
-    if model.get("variant") != variant:
-        return None
-    return variant
+    session_variant = model.get("variant")
+    if variant in NAMED_EFFORTS:
+        if session_variant != variant:
+            return None
+        return variant
+    if variant is None:
+        model_ref = ident.get("model_ref")
+        if not isinstance(model_ref, str) or model_ref == "":
+            return None
+        if "#" in model_ref:
+            return None
+        cli_model = cli_model_value(ident.get("cli_flags"))
+        if cli_model is not None and "#" in cli_model:
+            return None
+        if session_variant != "default":
+            return None
+        return "default"
+    return None
+
+
+def route_variant(route):
+    """The FR-14 effort source of one real-work route (FR-2 derivation).
+
+    A route with "#variant" gives that variant. A route with no "#"
+    gives "default".
+    """
+    text = route
+    at = text.find(" (")
+    if at >= 0:
+        text = text[:at]
+    text = text.replace("[1m]", "")
+    if "#" in text:
+        return text.split("#", 1)[1]
+    return "default"
+
+
+def real_work_effort(routes):
+    """Return (effort, reason) for a real-work row from its route variants.
+
+    One mapped source entry stays one row: no split, no copy. One in-set
+    variant gives that effort. Different variants give "unrecorded" with
+    "routes of mixed effort". One variant outside the value set gives
+    "unrecorded" with "route variant outside effort value set". No routes
+    gives "unrecorded" with no reason, so the FR-2 count rule applies.
+    """
+    variants = set()
+    for route in routes:
+        if isinstance(route, str):
+            variants.add(route_variant(route))
+    if len(variants) == 0:
+        return "unrecorded", None
+    if len(variants) == 1:
+        single = next(iter(variants))
+        if single in VALUE_EFFORTS:
+            return single, None
+        return "unrecorded", "route variant outside effort value set"
+    return "unrecorded", "routes of mixed effort"
 
 
 def apply_run_records(row, runs, runs_dir):
@@ -124,14 +204,22 @@ def apply_run_records(row, runs, runs_dir):
     dates = [run.get("date") for run in live
              if isinstance(run.get("date"), str)]
     row["evidence_date"] = max(dates) if dates else None
-    named = set()
+    giving = set()
     for run in live:
         effort = run_record_effort(runs_dir, run.get("run_id"))
         if effort is not None:
-            named.add(effort)
-    if len(named) == 1:
-        row["effort"] = next(iter(named))
-    return named
+            giving.add(effort)
+    if len(giving) == 1:
+        row["effort"] = next(iter(giving))
+    elif len(giving) > 1:
+        row["counted"] = False
+        row["not_counted_reason"] = "mixed run effort"
+        if row.get("effort") not in NAMED_EFFORTS:
+            row["effort"] = "unrecorded"
+    else:
+        if row.get("effort") not in NAMED_EFFORTS:
+            row["effort"] = "unrecorded"
+    return giving
 
 
 class Fail(Exception):
@@ -629,15 +717,6 @@ def benchmark_rows(models, catalog, prev_rows_list, current_rev, runs_dir):
         if defect is not None:
             row["counted"] = False
             row["not_counted_reason"] = defect
-        live_efforts = set()
-        for run in runs:
-            if isinstance(run, dict) and run.get("state") != "withdrawn":
-                effort = run_record_effort(runs_dir, run.get("run_id"))
-                if effort is not None:
-                    live_efforts.add(effort)
-        if len(live_efforts) > 1:
-            row["counted"] = False
-            row["not_counted_reason"] = "mixed run effort"
         rows.append(row)
     return rows
 
@@ -714,15 +793,6 @@ def tracks_rows(tracks_doc, catalog, prev_rows_list, current_rev, runs_dir):
             if defect is not None:
                 row["counted"] = False
                 row["not_counted_reason"] = defect
-            live_efforts = set()
-            for run in runs:
-                if isinstance(run, dict) and run.get("state") != "withdrawn":
-                    effort = run_record_effort(runs_dir, run.get("run_id"))
-                    if effort is not None:
-                        live_efforts.add(effort)
-            if len(live_efforts) > 1:
-                row["counted"] = False
-                row["not_counted_reason"] = "mixed run effort"
             rows.append(row)
     return rows
 
@@ -855,6 +925,7 @@ def real_work_rows(real_doc, catalog, prev_rows_list, family_routes):
         if not isinstance(routes, list):
             routes = []
         routes = sorted(item for item in routes if isinstance(item, str))
+        effort, effort_reason = real_work_effort(routes)
         tasks = entry.get("tasks")
         accepted = entry.get("accepted")
         first_round = entry.get("first_round")
@@ -894,9 +965,12 @@ def real_work_rows(real_doc, catalog, prev_rows_list, family_routes):
             reason = "tasks %d below MIN_COUNT %d" % (tasks_int, MIN_COUNT)
         else:
             reason = "null rate"
+        if effort_reason is not None:
+            counted = False
+            reason = effort_reason
         rows.append({
             "model": {"key": key, "canonical_id": canonical, "family": family},
-            "effort": "unrecorded",
+            "effort": effort,
             "role_type": role,
             "area": "real_work",
             "suite": None,
@@ -938,6 +1012,7 @@ def real_work_rows(real_doc, catalog, prev_rows_list, family_routes):
         if not isinstance(routes, list):
             routes = []
         routes = sorted(item for item in routes if isinstance(item, str))
+        effort, effort_reason = real_work_effort(routes)
         pass_count = entry.get("pass") if isinstance(entry.get("pass"), int) else 0
         fail_count = entry.get("fail") if isinstance(entry.get("fail"), int) else 0
         error_count = entry.get("error") if isinstance(entry.get("error"), int) else 0
@@ -968,9 +1043,12 @@ def real_work_rows(real_doc, catalog, prev_rows_list, family_routes):
             reason = "runs %d below MIN_COUNT %d" % (gate_runs, MIN_COUNT)
         else:
             reason = "null rate"
+        if effort_reason is not None:
+            counted = False
+            reason = effort_reason
         rows.append({
             "model": {"key": key, "canonical_id": canonical, "family": family},
-            "effort": "unrecorded",
+            "effort": effort,
             "role_type": role,
             "area": "real_work",
             "suite": None,

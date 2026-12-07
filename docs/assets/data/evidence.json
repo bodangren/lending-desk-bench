@@ -1,8 +1,8 @@
 {
   "schema": "bench-evidence/1",
-  "revision": 2,
-  "published_at": "2026-12-07T12:35:17Z",
-  "bench_commit": "21d317afe2e0ef4889b5cdaa14320b049710b625",
+  "revision": 3,
+  "published_at": "2026-12-07T13:37:02Z",
+  "bench_commit": "985aa9cd013bcba984a4e22372f0b5ce5e19760b",
   "suites": [
     {
       "id": "build",
@@ -36,6 +36,2341 @@
     }
   ],
   "rows": [
+    {
+      "model": {
+        "key": "longcat-2.5",
+        "canonical_id": null,
+        "family": null
+      },
+      "effort": "default",
+      "role_type": "build",
+      "area": "batch",
+      "suite": {
+        "id": "build",
+        "revision": 2
+      },
+      "evidence_date": "2026-12-01",
+      "routes": [
+        "opencode-go/longcat-2.5"
+      ],
+      "counted": true,
+      "not_counted_reason": null,
+      "runs": [
+        {
+          "run_id": "a-longcat-2-5-2026w49-r1",
+          "date": "2026-12-01",
+          "score": 90.2,
+          "state": "counted",
+          "tokens": {
+            "input": 118027,
+            "output": 77215,
+            "cache_read": 4751104,
+            "cache_write": 0
+          }
+        },
+        {
+          "run_id": "a-longcat-2-5-2026w49-r2",
+          "date": "2026-12-01",
+          "score": 95.2,
+          "state": "counted",
+          "tokens": {
+            "input": 118027,
+            "output": 77215,
+            "cache_read": 4751104,
+            "cache_write": 0
+          }
+        },
+        {
+          "run_id": "a-longcat-2-5-2026w49-r3",
+          "date": "2026-12-01",
+          "score": 95.2,
+          "state": "counted",
+          "tokens": {
+            "input": 118027,
+            "output": 77215,
+            "cache_read": 4751104,
+            "cache_write": 0
+          }
+        }
+      ],
+      "n": 3,
+      "worst": 90.2,
+      "median": 95.2,
+      "tokens": {
+        "input": 118027,
+        "output": 77215,
+        "cache_read": 4751104,
+        "cache_write": 0
+      }
+    },
+    {
+      "model": {
+        "key": "qwen3.8-flash",
+        "canonical_id": null,
+        "family": null
+      },
+      "effort": "default",
+      "role_type": "build",
+      "area": "batch",
+      "suite": {
+        "id": "build",
+        "revision": 2
+      },
+      "evidence_date": "2026-11-16",
+      "routes": [
+        "opencode-go/qwen3.8-flash"
+      ],
+      "counted": true,
+      "not_counted_reason": null,
+      "runs": [
+        {
+          "run_id": "a-qwen3-8-flash-2026w47-r1",
+          "date": "2026-11-16",
+          "score": 94.8,
+          "state": "counted",
+          "tokens": {
+            "input": 831,
+            "output": 55874,
+            "cache_read": 2828415,
+            "cache_write": 81075
+          }
+        },
+        {
+          "run_id": "a-qwen3-8-flash-2026w47-r2",
+          "date": "2026-11-16",
+          "score": 95.2,
+          "state": "counted",
+          "tokens": {
+            "input": 831,
+            "output": 55874,
+            "cache_read": 2828415,
+            "cache_write": 81075
+          }
+        },
+        {
+          "run_id": "a-qwen3-8-flash-2026w47-r3",
+          "date": "2026-11-16",
+          "score": 96.5,
+          "state": "counted",
+          "tokens": {
+            "input": 831,
+            "output": 55874,
+            "cache_read": 2828415,
+            "cache_write": 81075
+          }
+        }
+      ],
+      "n": 3,
+      "worst": 94.8,
+      "median": 95.2,
+      "tokens": {
+        "input": 831,
+        "output": 55874,
+        "cache_read": 2828415,
+        "cache_write": 81075
+      }
+    },
+    {
+      "model": {
+        "key": "hungerg-free",
+        "canonical_id": null,
+        "family": "Hungerg"
+      },
+      "effort": "default",
+      "role_type": "build",
+      "area": "batch",
+      "suite": {
+        "id": "build",
+        "revision": 2
+      },
+      "evidence_date": "2026-11-26",
+      "routes": [
+        "opencode-go/hungerg-free"
+      ],
+      "counted": true,
+      "not_counted_reason": null,
+      "runs": [
+        {
+          "run_id": "a-hungerg-free-2026w48-r1",
+          "date": "2026-11-26",
+          "score": 92.9,
+          "state": "counted",
+          "tokens": {
+            "input": 135721,
+            "output": 30432,
+            "cache_read": 1542144,
+            "cache_write": 0
+          }
+        },
+        {
+          "run_id": "a-hungerg-free-2026w48-r2",
+          "date": "2026-11-26",
+          "score": 95.2,
+          "state": "counted",
+          "tokens": {
+            "input": 135721,
+            "output": 30432,
+            "cache_read": 1542144,
+            "cache_write": 0
+          }
+        },
+        {
+          "run_id": "a-hungerg-free-2026w48-r3",
+          "date": "2026-11-26",
+          "score": 95.7,
+          "state": "counted",
+          "tokens": {
+            "input": 135721,
+            "output": 30432,
+            "cache_read": 1542144,
+            "cache_write": 0
+          }
+        }
+      ],
+      "n": 3,
+      "worst": 92.9,
+      "median": 95.2,
+      "tokens": {
+        "input": 135721,
+        "output": 30432,
+        "cache_read": 1542144,
+        "cache_write": 0
+      }
+    },
+    {
+      "model": {
+        "key": "deepseek-v4.1-flash",
+        "canonical_id": null,
+        "family": "DeepSeek Flash"
+      },
+      "effort": "default",
+      "role_type": "build",
+      "area": "batch",
+      "suite": {
+        "id": "build",
+        "revision": 2
+      },
+      "evidence_date": "2026-10-24",
+      "routes": [
+        "opencode-go/deepseek-v4.1-flash"
+      ],
+      "counted": true,
+      "not_counted_reason": null,
+      "runs": [
+        {
+          "run_id": "a-deepseek-v4-1-flash-2026w43-r1",
+          "date": "2026-10-24",
+          "score": 95.0,
+          "state": "counted",
+          "tokens": {
+            "input": 170562,
+            "output": 51684,
+            "cache_read": 2253952,
+            "cache_write": 0
+          }
+        }
+      ],
+      "n": 1,
+      "worst": 95.0,
+      "median": 95.0,
+      "tokens": {
+        "input": 170562,
+        "output": 51684,
+        "cache_read": 2253952,
+        "cache_write": 0
+      }
+    },
+    {
+      "model": {
+        "key": "mimo-v2.6-flash",
+        "canonical_id": null,
+        "family": "Go"
+      },
+      "effort": "default",
+      "role_type": "build",
+      "area": "batch",
+      "suite": {
+        "id": "build",
+        "revision": 2
+      },
+      "evidence_date": "2026-11-15",
+      "routes": [
+        "opencode-go/mimo-v2.6-flash"
+      ],
+      "counted": true,
+      "not_counted_reason": null,
+      "runs": [
+        {
+          "run_id": "a-mimo-v2-6-flash-2026w46-r1",
+          "date": "2026-11-15",
+          "score": 91.7,
+          "state": "counted",
+          "tokens": {
+            "input": 92370,
+            "output": 63924,
+            "cache_read": 3094144,
+            "cache_write": 0
+          }
+        },
+        {
+          "run_id": "a-mimo-v2-6-flash-2026w46-r2",
+          "date": "2026-11-15",
+          "score": 95.0,
+          "state": "counted",
+          "tokens": {
+            "input": 92370,
+            "output": 63924,
+            "cache_read": 3094144,
+            "cache_write": 0
+          }
+        },
+        {
+          "run_id": "a-mimo-v2-6-flash-2026w46-r3",
+          "date": "2026-11-15",
+          "score": 95.7,
+          "state": "counted",
+          "tokens": {
+            "input": 92370,
+            "output": 63924,
+            "cache_read": 3094144,
+            "cache_write": 0
+          }
+        }
+      ],
+      "n": 3,
+      "worst": 91.7,
+      "median": 95.0,
+      "tokens": {
+        "input": 92370,
+        "output": 63924,
+        "cache_read": 3094144,
+        "cache_write": 0
+      }
+    },
+    {
+      "model": {
+        "key": "mimo-v2.6-pro",
+        "canonical_id": null,
+        "family": null
+      },
+      "effort": "default",
+      "role_type": "build",
+      "area": "batch",
+      "suite": {
+        "id": "build",
+        "revision": 2
+      },
+      "evidence_date": "2026-11-25",
+      "routes": [
+        "opencode-go/mimo-v2.6-pro"
+      ],
+      "counted": true,
+      "not_counted_reason": null,
+      "runs": [
+        {
+          "run_id": "a-mimo-v2-6-pro-2026w48-r1",
+          "date": "2026-11-25",
+          "score": 94.2,
+          "state": "counted",
+          "tokens": {
+            "input": 149013,
+            "output": 114390,
+            "cache_read": 7520000,
+            "cache_write": 0
+          }
+        },
+        {
+          "run_id": "a-mimo-v2-6-pro-2026w48-r2",
+          "date": "2026-11-25",
+          "score": 94.6,
+          "state": "counted",
+          "tokens": {
+            "input": 149013,
+            "output": 114390,
+            "cache_read": 7520000,
+            "cache_write": 0
+          }
+        },
+        {
+          "run_id": "a-mimo-v2-6-pro-2026w48-r3",
+          "date": "2026-11-25",
+          "score": 94.7,
+          "state": "counted",
+          "tokens": {
+            "input": 149013,
+            "output": 114390,
+            "cache_read": 7520000,
+            "cache_write": 0
+          }
+        }
+      ],
+      "n": 3,
+      "worst": 94.2,
+      "median": 94.6,
+      "tokens": {
+        "input": 149013,
+        "output": 114390,
+        "cache_read": 7520000,
+        "cache_write": 0
+      }
+    },
+    {
+      "model": {
+        "key": "gpt-6-luna",
+        "canonical_id": null,
+        "family": null
+      },
+      "effort": "default",
+      "role_type": "build",
+      "area": "batch",
+      "suite": {
+        "id": "build",
+        "revision": 2
+      },
+      "evidence_date": "2026-10-24",
+      "routes": [
+        "opencode-go/gpt-6-luna"
+      ],
+      "counted": true,
+      "not_counted_reason": null,
+      "runs": [
+        {
+          "run_id": "a-gpt-6-luna-2026w43-r1",
+          "date": "2026-10-24",
+          "score": 94.5,
+          "state": "counted",
+          "tokens": {
+            "input": 534,
+            "output": 11601,
+            "cache_read": 202043,
+            "cache_write": 31410
+          }
+        }
+      ],
+      "n": 1,
+      "worst": 94.5,
+      "median": 94.5,
+      "tokens": {
+        "input": 534,
+        "output": 11601,
+        "cache_read": 202043,
+        "cache_write": 31410
+      }
+    },
+    {
+      "model": {
+        "key": "hy4-flash-free",
+        "canonical_id": null,
+        "family": null
+      },
+      "effort": "default",
+      "role_type": "build",
+      "area": "batch",
+      "suite": {
+        "id": "build",
+        "revision": 2
+      },
+      "evidence_date": "2026-11-27",
+      "routes": [
+        "opencode-go/hy4-flash-free"
+      ],
+      "counted": true,
+      "not_counted_reason": null,
+      "runs": [
+        {
+          "run_id": "a-hy4-flash-free-2026w48-r1",
+          "date": "2026-11-27",
+          "score": 89.5,
+          "state": "counted",
+          "tokens": {
+            "input": 59266,
+            "output": 31647,
+            "cache_read": 1864960,
+            "cache_write": 0
+          }
+        },
+        {
+          "run_id": "a-hy4-flash-free-2026w48-r2",
+          "date": "2026-11-27",
+          "score": 93.0,
+          "state": "counted",
+          "tokens": {
+            "input": 59266,
+            "output": 31647,
+            "cache_read": 1864960,
+            "cache_write": 0
+          }
+        },
+        {
+          "run_id": "a-hy4-flash-free-2026w48-r3",
+          "date": "2026-11-27",
+          "score": 94.5,
+          "state": "counted",
+          "tokens": {
+            "input": 59266,
+            "output": 31647,
+            "cache_read": 1864960,
+            "cache_write": 0
+          }
+        }
+      ],
+      "n": 3,
+      "worst": 89.5,
+      "median": 93.0,
+      "tokens": {
+        "input": 59266,
+        "output": 31647,
+        "cache_read": 1864960,
+        "cache_write": 0
+      }
+    },
+    {
+      "model": {
+        "key": "muse-spark-1.3-contributor",
+        "canonical_id": null,
+        "family": null
+      },
+      "effort": "default",
+      "role_type": "build",
+      "area": "batch",
+      "suite": {
+        "id": "build",
+        "revision": 2
+      },
+      "evidence_date": "2026-11-15",
+      "routes": [
+        "opencode-go/muse-spark-1.3-contributor"
+      ],
+      "counted": true,
+      "not_counted_reason": null,
+      "runs": [
+        {
+          "run_id": "a-muse-spark-1-3-contributor-2026w46-r1",
+          "date": "2026-11-15",
+          "score": 92.6,
+          "state": "counted",
+          "tokens": {
+            "input": 58957,
+            "output": 21376,
+            "cache_read": 1178197,
+            "cache_write": 0
+          }
+        },
+        {
+          "run_id": "a-muse-spark-1-3-contributor-2026w46-r2",
+          "date": "2026-11-15",
+          "score": 92.7,
+          "state": "counted",
+          "tokens": {
+            "input": 58957,
+            "output": 21376,
+            "cache_read": 1178197,
+            "cache_write": 0
+          }
+        },
+        {
+          "run_id": "a-muse-spark-1-3-contributor-2026w46-r3",
+          "date": "2026-11-15",
+          "score": 92.7,
+          "state": "counted",
+          "tokens": {
+            "input": 58957,
+            "output": 21376,
+            "cache_read": 1178197,
+            "cache_write": 0
+          }
+        }
+      ],
+      "n": 3,
+      "worst": 92.6,
+      "median": 92.7,
+      "tokens": {
+        "input": 58957,
+        "output": 21376,
+        "cache_read": 1178197,
+        "cache_write": 0
+      }
+    },
+    {
+      "model": {
+        "key": "minimax-m3.1-flash",
+        "canonical_id": null,
+        "family": null
+      },
+      "effort": "default",
+      "role_type": "build",
+      "area": "batch",
+      "suite": {
+        "id": "build",
+        "revision": 2
+      },
+      "evidence_date": "2026-10-24",
+      "routes": [
+        "opencode-go/minimax-m3.1-flash"
+      ],
+      "counted": true,
+      "not_counted_reason": null,
+      "runs": [
+        {
+          "run_id": "a-minimax-m3-1-flash-2026w43-r1",
+          "date": "2026-10-24",
+          "score": 91.1,
+          "state": "counted",
+          "tokens": {
+            "input": 109535,
+            "output": 82564,
+            "cache_read": 4426450,
+            "cache_write": 0
+          }
+        }
+      ],
+      "n": 1,
+      "worst": 91.1,
+      "median": 91.1,
+      "tokens": {
+        "input": 109535,
+        "output": 82564,
+        "cache_read": 4426450,
+        "cache_write": 0
+      }
+    },
+    {
+      "model": {
+        "key": "glm-5.3-flash",
+        "canonical_id": null,
+        "family": null
+      },
+      "effort": "default",
+      "role_type": "build",
+      "area": "batch",
+      "suite": {
+        "id": "build",
+        "revision": 2
+      },
+      "evidence_date": "2026-11-15",
+      "routes": [
+        "opencode-go/glm-5.3-flash"
+      ],
+      "counted": true,
+      "not_counted_reason": null,
+      "runs": [
+        {
+          "run_id": "a-glm-5-3-flash-2026w46-r1",
+          "date": "2026-11-15",
+          "score": 89.8,
+          "state": "counted",
+          "tokens": {
+            "input": 69532,
+            "output": 26974,
+            "cache_read": 1189184,
+            "cache_write": 0
+          }
+        },
+        {
+          "run_id": "a-glm-5-3-flash-2026w46-r2",
+          "date": "2026-11-15",
+          "score": 89.9,
+          "state": "counted",
+          "tokens": {
+            "input": 69532,
+            "output": 26974,
+            "cache_read": 1189184,
+            "cache_write": 0
+          }
+        },
+        {
+          "run_id": "a-glm-5-3-flash-2026w46-r3",
+          "date": "2026-11-15",
+          "score": 90.8,
+          "state": "counted",
+          "tokens": {
+            "input": 69532,
+            "output": 26974,
+            "cache_read": 1189184,
+            "cache_write": 0
+          }
+        }
+      ],
+      "n": 3,
+      "worst": 89.8,
+      "median": 89.9,
+      "tokens": {
+        "input": 69532,
+        "output": 26974,
+        "cache_read": 1189184,
+        "cache_write": 0
+      }
+    },
+    {
+      "model": {
+        "key": "claude-haiku-5-5",
+        "canonical_id": null,
+        "family": null
+      },
+      "effort": "default",
+      "role_type": "build",
+      "area": "batch",
+      "suite": {
+        "id": "build",
+        "revision": 2
+      },
+      "evidence_date": "2026-10-24",
+      "routes": [
+        "opencode-go/claude-haiku-5-5"
+      ],
+      "counted": true,
+      "not_counted_reason": null,
+      "runs": [
+        {
+          "run_id": "a-claude-haiku-5-5-2026w43-r1",
+          "date": "2026-10-24",
+          "score": 88.9,
+          "state": "counted",
+          "tokens": {
+            "input": 535,
+            "output": 34094,
+            "cache_read": 722481,
+            "cache_write": 51787
+          }
+        }
+      ],
+      "n": 1,
+      "worst": 88.9,
+      "median": 88.9,
+      "tokens": {
+        "input": 535,
+        "output": 34094,
+        "cache_read": 722481,
+        "cache_write": 51787
+      }
+    },
+    {
+      "model": {
+        "key": "beam-free",
+        "canonical_id": null,
+        "family": null
+      },
+      "effort": "default",
+      "role_type": "build",
+      "area": "batch",
+      "suite": {
+        "id": "bugfix",
+        "revision": 2
+      },
+      "evidence_date": "2026-11-15",
+      "routes": [
+        "opencode-go/beam-free"
+      ],
+      "counted": true,
+      "not_counted_reason": null,
+      "runs": [
+        {
+          "run_id": "bf-a-beam-free-2026w46-r1",
+          "date": "2026-11-15",
+          "score": 100.0,
+          "state": "counted",
+          "tokens": null
+        },
+        {
+          "run_id": "bf-b-beam-free-2026w46-r1",
+          "date": "2026-11-15",
+          "score": 100.0,
+          "state": "counted",
+          "tokens": null
+        }
+      ],
+      "n": 1,
+      "worst": 100.0,
+      "median": 100.0,
+      "tokens": null
+    },
+    {
+      "model": {
+        "key": "glm-5.3-flash",
+        "canonical_id": null,
+        "family": null
+      },
+      "effort": "default",
+      "role_type": "build",
+      "area": "batch",
+      "suite": {
+        "id": "bugfix",
+        "revision": 2
+      },
+      "evidence_date": "2026-11-15",
+      "routes": [
+        "opencode-go/glm-5.3-flash"
+      ],
+      "counted": true,
+      "not_counted_reason": null,
+      "runs": [
+        {
+          "run_id": "bf-a-glm-5-3-flash-2026w46-r1",
+          "date": "2026-11-15",
+          "score": 100.0,
+          "state": "counted",
+          "tokens": null
+        },
+        {
+          "run_id": "bf-b-glm-5-3-flash-2026w46-r1",
+          "date": "2026-11-15",
+          "score": 100.0,
+          "state": "counted",
+          "tokens": null
+        }
+      ],
+      "n": 1,
+      "worst": 100.0,
+      "median": 100.0,
+      "tokens": null
+    },
+    {
+      "model": {
+        "key": "iceman-contributor-free",
+        "canonical_id": null,
+        "family": null
+      },
+      "effort": "default",
+      "role_type": "build",
+      "area": "batch",
+      "suite": {
+        "id": "bugfix",
+        "revision": 2
+      },
+      "evidence_date": "2026-11-15",
+      "routes": [
+        "opencode-go/iceman-contributor-free"
+      ],
+      "counted": true,
+      "not_counted_reason": null,
+      "runs": [
+        {
+          "run_id": "bf-a-iceman-contributor-free-2026w46-r1",
+          "date": "2026-11-15",
+          "score": 100.0,
+          "state": "counted",
+          "tokens": null
+        },
+        {
+          "run_id": "bf-b-iceman-contributor-free-2026w46-r1",
+          "date": "2026-11-15",
+          "score": 100.0,
+          "state": "counted",
+          "tokens": null
+        }
+      ],
+      "n": 1,
+      "worst": 100.0,
+      "median": 100.0,
+      "tokens": null
+    },
+    {
+      "model": {
+        "key": "longcat-2.5",
+        "canonical_id": null,
+        "family": null
+      },
+      "effort": "default",
+      "role_type": "build",
+      "area": "batch",
+      "suite": {
+        "id": "bugfix",
+        "revision": 2
+      },
+      "evidence_date": "2026-12-01",
+      "routes": [
+        "opencode-go/longcat-2.5"
+      ],
+      "counted": true,
+      "not_counted_reason": null,
+      "runs": [
+        {
+          "run_id": "bf-a-longcat-2-5-2026w49-r1",
+          "date": "2026-12-01",
+          "score": 100.0,
+          "state": "counted",
+          "tokens": null
+        },
+        {
+          "run_id": "bf-b-longcat-2-5-2026w49-r1",
+          "date": "2026-12-01",
+          "score": 100.0,
+          "state": "counted",
+          "tokens": null
+        }
+      ],
+      "n": 1,
+      "worst": 100.0,
+      "median": 100.0,
+      "tokens": null
+    },
+    {
+      "model": {
+        "key": "mimo-v2.6-flash",
+        "canonical_id": null,
+        "family": "Go"
+      },
+      "effort": "default",
+      "role_type": "build",
+      "area": "batch",
+      "suite": {
+        "id": "bugfix",
+        "revision": 2
+      },
+      "evidence_date": "2026-11-15",
+      "routes": [
+        "opencode-go/mimo-v2.6-flash"
+      ],
+      "counted": true,
+      "not_counted_reason": null,
+      "runs": [
+        {
+          "run_id": "bf-a-mimo-v2-6-flash-2026w46-r1",
+          "date": "2026-11-15",
+          "score": 100.0,
+          "state": "counted",
+          "tokens": null
+        },
+        {
+          "run_id": "bf-b-mimo-v2-6-flash-2026w46-r1",
+          "date": "2026-11-15",
+          "score": 100.0,
+          "state": "counted",
+          "tokens": null
+        }
+      ],
+      "n": 1,
+      "worst": 100.0,
+      "median": 100.0,
+      "tokens": null
+    },
+    {
+      "model": {
+        "key": "mimo-v2.6-pro",
+        "canonical_id": null,
+        "family": null
+      },
+      "effort": "default",
+      "role_type": "build",
+      "area": "batch",
+      "suite": {
+        "id": "bugfix",
+        "revision": 2
+      },
+      "evidence_date": "2026-11-25",
+      "routes": [
+        "opencode-go/mimo-v2.6-pro"
+      ],
+      "counted": true,
+      "not_counted_reason": null,
+      "runs": [
+        {
+          "run_id": "bf-a-mimo-v2-6-pro-2026w48-r1",
+          "date": "2026-11-25",
+          "score": 100.0,
+          "state": "counted",
+          "tokens": null
+        },
+        {
+          "run_id": "bf-b-mimo-v2-6-pro-2026w48-r1",
+          "date": "2026-11-25",
+          "score": 100.0,
+          "state": "counted",
+          "tokens": null
+        }
+      ],
+      "n": 1,
+      "worst": 100.0,
+      "median": 100.0,
+      "tokens": null
+    },
+    {
+      "model": {
+        "key": "muse-spark-1.3-contributor",
+        "canonical_id": null,
+        "family": null
+      },
+      "effort": "default",
+      "role_type": "build",
+      "area": "batch",
+      "suite": {
+        "id": "bugfix",
+        "revision": 2
+      },
+      "evidence_date": "2026-11-15",
+      "routes": [
+        "opencode-go/muse-spark-1.3-contributor"
+      ],
+      "counted": true,
+      "not_counted_reason": null,
+      "runs": [
+        {
+          "run_id": "bf-a-muse-spark-1-3-contributor-2026w46-r1",
+          "date": "2026-11-15",
+          "score": 100.0,
+          "state": "counted",
+          "tokens": null
+        },
+        {
+          "run_id": "bf-b-muse-spark-1-3-contributor-2026w46-r1",
+          "date": "2026-11-15",
+          "score": 100.0,
+          "state": "counted",
+          "tokens": null
+        }
+      ],
+      "n": 1,
+      "worst": 100.0,
+      "median": 100.0,
+      "tokens": null
+    },
+    {
+      "model": {
+        "key": "qwen3.8-flash",
+        "canonical_id": null,
+        "family": null
+      },
+      "effort": "default",
+      "role_type": "build",
+      "area": "batch",
+      "suite": {
+        "id": "bugfix",
+        "revision": 2
+      },
+      "evidence_date": "2026-11-16",
+      "routes": [
+        "opencode-go/qwen3.8-flash"
+      ],
+      "counted": true,
+      "not_counted_reason": null,
+      "runs": [
+        {
+          "run_id": "bf-a-qwen3-8-flash-2026w47-r1",
+          "date": "2026-11-16",
+          "score": 100.0,
+          "state": "counted",
+          "tokens": null
+        },
+        {
+          "run_id": "bf-b-qwen3-8-flash-2026w47-r1",
+          "date": "2026-11-16",
+          "score": 100.0,
+          "state": "counted",
+          "tokens": null
+        }
+      ],
+      "n": 1,
+      "worst": 100.0,
+      "median": 100.0,
+      "tokens": null
+    },
+    {
+      "model": {
+        "key": "kimi-k2.7-code",
+        "canonical_id": null,
+        "family": null
+      },
+      "effort": "default",
+      "role_type": "build",
+      "area": "batch",
+      "suite": {
+        "id": "bugfix",
+        "revision": 2
+      },
+      "evidence_date": "2026-11-14",
+      "routes": [
+        "opencode-go/kimi-k2.7-code"
+      ],
+      "counted": true,
+      "not_counted_reason": null,
+      "runs": [
+        {
+          "run_id": "bf-b-kimi-k2-7-code-2026w46-r1",
+          "date": "2026-11-14",
+          "score": 96.4,
+          "state": "counted",
+          "tokens": null
+        },
+        {
+          "run_id": "bf-a-kimi-k2-7-code-2026w46-r1",
+          "date": "2026-11-14",
+          "score": 92.9,
+          "state": "counted",
+          "tokens": null
+        }
+      ],
+      "n": 1,
+      "worst": 96.4,
+      "median": 96.4,
+      "tokens": null
+    },
+    {
+      "model": {
+        "key": "claude-haiku-5-5",
+        "canonical_id": null,
+        "family": null
+      },
+      "effort": "default",
+      "role_type": "tests",
+      "area": "batch",
+      "suite": {
+        "id": "tests",
+        "revision": 2
+      },
+      "evidence_date": "2026-10-24",
+      "routes": [
+        "opencode-go/claude-haiku-5-5"
+      ],
+      "counted": true,
+      "not_counted_reason": null,
+      "runs": [
+        {
+          "run_id": "tt-a-claude-haiku-5-5-2026w43-r1",
+          "date": "2026-10-24",
+          "score": 98.7,
+          "state": "counted",
+          "tokens": null
+        }
+      ],
+      "n": 1,
+      "worst": 98.7,
+      "median": 98.7,
+      "tokens": null
+    },
+    {
+      "model": {
+        "key": "kimi-k2.7-code",
+        "canonical_id": null,
+        "family": null
+      },
+      "effort": "default",
+      "role_type": "tests",
+      "area": "batch",
+      "suite": {
+        "id": "tests",
+        "revision": 2
+      },
+      "evidence_date": "2026-11-14",
+      "routes": [
+        "opencode-go/kimi-k2.7-code"
+      ],
+      "counted": true,
+      "not_counted_reason": null,
+      "runs": [
+        {
+          "run_id": "tt-b-kimi-k2-7-code-2026w46-r1",
+          "date": "2026-11-14",
+          "score": 98.5,
+          "state": "counted",
+          "tokens": null
+        },
+        {
+          "run_id": "tt-a-kimi-k2-7-code-2026w46-r1",
+          "date": "2026-11-14",
+          "score": 0.0,
+          "state": "counted",
+          "tokens": null
+        }
+      ],
+      "n": 1,
+      "worst": 98.5,
+      "median": 98.5,
+      "tokens": null
+    },
+    {
+      "model": {
+        "key": "longcat-2.5",
+        "canonical_id": null,
+        "family": null
+      },
+      "effort": "default",
+      "role_type": "tests",
+      "area": "batch",
+      "suite": {
+        "id": "tests",
+        "revision": 2
+      },
+      "evidence_date": "2026-12-01",
+      "routes": [
+        "opencode-go/longcat-2.5"
+      ],
+      "counted": true,
+      "not_counted_reason": null,
+      "runs": [
+        {
+          "run_id": "tt-b-longcat-2-5-2026w49-r1",
+          "date": "2026-12-01",
+          "score": 98.1,
+          "state": "counted",
+          "tokens": null
+        },
+        {
+          "run_id": "tt-a-longcat-2-5-2026w49-r1",
+          "date": "2026-12-01",
+          "score": 0.0,
+          "state": "counted",
+          "tokens": null
+        }
+      ],
+      "n": 1,
+      "worst": 98.1,
+      "median": 98.1,
+      "tokens": null
+    },
+    {
+      "model": {
+        "key": "deepseek-v4.1-flash",
+        "canonical_id": null,
+        "family": "DeepSeek Flash"
+      },
+      "effort": "default",
+      "role_type": "tests",
+      "area": "batch",
+      "suite": {
+        "id": "tests",
+        "revision": 2
+      },
+      "evidence_date": "2026-10-24",
+      "routes": [
+        "opencode-go/deepseek-v4.1-flash"
+      ],
+      "counted": true,
+      "not_counted_reason": null,
+      "runs": [
+        {
+          "run_id": "tt-b-deepseek-v4-1-flash-2026w43-r1",
+          "date": "2026-10-24",
+          "score": 98.0,
+          "state": "counted",
+          "tokens": null
+        }
+      ],
+      "n": 1,
+      "worst": 98.0,
+      "median": 98.0,
+      "tokens": null
+    },
+    {
+      "model": {
+        "key": "muse-spark-1.3-contributor",
+        "canonical_id": null,
+        "family": null
+      },
+      "effort": "default",
+      "role_type": "tests",
+      "area": "batch",
+      "suite": {
+        "id": "tests",
+        "revision": 2
+      },
+      "evidence_date": "2026-11-15",
+      "routes": [
+        "opencode-go/muse-spark-1.3-contributor"
+      ],
+      "counted": true,
+      "not_counted_reason": null,
+      "runs": [
+        {
+          "run_id": "tt-b-muse-spark-1-3-contributor-2026w46-r1",
+          "date": "2026-11-15",
+          "score": 97.5,
+          "state": "counted",
+          "tokens": null
+        },
+        {
+          "run_id": "tt-a-muse-spark-1-3-contributor-2026w46-r1",
+          "date": "2026-11-15",
+          "score": 90.9,
+          "state": "counted",
+          "tokens": null
+        }
+      ],
+      "n": 1,
+      "worst": 97.5,
+      "median": 97.5,
+      "tokens": null
+    },
+    {
+      "model": {
+        "key": "qwen3.8-flash",
+        "canonical_id": null,
+        "family": null
+      },
+      "effort": "default",
+      "role_type": "tests",
+      "area": "batch",
+      "suite": {
+        "id": "tests",
+        "revision": 2
+      },
+      "evidence_date": "2026-11-16",
+      "routes": [
+        "opencode-go/qwen3.8-flash"
+      ],
+      "counted": true,
+      "not_counted_reason": null,
+      "runs": [
+        {
+          "run_id": "tt-a-qwen3-8-flash-2026w47-r1",
+          "date": "2026-11-16",
+          "score": 96.8,
+          "state": "counted",
+          "tokens": null
+        },
+        {
+          "run_id": "tt-b-qwen3-8-flash-2026w47-r1",
+          "date": "2026-11-16",
+          "score": 28.3,
+          "state": "counted",
+          "tokens": null
+        }
+      ],
+      "n": 1,
+      "worst": 96.8,
+      "median": 96.8,
+      "tokens": null
+    },
+    {
+      "model": {
+        "key": "mimo-v2.6-pro",
+        "canonical_id": null,
+        "family": null
+      },
+      "effort": "default",
+      "role_type": "tests",
+      "area": "batch",
+      "suite": {
+        "id": "tests",
+        "revision": 2
+      },
+      "evidence_date": "2026-11-25",
+      "routes": [
+        "opencode-go/mimo-v2.6-pro"
+      ],
+      "counted": true,
+      "not_counted_reason": null,
+      "runs": [
+        {
+          "run_id": "tt-a-mimo-v2-6-pro-2026w48-r1",
+          "date": "2026-11-25",
+          "score": 96.7,
+          "state": "counted",
+          "tokens": null
+        },
+        {
+          "run_id": "tt-b-mimo-v2-6-pro-2026w48-r1",
+          "date": "2026-11-26",
+          "score": 94.1,
+          "state": "counted",
+          "tokens": null
+        }
+      ],
+      "n": 1,
+      "worst": 96.7,
+      "median": 96.7,
+      "tokens": null
+    },
+    {
+      "model": {
+        "key": "beam-free",
+        "canonical_id": null,
+        "family": null
+      },
+      "effort": "default",
+      "role_type": "tests",
+      "area": "batch",
+      "suite": {
+        "id": "tests",
+        "revision": 2
+      },
+      "evidence_date": "2026-11-15",
+      "routes": [
+        "opencode-go/beam-free"
+      ],
+      "counted": true,
+      "not_counted_reason": null,
+      "runs": [
+        {
+          "run_id": "tt-a-beam-free-2026w46-r1",
+          "date": "2026-11-15",
+          "score": 96.3,
+          "state": "counted",
+          "tokens": null
+        }
+      ],
+      "n": 1,
+      "worst": 96.3,
+      "median": 96.3,
+      "tokens": null
+    },
+    {
+      "model": {
+        "key": "mimo-v2.6-flash",
+        "canonical_id": null,
+        "family": "Go"
+      },
+      "effort": "default",
+      "role_type": "tests",
+      "area": "batch",
+      "suite": {
+        "id": "tests",
+        "revision": 2
+      },
+      "evidence_date": "2026-11-15",
+      "routes": [
+        "opencode-go/mimo-v2.6-flash"
+      ],
+      "counted": true,
+      "not_counted_reason": null,
+      "runs": [
+        {
+          "run_id": "tt-b-mimo-v2-6-flash-2026w46-r1",
+          "date": "2026-11-15",
+          "score": 96.0,
+          "state": "counted",
+          "tokens": null
+        },
+        {
+          "run_id": "tt-a-mimo-v2-6-flash-2026w46-r1",
+          "date": "2026-11-15",
+          "score": 0.0,
+          "state": "counted",
+          "tokens": null
+        }
+      ],
+      "n": 1,
+      "worst": 96.0,
+      "median": 96.0,
+      "tokens": null
+    },
+    {
+      "model": {
+        "key": "muse-spark-1.2-contributor",
+        "canonical_id": null,
+        "family": null
+      },
+      "effort": "default",
+      "role_type": "tests",
+      "area": "batch",
+      "suite": {
+        "id": "tests",
+        "revision": 2
+      },
+      "evidence_date": "2026-10-24",
+      "routes": [
+        "opencode-go/muse-spark-1.2-contributor"
+      ],
+      "counted": true,
+      "not_counted_reason": null,
+      "runs": [
+        {
+          "run_id": "tt-b-muse-spark-1-2-contributor-2026w43-r1",
+          "date": "2026-10-24",
+          "score": 94.4,
+          "state": "counted",
+          "tokens": null
+        }
+      ],
+      "n": 1,
+      "worst": 94.4,
+      "median": 94.4,
+      "tokens": null
+    },
+    {
+      "model": {
+        "key": "gpt-6-luna",
+        "canonical_id": null,
+        "family": null
+      },
+      "effort": "default",
+      "role_type": "tests",
+      "area": "batch",
+      "suite": {
+        "id": "tests",
+        "revision": 2
+      },
+      "evidence_date": "2026-10-24",
+      "routes": [
+        "opencode-go/gpt-6-luna"
+      ],
+      "counted": true,
+      "not_counted_reason": null,
+      "runs": [
+        {
+          "run_id": "tt-a-gpt-6-luna-2026w43-r1",
+          "date": "2026-10-24",
+          "score": 93.5,
+          "state": "counted",
+          "tokens": null
+        }
+      ],
+      "n": 1,
+      "worst": 93.5,
+      "median": 93.5,
+      "tokens": null
+    },
+    {
+      "model": {
+        "key": "minimax-m3.1-flash",
+        "canonical_id": null,
+        "family": null
+      },
+      "effort": "default",
+      "role_type": "tests",
+      "area": "batch",
+      "suite": {
+        "id": "tests",
+        "revision": 2
+      },
+      "evidence_date": "2026-10-24",
+      "routes": [
+        "opencode-go/minimax-m3.1-flash"
+      ],
+      "counted": true,
+      "not_counted_reason": null,
+      "runs": [
+        {
+          "run_id": "tt-a-minimax-m3-1-flash-2026w43-r1",
+          "date": "2026-10-24",
+          "score": 93.2,
+          "state": "counted",
+          "tokens": null
+        }
+      ],
+      "n": 1,
+      "worst": 93.2,
+      "median": 93.2,
+      "tokens": null
+    },
+    {
+      "model": {
+        "key": "glm-5.3-flash",
+        "canonical_id": null,
+        "family": null
+      },
+      "effort": "default",
+      "role_type": "tests",
+      "area": "batch",
+      "suite": {
+        "id": "tests",
+        "revision": 2
+      },
+      "evidence_date": "2026-11-15",
+      "routes": [
+        "opencode-go/glm-5.3-flash"
+      ],
+      "counted": true,
+      "not_counted_reason": null,
+      "runs": [
+        {
+          "run_id": "tt-b-glm-5-3-flash-2026w46-r1",
+          "date": "2026-11-15",
+          "score": 92.7,
+          "state": "counted",
+          "tokens": null
+        },
+        {
+          "run_id": "tt-a-glm-5-3-flash-2026w46-r1",
+          "date": "2026-11-15",
+          "score": 0.0,
+          "state": "counted",
+          "tokens": null
+        }
+      ],
+      "n": 1,
+      "worst": 92.7,
+      "median": 92.7,
+      "tokens": null
+    },
+    {
+      "model": {
+        "key": "mimo-v2.5",
+        "canonical_id": null,
+        "family": null
+      },
+      "effort": "default",
+      "role_type": "tests",
+      "area": "batch",
+      "suite": {
+        "id": "tests",
+        "revision": 2
+      },
+      "evidence_date": "2026-10-24",
+      "routes": [
+        "opencode-go/mimo-v2.5"
+      ],
+      "counted": true,
+      "not_counted_reason": null,
+      "runs": [
+        {
+          "run_id": "tt-b-mimo-v2-5-2026w43-r1",
+          "date": "2026-10-24",
+          "score": 91.6,
+          "state": "counted",
+          "tokens": null
+        }
+      ],
+      "n": 1,
+      "worst": 91.6,
+      "median": 91.6,
+      "tokens": null
+    },
+    {
+      "model": {
+        "key": "iceman-contributor-free",
+        "canonical_id": null,
+        "family": null
+      },
+      "effort": "default",
+      "role_type": "tests",
+      "area": "batch",
+      "suite": {
+        "id": "tests",
+        "revision": 2
+      },
+      "evidence_date": "2026-11-15",
+      "routes": [
+        "opencode-go/iceman-contributor-free"
+      ],
+      "counted": true,
+      "not_counted_reason": null,
+      "runs": [
+        {
+          "run_id": "tt-b-iceman-contributor-free-2026w46-r1",
+          "date": "2026-11-15",
+          "score": 89.9,
+          "state": "counted",
+          "tokens": null
+        },
+        {
+          "run_id": "tt-a-iceman-contributor-free-2026w46-r1",
+          "date": "2026-11-15",
+          "score": 80.1,
+          "state": "counted",
+          "tokens": null
+        }
+      ],
+      "n": 1,
+      "worst": 89.9,
+      "median": 89.9,
+      "tokens": null
+    },
+    {
+      "model": {
+        "key": "gpt-5.6-luna",
+        "canonical_id": null,
+        "family": null
+      },
+      "effort": "default",
+      "role_type": "tests",
+      "area": "batch",
+      "suite": {
+        "id": "tests",
+        "revision": 2
+      },
+      "evidence_date": "2026-10-24",
+      "routes": [
+        "opencode-go/gpt-5.6-luna"
+      ],
+      "counted": true,
+      "not_counted_reason": null,
+      "runs": [
+        {
+          "run_id": "tt-a-gpt-5-6-luna-2026w43-r1",
+          "date": "2026-10-24",
+          "score": 79.4,
+          "state": "counted",
+          "tokens": null
+        }
+      ],
+      "n": 1,
+      "worst": 79.4,
+      "median": 79.4,
+      "tokens": null
+    },
+    {
+      "model": {
+        "key": "beam-free",
+        "canonical_id": null,
+        "family": null
+      },
+      "effort": "default",
+      "role_type": "build",
+      "area": "batch",
+      "suite": {
+        "id": "change",
+        "revision": 2
+      },
+      "evidence_date": "2026-11-15",
+      "routes": [
+        "opencode-go/beam-free"
+      ],
+      "counted": true,
+      "not_counted_reason": null,
+      "runs": [
+        {
+          "run_id": "ch-a-beam-free-2026w46-r1",
+          "date": "2026-11-15",
+          "score": 100.0,
+          "state": "counted",
+          "tokens": null
+        },
+        {
+          "run_id": "ch-b-beam-free-2026w46-r1",
+          "date": "2026-11-15",
+          "score": 100.0,
+          "state": "counted",
+          "tokens": null
+        }
+      ],
+      "n": 1,
+      "worst": 100.0,
+      "median": 100.0,
+      "tokens": null
+    },
+    {
+      "model": {
+        "key": "glm-5.3-flash",
+        "canonical_id": null,
+        "family": null
+      },
+      "effort": "default",
+      "role_type": "build",
+      "area": "batch",
+      "suite": {
+        "id": "change",
+        "revision": 2
+      },
+      "evidence_date": "2026-11-15",
+      "routes": [
+        "opencode-go/glm-5.3-flash"
+      ],
+      "counted": true,
+      "not_counted_reason": null,
+      "runs": [
+        {
+          "run_id": "ch-a-glm-5-3-flash-2026w46-r1",
+          "date": "2026-11-15",
+          "score": 100.0,
+          "state": "counted",
+          "tokens": null
+        },
+        {
+          "run_id": "ch-b-glm-5-3-flash-2026w46-r1",
+          "date": "2026-11-15",
+          "score": 100.0,
+          "state": "counted",
+          "tokens": null
+        }
+      ],
+      "n": 1,
+      "worst": 100.0,
+      "median": 100.0,
+      "tokens": null
+    },
+    {
+      "model": {
+        "key": "iceman-contributor-free",
+        "canonical_id": null,
+        "family": null
+      },
+      "effort": "default",
+      "role_type": "build",
+      "area": "batch",
+      "suite": {
+        "id": "change",
+        "revision": 2
+      },
+      "evidence_date": "2026-11-15",
+      "routes": [
+        "opencode-go/iceman-contributor-free"
+      ],
+      "counted": true,
+      "not_counted_reason": null,
+      "runs": [
+        {
+          "run_id": "ch-a-iceman-contributor-free-2026w46-r1",
+          "date": "2026-11-15",
+          "score": 100.0,
+          "state": "counted",
+          "tokens": null
+        },
+        {
+          "run_id": "ch-b-iceman-contributor-free-2026w46-r1",
+          "date": "2026-11-15",
+          "score": 100.0,
+          "state": "counted",
+          "tokens": null
+        }
+      ],
+      "n": 1,
+      "worst": 100.0,
+      "median": 100.0,
+      "tokens": null
+    },
+    {
+      "model": {
+        "key": "kimi-k2.7-code",
+        "canonical_id": null,
+        "family": null
+      },
+      "effort": "default",
+      "role_type": "build",
+      "area": "batch",
+      "suite": {
+        "id": "change",
+        "revision": 2
+      },
+      "evidence_date": "2026-11-14",
+      "routes": [
+        "opencode-go/kimi-k2.7-code"
+      ],
+      "counted": true,
+      "not_counted_reason": null,
+      "runs": [
+        {
+          "run_id": "ch-a-kimi-k2-7-code-2026w46-r1",
+          "date": "2026-11-14",
+          "score": 100.0,
+          "state": "counted",
+          "tokens": null
+        },
+        {
+          "run_id": "ch-b-kimi-k2-7-code-2026w46-r1",
+          "date": "2026-11-14",
+          "score": 100.0,
+          "state": "counted",
+          "tokens": null
+        }
+      ],
+      "n": 1,
+      "worst": 100.0,
+      "median": 100.0,
+      "tokens": null
+    },
+    {
+      "model": {
+        "key": "longcat-2.5",
+        "canonical_id": null,
+        "family": null
+      },
+      "effort": "default",
+      "role_type": "build",
+      "area": "batch",
+      "suite": {
+        "id": "change",
+        "revision": 2
+      },
+      "evidence_date": "2026-12-02",
+      "routes": [
+        "opencode-go/longcat-2.5"
+      ],
+      "counted": true,
+      "not_counted_reason": null,
+      "runs": [
+        {
+          "run_id": "ch-b-longcat-2-5-2026w49-r1",
+          "date": "2026-12-02",
+          "score": 100.0,
+          "state": "counted",
+          "tokens": null
+        }
+      ],
+      "n": 1,
+      "worst": 100.0,
+      "median": 100.0,
+      "tokens": null
+    },
+    {
+      "model": {
+        "key": "mimo-v2.6-flash",
+        "canonical_id": null,
+        "family": "Go"
+      },
+      "effort": "default",
+      "role_type": "build",
+      "area": "batch",
+      "suite": {
+        "id": "change",
+        "revision": 2
+      },
+      "evidence_date": "2026-11-15",
+      "routes": [
+        "opencode-go/mimo-v2.6-flash"
+      ],
+      "counted": true,
+      "not_counted_reason": null,
+      "runs": [
+        {
+          "run_id": "ch-a-mimo-v2-6-flash-2026w46-r1",
+          "date": "2026-11-15",
+          "score": 100.0,
+          "state": "counted",
+          "tokens": null
+        },
+        {
+          "run_id": "ch-b-mimo-v2-6-flash-2026w46-r1",
+          "date": "2026-11-15",
+          "score": 100.0,
+          "state": "counted",
+          "tokens": null
+        }
+      ],
+      "n": 1,
+      "worst": 100.0,
+      "median": 100.0,
+      "tokens": null
+    },
+    {
+      "model": {
+        "key": "mimo-v2.6-pro",
+        "canonical_id": null,
+        "family": null
+      },
+      "effort": "default",
+      "role_type": "build",
+      "area": "batch",
+      "suite": {
+        "id": "change",
+        "revision": 2
+      },
+      "evidence_date": "2026-11-26",
+      "routes": [
+        "opencode-go/mimo-v2.6-pro"
+      ],
+      "counted": true,
+      "not_counted_reason": null,
+      "runs": [
+        {
+          "run_id": "ch-a-mimo-v2-6-pro-2026w48-r1",
+          "date": "2026-11-26",
+          "score": 100.0,
+          "state": "counted",
+          "tokens": null
+        },
+        {
+          "run_id": "ch-b-mimo-v2-6-pro-2026w48-r1",
+          "date": "2026-11-26",
+          "score": 100.0,
+          "state": "counted",
+          "tokens": null
+        }
+      ],
+      "n": 1,
+      "worst": 100.0,
+      "median": 100.0,
+      "tokens": null
+    },
+    {
+      "model": {
+        "key": "muse-spark-1.3-contributor",
+        "canonical_id": null,
+        "family": null
+      },
+      "effort": "default",
+      "role_type": "build",
+      "area": "batch",
+      "suite": {
+        "id": "change",
+        "revision": 2
+      },
+      "evidence_date": "2026-11-15",
+      "routes": [
+        "opencode-go/muse-spark-1.3-contributor"
+      ],
+      "counted": true,
+      "not_counted_reason": null,
+      "runs": [
+        {
+          "run_id": "ch-a-muse-spark-1-3-contributor-2026w46-r1",
+          "date": "2026-11-15",
+          "score": 100.0,
+          "state": "counted",
+          "tokens": null
+        },
+        {
+          "run_id": "ch-b-muse-spark-1-3-contributor-2026w46-r1",
+          "date": "2026-11-15",
+          "score": 100.0,
+          "state": "counted",
+          "tokens": null
+        }
+      ],
+      "n": 1,
+      "worst": 100.0,
+      "median": 100.0,
+      "tokens": null
+    },
+    {
+      "model": {
+        "key": "qwen3.8-flash",
+        "canonical_id": null,
+        "family": null
+      },
+      "effort": "default",
+      "role_type": "build",
+      "area": "batch",
+      "suite": {
+        "id": "change",
+        "revision": 2
+      },
+      "evidence_date": "2026-11-16",
+      "routes": [
+        "opencode-go/qwen3.8-flash"
+      ],
+      "counted": true,
+      "not_counted_reason": null,
+      "runs": [
+        {
+          "run_id": "ch-a-qwen3-8-flash-2026w47-r1",
+          "date": "2026-11-16",
+          "score": 100.0,
+          "state": "counted",
+          "tokens": null
+        },
+        {
+          "run_id": "ch-b-qwen3-8-flash-2026w47-r1",
+          "date": "2026-11-16",
+          "score": 100.0,
+          "state": "counted",
+          "tokens": null
+        }
+      ],
+      "n": 1,
+      "worst": 100.0,
+      "median": 100.0,
+      "tokens": null
+    },
+    {
+      "model": {
+        "key": "hungerg-free",
+        "canonical_id": null,
+        "family": "Hungerg"
+      },
+      "effort": "default",
+      "role_type": "build",
+      "area": "batch",
+      "suite": {
+        "id": "docs-and-ops",
+        "revision": 2
+      },
+      "evidence_date": "2026-11-28",
+      "routes": [
+        "opencode-go/hungerg-free"
+      ],
+      "counted": true,
+      "not_counted_reason": null,
+      "runs": [
+        {
+          "run_id": "do-a-hungerg-free-2026w48-r1",
+          "date": "2026-11-28",
+          "score": 100.0,
+          "state": "counted",
+          "tokens": null
+        },
+        {
+          "run_id": "do-b-hungerg-free-2026w48-r1",
+          "date": "2026-11-28",
+          "score": 100.0,
+          "state": "counted",
+          "tokens": null
+        }
+      ],
+      "n": 1,
+      "worst": 100.0,
+      "median": 100.0,
+      "tokens": null
+    },
+    {
+      "model": {
+        "key": "hy4-flash-free",
+        "canonical_id": null,
+        "family": null
+      },
+      "effort": "default",
+      "role_type": "build",
+      "area": "batch",
+      "suite": {
+        "id": "docs-and-ops",
+        "revision": 2
+      },
+      "evidence_date": "2026-11-27",
+      "routes": [
+        "opencode-go/hy4-flash-free"
+      ],
+      "counted": true,
+      "not_counted_reason": null,
+      "runs": [
+        {
+          "run_id": "do-a-hy4-flash-free-2026w48-r1",
+          "date": "2026-11-27",
+          "score": 100.0,
+          "state": "counted",
+          "tokens": null
+        },
+        {
+          "run_id": "do-b-hy4-flash-free-2026w48-r1",
+          "date": "2026-11-27",
+          "score": 100.0,
+          "state": "counted",
+          "tokens": null
+        }
+      ],
+      "n": 1,
+      "worst": 100.0,
+      "median": 100.0,
+      "tokens": null
+    },
+    {
+      "model": {
+        "key": "muse-spark-1.3-contributor",
+        "canonical_id": null,
+        "family": null
+      },
+      "effort": "default",
+      "role_type": "build",
+      "area": "batch",
+      "suite": {
+        "id": "docs-and-ops",
+        "revision": 2
+      },
+      "evidence_date": "2026-11-27",
+      "routes": [
+        "opencode-go/muse-spark-1.3-contributor"
+      ],
+      "counted": true,
+      "not_counted_reason": null,
+      "runs": [
+        {
+          "run_id": "do-b-muse-spark-1-3-contributor-2026w48-r1",
+          "date": "2026-11-27",
+          "score": 100.0,
+          "state": "counted",
+          "tokens": null
+        },
+        {
+          "run_id": "do-a-muse-spark-1-3-contributor-2026w48-r1",
+          "date": "2026-11-27",
+          "score": 99.3,
+          "state": "counted",
+          "tokens": null
+        }
+      ],
+      "n": 1,
+      "worst": 100.0,
+      "median": 100.0,
+      "tokens": null
+    },
+    {
+      "model": {
+        "key": "sonnet",
+        "canonical_id": null,
+        "family": "Claude Sonnet"
+      },
+      "effort": "high",
+      "role_type": "review",
+      "area": "batch",
+      "suite": {
+        "id": "review",
+        "revision": null
+      },
+      "evidence_date": null,
+      "routes": [
+        "claude-agent/sonnet#high"
+      ],
+      "counted": false,
+      "not_counted_reason": "fewer than 5 complete passes",
+      "runs": [],
+      "n": 0,
+      "worst": null,
+      "median": null,
+      "tokens": null
+    },
+    {
+      "model": {
+        "key": "gpt-6.2-sol",
+        "canonical_id": null,
+        "family": "GPT Sol"
+      },
+      "effort": "high",
+      "role_type": "review",
+      "area": "batch",
+      "suite": {
+        "id": "review",
+        "revision": null
+      },
+      "evidence_date": null,
+      "routes": [
+        "openai/gpt-6.2-sol#high"
+      ],
+      "counted": false,
+      "not_counted_reason": "fewer than 5 complete passes",
+      "runs": [],
+      "n": 0,
+      "worst": null,
+      "median": null,
+      "tokens": null
+    },
+    {
+      "model": {
+        "key": "hy4-flash-free",
+        "canonical_id": null,
+        "family": "Hy"
+      },
+      "effort": "high",
+      "role_type": "review",
+      "area": "batch",
+      "suite": {
+        "id": "review",
+        "revision": null
+      },
+      "evidence_date": "2026-11-22",
+      "routes": [
+        "opencode-go/hy4-flash-free#high"
+      ],
+      "counted": false,
+      "not_counted_reason": "fewer than 5 complete passes",
+      "runs": [
+        {
+          "run_id": "opencode-go/hy4-flash-free#high#pass1",
+          "date": "2026-11-22",
+          "score": 75.4,
+          "state": "counted",
+          "tokens": null,
+          "blocker_recall": 0.7368,
+          "false_claims": 0
+        }
+      ],
+      "n": 1,
+      "worst": 75.4,
+      "median": 75.4,
+      "tokens": null
+    },
+    {
+      "model": {
+        "key": "minimax-m3.1-flash",
+        "canonical_id": null,
+        "family": "MiniMax M3.1 Flash"
+      },
+      "effort": "unrecorded",
+      "role_type": "review",
+      "area": "batch",
+      "suite": {
+        "id": "review",
+        "revision": null
+      },
+      "evidence_date": null,
+      "routes": [
+        "minimax-cn-coding-plan/MiniMax-M3.1-Flash"
+      ],
+      "counted": false,
+      "not_counted_reason": "fewer than 5 complete passes",
+      "runs": [],
+      "n": 0,
+      "worst": null,
+      "median": null,
+      "tokens": null
+    },
+    {
+      "model": {
+        "key": "muse-spark-1.3-contributor",
+        "canonical_id": null,
+        "family": "Go"
+      },
+      "effort": "high",
+      "role_type": "review",
+      "area": "batch",
+      "suite": {
+        "id": "review",
+        "revision": null
+      },
+      "evidence_date": null,
+      "routes": [
+        "opencode-go/muse-spark-1.3-contributor#high"
+      ],
+      "counted": false,
+      "not_counted_reason": "fewer than 5 complete passes",
+      "runs": [],
+      "n": 0,
+      "worst": null,
+      "median": null,
+      "tokens": null
+    },
+    {
+      "model": {
+        "key": "hungerg-free",
+        "canonical_id": null,
+        "family": "Hungerg"
+      },
+      "effort": "unrecorded",
+      "role_type": "review",
+      "area": "batch",
+      "suite": {
+        "id": "review",
+        "revision": null
+      },
+      "evidence_date": null,
+      "routes": [
+        "opencode-go/hungerg-free"
+      ],
+      "counted": false,
+      "not_counted_reason": "fewer than 5 complete passes",
+      "runs": [],
+      "n": 0,
+      "worst": null,
+      "median": null,
+      "tokens": null
+    },
+    {
+      "model": {
+        "key": "deepseek-v4.1-flash",
+        "canonical_id": null,
+        "family": "DeepSeek Flash"
+      },
+      "effort": "unrecorded",
+      "role_type": "review",
+      "area": "batch",
+      "suite": {
+        "id": "review",
+        "revision": null
+      },
+      "evidence_date": null,
+      "routes": [
+        "opencode-go/deepseek-v4.1-flash"
+      ],
+      "counted": false,
+      "not_counted_reason": "route state is not complete",
+      "runs": [],
+      "n": 0,
+      "worst": null,
+      "median": null,
+      "tokens": null
+    },
+    {
+      "model": {
+        "key": "mimo-v2.6-flash",
+        "canonical_id": null,
+        "family": "Go"
+      },
+      "effort": "unrecorded",
+      "role_type": "review",
+      "area": "batch",
+      "suite": {
+        "id": "review",
+        "revision": null
+      },
+      "evidence_date": null,
+      "routes": [
+        "opencode-go/mimo-v2.6-flash"
+      ],
+      "counted": false,
+      "not_counted_reason": "route state is not complete",
+      "runs": [],
+      "n": 0,
+      "worst": null,
+      "median": null,
+      "tokens": null
+    },
     {
       "model": {
         "key": "longcat-2.5",
@@ -2159,216 +4494,6 @@
       "n": 1,
       "worst": 100.0,
       "median": 100.0,
-      "tokens": null
-    },
-    {
-      "model": {
-        "key": "sonnet",
-        "canonical_id": null,
-        "family": "Claude Sonnet"
-      },
-      "effort": "high",
-      "role_type": "review",
-      "area": "batch",
-      "suite": {
-        "id": "review",
-        "revision": null
-      },
-      "evidence_date": null,
-      "routes": [
-        "claude-agent/sonnet#high"
-      ],
-      "counted": false,
-      "not_counted_reason": "fewer than 5 complete passes",
-      "runs": [],
-      "n": 0,
-      "worst": null,
-      "median": null,
-      "tokens": null
-    },
-    {
-      "model": {
-        "key": "gpt-6.2-sol",
-        "canonical_id": null,
-        "family": "GPT Sol"
-      },
-      "effort": "high",
-      "role_type": "review",
-      "area": "batch",
-      "suite": {
-        "id": "review",
-        "revision": null
-      },
-      "evidence_date": null,
-      "routes": [
-        "openai/gpt-6.2-sol#high"
-      ],
-      "counted": false,
-      "not_counted_reason": "fewer than 5 complete passes",
-      "runs": [],
-      "n": 0,
-      "worst": null,
-      "median": null,
-      "tokens": null
-    },
-    {
-      "model": {
-        "key": "hy4-flash-free",
-        "canonical_id": null,
-        "family": "Hy"
-      },
-      "effort": "high",
-      "role_type": "review",
-      "area": "batch",
-      "suite": {
-        "id": "review",
-        "revision": null
-      },
-      "evidence_date": "2026-11-22",
-      "routes": [
-        "opencode-go/hy4-flash-free#high"
-      ],
-      "counted": false,
-      "not_counted_reason": "fewer than 5 complete passes",
-      "runs": [
-        {
-          "run_id": "opencode-go/hy4-flash-free#high#pass1",
-          "date": "2026-11-22",
-          "score": 75.4,
-          "state": "counted",
-          "tokens": null,
-          "blocker_recall": 0.7368,
-          "false_claims": 0
-        }
-      ],
-      "n": 1,
-      "worst": 75.4,
-      "median": 75.4,
-      "tokens": null
-    },
-    {
-      "model": {
-        "key": "minimax-m3.1-flash",
-        "canonical_id": null,
-        "family": "MiniMax M3.1 Flash"
-      },
-      "effort": "unrecorded",
-      "role_type": "review",
-      "area": "batch",
-      "suite": {
-        "id": "review",
-        "revision": null
-      },
-      "evidence_date": null,
-      "routes": [
-        "minimax-cn-coding-plan/MiniMax-M3.1-Flash"
-      ],
-      "counted": false,
-      "not_counted_reason": "fewer than 5 complete passes",
-      "runs": [],
-      "n": 0,
-      "worst": null,
-      "median": null,
-      "tokens": null
-    },
-    {
-      "model": {
-        "key": "muse-spark-1.3-contributor",
-        "canonical_id": null,
-        "family": "Go"
-      },
-      "effort": "high",
-      "role_type": "review",
-      "area": "batch",
-      "suite": {
-        "id": "review",
-        "revision": null
-      },
-      "evidence_date": null,
-      "routes": [
-        "opencode-go/muse-spark-1.3-contributor#high"
-      ],
-      "counted": false,
-      "not_counted_reason": "fewer than 5 complete passes",
-      "runs": [],
-      "n": 0,
-      "worst": null,
-      "median": null,
-      "tokens": null
-    },
-    {
-      "model": {
-        "key": "hungerg-free",
-        "canonical_id": null,
-        "family": "Hungerg"
-      },
-      "effort": "unrecorded",
-      "role_type": "review",
-      "area": "batch",
-      "suite": {
-        "id": "review",
-        "revision": null
-      },
-      "evidence_date": null,
-      "routes": [
-        "opencode-go/hungerg-free"
-      ],
-      "counted": false,
-      "not_counted_reason": "fewer than 5 complete passes",
-      "runs": [],
-      "n": 0,
-      "worst": null,
-      "median": null,
-      "tokens": null
-    },
-    {
-      "model": {
-        "key": "deepseek-v4.1-flash",
-        "canonical_id": null,
-        "family": "DeepSeek Flash"
-      },
-      "effort": "unrecorded",
-      "role_type": "review",
-      "area": "batch",
-      "suite": {
-        "id": "review",
-        "revision": null
-      },
-      "evidence_date": null,
-      "routes": [
-        "opencode-go/deepseek-v4.1-flash"
-      ],
-      "counted": false,
-      "not_counted_reason": "route state is not complete",
-      "runs": [],
-      "n": 0,
-      "worst": null,
-      "median": null,
-      "tokens": null
-    },
-    {
-      "model": {
-        "key": "mimo-v2.6-flash",
-        "canonical_id": null,
-        "family": "Go"
-      },
-      "effort": "unrecorded",
-      "role_type": "review",
-      "area": "batch",
-      "suite": {
-        "id": "review",
-        "revision": null
-      },
-      "evidence_date": null,
-      "routes": [
-        "opencode-go/mimo-v2.6-flash"
-      ],
-      "counted": false,
-      "not_counted_reason": "route state is not complete",
-      "runs": [],
-      "n": 0,
-      "worst": null,
-      "median": null,
       "tokens": null
     },
     {
