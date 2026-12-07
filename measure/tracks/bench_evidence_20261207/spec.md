@@ -169,11 +169,11 @@ The spec fixes each one before its own review.
 - **F22:** plan task 1.12 names `npm run test:meta:logic` and the
   schedule-tests gate.
 - **F33:** FR-9 names only steps 1 and 2 as retired.
-- **Card amendment 2026-12-07:** FR-4 states producer-rounds-only
-  `tokens`, fractional `gate_runs`, the `LEFT_PICK` rule with the
-  follow-up reading, and the `note` field; FR-2 states the
-  `"unrecorded"`-for-suffixless-routes rule; FR-6 states the
-  answer-per-request rule.
+- **Final card amendment 2026-12-07:** FR-4 states producer-rounds-only
+  `tokens`, fractional `gate_runs`, and the run_check input filter
+  with the `real_work_filter` key; FR-1 states the optional key;
+  FR-2 states the `"unrecorded"`-for-suffixless-routes rule; FR-6
+  states the answer-per-request rule.
 
 ## Accepted risks
 
@@ -205,10 +205,14 @@ The spec fixes each one before its own review.
 
 ### FR-1 — File shape and publication
 
-- Top-level keys are exactly: `schema`, `revision`, `published_at`,
-  `bench_commit`, `suites`, `rows`, `requests`, `ratings`.
+- Top-level keys are `schema`, `revision`, `published_at`,
+  `bench_commit`, `suites`, `rows`, `requests`, `ratings`, plus one
+  optional key `real_work_filter` (string). `real_work_filter` appears
+  only when the exporter applied the run_check filter (FR-4); otherwise
+  it is absent, never null and never empty.
 - `schema` is `"bench-evidence/1"`. A field removal or rename gets a new
-  schema number.
+  schema number. Adding the optional `real_work_filter` key does not
+  change the number, because only a removal or rename changes it.
 - `revision` is a whole number. It rises by 1 with each publication. The
   first publication (no previous file) is revision 1.
 - `published_at` is the ISO time of the publication. It comes from the
@@ -357,10 +361,18 @@ The spec fixes each one before its own review.
 
 ### FR-4 — Real-work rows
 
-- The exporter reads the committed `docs/assets/data/real-work.json`
-  analysis output as its `real_work` source. It makes no second analysis of
-  the logs (fix for the card rule "the picker makes no second analysis").
-  The live outcome input dir
+- The `real_work` source depends on the run_check database (below).
+  When the database is absent, the exporter reads the committed
+  `docs/assets/data/real-work.json` analysis output as its `real_work`
+  source, as today. When the database exists, the exporter reads the
+  outcome export input (the per-run outcome rows, which carry the run
+  ids), keeps only the runs the filter passes, and feeds those rows into
+  the existing `real-work.ts` aggregation unchanged: the filter is a
+  documented input filter that chooses which runs enter the analysis,
+  and it does not recompute rates differently. The exporter then maps
+  the aggregates as today. Either way the exporter makes no second
+  analysis of the logs (fix for the card rule "the picker makes no
+  second analysis"). The live outcome input dir
   (`~/.local/share/lending-desk-bench/model-guide/input/`, refreshed by
   `ingest.sh`) is the runtime source for the daily job's refresh; the tests
   use fixture copies only.
@@ -385,25 +397,40 @@ The spec fixes each one before its own review.
   producers counts as a half for each, so `gate_runs` may be fractional.
   The committed `real-work.json` carries no shared-run marks, so v1 rows
   carry the integer sum of `runs`.
-- A run that left its pick (most of its calls ran on another route) is
-  evidence for no model. advantage-pr marks such runs in its outcome
-  export. The exporter reads the optional flag named by the constant
-  `LEFT_PICK = "left_pick"`, treats a missing flag as not marked, and
-  leaves a marked run out of every real-work sum (`tasks`, `known`,
-  `accepted`, `tokens`, `gate_runs`, `escapes`, `provider_errors`).
-  The committed `real-work.json` is aggregated by the existing
-  `real-work.ts` and carries no per-run marks, so the v1 exporter cannot
-  see marked runs: the exclusion is a follow-up for the outcome export
-  (see Backlog), and each real-work row carries `note` stating that no
-  left-pick runs were excluded because the source carries no per-run
-  marks.
+- Run-check filter (final card amendment 2026-12-07, replacing the
+  earlier left-pick rule). A run that left its pick is evidence for no
+  model: a run where any call ran on a route other than the picked
+  route. advantage-pr marks these runs in its own database at
+  `~/.local/state/ra-quota/cost/cost-order.sqlite`, table `run_check`
+  (`run_id` is `runs.id` of `outcomes.sqlite`; read it read-only). The
+  join key is `run_check.run_id = runs.id` of `outcomes.sqlite`. The
+  exporter opens the database read-only (a sqlite3 URI with `mode=ro`,
+  Python 3 standard library) and sums into every `real_work` sum
+  (`tasks`, `known`, `accepted`, `first_round_accepted`,
+  `rework_rounds`, `gate_runs`, `escapes`, `provider_errors`, `tokens`)
+  only the runs with `state = 'checked'` and `left_pick = 0`. When the
+  exporter applied this filter, the file carries the top-level key
+  `"real_work_filter": "cost-order/run_check/1"`.
+- A missing database file means the filter is not applied: the
+  `real_work_filter` key is absent, the rows are as before, and the
+  exporter does not fail and records nothing beyond the run record. A
+  database that exists but cannot be read, lacks the `run_check` table,
+  or lacks a column is a failed read: exit 2, nothing published, so a
+  partly built database never publishes unfiltered numbers under the
+  filter key. The seam `BENCH_EVIDENCE_RUN_CHECK` (flag `--run-check`)
+  overrides the database path; tests use temp-dir fixtures and never
+  the real database.
+- Honest limit: the committed `real-work.json` is aggregated by the
+  existing `real-work.ts` and carries no run ids, so the filter applies
+  only through the outcome export input reading above; when the
+  database is absent the committed `real-work.json` is used as today.
 - Field sources: `known` counts tasks with a gate verdict (`pass` plus
   `fail`; `error` and `no_result` are excluded). `gate_runs` is `runs`.
   `provider_errors` is `error`. `window.from` is `source.read_date` and
   `window.to` is `source.export_date` of the `real-work.json` source block.
 - A real-work row adds `window` (`from`, `to`), `tasks`, `known`,
   `accepted`, `first_round_accepted`, `rework_rounds`, `gate_runs`,
-  `escapes`, `provider_errors`, `tokens`, and `note`.
+  `escapes`, `provider_errors`, and `tokens`.
 - `real_work` rows exist only for `build`, `tests`, `record`, and
   `acceptance` role types. Outcome-role mapping: red goes to `tests`;
   green and coder go to `build` (producer rows); review-a, review-b,
@@ -472,9 +499,11 @@ The spec fixes each one before its own review.
 - Usage: `python3 harness/export-evidence.py --out <path> [--previous
   <path>] [--clock <ISO-8601>] [--bench-commit <sha>] [--benchmark <path>]
   [--tracks <path>] [--review <path>] [--real-work <path>] [--routes
-  <path>] [--catalog <path>] [--requests <path>]`.
+  <path>] [--catalog <path>] [--requests <path>] [--run-check <path>]`.
 - Defaults point at the repo inputs named in Governed files and FR-1 to
-  FR-6. `--clock` defaults to the current UTC time. `--bench-commit`
+  FR-6. `--run-check` defaults to
+  `~/.local/state/ra-quota/cost/cost-order.sqlite`. `--clock` defaults to
+  the current UTC time. `--bench-commit`
   defaults to `git rev-parse HEAD` at export time. `--catalog` defaults
   to no catalog file; a `--catalog` path that names a missing file is
   allowed and behaves as no catalog.
@@ -483,7 +512,7 @@ The spec fixes each one before its own review.
   `BENCH_EVIDENCE_COMMIT`, `BENCH_EVIDENCE_BENCHMARK`,
   `BENCH_EVIDENCE_TRACKS`, `BENCH_EVIDENCE_REAL_WORK`,
   `BENCH_EVIDENCE_ROUTES`, `BENCH_EVIDENCE_CATALOG`,
-  `BENCH_EVIDENCE_REQUESTS`. An explicit flag beats its env seam.
+  `BENCH_EVIDENCE_REQUESTS`, `BENCH_EVIDENCE_RUN_CHECK`. An explicit flag beats its env seam.
 - Exit codes: 0 means a new revision was written; 3 means no content change,
   nothing written, reason on stdout; 2 means a usage error, a bad input, a
   failed read, or a dirty tree; 1 means an internal error.

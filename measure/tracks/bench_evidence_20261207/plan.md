@@ -105,9 +105,16 @@ test folders, fixtures, and `measure/`.
   checks the sum of `tasks` over rows equals the file's `tasks`.
   Real-work `tokens` is null with the stated reason (no four-class
   producer-round split, never an approximation and never 0); `gate_runs`
-  may be fractional with halves for shared runs. One Red case uses a
-  fixture run that carries the `LEFT_PICK` flag and pins the missing-flag
-  default with the note field. Real-work rows exist only for `build`,
+  may be fractional with halves for shared runs. The run_check filter
+  cases build their fixture databases in temp dirs and never read the
+  real database: (a) database absent -> no `real_work_filter` key, rows
+  as before; (b) database present with a `checked` / `left_pick = 0`
+  run, a `left_pick = 1` run, and a run whose state is not `checked` ->
+  only the first is summed and the key equals
+  `"cost-order/run_check/1"`; (c) database present but missing the
+  table or a column -> exit 2, nothing published; (d) the filter never
+  reads for writing (opened with `mode=ro`; a test with a read-only
+  file). Real-work rows exist only for `build`,
   `tests`, `record`, and `acceptance`, with checker rows separate (F4);
   `strategy` takes no row. Coverage holds one row or more, or one
   `counted: false` row with `"no evidence"` in the FR-2 shape
@@ -137,7 +144,10 @@ test folders, fixtures, and `measure/`.
   `harness/model-guide/routes.json` with the optional catalog file (a
   missing file is allowed; fixture
   `harness/tests/meta/fixtures/evidence/catalog.json` in tests), the
-  request file when present, and the previous evidence file.
+  request file when present, and the previous evidence file. It reads
+  the run_check database through the `BENCH_EVIDENCE_RUN_CHECK` seam
+  when present (fixture copies only in tests; the database is absent in
+  v1, so the key stays absent).
   It reads no `ra-outcomes-*.json` and makes no network call. It writes to
   a temp name and renames (FR-1). Part A runs no model and makes no network
   call. Owner role: jr-green.
@@ -288,6 +298,3 @@ closeout.
   local and one Ark route). A later track adds a run path for routed
   non-Go models; until then they get `counted: false` `"no evidence"`
   rows and `skipped` answers.
-- Left-pick run marks in the outcome export: advantage-pr marks runs that
-  left their pick; when the committed `real-work.json` carries per-run
-  marks, the exporter applies the FR-4 `LEFT_PICK` exclusion.
