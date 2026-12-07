@@ -505,6 +505,18 @@ TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.s
   and fail through the same `GO_SNAPSHOT_ERROR` path, or copy without
   preserving directory modes, and check the exit status of `cp`), with no
   other behavior change.
+  Fix round 4 Green: `db3a908` — RA-20b and RA-20c. The copy loop refuses a
+  candidate that is a symlink, not a regular file, or not readable, and fails
+  through `restore_previous` with `GO_SNAPSHOT_ERROR` and exit 4 before any
+  mode-preserving copy. A failing `cp` fails closed the same way.
+  `restore_previous` now grants `u+rwx` on the new artifacts before removal
+  and sits above the copy loop that calls it. The targeted Red command exits
+  0 with 33 passed. The strict tsc command exits 0.
+  `go-catalog-preflight-hardening.test.ts` passes 31 of 31. Both logic gates
+  reach 1171 passed and 1 failed of 1172 tests; the one failure is the
+  `go-catalog-run-wiring.test.ts` seam-absent case, which fails the same way
+  with this change stashed, so it is pre-existing and unrelated to the
+  regrade. Log: `measure/runs/go_catalog_20261203/green-09424a0.log`.
   Late finding RA-11: tech-debt (the finding names test fixtures, and test tooling is not a delivered file under the wrong-result test)
   Late finding RA-19: one-fix-round (the exporter publishes the frozen pricing.source and pricing.retrieved over a valid snapshot, so a downstream consumer reads the wrong published price)
   Late finding RA-20: one-fix-round (the regrade drops an invalid snapshot candidate and the score keeps stale economics, so a downstream consumer reads the wrong price)

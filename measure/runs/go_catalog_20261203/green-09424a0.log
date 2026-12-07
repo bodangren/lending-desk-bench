@@ -1,0 +1,65 @@
+role: measure-jr-green fix round 4
+track: go_catalog_20261203
+phase: Phase 4: Gate runs and price each score from its run
+phase_base_sha: 8ca15d6a3c1c18205c5f809b997fc04a477f0349
+role_base_sha: 09424a0dc914811699b92f4be82161ef0fa1ba6c
+head_at_start: 09424a0dc914811699b92f4be82161ef0fa1ba6c
+implementation_commit: db3a908b0bf24985bc36937e7c7f05f7770f433c
+red_model_family: tinsel (independent; implemented directly, no coder)
+
+Red rerun before the fix (through heavy-run.sh, TMPDIR=/tmp/pg-green):
+`cd harness && BENCH_META=1 npx vitest run tests/meta/score-run-snapshot.test.ts --maxWorkers=1`
+exits 1 with 2 failed and 31 passed, the same two cases as red-9a94457.log:
+- RA-20c regular unreadable file (mode 000): regrade exits 0 after cp cannot
+  open the candidate for reading.
+- RA-20b non-empty directory with mode 0555: artifacts/score.json is missing
+  at the original path after exit 4.
+
+Fix (harness/regrade-run.sh only):
+- The copy loop now refuses a candidate that is a symlink, not a regular
+  file, or not readable, and fails through restore_previous with
+  GO_SNAPSHOT_ERROR and exit 4 before any copy. The loader uses lstat, so a
+  symlink to a regular file also fails closed.
+- A failing cp also fails closed through the same message and exit code.
+  The valid regular readable file path copies byte-identical as before.
+- restore_previous now runs `chmod -R u+rwx` on the new artifacts before
+  removal, so a read-only tree cannot strand the prior artifacts.
+- restore_previous moved above the copy loop because the loop now calls it.
+No other behavior change. No TypeScript file changed.
+
+Gates after the fix (each through heavy-run.sh, TMPDIR=/tmp/pg-green):
+- Targeted Red command: exit 0, Test Files 1 passed, Tests 33 passed (33).
+- Strict tsc `npx tsc --noEmit --strict --target es2023 --module esnext
+  --moduleResolution bundler --skipLibCheck --types node go-catalog.ts
+  go-cost.ts`: TSC_EXIT=0.
+- tests/meta/go-catalog-preflight-hardening.test.ts: exit 0, 31 passed (31).
+- npm run test:meta:logic: 1 failed file of 59, 1 failed test of 1172
+  (1171 passed). The failure is go-catalog-run-wiring.test.ts "keeps the
+  preflight running when the served-file seam is absent" (fetch log holds 0
+  calls). It fails the same way with the implementation stashed, so it is
+  pre-existing and unrelated to the regrade change.
+- BENCH_TRACK=change npm run test:meta:logic: same single pre-existing
+  run-wiring failure, 1171 passed of 1172.
+- bash -n harness/regrade-run.sh: SYNTAX_OK.
+- measure/doctor.sh does not exist in this repo; the strategy live gate above
+  applies.
+- No build-graph update: no structural TypeScript change. No new files.
+
+Anti-pattern check: no "all checks pass" claim (one gate failure is recorded
+above); tracks.md untouched; no filter changed; nothing fabricated.
+
+Plan update: task 4.4 keeps [~] and gains the Fix round 4 Green evidence line
+with the implementation sha in the plan-evidence commit that follows.
+MEASURE_AGENT_RESULT
+role: jr-green
+status: complete
+track: go_catalog_20261203
+phase: Phase 4: Gate runs and price each score from its run
+commits: db3a908b0bf24985bc36937e7c7f05f7770f433c (implementation); the plan-evidence commit follows (this log and plan.md)
+tests_run: BENCH_META=1 npx vitest run tests/meta/score-run-snapshot.test.ts --maxWorkers=1 exits 0 with 33 passed; tsc strict exits 0; go-catalog-preflight-hardening.test.ts 31 passed; npm run test:meta:logic 1171 passed 1 failed of 1172; BENCH_TRACK=change npm run test:meta:logic same single pre-existing failure
+files_changed: harness/regrade-run.sh
+plan_updates: task 4.4 Fix round 4 Green evidence line with the implementation sha
+known_failures: go-catalog-run-wiring.test.ts seam-absent case fails with and without this change (pre-existing, unrelated)
+handoff: implementation db3a908b0bf24985bc36937e7c7f05f7770f433c makes the two Red cases pass and keeps the valid-file path unchanged; pre-existing run-wiring failure documented above
+dispositions: RA-20b=FIX; RA-20c=FIX
+END_MEASURE_AGENT_RESULT
