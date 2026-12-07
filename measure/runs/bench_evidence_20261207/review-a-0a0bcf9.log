@@ -1,0 +1,12 @@
+MEASURE_AGENT_RESULT
+role: review-a
+status: complete
+track: bench_evidence_20261207
+phase: Phase 1: Evidence file version 1 (Part A, due 2026-12-09)
+commits: none
+tests_run: evidence-file.test.ts through heavy-run.sh: 109 passed, exit 0; read-only source, row-diff and fixture checks: two remediation defects reproduced
+files_changed: review-a-0a0bcf9.json, review-a-0a0bcf9.log
+plan_updates: none
+known_failures: F6 merged row with a fully withdrawn arm gives a false count decision; F7 catalog conflict restores a stale canonical id; F8 report count clarification; known unrelated Go and schedule reds
+handoff: Route F6 and F7 to Green with retry_implementation. F1 partly closed, F2-F5 original reproductions closed. Revision 6 live rows match their sources. See JSON for exact reproductions and evidence.
+END_MEASURE_AGENT_RESULT

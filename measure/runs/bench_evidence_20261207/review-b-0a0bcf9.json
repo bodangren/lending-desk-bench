@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "role": "review-b",
+  "track": "bench_evidence_20261207",
+  "phase": "Phase 1: Evidence file version 1 (Part A, due 2026-12-09)",
+  "baseline_sha": "3cbbe5a0f8d5600ec99c8687f32a5aeb9d252fee",
+  "audited_head_sha": "0a0bcf95f596c3e9bde7c2bd9371830bc19dd435",
+  "route": "kimi-code-plan-cn/kimi-for-coding",
+  "status": "pass",
+  "summary": "Revision 6 (HEAD 0a0bcf9, working tree matches, untracked debris only) fixes all three round-1 review-b findings. F1 withdrawn: the exporter now reads the request file by default (export-evidence.py:240,1913-1914), accepts both envelope shapes, and the live file answers all 90 current requests exactly once (45 scheduled, 45 skipped, 0 scored) while the request file predates the export. F2 withdrawn: load_requests (export-evidence.py:1323-1355) accepts the bare list and the {version?, generated_at, requests} envelope and fails closed on any other shape. F3 withdrawn: the owner ACCEPTed it and spec.md Accepted risks records it. All 41 outcome rows recompute exactly from outcomes.sqlite + cost-order.sqlite (mode=ro) via the production builder, including the 4 multi-provider rows with sorted distinct providers and null canonical ids and the 9 tests/record rows counted per the FR-15 rule; the only live deltas are post-export drift (one new group at 10 decided, one checked/unchecked split). The 4 build order rows carry counted:false with the exact reason; coverage closes 28 routed keys x 6 role types; the leak grep is clean; the gate file passes 109/109.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "F4 [Nit] review-b: has_batch_path treats any historical opencode-go route as a current batch path (export-evidence.py:1358-1379 scans row routes too). 18 scheduled answers (gpt-6-luna 6, minimax-m3.1-flash 6, glm-5.3-flash 4, hy4-flash-free 2) rest on opencode-go evidence rows, not on a routed opencode-go entry. The answer is defensible per FR-9 (a run path existed) and provider availability is picker-owned, but a stale historical route can overstate schedulability. Rationale: consumer-owned boundary; no false row is published; note for the part B routine wiring."
+  ],
+  "evidence": [
+    "F1 withdrawn: live file revision 6 published_at 2026-12-07T16:58:46Z holds 90 request answers with unique ids; the canonical request file (bench-requests.json, 90 requests, envelope {version, generated_at, requests}) has mtime 2026-12-07T16:49:33Z, 9 minutes before the export; both requested_at batches (08:58:11Z and 16:49:30Z) predate the export; answers are 45 scheduled (date 2026-12-08, reason 'next routine run') and 45 skipped (45x 'no batch path for this provider'); zero scored answers, which is exactly right because every row evidence_date is <= 2026-12-07 and scored needs a newer evidence_date than requested_at.",
+    "F1 withdrawn: unrouted-key, unknown-effort and unknown-role classification check printed no mismatches; every request whose model key, effort or role type is invalid carries the matching skipped reason; the count of answers equals the count of requests per FR-6.",
+    "F2 withdrawn: load_requests (export-evidence.py:1323-1355) accepts a bare JSON list and the envelope with generated_at plus a requests list; version is optional; any other shape, a missing envelope key, a non-list, non-object items, missing fields, duplicate ids or a bad requested_at raise Fail; the default path is read only when it exists and a missing default file returns [] (lines 1330-1333).",
+    "F3 withdrawn: plan.md Phase 1g records B-F3 as ACCEPT; spec.md Accepted risks line 'B-F3 accepted: the review suite revision stays null'; docs/assets/data/review.json carries no revision field, so the null is honest FR-1 bookkeeping.",
+    "Head check: git rev-parse HEAD = 0a0bcf95f596c3e9bde7c2bd9371830bc19dd435, matches audited_head_sha and role_base_sha; git status shows only untracked debris (.opencode/, harness/harness/, harness/wt.txt).",
+    "Outcome-row recomputation via the production builder (importlib load of export-evidence.py; read_outcomes_db + read_run_check_map, both sqlite mode=ro; build_outcomes_rows with catalog None): tally route_shape=1045 left_pick=1 ran_on_differs=0 role_no_row=1326 (Green record at export 1045/1/0/1323; +3 role_no_row is post-export acceptance drift); 41 recomputed rows match all 41 file outcome rows field by field (evidence_date, routes, providers, counted, not_counted_reason, decided, runs_checked, runs_unchecked, pass, fail, pass_rate, roles, window, tokens, tokens_note) except gpt-6.2-sol high review runs_checked/unchecked, explained by post-export run_check updates (149 checked rows live now).",
+    "Post-export drift check: group (tinsel-alpha-free, default, tests) reaches 10 decided only through run 9009 started 2026-12-07T17:18:04Z, after the 16:58:46Z export; the 42nd recomputed group is therefore expected drift, not a missing row; left_pick=1 ids 8681/8776 are undecided and 8824 is the only decided exclusion, matching the exporter tally.",
+    "Multi-provider rows: minimax-m3 high review providers [minimax-cn-coding-plan, volcengine-agent-plan]; kimi-k3.1-pro high review providers [coding-plan, opencode-go, volcengine-agent-plan]; glm-5.3 high review providers [bailian-token-plan, opencode-go]; hy4-flash-free high review. Each equals the sorted distinct route prefixes and each canonical_id is null per the FR-2 rule (file lines 3906-4024, 4288-4327).",
+    "Tests/record rows: the field-by-field compare validates all 9 rows (5 tests, 4 record) against the FR-15 count rule; all 9 are counted:true with null not_counted_reason (e.g. hy4-flash-free high tests decided 43 counted true, file line 4658; hy4-flash-free high record decided 41 counted true, line 4693).",
+    "Build order rule: exactly 4 real_work build rows carry counted:false with reason 'accepted, known and tasks out of order' (file lines 2700, 2731, 2762, 2793): haiku accepted 9 known 2 tasks 15; hungerg-free 14/46/43; minimax-m3.1-flash 7/123/15; muse-spark-1.3-contributor high 29/272/61; each breaks accepted <= known <= tasks; aggregates stay on the rows.",
+    "Unchanged rule rows: 11 rows keep 'routes of mixed effort' and 1 acceptance row keeps 'route variant outside effort value set'; 3 review outcome rows keep 'variant outside effort set' with decided counts (file lines 2670-3645, 4385, 4782, 5083).",
+    "Coverage FR-5: 28 routed model keys from ~/.config/ra-quota/routes.json allowedRoutes each hold at least one row per role type (build, tests, review, acceptance, record, strategy); zero gaps; no-evidence rows stay in the FR-2 shape.",
+    "Privacy: grep of the live file finds no /home/, session_id, task_tag, directory, ended_at, 'plan', notes, ra-quota, PM override or unknown text; the exporter selects only id, started_at, role, route, result from runs (export-evidence.py:1572-1573) and run_id, state, left_pick, ran_on from run_check (line 1481); both databases open with sqlite mode=ro URIs.",
+    "Regression vs revision 5 (git show 4231ddb): 247 rows each, suites equal, zero rows added or removed; 94 changed rows differ only in runs/providers (41 rows gain providers), arm merges (n 1 to 2, worst/median recomputed on the track suites), the 4 build order rows, mimo-v2.6-pro tests evidence_date 2026-11-25 to 2026-11-26, and live data on gpt-6.2-sol review (decided 631) and muse-spark tests (checked 12); no effort, model or counted change outside the 4 build rows.",
+    "Requests per file: states split 45 scheduled / 45 skipped; scheduled date 2026-12-08 is next_day of the export date, the next routine run; skipped reason 'no batch path for this provider' holds only for routed non-Go keys without an opencode-go/Ark path; models with an opencode-go path (incl. glm-5.3-flash via Ark and historical opencode-go evidence) answer scheduled.",
+    "A2 check: no draft-to-published status flip and no named-subject data exists in this work; the consent gate is not applicable. A6 check: measure/tracks.md line 16 claims only 'in progress' for this track; no security state is claimed resolved.",
+    "Gate run once per brief: BENCH_META=1 npx vitest run tests/meta/evidence-file.test.ts --maxWorkers=1 via heavy-run.sh on HEAD 0a0bcf9: 109 passed, 0 failed (EV-1..EV-151 plus guards EV-G1..EV-G7)."
+  ],
+  "commands": [
+    "git rev-parse HEAD && git status --porcelain (HEAD = 0a0bcf9, untracked debris only)",
+    "python3 -I checks over docs/assets/data/evidence.json revision 6: shape, 247 rows, requests 90 unique, states 45 scheduled + 45 skipped, suites equal to revision 5",
+    "python3 -I comparison of bench-requests.json (90 requests, mtime 2026-12-07T16:49:33Z) against the 90 live answers, including provider/path classification per ~/.config/ra-quota/routes.json",
+    "python3 -I recomputation of all 41 outcome rows through export-evidence.py read_outcomes_db + read_run_check_map + build_outcomes_rows, databases opened mode=ro; field-by-field compare against the live file",
+    "python3 -I tally and drift checks: excluded decided runs 1045/1/0/1326; tinsel-alpha-free group crosses 10 only via run 9009 at 2026-12-07T17:18:04Z; left_pick=1 overlap with decided runs = [8824]",
+    "python3 -I coverage check: 28 routed keys x 6 role types, zero gaps",
+    "python3 -I regression diff of git show 4231ddb:docs/assets/data/evidence.json vs the live file (247 = 247 rows, no identity changes beyond the FR-17 set)",
+    "grep of the live file for /home/, session_id, task_tag, directory, ended_at, plan, notes, ra-quota, PM override, unknown (no matches)",
+    "TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"cd harness && set -o pipefail && BENCH_META=1 npx vitest run tests/meta/evidence-file.test.ts --maxWorkers=1\" -> 109 passed"
+  ],
+  "changed_files": [
+    "measure/runs/bench_evidence_20261207/review-b-0a0bcf9.json",
+    "measure/runs/bench_evidence_20261207/review-b-0a0bcf9.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "ratings": [
+    {"axis": "correctness", "score": 4, "evidence": "All 41 outcome rows recompute exactly from the live databases through the production builder and the 90 request answers match the live request file, with only the scheduled/skipped provider-availability edge left to the picker (F4 Nit)."},
+    {"axis": "test_meaning", "score": 5, "evidence": "Each FR-17 claim has a failing-first test (Red 1.34 exit 1 with 13 failures on EV-123/127/128/141-150) and the gate file passes 109/109 including EV-148 for the request default path and both envelope shapes."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "The fix-round diff adds FR-17 behavior only: exporter request path and shapes, providers on outcome rows, arm recompute, order rule, and the matching tests and fixtures (git log 5d31d9d..0a0bcf9)."},
+    {"axis": "evidence_quality", "score": 5, "evidence": "Every claim carries a command result: 41/41 row compare, tally 1045/1/0/1326, drift run 9009 at 17:18:04Z, coverage 28x6 with zero gaps, leak grep empty, gate 109 passed."}
+  ]
+}

@@ -1,0 +1,13 @@
+MEASURE_AGENT_RESULT
+role: review-c
+status: complete
+track: bench_evidence_20261207
+phase: Phase 1: Evidence file version 1 (Part A, due 2026-12-09)
+commits: none
+tests_run: Explicit evidence-file gate through heavy-run.sh: 109 passed, 0 failed. Read-only picker check: 0 faults, 79 ok, 168 skips. Read-only fixture checks confirm four remaining contract defects.
+files_changed: review-c-0a0bcf9.json, review-c-0a0bcf9.log
+plan_updates: none
+known_failures: F-C2 default request path failed read; F-C4 null present suite; F-C8 conflicting current canonical id restored from previous; F-C9 counted review row with null aggregates. Accepted unrelated gates: RA-24 and 19 schedule reds.
+handoff: Route F-C2, F-C4, F-C8 and F-C9 to Green. The live revision 6 file has zero bench-owned picker faults. Consumer-owned skips are 16 role rows and 11 date rows. See the JSON for the FR-17 checks and revision 5 comparison.
+END_MEASURE_AGENT_RESULT
+RESULT: FAIL

@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "role": "review-c",
+  "track": "bench_evidence_20261207",
+  "phase": "Phase 1: Evidence file version 1 (Part A, due 2026-12-09)",
+  "baseline_sha": "3cbbe5a0f8d5600ec99c8687f32a5aeb9d252fee",
+  "phase_base_sha": "3cbbe5a0f8d5600ec99c8687f32a5aeb9d252fee",
+  "role_base_sha": "0a0bcf95f596c3e9bde7c2bd9371830bc19dd435",
+  "audited_head_sha": "0a0bcf95f596c3e9bde7c2bd9371830bc19dd435",
+  "contract_applicability": "applicable",
+  "status": "fail",
+  "summary": "Revision 6 passes all 109 exporter tests. The current picker accepts the envelope and reports zero row faults. Four exporter contract defects remain on invalid or changed inputs.",
+  "blocking_findings": [
+    "F-C2 [Blocker] review-c: The default request path and both JSON envelopes now work. But harness/export-evidence.py:1330-1333 treats a directory at the default request path as a missing file. A read-only call to load_requests(None, existing fixture directory) returns []. FR-17 permits an empty answer list for an absent file, not a failed read. Publish nothing on this error.",
+    "F-C4 [Blocker] review-c: The nested envelope checks now reject objects without models and real-work without checker. But harness/export-evidence.py:824-836 treats a present suite with value null as absent. tracks_rows({'tracks': {'tests': None}}, None, [], 2, None) returns []. It must fail the read. FR-17 permits only an absent suite to be skipped.",
+    "F-C8 [Blocker] review-c: A previous canonical id can override conflicting current catalog identities on an outcome row. harness/export-evidence.py:1697-1718 restores the stored id when the current routes disagree and neither gives a family. An in-memory group of ten decided runs over two such routes returns corp-a/sample despite the second route resolving to corp-b/sample. FR-2 requires null in this case. EV-149 does not combine conflicting current identities with an exact-route previous row.",
+    "F-C9 [Blocker] review-c: A review row can count with null required aggregates. harness/export-evidence.py:259-272,944-972 recomputes over numeric scores but enables the count when three live passes have recall and false claims. An in-memory complete route with three such passes and no score returns counted true, n 3, median null and worst null. FR-17 forbids a counted row with a null required aggregate."
+  ],
+  "nonblocking_findings": [
+    "F-C10 [Nit] review-c: plan.md:727,735-738 retains historical pre-correction missing-tasks pins. Lines 796-802 explain their replacement. The Green role log also uses status pass, lacks role and track, and has multiline fields instead of the Agent Result Block template. These record defects do not change the delivered rows."
+  ],
+  "evidence": [
+    "Contract applicability: test-strategy.md:45 marks Part A applicable. The exact phase diff adds harness/export-evidence.py and docs/assets/data/evidence.json and changes harness/cron-daily.sh. The exporter interface and its picker consumer are in scope. Part B routine execution is not in scope.",
+    "HEAD equals 0a0bcf95f596c3e9bde7c2bd9371830bc19dd435 before and after this audit. git status reports only the three previously recorded untracked paths.",
+    "F-C1 withdrawn: the current cost-order _support_evidence at lines 599-625 accepts revision 6. costorder.py:1592-1736 returns zero faults, 79 ok and 168 skip at the publication time with the checked-in cost-order.json configuration. Of 106 counted rows, 79 are ok, 16 skip by role and 11 skip by date. The 141 uncounted rows skip.",
+    "F-C1 cause list: 0 null-token faults, 0 unsupported review-role faults, 0 missing-tasks faults, 0 order faults, 0 suite-role faults and 0 date faults. Consumer-owned skips: 13 acceptance and 3 strategy rows; 11 outside the date window (4 build, 7 tests). The picker now accepts null tokens, outcome shapes and docs-and-ops. No bench-owned picker fault remains on the committed file.",
+    "FR-17 picker bench rules met: rows[58:62] all become counted false, with accepted/known/tasks 9/2/15, 14/46/43, 7/123/15 and 29/272/61. All four reasons are accepted, known and tasks out of order. All nine tests and record outcome rows still count. EV-145 passes.",
+    "F-C2 partial fix: FR-17 request path and normal envelopes met. DEFAULT_REQUESTS at exporter:240 and load_requests at :1323-1355 implement the default, bare list, optional version envelope, duplicate rejection and seam priority. EV-148 passes. The live request file and committed artifact each hold exactly the same 90 distinct ids. The artifact has 45 scheduled and 45 skipped answers. The default failed-read exception remains in F-C2.",
+    "F-C3 withdrawn: FR-17 withdrawn review passes met. exporter:939-969 excludes withdrawn passes from live metrics and the three-pass floor. EV-142 proves two live passes fail and three live passes pass, with the correct median, worst and date. EV-140 preserves the withdrawn mark.",
+    "F-C4 partial fix: FR-17 nested envelopes met for missing benchmark models, tracks envelope, a present suite object without models, review routes, producer and checker. EV-70 and EV-147 pass and preserve sentinel bytes. A null-valued present suite still bypasses validation. See F-C4.",
+    "F-C5 withdrawn: FR-2 and FR-15 now explicitly permit the provider merge for outcome rows only. The artifact has 41 outcome rows, and each providers list equals the sorted distinct route prefixes. The four multi-provider rows at indices 96, 98, 106 and 121 carry null canonical ids. EV-149 proves the permitted merge and separate batch and real-work.json provider rows. The current-catalog canonical rule is not fully met; see F-C8.",
+    "F-C6 withdrawn: FR-17 test helper met. harness/tests/meta/evidence-file.test.ts:203-225 sets scratch HOME, XDG_CONFIG_HOME, GIT_CONFIG_NOSYSTEM, GIT_CONFIG_GLOBAL and GIT_CONFIG_SYSTEM. EV-151 checks the scratch Git configuration origins.",
+    "F-C7 withdrawn: FR-17 retained items met. spec.md:195-199 explicitly accepts ignored untracked paths and the null review suite revision. exporter:346-355 implements the recorded untracked exception.",
+    "FR-17 arms met for the delivered artifact and EV-141. exporter:244-276,793-800,879-886,1211-1247 adds arms and recomputes the merged aggregates. A read-only check of every nonempty batch row finds no discrepancy between n, median or worst and the live runs. No batch suite row has a date different from the newest live date. Review passes have no arm in EV-141.",
+    "FR-17 required fields not fully met. EV-143 and EV-144 cover each named missing-field table row. The null aggregate prohibition fails for a score-less review pass group; see F-C9.",
+    "FR-17 identity restore met for matching key and exact route list, including the cross-effort identity lookup. exporter:595-621,1591-1618 checks both. EV-146, EV-10 and EV-53 pass. A current catalog conflict can still be replaced with a stored id on an outcome row; see F-C8.",
+    "FR-17 revision and acceptance facts met for the delivered file: schema bench-evidence/1, revision 6, 247 rows, 106 counted. The live aggregate checks find zero n mismatches. The role totals in plan.md:827-840 match the independent read-only count.",
+    "Revision 5 comparison: git show 4231ddb:docs/assets/data/evidence.json and the committed revision 6 file have the same 247 rows, in order. No model identity changes. The suite and ratings lists stay equal. Of 94 changed rows, 49 change arms or aggregates, 4 change count state and 41 gain providers. Two outcome rows also gain live data. 153 rows stay identical. Requests rise from 0 to 90.",
+    "FR-17 no model or network met. exporter imports only standard library modules, with no network module. EV-111 and EV-150 pass. The request source is a local read. The optional real-work.ts source imports only local standard Node modules.",
+    "Wiring: exporter:283-312,1860-1914 implements the input flag, environment and default precedence. It reads sources before publication. exporter:2047-2086 handles controlled failure, no content change and atomic same-directory os.replace. EV-8, EV-9, EV-10, EV-70 and EV-147 pass.",
+    "Determinism: two in-memory build_document calls over committed fixture inputs and the same previous revision produce 51 rows. Their serialized documents match byte for byte after removal of published_at. Both clocks are on the same day. No file is written. EV-9 proves no revision on metadata-only change.",
+    "Database reads: exporter:1463-1499,1555-1589 opens both SQLite databases with mode=ro and closes them. The outcomes query reads only the five permitted columns. EV-43c, EV-43d and EV-129 pass.",
+    "Stderr tally: exporter:1631-1659,1945-1949 counts decided exclusions by first reason. green-p1g-export.log reports route_shape=1045 left_pick=1 ran_on_differs=0 role_no_row=1323. EV-125 and EV-132 pass.",
+    "Test isolation: evidence-file.test.ts:230-310 builds a scratch repository and copies fixture inputs. Lines 312-344 pass the scratch HOME to the exporter. EV-G5 proves fixture and live evidence bytes stay unchanged. EV-90 and EV-G5 are the permitted reads of the committed artifact.",
+    "Leak check: cron-daily.sh PUBLISH_ALLOW includes docs/assets/data/evidence.json. The candidate scan at :456-488 rejects leaks before push. leak-check.ts:192-247 checks JSON keys, private paths and seeded lines, including all docs files. Green records exit 0 on the staged revision 6 file in plan.md:778 and green-9c89a31.log. EV-81 and EV-82 pass. An independent grep of the committed artifact finds no forbidden key or absolute local path. I did not rerun the private seeded-line scan.",
+    "Gate membership: harness/package.json:10 includes tests/meta/evidence-file.test.ts in test:meta:logic. Both committed green-p1g-meta-logic logs record 109 passing exporter tests (lines 622 and 600). Each has 1321 passed and one accepted go_catalog RA-24 failure. The schedule gate is separate and its log records 286 passed, 19 accepted failures. No schedule test file changed for this track.",
+    "Commit record: git show confirms e38d10d and 66a046f change the exporter; 9c89a31 changes only the revision 6 artifact. plan.md:763-769 and green-9c89a31.log record the separate-commit deviation. The artifact bench_commit is the explicitly specified 45e12a1 base, consistent with plan.md:770-775. The Red retries 237072b and 4059a4a appear in git log. Task 1.36 gate counts match the committed logs."
+  ],
+  "commands": [
+    "git log -1 --format=%H; git status --short",
+    "git diff --name-only 3cbbe5a0f8d5600ec99c8687f32a5aeb9d252fee 0a0bcf9",
+    "git log --format='%h %s' b9907f1..0a0bcf9; git show --stat --oneline 9c89a31; git show --stat --oneline 66a046f; git show --stat --oneline e38d10d",
+    "TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && BENCH_META=1 npx vitest run tests/meta/evidence-file.test.ts --maxWorkers=1\" (109 passed)",
+    "python3 -I -c (read-only AST execution of current picker _support_evidence and _row_state on committed revision 6 with the checked-in configuration; zero faults)",
+    "git show 4231ddb:docs/assets/data/evidence.json | python3 -I -c (read-only revision comparison)",
+    "python3 -I -c (read-only live artifact metrics, requests parity and provider list checks)",
+    "python3 -I -c (in-memory fixture build_document determinism; same bytes apart from published_at)",
+    "python3 -I -c (in-memory exporter contract checks for conflicting catalog IDs, null suites, missing scores and a default path that is a directory)",
+    "rg and grep (gate membership, committed logs, leak check and public artifact scan)"
+  ],
+  "changed_files": [
+    "measure/runs/bench_evidence_20261207/review-c-0a0bcf9.json",
+    "measure/runs/bench_evidence_20261207/review-c-0a0bcf9.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "retry_implementation",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis": "correctness", "score": 3, "evidence": "The current picker reports zero faults, but build_outcomes_rows at exporter:1697-1718 can assign a conflicting canonical id."},
+    {"axis": "test_meaning", "score": 4, "evidence": "All 109 tests pass, but EV-149 does not check a previous stored id when the current catalog disagrees."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "git show confirms the recorded separate exporter and artifact commits implement FR-17."},
+    {"axis": "evidence_quality", "score": 5, "evidence": "The 109-case gate, the read-only picker check and direct exporter function checks support the result."}
+  ]
+}

@@ -1,0 +1,49 @@
+Review B re-review (security and data handling) for bench_evidence_20261207, Part A fix round 1.
+Audited HEAD 0a0bcf95f596c3e9bde7c2bd9371830bc19dd435 (short 0a0bcf9); working tree matches.
+Phase baseline 3cbbe5a0f8d5600ec99c8687f32a5aeb9d252fee; role base 0a0bcf9.
+
+Scope: re-check round-1 findings F1 (FR-6 unanswered requests), F2 (request
+envelope mismatch), F3 (review suite revision null nit); recompute outcome
+rows from the live databases read-only; privacy grep; the 4 build order-rule
+rows; coverage FR-5; regression against revision 5 (4231ddb); A2 and A6 checks.
+
+Result: PASS. F1, F2 and F3 are withdrawn with evidence in the result JSON.
+No blocking finding. One Nit (F4): has_batch_path counts historical
+opencode-go routes as a batch path, which can overstate schedulability for
+18 scheduled answers; picker-owned; no false row is published.
+
+Key numbers:
+- Live file revision 6, published_at 2026-12-07T16:58:46Z, 247 rows, 6 suites.
+- Requests: 90 answers for 90 current requests, unique ids; 45 scheduled
+  (date 2026-12-08) and 45 skipped; zero scored, which is correct because no
+  row can hold an evidence_date newer than the 2026-12-07 requested_at dates.
+- Request file mtime 2026-12-07T16:49:33Z predates the export.
+- Outcome rows: 41 of 41 recompute exactly through the production builder
+  from outcomes.sqlite + cost-order.sqlite, both opened mode=ro. Live tally
+  1045/1/0/1326 vs the Green record 1045/1/0/1323 (post-export drift).
+- The only compare delta is gpt-6.2-sol runs_checked/unchecked (post-export
+  run_check updates) and one new group (tinsel-alpha-free default tests)
+  crossing 10 decided through run 9009 at 2026-12-07T17:18:04Z, after export.
+- 4 build rows carry counted:false with 'accepted, known and tasks out of
+  order'; 11 mixed-effort rows, 1 outside-value-set row and 3 outside-set
+  review rows are unchanged. Coverage: 28 routed keys x 6 role types, no gap.
+- Privacy: no /home/, session_id, task_tag, directory, ended_at, plan, notes,
+  ra-quota, PM override or unknown text in the live file; the exporter reads
+  only id, started_at, role, route, result from runs.
+- Regression vs 4231ddb: 247 = 247 rows, no rows added or removed, changes
+  limited to the FR-17 set (providers, arms, the 4 order rows, two live-data
+  rows, one evidence_date).
+- Gate: tests/meta/evidence-file.test.ts 109 passed, 0 failed on HEAD 0a0bcf9.
+
+MEASURE_AGENT_RESULT
+role: review-b
+status: complete
+track: bench_evidence_20261207
+phase: Phase 1: Evidence file version 1 (Part A, due 2026-12-09)
+commits: none (audit-only; HEAD 0a0bcf9 audited)
+tests_run: BENCH_META=1 npx vitest run tests/meta/evidence-file.test.ts --maxWorkers=1 via heavy-run.sh -> 109 passed, 0 failed
+files_changed: measure/runs/bench_evidence_20261207/review-b-0a0bcf9.json; measure/runs/bench_evidence_20261207/review-b-0a0bcf9.log
+plan_updates: none
+known_failures: none for this track; go_catalog RA-24 and 19 schedule reds remain known unrelated reds (recorded in plan task 1.36)
+handoff: F1 and F2 are fixed and withdrawn; F3 stays an accepted risk per spec. Verdict pass, one Nit (F4) on scheduled answers resting on historical opencode-go routes; picker-owned, no action needed for part A publication. Live drift note: one outcome group (tinsel-alpha-free default tests) crossed the 10-decided threshold after the export and will enter the next revision.
+END_MEASURE_AGENT_RESULT

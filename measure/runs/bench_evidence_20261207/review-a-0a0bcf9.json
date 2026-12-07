@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "role": "review-a",
+  "track": "bench_evidence_20261207",
+  "phase": "Phase 1: Evidence file version 1 (Part A, due 2026-12-09)",
+  "baseline_sha": "3cbbe5a0f8d5600ec99c8687f32a5aeb9d252fee",
+  "audited_head_sha": "0a0bcf95f596c3e9bde7c2bd9371830bc19dd435",
+  "status": "fail",
+  "summary": "Revision 6 corrects the five original reproductions. All 247 live rows pass the identity and aggregate checks. Two defects in the remediation can publish a false count decision or a stale canonical identity on a later export.",
+  "blocking_findings": [
+    "F6 [Blocker] review-a: harness/export-evidence.py:1239-1246 propagates the reason `all runs withdrawn` from one arm to a merged row with live runs. In tracks-two-arms.json, mark tt-b-kimi-r1 withdrawn in the previous row and rebuild. The result is counted false, reason `all runs withdrawn`, n=1, worst=98.5, median=98.5 and date 2026-12-02. The one live arm meets the FR-2 count rule. FR-3 and FR-17 exclude withdrawn runs, not the other arm. EV-141 tests both live arms but not this case. Preserve source validation defects, but derive withdrawal eligibility from the merged live runs.",
+    "F7 [Blocker] review-a: harness/export-evidence.py:1697-1718 restores a stored canonical id when the current catalog resolves the two outcome routes to different ids and supplies no family. Ten decided review runs across provider-a/same#high and provider-b/same#high first resolve to old/id. A later catalog resolves them to new/a and new/b. With the same previous routes, the exporter publishes old/id, counted true. Without the previous row it correctly publishes null. FR-2 requires null when the current canonical ids differ. EV-149 tests a conflict without a stored canonical id. Do not restore a stored id over a current catalog conflict."
+  ],
+  "nonblocking_findings": [
+    "F8 [Nit] review-a: plan.md:830-833 reports 27 review rows and 49 total rows with a real effort. The named set has 24 review rows and 46 total rows. The other three hold max or thinking. Also, plan.md:852-856 describes four order failures. Nine build real-work rows fail the order; four were counted before revision 6. The other five already had count reasons. The file makes the correct count decisions. Clarify the two report counts."
+  ],
+  "evidence": [
+    "HEAD matched 0a0bcf95f596c3e9bde7c2bd9371830bc19dd435 before and after the tests. Role base equals audited HEAD. The live evidence bytes equal the committed blob.",
+    "F1 partly closed: tracks-two-arms.json now gives one kimi-fr17 tests row with n=2, worst=0, median=49.25, date 2026-12-04 and arms a,b. All 49 live build and track rows have correct n, worst, median, evidence_date and arm values. F6 is a new defect in the merge fix.",
+    "F2 closed by the PM decision and FR-2 edit: all 41 outcome rows carry the exact sorted providers list. Rows 96, 98, 106 and 121 retain null canonical ids and list each source provider. Row 98 retains three providers. All groups have at least 10 decided runs. F7 is a new defect in the canonical conflict fix.",
+    "F3 closed: review_rows with previous-rev4.json and three eligible passes gives n=2, counted false and reason `fewer than 3 counted passes`. The withdrawn pass remains in runs. The other two scores 10 and 30 give worst 10 and median 20. EV-142 also proves that the newest withdrawn date leaves the row date and that four passes minus one still qualify.",
+    "F4 closed: removing either repeats.median or repeats.worst from the benchmark and track fixtures gives counted false and the exact missing-field reason. EV-143 and EV-144 pass the required-field cases.",
+    "F5 closed: apply_stored_identity gives null canonical_id and family for provider-b/same#high with only provider-a/same#high in the previous file. The same-route control restores provider-a/canonical and Family A. EV-146 passes.",
+    "Live revision 6: 247 rows, 171 batch, 76 real_work, 106 counted, 132 dated. There are 247 unique full identity tuples in both revisions 5 and 6. No identity was added or removed. All counted rows have null reasons. All uncounted rows have reasons.",
+    "Every live build and track row matches its source run ids, scores and UTC session dates. Counts by suite (rows/runs): build 12/28, bugfix 9/18, tests 16/24, change 9/17, docs-and-ops 3/6. The eight review rows match their source passes, with six counted rows and 18 counted-row passes (17 provisional, one complete). One incomplete route holds one provisional pass. No live batch run is withdrawn.",
+    "No live cross-suite average, test score in a build row, duplicate run id inside a row, or superseded identity remains. The 35 real-work.json rows match the current source builder fields apart from the identity metadata check. All nine tests and record outcome rows are counted. All 41 outcome rows satisfy pass+fail=decided=runs_checked+runs_unchecked and the rounded pass rate. Three outside-set outcome efforts stay uncounted.",
+    "Revision 5 to 6 comparison by exact identity: 153 rows unchanged. Rows 0-11,21,24,28,30-32,34,36,41 change only runs (arm field); 12-19,37-40,42-47 change n and runs; 20,22,23,25,26,29,33,35,48 change n, runs, worst and median; 27 also changes evidence_date. All 49 are FR-17 arm changes. Row 22 now has 0 and 98.5, with n=2, worst=0 and median=49.25.",
+    "Rows 58-61 change counted and reason only, from counted true to false for the order rule. Rows 92-132 add providers. Row 115 changes checked/unchecked from 11/255 to 12/254. Row 122 changes decided 630 to 631, pass 310 to 311, pass_rate 0.4921 to 0.4929, checked/unchecked 1/629 to 0/631. These changes match plan 1.35. No other row field changes. The 49 build/track run lists equal their previous lists after removal of arm. Top-level metadata and requests change; suite hashes, schema, ratings and filter key stay equal.",
+    "All six suite hashes match the current input slices. Review suite revision null remains an accepted risk. The ratings list is empty. The 90 request ids equal the current request file ids; 45 scheduled and 45 skipped, zero scored.",
+    "Plan task 1.34: committed Red log reports 13 failed and 96 passed. Task 1.36: committed gate logs report 109 passed, 1321 passed and one known Go failure on both meta runs, and 286 passed with 19 known schedule failures. The current targeted run returns exit 0 and 109 passed. The plan does not claim all gates passed. A3 counts use labeled integers.",
+    "A4: phase base lacks the delivered file; red-evidence-file.log:276 and :1531 show EV-90 fails on that missing-file case. EV-90 still asserts file existence at test line 1951; EV-G6 rejects ten bad copies. No new fixture file was written by this audit.",
+    "The exact phase diff also contains a separate go_catalog change and registry updates. The bench source is Python; no changed TypeScript exported symbol belongs to this track. The cron-daily.sh change is one allow-list line. No graph.db exists at the root or harness. The read-only scope excludes a graph build. build-graph checkpoint: no-report-warranted."
+  ],
+  "commands": [
+    "git log -1 --format=%H; git status --short; git diff --stat 3cbbe5a0f8d5600ec99c8687f32a5aeb9d252fee..0a0bcf95f596c3e9bde7c2bd9371830bc19dd435",
+    "git diff b9907f1..0a0bcf9 -- harness/export-evidence.py; git diff 3cbbe5a..0a0bcf9 -- harness/cron-daily.sh harness/go-catalog.ts measure/tracks.md",
+    "python3 -I read-only identity comparison of git show 4231ddb:docs/assets/data/evidence.json and the live revision 6: 247 identities each, 94 changed rows, 153 unchanged; all aggregate assertions passed",
+    "python3 -I read-only source comparisons: all 49 build/track rows match run ids, scores and session dates; eight review rows match source; all outcome invariants pass; five suite hashes match",
+    "python3 -I runpy.run_path: tracks_rows and merge_row_groups with tracks-two-arms.json, then with prior tt-b-kimi-r1 withdrawn (F6)",
+    "python3 -I runpy.run_path: review_rows with previous-rev4.json and three passes; benchmark_rows and tracks_rows with each missing aggregate; apply_stored_identity with different-provider and same-provider controls",
+    "python3 -I runpy.run_path: build_outcomes_rows with ten decided runs on two providers, old catalog shared canonical id, new catalog conflicting ids and no family, with and without previous rows (F7)",
+    "TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && BENCH_META=1 npx vitest run tests/meta/evidence-file.test.ts --maxWorkers=1\" : 109 passed, exit 0",
+    "rg -n labeled Red and Green gate summaries and failure cases; git show 3cbbe5a0f8d5600ec99c8687f32a5aeb9d252fee:docs/assets/data/evidence.json (missing)"
+  ],
+  "changed_files": [
+    "harness/export-evidence.py",
+    "docs/assets/data/evidence.json",
+    "harness/tests/meta/evidence-file.test.ts",
+    "harness/tests/meta/fixtures/evidence/",
+    "harness/cron-daily.sh",
+    "measure/tracks/bench_evidence_20261207/spec.md",
+    "measure/tracks/bench_evidence_20261207/plan.md",
+    "measure/runs/bench_evidence_20261207/",
+    "measure/tracks.md"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "retry_implementation",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis": "correctness", "score": 3, "evidence": "All 49 live build and track aggregates match their sources, but the F6 fixture gives a false withdrawal decision."},
+    {"axis": "test_meaning", "score": 4, "evidence": "The 109-case gate passes, but EV-141 and EV-149 omit the F6 and F7 input cases."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "The remediation code diff changes only the Python exporter; the publication diff changes only the FR-17 fields and current outcome data."},
+    {"axis": "evidence_quality", "score": 4, "evidence": "Plan 1.35 row changes and 1.36 gate counts match the data and logs, but the named effort count includes three outside-set rows."}
+  ]
+}
