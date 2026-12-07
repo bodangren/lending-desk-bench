@@ -937,7 +937,7 @@ Finding dispositions:
 - C-F10 [Nit] review-c: FIX (record; the Phase 1g clarification
   above records the log defect, and task 1.40 supersedes it).
 
-- [~] 1.37 Red: Extend `harness/tests/meta/evidence-file.test.ts`
+- [x] 1.37 `037c0cb` Red: Extend `harness/tests/meta/evidence-file.test.ts`
   with the FR-19 cases and fixtures. Owner role: mid-red.
   The merged-row case marks `tt-b-kimi-r1` withdrawn.
   The case uses `tracks-two-arms.json` as its base.
@@ -964,10 +964,31 @@ Finding dispositions:
   Each row gets `counted` false in that case.
   The reason reads `pass <n> missing score`.
   No counted row carries a null required aggregate.
-- [ ] 1.38 Red: Run the gate test file through `heavy-run.sh`, one file at a time. Save the
+  Evidence: 037c0cbebcd2721d04c9c3f02e8c31be86408608 (test file and
+  fixtures). New cases are EV-152 to EV-157. EV-152 pins merged
+  withdrawal eligibility from the merged live runs. EV-153 pins
+  the stored canonical id rule with its two controls. EV-154
+  pins a directory or socket at a request path. EV-155 pins a
+  present null or non-object suite. EV-156 pins the missing
+  score reason and the numeric aggregate rule. EV-157 pins
+  revision 7 over previous revision 6. The fixture
+  `previous-rev6.json` holds revision 6 with the withdrawn
+  `tt-b-kimi-r1` mark. The JSON fixture count label is now 80.
+  Changed cases: none. EV-141, EV-146, EV-147, EV-148, EV-149
+  and EV-150 keep their pins. EV-150 stays revision 6 over
+  revision 5. EV-157 adds revision 7 over revision 6.
+- [~] 1.38 Red: Run the gate test file (stays `[~]` until Green starts) through `heavy-run.sh`, one file at a time. Save the
   logs under `measure/runs/bench_evidence_20261207/`. Record the
   exit code and the failing case names in this task. Owner
   role: mid-red.
+  Evidence: 037c0cbebcd2721d04c9c3f02e8c31be86408608. Red exit
+  code: 1. The summary is 6 failed, 109 passed, 115 total.
+  The failing cases are EV-152 to EV-157. EV-152 and EV-157
+  fail on a counted value. EV-153 fails on the stored
+  canonical id. EV-154 and EV-155 fail on exit code 0.
+  EV-156 fails on a counted value. No case fails on a
+  fixture fault or a syntax fault.
+  Log: measure/runs/bench_evidence_20261207/red-p1h-evidence-file.log.
 - [ ] 1.39 Green: Implement FR-19 in `harness/export-evidence.py`.
   Publish revision 7 from a clean detached worktree of the Green
   base. Use an explicit `--bench-commit` flag.
