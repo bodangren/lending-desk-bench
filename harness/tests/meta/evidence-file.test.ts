@@ -2233,9 +2233,9 @@ describe("EV-100 to EV-118 FR-13 run date and FR-14 run effort", () => {
     });
   });
 
-  // EV-103 falsified by: a withdrawn run date or effort becoming the row evidence.
-  it("EV-103 a withdrawn run is ignored for row evidence_date and row effort", async () => {
-    await check("EV-103 withdrawn run ignored", () => {
+  // EV-103 falsified by: a withdrawn run date becoming the row evidence_date, or its record effort ignored for row effort.
+  it("EV-103 a withdrawn run is ignored for row evidence_date; its record effort still gives the row effort", async () => {
+    await check("EV-103 withdrawn run date and record effort", () => {
       const scratch = makeScratch();
       const { doc } = runFr13(scratch, ["--previous", previousArg()], "evidence-fr13-withdrawn.json");
       const gamma = findRows(
@@ -2259,7 +2259,7 @@ describe("EV-100 to EV-118 FR-13 run date and FR-14 run effort", () => {
       expect(wdRun.state).toBe("withdrawn");
       expect(wdRun.date).toBe("2026-12-06");
       expect(wdRow.evidence_date ?? null).toBeNull();
-      expect(wdRow.effort).toBe("high");
+      expect(wdRow.effort, "EV-103 the withdrawn run record gives low; the record wins over the #high suffix").toBe("low");
       expect(wdRow.counted).toBe(false);
     });
   });
@@ -5084,7 +5084,7 @@ describe("EV-158 to EV-169 FR-20 and FR-21 revision 8 and 9 fix rounds", () => {
           ...fixture.models,
           mk("fr20-bt-total", (m) => { m.score.total = FR20_NAN; }),
           mk("fr20-bt-usage", (m) => { m.usage.input = FR20_INF; }),
-          mk("fr20-bt-runscore", (m) => { m.repeats.totals = [FR20_NAN]; }),
+          mk("fr20-bt-runscore", (m) => { m.repeats.runs = ["a-alpha1-r1"]; m.repeats.n = 1; m.repeats.totals = [FR20_NAN]; }),
           mk("fr20-bt-n", (m) => { m.repeats.n = FR20_NAN; }),
           mk("fr20-bt-median", (m) => { m.repeats.median = FR20_INF; }),
           mk("fr20-bt-worst", (m) => { m.repeats.worst = FR20_NAN; }),
@@ -5130,7 +5130,7 @@ describe("EV-158 to EV-169 FR-20 and FR-21 revision 8 and 9 fix rounds", () => {
         fixture.tracks.bugfix.models = [
           ...fixture.tracks.bugfix.models,
           mk("fr20-tt-total", (m) => { m.total = FR20_NAN; }),
-          mk("fr20-tt-runscore", (m) => { m.repeats.totals = [FR20_INF]; }),
+          mk("fr20-tt-runscore", (m) => { m.repeats.runs = ["bf-1"]; m.repeats.n = 1; m.repeats.totals = [FR20_INF]; }),
           mk("fr20-tt-n", (m) => { m.repeats.n = FR20_INF; }),
           mk("fr20-tt-median", (m) => { m.repeats.median = FR20_NAN; }),
           mk("fr20-tt-worst", (m) => { m.repeats.worst = FR20_INF; }),
