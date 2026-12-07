@@ -136,10 +136,11 @@ test folders, fixtures, and `measure/`.
   JSON, missing envelope key) publishes nothing; a missing catalog file is
   allowed and yields null (or stored) identity, with a catalog fixture at
   `harness/tests/meta/fixtures/evidence/catalog.json`. Owner role: mid-red. Evidence: b0c0aaae8c22b11d1b063838d0e2656b4ed22398 (real-work, coverage, request and read-failure cases).
-- [~] 1.5 Red: Run the gate test file (stays [~] until Green starts) through `heavy-run.sh`, one file at
+- [x] 1.5 Red: Run the gate test file (stays [~] until Green starts) through `heavy-run.sh`, one file at
   a time. Save the logs at `measure/runs/bench_evidence_20261207/`. Record
   the exit code and the failing case names in this task. Owner role:
-  mid-red. Evidence: b0c0aaae8c22b11d1b063838d0e2656b4ed22398. Red exit code: 1. Failing families: EV-1 to EV-11, EV-20 to EV-26, EV-30 to EV-35, EV-40 to EV-44 (EV-43a to EV-43g), EV-50 to EV-53, EV-60 to EV-66, EV-70, EV-80, EV-81, EV-82, EV-90. Log: measure/runs/bench_evidence_20261207/red-evidence-file.log.
+  mid-red. Evidence: b0c0aaae8c22b11d1b063838d0e2656b4ed22398. Red exit code: 1. Failing families: EV-1 to EV-11, EV-20 to EV-26, EV-30 to EV-35, EV-40 to EV-44 (EV-43a to EV-43g), EV-50 to EV-53, EV-60 to EV-66, EV-70, EV-80, EV-81, EV-82, EV-90. Log: measure/runs/bench_evidence_20261207/red-evidence-file.log. Green rerun at 24b9786: 51 failed | 7 passed (guards EV-G1 to EV-G7 pass), log measure/runs/bench_evidence_20261207/green-red-rerun.json.
+- [~] 1.6 Green: Write `harness/export-evidence.py` (Python 3 standard
 - [ ] 1.6 Green: Write `harness/export-evidence.py` (Python 3 standard
   library only) with the FR-12 interface (flags, env seams, `--clock`,
   `--bench-commit`, exit codes 0/1/2/3). It reads
