@@ -878,7 +878,7 @@ Escalations:
     high review; hy4-flash-free high review). Each has canonical_id
     null, because the routes do not resolve to one id.
 
-## Phase 1f: Evidence file revision 10 (tests repeats)
+## Phase 1f: Evidence file revision 11 (tests repeats)
 
 - [ ] 1.32 Write FR-18 after revision 6 publishes. Orchestrator
   decision 2026-12-08 (default; the PM can reverse it). Scope:
@@ -1575,14 +1575,34 @@ Tasks 1.10 to 1.14 re-run on the HEAD after task 1.48, not to
 9255df7. Task 1.7p pushes the last revision (revision 10 if step 3
 in Phase 1f runs, else revision 9).
 
-- [ ] 1.10 Review A. Check the file shape, row identity, the count rule,
+### Part A review result (2026-12-08)
+
+- Reviews A, B and C at `a308268` FAILED with escalate_human on the
+  findings above.
+- Review A records `retry_implementation` in its JSON file.
+- Reviews B and C both reproduced the usage-token defect.
+- The open findings are A-F6, A-F10 with C-F12, B-F-B1 with C-F15, and
+  B-F-B2.
+- The findings are dispositioned as accepted risks and tech debt. No
+  sixth round starts.
+- The adversarial pass and phase acceptance continue on `a308268`.
+- The tests-repeats revision moves to 11.
+- Tasks 1.13, 1.14, 1.7p and 1.15 stay open.
+
+- [x] 1.10 Review A. Check the file shape, row identity, the count rule,
   and the batch rows against spec FR-1 to FR-3. Owner role: review-a.
-- [ ] 1.11 Review B. Check real-work rows, coverage, requests, and ratings
+  `2a567ea` review failed, risks accepted by orchestrator default
+  2026-12-08, PM may reverse.
+- [x] 1.11 Review B. Check real-work rows, coverage, requests, and ratings
   against spec FR-4 to FR-8 and FR-12. Owner role: review-b.
-- [ ] 1.12 Review C. Check the exporter wiring: sources read, atomic
+  `2a567ea` review failed, risks accepted by orchestrator default
+  2026-12-08, PM may reverse.
+- [x] 1.12 Review C. Check the exporter wiring: sources read, atomic
   publication, no live file and no network in tests, and the `npm run
   test:meta:logic` and schedule-tests gate membership of each added or
   changed test file. Owner role: review-c.
+  `2a567ea` review failed, risks accepted by orchestrator default
+  2026-12-08, PM may reverse.
 - [ ] 1.13 Adversarial. Try to make the file look complete while it hides a
   gap: a merged identity, a carried stale score, a filled gap from a nearby
   model, an averaged cross-suite row, a test-writing score published as
@@ -1599,6 +1619,9 @@ in Phase 1f runs, else revision 9).
   and the "facts changed" list (evidence file live, schema, revision, row
   counts by area and role type). Send before the 2026-12-09 due date. Owner
   role: jr-green.
+- [ ] 1.49 Hardening revision 10 after Part A publication: fix the
+  tech-debt items of Part A round 5 (table-driven, one round, owner
+  jr-green).
 
 ## Phase 2: Standing routine (Part B, due 2026-12-11)
 

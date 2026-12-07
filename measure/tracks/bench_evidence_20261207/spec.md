@@ -213,6 +213,26 @@ The spec fixes each one before its own review.
   stay barred.
 - **F34:** AGENTS.md keeps no routine pointer, and the part C date is
   sent only at closeout.
+- **A-F6:** Risk: the exporter route suffix fallback counts a `#default`
+  suffix as an effort source. FR-14 and FR-21 require a named effort or
+  a confirmed giving record. accepted by the orchestrator default
+  2026-12-08 under the Round limit; no live row is affected; a
+  hardening revision follows the Part A publication.
+- **A-F10 and C-F12:** Risk: the exporter breaks the FR-21 first-defect
+  rule and the null derived rule on missing numeric inputs. A missing
+  `accepted` value publishes a false zero value. accepted by the
+  orchestrator default 2026-12-08 under the Round limit; no live row is
+  affected; a hardening revision follows the Part A publication.
+- **B-F-B1 and C-F15:** Risk: `benchmark_defect` and `map_usage` accept a
+  null, string or boolean usage token. The row publishes counted true
+  with the invalid token value. accepted by the orchestrator default
+  2026-12-08 under the Round limit; no live row is affected; a
+  hardening revision follows the Part A publication.
+- **B-F-B2:** Risk: committed `measure/runs` logs hold the operator local
+  home path. The leak-check scope covers staged files and `docs/` only.
+  accepted by the orchestrator default 2026-12-08 under the Round limit;
+  no live row is affected; a hardening revision follows the Part A
+  publication.
 
 ## Functional Requirements — Part A (evidence file v1)
 
