@@ -188,6 +188,9 @@ The spec fixes each one before its own review.
 
 - Each item below is accepted with no fix this round: the review round
   limit is reached, by owner decision (orchestrator default).
+- The PM decision of 2026-12-08 04:45 ICT reverses that default.
+  The items marked FIXED below are fixed by FR-22.
+  They are no longer accepted risks.
 - **F8:** run-field sources (per-run dates, tokens, regrade marker,
   review suite revision) stay as written.
 - **F10:** the `scheduled` answer keeps the routine-date rule; no
@@ -218,16 +221,22 @@ The spec fixes each one before its own review.
   a confirmed giving record. accepted by the orchestrator default
   2026-12-08 under the Round limit; no live row is affected; a
   hardening revision follows the Part A publication.
+  FIXED by FR-22 S3 per the PM decision of 2026-12-08 04:45 ICT.
+  This item is no longer an accepted risk.
 - **A-F10 and C-F12:** Risk: the exporter breaks the FR-21 first-defect
   rule and the null derived rule on missing numeric inputs. A missing
   `accepted` value publishes a false zero value. accepted by the
   orchestrator default 2026-12-08 under the Round limit; no live row is
   affected; a hardening revision follows the Part A publication.
+  FIXED by FR-22 S1 and S2 per the PM decision of 2026-12-08 04:45 ICT.
+  This item is no longer an accepted risk.
 - **B-F-B1 and C-F15:** Risk: `benchmark_defect` and `map_usage` accept a
   null, string or boolean usage token. The row publishes counted true
   with the invalid token value. accepted by the orchestrator default
   2026-12-08 under the Round limit; no live row is affected; a
   hardening revision follows the Part A publication.
+  FIXED by FR-22 S1 and S2 per the PM decision of 2026-12-08 04:45 ICT.
+  This item is no longer an accepted risk.
 - **B-F-B2:** Risk: committed `measure/runs` logs hold the operator local
   home path. The leak-check scope covers staged files and `docs/` only.
   accepted by the orchestrator default 2026-12-08 under the Round limit;
@@ -240,6 +249,8 @@ The spec fixes each one before its own review.
   affected as of revision 9 (zero duplicate run ids in any live row and
   zero regraded runs live); the hardening revision follows the Part A
   publication; F1 is due before the go_catalog Phase 5 publication.
+  FIXED by FR-22 S4 per the PM decision of 2026-12-08 04:45 ICT.
+  This item is no longer an accepted risk.
 - **ADV-F2:** Risk: request matching compares only the last
   slash-delimited part of the model key. A counted `family-a/sibling`
   review answers a `family-b/sibling` request as scored. accepted by
@@ -248,6 +259,8 @@ The spec fixes each one before its own review.
   live requests; 39 scheduled and 38 skipped); the hardening revision
   follows the Part A publication; F1 is due before the go_catalog
   Phase 5 publication.
+  FIXED by FR-22 S5 per the PM decision of 2026-12-08 04:45 ICT.
+  This item is no longer an accepted risk.
 - **ADV-F3:** Risk: coverage keys on model key and role alone. A second
   canonical id under one key gets no row in any role. accepted by the
   orchestrator default 2026-12-08 under the Round limit; no live row is
@@ -255,6 +268,8 @@ The spec fixes each one before its own review.
   live key holds two distinct canonical ids); the hardening revision
   follows the Part A publication; F1 is due before the go_catalog
   Phase 5 publication.
+  FIXED by FR-22 S6 per the PM decision of 2026-12-08 04:45 ICT.
+  This item is no longer an accepted risk.
 - **ADV-F4:** Risk: a legacy real-work row and a decided outcome row on
   one identity merge. Ten decided runs disappear from the published
   document. accepted by the orchestrator default 2026-12-08 under the
@@ -262,6 +277,8 @@ The spec fixes each one before its own review.
   identity overlaps an outcome identity; live legacy rows map to build
   and acceptance only); the hardening revision follows the Part A
   publication; F1 is due before the go_catalog Phase 5 publication.
+  FIXED by FR-22 S7 per the PM decision of 2026-12-08 04:45 ICT.
+  This item is no longer an accepted risk.
 - **ADV-F5:** Risk: the evidence date uses the literal date prefix of
   `started_at`. A timestamp with an offset gives a non-UTC date.
   accepted by the orchestrator default 2026-12-08 under the Round limit;
@@ -269,6 +286,8 @@ The spec fixes each one before its own review.
   `started_at` values carry a non-Z offset); the hardening revision
   follows the Part A publication; F1 is due before the go_catalog
   Phase 5 publication.
+  FIXED by FR-22 S8 per the PM decision of 2026-12-08 04:45 ICT.
+  This item is no longer an accepted risk.
 
 ## Functional Requirements — Part A (evidence file v1)
 
@@ -1819,6 +1838,443 @@ The spec fixes each one before its own review.
   Green reports requests by state.
 - **No model, no network.** Part A still runs no model and
   makes no network call.
+
+### FR-22 — Revision 10: Part A hardening round (open findings at a308268 and 3c66bc9)
+
+- **Authority.** The PM decision of 2026-12-08 04:45 ICT reads:
+  "Do not accept the FR-20 edge cases as risks; fix them in the card,
+  as you did. Continue as planned: the adversarial pass, then phase
+  acceptance, then the push of main."
+  This requirement reverses the orchestrator default of 2026-12-08.
+  The default recorded the findings as accepted risks.
+  FR-22 fixes the findings before phase acceptance and the push.
+- **Number used.** FR-22 is the next free number after FR-21.
+  FR-18 stays reserved for the tests-repeats requirement.
+  This requirement publishes revision 10.
+  The tests-repeats revision moves to 11.
+  That move supersedes the FR-21 revision sentence.
+- **Findings fixed.** Review A holds F6 and F10 at `a308268`.
+  Review B holds F-B1 at `a308268`.
+  Review C holds F-C12 and F-C15 at `a308268`.
+  Adversarial testing holds F1 to F5 at `3c66bc9`.
+  FR-22 fixes each finding in S1 to S8 below.
+  B-F-B2 stays an accepted risk and open tech debt.
+  F-C14 stays open tech debt.
+  The raw `run_id` path-join nit stays open tech debt.
+- **Table rule.** Each sub-requirement S1 to S8 holds a complete table.
+  Each table cell holds an expected value.
+  Red generates the test for a cell by looping over the table rows.
+  A cell with no expected value blocks Red.
+  Each table states its premise in the text before the table.
+  A premise row assumes all other count rules pass.
+  A premise row assumes no field defect outside the cells it names.
+
+- **S1 usage tokens (B-F-B1, C-F15, A-F10a).** The benchmark source
+  holds four usage fields.
+  The fields are `input`, `output`, `cacheRead` and `cacheWrite`.
+  The published tokens are `input`, `output`, `cache_read` and
+  `cache_write`.
+  The table applies to each source field independently.
+  A valid token publishes its source integer value.
+  A defective token publishes null.
+  A defect gives `counted: false` when other rules pass.
+  The reason comes from the first defect in S2 field order.
+  The text `1e309` reads as Infinity in Python.
+  A boolean is a wrong type, never an integer.
+
+  | Value kind for one usage field | Published token for that field | Reason when that field is the first defect | counted effect |
+  | --- | --- | --- | --- |
+  | Finite integer, for example `12` | `12` | no defect from that field | no change from that field |
+  | Zero, value `0` | `0` | no defect from that field | no change from that field |
+  | Negative integer, for example `-1` | null | `invalid usage` | false |
+  | Finite float, for example `1.5` or `12.0` | null | `invalid usage` | false |
+  | Null | null | `missing usage` | false |
+  | String, for example `"12"` | null | `missing usage` | false |
+  | Boolean, `true` or `false` | null | `missing usage` | false |
+  | NaN | null | `non-finite usage.<field>` | false |
+  | Infinity, also the text `1e309` | null | `non-finite usage.<field>` | false |
+  | Missing key in the `usage` object | null | `missing usage` | false |
+
+  The next table fixes combinations of defective usage fields.
+  `<field>` holds the source field name of the first defect.
+  The valid tokens in the token block keep their source values.
+  A defective token in the block publishes null.
+
+  | Defective usage fields, in field order | Reason | counted |
+  | --- | --- | --- |
+  | `input` null; `output` NaN | `missing usage` | false |
+  | `input` NaN; `output` null | `non-finite usage.input` | false |
+  | `input` `-1`; `output` null | `invalid usage` | false |
+  | `input` valid; `output` string; `cacheRead` Infinity | `missing usage` | false |
+  | `input` valid; `output` valid; `cacheRead` `-2`; `cacheWrite` missing | `invalid usage` | false |
+  | `usage` missing, null or not an object | `missing usage`; whole `tokens` block null | false |
+
+- **S2 first-defect order and derived nulls (A-F10b, C-F12).**
+  The exporter checks fields in the fixed order of the next tables.
+  The first defect in that order names the reason.
+  A later defect never replaces the first-defect reason.
+  A later defect still nulls its published value.
+  Missing means the key is absent.
+  Null means the JSON value `null`.
+  Wrong type means a value of a type the field does not allow.
+  A count field allows an integer only.
+  A boolean is a wrong type for a count field.
+  A finite float is a wrong type for a count field.
+  A rate field allows a finite integer or a finite float.
+  A defect in a required field gives `counted: false`.
+  Run scores hold one exception in the batch tables below.
+  A derived field holds null when an input holds a defect.
+  A derived field never holds 0 from a defective input.
+  A direct field holds null when its value holds a defect.
+  The floor fields hold one reason exception.
+  A missing producer `tasks` value takes the floor reason.
+  A missing checker `runs` value takes the floor reason.
+  The published floor count is still null in that case.
+  The reason text keeps the value 0 in that case.
+  The next tables give the reason for each field and defect kind.
+  `<field>` holds the field name in the row.
+  `<n>` holds the pass number for a review row.
+
+  | Benchmark field, in order | Missing or null | Wrong type | Non-finite | Published value on a defect |
+  | --- | --- | --- | --- | --- |
+  | `id` | `missing id` | `missing id` | `missing id` | `counted: false` |
+  | `score.total` | `missing score.total` | `missing score.total` | `non-finite score.total` | no direct field; `counted: false` |
+  | `usage.input` | `missing usage` | `missing usage` | `non-finite usage.input` | `tokens.input` null |
+  | `usage.output` | `missing usage` | `missing usage` | `non-finite usage.output` | `tokens.output` null |
+  | `usage.cacheRead` | `missing usage` | `missing usage` | `non-finite usage.cacheRead` | `tokens.cache_read` null |
+  | `usage.cacheWrite` | `missing usage` | `missing usage` | `non-finite usage.cacheWrite` | `tokens.cache_write` null |
+  | `ranked` | `ranked is not true` | `ranked is not true` | `ranked is not true` | `counted: false` |
+  | `trust.rankable` | `trust.rankable is not true` | `trust.rankable is not true` | `trust.rankable is not true` | `counted: false` |
+  | `repeats.n` | `repeats.n below 1` | `repeats.n below 1` | `non-finite repeats.n` | `n` from runs; `counted: false` |
+  | `repeats.runs` | `missing repeats.runs` | `missing repeats.runs` | `missing repeats.runs` | run list empty; `counted: false` |
+  | Run scores in `repeats.totals` | no row reason from the score alone | no row reason from the score alone | `non-finite score` | run score null |
+  | `repeats.median` | `missing repeats.median` | `missing repeats.median` | `non-finite repeats.median` | `median` from runs; `counted: false` |
+  | `repeats.worst` | `missing repeats.worst` | `missing repeats.worst` | `non-finite repeats.worst` | `worst` from runs; `counted: false` |
+  | `fixture_revision` | `missing fixture_revision` | `missing fixture_revision` | `missing fixture_revision` | `counted: false` |
+  | `sources.regrade`, regraded entry only | `missing sources.regrade` | `missing sources.regrade` | `missing sources.regrade` | `counted: false` |
+  | `sources.regrade`, other entries | not required | not required | not required | no defect from that field |
+
+  | Tracks field, in order | Missing or null | Wrong type | Non-finite | Published value on a defect |
+  | --- | --- | --- | --- | --- |
+  | `slug` | `missing slug` | `missing slug` | `missing slug` | `counted: false` |
+  | `total` | `missing total` | `missing total` | `non-finite total` | no direct field; `counted: false` |
+  | `repeats.n` | `repeats.n below 1` | `repeats.n below 1` | `non-finite repeats.n` | `n` from runs; `counted: false` |
+  | `repeats.runs` | `missing repeats.runs` | `missing repeats.runs` | `missing repeats.runs` | run list empty; `counted: false` |
+  | Run scores in `repeats.totals` | no row reason from the score alone | no row reason from the score alone | `non-finite score` | run score null |
+  | `repeats.median` | `missing repeats.median` | `missing repeats.median` | `non-finite repeats.median` | `median` from runs; `counted: false` |
+  | `repeats.worst` | `missing repeats.worst` | `missing repeats.worst` | `non-finite repeats.worst` | `worst` from runs; `counted: false` |
+  | `fixture_revision` | `missing fixture_revision` | `missing fixture_revision` | `missing fixture_revision` | `counted: false` |
+
+  A run score with no row reason still enters no aggregate.
+  Worst and median cover finite live scores only.
+  The row takes `counted: false` with `missing score` in one case.
+  That case holds when no finite live score remains.
+  The FR-21 finite aggregates rule governs `n` for run scores.
+  That rule counts a missing-score run in `n`.
+  That rule counts a wrong-type-score run in `n`.
+  That rule excludes a non-finite-score run from `n`.
+
+  | Review field, in order | Missing or null | Wrong type | Non-finite | Published value on a defect |
+  | --- | --- | --- | --- | --- |
+  | `route` | entry makes no row | entry makes no row | entry makes no row | no row for that entry |
+  | `state` | `route state is not complete` | `route state is not complete` | `route state is not complete` | `counted: false` |
+  | `passes` | `no evidence` | `no evidence` | `no evidence` | `counted: false` |
+  | Pass `blocker_recall` | `pass <n> missing blocker_recall` | `pass <n> missing blocker_recall` | `pass <n> non-finite blocker_recall` | that pass value null |
+  | Pass `false_claims` | `pass <n> missing false_claims` | `pass <n> missing false_claims` | `pass <n> non-finite false_claims` | that pass value null |
+  | Pass `score` | `pass <n> missing score` | `pass <n> missing score` | `pass <n> non-finite score` | that pass score null |
+
+  Passes take part in the order in pass order.
+  Each pass takes part in the order `blocker_recall` first.
+  Each pass then takes `false_claims`.
+  Each pass then takes `score`.
+  A counted pass needs each field with a valid value.
+  Value 0 counts as carried for `blocker_recall`.
+  Value 0 counts as carried for `false_claims`.
+
+  | Producer field, in order | Missing or null | Wrong type | Non-finite | Published value on a defect |
+  | --- | --- | --- | --- | --- |
+  | `model` | entry makes no row | entry makes no row | entry makes no row | no row for that entry |
+  | `tasks` | `tasks 0 below MIN_COUNT 5` | `tasks 0 below MIN_COUNT 5` | `non-finite tasks` | `tasks` null |
+  | `accepted` | `missing accepted` | `missing accepted` | `non-finite accepted` | `accepted` null |
+  | `pass` | `missing pass` | `missing pass` | `non-finite pass` | `known` null |
+  | `fail` | `missing fail` | `missing fail` | `non-finite fail` | `known` null |
+  | `error` | `missing error` | `missing error` | `non-finite error` | `provider_errors` null |
+  | `escapes` | `missing escapes` | `missing escapes` | `non-finite escapes` | `escapes` null |
+  | `runs` | `missing runs` | `missing runs` | `non-finite runs` | `gate_runs` null |
+  | `first_round.value` | `null rate` | `null rate` | `non-finite first_round.value` | `first_round_accepted` null |
+  | `mean_rework` | `missing mean_rework` | `missing mean_rework` | `non-finite mean_rework` | `rework_rounds` null |
+
+  | Checker field, in order | Missing or null | Wrong type | Non-finite | Published value on a defect |
+  | --- | --- | --- | --- | --- |
+  | `model` | entry makes no row | entry makes no row | entry makes no row | no row for that entry |
+  | `runs` | `runs 0 below MIN_COUNT 5` | `runs 0 below MIN_COUNT 5` | `non-finite runs` | `gate_runs` null |
+  | `pass` | `missing pass` | `missing pass` | `non-finite pass` | `known` null |
+  | `fail` | `missing fail` | `missing fail` | `non-finite fail` | `known` null |
+  | `error` | `missing error` | `missing error` | `non-finite error` | `provider_errors` null |
+  | `escapes` | `missing escapes` | `missing escapes` | `non-finite escapes` | `escapes` null |
+  | `pass_rate.value` | `null rate` | `null rate` | `non-finite pass_rate.value` | `counted: false`; no rate field publishes |
+
+  A valid producer `tasks` value below 5 takes the floor reason.
+  The reason reads `tasks <n> below MIN_COUNT 5`.
+  `<n>` holds that valid value in that case.
+  A valid checker `runs` value below 5 takes the floor reason.
+  The reason reads `runs <n> below MIN_COUNT 5`.
+  A valid count of 0 or more publishes that count direct.
+  The order rule of FR-17 keeps its place after the field defects.
+  A built row breaks that order only with valid field values.
+  The reason then reads `accepted, known and tasks out of order`.
+  That reason never replaces a first field defect.
+  A checker row keeps the revision 9 field set.
+  A checker row publishes no `pass_rate` field at revision 10.
+  The checker rate value gates `counted` only.
+
+  The next table fixes each derived field.
+  A row with no finite input publishes null for that field.
+  `counted: false` holds for each defect row in the tables above.
+
+  | Derived or direct field | Row kind | Inputs | Value when an input holds a defect | Value with valid inputs |
+  | --- | --- | --- | --- | --- |
+  | `n`, `worst`, `median` | batch and review | live run scores after S4 dedup | `worst` and `median` null with no finite live score | FR-21 finite aggregates over live scores |
+  | `tasks` | producer | `tasks` direct | null | source integer |
+  | `accepted` | producer | `accepted` direct | null | source integer |
+  | `known` | producer and checker | `pass` plus `fail` | null | `pass` plus `fail` |
+  | `first_round_accepted` | producer | `first_round.value` times `accepted` | null | rounded product per FR-4 |
+  | `rework_rounds` | producer | `mean_rework` times `tasks` | null | rounded product per FR-4 |
+  | `gate_runs` | producer and checker | `runs` direct | null | source integer |
+  | `escapes` | producer and checker | `escapes` direct | null | source integer |
+  | `provider_errors` | producer and checker | `error` direct | null | source integer |
+  | `pass_rate` | checker `real-work.json` row | `pass_rate.value` | no published field; `counted: false` | no published field; rate gates `counted` |
+  | `pass_rate` | outcome row | `pass` over `decided` | no defect input exists; never null | rounded rate per FR-15 |
+  | `decided`, `pass`, `fail` | outcome row | counts of database runs | no defect input exists; never null | counted integers |
+
+  The next table holds the reviewer reproducers verbatim.
+  Each reproducer is a named row for the generated tests.
+  Each reproducer assumes all other fields hold valid values.
+
+  | Case | Defects | Reason | counted | Published values |
+  | --- | --- | --- | --- | --- |
+  | R-S2-1 producer without `tasks`, `accepted` Infinity | `tasks` missing; `accepted` Infinity | `tasks 0 below MIN_COUNT 5` | false | `tasks` null; `accepted` null; `first_round_accepted` null; `rework_rounds` null |
+  | R-S2-2 checker without `runs`, `pass_rate.value` Infinity | `runs` missing; `pass_rate.value` Infinity | `runs 0 below MIN_COUNT 5` | false | `gate_runs` null |
+  | R-S2-3 producer without `accepted` | `accepted` missing; `tasks` valid at 5 or more | `missing accepted` | false | `accepted` null; `first_round_accepted` null; `known` finite |
+  | R-S2-4 checker `pass` null | `pass` null; `runs` valid at 5 or more | `missing pass` | false | `known` null; `gate_runs` finite |
+  | R-S2-5 producer without `tasks` alone | `tasks` missing; all other fields valid | `tasks 0 below MIN_COUNT 5` | false | `tasks` null; `rework_rounds` null |
+  | R-S2-6 benchmark `usage.input` null, `repeats.n` Infinity | `usage.input` null; `repeats.n` Infinity | `missing usage` | false | `tokens.input` null |
+
+- **S3 effort source (A-F6).** This sub-requirement governs batch rows.
+  A named suffix is `high`, `medium`, `low` or `xhigh`.
+  A `default` suffix is not a named suffix.
+  An unknown-word suffix is not a named suffix.
+  No suffix means the route holds no `#` part.
+  A giving record holds confirmed launch evidence per FR-14.
+  A named record kind holds giving runs with one named effort.
+  A `default` record kind holds giving runs that give `default`.
+  A missing record kind holds no giving run.
+  No record, an unconfirmed record and a missing field give the
+  missing record kind.
+  A giving record wins over the route suffix.
+  The suffix applies only with the missing record kind.
+  A named suffix then gives that suffix effort.
+  Each other suffix then gives effort `unrecorded`.
+  The table assumes the giving records agree on one effort.
+  The FR-21 mixed-effort rows govern disagreeing records.
+  The table assumes all other count rules pass.
+  Each cell gives the row effort and the reason.
+
+  | Route suffix kind | Record named | Record `default` | Record missing |
+  | --- | --- | --- | --- |
+  | Named, `high`, `medium`, `low` or `xhigh` | record effort; reason null | `default`; reason null | suffix effort; reason null |
+  | `default` | record effort; reason null | `default`; reason null | `unrecorded`; reason null |
+  | Unknown word | record effort; reason null | `default`; reason null | `unrecorded`; reason null |
+  | None, no `#` part | record effort; reason null | `default`; reason null | `unrecorded`; reason null |
+
+  A `default` suffix never qualifies as a named effort.
+  An unknown-word suffix never qualifies as a named effort.
+  The Green report flags a named suffix against a giving record.
+  The flag holds when the suffix effort differs from the record effort.
+  Real-work effort keeps the FR-14 route rule.
+  Review and no-evidence rows keep the FR-14 rule.
+
+- **S4 regrade (adversarial F1).** The exporter deduplicates by
+  `run_id` inside one row.
+  One run id publishes exactly one run in the run list.
+  A regraded occurrence holds `sources.regrade` as a string.
+  That string differs from `sources.agent`.
+  A regraded occurrence wins over a plain occurrence.
+  Order in the source holds no part in that choice.
+  The last regraded occurrence wins over an earlier regraded one.
+  The first plain occurrence wins with no regraded occurrence.
+  State `withdrawn` wins over state `regraded`.
+  State `regraded` wins over state `counted`.
+  `n`, `worst` and `median` cover the deduplicated live runs.
+  A regraded run counts in those aggregates once.
+  A withdrawn run leaves those aggregates per FR-3.
+  The table assumes the run id is live unless a row states a mark.
+  The table assumes scores hold finite values unless a row states one.
+  The double listing of one run id never publishes.
+
+  | Case | Source shape | Published runs for that run id | Aggregates basis |
+  | --- | --- | --- | --- |
+  | R-S4-1 | One entry; run id once; not regraded; score 20 | one run, score 20, state `counted` | that score once |
+  | R-S4-2 | One entry; run id once; regraded; score 90 | one run, score 90, state `regraded` | that score once |
+  | R-S4-3 | One entry; run id twice in `repeats.runs`; totals 20 then 90; regraded | one run, score 90, state `regraded` | score 90 once; `n` gains 1 for that id |
+  | R-S4-4 | One entry; run id twice; totals 20 then 90; not regraded | one run, score 20, state `counted` | score 20 once; `n` gains 1 for that id |
+  | R-S4-5 | Two entries; run id in plain entry score 20 and in regraded entry score 90 | one run, score 90, state `regraded` | score 90 once; `n` gains 1 for that id |
+  | R-S4-6 | Two entries in reverse order; regraded entry first with score 90; plain entry second with score 20 | one run, score 90, state `regraded` | score 90 once; `n` gains 1 for that id |
+  | R-S4-7 | Two entries; two run ids; second entry regraded for its own run id | two runs; each score once; regrade run state `regraded` | each score once |
+  | R-S4-8 | Regraded occurrence score equals the plain score, both 20 | one run, score 20, state `regraded` | score 20 once |
+  | R-S4-9 | Winning regraded score 90; sticky withdrawn mark on that run id | one run, score 90, state `withdrawn` | run excluded from `n`, `worst`, `median` |
+  | R-S4-10 | Winning regraded score non-finite | one run, score null, state `regraded` | run excluded from aggregates per FR-21 |
+
+- **S5 request matching (adversarial F2).** A request matches a row
+  only on the full model key.
+  The exporter compares the full requested `model_key` string.
+  The exporter compares that string to the row `model.key` string.
+  No last-segment comparison takes part.
+  No provider stripping takes part in the request comparison.
+  A provider-qualified request key matches no row key.
+  The row key never holds a stripped provider prefix.
+  `scored` still needs the FR-6 conditions in full.
+  The count rule, effort, role type and newer date still hold.
+  The table assumes a routed model with a batch path.
+  The table assumes a known effort and a known role type.
+  The table states falls to `scheduled` under that premise.
+  A request with an unknown effort takes `skipped` per FR-6.
+  A request with an unknown role type takes `skipped` per FR-6.
+  A request with no routed derived key takes `skipped`.
+  The skipped reason then reads `unknown model key`.
+
+  | Case | Requested `model_key` | Rows with that role type and effort | State | date or reason |
+  | --- | --- | --- | --- | --- |
+  | R-S5-1 | `family-a/sibling` | counted row key `family-a/sibling`, newer date | `scored` | row `evidence_date` |
+  | R-S5-2 | `family-a/sibling` | row key `family-a/sibling`, counted false, reason `no evidence` | `scheduled` | next routine run date per FR-6 |
+  | R-S5-3 | `family-a/sibling` | counted row key `family-a/sibling`, date not newer | `scheduled` | next routine run date per FR-6 |
+  | R-S5-4 | `family-b/sibling` | counted newer row key `family-a/sibling` only | `scheduled` | next routine run date per FR-6 |
+  | R-S5-5 | `sibling` | counted newer row key `family-a/sibling` only; no routed key `sibling` | `skipped` | `unknown model key` |
+  | R-S5-6 | `opencode-go/family-a/sibling` | counted newer row key `family-a/sibling` | `skipped` | `unknown model key` |
+  | R-S5-7 | `family-a/sibling` | counted newer row key `family-a/sibling`; effort differs | `scheduled` | next routine run date per FR-6 |
+  | R-S5-8 | `family-a/sibling` | counted newer row key `family-a/sibling`; role type differs | `scheduled` | next routine run date per FR-6 |
+
+- **S6 coverage identity (adversarial F3).** Coverage keys on model
+  key, canonical id and role type.
+  The identity holds `model.key` and `model.canonical_id`.
+  The identity adds the covered role type.
+  Distinct canonical ids under one key give distinct cells.
+  One canonical id under one key gives one cell per role.
+  A null canonical id gives one cell per role for that key.
+  The canonical id resolves per FR-2.
+  The current catalog resolution wins over a stored value.
+  A cell holds one row or more.
+  An uncovered cell holds one no-evidence row in the FR-2 shape.
+  That row holds effort `unrecorded`, area `batch` and suite null.
+  That row holds routes `[]` and a null `evidence_date`.
+  That row holds `counted: false` with reason `no evidence`.
+  Evidence rows inside a cell follow FR-2 identity.
+  The table counts cells over the six role types.
+  The table counts one no-evidence row for each uncovered cell.
+
+  | Case | Routed models and catalog | Canonical identities | Cells per role type | Cells over six role types | Uncovered cell result |
+  | --- | --- | --- | --- | --- | --- |
+  | R-S6-1 | One routed key; no catalog resolution | one, canonical id null | 1 | 6 | one no-evidence row per cell |
+  | R-S6-2 | One key from two routes; catalog gives `lab/a` and `lab/b` | two, `lab/a` and `lab/b` | 2 | 12 | one no-evidence row per uncovered cell |
+  | R-S6-3 | One key from two routes; catalog gives `lab/a` for both routes | one, `lab/a` | 1 | 6 | one no-evidence row per uncovered cell |
+  | R-S6-4 | Stored id `lab/a`; current catalog gives `lab/b` | one, `lab/b` | 1 | 6 | one no-evidence row per uncovered cell |
+  | R-S6-5 | `lab/a` holds a counted review row; `lab/b` holds no row | two, `lab/a` and `lab/b` | 2 | 12 | `lab/b` review cell holds one no-evidence row |
+
+- **S7 legacy and outcome rows on one identity (adversarial F4).**
+  This rule is an orchestrator default.
+  The PM may reverse this rule.
+  A legacy row comes from `real-work.json`.
+  An outcome row comes from the outcomes database.
+  The two rows never merge into one row.
+  Neither row disappears through that collision.
+  The identity tuple holds five fields.
+  The fields are model key, canonical id, effort, role type and area.
+  Routes take no part in that tuple.
+  One differing tuple field gives two ordinary rows.
+  Each ordinary row keeps its own counted value and reason.
+  A full tuple match gives two rows also.
+  The outcome row keeps its FR-15 counted value and fields.
+  The legacy row then takes `counted: false`.
+  The legacy reason reads `duplicate identity: outcome row published`.
+  The legacy row keeps its numbers.
+  The legacy row keeps its tokens value and tokens note.
+  The legacy row keeps its evidence date and window.
+  The duplicate reason wins over a count reason on the legacy row.
+  The outcome row carries decided-run counts from the run filter.
+  The legacy aggregate carries no per-run filter proof.
+  One identity therefore counts the outcome evidence once only.
+  EV-127 keeps its legacy tests row under this rule.
+  That fixture holds no colliding outcome row.
+  That legacy row therefore keeps its FR-14 counted value.
+  The EV-127 presence pin holds unchanged.
+
+  | Case | Legacy row present | Outcome row present | Tuple fields | Published rows |
+  | --- | --- | --- | --- | --- |
+  | R-S7-1 | yes | no | not applicable | legacy row only, own counted value |
+  | R-S7-2 | no | yes | not applicable | outcome row only, own counted value |
+  | R-S7-3 | yes | yes | canonical id differs | two rows, each own counted value |
+  | R-S7-4 | yes | yes | effort differs | two rows, each own counted value |
+  | R-S7-5 | yes | yes | role type differs | two rows, each own counted value |
+  | R-S7-6 | yes | yes | all five fields equal | outcome row own value; legacy row counted false, reason `duplicate identity: outcome row published`, numbers kept |
+  | R-S7-7 | yes | yes | all five equal; legacy order defect also holds | outcome row own value; legacy row counted false, duplicate reason, numbers kept |
+  | R-S7-8 | yes | group under 10 decided runs | not applicable | legacy row only, own counted value |
+
+- **S8 UTC dates (adversarial F5).** The date of a run is the UTC
+  calendar date of its instant.
+  The exporter parses `started_at` to an instant.
+  The exporter then takes the UTC calendar date of that instant.
+  The literal date prefix of `started_at` takes no part.
+  `evidence_date` is the newest UTC date in the outcome group.
+  `window.from` is the oldest UTC date in the group.
+  `window.to` is the newest UTC date in the group.
+  Instant order governs the oldest and newest choices.
+  A `Z` suffix marks a UTC instant.
+  An offset shifts the instant to UTC before the date.
+  A value with no offset counts as a UTC instant.
+  A date-only value counts as midnight UTC on that date.
+  A fractional seconds part parses with the instant.
+  An unparseable timestamp makes the run undecided.
+  That run takes no count in `decided`, `pass` or `fail`.
+  That run enters no window and no `evidence_date`.
+  The stderr tally counts that run under `bad_started_at`.
+  A group at 10 or more parsed decided runs still gets its row.
+  A group under that floor with bad runs gets no row.
+  Batch run dates keep the FR-13 epoch rule.
+  Legacy real-work dates keep the FR-4 source rule.
+
+  | Case | `started_at` value | UTC date | Run counts as decided |
+  | --- | --- | --- | --- |
+  | R-S8-1 | `2026-12-05T01:00:00Z` | `2026-12-05` | yes |
+  | R-S8-2 | `2026-12-05T01:00:00+07:00` | `2026-12-04` | yes |
+  | R-S8-3 | `2026-12-05T01:00:00-05:00` | `2026-12-05` | yes |
+  | R-S8-4 | `2026-12-05T23:00:00-05:00` | `2026-12-06` | yes |
+  | R-S8-5 | `2026-12-05T01:00:00+00:00` | `2026-12-05` | yes |
+  | R-S8-6 | `2026-12-05T01:00:00` with no offset | `2026-12-05` | yes |
+  | R-S8-7 | `2026-12-05` date only | `2026-12-05` | yes |
+  | R-S8-8 | `2026-12-05T01:00:00.123+07:00` | `2026-12-04` | yes |
+  | R-S8-9 | null | no date; tally `bad_started_at` | no, run undecided |
+  | R-S8-10 | empty string | no date; tally `bad_started_at` | no, run undecided |
+  | R-S8-11 | `not-a-date` | no date; tally `bad_started_at` | no, run undecided |
+  | R-S8-12 | `2026-13-40T01:00:00Z` | no date; tally `bad_started_at` | no, run undecided |
+
+- **Revision.** The revision rises by 1 to 10.
+  No schema number changes.
+  No field gets removed or renamed.
+- **Acceptance facts.** Green compares every row of revision 10
+  with revision 9.
+  Each row equals revision 9 apart from revision, `published_at`
+  and `bench_commit`.
+  Each row changed by new live data lists its cause.
+  No live row falls in the S1 to S8 defect classes.
+  A live row change beyond new live data is a defect.
+  Green reports that defect in the Green report.
+  Green reports rows by role type and area.
+  Green reports counted rows the same way.
+  Green reports real effort in the allowed set the same way.
+  Green reports `default`, unrecorded and dated rows the same way.
+  Green reports requests by state.
+- **No model, no network.** Part A still runs no model and makes
+  no network call.
 
 ## Functional Requirements — Part B (standing routine)
 

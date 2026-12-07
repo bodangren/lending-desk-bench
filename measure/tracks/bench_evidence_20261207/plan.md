@@ -1569,11 +1569,136 @@ Finding dispositions:
     this provider`). Equal to revision 8.
   - Role log: `measure/runs/bench_evidence_20261207/green-e68a12f.log`.
 
+## Phase 1k: Part A hardening round (open findings at a308268 and 3c66bc9)
+
+Revision 10 adds the FR-22 rules.
+It publishes before phase acceptance in Phase 1b.
+The PM decision of 2026-12-08 04:45 ICT orders the fixes.
+That decision reverses the orchestrator default of 2026-12-08.
+The review artifacts sit under
+`measure/runs/bench_evidence_20261207/review-*-a308268.*`.
+The adversarial artifacts sit under
+`measure/runs/bench_evidence_20261207/adversarial-3c66bc9.*`.
+The replay script sits at
+`harness/tests/meta/adversarial/evidence_replay.py`.
+
+Finding dispositions:
+
+- F6 [Blocker] review-a: FIX (route suffix effort source, FR-22 S3).
+- F10 [Blocker] review-a: FIX (first-defect order and derived
+  nulls, FR-22 S1 and S2).
+- F-B1 [Blocker] review-b: FIX (usage tokens, FR-22 S1).
+- F-C12 [Blocker] review-c: FIX (first-defect order and derived
+  nulls, FR-22 S2).
+- F-C15 [Blocker] review-c: FIX (usage tokens, FR-22 S1).
+- F1 [Blocker] adversarial: FIX (one run per run id on regrade,
+  FR-22 S4).
+- F2 [Blocker] adversarial: FIX (request match on the full model
+  key, FR-22 S5).
+- F3 [Blocker] adversarial: FIX (coverage on model key and
+  canonical id, FR-22 S6).
+- F4 [Blocker] adversarial: FIX (legacy and outcome rows on one
+  identity, FR-22 S7).
+- F5 [Blocker] adversarial: FIX (UTC date of `started_at`,
+  FR-22 S8).
+
+Orchestrator default for S7:
+
+- The S7 duplicate-identity rule is an orchestrator default.
+- The PM may reverse the S7 rule.
+- No other S1 to S8 rule needs a PM decision in this round.
+
+- [ ] 1.50 Red: Extend `harness/tests/meta/evidence-file.test.ts`
+  with the FR-22 cases and fixtures. Owner role: mid-red.
+  Generate the S1 cases from the S1 tables.
+  Loop over each value kind and each usage field.
+  Loop over each combination row in the S1 table.
+  Write `NaN`, `Infinity` and `1e309` as JSON text.
+  Generate the S2 cases from the S2 field tables.
+  Loop over each source table row.
+  Cover missing, null, wrong type and non-finite defects.
+  Cover the derived field table for each field row.
+  Cover R-S2-1 to R-S2-6 from FR-22 verbatim.
+  Generate the S3 cases from the S3 table.
+  Cover each suffix kind and each record kind.
+  Cover the `#default` suffix reproducer from F6.
+  Generate the S4 cases from the S4 table.
+  Cover R-S4-1 to R-S4-10 from FR-22.
+  Cover one entry and two entries for one run id.
+  Generate the S5 cases from the S5 table.
+  Cover R-S5-1 to R-S5-8 from FR-22.
+  Cover the `family-a/sibling` and `family-b/sibling` pair.
+  Generate the S6 cases from the S6 table.
+  Cover R-S6-1 to R-S6-5 from FR-22.
+  Cover canonical ids `lab/a` and `lab/b` under one key.
+  Update the coverage case to key on canonical id.
+  Generate the S7 cases from the S7 table.
+  Cover R-S7-1 to R-S7-8 from FR-22.
+  Keep the EV-127 legacy tests row pin.
+  Generate the S8 cases from the S8 table.
+  Cover R-S8-1 to R-S8-12 from FR-22.
+  Cover the `bad_started_at` tally label in the cases.
+  Put the row name in each failure message.
+  Take each expected value from the FR-22 tables.
+  Parse each output document as strict JSON in the cases.
+  Pin revision 10 over a previous revision 9 file.
+  Keep fixture copies only in each case.
+  Run no model and no network call in each case.
+- [ ] 1.51 Red: Run the gate test file through `heavy-run.sh`,
+  one file at a time. Save the logs under
+  `measure/runs/bench_evidence_20261207/`.
+  Record the exit code and the failing case names in this task.
+  Owner role: mid-red.
+  Each failing case names a FR-22 table row.
+- [ ] 1.52 Green: Implement FR-22 in `harness/export-evidence.py`.
+  Publish revision 10 from a clean detached worktree of the
+  Green base.
+  Use an explicit `--bench-commit` flag.
+  Use `--previous` at the committed revision 9 file.
+  Use `--runs-dir` at the real runs folder.
+  Use `--outcomes-db` at the real `outcomes.sqlite`.
+  The path is `~/.local/state/ra-quota/outcomes.sqlite`.
+  Use `--requests` at the real request file.
+  The path is `/home/daniebo/Desktop/advantage-pr/measure/reports/bench-requests.json`.
+  Run the leak check (`harness/model-guide/leak-check.ts`) over
+  the candidate.
+  Commit the exporter first on local `main`.
+  Copy the generated evidence file to the main checkout.
+  Commit the evidence file in its own commit on local `main`.
+  Make exactly one evidence-file commit for revision 10.
+  Do not push anything.
+  Owner role: jr-green.
+- [ ] 1.53 Green: Run the gate commands from the Test commands
+  section through `heavy-run.sh`. Save the logs under
+  `measure/runs/bench_evidence_20261207/`.
+  Record the exit codes in this task. Owner role: jr-green.
+  Record the FR-22 acceptance facts from the committed file.
+  Compare revision 10 with revision 9 row by row.
+  Each row equals revision 9 apart from revision,
+  `published_at` and `bench_commit`.
+  List each row changed by new live data with its cause.
+  Report any other live row change as a defect.
+  Report rows by role type and area.
+  Report rows, counted, real effort in the allowed set,
+  `default`, unrecorded and dated rows the same way.
+  Report requests by state.
+  Write a proper Green role log in this task.
+  The log name is `green-<sha>.log` under the runs folder.
+  The log holds the exact `MEASURE_AGENT_RESULT` template.
+  The status word is `complete`, `blocked` or `partial`.
+  No other status word stands in that log.
+  The log holds role, status, track and phase fields.
+  The log holds commits and tests_run fields.
+  The log holds files_changed and plan_updates fields.
+  The log holds known_failures and handoff fields.
+  The log ends with the whole line
+  `END_MEASURE_AGENT_RESULT`.
+
 ## Phase 1b: Part A reviews, acceptance and publication (Part A, due 2026-12-09)
 
-Tasks 1.10 to 1.14 re-run on the HEAD after task 1.48, not to
-9255df7. Task 1.7p pushes the last revision (revision 10 if step 3
-in Phase 1f runs, else revision 9).
+Tasks 1.10 to 1.14 re-run on the HEAD after task 1.53, not to
+9255df7. Task 1.7p pushes the last revision (revision 11 if step 3
+in Phase 1f runs, else revision 10).
 
 ### Part A review result (2026-12-08)
 
@@ -1583,56 +1708,57 @@ in Phase 1f runs, else revision 9).
 - Reviews B and C both reproduced the usage-token defect.
 - The open findings are A-F6, A-F10 with C-F12, B-F-B1 with C-F15, and
   B-F-B2.
-- The findings are dispositioned as accepted risks and tech debt. No
-  sixth round starts.
-- The adversarial pass and phase acceptance continue on `a308268`.
+- The findings were dispositioned as accepted risks and tech debt.
+  The PM decision of 2026-12-08 04:45 ICT reverses that default.
+  Phase 1k fixes the findings in FR-22 S1 to S3 before acceptance.
+- The adversarial pass and phase acceptance continue after Phase 1k.
 - The tests-repeats revision moves to 11.
 - Tasks 1.14, 1.7p and 1.15 stay open.
 - The adversarial pass at `3c66bc9` FAILED with findings F1 to F5.
-- The findings are accepted risks and tech debt (`adversarial-F1` to `adversarial-F5`).
-- F1 is due before the go_catalog Phase 5 publication.
+- Phase 1k fixes those findings in FR-22 S4 to S8.
+- F1 stays due before the go_catalog Phase 5 publication.
 
 - [x] 1.10 Review A. Check the file shape, row identity, the count rule,
   and the batch rows against spec FR-1 to FR-3. Owner role: review-a.
   `2a567ea` review failed, risks accepted by orchestrator default
-  2026-12-08, PM may reverse.
+  2026-12-08. Superseded by the PM decision of 2026-12-08 04:45 ICT.
+  Phase 1k fixes the findings in FR-22.
 - [x] 1.11 Review B. Check real-work rows, coverage, requests, and ratings
   against spec FR-4 to FR-8 and FR-12. Owner role: review-b.
   `2a567ea` review failed, risks accepted by orchestrator default
-  2026-12-08, PM may reverse.
+  2026-12-08. Superseded by the PM decision of 2026-12-08 04:45 ICT.
+  Phase 1k fixes the findings in FR-22.
 - [x] 1.12 Review C. Check the exporter wiring: sources read, atomic
   publication, no live file and no network in tests, and the `npm run
   test:meta:logic` and schedule-tests gate membership of each added or
   changed test file. Owner role: review-c.
   `2a567ea` review failed, risks accepted by orchestrator default
-  2026-12-08, PM may reverse.
+  2026-12-08. Superseded by the PM decision of 2026-12-08 04:45 ICT.
+  Phase 1k fixes the findings in FR-22.
 - [x] 1.13 Adversarial. Try to make the file look complete while it hides a
   gap: a merged identity, a carried stale score, a filled gap from a nearby
   model, an averaged cross-suite row, a test-writing score published as
   build, a cost in a rating. Owner role: adversarial-testing.
   `3cc0d9f` adversarial FAILED, risks accepted by orchestrator default
-  2026-12-08, PM may reverse.
+  2026-12-08. Superseded by the PM decision of 2026-12-08 04:45 ICT.
+  Phase 1k fixes the findings in FR-22.
 - [ ] 1.14 Phase acceptance. Check "Phase 1: Evidence file version 1 (Part
   A, due 2026-12-09)" against the spec and the plan. Run the three gate
   commands from the Test commands section. Owner role: phase-acceptance.
 - [ ] 1.7p Publish. Push local `main` with the last revision
-  `docs/assets/data/evidence.json` (revision 10 if step 3 in
-  Phase 1f runs, else revision 9) after tasks 1.10 to 1.14 pass. Owner:
+  `docs/assets/data/evidence.json` (revision 11 if step 3 in
+  Phase 1f runs, else revision 10) after tasks 1.10 to 1.14 pass. Owner:
   orchestrator through a one-off coder session with the PM card as
   authorization. Record the pushed range and `git rev-parse origin/main`.
 - [ ] 1.15 Report to the PM tools session: the part A commit id on `main`
   and the "facts changed" list (evidence file live, schema, revision, row
   counts by area and role type). Send before the 2026-12-09 due date. Owner
   role: jr-green.
-- [ ] 1.49 Hardening revision 10 after Part A publication: fix the
-  tech-debt items of Part A round 5 and the adversarial findings
-  F1 to F5 at `3c66bc9` (table-driven, one round, owner jr-green).
-  F1 is the regrade double count or stale score.
-  F2 is the sibling request match on the last key part only.
-  F3 is the canonical coverage gap under one model key.
-  F4 is the legacy and outcome row merge on one identity.
-  F5 is the literal date prefix in place of the UTC date.
-  PRIORITY: fix F1 before go_catalog Phase 5 regrade scores are published.
+- Note 1.49: superseded by Phase 1k per the PM decision of
+  2026-12-08 04:45 ICT. Tasks 1.50 to 1.53 carry the work.
+  The `[x]` marker holds only a task with a commit SHA.
+  This superseded item holds no commit SHA.
+  This item therefore carries no `[x]` marker.
 
 ## Phase 2: Standing routine (Part B, due 2026-12-11)
 
