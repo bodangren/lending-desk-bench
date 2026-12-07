@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "role": "review-a",
+  "track": "bench_evidence_20261207",
+  "phase": "Phase 1: Evidence file version 1 (Part A, due 2026-12-09)",
+  "baseline_sha": "3cbbe5a0f8d5600ec99c8687f32a5aeb9d252fee",
+  "audited_head_sha": "b9907f15237bdce05cbe318cc70097662c45cb32",
+  "status": "fail",
+  "summary": "Revision 5 has the expected shape and review count, but it publishes incorrect batch aggregates and merges distinct identities. The targeted gate passes.",
+  "blocking_findings": [
+    "F1 [Blocker] review-a: harness/export-evidence.py:758-831,1133-1160 merges the two arms of each track suite on model, route, effort and suite. It appends runs without recomputing n, worst, median or evidence_date. evidence.json $.rows[22] counts one Kimi tests run with median and worst 98.5, but lists two counted runs of 98.5 and 0.0. $.rows[27] has evidence_date 2026-11-25 although its second run has date 2026-11-26. Twenty-eight live track rows have this n mismatch. Preserve the arm identity and its statistics; cover both arms in a fixture.",
+    "F2 [Blocker] review-a: harness/export-evidence.py:1564-1602 groups decided runs without canonical identity or provider separation. FR-2 forbids merging equal keys across providers with null canonical IDs. evidence.json $.rows[96], [98], [106] and [121] publish counted review rates from multiple providers with null canonical IDs. For example, $.rows[98] attributes 18 decided runs across three providers to one identity. Apply the FR-2 identity rule before the FR-15 floor and rate calculation.",
+    "F3 [Blocker] review-a: harness/export-evidence.py:861-898 marks withdrawn review runs but includes them in the date, count, worst, median and floor. FR-3 and FR-15 exclude withdrawn runs from aggregates. A three-pass route with the withdrawn mark in previous-rev4.json publishes counted true and n=3 for only two live passes. EV-140 at lines 3233-3250 checks marks but not the aggregates or floor. Use non-withdrawn passes for those fields.",
+    "F4 [Blocker] review-a: harness/export-evidence.py:701-750 and 789-826 omit the required repeats.median and repeats.worst validation of FR-2. An in-memory benchmark fixture without median publishes counted true, median null and no reason. A tracks fixture without worst publishes counted true, worst null and no reason. Reject the missing fields with a named reason instead of qualifying the row.",
+    "F5 [Blocker] review-a: harness/export-evidence.py:555-600,1113-1125 restores stored identity without checking the route. An in-memory FR-2 fixture with previous provider-a/same#high and current provider-b/same#high assigns provider-a/canonical and Family A to the current row. This attaches a different provider's identity to its score even though no catalog proves the match. Restore identity only for the same model and route."
+  ],
+  "nonblocking_findings": [],
+  "evidence": [
+    "HEAD matched b9907f15237bdce05cbe318cc70097662c45cb32 before and after the targeted run; role base equals audited HEAD.",
+    "Live evidence revision 5: 247 rows, 171 batch, 76 real_work; 110 counted. Role totals: build 60, tests 41, review 49, acceptance 40, record 29, strategy 28.",
+    "The live file has no duplicate full identity tuples. The suite twin count without effort fell from 49 at revision 3 to zero at revision 5. All 112 published run states are counted. The only outside-set efforts are max and thinking, on three uncounted rows.",
+    "The revision-4 to revision-5 diff changed eight row indices: 49-55 and 132. This matches the seven review batch rows and one family-only change in plan task 1.30.",
+    "All six suite hashes match a read-only recalculation from the current source files. Review revision null is an accepted FR-3 mapping risk.",
+    "Review batch: six counted routes, 18 counted-route passes (17 provisional, one complete); one incomplete route has one provisional pass. All 25 record batch rows remain uncounted. These counts match plan task 1.31.",
+    "All 41 new outcome rows satisfy decided >= 10, pass + fail = decided, runs_checked + runs_unchecked = decided, and the rounded pass_rate invariant.",
+    "Gate run on audited HEAD: 98 passed, including EV-90 existence and EV-G6 bad-copy controls. red-evidence-file.log:276 and :1531 confirm EV-90 fails when the deliverable is absent. Both meta logs record 1310 passed and 1 failed; the schedule log records 286 passed and 19 failed. Plan task 1.31 records these failures, not a false pass.",
+    "The phase diff contains a separate go_catalog change and its tests. The bench exporter is Python and has no TypeScript exported symbols. No existing graph.db was present; read-only scope excludes generating one. build-graph checkpoint: no-report-warranted."
+  ],
+  "commands": [
+    "git log -1 --format=%H; git status --short; git diff --stat 3cbbe5a0f8d5600ec99c8687f32a5aeb9d252fee..b9907f15237bdce05cbe318cc70097662c45cb32",
+    "git log --oneline 3cbbe5a..b9907f1; git diff 3cbbe5a..b9907f1 -- harness/cron-daily.sh harness/go-catalog.ts measure/tracks.md",
+    "python3 -I read-only JSON checks: live role counts, identity uniqueness, run counts and dates, source arms, suite hashes, outcome invariants and pass-state counts",
+    "python3 -I runpy.run_path read-only function checks: review_rows with previous-rev4.json and three eligible passes; benchmark_rows without repeats.median; tracks_rows without repeats.worst; apply_stored_identity with distinct providers",
+    "python3 -I read-only git show comparison of 5a48090, 8d052cf and live evidence.json: no superseded effort twins remain; eight rows changed since revision 4",
+    "TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && BENCH_META=1 npx vitest run tests/meta/evidence-file.test.ts --maxWorkers=1\" : 98 passed, exit 0",
+    "rg -n gate result labels in green-p1e-evidence-file.log, green-p1e-meta-logic.log, green-p1e-meta-logic-track-change.log and green-p1e-schedule.log",
+    "ls graph.db harness/graph.db; rg -n exporter and evidence callers"
+  ],
+  "changed_files": [
+    "harness/export-evidence.py",
+    "docs/assets/data/evidence.json",
+    "harness/tests/meta/evidence-file.test.ts",
+    "harness/tests/meta/fixtures/evidence/",
+    "harness/cron-daily.sh",
+    "measure/tracks/bench_evidence_20261207/spec.md",
+    "measure/tracks/bench_evidence_20261207/plan.md",
+    "measure/runs/bench_evidence_20261207/",
+    "measure/tracks.md"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "retry_implementation",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis": "correctness", "score": 2, "evidence": "evidence.json $.rows[22] publishes a worst of 98.5 despite a counted run with score 0.0."},
+    {"axis": "test_meaning", "score": 3, "evidence": "The 98-case gate passes, but EV-140 does not check the live-pass floor after withdrawal."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "The bench implementation diff changes the exporter, evidence data, fixtures, gate and planned allow-list entry."},
+    {"axis": "evidence_quality", "score": 4, "evidence": "Plan task 1.31 records gate counts that match the four committed logs, but its row checks miss merged arms."}
+  ]
+}

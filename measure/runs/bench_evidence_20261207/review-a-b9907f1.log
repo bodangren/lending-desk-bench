@@ -1,0 +1,13 @@
+MEASURE_AGENT_RESULT
+role: review-a
+status: complete
+track: bench_evidence_20261207
+phase: Phase 1: Evidence file version 1 (Part A, due 2026-12-09)
+commits: none
+tests_run: heavy-run.sh target evidence-file.test.ts: 98 passed, exit 0; python3 -I read-only source and artifact checks: five blockers
+files_changed: review-a-b9907f1.json, review-a-b9907f1.log
+plan_updates: none
+known_failures: F1 track arms merge with incorrect aggregates; F2 cross-provider identities merge; F3 withdrawn review runs still count; F4 missing required repeat fields qualify; F5 stored identity crosses providers; accepted unrelated RA-24 and 19 schedule failures
+handoff: Route F1-F5 to Green and require a new evidence revision and regression tests. Do not publish revision 5. See the provenance-bound audit JSON.
+END_MEASURE_AGENT_RESULT
+RESULT: FAIL

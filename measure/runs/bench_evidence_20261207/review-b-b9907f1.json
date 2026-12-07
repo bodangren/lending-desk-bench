@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "role": "review-b",
+  "track": "bench_evidence_20261207",
+  "phase": "Phase 1: Evidence file version 1 (Part A, due 2026-12-09)",
+  "baseline_sha": "3cbbe5a0f8d5600ec99c8687f32a5aeb9d252fee",
+  "audited_head_sha": "b9907f15237bdce05cbe318cc70097662c45cb32",
+  "route": "kimi-code-plan-cn/kimi-for-coding",
+  "status": "fail",
+  "summary": "Real-work rows, coverage, privacy and ratings verify clean: all 41 new FR-15 rows recompute exactly from outcomes.sqlite + cost-order.sqlite (read-only), the 10-decided threshold and left-pick rule hold, no leak column or path text reaches the file, coverage closes for all 28 routed model keys x 6 role types, requests [] and ratings [] match the exporter contract. One blocking gap: the canonical request file existed 2h52m before the revision-5 export with 89 requests, the evidence file answers none (FR-6, card line 81), and the exporter can never read the publisher's envelope shape, so the fix needs a PM ruling, not a Green patch.",
+  "blocking_findings": [
+    "F1 [Blocker] review-b: FR-6 unanswered requests on the live file. Evidence revision 5 (published_at 2026-12-07T15:42:48Z, docs/assets/data/evidence.json top-level requests) holds \"requests\": [] while the canonical request file ~/Desktop/advantage-pr/measure/reports/bench-requests.json existed since 2026-12-07T12:50:17Z (mtime 19:50 ICT) with 89 requests. Spec FR-6 and card line 81 require one answer per request once the file exists, also skipped answers. The picker reads only evidence.json, so the request channel is dead on the live publication. Rationale: breaks the FR-6 rule and the card promise at the audited HEAD; the exporter was run without --requests (plan task 1.30 record), and FR-12 gives --requests no default path, so the answer obligation is unmet either way. Needs a PM ruling: must a patched revision answer the 89 requests before task 1.7p pushes, or do answers start with the part B routine wiring."
+  ],
+  "nonblocking_findings": [
+    "F2 [Major] review-b: request-file shape contract mismatch blocks any wiring of the live request file. Exporter load_requests (harness/export-evidence.py:1236-1254) requires a bare JSON list and raises Fail on any other shape; the card (line 75) describes the published content as \"a list of {id, model_key, effort, role_type, requested_at, reason}\"; advantage-pr actually publishes an envelope {\"generated_at\": ..., \"requests\": [...]}. Pointing --requests at the canonical path therefore fails the whole export with exit 2 (\"requests: wrong shape: need a JSON list\") and publishes nothing, so part B routine step 1 (FR-9, the request file as a routine input) cannot be wired until one side changes. Rationale: latent integration break, coupled to F1; the owning decision is the orchestrator/PM because the wrong side is not identifiable from this repository alone.",
+    "F3 [Nit] review-b: the review suite entry pins revision null. harness/export-evidence.py:1901 hardcodes {\"id\": \"review\", \"revision\": None, ...} because docs/assets/data/review.json carries no revision field; the null is honest (\"a value you cannot compute is null\") but a review-set change can never move the suite revision. Rationale: clarity for FR-1 suite bookkeeping; cross-review note for review-a, fix belongs to a later revision."
+  ],
+  "evidence": [
+    "Head check: git rev-parse HEAD = b9907f1, matches audited_head_sha; working tree carries only untracked debris (.opencode/, harness/harness/, harness/wt.txt) outside the audited diff.",
+    "File shape (python3 -I read-only): top keys bench_commit/published_at/ratings/real_work_filter/requests/revision/rows/schema/suites; schema bench-evidence/1; revision 5; published_at 2026-12-07T15:42:48Z; bench_commit 61b6f91853b73ab5811a312f3194427b2b001e81; requests []; ratings []; real_work_filter = cost-order/run_check/1.",
+    "Rows: 247 total (171 batch, 76 real_work). 41 new FR-15 rows (tests 5, review 29, record 4, strategy 3), 35 rebuilt real-work.json rows (build 9, acceptance 26).",
+    "New-row invariants over all 41 rows: decided >= 10 everywhere; runs_checked + runs_unchecked = decided on every row; pass + fail = decided; pass_rate = round(pass/decided, 4); routes sorted and deduped; roles sorted; tokens null with note \"outcome database holds no token counts\"; suite null; window.from <= window.to. Zero violations.",
+    "Full independent recomputation from ~/.local/state/ra-quota/outcomes.sqlite and cost/cost-order.sqlite (both opened mode=ro, replicating clean_outcome_route, outcome_identity, NEW_ROLE_MAP, the narrow left-pick rule and the 10 threshold): 41 groups at 10 or more decided runs, 41 file rows, zero count/pass/fail/checked/unchecked/evidence_date/window/routes/roles mismatches, zero extra file rows.",
+    "Threshold edges: 16 groups with 5 to 9 decided runs (e.g. deepseek-v4.1-flash default strategy 9, hungerg-free default record 9, gpt-6-sol high review 6) produce no row and no counted:false row, as FR-15 requires.",
+    "Left-pick rule: recomputed exclusion tally route_shape=1045 left_pick=1 ran_on_differs=0 role_no_row=1323 matches the Green record (1045/1/0/1322) except role_no_row +1; the delta is one pre-export run whose result was recorded after the export (all 8 post-export runs are undecided), expected live drift, no effect on any published row.",
+    "Run 8824 (green role, pass, left_pick=1) is excluded before the role tally and reaches no row, matching the FR-15 record.",
+    "Outside-set rows (3, all review): minimaxai/minimax-m3.1-flash thinking decided 15, claude-sonnet-5-5 max decided 46, sonnet max decided 11; each counted:false with reason \"variant outside effort set\" and decided counts intact, as FR-15 requires.",
+    "Mixed-effort rebuilt rows: 11 rows counted:false with reason \"routes of mixed effort\" (2 build, 9 acceptance) plus 1 acceptance row with reason \"route variant outside effort value set\", matching the FR-14 live finding (11 mixed, 1 outside-set).",
+    "Coverage (FR-5): every one of the 28 routed model keys derived from allowedRoutes of ~/.config/ra-quota/routes.json has at least one row per role type (build, tests, review, acceptance, record, strategy); zero gaps; 114 no-evidence rows all in the FR-2 shape.",
+    "Privacy (FR-15 columns bullet): exporter selects only id, started_at, role, route, result (harness/export-evidence.py:1472) and opens the database with a mode=ro sqlite3 URI (line 1466); run_check opens mode=ro (line 1374). Live-file grep: no /home/, /Users/, session_id, task_tag, directory, ended_at, notes, plan, unknown, private, \"PM override\", \"ra-quota pick\" or substitution text; no route string carries whitespace.",
+    "real_work_filter key: present with value cost-order/run_check/1, meaning left-pick exclusions applied where run_check holds proof and runs without a run_check row stay in the sums; recomputation confirms that meaning.",
+    "Rebuilt build rows: all 9 build real_work rows match docs/assets/data/real-work.json producer aggregates (tasks, known=pass+fail, accepted, gate_runs=runs, escapes, provider_errors=error) and window from source.read_date to source.export_date.",
+    "Request file state: ~/Desktop/advantage-pr/measure/reports/bench-requests.json mtime Dec 7 19:50 (12:50:17Z generated_at), envelope with 89 requests, all requested_at 2026-12-07T08:58:11Z; the file predates the revision-5 export by 2h52m.",
+    "Gate test run once per brief: BENCH_META=1 npx vitest run tests/meta/evidence-file.test.ts --maxWorkers=1 via heavy-run.sh: 98 passed, 0 failed (all EV families EV-1..EV-140 plus guards EV-G1..EV-G7).",
+    "A6 check: measure/tracks.md line for bench_evidence_20261207 claims only \"in progress\"; no security state is claimed resolved, so no registry-overstatement check applies. A2 check: no draft-to-published status flip exists in this work; consent gate not applicable."
+  ],
+  "commands": [
+    "git rev-parse HEAD && git status --porcelain (HEAD = b9907f1, untracked debris only)",
+    "python3 -I read-only checks over docs/assets/data/evidence.json (shape, invariants, coverage, leak grep)",
+    "python3 -I recomputation of all 41 FR-15 rows from outcomes.sqlite + cost-order.sqlite, both opened with mode=ro",
+    "python3 -I comparison of 9 rebuilt build rows against docs/assets/data/real-work.json",
+    "grep -n requests /home/daniebo/Desktop/advantage-pr/measure/reports/bench-requests.json; ls -la on the request file (mtime 19:50 ICT)",
+    "TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"cd harness && set -o pipefail && BENCH_META=1 npx vitest run tests/meta/evidence-file.test.ts --maxWorkers=1\" -> 98 passed",
+    "sed/grep of harness/export-evidence.py lines 36-57, 1236-1254, 1355-1440, 1454-1650, 1770-1812 (role map, request loader, run_check reader, outcomes reader, new-row builder, seam defaults)"
+  ],
+  "changed_files": [
+    "measure/runs/bench_evidence_20261207/review-b-b9907f1.json",
+    "measure/runs/bench_evidence_20261207/review-b-b9907f1.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "escalate_human",
+  "confidence": "high",
+  "ratings": [
+    {"axis": "correctness", "score": 3, "evidence": "All 41 FR-15 rows recompute exactly from the live databases (zero mismatches), but the live file breaks FR-6 by answering none of the 89 existing requests (bench-requests.json, 12:50Z vs export 15:42Z)."},
+    {"axis": "test_meaning", "score": 4, "evidence": "Every FR-15/FR-16 claim has a failing-first test (EV-120..EV-140, Red exit 1 records in plan tasks 1.25/1.29) and the gate file passes 98/98, but no test covers the live request-file existence or envelope shape (finding F1/F2)."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "The track's committed diff touches only the exporter, evidence.json, the gate test, fixtures, the PUBLISH_ALLOW line and measure records (git diff --stat 3cbbe5a..b9907f1)."},
+    {"axis": "evidence_quality", "score": 5, "evidence": "Each claim carries a command result: full row recomputation matched 41/41, tally 1045/1/0/1323 vs record 1322, leak greps empty, gate run 98 passed."}
+  ]
+}

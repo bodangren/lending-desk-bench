@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "role": "review-c",
+  "track": "bench_evidence_20261207",
+  "phase": "Phase 1: Evidence file version 1 (Part A, due 2026-12-09)",
+  "baseline_sha": "3cbbe5a0f8d5600ec99c8687f32a5aeb9d252fee",
+  "phase_base_sha": "3cbbe5a0f8d5600ec99c8687f32a5aeb9d252fee",
+  "role_base_sha": "b9907f15237bdce05cbe318cc70097662c45cb32",
+  "audited_head_sha": "b9907f15237bdce05cbe318cc70097662c45cb32",
+  "contract_applicability": "applicable",
+  "status": "fail",
+  "summary": "The 98 exporter tests pass. The picker accepts the revision 5 envelope, but rejects 102 of its 110 counted rows. The request interface, review withdrawal, source validation and identity contracts also fail.",
+  "blocking_findings": [
+    "F-C1 [Blocker] review-c: The picker rejects counted evidence in revision 5. Read-only execution of advantage-pr/scripts/jobs/costorder.py:1578-1679 against the committed file and factory/live/ra-quota/cost-order.json gives 102 faults, 8 accepted rows and 137 skips. The faults are 33 null-token batch rows (18 build, 9 tests, 6 review), 42 unsupported real-work role rows (13 acceptance, 26 review, 3 strategy), 9 decided-only rows missing tasks (5 tests, 4 record), 4 build real-work rows with invalid accepted <= known <= tasks, 3 docs-and-ops rows absent from suiteRoleTypes and 11 rows with absent or stale dates (4 build, 7 tests). Examples are $.rows[49], [92], [105], [109], [58], [46] and [3]. The picker also requires four-class tokens on real-work rows. Do not invent token counts or dates. The PM must coordinate a compatible consumer for the FR-15 and FR-16 row shapes and the specified null values.",
+    "F-C2 [Blocker] review-c: The request producer and consumer use different envelopes. advantage-pr/scripts/jobs/cost-order:688-706 writes an object with version, generated_at and requests. harness/export-evidence.py:1236-1242 accepts only a list, and :1778 defaults the request path to None. Thus the exporter either ignores the default request file or exits 2 when it receives the picker's file. FR-6 and FR-12 require an answer for every request when the file exists. Read the default path and accept the actual request envelope, while retaining fail-closed validation.",
+    "F-C3 [Blocker] review-c: A withdrawn review run still contributes to the row's count, score and date. harness/export-evidence.py:861-904 sets the withdrawn mark but uses the original complete list for n, median, worst, evidence_date and the floor. A read-only three-pass check with a withdrawn newest pass returns counted true, n 3 and evidence_date 2026-12-03 for only two surviving passes. FR-3 and FR-16 require the withdrawn run to leave the aggregates and floor. EV-140 only checks the state marker, not these values.",
+    "F-C4 [Blocker] review-c: Missing nested source envelopes can publish an incomplete revision. harness/export-evidence.py:765-772 treats an absent models key in a present track suite as an empty list. Lines 917-924 also treat an absent checker key in real-work.json as an empty list. Both silently remove evidence rows. FR-1 defines a missing envelope as a failed read and requires the last good publication to stay live. Validate the envelopes before building rows.",
+    "F-C5 [Blocker] review-c: The new outcome groups merge providers without proof of identity. harness/export-evidence.py:1564-1572 groups by key, effort and role only, then :1594-1602 picks the first catalog identity. Revision 5 $.rows[96], [98], [106] and [121] each combine multiple providers with null canonical ids. FR-2 requires different routes with null ids to stay separate. For example $.rows[106] publishes 231 decided review runs as one glm-5.3 high row across two providers. Separate the source groups by the FR-2 identity rule before assigning a catalog identity."
+  ],
+  "nonblocking_findings": [
+    "F-C6 [Nit] review-c: The scratch Git helper at harness/tests/meta/evidence-file.test.ts:202-205 inherits the parent environment, unlike the exporter helper at :288-310. Git can consult the user's global configuration. The evidence input paths remain fixture-only. Set the scratch HOME and isolate Git configuration for this helper.",
+    "F-C7 [Nit] review-c: The exporter ignores untracked paths in the clean-tree check at harness/export-evidence.py:306-315. FR-1 says any uncommitted change; the test strategy at :478 explicitly leaves untracked files unpinned under accepted risk F12. Retain the recorded exception."
+  ],
+  "evidence": [
+    "The phase diff adds docs/assets/data/evidence.json and harness/export-evidence.py and changes harness/cron-daily.sh. Test-strategy.md:38-47 marks Review C applicable.",
+    "HEAD equals b9907f15237bdce05cbe318cc70097662c45cb32 before and after the audit. The checkout has only the three previously recorded untracked paths in git status.",
+    "harness/export-evidence.py:243-272,1752-1790 implements flag, environment and default precedence for all exporter inputs, including BENCH_EVIDENCE_REVIEW, BENCH_EVIDENCE_RUNS and BENCH_EVIDENCE_OUTCOMES_DB. F-C2 records the request default exception.",
+    "harness/export-evidence.py:1792-1859 reads the sources and builds all rows before publication. Lines 1954-1978 write a temporary file in the output directory and use os.replace. EV-8, EV-9 and EV-70 pass.",
+    "harness/export-evidence.py:1374-1391 and :1466-1477 open the run_check and outcomes databases with mode=ro and close them. The outcomes query reads only id, started_at, role, route and result. EV-43c, EV-43d and EV-129 pass.",
+    "harness/export-evidence.py:1532-1556,1834-1840 counts only decided exclusions by first reason and prints the tally to stderr. The committed green-p1e-export.log reports route_shape=1045 left_pick=1 ran_on_differs=0 role_no_row=1322. EV-125 and EV-132 pass.",
+    "harness/tests/meta/evidence-file.test.ts:215-279 puts fixture inputs and run records in a scratch repository. The exporter child receives a scratch HOME at :288-310. No exporter test opens the live run records, routes or databases. EV-90 and EV-G5 read only the committed public artifact outside the fixtures, as the strategy permits.",
+    "The exporter imports only standard library modules. The optional legacy real-work.ts path imports node:crypto, node:fs and node:path only. EV-111 passes.",
+    "The exact cron-daily.sh diff adds only docs/assets/data/evidence.json to PUBLISH_ALLOW at line 97. Lines 453-488 scan the complete candidate and refuse publication on failure. leak-check.ts:243-247 recursively scans docs, including the evidence file. EV-81 and EV-82 pass on fixture candidates. The daily exporter invocation belongs to Part B.",
+    "harness/package.json:10 includes tests/meta and excludes neither evidence-file.test.ts nor the two concurrent go_catalog test files. green-p1e-meta-logic.log:584,693,741 records all three files. The changed schedule file is cron-daily.sh, not a schedule test. The schedule gate ran 24 files with 19 known failures.",
+    "harness/export-evidence.py:1850-1864 rebuilds rows from current sources without copying previous rows. Lines 603-636 match withdrawn marks by key, role, area, suite and run id without effort. EV-120, EV-121 and EV-122 pass. F-C3 records a review aggregate defect.",
+    "In-memory execution of build_document on fixture paths yields 51 rows and equal serialized bytes apart from published_at for two clocks on the same day. No file was written. The fixed input order, sorted route lists and deterministic key insertion order hold for this check. EV-9 also proves no publication on a metadata-only change.",
+    "The committed file has schema bench-evidence/1, revision 5, 247 rows and the optional real_work_filter key. The picker's _support_evidence returns (None, None) at published_at. Its _row_state returns 8 ok, 102 fault and 137 skip using the checked-in picker configuration at the same time. The row fault breakdown is in F-C1. The 137 false rows are intentional skips, not schema faults.",
+    "The explicit 98-case gate ran once through heavy-run.sh, and all 98 cases passed. The aggregate logs report 62 files and 1311 cases in both BENCH_TRACK modes, with one known RA-24 failure. The schedule log reports 24 files and 305 cases, with 19 known failures. The supplied Red gate deviations remain recorded in the plan."
+  ],
+  "commands": [
+    "git log -1 --format=%H",
+    "git status --short",
+    "git diff --name-status 3cbbe5a0f8d5600ec99c8687f32a5aeb9d252fee b9907f15237bdce05cbe318cc70097662c45cb32",
+    "git log --format='%h %s' 3cbbe5a0f8d5600ec99c8687f32a5aeb9d252fee..b9907f15237bdce05cbe318cc70097662c45cb32",
+    "git diff 3cbbe5a0f8d5600ec99c8687f32a5aeb9d252fee b9907f15237bdce05cbe318cc70097662c45cb32 -- harness/cron-daily.sh",
+    "TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && BENCH_META=1 npx vitest run tests/meta/evidence-file.test.ts --maxWorkers=1\"",
+    "python3 -I -c (read-only AST execution of _support_evidence and _row_state with revision 5 and the checked-in picker configuration; 102 faults, 8 ok, 137 skip)",
+    "python3 -I -c (in-memory build_document fixture comparison and review_rows withdrawal check; equal bytes except clock, withdrawn review still counted)",
+    "python3 -I -c (read committed evidence JSON and count role, area, counted state and multi-provider outcome groups)",
+    "rg -n (inspect package gate selection, committed gate results, and real-work.ts imports)"
+  ],
+  "changed_files": [
+    "measure/runs/bench_evidence_20261207/review-c-b9907f1.json",
+    "measure/runs/bench_evidence_20261207/review-c-b9907f1.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "escalate_human",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis": "correctness", "score": 2, "evidence": "The picker rejects 102 counted rows and review_rows at exporter lines 861-904 counts withdrawn runs."},
+    {"axis": "test_meaning", "score": 3, "evidence": "98 real exporter cases pass, but EV-140 checks only the withdrawn state and does not check the aggregates."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "The phase log attributes the extra go_catalog implementation and tests to their concurrent track."},
+    {"axis": "evidence_quality", "score": 4, "evidence": "The gate and read-only execution of picker checks confirm specific row faults and support the file-line findings."}
+  ]
+}

@@ -1,0 +1,61 @@
+# Review B (security and data handling) — bench_evidence_20261207 — audited HEAD b9907f1
+
+Phase: Phase 1: Evidence file version 1 (Part A, due 2026-12-09)
+Role: review-b. Route: kimi-code-plan-cn/kimi-for-coding (duel pick run_id 8985).
+Scope: real-work rows, coverage, requests and ratings against spec FR-4 to FR-8,
+FR-12, FR-14 b and FR-15, plus privacy and data exposure.
+Method: read-only verification. No production code, test, plan or registry edits.
+No commit. HEAD confirmed at b9907f1 before and after the audit.
+
+## Verdict (provisional, refined below)
+
+FAIL — one blocking finding (F1, FR-6 unanswered requests). All row data,
+coverage, privacy and filter semantics verify clean.
+
+## Checks run
+
+1. Head and diff binding: HEAD = b9907f1 = audited_head_sha; role_base_sha equal;
+   phase_base_sha 3cbbe5a. Untracked debris only (.opencode/, harness/harness/,
+   harness/wt.txt) outside the audited diff.
+2. Live file shape (python3 -I, read-only): schema bench-evidence/1, revision 5,
+   published_at 2026-12-07T15:42:48Z, bench_commit 61b6f91, requests [],
+   ratings [], real_work_filter = cost-order/run_check/1. 247 rows
+   (171 batch, 76 real_work; 41 new FR-15 rows, 35 rebuilt real-work.json rows).
+3. New-row invariants over all 41 rows: decided >= 10; runs_checked +
+   runs_unchecked = decided; pass + fail = decided; pass_rate rounding;
+   sorted deduped routes; sorted roles; tokens null with the stated note;
+   suite null; window order. Zero violations.
+4. Independent recomputation from outcomes.sqlite and cost-order.sqlite (both
+   mode=ro), replicating the exporter logic: 41 groups at >= 10 decided runs,
+   41 file rows, zero mismatches on counts, dates, windows, routes, roles.
+   Threshold edges: 16 groups at 5-9 decided produce no row. Tally
+   route_shape=1045 left_pick=1 ran_on_differs=0 role_no_row=1323 (record 1322;
+   +1 is one run decided after export, expected drift). Run 8824 excluded by
+   left_pick=1.
+5. FR-14 b: 11 mixed-effort rebuilt rows counted:false "routes of mixed
+   effort"; 1 acceptance row "route variant outside effort value set"; 3
+   outside-set review rows (thinking, max, max) counted:false
+   "variant outside effort set" with counts kept.
+6. Coverage FR-5: all 28 routed keys x 6 role types covered; 114 no-evidence
+   rows all in the FR-2 shape.
+7. Privacy: exporter reads only id, started_at, role, route, result
+   (export-evidence.py:1472), opens mode=ro (1466, 1374). Live-file greps for
+   /home/, /Users/, session_id, task_tag, directory, ended_at, notes, plan,
+   unknown, private, "PM override", "ra-quota pick", substitution: all empty.
+8. Requests and ratings: see findings F1 and F2. ratings [] matches FR-7.
+9. Gate test run once per brief: evidence-file.test.ts 98 passed, 0 failed.
+10. A2: no draft-to-published flip in this work; not applicable.
+    A6: tracks.md claims only "in progress"; no overstatement.
+
+MEASURE_AGENT_RESULT
+role: review-b
+status: complete
+track: bench_evidence_20261207
+phase: Phase 1: Evidence file version 1 (Part A, due 2026-12-09)
+commits: none (audit-only; no commit made)
+tests_run: TMPDIR=/tmp/pg-green heavy-run.sh -c "cd harness && set -o pipefail && BENCH_META=1 npx vitest run tests/meta/evidence-file.test.ts --maxWorkers=1" -> 98 passed, 0 failed; plus python3 -I read-only recomputation and leak greps over the live file and databases
+files_changed: measure/runs/bench_evidence_20261207/review-b-b9907f1.json; measure/runs/bench_evidence_20261207/review-b-b9907f1.log
+plan_updates: none (report-only role; plan.md untouched)
+known_failures: none in the audited rows; blocking finding F1 (FR-6 unanswered requests) and Major F2 (request envelope shape) are open and need the PM
+handoff: Blocking F1 and Major F2 go to the orchestrator and the user. F1: the request file existed 2h52m before the revision-5 export and the evidence answers none of its 89 requests; the PM must rule whether a patched revision answers before task 1.7p pushes or answers start with the part B routine. F2: advantage-pr publishes an envelope while the exporter and the card describe a bare list; pointing --requests at the canonical path exits 2 and publishes nothing, so the routine cannot wire the request file until one side changes. Everything else in scope verifies clean: 41/41 new rows recompute exactly, threshold, left-pick rule, outside-set and mixed-effort rows, coverage, privacy and the real_work_filter meaning all hold. Side note for review-a: the review suite revision is hardcoded null (export-evidence.py:1901) because review.json carries no revision. The gate run left a gitignored harness/results.json.
+END_MEASURE_AGENT_RESULT
