@@ -63,7 +63,7 @@ The third gate runs `harness/schedule-tests/*`, which pins
 `harness/cron-daily.sh` that Green changes in part B. No gate may pass while
 a schedule test fails.
 
-## Phase 1: Evidence file version 1 (Part A, due 2026-12-09)
+## Phase 1: Evidence file version 1 (Part A, due 2026-12-09) [checkpoint: 9255df7]
 
 The Red role writes the tests. It changes no file outside `harness/`
 test folders, fixtures, and `measure/`.
@@ -190,7 +190,7 @@ test folders, fixtures, and `measure/`.
   G-META-2 and the schedule compare belong to phase acceptance per the
   strategy section 3.4 (they run after Green against the Green HEAD).
 
-## Phase 1a: Evidence file revision 2 (card amendment, 2026-12-07)
+## Phase 1a: Evidence file revision 2 (card amendment, 2026-12-07) [checkpoint: 125aa4d]
 
 Revision 2 adds the run date and the run effort of FR-13. It publishes
 before the reviews of Phase 1b.
@@ -263,7 +263,7 @@ before the reviews of Phase 1b.
   from this track. Phase 1 lint form exits 0. FR-13 f counts: 4 real
   effort, 219 unrecorded, 50 dated batch rows and 138 null.
 
-## Phase 1c: Evidence file revision 3 (card amendment, 2026-12-07 22:30)
+## Phase 1c: Evidence file revision 3 (card amendment, 2026-12-07 22:30) [checkpoint: 6b28d91]
 
 Revision 3 adds the FR-14 effort rules. It publishes before the reviews
 of Phase 1b.
@@ -337,7 +337,7 @@ of Phase 1b.
   0. FR-14 counts: 4 variant effort, 49 default, 219 unrecorded, 134
   dated rows (99 batch), 0 real-work mixed-effort counted:false.
 
-## Phase 1d: Evidence file revision 4 (card amendment, 2026-12-07 23:45)
+## Phase 1d: Evidence file revision 4 (card amendment, 2026-12-07 23:45) [checkpoint: fa33723]
 
 Revision 4 adds the FR-15 rules. It publishes before the reviews
 of Phase 1b.
@@ -485,7 +485,7 @@ of Phase 1b.
     the first route. This finishing route made no code change and no
     delegation.
 
-## Phase 1e: Evidence file revision 5 (card amendment, 2026-12-07 23:45)
+## Phase 1e: Evidence file revision 5 (card amendment, 2026-12-07 23:45) [checkpoint: ea8068b]
 
 Revision 5 adds the FR-16 rules. It publishes before the reviews
 of Phase 1b.
@@ -749,7 +749,7 @@ test folders, fixtures, and `measure/`.
 - [ ] 2.13 Adversarial. Try to keep the old behavior alive: a Go-only pick,
   a skipped watch event, a scoreless run that silently drops real-work
   changes, a budget without a stop. Owner role: adversarial-testing.
-- [x] 2.14 UX browser review. NOT APPLICABLE per test-strategy.md default
+- [x] 2.14 `3cbbe5a` UX browser review. NOT APPLICABLE per test-strategy.md default
   D10 (the track governs no page; `evidence.json` is data and no page
   reads it). Closed under the section 1.2 browser rule with the strategy
   commit `3cbbe5a0f8d5600ec99c8687f32a5aeb9d252fee` on this line as

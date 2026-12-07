@@ -985,10 +985,10 @@ The spec fixes each one before its own review.
   `fewer than 3 counted passes`. A missing-field pass keeps the FR-2
   missing-field texts. Pass numbers in reasons keep the source `pass`
   value.
-- **Record batch rows: no suite.** Revision 3 holds 28 `record` batch
-  rows. Each row takes `counted: false` with reason `no evidence` and
-  no date. No record batch suite exists in the repo. Checks on
-  2026-12-07: `SUITE_IDS` in `harness/export-evidence.py` line 28 lists
+- **Record batch rows: no suite.** Every record batch row takes
+  `counted: false` with reason `no evidence` and no date. No record
+  batch suite exists in the repo. Checks on 2026-12-07: `SUITE_IDS` in
+  `harness/export-evidence.py` line 28 lists
   build, bugfix, tests, change, review and docs-and-ops only. The test
   suite list in `harness/tests/meta/evidence-file.test.ts` line 377
   lists the same six suites. The `harness/` suite folders hold `bugfix`,
@@ -999,8 +999,8 @@ The spec fixes each one before its own review.
   record task set with fixtures and a grader. One scored run per pass.
   At least 3 passes per route. Run states and dates in a source file
   the exporter reads. A suite id and revision for the suite table. No
-  such suite exists. This amendment creates none. The 28 rows stay
-  `counted: false` at revision 5.
+  such suite exists. This amendment creates none. Every record batch
+  row stays `counted: false` at revision 5.
 - **Record reason text.** The rows keep reason `no evidence` unless the
   gate tests allow the text `no record suite`. Green changes the text
   only when each pin still holds with the new text. Green otherwise
