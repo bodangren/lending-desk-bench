@@ -1156,7 +1156,7 @@ Finding dispositions:
 - F-C10 [Nit] review-c: FIX (record only; task 1.44 gives the
   log rule; old logs keep their text).
 
-- [~] 1.41 Red: Extend `harness/tests/meta/evidence-file.test.ts`
+- [x] 1.41 `f1fdc34` Red: Extend `harness/tests/meta/evidence-file.test.ts`
   with the FR-20 cases and fixtures. Owner role: mid-red.
   The plain-route case uses a `tracks-two-arms.json` copy.
   The copy holds no route suffix.
@@ -1196,11 +1196,54 @@ Finding dispositions:
   Changed cases in this task: EV-10, EV-43g and EV-53 give
   exit 2 for a named absent catalog or run_check path.
   EV-3 keeps the missing previous pin unchanged.
-- [ ] 1.42 Red: Run the gate test file through `heavy-run.sh`,
+  Evidence: commit `f1fdc34` adds EV-158 to EV-167.
+  It updates EV-10, EV-43g and EV-53 to the FR-20 rule.
+  EV-10: the catalog seam and the run_check seam name a
+  missing file. Each case exits 2.
+  The unnamed catalog path keeps the stored identity.
+  EV-43g: the flag and the seam name a missing run_check file.
+  Each case exits 2.
+  EV-53: a named missing catalog path exits 2.
+  The unnamed catalog path keeps the stored identity.
+  EV-3 keeps the named absent `--previous` pin unchanged.
+  Fixtures: `previous-rev7.json` holds revision 7.
+  Run records `xx-a-fr20-r1` and `xx-b-fr20-r1` give `default`.
+  Run records `xh-a-fr20-r1` and `xl-b-fr20-r1` give high and low.
+  The labeled fixture count is 89.
+  F6 cases: EV-158 is the plain-route sticky-mark reproducer.
+  EV-159 covers the FR-20 table.
+  The table covers sticky marks and old suite revisions.
+  It covers named, `default`, suffix-only and no-record efforts.
+  It covers mixed efforts and all runs withdrawn.
+  F9 case: EV-160 holds both totals arrays `[null]`.
+  The row gets `counted: false` with reason `missing score`.
+  F-C11 cases: EV-161 names each changed absent cell.
+  EV-162 pins directory, empty, invalid, wrong top-level and
+  null nested cells for each source in the FR-20 table.
+  EV-163 pins the unnamed default absent results.
+  F-C12 cases: EV-164 covers review score `NaN` and `1e309`.
+  EV-165 covers each row of the FR-20 numeric fields table.
+  The cases write source text with `NaN` and `1e309`.
+  Each output parses as strict JSON in the cases.
+  EV-166 pins `allow_nan=False` in the serializer.
+  No source field outside the table publishes a number.
+  The backstop is covered by the row-level cases only.
+  Already satisfied at `f1fdc34`: EV-160, EV-162, EV-163 and
+  EV-167 pass at HEAD. They pin the guard, the spot cells,
+  the defaults and the revision rule.
+  Sorted-list check: `python3 -I` read each new `toEqual`
+  literal. Each literal is sorted.
+- [~] 1.42 Red: Run the gate test file through `heavy-run.sh`,
   one file at a time. Save the logs under
   `measure/runs/bench_evidence_20261207/`. Record the exit
   code and the failing case names in this task.
   Owner role: mid-red.
+  Evidence: the gate ran at `f1fdc34` through `heavy-run.sh`.
+  Exit code is 1. Tests: 9 failed, 116 passed, 125 total.
+  Failing cases: EV-10, EV-43g, EV-53, EV-158, EV-159, EV-161,
+  EV-164, EV-165 and EV-166.
+  Log: `measure/runs/bench_evidence_20261207/red-f1fdc34.log`.
+  This task stays `[~]` until Green starts.
 - [ ] 1.43 Green: Implement FR-20 in `harness/export-evidence.py`.
   Publish revision 8 from a clean detached worktree of the
   Green base.
