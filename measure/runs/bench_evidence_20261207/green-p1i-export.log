@@ -1,0 +1,4 @@
+outcomes: excluded decided runs: route_shape=1045 left_pick=1 ran_on_differs=0 role_no_row=1327
+export command: python3 -I harness/export-evidence.py --out docs/assets/data/evidence.json --bench-commit 9da253446a79ae6409554deb78385202cdd56b1e --previous docs/assets/data/evidence.json --runs-dir /home/daniebo/Desktop/lending-desk-bench/runs --outcomes-db /home/daniebo/.local/state/ra-quota/outcomes.sqlite --run-check /home/daniebo/.local/state/ra-quota/cost/cost-order.sqlite --requests /home/daniebo/Desktop/advantage-pr/measure/reports/bench-requests.json
+exit_code: 0
+leak_check: exit 0

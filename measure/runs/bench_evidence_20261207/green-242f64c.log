@@ -1,0 +1,13 @@
+MEASURE_AGENT_RESULT
+role: jr-green
+status: complete
+track: bench_evidence_20261207
+phase: Phase 1i: Part A fix round 3 (review findings at bc76629)
+commits: 9da2534 exporter; 242f64c revision 8
+tests_run: Targeted Red command at role base: exit 1, 9 failed and 116 passed (125 total). Targeted Green command: exit 0, 125 passed. `npm run test:meta:logic`: exit 1, 1337 passed and 1 known RA-24 failure. `BENCH_TRACK=change npm run test:meta:logic`: exit 1, 1337 passed and 1 known RA-24 failure. `BENCH_META=1 npx vitest run schedule-tests --maxWorkers=1`: exit 1, 286 passed and 19 known schedule failures. Export: exit 0. Leak check: exit 0.
+files_changed: harness/export-evidence.py; docs/assets/data/evidence.json
+plan_updates: 1.42 [x] f1fdc34; 1.43 and 1.44 [x] 242f64c with gate and revision-8 evidence
+known_failures: The full meta gates retain the known go_catalog RA-24 failure. The schedule gate retains 19 known schedule failures.
+handoff: Revision 8 commit is 242f64ce7d46ae2228999beae6c7018f955289de. Exporter commit is 9da253446a79ae6409554deb78385202cdd56b1e. Rows 122 and 133 changed through new pass runs 9017, 9026, 9021 and 9046. The request source now has 77 entries; 13 previous request ids are absent, with no additions. Requests: scored 0, scheduled 39, skipped 38. Skip reason: no batch path for this provider (38). No files were pushed. Phase baseline: b3a2ae14734cb1f26dc12b17a989695e40f850f8. Initial role base: 21a247802fdcb8b603979c3ef1439561dc23de98. Red commit f1fdc34 is inside the phase range. Final Green HEAD is recorded after the plan-evidence commit.
+dispositions: F6=FIX; F9=FIX; F-C11=FIX; F-C12=FIX; F-C10=FIX
+END_MEASURE_AGENT_RESULT

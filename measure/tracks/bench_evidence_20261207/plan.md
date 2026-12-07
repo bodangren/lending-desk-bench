@@ -1233,7 +1233,7 @@ Finding dispositions:
   the defaults and the revision rule.
   Sorted-list check: `python3 -I` read each new `toEqual`
   literal. Each literal is sorted.
-- [~] 1.42 Red: Run the gate test file through `heavy-run.sh`,
+- [x] 1.42 `f1fdc34` Red: Run the gate test file through `heavy-run.sh`,
   one file at a time. Save the logs under
   `measure/runs/bench_evidence_20261207/`. Record the exit
   code and the failing case names in this task.
@@ -1243,8 +1243,9 @@ Finding dispositions:
   Failing cases: EV-10, EV-43g, EV-53, EV-158, EV-159, EV-161,
   EV-164, EV-165 and EV-166.
   Log: `measure/runs/bench_evidence_20261207/red-f1fdc34.log`.
-  This task stays `[~]` until Green starts.
-- [ ] 1.43 Green: Implement FR-20 in `harness/export-evidence.py`.
+  Green reran the same command before editing. It failed with the same
+  nine cases. The targeted Green run then passed 125 of 125 checks.
+- [x] 1.43 `242f64c` Green: Implement FR-20 in `harness/export-evidence.py`.
   Publish revision 8 from a clean detached worktree of the
   Green base.
   Use an explicit `--bench-commit` flag.
@@ -1260,7 +1261,25 @@ Finding dispositions:
   Make exactly one evidence-file commit for revision 8.
   Do not push anything.
   Owner role: jr-green.
-- [ ] 1.44 Green: Run the gate commands from the Test commands
+  Evidence: exporter commit `9da2534` implements FR-20. Revision 8 is
+  commit `242f64c`, created from a clean detached worktree. The export
+  used `--bench-commit` `9da253446a79ae6409554deb78385202cdd56b1e`,
+  revision 7 as `--previous`, the real runs directory, the real outcomes
+  database, the live run_check database and the real request file.
+  Export exit code: 0. Stderr:
+  `outcomes: excluded decided runs: route_shape=1045 left_pick=1
+  ran_on_differs=0 role_no_row=1327`.
+  The leak check passed. No model ran and no network call was made.
+  Revision 8 has 247 rows. Compared with revision 7, 245 rows are
+  identical. The changed rows are row 122, gpt-6.2-sol high review
+  real_work, and row 133, tinsel-alpha-free default tests real_work.
+  Their new pass runs are 9017 and 9026 for gpt-6.2-sol, and 9021 and
+  9046 for tinsel-alpha-free. No other row changed. The live request
+  source now has 77 entries. Thirteen revision-7 request ids are absent
+  from that source; no request ids were added. The top-level revision is
+  8, and only `published_at` and `bench_commit` also changed.
+  Pushed nothing.
+- [x] 1.44 `242f64c` Green: Run the gate commands from the Test commands
   section through `heavy-run.sh`. Save the logs under
   `measure/runs/bench_evidence_20261207/`.
   Record the exit codes in this task. Owner role: jr-green.
@@ -1285,6 +1304,28 @@ Finding dispositions:
   The log holds known_failures and handoff fields.
   The log ends with the whole line
   `END_MEASURE_AGENT_RESULT`.
+  Evidence: gates ran through `heavy-run.sh`, one at a time. Targeted
+  evidence-file gate: exit 0, 125 passed. `npm run test:meta:logic`:
+  exit 1, 1337 passed and the known RA-24 failure. The
+  `BENCH_TRACK=change` meta gate: exit 1, 1337 passed and the same
+  known RA-24 failure. The schedule gate: exit 1, 286 passed and the
+  19 known schedule failures. Logs:
+  `green-p1i-meta-logic.log`,
+  `green-p1i-meta-logic-track-change.log`, and
+  `green-p1i-schedule.log`.
+  FR-20 acceptance facts for revision 8, columns rows, counted, allowed
+  real effort, default, unrecorded, dated:
+  - acceptance batch 14, 0, 0, 0, 14, 0; real_work 26, 13, 13, 3, 10, 26.
+  - build batch 51, 33, 0, 33, 18, 33; real_work 9, 0, 1, 6, 2, 9.
+  - record batch 25, 0, 0, 0, 25, 0; real_work 4, 4, 2, 2, 0, 4.
+  - review batch 20, 6, 4, 0, 16, 7; real_work 29, 26, 20, 6, 0, 29.
+  - strategy batch 25, 0, 0, 0, 25, 0; real_work 3, 3, 3, 0, 0, 3.
+  - tests batch 35, 16, 0, 16, 19, 16; real_work 6, 6, 3, 3, 0, 6.
+  - All rows: 247, 107, 46, 69, 129, 133.
+  Requests answered: 77; scored 0, scheduled 39, skipped 38.
+  Scheduled reason: `next routine run` (39). Skip reason:
+  `no batch path for this provider` (38).
+  Role log: `measure/runs/bench_evidence_20261207/green-242f64c.log`.
 
 ## Phase 1b: Part A reviews, acceptance and publication (Part A, due 2026-12-09)
 

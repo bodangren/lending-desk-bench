@@ -1,0 +1,3 @@
+command: TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "cd /home/daniebo/Desktop/lending-desk-bench/harness && BENCH_TRACK=change npm run test:meta:logic"
+exit_code: 1
+summary: 1337 passed; 1 known go_catalog RA-24 failure.
