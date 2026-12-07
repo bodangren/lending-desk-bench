@@ -236,6 +236,21 @@ const SNAPSHOT_FILE = /^go-catalog-(\d{4}-\d{2}-\d{2})\.json$/;
 const SNAPSHOT_KEYS = ["fetched_at", "raw_body", "sha256", "url"];
 const UTC_TIMESTAMP = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2}):(\d{2})(?:\.(\d+))?Z$/;
 
+/** True when the string holds an unpaired UTF-16 surrogate, which UTF-8 cannot encode. */
+function hasLoneSurrogate(value: string): boolean {
+  for (let index = 0; index < value.length; index += 1) {
+    const code = value.charCodeAt(index);
+    if (code >= 0xd800 && code <= 0xdbff) {
+      const next = value.charCodeAt(index + 1);
+      if (Number.isNaN(next) || next < 0xdc00 || next > 0xdfff) return true;
+      index += 1;
+    } else if (code >= 0xdc00 && code <= 0xdfff) {
+      return true;
+    }
+  }
+  return false;
+}
+
 /** A UTC timestamp whose date and time fields all name a real calendar instant. */
 function isUtcTimestamp(value: unknown): value is string {
   if (typeof value !== "string") return false;
@@ -534,6 +549,9 @@ export async function loadRunSnapshot(
     throw new GoSnapshotError(`${name} does not hold the UTC date of its fetched_at`);
   }
   if (typeof envelope.raw_body !== "string") throw new GoSnapshotError(`${name} has an invalid raw_body`);
+  if (hasLoneSurrogate(envelope.raw_body)) {
+    throw new GoSnapshotError(`${name} has a raw_body that cannot be encoded as UTF-8`);
+  }
   const sha256 = pricingSha256(envelope.raw_body);
   if (envelope.sha256 !== sha256) throw new GoSnapshotError(`${name} has a sha256 that does not match raw_body`);
   let catalog: NormalizedGoCatalog;
