@@ -25,6 +25,10 @@ routine publication days after the Go reset of 2026-12-18).
 - `[b]` marks a task that waits. It carries `deferred:<owner>` on its line.
 - `[x]` marks a task that is done. Its line carries a commit SHA.
 
+- Later-role tasks (reviews, adversarial testing, phase acceptance,
+  publication, report) live in the "b" phases, so that the phase under
+  review holds no open task.
+
 ## Commit messages
 
 - `measure(bench_evidence):` for the plan edits and the registry edits.
@@ -154,11 +158,12 @@ test folders, fixtures, and `measure/`.
   call. Owner role: jr-green.
 - [ ] 1.7 Green: Add `docs/assets/data/evidence.json` to `PUBLISH_ALLOW`
   in `harness/cron-daily.sh`, and run the leak check
-  (`harness/model-guide/leak-check.ts`) over the publish candidate before
-  publication. After reviews 1.10 to 1.14 pass, publish
-  `docs/assets/data/evidence.json` revision 1 on `main` with `ratings: []`
-  and `"requests": []`. Commit the exporter with its output in the same
-  commit. Owner role: jr-green.
+  (`harness/model-guide/leak-check.ts`) over the candidate before
+  publication. Generate `docs/assets/data/evidence.json` revision 1 on
+  local `main` with `ratings: []` and `"requests": []` (no
+  `real_work_filter` key). Commit the exporter with its output in ONE
+  commit on local `main`, NOT pushed. The push of `main` is task 1.7p
+  in Phase 1b. Owner role: jr-green.
 - [ ] 1.8 Green: Confirm the committed Red tests at the Green HEAD. Green
   edits no test file. If a committed Red test contradicts the spec, Green
   stops and returns a blocked result whose handoff asks for a Mid Red retry.
@@ -167,6 +172,8 @@ test folders, fixtures, and `measure/`.
   commands section through `heavy-run.sh`. Save the logs at
   `measure/runs/bench_evidence_20261207/`. Record the exit codes and the
   summary lines in this task. Owner role: jr-green.
+## Phase 1b: Part A reviews, acceptance and publication (Part A, due 2026-12-09)
+
 - [ ] 1.10 Review A. Check the file shape, row identity, the count rule,
   and the batch rows against spec FR-1 to FR-3. Owner role: review-a.
 - [ ] 1.11 Review B. Check real-work rows, coverage, requests, and ratings
@@ -179,9 +186,13 @@ test folders, fixtures, and `measure/`.
   gap: a merged identity, a carried stale score, a filled gap from a nearby
   model, an averaged cross-suite row, a test-writing score published as
   build, a cost in a rating. Owner role: adversarial-testing.
-- [ ] 1.14 Phase acceptance. Check Phase 1 against the spec and the plan.
-  Run the three gate commands from the Test commands section. Owner role:
-  phase-acceptance.
+- [ ] 1.14 Phase acceptance. Check "Phase 1: Evidence file version 1 (Part
+  A, due 2026-12-09)" against the spec and the plan. Run the three gate
+  commands from the Test commands section. Owner role: phase-acceptance.
+- [ ] 1.7p Publish. Push local `main` with the revision-1
+  `docs/assets/data/evidence.json` after tasks 1.10 to 1.14 pass. Owner:
+  orchestrator through a one-off coder session with the PM card as
+  authorization. Record the pushed range and `git rev-parse origin/main`.
 - [ ] 1.15 Report to the PM tools session: the part A commit id on `main`
   and the "facts changed" list (evidence file live, schema, revision, row
   counts by area and role type). Send before the 2026-12-09 due date. Owner
@@ -247,6 +258,8 @@ test folders, fixtures, and `measure/`.
   `heavy-run.sh` (including the schedule-tests gate, which pins
   `cron-daily.sh`). Save the logs at
   `measure/runs/bench_evidence_20261207/`. Owner role: jr-green.
+## Phase 2b: Part B reviews and acceptance (Part B, due 2026-12-11)
+
 - [ ] 2.10 Review A. Check the routine text against FR-9 and FR-9a: the steps, the
   routed-list and request-file inputs, the watch events, and the named
   retired steps. Owner role: review-a.
@@ -259,10 +272,11 @@ test folders, fixtures, and `measure/`.
 - [ ] 2.13 Adversarial. Try to keep the old behavior alive: a Go-only pick,
   a skipped watch event, a scoreless run that silently drops real-work
   changes, a budget without a stop. Owner role: adversarial-testing.
-- [ ] 2.14 UX browser review. Open the published results pages at desktop
-  and mobile widths after a routine publication. Check that the new revision
-  renders with no empty box and no broken link. Owner role:
-  ux-browser-review.
+- [x] 2.14 UX browser review. NOT APPLICABLE per test-strategy.md default
+  D10 (the track governs no page; `evidence.json` is data and no page
+  reads it). Closed under the section 1.2 browser rule with the strategy
+  commit `3cbbe5a0f8d5600ec99c8687f32a5aeb9d252fee` on this line as
+  evidence; no browser run. Owner role: ux-browser-review.
 - [ ] 2.15 Phase acceptance. Check Phase 2 against the spec and the plan.
   Run the three gate commands from the Test commands section. Owner role:
   phase-acceptance.
