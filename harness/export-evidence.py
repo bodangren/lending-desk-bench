@@ -208,36 +208,52 @@ def real_work_effort(routes):
     return "unrecorded", "routes of mixed effort"
 
 
+def all_run_efforts(runs, runs_dir):
+    """The giving efforts of all runs of a row, live and withdrawn (FR-21)."""
+    giving = set()
+    for run in runs:
+        if not isinstance(run, dict):
+            continue
+        effort = run_record_effort(runs_dir, run.get("run_id"))
+        if effort is not None:
+            giving.add(effort)
+    return giving
+
+
+def resolve_effort(giving, routes):
+    """The one effort function of every batch row (FR-14, FR-21).
+
+    Returns (effort, mixed). One giving effort is the row effort. With no
+    giving effort, or with a mixed set, a single named route suffix gives
+    the effort and else "unrecorded" stands. The mixed flag is true for two
+    or more giving efforts.
+    """
+    if len(giving) == 1:
+        return next(iter(giving)), False
+    suffixes = set()
+    for route in routes:
+        if isinstance(route, str):
+            _key, suffix = derive_route(route)
+            if suffix in VALUE_EFFORTS:
+                suffixes.add(suffix)
+    effort = next(iter(suffixes)) if len(suffixes) == 1 else "unrecorded"
+    return effort, len(giving) > 1
+
+
 def apply_run_records(row, runs, runs_dir):
-    """Set run dates, the row date and the row effort from run records."""
+    """Set run dates and the row effort from run records.
+
+    Effort and the mixed-effort test run over all runs, live and withdrawn.
+    Returns the mixed-effort flag.
+    """
     for run in runs:
         if not isinstance(run, dict):
             continue
         run["date"] = run_record_date(runs_dir, run.get("run_id"))
-    live = [run for run in runs
-            if isinstance(run, dict) and run.get("state") != "withdrawn"]
-    dates = [run.get("date") for run in live
-             if isinstance(run.get("date"), str)]
-    row["evidence_date"] = max(dates) if dates else None
-    giving = set()
-    for run in live:
-        effort = run_record_effort(runs_dir, run.get("run_id"))
-        if effort is not None:
-            giving.add(effort)
-    row["_giving_efforts"] = sorted(
-        set(run_record_effort(runs_dir, run.get("run_id"))
-            for run in runs) - {None})
-    if len(giving) == 1:
-        row["effort"] = next(iter(giving))
-    elif len(giving) > 1:
-        row["counted"] = False
-        row["not_counted_reason"] = "mixed run effort"
-        if row.get("effort") not in NAMED_EFFORTS:
-            row["effort"] = "unrecorded"
-    else:
-        if row.get("effort") not in NAMED_EFFORTS:
-            row["effort"] = "unrecorded"
-    return giving
+    giving = all_run_efforts(runs, runs_dir)
+    row["_giving_efforts"] = sorted(giving)
+    row["effort"], mixed = resolve_effort(giving, row.get("routes", []))
+    return mixed
 
 
 ARM_RE = re.compile(r"^(?:[a-z]+-)?([ab])-")
@@ -257,6 +273,7 @@ def run_arm(run_id):
 
 
 ALL_WITHDRAWN = "all runs withdrawn"
+MIXED_EFFORT = "mixed run effort"
 
 
 def is_number(value):
@@ -271,24 +288,55 @@ def finite_or_none(value):
     return value if finite_number(value) else None
 
 
+def run_aggregate(runs):
+    """The one aggregate of n, worst and median over live runs (FR-21).
+
+    A live run with a finite score counts and enters worst and median.
+    A live run with a missing score counts and enters no aggregate. A live
+    run with a non-finite score counts nowhere. Worst and median are None
+    with no finite live score.
+    """
+    live = [run for run in runs
+            if isinstance(run, dict) and run.get("state") != "withdrawn"]
+    counting = [run for run in live if not run.get("_nonfinite")]
+    scores = [run["score"] for run in counting if finite_number(run.get("score"))]
+    return (len(counting),
+            min(scores) if scores else None,
+            median_of(scores) if scores else None)
+
+
 def recompute_live(row):
     """Recompute n, worst, median and evidence_date over the live runs.
 
-    Live means not withdrawn (FR-17). The row keeps its reason when it
-    holds one; a row with no live run is not counted.
+    Live means not withdrawn (FR-17).
     """
     runs = [run for run in row.get("runs", []) if isinstance(run, dict)]
     live = [run for run in runs if run.get("state") != "withdrawn"]
-    scores = [run["score"] for run in live if is_number(run.get("score"))]
     dates = [run["date"] for run in live if isinstance(run.get("date"), str)]
-    row["n"] = len(live)
-    row["worst"] = min(scores) if scores else None
-    row["median"] = median_of(scores) if scores else None
+    row["n"], row["worst"], row["median"] = run_aggregate(runs)
     row["evidence_date"] = max(dates) if dates else None
-    if not live:
+
+
+def set_batch_state(row, defect, mixed):
+    """Set counted and the reason of a batch row.
+
+    A first-defect reason wins, then "all runs withdrawn", then "mixed run
+    effort" (FR-21).
+    """
+    live = [run for run in row.get("runs", [])
+            if isinstance(run, dict) and run.get("state") != "withdrawn"]
+    if defect is not None:
         row["counted"] = False
-        if not row.get("not_counted_reason"):
-            row["not_counted_reason"] = ALL_WITHDRAWN
+        row["not_counted_reason"] = defect
+    elif not live:
+        row["counted"] = False
+        row["not_counted_reason"] = ALL_WITHDRAWN
+    elif mixed:
+        row["counted"] = False
+        row["not_counted_reason"] = MIXED_EFFORT
+    else:
+        row["counted"] = True
+        row["not_counted_reason"] = None
 
 
 class Fail(Exception):
@@ -731,26 +779,91 @@ def make_batch_row(key, canonical, family, effort, role, suite_id,
     }
 
 
-def finish_batch_runs(row, runs, repeat_n, repeat_worst, repeat_median):
-    live = [run for run in runs if run.get("state") != "withdrawn"]
-    if len(live) != len(runs):
-        scores = [run["score"] for run in live
-                  if isinstance(run.get("score"), (int, float))
-                  and not isinstance(run.get("score"), bool)]
-        row["n"] = len(live)
-        row["worst"] = min(scores) if scores else None
-        row["median"] = median_of(scores) if scores else None
-    else:
-        row["n"] = (None if is_number(repeat_n) and not finite_number(repeat_n)
-                    else repeat_n if isinstance(repeat_n, int) else len(runs))
-        row["worst"] = finite_or_none(repeat_worst)
-        row["median"] = finite_or_none(repeat_median)
+def finish_batch_runs(row, runs, defect, mixed):
     row["runs"] = runs
-    if not live:
-        row["counted"] = False
-        if not row.get("not_counted_reason"):
-            row["not_counted_reason"] = "all runs withdrawn"
+    recompute_live(row)
+    set_batch_state(row, defect, mixed)
     return row
+
+
+def batch_runs(run_ids, totals, state_of, arm_tokens):
+    """The run list of one batch entry; a non-finite score publishes null."""
+    runs = []
+    for index, run_id in enumerate(run_ids):
+        score = totals[index] if index < len(totals) else None
+        run = {
+            "run_id": run_id,
+            "arm": run_arm(run_id),
+            "date": None,
+            "score": finite_or_none(score),
+            "state": state_of,
+            "tokens": arm_tokens,
+        }
+        if is_number(score) and not finite_number(score):
+            run["_nonfinite"] = True
+        runs.append(run)
+    return runs
+
+
+def number_defect(source, field, label, required=True):
+    """The defect of one numeric field: non-finite, else missing."""
+    value = source.get(field) if isinstance(source, dict) else None
+    if is_number(value) and not finite_number(value):
+        return "non-finite %s" % label
+    if required and not is_number(value):
+        return "missing %s" % label
+    return None
+
+
+def benchmark_defect(entry):
+    """The first defect of a benchmark model in the FR-17 field order (FR-21).
+
+    Each field checks its missing or invalid state first and its
+    non-finite state next, so the earliest field names the reason.
+    """
+    score = entry.get("score")
+    usage = entry.get("usage")
+    repeats = entry.get("repeats")
+    sources = entry.get("sources")
+    if not isinstance(entry.get("id"), str) or entry.get("id") == "":
+        return "missing id"
+    if not isinstance(score, dict):
+        return "missing score.total"
+    defect = number_defect(score, "total", "score.total")
+    if defect is not None:
+        return defect
+    for field in ("input", "output", "cacheRead", "cacheWrite"):
+        if not isinstance(usage, dict) or field not in usage:
+            return "missing usage"
+        if is_number(usage.get(field)) and not finite_number(usage.get(field)):
+            return "non-finite usage.%s" % field
+    if entry.get("ranked") is not True:
+        return "ranked is not true"
+    if not isinstance(entry.get("trust"), dict) or entry["trust"].get("rankable") is not True:
+        return "trust.rankable is not true"
+    if not isinstance(repeats, dict):
+        return "repeats.n below 1"
+    count = repeats.get("n")
+    if is_number(count) and not finite_number(count):
+        return "non-finite repeats.n"
+    if not isinstance(count, int) or isinstance(count, bool) or count < 1:
+        return "repeats.n below 1"
+    if not isinstance(repeats.get("runs"), list):
+        return "missing repeats.runs"
+    if isinstance(repeats.get("totals"), list) and any(
+            is_number(value) and not finite_number(value) for value in repeats["totals"]):
+        return "non-finite score"
+    for field in ("median", "worst"):
+        value = repeats.get(field)
+        if is_number(value) and not finite_number(value):
+            return "non-finite repeats.%s" % field
+        if not is_number(value):
+            return "missing repeats.%s" % field
+    if not isinstance(entry.get("fixture_revision"), int):
+        return "missing fixture_revision"
+    if isinstance(sources, dict) and not isinstance(sources.get("regrade"), str):
+        return "missing sources.regrade"
+    return None
 
 
 def benchmark_rows(models, catalog, prev_rows_list, current_rev, runs_dir):
@@ -769,97 +882,70 @@ def benchmark_rows(models, catalog, prev_rows_list, current_rev, runs_dir):
         canonical, family = catalog_identity(catalog, route) if routes else (None, None)
         usage = entry.get("usage")
         row_tokens = tokens_of(usage) if "usage" in entry else None
-        non_finite = None
-        score = entry.get("score")
-        if (isinstance(score, dict) and is_number(score.get("total"))
-                and not finite_number(score.get("total"))):
-            non_finite = "non-finite score.total"
         if isinstance(usage, dict):
             for field in ("input", "output", "cacheRead", "cacheWrite"):
                 if field in usage and is_number(usage.get(field)) and not finite_number(usage.get(field)):
-                    non_finite = non_finite or "non-finite usage.%s" % field
                     if row_tokens is not None:
                         token_field = {"cacheRead": "cache_read", "cacheWrite": "cache_write"}.get(field, field)
                         row_tokens[token_field] = None
-        repeats_source = entry.get("repeats")
-        if isinstance(repeats_source, dict):
-            for field in ("n", "median", "worst"):
-                if (field in repeats_source and is_number(repeats_source.get(field))
-                        and not finite_number(repeats_source.get(field))):
-                    non_finite = non_finite or "non-finite repeats.%s" % field
-            if isinstance(repeats_source.get("totals"), list):
-                if any(is_number(value) and not finite_number(value) for value in repeats_source["totals"]):
-                    non_finite = non_finite or "non-finite score"
         if "usage" in entry and not isinstance(usage, dict):
             row_tokens = None
         row = make_batch_row(key, canonical, family, effort, "build",
                              "build", current_rev, None, routes)
         row["tokens"] = row_tokens
-        defect = non_finite
-        if defect is None and (not isinstance(entry.get("id"), str) or entry.get("id") == ""):
-            defect = "missing id"
-        elif defect is None and (not isinstance(entry.get("score"), dict) or not isinstance(
-                entry.get("score", {}).get("total"), (int, float))):
-            defect = "missing score.total"
-        elif defect is None and (not isinstance(usage, dict) or not all(
-                field in usage for field in ("input", "output", "cacheRead", "cacheWrite"))):
-            defect = "missing usage"
-        elif defect is None and entry.get("ranked") is not True:
-            defect = "ranked is not true"
-        elif defect is None and (not isinstance(entry.get("trust"), dict) or entry.get("trust", {}).get("rankable") is not True):
-            defect = "trust.rankable is not true"
-        elif defect is None and (not isinstance(entry.get("repeats"), dict) or not isinstance(
-                entry.get("repeats", {}).get("n"), int) or entry["repeats"]["n"] < 1):
-            defect = "repeats.n below 1"
-        elif defect is None and not isinstance(entry["repeats"].get("runs"), list):
-            defect = "missing repeats.runs"
-        elif defect is None and not is_number(entry["repeats"].get("median")):
-            defect = "missing repeats.median"
-        elif defect is None and not is_number(entry["repeats"].get("worst")):
-            defect = "missing repeats.worst"
-        elif defect is None and not isinstance(entry.get("fixture_revision"), int):
-            defect = "missing fixture_revision"
-        elif defect is None and (isinstance(entry.get("sources"), dict)
-              and not isinstance(entry["sources"].get("regrade"), str)):
-            defect = "missing sources.regrade"
+        defect = benchmark_defect(entry)
         repeats = entry.get("repeats") if isinstance(entry.get("repeats"), dict) else {}
         sources = entry.get("sources") if isinstance(entry.get("sources"), dict) else {}
         regraded = bool(sources) and sources.get("regrade") != sources.get("agent")
         run_ids = repeats.get("runs") if isinstance(repeats.get("runs"), list) else []
         totals = repeats.get("totals") if isinstance(repeats.get("totals"), list) else []
-        runs = []
-        for index, run_id in enumerate(run_ids):
-            score = totals[index] if index < len(totals) else None
-            if isinstance(entry.get("fixture_revision"), int) and entry["fixture_revision"] < current_rev:
-                state = "withdrawn"
-            elif regraded:
-                state = "regraded"
-            else:
-                state = "counted"
-            runs.append({
-                "run_id": run_id,
-                "arm": run_arm(run_id),
-                "date": None,
-                "score": finite_or_none(score),
-                "state": state,
-                "tokens": row_tokens,
-            })
+        if isinstance(entry.get("fixture_revision"), int) and entry["fixture_revision"] < current_rev:
+            state = "withdrawn"
+        elif regraded:
+            state = "regraded"
+        else:
+            state = "counted"
+        runs = batch_runs(run_ids, totals, state, row_tokens)
         match = withdrawn_match(row)
         sticky = withdrawn_run_ids(prev_rows_list, match)
         for run in runs:
             if run.get("run_id") in sticky:
                 run["state"] = "withdrawn"
-        apply_run_records(row, runs, runs_dir)
-        if defect is not None:
-            row["counted"] = False
-            row["not_counted_reason"] = defect
-        finish_batch_runs(row, runs, repeats.get("n"),
-                           repeats.get("worst"), repeats.get("median"))
-        if defect is not None:
-            row["counted"] = False
-            row["not_counted_reason"] = defect
+        mixed = apply_run_records(row, runs, runs_dir)
+        finish_batch_runs(row, runs, defect, mixed)
         rows.append(row)
     return rows
+
+
+def tracks_defect(entry):
+    """The first defect of a tracks model in the FR-17 field order (FR-21)."""
+    repeats = entry.get("repeats")
+    if not isinstance(entry.get("slug"), str) or entry.get("slug") == "":
+        return "missing slug"
+    defect = number_defect(entry, "total", "total")
+    if defect is not None:
+        return defect
+    if not isinstance(repeats, dict):
+        return "repeats.n below 1"
+    count = repeats.get("n")
+    if is_number(count) and not finite_number(count):
+        return "non-finite repeats.n"
+    if not isinstance(count, int) or isinstance(count, bool) or count < 1:
+        return "repeats.n below 1"
+    if not isinstance(repeats.get("runs"), list):
+        return "missing repeats.runs"
+    if isinstance(repeats.get("totals"), list) and any(
+            is_number(value) and not finite_number(value) for value in repeats["totals"]):
+        return "non-finite score"
+    for field in ("median", "worst"):
+        value = repeats.get(field)
+        if is_number(value) and not finite_number(value):
+            return "non-finite repeats.%s" % field
+        if not is_number(value):
+            return "missing repeats.%s" % field
+    if not isinstance(entry.get("fixture_revision"), int):
+        return "missing fixture_revision"
+    return None
 
 
 def tracks_rows(tracks_doc, catalog, prev_rows_list, current_rev, runs_dir):
@@ -897,63 +983,21 @@ def tracks_rows(tracks_doc, catalog, prev_rows_list, current_rev, runs_dir):
                                  suite_id, current_rev, None, routes)
             row["tokens"] = None
             repeats = entry.get("repeats") if isinstance(entry.get("repeats"), dict) else {}
-            defect = None
-            if is_number(entry.get("total")) and not finite_number(entry.get("total")):
-                defect = "non-finite total"
-            elif any(field in repeats and is_number(repeats.get(field)) and not finite_number(repeats.get(field))
-                     for field in ("n", "median", "worst")):
-                field = next(field for field in ("n", "median", "worst")
-                             if field in repeats and is_number(repeats.get(field)) and not finite_number(repeats.get(field)))
-                defect = "non-finite repeats.%s" % field
-            elif isinstance(repeats.get("totals"), list) and any(
-                    is_number(value) and not finite_number(value) for value in repeats["totals"]):
-                defect = "non-finite score"
-            if defect is None and (not isinstance(entry.get("slug"), str) or entry.get("slug") == ""):
-                defect = "missing slug"
-            elif defect is None and (not isinstance(entry.get("total"), (int, float)) or isinstance(entry.get("total"), bool)):
-                defect = "missing total"
-            elif defect is None and (not isinstance(entry.get("repeats"), dict) or not isinstance(
-                    entry.get("repeats", {}).get("n"), int) or entry["repeats"]["n"] < 1):
-                defect = "repeats.n below 1"
-            elif defect is None and not isinstance(entry["repeats"].get("runs"), list):
-                defect = "missing repeats.runs"
-            elif defect is None and not is_number(entry["repeats"].get("median")):
-                defect = "missing repeats.median"
-            elif defect is None and not is_number(entry["repeats"].get("worst")):
-                defect = "missing repeats.worst"
-            elif defect is None and not isinstance(entry.get("fixture_revision"), int):
-                defect = "missing fixture_revision"
+            defect = tracks_defect(entry)
             run_ids = repeats.get("runs") if isinstance(repeats.get("runs"), list) else []
             totals = repeats.get("totals") if isinstance(repeats.get("totals"), list) else []
-            runs = []
-            for index, run_id in enumerate(run_ids):
-                score = totals[index] if index < len(totals) else None
-                if isinstance(entry.get("fixture_revision"), int) and entry["fixture_revision"] < current_rev:
-                    state = "withdrawn"
-                else:
-                    state = "counted"
-                runs.append({
-                    "run_id": run_id,
-                    "arm": run_arm(run_id),
-                    "date": None,
-                    "score": finite_or_none(score),
-                    "state": state,
-                    "tokens": None,
-                })
+            if isinstance(entry.get("fixture_revision"), int) and entry["fixture_revision"] < current_rev:
+                state = "withdrawn"
+            else:
+                state = "counted"
+            runs = batch_runs(run_ids, totals, state, None)
             match = withdrawn_match(row)
             sticky = withdrawn_run_ids(prev_rows_list, match)
             for run in runs:
                 if run.get("run_id") in sticky:
                     run["state"] = "withdrawn"
-            apply_run_records(row, runs, runs_dir)
-            if defect is not None:
-                row["counted"] = False
-                row["not_counted_reason"] = defect
-            finish_batch_runs(row, runs, repeats.get("n"),
-                               repeats.get("worst"), repeats.get("median"))
-            if defect is not None:
-                row["counted"] = False
-                row["not_counted_reason"] = defect
+            mixed = apply_run_records(row, runs, runs_dir)
+            finish_batch_runs(row, runs, defect, mixed)
             rows.append(row)
     return rows
 
@@ -982,7 +1026,7 @@ def review_rows(review_doc, catalog, prev_rows_list):
         row["tokens"] = None
         runs = []
         for item in complete:
-            runs.append({
+            run = {
                 "run_id": "%s#pass%s" % (route, item.get("pass")),
                 "date": item.get("date") if isinstance(item.get("date"), str) else None,
                 "score": finite_or_none(item.get("score")),
@@ -991,7 +1035,10 @@ def review_rows(review_doc, catalog, prev_rows_list):
                 "blocker_recall": finite_or_none(item.get("blocker_recall")),
                 "false_claims": finite_or_none(item.get("false_claims")),
                 "pass_state": item.get("state"),
-            })
+            }
+            if is_number(item.get("score")) and not finite_number(item.get("score")):
+                run["_nonfinite"] = True
+            runs.append(run)
         match = withdrawn_match(row)
         sticky = withdrawn_run_ids(prev_rows_list, match)
         for run in runs:
@@ -1002,20 +1049,14 @@ def review_rows(review_doc, catalog, prev_rows_list):
         missing_field = None
         for item in live:
             for field in ("blocker_recall", "false_claims", "score"):
-                if (field in item and is_number(item.get(field))
-                        and not finite_number(item.get(field))):
+                value = item.get(field)
+                if is_number(value) and not finite_number(value):
                     missing_field = "pass %s non-finite %s" % (item.get("pass"), field)
+                elif not is_number(value):
+                    missing_field = "pass %s missing %s" % (item.get("pass"), field)
+                if missing_field is not None:
                     break
             if missing_field is not None:
-                break
-            if item.get("blocker_recall") is None:
-                missing_field = "pass %s missing blocker_recall" % item.get("pass")
-                break
-            if item.get("false_claims") is None:
-                missing_field = "pass %s missing false_claims" % item.get("pass")
-                break
-            if not is_number(item.get("score")):
-                missing_field = "pass %s missing score" % item.get("pass")
                 break
         row["runs"] = runs
         recompute_live(row)
@@ -1045,6 +1086,15 @@ def round_int(value):
         return int(round(value))
     except (TypeError, ValueError, OverflowError):
         return None
+
+
+def real_value(entry, field):
+    """A real-work source value; a dotted field reads one object level."""
+    if "." in field:
+        head, tail = field.split(".", 1)
+        inner = entry.get(head)
+        return inner.get(tail) if isinstance(inner, dict) else None
+    return entry.get(field)
 
 
 def real_work_rows(real_doc, catalog, prev_rows_list, family_routes):
@@ -1103,14 +1153,12 @@ def real_work_rows(real_doc, catalog, prev_rows_list, family_routes):
         effort, effort_reason = real_work_effort(routes)
         finite_fields = ("tasks", "accepted", "pass", "fail", "error", "escapes", "runs",
                          "first_round.value", "mean_rework")
-        non_finite = next((field for field in finite_fields
-                           if (entry.get(field.split(".")[0], {}).get(field.split(".")[1])
-                               if "." in field and isinstance(entry.get(field.split(".")[0]), dict)
-                               else entry.get(field)) is not None
-                           and not finite_number(
-                               entry.get(field.split(".")[0], {}).get(field.split(".")[1])
-                               if "." in field and isinstance(entry.get(field.split(".")[0]), dict)
-                               else entry.get(field))), None)
+        non_finite_set = [field for field in finite_fields
+                          if real_value(entry, field) is not None
+                          and not finite_number(real_value(entry, field))]
+        non_finite = non_finite_set[0] if non_finite_set else None
+        round_non_finite = any(field in non_finite_set for field in
+                               ("tasks", "accepted", "first_round.value", "mean_rework"))
         tasks = finite_or_none(entry.get("tasks"))
         accepted = finite_or_none(entry.get("accepted"))
         first_round = entry.get("first_round")
@@ -1170,17 +1218,15 @@ def real_work_rows(real_doc, catalog, prev_rows_list, family_routes):
             "counted": counted,
             "not_counted_reason": reason,
             "window": dict(window),
-            "tasks": tasks_int if non_finite not in ("tasks",) else None,
-            "known": (pass_count + fail_count
-                      if non_finite not in ("pass", "fail")
-                      and finite_number(pass_count) and finite_number(fail_count)
-                      else None),
-            "accepted": None if non_finite == "accepted" else accepted_int,
-            "first_round_accepted": None if non_finite == "first_round.value" else first_round_accepted,
-            "rework_rounds": None if non_finite == "mean_rework" else rework_rounds,
-            "gate_runs": gate_runs if non_finite != "runs" else None,
-            "escapes": None if non_finite == "escapes" else escapes,
-            "provider_errors": None if non_finite == "error" else error_count,
+            "tasks": None if "tasks" in non_finite_set else tasks_int,
+            "known": (None if "pass" in non_finite_set or "fail" in non_finite_set
+                      else pass_count + fail_count),
+            "accepted": None if "accepted" in non_finite_set else accepted_int,
+            "first_round_accepted": None if round_non_finite else first_round_accepted,
+            "rework_rounds": None if round_non_finite else rework_rounds,
+            "gate_runs": None if "runs" in non_finite_set else gate_runs,
+            "escapes": None if "escapes" in non_finite_set else escapes,
+            "provider_errors": None if "error" in non_finite_set else error_count,
             "tokens": None,
             "tokens_note": TOKENS_NOTE,
         })
@@ -1208,14 +1254,10 @@ def real_work_rows(real_doc, catalog, prev_rows_list, family_routes):
         routes = sorted(item for item in routes if isinstance(item, str))
         effort, effort_reason = real_work_effort(routes)
         numeric_fields = ("runs", "pass", "fail", "error", "escapes", "pass_rate.value")
-        non_finite = None
-        for field in numeric_fields:
-            value = (entry.get("pass_rate", {}).get("value")
-                     if field == "pass_rate.value" and isinstance(entry.get("pass_rate"), dict)
-                     else entry.get(field))
-            if is_number(value) and not finite_number(value):
-                non_finite = field
-                break
+        non_finite_set = [field for field in numeric_fields
+                          if is_number(real_value(entry, field))
+                          and not finite_number(real_value(entry, field))]
+        non_finite = non_finite_set[0] if non_finite_set else None
         pass_count = finite_or_none(entry.get("pass")) if isinstance(entry.get("pass"), int) else 0
         fail_count = finite_or_none(entry.get("fail")) if isinstance(entry.get("fail"), int) else 0
         error_count = finite_or_none(entry.get("error")) if isinstance(entry.get("error"), int) else 0
@@ -1265,16 +1307,14 @@ def real_work_rows(real_doc, catalog, prev_rows_list, family_routes):
             "not_counted_reason": reason,
             "window": dict(window),
             "tasks": None,
-            "known": (pass_count + fail_count
-                      if non_finite not in ("pass", "fail")
-                      and finite_number(pass_count) and finite_number(fail_count)
-                      else None),
+            "known": (None if "pass" in non_finite_set or "fail" in non_finite_set
+                      else pass_count + fail_count),
             "accepted": None,
             "first_round_accepted": None,
             "rework_rounds": None,
-            "gate_runs": gate_runs if non_finite != "runs" else None,
-            "escapes": None if non_finite == "escapes" else escapes,
-            "provider_errors": None if non_finite == "error" else error_count,
+            "gate_runs": None if "runs" in non_finite_set else gate_runs,
+            "escapes": None if "escapes" in non_finite_set else escapes,
+            "provider_errors": None if "error" in non_finite_set else error_count,
             "tokens": None,
             "tokens_note": TOKENS_NOTE,
         })
@@ -1305,13 +1345,13 @@ def apply_stored_identity(rows, catalog, prev_rows_list, family_routes):
 def source_defect(row):
     """The source validation defect of a batch row, as a 1-tuple, or None.
 
-    A row that is not counted for "all runs withdrawn" holds no defect
-    (FR-19): withdrawal eligibility comes from the merged live runs.
+    A row that is not counted for "all runs withdrawn" or "mixed run effort"
+    holds no defect (FR-19, FR-21): both states come from the merged runs.
     """
     if row.get("counted") is True:
         return None
     reason = row.get("not_counted_reason")
-    if reason == ALL_WITHDRAWN:
+    if reason in (ALL_WITHDRAWN, MIXED_EFFORT):
         return None
     return (reason,)
 
@@ -1363,32 +1403,15 @@ def merge_row_groups(rows):
                 and group_key[5] != "review"):
             continue
         giving = set(target.pop("_giving_efforts", []))
-        if len(giving) == 1:
-            target["effort"] = next(iter(giving))
-        elif len(giving) > 1:
-            target["effort"] = "unrecorded"
-            target["counted"] = False
-            target["not_counted_reason"] = "mixed run effort"
-        else:
-            suffix_efforts = set()
-            for route in target.get("routes", []):
-                if isinstance(route, str):
-                    _key, suffix = derive_route(route)
-                    if suffix in VALUE_EFFORTS:
-                        suffix_efforts.add(suffix)
-            target["effort"] = next(iter(suffix_efforts)) if len(suffix_efforts) == 1 else "unrecorded"
-        if target.get("not_counted_reason") != "mixed run effort":
-            if group_key in merged_keys and defects[group_key] is not None:
-                target["counted"] = False
-                target["not_counted_reason"] = defects[group_key][0]
-            elif group_key in merged_keys:
-                target["counted"] = True
-                target["not_counted_reason"] = None
-        if group_key in merged_keys:
-            recompute_live(target)
-        target.pop("_giving_efforts", None)
+        target["effort"], mixed = resolve_effort(giving, target.get("routes", []))
+        recompute_live(target)
+        set_batch_state(target, defects[group_key][0] if defects[group_key] else None,
+                        mixed)
     for row in grouped.values():
         row.pop("_giving_efforts", None)
+        for run in row.get("runs", []):
+            if isinstance(run, dict):
+                run.pop("_nonfinite", None)
     return [grouped[key] for key in order]
 
 
