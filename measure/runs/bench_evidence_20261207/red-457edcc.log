@@ -1,0 +1,54 @@
+Mid Red role log for bench_evidence_20261207 Phase 1g.
+The phase heading is "Phase 1g: Part A fix round 1 (review findings at b9907f1)".
+role_base_sha = phase_base_sha = f7ea654fe8893e9e2d9ebad5c10c5dba7e3dc074.
+The tree was clean at start apart from untracked .opencode/, harness/harness/ and harness/wt.txt.
+Those paths are unrelated user work.
+They stayed untouched.
+Task 1.33 was marked [~] before any file outside measure/ changed.
+Task 1.33 is [x] with commit 5d31d9d4d90086d5568ad4ccd8f45720d4279cc7 on its first line.
+Task 1.34 stays [~] until Green starts.
+No production file was edited in this role.
+No live file, live database or live runs folder was opened by the new cases.
+The new cases read fixture copies only.
+New cases EV-141 to EV-151 pin FR-17.
+EV-141 pins merged track arms recomputed over live runs.
+EV-141 pins an arm on each build and track run.
+EV-141 pins no arm on a review run.
+EV-142 pins withdrawn review passes out of the aggregates and floor.
+EV-143 pins each benchmark required-fields table row.
+EV-144 pins each tracks required-fields table row.
+EV-144 also pins the review and real-work table rows that hold today.
+EV-145 pins the order reason and the missing-tasks reason.
+EV-146 pins identity restore on the model key and exact route list.
+EV-147 pins the nested envelope fix rows and the absent-suite skip.
+EV-148 pins the request default path, both shapes and the duplicate rule.
+EV-149 pins providers, routes and the canonical-id rule.
+EV-150 pins revision 6 over previous-rev5.json and no network import.
+EV-151 pins the scratch git helper isolation.
+The scratch git helper fix ships in the test commit.
+Changed cases: EV-123, EV-127 and EV-128.
+EV-123 gains providers and pins counted false with missing tasks.
+EV-127 and EV-128 gain the missing-tasks pins for outcome rows.
+EV-23 is unchanged and passes.
+A python3 -I check parsed every JSON fixture.
+The fixture count is 79 and matches expected.json.
+The same check confirmed each new sorted list sorts to itself.
+The gate run exited 1.
+The summary is 13 failed, 96 passed, 109 total.
+Each failing case fails on a counted value, a reason text, an aggregate, an arm, a providers field or an exit code.
+No case fails on a fixture fault or a syntax fault.
+The run log sits at measure/runs/bench_evidence_20261207/red-p1g-evidence-file.log.
+MEASURE_AGENT_RESULT
+role: mid-red
+status: done
+track: bench_evidence_20261207
+phase: Phase 1g: Part A fix round 1 (review findings at b9907f1)
+baseline_sha: f7ea654fe8893e9e2d9ebad5c10c5dba7e3dc074
+role_base_sha: f7ea654fe8893e9e2d9ebad5c10c5dba7e3dc074
+resulting_head: 457edcc529c41c54f748f0e4c10beac89330d6d1 (role log commit follows this file)
+commits: 5d31d9d4d90086d5568ad4ccd8f45720d4279cc7 test(bench_evidence): add FR-17 Red cases for revision 6; 457edcc529c41c54f748f0e4c10beac89330d6d1 measure(bench_evidence): record Phase 1g Red gate run; role log commit adds this file
+tests_run: TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && BENCH_META=1 npx vitest run tests/meta/evidence-file.test.ts --maxWorkers=1"; exit 1; Tests 13 failed | 96 passed (109); log measure/runs/bench_evidence_20261207/red-p1g-evidence-file.log; python3 -I fixture parse and sorted-literal check pass (fixture_files=79)
+files_changed: harness/tests/meta/evidence-file.test.ts; harness/tests/meta/fixtures/evidence/README.md; harness/tests/meta/fixtures/evidence/expected.json; harness/tests/meta/fixtures/evidence/previous-rev5.json; harness/tests/meta/fixtures/evidence/requests-envelope.json; harness/tests/meta/fixtures/evidence/tracks-two-arms.json; harness/tests/meta/fixtures/evidence/runs/tt-a-kimi-r1/; harness/tests/meta/fixtures/evidence/runs/tt-b-kimi-r1/; harness/tests/meta/fixtures/evidence/runs/bf-a-solo-r1/; harness/tests/meta/fixtures/evidence/runs/bf-a-solo-r2/; harness/tests/meta/fixtures/evidence/runs/a-buildarm-r1/; harness/tests/meta/fixtures/evidence/runs/b-buildarm-r1/; measure/tracks/bench_evidence_20261207/plan.md; measure/runs/bench_evidence_20261207/red-p1g-evidence-file.log; this role log
+known_failures: EV-123 (tests outcome row counted true, no providers field), EV-127 (tests outcome row counted true), EV-128 (tests outcome row counted true), EV-141 (no arm on track runs), EV-142 (withdrawn pass in n 3), EV-143 (missing repeats.runs gives all runs withdrawn), EV-144 (missing repeats.runs gives all runs withdrawn), EV-145 (out-of-order producer row counted true), EV-146 (stored canonical id restored across providers), EV-147 (present suite with no models key exits 0), EV-148 (envelope request file exits 2), EV-149 (no providers field), EV-150 (no providers field); all other 96 cases pass, EV-151 passes with the shipped helper fix
+handoff: Green owns tasks 1.35 and 1.36; implement FR-17 in harness/export-evidence.py (arm on build and track runs with live recompute, withdrawn review passes out of aggregates and floor, required-fields reasons in FR-17 table 2, identity restore on exact route list, nested envelope fix rows exit 2, request default path and both shapes, providers and canonical rule on outcome rows, picker order and missing-tasks reasons, revision 6); task 1.34 stays [~] until Green starts; EV-128 max reason may be missing tasks or variant outside effort set; this role edited no production code; no gate is claimed passed by this role
+END_MEASURE_AGENT_RESULT
