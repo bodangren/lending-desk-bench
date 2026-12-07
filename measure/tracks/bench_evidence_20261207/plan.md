@@ -211,7 +211,7 @@ before the reviews of Phase 1b.
   force-add path. The scratch builder copies the fixture runs and
   `revisions.ts` into each scratch repo. The seam count label is now
   13. The fixture JSON count label is now 58.
-- [~] 1.17 `a2fb7df` Red: Run the gate test file (stays `[~]` until
+- [x] 1.17 `a2fb7df` Red: Run the gate test file (stays `[~]` until
   Green starts) through `heavy-run.sh`, one file at a time. Save the logs under
   `measure/runs/bench_evidence_20261207/`. Record the exit code and
   the failing case names in this task. Owner role: mid-red. Evidence:
@@ -221,18 +221,47 @@ before the reviews of Phase 1b.
   exporter returns the source decoy date or effort. No case fails on
   a fixture fault or a syntax fault. Log:
   measure/runs/bench_evidence_20261207/red-p1a-evidence-file.log.
-- [ ] 1.18 Green: Implement FR-13 in `harness/export-evidence.py`.
+  Green rerun at b90dfa1: 70 passed | 0 failed (guards EV-G1 to EV-G7
+  pass), log
+  measure/runs/bench_evidence_20261207/green-p1a-evidence-file.log.
+- [x] 1.18 `b90dfa1` Green: Implement FR-13 in `harness/export-evidence.py`.
   Regenerate `docs/assets/data/evidence.json` as revision 2 from a
   clean detached worktree of the Green base. Use an explicit
   `--bench-commit` as task 1.7 did. Run the leak check
   (`harness/model-guide/leak-check.ts`) over the candidate. Commit
   the exporter and the revision-2 file in one commit on local `main`.
-  Do not push. Owner role: jr-green.
-- [ ] 1.19 Green: Run the gate commands from the Test commands
+  Do not push. Owner role: jr-green. Evidence:
+  b90dfa1 (exporter plus revision-2 evidence file in one commit).
+  Export ran in a clean detached worktree of 21d317a with
+  --bench-commit 21d317afe2e0ef4889b5cdaa14320b049710b625 (recorded
+  value) and --runs-dir pointing at the real runs folder. Leak check
+  over the staged candidate exited 0. The live run_check database
+  exists, so revision 2 carries "real_work_filter":
+  "cost-order/run_check/1"; the live outcome rows carry no integer
+  run_id (362 excluded, noted on stdout) and the real-work rows are
+  unchanged from revision 1. FR-13 f counts from the committed file:
+  4 rows with a real effort (all route-suffix high on review rows, no
+  run-named effort live), 219 rows with effort "unrecorded", 50 batch
+  rows with a non-null evidence_date and 138 batch rows with null.
+- [x] 1.19 `b90dfa1` Green: Run the gate commands from the Test commands
   section through `heavy-run.sh`. Record the exit codes in this task.
   Record the three counts of FR-13 f from the committed file. Save
   the logs under `measure/runs/bench_evidence_20261207/`. Owner role:
-  jr-green.
+  jr-green. Evidence: the targeted gate file exits 0 (70 passed, log
+  green-p1a-evidence-file.log). `npm run test:meta:logic` exits 1
+  with 1282 passed and 1 failed (log green-p1a-meta-logic.log); the
+  one failure is the known unrelated go_catalog RA-24 case
+  ("keeps the preflight running when the served-file seam is absent",
+  ISO week rollover, this track does not own it and fixes nothing).
+  `BENCH_TRACK=change npm run test:meta:logic` exits 1 with the same
+  single known failure (log
+  green-p1a-meta-logic-track-change.log). `BENCH_META=1 npx vitest run
+  schedule-tests` exits 1 with 286 passed and 19 failed (log
+  green-p1a-schedule.log); the 19 failures are exactly the 19 known
+  schedule reds at base (H5 to H7, L1 to L5, N1, N3, N4, N5, N7, N9,
+  N14, 6.4.2, 6.4.11, 6.4.14, the FR-7 host-isolation case), none
+  from this track. Phase 1 lint form exits 0. FR-13 f counts: 4 real
+  effort, 219 unrecorded, 50 dated batch rows and 138 null.
 
 ## Phase 1b: Part A reviews, acceptance and publication (Part A, due 2026-12-09)
 

@@ -1,0 +1,86 @@
+# Green role log — Phase 1a (FR-13 revision 2), implementation b90dfa1
+
+Pushed nothing. Revision-2 commit: b90dfa1 on local main, not pushed.
+
+## Base SHAs
+
+- phase_base_sha (immutable): 50c11460a62df97c58553fde8d4b5e00a834e33d
+- role_base_sha: 21d317afe2e0ef4889b5cdaa14320b049710b625
+- Red commit a2fb7df lies inside phase_base_sha..HEAD. Confirmed by log.
+- Work started with a clean tree except untracked .opencode/, harness/harness/, harness/wt.txt. These stayed untouched.
+
+## Red rerun
+
+Targeted command (through heavy-run.sh, TMPDIR=/tmp/pg-green):
+
+```
+BENCH_META=1 npx vitest run tests/meta/evidence-file.test.ts --maxWorkers=1
+```
+
+First run after the Green edit: exit 0, 70 passed, 0 failed.
+Log: measure/runs/bench_evidence_20261207/green-p1a-evidence-file.log.
+The Red log (12 failed EV-100 to EV-111) is red-p1a-evidence-file.log.
+No Red case contradicts the spec. No test file changed.
+
+## Implementation
+
+File changed: harness/export-evidence.py (only).
+
+- Added --runs-dir with env BENCH_EVIDENCE_RUNS, default repo runs/.
+- Added run_record_date: reads runs/<run_id>/artifacts/executor/session-export.json, takes info.time.created (epoch ms), returns the UTC date. Missing file or bad start gives null. The run stays in the row.
+- Added run_record_effort: names high/medium/low/xhigh only when execution-identity.json variant holds it and session-export info.model.variant confirms the same value. Null and "default" never name an effort.
+- Batch rows (benchmark_rows, tracks_rows) now set each run date from the record, set evidence_date to the newest non-withdrawn run date (null when none has a date), and set row effort to the single named effort when exactly one exists. Two different named efforts give counted false with "mixed run effort". No named effort keeps the route-suffix effort. Withdrawn runs keep their dates but give no row date or effort. Review rows stay as they are.
+- No network import added. Phase 1 lint form exits 0.
+
+## Live export (revision 2)
+
+- Clean detached worktree of 21d317a. New exporter copied in and committed there (throwaway). Symlinked harness/node_modules for the tsx tool (untracked, ignored by the dirty check).
+- Command: python3 harness/export-evidence.py --out docs/assets/data/evidence.json --previous docs/assets/data/evidence.json --bench-commit 21d317afe2e0ef4889b5cdaa14320b049710b625 --runs-dir /home/daniebo/Desktop/lending-desk-bench/runs. Exit 0.
+- The live run_check database exists, so the filter applied and revision 2 carries "real_work_filter": "cost-order/run_check/1". The live outcome rows carry no integer run_id (362 excluded, noted on stdout). Real-work rows are unchanged from revision 1.
+- Leak check over the staged candidate exited 0 (run in the worktree and again on main after staging).
+- Committed exporter plus revision-2 file in ONE commit on local main: b90dfa1. Not pushed.
+
+## FR-13 f counts (committed file, revision 2)
+
+- Rows with a real effort: 4 (all route-suffix high on review rows; no run-named effort exists live).
+- Rows with effort "unrecorded": 219.
+- Batch rows with non-null evidence_date: 50; with null: 138.
+
+## Gates (task 1.19, each through heavy-run.sh)
+
+- Targeted gate file: exit 0, 70 passed.
+- npm run test:meta:logic: exit 1, 1282 passed, 1 failed. The failure is the known unrelated go_catalog RA-24 case (served-file seam absent, ISO week rollover). This track does not own it.
+- BENCH_TRACK=change npm run test:meta:logic: exit 1, same single known failure.
+- BENCH_META=1 npx vitest run schedule-tests: exit 1, 286 passed, 19 failed. The 19 failures equal the 19 known schedule reds at base. None comes from this track.
+- Phase 1 lint form: exit 0.
+
+## Tasks flipped
+
+- 1.17 to [x] (Red run evidence plus Green rerun pass).
+- 1.18 to [x] with b90dfa1.
+- 1.19 to [x] with b90dfa1 and the exit codes above.
+- No [b] task. No routed findings.
+
+## New files (for review scope)
+
+- docs/assets/data/evidence.json (revision 1 to 2; committed).
+- measure/runs/bench_evidence_20261207/green-p1a-evidence-file.log
+- measure/runs/bench_evidence_20261207/green-p1a-meta-logic.log
+- measure/runs/bench_evidence_20261207/green-p1a-meta-logic-track-change.log
+- measure/runs/bench_evidence_20261207/green-p1a-schedule.log
+- measure/runs/bench_evidence_20261207/green-b90dfa1.log (this file)
+
+No test file changed. No file outside the track changed except measure/ records.
+
+## Handoff
+
+Phase 1a Green is done. Implementation commit b90dfa1 holds FR-13 and revision 2. The plan-evidence commit holds the SHA lines and the gate evidence. Next role is phase acceptance for Phase 1a/Phase 1. Nothing was pushed.
+
+MEASURE_AGENT_RESULT
+status: pass
+phase: Phase 1a: Evidence file revision 2 (card amendment, 2026-12-07)
+tasks: 1.17=[x] a2fb7df/red-run + green rerun 70/70; 1.18=[x] b90dfa1; 1.19=[x] b90dfa1 gates recorded
+green_commit: b90dfa1
+pushed: nothing
+handoff: Revision 2 of docs/assets/data/evidence.json is committed on local main as b90dfa1 with the FR-13 exporter, not pushed. Targeted gate file exits 0 (70 passed). Aggregates exit 1 only on known unrelated reds: one go_catalog RA-24 week-rollover case in both meta runs, and the 19 known schedule reds. FR-13 f counts: 4 rows real effort, 219 unrecorded, 50 dated batch rows, 138 null. Next role verifies b90dfa1 and the plan-evidence commit.
+END_MEASURE_AGENT_RESULT
