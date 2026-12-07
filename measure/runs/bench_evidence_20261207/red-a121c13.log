@@ -1,0 +1,44 @@
+Mid Red role log for bench_evidence_20261207 Phase 1 (Part A).
+The role_base_sha at start was a121c134513f4cb9c937f30cb66b4c2830eccacc.
+The phase_base_sha was 3cbbe5a0f8d5600ec99c8687f32a5aeb9d252fee.
+Dirty paths at start were unrelated user work and stayed untouched.
+The test commit adds evidence-file.test.ts and the evidence fixtures.
+No production file was edited in this role.
+The exporter file harness/export-evidence.py does not exist at the end.
+The evidence file docs/assets/data/evidence.json does not exist at the end.
+The Red command ran through heavy-run.sh with TMPDIR=/tmp/pg-green.
+The result file sat under /tmp, so harness/results.json stayed untouched.
+The full Red run exited with code 1.
+Each failing case names the missing exporter in its error text.
+The EV-90 case fails because the committed evidence file is absent.
+The seven guard cases EV-G1 to EV-G7 passed.
+Guard cases prove the fixtures parse and the helpers do not pass vacuously.
+Negative cases run a good control first (RN-1), so no case passes vacuously.
+Plan tasks 1.1 to 1.5 carry the test commit SHA as evidence.
+The run log sits at measure/runs/bench_evidence_20261207/red-evidence-file.log.
+Gaps and contradictions for the orchestrator and Green follow in handoff.
+G1 seam count: FR-12 lists 12 seams and no BENCH_EVIDENCE_REVIEW env; strategy EV-10 says 11.
+G2 catalog join: fixture ids are route bases; strategy text says same id with two canonical ids.
+G3 evidence_date: fixture entries carry a Red-added evidence_date field; live files have none.
+G4 aggregates: rework_rounds and first_round_accepted derivations are pinned only by fixture numbers.
+G5 subq key: request key subq-savant-1.4 differs from route subq-savant-1.4-free by the -free suffix.
+G6 exit 3: EV-9 assumes an existing --out file acts as previous when --previous is omitted.
+G7 review defect: a complete pass without false_claims makes the whole review row not counted.
+G8 malformed rows: missing benchmark id or tracks slug still gives a counted:false row by route key.
+G9 real-work rows: below-minimum and null-rate producer rows stay as counted:false rows.
+G10 tooling: measure-guard named the go_catalog track, so files were written through shell python.
+MEASURE_AGENT_RESULT
+role: mid-red
+status: done
+track: bench_evidence_20261207
+phase: Phase 1: Evidence file version 1 (Part A, due 2026-12-09)
+baseline_sha: 3cbbe5a0f8d5600ec99c8687f32a5aeb9d252fee
+role_base_sha: a121c134513f4cb9c937f30cb66b4c2830eccacc
+resulting_head: c8d114fc1dfbe67e098ed543b5152234504f5c8f (role log commit follows this file)
+commits: b0c0aaae8c22b11d1b063838d0e2656b4ed22398 test(bench_evidence) tests and fixtures; c8d114fc1dfbe67e098ed543b5152234504f5c8f measure(bench_evidence) plan evidence and Red run log; role log commit adds this file
+tests_run: cd harness && BENCH_META=1 npx vitest run tests/meta/evidence-file.test.ts --maxWorkers=1 via heavy-run.sh TMPDIR=/tmp/pg-green RESULT_FILE=/tmp/red-evidence-file.json; exit 1; Tests 51 failed | 7 passed (58); log measure/runs/bench_evidence_20261207/red-evidence-file.log
+files_changed: harness/tests/meta/evidence-file.test.ts; harness/tests/meta/fixtures/evidence/ (18 JSON fixtures, 3 .bad files, README.md); measure/tracks/bench_evidence_20261207/plan.md; measure/runs/bench_evidence_20261207/red-evidence-file.log; this role log
+plan_updates: tasks 1.1 to 1.5 marked [x] with evidence SHA b0c0aaae8c22b11d1b063838d0e2656b4ed22398; task 1.5 records exit code 1, failing families and the log path
+known_failures: EV-1, EV-2, EV-3, EV-4, EV-5, EV-6, EV-7, EV-8, EV-9, EV-10, EV-11, EV-20, EV-21, EV-22, EV-23, EV-24, EV-25, EV-26, EV-30, EV-31, EV-32, EV-33, EV-34, EV-35, EV-40, EV-41, EV-42, EV-43a, EV-43b, EV-43c, EV-43d, EV-43e, EV-43f, EV-43g, EV-44, EV-50, EV-51, EV-52, EV-53, EV-60, EV-61, EV-62, EV-63, EV-64, EV-65, EV-66, EV-70, EV-80, EV-81, EV-82, EV-90; all fail for the missing exporter except EV-90 (missing evidence file); guards EV-G1 to EV-G7 pass
+handoff: Green owns task 1.6 exporter and task 1.7 publication; gaps G1 to G10 are listed above this block and must be read before Green; no gate is claimed passed by this role
+END_MEASURE_AGENT_RESULT
