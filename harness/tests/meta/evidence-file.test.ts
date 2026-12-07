@@ -4542,7 +4542,163 @@ function fr20OutcomePrevDoc(): Json {
   };
 }
 
-describe("EV-158 to EV-167 FR-20 revision 8 fix round 3", () => {
+/* FR-21 revision 9 helpers. Fixture copies only. */
+
+const FR21_INF = "__FR21_INF__";
+
+/** Serialize with the non-finite source literals the Python reader accepts. */
+function fr21Text(value: unknown): string {
+  return JSON.stringify(value)
+    .replaceAll(`"${FR21_INF}"`, "Infinity")
+    .replaceAll(`"${FR20_NAN}"`, "NaN")
+    .replaceAll(`"${FR20_INF}"`, "1e309");
+}
+
+interface Fr21EffortRow {
+  caseName: string;
+  family: string;
+  state: string;
+  entries: string;
+  effort: string;
+  counted: boolean;
+  reason: string | null;
+  n: number;
+  worst: number | null;
+  median: number | null;
+  states: string[];
+}
+
+const FR21_EFFORT_ROWS: Fr21EffortRow[] = [
+  { caseName: "E-DEF-LIVE", family: "DEF", state: "LIVE", entries: "one or several", effort: "default", counted: true, reason: null, n: 2, worst: 80, median: 85, states: ["counted", "counted"] },
+  { caseName: "E-DEF-STICKY", family: "DEF", state: "STICKY", entries: "one or several", effort: "default", counted: true, reason: null, n: 1, worst: 90, median: 90, states: ["counted", "withdrawn"] },
+  { caseName: "E-DEF-OLDREV-1", family: "DEF", state: "OLDREV-1", entries: "one", effort: "default", counted: false, reason: "all runs withdrawn", n: 0, worst: null, median: null, states: ["withdrawn", "withdrawn"] },
+  { caseName: "E-DEF-OLDREV-N", family: "DEF", state: "OLDREV-N", entries: "several", effort: "default", counted: true, reason: null, n: 1, worst: 90, median: 90, states: ["counted", "withdrawn"] },
+  { caseName: "E-DEF-ALLWD", family: "DEF", state: "ALLWD", entries: "one or several", effort: "default", counted: false, reason: "all runs withdrawn", n: 0, worst: null, median: null, states: ["withdrawn", "withdrawn"] },
+  { caseName: "E-NAMED-LIVE", family: "NAMED", state: "LIVE", entries: "one or several", effort: "high", counted: true, reason: null, n: 2, worst: 80, median: 85, states: ["counted", "counted"] },
+  { caseName: "E-NAMED-STICKY", family: "NAMED", state: "STICKY", entries: "one or several", effort: "high", counted: true, reason: null, n: 1, worst: 90, median: 90, states: ["counted", "withdrawn"] },
+  { caseName: "E-NAMED-OLDREV-1", family: "NAMED", state: "OLDREV-1", entries: "one", effort: "high", counted: false, reason: "all runs withdrawn", n: 0, worst: null, median: null, states: ["withdrawn", "withdrawn"] },
+  { caseName: "E-NAMED-OLDREV-N", family: "NAMED", state: "OLDREV-N", entries: "several", effort: "high", counted: true, reason: null, n: 1, worst: 90, median: 90, states: ["counted", "withdrawn"] },
+  { caseName: "E-NAMED-ALLWD", family: "NAMED", state: "ALLWD", entries: "one or several", effort: "high", counted: false, reason: "all runs withdrawn", n: 0, worst: null, median: null, states: ["withdrawn", "withdrawn"] },
+  { caseName: "E-MIXHL-LIVE", family: "MIXHL", state: "LIVE", entries: "one or several", effort: "unrecorded", counted: false, reason: "mixed run effort", n: 2, worst: 80, median: 85, states: ["counted", "counted"] },
+  { caseName: "E-MIXHL-STICKY", family: "MIXHL", state: "STICKY", entries: "one or several", effort: "unrecorded", counted: false, reason: "mixed run effort", n: 1, worst: 90, median: 90, states: ["counted", "withdrawn"] },
+  { caseName: "E-MIXHL-OLDREV-1", family: "MIXHL", state: "OLDREV-1", entries: "one", effort: "unrecorded", counted: false, reason: "all runs withdrawn", n: 0, worst: null, median: null, states: ["withdrawn", "withdrawn"] },
+  { caseName: "E-MIXHL-OLDREV-N", family: "MIXHL", state: "OLDREV-N", entries: "several", effort: "unrecorded", counted: false, reason: "mixed run effort", n: 1, worst: 90, median: 90, states: ["counted", "withdrawn"] },
+  { caseName: "E-MIXHL-ALLWD", family: "MIXHL", state: "ALLWD", entries: "one or several", effort: "unrecorded", counted: false, reason: "all runs withdrawn", n: 0, worst: null, median: null, states: ["withdrawn", "withdrawn"] },
+  { caseName: "E-MIXDEF-LIVE", family: "MIXDEF", state: "LIVE", entries: "one or several", effort: "unrecorded", counted: false, reason: "mixed run effort", n: 2, worst: 80, median: 85, states: ["counted", "counted"] },
+  { caseName: "E-MIXDEF-STICKY", family: "MIXDEF", state: "STICKY", entries: "one or several", effort: "unrecorded", counted: false, reason: "mixed run effort", n: 1, worst: 90, median: 90, states: ["counted", "withdrawn"] },
+  { caseName: "E-MIXDEF-OLDREV-1", family: "MIXDEF", state: "OLDREV-1", entries: "one", effort: "unrecorded", counted: false, reason: "all runs withdrawn", n: 0, worst: null, median: null, states: ["withdrawn", "withdrawn"] },
+  { caseName: "E-MIXDEF-OLDREV-N", family: "MIXDEF", state: "OLDREV-N", entries: "several", effort: "unrecorded", counted: false, reason: "mixed run effort", n: 1, worst: 90, median: 90, states: ["counted", "withdrawn"] },
+  { caseName: "E-MIXDEF-ALLWD", family: "MIXDEF", state: "ALLWD", entries: "one or several", effort: "unrecorded", counted: false, reason: "all runs withdrawn", n: 0, worst: null, median: null, states: ["withdrawn", "withdrawn"] },
+  { caseName: "E-NOREC-SUFFIX-LIVE", family: "NOREC-SUFFIX", state: "LIVE", entries: "one or several", effort: "high", counted: true, reason: null, n: 2, worst: 80, median: 85, states: ["counted", "counted"] },
+  { caseName: "E-NOREC-SUFFIX-STICKY", family: "NOREC-SUFFIX", state: "STICKY", entries: "one or several", effort: "high", counted: true, reason: null, n: 1, worst: 90, median: 90, states: ["counted", "withdrawn"] },
+  { caseName: "E-NOREC-SUFFIX-OLDREV-1", family: "NOREC-SUFFIX", state: "OLDREV-1", entries: "one", effort: "high", counted: false, reason: "all runs withdrawn", n: 0, worst: null, median: null, states: ["withdrawn", "withdrawn"] },
+  { caseName: "E-NOREC-SUFFIX-OLDREV-N", family: "NOREC-SUFFIX", state: "OLDREV-N", entries: "several", effort: "high", counted: true, reason: null, n: 1, worst: 90, median: 90, states: ["counted", "withdrawn"] },
+  { caseName: "E-NOREC-SUFFIX-ALLWD", family: "NOREC-SUFFIX", state: "ALLWD", entries: "one or several", effort: "high", counted: false, reason: "all runs withdrawn", n: 0, worst: null, median: null, states: ["withdrawn", "withdrawn"] },
+  { caseName: "E-NOREC-PLAIN-LIVE", family: "NOREC-PLAIN", state: "LIVE", entries: "one or several", effort: "unrecorded", counted: true, reason: null, n: 2, worst: 80, median: 85, states: ["counted", "counted"] },
+  { caseName: "E-NOREC-PLAIN-STICKY", family: "NOREC-PLAIN", state: "STICKY", entries: "one or several", effort: "unrecorded", counted: true, reason: null, n: 1, worst: 90, median: 90, states: ["counted", "withdrawn"] },
+  { caseName: "E-NOREC-PLAIN-OLDREV-1", family: "NOREC-PLAIN", state: "OLDREV-1", entries: "one", effort: "unrecorded", counted: false, reason: "all runs withdrawn", n: 0, worst: null, median: null, states: ["withdrawn", "withdrawn"] },
+  { caseName: "E-NOREC-PLAIN-OLDREV-N", family: "NOREC-PLAIN", state: "OLDREV-N", entries: "several", effort: "unrecorded", counted: true, reason: null, n: 1, worst: 90, median: 90, states: ["counted", "withdrawn"] },
+  { caseName: "E-NOREC-PLAIN-ALLWD", family: "NOREC-PLAIN", state: "ALLWD", entries: "one or several", effort: "unrecorded", counted: false, reason: "all runs withdrawn", n: 0, worst: null, median: null, states: ["withdrawn", "withdrawn"] },
+];
+
+const FR21_RUNS: Record<string, string[]> = {
+  DEF: ["xx-a-fr20-r1", "xx-b-fr20-r1"],
+  NAMED: ["tt-a-kimi-r1", "tt-b-kimi-r1"],
+  MIXHL: ["xh-a-fr20-r1", "xl-b-fr20-r1"],
+  MIXDEF: ["xx-a-fr20-r1", "xh-a-fr20-r1"],
+  "NOREC-SUFFIX": ["fr21-norec-a-r1", "fr21-norec-b-r1"],
+  "NOREC-PLAIN": ["fr21-norec-a-r1", "fr21-norec-b-r1"],
+};
+
+function fr21Route(key: string, family: string): string {
+  const suffix = family === "NAMED" || family === "NOREC-SUFFIX" ? "#high" : "";
+  return `opencode-go/${key}${suffix}`;
+}
+
+function fr21Key(row: Fr21EffortRow, form: string, source: string): string {
+  const tag = form === "one" ? "1" : "n";
+  return `fr21-${row.caseName.toLowerCase()}-${tag}-${source}`;
+}
+
+function fr21Aggregates(totals: number[]): { median: number; worst: number } {
+  const sorted = [...totals].sort((a, b) => a - b);
+  const worst = sorted[0];
+  const median = sorted.length % 2 === 1 ? sorted[(sorted.length - 1) / 2] : (sorted[sorted.length / 2 - 1] + sorted[sorted.length / 2]) / 2;
+  return { median, worst };
+}
+
+function fr21BenchEntry(key: string, route: string, runIds: string[], totals: number[], rev: number): Json {
+  const { median, worst } = fr21Aggregates(totals);
+  return {
+    id: key,
+    name: key,
+    provider_model: route,
+    score: { total: totals[0] },
+    usage: { input: 1000, output: 2000, cacheRead: 3000, cacheWrite: 400 },
+    ranked: true,
+    trust: { rankable: true },
+    fixture_revision: rev,
+    sources: { agent: `runs/${runIds[0]}`, regrade: `runs/${runIds[0]}` },
+    repeats: { n: runIds.length, runs: [...runIds], totals: [...totals], median, worst },
+  };
+}
+
+function fr21TracksEntry(key: string, route: string, runIds: string[], totals: number[], rev: number): Json {
+  const { median, worst } = fr21Aggregates(totals);
+  return {
+    slug: key,
+    model: route,
+    total: totals[0],
+    fixture_revision: rev,
+    run_id: runIds[0],
+    repeats: { n: runIds.length, runs: [...runIds], totals: [...totals], median, worst },
+    evidence_date: "2026-12-02",
+  };
+}
+
+interface Fr21PrevMark {
+  key: string;
+  route: string;
+  role: string;
+  suite: string;
+  runs: Array<{ runId: string; withdrawn: boolean }>;
+}
+
+function fr21PrevDoc(marks: Fr21PrevMark[]): Json {
+  return {
+    schema: "bench-evidence/1",
+    revision: 8,
+    published_at: "2026-12-07T19:00:00Z",
+    bench_commit: "8".repeat(40),
+    suites: [],
+    requests: [],
+    ratings: [],
+    rows: marks.map((m) => ({
+      model: { key: m.key, canonical_id: null, family: null },
+      effort: "unrecorded",
+      role_type: m.role,
+      area: "batch",
+      suite: { id: m.suite, revision: 2 },
+      evidence_date: "2026-12-04",
+      routes: [m.route],
+      counted: true,
+      not_counted_reason: null,
+      runs: m.runs.map((r) => ({
+        run_id: r.runId,
+        date: "2026-12-02",
+        score: 90,
+        state: r.withdrawn ? "withdrawn" : "counted",
+        tokens: null,
+      })),
+      n: m.runs.length,
+      worst: 80,
+      median: 85,
+      tokens: null,
+    })),
+  };
+}
+
+describe("EV-158 to EV-169 FR-20 and FR-21 revision 8 and 9 fix rounds", () => {
   const DEF_A: Fr20Arm = { runId: "xx-a-fr20-r1", arm: "a", score: 98.5, date: "2026-12-02", fixtureRevision: 2 };
   const DEF_B: Fr20Arm = { runId: "xx-b-fr20-r1", arm: "b", score: 0, date: "2026-12-04", fixtureRevision: 2 };
 
@@ -4580,9 +4736,9 @@ describe("EV-158 to EV-167 FR-20 revision 8 fix round 3", () => {
     });
   });
 
-  // EV-159 falsified by: a withdrawal kind or effort source that splits the row or loses its effort (FR-20 table).
-  it("EV-159 the FR-20 withdrawal and effort-source table gives one row per case", async () => {
-    await check("EV-159 FR-20 identity table", () => {
+  // EV-159 falsified by: a withdrawal kind or effort source that splits the row or loses its effort (FR-21 table).
+  it("EV-159 the FR-21 effort table gives one row per case for one and several entries in both sources", async () => {
+    await check("EV-159 FR-21 effort table", () => {
       const failures: string[] = [];
       const attempt = (label: string, fn: () => void): void => {
         try {
@@ -4591,86 +4747,82 @@ describe("EV-158 to EV-167 FR-20 revision 8 fix round 3", () => {
           failures.push(`${label}: ${error instanceof Error ? error.message : String(error)}`);
         }
       };
-      const runCase = (label: string, route: string, arms: Fr20Arm[], withdrawnIds: string[]): Row => {
-        const key = "kimi-fr20";
-        const scratch = makeScratch({
-          overrides: { "docs/assets/data/tracks.json": fr20TracksDoc(key, route, arms) },
+      const runBatch = (source: "bench" | "tracks", form: string): Json => {
+        const rows = FR21_EFFORT_ROWS.filter((r) => {
+          if (r.entries === "one") return form === "one";
+          if (r.entries === "several") return form === "several";
+          return true;
         });
-        const prev = fr20PrevDoc(key, route, arms.map((a) => ({ ...a, withdrawn: withdrawnIds.includes(a.runId) })));
-        const doc = fr20TwoArmRun(scratch, prev, `evidence-fr20-159-${label}.json`).doc;
-        return oneRow(doc, (r) => rowKey(r) === key && rowSuiteId(r) === "tests", `EV-159 ${label}`);
+        const marks: Fr21PrevMark[] = [];
+        const entries: Json[] = [];
+        for (const row of rows) {
+          const key = fr21Key(row, form, source);
+          const route = fr21Route(key, row.family);
+          const runIds = FR21_RUNS[row.family];
+          const withdrawnIds = row.state === "STICKY" ? [runIds[1]] : row.state === "ALLWD" ? [...runIds] : [];
+          if (withdrawnIds.length > 0) {
+            marks.push({
+              key,
+              route,
+              role: source === "bench" ? "build" : "tests",
+              suite: source === "bench" ? "build" : "tests",
+              runs: runIds.map((runId) => ({ runId, withdrawn: withdrawnIds.includes(runId) })),
+            });
+          }
+          const mk = source === "bench" ? fr21BenchEntry : fr21TracksEntry;
+          if (form === "one") {
+            const rev = row.state === "OLDREV-1" ? 1 : 2;
+            entries.push(mk(key, route, runIds, [90, 80], rev));
+          } else if (row.state === "OLDREV-N") {
+            entries.push(mk(key, route, [runIds[0]], [90], 2));
+            entries.push(mk(key, route, [runIds[1]], [80], 1));
+          } else {
+            entries.push(mk(key, route, [runIds[0]], [90], 2));
+            entries.push(mk(key, route, [runIds[1]], [80], 2));
+          }
+        }
+        const scratch = source === "bench"
+          ? makeScratch({ overrides: { "docs/assets/data/benchmark.json": { schema: 1, models: entries } } })
+          : (() => {
+              const doc = readJson(join(FIX, "tracks-two-arms.json"));
+              doc.tracks.tests.models = entries;
+              return makeScratch({ overrides: { "docs/assets/data/tracks.json": doc } });
+            })();
+        const prevPath = join(scratch.inputs, `prev-fr21-159-${source}-${form}.json`);
+        writeJson(prevPath, fr21PrevDoc(marks));
+        return runFr13(scratch, ["--previous", prevPath], `evidence-fr21-159-${source}-${form}.json`).doc;
       };
-      const TT_A: Fr20Arm = { runId: "tt-a-kimi-r1", arm: "a", score: 98.5, date: "2026-12-02", fixtureRevision: 2 };
-      const TT_B: Fr20Arm = { runId: "tt-b-kimi-r1", arm: "b", score: 0, date: "2026-12-04", fixtureRevision: 2 };
-      const NR_A: Fr20Arm = { runId: "nr-a-fr20-r1", arm: "a", score: 98.5, date: "2026-12-02", fixtureRevision: 2 };
-      const NR_B: Fr20Arm = { runId: "nr-b-fr20-r1", arm: "b", score: 0, date: "2026-12-04", fixtureRevision: 2 };
-      const HI_A: Fr20Arm = { runId: "xh-a-fr20-r1", arm: "a", score: 98.5, date: "2026-12-02", fixtureRevision: 2 };
-      const LO_B: Fr20Arm = { runId: "xl-b-fr20-r1", arm: "b", score: 0, date: "2026-12-04", fixtureRevision: 2 };
-
-      attempt("named records, sticky mark", () => {
-        const row = runCase("named-sticky", "opencode-go/kimi-fr20#high", [TT_A, TT_B], ["tt-b-kimi-r1"]);
-        expect(row.effort, "EV-159 named/sticky effort").toBe("high");
-        expect(row.counted, "EV-159 named/sticky counted").toBe(true);
-        expect(row.n, "EV-159 named/sticky n").toBe(1);
-        expect(((row.runs as Json[]) ?? []).map((r) => r.state), "EV-159 named/sticky states").toEqual(["counted", "withdrawn"]);
-      });
-      attempt("named records, old suite revision", () => {
-        const row = runCase("named-oldrev", "opencode-go/kimi-fr20#high", [TT_A, { ...TT_B, fixtureRevision: 1 }], []);
-        expect(row.effort, "EV-159 named/old-revision effort").toBe("high");
-        expect(row.counted, "EV-159 named/old-revision counted").toBe(true);
-        expect(row.n, "EV-159 named/old-revision n").toBe(1);
-        expect(row.worst, "EV-159 named/old-revision worst is the live arm").toBe(98.5);
-        expect(((row.runs as Json[]) ?? []).map((r) => r.state), "EV-159 named/old-revision states").toEqual(["counted", "withdrawn"]);
-      });
-      attempt("default records, old suite revision", () => {
-        const row = runCase("default-oldrev", "opencode-go/kimi-fr20", [DEF_A, { ...DEF_B, fixtureRevision: 1 }], []);
-        expect(row.effort, "EV-159 default/old-revision effort: old revision must not split the default row").toBe("default");
-        expect(row.counted, "EV-159 default/old-revision counted").toBe(true);
-        expect(row.n, "EV-159 default/old-revision n").toBe(1);
-        expect(row.worst, "EV-159 default/old-revision worst is the live arm").toBe(98.5);
-        expect(row.median, "EV-159 default/old-revision median is the live arm").toBe(98.5);
-        expect(((row.runs as Json[]) ?? []).map((r) => r.state), "EV-159 default/old-revision states").toEqual(["counted", "withdrawn"]);
-      });
-      attempt("no giving run, named suffix, sticky mark", () => {
-        const row = runCase("suffix-sticky", "opencode-go/kimi-fr20#high", [NR_A, NR_B], ["nr-b-fr20-r1"]);
-        expect(row.effort, "EV-159 suffix/no-record effort").toBe("high");
-        expect(row.counted, "EV-159 suffix/no-record counted").toBe(true);
-        expect(row.n, "EV-159 suffix/no-record n").toBe(1);
-      });
-      attempt("no giving run, named suffix, old suite revision", () => {
-        const row = runCase("suffix-oldrev", "opencode-go/kimi-fr20#high", [NR_A, { ...NR_B, fixtureRevision: 1 }], []);
-        expect(row.effort, "EV-159 suffix/old-revision effort").toBe("high");
-        expect(row.counted, "EV-159 suffix/old-revision counted").toBe(true);
-        expect(row.n, "EV-159 suffix/old-revision n").toBe(1);
-      });
-      attempt("no giving run, plain route, sticky mark", () => {
-        const row = runCase("plain-norecord-sticky", "opencode-go/kimi-fr20", [NR_A, NR_B], ["nr-b-fr20-r1"]);
-        expect(row.effort, "EV-159 plain/no-record effort is unrecorded").toBe("unrecorded");
-        expect(row.counted, "EV-159 plain/no-record counted").toBe(true);
-        expect(row.n, "EV-159 plain/no-record n").toBe(1);
-        expect(row.worst, "EV-159 plain/no-record worst is the live arm").toBe(98.5);
-      });
-      attempt("two giving efforts, withdrawn arm differs", () => {
-        const row = runCase("mixed-withdrawn", "opencode-go/kimi-fr20", [HI_A, LO_B], ["xl-b-fr20-r1"]);
-        expect(row.counted, "EV-159 two giving efforts across all runs must not count, withdrawn arm included").toBe(false);
-        expect(rowReason(row), "EV-159 two giving efforts give mixed run effort on one row").toBe("mixed run effort");
-        expect(((row.runs as Json[]) ?? []).map((r) => r.state), "EV-159 mixed/withdrawn states").toEqual(["counted", "withdrawn"]);
-      });
-      attempt("two giving efforts, both live", () => {
-        const row = runCase("mixed-live", "opencode-go/kimi-fr20", [HI_A, LO_B], []);
-        expect(row.counted, "EV-159 mixed live efforts must not count").toBe(false);
-        expect(rowReason(row), "EV-159 mixed live efforts give mixed run effort").toBe("mixed run effort");
-      });
-      attempt("every run withdrawn by sticky mark, default records", () => {
-        const row = runCase("all-withdrawn", "opencode-go/kimi-fr20", [DEF_A, DEF_B], ["xx-a-fr20-r1", "xx-b-fr20-r1"]);
-        expect(row.effort, "EV-159 all-withdrawn effort comes from all runs (default)").toBe("default");
-        expect(row.counted, "EV-159 all-withdrawn must not count").toBe(false);
-        expect(rowReason(row), "EV-159 all-withdrawn reason").toBe("all runs withdrawn");
-        expect(row.n, "EV-159 all-withdrawn n").toBe(0);
-        expect(((row.runs as Json[]) ?? []).map((r) => r.state), "EV-159 all-withdrawn states").toEqual(["withdrawn", "withdrawn"]);
-      });
-
-      if (failures.length > 0) throw new Error(`EV-159 FR-20 table failures (${failures.length}): ${failures.join(" | ")}`);
+      const batches: Array<{ source: "bench" | "tracks"; form: string; suite: string }> = [
+        { source: "bench", form: "one", suite: "build" },
+        { source: "bench", form: "several", suite: "build" },
+        { source: "tracks", form: "one", suite: "tests" },
+        { source: "tracks", form: "several", suite: "tests" },
+      ];
+      for (const batch of batches) {
+        const doc = runBatch(batch.source, batch.form);
+        const rows = FR21_EFFORT_ROWS.filter((r) => {
+          if (r.entries === "one") return batch.form === "one";
+          if (r.entries === "several") return batch.form === "several";
+          return true;
+        });
+        for (const row of rows) {
+          const label = `${row.caseName}-${batch.form}-${batch.source}`;
+          attempt(label, () => {
+            const key = fr21Key(row, batch.form, batch.source);
+            const found = findRows(doc, (r) => rowKey(r) === key && rowSuiteId(r) === batch.suite);
+            expect(found.length, `EV-159 ${label}: exactly one row`).toBe(1);
+            const foundRow = found[0];
+            expect(foundRow.effort, `EV-159 ${label}: effort`).toBe(row.effort);
+            expect(foundRow.counted, `EV-159 ${label}: counted`).toBe(row.counted);
+            expect(rowReason(foundRow) || null, `EV-159 ${label}: reason`).toBe(row.reason);
+            expect(foundRow.n, `EV-159 ${label}: n`).toBe(row.n);
+            expect(foundRow.worst ?? null, `EV-159 ${label}: worst`).toBe(row.worst);
+            expect(foundRow.median ?? null, `EV-159 ${label}: median`).toBe(row.median);
+            expect(((foundRow.runs as Json[]) ?? []).map((r) => r.state), `EV-159 ${label}: run states`).toEqual(row.states);
+          });
+        }
+      }
+      if (failures.length > 0) throw new Error(`EV-159 FR-21 effort table failures (${failures.length}): ${failures.join(" | ")}`);
     });
   });
 
@@ -4947,9 +5099,21 @@ describe("EV-158 to EV-167 FR-20 revision 8 fix round 3", () => {
         expect(usageTokens?.input ?? null, "EV-165 non-finite usage.input token publishes as null").toBeNull();
         const runRow = expectRow(doc, "fr20-bt-runscore", "build", "non-finite score", "benchmark repeats.totals");
         expect(((runRow.runs as Json[]) ?? [])[0]?.score ?? null, "EV-165 non-finite run score publishes as null").toBeNull();
-        expectRow(doc, "fr20-bt-n", "build", "non-finite repeats.n", "benchmark repeats.n");
-        expectRow(doc, "fr20-bt-median", "build", "non-finite repeats.median", "benchmark repeats.median");
-        expectRow(doc, "fr20-bt-worst", "build", "non-finite repeats.worst", "benchmark repeats.worst");
+        expect(runRow.n, "EV-165 benchmark non-finite run score: n counts finite live scores only").toBe(0);
+        expect(runRow.worst ?? null, "EV-165 benchmark non-finite run score: worst is null with no finite live score").toBeNull();
+        expect(runRow.median ?? null, "EV-165 benchmark non-finite run score: median is null with no finite live score").toBeNull();
+        const btNRow = expectRow(doc, "fr20-bt-n", "build", "non-finite repeats.n", "benchmark repeats.n");
+        expect(btNRow.n, "EV-165 benchmark repeats.n non-finite: published n comes from runs").toBe(2);
+        expect(btNRow.worst, "EV-165 benchmark repeats.n non-finite: published worst comes from runs").toBe(88);
+        expect(btNRow.median, "EV-165 benchmark repeats.n non-finite: published median comes from runs").toBe(89);
+        const btMedianRow = expectRow(doc, "fr20-bt-median", "build", "non-finite repeats.median", "benchmark repeats.median");
+        expect(btMedianRow.n, "EV-165 benchmark repeats.median non-finite: published n comes from runs").toBe(2);
+        expect(btMedianRow.worst, "EV-165 benchmark repeats.median non-finite: published worst comes from runs").toBe(88);
+        expect(btMedianRow.median, "EV-165 benchmark repeats.median non-finite: published median comes from runs").toBe(89);
+        const btWorstRow = expectRow(doc, "fr20-bt-worst", "build", "non-finite repeats.worst", "benchmark repeats.worst");
+        expect(btWorstRow.n, "EV-165 benchmark repeats.worst non-finite: published n comes from runs").toBe(2);
+        expect(btWorstRow.worst, "EV-165 benchmark repeats.worst non-finite: published worst comes from runs").toBe(88);
+        expect(btWorstRow.median, "EV-165 benchmark repeats.worst non-finite: published median comes from runs").toBe(89);
         fr20AssertStrictJson(result.out, "EV-165 benchmark");
       });
 
@@ -4977,9 +5141,21 @@ describe("EV-158 to EV-167 FR-20 revision 8 fix round 3", () => {
         expectRow(doc, "fr20-tt-total", "bugfix", "non-finite total", "tracks total");
         const runRow = expectRow(doc, "fr20-tt-runscore", "bugfix", "non-finite score", "tracks repeats.totals");
         expect(((runRow.runs as Json[]) ?? [])[0]?.score ?? null, "EV-165 tracks non-finite run score publishes as null").toBeNull();
-        expectRow(doc, "fr20-tt-n", "bugfix", "non-finite repeats.n", "tracks repeats.n");
-        expectRow(doc, "fr20-tt-median", "bugfix", "non-finite repeats.median", "tracks repeats.median");
-        expectRow(doc, "fr20-tt-worst", "bugfix", "non-finite repeats.worst", "tracks repeats.worst");
+        expect(runRow.n, "EV-165 tracks non-finite run score: n counts finite live scores only").toBe(0);
+        expect(runRow.worst ?? null, "EV-165 tracks non-finite run score: worst is null with no finite live score").toBeNull();
+        expect(runRow.median ?? null, "EV-165 tracks non-finite run score: median is null with no finite live score").toBeNull();
+        const ttNRow = expectRow(doc, "fr20-tt-n", "bugfix", "non-finite repeats.n", "tracks repeats.n");
+        expect(ttNRow.n, "EV-165 tracks repeats.n non-finite: published n comes from runs").toBe(2);
+        expect(ttNRow.worst, "EV-165 tracks repeats.n non-finite: published worst comes from runs").toBe(80);
+        expect(ttNRow.median, "EV-165 tracks repeats.n non-finite: published median comes from runs").toBe(84);
+        const ttMedianRow = expectRow(doc, "fr20-tt-median", "bugfix", "non-finite repeats.median", "tracks repeats.median");
+        expect(ttMedianRow.n, "EV-165 tracks repeats.median non-finite: published n comes from runs").toBe(2);
+        expect(ttMedianRow.worst, "EV-165 tracks repeats.median non-finite: published worst comes from runs").toBe(80);
+        expect(ttMedianRow.median, "EV-165 tracks repeats.median non-finite: published median comes from runs").toBe(84);
+        const ttWorstRow = expectRow(doc, "fr20-tt-worst", "bugfix", "non-finite repeats.worst", "tracks repeats.worst");
+        expect(ttWorstRow.n, "EV-165 tracks repeats.worst non-finite: published n comes from runs").toBe(2);
+        expect(ttWorstRow.worst, "EV-165 tracks repeats.worst non-finite: published worst comes from runs").toBe(80);
+        expect(ttWorstRow.median, "EV-165 tracks repeats.worst non-finite: published median comes from runs").toBe(84);
         fr20AssertStrictJson(result.out, "EV-165 tracks");
       });
 
@@ -5097,6 +5273,233 @@ describe("EV-158 to EV-167 FR-20 revision 8 fix round 3", () => {
         fr20AssertStrictJson(result.out, "EV-165 real-work");
       });
 
+      const rowAttempt = (label: string, fn: () => void): void => {
+        try {
+          fn();
+        } catch (error) {
+          failures.push(`${label}: ${error instanceof Error ? error.message : String(error)}`);
+        }
+      };
+
+      attempt("FR-21 benchmark combination rows N-B1 to N-B9", () => {
+        const fixture = readJson(join(FIX, "benchmark.json"));
+        const template = JSON.parse(JSON.stringify(fixture.models[0])) as Json;
+        const mk = (key: string, mutate: (m: Json) => void): Json => {
+          const m = JSON.parse(JSON.stringify(template)) as Json;
+          m.id = key;
+          m.name = key;
+          m.provider_model = `opencode-go/${key}#high`;
+          mutate(m);
+          return m;
+        };
+        fixture.models = [
+          mk("fr21-nb1", (m) => { m.repeats.totals = [FR20_NAN, FR20_NAN]; }),
+          mk("fr21-nb2", (m) => { m.repeats.totals = [FR20_NAN, 90]; }),
+          mk("fr21-nb3", (m) => { m.repeats.totals = [FR21_INF, 90]; }),
+          mk("fr21-nb4", (m) => { delete m.id; m.score.total = FR20_NAN; m.repeats.totals = [80, 90]; m.repeats.median = 85; m.repeats.worst = 80; }),
+          mk("fr21-nb5", (m) => { delete m.score.total; m.repeats.n = FR21_INF; m.repeats.totals = [80, 90]; m.repeats.median = 85; m.repeats.worst = 80; }),
+          mk("fr21-nb6", (m) => { m.score.total = FR20_NAN; m.repeats.n = FR21_INF; m.repeats.totals = [80, 90]; m.repeats.median = 85; m.repeats.worst = 80; }),
+          mk("fr21-nb7", (m) => { m.repeats.median = FR21_INF; m.repeats.totals = [80, 90]; m.repeats.worst = 80; }),
+          mk("fr21-nb8", (m) => { m.repeats.median = FR21_INF; m.repeats.worst = FR21_INF; m.repeats.totals = [80, 90]; }),
+          mk("fr21-nb9", (m) => { m.usage.output = FR21_INF; m.repeats.totals = [80, 90]; m.repeats.median = 85; m.repeats.worst = 80; }),
+        ];
+        const scratch = makeScratch({ overrideText: { "docs/assets/data/benchmark.json": fr21Text(fixture) } });
+        const result = runExporter(scratch, baseArgs(scratch), {}, "evidence-fr21-165-benchmark.json");
+        const doc = fr20LooseDoc(result);
+        const runScores = (row: Row): Array<number | null> => ((row.runs as Json[]) ?? []).map((r) => (r.score ?? null) as number | null);
+        const checkB = (label: string, key: string, reason: string, scores: Array<number | null>, n: number, worst: number | null, median: number | null): void => {
+          rowAttempt(label, () => {
+            const row = expectRow(doc, key, "build", reason, label);
+            expect(runScores(row), `EV-165 ${label}: run scores`).toEqual(scores);
+            expect(row.n, `EV-165 ${label}: n`).toBe(n);
+            expect(row.worst ?? null, `EV-165 ${label}: worst`).toBe(worst);
+            expect(row.median ?? null, `EV-165 ${label}: median`).toBe(median);
+          });
+        };
+        checkB("N-B1", "fr21-nb1", "non-finite score", [null, null], 0, null, null);
+        checkB("N-B2", "fr21-nb2", "non-finite score", [null, 90], 1, 90, 90);
+        checkB("N-B3", "fr21-nb3", "non-finite score", [null, 90], 1, 90, 90);
+        checkB("N-B4", "fr21-nb4", "missing id", [80, 90], 2, 80, 85);
+        checkB("N-B5", "fr21-nb5", "missing score.total", [80, 90], 2, 80, 85);
+        checkB("N-B6", "fr21-nb6", "non-finite score.total", [80, 90], 2, 80, 85);
+        checkB("N-B7", "fr21-nb7", "non-finite repeats.median", [80, 90], 2, 80, 85);
+        checkB("N-B8", "fr21-nb8", "non-finite repeats.median", [80, 90], 2, 80, 85);
+        rowAttempt("N-B9", () => {
+          const row = expectRow(doc, "fr21-nb9", "build", "non-finite usage.output", "N-B9");
+          expect(runScores(row), "EV-165 N-B9: run scores").toEqual([80, 90]);
+          expect(row.n, "EV-165 N-B9: n").toBe(2);
+          expect(row.worst, "EV-165 N-B9: worst").toBe(80);
+          expect(row.median, "EV-165 N-B9: median").toBe(85);
+          const tokens = tokensMap(row.tokens) ?? tokensMap(((row.runs as Json[]) ?? [])[0]?.tokens);
+          expect(tokens?.output ?? null, "EV-165 N-B9: output token publishes as null").toBeNull();
+          expect(tokens?.input ?? null, "EV-165 N-B9: input token keeps its finite value").toBe(1000);
+          expect(tokens?.cache_read ?? null, "EV-165 N-B9: cache_read token keeps its finite value").toBe(3000);
+          expect(tokens?.cache_write ?? null, "EV-165 N-B9: cache_write token keeps its finite value").toBe(400);
+        });
+        fr20AssertStrictJson(result.out, "EV-165 FR-21 benchmark");
+      });
+
+      attempt("FR-21 tracks combination rows N-T1 and N-T2", () => {
+        const doc = readJson(join(FIX, "tracks-two-arms.json"));
+        const entry = (key: string, runIds: string[], totals: unknown[], median: unknown, worst: unknown, total: number): Json => ({
+          slug: key,
+          model: `opencode-go/${key}#high`,
+          total,
+          fixture_revision: 2,
+          run_id: runIds[0],
+          repeats: { n: runIds.length, runs: [...runIds], totals: [...totals], median, worst },
+          evidence_date: "2026-12-02",
+        });
+        doc.tracks.tests.models = [
+          entry("fr21-nt1", ["fr21-t1-r1"], [FR21_INF], 92, 92, 92),
+          entry("fr21-nt2", ["fr21-t2-r1", "fr21-t2-r2"], [FR20_NAN, 90], 85, 80, 85),
+        ];
+        const scratch = makeScratch({ overrideText: { "docs/assets/data/tracks.json": fr21Text(doc) } });
+        const result = runExporter(scratch, baseArgs(scratch), {}, "evidence-fr21-165-tracks.json");
+        const parsed = fr20LooseDoc(result);
+        rowAttempt("N-T1", () => {
+          const row = expectRow(parsed, "fr21-nt1", "tests", "non-finite score", "N-T1");
+          expect(((row.runs as Json[]) ?? []).map((r) => r.score ?? null), "EV-165 N-T1: run scores").toEqual([null]);
+          expect(row.n, "EV-165 N-T1: n").toBe(0);
+          expect(row.worst ?? null, "EV-165 N-T1: worst").toBeNull();
+          expect(row.median ?? null, "EV-165 N-T1: median").toBeNull();
+        });
+        rowAttempt("N-T2", () => {
+          const row = expectRow(parsed, "fr21-nt2", "tests", "non-finite score", "N-T2");
+          expect(((row.runs as Json[]) ?? []).map((r) => r.score ?? null), "EV-165 N-T2: run scores").toEqual([null, 90]);
+          expect(row.n, "EV-165 N-T2: n").toBe(1);
+          expect(row.worst, "EV-165 N-T2: worst").toBe(90);
+          expect(row.median, "EV-165 N-T2: median").toBe(90);
+        });
+        fr20AssertStrictJson(result.out, "EV-165 FR-21 tracks");
+      });
+
+      attempt("FR-21 review combination rows N-R1 to N-R3", () => {
+        const p1Missing = fr17Pass("prov/fr21-nr1#high", 1, "complete", "2026-12-01", 0);
+        delete p1Missing.blocker_recall;
+        p1Missing.score = FR20_NAN;
+        const nanPass = (route: string, pass: number, date: string): Json => {
+          const p = fr17Pass(route, pass, "provisional", date, 80);
+          p.score = FR20_NAN;
+          return p;
+        };
+        const infPass = (route: string, pass: number, date: string): Json => {
+          const p = fr17Pass(route, pass, "provisional", date, 80);
+          p.score = FR20_INF;
+          return p;
+        };
+        const recPass = fr17Pass("prov/fr21-nr3#high", 1, "complete", "2026-12-01", 90);
+        recPass.blocker_recall = FR20_NAN;
+        const routes = [
+          fr17Route("prov/fr21-nr1#high", "complete", [
+            p1Missing,
+            fr17Pass("prov/fr21-nr1#high", 2, "provisional", "2026-12-02", 90),
+            fr17Pass("prov/fr21-nr1#high", 3, "provisional", "2026-12-03", 80),
+          ]),
+          fr17Route("prov/fr21-nr2n#high", "complete", [
+            nanPass("prov/fr21-nr2n#high", 1, "2026-12-01"),
+            nanPass("prov/fr21-nr2n#high", 2, "2026-12-02"),
+            nanPass("prov/fr21-nr2n#high", 3, "2026-12-03"),
+          ]),
+          fr17Route("prov/fr21-nr2i#high", "complete", [
+            infPass("prov/fr21-nr2i#high", 1, "2026-12-01"),
+            infPass("prov/fr21-nr2i#high", 2, "2026-12-02"),
+            infPass("prov/fr21-nr2i#high", 3, "2026-12-03"),
+          ]),
+          fr17Route("prov/fr21-nr3#high", "complete", [
+            recPass,
+            fr17Pass("prov/fr21-nr3#high", 2, "provisional", "2026-12-02", 80),
+            fr17Pass("prov/fr21-nr3#high", 3, "provisional", "2026-12-03", 70),
+          ]),
+        ];
+        const reviewDoc = { set_id: "fixture-fr21", passes: routes.flatMap((r) => r.passes as Json[]), routes };
+        const scratch = makeScratch({ overrideText: { "docs/assets/data/review.json": fr21Text(reviewDoc) } });
+        const result = runExporter(scratch, baseArgs(scratch), {}, "evidence-fr21-165-review.json");
+        const doc = fr20LooseDoc(result);
+        const passRun = (row: Row, suffix: string): Json => ((row.runs as Json[]) ?? []).find((r) => String(r.run_id).endsWith(suffix)) ?? {};
+        rowAttempt("N-R1", () => {
+          const row = expectRow(doc, "fr21-nr1", "review", "pass 1 missing blocker_recall", "N-R1");
+          const p1 = passRun(row, "#pass1");
+          expect(p1.blocker_recall ?? null, "EV-165 N-R1: pass 1 blocker_recall publishes as null").toBeNull();
+          expect(p1.score ?? null, "EV-165 N-R1: pass 1 score publishes as null").toBeNull();
+          expect(row.n, "EV-165 N-R1: n").toBe(2);
+          expect(row.worst, "EV-165 N-R1: worst").toBe(80);
+          expect(row.median, "EV-165 N-R1: median").toBe(85);
+        });
+        for (const [label, key] of [["N-R2-NaN", "fr21-nr2n"], ["N-R2-1e309", "fr21-nr2i"]] as Array<[string, string]>) {
+          rowAttempt(label, () => {
+            const row = expectRow(doc, key, "review", "pass 1 non-finite score", label);
+            expect(((row.runs as Json[]) ?? []).map((r) => r.score ?? null), `EV-165 ${label}: run scores`).toEqual([null, null, null]);
+            expect(row.n, `EV-165 ${label}: n`).toBe(0);
+            expect(row.worst ?? null, `EV-165 ${label}: worst`).toBeNull();
+            expect(row.median ?? null, `EV-165 ${label}: median`).toBeNull();
+          });
+        }
+        rowAttempt("N-R3", () => {
+          const row = expectRow(doc, "fr21-nr3", "review", "pass 1 non-finite blocker_recall", "N-R3");
+          const p1 = passRun(row, "#pass1");
+          expect(p1.blocker_recall ?? null, "EV-165 N-R3: pass 1 blocker_recall publishes as null").toBeNull();
+          expect(p1.score ?? null, "EV-165 N-R3: pass 1 score keeps its finite value").toBe(90);
+          expect(row.n, "EV-165 N-R3: n").toBe(3);
+          expect(row.worst, "EV-165 N-R3: worst").toBe(70);
+          expect(row.median, "EV-165 N-R3: median").toBe(80);
+        });
+        fr20AssertStrictJson(result.out, "EV-165 FR-21 review");
+      });
+
+      attempt("FR-21 real-work combination rows N-P1, N-P2 and N-C1", () => {
+        const p1 = fr17Producer("opencode-go/fr21-np1#high", ["opencode-go/fr21-np1#high"], 6);
+        p1.tasks = FR20_NAN;
+        p1.accepted = FR21_INF;
+        const p2 = fr17Producer("opencode-go/fr21-np2#high", ["opencode-go/fr21-np2#high"], 20);
+        p2.accepted = FR20_NAN;
+        p2.pass = FR21_INF;
+        const c1 = fr17Checker("opencode-go/fr21-nc1#high", ["opencode-go/fr21-nc1#high"]);
+        c1.pass_rate.value = FR21_INF;
+        const realDoc = {
+          schema: "model-guide-real-work/2",
+          source: { read_date: "2026-12-01", export_date: "2026-12-05" },
+          producer: [p1, p2],
+          checker: [c1],
+        };
+        const scratch = makeScratch({ overrideText: { "docs/assets/data/real-work.json": fr21Text(realDoc) } });
+        const result = runExporter(scratch, baseArgs(scratch), {}, "evidence-fr21-165-realwork.json");
+        const doc = fr20LooseDoc(result);
+        const rwRow = (key: string, role: string): Row => {
+          const row = findRows(doc, (r) => r.area === "real_work" && r.role_type === role && rowKey(r) === key)[0];
+          expect(row, `EV-165 real-work row ${key} must exist`).toBeDefined();
+          return row!;
+        };
+        rowAttempt("N-P1", () => {
+          const row = rwRow("fr21-np1", "build");
+          expect(row.counted, "EV-165 N-P1: counted").toBe(false);
+          expect(rowReason(row), "EV-165 N-P1: reason").toBe("non-finite tasks");
+          expect(row.tasks ?? null, "EV-165 N-P1: tasks publishes as null").toBeNull();
+          expect(row.accepted ?? null, "EV-165 N-P1: accepted publishes as null and never 0").toBeNull();
+          expect(row.known, "EV-165 N-P1: known keeps the finite pass plus fail sum").toBe(6);
+          expect(row.first_round_accepted ?? null, "EV-165 N-P1: first_round_accepted publishes as null").toBeNull();
+          expect(row.rework_rounds ?? null, "EV-165 N-P1: rework_rounds publishes as null").toBeNull();
+        });
+        rowAttempt("N-P2", () => {
+          const row = rwRow("fr21-np2", "build");
+          expect(row.counted, "EV-165 N-P2: counted").toBe(false);
+          expect(rowReason(row), "EV-165 N-P2: reason").toBe("non-finite accepted");
+          expect(row.tasks, "EV-165 N-P2: tasks keeps its finite value").toBe(20);
+          expect(row.accepted ?? null, "EV-165 N-P2: accepted publishes as null").toBeNull();
+          expect(row.known ?? null, "EV-165 N-P2: known publishes as null with a non-finite pass").toBeNull();
+          expect(row.first_round_accepted ?? null, "EV-165 N-P2: first_round_accepted publishes as null").toBeNull();
+        });
+        rowAttempt("N-C1", () => {
+          const row = rwRow("fr21-nc1", "acceptance");
+          expect(row.counted, "EV-165 N-C1: counted").toBe(false);
+          expect(rowReason(row), "EV-165 N-C1: reason").toBe("non-finite pass_rate.value");
+          expect(row.pass_rate ?? null, "EV-165 N-C1: pass_rate publishes as null").toBeNull();
+          expect(row.gate_runs, "EV-165 N-C1: gate_runs keeps its finite value").toBe(6);
+          expect(row.known, "EV-165 N-C1: known keeps its finite value").toBe(6);
+        });
+        fr20AssertStrictJson(result.out, "EV-165 FR-21 real-work");
+      });
+
       if (failures.length > 0) throw new Error(`EV-165 non-finite failures (${failures.length}): ${failures.join(" | ")}`);
     });
   });
@@ -5126,6 +5529,155 @@ describe("EV-158 to EV-167 FR-20 revision 8 fix round 3", () => {
       ], {}, "evidence-fr20-167.json");
       const doc = expectGood(result, "EV-167 previous rev7 run");
       expect(doc.revision, "EV-167 revision rises by 1 over revision 7 to revision 8").toBe(8);
+    });
+  });
+
+  // EV-168 falsified by: a single-entry row that counts a withdrawn effort or loses its all-runs effort (FR-21 reproducers).
+  it("EV-168 the FR-21 reproducer rows R-E-A1, R-E-A2, R-E-C1 and R-E-C2 hold", async () => {
+    await check("EV-168 FR-21 reproducers", () => {
+      const failures: string[] = [];
+      const attempt = (label: string, fn: () => void): void => {
+        try {
+          fn();
+        } catch (error) {
+          failures.push(`${label}: ${error instanceof Error ? error.message : String(error)}`);
+        }
+      };
+      const benchPrev = fr21PrevDoc([
+        {
+          key: "longcat-2.5",
+          route: "opencode-go/longcat-2.5",
+          role: "build",
+          suite: "build",
+          runs: [
+            { runId: "xx-a-fr20-r1", withdrawn: true },
+            { runId: "xx-b-fr20-r1", withdrawn: true },
+            { runId: "a-alpha1-r1", withdrawn: true },
+          ],
+        },
+        {
+          key: "fr21-rec1",
+          route: "opencode-go/fr21-rec1",
+          role: "build",
+          suite: "build",
+          runs: [
+            { runId: "xh-a-fr20-r1", withdrawn: false },
+            { runId: "xl-b-fr20-r1", withdrawn: true },
+          ],
+        },
+      ]);
+      const benchScratch = makeScratch({
+        overrides: {
+          "docs/assets/data/benchmark.json": {
+            schema: 1,
+            models: [
+              fr21BenchEntry("longcat-2.5", "opencode-go/longcat-2.5", ["xx-a-fr20-r1", "xx-b-fr20-r1", "a-alpha1-r1"], [90, 80, 95], 2),
+              fr21BenchEntry("fr21-rec1", "opencode-go/fr21-rec1", ["xh-a-fr20-r1", "xl-b-fr20-r1"], [90, 80], 2),
+            ],
+          },
+        },
+      });
+      const benchPrevPath = join(benchScratch.inputs, "prev-fr21-168-benchmark.json");
+      writeJson(benchPrevPath, benchPrev);
+      const benchDoc = runFr13(benchScratch, ["--previous", benchPrevPath], "evidence-fr21-168-benchmark.json").doc;
+      attempt("R-E-A1", () => {
+        const row = oneRow(benchDoc, (r) => rowKey(r) === "longcat-2.5" && rowSuiteId(r) === "build", "EV-168 R-E-A1");
+        expect(row.effort, "EV-168 R-E-A1: effort").toBe("default");
+        expect(row.counted, "EV-168 R-E-A1: counted").toBe(false);
+        expect(rowReason(row), "EV-168 R-E-A1: reason").toBe("all runs withdrawn");
+        expect(row.n, "EV-168 R-E-A1: n").toBe(0);
+        expect(row.worst ?? null, "EV-168 R-E-A1: worst").toBeNull();
+        expect(row.median ?? null, "EV-168 R-E-A1: median").toBeNull();
+        expect(((row.runs as Json[]) ?? []).map((r) => r.state), "EV-168 R-E-A1: run states").toEqual(["withdrawn", "withdrawn", "withdrawn"]);
+      });
+      attempt("R-E-C1", () => {
+        const row = oneRow(benchDoc, (r) => rowKey(r) === "fr21-rec1" && rowSuiteId(r) === "build", "EV-168 R-E-C1");
+        expect(row.effort, "EV-168 R-E-C1: effort").toBe("unrecorded");
+        expect(row.counted, "EV-168 R-E-C1: counted").toBe(false);
+        expect(rowReason(row), "EV-168 R-E-C1: reason").toBe("mixed run effort");
+        expect(row.n, "EV-168 R-E-C1: n").toBe(1);
+        expect(row.worst, "EV-168 R-E-C1: worst").toBe(90);
+        expect(row.median, "EV-168 R-E-C1: median").toBe(90);
+      });
+      const tracksDoc = readJson(join(FIX, "tracks-two-arms.json"));
+      tracksDoc.tracks.tests.models = [
+        {
+          slug: "kimi-fr17",
+          model: "opencode-go/kimi-fr17",
+          total: 98.5,
+          fixture_revision: 2,
+          run_id: "xh-a-fr20-r1",
+          repeats: { n: 2, runs: ["xh-a-fr20-r1", "xl-b-fr20-r1"], totals: [98.5, 0], median: 49.25, worst: 0 },
+          evidence_date: "2026-12-02",
+        },
+        fr21TracksEntry("fr21-rec2o", "opencode-go/fr21-rec2o", ["xx-a-fr20-r1", "xx-b-fr20-r1"], [90, 80], 1),
+        fr21TracksEntry("fr21-rec2s", "opencode-go/fr21-rec2s", ["xx-a-fr20-r1", "xx-b-fr20-r1"], [90, 80], 2),
+      ];
+      const tracksScratch = makeScratch({ overrides: { "docs/assets/data/tracks.json": tracksDoc } });
+      const tracksPrev = fr21PrevDoc([
+        {
+          key: "kimi-fr17",
+          route: "opencode-go/kimi-fr17",
+          role: "tests",
+          suite: "tests",
+          runs: [
+            { runId: "xh-a-fr20-r1", withdrawn: false },
+            { runId: "xl-b-fr20-r1", withdrawn: true },
+          ],
+        },
+        {
+          key: "fr21-rec2s",
+          route: "opencode-go/fr21-rec2s",
+          role: "tests",
+          suite: "tests",
+          runs: [
+            { runId: "xx-a-fr20-r1", withdrawn: false },
+            { runId: "xx-b-fr20-r1", withdrawn: true },
+          ],
+        },
+      ]);
+      const tracksPrevPath = join(tracksScratch.inputs, "prev-fr21-168-tracks.json");
+      writeJson(tracksPrevPath, tracksPrev);
+      const tracksParsed = runFr13(tracksScratch, ["--previous", tracksPrevPath], "evidence-fr21-168-tracks.json").doc;
+      attempt("R-E-A2", () => {
+        const row = oneRow(tracksParsed, (r) => rowKey(r) === "kimi-fr17" && rowSuiteId(r) === "tests", "EV-168 R-E-A2");
+        expect(row.effort, "EV-168 R-E-A2: effort").toBe("unrecorded");
+        expect(row.counted, "EV-168 R-E-A2: counted").toBe(false);
+        expect(rowReason(row), "EV-168 R-E-A2: reason").toBe("mixed run effort");
+        expect(row.n, "EV-168 R-E-A2: n").toBe(1);
+        expect(row.worst, "EV-168 R-E-A2: worst").toBe(98.5);
+        expect(row.median, "EV-168 R-E-A2: median").toBe(98.5);
+      });
+      attempt("R-E-C2-oldrev", () => {
+        const row = oneRow(tracksParsed, (r) => rowKey(r) === "fr21-rec2o" && rowSuiteId(r) === "tests", "EV-168 R-E-C2-oldrev");
+        expect(row.effort, "EV-168 R-E-C2-oldrev: effort").toBe("default");
+        expect(row.counted, "EV-168 R-E-C2-oldrev: counted").toBe(false);
+        expect(rowReason(row), "EV-168 R-E-C2-oldrev: reason").toBe("all runs withdrawn");
+        expect(row.n, "EV-168 R-E-C2-oldrev: n").toBe(0);
+      });
+      attempt("R-E-C2-sticky", () => {
+        const row = oneRow(tracksParsed, (r) => rowKey(r) === "fr21-rec2s" && rowSuiteId(r) === "tests", "EV-168 R-E-C2-sticky");
+        expect(row.effort, "EV-168 R-E-C2-sticky: effort").toBe("default");
+        expect(row.counted, "EV-168 R-E-C2-sticky: counted").toBe(true);
+        expect(row.not_counted_reason ?? null, "EV-168 R-E-C2-sticky: reason").toBeNull();
+        expect(row.n, "EV-168 R-E-C2-sticky: n").toBe(1);
+        expect(row.worst, "EV-168 R-E-C2-sticky: worst").toBe(90);
+        expect(row.median, "EV-168 R-E-C2-sticky: median").toBe(90);
+      });
+      if (failures.length > 0) throw new Error(`EV-168 FR-21 reproducer failures (${failures.length}): ${failures.join(" | ")}`);
+    });
+  });
+
+  // EV-169 falsified by: a revision other than 9 over a previous revision 8 file.
+  it("EV-169 revision 9 over a previous revision 8 file", async () => {
+    await check("EV-169 revision 9", () => {
+      const scratch = makeScratch();
+      const result = runExporter(scratch, [
+        "--clock", String(EXPECTED.clock), "--bench-commit", scratch.head, "--catalog", catalogArg(),
+        "--previous", join(FIX, "previous-rev8.json"),
+      ], {}, "evidence-fr21-169.json");
+      const doc = expectGood(result, "EV-169 previous rev8 run");
+      expect(doc.revision, "EV-169 revision rises by 1 over revision 8 to revision 9").toBe(9);
     });
   });
 });

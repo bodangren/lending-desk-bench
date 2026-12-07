@@ -8,7 +8,7 @@ No file holds a secret.
 
 ## Labeled counts
 
-- JSON fixture files: 80
+- JSON fixture files: 90
 - Routed list entries in `routes.json`: 8
 - Routed model keys in `expected.json`: 6
 - Coverage cells (keys 6 times role types 6): 36
