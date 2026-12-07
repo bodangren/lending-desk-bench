@@ -1,0 +1,167 @@
+F1 [Blocker] adversarial-testing: harness/go-catalog.ts:536-545 and :813-836 accept an unencodable raw_body and replace the prior score from an invalid snapshot. The recost-score CLI returns exit 0 and writes usd 0.015 instead of exit 4 and the prior usd 9. Rationale: FR-4 requires an exact UTF-8 hash and rejection of invalid snapshots. The exporter correctly rejects this same body.
+Reproducer: use the run-catalog.json fixture in a temporary run. Add a top-level note containing the lone UTF-16 code unit U+D800 to the raw body string, then serialize the envelope with its Node UTF-8 SHA256. Seed score.json with model deepseek-v4.1-flash, usage.input 100000, and go {usd:9,pricing_sha256:"old"}. Run the staged exporter and the real go-catalog.ts recost-score CLI on that score. The exporter publishes the frozen source and retrieved date. The CLI exits 0, emits no error, and writes USD 0.015 with hash 574537846746234267bd1e49079e00a8b1f26324035d3b4b15a6bf9b6b068380. Expected: GO_SNAPSHOT_ERROR, exit 4, and the prior score unchanged. The failing case is not in the test commit.
+Initial audited product head ec58ddb06a840ce0d6626b82ca498a9ead973cf1; final test commit fc9439724112c66773aa667083204266e26ef17b.
+Commands:
+TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'set -o pipefail; export TMPDIR=/tmp/pg-green; mkdir -p "$TMPDIR"; cd /home/daniebo/Desktop/lending-desk-bench/harness && BENCH_META=1 npx vitest run tests/meta/go-catalog-regrade-adversarial.test.ts --maxWorkers=1'
+TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'set -o pipefail; export TMPDIR=/tmp/pg-green; mkdir -p "$TMPDIR"; cd /home/daniebo/Desktop/lending-desk-bench/harness && BENCH_META=1 npx vitest run tests/meta/score-run-snapshot.test.ts --maxWorkers=1'
+TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'set -o pipefail; export TMPDIR=/tmp/pg-green; mkdir -p "$TMPDIR"; cd /home/daniebo/Desktop/lending-desk-bench/harness && BENCH_META=1 npx vitest run tests/meta/go-catalog-preflight-hardening.test.ts --maxWorkers=1'
+
+Red probe output:
+
+ RUN  v5.1.2 /home/daniebo/Desktop/lending-desk-bench/harness
+
+ ❯ tests/meta/go-catalog-regrade-adversarial.test.ts (25 tests | 1 failed) 6304ms
+   ✓ regrade candidate combinations use the loader (14)
+     ✓ restores one valid and one invalid regular file 703ms
+     ✓ restores two valid snapshots 712ms
+     ✓ restores one valid and one nested read-only directory 203ms
+     ✓ copies invalid name "go-catalog-a b.json" intact and restores on loader failure 394ms
+     ✓ copies invalid name "go-catalog-a\nb.json" intact and restores on loader failure 390ms
+     ✓ copies invalid name "go-catalog--dash.json" intact and restores on loader failure 403ms
+     ✓ copies invalid name "go-catalog-[*?].json" intact and restores on loader failure 399ms
+     ✓ restores on grade exit 2 with an invalid readable candidate 397ms
+     ✓ restores on grade exit 5 with an invalid readable candidate 383ms
+     ✓ prices a mode 0400 snapshot, ignores a leading-dash noncandidate and preserves its snapshot bytes 406ms
+     ✓ refuses a mode 0200 snapshot without starting grade 90ms
+     ✓ handles a empty regular candidate without losing score 384ms
+     ✓ handles a large valid regular candidate without losing score 477ms
+     ✓ restores a run through a linked path component 401ms
+   ❯ exported snapshot metadata and loader parity (11)
+     ✓ escaped surrogate key 44ms
+     ✓ escaped surrogate nested array 41ms
+     ✓ escaped surrogate in read id 39ms
+     ✓ duplicate object key, last wins 40ms
+     ✓ duplicate model id 42ms
+     ✓ CRLF 39ms
+     ✓ UTF-8 BOM 40ms
+     ✓ 300 nested arrays 39ms
+     ✓ 1500 nested arrays 40ms
+     × rejects an unencodable raw body without replacing the prior score 153ms
+     ✓ reads the same snapshot through a linked run path component 40ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/meta/go-catalog-regrade-adversarial.test.ts > exported snapshot metadata and loader parity > rejects an unencodable raw body without replacing the prior score
+AssertionError: expected { Object (exit, score, ...) } to deeply equal { exit: 4, …(2) }
+
+- Expected
++ Received
+
+  {
+-   "error": StringContaining "GO_SNAPSHOT_ERROR",
+-   "exit": 4,
++   "error": "",
++   "exit": 0,
+    "score": {
+-     "pricing_sha256": "old",
+-     "usd": 9,
++     "model_id": "deepseek-v4.1-flash",
++     "monthly_pct": 0.015,
++     "monthly_usage_usd": 100,
++     "pricing_sha256": "574537846746234267bd1e49079e00a8b1f26324035d3b4b15a6bf9b6b068380",
++     "rate": "off-peak",
++     "unmapped": false,
++     "usd": 0.015,
+    },
+  }
+
+ ❯ tests/meta/go-catalog-regrade-adversarial.test.ts:298:102
+    296|         env: { PATH: process.env.PATH ?? "/usr/bin:/bin", HOME: root, …
+    297|       });
+    298|       expect({ exit: r.status, score: JSON.parse(readFileSync(score, "…
+       |                                                                                                      ^
+    299|         exit: 4, score: JSON.parse(prior).go, error: expect.stringCont…
+    300|       });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 24 passed (25)
+   Start at  08:22:57
+   Duration  6.69s (tests 98%, transform 2%, import 1%)
+
+JSON report written to /home/daniebo/Desktop/lending-desk-bench/harness/results.json
+
+
+Final focused output:
+
+ RUN  v5.1.2 /home/daniebo/Desktop/lending-desk-bench/harness
+
+ ✓ tests/meta/go-catalog-regrade-adversarial.test.ts (24 tests) 6099ms
+   ✓ regrade candidate combinations use the loader (14)
+     ✓ restores one valid and one invalid regular file 710ms
+     ✓ restores two valid snapshots 705ms
+     ✓ copies invalid name "go-catalog-a b.json" intact and restores on loader failure 394ms
+     ✓ copies invalid name "go-catalog-a\nb.json" intact and restores on loader failure 380ms
+     ✓ copies invalid name "go-catalog--dash.json" intact and restores on loader failure 395ms
+     ✓ copies invalid name "go-catalog-[*?].json" intact and restores on loader failure 378ms
+     ✓ restores on grade exit 2 with an invalid readable candidate 392ms
+     ✓ restores on grade exit 5 with an invalid readable candidate 373ms
+     ✓ prices a mode 0400 snapshot, ignores a leading-dash noncandidate and preserves its snapshot bytes 400ms
+     ✓ handles empty regular candidate without losing score 391ms
+     ✓ handles large valid regular candidate without losing score 486ms
+     ✓ restores a run through a linked path component 396ms
+
+ Test Files  1 passed (1)
+      Tests  24 passed (24)
+   Start at  08:23:38
+   Duration  6.27s (tests 99%, import 1%, transform 1%)
+
+JSON report written to /home/daniebo/Desktop/lending-desk-bench/harness/results.json
+
+
+ RUN  v5.1.2 /home/daniebo/Desktop/lending-desk-bench/harness
+
+ ✓ tests/meta/score-run-snapshot.test.ts (33 tests) 17489ms
+   ✓ grade.sh snapshot rules (4)
+     ✓ propagates GO_SNAPSHOT_REQUIRED as exit 4 and keeps the prior score bytes 4744ms
+     ✓ propagates GO_LEGACY_COST_MISSING as exit 5 for a prior score without a go block off the Go route 4575ms
+     ✓ propagates GO_SNAPSHOT_ERROR as exit 4 for two snapshot files 4463ms
+     ✓ writes the same document to --output as to stdout, byte for byte 772ms
+
+ Test Files  1 passed (1)
+      Tests  33 passed (33)
+   Start at  08:23:45
+   Duration  17.86s (tests 98%, import 1%)
+
+JSON report written to /home/daniebo/Desktop/lending-desk-bench/harness/results.json
+
+
+ RUN  v5.1.2 /home/daniebo/Desktop/lending-desk-bench/harness
+
+ ✓ tests/meta/go-catalog-preflight-hardening.test.ts (31 tests) 6410ms
+   ✓ preflight caller path hardening (RB-1) (9)
+     ✓ rejects a run-dir with a .. path component and writes nothing outside 557ms
+     ✓ rejects a run-dir outside the given sandbox path 549ms
+     ✓ rejects a served-file path with a .. component that resolves to a real file 580ms
+     ✓ rejects a run dir whose parent is a symlink and writes nothing through the link 576ms
+     ✓ rejects a served file whose parent is a symlink 560ms
+     ✓ rejects a run dir that leaves the trusted root through a symlinked parent 561ms
+     ✓ rejects a run dir that is a symlink and leaves the target unchanged 557ms
+     ✓ rejects a snapshot-named symlink inside the run dir and leaves the outside target untouched 559ms
+     ✓ keeps every write inside the run dir on success 569ms
+   ✓ batch list selection skip line (RC-1) (1)
+     ✓ prints the skipping line for a non-runnable Go row and passes the rest 547ms
+
+ Test Files  1 passed (1)
+      Tests  31 passed (31)
+   Start at  08:24:04
+   Duration  6.53s (tests 100%)
+
+JSON report written to /home/daniebo/Desktop/lending-desk-bench/harness/results.json
+
+
+MEASURE_AGENT_RESULT
+role: measure-adversarial-testing
+status: fail
+track: go_catalog_20261203
+phase: Phase 4: Gate runs and price each score from its run
+commits: fc9439724112c66773aa667083204266e26ef17b
+tests_run: go-catalog-regrade-adversarial.test.ts 24/24; score-run-snapshot.test.ts 33/33; go-catalog-preflight-hardening.test.ts 31/31; uncommitted red probe 24/25, exit 1
+files_changed: harness/tests/meta/go-catalog-regrade-adversarial.test.ts; measure/runs/go_catalog_20261203/adversarial-ec58ddb.json; measure/runs/go_catalog_20261203/adversarial-ec58ddb.log
+plan_updates: none
+known_failures: F1: invalid unencodable raw body causes recost exit 0 and changes prior score
+handoff: FAIL. F1 meets the late wrong-result exception. Route to Green if the orchestrator permits another remediation round. Test-only commit fc9439724112c66773aa667083204266e26ef17b. PROJECT_TESTS: cd harness && BENCH_META=1 npx vitest run tests/meta/score-run-snapshot.test.ts tests/meta/go-catalog-preflight-hardening.test.ts tests/meta/go-catalog-regrade-adversarial.test.ts --maxWorkers=1; ran each file separately through heavy-run.sh with TMPDIR=/tmp/pg-green.
+END_MEASURE_AGENT_RESULT
+RESULT: FAIL

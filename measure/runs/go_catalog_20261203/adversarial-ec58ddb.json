@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "role": "measure-adversarial-testing",
+  "track": "go_catalog_20261203",
+  "phase": "Phase 4: Gate runs and price each score from its run",
+  "baseline_sha": "8ca15d6a3c1c18205c5f809b997fc04a477f0349",
+  "phase_base_sha": "8ca15d6a3c1c18205c5f809b997fc04a477f0349",
+  "role_base_sha": "b68c9062a56593ee4505d4d29bc8cebf0a227caf",
+  "audited_head_sha": "ec58ddb06a840ce0d6626b82ca498a9ead973cf1",
+  "status": "fail",
+  "summary": "The regrade restore cases pass. The real recost CLI accepts an invalid raw body that the exporter refuses. One blocking wrong-result finding remains. The passing test cases have a separate test-only commit.",
+  "blocking_findings": [
+    "F1 [Blocker] adversarial-testing: harness/go-catalog.ts:536-545 and :813-836 accept an unencodable raw_body and replace the prior score from an invalid snapshot. The recost-score CLI returns exit 0 and writes usd 0.015 instead of exit 4 and the prior usd 9. Rationale: FR-4 requires an exact UTF-8 hash and rejection of invalid snapshots. The exporter correctly rejects this same body."
+  ],
+  "nonblocking_findings": [],
+  "evidence": [
+    "Initial git rev-parse HEAD returned b68c9062a56593ee4505d4d29bc8cebf0a227caf. The product commit is ec58ddb06a840ce0d6626b82ca498a9ead973cf1. The phase base is 8ca15d6a3c1c18205c5f809b997fc04a477f0349.",
+    "git diff --stat ec58ddb HEAD -- harness docs was empty before the tests and immediately before the test commit. Other-track commits changed Measure files only.",
+    "After the test commit, git diff --name-only ec58ddb HEAD -- harness docs lists only harness/tests/meta/go-catalog-regrade-adversarial.test.ts. The product audit remains bound to ec58ddb06a840ce0d6626b82ca498a9ead973cf1.",
+    "Read the role contract, the Phase 4 spec and strategy, the fix round 4 scope, the anti-patterns, the product diff, the prior reviews, and tech-debt.md. The phase base diff also includes other-track changes.",
+    "Graph callers of loadRunSnapshot: resolveRunGoCost and runRecostScore in harness/go-catalog.ts, and a snapshot adversarial test. The graph is in /tmp/opencode. Build-graph checkpoint: no-report-warranted.",
+    "Regrade: the real shell script with a grade stub that calls the real loader passes 14 tests. The stub checks the candidates before the cost call. Two consecutive failed attempts restore the whole prior artifacts tree, its file modes and bytes, without an artifacts.prev directory.",
+    "The regrade cases cover valid plus invalid regular files, two valid snapshots, invalid names with space, newline, dash and glob characters, modes 0400 and 0200, a nested read-only directory, an empty file, an 8 MiB valid body, a linked run path component, and forced grade exits 2 and 5. The tests ran as UID 1001.",
+    "The exporter main entry point and the real loader agree for escaped lone-surrogate keys, nested array values and a model id, duplicate keys, repeated model ids, CRLF, BOM, 300 and 1500 nested arrays, and a linked run directory. The tests assert the actual published pricing values and the USD 0.015 cost for valid cases.",
+    "Reproducer: use the run-catalog.json fixture in a temporary run. Add a top-level note containing the lone UTF-16 code unit U+D800 to the raw body string, then serialize the envelope with its Node UTF-8 SHA256. Seed score.json with model deepseek-v4.1-flash, usage.input 100000, and go {usd:9,pricing_sha256:\"old\"}. Run the staged exporter and the real go-catalog.ts recost-score CLI on that score. The exporter publishes the frozen source and retrieved date. The CLI exits 0, emits no error, and writes USD 0.015 with hash 574537846746234267bd1e49079e00a8b1f26324035d3b4b15a6bf9b6b068380. Expected: GO_SNAPSHOT_ERROR, exit 4, and the prior score unchanged. The failing case is not in the test commit.",
+    "F1: Node hashes an unpaired UTF-16 code unit with the replacement character. The loader checks that digest but does not check UTF-8 representability. The exporter uses a strict UTF-8 encode at harness/export-site-data.py:246-249. The snapshot contract requires its exact UTF-8 bytes. This is a new loader-side wrong output, not the prior exporter exception or the escaped-surrogate fix.",
+    "F1 red result: /tmp/opencode/go-adv-new-r3.log has Test Files 1 failed (1), Tests 1 failed | 24 passed (25), exit 1. The sole failure is rejects an unencodable raw body without replacing the prior score. The initial two runs had fixture argument/module errors that were corrected before this result.",
+    "Final focused tests: the new file passed 24 of 24, score-run-snapshot passed 33 of 33, and go-catalog-preflight-hardening passed 31 of 31. Each test file ran in a separate heavy-run invocation. No model or network call ran. The new fixtures used only temporary trees.",
+    "A4 and A7: the track does not deliver a marker consistency check or banned-term filter. These probes do not apply. The new tests assert exit codes, real score costs, exact snapshot names, recursive state and absence of backup directories. A5: grep found no all-checks-pass or PASS=N, FAIL=0 phrase in the plan.",
+    "Late-finding disposition: F1 meets the wrong-result exception. It names a Phase 4 product file and demonstrates a changed score and exit 0 for invalid economics. The round limit requires the orchestrator to decide whether another remediation round may start.",
+    "Test-only commit fc9439724112c66773aa667083204266e26ef17b changes one file. The failing case is excluded. No product, plan, or spec change. The shared untracked files and other-track plan changes remain untouched."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git rev-parse ec58ddb; git rev-parse 8ca15d6; git diff --stat ec58ddb HEAD -- harness docs; git status --short",
+    "git diff 8ca15d6 ec58ddb -- harness/regrade-run.sh harness/export-site-data.py harness/go-catalog.ts; git diff 8ca15d6 ec58ddb -- harness/go-cost.ts harness/score.ts harness/grade.sh harness/recost.sh harness/rescore-doctor.sh harness/daily-pick.ts harness/weekly.sh harness/cron-daily.sh harness/cron-weekly.sh",
+    "repo-graph scan harness /tmp/opencode/go-catalog-adversarial-graph.db --include go-catalog.ts; repo-graph callers /tmp/opencode/go-catalog-adversarial-graph.db loadRunSnapshot",
+    "TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'set -o pipefail; export TMPDIR=/tmp/pg-green; mkdir -p \"$TMPDIR\"; cd /home/daniebo/Desktop/lending-desk-bench/harness && BENCH_META=1 npx vitest run tests/meta/go-catalog-regrade-adversarial.test.ts --maxWorkers=1' (red probe: 24 passed, 1 failed; exit 1)",
+    "TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'set -o pipefail; export TMPDIR=/tmp/pg-green; mkdir -p \"$TMPDIR\"; cd /home/daniebo/Desktop/lending-desk-bench/harness && BENCH_META=1 npx vitest run tests/meta/go-catalog-regrade-adversarial.test.ts --maxWorkers=1' (exit 0; 24 passed)",
+    "TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'set -o pipefail; export TMPDIR=/tmp/pg-green; mkdir -p \"$TMPDIR\"; cd /home/daniebo/Desktop/lending-desk-bench/harness && BENCH_META=1 npx vitest run tests/meta/score-run-snapshot.test.ts --maxWorkers=1' (exit 0; 33 passed)",
+    "TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'set -o pipefail; export TMPDIR=/tmp/pg-green; mkdir -p \"$TMPDIR\"; cd /home/daniebo/Desktop/lending-desk-bench/harness && BENCH_META=1 npx vitest run tests/meta/go-catalog-preflight-hardening.test.ts --maxWorkers=1' (exit 0; 31 passed)",
+    "git add harness/tests/meta/go-catalog-regrade-adversarial.test.ts; git commit harness/tests/meta/go-catalog-regrade-adversarial.test.ts -m \"test(go_catalog): add the Phase 4 regrade adversarial cases\" -m \"track_id: go_catalog_20261203\"; git rev-parse HEAD; git diff --name-only ec58ddb HEAD -- harness docs"
+  ],
+  "changed_files": [
+    "harness/tests/meta/go-catalog-regrade-adversarial.test.ts",
+    "measure/runs/go_catalog_20261203/adversarial-ec58ddb.json",
+    "measure/runs/go_catalog_20261203/adversarial-ec58ddb.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [
+    "F1: the exporter rejects an unencodable raw body; the recost CLI accepts it and rewrites the score."
+  ],
+  "retry_recommendation": "escalate_human",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 3,
+      "evidence": "The real recost-score CLI returned exit 0 for an unencodable body, but the 14 regrade boundary tests passed."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 4,
+      "evidence": "The new cases use the real loader and recost function behind a grade stub, with a separate failing real CLI probe."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 5,
+      "evidence": "git diff --name-only ec58ddb HEAD -- harness docs lists only the new test file."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 5,
+      "evidence": "The red probe and three independent heavy-run commands record the exact exit and result counts."
+    }
+  ]
+}

@@ -533,6 +533,7 @@ TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.s
   Late finding RC-8: one-fix-round (the exporter rejects a snapshot that the loader accepts, so the published pricing falls back to the frozen values)
   Late finding RA-20b: one-fix-round (the regrade leaves artifacts/score.json missing after exit 4, so a downstream consumer finds no score at the expected path)
   Late finding RA-20c: one-fix-round (the regrade drops an unreadable candidate and ends exit 0 with the prior stale go block, so a downstream consumer reads the wrong price)
+- Late finding ADV-1: one-fix-round (the recost CLI replaces the stored economics from a snapshot body that cannot be encoded as UTF-8 and exits 0, so a downstream consumer reads a wrong price); NOT STARTED: escalated to the PM under the round limit, recommendation one more fix round that makes the loader reject the body the way the exporter does
 
 ## Phase 5: Verify raw score economics and regrade
 
