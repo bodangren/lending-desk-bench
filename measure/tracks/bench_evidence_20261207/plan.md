@@ -735,10 +735,26 @@ Escalations:
   requests answered by state; and the counted counts after the
   bench picker rules. Owner role: jr-green.
 
-## Phase 1f: Evidence file revision 7 (tests repeats): planned, spec after steps 1 and 2
+## Phase 1f: Evidence file revision 7 (tests repeats)
 
-- [b] 1.32 Write FR-18 after revision 6 publishes: batch path per
-  role-list model, arms, run plan (deferred:orchestrator).
+- [ ] 1.32 Write FR-18 after revision 6 publishes. Orchestrator
+  decision 2026-12-08 (default; the PM can reverse it). Scope:
+  the PM request of 2026-12-07 23:45 step 3. It asks for two
+  more counted repeats of the tests suite. Each model of the
+  role list red gets those repeats. Batch path: the harness
+  runs only opencode-go routes. It runs the Ark glm-5.3-flash
+  route too (`harness/run.sh` line 30; `harness/ark-provider.sh`).
+  Models with no batch path are not run. Those models are
+  `opencode/tinsel-alpha-free`, `minimax-cn-coding-plan` and
+  claude-agent sonnet. Their rows keep `no evidence`. GLM 5.3
+  Flash on Ark runs now. It gets 2 repeats for arm a and 2
+  repeats for arm b (4 runs). Routes come from `ra-quota pick`
+  as always. Muse 1.3 contributor, MiMo 2.6 Flash and DeepSeek
+  Flash on opencode-go start after the Go reset of 2026-12-18.
+  The Go month is over its stop. That date is a start condition
+  in this sentence. Arms are not repeats. The floor needs `n`
+  repeats of one arm. FR-18 itself is written after revision 6
+  publishes. Owner: orchestrator.
 
 ## Phase 1b: Part A reviews, acceptance and publication (Part A, due 2026-12-09)
 
@@ -823,8 +839,8 @@ test folders, fixtures, and `measure/`.
   of the evidence file, or with no publication and a recorded reason. A
   scoreless run still publishes when real-work rows or the watch changed.
   The two-in-a-row demonstration counts days with a content change; a day
-  with no content change records its reason and the PM grants the
-  exception (`deferred:pm`). Record both revision numbers (or the recorded
+  with no content change records its reason and the PM exception
+  decision. Record both revision numbers (or the recorded
   reason with the PM exception) in this task. Owner role: jr-green.
 - [ ] 2.9 Green: Confirm the committed Red tests at the Green HEAD and run
   the three gate commands from the Test commands section through
@@ -875,7 +891,8 @@ test folders, fixtures, and `measure/`.
 - [b] 3.4 Part C build (duel ratings in the exporter and the `ratings`
   entries). It waits for the expected second card with the duel result
   format; when the card arrives the work moves to its own track.
-  `deferred:pm` with Task part-C card. Owner role: jr-green.
+  `deferred:orchestrator` with the part-C card task. Owner role:
+  jr-green.
 
 ## Backlog
 
