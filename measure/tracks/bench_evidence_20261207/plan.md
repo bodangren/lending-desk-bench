@@ -189,7 +189,42 @@ test folders, fixtures, and `measure/`.
   recorded here). Blob check exit 0. The aggregate gates G-META-1,
   G-META-2 and the schedule compare belong to phase acceptance per the
   strategy section 3.4 (they run after Green against the Green HEAD).
+
+## Phase 1a: Evidence file revision 2 (card amendment, 2026-12-07)
+
+Revision 2 adds the run date and the run effort of FR-13. It publishes
+before the reviews of Phase 1b.
+
+- [ ] 1.16 Red: Extend `harness/tests/meta/evidence-file.test.ts` with
+  the FR-13 cases and fixture `runs/` copies. The cases cover a dated
+  run and a run with no session export. They cover a regraded run and
+  a withdrawn run. They cover a named effort on all runs and on some
+  runs only. Two different efforts give `"mixed run effort"`. The
+  cases pin that `"default"` and `null` never become an effort. They
+  pin that a route-suffix effort stays and that the revision is 2.
+  They pin that no network call runs. The cases fail on the current
+  tree. Owner role: mid-red.
+- [ ] 1.17 Red: Run the gate test file through `heavy-run.sh`, one
+  file at a time. Save the logs under
+  `measure/runs/bench_evidence_20261207/`. Record the exit code and
+  the failing case names in this task. Owner role: mid-red.
+- [ ] 1.18 Green: Implement FR-13 in `harness/export-evidence.py`.
+  Regenerate `docs/assets/data/evidence.json` as revision 2 from a
+  clean detached worktree of the Green base. Use an explicit
+  `--bench-commit` as task 1.7 did. Run the leak check
+  (`harness/model-guide/leak-check.ts`) over the candidate. Commit
+  the exporter and the revision-2 file in one commit on local `main`.
+  Do not push. Owner role: jr-green.
+- [ ] 1.19 Green: Run the gate commands from the Test commands
+  section through `heavy-run.sh`. Record the exit codes in this task.
+  Record the three counts of FR-13 f from the committed file. Save
+  the logs under `measure/runs/bench_evidence_20261207/`. Owner role:
+  jr-green.
+
 ## Phase 1b: Part A reviews, acceptance and publication (Part A, due 2026-12-09)
+
+Tasks 1.10 to 1.14 bind to the HEAD after task 1.19, not to 9255df7,
+and task 1.7p pushes revision 2.
 
 - [ ] 1.10 Review A. Check the file shape, row identity, the count rule,
   and the batch rows against spec FR-1 to FR-3. Owner role: review-a.

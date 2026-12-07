@@ -79,6 +79,11 @@ Read-only inputs (the exporter reads them; this track never writes them):
   A missing catalog file is allowed (see FR-2). Tests use the committed
   fixture `harness/tests/meta/fixtures/evidence/catalog.json`, never a
   live fetch. Part A makes no network call
+- `runs/<run_id>/artifacts/` (the run records of FR-13:
+  `execution-identity.json` and `executor/session-export.json`; seam
+  `--runs-dir` / `BENCH_EVIDENCE_RUNS`). Tests read fixture copies only.
+  The exporter, the gate test, and the evidence fixtures may change
+  for FR-13.
 
 ## Definitions
 
@@ -506,7 +511,7 @@ The spec fixes each one before its own review.
   <path>] [--clock <ISO-8601>] [--bench-commit <sha>] [--benchmark <path>]
   [--tracks <path>] [--review <path>] [--real-work <path>] [--routes
   <path>] [--catalog <path>] [--requests <path>] [--run-check <path>]
-  [--outcomes-input <dir>]`.
+  [--outcomes-input <dir>] [--runs-dir <dir>]`.
 - Defaults point at the repo inputs named in Governed files and FR-1 to
   FR-6. `--run-check` defaults to
   `~/.local/state/ra-quota/cost/cost-order.sqlite`. `--outcomes-input`
@@ -515,21 +520,68 @@ The spec fixes each one before its own review.
   the current UTC time. `--bench-commit`
   defaults to `git rev-parse HEAD` at export time. `--catalog` defaults
   to no catalog file; a `--catalog` path that names a missing file is
-  allowed and behaves as no catalog.
+  allowed and behaves as no catalog. `--runs-dir` defaults to the
+  `runs/` folder at the repository root.
 - Env seams follow the `BENCH_DAILY_*` / `INGEST_*` convention:
   `BENCH_EVIDENCE_OUT`, `BENCH_EVIDENCE_PREV`, `BENCH_EVIDENCE_CLOCK`,
   `BENCH_EVIDENCE_COMMIT`, `BENCH_EVIDENCE_BENCHMARK`,
   `BENCH_EVIDENCE_TRACKS`, `BENCH_EVIDENCE_REAL_WORK`,
   `BENCH_EVIDENCE_ROUTES`, `BENCH_EVIDENCE_CATALOG`,
   `BENCH_EVIDENCE_REQUESTS`, `BENCH_EVIDENCE_RUN_CHECK`,
-  `BENCH_EVIDENCE_OUTCOMES`. An explicit flag beats its env seam, which
-  beats the default. The `--outcomes-input` / `BENCH_EVIDENCE_OUTCOMES`
-  seam is read only when the run_check database exists; when the database
-  is absent the exporter never opens this directory.
+  `BENCH_EVIDENCE_OUTCOMES`, `BENCH_EVIDENCE_RUNS`. An explicit flag
+  beats its env seam, which beats the default. The `--outcomes-input` /
+  `BENCH_EVIDENCE_OUTCOMES` seam is read only when the run_check database
+  exists; when the database is absent the exporter never opens this
+  directory.
 - Exit codes: 0 means a new revision was written; 3 means no content change,
   nothing written, reason on stdout; 2 means a usage error, a bad input, a
   failed read, or a dirty tree; 1 means an internal error.
 - Plans 1.3 and 1.4 run the exporter against fixture dirs only (NFR-2).
+
+### FR-13 — Revision 2: run date and run effort from run records
+
+- **Run date.** For a batch run (build, bugfix, tests, change,
+  docs-and-ops), the exporter reads the session start from
+  `runs/<run_id>/artifacts/executor/session-export.json`. The file holds
+  the field `info.time.created` as epoch milliseconds. The run date is
+  the UTC calendar date (`YYYY-MM-DD`) of `info.time.created`. The run
+  date is the date of the agent run. It is never the regrade date and
+  never the export time. A run with no such file or no readable start
+  gets date `null`. The run stays in the row.
+- **Row date.** For a batch row, `evidence_date` is the newest run
+  date among the runs whose state is not `withdrawn`. It is `null`
+  when no such run has a date.
+- **Run effort.** A run names an effort only when its record holds
+  `high`, `medium`, `low`, or `xhigh`. The exporter takes the named
+  effort only when `execution-identity.json` holds it in `variant`. The
+  session export confirms it in `info.model.variant`. `null` and
+  `"default"` name no effort. They never become an effort. The
+  exporter collects the named efforts of the non-withdrawn runs of the
+  row. When at least one run names an effort and every naming run
+  names the same effort, the row effort is that effort. When no run
+  names an effort, the row keeps the route-suffix effort, else
+  `"unrecorded"`. When the runs name two different efforts, the row is
+  `counted: false` with `not_counted_reason` `"mixed run effort"`. The
+  exporter never merges two efforts and never guesses one effort.
+- **Today.** Today no run record proves a named effort. Every
+  `execution-identity.json` under `runs/` holds `variant` `null`. Every
+  readable session export holds `"default"` in `info.model.variant`.
+  Revision 2 rows with a real effort are therefore exactly the rows
+  with a route suffix. This rule applies to later runs.
+- **Revision.** The file revision rises by 1 over revision 1 because
+  the content changed. The exporter changes no other row field, no
+  score, no token count, and no count rule. Review rows stay as they
+  are. Review rows already carry pass dates.
+- **No model, no network.** Part A still runs no model and makes no
+  network call.
+- **Seam.** The exporter reads the `runs/` folder through `--runs-dir`
+  (env `BENCH_EVIDENCE_RUNS`). Tests read fixture copies only. Tests
+  never read the live `runs/` folder.
+- **Acceptance facts.** The Green report states three counts from the
+  committed file. It states the number of rows with a real effort. It
+  states the number of rows whose effort stays `"unrecorded"`
+  ("left out"). It states the number of batch rows that gained an
+  `evidence_date`.
 
 ## Functional Requirements — Part B (standing routine)
 
