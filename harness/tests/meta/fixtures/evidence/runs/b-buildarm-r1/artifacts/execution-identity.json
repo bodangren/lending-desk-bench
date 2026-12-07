@@ -1,0 +1,7 @@
+{
+  "schema": 2,
+  "kind": "opencode",
+  "run_id": "b-buildarm-r1",
+  "model_ref": "opencode-go/buildarm-fr17#high",
+  "variant": "high"
+}

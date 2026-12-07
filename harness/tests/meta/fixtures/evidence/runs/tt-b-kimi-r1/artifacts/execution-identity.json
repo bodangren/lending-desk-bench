@@ -1,0 +1,7 @@
+{
+  "schema": 2,
+  "kind": "opencode",
+  "run_id": "tt-b-kimi-r1",
+  "model_ref": "opencode-go/kimi-fr17#high",
+  "variant": "high"
+}

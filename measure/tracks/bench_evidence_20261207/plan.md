@@ -690,7 +690,7 @@ Escalations:
   row per model key, effort and role type. The spec changes in
   FR-2 and FR-15. No open escalation stays on the merge.
 
-- [ ] 1.33 Red: Extend `harness/tests/meta/evidence-file.test.ts`
+- [~] 1.33 Red: Extend `harness/tests/meta/evidence-file.test.ts`
   with the FR-17 cases and fixtures. The cases cover: a merged
   track row recomputes `n`, `worst`, `median` and `evidence_date`
   over live runs and each run carries `arm`; a withdrawn review

@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "generated_at": "2026-12-07T00:00:00Z",
+  "requests": [
+    {
+      "id": "pm-20261207-subq-build",
+      "model_key": "subq-savant-1.4",
+      "effort": "unrecorded",
+      "role_type": "build",
+      "requested_at": "2026-12-07",
+      "reason": "measured on 2026-12-06: its free limit stopped it after 497 calls in 3 hours, then a step fell to a paid route."
+    },
+    {
+      "id": "pm-20261207-subq-tests",
+      "model_key": "subq-savant-1.4",
+      "effort": "unrecorded",
+      "role_type": "tests",
+      "requested_at": "2026-12-07",
+      "reason": "measured on 2026-12-06: its free limit stopped it after 497 calls in 3 hours, then a step fell to a paid route."
+    },
+    {
+      "id": "pm-20261207-subq-review",
+      "model_key": "subq-savant-1.4",
+      "effort": "unrecorded",
+      "role_type": "review",
+      "requested_at": "2026-12-07",
+      "reason": "measured on 2026-12-06: its free limit stopped it after 497 calls in 3 hours, then a step fell to a paid route."
+    },
+    {
+      "id": "pm-20261207-subq-acceptance",
+      "model_key": "subq-savant-1.4",
+      "effort": "unrecorded",
+      "role_type": "acceptance",
+      "requested_at": "2026-12-07",
+      "reason": "measured on 2026-12-06: its free limit stopped it after 497 calls in 3 hours, then a step fell to a paid route."
+    },
+    {
+      "id": "pm-20261207-subq-record",
+      "model_key": "subq-savant-1.4",
+      "effort": "unrecorded",
+      "role_type": "record",
+      "requested_at": "2026-12-07",
+      "reason": "measured on 2026-12-06: its free limit stopped it after 497 calls in 3 hours, then a step fell to a paid route."
+    },
+    {
+      "id": "pm-20261207-subq-strategy",
+      "model_key": "subq-savant-1.4",
+      "effort": "unrecorded",
+      "role_type": "strategy",
+      "requested_at": "2026-12-07",
+      "reason": "measured on 2026-12-06: its free limit stopped it after 497 calls in 3 hours, then a step fell to a paid route."
+    },
+    {
+      "id": "syn-20261201-alpha-build",
+      "model_key": "alpha-1",
+      "effort": "default",
+      "role_type": "build",
+      "requested_at": "2026-12-01"
+    }
+  ]
+}

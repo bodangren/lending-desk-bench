@@ -1,0 +1,83 @@
+{
+  "schema": 1,
+  "generated_at": "2026-12-01T00:00:00Z",
+  "tracks": {
+    "bugfix": {
+      "weights": {},
+      "models": [
+        {
+          "slug": "solo-fr17",
+          "model": "opencode-go/solo-fr17#high",
+          "total": 80,
+          "fixture_revision": 2,
+          "run_id": "bf-a-solo-r1",
+          "repeats": {
+            "n": 2,
+            "runs": [
+              "bf-a-solo-r1",
+              "bf-a-solo-r2"
+            ],
+            "totals": [
+              70,
+              80
+            ],
+            "median": 75,
+            "worst": 70
+          },
+          "evidence_date": "2026-12-03"
+        }
+      ]
+    },
+    "tests": {
+      "weights": {},
+      "models": [
+        {
+          "slug": "kimi-fr17",
+          "model": "opencode-go/kimi-fr17#high",
+          "total": 98.5,
+          "fixture_revision": 2,
+          "run_id": "tt-a-kimi-r1",
+          "repeats": {
+            "n": 1,
+            "runs": [
+              "tt-a-kimi-r1"
+            ],
+            "totals": [
+              98.5
+            ],
+            "median": 98.5,
+            "worst": 98.5
+          },
+          "evidence_date": "2026-12-02"
+        },
+        {
+          "slug": "kimi-fr17",
+          "model": "opencode-go/kimi-fr17#high",
+          "total": 0,
+          "fixture_revision": 2,
+          "run_id": "tt-b-kimi-r1",
+          "repeats": {
+            "n": 1,
+            "runs": [
+              "tt-b-kimi-r1"
+            ],
+            "totals": [
+              0
+            ],
+            "median": 0,
+            "worst": 0
+          },
+          "evidence_date": "2026-12-04"
+        }
+      ]
+    },
+    "change": {
+      "weights": {},
+      "models": []
+    },
+    "docs-and-ops": {
+      "weights": {},
+      "models": []
+    }
+  }
+}

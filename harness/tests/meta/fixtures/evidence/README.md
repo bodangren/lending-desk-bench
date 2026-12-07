@@ -8,7 +8,7 @@ No file holds a secret.
 
 ## Labeled counts
 
-- JSON fixture files: 64
+- JSON fixture files: 79
 - Routed list entries in `routes.json`: 8
 - Routed model keys in `expected.json`: 6
 - Coverage cells (keys 6 times role types 6): 36
@@ -66,6 +66,15 @@ It holds a stale `stale-rw` real-work row with 999 tasks.
 
 `previous-rev4.json` holds an evidence file at revision 4.
 It holds a withdrawn mark for run `prov/fr16-wd#high#pass2`.
+
+`previous-rev5.json` holds an evidence file at revision 5.
+`requests-envelope.json` holds the requests in an envelope object.
+The envelope holds `version`, `generated_at` and `requests`.
+`tracks-two-arms.json` holds one two-arm tests entry and one one-arm bugfix entry.
+Runs `tt-a-kimi-r1` and `tt-b-kimi-r1` hold the two arm records.
+Runs `bf-a-solo-r1` and `bf-a-solo-r2` hold the one-arm records.
+Runs `a-buildarm-r1` and `b-buildarm-r1` hold the build arm records.
+Each arm record holds variant `high` in both files.
 
 Run `fr14-noident-r1` holds a session export and no identity file.
 Run `fr14-novar-r1` holds an identity file with no `variant` field.
