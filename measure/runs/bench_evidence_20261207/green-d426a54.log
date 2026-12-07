@@ -1,0 +1,41 @@
+Jr Green role log for bench_evidence_20261207 Phase 1h.
+The phase heading is "Phase 1h: Part A fix round 2 (review findings at 0a0bcf9)".
+Pushed nothing. Revision 7 is commit d426a54cec9fab794e29669430676fd8b2939f8f.
+HEAD at start was ebe72321885caea73b2ccf62bff49d06052901ee.
+The tree was clean at start apart from untracked .opencode/, harness/harness/ and harness/wt.txt paths.
+Those paths are unrelated user work and stayed untouched.
+The Red commits 037c0cb, a447000 and ebe7232 sit inside the phase baseline range.
+No coder was spawned. The Red model was opencode/tinsel-alpha-free (different family).
+Task 1.39 implements FR-19 in harness/export-evidence.py (commit 2610eb1).
+The exporter was committed before the export, as soon as the gate file passed.
+The revision-7 file is its own commit d426a54. This is the same recorded split as Phase 1g.
+The export ran in a clean detached worktree of 2610eb1 with --bench-commit 2610eb1f9c69beb9e1a295c32ab376df85cabb01.
+The export used the committed revision-6 file as --previous, the real runs folder, outcomes.sqlite and request file, and the live run_check database.
+The export exited 0. Stderr is in measure/runs/bench_evidence_20261207/green-p1h-export.log.
+The leak check over the staged file exited 0. The file holds 0 matches for the five forbidden strings.
+The row-by-row compare with revision 6 shows 245 of 247 rows identical.
+The top-level differences are revision, published_at and bench_commit only.
+The 90 requests are equal to revision 6.
+Two rows differ, both from new live data after 9c89a31.
+The gpt-6.2-sol high review row has runs_checked 0 to 1 (run_check row 8983 checked 2026-12-07T17:16:13Z).
+The tinsel-alpha-free tests coverage row became an outcome row with 11 decided runs (the Phase 1h Red run is the eleventh).
+No other difference. No defect found.
+Task 1.40 gates ran through heavy-run.sh one at a time. Logs are green-p1h-*.log in the same folder.
+Task 1.38 flipped to [x] 037c0cb because Green started.
+This log supersedes the malformed green-9c89a31.log from Phase 1g.
+No task was flipped to [b]. No Red test or spec file was edited.
+MEASURE_AGENT_RESULT
+role: jr-green
+status: done
+track: bench_evidence_20261207
+phase: Phase 1h: Part A fix round 2 (review findings at 0a0bcf9)
+baseline_sha: 13f74147f69e446902ae5679ed98205ff2ace3ee
+role_base_sha: ebe72321885caea73b2ccf62bff49d06052901ee
+resulting_head: 3ed6850914150920a22183807bb6d4d0fc8a0f01 (role log commit follows this file)
+commits: 2610eb1f9c69beb9e1a295c32ab376df85cabb01 feat(bench_evidence): fix Part A round 2 in the exporter (FR-19); d426a54cec9fab794e29669430676fd8b2939f8f fix(bench_evidence): publish evidence revision 7 (FR-19 Part A fix round 2); 3ed6850914150920a22183807bb6d4d0fc8a0f01 measure(bench_evidence): record Phase 1h Green evidence for tasks 1.39 and 1.40 (plan evidence); role log commit adds this file and the green-p1h logs
+tests_run: gate file via heavy-run.sh (BENCH_META=1 npx vitest run tests/meta/evidence-file.test.ts --maxWorkers=1): exit 0, 115 passed, 0 failed; npm run test:meta:logic: exit 1, 1327 passed, 1 failed (known go_catalog RA-24); BENCH_TRACK=change npm run test:meta:logic: exit 1, 1327 passed, 1 failed (same); BENCH_META=1 npx vitest run schedule-tests --maxWorkers=1: exit 1, 286 passed, 19 failed (19 known reds); leak-check over staged evidence.json: exit 0; python3 -I compare with revision 6: 245 of 247 rows identical
+files_changed: harness/export-evidence.py (2610eb1); docs/assets/data/evidence.json (d426a54); measure/tracks/bench_evidence_20261207/plan.md (3ed6850); measure/runs/bench_evidence_20261207/green-p1h-export.log; green-p1h-evidence-file.log; green-p1h-meta-logic.log; green-p1h-meta-logic-track-change.log; green-p1h-schedule.log; this role log (green-d426a54.log)
+plan_updates: 1.38 [x] 037c0cb; 1.39 [x] d426a54 with the fixes, export, leak check and revision-6 compare; 1.40 [x] d426a54 with gate exit codes, FR-19 acceptance facts, unchanged-row result, requests by state and the log supersession; no task flipped to [b]
+known_failures: go_catalog RA-24 (tests/meta/go-catalog-run-wiring.test.ts, served-file seam case) in both meta-logic gates; 19 known schedule-tests reds; none comes from this track
+handoff: Pushed nothing. Revision 7 is commit d426a54cec9fab794e29669430676fd8b2939f8f over revision 6 (9c89a31); exporter commit 2610eb1; phase_base_sha 13f74147f69e446902ae5679ed98205ff2ace3ee; Green HEAD 3ed6850 before the role log commit. No new source files; new run logs only. Revision 7 holds 247 rows (170 batch, 77 real_work), 107 counted, 90 requests (scored 0, scheduled 45, skipped 45). Two rows differ from revision 6 from new live data (gpt-6.2-sol high review runs_checked 0 to 1; tinsel-alpha-free default tests outcome row, decided 11, replaces the coverage row). The bench_commit in the file is the Green code commit 2610eb1, a choice recorded in the plan. Reviews A, B, C and Phase 1b re-run next on this HEAD. This log supersedes the malformed green-9c89a31.log.
+END_MEASURE_AGENT_RESULT
