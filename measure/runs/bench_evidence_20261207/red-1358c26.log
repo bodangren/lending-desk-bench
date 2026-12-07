@@ -1,0 +1,50 @@
+Mid Red role log for bench_evidence_20261207 Phase 1k.
+The phase heading is "Phase 1k: Part A hardening round (open findings at a308268 and 3c66bc9)".
+phase_base_sha = d92b71a2ebb2dcc839990da3e2c00cc8da478758.
+role_base_sha = d92b71a2ebb2dcc839990da3e2c00cc8da478758.
+The tree was clean at start apart from untracked .opencode/, harness/harness/ and harness/wt.txt.
+Those paths are unrelated user work.
+They stayed untouched.
+Task 1.50 was marked [~] before any file outside measure/ changed.
+Task 1.50 is [x] with commit 1358c26 on its first line.
+Task 1.51 stays [~] until Green starts.
+No production file was edited in this role.
+No live file, live database or live runs folder was opened by the new cases.
+The new cases read fixture copies only.
+Scratch HOME and isolated git config apply to every helper run.
+EV-170 loops the S1 usage tables by field and by combination.
+EV-171 loops the S2 benchmark and tracks field tables and R-S2-6.
+EV-172 loops the S2 review, producer, checker and derived tables and R-S2-1 to R-S2-5.
+EV-173 loops the S3 suffix by record table and the F6 reproducer.
+EV-174 loops R-S4-1 to R-S4-10 and ADV-F1a and ADV-F1b.
+EV-175 loops R-S5-1 to R-S5-8 and ADV-F2.
+EV-176 loops R-S6-1 to R-S6-5 and ADV-F3.
+EV-177 loops R-S7-1 to R-S7-8, ADV-F4 and the EV-127 pin.
+EV-178 loops R-S8-1 to R-S8-12, window order, the bad-started tally, the under-floor group and ADV-F5.
+EV-179 pins revision 10 over previous-rev9.json.
+EV-62 and EV-148 now expect unknown model key for the PM subq rows under S5.
+EV-50 gains canonical-id coverage asserts; its grid count stays 36.
+EV-127 stays unchanged and passes, per S7.
+The JSON fixture count label is now 91.
+A python3 -I check parsed each fixture and matched the count label.
+The gate run exited 1.
+The summary is 11 failed, 126 passed, 137 total.
+The failing cases are EV-62, EV-148 and EV-170 to EV-178.
+Each failing case names FR-22 table rows in its failure messages.
+No case fails on a fixture fault or a syntax fault.
+Log: measure/runs/bench_evidence_20261207/red-p1k-evidence-file.log.
+MEASURE_AGENT_RESULT
+role: mid-red
+status: complete
+track: bench_evidence_20261207
+phase: Phase 1k: Part A hardening round (open findings at a308268 and 3c66bc9)
+baseline_sha: d92b71a2ebb2dcc839990da3e2c00cc8da478758
+role_base_sha: d92b71a2ebb2dcc839990da3e2c00cc8da478758
+resulting_head: 1358c26baea71cbffb43e39b9be6df5d8e35655a (plan and role log commit follows this file)
+commits: 1358c26baea71cbffb43e39b9be6df5d8e35655a test(bench_evidence): add FR-22 S1 to S8 table cases for revision 10; plan and role log commit adds plan.md, red-p1k-evidence-file.log and this file
+tests_run: TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && BENCH_META=1 npx vitest run tests/meta/evidence-file.test.ts --maxWorkers=1"; exit 1; Tests 11 failed | 126 passed (137); log measure/runs/bench_evidence_20261207/red-p1k-evidence-file.log; python3 -I fixture parse pass (fixture_json_count=91)
+files_changed: harness/tests/meta/evidence-file.test.ts; harness/tests/meta/fixtures/evidence/previous-rev9.json; harness/tests/meta/fixtures/evidence/expected.json; harness/tests/meta/fixtures/evidence/README.md; measure/tracks/bench_evidence_20261207/plan.md; measure/runs/bench_evidence_20261207/red-p1k-evidence-file.log; measure/runs/bench_evidence_20261207/red-1358c26.log
+plan_updates: task 1.50 [x] with commit 1358c26 on its first line and evidence; task 1.51 [~] with exit code, failing case names and log path
+known_failures: EV-62 and EV-148 fail on the PM subq reason (no batch path kept, unknown model key expected); EV-170 fails on 36 S1 rows (negative, float, null, string, bool and missing-key tokens by field, missing-key whole-block tokens, and combinations C1, C3, C4, C5); EV-171 fails on B-fixrev-wrong-bool, T-fixrev-wrong-bool and R-S2-6; EV-172 fails on one internal error from a bool producer pass value, its review rows pass; EV-173 fails on R-S3-default-recordMissing-F6; EV-174 fails on R-S4-3, ADV-F1a-one-entry-duplicate, R-S4-3last, R-S4-4, R-S4-5, ADV-F1b-two-entries, R-S4-8 and R-S4-10; EV-175 fails on R-S5-4, R-S5-5, R-S5-6 and ADV-F2; EV-176 fails on R-S6-2 and R-S6-5-ADV-F3; EV-177 fails on R-S7-6, ADV-F4-replay, R-S7-7 and R-S7-7b; EV-178 fails on R-S8-2, R-S8-4, R-S8-8, R-S8-9, R-S8-10, R-S8-11, R-S8-12, R-S8-bad_started_at-tally, R-S8-window-instant-order, R-S8-under-floor-no-row and ADV-F5-replay; all other 126 cases pass, including EV-127, EV-50, EV-179 and every pin row named in the plan evidence for task 1.50
+handoff: Green owns tasks 1.52 and 1.53; implement FR-22 S1 to S8 in harness/export-evidence.py (usage token validity in field order, first-defect order with derived nulls and no bool count path, named-suffix-only effort fallback, run-id dedup with regrade and withdrawn precedence, full-key request matching including the unknown-model check, canonical-id coverage cells, legacy and outcome rows never merged with the duplicate-identity reason on a full tuple match, UTC started_at parsing with the bad_started_at tally); publish revision 10; EV-62 and EV-148 carry the S5 unknown-model-key expectation for the PM subq rows; R-S7-7 uses a tests producer with order-shaped numbers plus R-S7-7b over the floor reason because a build outcome row cannot exist under the FR-15 role map; task 1.51 stays [~] until Green starts; this role edited no production code; no gate is claimed passed by this role
+END_MEASURE_AGENT_RESULT

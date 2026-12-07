@@ -1608,7 +1608,7 @@ Orchestrator default for S7:
 - The PM may reverse the S7 rule.
 - No other S1 to S8 rule needs a PM decision in this round.
 
-- [ ] 1.50 Red: Extend `harness/tests/meta/evidence-file.test.ts`
+- [x] 1.50 `1358c26` Red: Extend `harness/tests/meta/evidence-file.test.ts`
   with the FR-22 cases and fixtures. Owner role: mid-red.
   Generate the S1 cases from the S1 tables.
   Loop over each value kind and each usage field.
@@ -1644,12 +1644,60 @@ Orchestrator default for S7:
   Pin revision 10 over a previous revision 9 file.
   Keep fixture copies only in each case.
   Run no model and no network call in each case.
-- [ ] 1.51 Red: Run the gate test file through `heavy-run.sh`,
+  Evidence: 1358c26baea71cbffb43e39b9be6df5d8e35655a (test file and
+  fixtures). New cases are EV-170 to EV-179. Each case loops its FR-22
+  table as a data array. Each failure message names its table row.
+  EV-170 loops S1 usage values by field and the S1 combinations.
+  EV-171 loops the S2 benchmark and tracks field tables, run scores,
+  and R-S2-6. EV-172 loops the S2 review, producer, checker, and
+  derived tables and R-S2-1 to R-S2-5. EV-173 loops the S3 suffix by
+  record table and the F6 `#default` reproducer. EV-174 loops R-S4-1
+  to R-S4-10 and ADV-F1a and ADV-F1b. EV-175 loops R-S5-1 to R-S5-8
+  and ADV-F2. EV-176 loops R-S6-1 to R-S6-5 and ADV-F3. EV-177 loops
+  R-S7-1 to R-S7-8, ADV-F4, and the EV-127 legacy pin. EV-178 loops
+  R-S8-1 to R-S8-12, instant window order, the bad-started tally, the
+  under-floor group, and ADV-F5. EV-179 pins revision 10 over the
+  fixture `previous-rev9.json` at revision 9. The JSON fixture count
+  label is now 91.
+  Changed cases: EV-62 variants A and B and the EV-148 PM reason now
+  expect `unknown model key` under the S5 full-key rule. EV-50 gains
+  canonical-id coverage asserts; its 36-cell grid count stays. EV-127
+  stays unchanged and passes, per S7. No other case changes.
+  R-S7-7 note: a build outcome row cannot exist under the FR-15 role
+  map, so no fixture gives a build order defect with a colliding
+  outcome row. The row uses a tests producer with order-shaped
+  numbers, and R-S7-7b pins duplicate-wins over the floor reason.
+  Pins at this HEAD: EV-170 finite, zero, and non-finite token kinds,
+  combination C2, and C6a to C6c; EV-171 all rows except bool
+  fixture_revision in both sources and R-S2-6; EV-172 all review
+  rows; EV-173 all rows except R-S3-default-recordMissing-F6;
+  EV-174 R-S4-1, R-S4-2, R-S4-6, R-S4-7, R-S4-9, and R-S4-9b; EV-175
+  R-S5-1, R-S5-2, R-S5-3, R-S5-7, and R-S5-8; EV-176 R-S6-1, R-S6-3,
+  and R-S6-4; EV-177 EV-127-pin and R-S7-1 to R-S7-5 and R-S7-8;
+  EV-178 R-S8-1, R-S8-3, R-S8-5, R-S8-6, and R-S8-7; EV-179.
+- [~] 1.51 Red: Run the gate test file through `heavy-run.sh`,
   one file at a time. Save the logs under
   `measure/runs/bench_evidence_20261207/`.
   Record the exit code and the failing case names in this task.
   Owner role: mid-red.
   Each failing case names a FR-22 table row.
+  Evidence: 1358c26baea71cbffb43e39b9be6df5d8e35655a. Red exit code: 1.
+  The summary is 11 failed, 126 passed, 137 total. The failing cases
+  are EV-62, EV-148, and EV-170 to EV-178. EV-170 fails on 36 S1 rows.
+  EV-171 fails on bool fixture_revision in both sources and R-S2-6.
+  EV-172 fails on one internal error from a bool producer pass value;
+  its review rows pass. EV-173 fails on R-S3-default-recordMissing-F6.
+  EV-174 fails on R-S4-3, ADV-F1a, R-S4-3last, R-S4-4, R-S4-5,
+  ADV-F1b, R-S4-8, and R-S4-10. EV-175 fails on R-S5-4, R-S5-5,
+  R-S5-6, and ADV-F2. EV-176 fails on R-S6-2 and R-S6-5-ADV-F3.
+  EV-177 fails on R-S7-6, ADV-F4, R-S7-7, and R-S7-7b. EV-178 fails
+  on R-S8-2, R-S8-4, R-S8-8 to R-S8-12, the bad-started tally, window
+  order, the under-floor group, and ADV-F5. Each case fails on a
+  counted value, a reason, a token, an effort, a run list, a request
+  state, a coverage cell, a date, or the EV-172 internal error. No
+  case fails on a fixture fault or a syntax fault. This task stays
+  `[~]` until Green starts. Log:
+  measure/runs/bench_evidence_20261207/red-p1k-evidence-file.log.
 - [ ] 1.52 Green: Implement FR-22 in `harness/export-evidence.py`.
   Publish revision 10 from a clean detached worktree of the
   Green base.
