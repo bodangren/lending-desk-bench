@@ -1,0 +1,38 @@
+Mid Red role log for bench_evidence_20261207 Phase 1c.
+The phase heading is "Phase 1c: Evidence file revision 3 (card amendment, 2026-12-07 22:30)".
+The role_base_sha at start was d7e0f11c6656dd7f5e321530e2779ab3218d2c11.
+The phase_base_sha (the supplied gate baseline) was d7e0f11c6656dd7f5e321530e2779ab3218d2c11.
+Dirty paths at start were .opencode/, harness/harness/, and harness/wt.txt.
+Those paths are unrelated user work. They stayed untouched.
+The test commit updates the FR-13 effort pins to the FR-14 rule.
+It adds cases EV-112 to EV-118.
+No production file was edited in this role.
+No live runs folder or live docs file was edited.
+A default record holds variant null and session variant default.
+A missing identity file and a missing variant field give no effort.
+The Red command ran through heavy-run.sh with TMPDIR=/tmp/pg-green.
+The full Red run exited with code 1.
+The summary is 20 failed, 57 passed, 77 total.
+Each failing case fails on an effort value, a counted value, or a request state.
+No case fails on a fixture fault or a syntax fault.
+All other cases pass on the current tree.
+Plan task 1.20 carries the test commit SHA on the first line.
+Plan task 1.21 stays open until Green starts.
+The Red console log sits at measure/runs/bench_evidence_20261207/red-p1c-evidence-file.log.
+The fixture runs folder and the log files are under git ignore rules.
+Both were added by explicit force-add paths.
+MEASURE_AGENT_RESULT
+role: mid-red
+status: done
+track: bench_evidence_20261207
+phase: Phase 1c: Evidence file revision 3 (card amendment, 2026-12-07 22:30)
+baseline_sha: d7e0f11c6656dd7f5e321530e2779ab3218d2c11
+role_base_sha: d7e0f11c6656dd7f5e321530e2779ab3218d2c11
+resulting_head: 8f224452748839f7a72dcd7ad2927e6098aa0082 (role log commit follows this file)
+commits: b0fc0a9c9a67a93c4675ee40160daeb76c2100b1 test(bench_evidence) FR-14 effort Red cases and fixtures; 8f224452748839f7a72dcd7ad2927e6098aa0082 measure(bench_evidence) plan evidence and Red run log; role log commit adds this file
+tests_run: TMPDIR=/tmp/pg-green heavy-run.sh -c "cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && BENCH_META=1 npx vitest run tests/meta/evidence-file.test.ts --maxWorkers=1"; exit 1; Tests 20 failed | 57 passed (77); log measure/runs/bench_evidence_20261207/red-p1c-evidence-file.log
+files_changed: harness/tests/meta/evidence-file.test.ts; harness/tests/meta/fixtures/evidence/README.md; harness/tests/meta/fixtures/evidence/expected.json; harness/tests/meta/fixtures/evidence/requests.json; harness/tests/meta/fixtures/evidence/requests-edge.json; harness/tests/meta/fixtures/evidence/previous-rev2.json; harness/tests/meta/fixtures/evidence/runs/fr14-noident-r1/artifacts/executor/session-export.json; harness/tests/meta/fixtures/evidence/runs/fr14-novar-r1/artifacts/execution-identity.json; harness/tests/meta/fixtures/evidence/runs/fr14-novar-r1/artifacts/executor/session-export.json; measure/tracks/bench_evidence_20261207/plan.md; measure/runs/bench_evidence_20261207/red-p1c-evidence-file.log; this role log
+plan_updates: task 1.20 marked [x] with commit b0fc0a9c9a67a93c4675ee40160daeb76c2100b1 on the first line; task 1.21 stays [~] until Green starts and records exit code 1, the failing case names, and the log path
+known_failures: EV-23 (beta counted effort unrecorded in place of default), EV-40 (alpha real-work counted true in place of routes of mixed effort), EV-42 (beta real-work effort unrecorded in place of default), EV-43b (filt-1 effort unrecorded in place of high), EV-44 (alpha real-work counted true in place of routes of mixed effort), EV-63 (syn request skipped in place of scored), EV-64 (edge-ok-beta skipped in place of scored), EV-100 (effort high in place of default), EV-102 (effort medium in place of default), EV-103 (gamma effort high in place of default), EV-105 (named plus default counted true in place of mixed run effort), EV-107 (effort unrecorded in place of default), EV-108 (effort high in place of default), EV-109 (effort high in place of default at revision 3), EV-113 (effort unrecorded in place of default), EV-114 (named plus default counted true in place of mixed run effort), EV-115 (rw-high effort unrecorded in place of high), EV-116 (rw-mixed counted true in place of routes of mixed effort), EV-117 (rw-thinking counted true in place of route variant outside effort value set), EV-118 (no default effort row in place of the FR-14 effort set); all other 57 cases pass
+handoff: Green owns task 1.22 (implement FR-14 in harness/export-evidence.py and publish revision 3) and task 1.23; a default run needs a readable identity file with variant null, a plain model_ref, no named cli_flags model, and session variant default; a missing identity file or a missing variant field gives no effort (EV-112 passes on the current tree as a control); EV-101 stays medium (no session export confirms a default run, so the suffix applies); a mixed named plus default row takes the suffix effort when the suffix is in the named set, else unrecorded (EV-105 plain route, EV-114 low suffix); the cli_flags shape is not pinned by any fixture; a mixed or outside-set real-work reason replaces a count-rule reason (EV-116 and EV-117 pin both); no gate is claimed passed by this role
+END_MEASURE_AGENT_RESULT
