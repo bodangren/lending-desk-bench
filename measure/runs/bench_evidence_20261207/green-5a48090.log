@@ -1,0 +1,143 @@
+# Green role log — Phase 1c (FR-14 revision 3), implementation 5a48090
+
+Pushed nothing. Revision-3 commit: 5a48090 on local main, not pushed.
+
+## Base SHAs
+
+- phase_base_sha (immutable): d7e0f11c6656dd7f5e321530e2779ab3218d2c11
+- role_base_sha: 985aa9cd013bcba984a4e22372f0b5ce5e19760b
+- Red commit b0fc0a9 lies inside phase_base_sha..HEAD. Confirmed by log.
+- Work started with a clean tree except untracked .opencode/,
+  harness/harness/, harness/wt.txt. These stayed untouched.
+
+## Red rerun
+
+Targeted command (through heavy-run.sh, TMPDIR=/tmp/pg-green):
+
+```
+BENCH_META=1 npx vitest run tests/meta/evidence-file.test.ts --maxWorkers=1
+```
+
+First run before the Green edit: exit 1, 20 failed | 57 passed (77).
+The failures were EV-23, EV-40, EV-42, EV-43b, EV-44, EV-63, EV-64,
+EV-100, EV-102, EV-103, EV-105, EV-107, EV-108, EV-109, EV-113,
+EV-114, EV-115, EV-116, EV-117 and EV-118. Each failed on an effort
+value, a counted value, or a request state. No case failed on a
+fixture fault or a syntax fault. No Red case contradicts the spec. No
+test file changed.
+
+## Implementation
+
+File changed: harness/export-evidence.py (only).
+
+- EFFORTS gains "default". A new VALUE_EFFORTS set
+  (high/medium/low/xhigh/default) drives the real-work derivation.
+- run_record_effort now returns a named effort, "default", or None.
+  Named needs the FR-13 rule (identity variant plus session confirm).
+  Default needs a readable identity with variant null, a plain
+  model_ref with no "#", an absent or plain cli_flags --model value
+  (live cli_flags is an argv list; the flag value is the next item),
+  and a session export with "default" in info.model.variant. A
+  missing identity file, a missing variant field, an unconfirmed
+  variant, or a missing session export gives no effort.
+- apply_run_records collects giving efforts from non-withdrawn runs
+  only. One effort wins (records beat the suffix). Two efforts give
+  counted:false with "mixed run effort"; the row effort is the suffix
+  when the suffix is named, else "unrecorded". No giving effort keeps
+  the suffix effort, else "unrecorded". The sticky withdrawn lookup
+  still uses the suffix tuple (it runs before records apply).
+- Real-work rows take effort from route variants (no "#" gives
+  "default"). One mapped entry stays one row. Uniform in-set effort
+  keeps the FR-2 count rule. Mixed routes give "unrecorded" with
+  "routes of mixed effort". A uniform outside-set variant gives
+  "unrecorded" with "route variant outside effort value set". A mixed
+  or outside-set reason replaces a count-rule reason. No routes keeps
+  the FR-2 count rule. Window, evidence date, and tokens stay as in
+  revision 2. Review rows stay as in revision 2 (no record read).
+- The removed live_efforts blocks now live in apply_run_records.
+- No network import added. Phase 1 lint form exits 0.
+
+## Live export (revision 3)
+
+- Clean detached worktree of 985aa9c. New exporter copied in and
+  committed there (throwaway). Symlinked harness/node_modules for the
+  tsx tool (untracked, ignored by the dirty check).
+- Command: python3 harness/export-evidence.py --out
+  docs/assets/data/evidence.json --previous
+  docs/assets/data/evidence.json --bench-commit
+  985aa9cd013bcba984a4e22372f0b5ce5e19760b --runs-dir
+  /home/daniebo/Desktop/lending-desk-bench/runs. Exit 0.
+- The live run_check database exists, so the filter applied and
+  revision 3 carries "real_work_filter": "cost-order/run_check/1".
+  The live outcome rows carry no integer run_id (362 excluded, noted
+  on stdout). The 35 real-work rows are carried unchanged from
+  revision 2. Previous rows keep their tuples, so the 49 rows that
+  take "default" sit beside their carried revision-2 twins (the Red
+  tests pin this carry-forward: EV-52, EV-53).
+- Leak check over the staged candidate exited 0 (worktree and main).
+- Committed exporter plus revision-3 file in ONE commit on local
+  main: 5a48090. Not pushed. Worktree removed after the copy.
+- The live bench-requests.json file exists now, but it holds a
+  {"generated_at": ..., "requests": [...]} dict, not the list shape
+  the exporter reads. The exporter has no default requests path, and
+  the brief pins the revision-2 flags (no --requests). Revision 3
+  ships "requests": []. A later track must wire the request file.
+
+## FR-14 counts (committed file, revision 3)
+
+- Rows with a variant effort (high/medium/low/xhigh): 4 (all high).
+- Rows with effort "default": 49.
+- Rows still "unrecorded": 219.
+- Rows with a non-null evidence_date: 134 (all areas), 99 batch.
+- Real-work rows counted:false with "routes of mixed effort": 0.
+- Predicted 18 / 58 / 147 / 85 (50 batch). Actual 4 / 49 / 219 /
+  134 (99 batch) plus 0 mixed. Differences: the filter excludes all
+  live outcome rows (no integer run_id), so real-work rows stay as in
+  revision 2 (no mixed, no new variant rows); the 49 default rows are
+  new beside their carried twins, so "unrecorded" stays 219; dates
+  rise because the 49 new rows carry run-record dates.
+
+## Gates (task 1.23, each through heavy-run.sh)
+
+- Targeted gate file: exit 0, 77 passed.
+- npm run test:meta:logic: exit 1, 1289 passed, 1 failed. The failure
+  is the known unrelated go_catalog RA-24 case (served-file seam
+  absent, ISO week rollover). This track does not own it.
+- BENCH_TRACK=change npm run test:meta:logic: exit 1, same single
+  known failure.
+- BENCH_META=1 npx vitest run schedule-tests: exit 1, 286 passed, 19
+  failed. The 19 failures equal the 19 known schedule reds at base.
+  None comes from this track.
+- Phase 1 lint form: exit 0.
+
+## Tasks flipped
+
+- 1.21 to [x] (Red run evidence b0fc0a9 plus this Green rerun pass).
+- 1.22 to [x] with 5a48090.
+- 1.23 stays [~] until this log and the plan evidence commit land;
+  the orchestrator flips it on the Gate I pass.
+
+## New files (review scope)
+
+- docs/assets/data/evidence.json (revision 3, governed output).
+- measure/runs/bench_evidence_20261207/green-p1c-evidence-file.log.
+- measure/runs/bench_evidence_20261207/green-p1c-meta-logic.log.
+- measure/runs/bench_evidence_20261207/green-p1c-meta-logic-track-change.log.
+- measure/runs/bench_evidence_20261207/green-p1c-schedule.log.
+- measure/runs/bench_evidence_20261207/green-5a48090.log (this file).
+
+## Handoff
+
+- Revision-3 commit 5a48090 is on local main. Pushed nothing.
+- The final Green HEAD after the plan-evidence commit follows in the
+  result block. The evidence file needs review (tasks 1.10 to 1.14)
+  before the 1.7p push. The live request file exists in a dict shape
+  the exporter does not read; a later track must wire it.
+
+MEASURE_AGENT_RESULT
+status: done
+phase: Phase 1c: Evidence file revision 3 (card amendment, 2026-12-07 22:30)
+tasks: 1.22=[x] 5a48090; 1.23=[~] gates recorded, plan evidence pending
+green_head: 5a48090
+pushed: nothing
+END_MEASURE_AGENT_RESULT

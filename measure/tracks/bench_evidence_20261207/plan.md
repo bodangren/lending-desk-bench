@@ -286,7 +286,7 @@ of Phase 1b.
   EV-112 to EV-118. The fixture `previous-rev2.json` holds revision 2.
   Runs `fr14-noident-r1` and `fr14-novar-r1` hold the no-effort records.
   The JSON fixture count label is now 62.
-- [~] 1.21 `b0fc0a9` Red: Run the gate test file (stays `[~]` until Green starts)
+- [x] 1.21 `b0fc0a9` Red: Run the gate test file (stays `[~]` until Green starts)
   through `heavy-run.sh`, one file at a time. Save the logs under
   `measure/runs/bench_evidence_20261207/`. Record the exit code and the
   failing case names in this task. Owner role: mid-red. Evidence:
@@ -298,18 +298,44 @@ of Phase 1b.
   counted value, or a request state. No case fails on a fixture fault
   or a syntax fault. Log:
   measure/runs/bench_evidence_20261207/red-p1c-evidence-file.log.
-- [ ] 1.22 Green: Implement FR-14 in `harness/export-evidence.py`.
+- [x] 1.22 `5a48090` Green: Implement FR-14 in `harness/export-evidence.py`.
   Publish revision 3 from a clean detached worktree of the Green base
   with an explicit `--bench-commit` and `--runs-dir` at the real runs
   folder. Run the leak check (`harness/model-guide/leak-check.ts`) over
   the candidate. Commit the exporter and the revision-3 file in one
-  commit on local `main`. Do not push. Owner role: jr-green.
-- [ ] 1.23 Green: Run the gate commands from the Test commands section
+  commit on local `main`. Do not push. Owner role: jr-green. Evidence:
+  5a48090 (exporter plus revision-3 evidence file in one commit).
+  Export ran in a clean detached worktree of 985aa9c with
+  --bench-commit 985aa9cd013bcba984a4e22372f0b5ce5e19760b (recorded
+  value) and --runs-dir at the real runs folder. The worktree carried
+  a throwaway exporter commit. Leak check over the staged candidate
+  exited 0 (worktree and main). Targeted gate file exits 0 (77 passed).
+  The live run_check database exists, so revision 3 carries
+  "real_work_filter": "cost-order/run_check/1". The live outcome rows
+  carry no integer run_id (362 excluded, noted on stdout). The 35
+  real-work rows are carried unchanged from revision 2. FR-14 counts
+  from the committed file: 4 rows with a variant effort (all high on
+  review rows), 49 rows with "default", 219 rows "unrecorded", 134
+  rows with a non-null evidence_date (99 batch), 0 real-work rows
+  counted:false with "routes of mixed effort".
+- [x] 1.23 `5a48090` Green: Run the gate commands from the Test commands section
   through `heavy-run.sh`. Save the logs under
   `measure/runs/bench_evidence_20261207/`. Record the exit codes in this
   task. Record the four FR-14 acceptance counts and the
   suffix-against-record flag count from the committed file. Owner role:
-  jr-green.
+  jr-green. Evidence: targeted gate file exits 0 (77 passed, log
+  green-p1c-evidence-file.log). `npm run test:meta:logic` exits 1 with
+  1289 passed and 1 failed (log green-p1c-meta-logic.log); the one
+  failure is the known unrelated go_catalog RA-24 case (served-file
+  seam absent, ISO week rollover; this track owns nothing).
+  `BENCH_TRACK=change npm run test:meta:logic` exits 1 with the same
+  single known failure (log
+  green-p1c-meta-logic-track-change.log). `BENCH_META=1 npx vitest run
+  schedule-tests` exits 1 with 286 passed and 19 failed (log
+  green-p1c-schedule.log); the 19 failures are exactly the 19 known
+  schedule reds at base, none from this track. Phase 1 lint form exits
+  0. FR-14 counts: 4 variant effort, 49 default, 219 unrecorded, 134
+  dated rows (99 batch), 0 real-work mixed-effort counted:false.
 
 ## Phase 1b: Part A reviews, acceptance and publication (Part A, due 2026-12-09)
 

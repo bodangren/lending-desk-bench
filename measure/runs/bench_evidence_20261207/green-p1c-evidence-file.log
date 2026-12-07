@@ -1,0 +1,12 @@
+# Green gate log — Phase 1c, task 1.23 (implementation 5a48090)
+
+Targeted gate file at the Green HEAD, through heavy-run.sh, TMPDIR=/tmp/pg-green:
+
+```
+BENCH_META=1 npx vitest run tests/meta/evidence-file.test.ts --maxWorkers=1
+```
+
+Result: exit 0. Test Files 1 passed (1). Tests 77 passed (77).
+The 20 Red failures (EV-23, EV-40, EV-42, EV-43b, EV-44, EV-63, EV-64,
+EV-100, EV-102, EV-103, EV-105, EV-107, EV-108, EV-109, EV-113 to
+EV-118) all pass. No test file changed.

@@ -1,0 +1,14 @@
+# Green gate log — Phase 1c, task 1.23 (implementation 5a48090)
+
+Schedule gate, through heavy-run.sh, TMPDIR=/tmp/pg-green:
+
+```
+BENCH_META=1 npx vitest run schedule-tests --maxWorkers=1
+```
+
+Result: exit 1. Tests 19 failed | 286 passed (305).
+
+The 19 failures are exactly the 19 known schedule reds at base (H5,
+H6, H7, L1, L2, L3, L4, L5, N1, N3, N4, N5, N7, N9, N14, 6.4.2,
+6.4.11, 6.4.14, the FR-7 host-isolation case). None comes from this
+track. This track edits no schedule test and no file they read.
