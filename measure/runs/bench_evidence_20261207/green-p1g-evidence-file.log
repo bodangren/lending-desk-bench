@@ -440,34 +440,34 @@ PASS: EV-150 revision 6
 PASS: EV-151 git helper isolation
 === Total: 109 checks (PASS=109, FAIL=0) ===
 
- ✓ tests/meta/evidence-file.test.ts (109 tests) 20105ms
+ ✓ tests/meta/evidence-file.test.ts (109 tests) 20136ms
    ✓ EV-1 to EV-11 file shape and publication (11)
-     ✓ EV-3 revision starts at 1, rises by 1 from previous, and rejects bad revisions 621ms
-     ✓ EV-9 exit 0 for a new revision, exit 3 on metadata-only change, exit 2 on usage errors 324ms
-     ✓ EV-10 each BENCH_EVIDENCE seam works alone and a flag beats its seam 910ms
+     ✓ EV-3 revision starts at 1, rises by 1 from previous, and rejects bad revisions 592ms
+     ✓ EV-9 exit 0 for a new revision, exit 3 on metadata-only change, exit 2 on usage errors 327ms
+     ✓ EV-10 each BENCH_EVIDENCE seam works alone and a flag beats its seam 939ms
+   ✓ EV-20 to EV-26 identity and count rule (7)
+     ✓ EV-25 count rule table per source file with malformed field reasons 303ms
    ✓ EV-40 to EV-44 real-work rows (11)
-     ✓ EV-43b only the checked left_pick=0 run enters the sums 309ms
-     ✓ EV-43c a database without the table or a column exits 2 and publishes nothing 682ms
-     ✓ EV-43d the database opens read-only on a read-only file 303ms
-     ✓ EV-43e with the database present the outcome input is the source 407ms
-     ✓ EV-43f database present with missing outcome input exits 2 and publishes nothing 380ms
-     ✓ EV-43g run-check flag beats seam; missing file is no filter; default path applies 563ms
+     ✓ EV-43c a database without the table or a column exits 2 and publishes nothing 717ms
+     ✓ EV-43d the database opens read-only on a read-only file 323ms
+     ✓ EV-43e with the database present the outcome input is the source 417ms
+     ✓ EV-43f database present with missing outcome input exits 2 and publishes nothing 393ms
+     ✓ EV-43g run-check flag beats seam; missing file is no filter; default path applies 566ms
    ✓ EV-50 to EV-53 coverage and read failures (4)
-     ✓ EV-53 failed catalog reads publish nothing; missing catalog is allowed 389ms
+     ✓ EV-53 failed catalog reads publish nothing; missing catalog is allowed 380ms
    ✓ EV-60 to EV-66 requests (7)
-     ✓ EV-66 malformed request files fail closed or answer every request 322ms
+     ✓ EV-66 malformed request files fail closed or answer every request 323ms
    ✓ EV-70 to EV-90 read failures and committed file (5)
-     ✓ EV-70 read-failure matrix per source and failure kind 954ms
-     ✓ EV-82 leak check bites on a planted private path (control first) 316ms
+     ✓ EV-70 read-failure matrix per source and failure kind 979ms
+     ✓ EV-82 leak check bites on a planted private path (control first) 324ms
    ✓ EV-141 to EV-151 FR-17 revision 6 fix round (11)
-     ✓ EV-141 track arms recompute over live runs and each run carries arm; build rows carry arms; review runs have no arm 305ms
-     ✓ EV-147 nested envelope keys marked fix fail the read with exit 2 and publish nothing 590ms
-     ✓ EV-148 the request file answers every request under the default path, both shapes and the duplicate rule 696ms
-     ✓ EV-149 one outcome row per key effort and role type carries providers and the canonical rule 307ms
+     ✓ EV-147 nested envelope keys marked fix fail the read with exit 2 and publish nothing 561ms
+     ✓ EV-148 the request file answers every request under the default path, both shapes and the duplicate rule 680ms
+     ✓ EV-149 one outcome row per key effort and role type carries providers and the canonical rule 304ms
 
  Test Files  1 passed (1)
       Tests  109 passed (109)
-   Start at  23:58:06
-   Duration  20.22s (tests 100%)
+   Start at  23:59:32
+   Duration  20.26s (tests 100%)
 
 JSON report written to /home/daniebo/Desktop/lending-desk-bench/harness/results.json

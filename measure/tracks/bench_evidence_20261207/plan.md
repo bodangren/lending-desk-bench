@@ -738,8 +738,7 @@ Escalations:
   EV-128 keeps the max reason as one of two named defects.
   EV-23 is unchanged and passes.
   The JSON fixture count label is now 79.
-- [~] 1.34 Red: Run the gate test file (stays `[~]` until Green
-  starts) through `heavy-run.sh`, one file at a time. Save the
+- [x] 1.34 `457edcc` Red: Run the gate test file through `heavy-run.sh`, one file at a time. Save the
   logs under `measure/runs/bench_evidence_20261207/`. Record the
   exit code and the failing case names in this task. Owner
   role: mid-red.
@@ -750,7 +749,7 @@ Escalations:
   an aggregate, an arm, a providers field or an exit code.
   No case fails on a fixture fault or a syntax fault.
   Log: measure/runs/bench_evidence_20261207/red-p1g-evidence-file.log.
-- [ ] 1.35 Green: Implement FR-17 in `harness/export-evidence.py`.
+- [x] 1.35 `9c89a31` Green: Implement FR-17 in `harness/export-evidence.py`.
   Tests and record outcome rows count by the FR-15 count rule.
   Publish revision 6 from a clean detached worktree of the Green
   base with an explicit `--bench-commit`, `--runs-dir` at the
@@ -761,7 +760,47 @@ Escalations:
   Run the leak check (`harness/model-guide/leak-check.ts`) over
   the candidate. Commit the exporter and the revision-6 file in
   one commit on local `main`. Do not push. Owner role: jr-green.
-- [ ] 1.36 Green: Run the gate commands from the Test commands
+  Evidence: revision 6 is commit 9c89a31. Pushed nothing. The
+  exporter changes sit in two earlier commits on local main:
+  e38d10d (first FR-17 code, blocked attempt) and 66a046f (drops
+  the missing-tasks block after the PM correction). The revision-6
+  commit holds the evidence file only. A single commit was not
+  possible after the blocked attempt, because the exporter was
+  already committed.
+  - Export. Clean detached worktree of 66a046f (removed after the
+    run). Flags: --bench-commit
+    45e12a1f0ad2cad94a34e5b2c85baa21f2448dda, --previous the
+    committed revision-5 file (4231ddb), --runs-dir the real runs
+    folder, --outcomes-db the real outcomes.sqlite, --requests the
+    real request file, the live run_check database. Exit 0. Stderr:
+    `outcomes: excluded decided runs: route_shape=1045 left_pick=1
+    ran_on_differs=0 role_no_row=1323` (green-p1g-export.log).
+  - Leak check (`model-guide/leak-check.ts`, file staged): exit 0.
+  - Diff against revision 5, `python3 -I`, 247 rows each. Top level:
+    revision, published_at and bench_commit only. Suites equal. No
+    row added or removed. 21 rows: only the new `arm` field on
+    runs. 18 rows: arm merge, `n` 1 to 2 with the same median and
+    worst. 9 rows: arm merge, `n`, `median`, `worst` recomputed
+    (kimi-k2.7-code tests 98.5 to 49.25, worst 0.0; longcat-2.5,
+    mimo-v2.6-flash and glm-5.3-flash tests drop the same way). 1
+    row (mimo-v2.6-pro tests): arm merge and `evidence_date`
+    2026-11-25 to 2026-11-26. 4 rows: build real-work rows (haiku,
+    hungerg-free, minimax-m3.1-flash, muse-spark-1.3-contributor
+    high) go `counted: false` with `accepted, known and tasks out
+    of order`. 41 outcome rows gain `providers`. Two of them also
+    hold new live data (muse-spark-1.3-contributor tests: checked
+    runs 12 instead of 11; gpt-6.2-sol review: decided 631
+    instead of 630). Requests: 0 answers at revision 5,
+    90 now (the real request file is read by default). Arms are not
+    repeats; the PM floor `n >= 3` stays open.
+  - Red retries and route. r2 (237072b): EV-10, EV-53 and the
+    fixture pin the exact route list; the block of the first Green
+    attempt is in green-e38d10d.log. The PM correction ec26fc2
+    removed the missing-tasks rule. r3 (4059a4a) changed EV-123,
+    EV-127, EV-128 and EV-145 to count tests and record outcome
+    rows. Green route: claude-agent/sonnet#high (ra-quota run
+    8995). No coder spawned. Red model: opencode/tinsel-alpha-free.
+- [x] 1.36 `9c89a31` Green: Run the gate commands from the Test commands
   section through `heavy-run.sh`. Save the logs under
   `measure/runs/bench_evidence_20261207/`. Record the exit codes
   in this task. Record the FR-17 acceptance facts from the
@@ -772,6 +811,53 @@ Escalations:
   the bench order rule. Tests and record outcome rows count as
   before. Report how many of the 9 tests and record outcome
   rows are `counted: true`. Owner role: jr-green.
+  Evidence: the gates ran on 9c89a31 with TMPDIR=/tmp/pg-green
+  through `heavy-run.sh`, one at a time, exit code captured by
+  `echo $?`. Logs: green-p1g-evidence-file.log,
+  green-p1g-meta-logic.log, green-p1g-meta-logic-track-change.log,
+  green-p1g-schedule.log.
+  - Gate exit codes. Gate file: exit 0, 109 passed, 0 failed.
+    `npm run test:meta:logic`: exit 1, 1321 passed, 1 failed (1322
+    total). `BENCH_TRACK=change npm run test:meta:logic`: exit 1,
+    1321 passed, 1 failed. `BENCH_META=1 npx vitest run
+    schedule-tests --maxWorkers=1`: exit 1, 286 passed, 19 failed
+    (305 total). The one meta-logic failure is the known go_catalog
+    RA-24 case. The 19 schedule failures are the known reds. None
+    comes from this track.
+  - FR-17 acceptance facts, committed file, revision 6, 247 rows
+    (171 batch, 76 real_work). Columns: rows, counted, real effort,
+    `default`, `unrecorded`, dated.
+    By role type: tests 41, 21, 3, 18, 20, 21. review 49, 32, 27, 6,
+    16, 36. record 29, 4, 2, 2, 25, 4. strategy 28, 3, 3, 0, 25, 3.
+    build 60, 33, 1, 39, 20, 42. acceptance 40, 13, 13, 3, 24, 26.
+    All rows: 247, 106, 49, 68, 130, 132.
+    By role type and area (batch / real_work): tests batch 36, 16,
+    0, 16, 20, 16; real_work 5, 5, 3, 2, 0, 5. review batch 20, 6, 4,
+    0, 16, 7; real_work 29, 26, 23, 6, 0, 29. record batch 25, 0, 0,
+    0, 25, 0; real_work 4, 4, 2, 2, 0, 4. strategy batch 25, 0, 0, 0,
+    25, 0; real_work 3, 3, 3, 0, 0, 3. build batch 51, 33, 0, 33,
+    18, 33; real_work 9, 0, 1, 6, 2, 9. acceptance batch 14, 0, 0,
+    0, 14, 0; real_work 26, 13, 13, 3, 10, 26.
+    Change against revision 5: build counted 37 to 33 (-4), all
+    from the four build real-work rows. No other count changes.
+  - Track and build batch rows (49) whose `n` differs from the live
+    run count: 0. Review rows whose `n` differs: 0.
+  - Requests answered: 90 (the 90 requests of the real file). By
+    state: scored 0, scheduled 45, skipped 45. Skip reason: `no
+    batch path for this provider` (45). Scheduled reason: `next
+    routine run` (45).
+  - Tests and record outcome rows: 9 (5 tests, 4 record). Counted
+    at revision 5: 5 and 4. Counted now: 5 and 4. All 9 are
+    `counted: true` with `not_counted_reason` null.
+  - Build real-work rows with the order rule (accepted, known,
+    tasks): haiku 9, 2, 15; hungerg-free 14, 46, 43;
+    minimax-m3.1-flash 7, 123, 15; muse-spark-1.3-contributor high
+    29, 272, 61. All four break `accepted <= known <= tasks`. Count
+    now: 0 of 4 (counted at revision 5: 4).
+  - Outcome rows with more than one provider: 4 of 41 (minimax-m3
+    high review; kimi-k3.1-pro high review, 3 providers; glm-5.3
+    high review; hy4-flash-free high review). Each has canonical_id
+    null, because the routes do not resolve to one id.
 
 ## Phase 1f: Evidence file revision 7 (tests repeats)
 
