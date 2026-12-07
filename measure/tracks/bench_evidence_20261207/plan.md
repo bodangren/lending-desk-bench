@@ -490,7 +490,7 @@ of Phase 1b.
 Revision 5 adds the FR-16 rules. It publishes before the reviews
 of Phase 1b.
 
-- [ ] 1.28 Red: Extend `harness/tests/meta/evidence-file.test.ts` with
+- [x] 1.28 `a4318dc` Red: Extend `harness/tests/meta/evidence-file.test.ts` with
   the FR-16 cases and fixtures. The cases cover: a provisional pass
   counts with `blocker_recall` and `false_claims`; value 0 counts as
   carried; a route needs state `complete`; the floor is 3 counted
@@ -500,10 +500,22 @@ of Phase 1b.
   uncounted; record batch rows stay `counted: false` (reason text per
   the FR-16 allow-rule); revision 5 over a previous revision 4 file.
   Owner role: mid-red.
-- [ ] 1.29 Red: Run the gate test file (stays `[~]` until Green starts)
+  Evidence: a4318dc1bbc6a5897dd42aa3f5f474faad94af1b (test file and
+  fixtures). New cases are EV-133 to EV-140. EV-25 and EV-34 move to
+  the new rule. The fixture `previous-rev4.json` holds revision 4
+  with a withdrawn mark on run `prov/fr16-wd#high#pass2`. The
+  eta-7 pass 6 fixture carries `blocker_recall` 0.8 and
+  `false_claims` 0. The JSON fixture count label is now 64.
+- [~] 1.29 Red: Run the gate test file (stays `[~]` until Green starts)
   through `heavy-run.sh`, one file at a time. Save the logs under
   `measure/runs/bench_evidence_20261207/`. Record the exit code and
-  the failing case names in this task. Owner role: mid-red.
+  the failing case names in this task. Owner role: mid-red. Evidence:
+  a4318dc1bbc6a5897dd42aa3f5f474faad94af1b. Red exit code: 1. The
+  summary is 10 failed, 88 passed, 98 total. The failing cases are
+  EV-25, EV-34 and EV-133 to EV-140. Each case fails on a counted
+  value, a floor reason, a missing-field reason, or a run list. No
+  case fails on a fixture fault or a syntax fault. Log:
+  measure/runs/bench_evidence_20261207/red-p1e-evidence-file.log.
 - [ ] 1.30 Green: Implement FR-16 in `harness/export-evidence.py`.
   Publish revision 5 from a clean detached worktree of the Green base
   with an explicit `--bench-commit`, `--runs-dir` at the real runs
