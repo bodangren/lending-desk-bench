@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "role": "adversarial-testing",
+  "track": "bench_evidence_20261207",
+  "phase": "Phase 1: Evidence file version 1 (Part A, due 2026-12-09)",
+  "baseline_sha": "3cbbe5a0f8d5600ec99c8687f32a5aeb9d252fee",
+  "audited_head_sha": "fa7a630b000a69074fd4af3e77a3762d742e7d35",
+  "status": "fail",
+  "summary": "All nine original fixture tests and all 137 gate tests pass. F1 and F2 remain partly closed. Two additional wrong-result cases fail in scratch publications. No live row fault is established.",
+  "blocking_findings": [
+    "F6 [Blocker] adversarial-testing: harness/export-evidence.py:1437-1472 appends review runs but does not recompute their aggregates or date. In evidence_replay2.py:62-78, six distinct complete passes on one route publish n 3. Scores 90, 90, 90, 10, 10, 10 publish worst 90 and median 90 in one order. The reverse order publishes worst 10 and median 10. The first order also publishes the old date 2026-12-03 and schedules a request for 2026-12-05. The correct row has n 6, worst 10, median 50, date 2026-12-07 and a scored answer. Rationale: FR-21 spec.md:1730-1739 and FR-22 S4:2097-2113 require aggregates over all deduplicated live runs. This is a new wrong-result case, distinct from duplicate passes in F12/F-C18.",
+    "F7 [Blocker] adversarial-testing: harness/export-evidence.py:1638-1645 accepts a source row key that is absent from the routed keys. In evidence_replay2.py:89-95, the request for an unrouted model with current counted review evidence publishes scored. The correct answer is skipped with unknown model key. Rationale: FR-22 S5 spec.md:2143-2144 explicitly requires skipped when no routed derived key exists. The accepted B-F4 historical batch-path edge concerns provider availability, not this known-model rule. Review A noted this condition but did not report it as a finding."
+  ],
+  "nonblocking_findings": [],
+  "evidence": [
+    "Provenance: HEAD, role base and phase base match the brief. The exact phase diff contains 250 files. Commit cc8a47e changes the exporter; unrelated go_catalog work is outside this review.",
+    "F1 partly closed: evidence_replay.py:106,116 pass. The new evidence_replay2.py:55 permutation matrix passes 9 of 12 cells. Three sticky cells keep the first score instead of the winning regrade. This corroborates Review A F11 and Review C F-C16; no duplicate finding.",
+    "F2 partly closed: evidence_replay.py:128 passes. Review A F13 and Review C F-C17 retain the sibling batch-path defect. The new unrouted key case at evidence_replay2.py:94 produces scored, as F7. Exact model row matching and same-day freshness pass.",
+    "F3 closed: evidence_replay.py:142 passes. Both canonical identities have six role cells. The new same-key sibling control at evidence_replay2.py:105 confirms six no-evidence rows for a different full key.",
+    "F4 closed: evidence_replay.py:151 passes. Ten decided outcome runs survive the legacy identity collision.",
+    "F5 closed: evidence_replay.py:161 passes. The UTC date is 2026-12-04 and the same-day request stays scheduled.",
+    "F12/F-C18 independently confirmed: evidence_replay2.py:87 publishes three runs and counted true from two distinct passes. This is not a new finding. F13/F-C17 and F14 are not re-reported. F-C19 is a record issue, outside this product audit.",
+    "New F6: evidence_replay2.py:75 proves six unique run ids exist in the serialized row. The assertion at :76 fails on both source orders, with stale n, worst, median and date. This is not the F12 repeat-id floor defect.",
+    "New F7: evidence_replay2.py:94 gives scored with counted row with newer evidence_date instead of skipped with unknown model key. Review A evidence mentions the fallback; no A/C finding covers this specific unrouted key result.",
+    "Plan 1.13 controls: evidence_replay.py:196,216 and evidence_replay2.py:103,116,128 pass. They verify withdrawals, vanished rows, isolated providers, separate suite scores and role mapping, absent cost/rating sentinels, empty sibling cells, no carried score and request freshness.",
+    "Outcome controls: evidence_replay.py:172 and evidence_replay2.py:143 pass. Nine decided runs after exclusions publish no outcome row; ten publish one. The source note is absent. The independent gate EV-43b and EV-126 cover the legacy and current filter rules. EV-129 checks outcome field selection.",
+    "Named path checks: EV-154, EV-161 and EV-162 pass. FR-20:1438-1448 requires correct path type and content, not a containment root. No path-escape reproduction was performed. Raw run-id path handling, huge integers and log home paths stay open tech debt and were not re-reported.",
+    "The standalone tests copy the exporter, revisions file and fixture run records to a scratch folder. The replay isolates only Git discovery and the clean-tree check; EV-6 covers those paths. Every document assertion reads actual scratch output from exporter main.",
+    "Gate exit 0: Test Files 1 passed, Tests 137 passed, PASS=137, FAIL=0. EV-G2 and EV-G6 reject vacuous coverage or invalid documents. EV-82 checks the leak-scan control. A4 and A7 marker/filter infrastructure does not change in this product. A5: current gate confirms the plan claim; historical 127-pass counts concern the earlier head.",
+    "No browser applies. A TypeScript graph does not apply to the Python-only product change. Route deviation: Green included openai-luna, which shares the selected OpenAI family; the brief selected this route and supplied the conflict.",
+    "Live evidence.json is revision 9, 247 rows, 109 counted. Its SHA-256 is 04d3fe63917a205fedc5817148435a5f0997ec56b2e5db8fcb10099173163fb4 after the tests, equal to the prior audit hash. No live input or output was written by the replay.",
+    "Both new findings name wrong values in the delivered generator and its fixture-driven document. They meet the late wrong-result exception. The round limit still applies. Do not start another automatic Green round."
+  ],
+  "commands": [
+    "git log -1 --format=%H; git status --short; git diff --stat 3cbbe5a0..fa7a630; git show cc8a47e -- harness/export-evidence.py",
+    "python3 -I -B harness/tests/meta/adversarial/evidence_replay.py (exit 0, 9 passed)",
+    "python3 -I -B harness/tests/meta/adversarial/evidence_replay2.py (exit 1, 17 tests, 4 failed methods, 7 failing assertions including subtests)",
+    "TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && BENCH_META=1 npx vitest run tests/meta/evidence-file.test.ts --maxWorkers=1\" (exit 0, 137 passed, 0 failed)",
+    "python3 -I -B read-only live evidence JSON hash and count scan; rg and cat of spec, plan, strategy, prior role records, anti-patterns and tech debt"
+  ],
+  "changed_files": [
+    "harness/tests/meta/adversarial/evidence_replay2.py",
+    "measure/runs/bench_evidence_20261207/adversarial-fa7a630.json",
+    "measure/runs/bench_evidence_20261207/adversarial-fa7a630.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "escalate_human",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "phase_base_sha": "3cbbe5a0f8d5600ec99c8687f32a5aeb9d252fee",
+  "role_base_sha": "fa7a630b000a69074fd4af3e77a3762d742e7d35",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 3,
+      "evidence": "All original cases pass, but evidence_replay2.py:76 and :94 publish wrong aggregates and a wrong request answer."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 3,
+      "evidence": "EV-174 through EV-175 pass but omit the two failing new fixture forms."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 5,
+      "evidence": "cc8a47e changes only the exporter; this review writes one standalone test and two audit records."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 5,
+      "evidence": "The 137-test gate and the scratch replay failures report exact serialized results."
+    }
+  ]
+}

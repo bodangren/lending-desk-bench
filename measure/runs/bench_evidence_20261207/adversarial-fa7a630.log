@@ -1,0 +1,12 @@
+MEASURE_AGENT_RESULT
+role: adversarial-testing
+status: complete
+track: bench_evidence_20261207
+phase: Phase 1: Evidence file version 1 (Part A, due 2026-12-09)
+commits: none
+tests_run: evidence-file gate exit 0 (137 passed); evidence_replay.py exit 0 (9 passed); evidence_replay2.py exit 1 (17 tests, 4 failed methods, 7 failing assertions including subtests)
+files_changed: harness/tests/meta/adversarial/evidence_replay2.py; measure/runs/bench_evidence_20261207/adversarial-fa7a630.json and .log
+plan_updates: none
+known_failures: F1 and F2 partly closed; F3-F5 closed; F6 stale review aggregates and date; F7 unrouted request scored; existing F11/F-C16 and F12/F-C18 independently confirmed
+handoff: Escalate F6 and F7 under the round limit. The new results meet the late wrong-result exception. No live row fault is established. Keep the two existing findings with their original owners. The route shares the OpenAI family with Green openai-luna; this is the deviation named in the brief. No production edit or commit was made.
+END_MEASURE_AGENT_RESULT

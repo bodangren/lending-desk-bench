@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "role": "review-a",
+  "track": "bench_evidence_20261207",
+  "phase": "Phase 1: Evidence file version 1 (Part A, due 2026-12-09)",
+  "baseline_sha": "3cbbe5a0f8d5600ec99c8687f32a5aeb9d252fee",
+  "phase_base_sha": "3cbbe5a0f8d5600ec99c8687f32a5aeb9d252fee",
+  "role_base_sha": "fa7a630b000a69074fd4af3e77a3762d742e7d35",
+  "audited_head_sha": "fa7a630b000a69074fd4af3e77a3762d742e7d35",
+  "status": "fail",
+  "summary": "All 137 tests pass. The original F6 and F10 reproducers now pass. Revision 9 matches the live sources exactly, and the exporter returns exit 3. Four explicit FR-22 rules still fail on local copies.",
+  "blocking_findings": [
+    "F11 [Blocker] review-a: harness/export-evidence.py:930-935 and 1451-1457 lose the regrade preference when both occurrences have a sticky withdrawn mark. Combine R-S4-5 with R-S4-9. Give one run id a plain score of 20 and a regraded score of 90, in that order. Withdraw that id in the previous row. The exporter publishes score 20, state withdrawn. The reverse order publishes 90. Two regraded occurrences with scores 90 then 70 also keep 90 when withdrawn. FR-22 S4 (spec.md:2097-2110,2125) requires score selection before state precedence. The correct scores are 90 and 70, respectively, with state withdrawn. EV-174:6425 tests only one occurrence with a sticky mark.",
+    "F12 [Blocker] review-a: harness/export-evidence.py:1043-1084,1093-1102 and 1432-1435 publish duplicate review run ids and count them toward the floor. Copy the complete gamma-3 review route and give it passes 1, 1, 2. The row publishes counted true, n 3 and two copies of claude-agent/gamma-3#high#pass1. FR-22 S4 (spec.md:2097-2113) requires one run per id and aggregates over deduplicated runs. FR-16:1060-1067 requires three counted passes. The correct row has two unique passes and fails the floor. EV-174 covers benchmark entries only.",
+    "F13 [Blocker] review-a: harness/export-evidence.py:1614-1634 still compares last segments for batch-path decisions. Request family-b/sibling with no scored row. Route only family-a/sibling through opencode-go and family-b/sibling through claude-agent. The exporter answers scheduled with date 2026-12-06. FR-22 S5 (spec.md:2128-2143) prohibits last-segment comparison; FR-6:591-593 requires skipped with no batch path for this provider. The inverse also fails: a non-Go sibling catalog entry before the requested Go entry produces skipped despite a valid Go path. The accepted historical-route edge concerns the same model, not a different sibling.",
+    "F14 [Blocker] review-a: harness/export-evidence.py:562-572 returns invalid usage for an object or a list in usage.input. Both inputs publish a null token and counted false. FR-22 S2 (spec.md:1917-1924,1942-1945) gives missing usage for a wrong-type token. Neither input is an integer, a float, or a non-finite number. The explicit wrong-type cell fails. EV-170 covers string and boolean wrong types but omits object and list values."
+  ],
+  "nonblocking_findings": [
+    "F15 [Nit] review-a: measure/tracks/bench_evidence_20261207/plan.md:1819-1821 calls the file revision 10 because Phase 1k published no revision. The live file and task 1.53 both say revision 9. Correct the task text at closeout; do not create a metadata-only revision."
+  ],
+  "evidence": [
+    "HEAD equals fa7a630b000a69074fd4af3e77a3762d742e7d35 before and after the audit. The exact phase baseline diff contains 250 files. The other-track go_catalog and registry changes do not belong to this review.",
+    "F6 withdrawn: the alpha-1 copy with opencode-go/audit#default and two nonexistent run ids gives effort unrecorded, counted true and reason null. EV-159 and EV-168 also pass. The common resolver checks NAMED_EFFORTS at exporter:237.",
+    "F10 withdrawn: usage.input null gives missing usage and a null token. Adding repeats.n Infinity keeps missing usage. A producer without tasks and with accepted Infinity gives tasks 0 below MIN_COUNT 5, with both counts and derived values null. Missing accepted alone gives missing accepted and first_round_accepted null. Checker pass null gives missing pass, known null and a finite gate_runs. R-S2-1 to R-S2-6 all pass. The new wrong-type discrepancy is F14.",
+    "Independent S1 and S2 checks: 321 assertions pass for usage fields, combinations, absent token blocks, benchmark and tracks fields, producer and checker fields, and the six R-S2 reproducers. The 30 additional review field assertions pass. The source table gives expected reasons, nulls and aggregate values. A supplemental object/list token check fails the S2 reason cell as F14.",
+    "Independent S3 checks: all 21 suffix and record combinations pass, including every named suffix, default, unknown and no suffix. EV-173 exercises the actual fixture launch records and missing-record forms. The live named suffix disagreement count is zero.",
+    "Independent S4 checks: R-S4-1 through R-S4-10 pass in memory. Combining sticky withdrawal with two source entries exposes F11. Review pass duplication exposes F12. The two failing forms are absent from the new EV-174 cases.",
+    "Independent S5 to S8 checks: 40 assertions pass on the eight request rows, five coverage rows, legacy/outcome tuple comparisons, duplicate reasons and twelve timestamp rows. EV-175 to EV-178 pass the full fixture forms. The supplemental S5 sibling batch-path check fails in both directions as F13.",
+    "The S5 known-model helper also accepts a historical row key absent from the routed list. The explicit S5 routed-key text and the accepted historical-route edge need consistent interpretation. F13 does not depend on that interpretation.",
+    "Live evidence.json has revision 9 and publication time 2026-12-07T20:40:41Z. Its SHA-256 is 04d3fe63917a205fedc5817148435a5f0997ec56b2e5db8fcb10099173163fb4. Its bytes equal the e68a12f blob and remain unchanged.",
+    "Read-only live replay: build_document rebuilds all 247 rows, all suites, all requests, ratings and the filter key exactly. Only revision and bench_commit differ when the clock is pinned. The actual main call returns exit 3 with no content change: the evidence file is current. The scratch output path remains absent. The in-memory write guards reject any attempted publication.",
+    "The live replay reads SQLite through mode=ro. The current exclusion tally is route_shape 1056, left_pick 1, ran_on_differs 0, role_no_row 1381 and bad_started_at 0. New role-no-row records do not affect any published value. The role_no_row count was 1377 in the Green log.",
+    "Live independent row checks: 112 suite runs have the correct n, worst, median, effort and evidence_date. No duplicate run id exists inside a row. No legacy build row counts with an invalid accepted/known/tasks order. Every outcome row has correct providers, decided and checked splits, and pass rate. All 168 required coverage cells exist. All 247 full row identities are distinct.",
+    "Live acceptance facts match plan task 1.53: 247 rows, 109 counted, 46 named effort, 71 default, 127 unrecorded, 135 dated, 2 max and 1 thinking. Requests total 77, scheduled 39 and skipped 38. Each of the 12 role-area row and counted totals matches. Strict JSON serialization succeeds. The leak scan finds none of the six prohibited strings.",
+    "Plan task 1.50: 91 fixture JSON files. The Red log at 887-888 gives 11 failed and 126 passed. The Green log at 598-599 gives 137 passed. The independent gate gives 137 passed and exit 0. The full meta logs give 1349 passed and one accepted RA-24 failure each. The schedule log gives 286 passed and 19 failed. The exact schedule failure names equal the previous gate's 19 names. No new failure is recorded.",
+    "A3 and A5: the current gate counts use labeled integers, and the recorded nonzero exits match the logs. A4: the earlier missing-deliverable fixture failed EV-90 in red-evidence-file.log:276,1531. Current EV-90 at test source:1979 still requires the file. EV-G6 rejects its bad copies. No current framework orchestration or contract-test change belongs to this track.",
+    "Scope: 1358c26 changes the evidence tests and fixtures. cc8a47e changes only the exporter. The exact diff includes the one permitted cron-daily.sh allow-list line. There is no TypeScript production export change in this track. The unrelated go_catalog change has its own parity and adversarial tests. graph.db is absent; a scan would write another file. Build-graph checkpoint: no-report-warranted.",
+    "The new defects concern explicit FR-22 rules or the wrong-result exception, not any live revision 9 row. The orchestrator must apply the round limit before routing another fix. The accepted huge-integer, raw-run-id path and log-home-path debt stays out of scope."
+  ],
+  "commands": [
+    "git log -1 --format=%H; git status --short; git diff --stat 3cbbe5a0f8d5600ec99c8687f32a5aeb9d252fee..fa7a630b000a69074fd4af3e77a3762d742e7d35",
+    "git diff a308268..fa7a630 -- harness/export-evidence.py; git show --stat 1358c26; git show --stat cc8a47e; git diff 3cbbe5a0..fa7a630 -- harness/cron-daily.sh harness/go-catalog.ts",
+    "TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && BENCH_META=1 npx vitest run tests/meta/evidence-file.test.ts --maxWorkers=1\" (first launch stopped at a one-second tool timeout; completed run exit 0, 137 passed)",
+    "python3 -I -B read-only in-memory calls to benchmark_rows, tracks_rows, review_rows, real_work_rows, resolve_effort, merge_row_groups and guard_counted_aggregates (S1-S4 tables, F6/F10, supplemental F11/F12/F14)",
+    "python3 -I -B read-only in-memory calls to answer_requests, coverage_rows, merge_row_groups, build_outcomes_rows (S5-S8 tables, supplemental F13)",
+    "python3 -I -B read-only build_document and main with scratch output path and write guards, current sources and live revision 9 (exact content equal; exit 3; no output); live strict JSON, row invariants, coverage, counts and SHA-256",
+    "rg and read: spec, plan Phase 1k, test strategy, routing, accepted risks, prior findings and Green/Red logs; read-only Python exact schedule failure set comparison"
+  ],
+  "changed_files": [
+    "measure/runs/bench_evidence_20261207/review-a-fa7a630.json",
+    "measure/runs/bench_evidence_20261207/review-a-fa7a630.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "retry_implementation",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis": "correctness", "score": 3, "evidence": "The live replay matches all 247 rows, but exporter:1451-1457 keeps the wrong withdrawn regrade score."},
+    {"axis": "test_meaning", "score": 3, "evidence": "EV-170 through EV-178 have real Red failures, but EV-174 omits duplicate review passes and combined sticky regrades."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "Commit cc8a47e changes only the planned exporter and 1358c26 changes only tests and fixtures."},
+    {"axis": "evidence_quality", "score": 5, "evidence": "The independent live replay returns exit 3, and the targeted gate returns exit 0 with 137 passed."}
+  ]
+}

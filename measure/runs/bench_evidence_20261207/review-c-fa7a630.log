@@ -1,0 +1,12 @@
+MEASURE_AGENT_RESULT
+role: review-c
+status: complete
+track: bench_evidence_20261207
+phase: Phase 1: Evidence file version 1 (Part A, due 2026-12-09)
+commits: none
+tests_run: Evidence-file gate 137 passed, 0 failed. Initial tool timeout before tests; completed run exit 0. Failed-read matrix 114 cases, 111 exit 2 and 3 publication boundary calls. Picker 81 ok, 166 skip, 0 faults. Original F-C12 and F-C15 full-document checks pass. Sticky regrade permutation fails FR-22 S4.
+files_changed: review-c-fa7a630.json, review-c-fa7a630.log
+plan_updates: none
+known_failures: F-C16 stale withdrawn score in the FR-22 deduplication fix. F-C17, F-C18 and F-C19 are late debt or record nits. Accepted RA-24 and 19 schedule failures remain. F-C14, raw run_id path join and F-B2 remain tech debt.
+handoff: F-C12 and F-C15 close. Revision 9 has zero picker faults. F-C16 is a defect in the changed FR-22 merge lines. Green owns the fix. Escalate under the round limit; do not start another automatic fix round. Route the late nits to tech debt. No implementation or plan change was made.
+END_MEASURE_AGENT_RESULT

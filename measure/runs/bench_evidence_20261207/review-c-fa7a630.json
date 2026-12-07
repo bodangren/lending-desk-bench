@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "role": "review-c",
+  "track": "bench_evidence_20261207",
+  "phase": "Phase 1: Evidence file version 1 (Part A, due 2026-12-09)",
+  "baseline_sha": "3cbbe5a0f8d5600ec99c8687f32a5aeb9d252fee",
+  "phase_base_sha": "3cbbe5a0f8d5600ec99c8687f32a5aeb9d252fee",
+  "role_base_sha": "fa7a630b000a69074fd4af3e77a3762d742e7d35",
+  "audited_head_sha": "fa7a630b000a69074fd4af3e77a3762d742e7d35",
+  "contract_applicability": "applicable",
+  "status": "fail",
+  "summary": "F-C12 and F-C15 close. Revision 9 has zero picker faults, and all 137 gate tests pass. The FR-22 deduplication fix still keeps a stale score when two occurrences share a sticky withdrawn mark.",
+  "blocking_findings": [
+    "F-C16 [Blocker] review-c: harness/export-evidence.py:930-935,1442-1457 does not meet FR-22 S4 at spec.md:2097-2113,2125. In two benchmark entries with the same run id, place a plain score of 20 before a regraded score of 90. Mark that run id withdrawn in the previous document. The full build_document output retains score 20, state withdrawn, n 0 and counted false. Reverse the entry order and the score becomes 90. The sticky mark gives both occurrences state withdrawn before the merge. The merge then loses the regrade priority and keeps the first occurrence. S4 requires the winning regraded score 90 with state withdrawn, independent of source order. This is a stale published run value in the changed FR-22 lines. Green owns the fix, subject to the round limit."
+  ],
+  "nonblocking_findings": [
+    "F-C17 [Nit] review-c: harness/export-evidence.py:1614-1635,1695-1701 still uses norm_key for batch-path availability. A request for family-b/sibling with only other/family-b/sibling#high and opencode-go/family-a/sibling#high routed returns scheduled instead of skipped with no batch path for this provider. Exact scored-row matching passes. This is a late defect in the unchanged batch-path helper. Route to tech debt under the stop rule.",
+    "F-C18 [Nit] review-c: harness/export-evidence.py:1050-1063,1083-1101 still counts duplicate review passes inside a single source entry. Three copies of one complete gamma-3 pass give counted true, n 3 and three identical run ids. FR-22 S4 states one run per run id. The picker rejects duplicate ids. These review-row lines did not change in the remediation. Route this late finding to tech debt under the stop rule.",
+    "F-C19 [Nit] review-c: plan.md:1765-1768 claims the Green role log uses the exact result template. green-cc8a47e.log:5-7 adds three provenance fields before commits. All required fields and the end marker are present. The resulting_head field names 228c93a, not the subsequent role-log commit fa7a630. This is a late record issue, not a product defect."
+  ],
+  "evidence": [
+    "Contract applicability: test-strategy.md section 6 assigns Review C to Part A. The exact phase diff adds harness/export-evidence.py and docs/assets/data/evidence.json and adds one publication allow-list line. Part B daily invocation and UI review are outside Part A.",
+    "Provenance: git log -1 reports fa7a630b000a69074fd4af3e77a3762d742e7d35 before and after the audit. git status shows only the three pre-existing untracked paths. No product, plan or test file was edited.",
+    "F-C12 withdrawn: full build_document fixture checks now publish missing tasks plus accepted Infinity as tasks 0 below MIN_COUNT 5, counted false, tasks, accepted, first_round_accepted and rework_rounds null. Missing checker runs plus pass_rate.value Infinity gives runs 0 below MIN_COUNT 5, counted false and gate_runs null. Missing producer accepted alone gives missing accepted, counted false, accepted and first_round_accepted null, known 10 and rework_rounds 5. Missing tasks alone gives rework_rounds null while first_round_accepted stays 8. EV-172 passes.",
+    "F-C15 withdrawn: full document checks with benchmark usage.input null, string and false all give counted false, missing usage, tokens.input null and unchanged other tokens. Independent builder checks cover true, negative integer, finite float, NaN, Infinity, object, array, zero and positive integer. Only the valid integers count. EV-170 and EV-171 pass.",
+    "F-C13 remains closed. EV-159, EV-168 and EV-173 pass. F-C14, the raw run_id path join and F-B2 stay accepted tech debt.",
+    "F-C16 direct check: benchmark_rows before merging shows [(20, withdrawn), (90, withdrawn)]. The merged run score is 20. Reverse the source order and the score is 90. The full document with the previous sticky row gives score 20, state withdrawn, n 0, null aggregates and counted false. The output passes json.dumps with allow_nan=False. EV-174:6425 tests the sticky mark on only one regraded entry. It does not test the two-entry sticky permutation.",
+    "FR-20 failed-read matrix: 114 direct main calls with fixture sources, virtual paths and an intercepted publication boundary. 111 exit 2 and 3 reach publication. Zero mismatches. The live evidence hash stays unchanged.",
+    "Matrix column order: absent, directory, empty, invalid, wrong top-level type, null nested envelope. Benchmark, tracks, review, real-work, routes, catalog and requests each give [2,2,2,2,2,2] for flag and env. Default requests gives [P,2,2,2,2,2]. Runs-dir flag and env give [2,P,2,2]. Each named database flag and env gives [2,2,2,2]. P indicates the write boundary, not an actual write.",
+    "Source classes: EV-147/155/161/162/163 cover malformed envelopes, null suite nodes, named paths and absent defaults. EV-101/112 cover absent run records. EV-43c/43d/129 cover database schema, file access and read-only handling. EV-66/148 cover malformed and duplicate requests. EV-52/53 cover route and catalog inputs. EV-170 to EV-178 cover FR-22 tables. The remaining source defects found in this sweep are F-C16, F-C17 and F-C18.",
+    "Atomic publication: exporter:2343-2374 returns exit 3 before directory creation or temp-file creation. Serialization uses allow_nan=False before mkstemp. The temp file is in the output parent and os.replace publishes it. The finally clause removes a leftover file. EV-8, EV-9 and EV-166 pass. Direct main calls at the write boundary give exit 3 and zero mkdir or mkstemp calls for metadata-only change, and exit 2 with zero mkstemp calls for NaN. The live hash stays unchanged.",
+    "Picker: read-only execution of advantage-pr/scripts/jobs/cost-order:820-846 _support_evidence and costorder.py:1595-1739 _row_state, with factory/live/ra-quota/cost-order.json and the revision publication time. Envelope fault none. Rows: 81 ok, 166 skip, 0 faults. Bench-owned live faults 0; consumer-owned live faults 0. Counted skips comprise 13 acceptance, 4 strategy, 7 tests and 4 build outside the window. The other 138 rows are uncounted.",
+    "Live revision 9: 247 rows, 109 counted; requests 39 scheduled and 38 skipped. Strict JSON parse passes. No /home/, /Users/, private, new_lines, witness or operator marker. SHA-256 04d3fe63917a205fedc5817148435a5f0997ec56b2e5db8fcb10099173163fb4. No revision 10 exists. The last evidence commit is e68a12f; cc8a47e changes only the exporter.",
+    "Git history: no merges in 3cbbe5a..fa7a630. git branch --contains cc8a47e reports main. Red 1358c26 adds the test and fixture changes; Green cc8a47e changes only the exporter. 228c93a changes the plan; fa7a630 adds the Green role log. The plan records clean detached export and exit 3. The local export log shows bad_started_at=0. The exact historical exit 3 is a role record claim, not an independent replay on mutable live sources.",
+    "Gate proof: independent evidence-file gate reports 137 passed, 0 failed. The first invocation timed out at 1 second before tests ran. The completed invocation used a longer tool timeout. EV-G5 passes; the gate writes its normal ignored results report. No full-gate rerun was requested.",
+    "Recorded Red and Green gate results agree with plan.md:1679-1735. red-p1k-evidence-file.log:888 reports 11 failed and 126 passed. green-p1k-evidence-file.log:599 reports 137 passed. Both local aggregate logs report 1349 passed and 1 known RA-24 failure. The schedule log reports 286 passed and 19 known failures. These Green gate logs are local evidence; the Green implementation, plan and role-log commits do not contain them.",
+    "Publication wiring: harness/cron-daily.sh:97 adds exactly one evidence path. publication_scan at 453 and its call at 488 remain unchanged. Part A adds no daily exporter invocation. That belongs to Part B.",
+    "Late-finding rule: F-C16 concerns the changed FR-22 merge lines and a stale run value in the delivered document. It is a remediation defect, not an unrelated new finding. F-C17 and F-C18 concern unchanged lines and do not request another fix round. The round limit requires escalation of F-C16; this audit does not start a new Green round."
+  ],
+  "commands": [
+    "git log -1 --format=%H; git status --short; git diff --stat 3cbbe5a..fa7a630; git show cc8a47e -- harness/export-evidence.py",
+    "git log --oneline 3cbbe5a..fa7a630; git log --oneline --merges 3cbbe5a..fa7a630; git branch --contains cc8a47e; git show --stat --oneline 1358c26 cc8a47e e68a12f 228c93a fa7a630",
+    "TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && BENCH_META=1 npx vitest run tests/meta/evidence-file.test.ts --maxWorkers=1\" (137 passed; initial tool timeout before tests)",
+    "python3 -I -B (read-only direct fixture builders for original F-C12 and F-C15, expanded usage kinds, and full build_document with strict JSON)",
+    "python3 -I -B (read-only direct sticky-regrade two-entry permutation and full build_document; request path and duplicate review pass checks)",
+    "python3 -I -B (114 main calls with virtual file paths and intercepted publication; 111 exit 2, 3 publication cases, zero mismatches)",
+    "python3 -I -B (metadata-only and NaN main boundary checks; exit 3 and exit 2, zero temp-file calls)",
+    "python3 -I -B (current picker functions with revision 9; 81 ok, 166 skip, zero faults; strict JSON and live hash)",
+    "rg, cat, read (spec, plan, test strategy, tests, role and gate logs, publication wiring)"
+  ],
+  "changed_files": [
+    "measure/runs/bench_evidence_20261207/review-c-fa7a630.json",
+    "measure/runs/bench_evidence_20261207/review-c-fa7a630.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "escalate_human",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis": "correctness", "score": 4, "evidence": "The live picker has zero faults and the original reproducers pass, but exporter:1442-1457 retains the wrong withdrawn run score."},
+    {"axis": "test_meaning", "score": 4, "evidence": "EV-170 through EV-179 pass; EV-174 tests a sticky withdrawal on one regraded entry but not on two entries."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "git show confirms separate test, exporter, plan and role-log commits and no new evidence revision."},
+    {"axis": "evidence_quality", "score": 5, "evidence": "The independent 137-test gate, 114-cell matrix and strict full-document reproducers support the verdict."}
+  ]
+}

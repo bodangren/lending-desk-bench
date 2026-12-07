@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "role": "review-b",
+  "track": "bench_evidence_20261207",
+  "phase": "Phase 1: Evidence file version 1 (Part A, due 2026-12-09)",
+  "baseline_sha": "3cbbe5a0f8d5600ec99c8687f32a5aeb9d252fee",
+  "phase_base_sha": "3cbbe5a0f8d5600ec99c8687f32a5aeb9d252fee",
+  "role_base_sha": "fa7a630b000a69074fd4af3e77a3762d742e7d35",
+  "audited_head_sha": "fa7a630b000a69074fd4af3e77a3762d742e7d35",
+  "security_applicability": "applicable",
+  "status": "pass",
+  "summary": "Revision 9 passes the security and data-handling re-review on every live data flow at fa7a630. The hardened exporter closes F-B1: 15 of 15 S1 table reproducers on the live longcat-2.5 entry give the spec reasons with null tokens and counted false. S5 matches on the full model key. S8 takes UTC dates from instants and tallies bad timestamps under bad_started_at with counts only on stderr. A full production rebuild reproduces all 247 published rows and all 77 request answers exactly. The exporter returns exit 3 with no content change and writes no candidate. The live file hash is unchanged. The privacy scan is clean.",
+  "blocking_findings": [],
+  "nonblocking_findings": [],
+  "evidence": [
+    "Provenance: git rev-parse HEAD returns fa7a630b000a69074fd4af3e77a3762d742e7d35, equal to role_base_sha and audited_head_sha. git status --short lists only the three known untracked paths .opencode/, harness/harness/ and harness/wt.txt. The audited diff 3cbbe5a..fa7a630 holds 250 files.",
+    "Gate: TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && BENCH_META=1 npx vitest run tests/meta/evidence-file.test.ts --maxWorkers=1\" exited 0. 137 tests passed, 0 failed, including the FR-22 cases EV-170 to EV-179. The gate ran once for this audit.",
+    "F-B1 withdrawn: the in-memory production call benchmark_rows on a copy of the live entry longcat-2.5 now matches the FR-22 S1 table on all 15 reproducer rows. usage.input null, string 12, boolean true, boolean false give reason missing usage, counted false, tokens.input null. Float 1.5, float 12.0 and negative -1 give reason invalid usage, counted false, tokens.input null. Infinity and NaN give reason non-finite usage.input. A missing, null or string usage object gives reason missing usage with the whole tokens block null. A string output gives reason missing usage with tokens.output null. cacheRead -2 gives invalid usage with tokens.cache_read null. A missing cacheWrite gives missing usage. The first-defect order keeps missing score.total ahead of a usage defect. The untouched entry stays counted true and keeps its four integer tokens. Exporter lines: usage_defect at harness/export-evidence.py:562-573, map_usage at 537-546, benchmark_defect at 842-888.",
+    "Exit 3 reproduction: the full exporter on the live sources with --previous docs/assets/data/evidence.json (revision 9), the live runs folder, the outcomes and run_check databases, and the live request file returned exit 3 with no content change: the evidence file is current. No candidate file was written. sha256sum of docs/assets/data/evidence.json is 04d3fe63917a205fedc5817148435a5f0997ec56b2e5db8fcb10099173163fb4 before and after. The live file stays revision 9.",
+    "Live rebuild: the production builder build_document at fa7a630 rebuilt every published row from the live source files and the two databases opened mode=ro. The rebuilt multiset equals the published multiset: 247 rows, 0 only in rebuilt, 0 only in published. All 77 request answers are identical at the matched clock. Suites, ratings, real_work_filter and schema are identical. Only revision, published_at and bench_commit differ.",
+    "Outcome drift check: the rebuild stderr tally reads route_shape=1056 left_pick=1 ran_on_differs=0 role_no_row=1381 bad_started_at=0. The publish-time tally recorded role_no_row=1376. The 5 new runs hold roles outside the FR-15 map, so they stay excluded and no published row changes. This is post-export drift, not a defect. bad_started_at is 0.",
+    "S5 request matching: known_model at harness/export-evidence.py:1638-1645 compares the full key string, and answer_requests at 1676-1693 matches rows on the full model.key string. In-memory checks: family-a/sibling scores on the counted row; sibling, opencode-go/family-a/sibling and unrouted family-b/sibling answer skipped with unknown model key; a routed family-b/sibling with a batch path answers scheduled with the next routine run date; effort, role and date mismatches fall to scheduled. This matches spec FR-22 S5 table rows R-S5-1 to R-S5-8 at measure/tracks/bench_evidence_20261207/spec.md:2146-2155.",
+    "S8 UTC dates: utc_started_at at harness/export-evidence.py:1839-1850 reproduces table rows R-S8-1 to R-S8-12 at spec.md:2245-2258. Offsets shift the instant to UTC (+07:00 gives the prior date, -05:00 gives the same or next date). A value with no offset counts as UTC. A date-only value counts as midnight UTC. Null, empty, not-a-date and 2026-13-40 return no instant. A synthetic group through build_outcomes_rows gives window.from 2026-12-04 by instant order, window.to and evidence_date 2026-12-07, and 4 bad timestamps counted under bad_started_at with those runs excluded from decided.",
+    "Stderr privacy: the exporter print statements at harness/export-evidence.py:2066, 2224-2231, 2338-2367 emit counts and error text only. The observed dry-run stderr holds one tally line with counts and no raw started_at text, no note, plan, directory, session or task-tag text, and no absolute path.",
+    "Live file privacy scan: strict JSON parse passes. 0 hits for absolute paths, sqlite paths, session ids, emails, api-key, secret, password, authorization and bearer words, note, directory, session, task-tag, and raw NaN or Infinity tokens. The single raw-timestamp match is the published_at schema field at revision metadata. The published leaf set holds 65 paths, all in the FR-1 shape. No token value holds a non-integer across 247 rows. tokens_note holds only two fixed strings. No person, school, client or student name appears.",
+    "A2 consent check: the published file names no person, school, client or other subject. Rows hold model keys, routes, aggregates, dates and reason text only. No named subject can reach publication, so no consent artifact applies to this artifact. No draft-to-published gate applies here.",
+    "A6 registry check: measure/tracks.md:16 records bench_evidence_20261207 as in progress and makes no resolved security claim. The spec.md:192-289 markers FIXED by FR-22 S1 to S8 are backed by gate cases EV-170 to EV-179, green at the audited HEAD. No marketing copy outruns the implementation.",
+    "Request context: the live request file holds 77 requests and no subq-savant-1.4 model key. Revision 9 holds no subq answer. The S5 exact-key rule changes no current request answer, as the plan states at measure/tracks/bench_evidence_20261207/plan.md:1732-1734.",
+    "F-B2 stays open tech debt at measure/tech-debt.md:92 and is not re-raised, per the brief. The raw run_id path-join nit and F-C14 stay open tech debt and are not re-raised.",
+    "Scope check: the audited diff holds no tenant, organization, credential, authorization or migration change. Remediation commit cc8a47e changes only harness/export-evidence.py. Test commit 1358c26 changes only the gate test file and fixtures. The exporter opens both databases mode=ro at harness/export-evidence.py:1720 and 1783 region, copies five outcome columns only, makes no network call, and publishes with os.replace."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git status --short; git diff --stat 3cbbe5a0f8d5600ec99c8687f32a5aeb9d252fee..fa7a630b000a69074fd4af3e77a3762d742e7d35",
+    "TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && BENCH_META=1 npx vitest run tests/meta/evidence-file.test.ts --maxWorkers=1\" (exit 0, 137 passed, 0 failed)",
+    "python3 -I in-memory production benchmark_rows reproducer on a copy of the live longcat-2.5 entry: 15 of 15 FR-22 S1 table rows match, first-defect order holds, untouched entry counted true",
+    "python3 -I harness/export-evidence.py --out <scratch> --previous docs/assets/data/evidence.json --bench-commit fa7a630b... on the live sources (exit 3, no content change, no candidate written, live sha256 unchanged)",
+    "python3 -I in-memory production build_document rebuild of all 247 published rows and 77 request answers with the outcomes and run_check databases opened mode=ro (0 row deltas, 0 request deltas)",
+    "python3 -I utc_started_at checks for R-S8-1 to R-S8-12 and a synthetic outcome group through build_outcomes_rows (window by instant order, bad_started_at tally 4, 12 decided runs)",
+    "python3 -I answer_requests checks for the S5 full-key table (scored, scheduled, skipped unknown model key cases)",
+    "python3 -I strict JSON privacy scan, 65-leaf-path field set check, token type scan, tokens_note check and named-subject scan of docs/assets/data/evidence.json; request file subq check"
+  ],
+  "changed_files": [
+    "measure/runs/bench_evidence_20261207/review-b-fa7a630.json",
+    "measure/runs/bench_evidence_20261207/review-b-fa7a630.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "kimi-code-plan-cn/kimi-for-coding",
+  "ratings": [
+    {"axis": "correctness", "score": 5, "evidence": "All 247 published rows rebuild exactly at fa7a630, and the S1, S5 and S8 reproducers match the spec tables (harness/export-evidence.py:537-573, 1638-1693, 1839-1850)."},
+    {"axis": "test_meaning", "score": 5, "evidence": "The gate passed 137 of 137 at the audited HEAD, including EV-170 to EV-179 generated from the FR-22 tables."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "Commit cc8a47e changes only harness/export-evidence.py and commit 1358c26 changes only test files and fixtures."},
+    {"axis": "evidence_quality", "score": 5, "evidence": "Each claim cites a command result or a file:line, and the live file sha256 is unchanged before and after the exit-3 dry run."}
+  ]
+}

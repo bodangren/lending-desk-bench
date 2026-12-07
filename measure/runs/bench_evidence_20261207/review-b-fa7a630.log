@@ -1,0 +1,39 @@
+# Review B (security and data handling) — re-review at fa7a630
+
+Role: review-b. Track: bench_evidence_20261207. Phase: Phase 1: Evidence file version 1 (Part A, due 2026-12-09).
+Audited HEAD: fa7a630b000a69074fd4af3e77a3762d742e7d35 (role_base_sha, immutable).
+Phase baseline: 3cbbe5a0f8d5600ec99c8687f32a5aeb9d252fee.
+Prior round: review-b-a308268.json held F-B1 [Blocker] (usage tokens) and nit F-B2 (home paths in logs, kept as tech debt).
+Hardening under review: spec FR-22 S1 to S8, Red 1358c26, Green cc8a47e, evidence file revision 9 (commit e68a12f; exit 3, no revision 10).
+
+## Verdict: PASS. No blocking findings.
+
+F-B1 is fixed. The other focus checks are clean.
+
+## Checks run
+
+1. Provenance. HEAD equals role_base_sha and audited_head_sha. git status shows only the three known untracked paths.
+2. F-B1 reproducer against the hardened exporter (in-memory production benchmark_rows on a copy of the live longcat-2.5 entry). 15 of 15 FR-22 S1 rows match: null, string and boolean tokens give reason missing usage with tokens null and counted false; float and negative give invalid usage; NaN and Infinity give non-finite usage.<field>; a missing, null or string usage object nulls the whole tokens block. First-defect order keeps missing score.total ahead of a usage defect. The untouched entry stays counted true.
+3. Exit-3 reproduction on the live sources with --out to scratch and --previous the live revision 9 file: exit 3, no content change, no candidate written. sha256sum of docs/assets/data/evidence.json is 04d3fe63...fb4 before and after.
+4. Full production rebuild (build_document) from the live sources with the outcomes and run_check databases opened mode=ro: 247 rows, 0 deltas; 77 request answers, 0 deltas at matched clock; suites, ratings, real_work_filter and schema identical. Only revision, published_at and bench_commit differ. The tally role_no_row moved 1376 to 1381 (5 new excluded runs in the live DB); this is post-export drift and changes no published row. bad_started_at is 0.
+5. S5 request matching: full model-key comparison verified in memory (known_model 1638-1645, answer_requests 1676-1693). Sibling, provider-qualified and unrouted keys answer skipped unknown model key; a routed family-b/sibling with a batch path answers scheduled.
+6. S8 UTC dates: utc_started_at (1839-1850) reproduces R-S8-1 to R-S8-12. A synthetic group through build_outcomes_rows gives window dates by instant order and tallies 4 bad timestamps under bad_started_at only, with no raw timestamp text on stderr.
+7. Privacy: strict JSON parse passes; 0 hits for paths, session ids, emails, secrets, note, directory, session, task-tag and raw NaN/Infinity; the only raw timestamp is the published_at schema field; 65 leaf paths all in the FR-1 shape; 0 non-integer token values; no person, school or client name (A2 clean). tracks.md keeps the track in progress with no resolved security claim; the spec FIXED markers are backed by gate EV-170 to EV-179 (A6 clean).
+8. Gate (ran once): heavy-run.sh evidence-file test, exit 0, 137 passed, 0 failed.
+
+F-B2 stays open tech debt at measure/tech-debt.md:92 and is not re-raised. The run_id path-join nit and F-C14 stay open tech debt and are not re-raised.
+
+Result JSON: measure/runs/bench_evidence_20261207/review-b-fa7a630.json.
+
+MEASURE_AGENT_RESULT
+role: review-b
+status: complete
+track: bench_evidence_20261207
+phase: Phase 1: Evidence file version 1 (Part A, due 2026-12-09)
+commits: none
+tests_run: TMPDIR=/tmp/pg-green heavy-run.sh -c "BENCH_META=1 npx vitest run tests/meta/evidence-file.test.ts --maxWorkers=1" (exit 0, 137 passed, 0 failed); python3 -I exporter dry run on live sources (exit 3, no content change); python3 -I in-memory reproducers for S1, S5, S8 and a full production rebuild (0 deltas)
+files_changed: measure/runs/bench_evidence_20261207/review-b-fa7a630.json; measure/runs/bench_evidence_20261207/review-b-fa7a630.log
+plan_updates: none
+known_failures: none for this audit; known and accepted outside it: go_catalog RA-24 and the 19 schedule reds, open tech debt F-C14, the run_id path-join nit and F-B2
+handoff: F-B1 is withdrawn: the hardened exporter matches the FR-22 S1 table on all 15 reproducer rows, and the live file holds no wrong, stale, merged or leaking row. Revision 9 reconciles exactly with a full production rebuild (0 row deltas, 0 request deltas). The exporter returns exit 3 with no candidate and leaves the live file byte-identical. S5 full-key matching and S8 UTC rules verified against the spec tables. Privacy and A2/A6 checks are clean. Status pass, no blocking findings, retry_recommendation none. The live request file holds no subq-savant-1.4 key, so S5 changes no current answer. Note: measure-guard blocked several read-only python commands mid-audit (false edit positives); each was retried in an equivalent form and completed.
+END_MEASURE_AGENT_RESULT

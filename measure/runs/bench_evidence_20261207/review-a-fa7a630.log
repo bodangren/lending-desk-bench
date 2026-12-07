@@ -1,0 +1,12 @@
+MEASURE_AGENT_RESULT
+role: review-a
+status: complete
+track: bench_evidence_20261207
+phase: Phase 1: Evidence file version 1 (Part A, due 2026-12-09)
+commits: none
+tests_run: evidence-file.test.ts via heavy-run.sh exit 0 (137 passed; initial launch stopped at tool timeout); independent in-memory S1-S8 checks (named cases pass; supplemental cases fail); live replay exit 3, no content change
+files_changed: review-a-fa7a630.json, review-a-fa7a630.log
+plan_updates: none
+known_failures: F11 withdrawn regrade score precedence; F12 duplicate review passes; F13 sibling batch-path comparison; F14 wrong-type token reason. Accepted RA-24 and 19 schedule failures stay unchanged.
+handoff: The audit fails on four explicit FR-22 rules. F6 and F10 close. Revision 9 matches every live row and stays published. See the JSON for reproducible evidence. Route blockers to Green only after the orchestrator applies the round limit.
+END_MEASURE_AGENT_RESULT
