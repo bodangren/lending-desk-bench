@@ -1,0 +1,74 @@
+# Green role log — Phase 1d (FR-15 revision 4), implementation 8d052cf
+
+Revision-4 commit: 8d052cf. Pushed nothing. All commits stay on local main.
+
+## Base SHAs and route
+
+- phase_base_sha (immutable): e2d36cc522fff66de5de51579247f384766c962b
+- role_base_sha: 8d052cf (HEAD at the start of the finishing route)
+- Red commits inside phase_base_sha..HEAD: 3d103b9 (tests) and dc1c515 (EV-123 key-order literal fix).
+- Route change (deviation). The first Green route opencode-go/muse-spark-1.3-contributor#high hit a workspace usage limit mid-task. It left commit 8d052cf and an uncommitted plan edit. ra-quota run 8971 picked claude-agent/sonnet#high to finish tasks 1.26 and 1.27. The pick excluded muse, tinsel and deepseek. The Red model was opencode/tinsel-alpha-free (different family). The finishing route made no code change and spawned no coder.
+
+## Verification by the finishing route
+
+- Targeted gate file rerun (heavy-run.sh, TMPDIR=/tmp/pg-green): exit 0, 90 passed, 0 failed.
+- Python `-I` read-only checks on docs/assets/data/evidence.json (committed, unchanged since 8d052cf): revision 4, 247 rows, zero stale twin groups, 41 new outcomes rows. Each holds decided >= 10, runs_checked + runs_unchecked = decided, the exact 19-field set, tokens null with tokens_note. The 35 build and acceptance rows carry neither count field. The 3 outside-set rows hold counted false and reason `variant outside effort set`.
+- grep over the file for "substitution", "ra-quota pick", "PM override", "/home/", "/Users/": 0 matches each.
+- Leak check (harness/model-guide/leak-check.ts, --repo main checkout): exit 0.
+- The gate logs of the first route hold no exit line. The meta-logic and schedule logs show failed counts, so exit 1 follows.
+
+## Gates (each through heavy-run.sh, one at a time)
+
+- Targeted gate file: exit 0, 90 passed.
+- npm run test:meta:logic: exit 1, 1302 passed, 1 failed (known go_catalog RA-24).
+- BENCH_TRACK=change npm run test:meta:logic: exit 1, same single failure.
+- BENCH_META=1 npx vitest run schedule-tests: exit 1, 286 passed, 19 failed (the 19 known reds, equal to Phase 1c).
+
+## FR-15 i facts (new outcomes rows, per role type)
+
+Order: total, counted, real effort, default, unrecorded, dated, outside-set, sum runs_checked, sum runs_unchecked.
+
+- tests: 5, 5, 3, 2, 0, 5, 0, 11, 370
+- review: 29, 26, 20, 6, 0, 29, 3, 1, 2843
+- record: 4, 4, 2, 2, 0, 4, 0, 0, 121
+- strategy: 3, 3, 3, 0, 0, 3, 0, 0, 81
+- build, acceptance: 0 new rows
+
+File totals: 247 rows (171 batch, 76 real_work). Real_work rows with a non-unrecorded effort: 64 (41 new, 23 rebuilt). Rebuilt rows: build 9, acceptance 26.
+Stderr tally (from task 1.26 record): route_shape=1045, left_pick=1, ran_on_differs=0, role_no_row=1321.
+
+MEASURE_AGENT_RESULT
+status: pass
+phase: Phase 1d: Evidence file revision 4 (card amendment, 2026-12-07 23:45)
+commits:
+  - 8d052cf fix(bench_evidence): implement FR-15 outcomes rows, publish evidence revision 4 (first route)
+  - 30b7ecf measure(bench_evidence): record Phase 1d Green evidence for tasks 1.25 to 1.27 (plan evidence)
+phase_base_sha: e2d36cc522fff66de5de51579247f384766c962b
+role_base_sha: 8d052cf
+tests_run:
+  - targeted gate file via heavy-run.sh: exit 0, 90 passed, 0 failed
+  - npm run test:meta:logic: exit 1, 1302 passed, 1 failed (known go_catalog RA-24)
+  - BENCH_TRACK=change npm run test:meta:logic: exit 1, 1302 passed, 1 failed (same)
+  - schedule-tests: exit 1, 286 passed, 19 failed (19 known reds)
+  - leak-check over committed file: exit 0
+files_changed:
+  - harness/export-evidence.py (8d052cf)
+  - docs/assets/data/evidence.json (8d052cf)
+  - measure/tracks/bench_evidence_20261207/plan.md (30b7ecf)
+  - measure/runs/bench_evidence_20261207/green-8d052cf.log (this log)
+plan_updates:
+  - 1.25 [x] dc1c515, 1.26 [x] 8d052cf, 1.27 [x] 8d052cf with exit codes and FR-15 i facts
+  - route-change deviation recorded; Red retry dc1c515 recorded
+  - no task flipped to [b]
+known_failures:
+  - go_catalog RA-24 (tests/meta/go-catalog-run-wiring.test.ts), unrelated to this track
+  - 19 schedule-tests reds, known at base, unrelated to this track
+handoff: |
+  Revision-4 commit: 8d052cf. Pushed nothing.
+  Final Green HEAD: this log commit follows 30b7ecf.
+  New files: none beyond this log. The exporter and evidence file changed in 8d052cf.
+  Reviewers: scope the audit to harness/export-evidence.py and docs/assets/data/evidence.json.
+  The three gate commands hold known unrelated reds, so none is fully green.
+  Phase 1c checkpoint owed (handoff line only; this role did not act on it).
+RESULT: PASS
+END_MEASURE_AGENT_RESULT
