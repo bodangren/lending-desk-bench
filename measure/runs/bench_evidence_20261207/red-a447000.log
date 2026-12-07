@@ -1,0 +1,36 @@
+Mid Red role log for bench_evidence_20261207 Phase 1h.
+The phase heading is "Phase 1h: Part A fix round 2 (review findings at 0a0bcf9)".
+HEAD at start was 13f74147f69e446902ae5679ed98205ff2ace3ee.
+The tree was clean at start apart from untracked .opencode/, harness/harness/ and harness/wt.txt paths.
+Those paths are unrelated user work and stayed untouched.
+Task 1.37 adds EV-152 to EV-157 for FR-19.
+EV-152 pins merged withdrawal eligibility from the merged live runs.
+EV-152 also pins the both-arms-withdrawn reason.
+EV-153 pins the stored canonical id rule with its two controls.
+EV-154 pins a directory or socket at a request path.
+EV-155 pins a present null or non-object suite.
+EV-156 pins the missing score reason and numeric aggregates.
+EV-157 pins revision 7 over previous revision 6.
+Changed cases: none.
+EV-141, EV-146, EV-147, EV-148, EV-149 and EV-150 keep their pins.
+The fixture previous-rev6.json holds revision 6.
+The JSON fixture count label is now 80.
+The gate run exited 1 with 6 failed and 109 passed cases.
+Each new case fails on the missing FR-19 behaviour.
+No case fails on a fixture fault or a syntax fault.
+The run log is measure/runs/bench_evidence_20261207/red-p1h-evidence-file.log.
+This role edited no production code.
+MEASURE_AGENT_RESULT
+role: mid-red
+status: done
+track: bench_evidence_20261207
+phase: Phase 1h: Part A fix round 2 (review findings at 0a0bcf9)
+baseline_sha: 13f74147f69e446902ae5679ed98205ff2ace3ee
+role_base_sha: 13f74147f69e446902ae5679ed98205ff2ace3ee
+resulting_head: a447000af32b860af2733848beaaa51dc87e7cf0 (role log commit follows this file)
+commits: 037c0cbebcd2721d04c9c3f02e8c31be86408608 test(bench_evidence): add FR-19 Red cases for revision 7; a447000af32b860af2733848beaaa51dc87e7cf0 measure(bench_evidence): record Phase 1h Red gate run; role log commit adds this file
+tests_run: TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && BENCH_META=1 npx vitest run tests/meta/evidence-file.test.ts --maxWorkers=1"; exit 1; Tests 6 failed | 109 passed (115); log measure/runs/bench_evidence_20261207/red-p1h-evidence-file.log
+files_changed: harness/tests/meta/evidence-file.test.ts; harness/tests/meta/fixtures/evidence/README.md; harness/tests/meta/fixtures/evidence/expected.json; harness/tests/meta/fixtures/evidence/previous-rev6.json; measure/tracks/bench_evidence_20261207/plan.md; measure/runs/bench_evidence_20261207/red-p1h-evidence-file.log; this role log
+known_failures: EV-152 (expected counted true, got false), EV-153 (expected canonical null, got old/id), EV-154 (expected exit 2, got 0), EV-155 (expected exit 2, got 0), EV-156 (expected counted false, got true), EV-157 (expected counted true, got false); all other 109 cases pass
+handoff: Green implements FR-19 in harness/export-evidence.py (merged withdrawal eligibility from merged live runs with source defects kept, stored canonical id only with no current resolution on the exact routes, non-regular request path file as a failed read at default and seam paths, present null or non-object tracks suite as a failed read, numeric review pass score with pass <n> missing score); task 1.38 stays [~] until Green starts; publish revision 7 over previous revision 6
+END_MEASURE_AGENT_RESULT
