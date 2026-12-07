@@ -1,8 +1,8 @@
 {
   "schema": "bench-evidence/1",
-  "revision": 8,
-  "published_at": "2026-12-07T19:01:53Z",
-  "bench_commit": "9da253446a79ae6409554deb78385202cdd56b1e",
+  "revision": 9,
+  "published_at": "2026-12-07T20:40:41Z",
+  "bench_commit": "92f745b8f6060821c929d7d2e3920bb8f18740c2",
   "suites": [
     {
       "id": "build",
@@ -3761,7 +3761,7 @@
       "role_type": "review",
       "area": "real_work",
       "suite": null,
-      "evidence_date": "2026-12-06",
+      "evidence_date": "2026-12-07",
       "routes": [
         "minimax-cn-coding-plan/MiniMax-M3.1-Flash"
       ],
@@ -3772,14 +3772,14 @@
       "not_counted_reason": null,
       "window": {
         "from": "2026-10-28",
-        "to": "2026-12-06"
+        "to": "2026-12-07"
       },
-      "decided": 138,
+      "decided": 143,
       "runs_checked": 0,
-      "runs_unchecked": 138,
-      "pass": 99,
-      "fail": 39,
-      "pass_rate": 0.7174,
+      "runs_unchecked": 143,
+      "pass": 103,
+      "fail": 40,
+      "pass_rate": 0.7203,
       "roles": [
         "adversarial",
         "review-a",
@@ -4197,12 +4197,12 @@
         "from": "2026-10-31",
         "to": "2026-12-07"
       },
-      "decided": 155,
-      "runs_checked": 0,
-      "runs_unchecked": 155,
-      "pass": 120,
-      "fail": 35,
-      "pass_rate": 0.7742,
+      "decided": 163,
+      "runs_checked": 4,
+      "runs_unchecked": 159,
+      "pass": 125,
+      "fail": 38,
+      "pass_rate": 0.7669,
       "roles": [
         "adversarial",
         "review-a",
@@ -4360,6 +4360,41 @@
         "review-a",
         "review-b",
         "review-c"
+      ],
+      "tokens": null,
+      "tokens_note": "outcome database holds no token counts"
+    },
+    {
+      "model": {
+        "key": "minimax-m3.1-flash",
+        "canonical_id": null,
+        "family": "MiniMax M3.1 Flash"
+      },
+      "effort": "default",
+      "role_type": "strategy",
+      "area": "real_work",
+      "suite": null,
+      "evidence_date": "2026-12-07",
+      "routes": [
+        "minimax-cn-coding-plan/MiniMax-M3.1-Flash"
+      ],
+      "providers": [
+        "minimax-cn-coding-plan"
+      ],
+      "counted": true,
+      "not_counted_reason": null,
+      "window": {
+        "from": "2026-11-09",
+        "to": "2026-12-07"
+      },
+      "decided": 10,
+      "runs_checked": 1,
+      "runs_unchecked": 9,
+      "pass": 9,
+      "fail": 1,
+      "pass_rate": 0.9,
+      "roles": [
+        "strategy"
       ],
       "tokens": null,
       "tokens_note": "outcome database holds no token counts"
@@ -4643,12 +4678,12 @@
         "from": "2026-11-15",
         "to": "2026-12-07"
       },
-      "decided": 266,
-      "runs_checked": 12,
-      "runs_unchecked": 254,
-      "pass": 254,
+      "decided": 269,
+      "runs_checked": 14,
+      "runs_unchecked": 255,
+      "pass": 257,
       "fail": 12,
-      "pass_rate": 0.9549,
+      "pass_rate": 0.9554,
       "roles": [
         "red"
       ],
@@ -4897,12 +4932,12 @@
         "from": "2026-11-19",
         "to": "2026-12-07"
       },
-      "decided": 633,
-      "runs_checked": 1,
-      "runs_unchecked": 632,
-      "pass": 313,
-      "fail": 320,
-      "pass_rate": 0.4945,
+      "decided": 668,
+      "runs_checked": 10,
+      "runs_unchecked": 658,
+      "pass": 322,
+      "fail": 346,
+      "pass_rate": 0.482,
       "roles": [
         "adversarial",
         "review-a",
@@ -4998,7 +5033,7 @@
       "role_type": "review",
       "area": "real_work",
       "suite": null,
-      "evidence_date": "2026-12-05",
+      "evidence_date": "2026-12-07",
       "routes": [
         "opencode/mimo-v2.6-flash-free"
       ],
@@ -5009,14 +5044,14 @@
       "not_counted_reason": null,
       "window": {
         "from": "2026-11-24",
-        "to": "2026-12-05"
+        "to": "2026-12-07"
       },
-      "decided": 18,
+      "decided": 19,
       "runs_checked": 0,
-      "runs_unchecked": 18,
-      "pass": 14,
+      "runs_unchecked": 19,
+      "pass": 15,
       "fail": 4,
-      "pass_rate": 0.7778,
+      "pass_rate": 0.7895,
       "roles": [
         "adversarial",
         "review-a",
@@ -5036,7 +5071,7 @@
       "role_type": "review",
       "area": "real_work",
       "suite": null,
-      "evidence_date": "2026-12-04",
+      "evidence_date": "2026-12-07",
       "routes": [
         "claude-agent/opus#high"
       ],
@@ -5047,14 +5082,14 @@
       "not_counted_reason": null,
       "window": {
         "from": "2026-11-24",
-        "to": "2026-12-04"
+        "to": "2026-12-07"
       },
-      "decided": 42,
-      "runs_checked": 0,
-      "runs_unchecked": 42,
-      "pass": 24,
+      "decided": 44,
+      "runs_checked": 1,
+      "runs_unchecked": 43,
+      "pass": 26,
       "fail": 18,
-      "pass_rate": 0.5714,
+      "pass_rate": 0.5909,
       "roles": [
         "review-a",
         "review-c"
@@ -5109,7 +5144,7 @@
       "role_type": "review",
       "area": "real_work",
       "suite": null,
-      "evidence_date": "2026-12-06",
+      "evidence_date": "2026-12-07",
       "routes": [
         "claude-agent/sonnet#xhigh"
       ],
@@ -5120,14 +5155,14 @@
       "not_counted_reason": null,
       "window": {
         "from": "2026-11-24",
-        "to": "2026-12-06"
+        "to": "2026-12-07"
       },
-      "decided": 90,
-      "runs_checked": 0,
-      "runs_unchecked": 90,
-      "pass": 59,
-      "fail": 31,
-      "pass_rate": 0.6556,
+      "decided": 98,
+      "runs_checked": 3,
+      "runs_unchecked": 95,
+      "pass": 65,
+      "fail": 33,
+      "pass_rate": 0.6633,
       "roles": [
         "adversarial",
         "review-a",
@@ -5289,6 +5324,42 @@
         "family": null
       },
       "effort": "default",
+      "role_type": "record",
+      "area": "real_work",
+      "suite": null,
+      "evidence_date": "2026-12-07",
+      "routes": [
+        "opencode/tinsel-alpha-free"
+      ],
+      "providers": [
+        "opencode"
+      ],
+      "counted": true,
+      "not_counted_reason": null,
+      "window": {
+        "from": "2026-12-05",
+        "to": "2026-12-07"
+      },
+      "decided": 17,
+      "runs_checked": 4,
+      "runs_unchecked": 13,
+      "pass": 17,
+      "fail": 0,
+      "pass_rate": 1.0,
+      "roles": [
+        "record",
+        "small"
+      ],
+      "tokens": null,
+      "tokens_note": "outcome database holds no token counts"
+    },
+    {
+      "model": {
+        "key": "tinsel-alpha-free",
+        "canonical_id": null,
+        "family": null
+      },
+      "effort": "default",
       "role_type": "tests",
       "area": "real_work",
       "suite": null,
@@ -5305,10 +5376,10 @@
         "from": "2026-12-06",
         "to": "2026-12-07"
       },
-      "decided": 13,
-      "runs_checked": 4,
+      "decided": 21,
+      "runs_checked": 12,
       "runs_unchecked": 9,
-      "pass": 13,
+      "pass": 21,
       "fail": 0,
       "pass_rate": 1.0,
       "roles": [
@@ -5799,26 +5870,6 @@
     },
     {
       "model": {
-        "key": "minimax-m3.1-flash",
-        "canonical_id": null,
-        "family": null
-      },
-      "effort": "unrecorded",
-      "role_type": "strategy",
-      "area": "batch",
-      "suite": null,
-      "evidence_date": null,
-      "routes": [],
-      "counted": false,
-      "not_counted_reason": "no evidence",
-      "runs": [],
-      "n": 0,
-      "worst": null,
-      "median": null,
-      "tokens": null
-    },
-    {
-      "model": {
         "key": "sonnet",
         "canonical_id": null,
         "family": null
@@ -7285,26 +7336,6 @@
       },
       "effort": "unrecorded",
       "role_type": "acceptance",
-      "area": "batch",
-      "suite": null,
-      "evidence_date": null,
-      "routes": [],
-      "counted": false,
-      "not_counted_reason": "no evidence",
-      "runs": [],
-      "n": 0,
-      "worst": null,
-      "median": null,
-      "tokens": null
-    },
-    {
-      "model": {
-        "key": "tinsel-alpha-free",
-        "canonical_id": null,
-        "family": null
-      },
-      "effort": "unrecorded",
-      "role_type": "record",
       "area": "batch",
       "suite": null,
       "evidence_date": null,
