@@ -252,6 +252,9 @@ The spec fixes each one before its own review.
   `withdrawn` marks, to raise the revision, and to keep a stored
   `canonical_id` when a model leaves a catalog or when no catalog file
   is given.
+- Superseded in part by FR-15 from revision 4: the exporter copies no
+  previous row. Only withdrawn run marks and stored identity values
+  carry forward.
 
 ### FR-2 — Row identity, the count rule, and the suite table
 
@@ -323,6 +326,8 @@ The spec fixes each one before its own review.
     non-null rate value |
 
   Any other row is `counted: false` with a `not_counted_reason`.
+- Superseded in part by FR-16 from revision 5: the `review.json` row of
+  the table above.
 - Required fields of a source row. A `benchmark.json` model entry must
   carry `id`, `score.total`, `usage`, `ranked`, `trust.rankable`,
   `repeats` (`n`, `runs`, `median`, `worst`), and `fixture_revision`; a
@@ -363,6 +368,8 @@ The spec fixes each one before its own review.
 - A review row adds `blocker_recall` and `false_claims` for each run.
   A review row without per-run recall and false-claim values is not counted
   (fix for F1).
+- Superseded in part by FR-16 from revision 5: the counted-pass rule in
+  this bullet extends to provisional passes.
 - `tokens` is always `{input, output, cache_read, cache_write}`, mapped from
   `usage` (`input`, `output`, `cacheRead`, `cacheWrite`).
 - An uncomputable value is `null`, never 0.
@@ -372,6 +379,8 @@ The spec fixes each one before its own review.
 
 ### FR-4 — Real-work rows
 
+- Superseded in part by FR-15 from revision 4: the source rule and the
+  run-check filter rule in this section.
 - The `real_work` source depends on the run_check database (below).
   When the database is absent, the exporter reads the committed
   `docs/assets/data/real-work.json` analysis output as its `real_work`
@@ -545,6 +554,8 @@ The spec fixes each one before its own review.
 - Exit codes: 0 means a new revision was written; 3 means no content change,
   nothing written, reason on stdout; 2 means a usage error, a bad input, a
   failed read, or a dirty tree; 1 means an internal error.
+- Superseded in part by FR-15 from revision 4: this interface gains
+  `--outcomes-db` / `BENCH_EVIDENCE_OUTCOMES_DB`.
 - Plans 1.3 and 1.4 run the exporter against fixture dirs only (NFR-2).
 
 ### FR-13 — Revision 2: run date and run effort from run records
@@ -709,6 +720,289 @@ The spec fixes each one before its own review.
   elsewhere in `harness/tests/meta/evidence-file.test.ts` that assert
   `unrecorded` for real-work rows or for silent batch runs must change
   under this requirement too.
+- **No model, no network.** Part A still runs no model and makes no
+  network call.
+
+### FR-15 — Revision 4: no stale rows, real-work rows from decided runs
+
+- **Authority.** PM message 2026-12-07 23:45 ICT adds two steps. Step 1
+  reads: "Real work, first, no run cost. Your evidence file has real-work
+  rows only for build and acceptance. Read
+  `~/.local/state/ra-quota/outcomes.sqlite` read only: it holds decided
+  runs of red, review-a, review-b, review-c, spec-review, adversarial,
+  record, and small, each with its route and its result. Add one
+  real-work row for each model, effort (the variant of the route) and
+  role type that has 10 or more decided runs." Step 2 reads: "Then role
+  types review and record. Every batch row there has counted: false and
+  no date (25 and 28 rows). If the runs exist and are valid, count them
+  with their dates and say why they were not counted. If they are not
+  valid, write what a valid run needs." Step 3 follows later. This
+  requirement covers step 1 only.
+- **Defect D1 (stale twins).** Revision 3 holds 49 stale twin rows. The
+  exporter carries a previous-revision row forward as a separate row
+  when its identity differs. Each twin pair holds one new `default` row
+  and one old revision-2 `unrecorded` counted row. The pairs cover 33
+  `build` batch rows and 16 `tests` batch rows. One further pair covers
+  one `acceptance` real-work row. Cause: `harness/export-evidence.py`
+  lines 1539-1544 append every previous row whose identity tuple is
+  absent live. The identity tuple at lines 574-585 holds the effort.
+  The effort changed from `unrecorded` to `default`. The old tuple then
+  counts as absent. The carry loop pins the stale rows. Withdrawn marks
+  stick by function `withdrawn_run_ids` at lines 588-602 and call sites
+  at lines 707, 783 and 843. F1 at line 121 above forbids this carry:
+  "The exporter never carries a stale counted score forward over a
+  malformed input."
+- **Defect D2 (real-work rows carried).** All 35 real-work rows in
+  revision 3 equal the revision-2 rows. All 35 rows hold effort
+  `unrecorded`. Cause: with the live run-check database present, the
+  exporter reads the outcome export input. `build_document` at lines
+  1520-1525 selects `filtered_real_work`. That function at lines
+  1369-1388 keeps only rows with an integer `run_id`. No live input file
+  exists. The live outcome rows hold no integer `run_id`. The exporter
+  excluded 362 rows. The filtered sums then hold no producer or checker
+  entry. `real_work_rows` builds no row. The carry loop at lines
+  1539-1544 supplies all 35 previous rows. The FR-14 effort rule never
+  ran on live data.
+- **No row carry-forward.** The exporter copies no previous-revision row
+  into a new revision. Every row comes from a current source entry. Only
+  two things carry forward from the previous file. First, withdrawn run
+  marks carry forward by `run_id`. Second, stored identity values
+  (`canonical_id`, `family`) carry forward per FR-2. No score, count,
+  date, effort or counted value carries forward.
+- **Withdrawn marks.** A withdrawn mark matches by `run_id` inside the
+  same model key, role type, area and suite id. The effort takes no part
+  in the match. A mark from revision 2 therefore binds a revision-4 row
+  with a new effort. The run keeps state `withdrawn`. It leaves `n`,
+  `worst` and `median` per FR-3.
+- **Vanished source.** A row survives a vanished source in one case
+  only. The suite entry still exists. All its runs hold state
+  `withdrawn`. The exporter rebuilds the row from the suite entry. The
+  row takes `counted: false`. The reason reads `all runs withdrawn`.
+  When the source entry itself vanishes, no row survives. The coverage
+  rule of FR-5 then gives a no-evidence row for each routed model.
+- **Superseded row.** A superseded row disappears in full. A superseded
+  row shares model key, role type, area and suite id with a current row.
+  It holds a different effort. Both rows derive from the same source
+  entry. The exporter emits the current row only.
+- **Real-work source.** The new-row source is
+  `~/.local/state/ra-quota/outcomes.sqlite`. The exporter opens it read
+  only. It uses a sqlite3 URI with `mode=ro`. It uses the Python 3
+  standard library only. The seam is `--outcomes-db` with env
+  `BENCH_EVIDENCE_OUTCOMES_DB`. The default path is the live database
+  above. Tests create a fixture database in a temp folder. Tests never
+  read the live file.
+- **Columns.** Table `runs` holds `id`, `started_at`, `role`, `route`,
+  `result`, `ended_at`, `plan`, `directory`, `session_id`, `task_tag`
+  and `notes`. The exporter reads `id`, `started_at`, `role`, `route`
+  and `result` only. It publishes counts, dates and cleaned route
+  strings only. No other column reaches the evidence file. The leak
+  check stays clean over the candidate file.
+- **Decided run.** A decided run holds result `pass` or `fail`. Results
+  `error`, `timeout`, `abandoned` and `no_verdict` take no count. A
+  `NULL` result takes no count.
+- **Route cleaning.** The exporter takes the text before the first
+  whitespace in `route`. It then derives key and effort per FR-2. FR-2
+  strips the provider prefix. It lower-cases the model part. The effort
+  is the text after `#`. A route with no `#` gives effort `default`.
+  FR-14 replaces the FR-2 `unrecorded` fallback for these rows. It
+  removes `[1m]` per FR-2. A key may hold a slash. Nested provider
+  routes keep the slash in the key.
+- **Excluded route shapes.** The exporter excludes a route with no `/`.
+  It excludes a route with an empty provider part. It excludes a route
+  with an empty model part. It excludes the literal route `x/y`. Live
+  counts on 2026-12-07 (all runs / decided runs): `unknown` 1074 / 1040;
+  `PM override 2026-12-02 20:50, GLM (...)` 2 / 2, first token `PM`;
+  bare `muse-spark-1.3-contributor` 2 / 2; bare `claude-sonnet-5-5`
+  1 / 1; `x/y` 4 / 0. Empty provider or model shapes occur 0 times.
+  Tokens with trailing punctuation (`.`, `;`, `,`) keep the punctuation
+  in the derived effort. Live decided counts for such tokens stay below
+  10 per group. They form no row at revision 4.
+- **Excluded tally.** The exporter prints excluded decided runs to
+  stderr. It never writes the tally into the evidence file. The tally
+  counts decided runs by first exclusion reason: route shape, left pick,
+  ran-on differs, role with no row. Undecided runs take no tally line.
+- **Left-pick rule.** The card at line 79 of
+  `pm_orch_20261206.bench-card.md` reads: "Sum into a `real_work` row
+  only the runs with `state = 'checked'` and `left_pick = 0`." The
+  `run_check` table in `~/.local/state/ra-quota/cost/cost-order.sqlite`
+  holds 106 recent rows live. It holds 87 `checked` rows with
+  `left_pick = 0`. It holds 3 rows with `left_pick = 1`. The remaining
+  rows hold states `unknown` and `no messages`. Revision 4 excludes a
+  run only when `run_check` holds a row for its `id` and the row proves
+  a left pick. A row proves a left pick when `left_pick = 1`. It proves
+  a left pick when `ran_on` is non-null and the cleaned `ran_on` differs
+  from the cleaned `route`. The exporter keeps each run with no
+  `run_check` row. It keeps each run with `left_pick = 0` and null
+  `ran_on`. Live effect on 2026-12-07: one decided run takes exclusion
+  (run 8824, `left_pick = 1`, result `pass`). Zero kept runs show a
+  differing `ran_on`.
+- **Left-pick conflict.** The card sentence conflicts with the rule
+  above. The card sentence alone excludes each run with no `checked`
+  row. That reading drops the unchecked majority of decided runs. It
+  drops decided passes with state `unknown` live (runs 8813, 8821-8823).
+  The rule above keeps those runs. The PM must confirm this narrower
+  reading. Until the PM confirms, the Green report flags the conflict.
+- **`real_work_filter` key (revision 4 meaning).** The exporter writes
+  `"real_work_filter": "cost-order/run_check/1"` when it consulted the
+  `run_check` database. The value then means: left-pick exclusions
+  applied where `run_check` holds proof. Runs with no `run_check` row
+  stayed in the sums. The key takes no other meaning at revision 4. In
+  revisions 2 and 3 the key meant strict `checked` plus
+  `left_pick = 0` sums. The live revision-2 and revision-3 rows came
+  from the carry loop. The key overstated those sums. A missing
+  `run_check` database means no exclusion and no key. A database that
+  lacks the table or a column is a failed read per FR-4: exit 2.
+- **Role-type mapping (new rows).** `red` maps to `tests`. `review-a`,
+  `review-b`, `review-c`, `spec-review` and `adversarial` map to
+  `review`. `record` and `small` map to `record`. `green` and `coder`
+  map to `build`. `acceptance`, `phase-acceptance` and
+  `final-acceptance` map to `acceptance`. `strategy` maps to `strategy`.
+  `vision-review` gets no row. Each run counts under its own source role
+  only. The exporter sums nothing across role types.
+- **Build and acceptance rows stay merged.** The PM asked for added rows
+  for tests, review and record work. The existing `real-work.json` rows
+  for `build` and `acceptance` stay. They get the FR-14 effort rule at
+  revision 4. One in-set effort gives that effort. Mixed efforts give
+  `unrecorded` with `counted: false` and reason `routes of mixed
+  effort`. One outside-set variant gives `unrecorded` with
+  `counted: false` and reason `route variant outside effort value set`.
+  No aggregate copies into several rows. Aggregates sum across no
+  effort.
+- **Build and acceptance option (not taken).** The outcome database
+  holds per-run routes for `build` and `acceptance` too. A later
+  revision could split those role types per effort. Such a split could
+  publish pass and fail counts per effort. This amendment does not split
+  them. The PM may order the split later.
+- **New row.** One new row covers one model key, one effort and one
+  role type. The group holds 10 or more decided runs. The row holds:
+  `model` (`key`, `canonical_id`, `family`), `effort`, `role_type`,
+  `area` `real_work`, `suite` null, `evidence_date`, `routes`,
+  `counted`, `not_counted_reason`, `window` (`from`, `to`), `decided`,
+  `pass`, `fail`, `pass_rate`, `roles`, `tokens` null and
+  `tokens_note`. `evidence_date` is the UTC date part of the newest
+  `started_at` in the group. `window.from` is the oldest decided run
+  date. `window.to` is the newest decided run date. `routes` holds the
+  cleaned route strings, sorted, with duplicates removed. `decided`
+  counts pass plus fail. `pass_rate` is `pass` over `decided`, rounded
+  to 4 decimals. `roles` holds the sorted source roles in the group.
+  `tokens_note` reads `outcome database holds no token counts`.
+  `canonical_id` and `family` come from the catalog when one is given.
+  They hold stored values per FR-2 otherwise, else null.
+- **Small groups.** A group with fewer than 10 decided runs gets no row.
+  It gets no `counted: false` row. A routed model with no row of a role
+  type keeps the FR-5 no-evidence handling.
+- **Outside-set effort.** An effort outside `high`, `medium`, `low`,
+  `xhigh` and `default` still gets a row at 10 or more decided runs.
+  The row effort holds the variant text. Examples: `max`, `none`,
+  `thinking`. The row takes `counted: false`. The reason reads
+  `variant outside effort set`. Decided counts stay on the row. The
+  exporter merges no efforts. Live decided counts on 2026-12-07: `max`
+  reaches 10 in three new-row groups. `thinking` reaches 10 in one
+  new-row group. `none` reaches 0 decided runs live.
+- **Revision.** The revision rises by 1 to 4. No batch row changes
+  except D1 removals. The 49 stale twin rows disappear. Real-work rows
+  rebuild in full. No batch score, token count or count threshold
+  changes.
+- **Acceptance facts.** The Green report states facts per role type for
+  the new rows. It states counted rows. It states rows with a real
+  effort (`high`, `medium`, `low`, `xhigh`). It states rows with
+  `default`. It states rows with a date. It states outside-set rows.
+  It also states the stderr tally by exclusion reason. It states the
+  existing `build` and `acceptance` row counts under FR-14.
+- **Seam addition.** FR-12 gains `--outcomes-db` and
+  `BENCH_EVIDENCE_OUTCOMES_DB`. An explicit flag beats the env seam. The
+  env seam beats the default path. The existing `--outcomes-input` seam
+  keeps its directory meaning for the FR-4 path. The new-row builder
+  reads no outcome input directory.
+- **No model, no network.** Part A still runs no model and makes no
+  network call.
+
+### FR-16 — Revision 5: review rows count provisional passes
+
+- **Authority.** This requirement covers step 2 of the PM message of
+  2026-12-07 23:45 ICT (quoted in FR-15). FR-16 also covers the `record`
+  part of step 2.
+- **Verified review facts.** `docs/assets/data/review.json` holds set
+  `mg-2026-11a` with 8 routes and 19 passes. Six routes hold state
+  `complete` with 3 passes each. Five of those routes hold provisional
+  passes only (15 passes). One route holds 1 complete pass and 2
+  provisional passes (`opencode-go/hy4-flash-free#high`). Each of the 18
+  passes on the six routes carries a date. Each carries
+  `blocker_recall`. Each carries `false_claims`, including value 0. Two
+  routes hold state `incomplete`: `opencode-go/deepseek-v4.1-flash` with
+  1 provisional pass, and `opencode-go/mimo-v2.6-flash` with 0 passes.
+  Revision 3 counts none of the six routes. Each fails with reason
+  `fewer than 5 complete passes`.
+- **Site rule.** `harness/model-guide/guide.ts` line 94 sets
+  `TRACK_A_PASSES = 3`. Lines 260-266 qualify a route with state
+  `complete`. A provisional pass counts toward the threshold (spec D13).
+  Lines 264-265 state the rule in a comment. The site ranks each
+  complete route with 3 passes.
+- **Exporter rule before revision 5.** `review_rows` in
+  `harness/export-evidence.py` at lines 816-817 counts complete passes
+  only. Line 38 sets `MIN_COUNT = 5`. Line 859 rejects each route below
+  5 complete passes. Five routes hold 0 complete passes. One route
+  holds 1 complete pass. Each route fails the floor.
+- **Why note.** The six rows stayed uncounted for two reasons. First,
+  the exporter excluded provisional passes. Second, the floor held 5
+  complete passes. The site rule counts provisional passes at floor 3.
+  The six routes meet the site rule. Revision 5 aligns the batch rule
+  with the site rule.
+- **Counted pass.** A pass counts when its state is `complete` or
+  `provisional`. A counted pass must carry `blocker_recall`. A counted
+  pass must carry `false_claims`. Value 0 counts as carried. A null or
+  missing value fails the row per FR-1. Other pass states take no count.
+- **Floor.** The review floor is `REVIEW_MIN_COUNT = 3` counted passes.
+  The exporter names the constant `REVIEW_MIN_COUNT`. Real-work rows
+  keep `MIN_COUNT = 5`. Batch rows of other suites keep FR-2.
+- **Route state.** The route entry must hold state `complete`. Each
+  other route state gives `counted: false`.
+- **Row fields.** `evidence_date` is the newest counted pass date.
+  `n` counts counted passes. `worst` and `median` cover counted passes.
+  The `runs` list holds one run per counted pass. Each run holds
+  `run_id`, `date`, `score`, `state`, `tokens`, `blocker_recall`,
+  `false_claims` and `pass_state`. `pass_state` holds the source pass
+  state (`complete` or `provisional`). Run `state` keeps the FR-3
+  values. Withdrawn stickiness per FR-15 still applies by `run_id`.
+- **Reasons stay.** A non-complete route keeps reason
+  `route state is not complete`. A route below the floor takes reason
+  `fewer than 3 counted passes`. A missing-field pass keeps the FR-2
+  missing-field texts. Pass numbers in reasons keep the source `pass`
+  value.
+- **Record batch rows: no suite.** Revision 3 holds 28 `record` batch
+  rows. Each row takes `counted: false` with reason `no evidence` and
+  no date. No record batch suite exists in the repo. Checks on
+  2026-12-07: `SUITE_IDS` in `harness/export-evidence.py` line 28 lists
+  build, bugfix, tests, change, review and docs-and-ops only. The test
+  suite list in `harness/tests/meta/evidence-file.test.ts` line 377
+  lists the same six suites. The `harness/` suite folders hold `bugfix`,
+  `change` and `docs-and-ops` only. A grep of `harness/` for a record
+  suite finds day-record code only, no task set, fixture or grader. No
+  source file holds record run states or dates for the exporter.
+- **Valid record run.** A valid record run needs each item below. A
+  record task set with fixtures and a grader. One scored run per pass.
+  At least 3 passes per route. Run states and dates in a source file
+  the exporter reads. A suite id and revision for the suite table. No
+  such suite exists. This amendment creates none. The 28 rows stay
+  `counted: false` at revision 5.
+- **Record reason text.** The rows keep reason `no evidence` unless the
+  gate tests allow the text `no record suite`. Green changes the text
+  only when each pin still holds with the new text. Green otherwise
+  keeps `no evidence` and reports the choice. Green weakens no pin.
+- **Review routes with no passes.** Revision 3 holds 21 review batch
+  rows with no passes (`no evidence`, no date). Each such route needs
+  3 passes of the review set. The set id is `mg-2026-11a` in
+  `review.json`. Each pass runs through
+  `harness/model-guide/review-run.sh` with scores. Each pass carries
+  `blocker_recall` and `false_claims`. The reason text stays
+  `no evidence` at revision 5.
+- **Revision.** The revision rises by 1 to 5. No batch row changes
+  except review rows under this requirement and the record reason text
+  rule above. No real-work row changes at revision 5. No score rule
+  changes for other suites.
+- **Acceptance facts.** The Green report states counted rows and dated
+  rows per role type. It reports `review` and `record` separately. It
+  states pass-state counts for review runs (`complete`, `provisional`).
 - **No model, no network.** Part A still runs no model and makes no
   network call.
 

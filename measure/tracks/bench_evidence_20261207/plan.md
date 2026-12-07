@@ -337,10 +337,93 @@ of Phase 1b.
   0. FR-14 counts: 4 variant effort, 49 default, 219 unrecorded, 134
   dated rows (99 batch), 0 real-work mixed-effort counted:false.
 
+## Phase 1d: Evidence file revision 4 (card amendment, 2026-12-07 23:45)
+
+Revision 4 adds the FR-15 rules. It publishes before the reviews
+of Phase 1b.
+
+- [ ] 1.24 Red: Extend `harness/tests/meta/evidence-file.test.ts` with
+  the FR-15 cases and fixture outcome and run-check databases. The
+  cases cover: a previous row with a changed effort takes no copy
+  (no stale twin); withdrawn marks carry by `run_id` across an effort
+  change; a vanished source entry takes no row; an all-withdrawn suite
+  entry rebuilds as `counted: false`; real-work rows rebuild from the
+  fixture outcomes database with no carry-over; route cleaning takes
+  the first token and derives key and effort per FR-15; excluded
+  shapes (`unknown`, `x/y`, no-slash tokens) count in the stderr tally
+  only; the left-pick rule keeps runs with no `run_check` row and
+  excludes `left_pick = 1` and differing `ran_on` runs; a group needs
+  10 decided runs; an outside-set effort takes `counted: false` with
+  reason `variant outside effort set`; build and acceptance rows keep
+  the FR-14 merged shape; `vision-review` takes no row; no
+  `plan`, `directory`, `session_id`, `task_tag`, `notes` or `ended_at`
+  text reaches the file; revision 4 over a previous revision 3 file.
+  Tests use fixture databases only, never the live files. Owner role:
+  mid-red.
+- [ ] 1.25 Red: Run the gate test file (stays `[~]` until Green starts)
+  through `heavy-run.sh`, one file at a time. Save the logs under
+  `measure/runs/bench_evidence_20261207/`. Record the exit code and
+  the failing case names in this task. Owner role: mid-red.
+- [ ] 1.26 Green: Implement FR-15 in `harness/export-evidence.py`.
+  Publish revision 4 from a clean detached worktree of the Green base
+  with an explicit `--bench-commit`, `--runs-dir` at the real runs
+  folder and `--outcomes-db` at the real `outcomes.sqlite`
+  (`~/.local/state/ra-quota/outcomes.sqlite`). Run the leak check
+  (`harness/model-guide/leak-check.ts`) over the candidate. Commit
+  the exporter and the revision-4 file in one commit on local `main`.
+  Do not push. Owner role: jr-green.
+- [ ] 1.27 Green: Run the gate commands from the Test commands section
+  through `heavy-run.sh`. Save the logs under
+  `measure/runs/bench_evidence_20261207/`. Record the exit codes in
+  this task. Record the FR-15 acceptance facts per role type
+  (counted rows, real-effort rows, `default` rows, dated rows,
+  outside-set rows), the stderr excluded tally by reason, and the
+  existing build and acceptance counts from the committed file.
+  Owner role: jr-green.
+
+## Phase 1e: Evidence file revision 5 (card amendment, 2026-12-07 23:45)
+
+Revision 5 adds the FR-16 rules. It publishes before the reviews
+of Phase 1b.
+
+- [ ] 1.28 Red: Extend `harness/tests/meta/evidence-file.test.ts` with
+  the FR-16 cases and fixtures. The cases cover: a provisional pass
+  counts with `blocker_recall` and `false_claims`; value 0 counts as
+  carried; a route needs state `complete`; the floor is 3 counted
+  passes (`REVIEW_MIN_COUNT`); `evidence_date` is the newest counted
+  pass date; each run carries `pass_state`; a missing recall or
+  false-claims value fails the row; the incomplete routes stay
+  uncounted; record batch rows stay `counted: false` (reason text per
+  the FR-16 allow-rule); revision 5 over a previous revision 4 file.
+  Owner role: mid-red.
+- [ ] 1.29 Red: Run the gate test file (stays `[~]` until Green starts)
+  through `heavy-run.sh`, one file at a time. Save the logs under
+  `measure/runs/bench_evidence_20261207/`. Record the exit code and
+  the failing case names in this task. Owner role: mid-red.
+- [ ] 1.30 Green: Implement FR-16 in `harness/export-evidence.py`.
+  Publish revision 5 from a clean detached worktree of the Green base
+  with an explicit `--bench-commit`, `--runs-dir` at the real runs
+  folder and `--outcomes-db` at the real `outcomes.sqlite`
+  (`~/.local/state/ra-quota/outcomes.sqlite`). Run the leak check
+  (`harness/model-guide/leak-check.ts`) over the candidate. Commit
+  the exporter and the revision-5 file in one commit on local `main`.
+  Do not push. Owner role: jr-green.
+- [ ] 1.31 Green: Run the gate commands from the Test commands section
+  through `heavy-run.sh`. Save the logs under
+  `measure/runs/bench_evidence_20261207/`. Record the exit codes in
+  this task. Record the FR-16 acceptance facts from the committed
+  file (counted and dated rows for `review` and `record`, pass-state
+  counts). Owner role: jr-green.
+
+## Phase 1f: Evidence file revision 6 (tests repeats): planned, spec after steps 1 and 2
+
+- [b] 1.32 Write FR-17 after revision 5 publishes: batch path per
+  role-list model, arms, run plan (deferred:orchestrator).
+
 ## Phase 1b: Part A reviews, acceptance and publication (Part A, due 2026-12-09)
 
-Tasks 1.10 to 1.14 bind to the HEAD after task 1.23, not to 9255df7,
-and task 1.7p pushes revision 3.
+Tasks 1.10 to 1.14 bind to the HEAD after task 1.31, not to 9255df7,
+and task 1.7p pushes the last revision (revision 5).
 
 - [ ] 1.10 Review A. Check the file shape, row identity, the count rule,
   and the batch rows against spec FR-1 to FR-3. Owner role: review-a.
@@ -357,7 +440,7 @@ and task 1.7p pushes revision 3.
 - [ ] 1.14 Phase acceptance. Check "Phase 1: Evidence file version 1 (Part
   A, due 2026-12-09)" against the spec and the plan. Run the three gate
   commands from the Test commands section. Owner role: phase-acceptance.
-- [ ] 1.7p Publish. Push local `main` with the revision-1
+- [ ] 1.7p Publish. Push local `main` with the revision-5
   `docs/assets/data/evidence.json` after tasks 1.10 to 1.14 pass. Owner:
   orchestrator through a one-off coder session with the PM card as
   authorization. Record the pushed range and `git rev-parse origin/main`.
