@@ -195,7 +195,7 @@ test folders, fixtures, and `measure/`.
 Revision 2 adds the run date and the run effort of FR-13. It publishes
 before the reviews of Phase 1b.
 
-- [~] 1.16 Red: Extend `harness/tests/meta/evidence-file.test.ts` with
+- [x] 1.16 `a2fb7df` Red: Extend `harness/tests/meta/evidence-file.test.ts` with
   the FR-13 cases and fixture `runs/` copies. The cases cover a dated
   run and a run with no session export. They cover a regraded run and
   a withdrawn run. They cover a named effort on all runs and on some
@@ -203,11 +203,24 @@ before the reviews of Phase 1b.
   cases pin that `"default"` and `null` never become an effort. They
   pin that a route-suffix effort stays and that the revision is 2.
   They pin that no network call runs. The cases fail on the current
-  tree. Owner role: mid-red.
-- [~] 1.17 Red: Run the gate test file through `heavy-run.sh`, one
+  tree. Owner role: mid-red. Evidence:
+  a2fb7dfab7ce6dbc33cab77ef0915a14ad2714a8 (test file and fixtures).
+  The cases are EV-100 to EV-111. The fixture folder is
+  `harness/tests/meta/fixtures/evidence/runs/`. The root ignore rule
+  `runs/` covers that folder. The commit adds it by an explicit
+  force-add path. The scratch builder copies the fixture runs and
+  `revisions.ts` into each scratch repo. The seam count label is now
+  13. The fixture JSON count label is now 58.
+- [x] 1.17 `a2fb7df` Red: Run the gate test file through `heavy-run.sh`, one
   file at a time. Save the logs under
   `measure/runs/bench_evidence_20261207/`. Record the exit code and
-  the failing case names in this task. Owner role: mid-red.
+  the failing case names in this task. Owner role: mid-red. Evidence:
+  a2fb7dfab7ce6dbc33cab77ef0915a14ad2714a8. Red exit code: 1. The
+  summary is 12 failed, 58 passed, 70 total. The failing cases are
+  EV-100 to EV-111. Each case fails on a date or effort value. The
+  exporter returns the source decoy date or effort. No case fails on
+  a fixture fault or a syntax fault. Log:
+  measure/runs/bench_evidence_20261207/red-p1a-evidence-file.log.
 - [ ] 1.18 Green: Implement FR-13 in `harness/export-evidence.py`.
   Regenerate `docs/assets/data/evidence.json` as revision 2 from a
   clean detached worktree of the Green base. Use an explicit

@@ -1,0 +1,604 @@
+
+ RUN  v5.1.2 /home/daniebo/Desktop/lending-desk-bench/harness
+
+stdout | tests/meta/evidence-file.test.ts > EV-1 to EV-11 file shape and publication > EV-1 top-level keys are the eight FR-1 keys, with no filter key when unfiltered
+=== EV-1 top-level key set ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-1 to EV-11 file shape and publication > EV-2 schema equals bench-evidence/1
+=== EV-2 schema string ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-1 to EV-11 file shape and publication > EV-3 revision starts at 1, rises by 1 from previous, and rejects bad revisions
+=== EV-3 revision rules ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-1 to EV-11 file shape and publication > EV-4 published_at equals the clock override and parses without one
+=== EV-4 published_at from clock ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-1 to EV-11 file shape and publication > EV-5 bench_commit equals scratch HEAD and the override wins
+=== EV-5 bench_commit rules ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-1 to EV-11 file shape and publication > EV-6 dirty and staged trees exit 2 with no file; clean tree exits 0
+=== EV-6 dirty tree rule ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-1 to EV-11 file shape and publication > EV-7 suites hold six ids with 64-hex hashes; one score edit changes one hash
+=== EV-7 suite hashes ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-1 to EV-11 file shape and publication > EV-8 atomic publication leaves no temp file and keeps previous bytes on failure
+=== EV-8 atomic publication ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-1 to EV-11 file shape and publication > EV-9 exit 0 for a new revision, exit 3 on metadata-only change, exit 2 on usage errors
+=== EV-9 exit codes 0, 3 and 2 ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-1 to EV-11 file shape and publication > EV-10 each BENCH_EVIDENCE seam works alone and a flag beats its seam
+=== EV-10 env seams table ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-1 to EV-11 file shape and publication > EV-11 with HOME at the scratch folder and no routes input exits 2
+=== EV-11 no routed list at default paths ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-20 to EV-26 identity and count rule > EV-20 key derivation table holds for at least eight route strings
+=== EV-20 route key derivation ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-20 to EV-26 identity and count rule > EV-21 two providers with one key and null ids give two rows
+=== EV-21 null canonical collision stays two rows ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-20 to EV-26 identity and count rule > EV-22 one key with two canonical ids gives two rows
+=== EV-22 canonical id separation ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-20 to EV-26 identity and count rule > EV-23 evidence at one effort never counts for another effort
+=== EV-23 effort isolation ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-20 to EV-26 identity and count rule > EV-24 suite to role-type table holds and no row averages two suites
+=== EV-24 suite role mapping ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-20 to EV-26 identity and count rule > EV-25 count rule table per source file with malformed field reasons
+=== EV-25 count rule per source ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-20 to EV-26 identity and count rule > EV-26 evidence_date is a source date, never the clock date
+=== EV-26 evidence dates ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-30 to EV-35 batch rows > EV-30 each run holds run_id, date, score, state and four-class tokens
+=== EV-30 run shape ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-30 to EV-35 batch rows > EV-31 tracks rows give null tokens; a benchmark n=1 row maps usage one to one
+=== EV-31 token mapping and nulls ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-30 to EV-35 batch rows > EV-32 regraded keeps run_id, old revision is withdrawn and leaves n, worst and median
+=== EV-32 run states ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-30 to EV-35 batch rows > EV-33 a malformed source row never carries the previous counted score
+=== EV-33 no stale score carry ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-30 to EV-35 batch rows > EV-34 review rows carry per-run recall and false claims or do not count
+=== EV-34 review per-run values ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-30 to EV-35 batch rows > EV-35 a withdrawn mark in previous.json stays withdrawn
+=== EV-35 withdrawn mark preserved ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-40 to EV-44 real-work rows > EV-40 one merged model gives one unrecorded row with aggregates once
+=== EV-40 merged real-work row and task sum ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-40 to EV-44 real-work rows > EV-41 real-work tokens are null with the stated reason; window and sums follow the source
+=== EV-41 real-work token rule and fields ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-40 to EV-44 real-work rows > EV-42 real_work rows exist only for build, tests, record and acceptance
+=== EV-42 real-work role set ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-40 to EV-44 real-work rows > EV-43a absent run_check database gives no filter key and ignores outcome input
+=== EV-43a filter absent path ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-40 to EV-44 real-work rows > EV-43b only the checked left_pick=0 run enters the sums
+=== EV-43b run_check filter sums ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-40 to EV-44 real-work rows > EV-43c a database without the table or a column exits 2 and publishes nothing
+=== EV-43c incomplete database fails closed ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-40 to EV-44 real-work rows > EV-43d the database opens read-only on a read-only file
+=== EV-43d read-only database open ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-40 to EV-44 real-work rows > EV-43e with the database present the outcome input is the source
+=== EV-43e outcome input differential ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-40 to EV-44 real-work rows > EV-43f database present with missing outcome input exits 2 and publishes nothing
+=== EV-43f missing outcome input fails closed ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-40 to EV-44 real-work rows > EV-43g run-check flag beats seam; missing file is no filter; default path applies
+=== EV-43g run_check seams and default path ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-40 to EV-44 real-work rows > EV-44 real-work counts at five and not at four; a null rate never counts
+=== EV-44 real-work MIN_COUNT boundary ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-50 to EV-53 coverage and read failures > EV-50 coverage grid holds for every routed key and role type
+=== EV-50 coverage grid ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-50 to EV-53 coverage and read failures > EV-51 a routed model with no evidence never takes a sibling score
+=== EV-51 no sibling fill ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-50 to EV-53 coverage and read failures > EV-52 empty routed list keeps previous rows marked no evidence; renamed envelope exits 2
+=== EV-52 empty and renamed routed lists ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-50 to EV-53 coverage and read failures > EV-53 failed catalog reads publish nothing; missing catalog is allowed
+=== EV-53 catalog read failures ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-60 to EV-66 requests > EV-60 requests is an empty list with no request source
+=== EV-60 requests empty by default ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-60 to EV-66 requests > EV-61 answers equal requests by id, seven of seven
+=== EV-61 answer per request ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-60 to EV-66 requests > EV-62 the PM subq request is skipped with the exact provider reason
+=== EV-62 PM request variants A, B and C ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-60 to EV-66 requests > EV-63 the scorable synthetic request is scored on the evidence date
+=== EV-63 scored request date ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-60 to EV-66 requests > EV-64 stale evidence and wrong effort never score a request
+=== EV-64 request date and effort match ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-60 to EV-66 requests > EV-65 unknown key, effort and role type give skipped answers with the rule name
+=== EV-65 unknown request fields ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-60 to EV-66 requests > EV-66 malformed request files fail closed or answer every request
+=== EV-66 malformed requests ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-70 to EV-90 read failures and committed file > EV-70 read-failure matrix per source and failure kind
+=== EV-70 read failure matrix ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-70 to EV-90 read failures and committed file > EV-80 hostile source fields never reach the output
+=== EV-80 hostile row fields filtered ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-70 to EV-90 read failures and committed file > EV-81 leak check passes over the exporter output
+=== EV-81 leak check on output ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-70 to EV-90 read failures and committed file > EV-82 leak check bites on a planted private path (control first)
+=== EV-82 leak check control ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-70 to EV-90 read failures and committed file > EV-90 the committed evidence file matches the shape table
+=== EV-90 committed file shape ===
+
+stdout | tests/meta/evidence-file.test.ts > guards that pass at Red > EV-G1 every fixture parses and the count equals the labeled count
+=== EV-G1 fixture parse and count ===
+
+stdout | tests/meta/evidence-file.test.ts > guards that pass at Red > EV-G2 the coverage helper fails on empty rows
+=== EV-G2 coverage helper on empty rows ===
+
+stdout | tests/meta/evidence-file.test.ts > guards that pass at Red > EV-G3 the key table holds at least the labeled minimum
+=== EV-G3 key table size ===
+
+stdout | tests/meta/evidence-file.test.ts > guards that pass at Red > EV-G4 the scratch builder gives a clean tree
+=== EV-G4 scratch builder clean tree ===
+
+stdout | tests/meta/evidence-file.test.ts > guards that pass at Red > EV-G5 fixture and live evidence hashes are unchanged
+=== EV-G5 no fixture or live writes ===
+
+stdout | tests/meta/evidence-file.test.ts > guards that pass at Red > EV-G6 the EV-90 validator rejects the nine bad copies
+=== EV-G6 validator bad copies ===
+
+stdout | tests/meta/evidence-file.test.ts > guards that pass at Red > EV-G7 the suite does not run as root
+=== EV-G7 not root ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-100 to EV-111 FR-13 run date and run effort > EV-100 a dated run takes the UTC date of info.time.created; row evidence_date is the newest
+=== EV-100 dated run and row date ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-100 to EV-111 FR-13 run date and run effort > EV-101 a run with no session export gets date null and stays in the row
+=== EV-101 no session export gives null date ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-100 to EV-111 FR-13 run date and run effort > EV-102 a regraded run keeps the agent run date from its session export
+=== EV-102 regraded run keeps agent date ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-100 to EV-111 FR-13 run date and run effort > EV-103 a withdrawn run is ignored for row evidence_date and row effort
+=== EV-103 withdrawn run ignored ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-100 to EV-111 FR-13 run date and run effort > EV-104 a named effort on all runs becomes the row effort
+=== EV-104 named effort on all runs ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-100 to EV-111 FR-13 run date and run effort > EV-105 a named effort on some runs only wins; silent runs do not block
+=== EV-105 named effort on some runs ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-100 to EV-111 FR-13 run date and run effort > EV-106 two different named efforts give counted false with mixed run effort
+=== EV-106 mixed run effort ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-100 to EV-111 FR-13 run date and run effort > EV-107 default and null never become an effort
+=== EV-107 silent runs name no effort ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-100 to EV-111 FR-13 run date and run effort > EV-108 the route-suffix effort stays when no run names one
+=== EV-108 route suffix effort kept ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-100 to EV-111 FR-13 run date and run effort > EV-109 revision rises by 1 over a previous revision 1 file to revision 2
+=== EV-109 revision 2 over previous rev1 ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-100 to EV-111 FR-13 run date and run effort > EV-110 BENCH_EVIDENCE_RUNS works and the --runs-dir flag beats the seam
+=== EV-110 runs seam flag and env ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-100 to EV-111 FR-13 run date and run effort > EV-111 the FR-13 run makes no network call (no network import in the exporter)
+=== EV-111 no network import ===
+
+stdout | tests/meta/evidence-file.test.ts
+PASS: EV-1 top-level key set
+PASS: EV-2 schema string
+PASS: EV-3 revision rules
+PASS: EV-4 published_at from clock
+PASS: EV-5 bench_commit rules
+PASS: EV-6 dirty tree rule
+PASS: EV-7 suite hashes
+PASS: EV-8 atomic publication
+PASS: EV-9 exit codes 0, 3 and 2
+PASS: EV-10 env seams table
+PASS: EV-11 no routed list at default paths
+PASS: EV-20 route key derivation
+PASS: EV-21 null canonical collision stays two rows
+PASS: EV-22 canonical id separation
+PASS: EV-23 effort isolation
+PASS: EV-24 suite role mapping
+PASS: EV-25 count rule per source
+PASS: EV-26 evidence dates
+PASS: EV-30 run shape
+PASS: EV-31 token mapping and nulls
+PASS: EV-32 run states
+PASS: EV-33 no stale score carry
+PASS: EV-34 review per-run values
+PASS: EV-35 withdrawn mark preserved
+PASS: EV-40 merged real-work row and task sum
+PASS: EV-41 real-work token rule and fields
+PASS: EV-42 real-work role set
+PASS: EV-43a filter absent path
+PASS: EV-43b run_check filter sums
+PASS: EV-43c incomplete database fails closed
+PASS: EV-43d read-only database open
+PASS: EV-43e outcome input differential
+PASS: EV-43f missing outcome input fails closed
+PASS: EV-43g run_check seams and default path
+PASS: EV-44 real-work MIN_COUNT boundary
+PASS: EV-50 coverage grid
+PASS: EV-51 no sibling fill
+PASS: EV-52 empty and renamed routed lists
+PASS: EV-53 catalog read failures
+PASS: EV-60 requests empty by default
+PASS: EV-61 answer per request
+PASS: EV-62 PM request variants A, B and C
+PASS: EV-63 scored request date
+PASS: EV-64 request date and effort match
+PASS: EV-65 unknown request fields
+PASS: EV-66 malformed requests
+PASS: EV-70 read failure matrix
+PASS: EV-80 hostile row fields filtered
+PASS: EV-81 leak check on output
+PASS: EV-82 leak check control
+PASS: EV-90 committed file shape
+PASS: EV-G1 fixture parse and count
+PASS: EV-G2 coverage helper on empty rows
+PASS: EV-G3 key table size
+PASS: EV-G4 scratch builder clean tree
+PASS: EV-G5 no fixture or live writes
+PASS: EV-G6 validator bad copies
+PASS: EV-G7 not root
+FAIL: EV-100 dated run and row date: expected '2026-12-01' to be '2026-12-05' // Object.is equality
+FAIL: EV-101 no session export gives null date: expected '2026-12-02' to be null
+FAIL: EV-102 regraded run keeps agent date: expected '2026-12-05' to be '2026-11-30' // Object.is equality
+FAIL: EV-103 withdrawn run ignored: expected '2026-12-02' to be '2026-12-06' // Object.is equality
+FAIL: EV-104 named effort on all runs: expected 'unrecorded' to be 'medium' // Object.is equality
+FAIL: EV-105 named effort on some runs: expected 'unrecorded' to be 'xhigh' // Object.is equality
+FAIL: EV-106 mixed run effort: expected true to be false // Object.is equality
+FAIL: EV-107 silent runs name no effort: expected null to be '2026-12-01' // Object.is equality
+FAIL: EV-108 route suffix effort kept: expected null to be '2026-12-02' // Object.is equality
+FAIL: EV-109 revision 2 over previous rev1: expected '2026-12-01' to be '2026-12-05' // Object.is equality
+FAIL: EV-110 runs seam flag and env: expected '2026-12-01' to be '2026-12-05' // Object.is equality
+FAIL: EV-111 no network import: expected '2026-12-01' to be '2026-12-05' // Object.is equality
+=== Total: 70 checks (PASS=58, FAIL=12) ===
+
+ ❯ tests/meta/evidence-file.test.ts (70 tests | 12 failed) 13319ms
+   ✓ EV-1 to EV-11 file shape and publication (11)
+     ✓ EV-1 top-level keys are the eight FR-1 keys, with no filter key when unfiltered 103ms
+     ✓ EV-2 schema equals bench-evidence/1 104ms
+     ✓ EV-3 revision starts at 1, rises by 1 from previous, and rejects bad revisions 647ms
+     ✓ EV-4 published_at equals the clock override and parses without one 149ms
+     ✓ EV-5 bench_commit equals scratch HEAD and the override wins 163ms
+     ✓ EV-6 dirty and staged trees exit 2 with no file; clean tree exits 0 242ms
+     ✓ EV-7 suites hold six ids with 64-hex hashes; one score edit changes one hash 307ms
+     ✓ EV-8 atomic publication leaves no temp file and keeps previous bytes on failure 171ms
+     ✓ EV-9 exit 0 for a new revision, exit 3 on metadata-only change, exit 2 on usage errors 356ms
+     ✓ EV-10 each BENCH_EVIDENCE seam works alone and a flag beats its seam 966ms
+     ✓ EV-11 with HOME at the scratch folder and no routes input exits 2 162ms
+   ✓ EV-20 to EV-26 identity and count rule (7)
+     ✓ EV-20 key derivation table holds for at least eight route strings 97ms
+     ✓ EV-21 two providers with one key and null ids give two rows 104ms
+     ✓ EV-22 one key with two canonical ids gives two rows 103ms
+     ✓ EV-23 evidence at one effort never counts for another effort 100ms
+     ✓ EV-24 suite to role-type table holds and no row averages two suites 103ms
+     ✓ EV-25 count rule table per source file with malformed field reasons 318ms
+     ✓ EV-26 evidence_date is a source date, never the clock date 107ms
+   ✓ EV-30 to EV-35 batch rows (6)
+     ✓ EV-30 each run holds run_id, date, score, state and four-class tokens 103ms
+     ✓ EV-31 tracks rows give null tokens; a benchmark n=1 row maps usage one to one 105ms
+     ✓ EV-32 regraded keeps run_id, old revision is withdrawn and leaves n, worst and median 95ms
+     ✓ EV-33 a malformed source row never carries the previous counted score 95ms
+     ✓ EV-34 review rows carry per-run recall and false claims or do not count 101ms
+     ✓ EV-35 a withdrawn mark in previous.json stays withdrawn 97ms
+   ✓ EV-40 to EV-44 real-work rows (11)
+     ✓ EV-40 one merged model gives one unrecorded row with aggregates once 98ms
+     ✓ EV-41 real-work tokens are null with the stated reason; window and sums follow the source 99ms
+     ✓ EV-42 real_work rows exist only for build, tests, record and acceptance 100ms
+     ✓ EV-43a absent run_check database gives no filter key and ignores outcome input 167ms
+     ✓ EV-43b only the checked left_pick=0 run enters the sums 384ms
+     ✓ EV-43c a database without the table or a column exits 2 and publishes nothing 716ms
+     ✓ EV-43d the database opens read-only on a read-only file 309ms
+     ✓ EV-43e with the database present the outcome input is the source 413ms
+     ✓ EV-43f database present with missing outcome input exits 2 and publishes nothing 368ms
+     ✓ EV-43g run-check flag beats seam; missing file is no filter; default path applies 647ms
+     ✓ EV-44 real-work counts at five and not at four; a null rate never counts 110ms
+   ✓ EV-50 to EV-53 coverage and read failures (4)
+     ✓ EV-50 coverage grid holds for every routed key and role type 106ms
+     ✓ EV-51 a routed model with no evidence never takes a sibling score 107ms
+     ✓ EV-52 empty routed list keeps previous rows marked no evidence; renamed envelope exits 2 280ms
+     ✓ EV-53 failed catalog reads publish nothing; missing catalog is allowed 359ms
+   ✓ EV-60 to EV-66 requests (7)
+     ✓ EV-60 requests is an empty list with no request source 97ms
+     ✓ EV-61 answers equal requests by id, seven of seven 95ms
+     ✓ EV-62 the PM subq request is skipped with the exact provider reason 216ms
+     ✓ EV-63 the scorable synthetic request is scored on the evidence date 92ms
+     ✓ EV-64 stale evidence and wrong effort never score a request 93ms
+     ✓ EV-65 unknown key, effort and role type give skipped answers with the rule name 98ms
+     ✓ EV-66 malformed request files fail closed or answer every request 330ms
+   ✓ EV-70 to EV-90 read failures and committed file (5)
+     ✓ EV-70 read-failure matrix per source and failure kind 980ms
+     ✓ EV-80 hostile source fields never reach the output 95ms
+     ✓ EV-81 leak check passes over the exporter output 217ms
+     ✓ EV-82 leak check bites on a planted private path (control first) 335ms
+     ✓ EV-90 the committed evidence file matches the shape table 2ms
+   ✓ guards that pass at Red (7)
+     ✓ EV-G1 every fixture parses and the count equals the labeled count 3ms
+     ✓ EV-G2 the coverage helper fails on empty rows 1ms
+     ✓ EV-G3 the key table holds at least the labeled minimum 1ms
+     ✓ EV-G4 the scratch builder gives a clean tree 37ms
+     ✓ EV-G5 fixture and live evidence hashes are unchanged 4ms
+     ✓ EV-G6 the EV-90 validator rejects the nine bad copies 1ms
+     ✓ EV-G7 the suite does not run as root 0ms
+   ❯ EV-100 to EV-111 FR-13 run date and run effort (12)
+     × EV-100 a dated run takes the UTC date of info.time.created; row evidence_date is the newest 108ms
+     × EV-101 a run with no session export gets date null and stays in the row 98ms
+     × EV-102 a regraded run keeps the agent run date from its session export 96ms
+     × EV-103 a withdrawn run is ignored for row evidence_date and row effort 97ms
+     × EV-104 a named effort on all runs becomes the row effort 95ms
+     × EV-105 a named effort on some runs only wins; silent runs do not block 97ms
+     × EV-106 two different named efforts give counted false with mixed run effort 97ms
+     × EV-107 default and null never become an effort 104ms
+     × EV-108 the route-suffix effort stays when no run names one 100ms
+     × EV-109 revision rises by 1 over a previous revision 1 file to revision 2 92ms
+     × EV-110 BENCH_EVIDENCE_RUNS works and the --runs-dir flag beats the seam 96ms
+     × EV-111 the FR-13 run makes no network call (no network import in the exporter) 91ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 12 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/meta/evidence-file.test.ts > EV-100 to EV-111 FR-13 run date and run effort > EV-100 a dated run takes the UTC date of info.time.created; row evidence_date is the newest
+AssertionError: expected '2026-12-01' to be '2026-12-05' // Object.is equality
+
+Expected: "2026-12-05"
+Received: "2026-12-01"
+
+ ❯ tests/meta/evidence-file.test.ts:2093:49
+    2091|       const row = fr13Row(doc, "fr13-date");
+    2092|       // fr13-date-r1 starts 2026-12-05T01:30:00Z, so its UTC date is …
+    2093|       expect(runById(row, "fr13-date-r1").date).toBe("2026-12-05");
+       |                                                 ^
+    2094|       expect(runById(row, "fr13-date-r2").date).toBe("2026-12-03");
+    2095|       expect(row.evidence_date).toBe("2026-12-05");
+ ❯ check tests/meta/evidence-file.test.ts:61:11
+ ❯ tests/meta/evidence-file.test.ts:2086:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/12]⎯
+
+ FAIL  tests/meta/evidence-file.test.ts > EV-100 to EV-111 FR-13 run date and run effort > EV-101 a run with no session export gets date null and stays in the row
+AssertionError: expected '2026-12-02' to be null
+
+- Expected:
+null
+
++ Received:
+"2026-12-02"
+
+ ❯ tests/meta/evidence-file.test.ts:2108:59
+    2106|       const { doc } = runFr13(scratch);
+    2107|       const row = fr13Row(doc, "fr13-nodate");
+    2108|       expect(runById(row, "fr13-nodate-r1").date ?? null).toBeNull();
+       |                                                           ^
+    2109|       expect(runById(row, "fr13-nodate-r2").date ?? null).toBeNull();
+    2110|       expect(row.evidence_date ?? null).toBeNull();
+ ❯ check tests/meta/evidence-file.test.ts:61:11
+ ❯ tests/meta/evidence-file.test.ts:2102:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/12]⎯
+
+ FAIL  tests/meta/evidence-file.test.ts > EV-100 to EV-111 FR-13 run date and run effort > EV-102 a regraded run keeps the agent run date from its session export
+AssertionError: expected '2026-12-05' to be '2026-11-30' // Object.is equality
+
+Expected: "2026-11-30"
+Received: "2026-12-05"
+
+ ❯ tests/meta/evidence-file.test.ts:2126:24
+    2124|       const run = runById(row, "fr13-regrade-r1");
+    2125|       expect(run.state).toBe("regraded");
+    2126|       expect(run.date).toBe("2026-11-30");
+       |                        ^
+    2127|       expect(row.evidence_date).toBe("2026-11-30");
+    2128|     });
+ ❯ check tests/meta/evidence-file.test.ts:61:11
+ ❯ tests/meta/evidence-file.test.ts:2118:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/12]⎯
+
+ FAIL  tests/meta/evidence-file.test.ts > EV-100 to EV-111 FR-13 run date and run effort > EV-103 a withdrawn run is ignored for row evidence_date and row effort
+AssertionError: expected '2026-12-02' to be '2026-12-06' // Object.is equality
+
+Expected: "2026-12-06"
+Received: "2026-12-02"
+
+ ❯ tests/meta/evidence-file.test.ts:2143:27
+    2141|       const oldRun = runById(gamma, "g-run-old");
+    2142|       expect(oldRun.state).toBe("withdrawn");
+    2143|       expect(oldRun.date).toBe("2026-12-06");
+       |                           ^
+    2144|       expect(runById(gamma, "g-run-new").date).toBe("2026-12-02");
+    2145|       expect(gamma.evidence_date).toBe("2026-12-02");
+ ❯ check tests/meta/evidence-file.test.ts:61:11
+ ❯ tests/meta/evidence-file.test.ts:2133:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/12]⎯
+
+ FAIL  tests/meta/evidence-file.test.ts > EV-100 to EV-111 FR-13 run date and run effort > EV-104 a named effort on all runs becomes the row effort
+AssertionError: expected 'unrecorded' to be 'medium' // Object.is equality
+
+Expected: "medium"
+Received: "unrecorded"
+
+ ❯ tests/meta/evidence-file.test.ts:2169:26
+    2167|       const { doc } = runFr13(scratch);
+    2168|       const row = fr13Row(doc, "fr13-effortall");
+    2169|       expect(row.effort).toBe("medium");
+       |                          ^
+    2170|       expect(row.counted).toBe(true);
+    2171|       expect(runById(row, "fr13-effortall-r1").date).toBe("2026-12-02"…
+ ❯ check tests/meta/evidence-file.test.ts:61:11
+ ❯ tests/meta/evidence-file.test.ts:2163:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/12]⎯
+
+ FAIL  tests/meta/evidence-file.test.ts > EV-100 to EV-111 FR-13 run date and run effort > EV-105 a named effort on some runs only wins; silent runs do not block
+AssertionError: expected 'unrecorded' to be 'xhigh' // Object.is equality
+
+Expected: "xhigh"
+Received: "unrecorded"
+
+ ❯ tests/meta/evidence-file.test.ts:2185:26
+    2183|       const { doc } = runFr13(scratch);
+    2184|       const row = fr13Row(doc, "fr13-effortsome");
+    2185|       expect(row.effort).toBe("xhigh");
+       |                          ^
+    2186|       expect(row.counted).toBe(true);
+    2187|       expect(runById(row, "fr13-effortsome-r1").date).toBe("2026-12-03…
+ ❯ check tests/meta/evidence-file.test.ts:61:11
+ ❯ tests/meta/evidence-file.test.ts:2179:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/12]⎯
+
+ FAIL  tests/meta/evidence-file.test.ts > EV-100 to EV-111 FR-13 run date and run effort > EV-106 two different named efforts give counted false with mixed run effort
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ tests/meta/evidence-file.test.ts:2200:27
+    2198|       const { doc } = runFr13(scratch);
+    2199|       const row = fr13Row(doc, "fr13-mixed");
+    2200|       expect(row.counted).toBe(false);
+       |                           ^
+    2201|       expect(rowReason(row)).toBe("mixed run effort");
+    2202|       expect(runById(row, "fr13-mixed-r1").date).toBe("2026-12-02");
+ ❯ check tests/meta/evidence-file.test.ts:61:11
+ ❯ tests/meta/evidence-file.test.ts:2194:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/12]⎯
+
+ FAIL  tests/meta/evidence-file.test.ts > EV-100 to EV-111 FR-13 run date and run effort > EV-107 default and null never become an effort
+AssertionError: expected null to be '2026-12-01' // Object.is equality
+
+- Expected:
+"2026-12-01"
+
++ Received:
+null
+
+ ❯ tests/meta/evidence-file.test.ts:2218:51
+    2216|       expect(row.effort).not.toBe("default");
+    2217|       expect(row.counted).toBe(true);
+    2218|       expect(runById(row, "fr13-silent-r1").date).toBe("2026-12-01");
+       |                                                   ^
+    2219|       expect(row.evidence_date).toBe("2026-12-01");
+    2220|     });
+ ❯ check tests/meta/evidence-file.test.ts:61:11
+ ❯ tests/meta/evidence-file.test.ts:2209:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/12]⎯
+
+ FAIL  tests/meta/evidence-file.test.ts > EV-100 to EV-111 FR-13 run date and run effort > EV-108 the route-suffix effort stays when no run names one
+AssertionError: expected null to be '2026-12-02' // Object.is equality
+
+- Expected:
+"2026-12-02"
+
++ Received:
+null
+
+ ❯ tests/meta/evidence-file.test.ts:2233:33
+    2231|       expect(row.effort).toBe("high");
+    2232|       expect(row.counted).toBe(true);
+    2233|       expect(row.evidence_date).toBe("2026-12-02");
+       |                                 ^
+    2234|     });
+    2235|   });
+ ❯ check tests/meta/evidence-file.test.ts:61:11
+ ❯ tests/meta/evidence-file.test.ts:2225:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/12]⎯
+
+ FAIL  tests/meta/evidence-file.test.ts > EV-100 to EV-111 FR-13 run date and run effort > EV-109 revision rises by 1 over a previous revision 1 file to revision 2
+AssertionError: expected '2026-12-01' to be '2026-12-05' // Object.is equality
+
+Expected: "2026-12-05"
+Received: "2026-12-01"
+
+ ❯ tests/meta/evidence-file.test.ts:2246:49
+    2244|       expect(doc.revision).toBe(2);
+    2245|       const row = fr13Row(doc, "fr13-date");
+    2246|       expect(runById(row, "fr13-date-r1").date).toBe("2026-12-05");
+       |                                                 ^
+    2247|       expect(row.evidence_date).toBe("2026-12-05");
+    2248|     });
+ ❯ check tests/meta/evidence-file.test.ts:61:11
+ ❯ tests/meta/evidence-file.test.ts:2239:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/12]⎯
+
+ FAIL  tests/meta/evidence-file.test.ts > EV-100 to EV-111 FR-13 run date and run effort > EV-110 BENCH_EVIDENCE_RUNS works and the --runs-dir flag beats the seam
+AssertionError: expected '2026-12-01' to be '2026-12-05' // Object.is equality
+
+Expected: "2026-12-05"
+Received: "2026-12-01"
+
+ ❯ tests/meta/evidence-file.test.ts:2257:78
+    2255|       const envScratch = fr13Scratch([entry]);
+    2256|       const envRun = runFr13(envScratch, [], "evidence-fr13-env.json");
+    2257|       expect(runById(fr13Row(envRun.doc, "fr13-date"), "fr13-date-r1")…
+       |                                                                              ^
+    2258|
+    2259|       const flagScratch = fr13Scratch([entry]);
+ ❯ check tests/meta/evidence-file.test.ts:61:11
+ ❯ tests/meta/evidence-file.test.ts:2253:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/12]⎯
+
+ FAIL  tests/meta/evidence-file.test.ts > EV-100 to EV-111 FR-13 run date and run effort > EV-111 the FR-13 run makes no network call (no network import in the exporter)
+AssertionError: expected '2026-12-01' to be '2026-12-05' // Object.is equality
+
+Expected: "2026-12-05"
+Received: "2026-12-01"
+
+ ❯ tests/meta/evidence-file.test.ts:2282:71
+    2280|       ]);
+    2281|       const { doc } = runFr13(scratch, [], "evidence-fr13-nonet.json");
+    2282|       expect(runById(fr13Row(doc, "fr13-date"), "fr13-date-r1").date).…
+       |                                                                       ^
+    2283|       if (!existsSync(EXPORTER)) throw new Error("EV-111 exporter sour…
+    2284|       const source = readFileSync(EXPORTER, "utf8");
+ ❯ check tests/meta/evidence-file.test.ts:61:11
+ ❯ tests/meta/evidence-file.test.ts:2277:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/12]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  12 failed | 58 passed (70)
+   Start at  19:24:02
+   Duration  13.53s (tests 99%, transform 1%)
+
+JSON report written to /tmp/opencode/red-p1a-evidence.json
