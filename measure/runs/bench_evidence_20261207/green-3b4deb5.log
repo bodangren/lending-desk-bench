@@ -1,0 +1,70 @@
+Jr Green resume log for bench_evidence_20261207 Phase 1 (Part A).
+This resume follows the blocked log green-24b9786.log, which stays as
+history. No coder was delegated. All work below is my own.
+
+Immutable SHAs.
+phase_base_sha: 3cbbe5a0f8d5600ec99c8687f32a5aeb9d252fee (the strategy commit).
+role_base_sha: 3b4deb575a0e0a28e4a363e2b3cdd43b10529ebc (HEAD at resume start).
+Red commit b0c0aaa is inside phase_base_sha..HEAD. The Mid Red retry
+3b4deb5 fixed EV-24 and returned task 1.6 to [~]. The uncommitted draft
+harness/export-evidence.py was untouched (sha256 matched the handoff
+value 1a1849bf72f5b83ced95eaf0896d3ac6878fbdb8b00bd7761830a4fdb4f70cff).
+I re-read the committed Red test at HEAD before relying on it. The
+fixed EV-24 asserts no alpha-1 docs-and-ops row and that each
+docs-and-ops row is gamma-3 with role type build. My exporter already
+produces exactly that. No other pinned reading contradicts the spec.
+
+Green command (single-file form, heavy-run.sh, TMPDIR=/tmp/pg-green):
+- green-5 (draft at the retry HEAD, before task 1.7): exit 1, 57
+  passed with 1 failed (EV-90 only, which needs the real file).
+  Log green-5.console, report green-5.json.
+- green-6 (after the task 1.7 commit): exit 0, 58 passed.
+  Log green-6.console, report green-6.json.
+
+Task 1.7 real publication.
+Preconditions: the run_check database is absent, the request file is
+absent, live routes hold 29 entries. The shared checkout held another
+session's uncommitted edit (harness/go-catalog.ts, untouched), so the
+export ran in a clean detached worktree of 3b4deb5 per strategy rule
+T2, with --bench-commit
+3b4deb575a0e0a28e4a363e2b3cdd43b10529ebc (the recorded value). Exit 0.
+Result: revision 1, schema bench-evidence/1, 223 rows, requests [],
+ratings [], no real_work_filter key, 8 top-level keys. Leak check over
+the candidate (throwaway repo form, as update.sh invokes it) exited 0.
+Then the PUBLISH_ALLOW edit (one added line, allowlist only), then one
+commit on local main, not pushed:
+2c4237cf7b76011727d56bedb20053fa2ff4374d fix(bench_evidence) with the
+exporter, the PUBLISH_ALLOW change and docs/assets/data/evidence.json.
+The closeout blob check on that commit exited 0.
+
+Task 1.8: diff 3b4deb5..2c4237c on harness/tests/ is empty. No test
+file was edited.
+
+Task 1.9 gates (each through heavy-run.sh, one at a time):
+- Green command exit 0 (green-6.console, green-6.json).
+- Strategy Phase 1 lint form exit 0 (lint-2.console). The
+  watch-catalog.py half does not apply at Phase 1 end; the strategy
+  and the resume brief allow this skip.
+- Closeout blob check on 2c4237c exit 0.
+The aggregate gates G-META-1, G-META-2 and the schedule compare run at
+phase acceptance per strategy section 3.4, not in this role.
+
+Plan evidence: tasks 1.6, 1.7, 1.8 and 1.9 are [x] with the commit SHAs
+on their lines. The next task 1.10 belongs to review-a.
+
+MEASURE_AGENT_RESULT
+role: jr-green
+status: done
+track: bench_evidence_20261207
+phase: Phase 1: Evidence file version 1 (Part A, due 2026-12-09)
+phase_base_sha: 3cbbe5a0f8d5600ec99c8687f32a5aeb9d252fee
+role_base_sha: 3b4deb575a0e0a28e4a363e2b3cdd43b10529ebc
+resulting_head: the plan-evidence commit that carries this file (pasted whole in the chat handoff)
+commits: 2c4237cf7b76011727d56bedb20053fa2ff4374d fix(bench_evidence) exporter plus PUBLISH_ALLOW plus revision-1 evidence file; plan-evidence measure(bench_evidence) commit follows in the handoff
+tests_run: Green command exit 0, 58 passed (green-6.console, green-6.json); Phase 1 lint form exit 0 (lint-2.console); closeout blob check on 2c4237c exit 0; pre-publication run exit 1 with EV-90 only (green-5.console, green-5.json)
+files_changed: harness/export-evidence.py (new); harness/cron-daily.sh (PUBLISH_ALLOW plus evidence.json); docs/assets/data/evidence.json (new, revision 1); measure/tracks/bench_evidence_20261207/plan.md (1.6 to 1.9 [x]); measure/runs/bench_evidence_20261207/ (green-5.console/json, green-6.console/json, lint-2.console, this log)
+plan_updates: tasks 1.6, 1.7, 1.8, 1.9 marked [x] with evidence SHAs 2c4237c and 3b4deb5
+known_failures: none; the EV-24 contradiction is resolved by Mid Red retry 3b4deb5
+handoff: Phase 1 Green is complete. Implementation commit 2c4237c holds the exporter, the PUBLISH_ALLOW entry and revision-1 evidence.json (223 rows, requests [], ratings [], no filter key, bench_commit 3b4deb5). All Red cases pass at the Green HEAD with no test edits. Review roles (1.10 to 1.13) can proceed. Note for acceptance: aggregates G-META-1, G-META-2 and the schedule compare still need their runs per strategy 3.4.
+dispositions: none
+END_MEASURE_AGENT_RESULT

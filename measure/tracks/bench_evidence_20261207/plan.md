@@ -140,7 +140,7 @@ test folders, fixtures, and `measure/`.
   a time. Save the logs at `measure/runs/bench_evidence_20261207/`. Record
   the exit code and the failing case names in this task. Owner role:
   mid-red. Evidence: b0c0aaae8c22b11d1b063838d0e2656b4ed22398. Red exit code: 1. Failing families: EV-1 to EV-11, EV-20 to EV-26, EV-30 to EV-35, EV-40 to EV-44 (EV-43a to EV-43g), EV-50 to EV-53, EV-60 to EV-66, EV-70, EV-80, EV-81, EV-82, EV-90. Log: measure/runs/bench_evidence_20261207/red-evidence-file.log. Green rerun at 24b9786: 51 failed | 7 passed (guards EV-G1 to EV-G7 pass), log measure/runs/bench_evidence_20261207/green-red-rerun.json.
-- [~] 1.6 Green: Write `harness/export-evidence.py` (Python 3 standard
+- [x] 1.6 Green: Write `harness/export-evidence.py` (Python 3 standard
   library only) with the FR-12 interface (flags, env seams, `--clock`,
   `--bench-commit`, exit codes 0/1/2/3). It reads
   `docs/assets/data/benchmark.json`, `docs/assets/data/tracks.json`,
@@ -155,28 +155,40 @@ test folders, fixtures, and `measure/`.
   v1, so the key stays absent).
   With no run_check database it reads no outcome export and no `ra-outcomes-*.json` file in the repository (the `real_work` rows come from the committed `real-work.json`); with the database present it reads the outcome export input FR-4 names (fixture copies only in tests, never a live file) through `--outcomes-input` / `BENCH_EVIDENCE_OUTCOMES`; it makes no network call in either case. It writes to
   a temp name and renames (FR-1). Part A runs no model and makes no network
-  call. Owner role: jr-green. Blocked: `deferred:mid-red`. One committed
-  Red sub-assertion is unsatisfiable from the committed fixtures under
-  FR-2 (EV-24 line 887 wants an alpha-1 docs-and-ops batch row; the
-  fixture docs-and-ops suite holds only gamma-3; see role log
-  measure/runs/bench_evidence_20261207/green-24b9786.log). The exporter
-  draft sits uncommitted at harness/export-evidence.py for the resume.
-- [ ] 1.7 Green: Add `docs/assets/data/evidence.json` to `PUBLISH_ALLOW`
+  call. Owner role: jr-green. Mid Red retry 3b4deb5 fixed EV-24 (no
+  alpha-1 docs-and-ops row; docs-and-ops rows are gamma-3 build).
+  Evidence: 2c4237cf7b76011727d56bedb20053fa2ff4374d (exporter,
+  PUBLISH_ALLOW entry, revision-1 evidence file in one commit).
+- [x] 1.7 Green: Add `docs/assets/data/evidence.json` to `PUBLISH_ALLOW`
   in `harness/cron-daily.sh`, and run the leak check
   (`harness/model-guide/leak-check.ts`) over the candidate before
   publication. Generate `docs/assets/data/evidence.json` revision 1 on
   local `main` with `ratings: []` and `"requests": []` (no
   `real_work_filter` key). Commit the exporter with its output in ONE
   commit on local `main`, NOT pushed. The push of `main` is task 1.7p
-  in Phase 1b. Owner role: jr-green.
-- [ ] 1.8 Green: Confirm the committed Red tests at the Green HEAD. Green
+  in Phase 1b. Owner role: jr-green. Evidence:
+  2c4237cf7b76011727d56bedb20053fa2ff4374d. Export ran in a clean
+  worktree of 3b4deb5 with --bench-commit
+  3b4deb575a0e0a28e4a363e2b3cdd43b10529ebc (recorded value; the shared
+  checkout held another session's uncommitted edit, so the run used
+  strategy rule T2). Leak check over the candidate exited 0. Blob
+  check on the commit (requests [], ratings [], revision 1, 8 keys, no
+  filter) exited 0.
+- [x] 1.8 Green: Confirm the committed Red tests at the Green HEAD. Green
   edits no test file. If a committed Red test contradicts the spec, Green
   stops and returns a blocked result whose handoff asks for a Mid Red retry.
-  Owner role: jr-green.
-- [ ] 1.9 Green: Run the gates. Run the three gate commands from the Test
+  Owner role: jr-green. Evidence: diff 3b4deb5..2c4237c on
+  harness/tests/ is empty; 2c4237cf7b76011727d56bedb20053fa2ff4374d.
+- [x] 1.9 Green: Run the gates. Run the three gate commands from the Test
   commands section through `heavy-run.sh`. Save the logs at
   `measure/runs/bench_evidence_20261207/`. Record the exit codes and the
-  summary lines in this task. Owner role: jr-green.
+  summary lines in this task. Owner role: jr-green. Evidence:
+  2c4237cf7b76011727d56bedb20053fa2ff4374d. Green command exit 0
+  (log green-6.console, report green-6.json). Phase 1 lint form exit 0
+  (log lint-2.console; watch-catalog.py half skipped per the strategy,
+  recorded here). Blob check exit 0. The aggregate gates G-META-1,
+  G-META-2 and the schedule compare belong to phase acceptance per the
+  strategy section 3.4 (they run after Green against the Green HEAD).
 ## Phase 1b: Part A reviews, acceptance and publication (Part A, due 2026-12-09)
 
 - [ ] 1.10 Review A. Check the file shape, row identity, the count rule,
