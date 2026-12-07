@@ -1,0 +1,149 @@
+Jr Green role log for bench_evidence_20261207 Phase 1 (Part A).
+Role model family: muse. Red model family: tinsel. The families differ.
+No coder was delegated. All implementation work below is my own.
+
+Immutable SHAs.
+phase_base_sha: 3cbbe5a0f8d5600ec99c8687f32a5aeb9d252fee (the strategy commit).
+role_base_sha: 24b97865dff94ed8683e760368b7bbec18cfe5a9 (HEAD at role start).
+Red commit b0c0aaa is inside phase_base_sha..HEAD (merge-base check passed).
+A plan-marker commit b6ef9bc landed after the role start. It flips task
+1.5 to [x] and starts task 1.6. The tree state at start held only
+untracked paths (.opencode/, harness/harness/, harness/wt.txt) and other
+sessions' uncommitted edits. I touched none of them.
+
+Red rerun (before any edit).
+Command: the GREEN_TEST_COMMAND single-file form, through heavy-run.sh
+with TMPDIR=/tmp/pg-green and RESULT_FILE=/tmp/be-green/red-rerun.json.
+Vitest summary: 51 failed, 7 passed (58). The 7 passes are the guards
+EV-G1 to EV-G7. This matches the Red log. The report copy sits at
+measure/runs/bench_evidence_20261207/green-red-rerun.json (committed in
+b6ef9bc). The heavy-run exit was not captured cleanly on this run (the
+output was piped). Later runs capture exits without a pipe.
+
+Implementation.
+New file: harness/export-evidence.py (Python 3 standard library only; no
+network module is imported). It is an uncommitted draft. It was not
+committed because the gate does not pass (see the block below).
+Behavior map (each item is pinned by the named committed Red cases):
+- FR-12 interface: --out plus --previous, --clock, --bench-commit,
+  --benchmark, --tracks, --review, --real-work, --routes, --catalog,
+  --requests, --run-check, --outcomes-input. Twelve BENCH_EVIDENCE_*
+  seams (no REVIEW seam, per gap G1). An explicit flag beats its seam,
+  which beats the default. Exit codes 0/1/2/3 (EV-9, EV-10).
+- Dirty tree: any non-?? git status line is exit 2 (EV-6). Untracked
+  files stay unpinned per accepted risk F12.
+- bench_commit defaults to git rev-parse HEAD; --bench-commit overrides
+  it with a 40-hex check (EV-5). --clock defaults to current UTC and is
+  validated as ISO-8601 (EV-4).
+- Revision: previous revision plus 1, else 1 (EV-3). A present --out
+  file acts as previous when --previous is omitted (gap G6). Bad
+  previous revisions exit 2; a missing previous file means revision 1.
+- Exit 3: the new document equals the previous document ignoring
+  published_at, bench_commit and revision. Then nothing is written and
+  the reason goes to stdout (EV-9, including the EV-3 controls that
+  rerun identical inputs and expect exit 0 with a rewrite).
+- Atomic write: temp file in the out directory plus os.replace. A
+  failed read keeps the old bytes (EV-8, EV-70).
+- Failed reads exit 2 and name the source without the script path:
+  missing file, bad JSON, or renamed envelope for benchmark, tracks,
+  review, real-work, routes, requests, catalog, run_check, outcomes
+  (EV-11, EV-52, EV-53, EV-66, EV-70). A missing catalog file is
+  allowed (EV-53). A missing run_check database means no filter and no
+  key (EV-43a, EV-43g).
+- Identity: FR-2 route derivation; catalog join on the route without
+  note and variant; family from the catalog, else the stored previous
+  value, else harness/model-guide/routes.json; withdrawn run marks stay
+  sticky from the previous file; unmatched previous rows are carried,
+  never deleted (EV-21, EV-22, EV-32, EV-35, EV-52, EV-53, gaps G2, G8).
+- Count rules per source file with named defect reasons; review rows
+  need state complete, at least MIN_COUNT complete passes, and every
+  counted pass carries blocker_recall and false_claims (gap G7);
+  regrade keeps run_id; old revisions withdraw and leave n, worst and
+  median recomputed; malformed rows never carry stale scores
+  (EV-23 to EV-26, EV-30 to EV-35).
+- Real-work rows: one merged row per producer model with effort
+  unrecorded; first_round_accepted is rate times accepted and
+  rework_rounds is mean_rework times tasks (gap G4); tokens null with
+  the stated four-class note; gate_runs may be fractional in shape;
+  producer roles map red to tests and green/coder to build; checker
+  rows exist only for acceptance and record; strategy takes no row
+  (EV-40 to EV-42, EV-44, gap G9).
+- run_check filter: read-only sqlite URI with mode=ro; only state
+  checked with left_pick 0 enters the sums; non-integer run_id rows are
+  excluded with a stdout note; the filtered rows run through the
+  unchanged real-work.ts via tsx in a temp dir with a computed manifest;
+  success writes real_work_filter cost-order/run_check/1; an incomplete
+  database or a missing outcome input exits 2 with nothing published
+  (EV-43a to EV-43g).
+- Coverage: one row or more per routed key and role type, else one
+  counted:false no-evidence row in the FR-2 shape; no sibling fill; an
+  empty routed list forces every row to counted:false no evidence
+  (EV-50 to EV-52).
+- Requests: [] until the file exists; one answer per id with scored,
+  scheduled or skipped; scored needs a newer counted row for the exact
+  model, effort and role; the PM subq requests skip with no batch path
+  for this provider (variants A and B) or unknown model key (variant
+  C); malformed files exit 2 (EV-60 to EV-66, gap G5).
+
+Gate runs (each through heavy-run.sh, TMPDIR=/tmp/pg-green, one at a
+time; consoles and reports are committed under measure/runs/):
+- green-1: Green command, exit 1. Result 53 passed, 5 failed.
+  Failures: EV-24, EV-32, EV-3, EV-52, EV-90. The first four were
+  implementation bugs (exit-3 target, previous-row carry, row order).
+  EV-90 needs the task 1.7 real file.
+- green-2: broken intermediate edit (IndentationError). No signal.
+- green-3: Green command, exit 1. Result 56 passed, 2 failed
+  (EV-24 line 887 and EV-90). Log green-3.console plus green-3.json.
+- green-4: Green command after the family-source fallback, exit 1.
+  Result 56 passed, 2 failed (same two). Log green-4.console plus
+  green-4.json.
+- lint-1: the strategy Phase 1 lint form through heavy-run.sh
+  (Python half over tests/meta/fixtures/evidence plus
+  export-evidence.py, then bash -n on cron-daily.sh and
+  model-guide/review-set.sh path review-run.sh), exit 0.
+  Log lint-1.console. The watch-catalog.py half does not apply at
+  Phase 1 end (the file does not exist yet); the brief allows this
+  skip and this log records it.
+
+Why this role stops blocked.
+EV-24 line 887 requires an alpha-1 batch build row whose suite is
+docs-and-ops. I enumerated the FR-2 construction over the committed
+fixtures: alpha-1 reaches suites build, bugfix and tests only; the
+docs-and-ops fixture suite holds exactly one model, gamma-3. No
+spec-compliant exporter can emit the required row. Emitting one would
+invent evidence and break FR-2 (separate rows per suite id) and FR-5
+(no gap is filled). The test pin contradicts the spec rules on the
+committed inputs. I edited no test and no fixture. The remaining
+failure EV-90 is not a contradiction: it needs the task 1.7 real
+publication, which waits behind this block.
+
+Not done because of the block: tasks 1.7 (PUBLISH_ALLOW edit, leak
+check, real revision-1 export, implementation commit), 1.8 and 1.9.
+The bench_commit rule for the real run stands ready: pass --bench-commit
+with the full git rev-parse HEAD value at export time and record it in
+the plan line. The dirty-tree rule stays unwidened.
+
+Resume notes for the next Green (after the Mid Red retry).
+The exporter draft is at harness/export-evidence.py (uncommitted).
+Rerun the single-file Green command; expect 57 of 58 with EV-90 still
+open until task 1.7. Then do task 1.7 in this order: check git status
+(minus ?? lines) is clean, export with explicit --bench-commit, run
+the leak check over the candidate, edit PUBLISH_ALLOW, commit the three
+paths in one fix(bench_evidence) commit, then the plan-evidence commit.
+
+MEASURE_AGENT_RESULT
+role: jr-green
+status: blocked
+track: bench_evidence_20261207
+phase: Phase 1: Evidence file version 1 (Part A, due 2026-12-09)
+phase_base_sha: 3cbbe5a0f8d5600ec99c8687f32a5aeb9d252fee
+role_base_sha: 24b97865dff94ed8683e760368b7bbec18cfe5a9
+resulting_head: the log commit that carries this file (pasted whole in the chat handoff)
+commits: b6ef9bcc350814f69e580240affa0c565ea8119f measure(bench_evidence) plan marker at Green start; no implementation commit (blocked)
+tests_run: Green command (single-file form) exit 1: 56 passed, 2 failed (EV-24:887 contradiction, EV-90 needs task 1.7); Phase 1 lint form exit 0; logs measure/runs/bench_evidence_20261207/green-4.console, green-4.json, lint-1.console
+files_changed: harness/export-evidence.py (new, uncommitted draft); measure/tracks/bench_evidence_20261207/plan.md (1.5 [x], 1.6 [b]); measure/runs/bench_evidence_20261207/ (green-red-rerun.json, green-3.console/json, green-4.console/json, lint-1.console, this log)
+plan_updates: task 1.5 [x] with Red evidence b0c0aaa; task 1.6 [b] deferred:mid-red with the EV-24:887 contradiction and the resume pointer
+known_failures: EV-24 line 887 (contradiction, needs Mid Red retry); EV-90 (needs the task 1.7 real publication, downstream of the block)
+handoff: Mid Red retry needed. Question: how should EV-24 line 887 be satisfiable? Option A (recommended, smallest blast radius): change the line to expect the gamma-3 docs-and-ops row (the only docs-and-ops input in the committed fixtures) instead of an alpha-1 docs-and-ops row. Option B: change fixture tracks.json docs-and-ops to an alpha-1 entry and re-verify the suite-hash and coverage cases. Either way Green resumes from the uncommitted harness/export-evidence.py draft and reruns the single-file Green command.
+dispositions: none
+END_MEASURE_AGENT_RESULT

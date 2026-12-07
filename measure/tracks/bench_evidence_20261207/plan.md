@@ -140,8 +140,7 @@ test folders, fixtures, and `measure/`.
   a time. Save the logs at `measure/runs/bench_evidence_20261207/`. Record
   the exit code and the failing case names in this task. Owner role:
   mid-red. Evidence: b0c0aaae8c22b11d1b063838d0e2656b4ed22398. Red exit code: 1. Failing families: EV-1 to EV-11, EV-20 to EV-26, EV-30 to EV-35, EV-40 to EV-44 (EV-43a to EV-43g), EV-50 to EV-53, EV-60 to EV-66, EV-70, EV-80, EV-81, EV-82, EV-90. Log: measure/runs/bench_evidence_20261207/red-evidence-file.log. Green rerun at 24b9786: 51 failed | 7 passed (guards EV-G1 to EV-G7 pass), log measure/runs/bench_evidence_20261207/green-red-rerun.json.
-- [~] 1.6 Green: Write `harness/export-evidence.py` (Python 3 standard
-- [ ] 1.6 Green: Write `harness/export-evidence.py` (Python 3 standard
+- [b] 1.6 Green: Write `harness/export-evidence.py` (Python 3 standard
   library only) with the FR-12 interface (flags, env seams, `--clock`,
   `--bench-commit`, exit codes 0/1/2/3). It reads
   `docs/assets/data/benchmark.json`, `docs/assets/data/tracks.json`,
@@ -156,7 +155,12 @@ test folders, fixtures, and `measure/`.
   v1, so the key stays absent).
   With no run_check database it reads no outcome export and no `ra-outcomes-*.json` file in the repository (the `real_work` rows come from the committed `real-work.json`); with the database present it reads the outcome export input FR-4 names (fixture copies only in tests, never a live file) through `--outcomes-input` / `BENCH_EVIDENCE_OUTCOMES`; it makes no network call in either case. It writes to
   a temp name and renames (FR-1). Part A runs no model and makes no network
-  call. Owner role: jr-green.
+  call. Owner role: jr-green. Blocked: `deferred:mid-red`. One committed
+  Red sub-assertion is unsatisfiable from the committed fixtures under
+  FR-2 (EV-24 line 887 wants an alpha-1 docs-and-ops batch row; the
+  fixture docs-and-ops suite holds only gamma-3; see role log
+  measure/runs/bench_evidence_20261207/green-24b9786.log). The exporter
+  draft sits uncommitted at harness/export-evidence.py for the resume.
 - [ ] 1.7 Green: Add `docs/assets/data/evidence.json` to `PUBLISH_ALLOW`
   in `harness/cron-daily.sh`, and run the leak check
   (`harness/model-guide/leak-check.ts`) over the candidate before

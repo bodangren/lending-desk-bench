@@ -1,0 +1,357 @@
+
+ RUN  v5.1.2 /home/daniebo/Desktop/lending-desk-bench/harness
+
+stdout | tests/meta/evidence-file.test.ts > EV-1 to EV-11 file shape and publication > EV-1 top-level keys are the eight FR-1 keys, with no filter key when unfiltered
+=== EV-1 top-level key set ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-1 to EV-11 file shape and publication > EV-2 schema equals bench-evidence/1
+=== EV-2 schema string ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-1 to EV-11 file shape and publication > EV-3 revision starts at 1, rises by 1 from previous, and rejects bad revisions
+=== EV-3 revision rules ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-1 to EV-11 file shape and publication > EV-4 published_at equals the clock override and parses without one
+=== EV-4 published_at from clock ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-1 to EV-11 file shape and publication > EV-5 bench_commit equals scratch HEAD and the override wins
+=== EV-5 bench_commit rules ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-1 to EV-11 file shape and publication > EV-6 dirty and staged trees exit 2 with no file; clean tree exits 0
+=== EV-6 dirty tree rule ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-1 to EV-11 file shape and publication > EV-7 suites hold six ids with 64-hex hashes; one score edit changes one hash
+=== EV-7 suite hashes ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-1 to EV-11 file shape and publication > EV-8 atomic publication leaves no temp file and keeps previous bytes on failure
+=== EV-8 atomic publication ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-1 to EV-11 file shape and publication > EV-9 exit 0 for a new revision, exit 3 on metadata-only change, exit 2 on usage errors
+=== EV-9 exit codes 0, 3 and 2 ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-1 to EV-11 file shape and publication > EV-10 each BENCH_EVIDENCE seam works alone and a flag beats its seam
+=== EV-10 env seams table ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-1 to EV-11 file shape and publication > EV-11 with HOME at the scratch folder and no routes input exits 2
+=== EV-11 no routed list at default paths ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-20 to EV-26 identity and count rule > EV-20 key derivation table holds for at least eight route strings
+=== EV-20 route key derivation ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-20 to EV-26 identity and count rule > EV-21 two providers with one key and null ids give two rows
+=== EV-21 null canonical collision stays two rows ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-20 to EV-26 identity and count rule > EV-22 one key with two canonical ids gives two rows
+=== EV-22 canonical id separation ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-20 to EV-26 identity and count rule > EV-23 evidence at one effort never counts for another effort
+=== EV-23 effort isolation ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-20 to EV-26 identity and count rule > EV-24 suite to role-type table holds and no row averages two suites
+=== EV-24 suite role mapping ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-20 to EV-26 identity and count rule > EV-25 count rule table per source file with malformed field reasons
+=== EV-25 count rule per source ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-20 to EV-26 identity and count rule > EV-26 evidence_date is a source date, never the clock date
+=== EV-26 evidence dates ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-30 to EV-35 batch rows > EV-30 each run holds run_id, date, score, state and four-class tokens
+=== EV-30 run shape ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-30 to EV-35 batch rows > EV-31 tracks rows give null tokens; a benchmark n=1 row maps usage one to one
+=== EV-31 token mapping and nulls ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-30 to EV-35 batch rows > EV-32 regraded keeps run_id, old revision is withdrawn and leaves n, worst and median
+=== EV-32 run states ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-30 to EV-35 batch rows > EV-33 a malformed source row never carries the previous counted score
+=== EV-33 no stale score carry ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-30 to EV-35 batch rows > EV-34 review rows carry per-run recall and false claims or do not count
+=== EV-34 review per-run values ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-30 to EV-35 batch rows > EV-35 a withdrawn mark in previous.json stays withdrawn
+=== EV-35 withdrawn mark preserved ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-40 to EV-44 real-work rows > EV-40 one merged model gives one unrecorded row with aggregates once
+=== EV-40 merged real-work row and task sum ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-40 to EV-44 real-work rows > EV-41 real-work tokens are null with the stated reason; window and sums follow the source
+=== EV-41 real-work token rule and fields ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-40 to EV-44 real-work rows > EV-42 real_work rows exist only for build, tests, record and acceptance
+=== EV-42 real-work role set ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-40 to EV-44 real-work rows > EV-43a absent run_check database gives no filter key and ignores outcome input
+=== EV-43a filter absent path ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-40 to EV-44 real-work rows > EV-43b only the checked left_pick=0 run enters the sums
+=== EV-43b run_check filter sums ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-40 to EV-44 real-work rows > EV-43c a database without the table or a column exits 2 and publishes nothing
+=== EV-43c incomplete database fails closed ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-40 to EV-44 real-work rows > EV-43d the database opens read-only on a read-only file
+=== EV-43d read-only database open ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-40 to EV-44 real-work rows > EV-43e with the database present the outcome input is the source
+=== EV-43e outcome input differential ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-40 to EV-44 real-work rows > EV-43f database present with missing outcome input exits 2 and publishes nothing
+=== EV-43f missing outcome input fails closed ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-40 to EV-44 real-work rows > EV-43g run-check flag beats seam; missing file is no filter; default path applies
+=== EV-43g run_check seams and default path ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-40 to EV-44 real-work rows > EV-44 real-work counts at five and not at four; a null rate never counts
+=== EV-44 real-work MIN_COUNT boundary ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-50 to EV-53 coverage and read failures > EV-50 coverage grid holds for every routed key and role type
+=== EV-50 coverage grid ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-50 to EV-53 coverage and read failures > EV-51 a routed model with no evidence never takes a sibling score
+=== EV-51 no sibling fill ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-50 to EV-53 coverage and read failures > EV-52 empty routed list keeps previous rows marked no evidence; renamed envelope exits 2
+=== EV-52 empty and renamed routed lists ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-50 to EV-53 coverage and read failures > EV-53 failed catalog reads publish nothing; missing catalog is allowed
+=== EV-53 catalog read failures ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-60 to EV-66 requests > EV-60 requests is an empty list with no request source
+=== EV-60 requests empty by default ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-60 to EV-66 requests > EV-61 answers equal requests by id, seven of seven
+=== EV-61 answer per request ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-60 to EV-66 requests > EV-62 the PM subq request is skipped with the exact provider reason
+=== EV-62 PM request variants A, B and C ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-60 to EV-66 requests > EV-63 the scorable synthetic request is scored on the evidence date
+=== EV-63 scored request date ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-60 to EV-66 requests > EV-64 stale evidence and wrong effort never score a request
+=== EV-64 request date and effort match ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-60 to EV-66 requests > EV-65 unknown key, effort and role type give skipped answers with the rule name
+=== EV-65 unknown request fields ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-60 to EV-66 requests > EV-66 malformed request files fail closed or answer every request
+=== EV-66 malformed requests ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-70 to EV-90 read failures and committed file > EV-70 read-failure matrix per source and failure kind
+=== EV-70 read failure matrix ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-70 to EV-90 read failures and committed file > EV-80 hostile source fields never reach the output
+=== EV-80 hostile row fields filtered ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-70 to EV-90 read failures and committed file > EV-81 leak check passes over the exporter output
+=== EV-81 leak check on output ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-70 to EV-90 read failures and committed file > EV-82 leak check bites on a planted private path (control first)
+=== EV-82 leak check control ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-70 to EV-90 read failures and committed file > EV-90 the committed evidence file matches the shape table
+=== EV-90 committed file shape ===
+
+stdout | tests/meta/evidence-file.test.ts > guards that pass at Red > EV-G1 every fixture parses and the count equals the labeled count
+=== EV-G1 fixture parse and count ===
+
+stdout | tests/meta/evidence-file.test.ts > guards that pass at Red > EV-G2 the coverage helper fails on empty rows
+=== EV-G2 coverage helper on empty rows ===
+
+stdout | tests/meta/evidence-file.test.ts > guards that pass at Red > EV-G3 the key table holds at least the labeled minimum
+=== EV-G3 key table size ===
+
+stdout | tests/meta/evidence-file.test.ts > guards that pass at Red > EV-G4 the scratch builder gives a clean tree
+=== EV-G4 scratch builder clean tree ===
+
+stdout | tests/meta/evidence-file.test.ts > guards that pass at Red > EV-G5 fixture and live evidence hashes are unchanged
+=== EV-G5 no fixture or live writes ===
+
+stdout | tests/meta/evidence-file.test.ts > guards that pass at Red > EV-G6 the EV-90 validator rejects the nine bad copies
+=== EV-G6 validator bad copies ===
+
+stdout | tests/meta/evidence-file.test.ts > guards that pass at Red > EV-G7 the suite does not run as root
+=== EV-G7 not root ===
+
+stdout | tests/meta/evidence-file.test.ts
+PASS: EV-1 top-level key set
+PASS: EV-2 schema string
+PASS: EV-3 revision rules
+PASS: EV-4 published_at from clock
+PASS: EV-5 bench_commit rules
+PASS: EV-6 dirty tree rule
+PASS: EV-7 suite hashes
+PASS: EV-8 atomic publication
+PASS: EV-9 exit codes 0, 3 and 2
+PASS: EV-10 env seams table
+PASS: EV-11 no routed list at default paths
+PASS: EV-20 route key derivation
+PASS: EV-21 null canonical collision stays two rows
+PASS: EV-22 canonical id separation
+PASS: EV-23 effort isolation
+FAIL: EV-24 suite role mapping: expected false to be true // Object.is equality
+PASS: EV-25 count rule per source
+PASS: EV-26 evidence dates
+PASS: EV-30 run shape
+PASS: EV-31 token mapping and nulls
+PASS: EV-32 run states
+PASS: EV-33 no stale score carry
+PASS: EV-34 review per-run values
+PASS: EV-35 withdrawn mark preserved
+PASS: EV-40 merged real-work row and task sum
+PASS: EV-41 real-work token rule and fields
+PASS: EV-42 real-work role set
+PASS: EV-43a filter absent path
+PASS: EV-43b run_check filter sums
+PASS: EV-43c incomplete database fails closed
+PASS: EV-43d read-only database open
+PASS: EV-43e outcome input differential
+PASS: EV-43f missing outcome input fails closed
+PASS: EV-43g run_check seams and default path
+PASS: EV-44 real-work MIN_COUNT boundary
+PASS: EV-50 coverage grid
+PASS: EV-51 no sibling fill
+PASS: EV-52 empty and renamed routed lists
+PASS: EV-53 catalog read failures
+PASS: EV-60 requests empty by default
+PASS: EV-61 answer per request
+PASS: EV-62 PM request variants A, B and C
+PASS: EV-63 scored request date
+PASS: EV-64 request date and effort match
+PASS: EV-65 unknown request fields
+PASS: EV-66 malformed requests
+PASS: EV-70 read failure matrix
+PASS: EV-80 hostile row fields filtered
+PASS: EV-81 leak check on output
+PASS: EV-82 leak check control
+FAIL: EV-90 committed file shape: EV-90 docs/assets/data/evidence.json must exist (Green task 1.7): expected false to be true // Object.is equality
+PASS: EV-G1 fixture parse and count
+PASS: EV-G2 coverage helper on empty rows
+PASS: EV-G3 key table size
+PASS: EV-G4 scratch builder clean tree
+PASS: EV-G5 no fixture or live writes
+PASS: EV-G6 validator bad copies
+PASS: EV-G7 not root
+=== Total: 58 checks (PASS=56, FAIL=2) ===
+
+ ❯ tests/meta/evidence-file.test.ts (58 tests | 2 failed) 11195ms
+   ✓ EV-1 to EV-11 file shape and publication (11)
+     ✓ EV-1 top-level keys are the eight FR-1 keys, with no filter key when unfiltered 98ms
+     ✓ EV-2 schema equals bench-evidence/1 95ms
+     ✓ EV-3 revision starts at 1, rises by 1 from previous, and rejects bad revisions 636ms
+     ✓ EV-4 published_at equals the clock override and parses without one 170ms
+     ✓ EV-5 bench_commit equals scratch HEAD and the override wins 160ms
+     ✓ EV-6 dirty and staged trees exit 2 with no file; clean tree exits 0 245ms
+     ✓ EV-7 suites hold six ids with 64-hex hashes; one score edit changes one hash 260ms
+     ✓ EV-8 atomic publication leaves no temp file and keeps previous bytes on failure 146ms
+     ✓ EV-9 exit 0 for a new revision, exit 3 on metadata-only change, exit 2 on usage errors 323ms
+     ✓ EV-10 each BENCH_EVIDENCE seam works alone and a flag beats its seam 883ms
+     ✓ EV-11 with HOME at the scratch folder and no routes input exits 2 139ms
+   ❯ EV-20 to EV-26 identity and count rule (7)
+     ✓ EV-20 key derivation table holds for at least eight route strings 81ms
+     ✓ EV-21 two providers with one key and null ids give two rows 81ms
+     ✓ EV-22 one key with two canonical ids gives two rows 91ms
+     ✓ EV-23 evidence at one effort never counts for another effort 80ms
+     × EV-24 suite to role-type table holds and no row averages two suites 101ms
+     ✓ EV-25 count rule table per source file with malformed field reasons 264ms
+     ✓ EV-26 evidence_date is a source date, never the clock date 89ms
+   ✓ EV-30 to EV-35 batch rows (6)
+     ✓ EV-30 each run holds run_id, date, score, state and four-class tokens 85ms
+     ✓ EV-31 tracks rows give null tokens; a benchmark n=1 row maps usage one to one 84ms
+     ✓ EV-32 regraded keeps run_id, old revision is withdrawn and leaves n, worst and median 85ms
+     ✓ EV-33 a malformed source row never carries the previous counted score 86ms
+     ✓ EV-34 review rows carry per-run recall and false claims or do not count 83ms
+     ✓ EV-35 a withdrawn mark in previous.json stays withdrawn 86ms
+   ✓ EV-40 to EV-44 real-work rows (11)
+     ✓ EV-40 one merged model gives one unrecorded row with aggregates once 88ms
+     ✓ EV-41 real-work tokens are null with the stated reason; window and sums follow the source 82ms
+     ✓ EV-42 real_work rows exist only for build, tests, record and acceptance 85ms
+     ✓ EV-43a absent run_check database gives no filter key and ignores outcome input 157ms
+     ✓ EV-43b only the checked left_pick=0 run enters the sums 309ms
+     ✓ EV-43c a database without the table or a column exits 2 and publishes nothing 716ms
+     ✓ EV-43d the database opens read-only on a read-only file 306ms
+     ✓ EV-43e with the database present the outcome input is the source 426ms
+     ✓ EV-43f database present with missing outcome input exits 2 and publishes nothing 375ms
+     ✓ EV-43g run-check flag beats seam; missing file is no filter; default path applies 572ms
+     ✓ EV-44 real-work counts at five and not at four; a null rate never counts 84ms
+   ✓ EV-50 to EV-53 coverage and read failures (4)
+     ✓ EV-50 coverage grid holds for every routed key and role type 85ms
+     ✓ EV-51 a routed model with no evidence never takes a sibling score 93ms
+     ✓ EV-52 empty routed list keeps previous rows marked no evidence; renamed envelope exits 2 272ms
+     ✓ EV-53 failed catalog reads publish nothing; missing catalog is allowed 352ms
+   ✓ EV-60 to EV-66 requests (7)
+     ✓ EV-60 requests is an empty list with no request source 85ms
+     ✓ EV-61 answers equal requests by id, seven of seven 90ms
+     ✓ EV-62 the PM subq request is skipped with the exact provider reason 214ms
+     ✓ EV-63 the scorable synthetic request is scored on the evidence date 87ms
+     ✓ EV-64 stale evidence and wrong effort never score a request 91ms
+     ✓ EV-65 unknown key, effort and role type give skipped answers with the rule name 89ms
+     ✓ EV-66 malformed request files fail closed or answer every request 345ms
+   ❯ EV-70 to EV-90 read failures and committed file (5)
+     ✓ EV-70 read-failure matrix per source and failure kind 1007ms
+     ✓ EV-80 hostile source fields never reach the output 85ms
+     ✓ EV-81 leak check passes over the exporter output 207ms
+     ✓ EV-82 leak check bites on a planted private path (control first) 347ms
+     × EV-90 the committed evidence file matches the shape table 1ms
+   ✓ guards that pass at Red (7)
+     ✓ EV-G1 every fixture parses and the count equals the labeled count 1ms
+     ✓ EV-G2 the coverage helper fails on empty rows 1ms
+     ✓ EV-G3 the key table holds at least the labeled minimum 0ms
+     ✓ EV-G4 the scratch builder gives a clean tree 28ms
+     ✓ EV-G5 fixture and live evidence hashes are unchanged 1ms
+     ✓ EV-G6 the EV-90 validator rejects the nine bad copies 2ms
+     ✓ EV-G7 the suite does not run as root 0ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/meta/evidence-file.test.ts > EV-20 to EV-26 identity and count rule > EV-24 suite to role-type table holds and no row averages two suites
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/meta/evidence-file.test.ts:887:44
+    885|       expect(suiteIds.has("build")).toBe(true);
+    886|       expect(suiteIds.has("bugfix")).toBe(true);
+    887|       expect(suiteIds.has("docs-and-ops")).toBe(true);
+       |                                            ^
+    888|       const scores = alphaBuild.map((r) => (Array.isArray(r.runs) ? r.…
+    889|       expect(scores.flat()).toContain(88);
+ ❯ check tests/meta/evidence-file.test.ts:61:11
+ ❯ tests/meta/evidence-file.test.ts:867:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/meta/evidence-file.test.ts > EV-70 to EV-90 read failures and committed file > EV-90 the committed evidence file matches the shape table
+AssertionError: EV-90 docs/assets/data/evidence.json must exist (Green task 1.7): expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/meta/evidence-file.test.ts:1895:109
+    1893|   it("EV-90 the committed evidence file matches the shape table", asyn…
+    1894|     await check("EV-90 committed file shape", () => {
+    1895|       expect(existsSync(LIVE_EVIDENCE), "EV-90 docs/assets/data/eviden…
+       |                                                                                                             ^
+    1896|       const doc = readJson(LIVE_EVIDENCE);
+    1897|       const defects = validateEvidence(doc);
+ ❯ check tests/meta/evidence-file.test.ts:61:11
+ ❯ tests/meta/evidence-file.test.ts:1894:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 56 passed (58)
+   Start at  08:48:51
+   Duration  11.34s (tests 100%)
+
+JSON report written to /tmp/be-green/green-3.json
