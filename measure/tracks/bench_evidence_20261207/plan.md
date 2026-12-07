@@ -878,7 +878,7 @@ Escalations:
     high review; hy4-flash-free high review). Each has canonical_id
     null, because the routes do not resolve to one id.
 
-## Phase 1f: Evidence file revision 9 (tests repeats)
+## Phase 1f: Evidence file revision 10 (tests repeats)
 
 - [ ] 1.32 Write FR-18 after revision 6 publishes. Orchestrator
   decision 2026-12-08 (default; the PM can reverse it). Scope:
@@ -1327,11 +1327,112 @@ Finding dispositions:
   `no batch path for this provider` (38).
   Role log: `measure/runs/bench_evidence_20261207/green-242f64c.log`.
 
+## Phase 1j: Part A fix round 4 (review findings at e0cf57b)
+
+Revision 9 adds the FR-21 rules.
+It publishes before the re-run reviews of Phase 1b.
+The Part A reviews at `e0cf57b` failed in part.
+Review A failed on F6 and F10.
+Review B passed at `e0cf57b` with nit F1.
+Review C failed on F-C12 and F-C13.
+Review C records F-C14 as a nit.
+The review artifacts sit under
+`measure/runs/bench_evidence_20261207/review-*-e0cf57b.*`.
+
+Finding dispositions:
+
+- F6 [Blocker] review-a: FIX (all-runs effort and eligibility
+  for every batch row; single-entry rows included, FR-21).
+- F10 [Blocker] review-a: FIX (first-defect precedence and
+  finite aggregates for non-finite scores, FR-21).
+- F-C12 [Blocker] review-c: FIX (the same numeric class;
+  non-finite and malformed numeric values, FR-21).
+- F-C13 [Blocker] review-c: FIX (single-entry batch rows can
+  count mixed efforts after a withdrawal, FR-21).
+- F-C14 [Nit] review-c: TECH DEBT (401-digit integers overflow
+  `math.isfinite`; exit 1 keeps the last file; harden later).
+- F1 [Nit] review-b: TECH DEBT (raw `run_id` joins `runs_dir`
+  at exporter lines 67 and 125; reject a path separator and
+  `..` later; no code in this round).
+
+- [ ] 1.45 Red: Extend `harness/tests/meta/evidence-file.test.ts`
+  with the FR-21 cases and fixtures. Owner role: mid-red.
+  Generate the effort cases from the FR-21 effort table.
+  Generate the cases from reproducer rows R-E-A1, R-E-A2,
+  R-E-C1 and R-E-C2 in FR-21.
+  Loop over the table rows in the test file.
+  Run one assertion group for each table row.
+  Put the row name in each failure message.
+  Cover one source entry and several source entries per row.
+  Cover R-E-A1 with three default records and all runs withdrawn.
+  Cover R-E-C1 on a plain benchmark route with sticky withdrawal.
+  Generate the numeric cases from the FR-21 numeric tables.
+  Loop over each named row in the combination table.
+  Put the row name in each failure message.
+  Build each row input with a fixture builder.
+  Take each expected value from the FR-21 tables.
+  Write `NaN`, `Infinity` and `1e309` as JSON text.
+  Parse each output document as strict JSON in the cases.
+  Update EV-159 to the FR-21 single-entry effort rule.
+  Update EV-165 to the generated numeric loop.
+  Update EV-165 published values to the FR-21 computed rule.
+  Keep the EV-160 missing-score pin unchanged.
+  Pin revision 9 over a previous revision 8 file.
+- [ ] 1.46 Red: Run the gate test file through `heavy-run.sh`,
+  one file at a time. Save the logs under
+  `measure/runs/bench_evidence_20261207/`. Record the exit
+  code and the failing case names in this task.
+  Owner role: mid-red.
+  Each failing case names a FR-21 row or a changed EV case.
+- [ ] 1.47 Green: Implement FR-21 in `harness/export-evidence.py`.
+  Use one effort function for every suite and group size.
+  Use one aggregate function over finite live scores.
+  Apply the first-defect order and the published null rule.
+  Publish revision 9 from a clean detached worktree of the
+  Green base.
+  Use an explicit `--bench-commit` flag.
+  Use `--runs-dir` at the real runs folder.
+  Use `--outcomes-db` at the real `outcomes.sqlite`.
+  The path is `~/.local/state/ra-quota/outcomes.sqlite`.
+  Use `--requests` at the real request file.
+  The path is `/home/daniebo/Desktop/advantage-pr/measure/reports/bench-requests.json`.
+  Run the leak check (`harness/model-guide/leak-check.ts`) over
+  the candidate.
+  Commit the exporter as soon as the gate file passes.
+  Commit the evidence file in its own commit after that commit.
+  Make exactly one evidence-file commit for revision 9.
+  Do not push anything.
+  Owner role: jr-green.
+- [ ] 1.48 Green: Run the gate commands from the Test commands
+  section through `heavy-run.sh`. Save the logs under
+  `measure/runs/bench_evidence_20261207/`.
+  Record the exit codes in this task. Owner role: jr-green.
+  Record the FR-21 acceptance facts from the committed file.
+  Compare revision 9 with revision 8 row by row.
+  Each row equals revision 8 apart from revision,
+  `published_at` and `bench_commit`.
+  List each row changed by new live data with its cause.
+  Report rows by role type and area.
+  Report rows, counted, real effort in the allowed set,
+  `default`, unrecorded and dated rows the same way.
+  Report requests by state.
+  Write a proper Green role log in this task.
+  The log name is `green-<sha>.log` under the runs folder.
+  The log holds the exact `MEASURE_AGENT_RESULT` template.
+  The status word is `complete`, `blocked` or `partial`.
+  No other status word stands in that log.
+  The log holds role, status, track and phase fields.
+  The log holds commits and tests_run fields.
+  The log holds files_changed and plan_updates fields.
+  The log holds known_failures and handoff fields.
+  The log ends with the whole line
+  `END_MEASURE_AGENT_RESULT`.
+
 ## Phase 1b: Part A reviews, acceptance and publication (Part A, due 2026-12-09)
 
-Tasks 1.10 to 1.14 re-run on the HEAD after task 1.44, not to
-9255df7. Task 1.7p pushes the last revision (revision 9 if step 3
-in Phase 1f runs, else revision 8).
+Tasks 1.10 to 1.14 re-run on the HEAD after task 1.48, not to
+9255df7. Task 1.7p pushes the last revision (revision 10 if step 3
+in Phase 1f runs, else revision 9).
 
 - [ ] 1.10 Review A. Check the file shape, row identity, the count rule,
   and the batch rows against spec FR-1 to FR-3. Owner role: review-a.
@@ -1349,8 +1450,8 @@ in Phase 1f runs, else revision 8).
   A, due 2026-12-09)" against the spec and the plan. Run the three gate
   commands from the Test commands section. Owner role: phase-acceptance.
 - [ ] 1.7p Publish. Push local `main` with the last revision
-  `docs/assets/data/evidence.json` (revision 9 if step 3 in
-  Phase 1f runs, else revision 8) after tasks 1.10 to 1.14 pass. Owner:
+  `docs/assets/data/evidence.json` (revision 10 if step 3 in
+  Phase 1f runs, else revision 9) after tasks 1.10 to 1.14 pass. Owner:
   orchestrator through a one-off coder session with the PM card as
   authorization. Record the pushed range and `git rev-parse origin/main`.
 - [ ] 1.15 Report to the PM tools session: the part A commit id on `main`

@@ -1497,6 +1497,255 @@ The spec fixes each one before its own review.
 - **No model, no network.** Part A still runs no model and makes
   no network call.
 
+### FR-21 — Revision 9: Part A fix round 4 (review findings at e0cf57b)
+
+- **Authority.** Reviews A and C at `e0cf57b` failed Part A.
+  Review B passed at `e0cf57b` with one nit.
+  FR-21 is the next free number after FR-20.
+  FR-18 stays reserved for the tests-repeats requirement.
+  This requirement publishes revision 9.
+- **Authority (findings).** Review A holds F6 and F10.
+  Review C holds F-C12 and F-C13.
+  Review C records F-C14 as a nit.
+  Review B records F1 as a nit.
+  FR-21 fixes the four blockers.
+  The plan records the two nits as tech debt.
+  The tech-debt file is `measure/tech-debt.md`.
+  This round adds no code for the two nits.
+- **One function for effort (A-F6, C-F13).** The FR-14 and FR-20
+  all-runs effort rule applies to every batch row.
+  The rule covers a row from a single source entry.
+  The rule covers a row from several source entries.
+  The exporter computes effort over all runs of the row.
+  The exporter computes the mixed-effort test over all runs.
+  The exporter computes row identity over all runs.
+  Live and withdrawn runs take part in those computations.
+  One function serves every suite and every group size.
+  A withdrawal mark changes the state of its run only.
+  The mark never changes effort, identity, or group size.
+  The mark removes the run from `n`, `worst`, `median`,
+  `evidence_date` and the floor.
+  This requirement extends the FR-20 merged-row rule.
+  The extension covers single-entry rows without exception.
+- **Giving efforts.** A run with a record that gives an effort
+  contributes that effort.
+  A run with no record contributes no effort.
+  A run with an unconfirmed record contributes no effort.
+  Giving efforts come from live and withdrawn runs alike.
+  One giving effort gives the row effort.
+  Two giving efforts give a mixed-effort row.
+  No giving effort leaves the route suffix to decide.
+  A named suffix gives the suffix effort in that case.
+  No named suffix gives effort `unrecorded` in that case.
+  The record wins over the route suffix per FR-14.
+- **Effort table premise.** Each row in the next table applies
+  with one source entry and with several source entries.
+  The expected effort, counted value and reason are the same.
+  The table assumes that all other count rules pass.
+  The table assumes that at least one live run remains.
+  The all-withdrawn rows state the exception to that assumption.
+  Mixed-effort rows in the table use a plain route.
+  A mixed row takes effort `unrecorded` on a plain route.
+  A mixed row with a named suffix takes the suffix effort.
+  The counted value and the reason stay the same then.
+  `all runs withdrawn` wins over `mixed run effort`.
+  That precedence applies when no live run remains.
+  Field defects keep the first-defect reason in the numeric rule.
+  The effort table excludes rows with a field defect.
+
+  | Case | Giving efforts over all runs | Run state | Effort | counted | Reason |
+  | --- | --- | --- | --- | --- | --- |
+  | E-DEF-LIVE | all `default` | all live | `default` | true | null |
+  | E-DEF-STICKY | all `default` | one withdrawn by sticky mark | `default` | true | null |
+  | E-DEF-OLDREV | all `default` | one withdrawn by old suite revision | `default` | true | null |
+  | E-DEF-ALLWD | all `default` | all withdrawn | `default` | false | `all runs withdrawn` |
+  | E-NAMED-LIVE | all one named effort, high | all live | `high` | true | null |
+  | E-NAMED-STICKY | all one named effort, high | one withdrawn by sticky mark | `high` | true | null |
+  | E-NAMED-OLDREV | all one named effort, high | one withdrawn by old suite revision | `high` | true | null |
+  | E-NAMED-ALLWD | all one named effort, high | all withdrawn | `high` | false | `all runs withdrawn` |
+  | E-MIXHL-LIVE | high and low | all live | `unrecorded` | false | `mixed run effort` |
+  | E-MIXHL-STICKY | high and low | one withdrawn by sticky mark | `unrecorded` | false | `mixed run effort` |
+  | E-MIXHL-OLDREV | high and low | one withdrawn by old suite revision | `unrecorded` | false | `mixed run effort` |
+  | E-MIXHL-ALLWD | high and low | all withdrawn | `unrecorded` | false | `all runs withdrawn` |
+  | E-MIXDEF-LIVE | `default` and high | all live | `unrecorded` | false | `mixed run effort` |
+  | E-MIXDEF-STICKY | `default` and high | one withdrawn by sticky mark | `unrecorded` | false | `mixed run effort` |
+  | E-MIXDEF-OLDREV | `default` and high | one withdrawn by old suite revision | `unrecorded` | false | `mixed run effort` |
+  | E-MIXDEF-ALLWD | `default` and high | all withdrawn | `unrecorded` | false | `all runs withdrawn` |
+  | E-NOREC-SUFFIX-LIVE | no giving run; named suffix high | all live | `high` | true | null |
+  | E-NOREC-SUFFIX-STICKY | no giving run; named suffix high | one withdrawn by sticky mark | `high` | true | null |
+  | E-NOREC-SUFFIX-OLDREV | no giving run; named suffix high | one withdrawn by old suite revision | `high` | true | null |
+  | E-NOREC-SUFFIX-ALLWD | no giving run; named suffix high | all withdrawn | `high` | false | `all runs withdrawn` |
+  | E-NOREC-PLAIN-LIVE | no giving run; plain route | all live | `unrecorded` | true | null |
+  | E-NOREC-PLAIN-STICKY | no giving run; plain route | one withdrawn by sticky mark | `unrecorded` | true | null |
+  | E-NOREC-PLAIN-OLDREV | no giving run; plain route | one withdrawn by old suite revision | `unrecorded` | true | null |
+  | E-NOREC-PLAIN-ALLWD | no giving run; plain route | all withdrawn | `unrecorded` | false | `all runs withdrawn` |
+
+- **Effort reproducers.** The Red cases take these rows verbatim.
+  Each reproducer is a named row for the generated tests.
+  R-E-A1 (Review A F6): the single build entry for
+  `opencode-go/longcat-2.5` holds three runs.
+  The three run records all give `default`.
+  The previous row marks all three runs withdrawn.
+  The exporter emits one row with effort `default`.
+  The row is `counted: false` with `all runs withdrawn`.
+  The row `n` is 0.
+  R-E-A2 (Review A F6): one `tracks-two-arms.json` entry holds
+  `repeats.runs` `[xh-a-fr20-r1, xl-b-fr20-r1]`.
+  The plain route is `opencode-go/kimi-fr17`.
+  The live records give high and low.
+  The previous row withdraws the low run.
+  The exporter emits `counted: false` with `mixed run effort`.
+  The row effort is `unrecorded`.
+  The row `n` is 1.
+  Worst and median hold the live high score 98.5.
+  R-E-C1 (Review C F-C13): a single benchmark entry holds
+  two runs on a plain route.
+  The records give high and low.
+  A sticky mark withdraws the low run.
+  The exporter emits `counted: false` with `mixed run effort`.
+  The row effort is `unrecorded`.
+  R-E-C2 (Review C F-C13): a single entry holds two runs.
+  The two records both give `default`.
+  An old suite revision withdraws one run.
+  The exporter emits one row with effort `default`.
+  The row is `counted: true` with a null reason.
+  The all-withdrawn form of R-E-C2 keeps effort `default`.
+  That form takes reason `all runs withdrawn`.
+- **Non-finite values (A-F10, C-F12).** Python JSON reading
+  accepts `NaN`, `Infinity` and `-Infinity`.
+  JSON text `1e309` also reads as infinity in Python.
+  A non-finite numeric field is a malformed value.
+  The row takes `counted: false` for that defect class.
+  No document contains `NaN` or `Infinity`.
+- **First-defect precedence.** The exporter checks fields in
+  the fixed order of the next table.
+  The first defect in that order names the reason.
+  A defect is a missing field or a null required field.
+  A defect is an invalid field value.
+  A defect is a non-finite field value.
+  A missing field wins over a non-finite later field.
+  A missing `score.total` wins over non-finite `repeats.n`.
+  A missing `blocker_recall` wins over a non-finite `score`.
+  A non-finite earlier field wins over a missing later field.
+  Later defects change published values under the null rule.
+  Later defects never replace the first-defect reason.
+  Missing-field reasons keep the FR-17 reason text.
+  Non-finite reasons read `non-finite <field>`.
+  Review pass reasons keep the `pass <n>` prefix.
+  Run-score reasons read `non-finite score` for batch rows.
+  Run-score reasons read `pass <n> non-finite score` for review.
+- **Finite aggregates.** One aggregate function serves every
+  suite and every group size for batch rows.
+  The same function serves review rows over live passes.
+  Worst and median cover finite live scores only.
+  A group size makes no exception to that computation.
+  A non-finite run score enters no aggregate.
+  A missing or null run score enters no aggregate.
+  `n` counts live runs with a finite score.
+  `n` also counts live runs with a missing score.
+  `n` excludes live runs with a non-finite score.
+  The non-finite run keeps state `counted` in the run list.
+  That run publishes score null.
+  A non-finite score is a malformed value and enters no count
+  or aggregate, while the run list keeps the run visible.
+  Worst and median are null with no finite live score.
+  The row is `counted: false` in that case.
+  The existing `missing score` guard stays in force.
+  That guard applies to missing-score rows with null aggregates.
+  This bullet supersedes the FR-17 invariant `n` equals the
+  live run count for non-finite scores only.
+- **Published null rule.** Every published numeric field with
+  a non-finite source value publishes null.
+  No published field publishes 0 for a non-finite source.
+  A derived field publishes null when an input is non-finite.
+  A derived field publishes null when an input is missing.
+  A finite direct field keeps its source value.
+  A row never publishes one null field and one related 0.
+  A producer with `tasks` NaN and `accepted` Infinity
+  publishes null for `tasks` and null for `accepted`.
+  That producer publishes no 0 for either field.
+- **Numeric field order.** The next table fixes the order.
+  The table extends the FR-20 numeric fields table.
+  The FR-2 required-fields table in FR-17 gives the base order.
+  This requirement supersedes the FR-20 published-value cells
+  for `repeats.n`, `repeats.median` and `repeats.worst`.
+  A defect in those fields makes the row uncounted.
+  Published `n`, `worst` and `median` then come from runs.
+  The run computation follows the finite aggregates bullet.
+
+  | Source | Field order | Published value when a field is non-finite |
+  | --- | --- | --- |
+  | `benchmark.json` model | `id`; `score.total`; `usage.input`, `usage.output`, `usage.cacheRead`, `usage.cacheWrite`; `ranked`; `trust.rankable`; `repeats.n`; `repeats.runs` with run scores in run order; `repeats.median`; `repeats.worst`; `fixture_revision`; `sources.regrade` for regraded entries | `score.total` has no direct published field; the row is uncounted. Each non-finite `usage` token is null. Run score is null for that run. Published `n`, `worst` and `median` come from runs. |
+  | `tracks.json` model | `slug`; `total`; `repeats.n`; `repeats.runs` with run scores in run order; `repeats.median`; `repeats.worst`; `fixture_revision` | `total` has no direct published field; the row is uncounted. Run score is null for that run. Published `n`, `worst` and `median` come from runs. |
+  | `review.json` route and passes | `route`; `state`; `passes`; then passes in pass order; per pass `blocker_recall`, `false_claims`, `score` | `blocker_recall` and `false_claims` are null for that pass. `score` is null for that pass. Published `n`, `worst` and `median` cover finite live passes. |
+  | `real-work.json` producer | `model`; `tasks`; `accepted`; `pass`; `fail`; `error`; `escapes`; `runs`; `first_round.value`; `mean_rework` | Each non-finite count publishes null. `known` is null when `pass` or `fail` is non-finite. `gate_runs`, `escapes` and `provider_errors` are null for non-finite `runs`, `escapes` and `error`. Derived round fields are null with a non-finite input. |
+  | `real-work.json` checker | `model`; `runs`; `pass`; `fail`; `error`; `escapes`; `pass_rate.value` | Each non-finite published count is null. `pass_rate` is null for non-finite `pass_rate.value`. |
+  | outcomes database | `decided`, `pass`, `fail`, `pass_rate` are computed values | No copied numeric field exists. Computed values stay finite. |
+
+- **Numeric combination cases.** The Red cases take these rows
+  verbatim.
+  Each case is a named row for the generated tests.
+  Rows N-B1 to N-B3 keep the fixture source aggregates.
+  The fixture aggregates are worst 88 and median 90.
+  Other rows use finite totals `[80, 90]` unless stated.
+  Other rows use source median 85 and source worst 80.
+  Other rows meet all other count rules unless stated.
+  Review rows in the table hold three passes unless stated.
+  Producer rows in the table hold finite `pass` and `fail`
+  unless the row states a defect in those fields.
+  The published values in each row follow the null rule.
+
+  | Case | Defects | Reason | counted | Published values |
+  | --- | --- | --- | --- | --- |
+  | N-B1 (Review A F10) | benchmark `repeats.totals` `[NaN, NaN]` | `non-finite score` | false | run scores `[null, null]`; `n` 0; `worst` null; `median` null |
+  | N-B2 (Review A F10) | benchmark `repeats.totals` `[NaN, 90]` | `non-finite score` | false | run scores `[null, 90]`; `n` 1; `worst` 90; `median` 90 |
+  | N-B3 (Review C F-C12) | benchmark `repeats.totals` `[Infinity, 90]` | `non-finite score` | false | run scores `[null, 90]`; `n` 1; `worst` 90; `median` 90 |
+  | N-B4 (Review A F10) | missing `id`; `score.total` NaN | `missing id` | false | run scores `[80, 90]`; `n` 2; `worst` 80; `median` 85; `score.total` publishes no field |
+  | N-B5 (Review C F-C12) | missing `score.total`; `repeats.n` Infinity | `missing score.total` | false | run scores `[80, 90]`; `n` 2; `worst` 80; `median` 85 |
+  | N-B6 | `score.total` NaN; `repeats.n` Infinity | `non-finite score.total` | false | run scores `[80, 90]`; `n` 2; `worst` 80; `median` 85 |
+  | N-B7 | `repeats.median` Infinity; totals `[80, 90]` | `non-finite repeats.median` | false | run scores `[80, 90]`; `n` 2; `worst` 80; `median` 85 |
+  | N-B8 | `repeats.median` Infinity; `repeats.worst` Infinity | `non-finite repeats.median` | false | run scores `[80, 90]`; `n` 2; `worst` 80; `median` 85 |
+  | N-B9 | `usage.output` Infinity; totals `[80, 90]` | `non-finite usage.output` | false | output token null; other tokens keep finite values; `n` 2; `worst` 80; `median` 85 |
+  | N-T1 (Review C F-C12) | tracks single run score Infinity; source worst and median 92 | `non-finite score` | false | run score null; `n` 0; `worst` null; `median` null |
+  | N-T2 | tracks `repeats.totals` `[NaN, 90]` | `non-finite score` | false | run scores `[null, 90]`; `n` 1; `worst` 90; `median` 90 |
+  | N-R1 (Review C F-C12) | pass 1 missing `blocker_recall`; pass 1 `score` NaN; passes 2 and 3 finite 90 and 80 | `pass 1 missing blocker_recall` | false | pass 1 `blocker_recall` null and `score` null; `n` 2; `worst` 80; `median` 85 |
+  | N-R2 | three review passes with score NaN; the `1e309` form gives the same row | `pass 1 non-finite score` | false | run scores `[null, null, null]`; `n` 0; `worst` null; `median` null |
+  | N-R3 | pass 1 `blocker_recall` NaN and finite `score` 90; other passes finite 80 and 70 | `pass 1 non-finite blocker_recall` | false | pass 1 `blocker_recall` null; pass 1 `score` 90; `n` 3; `worst` 70; `median` 80 |
+  | N-P1 (Review C F-C12) | producer `tasks` NaN; `accepted` Infinity | `non-finite tasks` | false | `tasks` null; `accepted` null; `known` keeps the finite `pass` plus `fail` sum; derived round fields null |
+  | N-P2 | producer `tasks` 20; `accepted` NaN; `pass` Infinity | `non-finite accepted` | false | `tasks` 20; `accepted` null; `known` null; derived round fields null |
+  | N-C1 | checker `pass_rate.value` Infinity; counts finite | `non-finite pass_rate.value` | false | `pass_rate` null; finite counts keep their values |
+
+- **Table-driven tests.** The Red cases for the effort class
+  come from the effort table and the reproducer rows.
+  The Red cases for the numeric class come from the two
+  numeric tables.
+  The test file loops over the table rows.
+  One assertion group runs for each table row.
+  The row name appears in each failure message.
+  A hand-written case per reproducer takes no place of the loop.
+  A fixture builder may build the input for each row.
+  The builder changes no expected value in the table.
+  Each output document parses as strict JSON in the cases.
+- **Serializer.** The FR-20 serializer backstop stays.
+  The serializer uses `allow_nan` false.
+  A serialization violation exits 2 and publishes nothing.
+  The last good file stays unchanged for that violation.
+- **Revision.** The revision rises by 1 to 9.
+  No schema number changes.
+  The tests-repeats revision moves to 10.
+- **Acceptance facts.** Green compares every row of revision 9
+  with revision 8.
+  Each row equals revision 8 apart from revision,
+  `published_at` and `bench_commit`.
+  A row changed by new live data lists its cause.
+  Green reports rows by role type and area.
+  Green reports counted rows the same way.
+  Green reports real effort in the allowed set the same way.
+  Green reports `default`, unrecorded and dated rows the same way.
+  Green reports requests by state.
+- **No model, no network.** Part A still runs no model and
+  makes no network call.
+
 ## Functional Requirements — Part B (standing routine)
 
 ### FR-9 — The routine text and its followers
