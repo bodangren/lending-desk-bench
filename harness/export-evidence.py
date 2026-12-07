@@ -1465,12 +1465,13 @@ def merge_row_groups(rows):
             target = grouped[group_key]
             if group_key[4] == "batch" and group_key[5] in SUITE_IDS:
                 merged_keys.add(group_key)
-                target["_review_has_passes"] = (
-                    target.get("_review_has_passes", False)
-                    or row.get("_review_has_passes", False))
-                if (target.get("_review_missing_field") is None
-                        and row.get("_review_missing_field") is not None):
-                    target["_review_missing_field"] = row["_review_missing_field"]
+                if group_key[5] == "review":
+                    target["_review_has_passes"] = (
+                        target.get("_review_has_passes", False)
+                        or row.get("_review_has_passes", False))
+                    if (target.get("_review_missing_field") is None
+                            and row.get("_review_missing_field") is not None):
+                        target["_review_missing_field"] = row["_review_missing_field"]
             target.setdefault("_giving_efforts", []).extend(
                 row.get("_giving_efforts", []))
             existing_ids = {run.get("run_id"): index
