@@ -1,0 +1,21 @@
+Fix round 5 Red (ADV-1) for task 4.4, go_catalog_20261203.
+phase_base_sha: 8ca15d6a3c1c18205c5f809b997fc04a477f0349
+role_base_sha: faba820d100f61c1b234634083929ce4b3ea5471
+head_at_start: cf99f713714cfcd5e6a29d56fc20685d7d09e8af (one bench_evidence docs commit over faba820; harness files unchanged)
+parity_log: measure/runs/go_catalog_20261203/red-faba820-parity.log
+New file harness/tests/meta/go-catalog-loader-parity.test.ts holds one fixture per parity table row (the NaN/Infinity row holds two fixtures, one in the body and one in the envelope) plus the extra forms. A parity helper runs each fixture through the recost CLI and the exporter snapshot validity function and compares the verdicts. Accepted cases assert the priced cost usd 0.015 and the hash. Rejected cases assert exit 4, GO_SNAPSHOT_ERROR, and byte-identical prior score bytes. Two exporter main guards assert the published snapshot values and the frozen fallback.
+The run exits 1. The ADV-1 case and the actual-lone-surrogate-key case fail. The loader accepts both bodies and exits 0. The exporter rejects both. The other rows pass at HEAD as guards.
+The committed adversarial and hardening files pass unchanged (55 tests).
+A strict tsc check of the new file exits 0.
+MEASURE_AGENT_RESULT
+role: mid-red
+status: complete
+track: go_catalog_20261203
+phase: Phase 4: Gate runs and price each score from its run
+commits: 4536620d33c2d99d7aa297efb03f35c9fbc57755, e5839b691c7656a218d9d9e548beeb3088d57ccc
+tests_run: cd harness && BENCH_META=1 npx vitest run tests/meta/go-catalog-loader-parity.test.ts --maxWorkers=1 exits 1 with 2 failed and 15 passed (17); the committed adversarial and hardening files pass (55 tests)
+files_changed: harness/tests/meta/go-catalog-loader-parity.test.ts, measure/tracks/go_catalog_20261203/plan.md, measure/runs/go_catalog_20261203/red-faba820-parity.log, measure/runs/go_catalog_20261203/red-faba820.log
+plan_updates: task 4.4 holds a Fix round 5 Red line with the exit code, the two failing case names, and the log path; task 4.4 stays [~]
+known_failures: the loader accepts a raw_body with an actual lone surrogate in an unread field (ADV-1) and in an object key; it exits 0 and replaces the prior score where the exporter rejects both
+handoff: RED_TEST_COMMAND is cd harness && BENCH_META=1 npx vitest run tests/meta/go-catalog-loader-parity.test.ts --maxWorkers=1; Red fails as designed on the two unencodable-body cases; Green fixes harness/go-catalog.ts only; guards are the other table rows and extra forms named in the parity log
+END_MEASURE_AGENT_RESULT
