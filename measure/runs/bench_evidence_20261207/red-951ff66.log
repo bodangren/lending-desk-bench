@@ -1,0 +1,41 @@
+Mid Red role log for bench_evidence_20261207 Phase 1d.
+The phase heading is "Phase 1d: Evidence file revision 4 (card amendment, 2026-12-07 23:45)".
+The role_base_sha at start was e2d36cc522fff66de5de51579247f384766c962b.
+The phase_base_sha (the supplied gate baseline) was e2d36cc522fff66de5de51579247f384766c962b.
+Dirty paths at start were .opencode/, harness/harness/, and harness/wt.txt.
+Those paths are unrelated user work. They stayed untouched.
+The test commit adds cases EV-120 to EV-132 for FR-15.
+It updates EV-52 and the EV-90 validator to the FR-15 rule.
+No production file was edited in this role.
+No live runs folder, live docs file or live database was edited.
+Each outcomes database is a fixture built in a scratch folder.
+Each run-check database is a fixture built in a scratch folder.
+The Red command ran through heavy-run.sh with TMPDIR=/tmp/pg-green.
+The full Red run exited with code 1.
+The summary is 14 failed, 76 passed, 90 total.
+EV-52, EV-120, EV-121 and EV-122 fail on a copied previous row.
+EV-123 to EV-132 fail on the missing --outcomes-db seam.
+No case fails on a fixture fault or a syntax fault.
+All other cases pass on the current tree.
+Plan task 1.24 carries the test commit SHA on the first line.
+Plan task 1.25 stays [~] until Green starts.
+The Red console log sits at measure/runs/bench_evidence_20261207/red-p1d-evidence-file.log.
+The log file sits under the runs ignore rule.
+It was added by an explicit force-add path.
+A separate spec commit 1bcc863 added runs_checked and runs_unchecked to FR-15 g.
+This role did not edit spec.md.
+MEASURE_AGENT_RESULT
+role: mid-red
+status: done
+track: bench_evidence_20261207
+phase: Phase 1d: Evidence file revision 4 (card amendment, 2026-12-07 23:45)
+baseline_sha: e2d36cc522fff66de5de51579247f384766c962b
+role_base_sha: e2d36cc522fff66de5de51579247f384766c962b
+resulting_head: 951ff662bba44762a0c45ae299dde7bcfdb57a3f (role log commit follows this file)
+commits: 3d103b9e05a8ee41a27c9fc41d970bc83b31223a test(bench_evidence) FR-15 revision 4 Red cases; 951ff662bba44762a0c45ae299dde7bcfdb57a3f measure(bench_evidence) plan evidence and Red run log; role log commit adds this file
+tests_run: TMPDIR=/tmp/pg-green heavy-run.sh -c "cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && BENCH_META=1 npx vitest run tests/meta/evidence-file.test.ts --maxWorkers=1"; exit 1; Tests 14 failed | 76 passed (90); log measure/runs/bench_evidence_20261207/red-p1d-evidence-file.log
+files_changed: harness/tests/meta/evidence-file.test.ts; harness/tests/meta/fixtures/evidence/README.md; harness/tests/meta/fixtures/evidence/expected.json; harness/tests/meta/fixtures/evidence/previous-rev3.json; measure/tracks/bench_evidence_20261207/plan.md; measure/runs/bench_evidence_20261207/red-p1d-evidence-file.log; this role log
+plan_updates: task 1.24 marked [x] with commit 3d103b9e05a8ee41a27c9fc41d970bc83b31223a on the first line; task 1.25 stays [~] until Green starts and records exit code 1, the failing case names, and the log path
+known_failures: EV-52 (previous gone-1 row copied in place of no row), EV-120 (beta-2 build has two rows in place of one current default row), EV-121 (fr15-wd has two rows in place of one rebuilt row), EV-122 (fr15-wd has two rows in place of one all-withdrawn row), EV-123 to EV-132 (exporter exits 2 on unrecognized --outcomes-db in place of outcomes-db rows); all other 76 cases pass
+handoff: Green owns task 1.26 (implement FR-15 in harness/export-evidence.py and publish revision 4) and task 1.27; copy no previous row and carry only withdrawn marks by run_id (effort excluded from the match) and stored identity values; build and acceptance real-work rows stay from real-work.json with the FR-14 effort rule and carry neither runs_checked nor runs_unchecked; every new outcomes-db row carries integer runs_checked and runs_unchecked with runs_checked plus runs_unchecked equal to decided; runs_checked counts remaining decided runs with a run_check row in state checked and left_pick 0; a missing outcomes-db file gives no new rows so the older cases still pass; the run_check ran_on column is present in the EV-126 and EV-132 fixtures and absent in the EV-43 fixtures; excluded tallies print to stderr as route_shape, role_no_row, left_pick and ran_on_differs counts; no gate is claimed passed by this role
+END_MEASURE_AGENT_RESULT
