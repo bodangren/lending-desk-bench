@@ -51,7 +51,7 @@
       },
       "evidence_date": "2026-12-03",
       "routes": [
-        "opencode-go/alpha-1#high"
+        "claude-agent/alpha-1#high"
       ],
       "counted": true,
       "not_counted_reason": null,
