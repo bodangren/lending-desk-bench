@@ -342,7 +342,7 @@ of Phase 1b.
 Revision 4 adds the FR-15 rules. It publishes before the reviews
 of Phase 1b.
 
-- [~] 1.24 Red: Extend `harness/tests/meta/evidence-file.test.ts` with
+- [x] 1.24 `3d103b9` Red: Extend `harness/tests/meta/evidence-file.test.ts` with
   the FR-15 cases and fixture outcome and run-check databases. The
   cases cover: a previous row with a changed effort takes no copy
   (no stale twin); withdrawn marks carry by `run_id` across an effort
@@ -360,10 +360,33 @@ of Phase 1b.
   text reaches the file; revision 4 over a previous revision 3 file.
   Tests use fixture databases only, never the live files. Owner role:
   mid-red.
-- [ ] 1.25 Red: Run the gate test file (stays `[~]` until Green starts)
+  Evidence: 3d103b9e05a8ee41a27c9fc41d970bc83b31223a (test file and
+  fixtures). New cases are EV-120 to EV-132. EV-120 pins no copied
+  previous row. EV-121 and EV-122 pin withdrawn marks by `run_id`
+  across an effort change. EV-123 pins the new-row fields. EV-124
+  pins ten decided runs. EV-125 pins route cleaning and the stderr
+  tally. EV-126 pins the narrow left-pick rule. EV-127 pins the
+  role mapping. EV-128 pins the outside-set effort. EV-129 pins the
+  leak columns and the read-only open. EV-130 pins revision 4.
+  EV-131 pins the outcomes-db seam. EV-132 pins `runs_checked` and
+  `runs_unchecked` with the invariant on every new row. EV-52 moves
+  to the no-copy rule. The EV-90 validator allows `review` and
+  `strategy` real-work rows and outside-set effort text. The test
+  builds each outcomes and run-check database in its scratch folder
+  with the Python 3 standard library. The fixture
+  `previous-rev3.json` holds revision 3 with stale twins. The JSON
+  fixture count label is now 63. The seam count label is now 14.
+- [~] 1.25 Red: Run the gate test file (stays `[~]` until Green starts)
   through `heavy-run.sh`, one file at a time. Save the logs under
   `measure/runs/bench_evidence_20261207/`. Record the exit code and
   the failing case names in this task. Owner role: mid-red.
+  Evidence: 3d103b9e05a8ee41a27c9fc41d970bc83b31223a. Red exit code: 1.
+  The summary is 14 failed, 76 passed, 90 total. The failing cases
+  are EV-52 and EV-120 to EV-132. EV-52, EV-120, EV-121 and EV-122
+  fail on a copied previous row. EV-123 to EV-132 fail on the
+  missing `--outcomes-db` seam. No case fails on a fixture fault
+  or a syntax fault. Log:
+  measure/runs/bench_evidence_20261207/red-p1d-evidence-file.log.
 - [ ] 1.26 Green: Implement FR-15 in `harness/export-evidence.py`.
   Publish revision 4 from a clean detached worktree of the Green base
   with an explicit `--bench-commit`, `--runs-dir` at the real runs
