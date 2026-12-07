@@ -233,6 +233,42 @@ The spec fixes each one before its own review.
   accepted by the orchestrator default 2026-12-08 under the Round limit;
   no live row is affected; a hardening revision follows the Part A
   publication.
+- **ADV-F1:** Risk: a regrade duplicates one run id or keeps the old
+  score. The exporter lines 789 to 805, 291 to 305 and 1385 to 1392 in
+  `harness/export-evidence.py` permit both forms. accepted by the
+  orchestrator default 2026-12-08 under the Round limit; no live row is
+  affected as of revision 9 (zero duplicate run ids in any live row and
+  zero regraded runs live); the hardening revision follows the Part A
+  publication; F1 is due before the go_catalog Phase 5 publication.
+- **ADV-F2:** Risk: request matching compares only the last
+  slash-delimited part of the model key. A counted `family-a/sibling`
+  review answers a `family-b/sibling` request as scored. accepted by
+  the orchestrator default 2026-12-08 under the Round limit; no live
+  row is affected as of revision 9 (zero scored answers among the 77
+  live requests; 39 scheduled and 38 skipped); the hardening revision
+  follows the Part A publication; F1 is due before the go_catalog
+  Phase 5 publication.
+- **ADV-F3:** Risk: coverage keys on model key and role alone. A second
+  canonical id under one key gets no row in any role. accepted by the
+  orchestrator default 2026-12-08 under the Round limit; no live row is
+  affected as of revision 9 (every live canonical_id is null, so no
+  live key holds two distinct canonical ids); the hardening revision
+  follows the Part A publication; F1 is due before the go_catalog
+  Phase 5 publication.
+- **ADV-F4:** Risk: a legacy real-work row and a decided outcome row on
+  one identity merge. Ten decided runs disappear from the published
+  document. accepted by the orchestrator default 2026-12-08 under the
+  Round limit; no live row is affected as of revision 9 (no legacy
+  identity overlaps an outcome identity; live legacy rows map to build
+  and acceptance only); the hardening revision follows the Part A
+  publication; F1 is due before the go_catalog Phase 5 publication.
+- **ADV-F5:** Risk: the evidence date uses the literal date prefix of
+  `started_at`. A timestamp with an offset gives a non-UTC date.
+  accepted by the orchestrator default 2026-12-08 under the Round limit;
+  no live row is affected as of revision 9 (zero of 9140 live
+  `started_at` values carry a non-Z offset); the hardening revision
+  follows the Part A publication; F1 is due before the go_catalog
+  Phase 5 publication.
 
 ## Functional Requirements — Part A (evidence file v1)
 

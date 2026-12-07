@@ -1587,7 +1587,10 @@ in Phase 1f runs, else revision 9).
   sixth round starts.
 - The adversarial pass and phase acceptance continue on `a308268`.
 - The tests-repeats revision moves to 11.
-- Tasks 1.13, 1.14, 1.7p and 1.15 stay open.
+- Tasks 1.14, 1.7p and 1.15 stay open.
+- The adversarial pass at `3c66bc9` FAILED with findings F1 to F5.
+- The findings are accepted risks and tech debt (`adversarial-F1` to `adversarial-F5`).
+- F1 is due before the go_catalog Phase 5 publication.
 
 - [x] 1.10 Review A. Check the file shape, row identity, the count rule,
   and the batch rows against spec FR-1 to FR-3. Owner role: review-a.
@@ -1603,10 +1606,12 @@ in Phase 1f runs, else revision 9).
   changed test file. Owner role: review-c.
   `2a567ea` review failed, risks accepted by orchestrator default
   2026-12-08, PM may reverse.
-- [ ] 1.13 Adversarial. Try to make the file look complete while it hides a
+- [x] 1.13 Adversarial. Try to make the file look complete while it hides a
   gap: a merged identity, a carried stale score, a filled gap from a nearby
   model, an averaged cross-suite row, a test-writing score published as
   build, a cost in a rating. Owner role: adversarial-testing.
+  `3cc0d9f` adversarial FAILED, risks accepted by orchestrator default
+  2026-12-08, PM may reverse.
 - [ ] 1.14 Phase acceptance. Check "Phase 1: Evidence file version 1 (Part
   A, due 2026-12-09)" against the spec and the plan. Run the three gate
   commands from the Test commands section. Owner role: phase-acceptance.
@@ -1620,8 +1625,14 @@ in Phase 1f runs, else revision 9).
   counts by area and role type). Send before the 2026-12-09 due date. Owner
   role: jr-green.
 - [ ] 1.49 Hardening revision 10 after Part A publication: fix the
-  tech-debt items of Part A round 5 (table-driven, one round, owner
-  jr-green).
+  tech-debt items of Part A round 5 and the adversarial findings
+  F1 to F5 at `3c66bc9` (table-driven, one round, owner jr-green).
+  F1 is the regrade double count or stale score.
+  F2 is the sibling request match on the last key part only.
+  F3 is the canonical coverage gap under one model key.
+  F4 is the legacy and outcome row merge on one identity.
+  F5 is the literal date prefix in place of the UTC date.
+  PRIORITY: fix F1 before go_catalog Phase 5 regrade scores are published.
 
 ## Phase 2: Standing routine (Part B, due 2026-12-11)
 

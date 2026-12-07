@@ -95,3 +95,71 @@
 - The published evidence file holds no local path.
 - Fix: extend the leak check to committed `measure/runs` logs or redact the path before commit.
 - Status: open: hardening revision after Part A.
+
+## 2026-12-08 — adversarial-F1: a regrade counts one run twice or keeps the old score
+
+- Owner: `bench_evidence`.
+- Date: 2026-12-08.
+- Source: `measure/runs/bench_evidence_20261207/adversarial-3c66bc9.json`.
+- Source log: `measure/runs/bench_evidence_20261207/adversarial-3c66bc9.log`.
+- Finding: F1 [Blocker] adversarial-testing at `3c66bc9`.
+- Reproducer: `evidence_replay.py:106` counts one run id twice with `n` 2.
+- Reproducer: `evidence_replay.py:116` keeps score 20 and state `counted`.
+- The defect sits at lines 789 to 805, 291 to 305 and 1385 to 1392 in `harness/export-evidence.py`.
+- Fix: keep one run per run id and let the regraded entry replace the prior score.
+- PRIORITY: before go_catalog Phase 5 regrade scores are published.
+- Status: open: hardening revision after Part A.
+
+## 2026-12-08 — adversarial-F2: request matching uses the last model key part only
+
+- Owner: `bench_evidence`.
+- Date: 2026-12-08.
+- Source: `measure/runs/bench_evidence_20261207/adversarial-3c66bc9.json`.
+- Source log: `measure/runs/bench_evidence_20261207/adversarial-3c66bc9.log`.
+- Finding: F2 [Blocker] adversarial-testing at `3c66bc9`.
+- Reproducer: `evidence_replay.py:128` answers a `family-b/sibling` request as scored from `family-a/sibling` evidence.
+- The defect sits at lines 527 to 534 and 1618 to 1630 in `harness/export-evidence.py`.
+- Fix: compare the full model key in request matching.
+- Status: open: hardening revision after Part A.
+
+## 2026-12-08 — adversarial-F3: coverage keys on model key and role alone
+
+- Owner: `bench_evidence`.
+- Date: 2026-12-08.
+- Source: `measure/runs/bench_evidence_20261207/adversarial-3c66bc9.json`.
+- Source log: `measure/runs/bench_evidence_20261207/adversarial-3c66bc9.log`.
+- Finding: F3 [Blocker] adversarial-testing at `3c66bc9`.
+- Reproducer: `evidence_replay.py:142` gives no coverage row for canonical id `lab/b`.
+- The defect sits at lines 1429 to 1467 in `harness/export-evidence.py`.
+- Fix: key coverage on model key, canonical id and role type.
+- Status: open: hardening revision after Part A.
+
+## 2026-12-08 — adversarial-F4: a legacy row and an outcome row merge into one row
+
+- Owner: `bench_evidence`.
+- Date: 2026-12-08.
+- Source: `measure/runs/bench_evidence_20261207/adversarial-3c66bc9.json`.
+- Source log: `measure/runs/bench_evidence_20261207/adversarial-3c66bc9.log`.
+- Finding: F4 [Blocker] adversarial-testing at `3c66bc9`.
+- Reproducer: `evidence_replay.py:151` loses ten decided `beta-2` tests runs.
+- The defect sits at lines 1359 to 1406 and line 2173 in `harness/export-evidence.py`.
+- Fix: add the row kind to the merge group key.
+- Live check: no legacy identity overlaps an outcome identity at revision 9.
+- The live producer rows map to `build` only.
+- The live checker rows that make rows map to `acceptance` only.
+- The live outcome rows hold `tests`, `review`, `record` and `strategy` only.
+- Status: open: hardening revision after Part A.
+
+## 2026-12-08 — adversarial-F5: the evidence date takes the literal started_at date prefix
+
+- Owner: `bench_evidence`.
+- Date: 2026-12-08.
+- Source: `measure/runs/bench_evidence_20261207/adversarial-3c66bc9.json`.
+- Source log: `measure/runs/bench_evidence_20261207/adversarial-3c66bc9.log`.
+- Finding: F5 [Blocker] adversarial-testing at `3c66bc9`.
+- Reproducer: `evidence_replay.py:161` publishes 2026-12-05 for a `+07:00` timestamp.
+- The defect sits at lines 1849 to 1854 in `harness/export-evidence.py`.
+- Fix: parse `started_at` and take the UTC calendar date.
+- Live check: zero live `started_at` values end with a non-Z offset.
+- The count covers 9140 timestamps in the live outcomes database.
+- Status: open: hardening revision after Part A.
