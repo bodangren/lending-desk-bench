@@ -148,7 +148,7 @@ test folders, fixtures, and `measure/`.
   the run_check database through the `BENCH_EVIDENCE_RUN_CHECK` seam
   when present (fixture copies only in tests; the database is absent in
   v1, so the key stays absent).
-  It reads no `ra-outcomes-*.json` and makes no network call. It writes to
+  With no run_check database it reads no outcome export and no `ra-outcomes-*.json` file in the repository (the `real_work` rows come from the committed `real-work.json`); with the database present it reads the outcome export input FR-4 names (fixture copies only in tests, never a live file) through the seam FR-4 names; it makes no network call in either case. It writes to
   a temp name and renames (FR-1). Part A runs no model and makes no network
   call. Owner role: jr-green.
 - [ ] 1.7 Green: Add `docs/assets/data/evidence.json` to `PUBLISH_ALLOW`
