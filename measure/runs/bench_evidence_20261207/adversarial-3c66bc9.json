@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "role": "adversarial-testing",
+  "track": "bench_evidence_20261207",
+  "phase": "Phase 1: Evidence file version 1 (Part A, due 2026-12-09)",
+  "baseline_sha": "3cbbe5a0f8d5600ec99c8687f32a5aeb9d252fee",
+  "audited_head_sha": "3c66bc903efd85bfc9ab8319c7aa418109296b73",
+  "status": "fail",
+  "summary": "Revision 9 passes the 127-case gate and live consistency checks. Six new fixture replays fail on five distinct publication defects. The late-finding round limit requires human disposition.",
+  "blocking_findings": [
+    "F1 [Blocker] adversarial-testing: harness/export-evidence.py:789-805,291-305 and 1385-1392 permit double-counted or stale regrades. The replay publishes one run id twice with n=2, worst=20 and median=55. With separate source entries it retains score=20 and state=counted instead of score=90 and state=regraded. Rationale: spec.md:134-137 and 395 require one run with its replacement score.",
+    "F2 [Blocker] adversarial-testing: harness/export-evidence.py:527-534 and 1618-1630 compare only the final slash-delimited part of the model key. A counted review for family-a/sibling answers a request for family-b/sibling as scored on 2026-12-05. The requested model has a no-evidence row. Rationale: FR-5 and FR-6 at spec.md:513-532 prohibit sibling evidence and require the exact model.",
+    "F3 [Blocker] adversarial-testing: harness/export-evidence.py:1429-1467 keys coverage on model.key and role alone. Two routed models with canonical ids lab/a and lab/b produce six coverage cells instead of twelve. No row represents lab/b in any role. Rationale: FR-2 at spec.md:295-300 forbids merging distinct canonical ids. FR-5 at 513-515 requires a row for each routed model and role.",
+    "F4 [Blocker] adversarial-testing: harness/export-evidence.py:1359-1406 and 2173 merge the legacy analysis row with a decided outcome row on the same identity. Ten red pass runs for opencode-go/beta-2 disappear from the published document. Only the legacy six-task tests row remains. Rationale: FR-15 at spec.md:910-940 requires a new outcome row at ten decided runs. EV-127 also requires the legacy tests row to remain.",
+    "F5 [Blocker] adversarial-testing: harness/export-evidence.py:1849-1854 uses the literal date prefix of started_at. Ten decided runs at 2026-12-05T01:00:00+07:00 publish evidence_date and both window dates as 2026-12-05, not the UTC date 2026-12-04. A request dated 2026-12-04 falsely gets scored. Rationale: FR-15 at spec.md:916-920 requires the UTC date. FR-6 at 530-533 requires newer evidence."
+  ],
+  "nonblocking_findings": [],
+  "evidence": [
+    "HEAD, phase base and role base agree with the brief. The diff from a308268 to 3c66bc9 changes nine Measure record files only. The product diff adds the exporter and evidence file plus one exact PUBLISH_ALLOW entry.",
+    "Live revision 9: 247 rows, 109 counted, 77 requests (39 scheduled, 38 skipped), ratings []. SHA-256 before and after the checks: 04d3fe63917a205fedc5817148435a5f0997ec56b2e5db8fcb10099173163fb4.",
+    "Live row scan: zero duplicate run ids, counted all-withdrawn rows, counted suite aggregate mismatches, bad outcome totals or provider sets, and multi-provider batch or legacy real-work rows. The six suite-to-role mappings agree with FR-2.",
+    "The allowed gate returned exit 0, Test Files 1 passed, Tests 127 passed, PASS=127, FAIL=0. EV-G2 and EV-G6 reject empty coverage and malformed documents. EV-82 tests the leak-check control. EV-6 exercises real Git discovery and cleanliness.",
+    "The standalone replay runs the copied exporter main with scratch sources and output. It isolates only Git discovery and the clean-tree check; the existing gate exercises both. Each replay executes the actual builder, SQLite reader, request scorer, and serializer as applicable.",
+    "F1: evidence_replay.py:106 and :116 fail. The repeated run has scores 20 and 90 under state regraded, n=2, median=55. The two-entry form preserves the old 20/count state rather than the new 90/regraded state.",
+    "F2: evidence_replay.py:128 fails. Both request ids receive scored and date 2026-12-05. The family-b/sibling review row has not_counted_reason=no evidence.",
+    "F3: evidence_replay.py:142 fails. All six required pairs for canonical id lab/b are absent. EV-50 measures coverage by key only and cannot detect this gap.",
+    "F4: evidence_replay.py:151 fails. The existing beta-2 red producer fixture has six tasks. The matching ten decided outcome passes yield no row with a decided field.",
+    "F5: evidence_replay.py:161 fails. Actual tuple is (2026-12-05, 2026-12-05, 2026-12-05, scored). Expected tuple is (2026-12-04, 2026-12-04, 2026-12-04, scheduled).",
+    "Control at evidence_replay.py:172 passes. Twelve decided runs become ten after the two FR-15 exclusions. Nine decided runs plus a timeout give no outcome row. The valid shared row lists both providers; its notes column is absent from the document.",
+    "Controls at evidence_replay.py:196 and :216 pass. Sticky withdrawals remove all counts and aggregates. A vanished prior row does not return. Batch providers stay separate, suite roles stay correct, and source cost/rating sentinels do not publish.",
+    "The exporter accepts source path flags for external file locations by contract FR-12. FR-20 requires named inputs to exist and have the correct type. EV-161 and EV-162 pass. The prior raw run_id path concern remains recorded in measure/tech-debt.md:20-36; no new path finding.",
+    "FR-17 supersedes the outcome provider ban. The valid two-provider outcome control checks the permitted merge. FR-15 supersedes the strict left-pick rule for new outcome rows; EV-43b verifies the separate filtered input path.",
+    "A4 and A7: Part A delivers no marker-consistency checker or banned-term exclusion filter. No such probe applies to this product. A5: plan.md:1515 claims PASS=127, FAIL=0. The independent gate confirms it.",
+    "No TypeScript production code of this track changes. No local graph database exists. A new TypeScript graph does not apply to the Python exporter.",
+    "All five findings meet the late wrong-result exception. They identify false values or absent rows in the delivered file generator. The current round limit prevents another automatic remediation round. Send the findings to the user.",
+    "Accepted risks from the five review rounds were not reopened. No live row fault is established by this audit. The six replay failures concern fixture-driven publication."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git status --short; git diff --stat 3cbbe5a0..3c66bc9; git diff a308268..3c66bc9 --stat; git diff 3cbbe5a0..3c66bc9 -- harness/export-evidence.py harness/cron-daily.sh",
+    "TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && BENCH_META=1 npx vitest run tests/meta/evidence-file.test.ts --maxWorkers=1\" (exit 0, 127 passed)",
+    "python3 -I harness/tests/meta/adversarial/evidence_replay.py (exit 1, 9 tests, 3 passed, 6 failed)",
+    "python3 -I read-only evidence JSON scan: revision, counts, run ids, role mappings, outcome invariants, provider groups, aggregates, forbidden fields and SHA-256",
+    "rg, cat, and sed: spec, strategy, plan, role and contracts, anti-pattern catalog, prior review results, tech debt and existing test assertions"
+  ],
+  "changed_files": [
+    "harness/tests/meta/adversarial/evidence_replay.py",
+    "measure/runs/bench_evidence_20261207/adversarial-3c66bc9.json",
+    "measure/runs/bench_evidence_20261207/adversarial-3c66bc9.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "escalate_human",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "phase_base_sha": "3cbbe5a0f8d5600ec99c8687f32a5aeb9d252fee",
+  "role_base_sha": "3c66bc903efd85bfc9ab8319c7aa418109296b73",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 3,
+      "evidence": "The live scan passes, but six standalone fixture cases fail on false or absent rows and request answers."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 3,
+      "evidence": "EV-50 checks model keys only, and the 127 passing gate cases miss the six failing replays."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 5,
+      "evidence": "The diff from a308268 to 3c66bc9 changes Measure records only; this audit adds one standalone replay and two audit records."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 5,
+      "evidence": "The gate, six failing publication assertions, three controls and immutable live SHA-256 support the findings."
+    }
+  ]
+}

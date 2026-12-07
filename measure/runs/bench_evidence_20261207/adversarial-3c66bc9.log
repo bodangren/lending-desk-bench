@@ -1,0 +1,12 @@
+MEASURE_AGENT_RESULT
+role: adversarial-testing
+status: complete
+track: bench_evidence_20261207
+phase: Phase 1: Evidence file version 1 (Part A, due 2026-12-09)
+commits: none
+tests_run: evidence-file.test.ts via heavy-run.sh exit 0 (127 passed); python3 -I harness/tests/meta/adversarial/evidence_replay.py exit 1 (3 passed, 6 failed); read-only live consistency scan passed
+files_changed: harness/tests/meta/adversarial/evidence_replay.py; measure/runs/bench_evidence_20261207/adversarial-3c66bc9.json and .log
+plan_updates: none
+known_failures: F1 regrade duplicate and stale score; F2 sibling request; F3 missing canonical coverage; F4 lost outcome row; F5 wrong UTC date and false scored answer
+handoff: Audit fails on five new wrong-result findings. The live revision scan passes. Send all findings to the user under the round limit. The orchestrator may commit the standalone replay and audit records; no production change was made.
+END_MEASURE_AGENT_RESULT
