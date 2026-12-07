@@ -3,7 +3,7 @@ import { chmodSync, copyFileSync, cpSync, existsSync, lstatSync, mkdirSync, mkdt
 import { tmpdir } from "node:os";
 import { basename, join, resolve } from "node:path";
 import { spawnSync } from "node:child_process";
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it } from "vitest";
 import { buildScoreRecord } from "../../score";
 import { GO_CATALOG_URL, pricingSha256, recostUsage, type GoPricing, type RecostInput, type TokenUsage } from "../../go-cost";
 import { envWithoutTrack } from "./score-helpers";
@@ -460,9 +460,46 @@ process.exit(Number(fs.readFileSync(process.env.REGRADE_GRADE_EXIT ?? "/nonexist
       const info = lstatSync(p);
       if (info.isSymbolicLink()) return `${name}->${readlinkSync(p)}`;
       if (info.isDirectory()) return `${name}/`;
-      return `${name}:${readFileSync(p, "utf8")}`;
+      if (!info.isFile()) return `${name}<special>`;
+      try {
+        return `${name}:${readFileSync(p, "utf8")}`;
+      } catch {
+        return `${name}<unreadable>`;
+      }
     }).join("|");
   }
+
+  const stagedRepoRoots: string[] = [];
+
+  // The test removes each staged repo in a finally block. The hook is a backstop.
+  // A read-only candidate directory blocks a plain recursive removal.
+  // The walk restores write permission on directories and regular files first.
+  // The walk does not follow symbolic links.
+  function removeRepoTree(rootPath: string): void {
+    if (existsSync(rootPath)) {
+      const makeRemovable = (p: string): void => {
+        const info = lstatSync(p);
+        if (info.isDirectory()) {
+          chmodSync(p, 0o755);
+          for (const name of readdirSync(p)) makeRemovable(resolve(p, name));
+        } else if (info.isFile()) {
+          chmodSync(p, 0o644);
+        }
+      };
+      try {
+        makeRemovable(rootPath);
+      } catch {
+        // The recursive removal below reports a tree that stays in place.
+      }
+    }
+    rmSync(rootPath, { recursive: true, force: true });
+  }
+
+  afterEach(() => {
+    for (const rootPath of stagedRepoRoots.splice(0, stagedRepoRoots.length)) {
+      removeRepoTree(rootPath);
+    }
+  });
 
   const INVALID_CANDIDATES: Array<[string, (artifacts: string) => void]> = [
     ["a directory", (artifacts) => mkdirSync(resolve(artifacts, "go-catalog-2026-12-04.json"))],
@@ -486,6 +523,103 @@ process.exit(Number(fs.readFileSync(process.env.REGRADE_GRADE_EXIT ?? "/nonexist
         rmSync(repo.root, { recursive: true, force: true });
       }
     }, 120_000);
+  }
+
+  // Fix round 4 (RA-20b, RA-20c): one case for each uncovered table row.
+  // The cases above cover the empty directory and the dangling link.
+  // The control case below covers the regular readable file.
+  // Each new case stages a prior go block.
+  // A dropped candidate then keeps stale economics on the legacy path.
+  const ROUND4_CANDIDATES: Array<{
+    label: string;
+    stage: (artifacts: string) => void;
+    notZero?: boolean;
+    needsNonRoot?: boolean;
+  }> = [
+    {
+      label: "a regular unreadable file (mode 000) (RA-20c)",
+      notZero: true,
+      needsNonRoot: true,
+      stage: (artifacts) => {
+        const candidate = resolve(artifacts, "go-catalog-2026-12-04.json");
+        writeFileSync(candidate, snapshotEnvelope(RUN_CATALOG_BODY));
+        chmodSync(candidate, 0o000);
+      },
+    },
+    {
+      label: "a non-empty directory (RA-20b)",
+      stage: (artifacts) => {
+        const candidate = resolve(artifacts, "go-catalog-2026-12-04.json");
+        mkdirSync(candidate);
+        writeFileSync(resolve(candidate, "entry.txt"), "entry bytes\n");
+      },
+    },
+    {
+      label: "a non-empty directory with mode 0555 (RA-20b)",
+      stage: (artifacts) => {
+        const candidate = resolve(artifacts, "go-catalog-2026-12-04.json");
+        mkdirSync(candidate);
+        writeFileSync(resolve(candidate, "entry.txt"), "entry bytes\n");
+        chmodSync(candidate, 0o555);
+      },
+    },
+    {
+      label: "a symlink to a regular file",
+      stage: (artifacts) => {
+        const target = resolve(artifacts, "snapshot-target.json");
+        writeFileSync(target, snapshotEnvelope(RUN_CATALOG_BODY));
+        symlinkSync(target, resolve(artifacts, "go-catalog-2026-12-04.json"));
+      },
+    },
+    {
+      label: "a symlink to a directory",
+      stage: (artifacts) => {
+        const target = resolve(artifacts, "snapshot-target-dir");
+        mkdirSync(target);
+        writeFileSync(resolve(target, "entry.txt"), "entry bytes\n");
+        symlinkSync(target, resolve(artifacts, "go-catalog-2026-12-04.json"), "dir");
+      },
+    },
+    {
+      label: "a FIFO",
+      stage: (artifacts) => {
+        const candidate = resolve(artifacts, "go-catalog-2026-12-04.json");
+        const made = spawnSync("mkfifo", [candidate], { encoding: "utf8" });
+        expect(made.status, `${made.stdout}\n${made.stderr}`).toBe(0);
+        expect(lstatSync(candidate).isFIFO(), "the stage must create a FIFO").toBe(true);
+      },
+    },
+  ];
+
+  for (const candidate of ROUND4_CANDIDATES) {
+    it.skipIf(candidate.needsNonRoot === true && process.getuid?.() === 0)(
+      `fails closed with GO_SNAPSHOT_ERROR and exit 4 when a snapshot candidate is ${candidate.label}`,
+      () => {
+        const repo = stageRegradeRepo({ withSnapshot: false, priorGo: true });
+        stagedRepoRoots.push(repo.root);
+        try {
+          candidate.stage(repo.artifacts);
+          const before = entryState(repo.artifacts);
+          const priorScore = readFileSync(resolve(repo.artifacts, "score.json"), "utf8");
+          const result = runRegrade(repo, 0);
+          const output = `${result.stdout}\n${result.stderr}`;
+          expect(result.status, output).toBe(4);
+          if (candidate.notZero) expect(result.status, output).not.toBe(0);
+          expect(output).toContain("GO_SNAPSHOT_ERROR");
+          expect(existsSync(resolve(repo.artifacts, "stub-ran")), "the run must not be re-graded from stale economics").toBe(false);
+          expect(existsSync(resolve(repo.artifacts, "score.json")), "the prior score must return at the original path").toBe(true);
+          expect(readFileSync(resolve(repo.artifacts, "score.json"), "utf8"), "the stored record must survive").toBe(priorScore);
+          expect(
+            readdirSync(repo.artifacts).some((name) => name.startsWith("artifacts.prev-")),
+            "no previous artifacts directory may stay nested inside artifacts",
+          ).toBe(false);
+          expect(entryState(repo.artifacts), "the prior artifacts must come back unchanged").toBe(before);
+        } finally {
+          removeRepoTree(repo.root);
+        }
+      },
+      120_000,
+    );
   }
 
   it("copies score.json and every go-catalog-*.json forward and never the decoy", async () => {
