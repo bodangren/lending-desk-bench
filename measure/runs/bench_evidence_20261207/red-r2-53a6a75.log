@@ -1,0 +1,47 @@
+Mid Red retry r2 role log for bench_evidence_20261207 Phase 1g.
+The phase heading is "Phase 1g: Part A fix round 1 (review findings at b9907f1)".
+HEAD at start was 7c9083c with Green WIP exporter e38d10d.
+The tree was clean at start apart from untracked .opencode/, harness/harness/ and harness/wt.txt paths.
+Those paths are unrelated user work and stayed untouched.
+Green blocked on a contradiction in EV-10 and EV-53.
+Each case picked the claude alpha-1 batch row.
+Each case expected the stored old-corp identity.
+The fixture stored that identity on the opencode-go route.
+FR-17 restores stored identity only on the exact route list.
+No exporter can satisfy EV-146 and EV-10 and EV-53 together then.
+The fix changes one fixture route.
+The stored alpha-1 row now carries claude-agent/alpha-1#high.
+Each assertion keeps its meaning.
+The stored identity still restores on a matching route list.
+EV-146 is unchanged.
+Cases checked for previous.json alpha-1 use: EV-3, EV-10, EV-33, EV-35, EV-52, EV-53, EV-70 and EV-103.
+EV-3 reads only the revision.
+EV-33 reads the delta-4 row.
+EV-35 and EV-103 read the gamma-3 withdrawn mark.
+EV-52 reads the gone-1 row.
+EV-70 runs hostile reads that exit 2 before rows matter.
+No checked case changes meaning.
+The Green-tree run exited 0 with 109 passed and 0 failed.
+The run log is measure/runs/bench_evidence_20261207/red-p1g-r2-evidence-file.log.
+A detached worktree of 4f202b2 held the pre-Green exporter.
+The changed fixture file was copied into that worktree.
+The same 13 Red cases failed there with 96 passed.
+EV-10 and EV-53 passed there too.
+The fixture now matches the stored route on both exporters.
+The worktree was removed after the check.
+No difference needs a further fix.
+No production file and no plan file was edited in this retry.
+MEASURE_AGENT_RESULT
+role: mid-red
+status: done
+track: bench_evidence_20261207
+phase: Phase 1g: Part A fix round 1 (review findings at b9907f1)
+baseline_sha: f7ea654fe8893e9e2d9ebad5c10c5dba7e3dc074
+role_base_sha: 7c9083cc892af50e5be10f7d8fb831df50f3c9e8
+resulting_head: 53a6a7574d7fe677fd2c3365ed2f3e2c66707679 (role log commit follows this file)
+commits: 237072bd76c2c588865025bb1d624339b552f30b test(bench_evidence): pin stored identity on the exact route list in EV-10 and EV-53; 53a6a7574d7fe677fd2c3365ed2f3e2c66707679 measure(bench_evidence): record Phase 1g Red retry run log; role log commit adds this file
+tests_run: TMPDIR=/tmp/pg-green heavy-run.sh -c "cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && BENCH_META=1 npx vitest run tests/meta/evidence-file.test.ts --maxWorkers=1" on Green tree HEAD 237072b; exit 0; Tests 109 passed (109); log measure/runs/bench_evidence_20261207/red-p1g-r2-evidence-file.log; detached worktree of 4f202b2 with copied previous.json and symlinked node_modules; exit 1; Tests 13 failed | 96 passed (109); same 13 Red names EV-123, EV-127, EV-128, EV-141 to EV-150; EV-10 and EV-53 pass on the old exporter; worktree removed
+files_changed: harness/tests/meta/fixtures/evidence/previous.json; measure/runs/bench_evidence_20261207/red-p1g-r2-evidence-file.log; this role log
+known_failures: none on the Green tree; on the pre-Green tree at 4f202b2 the 13 Red cases EV-123, EV-127, EV-128 and EV-141 to EV-150 fail as before
+handoff: Green resumes task 1.35 from e38d10d plus this retry; EV-146 unchanged and still pins no restore across a provider change; task 1.34 stays [~] until Green starts; this role edited no production code and no plan file
+END_MEASURE_AGENT_RESULT
