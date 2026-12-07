@@ -1,0 +1,47 @@
+Mid Red role log for bench_evidence_20261207 Phase 1j.
+The phase heading is "Phase 1j: Part A fix round 4 (review findings at e0cf57b)".
+role_base_sha = phase_base_sha = 6d9deee81a654d332a0254102055908605520c26.
+The tree was clean at start apart from untracked .opencode/, harness/harness/ and harness/wt.txt.
+Those paths are unrelated user work.
+They stayed untouched.
+This role stopped blocked before any edit.
+No test file changed.
+No fixture changed.
+No plan line changed.
+No production file changed.
+Tasks 1.45 and 1.46 stay [ ] in plan.md.
+The block is one spec construction gap.
+The FR-21 effort table OLDREV rows need one withdrawn run by old suite revision.
+The table needs that form for a single source entry.
+The revived forms are named in the handoff.
+A single entry holds one fixture_revision value.
+The exporter withdraws every run of an old-revision entry.
+An in-memory probe proved that result for benchmark.json and for tracks.json.
+Each probe row held two runs.
+Each probe row gave counted false with all runs withdrawn.
+No input shape lets Green withdraw one run of a single entry by old revision.
+FR-21 defines no per-run revision field.
+The same gap hits reproducer R-E-C2 in its one-withdrawn form.
+The all-withdrawn form of R-E-C2 stays constructible.
+All other FR-21 cells stay constructible as written.
+The numeric rows N-B1 to N-C1 stay constructible as written.
+The effort LIVE, STICKY and ALLWD rows stay constructible for single and several entries.
+The OLDREV rows stay constructible for several entries.
+A probe confirmed the sticky single-entry mixed defect.
+That probe gave counted true at high effort.
+FR-21 requires counted false with mixed run effort there.
+MEASURE_AGENT_RESULT
+role: mid-red
+status: blocked
+track: bench_evidence_20261207
+phase: Phase 1j: Part A fix round 4 (review findings at e0cf57b)
+baseline_sha: 6d9deee81a654d332a0254102055908605520c26
+role_base_sha: 6d9deee81a654d332a0254102055908605520c26
+resulting_head: 6d9deee81a654d332a0254102055908605520c26 (role log commit follows this file)
+commits: role log commit adds this file only; no test commit; no plan commit
+tests_run: none; no gate run; in-memory python3 -I probe of tracks_rows and benchmark_rows only (single entry at fixture_revision 1 with current revision 2 withdraws both runs in each source; single benchmark entry with sticky low withdrawal gives counted true, effort high, n 1)
+files_changed: measure/runs/bench_evidence_20261207/red-6d9deee.log
+plan_updates: none; tasks 1.45 and 1.46 stay [ ]
+known_failures: none recorded; no Red run happened
+handoff: QUESTION for the orchestrator (spec FR-21, effort table): cells E-DEF-OLDREV, E-NAMED-OLDREV, E-MIXHL-OLDREV, E-MIXDEF-OLDREV, E-NOREC-SUFFIX-OLDREV and E-NOREC-PLAIN-OLDREV in single-source-entry form (benchmark.json and tracks.json), plus reproducer R-E-C2 in its one-withdrawn form, each expect one run withdrawn by old suite revision with at least one live run remaining and counted true (mixed rows: counted false, mixed run effort). No construction exists under the FR-2 shape: fixture_revision is entry-level, so an old-revision single entry withdraws all its runs (probe: counted false, all runs withdrawn, both sources). OPTIONS: (A) amend FR-21 so single-entry OLDREV rows take the all-withdrawn form only (one-withdrawn OLDREV stays for several entries; the ALLWD rows already cover single-entry old revision) and Red loops the table with that amendment; (B) define a per-run revision source field in the spec for benchmark.json and tracks.json that the fixture builder sets and Green reads, and Red writes the single-entry OLDREV cells against that field; (C) name the construction the authors intended for one old-revision withdrawal inside a single entry. Until the orchestrator picks one option, tasks 1.45 and 1.46 stay open and no FR-21 test is written. All other FR-21 cells (numeric rows N-B1 to N-C1; effort LIVE, STICKY and ALLWD for single and several entries; OLDREV for several entries) are constructible as written.
+END_MEASURE_AGENT_RESULT
