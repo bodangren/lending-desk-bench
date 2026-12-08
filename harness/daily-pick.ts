@@ -430,9 +430,11 @@ function selection(args: Args): never {
   // defect (case 6.1.11). The excluded lists sort in byte order.
   const unpriced = [...new Set(publicCatalog.unpriced)].sort(byteOrder);
   const gone = Object.keys(models).filter((id) => !live.includes(id)).sort(byteOrder);
-  const priced = live
-    .filter((id) => publicPriced(id) && Object.hasOwn(models, id) && served.has(`${provider}/${id}`))
-    .sort(byteOrder);
+  // The served list proves a Go run path. A separate price-policy row does
+  // not prove a run path and does not gate a served Go model.
+  const hasRunPath = (id: string): boolean =>
+    provider === "opencode-go" && served.has(`${provider}/${id}`);
+  const priced = live.filter(hasRunPath).sort(byteOrder);
   const unservable = live.filter((id) => publicPriced(id) && !served.has(`${provider}/${id}`)).sort(byteOrder);
   const requests = (id: string): number => {
     const value = models[id]?.requests_per_month;
@@ -498,7 +500,7 @@ function selection(args: Args): never {
   // list, and a superseded model is never on the list.
   const onList = (id: string): boolean => {
     const spec = models[id];
-    if (!spec) return false;
+    if (!spec) return true;
     if (spec.superseded_by) return false;
     if (spec.requests_unlimited === true) return true;
     const rpm = spec.requests_per_month;
