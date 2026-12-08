@@ -176,3 +176,83 @@
 - All live tracks entries have valid required fields.
 - This hypothetical case was not reproduced.
 - Status: open.
+
+## 2026-12-08 — Part B review-a nits at 0895423
+
+- Owner: `bench_evidence`.
+- Date: 2026-12-08.
+- Source: `measure/runs/bench_evidence_20261207/review-a-p2-0895423.json`.
+- Source log: `measure/runs/bench_evidence_20261207/review-a-p2-0895423.log`.
+- Finding: F4 [Nit] review-a at `0895423`.
+- The line `rm -rf "$PUBLISH_SCAN"` lost its two-space indent.
+- The line sits at `harness/cron-daily.sh:274` in `daily_exit`.
+- The indent change adds noise to a reviewed commit.
+- The behaviour stays the same under that change.
+- Fix: restore the two-space indent in a later cleanup.
+- Status: open.
+- Finding: F5 [Nit] review-a at `0895423`.
+- The new `safeRunId` regex sits at `harness/daily-pick.ts:407`.
+- The spec names the run-path rule.
+- The spec names no id pattern for that regex.
+- The regex narrows the served id set.
+- Fix: add a spec line or a plan note for the pattern later.
+- Status: open.
+- Finding: F7 [Nit] review-a at `0895423`.
+- The function `onList` sits at `harness/daily-pick.ts:502`.
+- The function `model_on_list` sits at `harness/cron-daily.sh:553`.
+- Each function now answers on list with no price policy row.
+- FR-9 retires the served-Go-id-plus-policy-row rule.
+- Schedule cases 6.1.9 and 12.2 match that change.
+- The new expectation admits an unpriced served id into the pick.
+- Fix: check that pick list in a later review round.
+- Status: open.
+
+## 2026-12-08 — Part B review-b nits at 0895423
+
+- Owner: `bench_evidence`.
+- Date: 2026-12-08.
+- Source: `measure/runs/bench_evidence_20261207/review-b-p2-0895423.json`.
+- Source log: `measure/runs/bench_evidence_20261207/review-b-p2-0895423.log`.
+- Finding: F1 [Nit] review-b at `0895423`.
+- The watch state write sits at `harness/cron-daily.sh:1251`.
+- The day record write sits at `harness/cron-daily.sh:1257`.
+- Each write uses a direct file write.
+- Neither write uses a temp file with a rename.
+- A kill at the wrong moment leaves truncated JSON.
+- The next run fails clean with exit 2 on that state.
+- FR-9a names no atomicity rule for those writes.
+- Fix: write each file through a temp name and a rename later.
+- Status: open.
+- Finding: F2 [Nit] review-b at `0895423`.
+- The notice echo sits at `harness/cron-daily.sh:200` and `:213`.
+- The commit message echo sits at `harness/cron-daily.sh:1331-1340`.
+- Each echo prints the picked model id with no character filter.
+- The id is bounded and passed as one quoted argument.
+- The id comes from the public catalog and the served list.
+- The spec names no id shape rule for notices.
+- Fix: add a character filter for the id in notices later.
+- Status: open.
+
+## 2026-12-08 — Part B review-c nits at 0895423
+
+- Owner: `bench_evidence`.
+- Date: 2026-12-08.
+- Source: `measure/runs/bench_evidence_20261207/review-c-p2-0895423.json`.
+- Source log: `measure/runs/bench_evidence_20261207/review-c-p2-0895423.log`.
+- Finding: F4 [Nit] review-c at `0895423`.
+- Three Phase 2 role logs add three extra fields.
+- The fields are `baseline_sha`, `role_base_sha` and `resulting_head`.
+- The logs are `red-6a75531.log`, `green-1ef0769.log` and `green-798c276.log`.
+- The template at `contracts.md` lists eleven fields only.
+- Each `resulting_head` value is correct in those logs.
+- Phase 1 closed the same issue through the handoff field.
+- Fix: keep the value in the handoff field in later logs.
+- Status: open.
+- Finding: F5 [Nit] review-c at `0895423`.
+- Plan task 2.9 records PROJECT_LINT exit 0.
+- The named evidence log is `green-p2-project-lint.log`.
+- That log file holds 0 bytes.
+- That file holds no exit code for the claim.
+- The lint command prints nothing on a pass.
+- Fix: keep the exit code with the log in later gate runs.
+- Status: open.
