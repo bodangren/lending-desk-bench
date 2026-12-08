@@ -1,0 +1,107 @@
+
+ RUN  v5.1.2 /home/daniebo/Desktop/lending-desk-bench/harness
+
+stdout | tests/meta/watch-catalog.test.ts > WC-G1 fixture guard > WC-G1 fixture catalog parses with the labeled model count
+=== WC-G1 fixture catalog parses with the labeled model count ===
+
+stdout | tests/meta/watch-catalog.test.ts > WC-1 watch seams > WC-1-flags flags alone work
+=== WC-1-flags flags alone work ===
+
+stdout | tests/meta/watch-catalog.test.ts > WC-1 watch seams > WC-1-seam-catalog BENCH_WATCH_CATALOG alone works
+=== WC-1-seam-catalog BENCH_WATCH_CATALOG alone works ===
+
+stdout | tests/meta/watch-catalog.test.ts > WC-1 watch seams > WC-1-seam-prev BENCH_WATCH_PREV alone works
+=== WC-1-seam-prev BENCH_WATCH_PREV alone works ===
+
+stdout | tests/meta/watch-catalog.test.ts > WC-1 watch seams > WC-1-seam-clock BENCH_WATCH_CLOCK alone works
+=== WC-1-seam-clock BENCH_WATCH_CLOCK alone works ===
+
+stdout | tests/meta/watch-catalog.test.ts > WC-1 watch seams > WC-1-flag-beats-catalog-seam flag catalog beats the catalog seam
+=== WC-1-flag-beats-catalog-seam flag catalog beats the catalog seam ===
+
+stdout | tests/meta/watch-catalog.test.ts > WC-1 watch seams > WC-1-flag-beats-prev-seam flag previous beats the previous seam
+=== WC-1-flag-beats-prev-seam flag previous beats the previous seam ===
+
+stdout | tests/meta/watch-catalog.test.ts > WC-1 watch seams > WC-1-flag-beats-clock-seam flag clock beats the clock seam
+=== WC-1-flag-beats-clock-seam flag clock beats the clock seam ===
+
+stdout | tests/meta/watch-catalog.test.ts > WC-2 round-trip > WC-2 saved record as previous gives no events
+=== WC-2 saved record as previous gives no events ===
+
+stdout | tests/meta/watch-catalog.test.ts > WC-3 watch event types > WC-3-new_model new model fires
+=== WC-3-new_model new model fires ===
+
+stdout | tests/meta/watch-catalog.test.ts > WC-3 watch event types > WC-3-left_model left model fires
+=== WC-3-left_model left model fires ===
+
+stdout | tests/meta/watch-catalog.test.ts > WC-3 watch event types > WC-3-free_offer_new new free offer fires
+=== WC-3-free_offer_new new free offer fires ===
+
+stdout | tests/meta/watch-catalog.test.ts > WC-3 watch event types > WC-3-free_offer_ended ended free offer fires
+=== WC-3-free_offer_ended ended free offer fires ===
+
+stdout | tests/meta/watch-catalog.test.ts > WC-3 watch event types > WC-3-allowance_changed changed allowance fires
+=== WC-3-allowance_changed changed allowance fires ===
+
+stdout | tests/meta/watch-catalog.test.ts > WC-3 watch event types > WC-3-newer_model_in_family newer model in family fires
+=== WC-3-newer_model_in_family newer model in family fires ===
+
+stdout | tests/meta/watch-catalog.test.ts > WC-4 watch exit codes > WC-4-catalog-not-json catalog not JSON exits 2
+=== WC-4-catalog-not-json catalog not JSON exits 2 ===
+
+stdout | tests/meta/watch-catalog.test.ts > WC-4 watch exit codes > WC-4-catalog-renamed renamed catalog envelope exits 2
+=== WC-4-catalog-renamed renamed catalog envelope exits 2 ===
+
+stdout | tests/meta/watch-catalog.test.ts > WC-4 watch exit codes > WC-4-prev-not-json previous state not JSON exits 2
+=== WC-4-prev-not-json previous state not JSON exits 2 ===
+
+stdout | tests/meta/watch-catalog.test.ts > WC-4 watch exit codes > WC-4-prev-missing missing previous state exits 0 with no events
+=== WC-4-prev-missing missing previous state exits 0 with no events ===
+
+stdout | tests/meta/watch-catalog.test.ts > WC-5 missing catalog file > WC-5-flag missing catalog flag path gives no events
+=== WC-5-flag missing catalog flag path gives no events ===
+
+stdout | tests/meta/watch-catalog.test.ts > WC-5 missing catalog file > WC-5-seam missing catalog seam path gives no events
+=== WC-5-seam missing catalog seam path gives no events ===
+
+stdout | tests/meta/watch-catalog.test.ts > WC-6 failed reads mark no left model > WC-6-not-json not-JSON catalog marks no model left
+=== WC-6-not-json not-JSON catalog marks no model left ===
+
+stdout | tests/meta/watch-catalog.test.ts > WC-6 failed reads mark no left model > WC-6-renamed renamed catalog envelope marks no model left
+=== WC-6-renamed renamed catalog envelope marks no model left ===
+
+stdout | tests/meta/watch-catalog.test.ts
+PASS: WC-G1 fixture catalog parses with the labeled model count
+PASS: WC-1-flags flags alone work
+PASS: WC-1-seam-catalog BENCH_WATCH_CATALOG alone works
+PASS: WC-1-seam-prev BENCH_WATCH_PREV alone works
+PASS: WC-1-seam-clock BENCH_WATCH_CLOCK alone works
+PASS: WC-1-flag-beats-catalog-seam flag catalog beats the catalog seam
+PASS: WC-1-flag-beats-prev-seam flag previous beats the previous seam
+PASS: WC-1-flag-beats-clock-seam flag clock beats the clock seam
+PASS: WC-2 saved record as previous gives no events
+PASS: WC-3-new_model new model fires
+PASS: WC-3-left_model left model fires
+PASS: WC-3-free_offer_new new free offer fires
+PASS: WC-3-free_offer_ended ended free offer fires
+PASS: WC-3-allowance_changed changed allowance fires
+PASS: WC-3-newer_model_in_family newer model in family fires
+PASS: WC-4-catalog-not-json catalog not JSON exits 2
+PASS: WC-4-catalog-renamed renamed catalog envelope exits 2
+PASS: WC-4-prev-not-json previous state not JSON exits 2
+PASS: WC-4-prev-missing missing previous state exits 0 with no events
+PASS: WC-5-flag missing catalog flag path gives no events
+PASS: WC-5-seam missing catalog seam path gives no events
+PASS: WC-6-not-json not-JSON catalog marks no model left
+PASS: WC-6-renamed renamed catalog envelope marks no model left
+=== Total: 23 checks (PASS=23, FAIL=0) ===
+
+ ✓ tests/meta/watch-catalog.test.ts (23 tests) 1378ms
+
+ Test Files  1 passed (1)
+      Tests  23 passed (23)
+   Start at  16:05:45
+   Duration  1.49s (tests 98%, import 1%, transform 1%)
+
+JSON report written to /home/daniebo/Desktop/lending-desk-bench/harness/results.json
+EXIT_CODE=0

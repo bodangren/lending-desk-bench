@@ -1,0 +1,23 @@
+
+ RUN  v5.1.2 /home/daniebo/Desktop/lending-desk-bench/harness
+
+stdout | schedule-tests/go-pick-list.test.ts > go pick list > computes the D26 on-list set from the real table
+=== G1 the on-list set equals the 16 models in EV32 order ===
+=== G2 the superseded and under-limit models are off the list ===
+=== G3 the oracle picks the first high-use batch model off the board, never beam-free ===
+
+stdout | schedule-tests/go-pick-list.test.ts
+PASS: G1 the on-list set equals the 16 models in EV32 order
+PASS: G2 the superseded and under-limit models are off the list
+PASS: G3 the oracle picks the first high-use batch model off the board, never beam-free
+=== Total: 3 checks (PASS=3, FAIL=0) ===
+
+ ✓ schedule-tests/go-pick-list.test.ts (1 test) 25ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  15:38:05
+   Duration  127ms (tests 57%, import 21%, transform 16%, worker 6%)
+
+JSON report written to /home/daniebo/Desktop/lending-desk-bench/harness/results.json
+EXIT_CODE=0

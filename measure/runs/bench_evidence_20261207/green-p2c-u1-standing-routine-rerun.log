@@ -1,0 +1,368 @@
+
+ RUN  v5.1.2 /home/daniebo/Desktop/lending-desk-bench/harness
+
+stdout | tests/meta/standing-routine.test.ts > SR-1 to SR-9 routine text > SR-1 five numbered steps in order
+=== SR-1 five numbered steps in order ===
+
+stdout | tests/meta/standing-routine.test.ts > SR-1 to SR-9 routine text > SR-1-step1 step 1 evidence by role type
+=== SR-1-step1 step 1 evidence by role type ===
+
+stdout | tests/meta/standing-routine.test.ts > SR-1 to SR-9 routine text > SR-1-step2 step 2 catalog watch
+=== SR-1-step2 step 2 catalog watch ===
+
+stdout | tests/meta/standing-routine.test.ts > SR-1 to SR-9 routine text > SR-1-step3 step 3 real-work read
+=== SR-1-step3 step 3 real-work read ===
+
+stdout | tests/meta/standing-routine.test.ts > SR-1 to SR-9 routine text > SR-1-step4 step 4 one publication
+=== SR-1-step4 step 4 one publication ===
+
+stdout | tests/meta/standing-routine.test.ts > SR-1 to SR-9 routine text > SR-1-step5 step 5 daily budget
+=== SR-1-step5 step 5 daily budget ===
+
+stdout | tests/meta/standing-routine.test.ts > SR-1 to SR-9 routine text > SR-2 card sentence exact
+=== SR-2 card sentence exact ===
+
+stdout | tests/meta/standing-routine.test.ts > SR-1 to SR-9 routine text > SR-3 dated Go freeze
+=== SR-3 dated Go freeze ===
+
+stdout | tests/meta/standing-routine.test.ts > SR-1 to SR-9 routine text > SR-4 budget 80 percent stop
+=== SR-4 budget 80 percent stop ===
+
+stdout | tests/meta/standing-routine.test.ts > SR-1 to SR-9 routine text > SR-5 retired steps exactly two
+=== SR-5 retired steps exactly two ===
+
+stdout | tests/meta/standing-routine.test.ts > SR-1 to SR-9 routine text > SR-9 no non-Go batch path
+=== SR-9 no non-Go batch path ===
+
+stdout | tests/meta/standing-routine.test.ts > follower cases SR-6 to SR-8 and SR-F > SR-6 cron-daily header invoker
+=== SR-6 cron-daily header invoker ===
+
+stdout | tests/meta/standing-routine.test.ts > follower cases SR-6 to SR-8 and SR-F > SR-F-watch daily job runs the watch step
+=== SR-F-watch daily job runs the watch step ===
+
+stdout | tests/meta/standing-routine.test.ts > follower cases SR-6 to SR-8 and SR-F > SR-F-export daily job runs the evidence export
+=== SR-F-export daily job runs the evidence export ===
+
+stdout | tests/meta/standing-routine.test.ts > follower cases SR-6 to SR-8 and SR-F > SR-F-order watch before export in the daily job
+=== SR-F-order watch before export in the daily job ===
+
+stdout | tests/meta/standing-routine.test.ts > follower cases SR-6 to SR-8 and SR-F > SR-F-allow publish allow list holds evidence.json exactly
+=== SR-F-allow publish allow list holds evidence.json exactly ===
+
+stdout | tests/meta/standing-routine.test.ts > follower cases SR-6 to SR-8 and SR-F > SR-7 README Daily model schedule invoker
+=== SR-7 README Daily model schedule invoker ===
+
+stdout | tests/meta/standing-routine.test.ts > follower cases SR-6 to SR-8 and SR-F > SR-8 README Public results site method section
+=== SR-8 README Public results site method section ===
+
+stdout | tests/meta/standing-routine.test.ts > SR-W job-copy behavior > SR-G1 guard: a docs change publishes with no evidence write
+=== SR-G1 guard: a docs change publishes with no evidence write ===
+
+stdout | tests/meta/standing-routine.test.ts > SR-W job-copy behavior > SR-W1 watch then export once before the publish commit
+=== SR-W1 watch then export once before the publish commit ===
+
+stdout | tests/meta/standing-routine.test.ts > SR-W job-copy behavior > SR-W2 scoreless day still publishes the evidence change
+=== SR-W2 scoreless day still publishes the evidence change ===
+
+stdout | tests/meta/standing-routine.test.ts > SR-W job-copy behavior > SR-W3 exporter exit 3 publishes nothing and records the reason
+=== SR-W3 exporter exit 3 publishes nothing and records the reason ===
+
+stdout | tests/meta/standing-routine.test.ts > SR-W job-copy behavior > SR-W4 exporter exit 2 fails the job and commits nothing
+=== SR-W4 exporter exit 2 fails the job and commits nothing ===
+
+stdout | tests/meta/standing-routine.test.ts > SR-W job-copy behavior > SR-W5 leak in the evidence candidate refuses the push
+=== SR-W5 leak in the evidence candidate refuses the push ===
+
+stdout | tests/meta/standing-routine.test.ts > SR-W6 exact publish allow match > SR-W6 evidence.json accepted
+=== SR-W6 evidence.json accepted ===
+
+stdout | tests/meta/standing-routine.test.ts > SR-W6 exact publish allow match > SR-W6 evidence.jsonx refused
+=== SR-W6 evidence.jsonx refused ===
+
+stdout | tests/meta/standing-routine.test.ts > SR-W6 exact publish allow match > SR-W6 evidence.json.bak refused
+=== SR-W6 evidence.json.bak refused ===
+
+stdout | tests/meta/standing-routine.test.ts > SR-W6 exact publish allow match > SR-W6 other.json refused
+=== SR-W6 other.json refused ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-24 U1 Go freeze guard table > R-U1-1 date=2026-12-07 mode=live picked=yes
+=== R-U1-1 date=2026-12-07 mode=live picked=yes ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-24 U1 Go freeze guard table > R-U1-2 date=2026-12-07 mode=live picked=no
+=== R-U1-2 date=2026-12-07 mode=live picked=no ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-24 U1 Go freeze guard table > R-U1-3 date=2026-12-07 mode=list picked=yes
+=== R-U1-3 date=2026-12-07 mode=list picked=yes ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-24 U1 Go freeze guard table > R-U1-4 date=2026-12-07 mode=list picked=no
+=== R-U1-4 date=2026-12-07 mode=list picked=no ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-24 U1 Go freeze guard table > R-U1-5 date=2026-12-07 mode=dry picked=yes
+=== R-U1-5 date=2026-12-07 mode=dry picked=yes ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-24 U1 Go freeze guard table > R-U1-6 date=2026-12-07 mode=dry picked=no
+=== R-U1-6 date=2026-12-07 mode=dry picked=no ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-24 U1 Go freeze guard table > R-U1-7 date=2026-12-17 mode=live picked=yes
+=== R-U1-7 date=2026-12-17 mode=live picked=yes ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-24 U1 Go freeze guard table > R-U1-8 date=2026-12-17 mode=live picked=no
+=== R-U1-8 date=2026-12-17 mode=live picked=no ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-24 U1 Go freeze guard table > R-U1-9 date=2026-12-17 mode=list picked=yes
+=== R-U1-9 date=2026-12-17 mode=list picked=yes ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-24 U1 Go freeze guard table > R-U1-10 date=2026-12-17 mode=list picked=no
+=== R-U1-10 date=2026-12-17 mode=list picked=no ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-24 U1 Go freeze guard table > R-U1-11 date=2026-12-17 mode=dry picked=yes
+=== R-U1-11 date=2026-12-17 mode=dry picked=yes ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-24 U1 Go freeze guard table > R-U1-12 date=2026-12-17 mode=dry picked=no
+=== R-U1-12 date=2026-12-17 mode=dry picked=no ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-24 U1 Go freeze guard table > R-U1-13 date=2026-12-18 mode=live picked=yes
+=== R-U1-13 date=2026-12-18 mode=live picked=yes ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-24 U1 Go freeze guard table > R-U1-14 date=2026-12-18 mode=live picked=no
+=== R-U1-14 date=2026-12-18 mode=live picked=no ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-24 U1 Go freeze guard table > R-U1-15 date=2026-12-18 mode=list picked=yes
+=== R-U1-15 date=2026-12-18 mode=list picked=yes ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-24 U1 Go freeze guard table > R-U1-16 date=2026-12-18 mode=list picked=no
+=== R-U1-16 date=2026-12-18 mode=list picked=no ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-24 U1 Go freeze guard table > R-U1-17 date=2026-12-18 mode=dry picked=yes
+=== R-U1-17 date=2026-12-18 mode=dry picked=yes ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-24 U1 Go freeze guard table > R-U1-18 date=2026-12-18 mode=dry picked=no
+=== R-U1-18 date=2026-12-18 mode=dry picked=no ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-24 U1 Go freeze guard table > R-U1-19 date=2026-12-19 mode=live picked=yes
+=== R-U1-19 date=2026-12-19 mode=live picked=yes ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-24 U1 Go freeze guard table > R-U1-20 date=2026-12-19 mode=live picked=no
+=== R-U1-20 date=2026-12-19 mode=live picked=no ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-24 U1 Go freeze guard table > R-U1-21 date=2026-12-19 mode=list picked=yes
+=== R-U1-21 date=2026-12-19 mode=list picked=yes ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-24 U1 Go freeze guard table > R-U1-22 date=2026-12-19 mode=list picked=no
+=== R-U1-22 date=2026-12-19 mode=list picked=no ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-24 U1 Go freeze guard table > R-U1-23 date=2026-12-19 mode=dry picked=yes
+=== R-U1-23 date=2026-12-19 mode=dry picked=yes ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-24 U1 Go freeze guard table > R-U1-24 date=2026-12-19 mode=dry picked=no
+=== R-U1-24 date=2026-12-19 mode=dry picked=no ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-24 U1 Go freeze guard table > R-U1-25 date=2027-01-01 mode=live picked=yes
+=== R-U1-25 date=2027-01-01 mode=live picked=yes ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-24 U1 Go freeze guard table > R-U1-26 date=2027-01-01 mode=live picked=no
+=== R-U1-26 date=2027-01-01 mode=live picked=no ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-24 U1 Go freeze guard table > R-U1-27 date=2027-01-01 mode=list picked=yes
+=== R-U1-27 date=2027-01-01 mode=list picked=yes ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-24 U1 Go freeze guard table > R-U1-28 date=2027-01-01 mode=list picked=no
+=== R-U1-28 date=2027-01-01 mode=list picked=no ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-24 U1 Go freeze guard table > R-U1-29 date=2027-01-01 mode=dry picked=yes
+=== R-U1-29 date=2027-01-01 mode=dry picked=yes ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-24 U1 Go freeze guard table > R-U1-30 date=2027-01-01 mode=dry picked=no
+=== R-U1-30 date=2027-01-01 mode=dry picked=no ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-24 U1 Go freeze guard table > R-U1-31 freeze date constant named once beside an FR-10 comment
+=== R-U1-31 freeze date constant ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-24 U3 monthly 80 percent stop table > R-U3-1 window=weekly used=79
+=== R-U3-1 window=weekly used=79 ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-24 U3 monthly 80 percent stop table > R-U3-2 window=weekly used=80
+=== R-U3-2 window=weekly used=80 ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-24 U3 monthly 80 percent stop table > R-U3-3 window=weekly used=80.5
+=== R-U3-3 window=weekly used=80.5 ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-24 U3 monthly 80 percent stop table > R-U3-4 window=weekly used=99
+=== R-U3-4 window=weekly used=99 ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-24 U3 monthly 80 percent stop table > R-U3-5 window=weekly used=100
+=== R-U3-5 window=weekly used=100 ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-24 U3 monthly 80 percent stop table > R-U3-6 window=monthly used=79
+=== R-U3-6 window=monthly used=79 ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-24 U3 monthly 80 percent stop table > R-U3-7 window=monthly used=80
+=== R-U3-7 window=monthly used=80 ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-24 U3 monthly 80 percent stop table > R-U3-8 window=monthly used=80.5
+=== R-U3-8 window=monthly used=80.5 ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-24 U3 monthly 80 percent stop table > R-U3-9 window=monthly used=99
+=== R-U3-9 window=monthly used=99 ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-24 U3 monthly 80 percent stop table > R-U3-10 window=monthly used=100
+=== R-U3-10 window=monthly used=100 ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-24 U4 README and routine text claims > R-U4-1 nightly timer calendar
+=== R-U4-1 nightly timer calendar ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-24 U4 README and routine text claims > R-U4-2 freeze attributed to the job guard
+=== R-U4-2 freeze attributed to the job guard ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-24 U4 README and routine text claims > R-U4-3 go price-copy paragraph restored unchanged
+=== R-U4-3 go price-copy paragraph restored unchanged ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-24 U4 README and routine text claims > R-U4-4 eighty percent stop on either window in README
+=== R-U4-4 eighty percent stop on either window in README ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-24 U4 README and routine text claims > R-U4-5 eighty percent stop on either window in routine
+=== R-U4-5 eighty percent stop on either window in routine ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-24 U4 README and routine text claims > R-U4-6 no old timer calendar in README
+=== R-U4-6 no old timer calendar in README ===
+
+stdout | tests/meta/standing-routine.test.ts > guards that pass at Red > SR-G2 standing fixtures parse and hold labeled values
+=== SR-G2 standing fixtures parse and hold labeled values ===
+
+stdout | tests/meta/standing-routine.test.ts
+PASS: SR-1 five numbered steps in order
+PASS: SR-1-step1 step 1 evidence by role type
+PASS: SR-1-step2 step 2 catalog watch
+PASS: SR-1-step3 step 3 real-work read
+PASS: SR-1-step4 step 4 one publication
+PASS: SR-1-step5 step 5 daily budget
+PASS: SR-2 card sentence exact
+PASS: SR-3 dated Go freeze
+PASS: SR-4 budget 80 percent stop
+PASS: SR-5 retired steps exactly two
+PASS: SR-9 no non-Go batch path
+PASS: SR-6 cron-daily header invoker
+PASS: SR-F-watch daily job runs the watch step
+PASS: SR-F-export daily job runs the evidence export
+PASS: SR-F-order watch before export in the daily job
+PASS: SR-F-allow publish allow list holds evidence.json exactly
+PASS: SR-7 README Daily model schedule invoker
+PASS: SR-8 README Public results site method section
+PASS: SR-G1 guard: a docs change publishes with no evidence write
+PASS: SR-W1 watch then export once before the publish commit
+PASS: SR-W2 scoreless day still publishes the evidence change
+PASS: SR-W3 exporter exit 3 publishes nothing and records the reason
+PASS: SR-W4 exporter exit 2 fails the job and commits nothing
+PASS: SR-W5 leak in the evidence candidate refuses the push
+PASS: SR-W6 evidence.json accepted
+PASS: SR-W6 evidence.jsonx refused
+PASS: SR-W6 evidence.json.bak refused
+PASS: SR-W6 other.json refused
+PASS: R-U1-1 date=2026-12-07 mode=live picked=yes
+PASS: R-U1-2 date=2026-12-07 mode=live picked=no
+PASS: R-U1-3 date=2026-12-07 mode=list picked=yes
+PASS: R-U1-4 date=2026-12-07 mode=list picked=no
+PASS: R-U1-5 date=2026-12-07 mode=dry picked=yes
+PASS: R-U1-6 date=2026-12-07 mode=dry picked=no
+PASS: R-U1-7 date=2026-12-17 mode=live picked=yes
+PASS: R-U1-8 date=2026-12-17 mode=live picked=no
+PASS: R-U1-9 date=2026-12-17 mode=list picked=yes
+PASS: R-U1-10 date=2026-12-17 mode=list picked=no
+PASS: R-U1-11 date=2026-12-17 mode=dry picked=yes
+PASS: R-U1-12 date=2026-12-17 mode=dry picked=no
+PASS: R-U1-13 date=2026-12-18 mode=live picked=yes
+PASS: R-U1-14 date=2026-12-18 mode=live picked=no
+PASS: R-U1-15 date=2026-12-18 mode=list picked=yes
+PASS: R-U1-16 date=2026-12-18 mode=list picked=no
+PASS: R-U1-17 date=2026-12-18 mode=dry picked=yes
+PASS: R-U1-18 date=2026-12-18 mode=dry picked=no
+PASS: R-U1-19 date=2026-12-19 mode=live picked=yes
+PASS: R-U1-20 date=2026-12-19 mode=live picked=no
+PASS: R-U1-21 date=2026-12-19 mode=list picked=yes
+PASS: R-U1-22 date=2026-12-19 mode=list picked=no
+PASS: R-U1-23 date=2026-12-19 mode=dry picked=yes
+PASS: R-U1-24 date=2026-12-19 mode=dry picked=no
+PASS: R-U1-25 date=2027-01-01 mode=live picked=yes
+PASS: R-U1-26 date=2027-01-01 mode=live picked=no
+PASS: R-U1-27 date=2027-01-01 mode=list picked=yes
+PASS: R-U1-28 date=2027-01-01 mode=list picked=no
+PASS: R-U1-29 date=2027-01-01 mode=dry picked=yes
+PASS: R-U1-30 date=2027-01-01 mode=dry picked=no
+PASS: R-U1-31 freeze date constant
+PASS: R-U3-1 window=weekly used=79
+PASS: R-U3-2 window=weekly used=80
+PASS: R-U3-3 window=weekly used=80.5
+PASS: R-U3-4 window=weekly used=99
+PASS: R-U3-5 window=weekly used=100
+PASS: R-U3-6 window=monthly used=79
+PASS: R-U3-7 window=monthly used=80
+PASS: R-U3-8 window=monthly used=80.5
+PASS: R-U3-9 window=monthly used=99
+PASS: R-U3-10 window=monthly used=100
+PASS: R-U4-1 nightly timer calendar
+PASS: R-U4-2 freeze attributed to the job guard
+PASS: R-U4-3 go price-copy paragraph restored unchanged
+PASS: R-U4-4 eighty percent stop on either window in README
+PASS: R-U4-5 eighty percent stop on either window in routine
+PASS: R-U4-6 no old timer calendar in README
+PASS: SR-G2 standing fixtures parse and hold labeled values
+=== Total: 76 checks (PASS=76, FAIL=0) ===
+
+ ✓ tests/meta/standing-routine.test.ts (76 tests) 76285ms
+   ✓ SR-W job-copy behavior (6)
+     ✓ SR-G1 guard: a docs change publishes with no evidence write 3015ms
+     ✓ SR-W1 watch then export once before the publish commit 2992ms
+     ✓ SR-W2 scoreless day still publishes the evidence change 2976ms
+     ✓ SR-W3 exporter exit 3 publishes nothing and records the reason 2290ms
+     ✓ SR-W4 exporter exit 2 fails the job and commits nothing 2265ms
+     ✓ SR-W5 leak in the evidence candidate refuses the push 2934ms
+   ✓ FR-24 U1 Go freeze guard table (31)
+     ✓ R-U1-1 date=2026-12-07 mode=live picked=yes 2453ms
+     ✓ R-U1-2 date=2026-12-07 mode=live picked=no 834ms
+     ✓ R-U1-3 date=2026-12-07 mode=list picked=yes 2475ms
+     ✓ R-U1-4 date=2026-12-07 mode=list picked=no 808ms
+     ✓ R-U1-5 date=2026-12-07 mode=dry picked=yes 975ms
+     ✓ R-U1-6 date=2026-12-07 mode=dry picked=no 774ms
+     ✓ R-U1-7 date=2026-12-17 mode=live picked=yes 2441ms
+     ✓ R-U1-8 date=2026-12-17 mode=live picked=no 777ms
+     ✓ R-U1-9 date=2026-12-17 mode=list picked=yes 2510ms
+     ✓ R-U1-10 date=2026-12-17 mode=list picked=no 806ms
+     ✓ R-U1-11 date=2026-12-17 mode=dry picked=yes 974ms
+     ✓ R-U1-12 date=2026-12-17 mode=dry picked=no 776ms
+     ✓ R-U1-13 date=2026-12-18 mode=live picked=yes 2806ms
+     ✓ R-U1-14 date=2026-12-18 mode=live picked=no 783ms
+     ✓ R-U1-15 date=2026-12-18 mode=list picked=yes 2944ms
+     ✓ R-U1-16 date=2026-12-18 mode=list picked=no 835ms
+     ✓ R-U1-17 date=2026-12-18 mode=dry picked=yes 1043ms
+     ✓ R-U1-18 date=2026-12-18 mode=dry picked=no 810ms
+     ✓ R-U1-19 date=2026-12-19 mode=live picked=yes 2829ms
+     ✓ R-U1-20 date=2026-12-19 mode=live picked=no 806ms
+     ✓ R-U1-21 date=2026-12-19 mode=list picked=yes 2943ms
+     ✓ R-U1-22 date=2026-12-19 mode=list picked=no 837ms
+     ✓ R-U1-23 date=2026-12-19 mode=dry picked=yes 1050ms
+     ✓ R-U1-24 date=2026-12-19 mode=dry picked=no 799ms
+     ✓ R-U1-25 date=2027-01-01 mode=live picked=yes 2793ms
+     ✓ R-U1-26 date=2027-01-01 mode=live picked=no 804ms
+     ✓ R-U1-27 date=2027-01-01 mode=list picked=yes 8327ms
+     ✓ R-U1-28 date=2027-01-01 mode=list picked=no 838ms
+     ✓ R-U1-29 date=2027-01-01 mode=dry picked=yes 1063ms
+     ✓ R-U1-30 date=2027-01-01 mode=dry picked=no 796ms
+   ✓ FR-24 U3 monthly 80 percent stop table (10)
+     ✓ R-U3-1 window=weekly used=79 1058ms
+     ✓ R-U3-2 window=weekly used=80 1073ms
+     ✓ R-U3-3 window=weekly used=80.5 935ms
+     ✓ R-U3-4 window=weekly used=99 944ms
+     ✓ R-U3-5 window=weekly used=100 938ms
+     ✓ R-U3-6 window=monthly used=79 1074ms
+     ✓ R-U3-7 window=monthly used=80 1062ms
+     ✓ R-U3-8 window=monthly used=80.5 954ms
+     ✓ R-U3-9 window=monthly used=99 965ms
+     ✓ R-U3-10 window=monthly used=100 983ms
+
+ Test Files  1 passed (1)
+      Tests  76 passed (76)
+   Start at  15:13:46
+   Duration  76.40s (tests 100%)
+
+JSON report written to /home/daniebo/Desktop/lending-desk-bench/harness/results.json
+EXIT_CODE=0

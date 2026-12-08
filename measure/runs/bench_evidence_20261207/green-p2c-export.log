@@ -1,0 +1,39 @@
+outcomes: excluded decided runs: route_shape=1061 left_pick=3 ran_on_differs=0 role_no_row=1441 bad_started_at=0
+EXIT_CODE=0
+exported in a clean detached worktree at 57c0fef71186796d712f312fb5f7913400e2998a
+live catalog fetched with go-catalog.ts public-list; body supplied through --catalog
+candidate: revision=10 rows=248 requests=77 published_at=2026-12-08T08:58:28Z
+bench_commit=57c0fef71186796d712f312fb5f7913400e2998a
+leak-check.ts over candidate preview: exit 0
+row diff from revision 9: 1 added, 0 removed, 10 changed by key
+new row opus/review/real_work/medium: new live decided runs reached the threshold
+changed row glm-5.4/review/real_work/high: new live decided runs and run_check updates
+changed row gpt-6.2-sol/review/real_work/high: new live decided runs and checked run_check updates
+changed row kimi-for-coding/review/real_work/default: new live decided runs and run_check updates
+changed row minimax-m3/review/real_work/high: new live decided runs and run_check updates
+changed row minimax-m3.1-flash/review/real_work/default: new live decided runs and run_check updates
+changed row muse-spark-1.3-contributor/tests/real_work/high: new live decided runs and run_check updates
+changed row sonnet/review/real_work/xhigh: new live decided runs and run_check updates
+changed row sonnet/strategy/real_work/xhigh: new live decided runs and run_check updates
+changed row tinsel-alpha-free/record/real_work/default: new live decided runs and run_check updates
+changed row tinsel-alpha-free/tests/real_work/default: new live decided runs and run_check updates
+U2 changed no row: live catalog covers all five routed Go models
+all 39 scheduled answers use 2026-12-09 per FR-6; 38 skipped answers retain no-batch-path reason
+EXIT_CODE=0
+U2 live routes and catalog ids: deepseek-v4.1-flash, mimo-v2.6-flash, muse-spark-1.3-contributor, glm-5.3, hy4-flash; all five bases are present
+39 scheduled request dates changed from 2026-12-08 to 2026-12-09 because the fresh export clock advances FR-6 next_day
+revision 10 grouped facts (role/area: rows, counted, high, medium, low, xhigh, default, unrecorded, dated)
+acceptance/batch: 14, 0, 0, 0, 0, 0, 0, 14, 0
+acceptance/real_work: 26, 13, 13, 0, 0, 0, 3, 10, 26
+build/batch: 51, 33, 0, 0, 0, 0, 33, 18, 33
+build/real_work: 9, 0, 1, 0, 0, 0, 6, 2, 9
+record/batch: 24, 0, 0, 0, 0, 0, 0, 24, 0
+record/real_work: 5, 5, 2, 0, 0, 0, 3, 0, 5
+review/batch: 20, 6, 4, 0, 0, 0, 0, 16, 7
+review/real_work: 30, 27, 19, 1, 0, 1, 6, 0, 30
+strategy/batch: 24, 0, 0, 0, 0, 0, 0, 24, 0
+strategy/real_work: 4, 4, 2, 0, 0, 1, 1, 0, 4
+tests/batch: 35, 16, 0, 0, 0, 0, 16, 19, 16
+tests/real_work: 6, 6, 3, 0, 0, 0, 3, 0, 6
+Other effort values on 3 uncounted review real_work rows: max=2, thinking=1; unchanged from revision 9.
+request totals: scheduled=39 for 2026-12-09; skipped=38, reason=no batch path for this provider; scored=0

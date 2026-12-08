@@ -1,0 +1,15 @@
+
+ RUN  v5.1.2 /home/daniebo/Desktop/lending-desk-bench/harness
+
+ ✓ schedule-tests/daily-selfcheck-default.test.ts (2 tests) 2630ms
+   ✓ the self-check of the daily job of FR-9 (2)
+     ✓ gives each batch the logic self-check when the caller sets no value 1302ms
+     ✓ keeps the self-check of an explicit caller value 1326ms
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  15:43:48
+   Duration  2.76s (tests 98%, transform 1%)
+
+JSON report written to /home/daniebo/Desktop/lending-desk-bench/harness/results.json
+EXIT_CODE=0
