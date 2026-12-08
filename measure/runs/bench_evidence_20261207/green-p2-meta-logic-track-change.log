@@ -1,0 +1,1704 @@
+
+> test:meta:logic
+> BENCH_META=1 vitest run tests/meta --maxWorkers=1 --exclude 'tests/meta/runtime-isolation*.ts' --exclude 'tests/meta/run-executor-provenance.test.ts'
+
+
+ RUN  v5.1.2 /home/daniebo/Desktop/lending-desk-bench/harness
+
+stdout | tests/meta/standing-routine.test.ts > SR-1 to SR-9 routine text > SR-1 five numbered steps in order
+=== SR-1 five numbered steps in order ===
+
+stdout | tests/meta/standing-routine.test.ts > SR-1 to SR-9 routine text > SR-1-step1 step 1 evidence by role type
+=== SR-1-step1 step 1 evidence by role type ===
+
+stdout | tests/meta/standing-routine.test.ts > SR-1 to SR-9 routine text > SR-1-step2 step 2 catalog watch
+=== SR-1-step2 step 2 catalog watch ===
+
+stdout | tests/meta/standing-routine.test.ts > SR-1 to SR-9 routine text > SR-1-step3 step 3 real-work read
+=== SR-1-step3 step 3 real-work read ===
+
+stdout | tests/meta/standing-routine.test.ts > SR-1 to SR-9 routine text > SR-1-step4 step 4 one publication
+=== SR-1-step4 step 4 one publication ===
+
+stdout | tests/meta/standing-routine.test.ts > SR-1 to SR-9 routine text > SR-1-step5 step 5 daily budget
+=== SR-1-step5 step 5 daily budget ===
+
+stdout | tests/meta/standing-routine.test.ts > SR-1 to SR-9 routine text > SR-2 card sentence exact
+=== SR-2 card sentence exact ===
+
+stdout | tests/meta/standing-routine.test.ts > SR-1 to SR-9 routine text > SR-3 dated Go freeze
+=== SR-3 dated Go freeze ===
+
+stdout | tests/meta/standing-routine.test.ts > SR-1 to SR-9 routine text > SR-4 budget 80 percent stop
+=== SR-4 budget 80 percent stop ===
+
+stdout | tests/meta/standing-routine.test.ts > SR-1 to SR-9 routine text > SR-5 retired steps exactly two
+=== SR-5 retired steps exactly two ===
+
+stdout | tests/meta/standing-routine.test.ts > SR-1 to SR-9 routine text > SR-9 no non-Go batch path
+=== SR-9 no non-Go batch path ===
+
+stdout | tests/meta/standing-routine.test.ts > follower cases SR-6 to SR-8 and SR-F > SR-6 cron-daily header invoker
+=== SR-6 cron-daily header invoker ===
+
+stdout | tests/meta/standing-routine.test.ts > follower cases SR-6 to SR-8 and SR-F > SR-F-watch daily job runs the watch step
+=== SR-F-watch daily job runs the watch step ===
+
+stdout | tests/meta/standing-routine.test.ts > follower cases SR-6 to SR-8 and SR-F > SR-F-export daily job runs the evidence export
+=== SR-F-export daily job runs the evidence export ===
+
+stdout | tests/meta/standing-routine.test.ts > follower cases SR-6 to SR-8 and SR-F > SR-F-order watch before export in the daily job
+=== SR-F-order watch before export in the daily job ===
+
+stdout | tests/meta/standing-routine.test.ts > follower cases SR-6 to SR-8 and SR-F > SR-F-allow publish allow list holds evidence.json exactly
+=== SR-F-allow publish allow list holds evidence.json exactly ===
+
+stdout | tests/meta/standing-routine.test.ts > follower cases SR-6 to SR-8 and SR-F > SR-7 README Daily model schedule invoker
+=== SR-7 README Daily model schedule invoker ===
+
+stdout | tests/meta/standing-routine.test.ts > follower cases SR-6 to SR-8 and SR-F > SR-8 README Public results site method section
+=== SR-8 README Public results site method section ===
+
+stdout | tests/meta/standing-routine.test.ts > SR-W job-copy behavior > SR-G1 guard: a docs change publishes with no evidence write
+=== SR-G1 guard: a docs change publishes with no evidence write ===
+
+stdout | tests/meta/standing-routine.test.ts > SR-W job-copy behavior > SR-W1 watch then export once before the publish commit
+=== SR-W1 watch then export once before the publish commit ===
+
+stdout | tests/meta/standing-routine.test.ts > SR-W job-copy behavior > SR-W2 scoreless day still publishes the evidence change
+=== SR-W2 scoreless day still publishes the evidence change ===
+
+stdout | tests/meta/standing-routine.test.ts > SR-W job-copy behavior > SR-W3 exporter exit 3 publishes nothing and records the reason
+=== SR-W3 exporter exit 3 publishes nothing and records the reason ===
+
+stdout | tests/meta/standing-routine.test.ts > SR-W job-copy behavior > SR-W4 exporter exit 2 fails the job and commits nothing
+=== SR-W4 exporter exit 2 fails the job and commits nothing ===
+
+stdout | tests/meta/standing-routine.test.ts > SR-W job-copy behavior > SR-W5 leak in the evidence candidate refuses the push
+=== SR-W5 leak in the evidence candidate refuses the push ===
+
+stdout | tests/meta/standing-routine.test.ts > SR-W6 exact publish allow match > SR-W6 evidence.json accepted
+=== SR-W6 evidence.json accepted ===
+
+stdout | tests/meta/standing-routine.test.ts > SR-W6 exact publish allow match > SR-W6 evidence.jsonx refused
+=== SR-W6 evidence.jsonx refused ===
+
+stdout | tests/meta/standing-routine.test.ts > SR-W6 exact publish allow match > SR-W6 evidence.json.bak refused
+=== SR-W6 evidence.json.bak refused ===
+
+stdout | tests/meta/standing-routine.test.ts > SR-W6 exact publish allow match > SR-W6 other.json refused
+=== SR-W6 other.json refused ===
+
+stdout | tests/meta/standing-routine.test.ts > guards that pass at Red > SR-G2 standing fixtures parse and hold labeled values
+=== SR-G2 standing fixtures parse and hold labeled values ===
+
+stdout | tests/meta/standing-routine.test.ts
+PASS: SR-1 five numbered steps in order
+FAIL: SR-1-step1 step 1 evidence by role type: SR-1-step1 step 1 evidence by role type: step 1 must name one of [review-run.sh]: expected false to be true // Object.is equality
+FAIL: SR-1-step2 step 2 catalog watch: SR-1-step2 step 2 catalog watch: step 2 must name one of [new model]: expected false to be true // Object.is equality
+PASS: SR-1-step3 step 3 real-work read
+FAIL: SR-1-step4 step 4 one publication: SR-1-step4 step 4 one publication: step 4 must name one of [one publication]: expected false to be true // Object.is equality
+PASS: SR-1-step5 step 5 daily budget
+FAIL: SR-2 card sentence exact: SR-2 card sentence: routine must hold the exact sentence "A new or changed model enters the next pick": expected false to be true // Object.is equality
+PASS: SR-3 dated Go freeze
+PASS: SR-4 budget 80 percent stop
+FAIL: SR-5 retired steps exactly two: SR-5 retired steps: item 1 must name the Go-only pick with select_model and daily-pick.ts: [2mexpect([22m[31mreceived[39m[2m).toSatisfy()[22m
+
+Expected value to satisfy:
+[32m[Function anonymous][39m
+
+Received:
+[31m"- **go-only pick:** `select_model()` in `harness/cron-daily.sh` selected one"[39m
+FAIL: SR-9 no non-Go batch path: SR-9 no non-Go batch path: routine must state that Part B adds no non-Go batch path: expected false to be true // Object.is equality
+FAIL: SR-6 cron-daily header invoker: SR-6 cron-daily header invoker: first 40 lines must name harness/standing-routine.md: expected false to be true // Object.is equality
+FAIL: SR-F-watch daily job runs the watch step: SR-F-watch daily job runs the watch step: harness/cron-daily.sh body must invoke watch-catalog.py: expected false to be true // Object.is equality
+FAIL: SR-F-export daily job runs the evidence export: SR-F-export daily job runs the evidence export: harness/cron-daily.sh body must invoke export-evidence.py: expected false to be true // Object.is equality
+FAIL: SR-F-order watch before export in the daily job: SR-F-order watch before export: watch-catalog.py invocation must exist: expected -1 to be greater than or equal to 0
+PASS: SR-F-allow publish allow list holds evidence.json exactly
+FAIL: SR-7 README Daily model schedule invoker: SR-7 README Daily model schedule invoker: section must link harness/standing-routine.md: expected false to be true // Object.is equality
+FAIL: SR-8 README Public results site method section: SR-8 README method section: Public results site must name docs/assets/data/evidence.json: expected false to be true // Object.is equality
+PASS: SR-G1 guard: a docs change publishes with no evidence write
+FAIL: SR-W1 watch then export once before the publish commit: SR-W1 order: call log must be watch then export, each once; stdout=DAILY START 2026-12-08T09:59:06+07:00
+DAILY OPENCODE_HOME /tmp/pg-green/standing-routine-VxDNhV/repo/.tmp/opencode-host-daily-2006551
+DAILY CATCHUP local=2026-12-08 run_day=no board=0 due=16
+DAILY HEAVY /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh
+DAILY SKIP go-guard: weekly used 81 percent
+DAILY RUNNER exit=0
+DAILY RUNS 0
+DAILY PUBLISH none
+DAILY END 2026-12-08T09:59:07+07:00
+OPENCODE_HOME CLEANUP stopped=0 path=/tmp/pg-green/standing-routine-VxDNhV/repo/.tmp/opencode-host-daily-2006551
+DAILY NOTIFY lending-desk-daily SKIP 2026-10-26 exit=3: go-guard weekly used 81 percent; publish=none rows=0
+ stderr=DAILY_PICK date=2026-10-26 model=glm-5.2 reason=untested last_test=none candidates=1 eligible=1 untested=1
+publish: no model page: docs/assets/data/benchmark.json is missing or unreadable
+publish: no model page: docs/assets/data/benchmark.json is missing or unreadable
+: expected [] to deeply equal [ 'watch', 'export' ]
+FAIL: SR-W2 scoreless day still publishes the evidence change: SR-W2 scoreless publish: the line must not be DAILY PUBLISH none
+DAILY START 2026-12-08T09:59:08+07:00
+DAILY OPENCODE_HOME /tmp/pg-green/standing-routine-Hgk2n3/repo/.tmp/opencode-host-daily-2007923
+DAILY CATCHUP local=2026-12-08 run_day=no board=0 due=16
+DAILY HEAVY /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh
+DAILY SKIP go-guard: weekly used 81 percent
+DAILY RUNNER exit=0
+DAILY RUNS 0
+DAILY PUBLISH none
+DAILY END 2026-12-08T09:59:09+07:00
+OPENCODE_HOME CLEANUP stopped=0 path=/tmp/pg-green/standing-routine-Hgk2n3/repo/.tmp/opencode-host-daily-2007923
+DAILY NOTIFY lending-desk-daily SKIP 2026-10-26 exit=3: go-guard weekly used 81 percent; publish=none rows=0
+
+DAILY_PICK date=2026-10-26 model=glm-5.2 reason=untested last_test=none candidates=1 eligible=1 untested=1
+publish: no model page: docs/assets/data/benchmark.json is missing or unreadable
+publish: no model page: docs/assets/data/benchmark.json is missing or unreadable
+: expected [ 'DAILY PUBLISH none' ] to deeply equal []
+FAIL: SR-W3 exporter exit 3 publishes nothing and records the reason: SR-W3 exit 3: the exporter stub must have run: expected [] to include 'export'
+FAIL: SR-W4 exporter exit 2 fails the job and commits nothing: SR-W4 exit 2: the exporter stub must have run: expected [] to include 'export'
+FAIL: SR-W5 leak in the evidence candidate refuses the push: SR-W5 leak scan: the exporter stub must have run: expected [] to include 'export'
+PASS: SR-W6 evidence.json accepted
+PASS: SR-W6 evidence.jsonx refused
+PASS: SR-W6 evidence.json.bak refused
+PASS: SR-W6 other.json refused
+PASS: SR-G2 standing fixtures parse and hold labeled values
+=== Total: 29 checks (PASS=12, FAIL=17) ===
+
+ ❯ tests/meta/standing-routine.test.ts (29 tests | 17 failed) 18998ms
+   ❯ SR-1 to SR-9 routine text (11)
+     ✓ SR-1 five numbered steps in order 2ms
+     × SR-1-step1 step 1 evidence by role type 5ms
+     × SR-1-step2 step 2 catalog watch 1ms
+     ✓ SR-1-step3 step 3 real-work read 0ms
+     × SR-1-step4 step 4 one publication 1ms
+     ✓ SR-1-step5 step 5 daily budget 0ms
+     × SR-2 card sentence exact 1ms
+     ✓ SR-3 dated Go freeze 1ms
+     ✓ SR-4 budget 80 percent stop 0ms
+     × SR-5 retired steps exactly two 2ms
+     × SR-9 no non-Go batch path 1ms
+   ❯ follower cases SR-6 to SR-8 and SR-F (7)
+     × SR-6 cron-daily header invoker 1ms
+     × SR-F-watch daily job runs the watch step 2ms
+     × SR-F-export daily job runs the evidence export 1ms
+     × SR-F-order watch before export in the daily job 1ms
+     ✓ SR-F-allow publish allow list holds evidence.json exactly 0ms
+     × SR-7 README Daily model schedule invoker 1ms
+     × SR-8 README Public results site method section 1ms
+   ❯ SR-W job-copy behavior (6)
+     ✓ SR-G1 guard: a docs change publishes with no evidence write 7957ms
+     × SR-W1 watch then export once before the publish commit 2178ms
+     × SR-W2 scoreless day still publishes the evidence change 2173ms
+     × SR-W3 exporter exit 3 publishes nothing and records the reason 2205ms
+     × SR-W4 exporter exit 2 fails the job and commits nothing 2188ms
+     × SR-W5 leak in the evidence candidate refuses the push 2180ms
+   ✓ SR-W6 exact publish allow match (4)
+     ✓ SR-W6 evidence.json accepted 24ms
+     ✓ SR-W6 evidence.jsonx refused 24ms
+     ✓ SR-W6 evidence.json.bak refused 23ms
+     ✓ SR-W6 other.json refused 23ms
+   ✓ guards that pass at Red (1)
+     ✓ SR-G2 standing fixtures parse and hold labeled values 1ms
+ ❯ tests/meta/go-catalog-run-wiring.test.ts (6 tests | 1 failed) 12566ms
+   ❯ run.sh Go preflight wiring (6)
+     ✓ resets the stale snapshot, runs the preflight, and starts the model after the snapshot exists 3518ms
+     ✓ stops the run with exit 2 on an HTTP 404 and never starts the container 1850ms
+     ✓ stops the run with exit 2 for a model the catalog does not hold 1792ms
+     ✓ stops the run with exit 2 for a priced model the served list does not hold 1780ms
+     ✓ runs no fetch for the local provider 1814ms
+     × keeps the preflight running when the served-file seam is absent 1811ms
+ ✓ tests/meta/executor-model-route.test.ts (81 tests) 146448ms
+   ✓ F2/FR2: the real run.sh keeps the catalog model unchanged (1)
+     ✓ a catalog-present model gets exact config bytes, no providers key, and no API call 3988ms
+   ✓ F2/FR1: the real run.sh routes a catalog-missing model through the helper (1)
+     ✓ a catalog-missing model gets the three-field provider block with exact bytes 4021ms
+   ✓ F1/F2: every failure class exits 2 through the real run.sh (8)
+     ✓ a disabled entry exits 2 with one reason and no config, staging, provenance, or score 2334ms
+     ✓ an inactive entry exits 2 with one reason and no config, staging, provenance, or score 2284ms
+     ✓ a missing active entry exits 2 with one reason and no config, staging, provenance, or score 2276ms
+     ✓ an unreachable local API base, so no leak can reach the real default API exits 2 with one reason and no config, staging, provenance, or score 2347ms
+     ✓ malformed JSON exits 2 with one reason and no config, staging, provenance, or score 2284ms
+     ✓ a model ID with a space exits 2 at the Go preflight with no config, staging, provenance, or score 2151ms
+     ✓ a model ID with a semicolon exits 2 at the Go preflight with no config, staging, provenance, or score 2081ms
+     ✓ a redirect exits 2 and never calls the valid redirect target 2311ms
+   ✓ F6/D2: the catalog test is scoped to the requested provider object (4)
+     ✓ a model ID present only under another provider is a miss with the provider block 3971ms
+     ✓ a binary with no parseable catalog exits 2 instead of taking the miss path 2300ms
+     ✓ a binary with a truncated catalog object exits 2 instead of taking the miss path 2272ms
+     ✓ a missing provider object is a miss, or exits 2 with one reason 2334ms
+   ✓ F5/FR1: the ten-second deadline covers the whole read (2)
+     ✓ a finite slow response that ends after the deadline exits 2 within a bounded time 10049ms
+     ✓ a never-ending drip exits 2 10047ms
+   ✓ F9/FR3: the route runs in a temp repo with a Podman tripwire (1)
+     ✓ a missing-model run writes its run, config, and Podman record under the temp repo 3993ms
+   ✓ F5/FR1: a slow-header response ends at the ten-second deadline (1)
+     ✓ exits 2 in about 10 s, not about 12 s 10043ms
+   ✓ F10/D2: the catalog scan validates the provider object (18)
+     ✓ a null provider object with an unrelated models object exits 2 2270ms
+     ✓ an empty requested provider object exits 2 2243ms
+     ✓ a truncated provider value after a valid unrelated object exits 2 2187ms
+     ✓ a nested settings object holding the provider and models keys is not the catalog 2207ms
+     ✓ a valid provider object split across the 64 KiB chunk boundary reads present 4014ms
+     ✓ a valid provider object split across the chunk boundary reads missing 4046ms
+     ✓ a complete provider with a missing final root brace exits 2 for a present model 2273ms
+     ✓ a complete provider with a missing final root brace exits 2 for a missing model 2190ms
+     ✓ a root that never closes exits 2 for a present model 2186ms
+     ✓ a root that never closes exits 2 for a missing model 2223ms
+     ✓ a root that closes early exits 2 for a present model 2255ms
+     ✓ a root that closes early exits 2 for a missing model 2322ms
+     ✓ a root with a trailing comma exits 2 for a present model 2193ms
+     ✓ a root with a trailing comma exits 2 for a missing model 2202ms
+     ✓ a valid unrelated root followed by a truncated requested root exits 2 for a present model 2240ms
+     ✓ a valid unrelated root followed by a truncated requested root exits 2 for a missing model 2245ms
+     ✓ a root closed before the requested provider member is a miss for a present model 3972ms
+     ✓ a root closed before the requested provider member is a miss for a missing model 3920ms
+   ✓ F11/FR4: the helper and the config keep integer limits exact (5)
+     ✓ the generated config limit equals the entry values exactly 3935ms
+   ✓ N1/FR4: a model API limit without input is accepted end to end (5)
+     ✓ a missing required key, an extra key, or an invalid value exits 2 with one reason 499ms
+     ✓ run.sh routes a two-key limit and the config holds exactly those keys 4020ms
+   ✓ F12/FR1: a malformed HTTP response exits 2 without a traceback (20)
+     ✓ an invalid truncated chunk exits 2 in entry mode 576ms
+     ✓ an invalid truncated chunk exits 2 in ref-list mode 577ms
+     ✓ an invalid short Content-Length body exits 2 in entry mode 574ms
+     ✓ an invalid short Content-Length body exits 2 in ref-list mode 578ms
+     ✓ a body 20 bytes short exits 2 in entry mode 577ms
+     ✓ a body 20 bytes short exits 2 in ref-list mode 577ms
+     ✓ a malformed response exits 2 through the real run.sh with one reason 2307ms
+     ✓ a short Content-Length body exits 2 through the real run.sh with one reason 2829ms
+     ✓ a complete Content-Length response succeeds through the real run.sh 3995ms
+     ✓ a half-length body exits 2 through the real run.sh with one reason 2312ms
+   ✓ F13/D3: a config generator failure exits 2 with no artifacts (1)
+     ✓ a failing config generator exits 2 with absent config, staging, identity, and provenance 2347ms
+ ✓ tests/meta/go-catalog-eligibility.test.ts (35 tests) 65922ms
+   ✓ go-catalog.ts preflight CLI (13)
+     ✓ fetches once, writes one snapshot, and gates the model call on success 836ms
+     ✓ exits 2 with GO_RUN_PREFLIGHT_ERROR for HTTP 404 and never writes a snapshot 830ms
+     ✓ exits 2 with GO_RUN_PREFLIGHT_ERROR for a malformed envelope and never writes a snapshot 841ms
+     ✓ exits 2 with GO_RUN_PREFLIGHT_ERROR for an empty list and never writes a snapshot 834ms
+     ✓ exits 2 with GO_RUN_PREFLIGHT_ERROR for a requested model that is absent and never writes a snapshot 831ms
+     ✓ exits 2 with GO_RUN_PREFLIGHT_ERROR for a requested model with a bad price and never writes a snapshot 837ms
+     ✓ exits 2 with GO_RUN_PREFLIGHT_ERROR for a requested model that is unserved and never writes a snapshot 847ms
+     ✓ exits 2 with GO_RUN_PREFLIGHT_ERROR for a served file that is missing and never writes a snapshot 848ms
+     ✓ exits 2 with GO_RUN_PREFLIGHT_ERROR for a served file that is empty and never writes a snapshot 828ms
+     ✓ exits 2 with GO_RUN_PREFLIGHT_ERROR for a served file with only other-provider lines and never writes a snapshot 829ms
+     ✓ exits 2 with GO_RUN_PREFLIGHT_ERROR for a snapshot write failure and never writes a snapshot 830ms
+     ✓ rejects a missing, empty, or path-traversal model argument with exit 2 1121ms
+     ✓ aborts a never-resolving fetch and never starts the model 50318ms
+   ✓ go-catalog.ts public-list CLI (4)
+     ✓ writes the envelope with the stub body and no credential 542ms
+     ✓ exits non-zero for HTTP 404, keeps a prior output file, and leaves no file on a first run 841ms
+     ✓ exits non-zero for a malformed envelope, keeps a prior output file, and leaves no file on a first run 829ms
+     ✓ exits non-zero for an empty list, keeps a prior output file, and leaves no file on a first run 824ms
+   ✓ daily-pick.ts --public-catalog (3)
+     ✓ derives live, unpriced, gone, and unservable from the raw rows and keeps the output fields 754ms
+     ✓ rejects the old --catalog flag with a fault 746ms
+     ✓ exits non-zero when --public-catalog is missing 745ms
+ ✓ tests/meta/opencode-credential.test.ts (21 tests) 57703ms
+   ✓ OpenCode credential delivery (21)
+     ✓ streams only the selected Console access payload to Podman stdin, with an inert refresh 3484ms
+     ✓ keeps Console canaries out of argv, environment, artifacts, logs, provenance, score, and the session export 3503ms
+     ✓ removes credential staging after agent success 3408ms
+     ✓ removes credential staging after agent failure 3386ms
+     ✓ removes credential staging after agent timeout 3398ms
+     ✓ removes credential staging after SIGINT during the fake agent 2230ms
+     ✓ removes credential staging after SIGTERM during the fake agent 2197ms
+     ✓ rejects a missing expires value before Podman or an OpenCode run 1648ms
+     ✓ rejects a null expires value before Podman or an OpenCode run 1665ms
+     ✓ rejects a string expires value before Podman or an OpenCode run 1664ms
+     ✓ rejects a negative expires value before Podman or an OpenCode run 1650ms
+     ✓ rejects a fractional expires value before Podman or an OpenCode run 1644ms
+     ✓ rejects a non-finite expires value before Podman or an OpenCode run 1658ms
+     ✓ rejects two active Console connections before credential delivery 1644ms
+     ✓ keeps every other integration on the host and delivers only the active Console connection 3593ms
+     ✓ batch preflight rejects a short credential before the first run directory 1648ms
+     ✓ a serial batch checks the run window again before a later agent 5898ms
+     ✓ the weekly near-side expiry warning preserves a covered batch 5023ms
+     ✓ the weekly far-side expiry warning preserves a covered batch 5005ms
+     ✓ redacts a canary from session output and the export and records an invalid credential-leak reason 3349ms
+stdout | tests/meta/evidence-file.test.ts > EV-1 to EV-11 file shape and publication > EV-1 top-level keys are the eight FR-1 keys, with no filter key when unfiltered
+=== EV-1 top-level key set ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-1 to EV-11 file shape and publication > EV-2 schema equals bench-evidence/1
+=== EV-2 schema string ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-1 to EV-11 file shape and publication > EV-3 revision starts at 1, rises by 1 from previous, and rejects bad revisions
+=== EV-3 revision rules ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-1 to EV-11 file shape and publication > EV-4 published_at equals the clock override and parses without one
+=== EV-4 published_at from clock ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-1 to EV-11 file shape and publication > EV-5 bench_commit equals scratch HEAD and the override wins
+=== EV-5 bench_commit rules ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-1 to EV-11 file shape and publication > EV-6 dirty and staged trees exit 2 with no file; clean tree exits 0
+=== EV-6 dirty tree rule ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-1 to EV-11 file shape and publication > EV-7 suites hold six ids with 64-hex hashes; one score edit changes one hash
+=== EV-7 suite hashes ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-1 to EV-11 file shape and publication > EV-8 atomic publication leaves no temp file and keeps previous bytes on failure
+=== EV-8 atomic publication ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-1 to EV-11 file shape and publication > EV-9 exit 0 for a new revision, exit 3 on metadata-only change, exit 2 on usage errors
+=== EV-9 exit codes 0, 3 and 2 ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-1 to EV-11 file shape and publication > EV-10 each BENCH_EVIDENCE seam works alone and a flag beats its seam
+=== EV-10 env seams table ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-1 to EV-11 file shape and publication > EV-11 with HOME at the scratch folder and no routes input exits 2
+=== EV-11 no routed list at default paths ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-20 to EV-26 identity and count rule > EV-20 key derivation table holds for at least eight route strings
+=== EV-20 route key derivation ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-20 to EV-26 identity and count rule > EV-21 two providers with one key and null ids give two rows
+=== EV-21 null canonical collision stays two rows ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-20 to EV-26 identity and count rule > EV-22 one key with two canonical ids gives two rows
+=== EV-22 canonical id separation ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-20 to EV-26 identity and count rule > EV-23 evidence at one effort never counts for another effort
+=== EV-23 effort isolation ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-20 to EV-26 identity and count rule > EV-24 suite to role-type table holds and no row averages two suites
+=== EV-24 suite role mapping ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-20 to EV-26 identity and count rule > EV-25 count rule table per source file with malformed field reasons
+=== EV-25 count rule per source ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-20 to EV-26 identity and count rule > EV-26 evidence_date is a source date, never the clock date
+=== EV-26 evidence dates ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-30 to EV-35 batch rows > EV-30 each run holds run_id, date, score, state and four-class tokens
+=== EV-30 run shape ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-30 to EV-35 batch rows > EV-31 tracks rows give null tokens; a benchmark n=1 row maps usage one to one
+=== EV-31 token mapping and nulls ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-30 to EV-35 batch rows > EV-32 regraded keeps run_id, old revision is withdrawn and leaves n, worst and median
+=== EV-32 run states ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-30 to EV-35 batch rows > EV-33 a malformed source row never carries the previous counted score
+=== EV-33 no stale score carry ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-30 to EV-35 batch rows > EV-34 review rows carry per-run recall and false claims or do not count
+=== EV-34 review per-run values ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-30 to EV-35 batch rows > EV-35 a withdrawn mark in previous.json stays withdrawn
+=== EV-35 withdrawn mark preserved ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-40 to EV-44 real-work rows > EV-40 one merged model gives one mixed-effort row with aggregates once
+=== EV-40 merged real-work row and task sum ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-40 to EV-44 real-work rows > EV-41 real-work tokens are null with the stated reason; window and sums follow the source
+=== EV-41 real-work token rule and fields ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-40 to EV-44 real-work rows > EV-42 real_work rows exist only for build, tests, record and acceptance
+=== EV-42 real-work role set ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-40 to EV-44 real-work rows > EV-43a absent run_check database gives no filter key and ignores outcome input
+=== EV-43a filter absent path ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-40 to EV-44 real-work rows > EV-43b only the checked left_pick=0 run enters the sums
+=== EV-43b run_check filter sums ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-40 to EV-44 real-work rows > EV-43c a database without the table or a column exits 2 and publishes nothing
+=== EV-43c incomplete database fails closed ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-40 to EV-44 real-work rows > EV-43d the database opens read-only on a read-only file
+=== EV-43d read-only database open ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-40 to EV-44 real-work rows > EV-43e with the database present the outcome input is the source
+=== EV-43e outcome input differential ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-40 to EV-44 real-work rows > EV-43f database present with missing outcome input exits 2 and publishes nothing
+=== EV-43f missing outcome input fails closed ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-40 to EV-44 real-work rows > EV-43g run-check flag beats seam; a named missing file exits 2; default path applies
+=== EV-43g run_check seams and default path ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-40 to EV-44 real-work rows > EV-44 real-work counts at five and not at four; a null rate never counts
+=== EV-44 real-work MIN_COUNT boundary ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-50 to EV-53 coverage and read failures > EV-50 coverage grid holds for every routed key and role type
+=== EV-50 coverage grid ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-50 to EV-53 coverage and read failures > EV-51 a routed model with no evidence never takes a sibling score
+=== EV-51 no sibling fill ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-50 to EV-53 coverage and read failures > EV-52 empty routed list keeps rebuilt rows marked no evidence; a vanished previous row is not copied; renamed envelope exits 2
+=== EV-52 empty and renamed routed lists ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-50 to EV-53 coverage and read failures > EV-53 failed catalog reads publish nothing; a named missing catalog exits 2; an unnamed path gives no catalog
+=== EV-53 catalog read failures ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-60 to EV-66 requests > EV-60 requests is an empty list with no request source
+=== EV-60 requests empty by default ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-60 to EV-66 requests > EV-61 answers equal requests by id, seven of seven
+=== EV-61 answer per request ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-60 to EV-66 requests > EV-62 the PM subq request is skipped with the exact provider reason
+=== EV-62 PM request variants A, B and C ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-60 to EV-66 requests > EV-63 the scorable synthetic request is scored on the evidence date
+=== EV-63 scored request date ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-60 to EV-66 requests > EV-64 stale evidence and wrong effort never score a request
+=== EV-64 request date and effort match ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-60 to EV-66 requests > EV-65 unknown key, effort and role type give skipped answers with the rule name
+=== EV-65 unknown request fields ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-60 to EV-66 requests > EV-66 malformed request files fail closed or answer every request
+=== EV-66 malformed requests ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-70 to EV-90 read failures and committed file > EV-70 read-failure matrix per source and failure kind
+=== EV-70 read failure matrix ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-70 to EV-90 read failures and committed file > EV-80 hostile source fields never reach the output
+=== EV-80 hostile row fields filtered ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-70 to EV-90 read failures and committed file > EV-81 leak check passes over the exporter output
+=== EV-81 leak check on output ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-70 to EV-90 read failures and committed file > EV-82 leak check bites on a planted private path (control first)
+=== EV-82 leak check control ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-70 to EV-90 read failures and committed file > EV-90 the committed evidence file matches the shape table
+=== EV-90 committed file shape ===
+
+stdout | tests/meta/evidence-file.test.ts > guards that pass at Red > EV-G1 every fixture parses and the count equals the labeled count
+=== EV-G1 fixture parse and count ===
+
+stdout | tests/meta/evidence-file.test.ts > guards that pass at Red > EV-G2 the coverage helper fails on empty rows
+=== EV-G2 coverage helper on empty rows ===
+
+stdout | tests/meta/evidence-file.test.ts > guards that pass at Red > EV-G3 the key table holds at least the labeled minimum
+=== EV-G3 key table size ===
+
+stdout | tests/meta/evidence-file.test.ts > guards that pass at Red > EV-G4 the scratch builder gives a clean tree
+=== EV-G4 scratch builder clean tree ===
+
+stdout | tests/meta/evidence-file.test.ts > guards that pass at Red > EV-G5 fixture and live evidence hashes are unchanged
+=== EV-G5 no fixture or live writes ===
+
+stdout | tests/meta/evidence-file.test.ts > guards that pass at Red > EV-G6 the EV-90 validator rejects the ten bad copies
+=== EV-G6 validator bad copies ===
+
+stdout | tests/meta/evidence-file.test.ts > guards that pass at Red > EV-G7 the suite does not run as root
+=== EV-G7 not root ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-100 to EV-118 FR-13 run date and FR-14 run effort > EV-100 a dated run takes the UTC date of info.time.created; row evidence_date is the newest
+=== EV-100 dated run and row date ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-100 to EV-118 FR-13 run date and FR-14 run effort > EV-101 a run with no session export gets date null and stays in the row
+=== EV-101 no session export gives null date ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-100 to EV-118 FR-13 run date and FR-14 run effort > EV-102 a regraded run keeps the agent run date from its session export
+=== EV-102 regraded run keeps agent date ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-100 to EV-118 FR-13 run date and FR-14 run effort > EV-103 a withdrawn run is ignored for row evidence_date; its record effort still gives the row effort
+=== EV-103 withdrawn run date and record effort ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-100 to EV-118 FR-13 run date and FR-14 run effort > EV-104 a named effort on all runs becomes the row effort
+=== EV-104 named effort on all runs ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-100 to EV-118 FR-13 run date and FR-14 run effort > EV-105 a named effort plus a default run gives mixed run effort
+=== EV-105 named plus default is mixed ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-100 to EV-118 FR-13 run date and FR-14 run effort > EV-106 two different named efforts give counted false with mixed run effort
+=== EV-106 mixed run effort ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-100 to EV-118 FR-13 run date and FR-14 run effort > EV-107 a null record variant with a default session variant gives effort default
+=== EV-107 silent record gives default effort ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-100 to EV-118 FR-13 run date and FR-14 run effort > EV-108 a default record wins over the route-suffix effort
+=== EV-108 record wins over suffix ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-100 to EV-118 FR-13 run date and FR-14 run effort > EV-109 revision rises by 1 over a previous revision 2 file to revision 3
+=== EV-109 revision 3 over previous rev2 ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-100 to EV-118 FR-13 run date and FR-14 run effort > EV-110 BENCH_EVIDENCE_RUNS works and the --runs-dir flag beats the seam
+=== EV-110 runs seam flag and env ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-100 to EV-118 FR-13 run date and FR-14 run effort > EV-111 the FR-14 run makes no network call (no network import in the exporter)
+=== EV-111 no network import ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-100 to EV-118 FR-13 run date and FR-14 run effort > EV-112 a run with no readable identity file gives no effort
+=== EV-112 no readable identity file ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-100 to EV-118 FR-13 run date and FR-14 run effort > EV-113 default runs plus missing-record runs give effort default
+=== EV-113 default plus missing record ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-100 to EV-118 FR-13 run date and FR-14 run effort > EV-114 a named run plus a default run with a named suffix gives mixed run effort and suffix effort
+=== EV-114 mixed named plus default with suffix ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-100 to EV-118 FR-13 run date and FR-14 run effort > EV-115 real-work routes with one in-set effort keep counted true
+=== EV-115 real-work uniform effort ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-100 to EV-118 FR-13 run date and FR-14 run effort > EV-116 real-work routes of mixed effort give counted false with aggregates once
+=== EV-116 real-work mixed routes ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-100 to EV-118 FR-13 run date and FR-14 run effort > EV-117 a uniform variant outside the value set gives counted false and effort unrecorded
+=== EV-117 real-work outside-set variant ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-100 to EV-118 FR-13 run date and FR-14 run effort > EV-118 the effort set holds and a default request matches a default row
+=== EV-118 effort value set and default request ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-120 to EV-132 FR-15 revision 4 outcomes rows > EV-120 a previous rev3 row takes no copy (no stale twin, no vanished row)
+=== EV-120 no stale twin or vanished previous row ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-120 to EV-132 FR-15 revision 4 outcomes rows > EV-121 withdrawn marks carry by run_id across an effort change
+=== EV-121 withdrawn across effort change ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-120 to EV-132 FR-15 revision 4 outcomes rows > EV-122 an all-withdrawn suite entry rebuilds counted false
+=== EV-122 all runs withdrawn rebuilds ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-120 to EV-132 FR-15 revision 4 outcomes rows > EV-123 a new row holds the FR-15 fields with decided pass and fail counts
+=== EV-123 new row fields and rate ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-120 to EV-132 FR-15 revision 4 outcomes rows > EV-124 a group needs ten decided runs; nine gives no row
+=== EV-124 threshold exactly ten decided ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-120 to EV-132 FR-15 revision 4 outcomes rows > EV-125 route cleaning excludes bad shapes and tallies them on stderr only
+=== EV-125 route cleaning and excluded tally ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-120 to EV-132 FR-15 revision 4 outcomes rows > EV-126 left-pick exclusion keeps runs with no run_check row
+=== EV-126 narrow left-pick rule ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-120 to EV-132 FR-15 revision 4 outcomes rows > EV-127 role mapping holds and build and acceptance keep real-work.json rows
+=== EV-127 role-type mapping ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-120 to EV-132 FR-15 revision 4 outcomes rows > EV-128 an outside-set effort gets a row counted false
+=== EV-128 outside-set effort rows ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-120 to EV-132 FR-15 revision 4 outcomes rows > EV-129 no column beyond the five allowed reaches the file; the database stays unchanged
+=== EV-129 leak columns and read-only outcomes open ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-120 to EV-132 FR-15 revision 4 outcomes rows > EV-130 revision 4 over previous rev3 and real-work rows rebuilt
+=== EV-130 revision 4 and rebuilt rows ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-120 to EV-132 FR-15 revision 4 outcomes rows > EV-131 BENCH_EVIDENCE_OUTCOMES_DB works and the flag beats the seam
+=== EV-131 outcomes-db seam and flag ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-120 to EV-132 FR-15 revision 4 outcomes rows > EV-132 runs_checked counts checked left_pick 0 runs only
+=== EV-132 checked and unchecked counts ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-133 to EV-140 FR-16 provisional review passes > EV-133 three counted passes at floor 3 count; value 0 is carried; each run carries pass_state
+=== EV-133 provisional passes count ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-133 to EV-140 FR-16 provisional review passes > EV-134 two counted passes give fewer than 3 counted passes
+=== EV-134 floor of three counted passes ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-133 to EV-140 FR-16 provisional review passes > EV-135 a provisional pass missing a field fails the row with the missing-field reason
+=== EV-135 provisional missing fields ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-133 to EV-140 FR-16 provisional review passes > EV-136 a non-complete route stays uncounted with the route state reason
+=== EV-136 route state not complete ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-133 to EV-140 FR-16 provisional review passes > EV-137 a pass with another state does not count
+=== EV-137 other pass states do not count ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-133 to EV-140 FR-16 provisional review passes > EV-138 record batch rows and a route with no passes keep no evidence
+=== EV-138 record and no-pass routes keep no evidence ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-133 to EV-140 FR-16 provisional review passes > EV-139 the real-work floor stays at MIN_COUNT 5
+=== EV-139 real-work floor stays five ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-133 to EV-140 FR-16 provisional review passes > EV-140 revision 5 over previous rev4 and a withdrawn mark sticks
+=== EV-140 revision 5 and withdrawn provisional run ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-141 to EV-151 FR-17 revision 6 fix round > EV-141 track arms recompute over live runs and each run carries arm; build rows carry arms; review runs have no arm
+=== EV-141 arms recompute ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-141 to EV-151 FR-17 revision 6 fix round > EV-142 a withdrawn review pass leaves the aggregates, the date and the floor
+=== EV-142 withdrawn review passes ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-141 to EV-151 FR-17 revision 6 fix round > EV-143 every benchmark.json row of the FR-17 required-fields table gives its named reason
+=== EV-143 benchmark required fields ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-141 to EV-151 FR-17 revision 6 fix round > EV-144 every tracks.json row of the FR-17 table gives its named reason; review and real-work pins stay
+=== EV-144 tracks required fields and review real-work pins ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-141 to EV-151 FR-17 revision 6 fix round > EV-145 the bench order rule gives the out-of-order reason; outcome rows of each role type stay counted
+=== EV-145 picker bench rules ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-141 to EV-151 FR-17 revision 6 fix round > EV-146 stored identity restores only on the same key and the exact route list
+=== EV-146 identity restore route match ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-141 to EV-151 FR-17 revision 6 fix round > EV-147 nested envelope keys marked fix fail the read with exit 2 and publish nothing
+=== EV-147 nested envelopes ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-141 to EV-151 FR-17 revision 6 fix round > EV-148 the request file answers every request under the default path, both shapes and the duplicate rule
+=== EV-148 request file shapes and default path ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-141 to EV-151 FR-17 revision 6 fix round > EV-149 one outcome row per key effort and role type carries providers and the canonical rule
+=== EV-149 outcome providers and canonical rule ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-141 to EV-151 FR-17 revision 6 fix round > EV-150 revision 6 over previous rev5 with no network call
+=== EV-150 revision 6 ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-141 to EV-151 FR-17 revision 6 fix round > EV-151 the scratch git helper uses a scratch HOME and isolated git config
+=== EV-151 git helper isolation ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-152 to EV-157 FR-19 revision 7 fix round 2 > EV-152 merged withdrawal eligibility comes from the merged live runs
+=== EV-152 merged withdrawal eligibility ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-152 to EV-157 FR-19 revision 7 fix round 2 > EV-153 a stored canonical id never overrides a current catalog conflict on an outcome row
+=== EV-153 stored canonical id and current catalog ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-152 to EV-157 FR-19 revision 7 fix round 2 > EV-154 a directory or socket at a request path fails the read with exit 2 and publishes nothing
+=== EV-154 request path file type ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-152 to EV-157 FR-19 revision 7 fix round 2 > EV-155 a present null or non-object tracks suite fails the read with exit 2 and publishes nothing
+=== EV-155 present null suite ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-152 to EV-157 FR-19 revision 7 fix round 2 > EV-156 a counted pass without a numeric score gives the missing-score reason; no counted row carries null aggregates
+=== EV-156 review pass score ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-152 to EV-157 FR-19 revision 7 fix round 2 > EV-157 revision 7 over previous rev6 with the merged live arm counted
+=== EV-157 revision 7 ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-158 to EV-169 FR-20 and FR-21 revision 8 and 9 fix rounds > EV-158 plain-route sticky withdrawal keeps one default row with the live arm counted
+=== EV-158 plain-route sticky withdrawal ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-158 to EV-169 FR-20 and FR-21 revision 8 and 9 fix rounds > EV-159 the FR-21 effort table gives one row per case for one and several entries in both sources
+=== EV-159 FR-21 effort table ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-158 to EV-169 FR-20 and FR-21 revision 8 and 9 fix rounds > EV-160 both totals arrays [null] give counted false with missing score through the aggregate guard
+=== EV-160 aggregate guard missing score ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-158 to EV-169 FR-20 and FR-21 revision 8 and 9 fix rounds > EV-161 a named absent path for each changed source exits 2 and keeps the sentinel bytes
+=== EV-161 named absent paths ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-158 to EV-169 FR-20 and FR-21 revision 8 and 9 fix rounds > EV-162 the FR-20 spot cells (directory, empty, invalid, wrong top level, null nested) exit 2
+=== EV-162 FR-20 spot table ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-158 to EV-169 FR-20 and FR-21 revision 8 and 9 fix rounds > EV-163 unnamed default absent paths keep their no-input results
+=== EV-163 default absent paths ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-158 to EV-169 FR-20 and FR-21 revision 8 and 9 fix rounds > EV-164 a review pass score NaN and 1e309 give counted false with the non-finite reason and strict JSON
+=== EV-164 review non-finite scores ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-158 to EV-169 FR-20 and FR-21 revision 8 and 9 fix rounds > EV-165 each FR-20 numeric field row gives counted false with the non-finite reason and a null value
+=== EV-165 non-finite numeric fields ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-158 to EV-169 FR-20 and FR-21 revision 8 and 9 fix rounds > EV-166 the publication serializer uses allow_nan false and the output parses as strict JSON
+=== EV-166 serializer backstop ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-158 to EV-169 FR-20 and FR-21 revision 8 and 9 fix rounds > EV-167 revision 8 over a previous revision 7 file
+=== EV-167 revision 8 ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-158 to EV-169 FR-20 and FR-21 revision 8 and 9 fix rounds > EV-168 the FR-21 reproducer rows R-E-A1, R-E-A2, R-E-C1 and R-E-C2 hold
+=== EV-168 FR-21 reproducers ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-158 to EV-169 FR-20 and FR-21 revision 8 and 9 fix rounds > EV-169 revision 9 over a previous revision 8 file
+=== EV-169 revision 9 ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-170 to EV-179 FR-22 revision 10 hardening round > EV-170 S1 usage tokens loop over value kinds by field and over the combination rows
+=== EV-170 S1 usage tokens ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-170 to EV-179 FR-22 revision 10 hardening round > EV-171 S2 benchmark and tracks field tables give the first-defect reason and the published aggregates
+=== EV-171 S2 batch field tables ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-170 to EV-179 FR-22 revision 10 hardening round > EV-172 S2 review, producer and checker tables give first-defect reasons and derived nulls
+=== EV-172 S2 review and real-work tables ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-170 to EV-179 FR-22 revision 10 hardening round > EV-173 S3 effort source table over suffix kinds and record kinds
+=== EV-173 S3 effort source ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-170 to EV-179 FR-22 revision 10 hardening round > EV-174 S4 regrade shapes publish one run per run id
+=== EV-174 S4 regrade shapes ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-170 to EV-179 FR-22 revision 10 hardening round > EV-175 S5 request matching on the full model key
+=== EV-175 S5 request matching ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-170 to EV-179 FR-22 revision 10 hardening round > EV-176 S6 coverage identity on model key, canonical id and role type
+=== EV-176 S6 coverage identity ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-170 to EV-179 FR-22 revision 10 hardening round > EV-177 S7 legacy and outcome rows on one identity never merge
+=== EV-177 S7 legacy outcome identity ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-170 to EV-179 FR-22 revision 10 hardening round > EV-178 S8 UTC dates from started_at instants
+=== EV-178 S8 UTC dates ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-170 to EV-179 FR-22 revision 10 hardening round > EV-179 revision 10 over a previous revision 9 file
+=== EV-179 revision 10 ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-180 to EV-184 FR-23 Part A final fix round > EV-180 T1 run-id dedup looped over the permutation matrix and the source shapes
+=== EV-180 T1 run-id dedup ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-180 to EV-184 FR-23 Part A final fix round > EV-181 T2 one aggregate looped over the pass lists in source order
+=== EV-181 T2 one aggregate ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-180 to EV-184 FR-23 Part A final fix round > EV-182 T3 request matching looped over the requested keys and routed route sets
+=== EV-182 T3 request matching ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-180 to EV-184 FR-23 Part A final fix round > EV-183 T4 usage wrong-type tokens looped over each field and each kind
+=== EV-183 T4 usage wrong-type cells ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-180 to EV-184 FR-23 Part A final fix round > EV-184 revision 10 over a previous revision 9 file
+=== EV-184 revision 10 ===
+
+stdout | tests/meta/evidence-file.test.ts
+PASS: EV-1 top-level key set
+PASS: EV-2 schema string
+PASS: EV-3 revision rules
+PASS: EV-4 published_at from clock
+PASS: EV-5 bench_commit rules
+PASS: EV-6 dirty tree rule
+PASS: EV-7 suite hashes
+PASS: EV-8 atomic publication
+PASS: EV-9 exit codes 0, 3 and 2
+PASS: EV-10 env seams table
+PASS: EV-11 no routed list at default paths
+PASS: EV-20 route key derivation
+PASS: EV-21 null canonical collision stays two rows
+PASS: EV-22 canonical id separation
+PASS: EV-23 effort isolation
+PASS: EV-24 suite role mapping
+PASS: EV-25 count rule per source
+PASS: EV-26 evidence dates
+PASS: EV-30 run shape
+PASS: EV-31 token mapping and nulls
+PASS: EV-32 run states
+PASS: EV-33 no stale score carry
+PASS: EV-34 review per-run values
+PASS: EV-35 withdrawn mark preserved
+PASS: EV-40 merged real-work row and task sum
+PASS: EV-41 real-work token rule and fields
+PASS: EV-42 real-work role set
+PASS: EV-43a filter absent path
+PASS: EV-43b run_check filter sums
+PASS: EV-43c incomplete database fails closed
+PASS: EV-43d read-only database open
+PASS: EV-43e outcome input differential
+PASS: EV-43f missing outcome input fails closed
+PASS: EV-43g run_check seams and default path
+PASS: EV-44 real-work MIN_COUNT boundary
+PASS: EV-50 coverage grid
+PASS: EV-51 no sibling fill
+PASS: EV-52 empty and renamed routed lists
+PASS: EV-53 catalog read failures
+PASS: EV-60 requests empty by default
+PASS: EV-61 answer per request
+PASS: EV-62 PM request variants A, B and C
+PASS: EV-63 scored request date
+PASS: EV-64 request date and effort match
+PASS: EV-65 unknown request fields
+PASS: EV-66 malformed requests
+PASS: EV-70 read failure matrix
+PASS: EV-80 hostile row fields filtered
+PASS: EV-81 leak check on output
+PASS: EV-82 leak check control
+PASS: EV-90 committed file shape
+PASS: EV-G1 fixture parse and count
+PASS: EV-G2 coverage helper on empty rows
+PASS: EV-G3 key table size
+PASS: EV-G4 scratch builder clean tree
+PASS: EV-G5 no fixture or live writes
+PASS: EV-G6 validator bad copies
+PASS: EV-G7 not root
+PASS: EV-100 dated run and row date
+PASS: EV-101 no session export gives null date
+PASS: EV-102 regraded run keeps agent date
+PASS: EV-103 withdrawn run date and record effort
+PASS: EV-104 named effort on all runs
+PASS: EV-105 named plus default is mixed
+PASS: EV-106 mixed run effort
+PASS: EV-107 silent record gives default effort
+PASS: EV-108 record wins over suffix
+PASS: EV-109 revision 3 over previous rev2
+PASS: EV-110 runs seam flag and env
+PASS: EV-111 no network import
+PASS: EV-112 no readable identity file
+PASS: EV-113 default plus missing record
+PASS: EV-114 mixed named plus default with suffix
+PASS: EV-115 real-work uniform effort
+PASS: EV-116 real-work mixed routes
+PASS: EV-117 real-work outside-set variant
+PASS: EV-118 effort value set and default request
+PASS: EV-120 no stale twin or vanished previous row
+PASS: EV-121 withdrawn across effort change
+PASS: EV-122 all runs withdrawn rebuilds
+PASS: EV-123 new row fields and rate
+PASS: EV-124 threshold exactly ten decided
+PASS: EV-125 route cleaning and excluded tally
+PASS: EV-126 narrow left-pick rule
+PASS: EV-127 role-type mapping
+PASS: EV-128 outside-set effort rows
+PASS: EV-129 leak columns and read-only outcomes open
+PASS: EV-130 revision 4 and rebuilt rows
+PASS: EV-131 outcomes-db seam and flag
+PASS: EV-132 checked and unchecked counts
+PASS: EV-133 provisional passes count
+PASS: EV-134 floor of three counted passes
+PASS: EV-135 provisional missing fields
+PASS: EV-136 route state not complete
+PASS: EV-137 other pass states do not count
+PASS: EV-138 record and no-pass routes keep no evidence
+PASS: EV-139 real-work floor stays five
+PASS: EV-140 revision 5 and withdrawn provisional run
+PASS: EV-141 arms recompute
+PASS: EV-142 withdrawn review passes
+PASS: EV-143 benchmark required fields
+PASS: EV-144 tracks required fields and review real-work pins
+PASS: EV-145 picker bench rules
+PASS: EV-146 identity restore route match
+PASS: EV-147 nested envelopes
+PASS: EV-148 request file shapes and default path
+PASS: EV-149 outcome providers and canonical rule
+PASS: EV-150 revision 6
+PASS: EV-151 git helper isolation
+PASS: EV-152 merged withdrawal eligibility
+PASS: EV-153 stored canonical id and current catalog
+PASS: EV-154 request path file type
+PASS: EV-155 present null suite
+PASS: EV-156 review pass score
+PASS: EV-157 revision 7
+PASS: EV-158 plain-route sticky withdrawal
+PASS: EV-159 FR-21 effort table
+PASS: EV-160 aggregate guard missing score
+PASS: EV-161 named absent paths
+PASS: EV-162 FR-20 spot table
+PASS: EV-163 default absent paths
+PASS: EV-164 review non-finite scores
+PASS: EV-165 non-finite numeric fields
+PASS: EV-166 serializer backstop
+PASS: EV-167 revision 8
+PASS: EV-168 FR-21 reproducers
+PASS: EV-169 revision 9
+PASS: EV-170 S1 usage tokens
+PASS: EV-171 S2 batch field tables
+PASS: EV-172 S2 review and real-work tables
+PASS: EV-173 S3 effort source
+PASS: EV-174 S4 regrade shapes
+PASS: EV-175 S5 request matching
+PASS: EV-176 S6 coverage identity
+PASS: EV-177 S7 legacy outcome identity
+PASS: EV-178 S8 UTC dates
+PASS: EV-179 revision 10
+PASS: EV-180 T1 run-id dedup
+PASS: EV-181 T2 one aggregate
+PASS: EV-182 T3 request matching
+PASS: EV-183 T4 usage wrong-type cells
+PASS: EV-184 revision 10
+=== Total: 142 checks (PASS=142, FAIL=0) ===
+
+ ✓ tests/meta/evidence-file.test.ts (142 tests) 36161ms
+   ✓ EV-1 to EV-11 file shape and publication (11)
+     ✓ EV-3 revision starts at 1, rises by 1 from previous, and rejects bad revisions 663ms
+     ✓ EV-7 suites hold six ids with 64-hex hashes; one score edit changes one hash 308ms
+     ✓ EV-9 exit 0 for a new revision, exit 3 on metadata-only change, exit 2 on usage errors 347ms
+     ✓ EV-10 each BENCH_EVIDENCE seam works alone and a flag beats its seam 1047ms
+   ✓ EV-20 to EV-26 identity and count rule (7)
+     ✓ EV-25 count rule table per source file with malformed field reasons 316ms
+   ✓ EV-40 to EV-44 real-work rows (11)
+     ✓ EV-43b only the checked left_pick=0 run enters the sums 335ms
+     ✓ EV-43c a database without the table or a column exits 2 and publishes nothing 738ms
+     ✓ EV-43d the database opens read-only on a read-only file 328ms
+     ✓ EV-43e with the database present the outcome input is the source 432ms
+     ✓ EV-43f database present with missing outcome input exits 2 and publishes nothing 387ms
+     ✓ EV-43g run-check flag beats seam; a named missing file exits 2; default path applies 644ms
+   ✓ EV-50 to EV-53 coverage and read failures (4)
+     ✓ EV-53 failed catalog reads publish nothing; a named missing catalog exits 2; an unnamed path gives no catalog 433ms
+   ✓ EV-60 to EV-66 requests (7)
+     ✓ EV-66 malformed request files fail closed or answer every request 330ms
+   ✓ EV-70 to EV-90 read failures and committed file (5)
+     ✓ EV-70 read-failure matrix per source and failure kind 980ms
+     ✓ EV-82 leak check bites on a planted private path (control first) 318ms
+   ✓ EV-141 to EV-151 FR-17 revision 6 fix round (11)
+     ✓ EV-146 stored identity restores only on the same key and the exact route list 309ms
+     ✓ EV-147 nested envelope keys marked fix fail the read with exit 2 and publish nothing 581ms
+     ✓ EV-148 the request file answers every request under the default path, both shapes and the duplicate rule 683ms
+     ✓ EV-149 one outcome row per key effort and role type carries providers and the canonical rule 319ms
+   ✓ EV-152 to EV-157 FR-19 revision 7 fix round 2 (6)
+     ✓ EV-154 a directory or socket at a request path fails the read with exit 2 and publishes nothing 354ms
+     ✓ EV-155 a present null or non-object tracks suite fails the read with exit 2 and publishes nothing 356ms
+   ✓ EV-158 to EV-169 FR-20 and FR-21 revision 8 and 9 fix rounds (12)
+     ✓ EV-159 the FR-21 effort table gives one row per case for one and several entries in both sources 420ms
+     ✓ EV-161 a named absent path for each changed source exits 2 and keeps the sentinel bytes 682ms
+     ✓ EV-162 the FR-20 spot cells (directory, empty, invalid, wrong top level, null nested) exit 2 2572ms
+     ✓ EV-165 each FR-20 numeric field row gives counted false with the non-finite reason and a null value 942ms
+   ✓ EV-170 to EV-179 FR-22 revision 10 hardening round (10)
+     ✓ EV-174 S4 regrade shapes publish one run per run id 1391ms
+     ✓ EV-175 S5 request matching on the full model key 893ms
+     ✓ EV-176 S6 coverage identity on model key, canonical id and role type 490ms
+     ✓ EV-177 S7 legacy and outcome rows on one identity never merge 1303ms
+   ✓ EV-180 to EV-184 FR-23 Part A final fix round (5)
+     ✓ EV-180 T1 run-id dedup looped over the permutation matrix and the source shapes 310ms
+     ✓ EV-182 T3 request matching looped over the requested keys and routed route sets 1507ms
+ ✓ tests/meta/opencode-recorded.test.ts (24 tests) 29775ms
+   ✓ OpenCode recorded executor and environment matrix (24)
+     ✓ the runner records identity schema 2, all OpenCode evidence, and only the credential descriptor 3470ms
+     ✓ an OpenCode upgrade at the recorded path preserves attestation and freshness 1174ms
+     ✓ a changed config snapshot makes the recorded run invalid 1175ms
+     ✓ a changed skill snapshot makes the recorded run invalid 1165ms
+     ✓ O5 keeps exactly five snapshot skills and ignores later changes to their source folders 1183ms
+     ✓ the matrix sensitivity control changes classification after snapshot corruption 1198ms
+     ✓ classification and freshness ignore BENCH_SKILL_ROOT missing 1195ms
+     ✓ classification and freshness ignore BENCH_SKILL_ROOT changed 1200ms
+     ✓ classification and freshness ignore BENCH_AGENT_IMAGE another digest 1195ms
+     ✓ classification and freshness ignore BENCH_EXECUTOR_RUNTIME_FLAGS empty 1198ms
+     ✓ classification and freshness ignore BENCH_EXECUTOR_RUNTIME_FLAGS privileged 1181ms
+     ✓ classification and freshness ignore BENCH_EXECUTOR_RUNTIME_FLAGS invalid JSON 1145ms
+     ✓ classification and freshness ignore BENCH_EXECUTOR_CLI_FLAGS empty 1162ms
+     ✓ classification and freshness ignore BENCH_EXECUTOR_CLI_FLAGS thinking max 1181ms
+     ✓ classification and freshness ignore BENCH_EXECUTOR_CLI_FLAGS invalid JSON 1177ms
+     ✓ classification and freshness ignore BENCH_OPENCODE_BIN missing 1202ms
+     ✓ classification and freshness ignore BENCH_OPENCODE_BIN other version 1174ms
+     ✓ classification and freshness ignore BENCH_PI_ROOT missing 1219ms
+     ✓ classification and freshness ignore BENCH_PI_ROOT fake Pi 1205ms
+     ✓ classification and freshness ignore HOME missing 1228ms
+     ✓ classification and freshness ignore HOME ambient skills 1237ms
+     ✓ classification and freshness ignore PATH fake executors first 1222ms
+ ✓ tests/meta/preflight-model-api.test.ts (38 tests) 27134ms
+   ✓ Review A F2: the helper bounds the payload size and the total fetch time (4)
+     ✓ a slow-drip server that never ends must exit 2 within the total deadline 10046ms
+   ✓ Review A F6: the real batch preflight block (5)
+     ✓ a reachable API without the ref stops with exit 3 and the exact FR2 message, with no run and no canary 1704ms
+     ✓ an unreachable API retries the helper three times with two five-second delays, then exit 3 and the D6 message 1844ms
+     ✓ only helper exit 2 is retried: exit 1 stops at once with no delay and a distinct exit-3 message 1692ms
+     ✓ a first transient failure then a listed ref passes the preflight and lists hungerg-free (AC6) 2853ms
+     ✓ F9: a malformed base URL retries the helper three times, then exit 3 and the D6 message 1803ms
+   ✓ Ark route preflight (volcengine-agent-plan) (3)
+     ✓ preflight-only accepts the glm-5.3-flash route without an agent run 1492ms
+     ✓ rejects another volcengine model, a route outside the config, and a 95 % window 4357ms
+ ✓ tests/meta/skill-pins.test.ts (24 tests) 21009ms
+   ✓ arm-B skill pin preflight (24)
+     ✓ default pin table (3)
+       ✓ run.sh reads the default table when BENCH_SKILL_PINS is unset: a fake skill tree is drift 953ms
+     ✓ missing folder (1)
+       ✓ a missing skill folder stops run.sh before any agent or grade step and names the folder 971ms
+     ✓ drifted folder (4)
+       ✓ a changed SKILL.md in next-best-practices stops run.sh before any agent or grade step and names the folder 930ms
+       ✓ a changed nested file in measure stops run.sh before any agent or grade step and names the folder 929ms
+       ✓ an added file in vercel-react-best-practices stops run.sh before any agent or grade step and names the folder 938ms
+       ✓ a removed nested file in vercel-composition-patterns stops run.sh before any agent or grade step and names the folder 933ms
+     ✓ review findings F1-F4 (remediation round 1) (4)
+       ✓ F1: a pin table with an extra id (tree hash over the five) stops run.sh with the invalid-table message 933ms
+       ✓ F1: a pin table with an extra id and a self-consistent six-id tree hash also stops with the invalid-table message 926ms
+       ✓ F4: a symlink in a skill folder prints the hash error text (symlink) in addition to the drift line 930ms
+     ✓ GUARD cases for F2: the stop comes before the credential export and the skill snapshot (pass before this round) (3)
+       ✓ GUARD F2: a missing folder leaves no credential call and no skill snapshot 933ms
+       ✓ GUARD F2: a drifted folder leaves no credential call and no skill snapshot 947ms
+       ✓ GUARD F2: a matching set does reach the credential export and the snapshot (the observables are live) 3547ms
+     ✓ GUARD cases (pass before Green by design) (2)
+       ✓ GUARD: a matching skill set raises no pin message and the run reaches the agent container 3611ms
+       ✓ GUARD: arm A does not check skills, even with an empty skill root and a stale pin table 3504ms
+ ✓ tests/meta/score-run-snapshot.test.ts (33 tests) 17159ms
+   ✓ grade.sh snapshot rules (4)
+     ✓ propagates GO_SNAPSHOT_REQUIRED as exit 4 and keeps the prior score bytes 4608ms
+     ✓ propagates GO_LEGACY_COST_MISSING as exit 5 for a prior score without a go block off the Go route 4605ms
+     ✓ propagates GO_SNAPSHOT_ERROR as exit 4 for two snapshot files 4555ms
+     ✓ writes the same document to --output as to stdout, byte for byte 765ms
+stderr | tests/meta/go-catalog-phase4-adversarial.test.ts > public catalog fetch timeout > aborts a fetch that rejects after the timeout and leaves no unhandled rejection
+go-cost: catalog attempt 1/3 failed: network error
+
+stderr | tests/meta/go-catalog-phase4-adversarial.test.ts > public catalog fetch timeout > aborts a fetch that rejects after the timeout and leaves no unhandled rejection
+go-cost: catalog attempt 2/3 failed: network error
+
+stderr | tests/meta/go-catalog-phase4-adversarial.test.ts > public catalog fetch timeout > aborts a fetch that rejects after the timeout and leaves no unhandled rejection
+go-cost: catalog attempt 3/3 failed: network error
+
+stderr | tests/meta/go-catalog-phase4-adversarial.test.ts > public catalog fetch timeout > aborts a fetch that never resolves
+go-cost: catalog attempt 1/3 failed: network error
+
+stderr | tests/meta/go-catalog-phase4-adversarial.test.ts > public catalog fetch timeout > aborts a fetch that never resolves
+go-cost: catalog attempt 2/3 failed: network error
+
+stderr | tests/meta/go-catalog-phase4-adversarial.test.ts > public catalog fetch timeout > aborts a fetch that never resolves
+go-cost: catalog attempt 3/3 failed: network error
+
+ ✓ tests/meta/go-catalog-phase4-adversarial.test.ts (48 tests) 15934ms
+   ✓ go-catalog.ts preflight fault matrix (15)
+     ✓ exits 2 for a JSON array body and writes no snapshot 561ms
+     ✓ exits 2 for a JSON null body and writes no snapshot 545ms
+     ✓ exits 2 for a JSON string body and writes no snapshot 541ms
+     ✓ exits 2 for a JSON number body and writes no snapshot 535ms
+     ✓ exits 2 for a data field that is not an array and writes no snapshot 548ms
+     ✓ exits 2 for a body without a data field and writes no snapshot 541ms
+     ✓ exits 2 for a body whose object is not list and writes no snapshot 541ms
+     ✓ exits 2 for a body with no chat row and writes no snapshot 543ms
+     ✓ exits 2 for a body with a repeated id and writes no snapshot 553ms
+     ✓ exits 2 and keeps a snapshot-named directory in the run directory 570ms
+     ✓ exits 2 when the run directory is a symlink to a regular file 539ms
+     ✓ exits 2 for a symlinked run directory and leaves the link target unchanged 547ms
+     ✓ exits 2 when the served file is a directory 544ms
+     ✓ exits 2 for a missing or empty run directory and served file 1414ms
+     ✓ keeps a prior snapshot and fetches once with no credential when the model is not runnable 535ms
+   ✓ go-catalog.ts public-list boundaries (3)
+     ✓ exits non-zero and writes no file for a body that is not a catalog 551ms
+     ✓ creates the output directory and writes the envelope with an independent hash 544ms
+     ✓ exits non-zero and keeps the directory when the output path is a directory 541ms
+   ✓ public catalog fetch timeout (2)
+     ✓ aborts a fetch that rejects after the timeout and leaves no unhandled rejection 555ms
+   ✓ daily-pick.ts served and catalog boundaries (4)
+     ✓ never serves a model through a hostile served line 784ms
+     ✓ fails with a fault for a public catalog file whose hash does not match 777ms
+     ✓ fails with a fault for an empty served list 774ms
+     ✓ fails with a fault for a public catalog with no live chat model 780ms
+ ✓ tests/meta/docs-ops-isolation.test.ts (5 tests) 13108ms
+   ✓ review-a F1: candidate verifier isolation (5)
+     ✓ F1: bounds the worker lifetime so no detached worker outlives the grade 12239ms
+ ✓ tests/meta/go-pricing-legacy-consumers.test.ts (5 tests) 2407ms
+   ✓ daily-pick freePrice (3)
+     ✓ makes a frozen-paid model free when the public catalog prices it at zero 775ms
+     ✓ keeps a frozen-free model paid when the public catalog prices it above zero 795ms
+     ✓ never refills a model the public catalog no longer lists 832ms
+ ✓ tests/meta/corpus-sweep-cli.test.ts (16 tests) 11966ms
+   ✓ corpus sweep CLI (RA-4, RA-5, RA-12) (16)
+     ✓ runs the runner from the harness directory (RA-4) 725ms
+     ✓ reports a failing runner (RA-4) 731ms
+     ✓ passes frontier ids from the manifest to the summary (RA-4) 758ms
+     ✓ builds stored verdicts from the record, not the grade (RA-5) 768ms
+     ✓ treats a missing result for a counted id as an error (RA-5) 741ms
+     ✓ rejects an incomplete corpus (RA-5) 765ms
+     ✓ passes a unique diagnostic run id, never the raw corpus id (RA-4) 777ms
+     ✓ reads only the fresh artifact of the diagnostic id (RA-4) 775ms
+     ✓ leaves the corpus run folders unchanged (RA-4) 731ms
+     ✓ treats a missing scenario result as an error (RA-5) 729ms
+     ✓ rejects a grade with the literal placeholder identity (RA-5) 781ms
+     ✓ saves one consistent verdict for a qualifying partial corpus (RA-5) 750ms
+     ✓ reports a failed gate for a qualifying partial corpus (RA-5) 754ms
+     ✓ rejects a fresh grade with valid=false (RA-5) 723ms
+     ✓ rejects a fresh grade with the wrong run identity (RA-5) 724ms
+     ✓ writes reports to the isolated root and keeps the real report (RA-12) 725ms
+ ✓ tests/meta/arm-b-frozen-skills.test.ts (11 tests) 11602ms
+   ✓ B. the default skill root is harness/skills-arm-b (1)
+     ✓ an arm-B run with BENCH_SKILL_ROOT and BENCH_SKILL_PINS unset raises no pin message and reaches the agent container 3628ms
+   ✓ D. the snapshot check (F6) (3)
+     ✓ a file added to the measure snapshot copy stops run.sh before the container and names the id 2129ms
+     ✓ a file added to the build-graph snapshot copy stops run.sh before the container and names the id 2113ms
+     ✓ GUARD: a cp wrapper that adds no file leaves a matching copy, and the run reaches the agent container 3700ms
+ ✓ tests/meta/grade-exit.test.ts (2 tests) 9396ms
+   ✓ standalone grade exit semantics (2)
+     ✓ exits nonzero when score.ts produces an invalid record 4622ms
+     ✓ keeps a structurally valid gate-blocked record nonpublishable and nonrankable 4773ms
+ ✓ tests/meta/bench-incremental.test.ts (5 tests) 8026ms
+   ✓ bench_incremental selector contracts (3)
+     ✓ classifies new, failing, and current models per track and arm 1582ms
+     ✓ uses provenance identity instead of run-ID shape for diagnostic runs 772ms
+     ✓ keeps selector output byte-identical when BENCH_TRACK leaks 2142ms
+   ✓ bench_incremental batch consumption (1)
+     ✓ schedules only work-list rows in dry-run and restores the full matrix with FORCE=1 3489ms
+ ✓ tests/meta/opencode-executor.test.ts (21 tests) 7162ms
+ ✓ tests/meta/go-catalog-regrade-adversarial.test.ts (24 tests) 6458ms
+   ✓ regrade candidate combinations use the loader (14)
+     ✓ restores one valid and one invalid regular file 723ms
+     ✓ restores two valid snapshots 717ms
+     ✓ copies invalid name "go-catalog-a b.json" intact and restores on loader failure 401ms
+     ✓ copies invalid name "go-catalog-a\nb.json" intact and restores on loader failure 414ms
+     ✓ copies invalid name "go-catalog--dash.json" intact and restores on loader failure 414ms
+     ✓ copies invalid name "go-catalog-[*?].json" intact and restores on loader failure 412ms
+     ✓ restores on grade exit 2 with an invalid readable candidate 416ms
+     ✓ restores on grade exit 5 with an invalid readable candidate 411ms
+     ✓ prices a mode 0400 snapshot, ignores a leading-dash noncandidate and preserves its snapshot bytes 480ms
+     ✓ handles empty regular candidate without losing score 423ms
+     ✓ handles large valid regular candidate without losing score 499ms
+     ✓ restores a run through a linked path component 442ms
+ ✓ tests/meta/docs-ops-registration.test.ts (11 tests) 6297ms
+   ✓ review-a r2 F7: registration behavior with temporary artifacts (3)
+     ✓ F7 r2: a dry run plans do- run IDs without executing runs 1257ms
+     ✓ F7 r2: rescore-doctor.sh keeps a valid do- run on its total 4956ms
+ ✓ tests/meta/go-catalog-preflight-hardening.test.ts (31 tests) 6204ms
+   ✓ preflight caller path hardening (RB-1) (9)
+     ✓ rejects a run-dir with a .. path component and writes nothing outside 538ms
+     ✓ rejects a run-dir outside the given sandbox path 541ms
+     ✓ rejects a served-file path with a .. component that resolves to a real file 544ms
+     ✓ rejects a run dir whose parent is a symlink and writes nothing through the link 541ms
+     ✓ rejects a served file whose parent is a symlink 554ms
+     ✓ rejects a run dir that leaves the trusted root through a symlinked parent 557ms
+     ✓ rejects a run dir that is a symlink and leaves the target unchanged 550ms
+     ✓ rejects a snapshot-named symlink inside the run dir and leaves the outside target untouched 542ms
+     ✓ keeps every write inside the run dir on success 539ms
+   ✓ batch list selection skip line (RC-1) (1)
+     ✓ prints the skipping line for a non-runnable Go row and passes the rest 539ms
+ ✓ tests/meta/docs-ops-grader.test.ts (34 tests) 4276ms
+   ✓ review-a F4: absent deliverables fail their execution checks (2)
+     ✓ F4: an empty runbook fails D.placeholders 416ms
+   ✓ review-a F5: the grader exercises every specified manifest case (5)
+     ✓ F5: the grader exercises malformed JSON 437ms
+     ✓ F5: the grader exercises a read error 487ms
+     ✓ F5: the grader exercises a non-object manifest 404ms
+     ✓ F5: the grader exercises missing fields 406ms
+   ✓ review-a r2 F5: the verifier rejects a non-string environment (9)
+     ✓ F5 r2: the real grader rejects a nested array through the full grade 417ms
+     ✓ F5 r2: the real grader rejects a number entry through the full grade 425ms
+     ✓ F5 r2: the real grader rejects an object entry through the full grade 424ms
+     ✓ F5 r2: the real grader rejects a swapped order through the full grade 437ms
+ ✓ tests/meta/opencode-fixture.test.ts (2 tests) 3777ms
+   ✓ OpenCode fixture contract (2)
+     ✓ the runner invokes the fake OpenCode and creates its capture file 3587ms
+ ✓ tests/meta/go-catalog-loader-parity.test.ts (17 tests) 2273ms
+ ✓ tests/meta/runner-safety.test.ts (13 tests) 1561ms
+   ✓ runner safety contract (8)
+     ✓ rejects a protected-file mutation through the executable candidate contract 567ms
+     ✓ standalone grade rejects a protected candidate mutation before gate or suites 602ms
+stdout | tests/meta/watch-catalog.test.ts > WC-G1 fixture guard > WC-G1 fixture catalog parses with the labeled model count
+=== WC-G1 fixture catalog parses with the labeled model count ===
+
+stdout | tests/meta/watch-catalog.test.ts > WC-1 watch seams > WC-1-flags flags alone work
+=== WC-1-flags flags alone work ===
+
+stdout | tests/meta/watch-catalog.test.ts > WC-1 watch seams > WC-1-seam-catalog BENCH_WATCH_CATALOG alone works
+=== WC-1-seam-catalog BENCH_WATCH_CATALOG alone works ===
+
+stdout | tests/meta/watch-catalog.test.ts > WC-1 watch seams > WC-1-seam-prev BENCH_WATCH_PREV alone works
+=== WC-1-seam-prev BENCH_WATCH_PREV alone works ===
+
+stdout | tests/meta/watch-catalog.test.ts > WC-1 watch seams > WC-1-seam-clock BENCH_WATCH_CLOCK alone works
+=== WC-1-seam-clock BENCH_WATCH_CLOCK alone works ===
+
+stdout | tests/meta/watch-catalog.test.ts > WC-1 watch seams > WC-1-flag-beats-catalog-seam flag catalog beats the catalog seam
+=== WC-1-flag-beats-catalog-seam flag catalog beats the catalog seam ===
+
+stdout | tests/meta/watch-catalog.test.ts > WC-1 watch seams > WC-1-flag-beats-prev-seam flag previous beats the previous seam
+=== WC-1-flag-beats-prev-seam flag previous beats the previous seam ===
+
+stdout | tests/meta/watch-catalog.test.ts > WC-1 watch seams > WC-1-flag-beats-clock-seam flag clock beats the clock seam
+=== WC-1-flag-beats-clock-seam flag clock beats the clock seam ===
+
+stdout | tests/meta/watch-catalog.test.ts > WC-2 round-trip > WC-2 saved record as previous gives no events
+=== WC-2 saved record as previous gives no events ===
+
+stdout | tests/meta/watch-catalog.test.ts > WC-3 watch event types > WC-3-new_model new model fires
+=== WC-3-new_model new model fires ===
+
+stdout | tests/meta/watch-catalog.test.ts > WC-3 watch event types > WC-3-left_model left model fires
+=== WC-3-left_model left model fires ===
+
+stdout | tests/meta/watch-catalog.test.ts > WC-3 watch event types > WC-3-free_offer_new new free offer fires
+=== WC-3-free_offer_new new free offer fires ===
+
+stdout | tests/meta/watch-catalog.test.ts > WC-3 watch event types > WC-3-free_offer_ended ended free offer fires
+=== WC-3-free_offer_ended ended free offer fires ===
+
+stdout | tests/meta/watch-catalog.test.ts > WC-3 watch event types > WC-3-allowance_changed changed allowance fires
+=== WC-3-allowance_changed changed allowance fires ===
+
+stdout | tests/meta/watch-catalog.test.ts > WC-3 watch event types > WC-3-newer_model_in_family newer model in family fires
+=== WC-3-newer_model_in_family newer model in family fires ===
+
+stdout | tests/meta/watch-catalog.test.ts > WC-4 watch exit codes > WC-4-catalog-not-json catalog not JSON exits 2
+=== WC-4-catalog-not-json catalog not JSON exits 2 ===
+
+stdout | tests/meta/watch-catalog.test.ts > WC-4 watch exit codes > WC-4-catalog-renamed renamed catalog envelope exits 2
+=== WC-4-catalog-renamed renamed catalog envelope exits 2 ===
+
+stdout | tests/meta/watch-catalog.test.ts > WC-4 watch exit codes > WC-4-prev-not-json previous state not JSON exits 2
+=== WC-4-prev-not-json previous state not JSON exits 2 ===
+
+stdout | tests/meta/watch-catalog.test.ts > WC-4 watch exit codes > WC-4-prev-missing missing previous state exits 0 with no events
+=== WC-4-prev-missing missing previous state exits 0 with no events ===
+
+stdout | tests/meta/watch-catalog.test.ts > WC-5 missing catalog file > WC-5-flag missing catalog flag path gives no events
+=== WC-5-flag missing catalog flag path gives no events ===
+
+stdout | tests/meta/watch-catalog.test.ts > WC-5 missing catalog file > WC-5-seam missing catalog seam path gives no events
+=== WC-5-seam missing catalog seam path gives no events ===
+
+stdout | tests/meta/watch-catalog.test.ts > WC-6 failed reads mark no left model > WC-6-not-json not-JSON catalog marks no model left
+=== WC-6-not-json not-JSON catalog marks no model left ===
+
+stdout | tests/meta/watch-catalog.test.ts > WC-6 failed reads mark no left model > WC-6-renamed renamed catalog envelope marks no model left
+=== WC-6-renamed renamed catalog envelope marks no model left ===
+
+stdout | tests/meta/watch-catalog.test.ts
+PASS: WC-G1 fixture catalog parses with the labeled model count
+PASS: WC-1-flags flags alone work
+PASS: WC-1-seam-catalog BENCH_WATCH_CATALOG alone works
+PASS: WC-1-seam-prev BENCH_WATCH_PREV alone works
+PASS: WC-1-seam-clock BENCH_WATCH_CLOCK alone works
+PASS: WC-1-flag-beats-catalog-seam flag catalog beats the catalog seam
+PASS: WC-1-flag-beats-prev-seam flag previous beats the previous seam
+PASS: WC-1-flag-beats-clock-seam flag clock beats the clock seam
+PASS: WC-2 saved record as previous gives no events
+PASS: WC-3-new_model new model fires
+PASS: WC-3-left_model left model fires
+PASS: WC-3-free_offer_new new free offer fires
+PASS: WC-3-free_offer_ended ended free offer fires
+PASS: WC-3-allowance_changed changed allowance fires
+PASS: WC-3-newer_model_in_family newer model in family fires
+PASS: WC-4-catalog-not-json catalog not JSON exits 2
+PASS: WC-4-catalog-renamed renamed catalog envelope exits 2
+PASS: WC-4-prev-not-json previous state not JSON exits 2
+PASS: WC-4-prev-missing missing previous state exits 0 with no events
+PASS: WC-5-flag missing catalog flag path gives no events
+PASS: WC-5-seam missing catalog seam path gives no events
+PASS: WC-6-not-json not-JSON catalog marks no model left
+PASS: WC-6-renamed renamed catalog envelope marks no model left
+=== Total: 23 checks (PASS=23, FAIL=0) ===
+
+ ✓ tests/meta/watch-catalog.test.ts (23 tests) 1428ms
+ ✓ tests/meta/docs-ops-startup.test.ts (4 tests) 1469ms
+   ✓ review-a r3 F8: worker startup failure invalidates the run (4)
+     ✓ F8 r3: a real worker startup failure after the probe throws instead of grading 304ms
+     ✓ F8 r3: a genuine candidate exit 1 is a graded outcome 384ms
+     ✓ F8 r3: a genuine candidate exit 3 is a graded outcome 392ms
+     ✓ F8 r3: a genuine candidate exit 4 is a graded outcome 385ms
+ ✓ tests/meta/go-catalog-adversarial.test.ts (264 tests) 1214ms
+   ✓ adversarial: size and nesting (3)
+     ✓ prices 20000 valid rows and rejects 2000 bad rows with one log line each 878ms
+ ✓ tests/meta/score-attestation.test.ts (13 tests) 921ms
+ ✓ tests/meta/publication-freshness.test.ts (4 tests) 852ms
+   ✓ live publication freshness (4)
+     ✓ summary rejects a forged trusted record when its live provenance is stale 704ms
+ ✓ tests/meta/scenario-parser.test.ts (9 tests) 369ms
+npm warn allow-scripts .npmrc allow-scripts setting is being ignored because --allow-scripts was passed on the command line
+ ✓ tests/meta/scenario-criteria.test.ts (8 tests) 658ms
+   ✓ scenario criteria registry (8)
+     ✓ lists every scenario test after the main pass 643ms
+ ✓ tests/meta/executor-attestation.test.ts (10 tests) 559ms
+ ✓ tests/meta/docs-ops-env.test.ts (4 tests) 451ms
+   ✓ review-a r3 F5: the grader exercises a wrong-length environment (4)
+     ✓ F5 r3: a verifier with its length comparison removed fails O.result.errors and O.exit-code 384ms
+ ✓ tests/meta/provenance-tracked-files.test.ts (14 tests) 409ms
+ ✓ tests/meta/executor-provenance.test.ts (3 tests) 379ms
+ ✓ tests/meta/docs-ops-integration.test.ts (3 tests) 364ms
+   ✓ docs-and-ops integration (3)
+     ✓ passes the oracle and fails the untouched stubs on declared checks 325ms
+ ✓ tests/meta/due-date-input.test.ts (1 test) 280ms
+ ✓ tests/meta/semantic-public-api.test.ts (34 tests) 281ms
+ ✓ tests/meta/bugfix-provenance.test.ts (3 tests) 207ms
+ ✓ tests/meta/bench-v2.test.ts (16 tests) 192ms
+ ✓ tests/meta/docs-ops-wording.test.ts (58 tests) 213ms
+stdout | tests/meta/go-catalog-snapshot-adversarial.test.ts > snapshot candidate inspection > concurrent processes leave complete snapshots or a typed duplicate error
+Concurrent writer observation: 1 complete snapshot(s).
+
+ ✓ tests/meta/go-catalog-snapshot-adversarial.test.ts (75 tests) 149ms
+ ✓ tests/meta/provenance-validation.test.ts (1 test) 132ms
+stdout | tests/meta/selfcheck-env.test.ts > self-check environment hermeticity > runs the batch self-check with BENCH_TRACK unset
+=== batch self-check invocation removes BENCH_TRACK ===
+
+stdout | tests/meta/selfcheck-env.test.ts > self-check environment hermeticity > keeps a build score trusted when ambient BENCH_TRACK is poisoned
+=== build score remains trusted with BENCH_TRACK=change ===
+
+stdout | tests/meta/selfcheck-env.test.ts
+PASS: batch self-check invocation removes BENCH_TRACK
+PASS: build score remains trusted with BENCH_TRACK=change
+=== Total: 2 checks (PASS=2, FAIL=0) ===
+
+ ✓ tests/meta/selfcheck-env.test.ts (2 tests) 136ms
+ ✓ tests/meta/candidate-api-contract.test.ts (11 tests) 145ms
+ ✓ tests/meta/execution-identity.test.ts (1 test) 96ms
+ ✓ tests/meta/bugfix-variant.test.ts (6 tests) 93ms
+ ✓ tests/meta/docs-ops-fixture.test.ts (8 tests) 73ms
+ ✓ tests/meta/go-catalog.test.ts (58 tests) 60ms
+stderr | tests/meta/go-catalog-snapshot.test.ts > loadRunSnapshot valid loads > prices both the exact id and the opencode-go/ prefixed id from the snapshot
+go-catalog: ignoring cost.multipliers for model=deepseek-v4.1-flash
+
+stderr | tests/meta/go-catalog-snapshot.test.ts > loadRunSnapshot valid loads > loads a snapshot whose raw body holds one bad model and prices the others
+go-catalog: ignoring cost.multipliers for model=deepseek-v4.1-flash
+go-catalog: rejecting model=qwen4-max reason=invalid base input price
+
+stderr | tests/meta/go-catalog-snapshot.test.ts > loadRunSnapshot valid loads > leaves the snapshot directory bytes unchanged
+go-catalog: ignoring cost.multipliers for model=deepseek-v4.1-flash
+
+stderr | tests/meta/go-catalog-snapshot.test.ts > loadRunSnapshot validation > throws GoSnapshotError when two valid snapshot files exist and ignores a notes file
+go-catalog: ignoring cost.multipliers for model=deepseek-v4.1-flash
+
+stderr | tests/meta/go-catalog-snapshot.test.ts > snapshot file globs (fix round 1) > replaces every go-catalog-*.json file so exactly one remains after a write
+go-catalog: ignoring cost.multipliers for model=deepseek-v4.1-flash
+
+stderr | tests/meta/go-catalog-snapshot.test.ts > snapshot entry types (fix round 2) > still replaces an existing regular snapshot file and leaves exactly one file
+go-catalog: ignoring cost.multipliers for model=deepseek-v4.1-flash
+
+ ✓ tests/meta/go-catalog-snapshot.test.ts (33 tests) 38ms
+ ✓ tests/meta/sensitivity-controls.test.ts (5 tests) 24ms
+ ✓ tests/meta/verify-controls-integrity.test.ts (5 tests) 22ms
+ ✓ tests/meta/spec-matrix.test.ts (5 tests) 16ms
+ ✓ tests/meta/corpus-sweep.test.ts (9 tests) 13ms
+ ✓ tests/meta/go-cost.test.ts (9 tests) 13ms
+ ✓ tests/meta/bugfix-registry.test.ts (6 tests) 5ms
+ ✓ tests/meta/bugfix-score.test.ts (6 tests) 5ms
+ ✓ tests/meta/bugfix-set.test.ts (4 tests) 5ms
+ ✓ tests/meta/score-calculation.test.ts (5 tests) 5ms
+ ✓ tests/meta/reference-variant.test.ts (3 tests) 5ms
+ ✓ tests/meta/control-calibration-status.test.ts (3 tests) 4ms
+ ✓ tests/meta/multi-anchor-controls.test.ts (2 tests) 3ms
+ ✓ tests/meta/negative-controls.test.ts (1 test) 5ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 18 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/meta/go-catalog-run-wiring.test.ts > run.sh Go preflight wiring > keeps the preflight running when the served-file seam is absent
+AssertionError: the seam must not skip the preflight: expected 0 to be greater than or equal to 1
+ ❯ tests/meta/go-catalog-run-wiring.test.ts:138:85
+    136|       const result = fixture.execute();
+    137|       expect(result.status).toBeDefined();
+    138|       expect(readFetchLog(fetchLog).length, "the seam must not skip th…
+       |                                                                                     ^
+    139|     } finally {
+    140|       fixture.cleanup();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/18]⎯
+
+ FAIL  tests/meta/standing-routine.test.ts > SR-1 to SR-9 routine text > SR-1-step1 step 1 evidence by role type
+AssertionError: SR-1-step1 step 1 evidence by role type: step 1 must name one of [review-run.sh]: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/meta/standing-routine.test.ts:174:122
+    172|         expect(slice, `${row.id} ${row.name}: step ${row.step} section…
+    173|         for (const group of row.groups) {
+    174|           expect(hasAny(slice, group), `${row.id} ${row.name}: step ${…
+       |                                                                                                                          ^
+    175|         }
+    176|       });
+ ❯ check tests/meta/standing-routine.test.ts:59:11
+ ❯ tests/meta/standing-routine.test.ts:169:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/18]⎯
+
+ FAIL  tests/meta/standing-routine.test.ts > SR-1 to SR-9 routine text > SR-1-step2 step 2 catalog watch
+AssertionError: SR-1-step2 step 2 catalog watch: step 2 must name one of [new model]: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/meta/standing-routine.test.ts:174:122
+    172|         expect(slice, `${row.id} ${row.name}: step ${row.step} section…
+    173|         for (const group of row.groups) {
+    174|           expect(hasAny(slice, group), `${row.id} ${row.name}: step ${…
+       |                                                                                                                          ^
+    175|         }
+    176|       });
+ ❯ check tests/meta/standing-routine.test.ts:59:11
+ ❯ tests/meta/standing-routine.test.ts:169:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/18]⎯
+
+ FAIL  tests/meta/standing-routine.test.ts > SR-1 to SR-9 routine text > SR-1-step4 step 4 one publication
+AssertionError: SR-1-step4 step 4 one publication: step 4 must name one of [one publication]: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/meta/standing-routine.test.ts:174:122
+    172|         expect(slice, `${row.id} ${row.name}: step ${row.step} section…
+    173|         for (const group of row.groups) {
+    174|           expect(hasAny(slice, group), `${row.id} ${row.name}: step ${…
+       |                                                                                                                          ^
+    175|         }
+    176|       });
+ ❯ check tests/meta/standing-routine.test.ts:59:11
+ ❯ tests/meta/standing-routine.test.ts:169:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/18]⎯
+
+ FAIL  tests/meta/standing-routine.test.ts > SR-1 to SR-9 routine text > SR-2 card sentence exact
+AssertionError: SR-2 card sentence: routine must hold the exact sentence "A new or changed model enters the next pick": expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/meta/standing-routine.test.ts:184:113
+    182|       const text = routineText("SR-2");
+    183|       const sentence = String(EXPECTED.card_sentence);
+    184|       expect(text.includes(sentence), `SR-2 card sentence: routine mus…
+       |                                                                                                                 ^
+    185|     });
+    186|   });
+ ❯ check tests/meta/standing-routine.test.ts:59:11
+ ❯ tests/meta/standing-routine.test.ts:181:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/18]⎯
+
+ FAIL  tests/meta/standing-routine.test.ts > SR-1 to SR-9 routine text > SR-5 retired steps exactly two
+Error: SR-5 retired steps: item 1 must name the Go-only pick with select_model and daily-pick.ts: [2mexpect([22m[31mreceived[39m[2m).toSatisfy()[22m
+
+Expected value to satisfy:
+[32m[Function anonymous][39m
+
+Received:
+[31m"- **go-only pick:** `select_model()` in `harness/cron-daily.sh` selected one"[39m
+ ❯ tests/meta/standing-routine.test.ts:233:118
+    231|         .toBe(Number(EXPECTED.retired_count));
+    232|       const joined = items.map((line) => line.toLowerCase());
+    233|       expect(joined[0], "SR-5 retired steps: item 1 must name the Go-o…
+       |                                                                                                                      ^
+    234|         (value: string) => /go-only/.test(value) && value.includes("se…
+    235|       expect(joined[1], "SR-5 retired steps: item 2 must name the scor…
+ ❯ check tests/meta/standing-routine.test.ts:59:11
+ ❯ tests/meta/standing-routine.test.ts:219:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/18]⎯
+
+ FAIL  tests/meta/standing-routine.test.ts > SR-1 to SR-9 routine text > SR-9 no non-Go batch path
+AssertionError: SR-9 no non-Go batch path: routine must state that Part B adds no non-Go batch path: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/meta/standing-routine.test.ts:248:106
+    246|         "non-Go batch path is outside",
+    247|       ]);
+    248|       expect(hit, "SR-9 no non-Go batch path: routine must state that …
+       |                                                                                                          ^
+    249|     });
+    250|   });
+ ❯ check tests/meta/standing-routine.test.ts:59:11
+ ❯ tests/meta/standing-routine.test.ts:241:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/18]⎯
+
+ FAIL  tests/meta/standing-routine.test.ts > follower cases SR-6 to SR-8 and SR-F > SR-6 cron-daily header invoker
+AssertionError: SR-6 cron-daily header invoker: first 40 lines must name harness/standing-routine.md: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ Object.run tests/meta/standing-routine.test.ts:261:97
+    259|       const header = cron.split(/\r?\n/).slice(0, 40).join("\n");
+    260|       expect(header.includes("harness/standing-routine.md"),
+    261|         "SR-6 cron-daily header invoker: first 40 lines must name harn…
+       |                                                                                                 ^
+    262|     },
+    263|   },
+ ❯ tests/meta/standing-routine.test.ts:334:13
+ ❯ check tests/meta/standing-routine.test.ts:59:11
+ ❯ tests/meta/standing-routine.test.ts:329:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/18]⎯
+
+ FAIL  tests/meta/standing-routine.test.ts > follower cases SR-6 to SR-8 and SR-F > SR-F-watch daily job runs the watch step
+AssertionError: SR-F-watch daily job runs the watch step: harness/cron-daily.sh body must invoke watch-catalog.py: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ Object.run tests/meta/standing-routine.test.ts:269:110
+    267|       const body = cron.split(/\r?\n/).slice(40).join("\n");
+    268|       expect(body.includes("watch-catalog.py"),
+    269|         "SR-F-watch daily job runs the watch step: harness/cron-daily.…
+       |                                                                                                              ^
+    270|     },
+    271|   },
+ ❯ tests/meta/standing-routine.test.ts:334:13
+ ❯ check tests/meta/standing-routine.test.ts:59:11
+ ❯ tests/meta/standing-routine.test.ts:329:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/18]⎯
+
+ FAIL  tests/meta/standing-routine.test.ts > follower cases SR-6 to SR-8 and SR-F > SR-F-export daily job runs the evidence export
+AssertionError: SR-F-export daily job runs the evidence export: harness/cron-daily.sh body must invoke export-evidence.py: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ Object.run tests/meta/standing-routine.test.ts:277:118
+    275|       const body = cron.split(/\r?\n/).slice(40).join("\n");
+    276|       expect(body.includes("export-evidence.py"),
+    277|         "SR-F-export daily job runs the evidence export: harness/cron-…
+       |                                                                                                                      ^
+    278|     },
+    279|   },
+ ❯ tests/meta/standing-routine.test.ts:334:13
+ ❯ check tests/meta/standing-routine.test.ts:59:11
+ ❯ tests/meta/standing-routine.test.ts:329:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/18]⎯
+
+ FAIL  tests/meta/standing-routine.test.ts > follower cases SR-6 to SR-8 and SR-F > SR-F-order watch before export in the daily job
+AssertionError: SR-F-order watch before export: watch-catalog.py invocation must exist: expected -1 to be greater than or equal to 0
+ ❯ Object.run tests/meta/standing-routine.test.ts:286:95
+    284|       const watch = body.indexOf("watch-catalog.py");
+    285|       const exportAt = body.indexOf("export-evidence.py");
+    286|       expect(watch, "SR-F-order watch before export: watch-catalog.py …
+       |                                                                                               ^
+    287|       expect(exportAt, "SR-F-order watch before export: export-evidenc…
+    288|     },
+ ❯ tests/meta/standing-routine.test.ts:334:13
+ ❯ check tests/meta/standing-routine.test.ts:59:11
+ ❯ tests/meta/standing-routine.test.ts:329:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/18]⎯
+
+ FAIL  tests/meta/standing-routine.test.ts > follower cases SR-6 to SR-8 and SR-F > SR-7 README Daily model schedule invoker
+AssertionError: SR-7 README Daily model schedule invoker: section must link harness/standing-routine.md: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ Object.run tests/meta/standing-routine.test.ts:305:100
+    303|       const section = markdownSection(readme, "Daily model schedule", …
+    304|       expect(section.includes("harness/standing-routine.md"),
+    305|         "SR-7 README Daily model schedule invoker: section must link h…
+       |                                                                                                    ^
+    306|       expect(routine, "SR-7 README Daily model schedule invoker: the l…
+    307|     },
+ ❯ tests/meta/standing-routine.test.ts:334:13
+ ❯ check tests/meta/standing-routine.test.ts:59:11
+ ❯ tests/meta/standing-routine.test.ts:329:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/18]⎯
+
+ FAIL  tests/meta/standing-routine.test.ts > follower cases SR-6 to SR-8 and SR-F > SR-8 README Public results site method section
+AssertionError: SR-8 README method section: Public results site must name docs/assets/data/evidence.json: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ Object.run tests/meta/standing-routine.test.ts:314:101
+    312|       const section = markdownSection(readme, "Public results site", "…
+    313|       expect(section.includes("docs/assets/data/evidence.json"),
+    314|         "SR-8 README method section: Public results site must name doc…
+       |                                                                                                     ^
+    315|       expect(section.includes("harness/standing-routine.md"),
+    316|         "SR-8 README method section: Public results site must name har…
+ ❯ tests/meta/standing-routine.test.ts:334:13
+ ❯ check tests/meta/standing-routine.test.ts:59:11
+ ❯ tests/meta/standing-routine.test.ts:329:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/18]⎯
+
+ FAIL  tests/meta/standing-routine.test.ts > SR-W job-copy behavior > SR-W1 watch then export once before the publish commit
+AssertionError: SR-W1 order: call log must be watch then export, each once; stdout=DAILY START 2026-12-08T09:59:06+07:00
+DAILY OPENCODE_HOME /tmp/pg-green/standing-routine-VxDNhV/repo/.tmp/opencode-host-daily-2006551
+DAILY CATCHUP local=2026-12-08 run_day=no board=0 due=16
+DAILY HEAVY /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh
+DAILY SKIP go-guard: weekly used 81 percent
+DAILY RUNNER exit=0
+DAILY RUNS 0
+DAILY PUBLISH none
+DAILY END 2026-12-08T09:59:07+07:00
+OPENCODE_HOME CLEANUP stopped=0 path=/tmp/pg-green/standing-routine-VxDNhV/repo/.tmp/opencode-host-daily-2006551
+DAILY NOTIFY lending-desk-daily SKIP 2026-10-26 exit=3: go-guard weekly used 81 percent; publish=none rows=0
+ stderr=DAILY_PICK date=2026-10-26 model=glm-5.2 reason=untested last_test=none candidates=1 eligible=1 untested=1
+publish: no model page: docs/assets/data/benchmark.json is missing or unreadable
+publish: no model page: docs/assets/data/benchmark.json is missing or unreadable
+: expected [] to deeply equal [ 'watch', 'export' ]
+
+- Expected
++ Received
+
+- [
+-   "watch",
+-   "export",
+- ]
++ []
+
+ ❯ tests/meta/standing-routine.test.ts:627:8
+    625|     const r = runJob(f, "write");
+    626|     expect(callLog(f), `SR-W1 order: call log must be watch then expor…
+    627|       .toEqual(["watch", "export"]);
+       |        ^
+    628|     const origin = originHead(f);
+    629|     expect(origin, "SR-W1 order: origin must move").not.toBe(f.initial…
+ ❯ tests/meta/standing-routine.test.ts:602:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/18]⎯
+
+ FAIL  tests/meta/standing-routine.test.ts > SR-W job-copy behavior > SR-W2 scoreless day still publishes the evidence change
+AssertionError: SR-W2 scoreless publish: the line must not be DAILY PUBLISH none
+DAILY START 2026-12-08T09:59:08+07:00
+DAILY OPENCODE_HOME /tmp/pg-green/standing-routine-Hgk2n3/repo/.tmp/opencode-host-daily-2007923
+DAILY CATCHUP local=2026-12-08 run_day=no board=0 due=16
+DAILY HEAVY /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh
+DAILY SKIP go-guard: weekly used 81 percent
+DAILY RUNNER exit=0
+DAILY RUNS 0
+DAILY PUBLISH none
+DAILY END 2026-12-08T09:59:09+07:00
+OPENCODE_HOME CLEANUP stopped=0 path=/tmp/pg-green/standing-routine-Hgk2n3/repo/.tmp/opencode-host-daily-2007923
+DAILY NOTIFY lending-desk-daily SKIP 2026-10-26 exit=3: go-guard weekly used 81 percent; publish=none rows=0
+
+DAILY_PICK date=2026-10-26 model=glm-5.2 reason=untested last_test=none candidates=1 eligible=1 untested=1
+publish: no model page: docs/assets/data/benchmark.json is missing or unreadable
+publish: no model page: docs/assets/data/benchmark.json is missing or unreadable
+: expected [ 'DAILY PUBLISH none' ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "DAILY PUBLISH none",
++ ]
+
+ ❯ tests/meta/standing-routine.test.ts:636:138
+    634|     writeQuotaStop(f);
+    635|     const r = runJob(f, "write");
+    636|     expect(lines(r, "DAILY PUBLISH none"), `SR-W2 scoreless publish: t…
+       |                                                                                                                                          ^
+    637|     const origin = originHead(f);
+    638|     expect(origin, "SR-W2 scoreless publish: origin must move on the e…
+ ❯ tests/meta/standing-routine.test.ts:602:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/18]⎯
+
+ FAIL  tests/meta/standing-routine.test.ts > SR-W job-copy behavior > SR-W3 exporter exit 3 publishes nothing and records the reason
+AssertionError: SR-W3 exit 3: the exporter stub must have run: expected [] to include 'export'
+ ❯ tests/meta/standing-routine.test.ts:646:73
+    644|     const r = runJob(f, "exit3");
+    645|     const text = `${r.stdout}\n${r.stderr}\n${dayText(f)}`;
+    646|     expect(callLog(f), "SR-W3 exit 3: the exporter stub must have run"…
+       |                                                                         ^
+    647|     expect(r.status, `SR-W3 exit 3: the job must exit 3\n${r.stdout}\n…
+    648|     expect(originHead(f), "SR-W3 exit 3: origin must stay unchanged").…
+ ❯ tests/meta/standing-routine.test.ts:602:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/18]⎯
+
+ FAIL  tests/meta/standing-routine.test.ts > SR-W job-copy behavior > SR-W4 exporter exit 2 fails the job and commits nothing
+AssertionError: SR-W4 exit 2: the exporter stub must have run: expected [] to include 'export'
+ ❯ tests/meta/standing-routine.test.ts:655:73
+    653|     writeQuotaStop(f);
+    654|     const r = runJob(f, "exit2");
+    655|     expect(callLog(f), "SR-W4 exit 2: the exporter stub must have run"…
+       |                                                                         ^
+    656|     expect(r.status, `SR-W4 exit 2: the job must exit non-zero\n${r.st…
+    657|     expect(originHead(f), "SR-W4 exit 2: origin must stay unchanged").…
+ ❯ tests/meta/standing-routine.test.ts:602:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/18]⎯
+
+ FAIL  tests/meta/standing-routine.test.ts > SR-W job-copy behavior > SR-W5 leak in the evidence candidate refuses the push
+AssertionError: SR-W5 leak scan: the exporter stub must have run: expected [] to include 'export'
+ ❯ tests/meta/standing-routine.test.ts:664:76
+    662|     writeQuotaStop(f);
+    663|     const r = runJob(f, "leak");
+    664|     expect(callLog(f), "SR-W5 leak scan: the exporter stub must have r…
+       |                                                                            ^
+    665|     expect(r.status, `SR-W5 leak scan: the job must exit non-zero\n${r…
+    666|     expect(originHead(f), "SR-W5 leak scan: origin must stay unchanged…
+ ❯ tests/meta/standing-routine.test.ts:602:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/18]⎯
+
+
+ Test Files  2 failed | 62 passed (64)
+      Tests  18 failed | 1389 passed (1407)
+   Start at  09:58:57
+   Duration  567.46s (tests 99%, import 1%)
+
+JSON report written to /home/daniebo/Desktop/lending-desk-bench/harness/results.json

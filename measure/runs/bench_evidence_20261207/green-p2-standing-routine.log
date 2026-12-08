@@ -1,0 +1,567 @@
+
+ RUN  v5.1.2 /home/daniebo/Desktop/lending-desk-bench/harness
+
+stdout | tests/meta/standing-routine.test.ts > SR-1 to SR-9 routine text > SR-1 five numbered steps in order
+=== SR-1 five numbered steps in order ===
+
+stdout | tests/meta/standing-routine.test.ts > SR-1 to SR-9 routine text > SR-1-step1 step 1 evidence by role type
+=== SR-1-step1 step 1 evidence by role type ===
+
+stdout | tests/meta/standing-routine.test.ts > SR-1 to SR-9 routine text > SR-1-step2 step 2 catalog watch
+=== SR-1-step2 step 2 catalog watch ===
+
+stdout | tests/meta/standing-routine.test.ts > SR-1 to SR-9 routine text > SR-1-step3 step 3 real-work read
+=== SR-1-step3 step 3 real-work read ===
+
+stdout | tests/meta/standing-routine.test.ts > SR-1 to SR-9 routine text > SR-1-step4 step 4 one publication
+=== SR-1-step4 step 4 one publication ===
+
+stdout | tests/meta/standing-routine.test.ts > SR-1 to SR-9 routine text > SR-1-step5 step 5 daily budget
+=== SR-1-step5 step 5 daily budget ===
+
+stdout | tests/meta/standing-routine.test.ts > SR-1 to SR-9 routine text > SR-2 card sentence exact
+=== SR-2 card sentence exact ===
+
+stdout | tests/meta/standing-routine.test.ts > SR-1 to SR-9 routine text > SR-3 dated Go freeze
+=== SR-3 dated Go freeze ===
+
+stdout | tests/meta/standing-routine.test.ts > SR-1 to SR-9 routine text > SR-4 budget 80 percent stop
+=== SR-4 budget 80 percent stop ===
+
+stdout | tests/meta/standing-routine.test.ts > SR-1 to SR-9 routine text > SR-5 retired steps exactly two
+=== SR-5 retired steps exactly two ===
+
+stdout | tests/meta/standing-routine.test.ts > SR-1 to SR-9 routine text > SR-9 no non-Go batch path
+=== SR-9 no non-Go batch path ===
+
+stdout | tests/meta/standing-routine.test.ts > follower cases SR-6 to SR-8 and SR-F > SR-6 cron-daily header invoker
+=== SR-6 cron-daily header invoker ===
+
+stdout | tests/meta/standing-routine.test.ts > follower cases SR-6 to SR-8 and SR-F > SR-F-watch daily job runs the watch step
+=== SR-F-watch daily job runs the watch step ===
+
+stdout | tests/meta/standing-routine.test.ts > follower cases SR-6 to SR-8 and SR-F > SR-F-export daily job runs the evidence export
+=== SR-F-export daily job runs the evidence export ===
+
+stdout | tests/meta/standing-routine.test.ts > follower cases SR-6 to SR-8 and SR-F > SR-F-order watch before export in the daily job
+=== SR-F-order watch before export in the daily job ===
+
+stdout | tests/meta/standing-routine.test.ts > follower cases SR-6 to SR-8 and SR-F > SR-F-allow publish allow list holds evidence.json exactly
+=== SR-F-allow publish allow list holds evidence.json exactly ===
+
+stdout | tests/meta/standing-routine.test.ts > follower cases SR-6 to SR-8 and SR-F > SR-7 README Daily model schedule invoker
+=== SR-7 README Daily model schedule invoker ===
+
+stdout | tests/meta/standing-routine.test.ts > follower cases SR-6 to SR-8 and SR-F > SR-8 README Public results site method section
+=== SR-8 README Public results site method section ===
+
+stdout | tests/meta/standing-routine.test.ts > SR-W job-copy behavior > SR-G1 guard: a docs change publishes with no evidence write
+=== SR-G1 guard: a docs change publishes with no evidence write ===
+
+stdout | tests/meta/standing-routine.test.ts > SR-W job-copy behavior > SR-W1 watch then export once before the publish commit
+=== SR-W1 watch then export once before the publish commit ===
+
+stdout | tests/meta/standing-routine.test.ts > SR-W job-copy behavior > SR-W2 scoreless day still publishes the evidence change
+=== SR-W2 scoreless day still publishes the evidence change ===
+
+stdout | tests/meta/standing-routine.test.ts > SR-W job-copy behavior > SR-W3 exporter exit 3 publishes nothing and records the reason
+=== SR-W3 exporter exit 3 publishes nothing and records the reason ===
+
+stdout | tests/meta/standing-routine.test.ts > SR-W job-copy behavior > SR-W4 exporter exit 2 fails the job and commits nothing
+=== SR-W4 exporter exit 2 fails the job and commits nothing ===
+
+stdout | tests/meta/standing-routine.test.ts > SR-W job-copy behavior > SR-W5 leak in the evidence candidate refuses the push
+=== SR-W5 leak in the evidence candidate refuses the push ===
+
+stdout | tests/meta/standing-routine.test.ts > SR-W6 exact publish allow match > SR-W6 evidence.json accepted
+=== SR-W6 evidence.json accepted ===
+
+stdout | tests/meta/standing-routine.test.ts > SR-W6 exact publish allow match > SR-W6 evidence.jsonx refused
+=== SR-W6 evidence.jsonx refused ===
+
+stdout | tests/meta/standing-routine.test.ts > SR-W6 exact publish allow match > SR-W6 evidence.json.bak refused
+=== SR-W6 evidence.json.bak refused ===
+
+stdout | tests/meta/standing-routine.test.ts > SR-W6 exact publish allow match > SR-W6 other.json refused
+=== SR-W6 other.json refused ===
+
+stdout | tests/meta/standing-routine.test.ts > guards that pass at Red > SR-G2 standing fixtures parse and hold labeled values
+=== SR-G2 standing fixtures parse and hold labeled values ===
+
+stdout | tests/meta/standing-routine.test.ts
+PASS: SR-1 five numbered steps in order
+FAIL: SR-1-step1 step 1 evidence by role type: SR-1-step1 step 1 evidence by role type: step 1 must name one of [review-run.sh]: expected false to be true // Object.is equality
+FAIL: SR-1-step2 step 2 catalog watch: SR-1-step2 step 2 catalog watch: step 2 must name one of [new model]: expected false to be true // Object.is equality
+PASS: SR-1-step3 step 3 real-work read
+FAIL: SR-1-step4 step 4 one publication: SR-1-step4 step 4 one publication: step 4 must name one of [one publication]: expected false to be true // Object.is equality
+PASS: SR-1-step5 step 5 daily budget
+FAIL: SR-2 card sentence exact: SR-2 card sentence: routine must hold the exact sentence "A new or changed model enters the next pick": expected false to be true // Object.is equality
+PASS: SR-3 dated Go freeze
+PASS: SR-4 budget 80 percent stop
+FAIL: SR-5 retired steps exactly two: SR-5 retired steps: item 1 must name the Go-only pick with select_model and daily-pick.ts: [2mexpect([22m[31mreceived[39m[2m).toSatisfy()[22m
+
+Expected value to satisfy:
+[32m[Function anonymous][39m
+
+Received:
+[31m"- **go-only pick:** `select_model()` in `harness/cron-daily.sh` selected one"[39m
+FAIL: SR-9 no non-Go batch path: SR-9 no non-Go batch path: routine must state that Part B adds no non-Go batch path: expected false to be true // Object.is equality
+FAIL: SR-6 cron-daily header invoker: SR-6 cron-daily header invoker: first 40 lines must name harness/standing-routine.md: expected false to be true // Object.is equality
+FAIL: SR-F-watch daily job runs the watch step: SR-F-watch daily job runs the watch step: harness/cron-daily.sh body must invoke watch-catalog.py: expected false to be true // Object.is equality
+FAIL: SR-F-export daily job runs the evidence export: SR-F-export daily job runs the evidence export: harness/cron-daily.sh body must invoke export-evidence.py: expected false to be true // Object.is equality
+FAIL: SR-F-order watch before export in the daily job: SR-F-order watch before export: watch-catalog.py invocation must exist: expected -1 to be greater than or equal to 0
+PASS: SR-F-allow publish allow list holds evidence.json exactly
+FAIL: SR-7 README Daily model schedule invoker: SR-7 README Daily model schedule invoker: section must link harness/standing-routine.md: expected false to be true // Object.is equality
+FAIL: SR-8 README Public results site method section: SR-8 README method section: Public results site must name docs/assets/data/evidence.json: expected false to be true // Object.is equality
+PASS: SR-G1 guard: a docs change publishes with no evidence write
+FAIL: SR-W1 watch then export once before the publish commit: SR-W1 order: call log must be watch then export, each once; stdout=DAILY START 2026-12-08T09:48:17+07:00
+DAILY OPENCODE_HOME /tmp/pg-green/standing-routine-D1uwgG/repo/.tmp/opencode-host-daily-1917396
+DAILY CATCHUP local=2026-12-08 run_day=no board=0 due=16
+DAILY HEAVY /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh
+DAILY SKIP go-guard: weekly used 81 percent
+DAILY RUNNER exit=0
+DAILY RUNS 0
+DAILY PUBLISH none
+DAILY END 2026-12-08T09:48:18+07:00
+OPENCODE_HOME CLEANUP stopped=0 path=/tmp/pg-green/standing-routine-D1uwgG/repo/.tmp/opencode-host-daily-1917396
+DAILY NOTIFY lending-desk-daily SKIP 2026-10-26 exit=3: go-guard weekly used 81 percent; publish=none rows=0
+ stderr=DAILY_PICK date=2026-10-26 model=glm-5.2 reason=untested last_test=none candidates=1 eligible=1 untested=1
+publish: no model page: docs/assets/data/benchmark.json is missing or unreadable
+publish: no model page: docs/assets/data/benchmark.json is missing or unreadable
+: expected [] to deeply equal [ 'watch', 'export' ]
+FAIL: SR-W2 scoreless day still publishes the evidence change: SR-W2 scoreless publish: the line must not be DAILY PUBLISH none
+DAILY START 2026-12-08T09:48:19+07:00
+DAILY OPENCODE_HOME /tmp/pg-green/standing-routine-4uHPNL/repo/.tmp/opencode-host-daily-1917825
+DAILY CATCHUP local=2026-12-08 run_day=no board=0 due=16
+DAILY HEAVY /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh
+DAILY SKIP go-guard: weekly used 81 percent
+DAILY RUNNER exit=0
+DAILY RUNS 0
+DAILY PUBLISH none
+DAILY END 2026-12-08T09:48:21+07:00
+OPENCODE_HOME CLEANUP stopped=0 path=/tmp/pg-green/standing-routine-4uHPNL/repo/.tmp/opencode-host-daily-1917825
+DAILY NOTIFY lending-desk-daily SKIP 2026-10-26 exit=3: go-guard weekly used 81 percent; publish=none rows=0
+
+DAILY_PICK date=2026-10-26 model=glm-5.2 reason=untested last_test=none candidates=1 eligible=1 untested=1
+publish: no model page: docs/assets/data/benchmark.json is missing or unreadable
+publish: no model page: docs/assets/data/benchmark.json is missing or unreadable
+: expected [ 'DAILY PUBLISH none' ] to deeply equal []
+FAIL: SR-W3 exporter exit 3 publishes nothing and records the reason: SR-W3 exit 3: the exporter stub must have run: expected [] to include 'export'
+FAIL: SR-W4 exporter exit 2 fails the job and commits nothing: SR-W4 exit 2: the exporter stub must have run: expected [] to include 'export'
+FAIL: SR-W5 leak in the evidence candidate refuses the push: SR-W5 leak scan: the exporter stub must have run: expected [] to include 'export'
+PASS: SR-W6 evidence.json accepted
+PASS: SR-W6 evidence.jsonx refused
+PASS: SR-W6 evidence.json.bak refused
+PASS: SR-W6 other.json refused
+PASS: SR-G2 standing fixtures parse and hold labeled values
+=== Total: 29 checks (PASS=12, FAIL=17) ===
+
+ ❯ tests/meta/standing-routine.test.ts (29 tests | 17 failed) 14010ms
+   ❯ SR-1 to SR-9 routine text (11)
+     ✓ SR-1 five numbered steps in order 3ms
+     × SR-1-step1 step 1 evidence by role type 6ms
+     × SR-1-step2 step 2 catalog watch 1ms
+     ✓ SR-1-step3 step 3 real-work read 0ms
+     × SR-1-step4 step 4 one publication 1ms
+     ✓ SR-1-step5 step 5 daily budget 0ms
+     × SR-2 card sentence exact 1ms
+     ✓ SR-3 dated Go freeze 1ms
+     ✓ SR-4 budget 80 percent stop 0ms
+     × SR-5 retired steps exactly two 2ms
+     × SR-9 no non-Go batch path 1ms
+   ❯ follower cases SR-6 to SR-8 and SR-F (7)
+     × SR-6 cron-daily header invoker 1ms
+     × SR-F-watch daily job runs the watch step 2ms
+     × SR-F-export daily job runs the evidence export 1ms
+     × SR-F-order watch before export in the daily job 1ms
+     ✓ SR-F-allow publish allow list holds evidence.json exactly 0ms
+     × SR-7 README Daily model schedule invoker 1ms
+     × SR-8 README Public results site method section 1ms
+   ❯ SR-W job-copy behavior (6)
+     ✓ SR-G1 guard: a docs change publishes with no evidence write 2903ms
+     × SR-W1 watch then export once before the publish commit 2214ms
+     × SR-W2 scoreless day still publishes the evidence change 2201ms
+     × SR-W3 exporter exit 3 publishes nothing and records the reason 2165ms
+     × SR-W4 exporter exit 2 fails the job and commits nothing 2229ms
+     × SR-W5 leak in the evidence candidate refuses the push 2180ms
+   ✓ SR-W6 exact publish allow match (4)
+     ✓ SR-W6 evidence.json accepted 24ms
+     ✓ SR-W6 evidence.jsonx refused 23ms
+     ✓ SR-W6 evidence.json.bak refused 24ms
+     ✓ SR-W6 other.json refused 23ms
+   ✓ guards that pass at Red (1)
+     ✓ SR-G2 standing fixtures parse and hold labeled values 1ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 17 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/meta/standing-routine.test.ts > SR-1 to SR-9 routine text > SR-1-step1 step 1 evidence by role type
+AssertionError: SR-1-step1 step 1 evidence by role type: step 1 must name one of [review-run.sh]: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/meta/standing-routine.test.ts:174:122
+    172|         expect(slice, `${row.id} ${row.name}: step ${row.step} section…
+    173|         for (const group of row.groups) {
+    174|           expect(hasAny(slice, group), `${row.id} ${row.name}: step ${…
+       |                                                                                                                          ^
+    175|         }
+    176|       });
+ ❯ check tests/meta/standing-routine.test.ts:59:11
+ ❯ tests/meta/standing-routine.test.ts:169:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/17]⎯
+
+ FAIL  tests/meta/standing-routine.test.ts > SR-1 to SR-9 routine text > SR-1-step2 step 2 catalog watch
+AssertionError: SR-1-step2 step 2 catalog watch: step 2 must name one of [new model]: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/meta/standing-routine.test.ts:174:122
+    172|         expect(slice, `${row.id} ${row.name}: step ${row.step} section…
+    173|         for (const group of row.groups) {
+    174|           expect(hasAny(slice, group), `${row.id} ${row.name}: step ${…
+       |                                                                                                                          ^
+    175|         }
+    176|       });
+ ❯ check tests/meta/standing-routine.test.ts:59:11
+ ❯ tests/meta/standing-routine.test.ts:169:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/17]⎯
+
+ FAIL  tests/meta/standing-routine.test.ts > SR-1 to SR-9 routine text > SR-1-step4 step 4 one publication
+AssertionError: SR-1-step4 step 4 one publication: step 4 must name one of [one publication]: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/meta/standing-routine.test.ts:174:122
+    172|         expect(slice, `${row.id} ${row.name}: step ${row.step} section…
+    173|         for (const group of row.groups) {
+    174|           expect(hasAny(slice, group), `${row.id} ${row.name}: step ${…
+       |                                                                                                                          ^
+    175|         }
+    176|       });
+ ❯ check tests/meta/standing-routine.test.ts:59:11
+ ❯ tests/meta/standing-routine.test.ts:169:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/17]⎯
+
+ FAIL  tests/meta/standing-routine.test.ts > SR-1 to SR-9 routine text > SR-2 card sentence exact
+AssertionError: SR-2 card sentence: routine must hold the exact sentence "A new or changed model enters the next pick": expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/meta/standing-routine.test.ts:184:113
+    182|       const text = routineText("SR-2");
+    183|       const sentence = String(EXPECTED.card_sentence);
+    184|       expect(text.includes(sentence), `SR-2 card sentence: routine mus…
+       |                                                                                                                 ^
+    185|     });
+    186|   });
+ ❯ check tests/meta/standing-routine.test.ts:59:11
+ ❯ tests/meta/standing-routine.test.ts:181:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/17]⎯
+
+ FAIL  tests/meta/standing-routine.test.ts > SR-1 to SR-9 routine text > SR-5 retired steps exactly two
+Error: SR-5 retired steps: item 1 must name the Go-only pick with select_model and daily-pick.ts: [2mexpect([22m[31mreceived[39m[2m).toSatisfy()[22m
+
+Expected value to satisfy:
+[32m[Function anonymous][39m
+
+Received:
+[31m"- **go-only pick:** `select_model()` in `harness/cron-daily.sh` selected one"[39m
+ ❯ tests/meta/standing-routine.test.ts:233:118
+    231|         .toBe(Number(EXPECTED.retired_count));
+    232|       const joined = items.map((line) => line.toLowerCase());
+    233|       expect(joined[0], "SR-5 retired steps: item 1 must name the Go-o…
+       |                                                                                                                      ^
+    234|         (value: string) => /go-only/.test(value) && value.includes("se…
+    235|       expect(joined[1], "SR-5 retired steps: item 2 must name the scor…
+ ❯ check tests/meta/standing-routine.test.ts:59:11
+ ❯ tests/meta/standing-routine.test.ts:219:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/17]⎯
+
+ FAIL  tests/meta/standing-routine.test.ts > SR-1 to SR-9 routine text > SR-9 no non-Go batch path
+AssertionError: SR-9 no non-Go batch path: routine must state that Part B adds no non-Go batch path: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/meta/standing-routine.test.ts:248:106
+    246|         "non-Go batch path is outside",
+    247|       ]);
+    248|       expect(hit, "SR-9 no non-Go batch path: routine must state that …
+       |                                                                                                          ^
+    249|     });
+    250|   });
+ ❯ check tests/meta/standing-routine.test.ts:59:11
+ ❯ tests/meta/standing-routine.test.ts:241:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/17]⎯
+
+ FAIL  tests/meta/standing-routine.test.ts > follower cases SR-6 to SR-8 and SR-F > SR-6 cron-daily header invoker
+AssertionError: SR-6 cron-daily header invoker: first 40 lines must name harness/standing-routine.md: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ Object.run tests/meta/standing-routine.test.ts:261:97
+    259|       const header = cron.split(/\r?\n/).slice(0, 40).join("\n");
+    260|       expect(header.includes("harness/standing-routine.md"),
+    261|         "SR-6 cron-daily header invoker: first 40 lines must name harn…
+       |                                                                                                 ^
+    262|     },
+    263|   },
+ ❯ tests/meta/standing-routine.test.ts:334:13
+ ❯ check tests/meta/standing-routine.test.ts:59:11
+ ❯ tests/meta/standing-routine.test.ts:329:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/17]⎯
+
+ FAIL  tests/meta/standing-routine.test.ts > follower cases SR-6 to SR-8 and SR-F > SR-F-watch daily job runs the watch step
+AssertionError: SR-F-watch daily job runs the watch step: harness/cron-daily.sh body must invoke watch-catalog.py: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ Object.run tests/meta/standing-routine.test.ts:269:110
+    267|       const body = cron.split(/\r?\n/).slice(40).join("\n");
+    268|       expect(body.includes("watch-catalog.py"),
+    269|         "SR-F-watch daily job runs the watch step: harness/cron-daily.…
+       |                                                                                                              ^
+    270|     },
+    271|   },
+ ❯ tests/meta/standing-routine.test.ts:334:13
+ ❯ check tests/meta/standing-routine.test.ts:59:11
+ ❯ tests/meta/standing-routine.test.ts:329:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/17]⎯
+
+ FAIL  tests/meta/standing-routine.test.ts > follower cases SR-6 to SR-8 and SR-F > SR-F-export daily job runs the evidence export
+AssertionError: SR-F-export daily job runs the evidence export: harness/cron-daily.sh body must invoke export-evidence.py: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ Object.run tests/meta/standing-routine.test.ts:277:118
+    275|       const body = cron.split(/\r?\n/).slice(40).join("\n");
+    276|       expect(body.includes("export-evidence.py"),
+    277|         "SR-F-export daily job runs the evidence export: harness/cron-…
+       |                                                                                                                      ^
+    278|     },
+    279|   },
+ ❯ tests/meta/standing-routine.test.ts:334:13
+ ❯ check tests/meta/standing-routine.test.ts:59:11
+ ❯ tests/meta/standing-routine.test.ts:329:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/17]⎯
+
+ FAIL  tests/meta/standing-routine.test.ts > follower cases SR-6 to SR-8 and SR-F > SR-F-order watch before export in the daily job
+AssertionError: SR-F-order watch before export: watch-catalog.py invocation must exist: expected -1 to be greater than or equal to 0
+ ❯ Object.run tests/meta/standing-routine.test.ts:286:95
+    284|       const watch = body.indexOf("watch-catalog.py");
+    285|       const exportAt = body.indexOf("export-evidence.py");
+    286|       expect(watch, "SR-F-order watch before export: watch-catalog.py …
+       |                                                                                               ^
+    287|       expect(exportAt, "SR-F-order watch before export: export-evidenc…
+    288|     },
+ ❯ tests/meta/standing-routine.test.ts:334:13
+ ❯ check tests/meta/standing-routine.test.ts:59:11
+ ❯ tests/meta/standing-routine.test.ts:329:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/17]⎯
+
+ FAIL  tests/meta/standing-routine.test.ts > follower cases SR-6 to SR-8 and SR-F > SR-7 README Daily model schedule invoker
+AssertionError: SR-7 README Daily model schedule invoker: section must link harness/standing-routine.md: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ Object.run tests/meta/standing-routine.test.ts:305:100
+    303|       const section = markdownSection(readme, "Daily model schedule", …
+    304|       expect(section.includes("harness/standing-routine.md"),
+    305|         "SR-7 README Daily model schedule invoker: section must link h…
+       |                                                                                                    ^
+    306|       expect(routine, "SR-7 README Daily model schedule invoker: the l…
+    307|     },
+ ❯ tests/meta/standing-routine.test.ts:334:13
+ ❯ check tests/meta/standing-routine.test.ts:59:11
+ ❯ tests/meta/standing-routine.test.ts:329:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/17]⎯
+
+ FAIL  tests/meta/standing-routine.test.ts > follower cases SR-6 to SR-8 and SR-F > SR-8 README Public results site method section
+AssertionError: SR-8 README method section: Public results site must name docs/assets/data/evidence.json: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ Object.run tests/meta/standing-routine.test.ts:314:101
+    312|       const section = markdownSection(readme, "Public results site", "…
+    313|       expect(section.includes("docs/assets/data/evidence.json"),
+    314|         "SR-8 README method section: Public results site must name doc…
+       |                                                                                                     ^
+    315|       expect(section.includes("harness/standing-routine.md"),
+    316|         "SR-8 README method section: Public results site must name har…
+ ❯ tests/meta/standing-routine.test.ts:334:13
+ ❯ check tests/meta/standing-routine.test.ts:59:11
+ ❯ tests/meta/standing-routine.test.ts:329:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/17]⎯
+
+ FAIL  tests/meta/standing-routine.test.ts > SR-W job-copy behavior > SR-W1 watch then export once before the publish commit
+AssertionError: SR-W1 order: call log must be watch then export, each once; stdout=DAILY START 2026-12-08T09:48:17+07:00
+DAILY OPENCODE_HOME /tmp/pg-green/standing-routine-D1uwgG/repo/.tmp/opencode-host-daily-1917396
+DAILY CATCHUP local=2026-12-08 run_day=no board=0 due=16
+DAILY HEAVY /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh
+DAILY SKIP go-guard: weekly used 81 percent
+DAILY RUNNER exit=0
+DAILY RUNS 0
+DAILY PUBLISH none
+DAILY END 2026-12-08T09:48:18+07:00
+OPENCODE_HOME CLEANUP stopped=0 path=/tmp/pg-green/standing-routine-D1uwgG/repo/.tmp/opencode-host-daily-1917396
+DAILY NOTIFY lending-desk-daily SKIP 2026-10-26 exit=3: go-guard weekly used 81 percent; publish=none rows=0
+ stderr=DAILY_PICK date=2026-10-26 model=glm-5.2 reason=untested last_test=none candidates=1 eligible=1 untested=1
+publish: no model page: docs/assets/data/benchmark.json is missing or unreadable
+publish: no model page: docs/assets/data/benchmark.json is missing or unreadable
+: expected [] to deeply equal [ 'watch', 'export' ]
+
+- Expected
++ Received
+
+- [
+-   "watch",
+-   "export",
+- ]
++ []
+
+ ❯ tests/meta/standing-routine.test.ts:627:8
+    625|     const r = runJob(f, "write");
+    626|     expect(callLog(f), `SR-W1 order: call log must be watch then expor…
+    627|       .toEqual(["watch", "export"]);
+       |        ^
+    628|     const origin = originHead(f);
+    629|     expect(origin, "SR-W1 order: origin must move").not.toBe(f.initial…
+ ❯ tests/meta/standing-routine.test.ts:602:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/17]⎯
+
+ FAIL  tests/meta/standing-routine.test.ts > SR-W job-copy behavior > SR-W2 scoreless day still publishes the evidence change
+AssertionError: SR-W2 scoreless publish: the line must not be DAILY PUBLISH none
+DAILY START 2026-12-08T09:48:19+07:00
+DAILY OPENCODE_HOME /tmp/pg-green/standing-routine-4uHPNL/repo/.tmp/opencode-host-daily-1917825
+DAILY CATCHUP local=2026-12-08 run_day=no board=0 due=16
+DAILY HEAVY /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh
+DAILY SKIP go-guard: weekly used 81 percent
+DAILY RUNNER exit=0
+DAILY RUNS 0
+DAILY PUBLISH none
+DAILY END 2026-12-08T09:48:21+07:00
+OPENCODE_HOME CLEANUP stopped=0 path=/tmp/pg-green/standing-routine-4uHPNL/repo/.tmp/opencode-host-daily-1917825
+DAILY NOTIFY lending-desk-daily SKIP 2026-10-26 exit=3: go-guard weekly used 81 percent; publish=none rows=0
+
+DAILY_PICK date=2026-10-26 model=glm-5.2 reason=untested last_test=none candidates=1 eligible=1 untested=1
+publish: no model page: docs/assets/data/benchmark.json is missing or unreadable
+publish: no model page: docs/assets/data/benchmark.json is missing or unreadable
+: expected [ 'DAILY PUBLISH none' ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "DAILY PUBLISH none",
++ ]
+
+ ❯ tests/meta/standing-routine.test.ts:636:138
+    634|     writeQuotaStop(f);
+    635|     const r = runJob(f, "write");
+    636|     expect(lines(r, "DAILY PUBLISH none"), `SR-W2 scoreless publish: t…
+       |                                                                                                                                          ^
+    637|     const origin = originHead(f);
+    638|     expect(origin, "SR-W2 scoreless publish: origin must move on the e…
+ ❯ tests/meta/standing-routine.test.ts:602:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/17]⎯
+
+ FAIL  tests/meta/standing-routine.test.ts > SR-W job-copy behavior > SR-W3 exporter exit 3 publishes nothing and records the reason
+AssertionError: SR-W3 exit 3: the exporter stub must have run: expected [] to include 'export'
+ ❯ tests/meta/standing-routine.test.ts:646:73
+    644|     const r = runJob(f, "exit3");
+    645|     const text = `${r.stdout}\n${r.stderr}\n${dayText(f)}`;
+    646|     expect(callLog(f), "SR-W3 exit 3: the exporter stub must have run"…
+       |                                                                         ^
+    647|     expect(r.status, `SR-W3 exit 3: the job must exit 3\n${r.stdout}\n…
+    648|     expect(originHead(f), "SR-W3 exit 3: origin must stay unchanged").…
+ ❯ tests/meta/standing-routine.test.ts:602:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/17]⎯
+
+ FAIL  tests/meta/standing-routine.test.ts > SR-W job-copy behavior > SR-W4 exporter exit 2 fails the job and commits nothing
+AssertionError: SR-W4 exit 2: the exporter stub must have run: expected [] to include 'export'
+ ❯ tests/meta/standing-routine.test.ts:655:73
+    653|     writeQuotaStop(f);
+    654|     const r = runJob(f, "exit2");
+    655|     expect(callLog(f), "SR-W4 exit 2: the exporter stub must have run"…
+       |                                                                         ^
+    656|     expect(r.status, `SR-W4 exit 2: the job must exit non-zero\n${r.st…
+    657|     expect(originHead(f), "SR-W4 exit 2: origin must stay unchanged").…
+ ❯ tests/meta/standing-routine.test.ts:602:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/17]⎯
+
+ FAIL  tests/meta/standing-routine.test.ts > SR-W job-copy behavior > SR-W5 leak in the evidence candidate refuses the push
+AssertionError: SR-W5 leak scan: the exporter stub must have run: expected [] to include 'export'
+ ❯ tests/meta/standing-routine.test.ts:664:76
+    662|     writeQuotaStop(f);
+    663|     const r = runJob(f, "leak");
+    664|     expect(callLog(f), "SR-W5 leak scan: the exporter stub must have r…
+       |                                                                            ^
+    665|     expect(r.status, `SR-W5 leak scan: the job must exit non-zero\n${r…
+    666|     expect(originHead(f), "SR-W5 leak scan: origin must stay unchanged…
+ ❯ tests/meta/standing-routine.test.ts:602:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/17]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  17 failed | 12 passed (29)
+   Start at  09:48:14
+   Duration  14.12s (tests 100%)
+
+JSON report written to /home/daniebo/Desktop/lending-desk-bench/harness/results.json
