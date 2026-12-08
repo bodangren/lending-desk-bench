@@ -1,0 +1,133 @@
+# Phase acceptance log — bench_evidence_20261207 @ c6fda31
+
+Role: phase-acceptance. Audited HEAD: c6fda31ae5e44cdd24d1b1821fda69e4a8e84e76.
+Phase baseline: 3cbbe5a0f8d5600ec99c8687f32a5aeb9d252fee. Verdict: PASS with one Nit finding.
+
+## What was accepted
+
+Part A of track bench_evidence_20261207: `docs/assets/data/evidence.json`
+(schema bench-evidence/1, revision 9) with `harness/export-evidence.py`, the
+`PUBLISH_ALLOW` entry, and the Phase 1 gate file. The accepted phases are
+Phase 1 and the follow-up phases 1a, 1c, 1d, 1e, 1g, 1h, 1i, 1j, 1k, 1l, plus
+the review phase 1b tasks 1.10 to 1.13.
+
+## Task state
+
+`measure_interphase_checks.py status --repo .` confirms: every Part A phase is
+complete. Every `[x]` task line carries a backticked sha. Open tasks are only
+the allowed ones: 1.14 (this acceptance), 1.7p (push), 1.15 (PM report), 1.32
+(Phase 1f, FR-18), and the open Part B/C phases. `closeout_candidates: 0`.
+
+## Provenance
+
+`git log --oneline 9ca1945..c6fda31` gives exactly 5ffea2e, 3b46e5f, c6fda31.
+`git diff 9ca1945..c6fda31 --stat -- harness/ docs/` shows only the test-only
+`harness/tests/meta/adversarial/evidence_replay3.py`; the exporter, the
+evidence file, `cron-daily.sh` and the gate test file are byte-identical, so
+the closure results at 9ca1945 apply to the audited HEAD. Allowed intermediate
+commits: 5ffea2e (role log record fix), 3b46e5f (audit records plus the
+test-only replay script), c6fda31 (measure record files). Untracked
+`.opencode/`, `harness/harness/`, `harness/wt.txt` predate the phase.
+
+## Review chain
+
+- review-a-9ca1945.json: pass, no findings.
+- review-b-9ca1945.json: pass, no findings.
+- review-c-9ca1945.json: fail with exactly one blocker, F-C19 (the Phase 1l
+  Green role log green-a03e843.log carried baseline_sha, role_base_sha and
+  resulting_head before commits). Commit 5ffea2e moves those fields into the
+  handoff field; the log now holds only template fields (verified by
+  `git show 5ffea2e`).
+- adversarial-9ca1945.json: pass with only the nit F8, routed to
+  measure/tech-debt.md (open, as the brief allows).
+- Earlier failed rounds (b9907f1, 0a0bcf9, bc76629, e0cf57b, a308268, fa7a630,
+  3c66bc9) carry their fixes in the plan dispositions of Phases 1g to 1l.
+- measure/tech-debt.md open items are exactly the four allowed: huge integers
+  overflow (F-C14), raw run_id path join, home paths in logs (F-B2), and
+  adversarial F8. The seven fix-round items are marked closed and verified at
+  9ca1945.
+
+## Live file
+
+sha256 of `docs/assets/data/evidence.json` equals the committed blob and the
+hash in all four closure JSONs:
+04d3fe63917a205fedc5817148435a5f0997ec56b2e5db8fcb10099173163fb4.
+Schema bench-evidence/1, revision 9, published_at 2026-12-07T20:40:41Z,
+ratings [], requests 77 (39 scheduled, 38 skipped), real_work_filter
+cost-order/run_check/1, 247 rows.
+
+A labeled python3 -I parse compares all 12 (role_type, area) cells with the
+plan task 1.57 table (rows, counted, high, medium, low, xhigh, default,
+unrecorded, dated): 12 checked, 0 mismatches. Totals: 247 rows, 109 counted.
+Effort totals match plan task 1.48: unrecorded 127, default 71, high 44,
+xhigh 2, max 2, thinking 1. All record and strategy batch rows hold counted
+false, reason no evidence, suite null. Spec FR-1 to FR-17 and FR-19 to FR-23
+have sections; FR-18 is written only by the open plan task 1.32 (Phase 1f),
+by design.
+
+## Gates (run one at a time through heavy-run.sh, TMPDIR=/tmp/pg-green)
+
+- Gate file `tests/meta/evidence-file.test.ts`: exit 0, Tests 142 passed (142),
+  `PASS=142, FAIL=0`. Matches the plan 1.57 claim.
+- `npm run test:meta:logic` (G-META-1): exit 1 by design, 1 failed | 1354
+  passed (1355), the one failure the known go_catalog RA-24 run-wiring case.
+  Labeled compare against base-known-red-meta.json: files=62 tests=1355
+  failed=1 known_red=3 new_red=0, exit 0.
+- `BENCH_TRACK=change npm run test:meta:logic` (G-META-2): exit 1, same single
+  known failure. Compare: files=62 tests=1355 failed=1 known_red=3 new_red=0,
+  exit 0.
+- `BENCH_META=1 npx vitest run schedule-tests` plus the four guard files
+  (PROJECT_CHECKS): exit 1, 35 failed | 460 passed (495). Compare against
+  base-known-red.json: files=28 tests=495 failed=35 known_red=35 new_red=0,
+  exit 0. The 35 are exactly the baseline: 16 real-work reds and the 19 known
+  schedule reds. No new red.
+- Phase 1 lint form (strategy section 3.3): exit 0.
+- G-ENV hostile run: exit 0, 142 passed.
+- Leak check over the live checkout (docs/ scanned): exit 0.
+- Task 1.7 blob check on commit 2c4237c: exit 0.
+
+## Wiring and anti-patterns
+
+- `git diff 3cbbe5a..HEAD -- harness/cron-daily.sh`: exactly one added line,
+  the PUBLISH_ALLOW entry `docs/assets/data/evidence.json`. The path appears
+  once in the file.
+- `git diff 3cbbe5a..HEAD -- harness/package.json`: empty (frozen exclude
+  list, A7).
+- A3: all counts are labeled parses. A4: Red rounds failed first (red-p1l:
+  4 failed, 138 passed; red-p1j: 3 failed, 124 passed); guards EV-G1 to EV-G7
+  and the EV-90 rejections pass. A5: the plan PASS=127 and PASS=142 claims
+  match the logs and my own runs; no false "all checks pass" line. A6:
+  measure/tracks.md claims only "in progress" for this track. A7: exact-key
+  baselines, no word filters. A9: no measure/tracks reference in the test
+  file. A12: no blocked track offered for closeout. A13: EV-G5 hash guard
+  passed around the suite.
+- go_catalog changes in the phase range belong to that track; the scope guard
+  reads only (bench_evidence) commits.
+
+## Finding
+
+F1 [Nit] phase-acceptance: the strategy section 3.5 scope-guard command with
+its literal Phase 1 allow-list exits 1 (out_of_scope=3) on the three
+plan-recorded adversarial replay scripts (evidence_replay.py and
+evidence_replay2.py from 724972c; evidence_replay3.py from 3b46e5f). They are
+test-only files under a harness test folder, named by the plan itself, so the
+literal allow-list is stale, not the work. Fix: an orchestrator-owned
+allow-list or plan note. No product file is out of scope; no gate fails.
+
+## Verdict
+
+Part A passes acceptance. Tasks 1.7p (push) and 1.15 (PM report) follow, then
+Phase 1f (FR-18) and Parts B and C.
+
+MEASURE_AGENT_RESULT
+role: phase-acceptance
+status: complete
+track: bench_evidence_20261207
+phase: Phase 1 (Part A) with phases 1a, 1c, 1d, 1e, 1g, 1h, 1i, 1j, 1k, 1l and review 1b tasks 1.10-1.13
+commits: none (audit role; no commit made)
+tests_run: gate file exit 0 (142 passed, PASS=142 FAIL=0); G-META-1 compare exit 0 (files=62 tests=1355 failed=1 known_red=3 new_red=0); G-META-2 compare exit 0 (same counts); PROJECT_CHECKS compare exit 0 (files=28 tests=495 failed=35 known_red=35 new_red=0); Phase 1 lint exit 0; G-ENV exit 0 (142 passed); leak check exit 0; task 1.7 blob check exit 0; scope guard with the literal Phase 1 list exit 1 (out_of_scope=3, Nit F1)
+files_changed: measure/runs/bench_evidence_20261207/phase-acceptance-c6fda31.json, measure/runs/bench_evidence_20261207/phase-acceptance-c6fda31.log
+plan_updates: none (task 1.14 result recorded by the orchestrator)
+known_failures: the known baseline reds only: go-catalog-run-wiring RA-24 (1 case in each meta aggregate) and the 35 PROJECT_CHECKS keys (19 schedule reds plus 16 real-work reds); new_red=0 in all three compares
+handoff: Acceptance PASS at audited HEAD c6fda31ae5e44cdd24d1b1821fda69e4a8e84e76. Blocking findings: none. Nit F1: extend the strategy section 3.5 Phase 1 allow-list (or add a plan note) for harness/tests/meta/adversarial/evidence_replay*.py, which the plan itself records. Tasks 1.7p (push local main with revision 9) and 1.15 (PM report) may proceed, then Phase 1f task 1.32 writes FR-18. Prerequisite closure results at 9ca1945 apply: between 9ca1945 and c6fda31 only measure/ records, role logs and the test-only evidence_replay3.py changed.
+END_MEASURE_AGENT_RESULT
