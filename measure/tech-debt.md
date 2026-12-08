@@ -256,3 +256,90 @@
 - The lint command prints nothing on a pass.
 - Fix: keep the exit code with the log in later gate runs.
 - Status: open.
+
+## 2026-12-08 — Phase 2c review-b nits at 17265f1
+
+- Owner: `bench_evidence`.
+- Date: 2026-12-08.
+- Source: `measure/runs/bench_evidence_20261207/review-b-p2c-17265f1.json`.
+- Source log: `measure/runs/bench_evidence_20261207/review-b-p2c-17265f1.log`.
+- Finding: F1 [Nit] review-b at `17265f1`.
+- A non-empty catalog omits every routed Go base in that case.
+- That case marks all counted Go rows.
+- The spec prescribes that mark.
+- The PM may reverse that rule later.
+- Status: open.
+- Finding: F2 [Nit] review-b at `17265f1`.
+- `BENCH_DAILY_GO_FREEZE_END` has no live-run lock.
+- An operator sets the value in a live run.
+- An unparseable value over-freezes the Go batches.
+- That over-freeze takes the safe side.
+- Status: open.
+- Finding: F3 [Nit] review-b at `17265f1`.
+- A catalog nested 100000 deep gives exit 1.
+- The spec text says exit 2 for that catalog.
+- No file writes from that catalog case.
+- Status: open.
+
+## 2026-12-08 — Phase 2c review-c nits at 17265f1
+
+- Owner: `bench_evidence`.
+- Date: 2026-12-08.
+- Source: `measure/runs/bench_evidence_20261207/review-c-p2c-17265f1.json`.
+- Source log: `measure/runs/bench_evidence_20261207/review-c-p2c-17265f1.log`.
+- Finding: F2 [Nit] review-c at `17265f1`.
+- The three Phase 2c role logs hold extra fields.
+- The fields are `baseline_sha`, `role_base_sha` and `resulting_head`.
+- The template lists no such fields.
+- This nit matches the open F4 nit at `0895423`.
+- Status: open.
+- Finding: F3 [Nit] review-c at `17265f1`.
+- The file `harness/schedule-tests/daily-publish-notice.test.ts:27` keeps a stale label.
+- The label is `D18 monthly guard 100`.
+- The monthly stop is now above 80.
+- No assertion depends on that label text.
+- Fix: rename the label in a later cleanup.
+- Status: open.
+- Finding: F4 [Nit] review-c at `17265f1`.
+- The Green freeze seam replaced the fixture-date move.
+- FR-24 U1 asked Green for that date move.
+- The plan records that choice for Green.
+- Status: open.
+- Finding: F5 [Nit] review-c at `17265f1`.
+- The log `measure/runs/bench_evidence_20261207/green-p2c-standing-routine-final.log` holds a failing Red control run.
+- The name `final` misleads a reader.
+- Status: open.
+- Finding: F6 [Nit] review-c at `17265f1`.
+- Lines 522 to 549 in `harness/cron-daily.sh` keep a due count.
+- That count uses Wednesday and Sunday.
+- The code predates this track.
+- Status: open.
+
+## 2026-12-08 — Phase 2c adversarial nits at 17265f1
+
+- Owner: `bench_evidence`.
+- Date: 2026-12-08.
+- Source: `measure/runs/bench_evidence_20261207/adversarial-p2c-17265f1.json`.
+- Source log: `measure/runs/bench_evidence_20261207/adversarial-p2c-17265f1.log`.
+- Finding: F1 [Nit] adversarial-testing at `17265f1`.
+- The U2 rule marks only routed Go bases.
+- `harness/standing-routine.md:20` says `a left model`.
+- FR-9a says the same phrase.
+- 47 live rows sit on 16 non-routed Go bases.
+- Those rows stay outside the U2 rule.
+- Status: open.
+- Finding: F2 [Nit] adversarial-testing at `17265f1`.
+- A left mark changes one scored request state.
+- That request becomes `scheduled` after the mark.
+- The reason is `next routine run`.
+- Status: open.
+- Finding: F3 [Nit] adversarial-testing at `17265f1`.
+- The catalog read ignores the entry type.
+- The read matches ids in a case-sensitive way.
+- Status: open.
+- Finding: F4 [Nit] adversarial-testing at `17265f1`.
+- `harness/weekly.sh:100` starts Go batches.
+- That line has no freeze guard.
+- No timer entry runs that file.
+- No crontab entry runs that file.
+- Status: open.
