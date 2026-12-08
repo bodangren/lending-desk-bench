@@ -1428,6 +1428,7 @@ def apply_left_catalog_effect(rows, routed, catalog):
         for route in routed
         if route_provider(route) == "opencode-go"
         and catalog_base(route) not in catalog
+        and catalog_base(route).split("/", 1)[1] not in catalog
     }
     for row in rows:
         if row.get("counted") is not True:
