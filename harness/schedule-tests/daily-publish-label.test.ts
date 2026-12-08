@@ -265,7 +265,7 @@ function runJob(f: Fixture, options: { args?: string[]; env?: Record<string, str
     HOME: f.home, TMPDIR: f.root, TMP: f.root, TSX_DISABLE_CACHE: "1", _BENCH_ENV_LOADED: "1",
     GIT_CONFIG_GLOBAL: "/dev/null", GIT_CONFIG_SYSTEM: "/dev/null",
     VITEST: "true", BENCH_RUNS_ROOT: f.runs, BENCH_PRICING_PATH: f.pricing,
-    BENCH_DAILY_DIR: f.days, BENCH_DAILY_DATE: DATE,
+    BENCH_DAILY_DIR: f.days, BENCH_DAILY_DATE: DATE, BENCH_DAILY_GO_FREEZE_END: "1970-01-01",
     BENCH_DAILY_LOCAL_DATE: DATE, BENCH_DAILY_BOARD: f.board,
     BENCH_DAILY_CATALOG: f.catalog, BENCH_DAILY_SERVED: f.served,
     BENCH_DAILY_SELECT: f.selector, BENCH_DAILY_BATCH: f.batch,
