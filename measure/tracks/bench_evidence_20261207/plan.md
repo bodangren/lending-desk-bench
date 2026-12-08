@@ -2135,7 +2135,7 @@ test folders, fixtures, and `measure/`.
   exit codes 0/2) and the FR-9a event-to-row effects. Owner role: jr-green.
   The module is committed at `1ef0769`. Its targeted gate exits 0 with 23
   passed.
-- [b] 2.8 Green (deferred:orchestrator): Run the routine on two successive
+- [~] 2.8 Green (deferred:orchestrator): Run the routine on two successive
   calendar days as launched runs. Do not run or publish during Green. Launch
   each run with
   `TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && ./cron-daily.sh"`.
@@ -2154,6 +2154,7 @@ test folders, fixtures, and `measure/`.
   publication, and push. `--dry-run` sets `DRY_RUN`; it plans the four batches
   and skips ingest, watch, export, publication, and push. The orchestrator
   launches both live runs later. Owner role: orchestrator.
+  Run 1 launched 2026-12-08 by the orchestrator through a Build session; run 2 follows on 2026-12-09 UTC.
 - [x] 2.9 `86a1f94` Green: Confirm the committed Red tests at the Green HEAD and
   run the Phase 2 gates through `heavy-run.sh`. Owner role: jr-green.
   Standing-routine exits 0 (29 passed). Watch-catalog exits 0 (23 passed).
