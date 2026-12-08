@@ -1,0 +1,43 @@
+Mid Red role log for bench_evidence_20261207 Phase 2c, fixture fix round.
+The phase heading is "Phase 2c: Part B fix round (findings at 0895423)".
+phase_base_sha = f2f0f16240b36d173d7d6dc6b727ecd784f88015.
+role_base_sha = afbac273944e9b7bdc575ce4887045981177d270.
+The tree was clean at start apart from untracked .opencode/, harness/harness/ and harness/wt.txt.
+Those paths are unrelated user work.
+They stayed untouched.
+Task 2.17 was set [~] before the test file changed.
+Task 2.17 is [x] with commit 3c8b330 on the first line.
+Task 2.18 stays [~] until Green starts.
+No production file was edited in this round.
+No expected value in EV-175 or EV-182 changed.
+EV-175 catalog input now lists both sibling Go bases as bare id entries.
+EV-182 default-catalog rows now list each routed Go base as a bare id entry.
+EV-182 custom catalog rows stay unchanged.
+Every other catalog case was checked against its routed Go models.
+The default catalog lists alpha-1 and beta-2.
+Delta-4 rows stay uncounted with their own reasons.
+Custom keys outside the routed list cannot be left bases.
+Empty, missing, renamed and bad catalog inputs mark nothing or exit 2.
+EV-20, EV-10 and EV-178 ADV-F5 expectations stay intact under the U2 rule.
+The R-U2 rows still fail on the current tree for the missing rule.
+Standing-routine rerun exits 1 with the same 13 failed rows.
+Evidence-file rerun exits 1 with the same 2 failed its, EV-185 and EV-186.
+EV-175 and EV-182 pass in the rerun.
+No other case turned red in the rerun.
+Log: measure/runs/bench_evidence_20261207/red-p2c-standing-routine.log.
+Log: measure/runs/bench_evidence_20261207/red-p2c-evidence-file.log.
+MEASURE_AGENT_RESULT
+role: mid-red
+status: complete
+track: bench_evidence_20261207
+phase: Phase 2c: Part B fix round (findings at 0895423)
+baseline_sha: f2f0f16240b36d173d7d6dc6b727ecd784f88015
+role_base_sha: afbac273944e9b7bdc575ce4887045981177d270
+resulting_head: ddc9afa4f73efa4aaa215137abe3caf4e272c390 (plan and role log commit follows this file)
+commits: 3c8b330 test(bench_evidence): list routed Go bases in EV-175 and EV-182 catalogs; ddc9afa measure(bench_evidence): mark FR-24 Red fixture fix complete; role log commit adds this file
+tests_run: TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && BENCH_META=1 npx vitest run tests/meta/evidence-file.test.ts --maxWorkers=1"; exit 1; Tests 2 failed | 142 passed (144); log measure/runs/bench_evidence_20261207/red-p2c-evidence-file.log; TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && BENCH_META=1 npx vitest run tests/meta/standing-routine.test.ts --maxWorkers=1"; exit 1; Tests 13 failed | 63 passed (76); log measure/runs/bench_evidence_20261207/red-p2c-standing-routine.log
+files_changed: harness/tests/meta/evidence-file.test.ts; measure/tracks/bench_evidence_20261207/plan.md; measure/runs/bench_evidence_20261207/red-p2c-standing-routine.log; measure/runs/bench_evidence_20261207/red-p2c-evidence-file.log; measure/runs/bench_evidence_20261207/red-ddc9afa.log
+plan_updates: task 2.17 [x] with commit 3c8b330 on its first line and the fixture audit evidence; task 2.18 [~] with the rerun exit codes and counts
+known_failures: standing-routine R-U1-1, R-U1-3, R-U1-5, R-U1-7, R-U1-9, R-U1-11, R-U1-31, R-U3-8, R-U3-9, R-U4-1, R-U4-2, R-U4-3 and R-U4-6 fail as before; evidence-file EV-185 names only R-U2-2-omits-go and EV-186 names only R-U2-25-omits-go-counted; EV-175 and EV-182 pass; no other new red
+handoff: Green resumes task 2.19 on this HEAD; the U2 rule stays as decided; changed fixtures are EV-175 catalog input (bare entries opencode-go/family-a/sibling and opencode-go/family-b/sibling) and EV-182 default-catalog rows (bare entry per routed Go base), both in harness/tests/meta/evidence-file.test.ts with no expected value changed; EV-182 custom catalog rows unchanged; task 2.18 stays [~] until Green starts; both gate commands were rerun here, standing-routine for the role gate and evidence-file as the second Red log; role log at measure/runs/bench_evidence_20261207/red-ddc9afa.log
+END_MEASURE_AGENT_RESULT
