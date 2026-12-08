@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Daily model schedule (track daily_model_schedule): refresh the model list,
-# pick one model, guard each batch, and publish the site data.
+# Daily model schedule: follow harness/standing-routine.md. Read role evidence,
+# watch catalogs, read real work, export evidence, and publish once.
 # The selector lives in harness/daily-pick.ts. The job owns writes and publishes.
 #
 # The schedule uses harness/systemd/lending-desk-daily.timer with Persistent=false.
@@ -174,6 +174,8 @@ PUBLISH_DIFF="$TMP_DIR/daily-publish-diff-$$"
 PICK_OUT="$TMP_DIR/daily-pick-$$"
 RUNLIST_OUT="$TMP_DIR/daily-runlist-$$"
 CATALOG_TMP="$TMP_DIR/daily-catalog-$$"
+WATCH_TMP="$TMP_DIR/daily-watch-$$"
+WATCH_CATALOG_TMP="$TMP_DIR/daily-watch-catalog-$$"
 SERVED_TMP="$TMP_DIR/daily-served-$$"
 MSG_FILE="$TMP_DIR/daily-commit-msg-$$"
 RECORD_TMP="$DAYS_DIR/.daily-record-$$"
@@ -268,7 +270,7 @@ try {
 daily_exit() {
   local rc=$?
   rm -f "$PICK_OUT" "$RUNLIST_OUT" "$CATALOG_TMP" "$SERVED_TMP" "$MSG_FILE" "$RECORD_TMP" "$SELFCHECK_MARKER" "$PUBLISH_DIFF" 2>/dev/null
-  rm -rf "$PUBLISH_SCAN"
+rm -rf "$PUBLISH_SCAN"
   publication_worktree_remove
   opencode_host_cleanup
   daily_notify "$rc"
@@ -1216,7 +1218,57 @@ fs.writeFileSync(process.argv[5], JSON.stringify(rec, null, 2) + "\n");
     fi
   fi
 
-# ---- Publish (FR-8, D10, D15, D16) --------------------------------------------
+  # ---- Catalog watch and evidence export (FR-9, FR-9a) --------------------------
+  # The fetched catalog is an envelope. The watcher reads its public body.
+  if [ -n "$CATALOG" ]; then
+    if ! node -e '
+const fs = require("node:fs");
+const doc = JSON.parse(fs.readFileSync(process.argv[1], "utf8"));
+if (typeof doc.raw_body !== "string") process.exit(2);
+const body = JSON.parse(doc.raw_body);
+fs.writeFileSync(process.argv[2], JSON.stringify(body) + "\n");
+' "$CATALOG" "$WATCH_CATALOG_TMP"; then
+      daily_fail "watch: catalog body is unreadable"
+      exit 2
+    fi
+    WATCH_STATE="${BENCH_WATCH_STATE:-$ROOT/reports/catalog-watch.json}"
+    WATCH_ARGS=(--catalog "$WATCH_CATALOG_TMP" --clock "${BENCH_WATCH_CLOCK:-$(date -u +%Y-%m-%dT%H:%M:%SZ)}")
+    if [ -f "$WATCH_STATE" ]; then WATCH_ARGS+=(--previous "$WATCH_STATE"); fi
+    if ! python3 "$H/watch-catalog.py" "${WATCH_ARGS[@]}" > "$WATCH_TMP"; then
+      daily_fail "watch: catalog comparison failed"
+      exit 2
+    fi
+    if ! node -e '
+const fs = require("node:fs");
+const doc = JSON.parse(fs.readFileSync(process.argv[1], "utf8"));
+if (!doc || typeof doc !== "object" || !Array.isArray(doc.events) || !doc.record) process.exit(2);
+fs.mkdirSync(require("node:path").dirname(process.argv[2]), {recursive:true});
+fs.writeFileSync(process.argv[2], JSON.stringify(doc.record, null, 2) + "\n");
+' "$WATCH_TMP" "$WATCH_STATE"; then
+      daily_fail "watch: output record is invalid"
+      exit 2
+    fi
+    echo "DAILY WATCH events=$(node -e 'const d=JSON.parse(require("node:fs").readFileSync(process.argv[1],"utf8"));process.stdout.write(String(d.events.length))' "$WATCH_TMP")"
+  fi
+
+  # One evidence export follows the watch and real-work read. Exit 3 records a
+  # no-change reason; the publication builder still handles other site data.
+  EVIDENCE_RC=0
+  EVIDENCE_OUTPUT="$(python3 "$H/export-evidence.py" --out "$ROOT/docs/assets/data/evidence.json" 2>&1)" || EVIDENCE_RC=$?
+  if [ -n "$EVIDENCE_OUTPUT" ]; then printf '%s\n' "$EVIDENCE_OUTPUT"; fi
+  if [ "$EVIDENCE_RC" -eq 2 ] || [ "$EVIDENCE_RC" -eq 1 ]; then
+    daily_fail "evidence: exporter exited $EVIDENCE_RC"
+    exit "$EVIDENCE_RC"
+  fi
+  if [ "$EVIDENCE_RC" -eq 3 ]; then
+    SKIP_REASON="evidence: ${EVIDENCE_OUTPUT##*$'\n'}"
+    echo "DAILY EVIDENCE unchanged reason=${SKIP_REASON#evidence: }"
+  elif [ "$EVIDENCE_RC" -ne 0 ]; then
+    daily_fail "evidence: exporter exited $EVIDENCE_RC"
+    exit "$EVIDENCE_RC"
+  fi
+
+  # ---- Publish (FR-8, D10, D15, D16) --------------------------------------------
 # This section sits at column 0 inside the loop. The benchmark paths come from
 # the benchmark allowlist; the ingest paths are added only after a successful
 # ingest. The publication is built in a worktree on origin/main, so no local
