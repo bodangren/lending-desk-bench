@@ -2078,7 +2078,7 @@ test folders, fixtures, and `measure/`.
   `daily-pick-board.test.ts`; `daily-pick-board-filter.test.ts`;
   `go-pick-list.test.ts`; `daily-publish-notice.test.ts` cases N2 and
   N13. Red pins no removal of the `daily-pick.ts` legacy output.
-- [~] 2.3 Red: Run the gate test file through `heavy-run.sh`, one file at
+- [x] 2.3 `6a75531` Red: Run the gate test file through `heavy-run.sh`, one file at
   a time. Save the logs at `measure/runs/bench_evidence_20261207/`. Record
   the exit code and the failing case names in this task. Owner role:
   mid-red.
@@ -2091,7 +2091,10 @@ test folders, fixtures, and `measure/`.
   Failing cases: WC-1 (7 seam rows), WC-2, WC-3 (6 event rows), WC-4
   (4 exit rows), WC-5 (2 rows), WC-6 (2 rows). Log:
   `measure/runs/bench_evidence_20261207/red-p2-watch-catalog.log`.
-  This task stays `[~]` until Green starts.
+  Green reran both targeted commands before editing. The standing-routine
+  command exited 1 with 22 failed and 7 passed; the watch-catalog command
+  exited 1 with 22 failed and 1 passed. The failures match the committed Red
+  evidence. Green starts at role base `f6d0cc2`.
 - [x] 2.4 `6a75531` Red: Add the watch-module cases with fixtures (catalog copy,
   previous-state copy, clock override). The cases pin the FR-9a inputs
   (`BENCH_WATCH_CATALOG`, `BENCH_WATCH_PREV`, `BENCH_WATCH_CLOCK`), the
@@ -2105,36 +2108,56 @@ test folders, fixtures, and `measure/`.
   types from the watch expected file. WC-4 loops the read-failure
   classes. No exporter seam case is added for row effects. FR-9a names
   no exporter watch input seam.
-- [ ] 2.5 Green: Rebase on latest `main` first (shared files with
+- [~] 2.5 Green: Rebase on latest `main` first (shared files with
   `go_catalog_20261203` and `site_prose_20261206`). Write
   `harness/standing-routine.md` with the steps of FR-9, the watch module
   path `harness/watch-catalog.py`, and the dated Go rule of FR-10. Survey
   the current daily job first and name each retired step the routine
-  replaces per FR-9. Owner role: jr-green.
-- [ ] 2.6 Green: Change `harness/cron-daily.sh` (including `PUBLISH_ALLOW`
+  replaces per FR-9. Owner role: jr-green. The routine file is committed at
+  `f5d4bdb`. The survey found the Go-only selector in `select_model()` and
+  `publish_none_exit` / `no_model_end` paths that skip publication without a
+  docs change. The full standing-routine gate remains red on unfinished
+  followers.
+- [~] 2.6 Green: Change `harness/cron-daily.sh` (including `PUBLISH_ALLOW`
   and the header comment), `harness/daily-pick.ts` (retire the
   served-Go-id-plus-policy-row requirement; schedule only models that have
   a run path; add no non-Go batch path), `harness/model-guide/review-run.sh`,
   `harness/model-guide/review-set.ts`, the README method section and
   schedule link to follow the routine. Each change goes with its routine
   text in matching commits. Owner role: jr-green.
-- [ ] 2.7 Green: Write `harness/watch-catalog.py` (Python 3 standard
+- [~] 2.7 Green: Write `harness/watch-catalog.py` (Python 3 standard
   library only) with the FR-9a interface (flags, `BENCH_WATCH_*` seams,
   exit codes 0/2) and the FR-9a event-to-row effects. Owner role: jr-green.
-- [ ] 2.8 Green: Run the routine on two successive days as launched runs
-  through `heavy-run.sh` (the systemd timer path is not installed, so no
-  timer run exists; NFR-4 adds none). Each run ends with one new revision
-  of the evidence file, or with no publication and a recorded reason. A
-  scoreless run still publishes when real-work rows or the watch changed.
-  The two-in-a-row demonstration counts days with a content change; a day
-  with no content change records its reason and the PM exception
-  decision. Record both revision numbers (or the recorded
-  reason with the PM exception) in this task. Owner role: jr-green.
+  The module is committed at `1ef0769`. Its targeted gate exits 0 with 23
+  passed. The full Phase 2 gates remain red on unfinished followers.
+- [b] 2.8 Green (deferred:orchestrator): Run the routine on two successive
+  calendar days as launched runs. Do not run or publish during Green. Launch
+  each run with
+  `TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && ./cron-daily.sh"`.
+  Each day must show one new evidence revision with content changes, or record
+  the no-change reason and the PM exception. A scoreless day must still publish
+  when real-work rows or the watch changed. Record both dates, revision
+  numbers, and the daily record evidence. The routine's publication step pushes
+  `main` to `origin` when it publishes; the orchestrator must decide whether
+  these live runs may push. Owner role: orchestrator.
 - [ ] 2.9 Green: Confirm the committed Red tests at the Green HEAD and run
   the three gate commands from the Test commands section through
   `heavy-run.sh` (including the schedule-tests gate, which pins
   `cron-daily.sh`). Save the logs at
   `measure/runs/bench_evidence_20261207/`. Owner role: jr-green.
+  Green verification so far: the committed Red files are unchanged from
+  `f526b8a..HEAD` and the Red commit is within that range. The targeted
+  standing-routine command exits 1 (17 failed, 12 passed); the remaining
+  failures concern the unfinished cron and README followers. The targeted
+  watch command exits 0 (23 passed). `npm run test:meta:logic` exits 1
+  (1389 passed, 18 failed); `BENCH_TRACK=change npm run test:meta:logic`
+  exits 1 with the same counts. The failures include the unfinished
+  standing-routine followers and the known RA-24 case. The schedule gate exits
+  1 (286 passed, 19 failed), matching the known baseline reds. Logs:
+  `green-p2-standing-routine.log`, `green-p2-watch-catalog.log`,
+  `green-p2-meta-logic.log`, `green-p2-meta-logic-track-change.log`, and
+  `green-p2-schedule-tests.log`. This phase is incomplete; no task is marked
+  complete from these partial gates.
 ## Phase 2b: Part B reviews and acceptance (Part B, due 2026-12-11)
 
 - [ ] 2.10 Review A. Check the routine text against FR-9 and FR-9a: the steps, the
