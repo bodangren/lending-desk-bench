@@ -2015,9 +2015,10 @@ A Phase 1l publish moves the tests-repeats revision to 11.
   build, a cost in a rating. Owner role: adversarial-testing.
   Adversarial closure PASS at `9ca1945` (F1 to F7 closed; F8 nit in
   tech debt).
-- [ ] 1.14 Phase acceptance. Check "Phase 1: Evidence file version 1 (Part
+- [x] 1.14 `fa9c543` Phase acceptance. Check "Phase 1: Evidence file version 1 (Part
   A, due 2026-12-09)" against the spec and the plan. Run the three gate
   commands from the Test commands section. Owner role: phase-acceptance.
+  Phase acceptance PASS at c6fda31 (gates: gate file 142 passed; G-META-1, G-META-2 and PROJECT_CHECKS compares new_red 0; lint, leak check, blob check exit 0); Nit F1 recorded.
 - [ ] 1.7p Publish. Push local `main` with the last published
   revision of `docs/assets/data/evidence.json` (revision 9 on
   the Phase 1l exit 3 path; revision 10 only if Phase 1l

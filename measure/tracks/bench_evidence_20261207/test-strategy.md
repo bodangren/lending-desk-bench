@@ -422,6 +422,8 @@ The list `a` is the Phase 1 allow-list. For Phase 2 add
 `9f4ff1f..HEAD`: `out_of_scope=0`, exit 0. With an allow-list that omits
 `measure/*` it printed `out_of_scope=8`, exit 1.
 
+The Part A scope also allows `harness/tests/meta/adversarial/evidence_replay*.py` adversarial probes, and no gate runs them.
+
 ## 4. Fixtures and live-behavior proof
 
 ### 4.1 Rules
