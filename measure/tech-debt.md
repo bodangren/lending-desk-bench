@@ -343,3 +343,54 @@
 - No timer entry runs that file.
 - No crontab entry runs that file.
 - Status: open.
+
+## 2026-12-08 — Phase 2 acceptance nits at `77ba5f4`
+
+- Owner: `bench_evidence`.
+- Date: 2026-12-08.
+- Source: `measure/runs/bench_evidence_20261207/phase-acceptance-77ba5f4.json`.
+- Source log: `measure/runs/bench_evidence_20261207/phase-acceptance-77ba5f4.log`.
+- Finding: F1 [Nit] phase-acceptance at `77ba5f4`.
+- Section 3.5 in `test-strategy.md` names a scope-guard allow-list.
+- The allow-list is out of date.
+- The guard prints 16 paths as out of scope.
+- The plan names each of the 16 paths.
+- Ten paths are schedule tests.
+- Six paths are fixtures.
+- Status: open.
+- Finding: F2 [Nit] phase-acceptance at `77ba5f4`.
+- Section 7.4 item 5 in `test-strategy.md` gives a Green rule.
+- The rule says Green edits no test file.
+- Plan tasks 2.6 and 2.19 name Green schedule-test edits.
+- FR-24 U1 and U3 name the same Green edits.
+- Status: open.
+- Finding: F3 [Nit] phase-acceptance at `77ba5f4`.
+- The plan lines of tasks 2.10 and 2.12 carry sha `1682500`.
+- Sha `1682500` holds the failed first round.
+- The passing closure artifacts sit in `20c66df`.
+- Status: open.
+- Finding: F4 [Nit] phase-acceptance at `77ba5f4`.
+- The log `green-p2c-project-checks.log` prints `known_red=34`.
+- The committed baseline gives `known_red=35`.
+- FR-24 U3 renamed one baseline case.
+- The old case name is `N14 monthly 99.9: the day runs and exits 0`.
+- That case now passes under the new name.
+- Eighteen schedule reds remain.
+- The remaining count is not 19.
+- Status: open.
+
+## 2026-12-08 — The enabled nightly timer runs as a frozen day
+
+- Owner: `bench_evidence`.
+- Date: 2026-12-08.
+- Source: `measure/runs/bench_evidence_20261207/phase-acceptance-77ba5f4.json`.
+- Source log: `measure/runs/bench_evidence_20261207/phase-acceptance-77ba5f4.log`.
+- The nightly `lending-desk-daily.timer` is enabled.
+- The timer is linked in `~/.config/systemd/user/timers.target.wants`.
+- The timer has only an `ExecCondition` drop-in.
+- The drop-in name is `hold.conf`.
+- The freeze guard of FR-24 U1 controls a run before 2026-12-18.
+- An unattended run before that date is a frozen day.
+- A frozen day starts no Go batch.
+- A frozen day still runs watch, export and publication.
+- Status: open.
