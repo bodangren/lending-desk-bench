@@ -311,8 +311,7 @@ that has a supported run path. The job writes one day record under
 `reports/daily/`. A new or changed model enters the next pick.
 
 The job reads the OpenCode Go weekly and monthly windows before a batch.
-It stops batches above 80 percent on either window. The daily job guard starts
-no new Go batch run until 2026-12-18.
+It stops batches above 80 percent on either window. The daily job guard starts no new Go batch run until 2026-12-18.
 
 When a day record lists an unpriced model, add its price to `harness/go-pricing.json`. Copy the price from `https://opencode.ai/docs/go/`. The model then becomes an untested candidate.
 
