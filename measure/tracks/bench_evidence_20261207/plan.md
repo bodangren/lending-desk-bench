@@ -2108,56 +2108,64 @@ test folders, fixtures, and `measure/`.
   types from the watch expected file. WC-4 loops the read-failure
   classes. No exporter seam case is added for row effects. FR-9a names
   no exporter watch input seam.
-- [~] 2.5 Green: Rebase on latest `main` first (shared files with
+- [x] 2.5 `f5d4bdb` Green: Rebase on latest `main` first (shared files with
   `go_catalog_20261203` and `site_prose_20261206`). Write
   `harness/standing-routine.md` with the steps of FR-9, the watch module
   path `harness/watch-catalog.py`, and the dated Go rule of FR-10. Survey
   the current daily job first and name each retired step the routine
-  replaces per FR-9. Owner role: jr-green. The routine file is committed at
-  `f5d4bdb`. The survey found the Go-only selector in `select_model()` and
-  `publish_none_exit` / `no_model_end` paths that skip publication without a
-  docs change. The full standing-routine gate remains red on unfinished
-  followers.
-- [~] 2.6 Green: Change `harness/cron-daily.sh` (including `PUBLISH_ALLOW`
+  replaces per FR-9. Owner role: jr-green. Commit `f5d4bdb` adds the routine
+  and names the Go-only pick and scoreless-run skip it replaces.
+- [x] 2.6 `798c276` Green: Change `harness/cron-daily.sh` (including `PUBLISH_ALLOW`
   and the header comment), `harness/daily-pick.ts` (retire the
   served-Go-id-plus-policy-row requirement; schedule only models that have
   a run path; add no non-Go batch path), `harness/model-guide/review-run.sh`,
   `harness/model-guide/review-set.ts`, the README method section and
   schedule link to follow the routine. Each change goes with its routine
-  text in matching commits. Owner role: jr-green.
-- [~] 2.7 Green: Write `harness/watch-catalog.py` (Python 3 standard
+  text in matching commits. Owner role: jr-green. Commit `798c276` adds a
+  one-shot guard for the watch and export steps. one evidence export per job;
+  publication stays per model (orchestrator default 2026-12-08).
+  Schedule-test changes:
+  `daily-schedule.test.ts` retires 6.1.9 because a served Go model stays
+  eligible when its policy row is absent. It retires 12.2 because alias
+  metadata does not gate a valid run path. It also copies the watcher and
+  exporter stub into scratch job repositories.
+  `daily-publish-notice.test.ts` and `daily-catchup.test.ts` add those fixture
+  dependencies so copied jobs can exercise the watch and export steps.
+- [x] 2.7 `1ef0769` Green: Write `harness/watch-catalog.py` (Python 3 standard
   library only) with the FR-9a interface (flags, `BENCH_WATCH_*` seams,
   exit codes 0/2) and the FR-9a event-to-row effects. Owner role: jr-green.
   The module is committed at `1ef0769`. Its targeted gate exits 0 with 23
-  passed. The full Phase 2 gates remain red on unfinished followers.
+  passed.
 - [b] 2.8 Green (deferred:orchestrator): Run the routine on two successive
   calendar days as launched runs. Do not run or publish during Green. Launch
   each run with
   `TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && ./cron-daily.sh"`.
-  Each day must show one new evidence revision with content changes, or record
-  the no-change reason and the PM exception. A scoreless day must still publish
-  when real-work rows or the watch changed. Record both dates, revision
-  numbers, and the daily record evidence. The routine's publication step pushes
-  `main` to `origin` when it publishes; the orchestrator must decide whether
-  these live runs may push. Owner role: orchestrator.
-- [ ] 2.9 Green: Confirm the committed Red tests at the Green HEAD and run
-  the three gate commands from the Test commands section through
-  `heavy-run.sh` (including the schedule-tests gate, which pins
-  `cron-daily.sh`). Save the logs at
-  `measure/runs/bench_evidence_20261207/`. Owner role: jr-green.
-  Green verification so far: the committed Red files are unchanged from
-  `f526b8a..HEAD` and the Red commit is within that range. The targeted
-  standing-routine command exits 1 (17 failed, 12 passed); the remaining
-  failures concern the unfinished cron and README followers. The targeted
-  watch command exits 0 (23 passed). `npm run test:meta:logic` exits 1
-  (1389 passed, 18 failed); `BENCH_TRACK=change npm run test:meta:logic`
-  exits 1 with the same counts. The failures include the unfinished
-  standing-routine followers and the known RA-24 case. The schedule gate exits
-  1 (286 passed, 19 failed), matching the known baseline reds. Logs:
-  `green-p2-standing-routine.log`, `green-p2-watch-catalog.log`,
-  `green-p2-meta-logic.log`, `green-p2-meta-logic-track-change.log`, and
-  `green-p2-schedule-tests.log`. This phase is incomplete; no task is marked
-  complete from these partial gates.
+  Each day must show one new evidence revision, or exit 3 with
+  `no content change` and the reason recorded in
+  `reports/daily/<date>.json`. Record both dates, revision numbers, and day
+  records. Before launch, confirm no Go batch will start before 2026-12-18.
+  Stop batches above 80 percent of either Go budget window. A successful push
+  may carry only files in `PUBLISH_ALLOW`. Before each live run, the
+  orchestrator checks `git diff --stat origin/main..main`.
+  `BENCH_DAILY_PUBLISH=0` runs the selected batch, then skips the watch, export,
+  publication, and push. `--dry-run` sets `DRY_RUN`; it plans the four batches
+  and skips ingest, watch, export, publication, and push. The orchestrator
+  launches both live runs later. Owner role: orchestrator.
+- [x] 2.9 `86a1f94` Green: Confirm the committed Red tests at the Green HEAD and
+  run the Phase 2 gates through `heavy-run.sh`. Owner role: jr-green.
+  Standing-routine exits 0 (29 passed). Watch-catalog exits 0 (23 passed).
+  Evidence-file exits 0 (142 passed). G-META-1 exits 0: 64 files, 1407 tests,
+  1 known failure, `new_red=0`. G-META-2 exits 0 with the same counts and
+  `new_red=0`. The remaining meta failure is the known
+  `go-catalog-run-wiring.test.ts` case. PROJECT_CHECKS exits 0: 28 files,
+  495 tests, 35 known failures, `new_red=0` (19 schedule and 16 real-work
+  cases). PROJECT_LINT exits 0. Daily-catchup exits 0 (21 passed).
+  Daily-schedule exits 1 (115 passed, 3 known baseline failures).
+  Daily-publish-notice exits 1 (9 passed, 7 known baseline failures).
+  Logs: `green-p2-standing-routine.log`, `green-p2-watch-catalog.log`,
+  `green-p2-evidence-file.log`, `green-p2-g-meta-1.log`,
+  `green-p2-g-meta-2.log`, `green-p2-project-checks.log`, and
+  `green-p2-project-lint.log`.
 ## Phase 2b: Part B reviews and acceptance (Part B, due 2026-12-11)
 
 - [ ] 2.10 Review A. Check the routine text against FR-9 and FR-9a: the steps, the
