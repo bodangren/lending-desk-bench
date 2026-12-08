@@ -39,6 +39,8 @@ fi
 echo "DAILY START $(date -Is)"
 
 DAY="${BENCH_DAILY_DATE:-$(date -u +%F)}"
+# FR-10: do not start a Go batch before the freeze end date.
+GO_FREEZE_END="2026-12-18"
 DAYS_DIR="${BENCH_DAILY_DIR:-$ROOT/reports/daily}"
 RUNS_ROOT="${BENCH_RUNS_ROOT:-$ROOT/runs}"
 PRICING="${BENCH_PRICING_PATH:-$H/go-pricing.json}"
@@ -966,6 +968,11 @@ process.stdout.write(String(JSON.parse(require("node:fs").readFileSync(process.a
     daily_fail "pick: the selector returned no model with exit 0"
     exit 2
   fi
+  GO_FROZEN=0
+  if [[ "$DAY" < "$GO_FREEZE_END" ]]; then
+    GO_FROZEN=1
+    echo "DAILY GO FROZEN until $GO_FREEZE_END"
+  fi
   NOTICE_SENT=0
   # The safety net of D26: a pick that ignores the exclude list never runs a
   # model twice in one job run.
@@ -1004,6 +1011,11 @@ process.stdout.write(String(JSON.parse(require("node:fs").readFileSync(process.a
   if [ "$DRY_RUN" = "1" ]; then
     GUARD_STOP=""
     if ! guard_read; then
+      echo "DAILY DRY-RUN planned=0"
+      echo "DAILY END $(date -Is)"
+      exit 0
+    fi
+    if [ "$GO_FROZEN" = "1" ]; then
       echo "DAILY DRY-RUN planned=0"
       echo "DAILY END $(date -Is)"
       exit 0
@@ -1080,6 +1092,10 @@ fs.writeFileSync(process.argv[2], JSON.stringify(pick, null, 2) + "\n");
   rm -f "$BENCH_SELFCHECK_MARKER"
   for track in build bugfix tests change; do
     if ! guard_read; then
+      break
+    fi
+    if [ "$GO_FROZEN" = "1" ]; then
+      GUARD_STOP="frozen until $GO_FREEZE_END"
       break
     fi
     BENCH_TRACK="$track" "$BATCH" --model "$MODEL"
