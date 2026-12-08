@@ -130,6 +130,8 @@ function fixture(): Fixture {
   writeFileSync(meminfo, "MemTotal: 16384000 kB\nMemAvailable: 16000000 kB\n");
 
   copyFileSync(join(HARNESS, "cron-daily.sh"), join(repo, "harness/cron-daily.sh"));
+  copyFileSync(join(HARNESS, "watch-catalog.py"), join(repo, "harness/watch-catalog.py"));
+  writeFileSync(join(repo, "harness/export-evidence.py"), "import sys\nsys.exit(0)\n");
   // cron-daily.sh sources opencode-host.sh (track opencode_host_isolation).
   copyFileSync(join(HARNESS, "opencode-host.sh"), join(repo, "harness/opencode-host.sh"));
   for (const name of ["daily-pick.ts", "go-cost.ts", "candidate-contract.ts", "package.json", "toolchain.sh"])

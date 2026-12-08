@@ -1078,26 +1078,21 @@ fs.writeFileSync(process.argv[2], JSON.stringify(pick, null, 2) + "\n");
   GUARD_STOP=""
   export BENCH_SELFCHECK_MARKER="$SELFCHECK_MARKER"
   rm -f "$BENCH_SELFCHECK_MARKER"
-  if [[ "$DAY" < "2026-12-18" ]]; then
-    GUARD_STOP="Go batch freeze until 2026-12-18"
-    echo "DAILY SKIP $GUARD_STOP"
-  else
-    for track in build bugfix tests change; do
-      if ! guard_read; then
-        break
-      fi
-      BENCH_TRACK="$track" "$BATCH" --model "$MODEL"
-      BATCH_RC=$?
-      if [ "$BATCH_RC" -ne 0 ] && [ "$RUNNER_EXIT" -eq 0 ]; then
-        RUNNER_EXIT="$BATCH_RC"
-        # The first failed batch gives the reason of the FAIL notice (D17).
-        daily_fail "runner: the $track batch exited $BATCH_RC"
-        # D27: a failed batch stops the tracks of this model; the next model or
-        # the harness failure decides the job.
-        if [ "$LIST_MODE" = "1" ]; then break; fi
-      fi
-    done
-  fi
+  for track in build bugfix tests change; do
+    if ! guard_read; then
+      break
+    fi
+    BENCH_TRACK="$track" "$BATCH" --model "$MODEL"
+    BATCH_RC=$?
+    if [ "$BATCH_RC" -ne 0 ] && [ "$RUNNER_EXIT" -eq 0 ]; then
+      RUNNER_EXIT="$BATCH_RC"
+      # The first failed batch gives the reason of the FAIL notice (D17).
+      daily_fail "runner: the $track batch exited $BATCH_RC"
+      # D27: a failed batch stops the tracks of this model; the next model or
+      # the harness failure decides the job.
+      if [ "$LIST_MODE" = "1" ]; then break; fi
+    fi
+  done
   echo "DAILY RUNNER exit=$RUNNER_EXIT"
 
   # ---- Post-batch steps (D12 steps 5 to 9) --------------------------------------
