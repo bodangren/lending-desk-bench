@@ -1,0 +1,28 @@
+Phase acceptance, task 2.15, track bench_evidence_20261207.
+Audited HEAD 77ba5f4af50ab6340557bde7a8e1bf4e9c0144d5 (equal to git rev-parse HEAD at start and end).
+phase_base_sha f526b8a4a0d6825f971922e5365f703f0c50ae12, role_base_sha 77ba5f4af50ab6340557bde7a8e1bf4e9c0144d5.
+Phase: Phase 2: Standing routine (Part B, due 2026-12-11), with Phase 2c (Part B fix round, findings at 0895423) and Phase 2b (tasks 2.10 to 2.14 and 2.21).
+Result JSON: measure/runs/bench_evidence_20261207/phase-acceptance-77ba5f4.json (status pass, no blocking finding, four nits).
+
+Gates (TMPDIR=/tmp/pg-green, heavy-run.sh, one at a time):
+- tests/meta/standing-routine.test.ts exit 0, 76 passed, PASS=76 FAIL=0.
+- tests/meta/watch-catalog.test.ts exit 0, 23 passed, PASS=23 FAIL=0.
+- tests/meta/evidence-file.test.ts exit 0, 144 passed, PASS=144 FAIL=0.
+- G-META-1 exit 0: files=64 tests=1456 failed=1 known_red=3 new_red=0.
+- G-META-2 exit 0: files=64 tests=1456 failed=1 known_red=3 new_red=0.
+- PROJECT_CHECKS exit 0: files=28 tests=495 failed=34 known_red=35 new_red=0 (a first run gave exit 120 because my own head filter closed the pipe; it is discarded and the rerun is the result).
+- PROJECT_LINT exit 0.
+- Leak check over the live checkout exit 0.
+
+MEASURE_AGENT_RESULT
+role: phase-acceptance
+status: complete
+track: bench_evidence_20261207
+phase: Phase 2: Standing routine (Part B, due 2026-12-11)
+commits: none
+tests_run: standing-routine.test.ts exit 0 (76 passed); watch-catalog.test.ts exit 0 (23 passed); evidence-file.test.ts exit 0 (144 passed); G-META-1 exit 0 (files=64 tests=1456 failed=1 known_red=3 new_red=0); G-META-2 exit 0 (same counts, new_red=0); PROJECT_CHECKS exit 0 (files=28 tests=495 failed=34 known_red=35 new_red=0); PROJECT_LINT exit 0; leak check exit 0; scope guard out_of_scope=16 exit 1 (plan-named schedule tests and fixtures, Nit F1)
+files_changed: measure/runs/bench_evidence_20261207/phase-acceptance-77ba5f4.json, measure/runs/bench_evidence_20261207/phase-acceptance-77ba5f4.log
+plan_updates: none (gate-only role; task 2.15 stays for the orchestrator to mark)
+known_failures: none blocking; the aggregates hold only the known go-catalog-run-wiring case; PROJECT_CHECKS holds 34 baseline reds (16 real-work, 18 schedule: daily-publish-notice N1 N3 N4 N5 N7 N9, daily-publish-label L1 to L5, daily-heavy-steps H5 to H7, daily-schedule 6.4.2 6.4.11 6.4.14, opencode-host-isolation FR-7); the old N14 key is absent because FR-24 U3 renamed the case and it passes
+handoff: Phase 2 passes acceptance at 77ba5f4 with no blocker. Four nits for the orchestrator: F1 the strategy section 3.5 Phase 2 scope allow-list omits the plan-named schedule tests and fixtures (out_of_scope=16); F2 strategy section 7.4 item 5 says Green edits no test file, but plan 2.6 and 2.19 and FR-24 U1 and U3 name the Green schedule-test edits; F3 plan tasks 2.10 and 2.12 carry first-line sha 1682500 while the passing closure artifacts are in 20c66df; F4 plan lines 883-884 still say the tests-repeats file stays at revision 10 and green-p2c-project-checks.log prints known_red=34 against the committed baseline value 35. Open tasks that stay open by plan design: 2.8 (deferred:orchestrator, two live routine days), 2.16 (PM report), Phase 3. The live runs of task 2.8 follow the closure check at 17265f1 and are a frozen day until 2026-12-18. Facts changed: the evidence file is at revision 10 (248 rows, 77 requests); the routine text is harness/standing-routine.md; the job freezes Go batches until 2026-12-18 and stops batches above 80 percent on either Go window.
+END_MEASURE_AGENT_RESULT
