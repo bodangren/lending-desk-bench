@@ -1,0 +1,102 @@
+Measure Review A - Phase 2 audit
+Track: bench_evidence_20261207
+Phase: Phase 2: Standing routine (Part B, due 2026-12-11)
+Audited HEAD: 0895423de1c4ebe58545565a7fe4a5a168742047 (git rev-parse HEAD matched)
+Baseline (phase_base_sha): f526b8a4a0d6825f971922e5365f703f0c50ae12
+role_base_sha: 0895423de1c4ebe58545565a7fe4a5a168742047
+Diff audited: f526b8a4a0d6825f971922e5365f703f0c50ae12..0895423de1c4ebe58545565a7fe4a5a168742047
+Scope: 34 changed files (routine text, watch module, daily job, picker, README, follower edits, two new meta gate files, three schedule-test files, plan evidence, run logs)
+
+Verdict: FAIL. Two blocking findings. Green owns the fix.
+
+F1 [Blocker] No dated guard for the FR-10 Go freeze.
+FR-10 says the freeze ends on 2026-12-18 and that no new Go batch runs start until
+then. The routine text says the same at harness/standing-routine.md:11, and README.md
+repeats it. The harness code has no such check. harness/cron-daily.sh:1086 runs
+BENCH_TRACK="$track" "$BATCH" --model "$MODEL" with no date test, and
+harness/daily-pick.ts holds no date test either. Today is 2026-12-08, so a live job
+run starts a Go batch that FR-10 forbids. FR-9 says the daily job follows the routine
+text, so the text and the job disagree. The gate case SR-3 at
+harness/tests/meta/standing-routine.test.ts:188 checks the text only. No test proves
+the job honors the freeze. Green must add a dated guard in the job and a case for it.
+Note: plan task 2.8 defers the pre-launch check to the orchestrator. A manual launch
+check does not protect an unattended systemd or cron run.
+
+F2 [Blocker] The FR-9a left-model row effect is not implemented.
+FR-9a says the rows of a left model keep their stored identity (canonical_id, family)
+and are marked counted:false with a reason that names the departure. The routine text
+repeats it at harness/standing-routine.md:20. harness/export-evidence.py has no
+departure reason and no watch input, so it cannot learn of a departure. A scratch run
+of the exporter with a catalog that drops the routed model
+opencode-go/muse-spark-1.3-contributor kept its rows at counted:true with reason None
+and added no departure reason. Plan task 2.7 at
+measure/tracks/bench_evidence_20261207/plan.md:2136 claims the module carries the
+FR-9a event-to-row effects and marks the task done, so that plan evidence is stale.
+Red wrote no exporter case because FR-9a and FR-12 name no exporter watch input seam.
+F2 needs a spec-owned decision on how the exporter learns of a departure before Red
+can test it. The choices are the state file reports/catalog-watch.json or a new
+exporter flag. The user or a build session owns that decision.
+
+Nonblocking findings.
+F3 [Major] harness/standing-routine.md:26 and README.md name an 80 percent stop for the
+Go weekly and monthly windows. The job stops the weekly value above 80 percent and the
+monthly value at or above 100 percent, per the D18 amendment of 2026-11-15. The text
+must name the monthly rule the job runs. The job behavior is pre-existing and Review B
+owns the 80 percent rule.
+F4 [Nit] harness/cron-daily.sh:274 lost the two-space indent on the line
+rm -rf "$PUBLISH_SCAN". The diff changes the indent only. It adds noise.
+F5 [Nit] The new safeRunId regex at harness/daily-pick.ts:407 is not named by the spec.
+The regex narrows the served id set, so it needs a spec line or a plan note.
+F6 [Major] README.md dropped the paragraph that tells the operator to add a price to
+harness/go-pricing.json. FR-9 keeps that hand-kept price copy and
+harness/standing-routine.md:35 keeps it. The README method section now gives no way to
+maintain the copy.
+F7 [Nit] onList at harness/daily-pick.ts:502 and model_on_list at
+harness/cron-daily.sh:553 now answer "on list" when the price policy row is absent.
+FR-9 retires the served-Go-id-plus-policy-row rule, and schedule cases 6.1.9 and 12.2
+match the change. The new expectation admits an unpriced served id into the pick.
+Review B and the adversarial pass should check that list.
+
+Checks that passed.
+The watch module matches FR-9a on event types, event details, exit codes, flag and seam
+precedence, and failed reads. Scratch runs under /tmp/opencode produced the six event
+types, exit 0 on good and missing inputs, exit 2 on an unparseable catalog and on a
+renamed envelope, and no left_model event on a failed read. No scratch run touched the
+real reports/ directory.
+The daily job runs the watch and export once per job, watch at harness/cron-daily.sh:1241
+before export at 1271. The exporter returns 3 when the document is unchanged, and the job
+records that reason and exits 3. The publish allowlist names docs/assets/data/evidence.json
+once.
+The schedule-test diff f6d0cc2..0895423 changes only retired expectations (6.1.9 and
+12.2) plus fixture copies. No kept guard is weakened. The failing case sets match the
+baseline: daily-schedule (6.4.2, 6.4.11, 6.4.14) and daily-publish-notice
+(N1, N3, N4, N5, N7, N9, N14). Project checks show 35 known failures, 0 new, 0 fixed.
+The gate counts in the plan match the run logs. No A3, A4, or A5 defect found in the two
+new gate files: both count labeled results and both exit non-zero on a real failure.
+
+Anti-pattern checks.
+A3 (digit-only count): the new gate files parse labeled results. No bare-digit count
+assertion found.
+A4 (vacuous pass): the standing-routine and watch-catalog cases build real fixtures and
+assert real effects. A missing-deliverable fixture was not constructed for these two
+files because the two gate files are new and their fixtures are committed.
+A5 (false claim text): the plan gate claims match the logs, except the task 2.7 claim of
+the event-to-row effects, which F2 covers.
+
+Artifacts written.
+measure/runs/bench_evidence_20261207/review-a-p2-0895423.json
+measure/runs/bench_evidence_20261207/review-a-p2-0895423.log
+No production file, test, plan, or registry file was changed. No commit was made.
+
+MEASURE_AGENT_RESULT
+role: review-a
+status: complete
+track: bench_evidence_20261207
+phase: Phase 2: Standing routine (Part B, due 2026-12-11)
+commits: none
+tests_run: heavy-run.sh harness/tests/meta/standing-routine.test.ts -> exit 0, 29 passed; heavy-run.sh harness/tests/meta/watch-catalog.test.ts -> exit 0, 23 passed; python3 -I scratch runs of harness/watch-catalog.py and harness/export-evidence.py under /tmp/opencode only
+files_changed: measure/runs/bench_evidence_20261207/review-a-p2-0895423.json, measure/runs/bench_evidence_20261207/review-a-p2-0895423.log
+plan_updates: none
+known_failures: F1 harness/cron-daily.sh:1086 starts a Go batch with no 2026-12-18 date check; F2 harness/export-evidence.py has no departure reason and no watch input, so the FR-9a left-model row effect is absent; F3 routine text and README name 80 percent for the monthly window while the job stops at 100 percent; F6 README dropped the go-pricing.json price copy paragraph
+handoff: Green owns the fix. F1 needs a dated guard in the daily job plus a case that proves it. F2 needs a spec-owned decision first: the exporter must learn of a departure from the state file reports/catalog-watch.json or from a new exporter flag. The user or a build session owns that decision, then Red writes the exporter case. Review B and the adversarial pass should check the pick list for unpriced served ids (F7). Result JSON: measure/runs/bench_evidence_20261207/review-a-p2-0895423.json
+END_MEASURE_AGENT_RESULT

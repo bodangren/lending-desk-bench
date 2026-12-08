@@ -1,0 +1,104 @@
+Review C audit, Phase 2 of track bench_evidence_20261207.
+Role: review-c (audit only). No production, test, plan or registry file was changed. No commit was made.
+Phase base sha: f526b8a4a0d6825f971922e5365f703f0c50ae12
+Role base sha: 0895423de1c4ebe58545565a7fe4a5a168742047
+Audited head sha: 0895423de1c4ebe58545565a7fe4a5a168742047
+Route: minimax-cn-coding-plan/MiniMax-M3.1-Flash
+Deviation note: this route shares the model family with Review A. The orchestrator recorded the deviation.
+
+Provenance:
+- git log -1 reports 0895423de1c4ebe58545565a7fe4a5a168742047 before and after the audit.
+- git branch --contains shows main for all 19 commits of f526b8a..0895423.
+- git status shows only the pre-existing untracked paths .opencode/, harness/harness/ and harness/wt.txt.
+
+Contract applicability: applicable. The phase diff changes the job behavior (the watch and export
+wiring in harness/cron-daily.sh, the run path in harness/daily-pick.ts), the two routine invokers
+and the README method section. Plan tasks 2.12 to 2.16 gate this review.
+
+Verdict: fail. The wiring, the gates, the plan evidence, the role logs and the one-shot guard
+all check out. Two README claims about the job are false.
+
+Findings:
+- F1 [Blocker] review-c: README.md:304 states the systemd user timer uses `OnCalendar=Wed,Sun 01:00:00`.
+  The committed timer harness/systemd/lending-desk-daily.timer:5 uses `OnCalendar=*-*-* 01:00:00`.
+  The job header harness/cron-daily.sh:9 says the timer runs every night, and case C1 of
+  harness/schedule-tests/daily-catchup.test.ts:327-332 pins the nightly value, the nightly
+  description and the nightly header. The phase added this README line in the rewritten
+  Daily model schedule section. The old README carried the same wrong value, so the phase
+  repeated it. Rationale: the README must read true against the job, and anti-pattern A5
+  forbids false-claim text. Fix: write the nightly calendar value in README.md:304.
+- F2 [Blocker] review-c: README.md:314 says the job stops batches above 80 percent on either Go
+  window. The job stops the weekly window above 80 percent (harness/cron-daily.sh:880) and the
+  monthly window at or above 100 percent (harness/cron-daily.sh:916-922, the D18 amendment of
+  2026-11-15). Cases N14 and N15 of harness/schedule-tests/daily-publish-notice.test.ts:422-436 pin
+  the monthly 100 rule, and the phase's own gate case SR-4 of
+  harness/tests/meta/standing-routine.test.ts:204-214 pins the 80 percent text in
+  harness/standing-routine.md:26. Spec FR-9 step 5 at spec.md:2588-2590 asks for the 80 percent
+  rule on both windows, so the spec and the code disagree. Rationale: the README states a job
+  behavior that the job does not do. Fix: the owner changes the README text, or changes the
+  monthly stop to 80 percent and updates cases N14 and N15 with it, or amends the spec, the routine
+  text and the README together. Review B owns the code-versus-spec ruling.
+- F3 [Nit] review-c: README.md:314-315 presents the 2026-12-18 Go freeze as a job behavior, but no
+  file of harness/cron-daily.sh or harness/daily-pick.ts checks that date. The rule lives in the
+  routine text harness/standing-routine.md:11 and in the manual pre-launch check of plan task 2.8.
+  FR-10 asks for the dated rule in the routine text, so no code check is required. Rationale: the
+  sentence attributes the freeze to the job; it should name the routine instead.
+- F4 [Nit] review-c: The three Phase 2 role logs add three fields that the Agent Result Block
+  template does not have: baseline_sha, role_base_sha and resulting_head before the commits field
+  (red-6a75531.log:41-43, green-1ef0769.log:6-8, green-798c276.log:6-8). The template at
+  contracts.md:8-19 lists the eleven fields only. Each resulting_head value is correct: 6a75531,
+  7d59b26 and 58d5d1d are the commits before the log commits f6d0cc2, feb534c and 0895423.
+  Rationale: Phase 1 closed the same issue as F-C19 by keeping the value in the handoff field.
+  This is a record deviation, not a product defect.
+- F5 [Nit] review-c: plan.md task 2.9 records PROJECT_LINT exits 0 and names
+  green-p2-project-lint.log as the evidence. That log file is 0 bytes, so it holds no exit code.
+  The lint command prints nothing when it passes, so an empty log fits an exit 0, and the other
+  seven gate claims in task 2.9 carry their counts in their logs. Rationale: one gate claim has no
+  readable evidence.
+
+Checks that passed:
+- Gate membership: harness/package.json:10 runs vitest run tests/meta, so both new test files sit
+  in test:meta:logic. The frozen exclude list did not grow; the package.json diff is empty.
+- New test hygiene: both new files use a scratch HOME and a scratch TMPDIR. The only https strings
+  are fixture text. No case reads a live file, the live runs folder or the network.
+- Plan evidence: every [x] task of tasks 2.1 to 2.9 carries a backticked 7-char sha on its first
+  line, and every named commit sits on main. Task 2.14 uses 3cbbe5a, the Phase 1 strategy commit.
+- Task 2.8: the task is [b] deferred:orchestrator with the launch command, the daily criteria, the
+  safeguards and the dry-run seam. The seam matches the code: harness/cron-daily.sh:47 reads
+  BENCH_DAILY_PUBLISH and line 1188 exits before the ingest, the watch, the export, the publication
+  and the push when the value is 0. Line 54 sets DRY_RUN from --dry-run and lines 1005-1025 plan
+  the four batches and exit before the same steps. No live routine ran in any Green log.
+- Schedule test changes by Green: daily-catchup.test.ts and daily-publish-notice.test.ts each
+  gained two fixture dependency lines and no expectation. daily-schedule.test.ts gained a
+  copyRoutineScripts helper at three call sites and changed two retired expectations only (6.1.9
+  and 12.2, both named in plan task 2.6). No assertion was removed and no other schedule test
+  changed.
+- Guard 798c276: harness/cron-daily.sh:1223 sets WATCH_EXPORT_DONE once per job, so the watch and
+  the export run once while the publication stays per model. All 21 daily-catchup cases pass with
+  the guard in place.
+- Registry: measure/tracks.md:16 names the track with the status in progress and no phase note, so
+  anti-patterns A6 and A14 give no hit. Anti-pattern A11 gives no hit because the G-META-2 run
+  under BENCH_TRACK=change reports new_red=0.
+
+Commands:
+- git log -1 --format=%H; git status --short; git rev-list --reverse f526b8a..0895423 with
+  git branch --contains per commit.
+- git diff f526b8a..0895423 -- README.md harness/package.json harness/daily-pick.ts
+  harness/model-guide/review-run.sh harness/model-guide/review-set.ts.
+- git diff f6d0cc2..0895423 -- harness/schedule-tests.
+- git log --oneline --diff-filter=A -- the three Phase 2 role logs; git show 0895423 on the timer.
+- Three heavy-run.sh gate commands, one file each, each run once: standing-routine 29 passed,
+  watch-catalog 23 passed, schedule-tests/daily-catchup 21 passed. All exited 0.
+
+MEASURE_AGENT_RESULT
+role: review-c
+status: complete
+track: bench_evidence_20261207
+phase: Phase 2: Standing routine (Part B, due 2026-12-11)
+commits: none
+tests_run: TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && BENCH_META=1 npx vitest run tests/meta/standing-routine.test.ts --maxWorkers=1"; exit 0; 29 passed; TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && BENCH_META=1 npx vitest run tests/meta/watch-catalog.test.ts --maxWorkers=1"; exit 0; 23 passed; TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && BENCH_META=1 npx vitest run schedule-tests/daily-catchup.test.ts --maxWorkers=1"; exit 0; 21 passed
+files_changed: measure/runs/bench_evidence_20261207/review-c-p2-0895423.json; measure/runs/bench_evidence_20261207/review-c-p2-0895423.log
+plan_updates: none
+known_failures: none. The three gate commands above exit 0. The blockers are text defects in README.md:304 and README.md:314, not test failures.
+handoff: Two README claims about the job are false and block the phase. README.md:304 names the old Wednesday and Sunday calendar, while the timer file, the job header and case C1 use the nightly calendar. README.md:314 names a monthly stop at 80 percent, while the job stops the monthly window at or above 100 percent. The owner must change the README text, or change the job and the routine text together; Review B owns the code-versus-spec ruling. The gate membership, the plan evidence, the role logs and the one-shot guard of commit 798c276 all check out. No live routine ran, so task 2.8 stays deferred to the orchestrator. The final findings, the evidence, the commands and the ratings are in review-c-p2-0895423.json.
+END_MEASURE_AGENT_RESULT

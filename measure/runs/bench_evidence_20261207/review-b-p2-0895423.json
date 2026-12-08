@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "role": "review-b",
+  "track": "bench_evidence_20261207",
+  "phase": "Phase 2: Standing routine (Part B, due 2026-12-11)",
+  "baseline_sha": "f526b8a4a0d6825f971922e5365f703f0c50ae12",
+  "audited_head_sha": "0895423de1c4ebe58545565a7fe4a5a168742047",
+  "route": "kimi-code-plan-cn/kimi-for-coding",
+  "status": "pass",
+  "summary": "Phase 2 Green (HEAD 0895423, current) passes the security and data-handling review. No blocking finding. The publication path cannot carry anything outside PUBLISH_ALLOW: evidence.json is added as one exact allowlist entry (cron-daily.sh:98), the publication is built in a detached worktree on origin/main (cron-daily.sh:283-301, 1351-1366), every outgoing path is checked against the allowlist or a validated model-page regex before the push (cron-daily.sh:401-430), the leak scan refuses a leaking candidate with exit 3 and no push (cron-daily.sh:456-472, 1371-1390), and a failed watch or export (exit 1 or 2) exits before any commit or push (cron-daily.sh:1241-1244, 1272-1275). No catalog or request value reaches a shell, a git path, or a file write unescaped. watch-catalog.py reads only the named files and writes nothing but stdout; hostile catalog probes (deep, huge, wrong types, separators, control characters, hostile previous state) all exit 0 or 2 with valid JSON on stdout, so the job fails clean, never crashes. The day record and the notice line carry labels only: no credential, no home path, no raw note text. Every BENCH_WATCH_* and BENCH_DAILY_* seam is documented below; none is set by the timer unit, and none can be widened by catalog or request content. The local range origin/main..main holds 19 unpublished commits (11 code/doc/test commits of this phase plus 8 measure record commits); the live push pushes only the single worktree commit DOCS_SHA:main, so none of the local range can reach origin. A2 not applicable (no draft-to-published flip, no named subject). A6 clean (tracks.md says 'in progress'; the SR-W5 leak-scan test is green at this HEAD).",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "F1 [Nit] review-b: cron-daily.sh:1251 and cron-daily.sh:1257 write the watch state file (reports/catalog-watch.json) and the day record with a direct fs.writeFileSync, not a temp-file-and-rename. A kill at the wrong moment leaves truncated JSON. The next run fails clean (exit 2) on the corrupt state or record, the write path is fixed and cannot be redirected by catalog content, and FR-9a names no atomicity rule, so this is a hardening idea, not a rule break.",
+    "F2 [Nit] review-b: cron-daily.sh:200, :213 and :1331-1340 echo the picked model id into the PM notice line and the commit message without a character filter. The id is bounded (300 chars at :220), passed as one quoted argument (:223), and comes from the public catalog and the served list, so it can carry no credential or machine path. The spec names no id shape rule for notices."
+  ],
+  "evidence": [
+    "Head check: git rev-parse HEAD = 0895423de1c4ebe58545565a7fe4a5a168742047, equal to audited_head_sha and role_base_sha, and an ancestor check confirms HEAD is current. git status shows only pre-existing untracked debris (.opencode/, harness/harness/, harness/wt.txt), none from this diff. No routed CONTEST item exists for review-b this round: the Phase 1 rounds closed and Phase 2 is my round 1 on this phase.",
+    "Allowlist gate: PUBLISH_ALLOW at cron-daily.sh:91-100 holds eight exact paths; docs/assets/data/evidence.json is one exact entry (:98). publication_path_set (:373-398) emits only those literals plus model pages docs/models/<id>.html, where the id passes publication_model_ids (:326-342, regex ^[A-Za-z0-9_-][A-Za-z0-9._-]*$, rejects '..') and publication_model_page (:357-367, regex match plus no '..'). No data-driven path enters PUBLISH_PATHS.",
+    "Worktree-on-origin/main design kept: cron-daily.sh fetches origin (:1351), pins PUBLISH_BASE to origin/main (:1356), adds a detached worktree on it (:1362, :283-287), copies only PUBLISH_PATHS (:290-301), commits only those paths (:484), and pushes git push origin DOCS_SHA:main (:1396), a fast-forward of the single publication commit that never forces. publication_paths_allowed (:401-430) re-lists the full outgoing diff with -z and rejects any path outside the allowlist or the validated pages before publication_scan runs (:488-493).",
+    "Leak scan (SR-W5): publication_scan (:456-472) builds the complete candidate folder from the outgoing diff (:435-453) and runs model-guide/leak-check.ts over it; a leak exits 3, publication_prepare returns it, and the caller exits 1 with no push (:1371-1390). A failing export exits before any publish step: watch failure exits 2 (:1241-1244), exporter exit 1 or 2 exits at :1272-1275, exporter exit 3 records the reason and exits 3 without publishing (:1276-1287). evidence.json itself is written atomically by the exporter (tempfile.mkstemp + os.replace, export-evidence.py:2405-2409).",
+    "No unescaped path from data to shell, git, or write: the only shell uses of catalog or request values are inside watch-catalog.py, which never invokes a shell and never opens a file for writing (single open() at :19 is read-only); cron-daily.sh passes CATALOG, SERVED, BOARD, PRICING, and the watch output through node -e argv, all quoted; the model page id is regex-validated before it joins a path (:333, :337, :362).",
+    "watch-catalog.py data handling: reads only --catalog and --previous (or the BENCH_WATCH_CATALOG and BENCH_WATCH_PREV env fallbacks, :88-89); writes nothing except stdout (all output via print, :102, :151-156). Hostile probes in /tmp/opencode/revb all behaved: 2000-deep nesting rc=0 valid JSON; ids with '../', '/', and control bytes rc=0 valid JSON (ids are data, never paths); wrong entry types rc=2 clean message; JSON null catalog rc=0 empty events; array catalog rc=2; a previous state with model keys '../../etc/passwd' rc=0 (keys are data); bad clock rc=2; a 200k-entry catalog rc=0. Every non-zero exit is 2, which cron maps to a clean exit 2 with a FAIL notice (cron-daily.sh:1241-1244).",
+    "State file write: cron-daily.sh:1238 fixes WATCH_STATE at $ROOT/reports/catalog-watch.json (default); the node step at :1245-1258 writes doc.record there (:1251) and appends watch_events to the day record (:1257). Both paths are fixed or date-derived; no catalog or request field influences them, so content cannot redirect a write. The writes are not atomic (Nit F1).",
+    "Day record and notices: the record holds run ids, exit codes, guard-stop labels, watch_events (fixed detail strings plus catalog model ids) and an evidence_export_reason; the notice line (daily_notify, :191-267) is built from DAY, short shas, counts, the model, and internal reason labels, truncated to 300 chars (:220), with log=reports/cron-daily.log as a relative path (:213). No credential, no home path, and no raw note text enters either. The FAIL reason is an internal label (daily_fail, :151-154), never command output.",
+    "Environment seams, live-run analysis: the timer unit harness/systemd/lending-desk-daily.service sets only Environment=PATH, so every seam holds its default in a live run. Write-path seams: BENCH_DAILY_DIR (day record dir, default $ROOT/reports/daily, :42), BENCH_WATCH_STATE (watch state file, default $ROOT/reports/catalog-watch.json, :1238), BENCH_DAILY_LOCK (lock file, default $ROOT/.tmp/weekly-cron.lock, :45). Read-path seams: BENCH_DAILY_CATALOG (:736), BENCH_DAILY_SERVED (:755), BENCH_DAILY_BOARD (:698), BENCH_PRICING_PATH (:44), BENCH_RUNS_ROOT (:43), BENCH_DAILY_PM_CONFIG (:245), BENCH_DAILY_CGROUP_FILE (:234), BENCH_MEMINFO (:642), BENCH_SYSTEM_CHROME (:1061), BENCH_WATCH_CLOCK (:1239). Executed-command seams (operator-set, quoted, never built from data): BENCH_DAILY_NOTIFY_CMD (:221-225), BENCH_DAILY_QUOTA_CMD (:806-807), BENCH_DAILY_SELECT (:794-795), BENCH_DAILY_BATCH (:46, :1086). Threshold and label seams: BENCH_DAILY_MEM_START_MB/POLL_S/WAIT (:643-645), BENCH_DAILY_LAST_START (:112), BENCH_DAILY_MAX_MODELS (:113), BENCH_DAILY_DATE (:41), BENCH_DAILY_LOCAL_DATE (:693), BENCH_DAILY_NOW (:982), BENCH_DAILY_PUBLISH (:47), BENCH_DAILY_POST (:48), BENCH_DAILY_NOTIFY_LIVE (:237), BENCH_SELFCHECK (:51). watch-catalog.py env fallbacks BENCH_WATCH_CATALOG and BENCH_WATCH_PREV (:88-89) are unused in a live run because cron always passes the flags, and the WC-1 cases pin flags beating seams. None of these seams can be set or widened by catalog or request content; they come from the process environment only.",
+    "Live push range: git log origin/main..main holds 19 commits, 11 of them code, docs, and test changes of this phase (6a75531, 1ef0769, f5d4bdb, a25da2e, 682d126, 94432eb, fd511a8, d7bc6a3, 81ff7c6, 8cc7bbf, 117b4f9, 798c276 counted with docs commits) plus measure record commits and plan.md. The brief's expectation of record-only commits is not the case: the local range carries the unpublished Phase 2 harness work. This is safe for publication because the push is DOCS_SHA:main from the detached worktree on origin/main (cron-daily.sh:1396); no local commit, staged file, or working-tree change can enter the outgoing range (:281-287, :1351-1366).",
+    "A2 check: no draft-to-published status flip and no named subject (school, person) exists in this work; evidence.json is aggregate bench data and the publication gate is content-allowlist plus leak scan, which is the consent-analog for this track. A6 check: measure/tracks.md:16 lists the track as 'in progress' and claims no resolved security state; the SR-W5 claim (leak scan refuses the push) is green at this HEAD (29/29 below), so the registry does not outrun the implementation.",
+    "Budget and FR-10 spot check per task 2.11: the 80 percent weekly stop and the at-or-above-100 monthly stop are unchanged (guard_read, cron-daily.sh:875-941); the dated Go rule 'Until 2026-12-18, start no new Go batch run' appears in the routine text (standing-routine.md step 1) and the README; no non-Go batch path was added (daily-pick.ts gates hasRunPath on provider === 'opencode-go', :436-437).",
+    "Gate runs once each per brief: standing-routine 29/29 passed, including SR-W5 (leak in the evidence candidate refuses the push, origin unchanged) and the SR-W6 exact-allow cases (evidence.json accepted; evidence.jsonx, evidence.json.bak and other.json refused). watch-catalog 23/23 passed, including WC-4 exit-code cases and WC-6 no-left-model-on-failed-read cases."
+  ],
+  "commands": [
+    "git rev-parse HEAD && git merge-base --is-ancestor 0895423 HEAD (HEAD = 0895423, current; untracked debris only: .opencode/, harness/harness/, harness/wt.txt)",
+    "git diff --stat f526b8a..0895423 -- harness README.md (18 files, 2013 insertions; scope confined to harness/, README.md, and measure/ records)",
+    "git diff f526b8a..0895423 -- harness/cron-daily.sh (watch and evidence export wiring, PUBLISH_ALLOW entry, schedule-test fixture copies)",
+    "git diff f526b8a..0895423 -- harness/daily-pick.ts harness/model-guide/review-run.sh harness/model-guide/review-set.ts (run-path pick rule; comment-only changes)",
+    "git log --oneline origin/main..main and git diff --name-only origin/main..main (19 commits: 11 code/docs/test commits of Phase 2 plus measure record commits and plan.md)",
+    "rg -n \"writeFileSync|open\\(\" harness/watch-catalog.py (no file writes; single read-only open at :19)",
+    "rg -n \"os.replace|mkstemp\" harness/export-evidence.py (atomic evidence write at :2405-2409)",
+    "cat harness/systemd/lending-desk-daily.service (Environment=PATH only; no BENCH_* seam set in a live run)",
+    "python3 -I hostile-input probes of harness/watch-catalog.py in /tmp/opencode/revb (deep 2000, hostile ids with ../, separators and control bytes, wrong types, null, array, hostile previous-state keys, bad clock, 200k entries): all exit 0 or 2, stdout always valid JSON",
+    "TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && BENCH_META=1 npx vitest run tests/meta/standing-routine.test.ts --maxWorkers=1\" -> 29 passed, 0 failed (SR-W5 and SR-W6 included)",
+    "TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && BENCH_META=1 npx vitest run tests/meta/watch-catalog.test.ts --maxWorkers=1\" -> 23 passed, 0 failed"
+  ],
+  "changed_files": [
+    "measure/runs/bench_evidence_20261207/review-b-p2-0895423.json",
+    "measure/runs/bench_evidence_20261207/review-b-p2-0895423.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 5,
+      "evidence": "The publication gate, worktree-on-origin design, leak scan, and hostile-input handling all behave as the spec says; both gate files pass 29/29 and 23/23 at HEAD 0895423."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 5,
+      "evidence": "Each security claim has a failing-first Red case recorded in plan task 2.3 (22 of 29 and 22 of 23 failed at Red, 6a75531) and is green now, including SR-W5 leak refusal and the SR-W6 exact-allow matches."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 5,
+      "evidence": "git diff --stat f526b8a..0895423 -- harness README.md shows only the planned harness, README, and measure record changes; no unrelated edits."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 5,
+      "evidence": "Every claim carries a file:line (for example cron-daily.sh:98, :1396, watch-catalog.py:19) or a command result (both heavy-run.sh gates, the /tmp hostile probes, the origin/main..main range listing)."
+    }
+  ]
+}

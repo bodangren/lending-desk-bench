@@ -1,0 +1,74 @@
+# Review B (security and data handling) — bench_evidence_20261207 Phase 2
+
+Audited HEAD: 0895423de1c4ebe58545565a7fe4a5a168742047 (current, equals role_base_sha)
+Phase baseline: f526b8a4a0d6825f971922e5365f703f0c50ae12
+Route: kimi-code-plan-cn/kimi-for-coding
+Scope: git diff f526b8a..0895423 -- harness README.md, focus items (1) to (5)
+
+## Verdict: PASS, no blocking finding
+
+Two Nits (non-atomic state write; unfiltered model id echo in notice and
+commit message). Both are hardening ideas the spec does not require. Full
+detail with file:line citations is in review-b-p2-0895423.json.
+
+## Checks run
+
+1. Publication path of harness/cron-daily.sh.
+   - evidence.json is one exact entry of PUBLISH_ALLOW (cron-daily.sh:98).
+   - publication_path_set emits only allowlist literals and regex-validated
+     model pages (cron-daily.sh:373-398, :326-342, :357-367).
+   - Worktree-on-origin/main kept: fetch, pin PUBLISH_BASE, detached
+     worktree, copy only PUBLISH_PATHS, push DOCS_SHA:main fast-forward
+     (cron-daily.sh:1351-1366, :290-301, :1396).
+   - publication_paths_allowed rejects any non-allowlisted outgoing path
+     before the leak scan (cron-daily.sh:401-430, :488-493).
+   - SR-W5 leak scan refuses a leaking candidate with exit 3 and no push
+     (cron-daily.sh:456-472, :1371-1390). Green at this HEAD.
+   - Watch or export failure (exit 1 or 2) exits before any commit or push
+     (cron-daily.sh:1241-1244, :1272-1275).
+   - No catalog or request value reaches a shell, a git path, or a file
+     write unescaped.
+2. harness/watch-catalog.py.
+   - Reads only the named files; one read-only open (:19); writes nothing
+     but stdout.
+   - Hostile probes under /tmp/opencode/revb: deep (2000), huge (200k
+     entries), wrong types, ids with ../, separators and control bytes,
+     hostile previous-state keys, bad clock. All exit 0 or 2 with valid
+     JSON on stdout. The job maps a watcher failure to a clean exit 2.
+   - State write (reports/catalog-watch.json) is a direct write, not
+     atomic, but the path is fixed and cannot be redirected by catalog
+     content. Nit F1.
+3. Day record and notices: labels only. No credential, no home path, no
+   raw note text. The notice is truncated to 300 chars and sent as one
+   quoted argument.
+4. Environment seams: the service unit sets Environment=PATH only, so all
+   BENCH_WATCH_* and BENCH_DAILY_* seams hold defaults in a live run. Each
+   seam and default is documented in the result JSON. None can be widened
+   by catalog or request content.
+5. Live push range: git log origin/main..main holds 19 commits, 11 of
+   them Phase 2 code, docs, and test changes plus measure record commits.
+   The range is not record-only. The live push carries only the single
+   worktree commit DOCS_SHA:main, so nothing in the local range can reach
+   origin.
+
+A2: not applicable (no draft-to-published flip, no named subject).
+A6: clean. tracks.md says "in progress" and claims no resolved security
+state; the SR-W5 leak-scan test is green at this HEAD.
+
+## Gates (run once each per brief)
+
+- standing-routine.test.ts: 29 passed, 0 failed (includes SR-W5, SR-W6).
+- watch-catalog.test.ts: 23 passed, 0 failed.
+
+MEASURE_AGENT_RESULT
+role: review-b
+status: complete
+track: bench_evidence_20261207
+phase: Phase 2: Standing routine (Part B, due 2026-12-11)
+commits: none (audit-only)
+tests_run: standing-routine.test.ts 29/29 pass via heavy-run.sh; watch-catalog.test.ts 23/23 pass via heavy-run.sh
+files_changed: measure/runs/bench_evidence_20261207/review-b-p2-0895423.json; measure/runs/bench_evidence_20261207/review-b-p2-0895423.log
+plan_updates: none
+known_failures: none new; the known and accepted baselines stand (go_catalog RA-24, 19 schedule reds, daily-schedule 6.4.2/6.4.11/6.4.14, daily-publish-notice N1/N3/N4/N5/N7/N9/N14)
+handoff: PASS, no blocking finding. Two Nits (F1 non-atomic watch-state and day-record writes at cron-daily.sh:1251 and :1257; F2 unfiltered model id echo in the notice line and commit message at cron-daily.sh:200, :213, :1331-1340). Both are hardening ideas the spec does not require; candidate tech-debt entries. One brief premise corrected: origin/main..main holds 11 code/docs/test commits of Phase 2, not record commits only; the worktree push design keeps the live push safe anyway.
+END_MEASURE_AGENT_RESULT

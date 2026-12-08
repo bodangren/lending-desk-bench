@@ -1,0 +1,106 @@
+{
+  "schema_version": 1,
+  "role": "review-a",
+  "track": "bench_evidence_20261207",
+  "phase": "Phase 2: Standing routine (Part B, due 2026-12-11)",
+  "baseline_sha": "f526b8a4a0d6825f971922e5365f703f0c50ae12",
+  "role_base_sha": "0895423de1c4ebe58545565a7fe4a5a168742047",
+  "audited_head_sha": "0895423de1c4ebe58545565a7fe4a5a168742047",
+  "route": "unknown",
+  "status": "fail",
+  "summary": "Review A fails Phase 2 at HEAD 0895423. The routine text and the README state rules that the daily job does not implement. F1: FR-10 says no new Go batch runs start until 2026-12-18, and harness/cron-daily.sh:1086 starts the Go batch with no date check, so the job breaks the routine text it invokes. F2: FR-9a says the rows of a left model keep canonical_id and family and become counted:false with a reason that names the departure, and harness/export-evidence.py has no departure reason and no watch input, so the left-model row effect is absent. The watch module itself matches FR-9a on events, exit codes, and failed reads. The two new gate files pass with real scratch-only cases. The schedule-test diff changes only retired expectations, and the failing case sets equal the baseline.",
+  "blocking_findings": [
+    "F1 [Blocker] harness/cron-daily.sh: the job starts a Go batch with no 2026-12-18 date check, so FR-10 and FR-9 step 1 break in words. Rationale: FR-10 says the freeze ends on 2026-12-18 and that until then no new Go batch runs start. The routine text says the same at harness/standing-routine.md:11, and the README repeats it at README.md:314. The only date check in the harness is the text itself. harness/cron-daily.sh:1086 runs BENCH_TRACK=\"$track\" \"$BATCH\" --model \"$MODEL\" with no date test, and harness/daily-pick.ts holds no date test either. Today is 2026-12-08, so a live job run before 2026-12-18 starts a Go batch that FR-10 forbids. The gate case SR-3 at harness/tests/meta/standing-routine.test.ts:188 checks only the routine text, so no test proves the job honors the freeze. FR-9 says the daily job follows the routine text, so the text and the job disagree. Green must add a dated guard in the job and a case that proves it.",
+    "F2 [Blocker] harness/export-evidence.py: the FR-9a left-model row effect is not implemented, so a left model keeps counted:true rows and no reason that names the departure. Rationale: FR-9a says the rows of a left model keep their stored identity (canonical_id, family) and are marked counted:false with a reason that names the departure. The routine text repeats it at harness/standing-routine.md:20. The exporter has no departure reason: grep for \"departure\" in harness/ matches only harness/standing-routine.md:21 and harness/tests/meta/watch-catalog.test.ts:377. The exporter takes no watch input, so it cannot learn of a departure. A scratch run of harness/export-evidence.py with a catalog that drops the routed model opencode-go/muse-spark-1.3-contributor kept its rows at counted:true with the stored canonical_id and added no departure reason. Plan task 2.7 at measure/tracks/bench_evidence_20261207/plan.md:2136 claims the module carries the FR-9a event-to-row effects and the plan marks 2.7 done, so the plan evidence is stale. Red wrote no exporter case for this effect, because FR-9a and FR-12 name no exporter watch input seam. F2 needs a spec-owned decision on how the exporter learns of a departure before Red can test it. The choices are the state file reports/catalog-watch.json or a new flag on the exporter. The user or a build session owns that decision."
+  ],
+  "nonblocking_findings": [
+    "F3 [Major] harness/standing-routine.md:26 and README.md:314 state the 80 percent stop rule for the Go weekly and monthly windows, and the job stops the monthly window at 100 percent. Rationale: guard_read in harness/cron-daily.sh stops the weekly value above 80 percent and the monthly value at or above 100 percent, with the comment that D18 was amended on 2026-11-15. The routine text and the README name 80 percent for both windows, so the text does not match the job. The job behavior is pre-existing and Review B owns the 80 percent rule. The text must name the monthly rule the job runs, or the plan must record the difference.",
+    "F4 [Nit] harness/cron-daily.sh:274: the line rm -rf \"$PUBLISH_SCAN\" lost its two-space indent inside daily_exit. Rationale: the diff changes only the indent. The behavior is the same. The indent change adds noise to a reviewed commit.",
+    "F5 [Nit] harness/daily-pick.ts:407: the new safeRunId regex is not named by the spec. Rationale: the spec names the run-path rule but no id pattern. The regex narrows the served id set, so it needs a spec line or a plan note.",
+    "F6 [Major] README.md: the Daily model schedule section dropped the paragraph that tells the operator to add a price to harness/go-pricing.json. Rationale: FR-9 says the Go hand-kept price copy is not retired here, and harness/standing-routine.md:35 keeps it. The README method section now gives no way to maintain that copy.",
+    "F7 [Nit] harness/daily-pick.ts:502 and harness/cron-daily.sh:553: onList and model_on_list now answer \"on list\" when the price policy row is absent. Rationale: FR-9 retires the served-Go-id-plus-policy-row requirement, so the change is planned, and the schedule cases 6.1.9 and 12.2 were rewritten to match. The new expectation admits an unpriced served id into the pick. Review B and the adversarial pass should check that pick list."
+  ],
+  "evidence": [
+    "harness/standing-routine.md:11 holds the only 2026-12-18 date in the harness code tree.",
+    "grep -rn \"2026-12-18\" harness --include=*.sh --include=*.ts --include=*.py --include=*.md matches harness/standing-routine.md:11 only.",
+    "harness/cron-daily.sh:1086 runs BENCH_TRACK=\"$track\" \"$BATCH\" --model \"$MODEL\" with no date test.",
+    "harness/daily-pick.ts holds no 2026-12-18 date test.",
+    "grep -rn \"departure\" harness matches harness/standing-routine.md:21 and harness/tests/meta/watch-catalog.test.ts:377 only.",
+    "A scratch run of harness/export-evidence.py with a catalog that omits the routed model opencode-go/muse-spark-1.3-contributor kept 12 rows at counted:true with reason None and added no departure reason.",
+    "A scratch run of harness/export-evidence.py that dropped one routed model produced duplicate rows for that key, 10 rows with the stored canonical_id and 5 rows with canonical_id None, all with no departure reason.",
+    "harness/tests/meta/standing-routine.test.ts:188 case SR-3 checks the routine text for the dated Go rule and checks no case that the job enforces it.",
+    "measure/tracks/bench_evidence_20261207/plan.md:2136 task 2.7 claims the FR-9a event-to-row effects and the plan marks 2.7 done.",
+    "A scratch run of harness/watch-catalog.py produced the six FR-9a event types on the committed fixtures, exit 0 on good and missing inputs, and exit 2 on an unparseable catalog and on a renamed envelope, with no left_model event in either failed read.",
+    "harness/cron-daily.sh:1222 to 1295 holds the one-shot watch and export block, and the watch call at 1241 comes before the export call at 1271.",
+    "harness/export-evidence.py:2374 returns 3 when the new document equals the previous document except for published_at, bench_commit, and revision.",
+    "The failing case sets in green-p2-project-checks.log and base-project-checks.log match exactly, 35 cases in each, with zero new and zero fixed.",
+    "The schedule-test diff f6d0cc2..0895423 changes cases 6.1.9 and 12.2 in harness/schedule-tests/daily-schedule.test.ts and copies the watch and exporter stubs into the scratch job repositories in three schedule-test files. No kept guard is weakened.",
+    "The plan gate claims match the logs: standing-routine 29 passed exit 0, watch-catalog 23 passed exit 0, evidence-file 142 passed exit 0, G-META-1 and G-META-2 64 files 1407 tests with 1 known failure and new_red=0, PROJECT_CHECKS 28 files 495 tests with 35 known failures and new_red=0, daily-schedule exit 1 with 3 known baseline failures, daily-publish-notice exit 1 with 7 known baseline failures."
+  ],
+  "commands": [
+    "git rev-parse HEAD -> 0895423de1c4ebe58545565a7fe4a5a168742047",
+    "git diff --stat f526b8a4a0d6825f971922e5365f703f0c50ae12..0895423de1c4ebe58545565a7fe4a5a168742047 -> 34 files changed",
+    "git diff f6d0cc2e8d43705a5e9c5c612e2f11ab0063e3b9..0895423de1c4ebe58545565a7fe4a5a168742047 -- harness/schedule-tests -> retired expectations 6.1.9 and 12.2 plus fixture copies only",
+    "heavy-run.sh harness/tests/meta/standing-routine.test.ts -> exit 0, 29 passed",
+    "heavy-run.sh harness/tests/meta/watch-catalog.test.ts -> exit 0, 23 passed",
+    "python3 -I scratch runs of harness/watch-catalog.py under /tmp/opencode/wc-scratch2 on copies of harness/tests/meta/fixtures/watch -> six event types, exit 0 and exit 2 as expected, no left_model event on a failed read",
+    "python3 -I scratch runs of harness/export-evidence.py under /tmp/opencode/leftmodel and /tmp/opencode/leftmodel2 with a catalog that omits a routed model -> no departure reason and counted:true rows for the left model",
+    "grep -rn \"2026-12-18\" harness -> harness/standing-routine.md:11 only",
+    "grep -rn \"departure\" harness -> harness/standing-routine.md:21 and harness/tests/meta/watch-catalog.test.ts:377 only",
+    "python3 -I comparison of FAIL lines in green-p2-project-checks.log and base-project-checks.log -> 35 and 35, 0 new, 0 fixed"
+  ],
+  "changed_files": [
+    "README.md",
+    "harness/cron-daily.sh",
+    "harness/daily-pick.ts",
+    "harness/model-guide/review-run.sh",
+    "harness/model-guide/review-set.ts",
+    "harness/schedule-tests/daily-catchup.test.ts",
+    "harness/schedule-tests/daily-publish-notice.test.ts",
+    "harness/schedule-tests/daily-schedule.test.ts",
+    "harness/standing-routine.md",
+    "harness/tests/meta/fixtures/standing/expected.json",
+    "harness/tests/meta/fixtures/watch/catalog-bad.bad",
+    "harness/tests/meta/fixtures/watch/catalog-now-renamed.json",
+    "harness/tests/meta/fixtures/watch/catalog-now.json",
+    "harness/tests/meta/fixtures/watch/expected.json",
+    "harness/tests/meta/fixtures/watch/state-prev.json",
+    "harness/tests/meta/standing-routine.test.ts",
+    "harness/tests/meta/watch-catalog.test.ts",
+    "harness/watch-catalog.py",
+    "measure/tracks/bench_evidence_20261207/plan.md",
+    "measure/runs/bench_evidence_20261207/green-p2-*.log",
+    "measure/runs/bench_evidence_20261207/red-p2-*.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [
+    "harness/cron-daily.sh:1086 has no 2026-12-18 date check, so the job starts a Go batch inside the FR-10 freeze window.",
+    "harness/export-evidence.py has no departure reason and no watch input, so the FR-9a left-model row effect never runs."
+  ],
+  "route_parity_violations": [],
+  "retry_recommendation": "retry_implementation",
+  "confidence": "medium",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 2,
+      "evidence": "harness/cron-daily.sh:1086 and harness/export-evidence.py break the FR-10 freeze and the FR-9a left-model rule that harness/standing-routine.md:11 and :20 state."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 3,
+      "evidence": "harness/tests/meta/standing-routine.test.ts:188 proves the dated rule in the text only, and no case covers the freeze guard or the exporter row effect, while the watch cases at harness/tests/meta/watch-catalog.test.ts:356 use real scratch fixtures."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 4,
+      "evidence": "git diff --stat shows only the planned harness and measure files, plus a whitespace re-indent at harness/cron-daily.sh:274 and a new regex at harness/daily-pick.ts:407."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 4,
+      "evidence": "The plan gate counts at measure/tracks/bench_evidence_20261207/plan.md:2150 match the run logs and my own gate runs, but the task 2.7 claim of the event-to-row effects has no test or log behind it."
+    }
+  ]
+}

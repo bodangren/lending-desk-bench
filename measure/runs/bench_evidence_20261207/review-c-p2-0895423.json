@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "role": "review-c",
+  "track": "bench_evidence_20261207",
+  "phase": "Phase 2: Standing routine (Part B, due 2026-12-11)",
+  "baseline_sha": "f526b8a4a0d6825f971922e5365f703f0c50ae12",
+  "phase_base_sha": "f526b8a4a0d6825f971922e5365f703f0c50ae12",
+  "role_base_sha": "0895423de1c4ebe58545565a7fe4a5a168742047",
+  "audited_head_sha": "0895423de1c4ebe58545565a7fe4a5a168742047",
+  "contract_applicability": "applicable",
+  "status": "fail",
+  "summary": "The wiring, the gates, the plan evidence, the role logs and the one-shot guard all check out. Two README claims about the job are false, so the phase fails. README.md:304 names the old Wednesday and Sunday timer calendar while the timer file, the job header and case C1 use the nightly calendar. README.md:314 names an 80 percent stop on both Go windows while the job stops the monthly window at or above 100 percent. The routine text and the phase's own SR-4 gate repeat the second claim.",
+  "blocking_findings": [
+    "F1 [Blocker] review-c: README.md:304 states the systemd user timer uses `OnCalendar=Wed,Sun 01:00:00`. The committed timer harness/systemd/lending-desk-daily.timer:5 uses `OnCalendar=*-*-* 01:00:00`. The job header harness/cron-daily.sh:9 says the timer runs every night, and case C1 of harness/schedule-tests/daily-catchup.test.ts:327-332 pins the nightly value, the nightly description and the nightly header. The phase added this README line in the rewritten Daily model schedule section, so the README now states a run schedule that the job does not use. The old README carried the same wrong value, so the phase repeated it. Rationale: FOCUS item 4 asks that the README read true against the job, and anti-pattern A5 forbids false-claim text. Fix: write the nightly calendar value in README.md:304.",
+    "F2 [Blocker] review-c: README.md:314 says the job stops batches above 80 percent on either Go window. The job stops the weekly window above 80 percent (harness/cron-daily.sh:880) and the monthly window at or above 100 percent (harness/cron-daily.sh:916-922, the D18 amendment of 2026-11-15). Cases N14 and N15 of harness/schedule-tests/daily-publish-notice.test.ts:422-436 pin the monthly 100 rule, and the phase's own gate case SR-4 of harness/tests/meta/standing-routine.test.ts:204-214 pins the 80 percent text in harness/standing-routine.md:26. Spec FR-9 step 5 at spec.md:2588-2590 asks for the 80 percent rule on both windows, so the spec and the code disagree. The README states a job behavior that the job does not do. Rationale: FOCUS item 4 asks that the README read true against the job. Fix: the owner changes the README text, or changes the monthly stop to 80 percent and updates cases N14 and N15 with it, or amends the spec, the routine text and the README together. Review B owns the code-versus-spec ruling."
+  ],
+  "nonblocking_findings": [
+    "F3 [Nit] review-c: README.md:314-315 presents the 2026-12-18 Go freeze as a job behavior, but no file of harness/cron-daily.sh or harness/daily-pick.ts checks that date. The rule lives in the routine text harness/standing-routine.md:11 and in the manual pre-launch check of plan.md task 2.8. FR-10 asks for the dated rule in the routine text, so no code check is required. Rationale: the sentence attributes the freeze to the job; it should name the routine instead. This is a text precision item, not a wrong procedure.",
+    "F4 [Nit] review-c: The three Phase 2 role logs add three fields that the Agent Result Block template does not have: baseline_sha, role_base_sha and resulting_head before the commits field (red-6a75531.log:41-43, green-1ef0769.log:6-8, green-798c276.log:6-8). The template at contracts.md:8-19 lists the eleven fields only. Each resulting_head value is correct: 6a75531, 7d59b26 and 58d5d1d are the commits before the log commits f6d0cc2, feb534c and 0895423. The role gate passes because it checks the markers only. Rationale: Phase 1 closed the same issue as F-C19 by keeping the value in the handoff field. This is a record deviation, not a product defect.",
+    "F5 [Nit] review-c: plan.md task 2.9 records PROJECT_LINT exits 0 and names green-p2-project-lint.log as the evidence. That log file is 0 bytes, so it holds no exit code. The lint command prints nothing when it passes, so an empty log fits an exit 0, and the other seven gate claims in task 2.9 carry their counts in their logs. Rationale: one gate claim has no readable evidence. Keep the exit code with the log."
+  ],
+  "evidence": [
+    "Contract applicability: applicable. The exact phase diff changes the job behavior (harness/cron-daily.sh watch and export wiring, harness/daily-pick.ts run path), the two routine invokers and the README method section. Plan tasks 2.12 to 2.16 gate this review.",
+    "Provenance: git log -1 reports 0895423de1c4ebe58545565a7fe4a5a168742047 before and after the audit. git branch --contains shows main for all 19 commits of f526b8a..0895423. git status shows only the pre-existing untracked paths .opencode/, harness/harness/ and harness/wt.txt. No product, test, plan or registry file was edited and no commit was made.",
+    "Gate membership: harness/package.json:10 runs vitest run tests/meta, so harness/tests/meta/standing-routine.test.ts and harness/tests/meta/watch-catalog.test.ts both sit in test:meta:logic. git diff f526b8a..0895423 -- harness/package.json is empty, so the frozen exclude list did not grow (anti-pattern A7).",
+    "New test hygiene: both new files use a scratch HOME and a scratch TMPDIR (standing-routine.test.ts:358,461,540 and watch-catalog.test.ts:71,87). The only https strings in the new files are fixture text (standing-routine.test.ts:453,479). No case reads the live runs folder, the live day records or the network (NFR-2).",
+    "Gate runs through heavy-run.sh, one file each: standing-routine 29 passed, exit 0; watch-catalog 23 passed, exit 0; schedule-tests/daily-catchup 21 passed, exit 0. These match the counts in plan task 2.9.",
+    "Plan evidence for tasks 2.1 to 2.9: every [x] task carries a backticked 7-char sha on its first line (6a75531 for 2.1 to 2.4, f5d4bdb for 2.5, 798c276 for 2.6, 1ef0769 for 2.7, 86a1f94 for 2.9). Every one of those commits exists and sits on main. Task 2.14 uses 3cbbe5a, the Phase 1 strategy commit, and that commit sits on main.",
+    "Task 2.8 deferral: plan.md task 2.8 is [b] deferred:orchestrator. It holds the launch command, the daily criteria (one new revision or exit 3 with no content change and the reason in reports/daily/<date>.json), the safeguards (no Go batch before 2026-12-18, stop above 80 percent of either window, PUBLISH_ALLOW only, git diff --stat origin/main..main before each run) and the dry-run seam.",
+    "Seam match for task 2.8: harness/cron-daily.sh:47 reads BENCH_DAILY_PUBLISH and line 1188 exits before the ingest, the watch, the export, the publication and the push when the value is 0. Line 54 sets DRY_RUN from --dry-run and lines 1005-1025 plan the four batches and exit before the ingest, the watch, the export, the publication and the push. The plan text matches the code. No live routine ran in any Green log.",
+    "Role logs: red-6a75531.log, green-1ef0769.log and green-798c276.log each hold the eleven template fields and both marker lines. The three resulting_head values name the last commit before each log commit. The three extra provenance fields are F4.",
+    "Schedule test changes by Green (git diff f6d0cc2..0895423 -- harness/schedule-tests): daily-catchup.test.ts gained two fixture dependency lines (the watch-catalog.py copy and the export-evidence.py stub) and no expectation; daily-publish-notice.test.ts gained the same two fixture dependency lines and no expectation; daily-schedule.test.ts gained a copyRoutineScripts helper at three call sites and changed two retired expectations only (6.1.9 and 12.2, both named in plan task 2.6). No assertion was removed and no other schedule test changed.",
+    "Guard 798c276: harness/cron-daily.sh:1223 sets WATCH_EXPORT_DONE once per job, so the watch and the export run once while the publication stays per model. An export exit 3 records evidence_export_reason and exits 3, and an export exit 1 or 2 fails the job. All 21 daily-catchup cases pass with the guard in place.",
+    "README claim check: README.md:302 links the routine file, README.md:311-312 names the timer and service files, README.md:309-311 names the job, the picker and the day record path (harness/cron-daily.sh:42), README.md:318-322 names the watch, the real-work read, the exporter, the evidence file, the one-revision rule and the allowlisted push (harness/cron-daily.sh:1294-1398), and README.md:13-15 names the evidence file and the routine. The two false claims are F1 and F2; the freeze sentence is F3.",
+    "Registry check: measure/tracks.md:16 holds the row bench_evidence_20261207 with the title Publish the bench evidence file and rewrite the standing routine and the status in progress. The row names no phase, so anti-pattern A14 does not apply, and the status does not overstate the evidence, so anti-pattern A6 does not apply.",
+    "Anti-pattern sweep for the changed files: A5 gives F1, F2 and F3. A6 gives no hit. A7 gives no hit because the frozen exclude list did not change. A11 gives no hit because the G-META-2 run under BENCH_TRACK=change reports new_red=0. A13 gives no hit because no ignored artifact changed.",
+    "Task 2.9 gate claims against the logs: standing-routine 29 passed, watch-catalog 23 passed, evidence-file 142 passed, G-META-1 files=64 tests=1407 failed=1 known_red=3 new_red=0, G-META-2 the same counts, PROJECT_CHECKS files=28 tests=495 failed=35 known_red=35 new_red=0, daily-catchup 21 passed, daily-schedule exit 1 with 3 known baseline failures and daily-publish-notice exit 1 with 7 known baseline failures. Every count matches. Only PROJECT_LINT lacks a readable log, which is F5."
+  ],
+  "commands": [
+    "git log -1 --format=%H (0895423de1c4ebe58545565a7fe4a5a168742047)",
+    "git status --short (untracked .opencode/, harness/harness/, harness/wt.txt only)",
+    "git rev-list --reverse f526b8a..0895423 with git branch --contains per commit (19 commits, all on main)",
+    "git diff f526b8a..0895423 -- README.md",
+    "git diff f526b8a..0895423 -- harness/package.json (empty)",
+    "git diff f526b8a..0895423 -- harness/daily-pick.ts",
+    "git diff f526b8a..0895423 -- harness/model-guide/review-run.sh harness/model-guide/review-set.ts",
+    "git diff f6d0cc2..0895423 -- harness/schedule-tests (3 files, 15 insertions, 4 deletions)",
+    "git log --oneline --diff-filter=A -- measure/runs/bench_evidence_20261207/red-6a75531.log green-1ef0769.log green-798c276.log (f6d0cc2, feb534c, 0895423)",
+    "git show 0895423:harness/systemd/lending-desk-daily.timer",
+    "grep -n for PUBLISH, DRY_RUN, WATCH_EXPORT_DONE, usedPercent, OnCalendar and 2026-12-18 in harness/cron-daily.sh, harness/systemd/lending-desk-daily.timer, harness/daily-pick.ts and README.md",
+    "TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && BENCH_META=1 npx vitest run tests/meta/standing-routine.test.ts --maxWorkers=1\" (29 passed; exit 0)",
+    "TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && BENCH_META=1 npx vitest run tests/meta/watch-catalog.test.ts --maxWorkers=1\" (23 passed; exit 0)",
+    "TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && BENCH_META=1 npx vitest run schedule-tests/daily-catchup.test.ts --maxWorkers=1\" (21 passed; exit 0)"
+  ],
+  "changed_files": [
+    "measure/runs/bench_evidence_20261207/review-c-p2-0895423.json",
+    "measure/runs/bench_evidence_20261207/review-c-p2-0895423.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "escalate_human",
+  "confidence": "high",
+  "route": "minimax-cn-coding-plan/MiniMax-M3.1-Flash",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 3,
+      "evidence": "The job wiring, the watch module, the guard and the gates are right, but README.md:304 and README.md:314 state a timer calendar and a monthly budget stop that the job does not use."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 4,
+      "evidence": "The two new gate files hold 29 and 23 real cases that failed first at Red and pass now, and the schedule cases changed only the two retired expectations, but no case pins the monthly stop at 80 percent."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 5,
+      "evidence": "git diff f526b8a..0895423 -- harness/package.json is empty and the only schedule test changes are the three files named in plan task 2.6."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 4,
+      "evidence": "Every plan gate claim matches its log counts, but green-p2-project-lint.log is 0 bytes and holds no exit code."
+    }
+  ]
+}
