@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "role": "review-c",
+  "track": "bench_evidence_20261207",
+  "phase": "Phase 2c: Part B fix round (findings at 0895423)",
+  "baseline_sha": "f2f0f16240b36d173d7d6dc6b727ecd784f88015",
+  "phase_base_sha": "f2f0f16240b36d173d7d6dc6b727ecd784f88015",
+  "role_base_sha": "17265f1deead486d2678777712fc504a9a5ff26b",
+  "audited_head_sha": "17265f1deead486d2678777712fc504a9a5ff26b",
+  "contract_applicability": "applicable",
+  "status": "pass",
+  "summary": "All four Review C findings at 0895423 are fixed, and the nit F5 is fixed too. README.md:304 names the nightly timer. The 80 percent stop for both windows is true in README.md:314, harness/standing-routine.md:26 and harness/cron-daily.sh:883 and :924. The README freeze sentence names the job guard, and the guard exists at harness/cron-daily.sh:44, :972-976, :1019 and :1098-1101. The go-pricing paragraph equals f526b8a byte for byte. The five U4 fragments are present. R-U1 to R-U4 and EV-185 and EV-186 run inside test:meta:logic. The plan evidence, the role logs and the revision 10 facts are true. Nothing blocks. Six nits go to tech debt.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "F1 [Nit] review-c: plan.md:2147-2150 (task 2.8) holds a broken sentence: 'Before each live run, the The live runs follow Phase 2c's closure check; the orchestrator checks `git diff --stat origin/main..main` before the push.' Commit 17265f1 moved the closure check to task 2.21 in Phase 2b, so the sentence names a task that left Phase 2c. The origin/main..main check also lost its 'before each live run' timing, and the job pushes by itself. Rationale: this text drives the launch of the two live runs. Fix: write two clean sentences, name task 2.21, and keep the check before each run.",
+    "F2 [Nit] review-c: The three Phase 2c role logs repeat the F4 nit of the Part B review at 0895423 (open in measure/tech-debt.md). Each log adds baseline_sha, role_base_sha and resulting_head to the template fields (red-d035112.log:47-49, red-ddc9afa.log:34-36, green-b5c0bba.log:6-8). Each resulting_head names the last commit before the log commit (afbac27~1 is d035112, 09540a3~1 is ddc9afa, 2f03e3c~1 is 6515f6e), and each value carries a bracket note after the sha. Plan task 2.20 asks for 'exactly the template fields' and for resulting_head in the same task, so the plan text disagrees with itself. Rationale: the role gate reads the markers only, and the earlier ruling kept this as a Nit. Fix: keep the values in the handoff field, as Phase 1 did.",
+    "F3 [Nit] review-c: harness/schedule-tests/daily-publish-notice.test.ts:27 keeps the label 'D18 monthly guard 100'. The label leads the failure messages of N14 and N15 (lines 426-439). The monthly stop is now above 80. Rationale: the label is message text only and no assertion depends on it. Fix: rename the label.",
+    "F4 [Nit] review-c: FR-24 U1 asks Green to move fixture dates to 2026-12-18 or later (spec.md:2776-2780). Green added the seam BENCH_DAILY_GO_FREEZE_END (harness/cron-daily.sh:17 and :44) and set it to 1970-01-01 in the schedule test helpers. The spec names no such seam. Plan tasks 2.19 and 2.20 record the choice, and f9e0e87 reverts the date move 3a4a175. The systemd service sets no such variable (harness/systemd/lending-desk-daily.service). No assertion is weakened. Rationale: a deviation from the spec text that the plan records. Review A or B owns the spec ruling.",
+    "F5 [Nit] review-c: Two Green logs hold failing runs. green-p2c-standing-routine-final.log shows 7 failed and exit 1, and green-p2c-u1-red-rerun.log shows the same. The R-U1 rows fail there with a freeze line count of 0 and R-U1-31 reports 0 date hits, so they are Red controls from before the guard. The name 'final' misleads. Plan task 2.20 cites neither log. The passing runs are green-p2c-standing-routine.log and green-p2c-seam-standing-routine.log (76 passed, exit 0). Rationale: a log name that gives a wrong state. Fix: rename the file or note it in the plan.",
+    "F6 [Nit] review-c: harness/cron-daily.sh:522-549 and :697-707 still compute a Wednesday and Sunday due count (run_day_of and due_count) and print it in the DAILY CATCHUP line. The code predates the track (f5d1f74b, 2026-11-15), and the timer is nightly. The README and the routine text make no claim about the due count. Rationale: a legacy calendar remains beside the nightly timer. This item is outside the listed findings."
+  ],
+  "evidence": [
+    "Provenance: git rev-parse HEAD reports 17265f1deead486d2678777712fc504a9a5ff26b before and after the audit. git status shows only the pre-existing untracked paths .opencode/, harness/harness/ and harness/wt.txt. No product, test, plan or registry file was edited and no commit was made. All 22 commits of f2f0f16..17265f1 exist, and git branch --contains shows main for each sha named in plan tasks 2.17 to 2.20.",
+    "Contract applicability: applicable. The phase diff changes the job (harness/cron-daily.sh), the exporter (harness/export-evidence.py), README.md, the evidence file and the gate tests.",
+    "C-F1 fixed: README.md:304 holds `OnCalendar=*-*-* 01:00:00` and `Persistent=false`. The timer file harness/systemd/lending-desk-daily.timer:5-6 holds the same values, and harness/cron-daily.sh:9 says the timer runs every night. grep finds no Wed,Sun text in README.md, harness/standing-routine.md, harness/cron-daily.sh or harness/systemd. The only live hits sit in measure/archive and in the spec.md:2945 negative rule. Both unit files named at README.md:305-307 exist.",
+    "C-F2 and A-F3 fixed: README.md:314 says 'It stops batches above 80 percent on either window.' harness/standing-routine.md:26 says 'Stop batches above 80 percent on either the Go weekly or monthly window.' harness/cron-daily.sh:883 stops the weekly window at n > 80 and :924 stops the monthly window at n > 80. No other usedPercent reader exists in harness outside tests. No text claims the old monthly 100 stop (grep outside measure/archive and measure/runs). Ten U3 rows R-U3-1 to R-U3-10 pass in my standing-routine run.",
+    "C-F3 fixed: README.md:314 says 'The daily job guard starts no new Go batch run until 2026-12-18.' The guard exists. harness/cron-daily.sh:44 sets GO_FREEZE_END with the default 2026-12-18. Lines 972-976 set GO_FROZEN and print the freeze line. Line 1019 ends a frozen dry run. Lines 1098-1101 break the live track loop. Line 1102 is the only live $BATCH call. R-U1-1 to R-U1-31 pass.",
+    "A-F6 fixed: a python3 -I comparison of README.md line 316 against f526b8a:README.md line 315 returns equal strings, and the text occurs once. The paragraph sits in the Daily model schedule section (README.md:300-322).",
+    "FR-24 U4 claim table (spec.md:2939-2943) against the files: README.md:304 holds the nightly fragment, README.md:314 holds both the freeze fragment and the 80 percent fragment, README.md:316 holds the price-copy paragraph, and harness/standing-routine.md:26 holds the routine fragment. Rows R-U4-1 to R-U4-5 of harness/tests/meta/standing-routine.test.ts:936-940 carry the same five fragments, and R-U4-6 at line 941 pins the absence of OnCalendar=Wed,Sun.",
+    "Gate membership: harness/package.json:10 runs vitest run tests/meta with two excludes only (tests/meta/runtime-isolation*.ts and tests/meta/run-executor-provenance.test.ts). git diff f2f0f16..17265f1 -- harness/package.json harness/vitest.config.ts is empty, so the frozen exclude list did not grow (A7). standing-routine.test.ts and evidence-file.test.ts sit in tests/meta. green-p2c-meta-logic.log and green-p2c-meta-logic-change.log each name R-U rows on 181 lines and EV-185 or EV-186 on 9 lines, and each reports files=64 tests=1456 failed=1 known_red=3 new_red=0.",
+    "Schedule expectation changes (git diff f2f0f16..17265f1 in daily-publish-notice and daily-schedule): only N14, 6.5.32 and 6.5.37 change their expectations, with their names. N15, 6.5.31 and 12.19 keep their expectations. The other changed lines are the freeze seam and date lines. This matches FR-24 U3 (spec.md:2917-2920).",
+    "Plan evidence: every one of the 69 [x] tasks of plan.md holds a backticked 7-character sha on its first line (python3 -I check). Task 2.17 and 2.18 carry 3c8b330, task 2.19 carries 2081e8c a16d1f7 97ed437 cd65bb5 787a888 85fcf33 57c0fef, and task 2.20 carries cc09f62. The full shas named in the task 2.19 detail lines (85fcf33, f348f93, 4d67715, 3a4a175, f9e0e87) match git rev-parse. No [~] task exists. Phase 2c holds no open task. Task 2.21 sits first in Phase 2b at plan.md:2391 and is [ ].",
+    "Role logs: red-d035112.log, red-ddc9afa.log and green-b5c0bba.log each hold one MEASURE_AGENT_RESULT line and one END_MEASURE_AGENT_RESULT line (red-d035112.log:42 and :56, red-ddc9afa.log:29 and :43, green-b5c0bba.log:1 and :15). Each holds the ten template fields in order. Each resulting_head equals the last commit before the log commit. The three extra fields are F2.",
+    "Revision 10 facts (python3 -I on docs/assets/data/evidence.json): revision 10, 248 rows, 77 requests (39 scheduled on 2026-12-09, 38 skipped with 'no batch path for this provider'), bench_commit 57c0fef71186796d712f312fb5f7913400e2998a. The role totals match plan.md:2339-2341 for all six roles (acceptance 40/13/13/0/0/0/3/24/26, build 60/33/1/0/0/0/39/20/42, record 29/5/2/0/0/0/3/24/5, review 50/33/23/1/0/1/6/16/37, strategy 28/4/2/0/0/1/1/24/4, tests 41/22/3/0/0/0/19/19/22). Three uncounted review rows hold max twice and thinking once. green-p2c-export.log lists 1 added, 0 removed and 10 changed rows, and the ten names match plan.md:2328-2334. The Phase 1f heading (plan.md:881) and the Phase 1b sentence (plan.md:1986) name tests-repeats revision 11.",
+    "Gate claims against logs: green-p2c-project-checks.log reports files=28 tests=495 failed=34 known_red=34 new_red=0. green-p2c-schedule-full.log reports 24 files, 305 tests, 18 failed, and the baseline compare reports known_red=18 new_red=0. The 18 keys named in plan task 2.20 add up to 18. green-p2c-project-lint.log holds EXIT_CODE=0, so the F5 nit of the earlier review is fixed.",
+    "Registry: measure/tracks.md:16 holds bench_evidence_20261207 with status in progress and no phase note. measure/tracks.md did not change in f2f0f16..17265f1. A6 and A14 give no hit. The plan holds two [b] tasks (2.8 and 3.4), so the track is not a closeout candidate (A12).",
+    "Anti-pattern sweep for the changed files: A1 and A8 are retired. A2 does not apply. A3 gives no hit because R-U1 compares exact output lines. A4 gives no hit because the U3 no-stop rows demand four batch calls and Red logs show 13 and 2 failing rows first. A5 gives no hit in the phase text, and the one older regex hit at plan.md:1518 lies outside the phase diff. A6, A7, A9, A11, A13 and A14 give no hit. A10 does not apply. A12 gives no hit.",
+    "Earlier Review C findings at 0895423: F1 fixed, F2 fixed, F3 fixed, F5 fixed, and F4 repeats as F2 of this run. The brief carried no CONTEST item, so no finding is withdrawn."
+  ],
+  "commands": [
+    "git rev-parse HEAD (17265f1deead486d2678777712fc504a9a5ff26b, before and after)",
+    "git status --short (untracked .opencode/, harness/harness/, harness/wt.txt only)",
+    "git log f2f0f16..17265f1 --oneline (22 commits) with git branch --contains per plan sha (main)",
+    "git diff f2f0f16..17265f1 -- README.md harness/cron-daily.sh harness/export-evidence.py harness/package.json harness/schedule-tests",
+    "git show f526b8a:README.md with python3 -I string comparison of the go-pricing paragraph (equal)",
+    "python3 -I checks of plan.md markers and shas (69 [x] tasks, all with a sha) and of docs/assets/data/evidence.json (revision 10, 248 rows, 77 requests, role totals)",
+    "grep and rg for OnCalendar, Wed,Sun, 80 percent, 100 percent, usedPercent, GO_FREEZE_END, GO_FROZEN and $BATCH in README.md, harness and measure",
+    "TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && BENCH_META=1 npx vitest run tests/meta/standing-routine.test.ts --maxWorkers=1\" (76 passed; exit 0)",
+    "TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && BENCH_META=1 npx vitest run tests/meta/evidence-file.test.ts --maxWorkers=1\" (144 passed; exit 0)",
+    "TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && BENCH_META=1 npx vitest run schedule-tests/daily-catchup.test.ts --maxWorkers=1\" (21 passed; exit 0)"
+  ],
+  "changed_files": [
+    "measure/runs/bench_evidence_20261207/review-c-p2c-17265f1.json",
+    "measure/runs/bench_evidence_20261207/review-c-p2c-17265f1.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "claude-agent/sonnet#xhigh",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 5,
+      "evidence": "harness/cron-daily.sh:883 and :924 stop both windows above 80, the guard at :1098-1101 holds the freeze, and R-U1 to R-U4 pass (76 passed, exit 0)."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 4,
+      "evidence": "Red logs show 13 standing-routine rows and EV-185 and EV-186 failing first, but R-U4-4 and R-U4-5 pass as pins and R-U4 checks substrings only."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 4,
+      "evidence": "git diff f2f0f16..17265f1 -- harness/package.json is empty, but the BENCH_DAILY_GO_FREEZE_END seam at harness/cron-daily.sh:44 is not in FR-24."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 5,
+      "evidence": "Every plan gate claim matches a log count, green-p2c-project-lint.log holds EXIT_CODE=0, and the revision 10 totals match evidence.json by python3 -I."
+    }
+  ]
+}

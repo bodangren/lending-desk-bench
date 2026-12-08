@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "role": "review-a",
+  "track": "bench_evidence_20261207",
+  "phase": "Phase 2c: Part B fix round (findings at 0895423)",
+  "baseline_sha": "f2f0f16240b36d173d7d6dc6b727ecd784f88015",
+  "role_base_sha": "17265f1deead486d2678777712fc504a9a5ff26b",
+  "audited_head_sha": "17265f1deead486d2678777712fc504a9a5ff26b",
+  "route": "claude-agent/opus#high",
+  "status": "pass",
+  "summary": "Review A closure check passes at 17265f1. F1 is fixed: harness/cron-daily.sh:44 holds GO_FREEZE_END with an FR-10 comment, the guard after the pick at :972-976 prints the freeze line, the batch loop at :1098-1101 takes the guard-stop path, and the dry path at :1019-1023 exits 0 with planned=0. F2 is fixed: apply_left_catalog_effect at harness/export-evidence.py:1422 marks only counted rows of routed Go bases absent from a successfully read non-empty catalog, and a scratch probe matched every U2 table state. F3 is fixed: guard_read stops the monthly window above 80 at harness/cron-daily.sh:924. The seam BENCH_DAILY_GO_FREEZE_END is set only in schedule-test helpers, and a live run sees the freeze. Revision 10 is true, keeps the identity of each common row, and shows no leak. Both gate files pass, 76 and 144.",
+  "blocking_findings": [],
+  "nonblocking_findings": [],
+  "evidence": [
+    "F1 closed: harness/cron-daily.sh:43-44 holds the FR-10 comment and GO_FREEZE_END=\"${BENCH_DAILY_GO_FREEZE_END:-2026-12-18}\"; the date 2026-12-18 appears once as the constant.",
+    "F1 closed: harness/cron-daily.sh:972-976 sets GO_FROZEN after the pick and prints 'DAILY GO FROZEN until $GO_FREEZE_END'; no pick exits through no_model_end at :952-954 before that line, so the no-pick path is unchanged.",
+    "F1 closed: harness/cron-daily.sh:1098-1101 breaks before the first BENCH_TRACK batch with GUARD_STOP 'frozen until 2026-12-18'; :1201-1202 turns it into SKIP_REASON, and the watch block at :1222 and the exporter at :1271 still run, then the job exits 3.",
+    "F1 closed: harness/cron-daily.sh:1019-1023 prints 'DAILY DRY-RUN planned=0' and exits 0 for a frozen dry run before any batch dry run, watch, export or publication.",
+    "F1 closed: R-U1-1 to R-U1-30 loop the FR-24 U1 table (dates 2026-12-07, 2026-12-17, 2026-12-18, 2026-12-19, 2027-01-01 by live, list, dry, picked yes/no) and pass in the standing-routine gate run; R-U1-31 checks the constant and the FR-10 comment.",
+    "Seam: git grep BENCH_DAILY_GO_FREEZE_END at 17265f1 matches harness/cron-daily.sh:17 and :44 and 15 schedule-test helper lines only, each set to 1970-01-01; harness/tests/meta/standing-routine.test.ts, harness/systemd/lending-desk-daily.service, the installed user unit and its hold.conf drop-in, harness/env.sh, harness/opencode-host.sh and harness/toolchain.sh do not set it, so a live run on 2026-12-08 is frozen.",
+    "Schedule-test diff f2f0f16..17265f1 -- harness/schedule-tests: ten files add only the seam line; daily-publish-notice.test.ts N14 and daily-schedule.test.ts 6.5.32 and 6.5.37 change only the U3 continuation expectations to a stop above 80 with the exact skip line and no batch; N15, 6.5.31, 6.5.38 and 12.19 are not changed. No guard assertion is weakened.",
+    "Green did not change the Red test files: git log f2f0f16..17265f1 on standing-routine.test.ts and evidence-file.test.ts lists only Red commits 996448c and 3c8b330.",
+    "F2 closed: harness/export-evidence.py:1422-1439 apply_left_catalog_effect runs at :2317 after apply_stored_identity and before coverage rows; it returns on a None or empty catalog and touches only rows with counted true.",
+    "F2 closed: a python3 -I scratch probe on a copy under /tmp/rva-p2c gave: lists -> no change; omits -> only the counted Go row became counted false with reason 'model left the public catalog', canonical_id, family and score kept; uncounted and 'no evidence' Go rows kept their own reasons; prefixed catalog id -> no change; empty list -> no change; unnamed missing catalog -> no change; unparseable, renamed envelope and named absent path -> Fail (exit 2); claude-agent, local and ark routes -> never marked; a route with a note suffix is matched by its base.",
+    "F2 closed: EV-185 and EV-186 loop the U2 applicability and effect tables and pass in the evidence-file gate run.",
+    "F3 closed: harness/cron-daily.sh:924 compares the monthly value with n > 80 and prints 'above-80'; R-U3-1 to R-U3-10 pass for weekly and monthly 79, 80, 80.5, 99 and 100; harness/standing-routine.md:26 and README.md:314 state the 80 percent stop on both windows.",
+    "Live file: docs/assets/data/evidence.json at 17265f1 equals the b5c0bba blob; schema bench-evidence/1, revision 10 after revision 9, bench_commit 57c0fef71186796d712f312fb5f7913400e2998a, 248 rows, 77 requests, 0 ratings.",
+    "Live file: every row holds model.canonical_id and model.family keys; no common row changed identity from revision 9; one row was added (opus review real_work medium) and 10 rows changed, as green-b5c0bba.log reports; no counted flag flipped and no row carries the left-model reason, because the live catalog lists all five routed Go bases.",
+    "Live file: a case-insensitive grep for /home/, /tmp/, sk- keys, e-mail domains, Bearer, api_key and daniebo in docs/assets/data/evidence.json found no match.",
+    "Late-finding stop rule: this closure check raises no new finding.",
+    "Observation, not a finding: Green used the BENCH_DAILY_GO_FREEZE_END seam in place of moving fixture dates; the orchestrator brief names the seam, and the seam leaves each batch assertion at full strength."
+  ],
+  "commands": [
+    "git rev-parse HEAD -> 17265f1deead486d2678777712fc504a9a5ff26b",
+    "git log --oneline f2f0f16..17265f1 -> 23 commits, Red 996448c and 3c8b330, Green code 2081e8c a16d1f7 97ed437 cd65bb5 57c0fef 787a888 85fcf33 f348f93 4d67715, data b5c0bba",
+    "git diff f2f0f16..17265f1 -- harness/cron-daily.sh harness/export-evidence.py README.md -> U1 guard, U2 function, U3 comparison, U4 text only",
+    "git diff f2f0f16..17265f1 -- harness/schedule-tests -> seam lines plus N14, 6.5.32 and 6.5.37 expectations",
+    "git grep -n BENCH_DAILY_GO_FREEZE_END 17265f1 -- . ':!measure/runs' -> cron-daily.sh and schedule-test helpers only",
+    "TMPDIR=/tmp/pg-green heavy-run.sh -c \"cd harness && set -o pipefail && BENCH_META=1 npx vitest run tests/meta/standing-routine.test.ts --maxWorkers=1\" -> 1 file, 76 passed (76)",
+    "TMPDIR=/tmp/pg-green heavy-run.sh -c \"cd harness && set -o pipefail && BENCH_META=1 npx vitest run tests/meta/evidence-file.test.ts --maxWorkers=1\" -> 1 file, 144 passed (144)",
+    "python3 -I -c scratch probe of apply_left_catalog_effect and load_catalog on a copy under /tmp/rva-p2c -> results as listed in evidence",
+    "python3 -I -c comparison of git show b5c0bba^ and 17265f1 docs/assets/data/evidence.json -> revision 9 to 10, 1 added, 10 changed, 0 identity changes",
+    "grep -n 'Tests ' measure/runs/bench_evidence_20261207/green-p2c-daily-schedule.log -> 3 failed (6.4.2, 6.4.11, 6.4.14, known baseline), 115 passed"
+  ],
+  "changed_files": [
+    "README.md",
+    "docs/assets/data/evidence.json",
+    "harness/cron-daily.sh",
+    "harness/export-evidence.py",
+    "harness/schedule-tests/daily-catchup.test.ts",
+    "harness/schedule-tests/daily-pick-retest.test.ts",
+    "harness/schedule-tests/daily-publish-label.test.ts",
+    "harness/schedule-tests/daily-publish-notice.test.ts",
+    "harness/schedule-tests/daily-schedule-green.test.ts",
+    "harness/schedule-tests/daily-schedule.test.ts",
+    "harness/schedule-tests/daily-selfcheck-default.test.ts",
+    "harness/schedule-tests/daily-served-retry.test.ts",
+    "harness/schedule-tests/daily-unit-gate.test.ts",
+    "harness/schedule-tests/notice-seam-guard.test.ts",
+    "harness/tests/meta/evidence-file.test.ts",
+    "harness/tests/meta/standing-routine.test.ts",
+    "measure/tracks/bench_evidence_20261207/plan.md",
+    "measure/runs/bench_evidence_20261207/green-p2c-*.log",
+    "measure/runs/bench_evidence_20261207/red-*.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 5,
+      "evidence": "harness/cron-daily.sh:972-976 and :1098-1101 freeze picked batches before 2026-12-18, harness/export-evidence.py:1422 matches every U2 state in the /tmp scratch probe, and :924 stops monthly above 80."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 5,
+      "evidence": "R-U1-1 to R-U1-30, R-U3-1 to R-U3-10 and EV-185 to EV-186 loop the FR-24 tables and pass (76 and 144) with the freeze seam unset in standing-routine.test.ts."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 5,
+      "evidence": "git diff f2f0f16..17265f1 changes only the U1 to U4 lines, the seam lines in schedule-test helpers, the three U3 expectations and revision 10."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 5,
+      "evidence": "green-b5c0bba.log lists the revision 10 row changes, and the python3 -I comparison of b5c0bba^ and 17265f1 gives the same 1 added and 10 changed rows."
+    }
+  ]
+}

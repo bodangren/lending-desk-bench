@@ -1,0 +1,65 @@
+Review C closure check, task 2.21. Audited HEAD 17265f1deead486d2678777712fc504a9a5ff26b.
+Phase baseline f2f0f16240b36d173d7d6dc6b727ecd784f88015. Route claude-agent/sonnet#xhigh.
+Scope: the Review C findings at 0895423 and the phase wiring and records.
+
+Result: pass. No finding blocks. Six nits go to tech debt.
+
+Listed findings:
+- C-F1 fixed. README.md:304 holds OnCalendar=*-*-* 01:00:00 and Persistent=false. The timer
+  harness/systemd/lending-desk-daily.timer:5-6 holds the same values. No Wed,Sun text remains in
+  README.md, harness/standing-routine.md or harness/cron-daily.sh.
+- C-F2 and A-F3 fixed. README.md:314, harness/standing-routine.md:26 and the guard_read code at
+  harness/cron-daily.sh:883 (weekly) and :924 (monthly) all use the 80 percent stop. No other
+  usedPercent reader exists. No text claims the old monthly 100 stop.
+- C-F3 fixed. README.md:314 attributes the freeze to the job guard. The guard exists at
+  harness/cron-daily.sh:44, :972-976, :1019 and :1098-1101. Line 1102 is the only live batch call.
+- A-F6 fixed. README.md:316 equals f526b8a:README.md line 315 byte for byte (python3 -I). It occurs
+  once, in the Daily model schedule section.
+- U4 claim table (spec.md:2939-2943): all five fragments are present. Rows R-U4-1 to R-U4-6 of
+  harness/tests/meta/standing-routine.test.ts:936-941 carry them.
+- Earlier nit F5 (empty lint log) is fixed: green-p2c-project-lint.log holds EXIT_CODE=0.
+
+Wiring and records:
+- harness/package.json:10 runs vitest run tests/meta with two excludes. The file did not change.
+  The R-U rows and EV-185 and EV-186 sit in tests/meta and appear in both G-META logs
+  (files=64 tests=1456 failed=1 known_red=3 new_red=0).
+- Only N14, 6.5.32 and 6.5.37 change their expectations. N15, 6.5.31 and 12.19 keep theirs.
+- Plan: 69 [x] tasks, each with a backticked 7-character sha on its first line. Tasks 2.17 to 2.20
+  carry shas that sit on main. Task 2.21 is first in Phase 2b and is [ ]. Phase 2c has no open task.
+- Role logs red-d035112.log, red-ddc9afa.log and green-b5c0bba.log hold both marker lines and the
+  ten template fields. Each resulting_head equals the last commit before the log commit.
+- Revision 10 facts match docs/assets/data/evidence.json: 248 rows, 77 requests (39 scheduled,
+  38 skipped), six role totals, three out-of-set effort rows, bench_commit 57c0fef.
+- measure/tracks.md:16 stays true (A6, A14, A12 give no hit).
+
+Nits (tech debt, per the late-finding stop rule):
+- F1 plan.md:2147-2150 task 2.8 holds a broken sentence and names Phase 2c's closure check, which
+  is now task 2.21 in Phase 2b.
+- F2 the three role logs add baseline_sha, role_base_sha and resulting_head (repeat of F4 at
+  0895423; plan task 2.20 conflicts with itself on this point).
+- F3 daily-publish-notice.test.ts:27 keeps the label D18 monthly guard 100.
+- F4 Green used the seam BENCH_DAILY_GO_FREEZE_END in place of the fixture date moves of FR-24 U1.
+- F5 green-p2c-standing-routine-final.log holds a failing Red control run (7 failed, exit 1).
+- F6 harness/cron-daily.sh:522-549 keeps a Wednesday and Sunday due count from before the track.
+
+Commands:
+- git rev-parse HEAD, git status --short, git log f2f0f16..17265f1 --oneline, git branch --contains.
+- git diff and git show reads of README.md, harness/cron-daily.sh, harness/export-evidence.py,
+  harness/package.json and harness/schedule-tests.
+- python3 -I checks of the README paragraph, plan.md markers and shas, and evidence.json.
+- Three heavy-run.sh gate commands, one file each, each run once:
+  standing-routine 76 passed, evidence-file 144 passed, schedule-tests/daily-catchup 21 passed.
+  All exited 0.
+
+MEASURE_AGENT_RESULT
+role: review-c
+status: complete
+track: bench_evidence_20261207
+phase: Phase 2c: Part B fix round (findings at 0895423)
+commits: none
+tests_run: TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && BENCH_META=1 npx vitest run tests/meta/standing-routine.test.ts --maxWorkers=1"; exit 0; 76 passed; TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && BENCH_META=1 npx vitest run tests/meta/evidence-file.test.ts --maxWorkers=1"; exit 0; 144 passed; TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && BENCH_META=1 npx vitest run schedule-tests/daily-catchup.test.ts --maxWorkers=1"; exit 0; 21 passed
+files_changed: measure/runs/bench_evidence_20261207/review-c-p2c-17265f1.json; measure/runs/bench_evidence_20261207/review-c-p2c-17265f1.log
+plan_updates: none
+known_failures: none. The three gate commands above exit 0. The six nits are text and record items, not test failures.
+handoff: Nothing blocks, so the status is pass. All four Review C findings at 0895423 are fixed and the phase wiring and records are true. Send the six nits F1 to F6 of review-c-p2c-17265f1.json to measure/tech-debt.md. F1 needs a fix of plan.md task 2.8 before the live runs: the sentence at plan.md:2147-2150 is broken and names Phase 2c's closure check, which is now task 2.21. F2 repeats the open F4 nit: the three role logs hold baseline_sha, role_base_sha and resulting_head beyond the template, so read the brief rule on template fields as you choose. No live routine ran. Facts changed: none.
+END_MEASURE_AGENT_RESULT

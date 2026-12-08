@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "role": "review-b",
+  "track": "bench_evidence_20261207",
+  "phase": "Phase 2c: Part B fix round (findings at 0895423)",
+  "baseline_sha": "f2f0f16240b36d173d7d6dc6b727ecd784f88015",
+  "audited_head_sha": "17265f1deead486d2678777712fc504a9a5ff26b",
+  "route": "claude-agent/sonnet#xhigh",
+  "status": "pass",
+  "summary": "No blocking finding at HEAD 17265f1 (current, equal to role_base_sha). (1) Freeze seam: a live run cannot start a Go batch before 2026-12-18 without a deliberate operator env var. GO_FROZEN depends only on DAY and GO_FREEZE_END (cron-daily.sh:44, :973). Both batch call sites sit after the check (:1019 before :1026, :1098 before :1102). The installed nightly unit sets only PATH, its drop-in sets only ExecCondition, and cron-daily.sh never reads .env.local. The compare is a string compare in [[ ]]: no eval, no arithmetic, injection probes ran no code, six locales agree. (2) Exporter left-model rule: 21 hostile or malformed catalog probes gave exit 0 or a clean exit 1 or 2 with no traceback and no write outside --out. An empty list, an unreadable file and an all-invalid-entry list mark nothing. (3) The publication path is unchanged: no PUBLISH_ALLOW hunk in the diff, b5c0bba changes one file, evidence.json holds no path, secret or note text, leak-check exit 0. (4) origin/main..main holds 46 commits and 98 files, and the live push sends only the one worktree commit. Both gates pass: standing-routine 76 of 76, evidence-file 144 of 144. Three Nits only. A2 is not applicable. A6 is clean.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "F1 [Nit] review-b: export-evidence.py:1422-1440 marks every counted Go row when a non-empty catalog omits every routed Go base. Probe case 12 (one unrelated entry) moved 55 of 68 counted rows to uncounted; the 13 non-Go rows stayed. This follows spec.md:2782-2819 (U2, an orchestrator default the PM may reverse), and rows return when the catalog lists the base again. The live job already stops on a catalog with no chat model (cron-daily.sh:747-755, daily-pick.ts:387). A size or ratio floor is a hardening idea, not a rule break.",
+    "F2 [Nit] review-b: cron-daily.sh:44 honors BENCH_DAILY_GO_FREEZE_END in a live run with no validation and no live-run lock. A value below the day date turns the freeze off. An unparseable value such as 'abc' over-freezes, which is the safe side. Only an operator action can set it: the unit, the drop-in and the repo .env.local hold no such variable. The systemd user manager environment could not be read (/proc/<pid>/environ permission denied), so that one source is unchecked. A hardening idea is to ignore the seam when the cgroup file names lending-desk-daily.service, as BENCH_DAILY_NOTIFY_LIVE does.",
+    "F3 [Nit] review-b: export-evidence.py:2406-2408 returns exit 1 with 'internal error: Stack overflow' for a catalog nested 100000 deep (probe case 15). Spec.md:2794 says an unparseable catalog exits 2. Nothing is written, no traceback shows, and the job maps exit 1 and exit 2 to the same stop (cron-daily.sh:1288-1291). The live path fails earlier in node on such input (cron-daily.sh:1243-1252), so this is a code-clarity gap only."
+  ],
+  "evidence": [
+    "Head check: git rev-parse HEAD = 17265f1deead486d2678777712fc504a9a5ff26b = audited_head_sha = role_base_sha. git status shows only the untracked .opencode/, harness/harness/ and harness/wt.txt. No CONTEST item exists for review-b: the 0895423 review passed, and this is the first closure round of Phase 2c.",
+    "Scope read: git diff --stat 0895423..17265f1 -- harness README.md docs/assets/data/evidence.json = 16 files, 712 insertions, 135 deletions. Production code is cron-daily.sh (24 lines) and export-evidence.py (21 lines). The rest is README, evidence.json and tests.",
+    "(1) Freeze trace: DAY comes from BENCH_DAILY_DATE or date -u +%F (cron-daily.sh:42). GO_FREEZE_END defaults to 2026-12-18 (:44). GO_FROZEN is set each loop pass from those two values only (:972-976). No catalog, served-list or pick value enters it. The dry-run path returns at :1019-1023 before the batch dry runs (:1026). The live loop breaks at :1098-1101 before the batch call (:1102). grep finds no other $BATCH call site.",
+    "(1) Live environment: harness/systemd/lending-desk-daily.service sets Environment=PATH only. The installed copy in ~/.config/systemd/user is identical, the timer is enabled and fires nightly, and its drop-in hold.conf sets only ExecCondition. cron-daily.sh sources opencode-host.sh and toolchain.sh and never sources env.sh, so .env.local is not read; its key names hold no BENCH_DAILY_ or BENCH_WATCH_ key (values not printed).",
+    "(1) Date compare: [[ DAY < GO_FREEZE_END ]] is a string compare. Probe with five hostile values (command substitution in an array index, command substitution, backtick, semicolon plus touch, quote plus semicolon): the freeze line printed the text, no marker file appeared, and the node argv kept the text as one string. Probe of nine ISO dates under C, C.utf8, en_US, en_GB, en_DK and en_IN gave zero mismatches against the expected order. Malformed BENCH_DAILY_DATE forms that compare as unfrozen (2026-12-9, 2026-1-5, 2026-13-01, Dec 17 2026) are all rejected by the week check at cron-daily.sh:160-171 with exit 2 before any batch. Forms that pass that check and start with + or - compare as frozen.",
+    "(2) Exporter hostile-catalog probe (21 cases, scratch HOME and scratch --out under /tmp/opencode/revb2, repo read only): no catalog flag, full catalog (bare and prefixed ids), empty data list, zero-byte file, not JSON, renamed envelope, top-level list, data as object, top-level null, all-invalid entries, ids with ../, /, control bytes, a lone surrogate, shell text and a 1 MB id, 200000 entries, nesting 900 deep, wrong field types, hostile canonical_id and family, NaN values, a directory path, and a missing named path. Results: no catalog, full, empty list, all-invalid entries, hostile ids, 200k entries and NaN gave exit 0 with 0 rows marked and 68 counted. Zero-byte, not JSON, renamed, list, object, null, directory and missing named path gave exit 2 with a one-line message and no output file. Nesting 100000 deep gave exit 1 with 'internal error' and no output file. No run printed a traceback. The out folder held only evidence.json each time, no stray file appeared in any case folder, and the injection marker files were absent.",
+    "(2) Mass-mark: only a non-empty catalog that omits the routed Go bases marks rows (case 12: 55 marked, 13 non-Go kept). Spec.md:2782-2819 prescribes this. See F1. A catalog read has no path to a file write: the only write is --out through mkstemp in the --out folder and os.replace (export-evidence.py:2426-2430). The routed list comes from ~/.config/ra-quota/routes.json and not from the catalog. In apply_left_catalog_effect, split('/', 1)[1] runs only for a route whose provider is exactly opencode-go, so the index always exists (:1422-1440, route_provider :539-546).",
+    "(2) Empty or unreadable catalog marks nothing: 'if not catalog: return' (export-evidence.py:1424) covers an empty table and None. load_catalog (:643-661) skips non-dict entries and entries whose id is not a non-empty string, so an all-invalid list yields an empty table (probe case 11: 0 marked). An unreadable, renamed or empty file raises Fail and exits 2 before any row work. main() catches Exception and returns 1, so a decoder stack overflow is a clean exit (:2403-2408).",
+    "(3) Publication path unchanged: the diff 0895423..17265f1 holds no hunk in PUBLISH_ALLOW (cron-daily.sh:94-103); evidence.json stays one exact entry. git show --stat b5c0bba = 1 file changed (docs/assets/data/evidence.json). The push line is git push origin DOCS_SHA:main (cron-daily.sh:1412), a fast-forward of the single worktree commit.",
+    "(3) Evidence file: the tracked blob at 17265f1 equals the working copy (189408 bytes, revision 10, 248 rows, 77 requests). Regex scans for a home path, an absolute system path, secret words and token prefixes, an e-mail address, a URL, a control character and the leak keys new_lines, witness and operator gave 0 hits each. No route holds a ' (' note. The longest free-text field is 55 characters (tokens_note, a fixed phrase). No 'model left the public catalog' row exists in revision 10, which agrees with the Green log: the live catalog covers all five routed Go bases.",
+    "(3) Leak check, run once the way cron does (cron-daily.sh:466): npx tsx model-guide/leak-check.ts --private $HOME/.local/share/lending-desk-bench/model-guide --repo /tmp/opencode/revb2/scan, where the scan folder holds only docs/assets/data/evidence.json from git show 17265f1. Exit 0, no finding. A scan of the test diff for home paths, key words and token prefixes found nothing.",
+    "(4) Live push range: git diff --stat origin/main..main = 98 files changed, 39861 insertions, 189 deletions, in 46 commits (origin/main = 6d2b7a0, main = 17265f1; I ran no fetch, so origin/main is the last fetched value). Paths: 70 under measure/ (67 run logs and results, 2 under measure/tracks, measure/tech-debt.md). Outside measure/ are 28 files: README.md, docs/assets/data/evidence.json (the only docs/ file), harness/cron-daily.sh, daily-pick.ts, export-evidence.py, watch-catalog.py, standing-routine.md, 2 model-guide files, 10 schedule-tests, and 9 files under harness/tests. 77 files are added, 21 are modified. The live job does not push this range: it builds one commit in a detached worktree on origin/main from PUBLISH_PATHS and pushes DOCS_SHA:main. Only a manual git push of main would send all 46 commits.",
+    "Gates, one run each through heavy-run.sh: standing-routine.test.ts 76 passed, 0 failed (includes R-U1-1 to R-U1-31 freeze table, SR-W5 leak refusal, SR-W6 exact allow). evidence-file.test.ts 144 passed, 0 failed. The vitest report harness/results.json is git-ignored (harness/.gitignore:2); git status is unchanged after both runs.",
+    "Monthly stop: cron-daily.sh:921-935 now stops above 80 on the monthly window. It is stricter than the old at-or-above-100 rule. A non-finite value exits 88 and fails closed, and R-U3-1 to R-U3-10 pass.",
+    "A2 not applicable: no draft-to-published flip and no named subject. The publication gate is the exact allowlist plus the leak scan. A6 clean: measure/tracks.md:16 lists the track as 'in progress' and claims no resolved security state, and measure/tracks.md did not change in this range."
+  ],
+  "commands": [
+    "git rev-parse HEAD (17265f1); git status --short (untracked debris only)",
+    "git log --oneline 0895423..17265f1; git diff --stat 0895423..17265f1 -- harness README.md docs/assets/data/evidence.json; git diff 0895423..17265f1 -- harness/cron-daily.sh harness/export-evidence.py README.md",
+    "git show --stat b5c0bba (1 file: docs/assets/data/evidence.json)",
+    "cat harness/systemd/lending-desk-daily.service and .timer; cat and diff of the ~/.config/systemd/user copies and lending-desk-daily.service.d/hold.conf (ExecCondition only)",
+    "grep of key names only in .env.local (no value printed): no BENCH_DAILY_ or BENCH_WATCH_ key; grep shows cron-daily.sh never sources env.sh",
+    "python3 -I locale probe of the DAY compare under 6 locales x 9 dates: 0 mismatches",
+    "python3 -I injection probe of BENCH_DAILY_GO_FREEZE_END with 5 hostile values: no marker file",
+    "python3 -I plus node probe of 14 malformed BENCH_DAILY_DATE forms (week check against compare)",
+    "python3 -I 21-case hostile catalog probe of harness/export-evidence.py in /tmp/opencode/revb2 (scratch HOME, scratch --out): see evidence",
+    "python3 -I scan of the evidence.json blob at 17265f1 (paths, secrets, keys, e-mail, URL, control chars, string lengths)",
+    "cd harness && npx tsx model-guide/leak-check.ts --private $HOME/.local/share/lending-desk-bench/model-guide --repo /tmp/opencode/revb2/scan: exit 0",
+    "git diff --stat origin/main..main; git diff --name-status origin/main..main; git log --oneline origin/main..main (46 commits, 98 files)",
+    "TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && BENCH_META=1 npx vitest run tests/meta/standing-routine.test.ts --maxWorkers=1\": 76 passed, 0 failed",
+    "TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && BENCH_META=1 npx vitest run tests/meta/evidence-file.test.ts --maxWorkers=1\": 144 passed, 0 failed"
+  ],
+  "changed_files": [
+    "measure/runs/bench_evidence_20261207/review-b-p2c-17265f1.json",
+    "measure/runs/bench_evidence_20261207/review-b-p2c-17265f1.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 5,
+      "evidence": "cron-daily.sh:973 and :1098 stop every Go batch before 2026-12-18, and the 21-case hostile catalog probe of export-evidence.py gave no crash and no stray write."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 4,
+      "evidence": "standing-routine.test.ts R-U1-1 to R-U1-31 (76 of 76 pass) prove the freeze on a live-mode job copy, but no case sets BENCH_DAILY_GO_FREEZE_END to a hostile value."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 5,
+      "evidence": "git diff --stat 0895423..17265f1 -- harness README.md docs/assets/data/evidence.json shows 16 files, all in the FR-24 plan, and b5c0bba changes only evidence.json."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 5,
+      "evidence": "Each claim cites a file:line or a command result: leak-check exit 0, 76 and 144 test passes, the 21-case probe table, and git diff --stat origin/main..main."
+    }
+  ]
+}

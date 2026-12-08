@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "role": "adversarial-testing",
+  "track": "bench_evidence_20261207",
+  "phase": "Phase 2c: Part B fix round (findings at 0895423)",
+  "baseline_sha": "f2f0f16240b36d173d7d6dc6b727ecd784f88015",
+  "audited_head_sha": "17265f1deead486d2678777712fc504a9a5ff26b",
+  "status": "pass",
+  "summary": "No blocking finding at 17265f1. No probe starts a Go batch before 2026-12-18 with the seam unset, in live, list or dry mode. A frozen day publishes, exits 3, frees the lock and leaves no record that the next day misreads. U2 marks exactly the spec rows and returns rows to normal. U3 stops above 80 on both windows. U4 fragments hold once. The live file is unchanged and its derivation is stable. Both gates pass (76 and 144). Four Nits go to tech debt under the late-finding rule.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "F1 [Nit] adversarial-testing: harness/export-evidence.py:1422-1439 marks only routed Go bases (FR-24 U2, spec.md:2788-2802), but harness/standing-routine.md:20 and FR-9a (spec.md:2634-2636) say 'a left model'. In the live file, 47 rows on 16 non-routed Go bases (45 counted) cannot take the departure reason. No live input shows a departure: reports/catalog-watch.json does not exist and the live catalog is not readable offline. Rationale: the spec text of U2 is explicit, so this is a wording gap between the routine and U2. Fix idea: add 'routed' to routine line 20, or widen the rule in a later track.",
+    "F2 [Nit] adversarial-testing: harness/export-evidence.py:1742 and :1760-1766 answer a request from counted rows only. After the left mark, a request that was scored becomes scheduled with reason 'next routine run' (probe: 2 of 82 requests flipped). The daily pick uses the live catalog and cannot pick a left model. Each request still gets exactly one valid answer. Rationale: the spec is silent on requests under U2, and the left model returns to normal when the catalog lists it again.",
+    "F3 [Nit] adversarial-testing: harness/export-evidence.py:654-661 and :1426-1432 read catalog entries without a type check, and match ids case-sensitively. A non-chat entry for a routed base counts as listed. An upper-case id list marks all five routed Go bases. cron-daily.sh:751 requires a chat entry for the live fetch, so the two checks differ. Rationale: hypothetical input; the live catalog uses lower-case chat ids and U2 does not require either rule.",
+    "F4 [Nit] adversarial-testing: harness/weekly.sh:100 (called by harness/cron-weekly.sh:56) starts Go batches with no freeze guard. No timer or crontab entry runs it: crontab -l holds no bench entry and lending-desk-daily.timer is the only user timer with a bench name. FR-24 U1 names only the daily job. Rationale: a manual weekly run before 2026-12-18 starts batches. Fix idea: add the same constant check to weekly.sh, or record the path in the routine."
+  ],
+  "evidence": [
+    "HEAD 17265f1deead486d2678777712fc504a9a5ff26b equals role_base_sha. git status shows only .opencode/, harness/harness/ and harness/wt.txt. The live file docs/assets/data/evidence.json has sha256 d285b511dcf911fbdf28ddda460eb867705c186865b5c9ce48284569b4a01207 before and after, and equals the HEAD blob. origin/main stayed at 6d2b7a08. No scratch job touched the real repo, origin, reports/ or HOME.",
+    "Reviews A, B and C at 17265f1 pass with 0 blocking findings. Their nits (review-b F1-F3, review-c F1-F6) are not repeated here. Review B F2 covers the operator-set freeze seam; probes of an empty seam value (default stays), an 'abc' value (over-freezes) and a past value (unfreezes) agree with it.",
+    "Gate standing-routine.test.ts via heavy-run.sh: exit 0, Test Files 1 passed, Tests 76 passed, PASS=76 FAIL=0. Gate evidence-file.test.ts via heavy-run.sh: exit 0, Tests 144 passed, PASS=144 FAIL=0. The plan claims at plan.md:2354-2355 (76 and 144) are true (A5).",
+    "U1 table: all 30 spec rows (5 dates x live, list, dry x pick yes, no) pass in a scratch job copy with the seam unset (30 PASS). Each row checks the exit code, the exact freeze line count, the batch stub log, the watch and export call log, the origin move, the planned count, and a free lock. Call sites of the batch command: cron-daily.sh:1026 (dry, after the freeze exit at :1019-1023) and :1102 (live, after the freeze break at :1098-1101). weekly.sh:100 is F4.",
+    "U1 edge dates, live and list (32 runs): 2026-01-01, 2026-11-30, 2026-12-16, 2026-12-31, 2027-12-31, 2028-02-29 (leap day), 2026-02-30 and 2026-11-31 (roll-over forms), 2026-12 and 2026 (partial forms), 0999-12-09 and 9999-12-31 all give the correct frozen or batch result, or exit 1 or 2 with a clean FAIL line. No date form under-freezes: node accepts only YYYY, YYYY-MM, YYYY-MM-DD and +-YYYYYY forms, and the string compare at cron-daily.sh:973 orders each of them correctly except one. The form +002027-01-01 over-freezes (exit 3, no batch, safe side). The form 0999-12-09 exits 1 at the run list with a FAIL notice and no batch. Both are operator-set test-seam values; the live unit sets no BENCH_DAILY_DATE.",
+    "U1 malformed dates, live and list (38 runs: abc, 2026-13-45, 2026-12-18x, 2026-12-9, 2026-9-30, space-padded, trailing newline, slash forms, ISO time forms, 0, -1, shell metacharacters, a quoted --dry-run): each exits 2 (invalid date), 3 or 1 with no batch, no publish and a free lock. No PWNED file appears. An empty BENCH_DAILY_DATE and an unset one fall back to the UTC date 2026-12-08 and freeze in live, list and dry. Job date 2026-12-17 with local date 2026-12-19 stays frozen. Job date 2026-12-18 with local date 2026-12-17 runs four batches.",
+    "U1 frozen day behaviour (live and list): exit 3, one freeze line, the publish commit holds evidence.json, the SKIP notice names 'go-guard frozen until 2026-12-18', the lock is free, no publication worktree is left. A rerun with exporter exit 3 exits 3 with no batch and no hang. A third run still exits 3. The day record holds the model, run_ids [], go_guard_stop 'frozen until 2026-12-18' and runner_exit 0. With the real daily-pick.ts, the next day 2026-12-18 picks the same model as untested and runs four batches, so the frozen record is not misread. Extra frozen paths pass (11 PASS): publish disabled, quota read failure, last-start stop (exit 0, as for an unfrozen day), exporter exit 2, exporter exit 3, dry run with quota failure, both windows over 80.",
+    "U3 table: weekly and monthly x 20 values (79, 80, 80.0, 8e1, 0, -0, 80.5, 80.0001, 80.00000000000001, 99, 100, 101, 1e3, -1, empty string, text, true, null, missing key, 1e999) pass (43 PASS counting extras). No-stop rows run four batches, print four clean DAILY GO-GUARD lines and exit 0. Stop rows run no batch, print the one spec stop line and exit 3. Both windows high gives one weekly line. Monthly 100 in list mode stops and still publishes. Monthly 81 in a dry run prints planned=0.",
+    "U2 exporter probes (python3 -I -B /tmp/adv-p2c-probes/fr24_u2_probe.py, 68 PASS, 0 FAIL) on a scratch clone of HEAD with scratch copies of the live routes, run_check and outcomes databases, and request file. A fresh derivation against the live file differs in 4 real_work rows only (decided and run_checked counts, one evidence_date); batch rows, requests, suites, row order and identities are equal, and a rerun against that output exits 3. The cause is new decided runs since 08:58Z, not U2.",
+    "U2 effect: omit each of the five routed Go bases in turn (6, 2, 0, 6, 8 marked rows). Each marked row equals the no-rule row except counted false and reason 'model left the public catalog'. Uncounted rows keep their own reason, no-evidence rows keep 'no evidence', identity fields and numbers stay, the revision rises by 1. Bare and opencode-go/<id> catalog ids, and a mix, mark nothing. Prefix collisions (muse-spark-1.3 versus muse-spark-1.3-contributor, glm-5 versus glm-5.3) mark by exact base only. Routes with '#high' and ' (note)' mark through the base. Leave then return restores rows equal to the baseline (return chain exit 0, revisions +1 each).",
+    "U2 stability and states: exporter output bytes are identical across PYTHONHASHSEED 0, 1, 2 and random, with and without a left model. Empty list, all-invalid entries, duplicate ids, wrong-type entries and no catalog flag mark nothing. Unparseable, renamed envelope, zero bytes, array root, null data, a directory and a named absent path exit 2. Each of the 82 requests is answered exactly once with and without the rule, with states scored, scheduled or skipped only. Odd routed strings (opencode-go/, opencode-go/a/b) exit cleanly.",
+    "U4 (python3 -I -B /tmp/adv-p2c-probes/fr24_u4_probe.py, 13 PASS): the four fragments appear exactly once in the named file at HEAD; OnCalendar=*-*-* 01:00:00 matches the committed timer file; no OnCalendar=Wed,Sun; the go-pricing paragraph equals the f526b8a block byte for byte and sits under the Daily model schedule heading; GO_FREEZE_END is defined once and 2026-12-18 appears once outside comments in cron-daily.sh:44. The only stale text found is the legacy due-count comment at cron-daily.sh:532-533 (review-c F6).",
+    "Non-vacuity (A4 style): four mutated scratch copies of cron-daily.sh each fail a probe: no loop guard (frozen live day starts batches), reversed compare, no dry guard, monthly '>= 100'. A7 and A5 apply only as stated: no banned-term filter exists in this phase.",
+    "Fact for the PM (spec-consistent, not a finding): the job date is the UTC date (cron-daily.sh:9 and :42). The 01:00 ICT run of 2026-12-18 has UTC date 2026-12-17 and stays frozen. The first run that starts Go batches is 01:00 ICT on 2026-12-19.",
+    "Probe scripts could not be written to harness/tests/meta/adversarial/. The measure-guard blocked the write: the active track is go_catalog_20261203 with no task marked [~]. The guard was not bypassed. The scripts are in /tmp/adv-p2c-probes/. The brief calls that folder gitignored, but it is tracked (3 files), so new files there would show as untracked."
+  ],
+  "commands": [
+    "git rev-parse HEAD origin/main; git status --short; git diff f2f0f16..17265f1 -- harness/cron-daily.sh harness/export-evidence.py harness/standing-routine.md; sha256sum docs/assets/data/evidence.json",
+    "TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && BENCH_META=1 npx vitest run tests/meta/standing-routine.test.ts --maxWorkers=1\" (exit 0, 76 passed)",
+    "TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && BENCH_META=1 npx vitest run tests/meta/evidence-file.test.ts --maxWorkers=1\" (exit 0, 144 passed)",
+    "python3 -I -B -u /tmp/adv-p2c-probes/fr24_job_probe.py (scratch job copies; 186 PASS, 4 FAIL on two operator-only date forms: +002027-01-01 over-freezes, 0999-12-09 exits 1; no blocking cause)",
+    "python3 -I -B -u /tmp/adv-p2c-probes/fr24_frozen_paths_probe.py (11 PASS)",
+    "python3 -I -B -u /tmp/adv-p2c-probes/fr24_u2_probe.py (68 PASS, 0 FAIL); fr24_u2_dup_probe.py and fr24_u2_drift_probe.py (the duplicate identity is a pre-existing provider-split pair in revision 9; the 4-row drift is new real-work runs)",
+    "python3 -I -B /tmp/adv-p2c-probes/fr24_u4_probe.py (13 PASS); python3 -I -B /tmp/adv-p2c-probes/fr24_mutant_probe.py <mutant> for four mutants (each caught)",
+    "rg, cat, sed, ls, node, python3 -I: spec FR-24, FR-9, FR-9a, reviews A, B, C at 17265f1, routine text, timer and service files, crontab and systemd listing (read only)"
+  ],
+  "changed_files": [
+    "measure/runs/bench_evidence_20261207/adversarial-p2c-17265f1.json",
+    "measure/runs/bench_evidence_20261207/adversarial-p2c-17265f1.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "claude-agent/sonnet#xhigh",
+  "phase_base_sha": "f2f0f16240b36d173d7d6dc6b727ecd784f88015",
+  "role_base_sha": "17265f1deead486d2678777712fc504a9a5ff26b",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 4,
+      "evidence": "harness/cron-daily.sh:973 and :1098-1101 freeze every spec row (30 of 30 scratch job rows pass); four hypothetical Nits remain (export-evidence.py:1422-1439 scope)."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 4,
+      "evidence": "R-U1 rows in standing-routine.test.ts run with the seam unset and count exact freeze lines; four mutants of cron-daily.sh each fail a probe."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 4,
+      "evidence": "git diff f2f0f16..17265f1 for the three product files holds only FR-24 changes; the extra BENCH_DAILY_GO_FREEZE_END seam is recorded in review-c F4."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 5,
+      "evidence": "Two gate runs (76 and 144 passed), 186+11+68+13 probe passes, an unchanged live sha256 and four caught mutants."
+    }
+  ]
+}

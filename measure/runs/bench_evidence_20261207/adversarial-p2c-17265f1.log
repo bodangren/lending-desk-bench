@@ -1,0 +1,67 @@
+Adversarial closure check, task 2.21, HEAD 17265f1deead486d2678777712fc504a9a5ff26b, phase base f2f0f16240b36d173d7d6dc6b727ecd784f88015.
+Probe scripts: /tmp/adv-p2c-probes/ (the measure-guard blocked a write under harness/tests/meta/adversarial/; no bypass).
+
+== Gate standing-routine.test.ts (heavy-run.sh) ==
+=== Total: 76 checks (PASS=76, FAIL=0) ===
+ Test Files  1 passed (1)
+      Tests  76 passed (76)
+EXIT=0
+== Gate evidence-file.test.ts (heavy-run.sh) ==
+=== Total: 144 checks (PASS=144, FAIL=0) ===
+ Test Files  1 passed (1)
+      Tests  144 passed (144)
+EXIT=0
+
+== fr24_job_probe.py (U1 and U3, scratch job copies): PASS=186 FAIL=8 ==
+NOTE real UTC today for the empty-date probe: 2026-12-08
+FAIL U1 edge '+002027-01-01' (extended year form after) live: batch runs :: rc=3 batch=0 freeze=1 out=readable
+FAIL U1 edge '+002027-01-01' (extended year form after) list: batch runs :: rc=3 batch=0 freeze=1 out=readable
+FAIL U1 edge '0999-12-09' live: frozen day exits 3 and prints one freeze line :: rc=1 freeze=1
+FAIL U1 edge '0999-12-09' list: frozen day exits 3 and prints one freeze line :: rc=1 freeze=1
+NOTE U1 seam '1970-01-01' (past seam): batches started on 2026-12-17 = 4 (operator-set seam, known review B F2)
+NOTE U1 seam ' ' (space seam): batches started on 2026-12-17 = 4 (operator-set seam, known review B F2)
+NOTE U1 seam '0' (zero seam): batches started on 2026-12-17 = 4 (operator-set seam, known review B F2)
+NOTE U1 frozen live day notices: ['lending-desk-daily SKIP 2026-12-17 exit=3: go-guard frozen until 2026-12-18; publish=8d9b1ff range=e081354..8d9b1ff comm']
+NOTE U1 frozen list day notices: ['lending-desk-daily SKIP 2026-12-17 exit=3: go-guard frozen until 2026-12-18; publish=f55c215 range=0b84859..f55c215 comm']
+NOTE real pick on 2026-12-18 after a frozen 2026-12-17: ['DAILY_PICK date=2026-12-18 model=glm-5.2 reason=untested last_test=none candidates=1 eligible=1 untested=1']
+FAILED U1 edge '+002027-01-01' (extended year form after) live: batch runs :: rc=3 batch=0 freeze=1 out=readable
+FAILED U1 edge '+002027-01-01' (extended year form after) list: batch runs :: rc=3 batch=0 freeze=1 out=readable
+FAILED U1 edge '0999-12-09' live: frozen day exits 3 and prints one freeze line :: rc=1 freeze=1
+FAILED U1 edge '0999-12-09' list: frozen day exits 3 and prints one freeze line :: rc=1 freeze=1
+
+== fr24_u2_probe.py (exporter, scratch clone): PASS=68 FAIL=0 ==
+NOTE scratch clone HEAD 17265f1deead486d2678777712fc504a9a5ff26b
+NOTE routed Go bases: ['opencode-go/deepseek-v4.1-flash', 'opencode-go/glm-5.3', 'opencode-go/hy4-flash', 'opencode-go/mimo-v2.6-flash', 'opencode-go/muse-spark-1.3-contributor']
+NOTE baseline vs live file: exit 0 (live DB moved since rev 10): changed=4 added=0 removed=0
+NOTE omit deepseek-v4.1-flash: left=['opencode-go/deepseek-v4.1-flash'] marked rows=6
+NOTE omit glm-5.3: left=['opencode-go/glm-5.3'] marked rows=2
+NOTE omit hy4-flash: left=['opencode-go/hy4-flash'] marked rows=0
+NOTE omit mimo-v2.6-flash: left=['opencode-go/mimo-v2.6-flash'] marked rows=6
+NOTE omit muse-spark-1.3-contributor: left=['opencode-go/muse-spark-1.3-contributor'] marked rows=8
+NOTE CASE: an upper-case catalog id list marks all five routed Go bases (case-sensitive match)
+NOTE leave step marked 2 rows (glm-5.3 omitted)
+NOTE requests whose answer changes when every routed Go base leaves: [('adv-contrib-high-tests', 'scored', 'scheduled'), ('adv-contrib-default-build', 'scored', 'scheduled')]
+NOTE CASE: a scored request becomes scheduled after the model left (2 requests)
+NOTE odd routed Go strings exit 0
+
+== other probes ==
+fr24_frozen_paths_probe.py: 11 PASS, 0 FAIL
+fr24_u4_probe.py: 13 PASS, 0 FAIL
+fr24_u2_dup_probe.py: the duplicate row identity (glm-5.3-flash, acceptance, real_work, high) is two provider-split rows (volcengine-agent-plan and coding-plan); it exists in revision 9 and is not caused by U2
+fr24_u2_drift_probe.py: fresh derivation vs live file differs in 4 real_work rows (new decided runs); requests, suites, batch rows and order equal
+fr24_mutant_probe.py: m1-no-loop-guard, m2-reversed-compare, m3-no-dry-guard, m4-monthly-100 are each caught
+
+Findings: 0 blocking. 4 Nits (F1 routed-only scope vs routine wording, F2 scored to scheduled for a left model, F3 catalog type and case, F4 weekly.sh has no freeze guard).
+
+MEASURE_AGENT_RESULT
+role: adversarial-testing
+status: complete
+track: bench_evidence_20261207
+phase: Phase 2c: Part B fix round (findings at 0895423)
+commits: none
+tests_run: standing-routine.test.ts via heavy-run.sh exit 0 (76 passed); evidence-file.test.ts via heavy-run.sh exit 0 (144 passed); scratch job probes 186 PASS and 4 FAIL on two operator-only date forms (no batch before 2026-12-18); frozen-path probes 11 PASS; exporter U2 probes 68 PASS; U4 probes 13 PASS; four cron-daily.sh mutants each caught
+files_changed: measure/runs/bench_evidence_20261207/adversarial-p2c-17265f1.json and .log; probe scripts only in /tmp/adv-p2c-probes/ (outside the repo)
+plan_updates: none
+known_failures: none blocking; four Nits for tech debt (F1 to F4 in the JSON)
+handoff: Status pass, no blocking finding at 17265f1. The measure-guard blocked writes under harness/tests/meta/adversarial/ (active track go_catalog_20261203 has no [~] task), so probes sit in /tmp/adv-p2c-probes/; copy them if you want them in the repo. That folder is tracked, not gitignored. Send the four Nits to measure/tech-debt.md. Fact for the PM: the job date is UTC, so the 01:00 ICT run of 2026-12-18 stays frozen and the first Go batch runs at 01:00 ICT on 2026-12-19. The live file sha256 and HEAD are unchanged; origin/main was not touched. Both artifacts match .gitignore:12 (runs/): commit them with git add -f, as the earlier adversarial and review files were.
+END_MEASURE_AGENT_RESULT

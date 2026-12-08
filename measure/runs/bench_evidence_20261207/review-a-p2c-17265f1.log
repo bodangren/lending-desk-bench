@@ -1,0 +1,25 @@
+Review A closure check, Phase 2c, audited HEAD 17265f1deead486d2678777712fc504a9a5ff26b.
+Baseline f2f0f16240b36d173d7d6dc6b727ecd784f88015. Result JSON: measure/runs/bench_evidence_20261207/review-a-p2c-17265f1.json.
+
+F1 closed. harness/cron-daily.sh:44 holds GO_FREEZE_END with an FR-10 comment. The guard after the pick prints "DAILY GO FROZEN until 2026-12-18". A live or list run exits 3 with watch, export and publication. A dry run exits 0 with planned=0. No pick is unchanged.
+F2 closed. harness/export-evidence.py:1422 marks only counted rows of routed Go bases absent from a non-empty catalog. The reason is "model left the public catalog". Identity and numbers stay. A scratch probe under /tmp matched every U2 state.
+F3 closed. guard_read stops the monthly window above 80 at harness/cron-daily.sh:924.
+Seam. BENCH_DAILY_GO_FREEZE_END is set only in schedule-test helpers. The systemd unit and standing-routine.test.ts do not set it.
+Schedule tests. The diff adds seam lines and changes only N14, 6.5.32 and 6.5.37. No guard is weakened.
+Live file. Revision 10, schema bench-evidence/1, bench_commit 57c0fef, 248 rows, 77 requests. No identity change on a common row. No leak match.
+Gates. standing-routine 76 passed. evidence-file 144 passed.
+
+MEASURE_AGENT_RESULT
+role: review-a
+status: complete
+track: bench_evidence_20261207
+phase: Phase 2c: Part B fix round (findings at 0895423)
+commits: none
+tests_run: heavy-run.sh vitest tests/meta/standing-routine.test.ts -> 76 passed (76), exit 0; heavy-run.sh vitest tests/meta/evidence-file.test.ts -> 144 passed (144), exit 0; python3 -I scratch probe of apply_left_catalog_effect under /tmp/rva-p2c -> all U2 states match
+files_changed: measure/runs/bench_evidence_20261207/review-a-p2c-17265f1.json; measure/runs/bench_evidence_20261207/review-a-p2c-17265f1.log
+plan_updates: none
+known_failures: none in the two gate files; daily-schedule keeps the 3 known baseline failures 6.4.2, 6.4.11 and 6.4.14 from green-p2c-daily-schedule.log
+handoff: Review A closure check passes at 17265f1. Findings F1, F2 and F3 from review-a-p2-0895423.json are fixed. No blocking finding and no new finding. retry_recommendation none. Task 2.21 can take this Review A pass.
+END_MEASURE_AGENT_RESULT
+
+RESULT: PASS

@@ -1,0 +1,56 @@
+Review B closure check, task 2.21, Phase 2c at 17265f1. Result: PASS, no blocking finding.
+
+Audited HEAD 17265f1deead486d2678777712fc504a9a5ff26b (current). Phase baseline f2f0f16240b36d173d7d6dc6b727ecd784f88015.
+Scope: git diff 0895423..17265f1 -- harness README.md docs/assets/data/evidence.json.
+Route: claude-agent/sonnet#xhigh.
+
+1. Freeze seam BENCH_DAILY_GO_FREEZE_END (cron-daily.sh:44, :973).
+   - A live run cannot start a Go batch before 2026-12-18 without a deliberate operator env var.
+   - GO_FROZEN depends only on DAY and GO_FREEZE_END. No catalog, served-list or pick value enters it.
+   - Both batch call sites sit behind the check (:1019 before :1026, :1098 before :1102). No other $BATCH call exists.
+   - The installed nightly unit sets PATH only. Its drop-in hold.conf sets ExecCondition only.
+   - cron-daily.sh never sources env.sh, so .env.local is not read. Its key names hold no BENCH_DAILY_ or BENCH_WATCH_ key.
+   - The compare is a string compare in [[ ]]: no eval, no arithmetic. Five hostile values ran no code.
+   - Six locales gave zero mismatches on nine dates.
+   - Malformed BENCH_DAILY_DATE forms that compare as unfrozen fail the week check (:160-171) with exit 2 before any batch.
+   - Limit: the systemd user manager environment could not be read (permission denied). That source needs an operator action to set a variable.
+2. Exporter left-model rule (export-evidence.py:1422-1440, :2317).
+   - 21 hostile catalog probes in /tmp/opencode/revb2: exit 0, or a clean exit 1 or 2. No traceback. No write outside --out.
+   - Empty list, all-invalid entries, no catalog flag: 0 rows marked.
+   - Zero-byte, not JSON, renamed envelope, top-level list or null, directory, missing named path: exit 2, no output file.
+   - Hostile ids (../, /, control bytes, lone surrogate, shell text, 1 MB id), 200000 entries, nesting 900 deep: exit 0, 0 rows marked.
+   - Nesting 100000 deep: exit 1 with an internal error line, no output file (Nit F3).
+   - A non-empty catalog that omits every routed Go base marks every Go row (55 of 68). Spec.md:2782-2819 prescribes this (Nit F1).
+3. Publication path.
+   - No PUBLISH_ALLOW hunk in the diff. evidence.json stays one exact entry (cron-daily.sh:94-103).
+   - Commit b5c0bba changes one file: docs/assets/data/evidence.json.
+   - evidence.json (revision 10): no home path, system path, secret word, token prefix, e-mail, URL, control character or leak key.
+   - leak-check.ts, run once as cron runs it: exit 0.
+4. Live push range origin/main..main: 46 commits, 98 files, +39861 -189.
+   - 70 files under measure/. 28 files outside measure/: README.md, docs/assets/data/evidence.json, and 26 harness files (production code and tests).
+   - The live job pushes only DOCS_SHA:main from a detached worktree on origin/main (cron-daily.sh:1412). The job does not send the range.
+   - I ran no fetch. origin/main (6d2b7a0) is the last fetched value.
+
+Gates, one run each through heavy-run.sh:
+- standing-routine.test.ts: 76 passed, 0 failed.
+- evidence-file.test.ts: 144 passed, 0 failed.
+
+Nits (hardening ideas, not rule breaks):
+- F1 non-empty catalog that omits all Go bases marks all Go rows (spec-prescribed).
+- F2 the freeze seam works in a live run with no live-run lock.
+- F3 decoder stack overflow gives exit 1, and the spec text says exit 2.
+A2 not applicable. A6 clean (tracks.md says in progress).
+Facts changed: none.
+
+MEASURE_AGENT_RESULT
+role: review-b
+status: complete
+track: bench_evidence_20261207
+phase: Phase 2c: Part B fix round (findings at 0895423)
+commits: none (audit-only)
+tests_run: standing-routine.test.ts 76/76 pass via heavy-run.sh; evidence-file.test.ts 144/144 pass via heavy-run.sh; leak-check.ts over the evidence candidate exit 0; 21-case hostile catalog probe (python3 -I, /tmp scratch) no crash
+files_changed: measure/runs/bench_evidence_20261207/review-b-p2c-17265f1.json; measure/runs/bench_evidence_20261207/review-b-p2c-17265f1.log
+plan_updates: none
+known_failures: none
+handoff: PASS, no blocking finding. Three Nits for tech debt: F1 non-empty catalog that omits all Go bases marks all Go rows (spec-prescribed, PM may reverse); F2 BENCH_DAILY_GO_FREEZE_END has no live-run lock; F3 decoder stack overflow gives exit 1, not 2. The nightly timer is installed and enabled, so the freeze guard at 17265f1 protects the next live runs. origin/main..main holds 46 commits and 98 files, and only a manual push would send them.
+END_MEASURE_AGENT_RESULT
