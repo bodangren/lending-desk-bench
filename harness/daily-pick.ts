@@ -404,6 +404,8 @@ function selection(args: Args): never {
       .filter((line) => line !== ""),
   );
   if (served.size === 0) fault("the served list is empty");
+  const safeRunId = (id: string): boolean =>
+    /^[A-Za-z0-9][A-Za-z0-9._-]*$/.test(id) && !id.includes("..");
 
   const records = loadDayRecords(dayDir);
   const today = records.find((record) => record.date === date);
@@ -433,7 +435,7 @@ function selection(args: Args): never {
   // The served list proves a Go run path. A separate price-policy row does
   // not prove a run path and does not gate a served Go model.
   const hasRunPath = (id: string): boolean =>
-    provider === "opencode-go" && served.has(`${provider}/${id}`);
+    provider === "opencode-go" && safeRunId(id) && served.has(`${provider}/${id}`);
   const priced = live.filter(hasRunPath).sort(byteOrder);
   const unservable = live.filter((id) => publicPriced(id) && !served.has(`${provider}/${id}`)).sort(byteOrder);
   const requests = (id: string): number => {

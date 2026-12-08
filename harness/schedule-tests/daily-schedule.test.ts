@@ -53,6 +53,10 @@ afterAll(() => {
 });
 
 function json(path: string, value: unknown) { writeFileSync(path, JSON.stringify(value) + "\n"); }
+function copyRoutineScripts(repo: string) {
+  copyFileSync(join(HARNESS, "watch-catalog.py"), join(repo, "harness/watch-catalog.py"));
+  writeFileSync(join(repo, "harness/export-evidence.py"), "import sys\nsys.exit(0)\n");
+}
 function workspace(): Work {
   const root = mkdtempSync(join(tmpdir(), "daily-schedule-"));
   const w = { root, runs: join(root, "runs"), days: join(root, "reports/daily"),
@@ -182,10 +186,10 @@ describe("selector", () => {
     run(w, "a-x-legacy", "x"); run(w, "a-b-2026w40-r1", "b");
     assertPick(pick(w), expected("x", "stalest", [row("x", 10, "0000-00-00"), row("b", 50, "2026-10-04")], [2, 2, 2, 0]));
   });
-  caseOf("6.1.9 unpriced: daily-pick.ts excluded.unpriced", w => {
+  caseOf("6.1.9 unpriced Go model with served run path stays eligible", w => {
     inputs(w, { a: 100 }, ["z-unpriced", "a"], ["z-unpriced", "a"]);
     json(w.catalog, publicCatalogObject(["z-unpriced", "a"], { unpriced: ["z-unpriced"] }));
-    assertPick(pick(w), expected("a", "untested", [row("a", 100)], [2, 1, 1, 1], { unpriced: ["z-unpriced"] }));
+    assertPick(pick(w), expected("a", "untested", [row("a", 100), row("z-unpriced", 0)], [2, 2, 2, 2], { unpriced: ["z-unpriced"] }));
   });
   caseOf("6.1.10 gone: daily-pick.ts excluded.gone", w => {
     inputs(w, { a: 100, gone: 99999 }, ["a"]);
@@ -690,6 +694,7 @@ describe("artifacts", () => {
     mkdirSync(join(repo, "harness/model-guide"), { recursive: true });
     mkdirSync(join(repo, "docs/assets/data"), { recursive: true });
     copyFileSync(join(HARNESS, "cron-daily.sh"), join(repo, "harness/cron-daily.sh"));
+    copyRoutineScripts(repo);
     // cron-daily.sh sources opencode-host.sh (track opencode_host_isolation).
     copyFileSync(join(HARNESS, "opencode-host.sh"), join(repo, "harness/opencode-host.sh"));
     copyFileSync(join(HARNESS, "model-guide/leak-check.ts"), join(repo, "harness/model-guide/leak-check.ts"));
@@ -750,6 +755,7 @@ describe("artifacts", () => {
     mkdirSync(join(repo, "harness/model-guide"), { recursive: true });
     mkdirSync(join(repo, "docs/assets/data"), { recursive: true });
     copyFileSync(join(HARNESS, "cron-daily.sh"), join(repo, "harness/cron-daily.sh"));
+    copyRoutineScripts(repo);
     copyFileSync(join(HARNESS, "opencode-host.sh"), join(repo, "harness/opencode-host.sh"));
     copyFileSync(join(HARNESS, "model-guide/leak-check.ts"), join(repo, "harness/model-guide/leak-check.ts"));
     for (const name of ["daily-pick.ts", "go-cost.ts", "candidate-contract.ts", "package.json", "toolchain.sh"])
@@ -1060,7 +1066,7 @@ describe("adversarial", () => {
       ...Array(8).fill(["--model", "glm-5.2"]), ["--model", "batch-a"], ["--model", "batch-a"], ["--model", "batch-a"], ["--model", "batch-a"],
     ]);
   });
-  caseOf("12.2 unpriced id: cron-daily.sh never selects a model that the price table names in aliases only", w => {
+  caseOf("12.2 unpriced served id: alias metadata does not gate its run path", w => {
     jobSetup(w);
     // The live list holds an id that the price table names in aliases only.
     // The alias points at a model with more requests, so a selector that
@@ -1068,7 +1074,7 @@ describe("adversarial", () => {
     inputs(w, { a: 50, b: 100 }, ["x-alias", "a"], ["x-alias", "a", "b"], [], { "x-alias": "b" });
     const r = job(w);
     expect(r.status, `${JOB}: missing D12 BENCH_DAILY_BATCH; ${r.stderr}`).toBe(0);
-    const e = expected("a", "untested", [row("a", 50)], [2, 1, 1, 1], { unpriced: ["x-alias"], gone: ["b"] });
+    const e = expected("a", "untested", [row("a", 50), row("x-alias", 0)], [2, 2, 2, 2], { unpriced: ["x-alias"], gone: ["b"] });
     assertJobPick(r, e);
     expect(record(w), `${JOB}: the excluded lists must reach the day record`).toEqual({
       ...e, run_ids: ["a-a-2026w44-r1", "b-a-2026w44-r1"], runner_exit: 0, go_guard_stop: null,
@@ -1361,6 +1367,7 @@ function pushRepo(w: Work) {
   mkdirSync(join(repo, "harness/model-guide"), { recursive: true });
   mkdirSync(join(repo, "docs"), { recursive: true });
   copyFileSync(join(HARNESS, "cron-daily.sh"), join(repo, "harness/cron-daily.sh"));
+  copyRoutineScripts(repo);
   // cron-daily.sh sources opencode-host.sh (track opencode_host_isolation).
   copyFileSync(join(HARNESS, "opencode-host.sh"), join(repo, "harness/opencode-host.sh"));
   copyFileSync(join(HARNESS, "model-guide/leak-check.ts"), join(repo, "harness/model-guide/leak-check.ts"));
