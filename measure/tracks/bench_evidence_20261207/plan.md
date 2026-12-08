@@ -2191,7 +2191,7 @@ Finding dispositions:
 - C-F2 [Blocker] review-c: FIX (monthly stop above 80 percent, FR-24 U3).
 - C-F3 [Nit] review-c: FIX (freeze attributed to the job guard, FR-24 U1 and U4).
 
-- [x] 2.17 `996448c` Red: Extend `harness/tests/meta/standing-routine.test.ts` with
+- [~] 2.17 `996448c` Red: Extend `harness/tests/meta/standing-routine.test.ts` with
   the FR-24 U1 cases and the FR-24 U4 claim rows. Owner role: mid-red.
   Generate the U1 cases from the U1 table.
   Loop over each U1 table row in the test file.
@@ -2265,6 +2265,22 @@ Finding dispositions:
   They need no batch and no date move.
   U3 changes only these schedule expectations: N14, 6.5.32 and 6.5.37.
   N15, 6.5.31 and 12.19 keep their expectations.
+  Fixture fix for U2, after the Green conflict report: EV-175 and EV-182 only.
+  EV-175 catalog input now lists opencode-go/family-a/sibling and opencode-go/family-b/sibling.
+  EV-182 default-catalog rows now list each routed Go base in the catalog input.
+  Both additions use bare id entries.
+  Canonical id and family stay null, as omission gave before.
+  No expected value in EV-175 or EV-182 changed.
+  Every other catalog case was checked against its routed Go models.
+  The default catalog lists alpha-1 and beta-2.
+  Delta-4 rows stay uncounted with their own reasons in EV-31, EV-33 and EV-44.
+  Custom entry keys outside the routed list cannot be left bases.
+  EV-149, EV-153, EV-176 and EV-177 expect counted prov or provider rows only.
+  EV-182 custom catalog rows already list the routed Go base or route no Go model.
+  Empty, missing, renamed and bad catalog inputs mark nothing or exit 2.
+  EV-20 checks row existence only for its routed Go routes.
+  EV-10 checks seamonly-1 coverage existence only.
+  EV-178 ADV-F5 expects a scheduled answer under either counted state.
 - [~] 2.18 Red: Run the gate test files through `heavy-run.sh`, one file at a time. Save the
   logs under `measure/runs/bench_evidence_20261207/`. Record the exit
   code and the failing case names in this task.
@@ -2282,6 +2298,10 @@ Finding dispositions:
   The first EV-186 run also failed the lists exit 3 pin.
   A JS round-trip had turned float 85.0 into 85 in the previous file.
   The test now patches the revision on the raw output bytes and passes that pin.
+  Rerun after the EV-175 and EV-182 fixture fix: standing-routine exits 1 with the same 13 failed rows.
+  Rerun evidence-file exits 1 with the same 2 failed its, EV-185 and EV-186, 142 passed.
+  EV-175 and EV-182 pass in the rerun.
+  No other case turned red in the rerun.
   This task stays [~] until Green starts.
 - [ ] 2.19 Green: Implement FR-24 on local `main`. Owner role: jr-green.
   Add the U1 Go freeze guard in `harness/cron-daily.sh`.

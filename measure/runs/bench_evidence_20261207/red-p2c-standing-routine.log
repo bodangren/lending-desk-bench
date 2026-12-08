@@ -258,8 +258,8 @@ PASS: SR-W6 evidence.json accepted
 PASS: SR-W6 evidence.jsonx refused
 PASS: SR-W6 evidence.json.bak refused
 PASS: SR-W6 other.json refused
-FAIL: R-U1-1 date=2026-12-07 mode=live picked=yes: R-U1-1 date=2026-12-07 mode=live picked=yes: freeze line count; stdout=DAILY START 2026-12-08T13:54:51+07:00
-DAILY OPENCODE_HOME /tmp/pg-green/standing-routine-adoSKQ/repo/.tmp/opencode-host-daily-3590312
+FAIL: R-U1-1 date=2026-12-07 mode=live picked=yes: R-U1-1 date=2026-12-07 mode=live picked=yes: freeze line count; stdout=DAILY START 2026-12-08T14:18:05+07:00
+DAILY OPENCODE_HOME /tmp/pg-green/standing-routine-BO49DU/repo/.tmp/opencode-host-daily-3785525
 DAILY CATCHUP local=2026-12-07 run_day=no board=0 due=16
 DAILY HEAVY /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh
 DAILY GO-GUARD weekly=10 monthly=10
@@ -269,19 +269,19 @@ DAILY GO-GUARD weekly=10 monthly=10
 DAILY RUNNER exit=0
 DAILY RUNS 8
 DAILY WATCH events=0
-DAILY PUSH 544272d..100cb30 commits=1
-DAILY PUBLISH 100cb30
-DAILY END 2026-12-08T13:54:53+07:00
-OPENCODE_HOME CLEANUP stopped=0 path=/tmp/pg-green/standing-routine-adoSKQ/repo/.tmp/opencode-host-daily-3590312
-DAILY NOTIFY lending-desk-daily PUBLISH 2026-12-07 100cb30 range=544272d..100cb30 commits=1 rows=8
+DAILY PUSH abeddb5..55e3c4d commits=1
+DAILY PUBLISH 55e3c4d
+DAILY END 2026-12-08T14:18:07+07:00
+OPENCODE_HOME CLEANUP stopped=0 path=/tmp/pg-green/standing-routine-BO49DU/repo/.tmp/opencode-host-daily-3785525
+DAILY NOTIFY lending-desk-daily PUBLISH 2026-12-07 55e3c4d range=abeddb5..55e3c4d commits=1 rows=8
  stderr=publish: no model page: docs/assets/data/benchmark.json is missing or unreadable
 publish: no model page: docs/assets/data/benchmark.json is missing or unreadable
-To /tmp/pg-green/standing-routine-adoSKQ/origin.git
-   544272d..100cb30  100cb306c306d623dfaf8e171f132ba45328eb14 -> main
+To /tmp/pg-green/standing-routine-BO49DU/origin.git
+   abeddb5..55e3c4d  55e3c4d436ffe7dcd2188f00a6034eb79e4088e2 -> main
 : expected +0 to be 1 // Object.is equality
 PASS: R-U1-2 date=2026-12-07 mode=live picked=no
-FAIL: R-U1-3 date=2026-12-07 mode=list picked=yes: R-U1-3 date=2026-12-07 mode=list picked=yes: freeze line count; stdout=DAILY START 2026-12-08T13:54:55+07:00
-DAILY OPENCODE_HOME /tmp/pg-green/standing-routine-BZUy2I/repo/.tmp/opencode-host-daily-3590967
+FAIL: R-U1-3 date=2026-12-07 mode=list picked=yes: R-U1-3 date=2026-12-07 mode=list picked=yes: freeze line count; stdout=DAILY START 2026-12-08T14:18:08+07:00
+DAILY OPENCODE_HOME /tmp/pg-green/standing-routine-sMsgTQ/repo/.tmp/opencode-host-daily-3786169
 DAILY CATCHUP local=2026-12-07 run_day=no board=0 due=16
 DAILY HEAVY /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh
 DAILY GO-GUARD weekly=10 monthly=10
@@ -291,20 +291,20 @@ DAILY GO-GUARD weekly=10 monthly=10
 DAILY RUNNER exit=0
 DAILY RUNS 8
 DAILY WATCH events=0
-DAILY PUSH 5d8f43e..f4d3f5d commits=1
-DAILY PUBLISH f4d3f5d
-DAILY NOTIFY lending-desk-daily PUBLISH 2026-12-07 f4d3f5d range=5d8f43e..f4d3f5d commits=1 rows=8 model=glm-5.2 new=no board=0 due=16
+DAILY PUSH bb764ad..7b967a0 commits=1
+DAILY PUBLISH 7b967a0
+DAILY NOTIFY lending-desk-daily PUBLISH 2026-12-07 7b967a0 range=bb764ad..7b967a0 commits=1 rows=8 model=glm-5.2 new=no board=0 due=16
 DAILY STOP caught up
-DAILY END 2026-12-08T13:54:57+07:00
-OPENCODE_HOME CLEANUP stopped=0 path=/tmp/pg-green/standing-routine-BZUy2I/repo/.tmp/opencode-host-daily-3590967
+DAILY END 2026-12-08T14:18:10+07:00
+OPENCODE_HOME CLEANUP stopped=0 path=/tmp/pg-green/standing-routine-sMsgTQ/repo/.tmp/opencode-host-daily-3786169
  stderr=publish: no model page: docs/assets/data/benchmark.json is missing or unreadable
 publish: no model page: docs/assets/data/benchmark.json is missing or unreadable
-To /tmp/pg-green/standing-routine-BZUy2I/origin.git
-   5d8f43e..f4d3f5d  f4d3f5dbfad8ed5fb99d9982f12b79ae02057f44 -> main
+To /tmp/pg-green/standing-routine-sMsgTQ/origin.git
+   bb764ad..7b967a0  7b967a07d15c075e60484b7a6e585a3de8ce9890 -> main
 : expected +0 to be 1 // Object.is equality
 PASS: R-U1-4 date=2026-12-07 mode=list picked=no
-FAIL: R-U1-5 date=2026-12-07 mode=dry picked=yes: R-U1-5 date=2026-12-07 mode=dry picked=yes: freeze line count; stdout=DAILY START 2026-12-08T13:54:59+07:00
-DAILY OPENCODE_HOME /tmp/pg-green/standing-routine-hKRmYN/repo/.tmp/opencode-host-daily-3591814
+FAIL: R-U1-5 date=2026-12-07 mode=dry picked=yes: R-U1-5 date=2026-12-07 mode=dry picked=yes: freeze line count; stdout=DAILY START 2026-12-08T14:18:12+07:00
+DAILY OPENCODE_HOME /tmp/pg-green/standing-routine-4FvRB2/repo/.tmp/opencode-host-daily-3787277
 DAILY CATCHUP local=2026-12-07 run_day=no board=0 due=16
 DAILY HEAVY /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh
 DAILY GO-GUARD weekly=10 monthly=10
@@ -313,12 +313,12 @@ DRY-RUN START
 DRY-RUN START
 DRY-RUN START
 DAILY DRY-RUN planned=4
-DAILY END 2026-12-08T13:54:59+07:00
-OPENCODE_HOME CLEANUP stopped=0 path=/tmp/pg-green/standing-routine-hKRmYN/repo/.tmp/opencode-host-daily-3591814
+DAILY END 2026-12-08T14:18:12+07:00
+OPENCODE_HOME CLEANUP stopped=0 path=/tmp/pg-green/standing-routine-4FvRB2/repo/.tmp/opencode-host-daily-3787277
  stderr=: expected +0 to be 1 // Object.is equality
 PASS: R-U1-6 date=2026-12-07 mode=dry picked=no
-FAIL: R-U1-7 date=2026-12-17 mode=live picked=yes: R-U1-7 date=2026-12-17 mode=live picked=yes: freeze line count; stdout=DAILY START 2026-12-08T13:55:01+07:00
-DAILY OPENCODE_HOME /tmp/pg-green/standing-routine-0X8CxR/repo/.tmp/opencode-host-daily-3592288
+FAIL: R-U1-7 date=2026-12-17 mode=live picked=yes: R-U1-7 date=2026-12-17 mode=live picked=yes: freeze line count; stdout=DAILY START 2026-12-08T14:18:14+07:00
+DAILY OPENCODE_HOME /tmp/pg-green/standing-routine-7SS5T0/repo/.tmp/opencode-host-daily-3787889
 DAILY CATCHUP local=2026-12-17 run_day=no board=0 due=19
 DAILY HEAVY /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh
 DAILY GO-GUARD weekly=10 monthly=10
@@ -328,19 +328,19 @@ DAILY GO-GUARD weekly=10 monthly=10
 DAILY RUNNER exit=0
 DAILY RUNS 8
 DAILY WATCH events=0
-DAILY PUSH 61d4acb..61001d4 commits=1
-DAILY PUBLISH 61001d4
-DAILY END 2026-12-08T13:55:18+07:00
-OPENCODE_HOME CLEANUP stopped=0 path=/tmp/pg-green/standing-routine-0X8CxR/repo/.tmp/opencode-host-daily-3592288
-DAILY NOTIFY lending-desk-daily PUBLISH 2026-12-17 61001d4 range=61d4acb..61001d4 commits=1 rows=8
+DAILY PUSH a0375c5..92f6bda commits=1
+DAILY PUBLISH 92f6bda
+DAILY END 2026-12-08T14:18:16+07:00
+OPENCODE_HOME CLEANUP stopped=0 path=/tmp/pg-green/standing-routine-7SS5T0/repo/.tmp/opencode-host-daily-3787889
+DAILY NOTIFY lending-desk-daily PUBLISH 2026-12-17 92f6bda range=a0375c5..92f6bda commits=1 rows=8
  stderr=publish: no model page: docs/assets/data/benchmark.json is missing or unreadable
 publish: no model page: docs/assets/data/benchmark.json is missing or unreadable
-To /tmp/pg-green/standing-routine-0X8CxR/origin.git
-   61d4acb..61001d4  61001d49dd202ba9cf9d3c73116603977b12555c -> main
+To /tmp/pg-green/standing-routine-7SS5T0/origin.git
+   a0375c5..92f6bda  92f6bda1187e3d44cb6ef793c404ac58d1d2111e -> main
 : expected +0 to be 1 // Object.is equality
 PASS: R-U1-8 date=2026-12-17 mode=live picked=no
-FAIL: R-U1-9 date=2026-12-17 mode=list picked=yes: R-U1-9 date=2026-12-17 mode=list picked=yes: freeze line count; stdout=DAILY START 2026-12-08T13:55:19+07:00
-DAILY OPENCODE_HOME /tmp/pg-green/standing-routine-wypBm3/repo/.tmp/opencode-host-daily-3593636
+FAIL: R-U1-9 date=2026-12-17 mode=list picked=yes: R-U1-9 date=2026-12-17 mode=list picked=yes: freeze line count; stdout=DAILY START 2026-12-08T14:18:17+07:00
+DAILY OPENCODE_HOME /tmp/pg-green/standing-routine-rePmWr/repo/.tmp/opencode-host-daily-3789027
 DAILY CATCHUP local=2026-12-17 run_day=no board=0 due=19
 DAILY HEAVY /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh
 DAILY GO-GUARD weekly=10 monthly=10
@@ -350,20 +350,20 @@ DAILY GO-GUARD weekly=10 monthly=10
 DAILY RUNNER exit=0
 DAILY RUNS 8
 DAILY WATCH events=0
-DAILY PUSH 97e8cee..c477187 commits=1
-DAILY PUBLISH c477187
-DAILY NOTIFY lending-desk-daily PUBLISH 2026-12-17 c477187 range=97e8cee..c477187 commits=1 rows=8 model=glm-5.2 new=no board=0 due=19
+DAILY PUSH b6f6daf..3dbd158 commits=1
+DAILY PUBLISH 3dbd158
+DAILY NOTIFY lending-desk-daily PUBLISH 2026-12-17 3dbd158 range=b6f6daf..3dbd158 commits=1 rows=8 model=glm-5.2 new=no board=0 due=19
 DAILY STOP caught up
-DAILY END 2026-12-08T13:55:21+07:00
-OPENCODE_HOME CLEANUP stopped=0 path=/tmp/pg-green/standing-routine-wypBm3/repo/.tmp/opencode-host-daily-3593636
+DAILY END 2026-12-08T14:18:20+07:00
+OPENCODE_HOME CLEANUP stopped=0 path=/tmp/pg-green/standing-routine-rePmWr/repo/.tmp/opencode-host-daily-3789027
  stderr=publish: no model page: docs/assets/data/benchmark.json is missing or unreadable
 publish: no model page: docs/assets/data/benchmark.json is missing or unreadable
-To /tmp/pg-green/standing-routine-wypBm3/origin.git
-   97e8cee..c477187  c47718792f5e9aed0dbec3d1adb5fffefaf6415e -> main
+To /tmp/pg-green/standing-routine-rePmWr/origin.git
+   b6f6daf..3dbd158  3dbd158c27201ba12730325b7e1b105f3a45c023 -> main
 : expected +0 to be 1 // Object.is equality
 PASS: R-U1-10 date=2026-12-17 mode=list picked=no
-FAIL: R-U1-11 date=2026-12-17 mode=dry picked=yes: R-U1-11 date=2026-12-17 mode=dry picked=yes: freeze line count; stdout=DAILY START 2026-12-08T13:55:23+07:00
-DAILY OPENCODE_HOME /tmp/pg-green/standing-routine-ANSTJh/repo/.tmp/opencode-host-daily-3594351
+FAIL: R-U1-11 date=2026-12-17 mode=dry picked=yes: R-U1-11 date=2026-12-17 mode=dry picked=yes: freeze line count; stdout=DAILY START 2026-12-08T14:18:21+07:00
+DAILY OPENCODE_HOME /tmp/pg-green/standing-routine-kHyYAa/repo/.tmp/opencode-host-daily-3789838
 DAILY CATCHUP local=2026-12-17 run_day=no board=0 due=19
 DAILY HEAVY /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh
 DAILY GO-GUARD weekly=10 monthly=10
@@ -372,8 +372,8 @@ DRY-RUN START
 DRY-RUN START
 DRY-RUN START
 DAILY DRY-RUN planned=4
-DAILY END 2026-12-08T13:55:23+07:00
-OPENCODE_HOME CLEANUP stopped=0 path=/tmp/pg-green/standing-routine-ANSTJh/repo/.tmp/opencode-host-daily-3594351
+DAILY END 2026-12-08T14:18:21+07:00
+OPENCODE_HOME CLEANUP stopped=0 path=/tmp/pg-green/standing-routine-kHyYAa/repo/.tmp/opencode-host-daily-3789838
  stderr=: expected +0 to be 1 // Object.is equality
 PASS: R-U1-12 date=2026-12-17 mode=dry picked=no
 PASS: R-U1-13 date=2026-12-18 mode=live picked=yes
@@ -402,8 +402,8 @@ PASS: R-U3-4 window=weekly used=99
 PASS: R-U3-5 window=weekly used=100
 PASS: R-U3-6 window=monthly used=79
 PASS: R-U3-7 window=monthly used=80
-FAIL: R-U3-8 window=monthly used=80.5: R-U3-8 window=monthly used=80.5: stop line; stdout=DAILY START 2026-12-08T13:55:58+07:00
-DAILY OPENCODE_HOME /tmp/pg-green/standing-routine-vBT57s/repo/.tmp/opencode-host-daily-3601611
+FAIL: R-U3-8 window=monthly used=80.5: R-U3-8 window=monthly used=80.5: stop line; stdout=DAILY START 2026-12-08T14:19:02+07:00
+DAILY OPENCODE_HOME /tmp/pg-green/standing-routine-PywZE0/repo/.tmp/opencode-host-daily-3797553
 DAILY CATCHUP local=2026-12-18 run_day=no board=0 due=19
 DAILY HEAVY /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh
 DAILY GO-GUARD weekly=10 monthly=80.5
@@ -412,11 +412,11 @@ DRY-RUN START
 DRY-RUN START
 DRY-RUN START
 DAILY DRY-RUN planned=4
-DAILY END 2026-12-08T13:55:59+07:00
-OPENCODE_HOME CLEANUP stopped=0 path=/tmp/pg-green/standing-routine-vBT57s/repo/.tmp/opencode-host-daily-3601611
+DAILY END 2026-12-08T14:19:02+07:00
+OPENCODE_HOME CLEANUP stopped=0 path=/tmp/pg-green/standing-routine-PywZE0/repo/.tmp/opencode-host-daily-3797553
  stderr=: expected [] to deeply equal [ Array(1) ]
-FAIL: R-U3-9 window=monthly used=99: R-U3-9 window=monthly used=99: stop line; stdout=DAILY START 2026-12-08T13:55:59+07:00
-DAILY OPENCODE_HOME /tmp/pg-green/standing-routine-BMxrQz/repo/.tmp/opencode-host-daily-3601831
+FAIL: R-U3-9 window=monthly used=99: R-U3-9 window=monthly used=99: stop line; stdout=DAILY START 2026-12-08T14:19:03+07:00
+DAILY OPENCODE_HOME /tmp/pg-green/standing-routine-egQ1Kj/repo/.tmp/opencode-host-daily-3797784
 DAILY CATCHUP local=2026-12-18 run_day=no board=0 due=19
 DAILY HEAVY /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh
 DAILY GO-GUARD weekly=10 monthly=99
@@ -425,8 +425,8 @@ DRY-RUN START
 DRY-RUN START
 DRY-RUN START
 DAILY DRY-RUN planned=4
-DAILY END 2026-12-08T13:56:00+07:00
-OPENCODE_HOME CLEANUP stopped=0 path=/tmp/pg-green/standing-routine-BMxrQz/repo/.tmp/opencode-host-daily-3601831
+DAILY END 2026-12-08T14:19:03+07:00
+OPENCODE_HOME CLEANUP stopped=0 path=/tmp/pg-green/standing-routine-egQ1Kj/repo/.tmp/opencode-host-daily-3797784
  stderr=: expected [] to deeply equal [ Array(1) ]
 PASS: R-U3-10 window=monthly used=100
 FAIL: R-U4-1 nightly timer calendar: R-U4-1 nightly timer calendar: README.md must hold exact fragment present=true: "OnCalendar=*-*-* 01:00:00": expected false to be true // Object.is equality
@@ -438,7 +438,7 @@ FAIL: R-U4-6 no old timer calendar in README: R-U4-6 no old timer calendar in RE
 PASS: SR-G2 standing fixtures parse and hold labeled values
 === Total: 76 checks (PASS=63, FAIL=13) ===
 
- ❯ tests/meta/standing-routine.test.ts (76 tests | 13 failed) 86225ms
+ ❯ tests/meta/standing-routine.test.ts (76 tests | 13 failed) 81376ms
    ✓ SR-1 to SR-9 routine text (11)
      ✓ SR-1 five numbered steps in order 2ms
      ✓ SR-1-step1 step 1 evidence by role type 1ms
@@ -460,60 +460,60 @@ PASS: SR-G2 standing fixtures parse and hold labeled values
      ✓ SR-7 README Daily model schedule invoker 1ms
      ✓ SR-8 README Public results site method section 0ms
    ✓ SR-W job-copy behavior (6)
-     ✓ SR-G1 guard: a docs change publishes with no evidence write 2972ms
-     ✓ SR-W1 watch then export once before the publish commit 2935ms
-     ✓ SR-W2 scoreless day still publishes the evidence change 2986ms
-     ✓ SR-W3 exporter exit 3 publishes nothing and records the reason 2254ms
-     ✓ SR-W4 exporter exit 2 fails the job and commits nothing 2206ms
-     ✓ SR-W5 leak in the evidence candidate refuses the push 2884ms
+     ✓ SR-G1 guard: a docs change publishes with no evidence write 7939ms
+     ✓ SR-W1 watch then export once before the publish commit 2979ms
+     ✓ SR-W2 scoreless day still publishes the evidence change 2923ms
+     ✓ SR-W3 exporter exit 3 publishes nothing and records the reason 2213ms
+     ✓ SR-W4 exporter exit 2 fails the job and commits nothing 2211ms
+     ✓ SR-W5 leak in the evidence candidate refuses the push 2911ms
    ✓ SR-W6 exact publish allow match (4)
      ✓ SR-W6 evidence.json accepted 23ms
      ✓ SR-W6 evidence.jsonx refused 23ms
-     ✓ SR-W6 evidence.json.bak refused 22ms
+     ✓ SR-W6 evidence.json.bak refused 23ms
      ✓ SR-W6 other.json refused 22ms
    ❯ FR-24 U1 Go freeze guard table (31)
      × R-U1-1 date=2026-12-07 mode=live picked=yes 2669ms
-     ✓ R-U1-2 date=2026-12-07 mode=live picked=no 807ms
-     × R-U1-3 date=2026-12-07 mode=list picked=yes 2974ms
-     ✓ R-U1-4 date=2026-12-07 mode=list picked=no 831ms
-     × R-U1-5 date=2026-12-07 mode=dry picked=yes 1050ms
-     ✓ R-U1-6 date=2026-12-07 mode=dry picked=no 811ms
-     × R-U1-7 date=2026-12-17 mode=live picked=yes 17827ms
-     ✓ R-U1-8 date=2026-12-17 mode=live picked=no 795ms
-     × R-U1-9 date=2026-12-17 mode=list picked=yes 2947ms
-     ✓ R-U1-10 date=2026-12-17 mode=list picked=no 805ms
-     × R-U1-11 date=2026-12-17 mode=dry picked=yes 1016ms
-     ✓ R-U1-12 date=2026-12-17 mode=dry picked=no 781ms
-     ✓ R-U1-13 date=2026-12-18 mode=live picked=yes 2755ms
-     ✓ R-U1-14 date=2026-12-18 mode=live picked=no 792ms
-     ✓ R-U1-15 date=2026-12-18 mode=list picked=yes 2856ms
-     ✓ R-U1-16 date=2026-12-18 mode=list picked=no 801ms
-     ✓ R-U1-17 date=2026-12-18 mode=dry picked=yes 1011ms
-     ✓ R-U1-18 date=2026-12-18 mode=dry picked=no 765ms
-     ✓ R-U1-19 date=2026-12-19 mode=live picked=yes 2697ms
-     ✓ R-U1-20 date=2026-12-19 mode=live picked=no 786ms
-     ✓ R-U1-21 date=2026-12-19 mode=list picked=yes 2850ms
-     ✓ R-U1-22 date=2026-12-19 mode=list picked=no 793ms
-     ✓ R-U1-23 date=2026-12-19 mode=dry picked=yes 1005ms
-     ✓ R-U1-24 date=2026-12-19 mode=dry picked=no 759ms
-     ✓ R-U1-25 date=2027-01-01 mode=live picked=yes 2710ms
-     ✓ R-U1-26 date=2027-01-01 mode=live picked=no 767ms
-     ✓ R-U1-27 date=2027-01-01 mode=list picked=yes 2993ms
-     ✓ R-U1-28 date=2027-01-01 mode=list picked=no 817ms
-     ✓ R-U1-29 date=2027-01-01 mode=dry picked=yes 1041ms
-     ✓ R-U1-30 date=2027-01-01 mode=dry picked=no 769ms
+     ✓ R-U1-2 date=2026-12-07 mode=live picked=no 775ms
+     × R-U1-3 date=2026-12-07 mode=list picked=yes 2873ms
+     ✓ R-U1-4 date=2026-12-07 mode=list picked=no 813ms
+     × R-U1-5 date=2026-12-07 mode=dry picked=yes 1037ms
+     ✓ R-U1-6 date=2026-12-07 mode=dry picked=no 784ms
+     × R-U1-7 date=2026-12-17 mode=live picked=yes 2746ms
+     ✓ R-U1-8 date=2026-12-17 mode=live picked=no 785ms
+     × R-U1-9 date=2026-12-17 mode=list picked=yes 2935ms
+     ✓ R-U1-10 date=2026-12-17 mode=list picked=no 816ms
+     × R-U1-11 date=2026-12-17 mode=dry picked=yes 1038ms
+     ✓ R-U1-12 date=2026-12-17 mode=dry picked=no 774ms
+     ✓ R-U1-13 date=2026-12-18 mode=live picked=yes 2770ms
+     ✓ R-U1-14 date=2026-12-18 mode=live picked=no 785ms
+     ✓ R-U1-15 date=2026-12-18 mode=list picked=yes 8269ms
+     ✓ R-U1-16 date=2026-12-18 mode=list picked=no 789ms
+     ✓ R-U1-17 date=2026-12-18 mode=dry picked=yes 1007ms
+     ✓ R-U1-18 date=2026-12-18 mode=dry picked=no 764ms
+     ✓ R-U1-19 date=2026-12-19 mode=live picked=yes 2698ms
+     ✓ R-U1-20 date=2026-12-19 mode=live picked=no 783ms
+     ✓ R-U1-21 date=2026-12-19 mode=list picked=yes 2871ms
+     ✓ R-U1-22 date=2026-12-19 mode=list picked=no 796ms
+     ✓ R-U1-23 date=2026-12-19 mode=dry picked=yes 1031ms
+     ✓ R-U1-24 date=2026-12-19 mode=dry picked=no 785ms
+     ✓ R-U1-25 date=2027-01-01 mode=live picked=yes 2732ms
+     ✓ R-U1-26 date=2027-01-01 mode=live picked=no 788ms
+     ✓ R-U1-27 date=2027-01-01 mode=list picked=yes 2842ms
+     ✓ R-U1-28 date=2027-01-01 mode=list picked=no 803ms
+     ✓ R-U1-29 date=2027-01-01 mode=dry picked=yes 1011ms
+     ✓ R-U1-30 date=2027-01-01 mode=dry picked=no 764ms
      × R-U1-31 freeze date constant named once beside an FR-10 comment 1ms
    ❯ FR-24 U3 monthly 80 percent stop table (10)
-     ✓ R-U3-1 window=weekly used=79 1016ms
-     ✓ R-U3-2 window=weekly used=80 1023ms
-     ✓ R-U3-3 window=weekly used=80.5 882ms
-     ✓ R-U3-4 window=weekly used=99 864ms
-     ✓ R-U3-5 window=weekly used=100 866ms
-     ✓ R-U3-6 window=monthly used=79 996ms
-     ✓ R-U3-7 window=monthly used=80 988ms
-     × R-U3-8 window=monthly used=80.5 1023ms
-     × R-U3-9 window=monthly used=99 1033ms
-     ✓ R-U3-10 window=monthly used=100 907ms
+     ✓ R-U3-1 window=weekly used=79 1018ms
+     ✓ R-U3-2 window=weekly used=80 1030ms
+     ✓ R-U3-3 window=weekly used=80.5 905ms
+     ✓ R-U3-4 window=weekly used=99 908ms
+     ✓ R-U3-5 window=weekly used=100 910ms
+     ✓ R-U3-6 window=monthly used=79 1007ms
+     ✓ R-U3-7 window=monthly used=80 1019ms
+     × R-U3-8 window=monthly used=80.5 1010ms
+     × R-U3-9 window=monthly used=99 1023ms
+     ✓ R-U3-10 window=monthly used=100 926ms
    ❯ FR-24 U4 README and routine text claims (6)
      × R-U4-1 nightly timer calendar 1ms
      × R-U4-2 freeze attributed to the job guard 0ms
@@ -527,8 +527,8 @@ PASS: SR-G2 standing fixtures parse and hold labeled values
 ⎯⎯⎯⎯⎯⎯ Failed Tests 13 ⎯⎯⎯⎯⎯⎯⎯
 
  FAIL  tests/meta/standing-routine.test.ts > FR-24 U1 Go freeze guard table > R-U1-1 date=2026-12-07 mode=live picked=yes
-AssertionError: R-U1-1 date=2026-12-07 mode=live picked=yes: freeze line count; stdout=DAILY START 2026-12-08T13:54:51+07:00
-DAILY OPENCODE_HOME /tmp/pg-green/standing-routine-adoSKQ/repo/.tmp/opencode-host-daily-3590312
+AssertionError: R-U1-1 date=2026-12-07 mode=live picked=yes: freeze line count; stdout=DAILY START 2026-12-08T14:18:05+07:00
+DAILY OPENCODE_HOME /tmp/pg-green/standing-routine-BO49DU/repo/.tmp/opencode-host-daily-3785525
 DAILY CATCHUP local=2026-12-07 run_day=no board=0 due=16
 DAILY HEAVY /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh
 DAILY GO-GUARD weekly=10 monthly=10
@@ -538,15 +538,15 @@ DAILY GO-GUARD weekly=10 monthly=10
 DAILY RUNNER exit=0
 DAILY RUNS 8
 DAILY WATCH events=0
-DAILY PUSH 544272d..100cb30 commits=1
-DAILY PUBLISH 100cb30
-DAILY END 2026-12-08T13:54:53+07:00
-OPENCODE_HOME CLEANUP stopped=0 path=/tmp/pg-green/standing-routine-adoSKQ/repo/.tmp/opencode-host-daily-3590312
-DAILY NOTIFY lending-desk-daily PUBLISH 2026-12-07 100cb30 range=544272d..100cb30 commits=1 rows=8
+DAILY PUSH abeddb5..55e3c4d commits=1
+DAILY PUBLISH 55e3c4d
+DAILY END 2026-12-08T14:18:07+07:00
+OPENCODE_HOME CLEANUP stopped=0 path=/tmp/pg-green/standing-routine-BO49DU/repo/.tmp/opencode-host-daily-3785525
+DAILY NOTIFY lending-desk-daily PUBLISH 2026-12-07 55e3c4d range=abeddb5..55e3c4d commits=1 rows=8
  stderr=publish: no model page: docs/assets/data/benchmark.json is missing or unreadable
 publish: no model page: docs/assets/data/benchmark.json is missing or unreadable
-To /tmp/pg-green/standing-routine-adoSKQ/origin.git
-   544272d..100cb30  100cb306c306d623dfaf8e171f132ba45328eb14 -> main
+To /tmp/pg-green/standing-routine-BO49DU/origin.git
+   abeddb5..55e3c4d  55e3c4d436ffe7dcd2188f00a6034eb79e4088e2 -> main
 : expected +0 to be 1 // Object.is equality
 
 - Expected
@@ -567,8 +567,8 @@ To /tmp/pg-green/standing-routine-adoSKQ/origin.git
 ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/13]⎯
 
  FAIL  tests/meta/standing-routine.test.ts > FR-24 U1 Go freeze guard table > R-U1-3 date=2026-12-07 mode=list picked=yes
-AssertionError: R-U1-3 date=2026-12-07 mode=list picked=yes: freeze line count; stdout=DAILY START 2026-12-08T13:54:55+07:00
-DAILY OPENCODE_HOME /tmp/pg-green/standing-routine-BZUy2I/repo/.tmp/opencode-host-daily-3590967
+AssertionError: R-U1-3 date=2026-12-07 mode=list picked=yes: freeze line count; stdout=DAILY START 2026-12-08T14:18:08+07:00
+DAILY OPENCODE_HOME /tmp/pg-green/standing-routine-sMsgTQ/repo/.tmp/opencode-host-daily-3786169
 DAILY CATCHUP local=2026-12-07 run_day=no board=0 due=16
 DAILY HEAVY /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh
 DAILY GO-GUARD weekly=10 monthly=10
@@ -578,16 +578,16 @@ DAILY GO-GUARD weekly=10 monthly=10
 DAILY RUNNER exit=0
 DAILY RUNS 8
 DAILY WATCH events=0
-DAILY PUSH 5d8f43e..f4d3f5d commits=1
-DAILY PUBLISH f4d3f5d
-DAILY NOTIFY lending-desk-daily PUBLISH 2026-12-07 f4d3f5d range=5d8f43e..f4d3f5d commits=1 rows=8 model=glm-5.2 new=no board=0 due=16
+DAILY PUSH bb764ad..7b967a0 commits=1
+DAILY PUBLISH 7b967a0
+DAILY NOTIFY lending-desk-daily PUBLISH 2026-12-07 7b967a0 range=bb764ad..7b967a0 commits=1 rows=8 model=glm-5.2 new=no board=0 due=16
 DAILY STOP caught up
-DAILY END 2026-12-08T13:54:57+07:00
-OPENCODE_HOME CLEANUP stopped=0 path=/tmp/pg-green/standing-routine-BZUy2I/repo/.tmp/opencode-host-daily-3590967
+DAILY END 2026-12-08T14:18:10+07:00
+OPENCODE_HOME CLEANUP stopped=0 path=/tmp/pg-green/standing-routine-sMsgTQ/repo/.tmp/opencode-host-daily-3786169
  stderr=publish: no model page: docs/assets/data/benchmark.json is missing or unreadable
 publish: no model page: docs/assets/data/benchmark.json is missing or unreadable
-To /tmp/pg-green/standing-routine-BZUy2I/origin.git
-   5d8f43e..f4d3f5d  f4d3f5dbfad8ed5fb99d9982f12b79ae02057f44 -> main
+To /tmp/pg-green/standing-routine-sMsgTQ/origin.git
+   bb764ad..7b967a0  7b967a07d15c075e60484b7a6e585a3de8ce9890 -> main
 : expected +0 to be 1 // Object.is equality
 
 - Expected
@@ -608,8 +608,8 @@ To /tmp/pg-green/standing-routine-BZUy2I/origin.git
 ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/13]⎯
 
  FAIL  tests/meta/standing-routine.test.ts > FR-24 U1 Go freeze guard table > R-U1-5 date=2026-12-07 mode=dry picked=yes
-AssertionError: R-U1-5 date=2026-12-07 mode=dry picked=yes: freeze line count; stdout=DAILY START 2026-12-08T13:54:59+07:00
-DAILY OPENCODE_HOME /tmp/pg-green/standing-routine-hKRmYN/repo/.tmp/opencode-host-daily-3591814
+AssertionError: R-U1-5 date=2026-12-07 mode=dry picked=yes: freeze line count; stdout=DAILY START 2026-12-08T14:18:12+07:00
+DAILY OPENCODE_HOME /tmp/pg-green/standing-routine-4FvRB2/repo/.tmp/opencode-host-daily-3787277
 DAILY CATCHUP local=2026-12-07 run_day=no board=0 due=16
 DAILY HEAVY /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh
 DAILY GO-GUARD weekly=10 monthly=10
@@ -618,8 +618,8 @@ DRY-RUN START
 DRY-RUN START
 DRY-RUN START
 DAILY DRY-RUN planned=4
-DAILY END 2026-12-08T13:54:59+07:00
-OPENCODE_HOME CLEANUP stopped=0 path=/tmp/pg-green/standing-routine-hKRmYN/repo/.tmp/opencode-host-daily-3591814
+DAILY END 2026-12-08T14:18:12+07:00
+OPENCODE_HOME CLEANUP stopped=0 path=/tmp/pg-green/standing-routine-4FvRB2/repo/.tmp/opencode-host-daily-3787277
  stderr=: expected +0 to be 1 // Object.is equality
 
 - Expected
@@ -640,8 +640,8 @@ OPENCODE_HOME CLEANUP stopped=0 path=/tmp/pg-green/standing-routine-hKRmYN/repo/
 ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/13]⎯
 
  FAIL  tests/meta/standing-routine.test.ts > FR-24 U1 Go freeze guard table > R-U1-7 date=2026-12-17 mode=live picked=yes
-AssertionError: R-U1-7 date=2026-12-17 mode=live picked=yes: freeze line count; stdout=DAILY START 2026-12-08T13:55:01+07:00
-DAILY OPENCODE_HOME /tmp/pg-green/standing-routine-0X8CxR/repo/.tmp/opencode-host-daily-3592288
+AssertionError: R-U1-7 date=2026-12-17 mode=live picked=yes: freeze line count; stdout=DAILY START 2026-12-08T14:18:14+07:00
+DAILY OPENCODE_HOME /tmp/pg-green/standing-routine-7SS5T0/repo/.tmp/opencode-host-daily-3787889
 DAILY CATCHUP local=2026-12-17 run_day=no board=0 due=19
 DAILY HEAVY /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh
 DAILY GO-GUARD weekly=10 monthly=10
@@ -651,15 +651,15 @@ DAILY GO-GUARD weekly=10 monthly=10
 DAILY RUNNER exit=0
 DAILY RUNS 8
 DAILY WATCH events=0
-DAILY PUSH 61d4acb..61001d4 commits=1
-DAILY PUBLISH 61001d4
-DAILY END 2026-12-08T13:55:18+07:00
-OPENCODE_HOME CLEANUP stopped=0 path=/tmp/pg-green/standing-routine-0X8CxR/repo/.tmp/opencode-host-daily-3592288
-DAILY NOTIFY lending-desk-daily PUBLISH 2026-12-17 61001d4 range=61d4acb..61001d4 commits=1 rows=8
+DAILY PUSH a0375c5..92f6bda commits=1
+DAILY PUBLISH 92f6bda
+DAILY END 2026-12-08T14:18:16+07:00
+OPENCODE_HOME CLEANUP stopped=0 path=/tmp/pg-green/standing-routine-7SS5T0/repo/.tmp/opencode-host-daily-3787889
+DAILY NOTIFY lending-desk-daily PUBLISH 2026-12-17 92f6bda range=a0375c5..92f6bda commits=1 rows=8
  stderr=publish: no model page: docs/assets/data/benchmark.json is missing or unreadable
 publish: no model page: docs/assets/data/benchmark.json is missing or unreadable
-To /tmp/pg-green/standing-routine-0X8CxR/origin.git
-   61d4acb..61001d4  61001d49dd202ba9cf9d3c73116603977b12555c -> main
+To /tmp/pg-green/standing-routine-7SS5T0/origin.git
+   a0375c5..92f6bda  92f6bda1187e3d44cb6ef793c404ac58d1d2111e -> main
 : expected +0 to be 1 // Object.is equality
 
 - Expected
@@ -680,8 +680,8 @@ To /tmp/pg-green/standing-routine-0X8CxR/origin.git
 ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/13]⎯
 
  FAIL  tests/meta/standing-routine.test.ts > FR-24 U1 Go freeze guard table > R-U1-9 date=2026-12-17 mode=list picked=yes
-AssertionError: R-U1-9 date=2026-12-17 mode=list picked=yes: freeze line count; stdout=DAILY START 2026-12-08T13:55:19+07:00
-DAILY OPENCODE_HOME /tmp/pg-green/standing-routine-wypBm3/repo/.tmp/opencode-host-daily-3593636
+AssertionError: R-U1-9 date=2026-12-17 mode=list picked=yes: freeze line count; stdout=DAILY START 2026-12-08T14:18:17+07:00
+DAILY OPENCODE_HOME /tmp/pg-green/standing-routine-rePmWr/repo/.tmp/opencode-host-daily-3789027
 DAILY CATCHUP local=2026-12-17 run_day=no board=0 due=19
 DAILY HEAVY /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh
 DAILY GO-GUARD weekly=10 monthly=10
@@ -691,16 +691,16 @@ DAILY GO-GUARD weekly=10 monthly=10
 DAILY RUNNER exit=0
 DAILY RUNS 8
 DAILY WATCH events=0
-DAILY PUSH 97e8cee..c477187 commits=1
-DAILY PUBLISH c477187
-DAILY NOTIFY lending-desk-daily PUBLISH 2026-12-17 c477187 range=97e8cee..c477187 commits=1 rows=8 model=glm-5.2 new=no board=0 due=19
+DAILY PUSH b6f6daf..3dbd158 commits=1
+DAILY PUBLISH 3dbd158
+DAILY NOTIFY lending-desk-daily PUBLISH 2026-12-17 3dbd158 range=b6f6daf..3dbd158 commits=1 rows=8 model=glm-5.2 new=no board=0 due=19
 DAILY STOP caught up
-DAILY END 2026-12-08T13:55:21+07:00
-OPENCODE_HOME CLEANUP stopped=0 path=/tmp/pg-green/standing-routine-wypBm3/repo/.tmp/opencode-host-daily-3593636
+DAILY END 2026-12-08T14:18:20+07:00
+OPENCODE_HOME CLEANUP stopped=0 path=/tmp/pg-green/standing-routine-rePmWr/repo/.tmp/opencode-host-daily-3789027
  stderr=publish: no model page: docs/assets/data/benchmark.json is missing or unreadable
 publish: no model page: docs/assets/data/benchmark.json is missing or unreadable
-To /tmp/pg-green/standing-routine-wypBm3/origin.git
-   97e8cee..c477187  c47718792f5e9aed0dbec3d1adb5fffefaf6415e -> main
+To /tmp/pg-green/standing-routine-rePmWr/origin.git
+   b6f6daf..3dbd158  3dbd158c27201ba12730325b7e1b105f3a45c023 -> main
 : expected +0 to be 1 // Object.is equality
 
 - Expected
@@ -721,8 +721,8 @@ To /tmp/pg-green/standing-routine-wypBm3/origin.git
 ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/13]⎯
 
  FAIL  tests/meta/standing-routine.test.ts > FR-24 U1 Go freeze guard table > R-U1-11 date=2026-12-17 mode=dry picked=yes
-AssertionError: R-U1-11 date=2026-12-17 mode=dry picked=yes: freeze line count; stdout=DAILY START 2026-12-08T13:55:23+07:00
-DAILY OPENCODE_HOME /tmp/pg-green/standing-routine-ANSTJh/repo/.tmp/opencode-host-daily-3594351
+AssertionError: R-U1-11 date=2026-12-17 mode=dry picked=yes: freeze line count; stdout=DAILY START 2026-12-08T14:18:21+07:00
+DAILY OPENCODE_HOME /tmp/pg-green/standing-routine-kHyYAa/repo/.tmp/opencode-host-daily-3789838
 DAILY CATCHUP local=2026-12-17 run_day=no board=0 due=19
 DAILY HEAVY /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh
 DAILY GO-GUARD weekly=10 monthly=10
@@ -731,8 +731,8 @@ DRY-RUN START
 DRY-RUN START
 DRY-RUN START
 DAILY DRY-RUN planned=4
-DAILY END 2026-12-08T13:55:23+07:00
-OPENCODE_HOME CLEANUP stopped=0 path=/tmp/pg-green/standing-routine-ANSTJh/repo/.tmp/opencode-host-daily-3594351
+DAILY END 2026-12-08T14:18:21+07:00
+OPENCODE_HOME CLEANUP stopped=0 path=/tmp/pg-green/standing-routine-kHyYAa/repo/.tmp/opencode-host-daily-3789838
  stderr=: expected +0 to be 1 // Object.is equality
 
 - Expected
@@ -774,8 +774,8 @@ AssertionError: R-U1-31 freeze date constant: the freeze date must be named exac
 ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/13]⎯
 
  FAIL  tests/meta/standing-routine.test.ts > FR-24 U3 monthly 80 percent stop table > R-U3-8 window=monthly used=80.5
-AssertionError: R-U3-8 window=monthly used=80.5: stop line; stdout=DAILY START 2026-12-08T13:55:58+07:00
-DAILY OPENCODE_HOME /tmp/pg-green/standing-routine-vBT57s/repo/.tmp/opencode-host-daily-3601611
+AssertionError: R-U3-8 window=monthly used=80.5: stop line; stdout=DAILY START 2026-12-08T14:19:02+07:00
+DAILY OPENCODE_HOME /tmp/pg-green/standing-routine-PywZE0/repo/.tmp/opencode-host-daily-3797553
 DAILY CATCHUP local=2026-12-18 run_day=no board=0 due=19
 DAILY HEAVY /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh
 DAILY GO-GUARD weekly=10 monthly=80.5
@@ -784,8 +784,8 @@ DRY-RUN START
 DRY-RUN START
 DRY-RUN START
 DAILY DRY-RUN planned=4
-DAILY END 2026-12-08T13:55:59+07:00
-OPENCODE_HOME CLEANUP stopped=0 path=/tmp/pg-green/standing-routine-vBT57s/repo/.tmp/opencode-host-daily-3601611
+DAILY END 2026-12-08T14:19:02+07:00
+OPENCODE_HOME CLEANUP stopped=0 path=/tmp/pg-green/standing-routine-PywZE0/repo/.tmp/opencode-host-daily-3797553
  stderr=: expected [] to deeply equal [ Array(1) ]
 
 - Expected
@@ -808,8 +808,8 @@ OPENCODE_HOME CLEANUP stopped=0 path=/tmp/pg-green/standing-routine-vBT57s/repo/
 ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/13]⎯
 
  FAIL  tests/meta/standing-routine.test.ts > FR-24 U3 monthly 80 percent stop table > R-U3-9 window=monthly used=99
-AssertionError: R-U3-9 window=monthly used=99: stop line; stdout=DAILY START 2026-12-08T13:55:59+07:00
-DAILY OPENCODE_HOME /tmp/pg-green/standing-routine-BMxrQz/repo/.tmp/opencode-host-daily-3601831
+AssertionError: R-U3-9 window=monthly used=99: stop line; stdout=DAILY START 2026-12-08T14:19:03+07:00
+DAILY OPENCODE_HOME /tmp/pg-green/standing-routine-egQ1Kj/repo/.tmp/opencode-host-daily-3797784
 DAILY CATCHUP local=2026-12-18 run_day=no board=0 due=19
 DAILY HEAVY /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh
 DAILY GO-GUARD weekly=10 monthly=99
@@ -818,8 +818,8 @@ DRY-RUN START
 DRY-RUN START
 DRY-RUN START
 DAILY DRY-RUN planned=4
-DAILY END 2026-12-08T13:56:00+07:00
-OPENCODE_HOME CLEANUP stopped=0 path=/tmp/pg-green/standing-routine-BMxrQz/repo/.tmp/opencode-host-daily-3601831
+DAILY END 2026-12-08T14:19:03+07:00
+OPENCODE_HOME CLEANUP stopped=0 path=/tmp/pg-green/standing-routine-egQ1Kj/repo/.tmp/opencode-host-daily-3797784
  stderr=: expected [] to deeply equal [ Array(1) ]
 
 - Expected
@@ -928,7 +928,7 @@ AssertionError: R-U4-6 no old timer calendar in README: README.md must hold exac
 
  Test Files  1 failed (1)
       Tests  13 failed | 63 passed (76)
-   Start at  13:54:35
-   Duration  86.37s (tests 100%)
+   Start at  14:17:43
+   Duration  81.48s (tests 100%)
 
 JSON report written to /home/daniebo/Desktop/lending-desk-bench/harness/results.json

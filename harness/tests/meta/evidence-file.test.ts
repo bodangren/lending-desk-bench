@@ -6440,6 +6440,14 @@ describe("EV-170 to EV-179 FR-22 revision 10 hardening round", () => {
         fr17Pass(route, 2, "provisional", date, 80),
         fr17Pass(route, 3, "provisional", date, 70),
       ]);
+      // FR-24 U2 fixture input: list both routed Go bases so counted rows stay counted.
+      // Bare entries keep canonical_id and family null, as the omitted bases did.
+      const fr22S5Catalog = (scratch: Scratch): string => {
+        const base = readJson(catalogArg());
+        const path = join(scratch.inputs, "catalog-fr22-s5.json");
+        writeJson(path, { object: "list", data: [...(base.data as Json[]), { id: "opencode-go/family-a/sibling" }, { id: "opencode-go/family-b/sibling" }] });
+        return path;
+      };
       interface S5Row { name: string; request: Json; routed: string[]; reviews: Json[]; state: string; date: string | null; reason?: string }
       const rows: S5Row[] = [
         { name: "R-S5-1", request: { id: "fr22-s5-1", model_key: "family-a/sibling", effort: "high", role_type: "review", requested_at: "2026-12-01" }, routed: [routeA, routeB], reviews: [reviewEntry(routeA, "2026-12-05")], state: "scored", date: "2026-12-05" },
@@ -6459,7 +6467,10 @@ describe("EV-170 to EV-179 FR-22 revision 10 hardening round", () => {
           });
           const reqPath = join(scratch.inputs, `requests-${row.name.toLowerCase()}.json`);
           writeJson(reqPath, [row.request]);
-          const doc = goodRun(scratch, ["--requests", reqPath]).doc;
+          const doc = expectGood(runExporter(scratch, [
+            "--clock", String(EXPECTED.clock), "--bench-commit", scratch.head,
+            "--catalog", fr22S5Catalog(scratch), "--requests", reqPath,
+          ], {}, `evidence-fr22-175-${row.name.toLowerCase()}.json`), `EV-175 ${row.name} run`);
           const answers = doc.requests as Json[];
           expect(answers.length, `EV-175 ${row.name}: one answer`).toBe(1);
           const answer = answers[0];
@@ -6478,7 +6489,10 @@ describe("EV-170 to EV-179 FR-22 revision 10 hardening round", () => {
           { id: "family-a/sibling", model_key: "family-a/sibling", effort: "high", role_type: "review", requested_at: "2026-12-01" },
           { id: "family-b/sibling", model_key: "family-b/sibling", effort: "high", role_type: "review", requested_at: "2026-12-01" },
         ]);
-        const doc = goodRun(scratch, ["--requests", reqPath]).doc;
+        const doc = expectGood(runExporter(scratch, [
+          "--clock", String(EXPECTED.clock), "--bench-commit", scratch.head,
+          "--catalog", fr22S5Catalog(scratch), "--requests", reqPath,
+        ], {}, "evidence-fr22-175-adv-f2.json"), "EV-175 ADV-F2 run");
         const byId = Object.fromEntries((doc.requests as Json[]).map((a) => [String(a.id), a]));
         expect(byId["family-a/sibling"]?.state, "EV-175 ADV-F2: family-a scored").toBe("scored");
         expect(byId["family-b/sibling"]?.state, "EV-175 ADV-F2: family-b must not score on the sibling row").toBe("scheduled");
@@ -7290,6 +7304,19 @@ describe("EV-180 to EV-184 FR-23 Part A final fix round", () => {
           if (row.catalog) {
             catalogPath = join(scratch.inputs, `catalog-${row.name.toLowerCase()}.json`);
             writeJson(catalogPath, { object: "list", data: row.catalog });
+          } else {
+            // FR-24 U2 fixture input: list each routed Go base in the catalog.
+            // Bare entries keep canonical_id and family null, as omission did.
+            const base = readJson(catalogArg());
+            const entries = [...(base.data as Json[])];
+            for (const route of row.routed) {
+              const clean = route.split(" (")[0].split("#")[0];
+              if (clean.startsWith("opencode-go/") && !entries.some((entry) => entry.id === clean)) {
+                entries.push({ id: clean });
+              }
+            }
+            catalogPath = join(scratch.inputs, `catalog-${row.name.toLowerCase()}-listed.json`);
+            writeJson(catalogPath, { object: "list", data: entries });
           }
           const result = runExporter(scratch, [
             "--clock", String(EXPECTED.clock), "--bench-commit", scratch.head,

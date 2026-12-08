@@ -580,205 +580,205 @@ FAIL: EV-185 U2 applicability table: EV-185 FR-23 failures (1): R-U2-2-omits-go:
 FAIL: EV-186 U2 effect table: EV-186 FR-23 failures (1): R-U2-25-omits-go-counted: R-U2-25-omits-go-counted: marked counted row counted: expected true to be false // Object.is equality
 === Total: 144 checks (PASS=142, FAIL=2) ===
 
- ❯ tests/meta/evidence-file.test.ts (144 tests | 2 failed) 36667ms
+ ❯ tests/meta/evidence-file.test.ts (144 tests | 2 failed) 38218ms
    ✓ EV-1 to EV-11 file shape and publication (11)
-     ✓ EV-1 top-level keys are the eight FR-1 keys, with no filter key when unfiltered 104ms
-     ✓ EV-2 schema equals bench-evidence/1 99ms
-     ✓ EV-3 revision starts at 1, rises by 1 from previous, and rejects bad revisions 646ms
-     ✓ EV-4 published_at equals the clock override and parses without one 165ms
-     ✓ EV-5 bench_commit equals scratch HEAD and the override wins 173ms
-     ✓ EV-6 dirty and staged trees exit 2 with no file; clean tree exits 0 245ms
-     ✓ EV-7 suites hold six ids with 64-hex hashes; one score edit changes one hash 310ms
-     ✓ EV-8 atomic publication leaves no temp file and keeps previous bytes on failure 166ms
+     ✓ EV-1 top-level keys are the eight FR-1 keys, with no filter key when unfiltered 106ms
+     ✓ EV-2 schema equals bench-evidence/1 106ms
+     ✓ EV-3 revision starts at 1, rises by 1 from previous, and rejects bad revisions 653ms
+     ✓ EV-4 published_at equals the clock override and parses without one 178ms
+     ✓ EV-5 bench_commit equals scratch HEAD and the override wins 170ms
+     ✓ EV-6 dirty and staged trees exit 2 with no file; clean tree exits 0 247ms
+     ✓ EV-7 suites hold six ids with 64-hex hashes; one score edit changes one hash 313ms
+     ✓ EV-8 atomic publication leaves no temp file and keeps previous bytes on failure 161ms
      ✓ EV-9 exit 0 for a new revision, exit 3 on metadata-only change, exit 2 on usage errors 338ms
-     ✓ EV-10 each BENCH_EVIDENCE seam works alone and a flag beats its seam 1024ms
-     ✓ EV-11 with HOME at the scratch folder and no routes input exits 2 162ms
+     ✓ EV-10 each BENCH_EVIDENCE seam works alone and a flag beats its seam 1034ms
+     ✓ EV-11 with HOME at the scratch folder and no routes input exits 2 166ms
    ✓ EV-20 to EV-26 identity and count rule (7)
-     ✓ EV-20 key derivation table holds for at least eight route strings 98ms
-     ✓ EV-21 two providers with one key and null ids give two rows 102ms
-     ✓ EV-22 one key with two canonical ids gives two rows 107ms
-     ✓ EV-23 evidence at one effort never counts for another effort 103ms
-     ✓ EV-24 suite to role-type table holds and no row averages two suites 104ms
-     ✓ EV-25 count rule table per source file with malformed field reasons 316ms
-     ✓ EV-26 evidence_date is a source date, never the clock date 105ms
+     ✓ EV-20 key derivation table holds for at least eight route strings 103ms
+     ✓ EV-21 two providers with one key and null ids give two rows 104ms
+     ✓ EV-22 one key with two canonical ids gives two rows 101ms
+     ✓ EV-23 evidence at one effort never counts for another effort 104ms
+     ✓ EV-24 suite to role-type table holds and no row averages two suites 106ms
+     ✓ EV-25 count rule table per source file with malformed field reasons 326ms
+     ✓ EV-26 evidence_date is a source date, never the clock date 107ms
    ✓ EV-30 to EV-35 batch rows (6)
-     ✓ EV-30 each run holds run_id, date, score, state and four-class tokens 110ms
-     ✓ EV-31 tracks rows give null tokens; a benchmark n=1 row maps usage one to one 103ms
-     ✓ EV-32 regraded keeps run_id, old revision is withdrawn and leaves n, worst and median 106ms
-     ✓ EV-33 a malformed source row never carries the previous counted score 102ms
-     ✓ EV-34 review rows carry per-run recall and false claims or do not count 101ms
-     ✓ EV-35 a withdrawn mark in previous.json stays withdrawn 103ms
+     ✓ EV-30 each run holds run_id, date, score, state and four-class tokens 107ms
+     ✓ EV-31 tracks rows give null tokens; a benchmark n=1 row maps usage one to one 106ms
+     ✓ EV-32 regraded keeps run_id, old revision is withdrawn and leaves n, worst and median 111ms
+     ✓ EV-33 a malformed source row never carries the previous counted score 106ms
+     ✓ EV-34 review rows carry per-run recall and false claims or do not count 106ms
+     ✓ EV-35 a withdrawn mark in previous.json stays withdrawn 108ms
    ✓ EV-40 to EV-44 real-work rows (11)
-     ✓ EV-40 one merged model gives one mixed-effort row with aggregates once 103ms
-     ✓ EV-41 real-work tokens are null with the stated reason; window and sums follow the source 102ms
-     ✓ EV-42 real_work rows exist only for build, tests, record and acceptance 108ms
-     ✓ EV-43a absent run_check database gives no filter key and ignores outcome input 170ms
-     ✓ EV-43b only the checked left_pick=0 run enters the sums 338ms
-     ✓ EV-43c a database without the table or a column exits 2 and publishes nothing 711ms
-     ✓ EV-43d the database opens read-only on a read-only file 321ms
-     ✓ EV-43e with the database present the outcome input is the source 421ms
-     ✓ EV-43f database present with missing outcome input exits 2 and publishes nothing 382ms
-     ✓ EV-43g run-check flag beats seam; a named missing file exits 2; default path applies 614ms
-     ✓ EV-44 real-work counts at five and not at four; a null rate never counts 101ms
+     ✓ EV-40 one merged model gives one mixed-effort row with aggregates once 111ms
+     ✓ EV-41 real-work tokens are null with the stated reason; window and sums follow the source 110ms
+     ✓ EV-42 real_work rows exist only for build, tests, record and acceptance 111ms
+     ✓ EV-43a absent run_check database gives no filter key and ignores outcome input 174ms
+     ✓ EV-43b only the checked left_pick=0 run enters the sums 339ms
+     ✓ EV-43c a database without the table or a column exits 2 and publishes nothing 743ms
+     ✓ EV-43d the database opens read-only on a read-only file 347ms
+     ✓ EV-43e with the database present the outcome input is the source 430ms
+     ✓ EV-43f database present with missing outcome input exits 2 and publishes nothing 399ms
+     ✓ EV-43g run-check flag beats seam; a named missing file exits 2; default path applies 663ms
+     ✓ EV-44 real-work counts at five and not at four; a null rate never counts 108ms
    ✓ EV-50 to EV-53 coverage and read failures (4)
-     ✓ EV-50 coverage grid holds for every routed key and role type 100ms
-     ✓ EV-51 a routed model with no evidence never takes a sibling score 102ms
-     ✓ EV-52 empty routed list keeps rebuilt rows marked no evidence; a vanished previous row is not copied; renamed envelope exits 2 284ms
-     ✓ EV-53 failed catalog reads publish nothing; a named missing catalog exits 2; an unnamed path gives no catalog 431ms
+     ✓ EV-50 coverage grid holds for every routed key and role type 112ms
+     ✓ EV-51 a routed model with no evidence never takes a sibling score 106ms
+     ✓ EV-52 empty routed list keeps rebuilt rows marked no evidence; a vanished previous row is not copied; renamed envelope exits 2 295ms
+     ✓ EV-53 failed catalog reads publish nothing; a named missing catalog exits 2; an unnamed path gives no catalog 455ms
    ✓ EV-60 to EV-66 requests (7)
-     ✓ EV-60 requests is an empty list with no request source 100ms
-     ✓ EV-61 answers equal requests by id, seven of seven 100ms
-     ✓ EV-62 the PM subq request is skipped with the exact provider reason 223ms
-     ✓ EV-63 the scorable synthetic request is scored on the evidence date 100ms
-     ✓ EV-64 stale evidence and wrong effort never score a request 101ms
-     ✓ EV-65 unknown key, effort and role type give skipped answers with the rule name 101ms
-     ✓ EV-66 malformed request files fail closed or answer every request 335ms
+     ✓ EV-60 requests is an empty list with no request source 106ms
+     ✓ EV-61 answers equal requests by id, seven of seven 109ms
+     ✓ EV-62 the PM subq request is skipped with the exact provider reason 246ms
+     ✓ EV-63 the scorable synthetic request is scored on the evidence date 103ms
+     ✓ EV-64 stale evidence and wrong effort never score a request 106ms
+     ✓ EV-65 unknown key, effort and role type give skipped answers with the rule name 104ms
+     ✓ EV-66 malformed request files fail closed or answer every request 355ms
    ✓ EV-70 to EV-90 read failures and committed file (5)
-     ✓ EV-70 read-failure matrix per source and failure kind 980ms
-     ✓ EV-80 hostile source fields never reach the output 99ms
-     ✓ EV-81 leak check passes over the exporter output 209ms
-     ✓ EV-82 leak check bites on a planted private path (control first) 317ms
+     ✓ EV-70 read-failure matrix per source and failure kind 1039ms
+     ✓ EV-80 hostile source fields never reach the output 110ms
+     ✓ EV-81 leak check passes over the exporter output 226ms
+     ✓ EV-82 leak check bites on a planted private path (control first) 329ms
      ✓ EV-90 the committed evidence file matches the shape table 3ms
    ✓ guards that pass at Red (7)
      ✓ EV-G1 every fixture parses and the count equals the labeled count 3ms
      ✓ EV-G2 the coverage helper fails on empty rows 1ms
      ✓ EV-G3 the key table holds at least the labeled minimum 0ms
-     ✓ EV-G4 the scratch builder gives a clean tree 42ms
+     ✓ EV-G4 the scratch builder gives a clean tree 44ms
      ✓ EV-G5 fixture and live evidence hashes are unchanged 4ms
      ✓ EV-G6 the EV-90 validator rejects the ten bad copies 1ms
      ✓ EV-G7 the suite does not run as root 0ms
    ✓ EV-100 to EV-118 FR-13 run date and FR-14 run effort (19)
      ✓ EV-100 a dated run takes the UTC date of info.time.created; row evidence_date is the newest 102ms
-     ✓ EV-101 a run with no session export gets date null and stays in the row 99ms
-     ✓ EV-102 a regraded run keeps the agent run date from its session export 98ms
-     ✓ EV-103 a withdrawn run is ignored for row evidence_date; its record effort still gives the row effort 196ms
-     ✓ EV-104 a named effort on all runs becomes the row effort 109ms
-     ✓ EV-105 a named effort plus a default run gives mixed run effort 100ms
-     ✓ EV-106 two different named efforts give counted false with mixed run effort 100ms
-     ✓ EV-107 a null record variant with a default session variant gives effort default 102ms
-     ✓ EV-108 a default record wins over the route-suffix effort 98ms
-     ✓ EV-109 revision rises by 1 over a previous revision 2 file to revision 3 99ms
-     ✓ EV-110 BENCH_EVIDENCE_RUNS works and the --runs-dir flag beats the seam 203ms
-     ✓ EV-111 the FR-14 run makes no network call (no network import in the exporter) 103ms
-     ✓ EV-112 a run with no readable identity file gives no effort 296ms
-     ✓ EV-113 default runs plus missing-record runs give effort default 99ms
-     ✓ EV-114 a named run plus a default run with a named suffix gives mixed run effort and suffix effort 99ms
-     ✓ EV-115 real-work routes with one in-set effort keep counted true 99ms
-     ✓ EV-116 real-work routes of mixed effort give counted false with aggregates once 98ms
-     ✓ EV-117 a uniform variant outside the value set gives counted false and effort unrecorded 102ms
-     ✓ EV-118 the effort set holds and a default request matches a default row 160ms
+     ✓ EV-101 a run with no session export gets date null and stays in the row 108ms
+     ✓ EV-102 a regraded run keeps the agent run date from its session export 103ms
+     ✓ EV-103 a withdrawn run is ignored for row evidence_date; its record effort still gives the row effort 211ms
+     ✓ EV-104 a named effort on all runs becomes the row effort 106ms
+     ✓ EV-105 a named effort plus a default run gives mixed run effort 105ms
+     ✓ EV-106 two different named efforts give counted false with mixed run effort 101ms
+     ✓ EV-107 a null record variant with a default session variant gives effort default 104ms
+     ✓ EV-108 a default record wins over the route-suffix effort 101ms
+     ✓ EV-109 revision rises by 1 over a previous revision 2 file to revision 3 105ms
+     ✓ EV-110 BENCH_EVIDENCE_RUNS works and the --runs-dir flag beats the seam 214ms
+     ✓ EV-111 the FR-14 run makes no network call (no network import in the exporter) 110ms
+     ✓ EV-112 a run with no readable identity file gives no effort 311ms
+     ✓ EV-113 default runs plus missing-record runs give effort default 104ms
+     ✓ EV-114 a named run plus a default run with a named suffix gives mixed run effort and suffix effort 116ms
+     ✓ EV-115 real-work routes with one in-set effort keep counted true 105ms
+     ✓ EV-116 real-work routes of mixed effort give counted false with aggregates once 108ms
+     ✓ EV-117 a uniform variant outside the value set gives counted false and effort unrecorded 109ms
+     ✓ EV-118 the effort set holds and a default request matches a default row 169ms
    ✓ EV-120 to EV-132 FR-15 revision 4 outcomes rows (13)
-     ✓ EV-120 a previous rev3 row takes no copy (no stale twin, no vanished row) 101ms
-     ✓ EV-121 withdrawn marks carry by run_id across an effort change 98ms
-     ✓ EV-122 an all-withdrawn suite entry rebuilds counted false 100ms
-     ✓ EV-123 a new row holds the FR-15 fields with decided pass and fail counts 120ms
-     ✓ EV-124 a group needs ten decided runs; nine gives no row 118ms
-     ✓ EV-125 route cleaning excludes bad shapes and tallies them on stderr only 118ms
-     ✓ EV-126 left-pick exclusion keeps runs with no run_check row 200ms
-     ✓ EV-127 role mapping holds and build and acceptance keep real-work.json rows 118ms
-     ✓ EV-128 an outside-set effort gets a row counted false 117ms
-     ✓ EV-129 no column beyond the five allowed reaches the file; the database stays unchanged 127ms
-     ✓ EV-130 revision 4 over previous rev3 and real-work rows rebuilt 120ms
-     ✓ EV-131 BENCH_EVIDENCE_OUTCOMES_DB works and the flag beats the seam 199ms
-     ✓ EV-132 runs_checked counts checked left_pick 0 runs only 137ms
+     ✓ EV-120 a previous rev3 row takes no copy (no stale twin, no vanished row) 109ms
+     ✓ EV-121 withdrawn marks carry by run_id across an effort change 104ms
+     ✓ EV-122 an all-withdrawn suite entry rebuilds counted false 103ms
+     ✓ EV-123 a new row holds the FR-15 fields with decided pass and fail counts 127ms
+     ✓ EV-124 a group needs ten decided runs; nine gives no row 126ms
+     ✓ EV-125 route cleaning excludes bad shapes and tallies them on stderr only 126ms
+     ✓ EV-126 left-pick exclusion keeps runs with no run_check row 207ms
+     ✓ EV-127 role mapping holds and build and acceptance keep real-work.json rows 124ms
+     ✓ EV-128 an outside-set effort gets a row counted false 141ms
+     ✓ EV-129 no column beyond the five allowed reaches the file; the database stays unchanged 132ms
+     ✓ EV-130 revision 4 over previous rev3 and real-work rows rebuilt 126ms
+     ✓ EV-131 BENCH_EVIDENCE_OUTCOMES_DB works and the flag beats the seam 209ms
+     ✓ EV-132 runs_checked counts checked left_pick 0 runs only 143ms
    ✓ EV-133 to EV-140 FR-16 provisional review passes (8)
-     ✓ EV-133 three counted passes at floor 3 count; value 0 is carried; each run carries pass_state 100ms
-     ✓ EV-134 two counted passes give fewer than 3 counted passes 99ms
-     ✓ EV-135 a provisional pass missing a field fails the row with the missing-field reason 100ms
-     ✓ EV-136 a non-complete route stays uncounted with the route state reason 99ms
-     ✓ EV-137 a pass with another state does not count 99ms
-     ✓ EV-138 record batch rows and a route with no passes keep no evidence 198ms
-     ✓ EV-139 the real-work floor stays at MIN_COUNT 5 100ms
-     ✓ EV-140 revision 5 over previous rev4 and a withdrawn mark sticks 101ms
+     ✓ EV-133 three counted passes at floor 3 count; value 0 is carried; each run carries pass_state 109ms
+     ✓ EV-134 two counted passes give fewer than 3 counted passes 103ms
+     ✓ EV-135 a provisional pass missing a field fails the row with the missing-field reason 105ms
+     ✓ EV-136 a non-complete route stays uncounted with the route state reason 104ms
+     ✓ EV-137 a pass with another state does not count 105ms
+     ✓ EV-138 record batch rows and a route with no passes keep no evidence 206ms
+     ✓ EV-139 the real-work floor stays at MIN_COUNT 5 103ms
+     ✓ EV-140 revision 5 over previous rev4 and a withdrawn mark sticks 104ms
    ✓ EV-141 to EV-151 FR-17 revision 6 fix round (11)
-     ✓ EV-141 track arms recompute over live runs and each run carries arm; build rows carry arms; review runs have no arm 298ms
-     ✓ EV-142 a withdrawn review pass leaves the aggregates, the date and the floor 199ms
-     ✓ EV-143 every benchmark.json row of the FR-17 required-fields table gives its named reason 102ms
-     ✓ EV-144 every tracks.json row of the FR-17 table gives its named reason; review and real-work pins stay 310ms
-     ✓ EV-145 the bench order rule gives the out-of-order reason; outcome rows of each role type stay counted 220ms
-     ✓ EV-146 stored identity restores only on the same key and the exact route list 298ms
-     ✓ EV-147 nested envelope keys marked fix fail the read with exit 2 and publish nothing 589ms
-     ✓ EV-148 the request file answers every request under the default path, both shapes and the duplicate rule 703ms
-     ✓ EV-149 one outcome row per key effort and role type carries providers and the canonical rule 317ms
-     ✓ EV-150 revision 6 over previous rev5 with no network call 220ms
-     ✓ EV-151 the scratch git helper uses a scratch HOME and isolated git config 47ms
+     ✓ EV-141 track arms recompute over live runs and each run carries arm; build rows carry arms; review runs have no arm 315ms
+     ✓ EV-142 a withdrawn review pass leaves the aggregates, the date and the floor 216ms
+     ✓ EV-143 every benchmark.json row of the FR-17 required-fields table gives its named reason 103ms
+     ✓ EV-144 every tracks.json row of the FR-17 table gives its named reason; review and real-work pins stay 320ms
+     ✓ EV-145 the bench order rule gives the out-of-order reason; outcome rows of each role type stay counted 234ms
+     ✓ EV-146 stored identity restores only on the same key and the exact route list 312ms
+     ✓ EV-147 nested envelope keys marked fix fail the read with exit 2 and publish nothing 602ms
+     ✓ EV-148 the request file answers every request under the default path, both shapes and the duplicate rule 735ms
+     ✓ EV-149 one outcome row per key effort and role type carries providers and the canonical rule 334ms
+     ✓ EV-150 revision 6 over previous rev5 with no network call 234ms
+     ✓ EV-151 the scratch git helper uses a scratch HOME and isolated git config 49ms
    ✓ EV-152 to EV-157 FR-19 revision 7 fix round 2 (6)
-     ✓ EV-152 merged withdrawal eligibility comes from the merged live runs 162ms
-     ✓ EV-153 a stored canonical id never overrides a current catalog conflict on an outcome row 244ms
-     ✓ EV-154 a directory or socket at a request path fails the read with exit 2 and publishes nothing 362ms
-     ✓ EV-155 a present null or non-object tracks suite fails the read with exit 2 and publishes nothing 336ms
-     ✓ EV-156 a counted pass without a numeric score gives the missing-score reason; no counted row carries null aggregates 195ms
-     ✓ EV-157 revision 7 over previous rev6 with the merged live arm counted 102ms
+     ✓ EV-152 merged withdrawal eligibility comes from the merged live runs 168ms
+     ✓ EV-153 a stored canonical id never overrides a current catalog conflict on an outcome row 248ms
+     ✓ EV-154 a directory or socket at a request path fails the read with exit 2 and publishes nothing 370ms
+     ✓ EV-155 a present null or non-object tracks suite fails the read with exit 2 and publishes nothing 354ms
+     ✓ EV-156 a counted pass without a numeric score gives the missing-score reason; no counted row carries null aggregates 210ms
+     ✓ EV-157 revision 7 over previous rev6 with the merged live arm counted 104ms
    ✓ EV-158 to EV-169 FR-20 and FR-21 revision 8 and 9 fix rounds (12)
-     ✓ EV-158 plain-route sticky withdrawal keeps one default row with the live arm counted 160ms
-     ✓ EV-159 the FR-21 effort table gives one row per case for one and several entries in both sources 421ms
-     ✓ EV-160 both totals arrays [null] give counted false with missing score through the aggregate guard 100ms
-     ✓ EV-161 a named absent path for each changed source exits 2 and keeps the sentinel bytes 689ms
-     ✓ EV-162 the FR-20 spot cells (directory, empty, invalid, wrong top level, null nested) exit 2 2523ms
-     ✓ EV-163 unnamed default absent paths keep their no-input results 171ms
-     ✓ EV-164 a review pass score NaN and 1e309 give counted false with the non-finite reason and strict JSON 217ms
-     ✓ EV-165 each FR-20 numeric field row gives counted false with the non-finite reason and a null value 946ms
-     ✓ EV-166 the publication serializer uses allow_nan false and the output parses as strict JSON 122ms
-     ✓ EV-167 revision 8 over a previous revision 7 file 101ms
-     ✓ EV-168 the FR-21 reproducer rows R-E-A1, R-E-A2, R-E-C1 and R-E-C2 hold 206ms
-     ✓ EV-169 revision 9 over a previous revision 8 file 104ms
+     ✓ EV-158 plain-route sticky withdrawal keeps one default row with the live arm counted 169ms
+     ✓ EV-159 the FR-21 effort table gives one row per case for one and several entries in both sources 439ms
+     ✓ EV-160 both totals arrays [null] give counted false with missing score through the aggregate guard 102ms
+     ✓ EV-161 a named absent path for each changed source exits 2 and keeps the sentinel bytes 740ms
+     ✓ EV-162 the FR-20 spot cells (directory, empty, invalid, wrong top level, null nested) exit 2 2659ms
+     ✓ EV-163 unnamed default absent paths keep their no-input results 169ms
+     ✓ EV-164 a review pass score NaN and 1e309 give counted false with the non-finite reason and strict JSON 215ms
+     ✓ EV-165 each FR-20 numeric field row gives counted false with the non-finite reason and a null value 969ms
+     ✓ EV-166 the publication serializer uses allow_nan false and the output parses as strict JSON 118ms
+     ✓ EV-167 revision 8 over a previous revision 7 file 103ms
+     ✓ EV-168 the FR-21 reproducer rows R-E-A1, R-E-A2, R-E-C1 and R-E-C2 hold 211ms
+     ✓ EV-169 revision 9 over a previous revision 8 file 103ms
    ✓ EV-170 to EV-179 FR-22 revision 10 hardening round (10)
-     ✓ EV-170 S1 usage tokens loop over value kinds by field and over the combination rows 132ms
-     ✓ EV-171 S2 benchmark and tracks field tables give the first-defect reason and the published aggregates 225ms
-     ✓ EV-172 S2 review, producer and checker tables give first-defect reasons and derived nulls 231ms
+     ✓ EV-170 S1 usage tokens loop over value kinds by field and over the combination rows 138ms
+     ✓ EV-171 S2 benchmark and tracks field tables give the first-defect reason and the published aggregates 226ms
+     ✓ EV-172 S2 review, producer and checker tables give first-defect reasons and derived nulls 234ms
      ✓ EV-173 S3 effort source table over suffix kinds and record kinds 107ms
-     ✓ EV-174 S4 regrade shapes publish one run per run id 1425ms
-     ✓ EV-175 S5 request matching on the full model key 924ms
-     ✓ EV-176 S6 coverage identity on model key, canonical id and role type 503ms
-     ✓ EV-177 S7 legacy and outcome rows on one identity never merge 1322ms
-     ✓ EV-178 S8 UTC dates from started_at instants 238ms
-     ✓ EV-179 revision 10 over a previous revision 9 file 100ms
+     ✓ EV-174 S4 regrade shapes publish one run per run id 1474ms
+     ✓ EV-175 S5 request matching on the full model key 959ms
+     ✓ EV-176 S6 coverage identity on model key, canonical id and role type 518ms
+     ✓ EV-177 S7 legacy and outcome rows on one identity never merge 1371ms
+     ✓ EV-178 S8 UTC dates from started_at instants 257ms
+     ✓ EV-179 revision 10 over a previous revision 9 file 112ms
    ✓ EV-180 to EV-184 FR-23 Part A final fix round (5)
-     ✓ EV-180 T1 run-id dedup looped over the permutation matrix and the source shapes 298ms
-     ✓ EV-181 T2 one aggregate looped over the pass lists in source order 99ms
-     ✓ EV-182 T3 request matching looped over the requested keys and routed route sets 1448ms
-     ✓ EV-183 T4 usage wrong-type tokens looped over each field and each kind 123ms
-     ✓ EV-184 revision 10 over a previous revision 9 file 114ms
+     ✓ EV-180 T1 run-id dedup looped over the permutation matrix and the source shapes 321ms
+     ✓ EV-181 T2 one aggregate looped over the pass lists in source order 111ms
+     ✓ EV-182 T3 request matching looped over the requested keys and routed route sets 1529ms
+     ✓ EV-183 T4 usage wrong-type tokens looped over each field and each kind 128ms
+     ✓ EV-184 revision 10 over a previous revision 9 file 120ms
    ❯ EV-185 to EV-186 FR-24 U2 left-model effect (2)
-     × EV-185 U2 applicability table looped over route kind and catalog state 404ms
-     × EV-186 U2 effect table crossed with marked and unmarked applicability rows 416ms
+     × EV-185 U2 applicability table looped over route kind and catalog state 428ms
+     × EV-186 U2 effect table crossed with marked and unmarked applicability rows 430ms
 
 ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
 
  FAIL  tests/meta/evidence-file.test.ts > EV-185 to EV-186 FR-24 U2 left-model effect > EV-185 U2 applicability table looped over route kind and catalog state
 Error: EV-185 FR-23 failures (1): R-U2-2-omits-go: R-U2-2-omits-go: a marked counted row takes counted false: expected true to be false // Object.is equality
- ❯ fr23Finish tests/meta/evidence-file.test.ts:6906:34
-    6904|
-    6905| function fr23Finish(failures: string[], ev: string): void {
-    6906|   if (failures.length > 0) throw new Error(`${ev} FR-23 failures (${fa…
+ ❯ fr23Finish tests/meta/evidence-file.test.ts:6920:34
+    6918|
+    6919| function fr23Finish(failures: string[], ev: string): void {
+    6920|   if (failures.length > 0) throw new Error(`${ev} FR-23 failures (${fa…
        |                                  ^
-    6907| }
-    6908|
- ❯ tests/meta/evidence-file.test.ts:7526:7
+    6921| }
+    6922|
+ ❯ tests/meta/evidence-file.test.ts:7553:7
  ❯ check tests/meta/evidence-file.test.ts:61:11
- ❯ tests/meta/evidence-file.test.ts:7490:11
+ ❯ tests/meta/evidence-file.test.ts:7517:11
 
 ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
 
  FAIL  tests/meta/evidence-file.test.ts > EV-185 to EV-186 FR-24 U2 left-model effect > EV-186 U2 effect table crossed with marked and unmarked applicability rows
 Error: EV-186 FR-23 failures (1): R-U2-25-omits-go-counted: R-U2-25-omits-go-counted: marked counted row counted: expected true to be false // Object.is equality
- ❯ fr23Finish tests/meta/evidence-file.test.ts:6906:34
-    6904|
-    6905| function fr23Finish(failures: string[], ev: string): void {
-    6906|   if (failures.length > 0) throw new Error(`${ev} FR-23 failures (${fa…
+ ❯ fr23Finish tests/meta/evidence-file.test.ts:6920:34
+    6918|
+    6919| function fr23Finish(failures: string[], ev: string): void {
+    6920|   if (failures.length > 0) throw new Error(`${ev} FR-23 failures (${fa…
        |                                  ^
-    6907| }
-    6908|
- ❯ tests/meta/evidence-file.test.ts:7644:7
+    6921| }
+    6922|
+ ❯ tests/meta/evidence-file.test.ts:7671:7
  ❯ check tests/meta/evidence-file.test.ts:61:11
- ❯ tests/meta/evidence-file.test.ts:7533:11
+ ❯ tests/meta/evidence-file.test.ts:7560:11
 
 ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
 
 
  Test Files  1 failed (1)
       Tests  2 failed | 142 passed (144)
-   Start at  13:59:09
-   Duration  36.97s (tests 99%)
+   Start at  14:16:57
+   Duration  38.57s (tests 99%, transform 1%)
 
 JSON report written to /home/daniebo/Desktop/lending-desk-bench/harness/results.json
