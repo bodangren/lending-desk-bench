@@ -1975,7 +1975,7 @@ Role log note (F-C19):
   `green-p1l-project-checks.log`; the existing export tally is
   `green-p1l-export.log`.
 
-## Phase 1b: Part A reviews, acceptance and publication (Part A, due 2026-12-09)
+## Phase 1b: Part A reviews, acceptance and publication (Part A, due 2026-12-09) [checkpoint: 6d2b7a0]
 
 Tasks 1.10 to 1.14 re-run as a closure check on the HEAD after
 task 1.57, not to 9255df7. The closure check covers the FR-23
@@ -2019,16 +2019,27 @@ A Phase 1l publish moves the tests-repeats revision to 11.
   A, due 2026-12-09)" against the spec and the plan. Run the three gate
   commands from the Test commands section. Owner role: phase-acceptance.
   Phase acceptance PASS at c6fda31 (gates: gate file 142 passed; G-META-1, G-META-2 and PROJECT_CHECKS compares new_red 0; lint, leak check, blob check exit 0); Nit F1 recorded.
-- [ ] 1.7p Publish. Push local `main` with the last published
+- [x] 1.7p `6d2b7a0` Publish. Push local `main` with the last published
   revision of `docs/assets/data/evidence.json` (revision 9 on
   the Phase 1l exit 3 path; revision 10 only if Phase 1l
   publishes it) after tasks 1.10 to 1.14 pass. Owner:
   orchestrator through a one-off coder session with the PM card as
   authorization. Record the pushed range and `git rev-parse origin/main`.
-- [ ] 1.15 Report to the PM tools session: the part A commit id on `main`
+  Evidence: pushed range 9f4ff1f..6d2b7a0, 148 commits, push exit 0,
+  origin/main = 6d2b7a0 (coder one-off, PM card authorization and PM
+  decision 2026-12-08 04:45). Revision 9 is the published evidence file.
+- [x] 1.15 `6d2b7a0` Report to the PM tools session: the part A commit id on `main`
   and the "facts changed" list (evidence file live, schema, revision, row
   counts by area and role type). Send before the 2026-12-09 due date. Owner
   role: jr-green.
+  Evidence: report sent in the orchestrator reply of 2026-12-08. Part A
+  commit id 6d2b7a0 is on origin/main. Revision is 9. Row counts by role
+  type: tests 41 rows 22 counted 3 real 19 default 19 unrecorded 22 dated.
+  review 49/32/24/6/16/36; record 29/4/2/2/25/4; strategy 28/3/3/0/25/3;
+  build 60/33/1/39/20/42; acceptance 40/13/13/3/24/26; total 247 rows
+  109 counted. Facts changed: evidence file live on main, schema
+  bench-evidence/1, revision 9, 77 request answers (39 scheduled,
+  38 skipped).
 - Note 1.49: superseded by Phase 1k per the PM decision of
   2026-12-08 04:45 ICT. Tasks 1.50 to 1.53 carry the work.
   The `[x]` marker holds only a task with a commit SHA.
