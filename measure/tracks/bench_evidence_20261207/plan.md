@@ -2051,7 +2051,7 @@ A Phase 1l publish moves the tests-repeats revision to 11.
 The Red role writes the tests. It changes no file outside `harness/`
 test folders, fixtures, and `measure/`.
 
-- [ ] 2.1 Red: Add `harness/tests/meta/standing-routine.test.ts` with
+- [~] 2.1 Red: Add `harness/tests/meta/standing-routine.test.ts` with
   fixtures. The test checks that `harness/standing-routine.md` exists and
   names each routine step of FR-9, the card sentence "A new or changed model
   enters the next pick", the dated Go rule of FR-10 with its 2026-12-18 end
@@ -2059,7 +2059,7 @@ test folders, fixtures, and `measure/`.
   step the routine replaces (the Go-only pick and the scoreless-run skip).
   The test fails on the
   current tree because the routine does not exist. Owner role: mid-red.
-- [ ] 2.2 Red: Add the follower cases to the same file. The daily job, the
+- [~] 2.2 Red: Add the follower cases to the same file. The daily job, the
   two routine invokers (the `harness/cron-daily.sh` header comment and the
   README "Daily model schedule" link), and the README method section follow
   the routine text. The cases fail while `harness/cron-daily.sh` still runs
@@ -2069,7 +2069,7 @@ test folders, fixtures, and `measure/`.
   a time. Save the logs at `measure/runs/bench_evidence_20261207/`. Record
   the exit code and the failing case names in this task. Owner role:
   mid-red.
-- [ ] 2.4 Red: Add the watch-module cases with fixtures (catalog copy,
+- [~] 2.4 Red: Add the watch-module cases with fixtures (catalog copy,
   previous-state copy, clock override). The cases pin the FR-9a inputs
   (`BENCH_WATCH_CATALOG`, `BENCH_WATCH_PREV`, `BENCH_WATCH_CLOCK`), the
   output of one watch record plus events with `type`, `model_key`, and

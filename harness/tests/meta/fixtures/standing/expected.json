@@ -1,0 +1,11 @@
+{
+  "card_sentence": "A new or changed model enters the next pick",
+  "go_freeze_date": "2026-12-18",
+  "budget_percent_label": "80 percent",
+  "routine_path": "harness/standing-routine.md",
+  "retired_count": 2,
+  "readme_retired_fragments": [
+    "Test one untested model when one exists.",
+    "Test the model with the stalest last test date when no untested model exists."
+  ]
+}

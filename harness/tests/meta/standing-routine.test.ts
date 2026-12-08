@@ -1,0 +1,771 @@
+/**
+ * Part B gate tests for the standing routine (spec FR-9, FR-9a, FR-10).
+ *
+ * Artifact cases read committed text: the routine, the daily job header,
+ * and the README sections. Behavior cases run a copy of the daily job in
+ * a scratch Git repository with stub watch and exporter scripts.
+ * No case reads a live file, HOME, or the network (NFR-2).
+ * The job copy uses a scratch HOME and isolated git config.
+ */
+import { spawnSync } from "node:child_process";
+import { createHash } from "node:crypto";
+import {
+  copyFileSync,
+  existsSync,
+  mkdirSync,
+  mkdtempSync,
+  readFileSync,
+  readdirSync,
+  rmSync,
+  statSync,
+  symlinkSync,
+  writeFileSync,
+} from "node:fs";
+import { tmpdir } from "node:os";
+import { dirname, join, resolve } from "node:path";
+import { afterAll, describe, expect, it } from "vitest";
+
+const ROOT = resolve(import.meta.dirname, "../../..");
+const HARNESS = resolve(ROOT, "harness");
+const FIX = resolve(HARNESS, "tests/meta/fixtures/standing");
+const ROUTINE = resolve(HARNESS, "standing-routine.md");
+const CRON = resolve(HARNESS, "cron-daily.sh");
+const README = resolve(ROOT, "README.md");
+const DATE = "2026-10-26";
+const MODEL = "glm-5.2";
+
+type Json = Record<string, any>;
+
+let FAILED = 0;
+let PASS_COUNT = 0;
+let FAIL_COUNT = 0;
+const RESULTS: string[] = [];
+
+function pass(label: string): void {
+  PASS_COUNT += 1;
+  RESULTS.push(`PASS: ${label}`);
+}
+
+function fail(label: string, error: unknown): void {
+  FAILED = 1;
+  FAIL_COUNT += 1;
+  const message = error instanceof Error ? error.message : String(error);
+  RESULTS.push(`FAIL: ${label}: ${message}`);
+}
+
+async function check(label: string, assertion: () => void | Promise<void>): Promise<void> {
+  console.log(`=== ${label} ===`);
+  try {
+    await assertion();
+    pass(label);
+  } catch (error) {
+    fail(label, error);
+    throw error;
+  }
+}
+
+function readJson(path: string): Json {
+  return JSON.parse(readFileSync(path, "utf8")) as Json;
+}
+
+const EXPECTED: Json = readJson(join(FIX, "expected.json"));
+
+function textIfExists(path: string): string | null {
+  return existsSync(path) ? readFileSync(path, "utf8") : null;
+}
+
+function routineText(row: string): string {
+  const text = textIfExists(ROUTINE);
+  expect(text, `${row}: ${EXPECTED.routine_path} must exist`).not.toBeNull();
+  return text as string;
+}
+
+function sentences(text: string): string[] {
+  const out: string[] = [];
+  for (const line of text.split(/\r?\n/)) {
+    for (const part of line.split(/(?<=\.)\s+/)) {
+      const trimmed = part.trim();
+      if (trimmed !== "") out.push(trimmed);
+    }
+  }
+  return out;
+}
+
+function markdownSection(text: string, heading: string, row: string): string {
+  const lines = text.split(/\r?\n/);
+  const start = lines.findIndex((line) => new RegExp(`^##\\s+.*${heading}`, "i").test(line));
+  expect(start, `${row}: README section "${heading}" must exist`).toBeGreaterThanOrEqual(0);
+  let end = lines.length;
+  for (let i = start + 1; i < lines.length; i += 1) {
+    if (/^##\s+/.test(lines[i])) { end = i; break; }
+  }
+  return lines.slice(start, end).join("\n");
+}
+
+function stepIndex(text: string, step: number): number {
+  const numbered = new RegExp(`^[^\\S\\n]*${step}[\\.\\)]\\s`, "m").exec(text);
+  const named = new RegExp(`step\\s*${step}\\b`, "i").exec(text);
+  const found = [numbered?.index ?? -1, named?.index ?? -1].filter((n) => n >= 0);
+  return found.length > 0 ? Math.min(...found) : -1;
+}
+
+function stepSlice(text: string, step: number): string {
+  const start = stepIndex(text, step);
+  if (start < 0) return "";
+  let end = text.length;
+  for (let next = step + 1; next <= 5; next += 1) {
+    const at = stepIndex(text, next);
+    if (at > start) { end = at; break; }
+  }
+  return text.slice(start, end);
+}
+
+function hasAny(text: string, needles: string[]): boolean {
+  const lower = text.toLowerCase();
+  return needles.some((needle) => lower.includes(needle.toLowerCase()));
+}
+
+// ---------- SR-1 to SR-9: routine text rows (table-driven) ----------
+
+const STEP_ROWS: Array<{ id: string; name: string; step: number; groups: string[][] }> = [
+  {
+    id: "SR-1-step1", name: "step 1 evidence by role type", step: 1,
+    groups: [["review-run.sh"], ["review-set.ts"], ["allowedRoutes", "routed list"], ["bench-requests", "request file"]],
+  },
+  {
+    id: "SR-1-step2", name: "step 2 catalog watch", step: 2,
+    groups: [["watch-catalog.py"], ["new model"], ["left"], ["free"], ["allowance"], ["newer model"]],
+  },
+  {
+    id: "SR-1-step3", name: "step 3 real-work read", step: 3,
+    groups: [["outcome"]],
+  },
+  {
+    id: "SR-1-step4", name: "step 4 one publication", step: 4,
+    groups: [["one publication"], ["content"]],
+  },
+  {
+    id: "SR-1-step5", name: "step 5 daily budget", step: 5,
+    groups: [["budget"], ["percent"]],
+  },
+];
+
+describe("SR-1 to SR-9 routine text", () => {
+  it("SR-1 five numbered steps in order", async () => {
+    await check("SR-1 five numbered steps in order", () => {
+      const text = routineText("SR-1");
+      const positions = [1, 2, 3, 4, 5].map((step) => stepIndex(text, step));
+      for (let i = 0; i < 5; i += 1) {
+        expect(positions[i], `SR-1 step ${i + 1}: numbered marker must exist`).toBeGreaterThanOrEqual(0);
+      }
+      for (let i = 1; i < 5; i += 1) {
+        expect(positions[i], `SR-1 order: step ${i + 1} must follow step ${i}`).toBeGreaterThan(positions[i - 1]);
+      }
+    });
+  });
+
+  for (const row of STEP_ROWS) {
+    it(`${row.id} ${row.name}`, async () => {
+      await check(`${row.id} ${row.name}`, () => {
+        const text = routineText(row.id);
+        const slice = stepSlice(text, row.step);
+        expect(slice, `${row.id} ${row.name}: step ${row.step} section must exist`).not.toBe("");
+        for (const group of row.groups) {
+          expect(hasAny(slice, group), `${row.id} ${row.name}: step ${row.step} must name one of [${group.join(", ")}]`).toBe(true);
+        }
+      });
+    });
+  }
+
+  it("SR-2 card sentence exact", async () => {
+    await check("SR-2 card sentence exact", () => {
+      const text = routineText("SR-2");
+      const sentence = String(EXPECTED.card_sentence);
+      expect(text.includes(sentence), `SR-2 card sentence: routine must hold the exact sentence "${sentence}"`).toBe(true);
+    });
+  });
+
+  it("SR-3 dated Go freeze", async () => {
+    await check("SR-3 dated Go freeze", () => {
+      const text = routineText("SR-3");
+      const date = String(EXPECTED.go_freeze_date);
+      const all = sentences(text);
+      const dated = all.filter((line) => line.includes(date));
+      expect(dated.length, `SR-3 dated Go freeze: one sentence must hold ${date}`).toBeGreaterThanOrEqual(1);
+      const hit = dated.some((line) =>
+        /go/i.test(line) && /freeze|no new|wait|until|stop/i.test(line));
+      expect(hit, `SR-3 dated Go freeze: the ${date} sentence must name Go and the new-batch freeze`).toBe(true);
+      const undated = all.filter((line) =>
+        /never/i.test(line) && /go|batch|freeze/i.test(line) && !line.includes(date));
+      expect(undated, `SR-3 dated Go freeze: no undated permanent freeze sentence may remain; got ${undated.join(" | ")}`).toEqual([]);
+    });
+  });
+
+  it("SR-4 budget 80 percent stop", async () => {
+    await check("SR-4 budget 80 percent stop", () => {
+      const text = routineText("SR-4");
+      const label = String(EXPECTED.budget_percent_label);
+      const slice = stepSlice(text, 5);
+      expect(slice.includes(label), `SR-4 budget: step 5 must hold the labeled token "${label}"`).toBe(true);
+      expect(/weekly/i.test(slice), "SR-4 budget: step 5 must name the weekly window").toBe(true);
+      expect(/monthly/i.test(slice), "SR-4 budget: step 5 must name the monthly window").toBe(true);
+      expect(/stop/i.test(slice), "SR-4 budget: step 5 must name the stop rule").toBe(true);
+      const hit = sentences(text).some((line) => line.includes(label));
+      expect(hit, `SR-4 budget: a sentence must hold "${label}"`).toBe(true);
+    });
+  });
+
+  it("SR-5 retired steps exactly two", async () => {
+    await check("SR-5 retired steps exactly two", () => {
+      const text = routineText("SR-5");
+      const lines = text.split(/\r?\n/);
+      const start = lines.findIndex((line) => /retired/i.test(line) && /^#/.test(line.trim()));
+      expect(start, "SR-5 retired steps: a Retired steps heading must exist").toBeGreaterThanOrEqual(0);
+      let end = lines.length;
+      for (let i = start + 1; i < lines.length; i += 1) {
+        if (/^#{1,3}\s+/.test(lines[i].trim())) { end = i; break; }
+      }
+      const section = lines.slice(start + 1, end);
+      const items = section.filter((line) => /^\s*(?:[-*]|\d+\.)\s+/.test(line));
+      expect(items.length, `SR-5 retired steps: exactly ${EXPECTED.retired_count} items; got ${items.length}: ${items.join(" | ")}`)
+        .toBe(Number(EXPECTED.retired_count));
+      const joined = items.map((line) => line.toLowerCase());
+      expect(joined[0], "SR-5 retired steps: item 1 must name the Go-only pick with select_model and daily-pick.ts").toSatisfy(
+        (value: string) => /go-only/.test(value) && value.includes("select_model") && value.includes("daily-pick.ts"));
+      expect(joined[1], "SR-5 retired steps: item 2 must name the scoreless-run skip with publish_none_exit").toSatisfy(
+        (value: string) => /scoreless/.test(value) && value.includes("publish_none_exit"));
+    });
+  });
+
+  it("SR-9 no non-Go batch path", async () => {
+    await check("SR-9 no non-Go batch path", () => {
+      const text = routineText("SR-9");
+      const hit = hasAny(text, [
+        "no non-Go batch path",
+        "no non-go batch runs",
+        "non-Go batch path is outside",
+      ]);
+      expect(hit, "SR-9 no non-Go batch path: routine must state that Part B adds no non-Go batch path").toBe(true);
+    });
+  });
+});
+
+// ---------- Follower rows: daily job, invokers, README (tasks 2.1, 2.2) ----------
+
+const FOLLOWER_ROWS: Array<{ id: string; name: string; run: (ctx: { cron: string; readme: string; routine: string | null }) => void }> = [
+  {
+    id: "SR-6", name: "cron-daily header invoker",
+    run: ({ cron }) => {
+      const header = cron.split(/\r?\n/).slice(0, 40).join("\n");
+      expect(header.includes("harness/standing-routine.md"),
+        "SR-6 cron-daily header invoker: first 40 lines must name harness/standing-routine.md").toBe(true);
+    },
+  },
+  {
+    id: "SR-F-watch", name: "daily job runs the watch step",
+    run: ({ cron }) => {
+      const body = cron.split(/\r?\n/).slice(40).join("\n");
+      expect(body.includes("watch-catalog.py"),
+        "SR-F-watch daily job runs the watch step: harness/cron-daily.sh body must invoke watch-catalog.py").toBe(true);
+    },
+  },
+  {
+    id: "SR-F-export", name: "daily job runs the evidence export",
+    run: ({ cron }) => {
+      const body = cron.split(/\r?\n/).slice(40).join("\n");
+      expect(body.includes("export-evidence.py"),
+        "SR-F-export daily job runs the evidence export: harness/cron-daily.sh body must invoke export-evidence.py").toBe(true);
+    },
+  },
+  {
+    id: "SR-F-order", name: "watch before export in the daily job",
+    run: ({ cron }) => {
+      const body = cron.split(/\r?\n/).slice(40).join("\n");
+      const watch = body.indexOf("watch-catalog.py");
+      const exportAt = body.indexOf("export-evidence.py");
+      expect(watch, "SR-F-order watch before export: watch-catalog.py invocation must exist").toBeGreaterThanOrEqual(0);
+      expect(exportAt, "SR-F-order watch before export: export-evidence.py invocation must follow the watch").toBeGreaterThan(watch);
+    },
+  },
+  {
+    id: "SR-F-allow", name: "publish allow list holds evidence.json exactly",
+    run: ({ cron }) => {
+      const match = /PUBLISH_ALLOW=\(([^)]*)\)/.exec(cron);
+      expect(match, "SR-F-allow publish allow list: PUBLISH_ALLOW block must exist").not.toBeNull();
+      const entries = [...(match as RegExpExecArray)[1].matchAll(/"([^"]+)"/g)].map((m) => m[1]);
+      const hits = entries.filter((entry) => entry === "docs/assets/data/evidence.json");
+      expect(hits.length, `SR-F-allow publish allow list: evidence.json must appear exactly once; got ${hits.length}`).toBe(1);
+    },
+  },
+  {
+    id: "SR-7", name: "README Daily model schedule invoker",
+    run: ({ readme, routine }) => {
+      const section = markdownSection(readme, "Daily model schedule", "SR-7");
+      expect(section.includes("harness/standing-routine.md"),
+        "SR-7 README Daily model schedule invoker: section must link harness/standing-routine.md").toBe(true);
+      expect(routine, "SR-7 README Daily model schedule invoker: the linked routine file must exist").not.toBeNull();
+    },
+  },
+  {
+    id: "SR-8", name: "README Public results site method section",
+    run: ({ readme, routine }) => {
+      const section = markdownSection(readme, "Public results site", "SR-8");
+      expect(section.includes("docs/assets/data/evidence.json"),
+        "SR-8 README method section: Public results site must name docs/assets/data/evidence.json").toBe(true);
+      expect(section.includes("harness/standing-routine.md"),
+        "SR-8 README method section: Public results site must name harness/standing-routine.md").toBe(true);
+      expect(routine, "SR-8 README method section: the routine file must exist").not.toBeNull();
+      for (const fragment of EXPECTED.readme_retired_fragments as string[]) {
+        expect(readme.includes(fragment),
+          `SR-8 README method section: retired fragment must be gone: "${fragment}"`).toBe(false);
+      }
+    },
+  },
+];
+
+describe("follower cases SR-6 to SR-8 and SR-F", () => {
+  for (const row of FOLLOWER_ROWS) {
+    it(`${row.id} ${row.name}`, async () => {
+      await check(`${row.id} ${row.name}`, () => {
+        const cron = textIfExists(CRON);
+        expect(cron, `${row.id} ${row.name}: harness/cron-daily.sh must exist`).not.toBeNull();
+        const readme = textIfExists(README);
+        expect(readme, `${row.id} ${row.name}: README.md must exist`).not.toBeNull();
+        row.run({ cron: cron as string, readme: readme as string, routine: textIfExists(ROUTINE) });
+      });
+    });
+  }
+});
+
+// ---------- SR-W: job-copy behavior cases ----------
+
+type Fixture = {
+  root: string; repo: string; origin: string; home: string; bin: string;
+  runs: string; days: string; pricing: string; catalog: string; served: string;
+  quota: string; batch: string; sink: string; notify: string; calllog: string;
+  initial: string; meminfo: string;
+};
+type JobResult = { status: number | null; stdout: string; stderr: string };
+
+function script(path: string, body: string): void {
+  mkdirSync(dirname(path), { recursive: true });
+  writeFileSync(path, body, { mode: 0o755 });
+}
+
+function git(args: string[], cwd: string, home: string): string {
+  const r = spawnSync("git", args, {
+    cwd,
+    env: { PATH: "/usr/bin:/bin", HOME: home, GIT_CONFIG_GLOBAL: "/dev/null", GIT_CONFIG_SYSTEM: "/dev/null" },
+    encoding: "utf8",
+  });
+  if (r.status !== 0) throw new Error(`git ${args.join(" ")}: ${r.stderr}`);
+  return r.stdout.trim();
+}
+
+const BATCH_SOURCE = `#!/usr/bin/env node
+const fs = require('node:fs');
+const path = require('node:path');
+const args = process.argv.slice(2);
+const track = process.env.BENCH_TRACK || 'build';
+const model = args[1] || 'glm-5.2';
+for (const arm of ['a', 'b']) {
+  const id = arm + '-' + model.replaceAll('.', '-') + '-' + track + '-' + process.env.WEEK + '-r1';
+  const artifacts = path.join(process.env.BENCH_RUNS_ROOT, id, 'artifacts');
+  fs.mkdirSync(artifacts, {recursive:true});
+  fs.writeFileSync(path.join(artifacts, 'provenance.json'), JSON.stringify({executor:{kind:'opencode'}, model:'opencode-go/' + model, arm, track}));
+}
+const docs = process.env.STUB_DOCS_DIR;
+if (docs) {
+  fs.mkdirSync(path.join(docs, 'assets', 'data'), {recursive:true});
+  fs.writeFileSync(path.join(docs, 'assets', 'data', 'benchmark.json'), JSON.stringify({generated_at: '2026-10-26'}) + '\\n');
+}
+`;
+
+// Stub watch module: logs the call, prints one record JSON, exits 0.
+const WATCH_STUB = `#!/usr/bin/env python3
+import json, os, sys
+log = os.environ.get("SR_STUB_LOG")
+if log:
+    with open(log, "a", encoding="utf-8") as handle:
+        handle.write("watch\\n")
+print(json.dumps({"record": {"generated_at": "2026-12-11T01:00:00Z", "models": {}}, "events": []}))
+sys.exit(0)
+`;
+
+// Stub exporter: logs the call, then acts by SR_STUB_MODE.
+const EXPORT_STUB = `#!/usr/bin/env python3
+import json, os, sys
+log = os.environ.get("SR_STUB_LOG")
+if log:
+    with open(log, "a", encoding="utf-8") as handle:
+        handle.write("export\\n")
+mode = os.environ.get("SR_STUB_MODE", "write")
+def out_path():
+    args = sys.argv[1:]
+    for i, arg in enumerate(args):
+        if arg == "--out" and i + 1 < len(args):
+            return args[i + 1]
+        if arg.startswith("--out="):
+            return arg.split("=", 1)[1]
+    env_out = os.environ.get("BENCH_EVIDENCE_OUT")
+    if env_out:
+        return env_out
+    repo = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    return os.path.join(repo, "docs", "assets", "data", "evidence.json")
+def target():
+    path = out_path()
+    repo = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    if not os.path.isabs(path):
+        path = os.path.join(repo, path)
+    return path
+def write_doc(doc):
+    path = target()
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w", encoding="utf-8") as handle:
+        handle.write(json.dumps(doc) + "\\n")
+if mode == "exit3":
+    print("no content change: SR_STUB_NO_CHANGE")
+    sys.exit(3)
+if mode == "exit2":
+    print("SR_STUB_EXPORT_FAIL catalog", file=sys.stderr)
+    sys.exit(2)
+if mode == "write":
+    write_doc({"schema": "bench-evidence/1", "revision": 99, "stub": "SR_STUB_WRITE"})
+elif mode == "leak":
+    write_doc({"schema": "bench-evidence/1", "revision": 99, "operator": "SR_STUB_LEAK"})
+sys.exit(0)
+`;
+
+const REVIEW_STUB = `#!/usr/bin/env bash
+log="\${SR_STUB_LOG:-}"
+if [ -n "$log" ]; then printf 'review\\n' >> "$log"; fi
+exit 0
+`;
+
+function publicCatalogJson(live: string[]): string {
+  const data = live.map((id) => ({
+    id,
+    type: "chat",
+    cost: { text: { input: { price: 1 }, output: { price: 2 } } },
+  }));
+  const rawBody = JSON.stringify({ object: "list", data });
+  return JSON.stringify({
+    url: "https://opencode.ai/inference/go/v1/models",
+    fetched_at: "2026-12-04T10:00:00.000Z",
+    sha256: createHash("sha256").update(rawBody, "utf8").digest("hex"),
+    raw_body: rawBody,
+  });
+}
+
+function fixture(): Fixture {
+  const root = mkdtempSync(join(tmpdir(), "standing-routine-"));
+  const repo = join(root, "repo");
+  const origin = join(root, "origin.git");
+  const home = join(root, "home");
+  const bin = join(root, "bin");
+  const runs = join(root, "runs");
+  const days = join(root, "reports/daily");
+  const pricing = join(root, "pricing.json");
+  const catalog = join(root, "catalog.json");
+  const served = join(root, "served.txt");
+  const sink = join(root, "notify-sink.txt");
+  const meminfo = join(root, "meminfo");
+  const calllog = join(root, "stub-calls.txt");
+  for (const dir of [join(repo, "harness/model-guide"), home, bin, runs, days]) mkdirSync(dir, { recursive: true });
+
+  writeFileSync(pricing, JSON.stringify({
+    schema: 1, source: "test", retrieved: DATE, provider: "opencode-go",
+    high_usage_min_requests_per_month: 1, deepseek_rate: "off-peak", aliases: {},
+    apis: { "openai-completions": { baseUrl: "https://example.invalid" } },
+    models: { [MODEL]: {
+      name: MODEL, api: "openai-completions", high_usage: true, batch: true,
+      requests_per_month: 100, monthly_usage_usd: 15,
+      rates: { input: 0.1, output: 0.2, cacheRead: 0, cacheWrite: 0 },
+    } },
+  }));
+  writeFileSync(catalog, publicCatalogJson([MODEL]));
+  writeFileSync(served, `opencode-go/${MODEL}\n`);
+  writeFileSync(meminfo, "MemTotal: 16384000 kB\nMemAvailable: 16000000 kB\n");
+  writeFileSync(calllog, "");
+
+  copyFileSync(join(HARNESS, "cron-daily.sh"), join(repo, "harness/cron-daily.sh"));
+  copyFileSync(join(HARNESS, "opencode-host.sh"), join(repo, "harness/opencode-host.sh"));
+  copyFileSync(join(HARNESS, "ark-provider.sh"), join(repo, "harness/ark-provider.sh"));
+  copyFileSync(join(HARNESS, "model-guide/leak-check.ts"), join(repo, "harness/model-guide/leak-check.ts"));
+  for (const name of ["daily-pick.ts", "go-cost.ts", "candidate-contract.ts", "package.json", "toolchain.sh"])
+    symlinkSync(join(HARNESS, name), join(repo, "harness", name));
+  symlinkSync(join(HARNESS, "node_modules"), join(repo, "harness/node_modules"));
+  // Stub watch, exporter, and review steps. The job must call the stubs.
+  script(join(repo, "harness/watch-catalog.py"), WATCH_STUB);
+  script(join(repo, "harness/export-evidence.py"), EXPORT_STUB);
+  script(join(repo, "harness/model-guide/review-run.sh"), REVIEW_STUB);
+  script(join(repo, "harness/model-guide/review-set.ts"), REVIEW_STUB);
+  mkdirSync(join(repo, "docs/assets/data"), { recursive: true });
+  writeFileSync(join(repo, "docs/index.html"), "<html></html>\n");
+  writeFileSync(join(repo, "docs/assets/data/evidence.json"), JSON.stringify({ schema: "bench-evidence/1", revision: 1 }) + "\n");
+
+  git(["init", "-q", "-b", "main", repo], root, home);
+  git(["init", "-q", "--bare", "-b", "main", origin], root, home);
+  git(["config", "user.email", "routine@example.invalid"], repo, home);
+  git(["config", "user.name", "Routine Test"], repo, home);
+  git(["remote", "add", "origin", origin], repo, home);
+  git(["add", "docs", "harness"], repo, home);
+  git(["commit", "-q", "-m", "initial"], repo, home);
+  git(["push", "-q", "origin", "main"], repo, home);
+
+  const quota = join(root, "quota.cjs");
+  const batch = join(root, "batch.cjs");
+  const notify = join(root, "notify.sh");
+  script(batch, BATCH_SOURCE);
+  script(notify, `#!/usr/bin/env bash\nprintf '%s\\n' "$1" >> ${JSON.stringify(sink)}\n`);
+  script(join(bin, "openchamber"), "#!/usr/bin/env bash\nexit 0\n");
+
+  return {
+    root, repo, origin, home, bin, runs, days, pricing, catalog, served,
+    quota, batch, sink, notify, calllog,
+    initial: git(["rev-parse", "HEAD"], repo, home), meminfo,
+  };
+}
+
+/** A guard-stop day: the weekly window reads 81 percent, so zero batches run. */
+function writeQuotaStop(f: Fixture): void {
+  script(f.quota, `#!/usr/bin/env node
+process.stdout.write(JSON.stringify({usage:{windows:{weekly:{usedPercent:81},monthly:{usedPercent:10}}}}));
+`);
+}
+
+function runJob(f: Fixture, mode: string): JobResult {
+  const env: Record<string, string> = {
+    PATH: `${f.bin}:${dirname(process.execPath)}:/usr/bin:/bin`,
+    HOME: f.home, TMPDIR: f.root, TSX_DISABLE_CACHE: "1", _BENCH_ENV_LOADED: "1",
+    GIT_CONFIG_GLOBAL: "/dev/null", GIT_CONFIG_SYSTEM: "/dev/null",
+    BENCH_RUNS_ROOT: f.runs, BENCH_PRICING_PATH: f.pricing, BENCH_DAILY_DIR: f.days,
+    BENCH_DAILY_DATE: DATE, BENCH_DAILY_CATALOG: f.catalog, BENCH_DAILY_SERVED: f.served,
+    BENCH_DAILY_BATCH: f.batch, BENCH_DAILY_POST: "0", BENCH_DAILY_QUOTA_CMD: f.quota,
+    BENCH_DAILY_PUBLISH: "1", BENCH_DAILY_LOCK: join(f.root, "routine.lock"),
+    BENCH_DAILY_NOTIFY_CMD: f.notify,
+    STUB_DOCS_DIR: join(f.repo, "docs"),
+    SR_STUB_LOG: f.calllog, SR_STUB_MODE: mode,
+    BENCH_MEMINFO: f.meminfo,
+  };
+  const r = spawnSync("bash", [join(f.repo, "harness/cron-daily.sh")], {
+    cwd: f.repo, env, encoding: "utf8", timeout: 45_000, maxBuffer: 8 * 1024 * 1024,
+  });
+  if (r.error) throw new Error(`cron-daily.sh: ${r.error.message}`);
+  return { status: r.status, stdout: r.stdout ?? "", stderr: r.stderr ?? "" };
+}
+
+function lines(r: JobResult, prefix: string): string[] {
+  return (r.stdout + "\n" + r.stderr).split(/\r?\n/).filter((line) => line.startsWith(prefix));
+}
+
+function callLog(f: Fixture): string[] {
+  if (!existsSync(f.calllog)) return [];
+  return readFileSync(f.calllog, "utf8").split(/\r?\n/).filter((line) => line === "watch" || line === "export");
+}
+
+function originHead(f: Fixture): string {
+  return git(["rev-parse", "main"], f.origin, f.home);
+}
+
+function commitFiles(f: Fixture, sha: string): string[] {
+  return git(["show", "--name-only", "--format=", sha], f.repo, f.home).split("\n").filter(Boolean);
+}
+
+function plantDocs(f: Fixture): void {
+  mkdirSync(join(f.repo, "docs/assets/data"), { recursive: true });
+  writeFileSync(join(f.repo, "docs/assets/data/benchmark.json"), JSON.stringify({ generated_at: DATE }) + "\n");
+}
+
+function dayText(f: Fixture): string {
+  const parts: string[] = [];
+  const collect = (dir: string): void => {
+    if (!existsSync(dir)) return;
+    for (const name of readdirSync(dir).sort()) {
+      const path = join(dir, name);
+      if (statSync(path).isDirectory()) collect(path);
+      else if (name.endsWith(".json") || name.endsWith(".log") || name.endsWith(".txt")) {
+        try { parts.push(readFileSync(path, "utf8")); } catch { /* unreadable day text */ }
+      }
+    }
+  };
+  collect(f.days);
+  collect(join(f.repo, "reports"));
+  return parts.join("\n");
+}
+
+function jobCase(label: string, body: (f: Fixture) => void): void {
+  it(label, async () => {
+    console.log(`=== ${label} ===`);
+    const f = fixture();
+    try {
+      body(f);
+      pass(label);
+    } catch (error) {
+      fail(label, error);
+      throw error;
+    } finally {
+      rmSync(f.root, { recursive: true, force: true });
+    }
+  }, 120_000);
+}
+
+describe("SR-W job-copy behavior", () => {
+  jobCase("SR-G1 guard: a docs change publishes with no evidence write", (f) => {
+    writeQuotaStop(f);
+    plantDocs(f);
+    const r = runJob(f, "none");
+    const origin = originHead(f);
+    expect(origin, `SR-G1 guard: origin must move\n${r.stdout}\n${r.stderr}`).not.toBe(f.initial);
+    expect(commitFiles(f, origin), "SR-G1 guard: the commit must hold the planted docs change").toContain("docs/assets/data/benchmark.json");
+  });
+
+  jobCase("SR-W1 watch then export once before the publish commit", (f) => {
+    writeQuotaStop(f);
+    const r = runJob(f, "write");
+    expect(callLog(f), `SR-W1 order: call log must be watch then export, each once; stdout=${r.stdout} stderr=${r.stderr}`)
+      .toEqual(["watch", "export"]);
+    const origin = originHead(f);
+    expect(origin, "SR-W1 order: origin must move").not.toBe(f.initial);
+    expect(commitFiles(f, origin), "SR-W1 order: the publish commit must hold evidence.json").toContain("docs/assets/data/evidence.json");
+  });
+
+  jobCase("SR-W2 scoreless day still publishes the evidence change", (f) => {
+    writeQuotaStop(f);
+    const r = runJob(f, "write");
+    expect(lines(r, "DAILY PUBLISH none"), `SR-W2 scoreless publish: the line must not be DAILY PUBLISH none\n${r.stdout}\n${r.stderr}`).toEqual([]);
+    const origin = originHead(f);
+    expect(origin, "SR-W2 scoreless publish: origin must move on the evidence change").not.toBe(f.initial);
+    expect(commitFiles(f, origin), "SR-W2 scoreless publish: the commit must hold evidence.json").toContain("docs/assets/data/evidence.json");
+  });
+
+  jobCase("SR-W3 exporter exit 3 publishes nothing and records the reason", (f) => {
+    writeQuotaStop(f);
+    const r = runJob(f, "exit3");
+    const text = `${r.stdout}\n${r.stderr}\n${dayText(f)}`;
+    expect(callLog(f), "SR-W3 exit 3: the exporter stub must have run").toContain("export");
+    expect(r.status, `SR-W3 exit 3: the job must exit 3\n${r.stdout}\n${r.stderr}`).toBe(3);
+    expect(originHead(f), "SR-W3 exit 3: origin must stay unchanged").toBe(f.initial);
+    expect(text.includes("SR_STUB_NO_CHANGE"), "SR-W3 exit 3: the reason text must appear in the output or the day record").toBe(true);
+  });
+
+  jobCase("SR-W4 exporter exit 2 fails the job and commits nothing", (f) => {
+    writeQuotaStop(f);
+    const r = runJob(f, "exit2");
+    expect(callLog(f), "SR-W4 exit 2: the exporter stub must have run").toContain("export");
+    expect(r.status, `SR-W4 exit 2: the job must exit non-zero\n${r.stdout}\n${r.stderr}`).not.toBe(0);
+    expect(originHead(f), "SR-W4 exit 2: origin must stay unchanged").toBe(f.initial);
+    expect(git(["rev-parse", "HEAD"], f.repo, f.home), "SR-W4 exit 2: local HEAD must stay at the initial commit").toBe(f.initial);
+  });
+
+  jobCase("SR-W5 leak in the evidence candidate refuses the push", (f) => {
+    writeQuotaStop(f);
+    const r = runJob(f, "leak");
+    expect(callLog(f), "SR-W5 leak scan: the exporter stub must have run").toContain("export");
+    expect(r.status, `SR-W5 leak scan: the job must exit non-zero\n${r.stdout}\n${r.stderr}`).not.toBe(0);
+    expect(originHead(f), "SR-W5 leak scan: origin must stay unchanged").toBe(f.initial);
+  });
+});
+
+// ---------- SR-W6: exact allow match by extracted job functions ----------
+
+const ALLOW_SCRIPT = `#!/usr/bin/env bash
+set -u
+CRON="$1"; WORK="$2"; REPO="$3"; CRAFTED="$4"
+mkdir -p "$WORK"
+awk '
+BEGIN { cfg=1; Q=sprintf("%c",39) }
+{
+  if (js) {
+    if (substr($0,1,1) == Q) { js=0; if (fn || cfg) print; next }
+    if (fn || cfg) print
+    next
+  }
+  if ($0 ~ ("node -e " Q "$")) { js=1; if (fn || cfg) print; next }
+  if (fn) { print; if (/^\\}$/) fn=0; next }
+  if (/^[A-Za-z_][A-Za-z0-9_]* *\\(\\) *\\{/) { fn=1; cfg=0; print; next }
+  if (!cfg) next
+  if (arr) { print; if (/^\\)$/) arr=0; next }
+  if (/^[A-Za-z_][A-Za-z0-9_]*=\\($/) { arr=1; print; next }
+  if (/^[A-Za-z_][A-Za-z0-9_]*=/) { print; next }
+}
+' "$CRON" > "$WORK/job-lib.sh"
+. "$WORK/job-lib.sh"
+ROOT="$REPO"
+H="$REPO/harness"
+TMP_DIR="$WORK"
+PUB_WT="$REPO"
+PUBLISH_DIFF="$WORK/publish-diff"
+INGEST_PUBLISH=0
+publication_diff_paths() { printf '%s\\0' "$CRAFTED" > "$PUBLISH_DIFF"; return 0; }
+if publication_paths_allowed "base" "commit" 2> "$WORK/allow.err"; then
+  printf 'ALLOWED\\n'
+else
+  printf 'REFUSED\\n'
+fi
+printf -- '--stderr--\\n'
+cat "$WORK/allow.err"
+`;
+
+const ALLOW_ROWS: Array<{ name: string; path: string; want: string }> = [
+  { name: "evidence.json accepted", path: "docs/assets/data/evidence.json", want: "ALLOWED" },
+  { name: "evidence.jsonx refused", path: "docs/assets/data/evidence.jsonx", want: "REFUSED" },
+  { name: "evidence.json.bak refused", path: "docs/assets/data/evidence.json.bak", want: "REFUSED" },
+  { name: "other.json refused", path: "docs/assets/data/other.json", want: "REFUSED" },
+];
+
+describe("SR-W6 exact publish allow match", () => {
+  for (const row of ALLOW_ROWS) {
+    it(`SR-W6 ${row.name}`, async () => {
+      await check(`SR-W6 ${row.name}`, () => {
+        const root = mkdtempSync(join(tmpdir(), "standing-allow-"));
+        try {
+          const home = join(root, "home");
+          const work = join(root, "work");
+          mkdirSync(home, { recursive: true });
+          const jobScript = join(root, "job.sh");
+          writeFileSync(jobScript, ALLOW_SCRIPT, { mode: 0o755 });
+          const r = spawnSync("bash", [jobScript, CRON, work, ROOT, row.path], {
+            cwd: root, encoding: "utf8", timeout: 30_000,
+            env: { PATH: `${dirname(process.execPath)}:/usr/local/bin:/usr/bin:/bin`, HOME: home, TMPDIR: root },
+          });
+          if (r.error) throw new Error(`SR-W6 ${row.name}: ${r.error.message}`);
+          const first = (r.stdout ?? "").split(/\r?\n/)[0] ?? "";
+          expect(first, `SR-W6 ${row.name}: path ${row.path} must be ${row.want}; stdout=${r.stdout} stderr=${r.stderr}`).toBe(row.want);
+        } finally {
+          rmSync(root, { recursive: true, force: true });
+        }
+      });
+    });
+  }
+});
+
+// ---------- Guards that pass at Red ----------
+
+describe("guards that pass at Red", () => {
+  it("SR-G2 standing fixtures parse and hold labeled values", async () => {
+    await check("SR-G2 standing fixtures parse and hold labeled values", () => {
+      const fragments = EXPECTED.readme_retired_fragments as string[];
+      expect(fragments.length, "SR-G2 fixtures: readme_retired_fragments must hold 2 labeled fragments").toBe(2);
+      expect(Number(EXPECTED.retired_count), "SR-G2 fixtures: retired_count must parse as 2").toBe(2);
+      const readme = textIfExists(README) ?? "";
+      for (const fragment of fragments) {
+        // Positive control for SR-8: each fragment is a real base string.
+        // This guard only checks the fixture shape, not the live README.
+        expect(typeof fragment, "SR-G2 fixtures: each fragment must be a string").toBe("string");
+        expect(fragment.length, "SR-G2 fixtures: each fragment must be non-empty").toBeGreaterThan(0);
+        void readme;
+      }
+      const cron = textIfExists(CRON) ?? "";
+      expect(cron.includes("docs/assets/data/evidence.json"), "SR-G2 fixtures: cron PUBLISH_ALLOW base string must exist").toBe(true);
+    });
+  });
+});
+
+afterAll(() => {
+  for (const result of RESULTS) console.log(result);
+  console.log(`=== Total: ${PASS_COUNT + FAIL_COUNT} checks (PASS=${PASS_COUNT}, FAIL=${FAIL_COUNT}) ===`);
+  if (FAILED !== (FAIL_COUNT > 0 ? 1 : 0)) {
+    throw new Error("standing-routine test counters are inconsistent");
+  }
+});

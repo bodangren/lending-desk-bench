@@ -1,0 +1,13 @@
+{
+  "clock": "2026-12-11T01:00:00Z",
+  "clock_alt": "2026-12-12T01:00:00Z",
+  "catalog_model_count": 4,
+  "event_types": [
+    "allowance_changed",
+    "free_offer_ended",
+    "free_offer_new",
+    "left_model",
+    "new_model",
+    "newer_model_in_family"
+  ]
+}

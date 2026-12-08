@@ -1,0 +1,43 @@
+{
+  "object": "list",
+  "data": [
+    {
+      "id": "opencode-go/alpha-1",
+      "canonical_id": "acme/alpha-1",
+      "family": "Alpha",
+      "type": "chat",
+      "free": false,
+      "allowance": 100,
+      "cost": { "text": { "input": { "price": 0.1 }, "output": { "price": 0.2 } } },
+      "go": { "provider": "opencode-go", "monthly_usage": { "go": 100 }, "requests_per_month": 1000 }
+    },
+    {
+      "id": "opencode-go/beta-2",
+      "canonical_id": "acme/beta-2",
+      "family": "Beta",
+      "type": "chat",
+      "free": false,
+      "allowance": 50,
+      "cost": { "text": { "input": { "price": 0.3 }, "output": { "price": 0.4 } } },
+      "go": { "provider": "opencode-go", "monthly_usage": { "go": 50 }, "requests_per_month": 500 }
+    },
+    {
+      "id": "claude-agent/gamma-3",
+      "canonical_id": "anthropic/gamma-3",
+      "family": "Gamma",
+      "type": "chat",
+      "free": false,
+      "allowance": 80,
+      "cost": { "text": { "input": { "price": 0.5 }, "output": { "price": 0.6 } } }
+    },
+    {
+      "id": "opencode/subq-1",
+      "canonical_id": "subquadratic/subq-1",
+      "family": "Subq",
+      "type": "chat",
+      "free": true,
+      "allowance": 0,
+      "cost": { "text": { "input": { "price": 0 }, "output": { "price": 0 } } }
+    }
+  ]
+}
