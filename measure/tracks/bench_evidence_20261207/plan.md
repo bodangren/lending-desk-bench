@@ -2051,7 +2051,7 @@ A Phase 1l publish moves the tests-repeats revision to 11.
 The Red role writes the tests. It changes no file outside `harness/`
 test folders, fixtures, and `measure/`.
 
-- [~] 2.1 Red: Add `harness/tests/meta/standing-routine.test.ts` with
+- [x] 2.1 `6a75531` Red: Add `harness/tests/meta/standing-routine.test.ts` with
   fixtures. The test checks that `harness/standing-routine.md` exists and
   names each routine step of FR-9, the card sentence "A new or changed model
   enters the next pick", the dated Go rule of FR-10 with its 2026-12-18 end
@@ -2059,23 +2059,52 @@ test folders, fixtures, and `measure/`.
   step the routine replaces (the Go-only pick and the scoreless-run skip).
   The test fails on the
   current tree because the routine does not exist. Owner role: mid-red.
-- [~] 2.2 Red: Add the follower cases to the same file. The daily job, the
+  Evidence: 6a755318b89b5e8fdcc4cfff878f51fef5beb195 (test file and
+  fixtures). Cases SR-1 to SR-5 and SR-9 run as one row per FR-9 step.
+  Each failure message names its row. Fixtures sit in
+  `harness/tests/meta/fixtures/standing/expected.json`.
+- [x] 2.2 `6a75531` Red: Add the follower cases to the same file. The daily job, the
   two routine invokers (the `harness/cron-daily.sh` header comment and the
   README "Daily model schedule" link), and the README method section follow
   the routine text. The cases fail while `harness/cron-daily.sh` still runs
   the old Go-only pick without the watch, the real-work read, and the
   one-publication rule. Owner role: mid-red.
-- [ ] 2.3 Red: Run the gate test file through `heavy-run.sh`, one file at
+  Evidence: 6a755318b89b5e8fdcc4cfff878f51fef5beb195. Cases SR-6 to SR-8
+  and SR-F-watch, SR-F-export and SR-F-order check the followers. Cases
+  SR-W1 to SR-W6 run a job copy in a scratch repository. Guard SR-G1
+  passes at Red. Schedule tests that pin the old Go-only pick and need
+  Green changes or Green guards: `daily-schedule.test.ts` case 6.3.9
+  and the served-list cases; `daily-pick-retest.test.ts` case R4;
+  `daily-pick-board.test.ts`; `daily-pick-board-filter.test.ts`;
+  `go-pick-list.test.ts`; `daily-publish-notice.test.ts` cases N2 and
+  N13. Red pins no removal of the `daily-pick.ts` legacy output.
+- [~] 2.3 Red: Run the gate test file through `heavy-run.sh`, one file at
   a time. Save the logs at `measure/runs/bench_evidence_20261207/`. Record
   the exit code and the failing case names in this task. Owner role:
   mid-red.
-- [~] 2.4 Red: Add the watch-module cases with fixtures (catalog copy,
+  Evidence: 6a755318b89b5e8fdcc4cfff878f51fef5beb195. Standing-routine
+  exit code: 1. Tests: 22 failed, 7 passed, 29 total. Failing cases:
+  SR-1, SR-1-step1 to SR-1-step5, SR-2, SR-3, SR-4, SR-5, SR-9, SR-6,
+  SR-7, SR-8, SR-F-watch, SR-F-export, SR-F-order, SR-W1 to SR-W5.
+  Log: `measure/runs/bench_evidence_20261207/red-p2-standing-routine.log`.
+  Watch-catalog exit code: 1. Tests: 22 failed, 1 passed, 23 total.
+  Failing cases: WC-1 (7 seam rows), WC-2, WC-3 (6 event rows), WC-4
+  (4 exit rows), WC-5 (2 rows), WC-6 (2 rows). Log:
+  `measure/runs/bench_evidence_20261207/red-p2-watch-catalog.log`.
+  This task stays `[~]` until Green starts.
+- [x] 2.4 `6a75531` Red: Add the watch-module cases with fixtures (catalog copy,
   previous-state copy, clock override). The cases pin the FR-9a inputs
   (`BENCH_WATCH_CATALOG`, `BENCH_WATCH_PREV`, `BENCH_WATCH_CLOCK`), the
   output of one watch record plus events with `type`, `model_key`, and
   `detail`, exit 0 with or without events, exit 2 on a failed read, no
   events from a missing catalog file, and no left-model mark on a failed
   or renamed-envelope read. Fixture-only. Owner role: mid-red.
+  Evidence: 6a755318b89b5e8fdcc4cfff878f51fef5beb195. Cases WC-1 to
+  WC-6 sit in `harness/tests/meta/watch-catalog.test.ts`. Fixtures sit
+  in `harness/tests/meta/fixtures/watch/`. WC-3 loops the six event
+  types from the watch expected file. WC-4 loops the read-failure
+  classes. No exporter seam case is added for row effects. FR-9a names
+  no exporter watch input seam.
 - [ ] 2.5 Green: Rebase on latest `main` first (shared files with
   `go_catalog_20261203` and `site_prose_20261206`). Write
   `harness/standing-routine.md` with the steps of FR-9, the watch module

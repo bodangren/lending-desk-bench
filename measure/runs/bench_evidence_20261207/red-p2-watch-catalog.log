@@ -1,0 +1,687 @@
+
+ RUN  v5.1.2 /home/daniebo/Desktop/lending-desk-bench/harness
+
+stdout | tests/meta/watch-catalog.test.ts > WC-G1 fixture guard > WC-G1 fixture catalog parses with the labeled model count
+=== WC-G1 fixture catalog parses with the labeled model count ===
+
+stdout | tests/meta/watch-catalog.test.ts > WC-1 watch seams > WC-1-flags flags alone work
+=== WC-1-flags flags alone work ===
+
+stdout | tests/meta/watch-catalog.test.ts > WC-1 watch seams > WC-1-seam-catalog BENCH_WATCH_CATALOG alone works
+=== WC-1-seam-catalog BENCH_WATCH_CATALOG alone works ===
+
+stdout | tests/meta/watch-catalog.test.ts > WC-1 watch seams > WC-1-seam-prev BENCH_WATCH_PREV alone works
+=== WC-1-seam-prev BENCH_WATCH_PREV alone works ===
+
+stdout | tests/meta/watch-catalog.test.ts > WC-1 watch seams > WC-1-seam-clock BENCH_WATCH_CLOCK alone works
+=== WC-1-seam-clock BENCH_WATCH_CLOCK alone works ===
+
+stdout | tests/meta/watch-catalog.test.ts > WC-1 watch seams > WC-1-flag-beats-catalog-seam flag catalog beats the catalog seam
+=== WC-1-flag-beats-catalog-seam flag catalog beats the catalog seam ===
+
+stdout | tests/meta/watch-catalog.test.ts > WC-1 watch seams > WC-1-flag-beats-prev-seam flag previous beats the previous seam
+=== WC-1-flag-beats-prev-seam flag previous beats the previous seam ===
+
+stdout | tests/meta/watch-catalog.test.ts > WC-1 watch seams > WC-1-flag-beats-clock-seam flag clock beats the clock seam
+=== WC-1-flag-beats-clock-seam flag clock beats the clock seam ===
+
+stdout | tests/meta/watch-catalog.test.ts > WC-2 round-trip > WC-2 saved record as previous gives no events
+=== WC-2 saved record as previous gives no events ===
+
+stdout | tests/meta/watch-catalog.test.ts > WC-3 watch event types > WC-3-new_model new model fires
+=== WC-3-new_model new model fires ===
+
+stdout | tests/meta/watch-catalog.test.ts > WC-3 watch event types > WC-3-left_model left model fires
+=== WC-3-left_model left model fires ===
+
+stdout | tests/meta/watch-catalog.test.ts > WC-3 watch event types > WC-3-free_offer_new new free offer fires
+=== WC-3-free_offer_new new free offer fires ===
+
+stdout | tests/meta/watch-catalog.test.ts > WC-3 watch event types > WC-3-free_offer_ended ended free offer fires
+=== WC-3-free_offer_ended ended free offer fires ===
+
+stdout | tests/meta/watch-catalog.test.ts > WC-3 watch event types > WC-3-allowance_changed changed allowance fires
+=== WC-3-allowance_changed changed allowance fires ===
+
+stdout | tests/meta/watch-catalog.test.ts > WC-3 watch event types > WC-3-newer_model_in_family newer model in family fires
+=== WC-3-newer_model_in_family newer model in family fires ===
+
+stdout | tests/meta/watch-catalog.test.ts > WC-4 watch exit codes > WC-4-catalog-not-json catalog not JSON exits 2
+=== WC-4-catalog-not-json catalog not JSON exits 2 ===
+
+stdout | tests/meta/watch-catalog.test.ts > WC-4 watch exit codes > WC-4-catalog-renamed renamed catalog envelope exits 2
+=== WC-4-catalog-renamed renamed catalog envelope exits 2 ===
+
+stdout | tests/meta/watch-catalog.test.ts > WC-4 watch exit codes > WC-4-prev-not-json previous state not JSON exits 2
+=== WC-4-prev-not-json previous state not JSON exits 2 ===
+
+stdout | tests/meta/watch-catalog.test.ts > WC-4 watch exit codes > WC-4-prev-missing missing previous state exits 0 with no events
+=== WC-4-prev-missing missing previous state exits 0 with no events ===
+
+stdout | tests/meta/watch-catalog.test.ts > WC-5 missing catalog file > WC-5-flag missing catalog flag path gives no events
+=== WC-5-flag missing catalog flag path gives no events ===
+
+stdout | tests/meta/watch-catalog.test.ts > WC-5 missing catalog file > WC-5-seam missing catalog seam path gives no events
+=== WC-5-seam missing catalog seam path gives no events ===
+
+stdout | tests/meta/watch-catalog.test.ts > WC-6 failed reads mark no left model > WC-6-not-json not-JSON catalog marks no model left
+=== WC-6-not-json not-JSON catalog marks no model left ===
+
+stdout | tests/meta/watch-catalog.test.ts > WC-6 failed reads mark no left model > WC-6-renamed renamed catalog envelope marks no model left
+=== WC-6-renamed renamed catalog envelope marks no model left ===
+
+stdout | tests/meta/watch-catalog.test.ts
+PASS: WC-G1 fixture catalog parses with the labeled model count
+FAIL: WC-1-flags flags alone work: WC-1-flags: exit must be 0; stdout= stderr=python3: can't open file '/home/daniebo/Desktop/lending-desk-bench/harness/watch-catalog.py': [Errno 2] No such file or directory
+: expected 2 to be +0 // Object.is equality
+FAIL: WC-1-seam-catalog BENCH_WATCH_CATALOG alone works: WC-1-seam-catalog: exit must be 0; stdout= stderr=python3: can't open file '/home/daniebo/Desktop/lending-desk-bench/harness/watch-catalog.py': [Errno 2] No such file or directory
+: expected 2 to be +0 // Object.is equality
+FAIL: WC-1-seam-prev BENCH_WATCH_PREV alone works: WC-1-seam-prev control: exit must be 0; stdout= stderr=python3: can't open file '/home/daniebo/Desktop/lending-desk-bench/harness/watch-catalog.py': [Errno 2] No such file or directory
+: expected 2 to be +0 // Object.is equality
+FAIL: WC-1-seam-clock BENCH_WATCH_CLOCK alone works: WC-1-seam-clock: exit must be 0; stdout= stderr=python3: can't open file '/home/daniebo/Desktop/lending-desk-bench/harness/watch-catalog.py': [Errno 2] No such file or directory
+: expected 2 to be +0 // Object.is equality
+FAIL: WC-1-flag-beats-catalog-seam flag catalog beats the catalog seam: WC-1-flag-beats-catalog-seam: exit must be 0; stdout= stderr=python3: can't open file '/home/daniebo/Desktop/lending-desk-bench/harness/watch-catalog.py': [Errno 2] No such file or directory
+: expected 2 to be +0 // Object.is equality
+FAIL: WC-1-flag-beats-prev-seam flag previous beats the previous seam: WC-1-flag-beats-prev-seam control: exit must be 0; stdout= stderr=python3: can't open file '/home/daniebo/Desktop/lending-desk-bench/harness/watch-catalog.py': [Errno 2] No such file or directory
+: expected 2 to be +0 // Object.is equality
+FAIL: WC-1-flag-beats-clock-seam flag clock beats the clock seam: WC-1-flag-beats-clock-seam: exit must be 0; stdout= stderr=python3: can't open file '/home/daniebo/Desktop/lending-desk-bench/harness/watch-catalog.py': [Errno 2] No such file or directory
+: expected 2 to be +0 // Object.is equality
+FAIL: WC-2 saved record as previous gives no events: WC-2 control: exit must be 0; stdout= stderr=python3: can't open file '/home/daniebo/Desktop/lending-desk-bench/harness/watch-catalog.py': [Errno 2] No such file or directory
+: expected 2 to be +0 // Object.is equality
+FAIL: WC-3-new_model new model fires: WC-3-new_model control: exit must be 0; stdout= stderr=python3: can't open file '/home/daniebo/Desktop/lending-desk-bench/harness/watch-catalog.py': [Errno 2] No such file or directory
+: expected 2 to be +0 // Object.is equality
+FAIL: WC-3-left_model left model fires: WC-3-left_model control: exit must be 0; stdout= stderr=python3: can't open file '/home/daniebo/Desktop/lending-desk-bench/harness/watch-catalog.py': [Errno 2] No such file or directory
+: expected 2 to be +0 // Object.is equality
+FAIL: WC-3-free_offer_new new free offer fires: WC-3-free_offer_new control: exit must be 0; stdout= stderr=python3: can't open file '/home/daniebo/Desktop/lending-desk-bench/harness/watch-catalog.py': [Errno 2] No such file or directory
+: expected 2 to be +0 // Object.is equality
+FAIL: WC-3-free_offer_ended ended free offer fires: WC-3-free_offer_ended control: exit must be 0; stdout= stderr=python3: can't open file '/home/daniebo/Desktop/lending-desk-bench/harness/watch-catalog.py': [Errno 2] No such file or directory
+: expected 2 to be +0 // Object.is equality
+FAIL: WC-3-allowance_changed changed allowance fires: WC-3-allowance_changed control: exit must be 0; stdout= stderr=python3: can't open file '/home/daniebo/Desktop/lending-desk-bench/harness/watch-catalog.py': [Errno 2] No such file or directory
+: expected 2 to be +0 // Object.is equality
+FAIL: WC-3-newer_model_in_family newer model in family fires: WC-3-newer_model_in_family control: exit must be 0; stdout= stderr=python3: can't open file '/home/daniebo/Desktop/lending-desk-bench/harness/watch-catalog.py': [Errno 2] No such file or directory
+: expected 2 to be +0 // Object.is equality
+FAIL: WC-4-catalog-not-json catalog not JSON exits 2: WC-4-catalog-not-json control: exit must be 0; stdout= stderr=python3: can't open file '/home/daniebo/Desktop/lending-desk-bench/harness/watch-catalog.py': [Errno 2] No such file or directory
+: expected 2 to be +0 // Object.is equality
+FAIL: WC-4-catalog-renamed renamed catalog envelope exits 2: WC-4-catalog-renamed control: exit must be 0; stdout= stderr=python3: can't open file '/home/daniebo/Desktop/lending-desk-bench/harness/watch-catalog.py': [Errno 2] No such file or directory
+: expected 2 to be +0 // Object.is equality
+FAIL: WC-4-prev-not-json previous state not JSON exits 2: WC-4-prev-not-json control: exit must be 0; stdout= stderr=python3: can't open file '/home/daniebo/Desktop/lending-desk-bench/harness/watch-catalog.py': [Errno 2] No such file or directory
+: expected 2 to be +0 // Object.is equality
+FAIL: WC-4-prev-missing missing previous state exits 0 with no events: WC-4-prev-missing control: exit must be 0; stdout= stderr=python3: can't open file '/home/daniebo/Desktop/lending-desk-bench/harness/watch-catalog.py': [Errno 2] No such file or directory
+: expected 2 to be +0 // Object.is equality
+FAIL: WC-5-flag missing catalog flag path gives no events: WC-5-flag: exit must be 0; stdout= stderr=python3: can't open file '/home/daniebo/Desktop/lending-desk-bench/harness/watch-catalog.py': [Errno 2] No such file or directory
+: expected 2 to be +0 // Object.is equality
+FAIL: WC-5-seam missing catalog seam path gives no events: WC-5-seam: exit must be 0; stdout= stderr=python3: can't open file '/home/daniebo/Desktop/lending-desk-bench/harness/watch-catalog.py': [Errno 2] No such file or directory
+: expected 2 to be +0 // Object.is equality
+FAIL: WC-6-not-json not-JSON catalog marks no model left: WC-6-not-json control: exit must be 0; stdout= stderr=python3: can't open file '/home/daniebo/Desktop/lending-desk-bench/harness/watch-catalog.py': [Errno 2] No such file or directory
+: expected 2 to be +0 // Object.is equality
+FAIL: WC-6-renamed renamed catalog envelope marks no model left: WC-6-renamed control: exit must be 0; stdout= stderr=python3: can't open file '/home/daniebo/Desktop/lending-desk-bench/harness/watch-catalog.py': [Errno 2] No such file or directory
+: expected 2 to be +0 // Object.is equality
+=== Total: 23 checks (PASS=1, FAIL=22) ===
+
+ ❯ tests/meta/watch-catalog.test.ts (23 tests | 22 failed) 258ms
+   ✓ WC-G1 fixture guard (1)
+     ✓ WC-G1 fixture catalog parses with the labeled model count 2ms
+   ❯ WC-1 watch seams (7)
+     × WC-1-flags flags alone work 16ms
+     × WC-1-seam-catalog BENCH_WATCH_CATALOG alone works 13ms
+     × WC-1-seam-prev BENCH_WATCH_PREV alone works 11ms
+     × WC-1-seam-clock BENCH_WATCH_CLOCK alone works 11ms
+     × WC-1-flag-beats-catalog-seam flag catalog beats the catalog seam 11ms
+     × WC-1-flag-beats-prev-seam flag previous beats the previous seam 11ms
+     × WC-1-flag-beats-clock-seam flag clock beats the clock seam 10ms
+   ❯ WC-2 round-trip (1)
+     × WC-2 saved record as previous gives no events 11ms
+   ❯ WC-3 watch event types (6)
+     × WC-3-new_model new model fires 11ms
+     × WC-3-left_model left model fires 11ms
+     × WC-3-free_offer_new new free offer fires 11ms
+     × WC-3-free_offer_ended ended free offer fires 11ms
+     × WC-3-allowance_changed changed allowance fires 11ms
+     × WC-3-newer_model_in_family newer model in family fires 11ms
+   ❯ WC-4 watch exit codes (4)
+     × WC-4-catalog-not-json catalog not JSON exits 2 11ms
+     × WC-4-catalog-renamed renamed catalog envelope exits 2 12ms
+     × WC-4-prev-not-json previous state not JSON exits 2 11ms
+     × WC-4-prev-missing missing previous state exits 0 with no events 13ms
+   ❯ WC-5 missing catalog file (2)
+     × WC-5-flag missing catalog flag path gives no events 12ms
+     × WC-5-seam missing catalog seam path gives no events 11ms
+   ❯ WC-6 failed reads mark no left model (2)
+     × WC-6-not-json not-JSON catalog marks no model left 12ms
+     × WC-6-renamed renamed catalog envelope marks no model left 11ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 22 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/meta/watch-catalog.test.ts > WC-1 watch seams > WC-1-flags flags alone work
+AssertionError: WC-1-flags: exit must be 0; stdout= stderr=python3: can't open file '/home/daniebo/Desktop/lending-desk-bench/harness/watch-catalog.py': [Errno 2] No such file or directory
+: expected 2 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 2
+
+ ❯ expectGood tests/meta/watch-catalog.test.ts:116:100
+    114|
+    115| function expectGood(result: RunResult, row: string): Json {
+    116|   expect(result.status, `${row}: exit must be 0; stdout=${result.stdou…
+       |                                                                                                    ^
+    117|   return parseDoc(result, row);
+    118| }
+ ❯ Object.run tests/meta/watch-catalog.test.ts:194:19
+ ❯ tests/meta/watch-catalog.test.ts:268:13
+ ❯ check tests/meta/watch-catalog.test.ts:52:11
+ ❯ tests/meta/watch-catalog.test.ts:266:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/22]⎯
+
+ FAIL  tests/meta/watch-catalog.test.ts > WC-1 watch seams > WC-1-seam-catalog BENCH_WATCH_CATALOG alone works
+AssertionError: WC-1-seam-catalog: exit must be 0; stdout= stderr=python3: can't open file '/home/daniebo/Desktop/lending-desk-bench/harness/watch-catalog.py': [Errno 2] No such file or directory
+: expected 2 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 2
+
+ ❯ expectGood tests/meta/watch-catalog.test.ts:116:100
+    114|
+    115| function expectGood(result: RunResult, row: string): Json {
+    116|   expect(result.status, `${row}: exit must be 0; stdout=${result.stdou…
+       |                                                                                                    ^
+    117|   return parseDoc(result, row);
+    118| }
+ ❯ Object.run tests/meta/watch-catalog.test.ts:203:19
+ ❯ tests/meta/watch-catalog.test.ts:268:13
+ ❯ check tests/meta/watch-catalog.test.ts:52:11
+ ❯ tests/meta/watch-catalog.test.ts:266:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/22]⎯
+
+ FAIL  tests/meta/watch-catalog.test.ts > WC-1 watch seams > WC-1-seam-prev BENCH_WATCH_PREV alone works
+AssertionError: WC-1-seam-prev control: exit must be 0; stdout= stderr=python3: can't open file '/home/daniebo/Desktop/lending-desk-bench/harness/watch-catalog.py': [Errno 2] No such file or directory
+: expected 2 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 2
+
+ ❯ expectGood tests/meta/watch-catalog.test.ts:116:100
+    114|
+    115| function expectGood(result: RunResult, row: string): Json {
+    116|   expect(result.status, `${row}: exit must be 0; stdout=${result.stdou…
+       |                                                                                                    ^
+    117|   return parseDoc(result, row);
+    118| }
+ ❯ baselinePrev tests/meta/watch-catalog.test.ts:138:15
+ ❯ Object.run tests/meta/watch-catalog.test.ts:211:25
+ ❯ tests/meta/watch-catalog.test.ts:268:13
+ ❯ check tests/meta/watch-catalog.test.ts:52:11
+ ❯ tests/meta/watch-catalog.test.ts:266:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/22]⎯
+
+ FAIL  tests/meta/watch-catalog.test.ts > WC-1 watch seams > WC-1-seam-clock BENCH_WATCH_CLOCK alone works
+AssertionError: WC-1-seam-clock: exit must be 0; stdout= stderr=python3: can't open file '/home/daniebo/Desktop/lending-desk-bench/harness/watch-catalog.py': [Errno 2] No such file or directory
+: expected 2 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 2
+
+ ❯ expectGood tests/meta/watch-catalog.test.ts:116:100
+    114|
+    115| function expectGood(result: RunResult, row: string): Json {
+    116|   expect(result.status, `${row}: exit must be 0; stdout=${result.stdou…
+       |                                                                                                    ^
+    117|   return parseDoc(result, row);
+    118| }
+ ❯ Object.run tests/meta/watch-catalog.test.ts:222:19
+ ❯ tests/meta/watch-catalog.test.ts:268:13
+ ❯ check tests/meta/watch-catalog.test.ts:52:11
+ ❯ tests/meta/watch-catalog.test.ts:266:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/22]⎯
+
+ FAIL  tests/meta/watch-catalog.test.ts > WC-1 watch seams > WC-1-flag-beats-catalog-seam flag catalog beats the catalog seam
+AssertionError: WC-1-flag-beats-catalog-seam: exit must be 0; stdout= stderr=python3: can't open file '/home/daniebo/Desktop/lending-desk-bench/harness/watch-catalog.py': [Errno 2] No such file or directory
+: expected 2 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 2
+
+ ❯ expectGood tests/meta/watch-catalog.test.ts:116:100
+    114|
+    115| function expectGood(result: RunResult, row: string): Json {
+    116|   expect(result.status, `${row}: exit must be 0; stdout=${result.stdou…
+       |                                                                                                    ^
+    117|   return parseDoc(result, row);
+    118| }
+ ❯ Object.run tests/meta/watch-catalog.test.ts:232:19
+ ❯ tests/meta/watch-catalog.test.ts:268:13
+ ❯ check tests/meta/watch-catalog.test.ts:52:11
+ ❯ tests/meta/watch-catalog.test.ts:266:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/22]⎯
+
+ FAIL  tests/meta/watch-catalog.test.ts > WC-1 watch seams > WC-1-flag-beats-prev-seam flag previous beats the previous seam
+AssertionError: WC-1-flag-beats-prev-seam control: exit must be 0; stdout= stderr=python3: can't open file '/home/daniebo/Desktop/lending-desk-bench/harness/watch-catalog.py': [Errno 2] No such file or directory
+: expected 2 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 2
+
+ ❯ expectGood tests/meta/watch-catalog.test.ts:116:100
+    114|
+    115| function expectGood(result: RunResult, row: string): Json {
+    116|   expect(result.status, `${row}: exit must be 0; stdout=${result.stdou…
+       |                                                                                                    ^
+    117|   return parseDoc(result, row);
+    118| }
+ ❯ baselinePrev tests/meta/watch-catalog.test.ts:138:15
+ ❯ Object.run tests/meta/watch-catalog.test.ts:241:25
+ ❯ tests/meta/watch-catalog.test.ts:268:13
+ ❯ check tests/meta/watch-catalog.test.ts:52:11
+ ❯ tests/meta/watch-catalog.test.ts:266:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/22]⎯
+
+ FAIL  tests/meta/watch-catalog.test.ts > WC-1 watch seams > WC-1-flag-beats-clock-seam flag clock beats the clock seam
+AssertionError: WC-1-flag-beats-clock-seam: exit must be 0; stdout= stderr=python3: can't open file '/home/daniebo/Desktop/lending-desk-bench/harness/watch-catalog.py': [Errno 2] No such file or directory
+: expected 2 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 2
+
+ ❯ expectGood tests/meta/watch-catalog.test.ts:116:100
+    114|
+    115| function expectGood(result: RunResult, row: string): Json {
+    116|   expect(result.status, `${row}: exit must be 0; stdout=${result.stdou…
+       |                                                                                                    ^
+    117|   return parseDoc(result, row);
+    118| }
+ ❯ Object.run tests/meta/watch-catalog.test.ts:254:19
+ ❯ tests/meta/watch-catalog.test.ts:268:13
+ ❯ check tests/meta/watch-catalog.test.ts:52:11
+ ❯ tests/meta/watch-catalog.test.ts:266:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/22]⎯
+
+ FAIL  tests/meta/watch-catalog.test.ts > WC-2 round-trip > WC-2 saved record as previous gives no events
+AssertionError: WC-2 control: exit must be 0; stdout= stderr=python3: can't open file '/home/daniebo/Desktop/lending-desk-bench/harness/watch-catalog.py': [Errno 2] No such file or directory
+: expected 2 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 2
+
+ ❯ expectGood tests/meta/watch-catalog.test.ts:116:100
+    114|
+    115| function expectGood(result: RunResult, row: string): Json {
+    116|   expect(result.status, `${row}: exit must be 0; stdout=${result.stdou…
+       |                                                                                                    ^
+    117|   return parseDoc(result, row);
+    118| }
+ ❯ baselinePrev tests/meta/watch-catalog.test.ts:138:15
+ ❯ tests/meta/watch-catalog.test.ts:280:25
+ ❯ check tests/meta/watch-catalog.test.ts:52:11
+ ❯ tests/meta/watch-catalog.test.ts:278:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/22]⎯
+
+ FAIL  tests/meta/watch-catalog.test.ts > WC-3 watch event types > WC-3-new_model new model fires
+AssertionError: WC-3-new_model control: exit must be 0; stdout= stderr=python3: can't open file '/home/daniebo/Desktop/lending-desk-bench/harness/watch-catalog.py': [Errno 2] No such file or directory
+: expected 2 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 2
+
+ ❯ expectGood tests/meta/watch-catalog.test.ts:116:100
+    114|
+    115| function expectGood(result: RunResult, row: string): Json {
+    116|   expect(result.status, `${row}: exit must be 0; stdout=${result.stdou…
+       |                                                                                                    ^
+    117|   return parseDoc(result, row);
+    118| }
+ ❯ baselinePrev tests/meta/watch-catalog.test.ts:138:15
+ ❯ tests/meta/watch-catalog.test.ts:361:27
+ ❯ check tests/meta/watch-catalog.test.ts:52:11
+ ❯ tests/meta/watch-catalog.test.ts:359:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/22]⎯
+
+ FAIL  tests/meta/watch-catalog.test.ts > WC-3 watch event types > WC-3-left_model left model fires
+AssertionError: WC-3-left_model control: exit must be 0; stdout= stderr=python3: can't open file '/home/daniebo/Desktop/lending-desk-bench/harness/watch-catalog.py': [Errno 2] No such file or directory
+: expected 2 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 2
+
+ ❯ expectGood tests/meta/watch-catalog.test.ts:116:100
+    114|
+    115| function expectGood(result: RunResult, row: string): Json {
+    116|   expect(result.status, `${row}: exit must be 0; stdout=${result.stdou…
+       |                                                                                                    ^
+    117|   return parseDoc(result, row);
+    118| }
+ ❯ baselinePrev tests/meta/watch-catalog.test.ts:138:15
+ ❯ tests/meta/watch-catalog.test.ts:361:27
+ ❯ check tests/meta/watch-catalog.test.ts:52:11
+ ❯ tests/meta/watch-catalog.test.ts:359:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/22]⎯
+
+ FAIL  tests/meta/watch-catalog.test.ts > WC-3 watch event types > WC-3-free_offer_new new free offer fires
+AssertionError: WC-3-free_offer_new control: exit must be 0; stdout= stderr=python3: can't open file '/home/daniebo/Desktop/lending-desk-bench/harness/watch-catalog.py': [Errno 2] No such file or directory
+: expected 2 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 2
+
+ ❯ expectGood tests/meta/watch-catalog.test.ts:116:100
+    114|
+    115| function expectGood(result: RunResult, row: string): Json {
+    116|   expect(result.status, `${row}: exit must be 0; stdout=${result.stdou…
+       |                                                                                                    ^
+    117|   return parseDoc(result, row);
+    118| }
+ ❯ baselinePrev tests/meta/watch-catalog.test.ts:138:15
+ ❯ tests/meta/watch-catalog.test.ts:361:27
+ ❯ check tests/meta/watch-catalog.test.ts:52:11
+ ❯ tests/meta/watch-catalog.test.ts:359:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/22]⎯
+
+ FAIL  tests/meta/watch-catalog.test.ts > WC-3 watch event types > WC-3-free_offer_ended ended free offer fires
+AssertionError: WC-3-free_offer_ended control: exit must be 0; stdout= stderr=python3: can't open file '/home/daniebo/Desktop/lending-desk-bench/harness/watch-catalog.py': [Errno 2] No such file or directory
+: expected 2 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 2
+
+ ❯ expectGood tests/meta/watch-catalog.test.ts:116:100
+    114|
+    115| function expectGood(result: RunResult, row: string): Json {
+    116|   expect(result.status, `${row}: exit must be 0; stdout=${result.stdou…
+       |                                                                                                    ^
+    117|   return parseDoc(result, row);
+    118| }
+ ❯ baselinePrev tests/meta/watch-catalog.test.ts:138:15
+ ❯ tests/meta/watch-catalog.test.ts:361:27
+ ❯ check tests/meta/watch-catalog.test.ts:52:11
+ ❯ tests/meta/watch-catalog.test.ts:359:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/22]⎯
+
+ FAIL  tests/meta/watch-catalog.test.ts > WC-3 watch event types > WC-3-allowance_changed changed allowance fires
+AssertionError: WC-3-allowance_changed control: exit must be 0; stdout= stderr=python3: can't open file '/home/daniebo/Desktop/lending-desk-bench/harness/watch-catalog.py': [Errno 2] No such file or directory
+: expected 2 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 2
+
+ ❯ expectGood tests/meta/watch-catalog.test.ts:116:100
+    114|
+    115| function expectGood(result: RunResult, row: string): Json {
+    116|   expect(result.status, `${row}: exit must be 0; stdout=${result.stdou…
+       |                                                                                                    ^
+    117|   return parseDoc(result, row);
+    118| }
+ ❯ baselinePrev tests/meta/watch-catalog.test.ts:138:15
+ ❯ tests/meta/watch-catalog.test.ts:361:27
+ ❯ check tests/meta/watch-catalog.test.ts:52:11
+ ❯ tests/meta/watch-catalog.test.ts:359:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/22]⎯
+
+ FAIL  tests/meta/watch-catalog.test.ts > WC-3 watch event types > WC-3-newer_model_in_family newer model in family fires
+AssertionError: WC-3-newer_model_in_family control: exit must be 0; stdout= stderr=python3: can't open file '/home/daniebo/Desktop/lending-desk-bench/harness/watch-catalog.py': [Errno 2] No such file or directory
+: expected 2 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 2
+
+ ❯ expectGood tests/meta/watch-catalog.test.ts:116:100
+    114|
+    115| function expectGood(result: RunResult, row: string): Json {
+    116|   expect(result.status, `${row}: exit must be 0; stdout=${result.stdou…
+       |                                                                                                    ^
+    117|   return parseDoc(result, row);
+    118| }
+ ❯ baselinePrev tests/meta/watch-catalog.test.ts:138:15
+ ❯ tests/meta/watch-catalog.test.ts:361:27
+ ❯ check tests/meta/watch-catalog.test.ts:52:11
+ ❯ tests/meta/watch-catalog.test.ts:359:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/22]⎯
+
+ FAIL  tests/meta/watch-catalog.test.ts > WC-4 watch exit codes > WC-4-catalog-not-json catalog not JSON exits 2
+AssertionError: WC-4-catalog-not-json control: exit must be 0; stdout= stderr=python3: can't open file '/home/daniebo/Desktop/lending-desk-bench/harness/watch-catalog.py': [Errno 2] No such file or directory
+: expected 2 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 2
+
+ ❯ expectGood tests/meta/watch-catalog.test.ts:116:100
+    114|
+    115| function expectGood(result: RunResult, row: string): Json {
+    116|   expect(result.status, `${row}: exit must be 0; stdout=${result.stdou…
+       |                                                                                                    ^
+    117|   return parseDoc(result, row);
+    118| }
+ ❯ baselinePrev tests/meta/watch-catalog.test.ts:138:15
+ ❯ tests/meta/watch-catalog.test.ts:414:9
+ ❯ check tests/meta/watch-catalog.test.ts:52:11
+ ❯ tests/meta/watch-catalog.test.ts:411:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/22]⎯
+
+ FAIL  tests/meta/watch-catalog.test.ts > WC-4 watch exit codes > WC-4-catalog-renamed renamed catalog envelope exits 2
+AssertionError: WC-4-catalog-renamed control: exit must be 0; stdout= stderr=python3: can't open file '/home/daniebo/Desktop/lending-desk-bench/harness/watch-catalog.py': [Errno 2] No such file or directory
+: expected 2 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 2
+
+ ❯ expectGood tests/meta/watch-catalog.test.ts:116:100
+    114|
+    115| function expectGood(result: RunResult, row: string): Json {
+    116|   expect(result.status, `${row}: exit must be 0; stdout=${result.stdou…
+       |                                                                                                    ^
+    117|   return parseDoc(result, row);
+    118| }
+ ❯ baselinePrev tests/meta/watch-catalog.test.ts:138:15
+ ❯ tests/meta/watch-catalog.test.ts:414:9
+ ❯ check tests/meta/watch-catalog.test.ts:52:11
+ ❯ tests/meta/watch-catalog.test.ts:411:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/22]⎯
+
+ FAIL  tests/meta/watch-catalog.test.ts > WC-4 watch exit codes > WC-4-prev-not-json previous state not JSON exits 2
+AssertionError: WC-4-prev-not-json control: exit must be 0; stdout= stderr=python3: can't open file '/home/daniebo/Desktop/lending-desk-bench/harness/watch-catalog.py': [Errno 2] No such file or directory
+: expected 2 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 2
+
+ ❯ expectGood tests/meta/watch-catalog.test.ts:116:100
+    114|
+    115| function expectGood(result: RunResult, row: string): Json {
+    116|   expect(result.status, `${row}: exit must be 0; stdout=${result.stdou…
+       |                                                                                                    ^
+    117|   return parseDoc(result, row);
+    118| }
+ ❯ baselinePrev tests/meta/watch-catalog.test.ts:138:15
+ ❯ tests/meta/watch-catalog.test.ts:414:9
+ ❯ check tests/meta/watch-catalog.test.ts:52:11
+ ❯ tests/meta/watch-catalog.test.ts:411:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/22]⎯
+
+ FAIL  tests/meta/watch-catalog.test.ts > WC-4 watch exit codes > WC-4-prev-missing missing previous state exits 0 with no events
+AssertionError: WC-4-prev-missing control: exit must be 0; stdout= stderr=python3: can't open file '/home/daniebo/Desktop/lending-desk-bench/harness/watch-catalog.py': [Errno 2] No such file or directory
+: expected 2 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 2
+
+ ❯ expectGood tests/meta/watch-catalog.test.ts:116:100
+    114|
+    115| function expectGood(result: RunResult, row: string): Json {
+    116|   expect(result.status, `${row}: exit must be 0; stdout=${result.stdou…
+       |                                                                                                    ^
+    117|   return parseDoc(result, row);
+    118| }
+ ❯ baselinePrev tests/meta/watch-catalog.test.ts:138:15
+ ❯ tests/meta/watch-catalog.test.ts:414:9
+ ❯ check tests/meta/watch-catalog.test.ts:52:11
+ ❯ tests/meta/watch-catalog.test.ts:411:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/22]⎯
+
+ FAIL  tests/meta/watch-catalog.test.ts > WC-5 missing catalog file > WC-5-flag missing catalog flag path gives no events
+AssertionError: WC-5-flag: exit must be 0; stdout= stderr=python3: can't open file '/home/daniebo/Desktop/lending-desk-bench/harness/watch-catalog.py': [Errno 2] No such file or directory
+: expected 2 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 2
+
+ ❯ expectGood tests/meta/watch-catalog.test.ts:116:100
+    114|
+    115| function expectGood(result: RunResult, row: string): Json {
+    116|   expect(result.status, `${row}: exit must be 0; stdout=${result.stdou…
+       |                                                                                                    ^
+    117|   return parseDoc(result, row);
+    118| }
+ ❯ tests/meta/watch-catalog.test.ts:435:19
+ ❯ check tests/meta/watch-catalog.test.ts:52:11
+ ❯ tests/meta/watch-catalog.test.ts:431:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/22]⎯
+
+ FAIL  tests/meta/watch-catalog.test.ts > WC-5 missing catalog file > WC-5-seam missing catalog seam path gives no events
+AssertionError: WC-5-seam: exit must be 0; stdout= stderr=python3: can't open file '/home/daniebo/Desktop/lending-desk-bench/harness/watch-catalog.py': [Errno 2] No such file or directory
+: expected 2 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 2
+
+ ❯ expectGood tests/meta/watch-catalog.test.ts:116:100
+    114|
+    115| function expectGood(result: RunResult, row: string): Json {
+    116|   expect(result.status, `${row}: exit must be 0; stdout=${result.stdou…
+       |                                                                                                    ^
+    117|   return parseDoc(result, row);
+    118| }
+ ❯ tests/meta/watch-catalog.test.ts:446:19
+ ❯ check tests/meta/watch-catalog.test.ts:52:11
+ ❯ tests/meta/watch-catalog.test.ts:441:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[20/22]⎯
+
+ FAIL  tests/meta/watch-catalog.test.ts > WC-6 failed reads mark no left model > WC-6-not-json not-JSON catalog marks no model left
+AssertionError: WC-6-not-json control: exit must be 0; stdout= stderr=python3: can't open file '/home/daniebo/Desktop/lending-desk-bench/harness/watch-catalog.py': [Errno 2] No such file or directory
+: expected 2 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 2
+
+ ❯ expectGood tests/meta/watch-catalog.test.ts:116:100
+    114|
+    115| function expectGood(result: RunResult, row: string): Json {
+    116|   expect(result.status, `${row}: exit must be 0; stdout=${result.stdou…
+       |                                                                                                    ^
+    117|   return parseDoc(result, row);
+    118| }
+ ❯ tests/meta/watch-catalog.test.ts:468:9
+ ❯ check tests/meta/watch-catalog.test.ts:52:11
+ ❯ tests/meta/watch-catalog.test.ts:462:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[21/22]⎯
+
+ FAIL  tests/meta/watch-catalog.test.ts > WC-6 failed reads mark no left model > WC-6-renamed renamed catalog envelope marks no model left
+AssertionError: WC-6-renamed control: exit must be 0; stdout= stderr=python3: can't open file '/home/daniebo/Desktop/lending-desk-bench/harness/watch-catalog.py': [Errno 2] No such file or directory
+: expected 2 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 2
+
+ ❯ expectGood tests/meta/watch-catalog.test.ts:116:100
+    114|
+    115| function expectGood(result: RunResult, row: string): Json {
+    116|   expect(result.status, `${row}: exit must be 0; stdout=${result.stdou…
+       |                                                                                                    ^
+    117|   return parseDoc(result, row);
+    118| }
+ ❯ tests/meta/watch-catalog.test.ts:468:9
+ ❯ check tests/meta/watch-catalog.test.ts:52:11
+ ❯ tests/meta/watch-catalog.test.ts:462:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22/22]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  22 failed | 1 passed (23)
+   Start at  09:38:53
+   Duration  388ms (tests 86%, transform 9%, import 3%, worker 1%)
+
+JSON report written to /home/daniebo/Desktop/lending-desk-bench/harness/results.json

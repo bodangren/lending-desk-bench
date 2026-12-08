@@ -1,0 +1,50 @@
+Mid Red role log for bench_evidence_20261207 Phase 2.
+The phase heading is "Phase 2: Standing routine (Part B, due 2026-12-11)".
+phase_base_sha = f526b8a4a0d6825f971922e5365f703f0c50ae12.
+role_base_sha = f526b8a4a0d6825f971922e5365f703f0c50ae12.
+The tree was clean at start apart from untracked .opencode/, harness/harness/ and harness/wt.txt.
+Those paths are unrelated user work.
+They stayed untouched.
+Tasks 2.1, 2.2 and 2.4 were marked [~] before any file outside measure/ changed.
+Tasks 2.1, 2.2 and 2.4 are [x] with commit 6a75531 on the first line.
+Task 2.3 was marked [~] before the gate runs.
+Task 2.3 stays [~] until Green starts.
+No production file was edited in this role.
+No existing test file was edited in this role.
+No live file, live database or live runs folder was opened by the new cases.
+The new cases read fixture copies only.
+Scratch HOME and isolated git config apply to every helper run.
+SR-1 to SR-5 and SR-9 loop the routine rows from FR-9 and FR-10.
+Each routine failure message names its row.
+SR-6 to SR-8 and SR-F-watch, SR-F-export and SR-F-order check the followers.
+SR-W1 to SR-W6 run a job copy in a scratch repository.
+SR-G1 and SR-G2 pass at Red.
+SR-F-allow and the four SR-W6 rows pass at Red.
+WC-1 loops the seven seam rows from FR-9a.
+WC-3 loops the six event types from the watch expected file.
+WC-4 loops the four read-failure classes.
+WC-5 pins no events from a missing catalog file.
+WC-6 pins no left-model mark on a failed or renamed-envelope read.
+WC-G1 passes at Red.
+The standing-routine gate run exited 1.
+The summary is 22 failed, 7 passed, 29 total.
+The watch-catalog gate run exited 1.
+The summary is 22 failed, 1 passed, 23 total.
+No case fails on a fixture fault or a syntax fault.
+Log: measure/runs/bench_evidence_20261207/red-p2-standing-routine.log.
+Log: measure/runs/bench_evidence_20261207/red-p2-watch-catalog.log.
+MEASURE_AGENT_RESULT
+role: mid-red
+status: complete
+track: bench_evidence_20261207
+phase: Phase 2: Standing routine (Part B, due 2026-12-11)
+baseline_sha: f526b8a4a0d6825f971922e5365f703f0c50ae12
+role_base_sha: f526b8a4a0d6825f971922e5365f703f0c50ae12
+resulting_head: 6a755318b89b5e8fdcc4cfff878f51fef5beb195 (plan and role log commit follows this file)
+commits: 6a755318b89b5e8fdcc4cfff878f51fef5beb195 test(bench_evidence): add standing routine and watch catalog Red cases; plan and role log commit adds plan.md, red-p2-standing-routine.log, red-p2-watch-catalog.log and this file
+tests_run: TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && BENCH_META=1 npx vitest run tests/meta/standing-routine.test.ts --maxWorkers=1"; exit 1; Tests 22 failed | 7 passed (29); log measure/runs/bench_evidence_20261207/red-p2-standing-routine.log; TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && BENCH_META=1 npx vitest run tests/meta/watch-catalog.test.ts --maxWorkers=1"; exit 1; Tests 22 failed | 1 passed (23); log measure/runs/bench_evidence_20261207/red-p2-watch-catalog.log; python3 -I fixture parse pass
+files_changed: harness/tests/meta/standing-routine.test.ts; harness/tests/meta/watch-catalog.test.ts; harness/tests/meta/fixtures/standing/expected.json; harness/tests/meta/fixtures/watch/catalog-now.json; harness/tests/meta/fixtures/watch/catalog-now-renamed.json; harness/tests/meta/fixtures/watch/catalog-bad.bad; harness/tests/meta/fixtures/watch/state-prev.json; harness/tests/meta/fixtures/watch/expected.json; measure/tracks/bench_evidence_20261207/plan.md; measure/runs/bench_evidence_20261207/red-p2-standing-routine.log; measure/runs/bench_evidence_20261207/red-p2-watch-catalog.log; measure/runs/bench_evidence_20261207/red-6a75531.log
+plan_updates: task 2.1 [x] with commit 6a75531 on its first line and evidence; task 2.2 [x] with commit 6a75531 on its first line and evidence; task 2.3 [~] with exit codes, failing case names and log paths; task 2.4 [x] with commit 6a75531 on its first line and evidence
+known_failures: standing-routine SR-1, SR-1-step1 to SR-1-step5, SR-2, SR-3, SR-4, SR-5 and SR-9 fail on the missing routine file; SR-6, SR-7, SR-8, SR-F-watch, SR-F-export and SR-F-order fail on the missing invoker links and the missing watch and export steps; SR-W1 to SR-W5 fail on the missing watch and export calls and on DAILY PUBLISH none; watch-catalog WC-1 (7 seam rows), WC-2, WC-3 (6 event rows), WC-4 (4 exit rows), WC-5 (2 rows) and WC-6 (2 rows) fail on the missing harness/watch-catalog.py module; guards SR-F-allow, SR-W6 (4 rows), SR-G1, SR-G2 and WC-G1 pass
+handoff: Green owns tasks 2.5 to 2.9; write harness/standing-routine.md, harness/watch-catalog.py and the follower changes in harness/cron-daily.sh, harness/daily-pick.ts, harness/model-guide/review-run.sh, harness/model-guide/review-set.ts and README.md; schedule tests that pin the old Go-only pick and need Green changes or guards are daily-schedule.test.ts case 6.3.9 and the served-list cases, daily-pick-retest.test.ts case R4, daily-pick-board.test.ts, daily-pick-board-filter.test.ts, go-pick-list.test.ts and daily-publish-notice.test.ts cases N2 and N13; Red pins no removal of the daily-pick.ts legacy output; no exporter seam case covers the FR-9a row effects because FR-9a and FR-12 name no exporter watch input; task 2.3 stays [~] until Green starts; this role edited no production code; second Red command for the gate: TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && BENCH_META=1 npx vitest run tests/meta/watch-catalog.test.ts --maxWorkers=1"
+END_MEASURE_AGENT_RESULT
