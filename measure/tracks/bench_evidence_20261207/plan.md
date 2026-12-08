@@ -2146,8 +2146,11 @@ test folders, fixtures, and `measure/`.
   records. Before launch, confirm no Go batch will start before 2026-12-18.
   Stop batches above 80 percent of either Go budget window. A successful push
   may carry only files in `PUBLISH_ALLOW`. Before each live run, the
-  The live runs follow Phase 2c's closure check; the orchestrator checks
-  `git diff --stat origin/main..main` before the push.
+  orchestrator checks `git diff --stat origin/main..main` before the push.
+  The live runs follow task 2.21, the Phase 2c closure check, which passed
+  at 17265f1. Until 2026-12-18 a live run is a frozen day: it starts no
+  Go batch, runs the watch, export and publication, and exits 3 when
+  nothing changed; the first Go batch is the run of 2026-12-19 UTC.
   `BENCH_DAILY_PUBLISH=0` runs the selected batch, then skips the watch, export,
   publication, and push. `--dry-run` sets `DRY_RUN`; it plans the four batches
   and skips ingest, watch, export, publication, and push. The orchestrator
@@ -2388,11 +2391,24 @@ Finding dispositions:
 
 ## Phase 2b: Part B reviews and acceptance (Part B, due 2026-12-11)
 
-- [ ] 2.21 Closure check. Re-run reviews A, B and C as a closure check.
-  Re-run adversarial testing as a closure check.
+- [x] 2.21 `20c66df` Closure check. Re-run reviews A, B and C as a closure
+  check. Re-run adversarial testing as a closure check.
   Check only the FR-24 findings at `0895423`.
   Check the live file in the same pass.
   Owner roles: review-a, review-b, review-c, adversarial-testing.
+  Review A passed at `17265f1`.
+  Review B passed at `17265f1`.
+  Review C passed at `17265f1`.
+  Adversarial testing passed at `17265f1`.
+  Artifacts: `measure/runs/bench_evidence_20261207/review-a-p2c-17265f1.json`,
+  `measure/runs/bench_evidence_20261207/review-a-p2c-17265f1.log`,
+  `measure/runs/bench_evidence_20261207/review-b-p2c-17265f1.json`,
+  `measure/runs/bench_evidence_20261207/review-b-p2c-17265f1.log`,
+  `measure/runs/bench_evidence_20261207/review-c-p2c-17265f1.json`,
+  `measure/runs/bench_evidence_20261207/review-c-p2c-17265f1.log`,
+  `measure/runs/bench_evidence_20261207/adversarial-p2c-17265f1.json`, and
+  `measure/runs/bench_evidence_20261207/adversarial-p2c-17265f1.log`.
+  The nits went to `measure/tech-debt.md` at `b623ab4`.
   New findings after this round go to `measure/tech-debt.md`.
   A new finding starts a round only on a live input fault.
 - [ ] 2.10 Review A. Check the routine text against FR-9 and FR-9a: the steps, the
