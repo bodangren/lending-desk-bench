@@ -2385,6 +2385,9 @@ Finding dispositions:
   The log ends with the whole line `END_MEASURE_AGENT_RESULT`.
   resulting_head names the last commit before the log commit.
   Do not push anything.
+
+## Phase 2b: Part B reviews and acceptance (Part B, due 2026-12-11)
+
 - [ ] 2.21 Closure check. Re-run reviews A, B and C as a closure check.
   Re-run adversarial testing as a closure check.
   Check only the FR-24 findings at `0895423`.
@@ -2392,9 +2395,6 @@ Finding dispositions:
   Owner roles: review-a, review-b, review-c, adversarial-testing.
   New findings after this round go to `measure/tech-debt.md`.
   A new finding starts a round only on a live input fault.
-
-## Phase 2b: Part B reviews and acceptance (Part B, due 2026-12-11)
-
 - [ ] 2.10 Review A. Check the routine text against FR-9 and FR-9a: the steps, the
   routed-list and request-file inputs, the watch events, and the named
   retired steps. Owner role: review-a.
