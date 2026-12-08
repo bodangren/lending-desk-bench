@@ -1,4 +1,6 @@
 /** Set lint and public manifest tool (spec D5 to D9, D13, FR-8).
+ * The standing daily routine names this tool for review-set evidence:
+ * harness/standing-routine.md.
  *
  * Usage:
  *   npx tsx model-guide/review-set.ts lint <set_id> \

@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
 # The review runner of the model guide (spec D10, D13, D14, D15, D22; FR-11;
 # plan task 4.7).
+# The standing daily routine names this runner for review-set evidence:
+# harness/standing-routine.md.
 #
 # Usage:
 #   harness/model-guide/review-run.sh --route <route> --set <set_id> \
