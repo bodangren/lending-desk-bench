@@ -1419,6 +1419,25 @@ def apply_stored_identity(rows, catalog, prev_rows_list, family_routes):
                     break
 
 
+def apply_left_catalog_effect(rows, routed, catalog):
+    """Mark counted rows for routed Go models absent from a usable catalog."""
+    if not catalog:
+        return
+    left_bases = {
+        catalog_base(route)
+        for route in routed
+        if route_provider(route) == "opencode-go"
+        and catalog_base(route) not in catalog
+    }
+    for row in rows:
+        if row.get("counted") is not True:
+            continue
+        if any(catalog_base(route) in left_bases
+               for route in row.get("routes", [])):
+            row["counted"] = False
+            row["not_counted_reason"] = "model left the public catalog"
+
+
 def source_defect(row):
     """The source validation defect of a batch row, as a 1-tuple, or None.
 
@@ -2294,6 +2313,7 @@ def build_document(args, script_harness, repo, home):
     rows = merge_row_groups(batch + real_rows + fresh_rows)
     guard_counted_aggregates(rows)
     apply_stored_identity(rows, catalog, prev_rows_list, family_routes)
+    apply_left_catalog_effect(rows, routed, catalog)
 
     if len(routed) == 0:
         force_no_evidence(rows)
