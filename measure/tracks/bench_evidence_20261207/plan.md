@@ -1985,50 +1985,36 @@ Phase 1l publishes revision 10 only on a live-row change.
 The tests-repeats revision reads 10 on the exit 3 path.
 A Phase 1l publish moves the tests-repeats revision to 11.
 
-### Part A review result (2026-12-08)
+### Part A review result (final) (2026-12-08)
 
-- Reviews A, B and C at `a308268` FAILED with escalate_human on the
-  findings above.
-- Review A records `retry_implementation` in its JSON file.
-- Reviews B and C both reproduced the usage-token defect.
-- The open findings are A-F6, A-F10 with C-F12, B-F-B1 with C-F15, and
-  B-F-B2.
-- The findings were dispositioned as accepted risks and tech debt.
-  The PM decision of 2026-12-08 04:45 ICT reverses that default.
-  Phase 1k fixes the findings in FR-22 S1 to S3 before acceptance.
-- The adversarial pass and phase acceptance continue after Phase 1k.
-- The tests-repeats revision reads 10 on the Phase 1l exit 3 path.
-- Phase 1l publishes revision 10 only on a live-row change.
-- A Phase 1l publish moves the tests-repeats revision to 11.
+- Reviews A, B and C at `a308268` first failed with findings.
+- The adversarial pass at `3c66bc9` first failed with findings F1 to F5.
+- The PM decision of 2026-12-08 04:45 ICT required the fixes.
+- Phase 1k and Phase 1l delivered the fixes.
+- No accepted-risk entry remains for the FR-20 classes.
 - Tasks 1.14, 1.7p and 1.15 stay open.
-- The adversarial pass at `3c66bc9` FAILED with findings F1 to F5.
-- Phase 1k fixes those findings in FR-22 S4 to S8.
-- F1 stays due before the go_catalog Phase 5 publication.
 
-- [x] 1.10 Review A. Check the file shape, row identity, the count rule,
+- [x] 1.10 Review A. Check the file shape, row identity, the count rule, `3b46e5f`
   and the batch rows against spec FR-1 to FR-3. Owner role: review-a.
-  `2a567ea` review failed, risks accepted by orchestrator default
-  2026-12-08. Superseded by the PM decision of 2026-12-08 04:45 ICT.
-  Phase 1k fixes the findings in FR-22.
-- [x] 1.11 Review B. Check real-work rows, coverage, requests, and ratings
+  Review A PASS at the closure check `9ca1945` after fix rounds. The
+  first review at `b9907f1` failed, and the re-reviews at `0a0bcf9`,
+  `bc76629`, `e0cf57b`, `a308268` and `fa7a630` failed with findings
+  that the rounds fixed.
+- [x] 1.11 Review B. Check real-work rows, coverage, requests, and ratings `3b46e5f`
   against spec FR-4 to FR-8 and FR-12. Owner role: review-b.
-  `2a567ea` review failed, risks accepted by orchestrator default
-  2026-12-08. Superseded by the PM decision of 2026-12-08 04:45 ICT.
-  Phase 1k fixes the findings in FR-22.
-- [x] 1.12 Review C. Check the exporter wiring: sources read, atomic
+  Review B PASS at the closure check `9ca1945`.
+- [x] 1.12 Review C. Check the exporter wiring: sources read, atomic `3b46e5f`
   publication, no live file and no network in tests, and the `npm run
   test:meta:logic` and schedule-tests gate membership of each added or
   changed test file. Owner role: review-c.
-  `2a567ea` review failed, risks accepted by orchestrator default
-  2026-12-08. Superseded by the PM decision of 2026-12-08 04:45 ICT.
-  Phase 1k fixes the findings in FR-22.
-- [x] 1.13 Adversarial. Try to make the file look complete while it hides a
+  Review C product checks PASS at the closure check `9ca1945`.
+  F-C19 closed by 5ffea2e.
+- [x] 1.13 Adversarial. Try to make the file look complete while it hides a `3b46e5f`
   gap: a merged identity, a carried stale score, a filled gap from a nearby
   model, an averaged cross-suite row, a test-writing score published as
   build, a cost in a rating. Owner role: adversarial-testing.
-  `3cc0d9f` adversarial FAILED, risks accepted by orchestrator default
-  2026-12-08. Superseded by the PM decision of 2026-12-08 04:45 ICT.
-  Phase 1k fixes the findings in FR-22.
+  Adversarial closure PASS at `9ca1945` (F1 to F7 closed; F8 nit in
+  tech debt).
 - [ ] 1.14 Phase acceptance. Check "Phase 1: Evidence file version 1 (Part
   A, due 2026-12-09)" against the spec and the plan. Run the three gate
   commands from the Test commands section. Owner role: phase-acceptance.

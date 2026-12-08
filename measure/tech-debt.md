@@ -47,7 +47,7 @@
 - The fallback sits at lines 223 to 240 in `harness/export-evidence.py`.
 - FR-14 and FR-21 require a named effort or a confirmed giving record.
 - Fix: use `NAMED_EFFORTS` instead of `VALUE_EFFORTS` in the route suffix fallback.
-- Status: moved to Phase 1k by PM decision 2026-12-08 04:45; closed when revision 10 publishes.
+- Status: closed by Phase 1k/1l; closure verified at 9ca1945.
 
 ## 2026-12-08 — First-defect order and false zero values on missing numeric inputs
 
@@ -64,7 +64,7 @@
 - The checker publishes `known` 1 when `pass` is null.
 - FR-21 requires a null derived value when an input is missing.
 - Fix: apply the FR-21 first-defect order first and publish null for a derived value with a missing input.
-- Status: moved to Phase 1k by PM decision 2026-12-08 04:45; closed when revision 10 publishes.
+- Status: closed by Phase 1k/1l; closure verified at 9ca1945.
 
 ## 2026-12-08 — Null or wrong-type usage tokens pass as valid
 
@@ -81,7 +81,7 @@
 - A string or boolean usage token also publishes counted true.
 - FR-17 and FR-21 require the reason `missing usage` for such a token.
 - Fix: treat a null or non-numeric usage token as the defect `missing usage`.
-- Status: moved to Phase 1k by PM decision 2026-12-08 04:45; closed when revision 10 publishes.
+- Status: closed by Phase 1k/1l; closure verified at 9ca1945.
 
 ## 2026-12-08 — Committed logs hold the operator local home path
 
@@ -108,7 +108,7 @@
 - The defect sits at lines 789 to 805, 291 to 305 and 1385 to 1392 in `harness/export-evidence.py`.
 - Fix: keep one run per run id and let the regraded entry replace the prior score.
 - PRIORITY: before go_catalog Phase 5 regrade scores are published.
-- Status: moved to Phase 1k by PM decision 2026-12-08 04:45; closed when revision 10 publishes.
+- Status: closed by Phase 1k/1l; closure verified at 9ca1945.
 
 ## 2026-12-08 — adversarial-F2: request matching uses the last model key part only
 
@@ -120,7 +120,7 @@
 - Reproducer: `evidence_replay.py:128` answers a `family-b/sibling` request as scored from `family-a/sibling` evidence.
 - The defect sits at lines 527 to 534 and 1618 to 1630 in `harness/export-evidence.py`.
 - Fix: compare the full model key in request matching.
-- Status: moved to Phase 1k by PM decision 2026-12-08 04:45; closed when revision 10 publishes.
+- Status: closed by Phase 1k/1l; closure verified at 9ca1945.
 
 ## 2026-12-08 — adversarial-F3: coverage keys on model key and role alone
 
@@ -132,7 +132,7 @@
 - Reproducer: `evidence_replay.py:142` gives no coverage row for canonical id `lab/b`.
 - The defect sits at lines 1429 to 1467 in `harness/export-evidence.py`.
 - Fix: key coverage on model key, canonical id and role type.
-- Status: moved to Phase 1k by PM decision 2026-12-08 04:45; closed when revision 10 publishes.
+- Status: closed by Phase 1k/1l; closure verified at 9ca1945.
 
 ## 2026-12-08 — adversarial-F4: a legacy row and an outcome row merge into one row
 
@@ -148,7 +148,7 @@
 - The live producer rows map to `build` only.
 - The live checker rows that make rows map to `acceptance` only.
 - The live outcome rows hold `tests`, `review`, `record` and `strategy` only.
-- Status: moved to Phase 1k by PM decision 2026-12-08 04:45; closed when revision 10 publishes.
+- Status: closed by Phase 1k/1l; closure verified at 9ca1945.
 
 ## 2026-12-08 — adversarial-F5: the evidence date takes the literal started_at date prefix
 
@@ -162,4 +162,17 @@
 - Fix: parse `started_at` and take the UTC calendar date.
 - Live check: zero live `started_at` values end with a non-Z offset.
 - The count covers 9140 timestamps in the live outcomes database.
-- Status: moved to Phase 1k by PM decision 2026-12-08 04:45; closed when revision 10 publishes.
+- Status: closed by Phase 1k/1l; closure verified at 9ca1945.
+
+## 2026-12-08 — Second tracks entry defect check only on the repeated run id
+
+- Owner: `bench_evidence`.
+- Date: 2026-12-08.
+- Source: `measure/runs/bench_evidence_20261207/adversarial-9ca1945.json`.
+- Source log: `measure/runs/bench_evidence_20261207/adversarial-9ca1945.log`.
+- Finding: F8 [Nit] adversarial-testing at `9ca1945`.
+- `harness/export-evidence.py:1484-1493` checks the second entry defect only on the repeated run-id path.
+- A later malformed tracks entry with distinct run ids could lose its defect.
+- All live tracks entries have valid required fields.
+- This hypothetical case was not reproduced.
+- Status: open.
