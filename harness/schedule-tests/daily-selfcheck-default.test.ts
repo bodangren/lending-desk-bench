@@ -166,6 +166,7 @@ function testEnv(f: Fixture, extra: Record<string, string>): Record<string, stri
     BENCH_DAILY_SELECT: join(f.bin, "select"),
     BENCH_DAILY_LOCK: join(f.root, "daily.lock"),
     BENCH_DAILY_DIR: join(f.root, "daily"),
+    BENCH_DAILY_GO_FREEZE_END: "1970-01-01",
     BENCH_RUNS_ROOT: join(f.root, "runs"),
     BENCH_DAILY_POST: "0",
     BENCH_DAILY_PUBLISH: "0",
