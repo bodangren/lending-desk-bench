@@ -880,8 +880,7 @@ Escalations:
 
 ## Phase 1f: Evidence file revision 10 (tests repeats revision 11; Phase 1l exit 3 keeps revision 10)
 
-Phase 1l live export exited 3 at `2d85d8b`. The tests-repeats
-file stays at revision 10.
+Phase 1l live export exited 3 at `2d85d8b`. Phase 2c then published revision 10 at `b5c0bba`, so the tests-repeats file is revision 11.
 
 - [ ] 1.32 Write FR-18 after revision 6 publishes. Orchestrator
   decision 2026-12-08 (default; the PM can reverse it). Scope:
@@ -2453,9 +2452,17 @@ Finding dispositions:
   reads it). Closed under the section 1.2 browser rule with the strategy
   commit `3cbbe5a0f8d5600ec99c8687f32a5aeb9d252fee` on this line as
   evidence; no browser run. Owner role: ux-browser-review.
-- [ ] 2.15 Phase acceptance. Check Phase 2 against the spec and the plan.
+- [x] 2.15 `b08ea66` Phase acceptance. Check Phase 2 against the spec and the plan.
   Run the three gate commands from the Test commands section. Owner role:
   phase-acceptance.
+  Phase 2 acceptance passed at `77ba5f4` with no blocking finding.
+  The artifacts are `phase-acceptance-77ba5f4.json` and
+  `phase-acceptance-77ba5f4.log`.
+  The nits went to tech debt in commit 2 at `e687f4c`.
+  The targeted files gave 76, 23 and 144 passed checks.
+  G-META-1 and G-META-2 gave `new_red` 0.
+  PROJECT_CHECKS gave `new_red` 0 with 34 baseline failures.
+  PROJECT_LINT gave exit 0.
 - [ ] 2.16 Report to the PM tools session: the part B commit ids on `main`,
   the routine path, and the "facts changed" list (routine live, retired
   steps, follower files changed, two publication days). Send before the
