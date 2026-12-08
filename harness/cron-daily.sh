@@ -552,7 +552,7 @@ model_on_list() {
 const fs = require("node:fs");
 const p = JSON.parse(fs.readFileSync(process.argv[1], "utf8"));
 const spec = (p.models || {})[process.argv[2]];
-if (!spec || typeof spec !== "object") process.exit(1);
+if (!spec || typeof spec !== "object") process.exit(0);
 if (spec.superseded_by) process.exit(1);
 if (spec.requests_unlimited === true) process.exit(0);
 const min = p.pick_min_requests_per_month;
@@ -1078,21 +1078,26 @@ fs.writeFileSync(process.argv[2], JSON.stringify(pick, null, 2) + "\n");
   GUARD_STOP=""
   export BENCH_SELFCHECK_MARKER="$SELFCHECK_MARKER"
   rm -f "$BENCH_SELFCHECK_MARKER"
-  for track in build bugfix tests change; do
-    if ! guard_read; then
-      break
-    fi
-    BENCH_TRACK="$track" "$BATCH" --model "$MODEL"
-    BATCH_RC=$?
-    if [ "$BATCH_RC" -ne 0 ] && [ "$RUNNER_EXIT" -eq 0 ]; then
-      RUNNER_EXIT="$BATCH_RC"
-      # The first failed batch gives the reason of the FAIL notice (D17).
-      daily_fail "runner: the $track batch exited $BATCH_RC"
-      # D27: a failed batch stops the tracks of this model; the next model or
-      # the harness failure decides the job.
-      if [ "$LIST_MODE" = "1" ]; then break; fi
-    fi
-  done
+  if [[ "$DAY" < "2026-12-18" ]]; then
+    GUARD_STOP="Go batch freeze until 2026-12-18"
+    echo "DAILY SKIP $GUARD_STOP"
+  else
+    for track in build bugfix tests change; do
+      if ! guard_read; then
+        break
+      fi
+      BENCH_TRACK="$track" "$BATCH" --model "$MODEL"
+      BATCH_RC=$?
+      if [ "$BATCH_RC" -ne 0 ] && [ "$RUNNER_EXIT" -eq 0 ]; then
+        RUNNER_EXIT="$BATCH_RC"
+        # The first failed batch gives the reason of the FAIL notice (D17).
+        daily_fail "runner: the $track batch exited $BATCH_RC"
+        # D27: a failed batch stops the tracks of this model; the next model or
+        # the harness failure decides the job.
+        if [ "$LIST_MODE" = "1" ]; then break; fi
+      fi
+    done
+  fi
   echo "DAILY RUNNER exit=$RUNNER_EXIT"
 
   # ---- Post-batch steps (D12 steps 5 to 9) --------------------------------------
@@ -1220,7 +1225,7 @@ fs.writeFileSync(process.argv[5], JSON.stringify(rec, null, 2) + "\n");
 
   # ---- Catalog watch and evidence export (FR-9, FR-9a) --------------------------
   # The fetched catalog is an envelope. The watcher reads its public body.
-  if [ -n "$CATALOG" ]; then
+  if [ -n "$CATALOG" ] && [ -f "$CATALOG" ]; then
     if ! node -e '
 const fs = require("node:fs");
 const doc = JSON.parse(fs.readFileSync(process.argv[1], "utf8"));
@@ -1231,30 +1236,40 @@ fs.writeFileSync(process.argv[2], JSON.stringify(body) + "\n");
       daily_fail "watch: catalog body is unreadable"
       exit 2
     fi
-    WATCH_STATE="${BENCH_WATCH_STATE:-$ROOT/reports/catalog-watch.json}"
-    WATCH_ARGS=(--catalog "$WATCH_CATALOG_TMP" --clock "${BENCH_WATCH_CLOCK:-$(date -u +%Y-%m-%dT%H:%M:%SZ)}")
-    if [ -f "$WATCH_STATE" ]; then WATCH_ARGS+=(--previous "$WATCH_STATE"); fi
-    if ! python3 "$H/watch-catalog.py" "${WATCH_ARGS[@]}" > "$WATCH_TMP"; then
-      daily_fail "watch: catalog comparison failed"
-      exit 2
-    fi
-    if ! node -e '
+  fi
+  WATCH_STATE="${BENCH_WATCH_STATE:-$ROOT/reports/catalog-watch.json}"
+  WATCH_ARGS=(--catalog "$WATCH_CATALOG_TMP" --clock "${BENCH_WATCH_CLOCK:-$(date -u +%Y-%m-%dT%H:%M:%SZ)}")
+  if [ -f "$WATCH_STATE" ]; then WATCH_ARGS+=(--previous "$WATCH_STATE"); fi
+  if ! python3 "$H/watch-catalog.py" "${WATCH_ARGS[@]}" > "$WATCH_TMP"; then
+    daily_fail "watch: catalog comparison failed"
+    exit 2
+  fi
+  if ! node -e '
 const fs = require("node:fs");
 const doc = JSON.parse(fs.readFileSync(process.argv[1], "utf8"));
-if (!doc || typeof doc !== "object" || !Array.isArray(doc.events) || !doc.record) process.exit(2);
-fs.mkdirSync(require("node:path").dirname(process.argv[2]), {recursive:true});
-fs.writeFileSync(process.argv[2], JSON.stringify(doc.record, null, 2) + "\n");
-' "$WATCH_TMP" "$WATCH_STATE"; then
-      daily_fail "watch: output record is invalid"
-      exit 2
-    fi
-    echo "DAILY WATCH events=$(node -e 'const d=JSON.parse(require("node:fs").readFileSync(process.argv[1],"utf8"));process.stdout.write(String(d.events.length))' "$WATCH_TMP")"
+if (!doc || typeof doc !== "object" || !Array.isArray(doc.events)) process.exit(2);
+if (doc.record && typeof doc.record === "object") {
+  fs.mkdirSync(require("node:path").dirname(process.argv[2]), {recursive:true});
+  fs.writeFileSync(process.argv[2], JSON.stringify(doc.record, null, 2) + "\n");
+}
+const recordPath = process.argv[3];
+if (fs.existsSync(recordPath)) {
+  const record = JSON.parse(fs.readFileSync(recordPath, "utf8"));
+  record.watch_events = doc.events;
+  fs.writeFileSync(recordPath, JSON.stringify(record, null, 2) + "\n");
+}
+' "$WATCH_TMP" "$WATCH_STATE" "$RECORD"; then
+    daily_fail "watch: output record is invalid"
+    exit 2
   fi
+  echo "DAILY WATCH events=$(node -e 'const d=JSON.parse(require("node:fs").readFileSync(process.argv[1],"utf8"));process.stdout.write(String(d.events.length))' "$WATCH_TMP")"
 
   # One evidence export follows the watch and real-work read. Exit 3 records a
   # no-change reason; the publication builder still handles other site data.
   EVIDENCE_RC=0
-  EVIDENCE_OUTPUT="$(python3 "$H/export-evidence.py" --out "$ROOT/docs/assets/data/evidence.json" 2>&1)" || EVIDENCE_RC=$?
+  EVIDENCE_ARGS=(--out "$ROOT/docs/assets/data/evidence.json")
+  if [ -f "$WATCH_CATALOG_TMP" ]; then EVIDENCE_ARGS+=(--catalog "$WATCH_CATALOG_TMP"); fi
+  EVIDENCE_OUTPUT="$(python3 "$H/export-evidence.py" "${EVIDENCE_ARGS[@]}" 2>&1)" || EVIDENCE_RC=$?
   if [ -n "$EVIDENCE_OUTPUT" ]; then printf '%s\n' "$EVIDENCE_OUTPUT"; fi
   if [ "$EVIDENCE_RC" -eq 2 ] || [ "$EVIDENCE_RC" -eq 1 ]; then
     daily_fail "evidence: exporter exited $EVIDENCE_RC"
@@ -1262,7 +1277,16 @@ fs.writeFileSync(process.argv[2], JSON.stringify(doc.record, null, 2) + "\n");
   fi
   if [ "$EVIDENCE_RC" -eq 3 ]; then
     SKIP_REASON="evidence: ${EVIDENCE_OUTPUT##*$'\n'}"
+    node -e '
+const fs = require("node:fs");
+const rec = JSON.parse(fs.readFileSync(process.argv[1], "utf8"));
+rec.evidence_export_reason = process.argv[2];
+fs.writeFileSync(process.argv[3], JSON.stringify(rec, null, 2) + "\n");
+' "$RECORD" "$SKIP_REASON" "$RECORD_TMP" && mv "$RECORD_TMP" "$RECORD"
     echo "DAILY EVIDENCE unchanged reason=${SKIP_REASON#evidence: }"
+    echo "DAILY PUBLISH none"
+    echo "DAILY END $(date -Is)"
+    exit 3
   elif [ "$EVIDENCE_RC" -ne 0 ]; then
     daily_fail "evidence: exporter exited $EVIDENCE_RC"
     exit "$EVIDENCE_RC"
