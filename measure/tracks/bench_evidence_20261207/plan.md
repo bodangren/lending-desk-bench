@@ -2191,7 +2191,7 @@ Finding dispositions:
 - C-F2 [Blocker] review-c: FIX (monthly stop above 80 percent, FR-24 U3).
 - C-F3 [Nit] review-c: FIX (freeze attributed to the job guard, FR-24 U1 and U4).
 
-- [~] 2.17 `996448c` Red: Extend `harness/tests/meta/standing-routine.test.ts` with
+- [x] 2.17 `3c8b330` Red: Extend `harness/tests/meta/standing-routine.test.ts` with
   the FR-24 U1 cases and the FR-24 U4 claim rows. Owner role: mid-red.
   Generate the U1 cases from the U1 table.
   Loop over each U1 table row in the test file.
