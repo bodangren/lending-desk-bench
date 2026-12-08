@@ -223,6 +223,8 @@ function fixture(): Fixture {
   const cronSource = readFileSync(join(HARNESS, "cron-daily.sh"), "utf8")
     .replaceAll("/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh", join(root, "missing-real-heavy.sh"));
   writeFileSync(join(repo, "harness/cron-daily.sh"), cronSource, { mode: 0o755 });
+  copyFileSync(join(HARNESS, "watch-catalog.py"), join(repo, "harness/watch-catalog.py"));
+  writeFileSync(join(repo, "harness/export-evidence.py"), "import sys\nsys.exit(0)\n");
   copyFileSync(join(HARNESS, "opencode-host.sh"), join(repo, "harness/opencode-host.sh"));
   mkdirSync(join(repo, "harness/model-guide"), { recursive: true });
   copyFileSync(join(HARNESS, "model-guide/leak-check.ts"), join(repo, "harness/model-guide/leak-check.ts"));
