@@ -2411,18 +2411,43 @@ Finding dispositions:
   The nits went to `measure/tech-debt.md` at `b623ab4`.
   New findings after this round go to `measure/tech-debt.md`.
   A new finding starts a round only on a live input fault.
-- [ ] 2.10 Review A. Check the routine text against FR-9 and FR-9a: the steps, the
+- [x] 2.10 `1682500` Review A. Check the routine text against FR-9 and FR-9a: the steps, the
   routed-list and request-file inputs, the watch events, and the named
   retired steps. Owner role: review-a.
-- [ ] 2.11 Review B. Check the budget, the 80 percent stop rule, and the
+  Evidence: The first round at `0895423` failed with F1 (Go freeze guard).
+  The first round at `0895423` failed with F2 (left-model effect).
+  Phase 2c fixed both findings.
+  U1 is `787a888` with seam `85fcf33`.
+  U2 commits are `2081e8c` and `57c0fef`.
+  The closure pass is at `17265f1`.
+  Artifact: `measure/runs/bench_evidence_20261207/review-a-p2c-17265f1.json`.
+- [x] 2.11 `1682500` Review B. Check the budget, the 80 percent stop rule, and the
   dated Go rule of FR-10 (end date 2026-12-18; no non-Go batch path in
   this track). Owner role: review-b.
-- [ ] 2.12 Review C. Check that the daily job, the two routine invokers,
+  Evidence: Review B passed at `0895423`.
+  Artifact: `review-b-p2-0895423.json`.
+  Review B passed again at `17265f1`.
+  Artifact: `review-b-p2c-17265f1.json`.
+- [x] 2.12 `1682500` Review C. Check that the daily job, the two routine invokers,
   and the README method section all follow the routine text, with no
   parallel path left. Owner role: review-c.
-- [ ] 2.13 Adversarial. Try to keep the old behavior alive: a Go-only pick,
+  Evidence: The first round at `0895423` failed with README timer text (C-F1).
+  The first round at `0895423` failed with the monthly 80 percent claim (C-F2).
+  Phase 2c fixed both findings.
+  U3 is `a16d1f7`.
+  U4 commits are `97ed437` and `cd65bb5`.
+  The closure pass is at `17265f1`.
+  Artifact: `review-c-p2c-17265f1.json`.
+- [x] 2.13 `20c66df` Adversarial. Try to keep the old behavior alive: a Go-only pick,
   a skipped watch event, a scoreless run that silently drops real-work
   changes, a budget without a stop. Owner role: adversarial-testing.
+  Evidence: Adversarial testing passed at `17265f1`.
+  Artifact: `adversarial-p2c-17265f1.json`.
+  The Phase 2 Red rows cover the routine-level cases.
+  The cases are the Go-only pick, the skipped watch event, the scoreless run, and the budget without stop.
+  The closure replay covers the routine-level cases.
+  The fix round changed the audited code.
+  The closure replay replaced the adversarial replay at `0895423`.
 - [x] 2.14 `3cbbe5a` UX browser review. NOT APPLICABLE per test-strategy.md default
   D10 (the track governs no page; `evidence.json` is data and no page
   reads it). Closed under the section 1.2 browser rule with the strategy
