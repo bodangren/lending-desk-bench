@@ -534,7 +534,7 @@ process.stdout.write(JSON.stringify({usage:{windows:{weekly:{usedPercent:81},mon
 `);
 }
 
-function runJob(f: Fixture, mode: string): JobResult {
+function runJob(f: Fixture, mode: string, opts: { args?: string[]; env?: Record<string, string> } = {}): JobResult {
   const env: Record<string, string> = {
     PATH: `${f.bin}:${dirname(process.execPath)}:/usr/bin:/bin`,
     HOME: f.home, TMPDIR: f.root, TSX_DISABLE_CACHE: "1", _BENCH_ENV_LOADED: "1",
@@ -548,7 +548,8 @@ function runJob(f: Fixture, mode: string): JobResult {
     SR_STUB_LOG: f.calllog, SR_STUB_MODE: mode,
     BENCH_MEMINFO: f.meminfo,
   };
-  const r = spawnSync("bash", [join(f.repo, "harness/cron-daily.sh")], {
+  Object.assign(env, opts.env ?? {});
+  const r = spawnSync("bash", [join(f.repo, "harness/cron-daily.sh"), ...(opts.args ?? [])], {
     cwd: f.repo, env, encoding: "utf8", timeout: 45_000, maxBuffer: 8 * 1024 * 1024,
   });
   if (r.error) throw new Error(`cron-daily.sh: ${r.error.message}`);
@@ -735,6 +736,219 @@ describe("SR-W6 exact publish allow match", () => {
         } finally {
           rmSync(root, { recursive: true, force: true });
         }
+      });
+    });
+  }
+});
+
+// ---------- FR-24: U1 freeze guard, U3 monthly stop, U4 text claims ----------
+
+const FR24_PICK_STUB = `#!/usr/bin/env node
+const args = process.argv.slice(2);
+const at = args.indexOf('--date');
+const date = at >= 0 ? args[at + 1] : (process.env.BENCH_DAILY_DATE || '');
+if (process.env.SR_PICK_EXIT === '3') {
+  console.log(JSON.stringify({
+    schema: 1, date, week: process.env.WEEK || '', model: null, reason: 'none',
+    last_test: null, counts: {live: 0, candidates: 0, eligible: 0, untested: 0},
+    excluded: {unpriced: [], gone: [], unservable: [], this_week: []}, order: [], group: 0, new: false,
+  }));
+  process.exit(3);
+}
+console.log(JSON.stringify({
+  schema: 1, date, week: process.env.WEEK || '', model: 'glm-5.2', reason: 'untested',
+  last_test: null, counts: {live: 0, candidates: 1, eligible: 1, untested: 1},
+  excluded: {unpriced: [], gone: [], unservable: [], this_week: []}, order: [], group: 1, new: false,
+}));
+`;
+
+const FR24_BATCH_STUB = `#!/usr/bin/env node
+const fs = require('node:fs');
+const path = require('node:path');
+const args = process.argv.slice(2);
+const log = process.env.SR_BATCH_LOG;
+if (log) fs.appendFileSync(log, args.join(' ') + '\\n');
+if (args.includes('--dry-run')) {
+  console.log('DRY-RUN START');
+  process.exit(0);
+}
+const at = args.indexOf('--model');
+const model = at >= 0 ? args[at + 1] : 'glm-5.2';
+const track = process.env.BENCH_TRACK || 'build';
+for (const arm of ['a', 'b']) {
+  const id = arm + '-' + model.replaceAll('.', '-') + '-' + track + '-' + process.env.WEEK + '-r1';
+  const artifacts = path.join(process.env.BENCH_RUNS_ROOT, id, 'artifacts');
+  fs.mkdirSync(artifacts, {recursive:true});
+  fs.writeFileSync(path.join(artifacts, 'provenance.json'), JSON.stringify({executor:{kind:'opencode'}, model:'opencode-go/' + model, arm, track}));
+}
+`;
+
+function fr24Setup(f: Fixture, weekly: number, monthly: number): { pick: string; batchLog: string } {
+  const pick = join(f.root, "fr24-pick.cjs");
+  const batchLog = join(f.root, "fr24-batch-log.txt");
+  script(pick, FR24_PICK_STUB);
+  script(f.batch, FR24_BATCH_STUB);
+  script(f.quota, `#!/usr/bin/env node
+process.stdout.write(JSON.stringify({usage:{windows:{weekly:{usedPercent:${JSON.stringify(weekly)}},monthly:{usedPercent:${JSON.stringify(monthly)}}}}}));
+`);
+  writeFileSync(batchLog, "");
+  return { pick, batchLog };
+}
+
+function fr24BatchCalls(batchLog: string): string[] {
+  if (!existsSync(batchLog)) return [];
+  return readFileSync(batchLog, "utf8").split(/\r?\n/).filter((line) => line !== "");
+}
+
+function fr24Env(f: Fixture, pick: string, batchLog: string, date: string, picked: boolean): Record<string, string> {
+  return {
+    BENCH_DAILY_SELECT: pick,
+    SR_BATCH_LOG: batchLog,
+    SR_PICK_EXIT: picked ? "0" : "3",
+    BENCH_DAILY_DATE: date,
+    BENCH_DAILY_LOCAL_DATE: date,
+    BENCH_DAILY_NOW: "01:00",
+  };
+  void f;
+}
+
+type U1Mode = "live" | "list" | "dry";
+const U1_DATES = ["2026-12-07", "2026-12-17", "2026-12-18", "2026-12-19", "2027-01-01"];
+const U1_MODES: U1Mode[] = ["live", "list", "dry"];
+
+interface U1Row {
+  id: string; date: string; mode: U1Mode; picked: boolean;
+  batch: boolean; exit: number; freezeLines: number;
+  watchExport: string[]; publication: boolean; planned: number | null;
+}
+
+const U1_ROWS: U1Row[] = [];
+{
+  let n = 0;
+  for (const date of U1_DATES) {
+    for (const mode of U1_MODES) {
+      for (const picked of [true, false]) {
+        n += 1;
+        const frozen = date < "2026-12-18";
+        U1_ROWS.push({
+          id: `R-U1-${n}`,
+          date, mode, picked,
+          batch: picked && !frozen,
+          exit: !picked ? (mode === "dry" ? 0 : 3) : (frozen && mode !== "dry" ? 3 : 0),
+          freezeLines: picked && frozen ? 1 : 0,
+          watchExport: picked && mode !== "dry" ? ["watch", "export"] : [],
+          publication: picked && mode !== "dry",
+          planned: mode === "dry" && picked ? (frozen ? 0 : 4) : null,
+        });
+      }
+    }
+  }
+}
+
+describe("FR-24 U1 Go freeze guard table", () => {
+  for (const row of U1_ROWS) {
+    const label = `${row.id} date=${row.date} mode=${row.mode} picked=${row.picked ? "yes" : "no"}`;
+    jobCase(label, (f) => {
+      if (row.mode === "list") {
+        const pricing = readJson(f.pricing);
+        pricing.pick_min_requests_per_month = 1;
+        writeFileSync(f.pricing, `${JSON.stringify(pricing)}\n`);
+      }
+      const { pick, batchLog } = fr24Setup(f, 10, 10);
+      const r = runJob(f, "write", {
+        args: row.mode === "dry" ? ["--dry-run"] : [],
+        env: fr24Env(f, pick, batchLog, row.date, row.picked),
+      });
+      const allLines = `${r.stdout}\n${r.stderr}`.split(/\r?\n/);
+      const freeze = allLines.filter((line) => line === "DAILY GO FROZEN until 2026-12-18");
+      expect(freeze.length, `${label}: freeze line count; stdout=${r.stdout} stderr=${r.stderr}`).toBe(row.freezeLines);
+      expect(r.status, `${label}: job exit code; stdout=${r.stdout} stderr=${r.stderr}`).toBe(row.exit);
+      expect(fr24BatchCalls(batchLog).length > 0, `${label}: batch started must be ${row.batch}; calls=${fr24BatchCalls(batchLog).join(" | ")}`).toBe(row.batch);
+      expect(callLog(f), `${label}: watch and export calls`).toEqual(row.watchExport);
+      expect(originHead(f) !== f.initial, `${label}: publication step must run=${row.publication}`).toBe(row.publication);
+      if (row.planned !== null) {
+        expect(lines(r, "DAILY DRY-RUN "), `${label}: dry-run planned line`).toEqual([`DAILY DRY-RUN planned=${row.planned}`]);
+      } else if (row.mode === "dry") {
+        expect(lines(r, "DAILY DRY-RUN "), `${label}: no dry-run planned line with no pick`).toEqual([]);
+      }
+    });
+  }
+
+  it("R-U1-31 freeze date constant named once beside an FR-10 comment", async () => {
+    await check("R-U1-31 freeze date constant", () => {
+      const cron = textIfExists(CRON);
+      expect(cron, "R-U1-31 freeze date constant: harness/cron-daily.sh must exist").not.toBeNull();
+      const text = cron as string;
+      const hits = text.split("2026-12-18").length - 1;
+      expect(hits, `R-U1-31 freeze date constant: the freeze date must be named exactly once; got ${hits}`).toBe(1);
+      const cronLines = text.split(/\r?\n/);
+      const at = cronLines.findIndex((line) => line.includes("GO_FREEZE_END") && line.includes("2026-12-18"));
+      expect(at, "R-U1-31 freeze date constant: one GO_FREEZE_END line must hold the freeze date").toBeGreaterThanOrEqual(0);
+      const near = cronLines.slice(Math.max(0, at - 3), at + 4).join("\n");
+      expect(near.includes("FR-10"), "R-U1-31 freeze date constant: a comment beside GO_FREEZE_END must cite FR-10").toBe(true);
+    });
+  });
+});
+
+interface U3Row { id: string; window: "weekly" | "monthly"; pct: number }
+const U3_ROWS: U3Row[] = [];
+{
+  let n = 0;
+  for (const window of ["weekly", "monthly"] as Array<"weekly" | "monthly">) {
+    for (const pct of [79, 80, 80.5, 99, 100]) {
+      n += 1;
+      U3_ROWS.push({ id: `R-U3-${n}`, window, pct });
+    }
+  }
+}
+
+describe("FR-24 U3 monthly 80 percent stop table", () => {
+  for (const row of U3_ROWS) {
+    const label = `${row.id} window=${row.window} used=${row.pct}`;
+    jobCase(label, (f) => {
+      const weekly = row.window === "weekly" ? row.pct : 10;
+      const monthly = row.window === "monthly" ? row.pct : 10;
+      const { pick, batchLog } = fr24Setup(f, weekly, monthly);
+      const r = runJob(f, "none", {
+        args: ["--dry-run"],
+        env: fr24Env(f, pick, batchLog, "2026-12-18", true),
+      });
+      const stop = row.pct > 80;
+      if (stop) {
+        expect(lines(r, "DAILY SKIP go-guard:"), `${label}: stop line; stdout=${r.stdout} stderr=${r.stderr}`)
+          .toEqual([`DAILY SKIP go-guard: ${row.window} used ${row.pct} percent`]);
+        expect(lines(r, "DAILY GO-GUARD "), `${label}: a stop row prints no clean guard line`).toEqual([]);
+        expect(lines(r, "DAILY DRY-RUN "), `${label}: a stop row plans no batch`).toEqual(["DAILY DRY-RUN planned=0"]);
+        expect(fr24BatchCalls(batchLog).length, `${label}: a stop row starts no batch`).toBe(0);
+      } else {
+        expect(lines(r, "DAILY SKIP go-guard:"), `${label}: a no-stop row prints no stop line; stdout=${r.stdout} stderr=${r.stderr}`).toEqual([]);
+        expect(lines(r, "DAILY GO-GUARD "), `${label}: clean guard line`)
+          .toEqual([`DAILY GO-GUARD weekly=${weekly} monthly=${monthly}`]);
+        expect(lines(r, "DAILY DRY-RUN "), `${label}: a no-stop row plans four batches`).toEqual(["DAILY DRY-RUN planned=4"]);
+        expect(fr24BatchCalls(batchLog).length, `${label}: a no-stop row starts four batch dry runs`).toBe(4);
+      }
+      expect(r.status, `${label}: dry job exit code; stdout=${r.stdout} stderr=${r.stderr}`).toBe(0);
+    });
+  }
+});
+
+const U4_ROWS: Array<{ id: string; claim: string; path: string; fileName: string; fragment: string; present: boolean }> = [
+  { id: "R-U4-1", claim: "nightly timer calendar", path: README, fileName: "README.md", fragment: "OnCalendar=*-*-* 01:00:00", present: true },
+  { id: "R-U4-2", claim: "freeze attributed to the job guard", path: README, fileName: "README.md", fragment: "The daily job guard starts no new Go batch run until 2026-12-18.", present: true },
+  { id: "R-U4-3", claim: "go price-copy paragraph restored unchanged", path: README, fileName: "README.md", fragment: "When a day record lists an unpriced model, add its price to `harness/go-pricing.json`. Copy the price from `https://opencode.ai/docs/go/`. The model then becomes an untested candidate.", present: true },
+  { id: "R-U4-4", claim: "eighty percent stop on either window in README", path: README, fileName: "README.md", fragment: "It stops batches above 80 percent on either window.", present: true },
+  { id: "R-U4-5", claim: "eighty percent stop on either window in routine", path: ROUTINE, fileName: "harness/standing-routine.md", fragment: "Stop batches above 80 percent on either the Go weekly or monthly window.", present: true },
+  { id: "R-U4-6", claim: "no old timer calendar in README", path: README, fileName: "README.md", fragment: "OnCalendar=Wed,Sun", present: false },
+];
+
+describe("FR-24 U4 README and routine text claims", () => {
+  for (const row of U4_ROWS) {
+    it(`${row.id} ${row.claim}`, async () => {
+      await check(`${row.id} ${row.claim}`, () => {
+        const text = textIfExists(row.path);
+        expect(text, `${row.id} ${row.claim}: ${row.fileName} must exist`).not.toBeNull();
+        expect((text as string).includes(row.fragment),
+          `${row.id} ${row.claim}: ${row.fileName} must hold exact fragment present=${row.present}: "${row.fragment}"`).toBe(row.present);
       });
     });
   }

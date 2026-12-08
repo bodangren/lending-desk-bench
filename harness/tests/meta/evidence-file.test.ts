@@ -7393,3 +7393,255 @@ describe("EV-180 to EV-184 FR-23 Part A final fix round", () => {
     });
   });
 });
+
+/* FR-24 U2 left-model effect. Fixture copies only; scratch HOME and isolated git config via makeScratch. */
+
+describe("EV-185 to EV-186 FR-24 U2 left-model effect", () => {
+  interface Fr24Kind { id: string; route: string; base: string; key: string; canon: string; family: string }
+  const FR24_KINDS: Fr24Kind[] = [
+    { id: "go", route: "opencode-go/fr24-go#high", base: "opencode-go/fr24-go", key: "fr24-go", canon: "acme/fr24-go", family: "FR24Go" },
+    { id: "claude", route: "claude-agent/fr24-cl#high", base: "claude-agent/fr24-cl", key: "fr24-cl", canon: "acme/fr24-cl", family: "FR24Cl" },
+    { id: "local", route: "local/fr24-lo#high", base: "local/fr24-lo", key: "fr24-lo", canon: "acme/fr24-lo", family: "FR24Lo" },
+    { id: "ark", route: "volcengine-agent-plan/fr24-ak#high", base: "volcengine-agent-plan/fr24-ak", key: "fr24-ak", canon: "acme/fr24-ak", family: "FR24Ak" },
+  ];
+  const FR24_STATES = ["lists", "omits", "missing", "unparseable", "renamed", "empty"] as const;
+  type Fr24State = (typeof FR24_STATES)[number];
+  type Fr24RowKind = "counted" | "uncounted" | "noevidence";
+
+  function fr24Scratch(): Scratch {
+    const benchmark = {
+      schema: 1,
+      models: FR24_KINDS.map((k) => fr21BenchEntry(k.key, k.route, ["a-alpha1-r1", "a-alpha1-r2"], [80, 90], 2)),
+    };
+    const trackEntries = FR24_KINDS.map((k) => {
+      const entry = fr21TracksEntry(k.key, k.route, ["a-alpha1-r1", "a-alpha1-r2"], [70, 90], 2);
+      delete entry.total;
+      return entry;
+    });
+    const tracks = { schema: 1, tracks: { bugfix: { weights: {}, models: trackEntries } } };
+    const review = {
+      set_id: "fixture-fr24",
+      passes: [] as Json[],
+      routes: FR24_KINDS.map((k) => ({ route: k.route, state: "complete", passes: [] as Json[], worst: 0, median: 0 })),
+    };
+    const realWork = {
+      schema: "model-guide-real-work/2",
+      source: { read_date: "2026-12-01", export_date: "2026-12-05" },
+      producer: [] as Json[],
+      checker: [] as Json[],
+    };
+    return makeScratch({
+      homeRoutesRoutes: FR24_KINDS.map((k) => k.route),
+      overrides: {
+        "docs/assets/data/benchmark.json": benchmark,
+        "docs/assets/data/tracks.json": tracks,
+        "docs/assets/data/review.json": review,
+        "docs/assets/data/real-work.json": realWork,
+      },
+    });
+  }
+
+  function fr24CatalogPath(scratch: Scratch, name: string, doc: unknown): string {
+    const path = join(scratch.inputs, name);
+    writeJson(path, doc);
+    return path;
+  }
+
+  function fr24Catalogs(scratch: Scratch): Record<Fr24State, string | null> {
+    const lists = fr24CatalogPath(scratch, "fr24-catalog-lists.json", {
+      object: "list",
+      data: FR24_KINDS.map((k) => ({ id: k.base, canonical_id: k.canon, family: k.family })),
+    });
+    const omits = fr24CatalogPath(scratch, "fr24-catalog-omits.json", {
+      object: "list",
+      data: [{ id: "opencode-go/fr24-dummy", canonical_id: "acme/fr24-dummy", family: "FR24Dummy" }],
+    });
+    const empty = fr24CatalogPath(scratch, "fr24-catalog-empty.json", { object: "list", data: [] });
+    const renamed = fr24CatalogPath(scratch, "fr24-catalog-renamed.json", { object: "list", entries: [] });
+    const bad = join(scratch.inputs, "fr24-catalog-bad.json");
+    writeText(bad, "{not json\n");
+    return { lists, omits, missing: null, unparseable: bad, renamed, empty };
+  }
+
+  function fr24Args(scratch: Scratch, catalogPath: string | null, prevPath?: string): string[] {
+    const args = ["--clock", String(EXPECTED.clock), "--bench-commit", scratch.head];
+    if (catalogPath !== null) args.push("--catalog", catalogPath);
+    if (prevPath) args.push("--previous", prevPath);
+    return args;
+  }
+
+  function fr24Row(doc: Json, kind: Fr24Kind, rowkind: Fr24RowKind): Row {
+    const suite = rowkind === "counted" ? "build" : rowkind === "uncounted" ? "bugfix" : "review";
+    return oneRow(doc, (r) => rowKey(r) === kind.key && rowSuiteId(r) === suite, `FR24 ${kind.id} ${rowkind} row`);
+  }
+
+  function fr24Scores(row: Row): Array<number | null> {
+    return ((row.runs as Json[]) ?? []).map((r) => (r.score ?? null) as number | null);
+  }
+
+  function fr24Doc(result: RunResult): Json | null {
+    if (result.status !== 0 || !existsSync(result.out)) return null;
+    return readJson(result.out);
+  }
+
+  // EV-185 falsified by: a non-Go or listed model marked, a Go model omitted kept counted,
+  // a failed catalog read publishing, or an empty or missing catalog marking a row.
+  it("EV-185 U2 applicability table looped over route kind and catalog state", async () => {
+    await check("EV-185 U2 applicability table", () => {
+      const failures: string[] = [];
+      const scratch = fr24Scratch();
+      const catalogs = fr24Catalogs(scratch);
+      const results = {} as Record<Fr24State, RunResult>;
+      const docs = {} as Record<Fr24State, Json | null>;
+      for (const state of FR24_STATES) {
+        results[state] = runExporter(scratch, fr24Args(scratch, catalogs[state]), {}, `evidence-fr24-185-${state}.json`);
+        docs[state] = fr24Doc(results[state]);
+      }
+      let n = 0;
+      for (const kind of FR24_KINDS) {
+        for (const state of FR24_STATES) {
+          n += 1;
+          const id = `R-U2-${n}-${state}-${kind.id}`;
+          fr23Attempt(failures, id, () => {
+            const result = results[state];
+            if (state === "unparseable" || state === "renamed") {
+              expect(result.status, `${id}: a failed catalog read must exit 2; stdout=${result.stdout} stderr=${result.stderr}`).toBe(2);
+              expect(existsSync(result.out), `${id}: a failed catalog read must publish no revision`).toBe(false);
+              return;
+            }
+            expect(result.status, `${id}: a normal export must exit 0; stdout=${result.stdout} stderr=${result.stderr}`).toBe(0);
+            const doc = docs[state];
+            expect(doc, `${id}: the export doc must exist`).not.toBeNull();
+            const row = fr24Row(doc as Json, kind, "counted");
+            if (kind.id === "go" && state === "omits") {
+              expect(row.counted, `${id}: a marked counted row takes counted false`).toBe(false);
+              expect(rowReason(row), `${id}: a marked counted row reason`).toBe("model left the public catalog");
+            } else {
+              expect(row.counted, `${id}: an unmarked counted row keeps counted true`).toBe(true);
+              expect(rowReason(row) || null, `${id}: an unmarked counted row keeps a null reason`).toBeNull();
+            }
+          });
+        }
+      }
+      fr23Finish(failures, "EV-185");
+    });
+  });
+
+  // EV-186 falsified by: a marked uncounted or no-evidence row losing its own reason,
+  // a marked row losing identity or numbers, an unmarked row changing, or a wrong revision effect.
+  it("EV-186 U2 effect table crossed with marked and unmarked applicability rows", async () => {
+    await check("EV-186 U2 effect table", () => {
+      const failures: string[] = [];
+      const scratch = fr24Scratch();
+      const catalogs = fr24Catalogs(scratch);
+      const listsRun = runExporter(scratch, fr24Args(scratch, catalogs.lists), {}, "evidence-fr24-186-lists.json");
+      const docLists = expectGood(listsRun, "EV-186 control lists run");
+      const prevPath = join(scratch.inputs, "fr24-prev-rev9.json");
+      // Patch the revision on the raw bytes. A JS round-trip drops float forms such as 85.0.
+      const rawLists = readFileSync(listsRun.out, "utf8");
+      const prevText = rawLists.replace(/"revision":\s*1/, '"revision": 9');
+      expect(prevText, "EV-186 control lists run: the top-level revision literal must patch to 9").not.toBe(rawLists);
+      writeText(prevPath, prevText);
+      const listsPrev = runExporter(scratch, fr24Args(scratch, catalogs.lists, prevPath), {}, "evidence-fr24-186-lists-prev.json");
+      const omitsPrev = runExporter(scratch, fr24Args(scratch, catalogs.omits, prevPath), {}, "evidence-fr24-186-omits-prev.json");
+      const missingRun = runExporter(scratch, fr24Args(scratch, null), {}, "evidence-fr24-186-missing.json");
+      const emptyRun = runExporter(scratch, fr24Args(scratch, catalogs.empty), {}, "evidence-fr24-186-empty.json");
+      const docOmits = fr24Doc(omitsPrev);
+      const docMissing = fr24Doc(missingRun);
+      const docEmpty = fr24Doc(emptyRun);
+      let n = 24;
+      const nextId = (slug: string): string => {
+        n += 1;
+        return `R-U2-${n}-${slug}`;
+      };
+      const expectRow = (id: string, doc: Json | null, kind: Fr24Kind, rowkind: Fr24RowKind, marked: boolean, withIdentity: boolean): void => {
+        expect(doc, `${id}: the export doc must exist`).not.toBeNull();
+        const row = fr24Row(doc as Json, kind, rowkind);
+        const base = fr24Row(docLists, kind, rowkind);
+        if (marked && rowkind === "counted") {
+          expect(row.counted, `${id}: marked counted row counted`).toBe(false);
+          expect(rowReason(row), `${id}: marked counted row reason`).toBe("model left the public catalog");
+        } else if (rowkind === "counted") {
+          expect(row.counted, `${id}: unmarked counted row counted`).toBe(true);
+          expect(rowReason(row) || null, `${id}: unmarked counted row reason`).toBeNull();
+        } else if (rowkind === "uncounted") {
+          expect(row.counted, `${id}: uncounted row counted`).toBe(false);
+          expect(rowReason(row), `${id}: uncounted row keeps its own reason`).toBe("missing total");
+        } else {
+          expect(row.counted, `${id}: no-evidence row counted`).toBe(false);
+          expect(rowReason(row), `${id}: no-evidence row reason`).toBe("no evidence");
+        }
+        if (withIdentity) {
+          expect(row.model?.canonical_id, `${id}: canonical_id kept`).toBe(kind.canon);
+          expect(row.model?.family, `${id}: family kept`).toBe(kind.family);
+        }
+        expect(row.n, `${id}: n kept`).toBe(base.n);
+        expect(row.worst ?? null, `${id}: worst kept`).toBe(base.worst ?? null);
+        expect(row.median ?? null, `${id}: median kept`).toBe(base.median ?? null);
+        expect(row.tokens ?? null, `${id}: tokens kept`).toEqual(base.tokens ?? null);
+        expect(fr24Scores(row), `${id}: run scores kept`).toEqual(fr24Scores(base));
+      };
+
+      for (const rowkind of ["counted", "uncounted", "noevidence"] as Fr24RowKind[]) {
+        const id = nextId(`omits-go-${rowkind}`);
+        const kind = FR24_KINDS[0];
+        fr23Attempt(failures, id, () => {
+          expect(omitsPrev.status, `${id}: the marked omits run must exit 0; stdout=${omitsPrev.stdout} stderr=${omitsPrev.stderr}`).toBe(0);
+          expectRow(id, docOmits, kind, rowkind, true, true);
+        });
+      }
+      fr23Attempt(failures, nextId("omits-go-revision-marked"), () => {
+        const id = `R-U2-${n}-omits-go-revision-marked`;
+        expect(omitsPrev.status, `${id}: the marked run must publish; stdout=${omitsPrev.stdout} stderr=${omitsPrev.stderr}`).toBe(0);
+        expect(docOmits, `${id}: the marked doc must exist`).not.toBeNull();
+        expect((docOmits as Json).revision, `${id}: content changes rise the revision by 1 over revision 9`).toBe(10);
+      });
+      fr23Attempt(failures, nextId("lists-revision-unmarked"), () => {
+        const id = `R-U2-${n}-lists-revision-unmarked`;
+        let diff = "";
+        if (listsPrev.status === 0 && existsSync(listsPrev.out)) {
+          const again = readJson(listsPrev.out);
+          const keys = [...new Set([...Object.keys(docLists), ...Object.keys(again)])]
+            .filter((key) => !["revision", "published_at", "bench_commit"].includes(key));
+          const changed = keys.filter((key) => JSON.stringify(docLists[key]) !== JSON.stringify(again[key]));
+          diff = ` changedKeys=${changed.join(",")}`;
+          for (const key of changed) {
+            if (key === "rows") {
+              const a = docLists.rows as Json[];
+              const b = again.rows as Json[];
+              const at = a.findIndex((row, i) => JSON.stringify(row) !== JSON.stringify(b[i]));
+              diff += ` firstRowDiff=${at} prev=${JSON.stringify(a[at])} new=${JSON.stringify(b[at])}`;
+            } else {
+              diff += ` ${key}: prev=${JSON.stringify(docLists[key]).slice(0, 300)} new=${JSON.stringify(again[key]).slice(0, 300)}`;
+            }
+          }
+        }
+        expect(listsPrev.status, `${id}: an unmarked run over the same previous file must exit 3 with no content change;${diff} stdout=${listsPrev.stdout} stderr=${listsPrev.stderr}`).toBe(3);
+      });
+
+      const crossed: Array<{ state: string; doc: Json | null; withIdentity: boolean }> = [
+        { state: "lists", doc: docLists, withIdentity: true },
+        { state: "omits", doc: docOmits, withIdentity: true },
+        { state: "missing", doc: docMissing, withIdentity: false },
+        { state: "empty", doc: docEmpty, withIdentity: false },
+      ];
+      for (const cell of crossed) {
+        for (const kind of FR24_KINDS) {
+          if (cell.state === "omits" && kind.id === "go") continue;
+          for (const rowkind of ["counted", "uncounted", "noevidence"] as Fr24RowKind[]) {
+            const id = nextId(`${cell.state}-${kind.id}-${rowkind}`);
+            fr23Attempt(failures, id, () => expectRow(id, cell.doc, kind, rowkind, false, cell.withIdentity));
+          }
+        }
+      }
+      for (const [slug, result] of [["lists", listsRun], ["omits-prev", omitsPrev], ["missing", missingRun], ["empty", emptyRun]] as Array<[string, RunResult]>) {
+        const id = nextId(`strict-json-${slug}`);
+        fr23Attempt(failures, id, () => {
+          if (result.status !== 0) throw new Error(`${id}: run must exit 0 first; stdout=${result.stdout} stderr=${result.stderr}`);
+          fr20AssertStrictJson(result.out, id);
+        });
+      }
+      fr23Finish(failures, "EV-186");
+    });
+  });
+});

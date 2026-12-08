@@ -2191,7 +2191,7 @@ Finding dispositions:
 - C-F2 [Blocker] review-c: FIX (monthly stop above 80 percent, FR-24 U3).
 - C-F3 [Nit] review-c: FIX (freeze attributed to the job guard, FR-24 U1 and U4).
 
-- [ ] 2.17 Red: Extend `harness/tests/meta/standing-routine.test.ts` with
+- [~] 2.17 Red: Extend `harness/tests/meta/standing-routine.test.ts` with
   the FR-24 U1 cases and the FR-24 U4 claim rows. Owner role: mid-red.
   Generate the U1 cases from the U1 table.
   Loop over each U1 table row in the test file.
@@ -2216,11 +2216,73 @@ Finding dispositions:
   Green changes the continuation expectations per FR-24 U3.
   Keep fixture copies only in each case.
   Run no model and no network call in each case.
-- [ ] 2.18 Red: Run the gate test files through `heavy-run.sh`, one file at a time. Save the
+  Evidence: U1 holds 30 looped job-copy rows, R-U1-1 to R-U1-30.
+  A pick stub returns the model or exits 3.
+  A batch stub logs each call and prints DRY-RUN START in dry mode.
+  The quota stub passes at 10 and 10.
+  The exporter stub writes a revision in live and list rows.
+  List rows set pick_min_requests_per_month to 1 in the pricing copy.
+  Frozen picked rows R-U1-1, 3, 5, 7, 9 and 11 fail on the freeze line count.
+  The other 24 U1 rows pass as pins.
+  R-U1-31 fails.
+  The freeze date occurs zero times in cron-daily.sh at HEAD.
+  U3 holds 10 looped dry job-copy rows, R-U3-1 to R-U3-10, at date 2026-12-18.
+  R-U3-8 (monthly 80.5) and R-U3-9 (monthly 99) fail on the stop line.
+  The other 8 U3 rows pass as pins.
+  U4 holds 6 looped claim rows, R-U4-1 to R-U4-6.
+  R-U4-1, R-U4-2, R-U4-3 and R-U4-6 fail at HEAD.
+  R-U4-4 and R-U4-5 pass as pins.
+  U2 in EV-185 loops 24 applicability cells, R-U2-1 to R-U2-24.
+  Only R-U2-2 (opencode-go omits the model) fails.
+  U2 in EV-186 crosses the effect rows over four route kinds.
+  Each kind holds a counted benchmark row, an uncounted tracks row and a no-evidence review row.
+  Only R-U2-25 (omits, go, counted) fails.
+  Marked rows keep identity and numbers as pins.
+  The lists run over its revision 9 previous file exits 3 as a pin.
+  The omits run over revision 9 publishes revision 10 as a pin.
+  Existing schedule cases that need a batch follow.
+  Green moves a fixture date to on or after 2026-12-18 only in these cases.
+  Green weakens no assertion in a moved case.
+  `daily-catchup.test.ts`: C3, C5, C6, C9, C10, C12, C15, C17, C18, C19, C20, C21.
+  `daily-schedule.test.ts`: 6.3.1, 6.3.4, 6.3.5, 6.3.6, 6.3.10, 6.3.12, 12.1, 12.2, 12.4, 12.5.
+  `daily-schedule.test.ts` guard cases: 6.5.2, 6.5.3, 6.5.8, 6.5.9, 6.5.10, 6.5.11, 6.5.13.
+  `daily-schedule.test.ts` guard cases: 6.5.30, 6.5.31, 6.5.32, 6.5.33, 6.5.34, 6.5.37.
+  `daily-schedule.test.ts` guard cases: 12.11, 12.18 and the 12.19 continuation subcases.
+  `daily-schedule.test.ts` copied-job publish cases: 6.4.8, 6.4.12, 6.4.14, 6.5.14, 6.5.15, 6.5.16, 6.5.23, 12.13.
+  `daily-schedule-green.test.ts`: the step 5 to 9 case and the self-check marker case.
+  `daily-publish-notice.test.ts`: N3, N4, N5, N6, N7, N14.
+  `daily-publish-label.test.ts`: L1, L2, L4, L5.
+  `daily-pick-retest.test.ts`: R3, retest half only.
+  `daily-unit-gate.test.ts`: U3.
+  `daily-selfcheck-default.test.ts`: both cases, as the job date defaults to today.
+  `daily-served-retry.test.ts`: the two dry-run plan cases, as the job date defaults to today.
+  No date move is needed for a stop-before-batch-1 case.
+  `notice-seam-guard.test.ts` fails at the catalog before the pick.
+  `daily-pick-board.test.ts` and `daily-pick-board-filter.test.ts` run the picker directly.
+  `opencode-host-trap.test.ts` dry cases need no batch.
+  Green sets a date there only if the freeze check precedes the quota read in dry mode.
+  The SR-W cases in standing-routine.test.ts stop at the quota guard first.
+  They need no batch and no date move.
+  U3 changes only these schedule expectations: N14, 6.5.32 and 6.5.37.
+  N15, 6.5.31 and 12.19 keep their expectations.
+- [~] 2.18 Red: Run the gate test files through `heavy-run.sh`, one file at a time. Save the
   logs under `measure/runs/bench_evidence_20261207/`. Record the exit
   code and the failing case names in this task.
   Each failing case names a FR-24 table row.
   Owner role: mid-red.
+  Evidence: standing-routine exits 1 with 13 failed and 63 passed, 76 total.
+  Failing: R-U1-1, R-U1-3, R-U1-5, R-U1-7, R-U1-9, R-U1-11 and R-U1-31.
+  Failing: R-U3-8 and R-U3-9.
+  Failing: R-U4-1, R-U4-2, R-U4-3 and R-U4-6.
+  Log: measure/runs/bench_evidence_20261207/red-p2c-standing-routine.log.
+  Evidence-file exits 1 with 2 failed and 142 passed, 144 total.
+  Failing it EV-185 names only R-U2-2-omits-go.
+  Failing it EV-186 names only R-U2-25-omits-go-counted.
+  Log: measure/runs/bench_evidence_20261207/red-p2c-evidence-file.log.
+  The first EV-186 run also failed the lists exit 3 pin.
+  A JS round-trip had turned float 85.0 into 85 in the previous file.
+  The test now patches the revision on the raw output bytes and passes that pin.
+  This task stays [~] until Green starts.
 - [ ] 2.19 Green: Implement FR-24 on local `main`. Owner role: jr-green.
   Add the U1 Go freeze guard in `harness/cron-daily.sh`.
   Name the freeze date once as `GO_FREEZE_END`.
