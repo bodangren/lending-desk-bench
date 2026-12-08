@@ -1,0 +1,15 @@
+MEASURE_AGENT_RESULT
+role: jr-green
+status: complete
+track: bench_evidence_20261207
+phase: Phase 2: Standing routine (Part B, due 2026-12-11)
+baseline_sha: f526b8a4a0d6825f971922e5365f703f0c50ae12
+role_base_sha: f6d0cc2e8d43705a5e9c5c612e2f11ab0063e3b9
+resulting_head: 58d5d1d5708bfa803dd5ba359a42da2060a277dd
+commits: 798c276 fixes one-shot watch/export per job while keeping publication per model; 86a1f94 records the final gate logs; 58d5d1d records Phase 2 plan evidence. All commits are on main. Pushed nothing.
+tests_run: Standing-routine exit 0 (29 passed); daily-catchup exit 0 (21 passed); daily-schedule exit 1 (115 passed, 3 known baseline failures); daily-publish-notice exit 1 (9 passed, 7 known baseline failures); watch-catalog exit 0 (23 passed); evidence-file exit 0 (142 passed); G-META-1 exit 0 (64 files, 1407 tests, 1 known failure, new_red=0); G-META-2 exit 0 (64 files, 1407 tests, 1 known failure, new_red=0); PROJECT_CHECKS exit 0 (28 files, 495 tests, 35 known failures, new_red=0); PROJECT_LINT exit 0. Each gate ran through heavy-run.sh with TMPDIR=/tmp/pg-green. No live routine ran.
+files_changed: Implementation commits change harness/standing-routine.md, harness/watch-catalog.py, harness/cron-daily.sh, harness/daily-pick.ts, harness/model-guide/review-run.sh, harness/model-guide/review-set.ts, README.md, harness/schedule-tests/daily-schedule.test.ts, harness/schedule-tests/daily-publish-notice.test.ts, and harness/schedule-tests/daily-catchup.test.ts. Committed Red tests were not changed. Gate logs are in measure/runs/bench_evidence_20261207/. The plan was updated. Preserved untracked .opencode/, harness/harness/, and harness/wt.txt.
+plan_updates: Tasks 2.5, 2.6, 2.7, and 2.9 are [x] with commit evidence. Task 2.8 remains [b] (deferred:orchestrator) for the two live routine runs.
+known_failures: G-META-1 and G-META-2 each retain the known go-catalog-run-wiring.test.ts RA-24 failure. PROJECT_CHECKS retains 35 baseline failures: 19 schedule and 16 real-work cases. Daily-schedule retains baseline cases 6.4.2, 6.4.11, and 6.4.14. Daily-publish-notice retains baseline cases N1, N3, N4, N5, N7, N9, and N14. Each baseline comparison has new_red=0. No live routine ran.
+handoff: Pushed nothing. Last SHA before this role log commit: 58d5d1d5708bfa803dd5ba359a42da2060a277dd. One evidence export runs per job; publication stays per model. Task 2.8 is deferred to the orchestrator for two live runs after review gates. Phase base is f526b8a4a0d6825f971922e5365f703f0c50ae12. Final Green HEAD before this role log commit is 58d5d1d5708bfa803dd5ba359a42da2060a277dd.
+END_MEASURE_AGENT_RESULT
