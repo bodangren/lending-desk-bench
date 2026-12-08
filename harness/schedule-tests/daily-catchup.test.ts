@@ -33,7 +33,6 @@ const FRESH = "fresh-model";
 // file under `docs/` and D19 would make the publish a skip.
 const QUEUED = "queued-model";
 const LOW = "low-model";
-const AFTER_FREEZE = { BENCH_DAILY_DATE: "2026-12-18", BENCH_DAILY_LOCAL_DATE: "2026-12-18" };
 const D21 = "D21 nightly timer";
 const D22 = "D22 night rule";
 const D24 = "D24 heavy-run";
@@ -350,10 +349,10 @@ describe("nightly catch-up", () => {
 
   caseOf("C3 a Monday below the due count runs with the board flag", f => {
     setBoard(f, 9);
-    const r = runJob(f, { env: { BENCH_DAILY_DATE: "2026-12-21", BENCH_DAILY_LOCAL_DATE: "2026-12-21" } });
+    const r = runJob(f);
     expect(r.status, `${D22}: a night below the due count must run\n${r.stdout}\n${r.stderr}`).toBe(0);
     expect(lines(r, "DAILY CATCHUP "), `${D22}: the job must print the catch-up line`)
-      .toEqual(["DAILY CATCHUP local=2026-12-21 run_day=no board=9 due=20"]);
+      .toEqual(["DAILY CATCHUP local=2026-11-16 run_day=no board=9 due=10"]);
     expect(lines(r, "DAILY REST "), `${D22}: the job must not rest below the due count`).toEqual([]);
     expect(selectorArgs(f), `${D22}: the job must pass --board to the selector`).toEqual([
       expect.arrayContaining(["--board", f.board]),
@@ -378,10 +377,10 @@ describe("nightly catch-up", () => {
 
   caseOf("C5 Wednesday always runs even when the board is caught up", f => {
     setBoard(f, 100);
-    const r = runJob(f, { env: { BENCH_DAILY_DATE: "2026-12-23", BENCH_DAILY_LOCAL_DATE: "2026-12-23" } });
+    const r = runJob(f, { env: { BENCH_DAILY_DATE: "2026-11-18", BENCH_DAILY_LOCAL_DATE: "2026-11-18" } });
     expect(r.status, `${D22}: Wednesday must run\n${r.stdout}\n${r.stderr}`).toBe(0);
     expect(lines(r, "DAILY CATCHUP "), `${D22}: Wednesday must print run_day=yes`)
-      .toEqual(["DAILY CATCHUP local=2026-12-23 run_day=yes board=100 due=21"]);
+      .toEqual(["DAILY CATCHUP local=2026-11-18 run_day=yes board=100 due=11"]);
     expect(lines(r, "DAILY REST "), `${D22}: Wednesday must not rest`).toEqual([]);
     expect(batchCalls(f).map(call => call.track), `${D22}: Wednesday must run every track batch`)
       .toEqual(["build", "bugfix", "tests", "change"]);
@@ -389,10 +388,10 @@ describe("nightly catch-up", () => {
 
   caseOf("C6 Sunday always runs even when the board is caught up", f => {
     setBoard(f, 100);
-    const r = runJob(f, { env: { BENCH_DAILY_DATE: "2026-12-20", BENCH_DAILY_LOCAL_DATE: "2026-12-20" } });
+    const r = runJob(f, { env: { BENCH_DAILY_DATE: "2026-11-22", BENCH_DAILY_LOCAL_DATE: "2026-11-22" } });
     expect(r.status, `${D22}: Sunday must run\n${r.stdout}\n${r.stderr}`).toBe(0);
     expect(lines(r, "DAILY CATCHUP "), `${D22}: Sunday must print run_day=yes`)
-      .toEqual(["DAILY CATCHUP local=2026-12-20 run_day=yes board=100 due=20"]);
+      .toEqual(["DAILY CATCHUP local=2026-11-22 run_day=yes board=100 due=12"]);
     expect(lines(r, "DAILY REST "), `${D22}: Sunday must not rest`).toEqual([]);
     expect(batchCalls(f).map(call => call.track), `${D22}: Sunday must run every track batch`)
       .toEqual(["build", "bugfix", "tests", "change"]);
@@ -433,7 +432,7 @@ describe("nightly catch-up", () => {
 
   caseOf("C9 the cron job exports the heavy path and memory floor to every batch", f => {
     setBoard(f, 9);
-    const r = runJob(f, { env: { ...AFTER_FREEZE, BENCH_DAILY_HEAVY: f.heavy } });
+    const r = runJob(f, { env: { BENCH_DAILY_HEAVY: f.heavy } });
     expect(r.status, `${D24}: the heavy night must run\n${r.stdout}\n${r.stderr}`).toBe(0);
     expect(lines(r, "DAILY HEAVY "), `${D24}: the job must print the heavy path once`)
       .toEqual([`DAILY HEAVY ${f.heavy}`]);
@@ -451,7 +450,7 @@ describe("nightly catch-up", () => {
 
   caseOf("C10 VITEST exports an empty heavy path and skips heavy-run", f => {
     setBoard(f, 9);
-    const r = runJob(f, { env: AFTER_FREEZE });
+    const r = runJob(f);
     expect(r.status, `${D24}: the test night must run\n${r.stdout}\n${r.stderr}`).toBe(0);
     expect(lines(r, "DAILY HEAVY skipped: test"), `${D24}: VITEST must skip heavy-run`)
       .toEqual(["DAILY HEAVY skipped: test"]);
@@ -481,12 +480,12 @@ describe("nightly catch-up", () => {
 
   caseOf("C12 the publish notice carries the model, new flag, board, and due count", f => {
     setBoard(f, 9);
-    const r = runJob(f, { env: { ...AFTER_FREEZE, BENCH_DAILY_PUBLISH: "1", STUB_UPDATE_BOARD: "1" } });
+    const r = runJob(f, { env: { BENCH_DAILY_PUBLISH: "1", STUB_UPDATE_BOARD: "1" } });
     expect(r.status, `${D25}: the publish night must exit 0\n${r.stdout}\n${r.stderr}`).toBe(0);
     const sent = sinkLines(f);
     expect(sent, `${D25}: the publish must send one notice`).toHaveLength(1);
     expect(sent[0], `${D25}: the publish notice must end with the board fields`)
-      .toMatch(/ model=fresh-model new=yes board=10 due=19$/);
+      .toMatch(/ model=fresh-model new=yes board=10 due=10$/);
   });
 
   caseOf("C13 the job refuses a picked model outside the high-use list", f => {
@@ -518,7 +517,7 @@ describe("nightly catch-up", () => {
   caseOf("C15 two new list models in one job run give two batch sets, two publish lines, and two notices", f => {
     setBoard(f, 9);
     writeFileSync(f.queue, `${FRESH}\n${QUEUED}\n`);
-    const r = runJob(f, { env: { ...AFTER_FREEZE, BENCH_DAILY_PUBLISH: "1", STUB_UPDATE_BOARD: "1", SELECTOR_QUEUE: f.queue } });
+    const r = runJob(f, { env: { BENCH_DAILY_PUBLISH: "1", STUB_UPDATE_BOARD: "1", SELECTOR_QUEUE: f.queue } });
     expect(r.status, `${D27}: the catch-up night must exit 0\n${r.stdout}\n${r.stderr}`).toBe(0);
     expect(batchCalls(f).map(call => call.track), `${D27}: two models must give two batch sets`)
       .toEqual(["build", "bugfix", "tests", "change", "build", "bugfix", "tests", "change"]);
@@ -527,7 +526,7 @@ describe("nightly catch-up", () => {
     expect(sent, `${D27}: each model must send one notice`).toHaveLength(2);
     expect(sent.filter(line => line.includes("PUBLISH") && line.includes(FRESH)), `${D27}: fresh-model must publish`).toHaveLength(1);
     expect(sent.filter(line => line.includes("PUBLISH") && line.includes(QUEUED)), `${D27}: queued-model must publish`).toHaveLength(1);
-    const record = JSON.parse(readFileSync(join(f.days, "2026-12-18.json"), "utf8")) as { models: Array<{ model: string }> };
+    const record = JSON.parse(readFileSync(join(f.days, "2026-11-16.json"), "utf8")) as { models: Array<{ model: string }> };
     expect(record.models.map(entry => entry.model), `${D27}: the day record must hold one entry per model`)
       .toEqual([FRESH, QUEUED]);
   });
@@ -546,7 +545,7 @@ describe("nightly catch-up", () => {
   caseOf("C17 the max-models seam stops the loop with the pinned line", f => {
     setBoard(f, 9);
     writeFileSync(f.queue, `${FRESH}\n${QUEUED}\n`);
-    const r = runJob(f, { env: { ...AFTER_FREEZE, SELECTOR_QUEUE: f.queue, BENCH_DAILY_MAX_MODELS: "1" } });
+    const r = runJob(f, { env: { SELECTOR_QUEUE: f.queue, BENCH_DAILY_MAX_MODELS: "1" } });
     expect(r.status, `${D27}: a max-models stop must exit 0\n${r.stdout}\n${r.stderr}`).toBe(0);
     expect(batchCalls(f).map(call => call.track), `${D27}: one model must give one batch set`)
       .toEqual(["build", "bugfix", "tests", "change"]);
@@ -558,7 +557,7 @@ describe("nightly catch-up", () => {
   caseOf("C18 the loop ends with the pinned caught-up line after the last model", f => {
     setBoard(f, 9);
     writeFileSync(f.queue, `${FRESH}\n`);
-    const r = runJob(f, { env: { ...AFTER_FREEZE, SELECTOR_QUEUE: f.queue, BENCH_DAILY_PUBLISH: "1", STUB_UPDATE_BOARD: "1" } });
+    const r = runJob(f, { env: { SELECTOR_QUEUE: f.queue, BENCH_DAILY_PUBLISH: "1", STUB_UPDATE_BOARD: "1" } });
     expect(r.status, `${D27}: a caught-up stop must exit 0\n${r.stdout}\n${r.stderr}`).toBe(0);
     expect(batchCalls(f).map(call => call.track), `${D27}: the one model must run its batch set`)
       .toEqual(["build", "bugfix", "tests", "change"]);
@@ -574,7 +573,7 @@ describe("nightly catch-up", () => {
     setBoard(f, 9);
     writeFileSync(f.queue, `${FRESH}\n${QUEUED}\n`);
     const r = runJob(f, { env: {
-      ...AFTER_FREEZE, SELECTOR_QUEUE: f.queue, BENCH_DAILY_PUBLISH: "1", STUB_UPDATE_BOARD: "1",
+      SELECTOR_QUEUE: f.queue, BENCH_DAILY_PUBLISH: "1", STUB_UPDATE_BOARD: "1",
       BATCH_FAIL_MODEL: FRESH,
     } });
     expect(r.status, `${D27}: the loop must go on after a model failure\n${r.stdout}\n${r.stderr}`).toBe(0);
@@ -592,7 +591,7 @@ describe("nightly catch-up", () => {
   caseOf("C20 a harness-level failure sends one FAIL notice and stops the loop", f => {
     setBoard(f, 9);
     writeFileSync(f.queue, `${FRESH}\n${QUEUED}\n`);
-    const r = runJob(f, { env: { ...AFTER_FREEZE, SELECTOR_QUEUE: f.queue, BATCH_HARNESS_FAIL: "1" } });
+    const r = runJob(f, { env: { SELECTOR_QUEUE: f.queue, BATCH_HARNESS_FAIL: "1" } });
     expect(r.status, `${D27}: a harness failure must exit 1\n${r.stdout}\n${r.stderr}`).toBe(1);
     expect(batchCalls(f).length, `${D27}: the harness failure must stop the batches`).toBe(1);
     expect(selectorArgs(f).length, `${D27}: the harness failure must stop the picks`).toBe(1);
@@ -604,10 +603,10 @@ describe("nightly catch-up", () => {
   caseOf("C21 the due count does not stop the loop in catch-up", f => {
     setBoard(f, 100);
     writeFileSync(f.queue, `${FRESH}\n${QUEUED}\n`);
-    const r = runJob(f, { env: { ...AFTER_FREEZE, SELECTOR_QUEUE: f.queue, BENCH_DAILY_PUBLISH: "1", STUB_UPDATE_BOARD: "1" } });
+    const r = runJob(f, { env: { SELECTOR_QUEUE: f.queue, BENCH_DAILY_PUBLISH: "1", STUB_UPDATE_BOARD: "1" } });
     expect(r.status, `${D27}: a caught-up board must not stop the loop\n${r.stdout}\n${r.stderr}`).toBe(0);
     expect(lines(r, "DAILY CATCHUP "), `${D22}: the job must print the catch-up line`)
-      .toEqual(["DAILY CATCHUP local=2026-12-18 run_day=no board=100 due=19"]);
+      .toEqual(["DAILY CATCHUP local=2026-11-16 run_day=no board=100 due=10"]);
     expect(lines(r, "DAILY REST "), `${D27}: the REST line is retired`).toEqual([]);
     expect(batchCalls(f).map(call => call.track), `${D27}: both models must run their batch sets`)
       .toEqual(["build", "bugfix", "tests", "change", "build", "bugfix", "tests", "change"]);
