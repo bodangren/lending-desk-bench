@@ -96,11 +96,11 @@ PASS: WC-6-not-json not-JSON catalog marks no model left
 PASS: WC-6-renamed renamed catalog envelope marks no model left
 === Total: 23 checks (PASS=23, FAIL=0) ===
 
- ✓ tests/meta/watch-catalog.test.ts (23 tests) 1343ms
+ ✓ tests/meta/watch-catalog.test.ts (23 tests) 1335ms
 
  Test Files  1 passed (1)
       Tests  23 passed (23)
-   Start at  10:18:20
-   Duration  1.44s (tests 99%, import 1%)
+   Start at  11:19:05
+   Duration  1.43s (tests 99%, import 1%)
 
 JSON report written to /home/daniebo/Desktop/lending-desk-bench/harness/results.json
