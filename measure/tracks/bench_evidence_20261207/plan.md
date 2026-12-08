@@ -2281,7 +2281,7 @@ Finding dispositions:
   EV-20 checks row existence only for its routed Go routes.
   EV-10 checks seamonly-1 coverage existence only.
   EV-178 ADV-F5 expects a scheduled answer under either counted state.
-- [~] 2.18 Red: Run the gate test files through `heavy-run.sh`, one file at a time. Save the
+- [x] 2.18 Red: Run the gate test files through `heavy-run.sh`, one file at a time. Save the
   logs under `measure/runs/bench_evidence_20261207/`. Record the exit
   code and the failing case names in this task.
   Each failing case names a FR-24 table row.
@@ -2302,8 +2302,8 @@ Finding dispositions:
   Rerun evidence-file exits 1 with the same 2 failed its, EV-185 and EV-186, 142 passed.
   EV-175 and EV-182 pass in the rerun.
   No other case turned red in the rerun.
-  This task stays [~] until Green starts.
-- [ ] 2.19 Green: Implement FR-24 on local `main`. Owner role: jr-green.
+  Red evidence: commit 09540a34d17700933629ad6cb9b1b5064804dfbb.
+- [~] 2.19 Green: Implement FR-24 on local `main`. Owner role: jr-green.
   Add the U1 Go freeze guard in `harness/cron-daily.sh`.
   Name the freeze date once as `GO_FREEZE_END`.
   Put the FR-10 citation comment beside the constant.
@@ -2326,6 +2326,9 @@ Finding dispositions:
   Exit 3 keeps revision 9 published on the no-change path.
   Commit the Green work on local `main`.
   Do not push anything.
+  U1 freeze seam commit: 85fcf3327911366b929a0efe81cc15633d308664.
+  Schedule fixture seam commits: f348f93ab0a5f9084fcc8ec91a4d0ab761fcb637 and 4d67715f03b5dc4c5d42bc2f6da6dfbe818148a0.
+  The catch-up date move commit 3a4a175991ad9e03ac6cb966de165260f3718719 was reverted by f9e0e87832b797e0d2f33db774b2e1fa778f2b7c.
 - [ ] 2.20 Green: Run the Phase 2 gates through `heavy-run.sh`. Logs are under
   `measure/runs/bench_evidence_20261207/`. Owner role: jr-green.
   Record each gate exit and each failing case name in this task.
