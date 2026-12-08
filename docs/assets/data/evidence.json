@@ -1,8 +1,8 @@
 {
   "schema": "bench-evidence/1",
-  "revision": 9,
-  "published_at": "2026-12-07T20:40:41Z",
-  "bench_commit": "92f745b8f6060821c929d7d2e3920bb8f18740c2",
+  "revision": 10,
+  "published_at": "2026-12-08T08:58:28Z",
+  "bench_commit": "57c0fef71186796d712f312fb5f7913400e2998a",
   "suites": [
     {
       "id": "build",
@@ -3761,7 +3761,7 @@
       "role_type": "review",
       "area": "real_work",
       "suite": null,
-      "evidence_date": "2026-12-07",
+      "evidence_date": "2026-12-08",
       "routes": [
         "minimax-cn-coding-plan/MiniMax-M3.1-Flash"
       ],
@@ -3772,14 +3772,14 @@
       "not_counted_reason": null,
       "window": {
         "from": "2026-10-28",
-        "to": "2026-12-07"
+        "to": "2026-12-08"
       },
-      "decided": 143,
+      "decided": 144,
       "runs_checked": 0,
-      "runs_unchecked": 143,
+      "runs_unchecked": 144,
       "pass": 103,
-      "fail": 40,
-      "pass_rate": 0.7203,
+      "fail": 41,
+      "pass_rate": 0.7153,
       "roles": [
         "adversarial",
         "review-a",
@@ -3928,12 +3928,12 @@
         "from": "2026-10-26",
         "to": "2026-12-07"
       },
-      "decided": 32,
-      "runs_checked": 0,
-      "runs_unchecked": 32,
+      "decided": 34,
+      "runs_checked": 1,
+      "runs_unchecked": 33,
       "pass": 24,
-      "fail": 8,
-      "pass_rate": 0.75,
+      "fail": 10,
+      "pass_rate": 0.7059,
       "roles": [
         "adversarial",
         "review-a",
@@ -4184,7 +4184,7 @@
       "role_type": "review",
       "area": "real_work",
       "suite": null,
-      "evidence_date": "2026-12-07",
+      "evidence_date": "2026-12-08",
       "routes": [
         "kimi-code-plan-cn/kimi-for-coding"
       ],
@@ -4195,14 +4195,14 @@
       "not_counted_reason": null,
       "window": {
         "from": "2026-10-31",
-        "to": "2026-12-07"
+        "to": "2026-12-08"
       },
-      "decided": 163,
-      "runs_checked": 4,
-      "runs_unchecked": 159,
-      "pass": 125,
+      "decided": 170,
+      "runs_checked": 7,
+      "runs_unchecked": 163,
+      "pass": 132,
       "fail": 38,
-      "pass_rate": 0.7669,
+      "pass_rate": 0.7765,
       "roles": [
         "adversarial",
         "review-a",
@@ -4678,12 +4678,12 @@
         "from": "2026-11-15",
         "to": "2026-12-07"
       },
-      "decided": 269,
+      "decided": 272,
       "runs_checked": 14,
-      "runs_unchecked": 255,
-      "pass": 257,
+      "runs_unchecked": 258,
+      "pass": 260,
       "fail": 12,
-      "pass_rate": 0.9554,
+      "pass_rate": 0.9559,
       "roles": [
         "red"
       ],
@@ -4919,7 +4919,7 @@
       "role_type": "review",
       "area": "real_work",
       "suite": null,
-      "evidence_date": "2026-12-07",
+      "evidence_date": "2026-12-08",
       "routes": [
         "openai/gpt-6.2-sol#high"
       ],
@@ -4930,14 +4930,14 @@
       "not_counted_reason": null,
       "window": {
         "from": "2026-11-19",
-        "to": "2026-12-07"
+        "to": "2026-12-08"
       },
-      "decided": 668,
-      "runs_checked": 10,
-      "runs_unchecked": 658,
-      "pass": 322,
-      "fail": 346,
-      "pass_rate": 0.482,
+      "decided": 703,
+      "runs_checked": 24,
+      "runs_unchecked": 679,
+      "pass": 337,
+      "fail": 366,
+      "pass_rate": 0.4794,
       "roles": [
         "adversarial",
         "review-a",
@@ -5144,7 +5144,7 @@
       "role_type": "review",
       "area": "real_work",
       "suite": null,
-      "evidence_date": "2026-12-07",
+      "evidence_date": "2026-12-08",
       "routes": [
         "claude-agent/sonnet#xhigh"
       ],
@@ -5155,14 +5155,14 @@
       "not_counted_reason": null,
       "window": {
         "from": "2026-11-24",
-        "to": "2026-12-07"
+        "to": "2026-12-08"
       },
-      "decided": 98,
+      "decided": 106,
       "runs_checked": 3,
-      "runs_unchecked": 95,
-      "pass": 65,
-      "fail": 33,
-      "pass_rate": 0.6633,
+      "runs_unchecked": 103,
+      "pass": 72,
+      "fail": 34,
+      "pass_rate": 0.6792,
       "roles": [
         "adversarial",
         "review-a",
@@ -5183,7 +5183,7 @@
       "role_type": "strategy",
       "area": "real_work",
       "suite": null,
-      "evidence_date": "2026-12-07",
+      "evidence_date": "2026-12-08",
       "routes": [
         "claude-agent/sonnet#xhigh"
       ],
@@ -5194,12 +5194,12 @@
       "not_counted_reason": null,
       "window": {
         "from": "2026-11-28",
-        "to": "2026-12-07"
+        "to": "2026-12-08"
       },
-      "decided": 30,
+      "decided": 31,
       "runs_checked": 0,
-      "runs_unchecked": 30,
-      "pass": 30,
+      "runs_unchecked": 31,
+      "pass": 31,
       "fail": 0,
       "pass_rate": 1.0,
       "roles": [
@@ -5218,7 +5218,7 @@
       "role_type": "review",
       "area": "real_work",
       "suite": null,
-      "evidence_date": "2026-12-05",
+      "evidence_date": "2026-12-08",
       "routes": [
         "volcengine-agent-plan/glm-5.4#high"
       ],
@@ -5229,12 +5229,12 @@
       "not_counted_reason": null,
       "window": {
         "from": "2026-11-28",
-        "to": "2026-12-05"
+        "to": "2026-12-08"
       },
-      "decided": 14,
+      "decided": 15,
       "runs_checked": 0,
-      "runs_unchecked": 14,
-      "pass": 14,
+      "runs_unchecked": 15,
+      "pass": 15,
       "fail": 0,
       "pass_rate": 1.0,
       "roles": [
@@ -5327,7 +5327,7 @@
       "role_type": "record",
       "area": "real_work",
       "suite": null,
-      "evidence_date": "2026-12-07",
+      "evidence_date": "2026-12-08",
       "routes": [
         "opencode/tinsel-alpha-free"
       ],
@@ -5338,12 +5338,12 @@
       "not_counted_reason": null,
       "window": {
         "from": "2026-12-05",
-        "to": "2026-12-07"
+        "to": "2026-12-08"
       },
-      "decided": 17,
+      "decided": 21,
       "runs_checked": 4,
-      "runs_unchecked": 13,
-      "pass": 17,
+      "runs_unchecked": 17,
+      "pass": 21,
       "fail": 0,
       "pass_rate": 1.0,
       "roles": [
@@ -5376,14 +5376,49 @@
         "from": "2026-12-06",
         "to": "2026-12-07"
       },
-      "decided": 21,
-      "runs_checked": 12,
+      "decided": 34,
+      "runs_checked": 25,
       "runs_unchecked": 9,
-      "pass": 21,
+      "pass": 34,
       "fail": 0,
       "pass_rate": 1.0,
       "roles": [
         "red"
+      ],
+      "tokens": null,
+      "tokens_note": "outcome database holds no token counts"
+    },
+    {
+      "model": {
+        "key": "opus",
+        "canonical_id": null,
+        "family": null
+      },
+      "effort": "medium",
+      "role_type": "review",
+      "area": "real_work",
+      "suite": null,
+      "evidence_date": "2026-12-07",
+      "routes": [
+        "claude-agent/opus#medium"
+      ],
+      "providers": [
+        "claude-agent"
+      ],
+      "counted": true,
+      "not_counted_reason": null,
+      "window": {
+        "from": "2026-12-07",
+        "to": "2026-12-07"
+      },
+      "decided": 12,
+      "runs_checked": 6,
+      "runs_unchecked": 6,
+      "pass": 11,
+      "fail": 1,
+      "pass_rate": 0.9167,
+      "roles": [
+        "review-a"
       ],
       "tokens": null,
       "tokens_note": "outcome database holds no token counts"
@@ -7649,109 +7684,109 @@
     {
       "id": "deepseek-v4.1-flash|high|acceptance",
       "state": "scheduled",
-      "date": "2026-12-08",
+      "date": "2026-12-09",
       "reason": "next routine run"
     },
     {
       "id": "deepseek-v4.1-flash|high|build",
       "state": "scheduled",
-      "date": "2026-12-08",
+      "date": "2026-12-09",
       "reason": "next routine run"
     },
     {
       "id": "deepseek-v4.1-flash|high|record",
       "state": "scheduled",
-      "date": "2026-12-08",
+      "date": "2026-12-09",
       "reason": "next routine run"
     },
     {
       "id": "deepseek-v4.1-flash|high|strategy",
       "state": "scheduled",
-      "date": "2026-12-08",
+      "date": "2026-12-09",
       "reason": "next routine run"
     },
     {
       "id": "deepseek-v4.1-flash|high|tests",
       "state": "scheduled",
-      "date": "2026-12-08",
+      "date": "2026-12-09",
       "reason": "next routine run"
     },
     {
       "id": "deepseek-v4.1-flash|unrecorded|acceptance",
       "state": "scheduled",
-      "date": "2026-12-08",
+      "date": "2026-12-09",
       "reason": "next routine run"
     },
     {
       "id": "deepseek-v4.1-flash|unrecorded|build",
       "state": "scheduled",
-      "date": "2026-12-08",
+      "date": "2026-12-09",
       "reason": "next routine run"
     },
     {
       "id": "deepseek-v4.1-flash|unrecorded|record",
       "state": "scheduled",
-      "date": "2026-12-08",
+      "date": "2026-12-09",
       "reason": "next routine run"
     },
     {
       "id": "deepseek-v4.1-flash|unrecorded|review",
       "state": "scheduled",
-      "date": "2026-12-08",
+      "date": "2026-12-09",
       "reason": "next routine run"
     },
     {
       "id": "deepseek-v4.1-flash|unrecorded|strategy",
       "state": "scheduled",
-      "date": "2026-12-08",
+      "date": "2026-12-09",
       "reason": "next routine run"
     },
     {
       "id": "deepseek-v4.1-flash|unrecorded|tests",
       "state": "scheduled",
-      "date": "2026-12-08",
+      "date": "2026-12-09",
       "reason": "next routine run"
     },
     {
       "id": "glm-5.3-flash|high|acceptance",
       "state": "scheduled",
-      "date": "2026-12-08",
+      "date": "2026-12-09",
       "reason": "next routine run"
     },
     {
       "id": "glm-5.3-flash|high|build",
       "state": "scheduled",
-      "date": "2026-12-08",
+      "date": "2026-12-09",
       "reason": "next routine run"
     },
     {
       "id": "glm-5.3-flash|high|record",
       "state": "scheduled",
-      "date": "2026-12-08",
+      "date": "2026-12-09",
       "reason": "next routine run"
     },
     {
       "id": "glm-5.3-flash|high|tests",
       "state": "scheduled",
-      "date": "2026-12-08",
+      "date": "2026-12-09",
       "reason": "next routine run"
     },
     {
       "id": "glm-5.3|high|acceptance",
       "state": "scheduled",
-      "date": "2026-12-08",
+      "date": "2026-12-09",
       "reason": "next routine run"
     },
     {
       "id": "glm-5.3|high|build",
       "state": "scheduled",
-      "date": "2026-12-08",
+      "date": "2026-12-09",
       "reason": "next routine run"
     },
     {
       "id": "glm-5.3|high|record",
       "state": "scheduled",
-      "date": "2026-12-08",
+      "date": "2026-12-09",
       "reason": "next routine run"
     },
     {
@@ -7763,31 +7798,31 @@
     {
       "id": "gpt-6-luna|high|acceptance",
       "state": "scheduled",
-      "date": "2026-12-08",
+      "date": "2026-12-09",
       "reason": "next routine run"
     },
     {
       "id": "gpt-6-luna|high|build",
       "state": "scheduled",
-      "date": "2026-12-08",
+      "date": "2026-12-09",
       "reason": "next routine run"
     },
     {
       "id": "gpt-6-luna|high|record",
       "state": "scheduled",
-      "date": "2026-12-08",
+      "date": "2026-12-09",
       "reason": "next routine run"
     },
     {
       "id": "gpt-6-luna|high|strategy",
       "state": "scheduled",
-      "date": "2026-12-08",
+      "date": "2026-12-09",
       "reason": "next routine run"
     },
     {
       "id": "gpt-6-luna|high|tests",
       "state": "scheduled",
-      "date": "2026-12-08",
+      "date": "2026-12-09",
       "reason": "next routine run"
     },
     {
@@ -7823,19 +7858,19 @@
     {
       "id": "hy4-flash-free|high|build",
       "state": "scheduled",
-      "date": "2026-12-08",
+      "date": "2026-12-09",
       "reason": "next routine run"
     },
     {
       "id": "hy4-flash|high|build",
       "state": "scheduled",
-      "date": "2026-12-08",
+      "date": "2026-12-09",
       "reason": "next routine run"
     },
     {
       "id": "hy4-flash|high|tests",
       "state": "scheduled",
-      "date": "2026-12-08",
+      "date": "2026-12-09",
       "reason": "next routine run"
     },
     {
@@ -7883,67 +7918,67 @@
     {
       "id": "mimo-v2.6-flash|unrecorded|acceptance",
       "state": "scheduled",
-      "date": "2026-12-08",
+      "date": "2026-12-09",
       "reason": "next routine run"
     },
     {
       "id": "mimo-v2.6-flash|unrecorded|build",
       "state": "scheduled",
-      "date": "2026-12-08",
+      "date": "2026-12-09",
       "reason": "next routine run"
     },
     {
       "id": "mimo-v2.6-flash|unrecorded|record",
       "state": "scheduled",
-      "date": "2026-12-08",
+      "date": "2026-12-09",
       "reason": "next routine run"
     },
     {
       "id": "mimo-v2.6-flash|unrecorded|review",
       "state": "scheduled",
-      "date": "2026-12-08",
+      "date": "2026-12-09",
       "reason": "next routine run"
     },
     {
       "id": "mimo-v2.6-flash|unrecorded|strategy",
       "state": "scheduled",
-      "date": "2026-12-08",
+      "date": "2026-12-09",
       "reason": "next routine run"
     },
     {
       "id": "mimo-v2.6-flash|unrecorded|tests",
       "state": "scheduled",
-      "date": "2026-12-08",
+      "date": "2026-12-09",
       "reason": "next routine run"
     },
     {
       "id": "minimax-m3.1-flash|unrecorded|acceptance",
       "state": "scheduled",
-      "date": "2026-12-08",
+      "date": "2026-12-09",
       "reason": "next routine run"
     },
     {
       "id": "minimax-m3.1-flash|unrecorded|build",
       "state": "scheduled",
-      "date": "2026-12-08",
+      "date": "2026-12-09",
       "reason": "next routine run"
     },
     {
       "id": "minimax-m3.1-flash|unrecorded|record",
       "state": "scheduled",
-      "date": "2026-12-08",
+      "date": "2026-12-09",
       "reason": "next routine run"
     },
     {
       "id": "minimax-m3.1-flash|unrecorded|strategy",
       "state": "scheduled",
-      "date": "2026-12-08",
+      "date": "2026-12-09",
       "reason": "next routine run"
     },
     {
       "id": "minimax-m3.1-flash|unrecorded|tests",
       "state": "scheduled",
-      "date": "2026-12-08",
+      "date": "2026-12-09",
       "reason": "next routine run"
     },
     {
@@ -7955,13 +7990,13 @@
     {
       "id": "muse-spark-1.3-contributor|high|build",
       "state": "scheduled",
-      "date": "2026-12-08",
+      "date": "2026-12-09",
       "reason": "next routine run"
     },
     {
       "id": "muse-spark-1.3-contributor|high|record",
       "state": "scheduled",
-      "date": "2026-12-08",
+      "date": "2026-12-09",
       "reason": "next routine run"
     },
     {
