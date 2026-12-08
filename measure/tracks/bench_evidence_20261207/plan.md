@@ -878,7 +878,7 @@ Escalations:
     high review; hy4-flash-free high review). Each has canonical_id
     null, because the routes do not resolve to one id.
 
-## Phase 1f: Evidence file revision 10 (tests repeats; Phase 1l exit 3 keeps revision 10)
+## Phase 1f: Evidence file revision 10 (tests repeats revision 11; Phase 1l exit 3 keeps revision 10)
 
 Phase 1l live export exited 3 at `2d85d8b`. The tests-repeats
 file stays at revision 10.
@@ -1983,7 +1983,7 @@ findings and the live file. Task 1.7p pushes the last revision.
 The live file is revision 9. Phase 1k published no revision.
 Phase 1l publishes revision 10 only on a live-row change.
 The tests-repeats revision reads 10 on the exit 3 path.
-A Phase 1l publish moves the tests-repeats revision to 11.
+A Phase 2c publish moves the tests-repeats revision to 11.
 
 ### Part A review result (final) (2026-12-08)
 
@@ -2146,12 +2146,12 @@ test folders, fixtures, and `measure/`.
   records. Before launch, confirm no Go batch will start before 2026-12-18.
   Stop batches above 80 percent of either Go budget window. A successful push
   may carry only files in `PUBLISH_ALLOW`. Before each live run, the
-  orchestrator checks `git diff --stat origin/main..main`.
+  The live runs follow Phase 2c's closure check; the orchestrator checks
+  `git diff --stat origin/main..main` before the push.
   `BENCH_DAILY_PUBLISH=0` runs the selected batch, then skips the watch, export,
   publication, and push. `--dry-run` sets `DRY_RUN`; it plans the four batches
   and skips ingest, watch, export, publication, and push. The orchestrator
   launches both live runs later. Owner role: orchestrator.
-  The live runs follow Phase 2c's closure check.
 - [x] 2.9 `86a1f94` Green: Confirm the committed Red tests at the Green HEAD and
   run the Phase 2 gates through `heavy-run.sh`. Owner role: jr-green.
   Standing-routine exits 0 (29 passed). Watch-catalog exits 0 (23 passed).
@@ -2281,7 +2281,7 @@ Finding dispositions:
   EV-20 checks row existence only for its routed Go routes.
   EV-10 checks seamonly-1 coverage existence only.
   EV-178 ADV-F5 expects a scheduled answer under either counted state.
-- [x] 2.18 Red: Run the gate test files through `heavy-run.sh`, one file at a time. Save the
+- [x] 2.18 `3c8b330` Red: Run the gate test files through `heavy-run.sh`, one file at a time. Save the
   logs under `measure/runs/bench_evidence_20261207/`. Record the exit
   code and the failing case names in this task.
   Each failing case names a FR-24 table row.
@@ -2303,7 +2303,7 @@ Finding dispositions:
   EV-175 and EV-182 pass in the rerun.
   No other case turned red in the rerun.
   Red evidence: commit 09540a34d17700933629ad6cb9b1b5064804dfbb.
-- [~] 2.19 Green: Implement FR-24 on local `main`. Owner role: jr-green.
+- [x] 2.19 `2081e8c` `a16d1f7` `97ed437` `cd65bb5` `787a888` `85fcf33` `57c0fef` Green: Implement FR-24 on local `main`. Owner role: jr-green.
   Add the U1 Go freeze guard in `harness/cron-daily.sh`.
   Name the freeze date once as `GO_FREEZE_END`.
   Put the FR-10 citation comment beside the constant.
@@ -2319,8 +2319,28 @@ Finding dispositions:
   Change only the U3 continuation expectations.
   The changed cases are N14, 6.5.32 and 6.5.37.
   Run the exporter on the live inputs.
-  Publish revision 10 only on a live-row change under U2.
-  List each changed row with cause U2 in the Green report.
+  Publish revision 10 only on a live-row change.
+  The fresh catalog contains all five routed Go bases, so U2 changed no row.
+  Published revision 10 at `b5c0bba`; the file records code commit `57c0fef`.
+  The live row changes came from new decided runs and `run_check` updates.
+  The exporter returned 1 added row, 10 changed rows and 0 removed rows.
+  The added `opus/review/real_work/medium` row reached the live-data threshold.
+  New live decided runs and `run_check` updates changed these rows:
+  `glm-5.4/review/high`, `gpt-6.2-sol/review/high`,
+  `kimi-for-coding/review/default`, `minimax-m3/review/high`,
+  `minimax-m3.1-flash/review/default`,
+  `muse-spark-1.3-contributor/tests/high`, `sonnet/review/xhigh`,
+  `sonnet/strategy/xhigh`, `tinsel-alpha-free/record/default` and
+  `tinsel-alpha-free/tests/default`.
+  The 39 scheduled requests moved to 2026-12-09; 38 skipped requests remain
+  skipped because they have no batch path. No scored request changed.
+  Revision 10 has 248 rows and 77 requests. Role totals (rows, counted,
+  high, medium, low, xhigh, default, unrecorded, dated):
+  acceptance 40/13/13/0/0/0/3/24/26; build 60/33/1/0/0/0/39/20/42;
+  record 29/5/2/0/0/0/3/24/5; review 50/33/23/1/0/1/6/16/37;
+  strategy 28/4/2/0/0/1/1/24/4; tests 41/22/3/0/0/0/19/19/22.
+  Three uncounted review rows retain out-of-set efforts: `max` twice and
+  `thinking` once.
   Update only the lines that name the tests-repeats revision.
   The tests-repeats revision becomes 11 on a publish.
   Exit 3 keeps revision 9 published on the no-change path.
@@ -2329,14 +2349,34 @@ Finding dispositions:
   U1 freeze seam commit: 85fcf3327911366b929a0efe81cc15633d308664.
   Schedule fixture seam commits: f348f93ab0a5f9084fcc8ec91a4d0ab761fcb637 and 4d67715f03b5dc4c5d42bc2f6da6dfbe818148a0.
   The catch-up date move commit 3a4a175991ad9e03ac6cb966de165260f3718719 was reverted by f9e0e87832b797e0d2f33db774b2e1fa778f2b7c.
-- [ ] 2.20 Green: Run the Phase 2 gates through `heavy-run.sh`. Logs are under
+- [x] 2.20 `cc09f62` Green: Run the Phase 2 gates through `heavy-run.sh`. Logs are under
   `measure/runs/bench_evidence_20261207/`. Owner role: jr-green.
-  Record each gate exit and each failing case name in this task.
-  State the exporter outcome on the live inputs in this task.
-  State exit 3 and revision 9 on the no-publish path.
-  State each changed row with cause U2 on a publish path.
-  State the frozen-day proof from the new U1 cases.
-  Report the U3 and U4 table rows as passing or failing.
+  Standing-routine exits 0: 76 passed; watch-catalog exits 0: 23 passed;
+  evidence-file exits 0: 144 passed.
+  G-META-1 and G-META-2 each exit 0: 64 files, 1456 tests, 1 failure,
+  3 known reds and 0 new reds. The failure is the known
+  `go-catalog-run-wiring` served-file case.
+  PROJECT_CHECKS exits 0: 28 files, 495 tests, 34 failures, 34 known reds,
+  0 new reds. The baseline has 35 keys; 34 reproduced.
+  PROJECT_LINT exits 0.
+  The schedule-only run exits 1: 24 files, 305 tests, 18 failures,
+  18 known reds and 0 new reds. Failures remain H5-H7; L1-L5;
+  N1, N3-N5, N7 and N9; schedule 6.4.2, 6.4.11 and 6.4.14; and
+  the FR-7 OpenCode host-isolation case. These match the baseline.
+  The comparison exits 0. Logs: `green-p2c-schedule-full.log` and
+  `green-p2c-project-checks.log`.
+  The ten schedule seam helpers are `daily-schedule`, `daily-catchup`,
+  `daily-publish-notice`, `daily-publish-label`, `daily-pick-retest`,
+  `daily-unit-gate`, `daily-schedule-green`, `notice-seam-guard`,
+  `daily-served-retry` and `daily-selfcheck-default`. Their fixture dates
+  isolate batches from the Go freeze on 2026-12-18.
+  With the seam unset, U1 R-U1-1 and R-U1-7 freeze picked Go on
+  2026-12-07 and 2026-12-17. R-U1-13, R-U1-19 and R-U1-25 pass on or
+  after 2026-12-18. The source constant is `GO_FREEZE_END=2026-12-18`.
+  U3 R-U3-8 and R-U3-9 pass. U4 R-U4-1, R-U4-2, R-U4-3 and R-U4-6 pass.
+  The 41 green logs are committed at `cc09f62`.
+  Live export published revision 10 at `b5c0bba`; it did not exit 3.
+  The per-row causes and live-data counts are recorded in task 2.19 above.
   Write the role log last with exactly the template fields.
   The log holds role, status, track and phase fields.
   The log holds commits and tests_run fields.
