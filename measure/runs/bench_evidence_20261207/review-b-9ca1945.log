@@ -1,0 +1,30 @@
+# Review B (security and data handling) closure check on 9ca1945
+
+Audit role: review-b. Track: bench_evidence_20261207.
+Phase: Phase 1: Evidence file version 1 (Part A, due 2026-12-09).
+Audited HEAD: 9ca1945899edfa3a7fae8480cc6083623897be00 (role_base_sha, current HEAD).
+Scope: FR-23 final fix round (T1 run-id dedup, T2 one aggregate, T3 full-key
+request matching, T4 usage wrong types), the live evidence file and the live
+request file. Read-only audit. No production code, test, plan or spec changed.
+
+Gate: heavy-run.sh vitest tests/meta/evidence-file.test.ts, 142 of 142 passed,
+including EV-180 to EV-184. Exit 3 with no content change at the matched clock;
+live sha256 04d3fe63... unchanged before and after. Matched-clock rebuild of
+247 rows and 77 request answers is exact. Independent reproducers confirm all
+15 T3 cells, 18 T4 cells and 5 T1 spot rows. Privacy scan of the live file and
+exporter stderr is clean. No read or write path widened. No blocking finding.
+
+Full evidence: review-b-9ca1945.json.
+
+MEASURE_AGENT_RESULT
+role: review-b
+status: complete
+track: bench_evidence_20261207
+phase: Phase 1: Evidence file version 1 (Part A, due 2026-12-09)
+commits: none
+tests_run: TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && BENCH_META=1 npx vitest run tests/meta/evidence-file.test.ts --maxWorkers=1" (exit 0, 142 passed, 0 failed, gate run once)
+files_changed: measure/runs/bench_evidence_20261207/review-b-9ca1945.json, measure/runs/bench_evidence_20261207/review-b-9ca1945.log
+plan_updates: none
+known_failures: none
+handoff: Closure check passes. No blocking finding, no contest item. The exporter exits 0 at the current clock only because the 38 scheduled answers move one day with the next-routine-run-date rule; at the publish clock the exit is 3 and the document is byte-identical except revision, published_at and bench_commit. F-B2 and the run_id path-join nit stay open tech debt and are not re-raised.
+END_MEASURE_AGENT_RESULT

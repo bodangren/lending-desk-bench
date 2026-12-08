@@ -1,0 +1,12 @@
+MEASURE_AGENT_RESULT
+role: adversarial-testing
+status: complete
+track: bench_evidence_20261207
+phase: Phase 1: Evidence file version 1 (Part A, due 2026-12-09)
+commits: none
+tests_run: evidence_replay.py exit 0, 9 passed; evidence_replay2.py exit 0, 17 passed, 12 of 12 permutation cells pass; evidence-file.test.ts exit 0, 142 passed; evidence_replay3.py exit 0, 57 suite rows, 168 coverage cells, 77 request answers, empty ratings.
+files_changed: harness/tests/meta/adversarial/evidence_replay3.py; measure/runs/bench_evidence_20261207/adversarial-9ca1945.json; measure/runs/bench_evidence_20261207/adversarial-9ca1945.log
+plan_updates: none
+known_failures: none blocking; F8 is a hypothetical tech debt item in the audit JSON.
+handoff: PASS. F1 to F7 are closed. Revision 9 is unchanged. No production file or existing test changed. HEAD moved to 5ffea2e, which changes only the Green role log. Record F8 as tech debt only. The selected OpenAI route shares Green's model family, as noted in the brief. No commit was made.
+END_MEASURE_AGENT_RESULT

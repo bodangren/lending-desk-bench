@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "role": "review-b",
+  "track": "bench_evidence_20261207",
+  "phase": "Phase 1: Evidence file version 1 (Part A, due 2026-12-09)",
+  "baseline_sha": "3cbbe5a0f8d5600ec99c8687f32a5aeb9d252fee",
+  "phase_base_sha": "3cbbe5a0f8d5600ec99c8687f32a5aeb9d252fee",
+  "role_base_sha": "9ca1945899edfa3a7fae8480cc6083623897be00",
+  "audited_head_sha": "9ca1945899edfa3a7fae8480cc6083623897be00",
+  "security_applicability": "applicable",
+  "status": "pass",
+  "summary": "Closure check passes on HEAD 9ca1945. The FR-23 round changes request matching to the full key (T3), object and list usage to missing usage (T4), run-id dedup by the score rule (T1) and one aggregate function for review rows (T2). At the matched clock the rebuilt document equals revision 9 on all 247 rows and all 77 request answers, and the full exporter returns exit 3 with no candidate and an unchanged live hash. Independent reproducers confirm all 15 T3 matrix cells, 18 T4 cells and 5 T1 spot rows. The live file and exporter stderr hold no raw timestamp, note, plan, directory, session or task-tag text. No read or write path widened. No named subject reaches the file, so no A2 consent gate applies. The registry makes no resolved security claim.",
+  "blocking_findings": [],
+  "nonblocking_findings": [],
+  "evidence": [
+    "Provenance: git rev-parse HEAD returns 9ca1945899edfa3a7fae8480cc6083623897be00, equal to role_base_sha and audited_head_sha. git status --short lists only the three known untracked paths .opencode/, harness/harness/ and harness/wt.txt. The FR-23 commits a03e843 and 2d85d8b change only harness/export-evidence.py; commit c4e62ee changes only harness/tests/meta/evidence-file.test.ts.",
+    "Gate: TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && BENCH_META=1 npx vitest run tests/meta/evidence-file.test.ts --maxWorkers=1\" exited 0. 142 of 142 tests passed, including EV-180 T1, EV-181 T2, EV-182 T3, EV-183 T4 and EV-184 revision 10. The gate ran once for this audit.",
+    "Exit 3 with matched clock: the full exporter CLI on the live sources with --previous docs/assets/data/evidence.json, --clock 2026-12-07T20:40:41Z (the revision 9 published_at) and --bench-commit 9ca1945 returned exit 3, printed 'no content change: the evidence file is current', and wrote no candidate file. sha256sum of docs/assets/data/evidence.json is 04d3fe63917a205fedc5817148435a5f0997ec56b2e5db8fcb10099173163fb4 before and after. At the current clock the same run exits 0 on a scratch --out with only the 38 scheduled answers moving from 2026-12-08 to 2026-12-09; states and reasons per id are identical. The shift is the next-routine-run-date rule and matches FR-6.",
+    "Live rebuild: the production build_document at 9ca1945 rebuilt all 247 published rows from the live source files and the two databases opened mode=ro. The rebuilt multiset equals the published multiset with the matched clock: 247 rows equal, suites equal, ratings equal, real_work_filter equal, and all 77 request answers exactly equal with 0 state or reason deltas. Only revision, published_at and bench_commit differ.",
+    "Request answers against the current request file: the live request file at ~/Desktop/advantage-pr/measure/reports/bench-requests.json holds 77 requests, mtime 2026-12-07T18:03Z (before the revision 9 publish), the same id set as the published answers, and no subq-savant key. The published answers match the current request file under the T3 rules at the publish clock. No live row is false, stale, merged or leaking.",
+    "T3 reproducer: production answer_requests at harness/export-evidence.py:1693-1747 with known_model on routed keys only (1683-1690) and has_batch_path on full string equality (1660-1680) reproduces all 15 matrix cells R-T3-1 to R-T3-12 at spec.md:2474-2485: unrouted, bare sibling and provider-prefixed keys answer skipped with 'unknown model key' even with a counted row; R-T3-4 answers 'no batch path for this provider'; R-T3-5, R-T3-6, R-T3-7 and R-T3-10 answer scheduled with the next routine run date; R-T3-8 with catalog key other/family-b/sibling answers skipped; R-T3-9 answers scored on 2026-12-07; R-T3-11 and the four R-T3-12 subcases answer scheduled. 0 failures.",
+    "T4 reproducer: production usage_defect at harness/export-evidence.py:584-595 and map_usage at 543-553 give 'missing usage' and a null token for object and list values on each of input, output, cacheRead and cacheWrite (16 of 16 cells, spec.md:2512-2517). The two combination rows give 'missing usage' with tokens input null, output null, cache_read 1, cache_write 2 for input object plus output NaN, and cache_write null with the valid fields kept for a cacheWrite list (spec.md:2519-2523). Through benchmark_rows plus merge_row_groups each defective row publishes counted false with reason 'missing usage' and the exact token map. 0 failures.",
+    "T1 spot reproducer through benchmark_rows and merge_row_groups on a scratch runs dir: R-T1-1 gives the regraded 90 winner with n 1 and worst and median 90; a previous withdrawn mark gives R-T1-2 with state withdrawn, n 0 and null aggregates; R-T1-9 and R-T1-13 keep the first plain 20 occurrence; R-T1-33 withdraws the old-revision winner with score 90, n 0 and null aggregates. These match the table at spec.md:2347-2383 and the score rule at export-evidence.py:839-859.",
+    "Live file privacy scan: strict JSON parse passes. 0 hits for absolute paths, sqlite paths, session ids, emails, api-key, secret, password, authorization, bearer, note, directory, session, task-tag, and raw NaN or Infinity. The only raw timestamp leaf is metadata.published_at. All tokens are integers or null across 247 rows. tokens_note holds only the two fixed strings. No person, school, client or student name appears.",
+    "Stderr privacy: the observed exit-3 stderr holds one line, 'outcomes: excluded decided runs: route_shape=1056 left_pick=1 ran_on_differs=0 role_no_row=1382 bad_started_at=0', counts only. All exporter print statements (export-evidence.py:2111, 2271, 2383-2412) emit counts or controlled error text. No raw started_at, note, plan, directory, session or task-tag text and no absolute path. The role_no_row tally moved from 1381 to 1382 since the last audit; one more outcome run holds a role outside the FR-15 map, so no published row changes. This is post-export drift, not a defect.",
+    "Read and write path check: the FR-23 diffs add zero file-open, replace, remove, mkdir or connect operations (git show a03e843 and 2d85d8b grepped for path operations gives 0). Both databases still open with mode=ro URIs at export-evidence.py:1765 and 1860. The only write path is a tempfile in the --out parent plus os.replace at export-evidence.py:2405-2409. No network import (gate EV-111 green). No tenant, organization, credential, authorization or migration change in the audited diff.",
+    "A2 consent check: the published file names no person, school, client or other subject. Rows hold model keys, routes, aggregates, dates and reason text only. No named subject can reach publication, so no consent artifact applies to this artifact. No draft-to-published gate applies here.",
+    "A6 registry check: measure/tracks.md:16 records bench_evidence_20261207 as in progress and makes no resolved security claim. The FR-23 spec tables at spec.md:2347-2383, 2474-2485 and 2512-2523 are backed by gate cases EV-180 to EV-184, green at the audited HEAD. No marketing copy outruns the implementation.",
+    "F-B2 stays open tech debt at measure/tech-debt.md:92 and is not re-raised, per the brief. The raw run_id path-join nit and F-C14 stay open tech debt and are not re-raised."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git status --short; git log --oneline 3cbbe5a0f8d5600ec99c8687f2a5aeb9d252fee..9ca1945899edfa3a7fae8480cc6083623897be00",
+    "git show --stat a03e843 2d85d8b c4e62ee; git show a03e843 | grep -E '^\\+' | grep -cE 'open\\(|os\\.replace|os\\.remove|makedirs|sqlite3\\.connect|urllib|requests\\.|socket' (0)",
+    "TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && BENCH_META=1 npx vitest run tests/meta/evidence-file.test.ts --maxWorkers=1\" (exit 0, 142 passed, 0 failed)",
+    "sha256sum docs/assets/data/evidence.json before and after the exporter CLI runs (04d3fe63... unchanged)",
+    "python3 -I full exporter CLI on live sources, --previous docs/assets/data/evidence.json, --bench-commit 9ca1945, with --clock 2026-12-07T20:40:41Z (exit 3, no candidate) and without --clock (exit 0 on scratch out, 38 scheduled-date deltas only)",
+    "python3 -I in-memory production build_document rebuild of 247 rows and 77 request answers with matched clock (0 row deltas, 0 request deltas, equal_except_meta true)",
+    "python3 -I production answer_requests reproducer of T3 matrix R-T3-1 to R-T3-12 (15 cells, 0 failures)",
+    "python3 -I production usage_defect, map_usage, tokens_of reproducer of T4 tables (16 kind cells and 2 combination cells, 0 failures) plus benchmark_rows plus merge_row_groups row check (counted false, missing usage, exact tokens)",
+    "python3 -I production benchmark_rows plus merge_row_groups T1 spot rows R-T1-1, R-T1-2 sticky, R-T1-9, R-T1-13, R-T1-33 (0 failures)",
+    "python3 -I strict JSON privacy scan, token integer scan, tokens_note scan, raw-timestamp walk and named-subject scan of docs/assets/data/evidence.json; request file id and subq check"
+  ],
+  "changed_files": [
+    "measure/runs/bench_evidence_20261207/review-b-9ca1945.json",
+    "measure/runs/bench_evidence_20261207/review-b-9ca1945.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "kimi-code-plan-cn/kimi-for-coding",
+  "ratings": [
+    {"axis": "correctness", "score": 5, "evidence": "The matched-clock rebuild equals revision 9 on all 247 rows and 77 request answers, and the T1, T3 and T4 reproducers match the spec tables (harness/export-evidence.py:584-595, 839-859, 1660-1747)."},
+    {"axis": "test_meaning", "score": 5, "evidence": "The gate passed 142 of 142 at the audited HEAD, including EV-180 to EV-184 generated from the FR-23 tables."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "Commit a03e843 changes only harness/export-evidence.py and commit c4e62ee changes only the gate test file."},
+    {"axis": "evidence_quality", "score": 5, "evidence": "Each claim cites a command result or a file:line, and the live file sha256 is unchanged before and after the exit-3 run."}
+  ]
+}

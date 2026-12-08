@@ -1,0 +1,12 @@
+MEASURE_AGENT_RESULT
+role: review-c
+status: blocked
+track: bench_evidence_20261207
+phase: Phase 1: Evidence file version 1 (Part A, due 2026-12-09)
+commits: none
+tests_run: Evidence-file gate 142 passed; 86 direct FR-23 checks had zero mismatches; 114 failed-read checks had zero mismatches; live picker 81 ok, 166 skip, zero faults; live export exit 3, zero writes.
+files_changed: review-c-9ca1945.json, review-c-9ca1945.log
+plan_updates: none
+known_failures: F-C19 remains open; committed Green role log lines 5-7 add three fields outside the exact template. No product defect remains.
+handoff: F-C16, F-C17 and F-C18 close. Revision 9 is unchanged. The resulting_head value is correct. Green must correct the record form only; the orchestrator must resolve F-C19 without a new product fix round. The brief assigns the OpenAI family to both Green and Review C.
+END_MEASURE_AGENT_RESULT

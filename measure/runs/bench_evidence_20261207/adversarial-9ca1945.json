@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "role": "adversarial-testing",
+  "track": "bench_evidence_20261207",
+  "phase": "Phase 1: Evidence file version 1 (Part A, due 2026-12-09)",
+  "baseline_sha": "3cbbe5a0f8d5600ec99c8687f32a5aeb9d252fee",
+  "phase_base_sha": "3cbbe5a0f8d5600ec99c8687f32a5aeb9d252fee",
+  "role_base_sha": "9ca1945899edfa3a7fae8480cc6083623897be00",
+  "audited_head_sha": "9ca1945899edfa3a7fae8480cc6083623897be00",
+  "status": "pass",
+  "summary": "F1 to F7 are closed. All 26 replay test executions pass, including all 12 permutation cells. The 142-test gate passes. A separate read-only live scan finds no wrong score, identity, aggregate, coverage cell or request answer. No blocker remains.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "F8 [Nit] adversarial-testing: harness/export-evidence.py:1484-1493 checks the second entry defect only on the repeated run-id path. A later malformed tracks entry with distinct run ids could lose its defect. All 65 live tracks entries have valid required fields. This hypothetical case was not reproduced. Route to tech debt, not Green."
+  ],
+  "evidence": [
+    "Provenance: HEAD at start equals the role base. git diff --stat 3cbbe5a0..9ca1945 lists 267 files, including other tracks and historical records. The FR-23 product diff fa7a630..9ca1945 changes harness/export-evidence.py. HEAD moved to 5ffea2e during the audit. The new commit changes only measure/runs/bench_evidence_20261207/green-a03e843.log. The product tree is unchanged.",
+    "F1 closed: evidence_replay.py:106-126 passes. evidence_replay2.py:20-60 passes all 12 cells, with all six orders under each of the two sticky mark states. The three previously failing sticky cells now keep the score winner and the withdrawn state. Gate EV-180 adds old-revision and one-entry cases.",
+    "F2 closed: evidence_replay.py:128-140 and evidence_replay2.py:97-107 pass. The latter keeps both requests scheduled and the sibling's six cells empty. EV-182 at evidence-file.test.ts:7257-7261 confirms the full-key batch-path cases R-T3-4, R-T3-5 and R-T3-8.",
+    "F3 closed: evidence_replay.py:142-149 passes. Both distinct canonical identities have all six role cells. evidence_replay2.py:104-107 confirms no score crosses a sibling key.",
+    "F4 closed: evidence_replay.py:151-159 passes. Ten decided outcome runs survive the legacy-row collision. EV-177 also verifies the distinct row identities.",
+    "F5 closed: evidence_replay.py:161-170 passes. The +07:00 timestamp gives UTC date 2026-12-04 and the same-day request stays scheduled.",
+    "F6 closed: evidence_replay2.py:62-78 passes both source orders. Six distinct passes give n 6, worst 10, median 50, date 2026-12-07 and a scored request. The duplicate pass floor at :80-87 also passes.",
+    "F7 closed: evidence_replay2.py:89-95 passes. The unrouted key with counted evidence gives skipped and unknown model key.",
+    "All other previous probes pass: evidence_replay.py:172-194,196-234 and evidence_replay2.py:109-129,131-144. They check outcome thresholds, exclusions, provider merges, note and cost sentinels, withdrawals, vanished rows, isolated suites and no stale score carry.",
+    "Gate exit 0: Test Files 1 passed, Tests 142 passed, PASS=142, FAIL=0. EV-180 through EV-184 pass. EV-G2 and EV-G6 reject vacuous coverage and invalid documents. EV-82 rejects the planted leak control. The tests invoke the actual exporter on scratch data.",
+    "Plan task 1.13 live scan: evidence_replay3.py:48-75 matches all 57 suite rows against the live source run IDs and scores. It independently computes all suite aggregates and checks suite-to-role mapping. No duplicate identity, stale score or cross-suite score occurs.",
+    "Live scan: evidence_replay3.py:77-86 checks 168 routed key-role cells and the empty gap rows. At :88-119 it checks all 77 request answers by full key, effort, role and date. All pass. Ratings are empty. No exporter run uses live inputs for writing.",
+    "Revision 9 remains 247 rows, 109 counted, 39 scheduled and 38 skipped requests. SHA-256 before and after the live scan is 04d3fe63917a205fedc5817148435a5f0997ec56b2e5db8fcb10099173163fb4. Green's exit 3 and Review B's matched-clock rebuild agree with the unchanged file.",
+    "A4 and A7 marker/filter infrastructure is outside the product diff. A5: the current 142-test gate exits 0. The historical plan claim at plan.md:1518 matches green-p1j-evidence-file.log:513,557 (127 passes).",
+    "No browser applies. A TypeScript build graph does not apply to the Python exporter under closure review. Route deviation: the brief directly selected this route, which shares the OpenAI family with Green's openai-luna route. Red used tinsel.",
+    "The late-finding stop rule applies. F8 is a hypothetical edge, not a demonstrated live input fault. No new fix round is recommended. Existing huge-integer, run-id path and log-path debt is not reopened."
+  ],
+  "commands": [
+    "git log -1 --format=%H; git status --short; git diff --stat 3cbbe5a0..9ca1945; git diff fa7a630 9ca1945 -- harness/export-evidence.py; git diff --stat 9ca1945 HEAD",
+    "python3 -I -B harness/tests/meta/adversarial/evidence_replay.py (exit 0, 9 passed)",
+    "python3 -I -B harness/tests/meta/adversarial/evidence_replay2.py (exit 0, 17 passed, includes all 12 permutation cells)",
+    "TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && BENCH_META=1 npx vitest run tests/meta/evidence-file.test.ts --maxWorkers=1\" (exit 0, 142 passed)",
+    "python3 -I -B harness/tests/meta/adversarial/evidence_replay3.py (exit 0, 57 suite rows, 168 routed key-role cells, 77 request answers, empty ratings)",
+    "python3 -I -B read-only live JSON hash, row counts and required-field scan (65 tracks entries, zero invalid entries)"
+  ],
+  "changed_files": [
+    "harness/tests/meta/adversarial/evidence_replay3.py",
+    "measure/runs/bench_evidence_20261207/adversarial-9ca1945.json",
+    "measure/runs/bench_evidence_20261207/adversarial-9ca1945.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis": "correctness", "score": 4, "evidence": "All 12 replay permutations and all 57 live suite rows pass; a hypothetical distinct-run defect remains at export-evidence.py:1492."},
+    {"axis": "test_meaning", "score": 5, "evidence": "EV-180 through EV-183 failed at Red and now pass; the standalone replay independently checks all seven earlier findings."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "The FR-23 product commits a03e843 and 2d85d8b change only harness/export-evidence.py."},
+    {"axis": "evidence_quality", "score": 5, "evidence": "Both replay commands, the 142-test gate and the live scan exit 0 with explicit counts."}
+  ]
+}

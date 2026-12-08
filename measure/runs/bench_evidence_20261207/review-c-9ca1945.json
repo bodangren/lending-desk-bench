@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "role": "review-c",
+  "track": "bench_evidence_20261207",
+  "phase": "Phase 1: Evidence file version 1 (Part A, due 2026-12-09)",
+  "baseline_sha": "3cbbe5a0f8d5600ec99c8687f32a5aeb9d252fee",
+  "phase_base_sha": "3cbbe5a0f8d5600ec99c8687f32a5aeb9d252fee",
+  "role_base_sha": "9ca1945899edfa3a7fae8480cc6083623897be00",
+  "audited_head_sha": "9ca1945899edfa3a7fae8480cc6083623897be00",
+  "contract_applicability": "applicable",
+  "status": "fail",
+  "summary": "All FR-23 product checks pass. Revision 9 has zero picker faults, and the exporter exits 3. The listed role log defect F-C19 remains open.",
+  "blocking_findings": [
+    "F-C19 [Blocker] review-c: green-a03e843.log:5-7 adds baseline_sha, role_base_sha and resulting_head before commits. The committed log at 9ca1945 thus violates plan.md:1816-1817 and 1936. The result template in contracts.md:5-24 has none of these fields. The resulting_head value correctly names 4a89433, the last commit before the role log commit. Keep that value in the handoff field instead. This is the remaining part of the listed F-C19, not a product defect or a new finding. The closure brief makes an open listed item blocking. Green owns this record correction; no product fix round is necessary."
+  ],
+  "nonblocking_findings": [],
+  "evidence": [
+    "Contract applicability: test-strategy.md:45 marks Review C applicable to Part A. The phase diff adds harness/export-evidence.py and docs/assets/data/evidence.json. It also adds the evidence path to the publication allow-list at harness/cron-daily.sh:97. Part B invocation is outside this review.",
+    "Provenance: git log -1 reports 9ca1945899edfa3a7fae8480cc6083623897be00 before and after the checks. git status reports the same three pre-existing untracked paths. The audit edits only its two supplied artifacts.",
+    "Independence deviation: the brief assigns OpenAI Sol to Review C and OpenAI Luna to Green. Both have the same provider family. Red was tinsel. The brief also reports possible family overlap with Review A.",
+    "F-C16 withdrawn: direct in-memory R-T1-2 and R-T1-4 replay returns one score 90 in state withdrawn, n 0 and null worst and median in both orders. exporter:839-859 selects by regrade priority; exporter:1485-1509 applies the winner state after merge. All 37 T1 rows agree with spec.md:2347-2383. EV-180 also passes.",
+    "F-C17 withdrawn: the original sibling route set other/family-b/sibling#high and opencode-go/family-a/sibling#high returns skipped, no batch path for this provider. exporter:1660-1690 uses full key equality. All 15 T3 cases, including the four R-T3-12 subcases, agree with spec.md:2474-2485. EV-182 passes.",
+    "F-C18 withdrawn: three copies of one complete gamma-3 review pass give one run, n 1, counted false and fewer than 3 counted passes. exporter:1102 deduplicates before exporter:1511 recomputes the aggregates. All 15 T2 rows agree with spec.md:2422-2436. EV-181 passes.",
+    "T4: all 16 object/list field cases and both combination rows agree with spec.md:2514-2522. The direct builder results have null invalid tokens and reason missing usage. Other token values stay fixed. Strict JSON serialization passes. EV-183 passes.",
+    "FR-23 table walk: Python direct builders and answer_requests run in memory with independently transcribed inputs and expected cells. T1 37, T2 15, T3 15, T4 18, plus the original F-C17. Disagreements: none.",
+    "FR-20 failed-read matrix: 114 main calls use fixture sources, virtual bad paths and an intercepted publication boundary. 111 give exit 2 and 3 reach the publication boundary. Zero mismatches. No actual publication occurs.",
+    "Matrix column order: absent, directory, empty, invalid, wrong top-level type, null nested envelope. Benchmark, tracks, review, real-work, routes, catalog and requests each give [2,2,2,2,2,2] for flag and env. Default requests gives [P,2,2,2,2,2]. Runs-dir flag and env each give [2,P,2,2]. Each named database flag and env gives [2,2,2,2]. P denotes the intercepted write boundary.",
+    "Picker: cost-order:820-846 _support_evidence and costorder.py:1595-1739 _row_state use factory/live/ra-quota/cost-order.json and the revision publication time. The row loop uses the same parsed objects as _dropped_rows. Results: 81 ok, 166 skip, 0 faults. Dropped rows is empty. Bench-owned faults 0; consumer-owned faults 0.",
+    "Picker skip detail: 138 rows are uncounted. Counted skips comprise 13 acceptance, 4 strategy, 7 tests and 4 build. The tests and build rows are outside the date window. No row has duplicate run ids or internal underscore fields.",
+    "Live revision 9: 247 rows, 109 counted, 39 scheduled and 38 skipped requests. Strict JSON parses. The scan finds no /home/, /Users/, private, new_lines, witness or operator marker. Row counts agree with plan.md:1961-1972. The review real-work row group also has two max and one thinking effort, which the stated plan categories do not include.",
+    "Live replay: run exporter main with current live default inputs, in-memory copies of revision 9 as previous and output, and the write boundary intercepted. Full build_document equality except metadata is true. The exporter exits 3 with no content change and zero write calls. The SHA-256 before and after is 04d3fe63917a205fedc5817148435a5f0997ec56b2e5db8fcb10099173163fb4. No revision 10 exists.",
+    "History: git branch --contains a03e843 and 2d85d8b each reports main. No merge exists in 3cbbe5a..9ca1945. The last evidence file commit is e68a12f. git diff e68a12f..9ca1945 -- docs/assets/data/evidence.json is empty.",
+    "Gate: the independent heavy-run command reports 142 passed and zero failed. EV-G5 confirms unchanged fixture and live evidence hashes. EV-184 confirms revision 10 on the fixture publish path. Plan.md:1895-1905 records failing-first EV-180 to EV-183 and the Green log records 142 passed.",
+    "Plan evidence: plan.md:1912-1960 records a03e843, 2d85d8b, exit 3, targeted gate and known baseline failures. The role log includes all required fields and both markers. Its resulting_head is 4a89433, which git log confirms is the immediate predecessor of 9ca1945.",
+    "F-C19 remaining: git show 9ca1945:measure/runs/bench_evidence_20261207/green-a03e843.log shows the three extra fields at lines 5-7. The closure brief describes this log as template-only; the committed bytes do not support that description. The correct head value closes the other part of F-C19.",
+    "Publication wiring: harness/cron-daily.sh:97 adds one evidence file allow-list entry. publication_scan at 453 and its call at 488 remain in place. Part A installs no daily exporter invocation.",
+    "Late-finding rule: no new findings. F-C19 is a listed record correction from the previous audit. The product and live publication checks pass. Do not start a further product fix round."
+  ],
+  "commands": [
+    "git log -1 --format=%H; git status --short; git diff --name-only 3cbbe5a..9ca1945",
+    "git log --oneline 3cbbe5a..9ca1945; git log --oneline --merges 3cbbe5a..9ca1945; git branch --contains a03e843; git branch --contains 2d85d8b; git show --stat --oneline a03e843 2d85d8b",
+    "TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && BENCH_META=1 npx vitest run tests/meta/evidence-file.test.ts --maxWorkers=1\" (142 passed)",
+    "python3 -I -B -c (in-memory FR-23 T1 to T4 table walk and F-C17 original reproducer; 86 cases, zero mismatches)",
+    "python3 -I -B -c (114 virtual failed-read main calls; 111 exit 2 and 3 intercepted publish boundaries, zero mismatches)",
+    "python3 -I -B -c (live picker support and row-state checks; 81 ok, 166 skip, zero faults)",
+    "python3 -I -B -c (live defaults and in-memory previous/output copies; build_document equality, main exit 3, zero write calls, unchanged SHA-256)",
+    "git show 9ca1945:measure/runs/bench_evidence_20261207/green-a03e843.log; git log -2 --format='%H %s'; git diff --exit-code e68a12f..9ca1945 -- docs/assets/data/evidence.json",
+    "rg, cat, read (FR-23 spec, plan, test strategy and gate/role logs)"
+  ],
+  "changed_files": [
+    "measure/runs/bench_evidence_20261207/review-c-9ca1945.json",
+    "measure/runs/bench_evidence_20261207/review-c-9ca1945.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "escalate_human",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis": "correctness", "score": 5, "evidence": "The direct FR-23 table walk has zero mismatches, and the live picker has zero faults."},
+    {"axis": "test_meaning", "score": 5, "evidence": "EV-180 to EV-183 fail in the recorded Red run and pass in the independent 142-test Green gate."},
+    {"axis": "scope_discipline", "score": 4, "evidence": "git show confirms only exporter changes in a03e843 and 2d85d8b, but the Green log adds prohibited fields."},
+    {"axis": "evidence_quality", "score": 5, "evidence": "The 114-cell failed-read matrix, 86 direct table checks and live exit-3 replay support the product result."}
+  ]
+}

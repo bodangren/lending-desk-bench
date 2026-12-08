@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "role": "review-a",
+  "track": "bench_evidence_20261207",
+  "phase": "Phase 1: Evidence file version 1 (Part A, due 2026-12-09)",
+  "baseline_sha": "3cbbe5a0f8d5600ec99c8687f32a5aeb9d252fee",
+  "phase_base_sha": "3cbbe5a0f8d5600ec99c8687f32a5aeb9d252fee",
+  "role_base_sha": "9ca1945899edfa3a7fae8480cc6083623897be00",
+  "audited_head_sha": "9ca1945899edfa3a7fae8480cc6083623897be00",
+  "status": "pass",
+  "summary": "F11 to F15 are closed. All FR-23 table checks agree with the spec. The live export returns exit 3, and revision 9 stays unchanged. The evidence gate passes all 142 tests. There is no blocker.",
+  "blocking_findings": [],
+  "nonblocking_findings": [],
+  "evidence": [
+    "HEAD equals 9ca1945899edfa3a7fae8480cc6083623897be00. The exact phase diff has 267 files, including records and changes from other tracks. The final fixes a03e843 and 2d85d8b change the Python exporter only.",
+    "F11 closed: the in-memory sticky run pairs P20/R90, R90/P20 and R90/R70 publish scores 90, 90 and 70 with state withdrawn. Each has n 0 and null worst and median. See exporter:839-859,951-971,1488-1515 and spec.md R-T1-2, R-T1-4, R-T1-6.",
+    "F12 closed: the gamma-3 route with pass ids 1, 1, 2 publishes only claude-agent/gamma-3#high#pass1 and #pass2. It gives n 2, worst 80, median 85, counted false and reason fewer than 3 counted passes. See exporter:1081-1107,1494-1511,315-339 and R-T2-1.",
+    "F13 closed: the request for family-b/sibling skips with no batch path for this provider when only family-a/sibling has a Go route. The inverse schedules for 2026-12-06, even with the non-Go catalog sibling first. See exporter:1660-1690,1716-1746 and R-T3-4, R-T3-5.",
+    "F14 closed: object and list values in usage.input give a null token, counted false and missing usage. The other three fields now give the same result for these kinds. See exporter:559-567,584-596 and spec.md:2494-2527.",
+    "FR-23 independent in-memory table checks: 37 T1 rows, 15 T2 rows plus 15 unique-id checks, 15 T3 subcases, and 18 T4 field and combination cases. All 100 checks agree. There are no disagreeing cells.",
+    "F15 closed: plan.md:1803-1810,1940-1945,1980-1986 and 2035-2040 distinguish the published revision 9 from the future tests-repeats revision 10. The Phase 1f heading at 881 uses the future revision number. Phase 1l made no publication.",
+    "Live replay: build_document reads the current sources and an in-memory scratch copy of revision 9. With the publication clock pinned, only revision and bench_commit differ. The actual main call returns 3 and prints no content change: the evidence file is current. The scratch output is absent. Write guards forbid a publication attempt.",
+    "Live evidence SHA-256 before and after replay is 04d3fe63917a205fedc5817148435a5f0997ec56b2e5db8fcb10099173163fb4. The bytes equal the e68a12f blob. EV-G5 also passes after the independent gate run.",
+    "Live JSON: strict serialization passes; no prohibited string or internal metadata key appears. The 247 full row identities are distinct with routes and source kind included. The two glm-5.3-flash acceptance real-work rows at rows[82] and rows[90] have different provider routes and null canonical IDs. They stay separate.",
+    "All 112 live suite runs pass the independent aggregate and unique-id checks. The 247 rows include 109 counted, 71 default, 127 unrecorded and 135 dated. The remaining efforts are high 44, xhigh 2, max 2 and thinking 1. All 12 role and area rows match the plan.md:1963-1970 counts. The 77 requests include 39 scheduled and 38 skipped with no batch path for this provider.",
+    "Current-phase evidence: red-p1l-evidence-file.log:798-799 has 4 failed and 138 passed. green-p1l-evidence-file.log:618-619 has 142 passed. The independent gate returns exit 0, 142 passed. EV-180 through EV-183 fail at Red and pass now. EV-184 pins revision 10 over revision 9.",
+    "Both full meta comparison logs report files=62 tests=1355 failed=1 known_red=3 new_red=0. The one failing case is the recorded go-catalog run-wiring case. green-p1l-project-checks.log:2542-2548 reports 35 raw failures, 460 passed, and new_red=0. These are baseline comparisons, not claims of raw suite passes.",
+    "A3 and A5: the current plan count claims match the labeled test summaries. A4: the earlier missing-deliverable Red run failed EV-90 (red-evidence-file.log:276,1531); EV-90 and EV-G6 still pass on the present file and reject bad copies. No framework-wide orchestration or contract-test change belongs to this track.",
+    "Scope: the exact phase diff adds only the permitted evidence path to cron-daily.sh PUBLISH_ALLOW. package.json has no change. Build-graph is not applicable to the final Python-only fix; graph.db is absent. The exporter calls remain internal to build_document.",
+    "Route deviation: Review A uses openai/gpt-6.2-sol#high and Green uses openai-luna. Both use OpenAI; Red uses tinsel. The orchestrator brief records this conflict. The review is report-only and independent of Green implementation."
+  ],
+  "commands": [
+    "git show -s --format=%H HEAD; git status --short; git diff --stat 3cbbe5a0f8d5600ec99c8687f32a5aeb9d252fee..9ca1945899edfa3a7fae8480cc6083623897be00; git log --oneline -15",
+    "git diff fa7a630..9ca1945 -- harness/export-evidence.py; git diff 3cbbe5a0..9ca1945 -- harness/cron-daily.sh; git diff --name-only 3cbbe5a0..9ca1945 -- harness/package.json",
+    "python3 -I -B: read-only in-memory FR-23 table checks through benchmark_rows, tracks_rows, review_rows, merge_row_groups and answer_requests (100 checks, zero disagreements)",
+    "python3 -I -B: read-only live build_document and main with in-memory previous-file scratch copy, absent scratch output and write guards (exit 3); compare e68a12f bytes and SHA-256; independently verify aggregates, full row identity, leak strings and plan totals",
+    "TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && BENCH_META=1 npx vitest run tests/meta/evidence-file.test.ts --maxWorkers=1\" (exit 0; 142 passed)",
+    "Read prior audit, FR-23, plan, test-strategy, metadata, registry routing and Red/Green logs; compare labeled gate counts and known failure records"
+  ],
+  "changed_files": [
+    "measure/runs/bench_evidence_20261207/review-a-9ca1945.json",
+    "measure/runs/bench_evidence_20261207/review-a-9ca1945.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis": "correctness", "score": 5, "evidence": "All 100 independent FR-23 checks agree and the live main returns exit 3."},
+    {"axis": "test_meaning", "score": 5, "evidence": "EV-180 to EV-183 fail at Red and the independent gate passes all 142 tests."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "The final Green implementation diff changes only harness/export-evidence.py."},
+    {"axis": "evidence_quality", "score": 5, "evidence": "The SHA-256 before and after the live replay matches the published e68a12f blob."}
+  ]
+}
