@@ -878,7 +878,10 @@ Escalations:
     high review; hy4-flash-free high review). Each has canonical_id
     null, because the routes do not resolve to one id.
 
-## Phase 1f: Evidence file revision 10 (tests repeats)
+## Phase 1f: Evidence file revision 10 (tests repeats; Phase 1l exit 3 keeps revision 10)
+
+Phase 1l live export exited 3 at `2d85d8b`. The tests-repeats
+file stays at revision 10.
 
 - [ ] 1.32 Write FR-18 after revision 6 publishes. Orchestrator
   decision 2026-12-08 (default; the PM can reverse it). Scope:
@@ -1883,7 +1886,7 @@ Role log note (F-C19):
   R-S4-9 and R-S4-10.
   EV-175 stays unchanged.
   FR-23 T3 restates R-S5-1 to R-S5-8 with the same outcomes.
-- [~] 1.55 Red: Run the gate test file through `heavy-run.sh`,
+- [x] 1.55 `c4e62ee` Red: Run the gate test file through `heavy-run.sh`,
   one file at a time. Save the logs under
   `measure/runs/bench_evidence_20261207/`.
   Record the exit code and the failing case names in this task.
@@ -1902,8 +1905,11 @@ Role log note (F-C19):
   EV-184 and all 137 earlier cases pass.
   The log sits at
   `measure/runs/bench_evidence_20261207/red-p1l-evidence-file.log`.
-  This task stays `[~]` until Green starts task 1.56.
-- [ ] 1.56 Green: Implement FR-23 in `harness/export-evidence.py`.
+   Green rerun at `a2a4138`: exit code 1; 4 failed, 138 passed, 142 total.
+   Failing cases: EV-180, EV-181, EV-182 and EV-183, with the same row
+   failures listed above. The run used the Phase 1l command through
+   `heavy-run.sh`.
+- [x] 1.56 `2d85d8b` Green: Implement FR-23 in `harness/export-evidence.py`.
   Commit the Green work on `main`.
   Run the exporter on the live inputs.
   Exit 3 publishes no revision and revision 9 stays published.
@@ -1915,7 +1921,7 @@ Role log note (F-C19):
   T4 rows may change in usage tokens and counted values.
   Do not push anything.
   Owner role: jr-green.
-- [ ] 1.57 Green: Run the Phase 1 gates through
+- [x] 1.57 `2d85d8b` Green: Run the Phase 1 gates through
   `heavy-run.sh`. Logs are under
   `measure/runs/bench_evidence_20261207/`. Owner role: jr-green.
   Record each gate exit and each failing case name in this task.
@@ -1930,6 +1936,44 @@ Role log note (F-C19):
   Write the role log last with exactly the template fields.
   resulting_head names the last commit before the log commit.
   Do not push anything.
+  Evidence commits: implementation `a03e843`, integration fix
+  `2d85d8b`. Live export on a clean detached worktree at `2d85d8b`
+  exited 3 with “no content change: the evidence file is current”.
+  The exit-3 invocation wrote no candidate. Revision 9 stays published;
+  no row changed.
+  T1, T2, T3 and T4 did not affect live rows or request answers.
+  The tests-repeats revision stays 10.
+  The baseline comparison gates all exited 0: G-META-1 reported
+  `files=62 tests=1355 failed=1 known_red=3 new_red=0`;
+  G-META-2 reported the same counts; PROJECT_CHECKS reported
+  `files=28 tests=495 failed=35 known_red=35 new_red=0`.
+  The known meta failure was
+  `go-catalog-run-wiring.test.ts::run.sh Go preflight wiring keeps the preflight running when the served-file seam is absent`.
+  The known PROJECT_CHECKS failures were `real-work.test.ts` DS4–DS13,
+  DS25, both DS26 cases, both DS17 cases and RA-4;
+  `daily-heavy-steps.test.ts` H5–H7; `daily-publish-label.test.ts`
+  L1–L5; `daily-publish-notice.test.ts` N1, N3–N5, N7, N9 and N14;
+  `daily-schedule.test.ts` 6.4.2, 6.4.14 and 6.4.11;
+  `opencode-host-isolation.test.ts` FR-7.
+  The direct schedule run reported 19 failed and 286 passed of 305.
+  The Phase 1 lint command exited 0. The targeted file exited 0:
+  142 passed, 0 failed.
+  Published revision 9 facts (rows, counted, high, medium, low,
+  xhigh, default, unrecorded, dated):
+  acceptance batch 14,0,0,0,0,0,0,14,0; acceptance real_work
+  26,13,13,0,0,0,3,10,26; build batch 51,33,0,0,0,0,33,18,33;
+  build real_work 9,0,1,0,0,0,6,2,9; record batch
+  24,0,0,0,0,0,0,24,0; record real_work 5,5,2,0,0,0,3,0,5;
+  review batch 20,6,4,0,0,0,0,16,7; review real_work
+  29,26,19,0,0,1,6,0,29; strategy batch 24,0,0,0,0,0,0,24,0;
+  strategy real_work 4,4,2,0,0,1,1,0,4; tests batch
+  35,16,0,0,0,0,16,19,16; tests real_work 6,6,3,0,0,0,3,0,6.
+  Requests: 77 total; 39 scheduled; 38 skipped. All 38 skipped
+  requests had reason `no batch path for this provider`.
+  New files: `green-p1l-evidence-file.log`,
+  `green-p1l-meta-logic.log`, `green-p1l-meta-logic-change.log`,
+  `green-p1l-project-checks.log`; the existing export tally is
+  `green-p1l-export.log`.
 
 ## Phase 1b: Part A reviews, acceptance and publication (Part A, due 2026-12-09)
 
