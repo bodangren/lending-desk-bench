@@ -1,0 +1,56 @@
+Mid Red role log for bench_evidence_20261207 Phase 2c.
+The phase heading is "Phase 2c: Part B fix round (findings at 0895423)".
+phase_base_sha = f2f0f16240b36d173d7d6dc6b727ecd784f88015.
+role_base_sha = f2f0f16240b36d173d7d6dc6b727ecd784f88015.
+The tree was clean at start apart from untracked .opencode/, harness/harness/ and harness/wt.txt.
+Those paths are unrelated user work.
+They stayed untouched.
+Task 2.17 was marked [~] before any file outside measure/ changed.
+Task 2.17 is [x] with commit 996448c on the first line.
+Task 2.18 is [~] with the gate evidence.
+Task 2.18 stays [~] until Green starts.
+No production file was edited in this role.
+No schedule test was edited in this role.
+No live file, live database or live runs folder was opened by the new cases.
+The new cases read fixture copies only.
+Scratch HOME and isolated git config apply to every helper run.
+U1 loops 30 job-copy rows over date, mode and pick state.
+Each job-copy row uses a pick stub, a batch stub log and a passing quota stub.
+Frozen picked rows are R-U1-1, R-U1-3, R-U1-5, R-U1-7, R-U1-9 and R-U1-11.
+The other 24 U1 rows pass as pins.
+R-U1-31 fails on the missing GO_FREEZE_END constant.
+U3 loops 10 dry job-copy rows over window and used percent.
+R-U3-8 and R-U3-9 fail on the monthly stop line.
+The other 8 U3 rows pass as pins.
+U4 loops 6 claim rows over README.md and harness/standing-routine.md.
+R-U4-1, R-U4-2, R-U4-3 and R-U4-6 fail at HEAD.
+R-U4-4 and R-U4-5 pass as pins.
+EV-185 loops 24 applicability cells over route kind and catalog state.
+Only R-U2-2-omits-go fails in EV-185.
+EV-186 crosses the effect rows over the marked and unmarked rows.
+Only R-U2-25-omits-go-counted fails in EV-186.
+Marked uncounted and no-evidence rows keep their reasons as pins.
+Identity and numbers stay kept on the marked rows as pins.
+The first EV-186 run also failed the lists exit 3 pin.
+A JS round-trip had turned float 85.0 into 85 in the previous file.
+The test patches the revision 9 on the raw output bytes.
+The rerun passes that pin.
+The plan task 2.17 evidence lists each schedule case that needs a batch.
+Green moves a fixture date only in those cases.
+Log: measure/runs/bench_evidence_20261207/red-p2c-standing-routine.log.
+Log: measure/runs/bench_evidence_20261207/red-p2c-evidence-file.log.
+MEASURE_AGENT_RESULT
+role: mid-red
+status: complete
+track: bench_evidence_20261207
+phase: Phase 2c: Part B fix round (findings at 0895423)
+baseline_sha: f2f0f16240b36d173d7d6dc6b727ecd784f88015
+role_base_sha: f2f0f16240b36d173d7d6dc6b727ecd784f88015
+resulting_head: d035112a53614cc3707eb1335146785f8a038958 (plan and role log commit follows this file)
+commits: 996448c test(bench_evidence): add FR-24 Part B fix round Red cases; d035112 measure(bench_evidence): mark FR-24 Red task complete; role log commit adds this file
+tests_run: TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && BENCH_META=1 npx vitest run tests/meta/standing-routine.test.ts --maxWorkers=1"; exit 1; Tests 13 failed | 63 passed (76); log measure/runs/bench_evidence_20261207/red-p2c-standing-routine.log; TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && BENCH_META=1 npx vitest run tests/meta/evidence-file.test.ts --maxWorkers=1"; exit 1; Tests 2 failed | 142 passed (144); log measure/runs/bench_evidence_20261207/red-p2c-evidence-file.log; python3 -I fixture JSON parse pass (92 files)
+files_changed: harness/tests/meta/standing-routine.test.ts; harness/tests/meta/evidence-file.test.ts; measure/tracks/bench_evidence_20261207/plan.md; measure/runs/bench_evidence_20261207/red-p2c-standing-routine.log; measure/runs/bench_evidence_20261207/red-p2c-evidence-file.log; measure/runs/bench_evidence_20261207/red-d035112.log
+plan_updates: task 2.17 [x] with commit 996448c on its first line and evidence; task 2.18 [~] with exit codes, failing row names, log paths and the pinned-row rerun note
+known_failures: standing-routine R-U1-1, R-U1-3, R-U1-5, R-U1-7, R-U1-9, R-U1-11 fail on the freeze line count 0 against 1; R-U1-31 fails on zero GO_FREEZE_END date hits against 1; R-U3-8 and R-U3-9 fail on the monthly stop line; R-U4-1, R-U4-2, R-U4-3 and R-U4-6 fail on the README fragments; evidence-file EV-185 names only R-U2-2-omits-go and EV-186 names only R-U2-25-omits-go-counted, each on counted true against false for the marked Go row; all other new rows pass as pins
+handoff: Green owns tasks 2.19 and 2.20; implement FR-24 U1 to U4 in harness/cron-daily.sh, harness/export-evidence.py, README.md and harness/standing-routine.md; move a schedule fixture date only in the cases listed in the task 2.17 evidence and never weaken an assertion there; change only the U3 continuation expectations N14, 6.5.32 and 6.5.37; task 2.18 stays [~] until Green starts; this role edited no production code and no schedule test; both gate commands were run here, so the orchestrator needs the standing-routine command for the role gate and the evidence-file command as the second Red log
+END_MEASURE_AGENT_RESULT
