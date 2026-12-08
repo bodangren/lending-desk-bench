@@ -419,13 +419,12 @@ describe("publish and notice", () => {
     ]);
   });
 
-  caseOf("N14 monthly 99.9: the day runs and exits 0", f => {
+  caseOf("N14 monthly 99.9: the day stops at the budget limit", f => {
     writeQuota(f, 0, 99.9);
     const r = runJob(f);
-    expect(r.status, `${D18}: a monthly value below 100 must not stop the day\n${r.stdout}\n${r.stderr}`).toBe(0);
-    expect(lines(r, "DAILY SKIP go-guard:"), `${D18}: the monthly value must not stop the day`).toEqual([]);
-    expect(lines(r, "DAILY GO-GUARD ").length, `${D18}: the day needs four clean guard reads`).toBe(4);
-    expect(lines(r, "DAILY RUNS "), `${D18}: the four batches must run`).toEqual(["DAILY RUNS 8"]);
+    expect(r.status, `${D18}: a monthly value above 80 must stop the day\n${r.stdout}\n${r.stderr}`).toBe(3);
+    expect(lines(r, "DAILY SKIP go-guard:"), `${D18}: the monthly value must stop the day`)
+      .toEqual(["DAILY SKIP go-guard: monthly used 99.9 percent"]);
   });
 
   caseOf("N15 monthly 100: the day stops with the monthly reason", f => {

@@ -1754,12 +1754,13 @@ describe("O1 conditions", () => {
       expect(lines(r, "DAILY GO-GUARD "), `6.5.31 ${item.label}: missing ${D12Q} monthly=80`).toEqual(Array(4).fill("DAILY GO-GUARD weekly=10 monthly=80"));
     });
   });
-  caseOf("6.5.32 monthly 80.0001: the day continues under the monthly limit of 100", w => {
+  caseOf("6.5.32 monthly 80.0001: the day stops above 80", w => {
     jobSetup(w);
     const r = guardJob(w, [{ value: 10, monthly: 80.0001 }], "quota-monthly-800001.cjs");
-    expect(lines(r, "DAILY SKIP go-guard:"), `6.5.32: ${D12Q} must not stop below 100`).toEqual([]);
-    expect(orderLog(w).filter(row => row.kind === "batch").map(row => row.track), `6.5.32: missing ${D12B}`).toEqual(["build", "bugfix", "tests", "change"]);
-    expect(record(w).go_guard_stop, `6.5.32: ${D12Q} go_guard_stop null`).toBe(null);
+    expect(lines(r, "DAILY SKIP go-guard:"), `6.5.32: ${D12Q} must stop above 80`)
+      .toEqual(["DAILY SKIP go-guard: monthly used 80.0001 percent"]);
+    expect(orderLog(w).filter(row => row.kind === "batch").map(row => row.track), `6.5.32: no ${D12B} batch may start`).toEqual([]);
+    expect(record(w).go_guard_stop, `6.5.32: ${D12Q} go_guard_stop`).toBe("monthly used 80.0001 percent");
   });
   caseOf("6.5.33 zero for both windows continues: four batches and four guard lines", w => {
     jobSetup(w);
@@ -1808,12 +1809,13 @@ describe("O1 conditions", () => {
       expect(record(w).go_guard_stop, `6.5.36 ${item.label}: missing ${D12Q} weekly reason`).toBe(item.reason);
     });
   });
-  caseOf("6.5.37 monthly 99.9: the day continues", w => {
+  caseOf("6.5.37 monthly 99.9: the day stops above 80", w => {
     jobSetup(w);
     const r = guardJob(w, [{ value: 10, monthly: 99.9 }], "quota-monthly-999.cjs");
-    expect(lines(r, "DAILY SKIP go-guard:"), `6.5.37: ${D12Q} must not stop at 99.9`).toEqual([]);
-    expect(orderLog(w).filter(row => row.kind === "batch").map(row => row.track), `6.5.37: missing ${D12B}`).toEqual(["build", "bugfix", "tests", "change"]);
-    expect(record(w).go_guard_stop, `6.5.37: ${D12Q} go_guard_stop null`).toBe(null);
+    expect(lines(r, "DAILY SKIP go-guard:"), `6.5.37: ${D12Q} must stop above 80`)
+      .toEqual(["DAILY SKIP go-guard: monthly used 99.9 percent"]);
+    expect(orderLog(w).filter(row => row.kind === "batch").map(row => row.track), `6.5.37: no ${D12B} batch may start`).toEqual([]);
+    expect(record(w).go_guard_stop, `6.5.37: ${D12Q} go_guard_stop`).toBe("monthly used 99.9 percent");
   });
   caseOf("6.5.38 monthly 100.0001: the skip line keeps the full number", w => {
     jobSetup(w);

@@ -913,13 +913,12 @@ process.stdout.write("within");
       return 1
       ;;
   esac
-  # D18, amended on 2026-11-15: the monthly stop is "at or above 100".
   comparison_rc=0
   comparison="$(DAILY_GUARD_VALUE="$monthly_value" node -e '
 const n = Number(process.env.DAILY_GUARD_VALUE);
 if (!Number.isFinite(n)) process.exit(88);
 if (n < 0) { process.stdout.write("below-zero"); process.exit(1); }
-if (n >= 100) { process.stdout.write("at-or-above-100"); process.exit(2); }
+if (n > 80) { process.stdout.write("above-80"); process.exit(2); }
 process.stdout.write("within");
 ' )" || comparison_rc=$?
   if [ "$comparison_rc" -eq 1 ] && [ "$comparison" = "below-zero" ]; then
@@ -927,7 +926,7 @@ process.stdout.write("within");
     GUARD_STOP="monthly value $monthly_value is below 0"
     return 1
   fi
-  if [ "$comparison_rc" -eq 2 ] && [ "$comparison" = "at-or-above-100" ]; then
+  if [ "$comparison_rc" -eq 2 ] && [ "$comparison" = "above-80" ]; then
     echo "DAILY SKIP go-guard: monthly used $monthly_value percent"
     GUARD_STOP="monthly used $monthly_value percent"
     return 1
