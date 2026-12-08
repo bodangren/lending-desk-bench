@@ -2648,6 +2648,318 @@ The spec fixes each one before its own review.
   (FR-9 step 1), so no non-Go batch runs until a later track adds one.
   The 80 percent stop rule of FR-9 step 5 stays in force for every batch.
 
+### FR-24 — Part B fix round (review findings at 0895423)
+
+- **Authority.** The PM decision of 2026-12-08 04:45 ICT orders a fix.
+  The decision does not accept the Part B findings.
+  Review A fails at `0895423`.
+  Review C fails at `0895423`.
+  Review B passes at `0895423`.
+  The review artifacts sit under
+  `measure/runs/bench_evidence_20261207/review-*-p2-0895423.*`.
+- **Number used.** FR-24 is the next free number after FR-23.
+  FR-18 stays reserved for the tests-repeats requirement.
+- **Findings fixed.** U1 fixes A-F1 and C-F3.
+  U2 fixes A-F2.
+  U3 fixes A-F3 and C-F2.
+  U4 fixes C-F1, A-F6 and C-F3.
+  The plan records the seven nits in `measure/tech-debt.md`.
+  This round adds no code for the seven nits.
+- **Orchestrator defaults.** The placement and exit path in U1 are orchestrator defaults.
+  The catalog derivation and reason precedence in U2 are orchestrator defaults.
+  The PM may reverse each default.
+- **Late-finding stop rule.** No new fix round starts for reviewer findings after this round.
+  A later finding starts a round only on a live input fault in a published row.
+  A later hypothetical finding goes to `measure/tech-debt.md`.
+  The next re-review is a closure check on the findings listed here.
+  The closure check also covers the live file.
+- **Table rule.** Each rule U1 to U4 holds a complete table.
+  Each table cell holds an expected value.
+  Red generates the test for a cell by looping over the table rows.
+  A cell with no expected value blocks Red.
+  Each table states its premise in the text before the table.
+
+- **U1 Go freeze guard (A-F1, C-F3).** The job refuses to start a Go batch
+  while the job date is before 2026-12-18.
+  The job date is `BENCH_DAILY_DATE`.
+  The default job date is the UTC today date.
+  The job reads that date at `harness/cron-daily.sh` line 41.
+  The date 2026-12-18 is named once as a constant in that file.
+  The constant name is `GO_FREEZE_END`.
+  One comment beside the constant cites FR-10.
+  The job prints exactly one freeze line for a frozen picked model.
+  The line reads `DAILY GO FROZEN until 2026-12-18`.
+  The guard sits after a model pick.
+  The guard sits before the first batch of that model.
+  The guard sits before the dry-run planned batches.
+  A frozen live model takes the guard-stop path after the pick.
+  The post-batch steps still run for that model.
+  The watch step still runs.
+  The export step still runs.
+  The publication step still runs on an export that writes a revision.
+  The job exits 3 for that frozen live model.
+  A frozen dry run exits 0 with no planned batch.
+  A frozen dry run runs no watch, export or publication step.
+  No model pick means no freeze line.
+  The `no_model_end` exit stays unchanged with no model pick.
+  The placement after the pick is an orchestrator default.
+  The guard-stop exit path is an orchestrator default.
+  The PM may reverse the placement and the exit path.
+  The table premise follows.
+
+  - Mode `live` means no `--dry-run` flag and no list mode.
+  - Mode `list` means list mode with no `--dry-run` flag.
+  - Mode `dry` means the `--dry-run` flag.
+  - The quota guard passes in each non-frozen row.
+  - The exporter stub exits 0 in each live or list picked row.
+  - The job sets `BENCH_DAILY_POST` to 0 in each row.
+  - The pick stub returns a model in each `yes` row.
+  - The pick stub exits 3 in each `no` row.
+  - `FROZEN` in the line column means the one freeze line.
+  - `none` in the line column means no freeze line.
+  - The watch column values are watch, export and publication in that order.
+  - The batch column for a dry row means a batch dry run starts.
+
+  | Job date | Mode | Model picked | Batch started | Job exit code | Output line | Watch, export, publication |
+  | --- | --- | --- | --- | --- | --- | --- |
+  | 2026-12-07 | live | yes | no | 3 | `FROZEN` | yes, yes, yes |
+  | 2026-12-07 | live | no | no | 3 | none | no, no, no |
+  | 2026-12-07 | list | yes | no | 3 | `FROZEN` | yes, yes, yes |
+  | 2026-12-07 | list | no | no | 3 | none | no, no, no |
+  | 2026-12-07 | dry | yes | no | 0 | `FROZEN` | no, no, no |
+  | 2026-12-07 | dry | no | no | 0 | none | no, no, no |
+  | 2026-12-17 | live | yes | no | 3 | `FROZEN` | yes, yes, yes |
+  | 2026-12-17 | live | no | no | 3 | none | no, no, no |
+  | 2026-12-17 | list | yes | no | 3 | `FROZEN` | yes, yes, yes |
+  | 2026-12-17 | list | no | no | 3 | none | no, no, no |
+  | 2026-12-17 | dry | yes | no | 0 | `FROZEN` | no, no, no |
+  | 2026-12-17 | dry | no | no | 0 | none | no, no, no |
+  | 2026-12-18 | live | yes | yes | 0 | none | yes, yes, yes |
+  | 2026-12-18 | live | no | no | 3 | none | no, no, no |
+  | 2026-12-18 | list | yes | yes | 0 | none | yes, yes, yes |
+  | 2026-12-18 | list | no | no | 3 | none | no, no, no |
+  | 2026-12-18 | dry | yes | yes | 0 | none | no, no, no |
+  | 2026-12-18 | dry | no | no | 0 | none | no, no, no |
+  | 2026-12-19 | live | yes | yes | 0 | none | yes, yes, yes |
+  | 2026-12-19 | live | no | no | 3 | none | no, no, no |
+  | 2026-12-19 | list | yes | yes | 0 | none | yes, yes, yes |
+  | 2026-12-19 | list | no | no | 3 | none | no, no, no |
+  | 2026-12-19 | dry | yes | yes | 0 | none | no, no, no |
+  | 2026-12-19 | dry | no | no | 0 | none | no, no, no |
+  | 2027-01-01 | live | yes | yes | 0 | none | yes, yes, yes |
+  | 2027-01-01 | live | no | no | 3 | none | no, no, no |
+  | 2027-01-01 | list | yes | yes | 0 | none | yes, yes, yes |
+  | 2027-01-01 | list | no | no | 3 | none | no, no, no |
+  | 2027-01-01 | dry | yes | yes | 0 | none | no, no, no |
+  | 2027-01-01 | dry | no | no | 0 | none | no, no, no |
+
+  A frozen dry row also prints `DAILY DRY-RUN planned=0`.
+  A non-frozen dry picked row plans four batch dry runs.
+  The plan reads `DAILY DRY-RUN planned=4`.
+  Existing tests run batches with older fixture dates.
+  The Red role finds each such case by search.
+  The search covers `BENCH_DAILY_DATE` in the schedule tests.
+  The search covers the batch stub calls in each case.
+  Known files with older fixture dates are these.
+  The files are `daily-catchup.test.ts` in `harness/schedule-tests/`.
+  The files also include `daily-schedule.test.ts`.
+  The files also include `daily-schedule-green.test.ts`.
+  The files also include `daily-publish-notice.test.ts`.
+  The files also include `daily-publish-label.test.ts`.
+  The files also include `daily-pick-retest.test.ts`.
+  The files also include `daily-pick-board.test.ts`.
+  The files also include `daily-pick-board-filter.test.ts`.
+  The files also include `daily-unit-gate.test.ts`.
+  The files also include `notice-seam-guard.test.ts`.
+  The files also include `harness/tests/meta/standing-routine.test.ts`.
+  The Red task names the exact cases that need a batch.
+  Green moves a fixture date only where a case needs a batch.
+  The new fixture date is on or after 2026-12-18.
+  Green never weakens an assertion in such a case.
+  A date-derived expectation recomputes from the new date.
+  The batch assertions keep their full strength.
+
+- **U2 left-model effect (A-F2).** This rule is an orchestrator default.
+  The PM may reverse this rule.
+  The exporter derives departure from the current catalog.
+  The catalog is the `--catalog` input the exporter already receives.
+  The exporter reads no watch input for this rule.
+  The watch module `left_model` event stays a day-record event only.
+  A left base is a routed Go base with no catalog entry.
+  A routed Go base is `catalog_base(route)` for one routed route.
+  The routed route provider is `opencode-go`.
+  A successful catalog read holds a non-empty entry table.
+  A missing catalog file marks nothing.
+  An unparseable catalog file marks nothing.
+  An unparseable file exits 2 per FR-20.
+  A renamed envelope marks nothing.
+  A renamed envelope exits 2 per FR-20.
+  An empty catalog list marks nothing.
+  A named absent catalog path exits 2 per FR-20.
+  An unnamed absent catalog path gives no catalog.
+  A non-Go routed model marks nothing.
+  The non-Go route kinds are claude-agent, local and Ark routes.
+  A row is marked only through a left base in its own routes.
+  A counted row takes the left rule only when it would count.
+  A would-be counted marked row takes `counted: false`.
+  The reason reads `model left the public catalog`.
+  The identity fields keep their no-rule values.
+  The stored identity restore of FR-2 and FR-17 still applies.
+  The row numbers keep their no-rule values.
+  An already uncounted marked row keeps its own reason.
+  A no-evidence marked row keeps reason `no evidence`.
+  A row returns to its normal rule when the model returns.
+  The model returns when a later catalog lists the base.
+  This rule is new behaviour for the exporter.
+  The rule may change live rows on a live catalog omission.
+  The acceptance facts list each changed row with this rule as cause.
+  A live publish under this rule is revision 10.
+  The tests-repeats revision then becomes 11.
+  Green updates only the lines that name that revision.
+  The exit 3 path keeps revision 9 published.
+  The applicability table premise follows.
+
+  - The catalog states name the `--catalog` input state.
+  - `lists the model` means a successful non-empty read with the base.
+  - `omits the model` means a successful non-empty read with no base.
+  - `missing file` means no catalog from an unnamed absent path.
+  - `unparseable` means a present file with invalid JSON.
+  - `renamed envelope` means a file with no `data` list.
+  - `empty list` means a successful read with zero entries.
+  - `exit 2` means no revision publishes in that row.
+
+  | Routed route kind | Catalog state | Rule applies | Export result |
+  | --- | --- | --- | --- |
+  | opencode-go | lists the model | no | normal export |
+  | opencode-go | omits the model | yes | marked rows per the effect table |
+  | opencode-go | missing file | no | normal export |
+  | opencode-go | unparseable | no | exit 2 |
+  | opencode-go | renamed envelope | no | exit 2 |
+  | opencode-go | empty list | no | normal export |
+  | claude-agent | lists the model | no | normal export |
+  | claude-agent | omits the model | no | normal export |
+  | claude-agent | missing file | no | normal export |
+  | claude-agent | unparseable | no | exit 2 |
+  | claude-agent | renamed envelope | no | exit 2 |
+  | claude-agent | empty list | no | normal export |
+  | local | lists the model | no | normal export |
+  | local | omits the model | no | normal export |
+  | local | missing file | no | normal export |
+  | local | unparseable | no | exit 2 |
+  | local | renamed envelope | no | exit 2 |
+  | local | empty list | no | normal export |
+  | Ark | lists the model | no | normal export |
+  | Ark | omits the model | no | normal export |
+  | Ark | missing file | no | normal export |
+  | Ark | unparseable | no | exit 2 |
+  | Ark | renamed envelope | no | exit 2 |
+  | Ark | empty list | no | normal export |
+
+  The effect table premise follows.
+  Each marked row holds a left base in its routes.
+  Each unmarked row holds no left base in its routes.
+  Each counted row would count with no rule.
+  Each uncounted row holds one own not-counted reason.
+  Each no-evidence row holds reason `no evidence`.
+  The previous file holds the same identity and numbers.
+  The previous counted row holds `counted: true`.
+  The previous uncounted row holds its own reason.
+  The previous no-evidence row holds `no evidence`.
+
+  | Rule state | Row kind | counted | not_counted_reason | Identity fields kept | Numbers kept | Revision effect of the rule |
+  | --- | --- | --- | --- | --- | --- | --- |
+  | marked | counted row | false | `model left the public catalog` | canonical_id and family unchanged | scores, runs and tokens unchanged | content changes; revision rises by 1 on publish |
+  | marked | uncounted row | false | own reason unchanged | canonical_id and family unchanged | all numbers unchanged | no change from the rule |
+  | marked | no-evidence row | false | `no evidence` | canonical_id and family unchanged | null tokens and zero counts unchanged | no change from the rule |
+  | unmarked | counted row | true | null | canonical_id and family unchanged | scores, runs and tokens unchanged | no change from the rule |
+  | unmarked | uncounted row | false | own reason unchanged | canonical_id and family unchanged | all numbers unchanged | no change from the rule |
+  | unmarked | no-evidence row | false | `no evidence` | canonical_id and family unchanged | null tokens and zero counts unchanged | no change from the rule |
+
+  Red loops the applicability table rows.
+  Red loops the effect table rows.
+  Red crosses each marked applicability row with each effect row.
+  Red crosses each unmarked applicability row with each effect row.
+  The row name appears in each failure message.
+
+- **U3 monthly stop (A-F3, C-F2).** The `guard_read` function stops a batch
+  when the Go monthly window is above 80 percent.
+  The weekly window stops above 80 percent per FR-9 step 5.
+  The monthly comparison uses `> 80` as the weekly code does.
+  The table premise follows.
+  The other window holds value 10 in each row.
+  Each valid reading otherwise passes the guard.
+  The stop line holds the source value in that row.
+  A no-stop row prints no `DAILY SKIP go-guard:` line.
+  A no-stop row prints the clean `DAILY GO-GUARD` line.
+
+  | Window | Used percent | Stop | Guard line |
+  | --- | --- | --- | --- |
+  | weekly | 79 | no | no stop line |
+  | weekly | 80 | no | no stop line |
+  | weekly | 80.5 | yes | `DAILY SKIP go-guard: weekly used 80.5 percent` |
+  | weekly | 99 | yes | `DAILY SKIP go-guard: weekly used 99 percent` |
+  | weekly | 100 | yes | `DAILY SKIP go-guard: weekly used 100 percent` |
+  | monthly | 79 | no | no stop line |
+  | monthly | 80 | no | no stop line |
+  | monthly | 80.5 | yes | `DAILY SKIP go-guard: monthly used 80.5 percent` |
+  | monthly | 99 | yes | `DAILY SKIP go-guard: monthly used 99 percent` |
+  | monthly | 100 | yes | `DAILY SKIP go-guard: monthly used 100 percent` |
+
+  Existing schedule tests pin 100 percent for the monthly window.
+  The pin sits in `harness/schedule-tests/daily-publish-notice.test.ts`.
+  The cases are N14 and N15 in that file.
+  The pin sits in `harness/schedule-tests/daily-schedule.test.ts`.
+  The continuation cases are 6.5.32 and 6.5.37 in that file.
+  The value table is case 12.19 in that file.
+  Case 6.5.31 pins monthly 80 as a continuation.
+  Case 6.5.31 keeps its expectation under this rule.
+  The stop cases above 100 keep their stop lines.
+  Green changes only the continuation expectations.
+  The changed expectations are N14, 6.5.32 and 6.5.37.
+  Green changes no other expectation in those cases.
+  Green updates a case name only where the name states the expectation.
+
+- **U4 README and routine text (C-F1, A-F6, C-F3).** The README states
+  the nightly timer value from the committed timer file.
+  The timer file is `harness/systemd/lending-desk-daily.timer`.
+  The freeze sentence attributes the freeze to the job guard of U1.
+  The README restores the go-pricing price-copy paragraph.
+  The lost text comes from `f526b8a` in `README.md`.
+  Green restores that paragraph unchanged.
+  The paragraph stands in the Daily model schedule section.
+  The routine text and the README state the 80 percent stop.
+  The 80 percent statement covers both windows after U3.
+  The table premise follows.
+  Each row names one claim and one exact fragment.
+  The fragment is required text in the named file.
+  Red turns each table row into one standing-routine test row.
+
+  | Claim | File | Required exact fragment |
+  | --- | --- | --- |
+  | Nightly timer calendar | `README.md` | `OnCalendar=*-*-* 01:00:00` |
+  | Freeze attributed to the job guard | `README.md` | `The daily job guard starts no new Go batch run until 2026-12-18.` |
+  | Go price-copy paragraph restored unchanged | `README.md` | When a day record lists an unpriced model, add its price to `harness/go-pricing.json`. Copy the price from `https://opencode.ai/docs/go/`. The model then becomes an untested candidate. |
+  | Eighty percent stop on either window | `README.md` | `It stops batches above 80 percent on either window.` |
+  | Eighty percent stop on either window | `harness/standing-routine.md` | `Stop batches above 80 percent on either the Go weekly or monthly window.` |
+
+  The README holds no `OnCalendar=Wed,Sun` text after this fix.
+  The price paragraph text matches `f526b8a` byte for byte.
+  The paragraph holds no other change in text or order.
+
+- **Revision.** No schema number changes under FR-24.
+  No field gets removed or renamed under FR-24.
+  The live file is revision 9 at the writing of this requirement.
+  A U2 live publish rises to revision 10.
+  The exit 3 path keeps revision 9 published.
+- **Acceptance facts.** Green runs the gates for this round.
+  Green runs the exporter on the live inputs.
+  Green reports exit 3 on the no-change path.
+  Green lists each changed live row with cause U2 on a publish path.
+  Green proves the frozen day by the new U1 cases.
+  Green reports the U3 and U4 table rows as passing.
+- **No model, no network.** The exporter adds no model run.
+  The exporter adds no network call under U2.
+
 ## Functional Requirements — Part C (ratings design note)
 
 ### FR-11 — Design note contents

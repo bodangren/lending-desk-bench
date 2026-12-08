@@ -2151,6 +2151,7 @@ test folders, fixtures, and `measure/`.
   publication, and push. `--dry-run` sets `DRY_RUN`; it plans the four batches
   and skips ingest, watch, export, publication, and push. The orchestrator
   launches both live runs later. Owner role: orchestrator.
+  The live runs follow Phase 2c's closure check.
 - [x] 2.9 `86a1f94` Green: Confirm the committed Red tests at the Green HEAD and
   run the Phase 2 gates through `heavy-run.sh`. Owner role: jr-green.
   Standing-routine exits 0 (29 passed). Watch-catalog exits 0 (23 passed).
@@ -2166,6 +2167,107 @@ test folders, fixtures, and `measure/`.
   `green-p2-evidence-file.log`, `green-p2-g-meta-1.log`,
   `green-p2-g-meta-2.log`, `green-p2-project-checks.log`, and
   `green-p2-project-lint.log`.
+## Phase 2c: Part B fix round (findings at 0895423)
+
+FR-24 adds the U1 to U4 rules.
+It fixes the Part B reviews at `0895423`.
+The PM decision of 2026-12-08 04:45 ICT orders the fix.
+The decision does not accept the findings.
+The review artifacts sit under
+`measure/runs/bench_evidence_20261207/review-*-p2-0895423.*`.
+No new fix round starts for reviewer findings after this round.
+A later finding starts a round only on a live input fault.
+A later hypothetical finding goes to `measure/tech-debt.md`.
+The next re-review is a closure check on the FR-24 findings.
+The closure check also covers the live file.
+
+Finding dispositions:
+
+- A-F1 [Blocker] review-a: FIX (Go freeze guard in the job, FR-24 U1).
+- A-F2 [Blocker] review-a: FIX (left-model effect from the catalog, FR-24 U2).
+- A-F3 [Major] review-a: FIX (monthly stop above 80 percent, FR-24 U3).
+- A-F6 [Major] review-a: FIX (price-copy paragraph restored, FR-24 U4).
+- C-F1 [Blocker] review-c: FIX (nightly timer text, FR-24 U4).
+- C-F2 [Blocker] review-c: FIX (monthly stop above 80 percent, FR-24 U3).
+- C-F3 [Nit] review-c: FIX (freeze attributed to the job guard, FR-24 U1 and U4).
+
+- [ ] 2.17 Red: Extend `harness/tests/meta/standing-routine.test.ts` with
+  the FR-24 U1 cases and the FR-24 U4 claim rows. Owner role: mid-red.
+  Generate the U1 cases from the U1 table.
+  Loop over each U1 table row in the test file.
+  Cover each job date, mode and pick state in the table.
+  Put the U1 row name in each failure message.
+  Take each expected value from the U1 table.
+  Generate the U4 cases from the U4 table.
+  Loop over each claim row in the table.
+  Check each required fragment in its named file.
+  Find each existing case that runs a batch with an older fixture date.
+  Record the exact case names in this task.
+  Move no fixture date in this task.
+  Extend `harness/tests/meta/evidence-file.test.ts` with the FR-24 U2 cases.
+  Generate the U2 cases from the two U2 tables.
+  Loop over each applicability row and each effect row.
+  Cross each row pair as FR-24 U2 states.
+  Put the table row names in each failure message.
+  Add the U3 loop cases to the schedule tests.
+  Loop over each U3 window and percent row.
+  Cover `daily-publish-notice.test.ts` and `daily-schedule.test.ts`.
+  Change no continuation expectation in this task.
+  Green changes the continuation expectations per FR-24 U3.
+  Keep fixture copies only in each case.
+  Run no model and no network call in each case.
+- [ ] 2.18 Red: Run the gate test files through `heavy-run.sh`, one file at a time. Save the
+  logs under `measure/runs/bench_evidence_20261207/`. Record the exit
+  code and the failing case names in this task.
+  Each failing case names a FR-24 table row.
+  Owner role: mid-red.
+- [ ] 2.19 Green: Implement FR-24 on local `main`. Owner role: jr-green.
+  Add the U1 Go freeze guard in `harness/cron-daily.sh`.
+  Name the freeze date once as `GO_FREEZE_END`.
+  Put the FR-10 citation comment beside the constant.
+  Print `DAILY GO FROZEN until 2026-12-18` for a frozen picked model.
+  Implement the U2 left-model effect in `harness/export-evidence.py`.
+  Derive departure from the `--catalog` input only.
+  Change `guard_read` for the U3 monthly stop above 80 percent.
+  Apply the U4 README and routine text changes.
+  Restore the price-copy paragraph from `f526b8a` unchanged.
+  Move a fixture date only where a case needs a batch.
+  Each new fixture date is on or after 2026-12-18.
+  Weaken no assertion in a moved case.
+  Change only the U3 continuation expectations.
+  The changed cases are N14, 6.5.32 and 6.5.37.
+  Run the exporter on the live inputs.
+  Publish revision 10 only on a live-row change under U2.
+  List each changed row with cause U2 in the Green report.
+  Update only the lines that name the tests-repeats revision.
+  The tests-repeats revision becomes 11 on a publish.
+  Exit 3 keeps revision 9 published on the no-change path.
+  Commit the Green work on local `main`.
+  Do not push anything.
+- [ ] 2.20 Green: Run the Phase 2 gates through `heavy-run.sh`. Logs are under
+  `measure/runs/bench_evidence_20261207/`. Owner role: jr-green.
+  Record each gate exit and each failing case name in this task.
+  State the exporter outcome on the live inputs in this task.
+  State exit 3 and revision 9 on the no-publish path.
+  State each changed row with cause U2 on a publish path.
+  State the frozen-day proof from the new U1 cases.
+  Report the U3 and U4 table rows as passing or failing.
+  Write the role log last with exactly the template fields.
+  The log holds role, status, track and phase fields.
+  The log holds commits and tests_run fields.
+  The log holds files_changed and plan_updates fields.
+  The log holds known_failures and handoff fields.
+  The log ends with the whole line `END_MEASURE_AGENT_RESULT`.
+  resulting_head names the last commit before the log commit.
+  Do not push anything.
+- [ ] 2.21 Closure check. Re-run reviews A, B and C as a closure check.
+  Re-run adversarial testing as a closure check.
+  Check only the FR-24 findings at `0895423`.
+  Check the live file in the same pass.
+  Owner roles: review-a, review-b, review-c, adversarial-testing.
+  New findings after this round go to `measure/tech-debt.md`.
+  A new finding starts a round only on a live input fault.
+
 ## Phase 2b: Part B reviews and acceptance (Part B, due 2026-12-11)
 
 - [ ] 2.10 Review A. Check the routine text against FR-9 and FR-9a: the steps, the
