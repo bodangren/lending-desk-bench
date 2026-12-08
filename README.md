@@ -301,7 +301,7 @@ from current comparisons.
 
 Follow the [standing routine](harness/standing-routine.md) for each daily run.
 
-The systemd user timer uses `OnCalendar=Wed,Sun 01:00:00` and
+The systemd user timer uses `OnCalendar=*-*-* 01:00:00` and
 `Persistent=false`. The timer and service files are
 `harness/systemd/lending-desk-daily.timer` and
 `harness/systemd/lending-desk-daily.service`.
@@ -311,8 +311,10 @@ that has a supported run path. The job writes one day record under
 `reports/daily/`. A new or changed model enters the next pick.
 
 The job reads the OpenCode Go weekly and monthly windows before a batch.
-It stops batches above 80 percent on either window. Until 2026-12-18, it
-starts no new Go batch run.
+It stops batches above 80 percent on either window. The daily job guard starts
+no new Go batch run until 2026-12-18.
+
+When a day record lists an unpriced model, add its price to `harness/go-pricing.json`. Copy the price from `https://opencode.ai/docs/go/`. The model then becomes an untested candidate.
 
 The job watches the public catalog, reads the real-work outcome export, and
 runs the evidence exporter. It publishes one revision only when
