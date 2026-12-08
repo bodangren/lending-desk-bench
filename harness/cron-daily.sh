@@ -83,6 +83,7 @@ MODELS_RAN=0
 NOTICE_SENT=0
 # The ingest runs at most once per live job, before the first publish commit.
 INGEST_DONE=0
+WATCH_EXPORT_DONE=0
 INGEST_PUBLISH=0
 PUBLISH_SCAN=""
 PUB_WT=""
@@ -1219,6 +1220,8 @@ fs.writeFileSync(process.argv[5], JSON.stringify(rec, null, 2) + "\n");
   fi
 
   # ---- Catalog watch and evidence export (FR-9, FR-9a) --------------------------
+  if [ "$WATCH_EXPORT_DONE" -eq 0 ]; then
+  WATCH_EXPORT_DONE=1
   # The fetched catalog is an envelope. The watcher reads its public body.
   if [ -n "$CATALOG" ] && [ -f "$CATALOG" ]; then
     if ! node -e '
@@ -1285,6 +1288,7 @@ fs.writeFileSync(process.argv[3], JSON.stringify(rec, null, 2) + "\n");
   elif [ "$EVIDENCE_RC" -ne 0 ]; then
     daily_fail "evidence: exporter exited $EVIDENCE_RC"
     exit "$EVIDENCE_RC"
+  fi
   fi
 
   # ---- Publish (FR-8, D10, D15, D16) --------------------------------------------
