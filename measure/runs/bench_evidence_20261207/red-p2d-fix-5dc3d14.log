@@ -1,0 +1,31 @@
+Evidence at Green implementation `863916bce83e1a7d19abd20f7fed28166e58f10d`:
+
+- Before test edits, `daily-schedule.test.ts` exited 1 with 5 failed and 113 passed out of 118. Cases 6.3.9 and 6.5.21 failed because they expected no day record. The other failures were 6.4.2, 6.4.14 and 6.4.11.
+- After test edits, both FR-25 cases passed. The full file exited 1 with 3 failed and 115 passed out of 118. The remaining failures are the same known cases: 6.4.2, 6.4.14 and 6.4.11.
+- A two-case filter run passed both updated cases.
+- `standing-routine.test.ts` exited 0 with 86 passed and 0 failed.
+
+Commands ran through `heavy-run.sh` with `TMPDIR=/tmp/pg-green`:
+
+```text
+TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && BENCH_META=1 npx vitest run schedule-tests/daily-schedule.test.ts --maxWorkers=1"
+TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && BENCH_META=1 npx vitest run tests/meta/standing-routine.test.ts --maxWorkers=1"
+```
+
+MEASURE_AGENT_RESULT
+status: pass
+role: Measure Mid Red
+track: bench_evidence_20261207
+phase: Phase 2d — Part B skip-day fix round (FR-25)
+red_kind: gap_closing
+baseline_sha: d1fa94c0cf90aef1c24aeb76642772d2cd01f797
+role_base_sha: 5dc3d14f96bb1f504f968a85d4421229411b8ea6
+resulting_head: 80a3323 (Red test commit; plan/log evidence commit follows)
+commits: edb257d, 80a3323 — update and mutation-proof schedule skip-day expectations
+gaps: 6.3.9 stale no-record/no-calls expectations; 6.5.21 stale no-record expectation
+breakage_proof: Before edits, both assertions failed against FR-25 at Green HEAD 5dc3d14f96bb1f504f968a85d4421229411b8ea6. Each updated case then neutralized no_model_end in its scratch job copy; the run lost the day record and had an empty watch/export call log.
+tests_run: daily-schedule.test.ts exit 1 (115 passed, 3 known failed); standing-routine.test.ts exit 0 (86 passed); filtered 6.3.9 and 6.5.21 exit 0 (2 passed).
+files_changed: harness/schedule-tests/daily-schedule.test.ts; measure/tracks/bench_evidence_20261207/plan.md; measure/runs/bench_evidence_20261207/red-p2d-fix-5dc3d14.log
+known_failures: daily-schedule cases 6.4.2, 6.4.14 and 6.4.11; no other failures in that file
+handoff: No push. Preserved untracked user paths .opencode/, harness/harness/ and harness/wt.txt.
+MEASURE_AGENT_RESULT
