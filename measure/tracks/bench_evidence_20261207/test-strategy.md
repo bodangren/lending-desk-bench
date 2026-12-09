@@ -997,8 +997,8 @@ All of section 7.4, and:
 - Two-day check (AC-4). Task 2.8 records both revision numbers. Phase
   acceptance runs this read-only command from the repository root. It exits 0
   when the newest two committed revisions differ by 1 and their `published_at`
-  dates are consecutive days. A no-change day records its reason and carries the
-  PM exception `deferred:pm` instead:
+  dates are consecutive days. A no-change day records its reason in
+  `reports/daily/<date>.json` instead:
 
 ```bash
 cd harness && python3 -I -c "import json,subprocess,sys,datetime as d;g=lambda a:subprocess.run(['git']+a,capture_output=True,text=True,check=True).stdout;h=g(['log','--format=%H','-n','2','--','../docs/assets/data/evidence.json']).split();v=[json.loads(g(['show',x+':docs/assets/data/evidence.json'])) for x in h];t=[d.datetime.fromisoformat(x['published_at'].replace('Z','+00:00')).date() for x in v];ok=len(v)==2 and v[0]['revision']==v[1]['revision']+1 and (t[0]-t[1]).days==1;print('revisions=%s dates=%s'%([x['revision'] for x in v],[str(x) for x in t]));sys.exit(0 if ok else 1)"
@@ -1023,6 +1023,35 @@ revision jump each gave exit 1.
 | A9 | `SR-*` read `harness/standing-routine.md`, `README.md` and `cron-daily.sh`, not `measure/tracks/**`; the baseline path stays under `measure/runs/` | a test that breaks when the track moves to `measure/archive/` |
 | A11 | child env built from nothing; G-ENV; G-META-2 under `BENCH_TRACK=change` | a verdict that changes under the hostile values |
 | A13 | the job-copy cases run in a scratch repo; no case writes the live `reports/`, `runs/` or `docs/` | a new entry under the real `reports/` after the suite |
+
+### 7.7 FR-25 skip-day Red rows (plan task 2.22)
+
+`standing-routine.test.ts` holds the FR-25 cases. The job-copy builder of
+section 7.2 runs each case in a scratch repository. The pick stub of the
+FR-24 U1 cases gives the pinned skip. The files
+`harness/schedule-tests/daily-publish-notice.test.ts` and
+`harness/schedule-tests/daily-schedule.test.ts` change for no FR-25 case.
+
+| ID | Case | Falsified by |
+|---|---|---|
+| R-SK-1 | a job copy in list mode with a pick stub that exits 3: the job writes `reports/daily/<date>.json`, the record holds `reason` `no high-use model`, and `run_ids` is `[]` | no day record on a skip day |
+| R-SK-2 | the same job copy: the call log holds the watch and the export, each once, and the export follows the watch | a skipped step; a wrong order |
+| R-SK-3 | the same job copy with an exporter stub that exits 3: the job exits 3, the origin stays unchanged, and the record holds the export reason | a missing reason; a push on exit 3 |
+| R-SK-4 | the same job copy with an exporter stub that writes a revision: the origin moves, the commit holds `docs/assets/data/evidence.json`, and the job exits 0 | an exit 3 after a push; a missing push |
+| R-SK-5 | a job copy outside list mode with a pick stub that exits 3: the record holds `reason` `no eligible model`, and the watch, the export, and the publication run as in R-SK-2 | a list-only rule |
+| R-SK-6 | a job copy with `--dry-run` and a pick stub that exits 3: no day record, no watch, no export, no publication, exit 0 | a dry-run refresh |
+| R-SK-7 | a job copy with `BENCH_DAILY_PUBLISH=0` and a pick stub that exits 3: the record holds the skip reason, no watch, no export, no publication, exit 3 | a publication under the publish-off switch |
+| R-SK-8 | a job copy that holds the lock: no day record, no watch, no export, no publication, exit 3 | a lock stop that refreshes |
+| R-SK-9 | a job copy with `BENCH_DAILY_NOW` at or after `BENCH_DAILY_LAST_START`: no day record, no watch, no export, no publication, exit 0 | a last-start stop that refreshes |
+| R-SK-10 | the FR-24 U1 rows R-U1-2, R-U1-4, R-U1-8, R-U1-10, R-U1-14, R-U1-16, R-U1-20, R-U1-22, R-U1-26 and R-U1-28: the watch and the export run, the publication runs, and the exit code is 0 with the writing exporter stub | a stale U1 expectation |
+
+The premise of the rows follows. The list mode needs
+`pick_min_requests_per_month` set to 1 in the pricing copy. The pick stub
+exits 3 with `model` null. The job date is on or after 2026-12-18, so the
+Go freeze line never prints. The day record path is the seam
+`BENCH_DAILY_DIR`. The lock path is the seam `BENCH_DAILY_LOCK`. The local
+time is the seam `BENCH_DAILY_NOW`. Each case runs in a scratch repository.
+No case writes the live `reports/`, `runs/` or `docs/` (A13).
 
 ## 8. Phase 3 — Part C, the note and closeout (plan tasks 3.1 to 3.4)
 
@@ -1060,7 +1089,7 @@ Phase 3 closeout:
 - G-META-1 and G-META-2 still pass at the final head, with the schedule
   compare at `new_red=0`;
 - `PROJECT_LINT`, `PROJECT_CHECKS` and `PROJECT_TESTS` exit 0 at the final head;
-- task 3.4 stays `[b]` with `deferred:pm`. The plan allows closeout with it open;
+- task 3.4 stays `[b]` with `deferred:orchestrator`. The plan allows closeout with it open;
 - the closeout report carries the "facts changed" list.
 
 Anti-pattern coverage, Phase 3: A3 (the labeled count line), A5 (no "done"

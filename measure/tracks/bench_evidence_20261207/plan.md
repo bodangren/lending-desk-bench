@@ -900,6 +900,7 @@ Phase 1l live export exited 3 at `2d85d8b`. Phase 2c then published revision 10 
   in this sentence. Arms are not repeats. The floor needs `n`
   repeats of one arm. FR-18 itself is written after revision 6
   publishes. Owner: orchestrator.
+  Runs after 2026-12-18.
 
 ## Phase 1h: Part A fix round 2 (review findings at 0a0bcf9)
 
@@ -2154,7 +2155,7 @@ test folders, fixtures, and `measure/`.
   publication, and push. `--dry-run` sets `DRY_RUN`; it plans the four batches
   and skips ingest, watch, export, publication, and push. The orchestrator
   launches both live runs later. Owner role: orchestrator.
-  Run 1 launched 2026-12-08 by the orchestrator through a Build session; run 2 follows on 2026-12-09 UTC.
+  Live attempts so far: 2026-12-08 stopped at last-start 20:00 (launched 20:39 ICT); 2026-12-09 took the pinned skip (eligible=0) before the watch and wrote no day record. Neither is a routine day. The two live days run after Phase 2d passes.
 - [x] 2.9 `86a1f94` Green: Confirm the committed Red tests at the Green HEAD and
   run the Phase 2 gates through `heavy-run.sh`. Owner role: jr-green.
   Standing-routine exits 0 (29 passed). Watch-catalog exits 0 (23 passed).
@@ -2389,6 +2390,74 @@ Finding dispositions:
   resulting_head names the last commit before the log commit.
   Do not push anything.
 
+## Phase 2d: Part B skip-day fix round (FR-25)
+
+FR-25 adds the skip-day rule.
+It fixes the live finding of 2026-12-09.
+The live run of 2026-12-09 exited 3 at `DAILY SKIP no high-use model`.
+The pick held `candidates=7` and `eligible=0`.
+The job left through `no_model_end` before the watch, the export, and the publication.
+The job wrote no `reports/daily/2026-12-09.json` and made no evidence revision.
+The run of 2026-12-08 stopped at the last-start stop.
+Neither day was a routine day.
+The two live days of task 2.8 run after this phase passes.
+The review tasks sit in this phase by the orchestrator decision of 2026-12-09.
+The preamble rule that later-role tasks live in a `b` phase does not apply here.
+
+- [ ] 2.22 Red: Extend `harness/tests/meta/standing-routine.test.ts` with the
+  FR-25 cases. Owner role: mid-red.
+  Generate the cases from the FR-25 table.
+  Loop over each FR-25 table row in the test file.
+  Put the FR-25 row name in each failure message.
+  Take each expected value from the FR-25 table.
+  Cover the pinned skip in list mode and in non-list mode.
+  Cover the export exit 3 path and the push path of the pinned skip.
+  Cover the dry run, the publish-off run, the lock stop, and the last-start stop.
+  Reuse the job-copy builder and the pick stub of the FR-24 U1 cases.
+  Update the FR-24 U1 rows that FR-25 supersedes.
+  Change no other U1 row.
+  Weaken no assertion.
+  Write no production code in this task.
+  Run no model and no network call in each case.
+- [ ] 2.23 Red gate: Run the gate test files through `heavy-run.sh`, one file
+  at a time. Save the logs under `measure/runs/bench_evidence_20261207/`.
+  Record the exit code and the failing case names in this task.
+  Each failing case names a FR-25 table row.
+  Owner role: mid-red.
+- [ ] 2.24 Green: Implement FR-25 in `harness/cron-daily.sh`. Owner role:
+  jr-green.
+  Write the day record on a pinned skip.
+  Set the reason to `no high-use model` in list mode.
+  Set the reason to `no eligible model` in non-list mode.
+  Run the watch, the export, and the publication on a pinned skip.
+  Keep the ingest off the skip path.
+  Exit 0 after a push on a skip day.
+  Keep the lock stop, the memory stop, the not-high-use stop, and the last-start stop unchanged.
+  Change no other exit path.
+  Run the gates on local `main`.
+  Do not push anything.
+- [ ] 2.25 Green gate: Run the Phase 2 gates through `heavy-run.sh`. Save the
+  logs under `measure/runs/bench_evidence_20261207/`. Owner role: jr-green.
+  Run the standing-routine file, the watch-catalog file, and the evidence-file file.
+  Run G-META-1, G-META-2, PROJECT_CHECKS, and PROJECT_LINT.
+  Record the exit codes and the counts in this task.
+- [ ] 2.26 Review A: Check the routine text against FR-9 and FR-25. Owner role:
+  review-a.
+  Check the skip-day rule, the day record, and the exit codes.
+- [ ] 2.27 Review B: Check the budget rules and the dated Go rule of FR-10
+  against FR-25. Owner role: review-b.
+  Check that a skip day starts no batch and reads no budget.
+- [ ] 2.28 Review C: Check that the daily job and the routine text follow
+  FR-25. Owner role: review-c.
+  Check the job paths, the day record, and the publication allowlist.
+- [ ] 2.29 Adversarial: Try to keep the old behavior alive. Owner role:
+  adversarial-testing.
+  Try a skip day that publishes nothing, a skip day that skips the export,
+  and a skip day that writes no record.
+- [ ] 2.30 Phase acceptance: Check Phase 2d against the spec and the plan.
+  Run the three gate commands from the Test commands section. Owner role:
+  phase-acceptance.
+
 ## Phase 2b: Part B reviews and acceptance (Part B, due 2026-12-11)
 
 - [x] 2.21 `20c66df` Closure check. Re-run reviews A, B and C as a closure
@@ -2486,7 +2555,7 @@ Finding dispositions:
 - [b] 3.4 Part C build (duel ratings in the exporter and the `ratings`
   entries). It waits for the expected second card with the duel result
   format; when the card arrives the work moves to its own track.
-  `deferred:orchestrator` with the part-C card task. Owner role:
+  (deferred:orchestrator) waits for 2026-12-20 Part C date. Owner role:
   jr-green.
 
 ## Backlog

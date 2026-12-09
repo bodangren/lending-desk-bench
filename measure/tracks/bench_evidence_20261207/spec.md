@@ -2960,6 +2960,82 @@ The spec fixes each one before its own review.
 - **No model, no network.** The exporter adds no model run.
   The exporter adds no network call under U2.
 
+### FR-25 — Skip-day refresh (the pinned skip of 2026-12-09)
+
+- **Authority.** The orchestrator decision of 2026-12-09 orders this
+  amendment. The PM may reverse it.
+- **Number used.** FR-25 is the next free number after FR-24.
+  FR-18 stays reserved for the tests-repeats requirement.
+- **Finding.** The live run of 2026-12-09 exited 3 at the line
+  `DAILY SKIP no high-use model`. The pick held `candidates=7` and
+  `eligible=0`. The job left through `no_model_end` before the watch, the
+  export, and the publication. The job wrote no
+  `reports/daily/2026-12-09.json` and made no evidence revision. The run of
+  2026-12-08 stopped at the last-start stop. Neither day was a routine day.
+  A week in which every high-use model ran never refreshes the evidence file.
+- **Rule.** A pinned skip day refreshes the evidence file.
+  A pinned skip is a `no_model_end` exit with `MODELS_RAN=0`.
+  A pinned skip happens in list mode and in non-list mode.
+  On a pinned skip day the job:
+  1. writes the day record `reports/daily/<date>.json`,
+  2. runs the catalog watch,
+  3. runs the evidence export,
+  4. runs the publication of the `PUBLISH_ALLOW` paths only, and
+  5. exits 3 when nothing changed, or exits 0 after a push.
+  The day record holds the pick facts of the day.
+  The field `date` holds the day string.
+  The field `run_ids` holds an empty list.
+  The field `reason` holds the skip reason.
+  The watch events go into the day record, as on any other day.
+  The export reason goes into the day record, as on any other day.
+  A skip day starts no model batch.
+  The Go freeze of FR-10 does not apply to a skip day.
+  The 80 percent stop of FR-9 step 5 does not apply to a skip day.
+  The ingest does not run on a skip day.
+  `DRY_RUN` and `BENCH_DAILY_PUBLISH=0` keep their current meaning.
+- **Exit reasons.** The exit 3 carries the reason of the unchanged path.
+  The reason strings stay `evidence: <exporter reason>` and `no docs change`.
+  A push on a skip day exits 0.
+  The skip reason stays in the day record after a push.
+- **Relation to FR-24.** FR-25 changes the FR-24 U1 table rows where the
+  model pick is `no` and the mode is `live` or `list`. The FR-25 table gives
+  the expected values of those rows. The dry rows stay unchanged. The other
+  FR-24 U1 rows stay unchanged. The FR-24 U1 sentence "The `no_model_end`
+  exit stays unchanged with no model pick" holds for the exit code. The work
+  before that exit changes.
+- **Scope.** Only the `no_model_end` path changes.
+  The lock stop (`DAILY SKIP lock held`) does not change.
+  The memory stop (`DAILY SKIP memory: ...`) does not change.
+  The not-high-use stop (`DAILY SKIP not high-use: <model>`) does not change.
+  The last-start stop (`DAILY STOP last-start <time>`) does not change.
+  The max-models stop does not change.
+- The premise of the table follows.
+  A pinned skip is a `no_model_end` exit with `MODELS_RAN=0`.
+  The live mode is the default mode of the job.
+  The publication covers the `PUBLISH_ALLOW` paths only.
+  A change is a new evidence revision.
+  The exit 3 means the day changed nothing.
+  The exit 0 means the job pushed.
+- Each row of the table names one case.
+  Each cell of the table holds one expected value.
+
+  | Case | Day record | Watch | Export | Publication | Exit code |
+  | --- | --- | --- | --- | --- | --- |
+  | Pinned skip, list mode | written; `reason` reads `no high-use model` | runs once | runs once | runs | 3 without a change; 0 after a push |
+  | Pinned skip, non-list mode | written; `reason` reads `no eligible model` | runs once | runs once | runs | 3 without a change; 0 after a push |
+  | Caught-up stop after a model ran | written by the model cycle | ran in the model cycle | ran in the model cycle | ran in the model cycle | 0 |
+  | Last-start stop | none | none | none | none | 0 |
+  | Lock stop | none | none | none | none | 3 |
+  | Dry run | none | none | none | none | 0 |
+  | `BENCH_DAILY_PUBLISH=0` | written; `reason` holds the skip reason | none | none | none | 3 |
+
+- The caught-up stop keeps its current meaning.
+  The last-start stop keeps its current meaning.
+  The lock stop keeps its current meaning.
+  The dry run keeps its current meaning.
+  The publish-off run keeps its current meaning for the watch, the export,
+  the publication, and the push.
+
 ## Functional Requirements — Part C (ratings design note)
 
 ### FR-11 — Design note contents
@@ -2997,7 +3073,8 @@ The spec fixes each one before its own review.
 - AC-4: Two days in a row end with a new revision of the evidence file.
   Each counted day has a content change (a new row, a changed row, or a
   watch event that changes content). A day with no content change records
-  its reason, and the PM grants the exception for that day (`deferred:pm`).
+  its reason in `reports/daily/<date>.json`. A skip day records its reason
+  there too (FR-25).
 - AC-5: The one-page design note exists and names the part C date.
 
 ## Out of Scope
