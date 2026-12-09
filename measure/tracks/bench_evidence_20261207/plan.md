@@ -2622,13 +2622,25 @@ Task 2.8 cannot pass while the defect stays.
   The six PM-owned `docs/` files stayed dirty during every gate run. No
   gate read them as a new red.
 
-- [ ] 2.39 Red: Update the tests that assert six paths to seven. Owner role:
+- [x] 2.39 Red: Update the tests that assert six paths to seven. Owner role:
   mid-red.
-  Update R-DT-5, R-DT-6, ADV-DT-11 and ADV-DT-12.
-  Update the `INGEST_DOC_PATHS` use in `standing-routine.test.ts`.
-  Update R-DT-1 in `evidence-file.test.ts` as needed.
-  The amended rows must fail on the a260e1c code for the right reason.
-  ADV-DT-13 and ADV-DT-14 are the red proof.
+  `827a24a`. The seven-path list is the six ingest outputs plus
+  `docs/assets/data/evidence.json`. `JOB_OUTPUT_PATHS` is the new constant;
+  `INGEST_DOC_PATHS` and `INGEST_OUTPUTS` stay six for the ingest hook.
+  R-DT-5, R-DT-5b, R-DT-6 and the four ADV-DT-11 rows now require seven
+  values and the exact seven-path list. R-DT-1 commits and dirties the
+  seven listed paths. ADV-DT-12 is unchanged (no export call, so no path);
+  ADV-DT-15 stays the control.
+  Evidence at HEAD `8be8e97` (production unchanged):
+  - `tests/meta/evidence-file.test.ts`: exit 0; 158 passed. R-DT-1 passes
+    as the flag guard.
+  - `tests/meta/standing-routine.test.ts`: exit 1; 9 failed | 97 passed
+    (106). Failing: R-DT-5, R-DT-5b, R-DT-6, ADV-DT-11 (normal picked day,
+    FR-25 skip day, list mode picked day, list mode skip day),
+    ADV-DT-13, ADV-DT-14.
+  - R-DT-5, R-DT-5b, R-DT-6 and ADV-DT-11 fail on the six-versus-seven
+    count. ADV-DT-13 and ADV-DT-14 fail because day 2 exits 2 with
+    `dirty tree: the repository has uncommitted changes`.
   Weaken no assertion.
   Write tests only.
 - [ ] 2.40 Red gate: Run the gate test files through `heavy-run.sh`, one file
