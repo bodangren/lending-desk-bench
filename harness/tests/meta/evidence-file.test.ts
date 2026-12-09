@@ -719,6 +719,335 @@ describe("EV-1 to EV-11 file shape and publication", () => {
     });
   });
 
+
+  // ---------- Phase 2e adversarial rows (plan task 2.38) ----------
+  // Each row runs the real exporter in a scratch repository. A refused run
+  // must exit 2 with the dirty-tree message and leave the output folder empty.
+
+  const DIRTY_MSG = "dirty tree: the repository has uncommitted changes";
+
+  function flagArgs(paths: string[]): string[] {
+    return paths.flatMap((rel) => ["--job-output", rel]);
+  }
+
+  function advRun(scratch: Scratch, outName: string, paths: string[] = INGEST_OUTPUTS): RunResult {
+    return runExporter(
+      scratch,
+      ["--clock", String(EXPECTED.clock), "--catalog", catalogArg(), ...flagArgs(paths)],
+      {},
+      outName,
+    );
+  }
+
+  /** The dirty-tree refusal: exit 2, the message, and no file of any name. */
+  function dirtyRefusal(result: RunResult, scratch: Scratch, label: string): void {
+    expect(result.status, `${label}: must exit 2; stdout=${result.stdout} stderr=${result.stderr}`).toBe(2);
+    expect(`${result.stdout}${result.stderr}`, `${label}: must keep the dirty-tree message`).toContain(DIRTY_MSG);
+    expect(readdirSync(scratch.outDir), `${label}: must write nothing, also no temp file`).toEqual([]);
+  }
+
+  /** Commit the six listed paths and `rels`, so a later edit is a tracked change. */
+  function commitPaths(scratch: Scratch, rels: string[]): void {
+    for (const rel of [...INGEST_OUTPUTS, ...rels]) {
+      const full = join(scratch.repo, rel);
+      if (!existsSync(full)) writeText(full, "{}\n");
+      git(scratch.repo, ["add", "--", rel]);
+    }
+    git(scratch.repo, ["commit", "-qm", "seed adversarial paths"]);
+  }
+
+  // ADV-DT-1 falsified by: a prefix match, a suffix match, a case fold, a
+  // normalized comparison, or a tree value in the flag list.
+  it("ADV-DT-1 a partial or normalized flag value allows nothing", async () => {
+    await check("ADV-DT-1 partial path values are refused", () => {
+      const scratch = makeScratch();
+      commitIngestOutputs(scratch);
+      touchTracked(scratch, "docs/index.html");
+      const control = advRun(scratch, "evidence-advdt1-control.json");
+      expect(control.status, `ADV-DT-1 control: the exact value must pass; stdout=${control.stdout} stderr=${control.stderr}`).toBe(0);
+      const variants = [
+        "docs/index", "docs/index.htm", "docs/index.htmlx", "index.html",
+        "Docs/index.html", "docs/INDEX.HTML", "docs/index.html/", "./docs/index.html", "docs/./index.html",
+        "docs//index.html", "docs/index.html ", " docs/index.html", "docs", "docs/", "", "*", "docs/*",
+      ];
+      const failures: string[] = [];
+      // The control run left its file; a refused run must add no file to the folder.
+      const before = readdirSync(scratch.outDir).sort().join("\n");
+      variants.forEach((variant, at) => {
+        const paths = INGEST_OUTPUTS.map((rel) => (rel === "docs/index.html" ? variant : rel));
+        const result = advRun(scratch, `evidence-advdt1-${at}.json`, paths);
+        const message = `${result.stdout}${result.stderr}`;
+        if (result.status !== 2 || !message.includes(DIRTY_MSG) || readdirSync(scratch.outDir).sort().join("\n") !== before) {
+          failures.push(`${JSON.stringify(variant)}: exit ${result.status}, message ${JSON.stringify(message)}`);
+        }
+      });
+      expect(failures, "ADV-DT-1: each partial value must give exit 2 with the dirty-tree message and no file").toEqual([]);
+      // Positive control after the loop: the tree is still dirty and the exact value still passes.
+      const again = advRun(scratch, "evidence-advdt1-again.json");
+      expect(again.status, "ADV-DT-1: the exact value must pass after the refused runs").toBe(0);
+    });
+  });
+
+  // ADV-DT-2 falsified by: a rename check that reads one path only, or a
+  // parser that drops the rename record.
+  it("ADV-DT-2 a deleted listed path is allowed; a rename across the list is refused", async () => {
+    await check("ADV-DT-2 deleted and staged-deleted listed paths are allowed", () => {
+      const scratch = makeScratch();
+      const head = commitIngestOutputs(scratch);
+      rmSync(join(scratch.repo, "docs/index.html"));
+      git(scratch.repo, ["rm", "-q", "--cached", "docs/assets/data/tracks.json"]);
+      const result = runExporter(
+        scratch,
+        ["--clock", String(EXPECTED.clock), "--bench-commit", head, "--catalog", catalogArg(), ...flagArgs(INGEST_OUTPUTS)],
+        {},
+        "evidence-advdt2-deleted.json",
+      );
+      // The exact-path rule (FR-26) ignores each tracked change at a listed path.
+      expect(result.status, `ADV-DT-2 deleted listed paths must pass; stdout=${result.stdout} stderr=${result.stderr}`).toBe(0);
+      expect(existsSync(result.out), "ADV-DT-2 must write the file").toBe(true);
+    });
+    await check("ADV-DT-2 a staged rename from a listed path to an unlisted path is refused", () => {
+      const scratch = makeScratch();
+      commitIngestOutputs(scratch);
+      git(scratch.repo, ["mv", "docs/index.html", "docs/elsewhere.html"]);
+      dirtyRefusal(advRun(scratch, "evidence-advdt2-rename-out.json"), scratch, "ADV-DT-2 rename out");
+    });
+    await check("ADV-DT-2 a staged rename from an unlisted path onto a listed path is refused", () => {
+      const scratch = makeScratch();
+      commitPaths(scratch, ["docs/other.html"]);
+      // HEAD loses the listed name, so git reports one rename record with an
+      // unlisted source path and a listed target path.
+      git(scratch.repo, ["rm", "-q", "docs/index.html"]);
+      git(scratch.repo, ["commit", "-qm", "drop the listed name"]);
+      git(scratch.repo, ["mv", "docs/other.html", "docs/index.html"]);
+      const status = git(scratch.repo, ["status", "--porcelain"]);
+      expect(status, "ADV-DT-2: the fixture must hold one rename record").toMatch(/^R  docs\/other\.html -> docs\/index\.html$/);
+      dirtyRefusal(advRun(scratch, "evidence-advdt2-rename-in.json"), scratch, "ADV-DT-2 rename in");
+    });
+  });
+
+  // ADV-DT-3 falsified by: a check that reads only one of the two status
+  // columns, or only one change kind.
+  it("ADV-DT-3 staged and unstaged mixes are decided by path", async () => {
+    await check("ADV-DT-3 status mixes", () => {
+      const listed = "docs/index.html";
+      const unlisted = "docs/assets/data/review.json";
+      const rows: { name: string; setup: (scratch: Scratch) => void; exit: 0 | 2 }[] = [
+        { name: "control: one listed path modified", setup: (s) => touchTracked(s, listed), exit: 0 },
+        { name: "listed path staged then modified again", setup: (s) => { touchTracked(s, listed); git(s.repo, ["add", "--", listed]); touchTracked(s, listed); }, exit: 0 },
+        { name: "unlisted path staged then modified again", setup: (s) => { touchTracked(s, unlisted); git(s.repo, ["add", "--", unlisted]); touchTracked(s, unlisted); }, exit: 2 },
+        { name: "listed staged plus unlisted unstaged", setup: (s) => { touchTracked(s, listed); git(s.repo, ["add", "--", listed]); touchTracked(s, unlisted); }, exit: 2 },
+        { name: "unlisted staged plus listed unstaged", setup: (s) => { touchTracked(s, unlisted); git(s.repo, ["add", "--", unlisted]); touchTracked(s, listed); }, exit: 2 },
+        { name: "staged new file in an unlisted path", setup: (s) => { writeText(join(s.repo, "docs/new.json"), "{}\n"); git(s.repo, ["add", "--", "docs/new.json"]); }, exit: 2 },
+        { name: "staged deletion of an unlisted path", setup: (s) => git(s.repo, ["rm", "-q", "--", unlisted]), exit: 2 },
+        { name: "unstaged deletion of an unlisted path", setup: (s) => rmSync(join(s.repo, unlisted)), exit: 2 },
+        { name: "intent-to-add file in an unlisted path", setup: (s) => { writeText(join(s.repo, "docs/new.json"), "{}\n"); git(s.repo, ["add", "-N", "--", "docs/new.json"]); }, exit: 2 },
+        { name: "all six paths modified and staged", setup: (s) => { for (const rel of INGEST_OUTPUTS) touchTracked(s, rel); git(s.repo, ["add", "--", ...INGEST_OUTPUTS]); }, exit: 0 },
+        { name: "listed path replaced by a symlink", setup: (s) => { rmSync(join(s.repo, listed)); symlinkSync("assets/data/benchmark.json", join(s.repo, listed)); }, exit: 0 },
+        { name: "unlisted path replaced by a symlink", setup: (s) => { rmSync(join(s.repo, unlisted)); symlinkSync("benchmark.json", join(s.repo, unlisted)); }, exit: 2 },
+      ];
+      const failures: string[] = [];
+      rows.forEach((row, at) => {
+        const scratch = makeScratch();
+        try {
+          commitIngestOutputs(scratch);
+          row.setup(scratch);
+          const result = advRun(scratch, `evidence-advdt3-${at}.json`);
+          const message = `${result.stdout}${result.stderr}`;
+          const files = result.status === 0
+            ? existsSync(result.out)
+            : readdirSync(scratch.outDir).length === 0 && message.includes(DIRTY_MSG);
+          if (result.status !== row.exit || !files) {
+            failures.push(`${row.name}: exit ${result.status}, expected ${row.exit}; ${JSON.stringify(message)}`);
+          }
+        } finally {
+          rmSync(scratch.root, { recursive: true, force: true });
+        }
+      });
+      expect(failures, "ADV-DT-3: each mix must follow its path").toEqual([]);
+    });
+  });
+
+  // ADV-DT-4 falsified by: a list that lets a sibling tree pass, or a check
+  // that forgets the exporter's own output file.
+  it("ADV-DT-4 one unlisted tracked path beside six listed paths gives exit 2", async () => {
+    await check("ADV-DT-4 unlisted trees are refused", () => {
+      const unlistedPaths = [
+        "harness/notes.json", "measure/notes.json", "reports/notes.json", "docs/models/x.html",
+        "docs/assets/data/evidence.json", "docs/assets/data/review.json", "README.md", ".gitignore",
+      ];
+      const failures: string[] = [];
+      unlistedPaths.forEach((rel, at) => {
+        const scratch = makeScratch();
+        try {
+          commitPaths(scratch, [rel]);
+          for (const output of INGEST_OUTPUTS) touchTracked(scratch, output);
+          touchTracked(scratch, rel);
+          const result = advRun(scratch, `evidence-advdt4-${at}.json`);
+          const message = `${result.stdout}${result.stderr}`;
+          if (result.status !== 2 || !message.includes(DIRTY_MSG) || readdirSync(scratch.outDir).length !== 0) {
+            failures.push(`${rel}: exit ${result.status}; ${JSON.stringify(message)}`);
+          }
+          // Positive control: restore the one unlisted path, keep the six listed paths dirty.
+          git(scratch.repo, ["checkout", "--", rel]);
+          const control = advRun(scratch, `evidence-advdt4-control-${at}.json`);
+          if (control.status !== 0) failures.push(`${rel}: control after restore exited ${control.status}`);
+        } finally {
+          rmSync(scratch.root, { recursive: true, force: true });
+        }
+      });
+      expect(failures, "ADV-DT-4: each unlisted tracked path must give exit 2, and its restore must give exit 0").toEqual([]);
+    });
+  });
+
+  // ADV-DT-5 falsified by: an empty value that allows every path, a repeated
+  // flag that drops the earlier values, or a missing value that passes.
+  it("ADV-DT-5 an empty value allows nothing and a repeated flag keeps every value", async () => {
+    await check("ADV-DT-5 empty and repeated values", () => {
+      const scratch = makeScratch();
+      commitIngestOutputs(scratch);
+      touchTracked(scratch, "docs/index.html");
+      dirtyRefusal(advRun(scratch, "evidence-advdt5-empty.json", [""]), scratch, "ADV-DT-5 empty value");
+      dirtyRefusal(advRun(scratch, "evidence-advdt5-tree.json", ["docs"]), scratch, "ADV-DT-5 tree value");
+      dirtyRefusal(advRun(scratch, "evidence-advdt5-space.json", [" "]), scratch, "ADV-DT-5 blank value");
+      const repeated = advRun(scratch, "evidence-advdt5-repeated.json", [...INGEST_OUTPUTS, ...INGEST_OUTPUTS]);
+      expect(repeated.status, `ADV-DT-5 repeated flag must pass; stdout=${repeated.stdout} stderr=${repeated.stderr}`).toBe(0);
+      const withEmpty = advRun(scratch, "evidence-advdt5-with-empty.json", [...INGEST_OUTPUTS, ""]);
+      expect(withEmpty.status, `ADV-DT-5 an empty value beside the six must pass; stdout=${withEmpty.stdout} stderr=${withEmpty.stderr}`).toBe(0);
+      for (const name of readdirSync(scratch.outDir)) rmSync(join(scratch.outDir, name));
+      const missing = runExporter(
+        scratch,
+        ["--clock", String(EXPECTED.clock), "--catalog", catalogArg(), ...flagArgs(INGEST_OUTPUTS), "--job-output"],
+        {},
+        "evidence-advdt5-missing.json",
+      );
+      expect(missing.status, `ADV-DT-5 a flag without a value must exit 2; stdout=${missing.stdout} stderr=${missing.stderr}`).toBe(2);
+      expect(readdirSync(scratch.outDir), "ADV-DT-5 a flag without a value must write nothing").toEqual([]);
+    });
+  });
+
+  // ADV-DT-6 falsified by: an absolute value or a parent-directory value that
+  // reaches the allowed set.
+  it("ADV-DT-6 an absolute value and a parent-directory value exit 2 with no file", async () => {
+    await check("ADV-DT-6 unsafe values are refused before the export", () => {
+      const scratch = makeScratch();
+      commitIngestOutputs(scratch);
+      touchTracked(scratch, "docs/index.html");
+      const values = [join(scratch.repo, "docs/index.html"), "/docs/index.html", "docs/../docs/index.html", "../docs/index.html", "docs/..", ".."];
+      // The value check is independent of the tree: each unsafe value is the only value.
+      for (const value of values) {
+        const cleanTree = advRun(scratch, "evidence-advdt6-clean.json", [value]);
+        expect(cleanTree.status, `ADV-DT-6 ${value} on a clean tree: must exit 2; stdout=${cleanTree.stdout} stderr=${cleanTree.stderr}`).toBe(2);
+        expect(cleanTree.stderr, `ADV-DT-6 ${value} on a clean tree: the message must name the flag`).toContain("--job-output");
+        expect(readdirSync(scratch.outDir), `ADV-DT-6 ${value} on a clean tree: must write nothing`).toEqual([]);
+      }
+      touchTracked(scratch, "docs/index.html");
+      for (const value of values) {
+        const result = advRun(scratch, "evidence-advdt6-dirty.json", [value]);
+        expect(result.status, `ADV-DT-6 ${value} on a dirty tree: must exit 2; stdout=${result.stdout} stderr=${result.stderr}`).toBe(2);
+        expect(readdirSync(scratch.outDir), `ADV-DT-6 ${value} on a dirty tree: must write nothing`).toEqual([]);
+      }
+      const control = advRun(scratch, "evidence-advdt6-control.json");
+      expect(control.status, "ADV-DT-6 control: the safe values must pass on the same tree").toBe(0);
+    });
+  });
+
+  // ADV-DT-7 falsified by: a quoted-path parser, a split on " -> ", or a
+  // byte decoder that changes a name.
+  it("ADV-DT-7 a dirty path with a space, a quote, or a non-ASCII byte is decided by its exact name", async () => {
+    await check("ADV-DT-7 odd path names", () => {
+      const names = [
+        "docs/a b.json", "docs/a\"b.json", "docs/é.json", "docs/a\tb.json", "docs/a\nb.json",
+        "docs/a -> b.json", "docs/a\\b.json", " docs/lead.json", "docs/\\u00e9.json", "docs/?.json",
+      ];
+      const failures: string[] = [];
+      names.forEach((rel, at) => {
+        const scratch = makeScratch();
+        try {
+          commitPaths(scratch, [rel]);
+          touchTracked(scratch, rel);
+          touchTracked(scratch, "docs/index.html");
+          const refused = advRun(scratch, `evidence-advdt7-refused-${at}.json`);
+          const refusedMessage = `${refused.stdout}${refused.stderr}`;
+          if (refused.status !== 2 || !refusedMessage.includes(DIRTY_MSG) || readdirSync(scratch.outDir).length !== 0) {
+            failures.push(`${JSON.stringify(rel)} unlisted: exit ${refused.status}; ${JSON.stringify(refusedMessage)}`);
+          }
+          const listed = advRun(scratch, `evidence-advdt7-listed-${at}.json`, [...INGEST_OUTPUTS, rel]);
+          if (listed.status !== 0 || !existsSync(listed.out)) {
+            failures.push(`${JSON.stringify(rel)} listed: exit ${listed.status}; ${JSON.stringify(`${listed.stdout}${listed.stderr}`)}`);
+          }
+        } finally {
+          rmSync(scratch.root, { recursive: true, force: true });
+        }
+      });
+      expect(failures, "ADV-DT-7: each odd name must be refused when unlisted and accepted when listed").toEqual([]);
+    });
+  });
+
+  // ADV-DT-8 falsified by: a default allow that makes the flag optional.
+  it("ADV-DT-8 no flag keeps exit 2 on the six-file log state", async () => {
+    await check("ADV-DT-8 no flag on the log state", () => {
+      const scratch = makeScratch();
+      commitIngestOutputs(scratch);
+      for (const output of INGEST_OUTPUTS) touchTracked(scratch, output);
+      const result = runExporter(scratch, ["--clock", String(EXPECTED.clock), "--catalog", catalogArg()], {}, "evidence-advdt8.json");
+      dirtyRefusal(result, scratch, "ADV-DT-8 no flag");
+      const withFlag = advRun(scratch, "evidence-advdt8-flag.json");
+      expect(withFlag.status, "ADV-DT-8 control: the same tree with the flag must pass").toBe(0);
+    });
+  });
+
+  // ADV-DT-9 falsified by: a parser that stops or crashes on an unmerged
+  // record, or that hides an unmerged unlisted path.
+  it("ADV-DT-9 an unmerged unlisted path gives exit 2; an unmerged listed path follows the exact-path rule", async () => {
+    const conflict = (scratch: Scratch, rel: string): void => {
+      writeText(join(scratch.repo, rel), "base\n");
+      git(scratch.repo, ["add", "--", rel]);
+      git(scratch.repo, ["commit", "-qm", "conflict base"]);
+      const base = git(scratch.repo, ["rev-parse", "HEAD"]);
+      git(scratch.repo, ["checkout", "-q", "-b", "side", base]);
+      writeText(join(scratch.repo, rel), "side\n");
+      git(scratch.repo, ["commit", "-qam", "side edit"]);
+      git(scratch.repo, ["checkout", "-q", "-"]);
+      writeText(join(scratch.repo, rel), "main\n");
+      git(scratch.repo, ["commit", "-qam", "main edit"]);
+      const merge = spawnSync("git", ["merge", "side"], { cwd: scratch.repo, env: scratchGitEnv(scratch.repo), encoding: "utf8" });
+      if (merge.status === 0) throw new Error(`ADV-DT-9: the merge of ${rel} must conflict`);
+      const status = git(scratch.repo, ["status", "--porcelain", "--", rel]);
+      if (!status.startsWith("UU")) throw new Error(`ADV-DT-9: ${rel} must be unmerged; status ${JSON.stringify(status)}`);
+    };
+    await check("ADV-DT-9 unmerged unlisted path is refused", () => {
+      const scratch = makeScratch();
+      commitIngestOutputs(scratch);
+      conflict(scratch, "docs/other.html");
+      dirtyRefusal(advRun(scratch, "evidence-advdt9-unlisted.json"), scratch, "ADV-DT-9 unmerged unlisted");
+    });
+    await check("ADV-DT-9 unmerged listed path does not break the status read", () => {
+      const scratch = makeScratch();
+      commitIngestOutputs(scratch);
+      conflict(scratch, "docs/index.html");
+      const result = advRun(scratch, "evidence-advdt9-listed.json");
+      expect(`${result.stdout}${result.stderr}`, "ADV-DT-9: the status read must not fail").not.toContain("git status failed");
+      // FR-26 ignores a tracked change when its path is exactly one of the given paths.
+      expect(result.status, `ADV-DT-9 unmerged listed path must pass; stdout=${result.stdout} stderr=${result.stderr}`).toBe(0);
+    });
+  });
+
+  // ADV-DT-10 pins the exporter half of the two-day state: the exporter's own
+  // output file is not a listed path, so a modified evidence.json gives exit 2.
+  it("ADV-DT-10 a modified evidence.json beside six listed paths gives exit 2", async () => {
+    await check("ADV-DT-10 modified evidence.json is refused", () => {
+      const scratch = makeScratch();
+      commitPaths(scratch, ["docs/assets/data/evidence.json"]);
+      for (const output of INGEST_OUTPUTS) touchTracked(scratch, output);
+      writeText(join(scratch.repo, "docs/assets/data/evidence.json"), "{\"revision\": 2}\n");
+      dirtyRefusal(advRun(scratch, "evidence-advdt10.json"), scratch, "ADV-DT-10 modified evidence.json");
+      git(scratch.repo, ["checkout", "--", "docs/assets/data/evidence.json"]);
+      const control = advRun(scratch, "evidence-advdt10-control.json");
+      expect(control.status, "ADV-DT-10 control: the tree with evidence.json clean must pass").toBe(0);
+    });
+  });
+
   // EV-7 falsified by: a constant hash, one hash over the whole file, or an unstable hash.
   it("EV-7 suites hold six ids with 64-hex hashes; one score edit changes one hash", async () => {
     await check("EV-7 suite hashes", () => {

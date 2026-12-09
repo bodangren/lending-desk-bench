@@ -11,6 +11,7 @@ import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import {
   copyFileSync,
+  cpSync,
   existsSync,
   mkdirSync,
   mkdtempSync,
@@ -1407,6 +1408,225 @@ describe("FR-26 job-output rows", () => {
         rmSync(f.root, { recursive: true, force: true });
       }
     });
+  });
+});
+
+
+// ---------- Phase 2e adversarial job rows (plan task 2.38) ----------
+
+const EVIDENCE_FIX = resolve(HARNESS, "tests/meta/fixtures/evidence");
+
+/** Exporter stub that logs its whole argv, then exits 3 with no write. */
+function argvLoggingExporter(log: string): string {
+  return `#!/usr/bin/env python3
+import json, sys
+with open(${JSON.stringify(log)}, "a", encoding="utf-8") as handle:
+    handle.write(json.dumps(sys.argv[1:]) + "\\n")
+print("no content change: SR_STUB_NO_CHANGE")
+sys.exit(3)
+`;
+}
+
+/** Run one job day whose exporter logs its whole argv. */
+function runArgvDay(f: Fixture, opts: { picked: boolean; listMode?: boolean; publishOff?: boolean } = { picked: true }): { r: JobResult; argv: string[][] } {
+  const { pick, batchLog } = fr24Setup(f, 10, 10);
+  const argvLog = join(f.root, "advdt-export-argv.txt");
+  writeFileSync(argvLog, "");
+  if (opts.listMode) {
+    const pricing = readJson(f.pricing);
+    pricing.pick_min_requests_per_month = 1;
+    writeFileSync(f.pricing, `${JSON.stringify(pricing)}\n`);
+  }
+  ingestRewriteStub(join(f.repo, "harness/model-guide/ingest.sh"), join(f.root, "advdt-ingest-log.txt"), f.repo);
+  script(join(f.repo, "harness/export-evidence.py"), argvLoggingExporter(argvLog));
+  seedIngestOutputs(f);
+  const env: Record<string, string> = { ...fr24Env(f, pick, batchLog, "2026-12-19", opts.picked) };
+  if (opts.publishOff) env.BENCH_DAILY_PUBLISH = "0";
+  const r = runJob(f, "write", { env });
+  const argv = logLines(argvLog).map((line) => JSON.parse(line) as string[]);
+  return { r, argv };
+}
+
+/** The --job-output values of one exporter argv. */
+function jobOutputValues(argv: string[]): string[] {
+  const values: string[] = [];
+  argv.forEach((arg, at) => {
+    if (arg === "--job-output") values.push(argv[at + 1] ?? "");
+  });
+  return values;
+}
+
+/** Replace the exporter stub with the real exporter and its fixture inputs. */
+function installRealExporter(f: Fixture): void {
+  copyFileSync(join(HARNESS, "export-evidence.py"), join(f.repo, "harness/export-evidence.py"));
+  copyFileSync(join(HARNESS, "model-guide/real-work.ts"), join(f.repo, "harness/model-guide/real-work.ts"));
+  copyFileSync(join(HARNESS, "revisions.ts"), join(f.repo, "harness/revisions.ts"));
+  cpSync(join(EVIDENCE_FIX, "runs"), join(f.repo, "runs"), { recursive: true });
+  const inputs: Record<string, string> = {
+    "docs/assets/data/benchmark.json": "benchmark.json",
+    "docs/assets/data/tracks.json": "tracks.json",
+    "docs/assets/data/review.json": "review.json",
+    "docs/assets/data/real-work.json": "real-work.json",
+    "harness/model-guide/routes.json": "model-guide-routes.json",
+  };
+  for (const [rel, name] of Object.entries(inputs)) copyFileSync(join(EVIDENCE_FIX, name), join(f.repo, rel));
+  mkdirSync(join(f.home, ".config/ra-quota"), { recursive: true });
+  copyFileSync(join(EVIDENCE_FIX, "routes.json"), join(f.home, ".config/ra-quota/routes.json"));
+}
+
+/**
+ * Ingest hook for the real-exporter days: it rewrites the six tracked docs
+ * paths and changes one benchmark score, so the evidence content changes.
+ */
+function ingestRealRewriteStub(log: string, repo: string): void {
+  script(join(repo, "harness/model-guide/ingest.sh"), `#!/usr/bin/env bash
+set -euo pipefail
+printf 'ingest\\n' >> ${JSON.stringify(log)}
+python3 - ${JSON.stringify(repo)} <<'PY'
+import json, os, sys
+repo = sys.argv[1]
+path = os.path.join(repo, "docs/assets/data/benchmark.json")
+with open(path, encoding="utf-8") as handle:
+    doc = json.load(handle)
+doc["models"][0]["score"]["total"] = 91
+with open(path, "w", encoding="utf-8") as handle:
+    json.dump(doc, handle, indent=2)
+for rel in ["docs/assets/data/bugfix.json", "docs/assets/data/model-guide.json",
+            "docs/assets/data/tracks.json", "docs/assets/data/real-work.json"]:
+    full = os.path.join(repo, rel)
+    text = "{}"
+    if os.path.exists(full):
+        with open(full, encoding="utf-8") as handle:
+            text = handle.read()
+    with open(full, "w", encoding="utf-8") as handle:
+        handle.write(text.rstrip("\\n") + "\\n\\n")
+with open(os.path.join(repo, "docs/index.html"), "a", encoding="utf-8") as handle:
+    handle.write("<!-- ingest -->\\n")
+PY
+`);
+}
+
+/**
+ * Seed a job copy for the real exporter. The tracked evidence.json is the
+ * real revision 1 export. With `localCommit`, local main holds one commit
+ * that origin/main lacks, as the live checkout holds unpublished commits.
+ */
+function seedRealEvidenceRepo(f: Fixture, localCommit: boolean): void {
+  installRealExporter(f);
+  ingestRealRewriteStub(join(f.root, "advdt-ingest-log.txt"), f.repo);
+  // The live tree tracks two more ingest outputs than the evidence fixtures hold.
+  for (const rel of ["docs/assets/data/bugfix.json", "docs/assets/data/model-guide.json"]) {
+    if (!existsSync(join(f.repo, rel))) writeFileSync(join(f.repo, rel), "{}\n");
+  }
+  git(["add", "-A"], f.repo, f.home);
+  git(["commit", "-qm", "seed real evidence inputs"], f.repo, f.home);
+  const first = spawnSync("python3", ["harness/export-evidence.py", "--out", "docs/assets/data/evidence.json"], {
+    cwd: f.repo, encoding: "utf8",
+    env: { PATH: `${dirname(process.execPath)}:/usr/bin:/bin`, HOME: f.home, LANG: "C.UTF-8" },
+  });
+  if (first.status !== 0) throw new Error(`ADV-DT seed: the first real export must exit 0; ${first.stdout}${first.stderr}`);
+  git(["add", "-A"], f.repo, f.home);
+  git(["commit", "-qm", "seed evidence revision 1"], f.repo, f.home);
+  if (localCommit) {
+    writeFileSync(join(f.repo, "local-notes.txt"), "unpublished local work\n");
+    git(["add", "local-notes.txt"], f.repo, f.home);
+    git(["commit", "-qm", "local commit ahead of origin"], f.repo, f.home);
+  }
+  git(["push", "-q", "origin", "main"], f.repo, f.home);
+}
+
+/** Run one picked day with the real exporter at `date`. */
+function runRealEvidenceDay(f: Fixture, pick: string, batchLog: string, date: string): JobResult {
+  return runJob(f, "write", { env: fr24Env(f, pick, batchLog, date, true) });
+}
+
+/** Tracked changes of the job copy; untracked paths are left out. */
+function trackedChanges(f: Fixture): string[] {
+  return git(["status", "--porcelain"], f.repo, f.home).split("\n").filter((line) => line !== "" && !line.startsWith("??"));
+}
+
+describe("Phase 2e adversarial job rows", () => {
+  for (const row of [
+    { name: "normal picked day", picked: true, listMode: false },
+    { name: "FR-25 skip day", picked: false, listMode: false },
+    { name: "list mode picked day", picked: true, listMode: true },
+    { name: "list mode skip day", picked: false, listMode: true },
+  ]) {
+    jobCase(`ADV-DT-11 the job passes the six paths and no other value: ${row.name}`, (f) => {
+      const { r, argv } = runArgvDay(f, row);
+      expect(argv.length, `ADV-DT-11 ${row.name}: the exporter must run once\n${r.stdout}\n${r.stderr}`).toBe(1);
+      const args = argv[0] ?? [];
+      const flags: string[] = [];
+      for (let at = 0; at < args.length; at += 2) {
+        flags.push(args[at] ?? "");
+        expect(args[at + 1], `ADV-DT-11 ${row.name}: ${args[at]} must hold a value`).toBeDefined();
+      }
+      // Every argument is a flag and a value. The flag set holds --out, --catalog, and --job-output only.
+      expect([...new Set(flags)].sort(), `ADV-DT-11 ${row.name}: the flag set must add only --job-output`).toEqual(["--catalog", "--job-output", "--out"]);
+      const values = jobOutputValues(args);
+      expect(values.length, `ADV-DT-11 ${row.name}: six --job-output values, one for each path`).toBe(INGEST_DOC_PATHS.length);
+      expect([...values].sort(), `ADV-DT-11 ${row.name}: the list must equal the six ingest outputs`).toEqual([...INGEST_DOC_PATHS].sort());
+      expect(new Set(values).size, `ADV-DT-11 ${row.name}: no duplicate value`).toBe(values.length);
+      for (const value of values) {
+        expect(value.endsWith("/"), `ADV-DT-11 ${row.name}: ${value} must name a file`).toBe(false);
+        expect(value.startsWith("/"), `ADV-DT-11 ${row.name}: ${value} must be repo-relative`).toBe(false);
+      }
+      expect([0, 3].includes(r.status as number), `ADV-DT-11 ${row.name}: the job must exit 0 or 3; got ${r.status}\n${r.stdout}\n${r.stderr}`).toBe(true);
+    });
+  }
+
+  jobCase("ADV-DT-12 a publish-off run and a dry run pass no export call, so no extra path", (f) => {
+    const off = runArgvDay(f, { picked: true, publishOff: true });
+    expect(off.argv, `ADV-DT-12 publish-off: the exporter must not run\n${off.r.stdout}\n${off.r.stderr}`).toEqual([]);
+    const { pick, batchLog } = fr24Setup(f, 10, 10);
+    const r = runJob(f, "write", { args: ["--dry-run"], env: fr24Env(f, pick, batchLog, "2026-12-19", true) });
+    expect(r.status, `ADV-DT-12 dry run: exit code\n${r.stdout}\n${r.stderr}`).toBe(0);
+    expect(`${r.stdout}${r.stderr}`, "ADV-DT-12 dry run: no export call").not.toContain("no content change: SR_STUB_NO_CHANGE");
+  });
+
+  // The real exporter runs in the job copy on two successive days. Day 1
+  // publishes a new evidence revision. Day 2 must export again (FR-26: the
+  // routine must export on two successive days).
+  jobCase("ADV-DT-13 two successive days export when local main equals origin/main", (f) => {
+    seedRealEvidenceRepo(f, false);
+    const { pick, batchLog } = fr24Setup(f, 10, 10);
+    const day1 = runRealEvidenceDay(f, pick, batchLog, "2026-12-19");
+    expect(day1.status, `ADV-DT-13 day 1 must exit 0; got ${day1.status}\n${day1.stdout}\n${day1.stderr}`).toBe(0);
+    const afterDay1 = trackedChanges(f);
+    const day2 = runRealEvidenceDay(f, pick, batchLog, "2026-12-20");
+    expect([0, 3].includes(day2.status as number),
+      `ADV-DT-13 day 2 must exit 0 or 3 with the real exporter; got ${day2.status}\ntracked changes after day 1:\n${afterDay1.join("\n")}\nday 2 output:\n${day2.stdout}\n${day2.stderr}`)
+      .toBe(true);
+  });
+
+  // This row is the live state of 2026-12-10: local main holds unpublished
+  // commits, so the post-push fast-forward cannot run.
+  jobCase("ADV-DT-14 two successive days export when local main holds an unpublished commit", (f) => {
+    seedRealEvidenceRepo(f, true);
+    const { pick, batchLog } = fr24Setup(f, 10, 10);
+    const day1 = runRealEvidenceDay(f, pick, batchLog, "2026-12-19");
+    expect(day1.status, `ADV-DT-14 day 1 must exit 0; got ${day1.status}\n${day1.stdout}\n${day1.stderr}`).toBe(0);
+    const afterDay1 = trackedChanges(f);
+    const day2 = runRealEvidenceDay(f, pick, batchLog, "2026-12-20");
+    expect([0, 3].includes(day2.status as number),
+      `ADV-DT-14 day 2 must exit 0 or 3 with the real exporter; got ${day2.status}\ntracked changes after day 1:\n${afterDay1.join("\n")}\nday 2 output:\n${day2.stdout}\n${day2.stderr}`)
+      .toBe(true);
+  });
+
+  // Control for ADV-DT-13 and ADV-DT-14: when only the exporter's own output
+  // file is restored after day 1, the six ingest outputs alone do not block
+  // the day-2 export.
+  jobCase("ADV-DT-15 with evidence.json restored after day 1, day 2 exports through the six listed paths", (f) => {
+    seedRealEvidenceRepo(f, false);
+    const { pick, batchLog } = fr24Setup(f, 10, 10);
+    const day1 = runRealEvidenceDay(f, pick, batchLog, "2026-12-19");
+    expect(day1.status, `ADV-DT-15 day 1 must exit 0; got ${day1.status}\n${day1.stdout}\n${day1.stderr}`).toBe(0);
+    git(["checkout", "--", "docs/assets/data/evidence.json"], f.repo, f.home);
+    const remaining = trackedChanges(f);
+    expect(remaining.length, `ADV-DT-15: the six ingest outputs must stay modified; got ${JSON.stringify(remaining)}`).toBeGreaterThan(0);
+    expect(remaining.some((line) => line.includes("docs/assets/data/evidence.json")), "ADV-DT-15: evidence.json must be clean").toBe(false);
+    const day2 = runRealEvidenceDay(f, pick, batchLog, "2026-12-20");
+    expect([0, 3].includes(day2.status as number), `ADV-DT-15 day 2 must exit 0 or 3; got ${day2.status}\n${day2.stdout}\n${day2.stderr}`).toBe(true);
   });
 });
 
