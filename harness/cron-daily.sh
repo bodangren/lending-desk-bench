@@ -8,7 +8,9 @@
 # Do not install these units in this track.
 # The timer runs every night at 01:00 local time. Each day is a UTC date.
 # The job commits only docs/ and pushes main as a fast-forward (D16). A guard
-# stop with zero runs still publishes the site data (D15).
+# stop with zero runs still publishes the site data (D15). A pinned skip day
+# still writes the day record and runs the watch, the export, and the
+# publication; it exits 3, or 0 after a push (FR-25).
 # Exit codes of a live run (D19): 0 for a full day with a passed push, 3 for a
 # skip, and 1, 2, 130, or 143 for a failure. A live run sends one line to the
 # PM at the end of the EXIT path (D17). A dry run sends nothing.
@@ -83,6 +85,8 @@ DUE=0
 LOCAL_DATE=""
 EXCLUDED=""
 MODELS_RAN=0
+# FR-25: 1 on a pinned skip day; the job then refreshes the evidence file.
+SKIP_DAY=0
 NOTICE_SENT=0
 # The ingest runs at most once per live job, before the first publish commit.
 INGEST_DONE=0
@@ -592,24 +596,62 @@ after_model() {
   fi
 }
 
-# No new list model is left. The first cycle is the pinned skip; a later cycle
-# is the D27 caught-up stop. The Phase 6 text keeps the older reason.
+# No new list model is left. The first cycle is the FR-25 pinned skip: it
+# writes the day record and falls through to the watch, the export, and the
+# publication. A later cycle is the D27 caught-up stop. The Phase 6 text keeps
+# the older reason.
 no_model_end() {
-  if [ "$MODELS_RAN" -eq 0 ]; then
-    if [ "$LIST_MODE" = "1" ]; then
-      echo "DAILY SKIP no high-use model"
-      SKIP_REASON="no high-use model"
-    else
-      echo "DAILY SKIP no eligible model"
-      SKIP_REASON="no eligible model"
-    fi
+  if [ "$MODELS_RAN" -gt 0 ]; then
+    echo "DAILY STOP caught up"
+    echo "DAILY END $(date -Is)"
+    exit 0
+  fi
+  if [ "$LIST_MODE" = "1" ]; then
+    echo "DAILY SKIP no high-use model"
+    SKIP_REASON="no high-use model"
+  else
+    echo "DAILY SKIP no eligible model"
+    SKIP_REASON="no eligible model"
+  fi
+  # FR-25: a dry run keeps the old skip: no record, no watch, no publish, exit 0.
+  if [ "$DRY_RUN" = "1" ]; then
     echo "DAILY PUBLISH none"
     echo "DAILY END $(date -Is)"
     exit "$SKIP_RC"
   fi
-  echo "DAILY STOP caught up"
-  echo "DAILY END $(date -Is)"
-  exit 0
+  skip_day_record
+  # FR-25: the ingest does not run on a skip day; the one-shot guard is
+  # consumed here so the pinned ingest condition below stays byte-for-byte.
+  INGEST_DONE=1
+  # FR-25: the publish-off run writes the record and stops before the watch.
+  if [ "$PUBLISH" = "0" ]; then
+    echo "DAILY PUBLISH skipped"
+    echo "DAILY END $(date -Is)"
+    exit "$SKIP_RC"
+  fi
+  SKIP_DAY=1
+}
+
+# The FR-25 skip-day record: the pick facts of the day, an empty run list, and
+# the skip reason. An existing record keeps its other fields. A missing or
+# unreadable pick output leaves a minimal record.
+skip_day_record() {
+  local src="$PICK_OUT"
+  if [ -f "$RECORD" ]; then src="$RECORD"; fi
+  mkdir -p "$DAYS_DIR"
+  node -e '
+const fs = require("node:fs");
+let rec = null;
+try { rec = JSON.parse(fs.readFileSync(process.argv[1], "utf8")); } catch {}
+if (rec === null || typeof rec !== "object" || Array.isArray(rec)) rec = {};
+if (typeof rec.date !== "string") rec.date = process.argv[5];
+rec.reason = process.argv[3];
+rec.run_ids = [];
+rec.runner_exit = null;
+rec.go_guard_stop = null;
+if (process.argv[4] === "1") rec.models = [];
+fs.writeFileSync(process.argv[2], JSON.stringify(rec, null, 2) + "\n");
+' "$src" "$RECORD_TMP" "$SKIP_REASON" "$LIST_MODE" "$DAY" && mv "$RECORD_TMP" "$RECORD"
 }
 
 # ---- Lock ----------------------------------------------------------------------
@@ -949,13 +991,15 @@ process.stdout.write("within");
 # than the maximum number of models ran.
 while :; do
   select_model
+  SKIP_DAY=0
   if [ "$SELECT_RC" -eq 3 ]; then
     no_model_end
   fi
-  if [ "$SELECT_RC" -ne 0 ]; then
+  if [ "$SELECT_RC" -ne 0 ] && [ "$SKIP_DAY" -eq 0 ]; then
     daily_fail "pick: the selector exited $SELECT_RC"
     exit "$SELECT_RC"
   fi
+  if [ "$SKIP_DAY" -eq 0 ]; then
   MODEL="$(node -e '
 process.stdout.write(String(JSON.parse(require("node:fs").readFileSync(process.argv[1], "utf8")).model ?? ""));
 ' "$PICK_OUT")"
@@ -980,6 +1024,8 @@ process.stdout.write(String(JSON.parse(require("node:fs").readFileSync(process.a
   case ",$EXCLUDED," in
     *",$MODEL,"*) no_model_end ;;
   esac
+  fi
+  if [ "$SKIP_DAY" -eq 0 ]; then
   if [ "$LIST_MODE" = "1" ]; then
     if [ "$MODELS_RAN" -ge "$MAX_MODELS" ]; then
       echo "DAILY STOP max-models $MODELS_RAN"
@@ -1217,6 +1263,7 @@ fs.writeFileSync(process.argv[5], JSON.stringify(rec, null, 2) + "\n");
     if [ -n "$SKIP_REASON" ]; then exit 3; fi
     exit 0
   fi
+  fi
 
   # ---- Real-world ingest (soft hook) -------------------------------------------
   # The publish block sits inside the model loop. Moving the call outside it
@@ -1331,7 +1378,11 @@ fi
 # The label names the models of the runs of this publish, in run order, each
 # once (D10). The run ids are the ones of the current cycle. The body reports
 # excluded models from the full day record, including on resume. A guard stop
-# with zero runs gets the one-line message of D15.
+# with zero runs gets the one-line message of D15. A FR-25 skip day has no run
+# list; its message names the skip reason.
+if [ "$SKIP_DAY" -eq 1 ]; then
+  printf 'Publish daily %s site data: no new runs (%s).\n' "$DAY" "$SKIP_REASON" > "$MSG_FILE"
+else
 node -e '
 const fs = require("node:fs");
 const path = require("node:path");
@@ -1361,6 +1412,7 @@ if ((ex[key] ?? []).length) lines.push(key.charAt(0).toUpperCase() + key.slice(1
 }
 fs.writeFileSync(process.argv[3], lines.join("\n") + "\n");
 ' "$RECORD" "$PICK_OUT" "$MSG_FILE" "$N_RUNS" "$GUARD_STOP" "$RUNLIST_OUT" "$RUNS_ROOT"
+fi
 
 # Fetch before the worktree, so the publication starts at origin/main and no
 # local commit enters the outgoing range.
@@ -1431,6 +1483,11 @@ PUSH_COMMITS="$(git rev-list --count "$PUBLISH_BASE..$DOCS_SHA")"
 PUSH_DONE=1
 echo "DAILY PUSH $PUSH_OLD..$PUSH_NEW commits=$PUSH_COMMITS"
 echo "DAILY PUBLISH $PUSH_NEW"
+  # FR-25: a push on a skip day exits 0.
+  if [ "$SKIP_DAY" -eq 1 ]; then
+    echo "DAILY END $(date -Is)"
+    exit 0
+  fi
   if [ -n "$SKIP_REASON" ]; then
     if [ "$LIST_MODE" = "1" ]; then
       send_notice 3
