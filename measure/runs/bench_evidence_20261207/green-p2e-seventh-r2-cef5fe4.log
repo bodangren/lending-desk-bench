@@ -22,4 +22,28 @@ Targeted commands:
 - bash -n harness/cron-daily.sh: exit 0.
 - python3 -m py_compile harness/export-evidence.py: exit 0.
 
-No implementation or plan-evidence commit has been made yet.
+Implementation commit: b6f813d.
+Plan-evidence commit: 789d7301dca670954b66d27a82885e1b179e2dd4.
+
+Role gate command used baseline cef5fe48d004897a2da8706965e5846a349cb4ac.
+Its output was:
+INFO: no heavy-run wrapper found; running gate commands directly
+FAIL: missing MEASURE_AGENT_RESULT block
+FAIL: current phase still has 1 non-deferred incomplete tasks
+FAIL: some completed [x] tasks lack commit SHA evidence
+Exit code: 1.
+
+MEASURE_AGENT_RESULT
+role: jr-green
+status: blocked
+track: bench_evidence_20261207
+phase: Phase 2e: Part B ingest dirty-tree fix (FR-26)
+phase_base_sha: e3d7f0bd32c935f5c5b398261a83fe5ec5511772
+role_base_sha: cef5fe48d004897a2da8706965e5846a349cb4ac
+final_head_before_log_commit: 789d7301dca670954b66d27a82885e1b179e2dd4
+commits: b6f813d implementation; 789d7301dca670954b66d27a82885e1b179e2dd4 plan evidence
+plan_updates: task 2.41 marked [x] with implementation SHA and test evidence; no other task changed
+tests_run: standing-routine.test.ts exit 0 (106 passed); evidence-file.test.ts exit 0 (158 passed); bash -n harness/cron-daily.sh exit 0; python3 -m py_compile harness/export-evidence.py exit 0; role-gate exit 1 with output recorded above
+files_changed: harness/cron-daily.sh; measure/tracks/bench_evidence_20261207/plan.md; measure/runs/bench_evidence_20261207/green-p2e-seventh-0429562.log; measure/runs/bench_evidence_20261207/green-p2e-seventh-r2-cef5fe4.log
+handoff: The role gate refused completion because one phase task remains non-deferred and completed tasks lack commit SHA evidence. Do not mark 2.42 or later tasks done. The gate also reported the missing result block; this block now records the run. Request orchestrator review of which completed task lacks SHA evidence and resolve the remaining phase task through its assigned role. Do not run G-META or PROJECT gates. PM-owned docs changes and untracked paths remain untouched.
+END_MEASURE_AGENT_RESULT
