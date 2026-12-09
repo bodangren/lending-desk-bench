@@ -2660,7 +2660,7 @@ Task 2.8 cannot pass while the defect stays.
   Control at `role_base_sha` `8be8e97`: exit 0, `PASS: mid-red gate passed`.
   The Red commit `827a24a` holds tests and Measure docs only.
   Log: `measure/runs/bench_evidence_20261207/red-p2e-seventh-8be8e97.log`.
-- [~] 2.39a Red test fix: Assert on the path values that the R-DT-5 stub logs.
+- [x] 2.39a `9eba371` Red test fix: Assert on the path values that the R-DT-5 stub logs.
   Owner role: mid-red.
   `exportArgvStub` logs only the `--job-output` path values.
   `jobOutputValues` then finds no flag token and counts zero.
@@ -2669,7 +2669,18 @@ Task 2.8 cannot pass while the defect stays.
   Keep every R-DT-5 contract: the job exits 0 or 3, the watch then the export
   run once, and the ingest runs once.
   Weaken no assertion.
-  Commit the test, the plan line and the log by explicit path.
+  Evidence: `9eba371` repairs R-DT-5 in
+  `harness/tests/meta/standing-routine.test.ts`.
+  With Green's one-line `harness/cron-daily.sh` edit in the working tree,
+  `heavy-run.sh` gave exit 0; 106 passed, 0 failed.
+  With that edit stashed by an explicit path, the same command gave exit 1;
+  97 passed, 9 failed: R-DT-5, R-DT-5b, R-DT-6, the four ADV-DT-11 rows,
+  ADV-DT-13 and ADV-DT-14.
+  R-DT-5, R-DT-5b, R-DT-6 and ADV-DT-11 fail on the six-versus-seven count,
+  not on a setup error.
+  ADV-DT-13 and ADV-DT-14 fail on the day-2 exit 2 for the unlisted dirty
+  `evidence.json`.
+  Log: `measure/runs/bench_evidence_20261207/red-p2e-seventh-fix-0429562.log`.
 - [ ] 2.41 Green: Make the smallest change. Owner role: jr-green.
   Pass `docs/assets/data/evidence.json` from `harness/cron-daily.sh` as the
   seventh `--job-output` value.

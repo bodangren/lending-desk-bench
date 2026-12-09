@@ -1,0 +1,90 @@
+Red phase log: Phase 2e seventh-fix Red test repair (FR-26, seven job outputs), task 2.39a
+role: mid-red
+track: bench_evidence_20261207
+phase: Phase 2e: Part B ingest dirty-tree fix (FR-26)
+phase_base_sha: e3d7f0bd32c935f5c5b398261a83fe5ec5511772
+role_base_sha: 04295624f8ff13c8b61e0d583d22b18b96f30e9d
+
+Cause
+The Green handoff (green-p2e-seventh-0429562.log) reported 105 passed and
+1 failed on the standing-routine file. The one failure is R-DT-5.
+`exportArgvStub` writes only the parsed `--job-output` path values to its
+log (lines 1320-1332). R-DT-5 then ran `jobOutputValues` on those path
+values (old lines 1379-1382). That helper searches for the flag token
+`--job-output`, so it returned an empty list and the count assertion failed.
+The test could not pass with the correct seven-path list.
+
+Fix
+I changed the test only, in `harness/tests/meta/standing-routine.test.ts`.
+R-DT-5 now reads the logged path values as the list that the stub parsed.
+It asserts three facts:
+- the list holds seven values;
+- the sorted list equals `JOB_OUTPUT_PATHS` sorted;
+- the list holds no duplicate value.
+The stub parses only `--job-output` and `--job-output=` tokens. ADV-DT-11
+keeps the direct proof of the flags in the full exporter argv.
+The other R-DT-5 contracts stay unchanged: the ingest hook runs once, the
+watch then the export run once, and the job exits 0 or 3.
+No other assertion changed.
+
+Run 1: implementation change present (Green's one-line `harness/cron-daily.sh` edit)
+Command:
+TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && BENCH_META=1 npx vitest run tests/meta/standing-routine.test.ts --maxWorkers=1"
+Exit code: 0.
+Tests: 106 passed, 0 failed (1 test file passed).
+R-DT-5, R-DT-5b, R-DT-6, the four ADV-DT-11 rows, ADV-DT-13 and
+ADV-DT-14 all passed.
+
+Run 2: old behavior restored, path-limited stash of the implementation file
+`git stash push -- harness/cron-daily.sh` removed the one-line edit.
+The six-path line stayed in place for the run.
+Command: the same command as run 1.
+Exit code: 1.
+Tests: 97 passed, 9 failed (106 total).
+Failing cases: R-DT-5, R-DT-5b, R-DT-6, ADV-DT-11 (normal picked day,
+FR-25 skip day, list mode picked day, list mode skip day), ADV-DT-13 and
+ADV-DT-14.
+R-DT-5 failed at the count assertion with `expected 6 to be 7`; the job
+passed six paths from the old case line. R-DT-5b and R-DT-6 failed on the
+same six-versus-seven count. The four ADV-DT-11 rows failed with
+`seven --job-output values ... expected 6 to be 7`. ADV-DT-13 and
+ADV-DT-14 failed on day 2 with exit 2 and
+`dirty tree: the repository has uncommitted changes`; the old list omits
+`docs/assets/data/evidence.json`.
+No case failed on a fixture fault, a syntax fault or a missing file.
+`git stash pop` restored the one-line `harness/cron-daily.sh` change.
+`git diff --stat -- harness/cron-daily.sh` shows 1 insertion and
+1 deletion again. No conflict occurred.
+
+Scope and preservation
+The six PM-owned `docs/` files stayed at their dirty state, and I touched
+none of them. I left `.opencode/`, `harness/harness/` and `harness/wt.txt`
+untracked and untouched.
+I left Green's uncommitted `harness/cron-daily.sh` edit in the working
+tree. I did not stage, commit, revert or edit it.
+I left Green's staged log `green-p2e-seventh-0429562.log` staged and out
+of my commits.
+Green's uncommitted `[~] 2.41` plan mark stayed in the working tree and
+out of my commits. I built each plan blob from the committed copy plus my
+own task lines.
+The mid-red role gate was not run, as the orchestrator directed.
+
+Commits
+`9eba371` test(bench_evidence): assert R-DT-5 on the logged job-output
+paths. It holds the test file and the `[~]` task 2.39a lines.
+A following measure commit records task 2.39a as `[x]` with this log.
+
+MEASURE_AGENT_RESULT
+role: mid-red
+status: pass
+track: bench_evidence_20261207
+phase: Phase 2e: Part B ingest dirty-tree fix (FR-26)
+phase_base_sha: e3d7f0bd32c935f5c5b398261a83fe5ec5511772
+role_base_sha: 04295624f8ff13c8b61e0d583d22b18b96f30e9d
+final_head: 9eba371ae7281b0d4d837cc4fe3a02d016cf727a (the test commit; the measure commit that carries this log follows it)
+commits: 9eba371 (test fix and plan [~] lines); the following measure commit records the [x] result and this log
+plan_updates: task 2.39a added after 2.40, first [~], then [x] with the commit sha and the evidence
+tests_run: run 1 with the implementation edit exit 0 (106 passed, 0 failed); run 2 with the path-limited stash exit 1 (97 passed, 9 failed)
+files_changed: harness/tests/meta/standing-routine.test.ts (R-DT-5 assertions); measure/tracks/bench_evidence_20261207/plan.md (task 2.39a); measure/runs/bench_evidence_20261207/red-p2e-seventh-fix-0429562.log
+handoff: Green may continue task 2.41. The one-line `harness/cron-daily.sh` edit is in the working tree and uncommitted. Rerun the standing-routine file (expect exit 0, 106 passed) and the evidence-file file (expect exit 0, 158 passed), then run the Phase 2e gates of task 2.42. The Red test keeps the seven-path contract and fails on the old six-path code.
+END_MEASURE_AGENT_RESULT
