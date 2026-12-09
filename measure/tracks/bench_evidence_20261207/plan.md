@@ -2448,10 +2448,38 @@ The preamble rule that later-role tasks live in a `b` phase does not apply here.
   `measure/runs/bench_evidence_20261207/red-p2d-d1fa94c.log`.
   The gate run output is in:
   `measure/runs/bench_evidence_20261207/red-p2d-gate-afa1470.log`.
-- [~] 2.24 Green: Implement FR-25 in `harness/cron-daily.sh`. Owner role:
-  jr-green.
-  Task-start commit: `d7c21d8`. Role log:
-  `measure/runs/bench_evidence_20261207/green-p2d-11d8367.log`.
+- [x] 2.24 `863916b` Green: Implement FR-25 in `harness/cron-daily.sh`. Owner role:
+  jr-green. Evidence: 863916bce83e1a7d19abd20f7fed28166e58f10d (routine change
+  in one commit; nothing pushed). The pinned skip (`no_model_end` with
+  `MODELS_RAN=0`) now writes the day record through the new `skip_day_record`
+  helper (pick facts, `date`, `run_ids` `[]`, `reason` `no high-use model` in
+  list mode or `no eligible model` otherwise), falls through to the watch, the
+  export, and the publication of the `PUBLISH_ALLOW` paths only, and exits 3,
+  or 0 after a push. The ingest stays off the skip path: the one-shot
+  `INGEST_DONE` guard is consumed on the skip path, so the pinned ingest
+  condition line stays byte-for-byte (schedule ingest artifact test passes).
+  The dry run keeps no record, no watch, and exit 0. The publish-off run
+  writes the record and exits 3 before the watch. The skip-day commit message
+  names the skip reason; a push on a skip day exits 0. Lock, memory,
+  not-high-use, last-start, max-models and caught-up stops stay unchanged;
+  the Go freeze and the 80 percent stop do not apply on the skip path.
+  Task-start commit `7c2f3c0`; plan-evidence commit follows this task line.
+  - Verification. Red rerun at `11d8367` before edits: exit 1, 16 failed,
+    70 passed (the expected rows). Targeted command at `863916b`: exit 0,
+    86 passed, 0 failed (log green-p2d-standing-routine-863916b.log).
+    G-META-1 and G-META-2 at `863916b`: exit 0 each, 64 files, 1466 passed,
+    0 failed (logs green-p2d-meta-logic-863916b.log,
+    green-p2d-meta-logic-track-change-863916b.log). Schedule gate at
+    `863916b`: exit 1, 20 failed, 285 passed (log
+    green-p2d-schedule-863916b.log): the 18 known reds plus two new
+    failures, `daily-schedule.test.ts` 6.3.9 and 6.5.21, which pin the
+    pre-FR-25 skip day (no day record, no watch or export) that FR-25
+    supersedes. Both cases fail only on the day-record and call-log
+    expectations; their exit-code and `DAILY PUBLISH none` expectations hold.
+    Green may not edit committed tests. Role log:
+    `measure/runs/bench_evidence_20261207/green-p2d-11d8367.log` (status
+    blocked; handoff asks the orchestrator to route the two superseded
+    schedule cases to a test-owning role before task 2.25).
   Write the day record on a pinned skip.
   Set the reason to `no high-use model` in list mode.
   Set the reason to `no eligible model` in non-list mode.

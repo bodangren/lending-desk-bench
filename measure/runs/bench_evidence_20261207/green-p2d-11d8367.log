@@ -1,14 +1,60 @@
-# Green role log — bench_evidence_20261207 — Phase 2d task 2.24 (provisional)
+MEASURE_AGENT_RESULT
 role: jr-green
-status: partial
+status: blocked
 track: bench_evidence_20261207
 phase: Phase 2d: Part B skip-day fix round (FR-25)
-role_base_sha: 11d83671a6ef1f61a7fb47dd261797c282135295
+model: volcengine-agent-plan/glm-5.3-flash#high
 phase_base_sha: d1fa94c0cf90aef1c24aeb76642772d2cd01f797
-commits: pending
-tests_run: pending
-files_changed: pending
-plan_updates: pending
-known_failures: pending
-handoff: pending
+role_base_sha: 11d83671a6ef1f61a7fb47dd261797c282135295
+commits:
+  - 7c2f3c0 measure(bench_evidence): mark task 2.24 in progress (task-start)
+  - 863916b docs(bench_evidence): implement the FR-25 skip-day refresh in the daily job
+tests_run:
+  - Red rerun at 11d8367 before edits: exit 1, 16 failed, 70 passed, 86 total;
+    failures R-U1-2,4,8,10,14,16,20,22,26,28 and R-SK-1..5,7. Log:
+    measure/runs/bench_evidence_20261207/green-p2d-red-rerun-11d8367.log
+  - Targeted GREEN_TEST_COMMAND at 863916b: exit 0, 86 passed, 0 failed. Log:
+    measure/runs/bench_evidence_20261207/green-p2d-standing-routine-863916b.log
+  - Schedule gate at 863916b: exit 1, 20 failed, 285 passed (305). Log:
+    measure/runs/bench_evidence_20261207/green-p2d-schedule-863916b.log
+  - G-META-1 (npm run test:meta:logic) at 863916b: exit 0, 64 files, 1466
+    passed, 0 failed. Log:
+    measure/runs/bench_evidence_20261207/green-p2d-meta-logic-863916b.log
+  - G-META-2 (BENCH_TRACK=change) at 863916b: exit 0, 64 files, 1466 passed,
+    0 failed. Log:
+    measure/runs/bench_evidence_20261207/green-p2d-meta-logic-track-change-863916b.log
+  - Ingest schedule file (with the standing-routine file) at 863916b: exit 0,
+    112 passed total. Covered by green-p2d-standing-routine-863916b.log.
+files_changed:
+  - harness/cron-daily.sh (only production file; +73 -16)
+  - measure/runs/bench_evidence_20261207/green-p2d-*.log (evidence logs)
+  - measure/tracks/bench_evidence_20261207/plan.md (task 2.24 markers)
+plan_updates: task 2.24 marked [x] with commit 863916b in a separate
+  plan-evidence commit.
+known_failures:
+  - The schedule gate holds the 18 known reds (H5-H7, L1-L5, N1, N3-N5, N7,
+    N9, 6.4.2, 6.4.11, 6.4.14, the FR-7 host-isolation case) plus two new
+    failures caused by the FR-25 behavior change itself:
+    schedule-tests/daily-schedule.test.ts 6.3.9 "none: cron-daily.sh
+    publishes nothing" and 6.5.21 "selector exit 3: the no-pick path stays".
+    Both pin the pre-FR-25 skip day (no day record, no watch, no export,
+    "DAILY PUBLISH none", exit 3). FR-25 section "Rule" and the FR-25 table
+    require the opposite on a pinned skip: the day record is written, the
+    watch and the export run, and the publication runs. Both cases fail only
+    on `readdirSync(w.days)` equaling ["2026-10-26.json"] (and the call log);
+    their exit-code and DAILY PUBLISH expectations still hold because the
+    fixture export stub exits 0 without writing and publish_none_exit ends
+    the day. Green may not edit committed tests, so Green cannot update them.
+handoff: To the orchestrator. Route an update of the two superseded schedule
+  cases (daily-schedule.test.ts 6.3.9 and 6.5.21) to a test-owning role (a
+  Mid Red retry or an equivalent test-fix round) before or with task 2.25,
+  so the schedule compare does not record new_red=2 at phase acceptance.
+  The new expected values follow FR-25 and the R-SK rows: a pinned skip
+  writes reports/daily/<date>.json with the skip reason and an empty
+  run_ids, runs the watch and the export once each in that order, runs the
+  publication, and exits 3, or 0 after a push; with the fixture export stub
+  (exit 0, no write) the day ends through publish_none_exit with
+  "DAILY PUBLISH none" and exit 3, but the record now exists and the call
+  log holds ["watch", "export"]. Task 2.25 (full Phase 2 gate run) stays
+  open. No implementation work remains in task 2.24. Nothing was pushed.
 END_MEASURE_AGENT_RESULT
