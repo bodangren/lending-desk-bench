@@ -2431,7 +2431,7 @@ The preamble rule that later-role tasks live in a `b` phase does not apply here.
   Passing skip rows: R-SK-6 dry run, R-SK-8 lock stop, R-SK-9 last-start
   stop, and R-SK-10 row mapping. All other existing cases passed,
   including the unchanged dry U1 rows. Production code stayed unchanged.
-- [x] 2.22a edb257d, 80a3323 Red test fix: Update schedule cases 6.3.9 and 6.5.21 to pin the FR-25 skip-day record, watch/export order, publication path, and exit 3. Evidence: before, both cases failed against 863916b on the obsolete no-record expectation; after, both pass. Neutralized-code runs in scratch job copies lose the day record and watch/export calls. The full schedule file has 115 passed and 3 known failures. Log: `measure/runs/bench_evidence_20261207/red-p2d-fix-5dc3d14.log`.
+- [x] 2.22a `80a3323` Red test fix: Commits edb257d and 80a3323. Update schedule cases 6.3.9 and 6.5.21 to pin the FR-25 skip-day record, watch/export order, publication path, and exit 3. Evidence: before, both cases failed against 863916b on the obsolete no-record expectation; after, both pass. Neutralized-code runs in scratch job copies lose the day record and watch/export calls. The full schedule file has 115 passed and 3 known failures. Log: `measure/runs/bench_evidence_20261207/red-p2d-fix-5dc3d14.log`.
 - [x] 2.23 `afa1470` Red gate: Run the gate test files through `heavy-run.sh`, one file
   at a time. Save the logs under `measure/runs/bench_evidence_20261207/`.
   Record the exit code and the failing case names in this task.
@@ -2491,7 +2491,7 @@ The preamble rule that later-role tasks live in a `b` phase does not apply here.
   Change no other exit path.
   Run the gates on local `main`.
   Do not push anything.
-- [x] 2.25 Green gate: Run the Phase 2 gates through `heavy-run.sh`. Save the
+- [x] 2.25 `07cd0e6` Green gate: Run the Phase 2 gates through `heavy-run.sh`. Save the
   logs under `measure/runs/bench_evidence_20261207/`. Owner role: jr-green.
   Run the standing-routine file, the watch-catalog file, and the evidence-file file.
   Run G-META-1, G-META-2, PROJECT_CHECKS, and PROJECT_LINT.
