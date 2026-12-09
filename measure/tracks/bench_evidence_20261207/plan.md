@@ -2491,11 +2491,27 @@ The preamble rule that later-role tasks live in a `b` phase does not apply here.
   Change no other exit path.
   Run the gates on local `main`.
   Do not push anything.
-- [ ] 2.25 Green gate: Run the Phase 2 gates through `heavy-run.sh`. Save the
+- [x] 2.25 Green gate: Run the Phase 2 gates through `heavy-run.sh`. Save the
   logs under `measure/runs/bench_evidence_20261207/`. Owner role: jr-green.
   Run the standing-routine file, the watch-catalog file, and the evidence-file file.
   Run G-META-1, G-META-2, PROJECT_CHECKS, and PROJECT_LINT.
-  Record the exit codes and the counts in this task.
+  Record the exit codes and the counts in this task. Evidence commit:
+  pending.
+  - Standing routine: exit 0; 86 passed, 0 failed. Log:
+    `measure/runs/bench_evidence_20261207/green-p2d-gate-21963d1-standing-routine.log`.
+  - Watch catalog: exit 0; 23 passed, 0 failed. Log:
+    `measure/runs/bench_evidence_20261207/green-p2d-gate-21963d1-watch-catalog.log`.
+  - Evidence file: exit 0; 144 passed, 0 failed. Log:
+    `measure/runs/bench_evidence_20261207/green-p2d-gate-21963d1-evidence-file.log`.
+  - G-META-1: exit 0; 64 files, 1,466 tests passed. Log:
+    `measure/runs/bench_evidence_20261207/green-p2d-gate-21963d1-g-meta-1.log`.
+  - G-META-2: exit 0; 64 files, 1,466 tests passed. Log:
+    `measure/runs/bench_evidence_20261207/green-p2d-gate-21963d1-g-meta-2.log`.
+  - PROJECT_CHECKS: exit 0; 28 files, 495 tests, 34 failures, 35 baseline
+    reds, `new_red=0`. Log:
+    `measure/runs/bench_evidence_20261207/green-p2d-gate-21963d1-project-checks.log`.
+  - PROJECT_LINT: exit 0. Log:
+    `measure/runs/bench_evidence_20261207/green-p2d-gate-21963d1-project-lint.log`.
 Tasks 2.26-2.30 run under Phase 2b so the Green gate can pass (same move as task 2.21).
 
 ## Phase 2b: Part B reviews and acceptance (Part B, due 2026-12-11)
