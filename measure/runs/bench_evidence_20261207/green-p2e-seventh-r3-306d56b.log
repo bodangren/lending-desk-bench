@@ -1,0 +1,16 @@
+MEASURE_AGENT_RESULT
+role: jr-green
+status: pass
+track: bench_evidence_20261207
+phase: Phase 2e: Part B ingest dirty-tree fix (FR-26)
+phase_base_sha: e3d7f0bd32c935f5c5b398261a83fe5ec5511772
+role_base_sha: cef5fe48d004897a2da8706965e5846a349cb4ac
+commits: b6f813d
+tests_run: standing-routine.test.ts 106 passed, 0 failed, exit 0; evidence-file.test.ts 158 passed, 0 failed, exit 0; watch-catalog.test.ts 23 passed, 0 failed, exit 0; G-META-1 files=64 tests=1500 failed=0 known_red=3 new_red=0 exit 0; G-META-2 files=64 tests=1500 failed=0 known_red=3 new_red=0 exit 0; PROJECT_CHECKS files=28 tests=495 failed=34 known_red=35 new_red=0 exit 0; PROJECT_LINT exit=0
+files_changed: harness/cron-daily.sh (b6f813d, passes docs/assets/data/evidence.json as the seventh --job-output value); measure/tracks/bench_evidence_20261207/plan.md; measure/runs/bench_evidence_20261207/green-gate-p2e2-*.log
+handoff: The Phase 2e seven-path Green gate passes at HEAD e138911 with implementation b6f813d in the tree. The seven gates ran one at a time through heavy-run.sh with --maxWorkers=1. PROJECT_CHECKS prints new_red=0; its 34 failures are the allowed baseline reds. The six PM-owned docs/ files stayed dirty and no gate read them as a new red. No push.
+END_MEASURE_AGENT_RESULT
+
+role-gate output (exit 0):
+INFO: no heavy-run wrapper found; running gate commands directly
+PASS: jr-green gate passed
