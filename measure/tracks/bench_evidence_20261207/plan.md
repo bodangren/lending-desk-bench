@@ -2522,7 +2522,7 @@ The ingest rewrites six tracked `docs/` files.
 The exporter then refuses the tree and exits 2.
 Task 2.8 cannot pass while the defect stays.
 
-- [x] 2.31 Red: Add the FR-26 tests R-DT-1 to R-DT-6. Owner role: mid-red.
+- [x] 2.31 `91b70eb` Red: Add the FR-26 tests R-DT-1 to R-DT-6. Owner role: mid-red.
   Put R-DT-5 and R-DT-6 in `harness/tests/meta/standing-routine.test.ts`.
   Put R-DT-1 to R-DT-4 in the evidence-file test file that holds EV-6.
   Write tests only.
@@ -2544,7 +2544,7 @@ Task 2.8 cannot pass while the defect stays.
   The failing cases are R-DT-5 and R-DT-6.
   The job copy leaves the six ingest outputs dirty and the exporter stub
   receives no `--job-output` value (`[]`), so the job exits 2.
-- [x] 2.32 Red gate: Run the gate test files through `heavy-run.sh`, one file
+- [x] 2.32 `96050f8` Red gate: Run the gate test files through `heavy-run.sh`, one file
   at a time. Save the logs under `measure/runs/bench_evidence_20261207/`.
   Owner role: mid-red.
   Gate command: `measure_interphase_checks.py role-gate --role mid-red --track
@@ -2558,7 +2558,7 @@ Task 2.8 cannot pass while the defect stays.
   passed, 2 failed).
   R-DT-3 passes as the EV-6 guard.
   Log: `measure/runs/bench_evidence_20261207/red-p2e-a8cf717.log`.
-- [x] 2.31a Red test fix: Make R-DT-5 model the real job. Owner role: mid-red.
+- [x] 2.31a `4b22cdd` Red test fix: Make R-DT-5 model the real job. Owner role: mid-red.
   Install the exporter stub before the job-copy seed commit.
   The stub then counts only the six ingest outputs as dirty.
   Keep the contract: the job exits 0 or 3 and the stub receives six paths.
