@@ -431,6 +431,9 @@ if mode == "exit2":
     sys.exit(2)
 if mode == "write":
     write_doc({"schema": "bench-evidence/1", "revision": 99, "stub": "SR_STUB_WRITE"})
+elif mode == "same":
+    # A clean exporter that reports no content change and writes no byte.
+    sys.exit(0)
 elif mode == "leak":
     write_doc({"schema": "bench-evidence/1", "revision": 99, "operator": "SR_STUB_LEAK"})
 sys.exit(0)
@@ -1005,6 +1008,191 @@ describe("FR-25 skip-day refresh table", () => {
         expect(row.publication, `${row.id}: publication`).toBe(true);
       }
     });
+  });
+});
+
+// ---------- Phase 2d adversarial: keep the old skip-day behavior dead ----------
+// Each case names a live input that could bring the pre-FR-25 skip back: a
+// frozen day, a stop-level Go window, an ingest hook, low memory, an off-list
+// pick, the model cap, a full day, and an exporter with no content change.
+// A green result here proves the old behavior stays off on real inputs.
+
+function quotaLoggingStub(path: string, log: string, weekly: number, monthly: number): void {
+  script(path, `#!/usr/bin/env bash
+printf 'quota\\n' >> ${JSON.stringify(log)}
+printf '%s' '{"usage":{"windows":{"weekly":{"usedPercent":${weekly}},"monthly":{"usedPercent":${monthly}}}}}'
+`);
+}
+
+function ingestLoggingStub(path: string, log: string): void {
+  script(path, `#!/usr/bin/env bash
+printf 'ingest\\n' >> ${JSON.stringify(log)}
+exit 0
+`);
+}
+
+function countedPickStub(path: string, countFile: string): void {
+  script(path, `#!/usr/bin/env node
+const fs = require('node:fs');
+const args = process.argv.slice(2);
+const at = args.indexOf('--date');
+const date = at >= 0 ? args[at + 1] : (process.env.BENCH_DAILY_DATE || '');
+let n = 0;
+try { n = Number(fs.readFileSync(${JSON.stringify(countFile)}, 'utf8')) || 0; } catch {}
+fs.writeFileSync(${JSON.stringify(countFile)}, String(n + 1));
+if (n > 0) {
+  console.log(JSON.stringify({
+    schema: 1, date, week: process.env.WEEK || '', model: null, reason: 'none',
+    last_test: null, counts: {live: 0, candidates: 0, eligible: 0, untested: 0},
+    excluded: {unpriced: [], gone: [], unservable: [], this_week: []}, order: [], group: 0, new: false,
+  }));
+  process.exit(3);
+}
+console.log(JSON.stringify({
+  schema: 1, date, week: process.env.WEEK || '', model: 'glm-5.2', reason: 'untested',
+  last_test: null, counts: {live: 0, candidates: 1, eligible: 1, untested: 1},
+  excluded: {unpriced: [], gone: [], unservable: [], this_week: []}, order: [], group: 1, new: false,
+}));
+`);
+}
+
+function enableListMode(f: Fixture, min: number): void {
+  const pricing = readJson(f.pricing);
+  pricing.pick_min_requests_per_month = min;
+  writeFileSync(f.pricing, `${JSON.stringify(pricing)}\n`);
+}
+
+function logLines(path: string): string[] {
+  if (!existsSync(path)) return [];
+  return readFileSync(path, "utf8").split(/\r?\n/).filter((line) => line !== "");
+}
+
+function commitMessage(f: Fixture, sha: string): string {
+  return git(["log", "-1", "--format=%B", sha], f.repo, f.home);
+}
+
+describe("Phase 2d adversarial: the old skip stays dead", () => {
+  jobCase("ADV-SK-1 frozen skip day with a stop-level Go window still refreshes", (f) => {
+    const { pick, batchLog } = fr24Setup(f, 81, 90);
+    const quotaLog = join(f.root, "adv-quota-log.txt");
+    writeFileSync(quotaLog, "");
+    quotaLoggingStub(f.quota, quotaLog, 81, 90);
+    enableListMode(f, 1);
+    const r = runJob(f, "write", { env: fr24Env(f, pick, batchLog, "2026-12-17", false) });
+    const record = dayRecord(f, "2026-12-17");
+    expect(r.status, `ADV-SK-1 exit code; stdout=${r.stdout} stderr=${r.stderr}`).toBe(0);
+    expect(lines(r, "DAILY GO FROZEN"), "ADV-SK-1: the Go freeze must not gate a skip day").toEqual([]);
+    expect(lines(r, "DAILY SKIP go-guard:"), "ADV-SK-1: the 80 percent stop must not gate a skip day").toEqual([]);
+    expect(logLines(quotaLog), "ADV-SK-1: a skip day must not read the Go budget").toEqual([]);
+    expect(fr24BatchCalls(batchLog), "ADV-SK-1: a skip day starts no batch").toEqual([]);
+    expect(callLog(f), "ADV-SK-1: watch then export once").toEqual(["watch", "export"]);
+    expect(originHead(f), "ADV-SK-1: the publication must push").not.toBe(f.initial);
+    expect(record?.reason, "ADV-SK-1: skip reason in the day record").toBe("no high-use model");
+    expect(commitMessage(f, originHead(f)), "ADV-SK-1: the skip-day message names the reason")
+      .toContain("no new runs (no high-use model)");
+  });
+
+  jobCase("ADV-SK-2 an ingest hook on disk stays unrun on a skip day", (f) => {
+    const { pick, batchLog } = fr24Setup(f, 10, 10);
+    const ingestLog = join(f.root, "adv-ingest-log.txt");
+    writeFileSync(ingestLog, "");
+    ingestLoggingStub(join(f.repo, "harness/model-guide/ingest.sh"), ingestLog);
+    enableListMode(f, 1);
+    const r = runJob(f, "write", { env: fr24Env(f, pick, batchLog, "2026-12-19", false) });
+    const record = dayRecord(f, "2026-12-19");
+    expect(r.status, `ADV-SK-2 exit code; stdout=${r.stdout} stderr=${r.stderr}`).toBe(0);
+    expect(record?.reason, "ADV-SK-2: the day record is written").toBe("no high-use model");
+    expect(logLines(ingestLog), "ADV-SK-2: the ingest must not run on a skip day").toEqual([]);
+    expect(lines(r, "DAILY INGEST "), "ADV-SK-2: no ingest line on a skip day").toEqual([]);
+    expect(callLog(f), "ADV-SK-2: the watch and the export still run").toEqual(["watch", "export"]);
+  });
+
+  jobCase("ADV-SK-2b the same ingest hook runs on a picked day", (f) => {
+    const { pick, batchLog } = fr24Setup(f, 10, 10);
+    const ingestLog = join(f.root, "adv-ingest-log.txt");
+    writeFileSync(ingestLog, "");
+    ingestLoggingStub(join(f.repo, "harness/model-guide/ingest.sh"), ingestLog);
+    const r = runJob(f, "write", { env: fr24Env(f, pick, batchLog, "2026-12-19", true) });
+    expect(r.status, `ADV-SK-2b exit code; stdout=${r.stdout} stderr=${r.stderr}`).toBe(0);
+    expect(logLines(ingestLog), "ADV-SK-2b: the hook seam is live on a model day").toEqual(["ingest"]);
+  });
+
+  jobCase("ADV-SK-3 the low-memory stop still refreshes nothing", (f) => {
+    const { pick, batchLog } = fr24Setup(f, 10, 10);
+    writeFileSync(f.meminfo, "MemTotal: 16384000 kB\nMemAvailable: 1000000 kB\n");
+    const env = { ...fr24Env(f, pick, batchLog, "2026-12-19", false), BENCH_MEM_WAIT_S: "0" };
+    const r = runJob(f, "write", { env });
+    expect(r.status, `ADV-SK-3 exit code; stdout=${r.stdout} stderr=${r.stderr}`).toBe(3);
+    expect(lines(r, "DAILY SKIP memory:").length, "ADV-SK-3: one memory stop line").toBe(1);
+    expect(dayRecord(f, "2026-12-19"), "ADV-SK-3: no day record").toBeNull();
+    expect(callLog(f), "ADV-SK-3: no watch or export").toEqual([]);
+    expect(originHead(f), "ADV-SK-3: no publication").toBe(f.initial);
+  });
+
+  jobCase("ADV-SK-4 an off-list pick still stops before the refresh", (f) => {
+    const { pick, batchLog } = fr24Setup(f, 10, 10);
+    enableListMode(f, 200);
+    const r = runJob(f, "write", { env: fr24Env(f, pick, batchLog, "2026-12-19", true) });
+    expect(r.status, `ADV-SK-4 exit code; stdout=${r.stdout} stderr=${r.stderr}`).toBe(3);
+    expect(lines(r, "DAILY SKIP not high-use: glm-5.2"), "ADV-SK-4: the not-high-use stop line")
+      .toEqual(["DAILY SKIP not high-use: glm-5.2"]);
+    expect(dayRecord(f, "2026-12-19"), "ADV-SK-4: no day record").toBeNull();
+    expect(callLog(f), "ADV-SK-4: no watch or export").toEqual([]);
+    expect(fr24BatchCalls(batchLog), "ADV-SK-4: no batch").toEqual([]);
+    expect(originHead(f), "ADV-SK-4: no publication").toBe(f.initial);
+  });
+
+  jobCase("ADV-SK-5 the model cap still ends a list day after one model", (f) => {
+    const { pick, batchLog } = fr24Setup(f, 10, 10);
+    enableListMode(f, 1);
+    const env = { ...fr24Env(f, pick, batchLog, "2026-12-19", true), BENCH_DAILY_MAX_MODELS: "1" };
+    const r = runJob(f, "write", { env });
+    expect(r.status, `ADV-SK-5 exit code; stdout=${r.stdout} stderr=${r.stderr}`).toBe(0);
+    expect(lines(r, "DAILY STOP max-models 1"), "ADV-SK-5: the max-models stop line")
+      .toEqual(["DAILY STOP max-models 1"]);
+    expect(originHead(f), "ADV-SK-5: the model cycle still publishes").not.toBe(f.initial);
+    expect(callLog(f), "ADV-SK-5: watch then export once").toEqual(["watch", "export"]);
+  });
+
+  jobCase("ADV-SK-6 the caught-up stop keeps the model-cycle day record", (f) => {
+    const { batchLog } = fr24Setup(f, 10, 10);
+    const pick = join(f.root, "adv-count-pick.cjs");
+    countedPickStub(pick, join(f.root, "adv-pick-count.txt"));
+    enableListMode(f, 1);
+    const r = runJob(f, "write", { env: fr24Env(f, pick, batchLog, "2026-12-19", false) });
+    const record = dayRecord(f, "2026-12-19");
+    expect(r.status, `ADV-SK-6 exit code; stdout=${r.stdout} stderr=${r.stderr}`).toBe(0);
+    expect(lines(r, "DAILY STOP caught up"), "ADV-SK-6: the caught-up stop line")
+      .toEqual(["DAILY STOP caught up"]);
+    expect(callLog(f), "ADV-SK-6: one watch and one export for the day").toEqual(["watch", "export"]);
+    expect(record?.run_ids?.length, "ADV-SK-6: the model-cycle run list must survive")
+      .toBeGreaterThan(0);
+    expect(lines(r, "DAILY PUSH ").length, "ADV-SK-6: one push only").toBe(1);
+  });
+
+  jobCase("ADV-SK-7 a skip day with no content change exits 3, no push", (f) => {
+    const { pick, batchLog } = fr24Setup(f, 10, 10);
+    enableListMode(f, 1);
+    const r = runJob(f, "same", { env: fr24Env(f, pick, batchLog, "2026-12-19", false) });
+    const record = dayRecord(f, "2026-12-19");
+    expect(r.status, `ADV-SK-7 exit code; stdout=${r.stdout} stderr=${r.stderr}`).toBe(3);
+    expect(lines(r, "DAILY PUBLISH none"), "ADV-SK-7: the no-change exit line")
+      .toEqual(["DAILY PUBLISH none"]);
+    expect(lines(r, "DAILY PUSH "), "ADV-SK-7: no push on a no-change day").toEqual([]);
+    expect(callLog(f), "ADV-SK-7: watch then export once").toEqual(["watch", "export"]);
+    expect(originHead(f), "ADV-SK-7: origin stays unchanged").toBe(f.initial);
+    expect(record?.reason, "ADV-SK-7: the skip reason stays in the record").toBe("no high-use model");
+  });
+
+  jobCase("ADV-SK-8 a non-list skip day that pushes exits 0", (f) => {
+    const { pick, batchLog } = fr24Setup(f, 10, 10);
+    const r = runJob(f, "write", { env: fr24Env(f, pick, batchLog, "2026-12-19", false) });
+    const record = dayRecord(f, "2026-12-19");
+    expect(r.status, `ADV-SK-8 exit code; stdout=${r.stdout} stderr=${r.stderr}`).toBe(0);
+    expect(originHead(f), "ADV-SK-8: the publication must push").not.toBe(f.initial);
+    expect(record?.reason, "ADV-SK-8: the non-list reason stays in the record").toBe("no eligible model");
+    expect(commitMessage(f, originHead(f)), "ADV-SK-8: the message names the non-list reason")
+      .toContain("no new runs (no eligible model)");
   });
 });
 
