@@ -1272,14 +1272,21 @@ const INGEST_DOC_PATHS = [
   "docs/index.html",
 ];
 
-/** Commit the six ingest outputs, so the ingest later makes a tracked change. */
-function seedIngestOutputs(f: Fixture): void {
-  for (const rel of INGEST_DOC_PATHS) {
+/**
+ * Commit the six ingest outputs and the job's own harness stubs, so the ingest
+ * later makes the only tracked change. A path in `extra` is committed clean,
+ * so a case can dirty it after the commit.
+ */
+function seedIngestOutputs(f: Fixture, extra: string[] = []): void {
+  for (const rel of [...INGEST_DOC_PATHS, ...extra]) {
     mkdirSync(dirname(join(f.repo, rel)), { recursive: true });
     writeFileSync(join(f.repo, rel), "{}\n");
   }
-  git(["add", "--", ...INGEST_DOC_PATHS], f.repo, f.home);
-  git(["commit", "-q", "-m", "seed ingest outputs"], f.repo, f.home);
+  // The exporter stub is tracked in the job copy. Commit it before the job runs,
+  // so the test's own stub write is not an unlisted dirty path at export time.
+  git(["add", "--", ...INGEST_DOC_PATHS, ...extra,
+    "harness/export-evidence.py", "harness/model-guide/ingest.sh"], f.repo, f.home);
+  git(["commit", "-q", "-m", "seed ingest outputs and job stubs"], f.repo, f.home);
   git(["push", "-q", "origin", "main"], f.repo, f.home);
 }
 
@@ -1338,8 +1345,7 @@ sys.exit(3)
 }
 
 /** Run one picked day whose ingest rewrites the six tracked docs paths. */
-function runIngestJob(f: Fixture): { r: JobResult; argv: string[][]; ingestLog: string } {
-  seedIngestOutputs(f);
+function runIngestJob(f: Fixture, opts: { unrelatedDirtyPath?: string } = {}): { r: JobResult; argv: string[][]; ingestLog: string } {
   const { pick, batchLog } = fr24Setup(f, 10, 10);
   const ingestLog = join(f.root, "rdt-ingest-log.txt");
   writeFileSync(ingestLog, "");
@@ -1347,6 +1353,11 @@ function runIngestJob(f: Fixture): { r: JobResult; argv: string[][]; ingestLog: 
   writeFileSync(argvLog, "");
   ingestRewriteStub(join(f.repo, "harness/model-guide/ingest.sh"), ingestLog, f.repo);
   script(join(f.repo, "harness/export-evidence.py"), exportArgvStub(argvLog, f.repo));
+  seedIngestOutputs(f, opts.unrelatedDirtyPath ? [opts.unrelatedDirtyPath] : []);
+  if (opts.unrelatedDirtyPath) {
+    // A tracked change outside the six outputs must still fail the export.
+    writeFileSync(join(f.repo, opts.unrelatedDirtyPath), "unrelated change at export time\n");
+  }
   const r = runJob(f, "write", { env: fr24Env(f, pick, batchLog, "2026-12-19", true) });
   const argv = logLines(argvLog).map((line) => JSON.parse(line) as string[]);
   return { r, argv, ingestLog };
@@ -1362,6 +1373,15 @@ describe("FR-26 job-output rows", () => {
       .toBeGreaterThan(0);
     expect([0, 3].includes(r.status as number), `R-DT-5: the job must exit 0 or 3, never 1 or 2; got ${r.status}\n${r.stdout}\n${r.stderr}`)
       .toBe(true);
+  });
+
+  jobCase("R-DT-5b an unrelated tracked change fails the job with the list passed", (f) => {
+    const { r, argv } = runIngestJob(f, { unrelatedDirtyPath: "docs/assets/data/unrelated.txt" });
+    expect(argv.length, `R-DT-5b: the exporter stub must run once\n${r.stdout}\n${r.stderr}`).toBe(1);
+    expect(argv[0]?.length ?? 0, `R-DT-5b: the exporter must receive the six paths; stdout=${r.stdout} stderr=${r.stderr}`)
+      .toBe(INGEST_DOC_PATHS.length);
+    expect(r.status, `R-DT-5b: an unlisted tracked path must fail the job with exit 2; got ${r.status}\n${r.stdout}\n${r.stderr}`)
+      .toBe(2);
   });
 
   it("R-DT-6 the job-output list equals the six ingest outputs and no other path", async () => {

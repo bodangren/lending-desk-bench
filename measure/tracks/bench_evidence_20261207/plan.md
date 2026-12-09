@@ -2558,6 +2558,14 @@ Task 2.8 cannot pass while the defect stays.
   passed, 2 failed).
   R-DT-3 passes as the EV-6 guard.
   Log: `measure/runs/bench_evidence_20261207/red-p2e-a8cf717.log`.
+- [~] 2.31a Red test fix: Make R-DT-5 model the real job. Owner role: mid-red.
+  Install the exporter stub before the job-copy seed commit.
+  The stub then counts only the six ingest outputs as dirty.
+  Keep the contract: the job exits 0 or 3 and the stub receives six paths.
+  Add R-DT-5b: an unrelated tracked change still fails the job with exit 2
+  and the list passed.
+  Weaken no assertion.
+  Commit the test, the plan line and the log by explicit path.
 - [ ] 2.33 Green: Implement FR-26 in `harness/export-evidence.py` and
   `harness/cron-daily.sh`. Owner role: jr-green.
   Make the smallest change.
