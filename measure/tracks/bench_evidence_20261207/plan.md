@@ -2622,7 +2622,7 @@ Task 2.8 cannot pass while the defect stays.
   The six PM-owned `docs/` files stayed dirty during every gate run. No
   gate read them as a new red.
 
-- [x] 2.39 Red: Update the tests that assert six paths to seven. Owner role:
+- [x] 2.39 `827a24a` Red: Update the tests that assert six paths to seven. Owner role:
   mid-red.
   `827a24a`. The seven-path list is the six ingest outputs plus
   `docs/assets/data/evidence.json`. `JOB_OUTPUT_PATHS` is the new constant;
@@ -2643,7 +2643,7 @@ Task 2.8 cannot pass while the defect stays.
     `dirty tree: the repository has uncommitted changes`.
   Weaken no assertion.
   Write tests only.
-- [x] 2.40 Red gate: Run the gate test files through `heavy-run.sh`, one file
+- [x] 2.40 `0429562` Red gate: Run the gate test files through `heavy-run.sh`, one file
   at a time. Save the logs under
   `measure/runs/bench_evidence_20261207/`. Owner role: mid-red.
   Run the role gate `measure_interphase_checks.py role-gate --role mid-red
@@ -2691,11 +2691,30 @@ Task 2.8 cannot pass while the defect stays.
   Evidence: `standing-routine.test.ts` 106 passed; `evidence-file.test.ts`
   158 passed; `bash -n harness/cron-daily.sh` and
   `python3 -m py_compile harness/export-evidence.py` exited 0.
-- [ ] 2.42 Green gate: Run the Phase 2e gates through `heavy-run.sh`. Save the
+- [x] 2.42 `b6f813d` Green gate: Run the Phase 2e gates through `heavy-run.sh`. Save the
   logs under `measure/runs/bench_evidence_20261207/`. Owner role: jr-green.
   Run the same gates as task 2.34.
   Require `new_red=0` on PROJECT_CHECKS.
-  Record the exit codes and the counts in this task.
+  Record the exit codes and the counts in this task. Evidence at HEAD
+  `e138911` with the Phase 2e implementation `b6f813d` in the tree.
+  - Standing routine: exit 0; 106 passed, 0 failed. Log:
+    `measure/runs/bench_evidence_20261207/green-gate-p2e2-standing-routine-e138911.log`.
+  - Watch catalog: exit 0; 23 passed, 0 failed. Log:
+    `measure/runs/bench_evidence_20261207/green-gate-p2e2-watch-catalog-e138911.log`.
+  - Evidence file: exit 0; 158 passed, 0 failed. Log:
+    `measure/runs/bench_evidence_20261207/green-gate-p2e2-evidence-file-e138911.log`.
+  - G-META-1: exit 0; `files=64 tests=1500 failed=0 known_red=3 new_red=0`.
+    Log: `measure/runs/bench_evidence_20261207/green-gate-p2e2-g-meta-1-e138911.log`.
+  - G-META-2: exit 0; `files=64 tests=1500 failed=0 known_red=3 new_red=0`.
+    Log: `measure/runs/bench_evidence_20261207/green-gate-p2e2-g-meta-2-e138911.log`.
+  - PROJECT_CHECKS: exit 0; `files=28 tests=495 failed=34 known_red=35
+    new_red=0`. The 34 failures are the allowed baseline reds. Log:
+    `measure/runs/bench_evidence_20261207/green-gate-p2e2-project-checks-e138911.log`.
+  - PROJECT_LINT: exit 0 (`exit=0` in the log). Log:
+    `measure/runs/bench_evidence_20261207/green-gate-p2e2-project-lint-e138911.log`.
+  The seven gates ran one at a time through `heavy-run.sh` with
+  `--maxWorkers=1`. The six PM-owned `docs/` files stayed dirty during every
+  gate run. No gate read them as a new red.
 
 ## Phase 2b: Part B reviews and acceptance (Part B, due 2026-12-11)
 
