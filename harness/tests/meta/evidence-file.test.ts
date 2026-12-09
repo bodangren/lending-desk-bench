@@ -616,8 +616,12 @@ describe("EV-1 to EV-11 file shape and publication", () => {
     "docs/index.html",
   ];
 
-  function jobOutputArgs(): string[] {
-    return INGEST_OUTPUTS.flatMap((rel) => ["--job-output", rel]);
+  // The seven --job-output paths of FR-26: the six ingest outputs plus the
+  // exporter's own output, which the job overwrites on every publish day.
+  const JOB_OUTPUT_PATHS = [...INGEST_OUTPUTS, "docs/assets/data/evidence.json"];
+
+  function jobOutputArgs(paths: string[] = INGEST_OUTPUTS): string[] {
+    return paths.flatMap((rel) => ["--job-output", rel]);
   }
 
   /** Create and commit the six listed paths, so a later edit is a tracked change. */
@@ -631,14 +635,25 @@ describe("EV-1 to EV-11 file shape and publication", () => {
     return git(scratch.repo, ["rev-parse", "HEAD"]);
   }
 
+  /** Create and commit the seven listed paths, so a later edit is a tracked change. */
+  function commitJobOutputs(scratch: Scratch): string {
+    for (const rel of JOB_OUTPUT_PATHS) {
+      const full = join(scratch.repo, rel);
+      if (!existsSync(full)) writeText(full, "{}\n");
+      git(scratch.repo, ["add", "--", rel]);
+    }
+    git(scratch.repo, ["commit", "-qm", "tracked job outputs"]);
+    return git(scratch.repo, ["rev-parse", "HEAD"]);
+  }
+
   function touchTracked(scratch: Scratch, rel: string): void {
     writeText(join(scratch.repo, rel), `${readFileSync(join(scratch.repo, rel), "utf8")}\n`);
   }
 
-  function flagRun(scratch: Scratch, head: string, outName: string): RunResult {
+  function flagRun(scratch: Scratch, head: string, outName: string, paths: string[] = INGEST_OUTPUTS): RunResult {
     return runExporter(
       scratch,
-      ["--clock", String(EXPECTED.clock), "--bench-commit", head, "--catalog", catalogArg(), ...jobOutputArgs()],
+      ["--clock", String(EXPECTED.clock), "--bench-commit", head, "--catalog", catalogArg(), ...jobOutputArgs(paths)],
       {},
       outName,
     );
@@ -648,13 +663,13 @@ describe("EV-1 to EV-11 file shape and publication", () => {
   it("R-DT-1 a listed dirty tree passes with --job-output and writes the file", async () => {
     await check("R-DT-1 listed dirty tree is allowed", () => {
       const scratch = makeScratch();
-      const head = commitIngestOutputs(scratch);
-      const control = flagRun(scratch, head, "evidence-rdt1-control.json");
+      const head = commitJobOutputs(scratch);
+      const control = flagRun(scratch, head, "evidence-rdt1-control.json", JOB_OUTPUT_PATHS);
       expect(control.status, `R-DT-1 clean tree with the flag must exit 0; stdout=${control.stdout} stderr=${control.stderr}`).toBe(0);
       expect(existsSync(control.out), "R-DT-1 control run must write the file").toBe(true);
-      for (const rel of INGEST_OUTPUTS) touchTracked(scratch, rel);
-      const dirty = flagRun(scratch, head, "evidence-rdt1.json");
-      expect(dirty.status, `R-DT-1 six listed paths dirty must exit 0; stdout=${dirty.stdout} stderr=${dirty.stderr}`).toBe(0);
+      for (const rel of JOB_OUTPUT_PATHS) touchTracked(scratch, rel);
+      const dirty = flagRun(scratch, head, "evidence-rdt1.json", JOB_OUTPUT_PATHS);
+      expect(dirty.status, `R-DT-1 seven listed paths dirty must exit 0; stdout=${dirty.stdout} stderr=${dirty.stderr}`).toBe(0);
       expect(existsSync(dirty.out), "R-DT-1 listed dirty tree must write the evidence file").toBe(true);
       const doc = readJson(dirty.out);
       expect(Number.isInteger(doc.revision), "R-DT-1 written file must hold a revision").toBe(true);
