@@ -594,9 +594,26 @@ describe("daily job", () => {
   });
   caseOf("6.3.9 none: cron-daily.sh publishes nothing", w => {
     jobSetup(w); run(w, "a-glm-5-2-2026w44-r1", "glm-5.2"); run(w, "a-batch-a-2026w44-r1", "batch-a");
-    const r = job(w); expect(r.status, `${JOB}: none is a skip; ${r.stderr}`).toBe(3);
+    const { repo } = pushRepo(w);
+    const callLog = join(w.root, "skip-call-log.txt");
+    writeFileSync(join(w.bin, "python3"), `#!/usr/bin/env bash
+case "$1" in
+  */watch-catalog.py) printf 'watch\\n' >> ${JSON.stringify(callLog)} ;;
+  */export-evidence.py) printf 'export\\n' >> ${JSON.stringify(callLog)} ;;
+esac
+exec /usr/bin/python3 "$@"
+`, { mode: 0o755 });
+    const r = runCopied(w, repo, false, {
+      PATH: `${join(w.root, "git-bin")}:${w.bin}:${dirname(process.execPath)}:/usr/bin:/bin`,
+    }).result;
+    expect(r.status, `${JOB}: none is a skip; ${r.stderr}`).toBe(3);
     assertJobPick(r, expected(null, "none", [], [2, 2, 0, 0], { this_week: ["batch-a", "glm-5.2"] }));
-    expect(readdirSync(w.days), JOB).toEqual([]); expect(calls(w), JOB).toEqual([]);
+    expect(readdirSync(w.days), JOB).toEqual([`${DATE}.json`]);
+    expect(record(w), `${JOB}: skip record must keep the date, reason, and empty run list`)
+      .toMatchObject({ date: DATE, reason: "no eligible model", run_ids: [] });
+    expect(readFileSync(callLog, "utf8").trim().split(/\r?\n/), `${JOB}: watch then export once`)
+      .toEqual(["watch", "export"]);
+    expect(calls(w), JOB).toEqual([]);
     expect(lines(r, "DAILY PUBLISH "), JOB).toEqual(["DAILY PUBLISH none"]);
     expect(readdirSync(w.runs).sort(), JOB).toEqual(["a-batch-a-2026w44-r1", "a-glm-5-2-2026w44-r1"]);
   });
@@ -1616,8 +1633,24 @@ describe("O1 conditions", () => {
   });
   caseOf("6.5.21 selector exit 3: the no-pick path stays", w => {
     jobSetup(w);
-    const r = job(w, [], { BENCH_DAILY_SELECT: writeSelect(w, 3) });
-    expect(readdirSync(w.days), `6.5.21: missing ${D14}; exit 3 must write no day record`).toEqual([]);
+    const { repo } = pushRepo(w);
+    const callLog = join(w.root, "selector-skip-call-log.txt");
+    writeFileSync(join(w.bin, "python3"), `#!/usr/bin/env bash
+case "$1" in
+  */watch-catalog.py) printf 'watch\\n' >> ${JSON.stringify(callLog)} ;;
+  */export-evidence.py) printf 'export\\n' >> ${JSON.stringify(callLog)} ;;
+esac
+exec /usr/bin/python3 "$@"
+`, { mode: 0o755 });
+    const r = runCopied(w, repo, false, {
+      PATH: `${join(w.root, "git-bin")}:${w.bin}:${dirname(process.execPath)}:/usr/bin:/bin`,
+      BENCH_DAILY_SELECT: writeSelect(w, 3),
+    }).result;
+    expect(readdirSync(w.days), `6.5.21: ${D14} exit 3 must write the skip-day record`).toEqual([`${DATE}.json`]);
+    expect(record(w), `6.5.21: ${D14} skip record must hold the reason and empty run list`)
+      .toMatchObject({ date: DATE, reason: "no eligible model", run_ids: [] });
+    expect(readFileSync(callLog, "utf8").trim().split(/\r?\n/), `6.5.21: ${D14} watch then export once`)
+      .toEqual(["watch", "export"]);
     expect(lines(r, "DAILY FAIL pick:"), `6.5.21: ${D14} must not print DAILY FAIL pick`).toEqual([]);
     expect(r.status, `6.5.21: missing ${D14} exit 3`).toBe(3);
     expect(lines(r, "DAILY PUBLISH "), `6.5.21: missing ${D14} DAILY PUBLISH none`).toEqual(["DAILY PUBLISH none"]);
