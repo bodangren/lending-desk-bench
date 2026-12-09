@@ -2404,7 +2404,7 @@ The two live days of task 2.8 run after this phase passes.
 The review tasks sit in this phase by the orchestrator decision of 2026-12-09.
 The preamble rule that later-role tasks live in a `b` phase does not apply here.
 
-- [ ] 2.22 Red: Extend `harness/tests/meta/standing-routine.test.ts` with the
+- [~] 2.22 Red: Extend `harness/tests/meta/standing-routine.test.ts` with the
   FR-25 cases. Owner role: mid-red.
   Generate the cases from the FR-25 table.
   Loop over each FR-25 table row in the test file.
