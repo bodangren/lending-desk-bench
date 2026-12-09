@@ -2522,7 +2522,7 @@ The ingest rewrites six tracked `docs/` files.
 The exporter then refuses the tree and exits 2.
 Task 2.8 cannot pass while the defect stays.
 
-- [~] 2.31 Red: Add the FR-26 tests R-DT-1 to R-DT-6. Owner role: mid-red.
+- [x] 2.31 Red: Add the FR-26 tests R-DT-1 to R-DT-6. Owner role: mid-red.
   Put R-DT-5 and R-DT-6 in `harness/tests/meta/standing-routine.test.ts`.
   Put R-DT-1 to R-DT-4 in the evidence-file test file that holds EV-6.
   Write tests only.
@@ -2530,9 +2530,9 @@ Task 2.8 cannot pass while the defect stays.
   Weaken no existing assertion.
   Keep EV-6 unchanged in meaning.
   Run no model and no network call in each case.
-  Evidence: Red commit adds R-DT-1 to R-DT-4 in
-  `harness/tests/meta/evidence-file.test.ts` and R-DT-5 to R-DT-6 in
-  `harness/tests/meta/standing-routine.test.ts`.
+  Evidence: `91b70eb766b8ee8744f2ef5c970e413782d64c9a` adds R-DT-1 to
+  R-DT-4 in `harness/tests/meta/evidence-file.test.ts` and R-DT-5 to R-DT-6
+  in `harness/tests/meta/standing-routine.test.ts`.
   `heavy-run.sh` on the evidence file gave exit 1, 145 passed, 3 failed.
   The failing cases are R-DT-1, R-DT-2 and R-DT-4.
   Each fails on the current code with exit 2 and the message
@@ -2544,13 +2544,20 @@ Task 2.8 cannot pass while the defect stays.
   The failing cases are R-DT-5 and R-DT-6.
   The job copy leaves the six ingest outputs dirty and the exporter stub
   receives no `--job-output` value (`[]`), so the job exits 2.
-- [ ] 2.32 Red gate: Run the gate test files through `heavy-run.sh`, one file
+- [x] 2.32 Red gate: Run the gate test files through `heavy-run.sh`, one file
   at a time. Save the logs under `measure/runs/bench_evidence_20261207/`.
   Owner role: mid-red.
   Gate command: `measure_interphase_checks.py role-gate --role mid-red --track
   bench_evidence_20261207 --phase "Phase 2e: Part B ingest dirty-tree fix (FR-26)"
   --baseline e3d7f0b`.
   Record the exit code and the failing R-DT case names in this task.
+  Evidence: gate exit code 0 (`PASS: mid-red gate passed`) with
+  `RED_TEST_COMMAND` on both files at `91b70eb`.
+  Failing R-DT cases: R-DT-1, R-DT-2, R-DT-4 in the evidence-file run (145
+  passed, 3 failed) and R-DT-5, R-DT-6 in the standing-routine run (95
+  passed, 2 failed).
+  R-DT-3 passes as the EV-6 guard.
+  Log: `measure/runs/bench_evidence_20261207/red-p2e-a8cf717.log`.
 - [ ] 2.33 Green: Implement FR-26 in `harness/export-evidence.py` and
   `harness/cron-daily.sh`. Owner role: jr-green.
   Make the smallest change.
