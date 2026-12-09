@@ -2448,8 +2448,10 @@ The preamble rule that later-role tasks live in a `b` phase does not apply here.
   `measure/runs/bench_evidence_20261207/red-p2d-d1fa94c.log`.
   The gate run output is in:
   `measure/runs/bench_evidence_20261207/red-p2d-gate-afa1470.log`.
-- [ ] 2.24 Green: Implement FR-25 in `harness/cron-daily.sh`. Owner role:
+- [~] 2.24 Green: Implement FR-25 in `harness/cron-daily.sh`. Owner role:
   jr-green.
+  Task-start commit: `d7c21d8`. Role log:
+  `measure/runs/bench_evidence_20261207/green-p2d-11d8367.log`.
   Write the day record on a pinned skip.
   Set the reason to `no high-use model` in list mode.
   Set the reason to `no eligible model` in non-list mode.
