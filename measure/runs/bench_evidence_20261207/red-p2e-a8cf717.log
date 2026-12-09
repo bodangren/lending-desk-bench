@@ -1,0 +1,42 @@
+Red phase log: Phase 2e (Part B ingest dirty-tree fix, FR-26), tasks 2.31 and 2.32
+role: mid-red
+track: bench_evidence_20261207
+phase: Phase 2e: Part B ingest dirty-tree fix (FR-26)
+role_base_sha: a8cf717c07e3be734405c3457f3beb641d4907c0
+phase_base_sha / gate baseline: e3d7f0bd32c935f5c5b398261a83fe5ec5511772
+red commit: 91b70eb766b8ee8744f2ef5c970e413782d64c9a
+plan commit: 3e3ab42af7581158bce9d6e162849add865be3d5
+
+Test run 1 (evidence file):
+TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && BENCH_META=1 npx vitest run tests/meta/evidence-file.test.ts --maxWorkers=1"
+Result: exit 1. Test Files 1 failed. Tests 3 failed | 145 passed (148).
+Failing: R-DT-1 a listed dirty tree passes with --job-output and writes the file; R-DT-2 a listed dirty path plus an unlisted dirty path exits 2 with no file; R-DT-4 a staged listed change is allowed; a staged unlisted change exits 2.
+R-DT-1 and the allowed half of R-DT-4 fail on exit 2 from the parser: "export-evidence: error: unrecognized arguments: --job-output ...". R-DT-2 fails on the dirty-tree message assertion (the parser error replaces it).
+R-DT-3 (no flag, listed path dirty: exit 2) passes on current code as the intended EV-6 guard.
+
+Test run 2 (standing routine):
+TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && BENCH_META=1 npx vitest run tests/meta/standing-routine.test.ts --maxWorkers=1"
+Result: exit 1. Test Files 1 failed. Tests 2 failed | 95 passed (97).
+Failing: R-DT-5 a picked day with ingest outputs exports through the job-output list; R-DT-6 the job-output list equals the six ingest outputs and no other path.
+The ingest hook rewrites the six tracked docs paths. The exporter stub reports "dirty tree: the repository has uncommitted changes" and receives an empty --job-output list ([]). The job exits 2 with "DAILY FAIL evidence: exporter exited 2".
+
+Red gate (task 2.32):
+RED_TEST_COMMAND='TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && BENCH_META=1 npx vitest run tests/meta/evidence-file.test.ts tests/meta/standing-routine.test.ts --maxWorkers=1"' python3 /home/daniebo/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --repo /home/daniebo/Desktop/lending-desk-bench --role mid-red --track bench_evidence_20261207 --phase "Phase 2e: Part B ingest dirty-tree fix (FR-26)" --baseline e3d7f0bd32c935f5c5b398261a83fe5ec5511772 --log-file measure/runs/bench_evidence_20261207/red-p2e-a8cf717.log
+Gate output: "INFO: no heavy-run wrapper found; running gate commands directly" then "PASS: mid-red gate passed".
+Gate exit code: 0.
+Failing R-DT case names expected by the gate: R-DT-1, R-DT-2, R-DT-4, R-DT-5, R-DT-6. R-DT-3 passes as the EV-6 guard.
+
+MEASURE_AGENT_RESULT
+role: mid-red
+status: pass
+track: bench_evidence_20261207
+phase: Phase 2e: Part B ingest dirty-tree fix (FR-26)
+baseline_sha: e3d7f0bd32c935f5c5b398261a83fe5ec5511772
+role_base_sha: a8cf717c07e3be734405c3457f3beb641d4907c0
+commits: 91b70eb766b8ee8744f2ef5c970e413782d64c9a, 3e3ab42af7581158bce9d6e162849add865be3d5, and the commit that adds this log
+tests_run: tests/meta/evidence-file.test.ts (148: 145 pass, 3 fail); tests/meta/standing-routine.test.ts (97: 95 pass, 2 fail); role-gate exit 0
+files_changed: harness/tests/meta/evidence-file.test.ts, harness/tests/meta/standing-routine.test.ts, measure/tracks/bench_evidence_20261207/plan.md, measure/runs/bench_evidence_20261207/red-p2e-a8cf717.log
+plan_updates: 2.31 [x] with the Red commit and failing case evidence; 2.32 [x] with gate exit 0 and failing case names
+known_failures: R-DT-1, R-DT-2, R-DT-4, R-DT-5, R-DT-6 fail as intended at 91b70eb; R-DT-3 passes on purpose as the EV-6 guard
+handoff: jr-green implements the repeatable --job-output flag in harness/export-evidence.py (exact repo-relative path match, same exit 2 message, no write for an unlisted path, no flag keeps the old rule) and passes the six ingest outputs from PUBLISH_ALLOW on every export call in harness/cron-daily.sh
+END_MEASURE_AGENT_RESULT
