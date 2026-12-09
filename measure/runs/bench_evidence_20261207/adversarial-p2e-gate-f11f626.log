@@ -1,0 +1,113 @@
+INFO: no heavy-run wrapper found; running gate commands directly
+FAIL: audit status must be pass, got 'fail'; F1 [Blocker] adversarial-testing: harness/cron-daily.sh:1331-1340 and :1479-1486 with harness/export-evidence.py:462 and :480-481. After a day that exports a new evidence revision (exit 0), the working tree keeps docs/assets/data/evidence.json modified: the exporter writes the file at export-evidence.py:2471, the publication commits a copy in the worktree on origin/main, and `git merge --ff-only origin/main` at cron-daily.sh:1485 is refused because the published paths are modified (git prints `Your local changes to the following files would be overwritten by merge`). The job-output list holds the six ingest outputs only. The next day the real exporter finds the seventh modified tracked path, exits 2 with `dirty tree: the repository has uncommitted changes`, and the job prints `DAILY FAIL evidence: exporter exited 2`. Task 2.8 (two successive days) cannot pass after a publish day, so the Phase 2e goal `Task 2.8 cannot pass while this defect stays` is not met. The code follows the FR-26 rule text (the six paths of the finding), so the fix needs a spec or plan decision: add the exporter's own output path to the list, or restore the published paths in the working tree after the push. Tests: ADV-DT-13 (local main equals origin/main) and ADV-DT-14 (local main holds an unpublished commit, the live state of 2026-12-10 with 24 commits ahead of origin/main) stay red. ADV-DT-15 passes when only evidence.json is restored after day 1. ADV-DT-10 shows the same refusal in the exporter alone.
+FAIL: PROJECT_TESTS failed (expected success, exit 1): TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && BENCH_META=1 npx vitest run tests/meta/evidence-file.test.ts --maxWorkers=1" && TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && BENCH_META=1 npx vitest run tests/meta/standing-routine.test.ts --maxWorkers=1"
+FAIL: V-DT-14 two successive days export when local main holds an unpublished commit 5495ms
+     ✓ ADV-DT-15 with evidence.json restored after day 1, day 2 exports through the six listed paths 5982ms
+   ✓ guards that pass at Red (1)
+     ✓ SR-G2 standing fixtures parse and hold labeled values 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/meta/standing-routine.test.ts > Phase 2e adversarial job rows > ADV-DT-13 two successive days export when local main equals origin/main
+AssertionError: ADV-DT-13 day 2 must exit 0 or 3 with the real exporter; got 2
+tracked changes after day 1:
+M docs/assets/data/benchmark.json
+ M docs/assets/data/bugfix.json
+ M docs/assets/data/evidence.json
+ M docs/assets/data/model-guide.json
+ M docs/assets/data/real-work.json
+ M docs/assets/data/tracks.json
+ M docs/index.html
+day 2 output:
+DAILY START 2026-12-10T05:02:48+07:00
+DAILY OPENCODE_HOME /tmp/pg-green/standing-routine-isKWh8/repo/.tmp/opencode-host-daily-264396
+DAILY CATCHUP local=2026-12-20 run_day=yes board=11 due=20
+DAILY HEAVY /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh
+DAILY GO-GUARD weekly=10 monthly=10
+DAILY GO-GUARD weekly=10 monthly=10
+DAILY GO-GUARD weekly=10 monthly=10
+DAILY GO-GUARD weekly=10 monthly=10
+DAILY RUNNER exit=0
+DAILY RUNS 8
+DAILY INGEST OK 2026-12-09
+DAILY WATCH events=0
+dirty tree: the repository has uncommitted changes
+OPENCODE_HOME CLEANUP stopped=0 path=/tmp/pg-green/standing-routine-isKWh8/repo/.tmp/opencode-host-daily-264396
+DAILY NOTIFY lending-desk-daily FAIL 2026-12-20 exit=2: evidence: exporter exited 2 log=reports/cron-daily.log
+
+DAILY FAIL evidence: exporter exited 2
+: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/meta/standing-routine.test.ts:1599:8
+    1597|     expect([0, 3].includes(day2.status as number),
+    1598|       `ADV-DT-13 day 2 must exit 0 or 3 with the real exporter; got ${…
+    1599|       .toBe(true);
+       |        ^
+    1600|   });
+    1601|
+ ❯ tests/meta/standing-routine.test.ts:612:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/meta/standing-routine.test.ts > Phase 2e adversarial job rows > ADV-DT-14 two successive days export when local main holds an unpublished commit
+AssertionError: ADV-DT-14 day 2 must exit 0 or 3 with the real exporter; got 2
+tracked changes after day 1:
+M docs/assets/data/benchmark.json
+ M docs/assets/data/bugfix.json
+ M docs/assets/data/evidence.json
+ M docs/assets/data/model-guide.json
+ M docs/assets/data/real-work.json
+ M docs/assets/data/tracks.json
+ M docs/index.html
+day 2 output:
+DAILY START 2026-12-10T05:02:53+07:00
+DAILY OPENCODE_HOME /tmp/pg-green/standing-routine-WW3ryw/repo/.tmp/opencode-host-daily-265763
+DAILY CATCHUP local=2026-12-20 run_day=yes board=11 due=20
+DAILY HEAVY /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh
+DAILY GO-GUARD weekly=10 monthly=10
+DAILY GO-GUARD weekly=10 monthly=10
+DAILY GO-GUARD weekly=10 monthly=10
+DAILY GO-GUARD weekly=10 monthly=10
+DAILY RUNNER exit=0
+DAILY RUNS 8
+DAILY INGEST OK 2026-12-09
+DAILY WATCH events=0
+dirty tree: the repository has uncommitted changes
+OPENCODE_HOME CLEANUP stopped=0 path=/tmp/pg-green/standing-routine-WW3ryw/repo/.tmp/opencode-host-daily-265763
+DAILY NOTIFY lending-desk-daily FAIL 2026-12-20 exit=2: evidence: exporter exited 2 log=reports/cron-daily.log
+
+DAILY FAIL evidence: exporter exited 2
+: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/meta/standing-routine.test.ts:1613:8
+    1611|     expect([0, 3].includes(day2.status as number),
+    1612|       `ADV-DT-14 day 2 must exit 0 or 3 with the real exporter; got ${…
+    1613|       .toBe(true);
+       |        ^
+    1614|   });
+    1615|
+ ❯ tests/meta/standing-routine.test.ts:612:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 104 passed (106)
+   Start at  05:00:28
+   Duration  153.98s (tests 100%)
+
+JSON report written to /home/daniebo/Desktop/lending-desk-bench/harness/results.json
+
+ROLE_GATE_EXIT=1
