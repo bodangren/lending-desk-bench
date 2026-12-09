@@ -2643,13 +2643,23 @@ Task 2.8 cannot pass while the defect stays.
     `dirty tree: the repository has uncommitted changes`.
   Weaken no assertion.
   Write tests only.
-- [ ] 2.40 Red gate: Run the gate test files through `heavy-run.sh`, one file
+- [x] 2.40 Red gate: Run the gate test files through `heavy-run.sh`, one file
   at a time. Save the logs under
   `measure/runs/bench_evidence_20261207/`. Owner role: mid-red.
   Run the role gate `measure_interphase_checks.py role-gate --role mid-red
   --track bench_evidence_20261207` with baseline `e3d7f0b`.
   ADV-DT-13 and ADV-DT-14 are red by design.
   Record the exit code and the failing case names in this task.
+  Gate at baseline `e3d7f0b`: exit 1.
+  `FAIL: Mid Red changed non-test/non-Measure files`;
+  `FAIL: - harness/cron-daily.sh`; `FAIL: - harness/export-evidence.py`.
+  Cause: the phase baseline predates the Phase 2e Green commit `f291a55`,
+  so the gate reads Green's production files in `e3d7f0b..HEAD`.
+  The RED_TEST_COMMAND ran and failed as expected (9 failing cases listed
+  in task 2.39).
+  Control at `role_base_sha` `8be8e97`: exit 0, `PASS: mid-red gate passed`.
+  The Red commit `827a24a` holds tests and Measure docs only.
+  Log: `measure/runs/bench_evidence_20261207/red-p2e-seventh-8be8e97.log`.
 - [ ] 2.41 Green: Make the smallest change. Owner role: jr-green.
   Pass `docs/assets/data/evidence.json` from `harness/cron-daily.sh` as the
   seventh `--job-output` value.

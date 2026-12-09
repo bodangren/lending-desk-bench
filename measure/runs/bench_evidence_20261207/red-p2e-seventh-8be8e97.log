@@ -1,0 +1,84 @@
+Red phase log: Phase 2e follow-up Red round (FR-26, seven job outputs), tasks 2.39 and 2.40
+role: mid-red
+track: bench_evidence_20261207
+phase: Phase 2e: Part B ingest dirty-tree fix (FR-26)
+role_base_sha: 8be8e977496f13b6ef31751c8b2d3fa0cc8a2e70
+phase_base_sha / gate baseline: e3d7f0bd32c935f5c5b398261a83fe5ec5511772
+red commit: 827a24a52dd760a5d8f6f332416d5b4aeb18ad13
+plan commit: be0584f7bcd73d2d53b99105fc2e0575b854ba07
+
+Test run 1 (evidence file):
+TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && BENCH_META=1 npx vitest run tests/meta/evidence-file.test.ts --maxWorkers=1"
+Result: exit 0. Test Files 1 passed (1). Tests 158 passed (158).
+R-DT-1 now commits and dirties the seven listed paths, including
+docs/assets/data/evidence.json. It passes on current code as the flag guard:
+the exporter already ignores any path given with --job-output.
+No ADV-DT row changed: ADV-DT-10 still gives exit 2 for a dirty evidence.json
+when it is not in the six-value list, and the unlisted-path rows stay red-free.
+
+Test run 2 (standing routine):
+TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && BENCH_META=1 npx vitest run tests/meta/standing-routine.test.ts --maxWorkers=1"
+Result: exit 1. Test Files 1 failed (1). Tests 9 failed | 97 passed (106).
+Failing:
+- R-DT-5 a picked day with ingest outputs exports through the job-output list:
+  "the exporter must receive the seven paths" (the job passes six).
+- R-DT-5b an unrelated tracked change fails the job with the list passed:
+  the exporter receives six paths, not seven.
+- R-DT-6 the job-output list equals the six ingest outputs plus evidence.json
+  and no other path: got six paths, expected 6 to be 7. The passed list is
+  benchmark, tracks, bugfix, real-work, model-guide and docs/index.html;
+  docs/assets/data/evidence.json is absent.
+- ADV-DT-11 the job passes the seven paths and no other value: normal picked
+  day; FR-25 skip day; list mode picked day; list mode skip day. Each row:
+  "seven --job-output values, one for each path: expected 6 to be 7".
+- ADV-DT-13 two successive days export when local main equals origin/main:
+  day 2 exits 2 with "dirty tree: the repository has uncommitted changes"
+  and "DAILY FAIL evidence: exporter exited 2". The tracked changes after
+  day 1 are the six ingest outputs and " M docs/assets/data/evidence.json".
+- ADV-DT-14 two successive days export when local main holds an unpublished
+  commit: the same day 2 exit 2.
+Passing guards:
+- R-DT-1 in evidence-file.test.ts (seven listed paths export).
+- ADV-DT-12 (a publish-off run and a dry run pass no export call).
+- ADV-DT-15 (after a restore of evidence.json, day 2 exports).
+- The earlier 97 rows of standing-routine.test.ts.
+
+Red gate (task 2.40) while 2.40 was the `[~]` task:
+Command, with the baseline the task names (phase base e3d7f0b):
+RED_TEST_COMMAND='TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && BENCH_META=1 npx vitest run tests/meta/evidence-file.test.ts tests/meta/standing-routine.test.ts --maxWorkers=1"' python3 /home/daniebo/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --repo /home/daniebo/Desktop/lending-desk-bench --role mid-red --track bench_evidence_20261207 --phase "Phase 2e: Part B ingest dirty-tree fix (FR-26)" --baseline e3d7f0bd32c935f5c5b398261a83fe5ec5511772 --log-file measure/runs/bench_evidence_20261207/red-p2e-seventh-8be8e97.log
+Result: exit 1. Output, verbatim:
+INFO: no heavy-run wrapper found; running gate commands directly
+FAIL: Mid Red changed non-test/non-Measure files
+FAIL: - harness/cron-daily.sh
+FAIL: - harness/export-evidence.py
+Cause: the task 2.40 baseline is the Phase 2e base e3d7f0b, which predates
+the Phase 2e Green commit f291a55. That commit changed both production
+files. The gate's non-test check reads every commit of this track in
+phase_base_sha..HEAD, so it names Green's files, not this Red work.
+The RED_TEST_COMMAND itself ran and exited nonzero as expected: the gate
+added no RED_TEST_COMMAND feedback line.
+Control run at role_base_sha 8be8e977496f13b6ef31751c8b2d3fa0cc8a2e70,
+so the range holds only this Red work's two commits:
+RED_TEST_COMMAND='TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && BENCH_META=1 npx vitest run tests/meta/evidence-file.test.ts tests/meta/standing-routine.test.ts --maxWorkers=1"' python3 /home/daniebo/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --repo /home/daniebo/Desktop/lending-desk-bench --role mid-red --track bench_evidence_20261207 --phase "Phase 2e: Part B ingest dirty-tree fix (FR-26)" --baseline 8be8e977496f13b6ef31751c8b2d3fa0cc8a2e70 --log-file measure/runs/bench_evidence_20261207/red-p2e-seventh-8be8e97.log
+Result: exit 0. Output, verbatim:
+INFO: no heavy-run wrapper found; running gate commands directly
+PASS: mid-red gate passed
+The control proves this Red round changed tests and Measure docs only, and
+the Red command fails for the FR-26 reasons. The named-baseline refusal is
+a phase-scope artifact for the orchestrator to decide on.
+
+
+MEASURE_AGENT_RESULT
+role: mid-red
+status: fail
+track: bench_evidence_20261207
+phase: Phase 2e: Part B ingest dirty-tree fix (FR-26)
+baseline_sha: e3d7f0bd32c935f5c5b398261a83fe5ec5511772
+role_base_sha: 8be8e977496f13b6ef31751c8b2d3fa0cc8a2e70
+commits: 827a24a52dd760a5d8f6f332416d5b4aeb18ad13, be0584f7bcd73d2d53b99105fc2e0575b854ba07, and the commit that adds this log and the 2.40 plan line
+tests_run: tests/meta/evidence-file.test.ts via heavy-run.sh exit 0 (158 passed); tests/meta/standing-routine.test.ts via heavy-run.sh exit 1 (97 passed, 9 failed); role-gate at the named baseline e3d7f0b exit 1 (non-test files of the earlier Green commit f291a55); control role-gate at role_base_sha 8be8e97 exit 0 (PASS: mid-red gate passed); both gate runs watched RED_TEST_COMMAND exit nonzero as expected
+files_changed: harness/tests/meta/evidence-file.test.ts, harness/tests/meta/standing-routine.test.ts, measure/tracks/bench_evidence_20261207/plan.md, measure/runs/bench_evidence_20261207/red-p2e-seventh-8be8e97.log
+plan_updates: 2.39 [x] with the Red commit and failing case evidence; 2.40 [x] with both gate results and the failing case names
+known_failures: R-DT-5, R-DT-5b, R-DT-6, ADV-DT-11 (four rows), ADV-DT-13 and ADV-DT-14 fail by design at 827a24a; the job-list rows fail on the six-versus-seven count, and ADV-DT-13/14 fail on the day 2 exit 2; R-DT-1, ADV-DT-12 and ADV-DT-15 pass as guards; the named-baseline gate exits 1 only on Green's harness/cron-daily.sh and harness/export-evidence.py from f291a55
+handoff: The Red tests are sound and the Red command fails for the FR-26 reasons. The task 2.40 gate at phase base e3d7f0b refuses on the Phase 2e Green production commit f291a55; the same gate at role_base_sha 8be8e97 exits 0. Orchestrator: accept the control run or name a Red-round baseline after f291a55, then hand task 2.41 to jr-green to add docs/assets/data/evidence.json as the seventh --job-output value from PUBLISH_ALLOW in harness/cron-daily.sh. Do not restore evidence.json after the push. Do not stage the six PM-owned docs/ files or the untracked .opencode/, harness/harness/ and harness/wt.txt. Nothing pushed.
+END_MEASURE_AGENT_RESULT
