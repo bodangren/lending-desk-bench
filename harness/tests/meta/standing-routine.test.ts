@@ -595,6 +595,11 @@ function dayText(f: Fixture): string {
   return parts.join("\n");
 }
 
+function dayRecord(f: Fixture, date: string): Json | null {
+  const path = join(f.days, `${date}.json`);
+  return existsSync(path) ? readJson(path) : null;
+}
+
 function jobCase(label: string, body: (f: Fixture) => void): void {
   it(label, async () => {
     console.log(`=== ${label} ===`);
@@ -830,14 +835,15 @@ const U1_ROWS: U1Row[] = [];
       for (const picked of [true, false]) {
         n += 1;
         const frozen = date < "2026-12-18";
+        const skipRefresh = !picked && mode !== "dry";
         U1_ROWS.push({
           id: `R-U1-${n}`,
           date, mode, picked,
           batch: picked && !frozen,
-          exit: !picked ? (mode === "dry" ? 0 : 3) : (frozen && mode !== "dry" ? 3 : 0),
+          exit: skipRefresh ? 0 : (!picked ? 0 : (frozen && mode !== "dry" ? 3 : 0)),
           freezeLines: picked && frozen ? 1 : 0,
-          watchExport: picked && mode !== "dry" ? ["watch", "export"] : [],
-          publication: picked && mode !== "dry",
+          watchExport: (picked || skipRefresh) && mode !== "dry" ? ["watch", "export"] : [],
+          publication: (picked || skipRefresh) && mode !== "dry",
           planned: mode === "dry" && picked ? (frozen ? 0 : 4) : null,
         });
       }
@@ -886,6 +892,118 @@ describe("FR-24 U1 Go freeze guard table", () => {
       expect(at, "R-U1-31 freeze date constant: one GO_FREEZE_END line must hold the freeze date").toBeGreaterThanOrEqual(0);
       const near = cronLines.slice(Math.max(0, at - 3), at + 4).join("\n");
       expect(near.includes("FR-10"), "R-U1-31 freeze date constant: a comment beside GO_FREEZE_END must cite FR-10").toBe(true);
+    });
+  });
+});
+
+// ---------- FR-25: refresh the evidence file on pinned skip days ----------
+
+const SKIP_DATE = "2026-12-19";
+const SKIP_ROWS = [
+  { id: "R-SK-1", name: "list-mode pinned skip writes its day record", list: true },
+  { id: "R-SK-2", name: "pinned skip runs watch then export once", list: true },
+  { id: "R-SK-3", name: "export exit 3 records reason and does not publish", list: true },
+  { id: "R-SK-4", name: "writing exporter publishes and exits zero", list: true },
+  { id: "R-SK-5", name: "non-list pinned skip refreshes", list: false },
+  { id: "R-SK-6", name: "dry pinned skip keeps all refresh steps off", list: true },
+  { id: "R-SK-7", name: "publish-off pinned skip keeps refresh steps off", list: true },
+  { id: "R-SK-8", name: "lock stop keeps refresh steps off", list: true },
+  { id: "R-SK-9", name: "last-start stop keeps refresh steps off", list: true },
+];
+
+describe("FR-25 skip-day refresh table", () => {
+  for (const row of SKIP_ROWS) {
+    jobCase(`${row.id} ${row.name}`, (f) => {
+      const { pick, batchLog } = fr24Setup(f, 10, 10);
+      if (row.list) {
+        const pricing = readJson(f.pricing);
+        pricing.pick_min_requests_per_month = 1;
+        writeFileSync(f.pricing, `${JSON.stringify(pricing)}\n`);
+      }
+      const picked = row.id === "R-SK-9";
+      const baseEnv = fr24Env(f, pick, batchLog, SKIP_DATE, picked);
+      if (row.id === "R-SK-8") {
+        script(join(f.bin, "flock"), "#!/usr/bin/env bash\nexit 1\n");
+      }
+      const opts: { args?: string[]; env?: Record<string, string> } = { env: baseEnv };
+      let mode = "write";
+      if (row.id === "R-SK-3") mode = "exit3";
+      if (row.id === "R-SK-6") opts.args = ["--dry-run"];
+      if (row.id === "R-SK-7") opts.env = { ...baseEnv, BENCH_DAILY_PUBLISH: "0" };
+      if (row.id === "R-SK-9") {
+        opts.env = { ...baseEnv, BENCH_DAILY_LAST_START: "01:00", BENCH_DAILY_NOW: "01:00" };
+      }
+      const r = runJob(f, mode, opts);
+      const record = dayRecord(f, SKIP_DATE);
+      const label = `${row.id} ${row.name}`;
+      const expectedReason = row.list ? "no high-use model" : "no eligible model";
+
+      if (row.id === "R-SK-1") {
+        expect(record, `${label}: day record must exist`).not.toBeNull();
+        expect(record?.date, `${label}: record date`).toBe(SKIP_DATE);
+        expect(record?.reason, `${label}: skip reason`).toBe(expectedReason);
+        expect(record?.run_ids, `${label}: run ids`).toEqual([]);
+      } else if (row.id === "R-SK-2") {
+        expect(callLog(f), `${label}: watch must precede export, each once`).toEqual(["watch", "export"]);
+      } else if (row.id === "R-SK-3") {
+        expect(r.status, `${label}: exit code`).toBe(3);
+        expect(callLog(f), `${label}: watch and export calls`).toEqual(["watch", "export"]);
+        expect(originHead(f), `${label}: origin must stay unchanged`).toBe(f.initial);
+        expect(record?.evidence_export_reason, `${label}: export reason in day record`)
+          .toBe("evidence: no content change: SR_STUB_NO_CHANGE");
+      } else if (row.id === "R-SK-4") {
+        const origin = originHead(f);
+        expect(r.status, `${label}: exit code`).toBe(0);
+        expect(callLog(f), `${label}: watch and export calls`).toEqual(["watch", "export"]);
+        expect(origin, `${label}: origin must move`).not.toBe(f.initial);
+        expect(commitFiles(f, origin), `${label}: evidence file must publish`)
+          .toContain("docs/assets/data/evidence.json");
+        expect(record?.reason, `${label}: skip reason stays in record`).toBe(expectedReason);
+      } else if (row.id === "R-SK-5") {
+        expect(record?.reason, `${label}: non-list reason`).toBe(expectedReason);
+        expect(callLog(f), `${label}: watch and export calls`).toEqual(["watch", "export"]);
+        expect(originHead(f), `${label}: publication must move origin`).not.toBe(f.initial);
+      } else if (row.id === "R-SK-6") {
+        expect(r.status, `${label}: exit code`).toBe(0);
+        expect(record, `${label}: no day record`).toBeNull();
+        expect(callLog(f), `${label}: no watch or export`).toEqual([]);
+        expect(originHead(f), `${label}: no publication`).toBe(f.initial);
+      } else if (row.id === "R-SK-7") {
+        expect(r.status, `${label}: exit code`).toBe(3);
+        expect(record?.reason, `${label}: skip reason`).toBe(expectedReason);
+        expect(callLog(f), `${label}: no watch or export`).toEqual([]);
+        expect(originHead(f), `${label}: no publication`).toBe(f.initial);
+      } else if (row.id === "R-SK-8") {
+        expect(r.status, `${label}: exit code`).toBe(3);
+        expect(lines(r, "DAILY SKIP lock held"), `${label}: lock stop line`).toEqual(["DAILY SKIP lock held"]);
+        expect(record, `${label}: no day record`).toBeNull();
+        expect(callLog(f), `${label}: no watch or export`).toEqual([]);
+        expect(originHead(f), `${label}: no publication`).toBe(f.initial);
+      } else if (row.id === "R-SK-9") {
+        expect(r.status, `${label}: exit code`).toBe(0);
+        expect(lines(r, "DAILY STOP last-start "), `${label}: last-start stop line`)
+          .toEqual(["DAILY STOP last-start 01:00"]);
+        expect(record, `${label}: no day record`).toBeNull();
+        expect(callLog(f), `${label}: no watch or export`).toEqual([]);
+        expect(originHead(f), `${label}: no publication`).toBe(f.initial);
+      }
+      expect(fr24BatchCalls(batchLog), `${label}: no model batch starts`).toEqual([]);
+    });
+  }
+
+  it("R-SK-10 supersedes exactly the ten unpicked live and list U1 rows", async () => {
+    await check("R-SK-10 superseded U1 rows refresh", () => {
+      const superseded = [
+        "R-U1-2", "R-U1-4", "R-U1-8", "R-U1-10", "R-U1-14",
+        "R-U1-16", "R-U1-20", "R-U1-22", "R-U1-26", "R-U1-28",
+      ];
+      const changed = U1_ROWS.filter((row) => superseded.includes(row.id));
+      expect(changed.map((row) => row.id)).toEqual(superseded);
+      for (const row of changed) {
+        expect(row.exit, `${row.id}: writing exporter exit`).toBe(0);
+        expect(row.watchExport, `${row.id}: watch and export`).toEqual(["watch", "export"]);
+        expect(row.publication, `${row.id}: publication`).toBe(true);
+      }
     });
   });
 });
