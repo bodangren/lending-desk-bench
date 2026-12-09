@@ -2574,7 +2574,7 @@ Task 2.8 cannot pass while the defect stays.
   R-DT-5 and R-DT-6 fail on the missing `--job-output` list, not on a
   setup error.
   Log: `measure/runs/bench_evidence_20261207/red-p2e-fix-96050f8.log`.
-- [ ] 2.33 Green: Implement FR-26 in `harness/export-evidence.py` and
+- [x] 2.33 `f291a55` Green: Implement FR-26 in `harness/export-evidence.py` and
   `harness/cron-daily.sh`. Owner role: jr-green.
   Make the smallest change.
   Add the repeatable `--job-output` flag to the clean-tree check.
@@ -2582,7 +2582,14 @@ Task 2.8 cannot pass while the defect stays.
   Keep the exit 2 message and the no-write rule for an unlisted path.
   Change no other exit path.
   Run the gates on local `main`.
-  Do not push anything.
+  Do not push anything. Evidence: `f291a55`. The exporter ignores only exact
+  listed tracked paths when the flag is present. The flag rejects absolute
+  paths and any path containing `..`. Without the flag, the existing check
+  stays unchanged. The job derives its six output arguments from
+  `PUBLISH_ALLOW`; no broader tree is allowed. `evidence-file.test.ts` exits
+  0 (148 passed), `standing-routine.test.ts` exits 0 (98 passed),
+  `bash -n harness/cron-daily.sh` exits 0, and `python3 -m py_compile
+  harness/export-evidence.py` exits 0. The gate run is recorded in task 2.34.
 - [ ] 2.34 Green gate: Run the Phase 2e gates through `heavy-run.sh`. Save the
   logs under `measure/runs/bench_evidence_20261207/`. Owner role: jr-green.
   Run the standing-routine file, the watch-catalog file, and the evidence-file
