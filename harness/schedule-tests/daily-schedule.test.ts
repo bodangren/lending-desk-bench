@@ -616,6 +616,24 @@ exec /usr/bin/python3 "$@"
     expect(calls(w), JOB).toEqual([]);
     expect(lines(r, "DAILY PUBLISH "), JOB).toEqual(["DAILY PUBLISH none"]);
     expect(readdirSync(w.runs).sort(), JOB).toEqual(["a-batch-a-2026w44-r1", "a-glm-5-2-2026w44-r1"]);
+    const cronPath = join(repo, "harness/cron-daily.sh");
+    const cron = readFileSync(cronPath, "utf8");
+    const neutralized = cron.replace(/no_model_end\(\) \{[\s\S]*?\n\}/, `no_model_end() {
+  echo "DAILY SKIP no eligible model"
+  echo "DAILY PUBLISH none"
+  echo "DAILY END $(date -Is)"
+  exit "$SKIP_RC"
+}`);
+    expect(neutralized, `${JOB}: neutralized skip path must match the job copy`).not.toBe(cron);
+    writeFileSync(cronPath, neutralized);
+    rmSync(join(w.days, `${DATE}.json`), { force: true });
+    writeFileSync(callLog, "");
+    const broken = runCopied(w, repo, false, {
+      PATH: `${join(w.root, "git-bin")}:${w.bin}:${dirname(process.execPath)}:/usr/bin:/bin`,
+    }).result;
+    expect(broken.status, `${JOB}: neutralized skip path must exit 3`).toBe(3);
+    expect(readdirSync(w.days), `${JOB}: neutralized skip path must lose the day record`).toEqual([]);
+    expect(readFileSync(callLog, "utf8"), `${JOB}: neutralized skip path must skip watch and export`).toBe("");
   });
   caseOf("6.3.10 runner failure: day record runner_exit is 4", w => {
     jobSetup(w); const r = job(w, [], { STUB_EXIT: "4" });
@@ -1655,6 +1673,25 @@ exec /usr/bin/python3 "$@"
     expect(r.status, `6.5.21: missing ${D14} exit 3`).toBe(3);
     expect(lines(r, "DAILY PUBLISH "), `6.5.21: missing ${D14} DAILY PUBLISH none`).toEqual(["DAILY PUBLISH none"]);
     expect(batchCalls(w), `6.5.21: ${D14} must call no batch`).toEqual([]);
+    const cronPath = join(repo, "harness/cron-daily.sh");
+    const cron = readFileSync(cronPath, "utf8");
+    const neutralized = cron.replace(/no_model_end\(\) \{[\s\S]*?\n\}/, `no_model_end() {
+  echo "DAILY SKIP no eligible model"
+  echo "DAILY PUBLISH none"
+  echo "DAILY END $(date -Is)"
+  exit "$SKIP_RC"
+}`);
+    expect(neutralized, `6.5.21: ${D14} neutralized skip path must match the job copy`).not.toBe(cron);
+    writeFileSync(cronPath, neutralized);
+    rmSync(join(w.days, `${DATE}.json`), { force: true });
+    writeFileSync(callLog, "");
+    const broken = runCopied(w, repo, false, {
+      PATH: `${join(w.root, "git-bin")}:${w.bin}:${dirname(process.execPath)}:/usr/bin:/bin`,
+      BENCH_DAILY_SELECT: writeSelect(w, 3),
+    }).result;
+    expect(broken.status, `6.5.21: ${D14} neutralized skip path must exit 3`).toBe(3);
+    expect(readdirSync(w.days), `6.5.21: ${D14} neutralized skip path must lose the day record`).toEqual([]);
+    expect(readFileSync(callLog, "utf8"), `6.5.21: ${D14} neutralized skip path must skip watch and export`).toBe("");
   });
   caseOf("6.5.22 unit files: the service and the timer hold the D11 lines", () => {
     const svc = join(HARNESS, "systemd/lending-desk-daily.service");
