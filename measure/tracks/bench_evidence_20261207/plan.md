@@ -2431,11 +2431,23 @@ The preamble rule that later-role tasks live in a `b` phase does not apply here.
   Passing skip rows: R-SK-6 dry run, R-SK-8 lock stop, R-SK-9 last-start
   stop, and R-SK-10 row mapping. All other existing cases passed,
   including the unchanged dry U1 rows. Production code stayed unchanged.
-- [ ] 2.23 Red gate: Run the gate test files through `heavy-run.sh`, one file
+- [x] 2.23 `afa1470` Red gate: Run the gate test files through `heavy-run.sh`, one file
   at a time. Save the logs under `measure/runs/bench_evidence_20261207/`.
   Record the exit code and the failing case names in this task.
   Each failing case names a FR-25 table row.
   Owner role: mid-red.
+  Gate command: `measure_interphase_checks.py role-gate --role mid-red --track
+  bench_evidence_20261207 --phase "Phase 2d: Part B skip-day fix round (FR-25)"
+  --baseline d1fa94c0cf90aef1c24aeb76642772d2cd01f797 --log-file
+  measure/runs/bench_evidence_20261207/red-p2d-d1fa94c.log`.
+  Gate exit: 0. Gate HEAD: `afa1470`. The gate printed `PASS: mid-red gate passed`.
+  The gate ran the Red command. The Red command exited 1, as the Red phase expects.
+  Failing rows: R-U1-2, R-U1-4, R-U1-8, R-U1-10, R-U1-14, R-U1-16, R-U1-20,
+  R-U1-22, R-U1-26, R-U1-28, R-SK-1, R-SK-2, R-SK-3, R-SK-4, R-SK-5, and R-SK-7.
+  The count and the row names are in the role log:
+  `measure/runs/bench_evidence_20261207/red-p2d-d1fa94c.log`.
+  The gate run output is in:
+  `measure/runs/bench_evidence_20261207/red-p2d-gate-afa1470.log`.
 - [ ] 2.24 Green: Implement FR-25 in `harness/cron-daily.sh`. Owner role:
   jr-green.
   Write the day record on a pinned skip.
