@@ -1,0 +1,106 @@
+Adversarial testing, Phase 2e: Part B ingest dirty-tree fix (FR-26)
+Track: bench_evidence_20261207
+Audited HEAD: a260e1c7b25943520f04cd86f5739e511be17e21
+Phase baseline: e3d7f0bd32c935f5c5b398261a83fe5ec5511772
+role_base_sha: a260e1c7b25943520f04cd86f5739e511be17e21
+Test commit: f11f626 (tests only; nothing pushed)
+Route: volcengine-agent-plan/glm-5.4#high
+
+== Scope and diff ==
+git status held the six PM-owned docs/ files and the untracked .opencode/,
+harness/harness/ and harness/wt.txt. I changed none of them.
+The production change of the phase is one commit, f291a55:
+harness/export-evidence.py (+49 -8) and harness/cron-daily.sh (+7).
+The other files of the diff are the two test files, the track documents
+and run logs.
+
+== Gates at f11f626 (heavy-run.sh, one file at a time) ==
+evidence-file.test.ts: exit 0, Tests 158 passed (158).
+  148 rows before this run; 10 new ADV-DT rows.
+  Log: adversarial-p2e-evidence-file-f11f626.log.
+standing-routine.test.ts: exit 1, Tests 2 failed | 104 passed (106).
+  98 rows before this run; 8 new rows.
+  Failed: ADV-DT-13 and ADV-DT-14. The 98 earlier rows pass.
+  Log: adversarial-p2e-standing-routine-f11f626.log.
+
+== Exporter probes with the real exporter (ADV-DT-1 to ADV-DT-10) ==
+ADV-DT-1 partial values: 17 values in place of docs/index.html give
+  exit 2, the dirty-tree message and no file. The exact value gives exit 0.
+ADV-DT-2 deleted and renamed: a deleted listed path passes. A rename
+  from a listed path to an unlisted path gives exit 2. A rename from an
+  unlisted path onto a listed name gives exit 2.
+ADV-DT-3 mixes: 12 rows pass (staged, unstaged, new, deleted,
+  intent-to-add, symlink type change); each follows its path.
+ADV-DT-4 unlisted trees: 8 unlisted tracked paths beside six dirty
+  listed paths give exit 2; the restore of one path gives exit 0.
+ADV-DT-5 values: an empty, a blank and a tree value give exit 2; the six
+  values given twice give exit 0; a flag with no value gives exit 2.
+ADV-DT-6 unsafe values: 6 absolute or parent-directory values give exit 2
+  with a message that names --job-output, on a clean and on a dirty tree.
+ADV-DT-7 odd names: 10 names with a space, a quote, a non-ASCII byte, a
+  tab, a newline, " -> " or a backslash give exit 2 when unlisted and
+  exit 0 when listed.
+ADV-DT-8 no flag: the six-file log state gives exit 2 with the message.
+ADV-DT-9 unmerged: an unmerged unlisted path gives exit 2; the status
+  read does not fail on an unmerged listed path.
+ADV-DT-10 exporter output: a modified evidence.json beside six dirty
+  listed paths gives exit 2; with evidence.json restored the tree passes.
+Mutation check: I broke the production rule four times and restored it
+  (git diff on export-evidence.py is empty). A prefix match turns
+  ADV-DT-1 and ADV-DT-5 red. No rename record read turns ADV-DT-2 red.
+  No unsafe-value check turns ADV-DT-6 red. No refusal turns 8 rows red.
+
+== Job probes in job copies (ADV-DT-11 to ADV-DT-15) ==
+ADV-DT-11 the job passes six paths and no other value on a normal picked
+  day, on the FR-25 skip day, and on both days in list mode.
+ADV-DT-12 a publish-off run and a dry run pass no export call.
+ADV-DT-13 RED: two days with the real exporter; local main equals
+  origin/main. Day 1 exits 0 with DAILY PUSH. The tracked changes after
+  day 1 are the six ingest outputs and " M docs/assets/data/evidence.json".
+  Day 2 prints "dirty tree: the repository has uncommitted changes" and
+  "DAILY FAIL evidence: exporter exited 2", and exits 2.
+ADV-DT-14 RED: the same two days with one unpublished commit on local
+  main (the live state of 2026-12-10: 24 commits ahead of origin/main).
+  Day 1 exits 0; day 2 exits 2 with the same two lines.
+ADV-DT-15 control PASSES: after day 1, a restore of evidence.json alone
+  leaves the six ingest outputs dirty. Day 2 then exports and exits 0.
+  The six listed paths do not block day 2. The exporter's own output does.
+Cause: a manual "git merge --ff-only origin/main" after day 1 exits 1
+  with "Your local changes to the following files would be overwritten by
+  merge" for the published paths. cron-daily.sh:1485 hides that exit.
+
+== A5 truthfulness (plan gate claims) ==
+The counts of plan tasks 2.33 and 2.34 are true in the seven
+green-gate-p2e-*-7754d4f logs: 148, 98, 23, 1482, 1482, and
+"files=28 tests=495 failed=34 known_red=35 new_red=0".
+The lint log holds 0 bytes and no exit code (F3, a repeat of tech-debt
+F5). My run of the PROJECT_LINT command at f11f626 exited 0.
+
+== A4 and A7 ==
+Not applicable: this phase and the harness hold no marker-consistency
+check and no banned-term filter.
+
+== Findings ==
+1 blocking.
+F1 [Blocker]: after a day that exports a new evidence revision,
+  docs/assets/data/evidence.json stays modified in the working tree. The
+  list holds the six ingest outputs only. The next day's export exits 2,
+  so task 2.8 cannot pass after a publish day. The code follows the FR-26
+  rule text, so the fix needs a spec or plan decision.
+3 Nits for measure/tech-debt.md:
+  F2: `".." in path` also rejects a name such as docs/a..b.json.
+  F3: the PROJECT_LINT log of task 2.34 is empty.
+  F4: the job holds a second hard-coded copy of the six paths.
+
+MEASURE_AGENT_RESULT
+role: adversarial-testing
+status: complete
+track: bench_evidence_20261207
+phase: Phase 2e: Part B ingest dirty-tree fix (FR-26)
+commits: f11f626 (tests only; nothing pushed)
+tests_run: evidence-file.test.ts via heavy-run.sh exit 0 (158 passed: 148 earlier rows and 10 new ADV-DT rows); standing-routine.test.ts via heavy-run.sh exit 1 (104 passed, 2 failed: ADV-DT-13 and ADV-DT-14; 98 earlier rows pass); PROJECT_LINT command exit 0 at f11f626; four mutation runs of export-evidence.py each turned at least one new ADV-DT row red
+files_changed: harness/tests/meta/evidence-file.test.ts; harness/tests/meta/standing-routine.test.ts; measure/runs/bench_evidence_20261207/adversarial-p2e-a260e1c.json and .log; adversarial-p2e-evidence-file-f11f626.log; adversarial-p2e-standing-routine-f11f626.log
+plan_updates: none (task 2.38 stays open for the orchestrator; no plan.md edit by this role)
+known_failures: ADV-DT-13 and ADV-DT-14 in standing-routine.test.ts stay red by design (F1); the PROJECT_TESTS role gate exits 1 for that reason; the allowed reds in other files were not rerun
+handoff: Status fail with one blocking finding at a260e1c. The exporter rule of FR-26 holds (13 real-exporter checks, 4 mutation kills). F1: after a publish day the exporter's own output docs/assets/data/evidence.json stays modified and is not a listed path, so the second day exits 2; task 2.8 cannot pass after a publish day. ADV-DT-13 and ADV-DT-14 stay red; ADV-DT-15 is the passing control. Green follows the FR-26 text, so route F1 to the orchestrator and the user for a spec or plan decision (add the exporter output path to the list, or restore the published paths after the push), then rerun this adversarial gate on the new HEAD. Send F2, F3 and F4 to measure/tech-debt.md. Reviews A and B on a260e1c are not invalidated by f11f626 (tests only). Do not stage the six PM-owned docs/ files or the untracked .opencode/, harness/harness/ and harness/wt.txt. origin/main was not touched.
+END_MEASURE_AGENT_RESULT

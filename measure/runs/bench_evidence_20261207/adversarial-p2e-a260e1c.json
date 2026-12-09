@@ -1,0 +1,95 @@
+{
+  "schema_version": 1,
+  "role": "adversarial-testing",
+  "track": "bench_evidence_20261207",
+  "phase": "Phase 2e: Part B ingest dirty-tree fix (FR-26)",
+  "baseline_sha": "e3d7f0bd32c935f5c5b398261a83fe5ec5511772",
+  "audited_head_sha": "a260e1c7b25943520f04cd86f5739e511be17e21",
+  "phase_base_sha": "e3d7f0bd32c935f5c5b398261a83fe5ec5511772",
+  "role_base_sha": "a260e1c7b25943520f04cd86f5739e511be17e21",
+  "status": "fail",
+  "summary": "One blocking finding at a260e1c. The exporter rule of FR-26 holds under 13 adversarial checks with the real exporter: partial, normalized, case-folded, absolute and parent-directory flag values allow nothing; deleted, renamed, staged, unstaged, type-changed and unmerged paths follow the exact-path rule; each unlisted tracked path gives exit 2 with the dirty-tree message and no file; a missing flag keeps the old exit 2. Three deliberate breaks of the production rule each turn at least one new row red. The job passes the six paths and no other value on the normal, skip-day and list-mode paths, and passes no export call on the publish-off and dry paths. The defect: after a day that exports a new evidence revision, docs/assets/data/evidence.json stays modified in the working tree, the list does not hold that path, and the next day's export exits 2. ADV-DT-13 and ADV-DT-14 stay red; ADV-DT-15 passes when only evidence.json is restored. The plan's gate counts are true (A5). A4 and A7 do not apply to this phase. Test commit f11f626 holds the new rows.",
+  "blocking_findings": [
+    "F1 [Blocker] adversarial-testing: harness/cron-daily.sh:1331-1340 and :1479-1486 with harness/export-evidence.py:462 and :480-481. After a day that exports a new evidence revision (exit 0), the working tree keeps docs/assets/data/evidence.json modified: the exporter writes the file at export-evidence.py:2471, the publication commits a copy in the worktree on origin/main, and `git merge --ff-only origin/main` at cron-daily.sh:1485 is refused because the published paths are modified (git prints `Your local changes to the following files would be overwritten by merge`). The job-output list holds the six ingest outputs only. The next day the real exporter finds the seventh modified tracked path, exits 2 with `dirty tree: the repository has uncommitted changes`, and the job prints `DAILY FAIL evidence: exporter exited 2`. Task 2.8 (two successive days) cannot pass after a publish day, so the Phase 2e goal `Task 2.8 cannot pass while this defect stays` is not met. The code follows the FR-26 rule text (the six paths of the finding), so the fix needs a spec or plan decision: add the exporter's own output path to the list, or restore the published paths in the working tree after the push. Tests: ADV-DT-13 (local main equals origin/main) and ADV-DT-14 (local main holds an unpublished commit, the live state of 2026-12-10 with 24 commits ahead of origin/main) stay red. ADV-DT-15 passes when only evidence.json is restored after day 1. ADV-DT-10 shows the same refusal in the exporter alone."
+  ],
+  "nonblocking_findings": [
+    "F2 [Nit] adversarial-testing: harness/export-evidence.py:391 rejects each `--job-output` value that holds two consecutive dots (`\"..\" in path`), so a repo-relative name such as `docs/a..b.json` cannot be listed (`export-evidence: error: --job-output must be a safe repo-relative path`, exit 2). The check fails closed and no live input holds such a name. Suggest a test of the path parts for `..`.",
+    "F3 [Nit] adversarial-testing: plan task 2.34 records PROJECT_LINT exit 0 with the log measure/runs/bench_evidence_20261207/green-gate-p2e-project-lint-7754d4f.log. That log holds 0 bytes, so it carries no exit code for the claim. This repeats tech-debt F5 (review-c at 0895423). My run of the PROJECT_LINT command at f11f626 exited 0.",
+    "F4 [Nit] adversarial-testing: harness/cron-daily.sh:1333-1334 holds a second hard-coded copy of the six ingest outputs inside the `PUBLISH_ALLOW` loop. A new ingest output in PUBLISH_ALLOW or in harness/model-guide/update.sh does not enter the list until the case patterns change. FR-26 asks for a fixed list, so this is a design choice. Suggest one comment that names the two other copies (spec FR-26 and the R-DT-6 test)."
+  ],
+  "evidence": [
+    "HEAD a260e1c7b25943520f04cd86f5739e511be17e21 equals role_base_sha and the audited HEAD. git status held the six PM-owned docs/ files and the untracked .opencode/, harness/harness/ and harness/wt.txt. I changed none of them. My test commit is f11f626. No push ran.",
+    "Phase diff e3d7f0b..a260e1c: the production change is one commit, f291a55, in harness/export-evidence.py (+49 -8) and harness/cron-daily.sh (+7). The other files are the two test files, plan.md, spec.md, test-strategy.md and run logs.",
+    "Gate at f11f626 through heavy-run.sh, evidence-file.test.ts: exit 0, Tests 158 passed (158): 148 rows before this run and 10 new ADV-DT rows. Log: measure/runs/bench_evidence_20261207/adversarial-p2e-evidence-file-f11f626.log.",
+    "Gate at f11f626 through heavy-run.sh, standing-routine.test.ts: exit 1, Tests 2 failed and 104 passed (106): 98 rows before this run and 8 new rows. The two failures are ADV-DT-13 and ADV-DT-14. The 98 earlier rows pass. Log: measure/runs/bench_evidence_20261207/adversarial-p2e-standing-routine-f11f626.log.",
+    "ADV-DT-1 (partial values): with docs/index.html modified, each of 17 values in place of the exact one gives exit 2 with the dirty-tree message and no file: docs/index, docs/index.htm, docs/index.htmlx, index.html, Docs/index.html, docs/INDEX.HTML, docs/index.html/, ./docs/index.html, docs/./index.html, docs//index.html, a trailing space, a leading space, docs, docs/, an empty value, *, docs/*. The exact value gives exit 0 before and after the loop.",
+    "ADV-DT-2 (deleted and renamed): a deleted listed path and a staged deletion of a listed path give exit 0 with the file written, as the exact-path rule says. A staged rename from a listed path to an unlisted path gives exit 2. A staged rename from an unlisted path onto a listed name (HEAD without the listed name, status `R  docs/other.html -> docs/index.html`) gives exit 2 with the dirty-tree message.",
+    "ADV-DT-3 (mixes): 12 rows pass. Exit 0: one listed path modified; a listed path staged then modified again; all six paths modified and staged; a listed path replaced by a symlink. Exit 2: an unlisted path staged then modified again; listed staged plus unlisted unstaged; unlisted staged plus listed unstaged; a staged new file; a staged and an unstaged deletion of an unlisted path; an intent-to-add file; an unlisted path replaced by a symlink.",
+    "ADV-DT-4 (unlisted trees): each of harness/notes.json, measure/notes.json, reports/notes.json, docs/models/x.html, docs/assets/data/evidence.json, docs/assets/data/review.json, README.md and .gitignore, modified beside six dirty listed paths, gives exit 2 with the dirty-tree message and no file. A `git checkout` of that one path gives exit 0 on the same tree, so each refusal comes from that path.",
+    "ADV-DT-5 (values): `--job-output` with an empty, a blank, or a tree value (`docs`) gives exit 2. The six values given twice give exit 0. An empty value beside the six gives exit 0. A flag with no value gives exit 2 and writes nothing.",
+    "ADV-DT-6 (unsafe values): each of an absolute path, /docs/index.html, docs/../docs/index.html, ../docs/index.html, docs/.. and .. gives exit 2 with a message that names `--job-output` on a clean tree, exit 2 on a dirty tree, and no file. The safe values give exit 0 on the same tree.",
+    "ADV-DT-7 (odd names): a dirty path named with a space, a double quote, a non-ASCII byte, a tab, a newline, ` -> `, a backslash, a leading space, a literal \\u00e9, or `?` gives exit 2 with the dirty-tree message when it is unlisted, and exit 0 when the same name is listed.",
+    "ADV-DT-8 (no flag): the six-file log state without the flag gives exit 2 with the dirty-tree message and no file. The same tree with the flag gives exit 0.",
+    "ADV-DT-9 (unmerged): an unmerged unlisted path (`UU`) gives exit 2 with the dirty-tree message, so the status read does not fail. An unmerged listed path gives exit 0, as the exact-path rule says.",
+    "ADV-DT-10 (exporter output): six dirty listed paths plus a modified tracked docs/assets/data/evidence.json give exit 2 with the dirty-tree message and no file. With evidence.json restored, the same tree gives exit 0.",
+    "Mutation check of the new exporter rows: I broke the production rule three times in the working tree and restored it after each run (git diff on export-evidence.py is empty). (1) A prefix match in place of the exact match turns ADV-DT-1 and ADV-DT-5 red. (2) No read of the rename record turns ADV-DT-2 red on the rename-in row. (3) No check of absolute and parent-directory values turns ADV-DT-6 red. (4) No refusal at all turns 8 of the 10 rows red.",
+    "ADV-DT-11 (job list): on a normal picked day, on the FR-25 skip day, and on both days in list mode, the exporter receives exactly the flags --out, --catalog and --job-output. The six --job-output values equal the six ingest outputs, with no duplicate, no tree path and no absolute path. Each job exits 0 or 3.",
+    "ADV-DT-12 (no export call): a publish-off run (`BENCH_DAILY_PUBLISH=0`) and a dry run pass no export call, so they pass no path.",
+    "ADV-DT-13 (RED, two days, real exporter in the job copy): day 1 (2026-12-19) runs the ingest, the watch, the real export and the publication, and exits 0 with `DAILY PUSH`. After day 1 the tracked changes are the six ingest outputs and ` M docs/assets/data/evidence.json`; local main is behind origin/main. Day 2 (2026-12-20) prints `dirty tree: the repository has uncommitted changes` and `DAILY FAIL evidence: exporter exited 2`, and exits 2.",
+    "ADV-DT-14 (RED, live state): the same two days with one unpublished commit on local main give the same result: day 1 exits 0, day 2 exits 2 with the same two lines.",
+    "ADV-DT-15 (control, PASSES): after day 1, a `git checkout -- docs/assets/data/evidence.json` leaves the six ingest outputs modified and nothing else. Day 2 then exports and exits 0 or 3. So the six listed paths alone do not block day 2; the exporter's own output file does.",
+    "Cause of the leftover state: a manual `git merge --ff-only origin/main` in the job copy after day 1 exits 1 with `error: Your local changes to the following files would be overwritten by merge` for the five published paths. cron-daily.sh:1485 hides that exit with `|| true`. The live checkout of 2026-12-10 holds 24 commits ahead of origin/main, so there the merge does not run at all (`git merge-base --is-ancestor HEAD origin/main` is false).",
+    "A5 (false-claim text): the counts in plan tasks 2.33 and 2.34 are true. green-gate-p2e-evidence-file-7754d4f.log holds `Tests 148 passed (148)`. green-gate-p2e-standing-routine-7754d4f.log holds `Tests 98 passed (98)`. green-gate-p2e-watch-catalog-7754d4f.log holds `Tests 23 passed (23)`. green-gate-p2e-g-meta-1-7754d4f.log and -g-meta-2.log each hold `Test Files 64 passed (64)` and `Tests 1482 passed (1482)`. green-gate-p2e-project-checks-7754d4f.log holds `files=28 tests=495 failed=34 known_red=35 new_red=0`. The lint log is empty (F3); my run of the PROJECT_LINT command at f11f626 exited 0.",
+    "A4 and A7 do not apply to this phase: the Phase 2e diff and the harness hold no marker-consistency check and no banned-term filter (grep for `markers consistent` in harness scripts, shell files, Python files and tests/meta finds none).",
+    "Code anchors: the flag and the value check at export-evidence.py:388-393; check_clean_tree at :436-481; the call at :2245; the output write at :2471; the job-output loop at cron-daily.sh:1332-1338; the export call at :1340; the post-push fast-forward at :1482-1486."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git status --short; git diff --stat e3d7f0bd32c935f5c5b398261a83fe5ec5511772..a260e1c7b25943520f04cd86f5739e511be17e21; git diff e3d7f0b..a260e1c -- harness/export-evidence.py harness/cron-daily.sh",
+    "TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && BENCH_META=1 npx vitest run tests/meta/evidence-file.test.ts --maxWorkers=1\" (at f11f626: exit 0, 158 passed; 148 before the new rows)",
+    "TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && BENCH_META=1 npx vitest run tests/meta/standing-routine.test.ts --maxWorkers=1\" (at f11f626: exit 1, 104 passed, 2 failed: ADV-DT-13 and ADV-DT-14; 98 before the new rows)",
+    "cd harness && BENCH_META=1 npx vitest run tests/meta/evidence-file.test.ts -t \"ADV-DT\" --maxWorkers=1 (13 checks, PASS=13 FAIL=0)",
+    "cd harness && BENCH_META=1 npx vitest run tests/meta/standing-routine.test.ts -t \"ADV-DT\" --maxWorkers=1 (8 rows: 6 pass, ADV-DT-13 and ADV-DT-14 fail)",
+    "Mutation runs: /tmp/opencode/advmut/run.sh with four edits of harness/export-evidence.py, each followed by a copy of the saved original (git diff --stat -- harness/export-evidence.py is empty after the runs)",
+    "cd harness && PROJECT_LINT command from test-strategy.md section 3.3 (exit 0 at f11f626)",
+    "grep -E 'Tests |Test Files|new_red' of the seven green-gate-p2e-*-7754d4f logs (A5)",
+    "grep of harness for 'markers consistent' (A4 and A7 applicability)",
+    "git add -- harness/tests/meta/evidence-file.test.ts harness/tests/meta/standing-routine.test.ts; git commit (f11f626)"
+  ],
+  "changed_files": [
+    "harness/tests/meta/evidence-file.test.ts",
+    "harness/tests/meta/standing-routine.test.ts",
+    "measure/runs/bench_evidence_20261207/adversarial-p2e-a260e1c.json",
+    "measure/runs/bench_evidence_20261207/adversarial-p2e-a260e1c.log",
+    "measure/runs/bench_evidence_20261207/adversarial-p2e-evidence-file-f11f626.log",
+    "measure/runs/bench_evidence_20261207/adversarial-p2e-standing-routine-f11f626.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "escalate_human",
+  "confidence": "high",
+  "route": "volcengine-agent-plan/glm-5.4#high",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 3,
+      "evidence": "The exact-path rule holds in 13 ADV-DT checks of the real exporter, but ADV-DT-13 and ADV-DT-14 in standing-routine.test.ts show that the second day exits 2 after a publish day."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 4,
+      "evidence": "Four deliberate breaks of export-evidence.py each turn a new ADV-DT row red, and ADV-DT-15 is a passing control for the red rows; before this run no test held the two-day state."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 5,
+      "evidence": "git show --stat f291a55 lists only harness/export-evidence.py and harness/cron-daily.sh, and my commit f11f626 changes the two test files only."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 4,
+      "evidence": "Six gate logs back the plan counts, but green-gate-p2e-project-lint-7754d4f.log holds 0 bytes and no exit code for the PROJECT_LINT claim (F3)."
+    }
+  ]
+}
