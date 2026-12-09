@@ -1,0 +1,25 @@
+Green phase log: Phase 2e follow-up Green round 2 (FR-26, seven job outputs), task 2.41
+role: jr-green
+track: bench_evidence_20261207
+phase: Phase 2e: Part B ingest dirty-tree fix (FR-26)
+role_base_sha: cef5fe48d004897a2da8706965e5846a349cb4ac
+phase_base_sha: e3d7f0bd32c935f5c5b398261a83fe5ec5511772
+Red model: deepseek/deepseek-flash#high
+
+The committed Red changes 827a24a, 9eba371 and cef5fe4 are inside phase_base_sha..HEAD.
+The working tree initially held the one-line cron edit, task 2.41 [~], a staged earlier log, six PM-owned docs changes, and three PM-owned untracked paths.
+The PM-owned paths remain untouched.
+
+Red rerun command:
+TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && BENCH_META=1 npx vitest run tests/meta/standing-routine.test.ts --maxWorkers=1"
+The previously blocking R-DT-5 test fix landed in 9eba371 and cef5fe4. The rerun exited 0: 106 passed, 0 failed.
+
+FR-26 review: the only production diff adds docs/assets/data/evidence.json to the exact PUBLISH_ALLOW case used to build EVIDENCE_ARGS. The six ingest outputs remain benchmark.json, bugfix.json, model-guide.json, real-work.json, tracks.json and index.html. The list adds no tree path. No other exporter call, restore, or exit path changed. Existing two-day tests pass without restoring evidence.json after push.
+
+Targeted commands:
+- standing-routine.test.ts through heavy-run.sh: exit 0; 106 passed, 0 failed.
+- evidence-file.test.ts through heavy-run.sh: exit 0; 158 passed, 0 failed.
+- bash -n harness/cron-daily.sh: exit 0.
+- python3 -m py_compile harness/export-evidence.py: exit 0.
+
+No implementation or plan-evidence commit has been made yet.

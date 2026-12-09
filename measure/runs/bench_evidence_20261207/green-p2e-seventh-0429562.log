@@ -1,0 +1,53 @@
+Green phase log: Phase 2e follow-up Green round (FR-26, seven job outputs), task 2.41
+role: jr-green
+track: bench_evidence_20261207
+phase: Phase 2e: Part B ingest dirty-tree fix (FR-26)
+role_base_sha: 04295624f8ff13c8b61e0d583d22b18b96f30e9d
+phase_base_sha: e3d7f0bd32c935f5c5b398261a83fe5ec5511772
+
+The Red commit `827a24a52dd760a5d8f6f332416d5b4aeb18ad13` is in
+`phase_base_sha..HEAD`. `role_base_sha` is the task-start HEAD.
+The initial status had six PM-owned modified docs files and three untracked
+PM-owned paths. They remain untouched.
+
+The Red rerun command was:
+`TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && BENCH_META=1 npx vitest run tests/meta/standing-routine.test.ts --maxWorkers=1"`
+It exited 1: 97 passed, 9 failed. Failures: R-DT-5, R-DT-5b, R-DT-6,
+ADV-DT-11 (four rows), ADV-DT-13 and ADV-DT-14.
+
+I added `docs/assets/data/evidence.json` to the exact `PUBLISH_ALLOW` case
+that builds `EVIDENCE_ARGS` in `harness/cron-daily.sh`. I changed no other
+production file or exit path. `bash -n harness/cron-daily.sh` exited 0.
+`python3 -m py_compile harness/export-evidence.py` exited 0.
+
+The evidence-file command exited 0: 158 passed, 0 failed.
+The standing-routine command exited 1: 105 passed, 1 failed (106 total).
+The only failure is R-DT-5. The required seven paths reach the exporter in
+R-DT-5b, R-DT-6 and all four ADV-DT-11 rows. ADV-DT-13 and ADV-DT-14 pass.
+
+Blocking Red defect: in `standing-routine.test.ts`, `exportArgvStub` writes
+only the parsed path values to its log (`allowed`, lines 1320-1332).
+R-DT-5 then calls `jobOutputValues()` on those path values (lines 1377-1380).
+That helper searches for `--job-output` tokens. It therefore returns zero
+for the correct logged list. The test cannot pass with the required seven
+paths. R-DT-5b confirms the stub logged seven values, and R-DT-6 and ADV-DT-11
+confirm the exact seven paths. I did not edit the committed Red test.
+
+No implementation commit or plan-evidence commit was made. Task 2.41 remains
+`[~]`. The role gate was not run because the targeted Red command did not
+pass. No new files were added. No push occurred.
+
+MEASURE_AGENT_RESULT
+role: jr-green
+status: blocked
+track: bench_evidence_20261207
+phase: Phase 2e: Part B ingest dirty-tree fix (FR-26)
+phase_base_sha: e3d7f0bd32c935f5c5b398261a83fe5ec5511772
+role_base_sha: 04295624f8ff13c8b61e0d583d22b18b96f30e9d
+final_head: 04295624f8ff13c8b61e0d583d22b18b96f30e9d
+commits: none
+plan_updates: task 2.41 set to [~]; no task marked [x]
+tests_run: Red rerun standing-routine exit 1 (97 passed, 9 failed); Green standing-routine exit 1 (105 passed, R-DT-5 failed); evidence-file exit 0 (158 passed); bash -n cron-daily.sh exit 0; py_compile exporter exit 0
+files_changed: harness/cron-daily.sh (working-tree fix adding evidence.json from PUBLISH_ALLOW); measure/tracks/bench_evidence_20261207/plan.md (task 2.41 [~]); measure/runs/bench_evidence_20261207/green-p2e-seventh-0429562.log
+handoff: Request Mid Red retry. Question to orchestrator: Can Mid Red retry R-DT-5 by (A) asserting the exact path values written by exportArgvStub, or (B) logging the full exporter argv and keeping the exact seven-path assertion? Do not weaken the seven-path contract. The Green implementation change is ready but uncommitted. After the Red retry, rerun the targeted standing-routine and evidence-file commands, then continue the Green gate. The initial PM-owned docs and untracked paths remain untouched. ADV-DT-13 and ADV-DT-14 passed after the implementation change. The exporter does not restore evidence.json after publication.
+END_MEASURE_AGENT_RESULT

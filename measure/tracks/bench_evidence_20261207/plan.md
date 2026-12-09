@@ -2681,7 +2681,7 @@ Task 2.8 cannot pass while the defect stays.
   ADV-DT-13 and ADV-DT-14 fail on the day-2 exit 2 for the unlisted dirty
   `evidence.json`.
   Log: `measure/runs/bench_evidence_20261207/red-p2e-seventh-fix-0429562.log`.
-- [ ] 2.41 Green: Make the smallest change. Owner role: jr-green.
+- [~] 2.41 Green: Make the smallest change. Owner role: jr-green.
   Pass `docs/assets/data/evidence.json` from `harness/cron-daily.sh` as the
   seventh `--job-output` value.
   Change the exporter only if a defect shows.
