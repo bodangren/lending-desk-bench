@@ -2155,7 +2155,7 @@ test folders, fixtures, and `measure/`.
   publication, and push. `--dry-run` sets `DRY_RUN`; it plans the four batches
   and skips ingest, watch, export, publication, and push. The orchestrator
   launches both live runs later. Owner role: orchestrator.
-  Live attempts so far: 2026-12-08 stopped at last-start 20:00 (launched 20:39 ICT); 2026-12-09 took the pinned skip (eligible=0) before the watch and wrote no day record. Neither is a routine day. The two live days run after Phase 2d passes.
+  Live attempts so far: 2026-12-08 stopped at last-start 20:00 (launched 20:39 ICT); 2026-12-09 took the pinned skip (eligible=0) before the watch and wrote no day record. Neither is a routine day. The two live days run after Phase 2d passes. Blocked by the FR-26 defect (log 2026-12-09 01:08); starts after 2.30.
 - [x] 2.9 `86a1f94` Green: Confirm the committed Red tests at the Green HEAD and
   run the Phase 2 gates through `heavy-run.sh`. Owner role: jr-green.
   Standing-routine exits 0 (29 passed). Watch-catalog exits 0 (23 passed).
@@ -2514,6 +2514,46 @@ The preamble rule that later-role tasks live in a `b` phase does not apply here.
     `measure/runs/bench_evidence_20261207/green-p2d-gate-21963d1-project-lint.log`.
 Tasks 2.26-2.30 run under Phase 2b so the Green gate can pass (same move as task 2.21).
 
+## Phase 2e: Part B ingest dirty-tree fix (FR-26)
+
+FR-26 adds the job-output rule.
+It fixes the ingest dirty-tree defect of 2026-12-09.
+The ingest rewrites six tracked `docs/` files.
+The exporter then refuses the tree and exits 2.
+Task 2.8 cannot pass while the defect stays.
+
+- [ ] 2.31 Red: Add the FR-26 tests R-DT-1 to R-DT-6. Owner role: mid-red.
+  Put R-DT-5 and R-DT-6 in `harness/tests/meta/standing-routine.test.ts`.
+  Put R-DT-1 to R-DT-4 in the evidence-file test file that holds EV-6.
+  Write tests only.
+  Add new reds for the R-DT rows only.
+  Weaken no existing assertion.
+  Keep EV-6 unchanged in meaning.
+  Run no model and no network call in each case.
+- [ ] 2.32 Red gate: Run the gate test files through `heavy-run.sh`, one file
+  at a time. Save the logs under `measure/runs/bench_evidence_20261207/`.
+  Owner role: mid-red.
+  Gate command: `measure_interphase_checks.py role-gate --role mid-red --track
+  bench_evidence_20261207 --phase "Phase 2e: Part B ingest dirty-tree fix (FR-26)"
+  --baseline e3d7f0b`.
+  Record the exit code and the failing R-DT case names in this task.
+- [ ] 2.33 Green: Implement FR-26 in `harness/export-evidence.py` and
+  `harness/cron-daily.sh`. Owner role: jr-green.
+  Make the smallest change.
+  Add the repeatable `--job-output` flag to the clean-tree check.
+  Pass the six ingest outputs from `PUBLISH_ALLOW` on every export call.
+  Keep the exit 2 message and the no-write rule for an unlisted path.
+  Change no other exit path.
+  Run the gates on local `main`.
+  Do not push anything.
+- [ ] 2.34 Green gate: Run the Phase 2e gates through `heavy-run.sh`. Save the
+  logs under `measure/runs/bench_evidence_20261207/`. Owner role: jr-green.
+  Run the standing-routine file, the watch-catalog file, and the evidence-file
+  file.
+  Run G-META-1, G-META-2, PROJECT_CHECKS, and PROJECT_LINT.
+  Require `new_red=0` on PROJECT_CHECKS.
+  Record the exit codes and the counts in this task.
+
 ## Phase 2b: Part B reviews and acceptance (Part B, due 2026-12-11)
 
 - [x] 2.21 `20c66df` Closure check. Re-run reviews A, B and C as a closure
@@ -2554,9 +2594,28 @@ Tasks 2.26-2.30 run under Phase 2b so the Green gate can pass (same move as task
   and a skip day that writes no record.
   PASS (deepseek/deepseek-flash#high, run_id 9813); tests commit `b008bd2`:
   9 cases ADV-SK-1..8, standing-routine 95 passed.
-- [ ] 2.30 Phase acceptance: Check Phase 2d against the spec and the plan.
+- [ ] 2.30 Phase acceptance: Check Phase 2d and Phase 2e against the spec and
+  the plan at the final HEAD after Phase 2e.
   Run the three gate commands from the Test commands section. Owner role:
   phase-acceptance.
+- [ ] 2.35 Review A: Check the routine text against FR-26 for Phase 2e. Owner
+  role: review-a. Assign a fresh pick. Use a model family other than Red and
+  Green.
+  Check the flag, the exact-path rule, and the exit 2 path on the new HEAD.
+- [ ] 2.36 Review B: Check the budget rules and the dated Go rule of FR-10
+  against the Phase 2e change. Owner role: review-b. Assign a fresh pick. Use
+  a model family other than Red and Green.
+  Check that the new export call reads no budget and starts no batch.
+- [ ] 2.37 Review C: Check that the daily job and the routine text follow
+  FR-26. Owner role: review-c. Assign a fresh pick. Use a model family other
+  than Red and Green.
+  Check the passed path list, the `PUBLISH_ALLOW` source, and the excluded
+  trees.
+- [ ] 2.38 Adversarial: Try to keep the old exit 2 alive for Phase 2e. Owner
+  role: adversarial-testing. Assign a fresh pick. Use a model family other
+  than Red and Green.
+  Try an unlisted dirty path beside a listed path, a staged unlisted change,
+  a prefix path, and a path list that holds `docs/`.
 - [x] 2.10 `1682500` Review A. Check the routine text against FR-9 and FR-9a: the steps, the
   routed-list and request-file inputs, the watch events, and the named
   retired steps. Owner role: review-a.

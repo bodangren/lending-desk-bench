@@ -315,6 +315,8 @@ The spec fixes each one before its own review.
   exporter `--clock` override (FR-12); tests pin it.
 - `bench_commit` is the `HEAD` commit at export time. A dirty tree (any
   uncommitted change in the repository) is an error: exit 2, nothing written.
+  Exception: a path that the `--job-output` flag names is not a dirty change
+  (FR-26).
 - `suites` holds one entry per batch suite (build, bugfix, tests, change,
   review, docs-and-ops) with `id`, `revision`, and `hash` of the suite
   content. `suites[].hash` is the sha256 over the normalized JSON of the
@@ -648,7 +650,8 @@ The spec fixes each one before its own review.
   directory.
 - Exit codes: 0 means a new revision was written; 3 means no content change,
   nothing written, reason on stdout; 2 means a usage error, a bad input, a
-  failed read, or a dirty tree; 1 means an internal error.
+  failed read, or a dirty tree; 1 means an internal error. FR-26 amends the
+  dirty-tree part of this sentence.
 - Superseded in part by FR-15 from revision 4: this interface gains
   `--outcomes-db` / `BENCH_EVIDENCE_OUTCOMES_DB`.
 - Plans 1.3 and 1.4 run the exporter against fixture dirs only (NFR-2).
@@ -3035,6 +3038,55 @@ The spec fixes each one before its own review.
   The dry run keeps its current meaning.
   The publish-off run keeps its current meaning for the watch, the export,
   the publication, and the push.
+
+### FR-26 — The exporter accepts the job's own docs/ outputs
+
+- **Authority.** The orchestrator decision of 2026-12-09 orders this
+  amendment. The PM may reverse it.
+- **Number used.** FR-26 is the next free number after FR-25.
+  FR-18 stays reserved for the tests-repeats requirement.
+- **Finding.** The live run of 2026-12-09 printed
+  `DAILY INGEST OK 2026-12-09` and `DAILY WATCH events=0`.
+  It then printed `DAILY FAIL evidence: exporter exited 2`.
+  The log held `dirty tree: the repository has uncommitted changes`.
+  The ingest step of the same job rewrites six tracked files:
+  `docs/assets/data/benchmark.json`, `docs/assets/data/bugfix.json`,
+  `docs/assets/data/model-guide.json`, `docs/assets/data/real-work.json`,
+  `docs/assets/data/tracks.json`, and `docs/index.html`.
+  `harness/export-evidence.py` then refuses that tree.
+  Every live day fails this way.
+  Task 2.8 cannot pass while this defect stays.
+- **Rule.** The exporter gets one optional flag, `--job-output`
+  `<repo-relative path>`.
+  The flag is repeatable.
+  The flag name is a design default.
+  Green may pick another name inside these constraints.
+  With the flag, the clean-tree check ignores a tracked change only when
+  its path is exactly one of the given paths.
+  A tracked change is a modified, a staged, or an unstaged change.
+  Any other tracked change still gives exit 2.
+  That exit keeps the message `dirty tree: the repository has uncommitted
+  changes`.
+  That exit writes nothing.
+  EV-6 keeps its meaning.
+  Without the flag, the behavior is unchanged.
+  `harness/cron-daily.sh` passes the ingest outputs on every export call.
+  The output list is the six paths of the finding, taken from
+  `PUBLISH_ALLOW`.
+  The list never holds the whole `docs/` tree.
+  The list never holds a `harness/`, a `measure/`, or a `reports/` path.
+  `bench_commit` stays `HEAD` at export time.
+  A dirty path outside the list gives exit 2, even when listed paths are
+  dirty too.
+  The state in the log must export.
+  That state holds the six files dirty and nothing else.
+  The export then exits 0 or the normal exit 3.
+  A listed path must not change the exit 3 meaning.
+- **Scope.** Only the dirty-tree check and the job's export call change.
+  The revision rule, the atomic write, and the exit 3 reason do not change.
+  The flag adds no model run and no network call.
+- **Relation to FR-1 and FR-12.** The FR-1 dirty-tree sentence and the
+  FR-12 exit-code sentence point to this requirement.
 
 ## Functional Requirements — Part C (ratings design note)
 
