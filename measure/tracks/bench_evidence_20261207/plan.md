@@ -2496,7 +2496,7 @@ The preamble rule that later-role tasks live in a `b` phase does not apply here.
   Run the standing-routine file, the watch-catalog file, and the evidence-file file.
   Run G-META-1, G-META-2, PROJECT_CHECKS, and PROJECT_LINT.
   Record the exit codes and the counts in this task. Evidence commit:
-  pending.
+  `07cd0e6`.
   - Standing routine: exit 0; 86 passed, 0 failed. Log:
     `measure/runs/bench_evidence_20261207/green-p2d-gate-21963d1-standing-routine.log`.
   - Watch catalog: exit 0; 23 passed, 0 failed. Log:
