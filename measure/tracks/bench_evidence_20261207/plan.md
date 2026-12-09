@@ -2522,7 +2522,7 @@ The ingest rewrites six tracked `docs/` files.
 The exporter then refuses the tree and exits 2.
 Task 2.8 cannot pass while the defect stays.
 
-- [ ] 2.31 Red: Add the FR-26 tests R-DT-1 to R-DT-6. Owner role: mid-red.
+- [~] 2.31 Red: Add the FR-26 tests R-DT-1 to R-DT-6. Owner role: mid-red.
   Put R-DT-5 and R-DT-6 in `harness/tests/meta/standing-routine.test.ts`.
   Put R-DT-1 to R-DT-4 in the evidence-file test file that holds EV-6.
   Write tests only.
@@ -2530,6 +2530,20 @@ Task 2.8 cannot pass while the defect stays.
   Weaken no existing assertion.
   Keep EV-6 unchanged in meaning.
   Run no model and no network call in each case.
+  Evidence: Red commit adds R-DT-1 to R-DT-4 in
+  `harness/tests/meta/evidence-file.test.ts` and R-DT-5 to R-DT-6 in
+  `harness/tests/meta/standing-routine.test.ts`.
+  `heavy-run.sh` on the evidence file gave exit 1, 145 passed, 3 failed.
+  The failing cases are R-DT-1, R-DT-2 and R-DT-4.
+  Each fails on the current code with exit 2 and the message
+  `unrecognized arguments: --job-output`.
+  R-DT-3 passes on purpose as the EV-6 guard (no flag, listed path dirty:
+  exit 2 with the dirty-tree message).
+  `heavy-run.sh` on the standing-routine file gave exit 1, 95 passed,
+  2 failed.
+  The failing cases are R-DT-5 and R-DT-6.
+  The job copy leaves the six ingest outputs dirty and the exporter stub
+  receives no `--job-output` value (`[]`), so the job exits 2.
 - [ ] 2.32 Red gate: Run the gate test files through `heavy-run.sh`, one file
   at a time. Save the logs under `measure/runs/bench_evidence_20261207/`.
   Owner role: mid-red.

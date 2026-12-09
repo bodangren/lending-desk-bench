@@ -604,6 +604,121 @@ describe("EV-1 to EV-11 file shape and publication", () => {
     });
   });
 
+  // ---------- FR-26 job-output rows (plan task 2.31) ----------
+
+  // The six tracked paths the ingest rewrites before the export (FR-26).
+  const INGEST_OUTPUTS = [
+    "docs/assets/data/benchmark.json",
+    "docs/assets/data/bugfix.json",
+    "docs/assets/data/model-guide.json",
+    "docs/assets/data/real-work.json",
+    "docs/assets/data/tracks.json",
+    "docs/index.html",
+  ];
+
+  function jobOutputArgs(): string[] {
+    return INGEST_OUTPUTS.flatMap((rel) => ["--job-output", rel]);
+  }
+
+  /** Create and commit the six listed paths, so a later edit is a tracked change. */
+  function commitIngestOutputs(scratch: Scratch): string {
+    for (const rel of INGEST_OUTPUTS) {
+      const full = join(scratch.repo, rel);
+      if (!existsSync(full)) writeText(full, "{}\n");
+      git(scratch.repo, ["add", "--", rel]);
+    }
+    git(scratch.repo, ["commit", "-qm", "tracked ingest outputs"]);
+    return git(scratch.repo, ["rev-parse", "HEAD"]);
+  }
+
+  function touchTracked(scratch: Scratch, rel: string): void {
+    writeText(join(scratch.repo, rel), `${readFileSync(join(scratch.repo, rel), "utf8")}\n`);
+  }
+
+  function flagRun(scratch: Scratch, head: string, outName: string): RunResult {
+    return runExporter(
+      scratch,
+      ["--clock", String(EXPECTED.clock), "--bench-commit", head, "--catalog", catalogArg(), ...jobOutputArgs()],
+      {},
+      outName,
+    );
+  }
+
+  // R-DT-1 falsified by: a flag that is read but ignored, or a false exit 2 on the log state.
+  it("R-DT-1 a listed dirty tree passes with --job-output and writes the file", async () => {
+    await check("R-DT-1 listed dirty tree is allowed", () => {
+      const scratch = makeScratch();
+      const head = commitIngestOutputs(scratch);
+      const control = flagRun(scratch, head, "evidence-rdt1-control.json");
+      expect(control.status, `R-DT-1 clean tree with the flag must exit 0; stdout=${control.stdout} stderr=${control.stderr}`).toBe(0);
+      expect(existsSync(control.out), "R-DT-1 control run must write the file").toBe(true);
+      for (const rel of INGEST_OUTPUTS) touchTracked(scratch, rel);
+      const dirty = flagRun(scratch, head, "evidence-rdt1.json");
+      expect(dirty.status, `R-DT-1 six listed paths dirty must exit 0; stdout=${dirty.stdout} stderr=${dirty.stderr}`).toBe(0);
+      expect(existsSync(dirty.out), "R-DT-1 listed dirty tree must write the evidence file").toBe(true);
+      const doc = readJson(dirty.out);
+      expect(Number.isInteger(doc.revision), "R-DT-1 written file must hold a revision").toBe(true);
+    });
+  });
+
+  // R-DT-2 falsified by: a prefix match or an allow-all that ignores an unlisted path.
+  it("R-DT-2 a listed dirty path plus an unlisted dirty path exits 2 with no file", async () => {
+    await check("R-DT-2 unlisted dirty path is refused", () => {
+      const scratch = makeScratch();
+      const head = commitIngestOutputs(scratch);
+      touchTracked(scratch, "docs/assets/data/benchmark.json");
+      touchTracked(scratch, "docs/assets/data/review.json");
+      const result = flagRun(scratch, head, "evidence-rdt2.json");
+      expect(result.status, `R-DT-2 unlisted dirty path must exit 2; stdout=${result.stdout} stderr=${result.stderr}`).toBe(2);
+      expect(`${result.stdout}${result.stderr}`, "R-DT-2 must report the dirty-tree reason, not an argument error")
+        .toContain("dirty tree: the repository has uncommitted changes");
+      expect(existsSync(result.out), "R-DT-2 must write no file").toBe(false);
+    });
+  });
+
+  // R-DT-3 falsified by: a default allow that breaks the old rule without the flag.
+  it("R-DT-3 no flag and one listed path dirty exits 2 and keeps EV-6", async () => {
+    await check("R-DT-3 no flag keeps the old rule", () => {
+      const scratch = makeScratch();
+      commitIngestOutputs(scratch);
+      touchTracked(scratch, "docs/assets/data/benchmark.json");
+      const result = runExporter(
+        scratch,
+        ["--clock", String(EXPECTED.clock), "--catalog", catalogArg()],
+        {},
+        "evidence-rdt3.json",
+      );
+      expect(result.status, `R-DT-3 no flag must exit 2; stdout=${result.stdout} stderr=${result.stderr}`).toBe(2);
+      expect(`${result.stdout}${result.stderr}`, "R-DT-3 must keep the dirty-tree message")
+        .toContain("dirty tree: the repository has uncommitted changes");
+      expect(existsSync(result.out), "R-DT-3 must write no file").toBe(false);
+    });
+  });
+
+  // R-DT-4 falsified by: a check that reads only unstaged changes.
+  it("R-DT-4 a staged listed change is allowed; a staged unlisted change exits 2", async () => {
+    await check("R-DT-4 staged listed path is allowed", () => {
+      const scratch = makeScratch();
+      const head = commitIngestOutputs(scratch);
+      touchTracked(scratch, "docs/assets/data/benchmark.json");
+      git(scratch.repo, ["add", "--", "docs/assets/data/benchmark.json"]);
+      const allowed = flagRun(scratch, head, "evidence-rdt4-allowed.json");
+      expect(allowed.status, `R-DT-4 staged listed path must exit 0; stdout=${allowed.stdout} stderr=${allowed.stderr}`).toBe(0);
+      expect(existsSync(allowed.out), "R-DT-4 staged listed path must write the file").toBe(true);
+    });
+    await check("R-DT-4 staged unlisted path is refused", () => {
+      const scratch = makeScratch();
+      const head = commitIngestOutputs(scratch);
+      touchTracked(scratch, "docs/assets/data/review.json");
+      git(scratch.repo, ["add", "--", "docs/assets/data/review.json"]);
+      const refused = flagRun(scratch, head, "evidence-rdt4-refused.json");
+      expect(refused.status, `R-DT-4 staged unlisted path must exit 2; stdout=${refused.stdout} stderr=${refused.stderr}`).toBe(2);
+      expect(`${refused.stdout}${refused.stderr}`, "R-DT-4 staged unlisted path must report the dirty-tree reason")
+        .toContain("dirty tree: the repository has uncommitted changes");
+      expect(existsSync(refused.out), "R-DT-4 staged unlisted path must write no file").toBe(false);
+    });
+  });
+
   // EV-7 falsified by: a constant hash, one hash over the whole file, or an unstable hash.
   it("EV-7 suites hold six ids with 64-hex hashes; one score edit changes one hash", async () => {
     await check("EV-7 suite hashes", () => {

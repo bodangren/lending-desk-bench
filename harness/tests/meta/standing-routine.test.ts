@@ -1260,6 +1260,136 @@ describe("FR-24 U4 README and routine text claims", () => {
   }
 });
 
+// ---------- FR-26 job-output rows (plan task 2.31) ----------
+
+// The six tracked paths the ingest rewrites before the export (FR-26).
+const INGEST_DOC_PATHS = [
+  "docs/assets/data/benchmark.json",
+  "docs/assets/data/bugfix.json",
+  "docs/assets/data/model-guide.json",
+  "docs/assets/data/real-work.json",
+  "docs/assets/data/tracks.json",
+  "docs/index.html",
+];
+
+/** Commit the six ingest outputs, so the ingest later makes a tracked change. */
+function seedIngestOutputs(f: Fixture): void {
+  for (const rel of INGEST_DOC_PATHS) {
+    mkdirSync(dirname(join(f.repo, rel)), { recursive: true });
+    writeFileSync(join(f.repo, rel), "{}\n");
+  }
+  git(["add", "--", ...INGEST_DOC_PATHS], f.repo, f.home);
+  git(["commit", "-q", "-m", "seed ingest outputs"], f.repo, f.home);
+  git(["push", "-q", "origin", "main"], f.repo, f.home);
+}
+
+/** Ingest hook: logs the call and rewrites the six tracked docs paths. */
+function ingestRewriteStub(path: string, log: string, repo: string): void {
+  const rows = INGEST_DOC_PATHS.map((rel) => JSON.stringify(rel)).join(" ");
+  script(path, `#!/usr/bin/env bash
+printf 'ingest\\n' >> ${JSON.stringify(log)}
+for rel in ${rows}; do
+  mkdir -p "$(dirname ${JSON.stringify(repo)}/$rel")"
+  printf '{"ingested": true}\\n' > ${JSON.stringify(repo)}/"$rel"
+done
+exit 0
+`);
+}
+
+/** Exporter stub: logs the --job-output list, then applies the dirty-tree rule. */
+function exportArgvStub(log: string, repo: string): string {
+  return `#!/usr/bin/env python3
+import json, os, subprocess, sys
+repo = ${JSON.stringify(repo)}
+call_log = os.environ.get("SR_STUB_LOG")
+if call_log:
+    with open(call_log, "a", encoding="utf-8") as handle:
+        handle.write("export\\n")
+args = sys.argv[1:]
+allowed = []
+i = 0
+while i < len(args):
+    if args[i] == "--job-output" and i + 1 < len(args):
+        allowed.append(args[i + 1])
+        i += 2
+        continue
+    if args[i].startswith("--job-output="):
+        allowed.append(args[i].split("=", 1)[1])
+    i += 1
+with open(${JSON.stringify(log)}, "a", encoding="utf-8") as handle:
+    handle.write(json.dumps(allowed) + "\\n")
+res = subprocess.run(["git", "status", "--porcelain"], cwd=repo,
+                     stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+dirty = []
+for line in res.stdout.splitlines():
+    if line.startswith("??") or line.strip() == "":
+        continue
+    path = line[3:]
+    if " -> " in path:
+        path = path.split(" -> ", 1)[1]
+    dirty.append(path.strip().strip('"'))
+outside = [path for path in dirty if path not in allowed]
+if outside:
+    print("dirty tree: the repository has uncommitted changes", file=sys.stderr)
+    sys.exit(2)
+print("no content change: SR_STUB_NO_CHANGE")
+sys.exit(3)
+`;
+}
+
+/** Run one picked day whose ingest rewrites the six tracked docs paths. */
+function runIngestJob(f: Fixture): { r: JobResult; argv: string[][]; ingestLog: string } {
+  seedIngestOutputs(f);
+  const { pick, batchLog } = fr24Setup(f, 10, 10);
+  const ingestLog = join(f.root, "rdt-ingest-log.txt");
+  writeFileSync(ingestLog, "");
+  const argvLog = join(f.root, "rdt-export-argv.txt");
+  writeFileSync(argvLog, "");
+  ingestRewriteStub(join(f.repo, "harness/model-guide/ingest.sh"), ingestLog, f.repo);
+  script(join(f.repo, "harness/export-evidence.py"), exportArgvStub(argvLog, f.repo));
+  const r = runJob(f, "write", { env: fr24Env(f, pick, batchLog, "2026-12-19", true) });
+  const argv = logLines(argvLog).map((line) => JSON.parse(line) as string[]);
+  return { r, argv, ingestLog };
+}
+
+describe("FR-26 job-output rows", () => {
+  jobCase("R-DT-5 a picked day with ingest outputs exports through the job-output list", (f) => {
+    const { r, argv, ingestLog } = runIngestJob(f);
+    expect(logLines(ingestLog), "R-DT-5: the ingest hook must run once").toEqual(["ingest"]);
+    expect(callLog(f), `R-DT-5: watch then export once; stdout=${r.stdout} stderr=${r.stderr}`).toEqual(["watch", "export"]);
+    expect(argv.length, `R-DT-5: the exporter stub must run once\n${r.stdout}\n${r.stderr}`).toBe(1);
+    expect(argv[0]?.length ?? 0, `R-DT-5: the exporter must receive the --job-output list; stdout=${r.stdout} stderr=${r.stderr}`)
+      .toBeGreaterThan(0);
+    expect([0, 3].includes(r.status as number), `R-DT-5: the job must exit 0 or 3, never 1 or 2; got ${r.status}\n${r.stdout}\n${r.stderr}`)
+      .toBe(true);
+  });
+
+  it("R-DT-6 the job-output list equals the six ingest outputs and no other path", async () => {
+    await check("R-DT-6 job-output list contents", () => {
+      const f = fixture();
+      try {
+        const { argv } = runIngestJob(f);
+        const cron = textIfExists(CRON);
+        expect(cron, "R-DT-6: harness/cron-daily.sh must exist").not.toBeNull();
+        const match = /PUBLISH_ALLOW=\(([^)]*)\)/.exec(cron as string);
+        expect(match, "R-DT-6: the PUBLISH_ALLOW block must exist").not.toBeNull();
+        const allow = [...(match as RegExpExecArray)[1].matchAll(/"([^"]+)"/g)].map((m) => m[1]);
+        expect(argv.length, "R-DT-6: the exporter stub must run once").toBe(1);
+        const passed = argv[0] ?? [];
+        expect(passed.length, `R-DT-6: the list must hold six paths; got ${JSON.stringify(passed)}`).toBe(INGEST_DOC_PATHS.length);
+        expect([...passed].sort(), "R-DT-6: the list must equal the six ingest outputs").toEqual([...INGEST_DOC_PATHS].sort());
+        for (const rel of passed) {
+          expect(allow, `R-DT-6: ${rel} must come from PUBLISH_ALLOW`).toContain(rel);
+          expect(rel.endsWith("/"), `R-DT-6: ${rel} must name a file, not a directory`).toBe(false);
+          expect(["docs/", "harness/", "measure/", "reports/"], `R-DT-6: ${rel} must not be a tree path`).not.toContain(rel);
+        }
+      } finally {
+        rmSync(f.root, { recursive: true, force: true });
+      }
+    });
+  });
+});
+
 // ---------- Guards that pass at Red ----------
 
 describe("guards that pass at Red", () => {
