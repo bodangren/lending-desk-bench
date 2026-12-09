@@ -2404,7 +2404,7 @@ The two live days of task 2.8 run after this phase passes.
 The review tasks sit in this phase by the orchestrator decision of 2026-12-09.
 The preamble rule that later-role tasks live in a `b` phase does not apply here.
 
-- [~] 2.22 Red: Extend `harness/tests/meta/standing-routine.test.ts` with the
+- [x] 2.22 `46897ac` Red: Extend `harness/tests/meta/standing-routine.test.ts` with the
   FR-25 cases. Owner role: mid-red.
   Generate the cases from the FR-25 table.
   Loop over each FR-25 table row in the test file.
@@ -2419,6 +2419,18 @@ The preamble rule that later-role tasks live in a `b` phase does not apply here.
   Weaken no assertion.
   Write no production code in this task.
   Run no model and no network call in each case.
+  Task-start plan commit: `020aa82`. Test commit: `46897ac`.
+  `RED_TEST_COMMAND`: `TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && BENCH_META=1 npx vitest run tests/meta/standing-routine.test.ts --maxWorkers=1"`.
+  Run exit: 1; 16 failed, 70 passed, 86 total. Log:
+  `measure/runs/bench_evidence_20261207/red-p2d-d1fa94c.log`.
+  Expected failures: R-U1-2, R-U1-4, R-U1-8, R-U1-10, R-U1-14,
+  R-U1-16, R-U1-20, R-U1-22, R-U1-26, R-U1-28, R-SK-1 to R-SK-5,
+  and R-SK-7. The old skip exits 3 before it writes the day record or
+  runs the watch, export, and publication. No failure came from syntax
+  or imports.
+  Passing skip rows: R-SK-6 dry run, R-SK-8 lock stop, R-SK-9 last-start
+  stop, and R-SK-10 row mapping. All other existing cases passed,
+  including the unchanged dry U1 rows. Production code stayed unchanged.
 - [ ] 2.23 Red gate: Run the gate test files through `heavy-run.sh`, one file
   at a time. Save the logs under `measure/runs/bench_evidence_20261207/`.
   Record the exit code and the failing case names in this task.
