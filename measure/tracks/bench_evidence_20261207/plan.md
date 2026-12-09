@@ -2496,22 +2496,7 @@ The preamble rule that later-role tasks live in a `b` phase does not apply here.
   Run the standing-routine file, the watch-catalog file, and the evidence-file file.
   Run G-META-1, G-META-2, PROJECT_CHECKS, and PROJECT_LINT.
   Record the exit codes and the counts in this task.
-- [ ] 2.26 Review A: Check the routine text against FR-9 and FR-25. Owner role:
-  review-a.
-  Check the skip-day rule, the day record, and the exit codes.
-- [ ] 2.27 Review B: Check the budget rules and the dated Go rule of FR-10
-  against FR-25. Owner role: review-b.
-  Check that a skip day starts no batch and reads no budget.
-- [ ] 2.28 Review C: Check that the daily job and the routine text follow
-  FR-25. Owner role: review-c.
-  Check the job paths, the day record, and the publication allowlist.
-- [ ] 2.29 Adversarial: Try to keep the old behavior alive. Owner role:
-  adversarial-testing.
-  Try a skip day that publishes nothing, a skip day that skips the export,
-  and a skip day that writes no record.
-- [ ] 2.30 Phase acceptance: Check Phase 2d against the spec and the plan.
-  Run the three gate commands from the Test commands section. Owner role:
-  phase-acceptance.
+Tasks 2.26-2.30 run under Phase 2b so the Green gate can pass (same move as task 2.21).
 
 ## Phase 2b: Part B reviews and acceptance (Part B, due 2026-12-11)
 
@@ -2535,6 +2520,22 @@ The preamble rule that later-role tasks live in a `b` phase does not apply here.
   The nits went to `measure/tech-debt.md` at `b623ab4`.
   New findings after this round go to `measure/tech-debt.md`.
   A new finding starts a round only on a live input fault.
+- [ ] 2.26 Review A: Check the routine text against FR-9 and FR-25. Owner role:
+  review-a.
+  Check the skip-day rule, the day record, and the exit codes.
+- [ ] 2.27 Review B: Check the budget rules and the dated Go rule of FR-10
+  against FR-25. Owner role: review-b.
+  Check that a skip day starts no batch and reads no budget.
+- [ ] 2.28 Review C: Check that the daily job and the routine text follow
+  FR-25. Owner role: review-c.
+  Check the job paths, the day record, and the publication allowlist.
+- [ ] 2.29 Adversarial: Try to keep the old behavior alive. Owner role:
+  adversarial-testing.
+  Try a skip day that publishes nothing, a skip day that skips the export,
+  and a skip day that writes no record.
+- [ ] 2.30 Phase acceptance: Check Phase 2d against the spec and the plan.
+  Run the three gate commands from the Test commands section. Owner role:
+  phase-acceptance.
 - [x] 2.10 `1682500` Review A. Check the routine text against FR-9 and FR-9a: the steps, the
   routed-list and request-file inputs, the watch events, and the named
   retired steps. Owner role: review-a.
