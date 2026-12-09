@@ -2156,6 +2156,7 @@ test folders, fixtures, and `measure/`.
   and skips ingest, watch, export, publication, and push. The orchestrator
   launches both live runs later. Owner role: orchestrator.
   Live attempts so far: 2026-12-08 stopped at last-start 20:00 (launched 20:39 ICT); 2026-12-09 took the pinned skip (eligible=0) before the watch and wrote no day record. Neither is a routine day. The two live days run after Phase 2d passes. Blocked by the FR-26 defect (log 2026-12-09 01:08); starts after 2.30.
+  Blocked by adversarial finding F1 (evidence.json stays dirty after a publish day); starts after 2.30.
 - [x] 2.9 `86a1f94` Green: Confirm the committed Red tests at the Green HEAD and
   run the Phase 2 gates through `heavy-run.sh`. Owner role: jr-green.
   Standing-routine exits 0 (29 passed). Watch-catalog exits 0 (23 passed).
@@ -2621,6 +2622,35 @@ Task 2.8 cannot pass while the defect stays.
   The six PM-owned `docs/` files stayed dirty during every gate run. No
   gate read them as a new red.
 
+- [ ] 2.39 Red: Update the tests that assert six paths to seven. Owner role:
+  mid-red.
+  Update R-DT-5, R-DT-6, ADV-DT-11 and ADV-DT-12.
+  Update the `INGEST_DOC_PATHS` use in `standing-routine.test.ts`.
+  Update R-DT-1 in `evidence-file.test.ts` as needed.
+  The amended rows must fail on the a260e1c code for the right reason.
+  ADV-DT-13 and ADV-DT-14 are the red proof.
+  Weaken no assertion.
+  Write tests only.
+- [ ] 2.40 Red gate: Run the gate test files through `heavy-run.sh`, one file
+  at a time. Save the logs under
+  `measure/runs/bench_evidence_20261207/`. Owner role: mid-red.
+  Run the role gate `measure_interphase_checks.py role-gate --role mid-red
+  --track bench_evidence_20261207` with baseline `e3d7f0b`.
+  ADV-DT-13 and ADV-DT-14 are red by design.
+  Record the exit code and the failing case names in this task.
+- [ ] 2.41 Green: Make the smallest change. Owner role: jr-green.
+  Pass `docs/assets/data/evidence.json` from `harness/cron-daily.sh` as the
+  seventh `--job-output` value.
+  Change the exporter only if a defect shows.
+  Change no other exit path.
+  Run the gates on local `main`.
+  Do not push anything.
+- [ ] 2.42 Green gate: Run the Phase 2e gates through `heavy-run.sh`. Save the
+  logs under `measure/runs/bench_evidence_20261207/`. Owner role: jr-green.
+  Run the same gates as task 2.34.
+  Require `new_red=0` on PROJECT_CHECKS.
+  Record the exit codes and the counts in this task.
+
 ## Phase 2b: Part B reviews and acceptance (Part B, due 2026-12-11)
 
 - [x] 2.21 `20c66df` Closure check. Re-run reviews A, B and C as a closure
@@ -2662,27 +2692,40 @@ Task 2.8 cannot pass while the defect stays.
   PASS (deepseek/deepseek-flash#high, run_id 9813); tests commit `b008bd2`:
   9 cases ADV-SK-1..8, standing-routine 95 passed.
 - [ ] 2.30 Phase acceptance: Check Phase 2d and Phase 2e against the spec and
-  the plan at the final HEAD after Phase 2e.
+  the plan at the final HEAD after task 2.42.
+  It audits the HEAD after task 2.42.
   Run the three gate commands from the Test commands section. Owner role:
   phase-acceptance.
 - [ ] 2.35 Review A: Check the routine text against FR-26 for Phase 2e. Owner
   role: review-a. Assign a fresh pick. Use a model family other than Red and
   Green.
   Check the flag, the exact-path rule, and the exit 2 path on the new HEAD.
+  Rerun on the HEAD after 2.42.
+  - Evidence (a260e1c): PASS at a260e1c, role gate exit 0, route
+    volcengine-agent-plan/glm-5.4#high, five nonblocking notes; rerun after 2.42.
 - [ ] 2.36 Review B: Check the budget rules and the dated Go rule of FR-10
   against the Phase 2e change. Owner role: review-b. Assign a fresh pick. Use
   a model family other than Red and Green.
   Check that the new export call reads no budget and starts no batch.
+  Rerun on the HEAD after 2.42.
+  - Evidence (a260e1c): PASS at a260e1c, role gate exit 0, same route, four
+    nonblocking notes; rerun after 2.42.
 - [ ] 2.37 Review C: Check that the daily job and the routine text follow
   FR-26. Owner role: review-c. Assign a fresh pick. Use a model family other
   than Red and Green.
   Check the passed path list, the `PUBLISH_ALLOW` source, and the excluded
   trees.
+  Rerun on the HEAD after 2.42.
+  - Evidence (a260e1c): No route yet: two opencode/hy4-flash-free attempts hit
+    the free limit; no result.
 - [ ] 2.38 Adversarial: Try to keep the old exit 2 alive for Phase 2e. Owner
   role: adversarial-testing. Assign a fresh pick. Use a model family other
   than Red and Green.
   Try an unlisted dirty path beside a listed path, a staged unlisted change,
   a prefix path, and a path list that holds `docs/`.
+  Rerun on the HEAD after 2.42.
+  - Evidence (a260e1c): FAIL at a260e1c: blocking finding F1; tests f11f626
+    (ADV-DT-1..15); result 260c7d7; role gate exit 1; rerun after 2.42.
 - [x] 2.10 `1682500` Review A. Check the routine text against FR-9 and FR-9a: the steps, the
   routed-list and request-file inputs, the watch events, and the named
   retired steps. Owner role: review-a.

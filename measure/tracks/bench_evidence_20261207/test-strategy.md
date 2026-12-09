@@ -1053,24 +1053,34 @@ Go freeze line never prints. The day record path is the seam
 time is the seam `BENCH_DAILY_NOW`. Each case runs in a scratch repository.
 No case writes the live `reports/`, `runs/` or `docs/` (A13).
 
-### 7.8 FR-26 job-output Red rows (plan task 2.31)
+### 7.8 FR-26 job-output Red rows (plan tasks 2.31 and 2.39)
 
-`harness/tests/meta/standing-routine.test.ts` holds the R-DT-5 and R-DT-6
-cases. The evidence-file test file that holds EV-6 holds R-DT-1 to R-DT-4.
-Each case runs in a scratch repository. No case writes the live `reports/`,
-`runs/` or `docs/` (A13).
+`harness/tests/meta/standing-routine.test.ts` holds the R-DT-5, R-DT-6,
+ADV-DT-11 and ADV-DT-12 cases. The evidence-file test file that holds EV-6
+holds R-DT-1 to R-DT-4. Each case runs in a scratch repository. No case
+writes the live `reports/`, `runs/` or `docs/` (A13).
+
+The list holds seven paths after the Phase 2e amendment: the six ingest
+outputs plus the exporter's own output `docs/assets/data/evidence.json`.
 
 | ID | Case | Falsified by |
 |---|---|---|
-| R-DT-1 | the flag is given, the six listed paths are modified, and nothing else is dirty: exit 0, and the evidence file is written | a flag that is read but ignored; an exit 2 on the log state |
+| R-DT-1 | the flag is given, the seven listed paths are modified, and nothing else is dirty: exit 0, and the evidence file is written | a flag that is read but ignored; an exit 2 on the log state |
 | R-DT-2 | the flag is given, one listed path is dirty, and one unlisted tracked file is dirty: exit 2, and no file | a prefix match or an allow-all |
 | R-DT-3 | no flag is given, and one listed path is dirty: exit 2, and EV-6 is unchanged | a default allow that breaks the old rule |
 | R-DT-4 | a staged change in a listed path with the flag is allowed; a staged change in an unlisted path gives exit 2 | a check that reads only unstaged changes |
 | R-DT-5 | a job copy: the ingest rewrites `docs/` files, then the watch and the export run, and the job exits 0 or 3, not 1; the exporter stub receives the `--job-output` list | a job that exits 1 on the ingest outputs |
-| R-DT-6 | the list the job passes equals the ingest outputs inside `PUBLISH_ALLOW` and holds no other path | a list that holds `docs/` or `harness/`, `measure/`, `reports/` |
+| R-DT-6 | the list the job passes equals the six ingest outputs plus `docs/assets/data/evidence.json` and holds no other path | a list that holds `docs/`, `harness/`, `measure/` or `reports/`; a list that omits `evidence.json` |
+| ADV-DT-13 | two job days with local `main` equal to `origin/main`: day 1 publishes an evidence revision, and day 2 exports that dirty `evidence.json` and exits 0 or 3 | a day 2 exit 2 after a publish day |
+| ADV-DT-14 | the same two days with local `main` ahead of `origin/main`: day 2 exports the dirty `evidence.json` and exits 0 or 3 | a day 2 exit 2 after a publish day |
+| ADV-DT-15 | the control: after day 1, a restore of `evidence.json` alone leaves day 2 at exit 0 or 3 | a rule that needs the restore |
+
+ADV-DT-11 asserts that the job passes the seven paths on a normal picked
+day, on the FR-25 skip day, and in list mode. ADV-DT-12 asserts that a
+publish-off run and a dry run pass no export call.
 
 EV-6 at section 6.2 keeps its meaning. The new flag adds a narrower path set,
-not a weaker dirty check. A path outside the given list still gives exit 2
+not a weaker dirty check. An unlisted tracked change still gives exit 2
 with the same message and no file.
 
 ## 8. Phase 3 — Part C, the note and closeout (plan tasks 3.1 to 3.4)

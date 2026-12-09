@@ -1,5 +1,38 @@
 # Tech debt
 
+## 2026-12-10 — Phase 2e review and adversarial notes
+
+- Owner: `bench_evidence`.
+- Source: `measure/runs/bench_evidence_20261207/review-a-p2e-a260e1c.json`,
+  `review-b-p2e-a260e1c.json`, and `adversarial-p2e-a260e1c.json`.
+- Source logs use the matching `.log` filenames.
+- A-F2: no R-DT row covers a rename, a quoted path, a deleted tracked file,
+  an untracked file beside the flag, or an absolute path or a `..` value.
+  The ADV-DT rows now cover most of these cases.
+- A-F3: `test-strategy.md` 7.8 omits R-DT-5b.
+- A-F4: the `harness/export-evidence.py` docstring at lines 11 to 13 lacks
+  the FR-26 exception.
+- A-F5: `harness/cron-daily.sh` near line 1334 repeats the six paths as
+  literals next to `PUBLISH_ALLOW`.
+- B-F1: the check accepts a typechange or an unmerged state on a listed path.
+  The leak scan stays the control for that content.
+- B-F2: the `INGEST SKIPPED` branch near lines 1449 to 1455 publishes
+  `evidence.json` without the ingest paths.
+- B-F3: `generate-model-pages.py` rewrites the tracked
+  `docs/models/<id>.html` pages before the export. The export then exits 2,
+  so the job fails closed.
+- B-F4: the R-DT rows lack a rename, an absolute path, a typechange and a
+  delete case.
+- ADV-F2: `harness/export-evidence.py` near line 391 rejects any value with
+  two dots, for example `docs/a..b.json`. The check fails closed.
+- ADV-F3: the PROJECT_LINT log of plan task 2.34 is 0 bytes.
+- ADV-F4: `harness/cron-daily.sh` near lines 1333 to 1334 holds a second
+  hard-coded copy of the six paths.
+- Status: non-blocking.
+- Blocking finding F1 of the adversarial pass is not an item here. Spec
+  FR-26 now holds `docs/assets/data/evidence.json` as the seventh job output,
+  and plan tasks 2.39 to 2.42 carry the fix.
+
 ## 2026-12-09 — Phase 2d review and adversarial notes
 
 - Owner: `bench_evidence`.

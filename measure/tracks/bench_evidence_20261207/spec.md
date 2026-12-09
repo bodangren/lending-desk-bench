@@ -3070,9 +3070,18 @@ The spec fixes each one before its own review.
   That exit writes nothing.
   EV-6 keeps its meaning.
   Without the flag, the behavior is unchanged.
-  `harness/cron-daily.sh` passes the ingest outputs on every export call.
-  The output list is the six paths of the finding, taken from
-  `PUBLISH_ALLOW`.
+  `harness/cron-daily.sh` passes the job outputs on every export call.
+  The output list holds seven paths.
+  Six paths are the ingest outputs of the finding.
+  The seventh path is the exporter's own output
+  `docs/assets/data/evidence.json`.
+  The job writes that file itself and overwrites it on every run.
+  The exporter reads the previous revision from that working-tree file.
+  A dirty `docs/assets/data/evidence.json` from the previous publication day
+  passes with the flag.
+  The job must not restore that file after the push, because a restore resets
+  the revision.
+  The ingest paths come from `PUBLISH_ALLOW`.
   The list never holds the whole `docs/` tree.
   The list never holds a `harness/`, a `measure/`, or a `reports/` path.
   `bench_commit` stays `HEAD` at export time.
