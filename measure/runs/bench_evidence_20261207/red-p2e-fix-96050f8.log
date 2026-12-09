@@ -1,0 +1,85 @@
+Red test fix log: Phase 2e (Part B ingest dirty-tree fix, FR-26), task 2.31a
+role: mid-red
+track: bench_evidence_20261207
+phase: Phase 2e: Part B ingest dirty-tree fix (FR-26)
+role_base_sha: 96050f8e63fd7862c0ebefefeb8c80fdbec69b29
+phase_base_sha: e3d7f0bd32c935f5c5b398261a83fe5ec5511772
+test-fix commit: 4b22cdd (adds the Red correction and the plan line)
+
+Problem from the Green handoff (measure/runs/bench_evidence_20261207/green-p2e-96050f8.log):
+R-DT-5 wrote its own exporter stub over the tracked
+harness/export-evidence.py after the job copy's base commit.
+The stub then counted that modification as an unlisted dirty path and exited 2.
+The test, not the implementation, caused the failure.
+
+Fix:
+- seedIngestOutputs now writes and commits the exporter stub and the ingest
+  stub before the job runs.
+- The job copy therefore starts clean, and the ingest makes the only tracked
+  change: the six listed docs outputs.
+- R-DT-5 keeps its contract: the job must exit 0 or 3, and the stub must
+  receive the --job-output list.
+- New case R-DT-5b commits one unrelated tracked path clean, then dirties it.
+  The export must still fail with exit 2 with the six-path list passed.
+- No other assertion changed.
+
+Test run 1 (with Green's implementation in the working tree):
+TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && BENCH_META=1 npx vitest run tests/meta/standing-routine.test.ts --maxWorkers=1"
+Result: exit 0. Test Files 1 passed. Tests 98 passed (98).
+R-DT-5 passed. R-DT-5b passed. R-DT-6 passed.
+The file has 98 tests because task 2.31a adds R-DT-5b to the 97 tests of task 2.31.
+
+Old-code proof (task 2.31a step 2):
+Command: git stash push -- harness/export-evidence.py harness/cron-daily.sh
+The stash removed only the two implementation edits.
+Working tree after the push: the test file and the plan stayed, and the two
+production files matched HEAD.
+Then the same heavy-run command ran once.
+Result: exit 1. Test Files 1 failed. Tests 3 failed | 95 passed (98).
+Failing case names and reasons:
+- R-DT-5 a picked day with ingest outputs exports through the job-output list.
+  Reason: "R-DT-5: the exporter must receive the --job-output list".
+  The old exporter receives no list, so argv is []. This is the old reason,
+  not a setup error.
+- R-DT-6 the job-output list equals the six ingest outputs and no other path.
+  Reason: "R-DT-6: the list must hold six paths; got []".
+  This is the old reason, not a setup error.
+- R-DT-5b an unrelated tracked change fails the job with the list passed.
+  Reason: "R-DT-5b: the exporter must receive the six paths".
+  The old exporter receives no list. The case is new, so this extra failure
+  is expected on the old code.
+Then: git stash pop. No conflict.
+Post-pop numstat is unchanged: harness/cron-daily.sh 7 insertions and 0
+deletions, harness/export-evidence.py 49 insertions and 8 deletions
+(56 insertions in the diff stat). Green's edits are back in the working tree.
+
+The mid-red role gate did not run.
+The working tree holds Green's uncommitted implementation, so the
+orchestrator runs the Green gate later.
+
+Working-tree state after this task:
+- Committed by this task: harness/tests/meta/standing-routine.test.ts,
+  the plan line, and this log.
+- Still unstaged and uncommitted: harness/export-evidence.py and
+  harness/cron-daily.sh (Green's work), and the plan.md `[~]` mark on
+  task 2.33 (Green's work).
+- Untouched PM-owned paths: the six docs/ files, .opencode/, harness/harness/,
+  and harness/wt.txt.
+
+MEASURE_AGENT_RESULT
+role: mid-red
+status: pass
+track: bench_evidence_20261207
+phase: Phase 2e: Part B ingest dirty-tree fix (FR-26)
+baseline_sha: e3d7f0bd32c935f5c5b398261a83fe5ec5511772
+role_base_sha: 96050f8e63fd7862c0ebefefeb8c80fdbec69b29
+final_head: the commit that adds this log
+commits: 4b22cdd (Red test fix and plan line) and the commit that adds this log
+tests_run:
+- with Green's implementation: exit 0; 98 passed, 0 failed (R-DT-5, R-DT-5b and R-DT-6 passed)
+- with the two implementation files stashed: exit 1; 95 passed, 3 failed (R-DT-5, R-DT-5b, R-DT-6); R-DT-5 and R-DT-6 fail on the missing --job-output list, not on a setup error
+files_changed: harness/tests/meta/standing-routine.test.ts, measure/tracks/bench_evidence_20261207/plan.md, measure/runs/bench_evidence_20261207/red-p2e-fix-96050f8.log
+plan_updates: task 2.31a marked [x] with 4b22cdd and the two run counts
+known_failures: none with Green's implementation; R-DT-5, R-DT-5b and R-DT-6 fail on the old code as intended
+handoff: jr-green keeps the two production edits and runs the Phase 2e Green gate (task 2.34). R-DT-5 models the real job now: the exporter stub is committed, so only the six ingest outputs are dirty. R-DT-5b proves that an unlisted tracked path still fails the job with exit 2. Do not push.
+END_MEASURE_AGENT_RESULT
