@@ -2590,13 +2590,36 @@ Task 2.8 cannot pass while the defect stays.
   0 (148 passed), `standing-routine.test.ts` exits 0 (98 passed),
   `bash -n harness/cron-daily.sh` exits 0, and `python3 -m py_compile
   harness/export-evidence.py` exits 0. The gate run is recorded in task 2.34.
-- [ ] 2.34 Green gate: Run the Phase 2e gates through `heavy-run.sh`. Save the
+- [x] 2.34 `f291a55` Green gate: Run the Phase 2e gates through `heavy-run.sh`. Save the
   logs under `measure/runs/bench_evidence_20261207/`. Owner role: jr-green.
   Run the standing-routine file, the watch-catalog file, and the evidence-file
   file.
   Run G-META-1, G-META-2, PROJECT_CHECKS, and PROJECT_LINT.
   Require `new_red=0` on PROJECT_CHECKS.
-  Record the exit codes and the counts in this task.
+  Record the exit codes and the counts in this task. Evidence at HEAD
+  `7754d4f` with the Phase 2e implementation `f291a55` in the tree.
+  - Standing routine: exit 0; 98 passed, 0 failed. Log:
+    `measure/runs/bench_evidence_20261207/green-gate-p2e-standing-routine-7754d4f.log`.
+  - Watch catalog: exit 0; 23 passed, 0 failed. Log:
+    `measure/runs/bench_evidence_20261207/green-gate-p2e-watch-catalog-7754d4f.log`.
+  - Evidence file: exit 0; 148 passed, 0 failed. Log:
+    `measure/runs/bench_evidence_20261207/green-gate-p2e-evidence-file-7754d4f.log`.
+  - G-META-1: exit 0; 64 files, 1,482 tests passed. Log:
+    `measure/runs/bench_evidence_20261207/green-gate-p2e-g-meta-1-7754d4f.log`.
+    The first attempt exited 1 on one suite. The suite
+    `tests/meta/scenario-parser.test.ts` could not launch a browser: the
+    Playwright cache held no browser build 1234. A `npx playwright
+    install chromium` run through `heavy-run.sh` added build 1234 to the
+    cache. No repository file changed. The re-run gave the result above.
+  - G-META-2: exit 0; 64 files, 1,482 tests passed. Log:
+    `measure/runs/bench_evidence_20261207/green-gate-p2e-g-meta-2-7754d4f.log`.
+  - PROJECT_CHECKS: exit 0; `files=28 tests=495 failed=34 known_red=35
+    new_red=0`. The 34 failures are the allowed baseline reds. Log:
+    `measure/runs/bench_evidence_20261207/green-gate-p2e-project-checks-7754d4f.log`.
+  - PROJECT_LINT: exit 0. Log:
+    `measure/runs/bench_evidence_20261207/green-gate-p2e-project-lint-7754d4f.log`.
+  The six PM-owned `docs/` files stayed dirty during every gate run. No
+  gate read them as a new red.
 
 ## Phase 2b: Part B reviews and acceptance (Part B, due 2026-12-11)
 
