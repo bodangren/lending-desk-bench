@@ -1,0 +1,38 @@
+Mid Red result for bench_evidence_20261207 Phase 2d.
+The phase baseline and role base are d1fa94c0cf90aef1c24aeb76642772d2cd01f797.
+The initial untracked paths were .opencode/, harness/harness/, and harness/wt.txt.
+This role left those unrelated paths untouched.
+Commit 020aa82 marks task 2.22 in progress before test work.
+Commit 46897ac adds the FR-25 tests and supersedes the ten selected U1 rows.
+Commit 9c690aa records the Red command, results, and failures in plan.md.
+No production source changed.
+
+The targeted command exited 1 with 16 failed and 70 passed checks.
+The ten updated U1 rows fail on exit 3 instead of exit 0.
+R-SK-1 fails because no skip-day record exists.
+R-SK-2 fails because the skip omits the watch and export.
+R-SK-3 fails because the skip omits the watch and export.
+R-SK-4 fails because the job exits 3 before the writing exporter can publish.
+R-SK-5 fails because the non-list skip writes no record.
+R-SK-7 fails because the publish-off skip writes no record.
+No failure came from syntax, imports, or fixtures.
+R-SK-6, R-SK-8, and R-SK-9 pass as unchanged stop paths.
+R-SK-10 passes its exact mapping check; all ten mapped U1 behavior cases fail.
+All other existing cases pass, including each dry U1 row.
+red_test_command: `TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && BENCH_META=1 npx vitest run tests/meta/standing-routine.test.ts --maxWorkers=1"`
+
+MEASURE_AGENT_RESULT
+role: mid-red
+status: complete
+track: bench_evidence_20261207
+phase: Phase 2d "Part B skip-day fix round (FR-25)"
+baseline_sha: d1fa94c0cf90aef1c24aeb76642772d2cd01f797
+role_base_sha: d1fa94c0cf90aef1c24aeb76642772d2cd01f797
+resulting_head: 9c690aaefb593e5eab5d8de4bb57564a256946d8 (before this role-log commit)
+commits: 020aa82 start task; 46897ac Red tests; 9c690aa plan evidence
+tests_run: `TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && BENCH_META=1 npx vitest run tests/meta/standing-routine.test.ts --maxWorkers=1"`; exit 1; 16 failed, 70 passed, 86 total
+files_changed: harness/tests/meta/standing-routine.test.ts; measure/tracks/bench_evidence_20261207/plan.md; measure/runs/bench_evidence_20261207/red-p2d-d1fa94c.log
+plan_updates: task 2.22 marked [~] in 020aa82 and [x] with command evidence in 9c690aa
+known_failures: R-U1-2, R-U1-4, R-U1-8, R-U1-10, R-U1-14, R-U1-16, R-U1-20, R-U1-22, R-U1-26, R-U1-28, R-SK-1, R-SK-2, R-SK-3, R-SK-4, R-SK-5, and R-SK-7. Each failure matches the current no-model skip path, which exits 3 before the day record, watch, export, and publication.
+handoff: Orchestrator runs task 2.23. Green implements only FR-25 in no_model_end and preserves the dry run, publish-off, lock, memory, not-high-use, last-start, and max-models stops. The strategy names no additional test-file changes for FR-25.
+END_MEASURE_AGENT_RESULT
