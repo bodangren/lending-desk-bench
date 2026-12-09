@@ -2681,13 +2681,16 @@ Task 2.8 cannot pass while the defect stays.
   ADV-DT-13 and ADV-DT-14 fail on the day-2 exit 2 for the unlisted dirty
   `evidence.json`.
   Log: `measure/runs/bench_evidence_20261207/red-p2e-seventh-fix-0429562.log`.
-- [~] 2.41 Green: Make the smallest change. Owner role: jr-green.
+- [x] 2.41 `b6f813d` Green: Make the smallest change. Owner role: jr-green.
   Pass `docs/assets/data/evidence.json` from `harness/cron-daily.sh` as the
   seventh `--job-output` value.
   Change the exporter only if a defect shows.
   Change no other exit path.
   Run the gates on local `main`.
   Do not push anything.
+  Evidence: `standing-routine.test.ts` 106 passed; `evidence-file.test.ts`
+  158 passed; `bash -n harness/cron-daily.sh` and
+  `python3 -m py_compile harness/export-evidence.py` exited 0.
 - [ ] 2.42 Green gate: Run the Phase 2e gates through `heavy-run.sh`. Save the
   logs under `measure/runs/bench_evidence_20261207/`. Owner role: jr-green.
   Run the same gates as task 2.34.
