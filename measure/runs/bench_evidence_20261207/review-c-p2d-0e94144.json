@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "role": "review-c",
+  "track": "bench_evidence_20261207",
+  "phase": "Phase 2d: Part B skip-day fix round (FR-25)",
+  "baseline_sha": "0e94144b72578e2ac018d038564c4a8e5ec67d0d",
+  "phase_base_sha": "d1fa94c0cf90aef1c24aeb76642772d2cd01f797",
+  "role_base_sha": "0e94144b72578e2ac018d038564c4a8e5ec67d0d",
+  "audited_head_sha": "0e94144b72578e2ac018d038564c4a8e5ec67d0d",
+  "head_is_current": true,
+  "contract_applicability": "applicable",
+  "status": "pass",
+  "summary": "FR-25 pinned-skip contract holds at HEAD 0e94144. The job writes reports/daily/<date>.json with reason and empty run_ids, runs watch then export once, publishes only PUBLISH_ALLOW paths, logs DAILY SKIP and DAILY PUBLISH none, exits 3 unchanged and 0 after a push, and names the skip reason in the commit. Dry run, publish-off, lock, memory, not-high-use, last-start, max-models and caught-up stops keep their meaning. No doc claims a pinned skip writes no record or publishes nothing. Two nonblocking doc and test-coverage notes go to tech-debt.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "N1 [Nit] review-c: harness/standing-routine.md:1-36 and README.md:304-322 describe the daily job but do not state the FR-25 pinned-skip refresh (day record, watch, export, allowlisted publication, exit 3 or 0). No doc asserts the opposite, so nothing contradicts FR-25. Rationale: a reader of the routine or timer text cannot learn the skip-day behavior from the docs; add one sentence in a doc round.",
+    "N2 [Nit] review-c: harness/tests/meta/standing-routine.test.ts:941-989 proves the skip record, watch/export order, exit codes and publication but never asserts the pinned-skip commit message 'no new runs (<reason>)' from harness/cron-daily.sh:1383-1384 or the pinned-skip 'DAILY SKIP ...' line. Rationale: two interface details are correct in code but have no failing-first assertion; add them when the FR-25 test table is extended."
+  ],
+  "evidence": [
+    "HEAD is current: git rev-parse HEAD = 0e94144b72578e2ac018d038564c4a8e5ec67d0d; role base and audited head match; phase base d1fa94c0cf90aef1c24aeb76642772d2cd01f797.",
+    "Contract applicable: measure/tracks/bench_evidence_20261207/test-strategy.md:45 marks Review C applicable in Phase 2 (Part B); task 2.28 at plan.md:2545-2547 reviews the Phase 2d FR-25 diff.",
+    "Phase diff is scoped: d1fa94c..0e94144 changes harness/cron-daily.sh (863916b), harness/tests/meta/standing-routine.test.ts, harness/schedule-tests/daily-schedule.test.ts cases 6.3.9 and 6.5.21, plus plan and run records. spec.md, test-strategy.md, harness/standing-routine.md and README.md are unchanged in this range.",
+    "spec.md:2976-3005 states the pinned-skip rule; spec.md:3022-3030 gives the FR-25 table. test-strategy.md:1037-1046 lists R-SK-1 to R-SK-10.",
+    "harness/cron-daily.sh:603-655: no_model_end splits on MODELS_RAN=0, sets the reason by mode, keeps dry run and publish-off exits, writes the record via skip_day_record, consumes INGEST_DONE, and sets SKIP_DAY=1 to fall through.",
+    "harness/cron-daily.sh:638-654: skip_day_record writes date, reason, run_ids [] and empty runner_exit/go_guard_stop to RECORD; RECORD = DAYS_DIR/DAY.json (cron-daily.sh:44,47,724).",
+    "harness/cron-daily.sh:1002,1028,1266: the model-cycle guard skips batch start, Go freeze, guard stop and record rewrite on a pinned skip; cron-daily.sh:1273 keeps ingest off the skip path.",
+    "harness/cron-daily.sh:1285-1355: watch runs once, its events enter the record, the export follows, and export exit 3 records evidence_export_reason, prints 'DAILY PUBLISH none' and exits 3.",
+    "harness/cron-daily.sh:1383-1384 sets the skip-day commit message to 'Publish daily <date> site data: no new runs (<reason>).'",
+    "harness/cron-daily.sh:98-107,380-405,430-436: publication uses PUBLISH_ALLOW only; ingest paths join only when INGEST_PUBLISH=1, which stays 0 on a skip day.",
+    "harness/cron-daily.sh:1486-1490: a push on a skip day prints DAILY PUSH and DAILY PUBLISH then exits 0; the later SKIP_REASON exit-3 branch is bypassed.",
+    "Stop lines unchanged: cron-daily.sh:662 lock, 705 memory, 1044 not-high-use, 1037 last-start, 1031 max-models, 605 caught-up.",
+    "harness/tests/meta/standing-routine.test.ts:901-1009 holds R-SK-1 to R-SK-10; the tests assert date, reason, run_ids [], watch/export order, export reason, exit codes, publication and that no batch starts.",
+    "harness/schedule-tests/daily-schedule.test.ts:594-628 and 1651-1686 pin cases 6.3.9 and 6.5.21 with neutralized-code proof that the day record and watch/export calls disappear when no_model_end is restored.",
+    "Doc check: grep of all tracked *.md finds no current statement that a pinned skip writes no record or publishes nothing. standing-routine.md:30-33 and spec.md:2606-2607 describe the retired scoreless-run skip, which FR-25:2996-2998 keeps for the no-docs-change path.",
+    "bash -n harness/cron-daily.sh returned OK.",
+    "Test command TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && BENCH_META=1 npx vitest run tests/meta/standing-routine.test.ts --maxWorkers=1' exited 0: 86 passed, 0 failed, including all ten FR-25 rows."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git status --short; git log --oneline -8",
+    "git diff --stat d1fa94c0cf90aef1c24aeb76642772d2cd01f797..0e94144b72578e2ac018d038564c4a8e5ec67d0d",
+    "git log --oneline d1fa94c0cf90aef1c24aeb76642772d2cd01f797..0e94144b72578e2ac018d038564c4a8e5ec67d0d",
+    "git diff d1fa94c0cf90aef1c24aeb76642772d2cd01f797..0e94144b72578e2ac018d038564c4a8e5ec67d0d -- harness/cron-daily.sh",
+    "git diff d1fa94c0cf90aef1c24aeb76642772d2cd01f797..0e94144b72578e2ac018d038564c4a8e5ec67d0d -- harness/schedule-tests/daily-schedule.test.ts",
+    "bash -n harness/cron-daily.sh (OK)",
+    "grep -rn 'no day record|publishes nothing|no evidence revision|no publication' over tracked *.md",
+    "grep -n PUBLISH_ALLOW|publication_path_set|SKIP_DAY|RECORD|DAYS_DIR harness/cron-daily.sh",
+    "TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && BENCH_META=1 npx vitest run tests/meta/standing-routine.test.ts --maxWorkers=1' (exit 0, 86 passed)"
+  ],
+  "changed_files": [
+    "harness/cron-daily.sh (863916b)",
+    "harness/tests/meta/standing-routine.test.ts (46897ac, edb257d, 80a3323)",
+    "harness/schedule-tests/daily-schedule.test.ts (edb257d, 80a3323)",
+    "measure/tracks/bench_evidence_20261207/plan.md",
+    "measure/runs/bench_evidence_20261207/review-c-p2d-0e94144.json",
+    "measure/runs/bench_evidence_20261207/review-c-p2d-0e94144.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "opencode/hy4-flash-free#high",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 5,
+      "evidence": "harness/cron-daily.sh:603-655 and 1383-1384 implement the FR-25 record, watch, export, allowlisted push and exit codes; all 86 standing-routine tests pass at 0e94144."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 4,
+      "evidence": "R-SK-1 to R-SK-10 at harness/tests/meta/standing-routine.test.ts:901-1009 prove the record, order and exits, but assert neither the pinned-skip commit message nor its DAILY SKIP line."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 5,
+      "evidence": "git diff --stat d1fa94c..0e94144 shows the FR-25 change confined to cron-daily.sh and the two named test files plus plan and run records."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 5,
+      "evidence": "Every claim cites a file:line or a command result: bash -n OK, git rev-parse HEAD 0e94144, and the heavy-run standing-routine result of 86 passed."
+    }
+  ]
+}

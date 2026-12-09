@@ -1,0 +1,956 @@
+
+ RUN  v5.1.2 /home/daniebo/Desktop/lending-desk-bench/harness
+
+stdout | tests/meta/standing-routine.test.ts > SR-1 to SR-9 routine text > SR-1 five numbered steps in order
+=== SR-1 five numbered steps in order ===
+
+stdout | tests/meta/standing-routine.test.ts > SR-1 to SR-9 routine text > SR-1-step1 step 1 evidence by role type
+=== SR-1-step1 step 1 evidence by role type ===
+
+stdout | tests/meta/standing-routine.test.ts > SR-1 to SR-9 routine text > SR-1-step2 step 2 catalog watch
+=== SR-1-step2 step 2 catalog watch ===
+
+stdout | tests/meta/standing-routine.test.ts > SR-1 to SR-9 routine text > SR-1-step3 step 3 real-work read
+=== SR-1-step3 step 3 real-work read ===
+
+stdout | tests/meta/standing-routine.test.ts > SR-1 to SR-9 routine text > SR-1-step4 step 4 one publication
+=== SR-1-step4 step 4 one publication ===
+
+stdout | tests/meta/standing-routine.test.ts > SR-1 to SR-9 routine text > SR-1-step5 step 5 daily budget
+=== SR-1-step5 step 5 daily budget ===
+
+stdout | tests/meta/standing-routine.test.ts > SR-1 to SR-9 routine text > SR-2 card sentence exact
+=== SR-2 card sentence exact ===
+
+stdout | tests/meta/standing-routine.test.ts > SR-1 to SR-9 routine text > SR-3 dated Go freeze
+=== SR-3 dated Go freeze ===
+
+stdout | tests/meta/standing-routine.test.ts > SR-1 to SR-9 routine text > SR-4 budget 80 percent stop
+=== SR-4 budget 80 percent stop ===
+
+stdout | tests/meta/standing-routine.test.ts > SR-1 to SR-9 routine text > SR-5 retired steps exactly two
+=== SR-5 retired steps exactly two ===
+
+stdout | tests/meta/standing-routine.test.ts > SR-1 to SR-9 routine text > SR-9 no non-Go batch path
+=== SR-9 no non-Go batch path ===
+
+stdout | tests/meta/standing-routine.test.ts > follower cases SR-6 to SR-8 and SR-F > SR-6 cron-daily header invoker
+=== SR-6 cron-daily header invoker ===
+
+stdout | tests/meta/standing-routine.test.ts > follower cases SR-6 to SR-8 and SR-F > SR-F-watch daily job runs the watch step
+=== SR-F-watch daily job runs the watch step ===
+
+stdout | tests/meta/standing-routine.test.ts > follower cases SR-6 to SR-8 and SR-F > SR-F-export daily job runs the evidence export
+=== SR-F-export daily job runs the evidence export ===
+
+stdout | tests/meta/standing-routine.test.ts > follower cases SR-6 to SR-8 and SR-F > SR-F-order watch before export in the daily job
+=== SR-F-order watch before export in the daily job ===
+
+stdout | tests/meta/standing-routine.test.ts > follower cases SR-6 to SR-8 and SR-F > SR-F-allow publish allow list holds evidence.json exactly
+=== SR-F-allow publish allow list holds evidence.json exactly ===
+
+stdout | tests/meta/standing-routine.test.ts > follower cases SR-6 to SR-8 and SR-F > SR-7 README Daily model schedule invoker
+=== SR-7 README Daily model schedule invoker ===
+
+stdout | tests/meta/standing-routine.test.ts > follower cases SR-6 to SR-8 and SR-F > SR-8 README Public results site method section
+=== SR-8 README Public results site method section ===
+
+stdout | tests/meta/standing-routine.test.ts > SR-W job-copy behavior > SR-G1 guard: a docs change publishes with no evidence write
+=== SR-G1 guard: a docs change publishes with no evidence write ===
+
+stdout | tests/meta/standing-routine.test.ts > SR-W job-copy behavior > SR-W1 watch then export once before the publish commit
+=== SR-W1 watch then export once before the publish commit ===
+
+stdout | tests/meta/standing-routine.test.ts > SR-W job-copy behavior > SR-W2 scoreless day still publishes the evidence change
+=== SR-W2 scoreless day still publishes the evidence change ===
+
+stdout | tests/meta/standing-routine.test.ts > SR-W job-copy behavior > SR-W3 exporter exit 3 publishes nothing and records the reason
+=== SR-W3 exporter exit 3 publishes nothing and records the reason ===
+
+stdout | tests/meta/standing-routine.test.ts > SR-W job-copy behavior > SR-W4 exporter exit 2 fails the job and commits nothing
+=== SR-W4 exporter exit 2 fails the job and commits nothing ===
+
+stdout | tests/meta/standing-routine.test.ts > SR-W job-copy behavior > SR-W5 leak in the evidence candidate refuses the push
+=== SR-W5 leak in the evidence candidate refuses the push ===
+
+stdout | tests/meta/standing-routine.test.ts > SR-W6 exact publish allow match > SR-W6 evidence.json accepted
+=== SR-W6 evidence.json accepted ===
+
+stdout | tests/meta/standing-routine.test.ts > SR-W6 exact publish allow match > SR-W6 evidence.jsonx refused
+=== SR-W6 evidence.jsonx refused ===
+
+stdout | tests/meta/standing-routine.test.ts > SR-W6 exact publish allow match > SR-W6 evidence.json.bak refused
+=== SR-W6 evidence.json.bak refused ===
+
+stdout | tests/meta/standing-routine.test.ts > SR-W6 exact publish allow match > SR-W6 other.json refused
+=== SR-W6 other.json refused ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-24 U1 Go freeze guard table > R-U1-1 date=2026-12-07 mode=live picked=yes
+=== R-U1-1 date=2026-12-07 mode=live picked=yes ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-24 U1 Go freeze guard table > R-U1-2 date=2026-12-07 mode=live picked=no
+=== R-U1-2 date=2026-12-07 mode=live picked=no ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-24 U1 Go freeze guard table > R-U1-3 date=2026-12-07 mode=list picked=yes
+=== R-U1-3 date=2026-12-07 mode=list picked=yes ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-24 U1 Go freeze guard table > R-U1-4 date=2026-12-07 mode=list picked=no
+=== R-U1-4 date=2026-12-07 mode=list picked=no ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-24 U1 Go freeze guard table > R-U1-5 date=2026-12-07 mode=dry picked=yes
+=== R-U1-5 date=2026-12-07 mode=dry picked=yes ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-24 U1 Go freeze guard table > R-U1-6 date=2026-12-07 mode=dry picked=no
+=== R-U1-6 date=2026-12-07 mode=dry picked=no ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-24 U1 Go freeze guard table > R-U1-7 date=2026-12-17 mode=live picked=yes
+=== R-U1-7 date=2026-12-17 mode=live picked=yes ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-24 U1 Go freeze guard table > R-U1-8 date=2026-12-17 mode=live picked=no
+=== R-U1-8 date=2026-12-17 mode=live picked=no ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-24 U1 Go freeze guard table > R-U1-9 date=2026-12-17 mode=list picked=yes
+=== R-U1-9 date=2026-12-17 mode=list picked=yes ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-24 U1 Go freeze guard table > R-U1-10 date=2026-12-17 mode=list picked=no
+=== R-U1-10 date=2026-12-17 mode=list picked=no ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-24 U1 Go freeze guard table > R-U1-11 date=2026-12-17 mode=dry picked=yes
+=== R-U1-11 date=2026-12-17 mode=dry picked=yes ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-24 U1 Go freeze guard table > R-U1-12 date=2026-12-17 mode=dry picked=no
+=== R-U1-12 date=2026-12-17 mode=dry picked=no ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-24 U1 Go freeze guard table > R-U1-13 date=2026-12-18 mode=live picked=yes
+=== R-U1-13 date=2026-12-18 mode=live picked=yes ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-24 U1 Go freeze guard table > R-U1-14 date=2026-12-18 mode=live picked=no
+=== R-U1-14 date=2026-12-18 mode=live picked=no ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-24 U1 Go freeze guard table > R-U1-15 date=2026-12-18 mode=list picked=yes
+=== R-U1-15 date=2026-12-18 mode=list picked=yes ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-24 U1 Go freeze guard table > R-U1-16 date=2026-12-18 mode=list picked=no
+=== R-U1-16 date=2026-12-18 mode=list picked=no ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-24 U1 Go freeze guard table > R-U1-17 date=2026-12-18 mode=dry picked=yes
+=== R-U1-17 date=2026-12-18 mode=dry picked=yes ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-24 U1 Go freeze guard table > R-U1-18 date=2026-12-18 mode=dry picked=no
+=== R-U1-18 date=2026-12-18 mode=dry picked=no ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-24 U1 Go freeze guard table > R-U1-19 date=2026-12-19 mode=live picked=yes
+=== R-U1-19 date=2026-12-19 mode=live picked=yes ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-24 U1 Go freeze guard table > R-U1-20 date=2026-12-19 mode=live picked=no
+=== R-U1-20 date=2026-12-19 mode=live picked=no ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-24 U1 Go freeze guard table > R-U1-21 date=2026-12-19 mode=list picked=yes
+=== R-U1-21 date=2026-12-19 mode=list picked=yes ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-24 U1 Go freeze guard table > R-U1-22 date=2026-12-19 mode=list picked=no
+=== R-U1-22 date=2026-12-19 mode=list picked=no ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-24 U1 Go freeze guard table > R-U1-23 date=2026-12-19 mode=dry picked=yes
+=== R-U1-23 date=2026-12-19 mode=dry picked=yes ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-24 U1 Go freeze guard table > R-U1-24 date=2026-12-19 mode=dry picked=no
+=== R-U1-24 date=2026-12-19 mode=dry picked=no ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-24 U1 Go freeze guard table > R-U1-25 date=2027-01-01 mode=live picked=yes
+=== R-U1-25 date=2027-01-01 mode=live picked=yes ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-24 U1 Go freeze guard table > R-U1-26 date=2027-01-01 mode=live picked=no
+=== R-U1-26 date=2027-01-01 mode=live picked=no ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-24 U1 Go freeze guard table > R-U1-27 date=2027-01-01 mode=list picked=yes
+=== R-U1-27 date=2027-01-01 mode=list picked=yes ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-24 U1 Go freeze guard table > R-U1-28 date=2027-01-01 mode=list picked=no
+=== R-U1-28 date=2027-01-01 mode=list picked=no ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-24 U1 Go freeze guard table > R-U1-29 date=2027-01-01 mode=dry picked=yes
+=== R-U1-29 date=2027-01-01 mode=dry picked=yes ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-24 U1 Go freeze guard table > R-U1-30 date=2027-01-01 mode=dry picked=no
+=== R-U1-30 date=2027-01-01 mode=dry picked=no ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-24 U1 Go freeze guard table > R-U1-31 freeze date constant named once beside an FR-10 comment
+=== R-U1-31 freeze date constant ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-25 skip-day refresh table > R-SK-1 list-mode pinned skip writes its day record
+=== R-SK-1 list-mode pinned skip writes its day record ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-25 skip-day refresh table > R-SK-2 pinned skip runs watch then export once
+=== R-SK-2 pinned skip runs watch then export once ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-25 skip-day refresh table > R-SK-3 export exit 3 records reason and does not publish
+=== R-SK-3 export exit 3 records reason and does not publish ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-25 skip-day refresh table > R-SK-4 writing exporter publishes and exits zero
+=== R-SK-4 writing exporter publishes and exits zero ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-25 skip-day refresh table > R-SK-5 non-list pinned skip refreshes
+=== R-SK-5 non-list pinned skip refreshes ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-25 skip-day refresh table > R-SK-6 dry pinned skip keeps all refresh steps off
+=== R-SK-6 dry pinned skip keeps all refresh steps off ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-25 skip-day refresh table > R-SK-7 publish-off pinned skip keeps refresh steps off
+=== R-SK-7 publish-off pinned skip keeps refresh steps off ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-25 skip-day refresh table > R-SK-8 lock stop keeps refresh steps off
+=== R-SK-8 lock stop keeps refresh steps off ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-25 skip-day refresh table > R-SK-9 last-start stop keeps refresh steps off
+=== R-SK-9 last-start stop keeps refresh steps off ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-25 skip-day refresh table > R-SK-10 supersedes exactly the ten unpicked live and list U1 rows
+=== R-SK-10 superseded U1 rows refresh ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-24 U3 monthly 80 percent stop table > R-U3-1 window=weekly used=79
+=== R-U3-1 window=weekly used=79 ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-24 U3 monthly 80 percent stop table > R-U3-2 window=weekly used=80
+=== R-U3-2 window=weekly used=80 ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-24 U3 monthly 80 percent stop table > R-U3-3 window=weekly used=80.5
+=== R-U3-3 window=weekly used=80.5 ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-24 U3 monthly 80 percent stop table > R-U3-4 window=weekly used=99
+=== R-U3-4 window=weekly used=99 ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-24 U3 monthly 80 percent stop table > R-U3-5 window=weekly used=100
+=== R-U3-5 window=weekly used=100 ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-24 U3 monthly 80 percent stop table > R-U3-6 window=monthly used=79
+=== R-U3-6 window=monthly used=79 ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-24 U3 monthly 80 percent stop table > R-U3-7 window=monthly used=80
+=== R-U3-7 window=monthly used=80 ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-24 U3 monthly 80 percent stop table > R-U3-8 window=monthly used=80.5
+=== R-U3-8 window=monthly used=80.5 ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-24 U3 monthly 80 percent stop table > R-U3-9 window=monthly used=99
+=== R-U3-9 window=monthly used=99 ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-24 U3 monthly 80 percent stop table > R-U3-10 window=monthly used=100
+=== R-U3-10 window=monthly used=100 ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-24 U4 README and routine text claims > R-U4-1 nightly timer calendar
+=== R-U4-1 nightly timer calendar ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-24 U4 README and routine text claims > R-U4-2 freeze attributed to the job guard
+=== R-U4-2 freeze attributed to the job guard ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-24 U4 README and routine text claims > R-U4-3 go price-copy paragraph restored unchanged
+=== R-U4-3 go price-copy paragraph restored unchanged ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-24 U4 README and routine text claims > R-U4-4 eighty percent stop on either window in README
+=== R-U4-4 eighty percent stop on either window in README ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-24 U4 README and routine text claims > R-U4-5 eighty percent stop on either window in routine
+=== R-U4-5 eighty percent stop on either window in routine ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-24 U4 README and routine text claims > R-U4-6 no old timer calendar in README
+=== R-U4-6 no old timer calendar in README ===
+
+stdout | tests/meta/standing-routine.test.ts > guards that pass at Red > SR-G2 standing fixtures parse and hold labeled values
+=== SR-G2 standing fixtures parse and hold labeled values ===
+
+stdout | tests/meta/standing-routine.test.ts
+PASS: SR-1 five numbered steps in order
+PASS: SR-1-step1 step 1 evidence by role type
+PASS: SR-1-step2 step 2 catalog watch
+PASS: SR-1-step3 step 3 real-work read
+PASS: SR-1-step4 step 4 one publication
+PASS: SR-1-step5 step 5 daily budget
+PASS: SR-2 card sentence exact
+PASS: SR-3 dated Go freeze
+PASS: SR-4 budget 80 percent stop
+PASS: SR-5 retired steps exactly two
+PASS: SR-9 no non-Go batch path
+PASS: SR-6 cron-daily header invoker
+PASS: SR-F-watch daily job runs the watch step
+PASS: SR-F-export daily job runs the evidence export
+PASS: SR-F-order watch before export in the daily job
+PASS: SR-F-allow publish allow list holds evidence.json exactly
+PASS: SR-7 README Daily model schedule invoker
+PASS: SR-8 README Public results site method section
+PASS: SR-G1 guard: a docs change publishes with no evidence write
+PASS: SR-W1 watch then export once before the publish commit
+PASS: SR-W2 scoreless day still publishes the evidence change
+PASS: SR-W3 exporter exit 3 publishes nothing and records the reason
+PASS: SR-W4 exporter exit 2 fails the job and commits nothing
+PASS: SR-W5 leak in the evidence candidate refuses the push
+PASS: SR-W6 evidence.json accepted
+PASS: SR-W6 evidence.jsonx refused
+PASS: SR-W6 evidence.json.bak refused
+PASS: SR-W6 other.json refused
+PASS: R-U1-1 date=2026-12-07 mode=live picked=yes
+FAIL: R-U1-2 date=2026-12-07 mode=live picked=no: R-U1-2 date=2026-12-07 mode=live picked=no: job exit code; stdout=DAILY START 2026-12-09T10:36:44+07:00
+DAILY OPENCODE_HOME /tmp/pg-green/standing-routine-gM8hiF/repo/.tmp/opencode-host-daily-1795813
+DAILY CATCHUP local=2026-12-07 run_day=no board=0 due=16
+DAILY HEAVY /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh
+DAILY SKIP no eligible model
+DAILY PUBLISH none
+DAILY END 2026-12-09T10:36:44+07:00
+OPENCODE_HOME CLEANUP stopped=0 path=/tmp/pg-green/standing-routine-gM8hiF/repo/.tmp/opencode-host-daily-1795813
+DAILY NOTIFY lending-desk-daily SKIP 2026-12-07 exit=3: no eligible model; publish=none rows=0
+ stderr=: expected 3 to be +0 // Object.is equality
+PASS: R-U1-3 date=2026-12-07 mode=list picked=yes
+FAIL: R-U1-4 date=2026-12-07 mode=list picked=no: R-U1-4 date=2026-12-07 mode=list picked=no: job exit code; stdout=DAILY START 2026-12-09T10:36:48+07:00
+DAILY OPENCODE_HOME /tmp/pg-green/standing-routine-f0LOr3/repo/.tmp/opencode-host-daily-1796500
+DAILY CATCHUP local=2026-12-07 run_day=no board=0 due=16
+DAILY HEAVY /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh
+DAILY SKIP no high-use model
+DAILY PUBLISH none
+DAILY END 2026-12-09T10:36:48+07:00
+OPENCODE_HOME CLEANUP stopped=0 path=/tmp/pg-green/standing-routine-f0LOr3/repo/.tmp/opencode-host-daily-1796500
+DAILY NOTIFY lending-desk-daily SKIP 2026-12-07 exit=3: no high-use model; publish=none rows=0 model=none new=no board=0 due=16
+ stderr=: expected 3 to be +0 // Object.is equality
+PASS: R-U1-5 date=2026-12-07 mode=dry picked=yes
+PASS: R-U1-6 date=2026-12-07 mode=dry picked=no
+PASS: R-U1-7 date=2026-12-17 mode=live picked=yes
+FAIL: R-U1-8 date=2026-12-17 mode=live picked=no: R-U1-8 date=2026-12-17 mode=live picked=no: job exit code; stdout=DAILY START 2026-12-09T10:36:55+07:00
+DAILY OPENCODE_HOME /tmp/pg-green/standing-routine-D4EVdz/repo/.tmp/opencode-host-daily-1797588
+DAILY CATCHUP local=2026-12-17 run_day=no board=0 due=19
+DAILY HEAVY /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh
+DAILY SKIP no eligible model
+DAILY PUBLISH none
+DAILY END 2026-12-09T10:36:55+07:00
+OPENCODE_HOME CLEANUP stopped=0 path=/tmp/pg-green/standing-routine-D4EVdz/repo/.tmp/opencode-host-daily-1797588
+DAILY NOTIFY lending-desk-daily SKIP 2026-12-17 exit=3: no eligible model; publish=none rows=0
+ stderr=: expected 3 to be +0 // Object.is equality
+PASS: R-U1-9 date=2026-12-17 mode=list picked=yes
+FAIL: R-U1-10 date=2026-12-17 mode=list picked=no: R-U1-10 date=2026-12-17 mode=list picked=no: job exit code; stdout=DAILY START 2026-12-09T10:36:59+07:00
+DAILY OPENCODE_HOME /tmp/pg-green/standing-routine-mEb11Y/repo/.tmp/opencode-host-daily-1798226
+DAILY CATCHUP local=2026-12-17 run_day=no board=0 due=19
+DAILY HEAVY /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh
+DAILY SKIP no high-use model
+DAILY PUBLISH none
+DAILY END 2026-12-09T10:36:59+07:00
+OPENCODE_HOME CLEANUP stopped=0 path=/tmp/pg-green/standing-routine-mEb11Y/repo/.tmp/opencode-host-daily-1798226
+DAILY NOTIFY lending-desk-daily SKIP 2026-12-17 exit=3: no high-use model; publish=none rows=0 model=none new=no board=0 due=19
+ stderr=: expected 3 to be +0 // Object.is equality
+PASS: R-U1-11 date=2026-12-17 mode=dry picked=yes
+PASS: R-U1-12 date=2026-12-17 mode=dry picked=no
+PASS: R-U1-13 date=2026-12-18 mode=live picked=yes
+FAIL: R-U1-14 date=2026-12-18 mode=live picked=no: R-U1-14 date=2026-12-18 mode=live picked=no: job exit code; stdout=DAILY START 2026-12-09T10:37:17+07:00
+DAILY OPENCODE_HOME /tmp/pg-green/standing-routine-MPeX2d/repo/.tmp/opencode-host-daily-1799496
+DAILY CATCHUP local=2026-12-18 run_day=no board=0 due=19
+DAILY HEAVY /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh
+DAILY SKIP no eligible model
+DAILY PUBLISH none
+DAILY END 2026-12-09T10:37:17+07:00
+OPENCODE_HOME CLEANUP stopped=0 path=/tmp/pg-green/standing-routine-MPeX2d/repo/.tmp/opencode-host-daily-1799496
+DAILY NOTIFY lending-desk-daily SKIP 2026-12-18 exit=3: no eligible model; publish=none rows=0
+ stderr=: expected 3 to be +0 // Object.is equality
+PASS: R-U1-15 date=2026-12-18 mode=list picked=yes
+FAIL: R-U1-16 date=2026-12-18 mode=list picked=no: R-U1-16 date=2026-12-18 mode=list picked=no: job exit code; stdout=DAILY START 2026-12-09T10:37:26+07:00
+DAILY OPENCODE_HOME /tmp/pg-green/standing-routine-plYMAk/repo/.tmp/opencode-host-daily-1800297
+DAILY CATCHUP local=2026-12-18 run_day=no board=0 due=19
+DAILY HEAVY /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh
+DAILY SKIP no high-use model
+DAILY PUBLISH none
+DAILY END 2026-12-09T10:37:26+07:00
+OPENCODE_HOME CLEANUP stopped=0 path=/tmp/pg-green/standing-routine-plYMAk/repo/.tmp/opencode-host-daily-1800297
+DAILY NOTIFY lending-desk-daily SKIP 2026-12-18 exit=3: no high-use model; publish=none rows=0 model=none new=no board=0 due=19
+ stderr=: expected 3 to be +0 // Object.is equality
+PASS: R-U1-17 date=2026-12-18 mode=dry picked=yes
+PASS: R-U1-18 date=2026-12-18 mode=dry picked=no
+PASS: R-U1-19 date=2026-12-19 mode=live picked=yes
+FAIL: R-U1-20 date=2026-12-19 mode=live picked=no: R-U1-20 date=2026-12-19 mode=live picked=no: job exit code; stdout=DAILY START 2026-12-09T10:37:33+07:00
+DAILY OPENCODE_HOME /tmp/pg-green/standing-routine-GYil02/repo/.tmp/opencode-host-daily-1801449
+DAILY CATCHUP local=2026-12-19 run_day=no board=0 due=19
+DAILY HEAVY /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh
+DAILY SKIP no eligible model
+DAILY PUBLISH none
+DAILY END 2026-12-09T10:37:34+07:00
+OPENCODE_HOME CLEANUP stopped=0 path=/tmp/pg-green/standing-routine-GYil02/repo/.tmp/opencode-host-daily-1801449
+DAILY NOTIFY lending-desk-daily SKIP 2026-12-19 exit=3: no eligible model; publish=none rows=0
+ stderr=: expected 3 to be +0 // Object.is equality
+PASS: R-U1-21 date=2026-12-19 mode=list picked=yes
+FAIL: R-U1-22 date=2026-12-19 mode=list picked=no: R-U1-22 date=2026-12-19 mode=list picked=no: job exit code; stdout=DAILY START 2026-12-09T10:37:38+07:00
+DAILY OPENCODE_HOME /tmp/pg-green/standing-routine-odubzR/repo/.tmp/opencode-host-daily-1802227
+DAILY CATCHUP local=2026-12-19 run_day=no board=0 due=19
+DAILY HEAVY /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh
+DAILY SKIP no high-use model
+DAILY PUBLISH none
+DAILY END 2026-12-09T10:37:38+07:00
+OPENCODE_HOME CLEANUP stopped=0 path=/tmp/pg-green/standing-routine-odubzR/repo/.tmp/opencode-host-daily-1802227
+DAILY NOTIFY lending-desk-daily SKIP 2026-12-19 exit=3: no high-use model; publish=none rows=0 model=none new=no board=0 due=19
+ stderr=: expected 3 to be +0 // Object.is equality
+PASS: R-U1-23 date=2026-12-19 mode=dry picked=yes
+PASS: R-U1-24 date=2026-12-19 mode=dry picked=no
+PASS: R-U1-25 date=2027-01-01 mode=live picked=yes
+FAIL: R-U1-26 date=2027-01-01 mode=live picked=no: R-U1-26 date=2027-01-01 mode=live picked=no: job exit code; stdout=DAILY START 2026-12-09T10:37:46+07:00
+DAILY OPENCODE_HOME /tmp/pg-green/standing-routine-WZrkLC/repo/.tmp/opencode-host-daily-1803396
+DAILY CATCHUP local=2027-01-01 run_day=no board=0 due=23
+DAILY HEAVY /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh
+DAILY SKIP no eligible model
+DAILY PUBLISH none
+DAILY END 2026-12-09T10:37:46+07:00
+OPENCODE_HOME CLEANUP stopped=0 path=/tmp/pg-green/standing-routine-WZrkLC/repo/.tmp/opencode-host-daily-1803396
+DAILY NOTIFY lending-desk-daily SKIP 2027-01-01 exit=3: no eligible model; publish=none rows=0
+ stderr=: expected 3 to be +0 // Object.is equality
+PASS: R-U1-27 date=2027-01-01 mode=list picked=yes
+FAIL: R-U1-28 date=2027-01-01 mode=list picked=no: R-U1-28 date=2027-01-01 mode=list picked=no: job exit code; stdout=DAILY START 2026-12-09T10:37:50+07:00
+DAILY OPENCODE_HOME /tmp/pg-green/standing-routine-vYWghn/repo/.tmp/opencode-host-daily-1804172
+DAILY CATCHUP local=2027-01-01 run_day=no board=0 due=23
+DAILY HEAVY /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh
+DAILY SKIP no high-use model
+DAILY PUBLISH none
+DAILY END 2026-12-09T10:37:50+07:00
+OPENCODE_HOME CLEANUP stopped=0 path=/tmp/pg-green/standing-routine-vYWghn/repo/.tmp/opencode-host-daily-1804172
+DAILY NOTIFY lending-desk-daily SKIP 2027-01-01 exit=3: no high-use model; publish=none rows=0 model=none new=no board=0 due=23
+ stderr=: expected 3 to be +0 // Object.is equality
+PASS: R-U1-29 date=2027-01-01 mode=dry picked=yes
+PASS: R-U1-30 date=2027-01-01 mode=dry picked=no
+PASS: R-U1-31 freeze date constant
+FAIL: R-SK-1 list-mode pinned skip writes its day record: R-SK-1 list-mode pinned skip writes its day record: day record must exist: expected null not to be null
+FAIL: R-SK-2 pinned skip runs watch then export once: R-SK-2 pinned skip runs watch then export once: watch must precede export, each once: expected [] to deeply equal [ 'watch', 'export' ]
+FAIL: R-SK-3 export exit 3 records reason and does not publish: R-SK-3 export exit 3 records reason and does not publish: watch and export calls: expected [] to deeply equal [ 'watch', 'export' ]
+FAIL: R-SK-4 writing exporter publishes and exits zero: R-SK-4 writing exporter publishes and exits zero: exit code: expected 3 to be +0 // Object.is equality
+FAIL: R-SK-5 non-list pinned skip refreshes: R-SK-5 non-list pinned skip refreshes: non-list reason: expected undefined to be 'no eligible model' // Object.is equality
+PASS: R-SK-6 dry pinned skip keeps all refresh steps off
+FAIL: R-SK-7 publish-off pinned skip keeps refresh steps off: R-SK-7 publish-off pinned skip keeps refresh steps off: skip reason: expected undefined to be 'no high-use model' // Object.is equality
+PASS: R-SK-8 lock stop keeps refresh steps off
+PASS: R-SK-9 last-start stop keeps refresh steps off
+PASS: R-SK-10 superseded U1 rows refresh
+PASS: R-U3-1 window=weekly used=79
+PASS: R-U3-2 window=weekly used=80
+PASS: R-U3-3 window=weekly used=80.5
+PASS: R-U3-4 window=weekly used=99
+PASS: R-U3-5 window=weekly used=100
+PASS: R-U3-6 window=monthly used=79
+PASS: R-U3-7 window=monthly used=80
+PASS: R-U3-8 window=monthly used=80.5
+PASS: R-U3-9 window=monthly used=99
+PASS: R-U3-10 window=monthly used=100
+PASS: R-U4-1 nightly timer calendar
+PASS: R-U4-2 freeze attributed to the job guard
+PASS: R-U4-3 go price-copy paragraph restored unchanged
+PASS: R-U4-4 eighty percent stop on either window in README
+PASS: R-U4-5 eighty percent stop on either window in routine
+PASS: R-U4-6 no old timer calendar in README
+PASS: SR-G2 standing fixtures parse and hold labeled values
+=== Total: 86 checks (PASS=70, FAIL=16) ===
+
+ ❯ tests/meta/standing-routine.test.ts (86 tests | 16 failed) 117685ms
+   ✓ SR-1 to SR-9 routine text (11)
+     ✓ SR-1 five numbered steps in order 2ms
+     ✓ SR-1-step1 step 1 evidence by role type 1ms
+     ✓ SR-1-step2 step 2 catalog watch 0ms
+     ✓ SR-1-step3 step 3 real-work read 0ms
+     ✓ SR-1-step4 step 4 one publication 0ms
+     ✓ SR-1-step5 step 5 daily budget 0ms
+     ✓ SR-2 card sentence exact 0ms
+     ✓ SR-3 dated Go freeze 1ms
+     ✓ SR-4 budget 80 percent stop 1ms
+     ✓ SR-5 retired steps exactly two 1ms
+     ✓ SR-9 no non-Go batch path 0ms
+   ✓ follower cases SR-6 to SR-8 and SR-F (7)
+     ✓ SR-6 cron-daily header invoker 1ms
+     ✓ SR-F-watch daily job runs the watch step 1ms
+     ✓ SR-F-export daily job runs the evidence export 1ms
+     ✓ SR-F-order watch before export in the daily job 1ms
+     ✓ SR-F-allow publish allow list holds evidence.json exactly 0ms
+     ✓ SR-7 README Daily model schedule invoker 1ms
+     ✓ SR-8 README Public results site method section 0ms
+   ✓ SR-W job-copy behavior (6)
+     ✓ SR-G1 guard: a docs change publishes with no evidence write 3477ms
+     ✓ SR-W1 watch then export once before the publish commit 3504ms
+     ✓ SR-W2 scoreless day still publishes the evidence change 3511ms
+     ✓ SR-W3 exporter exit 3 publishes nothing and records the reason 2712ms
+     ✓ SR-W4 exporter exit 2 fails the job and commits nothing 2729ms
+     ✓ SR-W5 leak in the evidence candidate refuses the push 3412ms
+   ✓ SR-W6 exact publish allow match (4)
+     ✓ SR-W6 evidence.json accepted 23ms
+     ✓ SR-W6 evidence.jsonx refused 23ms
+     ✓ SR-W6 evidence.json.bak refused 24ms
+     ✓ SR-W6 other.json refused 23ms
+   ❯ FR-24 U1 Go freeze guard table (31)
+     ✓ R-U1-1 date=2026-12-07 mode=live picked=yes 2904ms
+     × R-U1-2 date=2026-12-07 mode=live picked=no 1313ms
+     ✓ R-U1-3 date=2026-12-07 mode=list picked=yes 2928ms
+     × R-U1-4 date=2026-12-07 mode=list picked=no 1278ms
+     ✓ R-U1-5 date=2026-12-07 mode=dry picked=yes 1404ms
+     ✓ R-U1-6 date=2026-12-07 mode=dry picked=no 1301ms
+     ✓ R-U1-7 date=2026-12-17 mode=live picked=yes 2908ms
+     × R-U1-8 date=2026-12-17 mode=live picked=no 1275ms
+     ✓ R-U1-9 date=2026-12-17 mode=list picked=yes 2941ms
+     × R-U1-10 date=2026-12-17 mode=list picked=no 1289ms
+     ✓ R-U1-11 date=2026-12-17 mode=dry picked=yes 1413ms
+     ✓ R-U1-12 date=2026-12-17 mode=dry picked=no 1288ms
+     ✓ R-U1-13 date=2026-12-18 mode=live picked=yes 13610ms
+     × R-U1-14 date=2026-12-18 mode=live picked=no 1269ms
+     ✓ R-U1-15 date=2026-12-18 mode=list picked=yes 8369ms
+     × R-U1-16 date=2026-12-18 mode=list picked=no 1294ms
+     ✓ R-U1-17 date=2026-12-18 mode=dry picked=yes 1511ms
+     ✓ R-U1-18 date=2026-12-18 mode=dry picked=no 1257ms
+     ✓ R-U1-19 date=2026-12-19 mode=live picked=yes 3204ms
+     × R-U1-20 date=2026-12-19 mode=live picked=no 1266ms
+     ✓ R-U1-21 date=2026-12-19 mode=list picked=yes 3422ms
+     × R-U1-22 date=2026-12-19 mode=list picked=no 1321ms
+     ✓ R-U1-23 date=2026-12-19 mode=dry picked=yes 1499ms
+     ✓ R-U1-24 date=2026-12-19 mode=dry picked=no 1266ms
+     ✓ R-U1-25 date=2027-01-01 mode=live picked=yes 3260ms
+     × R-U1-26 date=2027-01-01 mode=live picked=no 1247ms
+     ✓ R-U1-27 date=2027-01-01 mode=list picked=yes 3348ms
+     × R-U1-28 date=2027-01-01 mode=list picked=no 1273ms
+     ✓ R-U1-29 date=2027-01-01 mode=dry picked=yes 1495ms
+     ✓ R-U1-30 date=2027-01-01 mode=dry picked=no 1271ms
+     ✓ R-U1-31 freeze date constant named once beside an FR-10 comment 1ms
+   ❯ FR-25 skip-day refresh table (10)
+     × R-SK-1 list-mode pinned skip writes its day record 1298ms
+     × R-SK-2 pinned skip runs watch then export once 1283ms
+     × R-SK-3 export exit 3 records reason and does not publish 1288ms
+     × R-SK-4 writing exporter publishes and exits zero 1283ms
+     × R-SK-5 non-list pinned skip refreshes 1252ms
+     ✓ R-SK-6 dry pinned skip keeps all refresh steps off 1260ms
+     × R-SK-7 publish-off pinned skip keeps refresh steps off 1289ms
+     ✓ R-SK-8 lock stop keeps refresh steps off 106ms
+     ✓ R-SK-9 last-start stop keeps refresh steps off 1329ms
+     ✓ R-SK-10 supersedes exactly the ten unpicked live and list U1 rows 1ms
+   ✓ FR-24 U3 monthly 80 percent stop table (10)
+     ✓ R-U3-1 window=weekly used=79 1508ms
+     ✓ R-U3-2 window=weekly used=80 1517ms
+     ✓ R-U3-3 window=weekly used=80.5 1370ms
+     ✓ R-U3-4 window=weekly used=99 1368ms
+     ✓ R-U3-5 window=weekly used=100 1397ms
+     ✓ R-U3-6 window=monthly used=79 1496ms
+     ✓ R-U3-7 window=monthly used=80 1493ms
+     ✓ R-U3-8 window=monthly used=80.5 1404ms
+     ✓ R-U3-9 window=monthly used=99 1437ms
+     ✓ R-U3-10 window=monthly used=100 1419ms
+   ✓ FR-24 U4 README and routine text claims (6)
+     ✓ R-U4-1 nightly timer calendar 0ms
+     ✓ R-U4-2 freeze attributed to the job guard 0ms
+     ✓ R-U4-3 go price-copy paragraph restored unchanged 0ms
+     ✓ R-U4-4 eighty percent stop on either window in README 0ms
+     ✓ R-U4-5 eighty percent stop on either window in routine 0ms
+     ✓ R-U4-6 no old timer calendar in README 0ms
+   ✓ guards that pass at Red (1)
+     ✓ SR-G2 standing fixtures parse and hold labeled values 0ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 16 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/meta/standing-routine.test.ts > FR-24 U1 Go freeze guard table > R-U1-2 date=2026-12-07 mode=live picked=no
+AssertionError: R-U1-2 date=2026-12-07 mode=live picked=no: job exit code; stdout=DAILY START 2026-12-09T10:36:44+07:00
+DAILY OPENCODE_HOME /tmp/pg-green/standing-routine-gM8hiF/repo/.tmp/opencode-host-daily-1795813
+DAILY CATCHUP local=2026-12-07 run_day=no board=0 due=16
+DAILY HEAVY /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh
+DAILY SKIP no eligible model
+DAILY PUBLISH none
+DAILY END 2026-12-09T10:36:44+07:00
+OPENCODE_HOME CLEANUP stopped=0 path=/tmp/pg-green/standing-routine-gM8hiF/repo/.tmp/opencode-host-daily-1795813
+DAILY NOTIFY lending-desk-daily SKIP 2026-12-07 exit=3: no eligible model; publish=none rows=0
+ stderr=: expected 3 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 3
+
+ ❯ tests/meta/standing-routine.test.ts:871:90
+    869|       const freeze = allLines.filter((line) => line === "DAILY GO FROZ…
+    870|       expect(freeze.length, `${label}: freeze line count; stdout=${r.s…
+    871|       expect(r.status, `${label}: job exit code; stdout=${r.stdout} st…
+       |                                                                                          ^
+    872|       expect(fr24BatchCalls(batchLog).length > 0, `${label}: batch sta…
+    873|       expect(callLog(f), `${label}: watch and export calls`).toEqual(r…
+ ❯ tests/meta/standing-routine.test.ts:608:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/16]⎯
+
+ FAIL  tests/meta/standing-routine.test.ts > FR-24 U1 Go freeze guard table > R-U1-4 date=2026-12-07 mode=list picked=no
+AssertionError: R-U1-4 date=2026-12-07 mode=list picked=no: job exit code; stdout=DAILY START 2026-12-09T10:36:48+07:00
+DAILY OPENCODE_HOME /tmp/pg-green/standing-routine-f0LOr3/repo/.tmp/opencode-host-daily-1796500
+DAILY CATCHUP local=2026-12-07 run_day=no board=0 due=16
+DAILY HEAVY /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh
+DAILY SKIP no high-use model
+DAILY PUBLISH none
+DAILY END 2026-12-09T10:36:48+07:00
+OPENCODE_HOME CLEANUP stopped=0 path=/tmp/pg-green/standing-routine-f0LOr3/repo/.tmp/opencode-host-daily-1796500
+DAILY NOTIFY lending-desk-daily SKIP 2026-12-07 exit=3: no high-use model; publish=none rows=0 model=none new=no board=0 due=16
+ stderr=: expected 3 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 3
+
+ ❯ tests/meta/standing-routine.test.ts:871:90
+    869|       const freeze = allLines.filter((line) => line === "DAILY GO FROZ…
+    870|       expect(freeze.length, `${label}: freeze line count; stdout=${r.s…
+    871|       expect(r.status, `${label}: job exit code; stdout=${r.stdout} st…
+       |                                                                                          ^
+    872|       expect(fr24BatchCalls(batchLog).length > 0, `${label}: batch sta…
+    873|       expect(callLog(f), `${label}: watch and export calls`).toEqual(r…
+ ❯ tests/meta/standing-routine.test.ts:608:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/16]⎯
+
+ FAIL  tests/meta/standing-routine.test.ts > FR-24 U1 Go freeze guard table > R-U1-8 date=2026-12-17 mode=live picked=no
+AssertionError: R-U1-8 date=2026-12-17 mode=live picked=no: job exit code; stdout=DAILY START 2026-12-09T10:36:55+07:00
+DAILY OPENCODE_HOME /tmp/pg-green/standing-routine-D4EVdz/repo/.tmp/opencode-host-daily-1797588
+DAILY CATCHUP local=2026-12-17 run_day=no board=0 due=19
+DAILY HEAVY /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh
+DAILY SKIP no eligible model
+DAILY PUBLISH none
+DAILY END 2026-12-09T10:36:55+07:00
+OPENCODE_HOME CLEANUP stopped=0 path=/tmp/pg-green/standing-routine-D4EVdz/repo/.tmp/opencode-host-daily-1797588
+DAILY NOTIFY lending-desk-daily SKIP 2026-12-17 exit=3: no eligible model; publish=none rows=0
+ stderr=: expected 3 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 3
+
+ ❯ tests/meta/standing-routine.test.ts:871:90
+    869|       const freeze = allLines.filter((line) => line === "DAILY GO FROZ…
+    870|       expect(freeze.length, `${label}: freeze line count; stdout=${r.s…
+    871|       expect(r.status, `${label}: job exit code; stdout=${r.stdout} st…
+       |                                                                                          ^
+    872|       expect(fr24BatchCalls(batchLog).length > 0, `${label}: batch sta…
+    873|       expect(callLog(f), `${label}: watch and export calls`).toEqual(r…
+ ❯ tests/meta/standing-routine.test.ts:608:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/16]⎯
+
+ FAIL  tests/meta/standing-routine.test.ts > FR-24 U1 Go freeze guard table > R-U1-10 date=2026-12-17 mode=list picked=no
+AssertionError: R-U1-10 date=2026-12-17 mode=list picked=no: job exit code; stdout=DAILY START 2026-12-09T10:36:59+07:00
+DAILY OPENCODE_HOME /tmp/pg-green/standing-routine-mEb11Y/repo/.tmp/opencode-host-daily-1798226
+DAILY CATCHUP local=2026-12-17 run_day=no board=0 due=19
+DAILY HEAVY /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh
+DAILY SKIP no high-use model
+DAILY PUBLISH none
+DAILY END 2026-12-09T10:36:59+07:00
+OPENCODE_HOME CLEANUP stopped=0 path=/tmp/pg-green/standing-routine-mEb11Y/repo/.tmp/opencode-host-daily-1798226
+DAILY NOTIFY lending-desk-daily SKIP 2026-12-17 exit=3: no high-use model; publish=none rows=0 model=none new=no board=0 due=19
+ stderr=: expected 3 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 3
+
+ ❯ tests/meta/standing-routine.test.ts:871:90
+    869|       const freeze = allLines.filter((line) => line === "DAILY GO FROZ…
+    870|       expect(freeze.length, `${label}: freeze line count; stdout=${r.s…
+    871|       expect(r.status, `${label}: job exit code; stdout=${r.stdout} st…
+       |                                                                                          ^
+    872|       expect(fr24BatchCalls(batchLog).length > 0, `${label}: batch sta…
+    873|       expect(callLog(f), `${label}: watch and export calls`).toEqual(r…
+ ❯ tests/meta/standing-routine.test.ts:608:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/16]⎯
+
+ FAIL  tests/meta/standing-routine.test.ts > FR-24 U1 Go freeze guard table > R-U1-14 date=2026-12-18 mode=live picked=no
+AssertionError: R-U1-14 date=2026-12-18 mode=live picked=no: job exit code; stdout=DAILY START 2026-12-09T10:37:17+07:00
+DAILY OPENCODE_HOME /tmp/pg-green/standing-routine-MPeX2d/repo/.tmp/opencode-host-daily-1799496
+DAILY CATCHUP local=2026-12-18 run_day=no board=0 due=19
+DAILY HEAVY /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh
+DAILY SKIP no eligible model
+DAILY PUBLISH none
+DAILY END 2026-12-09T10:37:17+07:00
+OPENCODE_HOME CLEANUP stopped=0 path=/tmp/pg-green/standing-routine-MPeX2d/repo/.tmp/opencode-host-daily-1799496
+DAILY NOTIFY lending-desk-daily SKIP 2026-12-18 exit=3: no eligible model; publish=none rows=0
+ stderr=: expected 3 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 3
+
+ ❯ tests/meta/standing-routine.test.ts:871:90
+    869|       const freeze = allLines.filter((line) => line === "DAILY GO FROZ…
+    870|       expect(freeze.length, `${label}: freeze line count; stdout=${r.s…
+    871|       expect(r.status, `${label}: job exit code; stdout=${r.stdout} st…
+       |                                                                                          ^
+    872|       expect(fr24BatchCalls(batchLog).length > 0, `${label}: batch sta…
+    873|       expect(callLog(f), `${label}: watch and export calls`).toEqual(r…
+ ❯ tests/meta/standing-routine.test.ts:608:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/16]⎯
+
+ FAIL  tests/meta/standing-routine.test.ts > FR-24 U1 Go freeze guard table > R-U1-16 date=2026-12-18 mode=list picked=no
+AssertionError: R-U1-16 date=2026-12-18 mode=list picked=no: job exit code; stdout=DAILY START 2026-12-09T10:37:26+07:00
+DAILY OPENCODE_HOME /tmp/pg-green/standing-routine-plYMAk/repo/.tmp/opencode-host-daily-1800297
+DAILY CATCHUP local=2026-12-18 run_day=no board=0 due=19
+DAILY HEAVY /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh
+DAILY SKIP no high-use model
+DAILY PUBLISH none
+DAILY END 2026-12-09T10:37:26+07:00
+OPENCODE_HOME CLEANUP stopped=0 path=/tmp/pg-green/standing-routine-plYMAk/repo/.tmp/opencode-host-daily-1800297
+DAILY NOTIFY lending-desk-daily SKIP 2026-12-18 exit=3: no high-use model; publish=none rows=0 model=none new=no board=0 due=19
+ stderr=: expected 3 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 3
+
+ ❯ tests/meta/standing-routine.test.ts:871:90
+    869|       const freeze = allLines.filter((line) => line === "DAILY GO FROZ…
+    870|       expect(freeze.length, `${label}: freeze line count; stdout=${r.s…
+    871|       expect(r.status, `${label}: job exit code; stdout=${r.stdout} st…
+       |                                                                                          ^
+    872|       expect(fr24BatchCalls(batchLog).length > 0, `${label}: batch sta…
+    873|       expect(callLog(f), `${label}: watch and export calls`).toEqual(r…
+ ❯ tests/meta/standing-routine.test.ts:608:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/16]⎯
+
+ FAIL  tests/meta/standing-routine.test.ts > FR-24 U1 Go freeze guard table > R-U1-20 date=2026-12-19 mode=live picked=no
+AssertionError: R-U1-20 date=2026-12-19 mode=live picked=no: job exit code; stdout=DAILY START 2026-12-09T10:37:33+07:00
+DAILY OPENCODE_HOME /tmp/pg-green/standing-routine-GYil02/repo/.tmp/opencode-host-daily-1801449
+DAILY CATCHUP local=2026-12-19 run_day=no board=0 due=19
+DAILY HEAVY /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh
+DAILY SKIP no eligible model
+DAILY PUBLISH none
+DAILY END 2026-12-09T10:37:34+07:00
+OPENCODE_HOME CLEANUP stopped=0 path=/tmp/pg-green/standing-routine-GYil02/repo/.tmp/opencode-host-daily-1801449
+DAILY NOTIFY lending-desk-daily SKIP 2026-12-19 exit=3: no eligible model; publish=none rows=0
+ stderr=: expected 3 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 3
+
+ ❯ tests/meta/standing-routine.test.ts:871:90
+    869|       const freeze = allLines.filter((line) => line === "DAILY GO FROZ…
+    870|       expect(freeze.length, `${label}: freeze line count; stdout=${r.s…
+    871|       expect(r.status, `${label}: job exit code; stdout=${r.stdout} st…
+       |                                                                                          ^
+    872|       expect(fr24BatchCalls(batchLog).length > 0, `${label}: batch sta…
+    873|       expect(callLog(f), `${label}: watch and export calls`).toEqual(r…
+ ❯ tests/meta/standing-routine.test.ts:608:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/16]⎯
+
+ FAIL  tests/meta/standing-routine.test.ts > FR-24 U1 Go freeze guard table > R-U1-22 date=2026-12-19 mode=list picked=no
+AssertionError: R-U1-22 date=2026-12-19 mode=list picked=no: job exit code; stdout=DAILY START 2026-12-09T10:37:38+07:00
+DAILY OPENCODE_HOME /tmp/pg-green/standing-routine-odubzR/repo/.tmp/opencode-host-daily-1802227
+DAILY CATCHUP local=2026-12-19 run_day=no board=0 due=19
+DAILY HEAVY /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh
+DAILY SKIP no high-use model
+DAILY PUBLISH none
+DAILY END 2026-12-09T10:37:38+07:00
+OPENCODE_HOME CLEANUP stopped=0 path=/tmp/pg-green/standing-routine-odubzR/repo/.tmp/opencode-host-daily-1802227
+DAILY NOTIFY lending-desk-daily SKIP 2026-12-19 exit=3: no high-use model; publish=none rows=0 model=none new=no board=0 due=19
+ stderr=: expected 3 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 3
+
+ ❯ tests/meta/standing-routine.test.ts:871:90
+    869|       const freeze = allLines.filter((line) => line === "DAILY GO FROZ…
+    870|       expect(freeze.length, `${label}: freeze line count; stdout=${r.s…
+    871|       expect(r.status, `${label}: job exit code; stdout=${r.stdout} st…
+       |                                                                                          ^
+    872|       expect(fr24BatchCalls(batchLog).length > 0, `${label}: batch sta…
+    873|       expect(callLog(f), `${label}: watch and export calls`).toEqual(r…
+ ❯ tests/meta/standing-routine.test.ts:608:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/16]⎯
+
+ FAIL  tests/meta/standing-routine.test.ts > FR-24 U1 Go freeze guard table > R-U1-26 date=2027-01-01 mode=live picked=no
+AssertionError: R-U1-26 date=2027-01-01 mode=live picked=no: job exit code; stdout=DAILY START 2026-12-09T10:37:46+07:00
+DAILY OPENCODE_HOME /tmp/pg-green/standing-routine-WZrkLC/repo/.tmp/opencode-host-daily-1803396
+DAILY CATCHUP local=2027-01-01 run_day=no board=0 due=23
+DAILY HEAVY /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh
+DAILY SKIP no eligible model
+DAILY PUBLISH none
+DAILY END 2026-12-09T10:37:46+07:00
+OPENCODE_HOME CLEANUP stopped=0 path=/tmp/pg-green/standing-routine-WZrkLC/repo/.tmp/opencode-host-daily-1803396
+DAILY NOTIFY lending-desk-daily SKIP 2027-01-01 exit=3: no eligible model; publish=none rows=0
+ stderr=: expected 3 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 3
+
+ ❯ tests/meta/standing-routine.test.ts:871:90
+    869|       const freeze = allLines.filter((line) => line === "DAILY GO FROZ…
+    870|       expect(freeze.length, `${label}: freeze line count; stdout=${r.s…
+    871|       expect(r.status, `${label}: job exit code; stdout=${r.stdout} st…
+       |                                                                                          ^
+    872|       expect(fr24BatchCalls(batchLog).length > 0, `${label}: batch sta…
+    873|       expect(callLog(f), `${label}: watch and export calls`).toEqual(r…
+ ❯ tests/meta/standing-routine.test.ts:608:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/16]⎯
+
+ FAIL  tests/meta/standing-routine.test.ts > FR-24 U1 Go freeze guard table > R-U1-28 date=2027-01-01 mode=list picked=no
+AssertionError: R-U1-28 date=2027-01-01 mode=list picked=no: job exit code; stdout=DAILY START 2026-12-09T10:37:50+07:00
+DAILY OPENCODE_HOME /tmp/pg-green/standing-routine-vYWghn/repo/.tmp/opencode-host-daily-1804172
+DAILY CATCHUP local=2027-01-01 run_day=no board=0 due=23
+DAILY HEAVY /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh
+DAILY SKIP no high-use model
+DAILY PUBLISH none
+DAILY END 2026-12-09T10:37:50+07:00
+OPENCODE_HOME CLEANUP stopped=0 path=/tmp/pg-green/standing-routine-vYWghn/repo/.tmp/opencode-host-daily-1804172
+DAILY NOTIFY lending-desk-daily SKIP 2027-01-01 exit=3: no high-use model; publish=none rows=0 model=none new=no board=0 due=23
+ stderr=: expected 3 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 3
+
+ ❯ tests/meta/standing-routine.test.ts:871:90
+    869|       const freeze = allLines.filter((line) => line === "DAILY GO FROZ…
+    870|       expect(freeze.length, `${label}: freeze line count; stdout=${r.s…
+    871|       expect(r.status, `${label}: job exit code; stdout=${r.stdout} st…
+       |                                                                                          ^
+    872|       expect(fr24BatchCalls(batchLog).length > 0, `${label}: batch sta…
+    873|       expect(callLog(f), `${label}: watch and export calls`).toEqual(r…
+ ❯ tests/meta/standing-routine.test.ts:608:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/16]⎯
+
+ FAIL  tests/meta/standing-routine.test.ts > FR-25 skip-day refresh table > R-SK-1 list-mode pinned skip writes its day record
+AssertionError: R-SK-1 list-mode pinned skip writes its day record: day record must exist: expected null not to be null
+ ❯ tests/meta/standing-routine.test.ts:942:63
+    940|
+    941|       if (row.id === "R-SK-1") {
+    942|         expect(record, `${label}: day record must exist`).not.toBeNull…
+       |                                                               ^
+    943|         expect(record?.date, `${label}: record date`).toBe(SKIP_DATE);
+    944|         expect(record?.reason, `${label}: skip reason`).toBe(expectedR…
+ ❯ tests/meta/standing-routine.test.ts:608:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/16]⎯
+
+ FAIL  tests/meta/standing-routine.test.ts > FR-25 skip-day refresh table > R-SK-2 pinned skip runs watch then export once
+AssertionError: R-SK-2 pinned skip runs watch then export once: watch must precede export, each once: expected [] to deeply equal [ 'watch', 'export' ]
+
+- Expected
++ Received
+
+- [
+-   "watch",
+-   "export",
+- ]
++ []
+
+ ❯ tests/meta/standing-routine.test.ts:947:78
+    945|         expect(record?.run_ids, `${label}: run ids`).toEqual([]);
+    946|       } else if (row.id === "R-SK-2") {
+    947|         expect(callLog(f), `${label}: watch must precede export, each …
+       |                                                                              ^
+    948|       } else if (row.id === "R-SK-3") {
+    949|         expect(r.status, `${label}: exit code`).toBe(3);
+ ❯ tests/meta/standing-routine.test.ts:608:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/16]⎯
+
+ FAIL  tests/meta/standing-routine.test.ts > FR-25 skip-day refresh table > R-SK-3 export exit 3 records reason and does not publish
+AssertionError: R-SK-3 export exit 3 records reason and does not publish: watch and export calls: expected [] to deeply equal [ 'watch', 'export' ]
+
+- Expected
++ Received
+
+- [
+-   "watch",
+-   "export",
+- ]
++ []
+
+ ❯ tests/meta/standing-routine.test.ts:950:64
+    948|       } else if (row.id === "R-SK-3") {
+    949|         expect(r.status, `${label}: exit code`).toBe(3);
+    950|         expect(callLog(f), `${label}: watch and export calls`).toEqual…
+       |                                                                ^
+    951|         expect(originHead(f), `${label}: origin must stay unchanged`).…
+    952|         expect(record?.evidence_export_reason, `${label}: export reaso…
+ ❯ tests/meta/standing-routine.test.ts:608:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/16]⎯
+
+ FAIL  tests/meta/standing-routine.test.ts > FR-25 skip-day refresh table > R-SK-4 writing exporter publishes and exits zero
+AssertionError: R-SK-4 writing exporter publishes and exits zero: exit code: expected 3 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 3
+
+ ❯ tests/meta/standing-routine.test.ts:956:49
+    954|       } else if (row.id === "R-SK-4") {
+    955|         const origin = originHead(f);
+    956|         expect(r.status, `${label}: exit code`).toBe(0);
+       |                                                 ^
+    957|         expect(callLog(f), `${label}: watch and export calls`).toEqual…
+    958|         expect(origin, `${label}: origin must move`).not.toBe(f.initia…
+ ❯ tests/meta/standing-routine.test.ts:608:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/16]⎯
+
+ FAIL  tests/meta/standing-routine.test.ts > FR-25 skip-day refresh table > R-SK-5 non-list pinned skip refreshes
+AssertionError: R-SK-5 non-list pinned skip refreshes: non-list reason: expected undefined to be 'no eligible model' // Object.is equality
+
+- Expected:
+"no eligible model"
+
++ Received:
+undefined
+
+ ❯ tests/meta/standing-routine.test.ts:963:61
+    961|         expect(record?.reason, `${label}: skip reason stays in record`…
+    962|       } else if (row.id === "R-SK-5") {
+    963|         expect(record?.reason, `${label}: non-list reason`).toBe(expec…
+       |                                                             ^
+    964|         expect(callLog(f), `${label}: watch and export calls`).toEqual…
+    965|         expect(originHead(f), `${label}: publication must move origin`…
+ ❯ tests/meta/standing-routine.test.ts:608:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/16]⎯
+
+ FAIL  tests/meta/standing-routine.test.ts > FR-25 skip-day refresh table > R-SK-7 publish-off pinned skip keeps refresh steps off
+AssertionError: R-SK-7 publish-off pinned skip keeps refresh steps off: skip reason: expected undefined to be 'no high-use model' // Object.is equality
+
+- Expected:
+"no high-use model"
+
++ Received:
+undefined
+
+ ❯ tests/meta/standing-routine.test.ts:973:57
+    971|       } else if (row.id === "R-SK-7") {
+    972|         expect(r.status, `${label}: exit code`).toBe(3);
+    973|         expect(record?.reason, `${label}: skip reason`).toBe(expectedR…
+       |                                                         ^
+    974|         expect(callLog(f), `${label}: no watch or export`).toEqual([]);
+    975|         expect(originHead(f), `${label}: no publication`).toBe(f.initi…
+ ❯ tests/meta/standing-routine.test.ts:608:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/16]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  16 failed | 70 passed (86)
+   Start at  10:36:21
+   Duration  117.79s (tests 100%)
+
+JSON report written to /home/daniebo/Desktop/lending-desk-bench/harness/results.json
+RED_EXIT=1

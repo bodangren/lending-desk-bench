@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "role": "review-a",
+  "track": "bench_evidence_20261207",
+  "phase": "Phase 2d: Part B skip-day fix round (FR-25)",
+  "baseline_sha": "0e94144b72578e2ac018d038564c4a8e5ec67d0d",
+  "phase_base_sha": "d1fa94c0cf90aef1c24aeb76642772d2cd01f797",
+  "role_base_sha": "0e94144b72578e2ac018d038564c4a8e5ec67d0d",
+  "audited_head_sha": "0e94144b72578e2ac018d038564c4a8e5ec67d0d",
+  "head_is_current": true,
+  "contract_applicability": "applicable",
+  "status": "pass",
+  "summary": "FR-25 holds in the audited diff d1fa94c..0e94144. A pinned skip (no_model_end with MODELS_RAN=0) writes reports/daily/<date>.json with reason no high-use model in list mode or no eligible model otherwise and run_ids [], then runs the watch, the export and the publication of the PUBLISH_ALLOW paths, exits 3 when nothing changed and 0 after a push. The dry run, publish-off, lock, memory, not-high-use, last-start, max-models and caught-up paths keep their meaning; the ingest stays off the skip path; no other exit path changed. The standing-routine file passes 86 of 86 at HEAD. Three nonblocking record notes stay outside FR-25 behavior.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "F1 [Nit] review-a: test-strategy.md:1033 says `harness/schedule-tests/daily-schedule.test.ts` changes for no FR-25 case, but commits edb257d and 80a3323 change cases 6.3.9 and 6.5.21 (authorized by plan task 2.22a at plan.md:2434). Rationale: the governing test table was not updated, so the strategy contradicts the accepted change set; no delivered test behavior is wrong.",
+    "F2 [Nit] review-a: plan.md:2468-2470 says the targeted run at 863916b exited 0 with 86 passed, but the cited log green-p2d-standing-routine-863916b.log records `Test Files 2 passed (2)` and `Tests 112 passed (112)` (standing-routine 86 plus ingest 26). Rationale: the quoted count cannot be read from the cited log; the exit code and the failure count do match, and green-p2d-gate-21963d1-standing-routine.log does show 86, so no gate claim is false.",
+    "F3 [Nit] review-a: the 6.3.9 and 6.5.21 post-fix full-file result (115 passed, 3 known failures, plan.md:2434) has no raw vitest log in the phase artifacts; red-p2d-fix-5dc3d14.log is a narrative block. Rationale: the two updated cases pass per the narrative and their own neutralized-code controls, but a raw log would make the count auditable."
+  ],
+  "evidence": [
+    "Provenance: git rev-parse HEAD = 0e94144b72578e2ac018d038564c4a8e5ec67d0d; audited head and role base equal HEAD; phase base d1fa94c0cf90aef1c24aeb76642772d2cd01f797.",
+    "Scope: git diff --name-only d1fa94c..0e94144 has three non-measure files: harness/cron-daily.sh (863916b), harness/tests/meta/standing-routine.test.ts and harness/schedule-tests/daily-schedule.test.ts; spec.md and test-strategy.md are unchanged in the range.",
+    "FR-25 rule: spec.md:2963-3040 (skip-day steps, reason strings, exit codes, and the table rows for list, non-list, dry run and publish-off).",
+    "Skip function: harness/cron-daily.sh:603-632 splits on MODELS_RAN, keeps the dry-run exit 0 and the publish-off record plus exit 3, and sets SKIP_DAY=1 after skip_day_record.",
+    "Day record: harness/cron-daily.sh:638-655 writes date, reason, run_ids [] and null runner_exit/go_guard_stop into $DAYS_DIR/<date>.json; an existing record keeps its other fields.",
+    "Order: harness/cron-daily.sh:1286-1355 runs the watch once, writes watch_events into the record, then runs the export once; exit 3 records evidence_export_reason.",
+    "Exit codes: harness/cron-daily.sh:1483-1490 pushes, then exits 0 when SKIP_DAY=1; the export exit 3 path at 1340-1350 exits 3 with no push; publish_none_exit exits 3.",
+    "Reason by mode: list mode prints DAILY SKIP no high-use model and sets reason no high-use model (cron-daily.sh:608-612); non-list prints no eligible model (cron-daily.sh:613-617).",
+    "Other stops: lock 662, memory 705, not-high-use 1044, last-start 1037, max-models 1031 and caught-up 604-608 are unchanged in behavior by the diff.",
+    "Ingest off the skip path: no_model_end sets INGEST_DONE=1 (cron-daily.sh:626-627); the ingest guard at 1271-1282 reads INGEST_DONE=0.",
+    "Publication scope: cron-daily.sh:379-405 keeps PUBLISH_ALLOW; publication_path_set 0 excludes the INGEST_ALLOW subset, so a skip day publishes benchmark paths only.",
+    "Tests: R-SK-1 to R-SK-10 at harness/tests/meta/standing-routine.test.ts:899-1009 run a copy of the job and assert the record, the watch/export order, exit 3, exit 0 after a push, the record reason and the superseded U1 rows.",
+    "Schedule cases: harness/schedule-tests/daily-schedule.test.ts:594-628 and 1651-1686 assert the skip-day record and watch/export, then neutralize no_model_end in the scratch copy and prove the record and calls disappear.",
+    "Docs: harness/standing-routine.md and README.md:304-322 state one day record and one publication per run and do not assert that a pinned skip writes no record.",
+    "bash -n harness/cron-daily.sh: OK.",
+    "Test command at HEAD: TMPDIR=/tmp/pg-green .../heavy-run.sh -c 'cd .../harness && set -o pipefail && BENCH_META=1 npx vitest run tests/meta/standing-routine.test.ts --maxWorkers=1' exited 0 with `Test Files 1 passed (1)` and `Tests 86 passed (86)`; all ten R-SK rows and all 31 U1 rows pass."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git status --porcelain; git log --oneline -12",
+    "git diff --stat d1fa94c0cf90aef1c24aeb76642772d2cd01f797..0e94144b72578e2ac018d038564c4a8e5ec67d0d",
+    "git diff d1fa94c0cf90aef1c24aeb76642772d2cd01f797..0e94144b72578e2ac018d038564c4a8e5ec67d0d -- harness/cron-daily.sh",
+    "git diff d1fa94c0cf90aef1c24aeb76642772d2cd01f797..0e94144b72578e2ac018d038564c4a8e5ec67d0d -- harness/tests/meta/standing-routine.test.ts",
+    "git diff d1fa94c0cf90aef1c24aeb76642772d2cd01f797..0e94144b72578e2ac018d038564c4a8e5ec67d0d -- harness/schedule-tests/daily-schedule.test.ts",
+    "bash -n harness/cron-daily.sh (OK)",
+    "TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && BENCH_META=1 npx vitest run tests/meta/standing-routine.test.ts --maxWorkers=1\" (exit 0, 86 passed, 0 failed)"
+  ],
+  "changed_files": [
+    "harness/cron-daily.sh (863916b)",
+    "harness/tests/meta/standing-routine.test.ts (46897ac, edb257d, 80a3323)",
+    "harness/schedule-tests/daily-schedule.test.ts (edb257d, 80a3323)",
+    "measure/tracks/bench_evidence_20261207/plan.md",
+    "measure/runs/bench_evidence_20261207/review-a-p2d-0e94144.json",
+    "measure/runs/bench_evidence_20261207/review-a-p2d-0e94144.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "deepseek/deepseek-flash#high",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 5,
+      "evidence": "harness/cron-daily.sh:603-655, 1286-1355 and 1483-1490 implement the FR-25 record, watch, export, allowlisted push and exit codes; the HEAD rerun passes 86 of 86."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 4,
+      "evidence": "R-SK-1 to R-SK-10 at harness/tests/meta/standing-routine.test.ts:899-1009 run the job copy and 6.3.9/6.5.21 neutralize no_model_end, but the skip-day commit message and the DAILY SKIP line have no assertion."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 5,
+      "evidence": "git diff --name-only d1fa94c..0e94144 shows the FR-25 change confined to cron-daily.sh plus the two named test files and plan/run records."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 4,
+      "evidence": "Every FR-25 claim cites file:line or a log, but plan.md:2468-2470 quotes 86 passed against green-p2d-standing-routine-863916b.log, which records 112 tests in 2 files."
+    }
+  ]
+}

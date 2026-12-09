@@ -1,0 +1,74 @@
+Adversarial testing, Phase 2d: Part B skip-day fix round (FR-25)
+Track: bench_evidence_20261207
+Audited HEAD: 0e94144b72578e2ac018d038564c4a8e5ec67d0d
+Phase baseline: d1fa94c0cf90aef1c24aeb76642772d2cd01f797
+role_base_sha: 0e94144b72578e2ac018d038564c4a8e5ec67d0d
+Test commit: b008bd2
+Route: deepseek/deepseek-flash#high
+
+== Scope and diff ==
+git status: only .opencode/, harness/harness/ and harness/wt.txt (preserved).
+Phase diff d1fa94c..0e94144: harness/cron-daily.sh changes only no_model_end
+(write the record, consume INGEST_DONE, stop on publish-off, set SKIP_DAY=1),
+two SKIP_DAY guards around the model cycle, the skip-day commit message, and
+the skip-day exit 0 after a push. Other files: the two test files, plan.md,
+and run logs.
+
+== Gate ==
+Command (before my test change, at 0e94144):
+TMPDIR=/tmp/pg-green .../heavy-run.sh -c "cd .../harness && set -o pipefail && BENCH_META=1 npx vitest run tests/meta/standing-routine.test.ts --maxWorkers=1"
+Result: exit 0, Test Files 1 passed, Tests 86 passed (86).
+Same command at b008bd2 after the new cases: exit 0, Tests 95 passed (95).
+Filtered run of the new cases: exit 0, 9 passed, PASS=9 FAIL=0.
+
+== Probes (job copies; stubs for pick, batch, watch, exporter, quota, ingest) ==
+ADV-SK-1 frozen 2026-12-17, pick exit 3, list, Go windows 81/90:
+  exit 0; 0 freeze lines; 0 go-guard lines; quota log empty; no batch;
+  [watch, export]; origin moved; record reason no high-use model;
+  message "no new runs (no high-use model)".
+ADV-SK-2 real ingest hook on disk, pick exit 3: hook log empty; no
+  DAILY INGEST line; record written; [watch, export].
+ADV-SK-2b same hook, picked day: exactly one ingest call (seam is live).
+ADV-SK-3 low MemAvailable, WAIT 0: exit 3; one memory line; no record;
+  no watch/export; origin unchanged.
+ADV-SK-4 off-list pick (min 200, requests 100): exit 3; not-high-use line;
+  no record; no watch/export; no batch.
+ADV-SK-5 MAX_MODELS=1: "DAILY STOP max-models 1"; origin moved; exit 0.
+ADV-SK-6 counted pick (model then exit 3): "DAILY STOP caught up"; record
+  keeps a non-empty run list; one watch/export; one push; exit 0.
+ADV-SK-7 exporter exit 0 with no byte: exit 3; "DAILY PUBLISH none"; no
+  push; origin unchanged; skip reason kept.
+ADV-SK-8 non-list skip day that pushes: exit 0; reason no eligible model;
+  message "no new runs (no eligible model)".
+
+== A5 truthfulness (plan gate claims) ==
+standing-routine gate log: Tests 86 passed (86), exit 0.
+g-meta-1 and g-meta-2: GATE_EXIT_CODE=0.
+project checks: tests=495 failed=34 known_red=35 new_red=0, exit 0.
+evidence file: Tests 144 passed (144).
+lint: GATE_EXIT_CODE=0.
+schedule gate log: 20 failed | 285 passed (305) (18 known plus the two
+superseded cases), as the plan states.
+
+== A4 and A7 ==
+Not applicable: this phase and the harness hold no marker-consistency check
+and no banned-term filter.
+
+== Findings ==
+0 blocking. 1 Nit (F1): skip_day_record rewrites an existing same-day record
+to run_ids [] (cron-daily.sh:649-652), so a same-day rerun with an empty pick
+erases a completed model cycle's run list. FR-25 defines that rerun as a
+pinned skip, so the code follows the spec; send F1 to measure/tech-debt.md.
+
+MEASURE_AGENT_RESULT
+role: adversarial-testing
+status: complete
+track: bench_evidence_20261207
+phase: Phase 2d: Part B skip-day fix round (FR-25)
+commits: b008bd2 (tests only; nothing pushed)
+tests_run: standing-routine.test.ts via heavy-run.sh exit 0 (86 passed at 0e94144; 95 passed at b008bd2); filtered ADV cases exit 0 (9 passed); the five cited green-p2d gate logs checked with grep (A5)
+files_changed: harness/tests/meta/standing-routine.test.ts; measure/runs/bench_evidence_20261207/adversarial-p2d-0e94144.json and .log
+plan_updates: none
+known_failures: none blocking; one Nit F1 for tech debt; the 18 known schedule reds plus 6.4.2/6.4.11/6.4.14 and daily-publish-notice N1/N3/N4/N5/N7/N9 were not rerun (standing-routine only, as the brief scopes)
+handoff: Status pass, no blocking finding at 0e94144. Test commit b008bd2 adds nine adversarial job-copy cases (frozen skip day with a stop-level Go window, ingest hook unrun with a picked-day positive control, low memory, off-list pick, model cap, caught-up stop, no-change export, non-list push). Reviews rerun on the new HEAD b008bd2. Send F1 to measure/tech-debt.md. The result JSON and log sit under measure/runs/ (gitignored); force-add them as the earlier artifacts were. origin/main was not touched.
+END_MEASURE_AGENT_RESULT

@@ -1,0 +1,12 @@
+MEASURE_AGENT_RESULT
+role: review-c
+status: complete
+track: bench_evidence_20261207
+phase: Phase 2d: Part B skip-day fix round (FR-25)
+commits: none (audit-only; audited 0e94144, implementation 863916b)
+tests_run: TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && BENCH_META=1 npx vitest run tests/meta/standing-routine.test.ts --maxWorkers=1" => exit 0, 86 passed, 0 failed; bash -n harness/cron-daily.sh => OK
+files_changed: measure/runs/bench_evidence_20261207/review-c-p2d-0e94144.json, measure/runs/bench_evidence_20261207/review-c-p2d-0e94144.log
+plan_updates: none (audit-only role)
+known_failures: none in the audited FR-25 scope; allowed and not run here: schedule gate 18 known reds, daily-schedule 6.4.2/6.4.11/6.4.14, daily-publish-notice N1/N3/N4/N5/N7/N9
+handoff: PASS. HEAD 0e94144 confirmed current; phase base d1fa94c; role base 0e94144; contract applicable (Phase 2 Part B). FR-25 pinned skip writes the day record with reason and run_ids [], runs watch then export once, publishes PUBLISH_ALLOW paths only, logs DAILY SKIP and DAILY PUBLISH none, exits 3 unchanged and 0 after push, and names the skip reason in the commit. Other stops, dry run and publish-off keep their meaning. No doc claims a pinned skip writes no record or publishes nothing. Two nonblocking notes N1 (routine and README omit FR-25 skip text) and N2 (no assertion of pinned-skip commit message or DAILY SKIP line) belong in measure/tech-debt.md per the late-finding rule; no blocker and no violation. Retry: none.
+END_MEASURE_AGENT_RESULT

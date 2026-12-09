@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "role": "adversarial-testing",
+  "track": "bench_evidence_20261207",
+  "phase": "Phase 2d: Part B skip-day fix round (FR-25)",
+  "baseline_sha": "d1fa94c0cf90aef1c24aeb76642772d2cd01f797",
+  "audited_head_sha": "0e94144b72578e2ac018d038564c4a8e5ec67d0d",
+  "phase_base_sha": "d1fa94c0cf90aef1c24aeb76642772d2cd01f797",
+  "role_base_sha": "0e94144b72578e2ac018d038564c4a8e5ec67d0d",
+  "status": "pass",
+  "summary": "No blocking finding at 0e94144. FR-25 is live on real inputs: a frozen skip day publishes and exits 0 with no freeze line, no go-guard line and no budget read; a skip day with an ingest hook on disk leaves the hook unrun; a low-memory day, an off-list pick, the model cap, the caught-up stop, a no-change export and a non-list push all keep their spec exit codes and refresh rules. The phase diff touches only the skip path. Nine new adversarial job-copy cases pass (95 passed in the gate file). One Nit goes to tech debt: a same-day rerun that picks no model rewrites an existing day record to run_ids []. The plan's cited gate numbers are true (A5). A4 and A7 do not apply: this phase has no marker check and no banned-term filter. Test commit b008bd2 holds the new cases.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "F1 [Nit] adversarial-testing: harness/cron-daily.sh:649-652 in skip_day_record rewrites an existing same-day record with run_ids [] and, in list mode, models []; a same-day rerun whose selector exits 3 erases the completed model cycle's run list from reports/daily/<date>.json. Rationale: FR-25 (spec.md:2983-2987) says a pinned skip record holds run_ids [] and defines any no_model_end exit with MODELS_RAN=0 as a pinned skip, so the code follows the spec; the local runs/ artifacts still hold the run ids, so the next pick and export do not lose the runs. Suggest one spec sentence for the resume case."
+  ],
+  "evidence": [
+    "HEAD 0e94144b72578e2ac018d038564c4a8e5ec67d0d equals role_base_sha and the audited HEAD. git status holds only .opencode/, harness/harness/ and harness/wt.txt, all preserved. No push ran. My test commit is b008bd2.",
+    "Gate file standing-routine.test.ts via heavy-run.sh at 0e94144 before my change: exit 0, Test Files 1 passed, Tests 86 passed (86). After my change at b008bd2: exit 0, Tests 95 passed (95). The nine new ADV cases pass alone: PASS=9 FAIL=0.",
+    "A5 (false-claim text): the plan cites gates at 2.25 and all are true. green-p2d-gate-21963d1-standing-routine.log holds 'Tests 86 passed (86)' and GATE_EXIT_CODE=0. green-p2d-gate-21963d1-g-meta-1.log and -g-meta-2.log end with GATE_EXIT_CODE=0. green-p2d-gate-21963d1-project-checks.log holds 'tests=495 failed=34 known_red=35 new_red=0' and GATE_EXIT_CODE=0. green-p2d-gate-21963d1-evidence-file.log holds 'Tests 144 passed (144)'. green-p2d-gate-21963d1-project-lint.log holds GATE_EXIT_CODE=0. green-p2d-schedule-863916b.log holds '20 failed | 285 passed (305)', which matches the stated 18 known reds plus the two superseded cases.",
+    "A4 and A7 do not apply to this phase. No marker-consistency check and no banned-term filter exist in the Phase 2d diff or the harness (grep of the track and harness for 'markers consistent' finds none).",
+    "Phase diff d1fa94c..0e94144: harness/cron-daily.sh changes only no_model_end (write record, consume INGEST_DONE, publish-off stop, SKIP_DAY=1), the two SKIP_DAY guards around the model cycle, the skip-day commit message, and the skip-day exit 0 after a push. The other changed files are the two test files, plan.md and the run logs.",
+    "ADV-SK-1 (frozen date 2026-12-17, pick exit 3, list, Go windows 81/90): exit 0; zero 'DAILY GO FROZEN' lines, zero 'DAILY SKIP go-guard' lines, an empty quota call log (budget not read), no batch, call log exactly [watch, export], origin moved, record reason 'no high-use model', commit message 'no new runs (no high-use model)'. This proves the Go freeze and the 80 percent stop do not gate a skip day.",
+    "ADV-SK-2 (real harness/model-guide/ingest.sh stub on disk, pick exit 3): exit 0, record written, ingest call log empty, no DAILY INGEST line, call log [watch, export]. ADV-SK-2b (same stub, picked day): the stub logs exactly one ingest call, so the seam intercepts the real command path and the skip result is not vacuous.",
+    "Unchanged stops and edges: ADV-SK-3 low MemAvailable with BENCH_MEM_WAIT_S=0 exits 3 with one memory stop line, no record and no refresh; ADV-SK-4 an off-list pick (pick_min 200, model requests 100) exits 3 with the not-high-use line and no record or refresh; ADV-SK-5 BENCH_DAILY_MAX_MODELS=1 prints 'DAILY STOP max-models 1', publishes and exits 0; ADV-SK-6 a counted pick stub (model, then exit 3) prints 'DAILY STOP caught up', keeps the model-cycle record with a non-empty run list, and runs one watch/export and one push; ADV-SK-7 an exporter that exits 0 and writes no byte exits 3 with 'DAILY PUBLISH none', no push, origin unchanged, skip reason kept; ADV-SK-8 a non-list skip day that pushes exits 0 with reason 'no eligible model' and the matching commit message.",
+    "Existing FR-25 rows R-SK-1 to R-SK-10 and the lock (R-SK-8), last-start (R-SK-9), dry (R-SK-6), publish-off (R-SK-7) rows pass in the same file. Schedule cases 6.3.9 and 6.5.21 carry a neutralized no_model_end negative control that removes the day record and the watch/export calls, so the skip-day assertions are not vacuous.",
+    "Code anchors: skip_day_record at cron-daily.sh:638-656; INGEST_DONE=1 on the skip path at :625; the pinned ingest condition at :1273; guard_read calls only at :1060 (dry run) and :1141 (batch loop), both inside the SKIP_DAY=0 block; the skip-day push exit 0 at :1486-1490."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git status --short; git log --oneline -6; git diff --stat d1fa94c0cf90aef1c24aeb76642772d2cd01f797..HEAD",
+    "TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && BENCH_META=1 npx vitest run tests/meta/standing-routine.test.ts --maxWorkers=1\" (exit 0, 86 passed before the change; exit 0, 95 passed after b008bd2)",
+    "TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && BENCH_META=1 npx vitest run tests/meta/standing-routine.test.ts -t 'Phase 2d adversarial' --maxWorkers=1\" (exit 0, 9 passed)",
+    "grep -E 'Tests .*passed|known_red|GATE_EXIT_CODE' of the five cited green-p2d gate logs and green-p2d-schedule-863916b.log (A5)",
+    "grep of harness/cron-daily.sh for no_model_end, guard_read, INGEST_DONE, SKIP_DAY, SKIP_RC, publish_none_exit; read of the publication and notice helpers",
+    "git add harness/tests/meta/standing-routine.test.ts; git commit (b008bd2)"
+  ],
+  "changed_files": [
+    "harness/tests/meta/standing-routine.test.ts",
+    "measure/runs/bench_evidence_20261207/adversarial-p2d-0e94144.json",
+    "measure/runs/bench_evidence_20261207/adversarial-p2d-0e94144.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "deepseek/deepseek-flash#high",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 5,
+      "evidence": "harness/cron-daily.sh:603-656 and :991-1027 match every FR-25 row; ADV-SK-1..8 and R-SK-1..10 pass with the seam defaults, including the frozen day and the 81/90 window."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 4,
+      "evidence": "ADV-SK-1..8 in standing-routine.test.ts assert exact lines, call logs and exit codes, and daily-schedule.test.ts 6.3.9/6.5.21 neutralize no_model_end as the negative control; only the F1 rerun case has no test."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 5,
+      "evidence": "git diff d1fa94c..0e94144 changes cron-daily.sh only on the no_model_end path and my commit b008bd2 adds tests only."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 5,
+      "evidence": "Two gate runs (86 at 0e94144, 95 at b008bd2), six A5 log greps and nine named job-copy probes with exact counts back every claim."
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+# Review B (security and data handling) — Phase 2d FR-25 at 0e94144
+
+## Provenance
+
+- Track: `bench_evidence_20261207`.
+- Phase: `## Phase 2d: Part B skip-day fix round (FR-25)` (review task 2.27, listed under Phase 2b).
+- `phase_base_sha`: `d1fa94c0cf90aef1c24aeb76642772d2cd01f797`.
+- `role_base_sha`: `0e94144b72578e2ac018d038564c4a8e5ec67d0d`.
+- `audited_head_sha`: `0e94144b72578e2ac018d038564c4a8e5ec67d0d`.
+- HEAD at audit time: `0e94144b72578e2ac018d038564c4a8e5ec67d0d`. The audited head is current.
+- The work tree holds three untracked paths only: `.opencode/`, `harness/harness/`, `harness/wt.txt`. They came before this phase and this role did not touch them.
+
+## Security applicability: applicable
+
+The change set runs from `d1fa94c` to `0e94144`. The diff touches `harness/cron-daily.sh` (the daily job and its publish path), `harness/tests/meta/standing-routine.test.ts`, `harness/schedule-tests/daily-schedule.test.ts`, `plan.md` and `measure/runs` logs. The job writes a day record and pushes `main`. The rules apply, so this audit inspects the data flows.
+
+## Scope of the change
+
+`git diff --stat d1fa94c..0e94144` lists four code, test, and plan paths plus run logs. No unrelated source path changed. `bash -n harness/cron-daily.sh` exits 0.
+
+## Budget and Go rules (FR-10, FR-9 step 5)
+
+- `guard_read` has two call sites: the dry run at `cron-daily.sh:1060` and the batch loop at `cron-daily.sh:1141`.
+- The batch loop and the model block sit behind `if [ "$SKIP_DAY" -eq 0 ]` at `cron-daily.sh:1000` and `cron-daily.sh:1028`.
+- `no_model_end` sets `SKIP_DAY=1` at `cron-daily.sh:632` only after the record write. A skip day therefore reaches neither call site. It starts no batch and reads no budget.
+- `SKIP_DAY` resets to 0 at `cron-daily.sh:993`, after `select_model`. A picked model always reaches the guard read.
+- The freeze read (`GO_FROZEN`, `cron-daily.sh:1007`) and the per-track freeze break (`cron-daily.sh:1143-1146`) stay on every model-running path. The frozen U1 rows R-U1-7 to R-U1-12 pass.
+- `daily-pick.ts` reads no quota and makes no network call. `grep` finds only the comment at `daily-pick.ts:202`.
+- `BENCH_DAILY_PUBLISH=0` returns at `cron-daily.sh:627-631` with the record written and exit 3. It runs no watch, no export and no publication.
+
+## Publish boundary and secrets
+
+- `PUBLISH_ALLOW` (`cron-daily.sh:98-107`) is unchanged. `publication_path_set` and `publication_model_page` are unchanged.
+- `publication_prepare` still runs `publication_paths_allowed` and `publication_scan` for the whole outgoing range. The skip path reaches it on the same lines as a normal day.
+- The skip-day commit message comes from the fixed `printf` at `cron-daily.sh:1388`. It holds the day and the skip reason. It holds no path, command line, or credential.
+- The skip-day push block at `cron-daily.sh:1486-1490` runs only after `PUSH_DONE=1`. It exits 0 there.
+- R-SK-4 requires `docs/assets/data/evidence.json` in the pushed commit. R-SK-3 and R-SK-7 require an unchanged origin. SR-W5 (leak in the candidate) passes.
+- The day record is `reports/daily/<date>.json` (`cron-daily.sh:47,724`). That path is outside `PUBLISH_ALLOW`, so the record is never pushed.
+
+## Tests run at HEAD (0e94144)
+
+1. `TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "cd .../harness && set -o pipefail && BENCH_META=1 npx vitest run tests/meta/standing-routine.test.ts --maxWorkers=1"` — exit 0, 86 passed, 0 failed. R-SK-1 to R-SK-10 are green.
+2. `TMPDIR=/tmp/pg-green .../heavy-run.sh -c "cd .../harness && set -o pipefail && BENCH_META=1 npx vitest run schedule-tests/daily-schedule.test.ts --maxWorkers=1"` — exit 1, 115 passed, 3 failed. The failures are the allowed reds 6.4.2, 6.4.11 and 6.4.14. 6.3.9 and 6.5.21 pass at HEAD.
+
+The plan task 2.25 counts match the committed logs: G-META-1 and G-META-2 hold 64 files and 1466 tests passed, PROJECT_CHECKS prints `new_red=0`.
+
+## Anti-pattern checks
+
+- A2 (consent-blind publish gate) does not apply. The diff flips no draft to published status. The publication carries model and evidence rows, not a named school or person.
+- A6 (registry overstatement) holds for the claims I can verify. The plan counts match the logs. The two schedule cases are green at HEAD by my own run. `measure/tracks.md` makes no security-resolved claim.
+
+## Findings
+
+No blocking finding. FR-25 keeps the budget rule, the freeze rule, the ingest rule, and the publish allowlist. Four nonblocking findings follow. Their home is `measure/tech-debt.md`.
+
+- F1 [Nit] review-b: `test-strategy.md` section 7.7 (lines 1031-1033) still says the schedule test files change for no FR-25 case. Commits `edb257d` and `80a3323` change `daily-schedule` 6.3.9 and 6.5.21 for FR-25.
+- F2 [Nit] review-b: `skip_day_record` (`cron-daily.sh:649-652`) sets `run_ids` to `[]`, `runner_exit` to null, and `models` to `[]` in list mode on an existing same-date record. A same-day re-run that finds no pick erases the earlier run list from `reports/daily/<date>.json`. FR-25 asks for the empty list, the record is not published, and the run folders stay.
+- F3 [Nit] review-b: the call to `skip_day_record` at `cron-daily.sh:622` is unchecked. A record-write failure lets the watch, the export and the publication continue with no day record. The failure stays local and the publish gate is unaffected.
+- F4 [Nit] review-b: `publish_none_exit` (`cron-daily.sh:506`) keeps the reason `no docs change` only when `SKIP_REASON` is empty. A skip day whose export writes an identical file exits 3 with the skip reason. The helper is outside the changed lines, and the exit code and the publish decision stay correct.
+
+## Ratings
+
+- correctness 4: R-SK-1 to R-SK-10 pass and the skip path keeps the budget, freeze and ingest rules. The edges are F2 and F4.
+- test_meaning 4: each FR-25 row has an asserting case and the schedule cases include a neutralized-`no_model_end` mutation. The "reads no budget" claim rests on code reading only.
+- scope_discipline 5: the diff holds the four planned paths and the run logs.
+- evidence_quality 5: each plan count matches a committed log. Two runs at HEAD reproduce the results.
+
+MEASURE_AGENT_RESULT
+role: review-b
+status: complete
+track: bench_evidence_20261207
+phase: Phase 2d: Part B skip-day fix round (FR-25) — review task 2.27
+commits: none (audit-only; audited range d1fa94c0cf90aef1c24aeb76642772d2cd01f797..0e94144b72578e2ac018d038564c4a8e5ec67d0d)
+tests_run: standing-routine.test.ts exit 0 (86 passed, 0 failed); daily-schedule.test.ts exit 1 (115 passed, 3 known reds 6.4.2/6.4.11/6.4.14); bash -n harness/cron-daily.sh exit 0
+files_changed: measure/runs/bench_evidence_20261207/review-b-p2d-0e94144.json; measure/runs/bench_evidence_20261207/review-b-p2d-0e94144.log
+plan_updates: none; task 2.27 stays open for the orchestrator to close
+known_failures: daily-schedule 6.4.2, 6.4.11, 6.4.14 (allowed reds); no other failure in the two files I ran
+handoff: pass with no blocker. FR-25 keeps the budget rule (guard_read only at cron-daily.sh:1060 and 1141, both behind the SKIP_DAY guard), the dated Go freeze, the ingest-off rule (INGEST_DONE=1 at cron-daily.sh:625), and the PUBLISH_ALLOW plus leak-scan boundary. A publish-off skip exits at cron-daily.sh:627-631 before the watch and pushes nothing. Four nits (F1-F4) go to measure/tech-debt.md: the stale test-strategy 7.7 file list, the same-date record reset in skip_day_record, the unchecked skip_day_record call, and the unreachable no-docs-change reason. The orchestrator sends nothing to the user.
+END_MEASURE_AGENT_RESULT

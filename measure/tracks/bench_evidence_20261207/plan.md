@@ -2536,19 +2536,24 @@ Tasks 2.26-2.30 run under Phase 2b so the Green gate can pass (same move as task
   The nits went to `measure/tech-debt.md` at `b623ab4`.
   New findings after this round go to `measure/tech-debt.md`.
   A new finding starts a round only on a live input fault.
-- [ ] 2.26 Review A: Check the routine text against FR-9 and FR-25. Owner role:
+- [x] 2.26 `0e94144` Review A: Check the routine text against FR-9 and FR-25. Owner role:
   review-a.
   Check the skip-day rule, the day record, and the exit codes.
-- [ ] 2.27 Review B: Check the budget rules and the dated Go rule of FR-10
+-   PASS at `0e94144` (deepseek/deepseek-flash#high, run_id 9809).
+- [x] 2.27 `0e94144` Review B: Check the budget rules and the dated Go rule of FR-10
   against FR-25. Owner role: review-b.
   Check that a skip day starts no batch and reads no budget.
-- [ ] 2.28 Review C: Check that the daily job and the routine text follow
+-   PASS at `0e94144` (deepseek/deepseek-flash#high, run_id 9810).
+- [x] 2.28 `0e94144` Review C: Check that the daily job and the routine text follow
   FR-25. Owner role: review-c.
   Check the job paths, the day record, and the publication allowlist.
-- [ ] 2.29 Adversarial: Try to keep the old behavior alive. Owner role:
+-   PASS at `0e94144` (opencode/hy4-flash-free#high, run_id 9799).
+- [x] 2.29 `b008bd2` Adversarial: Try to keep the old behavior alive. Owner role:
   adversarial-testing.
   Try a skip day that publishes nothing, a skip day that skips the export,
   and a skip day that writes no record.
+  PASS (deepseek/deepseek-flash#high, run_id 9813); tests commit `b008bd2`:
+  9 cases ADV-SK-1..8, standing-routine 95 passed.
 - [ ] 2.30 Phase acceptance: Check Phase 2d against the spec and the plan.
   Run the three gate commands from the Test commands section. Owner role:
   phase-acceptance.

@@ -1,5 +1,30 @@
 # Tech debt
 
+## 2026-12-09 — Phase 2d review and adversarial notes
+
+- Owner: `bench_evidence`.
+- Source: `measure/runs/bench_evidence_20261207/review-a-p2d-0e94144.json`,
+  `review-b-p2d-0e94144.json`, `review-c-p2d-0e94144.json`, and
+  `adversarial-p2d-0e94144.json`.
+- Source logs use the matching `.log` filenames.
+- A-F1: `test-strategy.md:1033` says `daily-schedule.test.ts` changes for
+  no FR-25 case, but cases 6.3.9 and 6.5.21 changed (task 2.22a).
+- A-F2: plan task 2.24 quotes 86 passed for the `863916b` log, which
+  records 112 tests in 2 files.
+- A-F3: the post-fix schedule result (115 passed, 3 known failures) has
+  only a narrative log.
+- B-F1: the test-strategy 7.7 file list is stale.
+- B-F2: `skip_day_record` resets a same-day record to `run_ids: []`.
+  Adversarial F1 found that an empty-pick rerun erases a completed run list;
+  FR-25 defines this as a pinned skip.
+- B-F3: the `skip_day_record` call result is unchecked.
+- B-F4: the “no docs change” reason in `publish_none_exit` is unreachable
+  (pre-existing).
+- C-N1: the routine text and README omit FR-25 skip text.
+- C-N2: no assertion checks the skip-day commit message or the `DAILY SKIP`
+  line.
+- Status: non-blocking.
+
 ## 2026-12-08 — Arbitrary-size integers overflow `math.isfinite`
 
 - Owner: `bench_evidence`.

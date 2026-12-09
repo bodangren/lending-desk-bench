@@ -1,0 +1,39 @@
+Review A (correctness and architecture) for bench_evidence_20261207 Phase 2d.
+Audited HEAD: 0e94144b72578e2ac018d038564c4a8e5ec67d0d.
+Phase base: d1fa94c0cf90aef1c24aeb76642772d2cd01f797.
+Role base: 0e94144b72578e2ac018d038564c4a8e5ec67d0d.
+Diff audited: d1fa94c..0e94144 (harness/cron-daily.sh at 863916b; standing-routine.test.ts; daily-schedule.test.ts cases 6.3.9 and 6.5.21; plan and run records).
+Verdict: pass. No blocking finding. Three nonblocking record notes (F1 to F3).
+
+What I checked against FR-9 and FR-25:
+- The skip-day rule. no_model_end with MODELS_RAN=0 writes the day record, keeps the dry-run exit 0, keeps the publish-off record plus exit 3, sets INGEST_DONE=1 and SKIP_DAY=1, and falls through to the watch, the export and the publication. A later cycle with MODELS_RAN>0 keeps the caught-up stop and exits 0.
+- The day record. skip_day_record writes date, reason, run_ids [] and null runner_exit/go_guard_stop into reports/daily/<date>.json, keeps the pick facts, and the watch appends watch_events. The export exit 3 adds evidence_export_reason.
+- Reason by list mode. List mode gives no high-use model; non-list gives no eligible model.
+- Exit codes. The export exit 3 path exits 3 with no push and the reason string `evidence: <exporter reason>`. publish_none_exit exits 3 with `no docs change` when the reason is empty. A push on a skip day exits 0 and keeps the skip reason in the record.
+- Order. The watch runs once, then the export once, then the publication; the ingest stays off the skip path through INGEST_DONE=1.
+- The publication covers publication_path_set 0, that is PUBLISH_ALLOW minus the ingest subset.
+- No other exit path changed. The new `if [ "$SKIP_DAY" -eq 0 ]` guards fire only after no_model_end. The lock, memory, not-high-use, last-start, max-models and caught-up stops keep their text and their exit codes. The Go freeze and 80 percent stop cannot be read on a skip day because the model cycle is skipped.
+- FR-9 routine text. harness/standing-routine.md keeps the five steps; README.md:304-322 and the cron header name the day record and the publication. No doc says a pinned skip writes no record.
+- bash -n harness/cron-daily.sh: OK.
+
+Test run at HEAD (allowed command):
+TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && BENCH_META=1 npx vitest run tests/meta/standing-routine.test.ts --maxWorkers=1"
+Result: exit 0. Test Files 1 passed (1); Tests 86 passed (86); Total: 86 checks (PASS=86, FAIL=0). R-SK-1 to R-SK-10 all passed, R-U1-1 to R-U1-31 all passed.
+
+Nonblocking notes:
+- F1: test-strategy.md:1033 says daily-schedule.test.ts changes for no FR-25 case, but the phase changes 6.3.9 and 6.5.21 (authorized by plan task 2.22a at plan.md:2434).
+- F2: plan.md:2468-2470 quotes 86 passed for green-p2d-standing-routine-863916b.log; that log records 112 tests in 2 files (the 21963d1 gate log does show 86).
+- F3: the 6.3.9/6.5.21 post-fix full-file run (115 passed, 3 known failures) has only the narrative red-p2d-fix-5dc3d14.log, no raw vitest output.
+
+MEASURE_AGENT_RESULT
+role: review-a
+status: complete
+track: bench_evidence_20261207
+phase: Phase 2d: Part B skip-day fix round (FR-25)
+commits: none
+tests_run: TMPDIR=/tmp/pg-green .../heavy-run.sh -c "cd .../harness && set -o pipefail && BENCH_META=1 npx vitest run tests/meta/standing-routine.test.ts --maxWorkers=1" -> exit 0, 86 passed, 0 failed
+files_changed: measure/runs/bench_evidence_20261207/review-a-p2d-0e94144.json; measure/runs/bench_evidence_20261207/review-a-p2d-0e94144.log
+plan_updates: none
+known_failures: none in FR-25; F1 to F3 are nonblocking record notes
+handoff: FR-25 behavior and exit codes hold at 0e94144; route F1 to the test-strategy owner and F2/F3 to the plan/evidence owner; no Green retry needed
+END_MEASURE_AGENT_RESULT
