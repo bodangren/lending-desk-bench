@@ -1374,12 +1374,16 @@ describe("FR-26 job-output rows", () => {
     expect(logLines(ingestLog), "R-DT-5: the ingest hook must run once").toEqual(["ingest"]);
     expect(callLog(f), `R-DT-5: watch then export once; stdout=${r.stdout} stderr=${r.stderr}`).toEqual(["watch", "export"]);
     expect(argv.length, `R-DT-5: the exporter stub must run once\n${r.stdout}\n${r.stderr}`).toBe(1);
-    expect(argv[0]?.length ?? 0, `R-DT-5: the exporter must receive the --job-output list; stdout=${r.stdout} stderr=${r.stderr}`)
-      .toBeGreaterThan(0);
-    expect(jobOutputValues(argv[0] ?? []).length, `R-DT-5: the exporter must receive the seven paths; stdout=${r.stdout} stderr=${r.stderr}`)
+    // The stub logs exactly the --job-output values it parses, so this list is
+    // the seven paths the job passed. ADV-DT-11 proves the --job-output flags
+    // in the full argv.
+    const passed = argv[0] ?? [];
+    expect(passed.length, `R-DT-5: the exporter must receive the seven --job-output paths; stdout=${r.stdout} stderr=${r.stderr}`)
       .toBe(JOB_OUTPUT_PATHS.length);
-    expect([...jobOutputValues(argv[0] ?? [])].sort(), `R-DT-5: the list must equal the six ingest outputs plus evidence.json; stdout=${r.stdout} stderr=${r.stderr}`)
+    expect([...passed].sort(), `R-DT-5: the list must equal the six ingest outputs plus evidence.json; stdout=${r.stdout} stderr=${r.stderr}`)
       .toEqual([...JOB_OUTPUT_PATHS].sort());
+    expect(new Set(passed).size, `R-DT-5: the list must hold no duplicate path; stdout=${r.stdout} stderr=${r.stderr}`)
+      .toBe(JOB_OUTPUT_PATHS.length);
     expect([0, 3].includes(r.status as number), `R-DT-5: the job must exit 0 or 3, never 1 or 2; got ${r.status}\n${r.stdout}\n${r.stderr}`)
       .toBe(true);
   });
