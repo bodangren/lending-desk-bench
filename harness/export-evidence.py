@@ -385,7 +385,12 @@ def parse_args(argv):
     parser.add_argument("--outcomes-input", default=None)
     parser.add_argument("--outcomes-db", default=None)
     parser.add_argument("--runs-dir", default=None)
-    return parser.parse_args(argv)
+    parser.add_argument("--job-output", action="append", default=None)
+    args = parser.parse_args(argv)
+    for path in args.job_output or []:
+        if os.path.isabs(path) or ".." in path:
+            parser.error("--job-output must be a safe repo-relative path")
+    return args
 
 
 def pick(flag_value, env_name, default):
@@ -428,16 +433,52 @@ def find_repo():
     return result.stdout.strip()
 
 
-def check_clean_tree(repo):
-    result = run_git(repo, ["status", "--porcelain"])
+def check_clean_tree(repo, job_outputs=None):
+    if job_outputs is None:
+        result = run_git(repo, ["status", "--porcelain"])
+        if result.returncode != 0:
+            raise Fail("dirty tree: git status failed")
+        for line in result.stdout.splitlines():
+            if line.startswith("??"):
+                continue
+            if line.strip() == "":
+                continue
+            raise Fail("dirty tree: the repository has uncommitted changes")
+        return
+
+    try:
+        result = subprocess.run(
+            ["git", "status", "--porcelain", "-z"],
+            cwd=repo,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
+            timeout=60,
+        )
+    except OSError as exc:
+        raise Fail("git unavailable: %s" % exc)
     if result.returncode != 0:
         raise Fail("dirty tree: git status failed")
-    for line in result.stdout.splitlines():
-        if line.startswith("??"):
+    entries = result.stdout.split(b"\0")
+    allowed = set(job_outputs)
+    index = 0
+    while index < len(entries):
+        entry = entries[index]
+        index += 1
+        if not entry:
             continue
-        if line.strip() == "":
+        if len(entry) < 4 or entry[2:3] != b" ":
+            raise Fail("dirty tree: git status failed")
+        status = entry[:2]
+        if status == b"??":
             continue
-        raise Fail("dirty tree: the repository has uncommitted changes")
+        paths = [os.fsdecode(entry[3:])]
+        if b"R" in status or b"C" in status:
+            if index >= len(entries) or not entries[index]:
+                raise Fail("dirty tree: git status failed")
+            paths.append(os.fsdecode(entries[index]))
+            index += 1
+        if any(path not in allowed for path in paths):
+            raise Fail("dirty tree: the repository has uncommitted changes")
 
 
 def head_commit(repo):
@@ -2201,7 +2242,7 @@ def build_document(args, script_harness, repo, home):
     if not valid_commit(commit):
         raise Fail("bench-commit: need 40 lowercase hex")
 
-    check_clean_tree(repo)
+    check_clean_tree(repo, args.job_output)
 
     benchmark_path = pick(args.benchmark, "BENCH_EVIDENCE_BENCHMARK",
                           os.path.join(repo, "docs", "assets", "data", "benchmark.json"))

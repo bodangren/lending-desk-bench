@@ -1329,6 +1329,13 @@ if (fs.existsSync(recordPath)) {
   # no-change reason; the publication builder still handles other site data.
   EVIDENCE_RC=0
   EVIDENCE_ARGS=(--out "$ROOT/docs/assets/data/evidence.json")
+  for path in "${PUBLISH_ALLOW[@]}"; do
+    case "$path" in
+      "docs/assets/data/benchmark.json"|"docs/assets/data/bugfix.json"|"docs/assets/data/model-guide.json"|"docs/assets/data/real-work.json"|"docs/assets/data/tracks.json"|"docs/index.html")
+        EVIDENCE_ARGS+=(--job-output "$path")
+        ;;
+    esac
+  done
   if [ -f "$WATCH_CATALOG_TMP" ]; then EVIDENCE_ARGS+=(--catalog "$WATCH_CATALOG_TMP"); fi
   EVIDENCE_OUTPUT="$(python3 "$H/export-evidence.py" "${EVIDENCE_ARGS[@]}" 2>&1)" || EVIDENCE_RC=$?
   if [ -n "$EVIDENCE_OUTPUT" ]; then printf '%s\n' "$EVIDENCE_OUTPUT"; fi
