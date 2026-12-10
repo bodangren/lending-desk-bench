@@ -882,7 +882,7 @@ Escalations:
 
 Phase 1l live export exited 3 at `2d85d8b`. Phase 2c then published revision 10 at `b5c0bba`, so the tests-repeats file is revision 11.
 
-- [ ] 1.32 Write FR-18 after revision 6 publishes. Orchestrator
+- [b] 1.32 Write FR-18 after revision 6 publishes. Orchestrator
   decision 2026-12-08 (default; the PM can reverse it). Scope:
   the PM request of 2026-12-07 23:45 step 3. It asks for two
   more counted repeats of the tests suite. Each model of the
@@ -900,7 +900,11 @@ Phase 1l live export exited 3 at `2d85d8b`. Phase 2c then published revision 10 
   in this sentence. Arms are not repeats. The floor needs `n`
   repeats of one arm. FR-18 itself is written after revision 6
   publishes. Owner: orchestrator.
-  Runs after 2026-12-18.
+  Runs after 2026-12-18. (deferred:orchestrator) waits for the Go reset
+  of 2026-12-18. The Go month is frozen until then. The tests repeats of
+  FR-18 run after the reset and publish revision 11 of the tests suite.
+  Closeout may pass with this task open: it is deferred work, not
+  unfinished work.
 
 ## Phase 1h: Part A fix round 2 (review findings at 0a0bcf9)
 
