@@ -1,0 +1,17 @@
+{
+  "total": 82.5,
+  "model": "opencode-go/deepseek-v4.1-flash",
+  "usage": {
+    "input": 110000,
+    "output": 5000,
+    "cacheRead": 0,
+    "cacheWrite": 0
+  },
+  "go": {
+    "usd": 0.0195,
+    "monthly_usage_usd": 100,
+    "monthly_pct": 0.02,
+    "rate": "off-peak",
+    "pricing_sha256": "6f1ed002ab5595859014ebf0951522d9a2f0b0f9c8f2c7f0d8a2d7ff1d3f9e10"
+  }
+}
