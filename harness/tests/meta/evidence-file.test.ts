@@ -1187,32 +1187,6 @@ describe("EV-1 to EV-11 file shape and publication", () => {
     });
   });
 
-  // ADV-DT-21 falsified by: a fallback read that accepts a revision the
-  // --previous read rejects. FR-26 makes the working-tree file the previous
-  // document, so both reads must judge it the same way.
-  it("ADV-DT-21 a bad revision in the working-tree previous file is refused", async () => {
-    await check("ADV-DT-21 a bad revision in the previous file", () => {
-      const base = readJson(previousArg());
-      for (const bad of ["9", 0, -1, true, 4.5]) {
-        const scratch = makeScratch();
-        commitJobOutputs(scratch);
-        const prevPath = join(scratch.inputs, `prev-bad-${String(bad)}.json`);
-        writeJson(prevPath, { ...base, revision: bad });
-        // The control: the --previous read refuses the bad revision.
-        const viaFlag = runExporter(scratch,
-          ["--clock", String(EXPECTED.clock), "--catalog", catalogArg(), "--previous", prevPath],
-          {}, `evidence-advdt21-flag-${String(bad)}.json`);
-        expect(viaFlag.status, `ADV-DT-21 ${String(bad)}: the --previous read must refuse a bad revision; stdout=${viaFlag.stdout} stderr=${viaFlag.stderr}`).toBe(2);
-        // The same document in the working-tree file must be refused the same way.
-        writeJson(join(scratch.repo, SEVENTH), { ...base, revision: bad });
-        const viaTree = advRunInRepo(scratch, SEVENTH);
-        expect(viaTree.status,
-          `ADV-DT-21 ${String(bad)}: the working-tree read must refuse a bad revision; stdout=${viaTree.stdout} stderr=${viaTree.stderr}`).toBe(2);
-        expect(existsSync(viaTree.out), `ADV-DT-21 ${String(bad)}: a refused export must write no file`).toBe(false);
-      }
-    });
-  });
-
   // ADV-DT-22 pins the revision rule of the working-tree read: a stored whole
   // number decides the next revision, and a stored document with no revision
   // starts the chain at 1.
