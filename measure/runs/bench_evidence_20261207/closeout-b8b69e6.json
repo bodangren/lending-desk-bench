@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "role": "closeout",
+  "track": "bench_evidence_20261207",
+  "phase": "Phase 3: Ratings design note and track closeout (Part C, due 2026-12-20)",
+  "baseline_sha": "bd04415ac703463fd25b2137f4bac923137c8616",
+  "pre_closeout_head": "62d77b9f9a0704e6916410e3e5c774b1057afa6f",
+  "archive_commit": "b8b69e6da64831328ebadff4fb7e8be17ab7dd17",
+  "status": "pass",
+  "summary": "Closeout passes. The track is archived at measure/archive/bench_evidence_20261207. The registry no longer lists it as active and holds one Archived Tracks entry whose description equals metadata.json. metadata.json holds status done and completed 2026-12-11. No [~] or [ ] task remains: 104 [x] tasks and two [b] tasks, each with (deferred:orchestrator): 1.32 waits for the Go reset of 2026-12-18 and 3.4 waits for the Part C date of 2026-12-20. Final acceptance passed at fce53f2 with empty blocking findings. The closeout check and the role gate both pass.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "The final acceptance audited head is fce53f2. The pre-closeout HEAD is 62d77b9. The two commits between them are measure-only records of the acceptance result and its role-gate log; git diff fce53f2..62d77b9 touches only measure/runs/bench_evidence_20261207/.",
+    "The A9 archived-path grep found no test or script that reads measure/tracks/bench_evidence_20261207. The full project suite was not rerun because this closeout changes no code or test and the closeout role may use only git, grep and the interphase checker."
+  ],
+  "evidence": [
+    "git rev-parse HEAD before closeout: 62d77b9f9a0704e6916410e3e5c774b1057afa6f. git status --short before closeout: only the PM-owned untracked .opencode/, harness/harness/ and harness/wt.txt.",
+    "Final acceptance: measure/runs/bench_evidence_20261207/final-acceptance-fce53f2.json status pass, audited_head fce53f2, blocking_findings empty; its commands and gates reproduce at fce53f2.",
+    "Archive move: git mv measure/tracks/bench_evidence_20261207 measure/archive/bench_evidence_20261207. The archive commit b8b69e6 holds the move, the registry and metadata edits, the closeout manifest and the remaining run files.",
+    "Plan markers after the move: 104 [x] tasks, 0 [~], 0 [ ], 2 [b] tasks with (deferred:orchestrator): 1.32 and 3.4. Every [x] task line carries a commit SHA or an explicit evidence anchor.",
+    "A5: grep finds three PASS/FAIL=0 lines in plan.md (1522, 3065, 3066). Final acceptance reproduced each cited run, so none is a false claim. A6: grep finds no overstatement in measure/tracks.md.",
+    "A9: grep of the repository finds no tests, harness scripts, README or other tracked file that reads measure/tracks/bench_evidence_20261207. Only measure/tracks.md held the active path and it now points to the archive.",
+    "registry_description_feedback and metadata_closeout_feedback pass: the Archived Tracks description equals the collapsed metadata.json description, status is done and completed is 2026-12-11.",
+    "closeout check: python3 measure_interphase_checks.py closeout --repo . --track bench_evidence_20261207 prints PASS: closeout checks passed with exit 0."
+  ],
+  "commands": [
+    "python3 /home/daniebo/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py closeout --repo /home/daniebo/Desktop/lending-desk-bench --track bench_evidence_20261207",
+    "grep -rn 'measure/tracks/bench_evidence_20261207' --exclude-dir=.git --exclude-dir=node_modules .",
+    "grep -nE 'PASS=[0-9]+.*FAIL=0|all checks pass|completely fixed' measure/archive/bench_evidence_20261207/plan.md measure/tracks.md",
+    "grep -nE 'resolved|completely fixed|fully solved|all (checks |tests )?pass' measure/tracks.md",
+    "grep -c '^- \\[[ ~x]\\]' measure/archive/bench_evidence_20261207/plan.md; grep -c '^- \\[b\\]' measure/archive/bench_evidence_20261207/plan.md",
+    "git mv measure/tracks/bench_evidence_20261207 measure/archive/bench_evidence_20261207",
+    "git add -f measure/runs/bench_evidence_20261207; git add measure/archive/bench_evidence_20261207 measure/index.md measure/tech-debt.md measure/tracks.md",
+    "git commit -m 'measure(bench_evidence): close out the track and archive it'"
+  ],
+  "changed_files": [
+    "measure/archive/bench_evidence_20261207/plan.md",
+    "measure/archive/bench_evidence_20261207/spec.md",
+    "measure/archive/bench_evidence_20261207/test-strategy.md",
+    "measure/archive/bench_evidence_20261207/design-note-ratings.md",
+    "measure/archive/bench_evidence_20261207/metadata.json",
+    "measure/archive/bench_evidence_20261207/automation-supervisor-closeout-manifest.json",
+    "measure/runs/bench_evidence_20261207/ (force-added run files)",
+    "measure/tracks.md",
+    "measure/index.md",
+    "measure/tech-debt.md"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "deepseek/deepseek-flash#high",
+  "deferred_tasks": [
+    "1.32 Write FR-18 after revision 6 publishes (deferred:orchestrator, Go reset 2026-12-18)",
+    "3.4 Part C build (duel ratings in the exporter and the ratings entries) (deferred:orchestrator, Part C date 2026-12-20)"
+  ],
+  "facts_changed": [
+    "The track bench_evidence_20261207 is complete and archived on 2026-12-11.",
+    "docs/assets/data/evidence.json revision 12 is published on origin/main.",
+    "The standing routine is live and two frozen publication days ran: 2026-12-10 (revision 11, 7801ba4) and 2026-12-11 (revision 12, 30e03fc).",
+    "The duel ratings design note is done; the Part C build waits for the 2026-12-20 date and the second card."
+  ]
+}

@@ -1,0 +1,57 @@
+# Measure closeout log — bench_evidence_20261207
+
+Date: 2026-12-11
+Role: measure-closeout
+Route: deepseek/deepseek-flash#high
+Pre-closeout HEAD: 62d77b9f9a0704e6916410e3e5c774b1057afa6f
+Archive commit: b8b69e6da64831328ebadff4fb7e8be17ab7dd17
+
+## What ran
+
+- Read measure/index.md, measure/tracks.md, the track spec, plan, metadata,
+  the final acceptance result, measure/anti-patterns.md and measure/tech-debt.md.
+- Confirmed final acceptance passed at fce53f2 with empty blocking findings.
+  The pre-closeout HEAD is 62d77b9. The two commits between them (ea6ef4e and
+  62d77b9) are measure-only records of the acceptance result and its role-gate
+  log; git diff fce53f2..62d77b9 touches only measure/runs/bench_evidence_20261207/.
+- Ran the pre-check closeout. Its only failures were the archive-state checks
+  that closeout itself resolves: active track exists, archive missing, active
+  registry entry, metadata missing, manifest missing. After the move and the
+  edits, the closeout check passes.
+- Moved the track with git mv to measure/archive/bench_evidence_20261207.
+- Removed the active bullet and the All tracks table row from measure/tracks.md
+  and added one Archived Tracks entry with a description equal to metadata.json.
+- Set metadata.json to status done, completed 2026-12-11.
+- Added (deferred:orchestrator) to plan tasks 1.32 and 3.4 and marked 3.3 [x].
+- Added the deferred-work section to measure/tech-debt.md.
+- Added the archive reference rows to measure/index.md.
+- Wrote automation-supervisor-closeout-manifest.json in the archive folder.
+- Force-added the remaining run files by explicit path and committed the archive.
+
+## Gates
+
+- Plan markers: 104 [x], 0 [~], 0 [ ], 2 [b] with (deferred:orchestrator).
+- A5: three PASS/FAIL=0 lines, each reproduced by final acceptance; no false claim.
+- A6: no overstatement in measure/tracks.md.
+- A9: no test or script reads measure/tracks/bench_evidence_20261207; no test change.
+- closeout interphase check: PASS: closeout checks passed (exit 0).
+
+## Deferred tasks for the user report
+
+- 1.32 Write FR-18 after revision 6 publishes (deferred:orchestrator). The tests
+  repeats wait for the Go reset of 2026-12-18.
+- 3.4 Part C build (deferred:orchestrator). Duel ratings wait for the second card
+  with the duel result format and the Part C date of 2026-12-20.
+
+MEASURE_AGENT_RESULT
+role: measure-closeout
+status: complete
+track: bench_evidence_20261207
+phase: Phase 3: Ratings design note and track closeout (Part C, due 2026-12-20)
+commits: archive b8b69e6; closeout record commit follows
+tests_run: no code or test change; closeout interphase check PASS (exit 0); final acceptance gates at fce53f2 reproduce
+files_changed: measure/archive/bench_evidence_20261207/ (plan, metadata, manifest); measure/tracks.md; measure/index.md; measure/tech-debt.md; measure/runs/bench_evidence_20261207/closeout-b8b69e6.json and .log
+plan_updates: task 3.3 marked [x] with pre-closeout HEAD 62d77b9; tasks 1.32 and 3.4 keep [b] with (deferred:orchestrator)
+known_failures: none
+handoff: Track archived and registry true. List the two [b] tasks (1.32 Go reset 2026-12-18; 3.4 Part C 2026-12-20) for the user. The orchestrator pushes through safe-push; do not push from this role.
+END_MEASURE_AGENT_RESULT

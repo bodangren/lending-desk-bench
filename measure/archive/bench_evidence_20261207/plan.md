@@ -3077,9 +3077,9 @@ Task 2.8 cannot pass while the defect stays.
   Closeout may pass with task 3.4 still open: 3.4 waits on a card that does
   not exist yet, so it is deferred work, not unfinished work.
   Evidence: pre-closeout HEAD 62d77b9 (final acceptance passed at fce53f2
-  and the closeout base is 62d77b9). The archive commit moves the track to
-  measure/archive/bench_evidence_20261207 and the closeout record commit
-  writes measure/runs/bench_evidence_20261207/closeout-<head>.json.
+  and the closeout base is 62d77b9). The archive commit b8b69e6 moves the
+  track to measure/archive/bench_evidence_20261207 and the closeout record
+  commit writes measure/runs/bench_evidence_20261207/closeout-b8b69e6.json.
 - [b] 3.4 Part C build (duel ratings in the exporter and the `ratings` entries) (deferred:orchestrator). It waits for the expected second card with the duel result format; when the card arrives the work moves to its own track. It waits for the 2026-12-20 Part C date. Owner role: jr-green.
 
 ## Backlog
