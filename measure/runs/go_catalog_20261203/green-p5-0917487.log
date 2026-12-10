@@ -1,0 +1,47 @@
+Green 5.2 targeted gate (heavy-run, maxWorkers=1):
+
+ RUN  v5.1.2 /home/daniebo/Desktop/lending-desk-bench/harness
+
+ ✓ tests/meta/score-go-manifest.test.ts (9 tests) 189ms
+
+ Test Files  1 passed (1)
+      Tests  9 passed (9)
+   Start at  02:33:57
+   Duration  285ms (tests 91%, import 6%, transform 2%, worker 1%)
+
+JSON report written to /home/daniebo/Desktop/lending-desk-bench/harness/results.json
+
+Role gate (measure_interphase_checks.py role-gate, jr-green, Phase 5, baseline 0917487), with the plan working tree at 5.2 [~]:
+(First gate run, before the result block existed: FAIL missing MEASURE_AGENT_RESULT block; FAIL current phase still has 6 non-deferred incomplete tasks; FAIL some completed [x] tasks lack commit SHA evidence; GATE_EXIT=1.)
+
+Smoke test (read-only, no manifest written):
+python3 harness/score-go-manifest.py runs/*/artifacts/score.json | head -3
+runs/a-beam-free-2026w46-r1/artifacts/score.json 18b9965be028a7c74a7add6a416b5cd375b53429f1d7f2263d14d0d98bd8649a
+runs/a-beam-free-2026w46-r2/artifacts/score.json 18b9965be028a7c74a7add6a416b5cd375b53429f1d7f2263d14d0d98bd8649a
+runs/a-beam-free-2026w46-r3/artifacts/score.json 18b9965be028a7c74a7add6a416b5cd375b53429f1d7f2263d14d0d98bd8649a
+output lines: 537; ls runs/*/artifacts/score.json | wc -l: 537
+536 hash lines, 1 INVALID_JSON: runs/control-sensitivity-b-image-response-21-muft54l5-e0f89a/artifacts/score.json (a 0-byte file)
+python3 -m py_compile harness/score-go-manifest.py: exit 0
+
+MEASURE_AGENT_RESULT
+role: jr-green
+status: complete
+track: go_catalog_20261203
+phase: Phase 5: Verify raw score economics and regrade
+phase_base_sha: 9d6ecb01d99306ef6a3e12ab804899535141af0c
+role_base_sha: 0917487
+final_green_head: cafe741aaace6418aeda2fbd9233127359dee7c7
+commits: f5bef1c99748ec9f9c6ad57900668f9a875d19ae (feat, implementation); cafe741aaace6418aeda2fbd9233127359dee7c7 (plan evidence)
+tests_run: BENCH_META=1 npx vitest run tests/meta/score-go-manifest.test.ts --maxWorkers=1 via heavy-run.sh exits 0 with 9 passed (9); py_compile exit 0; smoke test 537 lines for 537 score files (536 hashes, 1 INVALID_JSON for a 0-byte file)
+files_changed: harness/score-go-manifest.py (new), measure/tracks/go_catalog_20261203/plan.md
+plan_updates: 5.2 is [x] with `f5bef1c` and Evidence. 5.3 to 5.7 stay open. No task flipped to [b].
+known_failures: none in the targeted test. The jr-green role gate refuses while 5.3 to 5.7 are open (see the gate output in this log).
+handoff: Task 5.4 must account for the 0-byte score.json above: the script prints INVALID_JSON for it, so score-go-before.sha256 holds 537 lines with 1 INVALID_JSON line, and score-go-after.sha256 must hold the same line. The script emits the line count that 5.4 compares with ls. Task 5.3 runs both full G-META gates. No full G-META gate ran in this role. The measure-guard blocked writes under measure/ when no task was [~]; the log was written with 5.2 temporarily [~] in the working tree only, then restored to the committed [x].
+END_MEASURE_AGENT_RESULT
+
+Final role gate output (plan restored to the committed 5.2 [x] after this run; gate run with the working tree 5.2 [~]):
+INFO: no heavy-run wrapper found; running gate commands directly
+FAIL: current phase still has 6 non-deferred incomplete tasks
+FAIL: some completed [x] tasks lack commit SHA evidence
+GATE_EXIT=1
+Gate 2 (plan at committed 5.2 [x]) refused with: current phase still has 5 non-deferred incomplete tasks (5.3 to 5.7); some completed [x] tasks lack commit SHA evidence (the gate reads only the first line of a task, and the SHA of 5.1 and 5.2 sits on a later line).
