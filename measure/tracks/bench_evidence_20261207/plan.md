@@ -2978,10 +2978,62 @@ Task 2.8 cannot pass while the defect stays.
   G-META-1 and G-META-2 gave `new_red` 0.
   PROJECT_CHECKS gave `new_red` 0 with 34 baseline failures.
   PROJECT_LINT gave exit 0.
-- [ ] 2.16 Report to the PM tools session: the part B commit ids on `main`,
+- [x] 2.16 `b6f813d` Report to the PM tools session: the part B commit ids on `main`,
   the routine path, and the "facts changed" list (routine live, retired
   steps, follower files changed, two publication days). Send before the
   2026-12-11 due date. Owner role: jr-green.
+  The orchestrator sends this report to the PM in its reply on 2026-12-11.
+  Report text:
+  - Part B commit ids on `main`. Every id resolves. Local `main` is
+    `f232203`.
+    - Routine text and followers. The routine text is `f5d4bdb`
+      (`harness/standing-routine.md`).
+      `git show` confirms these follower files:
+      `682d126` changes `README.md` and `harness/standing-routine.md`;
+      `a25da2e`, `d7bc6a3` and `8cc7bbf` change `harness/cron-daily.sh`;
+      `94432eb` changes `harness/model-guide/review-run.sh` and
+      `harness/model-guide/review-set.ts`;
+      `fd511a8` changes `harness/daily-pick.ts`;
+      `798c276` changes `harness/cron-daily.sh` and adds the once-per-job
+      guard (4 lines);
+      `97ed437` and `cd65bb5` change the `README.md` method section.
+    - Watch module: `1ef0769` (`harness/watch-catalog.py`).
+    - Once-per-job guard: `798c276`.
+    - Phase 2c: Red `09540a3`; Green `17265f1`; acceptance `77ba5f4`.
+    - Phase 2d FR-25: Red `46897ac`; Green `863916b`; role gate
+      `0e94144`.
+    - Phase 2e FR-26: Red `91b70eb`, `4b22cdd`, `827a24a` and
+      `9eba371`; Green `f291a55` and `b6f813d`.
+    - Phase acceptance 2.30: `a9afd6c`.
+    - Live day 1: 2026-12-10, revision 11, publish `7801ba4`.
+    - Live day 2: 2026-12-11, revision 12, publish `30e03fc`.
+    - `origin/main` is `30e03fc`. It holds the two publish commits.
+    - Local `main` holds the merge `33b99e5` and then `f232203`.
+    - Local `main` is 49 commits ahead of `origin/main`.
+  - Routine path: `harness/standing-routine.md`.
+  - Facts changed:
+    - The routine is live on `main`. The daily job runs the routine, the
+      watch, the exporter once, and the publish. The timer at 01:00 ICT
+      wrote day 2.
+    - Two steps are retired. They are the Go-only pick and the
+      scoreless-run skip. `harness/standing-routine.md` names both in
+      "Retired steps".
+    - The follower files changed. `git show` confirms the file list
+      above.
+    - Two publication days exist. Revision 11 is 2026-12-10 and revision
+      12 is 2026-12-11. Both are frozen days under the Go freeze until
+      2026-12-18. Both exit 3 SKIP with the reason `go-guard monthly used
+      100 percent`.
+    - The exporter now accepts the job's own seven `docs/` outputs
+      (FR-26).
+    - FR-25 gives a skip-day refresh.
+    - Local `main` is not pushed. `origin/main` holds only the two publish
+      commits. The job cannot fast-forward local `main` until main is
+      pushed. Each publish day needs a merge of `origin/main` into
+      `main`.
+    - Go batches resume only after 2026-12-18. The revision 11 test
+      repeats after the reset.
+    - Part C is dated 2026-12-20.
 
 ## Phase 3: Ratings design note and track closeout (Part C, due 2026-12-20)
 
