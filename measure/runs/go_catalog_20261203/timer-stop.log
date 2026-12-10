@@ -1,0 +1,27 @@
+== 2026-12-11T03:02:46+07:00 stop lending-desk-daily.timer
+stop_exit=0
+== 2026-12-11T03:02:46+07:00 is-active timer
+inactive
+timer_exit=3
+== 2026-12-11T03:02:46+07:00 is-active service
+failed
+service_exit=3
+== 2026-12-11T03:02:47+07:00 status service
+× lending-desk-daily.service - Lending Desk daily OpenCode Go benchmark
+     Loaded: loaded (/home/daniebo/.config/systemd/user/lending-desk-daily.service; static)
+    Drop-In: /home/daniebo/.config/systemd/user/lending-desk-daily.service.d
+             └─hold.conf
+     Active: failed (Result: exit-code) since Fri 2026-12-11 01:02:05 +07; 2h 0min ago
+ Invocation: 07d77510cb754dbdbc0f276787604229
+TriggeredBy: ○ lending-desk-daily.timer
+    Process: 3414240 ExecCondition=/bin/sh -c [ -e /home/daniebo/.local/state/advantage/hold.json ] || [ -L /home/daniebo/.local/state/advantage/hold.json ] || exit 0; exec /home/daniebo/Desktop/advantage-pr/scripts/jobs/hold check --dir /home/daniebo/Desktop/lending-desk-bench (code=exited, status=0/SUCCESS)
+    Process: 3414280 ExecStart=/home/daniebo/Desktop/lending-desk-bench/harness/cron-daily.sh (code=exited, status=3)
+   Main PID: 3414280 (code=exited, status=3)
+   Mem peak: 1.2G
+        CPU: 1min 26.586s
+
+Dec 11 01:00:13 daniel-bo-MS-7C96 systemd[6779]: Starting lending-desk-daily.service - Lending Desk daily OpenCode Go benchmark...
+Dec 11 01:02:05 daniel-bo-MS-7C96 systemd[6779]: lending-desk-daily.service: Main process exited, code=exited, status=3/NOTIMPLEMENTED
+Dec 11 01:02:05 daniel-bo-MS-7C96 systemd[6779]: lending-desk-daily.service: Failed with result 'exit-code'.
+Dec 11 01:02:05 daniel-bo-MS-7C96 systemd[6779]: Failed to start lending-desk-daily.service - Lending Desk daily OpenCode Go benchmark.
+Dec 11 01:02:05 daniel-bo-MS-7C96 systemd[6779]: lending-desk-daily.service: Consumed 1min 26.586s CPU time over 1min 51.701s wall clock time, 1.2G memory peak.
