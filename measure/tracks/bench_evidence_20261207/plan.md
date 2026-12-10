@@ -3051,8 +3051,27 @@ Task 2.8 cannot pass while the defect stays.
   The note holds the count line `Smallest duel count: 12`, the part C date
   line, and the 2026-12-18 reset line of the design. It adds no code and no
   data change.
-- [ ] 3.2 Final acceptance. Check the whole track at the final HEAD. Owner
+- [x] 3.2 `fce53f2` Final acceptance. Check the whole track at the final HEAD. Owner
   role: final-acceptance.
+  Evidence: PASS at HEAD `fce53f2`, no blocking finding. Audit record:
+  `measure/runs/bench_evidence_20261207/final-acceptance-fce53f2.json` and
+  `measure/runs/bench_evidence_20261207/final-acceptance-fce53f2.log`.
+  Route deepseek/deepseek-flash#high (run_id 10035).
+  Route deviation: deepseek-flash wrote only Red tests in Phases 2d and 2e and
+  never product code, so it may accept. It differs from Review A
+  (minimax-cn-coding-plan) and from phase acceptance
+  (claude-agent/sonnet#xhigh; glm for Phase 1). The PM accepted the deviation
+  on 2026-12-11 01:35.
+  Gates at `fce53f2`: evidence-file 165 passed (PASS=169, FAIL=0);
+  standing-routine 111 (PASS=111, FAIL=0); watch-catalog 23 (PASS=23);
+  PROJECT_TESTS 299 passed; G-META-1 and G-META-2 files=64 tests=1512
+  new_red=0; PROJECT_CHECKS files=28 tests=495 failed=34 known_red=35
+  new_red=0; PROJECT_LINT exit 0.
+  Plan state: 102 `[x]` tasks, each with a commit SHA. Task 1.32 and task 3.4
+  stay deferred (Go reset 2026-12-18; Part C date 2026-12-20).
+  Four nonblocking record nits F1 to F4: a task 1.14 Review C wording claim, a
+  0-byte Phase 2e lint log, a later-commit coverage note, and the carried
+  Phase 2d/2e record nits. None blocks acceptance.
 - [ ] 3.3 Closeout. Archive the track record and report to the PM tools
   session with what changed, the commit ids, and the "facts changed" list.
   Closeout may pass with task 3.4 still open: 3.4 waits on a card that does
