@@ -2136,7 +2136,7 @@ test folders, fixtures, and `measure/`.
   exit codes 0/2) and the FR-9a event-to-row effects. Owner role: jr-green.
   The module is committed at `1ef0769`. Its targeted gate exits 0 with 23
   passed.
-- [~] 2.8 Green (deferred:orchestrator): Run the routine on two successive
+- [x] 2.8 `30e03fc` Green: Run the routine on two successive
   calendar days as launched runs. Do not run or publish during Green. Launch
   each run with
   `TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && ./cron-daily.sh"`.
@@ -2189,7 +2189,44 @@ test folders, fixtures, and `measure/`.
   `origin/main` into main without a rebase. That merge made the tree clean.
   The run did not write `reports/cron-daily.log`. A hand-started run prints
   to stdout. Part B is due 2026-12-11. Day 2 is the next calendar day.
-  Day 2: the run of 2026-12-11; record it the same way.
+  Live day 2: 2026-12-11. The `lending-desk-daily` timer unit ran it from
+  01:00:14 to 01:02:04 ICT. The log shows `DAILY NOTIFY lending-desk-daily
+  SKIP 2026-12-10 exit=3`.
+  The frozen-day path ran. The job printed `DAILY GO FROZEN until 2026-12-18`.
+  It printed `DAILY SKIP go-guard: monthly used 100 percent`. No Go batch
+  started. It printed `DAILY INGEST OK 2026-12-10`. It printed `DAILY WATCH
+  events=0`. The pick line was `DAILY_PICK date=2026-12-10
+  model=beam-contributor reason=resume`.
+  The result was one new evidence revision. The revision is 12. The revision
+  before the run was 11. The file shows 250 rows and 75 requests. Its
+  `bench_commit` is `313e5e2`, the HEAD at export. Its `published_at` is
+  `2026-12-10T18:01:52Z`.
+  The publish commit is `30e03fc` on `origin/main`. The job printed `DAILY
+  PUSH 7801ba4..30e03fc commits=1`. That commit holds exactly seven files. All
+  seven sit in `PUBLISH_ALLOW`: `docs/assets/data/benchmark.json`,
+  `docs/assets/data/bugfix.json`, `docs/assets/data/evidence.json`,
+  `docs/assets/data/model-guide.json`, `docs/assets/data/real-work.json`,
+  `docs/assets/data/tracks.json` and `docs/index.html`.
+  The wrapper exit code was 3. The job exits 3 after a successful publish
+  with a skip reason. The notice says SKIP, not FAIL. The reason is the Go
+  guard stop: monthly used 100 percent.
+  The day record is `reports/daily/2026-12-10.json`. The timer labels its day
+  with the previous date. The day 2 run rewrote the file that day 1 wrote.
+  The file mtime is 2026-12-11 01:01.
+  Both days show one new evidence revision: 11 on 2026-12-10 and 12 on
+  2026-12-11. Both show a skip reason from the Go guard.
+  Before day 2 the tree was clean at HEAD `313e5e2`. After the run the seven
+  docs files were dirty. Their content equaled the published copy; a `cmp`
+  check against `30e03fc` passed. Local main was ahead of `origin/main`, so
+  the job could not advance it. The merge `33b99e5` brought `origin/main`
+  into main without a rebase, with a path-limited stash, and with no hand
+  commit of the docs files. That merge made the tree clean again. This repeats
+  after every published day until main is pushed. The fast-forward of local
+  main needs main to be an ancestor of `origin/main`.
+  The Go month stays frozen until 2026-12-18 (20:16 ICT). No Go batch ran on
+  either day.
+  Evidence: day 1 2026-12-10 (revision 11, `7801ba4`); day 2 2026-12-11
+  (revision 12, `30e03fc`).
 - [x] 2.9 `86a1f94` Green: Confirm the committed Red tests at the Green HEAD and
   run the Phase 2 gates through `heavy-run.sh`. Owner role: jr-green.
   Standing-routine exits 0 (29 passed). Watch-catalog exits 0 (23 passed).
