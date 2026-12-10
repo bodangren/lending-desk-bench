@@ -606,9 +606,21 @@ TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.s
   Strict tsc on the new file exits 0. Log:
   `measure/runs/go_catalog_20261203/red-p5-9d6ecb0.log`. The mid-red role gate
   passed (exit 0) while this task was `[~]`.
-- [ ] 5.2 Green: Add `harness/score-go-manifest.py`. Hash the exact source
+- [x] 5.2 Green: Add `harness/score-go-manifest.py`. Hash the exact source
   bytes of each top-level `go` object in `runs/*/artifacts/score.json`. Print
   one sorted path and SHA256 per score file. Owner role: jr-green.
+  `f5bef1c99748ec9f9c6ad57900668f9a875d19ae`
+  Evidence: `BENCH_META=1 npx vitest run tests/meta/score-go-manifest.test.ts --maxWorkers=1`
+  through `heavy-run.sh` exits 0 with 9 passed (9). `python3 -m py_compile`
+  exits 0. Smoke test (read-only, no manifest written):
+  `python3 harness/score-go-manifest.py runs/*/artifacts/score.json | wc -l`
+  prints 537, and `ls runs/*/artifacts/score.json | wc -l` prints 537. The
+  output has 536 hash lines and 1 `INVALID_JSON` line. The one
+  `INVALID_JSON` is
+  `runs/control-sensitivity-b-image-response-21-muft54l5-e0f89a/artifacts/score.json`,
+  a 0-byte file. Task 5.4 must account for this line in
+  `score-go-before.sha256`. Log:
+  `measure/runs/go_catalog_20261203/green-p5-0917487.log`.
 - [ ] 5.3 Verify: Run both gates from the Test commands section through
   `heavy-run.sh`. Save the logs at
   `measure/runs/go_catalog_20261203/gate-logic.log` and
