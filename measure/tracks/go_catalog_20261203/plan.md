@@ -582,12 +582,30 @@ TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.s
 
 ## Phase 5: Verify raw score economics and regrade
 
-- [ ] 5.1 Red: Add
+- [x] 5.1 Red: Add
   `harness/tests/meta/score-go-manifest.test.ts` and fixture
   `harness/tests/meta/fixtures/go-catalog/score-sample.json`. Cover extraction
   of the exact raw top-level `go` object, stable path ordering, and multiple
   score files. Edge cases cover a missing `go` key and invalid JSON. Owner
-  role: mid-red.
+  role: mid-red. `cde70a7`
+  Evidence: the Red command
+  `cd harness && BENCH_META=1 npx vitest run tests/meta/score-go-manifest.test.ts --maxWorkers=1`
+  exits 1 with 8 failed and 1 passed (9). All 8 failures print
+  `python3: can't open file 'harness/score-go-manifest.py'` (exit 2), because
+  the Green script is absent. The guard
+  `fixture precondition: score-sample.json holds a top-level go object for the
+  literal hash` passes with no script. Failing cases:
+  `exact bytes: hashes the literal top-level go object substring`,
+  `exact bytes: pretty and compact variants of the same data hash differently`,
+  `top level only: a nested usage.go or gate.go key and a quoted "go": { never win`,
+  `top level only: braces inside strings inside go stay inside the object`,
+  `order: lines sort by path in byte order for any argument order`,
+  `one line per input: MISSING_GO and INVALID_JSON for a missing key, invalid JSON, and an empty file`,
+  `line format: every line is a path and a hash or a sentinel`, and
+  `multiple score files: one sorted line per input across two directories in one call`.
+  Strict tsc on the new file exits 0. Log:
+  `measure/runs/go_catalog_20261203/red-p5-9d6ecb0.log`. The mid-red role gate
+  passed (exit 0) while this task was `[~]`.
 - [ ] 5.2 Green: Add `harness/score-go-manifest.py`. Hash the exact source
   bytes of each top-level `go` object in `runs/*/artifacts/score.json`. Print
   one sorted path and SHA256 per score file. Owner role: jr-green.

@@ -1,0 +1,226 @@
+Phase 5 Red (task 5.1) for go_catalog_20261203.
+phase_base_sha: 9d6ecb01d99306ef6a3e12ab804899535141af0c
+role_base_sha: 9d6ecb01d99306ef6a3e12ab804899535141af0c
+head_at_start: 9d6ecb01d99306ef6a3e12ab804899535141af0c
+red_commit: cde70a7fb7ed27ad0cde0623aa163c53cfba43b0
+new_files: harness/tests/meta/score-go-manifest.test.ts, harness/tests/meta/fixtures/go-catalog/score-sample.json
+RED_TEST_COMMAND: TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && BENCH_META=1 npx vitest run tests/meta/score-go-manifest.test.ts --maxWorkers=1"
+Expected at HEAD: harness/score-go-manifest.py does not exist; every script case fails with python3: can't open file. The fixture guard needs no script and passes.
+--- vitest output ---
+
+ RUN  v5.1.2 /home/daniebo/Desktop/lending-desk-bench/harness
+
+ ❯ tests/meta/score-go-manifest.test.ts (9 tests | 8 failed) 112ms
+   ❯ score-go-manifest (9)
+     ✓ fixture precondition: score-sample.json holds a top-level go object for the literal hash 2ms
+     × exact bytes: hashes the literal top-level go object substring 17ms
+     × exact bytes: pretty and compact variants of the same data hash differently 13ms
+     × top level only: a nested usage.go or gate.go key and a quoted "go": { never win 14ms
+     × top level only: braces inside strings inside go stay inside the object 13ms
+     × order: lines sort by path in byte order for any argument order 13ms
+     × one line per input: MISSING_GO and INVALID_JSON for a missing key, invalid JSON, and an empty file 12ms
+     × line format: every line is a path and a hash or a sentinel 12ms
+     × multiple score files: one sorted line per input across two directories in one call 12ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 8 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/meta/score-go-manifest.test.ts > score-go-manifest > exact bytes: hashes the literal top-level go object substring
+AssertionError: python3: can't open file '/home/daniebo/Desktop/lending-desk-bench/harness/score-go-manifest.py': [Errno 2] No such file or directory
+: expected 2 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 2
+
+ ❯ tests/meta/score-go-manifest.test.ts:180:42
+    178|
+    179|     const result = runManifest([input.path]);
+    180|     expect(result.status, result.stderr).toBe(0);
+       |                                          ^
+    181|     expect(result.lines).toEqual([`${FIXTURE_PATH} ${FIXTURE_GO_SHA256…
+    182|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/8]⎯
+
+ FAIL  tests/meta/score-go-manifest.test.ts > score-go-manifest > exact bytes: pretty and compact variants of the same data hash differently
+AssertionError: python3: can't open file '/home/daniebo/Desktop/lending-desk-bench/harness/score-go-manifest.py': [Errno 2] No such file or directory
+: expected 2 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 2
+
+ ❯ tests/meta/score-go-manifest.test.ts:198:44
+    196|       const inputs = [pretty, compact];
+    197|       const result = runManifest([compact.path, pretty.path]);
+    198|       expect(result.status, result.stderr).toBe(0);
+       |                                            ^
+    199|       expect(result.lines).toEqual(expectedLines(inputs));
+    200|       expect(result.lines).toContain(`${pretty.path} ${sha256(prettySp…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/8]⎯
+
+ FAIL  tests/meta/score-go-manifest.test.ts > score-go-manifest > top level only: a nested usage.go or gate.go key and a quoted "go": { never win
+AssertionError: python3: can't open file '/home/daniebo/Desktop/lending-desk-bench/harness/score-go-manifest.py': [Errno 2] No such file or directory
+: expected 2 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 2
+
+ ❯ tests/meta/score-go-manifest.test.ts:229:44
+    227|       const input = writeFixture(dir, "score-nested.json", text);
+    228|       const result = runManifest([input.path]);
+    229|       expect(result.status, result.stderr).toBe(0);
+       |                                            ^
+    230|       expect(result.lines).toEqual([`${input.path} ${sha256(span)}`]);
+    231|       expect(result.lines).not.toContain(`${input.path} ${sha256("{ \"…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/8]⎯
+
+ FAIL  tests/meta/score-go-manifest.test.ts > score-go-manifest > top level only: braces inside strings inside go stay inside the object
+AssertionError: python3: can't open file '/home/daniebo/Desktop/lending-desk-bench/harness/score-go-manifest.py': [Errno 2] No such file or directory
+: expected 2 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 2
+
+ ❯ tests/meta/score-go-manifest.test.ts:256:44
+    254|       const input = writeFixture(dir, "score-braces.json", text);
+    255|       const result = runManifest([input.path]);
+    256|       expect(result.status, result.stderr).toBe(0);
+       |                                            ^
+    257|       expect(result.lines).toEqual([`${input.path} ${sha256(span)}`]);
+    258|     } finally {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/8]⎯
+
+ FAIL  tests/meta/score-go-manifest.test.ts > score-go-manifest > order: lines sort by path in byte order for any argument order
+AssertionError: python3: can't open file '/home/daniebo/Desktop/lending-desk-bench/harness/score-go-manifest.py': [Errno 2] No such file or directory
+: expected 2 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 2
+
+ ❯ tests/meta/score-go-manifest.test.ts:280:44
+    278|
+    279|       const sorted = runManifest(expectedOrder);
+    280|       expect(sorted.status, sorted.stderr).toBe(0);
+       |                                            ^
+    281|       expect(sorted.lines).toEqual(expected);
+    282|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/8]⎯
+
+ FAIL  tests/meta/score-go-manifest.test.ts > score-go-manifest > one line per input: MISSING_GO and INVALID_JSON for a missing key, invalid JSON, and an empty file
+AssertionError: python3: can't open file '/home/daniebo/Desktop/lending-desk-bench/harness/score-go-manifest.py': [Errno 2] No such file or directory
+: expected 2 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 2
+
+ ❯ tests/meta/score-go-manifest.test.ts:302:44
+    300|       ];
+    301|       const result = runManifest([inputs[3].path, inputs[1].path, inpu…
+    302|       expect(result.status, result.stderr).toBe(0);
+       |                                            ^
+    303|       expect(result.lines).toHaveLength(inputs.length);
+    304|       expect(result.lines).toEqual(expectedLines(inputs));
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/8]⎯
+
+ FAIL  tests/meta/score-go-manifest.test.ts > score-go-manifest > line format: every line is a path and a hash or a sentinel
+AssertionError: python3: can't open file '/home/daniebo/Desktop/lending-desk-bench/harness/score-go-manifest.py': [Errno 2] No such file or directory
+: expected 2 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 2
+
+ ❯ tests/meta/score-go-manifest.test.ts:323:44
+    321|       ];
+    322|       const result = runManifest(inputs.map((input) => input.path));
+    323|       expect(result.status, result.stderr).toBe(0);
+       |                                            ^
+    324|       expect(result.lines).toHaveLength(inputs.length);
+    325|       for (const line of result.lines) {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/8]⎯
+
+ FAIL  tests/meta/score-go-manifest.test.ts > score-go-manifest > multiple score files: one sorted line per input across two directories in one call
+AssertionError: python3: can't open file '/home/daniebo/Desktop/lending-desk-bench/harness/score-go-manifest.py': [Errno 2] No such file or directory
+: expected 2 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 2
+
+ ❯ tests/meta/score-go-manifest.test.ts:344:44
+    342|       const shuffled = [inputs[1].path, inputs[2].path, inputs[0].path…
+    343|       const result = runManifest(shuffled);
+    344|       expect(result.status, result.stderr).toBe(0);
+       |                                            ^
+    345|       expect(result.lines).toHaveLength(inputs.length);
+    346|       expect(result.lines).toEqual(expectedLines(inputs));
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/8]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  8 failed | 1 passed (9)
+   Start at  02:32:36
+   Duration  248ms (tests 73%, transform 17%, import 8%, worker 2%)
+
+JSON report written to /home/daniebo/Desktop/lending-desk-bench/harness/results.json
+--- end vitest output ---
+Strict type check: cd harness && npx tsc --noEmit --strict --target es2022 --module esnext --moduleResolution bundler --skipLibCheck --types node tests/meta/score-go-manifest.test.ts
+TSC_EXIT=0
+Red interpretation:
+Exit 1 with 8 failed and 1 passed (9). All 8 failures print the missing-script error for harness/score-go-manifest.py, so each fails for the intended reason and not from a typo in the expectations.
+Passing guard at HEAD: "fixture precondition: score-sample.json holds a top-level go object for the literal hash" needs no script. It pins the fixture's top-level go object and the literal SHA256 818da70fd3c45afd0a9441e38ff06178f7b846242a74d501b9bc3ef48da59762.
+Failing cases (all from the absent script):
+1. exact bytes: hashes the literal top-level go object substring
+2. exact bytes: pretty and compact variants of the same data hash differently
+3. top level only: a nested usage.go or gate.go key and a quoted "go": { never win
+4. top level only: braces inside strings inside go stay inside the object
+5. order: lines sort by path in byte order for any argument order
+6. one line per input: MISSING_GO and INVALID_JSON for a missing key, invalid JSON, and an empty file
+7. line format: every line is a path and a hash or a sentinel
+8. multiple score files: one sorted line per input across two directories in one call
+Each case asserts an exact line or hash, never only an exit code. The inputs run offline under the os tmpdir. The order case chooses B-upper.json, _under.json, and a-lower.json so a byte sort and a locale sort disagree.
+Role gate (measure_interphase_checks.py role-gate, mid-red, Phase 5, baseline 9d6ecb0) with task 5.1 at [~]:
+INFO: no heavy-run wrapper found; running gate commands directly
+PASS: mid-red gate passed
+GATE_EXIT=0
+MEASURE_AGENT_RESULT
+role: mid-red
+status: complete
+track: go_catalog_20261203
+phase: Phase 5: Verify raw score economics and regrade
+baseline_sha: 9d6ecb01d99306ef6a3e12ab804899535141af0c
+commits: cde70a7fb7ed27ad0cde0623aa163c53cfba43b0
+tests_run: TMPDIR=/tmp/pg-green heavy-run.sh -c "cd harness && set -o pipefail && BENCH_META=1 npx vitest run tests/meta/score-go-manifest.test.ts --maxWorkers=1" exits 1 with 8 failed and 1 passed (9); every failure is the missing harness/score-go-manifest.py (python3: can't open file, exit 2); the fixture guard passes with no script; strict tsc on the new file exits 0
+files_changed: harness/tests/meta/score-go-manifest.test.ts, harness/tests/meta/fixtures/go-catalog/score-sample.json, measure/tracks/go_catalog_20261203/plan.md, measure/runs/go_catalog_20261203/red-p5-9d6ecb0.log
+plan_updates: task 5.1 is [x] with `cde70a7` and the Red evidence (failing case names, exit 1, this log); the mid-red role gate passed while 5.1 was [~]
+known_failures: harness/score-go-manifest.py is absent at HEAD, so every case that spawns it fails with python3: can't open file (exit 2); no case fails on an expected value
+handoff: Green 5.2 writes harness/score-go-manifest.py only. The contract: one line per input, "<path> <sha256 of the exact top-level go object source bytes>"; MISSING_GO for a missing top-level go key; INVALID_JSON for invalid JSON and an empty file; byte-order path sort; exit 0; line count equals input count; line format ^(\S+) ([0-9a-f]{64}|MISSING_GO|INVALID_JSON)$
+END_MEASURE_AGENT_RESULT
