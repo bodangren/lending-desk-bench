@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-06T11:19:34",
+  "generated_at": "2026-12-10T09:29:56",
   "executor": {
     "series": "opencode",
     "name": "opencode",
@@ -190,7 +190,7 @@
             "trusted": true,
             "publishable": true,
             "rankable": true,
-            "under_load": true
+            "under_load": false
           }
         },
         {
@@ -367,7 +367,7 @@
             "trusted": true,
             "publishable": true,
             "rankable": true,
-            "under_load": true
+            "under_load": false
           }
         },
         {
@@ -544,7 +544,7 @@
             "trusted": true,
             "publishable": true,
             "rankable": true,
-            "under_load": true
+            "under_load": false
           }
         },
         {
@@ -721,7 +721,7 @@
             "trusted": true,
             "publishable": true,
             "rankable": true,
-            "under_load": true
+            "under_load": false
           }
         },
         {
@@ -898,7 +898,7 @@
             "trusted": true,
             "publishable": true,
             "rankable": true,
-            "under_load": true
+            "under_load": false
           }
         },
         {
@@ -1075,7 +1075,7 @@
             "trusted": true,
             "publishable": true,
             "rankable": true,
-            "under_load": true
+            "under_load": false
           }
         },
         {
@@ -1252,7 +1252,7 @@
             "trusted": true,
             "publishable": true,
             "rankable": true,
-            "under_load": true
+            "under_load": false
           }
         },
         {
@@ -1429,7 +1429,7 @@
             "trusted": true,
             "publishable": true,
             "rankable": true,
-            "under_load": true
+            "under_load": false
           }
         },
         {
@@ -1606,7 +1606,7 @@
             "trusted": true,
             "publishable": true,
             "rankable": true,
-            "under_load": true
+            "under_load": false
           }
         },
         {
@@ -1783,7 +1783,7 @@
             "trusted": true,
             "publishable": true,
             "rankable": true,
-            "under_load": true
+            "under_load": false
           }
         },
         {
@@ -1960,7 +1960,7 @@
             "trusted": true,
             "publishable": true,
             "rankable": true,
-            "under_load": true
+            "under_load": false
           }
         },
         {
@@ -2137,7 +2137,7 @@
             "trusted": true,
             "publishable": true,
             "rankable": true,
-            "under_load": true
+            "under_load": false
           }
         },
         {
@@ -2314,7 +2314,7 @@
             "trusted": true,
             "publishable": true,
             "rankable": true,
-            "under_load": true
+            "under_load": false
           }
         },
         {
@@ -2491,7 +2491,7 @@
             "trusted": true,
             "publishable": true,
             "rankable": true,
-            "under_load": true
+            "under_load": false
           }
         },
         {
@@ -2668,7 +2668,7 @@
             "trusted": true,
             "publishable": true,
             "rankable": true,
-            "under_load": true
+            "under_load": false
           }
         },
         {
@@ -2845,7 +2845,7 @@
             "trusted": true,
             "publishable": true,
             "rankable": true,
-            "under_load": true
+            "under_load": false
           }
         },
         {
@@ -3024,7 +3024,7 @@
             "trusted": true,
             "publishable": true,
             "rankable": true,
-            "under_load": true
+            "under_load": false
           }
         },
         {
@@ -3205,7 +3205,7 @@
             "trusted": true,
             "publishable": true,
             "rankable": true,
-            "under_load": true
+            "under_load": false
           }
         }
       ]
@@ -3292,7 +3292,7 @@
             "trusted": true,
             "publishable": true,
             "rankable": true,
-            "under_load": true
+            "under_load": false
           }
         },
         {
@@ -3369,7 +3369,7 @@
             "trusted": true,
             "publishable": true,
             "rankable": true,
-            "under_load": true
+            "under_load": false
           }
         },
         {
@@ -3446,7 +3446,7 @@
             "trusted": true,
             "publishable": true,
             "rankable": true,
-            "under_load": true
+            "under_load": false
           }
         },
         {
@@ -3523,7 +3523,7 @@
             "trusted": true,
             "publishable": true,
             "rankable": true,
-            "under_load": true
+            "under_load": false
           }
         },
         {
@@ -3602,7 +3602,7 @@
             "trusted": true,
             "publishable": true,
             "rankable": true,
-            "under_load": true
+            "under_load": false
           }
         },
         {
@@ -3679,7 +3679,7 @@
             "trusted": true,
             "publishable": true,
             "rankable": true,
-            "under_load": true
+            "under_load": false
           }
         },
         {
@@ -3758,7 +3758,7 @@
             "trusted": true,
             "publishable": true,
             "rankable": true,
-            "under_load": true
+            "under_load": false
           }
         },
         {
@@ -3835,7 +3835,7 @@
             "trusted": true,
             "publishable": true,
             "rankable": true,
-            "under_load": true
+            "under_load": false
           }
         },
         {
@@ -3912,7 +3912,7 @@
             "trusted": true,
             "publishable": true,
             "rankable": true,
-            "under_load": true
+            "under_load": false
           }
         },
         {
@@ -3989,7 +3989,7 @@
             "trusted": true,
             "publishable": true,
             "rankable": true,
-            "under_load": true
+            "under_load": false
           }
         },
         {
@@ -4066,7 +4066,7 @@
             "trusted": true,
             "publishable": true,
             "rankable": true,
-            "under_load": true
+            "under_load": false
           }
         },
         {
@@ -4143,7 +4143,7 @@
             "trusted": true,
             "publishable": true,
             "rankable": true,
-            "under_load": true
+            "under_load": false
           }
         },
         {
@@ -4220,7 +4220,7 @@
             "trusted": true,
             "publishable": true,
             "rankable": true,
-            "under_load": true
+            "under_load": false
           }
         },
         {
@@ -4297,7 +4297,7 @@
             "trusted": true,
             "publishable": true,
             "rankable": true,
-            "under_load": true
+            "under_load": false
           }
         },
         {
@@ -4374,7 +4374,7 @@
             "trusted": true,
             "publishable": true,
             "rankable": true,
-            "under_load": true
+            "under_load": false
           }
         },
         {
@@ -4451,7 +4451,7 @@
             "trusted": true,
             "publishable": true,
             "rankable": true,
-            "under_load": true
+            "under_load": false
           }
         },
         {
@@ -4528,7 +4528,7 @@
             "trusted": true,
             "publishable": true,
             "rankable": true,
-            "under_load": true
+            "under_load": false
           }
         },
         {
@@ -4605,7 +4605,7 @@
             "trusted": true,
             "publishable": true,
             "rankable": true,
-            "under_load": true
+            "under_load": false
           }
         },
         {
@@ -4682,7 +4682,7 @@
             "trusted": true,
             "publishable": true,
             "rankable": true,
-            "under_load": true
+            "under_load": false
           }
         },
         {
@@ -4759,7 +4759,7 @@
             "trusted": true,
             "publishable": true,
             "rankable": true,
-            "under_load": true
+            "under_load": false
           }
         },
         {
@@ -5157,7 +5157,7 @@
             "trusted": true,
             "publishable": true,
             "rankable": true,
-            "under_load": true
+            "under_load": false
           }
         },
         {
@@ -5234,7 +5234,7 @@
             "trusted": true,
             "publishable": true,
             "rankable": true,
-            "under_load": true
+            "under_load": false
           }
         },
         {
@@ -5311,7 +5311,7 @@
             "trusted": true,
             "publishable": true,
             "rankable": true,
-            "under_load": true
+            "under_load": false
           }
         },
         {
@@ -5388,7 +5388,7 @@
             "trusted": true,
             "publishable": true,
             "rankable": true,
-            "under_load": true
+            "under_load": false
           }
         },
         {
@@ -5465,7 +5465,7 @@
             "trusted": true,
             "publishable": true,
             "rankable": true,
-            "under_load": true
+            "under_load": false
           }
         },
         {
@@ -5542,7 +5542,7 @@
             "trusted": true,
             "publishable": true,
             "rankable": true,
-            "under_load": true
+            "under_load": false
           }
         },
         {
@@ -5619,7 +5619,7 @@
             "trusted": true,
             "publishable": true,
             "rankable": true,
-            "under_load": true
+            "under_load": false
           }
         },
         {
@@ -5696,7 +5696,7 @@
             "trusted": true,
             "publishable": true,
             "rankable": true,
-            "under_load": true
+            "under_load": false
           }
         },
         {
@@ -5773,7 +5773,7 @@
             "trusted": true,
             "publishable": true,
             "rankable": true,
-            "under_load": true
+            "under_load": false
           }
         },
         {
@@ -5850,7 +5850,7 @@
             "trusted": true,
             "publishable": true,
             "rankable": true,
-            "under_load": true
+            "under_load": false
           }
         },
         {
@@ -5927,7 +5927,7 @@
             "trusted": true,
             "publishable": true,
             "rankable": true,
-            "under_load": true
+            "under_load": false
           }
         },
         {
@@ -6004,7 +6004,7 @@
             "trusted": true,
             "publishable": true,
             "rankable": true,
-            "under_load": true
+            "under_load": false
           }
         },
         {
@@ -6081,7 +6081,7 @@
             "trusted": true,
             "publishable": true,
             "rankable": true,
-            "under_load": true
+            "under_load": false
           }
         },
         {
@@ -6158,7 +6158,7 @@
             "trusted": true,
             "publishable": true,
             "rankable": true,
-            "under_load": true
+            "under_load": false
           }
         },
         {
@@ -6235,7 +6235,7 @@
             "trusted": true,
             "publishable": true,
             "rankable": true,
-            "under_load": true
+            "under_load": false
           }
         },
         {
@@ -6312,7 +6312,7 @@
             "trusted": true,
             "publishable": true,
             "rankable": true,
-            "under_load": true
+            "under_load": false
           }
         },
         {
@@ -6389,7 +6389,7 @@
             "trusted": true,
             "publishable": true,
             "rankable": true,
-            "under_load": true
+            "under_load": false
           }
         }
       ]
@@ -6469,7 +6469,7 @@
             "trusted": true,
             "publishable": true,
             "rankable": true,
-            "under_load": true
+            "under_load": false
           }
         },
         {
@@ -6539,7 +6539,7 @@
             "trusted": true,
             "publishable": true,
             "rankable": true,
-            "under_load": true
+            "under_load": false
           }
         },
         {
@@ -6609,7 +6609,7 @@
             "trusted": true,
             "publishable": true,
             "rankable": true,
-            "under_load": true
+            "under_load": false
           }
         },
         {
@@ -6679,7 +6679,7 @@
             "trusted": true,
             "publishable": true,
             "rankable": true,
-            "under_load": true
+            "under_load": false
           }
         },
         {
@@ -6749,7 +6749,7 @@
             "trusted": true,
             "publishable": true,
             "rankable": true,
-            "under_load": true
+            "under_load": false
           }
         },
         {
@@ -6819,7 +6819,7 @@
             "trusted": true,
             "publishable": true,
             "rankable": true,
-            "under_load": true
+            "under_load": false
           }
         }
       ]

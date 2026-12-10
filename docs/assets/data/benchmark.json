@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-06T11:19:34",
+  "generated_at": "2026-12-10T09:29:56",
   "benchmark": {
     "name": "Lending Desk Bench",
     "tagline": "Table shows model scores",
@@ -602,7 +602,7 @@
         "trusted": true,
         "publishable": true,
         "rankable": true,
-        "under_load": true
+        "under_load": false
       },
       "fixture_revision": 2,
       "adherence": {
@@ -971,7 +971,7 @@
           "trusted": true,
           "publishable": true,
           "rankable": true,
-          "under_load": true
+          "under_load": false
         },
         "fixture_revision": 2,
         "adherence": {
@@ -1341,7 +1341,7 @@
           "trusted": true,
           "publishable": true,
           "rankable": true,
-          "under_load": true
+          "under_load": false
         },
         "fixture_revision": 2,
         "adherence": {
@@ -1737,7 +1737,7 @@
         "trusted": true,
         "publishable": true,
         "rankable": true,
-        "under_load": true
+        "under_load": false
       },
       "fixture_revision": 2,
       "adherence": {
@@ -2106,7 +2106,7 @@
           "trusted": true,
           "publishable": true,
           "rankable": true,
-          "under_load": true
+          "under_load": false
         },
         "fixture_revision": 2,
         "adherence": {
@@ -2475,7 +2475,7 @@
           "trusted": true,
           "publishable": true,
           "rankable": true,
-          "under_load": true
+          "under_load": false
         },
         "fixture_revision": 2,
         "adherence": {
@@ -2871,7 +2871,7 @@
         "trusted": true,
         "publishable": true,
         "rankable": true,
-        "under_load": true
+        "under_load": false
       },
       "fixture_revision": 2,
       "adherence": {
@@ -3240,7 +3240,7 @@
           "trusted": true,
           "publishable": true,
           "rankable": true,
-          "under_load": true
+          "under_load": false
         },
         "fixture_revision": 2,
         "adherence": {
@@ -3608,7 +3608,7 @@
           "trusted": true,
           "publishable": true,
           "rankable": true,
-          "under_load": true
+          "under_load": false
         },
         "fixture_revision": 2,
         "adherence": {
@@ -4004,7 +4004,7 @@
         "trusted": true,
         "publishable": true,
         "rankable": true,
-        "under_load": true
+        "under_load": false
       },
       "fixture_revision": 2,
       "adherence": {
@@ -4369,7 +4369,7 @@
           "trusted": true,
           "publishable": true,
           "rankable": true,
-          "under_load": true
+          "under_load": false
         },
         "fixture_revision": 2,
         "adherence": {
@@ -4734,7 +4734,7 @@
           "trusted": true,
           "publishable": true,
           "rankable": true,
-          "under_load": true
+          "under_load": false
         },
         "fixture_revision": 2,
         "adherence": {
@@ -5126,7 +5126,7 @@
         "trusted": true,
         "publishable": true,
         "rankable": true,
-        "under_load": true
+        "under_load": false
       },
       "fixture_revision": 2,
       "adherence": {
@@ -5495,7 +5495,7 @@
           "trusted": true,
           "publishable": true,
           "rankable": true,
-          "under_load": true
+          "under_load": false
         },
         "fixture_revision": 2,
         "adherence": {
@@ -5864,7 +5864,7 @@
           "trusted": true,
           "publishable": true,
           "rankable": true,
-          "under_load": true
+          "under_load": false
         },
         "fixture_revision": 2,
         "adherence": {
@@ -6261,7 +6261,7 @@
         "trusted": true,
         "publishable": true,
         "rankable": true,
-        "under_load": true
+        "under_load": false
       },
       "fixture_revision": 2,
       "adherence": {
@@ -6631,7 +6631,7 @@
           "trusted": true,
           "publishable": true,
           "rankable": true,
-          "under_load": true
+          "under_load": false
         },
         "fixture_revision": 2,
         "adherence": {
@@ -6999,7 +6999,7 @@
           "trusted": true,
           "publishable": true,
           "rankable": true,
-          "under_load": true
+          "under_load": false
         },
         "fixture_revision": 2,
         "adherence": {
@@ -7395,7 +7395,7 @@
         "trusted": true,
         "publishable": true,
         "rankable": true,
-        "under_load": true
+        "under_load": false
       },
       "fixture_revision": 2,
       "adherence": {
@@ -7760,7 +7760,7 @@
           "trusted": true,
           "publishable": true,
           "rankable": true,
-          "under_load": true
+          "under_load": false
         },
         "fixture_revision": 2,
         "adherence": {
@@ -8126,7 +8126,7 @@
           "trusted": true,
           "publishable": true,
           "rankable": true,
-          "under_load": true
+          "under_load": false
         },
         "fixture_revision": 2,
         "adherence": {
@@ -8519,7 +8519,7 @@
         "trusted": true,
         "publishable": true,
         "rankable": true,
-        "under_load": true
+        "under_load": false
       },
       "fixture_revision": 2,
       "adherence": {
@@ -8889,7 +8889,7 @@
           "trusted": true,
           "publishable": true,
           "rankable": true,
-          "under_load": true
+          "under_load": false
         },
         "fixture_revision": 2,
         "adherence": {
@@ -9258,7 +9258,7 @@
           "trusted": true,
           "publishable": true,
           "rankable": true,
-          "under_load": true
+          "under_load": false
         },
         "fixture_revision": 2,
         "adherence": {
@@ -9655,7 +9655,7 @@
         "trusted": true,
         "publishable": true,
         "rankable": true,
-        "under_load": true
+        "under_load": false
       },
       "fixture_revision": 2,
       "adherence": {
@@ -10025,7 +10025,7 @@
           "trusted": true,
           "publishable": true,
           "rankable": true,
-          "under_load": true
+          "under_load": false
         },
         "fixture_revision": 2,
         "adherence": {
@@ -10395,7 +10395,7 @@
           "trusted": true,
           "publishable": true,
           "rankable": true,
-          "under_load": true
+          "under_load": false
         },
         "fixture_revision": 2,
         "adherence": {
@@ -10791,7 +10791,7 @@
         "trusted": true,
         "publishable": true,
         "rankable": true,
-        "under_load": true
+        "under_load": false
       },
       "fixture_revision": 2,
       "adherence": {
@@ -11158,7 +11158,7 @@
           "trusted": true,
           "publishable": true,
           "rankable": true,
-          "under_load": true
+          "under_load": false
         },
         "fixture_revision": 2,
         "adherence": {
@@ -11525,7 +11525,7 @@
           "trusted": true,
           "publishable": true,
           "rankable": true,
-          "under_load": true
+          "under_load": false
         },
         "fixture_revision": 2,
         "adherence": {
@@ -11917,7 +11917,7 @@
         "trusted": true,
         "publishable": true,
         "rankable": true,
-        "under_load": true
+        "under_load": false
       },
       "fixture_revision": 2,
       "adherence": {
@@ -12288,7 +12288,7 @@
           "trusted": true,
           "publishable": true,
           "rankable": true,
-          "under_load": true
+          "under_load": false
         },
         "fixture_revision": 2,
         "adherence": {
@@ -12659,7 +12659,7 @@
           "trusted": true,
           "publishable": true,
           "rankable": true,
-          "under_load": true
+          "under_load": false
         },
         "fixture_revision": 2,
         "adherence": {
@@ -13058,7 +13058,7 @@
         "trusted": true,
         "publishable": true,
         "rankable": true,
-        "under_load": true
+        "under_load": false
       },
       "fixture_revision": 2,
       "adherence": {
@@ -13426,7 +13426,7 @@
           "trusted": true,
           "publishable": true,
           "rankable": true,
-          "under_load": true
+          "under_load": false
         },
         "fixture_revision": 2,
         "adherence": {
@@ -13794,7 +13794,7 @@
           "trusted": true,
           "publishable": true,
           "rankable": true,
-          "under_load": true
+          "under_load": false
         },
         "fixture_revision": 2,
         "adherence": {
