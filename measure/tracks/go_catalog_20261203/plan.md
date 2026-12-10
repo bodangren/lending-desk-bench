@@ -582,7 +582,7 @@ TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.s
 
 ## Phase 5: Verify raw score economics and regrade
 
-- [x] 5.1 Red: Add
+- [x] 5.1 `cde70a7` Red: Add
   `harness/tests/meta/score-go-manifest.test.ts` and fixture
   `harness/tests/meta/fixtures/go-catalog/score-sample.json`. Cover extraction
   of the exact raw top-level `go` object, stable path ordering, and multiple
@@ -606,7 +606,7 @@ TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.s
   Strict tsc on the new file exits 0. Log:
   `measure/runs/go_catalog_20261203/red-p5-9d6ecb0.log`. The mid-red role gate
   passed (exit 0) while this task was `[~]`.
-- [x] 5.2 Green: Add `harness/score-go-manifest.py`. Hash the exact source
+- [x] 5.2 `f5bef1c` Green: Add `harness/score-go-manifest.py`. Hash the exact source
   bytes of each top-level `go` object in `runs/*/artifacts/score.json`. Print
   one sorted path and SHA256 per score file. Owner role: jr-green.
   `f5bef1c99748ec9f9c6ad57900668f9a875d19ae`
@@ -621,10 +621,16 @@ TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.s
   a 0-byte file. Task 5.4 must account for this line in
   `score-go-before.sha256`. Log:
   `measure/runs/go_catalog_20261203/green-p5-0917487.log`.
-- [ ] 5.3 Verify: Run both gates from the Test commands section through
+- [x] 5.3 `95d77df` Verify: Run both gates from the Test commands section through
   `heavy-run.sh`. Save the logs at
   `measure/runs/go_catalog_20261203/gate-logic.log` and
   `measure/runs/go_catalog_20261203/gate-change.log`. Owner role: jr-green.
+  Evidence: GATE_LOGIC exits 0 with `Test Files  65 passed (65)` and
+  `Tests  1521 passed (1521)`; log
+  `measure/runs/go_catalog_20261203/gate-logic.log`. GATE_CHANGE exits 0 with
+  `Test Files  65 passed (65)` and `Tests  1521 passed (1521)`; log
+  `measure/runs/go_catalog_20261203/gate-change.log`. Both logs hold no `FAIL`
+  line. GATE_PARSE passes on both logs. No test fails.
 - [ ] 5.4 After the final runner-input change, stop the timer with
   `systemctl --user stop lending-desk-daily.timer`. Check
   `systemctl --user is-active lending-desk-daily.service`.
