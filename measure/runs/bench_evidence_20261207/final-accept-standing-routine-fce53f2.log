@@ -1,0 +1,20 @@
+# Final acceptance — standing-routine gate (task 3.2), audited HEAD fce53f275c57c3672573e7b0617080aa31be27fc
+
+Command (test-strategy.md section 3.1, one file, through heavy-run.sh):
+TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && BENCH_META=1 npx vitest run tests/meta/standing-routine.test.ts --maxWorkers=1"
+
+Result (excerpt of the tool result):
+  Test Files  1 passed (1)
+       Tests  111 passed (111)
+     Duration  181.80s
+  === Total: 111 checks (PASS=111, FAIL=0) ===
+  SR-6 cron-daily header invoker  PASS
+  SR-7 README Daily model schedule invoker  PASS
+  SR-8 README Public results site method section  PASS
+  SR-F-watch, SR-F-export, SR-F-order, SR-F-allow  PASS
+  R-SK-1 to R-SK-10, ADV-SK-1 to ADV-SK-8  PASS
+  R-DT-5, R-DT-5b, R-DT-6, ADV-DT-11 to ADV-DT-28  PASS
+
+Exit code: 0 (Test Files 1 passed, no failed test).
+AC-3 is proved here: the daily job header (SR-6), the README schedule link (SR-7)
+and the README method section (SR-8) follow harness/standing-routine.md.

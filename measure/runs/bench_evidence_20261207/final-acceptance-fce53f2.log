@@ -1,0 +1,68 @@
+# Final acceptance — bench_evidence_20261207 (task 3.2)
+
+Audited HEAD: fce53f275c57c3672573e7b0617080aa31be27fc (current HEAD, immutable for this gate).
+Track base: bd04415ac703463fd25b2137f4bac923137c8616.
+Result: PASS. No blocking finding. Four record nits (F1 to F4 in the JSON).
+Audit JSON: measure/runs/bench_evidence_20261207/final-acceptance-fce53f2.json.
+
+## Coverage of later commits
+The latest phase result is a9afd6c (Phase 2d/2e). `git diff --name-only a9afd6c HEAD` lists 20 paths:
+the seven docs publish files, the eight acceptance/run logs, the p2e acceptance JSON and log,
+measure/tech-debt.md, the design note and plan.md. The only track paths are those Measure records,
+the Phase 3 design note (task 3.1, checked here as AC-5), measure/tech-debt.md and the routine's own
+published data. `git diff --stat a9afd6c HEAD -- harness tests README.md measure/tracks/bench_evidence_20261207/spec.md measure/tracks/bench_evidence_20261207/test-strategy.md`
+is empty, so no product, test, spec or strategy path changed after the latest phase acceptance.
+This audit is bound to current HEAD and checks all of those paths directly. See F3.
+
+## Plan state
+102 [x] tasks, each with a commit SHA. Open: 3.2 (this), 3.3 (closeout, next), and the deliberate waits
+1.32 and 3.4 ([b], deferred:orchestrator, Go reset 2026-12-18 and Part C date 2026-12-20).
+
+## Phase acceptance
+- Phase 1 (Part A): phase-acceptance-c6fda31.json, status pass, baseline 3cbbe5a, audited c6fda31.
+- Phase 2/2b/2c (Part B): phase-acceptance-77ba5f4.json, status pass, baseline f526b8a, audited 77ba5f4.
+- Phase 2d/2e: phase-acceptance-p2e-a9afd6c.json, status pass, baseline 77ba5f4, audited a9afd6c,
+  log 'PASS: phase-acceptance gate passed'.
+Each baseline is an ancestor of its audited HEAD; each audited HEAD is an ancestor of current HEAD.
+
+## Acceptance criteria and gates
+AC-1: evidence.json at HEAD holds the eight FR-1 keys plus real_work_filter, revision 12, 250 rows,
+75 requests (5 scored, 36 scheduled, 34 skipped), six suites; EV-90 passes.
+AC-2: 29 routed routes (28 keys) x 6 role types: every pair has at least one row; 105 no-evidence rows.
+AC-3: SR-6, SR-7, SR-8 and the SR-F rows pass; PUBLISH_ALLOW holds evidence.json.
+AC-4: revision 11 in 7801ba4 (2026-12-10, bench_commit b583195); revision 12 in 30e03fc
+(2026-12-11, bench_commit 313e5e2); both commits hold the seven allowed docs files; the day record
+reports/daily/2026-12-10.json holds the go-guard reason and watch_events []; both days were frozen Go
+days; the Go month is frozen until 2026-12-18.
+AC-5: the design note exists (61 lines, 449 words) and names 2026-12-20.
+Gates: evidence-file 165 passed (PASS=169, FAIL=0); standing-routine 111 (PASS=111, FAIL=0);
+watch-catalog 23 (PASS=23, FAIL=0); PROJECT_TESTS 299 passed (3 files); G-META-1 and G-META-2
+files=64 tests=1512 failed=0 known_red=3 new_red=0; PROJECT_CHECKS files=28 tests=495 failed=34
+known_red=35 new_red=0; PROJECT_LINT exit 0.
+Local main holds 51 commits that origin/main does not; origin/main's two newest commits are the two
+publish commits 30e03fc and 7801ba4.
+
+## Anti-pattern check
+A5: only PASS=127 claims (plan.md:1468, 1515, 1522), matched by green-p1j-evidence-file.log:513;
+no 'all checks pass' text.
+A6: measure/tracks.md:16 'in progress', no adversarial overstatement.
+A9: no tests/*.sh; no test references an archived measure/tracks path.
+
+## Route deviation (recorded)
+This final-acceptance route is deepseek/deepseek-flash#high (run 10035). This family wrote only tests
+(Red) in Phases 2d and 2e and never product code, so the skill allows it to accept (Daniel,
+2026-12-03). It differs from Review A (minimax-cn-coding-plan) and from phase acceptance
+(claude-agent/sonnet#xhigh; glm for Phase 1).
+
+MEASURE_AGENT_RESULT
+role: final-acceptance
+status: complete
+track: bench_evidence_20261207
+phase: Phase 3: Final acceptance (task 3.2), whole track at fce53f2
+commits: none
+tests_run: heavy-run at fce53f2, one at a time: evidence-file exit 0 (165 passed, PASS=169 FAIL=0); standing-routine exit 0 (111 passed, PASS=111 FAIL=0); watch-catalog exit 0 (23 passed, PASS=23 FAIL=0); PROJECT_TESTS exit 0 (299 passed, 3 files); G-META-1 exit 0 (files=64 tests=1512 failed=0 known_red=3 new_red=0); G-META-2 exit 0 (same); PROJECT_CHECKS exit 0 (files=28 tests=495 failed=34 known_red=35 new_red=0); PROJECT_LINT exit 0
+files_changed: measure/runs/bench_evidence_20261207/final-acceptance-fce53f2.json, measure/runs/bench_evidence_20261207/final-acceptance-fce53f2.log, and the eight final-accept-<gate>-fce53f2.log files
+plan_updates: none; task 3.2 stays for the orchestrator to mark after this result
+known_failures: PROJECT_CHECKS 34 allowed baseline failures (real-work 16; L1-L5; N1/N3/N4/N5/N7/N9; H5-H7; 6.4.2/6.4.11/6.4.14; opencode-host-isolation 1); G-META known_red=3 but all passed this run; new_red=0; no blocking finding open
+handoff: Final acceptance passes at fce53f2; route to measure-closeout for the archive move. Carry the four nits F1 to F4 (plan.md:2025 review-C wording, the 0-byte lint log, the coverage enumeration, and the carried 2d/2e record nits). Keep 1.32 and 3.4 deferred (Go reset 2026-12-18; Part C 2026-12-20). Route deviation: deepseek-flash wrote only Red tests in 2d/2e; it differs from Review A (minimax-cn-coding-plan) and phase acceptance (claude-agent/sonnet#xhigh; glm for Phase 1). Facts changed: none; the gate wrote only measure/runs.
+END_MEASURE_AGENT_RESULT

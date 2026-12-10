@@ -1,0 +1,16 @@
+# Final acceptance — evidence-file gate (task 3.2), audited HEAD fce53f275c57c3672573e7b0617080aa31be27fc
+
+Command (test-strategy.md section 3.1, one file, through heavy-run.sh):
+TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && BENCH_META=1 npx vitest run tests/meta/evidence-file.test.ts --maxWorkers=1"
+
+Result (excerpt of the tool result; the role may not redirect or tee):
+  Test Files  1 passed (1)
+       Tests  165 passed (165)
+     Duration  48.49s
+  === Total: 169 checks (PASS=169, FAIL=0) ===
+  EV-90 the committed evidence file matches the shape table  PASS
+  R-DT-1 to R-DT-4 and ADV-DT-1 to ADV-DT-29  PASS
+
+Exit code: 0 (Test Files 1 passed, no failed test).
+The 169 labeled checks come from multi-check rows (ADV-DT-2, ADV-DT-4, R-DT-4 and others).
+EV-90 is AC-1: the committed docs/assets/data/evidence.json passes the shape table.

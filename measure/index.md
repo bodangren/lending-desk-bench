@@ -42,6 +42,10 @@
 | Implementation Plan (weekly_update_fix) | measure/archive/weekly_update_fix/plan.md |
 | Track metadata (weekly_update_fix) | measure/archive/weekly_update_fix/metadata.json |
 | Closeout manifest (weekly_update_fix) | measure/archive/weekly_update_fix/automation-supervisor-closeout-manifest.json |
+| Specification (bench_evidence_20261207) | measure/archive/bench_evidence_20261207/spec.md |
+| Implementation Plan (bench_evidence_20261207) | measure/archive/bench_evidence_20261207/plan.md |
+| Design note (bench_evidence_20261207) | measure/archive/bench_evidence_20261207/design-note-ratings.md |
+| Track metadata (bench_evidence_20261207) | measure/archive/bench_evidence_20261207/metadata.json |
 | Scoring contract | SCORING.md |
 | Model-visible spec (build) | fixture/measure/tracks/lending_desk/spec.md |
 | Model-visible spec (bugfix) | harness/bugfix/model-visible/track/spec.md |

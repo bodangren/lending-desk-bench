@@ -882,7 +882,7 @@ Escalations:
 
 Phase 1l live export exited 3 at `2d85d8b`. Phase 2c then published revision 10 at `b5c0bba`, so the tests-repeats file is revision 11.
 
-- [b] 1.32 Write FR-18 after revision 6 publishes. Orchestrator
+- [b] 1.32 Write FR-18 after revision 6 publishes (deferred:orchestrator). Orchestrator
   decision 2026-12-08 (default; the PM can reverse it). Scope:
   the PM request of 2026-12-07 23:45 step 3. It asks for two
   more counted repeats of the tests suite. Each model of the
@@ -3072,15 +3072,15 @@ Task 2.8 cannot pass while the defect stays.
   Four nonblocking record nits F1 to F4: a task 1.14 Review C wording claim, a
   0-byte Phase 2e lint log, a later-commit coverage note, and the carried
   Phase 2d/2e record nits. None blocks acceptance.
-- [ ] 3.3 Closeout. Archive the track record and report to the PM tools
+- [x] 3.3 `62d77b9` Closeout. Archive the track record and report to the PM tools
   session with what changed, the commit ids, and the "facts changed" list.
   Closeout may pass with task 3.4 still open: 3.4 waits on a card that does
   not exist yet, so it is deferred work, not unfinished work.
-- [b] 3.4 Part C build (duel ratings in the exporter and the `ratings`
-  entries). It waits for the expected second card with the duel result
-  format; when the card arrives the work moves to its own track.
-  (deferred:orchestrator) waits for 2026-12-20 Part C date. Owner role:
-  jr-green.
+  Evidence: pre-closeout HEAD 62d77b9 (final acceptance passed at fce53f2
+  and the closeout base is 62d77b9). The archive commit moves the track to
+  measure/archive/bench_evidence_20261207 and the closeout record commit
+  writes measure/runs/bench_evidence_20261207/closeout-<head>.json.
+- [b] 3.4 Part C build (duel ratings in the exporter and the `ratings` entries) (deferred:orchestrator). It waits for the expected second card with the duel result format; when the card arrives the work moves to its own track. It waits for the 2026-12-20 Part C date. Owner role: jr-green.
 
 ## Backlog
 

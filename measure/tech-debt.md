@@ -1,5 +1,17 @@
 # Tech debt
 
+## 2026-12-11 - Deferred work from bench_evidence_20261207 closeout
+
+- Owner: `orchestrator`.
+- The track closed on 2026-12-11 with two dated waits still open.
+- Deferred from bench_evidence_20261207: 1.32 Write FR-18 after revision 6
+  publishes. The tests repeats of FR-18 wait for the Go reset of
+  2026-12-18 and then publish revision 11 of the tests suite.
+- Deferred from bench_evidence_20261207: 3.4 Part C build (duel ratings in
+  the exporter and the `ratings` entries). It waits for the expected second
+  card with the duel result format and for the Part C date of 2026-12-20.
+- Status: non-blocking; both lines stay visible in the archived plan.
+
 ## 2026-12-10 - Phase 2d and 2e acceptance notes
 
 - Owner: `bench_evidence`.

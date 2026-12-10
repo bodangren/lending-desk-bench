@@ -1,0 +1,61 @@
+Review A (correctness and architecture) for bench_evidence_20261207 Phase 2e.
+Audited HEAD: 2399332165a0c3f7a4141b8aedef7d8f392ffe11.
+Phase base: e3d7f0bd32c935f5c5b398261a83fe5ec5511772.
+Role base: 2399332165a0c3f7a4141b8aedef7d8f392ffe11.
+Diff audited: e3d7f0b..2399332 (implementation f291a55 and the fix b6f813d; tests 91b70eb, 4b22cdd, 827a24a and 9eba371; spec, test strategy, plan, tech debt and run records).
+Verdict: pass. No blocking finding. One new nonblocking note (F1).
+
+What the fix does:
+- The round at a260e1c left one blocking adversarial finding, F1. After a publish day the exporter's own docs/assets/data/evidence.json stayed modified, the list held six paths, and the day-2 export gave exit 2.
+- Commit b6f813d changes one line of harness/cron-daily.sh. The case list at :1334 gains docs/assets/data/evidence.json, so the loop at :1332-1338 passes seven --job-output values. The exporter file is not changed by b6f813d.
+- The blocked finding is closed. The day-2 export now passes the clean-tree check with the dirty evidence.json.
+
+What I checked against FR-26 (spec.md:3042-3091):
+- No flag. harness/export-evidence.py:436-450 keeps the old line-based check with the same rule and the same message. A tracked change still gives exit 2.
+- Flag parse. The flag repeats (export-evidence.py:388-393). An absolute path or a path that holds `..` gives a usage error with exit 2 and a message that names the flag.
+- Exact-path rule. With the flag the check reads `git status --porcelain -z` (export-evidence.py:452-481). It skips untracked entries. It allows a tracked change only when each of its paths equals one given path. A rename or a copy adds its second path to the test. Set membership gives no prefix match and no directory match.
+- Quoted names. The `-z` form writes paths without quoting, so a path with a space, a quote or a non-ASCII byte compares as its true name.
+- Exit 2 path. An unlisted path gives the message `dirty tree: the repository has uncommitted changes` (export-evidence.py:481) at :2245, before build_document reads an input. main writes the output only after build_document returns (:2450-2482), so a refused run writes nothing and leaves no temp file.
+- bench_commit. The exporter reads `--bench-commit` or HEAD (:2238-2244). The diff does not change these lines.
+- Revision. :2303-2316 reads the out file as the previous document when --previous is absent, and :2408 sets the revision to the previous revision plus one. The job passes no --previous, so the working-tree file is the source.
+- Job call. harness/cron-daily.sh:1340 is the only call of the exporter in harness/ (grep). The loop passes exactly seven of the eight PUBLISH_ALLOW paths (:98-107): the five ingest json files, docs/index.html and docs/assets/data/evidence.json. review.json is not passed. No tree path and no harness/, measure/ or reports/ path is in the list.
+- Skip-day path. no_model_end sets SKIP_DAY=1 (:603-633) and the job then reaches the same export block. The diff adds no second export call.
+- No restore. grep for checkout, git restore and reset --hard in harness/cron-daily.sh finds none. The only reset is `git -C "$PUB_WT" reset -q --hard` inside the publication worktree (:299). The post-push fast-forward (:1483-1487) either updates the file to the published bytes or fails silently, so the dirty evidence.json keeps its revision.
+- Publication. publication_build copies the local file into the worktree (:297-308), so the published evidence.json is the working-tree revision.
+- Other exit paths. The export exit 2, exit 1 and exit 3 branches (:1341-1361) and the whole publication block are outside the diff.
+- EV-6. The EV-6 case (evidence-file.test.ts:585-605) is outside the diff and passes at HEAD.
+- Live state. `git status` at HEAD shows the six PM-owned docs/ files modified and three untracked entries. The six are listed job outputs and the untracked entries are skipped, so the log state exports.
+- Plan claims. Each count in plan.md:2634-2717 matches its cited log.
+
+Test meaning:
+- R-DT-1 to R-DT-4 and ADV-DT-1 to ADV-DT-10 run the real exporter in a scratch repository. Every refused case asserts exit 2, the dirty-tree message and an empty output folder. Every allowed case asserts the written file.
+- R-DT-5 to R-DT-6 run a job copy with an exporter stub. ADV-DT-11 to ADV-DT-15 run the real job; ADV-DT-13 and ADV-DT-14 install the real exporter (:1471-1487) and run two successive days.
+- The day-2 rows are not vacuous. The day-2 exit code 0 or 3 can only come from the exporter, because every early exit before the export needs LIST_MODE=1 (cron-daily.sh:1029-1049), a dry run (:1056-1083), PUBLISH=0 (:1250-1265) or a second model cycle (:604-608), and fr24Env sets none of them (standing-routine.test.ts:812-822).
+- The red logs show R-DT-5, R-DT-5b, R-DT-6, the four ADV-DT-11 rows, ADV-DT-13 and ADV-DT-14 red on the six-path list (97 passed, 9 failed).
+- No existing assertion was weakened: the two test files hold 459 and 382 added lines and 0 removed lines.
+
+Commands at HEAD:
+- bash -n harness/cron-daily.sh: exit 0.
+- python3 -m py_compile harness/export-evidence.py: exit 0.
+- TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && BENCH_META=1 npx vitest run tests/meta/evidence-file.test.ts --maxWorkers=1"
+  Result: exit 0. Test Files 1 passed (1). Tests 158 passed (158).
+- TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && BENCH_META=1 npx vitest run tests/meta/standing-routine.test.ts --maxWorkers=1"
+  Result: exit 0. Test Files 1 passed (1). Tests 106 passed (106).
+
+Nonblocking note (route F1 to measure/tech-debt.md):
+- F1 [Nit]: no case observes the evidence revision on the second day. ADV-DT-13 (standing-routine.test.ts:1602), ADV-DT-14 (:1616) and ADV-DT-15 (:1631) assert the day-2 exit code as 0 or 3 and nothing else. No case reads the revision field of docs/assets/data/evidence.json after day 1 or after day 2, and ADV-DT-15 restores that file without reading the revision. The FR-26 rules `the exporter reads the previous revision from that working-tree file` and `the job must not restore that file after the push, because a restore resets the revision` rest on code reading. The rules hold in the code: export-evidence.py:2303-2316 and :2408, and cron-daily.sh holds no restore of that file in the main tree. The gap is test meaning only.
+
+Earlier notes from measure/tech-debt.md (2026-12-10 section) were not repeated.
+
+MEASURE_AGENT_RESULT
+role: review-a
+status: complete
+track: bench_evidence_20261207
+phase: Phase 2e: Part B ingest dirty-tree fix (FR-26)
+commits: none
+tests_run: heavy-run.sh evidence-file.test.ts -> exit 0, 158 passed, 0 failed; heavy-run.sh standing-routine.test.ts -> exit 0, 106 passed, 0 failed; bash -n harness/cron-daily.sh -> exit 0; python3 -m py_compile harness/export-evidence.py -> exit 0
+files_changed: measure/runs/bench_evidence_20261207/review-a-p2e-2399332.json; measure/runs/bench_evidence_20261207/review-a-p2e-2399332.log
+plan_updates: none
+known_failures: none in FR-26 or EV-6; F1 is a nonblocking note
+handoff: FR-26 holds at 2399332 and the blocking finding F1 of the round at a260e1c is closed by the seventh job output docs/assets/data/evidence.json. No Green retry is needed. Send F1 to measure/tech-debt.md. Before the live two-day run of task 2.8, confirm that git status shows no dirty tracked path outside the seven listed job outputs, because a model page under docs/models/ is not a listed output and still gives exit 2.
+END_MEASURE_AGENT_RESULT

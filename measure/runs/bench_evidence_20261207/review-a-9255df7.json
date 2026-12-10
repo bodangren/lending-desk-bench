@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "role": "review-a",
+  "track": "bench_evidence_20261207",
+  "phase": "Phase 1: Evidence file version 1 (Part A, due 2026-12-09)",
+  "baseline_sha": "3cbbe5a0f8d5600ec99c8687f32a5aeb9d252fee",
+  "audited_head_sha": "9255df723b28ea6ba4b156134b658be1f9c72e77",
+  "status": "fail",
+  "summary": "The committed artifact passes the shape gate, and all 58 focused tests pass. Independent probes find incorrect counts, stale evidence, identity collisions and request handling defects. The picker can receive incorrect qualifying evidence.",
+  "blocking_findings": [
+    "F1 [Blocker] review-a: harness/export-evidence.py:908-935 merges the runs of duplicate batch rows without updating n, worst, median or counted. The committed evidence gives beam-free bugfix two counted runs but n=1. The probe finds 27 such counted rows across bugfix, tests, change and docs-and-ops. Reconcile all runs and their states before calculating the row statistics. Rationale: FR-3 requires statistics over the non-withdrawn runs in the row. The picker receives statistics from only the first source entry.",
+    "F2 [Blocker] review-a: harness/export-evidence.py:493-542 and 579-620 do not validate all required repeat fields. Removing median from a qualifying benchmark fixture or worst from a qualifying tracks fixture still gives counted:true with no reason. Lines 722-806 also count a producer after removal of its required kind and routes fields. Rationale: FR-1 and FR-2 require counted:false with a named defect for a malformed source row. These rows can qualify a model with incomplete source evidence.",
+    "F3 [Blocker] review-a: harness/export-evidence.py:663-688 marks prior review runs withdrawn but computes n, worst, median and eligibility from complete passes before withdrawal. An independent fixture marks all five formerly counted passes withdrawn, yet the resulting row has counted:true, n=5 and worst=80. Rationale: FR-3 excludes withdrawn runs from all three statistics. FR-2 requires five eligible complete review passes, and the picker must not qualify a withdrawn review result.",
+    "F4 [Blocker] review-a: harness/export-evidence.py:1349-1355 appends unmatched previous rows unchanged, including counted real-work rows when the run_check filter excludes their entire source. A probe with an empty filtered aggregate retains a previous alpha-1 row with counted:true and tasks=10 under real_work_filter=cost-order/run_check/1. The same probe retains a counted batch row absent from all current sources. Preserve withdrawal marks without carrying stale qualifying results. Rationale: FR-4 permits only checked runs that stayed on the pick in filtered sums. FR-1 and FR-3 require current, valid evidence rather than stale qualifying scores.",
+    "F5 [Blocker] review-a: harness/export-evidence.py:358-420 and 938-980 match rows by a key that omits the provider routes; the former also omits the canonical id. A probe copies provider A's canonical id and family onto provider B's null-id row. Coverage treats both providers as one model. In the committed artifact, opencode and opencode-go route deepseek-v4.1-flash; only the Go route has evidence and there is no separate non-Go build coverage row. Rationale: FR-2 separates providers even with equal keys and null ids. FR-5 prohibits filling one model's gap with another model's evidence.",
+    "F6 [Blocker] review-a: harness/export-evidence.py:217-224 and 1104-1112 strip -free from model keys during request matching. A request for model at high effort scores from model-free at high effort in the independent probe. This is a different FR-2 key. Rationale: FR-6 requires an exact model, effort and role type match. The fixture's special subq alias G5 must not grant a counted score across distinct model keys.",
+    "F7 [Blocker] review-a: harness/export-evidence.py:1288 defaults the request input to None. load_requests at 1011-1014 returns an empty list in that case. A normal invocation thus ignores a published default request file unless it also receives a flag or seam. Rationale: FR-6 and FR-12 require the exporter to read the named default request file when it exists. The picker would receive no answer for any of its requests."
+  ],
+  "nonblocking_findings": [],
+  "evidence": [
+    "Phase base: 3cbbe5a0f8d5600ec99c8687f32a5aeb9d252fee. Review role base and initial HEAD: 9255df723b28ea6ba4b156134b658be1f9c72e77. Green: 2c4237cf7b76011727d56bedb20053fa2ff4374d. Red: b0c0aaae8c22b11d1b063838d0e2656b4ed22398. Red retry: 3b4deb575a0e0a28e4a363e2b3cdd43b10529ebc.",
+    "HEAD advanced to 410a45dffbbb9bb6370849899aac0e31186cabbc. The requested path-scoped git diff --stat 9255df7 HEAD printed nothing. The audit remains bound to 9255df723b28ea6ba4b156134b658be1f9c72e77.",
+    "The exact phase diff includes separate go_catalog commits. The track product diff adds the exporter (1478 lines), evidence.json (6097 lines) and exactly one PUBLISH_ALLOW line. There is no test diff between Red retry and Green, or package.json diff from phase base. The phase spec diff clarifies the outcome input seam and integer run id.",
+    "Committed artifact probe: eight keys, schema bench-evidence/1, revision 1, published_at 2026-12-07T02:02:05Z, bench_commit 3b4deb575a0e0a28e4a363e2b3cdd43b10529ebc, requests and ratings empty, filter key absent. Six suite entries have hashes. All 188 batch rows and 35 real-work rows have the expected area field sets.",
+    "Live routes read-only probe: 29 routes, 28 distinct derived keys; every key/role cell exists. The provider collision for deepseek-v4.1-flash prevents this key-level check from proving provider-level coverage (F5). No counted flag conflicts with its reason. No no-evidence row has an improper effort, date, suite, routes or tokens value.",
+    "All 35 real-work rows use unrecorded effort and carry null tokens with the reason. The source producer task sum and published task sum are both 213. The real-work role set is build and acceptance; acceptance is the explicit accepted risk F28. Source dates never equal the publication time. Forty-nine counted batch rows have null dates because live inputs lack the fixture date field; this is the accepted source-field gap F8.",
+    "The published tracks bugfix beam-free row contains bf-a-beam-free-2026w46-r1 and bf-b-beam-free-2026w46-r1 as counted runs, but n=1. A direct committed-blob probe finds 27 counted rows where n differs from the count of live runs.",
+    "Read-only in-memory probes against the audited exporter return missing median/worst and missing real-work kind/routes as counted:true; an all-withdrawn review has counted:true, n=5 and worst=80; provider B inherits provider A's id and family. A second probe supplies an empty filtered aggregate to build_document and retains stale counted rows from previous. A request for model returns scored from model-free. No production or test file changed.",
+    "Fresh evidence-file.test.ts through heavy-run.sh: exit 0, 1 file and 58 tests passed. EV-G2 rejects rows:[], EV-G6 rejects nine bad copies, and the committed Red log shows 51 failures and seven guards passed, including an absent evidence file. Counts are asserted as integers. The plan's Green, lint and Red claims match the recorded logs; full aggregate and schedule compares remain phase-acceptance work.",
+    "Red readings G1 and G2 reflect strategy/fixture differences, not an explicit product contradiction. G3 and G4 are accepted source/mapping gaps F8 and F24. G5's broad matching contradicts FR-2 and FR-6 (F6); G6 is consistent with FR-1 revision behavior. G7, G8 and G9 agree with the count and malformed-row rules. The retry corrects EV-24 per FR-2.",
+    "repo-graph is installed but no graph.db exists. No changed TypeScript export requires graph traversal. git grep finds the new Python CLI only in the test and its allow-list output path; daily invocation is Part B. The consumer contract is the spec's published file. Build-graph checkpoint: no-report-warranted."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git log -1 --format=%H --grep='^measure(bench_evidence): write the test strategy$'; git rev-parse 2c4237c; git rev-parse 9255df7",
+    "git diff --name-status 3cbbe5a0f8d5600ec99c8687f32a5aeb9d252fee..9255df7; git log --oneline 3cbbe5a0..9255df7",
+    "git diff 3b4deb5..9255df7 -- harness/export-evidence.py harness/cron-daily.sh; git diff --numstat 3b4deb5..9255df7 -- harness/export-evidence.py harness/cron-daily.sh docs/assets/data/evidence.json",
+    "git diff --stat 9255df7 HEAD -- harness/export-evidence.py harness/cron-daily.sh docs/assets/data/evidence.json harness/tests/meta/evidence-file.test.ts harness/tests/meta/fixtures/evidence measure/tracks/bench_evidence_20261207/spec.md",
+    "git diff --stat 3b4deb5..2c4237c -- harness/tests; git diff 3cbbe5a0..9255df7 -- harness/package.json; git diff --check 3b4deb5..9255df7 -- harness/export-evidence.py harness/cron-daily.sh docs/assets/data/evidence.json",
+    "TMPDIR=/tmp/pg-green RESULT_FILE=/tmp/review-a-9255df7-vitest.json /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd harness && set -o pipefail && BENCH_META=1 npx vitest run tests/meta/evidence-file.test.ts --maxWorkers=1'",
+    "TMPDIR=/tmp/pg-green RESULT_FILE=/tmp/review-a-9255df7-probe.json /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh python3 -I -c <read-only committed blob and allowedRoutes shape, date, reason, counts and coverage probe>",
+    "TMPDIR=/tmp/pg-green RESULT_FILE=/tmp/review-a-9255df7-source.json /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh python3 -I -c <read-only committed source and evidence blob comparison>",
+    "TMPDIR=/tmp/pg-green RESULT_FILE=/tmp/review-a-9255df7-edge.json /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh python3 -I -c <in-memory exporter fixture probes for required fields, withdrawal and provider collision>",
+    "TMPDIR=/tmp/pg-green RESULT_FILE=/tmp/review-a-9255df7-edge2.json /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh python3 -I -c <in-memory build_document previous-row and request-neighbor probes>",
+    "git grep -n 'export-evidence\\|assets/data/evidence.json' 9255df7 -- harness ':!harness/tests/meta/fixtures'; command -v repo-graph; ls graph.db harness/graph.db"
+  ],
+  "changed_files": [
+    "harness/export-evidence.py",
+    "harness/cron-daily.sh",
+    "docs/assets/data/evidence.json",
+    "harness/tests/meta/evidence-file.test.ts",
+    "harness/tests/meta/fixtures/evidence/",
+    "measure/tracks/bench_evidence_20261207/spec.md",
+    "measure/tracks/bench_evidence_20261207/plan.md",
+    "measure/runs/bench_evidence_20261207/"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "retry_implementation",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis": "correctness", "score": 2, "evidence": "The committed artifact has 27 counted rows with an incorrect n, and fixture probes reproduce qualifying stale and malformed rows."},
+    {"axis": "test_meaning", "score": 3, "evidence": "EV-G2 and EV-G6 prove non-vacuous guards, but EV-21, EV-25 and EV-35 do not detect the reproduced identity, required-field and review-withdrawal defects."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "The Red retry to Green diff is empty on harness/tests and adds only three governed product files."},
+    {"axis": "evidence_quality", "score": 4, "evidence": "The Green log, fresh Vitest run, and audited blob and fixture probes establish the stated results."}
+  ]
+}

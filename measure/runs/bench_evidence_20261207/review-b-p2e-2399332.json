@@ -1,0 +1,108 @@
+{
+  "schema_version": 1,
+  "role": "review-b",
+  "track": "bench_evidence_20261207",
+  "phase": "Phase 2e: Part B ingest dirty-tree fix (FR-26)",
+  "baseline_sha": "2399332165a0c3f7a4141b8aedef7d8f392ffe11",
+  "phase_base_sha": "e3d7f0bd32c935f5c5b398261a83fe5ec5511772",
+  "role_base_sha": "2399332165a0c3f7a4141b8aedef7d8f392ffe11",
+  "audited_head_sha": "2399332165a0c3f7a4141b8aedef7d8f392ffe11",
+  "head_is_current": true,
+  "security_applicability": "applicable",
+  "status": "pass",
+  "summary": "FR-26 passes the Review B audit at 2399332. The job now passes seven --job-output paths: the six ingest outputs and the exporter's own output docs/assets/data/evidence.json. The dirty check compares each tracked path with that list as an exact string and reads both paths of a rename, so a tracked change in harness/, measure/, reports/, docs/assets/data/review.json, a model page or any other docs/ file still gives exit 2 and no file. The publish allowlist, the leak scan and the fast-forward-only push are byte-identical to the phase base. The seventh path does not let a dirty file reach the public file: the exporter overwrites docs/assets/data/evidence.json with its own output before the publish, the exit-3 path publishes nothing, and the leak scan still reads the published file. The dirty file is read as the previous revision document with a light check, so its revision number, its withdrawn marks and its stored model identity reach the published file; a bad revision in that file resets the published revision to 1 and drops the sticky withdrawn marks while the export exits 0. FR-26 names that read and no live input carries a hand-edited file, so the items are nonblocking notes. Three nonblocking notes go to measure/tech-debt.md.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "B-F5 [Nit] review-b: the dirty docs/assets/data/evidence.json is read as the previous revision document with a light check only. harness/export-evidence.py:2303-2316 accepts the working-tree file as prev_doc when it holds an integer revision of 1 or more and a list rows; no schema check and no row-shape check runs on it, while the --previous read refuses a bad revision with exit 2 (export-evidence.py:1659-1667). Three values of that file reach the published file: the revision number (export-evidence.py:2407-2410), the sticky withdrawn marks (export-evidence.py:817-832, 1006-1010, 1565-1570) and the stored model identity (export-evidence.py:749-766, 1442-1461). The file content itself never reaches the public file: the exporter overwrites the file with its own output before the publish (export-evidence.py:2465-2472, cron-daily.sh:1340 and 1446), the exit-3 path publishes nothing (cron-daily.sh:1346-1357), and the leak scan still reads the published file (harness/model-guide/leak-check.ts:244-247). A writer who can change the working tree can already change the published benchmark.json and tracks.json content, so the marginal risk is small. Rationale: FR-26 names the read (spec.md FR-26: the exporter reads the previous revision from that working-tree file), the rule holds by code reading, and no live input carries a hand-edited file.",
+    "B-F6 [Nit] review-b: the working-tree read and the --previous read judge the same document differently, and the published revision follows the working-tree file instead of the published file on origin/main. A working-tree file with a bad revision is ignored, so the export exits 0 with the revision back at 1 and with the sticky withdrawn marks of that file dropped; a run that the previous document marked withdrawn can count again in the published aggregates (export-evidence.py:2303-2316, 2407-2410, 817-832, 1565-1570). A working-tree file with a valid but stale revision makes the published revision fall back while the content changes, and the exit-3 comparison uses the same file (export-evidence.py:2450-2452). The spec names the restore risk and forbids the job from restoring that file after the push (spec.md FR-26). Rationale: no live input carries a hand-edited or restored file, the same reset happens for a clean bad-revision file before this phase, and the concurrent Red session now holds row ADV-DT-21 for the bad-revision case, so the orchestrator should route the fix through that row instead of opening a second one.",
+    "B-F7 [Nit] review-b: at the audited HEAD no Red row asserts what the seventh path does to the published document. In the exporter rows the output path is outside the repository (harness/tests/meta/evidence-file.test.ts:318), so the working-tree docs/assets/data/evidence.json is never the previous source there, and the job rows ADV-DT-13 and ADV-DT-14 assert only the day-2 exit code (harness/tests/meta/standing-routine.test.ts:1602-1626). The FR-26 sentences the exporter reads the previous revision from that working-tree file and a listed path must not change the exit 3 meaning have no asserting case at 2399332. Review A F1 at the same HEAD names the revision part of this gap, so the orchestrator should merge the two notes. Rationale: the concurrent Red session adds rows ADV-DT-16 to ADV-DT-26 for the seventh path, so this gap is already in flight and needs no new row set."
+  ],
+  "evidence": [
+    "git rev-parse HEAD gives 2399332165a0c3f7a4141b8aedef7d8f392ffe11, which equals audited_head_sha and role_base_sha; the audited head is current.",
+    "git status --porcelain shows six modified docs/ paths and three untracked paths (.opencode/, harness/harness/, harness/wt.txt). The PM owns them.",
+    "git diff --stat HEAD -- harness/export-evidence.py harness/cron-daily.sh is empty at the end of the audit. The audited production code equals the work tree.",
+    "A concurrent session wrote uncommitted Red rows into the two test files during this audit (harness/tests/meta/evidence-file.test.ts +172 lines with ADV-DT-16 to ADV-DT-22, harness/tests/meta/standing-routine.test.ts +150 lines with ADV-DT-23 to ADV-DT-26). HEAD stayed at 2399332 and the file times fall after my two test runs, so my runs used the committed test files of the audited HEAD.",
+    "git diff --stat e3d7f0b..2399332 -- harness lists harness/cron-daily.sh (7 lines at 1332-1338), harness/export-evidence.py (57 lines), the two Red test files, spec.md, test-strategy.md, plan.md and the run logs. No publish helper, allowlist, scan or push line changed.",
+    "git diff b6f813d..2399332 -- harness/export-evidence.py harness/cron-daily.sh harness/tests is empty at that commit pair. The production code has not changed since the fix commit b6f813d.",
+    "The --job-output values come from a for loop over PUBLISH_ALLOW with a case of seven quoted literals (cron-daily.sh:1332-1338). The list is exactly docs/assets/data/benchmark.json, docs/assets/data/bugfix.json, docs/assets/data/model-guide.json, docs/assets/data/real-work.json, docs/assets/data/tracks.json, docs/assets/data/evidence.json and docs/index.html. docs/assets/data/review.json, docs/models/<id>.html, harness/, measure/ and reports/ are not in the list.",
+    "PUBLISH_ALLOW has one definition (cron-daily.sh:98-107) and no later assignment, so no environment variable or external input widens the list.",
+    "cron-daily.sh passes each value as EVIDENCE_ARGS+=(--job-output \"$path\") and runs the exporter through \"${EVIDENCE_ARGS[@]}\" (cron-daily.sh:1335, 1340). The job uses no eval and no unquoted expansion, so a path cannot inject shell syntax.",
+    "parse_args rejects an absolute path and a path that holds .. (export-evidence.py:390-392). The exporter uses a job-output value only as a member of a set (export-evidence.py:462); it opens no file through that value.",
+    "check_clean_tree reads git status --porcelain -z (export-evidence.py:451). With -z, git prints each path as raw bytes with no quoting, so a quoted or escaped path cannot take the shape of a listed path.",
+    "The comparison is path not in allowed on a set of exact strings (export-evidence.py:462, 480). A case variant, a Unicode lookalike, a trailing character, a longer path with a listed prefix and a directory name each miss the set and give exit 2.",
+    "For a status that holds R or C, the code reads the next NUL entry as the second path and tests both paths (export-evidence.py:474-481). The order of the two entries does not matter, so a rename from harness/ into a listed path, or the reverse, gives exit 2. The Red rows ADV-DT-2 and ADV-DT-9 pass for both directions.",
+    "Only ?? entries are skipped (export-evidence.py:472-473), which is the rule from before this change. A malformed status entry raises Fail and gives exit 2 (export-evidence.py:469-470), so the check fails closed.",
+    "The status handling at export-evidence.py:471-481 is unchanged since f291a55. A typechange or an unmerged state on a listed path still passes the check, and a dirty tracked model page still gives exit 2. Both notes stay in measure/tech-debt.md; this role does not repeat them.",
+    "The exporter takes repository data from docs/assets/data/benchmark.json, tracks.json, review.json and real-work.json (export-evidence.py:2247-2254). The first, second and fourth are listed job outputs. review.json is not listed, so a tracked change in it gives exit 2; R-DT-2 asserts this.",
+    "The other repository reads are harness/revisions.ts and harness/model-guide/routes.json (export-evidence.py:659, 707). A tracked change under harness/ is not listed and gives exit 2.",
+    "check_clean_tree runs before any read of the source files and before the atomic write (export-evidence.py:2245, 2465-2472). A Fail gives exit 2 with one line on stderr and no output file (export-evidence.py:2444-2446).",
+    "Without the flag, check_clean_tree keeps the old branch and the old rule (export-evidence.py:437-447); EV-6 and R-DT-3 pass at HEAD.",
+    "The dirty evidence.json is read as the previous document only when no --previous value and no BENCH_EVIDENCE_PREV seam is set (export-evidence.py:2236, 2299-2316). The job passes neither (cron-daily.sh:1331-1340), and cron-daily.sh sets no BENCH_EVIDENCE_ variable.",
+    "bench_commit never comes from the previous file. It comes from the flag, the seam or HEAD, and it must be 40 lowercase hex characters (export-evidence.py:2238-2243).",
+    "ratings never come from the previous file. The published document holds an empty ratings list (export-evidence.py:2419).",
+    "The published file content is the exporter output. The exporter replaces the file through a temp file and a rename (export-evidence.py:2465-2472) before the publish copies it (cron-daily.sh:305, 1446).",
+    "The exit-3 path publishes nothing: the job records the reason and leaves with exit 3 before the publish section (cron-daily.sh:1346-1357).",
+    "The leak scan still reads the published evidence file. The candidate holds every changed path of the outgoing commit (cron-daily.sh:442-460) and the scan reads every file under docs/ of that candidate and every staged file (harness/model-guide/leak-check.ts:238-247).",
+    "The live committed evidence file holds schema bench-evidence/1 and revision 10 with a 40-hex bench_commit, so the live file is a valid previous document.",
+    "PUBLISH_ALLOW (cron-daily.sh:98-107), publication_paths_allowed (cron-daily.sh:407-437), publication_scan (cron-daily.sh:463-479) and publication_prepare (cron-daily.sh:484-502) are byte-identical to the phase base. git diff -U0 e3d7f0b..2399332 -- harness/cron-daily.sh holds one hunk: the seven added lines at 1332-1338.",
+    "The publication worktree starts at origin/main after a fetch (cron-daily.sh:1426-1437). The push is git push origin \"${DOCS_SHA}:main\" with no force option (cron-daily.sh:1467-1473), and the local update is git merge --ff-only (cron-daily.sh:1484-1486).",
+    "The new export call reads no budget and starts no batch. The export-evidence.py source holds no budget word, and the added lines only append --job-output values to the python3 call (cron-daily.sh:1332-1340). The FR-10 Go freeze rule sits in the pick and batch section (cron-daily.sh:1017-1019, 1145) and did not change.",
+    "BENCH_META=1 npx vitest run tests/meta/evidence-file.test.ts --maxWorkers=1 through heavy-run.sh: exit 0, 158 tests passed, 162 checks passed, 0 failed. EV-6, R-DT-1 to R-DT-4, ADV-DT-1 to ADV-DT-10, EV-81 and EV-82 are green.",
+    "BENCH_META=1 npx vitest run tests/meta/standing-routine.test.ts --maxWorkers=1 through heavy-run.sh: exit 0, 106 tests passed, 106 checks passed, 0 failed. R-DT-5, R-DT-5b, R-DT-6, ADV-DT-11 to ADV-DT-15 and SR-W1 to SR-W6 are green.",
+    "The committed gate logs match the plan claims: green-gate-p2e2-standing-routine-e138911.log line 514 holds 106 passed, green-gate-p2e2-evidence-file-e138911.log line 704 holds 158 passed, green-gate-p2e2-project-checks-e138911.log line 2487 holds failed=34 known_red=35 new_red=0, and green-gate-p2e2-project-lint-e138911.log holds exit=0.",
+    "A2 is not triggered: the FR-26 diff holds no draft or published status line, and the publication carries model and evidence rows, not a named school or person.",
+    "A6 holds: measure/tracks.md makes no security-resolved claim for this track, the plan task 2.41 and 2.42 counts match the committed logs and my own runs, and the adversarial rows of the phase are green at HEAD.",
+    "No CONTEST item was routed to this role in this run, and no product decision or user input was needed. The pass has no blocker, so retry_recommendation stays none and the orchestrator sends nothing to the user. The finding ids B-F5, B-F6 and B-F7 continue the review-b series B-F1 to B-F4 of this phase, so no id repeats a routed finding of the phase."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git status --porcelain; git log --oneline -15; git diff --stat 2399332 -- harness measure docs; git diff --stat HEAD -- harness/export-evidence.py harness/cron-daily.sh",
+    "git diff e3d7f0b..2399332 -- harness/export-evidence.py harness/cron-daily.sh; git diff -U0 e3d7f0b..2399332 -- harness/cron-daily.sh; git diff b6f813d..2399332 -- harness/export-evidence.py harness/cron-daily.sh harness/tests",
+    "git diff --stat HEAD -- harness/tests/meta/evidence-file.test.ts harness/tests/meta/standing-routine.test.ts; git diff harness/tests/meta/evidence-file.test.ts; git diff harness/tests/meta/standing-routine.test.ts",
+    "grep -n 'PUBLISH_ALLOW\\|publication_paths_allowed\\|publication_path_set\\|publication_prepare\\|publication_scan\\|git push\\|--force\\|git add\\|ff-only\\|EVIDENCE_ARGS\\|check_clean_tree\\|job-output' harness/cron-daily.sh",
+    "grep -n 'job-output\\|check_clean_tree\\|prev_doc\\|revision\\|ratings\\|bench_commit\\|stored_identity\\|withdrawn_run_ids\\|_sticky\\|documents_equal_except_meta\\|os.replace\\|load_previous' harness/export-evidence.py",
+    "TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && BENCH_META=1 npx vitest run tests/meta/evidence-file.test.ts --maxWorkers=1\"",
+    "TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && BENCH_META=1 npx vitest run tests/meta/standing-routine.test.ts --maxWorkers=1\"",
+    "grep -n 'Tests \\|Test Files\\|passed\\|failed' measure/runs/bench_evidence_20261207/green-gate-p2e2-standing-routine-e138911.log measure/runs/bench_evidence_20261207/green-gate-p2e2-evidence-file-e138911.log measure/runs/bench_evidence_20261207/green-gate-p2e2-project-checks-e138911.log measure/runs/bench_evidence_20261207/green-gate-p2e2-g-meta-1-e138911.log",
+    "head -c 300 docs/assets/data/evidence.json"
+  ],
+  "changed_files": [
+    "harness/cron-daily.sh",
+    "harness/export-evidence.py",
+    "harness/tests/meta/evidence-file.test.ts",
+    "harness/tests/meta/standing-routine.test.ts",
+    "measure/tracks/bench_evidence_20261207/spec.md",
+    "measure/tracks/bench_evidence_20261207/test-strategy.md",
+    "measure/tracks/bench_evidence_20261207/plan.md",
+    "measure/runs/bench_evidence_20261207/green-gate-p2e2-*.log",
+    "measure/runs/bench_evidence_20261207/red-p2e-seventh*.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "minimax-cn-coding-plan/MiniMax-M3#high",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 4,
+      "evidence": "R-DT-1 to R-DT-6 and ADV-DT-1 to ADV-DT-15 pass at HEAD; the dirty check compares exact paths and both paths of a rename (export-evidence.py:462-481), and the edge is that the dirty evidence.json is read as the previous document with a light check only (B-F5, B-F6)."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 4,
+      "evidence": "Each row of test-strategy.md 7.8 has an asserting case that passed in my runs (158 and 106 tests); no case at 2399332 asserts what the dirty evidence.json does to the published document (evidence-file.test.ts:318, B-F7), and the concurrent Red session now adds rows ADV-DT-16 to ADV-DT-26 for it."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 5,
+      "evidence": "git diff --stat e3d7f0b..2399332 -- harness lists cron-daily.sh (7 lines), export-evidence.py, the two Red test files, the three track documents and the run logs only; git diff b6f813d..2399332 -- harness is empty."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 5,
+      "evidence": "Each claim names a file:line or a command result; I ran both gate test files at HEAD with exit 0 (158 and 106 passed), and the committed gate logs carry the counts the plan claims."
+    }
+  ]
+}

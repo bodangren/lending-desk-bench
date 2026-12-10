@@ -1,0 +1,11 @@
+# Final acceptance — PROJECT_LINT gate (task 3.2), audited HEAD fce53f275c57c3672573e7b0617080aa31be27fc
+
+Command (test-strategy.md section 3.1 PROJECT_LINT, track-end form, through heavy-run.sh):
+TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && python3 -I -c \"<strategy stdlib/no-network parse of export-evidence.py and watch-catalog.py, fixture JSON parse and 12-fixture floor>\" tests/meta/fixtures/evidence export-evidence.py watch-catalog.py && bash -n cron-daily.sh && bash -n model-guide/review-run.sh && echo LINT_EXIT=0"
+
+Result (exact tool result):
+LINT_EXIT=0
+
+Exit code: 0. The lint parses each Python file, fails on any import outside the standard
+library, any relative import and any network module, parses every *.json fixture, and
+requires at least 12 evidence fixtures; bash -n checks the two shell followers.

@@ -1,0 +1,212 @@
+{
+  "schema_version": 1,
+  "track": "bench_evidence_20261207",
+  "title": "Publish the bench evidence file and rewrite the standing routine",
+  "status": "complete",
+  "closed_out": "2026-12-11",
+  "closed_by": "measure-closeout",
+  "route": "deepseek/deepseek-flash#high",
+  "pre_closeout_head": "62d77b9f9a0704e6916410e3e5c774b1057afa6f",
+  "archive_move": {
+    "from": "measure/tracks/bench_evidence_20261207",
+    "to": "measure/archive/bench_evidence_20261207",
+    "method": "git mv",
+    "note": "The deferred owner fields on plan tasks 1.32 and 3.4 and the [x] marker on task 3.3 were set before the registry edit. The evidence folder measure/runs/bench_evidence_20261207/ stays at its path and is force-added by explicit path."
+  },
+  "audits": [
+    {
+      "role": "measure-final-acceptance",
+      "kind": "quality acceptance",
+      "path": "measure/runs/bench_evidence_20261207/final-acceptance-fce53f2.json",
+      "status": "pass",
+      "audited_head": "fce53f275c57c3672573e7b0617080aa31be27fc",
+      "baseline_sha": "bd04415ac703463fd25b2137f4bac923137c8616",
+      "provenance_match": false,
+      "scope_note": "audited_head_sha fce53f2 was the HEAD at acceptance. The current pre-closeout HEAD is 62d77b9. The two later commits ea6ef4e and 62d77b9 are measure-only and record this acceptance result and its role-gate log. git diff fce53f2..62d77b9 touches only measure/runs/bench_evidence_20261207/. blocking_findings is empty. Final acceptance is bound to fce53f2, which is an ancestor of 62d77b9."
+    },
+    {
+      "role": "measure-phase-acceptance",
+      "kind": "Phase acceptance, one per checkpoint",
+      "paths": [
+        "measure/runs/bench_evidence_20261207/phase-acceptance-c6fda31.json",
+        "measure/runs/bench_evidence_20261207/phase-acceptance-77ba5f4.json",
+        "measure/runs/bench_evidence_20261207/phase-acceptance-p2e-a9afd6c.json"
+      ],
+      "status": "pass",
+      "audited_head": "c6fda31, 77ba5f4, a9afd6c",
+      "note": "Part A Phase 1 at c6fda31, Part B Phase 2/2b/2c at 77ba5f4, Phase 2d/2e at a9afd6c. Each is pass with empty blockers and is an ancestor of fce53f2."
+    },
+    {
+      "role": "measure-review-a-correctness, measure-review-b-security, measure-review-c-ux-api, measure-adversarial-testing",
+      "kind": "Part A reviews and adversarial, closure at 9ca1945",
+      "paths": [
+        "measure/runs/bench_evidence_20261207/review-a-9ca1945.json",
+        "measure/runs/bench_evidence_20261207/review-b-9ca1945.json",
+        "measure/runs/bench_evidence_20261207/review-c-9ca1945.json",
+        "measure/runs/bench_evidence_20261207/adversarial-9ca1945.json"
+      ],
+      "status": "pass",
+      "audited_head": "9ca1945",
+      "note": "Review C carried one record-only nit F-C19, closed by 5ffea2e and accepted at c6fda31. Earlier failed rounds are fixed in Phases 1g to 1l and recorded in the plan and tech debt."
+    },
+    {
+      "role": "measure-review-a-correctness, measure-review-b-security, measure-review-c-ux-api, measure-adversarial-testing",
+      "kind": "Part B reviews and adversarial, closure at 17265f1 and p2e-2399332",
+      "paths": [
+        "measure/runs/bench_evidence_20261207/review-a-p2c-17265f1.json",
+        "measure/runs/bench_evidence_20261207/review-b-p2c-17265f1.json",
+        "measure/runs/bench_evidence_20261207/review-c-p2c-17265f1.json",
+        "measure/runs/bench_evidence_20261207/adversarial-p2c-17265f1.json",
+        "measure/runs/bench_evidence_20261207/review-a-p2e-2399332.json",
+        "measure/runs/bench_evidence_20261207/review-b-p2e-2399332.json",
+        "measure/runs/bench_evidence_20261207/review-c-p2e-2399332.json",
+        "measure/runs/bench_evidence_20261207/adversarial-p2e-2399332.json"
+      ],
+      "status": "pass",
+      "audited_head": "17265f1, 2399332",
+      "note": "All four roles pass with empty blocking findings at both closures. Nonblocking notes are in measure/tech-debt.md."
+    },
+    {
+      "role": "measure-closeout",
+      "kind": "closeout gate",
+      "command": "python3 /home/daniebo/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py closeout --repo /home/daniebo/Desktop/lending-desk-bench --track bench_evidence_20261207",
+      "status": "pass",
+      "result": "PASS: closeout checks passed"
+    }
+  ],
+  "plan_evidence": {
+    "task_lines_top_level": 106,
+    "all_non_deferred_complete": true,
+    "in_progress_markers": 0,
+    "space_markers": 0,
+    "blocked_markers": 2,
+    "blocked_rows": [
+      "1.32 Write FR-18 after revision 6 publishes (deferred:orchestrator)",
+      "3.4 Part C build (duel ratings in the exporter and the `ratings` entries) (deferred:orchestrator)"
+    ],
+    "owner_informed": "Both waits are dated: the Go reset of 2026-12-18 for the FR-18 tests repeats, and the Part C date of 2026-12-20 for task 3.4. The orchestrator set both deferrals and the PM was told in the Part B report of 2026-12-11; the archived plan and measure/tech-debt.md name both.",
+    "commit_shas": "Every [x] task line carries a commit SHA or an explicit evidence anchor. Task 3.3 cites pre-closeout HEAD 62d77b9 and the archive record.",
+    "pre_closeout_state": "No [~] task, no [ ] task, two [b] tasks each with (deferred:orchestrator)."
+  },
+  "gates": [
+    {
+      "name": "plan markers",
+      "command": "grep -c '^- \\[[ ~x]\\]' measure/archive/bench_evidence_20261207/plan.md; grep -c '^- \\[b\\]' measure/archive/bench_evidence_20261207/plan.md",
+      "result": "104 [x], 0 [~], 0 [ ], 2 [b] with (deferred:orchestrator) on each [b] row; no legacy space marker"
+    },
+    {
+      "name": "A5 false-claim text",
+      "command": "grep -nE 'PASS=[0-9]+.*FAIL=0|all checks pass|all tests pass|completely fixed' measure/archive/bench_evidence_20261207/plan.md measure/tracks.md",
+      "result": "Three PASS/FAIL=0 hits, all true and already reproduced by final acceptance at fce53f2: plan.md:1522 (Phase 1j gate file 127 passed, log green-p1j-evidence-file.log), plan.md:3065 (evidence-file 165, standing-routine 111) and plan.md:3066 (watch-catalog 23). No false claim."
+    },
+    {
+      "name": "A6 registry note",
+      "command": "grep -nE 'resolved|completely fixed|fully solved|all (checks |tests )?pass' measure/tracks.md; awk '/^## Archived Tracks/{a=1} !a && /bench_evidence_20261207/{print}' measure/tracks.md",
+      "result": "no overstatement hit; no bench_evidence_20261207 mention before the Archived Tracks heading; one Archived Tracks entry whose description equals metadata.json"
+    },
+    {
+      "name": "A9 archived-track path, before the move",
+      "command": "grep -rn 'measure/tracks/bench_evidence_20261207' --exclude-dir=.git --exclude-dir=node_modules .",
+      "result": "No hit in tests, harness shell or TypeScript, or scripts. Only measure/tracks.md (registry) and measure/runs audit records referenced the active path. No test hardcodes measure/tracks/bench_evidence_20261207/plan.md, so no track_dir_resolve helper or dual-path edit is needed."
+    },
+    {
+      "name": "A9 post-move project test gate",
+      "command": "(not run)",
+      "result": "SKIPPED: the A9 pre-move grep found no test or script reference to the track path, and this closeout changes no code or test. The final acceptance ran every gate at fce53f2. The closeout role may use only git, grep and the interphase checker, so no heavy-run suite was launched."
+    },
+    {
+      "name": "closeout interphase check",
+      "command": "measure_interphase_checks.py closeout --track bench_evidence_20261207 --repo .",
+      "result": "PASS: closeout checks passed"
+    }
+  ],
+  "a9_hits": [],
+  "a9_additional_references": [
+    {
+      "path": "measure/tech-debt.md",
+      "disposition": "Quotes measure/runs/bench_evidence_20261207/ source logs. The runs folder does not move, so these paths stay true."
+    },
+    {
+      "path": "measure/runs/bench_evidence_20261207/*.json, *.log",
+      "disposition": "Historical audit records that quote pre-archive paths. Retained unchanged as provenance-bound evidence."
+    },
+    {
+      "path": "measure/tracks/duel_ratings_20261207/metadata.json",
+      "disposition": "Names bench_evidence_20261207 as a related track id, not as a path. No change needed."
+    }
+  ],
+  "open_nonblocking_findings": [
+    {
+      "id": "1.32",
+      "source": "plan.md 1.32; final-acceptance-fce53f2.json; measure/tech-debt.md 2026-12-11",
+      "text": "Write FR-18 and run the tests-suite repeats after the Go reset of 2026-12-18, then publish tests-suite revision 11.",
+      "disposition": "Deferred with (deferred:orchestrator). It is dated work, not unfinished work."
+    },
+    {
+      "id": "3.4",
+      "source": "plan.md 3.4; final-acceptance-fce53f2.json; measure/tech-debt.md 2026-12-11",
+      "text": "Part C build: duel ratings in the exporter and the ratings entries. It needs the second card with the duel result format and the 2026-12-20 date.",
+      "disposition": "Deferred with (deferred:orchestrator). A later track takes it when the card arrives."
+    },
+    {
+      "id": "Final acceptance nits F1 to F4",
+      "source": "final-acceptance-fce53f2.json nonblocking_findings",
+      "text": "A task 1.14 Review C wording claim, a 0-byte Phase 2e lint log, a later-commit coverage note, and the carried Phase 2d/2e record nits.",
+      "disposition": "Nonblocking record observations, already in the plan and measure/tech-debt.md; no text-debt update is warranted."
+    }
+  ],
+  "metadata_status_note": "The archived metadata.json holds status done, completed 2026-12-11, and a description equal to the Archived Tracks registry entry.",
+  "retained_evidence": [
+    "measure/runs/bench_evidence_20261207/final-acceptance-fce53f2.json",
+    "measure/runs/bench_evidence_20261207/final-acceptance-fce53f2.log",
+    "measure/runs/bench_evidence_20261207/final-acceptance-gate-fce53f2.log",
+    "measure/runs/bench_evidence_20261207/phase-acceptance-c6fda31.json",
+    "measure/runs/bench_evidence_20261207/phase-acceptance-77ba5f4.json",
+    "measure/runs/bench_evidence_20261207/phase-acceptance-p2e-a9afd6c.json",
+    "measure/runs/bench_evidence_20261207/review-a-9ca1945.json",
+    "measure/runs/bench_evidence_20261207/review-b-9ca1945.json",
+    "measure/runs/bench_evidence_20261207/review-c-9ca1945.json",
+    "measure/runs/bench_evidence_20261207/adversarial-9ca1945.json",
+    "measure/runs/bench_evidence_20261207/closeout-<head>.json",
+    "measure/runs/bench_evidence_20261207/closeout-<head>.log",
+    "measure/archive/bench_evidence_20261207/plan.md",
+    "measure/archive/bench_evidence_20261207/spec.md",
+    "measure/archive/bench_evidence_20261207/test-strategy.md",
+    "measure/archive/bench_evidence_20261207/design-note-ratings.md",
+    "measure/archive/bench_evidence_20261207/metadata.json",
+    "measure/archive/bench_evidence_20261207/automation-supervisor-closeout-manifest.json"
+  ],
+  "artifact_cleanup": {
+    "deleted": [],
+    "note": "The orchestrator named no bulky run artifacts. Every file under measure/runs/bench_evidence_20261207/ is retained and committed by explicit path. .opencode/, harness/harness/ and harness/wt.txt are PM-owned untracked paths and are left alone."
+  },
+  "registry": {
+    "moved_from_active": true,
+    "archived_section_entry": true,
+    "description_source": "metadata.json description",
+    "description_matches": true,
+    "index_paths_updated": true
+  },
+  "index_updates": [
+    "measure/index.md: added Specification, Implementation Plan, Design note and Track metadata rows for bench_evidence_20261207 under measure/archive/bench_evidence_20261207/."
+  ],
+  "reference_changes": [
+    "measure/tracks.md: removed the active-track bullet and the All tracks table row; added one Archived Tracks entry with the archive link and a description equal to metadata.json.",
+    "measure/index.md: added four archive-path reference rows.",
+    "measure/tech-debt.md: added the deferred-work section for tasks 1.32 and 3.4.",
+    "measure/archive/bench_evidence_20261207/plan.md: added (deferred:orchestrator) to tasks 1.32 and 3.4; marked task 3.3 [x].",
+    "measure/archive/bench_evidence_20261207/metadata.json: status done, completed 2026-12-11, description set to the closeout summary."
+  ],
+  "staged_paths": [
+    "measure/archive/bench_evidence_20261207/",
+    "measure/runs/bench_evidence_20261207/",
+    "measure/index.md",
+    "measure/tracks.md",
+    "measure/tech-debt.md"
+  ],
+  "unstaged_by_order": [
+    ".opencode/",
+    "harness/harness/",
+    "harness/wt.txt"
+  ]
+}

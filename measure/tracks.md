@@ -5,15 +5,11 @@
 - [~] **Track: Refresh the OpenCode Go catalog from the public models endpoint**
   *Link: [go_catalog_20261203](./tracks/go_catalog_20261203/)*
 
-- [~] **Track: Publish the bench evidence file and rewrite the standing routine**
-  *Link: [bench_evidence_20261207](./tracks/bench_evidence_20261207/)*
-
 ## All tracks
 
 | ID | Title | Type | Status | Created |
 |---|---|---|---|---|
 | go_catalog_20261203 | Refresh the OpenCode Go catalog from the public models endpoint | Chore | in progress | 2026-12-03 |
-| bench_evidence_20261207 | Publish the bench evidence file and rewrite the standing routine | Feature | in progress | 2026-12-07 |
 | duel_ratings_20261207 | Duel ratings for the evidence file (part C) | Chore | planned, starts after the Go reset 2026-12-18 | 2026-12-07 |
 | site_prose_20261206 | Cut the site prose to short bullet notes | Chore | waits, not done (PM 2026-12-07) | 2026-12-06 |
 | methodology_ruler_20261203 | Methodology ruler sentence | Chore | completed | 2026-12-03 |
@@ -44,6 +40,10 @@ These items have no date and no track yet.
   - *Link: [site_prose_20261206](./tracks/site_prose_20261206/)*
 
 ## Archived Tracks
+
+- [x] **Track: Publish the bench evidence file and rewrite the standing routine**
+  *Link: [bench_evidence_20261207](./archive/bench_evidence_20261207/)*
+  *Evidence file published (revision 12 on origin/main), standing routine live, two frozen publication days 2026-12-10 and 2026-12-11, design note done, deferred: 1.32 (Go reset 2026-12-18) and 3.4 (Part C, 2026-12-20).*
 
 - [x] **Track: Suite hash reads tracked files only**
   *Link: [provenance_untracked_20261203](./archive/provenance_untracked_20261203/)*

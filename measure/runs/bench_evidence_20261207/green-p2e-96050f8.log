@@ -1,0 +1,21 @@
+
+MEASURE_AGENT_RESULT
+role: jr-green
+status: blocked
+track: bench_evidence_20261207
+phase: Phase 2e: Part B ingest dirty-tree fix (FR-26)
+phase_base_sha: e3d7f0bd32c935f5c5b398261a83fe5ec5511772
+role_base_sha: 96050f8e63fd7862c0ebefefeb8c80fdbec69b29
+final_head: 96050f8e63fd7862c0ebefefeb8c80fdbec69b29
+commits: none
+red_change_verification: committed Red change 91b70eb766b8ee8744f2ef5c970e413782d64c9a is inside phase_base_sha..HEAD; the range changes only harness/tests/meta/evidence-file.test.ts and harness/tests/meta/standing-routine.test.ts
+implementation_attempt: added repeatable --job-output handling and PUBLISH_ALLOW-derived cron arguments in the working tree; no implementation commit was made
+blocked_reason: R-DT-5 fails after the six output arguments are passed. The immutable test replaces the fixture's already tracked harness/export-evidence.py stub after its initial commit, so its own tracked modification is an unlisted dirty path. The stub then rejects the job, although production only changes the six listed docs outputs. This test behavior conflicts with FR-26's six-output contract and cannot be repaired without editing the committed Red test.
+tests_run:
+- evidence-file Red command before implementation: exit 1; 148 tests, 145 passed, 3 failed (R-DT-1, R-DT-2, R-DT-4)
+- standing-routine Red command before implementation: exit 1; 97 tests, 95 passed, 2 failed (R-DT-5, R-DT-6)
+- evidence-file command after implementation attempt: exit 0; 148 tests passed
+- standing-routine command after implementation attempt: exit 1; 97 tests, 96 passed, 1 failed (R-DT-5); R-DT-6 passes
+files_changed: harness/export-evidence.py, harness/cron-daily.sh, measure/tracks/bench_evidence_20261207/plan.md; unrelated PM-owned dirty docs/assets/data/*.json, docs/index.html, .opencode/, harness/harness/, and harness/wt.txt were left untouched and unstaged
+handoff: Mid Red retry required. Exact question: Can Mid Red revise R-DT-5 so its fixture does not count the test's own modified tracked harness/export-evidence.py stub as an unlisted job output, while retaining proof that the six listed docs outputs pass and other tracked changes fail? Options: (A) make the exporter stub untracked or otherwise keep its source path clean during the job; (B) change the stub's dirty-tree simulation to model only generated docs outputs and add a separate check for rejection of an unrelated tracked path; (C) propose another Red-test correction that preserves the FR-26 contract. Do not change the implementation until the committed Red correction is available.
+END_MEASURE_AGENT_RESULT

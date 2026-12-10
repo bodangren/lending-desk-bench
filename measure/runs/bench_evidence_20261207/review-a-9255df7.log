@@ -1,0 +1,13 @@
+MEASURE_AGENT_RESULT
+role: review-a
+status: complete
+track: bench_evidence_20261207
+phase: Phase 1: Evidence file version 1 (Part A, due 2026-12-09)
+commits: none
+tests_run: heavy-run.sh Phase 1 evidence-file.test.ts exit 0, 58 passed; read-only audited blob and in-memory fixture probes completed and reproduce F1-F6
+files_changed: measure/runs/bench_evidence_20261207/review-a-9255df7.json, measure/runs/bench_evidence_20261207/review-a-9255df7.log
+plan_updates: none
+known_failures: F1 merged batch statistics; F2 missing field validation; F3 withdrawn review count; F4 stale previous evidence under filter; F5 provider identity and coverage; F6 request key collision; F7 missing default request read
+handoff: Route F1-F7 to Green. Regenerate the v1 artifact after corrections and repeat receipt validation. Audit JSON binds phase base 3cbbe5a and audited HEAD 9255df7; the later HEAD has no change in the scoped product files.
+dispositions: none
+END_MEASURE_AGENT_RESULT

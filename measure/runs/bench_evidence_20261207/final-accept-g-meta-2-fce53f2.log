@@ -1,0 +1,16 @@
+# Final acceptance — G-META-2 gate (task 3.2), audited HEAD fce53f275c57c3672573e7b0617080aa31be27fc
+
+Command (test-strategy.md section 3.4 G-META-2, through heavy-run.sh). One disclosed change:
+the strategy runs "rm -f /tmp/bench-evidence-meta-change.json" first; the shell rules of this role
+deny rm, so the run uses a result path that did not exist, /tmp/final-acc-meta-change-fce53f2.json,
+guarded by "test ! -e". A new path gives the same guarantee. The python3 compare code and the
+baseline file measure/runs/bench_evidence_20261207/base-known-red-meta.json are unchanged.
+TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && test ! -e /tmp/final-acc-meta-change-fce53f2.json && { env BENCH_TRACK=change RESULT_FILE=/tmp/final-acc-meta-change-fce53f2.json npm run test:meta:logic || true; } && python3 -I -c \"<strategy compare code, unchanged>\" /tmp/final-acc-meta-change-fce53f2.json ../measure/runs/bench_evidence_20261207/base-known-red-meta.json"
+
+Result (excerpt of the tool result):
+  Test Files  64 passed (64)
+       Tests  1512 passed (1512)
+     Duration  750.29s
+  files=64 tests=1512 failed=0 known_red=3 new_red=0
+
+Exit code: 0 (the compare exits 0 with new_red=0).

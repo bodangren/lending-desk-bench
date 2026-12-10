@@ -1,10 +1,11 @@
 {
   "id": "bench_evidence_20261207",
   "title": "Publish the bench evidence file and rewrite the standing routine",
-  "description": "Publish docs/assets/data/evidence.json revision 1 with batch and real-work rows by role type for every routed model, then rewrite the daily standing routine to the new method, then write the one-page duel ratings design note.",
+  "description": "Evidence file published (revision 12 on origin/main), standing routine live, two frozen publication days 2026-12-10 and 2026-12-11, design note done, deferred: 1.32 (Go reset 2026-12-18) and 3.4 (Part C, 2026-12-20).",
   "type": "Feature",
-  "status": "pending",
+  "status": "done",
   "created": "2026-12-07",
+  "completed": "2026-12-11",
   "author_model": "opencode-go/muse-spark-1.3-contributor",
   "source": {
     "method": "Export one versioned evidence file from the data on disk with an atomic publication, then rewrite the routine text and move the daily job, the session instructions, and the README method section under it, then fix the part C ratings format in a one-page design note.",

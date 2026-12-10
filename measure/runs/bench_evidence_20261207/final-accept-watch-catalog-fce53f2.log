@@ -1,0 +1,13 @@
+# Final acceptance — watch-catalog gate (task 3.2), audited HEAD fce53f275c57c3672573e7b0617080aa31be27fc
+
+Command (test-strategy.md section 3.1, one file, through heavy-run.sh):
+TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && BENCH_META=1 npx vitest run tests/meta/watch-catalog.test.ts --maxWorkers=1"
+
+Result (excerpt of the tool result):
+  Test Files  1 passed (1)
+       Tests  23 passed (23)
+     Duration  1.50s
+  === Total: 23 checks (PASS=23, FAIL=0) ===
+  WC-1 to WC-6 and WC-G1  PASS
+
+Exit code: 0 (Test Files 1 passed, no failed test).

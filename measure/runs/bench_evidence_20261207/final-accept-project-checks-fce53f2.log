@@ -1,0 +1,20 @@
+# Final acceptance — PROJECT_CHECKS gate (task 3.2), audited HEAD fce53f275c57c3672573e7b0617080aa31be27fc
+
+Command (test-strategy.md section 3.1 PROJECT_CHECKS, through heavy-run.sh). One disclosed change:
+the strategy runs "rm -f /tmp/bench-evidence-checks.json" first; the shell rules of this role deny rm,
+so the run uses a result path that did not exist, /tmp/final-acc-checks-fce53f2.json, guarded by
+"test ! -e". The python3 compare code and the baseline file
+measure/runs/bench_evidence_20261207/base-known-red.json are unchanged.
+TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && test ! -e /tmp/final-acc-checks-fce53f2.json && { env -u BENCH_TRACK RESULT_FILE=/tmp/final-acc-checks-fce53f2.json BENCH_META=1 npx vitest run schedule-tests model-guide-tests/leak-check.test.ts model-guide-tests/real-work.test.ts model-guide-tests/review-set.test.ts model-guide-tests/review-run.test.ts --maxWorkers=1 || true; } && python3 -I -c \"<strategy compare code, unchanged>\" /tmp/final-acc-checks-fce53f2.json ../measure/runs/bench_evidence_20261207/base-known-red.json"
+
+Result (excerpt of the tool result):
+  Test Files  6 failed | 22 passed (28)
+       Tests  34 failed | 461 passed (495)
+     Duration  799.15s
+  files=28 tests=495 failed=34 known_red=35 new_red=0
+
+Exit code: 0 (the compare exits 0 with new_red=0; 28 files and 495 tests meet the floor).
+The 34 failures are the allowed baseline reds: real-work 16; daily-publish-label L1 to L5;
+daily-publish-notice N1, N3, N4, N5, N7, N9; daily-heavy-steps H5 to H7;
+daily-schedule 6.4.2, 6.4.11, 6.4.14; opencode-host-isolation 1.
+The 35th baseline key (N14) is absent because FR-24 U3 renamed that case and it passes.

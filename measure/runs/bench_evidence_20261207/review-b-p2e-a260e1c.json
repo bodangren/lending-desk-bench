@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "role": "review-b",
+  "track": "bench_evidence_20261207",
+  "phase": "Phase 2e: Part B ingest dirty-tree fix (FR-26)",
+  "baseline_sha": "a260e1c7b25943520f04cd86f5739e511be17e21",
+  "phase_base_sha": "e3d7f0bd32c935f5c5b398261a83fe5ec5511772",
+  "role_base_sha": "a260e1c7b25943520f04cd86f5739e511be17e21",
+  "audited_head_sha": "a260e1c7b25943520f04cd86f5739e511be17e21",
+  "head_is_current": true,
+  "security_applicability": "applicable",
+  "status": "pass",
+  "summary": "FR-26 passes the Review B audit at a260e1c. The --job-output list holds six fixed paths and the check compares each dirty path with that list as an exact string. A tracked change in any other path still gives exit 2 and no file. The job builds the publish commit from PUBLISH_ALLOW in a worktree on origin/main, and the push does not force. These two boundaries did not change. The evidence file takes repository data from four paths, and three of them are listed job outputs. The fourth, review.json, is not listed, so a dirty copy stops the export. Four nits belong in measure/tech-debt.md.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "F1 [Nit] review-b: export-evidence.py:472-481 accepts each status except `??` on a listed path. This includes `T` (typechange, for example a file changed to a symlink) and `UU` or `AA` (unmerged). FR-26 names only a modified, a staged, or an unstaged change. publication_build (cron-daily.sh:302-305) follows a symlink through `-f` and `cp`, so the target content enters the publish commit. Rationale: the leak scan (cron-daily.sh:463-479) stays the control for that content, and a local writer can already change a listed file.",
+    "F2 [Nit] review-b: the INGEST SKIPPED branch (cron-daily.sh:1449-1455) publishes evidence.json and drops the ingest paths real-work.json, model-guide.json and index.html from the commit. real-work.json is a listed input of the same export (cron-daily.sh:1334, export-evidence.py:2253), and bench_commit stays HEAD (export-evidence.py:2241). The public rows then rest on work-tree data that origin/main does not hold. Rationale: FR-26 permits the dirty inputs and the evidence file holds aggregates only. This is a consistency gap for the spec owner.",
+    "F3 [Nit] review-b: generate-model-pages.py:263-268 rewrites the tracked docs/models/<id>.html pages before the export (cron-daily.sh:1167). A changed model name or a changed page template leaves a page dirty. That path is not a listed job output, so the export exits 2 and the job stops before the publish. Rationale: this agrees with the FR-26 rule and fails closed. It is an availability gap for the next list revision.",
+    "F4 [Nit] review-b: test-strategy.md section 7.8 says a prefix match falsifies R-DT-2. The unlisted path docs/assets/data/review.json (evidence-file.test.ts:670) shares no path prefix with a listed file. No R-DT case covers a rename, an absolute or `..` argument, a typechange, or a deleted listed path. Rationale: the exact set comparison (export-evidence.py:462, 480) holds these cases by code reading only."
+  ],
+  "evidence": [
+    "git rev-parse HEAD gives a260e1c7b25943520f04cd86f5739e511be17e21, which equals audited_head_sha and role_base_sha; the audited head is current.",
+    "git status --porcelain shows six modified docs/ paths (.opencode/, harness/harness/ and harness/wt.txt are untracked); git diff --stat a260e1c -- harness measure docs lists only those six PM-owned docs files, so the audited code equals the work tree.",
+    "git diff --stat e3d7f0b..a260e1c changes harness/cron-daily.sh (7 added lines at 1332-1338), harness/export-evidence.py, the two Red test files, spec.md, test-strategy.md, plan.md and measure/runs logs; no publish helper, allowlist or push line changed.",
+    "The --job-output values come from a for loop over PUBLISH_ALLOW with a case of six quoted literals (cron-daily.sh:1332-1338); the array has one definition (cron-daily.sh:98-107) and no later assignment, so no environment variable or external input widens the list.",
+    "cron-daily.sh passes each value as EVIDENCE_ARGS+=(--job-output \"$path\") and runs the exporter through \"${EVIDENCE_ARGS[@]}\" (cron-daily.sh:1335, 1340); no eval and no unquoted expansion occurs, so a path cannot inject shell syntax.",
+    "parse_args rejects an absolute path and a path that holds `..` (export-evidence.py:390-392). The exporter uses a job-output value only as a member of a set (export-evidence.py:462); it opens no file through that value.",
+    "check_clean_tree reads `git status --porcelain -z` (export-evidence.py:451). With -z, git prints each path as raw bytes with no quoting, so a quoted or escaped path cannot take the shape of a listed path.",
+    "The comparison is `path not in allowed` on a set of exact strings (export-evidence.py:462, 480). A case variant, a Unicode lookalike, a trailing character, a longer path with a listed prefix and a directory name each miss the set and give exit 2.",
+    "For a status that holds R or C, the code reads the next NUL entry as the second path and tests both paths (export-evidence.py:474-481). The order of the two entries therefore does not matter: a rename from harness/ into a listed path, or the reverse, gives exit 2.",
+    "An unstaged rename appears in porcelain v1 as ` D` on the old path and `??` on the new path; the ` D` entry is not listed and gives exit 2.",
+    "Only `??` entries are skipped (export-evidence.py:472-473), which is the rule from before this change. The publish commit cannot take an untracked path: publication_build copies PUBLISH_PATHS only and runs git add on those paths in the publication worktree (cron-daily.sh:300-307).",
+    "PUBLISH_ALLOW (cron-daily.sh:98-107), publication_paths_allowed (cron-daily.sh:408-437), publication_scan (cron-daily.sh:463-479) and publication_prepare (cron-daily.sh:484-502) are byte-identical to the phase base.",
+    "The publication worktree starts at origin/main after a fetch (cron-daily.sh:1426-1437). The push is `git push origin \"${DOCS_SHA}:main\"` with no force option (cron-daily.sh:1470-1473), and the local update is `git merge --ff-only` (cron-daily.sh:1485).",
+    "The exporter takes repository data from docs/assets/data/benchmark.json, tracks.json, review.json and real-work.json (export-evidence.py:2247-2254). The first, second and fourth are listed job outputs. review.json is not listed, so a tracked change in it gives exit 2; R-DT-2 asserts this.",
+    "The other repository reads are harness/revisions.ts and harness/model-guide/routes.json (export-evidence.py:659, 707); a tracked change under harness/ is not listed and gives exit 2.",
+    "check_clean_tree runs before any read of the source files and before the atomic write (export-evidence.py:2245, 2467-2471). A Fail gives exit 2 with one line on stderr and no output file (export-evidence.py:2444-2446).",
+    "Without the flag, check_clean_tree keeps the old branch and the old rule (export-evidence.py:437-447); EV-6 and R-DT-3 pass at HEAD.",
+    "BENCH_META=1 npx vitest run tests/meta/evidence-file.test.ts --maxWorkers=1: exit 0, 148 tests passed, 149 checks passed, 0 failed, including EV-6, R-DT-1, R-DT-2, R-DT-3 and R-DT-4.",
+    "The committed gate log green-gate-p2e-standing-routine-7754d4f.log (lines 393-395, 473) shows R-DT-5, R-DT-5b and R-DT-6 PASS and 98 of 98 tests passed; this role did not run that file again.",
+    "bash -n harness/cron-daily.sh exits 0; python3 -m py_compile harness/export-evidence.py exits 0.",
+    "A2 is not triggered: no code or test line of this change flips a draft to published status, and the publication carries model and evidence rows, not a named school or person.",
+    "A6 holds: measure/tracks.md (lines 9 and 16) makes no security-resolved claim for this track, and the adversarial rows R-DT-1 to R-DT-6 are green at HEAD."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git status --short; git log --oneline -8; git diff --stat e3d7f0bd32c935f5c5b398261a83fe5ec5511772 a260e1c7b25943520f04cd86f5739e511be17e21",
+    "git diff e3d7f0b..a260e1c -- harness/cron-daily.sh harness/export-evidence.py",
+    "git diff e3d7f0b..a260e1c -- harness/tests/meta/evidence-file.test.ts harness/tests/meta/standing-routine.test.ts measure/tracks/bench_evidence_20261207/spec.md measure/tracks/bench_evidence_20261207/test-strategy.md",
+    "git status --porcelain; git diff --stat a260e1c -- harness measure docs; git log --format='%h %s' e3d7f0b..a260e1c",
+    "bash -n harness/cron-daily.sh",
+    "python3 -m py_compile harness/export-evidence.py",
+    "grep -n 'PUBLISH_ALLOW|publication_paths_allowed|publication_path_set|publication_prepare|publication_scan|git push|--force|git add|git commit|PUSH_DONE|ff-only|bench-commit|EVIDENCE_ARGS|check_clean_tree' harness/cron-daily.sh",
+    "TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && BENCH_META=1 npx vitest run tests/meta/evidence-file.test.ts --maxWorkers=1\"",
+    "grep -n 'R-DT|Tests |Test Files|passed|failed' measure/runs/bench_evidence_20261207/green-gate-p2e-standing-routine-7754d4f.log"
+  ],
+  "changed_files": [
+    "harness/cron-daily.sh",
+    "harness/export-evidence.py",
+    "harness/tests/meta/evidence-file.test.ts",
+    "harness/tests/meta/standing-routine.test.ts",
+    "measure/tracks/bench_evidence_20261207/spec.md",
+    "measure/tracks/bench_evidence_20261207/test-strategy.md",
+    "measure/tracks/bench_evidence_20261207/plan.md",
+    "measure/runs/bench_evidence_20261207/green-gate-p2e-*.log",
+    "measure/runs/bench_evidence_20261207/red-p2e-*.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "volcengine-agent-plan/glm-5.4#high",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 4,
+      "evidence": "R-DT-1 to R-DT-4 pass and export-evidence.py:462-481 compares exact paths and both paths of a rename; the edge is that a typechange or an unmerged state on a listed path also passes (F1)."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 4,
+      "evidence": "Each row of test-strategy.md 7.8 has an asserting case that passed in my run of evidence-file.test.ts (148 passed); no case covers a rename, an absolute or `..` argument, a typechange or a deleted listed path (F4)."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 5,
+      "evidence": "git diff --stat e3d7f0b..a260e1c lists harness/cron-daily.sh, harness/export-evidence.py, the two Red test files, the three track documents and measure/runs logs only."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 5,
+      "evidence": "Each claim in this result names a file:line, and I ran evidence-file.test.ts at HEAD with exit 0 and 148 passed; the job-wiring rows rest on the committed gate log at lines 393-395 and 473."
+    }
+  ]
+}
