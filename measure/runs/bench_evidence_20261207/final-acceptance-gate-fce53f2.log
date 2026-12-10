@@ -1,0 +1,2 @@
+FAIL: track still has 1 non-deferred incomplete tasks
+GATE_EXIT=1
