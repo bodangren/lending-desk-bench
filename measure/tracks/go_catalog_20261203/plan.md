@@ -631,7 +631,7 @@ TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.s
   `Test Files  65 passed (65)` and `Tests  1521 passed (1521)`; log
   `measure/runs/go_catalog_20261203/gate-change.log`. Both logs hold no `FAIL`
   line. GATE_PARSE passes on both logs. No test fails.
-- [ ] 5.4 After the final runner-input change, stop the timer with
+- [x] 5.4 `56fcc18` After the final runner-input change, stop the timer with
   `systemctl --user stop lending-desk-daily.timer`. Check
   `systemctl --user is-active lending-desk-daily.service`.
   Wait until the service is inactive before regrade. Record the current
@@ -641,6 +641,24 @@ TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.s
   Capture the manifest with
   `python3 harness/score-go-manifest.py runs/*/artifacts/score.json > measure/runs/go_catalog_20261203/score-go-before.sha256`.
   Owner role: jr-green.
+  Evidence: `systemctl --user stop lending-desk-daily.timer` exits 0 at
+  2026-12-11T03:02:46+07:00. `is-active` prints `inactive` for the timer and
+  `failed` for the service (main PID exited at 2026-12-11 01:02:05; no run is
+  active or activating). Log:
+  `measure/runs/go_catalog_20261203/timer-stop.log`. The timer stays stopped.
+  Baseline commit `ae38f5bc71278974cb73c347bc2f6e2a73b5b38a` is recorded at
+  `measure/runs/go_catalog_20261203/baseline-commit.txt`, and
+  `git diff --quiet <sha> -- docs/assets/data/benchmark.json` exits 0.
+  `score-go-before.sha256` holds 537 lines, equal to the 537 score files; one
+  line is `INVALID_JSON` for the 0-byte
+  `runs/control-sensitivity-b-image-response-21-muft54l5-e0f89a/artifacts/score.json`.
+  The Pi hash at `measure/runs/go_catalog_20261203/pi-before.txt` is
+  `PI_RUNS=95` and
+  `PI_SHA=75a26fe8078f986addf97483b59c89776094d6649f10a6ce1aeec74c3ed32007`.
+  The stale TRUSTED list at
+  `measure/runs/go_catalog_20261203/trusted-before.txt` holds 136 run IDs
+  from `score-freshness.ts --many`, sorted with `LC_ALL=C sort -u`.
+  Evidence commit `56fcc18`.
 - [ ] 5.5 Run the full regrade through
   `/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh`, with
   `HEAVY_RUN_TIMEOUT_S=21600` and `TMPDIR=/tmp/pg-green`. Set `WEEKS` to
