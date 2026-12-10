@@ -1,8 +1,8 @@
 {
   "schema": "bench-evidence/1",
-  "revision": 11,
-  "published_at": "2026-12-10T02:30:13Z",
-  "bench_commit": "b5831956c4aab88ecabbdceed70efac404ef40d4",
+  "revision": 12,
+  "published_at": "2026-12-10T18:01:52Z",
+  "bench_commit": "313e5e22d21a29b5b0f7a794906f100bf77202a4",
   "suites": [
     {
       "id": "build",
@@ -2703,12 +2703,12 @@
         "from": "2026-12-10",
         "to": "2026-12-10"
       },
-      "tasks": 78,
-      "known": 145,
-      "accepted": 20,
-      "first_round_accepted": 19,
-      "rework_rounds": 10,
-      "gate_runs": 203,
+      "tasks": 74,
+      "known": 146,
+      "accepted": 17,
+      "first_round_accepted": 16,
+      "rework_rounds": 9,
+      "gate_runs": 213,
       "escapes": 0,
       "provider_errors": 12,
       "tokens": null,
@@ -2735,12 +2735,12 @@
         "from": "2026-12-10",
         "to": "2026-12-10"
       },
-      "tasks": 40,
-      "known": 86,
-      "accepted": 18,
-      "first_round_accepted": 14,
-      "rework_rounds": 10,
-      "gate_runs": 142,
+      "tasks": 32,
+      "known": 87,
+      "accepted": 13,
+      "first_round_accepted": 10,
+      "rework_rounds": 13,
+      "gate_runs": 146,
       "escapes": 0,
       "provider_errors": 15,
       "tokens": null,
@@ -2779,6 +2779,37 @@
     },
     {
       "model": {
+        "key": "minimax-m3.1-flash",
+        "canonical_id": null,
+        "family": "MiniMax M3.1 Flash"
+      },
+      "effort": "default",
+      "role_type": "build",
+      "area": "real_work",
+      "suite": null,
+      "evidence_date": "2026-12-10",
+      "routes": [
+        "minimax-cn-coding-plan/MiniMax-M3.1-Flash"
+      ],
+      "counted": false,
+      "not_counted_reason": "accepted, known and tasks out of order",
+      "window": {
+        "from": "2026-12-10",
+        "to": "2026-12-10"
+      },
+      "tasks": 39,
+      "known": 220,
+      "accepted": 12,
+      "first_round_accepted": 5,
+      "rework_rounds": 37,
+      "gate_runs": 470,
+      "escapes": 0,
+      "provider_errors": 32,
+      "tokens": null,
+      "tokens_note": "real-work source has no four-class producer-round split"
+    },
+    {
+      "model": {
         "key": "deepseek-flash",
         "canonical_id": null,
         "family": null
@@ -2798,12 +2829,12 @@
         "from": "2026-12-10",
         "to": "2026-12-10"
       },
-      "tasks": 27,
-      "known": 90,
+      "tasks": 31,
+      "known": 95,
       "accepted": 9,
       "first_round_accepted": 3,
-      "rework_rounds": 13,
-      "gate_runs": 229,
+      "rework_rounds": 15,
+      "gate_runs": 260,
       "escapes": 0,
       "provider_errors": 0,
       "tokens": null,
@@ -2830,45 +2861,14 @@
         "from": "2026-12-10",
         "to": "2026-12-10"
       },
-      "tasks": 91,
+      "tasks": 72,
       "known": 430,
-      "accepted": 30,
-      "first_round_accepted": 5,
-      "rework_rounds": 84,
+      "accepted": 16,
+      "first_round_accepted": 2,
+      "rework_rounds": 63,
       "gate_runs": 873,
       "escapes": 0,
       "provider_errors": 49,
-      "tokens": null,
-      "tokens_note": "real-work source has no four-class producer-round split"
-    },
-    {
-      "model": {
-        "key": "minimax-m3.1-flash",
-        "canonical_id": null,
-        "family": "MiniMax M3.1 Flash"
-      },
-      "effort": "default",
-      "role_type": "build",
-      "area": "real_work",
-      "suite": null,
-      "evidence_date": "2026-12-10",
-      "routes": [
-        "minimax-cn-coding-plan/MiniMax-M3.1-Flash"
-      ],
-      "counted": false,
-      "not_counted_reason": "accepted, known and tasks out of order",
-      "window": {
-        "from": "2026-12-10",
-        "to": "2026-12-10"
-      },
-      "tasks": 40,
-      "known": 215,
-      "accepted": 15,
-      "first_round_accepted": 1,
-      "rework_rounds": 43,
-      "gate_runs": 445,
-      "escapes": 0,
-      "provider_errors": 32,
       "tokens": null,
       "tokens_note": "real-work source has no four-class producer-round split"
     },
@@ -2893,11 +2893,11 @@
         "from": "2026-12-10",
         "to": "2026-12-10"
       },
-      "tasks": 2,
+      "tasks": 1,
       "known": 35,
-      "accepted": 2,
+      "accepted": 1,
       "first_round_accepted": null,
-      "rework_rounds": 3,
+      "rework_rounds": 1,
       "gate_runs": 141,
       "escapes": 0,
       "provider_errors": 17,
@@ -2929,7 +2929,7 @@
       "accepted": 0,
       "first_round_accepted": null,
       "rework_rounds": 0,
-      "gate_runs": 42,
+      "gate_runs": 49,
       "escapes": 0,
       "provider_errors": 2,
       "tokens": null,
@@ -3018,7 +3018,7 @@
         "from": "2026-12-10",
         "to": "2026-12-10"
       },
-      "tasks": 3,
+      "tasks": 1,
       "known": 5,
       "accepted": 1,
       "first_round_accepted": null,
@@ -3178,11 +3178,11 @@
         "to": "2026-12-10"
       },
       "tasks": null,
-      "known": 969,
+      "known": 970,
       "accepted": null,
       "first_round_accepted": null,
       "rework_rounds": null,
-      "gate_runs": 969,
+      "gate_runs": 970,
       "escapes": 0,
       "provider_errors": 38,
       "tokens": null,
@@ -3305,11 +3305,11 @@
         "to": "2026-12-10"
       },
       "tasks": null,
-      "known": 293,
+      "known": 296,
       "accepted": null,
       "first_round_accepted": null,
       "rework_rounds": null,
-      "gate_runs": 293,
+      "gate_runs": 296,
       "escapes": 0,
       "provider_errors": 17,
       "tokens": null,
@@ -3652,11 +3652,11 @@
         "to": "2026-12-10"
       },
       "tasks": null,
-      "known": 38,
+      "known": 40,
       "accepted": null,
       "first_round_accepted": null,
       "rework_rounds": null,
-      "gate_runs": 38,
+      "gate_runs": 40,
       "escapes": 0,
       "provider_errors": 0,
       "tokens": null,
@@ -3683,11 +3683,11 @@
         "to": "2026-12-10"
       },
       "tasks": null,
-      "known": 168,
+      "known": 175,
       "accepted": null,
       "first_round_accepted": null,
       "rework_rounds": null,
-      "gate_runs": 168,
+      "gate_runs": 175,
       "escapes": 6,
       "provider_errors": 4,
       "tokens": null,
@@ -3921,7 +3921,7 @@
       "role_type": "review",
       "area": "real_work",
       "suite": null,
-      "evidence_date": "2026-12-09",
+      "evidence_date": "2026-12-10",
       "routes": [
         "minimax-cn-coding-plan/MiniMax-M3.1-Flash"
       ],
@@ -3932,14 +3932,14 @@
       "not_counted_reason": null,
       "window": {
         "from": "2026-10-28",
-        "to": "2026-12-09"
+        "to": "2026-12-10"
       },
-      "decided": 164,
-      "runs_checked": 10,
-      "runs_unchecked": 154,
-      "pass": 115,
+      "decided": 171,
+      "runs_checked": 14,
+      "runs_unchecked": 157,
+      "pass": 122,
       "fail": 49,
-      "pass_rate": 0.7012,
+      "pass_rate": 0.7135,
       "roles": [
         "adversarial",
         "review-a",
@@ -4073,7 +4073,7 @@
       "role_type": "review",
       "area": "real_work",
       "suite": null,
-      "evidence_date": "2026-12-08",
+      "evidence_date": "2026-12-10",
       "routes": [
         "minimax-cn-coding-plan/MiniMax-M3#high",
         "volcengine-agent-plan/minimax-m3#high"
@@ -4086,14 +4086,14 @@
       "not_counted_reason": null,
       "window": {
         "from": "2026-10-26",
-        "to": "2026-12-08"
+        "to": "2026-12-10"
       },
-      "decided": 36,
-      "runs_checked": 2,
-      "runs_unchecked": 34,
-      "pass": 26,
+      "decided": 38,
+      "runs_checked": 3,
+      "runs_unchecked": 35,
+      "pass": 28,
       "fail": 10,
-      "pass_rate": 0.7222,
+      "pass_rate": 0.7368,
       "roles": [
         "adversarial",
         "review-a",
@@ -4420,7 +4420,7 @@
       "role_type": "tests",
       "area": "real_work",
       "suite": null,
-      "evidence_date": "2026-12-05",
+      "evidence_date": "2026-12-10",
       "routes": [
         "minimax-cn-coding-plan/MiniMax-M3.1-Flash"
       ],
@@ -4431,12 +4431,12 @@
       "not_counted_reason": null,
       "window": {
         "from": "2026-11-07",
-        "to": "2026-12-05"
+        "to": "2026-12-10"
       },
-      "decided": 30,
-      "runs_checked": 0,
+      "decided": 33,
+      "runs_checked": 3,
       "runs_unchecked": 30,
-      "pass": 30,
+      "pass": 33,
       "fail": 0,
       "pass_rate": 1.0,
       "roles": [
@@ -5075,7 +5075,7 @@
       "role_type": "review",
       "area": "real_work",
       "suite": null,
-      "evidence_date": "2026-12-09",
+      "evidence_date": "2026-12-10",
       "routes": [
         "opencode-go/hy4-flash-free#high",
         "opencode/hy4-flash-free#high"
@@ -5088,14 +5088,14 @@
       "not_counted_reason": null,
       "window": {
         "from": "2026-11-17",
-        "to": "2026-12-09"
+        "to": "2026-12-10"
       },
-      "decided": 100,
-      "runs_checked": 2,
-      "runs_unchecked": 98,
-      "pass": 71,
+      "decided": 104,
+      "runs_checked": 4,
+      "runs_unchecked": 100,
+      "pass": 75,
       "fail": 29,
-      "pass_rate": 0.71,
+      "pass_rate": 0.7212,
       "roles": [
         "adversarial",
         "review-b",
@@ -5114,7 +5114,7 @@
       "role_type": "review",
       "area": "real_work",
       "suite": null,
-      "evidence_date": "2026-12-09",
+      "evidence_date": "2026-12-10",
       "routes": [
         "openai/gpt-6.2-sol#high"
       ],
@@ -5125,14 +5125,14 @@
       "not_counted_reason": null,
       "window": {
         "from": "2026-11-19",
-        "to": "2026-12-09"
+        "to": "2026-12-10"
       },
-      "decided": 812,
-      "runs_checked": 69,
-      "runs_unchecked": 743,
+      "decided": 814,
+      "runs_checked": 70,
+      "runs_unchecked": 744,
       "pass": 410,
-      "fail": 402,
-      "pass_rate": 0.5049,
+      "fail": 404,
+      "pass_rate": 0.5037,
       "roles": [
         "adversarial",
         "review-a",
@@ -5339,7 +5339,7 @@
       "role_type": "review",
       "area": "real_work",
       "suite": null,
-      "evidence_date": "2026-12-08",
+      "evidence_date": "2026-12-10",
       "routes": [
         "claude-agent/sonnet#xhigh"
       ],
@@ -5350,14 +5350,14 @@
       "not_counted_reason": null,
       "window": {
         "from": "2026-11-24",
-        "to": "2026-12-08"
+        "to": "2026-12-10"
       },
-      "decided": 112,
-      "runs_checked": 6,
+      "decided": 113,
+      "runs_checked": 7,
       "runs_unchecked": 106,
       "pass": 78,
-      "fail": 34,
-      "pass_rate": 0.6964,
+      "fail": 35,
+      "pass_rate": 0.6903,
       "roles": [
         "adversarial",
         "review-a",
@@ -7824,12 +7824,6 @@
       "reason": "no batch path for this provider"
     },
     {
-      "id": "deepseek-flash|high|tests",
-      "state": "scored",
-      "date": "2026-12-09",
-      "reason": "counted row with newer evidence_date"
-    },
-    {
       "id": "deepseek-v4.1-flash|high|acceptance",
       "state": "scored",
       "date": "2026-12-10",
@@ -7966,12 +7960,6 @@
       "state": "scheduled",
       "date": "2026-12-11",
       "reason": "next routine run"
-    },
-    {
-      "id": "gpt-6-luna|high|tests",
-      "state": "scored",
-      "date": "2026-12-09",
-      "reason": "counted row with newer evidence_date"
     },
     {
       "id": "gpt-6.1-terra|high|review",
