@@ -1640,6 +1640,175 @@ describe("Phase 2e adversarial job rows", () => {
     const day2 = runRealEvidenceDay(f, pick, batchLog, "2026-12-20");
     expect([0, 3].includes(day2.status as number), `ADV-DT-15 day 2 must exit 0 or 3; got ${day2.status}\n${day2.stdout}\n${day2.stderr}`).toBe(true);
   });
+
+  // ---------- Phase 2e adversarial job rows, second round (ADV-DT-23 to ADV-DT-26) ----------
+
+  /**
+   * Ingest hook for the multi-day rows: it rewrites the six tracked docs paths
+   * and sets a benchmark score that changes with the day, so every day changes
+   * the evidence content and the export writes a new revision.
+   */
+  function ingestDailyRewriteStub(log: string, repo: string): void {
+    script(join(repo, "harness/model-guide/ingest.sh"), `#!/usr/bin/env bash
+set -euo pipefail
+printf 'ingest\\n' >> ${JSON.stringify(log)}
+python3 - ${JSON.stringify(repo)} <<'PY'
+import json, os, sys
+repo = sys.argv[1]
+day = int(os.environ.get("BENCH_DAILY_DATE", "2026-12-19")[-2:])
+score = 90 + (day - 18)
+path = os.path.join(repo, "docs/assets/data/benchmark.json")
+with open(path, encoding="utf-8") as handle:
+    doc = json.load(handle)
+doc["models"][0]["score"]["total"] = score
+with open(path, "w", encoding="utf-8") as handle:
+    json.dump(doc, handle, indent=2)
+for rel in ["docs/assets/data/bugfix.json", "docs/assets/data/model-guide.json",
+            "docs/assets/data/tracks.json", "docs/assets/data/real-work.json"]:
+    full = os.path.join(repo, rel)
+    text = "{}"
+    if os.path.exists(full):
+        with open(full, encoding="utf-8") as handle:
+            text = handle.read()
+    with open(full, "w", encoding="utf-8") as handle:
+        handle.write(text.rstrip("\\n") + "\\n")
+with open(os.path.join(repo, "docs/index.html"), "a", encoding="utf-8") as handle:
+    handle.write("<!-- ingest -->\\n")
+PY
+`);
+  }
+
+  /**
+   * Seed a job copy for the multi-day rows. The tracked evidence.json holds the
+   * real revision 1 export. A path in `extraTracked` is committed clean, so a
+   * case can dirty it after the seed.
+   */
+  function seedDailyEvidenceRepo(f: Fixture, extraTracked: string[] = []): void {
+    installRealExporter(f);
+    ingestDailyRewriteStub(join(f.root, "advdt-daily-ingest-log.txt"), f.repo);
+    for (const rel of ["docs/assets/data/bugfix.json", "docs/assets/data/model-guide.json"]) {
+      if (!existsSync(join(f.repo, rel))) writeFileSync(join(f.repo, rel), "{}\n");
+    }
+    for (const rel of extraTracked) writeFileSync(join(f.repo, rel), "seed\n");
+    git(["add", "-A"], f.repo, f.home);
+    git(["commit", "-qm", "seed real evidence inputs"], f.repo, f.home);
+    const first = spawnSync("python3", ["harness/export-evidence.py", "--out", "docs/assets/data/evidence.json"], {
+      cwd: f.repo, encoding: "utf8",
+      env: { PATH: `${dirname(process.execPath)}:/usr/bin:/bin`, HOME: f.home, LANG: "C.UTF-8" },
+    });
+    if (first.status !== 0) throw new Error(`ADV-DT seed: the first real export must exit 0; ${first.stdout}${first.stderr}`);
+    git(["add", "-A"], f.repo, f.home);
+    git(["commit", "-qm", "seed evidence revision 1"], f.repo, f.home);
+    git(["push", "-q", "origin", "main"], f.repo, f.home);
+  }
+
+  /** The published evidence document on origin/main. */
+  function publishedEvidence(f: Fixture): Json {
+    return JSON.parse(git(["show", "main:docs/assets/data/evidence.json"], f.origin, f.home)) as Json;
+  }
+
+  // ADV-DT-23 falsified by: a chain that stops after the first day, or a
+  // published revision that does not rise on each day.
+  jobCase("ADV-DT-23 three successive days each export and each published revision rises by one", (f) => {
+    seedDailyEvidenceRepo(f);
+    const seedRevision = Number(readJson(join(f.repo, "docs/assets/data/evidence.json")).revision);
+    const { pick, batchLog } = fr24Setup(f, 10, 10);
+    const revisions: number[] = [];
+    for (const date of ["2026-12-19", "2026-12-20", "2026-12-21"]) {
+      const r = runRealEvidenceDay(f, pick, batchLog, date);
+      expect(r.status, `ADV-DT-23 ${date}: the day must exit 0; got ${r.status}\n${r.stdout}\n${r.stderr}`).toBe(0);
+      const tree = readJson(join(f.repo, "docs/assets/data/evidence.json"));
+      revisions.push(Number(tree.revision));
+      const published = publishedEvidence(f);
+      expect(Number(published.revision),
+        `ADV-DT-23 ${date}: the published revision must equal the work-tree revision; stdout=${r.stdout}\n${r.stderr}`)
+        .toBe(Number(tree.revision));
+    }
+    expect(revisions[0], `ADV-DT-23: the first day must write one revision past the seed ${seedRevision}`).toBe(seedRevision + 1);
+    expect(revisions[1], "ADV-DT-23: the second day must rise by 1").toBe(revisions[0] + 1);
+    expect(revisions[2], "ADV-DT-23: the third day must rise by 1").toBe(revisions[1] + 1);
+  });
+
+  // ADV-DT-24 falsified by: a check that accepts an unlisted tracked change
+  // because the seven listed paths are dirty too.
+  jobCase("ADV-DT-24 a day with an unlisted tracked change exits 2 and writes no evidence file", (f) => {
+    seedDailyEvidenceRepo(f, ["notes.txt"]);
+    const { pick, batchLog } = fr24Setup(f, 10, 10);
+    const day1 = runRealEvidenceDay(f, pick, batchLog, "2026-12-19");
+    expect(day1.status, `ADV-DT-24 day 1 must exit 0; got ${day1.status}\n${day1.stdout}\n${day1.stderr}`).toBe(0);
+    const afterDay1 = readFileSync(join(f.repo, "docs/assets/data/evidence.json"), "utf8");
+    writeFileSync(join(f.repo, "notes.txt"), "an unlisted tracked change\n");
+    const day2 = runRealEvidenceDay(f, pick, batchLog, "2026-12-20");
+    expect(day2.status, `ADV-DT-24 day 2 must exit 2; got ${day2.status}\n${day2.stdout}\n${day2.stderr}`).toBe(2);
+    expect(`${day2.stdout}${day2.stderr}`, "ADV-DT-24: the job must name the exporter failure")
+      .toContain("DAILY FAIL evidence: exporter exited 2");
+    expect(`${day2.stdout}${day2.stderr}`, "ADV-DT-24: the exporter must give the dirty-tree reason")
+      .toContain("dirty tree: the repository has uncommitted changes");
+    const afterDay2 = readFileSync(join(f.repo, "docs/assets/data/evidence.json"), "utf8");
+    expect(afterDay2, "ADV-DT-24: the refused export must not write the evidence file").toBe(afterDay1);
+  });
+
+  // ADV-DT-25 falsified by: a skip day that leaves a state the next day
+  // cannot export from.
+  jobCase("ADV-DT-25 a skip day then a publish day export and publish a new revision", (f) => {
+    seedDailyEvidenceRepo(f);
+    const seedRevision = Number(readJson(join(f.repo, "docs/assets/data/evidence.json")).revision);
+    const { pick, batchLog } = fr24Setup(f, 10, 10);
+    const skip = runJob(f, "write", { env: fr24Env(f, pick, batchLog, "2026-12-19", false) });
+    expect([0, 3].includes(skip.status as number),
+      `ADV-DT-25 skip day: the job must exit 0 or 3; got ${skip.status}\n${skip.stdout}\n${skip.stderr}`).toBe(true);
+    expect(`${skip.stdout}${skip.stderr}`, "ADV-DT-25 skip day: the job must not fail").not.toContain("DAILY FAIL");
+    const publish = runRealEvidenceDay(f, pick, batchLog, "2026-12-20");
+    expect(publish.status, `ADV-DT-25 publish day must exit 0; got ${publish.status}\n${publish.stdout}\n${publish.stderr}`).toBe(0);
+    const publishedRevision = Number(publishedEvidence(f).revision);
+    expect(publishedRevision, `ADV-DT-25: the published revision must rise past the seed ${seedRevision}`).toBeGreaterThan(seedRevision);
+    expect(publishedRevision, "ADV-DT-25: the published revision must not skip a number").toBeLessThanOrEqual(seedRevision + 2);
+  });
+
+  // ADV-DT-26 falsified by: a day that passes fewer or more paths, or a
+  // repeated value.
+  jobCase("ADV-DT-26 every export call of a three-day run passes exactly seven paths", (f) => {
+    const { pick, batchLog } = fr24Setup(f, 10, 10);
+    const argvLog = join(f.root, "advdt26-export-argv.txt");
+    writeFileSync(argvLog, "");
+    ingestRewriteStub(join(f.repo, "harness/model-guide/ingest.sh"), join(f.root, "advdt26-ingest-log.txt"), f.repo);
+    script(join(f.repo, "harness/export-evidence.py"), argvLoggingExporter(argvLog));
+    seedIngestOutputs(f);
+    const days: Array<[string, boolean]> = [["2026-12-19", true], ["2026-12-20", false], ["2026-12-21", true]];
+    for (const [date, picked] of days) {
+      const r = runJob(f, "write", { env: fr24Env(f, pick, batchLog, date, picked) });
+      expect([0, 3].includes(r.status as number),
+        `ADV-DT-26 ${date}: the job must exit 0 or 3; got ${r.status}\n${r.stdout}\n${r.stderr}`).toBe(true);
+    }
+    const argv = logLines(argvLog).map((line) => JSON.parse(line) as string[]);
+    expect(argv.length, "ADV-DT-26: the exporter must run once on each of the three days").toBe(3);
+    for (const args of argv) {
+      const values = jobOutputValues(args);
+      expect(values.length, "ADV-DT-26: every export call must pass seven paths").toBe(JOB_OUTPUT_PATHS.length);
+      expect([...values].sort(), "ADV-DT-26: the list must equal the six ingest outputs plus evidence.json")
+        .toEqual([...JOB_OUTPUT_PATHS].sort());
+      expect(new Set(values).size, "ADV-DT-26: the list must hold no duplicate value").toBe(values.length);
+    }
+  });
+
+  // ADV-DT-28 falsified by: a day that stops at the dirty-tree check because
+  // the seventh path is missing from the work tree.
+  jobCase("ADV-DT-28 a day whose seventh path was deleted from the work tree still exports a valid document", (f) => {
+    seedDailyEvidenceRepo(f);
+    const { pick, batchLog } = fr24Setup(f, 10, 10);
+    const day1 = runRealEvidenceDay(f, pick, batchLog, "2026-12-19");
+    expect(day1.status, `ADV-DT-28 day 1 must exit 0; got ${day1.status}\n${day1.stdout}\n${day1.stderr}`).toBe(0);
+    rmSync(join(f.repo, "docs/assets/data/evidence.json"));
+    const day2 = runRealEvidenceDay(f, pick, batchLog, "2026-12-20");
+    expect([0, 3].includes(day2.status as number),
+      `ADV-DT-28 day 2 must export; got ${day2.status}\n${day2.stdout}\n${day2.stderr}`).toBe(true);
+    expect(`${day2.stdout}${day2.stderr}`, "ADV-DT-28: the deleted path must not stop the export at the dirty-tree check")
+      .not.toContain("dirty tree: the repository has uncommitted changes");
+    const published = publishedEvidence(f);
+    expect(Object.keys(published).sort(), "ADV-DT-28: the published document must hold the FR-1 keys")
+      .toEqual(["bench_commit", "published_at", "ratings", "requests", "revision", "rows", "schema", "suites"]);
+    expect(Number.isInteger(Number(published.revision)), "ADV-DT-28: the published revision must be a whole number").toBe(true);
+  });
 });
 
 // ---------- Guards that pass at Red ----------

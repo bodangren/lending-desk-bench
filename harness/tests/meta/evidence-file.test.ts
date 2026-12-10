@@ -1063,6 +1063,196 @@ describe("EV-1 to EV-11 file shape and publication", () => {
     });
   });
 
+  // ---------- Phase 2e adversarial rows, second round (ADV-DT-16 to ADV-DT-22) ----------
+  // The seventh path is the exporter's own output. FR-26 lets the job leave it
+  // dirty, so the exporter reads it as the previous revision. These rows attack
+  // that seventh path in the states a working tree can hold.
+
+  /** Run the exporter with its output inside the repository, as the job does. */
+  function advRunInRepo(scratch: Scratch, outRel: string, paths: string[] = JOB_OUTPUT_PATHS): RunResult {
+    const out = join(scratch.repo, outRel);
+    const res = spawnSync("python3", ["harness/export-evidence.py", "--out", out,
+      "--clock", String(EXPECTED.clock), "--catalog", catalogArg(), ...flagArgs(paths)], {
+      cwd: scratch.repo, env: childEnv(scratch), encoding: "utf8", timeout: 120_000,
+    });
+    return { status: res.status, stdout: String(res.stdout ?? ""), stderr: String(res.stderr ?? ""), out };
+  }
+
+  const SEVENTH = "docs/assets/data/evidence.json";
+
+  // ADV-DT-16 falsified by: a list that allows a path because another listed
+  // path is present, or a list that treats one listed path as the whole list.
+  it("ADV-DT-16 one listed path does not stand for the others", async () => {
+    await check("ADV-DT-16 the seven-path list is exact", () => {
+      const onlySeventh = makeScratch();
+      commitJobOutputs(onlySeventh);
+      touchTracked(onlySeventh, "docs/assets/data/benchmark.json");
+      dirtyRefusal(advRun(onlySeventh, "evidence-advdt16a.json", [SEVENTH]), onlySeventh, "ADV-DT-16 seventh only");
+
+      const onlySix = makeScratch();
+      commitJobOutputs(onlySix);
+      touchTracked(onlySix, SEVENTH);
+      dirtyRefusal(advRun(onlySix, "evidence-advdt16b.json", INGEST_OUTPUTS), onlySix, "ADV-DT-16 six only");
+
+      const all = makeScratch();
+      commitJobOutputs(all);
+      for (const rel of JOB_OUTPUT_PATHS) touchTracked(all, rel);
+      const ok = advRun(all, "evidence-advdt16c.json", JOB_OUTPUT_PATHS);
+      expect(ok.status, `ADV-DT-16 control: the seven listed paths must pass; stdout=${ok.stdout} stderr=${ok.stderr}`).toBe(0);
+      expect(existsSync(ok.out), "ADV-DT-16 control: the file must be written").toBe(true);
+    });
+  });
+
+  // ADV-DT-17 falsified by: a status read that sees only one column, or one
+  // that loses the listed path in a staged deletion.
+  it("ADV-DT-17 the seventh path passes in every tracked state", async () => {
+    await check("ADV-DT-17 the seventh path in every tracked state", () => {
+      const states: Array<{ name: string; prepare: (s: Scratch) => void }> = [
+        { name: "unstaged", prepare: (s) => { touchTracked(s, SEVENTH); } },
+        { name: "staged", prepare: (s) => { touchTracked(s, SEVENTH); git(s.repo, ["add", "--", SEVENTH]); } },
+        { name: "staged and modified again", prepare: (s) => {
+          touchTracked(s, SEVENTH); git(s.repo, ["add", "--", SEVENTH]); touchTracked(s, SEVENTH);
+        } },
+        { name: "staged deletion", prepare: (s) => { git(s.repo, ["rm", "-q", "--", SEVENTH]); } },
+        { name: "deleted from the work tree", prepare: (s) => { rmSync(join(s.repo, SEVENTH)); } },
+      ];
+      for (const state of states) {
+        const scratch = makeScratch();
+        commitJobOutputs(scratch);
+        state.prepare(scratch);
+        const result = advRun(scratch, `evidence-advdt17-${state.name.replace(/\s+/g, "-")}.json`, JOB_OUTPUT_PATHS);
+        expect(result.status, `ADV-DT-17 ${state.name}: must exit 0; stdout=${result.stdout} stderr=${result.stderr}`).toBe(0);
+        expect(existsSync(result.out), `ADV-DT-17 ${state.name}: must write the file`).toBe(true);
+        const doc = readJson(result.out);
+        expect(Number.isInteger(doc.revision) && doc.revision >= 1,
+          `ADV-DT-17 ${state.name}: the written revision must be a whole number of at least 1`).toBe(true);
+      }
+    });
+  });
+
+  // ADV-DT-18 falsified by: a write that follows the link, so the file outside
+  // the repository ends up holding the evidence document.
+  it("ADV-DT-18 a symlinked seventh path is not written through", async () => {
+    await check("ADV-DT-18 a symlink at the seventh path", () => {
+      const scratch = makeScratch();
+      commitJobOutputs(scratch);
+      const target = join(scratch.root, "outside-target.json");
+      const bytes = "{\"schema\":\"bench-evidence/1\",\"revision\":5}\n";
+      writeText(target, bytes);
+      rmSync(join(scratch.repo, SEVENTH));
+      symlinkSync(target, join(scratch.repo, SEVENTH));
+      const result = advRunInRepo(scratch, SEVENTH);
+      expect(result.status, `ADV-DT-18: must exit 0; stdout=${result.stdout} stderr=${result.stderr}`).toBe(0);
+      expect(readFileSync(target, "utf8"), "ADV-DT-18: the link target must keep its bytes").toBe(bytes);
+      const doc = readJson(join(scratch.repo, SEVENTH));
+      expect(Object.keys(doc).sort(), "ADV-DT-18: the seventh path must hold the new document, not the link target")
+        .toEqual([...TOP_KEYS].sort());
+    });
+  });
+
+  // ADV-DT-19 falsified by: a traceback, or a temp file left in the tree.
+  it("ADV-DT-19 a directory at the seventh path is refused and leaves no temp file", async () => {
+    await check("ADV-DT-19 a directory at the seventh path", () => {
+      const scratch = makeScratch();
+      commitJobOutputs(scratch);
+      rmSync(join(scratch.repo, SEVENTH));
+      mkdirSync(join(scratch.repo, SEVENTH), { recursive: true });
+      const result = advRunInRepo(scratch, SEVENTH);
+      expect(result.status, `ADV-DT-19: must exit 2; stdout=${result.stdout} stderr=${result.stderr}`).toBe(2);
+      expect(`${result.stdout}${result.stderr}`, "ADV-DT-19: the message must name the write failure")
+        .toContain("out: cannot write file");
+      expect(`${result.stdout}${result.stderr}`, "ADV-DT-19: no traceback may reach the caller")
+        .not.toContain("Traceback");
+      const left = readdirSync(join(scratch.repo, "docs/assets/data")).filter((name) => name.startsWith(".evidence-"));
+      expect(left, "ADV-DT-19: no temp file may stay in the tree").toEqual([]);
+    });
+  });
+
+  // ADV-DT-20 falsified by: an export that stages a path, or that leaves the
+  // index in another state than it found it.
+  it("ADV-DT-20 an untracked copy at the seventh path writes a valid file and changes no index state", async () => {
+    await check("ADV-DT-20 an untracked copy at the seventh path", () => {
+      const scratch = makeScratch();
+      commitJobOutputs(scratch);
+      git(scratch.repo, ["rm", "-q", "--cached", "--", SEVENTH]);
+      writeText(join(scratch.repo, SEVENTH), "{\"schema\":\"bench-evidence/1\",\"revision\":7}\n");
+      const before = git(scratch.repo, ["status", "--porcelain"]);
+      const result = advRunInRepo(scratch, SEVENTH);
+      expect(result.status, `ADV-DT-20: must exit 0; stdout=${result.stdout} stderr=${result.stderr}`).toBe(0);
+      const doc = readJson(join(scratch.repo, SEVENTH));
+      expect(Object.keys(doc).sort(), "ADV-DT-20: the written file must hold the FR-1 keys").toEqual([...TOP_KEYS].sort());
+      expect(Number.isInteger(doc.revision) && doc.revision >= 1, "ADV-DT-20: the revision must be a whole number").toBe(true);
+      const after = git(scratch.repo, ["status", "--porcelain"]);
+      expect(after, "ADV-DT-20: the export must not change the index or the tracked state").toBe(before);
+    });
+  });
+
+  // ADV-DT-21 falsified by: a fallback read that accepts a revision the
+  // --previous read rejects. FR-26 makes the working-tree file the previous
+  // document, so both reads must judge it the same way.
+  it("ADV-DT-21 a bad revision in the working-tree previous file is refused", async () => {
+    await check("ADV-DT-21 a bad revision in the previous file", () => {
+      const base = readJson(previousArg());
+      for (const bad of ["9", 0, -1, true, 4.5]) {
+        const scratch = makeScratch();
+        commitJobOutputs(scratch);
+        const prevPath = join(scratch.inputs, `prev-bad-${String(bad)}.json`);
+        writeJson(prevPath, { ...base, revision: bad });
+        // The control: the --previous read refuses the bad revision.
+        const viaFlag = runExporter(scratch,
+          ["--clock", String(EXPECTED.clock), "--catalog", catalogArg(), "--previous", prevPath],
+          {}, `evidence-advdt21-flag-${String(bad)}.json`);
+        expect(viaFlag.status, `ADV-DT-21 ${String(bad)}: the --previous read must refuse a bad revision; stdout=${viaFlag.stdout} stderr=${viaFlag.stderr}`).toBe(2);
+        // The same document in the working-tree file must be refused the same way.
+        writeJson(join(scratch.repo, SEVENTH), { ...base, revision: bad });
+        const viaTree = advRunInRepo(scratch, SEVENTH);
+        expect(viaTree.status,
+          `ADV-DT-21 ${String(bad)}: the working-tree read must refuse a bad revision; stdout=${viaTree.stdout} stderr=${viaTree.stderr}`).toBe(2);
+        expect(existsSync(viaTree.out), `ADV-DT-21 ${String(bad)}: a refused export must write no file`).toBe(false);
+      }
+    });
+  });
+
+  // ADV-DT-22 pins the revision rule of the working-tree read: a stored whole
+  // number decides the next revision, and a stored document with no revision
+  // starts the chain at 1.
+  it("ADV-DT-22 the working-tree previous file decides the revision", async () => {
+    await check("ADV-DT-22 the revision of the working-tree previous file", () => {
+      const base = readJson(previousArg());
+      const scratch = makeScratch();
+      commitJobOutputs(scratch);
+      writeJson(join(scratch.repo, SEVENTH), { ...base, revision: 7 });
+      const first = advRunInRepo(scratch, SEVENTH);
+      expect(first.status, `ADV-DT-22: must exit 0; stdout=${first.stdout} stderr=${first.stderr}`).toBe(0);
+      expect(readJson(first.out).revision, "ADV-DT-22: the revision must rise by 1 from the stored one").toBe(8);
+
+      const fresh = makeScratch();
+      commitJobOutputs(fresh);
+      rmSync(join(fresh.repo, SEVENTH));
+      const second = advRunInRepo(fresh, SEVENTH);
+      expect(second.status, `ADV-DT-22: with no previous file the export must exit 0; stdout=${second.stdout} stderr=${second.stderr}`).toBe(0);
+      expect(readJson(second.out).revision, "ADV-DT-22: with no previous file the revision must be 1").toBe(1);
+    });
+  });
+
+  // ADV-DT-29 pins the exit 3 meaning of FR-26: a listed path must not turn a
+  // no-content-change day into a new revision.
+  it("ADV-DT-29 a dirty listed seventh path keeps the exit 3 meaning", async () => {
+    await check("ADV-DT-29 the exit 3 meaning with a dirty listed path", () => {
+      const scratch = makeScratch();
+      commitJobOutputs(scratch);
+      const first = advRunInRepo(scratch, SEVENTH);
+      expect(first.status, `ADV-DT-29: the first export must exit 0; stdout=${first.stdout} stderr=${first.stderr}`).toBe(0);
+      const bytes = readFileSync(join(scratch.repo, SEVENTH), "utf8");
+      const status = git(scratch.repo, ["status", "--porcelain", "--", SEVENTH]);
+      expect(status.includes(SEVENTH), `ADV-DT-29: the seventh path must be dirty after the first export; status ${JSON.stringify(status)}`).toBe(true);
+      const second = advRunInRepo(scratch, SEVENTH);
+      expect(second.status, `ADV-DT-29: the second export must exit 3; stdout=${second.stdout} stderr=${second.stderr}`).toBe(3);
+      expect(`${second.stdout}${second.stderr}`, "ADV-DT-29: the reason must name the no-change").toContain("no content change");
+      expect(readFileSync(join(scratch.repo, SEVENTH), "utf8"), "ADV-DT-29: the exit 3 run must write nothing").toBe(bytes);
+    });
+  });
+
   // EV-7 falsified by: a constant hash, one hash over the whole file, or an unstable hash.
   it("EV-7 suites hold six ids with 64-hex hashes; one score edit changes one hash", async () => {
     await check("EV-7 suite hashes", () => {

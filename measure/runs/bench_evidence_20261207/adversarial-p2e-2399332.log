@@ -1,0 +1,117 @@
+Adversarial testing, second round, Phase 2e (FR-26)
+Repo: /home/daniebo/Desktop/lending-desk-bench
+Track: bench_evidence_20261207
+Audited HEAD: 2399332165a0c3f7a4141b8aedef7d8f392ffe11 (production unchanged since b6f813d)
+Phase baseline: e3d7f0bd32c935f5c5b398261a83fe5ec5511772
+role_base_sha: 2399332165a0c3f7a4141b8aedef7d8f392ffe11
+Route: minimax-cn-coding-plan/MiniMax-M3.1-Flash (run_id 9914)
+Verdict: FAIL. One red row, ADV-DT-21. Route to Green.
+
+== Scope ==
+Only tests changed. The six PM-owned docs/ files and the untracked .opencode/,
+harness/harness/ and harness/wt.txt were dirty before the run and I changed none
+of them. No production file is in the commit. No push ran.
+
+== Baseline before the new rows ==
+evidence-file.test.ts: exit 0, Tests 158 passed (158).
+standing-routine.test.ts: exit 0, Tests 106 passed (106).
+
+== New rows ==
+harness/tests/meta/evidence-file.test.ts
+  ADV-DT-16 the seven-path list is exact. One listed path does not stand for
+            the others. PASS
+  ADV-DT-17 the seventh path passes in every tracked state: unstaged, staged,
+            staged and modified again, staged deletion, deleted. PASS
+  ADV-DT-18 a symlink at the seventh path is not written through. PASS
+  ADV-DT-19 a directory at the seventh path is refused, no temp file. PASS
+  ADV-DT-20 an untracked copy at the seventh path changes no index state. PASS
+  ADV-DT-21 a bad revision in the working-tree previous file is refused. RED
+  ADV-DT-22 the working-tree previous file decides the revision. PASS
+  ADV-DT-29 a dirty listed seventh path keeps the exit 3 meaning. PASS
+harness/tests/meta/standing-routine.test.ts
+  ADV-DT-23 three successive days each export and each published revision
+            rises by one. PASS
+  ADV-DT-24 a day with an unlisted tracked change exits 2 and writes nothing.
+            PASS
+  ADV-DT-25 a skip day then a publish day. PASS
+  ADV-DT-26 every export call of a three-day run passes exactly seven paths.
+            PASS
+  ADV-DT-28 a day whose seventh path was deleted from the work tree still
+            exports a valid document. PASS
+
+== Gates after the new rows ==
+evidence-file.test.ts: exit 1, Tests 1 failed and 165 passed (166).
+  The one failure is ADV-DT-21.
+standing-routine.test.ts: exit 0, Tests 111 passed (111).
+
+== The red row ==
+F1 [Blocker]. harness/export-evidence.py:2303-2316 reads the previous document
+from the working-tree output file. harness/export-evidence.py:1659-1667
+(load_previous) reads the same document through --previous. The two reads use
+different rules. The --previous read refuses a bad revision with exit 2 and
+writes nothing. The working-tree read accepts any whole number of at least 1
+and ignores every other value, so it starts a new chain at revision 1.
+FR-26 made that file the previous document of every live export and lets the
+job leave that path dirty. A corrupt or tampered docs/assets/data/evidence.json
+now publishes revision 1, so the published revision falls instead of rising and
+the last good revision does not stay live (spec FR-1 and EV-3).
+Fix: apply the revision check of load_previous to the working-tree read and
+fail closed. Route: Green.
+
+== Other findings ==
+F2 [Nonblocking]. A tampered whole number in the working-tree file is carried
+into the publication (999999 gives 1000000). The exporter has no trusted base
+because the post-push fast-forward is refused. FR-26 needs one rule for the
+revision base.
+F3 [Nonblocking]. harness/cron-daily.sh:1482-1486 hides a failing post-push
+fast-forward behind "|| true". The local main never advances and every
+published revision records the same stale bench_commit. The refusal predates
+FR-26, so the note goes to measure/tech-debt.md.
+F4 [Nit]. The ADV-DT-10 comment in harness/tests/meta/evidence-file.ts says
+the exporter output file is not a listed path. That was true at a260e1c and is
+false after b6f813d. The row itself still passes.
+
+== Mutation check ==
+Five deliberate breaks of the production rule, each restored right after:
+  M1 a write that follows a symlink turns ADV-DT-18 red.
+  M2 a no-content-change exit that never happens turns ADV-DT-29 red.
+  M3 a job list without the seventh path turns all five job rows red.
+  M4 a dirty-tree check that allows every path turns ADV-DT-16 red.
+  M5 a working-tree read that accepts any revision turns ADV-DT-21 red.
+git diff --stat on harness/export-evidence.py and harness/cron-daily.sh is
+empty after the runs.
+
+== A5 ==
+The counts in plan task 2.42 are true. The seven green-gate-p2e2-*-e138911
+logs hold 106 passed, 158 passed, 23 passed, 1500 passed twice,
+files=28 tests=495 failed=34 known_red=35 new_red=0, and exit=0.
+
+== A4 and A7 ==
+Do not apply to this phase. The harness holds no marker-consistency check and
+no banned-term filter.
+
+MEASURE_AGENT_RESULT
+role: adversarial-testing
+status: fail
+track: bench_evidence_20261207
+phase: Phase 2e: Part B ingest dirty-tree fix (FR-26)
+phase_base_sha: e3d7f0bd32c935f5c5b398261a83fe5ec5511772
+role_base_sha: 2399332165a0c3f7a4141b8aedef7d8f392ffe11
+audited_head_sha: 2399332165a0c3f7a4141b8aedef7d8f392ffe11
+result_file: measure/runs/bench_evidence_20261207/adversarial-p2e-2399332.json
+log_file: measure/runs/bench_evidence_20261207/adversarial-p2e-2399332.log
+summary: The seventh job-output path holds in the live chain. Three successive days each export, each published revision rises by 1, and the published revision equals the work-tree revision. The seven-path list is exact, the seventh path passes in every tracked state, a symlink there is not written through, a directory there is refused without a traceback, an untracked copy changes no index state, and the exit 3 meaning survives a dirty listed path. One red row: ADV-DT-21. The working-tree read of the previous document accepts a revision that the --previous read of the same document refuses, so a corrupt seventh path publishes revision 1 instead of failing closed. Two notes: a tampered whole number is carried into the publication, and the post-push fast-forward never runs, so every published revision records the same stale bench_commit.
+blocking_findings: F1 [Blocker] harness/export-evidence.py:2303-2316 reads the previous document from the working-tree output file and accepts a bad revision that harness/export-evidence.py:1659-1667 refuses through --previous. FR-26 made that file the previous document of every live export and lets the job leave it dirty, so a corrupt or tampered docs/assets/data/evidence.json publishes revision 1, the published revision falls, and the last good revision does not stay live. Test ADV-DT-21 is red. Fix: apply the load_previous revision check to the working-tree read and fail closed. Route: Green.
+nonblocking_findings: F2 [Nonblocking] A tampered whole number in the working-tree file is carried into the publication (999999 gives 1000000); the exporter has no trusted base because the post-push fast-forward is refused, so FR-26 needs one rule for the revision base. Test ADV-DT-22 pins the current rule. F3 [Nonblocking] harness/cron-daily.sh:1482-1486 hides a failing post-push fast-forward behind "|| true", so the local main never advances and every published revision records the same stale bench_commit; the refusal predates FR-26, so the note goes to measure/tech-debt.md. F4 [Nit] The ADV-DT-10 comment in harness/tests/meta/evidence-file.test.ts says the exporter output file is not a listed path, which was true at a260e1c and is false after b6f813d; the row itself still passes.
+evidence: evidence-file.test.ts exit 1, 165 passed and 1 failed (166), the failure is ADV-DT-21. standing-routine.test.ts exit 0, 111 passed (111). Five mutation runs each turn a new row red, and git diff --stat on the two production files is empty after the runs. The seven green-gate-p2e2-*-e138911 logs back the counts of plan task 2.42. A4 and A7 do not apply to this phase.
+commands: heavy-run.sh on tests/meta/evidence-file.test.ts and on tests/meta/standing-routine.test.ts; npx vitest run -t ADV-DT on both files; the mutation script /tmp/opencode/probe/mutate.sh with five edits of harness/export-evidence.py and harness/cron-daily.sh; grep of the seven green-gate-p2e2 logs; grep of harness for "markers consistent"
+changed_files: harness/tests/meta/evidence-file.test.ts; harness/tests/meta/standing-routine.test.ts; measure/runs/bench_evidence_20261207/adversarial-p2e-2399332.json; measure/runs/bench_evidence_20261207/adversarial-p2e-2399332.log
+test_strategy_violations: none
+live_contract_violations: none
+prod_wiring_violations: none
+route_parity_violations: none
+retry_recommendation: escalate_human
+confidence: high
+route: minimax-cn-coding-plan/MiniMax-M3.1-Flash
+ratings: correctness=3 (the FR-26 rule holds in 12 new exporter checks and in the three-day job chain, but ADV-DT-21 shows the working-tree previous read accepts a revision that the --previous read refuses); test_meaning=5 (each new row turns red under one deliberate break of the production rule in five mutation runs, and ADV-DT-15, ADV-DT-22 and ADV-DT-29 are passing controls); scope_discipline=5 (the commit holds only the two test files, the six PM-owned docs/ files are untouched, and the mutation script restored both production files); evidence_quality=4 (every claim names a command result or a file:line, and the seven green-gate-p2e2 logs back the plan counts, but the stale bench_commit of F3 has no spec rule to point at)
+END_MEASURE_AGENT_RESULT
