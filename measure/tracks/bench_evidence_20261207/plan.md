@@ -2761,36 +2761,60 @@ Task 2.8 cannot pass while the defect stays.
   It audits the HEAD after task 2.42.
   Run the three gate commands from the Test commands section. Owner role:
   phase-acceptance.
-- [ ] 2.35 Review A: Check the routine text against FR-26 for Phase 2e. Owner
+- [x] 2.35 `2399332` Review A: Check the routine text against FR-26 for Phase 2e. Owner
   role: review-a. Assign a fresh pick. Use a model family other than Red and
   Green.
   Check the flag, the exact-path rule, and the exit 2 path on the new HEAD.
-  Rerun on the HEAD after 2.42.
-  - Evidence (a260e1c): PASS at a260e1c, role gate exit 0, route
-    volcengine-agent-plan/glm-5.4#high, five nonblocking notes; rerun after 2.42.
-- [ ] 2.36 Review B: Check the budget rules and the dated Go rule of FR-10
+  Rerun on the HEAD after 2.42: done at `2399332`.
+  - History: the a260e1c round passed with role gate exit 0 on route
+    volcengine-agent-plan/glm-5.4#high and five nonblocking notes.
+  - Evidence: PASS at `2399332`, role gate exit 0, route
+    minimax-cn-coding-plan/MiniMax-M3.1-Flash.
+    Test counts: evidence-file 158, standing-routine 106.
+    One nonblocking note (F1).
+    Artifacts: `review-a-p2e-2399332.json` and `.log`.
+- [x] 2.36 `2399332` Review B: Check the budget rules and the dated Go rule of FR-10
   against the Phase 2e change. Owner role: review-b. Assign a fresh pick. Use
   a model family other than Red and Green.
   Check that the new export call reads no budget and starts no batch.
-  Rerun on the HEAD after 2.42.
-  - Evidence (a260e1c): PASS at a260e1c, role gate exit 0, same route, four
-    nonblocking notes; rerun after 2.42.
-- [ ] 2.37 Review C: Check that the daily job and the routine text follow
+  Rerun on the HEAD after 2.42: done at `2399332`.
+  - History: the a260e1c round passed with role gate exit 0 on route
+    volcengine-agent-plan/glm-5.4#high and four nonblocking notes.
+  - Evidence: PASS at `2399332`, role gate exit 0, route
+    minimax-cn-coding-plan/MiniMax-M3#high.
+    Nonblocking notes: B-F5, B-F6, B-F7.
+    Artifacts: `review-b-p2e-2399332.json` and `.log`.
+- [x] 2.37 `2399332` Review C: Check that the daily job and the routine text follow
   FR-26. Owner role: review-c. Assign a fresh pick. Use a model family other
   than Red and Green.
   Check the passed path list, the `PUBLISH_ALLOW` source, and the excluded
   trees.
-  Rerun on the HEAD after 2.42.
-  - Evidence (a260e1c): No route yet: two opencode/hy4-flash-free attempts hit
-    the free limit; no result.
-- [ ] 2.38 Adversarial: Try to keep the old exit 2 alive for Phase 2e. Owner
+  Rerun on the HEAD after 2.42: done at `2399332`.
+  - History: the a260e1c round had no route: two opencode/hy4-flash-free
+    attempts hit the free limit.
+  - Evidence: PASS at `2399332`, role gate exit 0, route
+    minimax-cn-coding-plan/MiniMax-M3.1-Flash.
+    Nonblocking notes: N1 to N5.
+    Artifacts: `review-c-p2e-2399332.json` and `.log`.
+- [x] 2.38 `2399332` Adversarial: Try to keep the old exit 2 alive for Phase 2e. Owner
   role: adversarial-testing. Assign a fresh pick. Use a model family other
   than Red and Green.
   Try an unlisted dirty path beside a listed path, a staged unlisted change,
   a prefix path, and a path list that holds `docs/`.
-  Rerun on the HEAD after 2.42.
-  - Evidence (a260e1c): FAIL at a260e1c: blocking finding F1; tests f11f626
-    (ADV-DT-1..15); result 260c7d7; role gate exit 1; rerun after 2.42.
+  Rerun on the HEAD after 2.42: done at `2399332`.
+  - History: the a260e1c round failed with blocking finding F1; tests
+    f11f626 (ADV-DT-1..15); result 260c7d7; role gate exit 1.
+  - Evidence: PASS at `2399332`, route
+    minimax-cn-coding-plan/MiniMax-M3.1-Flash.
+    Tests: `f11f626` (ADV-DT-1..15) and `cf86262`/`714ea10` (ADV-DT-16..29
+    less two removed rows).
+    Final counts: evidence-file 165, standing-routine 111, 0 failed.
+    Role gate exit 0 at `e54037e`.
+    Mutation runs turned rows red.
+    Artifacts: `adversarial-p2e-2399332.json` and `.log`.
+  - Late finding F1: tech-debt (a hand edit of the job's own evidence.json
+    triggers it, not a live input of task 2.8; the lenient previous read
+    predates FR-26; Review B graded the same issue B-F5/B-F6 as nits).
 - [x] 2.10 `1682500` Review A. Check the routine text against FR-9 and FR-9a: the steps, the
   routed-list and request-file inputs, the watch events, and the named
   retired steps. Owner role: review-a.

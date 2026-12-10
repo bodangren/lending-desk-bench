@@ -1,5 +1,47 @@
 # Tech debt
 
+## 2026-12-10 - Phase 2e second round notes
+
+- Owner: `bench_evidence`.
+- Source: `measure/runs/bench_evidence_20261207/review-a-p2e-2399332.json`,
+  `review-b-p2e-2399332.json`, `review-c-p2e-2399332.json`, and
+  `adversarial-p2e-2399332.json`.
+- Source logs use the matching `.log` filenames.
+- Review A F1: no case observes the day-2 revision.
+  ADV-DT-23 now covers three days.
+- Review B B-F5: a dirty `evidence.json` is read as the previous document with
+  a light check.
+- B-F6: the working-tree read and the `--previous` read judge one document
+  differently.
+  The revision can repeat or fall.
+- B-F7: this note overlaps Review A F1.
+  Rows ADV-DT-16 to ADV-DT-26 now cover it.
+- Review C N1: `--job-output` has no help string
+  (`harness/export-evidence.py` near line 388).
+- N2: `harness/standing-routine.md` lines 17 to 24 and `README.md` lines 318
+  to 322 omit the dirty-tree rule, the flag and the seven paths.
+- N3: a stale comment at `harness/tests/meta/evidence-file.test.ts` near lines
+  1051 to 1052 states the pre-amendment rule.
+- N4: `test-strategy.md` 7.8 names no ADV-DT-1 to ADV-DT-10 row.
+- N5: no row forces exit 3 with the flag.
+- Adversarial F1: a tampered or stale working-tree previous `evidence.json`
+  keeps a withdrawn mark sticky.
+  A bad revision such as `"9"` lowers the published revision 2 to 1.
+  Fix shape: validate the previous document by schema == `"bench-evidence/1"`
+  and fail closed on a bad revision.
+  A foreign or placeholder file at the output path must keep the ignore
+  behavior, or ADV-DT-29 breaks.
+  Two red rows ADV-DT-21 and ADV-DT-30 were removed.
+  Their text is in the appendix of
+  `measure/runs/bench_evidence_20261207/adversarial-p2e-2399332.log`.
+- Adversarial F2: a tampered whole number is carried into the publication.
+- Adversarial F3: the post-push fast-forward is refused behind `|| true` in
+  `cron-daily.sh` when the files are dirty or local main is ahead.
+  The published `bench_commit` can then be stale.
+  Check this on the first live day before you call it fixed.
+- Adversarial F4: a stale ADV-DT-10 comment, same as Review C N3.
+- Status: non-blocking.
+
 ## 2026-12-10 — Phase 2e review and adversarial notes
 
 - Owner: `bench_evidence`.
