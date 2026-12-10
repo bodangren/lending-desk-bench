@@ -2468,7 +2468,8 @@ The preamble rule that later-role tasks live in a `b` phase does not apply here.
   Task-start commit `7c2f3c0`; plan-evidence commit follows this task line.
   - Verification. Red rerun at `11d8367` before edits: exit 1, 16 failed,
     70 passed (the expected rows). Targeted command at `863916b`: exit 0,
-    86 passed, 0 failed (log green-p2d-standing-routine-863916b.log).
+    112 passed, 0 failed in two files, the standing-routine file and the
+    ingest schedule file (log green-p2d-standing-routine-863916b.log).
     G-META-1 and G-META-2 at `863916b`: exit 0 each, 64 files, 1466 passed,
     0 failed (logs green-p2d-meta-logic-863916b.log,
     green-p2d-meta-logic-track-change-863916b.log). Schedule gate at
@@ -2617,8 +2618,10 @@ Task 2.8 cannot pass while the defect stays.
   - PROJECT_CHECKS: exit 0; `files=28 tests=495 failed=34 known_red=35
     new_red=0`. The 34 failures are the allowed baseline reds. Log:
     `measure/runs/bench_evidence_20261207/green-gate-p2e-project-checks-7754d4f.log`.
-  - PROJECT_LINT: exit 0. Log:
-    `measure/runs/bench_evidence_20261207/green-gate-p2e-project-lint-7754d4f.log`.
+  - PROJECT_LINT: exit 0. The log of this run is 0 bytes. The readable log
+    is
+    `measure/runs/bench_evidence_20261207/green-gate-p2e2-project-lint-e138911.log`
+    and it holds `exit=0`.
   The six PM-owned `docs/` files stayed dirty during every gate run. No
   gate read them as a new red.
 
@@ -2756,11 +2759,40 @@ Task 2.8 cannot pass while the defect stays.
   and a skip day that writes no record.
   PASS (deepseek/deepseek-flash#high, run_id 9813); tests commit `b008bd2`:
   9 cases ADV-SK-1..8, standing-routine 95 passed.
-- [ ] 2.30 Phase acceptance: Check Phase 2d and Phase 2e against the spec and
+- [x] 2.30 `a9afd6c` Phase acceptance: Check Phase 2d and Phase 2e against the spec and
   the plan at the final HEAD after task 2.42.
   It audits the HEAD after task 2.42.
   Run the three gate commands from the Test commands section. Owner role:
   phase-acceptance.
+  Evidence: PASS at `a9afd6c`. No blocking finding is open. The route was
+  claude-agent/sonnet#xhigh, run_id 9919. The role gate ran at baseline
+  `77ba5f4` and printed `PASS: phase-acceptance gate passed`. Its exit code
+  is 0.
+  - Standing routine: exit 0; 111 passed, 0 failed. Log:
+    `measure/runs/bench_evidence_20261207/accept-p2e-standing-routine-a9afd6c.log`.
+  - Watch catalog: exit 0; 23 passed, 0 failed. Log:
+    `measure/runs/bench_evidence_20261207/accept-p2e-watch-catalog-a9afd6c.log`.
+  - Evidence file: exit 0; 165 passed, 0 failed. Log:
+    `measure/runs/bench_evidence_20261207/accept-p2e-evidence-file-a9afd6c.log`.
+  - G-META-1: exit 0; `files=64 tests=1512 failed=0 known_red=3 new_red=0`. Log:
+    `measure/runs/bench_evidence_20261207/accept-p2e-g-meta-1-a9afd6c.log`.
+  - G-META-2: exit 0; `files=64 tests=1512 failed=0 known_red=3 new_red=0`. Log:
+    `measure/runs/bench_evidence_20261207/accept-p2e-g-meta-2-a9afd6c.log`.
+  - PROJECT_CHECKS: exit 0; `files=28 tests=495 failed=34 known_red=35
+    new_red=0`. Log:
+    `measure/runs/bench_evidence_20261207/accept-p2e-project-checks-a9afd6c.log`.
+  - PROJECT_LINT: exit 0. Log:
+    `measure/runs/bench_evidence_20261207/accept-p2e-project-lint-a9afd6c.log`.
+  Live day 1 agrees with FR-26. Commit `7801ba4` holds the seven job-output
+  paths only. The evidence revision rose from 10 to 11. The `bench_commit`
+  `b583195` was the local HEAD at export time. The day record is
+  `reports/daily/2026-12-10.json`.
+  The artifacts are
+  `measure/runs/bench_evidence_20261207/phase-acceptance-p2e-a9afd6c.json` and
+  `measure/runs/bench_evidence_20261207/phase-acceptance-p2e-a9afd6c.log`,
+  with the seven `accept-p2e-*-a9afd6c.log` files.
+  The four nits went to this plan and to `measure/tech-debt.md`.
+  Day 2 and task 2.8 stay open.
 - [x] 2.35 `2399332` Review A: Check the routine text against FR-26 for Phase 2e. Owner
   role: review-a. Assign a fresh pick. Use a model family other than Red and
   Green.
@@ -2815,6 +2847,14 @@ Task 2.8 cannot pass while the defect stays.
   - Late finding F1: tech-debt (a hand edit of the job's own evidence.json
     triggers it, not a live input of task 2.8; the lenient previous read
     predates FR-26; Review B graded the same issue B-F5/B-F6 as nits).
+  - Late finding F2: a tampered whole number is carried into the publication
+    (`measure/tech-debt.md`, Adversarial F2).
+  - Late finding F3: the post-push fast-forward is refused behind `|| true`
+    when the files are dirty or local main is ahead. The published
+    `bench_commit` can then be absent from the origin history until main is
+    pushed (`measure/tech-debt.md`, Adversarial F3).
+  - Late finding F4: a stale ADV-DT-10 comment
+    (`measure/tech-debt.md`, Adversarial F4).
 - [x] 2.10 `1682500` Review A. Check the routine text against FR-9 and FR-9a: the steps, the
   routed-list and request-file inputs, the watch events, and the named
   retired steps. Owner role: review-a.

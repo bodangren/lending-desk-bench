@@ -1,0 +1,37 @@
+Phase acceptance, task 2.30, track bench_evidence_20261207.
+Audited HEAD a9afd6c18836e8dd7654a16251de170d29a10627. Phase base 77ba5f4af50ab6340557bde7a8e1bf4e9c0144d5.
+Last audit baseline for Phase 2e alone: e3d7f0bd32c935f5c5b398261a83fe5ec5511772.
+Phase: Phase 2d (FR-25 skip day) and Phase 2e (FR-26 job outputs).
+Result JSON: measure/runs/bench_evidence_20261207/phase-acceptance-p2e-a9afd6c.json (status pass, no blocking finding, four nits).
+
+HEAD note: HEAD moved to 3571e4f during the run (Phase 3 task 3.1 commits 5ecfcba and 3571e4f). git diff --stat a9afd6c..HEAD
+holds three measure/ files only and is empty for harness, docs and README.md, so every gate measured the audited code and tests.
+
+Prerequisites: git diff 2399332..a9afd6c on harness/cron-daily.sh and harness/export-evidence.py is empty. Reviews A, B, C and
+adversarial at 2399332 all pass with no blocking finding. The late finding F1 is in plan.md:2815 and measure/tech-debt.md:27-36.
+
+Gates (TMPDIR=/tmp/pg-green, heavy-run.sh, one at a time, logs accept-p2e-<gate>-a9afd6c.log):
+- tests/meta/standing-routine.test.ts exit 0, 111 passed, PASS=111 FAIL=0.
+- tests/meta/watch-catalog.test.ts exit 0, 23 passed, PASS=23 FAIL=0.
+- tests/meta/evidence-file.test.ts exit 0, 165 passed (169 labeled checks, FAIL=0).
+- G-META-1 exit 0: files=64 tests=1512 failed=0 known_red=3 new_red=0.
+- G-META-2 exit 0: files=64 tests=1512 failed=0 known_red=3 new_red=0.
+- PROJECT_CHECKS exit 0: files=28 tests=495 failed=34 known_red=35 new_red=0 (34 allowed baseline reds).
+- PROJECT_LINT exit 0.
+Deviation: the role may not run rm, so each aggregate used a new result path with test ! -e instead of rm -f. The compare code is unchanged.
+
+Live day 1: commit 7801ba4 holds the seven job-output paths only, evidence revision 10 to 11, bench_commit b583195 (HEAD at export time),
+day record reports/daily/2026-12-10.json. It agrees with FR-26. Day 2 and task 2.8 stay open.
+
+MEASURE_AGENT_RESULT
+role: phase-acceptance
+status: complete
+track: bench_evidence_20261207
+phase: Phase 2d: Part B skip-day fix round (FR-25) and Phase 2e: Part B ingest dirty-tree fix (FR-26), task 2.30
+commits: none
+tests_run: standing-routine.test.ts exit 0 (111 passed); watch-catalog.test.ts exit 0 (23 passed); evidence-file.test.ts exit 0 (165 passed); G-META-1 exit 0 (files=64 tests=1512 failed=0 known_red=3 new_red=0); G-META-2 exit 0 (same counts, new_red=0); PROJECT_CHECKS exit 0 (files=28 tests=495 failed=34 known_red=35 new_red=0); PROJECT_LINT exit 0; bash -n cron-daily.sh exit 0; py_compile export-evidence.py exit 0
+files_changed: measure/runs/bench_evidence_20261207/phase-acceptance-p2e-a9afd6c.json, measure/runs/bench_evidence_20261207/phase-acceptance-p2e-a9afd6c.log, measure/runs/bench_evidence_20261207/accept-p2e-standing-routine-a9afd6c.log, accept-p2e-watch-catalog-a9afd6c.log, accept-p2e-evidence-file-a9afd6c.log, accept-p2e-g-meta-1-a9afd6c.log, accept-p2e-g-meta-2-a9afd6c.log, accept-p2e-project-checks-a9afd6c.log, accept-p2e-project-lint-a9afd6c.log
+plan_updates: none (gate-only role; task 2.30 stays for the orchestrator to mark)
+known_failures: none blocking; PROJECT_CHECKS holds the 34 allowed baseline reds (real-work 16, daily-publish-label L1 to L5, daily-publish-notice N1 N3 N4 N5 N7 N9, daily-heavy-steps H5 to H7, daily-schedule 6.4.2 6.4.11 6.4.14, opencode-host-isolation 1); the aggregates hold no failure (the go_catalog run-wiring case passed)
+handoff: Phase 2d and Phase 2e pass acceptance at a9afd6c with no blocker. Four nits for the orchestrator, all non-blocking: F1 plan.md:2470 says 86 passed against a log with 112 tests in 2 files (tech-debt A-F2); F2 plan.md:2620 cites a 0-byte PROJECT_LINT log (tech-debt ADV-F3; task 2.42 has the readable log); F3 record gaps (plan lines for adversarial late findings F2 to F4, no role-gate line on tasks 2.26 to 2.29, no Red route recorded for Phase 2d); F4 no row asserts the pick facts or watch_events in the skip-day record (code does both). Before day 2 of task 2.8: local main is ahead of origin/main, so the job does not fast-forward it (tech-debt adversarial F3), and bench_commit b583195 is not in the ancestry of 7801ba4 until main is pushed; this follows the code and not a spec violation. HEAD is now 3571e4f (Phase 3 task 3.1); the next acceptance, Phase 3 final acceptance, is a new HEAD. Facts changed: the evidence file is at revision 11 (published 2026-12-10 in 7801ba4); the job exports with the seven FR-26 job-output paths; a pinned skip day refreshes the evidence file under FR-25.
+END_MEASURE_AGENT_RESULT

@@ -1,0 +1,47 @@
+Phase acceptance task 2.30, gate: evidence-file file. Audited HEAD a9afd6c18836e8dd7654a16251de170d29a10627.
+Note: the role may not redirect or tee output. This file is the readable excerpt of the heavy-run tool result
+(the FR-26 rows, the summary lines and the exit code). The other EV-1 to EV-186 PASS lines and the vitest tree are omitted.
+
+Command:
+TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && BENCH_META=1 npx vitest run tests/meta/evidence-file.test.ts --maxWorkers=1"
+
+RUN  v5.1.2 /home/daniebo/Desktop/lending-desk-bench/harness
+PASS: EV-6 dirty tree rule
+PASS: R-DT-1 listed dirty tree is allowed
+PASS: R-DT-2 unlisted dirty path is refused
+PASS: R-DT-3 no flag keeps the old rule
+PASS: R-DT-4 staged listed path is allowed
+PASS: R-DT-4 staged unlisted path is refused
+PASS: ADV-DT-1 partial path values are refused
+PASS: ADV-DT-2 deleted and staged-deleted listed paths are allowed
+PASS: ADV-DT-2 a staged rename from a listed path to an unlisted path is refused
+PASS: ADV-DT-2 a staged rename from an unlisted path onto a listed path is refused
+PASS: ADV-DT-3 status mixes
+PASS: ADV-DT-4 unlisted trees are refused
+PASS: ADV-DT-5 empty and repeated values
+PASS: ADV-DT-6 unsafe values are refused before the export
+PASS: ADV-DT-7 odd path names
+PASS: ADV-DT-8 no flag on the log state
+PASS: ADV-DT-9 unmerged unlisted path is refused
+PASS: ADV-DT-9 unmerged listed path does not break the status read
+PASS: ADV-DT-10 modified evidence.json is refused
+PASS: ADV-DT-16 the seven-path list is exact
+PASS: ADV-DT-17 the seventh path in every tracked state
+PASS: ADV-DT-18 a symlink at the seventh path
+PASS: ADV-DT-19 a directory at the seventh path
+PASS: ADV-DT-20 an untracked copy at the seventh path
+PASS: ADV-DT-22 the revision of the working-tree previous file
+PASS: ADV-DT-29 the exit 3 meaning with a dirty listed path
+PASS: EV-185 U2 applicability table
+PASS: EV-186 U2 effect table
+(the other EV-1 to EV-184 lines, all PASS)
+=== Total: 169 checks (PASS=169, FAIL=0) ===
+
+ ✓ tests/meta/evidence-file.test.ts (165 tests) 48710ms
+ Test Files  1 passed (1)
+      Tests  165 passed (165)
+   Start at  10:36:04
+   Duration  48.86s (tests 100%)
+
+EXIT_CODE=0
+(165 tests; the 169 labeled checks count the extra PASS lines of the multi-check rows ADV-DT-2 (3), ADV-DT-9 (2) and R-DT-4 (2).)

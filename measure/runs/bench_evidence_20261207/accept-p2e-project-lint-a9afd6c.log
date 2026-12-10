@@ -1,0 +1,8 @@
+Phase acceptance task 2.30, gate: PROJECT_LINT (track-end form of test-strategy.md section 3.1, with watch-catalog.py). Audited HEAD a9afd6c18836e8dd7654a16251de170d29a10627.
+Note: the role may not redirect or tee output. The command printed no line of its own; the exit code is the result.
+
+Command (test-strategy.md section 3.1 PROJECT_LINT, through heavy-run; the python3 lint code is unchanged):
+TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && python3 -I -c \"<strategy lint code, unchanged>\" tests/meta/fixtures/evidence export-evidence.py watch-catalog.py && bash -n cron-daily.sh && bash -n model-guide/review-run.sh"
+
+EXIT_CODE=0
+(The lint passes: no import outside the standard library and no network module in export-evidence.py or watch-catalog.py; at least 12 parseable fixtures under tests/meta/fixtures/evidence; bash -n cron-daily.sh and bash -n model-guide/review-run.sh exit 0.)

@@ -1,0 +1,34 @@
+Phase acceptance task 2.30, gate: G-META-1. Audited HEAD a9afd6c18836e8dd7654a16251de170d29a10627.
+Note: the role may not redirect or tee output. This file is the readable excerpt of the heavy-run tool result
+(the per-file lines of the vitest tree, the summary and the compare line). The per-test PASS and banner lines are omitted.
+
+Command (test-strategy.md section 3.4 G-META-1, through heavy-run). Two changes, both disclosed:
+  1. The strategy runs "rm -f /tmp/bench-evidence-meta.json" first. The shell rules of this role deny "rm".
+     The run uses a result path that did not exist, /tmp/acc-p2e-meta-a9afd6c.json, and guards it with "test ! -e".
+     A new path gives the same guarantee as the rm: the compare cannot read a stale file.
+  2. The compare reads that new path. The python3 compare code and the baseline file are unchanged:
+     measure/runs/bench_evidence_20261207/base-known-red-meta.json.
+TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && test ! -e /tmp/acc-p2e-meta-a9afd6c.json && { env -u BENCH_TRACK RESULT_FILE=/tmp/acc-p2e-meta-a9afd6c.json npm run test:meta:logic || true; } && python3 -I -c \"<strategy compare code, unchanged>\" /tmp/acc-p2e-meta-a9afd6c.json ../measure/runs/bench_evidence_20261207/base-known-red-meta.json"
+
+Files that print per-file lines in the second half of the output (all passed):
+ ✓ tests/meta/evidence-file.test.ts (165 tests) 47612ms
+ ✓ tests/meta/preflight-model-api.test.ts (38 tests)
+ ✓ tests/meta/opencode-recorded.test.ts (24 tests)
+ ✓ tests/meta/skill-pins.test.ts (24 tests)
+ ✓ tests/meta/score-run-snapshot.test.ts (33 tests)
+ ✓ tests/meta/go-catalog-phase4-adversarial.test.ts (48 tests)
+ ✓ tests/meta/go-catalog-run-wiring.test.ts (6 tests)   <- the known go_catalog run-wiring case passed in this run
+ ✓ tests/meta/watch-catalog.test.ts (23 tests) 1313ms
+ ... (the other 56 files, all passed)
+ (tests/meta/standing-routine.test.ts, 111 tests, is in the first half of the output, which the tool result truncated to lines 975-1782.)
+
+ Test Files  64 passed (64)
+      Tests  1512 passed (1512)
+   Start at  10:38:03
+   Duration  801.29s (tests 99%, import 1%)
+
+JSON report written to /tmp/acc-p2e-meta-a9afd6c.json
+files=64 tests=1512 failed=0 known_red=3 new_red=0
+EXIT_CODE=0
+
+Reading: 1512 tests = 1500 (Green gate at e138911) + 7 evidence-file rows + 5 standing-routine rows added by the adversarial commits cf86262 and 714ea10.

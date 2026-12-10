@@ -1,0 +1,85 @@
+Phase acceptance task 2.30, gate: standing-routine file. Audited HEAD a9afd6c18836e8dd7654a16251de170d29a10627.
+Note: the role may not redirect or tee output. This file is the readable excerpt of the heavy-run tool result
+(PASS lines, the summary lines and the exit code). The vitest per-test banner lines and the tree view are omitted.
+
+Command:
+TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && BENCH_META=1 npx vitest run tests/meta/standing-routine.test.ts --maxWorkers=1"
+
+RUN  v5.1.2 /home/daniebo/Desktop/lending-desk-bench/harness
+PASS: SR-1 five numbered steps in order
+PASS: SR-1-step1 step 1 evidence by role type
+PASS: SR-1-step2 step 2 catalog watch
+PASS: SR-1-step3 step 3 real-work read
+PASS: SR-1-step4 step 4 one publication
+PASS: SR-1-step5 step 5 daily budget
+PASS: SR-2 card sentence exact
+PASS: SR-3 dated Go freeze
+PASS: SR-4 budget 80 percent stop
+PASS: SR-5 retired steps exactly two
+PASS: SR-9 no non-Go batch path
+PASS: SR-6 cron-daily header invoker
+PASS: SR-F-watch daily job runs the watch step
+PASS: SR-F-export daily job runs the evidence export
+PASS: SR-F-order watch before export in the daily job
+PASS: SR-F-allow publish allow list holds evidence.json exactly
+PASS: SR-7 README Daily model schedule invoker
+PASS: SR-8 README Public results site method section
+PASS: SR-G1 guard: a docs change publishes with no evidence write
+PASS: SR-W1 watch then export once before the publish commit
+PASS: SR-W2 scoreless day still publishes the evidence change
+PASS: SR-W3 exporter exit 3 publishes nothing and records the reason
+PASS: SR-W4 exporter exit 2 fails the job and commits nothing
+PASS: SR-W5 leak in the evidence candidate refuses the push
+PASS: SR-W6 evidence.json accepted
+PASS: SR-W6 evidence.jsonx refused
+PASS: SR-W6 evidence.json.bak refused
+PASS: SR-W6 other.json refused
+PASS: R-U1-1 to R-U1-30 (30 rows: dates 2026-12-07, 2026-12-17, 2026-12-18, 2026-12-19, 2027-01-01; modes live, list, dry; picked yes and no)
+PASS: R-U1-31 freeze date constant
+PASS: R-SK-1 list-mode pinned skip writes its day record
+PASS: R-SK-2 pinned skip runs watch then export once
+PASS: R-SK-3 export exit 3 records reason and does not publish
+PASS: R-SK-4 writing exporter publishes and exits zero
+PASS: R-SK-5 non-list pinned skip refreshes
+PASS: R-SK-6 dry pinned skip keeps all refresh steps off
+PASS: R-SK-7 publish-off pinned skip keeps refresh steps off
+PASS: R-SK-8 lock stop keeps refresh steps off
+PASS: R-SK-9 last-start stop keeps refresh steps off
+PASS: R-SK-10 superseded U1 rows refresh
+PASS: ADV-SK-1 frozen skip day with a stop-level Go window still refreshes
+PASS: ADV-SK-2 an ingest hook on disk stays unrun on a skip day
+PASS: ADV-SK-2b the same ingest hook runs on a picked day
+PASS: ADV-SK-3 the low-memory stop still refreshes nothing
+PASS: ADV-SK-4 an off-list pick still stops before the refresh
+PASS: ADV-SK-5 the model cap still ends a list day after one model
+PASS: ADV-SK-6 the caught-up stop keeps the model-cycle day record
+PASS: ADV-SK-7 a skip day with no content change exits 3, no push
+PASS: ADV-SK-8 a non-list skip day that pushes exits 0
+PASS: R-U3-1 to R-U3-10 (10 rows: weekly and monthly used=79, 80, 80.5, 99, 100)
+PASS: R-U4-1 to R-U4-6 (6 rows: timer calendar, freeze attribution, go price copy, 80 percent text, no old timer text)
+PASS: R-DT-5 a picked day with ingest outputs exports through the job-output list
+PASS: R-DT-5b an unrelated tracked change fails the job with the list passed
+PASS: R-DT-6 the job-output list equals the six ingest outputs plus evidence.json and no other path
+PASS: ADV-DT-11 the job passes the seven paths and no other value: normal picked day
+PASS: ADV-DT-11 the job passes the seven paths and no other value: FR-25 skip day
+PASS: ADV-DT-11 the job passes the seven paths and no other value: list mode picked day
+PASS: ADV-DT-11 the job passes the seven paths and no other value: list mode skip day
+PASS: ADV-DT-12 a publish-off run and a dry run pass no export call, so no extra path
+PASS: ADV-DT-13 two successive days export when local main equals origin/main
+PASS: ADV-DT-14 two successive days export when local main holds an unpublished commit
+PASS: ADV-DT-15 with evidence.json restored after day 1, day 2 exports through the six listed paths
+PASS: ADV-DT-23 three successive days each export and each published revision rises by one
+PASS: ADV-DT-24 a day with an unlisted tracked change exits 2 and writes no evidence file
+PASS: ADV-DT-25 a skip day then a publish day export and publish a new revision
+PASS: ADV-DT-26 every export call of a three-day run passes exactly seven paths
+PASS: ADV-DT-28 a day whose seventh path was deleted from the work tree still exports a valid document
+PASS: SR-G2 standing fixtures parse and hold labeled values
+=== Total: 111 checks (PASS=111, FAIL=0) ===
+
+ ✓ tests/meta/standing-routine.test.ts (111 tests) 226283ms
+ Test Files  1 passed (1)
+      Tests  111 passed (111)
+   Start at  10:31:51
+   Duration  226.39s (tests 100%)
+
+EXIT_CODE=0

@@ -1,5 +1,22 @@
 # Tech debt
 
+## 2026-12-10 - Phase 2d and 2e acceptance notes
+
+- Owner: `bench_evidence`.
+- Source: `measure/runs/bench_evidence_20261207/phase-acceptance-p2e-a9afd6c.json`.
+- Source log: `measure/runs/bench_evidence_20261207/phase-acceptance-p2e-a9afd6c.log`.
+- No test asserts the pick facts or `watch_events` in the FR-25 skip-day
+  record. Row R-SK-1 asserts the date, the reason and the run ids only.
+  The code writes both facts, so the gap is test meaning only.
+- The Phase 2d Red route is not recorded. The log
+  `measure/runs/bench_evidence_20261207/red-p2d-d1fa94c.log` holds no model
+  route. The family rule of tasks 2.35 to 2.38 cannot be shown for Phase 2d.
+- Tasks 2.26 to 2.29 hold no role-gate line. Their role logs hold no
+  role-gate exit code, so the record gap stays here.
+- FR-25 was not exercised live on day 1. The day was a picked day stopped by
+  the Go guard, so the skip-day path had no live run.
+- Status: non-blocking.
+
 ## 2026-12-10 - Phase 2e second round notes
 
 - Owner: `bench_evidence`.

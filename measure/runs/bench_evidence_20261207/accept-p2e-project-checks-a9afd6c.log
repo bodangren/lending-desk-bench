@@ -1,0 +1,30 @@
+Phase acceptance task 2.30, gate: PROJECT_CHECKS. Audited HEAD a9afd6c18836e8dd7654a16251de170d29a10627.
+Note: the role may not redirect or tee output. This file is the readable excerpt of the heavy-run tool result
+(the failing-case list, the summary and the compare line). The tool result truncated the output to lines 1474-2487.
+
+Command (test-strategy.md section 3.1 PROJECT_CHECKS, through heavy-run). Two changes, both disclosed:
+  1. The strategy runs "rm -f /tmp/bench-evidence-checks.json" first. The shell rules of this role deny "rm".
+     The run uses a result path that did not exist, /tmp/acc-p2e-checks-a9afd6c.json, and guards it with "test ! -e".
+  2. The compare reads that new path. The python3 compare code and the baseline file are unchanged:
+     measure/runs/bench_evidence_20261207/base-known-red.json.
+TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && test ! -e /tmp/acc-p2e-checks-a9afd6c.json && { env -u BENCH_TRACK RESULT_FILE=/tmp/acc-p2e-checks-a9afd6c.json BENCH_META=1 npx vitest run schedule-tests model-guide-tests/leak-check.test.ts model-guide-tests/real-work.test.ts model-guide-tests/review-set.test.ts model-guide-tests/review-run.test.ts --maxWorkers=1 || true; } && python3 -I -c \"<strategy compare code, unchanged>\" /tmp/acc-p2e-checks-a9afd6c.json ../measure/runs/bench_evidence_20261207/base-known-red.json"
+
+Failed Tests 34 (all in the allowed baseline):
+ model-guide-tests/real-work.test.ts (16): DS4, DS5, DS6, DS7, DS8, DS9, DS10, DS11, DS12, DS13, DS25, DS26 footer row count, DS26 net score 0, DS17 two providers, DS17 plain name, RA-4 Roles cell
+   (cause: missing .tmp/model-guide-preview/real-work.html in the scratch base repo)
+ schedule-tests/daily-heavy-steps.test.ts (3): H5, H6, H7   (cause: harness/ark-provider.sh missing in the scratch copy)
+ schedule-tests/daily-publish-label.test.ts (5): L1, L2, L3, L4, L5   (cause: harness/watch-catalog.py missing in the scratch copy)
+ schedule-tests/daily-publish-notice.test.ts (6): N1, N3, N4, N5, N7, N9   (cause: docs/assets/data/benchmark.json missing in the scratch copy)
+ schedule-tests/daily-schedule.test.ts (3): 6.4.2, 6.4.11, 6.4.14
+ schedule-tests/opencode-host-isolation.test.ts (1): keeps every run call out of the shared home
+
+ Test Files  6 failed | 22 passed (28)
+      Tests  34 failed | 461 passed (495)
+   Start at  11:04:07
+   Duration  788.72s (tests 100%)
+
+JSON report written to /tmp/acc-p2e-checks-a9afd6c.json
+files=28 tests=495 failed=34 known_red=35 new_red=0
+EXIT_CODE=0
+
+Reading: the 35th baseline key (N14 "the day runs and exits 0") is absent because FR-24 U3 renamed that case and it passes (as in the Phase 2 acceptance at 77ba5f4). new_red=0.
