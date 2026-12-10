@@ -2155,8 +2155,41 @@ test folders, fixtures, and `measure/`.
   publication, and push. `--dry-run` sets `DRY_RUN`; it plans the four batches
   and skips ingest, watch, export, publication, and push. The orchestrator
   launches both live runs later. Owner role: orchestrator.
-  Live attempts so far: 2026-12-08 stopped at last-start 20:00 (launched 20:39 ICT); 2026-12-09 took the pinned skip (eligible=0) before the watch and wrote no day record. Neither is a routine day. The two live days run after Phase 2d passes. Blocked by the FR-26 defect (log 2026-12-09 01:08); starts after 2.30.
-  Blocked by adversarial finding F1 (evidence.json stays dirty after a publish day); starts after 2.30.
+  Live attempts so far: 2026-12-08 stopped at last-start 20:00 (launched 20:39 ICT); 2026-12-09 took the pinned skip (eligible=0) before the watch and wrote no day record. Neither is a routine day. The two live days run after Phase 2d passes.
+  Live day 1: 2026-12-10. The run started 09:28:41 ICT and ended 09:30:25.
+  The launch was the `heavy-run.sh` command of this task. A Build session of
+  the orchestrator started it. The timer did not start it.
+  The code at launch was HEAD `b583195`. It follows the FR-26 seventh-path fix
+  `b6f813d`. Before the launch the tree had only the six ingest outputs
+  dirty: `docs/assets/data/benchmark.json`, `docs/assets/data/bugfix.json`,
+  `docs/assets/data/model-guide.json`, `docs/assets/data/real-work.json`,
+  `docs/assets/data/tracks.json` and `docs/index.html`.
+  The frozen-day path ran. The job printed `DAILY GO FROZEN until
+  2026-12-18`. It printed `DAILY SKIP go-guard: monthly used 100 percent`.
+  No Go batch started. It printed `DAILY INGEST OK 2026-12-10`. It printed
+  `DAILY WATCH events=0`.
+  The result was one new evidence revision. The revision is 11. The revision
+  before the run was 10. The file holds 250 rows and 77 requests. Its
+  `bench_commit` is `b583195`.
+  The publish commit is `7801ba4` on `origin/main`. The job printed `DAILY
+  PUSH 11d8367..7801ba4 commits=1`. That commit holds exactly seven files. All
+  seven sit in `PUBLISH_ALLOW`: `docs/assets/data/benchmark.json`,
+  `docs/assets/data/bugfix.json`, `docs/assets/data/evidence.json`,
+  `docs/assets/data/model-guide.json`, `docs/assets/data/real-work.json`,
+  `docs/assets/data/tracks.json` and `docs/index.html`.
+  The wrapper exit code was 3. The job exits 3 after a successful publish
+  with a skip reason. The timer maps exit 3 to SKIP.
+  The day record is `reports/daily/2026-12-10.json`. It holds the date, the
+  week 2026w50, the model beam-contributor and the reason untested. It holds
+  the go-guard stop reason `monthly used 100 percent`. It has no revision
+  key. The revision comes from the published evidence file.
+  After the run, `evidence.json` and the six ingest outputs stayed dirty.
+  Their content equals the published copy. Local main was ahead of
+  `origin/main`, so the job did not advance it. The merge `a9afd6c` brought
+  `origin/main` into main without a rebase. That merge made the tree clean.
+  The run did not write `reports/cron-daily.log`. A hand-started run prints
+  to stdout. Part B is due 2026-12-11. Day 2 is the next calendar day.
+  Day 2: the run of 2026-12-11; record it the same way.
 - [x] 2.9 `86a1f94` Green: Confirm the committed Red tests at the Green HEAD and
   run the Phase 2 gates through `heavy-run.sh`. Owner role: jr-green.
   Standing-routine exits 0 (29 passed). Watch-catalog exits 0 (23 passed).
