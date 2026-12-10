@@ -2875,12 +2875,16 @@ Task 2.8 cannot pass while the defect stays.
 
 ## Phase 3: Ratings design note and track closeout (Part C, due 2026-12-20)
 
-- [ ] 3.1 Write the one-page design note at
+- [x] 3.1 `5ecfcba` Write the one-page design note at
   `measure/tracks/bench_evidence_20261207/design-note-ratings.md`. It covers
   the Bradley-Terry fit, the rolling window, the batch-score start value,
   the rating interval, blindness to subscription and cost, the smallest duel
   count for a published rating, and the part C date of 2026-12-20 with its
   reason. Owner role: jr-green.
+  Evidence: the note is 449 words on 61 lines, with the fact `wc -w` gave.
+  The note holds the count line `Smallest duel count: 12`, the part C date
+  line, and the 2026-12-18 reset line of the design. It adds no code and no
+  data change.
 - [ ] 3.2 Final acceptance. Check the whole track at the final HEAD. Owner
   role: final-acceptance.
 - [ ] 3.3 Closeout. Archive the track record and report to the PM tools

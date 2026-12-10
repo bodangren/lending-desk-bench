@@ -1,0 +1,15 @@
+MEASURE_AGENT_RESULT
+role: jr-green
+status: pass
+track: bench_evidence_20261207
+phase: Phase 3: Ratings design note and track closeout (Part C, due 2026-12-20), task 3.1
+role_base_sha: a9afd6c18836e8dd7654a16251de170d29a10627
+phase_base_sha: not given by the orchestrator. test-strategy.md section 5 names the commit that closes plan task 2.16 as the Phase 3 base. Task 2.16 is still open, so the orchestrator handed role_base_sha only. This run used a9afd6c as its base.
+resulting_head: the plan-evidence commit that carries this log. Its parent is the note commit 5ecfcba62d883659e520e41a7af7975bf4be0704.
+commits: 5ecfcba62d883659e520e41a7af7975bf4be0704 docs(bench_evidence): add the one-page ratings design note (task 3.1); the plan-evidence commit carries this log and the 3.1 entry with the note SHA.
+tests_run: no test ran. Task 3.1 writes a document and no code, so it has no Red step and no Green gate. The strategy check for the note was not run because this run's allowed commands were git, grep/read, and wc only.
+files_changed: measure/tracks/bench_evidence_20261207/design-note-ratings.md; measure/tracks/bench_evidence_20261207/plan.md; measure/runs/bench_evidence_20261207/green-p3-t31.log
+note_facts: 449 words and 61 lines by `wc`; 11 headings (one title and ten sections); the strings Bradley-Terry, rolling window, start value, interval, subscription and cost are present; the line `Smallest duel count: 12` is present; one line holds 2026-12-20 and part C; one line holds 2026-12-18 and reset.
+plan_updates: task 3.1 is [x] with the note SHA 5ecfcba and evidence lines. Tasks 3.2, 3.3, 3.4, 2.8, 2.16, and 2.30 are untouched.
+handoff: The one-page note is at measure/tracks/bench_evidence_20261207/design-note-ratings.md. It records the author's decisions: one Bradley-Terry maximum-likelihood fit for each role type with a weak prior; a tie is a half win for each side, and a both-fail duel is a tie only when the card format says so; a 90-day rolling window from the export date; a new model starts at its batch score through one fixed linear map and a prior worth 4 pseudo-duels; a 95 percent interval from 200 bootstrap resamples with a seed from the export date; blindness to subscription, price, token cost, and the share used; a published rating needs 12 duels and 3 opponents; Part C starts on 2026-12-20 because the Go month resets on 2026-12-18 and two routine days must publish first. The note also states what it does not do and where it publishes. Reviewers can scope the audit to the note file only. The tree holds only the untracked .opencode/, harness/harness/, and harness/wt.txt, which are PM-owned and left alone. Nothing was pushed. Immutable role base: a9afd6c18836e8dd7654a16251de170d29a10627. Final Green HEAD is the plan-evidence commit named above; run `git log -1 --format=%H`.
+END_MEASURE_AGENT_RESULT
