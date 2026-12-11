@@ -286,6 +286,21 @@ Review A round 1 failed with three blocking findings. This phase fixes them.
 The Red round fixes the test contract first. The Green round then fixes the
 published prose. The review roles run again on the new HEAD.
 
+Notes from the record role:
+
+- FR-1 budget holds at `b300fbf`: an independent count gives 536 prose words
+  (446 static, 90 data) against the budget of 570.
+- The Review A round 1 artifacts `review-a-b300fbf.{json,log}` stay as
+  history. Round 2 runs on the new HEAD and takes the Green commit that
+  closes 3b.2 as its phase base, not `eb9c7c9`.
+- Red and Green use different model families. The Green role writes its model
+  family into its log. The Phase 2 Green family was never recorded: record it
+  as a deviation, flagged by two reviews.
+- Risk: the committed 3b.2 keeps the failure-mode block as data at the base
+  markup, while the independent check read FR-2 as covering those lines (20
+  to 143 words). Review A round 2 must rule on this reading, so keep the
+  Red/Green evidence of the failure-mode text explicit.
+
 - [~] 3b.1 Red round 2 (gap closing): Close F3, F4, F5, F6, F7 and F8 of
   Review A round 1 in `harness/site-tests/prose-budget.test.ts` and
   `harness/site-tests/fixtures/prose-budget.json`. Owner role: mid-red.
