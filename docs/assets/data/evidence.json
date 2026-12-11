@@ -1,8 +1,8 @@
 {
   "schema": "bench-evidence/1",
-  "revision": 14,
-  "published_at": "2026-12-11T11:00:20Z",
-  "bench_commit": "b161570297fe57a26e042b5a7e68032ebe673342",
+  "revision": 15,
+  "published_at": "2026-12-11T11:36:38Z",
+  "bench_commit": "40f893caaa987d70f42f6631f3076c89a4eae9af",
   "suites": [
     {
       "id": "build",
@@ -2888,12 +2888,12 @@
         "from": "2026-12-11",
         "to": "2026-12-11"
       },
-      "tasks": 0,
-      "known": null,
+      "tasks": 1,
+      "known": 0,
       "accepted": 0,
       "first_round_accepted": null,
-      "rework_rounds": null,
-      "gate_runs": 23,
+      "rework_rounds": 0,
+      "gate_runs": 24,
       "escapes": 0,
       "provider_errors": 3,
       "tokens": null,
@@ -3037,8 +3037,8 @@
       "routes": [
         "deepseek/deepseek-flash#high"
       ],
-      "counted": false,
-      "not_counted_reason": "null rate",
+      "counted": true,
+      "not_counted_reason": null,
       "window": {
         "from": "2026-12-11",
         "to": "2026-12-11"
@@ -3254,8 +3254,8 @@
       "routes": [
         "minimax-cn-coding-plan/MiniMax-M3.1-Flash"
       ],
-      "counted": false,
-      "not_counted_reason": "null rate",
+      "counted": true,
+      "not_counted_reason": null,
       "window": {
         "from": "2026-12-11",
         "to": "2026-12-11"
@@ -4154,17 +4154,17 @@
         "opencode/deepseek-v4.1-flash#high"
       ],
       "counted": false,
-      "not_counted_reason": "tasks 2 below MIN_COUNT 5",
+      "not_counted_reason": "tasks 3 below MIN_COUNT 5",
       "window": {
         "from": "2026-12-11",
         "to": "2026-12-11"
       },
-      "tasks": 2,
+      "tasks": 3,
       "known": null,
       "accepted": 0,
       "first_round_accepted": null,
       "rework_rounds": 0,
-      "gate_runs": 22,
+      "gate_runs": 23,
       "escapes": 0,
       "provider_errors": 1,
       "tokens": null,
@@ -4184,8 +4184,8 @@
       "routes": [
         "opencode/deepseek-v4.1-flash#high"
       ],
-      "counted": false,
-      "not_counted_reason": "null rate",
+      "counted": true,
+      "not_counted_reason": null,
       "window": {
         "from": "2026-12-11",
         "to": "2026-12-11"
@@ -4226,7 +4226,7 @@
       "accepted": 0,
       "first_round_accepted": null,
       "rework_rounds": null,
-      "gate_runs": 26,
+      "gate_runs": 28,
       "escapes": 0,
       "provider_errors": 6,
       "tokens": null,
@@ -4433,17 +4433,17 @@
         "opencode/hy4-flash-free#high"
       ],
       "counted": false,
-      "not_counted_reason": "tasks 3 below MIN_COUNT 5",
+      "not_counted_reason": "tasks 4 below MIN_COUNT 5",
       "window": {
         "from": "2026-12-11",
         "to": "2026-12-11"
       },
-      "tasks": 3,
+      "tasks": 4,
       "known": 0,
       "accepted": 0,
       "first_round_accepted": null,
       "rework_rounds": 0,
-      "gate_runs": 49,
+      "gate_runs": 50,
       "escapes": 0,
       "provider_errors": 2,
       "tokens": null,
@@ -4711,8 +4711,8 @@
       "routes": [
         "opencode/tinsel-alpha-free"
       ],
-      "counted": false,
-      "not_counted_reason": "null rate",
+      "counted": true,
+      "not_counted_reason": null,
       "window": {
         "from": "2026-12-11",
         "to": "2026-12-11"
@@ -9577,9 +9577,9 @@
     },
     {
       "id": "deepseek-flash|high|build",
-      "state": "skipped",
-      "date": null,
-      "reason": "no batch path for this provider"
+      "state": "scored",
+      "date": "2026-12-11",
+      "reason": "counted row with newer evidence_date"
     },
     {
       "id": "deepseek-flash|high|record",
@@ -9619,9 +9619,9 @@
     },
     {
       "id": "deepseek-v4.1-flash|high|tests",
-      "state": "scheduled",
-      "date": "2026-12-12",
-      "reason": "next routine run"
+      "state": "scored",
+      "date": "2026-12-11",
+      "reason": "counted row with newer evidence_date"
     },
     {
       "id": "deepseek-v4.1-flash|unrecorded|acceptance",
@@ -9712,12 +9712,6 @@
       "state": "scheduled",
       "date": "2026-12-12",
       "reason": "next routine run"
-    },
-    {
-      "id": "gpt-6-luna|high|build",
-      "state": "scored",
-      "date": "2026-12-11",
-      "reason": "counted row with newer evidence_date"
     },
     {
       "id": "gpt-6-luna|high|record",
@@ -9894,12 +9888,6 @@
       "reason": "no batch path for this provider"
     },
     {
-      "id": "muse-spark-1.3-contributor|high|build",
-      "state": "scored",
-      "date": "2026-12-11",
-      "reason": "counted row with newer evidence_date"
-    },
-    {
       "id": "muse-spark-1.3-contributor|high|record",
       "state": "scheduled",
       "date": "2026-12-12",
@@ -9958,12 +9946,6 @@
       "state": "skipped",
       "date": null,
       "reason": "no batch path for this provider"
-    },
-    {
-      "id": "sonnet|high|build",
-      "state": "scored",
-      "date": "2026-12-11",
-      "reason": "counted row with newer evidence_date"
     },
     {
       "id": "sonnet|high|record",
