@@ -1,0 +1,12 @@
+{
+  "allowedRoutes": [
+    "claude-agent/sonnet#high",
+    "openai/gpt-6-luna#medium",
+    "deepseek/deepseek-flash#low"
+  ],
+  "orchestratorRoutes": [
+    "claude-agent/sonnet#high",
+    "openai/gpt-6-luna#medium",
+    "deepseek/deepseek-flash#low"
+  ]
+}

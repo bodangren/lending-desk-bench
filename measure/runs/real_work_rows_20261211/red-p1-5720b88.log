@@ -1,0 +1,621 @@
+# Red log — track real_work_rows_20261211, Phase 1 (FR-2, FR-3, FR-4, FR-5)
+# role: mid-red
+# phase_base_sha (role base): 5720b881d5089c3e8103fa922951008d236b2957
+# short head: 5720b88
+# date: 2026-12-11T08:54:16Z
+
+=== RUN model-guide-tests/real-work-routes.test.ts ===
+$ TMPDIR=/tmp/pg-green heavy-run.sh -c "cd harness && set -o pipefail && BENCH_META=1 npx vitest run model-guide-tests/real-work-routes.test.ts --maxWorkers=1"
+
+ RUN  v5.1.2 /home/daniebo/Desktop/lending-desk-bench/harness
+
+stdout | model-guide-tests/real-work-routes.test.ts > FR-2: the real-work tool writes the two route tables > FR-2: the producer table holds one row per route and role type
+=== FR-2 the producer route rows ===
+
+stdout | model-guide-tests/real-work-routes.test.ts > FR-2: the real-work tool writes the two route tables > FR-2: the checker table holds one row per route and role type
+=== FR-2 the checker route rows ===
+
+stdout | model-guide-tests/real-work-routes.test.ts > FR-2: the real-work tool writes the two route tables > FR-2: the row holds the route, the model, the variant, and the roles
+=== FR-2 the row identity ===
+
+stdout | model-guide-tests/real-work-routes.test.ts > FR-2: the real-work tool writes the two route tables > FR-2: the row holds the sums over its source rows
+=== FR-2 the sums over the source rows ===
+
+stdout | model-guide-tests/real-work-routes.test.ts > FR-2: the real-work tool writes the two route tables > FR-2: the two source roles of one route make one row
+=== FR-2 the merged source roles ===
+
+stdout | model-guide-tests/real-work-routes.test.ts > FR-2: the real-work tool writes the two route tables > FR-2: the role type follows the source role
+=== FR-2 the role type mapping ===
+
+stdout | model-guide-tests/real-work-routes.test.ts > FR-2: the real-work tool writes the two route tables > FR-2: the route keeps its variant and loses its note and its context suffix
+=== FR-2 the route of the row ===
+
+stdout | model-guide-tests/real-work-routes.test.ts > FR-2: the real-work tool writes the two route tables > FR-2: a source row without a known count gives a null known
+=== FR-2 the null known ===
+
+stdout | model-guide-tests/real-work-routes.test.ts > FR-2: the real-work tool writes the two route tables > FR-2: the checker row holds the gate counts
+=== FR-2 the gate counts ===
+
+stdout | model-guide-tests/real-work-routes.test.ts > FR-2: the real-work tool writes the two route tables > FR-2: the legacy tables keep their rows and their merges
+=== FR-2 the unchanged legacy tables ===
+
+stdout | model-guide-tests/real-work-routes.test.ts > FR-2: the real-work tool writes the two route tables > FR-2: the by-role table and the top block keep their rows
+=== FR-2 the unchanged by-role and top blocks ===
+
+ ❯ model-guide-tests/real-work-routes.test.ts (11 tests | 9 failed) 1082ms
+   ❯ FR-2: the real-work tool writes the two route tables (11)
+     × FR-2: the producer table holds one row per route and role type 108ms
+     × FR-2: the checker table holds one row per route and role type 97ms
+     × FR-2: the row holds the route, the model, the variant, and the roles 98ms
+     × FR-2: the row holds the sums over its source rows 92ms
+     × FR-2: the two source roles of one route make one row 100ms
+     × FR-2: the role type follows the source role 102ms
+     × FR-2: the route keeps its variant and loses its note and its context suffix 99ms
+     × FR-2: a source row without a known count gives a null known 95ms
+     × FR-2: the checker row holds the gate counts 95ms
+     ✓ FR-2: the legacy tables keep their rows and their merges 97ms
+     ✓ FR-2: the by-role table and the top block keep their rows 95ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 9 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  model-guide-tests/real-work-routes.test.ts > FR-2: the real-work tool writes the two route tables > FR-2: the producer table holds one row per route and role type
+AssertionError: the producer_routes table is a list: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ model-guide-tests/real-work-routes.test.ts:157:74
+    155|       const doc = runTool();
+    156|       const rows = doc.producer_routes as Json[];
+    157|       expect(Array.isArray(rows), "the producer_routes table is a list…
+       |                                                                          ^
+    158|       expect(rows.length, `the producer route rows: ${rows.length}`).t…
+    159|       const pairs = rows
+ ❯ check model-guide-tests/real-work-routes.test.ts:71:5
+ ❯ model-guide-tests/real-work-routes.test.ts:154:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/9]⎯
+
+ FAIL  model-guide-tests/real-work-routes.test.ts > FR-2: the real-work tool writes the two route tables > FR-2: the checker table holds one row per route and role type
+AssertionError: the checker_routes table is a list: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ model-guide-tests/real-work-routes.test.ts:178:73
+    176|       const doc = runTool();
+    177|       const rows = doc.checker_routes as Json[];
+    178|       expect(Array.isArray(rows), "the checker_routes table is a list"…
+       |                                                                         ^
+    179|       expect(rows.length, `the checker route rows: ${rows.length}`).to…
+    180|       expect(rows[0].route, "the route of the checker row")
+ ❯ check model-guide-tests/real-work-routes.test.ts:71:5
+ ❯ model-guide-tests/real-work-routes.test.ts:175:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/9]⎯
+
+ FAIL  model-guide-tests/real-work-routes.test.ts > FR-2: the real-work tool writes the two route tables > FR-2: the row holds the route, the model, the variant, and the roles
+AssertionError: the new route table is a list: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ routeRow model-guide-tests/real-work-routes.test.ts:119:65
+    117| /** The one row of a new table for a route and a role type. */
+    118| function routeRow(table: Json[] | undefined, route: string, roleType: …
+    119|   expect(Array.isArray(table), "the new route table is a list").toBe(t…
+       |                                                                 ^
+    120|   const found = (table as Json[]).filter(
+    121|     (row) => row?.route === route && row?.role_type === roleType,
+ ❯ producerRow model-guide-tests/real-work-routes.test.ts:129:10
+ ❯ model-guide-tests/real-work-routes.test.ts:190:19
+ ❯ check model-guide-tests/real-work-routes.test.ts:71:5
+ ❯ model-guide-tests/real-work-routes.test.ts:188:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/9]⎯
+
+ FAIL  model-guide-tests/real-work-routes.test.ts > FR-2: the real-work tool writes the two route tables > FR-2: the row holds the sums over its source rows
+AssertionError: the new route table is a list: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ routeRow model-guide-tests/real-work-routes.test.ts:119:65
+    117| /** The one row of a new table for a route and a role type. */
+    118| function routeRow(table: Json[] | undefined, route: string, roleType: …
+    119|   expect(Array.isArray(table), "the new route table is a list").toBe(t…
+       |                                                                 ^
+    120|   const found = (table as Json[]).filter(
+    121|     (row) => row?.route === route && row?.role_type === roleType,
+ ❯ producerRow model-guide-tests/real-work-routes.test.ts:129:10
+ ❯ model-guide-tests/real-work-routes.test.ts:203:19
+ ❯ check model-guide-tests/real-work-routes.test.ts:71:5
+ ❯ model-guide-tests/real-work-routes.test.ts:201:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/9]⎯
+
+ FAIL  model-guide-tests/real-work-routes.test.ts > FR-2: the real-work tool writes the two route tables > FR-2: the two source roles of one route make one row
+AssertionError: the new route table is a list: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ routeRow model-guide-tests/real-work-routes.test.ts:119:65
+    117| /** The one row of a new table for a route and a role type. */
+    118| function routeRow(table: Json[] | undefined, route: string, roleType: …
+    119|   expect(Array.isArray(table), "the new route table is a list").toBe(t…
+       |                                                                 ^
+    120|   const found = (table as Json[]).filter(
+    121|     (row) => row?.route === route && row?.role_type === roleType,
+ ❯ producerRow model-guide-tests/real-work-routes.test.ts:129:10
+ ❯ model-guide-tests/real-work-routes.test.ts:222:19
+ ❯ check model-guide-tests/real-work-routes.test.ts:71:5
+ ❯ model-guide-tests/real-work-routes.test.ts:220:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/9]⎯
+
+ FAIL  model-guide-tests/real-work-routes.test.ts > FR-2: the real-work tool writes the two route tables > FR-2: the role type follows the source role
+AssertionError: the new route table is a list: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ routeRow model-guide-tests/real-work-routes.test.ts:119:65
+    117| /** The one row of a new table for a route and a role type. */
+    118| function routeRow(table: Json[] | undefined, route: string, roleType: …
+    119|   expect(Array.isArray(table), "the new route table is a list").toBe(t…
+       |                                                                 ^
+    120|   const found = (table as Json[]).filter(
+    121|     (row) => row?.route === route && row?.role_type === roleType,
+ ❯ producerRow model-guide-tests/real-work-routes.test.ts:129:10
+ ❯ model-guide-tests/real-work-routes.test.ts:240:14
+ ❯ check model-guide-tests/real-work-routes.test.ts:71:5
+ ❯ model-guide-tests/real-work-routes.test.ts:238:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/9]⎯
+
+ FAIL  model-guide-tests/real-work-routes.test.ts > FR-2: the real-work tool writes the two route tables > FR-2: the route keeps its variant and loses its note and its context suffix
+AssertionError: the new route table is a list: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ routeRow model-guide-tests/real-work-routes.test.ts:119:65
+    117| /** The one row of a new table for a route and a role type. */
+    118| function routeRow(table: Json[] | undefined, route: string, roleType: …
+    119|   expect(Array.isArray(table), "the new route table is a list").toBe(t…
+       |                                                                 ^
+    120|   const found = (table as Json[]).filter(
+    121|     (row) => row?.route === route && row?.role_type === roleType,
+ ❯ producerRow model-guide-tests/real-work-routes.test.ts:129:10
+ ❯ model-guide-tests/real-work-routes.test.ts:258:19
+ ❯ check model-guide-tests/real-work-routes.test.ts:71:5
+ ❯ model-guide-tests/real-work-routes.test.ts:256:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/9]⎯
+
+ FAIL  model-guide-tests/real-work-routes.test.ts > FR-2: the real-work tool writes the two route tables > FR-2: a source row without a known count gives a null known
+AssertionError: the new route table is a list: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ routeRow model-guide-tests/real-work-routes.test.ts:119:65
+    117| /** The one row of a new table for a route and a role type. */
+    118| function routeRow(table: Json[] | undefined, route: string, roleType: …
+    119|   expect(Array.isArray(table), "the new route table is a list").toBe(t…
+       |                                                                 ^
+    120|   const found = (table as Json[]).filter(
+    121|     (row) => row?.route === route && row?.role_type === roleType,
+ ❯ producerRow model-guide-tests/real-work-routes.test.ts:129:10
+ ❯ model-guide-tests/real-work-routes.test.ts:271:19
+ ❯ check model-guide-tests/real-work-routes.test.ts:71:5
+ ❯ model-guide-tests/real-work-routes.test.ts:269:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/9]⎯
+
+ FAIL  model-guide-tests/real-work-routes.test.ts > FR-2: the real-work tool writes the two route tables > FR-2: the checker row holds the gate counts
+AssertionError: the new route table is a list: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ routeRow model-guide-tests/real-work-routes.test.ts:119:65
+    117| /** The one row of a new table for a route and a role type. */
+    118| function routeRow(table: Json[] | undefined, route: string, roleType: …
+    119|   expect(Array.isArray(table), "the new route table is a list").toBe(t…
+       |                                                                 ^
+    120|   const found = (table as Json[]).filter(
+    121|     (row) => row?.route === route && row?.role_type === roleType,
+ ❯ checkerRow model-guide-tests/real-work-routes.test.ts:133:10
+ ❯ model-guide-tests/real-work-routes.test.ts:281:19
+ ❯ check model-guide-tests/real-work-routes.test.ts:71:5
+ ❯ model-guide-tests/real-work-routes.test.ts:279:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/9]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  9 failed | 2 passed (11)
+   Start at  15:54:17
+   Duration  1.18s (tests 98%, import 1%)
+
+JSON report written to /home/daniebo/Desktop/lending-desk-bench/harness/results.json
+EXIT_CODE=1
+
+=== RUN schedule-tests/ingest-known.test.ts ===
+$ TMPDIR=/tmp/pg-green heavy-run.sh -c "cd harness && set -o pipefail && BENCH_META=1 npx vitest run schedule-tests/ingest-known.test.ts --maxWorkers=1"
+
+ RUN  v5.1.2 /home/daniebo/Desktop/lending-desk-bench/harness
+
+stdout | schedule-tests/ingest-known.test.ts > FR-3: the ingest counts the known tasks > FR-3: the producer row holds the known count of the task list
+=== FR-3 the known count ===
+
+stdout | schedule-tests/ingest-known.test.ts > FR-3: the ingest counts the known tasks > FR-3: the schema check accepts the new key
+=== FR-3 the allowed fields ===
+
+stdout | schedule-tests/ingest-known.test.ts > FR-3: the ingest counts the known tasks > FR-3: an old producer row without the known key passes the schema check
+=== FR-3 the old producer row ===
+
+ ❯ schedule-tests/ingest-known.test.ts (3 tests | 2 failed) 154ms
+   ❯ FR-3: the ingest counts the known tasks (3)
+     × FR-3: the producer row holds the known count of the task list 93ms
+     × FR-3: the schema check accepts the new key 29ms
+     ✓ FR-3: an old producer row without the known key passes the schema check 30ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  schedule-tests/ingest-known.test.ts > FR-3: the ingest counts the known tasks > FR-3: the producer row holds the known count of the task list
+AssertionError: the known count of the producer row: expected undefined to be 2 // Object.is equality
+
+- Expected:
+2
+
++ Received:
+undefined
+
+ ❯ schedule-tests/ingest-known.test.ts:256:64
+    254|       expect(row.role, "the role of the producer row").toBe(ROLE);
+    255|       expect(row.tasks, "the task count of the producer row").toBe(3);
+    256|       expect(row.known, "the known count of the producer row").toBe(2);
+       |                                                                ^
+    257|       expect(row.accepted, "the accepted count of the producer row").t…
+    258|       expect(
+ ❯ check schedule-tests/ingest-known.test.ts:70:5
+ ❯ schedule-tests/ingest-known.test.ts:249:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  schedule-tests/ingest-known.test.ts > FR-3: the ingest counts the known tasks > FR-3: the schema check accepts the new key
+AssertionError: the allowed field list: expected [ 'accepted', 'cleanup_share', …(20) ] to include 'known'
+ ❯ schedule-tests/ingest-known.test.ts:280:48
+    278|       expect(r.status, `allowed_fields: ${r.stdout}\n${r.stderr}`).toB…
+    279|       const fields = JSON.parse(r.stdout) as string[];
+    280|       expect(fields, "the allowed field list").toContain("known");
+       |                                                ^
+    281|     });
+    282|   });
+ ❯ check schedule-tests/ingest-known.test.ts:70:5
+ ❯ schedule-tests/ingest-known.test.ts:266:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 1 passed (3)
+   Start at  15:54:21
+   Duration  253ms (tests 90%, import 5%, transform 3%, worker 2%)
+
+JSON report written to /home/daniebo/Desktop/lending-desk-bench/harness/results.json
+EXIT_CODE=1
+
+=== RUN tests/meta/evidence-real-work-routes.test.ts ===
+$ TMPDIR=/tmp/pg-green heavy-run.sh -c "cd harness && set -o pipefail && BENCH_META=1 npx vitest run tests/meta/evidence-real-work-routes.test.ts --maxWorkers=1"
+
+ RUN  v5.1.2 /home/daniebo/Desktop/lending-desk-bench/harness
+
+stdout | tests/meta/evidence-real-work-routes.test.ts > FR-4 and FR-5: the exporter reads the real-work route tables > FR-5: the three real cases publish one build row per route with true counts
+=== FR-5 one build row per route ===
+
+stdout | tests/meta/evidence-real-work-routes.test.ts > FR-4 and FR-5: the exporter reads the real-work route tables > FR-4: the known count comes from the source field and never from pass plus fail
+=== FR-4 known comes from the source field ===
+
+stdout | tests/meta/evidence-real-work-routes.test.ts > FR-4 and FR-5: the exporter reads the real-work route tables > FR-4: a row below the count floor stays published with the reason of the floor
+=== FR-4 the count floor reason ===
+
+stdout | tests/meta/evidence-real-work-routes.test.ts > FR-4 and FR-5: the exporter reads the real-work route tables > FR-4: a source with known above tasks is not counted and keeps the order reason
+=== FR-4 the count order reason ===
+
+stdout | tests/meta/evidence-real-work-routes.test.ts > FR-4 and FR-5: the exporter reads the real-work route tables > FR-4: a source without a known count is not counted and names the missing field
+=== FR-4 the missing known reason ===
+
+stdout | tests/meta/evidence-real-work-routes.test.ts > FR-4 and FR-5: the exporter reads the real-work route tables > FR-4: a source without a rate is not counted and names the null rate
+=== FR-4 the null rate reason ===
+
+stdout | tests/meta/evidence-real-work-routes.test.ts > FR-4 and FR-5: the exporter reads the real-work route tables > FR-1: a route with no variant gives the default effort
+=== FR-1 the default effort ===
+
+stdout | tests/meta/evidence-real-work-routes.test.ts > FR-4 and FR-5: the exporter reads the real-work route tables > FR-1: a variant outside the effort value set gives unrecorded and the set reason
+=== FR-1 the unrecorded effort ===
+
+stdout | tests/meta/evidence-real-work-routes.test.ts > FR-4 and FR-5: the exporter reads the real-work route tables > FR-2: the checker rows publish one row per route with the role type of the source
+=== FR-2 the checker route rows ===
+
+stdout | tests/meta/evidence-real-work-routes.test.ts > FR-4 and FR-5: the exporter reads the real-work route tables > FR-2: the tests role type keeps its own row beside the build row of one route
+=== FR-2 the tests role row ===
+
+stdout | tests/meta/evidence-real-work-routes.test.ts > FR-4 and FR-5: the exporter reads the real-work route tables > FR-4: a document with no producer_routes table keeps the rows of today
+=== FR-4 the legacy path ===
+
+stdout | tests/meta/evidence-real-work-routes.test.ts
+FAIL: FR-5 one build row per route: the build rows: [["claude-agent/sonnet#high","claude-agent/sonnet#xhigh"],["openai/gpt-6-luna#high","openai/gpt-6-luna#medium"],["deepseek/deepseek-flash#high","deepseek/deepseek-flash#low"]]: expected 3 to be 6 // Object.is equality
+FAIL: FR-4 known comes from the source field: the known count of sonnet#high: expected 146 to be 20 // Object.is equality
+FAIL: FR-4 the count floor reason: one build row for openai/gpt-6-luna#low, got 0: expected +0 to be 1 // Object.is equality
+FAIL: FR-4 the count order reason: the reason of the source with known above tasks: expected 'routes of mixed effort' to be 'accepted, known and tasks out of order' // Object.is equality
+FAIL: FR-4 the missing known reason: the reason of the source without a known count: expected 'routes of mixed effort' to be 'missing known' // Object.is equality
+FAIL: FR-4 the null rate reason: the reason of the source without a rate: expected 'routes of mixed effort' to be 'null rate' // Object.is equality
+FAIL: FR-1 the default effort: one build row for anthropic/claude-opus-5, got 0: expected +0 to be 1 // Object.is equality
+FAIL: FR-1 the unrecorded effort: one build row for anthropic/claude-opus-5#thinking, got 0: expected +0 to be 1 // Object.is equality
+FAIL: FR-2 the checker route rows: the routes of the acceptance row: expected [ 'claude-agent/sonnet#high', …(1) ] to deeply equal [ 'claude-agent/sonnet#high' ]
+FAIL: FR-2 the tests role row: one tests row: expected +0 to be 1 // Object.is equality
+PASS: FR-4 the legacy path
+=== Total: 11 checks (PASS=1, FAIL=10) ===
+
+ ❯ tests/meta/evidence-real-work-routes.test.ts (11 tests | 10 failed) 1186ms
+   ❯ FR-4 and FR-5: the exporter reads the real-work route tables (11)
+     × FR-5: the three real cases publish one build row per route with true counts 111ms
+     × FR-4: the known count comes from the source field and never from pass plus fail 103ms
+     × FR-4: a row below the count floor stays published with the reason of the floor 102ms
+     × FR-4: a source with known above tasks is not counted and keeps the order reason 104ms
+     × FR-4: a source without a known count is not counted and names the missing field 101ms
+     × FR-4: a source without a rate is not counted and names the null rate 101ms
+     × FR-1: a route with no variant gives the default effort 99ms
+     × FR-1: a variant outside the effort value set gives unrecorded and the set reason 105ms
+     × FR-2: the checker rows publish one row per route with the role type of the source 103ms
+     × FR-2: the tests role type keeps its own row beside the build row of one route 100ms
+     ✓ FR-4: a document with no producer_routes table keeps the rows of today 99ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 10 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/meta/evidence-real-work-routes.test.ts > FR-4 and FR-5: the exporter reads the real-work route tables > FR-5: the three real cases publish one build row per route with true counts
+AssertionError: the build rows: [["claude-agent/sonnet#high","claude-agent/sonnet#xhigh"],["openai/gpt-6-luna#high","openai/gpt-6-luna#medium"],["deepseek/deepseek-flash#high","deepseek/deepseek-flash#low"]]: expected 3 to be 6 // Object.is equality
+
+- Expected
++ Received
+
+- 6
++ 3
+
+ ❯ tests/meta/evidence-real-work-routes.test.ts:615:95
+    613|       const doc = runExporter(makeScratch(realDoc(realProducerRoutes()…
+    614|       const rows = buildRows(doc);
+    615|       expect(rows.length, `the build rows: ${JSON.stringify(rows.map((…
+       |                                                                                               ^
+    616|       const expected = [
+    617|         { route: "claude-agent/sonnet#high", key: "sonnet", effort: "h…
+ ❯ check tests/meta/evidence-real-work-routes.test.ts:64:5
+ ❯ tests/meta/evidence-real-work-routes.test.ts:612:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/10]⎯
+
+ FAIL  tests/meta/evidence-real-work-routes.test.ts > FR-4 and FR-5: the exporter reads the real-work route tables > FR-4: the known count comes from the source field and never from pass plus fail
+AssertionError: the known count of sonnet#high: expected 146 to be 20 // Object.is equality
+
+- Expected
++ Received
+
+- 20
++ 146
+
+ ❯ tests/meta/evidence-real-work-routes.test.ts:649:62
+    647|       const doc = runExporter(makeScratch(realDoc(realProducerRoutes()…
+    648|       const sonnet = oneBuildRow(doc, "claude-agent/sonnet#high");
+    649|       expect(sonnet.known, "the known count of sonnet#high").toBe(20);
+       |                                                              ^
+    650|       expect(sonnet.known, "the known count is not pass plus fail").no…
+    651|       expect(sonnet.tasks, "the tasks of sonnet#high").toBe(40);
+ ❯ check tests/meta/evidence-real-work-routes.test.ts:64:5
+ ❯ tests/meta/evidence-real-work-routes.test.ts:646:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/10]⎯
+
+ FAIL  tests/meta/evidence-real-work-routes.test.ts > FR-4 and FR-5: the exporter reads the real-work route tables > FR-4: a row below the count floor stays published with the reason of the floor
+AssertionError: one build row for openai/gpt-6-luna#low, got 0: expected +0 to be 1 // Object.is equality
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ oneBuildRow tests/meta/evidence-real-work-routes.test.ts:107:75
+    105| function oneBuildRow(doc: Json, route: string): Json {
+    106|   const found = buildRows(doc).filter((row) => rowRoutes(row).includes…
+    107|   expect(found.length, `one build row for ${route}, got ${found.length…
+       |                                                                           ^
+    108|   return found[0];
+    109| }
+ ❯ tests/meta/evidence-real-work-routes.test.ts:687:19
+ ❯ check tests/meta/evidence-real-work-routes.test.ts:64:5
+ ❯ tests/meta/evidence-real-work-routes.test.ts:663:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/10]⎯
+
+ FAIL  tests/meta/evidence-real-work-routes.test.ts > FR-4 and FR-5: the exporter reads the real-work route tables > FR-4: a source with known above tasks is not counted and keeps the order reason
+AssertionError: the reason of the source with known above tasks: expected 'routes of mixed effort' to be 'accepted, known and tasks out of order' // Object.is equality
+
+Expected: "accepted, known and tasks out of order"
+Received: "routes of mixed effort"
+
+ ❯ tests/meta/evidence-real-work-routes.test.ts:724:81
+    722|       const row = oneBuildRow(doc, "openai/gpt-6-luna#high");
+    723|       expect(row.counted, "a source with known above tasks is not coun…
+    724|       expect(rowReason(row), "the reason of the source with known abov…
+       |                                                                                 ^
+    725|         "accepted, known and tasks out of order",
+    726|       );
+ ❯ check tests/meta/evidence-real-work-routes.test.ts:64:5
+ ❯ tests/meta/evidence-real-work-routes.test.ts:699:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/10]⎯
+
+ FAIL  tests/meta/evidence-real-work-routes.test.ts > FR-4 and FR-5: the exporter reads the real-work route tables > FR-4: a source without a known count is not counted and names the missing field
+AssertionError: the reason of the source without a known count: expected 'routes of mixed effort' to be 'missing known' // Object.is equality
+
+Expected: "missing known"
+Received: "routes of mixed effort"
+
+ ❯ tests/meta/evidence-real-work-routes.test.ts:757:80
+    755|       const row = oneBuildRow(doc, "openai/gpt-6-luna#high");
+    756|       expect(row.counted, "a source without a known count is not count…
+    757|       expect(rowReason(row), "the reason of the source without a known…
+       |                                                                                ^
+    758|         "missing known",
+    759|       );
+ ❯ check tests/meta/evidence-real-work-routes.test.ts:64:5
+ ❯ tests/meta/evidence-real-work-routes.test.ts:733:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/10]⎯
+
+ FAIL  tests/meta/evidence-real-work-routes.test.ts > FR-4 and FR-5: the exporter reads the real-work route tables > FR-4: a source without a rate is not counted and names the null rate
+AssertionError: the reason of the source without a rate: expected 'routes of mixed effort' to be 'null rate' // Object.is equality
+
+Expected: "null rate"
+Received: "routes of mixed effort"
+
+ ❯ tests/meta/evidence-real-work-routes.test.ts:790:73
+    788|       const row = oneBuildRow(doc, "openai/gpt-6-luna#high");
+    789|       expect(row.counted, "a source without a rate is not counted").to…
+    790|       expect(rowReason(row), "the reason of the source without a rate"…
+       |                                                                         ^
+    791|     });
+    792|   });
+ ❯ check tests/meta/evidence-real-work-routes.test.ts:64:5
+ ❯ tests/meta/evidence-real-work-routes.test.ts:765:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/10]⎯
+
+ FAIL  tests/meta/evidence-real-work-routes.test.ts > FR-4 and FR-5: the exporter reads the real-work route tables > FR-1: a route with no variant gives the default effort
+AssertionError: one build row for anthropic/claude-opus-5, got 0: expected +0 to be 1 // Object.is equality
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ oneBuildRow tests/meta/evidence-real-work-routes.test.ts:107:75
+    105| function oneBuildRow(doc: Json, route: string): Json {
+    106|   const found = buildRows(doc).filter((row) => rowRoutes(row).includes…
+    107|   expect(found.length, `one build row for ${route}, got ${found.length…
+       |                                                                           ^
+    108|   return found[0];
+    109| }
+ ❯ tests/meta/evidence-real-work-routes.test.ts:818:19
+ ❯ check tests/meta/evidence-real-work-routes.test.ts:64:5
+ ❯ tests/meta/evidence-real-work-routes.test.ts:795:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/10]⎯
+
+ FAIL  tests/meta/evidence-real-work-routes.test.ts > FR-4 and FR-5: the exporter reads the real-work route tables > FR-1: a variant outside the effort value set gives unrecorded and the set reason
+AssertionError: one build row for anthropic/claude-opus-5#thinking, got 0: expected +0 to be 1 // Object.is equality
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ oneBuildRow tests/meta/evidence-real-work-routes.test.ts:107:75
+    105| function oneBuildRow(doc: Json, route: string): Json {
+    106|   const found = buildRows(doc).filter((row) => rowRoutes(row).includes…
+    107|   expect(found.length, `one build row for ${route}, got ${found.length…
+       |                                                                           ^
+    108|   return found[0];
+    109| }
+ ❯ tests/meta/evidence-real-work-routes.test.ts:848:19
+ ❯ check tests/meta/evidence-real-work-routes.test.ts:64:5
+ ❯ tests/meta/evidence-real-work-routes.test.ts:825:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/10]⎯
+
+ FAIL  tests/meta/evidence-real-work-routes.test.ts > FR-4 and FR-5: the exporter reads the real-work route tables > FR-2: the checker rows publish one row per route with the role type of the source
+AssertionError: the routes of the acceptance row: expected [ 'claude-agent/sonnet#high', …(1) ] to deeply equal [ 'claude-agent/sonnet#high' ]
+
+- Expected
++ Received
+
+  [
+    "claude-agent/sonnet#high",
++   "claude-agent/sonnet#xhigh",
+  ]
+
+ ❯ tests/meta/evidence-real-work-routes.test.ts:864:76
+    862|       const acceptance = rows.filter((row) => row?.role_type === "acce…
+    863|       expect(acceptance.length, "one acceptance row").toBe(1);
+    864|       expect(rowRoutes(acceptance[0]), "the routes of the acceptance r…
+       |                                                                            ^
+    865|         "claude-agent/sonnet#high",
+    866|       ]);
+ ❯ check tests/meta/evidence-real-work-routes.test.ts:64:5
+ ❯ tests/meta/evidence-real-work-routes.test.ts:858:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/10]⎯
+
+ FAIL  tests/meta/evidence-real-work-routes.test.ts > FR-4 and FR-5: the exporter reads the real-work route tables > FR-2: the tests role type keeps its own row beside the build row of one route
+AssertionError: one tests row: expected +0 to be 1 // Object.is equality
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ tests/meta/evidence-real-work-routes.test.ts:910:45
+    908|       const doc = runExporter(makeScratch(realDoc(routes, realCheckerR…
+    909|       const tests = realRows(doc).filter((row) => row?.role_type === "…
+    910|       expect(tests.length, "one tests row").toBe(1);
+       |                                             ^
+    911|       expect(rowRoutes(tests[0]), "the routes of the tests row").toEqu…
+    912|         "openai/gpt-6-luna#medium",
+ ❯ check tests/meta/evidence-real-work-routes.test.ts:64:5
+ ❯ tests/meta/evidence-real-work-routes.test.ts:885:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/10]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  10 failed | 1 passed (11)
+   Start at  15:54:23
+   Duration  1.28s (tests 99%, import 1%)
+
+JSON report written to /home/daniebo/Desktop/lending-desk-bench/harness/results.json
+EXIT_CODE=1
+
