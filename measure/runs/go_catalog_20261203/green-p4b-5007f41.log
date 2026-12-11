@@ -203,3 +203,11 @@ with the working change in place. The three failure lines are:
    its commit `4adf6ec972da8e8c1cfd46966c814a7878af3aba` sits on the
    continuation line, not on the task line, so the count helper does not see
    it. This role did not edit that task line.
+
+=== Evidence commit ===
+The role log and the plan note are committed at
+8d3bb66a75cfc589a3548aac483e4b5c644b6896
+("measure(go_catalog): record the blocked Green 4b.3 result"). The product
+file harness/daily-pick.ts carries the role-base 5007f41 content: the
+public-price check is not committed. Final Green HEAD:
+8d3bb66a75cfc589a3548aac483e4b5c644b6896.
