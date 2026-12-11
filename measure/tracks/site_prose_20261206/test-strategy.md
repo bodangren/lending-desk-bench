@@ -18,9 +18,11 @@ The strategy covers four phases:
 - Phase 1 writes the Red tests (plan tasks 1.1 to 1.7).
 - Phase 2 trims the prose and deletes the removal set (plan tasks 2.1 to 2.11).
 - Phase 3 ran the first review round (history: plan task 3.1; the review and
-  acceptance tasks 3.2 to 3.7 are now 3b.4 to 3b.10).
-- Phase 3b closes the Review A findings and runs the reviews again (plan tasks
-  3b.1 to 3b.11).
+  acceptance tasks are now 3c.1 to 3c.7).
+- Phase 3b closes the Review A findings in three tasks (plan tasks 3b.1 to
+  3b.3: spec review, Red and Green).
+- Phase 3c runs the reviews and the acceptance after the fix round (plan tasks
+  3c.1 to 3c.8).
 
 The files this track owns, and the only files the gates name:
 
@@ -55,7 +57,8 @@ commit.
 | Phase 1 (Red) | the commit `measure(site_prose): write the test strategy` | right after that commit lands, before the Red role starts. Run `git rev-parse HEAD` in the repo root. |
 | Phase 2 (Green) | the last Red commit of Phase 1 (the commit that closes plan task 1.7) | right after the Red phase closes, before the Green role starts. Run `git rev-parse HEAD`. |
 | Phase 3 (review) | the last Green commit of Phase 2 (the commit that closes plan task 2.11) | right after the Green phase closes, before Review A starts. Run `git rev-parse HEAD`. |
-| Phase 3b (fix round) | the last Green commit of Phase 3b (the commit that closes plan task 3b.3) | right after that commit lands, before the review roles of tasks 3b.4 to 3b.8 start. Run `git rev-parse HEAD`. |
+| Phase 3b (fix round) | the commit that closes plan task 3b.1, the amended spec, strategy and plan | right after that commit lands, before the Red role of task 3b.2 starts. Run `git rev-parse HEAD`. |
+| Phase 3c (review and acceptance) | the last Green commit of Phase 3b (the commit that closes plan task 3b.3) | right after that commit lands, before task 3c.1 starts. Run `git rev-parse HEAD`. |
 
 Rules for the capture:
 
@@ -158,7 +161,9 @@ cd harness && BENCH_META=1 npx vitest run site-tests/prose-budget.test.ts site-t
 ```
 
 The mid-red gate runs it and expects a failure. The failure must name the
-cases of section 4.3. An exit 0 at Red is a vacuous Red round.
+cases of section 4.3. An exit 0 at Red is a vacuous Red round. The Red round of
+Phase 3b (task 3b.2) runs the same command and expects a failure. Its failure
+names the false-note cases of its own run.
 
 ### 3.2 GREEN_TEST_COMMAND
 
@@ -171,6 +176,12 @@ whole track contract.
 
 The command string is the same string as `RED_TEST_COMMAND` on purpose. The
 Red gate expects a failure and the Green gate expects exit 0.
+
+The acceptance tasks run the three files one at a time through the heavy
+wrapper, as section 4.1 shows. The list of gate values is the same, whether the
+files run in one command or one at a time. The acceptance tasks add
+`PROJECT_LINT` and `PROJECT_CHECKS` to the list. That list is the whole gate
+set.
 
 ### 3.3 PROJECT_LINT
 
@@ -353,8 +364,8 @@ covers the Green round of Phase 3b (task 3b.3).
 The gate is `GREEN_TEST_COMMAND` of section 3.2. It must exit 0. The labeled
 summary must show `Tests  N passed` with N above zero.
 
-The plan also names two logic gates. This track does not run
-`npm run test:meta:logic`, for the reason of section 2.4. The two logic gates
+The plan also names two project gates. This track does not run
+`npm run test:meta:logic`, for the reason of section 2.4. The two project gates
 of this track are `PROJECT_CHECKS` of section 3.4 and `PROJECT_LINT` of
 section 3.3. Both must exit 0.
 
@@ -395,7 +406,7 @@ proof has two parts.
 | A12 | The plan holds no `[b]` task. A task that must wait becomes `[b]` with `deferred:<owner>` on its line. | A plan that reads as complete while it holds a `[b]` task fails the closeout gate. |
 | A13 | The diff holds no path under `runs/` and no new ignored artifact. | A changed run record or score file fails the gate. |
 
-## 6. Phase 3 — review, acceptance and closeout (history task 3.1 and plan tasks 3b.4 to 3b.11)
+## 6. Phase 3 — review, acceptance and closeout (history task 3.1 and plan tasks 3c.1 to 3c.8)
 
 **Risk class: high.** The phase accepts the published result. The artifact
 cases read bytes on disk. Only the browser role proves that a reader sees a
@@ -423,11 +434,11 @@ adversarial role runs `PROJECT_TESTS` of section 3.5 and it must exit 0.
 - `PROJECT_LINT`, `PROJECT_CHECKS` and `PROJECT_TESTS` all exit 0.
 - The history review JSON of plan task 3.1 exists under
   `measure/runs/site_prose_20261206/`.
-- The review JSON files of Phase 3b exist under
+- The review JSON files of Phase 3c exist under
   `measure/runs/site_prose_20261206/` by short head: the spec review of 3b.1,
-  Review A of 3b.4, Review B of 3b.5, Review C of 3b.6, the adversarial result
-  of 3b.7, the browser review of 3b.8, the phase acceptance of 3b.9 and the
-  final acceptance of 3b.10.
+  Review A of 3c.1, Review B of 3c.2, Review C of 3c.3, the adversarial result
+  of 3c.4, the browser review of 3c.5, the phase acceptance of 3c.6 and the
+  final acceptance of 3c.7. The deletion gate of 3c.8 stays deferred.
 - The plan holds no open task.
 - The registry row of `measure/tracks.md` names the closed track.
 
@@ -508,7 +519,9 @@ data files `docs/assets/data/real-work.json` and
 ### 7.4 The published pages and the data files
 
 Green changes the generator first and then runs it. Each generator change and
-its regenerated pages go into one commit. The pages under `docs/` match the
+its regenerated pages go into one commit. The export writes
+`docs/assets/data/benchmark.json` and `docs/assets/data/tracks.json`; both
+regenerated files go into that same commit. The pages under `docs/` match the
 output of the generator at the same commit.
 
 The proof of that rule is the regeneration check of the Phase 2 closeout gate:
@@ -552,9 +565,11 @@ message names the baseline count, the current count and the budget.
 
 Counted prose is the text nodes of a published page after the `script`,
 `style`, `nav`, heading, `thead`/`th` and `button` blocks are removed, plus the
-page title text and the prose values of the data files; baseline 5734, current
-536, budget `floor(5734 / 10)` = 573. A data path that no longer exists counts
-as absent.
+page title text and the prose values of `docs/assets/data/benchmark.json` and
+`docs/assets/data/tracks.json`; baseline 5756 at the base commit, pre-Green
+measurement 541, budget `floor(5756 / 10)` = 575. The live current value lives
+only in the fixture `currentCount`. A data path that no longer exists counts as
+absent.
 
 ### 8.3 The must-keep case list
 
@@ -605,15 +620,27 @@ section, a tile or a table row.
 The note rule excludes two blocks. It skips the board frozen note, which holds
 the class `board-frozen`. It skips the whole failure-mode block of
 `docs/results.html`, which holds the trust failure modes in `id="trust-failures"`
-as `li` or `p` items. Both keep their base text and their base markup.
+as `li` or `p` items. Both keep their base text and their base markup. The
+board frozen note on both pages returns to its base class
+`p.section-lede.board-frozen` from `p.board-frozen.muted` at HEAD. The
+failure-mode block returns to `ul` and `li`.
 
 The label contract: the fixture is the label source for each page. A label is
 the heading, the caption, the legend title, the card title, the tile title or
-the first-cell text of a table row. A test checks that every fixture label
-occurs as visible text on its own page, so the fixture cannot invent a label. A
-note passes the name rule only when its text holds one fixture label of its own
-page as a whole word sequence, case-insensitive, with a trailing plural `s`
-ignored.
+the first-cell text of a table row. The case reads each label in the element
+that owns it: the heading element, the caption element, the legend title, the
+card title, the tile title or the first cell of a table row. It does not accept
+the label from other visible text of the page, because a false note can supply
+visible text for its own invented label. A test checks that every fixture label
+occurs in the element that owns it on its own page, so the fixture cannot
+invent a label. A note passes the name rule only when its text holds one
+fixture label of its own page as a whole word sequence, case-insensitive, with
+a trailing plural `s` ignored.
+
+The fixture records, for every shared note (`history.note` and each
+`domains.*.why` value), every page it renders on and the condition of that
+render. The case checks a shared note only on the pages and conditions that the
+fixture records for it.
 
 The name rule is a necessary condition only. Each fixture note entry also holds
 a `names` field with the label that the note is about. The case checks that
@@ -695,11 +722,12 @@ except the one it owns.
 | 1 | no | yes, narrow | yes, narrow | yes | no |
 | 2 | yes | yes | yes | yes | yes |
 | 3 | yes | yes | yes | yes | yes |
-| 3b | yes | yes | yes | yes | yes |
+| 3b (fix round: Red and Green) | no | yes, narrow | yes, narrow | no | no |
+| 3c (review and acceptance) | yes | yes | yes | yes | yes |
 
 ### 11.2 Review A
 
-Review A applies to Phase 2, Phase 3 and Phase 3b. It reads the prose trim
+Review A applies to Phase 2, Phase 3 and Phase 3c. It reads the prose trim
 against FR-1 to FR-9, the removal set against FR-10 to FR-17, and the keep list
 K1 to K5. It checks that every bullet note has 4 to 10 words and holds the
 visible label of an element of its page: a legend, table, graph, card, section,
@@ -717,8 +745,8 @@ Review B applies to all four phases, at a narrow scope.
 - Phase 2: the export keeps its snapshot validity rules and its publish step.
   The three pipelines keep their refusal before any write and their explicit
   path staging. No private path and no token enters the repository.
-- Phase 3 and Phase 3b: the final diff holds no credential, no private path,
-  and no new network edge.
+- Phase 3, Phase 3b and Phase 3c: the final diff holds no credential, no private
+  path, and no new network edge.
 
 ### 11.4 Review C (UX and API)
 
@@ -729,11 +757,11 @@ Review C applies to all four phases.
 - Phase 2: every published page holds one nav, one hero and one active link.
   Every nav target resolves on disk. The pipelines no longer build, preview or
   commit a removed page.
-- Phase 3 and Phase 3b: the same checks over the final tree.
+- Phase 3, Phase 3b and Phase 3c: the same checks over the final tree.
 
 ### 11.5 Adversarial testing
 
-Adversarial testing applies to Phase 2, Phase 3 and Phase 3b. The cases try to
+Adversarial testing applies to Phase 2, Phase 3 and Phase 3c. The cases try to
 make the site look trimmed while it still carries prose:
 
 - prose inside a data value,
@@ -749,7 +777,7 @@ The adversarial role runs `PROJECT_TESTS` and it must exit 0.
 
 ### 11.6 Browser review
 
-The browser review applies to Phase 2, Phase 3 and Phase 3b. It does not apply
+The browser review applies to Phase 2, Phase 3 and Phase 3c. It does not apply
 to Phase 1, because Phase 1 changes no published byte.
 
 The role starts the server and opens the pages:

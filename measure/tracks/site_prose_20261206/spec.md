@@ -36,6 +36,11 @@ Published pages and assets:
 - `docs/models/<id>.html`
 - `docs/assets/js/site.js`
 
+Generated data files (the output of `harness/export-site-data.py`):
+
+- `docs/assets/data/benchmark.json`
+- `docs/assets/data/tracks.json`
+
 Generators and pipelines:
 
 - `harness/export-site-data.py`
@@ -60,6 +65,12 @@ Tests:
 FR-10 deletes `harness/model-guide/pages/real-work.html`. FR-11 deletes
 `harness/model-guide/pages/review.html`.
 
+The two generated data files carry the prose values that the pages render.
+Green changes the notes in the generator source and regenerates both files.
+Green commits the regenerated files with the Green commit. The daily job
+regenerates them from the same generator, so the generator edit is what
+persists.
+
 ## Definitions
 
 - **Published page:** an HTML file under `docs/` that GitHub Pages serves.
@@ -77,8 +88,11 @@ FR-10 deletes `harness/model-guide/pages/real-work.html`. FR-11 deletes
   FR-9.
 - **Counted-text set:** counted prose is the text nodes of a published page
   after the `script`, `style`, `nav`, heading, `thead`/`th` and `button` blocks
-  are removed, plus the page title text and the prose values of the data files;
-  baseline 5734, current 536, budget `floor(5734 / 10)` = 573.
+  are removed, plus the page title text and the prose values of
+  `docs/assets/data/benchmark.json` and `docs/assets/data/tracks.json`;
+  baseline 5756 at the base commit, pre-Green measurement 541, budget
+  `floor(5756 / 10)` = 575. The live current value lives only in the fixture
+  `currentCount`.
 - **Base commit:** `db3e6ac61ba2b32f7475647957a274ffd684797f`.
 - **Bullet note:** a bullet of 4 to 10 words in the note markup that names one
   element that the same page shows. The element is a legend, a table, a graph,
@@ -87,8 +101,13 @@ FR-10 deletes `harness/model-guide/pages/real-work.html`. FR-11 deletes
   where a page holds one.
 - **Visible label:** the heading, the caption, the legend title, the card
   title, the tile title or the first-cell text of a table row of an element
-  that its page shows. The fixture is the label source for each page, and a
-  test checks that each fixture label occurs as visible text on its own page.
+  that its page shows. A label is read in the element that owns it, never in
+  any other visible text of the page. The fixture is the label source for each
+  page, and a test checks that each fixture label occurs in the element that
+  owns it on its own page.
+- **Shared note:** a prose value that more than one page renders, such as
+  `history.note` and `domains.*.why`. The fixture records every page that
+  renders a shared note and the condition of that render.
 - **Generator source:** a file under `harness/` that writes published text or
   published pages.
 - **Core objective:** measure how well each model completes real implementation
@@ -110,7 +129,10 @@ FR-10 deletes `harness/model-guide/pages/real-work.html`. FR-11 deletes
 - The baseline count is the count of the base commit under the same rule.
 - The fixture `harness/site-tests/fixtures/prose-budget.json` holds
   `baselineCount`, the rule text and `currentCount`. The test computes the live
-  count. This spec holds no count.
+  count. The live current value lives only in the fixture `currentCount`.
+- The figures this spec quotes are measurements: baseline 5756 at the base
+  commit and pre-Green current 541 at the Red HEAD. They record the rule and
+  its first result. They do not replace the fixture value.
 
 ### FR-2 — Prose shape
 
@@ -124,8 +146,9 @@ FR-10 deletes `harness/model-guide/pages/real-work.html`. FR-11 deletes
   own page as a whole word sequence, case-insensitive, with a trailing plural
   `s` ignored. The fixture is the label source per page: a heading, a caption, a
   legend title, a card title, a tile title or the first-cell text of a table
-  row. A test checks that every fixture label occurs as visible text on its own
-  page, so the fixture cannot invent a label.
+  row. The test reads the label in the element that owns it. A test checks that
+  every fixture label occurs in the element that owns it on its own page, so the
+  fixture cannot invent a label.
 - The name rule is a necessary condition only. Each fixture note entry also
   holds a `names` field with the label that the note is about. The test checks
   that `names` occurs in the note and on the page. Review A checks that the note
@@ -144,8 +167,11 @@ FR-10 deletes `harness/model-guide/pages/real-work.html`. FR-11 deletes
   and an `li` item where a page holds one. It excludes the board frozen note of
   K1, which holds the class `board-frozen`, and the whole failure-mode block of
   `docs/results.html`, which holds the trust failure modes in
-  `id="trust-failures"` as `li` or `p` items. Both keep their base text and their
-  base markup.
+  `id="trust-failures"` as `li` or `p` items. Both keep their base text and
+  their base markup. The board frozen note returns to its base class
+  `p.section-lede.board-frozen` from `p.board-frozen.muted` at HEAD, on both
+  pages that hold it. The failure-mode block returns to `ul` and `li`. Both
+  blocks stay outside the note rule.
 - Exception: a hero lede that holds text is one short line of 4 to 10 words.
   The lede may not grow into a sentence. A hero lede names an element label that
   its page shows.
@@ -167,6 +193,10 @@ FR-10 deletes `harness/model-guide/pages/real-work.html`. FR-11 deletes
   generator templates.
 - The prose trim changes no script logic, no stylesheet, no chart and no
   plain value.
+- The generated data files `docs/assets/data/benchmark.json` and
+  `docs/assets/data/tracks.json` take their changed prose from
+  `harness/export-site-data.py`. Green regenerates both files and commits them
+  with the generator change.
 - FR-15 is one removal that edits a script and drops two charts. It is
   an exception to this rule. FR-16 changes the nav links in the same
   template and drops no chart.
@@ -179,11 +209,15 @@ FR-10 deletes `harness/model-guide/pages/real-work.html`. FR-11 deletes
 ### FR-5 — Generators are the source of truth
 
 - `harness/export-site-data.py` holds the prose text it publishes.
+- The export writes `docs/assets/data/benchmark.json` and
+  `docs/assets/data/tracks.json`. The prose values live in the export source.
 - `harness/generate-model-pages.py` holds the model page template.
 - `harness/model-guide/pages/guide-section.html` holds the overview guide
   section.
 - Change the generator source first. Then run the generator.
 - A published page holds no hand-edited text that a generator overwrites.
+- The daily job runs the same export, so a note changes only in the generator
+  source.
 
 ### FR-6 — Must-keep list
 
@@ -214,8 +248,11 @@ FR-10 deletes `harness/model-guide/pages/real-work.html`. FR-11 deletes
 ### FR-8 — Generators and published pages stay in step
 
 - Each generator change and its regenerated pages go into one commit.
+- The two regenerated data files `docs/assets/data/benchmark.json` and
+  `docs/assets/data/tracks.json` go into that same commit.
 - The pages under `docs/` match the output of the generator at the same
   commit.
+- The daily job regenerates both data files from the same generator.
 
 ### FR-9 — Prose measurement defined once
 
@@ -224,13 +261,25 @@ FR-10 deletes `harness/model-guide/pages/real-work.html`. FR-11 deletes
   current count.
 - Counted prose is the text nodes of a published page after the `script`,
   `style`, `nav`, heading, `thead`/`th` and `button` blocks are removed, plus the
-  page title text and the prose values of the data files; baseline 5734, current
-  536, budget `floor(5734 / 10)` = 573.
+  page title text and the prose values of `docs/assets/data/benchmark.json` and
+  `docs/assets/data/tracks.json`; baseline 5756 at the base commit, pre-Green
+  measurement 541, budget `floor(5756 / 10)` = 575. The live current value
+  lives only in the fixture `currentCount`.
 - The rule text of the fixture states this rule. The test and the
   implementation read that one text.
-- The fixture holds the list of the data paths that render as text. The test
-  and the implementation read that one list.
+- The fixture holds the list of the data paths that render as text. The list
+  covers every prose value of `docs/assets/data/benchmark.json` and
+  `docs/assets/data/tracks.json`, including `tracks.json` `history.note`, which
+  `docs/tracks.html` renders at its history line. The test and the
+  implementation read that one list.
 - The fixture lists each page's elements with their visible labels for FR-2.
+  The label test checks each label in the element that owns it: the heading
+  element, the caption element, the legend title, the card title, the tile title
+  or the first cell of a table row. It does not accept the label from other
+  visible text of the page.
+- The fixture records, for every shared note, each page it renders on and the
+  condition of that render. A shared note passes only when its label belongs to
+  a page that renders it, under a condition that holds.
 - The fixture holds one worked example: a fixed inline HTML snippet, held as a
   string in the fixture, and its expected count. No test pins the word count of
   a real page, except through `currentCount`.
@@ -330,9 +379,10 @@ FR-10 deletes `harness/model-guide/pages/real-work.html`. FR-11 deletes
 ## Acceptance Criteria
 
 - AC-1: The prose budget test passes. It counts the counted-text set of the
-  pages and the prose values that the pages render. It reads `baselineCount`,
-  `currentCount`, the rule text and the data path list from the fixture. It
-  asserts that `currentCount` equals the live count.
+  pages and the prose values that the pages render from
+  `docs/assets/data/benchmark.json` and `docs/assets/data/tracks.json`. It reads
+  `baselineCount`, `currentCount`, the rule text and the data path list from the
+  fixture. It asserts that `currentCount` equals the live count.
 - AC-2: Every bullet note in the published pages and in the prose values
   has 4 to 10 words and holds the visible label of an element that the same
   page shows: a legend, a table, a graph, a card, a section, a tile or a table
@@ -340,6 +390,10 @@ FR-10 deletes `harness/model-guide/pages/real-work.html`. FR-11 deletes
   fails. `docs/methodology.html:55` holds "Grading table shows weights", and
   the page's only table is the probe map. That note fails. The test checks the
   `names` field of each fixture note entry against the note and the page.
+  The label test reads each label in the element that owns it: the heading
+  element, the caption element, the legend title, the card title, the tile title
+  or the first cell of a table row. A shared note passes only on a page that the
+  fixture records for it, under the recorded condition.
   Review A checks that the note is true of the element that its label names.
 - AC-3: Every hero lede that holds text is one short line of 4 to 10 words.
   Every hero lede holds the visible label of an element that its page shows.
@@ -354,7 +408,8 @@ FR-10 deletes `harness/model-guide/pages/real-work.html`. FR-11 deletes
   `bars`. The "By domain" cards stay.
 - AC-9: The keep list K1 to K5 holds.
 - AC-10: The board frozen note text is unchanged.
-- AC-11: The site gate and the two logic gates pass.
+- AC-11: The three owned test files, `PROJECT_LINT` and `PROJECT_CHECKS` of
+  the test strategy pass.
 
 ## Deletion gate
 
@@ -376,7 +431,7 @@ Daniel owns deletion. The deletion set is the list R1 to R6 and nothing else.
 
 Daniel may reverse any item before the Phase 2 work starts. A reversal drops
 that requirement and its plan tasks. The other items stay in force. R7 and R8
-came after that date. They wait for Daniel. Plan task 3b.11 holds them.
+came after that date. They wait for Daniel. Plan task 3c.8 holds them.
 
 ## Out of Scope
 
@@ -397,7 +452,10 @@ at `cc954e7`, with F1 and F2 blocking and F3 to F10 nonblocking. Its findings
 changed FR-1, FR-2, FR-4, FR-9, the Definitions and AC-1 to AC-3. Round 2
 failed on the same day at `fdd4e8b`, with F11 blocking and F6 and F12 to F19
 nonblocking. Its findings changed FR-2, FR-9, AC-2, the Definitions, A1 to A3
-and this plan. Plan task 3b.1 records both rounds.
+and this plan. Round 3 failed on the same day at `1d35a08`, with F20 to F22
+blocking and F12, F13, F23 and F24 major and F25 a nit. Its findings changed
+the Governed files, FR-1, FR-2, FR-4, FR-5, FR-8, FR-9, AC-1, AC-2, AC-11, the
+Definitions, A4 and the plan. Plan task 3b.1 records every round.
 
 ### A1 — FR-2 names the elements a page shows
 
@@ -451,5 +509,50 @@ and this plan. Plan task 3b.1 records both rounds.
 - A line that returns comes back as a note under FR-2, or it needs a spec
   change before it returns. The kicker of `docs/index.html` is R7 and the site
   footer caveat of `docs/index.html` is R8.
-- The lines stay deleted until Daniel decides. Plan task 3b.11 holds both
+- The lines stay deleted until Daniel decides. Plan task 3c.8 holds both
   decisions.
+
+### A4 — Round 3: generated data, the count rule and the gate scopes
+
+- Change: the Governed files hold `docs/assets/data/benchmark.json` and
+  `docs/assets/data/tracks.json` as generated outputs of
+  `harness/export-site-data.py`. FR-4, FR-5 and FR-8 hold the same rule: Green
+  changes the notes in the generator, regenerates both files and the pages, and
+  commits the data files with the generator change.
+- Reason: F21 found the pages load the old notes from the committed data files.
+  A generator edit alone cannot change the index lede, the history notes or the
+  domain notes that the tests read.
+- Change: the counted-text set, FR-1 and FR-9 count the prose values of both
+  data files. The live rule is baseline 5756 at the base commit, pre-Green
+  measurement 541 and budget 575. The old figures 5734, 536 and 573 count
+  `benchmark.json` only and are history.
+- Reason: F23 found `docs/tracks.html` renders `tracks.json` `history.note`,
+  which `docs/assets/js/site.js` reads. The old path list omitted that note.
+- Change: the visible label, FR-2, FR-9 and AC-2 read a label in the element
+  that owns it. The fixture records every page and condition that renders a
+  shared note.
+- Reason: F13 found that a false note can supply visible text for its own
+  invented label, and that the history and domain notes render on several
+  pages.
+- Change: both board frozen notes return to their base class
+  `p.section-lede.board-frozen` from `p.board-frozen.muted` at HEAD. They stay
+  outside the note rule.
+- Reason: F12 found the plan restored only the failure-mode block. FR-2 and A2
+  require the board note markup too.
+- Change: Phase 3b holds 3b.1 to 3b.3 only. A new Phase 3c holds the review and
+  acceptance tasks 3c.1 to 3c.8. Each role gate counts only its own phase.
+- Reason: F22 found the Green gate counted the seven later review tasks as
+  incomplete work after 3b.3 closed.
+- Change: plan task 3b.2 is ordinary failing Red. Its cases fail at the Red HEAD
+  on the known false notes. The cases that already pass stay green.
+- Reason: F20 found the task declared a gap-closing round. The mid-red gate
+  expects a failing exit and no `red_kind` field.
+- Change: the phase acceptance and the final acceptance run the gate values of
+  the test strategy: the three owned test files, `PROJECT_LINT` and
+  `PROJECT_CHECKS`, one file at a time. They run no broad site suite and no
+  aggregate logic suite.
+- Reason: F24 found the broad suites hold failures that no task of this track
+  owns. Two acceptance lists gave two results.
+- Change: FR-1, FR-9 and the plan mark 541 as the pre-Green measurement. The
+  live value lives only in the fixture `currentCount`.
+- Reason: F25 found four places stated a current value that the fixture owns.

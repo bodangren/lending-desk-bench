@@ -6,7 +6,9 @@ show neither the benchmark measurement nor the method behind it. Spec:
 
 The base commit supplies the prose baseline. The fixture
 `harness/site-tests/fixtures/prose-budget.json` holds the baseline count and
-the current count. This plan holds no count.
+the live current count. The figures this plan quotes are the pre-Green
+measurement at the Red HEAD. The live current value lives only in the fixture
+`currentCount`.
 
 ## Marker use
 
@@ -37,13 +39,25 @@ Inner-loop command form:
 TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && BENCH_META=1 npx vitest run --changed <phase_base_sha> --maxWorkers=1"
 ```
 
-Gate commands:
+The gate values are the ones of the test strategy, section 3 and section 12.
+The acceptance tasks run these values only. They run no broad site suite and
+no aggregate logic suite, because those suites hold failures that no task of
+this track owns (test strategy section 2.3 and section 10).
+
+Gate commands, one file at a time:
 
 ```bash
-TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && npm run test:meta:logic"
-TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && BENCH_TRACK=change npm run test:meta:logic"
-TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && BENCH_META=1 npx vitest run site-tests model-guide-tests --maxWorkers=1"
+# GREEN_TEST_COMMAND and PROJECT_TESTS: the three owned files
+TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && BENCH_META=1 npx vitest run site-tests/prose-budget.test.ts --maxWorkers=1"
+TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && BENCH_META=1 npx vitest run site-tests/one-header.test.ts --maxWorkers=1"
+TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && BENCH_META=1 npx vitest run model-guide-tests/update-pages.test.ts --maxWorkers=1"
+# PROJECT_LINT: test strategy section 3.3, the two Python symbol checks and the three shell syntax checks
+# PROJECT_CHECKS: test strategy section 3.4, the two meta files that read the export, one at a time
+TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && env -u BENCH_TRACK BENCH_META=1 npx vitest run tests/meta/docs-ops-registration.test.ts --maxWorkers=1"
+TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && env -u BENCH_TRACK BENCH_META=1 npx vitest run tests/meta/go-pricing-legacy-consumers.test.ts --maxWorkers=1"
 ```
+
+The `PROJECT_LINT` command string stands in test strategy section 3.3.
 
 ## Phase 1: Prose budget and removal tests
 
@@ -278,7 +292,7 @@ whole plan.
   - F4 to F8 (nonblocking): the fixture counts, the fixture rule text, the
     hero lede coverage and the shape coverage of the muted lines.
   - F9 (nonblocking): the trim deleted the kicker and the footer caveat of
-    `docs/index.html` outside the deletion set R1 to R6. Task 3b.11 holds
+    `docs/index.html` outside the deletion set R1 to R6. Task 3c.8 holds
     that decision.
   The fix round is Phase 3b. The Red round fixes the test contract first. The
   Green round then fixes the published prose.
@@ -287,16 +301,20 @@ whole plan.
 
 Review A round 1 failed with three blocking findings. This phase fixes them.
 The Red round fixes the test contract first. The Green round then fixes the
-published prose. The review roles run again on the new HEAD.
+published prose. The review roles run again in Phase 3c.
 
 Notes from the record role:
 
 - FR-1 budget history at `b300fbf`: under the old fixture rule (baseline 5708,
   budget 570) an independent count gave 536 prose words (446 static, 90 data).
-  Round 2 uses the implemented counted-text set: baseline 5734 words, budget
-  573 words, the floor of one tenth.
+  That figure and the 5734/573 pair count `benchmark.json` only. They stay as
+  history.
+- The live rule counts the prose values of `benchmark.json` and `tracks.json`:
+  baseline 5756 words at the base commit and budget 575 words, the floor of one
+  tenth. The pre-Green measurement at `1d35a08` is 541 words. The live current
+  value lives only in the fixture `currentCount`.
 - The Review A round 1 artifacts `review-a-b300fbf.{json,log}` stay as
-  history. Round 2 runs on the new HEAD and takes the Green commit that
+  history. Round 2 runs on the new HEAD. Phase 3c takes the Green commit that
   closes 3b.3 as its phase base, not `eb9c7c9`.
 - Red and Green use different model families. The Green role writes its model
   family into its log. The Phase 2 Green family was never recorded: record it
@@ -316,11 +334,18 @@ Notes from the record role:
   `measure(site_prose): amend the spec and strategy after the spec review`,
   reported with its SHA; round 2 at fdd4e8b: fail, F11 blocking, artifacts
   spec-review-fdd4e8b.{json,log}; amended again in the commit named by its
-  message; round 3 on the amended HEAD by a third family (not deepseek, not
-  claude).
-- [ ] 3b.2 Red round 2 (gap closing): Close F3, F4, F5, F6, F7 and F8 of
+  message; round 3 at 1d35a08: fail, F20 to F22 blocking, artifacts
+  spec-review-1d35a08.{json,log}; amended again; round 4 on the amended HEAD
+  by a fourth family (not deepseek, not claude, not openai), scope: F20 to F25
+  closed and the plan executes; no new design choices.
+- [ ] 3b.2 Red round 2: Close F3, F4, F5, F6, F7 and F8 of
   Review A round 1 in `harness/site-tests/prose-budget.test.ts` and
   `harness/site-tests/fixtures/prose-budget.json`. Owner role: mid-red.
+  This is ordinary failing Red. The mid-red gate expects a failing exit. The
+  new cases FAIL at the Red HEAD on the known false notes of Review A round 1.
+  The cases that already pass stay green. The task declares no `red_kind`
+  field. The Red proof is the list of failing case titles that the run prints.
+  The task line records that list with the exit code and the log path.
   The note case reads the note list of the fixture and the per-page element
   list of the fixture. Each page entry holds its elements and the visible
   label of each element. The case checks every note against the labels of its
@@ -333,18 +358,29 @@ Notes from the record role:
   The collector matches no link element.
   The label contract: the fixture is the label source for each page. A label is
   the heading, the caption, the legend title, the card title, the tile title or
-  the first-cell text of a table row. The note holds one fixture label of its
-  own page as a whole word sequence, case-insensitive, with a trailing plural
-  `s` ignored. A case checks that every fixture label occurs as visible text on
-  its own page, so the fixture cannot invent a label. Each fixture note entry
-  also holds a `names` field with the label that the note is about. The case
-  checks that `names` occurs in the note and on the page.
+  the first-cell text of a table row. The case reads the label in the element
+  that owns it: the heading element, the caption element, the legend title, the
+  card title, the tile title or the first cell of a table row. It does not
+  accept the label from other visible text of the page. A note holds one
+  fixture label of its own page as a whole word sequence, case-insensitive,
+  with a trailing plural `s` ignored. A case checks that every fixture label
+  occurs in the element that owns it on its own page, so the fixture cannot
+  invent a label. Each fixture note entry also holds a `names` field with the
+  label that the note is about. The case checks that `names` occurs in the note
+  and on the page.
+  The fixture records, for every shared note (`history.note` and each
+  `domains.*.why` value), every page it renders on and the condition of that
+  render. The case checks a shared note only on the pages and conditions that
+  the fixture records for it.
   The fixture holds `baselineCount`, the rule text and `currentCount`.
   Counted prose is the text nodes of a published page after the `script`,
   `style`, `nav`, heading, `thead`/`th` and `button` blocks are removed, plus the
-  page title text and the prose values of the data files; baseline 5734, current
-  536, budget `floor(5734 / 10)` = 573. The test derives the budget as the floor
-  of one tenth of `baselineCount`: 573 words. Red writes the fixture at its
+  page title text and the prose values of `docs/assets/data/benchmark.json` and
+  `docs/assets/data/tracks.json`, including the `tracks.json` `history.note`
+  that `docs/tracks.html` renders; baseline 5756 at the base commit, pre-Green
+  measurement 541, budget `floor(5756 / 10)` = 575. The live current value
+  lives only in `currentCount`. The test derives the budget as the floor
+  of one tenth of `baselineCount`: 575 words. Red writes the fixture at its
   HEAD, so `currentCount` equals the live count at that HEAD.
   The worked example is a fixed inline HTML snippet, held as a string in the
   fixture, with its expected count. The snippet holds a `p.section-lede`, a
@@ -358,6 +394,16 @@ Notes from the record role:
   failure-mode block, as FR-2 and A2 hold.
 - [ ] 3b.3 Green: Close F1 and F2 of Review A round 1 in the published pages
   and in the generators. Owner role: jr-green.
+  Green may edit only these files:
+  - the page sources under `docs/`: `docs/index.html`,
+    `docs/methodology.html`, `docs/results.html`, `docs/tracks.html` and
+    `docs/models/index.html`;
+  - `harness/export-site-data.py`, the generator of the notes;
+  - the two generated data files `docs/assets/data/benchmark.json` and
+    `docs/assets/data/tracks.json`;
+  - the `currentCount` field of
+    `harness/site-tests/fixtures/prose-budget.json`.
+  Green edits nothing else. It edits no test file and no other fixture field.
   Every note holds the visible label of an element that its own page shows, as
   FR-2 holds after the amendment A1. A note that holds no element label of its
   page leaves the page. A note whose text holds a label but is not true of the
@@ -365,52 +411,67 @@ Notes from the record role:
   notes to fix include the hero ledes of every published page: `docs/index.html`
   (`#hero-lede`, from `benchmark.tagline` and `benchmark.purpose`),
   `docs/methodology.html`, `docs/results.html`, `docs/tracks.html` and
-  `docs/models/index.html`. The failure-mode block of `docs/results.html`
-  returns to the markup and the text of the base commit `db3e6ac`: `ul` and
-  `li` in the inline module. Amendment A2 allows that restoration, and FR-4
-  holds. The failure-mode text stays. It is data of the trust matrix.
-  Green edits only the `currentCount` field of
-  `harness/site-tests/fixtures/prose-budget.json`, in the same commit as the
-  last page change. Green writes the live count at that commit into the field.
-  Green does not re-pin the worked example: the snippet is Red's fixed text. No
-  test pins the word count of a real page, except through `currentCount`. Green
-  edits no other fixture field and no test file.
-- [ ] 3b.4 Review A round 2: Run Review A again on the Green HEAD. It reads
+  `docs/models/index.html`.
+  The board frozen note on `docs/index.html` and `docs/results.html` returns to
+  its base class `p.section-lede.board-frozen` from `p.board-frozen.muted` at
+  HEAD, in the page HTML. The failure-mode block of `docs/results.html` returns
+  to the markup and the text of the base commit `db3e6ac`: `ul` and `li` in the
+  inline module. Amendment A2 and FR-2 allow both restorations, and FR-4 holds.
+  The failure-mode text stays. It is data of the trust matrix. Both blocks stay
+  outside the note rule.
+  Green changes the notes in `harness/export-site-data.py` and regenerates both
+  data files and the pages. The regenerated data files and the pages go into the
+  Green commit. A hand edit of a generated file does not persist, because the
+  daily job rewrites both files from the same generator. Green writes the live
+  count at that commit into `currentCount`, in the same commit as the last page
+  change. Green does not re-pin the worked example: the snippet is Red's fixed
+  text. No test pins the word count of a real page, except through
+  `currentCount`.
+
+## Phase 3c: Review and acceptance after the fix round
+
+Phase 3c starts after Green closes 3b.3. Its phase base is the commit that
+closes 3b.3. Every review and acceptance role reads the same HEAD. Each role
+gate counts the tasks of this phase only, so the completed Phase 3b work does
+not wait on 3c.
+
+- [ ] 3c.1 Review A round 2: Run Review A again on the Green HEAD. It reads
   the routed findings of round 1. The role writes
   `measure/runs/site_prose_20261206/review-a-<short head>.json`. Owner role:
   review-a.
-- [ ] 3b.5 Review B. Check the removal set against spec FR-10 to FR-17. Check
+- [ ] 3c.2 Review B. Check the removal set against spec FR-10 to FR-17. Check
   that the track deleted nothing outside the deletion set and that the keep
   list K1 to K5 holds. The role writes
   `measure/runs/site_prose_20261206/review-b-<short head>.json`. Owner role:
   review-b.
-- [ ] 3b.6 Review C. Check the nav contract and the page wiring on every
+- [ ] 3c.3 Review C. Check the nav contract and the page wiring on every
   published page. Check that every nav target resolves on disk and that the
   pipelines no longer build, preview or commit a removed page. The role writes
   `measure/runs/site_prose_20261206/review-c-<short head>.json`. Owner role:
   review-c.
-- [ ] 3b.7 Adversarial. Write cases that try to make the site look trimmed
+- [ ] 3c.4 Adversarial. Write cases that try to make the site look trimmed
   while it still carries prose. The cases cover prose in a data value, prose
   in a table cell, prose in a chart label and prose split over two elements.
   They cover a bullet note that names no element on its page. The role writes
   `measure/runs/site_prose_20261206/adversarial-<short head>.json`. Owner role:
   adversarial-testing.
-- [ ] 3b.8 UX browser review. Open the published pages at desktop and mobile
+- [ ] 3c.5 UX browser review. Open the published pages at desktop and mobile
   widths. Check that each page shows one nav, one hero and one active nav
   link, and that the shorter prose leaves no empty box. The role writes
   `measure/runs/site_prose_20261206/ux-browser-review-<short head>.json`.
   Owner role: ux-browser-review.
-- [ ] 3b.9 Phase acceptance. Check the phase against the spec and the plan.
-  Run the site gate and the two logic gates from the Test commands section.
-  The role writes
+- [ ] 3c.6 Phase acceptance. Check Phase 3c against the spec and the plan. Run
+  the gate values of the test strategy one file at a time: the three owned test
+  files, `PROJECT_LINT` and `PROJECT_CHECKS`. Run no broad site suite and no
+  aggregate logic suite. The role writes
   `measure/runs/site_prose_20261206/phase-acceptance-<short head>.json`.
   Owner role: phase-acceptance.
-- [ ] 3b.10 Final acceptance. Check the whole track at the final HEAD. The role
-  writes
+- [ ] 3c.7 Final acceptance. Check the whole track at the final HEAD. Run the
+  same gate values one file at a time. The role writes
   `measure/runs/site_prose_20261206/final-acceptance-<short head>.json`. Owner
   role: final-acceptance.
-- [b] 3b.11 F9 deletion gate: The trim deleted the kicker (R7) and the footer
+- [b] 3c.8 F9 deletion gate: The trim deleted the kicker (R7) and the footer
   caveat (R8) of `docs/index.html`. Both sit outside the deletion set R1 to R6.
   The owner decides whether each line returns. A line that returns comes back as
-  a note under FR-2, or it needs a spec change. Task 3b.11 waits for both
+  a note under FR-2, or it needs a spec change. Task 3c.8 waits for both
   answers. (deferred:deletion)

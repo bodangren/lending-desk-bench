@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "role": "spec-review",
+  "track": "site_prose_20261206",
+  "phase": "Phase 3b: Close the Review A findings",
+  "status": "fail",
+  "summary": "Round 3 closes the fixed-page count blocker, F11. Phase 3b cannot pass as written: the Red gate expects the wrong exit result, Green cannot commit the generated data it must change, and the Green gate counts seven later tasks. The independent count gives 536 words against 573 with the existing fixture paths. R7 and R8 remain deferred and do not block the gates.",
+  "blocking_findings": [
+    "F20 [Blocker] plan.md 3b.2: The task calls this round gap closing, but the new tests must fail on the known false notes. Use ordinary failing Red for this task. Rationale: The mid-red gate expects success with red_kind: gap_closing and failure without that field (measure_interphase_checks.py:1343-1357; contracts.md:186-196). Red cannot both demonstrate the defects and pass the declared gate.",
+    "F21 [Blocker] spec.md Governed files, FR-4, FR-5 and FR-8; plan.md 3b.3: The governed file list excludes docs/assets/data/benchmark.json and docs/assets/data/tracks.json. Authorize the regenerated prose in both files. Rationale: The pages load the old notes from those committed files. Editing harness/export-site-data.py alone cannot fix the index lede, the history notes or the domain notes that Red must check.",
+    "F22 [Blocker] plan.md Phase 3b: The jr-green gate counts tasks 3b.4 to 3b.10 as seven incomplete tasks after Green closes 3b.3. Give implementation and review separate gate scopes. Rationale: The gate rejects the completed Green work until the reviews and acceptance finish, but the plan puts those tasks after Green."
+  ],
+  "nonblocking_findings": [
+    "F12 [Major] spec.md FR-2 and A2; plan.md 3b.3: The class and block exclusions are explicit, but the plan restores only the failure-mode markup. FR-2 also requires the board frozen note's base markup. Rationale: Both board notes use p.board-frozen.muted at HEAD, and both had p.section-lede.board-frozen at base. Green can restore both in the allowed HTML files.",
+    "F13 [Major] spec.md FR-2 and FR-9; plan.md 3b.2: The fixture now supplies labels and the match rule. Verify labels in the element that owns them, not in any visible text, and record the render targets of each shared note. Rationale: A false note can itself supply visible text for an invented label. The history and domain notes use more than one page and render under different conditions.",
+    "F23 [Major] spec.md Definitions and FR-9; plan.md 3b.2: The 5734 and 536 figures use the existing benchmark.json path list, which omits tracks.json:history.note. Make the file scope and count rule agree. Rationale: docs/tracks.html:127 renders that separate value, and docs/assets/js/site.js:21-27 reads tracks.json. Adding only that note gives 5756 at base and 541 at HEAD.",
+    "F24 [Major] plan.md Test commands and 3b.9: The acceptance task refers to the broad site suite and both aggregate logic suites. The strategy names the three owned test files, PROJECT_LINT and PROJECT_CHECKS instead. Rationale: The two lists lead to different acceptance results because the strategy records unrelated failures in the broad suites.",
+    "F25 [Nit] spec.md FR-1 and FR-9; plan.md introduction and 3b.2: Mark 536 as the pre-Green measurement and keep the live value only in currentCount. Rationale: The documents say they hold no count, but the new wording states the value as current in four places."
+  ],
+  "evidence": [
+    "Provenance: main was at 1d35a0821134b8f2aa996d6c8d264b425d34ad61 at the start and end. The role base, phase base and audited SHA match. Round 3 used openai/gpt-6.2-sol#high, run 10264. The PM-owned untracked paths stayed untouched.",
+    "F1, F2 and F5 stay closed: spec.md:83-91, 119-142 and 336-343 define the note, all seven kinds and the visible label. test-strategy.md:275-279, 597-626 and 702-709 uses the same rule. A kind alone fails, and the Grading table example has no target.",
+    "F3 and F11 closed: spec.md:234-240, plan.md:342-353 and 372-377, and test-strategy.md:341-349, 541-548 and 632 use a fixed inline snippet. Red owns the snippet and the expected count. Green edits only currentCount and does not pin the 41 words in docs/tracks.html.",
+    "F4 and F10 stay closed: spec.md:173-175 and 426-442, and plan.md:304-305 and 368-371 allow the base ul/li restoration without a script-logic change. docs/results.html:290-295 currently uses p/div. The base uses li/ul at lines 300 and 305.",
+    "F6: The wording now agrees in spec.md:78-81 and 225-228, plan.md:343-346 and test-strategy.md:553-556. The existing path list reproduces the four figures: 33 base pages, 5390 static plus 344 data words; 31 HEAD pages, 446 static plus 90 data words. The budget is floor(5734 / 10) = 573. HEAD has 536 words, 37 below budget. F23 records the separate rendered data value that this path list omits.",
+    "F7 and F15 closed: spec.md:149-151 and 344-345, plan.md:354-356 and 365-368 and test-strategy.md:573, 625-626 and 634 cover every nonempty hero lede. The index is data-backed (docs/index.html:119); model pages render their lede into #summary (harness/generate-model-pages.py:46, 126-128).",
+    "F8 and F16: test-strategy.md:16-23, 53-70, 398-432 and 691-753 now identifies Phase 3b and its review artifacts. The old task range appears as history. The base row serves the reviews, not Red; the implementation and review gates still need distinct scopes (F22).",
+    "F9 and F18 closed: spec.md:359-379 and 444-455 and plan.md:412-416 refer to both R7 and R8 in 3b.11. The return form is a compliant note or a spec change. The installed gate ignores [b]. With tasks 3b.1 to 3b.10 complete, phase_counts and track_incomplete both return zero incomplete tasks.",
+    "F12: spec.md:143-148 and 433-435 and test-strategy.md:605-608 define both exclusions. plan.md:349-358 and test-strategy.md:541-547 add fixture coverage. Exclude rendered descendants of #trust-failures, including those assigned by the inline module. Keep the board note out with either class order. Board markup restoration remains a plan omission; both HTML files are in scope.",
+    "F13 and F14: spec.md:88-91 and 121-139, plan.md:324-341 and test-strategy.md:610-626 define the page label source and the word match. AC-2 and test-strategy.md:704-709 assign factual truth to Review A. Isolation at docs/methodology.html:39 matches line 40, so the label test alone cannot reject line 40. The explicit unmatched qualifier branch at plan.md:329-331 rejects trust table; Review A also checks that line.",
+    "F17 and F19 closed: spec.md:422-424 no longer claims the Overview quotes the owner. plan.md:65-69, 151-158 and 245-247 marks the old rule as history. test-strategy.md:39 points to 8.5. The old 570 and 5708 remain only as history in the documents and as stale fixture values for Red to replace.",
+    "Red findings by inspection: docs/methodology.html:29, 35, 40, 55, 60, 65, 71 and 101; docs/tracks.html:31; docs/models/index.html:29, 73 and 96; and docs/results.html:306 name missing elements or use unmatched qualifiers. Use the actual note or lede at each location, not the raw template expression. Once the gate mode is corrected, Red can test these inputs in the existing test and fixture.",
+    "Green source map: docs/methodology.html, docs/tracks.html, docs/models/index.html, docs/results.html and docs/index.html own their static lines and inline strings. harness/model-guide/pages/guide-section.html owns the index guide line. harness/generate-model-pages.py owns the model page fallback and writes docs/models/<id>.html for current data IDs. Governed model pages outside that set can still receive equivalent source edits.",
+    "Green data map: harness/export-site-data.py:410-450 owns domain why; methodology renders it at line 118 and the model template at line 209. The export owns the benchmark history note and hero text at lines 969-983 and the tracks history note at lines 1034-1051. History renders in index:163, results:120, models/index:73, the model template:102 and tracks:127. The export writes the two corresponding JSON files, and cbfbb9a committed both. bugfix.json has no history note.",
+    "Green gate proof: I evaluated the installed count functions on an in-memory copy of the plan. With 3b.1 to 3b.3 complete, jr_green_phase_counts returns (10, 3, 0, 7, 3). It still counts seven incomplete tasks when 3b.4 is in progress. The later-role match at lines 107-110 does not accept the 3b.4 task number; matching that task would not remove the other six.",
+    "Role sequence: plan.md:307-416 assigns spec-review, mid-red, jr-green, Review A/B/C, adversarial testing, browser review, phase acceptance and final acceptance. Daniel owns the separate deletion decision. The review artifact paths agree with test-strategy.md:424-430. The gate ordering and acceptance command issues remain F22 and F24.",
+    "Zoom-out: The track still delivers one change, a shorter public site with the six scoped removals. It adds no new feature, claim, score or benchmark run. It reuses the existing test, fixture and page sources. Future prose must describe facts the site already publishes.",
+    "Repository references: measure/index.md does not resolve separate Product Definition, Tech Stack or Workflow files in this checkout. I used README.md:1-29 and the project AGENTS.md for site architecture and gate context."
+  ],
+  "commands": [
+    "git rev-parse HEAD and git status --short: audited SHA confirmed; PM-owned untracked paths present",
+    "git show --stat 1d35a08; git diff fdd4e8b 1d35a08 -- measure/tracks/site_prose_20261206; git diff --name-only b300fbf 1d35a08 -- docs harness: reviewed the amendments and confirmed no product or test diff",
+    "rg, read, and git show db3e6ac:docs/{index,results}.html: compared selectors, note sources, render targets and base markup",
+    "python3 -I (stdin): independently counted committed HTML and fixture data paths using git show; separately counted tracks.json:history.note",
+    "python3 -I (stdin): evaluated the installed phase count functions on an in-memory copy of the plan; wrote no file",
+    "No test suite, generator or model ran."
+  ],
+  "changed_files": [
+    "measure/runs/site_prose_20261206/spec-review-1d35a08.json",
+    "measure/runs/site_prose_20261206/spec-review-1d35a08.log"
+  ],
+  "test_strategy_violations": [
+    "F20: plan.md:321 and test-strategy.md:154-161 disagree on the Red gate's expected result.",
+    "F24: plan.md:40-46 and 403-405 conflict with test-strategy.md:351-359, 421-423 and 672-687 on the acceptance commands."
+  ],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "escalate_human",
+  "confidence": "high",
+  "paraphrase": {
+    "proposes": "The track cuts public prose to 4 to 10 words per note and removes six elements outside the benchmark's purpose. A note names an element that its page shows, and the prose count stays at or below one tenth of the base count. Phase 3b checks that rule and fixes the false notes without adding claims. It keeps the board frozen note and the failure modes, and leaves two index deletions for Daniel.",
+    "current_system": "GitHub Pages serves the static docs tree. The pages combine static text with values from the export and markup from the model page generator and guide template. The current test counts the stripped HTML and the fixture data paths, but the note case uses one global list of element kinds. The six scoped removals are in place, and several surviving notes still name elements that their pages do not show."
+  },
+  "baseline_sha": "1d35a0821134b8f2aa996d6c8d264b425d34ad61",
+  "role_base_sha": "1d35a0821134b8f2aa996d6c8d264b425d34ad61",
+  "phase_base_sha": "1d35a0821134b8f2aa996d6c8d264b425d34ad61",
+  "audited_head_sha": "1d35a0821134b8f2aa996d6c8d264b425d34ad61",
+  "head_current": true,
+  "contract_applicability": "applicable"
+}

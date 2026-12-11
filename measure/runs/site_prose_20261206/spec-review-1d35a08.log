@@ -1,0 +1,37 @@
+Verdict: fail
+retry_recommendation: escalate_human
+Audited HEAD: 1d35a0821134b8f2aa996d6c8d264b425d34ad61
+Round: 3
+Reviewer: openai/gpt-6.2-sol#high (run 10264)
+
+### What this track proposes
+The track cuts public prose to 4 to 10 words per note and removes six elements outside the benchmark's purpose. A note names an element that its page shows, and the prose count stays at or below one tenth of the base count. Phase 3b checks that rule and fixes the false notes without adding claims. It keeps the board frozen note and the failure modes, and leaves two index deletions for Daniel.
+
+### How the current system works, per this spec
+GitHub Pages serves the static docs tree. The pages combine static text with values from the export and markup from the model page generator and guide template. The current test counts the stripped HTML and the fixture data paths, but the note case uses one global list of element kinds. The six scoped removals are in place, and several surviving notes still name elements that their pages do not show.
+
+### Findings
+- F20 [Blocker] plan.md 3b.2: The task calls this round gap closing, but the new tests must fail on the known false notes. Use ordinary failing Red for this task. Rationale: The mid-red gate expects success with red_kind: gap_closing and failure without that field (measure_interphase_checks.py:1343-1357; contracts.md:186-196). Red cannot both demonstrate the defects and pass the declared gate.
+- F21 [Blocker] spec.md Governed files, FR-4, FR-5 and FR-8; plan.md 3b.3: The governed file list excludes docs/assets/data/benchmark.json and docs/assets/data/tracks.json. Authorize the regenerated prose in both files. Rationale: The pages load the old notes from those committed files. Editing harness/export-site-data.py alone cannot fix the index lede, the history notes or the domain notes that Red must check.
+- F22 [Blocker] plan.md Phase 3b: The jr-green gate counts tasks 3b.4 to 3b.10 as seven incomplete tasks after Green closes 3b.3. Give implementation and review separate gate scopes. Rationale: The gate rejects the completed Green work until the reviews and acceptance finish, but the plan puts those tasks after Green.
+- F12 [Major] spec.md FR-2 and A2; plan.md 3b.3: The class and block exclusions are explicit, but the plan restores only the failure-mode markup. FR-2 also requires the board frozen note's base markup. Rationale: Both board notes use p.board-frozen.muted at HEAD, and both had p.section-lede.board-frozen at base. Green can restore both in the allowed HTML files.
+- F13 [Major] spec.md FR-2 and FR-9; plan.md 3b.2: The fixture now supplies labels and the match rule. Verify labels in the element that owns them, not in any visible text, and record the render targets of each shared note. Rationale: A false note can itself supply visible text for an invented label. The history and domain notes use more than one page and render under different conditions.
+- F23 [Major] spec.md Definitions and FR-9; plan.md 3b.2: The 5734 and 536 figures use the existing benchmark.json path list, which omits tracks.json:history.note. Make the file scope and count rule agree. Rationale: docs/tracks.html:127 renders that separate value, and docs/assets/js/site.js:21-27 reads tracks.json. Adding only that note gives 5756 at base and 541 at HEAD.
+- F24 [Major] plan.md Test commands and 3b.9: The acceptance task refers to the broad site suite and both aggregate logic suites. The strategy names the three owned test files, PROJECT_LINT and PROJECT_CHECKS instead. Rationale: The two lists lead to different acceptance results because the strategy records unrelated failures in the broad suites.
+- F25 [Nit] spec.md FR-1 and FR-9; plan.md introduction and 3b.2: Mark 536 as the pre-Green measurement and keep the live value only in currentCount. Rationale: The documents say they hold no count, but the new wording states the value as current in four places.
+
+The JSON records the finding dispositions by ID, the note sources and the gate proof. The independent counter found 536 words against 573 with the existing fixture paths. The R7 and R8 deletion gate remains separate.
+
+MEASURE_AGENT_RESULT
+role: spec-review
+status: blocked
+track: site_prose_20261206
+phase: track setup
+commits: none
+tests_run: no suites; independent Python count and gate count check completed
+files_changed: spec-review-1d35a08.json and spec-review-1d35a08.log
+plan_updates: none
+known_failures: F20 Red exit expectation; F21 unlisted generated files; F22 Green gate counts seven later tasks.
+handoff: Resolve F20 to F22 before Red. F11 is closed. Keep R7 and R8 deferred.
+END_MEASURE_AGENT_RESULT
+RESULT: FAIL
