@@ -238,41 +238,109 @@ before the phase ends.
 
 The review roles and the phase acceptance read Phase 2, so Phase 2 holds no
 open task when they run. The final acceptance reads the open tasks of the
-whole plan. Task 3.7 closes with its result.
+whole plan.
 
-- [ ] 3.1 Review A. Check the prose trim against spec FR-1 to FR-9. Check
+- [x] 3.1 `3a5a906` Review A round 1. Check the prose trim against spec FR-1 to FR-9. Check
   that every bullet note has 4 to 10 words and names one legend, table or
   graph. Check that the measured prose meets the budget. Check that no new
   public claim appears. The role writes
   `measure/runs/site_prose_20261206/review-a-<short head>.json`. Owner role:
   review-a.
-- [ ] 3.2 Review B. Check the removal set against spec FR-10 to FR-17. Check
+  Evidence: the audited HEAD is `b300fbf`. The role ran as
+  `minimax-cn-coding-plan/MiniMax-M3.1-Flash` (run_id 10238). The verdict is
+  fail. The result file is
+  `measure/runs/site_prose_20261206/review-a-b300fbf.json` and the role log is
+  `measure/runs/site_prose_20261206/review-a-b300fbf.log`.
+  The plan change and the two result files landed in commit `3a5a906`. A
+  concurrent session committed the shared index first, so that commit carries
+  them under its own message.
+  The role gate
+  `python3 ~/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --repo . --role review-a --track site_prose_20261206 --phase "Phase 3: Review, acceptance and closeout" --baseline eb9c7c9 --result-file measure/runs/site_prose_20261206/review-a-b300fbf.json --log-file measure/runs/site_prose_20261206/review-a-b300fbf.log`
+  prints `FAIL: audit status must be pass, got 'fail'` with the three blocking
+  findings, then `FAIL: current phase still has 7 non-deferred incomplete
+  tasks`, and exits 1.
+  - F1 (Blocker, prose shape and FR-7): a note names an element that its page
+    does not show. `docs/methodology.html` holds seven such notes and one hero
+    lede, and the page holds one table. `docs/tracks.html:31` names a legend
+    and the page holds none. `docs/results.html:306` names a Skills table and
+    the block holds paragraphs. `docs/models/index.html:29` and `:73` name
+    tables and the page holds cards. The prose values `history.note` and the
+    eleven `domains.*.why` values name tables on card-only pages.
+  - F2 (Blocker, prose shape and FR-2): the failure-mode lines at
+    `docs/results.html:290` run from 20 to 143 words. The base commit
+    `db3e6ac` rendered the same lines as list items.
+  - F3 (Blocker, test meaning): the note case reads one global element list
+    for every page. The collector matches link elements. The fixture holds no
+    note list. The gate set exits 0 while every F1 note passes.
+  - F4 to F8 (nonblocking): the fixture counts, the fixture rule text, the
+    hero lede coverage and the shape coverage of the muted lines.
+  - F9 (nonblocking): the trim deleted the kicker and the footer caveat of
+    `docs/index.html` outside the deletion set R1 to R6. Task 3b.10 holds
+    that decision.
+  The fix round is Phase 3b. The Red round fixes the test contract first. The
+  Green round then fixes the published prose.
+
+## Phase 3b: Close the Review A findings
+
+Review A round 1 failed with three blocking findings. This phase fixes them.
+The Red round fixes the test contract first. The Green round then fixes the
+published prose. The review roles run again on the new HEAD.
+
+- [~] 3b.1 Red round 2 (gap closing): Close F3, F4, F5, F6, F7 and F8 of
+  Review A round 1 in `harness/site-tests/prose-budget.test.ts` and
+  `harness/site-tests/fixtures/prose-budget.json`. Owner role: mid-red.
+  The note case reads the note list of the fixture. It checks every note
+  against the element names of its own page, not against one global list.
+  The fixture holds the note list and the element names of every published
+  page. The collector matches no link element. The fixture holds the baseline
+  count at the base commit `db3e6ac` and the current count, both under the
+  one rule of the fixture. The rule text of the fixture matches the
+  implemented rule. The budget is one tenth of the baseline count under that
+  rule. The hero lede case covers every hero lede of every published page.
+  The muted lines and the rendered domain prose of the track are
+  shape-checked. The failure-mode lines are data values. They stay counted
+  and they are not notes.
+- [ ] 3b.2 Green: Close F1 and F2 of Review A round 1 in the published pages
+  and in the generators. Owner role: jr-green.
+  Every note names an element that its own page shows. A note that names no
+  element of its page leaves the page. The failure-mode block of
+  `docs/results.html` keeps the markup of the base commit `db3e6ac`. The
+  failure-mode text stays. It is data of the trust matrix.
+- [ ] 3b.3 Review A round 2: Run Review A again on the Green HEAD. It reads
+  the routed findings of round 1. The role writes
+  `measure/runs/site_prose_20261206/review-a-<short head>.json`. Owner role:
+  review-a.
+- [ ] 3b.4 Review B. Check the removal set against spec FR-10 to FR-17. Check
   that the track deleted nothing outside the deletion set and that the keep
   list K1 to K5 holds. The role writes
   `measure/runs/site_prose_20261206/review-b-<short head>.json`. Owner role:
   review-b.
-- [ ] 3.3 Review C. Check the nav contract and the page wiring on every
+- [ ] 3b.5 Review C. Check the nav contract and the page wiring on every
   published page. Check that every nav target resolves on disk and that the
   pipelines no longer build, preview or commit a removed page. The role writes
   `measure/runs/site_prose_20261206/review-c-<short head>.json`. Owner role:
   review-c.
-- [ ] 3.4 Adversarial. Write cases that try to make the site look trimmed
+- [ ] 3b.6 Adversarial. Write cases that try to make the site look trimmed
   while it still carries prose. The cases cover prose in a data value, prose
   in a table cell, prose in a chart label and prose split over two elements.
   They cover a bullet note that names no element on its page. The role writes
   `measure/runs/site_prose_20261206/adversarial-<short head>.json`. Owner role:
   adversarial-testing.
-- [ ] 3.5 UX browser review. Open the published pages at desktop and mobile
+- [ ] 3b.7 UX browser review. Open the published pages at desktop and mobile
   widths. Check that each page shows one nav, one hero and one active nav
   link, and that the shorter prose leaves no empty box. The role writes
   `measure/runs/site_prose_20261206/ux-browser-review-<short head>.json`.
   Owner role: ux-browser-review.
-- [ ] 3.6 Phase acceptance. Check the phase against the spec and the plan.
+- [ ] 3b.8 Phase acceptance. Check the phase against the spec and the plan.
   Run the site gate and the two logic gates from the Test commands section.
   The role writes
   `measure/runs/site_prose_20261206/phase-acceptance-<short head>.json`.
   Owner role: phase-acceptance.
-- [ ] 3.7 Final acceptance. Check the whole track at the final HEAD. The role
+- [ ] 3b.9 Final acceptance. Check the whole track at the final HEAD. The role
   writes
   `measure/runs/site_prose_20261206/final-acceptance-<short head>.json`. Owner
   role: final-acceptance.
+- [b] 3b.10 F9 deletion gate: The trim deleted the kicker and the footer
+  caveat of `docs/index.html`. Both sit outside the deletion set R1 to R6.
+  The owner decides whether the caveat stays. Task 3b.10 waits for that
+  answer. (deferred:deletion)
