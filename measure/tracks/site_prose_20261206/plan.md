@@ -735,8 +735,9 @@ task. After 3d.2 closes, the review and acceptance gates use the heading
 `Phase 3d: Close the Review A round 2 findings` (the closed phase), as Phase 3b
 was. The final acceptance remains 3c.7. The phase-acceptance tasks run with the
 heading of their own closed
-phase: 3c.6 with Phase 3b, 3c.6a with Phase 1, 3c.6b with Phase 2 and 3c.6c with
-Phase 3. The adversarial, UX browser, final acceptance and closeout gates
+phase: 3c.6 with Phase 3b, 3c.6a with Phase 1, 3c.6b with Phase 2, 3c.6c with
+Phase 3 and 3c.6d with Phase 3d. The adversarial, UX browser, final acceptance
+and closeout gates
 follow their own task text. The Phase 3c tasks record the audits as evidence.
 
 The final acceptance needs one passing Phase Acceptance result for each delivery
@@ -748,7 +749,7 @@ exactly `track still has 1 non-deferred incomplete tasks`. That refusal is the
 expected closeout state, and the `go_catalog` tasks 6.3 and 6.2 set the
 precedent.
 
-- [x] 3c.1 Review A round 2: Run Review A again on the Green HEAD. It reads
+- [x] 3c.1 `ee5172d` Review A round 2: Run Review A again on the Green HEAD. It reads
   the routed findings of round 1. The role writes
   `measure/runs/site_prose_20261206/review-a-<short head>.json`. Owner role:
   review-a.
@@ -767,7 +768,7 @@ precedent.
   resolves it. The live count is 574 against the budget of 575. Deviation:
   Review A shares the `openai` family with the adversarial role and the UX
   role; no other route fitted the pick.
-- [x] 3c.2 Review B. Check the removal set against spec FR-10 to FR-17. Check
+- [x] 3c.2 `ee5172d` Review B. Check the removal set against spec FR-10 to FR-17. Check
   that the track deleted nothing outside the deletion set and that the keep
   list K1 to K5 holds. The role writes
   `measure/runs/site_prose_20261206/review-b-<short head>.json`. Owner role:
@@ -786,7 +787,7 @@ precedent.
   holds. N3: the eight hand-edited model pages still throw "Model not found"
   at runtime; R9 is the owner decision. Deviation: Review B shares the
   `deepseek` family with the Red round 3 role.
-- [x] 3c.3 Review C. Check the nav contract and the page wiring on every
+- [x] 3c.3 `ee5172d` Review C. Check the nav contract and the page wiring on every
   published page. Check that every nav target resolves on disk and that the
   pipelines no longer build, preview or commit a removed page. The role writes
   `measure/runs/site_prose_20261206/review-c-<short head>.json`. Owner role:
@@ -817,7 +818,7 @@ precedent.
   the baseline `f9aeefb` and `PROJECT_TESTS` set. Zero nonblocking findings.
   Deviation: the adversarial role shares the `openai` family with Review A.
   The overlap is recorded as a same-family overlap.
-- [x] 3c.5 UX browser review. Open the published pages at desktop and mobile
+- [x] 3c.5 `ee5172d` UX browser review. Open the published pages at desktop and mobile
   widths. Check that each page shows one nav, one hero and one active nav
   link, and that the shorter prose leaves no empty box. The role writes
   `measure/runs/site_prose_20261206/ux-browser-review-<short head>.json`.
