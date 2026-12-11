@@ -209,6 +209,10 @@ result is exit 0 with `new_red` 0.
     new_red=0`. The 34 failures are the allowed baseline reds. Log
     `green-gate-project-checks.log`.
   - Role log: `measure/runs/real_work_rows_20261211/green-p1-r2-854bf1e.log`.
+  - The jr-green role gate exits 1. Its only FAIL line is
+    `current phase still has 1 non-deferred incomplete tasks`. That line names
+    task 1.5, the publish task of the orchestrator. The GREEN_TEST_COMMAND of
+    the gate exits 0 with 25 checks and 25 pass.
 - [ ] 1.5 Publish: Run the daily job once by hand through `heavy-run.sh`
   before 20:00 ICT. Use the command of
   `measure/archive/bench_evidence_20261207/plan.md` task 2.8. Check the

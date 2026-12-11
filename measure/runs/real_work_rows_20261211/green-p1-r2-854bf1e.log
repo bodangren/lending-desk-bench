@@ -153,7 +153,15 @@ $ GREEN_TEST_COMMAND="cd /home/daniebo/Desktop/lending-desk-bench/harness && set
 $ MEASURE_HEAVY_RUN=/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh
 $ python3 /home/daniebo/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --repo /home/daniebo/Desktop/lending-desk-bench --role jr-green --track real_work_rows_20261211 --phase "Phase 1: Fix the real-work rows" --baseline 4dc7e24 --log-file measure/runs/real_work_rows_20261211/green-p1-r2-854bf1e.log
 
-The result is in the plan of this round.
+The result of the gate is one FAIL line. The line names the open task of the
+phase. Task 1.5 is the publish task of the orchestrator. The GREEN_TEST_COMMAND
+exits 0 with 25 checks, 25 pass.
+
+```
+FAIL: current phase still has 1 non-deferred incomplete tasks
+```
+
+GATE_EXIT=1
 
 MEASURE_AGENT_RESULT
 role: jr-green
