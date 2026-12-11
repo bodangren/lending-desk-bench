@@ -17,8 +17,10 @@ The strategy covers four phases:
 
 - Phase 1 writes the Red tests (plan tasks 1.1 to 1.7).
 - Phase 2 trims the prose and deletes the removal set (plan tasks 2.1 to 2.11).
-- Phase 3 reviews, accepts and closes the track (plan tasks 3.1 to 3.7).
-- Phase 3b closes the Review A round 1 findings (plan tasks 3b.1 to 3b.11).
+- Phase 3 ran the first review round (history: plan task 3.1; the review and
+  acceptance tasks 3.2 to 3.7 are now 3b.4 to 3b.10).
+- Phase 3b closes the Review A findings and runs the reviews again (plan tasks
+  3b.1 to 3b.11).
 
 The files this track owns, and the only files the gates name:
 
@@ -33,8 +35,8 @@ The files this track owns, and the only files the gates name:
 
 | Risk | Effect | Defense |
 |---|---|---|
-| The prose counter counts the wrong text | The budget passes while the page still reads long | The fixture holds one worked example with a labeled expected count (section 8.2) |
-| A bullet note names no element on its page | The site reads as a list of claims | The Red case of FR-2 checks each note against the element names of its own page (section 8.3) |
+| The prose counter counts the wrong text | The budget passes while the page still reads long | The fixture holds one worked example on a fixed HTML snippet with a labeled expected count (section 8.2) |
+| A bullet note names no element on its page | The site reads as a list of claims | The Red case of FR-2 checks each note against the visible labels of its own page (section 8.5) |
 | The generator and the published page drift apart | The published page holds text no generator owns | The Phase 2 regeneration check (section 7.4) and FR-8 |
 | The export loses its snapshot or pricing rule | The published numbers change under a prose-only track | The `harness/export-site-data.py` guardrail (section 7.1) and `PROJECT_CHECKS` |
 | A pipeline still commits a removed page | The deletion set is half applied | The three pipeline files are read by the Red test (section 8.4) |
@@ -53,6 +55,7 @@ commit.
 | Phase 1 (Red) | the commit `measure(site_prose): write the test strategy` | right after that commit lands, before the Red role starts. Run `git rev-parse HEAD` in the repo root. |
 | Phase 2 (Green) | the last Red commit of Phase 1 (the commit that closes plan task 1.7) | right after the Red phase closes, before the Green role starts. Run `git rev-parse HEAD`. |
 | Phase 3 (review) | the last Green commit of Phase 2 (the commit that closes plan task 2.11) | right after the Green phase closes, before Review A starts. Run `git rev-parse HEAD`. |
+| Phase 3b (fix round) | the last Green commit of Phase 3b (the commit that closes plan task 3b.3) | right after that commit lands, before the review roles of tasks 3b.4 to 3b.8 start. Run `git rev-parse HEAD`. |
 
 Rules for the capture:
 
@@ -63,7 +66,7 @@ Rules for the capture:
   Phase 1 base. It is not a phase base. Do not use it.
 - The spec base commit `db3e6ac61ba2b32f7475647957a274ffd684797f` is the prose
   baseline for the fixture. It is not a phase base.
-- The orchestrator records the three values in the track metadata and in the
+- The orchestrator records the four values in the track metadata and in the
   plan. A phase runs with the base of its own phase.
 
 ## 2. Base evidence
@@ -295,9 +298,10 @@ the log path:
 
 - The fixture `harness/site-tests/fixtures/prose-budget.json` holds the one
   rule for counted prose, `baselineCount` from the base commit, `currentCount`,
-  the list of the data paths that render as text, the list of the hero ledes,
-  the per-page element list with the visible labels of FR-2, and the list of
-  the harness files that must no longer name a removed page.
+  one worked example as a fixed inline HTML snippet, the list of the data paths
+  that render as text, the list of the hero ledes, the per-page element list
+  with the visible labels of FR-2, the `names` field of each note entry, and the
+  list of the harness files that must no longer name a removed page.
 - The Red role derives the path list from the generators and the page scripts.
   It records the derivation in the fixture.
 - The Red test reads the real `docs/` tree. It writes nothing.
@@ -339,8 +343,10 @@ text and `currentCount`. Red writes the fixture at its HEAD. Green may edit
 only the `currentCount` field of the fixture, in the same commit as the last
 page change. Green edits no other field. The budget case computes the live
 count, asserts that `currentCount` equals the live count, and then compares the
-live count with the budget. The same rule covers the Green round of Phase 3b
-(task 3b.3).
+live count with the budget. The fixture also holds the worked example as a fixed
+inline HTML snippet. Red writes the snippet. Green does not re-pin it. No test
+pins the word count of a real page, except through `currentCount`. The same rule
+covers the Green round of Phase 3b (task 3b.3).
 
 ### 5.2 The Green gate for Phase 2
 
@@ -389,7 +395,7 @@ proof has two parts.
 | A12 | The plan holds no `[b]` task. A task that must wait becomes `[b]` with `deferred:<owner>` on its line. | A plan that reads as complete while it holds a `[b]` task fails the closeout gate. |
 | A13 | The diff holds no path under `runs/` and no new ignored artifact. | A changed run record or score file fails the gate. |
 
-## 6. Phase 3 — review, acceptance and closeout (plan tasks 3.1 to 3.7 and 3b.4 to 3b.11)
+## 6. Phase 3 — review, acceptance and closeout (history task 3.1 and plan tasks 3b.4 to 3b.11)
 
 **Risk class: high.** The phase accepts the published result. The artifact
 cases read bytes on disk. Only the browser role proves that a reader sees a
@@ -415,7 +421,7 @@ adversarial role runs `PROJECT_TESTS` of section 3.5 and it must exit 0.
 ### 6.3 The closeout gate for Phase 3
 
 - `PROJECT_LINT`, `PROJECT_CHECKS` and `PROJECT_TESTS` all exit 0.
-- The review JSON files of plan tasks 3.1 to 3.7 exist under
+- The history review JSON of plan task 3.1 exists under
   `measure/runs/site_prose_20261206/`.
 - The review JSON files of Phase 3b exist under
   `measure/runs/site_prose_20261206/` by short head: the spec review of 3b.1,
@@ -533,18 +539,22 @@ track owns.
 ### 8.2 The budget case and the worked example
 
 The fixture holds the baseline count, the current count and one worked
-example: one page, its expected counted prose, as a labeled integer. The
-worked example pins the counter. Without it, a counter that reads the wrong
-text still meets the ratio.
+example: a fixed inline HTML snippet, held as a string in the fixture, and its
+expected count as a labeled integer. Red writes the snippet. No test pins the
+word count of a real page, except through `currentCount`. Green does not re-pin
+the snippet. The snippet holds a `p.section-lede`, a `p.muted`, an `li`, a
+`p.board-frozen` and a child of `id="trust-failures"`, so the collector proves
+both exclusions. The worked example pins the counter. Without it, a counter that
+reads the wrong text still meets the ratio.
 
 The budget case compares two labeled integers. It never greps a digit. Its
 message names the baseline count, the current count and the budget.
 
-The counter reads every text node of the page after the script and the style
-blocks are removed, plus the prose values at the data paths of the fixture. The
-page title text is inside the set. It excludes the non-prose elements of FR-3.
-Under this rule the baseline is 5734 words, and the budget is 573 words, the
-floor of one tenth. A data path that no longer exists counts as absent.
+Counted prose is the text nodes of a published page after the `script`,
+`style`, `nav`, heading, `thead`/`th` and `button` blocks are removed, plus the
+page title text and the prose values of the data files; baseline 5734, current
+536, budget `floor(5734 / 10)` = 573. A data path that no longer exists counts
+as absent.
 
 ### 8.3 The must-keep case list
 
@@ -587,14 +597,33 @@ The pipeline case targets the page names. The data files `real-work.json` and
 ### 8.5 The prose shape cases
 
 Every explanation that stays is a bullet note of 4 to 10 words in the note
-markup. The note holds the visible label of one element that its own page
-shows. The element is a legend, a table, a graph, a card, a section, a tile or
-a table row. The visible label is the heading, the caption, the legend title or
-the card title of the element. The case reads the note list and the per-page
-element list of the fixture. A note that holds no element label of its own page
-fails. A kind word alone fails, and so does a qualifier that no element of the
-page holds. A hero lede is one short line of 4 to 10 words that holds an element
-label of its page.
+markup. The note markup is a `p.section-lede` line, a `p.muted` line, or an `li`
+item where a page holds one. The note holds the visible label of one element
+that its own page shows. The element is a legend, a table, a graph, a card, a
+section, a tile or a table row.
+
+The note rule excludes two blocks. It skips the board frozen note, which holds
+the class `board-frozen`. It skips the whole failure-mode block of
+`docs/results.html`, which holds the trust failure modes in `id="trust-failures"`
+as `li` or `p` items. Both keep their base text and their base markup.
+
+The label contract: the fixture is the label source for each page. A label is
+the heading, the caption, the legend title, the card title, the tile title or
+the first-cell text of a table row. A test checks that every fixture label
+occurs as visible text on its own page, so the fixture cannot invent a label. A
+note passes the name rule only when its text holds one fixture label of its own
+page as a whole word sequence, case-insensitive, with a trailing plural `s`
+ignored.
+
+The name rule is a necessary condition only. Each fixture note entry also holds
+a `names` field with the label that the note is about. The case checks that
+`names` occurs in the note and on the page. Review A checks that the note is
+true of the element that the label names.
+
+The case reads the note list and the per-page element list of the fixture. A
+note that holds no element label of its own page fails. A kind word alone fails,
+and so does a qualifier that no element of the page holds. A hero lede is one
+short line of 4 to 10 words that holds an element label of its page.
 
 ### 8.6 The falsification conditions
 
@@ -675,36 +704,37 @@ against FR-1 to FR-9, the removal set against FR-10 to FR-17, and the keep list
 K1 to K5. It checks that every bullet note has 4 to 10 words and holds the
 visible label of an element of its page: a legend, table, graph, card, section,
 tile or table row. It checks that a kind word alone and an unmatched qualifier
-both fail. It checks that the measured prose meets the budget, and that no new
+both fail. It checks that each note is true of the element that its `names`
+label names. It checks that the measured prose meets the budget, and that no new
 public claim appears.
 
 ### 11.3 Review B (security)
 
-Review B applies to all three phases, at a narrow scope.
+Review B applies to all four phases, at a narrow scope.
 
 - Phase 1: the Red test runs no model, calls no network endpoint, and reads
   no file of the private folder. It writes nothing outside the temp folder.
 - Phase 2: the export keeps its snapshot validity rules and its publish step.
   The three pipelines keep their refusal before any write and their explicit
   path staging. No private path and no token enters the repository.
-- Phase 3: the final diff holds no credential, no private path, and no new
-  network edge.
+- Phase 3 and Phase 3b: the final diff holds no credential, no private path,
+  and no new network edge.
 
 ### 11.4 Review C (UX and API)
 
-Review C applies to all three phases.
+Review C applies to all four phases.
 
 - Phase 1: the Red file names the nav labels, the nav targets and the page
   wiring. It reads the page files and the pipeline sources.
 - Phase 2: every published page holds one nav, one hero and one active link.
   Every nav target resolves on disk. The pipelines no longer build, preview or
   commit a removed page.
-- Phase 3: the same checks over the final tree.
+- Phase 3 and Phase 3b: the same checks over the final tree.
 
 ### 11.5 Adversarial testing
 
-Adversarial testing applies to Phase 2 and Phase 3. The cases try to make the
-site look trimmed while it still carries prose:
+Adversarial testing applies to Phase 2, Phase 3 and Phase 3b. The cases try to
+make the site look trimmed while it still carries prose:
 
 - prose inside a data value,
 - prose inside a table cell,
@@ -719,8 +749,8 @@ The adversarial role runs `PROJECT_TESTS` and it must exit 0.
 
 ### 11.6 Browser review
 
-The browser review applies to Phase 2 and Phase 3. It does not apply to Phase
-1, because Phase 1 changes no published byte.
+The browser review applies to Phase 2, Phase 3 and Phase 3b. It does not apply
+to Phase 1, because Phase 1 changes no published byte.
 
 The role starts the server and opens the pages:
 

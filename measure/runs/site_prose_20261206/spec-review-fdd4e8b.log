@@ -1,0 +1,166 @@
+# Spec review — site_prose_20261206 — Phase 3b, round 2
+
+Date: 2026-12-12
+Reviewer: spec-review subagent, claude-agent/sonnet (run_id 10260)
+Track: site_prose_20261206
+Phase: Phase 3b: Close the Review A findings
+Audited HEAD: fdd4e8bdec84ddb5c7db582ca8bd878d2a50c9e7
+Role base and phase base: fdd4e8bdec84ddb5c7db582ca8bd878d2a50c9e7
+HEAD check: `git rev-parse HEAD` equaled the audited head at the start. At the end HEAD was ab6cbe8, a duel_ratings commit of a concurrent session. It changed no file of this track, no docs file and no harness file. The audit reads fdd4e8b.
+Result file: measure/runs/site_prose_20261206/spec-review-fdd4e8b.json
+Round 1: measure/runs/site_prose_20261206/spec-review-cc954e7.{json,log} (fail, F1 and F2 blocking, F3 to F10 nonblocking)
+
+## What this track proposes
+
+The track cuts the long explanatory prose on the published site under docs/ to
+bullet notes of 4 to 10 words. Each note holds the visible label of one element
+that its own page shows. The counted prose must fall to one tenth of the count
+at the base commit. The track also removes six extraneous elements: two pages,
+a card, two sections and two model-page graphs. Phase 3b is the fix round after
+Review A round 1. Amendments A1 to A3 settle the label rule, exempt the board
+frozen note and the failure modes, and hold the deleted kicker and footer
+caveat for Daniel as R7 and R8.
+
+## How the current system works, per this spec
+
+The published pages under docs/ are static HTML written by
+harness/export-site-data.py, harness/generate-model-pages.py and the
+model-guide templates. Page scripts fetch benchmark.json and render the scores,
+the charts, the trust matrix and the failure modes. The test
+harness/site-tests/prose-budget.test.ts counts every text node of the stripped
+page plus the prose values and reads the fixture prose-budget.json. After
+Phase 2 the nav holds five links and the two removed pages are gone. The hero
+ledes and the notes are short lines, and some of them name tables and legends
+that the pages do not show.
+
+## Closure of the round 1 findings (check 1)
+
+- F1 closed. spec.md FR-2:118-127, AC-2:315-320, Definitions:86-88, A1:391-396;
+  plan.md 3b.2:322-328; test-strategy.md 8.5:589-597, 8.6:604. A kind word alone
+  fails. An unmatched qualifier fails. docs/methodology.html:55 fails. The
+  element-name source for a tile or a table row stays open (F13).
+- F2 closed. test-strategy.md 4.3:274-275, 8.5, 8.6:603-605, 11.1:664-669 and
+  11.2:673-679 follow the seven kinds and the label rule of FR-2.
+- F3 closed. spec.md FR-1:108-110 and FR-9:216-219; plan.md 3b.2:329-334 and
+  3b.3:348-351; test-strategy.md 5.1:337-343. The worked example breaks the
+  rule (F11).
+- F4 closed. spec.md FR-4:155-157 and A2:405-413; plan.md 3b.3:344-347.
+- F5 closed. spec.md Definitions:81-88 name the note markup, the kind list and
+  the visible label.
+- F6 open as a residual. Definitions:78-79 and plan 3b.2:330-333 omit the FR-3
+  exclusion and the prose values. FR-9:207-210 and test-strategy 8.2:543-547
+  hold them. See F6.
+- F7 closed. spec.md FR-2:131-133 and AC-3:321-322; plan.md 3b.2:335-336;
+  test-strategy.md 8.3:563, 8.5 and 8.6:605. The Green side is a Nit (F15).
+- F8 closed for 1.1:21, 6.3:420-424 and 11.1:669. Stale references stay (F16).
+- F9 closed. spec.md:356 and :423 name 3b.11; plan.md:278 and :386 agree.
+- F10 closed. plan.md:301-302 says A2 settles the reading.
+
+## Agreement of the documents (check 2)
+
+- Kind list, label rule and 4-to-10-word rule agree in FR-2, AC-2, the
+  Definitions, A1, plan 3b.2, test-strategy 4.3, 8.5, 8.6 and 11.2.
+- Owner roles agree. 3b.1 spec-review, 3b.2 mid-red, 3b.3 jr-green, 3b.4
+  review-a, 3b.5 review-b, 3b.6 review-c, 3b.7 adversarial-testing, 3b.8
+  ux-browser-review, 3b.9 phase-acceptance, 3b.10 final-acceptance. 3b.11 is
+  [b] with deferred:deletion. test-strategy 6.3:420-424 names the same
+  artifacts for 3b.1 and 3b.4 to 3b.10.
+- Old figures. 570 and 5708 stay only in plan.md:291-292, marked as budget
+  history. The old rule "one legend, table or graph" stays unmarked in done
+  tasks at plan.md:68, 157 and 244 (F19). The fixture file still holds 5708
+  and 570 until Red 3b.2 rewrites it.
+- Open conflicts: the counted-text wording (F6), the worked example against
+  the Green edit rule (F11), the exclusion mechanism (F12), the label contract
+  (F13), the sufficiency of one label (F14), stale phase references (F16),
+  A1 and the Overview (F17), A3 and 3b.11 (F18).
+
+## Executability (check 3)
+
+- Red 3b.2 can write a test that fails at HEAD. A collector over p.section-lede,
+  p.muted and li finds the methodology notes at docs/methodology.html:35, 55,
+  60, 65, 71 and 101 and the lede at :29 with no element label. The note at :40
+  "Isolation precedes trust table" holds the label "Isolation" and passes under
+  FR-2 as written (F14). docs/results.html:306 and the tracks note at
+  docs/tracks.html:31 hold no label.
+- A Green that rewrites each note to hold a fixture label passes the note case.
+- The test cannot pass after Green while the worked example pins
+  docs/tracks.html at 41 words and Green may edit only currentCount (F11).
+- The failure-mode block is data and stays. The A2 restoration puts li items of
+  20 to 143 words back. Red cannot see them at its HEAD (F12).
+- The F9 deletion gate stays [b] with deferred:deletion and Task 3b.11. The role
+  gate counts only non-deferred incomplete tasks
+  (measure_interphase_checks.py:1373, :1398, :1411), so no other task waits.
+
+## One track, one product change (check 4)
+
+The track still describes one product change: the shorter published prose plus
+the removals R1 to R6. Phase 3b is its fix round. R7 and R8 are one pending
+owner decision. The documents add no new page, section, card or graph. They add
+no new public claim: FR-7 holds, and a note names a label that its page already
+shows.
+
+## Measured facts (check 5)
+
+My own counter (python3 -I, git show reads, no file written) applies the rule
+of FR-9: every text node after the script, style, nav, h1 to h6, thead, th and
+button blocks are removed, the page title counted, plus the prose values at the
+fixture proseDataPaths, with numbers and dates skipped.
+
+| Tree | Pages | Static | Data | Total |
+|---|---|---|---|---|
+| db3e6ac (base) | 33 | 5390 | 344 | 5734 |
+| HEAD (fdd4e8b) | 31 | 446 | 90 | 536 |
+
+- Budget: floor(5734 / 10) = 573.
+- FR-1 holds: 536 words against 573, a margin of 37 words.
+- Reading only the Definitions (script and style removed, no data): 6348 at the
+  base and 856 at HEAD. Under that reading FR-1 fails against 634 (F6).
+- docs/tracks.html: 41 words (title 4, kicker 1, lede 8, three notes of 7,
+  loading line 2, link 5). The fixture worked example pins this count (F11).
+
+## Findings
+
+- F11 [Blocker] plan.md 3b.2 and 3b.3, spec.md FR-9, test-strategy.md 5.1 and
+  8.2: the worked example pins docs/tracks.html at 41 words. Task 3b.3 must
+  change that page. Green may edit only currentCount. The round cannot pass.
+- F6 [Major] spec.md Definitions (Counted-text set), FR-1, plan.md 3b.2
+  (residual): the wording omits the FR-3 exclusion and the prose values.
+- F12 [Major] plan.md 3b.2, spec.md FR-2 and A2: no exclusion mechanism for the
+  board frozen note (class board-frozen muted) and the restored failure-mode li
+  items.
+- F13 [Major] spec.md FR-2, FR-9, Definitions (Visible label), plan.md 3b.2:
+  label source, match rule, tile and row labels, and prose-value pages are open.
+- F14 [Major] spec.md FR-2 and AC-2, plan.md 3b.2: one label is enough or not
+  when the note also holds an unmatched qualifier phrase (methodology.html:40).
+- F15 [Nit] plan.md 3b.3: no word on the hero ledes.
+- F16 [Nit] test-strategy.md 1.1, 1.3, 6, 6.3, 11.3 to 11.6: stale phase refs.
+- F17 [Nit] spec.md A1 last bullet: the Overview no longer quotes the owner.
+- F18 [Nit] spec.md A3 and plan.md 3b.11: a non-sequitur, no form for a
+  returned line, and the kicker is missing from 3b.11.
+- F19 [Nit] plan.md 68, 157, 244 and test-strategy.md 37: unmarked old rule.
+
+The full text of each finding, with its rule and rationale, is in the result
+JSON.
+
+## Verdict
+
+FAIL. One blocking finding (F11). The amendments close F1 to F5 and F7 to F10.
+F6 stays open. FR-1 holds at 536 words against the budget of 573. The author
+must fix F11 before the Red round 2 starts. F6 and F12 to F14 should follow in
+the same pass, because each one decides what the Red round writes. The user
+decides per the re-review limit: after round 2 each remaining Blocker and Major
+finding goes to the Accepted Risks section.
+
+MEASURE_AGENT_RESULT
+run_id: 10260
+role: spec-review
+status: fail
+track: site_prose_20261206
+phase: track setup
+commits: none
+tests_run: none (read-only spec review; python3 -I counters read git objects in memory; no test suite ran)
+files: measure/runs/site_prose_20261206/spec-review-fdd4e8b.json, measure/runs/site_prose_20261206/spec-review-fdd4e8b.log
+plan_updates: none (report-only role; the orchestrator writes the task 3b.1 evidence line)
+known_failures: 1 blocking finding (F11) and 9 nonblocking findings (F6 Major residual, F12 to F14 Major, F15 to F19 Nit). F1 to F5 and F7 to F10 closed.
+handoff: Fix F11 first. The worked example of prose-budget.json pins docs/tracks.html at 41 words, 3b.3 must change that page, and Green may edit only currentCount. Re-pin the worked example to a fixed snippet in the fixture, or let Green re-pin it. Then close F6 (counted-text wording: name the FR-3 blocks and the prose values), F12 (name the exclusion of the board frozen note and the restored failure-mode li), F13 (label source and whole-label match) and F14 (one label enough or not, methodology.html:40). FR-1 holds: 536 words at HEAD against 573 from a base of 5734. The block phase is track setup per the role definition; the result JSON phase reads Phase 3b: Close the Review A findings. The orchestrator sends the kept Blocker and Major findings to the user per the re-review limit.
+END_MEASURE_AGENT_RESULT

@@ -65,7 +65,8 @@ folders and `measure/`.
 - [x] 1.2 Red: Add the word-rule cases to (0415b37)
   `harness/site-tests/prose-budget.test.ts`. The cases cover the static text
   of the pages and the prose value at each data path. A bullet note has 4 to
-  10 words and names one legend, table or graph. A hero lede that holds text
+  10 words and names one legend, table or graph (history: FR-2 now holds the
+  visible-label rule). A hero lede that holds text
   is one short line of 4 to 10 words. The lede may not grow into a sentence.
   The test accepts the lede lines as short lines and still fails on the
   current pages. The test reads the lede list and the data path list from the
@@ -154,7 +155,8 @@ before the phase ends.
   `harness/generate-model-pages.py`, cut the prose of the model page template,
   including the fallback line for a model with no OpenCode run. Every
   explanation that stays is a bullet note of 4 to 10 words that names one
-  legend, table or graph. No new claim, number, name, date or status
+  legend, table or graph (history: FR-2 now holds the visible-label rule). No
+  new claim, number, name, date or status
   appears. Owner role: jr-green.
 - [x] 2.2 Green (0ac3eab): Trim the static pages. Cut the prose in `docs/index.html`,
   `docs/methodology.html`, `docs/results.html`, `docs/tracks.html` and
@@ -242,7 +244,8 @@ whole plan.
 
 - [x] 3.1 `2bfbb12` Review A round 1. Check the prose trim against spec FR-1 to FR-9. Check
   that every bullet note has 4 to 10 words and names one legend, table or
-  graph. Check that the measured prose meets the budget. Check that no new
+  graph (history: FR-2 now holds the visible-label rule). Check that the
+  measured prose meets the budget. Check that no new
   public claim appears. The role writes
   `measure/runs/site_prose_20261206/review-a-<short head>.json`. Owner role:
   review-a.
@@ -311,8 +314,10 @@ Notes from the record role:
   History: round 1 at cc954e7: fail, F1 F2 blocking, artifacts
   spec-review-cc954e7.{json,log}; amended in the task 3b.1 commit
   `measure(site_prose): amend the spec and strategy after the spec review`,
-  reported with its SHA; round 2 on the amended HEAD by another family than the
-  round-1 route.
+  reported with its SHA; round 2 at fdd4e8b: fail, F11 blocking, artifacts
+  spec-review-fdd4e8b.{json,log}; amended again in the commit named by its
+  message; round 3 on the amended HEAD by a third family (not deepseek, not
+  claude).
 - [ ] 3b.2 Red round 2 (gap closing): Close F3, F4, F5, F6, F7 and F8 of
   Review A round 1 in `harness/site-tests/prose-budget.test.ts` and
   `harness/site-tests/fixtures/prose-budget.json`. Owner role: mid-red.
@@ -326,29 +331,50 @@ Notes from the record role:
   qualifier. A note without an element label fails. The fixture rule names the
   note markup: `p.section-lede`, `p.muted` and `li` where a page holds one.
   The collector matches no link element.
+  The label contract: the fixture is the label source for each page. A label is
+  the heading, the caption, the legend title, the card title, the tile title or
+  the first-cell text of a table row. The note holds one fixture label of its
+  own page as a whole word sequence, case-insensitive, with a trailing plural
+  `s` ignored. A case checks that every fixture label occurs as visible text on
+  its own page, so the fixture cannot invent a label. Each fixture note entry
+  also holds a `names` field with the label that the note is about. The case
+  checks that `names` occurs in the note and on the page.
   The fixture holds `baselineCount`, the rule text and `currentCount`.
-  `baselineCount` is 5734 words under the counted-text set: every text node of
-  the stripped page, with the script and the style blocks removed and the title
-  text counted. The test derives the budget as the floor of one tenth of
-  `baselineCount`: 573 words. Red writes the fixture at its HEAD, so
-  `currentCount` equals the live count at that HEAD.
+  Counted prose is the text nodes of a published page after the `script`,
+  `style`, `nav`, heading, `thead`/`th` and `button` blocks are removed, plus the
+  page title text and the prose values of the data files; baseline 5734, current
+  536, budget `floor(5734 / 10)` = 573. The test derives the budget as the floor
+  of one tenth of `baselineCount`: 573 words. Red writes the fixture at its
+  HEAD, so `currentCount` equals the live count at that HEAD.
+  The worked example is a fixed inline HTML snippet, held as a string in the
+  fixture, with its expected count. The snippet holds a `p.section-lede`, a
+  `p.muted`, an `li`, a `p.board-frozen` and a child of `id="trust-failures"`,
+  so the collector proves both exclusions. Red writes the snippet. No test pins
+  the word count of a real page, except through `currentCount`.
   The hero lede case covers every hero lede of every published page. It
   asserts that each lede holds the visible label of an element of its page.
   The muted lines and the rendered domain prose of the track are shape-checked.
-  The board frozen note and the trust failure modes stay out of the note rule,
-  as FR-2 holds after the amendment A2.
+  The note rule reads neither the board frozen note nor the whole
+  failure-mode block, as FR-2 and A2 hold.
 - [ ] 3b.3 Green: Close F1 and F2 of Review A round 1 in the published pages
   and in the generators. Owner role: jr-green.
   Every note holds the visible label of an element that its own page shows, as
   FR-2 holds after the amendment A1. A note that holds no element label of its
-  page leaves the page. The failure-mode block of `docs/results.html` returns
-  to the markup and the text of the base commit `db3e6ac`: `ul` and `li` in
-  the inline module. Amendment A2 allows that restoration, and FR-4 holds.
-  The failure-mode text stays. It is data of the trust matrix.
+  page leaves the page. A note whose text holds a label but is not true of the
+  element that the label names leaves the page, as FR-2 and AC-2 hold. The
+  notes to fix include the hero ledes of every published page: `docs/index.html`
+  (`#hero-lede`, from `benchmark.tagline` and `benchmark.purpose`),
+  `docs/methodology.html`, `docs/results.html`, `docs/tracks.html` and
+  `docs/models/index.html`. The failure-mode block of `docs/results.html`
+  returns to the markup and the text of the base commit `db3e6ac`: `ul` and
+  `li` in the inline module. Amendment A2 allows that restoration, and FR-4
+  holds. The failure-mode text stays. It is data of the trust matrix.
   Green edits only the `currentCount` field of
   `harness/site-tests/fixtures/prose-budget.json`, in the same commit as the
   last page change. Green writes the live count at that commit into the field.
-  Green edits no other fixture field and no test file.
+  Green does not re-pin the worked example: the snippet is Red's fixed text. No
+  test pins the word count of a real page, except through `currentCount`. Green
+  edits no other fixture field and no test file.
 - [ ] 3b.4 Review A round 2: Run Review A again on the Green HEAD. It reads
   the routed findings of round 1. The role writes
   `measure/runs/site_prose_20261206/review-a-<short head>.json`. Owner role:
@@ -383,7 +409,8 @@ Notes from the record role:
   writes
   `measure/runs/site_prose_20261206/final-acceptance-<short head>.json`. Owner
   role: final-acceptance.
-- [b] 3b.11 F9 deletion gate: The trim deleted the kicker and the footer
-  caveat of `docs/index.html`. Both sit outside the deletion set R1 to R6.
-  The owner decides whether the caveat stays. Task 3b.11 waits for that
-  answer. (deferred:deletion)
+- [b] 3b.11 F9 deletion gate: The trim deleted the kicker (R7) and the footer
+  caveat (R8) of `docs/index.html`. Both sit outside the deletion set R1 to R6.
+  The owner decides whether each line returns. A line that returns comes back as
+  a note under FR-2, or it needs a spec change. Task 3b.11 waits for both
+  answers. (deferred:deletion)
