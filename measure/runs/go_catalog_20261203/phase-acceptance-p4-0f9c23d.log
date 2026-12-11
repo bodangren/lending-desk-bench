@@ -1,0 +1,20 @@
+# Phase acceptance — go_catalog_20261203 — Phase 4 — round 2 — HEAD 0f9c23d
+
+FINAL result. Written provisionally first per the brief and refined as the two
+fresh gate runs returned. Both gates passed at the audited HEAD.
+
+MEASURE_AGENT_RESULT
+role: phase-acceptance
+track: go_catalog_20261203
+phase: Phase 4: Gate runs and price each score from its run
+phase_base_sha: 1df133bcb05e2ce58f12eb9b158cc565139b49ca
+role_base_sha: 0f9c23df90ae2920feb8a27fa8d97edc48e839cd
+audited_head_sha: 0f9c23df90ae2920feb8a27fa8d97edc48e839cd
+status: pass
+blocking_findings: none
+nonblocking_findings:
+- N1 [Nit] phase-acceptance: plan.md Phase 5 task 5.6 line carries no first-line commit sha (plan.md:961); evidence commit b0e84cf sits in the Result text. Record gap only; the closeout fixes it.
+- N2 [Nit] phase-acceptance: Phase 4 historical Green logs do not name their provider route (acceptance N1 of ff8fae3; tech-debt Review B F7/F5). Record gap only; no 4b product change exists to attribute.
+summary: Phase 4 passes at 0f9c23d. F1/F2 resolved by four passing audits at 789f6f5 (run ids 10220, 10223, 10219, 10222) whose Phase 4 product tree is byte-identical to 0f9c23d (git diff 3e6754c..0f9c23d over all 13 Phase 4 product files exits 0); the tests-only exception covers af74087 (one added test file) and the record commits 2b5f143/0f9c23d. F3 resolved by the spec FR-5 amendment (e67cffe) with Red round 2 0bc8d0d and no product change; the run-start preflight still rejects an unpriced served model. F4 resolved by deny-fetch.mjs and the 20-file 399-test NET_GUARD log. F5 resolved by the archived marker (ec782e9). All Phase 4 and 4b tasks are [x] with matching logs; 4b.6 is this task. All strategy guards pass: FROZEN_PRICING, PKG_SAME, ONE_FETCHER, NO_BATCH_FETCH, NO_OLD_CATALOG_FLAG, MARKER_RETIRED, NET_GUARD, and SCHEDULE_SET (18 failing titles, all inside the accepted 19-title union). A5 holds. A3/A4/A6/A7 framework checks are out of scope for this phase diff. Both fresh gates at HEAD through heavy-run.sh with the exact plan.md commands hold the labeled summary 'Test Files  71 passed (71)' and 'Tests  1615 passed (1615)' (70 base files plus the 31-case adversarial file; 1584 plus 31 tests), zero FAIL lines, and zero new_red occurrences. The tree is unchanged after both runs: only the three declared dirty docs files, the PM-owned untracked paths, and HEAD 0f9c23d.
+evidence: see phase-acceptance-p4-0f9c23d.json
+END_MEASURE_AGENT_RESULT

@@ -817,12 +817,40 @@ Decision (2026-12-11, orchestrator): the accepted selector contract of the
 
   The nonblocking notes of the four audits go to `measure/tech-debt.md`.
   They sit under `## 2026-12-11 - go_catalog Phase 4b audit notes`.
-- [ ] 4b.6 Phase acceptance: Run the phase acceptance for Phase 4 at the
+- [x] 4b.6 `0f9c23d` Phase acceptance: Run the phase acceptance for Phase 4 at the
   final HEAD. Write the result to
   `measure/runs/go_catalog_20261203/phase-acceptance-p4-<sha>.json`. The
   `phase` field reads exactly
   `Phase 4: Gate runs and price each score from its run`. Owner role:
   phase-acceptance.
+
+  Evidence: the result file is
+  `measure/runs/go_catalog_20261203/phase-acceptance-p4-0f9c23d.json`. The log
+  is `measure/runs/go_catalog_20261203/phase-acceptance-p4-0f9c23d.log`. The
+  status reads `pass` and the blocking findings list is empty. The role gate
+  printed `PASS: phase-acceptance gate passed` and exited 0. The phase field
+  reads exactly `Phase 4: Gate runs and price each score from its run`. The
+  baseline sha is `1df133bcb05e2ce58f12eb9b158cc565139b49ca` and the audited
+  HEAD is `0f9c23d`. The acceptance ran as
+  `volcengine-agent-plan/glm-5.3-flash` (run_id 10225).
+
+  Both fresh gates ran at `0f9c23d` through `heavy-run.sh` with the exact
+  plan.md commands. GATE_LOGIC and GATE_CHANGE each hold the labeled summary
+  `Test Files  71 passed (71)` and `Tests  1615 passed (1615)`. Each saved
+  output holds zero FAIL lines and zero `new_red` occurrences. The 71 files
+  are the 70 base files plus the adversarial file. The 1615 tests are the
+  1584 base tests plus its 31 cases.
+
+  Every strategy guard passes: FROZEN_PRICING, PKG_SAME, ONE_FETCHER,
+  NO_BATCH_FETCH, NO_OLD_CATALOG_FLAG, MARKER_RETIRED, and NET_GUARD. The
+  SCHEDULE_SET guard holds 18 failing titles. All 18 sit inside the accepted
+  19-title union. The union holds the 17 titles of `schedule-base-4.2-fails.txt`
+  plus daily-schedule 6.4.11 and 6.4.14.
+
+  The acceptance holds two nonblocking findings. N1 records the missing
+  first-line sha of task 5.6. N2 records that the Phase 4 historical Green
+  logs name no provider route. Both are record gaps with no behavior claim.
+  Task 5.6 now carries `b0e84cf` on its first line.
 - [x] 4b.7 `ec782e9` F5: Retire `reports/go-pricing.sha`. The MARKER_RETIRED file
   clause requires the file to be absent. The clause sits in spec.md lines
   156-158 and test-strategy.md lines 91-92. The file is gitignored.
@@ -958,7 +986,7 @@ Decision (2026-12-11, orchestrator): the accepted selector contract of the
   regrade-exempt, and the restore keeps the previous artifacts byte for byte
   for task 5.6. Log:
   `measure/runs/go_catalog_20261203/regrade.log`.
-- [x] 5.6 Capture the after manifest with
+- [x] 5.6 `b0e84cf` Capture the after manifest with
   `python3 harness/score-go-manifest.py runs/*/artifacts/score.json > measure/runs/go_catalog_20261203/score-go-after.sha256`.
   Compare it with the before manifest and require identical hashes. Run
   `./node_modules/.bin/tsx score-freshness.ts --many runs/*/artifacts/score.json`
