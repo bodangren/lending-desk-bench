@@ -26,7 +26,10 @@ no subscription.
   `high`, `duels`, and `window` `from` and `to`. Use counted results
   only. Owner role: jr-green. Counted duel results do not exist yet: the
   file holds 0 results at revision 0, generated 2026-12-07T18:27:39+07:00.
-  (deferred:advantage-pr)
+  (deferred:date 2026-12-19) PM 2026-12-12 03:40: on 2026-12-19 run
+  scripts/jobs/duel publish --dry-run in ~/Desktop/advantage-pr
+  (read-only). With 1 or more counted results, do C2 and C3. With 0,
+  report the count and move the date by 7 days.
 - [ ] C3 Report to the PM tools session with the commit ids and the
   facts-changed list. Report the date for part C (2026-12-20) and the
   design note path in the report. Owner role: jr-green.
