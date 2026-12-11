@@ -527,7 +527,7 @@ Notes from the record role:
     holds a `p.section-lede`, a `p.muted`, an `li`, a `p.board-frozen` and a
     child of `id="trust-failures"`; the case proves both exclusions.
   - The fixture label-ownership case and the 20 other cases pass at this HEAD.
-- [~] 3b.3 Green: Close F1 and F2 of Review A round 1 in the published pages
+- [x] 3b.3 `93b630b` Green: Close F1 and F2 of Review A round 1 in the published pages
   and in the generators. Owner role: jr-green.
   Green may edit only these files:
   - the page sources under `docs/`: `docs/index.html`,
@@ -611,6 +611,15 @@ Notes from the record role:
   change. Green does not re-pin the worked example: the snippet is Red's fixed
   text. No test pins the word count of a real page, except through
   `currentCount`.
+  Evidence (Green round 2, implementation commit `93b630b`, family claude,
+  route claude-agent/sonnet#high, run_id 10278; Red round 2 family deepseek):
+  - `TMPDIR=/tmp/pg-green heavy-run.sh -c "cd harness && set -o pipefail && BENCH_META=1 npx vitest run site-tests/prose-budget.test.ts --maxWorkers=1"` exits 0: `Test Files  1 passed (1)`, `Tests  24 passed (24)`. The four Red cases now pass and the 20 other cases stay green.
+  - `one-header.test.ts` exits 0 (`Tests  8 passed (8)`). `update-pages.test.ts` exits 0 (`Tests  7 passed (7)`). `PROJECT_CHECKS` exits 0 (`Tests  16 passed (16)`). `PROJECT_LINT` exits 0. Log: `measure/runs/site_prose_20261206/green-c1824b5.log`.
+  - Counter: baseline 5756; live count 567 (static 469 + data 98); budget 575. The fixture `currentCount` is 567; no other fixture field changed.
+  - Files changed: `harness/export-site-data.py`, `harness/generate-model-pages.py`, `harness/model-guide/pages/guide-section.html`, `docs/index.html`, `docs/methodology.html`, `docs/results.html`, `docs/tracks.html`, `docs/models/index.html`, the 18 generated and the eight hand-edited model pages, `docs/assets/data/benchmark.json`, `docs/assets/data/tracks.json` and the fixture `currentCount`. No test file, no `site.js`.
+  - Restored: the board frozen note is `p.section-lede.board-frozen` on both pages; the failure-mode block is `ul` and `li` again with its base line text.
+  - Removed: the unrendered `benchmark.arms`, `scoring.note` and `executor.note` values and the `tracks.json` `executor.note` (19 counted words, no reader).
+  - Deviation: the dormant empty-state string `<li>No failure modes.</li>` of the failure-mode block is removed, because the committed collector reads it as a 3-word `li` note. A Mid Red retry may fix the collector and restore it. The model-guide pipeline was not run; the guide note line was changed in the source and in `docs/index.html` by hand.
 
 ## Phase 3c: Review and acceptance after the fix round
 
