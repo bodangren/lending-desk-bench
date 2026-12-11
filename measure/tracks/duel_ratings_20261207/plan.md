@@ -13,7 +13,7 @@ no subscription.
 
 ## Phase 1
 
-- [ ] C1 Design note at `measure/tracks/duel_ratings_20261207/design-note.md`.
+- [~] C1 Design note at `measure/tracks/duel_ratings_20261207/design-note.md`.
   The note is one page. It states the rolling window. It states the
   tie rule. It states the smallest duel count for a published rating.
   It states the Bradley-Terry fit by model, effort, and role type,
