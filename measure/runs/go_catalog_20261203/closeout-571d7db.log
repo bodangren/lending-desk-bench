@@ -1,0 +1,74 @@
+# Measure closeout log — go_catalog_20261203
+
+Date: 2026-12-12
+Role: measure-closeout
+Route: minimax-cn-coding-plan/MiniMax-M3.1-Flash
+Pre-closeout HEAD: 4e9edd1a9942784516f6222a05289c2e5429cf06
+Archive commit: 571d7dbfb30697d17e31d42f651f83866d51d8a1
+
+## What ran
+
+- Read measure/index.md, measure/tracks.md, the track spec, plan, metadata,
+  the final acceptance result, measure/anti-patterns.md and measure/tech-debt.md.
+- Confirmed the final acceptance at the audited tree 5e26ea0 passes with an
+  empty blocking_findings list. The pre-closeout HEAD is 4e9edd1. The delta
+  between them is the daily publication under the orchestrator waiver of
+  2026-12-12 01:30 ICT and the measure-only final-acceptance records. The
+  product, test, plan and evidence tree is byte-identical.
+- Read the five passing phase acceptances (22b17d7, a20e0a6, 1df133b, 0f9c23d,
+  ff8fae3) and the passing review and adversarial records of Phase 4b and
+  Phase 5.
+- Marked plan task 6.2 [x] with the pre-closeout HEAD 4e9edd1.
+- Moved the track with git mv to measure/archive/go_catalog_20261203.
+- Removed the active bullet and the All tracks table row from
+  measure/tracks.md and added one Archived Tracks entry with a description
+  equal to metadata.json.
+- Set metadata.json to status done and completed 2026-12-12.
+- Added the archive reference rows to measure/index.md.
+- Added the closeout notes of 2026-12-12 to measure/tech-debt.md.
+- Wrote automation-supervisor-closeout-manifest.json in the archive folder.
+- Ran the A9 post-move project test gate after the move.
+- Force-added the run files by explicit path and committed the archive.
+
+## Gates
+
+- Plan markers: 29 [x], 0 [~], 0 [ ], 0 [b]. Every [x] line carries a SHA.
+- A5: no hit for PASS=[0-9]+.*FAIL=0, all checks pass, all tests pass,
+  completely fixed or fully solved in the archived plan or in measure/tracks.md.
+- A6: no overstatement in measure/tracks.md. The track has no mention before
+  the Archived Tracks heading. The registry description equals metadata.json.
+- A9 path grep before the move: 49 tracked files hold the old path. They are
+  the track's own documents, run logs and audit records, the archived
+  real_work_rows track files and one historic closed-finding note. No test,
+  harness script or fixture reads the path.
+- A9 post-move project gate: 3 test files, 20 tests, exit 0. The full-suite
+  evidence is the final acceptance rerun at 5e26ea0: 71 files and 1615 tests
+  in each configured gate, strict tsc at exit 0, NET_GUARD at 20 files and
+  399 tests.
+- closeout interphase check: PASS: closeout checks passed (exit 0).
+- closeout role gate: PASS: closeout gate passed (exit 0).
+
+## Notes carried to later work
+
+- N7: metadata.json says "lane": "light" while the track ran full phases and
+  a final acceptance. The passing result stays on record.
+- N8: harness/go-catalog.ts:563 sets deepseek_rate to the literal off-peak.
+  The frozen table holds the same value, so no result changes.
+- N3 and N4: the missing raw accept-p4 log and the unset PROJECT_* values are
+  record gaps. The repository gates live in AGENTS.md.
+- The root tech-debt.md line 637 names the pre-archive plan path in a finding
+  closed on 2026-12-05. It is a historic note and no code reads it.
+- No plan task waits on a human. The track holds no deferred task.
+
+MEASURE_AGENT_RESULT
+role: measure-closeout
+status: complete
+track: go_catalog_20261203
+phase: Phase 6: Review and closeout
+commits: archive 571d7db; closeout record commit follows
+tests_run: no code or test change; A9 post-move project gate 3 files 20 tests exit 0; final acceptance full gates 71 files 1615 tests at the unchanged tree 5e26ea0; closeout interphase check PASS (exit 0); closeout role gate PASS (exit 0)
+files_changed: measure/archive/go_catalog_20261203/ (plan, metadata, manifest); measure/tracks.md; measure/index.md; measure/tech-debt.md; measure/runs/go_catalog_20261203/ (run files, closeout-project-gate-4e9edd1.log, closeout-571d7db.json and .log)
+plan_updates: task 6.2 is [x] with the pre-closeout HEAD 4e9edd1 and names the archive commit 571d7db; no other task line changed
+known_failures: none
+handoff: Track archived and the registry is true. The final acceptance binds 5e26ea0; the delta to 4e9edd1 is the daily publication under the recorded waiver. N7, N8, N3 and N4 stay recorded in measure/tech-debt.md. The untracked .opencode/, harness/harness/ and harness/wt.txt paths stay PM-owned and unstaged.
+END_MEASURE_AGENT_RESULT

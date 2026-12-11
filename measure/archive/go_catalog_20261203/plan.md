@@ -1169,9 +1169,10 @@ Decision (2026-12-11, orchestrator): the accepted selector contract of the
 
   Evidence:
   - Pre-closeout HEAD is `4e9edd1`. The track moves with git mv to
-    `measure/archive/go_catalog_20261203`. The archive commit and the closeout
-    record commit are named in
-    `measure/runs/go_catalog_20261203/closeout-<short head>.json`.
+    `measure/archive/go_catalog_20261203`. The archive commit `571d7db`
+    holds the move, the registry and metadata edits, the closeout manifest and
+    the index rows. The closeout record commit writes
+    `measure/runs/go_catalog_20261203/closeout-571d7db.json`.
   - Final acceptance passed at the audited tree `5e26ea0`. The result file is
     `measure/runs/go_catalog_20261203/final-acceptance-5e26ea0.json` and it
     holds an empty blocking_findings list. The orchestrator waiver of
