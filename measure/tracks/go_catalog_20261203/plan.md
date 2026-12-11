@@ -703,7 +703,7 @@ TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.s
   regrade-exempt, and the restore keeps the previous artifacts byte for byte
   for task 5.6. Log:
   `measure/runs/go_catalog_20261203/regrade.log`.
-- [ ] 5.6 Capture the after manifest with
+- [x] 5.6 Capture the after manifest with
   `python3 harness/score-go-manifest.py runs/*/artifacts/score.json > measure/runs/go_catalog_20261203/score-go-after.sha256`.
   Compare it with the before manifest and require identical hashes. Run
   `./node_modules/.bin/tsx score-freshness.ts --many runs/*/artifacts/score.json`
@@ -721,6 +721,35 @@ TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.s
   ```
 
   No reference record may be missing. Owner role: jr-green.
+
+  Evidence: the after manifest `score-go-after.sha256` holds 537 lines, equal
+  to the 537 score files; one line is `INVALID_JSON` for the 0-byte
+  `runs/control-sensitivity-b-image-response-21-muft54l5-e0f89a/artifacts/score.json`.
+  `python3 harness/score-go-manifest.py` exits 0. `cmp score-go-before.sha256
+  score-go-after.sha256` exits 0: the hashes are identical. The Pi hash at
+  `measure/runs/go_catalog_20261203/pi-after.txt` is `PI_RUNS=95` and
+  `PI_SHA=75a26fe8078f986addf97483b59c89776094d6649f10a6ce1aeec74c3ed32007`;
+  `cmp pi-before.txt pi-after.txt` exits 0.
+  First attempt: `trusted-list-diff.log` held 3 lines (101 bytes) for
+  `b-deepseek-v4-1-flash-2026w43-r1` and
+  `a-doubao-seed-evolving-ark1128p-r1`. Both runs showed state `INVALID` with
+  reason `results.json does not contain exactly the declared results`. The
+  cause was a failed collection: the Playwright web server did not start,
+  with `listen EADDRINUSE` in `e2e.log` (ports 44778 and 46602), so the runs
+  collected 26 and 27 results. The host also held swap at 5656MB and 6511MB,
+  above the 2000MB budget.
+  Retry: each run ran once with `./regrade-run.sh` through `heavy-run.sh`,
+  serially. Host swap stayed 6304-6673MB after a 30-minute wait. The retry
+  log `measure/runs/go_catalog_20261203/regrade-retry.log` shows
+  `b-deepseek-v4-1-flash-2026w43-r1` `REGRADED total=97.7 valid=true` with
+  exit 0, and `a-doubao-seed-evolving-ark1128p-r1` `REGRADED total=91.9
+  valid=true` with exit 0.
+  Final check: `trusted-after.txt` holds 138 run IDs. No ID is in
+  `trusted-before.txt` only. Two IDs are in `trusted-after.txt` only:
+  `a-doubao-seed-evolving-ark1128p-r1` and
+  `a-glm-5-3-flash-ark1128p-r1`. The reference lists hold 130 and 138 run
+  IDs. Each list passes `test -s`. `trusted-list-diff.log` is empty (0
+  bytes). Evidence commit `b0e84cf`.
 - [ ] 5.7 Run `python3 export-site-data.py` and
   `python3 generate-model-pages.py` from `harness/`. Save output at
   `measure/runs/go_catalog_20261203/export.log`. Load the baseline commit from
