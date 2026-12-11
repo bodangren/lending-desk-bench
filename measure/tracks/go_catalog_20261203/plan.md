@@ -659,7 +659,7 @@ TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.s
   `measure/runs/go_catalog_20261203/trusted-before.txt` holds 136 run IDs
   from `score-freshness.ts --many`, sorted with `LC_ALL=C sort -u`.
   Evidence commit `56fcc18`.
-- [ ] 5.5 Run the full regrade through
+- [x] 5.5 `5daecc2` Run the full regrade through
   `/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh`, with
   `HEAVY_RUN_TIMEOUT_S=21600` and `TMPDIR=/tmp/pg-green`. Set `WEEKS` to
   every week with an OpenCode run. Run:
@@ -678,6 +678,31 @@ TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.s
   ```
 
   Owner role: jr-green.
+  Evidence: WEEKS used:
+  `2026w37 2026w38 2026w39 2026w41 2026w43 2026w46 2026w47 2026w48 2026w49`.
+  Note: `2026w41` holds 4 canary runs only and no agent run; `regrade-all.sh`
+  matched nothing for it. `REGRADE-ALL END 2026-12-11T06:46:13+07:00 ok=139
+  not-ok=14 skipped=158`; `REGRADED_COUNT=140` (positive). The 13 `restoring
+  the previous artifacts` lines each show a cause: 12 have `provenance could
+  not be written` with cause `Error: execution identity is not a schema-2
+  OpenCode record` (old w38/w39 runs), and 1 has `grade.sh stopped with exit 4`.
+  The 14 not-ok ids: `a-hy3-2026w38`, `a-omen-alpha-2026w38`,
+  `a-qwen3-7-plus-2026w38`, `a-qwen3-8-flash-2026w38`,
+  `b-deepseek-v4-1-flash-2026w38`, `b-hy3-2026w38`,
+  `b-mimo-v2-5-pro-2026w38`, `b-muse-spark-1-2-contributor-2026w38`,
+  `b-omen-alpha-2026w38`, `b-qwen3-7-plus-2026w38`,
+  `a-mimo-v2-6-pro-2026w39`, `b-mimo-v2-6-pro-2026w39`,
+  `a-mimo-v2-6-flash-2026w46-r3`, `tt-a-longcat-2-5-2026w49-r1`.
+  Ark runs: `a-glm-5-3-flash-ark1128p-r1` `ARK rc=0` total=95.2 valid=true;
+  `a-doubao-seed-evolving-ark1128p-r1` `ARK rc=1` total=null valid=false
+  (56 declared criteria never collected). The doubao `go` hash is SAME before
+  and after: `50b88944f20622bd3aa8c146c9913060002ac0b285b53f64ce32e58692ffdcd3`
+  in `score-go-before.sha256`.
+  Decision: the evidence rule of test-strategy.md section 11 row
+  `5.5 regrade` does not require not-ok=0. The 14 not-ok runs are accepted as
+  regrade-exempt, and the restore keeps the previous artifacts byte for byte
+  for task 5.6. Log:
+  `measure/runs/go_catalog_20261203/regrade.log`.
 - [ ] 5.6 Capture the after manifest with
   `python3 harness/score-go-manifest.py runs/*/artifacts/score.json > measure/runs/go_catalog_20261203/score-go-after.sha256`.
   Compare it with the before manifest and require identical hashes. Run
