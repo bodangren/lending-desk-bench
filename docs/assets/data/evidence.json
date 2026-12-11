@@ -1,28 +1,28 @@
 {
   "schema": "bench-evidence/1",
-  "revision": 15,
-  "published_at": "2026-12-11T11:36:38Z",
-  "bench_commit": "40f893caaa987d70f42f6631f3076c89a4eae9af",
+  "revision": 16,
+  "published_at": "2026-12-11T18:05:51Z",
+  "bench_commit": "5e26ea044c686add9a267bd0ef2f1d1a02d8a5d1",
   "suites": [
     {
       "id": "build",
       "revision": 2,
-      "hash": "1fe91e402d17817fea55d6fc61a275857f87907c35abbaf3b7c355114f030186"
+      "hash": "fedd084391471fdfa4360dc3b8098c28934b9317703e9a4e405cfdea4fb175bb"
     },
     {
       "id": "bugfix",
       "revision": 2,
-      "hash": "54aab59b06615ccac3f7ad0c5f872007f6ea29dae703fd5f39efaf4828223e6a"
+      "hash": "2e84551fdc759e8d85e47d1d3e229df0852a1327483d3097e5afc8fdcdd2c4f5"
     },
     {
       "id": "tests",
       "revision": 2,
-      "hash": "410446c17d6c79918b2eacd00b5f3b7fc3585a17ddabeb8c2a7c41b863920fd1"
+      "hash": "cf00b0ef14d90ee02f0df3055456651632553cca27d9931faa81ec887b80f21e"
     },
     {
       "id": "change",
       "revision": 2,
-      "hash": "89da8f1bdad37db65ea7a38e805a2cd8709533d9b3085d2f4e70dbfbc8c65432"
+      "hash": "441fa34b340d5e5b16f6303f331d2e07890c56517cf024674193bd9ff1ac8951"
     },
     {
       "id": "review",
@@ -32,7 +32,7 @@
     {
       "id": "docs-and-ops",
       "revision": 2,
-      "hash": "28f67c5da68a7b3442582fbad24365ba8667a5f884b79cd3bc2a0c1876c8ac2a"
+      "hash": "f70ab984365b571a972ea92389022756df63f409553fcf9442c26ab8260d62ca"
     }
   ],
   "rows": [
@@ -2733,10 +2733,10 @@
         "from": "2026-12-11",
         "to": "2026-12-11"
       },
-      "tasks": 32,
-      "known": 6,
-      "accepted": 5,
-      "first_round_accepted": 5,
+      "tasks": 31,
+      "known": 5,
+      "accepted": 4,
+      "first_round_accepted": null,
       "rework_rounds": 0,
       "gate_runs": 42,
       "escapes": 0,
@@ -2826,12 +2826,12 @@
         "from": "2026-12-11",
         "to": "2026-12-11"
       },
-      "tasks": 74,
-      "known": 21,
-      "accepted": 12,
+      "tasks": 73,
+      "known": 20,
+      "accepted": 11,
       "first_round_accepted": 11,
-      "rework_rounds": 5,
-      "gate_runs": 134,
+      "rework_rounds": 4,
+      "gate_runs": 137,
       "escapes": 0,
       "provider_errors": 8,
       "tokens": null,
@@ -2888,12 +2888,12 @@
         "from": "2026-12-11",
         "to": "2026-12-11"
       },
-      "tasks": 1,
+      "tasks": 2,
       "known": 0,
       "accepted": 0,
       "first_round_accepted": null,
       "rework_rounds": 0,
-      "gate_runs": 24,
+      "gate_runs": 25,
       "escapes": 0,
       "provider_errors": 3,
       "tokens": null,
@@ -3260,12 +3260,12 @@
         "from": "2026-12-11",
         "to": "2026-12-11"
       },
-      "tasks": 28,
-      "known": 8,
+      "tasks": 25,
+      "known": 6,
       "accepted": 4,
       "first_round_accepted": null,
-      "rework_rounds": 19,
-      "gate_runs": 259,
+      "rework_rounds": 18,
+      "gate_runs": 261,
       "escapes": 0,
       "provider_errors": 16,
       "tokens": null,
@@ -3296,7 +3296,7 @@
       "accepted": 0,
       "first_round_accepted": null,
       "rework_rounds": null,
-      "gate_runs": 128,
+      "gate_runs": 134,
       "escapes": 0,
       "provider_errors": 9,
       "tokens": null,
@@ -3322,12 +3322,12 @@
         "from": "2026-12-11",
         "to": "2026-12-11"
       },
-      "tasks": 15,
-      "known": 10,
-      "accepted": 8,
-      "first_round_accepted": 1,
-      "rework_rounds": 20,
-      "gate_runs": 87,
+      "tasks": 12,
+      "known": 6,
+      "accepted": 4,
+      "first_round_accepted": null,
+      "rework_rounds": 14,
+      "gate_runs": 88,
       "escapes": 0,
       "provider_errors": 4,
       "tokens": null,
@@ -3481,7 +3481,7 @@
       "known": 10,
       "accepted": 5,
       "first_round_accepted": 3,
-      "rework_rounds": 15,
+      "rework_rounds": 21,
       "gate_runs": 85,
       "escapes": 0,
       "provider_errors": 11,
@@ -4035,11 +4035,11 @@
         "from": "2026-12-11",
         "to": "2026-12-11"
       },
-      "tasks": 34,
-      "known": 6,
-      "accepted": 6,
-      "first_round_accepted": 2,
-      "rework_rounds": 16,
+      "tasks": 31,
+      "known": 3,
+      "accepted": 3,
+      "first_round_accepted": null,
+      "rework_rounds": 12,
       "gate_runs": 402,
       "escapes": 0,
       "provider_errors": 23,
@@ -4154,17 +4154,17 @@
         "opencode/deepseek-v4.1-flash#high"
       ],
       "counted": false,
-      "not_counted_reason": "tasks 3 below MIN_COUNT 5",
+      "not_counted_reason": "tasks 4 below MIN_COUNT 5",
       "window": {
         "from": "2026-12-11",
         "to": "2026-12-11"
       },
-      "tasks": 3,
+      "tasks": 4,
       "known": null,
       "accepted": 0,
       "first_round_accepted": null,
       "rework_rounds": 0,
-      "gate_runs": 23,
+      "gate_runs": 28,
       "escapes": 0,
       "provider_errors": 1,
       "tokens": null,
@@ -4190,11 +4190,11 @@
         "from": "2026-12-11",
         "to": "2026-12-11"
       },
-      "tasks": 5,
-      "known": 3,
-      "accepted": 1,
+      "tasks": 6,
+      "known": 4,
+      "accepted": 2,
       "first_round_accepted": null,
-      "rework_rounds": 1,
+      "rework_rounds": 2,
       "gate_runs": 11,
       "escapes": 0,
       "provider_errors": 1,
@@ -4226,7 +4226,7 @@
       "accepted": 0,
       "first_round_accepted": null,
       "rework_rounds": null,
-      "gate_runs": 28,
+      "gate_runs": 31,
       "escapes": 0,
       "provider_errors": 6,
       "tokens": null,
@@ -4247,16 +4247,16 @@
         "opencode/deepseek-v4.1-flash-free#high"
       ],
       "counted": false,
-      "not_counted_reason": "tasks 1 below MIN_COUNT 5",
+      "not_counted_reason": "tasks 0 below MIN_COUNT 5",
       "window": {
         "from": "2026-12-11",
         "to": "2026-12-11"
       },
-      "tasks": 1,
-      "known": 1,
-      "accepted": 1,
+      "tasks": 0,
+      "known": null,
+      "accepted": 0,
       "first_round_accepted": null,
-      "rework_rounds": 5,
+      "rework_rounds": null,
       "gate_runs": 65,
       "escapes": 0,
       "provider_errors": 2,
@@ -4526,16 +4526,16 @@
         "opencode/mimo-v2.6-flash-free"
       ],
       "counted": false,
-      "not_counted_reason": "tasks 0 below MIN_COUNT 5",
+      "not_counted_reason": "tasks 1 below MIN_COUNT 5",
       "window": {
         "from": "2026-12-11",
         "to": "2026-12-11"
       },
-      "tasks": 0,
-      "known": null,
-      "accepted": 0,
+      "tasks": 1,
+      "known": 1,
+      "accepted": 1,
       "first_round_accepted": null,
-      "rework_rounds": null,
+      "rework_rounds": 2,
       "gate_runs": 10,
       "escapes": 0,
       "provider_errors": 5,
@@ -7277,11 +7277,11 @@
         "from": "2026-11-19",
         "to": "2026-12-11"
       },
-      "decided": 840,
+      "decided": 842,
       "runs_checked": 70,
-      "runs_unchecked": 770,
-      "pass": 428,
-      "fail": 412,
+      "runs_unchecked": 772,
+      "pass": 429,
+      "fail": 413,
       "pass_rate": 0.5095,
       "roles": [
         "adversarial",
@@ -7563,7 +7563,7 @@
       "role_type": "review",
       "area": "real_work",
       "suite": null,
-      "evidence_date": "2026-12-09",
+      "evidence_date": "2026-12-11",
       "routes": [
         "volcengine-agent-plan/glm-5.4#high"
       ],
@@ -7574,14 +7574,14 @@
       "not_counted_reason": null,
       "window": {
         "from": "2026-11-28",
-        "to": "2026-12-09"
+        "to": "2026-12-11"
       },
-      "decided": 23,
+      "decided": 24,
       "runs_checked": 5,
-      "runs_unchecked": 18,
+      "runs_unchecked": 19,
       "pass": 21,
-      "fail": 2,
-      "pass_rate": 0.913,
+      "fail": 3,
+      "pass_rate": 0.875,
       "roles": [
         "adversarial",
         "review-a",
@@ -9576,12 +9576,6 @@
       "reason": "no batch path for this provider"
     },
     {
-      "id": "deepseek-flash|high|build",
-      "state": "scored",
-      "date": "2026-12-11",
-      "reason": "counted row with newer evidence_date"
-    },
-    {
       "id": "deepseek-flash|high|record",
       "state": "skipped",
       "date": null,
@@ -9616,12 +9610,6 @@
       "state": "scheduled",
       "date": "2026-12-12",
       "reason": "next routine run"
-    },
-    {
-      "id": "deepseek-v4.1-flash|high|tests",
-      "state": "scored",
-      "date": "2026-12-11",
-      "reason": "counted row with newer evidence_date"
     },
     {
       "id": "deepseek-v4.1-flash|unrecorded|acceptance",
