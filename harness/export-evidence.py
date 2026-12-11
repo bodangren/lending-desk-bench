@@ -1187,6 +1187,200 @@ def real_value(entry, field):
     return entry.get(field)
 
 
+def route_role_type(roles):
+    """The FR-1 role type of a source role list, or None."""
+    if roles & {"green", "coder"}:
+        return "build"
+    if "red" in roles:
+        return "tests"
+    if roles & {"record", "small"}:
+        return "record"
+    if roles & {"acceptance", "phase-acceptance", "final-acceptance"}:
+        return "acceptance"
+    return None
+
+
+def route_row_identity(entry, catalog, prev_rows_list, family_routes):
+    """The model block, effort, routes and role of one route-table row.
+
+    A row is one route at one effort and one role type (FR-1). Returns None
+    for a row without a route or without a role type."""
+    route = entry.get("route")
+    if not isinstance(route, str) or route == "":
+        return None
+    key, _route_effort = derive_route(route)
+    canonical, family = catalog_identity(catalog, route)
+    roles = entry.get("roles")
+    if not isinstance(roles, list):
+        roles = []
+    role = entry.get("role_type")
+    if role not in ("build", "tests", "record", "acceptance"):
+        role = route_role_type(set(item for item in roles if isinstance(item, str)))
+        if role is None:
+            return None
+    routes = [route]
+    effort, effort_reason = real_work_effort(routes)
+    if canonical is None:
+        stored_canonical, stored_family = stored_identity(
+            prev_rows_list, (key, effort, role, "real_work", None), routes)
+        canonical = stored_canonical
+        family = stored_family
+    if family is None:
+        for item in routes:
+            if item in family_routes:
+                family = family_routes[item]
+                break
+    return {
+        "key": key,
+        "canonical": canonical,
+        "family": family,
+        "effort": effort,
+        "effort_reason": effort_reason,
+        "role": role,
+        "routes": routes,
+    }
+
+
+def route_producer_row(entry, identity, window, evidence_date):
+    """One evidence row of the producer_routes table (FR-4).
+
+    The value of known comes from the source field. It never comes from
+    pass + fail. The counted rules of a build row stay."""
+    normalized = dict(entry)
+    if normalized.get("escapes") is None:
+        normalized["escapes"] = entry.get("escaped_findings")
+    tasks, task_defect = integer_value(normalized, "tasks")
+    known, known_defect = integer_value(normalized, "known")
+    accepted, accepted_defect = integer_value(normalized, "accepted")
+    pass_count, pass_defect = integer_value(normalized, "pass")
+    fail_count, fail_defect = integer_value(normalized, "fail")
+    error_count, error_defect = integer_value(normalized, "error")
+    escapes_count, escapes_defect = integer_value(normalized, "escapes")
+    gate_runs, runs_defect = integer_value(normalized, "runs")
+    rate, rate_defect = rate_value(entry, "first_round.value")
+    mean_rework_value = entry.get("mean_rework")
+    if finite_number(mean_rework_value):
+        mean_rework, rework_defect = mean_rework_value, None
+    elif is_number(mean_rework_value) and not math.isfinite(mean_rework_value):
+        mean_rework, rework_defect = None, "non-finite mean_rework"
+    else:
+        mean_rework, rework_defect = None, "missing mean_rework"
+    defects = (known_defect, task_defect, accepted_defect, pass_defect,
+               fail_defect, error_defect, escapes_defect, runs_defect,
+               rate_defect, rework_defect)
+    defect = next((item for item in defects if item is not None), None)
+    first_round_accepted = (round_int(rate * accepted)
+                            if rate is not None and accepted is not None
+                            else None)
+    rework_rounds = (round_int(mean_rework * tasks)
+                     if mean_rework is not None and tasks is not None
+                     else None)
+    role = identity["role"]
+    counted = tasks is not None and tasks >= MIN_COUNT and rate is not None
+    if tasks is None or tasks < MIN_COUNT:
+        counted = False
+        reason = "tasks %d below MIN_COUNT %d" % (
+            0 if tasks is None else tasks, MIN_COUNT)
+    elif defect is not None:
+        counted = False
+        reason = defect
+    elif counted:
+        reason = None
+    else:
+        counted = False
+        reason = "null rate"
+    if (counted and role == "build"
+            and not (accepted <= known <= tasks)):
+        counted = False
+        reason = "accepted, known and tasks out of order"
+    if identity["effort_reason"] is not None:
+        counted = False
+        reason = identity["effort_reason"]
+    return {
+        "model": {"key": identity["key"], "canonical_id": identity["canonical"],
+                  "family": identity["family"]},
+        "effort": identity["effort"],
+        "role_type": role,
+        "area": "real_work",
+        "suite": None,
+        "evidence_date": evidence_date,
+        "routes": list(identity["routes"]),
+        "counted": counted,
+        "not_counted_reason": reason,
+        "window": dict(window),
+        "tasks": tasks,
+        "known": known,
+        "accepted": accepted,
+        "first_round_accepted": first_round_accepted,
+        "rework_rounds": rework_rounds,
+        "gate_runs": gate_runs,
+        "escapes": escapes_count,
+        "provider_errors": error_count,
+        "tokens": None,
+        "tokens_note": TOKENS_NOTE,
+    }
+
+
+def route_checker_row(entry, identity, window, evidence_date):
+    """One evidence row of the checker_routes table (FR-4).
+
+    The gate counts and the gate rate give the counted flag. A gate row
+    publishes no task count and no known count."""
+    normalized = dict(entry)
+    if normalized.get("escapes") is None:
+        normalized["escapes"] = entry.get("escaped_findings")
+    gate_runs, runs_defect = integer_value(normalized, "runs")
+    pass_count, pass_defect = integer_value(entry, "pass")
+    fail_count, fail_defect = integer_value(entry, "fail")
+    error_count, error_defect = integer_value(entry, "error")
+    escapes_count, escapes_defect = integer_value(normalized, "escapes")
+    rate, rate_defect = rate_value(entry, "pass_rate.value")
+    if rate_defect is not None and real_value(entry, "pass_rate.value") is None:
+        rate, rate_defect = rate_value(entry, "first_round.value")
+    defects = (runs_defect, pass_defect, fail_defect, error_defect,
+               escapes_defect, rate_defect)
+    defect = next((item for item in defects if item is not None), None)
+    counted = gate_runs is not None and gate_runs >= MIN_COUNT and rate is not None
+    if gate_runs is None or gate_runs < MIN_COUNT:
+        counted = False
+        reason = "runs %d below MIN_COUNT %d" % (
+            0 if gate_runs is None else gate_runs, MIN_COUNT)
+    elif defect is not None:
+        counted = False
+        reason = defect
+    elif counted:
+        reason = None
+    else:
+        counted = False
+        reason = "null rate"
+    if identity["effort_reason"] is not None:
+        counted = False
+        reason = identity["effort_reason"]
+    return {
+        "model": {"key": identity["key"], "canonical_id": identity["canonical"],
+                  "family": identity["family"]},
+        "effort": identity["effort"],
+        "role_type": identity["role"],
+        "area": "real_work",
+        "suite": None,
+        "evidence_date": evidence_date,
+        "routes": list(identity["routes"]),
+        "counted": counted,
+        "not_counted_reason": reason,
+        "window": dict(window),
+        "tasks": None,
+        "known": None,
+        "accepted": None,
+        "first_round_accepted": None,
+        "rework_rounds": None,
+        "gate_runs": gate_runs,
+        "escapes": escapes_count,
+        "provider_errors": error_count,
+        "tokens": None,
+        "tokens_note": TOKENS_NOTE,
+    }
+
+
 def integer_value(entry, field):
     value = real_value(entry, field)
     if type(value) is int and value >= 0:
@@ -1225,6 +1419,27 @@ def real_work_rows(real_doc, catalog, prev_rows_list, family_routes):
     }
     evidence_date = window["to"]
     rows = []
+
+    producer_routes = real_doc.get("producer_routes")
+    if isinstance(producer_routes, list):
+        checker_routes = real_doc.get("checker_routes")
+        if not isinstance(checker_routes, list):
+            checker_routes = []
+        for entry in producer_routes:
+            if not isinstance(entry, dict):
+                continue
+            identity = route_row_identity(entry, catalog, prev_rows_list, family_routes)
+            if identity is None:
+                continue
+            rows.append(route_producer_row(entry, identity, window, evidence_date))
+        for entry in checker_routes:
+            if not isinstance(entry, dict):
+                continue
+            identity = route_row_identity(entry, catalog, prev_rows_list, family_routes)
+            if identity is None:
+                continue
+            rows.append(route_checker_row(entry, identity, window, evidence_date))
+        return rows, window
 
     def identity_for(model_value):
         if not isinstance(model_value, str) or model_value == "":
@@ -2210,6 +2425,12 @@ def filtered_real_work(allowed_ids, outcomes_dir, script_harness):
             raise Fail("outcomes: real-work.ts refused the filtered input")
         doc = load_json_file(os.path.join(out_dir, "real-work.json"), "outcomes")
         final_doc = require_dict(doc, "outcomes")
+        # This document is a derived aggregate of one row per run, not the
+        # daily ingest document. Its rows hold no task-based known, so the
+        # export keeps the legacy tables of this derived document (FR-4
+        # legacy path). The daily ingest document keeps the route tables.
+        final_doc.pop("producer_routes", None)
+        final_doc.pop("checker_routes", None)
         try:
             os.remove(os.path.join(out_dir, "real-work.json"))
             os.rmdir(out_dir)

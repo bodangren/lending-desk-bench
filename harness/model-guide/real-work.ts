@@ -64,6 +64,20 @@ const ROLES: Array<{ id: string; label: string; kind: "producer" | "gate" }> = [
   { id: "final-acceptance", label: "Final acceptance", kind: "gate" },
 ];
 
+/** The role type of one source role (FR-2). A role outside the four types
+ * takes no route row. */
+type RoleType = "build" | "tests" | "record" | "acceptance";
+
+function roleTypeOf(role: string): RoleType | null {
+  if (role === "green" || role === "coder") return "build";
+  if (role === "red") return "tests";
+  if (role === "record" || role === "small") return "record";
+  if (role === "acceptance" || role === "phase-acceptance" || role === "final-acceptance") {
+    return "acceptance";
+  }
+  return null;
+}
+
 const KIND_PREFIX: Record<FileKind, string> = {
   outcomes: "ra-outcomes-",
   aa: "aa-reliability-",
@@ -252,6 +266,9 @@ interface ProducerAccum {
   noVerdict: number;
   findings: number;
   escapes: number;
+  rows: number;
+  knownSum: number;
+  missingKnown: number;
 }
 
 interface GateAccum {
@@ -296,6 +313,9 @@ function newProducer(model: string): ProducerAccum {
     noVerdict: 0,
     findings: 0,
     escapes: 0,
+    rows: 0,
+    knownSum: 0,
+    missingKnown: 0,
   };
 }
 
@@ -358,6 +378,15 @@ function addRow(acc: Accum, row: Record<string, any>, route: string): void {
     acc.noVerdict += count(row.no_verdict);
     acc.findings += count(row.findings);
     acc.escapes += count(row.escaped_findings);
+    // The route tables count the tasks with a gate verdict or an acceptance
+    // (FR-3). A source row without the field leaves the sum null.
+    acc.rows += 1;
+    const known = numberOrNull(row.known);
+    if (known === null) {
+      acc.missingKnown += 1;
+    } else {
+      acc.knownSum += known;
+    }
     return;
   }
 
@@ -538,6 +567,65 @@ function gateRow(acc: GateAccum, index: Map<string, AaEntry>, allowed: Set<strin
   };
 }
 
+/** A weighted mean with float noise removed at the last bits, so a route
+ * row gives the same value as its source rows. */
+function meanOf(sum: number, n: number): number | null {
+  if (n <= 0) return null;
+  return Math.round((sum / n) * 1e9) / 1e9;
+}
+
+/** The route of a new table: the note and the `[1m]` part are gone, the
+ * variant stays (FR-2). */
+function routeOfRow(route: string): string {
+  return route.replace(/\[1m\]/g, "");
+}
+
+interface RouteAccum {
+  route: string;
+  role_type: RoleType;
+  acc: Accum;
+}
+
+function producerRouteRow(item: RouteAccum): Record<string, unknown> {
+  const acc = item.acc as ProducerAccum;
+  return {
+    route: item.route,
+    model: acc.model,
+    variant: variantOf(item.route),
+    role_type: item.role_type,
+    roles: [...acc.roles].sort(),
+    tasks: acc.tasks,
+    accepted: acc.accepted,
+    known: acc.rows > 0 && acc.missingKnown === 0 ? acc.knownSum : null,
+    runs: acc.runs,
+    pass: acc.pass,
+    fail: acc.fail,
+    error: acc.error,
+    no_result: acc.noVerdict,
+    first_round: { value: meanOf(acc.rateSum, acc.rateAccepted), n: acc.rateAccepted },
+    mean_rework: meanOf(acc.reworkSum, acc.reworkTasks),
+    escapes: acc.escapes,
+  };
+}
+
+function gateRouteRow(item: RouteAccum): Record<string, unknown> {
+  const acc = item.acc as GateAccum;
+  return {
+    route: item.route,
+    model: acc.model,
+    variant: variantOf(item.route),
+    role_type: item.role_type,
+    roles: [...acc.roles].sort(),
+    runs: acc.decided,
+    pass: acc.pass,
+    fail: acc.fail,
+    error: acc.error,
+    no_result: acc.noVerdict,
+    escapes: acc.escapes,
+    pass_rate: rateOf(acc.pass, acc.decided),
+  };
+}
+
 function rateValue(row: RowLike): number | null {
   if (row.kind === "producer") return row.first_round?.value ?? null;
   return row.pass_rate.value;
@@ -680,6 +768,8 @@ function main(): void {
   const gateAccums = new Map<string, GateAccum>();
   const roleAccums = new Map<string, Map<string, Accum>>();
   for (const role of ROLES) roleAccums.set(role.id, new Map());
+  const producerRouteAccums = new Map<string, RouteAccum>();
+  const checkerRouteAccums = new Map<string, RouteAccum>();
 
   // The footer row count is the length of the outcomes array, so a
   // malformed row still counts (task 4.13f, review N3).
@@ -726,6 +816,23 @@ function main(): void {
       }
       addRow(table.get(model)!, raw, route);
     }
+
+    // The route tables hold one row per route and role type (FR-2). The
+    // route keeps its variant, so two efforts of one model stay two rows.
+    const roleType = roleTypeOf(role);
+    if (roleType !== null) {
+      const tableRoute = routeOfRow(route);
+      const key = `${tableRoute}|${roleType}`;
+      const table = isProducer ? producerRouteAccums : checkerRouteAccums;
+      if (!table.has(key)) {
+        table.set(key, {
+          route: tableRoute,
+          role_type: roleType,
+          acc: isProducer ? newProducer(model) : newGate(model),
+        });
+      }
+      addRow(table.get(key)!.acc, raw, tableRoute);
+    }
   }
 
   const producerRows = rankRows(
@@ -756,6 +863,10 @@ function main(): void {
   const outcomesName = nameOf("outcomes");
   const outcomesSha = createHash("sha256").update(bytes.get("outcomes")!).digest("hex");
 
+  const orderOfRoute = (a: RouteAccum, b: RouteAccum) =>
+    a.route < b.route ? -1 : a.route > b.route ? 1
+      : a.role_type < b.role_type ? -1 : a.role_type > b.role_type ? 1 : 0;
+
   const page = {
     schema: SCHEMA,
     source: {
@@ -778,6 +889,8 @@ function main(): void {
     },
     producer: producerRows,
     checker: gateRows,
+    producer_routes: [...producerRouteAccums.values()].sort(orderOfRoute).map(producerRouteRow),
+    checker_routes: [...checkerRouteAccums.values()].sort(orderOfRoute).map(gateRouteRow),
     top,
     by_role: byRole,
   };

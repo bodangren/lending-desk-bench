@@ -107,11 +107,59 @@ def assemble(outcomes_db, outcomes_tasks):
     finally:
         conn.close()
     escapes = outcomes_tasks.escape_counts(tasks, index, escaped)
-    return rows, downstream, escapes
+    return rows, downstream, escapes, tasks
+
+
+def task_counts(tasks):
+    """The tasks and the known tasks per first route and role (FR-3).
+
+    The grouping is the same as `outcomes_tasks.downstream`: first route and
+    role. A task is known when it has a gate verdict (PASS or FAIL) or when
+    it is accepted. A group of the task list keeps its entry even with no
+    known task, so `accepted <= known <= tasks` holds by construction."""
+    stats = {}
+    for task in tasks:
+        if not isinstance(task, dict):
+            continue
+        route = task.get("first_route") or "unknown"
+        role = task.get("role")
+        if not isinstance(route, str) or not isinstance(role, str):
+            continue
+        item = stats.setdefault((route, role.lower()), {"tasks": 0, "known": 0})
+        item["tasks"] += 1
+        verdicts = [gate.get("verdict") for gate in task.get("gates") or []
+                    if isinstance(gate, dict)]
+        if task.get("accepted") or any(
+                verdict in ("PASS", "FAIL") for verdict in verdicts):
+            item["known"] += 1
+    return stats
+
+
+def apply_known(rows, tasks):
+    """Add the field known to the producer rows that hold a task group.
+
+    A producer row without a task group keeps no known field, as an older
+    export does. The count never comes from the gate runs (FR-3)."""
+    counts = task_counts(tasks)
+    for row in rows:
+        if row.get("kind") != "producer":
+            continue
+        parts = route_parts(row.get("route"))
+        role = row.get("role")
+        if parts is None or not isinstance(role, str):
+            continue
+        item = counts.get((parts[0], role))
+        if item is None:
+            continue
+        row["known"] = item["known"]
+    return rows
 
 
 def allowed_fields():
-    """The key set of the consumed 11-17 export, read before any write."""
+    """The key set of the consumed 11-17 export, read before any write.
+
+    The field `known` is new (FR-3), so the code accepts it beside the keys
+    of the reference export."""
     path = os.environ.get("INGEST_SCHEMA_REFERENCE") or REFERENCE
     try:
         with open(path, encoding="utf-8") as handle:
@@ -124,6 +172,7 @@ def allowed_fields():
         refuse("no schema reference")
     if not keys:
         refuse("no schema reference")
+    keys.add("known")
     return keys
 
 
@@ -426,9 +475,10 @@ def main():
 
     try:
         outcomes_db, outcomes_tasks = load_jobs()
-        rows, downstream, escapes = assemble(outcomes_db, outcomes_tasks)
+        rows, downstream, escapes, tasks = assemble(outcomes_db, outcomes_tasks)
         rows, skipped, mapped = merge_then_normalize(
             outcomes_tasks, rows, downstream, escapes)
+        apply_known(rows, tasks)
         check_rows(rows)
         aa_raw = load_aa()
         routes_raw = load_routes()
