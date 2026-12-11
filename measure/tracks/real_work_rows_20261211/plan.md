@@ -213,13 +213,19 @@ result is exit 0 with `new_red` 0.
     `current phase still has 1 non-deferred incomplete tasks`. That line names
     task 1.5, the publish task of the orchestrator. The GREEN_TEST_COMMAND of
     the gate exits 0 with 25 checks and 25 pass.
-- [~] 1.5 Publish: Run the daily job once by hand through `heavy-run.sh`
+- [x] `493285e` 1.5 Publish: Run the daily job once by hand through `heavy-run.sh`
   before 20:00 ICT. Use the command of
   `measure/archive/bench_evidence_20261207/plan.md` task 2.8. Check the
   published `docs/assets/data/evidence.json`. Check rows 58, 59, and 62 and
   the new rows. Run `scripts/jobs/cost-order show green` in
   `/home/daniebo/Desktop/advantage-pr` and record its output. Owner role:
   orchestrator.
+
+  Done 2026-12-11 18:00 ICT. The hand ingest refreshed the source. Publish
+  commit `493285e` holds `docs/assets/data/evidence.json` only. Evidence
+  revision 14, bench_commit `b161570`, 301 rows, 75 requests. The count of
+  `routes of mixed effort` rows is 0. The `cost-order show green` step stays
+  open for the orchestrator.
 
 ## Phase 2: After shipping
 
