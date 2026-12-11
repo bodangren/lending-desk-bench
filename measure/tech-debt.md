@@ -934,3 +934,107 @@
   keys, the correct digest and a UTC timestamp. The run-start preflight
   fetches its own catalog. No observed live input triggers this defect. Route
   to measure/tech-debt.md, not Green.
+
+## 2026-12-12 - site_prose Phase 3c audit notes (f99d56d)
+
+- Owner: `orchestrator`.
+- Source: `measure/runs/site_prose_20261206/review-a-f99d56d.json`,
+  `review-b-f99d56d.json`, `review-c-f99d56d.json`,
+  `adversarial-f99d56d.json` and `ux-browser-review-f99d56d.json`.
+- Audited HEAD: `f99d56d`. The five results pass, and none holds a blocking
+  finding.
+- Status: non-blocking.
+
+### Review A (run_id 10292)
+
+- Route: `openai/gpt-6.2-sol#high`.
+- Result file: `measure/runs/site_prose_20261206/review-a-f99d56d.json`.
+- F14 [Nit] review-a: The presence assertion at
+  harness/site-tests/prose-budget.test.ts:461 passes when both parts of the
+  block are absent. Rationale: The helper returns a newline, not an empty
+  string. The fallback assertion fails on that fixture, and the keep-list case
+  still requires the container.
+- F15 [Nit] review-a: The source assertion at
+  harness/site-tests/prose-budget.test.ts:617-618 checks only the spelling of
+  the arms key. Rationale: Removing a note from the generator alone can leave
+  this case green against existing data files. The generator AST and the
+  committed data agree at this HEAD.
+- F16 [Nit] review-a: plan.md:734-744 names Phase 3d for the current gates, but
+  task 3c.7 lists no Phase 3d acceptance result. Rationale: The final-acceptance
+  role requires a passing result for each delivery phase. Reconcile the routing
+  before final acceptance. Task 3c.6d and its Phase 3d result close this note.
+- Prose budget margin: the live count is 574 words against the budget of 575.
+  A generated model title that grows by two words reaches 576 and fails the
+  budget. A one-word growth reaches 575 and needs a fixture `currentCount`
+  change.
+
+### Review B (run_id 10294)
+
+- Route: `opencode/deepseek-v4.1-flash#high`.
+- Result file: `measure/runs/site_prose_20261206/review-b-f99d56d.json`.
+- N1 [Nit] review-b: plan task 3d.2 records that the sentence 'low coverage is
+  unproven' is not in the page text because the budget holds one word of
+  headroom. docs/methodology.html:73 states 'Verdict rule: safe needs enough
+  coverage', and the trust matrix renders the unproven state in its cells
+  (docs/results.html:235 and :254-257). K2 holds; the explicit unproven
+  sentence is absent, as the plan discloses.
+- N2 [Nit] review-b: docs/methodology.html:73 adds the line 'Verdict rule: safe
+  needs enough coverage' as page text. The base commit db3e6ac published the
+  same fact inside the verdict rule list (db3e6ac:docs/methodology.html:162
+  'N_MIN is the coverage that safe needs for each check'), so FR-7 holds in
+  substance. The line adds no number, name, date or status.
+- N3 [Nit] review-b: the eight hand-edited model pages still throw 'Model not
+  found: <id>' at runtime (docs/models/omen-alpha.html:55, copied from
+  hy3.html:55), because their ids are absent from benchmark.json. The condition
+  exists at base db3e6ac, R9 is the owner decision, and this round changes none
+  of the eight.
+
+### Review C (run_id 10293)
+
+- Route: `opencode/hy4-flash-free#high`.
+- Result file: `measure/runs/site_prose_20261206/review-c-f99d56d.json`.
+- The result holds zero nonblocking findings.
+
+### Adversarial testing (run_id 10297)
+
+- Route: `openai/gpt-6.2-sol#high`.
+- Result file: `measure/runs/site_prose_20261206/adversarial-f99d56d.json`.
+- The result holds zero nonblocking findings. The 19 cases pass at `f99d56d`.
+- Note from the result: it reviewed the prior F6 to F8 and F14 to F16 notes.
+  Quoted: "This run does not close those notes or change acceptance routing."
+- Deviation: the adversarial role shares the `openai` family with Review A.
+
+### UX browser review (run_id 10298)
+
+- Route: `openai/gpt-6.2-sol#high`.
+- Result file:
+  `measure/runs/site_prose_20261206/ux-browser-review-f99d56d.json`.
+- N2 persists: The app code row still has a long Evidence cell. The mobile
+  screenshot cuts the initial view of the cell at the named, focusable table
+  wrapper. The CSS permits local horizontal scroll. Touch and keyboard
+  scrolling were not verified.
+- F1 (chart clipping at 390 px on `results.html`): PRE-EXISTING at `db3e6ac`.
+  The first result raised it as a blocker, and the scope check withdrew it.
+  Evidence: `results-390.png` shows the clip; the chart grid, the two canvas
+  elements, the setup, the data inputs and the styles are identical at base and
+  HEAD. The base page was not captured. Suggested fix: in a separate track,
+  let the chart grid and its children shrink to the card width. Verify the full
+  chart at 390 px.
+- F2 (no active Models link on `/models/<id>.html`): PRE-EXISTING at
+  `db3e6ac`. The first result raised it as a blocker, and the scope check
+  withdrew it. Evidence: `model-hy3-390.png` shows the missing highlight; the
+  Models links and the `setActiveNav` code are identical, and the path
+  condition clears the active class in both revisions. The base page was not
+  captured. Suggested fix: in a separate track, match both Models paths in the
+  active-link path rule of `docs/assets/js/site.js`, and keep the active style
+  and the ARIA state consistent.
+- N4 [Nit] ux-browser-review: The Results chart clips at 390 px. The defect
+  predates the track at db3e6ac and a layout fix is outside FR-4. Evidence:
+  results-390.png and identical chart grid, canvas, setup, data inputs and
+  styles. In a separate track, let the chart grid and its children shrink to
+  the card width. Verify the full chart at 390 px.
+- N5 [Nit] ux-browser-review: Models has no active highlight at /models/ or
+  /models/<id>.html. The defect predates the track at db3e6ac and a path-rule
+  fix is outside FR-4. Evidence: model-hy3-390.png and identical Models links
+  and setActiveNav code. In a separate track, match both Models paths and keep
+  the active style and ARIA state consistent.

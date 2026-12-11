@@ -1,0 +1,91 @@
+Review A round 3. run_id 10292. Route: openai/gpt-6.2-sol#high.
+Track: site_prose_20261206. Task 3c.1. Verdict: pass.
+Phase base: f9aeefb7c826470fecca1e53d51da562884f6f8b.
+Role base and audited HEAD: f99d56d25df4c6f14ebcfcaa9e10e438179ac17e.
+Result: measure/runs/site_prose_20261206/review-a-f99d56d.json.
+
+Provenance and plan evidence
+----------------------------
+HEAD matches the supplied SHA. The Red commit 2f7fc69 has the supplied phase
+base as parent. The range contains Red 2f7fc69, Green 67b1b7a and record
+commits 5adcc01 and f99d56d. Only the plan changes after Green.
+
+The Red log records exit 1 with the fallback and export failures.
+It reports two failures and 26 passes. The collector mutation fails, and the
+mid-red role gate reports exit 0. Green reports exit 0 for prose-budget (28),
+one-header (8), update-pages (7), PROJECT_CHECKS (16) and PROJECT_LINT.
+The reported exits match Phase 3d. The Red and Green families differ.
+No Vitest suite ran during this audit.
+
+Disposition of prior findings
+----------------------------
+F2 closed: The block at docs/results.html:279-295 matches db3e6ac byte for
+byte. Replaying that JavaScript with all-safe cells writes
+<li>No failure modes.</li>. An unproven cell writes a mode item instead.
+
+F3 closed: The real track title comes from the key and the card heading.
+Renaming Bug fix to Repairs in memory leaves Bug fix elsewhere but fails the
+owner predicate. The worked example returns the expected three notes.
+Neutralizing the assignment exclusion adds No failure modes.
+The prior test file has 24 cases, not 26. Their bodies are unchanged.
+Red adds four cases. Green changes only currentCount from 567 to 574.
+
+F10 closed: The trust notes constrain verdicts to domains A-H. Each trust
+row renders one verdict in each of those columns. The adjacent rule lines
+state the coverage and no-failure requirements together.
+The GPT 5.6 Luna B cell has zero failures and a coverage gap. It renders
+unproven. The missing explicit low-coverage explanation is a recorded
+omission. The rule notes remain true, and the separate state still renders.
+
+F11 closed: The Results lede names the score and heatmap cards separately.
+The first card displays model scores. The heatmap shows domain pass rates,
+including M and P in the data. A separate matrix renders A-H trust verdicts.
+The Claude Haiku 5.5 trust row includes both arms. The lede does not place
+these verdicts under the No Skills matrix. The notes add no public claim.
+
+F12 closed: The five keys have empty-string values in the generator AST and
+the committed data. The parsed data diff against 062ce15 contains only those
+keys and generated_at. Phase 3d accepts timestamp changes. The bugfix.json
+blob is identical. No other script logic changes in the phase.
+
+F6, F7, F8 and F13 stay in tech-debt and did not worsen. Phase 3d already
+corrects the historical F13 number in its notes. F9 stays deferred in 3c.8.
+No item was routed as CONTEST.
+
+Prose budget
+------------
+At HEAD, 476 static + 90 benchmark + 8 tracks = 574. The fixture agrees.
+The budget is 575, based on 5756 at db3e6ac. The worked example gives 32.
+The daily export uses literals for counted data fields. Timestamp and score
+updates do not raise this count. The daily job also generates model pages.
+A two-word extension to one generated title raises the count to 576.
+A one-word increase stays within budget but fails the fixture equality.
+
+Late findings
+-------------
+F14: The first fallback presence assertion accepts a newline with both
+block parts missing. The fallback assertion fails on that input.
+F15: The source check can pass with some export keys missing from source.
+The parsed generator and data agree at HEAD.
+F16: The plan does not schedule a Phase 3d acceptance result in the list
+that final acceptance reads. Reconcile the routing before that role.
+These items concern tests or records, not wrong product output. Route them
+to tech-debt, not Green.
+
+The range changes no framework script, framework contract test or registry.
+There is no graph.db and no changed TypeScript export. Source and AST checks
+cover the changed interfaces. Build-graph checkpoint: no-report-warranted.
+
+MEASURE_AGENT_RESULT
+role: review-a
+status: complete
+track: site_prose_20261206
+phase: Phase 3d: Close the Review A round 2 findings
+commits: f99d56d25df4c6f14ebcfcaa9e10e438179ac17e
+tests_run: No suite rerun. Read Red exit 1 and Green exit 0 from the role logs. Passed the independent counter, data structure and in-memory checks.
+files_changed: measure/runs/site_prose_20261206/review-a-f99d56d.json, measure/runs/site_prose_20261206/review-a-f99d56d.log
+plan_updates: none
+known_failures: No product blocker. F14-F16 are nonblocking.
+handoff: Continue the review gates. Reconcile the Phase 3d acceptance routing before final acceptance. Run ID 10292; openai/gpt-6.2-sol#high.
+dispositions: none
+END_MEASURE_AGENT_RESULT

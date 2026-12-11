@@ -1,0 +1,41 @@
+Review C (UX and API) audit — site_prose_20261206 — Phase 3d: Close the Review A round 2 findings
+run_id 10293
+Route: opencode/hy4-flash-free#high
+Audited HEAD: f99d56d25df4c6f14ebcfcaa9e10e438179ac17e (git rev-parse HEAD confirms current)
+phase_base_sha = f9aeefb7c826470fecca1e53d51da562884f6f8b
+role_base_sha = f99d56d25df4c6f14ebcfcaa9e10e438179ac17e (the audited head)
+Result artifact: measure/runs/site_prose_20261206/review-c-f99d56d.json
+
+Provenance and applicability. HEAD equals the supplied audited head and role base and is current. Both bases resolve to commits. git status shows only .opencode/, harness/harness/ and harness/wt.txt untracked and untouched. test-strategy.md section 11.1 row 3c and section 11.4 mark Review C applicable to Phase 3c and to all five phases; the same nav, target-resolution and pipeline checks run over the final tree. The exact phase diff f9aeefb..f99d56d changes the two rewritten pages, the export generator, benchmark.json, tracks.json, the fixture, the prose test and measure records, all inside Review C scope.
+
+Verdict: PASS. Zero blocking findings and zero nonblocking findings. This is the Phase 3d rerun after Red 2f7fc69 and Green 67b1b7a. No CONTEST item was routed to this run and the earlier review-c-062ce15 pass had zero findings, so nothing is withdrawn or kept. No new finding was raised, so the late-finding stop rule does not apply.
+
+(1) Nav contract. A read-only python3 -I HTMLParser scan over all 31 published HTML files found 31/31 with exactly one nav.site-nav, one hero, one active link, the five labels Overview, Methodology, Results, Models, Tracks in order, and every nav href resolving on disk after fragment/query removal. PROBLEM_COUNT is 0. Recursive find of docs/**/*.html also gives 31. No page links to real-work.html or review.html. The template in harness/generate-model-pages.py:30-41 holds the same five-link nav with one active Models link and the hero header at line 43.
+
+(2) Generated pages. python3 -I loaded harness/generate-model-pages.py through importlib and rendered TEMPLATE.format for each of the 18 ids in benchmark.json. Output was byte-for-byte equal to all 18 committed docs/models/<id>.html files (EXPECTED_PAGE_COUNT 18, MISMATCH_COUNT 0). git diff --name-status 062ce15..HEAD -- harness/generate-model-pages.py docs/models/ is empty, so the generator and all model pages are unchanged since the earlier review.
+
+(3) Page wiring. python3 -I resolved every data.<chain>, b.<chain>, trust.<chain> and delta.<chain> access in the five main pages against its source data file: DEAD_KEY_COUNT 0. site.js only fetches the two JSON files (loadData line 110, loadTracks line 21) and reads no individual key. Grep of docs HTML and site.js found no read of benchmark.arms.a/b, benchmark.scoring.note, benchmark.executor.note or tracks executor.note. A python3 -I probe confirmed all five keys exist and hold empty strings. The executor hits are per-row provenance via execLabel (name/version), the scoring hit is b.scoring.scored_checks (81), and data.history?.note reads the non-empty history.note with an '|| ""' fallback. No page renders an empty element or 'undefined'/'null' from the trim.
+
+(4) Failure-mode block. docs/results.html:279-295 builds each mode as an <li> from trust.models cells' failures/gaps and renders <ul class="muted">${modes.join("") || "<li>No failure modes.</li>"}</ul>. domain_trust holds models (18), checks, rule.n_min=2, failures and gaps lists, and non-safe cells. git show db3e6ac:docs/results.html line 305 holds the identical expression, so the base empty state is restored verbatim.
+
+(5) Markup integrity. git diff 062ce15..HEAD of the two pages is text-only plus the JS fallback string and one balanced new <p class="section-lede"> in methodology.html; no id is added or moved. python3 -I HTMLParser check on docs/results.html and docs/methodology.html reported dup_ids=[], unclosed=[] and unbalanced=[] for both pages. The rewritten results lede, results domain-trust note, methodology domain-trust note and added verdict-rule note each render in their own element.
+
+(6) Pipelines. The literal grep for 'real-work.html|review.html' in harness/model-guide/update.sh, harness/model-guide/preview.sh, harness/cron-daily.sh and harness/export-site-data.py returned NONE; the other hits are data paths such as review.json and review-scores. All four removed page/template files are ABSENT. update.sh COMMIT_REL (lines 256-259) lists only model-guide.json, real-work.json and docs/index.html. cron-daily.sh PUBLISH_PATHS (lines 99-106) lists only data files and docs/index.html, with benchmark-id model pages admitted by a separate guard. No path set commits a removed page.
+
+Tests. This role ran no product suite. Green's results are cited from green-5adcc01.log:56-60: prose-budget.test.ts exit 0 (28 passed), one-header.test.ts exit 0 (8 passed), update-pages.test.ts exit 0 (7 passed), PROJECT_CHECKS exit 0 (16 passed), PROJECT_LINT exit 0; fixture currentCount 574 against budget 575.
+
+No implementation, test, plan or spec file was edited. Both artifacts are written under measure/runs/site_prose_20261206/ and are git-ignored by runs/; the orchestrator stages them.
+
+MEASURE_AGENT_RESULT
+run_id: 10293
+role: review-c
+status: complete
+track: site_prose_20261206
+phase: Phase 3d: Close the Review A round 2 findings
+commits: none (audit only; audited range f9aeefb..f99d56d, HEAD f99d56d)
+tests_run: none by this role (no product suite); Green logs cited: prose-budget.test.ts 28 passed, one-header.test.ts 8 passed, update-pages.test.ts 7 passed, PROJECT_CHECKS 16 passed, PROJECT_LINT exit 0
+files: measure/runs/site_prose_20261206/review-c-f99d56d.json; measure/runs/site_prose_20261206/review-c-f99d56d.log
+plan_updates: none
+known_failures: none in Review C scope
+handoff: Verdict pass with zero blocking findings. Route opencode/hy4-flash-free#high (run_id 10293). Nav, generator parity, page wiring, data-key existence, failure-mode base fallback, markup integrity and pipeline path sets all pass. Audited HEAD f99d56d is current. No CONTEST item was routed and no new finding was raised. No product code, test, plan or spec edited. Orchestrator stages the two git-ignored artifacts.
+END_MEASURE_AGENT_RESULT

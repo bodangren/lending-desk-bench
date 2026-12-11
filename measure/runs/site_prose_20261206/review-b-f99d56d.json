@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "role": "review-b",
+  "track": "site_prose_20261206",
+  "phase": "Phase 3d: Close the Review A round 2 findings",
+  "baseline_sha": "f9aeefb7c826470fecca1e53d51da562884f6f8b",
+  "phase_base_sha": "f9aeefb7c826470fecca1e53d51da562884f6f8b",
+  "role_base_sha": "f99d56d25df4c6f14ebcfcaa9e10e438179ac17e",
+  "audited_head_sha": "f99d56d25df4c6f14ebcfcaa9e10e438179ac17e",
+  "head_current": true,
+  "route": "opencode/deepseek-v4.1-flash#high",
+  "status": "pass",
+  "summary": "HEAD equals the audited head f99d56d; the tree holds only the PM-owned untracked paths (.opencode/, harness/harness/, harness/wt.txt). The range 062ce15..HEAD deletes no file. Green 67b1b7a touches seven files, all in the Governed list or under measure/. The structural diff of benchmark.json and tracks.json holds only two changes: the five keys return as empty strings, and generated_at moves. No number, ranking, score, price or provenance value moved; bugfix.json is unchanged. No live consumer reads the five keys: the fixture path list and the prose-budget test are the only readers, and no page renders them. The failure-mode block keeps the base data path and the base fallback text of db3e6ac. The generator holds the same strings as the data files, and the daily job regenerates only the data files, the 18 model pages and the index section, so it cannot restore removed text. The eight hand-edited pages are untouched since 062ce15 and equal hy3.html apart from id and title. The leak scan of the public files in the range is clean. The independent FR-9 count at HEAD is 574 words against the budget of 575, equal to the fixture currentCount. K1 to K5 hold at HEAD, including the base board frozen text and the base verdict rule text 'no failure in the checks that ran'. Three nonblocking notes only. This family wrote the Red tests of the phase; this audit judges the removal set and the data, not its own tests.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "N1 [Nit] review-b: plan task 3d.2 records that the sentence 'low coverage is unproven' is not in the page text because the budget holds one word of headroom. docs/methodology.html:73 states 'Verdict rule: safe needs enough coverage', and the trust matrix renders the unproven state in its cells (docs/results.html:235 and :254-257). K2 holds; the explicit unproven sentence is absent, as the plan discloses.",
+    "N2 [Nit] review-b: docs/methodology.html:73 adds the line 'Verdict rule: safe needs enough coverage' as page text. The base commit db3e6ac published the same fact inside the verdict rule list (db3e6ac:docs/methodology.html:162 'N_MIN is the coverage that safe needs for each check'), so FR-7 holds in substance. The line adds no number, name, date or status.",
+    "N3 [Nit] review-b: the eight hand-edited model pages still throw 'Model not found: <id>' at runtime (docs/models/omen-alpha.html:55, copied from hy3.html:55), because their ids are absent from benchmark.json. The condition exists at base db3e6ac, R9 is the owner decision, and this round changes none of the eight."
+  ],
+  "evidence": [
+    "Provenance: git rev-parse HEAD = f99d56d25df4c6f14ebcfcaa9e10e438179ac17e, equal to audited_head_sha and role_base_sha; git status --porcelain shows only ?? .opencode/, ?? harness/harness/, ?? harness/wt.txt. git log 062ce15..HEAD holds 2f7fc69, 67b1b7a, 5adcc01, f99d56d.",
+    "Deletion set: git diff --name-status 062ce15..HEAD --diff-filter=D is empty. git diff --name-status db3e6ac..HEAD --diff-filter=D lists only docs/real-work.html, docs/review.html, harness/model-guide/pages/real-work.html and harness/model-guide/pages/review.html (R1/R2) plus measure/tracks/go_catalog_20261203/plan.md and metadata.json (the go_catalog closeout; measure/archive/go_catalog_20261203/ holds the copies). A test -e check confirms the four R1/R2 paths are absent.",
+    "Governed files in 67b1b7a: git show --name-status 67b1b7a lists docs/assets/data/benchmark.json, docs/assets/data/tracks.json, docs/methodology.html, docs/results.html, harness/export-site-data.py, harness/site-tests/fixtures/prose-budget.json and the Green log under measure/runs. A script check against the spec Governed list returns no path outside it (measure/ is allowed). 2f7fc69 touches only the two test artifacts and its log.",
+    "Data safety: a python3 -I structural diff of 062ce15 vs HEAD gives benchmark.json 4 paths (benchmark.arms added as {'a': '', 'b': ''}, benchmark.executor.note added as '', benchmark.scoring.note added as '', generated_at changed 2026-12-12T04:59:11 to 05:37:43) and tracks.json 2 paths (executor.note added as '', generated_at changed). No other path differs; all scores, n, ranks, tokens, prices and provenance values are unchanged.",
+    "bugfix.json: git diff 062ce15..HEAD -- docs/assets/data/bugfix.json is empty, and git hash-object equals git rev-parse HEAD:docs/assets/data/bugfix.json (15e06e6ecd0eb3f0a6f19eef8a49d9f487ca2d07).",
+    "No live reader of the five keys: a repo-wide grep (excluding node_modules, measure, logs) finds them only in harness/site-tests/fixtures/prose-budget.json:26-30 and harness/site-tests/prose-budget.test.ts:601-620, where the test checks only the string type and the source key. docs has no arms, scoring.note or executor.note access; the only scoring read is b.scoring.scored_checks at docs/index.html:124; harness/executor-attestation.ts:48,66 reads frozen.arms of an executor cohort record, not benchmark.arms; harness/export-evidence.py:2586 reads scoring.weights only; guide.ts reads doc.models only.",
+    "No empty render: docs/index.html:124 and docs/models/*.html:79,123 read plain values (scored_checks, executor, history.note) with a fallback or a real value; none reads the five keys, so no page shows an empty element.",
+    "Failure-mode block: docs/results.html:280-294 equals db3e6ac:docs/results.html:291-305 line for line (trust.models, cell.failures, cell.gaps, describe, modes.push, modes.join) and holds the base fallback ${modes.join(\"\") || \"<li>No failure modes.</li>\"}. The block keeps the base data path; task 3d.2 restores the F2 text.",
+    "Publish path: harness/cron-daily.sh:1166-1167 runs harness/export-site-data.py and harness/generate-model-pages.py; PUBLISH_ALLOW (cron-daily.sh:98-107) and update.sh COMMIT_REL (update.sh:256-260) name only data files and docs/index.html. The generator now holds the five keys as empty strings (export-site-data.py:984-997, 1039-1042) and no old text; docs/methodology.html and docs/results.html are not regenerated. So the daily job cannot restore the removed text.",
+    "Generator parity for the counted prose: every non-empty value at the fixture proseDataPaths occurs in harness/export-site-data.py, and every empty value corresponds to the empty-string literals at export-site-data.py:984-997 and 1039-1042; benchmark.audiences is absent and counts as absent (FR-12).",
+    "Eight hand-edited pages: git diff --name-only 062ce15..HEAD -- docs/models/ is empty. A python3 -I normalization of const MODEL_ID and the title over all 26 model pages finds zero pages that differ from docs/models/hy3.html; the eight ids (deepseek-v4-flash, deepseek-v4-flash-vision-exp, mimo-v2.5-pro, minimax-m2.5, minimax-m2.7, minimax-m3, omen-alpha, qwen3.6-plus) are present and differ only in id and title.",
+    "Secrets: the added lines of git diff 062ce15..HEAD -- docs harness hold no /home/ or /Users/ path, /tmp/, email, api key, password, Bearer, sk-, ghp_, AKIA or private-key marker (the only /home/ and /tmp/ hits sit in measure/ plan and log records). The docs-only diff of db3e6ac..HEAD adds no such value; its added hashes are sha256 evidence values in evidence.json and real-work.json from other tracks and publish commits.",
+    "Count: a python3 -I reimplementation of the fixture rule over the 31 published pages and the fixture proseDataPaths gives static 476 + benchmark 90 + tracks 8 = 574 words against the budget floor(5756/10) = 575. The fixture currentCount is 574 and the Green log records 574.",
+    "K1: docs/index.html:80 is p.section-lede.board-frozen with the base note word for word; docs/results.html:66 holds the same class with escapeHtml(BOARD_FROZEN_NOTE); docs/assets/js/site.js is unchanged from db3e6ac (git diff --stat empty) with BOARD_FROZEN_NOTE at :39 and boardStanding at :90.",
+    "K2: docs/results.html keeps the heatmap (table id=heatmap at :96 and its render at :211-228), the trust matrix (table id=trust-table at :105 and its render at :230-262) and the failure modes (:107, :292-294). K3: docs/index.html:33-44 keeps the guide section id=model-guide with the Evidence and Evidence date columns. K4: docs/assets/data/tracks.json holds the four keys bugfix, tests, change, docs-and-ops, and docs/tracks.html:47,54,61,68 renders the four titles. K5: docs/models/ holds 27 html files (26 model pages plus index.html), the same set as 062ce15.",
+    "FR-6 must-keep text: docs/methodology.html:74 keeps 'Verdict rule: safe, no failure in the checks that ran', and :66 keeps the grid id=domain-grid; :69 keeps the section id=domain-trust with the probe map table. The rewrite of the trust notes kept both K2 and the base rule text.",
+    "A2 (consent-blind publish gate): no test or code in this range flips a draft to published, and the pages publish model scores, not named schools or people; there is no consent artifact to check. A6 (registry overstatement): measure/tracks.md:16 states only 'in progress' for this track and claims no resolved security state."
+  ],
+  "commands": [
+    "git rev-parse HEAD && git status --porcelain && git log --oneline 062ce15..HEAD",
+    "git diff --name-status 062ce15..HEAD --diff-filter=D; git diff --name-status db3e6ac..HEAD --diff-filter=D; test -e for the four removed paths",
+    "git show --name-status --format= 67b1b7a 2f7fc69 5adcc01 f99d56d; python3 -I Governed-list check for 67b1b7a and 2f7fc69",
+    "python3 -I structural JSON diff of 062ce15 vs HEAD for docs/assets/data/benchmark.json and tracks.json",
+    "git diff 062ce15..HEAD -- docs/assets/data/bugfix.json; git hash-object vs git rev-parse HEAD:docs/assets/data/bugfix.json",
+    "grep -rn over docs, harness and the repo (no node_modules) for benchmark.arms, scoring.note and executor.note readers; reads of docs/index.html:124, export-evidence.py:2586, executor-attestation.ts:48,66, guide.ts:370",
+    "git show db3e6ac:docs/results.html vs HEAD lines for the failure-mode block; sed of docs/results.html:280-294",
+    "grep of cron-daily.sh:98-107,1166-1167 and update.sh:256-260; reads of export-site-data.py:984-997,1039-1042",
+    "python3 -I check that every fixture proseDataPath value matches an export-site-data.py literal",
+    "python3 -I normalization of MODEL_ID and title over the 26 model pages against hy3.html; git diff 062ce15..HEAD -- docs/models/",
+    "git diff 062ce15..HEAD and db3e6ac..HEAD added-line scans for paths, emails, tokens and keys",
+    "python3 -I reimplementation of the FR-9 count over the 31 pages and the fixture proseDataPaths (static 476 + data 98 = 574)",
+    "grep and sed reads for K1 to K5 and FR-6 at docs/index.html, docs/results.html, docs/methodology.html, docs/tracks.html, docs/assets/js/site.js and docs/assets/data/tracks.json"
+  ],
+  "changed_files": [
+    "measure/runs/site_prose_20261206/review-b-f99d56d.json",
+    "measure/runs/site_prose_20261206/review-b-f99d56d.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "security_applicability": "applicable: the phase publishes static prose and public data under docs/. The audit surface is secret leakage, sensitive-data exposure, persistence of generated public text and the daily publish path. It has no auth, tenancy, session, SQL or upload surface, and it adds no new data flow. The path evidence is docs/assets/data/benchmark.json, docs/assets/data/tracks.json, docs/methodology.html, docs/results.html, harness/export-site-data.py and harness/cron-daily.sh. The leak grep of the range is clean and no consumer reads the five empty keys.",
+  "ratings": [
+    {"axis": "correctness", "score": 5, "evidence": "The range deletes no file, the data diff holds only the five empty keys and generated_at, the failure-mode fallback returns at docs/results.html:294, and the count is 574 against 575."},
+    {"axis": "test_meaning", "score": 4, "evidence": "The export contract test at harness/site-tests/prose-budget.test.ts:601-620 pins the five keys and the empty-state test at :459-464 pins the fallback, but no suite ran here and the tests were written by this family."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "67b1b7a touches seven files, all Governed or under measure/, and the range changes no model page or other public asset."},
+    {"axis": "evidence_quality", "score": 5, "evidence": "Every claim rests on a command result or a file:line, such as docs/results.html:294 for the fallback and docs/methodology.html:74 for the kept rule text."}
+  ]
+}

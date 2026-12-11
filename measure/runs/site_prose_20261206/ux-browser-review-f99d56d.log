@@ -1,0 +1,68 @@
+UX browser review log. Run ID 10298. Route: openai/gpt-6.2-sol#high.
+Role selection: ra-quota pick review-c; the UX role has no separate pick.
+Verdict: PASS for the prose trim. The chart clipping and active Models defect both predate the track.
+Phase base: f9aeefb7c826470fecca1e53d51da562884f6f8b.
+Role base and confirmed starting HEAD: f99d56d25df4c6f14ebcfcaa9e10e438179ac17e.
+Final HEAD: 21ee7f04993da4976aa54e1d92a5d550131bdb0a. It adds an adversarial test and its audit records. The docs/ diff is empty.
+PROJECT_DEV_URL: http://127.0.0.1:8765/index.html. Reused the running server for docs/.
+
+Views inspected with read:
+- Overview, Methodology, Results, Tracks and Models listing at 1280x900 and 390x844.
+- Hy3 detail at 390x844.
+- All 11 files are in /tmp/opencode/ux/. Exact paths are in the result JSON.
+
+Views and checks not captured:
+- No desktop Hy3, ranked model detail at either width, or canonical /models/ screenshot.
+- No below-fold review of verdict notes, failure modes, Skills runs, or other cards.
+- No measured document overflow, touch or keyboard scroll, accessibility tree, or loading and error interaction.
+- Chrome capture and dump calls hit the heavy-run guard. The OpenChamber tab did not support control.
+
+Results:
+- F1 withdrawn: The base and HEAD have identical styles, chart markup, chart setup and chart inputs. The clipping predates the trim.
+- F2 withdrawn: The base and HEAD have identical Models links, nav calls and path rules. The rule clears the active class in both.
+- N4: Results clips the Soft score chart at 390 px. In a separate track, let the chart grid and its children fit the card.
+- N5: The Models highlight is missing at /models/ and model detail paths. In a separate track, match both paths and keep ARIA state consistent.
+- N1: The four-note Tracks hero stack no longer appears. One hero lede remains.
+- N2: The large app code Evidence cell persists. Its named table wrapper supports local horizontal scroll in CSS.
+- N3: The prior pre-JS diagnosis does not hold. The Results source puts the card in a post-fetch template and fills it synchronously.
+- The guide note sits next to its heading. The Results lede names two page sections. Source inspection confirms placement of the verdict notes.
+- The Results source renders semantic list markup for Failure modes. The served data supplies 71 entries. No screenshot shows the list.
+- The five empty export strings have no renderer references. No visible blank card from the trim appears in the supplied viewports.
+- The five nav targets return 200. The subject pages and source data match the worktree's docs/ files.
+- The earlier missing-browser finding is superseded by the supplied captures. The views listed above remain unchecked.
+- Follow-up base: db3e6ac61ba2b32f7475647957a274ffd684797f. The base behavior follows from identical inputs and code. No base screenshot was taken.
+- The spec lists site.js as governed but does not list site.css. FR-4 excludes both fixes from the prose trim.
+
+Commands and browser actions:
+- git rev-parse HEAD; git log -5 --oneline; git status --short.
+- git diff --name-status for the phase range and staged/unstaged docs; git diff for the exact docs/ phase range.
+- git diff --name-status for site.css, site.js and docs/models/; git show of base Results piped to grep for chart and arm-b-note wiring.
+- grep/read for PROJECT_DEV_URL, spec, plan, strategy, earlier UX record, same-HEAD review records, templates, CSS, and script consumers.
+- python3 -I scripts checked prior JSON shape, HTTP source parity and response codes, nav path rules, JSON values, failure-mode inputs, and PNG dimensions.
+- /usr/bin/google-chrome --headless=new --no-sandbox --disable-gpu --hide-scrollbars --window-size=1280,900 --virtual-time-budget=6000 --screenshot=/tmp/opencode/ux/model-hy3-1280.png http://127.0.0.1:8765/models/hy3.html (guard declined).
+- /usr/bin/google-chrome --headless=new --no-sandbox --disable-gpu --hide-scrollbars --window-size=390,2400 --virtual-time-budget=6000 --screenshot=/tmp/opencode/ux/results-tall-390.png http://127.0.0.1:8765/results.html (guard declined).
+- /usr/bin/google-chrome --headless=new --no-sandbox --disable-gpu --hide-scrollbars --window-size=390,844 --virtual-time-budget=6000 --dump-dom http://127.0.0.1:8765/models/hy3.html (guard declined).
+- OpenChamber browser.open, browser.snapshot and browser.close for the audit tab; the client can display the page but cannot control it.
+- Final git rev-parse HEAD, git log -4 --oneline, and git diff for the adversarial commit. The docs/ diff exits 0.
+- python3 -I checked the result JSON, log block fields and screenshot paths.
+- Follow-up git rev-parse HEAD, git log -4 --oneline, and git status --short confirmed the same published tree.
+- Follow-up git diff --name-status db3e6ac..HEAD -- docs/assets/css docs/assets/js returned no paths. Git diff of Results and the Models pages isolated the markup changes.
+- Follow-up python3 -I read both revisions with git show. It confirmed byte parity for site.css, site.js and the Chart library.
+- The same probe confirmed exact parity for the chart grid, two canvas elements and setup. The chart data and model order matched.
+- The probe confirmed the same Models links and nav calls. The path rule leaves Models inactive on /models/ and detail paths in both revisions.
+- No base worktree or role gate ran.
+- No project suite, model, or timer ran. No code or plan changed in this role.
+
+MEASURE_AGENT_RESULT
+run_id: 10298
+role: ux-browser-review
+status: complete
+track: site_prose_20261206
+phase: Phase 3d: Close the Review A round 2 findings
+commits: none
+tests_run: Reviewed 11 Chrome screenshots. Read-only Git and Python checks confirmed the base defects. No base capture or project tests ran.
+files: measure/runs/site_prose_20261206/ux-browser-review-f99d56d.json; measure/runs/site_prose_20261206/ux-browser-review-f99d56d.log
+plan_updates: none
+known_failures: No in-scope blockers. Baseline chart clipping and Models highlight defects remain. Browser coverage limits are in the log.
+handoff: Orchestrator: run the role gate. Route the two baseline defects to separate UX debt, not to Green for the prose trim.
+END_MEASURE_AGENT_RESULT

@@ -740,45 +740,108 @@ Phase 3. The adversarial, UX browser, final acceptance and closeout gates
 follow their own task text. The Phase 3c tasks record the audits as evidence.
 
 The final acceptance needs one passing Phase Acceptance result for each delivery
-phase: Phase 1, Phase 2, Phase 3 and Phase 3b. Phase 3c needs no separate
-result, because the final acceptance and the closeout gate it, as the
+phase: Phase 1, Phase 2, Phase 3, Phase 3b and Phase 3d. Phase 3c needs no
+separate result, because the final acceptance and the closeout gate it, as the
 `go_catalog` track did for its Phase 6. The orchestrator marks 3c.7 `[x]` before
 the final-acceptance gate runs. Task 3c.9 stays open, so the gate refuses with
 exactly `track still has 1 non-deferred incomplete tasks`. That refusal is the
 expected closeout state, and the `go_catalog` tasks 6.3 and 6.2 set the
 precedent.
 
-- [ ] 3c.1 Review A round 2: Run Review A again on the Green HEAD. It reads
+- [x] 3c.1 Review A round 2: Run Review A again on the Green HEAD. It reads
   the routed findings of round 1. The role writes
   `measure/runs/site_prose_20261206/review-a-<short head>.json`. Owner role:
   review-a.
   History: round 2 at 062ce15: fail, blocking F2 F3 F10 F11 F12, artifacts
   review-a-062ce15.{json,log}; round 3 on the Phase 3d Green HEAD.
-- [ ] 3c.2 Review B. Check the removal set against spec FR-10 to FR-17. Check
+  Evidence: audited HEAD `f99d56d`; the role base equals the audited head.
+  Route `openai/gpt-6.2-sol#high` (run_id 10292), status pass. Artifacts
+  `measure/runs/site_prose_20261206/review-a-f99d56d.json` and
+  `review-a-f99d56d.log`. The role gate prints PASS and exits 0; the
+  orchestrator ran it with the Phase 3d heading and the baseline
+  `f9aeefb7c826470fecca1e53d51da562884f6f8b`. The five blockers of round 2
+  close: F2, F3, F10, F11 and F12. Nonblocking: F14, F15 and F16. F14: the
+  block-presence assertion passes when both parts are absent. F15: the
+  arms-key source check reads the key spelling only. F16: the plan names Phase
+  3d for the gates and 3c.7 listed no Phase 3d acceptance result; task 3c.6d
+  resolves it. The live count is 574 against the budget of 575. Deviation:
+  Review A shares the `openai` family with the adversarial role and the UX
+  role; no other route fitted the pick.
+- [x] 3c.2 Review B. Check the removal set against spec FR-10 to FR-17. Check
   that the track deleted nothing outside the deletion set and that the keep
   list K1 to K5 holds. The role writes
   `measure/runs/site_prose_20261206/review-b-<short head>.json`. Owner role:
   review-b.
   History: pass at 062ce15 (artifacts review-b-062ce15.{json,log}); reruns on
   the Phase 3d Green HEAD because a remediation commit invalidates the audit.
-- [ ] 3c.3 Review C. Check the nav contract and the page wiring on every
+  Evidence: audited HEAD `f99d56d`. Route
+  `opencode/deepseek-v4.1-flash#high` (run_id 10294), status pass, zero
+  blocking findings. Artifacts
+  `measure/runs/site_prose_20261206/review-b-f99d56d.json` and
+  `review-b-f99d56d.log`. The role gate prints PASS and exits 0; the
+  orchestrator ran it with the Phase 3d heading and the baseline `f9aeefb`.
+  Nonblocking: N1, N2 and N3. N1: the explicit "low coverage is unproven"
+  sentence is absent, while the page states the rule and the matrix renders
+  the state. N2: the added verdict-rule line restates a base fact, so FR-7
+  holds. N3: the eight hand-edited model pages still throw "Model not found"
+  at runtime; R9 is the owner decision. Deviation: Review B shares the
+  `deepseek` family with the Red round 3 role.
+- [x] 3c.3 Review C. Check the nav contract and the page wiring on every
   published page. Check that every nav target resolves on disk and that the
   pipelines no longer build, preview or commit a removed page. The role writes
   `measure/runs/site_prose_20261206/review-c-<short head>.json`. Owner role:
   review-c.
   History: pass at 062ce15 (artifacts review-c-062ce15.{json,log}); reruns on
   the Phase 3d Green HEAD because a remediation commit invalidates the audit.
-- [ ] 3c.4 Adversarial. Write cases that try to make the site look trimmed
-  while it still carries prose. The cases cover prose in a data value, prose
-  in a table cell, prose in a chart label and prose split over two elements.
-  They cover a bullet note that names no element on its page. The role writes
+  Evidence: audited HEAD `f99d56d`. Route `opencode/hy4-flash-free#high`
+  (run_id 10293), status pass, zero findings. Artifacts
+  `measure/runs/site_prose_20261206/review-c-f99d56d.json` and
+  `review-c-f99d56d.log`. The role gate prints PASS and exits 0; the
+  orchestrator ran it with the Phase 3d heading and the baseline `f9aeefb`.
+  The audit reads 31 published pages, and every page holds one nav, one hero
+  and one active link.
+- [x] 3c.4 `21ee7f0` Adversarial. Write cases that try to make the site look
+  trimmed while it still carries prose. The cases cover prose in a data value,
+  prose in a table cell, prose in a chart label and prose split over two
+  elements. They cover a bullet note that names no element on its page. The
+  role writes
   `measure/runs/site_prose_20261206/adversarial-<short head>.json`. Owner role:
   adversarial-testing.
-- [ ] 3c.5 UX browser review. Open the published pages at desktop and mobile
+  Evidence: the tests commit `21ee7f0` holds
+  `harness/site-tests/prose-budget-adversarial.test.ts`. The audit ran at
+  `f99d56d`. Route `openai/gpt-6.2-sol#high` (run_id 10297), status pass, 19
+  cases, exit 0. Artifacts
+  `measure/runs/site_prose_20261206/adversarial-f99d56d.json` and
+  `adversarial-f99d56d.log`; the tests commit already holds them. The role gate
+  prints PASS and exits 0; the orchestrator ran it with the Phase 3d heading,
+  the baseline `f9aeefb` and `PROJECT_TESTS` set. Zero nonblocking findings.
+  Deviation: the adversarial role shares the `openai` family with Review A.
+  The overlap is recorded as a same-family overlap.
+- [x] 3c.5 UX browser review. Open the published pages at desktop and mobile
   widths. Check that each page shows one nav, one hero and one active nav
   link, and that the shorter prose leaves no empty box. The role writes
   `measure/runs/site_prose_20261206/ux-browser-review-<short head>.json`.
   Owner role: ux-browser-review.
+  Evidence: audited HEAD `f99d56d`; the published tree is unchanged at the
+  final HEAD `21ee7f0`. Route `openai/gpt-6.2-sol#high` (run_id 10298),
+  status pass, verdict "pass for the prose trim; no in-scope blockers".
+  Artifacts `measure/runs/site_prose_20261206/ux-browser-review-f99d56d.json`
+  and `ux-browser-review-f99d56d.log`. The role gate prints PASS and exits 0;
+  the orchestrator ran it with the Phase 3d heading and the baseline
+  `f9aeefb`.
+  The first result was fail with F1 (chart clipping at 390 px on
+  `results.html`) and F2 (no active Models link on `/models/hy3.html`). After
+  the scope check both blockers were withdrawn as PRE-EXISTING at `db3e6ac`:
+  the CSS, the JS and the chart markup are byte-identical, and both defects
+  sit outside the Governed files and FR-4. They stay as separate UX debt. The
+  screenshots were captured with the system Chrome headless by the orchestrator
+  under `/tmp/opencode/ux`, because the OpenChamber browser panel cannot drive
+  a page here. The base page was not captured.
+  Nonblocking: N2, N4 and N5. N2: the app code Evidence cell cuts the initial
+  view at mobile width; its table wrapper scrolls. N4: the Results chart clips
+  at 390 px. N5: Models has no active highlight at `/models/` or at a model
+  detail path. Deviation: UX ran on the `openai` family, which Review A and the
+  adversarial role share; no other route fitted the pick.
 - [ ] 3c.6 Phase acceptance for Phase 3b. Check the closed Phase 3b against the
   spec and the plan. Run the gate values of the test strategy one file at a
   time: the three owned test files, `PROJECT_LINT` and `PROJECT_CHECKS`. Run no
@@ -807,8 +870,16 @@ precedent.
   The role gate runs with
   `--phase "Phase 3: Review, acceptance and closeout"`. Owner role:
   phase-acceptance.
+- [ ] 3c.6d Phase acceptance for Phase 3d. Check the closed Phase 3d against
+  the spec and the plan. Run the same gate values one file at a time, plus the
+  adversarial test file. The role writes
+  `measure/runs/site_prose_20261206/phase-acceptance-p3d-<short head>.json`.
+  The role gate runs with
+  `--phase "Phase 3d: Close the Review A round 2 findings"`. Owner role:
+  phase-acceptance.
 - [ ] 3c.7 Final acceptance. Check the whole track at the final HEAD. It reads
-  the four passing phase-acceptance results of 3c.6, 3c.6a, 3c.6b and 3c.6c.
+  the five passing phase-acceptance results of 3c.6, 3c.6a, 3c.6b, 3c.6c and
+  3c.6d.
   Run the same gate values one file at a time. The orchestrator marks this task
   `[x]` before the final-acceptance gate runs, and task 3c.9 stays open. The
   role writes `measure/runs/site_prose_20261206/final-acceptance-<short head>.json`.
