@@ -3,6 +3,7 @@ a-beam-free-2026w46-r2
 a-beam-free-2026w46-r3
 a-claude-haiku-5-5-2026w43-r1
 a-deepseek-v4-1-flash-2026w43-r1
+a-doubao-seed-evolving-ark1128p-r1
 a-glm-5-3-flash-2026w46-r1
 a-glm-5-3-flash-2026w46-r2
 a-glm-5-3-flash-2026w46-r3
@@ -39,6 +40,7 @@ b-beam-free-2026w46-r1
 b-beam-free-2026w46-r2
 b-beam-free-2026w46-r3
 b-claude-haiku-5-5-2026w43-r1
+b-deepseek-v4-1-flash-2026w43-r1
 b-glm-5-3-flash-2026w46-r1
 b-glm-5-3-flash-2026w46-r2
 b-glm-5-3-flash-2026w46-r3

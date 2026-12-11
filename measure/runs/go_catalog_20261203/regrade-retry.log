@@ -1,0 +1,50 @@
+==== 2026-12-11T07:36:30+07:00 host precheck before 5.6 retry
+               total        used        free      shared  buff/cache   available
+Mem:           30991       10901       16440        1072        5170       20089
+Swap:          12287        6623        5664
+load1=1.85 load5=3.52 load15=2.97
+swap budget <=2000MB, waited 30 min: swap stayed ~6304-6673MB; proceeding
+[b-deepseek-v4-1-flash-2026w43-r1] regrade track=build model=opencode-go/deepseek-v4.1-flash arm=b revision=2 contract=none
+[b-deepseek-v4-1-flash-2026w43-r1] candidate dependencies are missing; restoring a private copy
+[b-deepseek-v4-1-flash-2026w43-r1] HOST NOT READY
+  load        1.86 on 12 cpu = 0.15/cpu   (budget <= 1.0)
+  available   19809MB                    (budget >= 2500MB)
+  swap used   6623MB                    (budget <= 2000MB)
+  top consumers:
+      RSS %CPU COMMAND
+    814144 3.6 opencode
+    531852 3.8 MainThread
+    431588 0.6 chrome
+    367636 1.4 chrome
+    334964 1.1 chrome
+[b-deepseek-v4-1-flash-2026w43-r1] host busy — proceeding under always-publish policy; timing-sensitive assertions are advisory
+[b-deepseek-v4-1-flash-2026w43-r1] grading on a contended host — timing assertions are advisory
+[b-deepseek-v4-1-flash-2026w43-r1] gate typecheck=true build=true
+[b-deepseek-v4-1-flash-2026w43-r1] TOTAL 97.7  gate=True  T0=100% T1=100% T2=100%
+[b-deepseek-v4-1-flash-2026w43-r1] doctor ran=True err=0 warn=2 penalty=3 | quality=0.90
+[b-deepseek-v4-1-flash-2026w43-r1] 621s on task | in 152058 out 50911 cacheR 4110976 cacheW 0 | $0.0657 | 71 turns
+[b-deepseek-v4-1-flash-2026w43-r1] SUSPECT: graded under load 1.86 on 12 cpu, 19809MB avail — timing-sensitive failures are advisory under the always-publish policy
+[b-deepseek-v4-1-flash-2026w43-r1] REGRADED total=97.7 valid=true adherence=1 
+retry_exit[b-deepseek-v4-1-flash-2026w43-r1]=0
+[a-doubao-seed-evolving-ark1128p-r1] regrade track=build model=volcengine-agent-plan/doubao-seed-evolving arm=a revision=2 contract=none
+[a-doubao-seed-evolving-ark1128p-r1] candidate dependencies are missing; restoring a private copy
+[a-doubao-seed-evolving-ark1128p-r1] HOST NOT READY
+  load        2.05 on 12 cpu = 0.17/cpu   (budget <= 1.0)
+  available   19736MB                    (budget >= 2500MB)
+  swap used   6617MB                    (budget <= 2000MB)
+  top consumers:
+      RSS %CPU COMMAND
+    796924 3.6 opencode
+    527240 3.8 MainThread
+    427760 0.6 chrome
+    354464 1.4 chrome
+    332828 1.1 chrome
+[a-doubao-seed-evolving-ark1128p-r1] host busy — proceeding under always-publish policy; timing-sensitive assertions are advisory
+[a-doubao-seed-evolving-ark1128p-r1] grading on a contended host — timing assertions are advisory
+[a-doubao-seed-evolving-ark1128p-r1] gate typecheck=true build=true
+[a-doubao-seed-evolving-ark1128p-r1] TOTAL 91.9  gate=True  T0=100% T1=98% T2=78%
+[a-doubao-seed-evolving-ark1128p-r1] doctor ran=True err=0 warn=2 penalty=3 | quality=0.90
+[a-doubao-seed-evolving-ark1128p-r1] 1123s on task | in 161413 out 43695 cacheR 3445120 cacheW 0 | $0.0000 | 81 turns
+[a-doubao-seed-evolving-ark1128p-r1] SUSPECT: graded under load 2.05 on 12 cpu, 19735MB avail — timing-sensitive failures are advisory under the always-publish policy
+[a-doubao-seed-evolving-ark1128p-r1] REGRADED total=91.9 valid=true adherence=1 
+retry_exit[a-doubao-seed-evolving-ark1128p-r1]=0
