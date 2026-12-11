@@ -26,10 +26,7 @@
   <header class="hero wrap">
     <p class="kicker">Tracks</p>
     <h1>Bug fix, test writing, change requests, and documentation</h1>
-    <p class="lede">Four track tables show latest weekly model scores</p>
-    <p class="section-lede">Tables show repair kill change documentation scores</p>
-    <p class="section-lede">Track legend shows axes percentages of maximum</p>
-    <p class="section-lede">Table totals use lower median weekly runs</p>
+    <p class="lede">Bug fix, test writing, change requests, and documentation: weekly scores</p>
   </header>
 
   <main class="wrap stack" id="main">
@@ -48,28 +45,28 @@
       {
         key: "bugfix",
         title: "Bug fix",
-        lede: "Bug fix table shows repair regression robustness scores",
+        lede: "Bug fix axes: repair, regression, robustness, adherence, quality",
         axes: ["repair", "regression", "robustness", "adherence", "quality"],
         evidence: (row) => Object.entries(row.class_rates || {}).map(([k, v]) => `${k} ${pct(v)}`).join(" · "),
       },
       {
         key: "tests",
         title: "Test writing",
-        lede: "Test writing table shows kill validity scores",
+        lede: "Test writing axes: kill, validity, adherence, quality",
         axes: ["kill", "validity", "adherence", "quality"],
         evidence: (row) => row.tests ? `${row.tests.valid}/${row.tests.total} valid tests` : "",
       },
       {
         key: "change",
         title: "Change request",
-        lede: "Change request table shows requested behavior scores",
+        lede: "Change request axes: change, regression, robustness, adherence, quality",
         axes: ["change", "regression", "robustness", "adherence", "quality"],
         evidence: (row) => Object.entries(row.request_rates || {}).map(([k, v]) => `${k} ${pct(v)}`).join(" · "),
       },
       {
         key: "docs-and-ops",
         title: "Documentation and operations",
-        lede: "Docs operations table shows documentation scores",
+        lede: "Documentation and operations axes: documentation, operations, adherence, quality",
         axes: ["documentation", "operations", "adherence", "quality"],
         evidence: (row) => row.churn_lines != null ? `${row.churn_lines} lines changed` : "",
       },

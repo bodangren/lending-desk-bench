@@ -33,7 +33,7 @@
 <section class="wrap" id="model-guide" aria-labelledby="model-guide-title">
   <div class="card">
     <h2 id="model-guide-title">For this kind of work, use this model</h2>
-    <p class="section-lede">Guide table shows picks and evidence</p>
+    <p class="section-lede">For this kind of work, use this model, with evidence</p>
     
     <div class="table-wrap" tabindex="0" role="region" aria-label="Model guide table"><table>
       <thead><tr>
@@ -63,21 +63,21 @@
 
     <section class="card">
       <h2>Cost vs score</h2>
-      <p class="section-lede mb-0">Scatter graph shows score and usage</p>
+      <p class="section-lede mb-0">Cost vs score plots score against usage</p>
       <div class="chart-box tall mt-1"><canvas id="scatter-cost-score"></canvas></div>
     </section>
 
     <section class="grid-2">
       <article class="card">
         <h2>What we test</h2>
-        <p class="muted" style="margin:0.5rem 0 0">Leaderboard table shows implementation scores</p>
+        <p class="muted" style="margin:0.5rem 0 0">What we test is real implementation work</p>
       </article>
     </section>
 
     <section class="card">
       <h2>Leaderboard snapshot</h2>
-      <p class="section-lede">Leaderboard table shows latest scores</p>
-      <p class="board-frozen muted" id="board-frozen-note">This board is frozen. The current task no longer separates the top models. A harder test on real code from our own repositories will replace it.</p>
+      <p class="section-lede">Leaderboard snapshot shows latest scores</p>
+      <p class="section-lede board-frozen" id="board-frozen-note">This board is frozen. The current task no longer separates the top models. A harder test on real code from our own repositories will replace it.</p>
       <div class="table-wrap">
         <table class="data" id="leaderboard">
           <thead>
@@ -92,7 +92,7 @@
           <tbody></tbody>
         </table>
       </div>
-      <p class="muted" style="margin:0.9rem 0 0">Provisional rows show fewer runs</p>
+      <p class="muted" style="margin:0.9rem 0 0">Leaderboard snapshot flags provisional models</p>
     </section>
 
     <section class="card" id="history-section" hidden></section>
@@ -191,7 +191,6 @@
               </tbody>
             </table>
           </div>
-          <p class="muted" style="margin:0.9rem 0 0">History table rows are not ranked</p>
         `;
         historySection.hidden = false;
       }

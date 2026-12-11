@@ -1,10 +1,9 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-12T01:05:42",
+  "generated_at": "2026-12-12T04:59:11",
   "executor": {
     "series": "opencode",
-    "name": "opencode",
-    "note": "Executor table shows versions"
+    "name": "opencode"
   },
   "tracks": {
     "bugfix": {
@@ -6831,7 +6830,7 @@
       "name": "pi"
     },
     "label": "History: Pi executor (not ranked)",
-    "note": "History table shows unranked rows",
+    "note": "History: Pi executor (not ranked) shows unranked results",
     "tracks": {
       "bugfix": {
         "weights": {

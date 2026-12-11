@@ -407,47 +407,47 @@ def ema(values: list[float], half_life: float = 2.0) -> float | None:
 DOMAINS = {
     "A": {
         "title": "Business rules",
-        "why": "Business rules table shows rates",
+        "why": "Business rules test pure domain logic",
     },
     "B": {
         "title": "UI composition",
-        "why": "UI composition table shows rates",
+        "why": "UI composition tests one reusable card",
     },
     "C": {
         "title": "Catalogue & data fetching",
-        "why": "Catalogue fetching table shows rates",
+        "why": "Catalogue & data fetching tests list pages",
     },
     "D": {
         "title": "Detail & history",
-        "why": "Detail history table shows rates",
+        "why": "Detail & history tests a dynamic route",
     },
     "E": {
         "title": "Interactive forms",
-        "why": "Interactive forms table shows rates",
+        "why": "Interactive forms test checkout and return flows",
     },
     "F": {
         "title": "Mutations & auth",
-        "why": "Mutations auth table shows rates",
+        "why": "Mutations & auth tests Server Actions",
     },
     "G": {
         "title": "HTTP API contract",
-        "why": "HTTP API table shows rates",
+        "why": "HTTP API contract tests REST handlers",
     },
     "H": {
         "title": "Resilience UX",
-        "why": "Resilience UX table shows rates",
+        "why": "Resilience UX tests loading and error boundaries",
     },
     "M": {
         "title": "Process closeout",
-        "why": "Process closeout table shows rates",
+        "why": "Process closeout checks the phased plan and metadata",
     },
     "P": {
         "title": "Adversarial probes",
-        "why": "Adversarial probes table shows rates",
+        "why": "Adversarial probes run hidden checks",
     },
     "ADV": {
         "title": "Advisory (unscored)",
-        "why": "Advisory table shows signals",
+        "why": "Advisory (unscored) checks React 19 form idioms",
     },
 }
 
@@ -970,7 +970,7 @@ def main() -> None:
         "executor": {"kind": EXECUTOR_PI, "name": EXECUTOR_PI},
         "versions": pi_versions,
         "label": "History: Pi executor (not ranked)",
-        "note": "History table shows unranked rows",
+        "note": "History: Pi executor (not ranked) shows unranked results",
         "models": history_models,
     }
 
@@ -979,12 +979,8 @@ def main() -> None:
         "generated_at": time.strftime("%Y-%m-%dT%H:%M:%S"),
         "benchmark": {
             "name": "Lending Desk Bench",
-            "tagline": "Table shows model scores",
+            "tagline": "Lending Desk Bench scores models",
             "purpose": "for real implementation work",
-            "arms": {
-                "a": "No Skills table shows scores",
-                "b": "Skills arm table shows scores",
-            },
             "scoring": {
                 "weights": {"completion": 0.55, "adversarial": 0.2, "adherence": 0.15, "quality": 0.1},
                 "saturated_weight": SATURATED_WEIGHT,
@@ -992,12 +988,10 @@ def main() -> None:
                 "tier_mode": "soft",
                 "scored_checks": len(SCORED),
                 "advisory_checks": len(ADVISORY),
-                "note": "Scoring table shows totals",
             },
             "executor": {
                 "series": RANKED_SERIES,
                 "name": RANKED_SERIES,
-                "note": "Executor table shows versions",
             },
             "skills_delta": paired_skills_delta(models),
         },
@@ -1039,7 +1033,6 @@ def main() -> None:
         "executor": {
             "series": RANKED_SERIES,
             "name": RANKED_SERIES,
-            "note": "Executor table shows versions",
         },
         "tracks": {
             track: {"weights": track_weights[track], "models": rows}
@@ -1048,7 +1041,7 @@ def main() -> None:
         "history": {
             "executor": {"kind": EXECUTOR_PI, "name": EXECUTOR_PI},
             "label": "History: Pi executor (not ranked)",
-            "note": "History table shows unranked rows",
+            "note": "History: Pi executor (not ranked) shows unranked results",
             "tracks": {
                 track: {"weights": track_weights[track], "models": rows}
                 for track, rows in track_history.items()

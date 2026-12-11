@@ -27,7 +27,7 @@
   <header class="hero wrap">
     <p class="kicker">Results</p>
     <h1>No Skills matrix</h1>
-    <p class="lede">Table shows scores costs</p>
+    <p class="lede">No Skills matrix: scores, costs and domain trust</p>
   </header>
 
   <main class="wrap stack" id="main">
@@ -63,7 +63,7 @@
             <div class="chart-box"><canvas id="chart-scores"></canvas></div>
             <div class="chart-box"><canvas id="chart-run-time"></canvas></div>
           </div>
-          <p class="board-frozen muted">${escapeHtml(BOARD_FROZEN_NOTE)}</p>
+          <p class="section-lede board-frozen">${escapeHtml(BOARD_FROZEN_NOTE)}</p>
           <div class="table-wrap mt-2">
             <table class="data" id="full-table">
               <thead>
@@ -84,14 +84,14 @@
               <tbody></tbody>
             </table>
           </div>
-          <p class="muted" style="margin:0.9rem 0 0">Provisional rows show fewer runs</p>
+          <p class="muted" style="margin:0.9rem 0 0">Score &amp; economics flags provisional models</p>
         </section>
 
         <section class="card" id="history-results" hidden></section>
 
         <section class="card">
           <h2>Domain heatmap</h2>
-          <p class="section-lede">Heatmap table shows domain rates</p>
+          <p class="section-lede">Domain heatmap shows the pass rate for each domain</p>
           <div class="table-wrap">
             <table class="matrix" id="heatmap"></table>
           </div>
@@ -100,7 +100,7 @@
 
         <section class="card" id="domain-trust">
           <h2>Domain trust</h2>
-          <p class="section-lede">Trust table shows verdicts by domain</p>
+          <p class="section-lede">Domain trust shows one verdict per model and domain</p>
           <p class="muted"><a href="./methodology.html#domain-trust">How the verdict rule works</a></p>
           <div class="table-wrap" tabindex="0" role="region" aria-label="Domain trust matrix"><table class="matrix" id="trust-table"></table></div>
           <p class="scroll-hint">Scroll sideways for more →</p>
@@ -159,7 +159,6 @@
               </tbody>
             </table>
           </div>
-          <p class="muted" style="margin:0.9rem 0 0">History table rows are not ranked</p>
         `;
         historySection.hidden = false;
       }
@@ -287,23 +286,23 @@
             const parts = [`${d} ${escapeHtml(trustWord[cell.verdict] || cell.verdict)}`];
             if (failed) parts.push(failed);
             if (gaps) parts.push(gaps);
-            modes.push(`<p><strong>${escapeHtml(m.name)}</strong> — ${parts.join(" · ")}</p>`);
+            modes.push(`<li><strong>${escapeHtml(m.name)}</strong> — ${parts.join(" · ")}</li>`);
           }
         }
         document.getElementById("trust-failures").innerHTML = `
           <h3>Failure modes</h3>
-          <div class="muted">${modes.join("") || "<p>No failure modes in table.</p>"}</div>
+          <ul class="muted" style="padding-left:1.15rem">${modes.join("")}</ul>
         `;
       }
 
       const note = document.getElementById("arm-b-note");
       const delta = data.benchmark.skills_delta;
       const deltaLine = delta
-        ? `<p class="muted">Skills delta table: ${delta.mean.toFixed(1)} mean, ${delta.median.toFixed(1)} median, ${delta.n} models</p>`
-        : `<p class="muted">No paired scores in table yet</p>`;
+        ? `<p class="muted">Skills runs delta: ${delta.mean.toFixed(1)} mean, ${delta.median.toFixed(1)} median, ${delta.n} models</p>`
+        : `<p class="muted">Skills runs show no paired scores</p>`;
       note.innerHTML = `
         <h2>Skills runs</h2>
-        <p class="section-lede">Skills table shows paired scores</p>
+        <p class="section-lede">Skills runs list each model's Skills score</p>
         ${deltaLine}
         <div class="muted">
           ${models.filter((m) => m.skills).map((m) => `

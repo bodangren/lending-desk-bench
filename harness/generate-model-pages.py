@@ -125,7 +125,7 @@ TEMPLATE = """<!DOCTYPE html>
       document.getElementById("kicker").textContent = m ? "Model · No Skills" : "Model · History (not ranked)";
       document.getElementById("summary").textContent = m
         ? m.summary
-        : "No OpenCode run yet; history table below";
+        : "See History: Pi executor (not ranked) below";
 
       if (m) {{
         document.getElementById("chips").innerHTML = `
@@ -149,7 +149,6 @@ TEMPLATE = """<!DOCTYPE html>
         main.innerHTML = `
           <section class="card">
             <h2>No ranked OpenCode result</h2>
-            <p class="section-lede">No ranked table rows exist yet</p>
           </section>
           ${{historyBlock()}}
         `;
