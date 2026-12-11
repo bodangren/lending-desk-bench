@@ -443,7 +443,7 @@ Notes from the record role:
   - The independent count at HEAD is 541 words against the budget of 575.
   - Plan tasks 3.2 to 3.7 no longer exist. Phase 3b and Phase 3c hold their
     work, so the checker counts no ghost task.
-- [ ] 3b.2 Red round 2: Close F3, F4, F5, F6, F7 and F8 of
+- [x] 3b.2 `72fee5e` Red round 2: Close F3, F4, F5, F6, F7 and F8 of
   Review A round 1 in `harness/site-tests/prose-budget.test.ts` and
   `harness/site-tests/fixtures/prose-budget.json`. Owner role: mid-red.
   This is ordinary failing Red. The mid-red gate expects a failing exit. The
@@ -502,6 +502,31 @@ Notes from the record role:
   The muted lines and the rendered domain prose of the track are shape-checked.
   The note rule reads neither the board frozen note nor the whole
   failure-mode block, as FR-2 and A2 hold.
+  Evidence (Red round 2, HEAD 45a6ec6):
+  - `TMPDIR=/tmp/pg-green heavy-run.sh -c "cd harness && set -o pipefail && BENCH_META=1 npx vitest run site-tests/prose-budget.test.ts --maxWorkers=1"` exits 1.
+    Log: `measure/runs/site_prose_20261206/red-45a6ec6.log`.
+    Labeled summary: `Test Files  1 failed (1)`, `Tests  4 failed | 20 passed (24)`.
+    Failing cases: `prose shape (FR-2) > names an element that its own page
+    shows in every bullet note`; `prose shape (FR-2) > shape-checks every muted
+    line against the labels of its own page`; `prose shape (FR-2) > keeps every
+    hero lede at 4 to 10 words and names an element of its page`; `prose shape
+    (FR-2) > checks every shared note on every recorded page and condition`.
+  - The note case fails on `docs/methodology.html:29,35,40,55,60,65,71,101`
+    and the rule line at `:73`; the tracks legend note and the two other tracks
+    notes; the `docs/models/index.html` history-line note; `docs/results.html:306`
+    and the five other muted lines; the index guide note; and the note
+    "No ranked table rows exist yet" on all 26 model pages.
+  - The hero lede case fails on the index data lede, the four static-page
+    ledes and the lede "No OpenCode run yet; history table below" on all 26
+    model pages.
+  - Counter: baseline 5756 at `db3e6ac` (static 5390 + data 366); current 541
+    at HEAD (static 446 + data 95); budget `floor(5756 / 10)` = 575. The data
+    value is the benchmark prose 90 plus `tracks.json` `history.note` 5.
+  - The fixture holds 31 page entries (5 static + 26 model), 164 declared note
+    entries, 12 shared-note records and the fixed worked example. The example
+    holds a `p.section-lede`, a `p.muted`, an `li`, a `p.board-frozen` and a
+    child of `id="trust-failures"`; the case proves both exclusions.
+  - The fixture label-ownership case and the 20 other cases pass at this HEAD.
 - [ ] 3b.3 Green: Close F1 and F2 of Review A round 1 in the published pages
   and in the generators. Owner role: jr-green.
   Green may edit only these files:
