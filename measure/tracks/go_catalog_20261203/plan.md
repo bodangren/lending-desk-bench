@@ -1113,7 +1113,7 @@ Decision (2026-12-11, orchestrator): the accepted selector contract of the
   (0 bytes). Cleanup restored the three dirty `docs/` files to HEAD; the tree
   is clean apart from this plan and the preserved untracked paths. Evidence
   commit `e3d6563`.
-- [x] 6.3 Final acceptance rerun after 4b.6 (the earlier result
+- [x] 6.3 `b4a3112` Final acceptance rerun after 4b.6 (the earlier result
   final-acceptance-ff8fae3.json is blocked for the missing Phase 4
   acceptance). Owner role: final-acceptance.
 
