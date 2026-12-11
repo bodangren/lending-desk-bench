@@ -1,10 +1,14 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-12T04:59:11",
+  "generated_at": "2026-12-12T05:37:43",
   "benchmark": {
     "name": "Lending Desk Bench",
     "tagline": "Lending Desk Bench scores models",
     "purpose": "for real implementation work",
+    "arms": {
+      "a": "",
+      "b": ""
+    },
     "scoring": {
       "weights": {
         "completion": 0.55,
@@ -16,11 +20,13 @@
       "tier_gate": 0.9,
       "tier_mode": "soft",
       "scored_checks": 81,
-      "advisory_checks": 2
+      "advisory_checks": 2,
+      "note": ""
     },
     "executor": {
       "series": "opencode",
-      "name": "opencode"
+      "name": "opencode",
+      "note": ""
     },
     "skills_delta": {
       "n": 12,

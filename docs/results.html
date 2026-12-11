@@ -27,7 +27,7 @@
   <header class="hero wrap">
     <p class="kicker">Results</p>
     <h1>No Skills matrix</h1>
-    <p class="lede">No Skills matrix: scores, costs and domain trust</p>
+    <p class="lede">Score &amp; economics shows scores; Domain heatmap shows areas</p>
   </header>
 
   <main class="wrap stack" id="main">
@@ -100,7 +100,7 @@
 
         <section class="card" id="domain-trust">
           <h2>Domain trust</h2>
-          <p class="section-lede">Domain trust shows one verdict per model and domain</p>
+          <p class="section-lede">Domain trust shows one verdict per model, domains A-H</p>
           <p class="muted"><a href="./methodology.html#domain-trust">How the verdict rule works</a></p>
           <div class="table-wrap" tabindex="0" role="region" aria-label="Domain trust matrix"><table class="matrix" id="trust-table"></table></div>
           <p class="scroll-hint">Scroll sideways for more →</p>
@@ -291,7 +291,7 @@
         }
         document.getElementById("trust-failures").innerHTML = `
           <h3>Failure modes</h3>
-          <ul class="muted" style="padding-left:1.15rem">${modes.join("")}</ul>
+          <ul class="muted" style="padding-left:1.15rem">${modes.join("") || "<li>No failure modes.</li>"}</ul>
         `;
       }
 

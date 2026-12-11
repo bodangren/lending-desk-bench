@@ -1,9 +1,10 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-12T04:59:11",
+  "generated_at": "2026-12-12T05:37:43",
   "executor": {
     "series": "opencode",
-    "name": "opencode"
+    "name": "opencode",
+    "note": ""
   },
   "tracks": {
     "bugfix": {

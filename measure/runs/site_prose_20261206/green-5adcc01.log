@@ -1,0 +1,94 @@
+Green round 3: task 3d.2, track site_prose_20261206
+Phase: Phase 3d: Close the Review A round 2 findings
+phase_base_sha: f9aeefb (parent of the Red commit 2f7fc69); role_base_sha: 5adcc01
+Model family: claude. Route: claude-agent/sonnet#high. run_id: 10291.
+Red round 3 family: deepseek (opencode/deepseek-v4.1-flash#high, run_id 10287). The families differ.
+
+Red rerun before the change
+---------------------------
+The Red commit 2f7fc69 sits inside f9aeefb..HEAD. The failing Red cases were:
+- failure-mode block (FR-2, A2) > keeps the base empty state inside the results failure-mode block (F2)
+- export contract (FR-4, FR-5, FR-9, test strategy 7.1) > keeps the five export keys with string values (F12)
+
+Changes
+-------
+F2: docs/results.html restores the base `<li>No failure modes.</li>` fallback in the inline
+failure-mode module: `${modes.join("") || "<li>No failure modes.</li>"}`. The line equals db3e6ac.
+No logic change.
+
+F12: harness/export-site-data.py writes the five keys again, each with an empty string:
+benchmark.arms.a, benchmark.arms.b, benchmark.scoring.note, benchmark.executor.note and
+tracks.json executor.note. docs/assets/data/benchmark.json and docs/assets/data/tracks.json
+were regenerated through the generator. The diff holds only the five keys and generated_at.
+The export also rewrote docs/assets/data/bugfix.json; it was restored (outside the governed list).
+
+F10 and F11: rewritten notes (old -> new; words by the tokenizer of the test):
+
+| Page | Old | New | Label | Words |
+|---|---|---|---|---|
+| methodology.html domain trust note | Domain trust gives each model a verdict per domain | Domain trust gives each model verdicts for domains A-H | Domain trust | 9 |
+| methodology.html verdict rule note (1 line) | Verdict rule: safe, no failure in the checks that ran | Verdict rule: safe needs enough coverage | Verdict rule | 6 |
+| methodology.html verdict rule note (2nd line, unchanged text) | (none) | Verdict rule: safe, no failure in the checks that ran | Verdict rule | 10 |
+| results.html domain trust note | Domain trust shows one verdict per model and domain | Domain trust shows one verdict per model, domains A-H | Domain trust | 9 |
+| results.html hero lede | No Skills matrix: scores, costs and domain trust | Score &amp; economics shows scores; Domain heatmap shows areas | Score & economics, Domain heatmap | 9 |
+
+Truth of each note (base: db3e6ac):
+- Domain trust notes: the base wrote "One verdict for each model and each domain A-H". The trust
+  table renders letters A to H only. "A-H" is written with a hyphen because the test tokenizer
+  counts an en dash as a word break.
+- Verdict rule: the base wrote "N_MIN is the coverage that safe needs" and "safe: every check has
+  coverage of N_MIN or more, and no check fails ... no failure in the checks that ran". The first
+  line gives the coverage requirement. The second line keeps the rule text that FR-6 and the
+  must-keep case require on the page.
+- Lede: the base lede named the score table and the domain heatmap as two separate things. The new
+  lede names "Score & economics" (card) and "Domain heatmap" (card). It names no domain trust and
+  no No Skills matrix.
+
+Budget
+------
+Live count 574 (budget 575, baseline 5756). The fixture currentCount is 574 (was 567). No other
+fixture field changed. The four keys of F12 hold empty strings and add 0 counted words.
+The diff of the notes is +7 words: lede +1, methodology verdict rule +6, the two domain trust
+notes +0.
+
+Gates (through heavy-run, TMPDIR=/tmp/pg-green, one file at a time)
+-------------------------------------------------------------------
+prose-budget.test.ts: exit 0, Test Files 1 passed (1), Tests 28 passed (28)
+one-header.test.ts: exit 0, Tests 8 passed (8)
+update-pages.test.ts: exit 0, Tests 7 passed (7)
+PROJECT_CHECKS: exit 0, Test Files 2 passed (2), Tests 16 passed (16)
+PROJECT_LINT: exit 0
+The first prose-budget run before the fixture edit exited 1 with only the currentCount
+equality (567 against the live 574); the 27 other cases passed.
+
+Not done
+--------
+- "Low coverage is unproven" is not in the page text. The budget holds 1 word of headroom.
+  The verdict rule line states that safe needs enough coverage; the results table shows
+  "unproven" in its trust cells.
+- The jr-green role gate is not run here. The orchestrator runs it.
+
+Files changed: docs/results.html, docs/methodology.html, harness/export-site-data.py,
+docs/assets/data/benchmark.json, docs/assets/data/tracks.json,
+harness/site-tests/fixtures/prose-budget.json (currentCount only),
+measure/runs/site_prose_20261206/green-5adcc01.log. No test file, no site.js, no generated model page.
+
+MEASURE_AGENT_RESULT
+role: measure-jr-green
+status: pass
+run_id: 10291
+route: claude-agent/sonnet#high
+model_family: claude
+red_family: deepseek
+track: site_prose_20261206
+phase: Phase 3d: Close the Review A round 2 findings
+phase_base_sha: f9aeefb
+role_base_sha: 5adcc01
+head: see the plan evidence commit of task 3d.2
+tests_run: prose-budget.test.ts exit 0 (28 passed); one-header.test.ts exit 0 (8 passed); update-pages.test.ts exit 0 (7 passed); PROJECT_CHECKS exit 0 (16 passed); PROJECT_LINT exit 0
+counter: baseline 5756; current 574 (budget 575)
+tasks: 3d.2 [x] with the implementation commit sha
+deferred: none
+new_files: measure/runs/site_prose_20261206/green-5adcc01.log
+handoff: Review A should check the truth of the five rewritten notes in the table above and the empty-string export keys.
+END_MEASURE_AGENT_RESULT

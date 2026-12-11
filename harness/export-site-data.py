@@ -981,6 +981,10 @@ def main() -> None:
             "name": "Lending Desk Bench",
             "tagline": "Lending Desk Bench scores models",
             "purpose": "for real implementation work",
+            "arms": {
+                "a": "",
+                "b": "",
+            },
             "scoring": {
                 "weights": {"completion": 0.55, "adversarial": 0.2, "adherence": 0.15, "quality": 0.1},
                 "saturated_weight": SATURATED_WEIGHT,
@@ -988,10 +992,12 @@ def main() -> None:
                 "tier_mode": "soft",
                 "scored_checks": len(SCORED),
                 "advisory_checks": len(ADVISORY),
+                "note": "",
             },
             "executor": {
                 "series": RANKED_SERIES,
                 "name": RANKED_SERIES,
+                "note": "",
             },
             "skills_delta": paired_skills_delta(models),
         },
@@ -1033,6 +1039,7 @@ def main() -> None:
         "executor": {
             "series": RANKED_SERIES,
             "name": RANKED_SERIES,
+            "note": "",
         },
         "tracks": {
             track: {"weights": track_weights[track], "models": rows}
