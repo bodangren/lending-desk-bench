@@ -90,9 +90,15 @@ result is exit 0 with `new_red` 0.
   fixture that holds no `producer_routes` table.
   Write no production code in this task. Run no model and no network call in
   each case. Owner role: mid-red.
-- [~] 1.2 Red gate: Run the role gate for `mid-red`. The new cases must fail
+- [x] 1.2 Red gate: Run the role gate for `mid-red`. The new cases must fail
   for the right reason on the current code. The Red log names each failing
-  case. Owner role: mid-red.
+  case. Commit `b3b55b4`. Owner role: mid-red.
+  Evidence:
+  - Command: `python3 /home/daniebo/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --repo /home/daniebo/Desktop/lending-desk-bench --role mid-red --track real_work_rows_20261211 --phase "Phase 1: Fix the real-work rows" --baseline 5720b881d5089c3e8103fa922951008d236b2957 --log-file /home/daniebo/Desktop/lending-desk-bench/measure/runs/real_work_rows_20261211/red-p1-5720b88.log`
+  - Output: `PASS: mid-red gate passed`. Exit code 0.
+  - The gate ran the RED_TEST_COMMAND with the three new files. The command exits 1 with 25 checks, 21 red, and 4 green.
+  - The Red log names each failing case: `measure/runs/real_work_rows_20261211/red-p1-5720b88.log`.
+  - The log ends with the `MEASURE_AGENT_RESULT` block and the handoff for Green.
 - [ ] 1.3 Green: Change the three product files in the smallest way that
   passes the Red cases. Owner role: jr-green.
   In `harness/model-guide/real-work.ts`, add the tables `producer_routes` and
