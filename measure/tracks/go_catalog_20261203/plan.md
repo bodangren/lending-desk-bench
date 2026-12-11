@@ -644,7 +644,12 @@ testing on the integrated HEAD. F5 waits for the owner.
   prints `INFO: no heavy-run wrapper found; running gate commands directly`,
   then `PASS: mid-red gate passed`, and exits 0. The gate ran the
   `RED_TEST_COMMAND` of the selector file, which exits 1 at HEAD. The gate
-  read the `MEASURE_AGENT_RESULT` block of the log. Log:
+  read the `MEASURE_AGENT_RESULT` block of the log. The gate passed on two
+  runs: one before the final result block and one after it. A third run after
+  this task reached `[x]` prints
+  `FAIL: expected at least one current phase task marked [~]`, because the
+  gate needs a `[~]` task of the phase while the role runs. The other checks
+  of that run passed. Log:
   `measure/runs/go_catalog_20261203/red-p4b-3e6754c.log`.
 - [ ] 4b.3 Green: Restore the public price eligibility check in
   `harness/daily-pick.ts`. Keep the later bench_evidence behavior. The
