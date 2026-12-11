@@ -56,8 +56,25 @@ result is exit 0 with `new_red` 0.
 
 ## Phase 1: Fix the real-work rows
 
-- [ ] 1.1 Red: Write the tests of FR-2, FR-3, FR-4, and FR-5. Owner role:
-  mid-red.
+- [x] 1.1 Red: Write the tests of FR-2, FR-3, FR-4, and FR-5. Commit `a56c744`.
+  Owner role: mid-red.
+  Evidence:
+  - Commit `a56c744` holds the three test files, the fixture folder, and the
+    Red log. It holds no production code.
+  - `harness/model-guide-tests/real-work-routes.test.ts` — FR-2 and FR-1.
+  - `harness/schedule-tests/ingest-known.test.ts` — FR-3.
+  - `harness/tests/meta/evidence-real-work-routes.test.ts` — FR-4 and FR-5.
+  - Fixture folder: `harness/model-guide-tests/fixtures/real-work-routes/`.
+  - Red log: `measure/runs/real_work_rows_20261211/red-p1-5720b88.log`.
+  - Run 1: `BENCH_META=1 npx vitest run model-guide-tests/real-work-routes.test.ts --maxWorkers=1` → exit 1. Nine cases red, two green.
+  - Run 2: `BENCH_META=1 npx vitest run schedule-tests/ingest-known.test.ts --maxWorkers=1` → exit 1. Two cases red, one green.
+  - Run 3: `BENCH_META=1 npx vitest run tests/meta/evidence-real-work-routes.test.ts --maxWorkers=1` → exit 1. Ten cases red, one green.
+  - Every run went through `heavy-run.sh` with `TMPDIR=/tmp/pg-green`.
+  - Each red case fails on the missing behaviour of its requirement.
+  - The four green cases are the legacy guards. They pass at HEAD by design.
+  - `npx tsc --noEmit --strict --target es2022 --module esnext --moduleResolution bundler --skipLibCheck --types node` on the three files → exit 0.
+  - Deviation: this task named `harness/schedule-tests/ingest.test.ts`. The committed test files are immutable, so the FR-3 cases live in the new file `harness/schedule-tests/ingest-known.test.ts`.
+  - Note for Green: `harness/schedule-tests/ingest.test.ts` compares the producer key sets with `harness/model-guide/data/ra-outcomes-2026-11-17.json`. That reference file needs a `known` key when the producer rows grow one.
   Add `harness/model-guide-tests/real-work-routes.test.ts` for FR-2. It reads
   `harness/model-guide/real-work.ts`. Cover one row per route and role type,
   the effort of the variant, the `default` and `unrecorded` efforts, the
@@ -73,7 +90,7 @@ result is exit 0 with `new_red` 0.
   fixture that holds no `producer_routes` table.
   Write no production code in this task. Run no model and no network call in
   each case. Owner role: mid-red.
-- [ ] 1.2 Red gate: Run the role gate for `mid-red`. The new cases must fail
+- [~] 1.2 Red gate: Run the role gate for `mid-red`. The new cases must fail
   for the right reason on the current code. The Red log names each failing
   case. Owner role: mid-red.
 - [ ] 1.3 Green: Change the three product files in the smallest way that
