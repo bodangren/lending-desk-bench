@@ -2,6 +2,9 @@
 
 ## Tracks in progress
 
+- [~] **Track: Real-work evidence rows: one route at one effort, true counts**
+  *Link: [real_work_rows_20261211](./tracks/real_work_rows_20261211/)*
+
 - [~] **Track: Refresh the OpenCode Go catalog from the public models endpoint**
   *Link: [go_catalog_20261203](./tracks/go_catalog_20261203/)*
 
@@ -9,6 +12,7 @@
 
 | ID | Title | Type | Status | Created |
 |---|---|---|---|---|
+| real_work_rows_20261211 | Real-work evidence rows: one route at one effort, true counts | Bug | in progress | 2026-12-11 |
 | go_catalog_20261203 | Refresh the OpenCode Go catalog from the public models endpoint | Chore | in progress | 2026-12-03 |
 | duel_ratings_20261207 | Duel ratings for the evidence file (part C) | Chore | planned, starts after the Go reset 2026-12-18 | 2026-12-07 |
 | site_prose_20261206 | Cut the site prose to short bullet notes | Chore | waits, not done (PM 2026-12-07) | 2026-12-06 |

@@ -1,0 +1,111 @@
+# Implementation plan — real_work_rows_20261211
+
+Fix the real-work evidence rows. One row is one route at one effort and one
+role type. Each row holds true counts. Spec: `spec.md`. Base commit:
+`ec782e9`.
+
+PM decision 2026-12-11 14:52: light lane. The fix ships first. No review round
+runs before the ship. Review A runs after the ship. The track has no final
+acceptance.
+
+The track shares the checkout with `go_catalog_20261203`. The file
+`measure/tracks/go_catalog_20261203/plan.md` is not the work of this track.
+The untracked paths `.opencode/`, `harness/harness/`, and `harness/wt.txt` are
+not the work of this track. Leave them alone.
+
+## Marker use
+
+- `[ ]` marks a task that is open and not started.
+- `[~]` marks the task that is open now.
+- `[x]` marks a task that is done. Its line carries a commit SHA.
+
+## Commit messages
+
+- `measure(real_work_rows):` for the plan edits and the registry edits.
+- `test(real_work_rows):` for the Red test commits.
+- `fix(real_work_rows):` for the Green and the review fixes.
+- `docs(real_work_rows):` for the published file.
+
+## Test commands
+
+Run every test command through
+`/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh`. Set
+`TMPDIR=/tmp/pg-green` and `set -o pipefail` for each command.
+
+Run one test file at a time. Exit code 75 means the load guard held the run.
+Stop and retry the same command later.
+
+Inner-loop command form:
+
+```bash
+TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && BENCH_META=1 npx vitest run <file> --maxWorkers=1"
+```
+
+Gate commands:
+
+```bash
+TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && npm run test:meta:logic"
+TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && BENCH_TRACK=change npm run test:meta:logic"
+```
+
+The two gate commands run the G-META-1 and G-META-2 forms of
+`measure/archive/bench_evidence_20261207/test-strategy.md` section 3.4. They
+compare the labeled result with the baseline file
+`measure/runs/bench_evidence_20261207/base-known-red-meta.json`. The expected
+result is exit 0 with `new_red` 0.
+
+## Phase 1: Fix the real-work rows
+
+- [ ] 1.1 Red: Write the tests of FR-2, FR-3, FR-4, and FR-5. Owner role:
+  mid-red.
+  Add `harness/model-guide-tests/real-work-routes.test.ts` for FR-2. It reads
+  `harness/model-guide/real-work.ts`. Cover one row per route and role type,
+  the effort of the variant, the `default` and `unrecorded` efforts, the
+  role-type mapping, the sums over the source rows, and the unchanged
+  `producer`, `checker`, `top`, and `by_role` tables.
+  Add the ingest cases of FR-3 to `harness/schedule-tests/ingest.test.ts`.
+  They check that `known` counts the tasks with a verdict or an acceptance,
+  that `accepted <= known <= tasks`, that `allowed_fields()` accepts `known`,
+  and that an old producer row without `known` gives null.
+  Add `harness/tests/meta/evidence-real-work-routes.test.ts` for FR-4 and
+  FR-5. It runs `harness/export-evidence.py` on fixtures. Cover the three
+  cases, the counted rules, the reason strings, and the legacy path with a
+  fixture that holds no `producer_routes` table.
+  Write no production code in this task. Run no model and no network call in
+  each case. Owner role: mid-red.
+- [ ] 1.2 Red gate: Run the role gate for `mid-red`. The new cases must fail
+  for the right reason on the current code. The Red log names each failing
+  case. Owner role: mid-red.
+- [ ] 1.3 Green: Change the three product files in the smallest way that
+  passes the Red cases. Owner role: jr-green.
+  In `harness/model-guide/real-work.ts`, add the tables `producer_routes` and
+  `checker_routes`. Keep the existing tables unchanged. Do not change the
+  output of page B.
+  In `harness/model-guide/ingest.py`, add the field `known` to each producer
+  row. Accept the key in `allowed_fields()`. Compute the value from the
+  `tasks` list of `assemble()`.
+  In `harness/export-evidence.py`, read the new tables when the real-work
+  document holds them. Take `known` from the source field. Keep today's
+  behavior for a document with no `producer_routes` table.
+  Owner role: jr-green.
+- [ ] 1.4 Green gate: Run the new test files one at a time. Run the existing
+  `tests/meta/evidence-file.test.ts`, `tests/meta/standing-routine.test.ts`,
+  `tests/meta/watch-catalog.test.ts`, and `model-guide-tests/real-work.test.ts`.
+  Run G-META-1 and G-META-2 through `heavy-run.sh`. Compare the labeled
+  result with the baseline reds of test-strategy.md section 3. The expected
+  result is `new_red` 0. Owner role: jr-green.
+- [ ] 1.5 Publish: Run the daily job once by hand through `heavy-run.sh`
+  before 20:00 ICT. Use the command of
+  `measure/archive/bench_evidence_20261207/plan.md` task 2.8. Check the
+  published `docs/assets/data/evidence.json`. Check rows 58, 59, and 62 and
+  the new rows. Run `scripts/jobs/cost-order show green` in
+  `/home/daniebo/Desktop/advantage-pr` and record its output. Owner role:
+  orchestrator.
+
+## Phase 2: After shipping
+
+- [ ] 2.1 Review A for the fix. Check the row identity, the effort mapping,
+  the count units, the counted rules, the legacy path, and the published rows.
+  Owner role: review-a.
+- [ ] 2.2 Closeout. The track is a light lane. No final acceptance runs.
+  Archive the track and update the registry. Owner role: orchestrator.

@@ -1,0 +1,26 @@
+{
+  "id": "real_work_rows_20261211",
+  "title": "Real-work evidence rows: one route at one effort, true counts",
+  "description": "Real-work evidence rows: one route at one effort, true counts",
+  "type": "Bug",
+  "status": "in progress",
+  "created": "2026-12-11",
+  "author_model": "minimax-cn-coding-plan/MiniMax-M3.1-Flash",
+  "lane": "light",
+  "source": {
+    "method": "Split each real-work evidence row into one route at one effort and one role type. Count known tasks with a gate verdict, not gate runs. Keep the legacy exporter path for a document with no route table.",
+    "evidence": "docs/assets/data/evidence.json rows 58 (sonnet), 59 (gpt-6-luna) and 62 (deepseek-flash): role_type build, area real_work, counted false with the reason 'routes of mixed effort', effort unrecorded. The counters break accepted <= known <= tasks (sonnet 74/146/17, gpt-6-luna 32/87/13, deepseek-flash 31/95/9). Cause 1: harness/model-guide/real-work.ts merges the producer rows of a model over all routes and all producer roles into one entry keyed by the model without the variant. Cause 2: harness/export-evidence.py takes known = pass + fail, which counts gate runs, while tasks and accepted count tasks. PM decision 2026-12-11 14:52: light lane, ship first, Review A after the ship.",
+    "dependencies": [],
+    "related_tracks": [
+      "bench_evidence_20261207",
+      "go_catalog_20261203"
+    ],
+    "scope": [
+      "Route tables producer_routes and checker_routes in harness/model-guide/real-work.ts",
+      "Field known of the producer rows in harness/model-guide/ingest.py",
+      "Real-work row builder real_work_rows in harness/export-evidence.py",
+      "Red tests: harness/model-guide-tests/real-work-routes.test.ts, harness/schedule-tests/ingest.test.ts, harness/tests/meta/evidence-real-work-routes.test.ts",
+      "One published file docs/assets/data/evidence.json"
+    ]
+  }
+}
