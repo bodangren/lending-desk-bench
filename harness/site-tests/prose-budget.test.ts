@@ -1,11 +1,12 @@
 /**
  * Prose budget, prose shape and removal tests (site_prose_20261206).
  *
- * Phase 3b Red round 2. The fixture
+ * Phase 3d Red round 3. The fixture
  * harness/site-tests/fixtures/prose-budget.json holds the one counted-prose
  * rule, the baseline and current counts, the per-page element list with the
  * visible label of each element, the declared note entries, the shared-note
- * records and the worked example. No test holds a second rule.
+ * records, the worked example and the card label example. No test holds a
+ * second rule.
  */
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { join, resolve } from "node:path";
@@ -28,7 +29,13 @@ const NOTE_WORDS = "Baseline relationship count:";
 const FROZEN_NOTE =
   "This board is frozen. The current task no longer separates the top models. A harder test on real code from our own repositories will replace it.";
 
-type ElementEntry = { kind: string; label: string; owner: string; value?: string };
+type ElementEntry = {
+  kind: string;
+  label: string;
+  owner: string;
+  value?: string;
+  cardKey?: string;
+};
 type SharedNote = {
   id: string;
   file: string;
@@ -226,15 +233,41 @@ function kindsIn(text: string): Set<string> {
 const NOTE_CLASSES = ["section-lede", "muted"];
 
 /**
- * Collect the literal notes of one page. The note markup is p.section-lede,
- * p.muted and li. It skips the board-frozen note, every child of
- * id="trust-failures", link-only notes and template expressions.
+ * Remove the whole failure-mode block: the literal element with
+ * id="trust-failures" and the inline module statement that fills it. The
+ * statement holds the base empty-state template string
+ * `<li>No failure modes.</li>`, which is no note.
  */
-function collectNotes(html: string): CollectedNote[] {
+function excludeFailureModeBlocks(html: string): string {
   let body = html.replace(
     /<([a-z0-9]+)\b[^>]*\bid="trust-failures"[^>]*>[\s\S]*?<\/\1>/gi,
     " ",
   );
+  body = body.replace(
+    /document\.getElementById\(\s*["']trust-failures["']\s*\)\s*\.innerHTML\s*=\s*`[\s\S]*?`\s*;/g,
+    " ",
+  );
+  return body;
+}
+
+/** The literal failure-mode block plus the statement that fills it. */
+function failureModeBlockHtml(html: string): string {
+  const element =
+    html.match(/<([a-z0-9]+)\b[^>]*\bid="trust-failures"[^>]*>[\s\S]*?<\/\1>/i)?.[0] ?? "";
+  const assignment =
+    html.match(
+      /document\.getElementById\(\s*["']trust-failures["']\s*\)\s*\.innerHTML\s*=\s*`[\s\S]*?`\s*;/,
+    )?.[0] ?? "";
+  return `${element}\n${assignment}`;
+}
+
+/**
+ * Collect the literal notes of one page. The note markup is p.section-lede,
+ * p.muted and li. It skips the board-frozen note, the whole failure-mode block,
+ * link-only notes and template expressions.
+ */
+function collectNotes(html: string): CollectedNote[] {
+  const body = excludeFailureModeBlocks(html);
   const out: CollectedNote[] = [];
   const re = /<(p|li)\b([^>]*)>([\s\S]*?)<\/\1>/gi;
   let match: RegExpExecArray | null;
@@ -287,10 +320,61 @@ function noteFailures(): string[] {
 
 // ------------------------------------------------------------ ownership ----
 
-function ownershipFailure(pagePath: string, element: ElementEntry): string | null {
-  const page = normalizeMarkup(readPage(pagePath));
+/** The heading text of each `section.card` block, in page order. */
+function cardHeadings(html: string): string[] {
+  const out: string[] = [];
+  const re = /<section\b[^>]*\bclass="[^"]*\bcard\b[^"]*"[^>]*>([\s\S]*?)<\/section>/gi;
+  let match: RegExpExecArray | null;
+  while ((match = re.exec(html)) !== null) {
+    const heading = match[1].match(/<h[1-6]\b[^>]*>([\s\S]*?)<\/h[1-6]>/i);
+    if (heading) out.push(decodeText(heading[1]));
+  }
+  return out;
+}
+
+/** True when the label occurs in a card's own heading element, never in any
+ * other visible text of the card. */
+function cardHeadingHoldsLabel(html: string, label: string): boolean {
+  return cardHeadings(html).some((heading) => labelOccurs(heading, label));
+}
+
+/** The `title` of the track whose card `key` is `key`, or null. */
+function trackCardTitle(html: string, key: string): string | null {
+  const re = /\{\s*key:\s*"([^"]+)",\s*title:\s*"([^"]+)"/g;
+  let match: RegExpExecArray | null;
+  while ((match = re.exec(html)) !== null) {
+    if (match[1] === key) return match[2];
+  }
+  return null;
+}
+
+function ownershipFailure(
+  pagePath: string,
+  element: ElementEntry,
+  html = readPage(pagePath),
+): string | null {
+  const page = normalizeMarkup(html);
   const owner = normalizeMarkup(element.owner);
   if (!page.includes(owner)) return `owner snippet not found: ${element.owner}`;
+  if (element.cardKey) {
+    if (
+      !/<section\b[^>]*\bclass="[^"]*\bcard\b[^"]*"[^>]*>\s*<h2>\$\{track\.title\}<\/h2>/.test(
+        html,
+      )
+    ) {
+      return "card heading element is not scoped to a card section";
+    }
+    const title = trackCardTitle(html, element.cardKey);
+    if (title === null) return `card ${element.cardKey} holds no title`;
+    const rendered = `<section class="card">${element.owner.replace(/\$\{track\.title\}/g, title)}</section>`;
+    if (!cardHeadingHoldsLabel(rendered, element.label)) {
+      return `card ${element.cardKey} heading holds no label ${JSON.stringify(element.label)}`;
+    }
+    if (normalizeText(title) !== normalizeText(element.label)) {
+      return `card ${element.cardKey} title is ${JSON.stringify(title)}, not ${JSON.stringify(element.label)}`;
+    }
+    return null;
+  }
   if (element.value === "literal") {
     if (!page.includes(normalizeMarkup(element.label))) {
       return `literal label not found on the page: ${element.label}`;
@@ -361,6 +445,21 @@ describe("prose budget (FR-1, FR-9)", () => {
       `${NOTE_WORDS} ${staticWords(example.html)} on the fixed snippet`,
     ).toBe(example.expectedCount);
     expect(collectNotes(example.html).map((note) => note.text)).toEqual(example.expectedNotes);
+  });
+});
+
+describe("failure-mode block (FR-2, A2)", () => {
+  it("excludes the whole block including its empty-state fallback from the notes", () => {
+    const example = FIXTURE.workedExample;
+    const collected = collectNotes(example.html).map((note) => note.text);
+    expect(collected, "the inline fallback is no note").not.toContain("No failure modes.");
+    expect(collected, "the fixed snippet keeps its three notes").toEqual(example.expectedNotes);
+  });
+
+  it("keeps the base empty state inside the results failure-mode block", () => {
+    const block = failureModeBlockHtml(readPage("results.html"));
+    expect(block, "the results page holds the failure-mode block").not.toBe("");
+    expect(block, "the base empty state").toContain("No failure modes.");
   });
 });
 
@@ -469,6 +568,54 @@ describe("fixture labels (FR-2, FR-9)", () => {
     for (const rel of modelPages) {
       expect(pageElements(rel).length, `${rel}: element list`).toBeGreaterThan(0);
     }
+  });
+
+  it("reads the track card label in the card's own heading element", () => {
+    const example = FIXTURE.cardLabelExample;
+    expect(cardHeadings(example.html), "the snippet holds one card heading").toEqual([
+      example.renamedLabel,
+    ]);
+    expect(
+      cardHeadingHoldsLabel(example.html, example.label),
+      "the label in other text of the card does not count",
+    ).toBe(false);
+    expect(cardHeadingHoldsLabel(example.html, example.renamedLabel), "the renamed heading").toBe(
+      true,
+    );
+
+    const bugfix = FIXTURE_PAGES.find((page) => page.path === "tracks.html")!.elements.find(
+      (element) => element.cardKey === "bugfix",
+    )!;
+    const real = readPage("tracks.html");
+    expect(ownershipFailure("tracks.html", bugfix, real), "the real Bug fix card passes").toBeNull();
+    const renamed = real.replace(/title: "Bug fix"/, 'title: "Repairs"');
+    expect(renamed, "the in-memory rename applied").not.toBe(real);
+    expect(
+      ownershipFailure("tracks.html", bugfix, renamed),
+      "a renamed Bug fix card fails",
+    ).not.toBeNull();
+  });
+});
+
+describe("export contract (FR-4, FR-5, FR-9, test strategy 7.1)", () => {
+  it("keeps the five export keys with string values", () => {
+    const bench = benchmark();
+    const tracks = JSON.parse(
+      readFileSync(join(DOCS, "assets", "data", "tracks.json"), "utf8"),
+    );
+    const keys: [string, unknown][] = [
+      ["benchmark.arms.a", valueAt(bench, "benchmark.arms.a")],
+      ["benchmark.arms.b", valueAt(bench, "benchmark.arms.b")],
+      ["benchmark.scoring.note", valueAt(bench, "benchmark.scoring.note")],
+      ["benchmark.executor.note", valueAt(bench, "benchmark.executor.note")],
+      ["executor.note", valueAt(tracks, "executor.note")],
+    ];
+    const failures = keys
+      .filter(([, value]) => typeof value !== "string")
+      .map(([path, value]) => `${path} is ${JSON.stringify(value)}`);
+    expect(failures, failures.join("\n")).toEqual([]);
+    const source = readFileSync(join(HARNESS, "export-site-data.py"), "utf8");
+    expect(source, "the export writes the benchmark.arms key").toMatch(/"arms"\s*:/);
   });
 });
 

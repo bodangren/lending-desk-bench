@@ -363,25 +363,29 @@
           "kind": "card",
           "label": "Bug fix",
           "owner": "<h2>${track.title}</h2>",
-          "value": "literal"
+          "value": "literal",
+          "cardKey": "bugfix"
         },
         {
           "kind": "card",
           "label": "Test writing",
           "owner": "<h2>${track.title}</h2>",
-          "value": "literal"
+          "value": "literal",
+          "cardKey": "tests"
         },
         {
           "kind": "card",
           "label": "Change request",
           "owner": "<h2>${track.title}</h2>",
-          "value": "literal"
+          "value": "literal",
+          "cardKey": "change"
         },
         {
           "kind": "card",
           "label": "Documentation and operations",
           "owner": "<h2>${track.title}</h2>",
-          "value": "literal"
+          "value": "literal",
+          "cardKey": "docs-and-ops"
         },
         {
           "kind": "section",
@@ -4335,12 +4339,17 @@
     "harness/site-tests/one-header.test.ts"
   ],
   "workedExample": {
-    "html": "<div class=\"demo\">\n  <p class=\"section-lede\">Guide table shows picks</p>\n  <p class=\"muted\">History rows stay unranked</p>\n  <ul><li>Probe map lists checks</li></ul>\n  <p class=\"board-frozen muted\">This board is frozen until the next run arrives</p>\n  <div id=\"trust-failures\"><p class=\"muted\">Failure modes list long lines here</p><li>Failure modes list other lines</li></div>\n</div>",
+    "html": "<div class=\"demo\">\n  <p class=\"section-lede\">Guide table shows picks</p>\n  <p class=\"muted\">History rows stay unranked</p>\n  <ul><li>Probe map lists checks</li></ul>\n  <p class=\"board-frozen muted\">This board is frozen until the next run arrives</p>\n  <div id=\"trust-failures\"><p class=\"muted\">Failure modes list long lines here</p><li>Failure modes list other lines</li></div>\n  <script>\n    const modes = [];\n    document.getElementById(\"trust-failures\").innerHTML = `\n      <h3>Failure modes</h3>\n      <ul class=\"muted\">${modes.join(\"\") || \"<li>No failure modes.</li>\"}</ul>\n    `;\n  </script>\n</div>",
     "expectedCount": 32,
     "expectedNotes": [
       "Guide table shows picks",
       "History rows stay unranked",
       "Probe map lists checks"
     ]
+  },
+  "cardLabelExample": {
+    "html": "<section class=\"card\">\n  <h2>Repairs</h2>\n  <p class=\"muted\">Bug fix, test writing, change requests, and documentation</p>\n</section>",
+    "label": "Bug fix",
+    "renamedLabel": "Repairs"
   }
 }

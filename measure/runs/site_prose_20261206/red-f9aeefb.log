@@ -1,0 +1,92 @@
+Red round 3 (Phase 3d, plan task 3d.1). Run ID: 10287.
+Route: opencode/deepseek-v4.1-flash#high.
+Track: site_prose_20261206. Phase: Phase 3d: Close the Review A round 2 findings.
+Phase base and role base: f9aeefb (the parent of the Red commit).
+Contract: plan task 3d.1, spec FR-2, FR-4, FR-9, A2, A4, test strategy 7.1,
+review-a-062ce15 (F2, F3, F12).
+
+Scope of this round
+-------------------
+- The track-card label check reads the label in the card's own heading element,
+  not anywhere in the file. The fixed snippet proves that a card renamed from
+  Bug fix to Repairs fails, though the label stays in other text of the card.
+- The note collector excludes the whole failure-mode block, including the
+  inline empty-state template string. The restored base fallback
+  `<li>No failure modes.</li>` stays outside the note rule. The fixed snippet
+  proves the exclusion; a neutralized collector fails the case.
+- One case asserts the base empty state inside the failure-mode block of
+  docs/results.html. It FAILS at this HEAD; Green restored the block without
+  the fallback (Review A round 2 F2).
+- One case asserts the five export keys benchmark.arms.a, benchmark.arms.b,
+  benchmark.scoring.note, benchmark.executor.note and the tracks.json
+  executor.note, with string values. It FAILS at this HEAD; the Green round
+  dropped the keys (Review A round 2 F12).
+
+Files changed in this round
+---------------------------
+- harness/site-tests/prose-budget.test.ts
+- harness/site-tests/fixtures/prose-budget.json
+No page, generator, template or data file changed. No counted file changed, so
+the fixture currentCount stays 567. The fixture gains the cardKey fields of the
+four track cards, the inline failure-mode statement in the worked example and
+the cardLabelExample snippet.
+
+Red run
+-------
+Command:
+  TMPDIR=/tmp/pg-green heavy-run.sh -c "cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && BENCH_META=1 npx vitest run site-tests/prose-budget.test.ts --maxWorkers=1"
+Exit code: 1
+Labeled summary: `Test Files  1 failed (1)`, `Tests  2 failed | 26 passed (28)`.
+
+Failing case titles:
+1. `failure-mode block (FR-2, A2) > keeps the base empty state inside the
+   results failure-mode block`
+   Message: `the base empty state: expected '<div id="trust-failures"
+   class="mt-2"…' to contain 'No failure modes.'` (F2).
+2. `export contract (FR-4, FR-5, FR-9, test strategy 7.1) > keeps the five
+   export keys with string values`
+   Message: `benchmark.arms.a is undefined`, `benchmark.arms.b is undefined`,
+   `benchmark.scoring.note is undefined`, `benchmark.executor.note is
+   undefined`, `executor.note is undefined` (F12).
+
+Passing cases in the same run include the new card case and the new collector
+case:
+- `fixture labels (FR-2, FR-9) > reads the track card label in the card's own
+  heading element`
+- `failure-mode block (FR-2, A2) > excludes the whole block including its
+  empty-state fallback from the notes`
+The 24 cases of the Red round 2 stay green.
+
+Breakage proof for the collector case
+-------------------------------------
+The assignment exclusion in `excludeFailureModeBlocks` was neutralized (the
+inline statement left in place) and the same file ran once:
+  heavy-run.sh -c "... npx vitest run site-tests/prose-budget.test.ts
+  --maxWorkers=1 --testNamePattern 'excludes the whole block'"
+Exit code: 1. The case failed:
+`failure-mode block (FR-2, A2) > excludes the whole block including its
+empty-state fallback from the notes` (`Tests  1 failed | 27 skipped (28)`).
+The exclusion was restored; the committed run is the one above.
+
+Card bite proof
+---------------
+The fixed snippet `cardLabelExample` holds a card whose heading is `Repairs`
+and whose muted text still holds "Bug fix". The case asserts
+`cardHeadingHoldsLabel(snippet, "Bug fix") === false` and
+`cardHeadingHoldsLabel(snippet, "Repairs") === true`, so the check reads the
+heading only. The case also renames `title: "Bug fix"` to `title: "Repairs"` in
+the real tracks page in memory and asserts the ownership check returns a
+failure, while the real card passes.
+
+MEASURE_AGENT_RESULT
+role: measure-mid-red
+status: complete
+track: site_prose_20261206
+phase: Phase 3d: Close the Review A round 2 findings
+commits: see plan task 3d.1 (the Red commit that adds this log)
+tests_run: prose-budget.test.ts through heavy-run: exit 1, Tests 2 failed | 26 passed (28)
+files_changed: harness/site-tests/prose-budget.test.ts, harness/site-tests/fixtures/prose-budget.json, measure/runs/site_prose_20261206/red-f9aeefb.log
+plan_updates: task 3d.1 marked [~] before the work
+known_failures: failure-mode block (FR-2, A2) > keeps the base empty state inside the results failure-mode block; export contract (FR-4, FR-5, FR-9, test strategy 7.1) > keeps the five export keys with string values
+handoff: Green closes F2 and F12 (plan task 3d.2). Use a model family that differs from deepseek. Red family: deepseek (opencode/deepseek-v4.1-flash#high, run_id 10287).
+END_MEASURE_AGENT_RESULT
