@@ -715,7 +715,7 @@ Decision (2026-12-11, orchestrator): the accepted selector contract of the
   prints `PASS: mid-red gate passed` and exits 0 while the task is `[~]`. Log:
   `measure/runs/go_catalog_20261203/red-p4b-r2-c7d3c2a.log`.
 
-- [ ] 4b.3 Green: no product change. The Green round showed that the public
+- [x] 4b.3 `0bc8d0d` Green: no product change. The Green round showed that the public
   price check in `daily-pick.ts` turns the committed cases 6.1.9 and 12.2 red.
   The amended FR-5 keeps the served list as the run path. Record the evidence:
   the Green log `green-p4b-5007f41.log` and the decision above. Owner role:
@@ -723,7 +723,19 @@ Decision (2026-12-11, orchestrator): the accepted selector contract of the
 
   Run the targeted tests. Run the schedule tests. Run the NET_GUARD run of
   the regression list of test-strategy.md section 10.5.
-- [ ] 4b.4 Green gate: Run GATE_LOGIC and GATE_CHANGE through `heavy-run.sh`.
+
+  Evidence: no product change. `git diff 3e6754c..HEAD --stat --
+  harness/daily-pick.ts harness/go-catalog.ts` prints no output and exits 0, so
+  both files are byte-identical to the Phase 4b base. The selector file
+  `harness/tests/meta/go-catalog-selector-priced.test.ts` passes 7 of 7 on the
+  unchanged production code (Red round 2 log
+  `measure/runs/go_catalog_20261203/red-p4b-r2-c7d3c2a.log`, `Test Files 1
+  passed (1)`, `Tests 7 passed (7)`). The run-start preflight rejects the
+  unpriced served candidate in the new case `the run-start preflight rejects
+  the unpriced served candidate before any run`. The test sha of the round that
+  reconciled the contract is `0bc8d0d`; no product commit exists. The blocked
+  Green log is `measure/runs/go_catalog_20261203/green-p4b-5007f41.log`.
+- [~] 4b.4 Green gate: Run GATE_LOGIC and GATE_CHANGE through `heavy-run.sh`.
   Run GATE_PARSE on both logs. Run NET_GUARD on the regression list and save
   the evidence. Apply the SCHEDULE_SET subset rule of test-strategy.md
   section 3. The SCHEDULE_SET base for this gate is
