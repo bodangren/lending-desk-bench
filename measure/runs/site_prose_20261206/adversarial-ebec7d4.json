@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "role": "adversarial-testing",
+  "track": "site_prose_20261206",
+  "phase": "Phase 3d: Close the Review A round 2 findings",
+  "baseline_sha": "f9aeefb7c826470fecca1e53d51da562884f6f8b",
+  "phase_base_sha": "f9aeefb7c826470fecca1e53d51da562884f6f8b",
+  "role_base_sha": "ebec7d4a43a6f55205c671cd719d3a71d0397754",
+  "audited_head_sha": "ebec7d4a43a6f55205c671cd719d3a71d0397754",
+  "status": "pass",
+  "summary": "The adversarial verdict remains pass. The product and the 19-case test are unchanged from the original run. No test or role gate ran for this rebind.",
+  "blocking_findings": [],
+  "nonblocking_findings": [],
+  "evidence": [
+    "rebind of adversarial-f99d56d: product tree byte-identical, record diffs read",
+    "Run 10297 confirmed ebec7d4a43a6f55205c671cd719d3a71d0397754 as HEAD and the role base. After f99d56d, 21ee7f0 adds the adversarial test and its records. ee5172d, a6a24fa, and ebec7d4 change only measure paths.",
+    "The f99d56d to ebec7d4 diff outside measure lists only harness/site-tests/prose-budget-adversarial.test.ts. The exact product diff excluding that file is empty. The test is unchanged from 21ee7f0.",
+    "Original evidence: the focused heavy-run reported 19 passes and exit 0. The original budget test, counter fixture, published files, and new test bytes still match that run.",
+    "The harness runs the existing assertion callbacks with in-memory reads at the filesystem boundary. It does not replace the counter, collector, or label checks.",
+    "The data field, table body cell, and model title each add two counted words. Each reaches 576. The budget rejects 576 even when the in-memory fixture count matches.",
+    "A one-word title extension reaches 575 and passes after the in-memory recount. An HTML entity adds one raw token. Script and style text add none.",
+    "The real domain chart constructor passes Domain pass rates (%) to Chart. A prose title changes that output but leaves the raw budget green, as FR-9 excludes script. The new test checks the chart title separately.",
+    "Splitting the real Results note leaves the budget unchanged but fails the size and label checks. A nine-word note naming a Methodology label also fails on Results.",
+    "The owner check rejects heading text in a muted line, a renamed Bug fix card, and a label present only in the document title.",
+    "An empty failure-mode list renders one exact base fallback item. Moving that item outside the block fails both the fallback check and the note-size check. A long item is excluded only inside the block.",
+    "Five separate mutations reject null, zero, false, an array, and an object at the five restored keys. All five live values are empty strings.",
+    "The original nav label case accepts a dead target with the same link text. The new case checks that the Results nav targets resolve on disk and rejects the removed Review page.",
+    "The original A4 fixture with two [~] tasks fails the marker gate. The A7 pipeline probe rejects real-work.html on a line with 'never'. The updated plan has no matching A5 false-claim phrase.",
+    "Task 3c.4 now records commit 21ee7f0, the 19 passes, and the OpenAI overlap with Review A. The coverage ruling preserves product evidence; the new files provide the required HEAD binding.",
+    "Task 1.7 now cites reachable commit 8a2683f. It distinguishes the stale f8bdced log reference from the pre-Red HEAD 15c3f94. This does not change adversarial evidence.",
+    "Spec amendment A5, strategy section 6, and task 3c.6d add Phase 3d to final-acceptance routing. This resolves Review A F16 in the plan. The adversarial phase and cases remain the same.",
+    "The late-finding lines record test and rebuild evidence gaps as debt. The earlier F6 to F8 and F14 to F15 notes remain. The old pipeline tests and the base UX defects stay in debt.",
+    "R10 records the missing All models footer link as a separate deferred owner decision. No link or budget changed. This rebind does not accept or resolve R10.",
+    "Original build graph identified currentCount as a caller of staticWords and noteFailures as a caller of whyNoteFails. Original checkpoint: no-report-warranted."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git log --reverse --format='%h %s' --name-only f99d56d..ebec7d4",
+    "git diff --name-only f99d56d ebec7d4 -- . ':!measure' -> only harness/site-tests/prose-budget-adversarial.test.ts",
+    "git diff f99d56d ebec7d4 -- docs harness README.md | git apply --stat -> one new test file",
+    "git diff --exit-code f99d56d ebec7d4 -- docs harness README.md ':!harness/site-tests/prose-budget-adversarial.test.ts' -> exit 0; git diff --exit-code 21ee7f0 ebec7d4 -- harness/site-tests/prose-budget-adversarial.test.ts -> exit 0",
+    "git diff f99d56d..ebec7d4 -- measure/tracks/site_prose_20261206/plan.md measure/tracks/site_prose_20261206/spec.md measure/tracks/site_prose_20261206/test-strategy.md measure/tech-debt.md",
+    "git merge-base --is-ancestor 8a2683f ebec7d4 -> exit 0; rg -n 'all checks pass|PASS=[0-9]+.*FAIL=0' measure/tracks/site_prose_20261206/plan.md -> no match",
+    "Read the original adversarial-f99d56d result and focused test output. No test or role gate ran for the rebind."
+  ],
+  "changed_files": [
+    "measure/runs/site_prose_20261206/adversarial-ebec7d4.json",
+    "measure/runs/site_prose_20261206/adversarial-ebec7d4.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis": "correctness", "score": 4, "evidence": "The original focused run passes 19 cases, including the exact fallback render and the 575 to 576 word boundary."},
+    {"axis": "test_meaning", "score": 4, "evidence": "The probes at prose-budget-adversarial.test.ts:160-177 keep the budget green but require the original note checks to reject the mutations."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "The f99d56d to ebec7d4 diff outside measure lists only the requested adversarial test."},
+    {"axis": "evidence_quality", "score": 5, "evidence": "Both byte comparison commands exit 0, and the original role log records 19 passes with a labeled exit code."}
+  ]
+}

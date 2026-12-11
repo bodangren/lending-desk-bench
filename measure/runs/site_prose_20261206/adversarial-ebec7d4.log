@@ -1,0 +1,27 @@
+Route: openai/gpt-6.2-sol#high (run_id 10297).
+Audited HEAD and role base: ebec7d4a43a6f55205c671cd719d3a71d0397754
+Phase base: f9aeefb7c826470fecca1e53d51da562884f6f8b
+Final rebind verdict: pass.
+
+Run 10297 rebinds adversarial-f99d56d. Review A also uses the OpenAI family.
+The only path outside measure in f99d56d..ebec7d4 is harness/site-tests/prose-budget-adversarial.test.ts.
+The product comparison for docs, harness excluding that test, and README.md exits 0 with no diff. The adversarial test is unchanged from 21ee7f0.
+Read the plan, spec, strategy, and tech-debt diffs. Task 3c.4 records the original 19 passes. The coverage ruling leaves the product evidence applicable.
+Task 1.7 now cites reachable commit 8a2683f. Spec A5, strategy section 6, and task 3c.6d add Phase 3d and resolve Review A F16 in the plan.
+The late-finding lines record test and rebuild evidence gaps as debt. The prior F6 to F8 and F14 to F15 notes remain.
+R10 is a separate deferred owner decision about the All models footer link. No product change or owner decision is part of this rebind.
+Original evidence: 19 passed, 0 failed, focus exit 0. The original gate passed. The orchestrator runs the rebind gate.
+
+MEASURE_AGENT_RESULT
+role: measure-adversarial-testing
+status: complete
+track: site_prose_20261206
+phase: Phase 3d: Close the Review A round 2 findings
+commits: none
+tests_run: None for this rebind. Original heavy-run: 19 passed, exit 0. Both byte comparisons exit 0.
+files_changed: measure/runs/site_prose_20261206/adversarial-ebec7d4.json; measure/runs/site_prose_20261206/adversarial-ebec7d4.log
+plan_updates: none
+known_failures: No adversarial blocker. Recorded debt and deferred R10 stay outside this verdict.
+handoff: Run the role gate on ebec7d4 with the new result and log. No commit was made.
+END_MEASURE_AGENT_RESULT
+RESULT: PASS

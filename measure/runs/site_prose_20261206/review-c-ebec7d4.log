@@ -1,0 +1,49 @@
+Review C (UX and API) audit — site_prose_20261206 — Phase 3d: Close the Review A round 2 findings
+run_id 10293
+Route: opencode/hy4-flash-free#high
+Audited HEAD: ebec7d4a43a6f55205c671cd719d3a71d0397754 (git rev-parse HEAD confirms current)
+phase_base_sha = f9aeefb7c826470fecca1e53d51da562884f6f8b
+role_base_sha = ebec7d4a43a6f55205c671cd719d3a71d0397754 (the audited head)
+Result artifact: measure/runs/site_prose_20261206/review-c-ebec7d4.json
+
+Rebind of review-c-f99d56d to ebec7d4. Product tree byte-identical; record diffs read. Verdict: PASS. Zero blocking findings and zero nonblocking findings.
+
+(1) git rev-parse HEAD = ebec7d4a43a6f55205c671cd719d3a71d0397754, equal to the supplied audited_head_sha and role_base_sha, and current. phase_base_sha f9aeefb resolves to a commit. git status shows only .opencode/, harness/harness/ and harness/wt.txt untracked and untouched.
+
+(2) Product byte identity. git diff --name-only f99d56d ebec7d4 -- . ':!measure' lists only harness/site-tests/prose-budget-adversarial.test.ts. git diff f99d56d ebec7d4 -- docs harness README.md shows one file, +269 insertions, the same test. The four intervening commits are 21ee7f0 (adversarial test), ee5172d, a6a24fa and ebec7d4 (measure/ records only). Every product file this result rests on is byte-identical to the audited f99d56d tree.
+
+(3) Record diffs. I read git diff f99d56d ebec7d4 over plan.md, spec.md, test-strategy.md and tech-debt.md. No change touches a claim this result rests on. New notes: the orchestrator coverage ruling (record-only measure/ commits and the adversarial test commit 21ee7f0 leave the product tree byte-identical, so the audits at f99d56d cover HEAD); late findings for Phase 1 (F3, F4, F5), Phase 2 (F3, F4) and Phase 3b (F2, F3, F4, F5); item R10, the dropped All models footer link, an owner decision under 3c.8 deferred:deletion; Phase 3d acceptance task 3c.6d and five phase results; and task 1.7 now records the reachable evidence commit 8a2683f with a note that the Red log named f8bdced. spec.md A5 and test-strategy.md section 6 add Phase 3d only. test-strategy.md sections 11.1 and 11.4 are unchanged, so contract_applicability stays applicable.
+
+Late-finding separation: the Phase 2 finding about preview-gate.test.ts and update.test.ts still expecting removed pages is test-tooling debt. It does not change this result's pipeline claim, which reads the product scripts update.sh, preview.sh, cron-daily.sh and export-site-data.py; those are byte-identical and hold no removed HTML page reference. The UX runtime finding that no Models link stays active on model detail paths is pre-existing at db3e6ac, was withdrawn as out of scope, and belongs to the UX browser role; this result checks static markup only.
+
+Carried-over checks at f99d56d, still valid at ebec7d4 because the product tree is byte-identical:
+
+Nav contract. A read-only python3 -I HTMLParser scan over all 31 published HTML files found 31/31 with exactly one nav.site-nav, one hero, one active link, the five labels Overview, Methodology, Results, Models, Tracks in order, and every nav href resolving on disk after fragment/query removal. PROBLEM_COUNT is 0. No page links to real-work.html or review.html. The template in harness/generate-model-pages.py:30-41 holds the same five-link nav and the hero header at line 43.
+
+Generated pages. python3 -I loaded harness/generate-model-pages.py through importlib and rendered TEMPLATE.format for each of the 18 ids in benchmark.json. Output was byte-for-byte equal to all 18 committed docs/models/<id>.html files (EXPECTED_PAGE_COUNT 18, MISMATCH_COUNT 0). The generator and model pages are unchanged since 062ce15.
+
+Page wiring. python3 -I resolved every data.<chain>, b.<chain>, trust.<chain> and delta.<chain> access in the five main pages against its source data file: DEAD_KEY_COUNT 0. site.js only fetches the two JSON files (loadData line 110, loadTracks line 21) and reads no individual key. No inline module or site.js reads benchmark.arms.a/b, benchmark.scoring.note, benchmark.executor.note or tracks executor.note. A python3 -I probe confirmed all five keys exist and hold empty strings. The executor hits are per-row provenance via execLabel, the scoring hit is b.scoring.scored_checks (81), and data.history?.note reads the non-empty history.note with an '|| ""' fallback. No page renders an empty element or 'undefined'/'null' from the trim.
+
+Failure-mode block. docs/results.html:279-295 builds each mode as an <li> from trust.models cells' failures/gaps and renders <ul class="muted">${modes.join("") || "<li>No failure modes.</li>"}</ul>. domain_trust holds models (18), checks, rule.n_min=2, failures and gaps lists, and non-safe cells. git show db3e6ac:docs/results.html line 305 holds the identical expression.
+
+Markup integrity. git diff 062ce15..HEAD of the two pages is text-only plus the JS fallback string and one balanced new <p class="section-lede"> in methodology.html. python3 -I HTMLParser check on docs/results.html and docs/methodology.html reported dup_ids=[], unclosed=[] and unbalanced=[] for both pages.
+
+Pipelines. The literal grep for 'real-work.html|review.html' in harness/model-guide/update.sh, harness/model-guide/preview.sh, harness/cron-daily.sh and harness/export-site-data.py returned NONE; other hits are data paths such as review.json and review-scores. All four removed page/template files are ABSENT. update.sh COMMIT_REL (lines 256-259) and cron-daily.sh PUBLISH_PATHS (lines 99-106) hold only data files and docs/index.html, with benchmark-id model pages admitted by a separate guard. No path set commits a removed page.
+
+Tests. This role ran no product suite. Green's results are cited from green-5adcc01.log:56-60: prose-budget.test.ts exit 0 (28 passed), one-header.test.ts exit 0 (8 passed), update-pages.test.ts exit 0 (7 passed), PROJECT_CHECKS exit 0 (16 passed), PROJECT_LINT exit 0; fixture currentCount 574 against budget 575.
+
+Re-review context. No CONTEST item was routed to this run and the earlier review-c-062ce15 pass had zero findings, so nothing is withdrawn or kept. No new finding was raised, so the late-finding stop rule does not apply. This rebind keeps the findings and notes of review-c-f99d56d and adds the coverage ruling, the late findings, R10, task 1.7 evidence and the Phase 3d acceptance routing. No implementation, test, plan, spec or tech-debt file was edited; only the two result artifacts were written. No commit and no role gate were run by this role.
+
+MEASURE_AGENT_RESULT
+run_id: 10293
+role: review-c
+status: complete
+track: site_prose_20261206
+phase: Phase 3d: Close the Review A round 2 findings
+commits: none (audit only; rebind HEAD ebec7d4, product tree byte-identical to f99d56d)
+tests_run: none by this role (no product suite); Green logs cited: prose-budget.test.ts 28 passed, one-header.test.ts 8 passed, update-pages.test.ts 7 passed, PROJECT_CHECKS 16 passed, PROJECT_LINT exit 0
+files: measure/runs/site_prose_20261206/review-c-ebec7d4.json; measure/runs/site_prose_20261206/review-c-ebec7d4.log
+plan_updates: none
+known_failures: none in Review C scope; late findings and R10 are record notes that change no claim in this result
+handoff: Rebind pass with zero blocking findings. Route opencode/hy4-flash-free#high (run_id 10293). Audited HEAD ebec7d4 confirmed current; product tree byte-identical to f99d56d; record diffs read and summarized. Orchestrator runs the role gate at ebec7d4 and stages the two git-ignored artifacts. No commit was made.
+END_MEASURE_AGENT_RESULT

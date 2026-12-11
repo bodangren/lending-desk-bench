@@ -1,0 +1,29 @@
+Route: openai/gpt-6.2-sol#high (run_id 10305)
+Audited HEAD and role base: ebec7d4a43a6f55205c671cd719d3a71d0397754. Phase base: 8a2683f320e942db42f16bc5974397fde3a3bdca.
+The prose count is 574 of 575. The only change outside measure/ since f99d56d is the adversarial test in 21ee7f0. The PM ruling is recorded as a coverage deviation. The role's narrower HEAD prerequisite remains open.
+F2 withdrawn: The seven browser probes measure 390 px scroll width and 390 px client width. The ranked model has 10 domain cards and 12 score tiles.
+F3 withdrawn: Plan line 167 and tech-debt line 1141 route the obsolete assertions to a follow-up.
+F4 remains: R10 needs owner approval. Restoring the two-word footer on 26 pages gives 626 words with no other changes. The top Models link remains.
+
+Fresh heavy-run results, one command at a time, with TMPDIR=/tmp/pg-green and set -o pipefail:
+06:24:05 prose-budget.test.ts: exit 0; Test Files 1 passed (1); Tests 28 passed (28).
+06:24:12 one-header.test.ts: exit 0; Test Files 1 passed (1); Tests 8 passed (8).
+06:24:19 update-pages.test.ts: exit 0; Test Files 1 passed (1); Tests 7 passed (7).
+PROJECT_LINT, test strategy 3.3: exit 0; no output.
+06:24:55 PROJECT_CHECKS docs-ops-registration.test.ts: exit 0; Test Files 1 passed (1); Tests 11 passed (11).
+06:25:10 PROJECT_CHECKS go-pricing-legacy-consumers.test.ts: exit 0; Test Files 1 passed (1); Tests 5 passed (5).
+06:25:21 prose-budget-adversarial.test.ts: exit 0; Test Files 1 passed (1); Tests 19 passed (19).
+No load guard exit, broad suite, aggregate logic suite, or separate role-gate invocation.
+MEASURE_AGENT_RESULT
+role: phase-acceptance
+status: blocked
+track: site_prose_20261206
+phase: Phase 2: Trim the prose and remove the extraneous elements
+commits: none
+tests_run: prose-budget 28 passed, one-header 8 passed, update-pages 7 passed, PROJECT_LINT pass, PROJECT_CHECKS 11 and 5 passed, adversarial 19 passed; all exit 0
+files_changed: phase-acceptance-p2-ebec7d4.json, phase-acceptance-p2-ebec7d4.log
+plan_updates: none
+known_failures: F1 prerequisite HEAD mismatch; F4 owner deletion decision
+handoff: Ask Daniel: What should happen to the All models footer link on the 26 model detail pages? Options: (A) Approve its removal and amend the deletion set. (B) Restore it and approve a revised prose budget, or trim other prose to stay within 575 words. Refresh the five prerequisite results on the resulting current HEAD.
+END_MEASURE_AGENT_RESULT
+RESULT: FAIL

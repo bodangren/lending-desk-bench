@@ -1,0 +1,40 @@
+run_id: 10303
+Route: openai/gpt-6.2-sol#high
+Final audit verdict: FAIL.
+Phase base: 45a6ec633fd3cd15dae4e6faefadfb35e4b2abd6
+Role base and audited HEAD: ebec7d4a43a6f55205c671cd719d3a71d0397754
+
+Fresh checks at ebec7d4, one command at a time through heavy-run:
+TMPDIR=/tmp/pg-green; set -o pipefail. No redirection or role gate.
+06:24:14 site-tests/prose-budget.test.ts: exit 0; Tests 28 passed (28).
+06:24:24 site-tests/one-header.test.ts: exit 0; Tests 8 passed (8).
+06:24:31 model-guide-tests/update-pages.test.ts: exit 0; Tests 7 passed (7).
+PROJECT_LINT: exit 0. Both Python parses and all three Bash checks completed.
+06:25:12 PROJECT_CHECKS docs-ops-registration.test.ts: exit 0; Tests 11 passed (11).
+06:25:26 PROJECT_CHECKS go-pricing-legacy-consumers.test.ts: exit 0; Tests 5 passed (5).
+06:25:37 site-tests/prose-budget-adversarial.test.ts: exit 0; Tests 19 passed (19).
+All six Vitest invocations reported Test Files 1 passed (1).
+
+The independent count is 574 against 575. The fixture agrees.
+F2-F5 go to tech debt (plan.md:310-313). No wrong delivered output was found.
+F6 withdrawn: all seven saved UX probes report 390/390 px. The ranked model
+shows 10 populated domain cards and 12 score tiles. Wide tables scroll locally.
+The five failed spec-review rounds remain a recorded deviation, not a blocker.
+
+F1 remains the only blocker. Git confirms the published product bytes match.
+The record-coverage ruling at plan.md:765-770 is wider than the role's
+test-or-runs exception. 21ee7f0 qualifies. ee5172d, a6a24fa and ebec7d4 do not.
+The new command results do not change the prerequisite SHA.
+MEASURE_AGENT_RESULT
+role: phase-acceptance
+status: blocked
+track: site_prose_20261206
+phase: Phase 3b: Close the Review A findings
+commits: none
+tests_run: Seven heavy-run commands exited 0: prose-budget 28, one-header 8, update-pages 7, PROJECT_LINT, PROJECT_CHECKS 11 and 5, adversarial 19. Independent count 574 of 575.
+files_changed: phase-acceptance-p3b-ebec7d4.json, phase-acceptance-p3b-ebec7d4.log
+plan_updates: none
+known_failures: F1 kept: prerequisite SHA mismatch. No fresh test failure.
+handoff: Send F1 to the user as a kept contest. Refresh the five prerequisites on the target HEAD before acceptance. Keep new records under measure/runs/ if they advance HEAD.
+END_MEASURE_AGENT_RESULT
+RESULT: FAIL

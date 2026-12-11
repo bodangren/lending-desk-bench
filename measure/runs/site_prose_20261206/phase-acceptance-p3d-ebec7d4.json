@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "role": "phase-acceptance",
+  "track": "site_prose_20261206",
+  "phase": "Phase 3d: Close the Review A round 2 findings",
+  "baseline_sha": "ebec7d4a43a6f55205c671cd719d3a71d0397754",
+  "phase_base_sha": "f9aeefb7c826470fecca1e53d51da562884f6f8b",
+  "role_base_sha": "ebec7d4a43a6f55205c671cd719d3a71d0397754",
+  "audited_head_sha": "ebec7d4a43a6f55205c671cd719d3a71d0397754",
+  "status": "fail",
+  "summary": "Run 10302 withdraws the missing browser coverage finding. The prerequisite HEAD mismatch still blocks acceptance at ebec7d4. No acceptance test ran.",
+  "blocking_findings": [
+    "F1 [Blocker] phase-acceptance: All five prerequisite results bind to f99d56d, not a6a24fa. Commit 21ee7f0 qualifies for the test-only exception. Commits ee5172d and a6a24fa do not: they modify plan.md or tech-debt.md outside measure/runs/. The product bytes are unchanged, but the acceptance rule requires every intervening commit to qualify. | CONTEST kept: The current target is ebec7d4. It adds more paths outside tests and measure/runs/, including the spec and strategy. The orchestrator's ruling proves product parity but does not satisfy the acceptance role's precise HEAD rule. This is record drift, not a product defect or a request for another Green round."
+  ],
+  "nonblocking_findings": [],
+  "evidence": [
+    "F2 withdrawn: The extended UX log at lines 56-74 records seven 390 px documents with no document overflow. The ranked model shows 10 populated domain cards and 12 score tiles. A read-only parse of all seven raw probes confirmed 390/390 px and the ranked probe contains 10 populated cards.",
+    "The pre-existing chart clipping and Models highlight remain in measure/tech-debt.md:1125 onward. The diff from db3e6ac over CSS and site.js is empty. The extended UX record compares chart markup, chart inputs and Models navigation call sites against the base.",
+    "HEAD is ebec7d4a43a6f55205c671cd719d3a71d0397754. The parent of Red commit 2f7fc69 remains the supplied phase base. No commit or tracked worktree change came from this audit.",
+    "The product diff from f99d56d to ebec7d4 is empty. The complete diff outside measure/ contains only the adversarial test. Of the four intervening commits, only 21ee7f0 touches only tests and measure/runs/.",
+    "Deviation requested at plan.md:765-770: use the five f99d56d audits for any advance confined to tests and Measure records. The product parity check supports the stated rationale. The acceptance role permits only tests and measure/runs/ in every intervening commit, so this run records but does not apply the deviation.",
+    "Commit ee5172d changes the plan and tech debt. Commit a6a24fa changes the plan. Commit ebec7d4 changes the plan, spec, test strategy and tech debt, in addition to the audit records.",
+    "Contracts lines 160-179 limit further implementation remediation. F1 does not qualify for a product fix round. It remains an entry condition for acceptance, separate from late findings about the delivery.",
+    "A5: The updated plan still contains no PASS=N, FAIL=0 or all-checks-pass claim. Phase 3d's recorded Red and Green exits match the existing logs. The exact phase diff does not change framework contract tests, framework filters or the tracks registry.",
+    "No exit code is available for prose-budget.test.ts, one-header.test.ts, update-pages.test.ts, PROJECT_LINT, the two PROJECT_CHECKS files, or prose-budget-adversarial.test.ts. The prerequisite mismatch stopped the fresh runs."
+  ],
+  "commands": [
+    "git rev-parse HEAD f99d56d 2f7fc69^",
+    "git log --format='%h %H %s' --name-status f99d56d..HEAD",
+    "git diff --name-status f99d56d HEAD -- . ':(exclude)measure/**'",
+    "git diff --exit-code f99d56d ebec7d4 -- docs",
+    "git diff --exit-code db3e6ac ebec7d4 -- docs/assets/css docs/assets/js/site.js",
+    "git diff --check f99d56d..ebec7d4",
+    "python3 -I read-only parse of the seven /tmp/opencode/ux/probe-*.json files",
+    "rg -ni 'PASS\\s*=\\s*[0-9]+.*FAIL\\s*=\\s*0|all checks pass' measure/tracks/site_prose_20261206/plan.md",
+    "git status --short"
+  ],
+  "changed_files": [
+    "measure/runs/site_prose_20261206/phase-acceptance-p3d-ebec7d4.json",
+    "measure/runs/site_prose_20261206/phase-acceptance-p3d-ebec7d4.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "escalate_human",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "reviewer_ratings": [
+    {
+      "reviewer_role": "review-a",
+      "reviewer_route": "openai/gpt-6.2-sol#high",
+      "agreed": true,
+      "score": 4,
+      "evidence": "The prior source check confirms the base fallback at docs/results.html:294 and the revised notes at docs/methodology.html:71-74."
+    },
+    {
+      "reviewer_role": "review-b",
+      "reviewer_route": "opencode/deepseek-v4.1-flash#high",
+      "agreed": true,
+      "score": 4,
+      "evidence": "The prior source check confirms that harness/export-site-data.py:984-1000 and :1039-1043 restore empty strings."
+    },
+    {
+      "reviewer_role": "review-c",
+      "reviewer_route": "opencode/hy4-flash-free#high",
+      "agreed": true,
+      "score": 3,
+      "evidence": "The static markup review does not establish the live active link on Models routes, as the extended UX log at line 71 shows."
+    },
+    {
+      "reviewer_role": "adversarial",
+      "reviewer_route": "openai/gpt-6.2-sol#high",
+      "agreed": true,
+      "score": 4,
+      "evidence": "The focused log records 19 passes, and git confirms that 21ee7f0 adds only the focused test and its audit records."
+    }
+  ]
+}

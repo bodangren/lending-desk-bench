@@ -1,0 +1,43 @@
+Route: openai/gpt-6.2-sol#high
+run_id: 10306
+Audited HEAD and role base: ebec7d4a43a6f55205c671cd719d3a71d0397754
+Phase base: eb9c7c95f4c09f0e93fcdeaf3092fda167422fd4
+
+The Phase 3 section contains only 3.1 [x]. Commit 2bfbb12 records the fail at b300fbf.
+The old tasks have successors. The status checker lists only Phase 3c for this track, with 7 of 12 tasks remaining.
+Independent FR-9 count: baseline 5756; current 476 static + 90 benchmark + 8 tracks = 574; budget 575.
+A5: no blanket test-pass claim appears in the plan. The historical fail verdict is intact.
+
+The orchestrator's product-coverage ruling is recorded at plan.md:765–770.
+All prerequisite audits target f99d56d. Only commit 21ee7f0 qualifies for the test-only exception.
+The other three commits change no product bytes, but each has a path outside test files and measure/runs/.
+F1 remains a commit-binding blocker. Cause class: record drift.
+F2 withdrawn: all seven browser probes give scrollWidth/clientWidth of 390/390.
+Ranked Qwen3.8 Flash has ten populated domain cards and 12 populated score tiles. Wide tables scroll locally.
+F3 withdrawn: the late Phase 3b test and guide records identify no wrong live output. Plan.md:310–313 routes the gaps to debt.
+
+Gate runs at ebec7d4. Each command used TMPDIR=/tmp/pg-green and the plan's heavy-run wrapper with set -o pipefail.
+All runs used one test file per command. No load guard held a run.
+
+06:24:00 site-tests/prose-budget.test.ts: Test Files 1 passed (1); Tests 28 passed (28); EXIT_CODE=0.
+06:24:10 site-tests/one-header.test.ts: Test Files 1 passed (1); Tests 8 passed (8); EXIT_CODE=0.
+06:24:17 model-guide-tests/update-pages.test.ts: Test Files 1 passed (1); Tests 7 passed (7); EXIT_CODE=0.
+06:24:43 PROJECT_CHECKS tests/meta/docs-ops-registration.test.ts: Test Files 1 passed (1); Tests 11 passed (11); EXIT_CODE=0.
+06:24:58 PROJECT_CHECKS tests/meta/go-pricing-legacy-consumers.test.ts: Test Files 1 passed (1); Tests 5 passed (5); EXIT_CODE=0.
+PROJECT_LINT: two Python symbol checks and three Bash syntax checks; EXIT_CODE=0.
+06:25:20 site-tests/prose-budget-adversarial.test.ts: Test Files 1 passed (1); Tests 19 passed (19); EXIT_CODE=0.
+No broad suite, aggregate suite or role gate ran.
+
+MEASURE_AGENT_RESULT
+role: phase-acceptance
+status: blocked
+track: site_prose_20261206
+phase: Phase 3: Review, acceptance and closeout
+commits: none
+tests_run: All seven scoped heavy-run commands exited 0; six Vitest files passed 78 tests, and PROJECT_LINT passed.
+files_changed: phase-acceptance-p3-ebec7d4.json and phase-acceptance-p3-ebec7d4.log
+plan_updates: none
+known_failures: F1 remains: all five prerequisite records name f99d56d and the intervening record commits exceed the test-only exception. No scoped test failed.
+handoff: Escalate kept F1 as record drift. Obtain prerequisite results bound to the acceptance HEAD. Do not start a third product remediation round.
+END_MEASURE_AGENT_RESULT
+RESULT: FAIL

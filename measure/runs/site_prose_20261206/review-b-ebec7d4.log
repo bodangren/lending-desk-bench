@@ -1,0 +1,99 @@
+# Review B — site_prose_20261206 Phase 3d (rebind)
+
+- run_id: 10294
+- Route: opencode/deepseek-v4.1-flash#high (no duel)
+- Track: site_prose_20261206
+- Phase: Phase 3d: Close the Review A round 2 findings
+- Task: 3c.2 Review B, rebind to the current HEAD
+- Audited HEAD: ebec7d4a43a6f55205c671cd719d3a71d0397754 (git rev-parse HEAD confirms; HEAD is current on main)
+- phase_base_sha: f9aeefb7c826470fecca1e53d51da562884f6f8b
+- role_base_sha: ebec7d4a43a6f55205c671cd719d3a71d0397754
+- Range under audit: 062ce15..f99d56d for the product change, plus the rebind check f99d56d..ebec7d4, and the whole range db3e6ac..HEAD.
+- Rebinding commits: 21ee7f0 (adversarial test file), ee5172d, a6a24fa and ebec7d4 (record commits under measure/).
+- Rebind of review-b-f99d56d. The product tree is byte-identical from f99d56d: `git diff --stat f99d56d ebec7d4 -- docs` is empty, the data blob hashes are equal, and the only non-measure change is harness/site-tests/prose-budget-adversarial.test.ts.
+- Deviation recorded: this family wrote the Red tests of this phase (2f7fc69). This audit judges the removal set and the data, not its own tests.
+- Audit-only: no production, test, plan or registry edit, no commit, no push, no timer change, no model call, no opencode binary, no suite run, and no role gate. Only the two named result files were written.
+
+## Verdict
+
+pass. No blocking finding. Four nonblocking notes (N1 to N4). The prior pass F1 (the failure-mode empty state) is closed. The record commits change no claim this pass rests on.
+
+## Record commits and the rebind
+
+- `git diff --name-only f99d56d ebec7d4 -- . ':!measure'` lists only harness/site-tests/prose-budget-adversarial.test.ts. `git diff --stat f99d56d ebec7d4 -- docs` is empty. README.md is unchanged.
+- The data blob hashes are equal at f99d56d and ebec7d4: benchmark.json 96384e15..., tracks.json 8cf1bc4c..., bugfix.json 15e06e6e....
+- Plan.md: task 3c.2 now records this pass at f99d56d (run_id 10294, N1 to N3); the coverage ruling at :765-770 says record-only commits and 21ee7f0 do not change the audited product tree; task 1.7 gains the 8a2683f record note; R10 is a new owner item; tasks 3c.6d and the five phase results are added.
+- Spec.md: A5 now lists Phase 3d among the phase-acceptance results. Test-strategy.md: adds task 3c.6d, the five phase results and the Phase 3d gate heading.
+- Tech-debt.md: adds the Phase 3c audit notes (including this pass at f99d56d) and the acceptance late findings.
+- None changes a claim this pass rests on: the product tree, the data values, the count, K1 to K5 and the deletion set are the same. The Late finding lines, A5 and the section 6 gate text are records of routing, not product claims.
+
+## Checks
+
+### 1. Removal set and Governed files
+
+- `git diff --name-status 062ce15..f99d56d --diff-filter=D` is empty. The product range deletes no file.
+- `git diff --name-status db3e6ac..HEAD --diff-filter=D` lists exactly six paths: the four R1/R2 files (docs/real-work.html, docs/review.html and their two templates) and the go_catalog closeout (measure/tracks/go_catalog_20261203/plan.md and metadata.json); measure/archive/go_catalog_20261203/ holds the copies. A `test -e` check confirms the four R1/R2 paths are absent.
+- 67b1b7a touches seven files: docs/assets/data/benchmark.json, docs/assets/data/tracks.json, docs/methodology.html, docs/results.html, harness/export-site-data.py, harness/site-tests/fixtures/prose-budget.json and the Green log under measure/runs. A script check against the spec Governed list returns no path outside it. 2f7fc69 touches only its two test artifacts and its log.
+- R7 and R8 stay deleted: docs/index.html has no kicker element and its footer is `<footer class="site-footer wrap"></footer>`, as spec A3 and plan 3c.8 require. N4 records the new R10 item.
+
+### 2. Keep list K1 to K5
+
+- K1: docs/index.html:80 `p.section-lede board-frozen` with the base note word for word; docs/results.html:66 the same class with `escapeHtml(BOARD_FROZEN_NOTE)`; docs/assets/js/site.js is unchanged from db3e6ac with the note at :39 and boardStanding at :90.
+- K2: docs/results.html keeps the heatmap (table id=heatmap at :96, render :211-228), the trust matrix (table id=trust-table at :105, render :230-262) and the failure modes (:107, :292-294). The render code equals db3e6ac line for line, and the fallback is back at :294.
+- K3: docs/index.html:33-44 keeps the guide table id=model-guide with the Evidence and Evidence date columns as text cells and no link to a removed page.
+- K4: docs/assets/data/tracks.json holds the four keys bugfix, tests, change, docs-and-ops; docs/tracks.html:47,54,61,68 renders the four titles.
+- K5: docs/models/ holds 27 html files (26 model pages plus index.html), the same set as 062ce15; no page added or dropped.
+- The verdict/trust text rewrite keeps the base rule text: docs/methodology.html:74 still reads "Verdict rule: safe, no failure in the checks that ran", and :66 keeps the grid id=domain-grid and :69 the section id=domain-trust with its probe map.
+
+### 3. Data safety
+
+- A structural JSON diff of 062ce15 vs HEAD finds benchmark.json 4 paths (benchmark.arms added as empty strings, benchmark.scoring.note and benchmark.executor.note added as empty strings, generated_at) and tracks.json 2 paths (executor.note added as an empty string, generated_at). No score, n, rank, token, price or provenance value moved.
+- bugfix.json equals 062ce15 and HEAD and its blob hash is equal at f99d56d and ebec7d4.
+- No consumer needs text from the five keys. A repo-wide grep (no node_modules) finds them only in harness/site-tests/fixtures/prose-budget.json:26-30 and prose-budget.test.ts:601-620, where the test checks the string type and the export key. docs reads none of them; the only scoring read is b.scoring.scored_checks at docs/index.html:124; executor-attestation.ts:48,66 reads `frozen.arms` of an executor cohort record; export-evidence.py:2586 reads scoring.weights; guide.ts reads doc.models.
+- No page renders an empty element: no page reads benchmark.arms, benchmark.scoring.note, benchmark.executor.note or tracks.json executor.note.
+
+### 4. Failure-mode block
+
+- docs/results.html:280-294 equals db3e6ac:291-305 line for line. The block keeps its base data path and the base fallback. Task 3d.2 restored the F2 text, so the prior pass F1 is closed.
+
+### 5. Publish path
+
+- cron-daily.sh:1166-1167 runs export-site-data.py and generate-model-pages.py. PUBLISH_ALLOW (cron-daily.sh:98-107) and update.sh COMMIT_REL (update.sh:256-260) name only data files and docs/index.html. The generator holds the five keys as empty strings (export-site-data.py:984-997, 1039-1042) and no old text. docs/methodology.html and docs/results.html are not regenerated. The daily job cannot restore the removed text.
+- Every non-empty fixture proseDataPath value occurs in export-site-data.py, and every empty value matches the empty-string literals. benchmark.audiences is absent and counts as absent (FR-12).
+
+### 6. Eight hand-edited model pages
+
+- `git diff --name-only 062ce15..HEAD -- docs/models/` is empty. A python3 -I normalization of `const MODEL_ID` and the title over all 26 model pages finds zero that differ from docs/models/hy3.html; the eight stale ids are present and differ only in id and title.
+- The eight ids are absent from benchmark.json, so no generator rewrites them and no page links them. N3 records their runtime "Model not found" path, which exists at base and waits on R9.
+
+### 7. Secrets
+
+- The added lines of `git diff 062ce15..f99d56d -- docs harness` hold no /home/ or /Users/ path, /tmp/, email, api key, password, Bearer, sk-, ghp_, AKIA or private-key marker. The only /home/ and /tmp/ hits sit in measure/ plan and log records.
+- The docs-only diff of db3e6ac..HEAD adds no such value; its added hashes are sha256 evidence values in evidence.json and real-work.json from other tracks and publish commits.
+
+### 8. Count
+
+- An independent python3 -I implementation of the fixture rule over the 31 published pages and the fixture proseDataPaths gives static 476 + benchmark 90 + tracks 8 = 574 words against the budget floor(5756/10) = 575. The fixture currentCount is 574. The published pages and data are byte-identical at ebec7d4.
+
+### A2 and A6
+
+- A2: no draft-to-published status flip and no named-subject data exists; there is no consent artifact to check. A6: measure/tracks.md:16 states only "in progress" for this track and claims no resolved security state.
+
+## Changed files
+
+- measure/runs/site_prose_20261206/review-b-ebec7d4.json
+- measure/runs/site_prose_20261206/review-b-ebec7d4.log
+
+MEASURE_AGENT_RESULT
+run_id: 10294
+role: review-b
+status: pass
+track: site_prose_20261206
+phase: Phase 3d: Close the Review A round 2 findings
+commits: ebec7d4a43a6f55205c671cd719d3a71d0397754, f99d56d, 67b1b7a, 2f7fc69, 21ee7f0
+tests_run: no suite run (audit-only); python3 -I structural JSON diff, generator string parity, FR-9 count reimplementation, model page normalization and leak greps gave the results recorded in the JSON
+files: measure/runs/site_prose_20261206/review-b-ebec7d4.json, measure/runs/site_prose_20261206/review-b-ebec7d4.log
+plan_updates: none
+known_failures: none
+handoff: orchestrator runs the role gate at ebec7d4; N1 to N4 are nonblocking notes, and N4 records the new R10 footer-link owner item outside the deletion set.
+END_MEASURE_AGENT_RESULT

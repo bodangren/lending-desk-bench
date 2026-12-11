@@ -1,0 +1,36 @@
+run_id: 10304
+route: openai/gpt-6.2-sol#high
+phase_base_sha: 15c3f94e3512dbfcf7a02a900901096e2b1c36a7
+role_base_sha: ebec7d4a43a6f55205c671cd719d3a71d0397754
+audited_head_sha: ebec7d4a43a6f55205c671cd719d3a71d0397754
+
+The exact Phase 1 range is 15c3f94..8a2683f. The test commit is 0415b37.
+F2 withdrawn: task 1.7 now cites the reachable closure commit 8a2683f.
+F3–F5 remain as test-only debt at plan.md:64–66. They name no wrong Phase 1 product output.
+The extended UX passes its scoped 390 px checks. It does not apply to historical Phase 1.
+Deviation: the orchestrator accepts product-tree coverage at f99d56d over 21ee7f0, ee5172d, a6a24fa, and ebec7d4. The audited product bytes match.
+F1 remains under the role's same-HEAD rule because three record commits touch files outside measure/runs/.
+
+Fresh gate results at ebec7d4 (TMPDIR=/tmp/pg-green, heavy-run.sh, set -o pipefail):
+site-tests/prose-budget.test.ts: exit 0; Test Files 1 passed (1); Tests 28 passed (28)
+site-tests/one-header.test.ts: exit 0; Test Files 1 passed (1); Tests 8 passed (8)
+model-guide-tests/update-pages.test.ts: exit 0; Test Files 1 passed (1); Tests 7 passed (7)
+PROJECT_LINT: exit 0; no output
+tests/meta/docs-ops-registration.test.ts: exit 0; Test Files 1 passed (1); Tests 11 passed (11)
+tests/meta/go-pricing-legacy-consumers.test.ts: exit 0; Test Files 1 passed (1); Tests 5 passed (5)
+site-tests/prose-budget-adversarial.test.ts: exit 0; Test Files 1 passed (1); Tests 19 passed (19)
+
+MEASURE_AGENT_RESULT
+role: phase-acceptance
+status: blocked
+track: site_prose_20261206
+phase: Phase 1: Prose budget and removal tests
+commits: none
+tests_run: Heavy-run exits 0: prose-budget 28 passed; one-header 8 passed; update-pages 7 passed; PROJECT_LINT; docs-ops-registration 11 passed; go-pricing-legacy-consumers 5 passed; prose-budget-adversarial 19 passed.
+files_changed: measure/runs/site_prose_20261206/phase-acceptance-p1-ebec7d4.json, measure/runs/site_prose_20261206/phase-acceptance-p1-ebec7d4.log
+plan_updates: none
+known_failures: F1 remains: prerequisite SHA binding; cause class: record drift. F3–F5 are nonblocking test debt.
+handoff: Escalate the kept F1. Refresh the prerequisites at the accepted HEAD. Ensure later audit records touch only measure/runs/ and any later test commit touches only tests or measure/runs/.
+END_MEASURE_AGENT_RESULT
+
+RESULT: FAIL

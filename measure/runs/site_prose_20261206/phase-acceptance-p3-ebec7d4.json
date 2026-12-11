@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "role": "phase-acceptance",
+  "track": "site_prose_20261206",
+  "phase": "Phase 3: Review, acceptance and closeout",
+  "baseline_sha": "ebec7d4a43a6f55205c671cd719d3a71d0397754",
+  "phase_base_sha": "eb9c7c95f4c09f0e93fcdeaf3092fda167422fd4",
+  "role_base_sha": "ebec7d4a43a6f55205c671cd719d3a71d0397754",
+  "audited_head_sha": "ebec7d4a43a6f55205c671cd719d3a71d0397754",
+  "status": "fail",
+  "summary": "Run 10306 confirmed the Phase 3 task record, the 574-of-575 budget, the 390 px browser checks and seven zero exit codes. Only prerequisite commit binding blocks acceptance. The product tree matches the reviewed tree, but intervening record commits exceed the role's exception.",
+  "blocking_findings": [
+    "F1 [Blocker] phase-acceptance: The five prerequisite results target f99d56d, not a6a24fa. Commit 21ee7f0 qualifies for the test-only exception. Commits ee5172d and a6a24fa change plan or debt records outside measure/runs/. The orchestrator ruling confirms product coverage. The acceptance role still requires the same HEAD or the specified test-only exception. | CONTEST kept: The new audited HEAD is ebec7d4. Three intervening commits change paths outside test files and measure/runs/. The verified product parity does not change the result SHAs or satisfy that exception. Cause class: record drift."
+  ],
+  "nonblocking_findings": [
+    "N1 [Nit] track record: The registry row at measure/tracks.md:16 still says Phase 3b fix round. The status checker identifies Phase 3c as the open phase.",
+    "N2 [Nit] Phase 3b test and record gaps: The fixture rule, shared-note coverage, ranked hero case and guide rebuild evidence go to debt. See the four Late finding entries at plan.md:310–313. None identifies a wrong result that a reader sees."
+  ],
+  "evidence": [
+    "HEAD and role base both equal ebec7d4a43a6f55205c671cd719d3a71d0397754. Phase base eb9c7c9 closes Phase 2 task 2.11. Commit 48e0e57 is the Phase 2 implementation HEAD, not its task record.",
+    "Phase 3 still has only task 3.1 [x]. Commit 2bfbb12 holds the historical fail result at b300fbf. The other tasks move to Phase 3c; the checker lists only Phase 3c with 7 of 12 tasks remaining.",
+    "The successor map remains 3.2 to 3c.2, 3.3 to 3c.3, 3.4 to 3c.4, 3.5 to 3c.5, 3.6 to the phase acceptances, and 3.7 to 3c.7. Phase 3b and Phase 3d contain the two fix rounds.",
+    "All five prerequisite results report pass on f99d56d. Git shows only prose-budget-adversarial.test.ts outside measure/ in f99d56d..ebec7d4. Commit 21ee7f0 adds that test and two run records, so that commit qualifies for the test-only exception.",
+    "Coverage deviation: plan.md:765–770 records the orchestrator ruling and the go_catalog precedent. Commits ee5172d, a6a24fa and ebec7d4 are product-neutral. Each also changes a plan, debt, spec or strategy path outside measure/runs/.",
+    "F2 withdrawn: The seven raw probe JSONs each report scrollWidth and clientWidth of 390. The ranked Qwen3.8 Flash probe contains ten populated By domain cards. Its capture and report also show 12 populated score tiles and local table scroll.",
+    "The Soft score chart cut-off and missing Models highlight remain base defects. Git shows the same CSS, site.js and Results chart markup. The browser result classifies both as debt, not regressions.",
+    "F3 withdrawn: Phase 3b findings F2–F5 concern test coverage or a rebuild record. The live Tracks note has eight words and names its own heading. The published guide note equals the source note. Plan.md:310–313 routes the remaining gaps to debt.",
+    "The failure-mode fallback, A–H note, revised Results lede and all five restored string fields remain present. The Phase 3d source fixes precede the last product audit, and the follow-up changes no product path.",
+    "N1 partly resolved: The strategy now lists five phase acceptances, including Phase 3d, and task 3c.6d. The active registry note still names Phase 3b.",
+    "The deletion decisions remain separate. Task 3c.8 holds the original pending items and records R10 as an owner item with no waiting task.",
+    "Independent FR-9 count from committed blobs: base 5390 static + 344 benchmark + 22 tracks = 5756. Current 476 static + 90 benchmark + 8 tracks = 574. The ceiling is floor(5756/10)=575. The fixture agrees.",
+    "A5: The plan has no PASS=N, FAIL=0 or all-checks-pass claim. Task 3.1 records the original audit failure. The later scoped tests passed here. No framework contract tests or filters changed. The registry change makes no resolution claim for this track.",
+    "At ebec7d4, heavy-run returned zero for all seven commands. Vitest reports 28, 8, 7, 11, 5 and 19 passes in the six individual files. PROJECT_LINT returned zero. No aggregate suite or role gate ran."
+  ],
+  "commands": [
+    "git rev-parse HEAD ebec7d4 eb9c7c9; git status --short",
+    "git log --format=oneline --name-status f99d56d..ebec7d4; git diff --name-status f99d56d..ebec7d4 -- . ':!measure'",
+    "python3 ~/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py status --repo /home/daniebo/Desktop/lending-desk-bench",
+    "python3 -I read-only marker and independent prose count from committed blobs; parse all five prerequisite result identities and the seven recorded browser probes",
+    "git diff db3e6ac..ebec7d4 -- docs/assets/css docs/assets/js/site.js; inspect chart changes in git diff db3e6ac..ebec7d4 -- docs/results.html",
+    "rg -ni 'pass\\s*=\\s*[0-9]+.*fail\\s*=\\s*0|all checks pass' measure/tracks/site_prose_20261206/plan.md",
+    "heavy-run with plan line 51: site-tests/prose-budget.test.ts (exit 0)",
+    "heavy-run with plan line 52: site-tests/one-header.test.ts (exit 0)",
+    "heavy-run with plan line 53: model-guide-tests/update-pages.test.ts (exit 0)",
+    "heavy-run with plan line 56: PROJECT_CHECKS tests/meta/docs-ops-registration.test.ts (exit 0)",
+    "heavy-run with plan line 57: PROJECT_CHECKS tests/meta/go-pricing-legacy-consumers.test.ts (exit 0)",
+    "heavy-run with test strategy section 3.3: PROJECT_LINT (exit 0)",
+    "heavy-run with the plan's single-file command form: site-tests/prose-budget-adversarial.test.ts (exit 0)"
+  ],
+  "changed_files": [
+    "measure/runs/site_prose_20261206/phase-acceptance-p3-ebec7d4.json",
+    "measure/runs/site_prose_20261206/phase-acceptance-p3-ebec7d4.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "escalate_human",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis": "correctness", "score": 4, "evidence": "The status checker finds no open Phase 3 task, and the independent FR-9 recount gives 574 of 575 words."},
+    {"axis": "test_meaning", "score": 4, "evidence": "All six isolated test files pass, while the tracked shared-note and ranked hero gaps remain in debt."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "Git reports only the adversarial test outside measure/ since the product audits."},
+    {"axis": "evidence_quality", "score": 4, "evidence": "The seven raw browser probes confirm the widths, and all seven scoped commands returned zero."}
+  ],
+  "reviewer_ratings": [
+    {"reviewer_role": "review-a", "reviewer_route": "openai/gpt-6.2-sol#high", "agreed": true, "score": 5, "evidence": "The committed recount and 28 passing prose tests support the scoped fix verdict."},
+    {"reviewer_role": "review-b", "reviewer_route": "opencode/deepseek-v4.1-flash#high", "agreed": true, "score": 4, "evidence": "The five restored strings and the absence of any product change after f99d56d match the removal and export audit."},
+    {"reviewer_role": "review-c", "reviewer_route": "opencode/hy4-flash-free#high", "agreed": true, "score": 4, "evidence": "The eight one-header tests pass and the browser measurements separate the live Models baseline defect."},
+    {"reviewer_role": "adversarial", "reviewer_route": "openai/gpt-6.2-sol#high", "agreed": true, "score": 5, "evidence": "The isolated run at ebec7d4 reproduces all 19 passing adversarial cases."}
+  ]
+}

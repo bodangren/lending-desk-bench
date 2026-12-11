@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "role": "phase-acceptance",
+  "track": "site_prose_20261206",
+  "phase": "Phase 3b: Close the Review A findings",
+  "baseline_sha": "ebec7d4a43a6f55205c671cd719d3a71d0397754",
+  "phase_base_sha": "45a6ec633fd3cd15dae4e6faefadfb35e4b2abd6",
+  "role_base_sha": "ebec7d4a43a6f55205c671cd719d3a71d0397754",
+  "audited_head_sha": "ebec7d4a43a6f55205c671cd719d3a71d0397754",
+  "status": "fail",
+  "summary": "Phase 3b does not pass at ebec7d4 because the prerequisite results target f99d56d. All seven fresh gate commands exit 0. The count is 574 of 575, and the extended mobile evidence closes F6. The remaining F2-F5 gaps are late test or record findings, not wrong delivered output.",
+  "blocking_findings": [
+    "F1 [Blocker] orchestrator: Review A/B/C, adversarial and UX all target f99d56d. The test-only exception permits 21ee7f0, but ee5172d and a6a24fa also change the plan and tech-debt records outside measure/runs/. Rebind the prerequisite results to the new HEAD after remediation. | CONTEST kept: The product bytes match, but the role permits only test files and measure/runs/ between the two HEADs. ee5172d, a6a24fa and ebec7d4 change other Measure paths. The plan ruling uses a wider exception. Cause class: record drift."
+  ],
+  "nonblocking_findings": [
+    "F2 [Major] mid-red: The counter does not read FIXTURE.rule. No wrong count is present. The independent count agrees. Disposition: Late finding F2, plan.md:310.",
+    "F3 [Major] mid-red: The test omits some rendered notes and reads the wrong source for the Tracks history note. I found no wrong delivered note. Disposition: Late finding F3, plan.md:311.",
+    "F4 [Major] mid-red: The hero test checks the fallback instead of the ranked summary. All current ranked summaries are empty. Disposition: Late finding F4, plan.md:312.",
+    "F5 [Major] jr-green: Green did not rebuild the published guide through the pipeline. The source and the published note match. The fixture pipeline test passes but does not prove a published rebuild. Disposition: Late finding F5, plan.md:313.",
+    "N1 [Nit] orchestrator: The historical Phase 3b claim of 19 saved counted words is corrected to 18 in the Phase 3d notes. The current count agrees.",
+    "N2 [Nit] orchestrator: The Green log labels c1824b5 as both bases. It is the Green role base. The Phase 3b base is 45a6ec6."
+  ],
+  "evidence": [
+    "HEAD and role base are ebec7d4a43a6f55205c671cd719d3a71d0397754. Only the three declared PM paths are untracked. The tracked worktree stayed clean through the commands.",
+    "Coverage deviation: plan.md:765-770 accepts Measure record commits under the go_catalog Phase 4 precedent. The exact diff outside measure/ shows only the adversarial test. 21ee7f0 qualifies. ee5172d, a6a24fa and ebec7d4 do not meet the role's test-or-runs exception.",
+    "F6 withdrawn: The seven saved browser probes give scrollWidth = clientWidth = 390. The ranked Qwen3.8 Flash evidence shows 10 populated domain cards and 12 score tiles. The wide tables scroll inside their wrappers (UX log lines 56-74). The chart clip and missing Models highlight are base defects, not whitespace introduced by this trim.",
+    "N3 withdrawn: spec.md:682-684 and test-strategy.md:442-457 now include Phase 3d in the five results. The amended files match the Phase 3c plan.",
+    "The stop rule in contracts.md:160-182 applies to F2-F5. The limitations remain, but none shows wrong current output. The plan records them at lines 310-313 and measure/tech-debt.md keeps the original evidence.",
+    "Tasks 3b.1, 3b.2 and 3b.3 remain [x] at 5607a34, 72fee5e and 93b630b. 45a6ec6 records the first task SHA and is the parent of Red. The recorded decision to skip a sixth spec-review round is unchanged and is not a separate blocker.",
+    "Red run 10274 records exit 1 and four titled failures, with 20 passes. Green run 10278 records exit 0 for all its checks. The Red and Green families differ. The old acceptance artifact preserves the file and line check for each Phase 3b fix.",
+    "The independent count at ebec7d4 is 476 static + 90 benchmark + 8 tracks = 574. The same implementation gives 5756 at db3e6ac, 541 at 45a6ec6 and 567 at 93b630b. The fixture agrees, and floor(5756 / 10) = 575.",
+    "The prior implementation remains: visible labels at docs/methodology.html:29-74 and docs/tracks.html:48-69; base failure-mode fallback at docs/results.html:279-295; source and published guide note at guide-section.html:4 and docs/index.html:36.",
+    "Every fresh heavy-run command ran separately at ebec7d4. The owned files report Tests 28 passed (28), 8 passed (8) and 7 passed (7). PROJECT_LINT exits 0. PROJECT_CHECKS reports 11 passed (11) and 5 passed (5). The adversarial file reports 19 passed (19). Each Vitest invocation reports Test Files 1 passed (1).",
+    "A5: The plan has no PASS=N, FAIL=0 or all checks pass claim. The historical exit claims match the logs and the fresh gate commands all exit 0. The exact diff changes no framework contract tests, filters or tracks registry."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git status --short",
+    "git log --format='%h %s' --name-status f99d56d..ebec7d4; git diff --name-status f99d56d..ebec7d4 -- . ':(exclude)measure/**'; git diff --check 45a6ec6..ebec7d4",
+    "python3 -I independent raw-token count at db3e6ac, 45a6ec6, 93b630b and ebec7d4; python3 -I parse the seven saved UX probes",
+    "TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && BENCH_META=1 npx vitest run site-tests/prose-budget.test.ts --maxWorkers=1\" -> exit 0, 28 passed",
+    "TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && BENCH_META=1 npx vitest run site-tests/one-header.test.ts --maxWorkers=1\" -> exit 0, 8 passed",
+    "TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && BENCH_META=1 npx vitest run model-guide-tests/update-pages.test.ts --maxWorkers=1\" -> exit 0, 7 passed",
+    "PROJECT_LINT from test-strategy.md:189 through the same heavy-run wrapper with TMPDIR=/tmp/pg-green and set -o pipefail -> PROJECT_LINT_EXIT=0",
+    "TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && env -u BENCH_TRACK BENCH_META=1 npx vitest run tests/meta/docs-ops-registration.test.ts --maxWorkers=1\" -> exit 0, 11 passed",
+    "TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && env -u BENCH_TRACK BENCH_META=1 npx vitest run tests/meta/go-pricing-legacy-consumers.test.ts --maxWorkers=1\" -> exit 0, 5 passed",
+    "TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && BENCH_META=1 npx vitest run site-tests/prose-budget-adversarial.test.ts --maxWorkers=1\" -> exit 0, 19 passed"
+  ],
+  "changed_files": [
+    "measure/runs/site_prose_20261206/phase-acceptance-p3b-ebec7d4.json",
+    "measure/runs/site_prose_20261206/phase-acceptance-p3b-ebec7d4.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "escalate_human",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis": "correctness", "score": 4, "evidence": "The independent count is 574, and ux-browser-review-f99d56d.log:67 confirms the ranked model cards at 390 px."},
+    {"axis": "test_meaning", "score": 3, "evidence": "The fresh suite passes, but prose-budget.test.ts:518-537 still ignores the render condition."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "The exact Git diff after f99d56d outside measure/ contains only the new adversarial test."},
+    {"axis": "evidence_quality", "score": 4, "evidence": "The seven fresh commands exit 0, but the prerequisite result SHAs still name f99d56d."}
+  ],
+  "reviewer_ratings": [
+    {"reviewer_role": "review-a", "reviewer_route": "openai/gpt-6.2-sol#high", "agreed": true, "score": 4, "evidence": "The restored fallback at docs/results.html:294 and the independent count corroborate the routed-fix verdict."},
+    {"reviewer_role": "review-b", "reviewer_route": "opencode/deepseek-v4.1-flash#high", "agreed": true, "score": 4, "evidence": "Git confirms no product delta after the audited tree, and both fresh export checks pass."},
+    {"reviewer_role": "review-c", "reviewer_route": "opencode/hy4-flash-free#high", "agreed": true, "score": 4, "evidence": "The new one-header run reports eight passes on the same published bytes."},
+    {"reviewer_role": "adversarial", "reviewer_route": "openai/gpt-6.2-sol#high", "agreed": true, "score": 5, "evidence": "The fresh adversarial invocation at ebec7d4 reports Tests 19 passed (19)."}
+  ]
+}

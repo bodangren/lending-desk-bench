@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "role": "phase-acceptance",
+  "track": "site_prose_20261206",
+  "phase": "Phase 1: Prose budget and removal tests",
+  "baseline_sha": "ebec7d4a43a6f55205c671cd719d3a71d0397754",
+  "phase_base_sha": "15c3f94e3512dbfcf7a02a900901096e2b1c36a7",
+  "role_base_sha": "ebec7d4a43a6f55205c671cd719d3a71d0397754",
+  "audited_head_sha": "ebec7d4a43a6f55205c671cd719d3a71d0397754",
+  "status": "fail",
+  "summary": "All seven gate commands exit 0 at ebec7d4. Phase 1 meets the Red evidence requirements. Its late test findings remain in tech debt. Only the prerequisite SHA binding blocks acceptance.",
+  "blocking_findings": [
+    "F1 [Blocker] phase-acceptance: The five prerequisite audits name f99d56d, not a6a24fa. The test-and-run-record exception covers 21ee7f0. It does not cover ee5172d or a6a24fa, which touch plan.md or measure/tech-debt.md outside measure/runs/. The product tree is unchanged, but the required HEAD binding fails. Owner: orchestrator. | CONTEST kept: The product-tree ruling is valid for product bytes, but the role requires the same HEAD or only tests and measure/runs/ in the intervening commits. The new ebec7d4 also changes the spec, strategy, plan, and debt records outside measure/runs/. Cause class: record drift."
+  ],
+  "nonblocking_findings": [
+    "F3 [Nit] phase-acceptance: The Phase 1 case does not assert model-card content. The extended UX confirms populated cards on a ranked page. The test gap remains in plan.md:64 and measure/tech-debt.md:1062.",
+    "F4 [Nit] phase-acceptance: The legacy preview test requires the retired outputs. This is a test issue, not a wrong site output. Plan.md:65 and measure/tech-debt.md:1063,1141 record the follow-up.",
+    "F5 [Nit] phase-acceptance: The board-note and Results import checks use substrings. This is a test issue, not a wrong site output. See plan.md:66 and measure/tech-debt.md:1064."
+  ],
+  "evidence": [
+    "Deviation: plan.md:765–770 accepts the five f99d56d audits as product-tree coverage. Git proves that the only path outside measure/ is the test added by 21ee7f0. The later commits ee5172d, a6a24fa, and ebec7d4 touch only Measure records. This agrees with the product comparison, not the role's narrower same-HEAD exception.",
+    "F2 withdrawn: plan.md:138 and :163 distinguish the reachable closure commit 8a2683f from the historical log reference f8bdced and the pre-Red HEAD 15c3f94. Git history and green-8a2683f.log:5–7 corroborate the correction.",
+    "The original Phase 1 range is 15c3f94..8a2683f. The test commit 0415b37 changes only the three test files and the fixture. The closure commit changes the plan and Red logs. Tasks 1.1–1.7 are marked [x] and cite the responsible commits.",
+    "The inherited Phase 1 task mapping holds: 1.1–1.2 cover the budget and note shape; 1.3–1.5 cover removals; 1.6 covers the header and update contract; 1.7 records Red. FR-4, FR-5, FR-7, and FR-8 also use later lint, review, and regeneration evidence.",
+    "Red log checks: the three files report 11/8, 3/5, and 4/3 failed/passed cases. The combined log reports 18/16, with the same 18 failure titles. This was expected Red, not a failed acceptance gate.",
+    "Review A round 1 F3–F8 remain historical. The later 72fee5e and 2f7fc69 commits add the amended note and collector cases. The prose file now passes 28 cases.",
+    "F3–F5 do not satisfy the late-finding exception in contracts.md:170–176. They name test assertions, not an incorrect output from a Phase 1 product file.",
+    "UX extension reviewed: ux-browser-review-f99d56d.log:56–74 records seven 390/390 px documents, local table scroll, and 10 populated domain cards and 12 score tiles on Qwen3.8 Flash. Chart clipping and the absent Models highlight remain baseline debt. Browser review does not apply to historical Phase 1.",
+    "A5: No all-checks-pass or PASS=N/FAIL=0 claim matches the plan. The Phase 1 Red claims match the labeled logs. The exact Phase 1 diff touches no framework contract tests, filters, or registry, so A3, A4, A6, and A7 are out of scope.",
+    "All seven commands exited 0. The six single-file Vitest runs passed 78 cases in total. The lint command emitted no output. No broad suite, aggregate logic suite, or role gate ran.",
+    "Git confirmed ebec7d4a43a6f55205c671cd719d3a71d0397754 before and after the checks. Status showed only the three declared PM-owned paths."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git status --short; git log --format='%H %P %s' -5",
+    "git diff --name-status f99d56d..HEAD -- . ':!measure/**' -> one added test; git diff --exit-code f99d56d..HEAD -- . ':!measure/**' ':!harness/site-tests/prose-budget-adversarial.test.ts' -> exit 0",
+    "git show --format=short --name-status ebec7d4; git diff a6a24fa..ebec7d4 -- measure/tracks/site_prose_20261206/plan.md measure/tracks/site_prose_20261206/spec.md measure/tracks/site_prose_20261206/test-strategy.md",
+    "rg -in 'PASS=[0-9]+.*FAIL=0|all (checks|tests|gates) pass' measure/tracks/site_prose_20261206/plan.md -> no match",
+    "Plan.md:51 via heavy-run -> exit 0; Test Files 1 passed (1); Tests 28 passed (28)",
+    "Plan.md:52 via heavy-run -> exit 0; Test Files 1 passed (1); Tests 8 passed (8)",
+    "Plan.md:53 via heavy-run -> exit 0; Test Files 1 passed (1); Tests 7 passed (7)",
+    "Test strategy section 3.3 via heavy-run -> exit 0; no output",
+    "Plan.md:56 via heavy-run -> exit 0; Test Files 1 passed (1); Tests 11 passed (11)",
+    "Plan.md:57 via heavy-run -> exit 0; Test Files 1 passed (1); Tests 5 passed (5)",
+    "TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && BENCH_META=1 npx vitest run site-tests/prose-budget-adversarial.test.ts --maxWorkers=1' -> exit 0; Test Files 1 passed (1); Tests 19 passed (19)"
+  ],
+  "changed_files": ["measure/runs/site_prose_20261206/phase-acceptance-p1-ebec7d4.json", "measure/runs/site_prose_20261206/phase-acceptance-p1-ebec7d4.log"],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "escalate_human",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis": "correctness", "score": 4, "evidence": "The three Phase 1 files pass at ebec7d4, and the spec's product behavior is outside the original test-only diff."},
+    {"axis": "test_meaning", "score": 3, "evidence": "The combined Red log records 18 failing cases, while plan.md:64–66 records three remaining test gaps."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "Git shows that 0415b37 changes only three test files and one fixture."},
+    {"axis": "evidence_quality", "score": 4, "evidence": "Plan.md:138 now ties task 1.7 to 8a2683f, and each re-run records its exit code."}
+  ],
+  "reviewer_ratings": [
+    {"reviewer_role": "review-a", "reviewer_route": "minimax-cn-coding-plan/MiniMax-M3.1-Flash", "agreed": true, "score": 5, "evidence": "The original fixture and collector at 0415b37 support the F3–F8 findings in review-a-b300fbf.json."},
+    {"reviewer_role": "review-a", "reviewer_route": "openai/gpt-6.2-sol#high", "agreed": true, "score": 4, "evidence": "The scoped Phase 3d findings match the fresh 28-case prose run."},
+    {"reviewer_role": "review-b", "reviewer_route": "opencode/deepseek-v4.1-flash#high", "agreed": true, "score": 4, "evidence": "The fresh removal and update tests support the scoped removal checks in review-b-f99d56d.json."},
+    {"reviewer_role": "review-c", "reviewer_route": "opencode/hy4-flash-free#high", "agreed": true, "score": 4, "evidence": "The fresh header and update test runs support the static navigation and commit checks in review-c-f99d56d.json."},
+    {"reviewer_role": "adversarial", "reviewer_route": "openai/gpt-6.2-sol#high", "agreed": true, "score": 5, "evidence": "The 19 committed adversarial tests pass again at ebec7d4."}
+  ]
+}

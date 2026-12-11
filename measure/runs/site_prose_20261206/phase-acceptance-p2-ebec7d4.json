@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "role": "phase-acceptance",
+  "track": "site_prose_20261206",
+  "phase": "Phase 2: Trim the prose and remove the extraneous elements",
+  "baseline_sha": "ebec7d4a43a6f55205c671cd719d3a71d0397754",
+  "phase_base_sha": "8a2683f320e942db42f16bc5974397fde3a3bdca",
+  "role_base_sha": "ebec7d4a43a6f55205c671cd719d3a71d0397754",
+  "audited_head_sha": "ebec7d4a43a6f55205c671cd719d3a71d0397754",
+  "status": "fail",
+  "summary": "Run 10305 re-reviewed Phase 2 at ebec7d4. All seven focused commands exit 0. The prose count stays at 574 of 575. The extended browser evidence closes F2. F3 moves to tech debt. F1 and F4 still block acceptance.",
+  "blocking_findings": [
+    "F1 [Blocker] phase-acceptance: All five prerequisite results name f99d56d, not a6a24fa. Commit 21ee7f0 qualifies for the test-only exception. Commits ee5172d and a6a24fa change the plan, and ee5172d also changes tech debt. The orchestrator's ruling confirms identical product files, but those paths are outside the role's tests-or-measure/runs exception. Refresh the prerequisites on the current HEAD without another plan commit after the refresh. | CONTEST kept: Current HEAD is ebec7d4. That commit also changes the spec and test strategy. Product parity is verified, but it does not bind the audits to the revised acceptance record. The role exception covers tests and measure/runs only. Results can name ebec7d4 before the orchestrator commits them under measure/runs. Cause class: record drift.",
+    "F4 [Blocker] phase-acceptance: The Phase 2 generator change removed the All models footer link from all model detail pages. The base template has it at lines 56–58. FR-3 and FR-4 preserve non-prose navigation outside R1–R6, and R7/R8 cover only the index lines. Review C already reported this removal in review-c-eb9c7c9.json:7. The top nav still works, but it does not restore the destination at the footer. | CONTEST kept: Plan lines 168 and 913–917 correctly route R10 to the deletion owner. The spec still does not permit this removal. A reader at the bottom of any model detail page no longer has the footer return link. Restoring 26 two-word links without another change gives 626 counted words. An owner decision must settle the scope and budget before acceptance. Cause class: record drift."
+  ],
+  "nonblocking_findings": [
+    "N1 [Nit] phase-acceptance: green-8a2683f.log does not name the Phase 2 Green family. Plan lines 332–334 retain this deviation. The acceptance route overlaps with Review A, adversarial and UX as the brief allows.",
+    "N2 [Nit] phase-acceptance: Task 2.3 splits the guide note update between cbfbb9a and 0ac3eab. Task 2.9 has no raw regeneration comparison in the historical log. The current index note and template agree.",
+    "N3 [Nit] phase-acceptance: cbfbb9a changed only generated_at in docs/assets/data/bugfix.json outside the two governed export files. No score value changed."
+  ],
+  "evidence": [
+    "HEAD and role base: ebec7d4a43a6f55205c671cd719d3a71d0397754. Phase base: 8a2683f320e942db42f16bc5974397fde3a3bdca, the first Green commit's parent. Tracked worktree is clean.",
+    "Coverage deviation: plan.md:765–770 records the PM ruling. The only path outside measure/ in f99d56d..ebec7d4 is the adversarial test added in 21ee7f0. No product file changed. That commit qualifies for the role exception. ee5172d, a6a24fa and ebec7d4 are record commits outside that exception. The go_catalog precedent does not change the rule for this role.",
+    "F2 withdrawn: The UX result at lines 35–55 records 10 populated By domain cards, 12 score tiles and local table scroll. All seven probe files measure 390 px scroll width and 390 px client width. CSS and site.js match db3e6ac. The existing chart clipping and Models highlight stay in tech debt.",
+    "F3 withdrawn: The unchanged obsolete assertions are test tooling. The Phase 2 late-finding line at plan.md:167 and the follow-up card at measure/tech-debt.md:1141 track the issue. No current user-facing output depends on those assertions.",
+    "F4 check: The base link label contains two counted words. All 26 current detail pages have a top Models link and lack the footer link. Adding the former footer alone would take the count from 574 to 626. The owner route keeps the decision visible, but the plan entry is not a deletion approval.",
+    "The a6a24fa acceptance artifact records the static checks and their file references. No product files changed in a6a24fa..ebec7d4. The checks for R1–R6, K1–K5, the score data and the 18 generated model pages remain applicable.",
+    "The 11 Phase 2 task SHAs still match green-8a2683f.log:8–10. The historical Green evidence stays at 48e0e57. The current fresh prose gate independently confirms fixture equality and the 575-word cap.",
+    "Review A round 1 F1–F8 fixes remain in force: page-owned labels, restored failure-mode markup and fallback, labeled count fields, and the hero and muted-note cases. F9 stays deferred under R7/R8 in spec amendment A3 and plan task 3c.8.",
+    "A5: No matching PASS=N, FAIL=0 or all-checks-pass statement appears in the plan. Phase 2's historical counts match the labeled logs. The exact phase range has no framework contract test, filter or registry change. A3, A4, A6 and A7 are out of scope.",
+    "Fresh runs are single-file through heavy-run with TMPDIR=/tmp/pg-green and pipefail. Each of the six Vitest commands reports one passing file. No broad site suite, aggregate logic suite or separate role gate ran."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git status --short; git diff --name-status f99d56d..ebec7d4 -- . ':!measure/**' -> current SHA; only the three PM-owned untracked paths; only the adversarial test outside measure/",
+    "git log --format='%h %s' --name-status f99d56d..ebec7d4 -> 21ee7f0, ee5172d, a6a24fa, ebec7d4; git diff --name-status a6a24fa..ebec7d4 -- . ':!measure/**' -> no paths",
+    "python3 -I read-only browser probe and footer-token check -> seven 390/390 results; 26 model pages; two words per footer; 626 with footer",
+    "git diff --exit-code db3e6ac..ebec7d4 -- docs/assets/css/site.css docs/assets/js/site.js -> exit 0; git diff --check 8a2683f..48e0e57 -> exit 0",
+    "heavy-run, plan line 51, BENCH_META=1 npx vitest run site-tests/prose-budget.test.ts --maxWorkers=1 -> exit 0, Test Files 1 passed (1), Tests 28 passed (28)",
+    "heavy-run, plan line 52, BENCH_META=1 npx vitest run site-tests/one-header.test.ts --maxWorkers=1 -> exit 0, Test Files 1 passed (1), Tests 8 passed (8)",
+    "heavy-run, plan line 53, BENCH_META=1 npx vitest run model-guide-tests/update-pages.test.ts --maxWorkers=1 -> exit 0, Test Files 1 passed (1), Tests 7 passed (7)",
+    "heavy-run, test strategy section 3.3, PROJECT_LINT (two Python AST/symbol checks, three bash -n checks) -> exit 0, no output",
+    "heavy-run, plan line 56, env -u BENCH_TRACK BENCH_META=1 npx vitest run tests/meta/docs-ops-registration.test.ts --maxWorkers=1 -> exit 0, Test Files 1 passed (1), Tests 11 passed (11)",
+    "heavy-run, plan line 57, env -u BENCH_TRACK BENCH_META=1 npx vitest run tests/meta/go-pricing-legacy-consumers.test.ts --maxWorkers=1 -> exit 0, Test Files 1 passed (1), Tests 5 passed (5)",
+    "heavy-run, BENCH_META=1 npx vitest run site-tests/prose-budget-adversarial.test.ts --maxWorkers=1 -> exit 0, Test Files 1 passed (1), Tests 19 passed (19)"
+  ],
+  "changed_files": ["measure/runs/site_prose_20261206/phase-acceptance-p2-ebec7d4.json", "measure/runs/site_prose_20261206/phase-acceptance-p2-ebec7d4.log"],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "escalate_human",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis": "correctness", "score": 3, "evidence": "The prose budget passes and the ranked domain cards render, but the base footer link at generate-model-pages.py:56–58 is still missing."},
+    {"axis": "test_meaning", "score": 4, "evidence": "The 19 adversarial cases pass and the obsolete suite expectations are separately recorded at plan.md:167."},
+    {"axis": "scope_discipline", "score": 3, "evidence": "The exact Phase 2 diff removes the model footer outside the approved deletion set."},
+    {"axis": "evidence_quality", "score": 4, "evidence": "The six fresh Vitest summaries, lint exit and seven saved browser probes support the scoped checks."}
+  ],
+  "reviewer_ratings": [
+    {"reviewer_role": "review-a", "reviewer_route": "openai/gpt-6.2-sol#high", "agreed": true, "score": 5, "evidence": "The fresh prose gate confirms the fixture count of 574 and the restored failure-mode fallback."},
+    {"reviewer_role": "review-b", "reviewer_route": "opencode/deepseek-v4.1-flash#high", "agreed": false, "score": 3, "evidence": "The earlier deletion check covers removed files and K1–K5 but not the missing model footer in the template."},
+    {"reviewer_role": "review-c", "reviewer_route": "opencode/hy4-flash-free#high", "agreed": true, "score": 4, "evidence": "The five-link source nav passes and the original Review C result identified the separate footer removal."},
+    {"reviewer_role": "adversarial", "reviewer_route": "openai/gpt-6.2-sol#high", "agreed": true, "score": 5, "evidence": "The same focused adversarial file passes all 19 cases at ebec7d4."}
+  ]
+}

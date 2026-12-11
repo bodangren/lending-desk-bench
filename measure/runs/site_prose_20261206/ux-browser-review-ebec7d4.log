@@ -1,0 +1,41 @@
+UX browser review rebind. Run ID 10298. Route: openai/gpt-6.2-sol#high.
+Verdict: PASS for the prose trim. Phase base: f9aeefb7c826470fecca1e53d51da562884f6f8b.
+Role base and audited HEAD: ebec7d4a43a6f55205c671cd719d3a71d0397754.
+rebind of ux-browser-review-f99d56d: product tree byte-identical, record diffs read
+
+The range adds one adversarial test outside measure/. The remaining commits change records. The product diff is empty.
+The prior log holds the original Chrome commands and scope checks. The rebind retains all 15 screenshots, seven mobile probes and three accessibility snapshots.
+All seven 390 px documents measure 390/390 px. Ranked Qwen3.8 Flash shows 12 score tiles and 10 populated domain cards. The wide tables scroll locally.
+N2 remains the wide Evidence cell. N4 and N5 retain the baseline chart clipping and missing Models highlight. F1 and F2 remain withdrawn as blockers.
+N1 and N3 remain resolved as originally described. The loaded Results DOM shows the failure list and Skills runs.
+
+Record review:
+- The Late finding notes defer test and record gaps. Task 1.7 now cites 8a2683f. They do not alter the browser requirements or product.
+- R10 records the dropped All models footer link as an owner decision under task 3c.8. No task waits on it. Git verifies the base link and its absence now.
+- The coverage ruling supports carrying the evidence across unchanged product bytes. This result uses exact HEAD binding.
+- Spec A5 and strategy section 6 add Phase 3d to the acceptance set. Task 3c.6d records the new gate. Strategy §11.6 did not change.
+- The historical acceptance notes precede the complete 390 px evidence. The prior artifact now contains the measurements and ranked detail views.
+- The plan records the shared OpenAI route with Review A and adversarial testing. The prior findings and route stay unchanged.
+
+Commands:
+- git rev-parse HEAD; git log --oneline f99d56d..ebec7d4; git status --short.
+- git diff --name-only f99d56d ebec7d4 -- . ':!measure'; git diff f99d56d ebec7d4 -- docs harness README.md.
+- git diff --exit-code f99d56d ebec7d4 -- docs README.md harness ':!harness/site-tests/prose-budget-adversarial.test.ts'; git diff --name-status HEAD -- docs harness README.md.
+- git diff f99d56d..ebec7d4 for plan.md, spec.md, test-strategy.md and measure/tech-debt.md.
+- git grep at db3e6ac and ebec7d4 for All models. Git grep at ebec7d4 for the coverage ruling, R10 and missing 390 px check.
+- python3 -I verified the source audit, seven viewport measurements and browser evidence files.
+- No browser rerun, role gate or commit.
+
+MEASURE_AGENT_RESULT
+run_id: 10298
+role: ux-browser-review
+status: complete
+track: site_prose_20261206
+phase: Phase 3d: Close the Review A round 2 findings
+commits: none
+tests_run: Git confirmed product parity and record scope. Python verified seven retained 390 px probes. No role gate ran.
+files: measure/runs/site_prose_20261206/ux-browser-review-ebec7d4.json; measure/runs/site_prose_20261206/ux-browser-review-ebec7d4.log
+plan_updates: none
+known_failures: No in-scope blockers. N2, N4 and N5 remain nonblocking. R10 is deferred to the owner.
+handoff: Orchestrator: use the new audit pair bound to ebec7d4.
+END_MEASURE_AGENT_RESULT

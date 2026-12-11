@@ -1,0 +1,34 @@
+Run ID: 10302
+Route: openai/gpt-6.2-sol#high
+Phase base: f9aeefb7c826470fecca1e53d51da562884f6f8b
+Role base and current audited HEAD: ebec7d4a43a6f55205c671cd719d3a71d0397754
+Final verdict: FAIL. The prerequisite HEAD mismatch remains.
+
+F2 withdrawn: All seven browser probes show 390 px scroll width and 390 px client width.
+The ranked probe shows 10 populated domain cards. The extended UX log records 12 populated score tiles.
+The Soft score clipping and missing Models highlight remain baseline UX debt.
+
+F1: The five prerequisite results still bind to f99d56d.
+Git confirms that outside measure/ the only change is the adversarial test.
+Commit 21ee7f0 qualifies for the exception.
+Commits ee5172d, a6a24fa and ebec7d4 touch Measure paths outside measure/runs/.
+The final record commit also changes the spec and strategy.
+The product parity ruling at plan.md:765-770 does not satisfy the acceptance rule.
+Cause class: record drift. This requires no Green remediation.
+
+No owned test, lint check, project check, or adversarial case ran.
+No exit code or fresh budget count is available.
+
+MEASURE_AGENT_RESULT
+role: phase-acceptance
+status: blocked
+track: site_prose_20261206
+phase: Phase 3d: Close the Review A round 2 findings
+commits: none
+tests_run: none; prerequisite HEAD mismatch stopped the acceptance runs
+files_changed: measure/runs/site_prose_20261206/phase-acceptance-p3d-ebec7d4.json; measure/runs/site_prose_20261206/phase-acceptance-p3d-ebec7d4.log
+plan_updates: none
+known_failures: F1 remains. The prerequisites target f99d56d and three later commits do not qualify for the test-only exception. F2 withdrawn.
+handoff: Escalate the kept F1 to the user. Refresh the five prerequisites at ebec7d4. Store the new reviews under measure/runs/ without a further plan, spec or debt commit before acceptance.
+END_MEASURE_AGENT_RESULT
+RESULT: FAIL

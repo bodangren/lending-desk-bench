@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "status": "pass",
+  "summary": "Rebind of review-c-f99d56d to audited HEAD ebec7d4a43a6f55205c671cd719d3a71d0397754. The product tree is byte-identical to f99d56d; only the adversarial test file and measure/ record files changed. Review C still passes with zero blocking findings. All 31 published pages (four docs/*.html plus docs/models/index.html and 26 model pages) hold one nav.site-nav, one hero, one active nav link, the five labels Overview/Methodology/Results/Models/Tracks in order, and disk-resolving nav targets; no page links to a removed page. The 18 generated model pages are byte-for-byte equal to harness/generate-model-pages.py output, and neither that generator nor any model page changed. No inline module or site.js reads the five re-added empty-string export keys; those keys exist, hold empty strings, and cause no empty, 'undefined' or 'null' rendering. The failure-mode block of docs/results.html is data-driven from domain_trust and its fallback equals the base db3e6ac string. The rewritten pages have no duplicate ids or unbalanced tags. The pipelines still name no removed HTML page and commit only data files, docs/index.html and benchmark-id model pages.",
+  "blocking_findings": [],
+  "nonblocking_findings": [],
+  "evidence": [
+    "rebind of review-c-f99d56d: product tree byte-identical, record diffs read.",
+    "Provenance: git rev-parse HEAD = ebec7d4a43a6f55205c671cd719d3a71d0397754, which equals the supplied audited_head_sha and the role_base_sha; HEAD is current; phase_base_sha f9aeefb7c826470fecca1e53d51da562884f6f8b resolves to a commit; git status --short shows only .opencode/, harness/harness/ and harness/wt.txt as untracked and untouched.",
+    "Rebind product check: git diff --name-only f99d56d ebec7d4 -- . ':!measure' lists only harness/site-tests/prose-budget-adversarial.test.ts; git diff f99d56d ebec7d4 -- docs harness README.md shows one file, +269 insertions, that same test. Every product file this result rests on is byte-identical to the audited f99d56d tree.",
+    "Record diffs read: git diff f99d56d ebec7d4 over plan.md, spec.md, test-strategy.md and tech-debt.md. No change touches a claim this result rests on. The plan adds the orchestrator coverage ruling (record-only measure/ commits and the adversarial test commit 21ee7f0 leave the product tree byte-identical, so the audits at f99d56d cover HEAD); late findings for Phase 1 (F3, F4, F5), Phase 2 (F3, F4) and Phase 3b (F2, F3, F4, F5); item R10 (the dropped All models footer link, an owner decision under 3c.8, deferred:deletion); Phase 3d acceptance task 3c.6d and five phase results; and task 1.7 now records the reachable evidence commit 8a2683f with a note that the Red log named f8bdced. spec.md amendment A5 and test-strategy.md section 6 add Phase 3d only. test-strategy.md sections 11.1 and 11.4 are unchanged, so contract_applicability stays applicable.",
+    "Late-finding separation: the Phase 2 finding about preview-gate.test.ts and update.test.ts still expecting removed pages is test-tooling debt. It does not change this result's pipeline claim, which reads the product scripts update.sh, preview.sh, cron-daily.sh and export-site-data.py. Those scripts are byte-identical and hold no removed HTML page reference. The UX runtime finding that no Models link stays active on model detail paths is pre-existing at db3e6ac, was withdrawn as out of scope, and belongs to the UX browser role; this result checks static markup only.",
+    "contract_applicability: applicable. test-strategy.md section 11.1 row 3c marks Review C applicable, section 11.4 states it applies to all five phases and that Phase 3/3b/3c run the same nav, target-resolution and pipeline checks over the final tree. The exact Phase 3d diff f9aeefb..f99d56d changes the two rewritten pages, the export generator, benchmark.json, tracks.json, the fixture, the prose test and measure records, all inside Review C wiring/markup scope.",
+    "(1) Nav check: read-only python3 -I HTMLParser scan over all 31 published HTML files found 31/31 with (nav=1, hero=1, active=1, five labels in order) and zero problems (PROBLEM_COUNT 0). Recursive find of docs/**/*.html = 31. Every nav href resolves on disk after fragment/query removal; no nav href names real-work.html or review.html. The template in harness/generate-model-pages.py:30-41 holds the same five labels with one active Models link and the hero header at line 43.",
+    "(2) Generator parity: python3 -I importlib load of harness/generate-model-pages.py and TEMPLATE.format over the 18 ids in benchmark.json produced output byte-for-byte equal to all 18 committed docs/models/<id>.html files (EXPECTED_PAGE_COUNT 18, MISMATCH_COUNT 0). git diff --name-status 062ce15..HEAD -- harness/generate-model-pages.py docs/models/ is empty.",
+    "(3) Page wiring: python3 -I key-existence walk of the regenerated benchmark.json and tracks.json resolved every data.<chain>/b.<chain>/trust.<chain>/delta.<chain> access in the five main pages against its source file with DEAD_KEY_COUNT 0. site.js only fetches the two JSON files (loadData line 110, loadTracks line 21) and reads no individual key. No inline module or site.js reads benchmark.arms.a/b, benchmark.scoring.note, benchmark.executor.note or tracks executor.note; a python3 -I probe confirmed all five keys exist and hold empty strings. The executor hits are per-row provenance via execLabel, the scoring hit is b.scoring.scored_checks (81), and data.history?.note reads the non-empty history.note with an '|| \"\"' fallback. No page renders an empty element or 'undefined'/'null' from the trim.",
+    "(4) Failure-mode block: docs/results.html:279-295 builds each mode as an <li> from trust.models cells' failures/gaps and renders <ul class=\"muted\">${modes.join(\"\") || \"<li>No failure modes.</li>\"}</ul>. domain_trust holds models (18), checks, rule.n_min=2, failures and gaps lists, and non-safe cells. git show db3e6ac:docs/results.html line 305 holds the identical expression.",
+    "(5) Markup integrity: git diff 062ce15..HEAD of the two pages is text-only plus the JS fallback string and one balanced new <p class=\"section-lede\"> in methodology.html. python3 -I HTMLParser check on docs/results.html and docs/methodology.html reported dup_ids=[], unclosed=[] and unbalanced=[] for both pages. The rewritten notes and lede each render in their own element.",
+    "(6) Pipelines: the literal grep for 'real-work.html|review.html' in harness/model-guide/update.sh, harness/model-guide/preview.sh, harness/cron-daily.sh and harness/export-site-data.py returned NONE; other hits are data paths such as review.json and review-scores. All four removed page/template files are ABSENT. update.sh COMMIT_REL (lines 256-259) and cron-daily.sh PUBLISH_PATHS (lines 99-106) hold only data files and docs/index.html, with benchmark-id model pages admitted by a separate guard.",
+    "Gate logs (cited, not re-run): green-5adcc01.log:56-60 records prose-budget.test.ts exit 0 (28 passed), one-header.test.ts exit 0 (8 passed), update-pages.test.ts exit 0 (7 passed), PROJECT_CHECKS exit 0 (16 passed) and PROJECT_LINT exit 0; fixture currentCount 574 against budget 575.",
+    "Re-review context: no CONTEST item was routed to this run and the earlier review-c-062ce15 pass had zero findings, so nothing is withdrawn or kept. No new finding was raised, so the late-finding stop rule does not apply. This rebind keeps the findings and notes of review-c-f99d56d and adds the coverage ruling, the late findings, R10, task 1.7 evidence and the Phase 3d acceptance routing recorded in the measure/ commits."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git diff --name-only f99d56d ebec7d4 -- . ':!measure'; git diff --stat f99d56d ebec7d4 -- docs harness README.md; git log --oneline f99d56d..ebec7d4; git status --short",
+    "git diff f99d56d ebec7d4 -- measure/tracks/site_prose_20261206/plan.md measure/tracks/site_prose_20261206/spec.md measure/tracks/site_prose_20261206/test-strategy.md measure/tech-debt.md",
+    "git rev-parse HEAD; git log --oneline -15; git rev-parse --verify <sha>^{commit} for both bases",
+    "git diff --name-status f9aeefb..HEAD; git diff --name-status 062ce15..HEAD -- harness/generate-model-pages.py docs/models/",
+    "python3 -I read-only HTMLParser nav/hero/active/label/href scan over all 31 published HTML files",
+    "python3 -I importlib load of harness/generate-model-pages.py and TEMPLATE.format parity check over 18 model pages",
+    "grep -rInE over docs/**/*.html and docs/assets/js/site.js for .arms, scoring.note, executor.note, .note and executor reads",
+    "python3 -I key-existence check of data chains in the five main pages against benchmark.json and tracks.json; python3 -I probe of the five empty-string keys",
+    "git show db3e6ac:docs/results.html | grep -n -A5 -B2 trust-failures; python3 -I probe of domain_trust keys and non-safe cells",
+    "python3 -I HTMLParser duplicate-id and unbalanced-tag check on docs/results.html and docs/methodology.html",
+    "grep -nE 'real-work\\.html|review\\.html' in the three pipelines and the export; sed -n on COMMIT_REL and PUBLISH_PATHS; test -e on the four removed files",
+    "grep of measure/runs/site_prose_20261206/green-5adcc01.log for the gate summary lines"
+  ],
+  "changed_files": [
+    "measure/runs/site_prose_20261206/review-c-ebec7d4.json",
+    "measure/runs/site_prose_20261206/review-c-ebec7d4.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "opencode/hy4-flash-free#high",
+  "ratings": [
+    {"axis": "correctness", "score": 5, "evidence": "python3 -I scans prove 31/31 pages with one nav, one hero, one active link, five resolving labels and 18/18 model pages equal to generator output; the rebind product tree is byte-identical."},
+    {"axis": "test_meaning", "score": 4, "evidence": "green-5adcc01.log:56-60 records prose-budget 28 passed, one-header 8 passed, update-pages 7 passed and PROJECT_CHECKS 16 passed; this role cited rather than re-ran the product suite."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "git rev-parse HEAD = ebec7d4 and git diff f99d56d ebec7d4 shows only the adversarial test outside measure/; record diffs add Phase 3d routing and late findings without changing product claims."},
+    {"axis": "evidence_quality", "score": 5, "evidence": "Every claim rests on a command result or file:line, for example docs/results.html:292-295 for the fallback and harness/generate-model-pages.py:30-43 for the template nav."}
+  ],
+  "phase_base_sha": "f9aeefb7c826470fecca1e53d51da562884f6f8b",
+  "role_base_sha": "ebec7d4a43a6f55205c671cd719d3a71d0397754",
+  "audited_head_sha": "ebec7d4a43a6f55205c671cd719d3a71d0397754",
+  "head_current": true,
+  "contract_applicability": "applicable",
+  "ux_applicability": "applicable",
+  "webbridge_status": "not_run",
+  "webbridge_evidence": {
+    "screenshots": [],
+    "accessibility_snapshots": [],
+    "interactions": []
+  },
+  "track": "site_prose_20261206",
+  "phase": "Phase 3d: Close the Review A round 2 findings",
+  "role": "review-c"
+}

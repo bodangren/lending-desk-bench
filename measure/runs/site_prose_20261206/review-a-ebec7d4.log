@@ -1,0 +1,46 @@
+Review A rebind. run_id 10292. Route: openai/gpt-6.2-sol#high.
+Track: site_prose_20261206. Task 3c.1. Verdict: pass.
+Phase base: f9aeefb7c826470fecca1e53d51da562884f6f8b.
+Role base and audited HEAD: ebec7d4a43a6f55205c671cd719d3a71d0397754.
+Prior evidence: review-a-f99d56d.json and review-a-f99d56d.log.
+rebind of review-a-f99d56d: product tree byte-identical, record diffs read
+
+Git confirmed the supplied HEAD. The only path outside measure/ added since
+f99d56d is harness/site-tests/prose-budget-adversarial.test.ts. The diff of
+docs/, the other harness files and README.md is empty. The three record
+commits affect only measure/. The adversarial log records 19 passes and
+exit 0. This rebind ran no tests and no role gate.
+
+F2, F3, F10, F11 and F12 stay closed. The same code keeps the all-safe
+fallback, checks card labels and excludes the failure-mode block. The notes
+still describe the correct elements, and the five export strings stay empty.
+The unchanged counted inputs give 574 against 575. A two-word generated
+title increase would still exceed the budget.
+
+F14 and F15 stay in tech-debt. F16 closes as a routing note. Plan task 3c.6d
+now schedules Phase 3d acceptance, and 3c.7, spec A5 and strategy section 6
+list it as a prerequisite. The plan names Phase 3d for this review. The
+strategy still names Phase 3b for the earlier review gate.
+
+The new Late finding lines preserve the earlier test and evidence gaps as
+debt. F6, F7, F8 and F13 remain in debt. R10 records the earlier All models
+footer removal as a deferred owner item. The model files did not change.
+Task 1.7 now cites 8a2683f, the reachable Red record commit. The plan notes
+the old f8bdced reference and identifies 15c3f94 as the pre-Red HEAD.
+The product parity ruling is correct. This rebind supplies exact provenance
+for the acceptance roles and does not rely on a waiver.
+The extended UX record adds rankings and 390 px checks, not product changes.
+
+MEASURE_AGENT_RESULT
+role: review-a
+status: complete
+track: site_prose_20261206
+phase: Phase 3d: Close the Review A round 2 findings
+commits: ebec7d4a43a6f55205c671cd719d3a71d0397754
+tests_run: No tests or role gate run. Verified Git parity and read the committed role logs.
+files_changed: measure/runs/site_prose_20261206/review-a-ebec7d4.json, measure/runs/site_prose_20261206/review-a-ebec7d4.log
+plan_updates: none
+known_failures: No Phase 3d blocker. F14 and F15 remain nonblocking. F16 is closed.
+handoff: Run the Review A role gate on ebec7d4. Run ID 10292; openai/gpt-6.2-sol#high.
+dispositions: none
+END_MEASURE_AGENT_RESULT
