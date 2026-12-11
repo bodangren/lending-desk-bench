@@ -144,10 +144,15 @@ counts are `tasks`, `known`, `accepted`, `runs`, `error`, `escapes`, and
 field. It does not come from `pass + fail`.
 
 The counted rules stay. A build row is counted only when
-`tasks >= MIN_COUNT` (5), the rate is not null, no count is missing, and
-`accepted <= known <= tasks`. A row that fails a rule keeps its reason. The
-reasons are for example `tasks 3 below MIN_COUNT 5`, `accepted, known and
-tasks out of order`, and `missing known`.
+`tasks >= MIN_COUNT` (5), no count is missing, and
+`accepted <= known <= tasks`. A checker route row keeps its rate rule. A row
+that fails a rule keeps its reason. The reasons are for example
+`tasks 3 below MIN_COUNT 5`, `accepted, known and tasks out of order`, and
+`missing known`.
+
+Amendment 2026-12-11 (Review A F1): a null first-round rate does not make a
+producer route row not counted; `first_round_accepted` is null then. The
+picker judges the floor.
 
 A row whose numbers sit below a floor stays a published row with true counts.
 The picker judges the floor.
@@ -208,6 +213,10 @@ changes.
   orchestrator sends that output to the PM.
 - **AC-4:** The logic gates stay green. G-META-1 and G-META-2 pass with
   `new_red` 0.
+- **AC-5:** A producer route row with `tasks >= 5` and a null first-round rate
+  is counted with `first_round_accepted` null (`deepseek-flash#high`: tasks 23,
+  known 4, accepted 1; `minimax-m3.1-flash`: 28, 8, 4;
+  `tinsel-alpha-free`: 45, 2, 2).
 
 ## Out of scope
 

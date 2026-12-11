@@ -227,10 +227,61 @@ result is exit 0 with `new_red` 0.
   `routes of mixed effort` rows is 0. The `cost-order show green` step stays
   open for the orchestrator.
 
+## Phase 1b: Count rows on task counts (Review A F1)
+
+- [ ] 1b.1 Red: Add `harness/tests/meta/evidence-real-work-counted.test.ts`.
+  The three live rows give `counted` true, `first_round_accepted` null, and no
+  reason `null rate`. The rows are `deepseek-flash#high` (tasks 23, known 4,
+  accepted 1), `minimax-m3.1-flash` (28, 8, 4), and `tinsel-alpha-free`
+  (45, 2, 2). A row with tasks 3 stays `tasks 3 below MIN_COUNT 5`. A row
+  with `known > tasks` stays `accepted, known and tasks out of order`.
+  Amend the existing FR-4 case that expects `null rate` for a producer route
+  row. The case is `harness/tests/meta/evidence-real-work-routes.test.ts`,
+  title `FR-4: a source without a rate is not counted and names the null
+  rate` (check label `FR-4 the null rate reason`). The Red round edits that
+  case with the spec amendment of 2026-12-11 as its reason, as the 1.1a round
+  did. New cases go in the new file. The checker route row keeps its rate
+  rule. Owner role: mid-red.
+- [ ] 1b.2 Red gate: Run the role gate for `mid-red`. The baseline is the
+  Phase 1b `role_base_sha`. The new cases must fail for the right reason on
+  the current code. Owner role: mid-red.
+- [ ] 1b.3 Green: Make the smallest change in `harness/export-evidence.py`.
+  Change the new path only. A producer route row is counted on its task
+  counts alone: `tasks >= 5`, no count missing, and
+  `accepted <= known <= tasks`. A null rate leaves `first_round_accepted`
+  null and does not block the count. The legacy path does not change.
+  Owner role: jr-green.
+- [ ] 1b.4 Green gate: Run one test file at a time through `heavy-run.sh`.
+  Run `evidence-real-work-counted.test.ts`,
+  `evidence-real-work-routes.test.ts`, `real-work-routes.test.ts`,
+  `ingest-known.test.ts`, `evidence-file.test.ts`,
+  `standing-routine.test.ts`, and `watch-catalog.test.ts`. Then run G-META-1
+  and G-META-2 against the baseline. `new_red` may name only the two
+  `go_catalog` Red keys of
+  `tests/meta/go-catalog-selector-priced.test.ts`. Owner role: jr-green.
+- [ ] 1b.5 Publish: Run the hand ingest, then the job, as in task 1.5. Add the
+  opencode binary override. The three ingest outputs stay in the working
+  tree. Owner role: orchestrator.
+
 ## Phase 2: After shipping
 
-- [ ] 2.1 Review A for the fix. Check the row identity, the effort mapping,
+- [x] 2.1 `d30138e` Review A for the fix. Check the row identity, the effort mapping,
   the count units, the counted rules, the legacy path, and the published rows.
+  Owner role: review-a.
+
+  Evidence:
+  - Review A at HEAD `d30138e3857fb37d951ee10e795f1eb5274a3c17`. Route
+    `volcengine-agent-plan/glm-5.4#high`, run_id 10194. Artifacts
+    `measure/runs/real_work_rows_20261211/review-a-p2-d30138e.json` and
+    `.log`.
+  - FR-1, FR-2, FR-3, FR-5 and FR-6 hold in the diff `5720b88..d30138e`. The
+    three Red files pass at HEAD with 11, 11 and 3 checks. Revision 14 holds
+    0 rows with the reason `routes of mixed effort`, and every build row
+    keeps `accepted <= known <= tasks`.
+  - F1 is blocking: the `null rate` counted rule hides three below-floor
+    build rows from the picker. Fix round for Phase 1b.
+  - F2 to F7 are nonblocking and go to `measure/tech-debt.md`.
+- [ ] 2.1a Close Review A F1 (rerun Review A on the final HEAD after 1b.4)
   Owner role: review-a.
 - [ ] 2.2 Closeout. The track is a light lane. No final acceptance runs.
   Archive the track and update the registry. Owner role: orchestrator.

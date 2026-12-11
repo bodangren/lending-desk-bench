@@ -592,3 +592,36 @@
   lines. A space in a path stays intact, but the format regex in strategy
   section 11 rejects it. All 537 live paths use the supported format.
 - Status: non-blocking. All synthetic findings use synthetic inputs only.
+
+## 2026-12-11 - real_work_rows notes
+
+- Owner: `orchestrator`.
+- Source: `measure/runs/real_work_rows_20261211/review-a-p2-d30138e.json`
+  and `.log`.
+- F2: the committed `docs/assets/data/real-work.json` holds no
+  `producer_routes` table. An export without a fresh ingest republishes the
+  mixed-effort rows. The job does not ingest on a skip day (FR-25). The hand
+  ingest outputs stay dirty in the working tree. Follow-up: FR-27 ingest on a
+  skip day.
+- F3: the new path publishes the placeholder route `x/y` as a build row with
+  the model key `y`. The source is one green test-session row with 4 open
+  runs. The legacy path dropped the row. Fix: `route_row_identity` returns
+  None for the literal route `x/y`.
+- F4: a route row takes `known` null when one source row lacks the key. The
+  case is live for `opencode/deepseek-v4.1-flash#high`. Fix: `apply_known`
+  sets `known` 0 on a producer row whose tasks equal 0. Add a mixed-row Red
+  case.
+- F5: a document with `producer_routes` and without `checker_routes` loses
+  every checker row without an error. Fix: raise the renamed-envelope Fail
+  when `checker_routes` is not a list.
+- F6: no test covers a gate row without `known`, mixed `known` values, or a
+  missing `checker_routes`.
+- F7: AC-4 as written fails. G-META shows `new_red=2` from the `go_catalog`
+  Red file `tests/meta/go-catalog-selector-priced.test.ts`. The closeout
+  states this exception.
+- Job fault: the skip-day rerun fails. The selector resumes from a skip-day
+  record with no model. The model is null, then the log says `DAILY FAIL
+  pick`.
+- Job fault: the `opencode` symlink is missing after the 14:49 update of
+  `@opencode/cli`.
+- Status: non-blocking.
