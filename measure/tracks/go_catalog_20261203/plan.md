@@ -580,6 +580,67 @@ TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.s
   Late finding RA-20c: one-fix-round (the regrade drops an unreadable candidate and ends exit 0 with the prior stale go block, so a downstream consumer reads the wrong price)
 - Late finding ADV-1: one-fix-round (the recost CLI replaces the stored economics from a snapshot body that cannot be encoded as UTF-8 and exits 0, so a downstream consumer reads a wrong price); STARTED by PM decision 2026-12-07 08:30
 
+## Phase 4b: Close the Phase 4 acceptance findings
+
+The Phase 4 acceptance at `ff8fae3` failed with five findings. F3 and F4
+need a fix round. F1 and F2 need fresh Phase 4 reviews and adversarial
+testing on the integrated HEAD. F5 waits for the owner.
+
+- [ ] 4b.1 Red: Add
+  `harness/tests/meta/go-catalog-selector-priced.test.ts` and
+  `harness/tests/meta/fixtures/go-catalog/deny-fetch.mjs`. Committed tests
+  are immutable, so the new cases live in a new file. The selector cases
+  cover the price eligibility rule of F3. A served chat model with no valid
+  public price sits in `publicCatalog.live` and in `publicCatalog.unpriced`.
+  Assert the exact eligible candidate set. Assert that the daily pick never
+  returns that model.
+
+  A priced and served model stays a candidate. A priced but unserved model
+  stays excluded as unservable. A free model with explicit zero prices
+  stays eligible. The fixture cases cover F4. The fixture is a
+  `node --import` preload. It makes every `fetch` to a non-loopback host
+  throw `network access in test`.
+
+  Loopback and `file:` URLs pass. Add a case that NET_GUARD blocks a
+  non-loopback fetch from a `run.sh` driver test. The fixture follows the
+  NET_GUARD rule of test-strategy.md lines 71-73. Owner role: mid-red.
+- [ ] 4b.2 Red gate: Run the role gate for `mid-red`. The new selector cases
+  must fail for the right reason on the current code. The unpriced model
+  comes back as a candidate. The fixture cases pass. Owner role: mid-red.
+- [ ] 4b.3 Green: Restore the public price eligibility check in
+  `harness/daily-pick.ts`. Keep the later bench_evidence behavior. The
+  `go-pricing.json` policy row does not gate a model. The served list proves
+  the run path. Change nothing else.
+
+  Run the targeted tests. Run the schedule tests. Run the NET_GUARD run of
+  the regression list of test-strategy.md section 10.5. Owner role: jr-green.
+- [ ] 4b.4 Green gate: Run GATE_LOGIC and GATE_CHANGE through `heavy-run.sh`.
+  Run GATE_PARSE on both logs. Run NET_GUARD on the regression list and save
+  the evidence. Apply the SCHEDULE_SET subset rule of test-strategy.md
+  section 3. Owner role: jr-green.
+- [ ] 4b.5 Reviews A, B, C, and adversarial: Run the four roles on the
+  integrated Phase 4 HEAD. The integrated HEAD holds fix round 5 and the
+  bench_evidence follower changes to `harness/daily-pick.ts`,
+  `harness/cron-daily.sh`, and `README.md`.
+
+  Each role uses a fresh pick. Each role uses a family other than Red,
+  Green, and the final acceptance route. Owner roles: review-a, review-b,
+  review-c, adversarial-testing.
+- [ ] 4b.6 Phase acceptance: Run the phase acceptance for Phase 4 at the
+  final HEAD. Write the result to
+  `measure/runs/go_catalog_20261203/phase-acceptance-p4-<sha>.json`. The
+  `phase` field reads exactly
+  `Phase 4: Gate runs and price each score from its run`. Owner role:
+  phase-acceptance.
+- [b] 4b.7 F5: Delete `reports/go-pricing.sha`. The MARKER_RETIRED file
+  clause requires the file to be absent. The clause sits in spec.md lines
+  156-158 and test-strategy.md lines 91-92. The file is gitignored.
+
+  (deferred:deletion) The owner approves the deletion. The PM opens the
+  owner task. Task: pending. Closeout may pass with this item open as a
+  recorded gap only if the owner has not answered. The final acceptance
+  names it as a note.
+
 ## Phase 5: Verify raw score economics and regrade
 
 - [x] 5.1 `cde70a7` Red: Add
@@ -830,5 +891,8 @@ TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.s
   (0 bytes). Cleanup restored the three dirty `docs/` files to HEAD; the tree
   is clean apart from this plan and the preserved untracked paths. Evidence
   commit `e3d6563`.
+- [ ] 6.3 Final acceptance rerun after 4b.6 (the earlier result
+  final-acceptance-ff8fae3.json is blocked for the missing Phase 4
+  acceptance). Owner role: final-acceptance.
 - [ ] 6.2 Close and archive the track. Record commit and evidence paths in the
   registry and closeout artifact. Owner role: closeout.
