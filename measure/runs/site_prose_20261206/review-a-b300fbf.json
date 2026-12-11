@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "status": "fail",
+  "summary": "The prose trim holds the FR-1 budget and every note has 4 to 10 words, but the published notes name elements their page does not show and the failure-mode lines stay long outside the note rule, so FR-2 and FR-7 fail on the delivered pages. An independent count of the same rule gives 536 words at HEAD against a budget of 570 and a base count of 5734, so FR-1 holds. The Red note rule cannot see either defect: it reads one global element-name list and its list-item branch is dead, because no published page holds a list item any more.",
+  "blocking_findings": [
+    "F1 [Blocker] prose-shape/fr-7: Bullet notes name elements that their page does not show. docs/methodology.html:35 \"Task table lists features\", :40 \"Isolation precedes trust table\", :55 \"Grading table shows weights\", :60 \"Scenario table shows identifiers\", :65 \"Domain table shows titles\", :71 \"Trust table shows verdicts\", :101 \"Economics table shows costs\" and the hero lede at :29 \"Grading domain table below\" name tables; the page holds one table, the probe map at docs/methodology.html:76. docs/tracks.html:31 \"Track legend shows axes percentages of maximum\" names a legend; the page holds no legend. docs/results.html:306 \"Skills table shows paired scores\" names a table; the Skills runs block at docs/results.html:299-314 holds paragraphs. docs/models/index.html:29 \"Table shows scores rates\" and :73 \"History table shows unranked rows\" name tables; the page holds cards only. The prose value history.note renders at docs/models/index.html:73 and the eleven domains.*.why values render at docs/methodology.html:118 and harness/generate-model-pages.py:209; each names a table that the page does not show. Rationale: FR-7 states that a bullet note names an element that the same page already shows. A reader of the published methodology page sees seven notes about tables and one probe map table.",
+    "F2 [Blocker] prose-shape/fr-2: The failure-mode block keeps long explanations and was moved out of the note rule. docs/results.html:290 renders each failure mode as a p element; the base commit db3e6ac rendered the same lines as li elements at docs/results.html:300. The published lines run from 20 to 143 words, for example \"GLM-5.3-Flash - E risk - E.pending - spec: checkout pending control - graded 9 of 2 needed - failed 2\". No published page holds a list item any more, so the Red collector branch for list items is dead and the shape rule no longer sees these lines. Rationale: FR-2 states that every explanation that stays in the published site is a bullet note of 4 to 10 words. K2 keeps the failure modes, so the lines must be shortened, not re-marked as paragraphs.",
+    "F3 [Blocker] test-meaning: The Red note rule cannot detect F1 or F2. harness/site-tests/prose-budget.test.ts:171 reads one global list, FIXTURE.elementNames = [legend, table, graph], for every note of every page, while test-strategy.md section 1.2, section 8.5 and section 8.6 require the element names of each note own page and name \"a note that names no element passes\" as the falsification condition. The fixture holds no note list, though section 8.5 says the case reads the note list of the fixture. The collector pattern at harness/site-tests/prose-budget.test.ts:110 also matches link elements, which produced the 506-word blob in measure/runs/site_prose_20261206/red-prose-budget.log:44. Rationale: the gate set exits 0 while every F1 note passes, so the FR-2 and FR-7 claims of plan task 2.1 are unproven."
+  ],
+  "nonblocking_findings": [
+    "F4 [Major] fixture-current-count: harness/site-tests/fixtures/prose-budget.json:1 holds currentCount 5708, the Red-round value. The counted prose at HEAD is 536 under the same rule. FR-1 and FR-9 require the fixture to hold the current count. No test reads the field, so the stale value causes no false pass.",
+    "F5 [Major] fixture-baseline-count: harness/site-tests/fixtures/prose-budget.json:1 holds baselineCount 5708, but the counted prose at the base commit under the implemented rule is 5734. The Red log states it in its own budget message at measure/runs/site_prose_20261206/red-prose-budget.log:32 \"Baseline relationship count: 5734; baseline 5708; budget 570\". FR-1 requires the baseline to count the base prose the same way as the current count. The budget 570 is stricter than the required one tenth of 5734, so the FR-1 verdict does not change.",
+    "F6 [Major] fixture-rule-mismatch: the fixture rule text counts \"the text nodes of p, li, td, span, div and a elements\", while harness/site-tests/prose-budget.test.ts:62 counts every text node of the stripped page. The 157 words of page title text across the 31 published pages now count. FR-9 requires the fixture to hold the one definition of counted prose.",
+    "F7 [Major] coverage: the hero-lede case at harness/site-tests/prose-budget.test.ts:183 reads only benchmark.tagline and benchmark.purpose, the index lede. The other four hero ledes at docs/methodology.html:29, docs/results.html:30, docs/tracks.html:29 and docs/models/index.html:29 and the model page lede are never checked. AC-3 covers every hero lede.",
+    "F8 [Major] coverage: the budget counts prose that the shape rule never sees. The muted lines at docs/index.html:73 and :95, docs/results.html:87 and :162 and docs/models/index.html:73 and :96, and the rendered domain cards at docs/methodology.html:118 are counted but never shape-checked, because the collector reads only list items and section-lede paragraphs.",
+    "F9 [Major] scope: the trim deleted the static kicker \"Reading Advantage - Agent evaluation\", at docs/index.html:29 in the base commit, and the site footer caveat \"This is not a publishable ranking. Publishing needs trusted provenance and a quiet host.\". Neither line is in the deletion set R1 to R6 of FR-10 to FR-15, and neither became a bullet note. The owner decides whether the caveat stays."
+  ],
+  "evidence": [
+    "Provenance: git rev-parse HEAD = b300fbf0bf6f37fb21cb34ad1a627893594dcfe7; audited_head_sha matches HEAD; phase_base_sha and role_base_sha = eb9c7c95f4c09f0e93fcdeaf3092fda167422fd4 (measure(site_prose): record Phase 2 Green evidence and logs). git status shows only .opencode/, harness/harness/ and harness/wt.txt as untracked, untouched by this role.",
+    "Audited range: eb9c7c9..b300fbf holds 348 commits and 855 files from other tracks. No commit of this track is in the range except the registry and artifact commits 9f4ff1f, 4f42559 and 69c3fd6. The three Phase 2 implementation commits (0ac3eab, cbfbb9a, 48e0e57) sit before the phase base, so the audited object is the published tree at HEAD.",
+    "Range effect on this track: the only published-page change in the range is docs/index.html, and its model-guide rows come from the daily publish commit 7801ba4, not from this track. The prose values in harness/export-site-data.py did not change in the range.",
+    "FR-1 budget, independent count: a Node port of the rule in harness/site-tests/prose-budget.test.ts gives static 446 plus 90 words of prose values, total 536, against the fixture budget 570. At the base commit db3e6ac the same port gives static 5390 plus 344, total 5734. The fixture baselineCount is 5708.",
+    "FR-1 worked example: the port gives docs/tracks.html 41 counted words at HEAD, which matches FIXTURE.workedExample.expectedCount 41, so the port matches the implemented rule.",
+    "FR-2 word counts: every collected note at HEAD has 4 to 10 words. The longest are \"safe means no failure in the checks that ran table\" at 10 and \"Tables show repair kill change documentation scores\" at 7. The prose values in docs/assets/data/benchmark.json hold 4 to 5 words each.",
+    "FR-7 page inventory: docs/methodology.html holds one table, the probe map at line 76, and no canvas. docs/tracks.html holds no legend element. docs/results.html holds tables full-table, heatmap, trust-table and history-results-table and canvases chart-scores, chart-run-time and chart-domains, and its Skills runs block holds no table. docs/models/index.html holds no table and no canvas. docs/index.html holds tables model-guide, leaderboard and history-leaderboard and canvas scatter-cost-score, so its three notes are correct.",
+    "F2 failure-mode length: rendering docs/assets/data/benchmark.json through the docs/results.html:264-292 logic gives lines of 23, 23, 20, 46, 116 and 143 words for the first six failing model and domain cells.",
+    "F3 dead branch: grep for /li over docs/ finds no published page with a list item at HEAD, while the base commit had list items in five pages. The Red log at measure/runs/site_prose_20261206/red-prose-budget.log:44 shows the collector matching a link element and collecting 506 words from docs/index.html.",
+    "FR-4 plain values: the model-guide rows in docs/index.html changed base line 96.2 to 95.2 and the dates to 2026-12-12 in the daily publish commit 7801ba4, not in a commit of this track. Table headers, chart labels and axis labels are unchanged by the trim.",
+    "FR-5 and FR-8 generators: docs/index.html:36 holds the same note as harness/model-guide/pages/guide-section.html:4. Running harness/generate-model-pages.py on the HEAD benchmark.json in a temp tree rewrites 18 model pages byte-identical to the published ones, and the 8 pages the generator no longer covers share the template headings, so the model pages match the generator output.",
+    "FR-6 keep list: K1 holds, docs/index.html:80 holds the frozen note text and docs/results.html:66 renders BOARD_FROZEN_NOTE. K2 holds, docs/results.html holds heatmap, trust-table and trust-failures. K3 holds, docs/index.html holds the model-guide table with its Evidence column. K4 holds, docs/tracks.html holds bugfix, tests, change and docs-and-ops. K5 holds, the model page name set is identical at db3e6ac and at HEAD, 27 entries each.",
+    "Plan claims: plan task 2.2 states tracks.html stays at 41 words, which the port confirms, and that three bullet notes carry the rest, which matches the three section-lede paragraphs at docs/tracks.html:30, :31 and :32. Plan task 2.11 states GREEN_TEST_COMMAND exit 0 with Test Files 3 passed (3) and Tests 34 passed (34), PROJECT_LINT exit 0 and PROJECT_CHECKS exit 0 with Test Files 2 passed (2) and Tests 16 passed (16). All three claims reproduce at HEAD.",
+    "A3 check: the budget case compares two labeled integers from the fixture and prints the labeled counts in its message, so no digit grep is used."
+  ],
+  "commands": [
+    "git rev-parse HEAD && git rev-parse eb9c7c9 && git status --porcelain  -> exit 0, HEAD b300fbf0bf6f37fb21cb34ad1a627893594dcfe7",
+    "git log --oneline eb9c7c9..b300fbf && git diff --name-status eb9c7c9..b300fbf  -> exit 0, 348 commits, 855 files, no implementation commit of this track",
+    "TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"cd harness && BENCH_META=1 npx vitest run site-tests/prose-budget.test.ts site-tests/one-header.test.ts model-guide-tests/update-pages.test.ts --maxWorkers=1\"  -> exit 0, Test Files 3 passed (3), Tests 34 passed (34)",
+    "TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"cd harness && python3 -c export-site-data.py symbol check && python3 -c generate-model-pages.py symbol check && bash -n model-guide/update.sh && bash -n model-guide/preview.sh && bash -n cron-daily.sh\"  -> exit 0, no output",
+    "TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"cd harness && env -u BENCH_TRACK BENCH_META=1 npx vitest run tests/meta/docs-ops-registration.test.ts tests/meta/go-pricing-legacy-consumers.test.ts --maxWorkers=1\"  -> exit 0, Test Files 2 passed (2), Tests 16 passed (16)",
+    "node -e port of staticWords, wordsOf and dataWords from harness/site-tests/prose-budget.test.ts over docs/ and over the base tree of db3e6ac  -> HEAD 446 static + 90 data = 536; base 5390 static + 344 data = 5734; docs/tracks.html 41",
+    "python3 read-only note and element inventory over docs/**/*.html  -> note list per page with tables, canvases and legends",
+    "python3 read-only render of the failure-mode lines from docs/assets/data/benchmark.json  -> 20 to 143 words per line",
+    "git archive HEAD harness/generate-model-pages.py docs/assets/data/benchmark.json into a temp tree, run the generator, diff against docs/models  -> 18 pages byte-identical, 9 extra published pages, no differences",
+    "git show db3e6ac..b300fbf diff reads of docs/index.html, docs/methodology.html, docs/results.html, docs/tracks.html and docs/models/index.html  -> attribution of the trim to 0ac3eab, cbfbb9a and 48e0e57"
+  ],
+  "changed_files": [
+    "docs/index.html",
+    "docs/methodology.html",
+    "docs/results.html",
+    "docs/tracks.html",
+    "docs/models/index.html",
+    "docs/models/<id>.html",
+    "docs/assets/data/benchmark.json",
+    "harness/export-site-data.py",
+    "harness/generate-model-pages.py",
+    "harness/model-guide/pages/guide-section.html",
+    "harness/site-tests/prose-budget.test.ts",
+    "harness/site-tests/fixtures/prose-budget.json",
+    "harness/site-tests/one-header.test.ts",
+    "harness/model-guide-tests/update-pages.test.ts",
+    "harness/model-guide/update.sh",
+    "harness/model-guide/preview.sh",
+    "harness/cron-daily.sh"
+  ],
+  "test_strategy_violations": [
+    "test-strategy.md section 8.5 and section 1.2 require the FR-2 note case to check each note against the element names of its own page. harness/site-tests/prose-budget.test.ts:171 checks one global list of three words for every note of every page, so the section 8.6 falsification condition \"a note that names no element passes\" holds. Every F1 note passes the delivered case.",
+    "test-strategy.md section 8.5 says the case reads the note list of the fixture. harness/site-tests/fixtures/prose-budget.json holds no note list; the collector at harness/site-tests/prose-budget.test.ts:105 hardcodes the list-item and section-lede selectors, so a markup change moves prose out of scope. The failure modes changed from list items to paragraphs at docs/results.html:290 and the rule no longer sees them.",
+    "test-strategy.md section 8.2 says the worked example pins the counter and the baseline counts the same way as the current count. The Red log at measure/runs/site_prose_20261206/red-prose-budget.log:32 shows the same rule giving 5734 at the base commit while the fixture holds baselineCount 5708."
+  ],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "retry_implementation",
+  "confidence": "high",
+  "route": "minimax-cn-coding-plan/MiniMax-M3.1-Flash",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 2,
+      "evidence": "The budget holds at 536 words against 570 (node port of harness/site-tests/prose-budget.test.ts over docs/), but docs/methodology.html:35, :40, :55, :60, :65, :71, :101 and docs/tracks.html:31 name tables and a legend their pages do not show, and the failure-mode lines at docs/results.html:290 run 20 to 143 words."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 2,
+      "evidence": "harness/site-tests/prose-budget.test.ts:171 checks a global element list and its list-item branch is dead, so GREEN_TEST_COMMAND exits 0 with Test Files 3 passed (3) while every F1 and F2 defect is present in the published pages."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 4,
+      "evidence": "The Phase 2 commits touch only the governed pages, generators and pipelines, and the plain-value change in docs/index.html came from the daily publish commit 7801ba4; the kicker and footer deletions at docs/index.html:29 sit outside the deletion set R1 to R6."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 3,
+      "evidence": "Plan task 2.11 records labeled counts and log paths that reproduce at HEAD, but the fixture baselineCount 5708 contradicts the 5734 in measure/runs/site_prose_20261206/red-prose-budget.log:32 and currentCount still holds the Red-round value 5708."
+    }
+  ]
+}

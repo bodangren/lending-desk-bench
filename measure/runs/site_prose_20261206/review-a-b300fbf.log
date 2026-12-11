@@ -1,0 +1,144 @@
+Review A - site_prose_20261206 - Phase 3 - task 3.1
+Audited head: b300fbf0bf6f37fb21cb34ad1a627893594dcfe7
+Phase base and role base: eb9c7c95f4c09f0e93fcdeaf3092fda167422fd4
+Result JSON: measure/runs/site_prose_20261206/review-a-b300fbf.json
+
+Provenance
+----------
+Command: git rev-parse HEAD && git rev-parse eb9c7c9 && git status --porcelain
+Exit code: 0
+Output:
+  b300fbf0bf6f37fb21cb34ad1a627893594dcfe7
+  eb9c7c95f4c09f0e93fcdeaf3092fda167422fd4
+  ?? .opencode/
+  ?? harness/harness/
+  ?? harness/wt.txt
+The audited_head_sha equals HEAD. The three untracked paths belong to the PM and were not touched.
+
+Audited range
+-------------
+Command: git log --oneline eb9c7c9..b300fbf && git diff --name-status eb9c7c9..b300fbf
+Exit code: 0
+Output: 348 commits, 855 changed files. No implementation commit of site_prose_20261206 is in the range.
+The three Phase 2 commits (0ac3eab, cbfbb9a, 48e0e57) sit before the phase base, so the audited object is the published tree at HEAD.
+The only published-page change in the range is docs/index.html, and its model-guide rows come from the daily publish commit 7801ba4.
+
+Gate 1 - GREEN_TEST_COMMAND and PROJECT_TESTS
+----------------------------------------------
+Command: TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "cd harness && BENCH_META=1 npx vitest run site-tests/prose-budget.test.ts site-tests/one-header.test.ts model-guide-tests/update-pages.test.ts --maxWorkers=1"
+Exit code: 0
+Output:
+  RUN  v5.1.2 /home/daniebo/Desktop/lending-desk-bench/harness
+  ✓ model-guide-tests/update-pages.test.ts (7 tests) 15361ms
+  ✓ site-tests/prose-budget.test.ts (19 tests) 29ms
+  ✓ site-tests/one-header.test.ts (8 tests) 20ms
+  Test Files  3 passed (3)
+  Tests  34 passed (34)
+
+Gate 2 - PROJECT_LINT
+---------------------
+Command: TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "cd harness && python3 -c export-site-data.py symbol check && python3 -c generate-model-pages.py symbol check && bash -n model-guide/update.sh && bash -n model-guide/preview.sh && bash -n cron-daily.sh"
+Exit code: 0
+Output: no output
+
+Gate 3 - PROJECT_CHECKS
+-----------------------
+Command: TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "cd harness && env -u BENCH_TRACK BENCH_META=1 npx vitest run tests/meta/docs-ops-registration.test.ts tests/meta/go-pricing-legacy-consumers.test.ts --maxWorkers=1"
+Exit code: 0
+Output:
+  RUN  v5.1.2 /home/daniebo/Desktop/lending-desk-bench/harness
+  ✓ tests/meta/docs-ops-registration.test.ts (11 tests) 7517ms
+  ✓ tests/meta/go-pricing-legacy-consumers.test.ts (5 tests) 2320ms
+  Test Files  2 passed (2)
+  Tests  16 passed (16)
+
+Independent prose count
+-----------------------
+Command: node -e port of staticWords, wordsOf and dataWords from harness/site-tests/prose-budget.test.ts over docs/ and over the base tree of db3e6ac
+Exit code: 0
+Output:
+  HEAD  pages=31 static=446 data=90 total=536
+  BASE  pages=33 static=5390 data=344 total=5734
+  docs/tracks.html static=41 (fixture worked example expects 41)
+  fixture baselineCount=5708 budget=570 currentCount=5708
+FR-1 holds at HEAD: 536 is at most one tenth of the base count under the same rule.
+
+Note and element inventory
+--------------------------
+Command: python3 read-only scan of docs/**/*.html for notes, tables, canvases and legends
+Exit code: 0
+Output:
+  docs/methodology.html  tables=1 (probe map, line 76)  canvases=0
+    "Task table lists features"  "Isolation precedes trust table"  "Grading table shows weights"
+    "Scenario table shows identifiers"  "Domain table shows titles"  "Trust table shows verdicts"
+    "safe means no failure in the checks that ran table"  "Economics table shows costs"
+    hero lede "Grading domain table below"
+  docs/tracks.html  tables=2 static, 4 rendered by script  canvases=0  no legend element
+    "Tables show repair kill change documentation scores"  "Track legend shows axes percentages of maximum"
+    "Table totals use lower median weekly runs"
+  docs/results.html  tables=4 (full-table, heatmap, trust-table, history-results-table)  canvases=3
+    "Heatmap table shows domain rates"  "Trust table shows verdicts by domain"  "Skills table shows paired scores"
+  docs/index.html  tables=3  canvases=1  all three notes correct
+  docs/models/index.html  tables=0  canvases=0
+    hero lede "Table shows scores rates"  history note "History table shows unranked rows"
+  26 model pages  tables=1 (arm and history)  note "No ranked table rows exist yet"
+
+Failure-mode line length
+------------------------
+Command: python3 read-only render of the failure-mode lines from docs/assets/data/benchmark.json
+Exit code: 0
+Output: line word counts 23, 23, 20, 46, 116, 143 for the first six failing model and domain cells
+Base commit db3e6ac rendered the same lines as list items at docs/results.html:300; HEAD renders them as paragraphs at docs/results.html:290.
+
+Generator sync
+--------------
+Command: git archive HEAD harness/generate-model-pages.py docs/assets/data/benchmark.json into a temp tree, run the generator, diff against docs/models
+Exit code: 0
+Output: 18 pages rewritten, all byte-identical to the published pages; 9 published pages have no generator output (8 models no longer in benchmark.json plus models/index.html) and share the template headings; no difference found
+
+Keep list K1 to K5
+-----------------
+Command: grep and read of the published pages at HEAD
+Exit code: 0
+Output:
+  K1 docs/index.html:80 holds the frozen note text; docs/results.html:66 renders BOARD_FROZEN_NOTE
+  K2 docs/results.html holds heatmap, trust-table and trust-failures
+  K3 docs/index.html holds id=model-guide and the Evidence column
+  K4 docs/tracks.html holds bugfix, tests, change and docs-and-ops
+  K5 model page name set identical at db3e6ac and at HEAD, 27 entries each
+
+Plan claim check
+----------------
+Command: read of measure/tracks/site_prose_20261206/plan.md tasks 2.2 and 2.11 against the runs above
+Exit code: 0
+Output:
+  task 2.2 tracks.html static count stays at 41 words: confirmed by the port
+  task 2.2 three bullet notes carry the rest: confirmed, docs/tracks.html:30, :31, :32
+  task 2.11 GREEN_TEST_COMMAND exit 0, Test Files 3 passed (3), Tests 34 passed (34): confirmed
+  task 2.11 PROJECT_LINT exit 0: confirmed
+  task 2.11 PROJECT_CHECKS exit 0, Test Files 2 passed (2), Tests 16 passed (16): confirmed
+
+Findings
+--------
+F1 [Blocker] prose-shape/fr-7: bullet notes name elements their page does not show (methodology.html x7 plus hero lede, tracks.html legend, results.html Skills table, models/index.html lede and history note, the eleven domains.*.why values and history.note).
+F2 [Blocker] prose-shape/fr-2: the failure-mode lines stay 20 to 143 words and moved from list items to paragraphs, out of the note rule.
+F3 [Blocker] test-meaning: the Red note rule reads one global element-name list, holds no fixture note list, and its list-item branch is dead.
+F4 [Major] fixture-current-count: currentCount 5708 is the Red-round value; the current count is 536.
+F5 [Major] fixture-baseline-count: baselineCount 5708 against 5734 counted at the base commit.
+F6 [Major] fixture-rule-mismatch: the fixture rule text names the p, li, td, span, div and a text nodes; the code counts every text node, including 157 words of page titles.
+F7 [Major] coverage: only the index hero lede is checked.
+F8 [Major] coverage: muted lines and rendered domain cards are counted but never shape-checked.
+F9 [Major] scope: the static kicker and the site footer caveat were deleted outside the deletion set R1 to R6.
+
+MEASURE_AGENT_RESULT
+role: review-a
+status: complete
+track: site_prose_20261206
+phase: Phase 3
+commits: b300fbf0bf6f37fb21cb34ad1a627893594dcfe7
+tests_run: GREEN_TEST_COMMAND exit 0 (Test Files 3 passed (3), Tests 34 passed (34)); PROJECT_LINT exit 0; PROJECT_CHECKS exit 0 (Test Files 2 passed (2), Tests 16 passed (16)); independent prose count 536 at HEAD and 5734 at base db3e6ac
+files_changed: measure/runs/site_prose_20261206/review-a-b300fbf.json, measure/runs/site_prose_20261206/review-a-b300fbf.log
+plan_updates: none, Review A wrote no plan line
+known_failures: F1, F2 and F3 are open on the published tree; the three gate commands exit 0 and do not detect them
+handoff: F1 [Blocker] prose-shape/fr-7 belongs to Green (fix the notes so each names an element its own page shows, or add the missing element); F2 [Blocker] prose-shape/fr-2 belongs to Green (shorten the failure-mode lines to bullet notes and keep the K2 block); F3 [Blocker] test-meaning belongs to Green (check each note against the element names of its own page, hold the note list in the fixture, and stop the collector from matching link elements); F4 to F6 [Major] belong to Green (refresh currentCount, set baselineCount to the counted base value, and align the fixture rule text with the counter); F7 and F8 [Major] belong to Green (cover the other hero ledes and the muted prose); F9 [Major] belongs to the user (the kicker and the footer caveat were deleted outside the deletion set).
+END_MEASURE_AGENT_RESULT
