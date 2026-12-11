@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "role": "review-a",
+  "track": "real_work_rows_20261211",
+  "phase": "Phase 2: After shipping",
+  "baseline_sha": "7640dbf9aa75f78448c31c5e08f12b877ed3dcd1",
+  "phase_base_sha": "7640dbf9aa75f78448c31c5e08f12b877ed3dcd1",
+  "role_base_sha": "d0476ff9dcd92eedbb299cbf89e50b201b06ecc4",
+  "audited_head_sha": "d0476ff9dcd92eedbb299cbf89e50b201b06ecc4",
+  "head_is_current": false,
+  "contract_applicability": "applicable",
+  "status": "pass",
+  "summary": "F1 is fixed at the requested audited commit d0476ff. Revision 15 counts all three AC-5 build rows with true counts, a null first-round count, and no reason. Four rows changed from not counted to counted. Each change meets amended FR-4. The focused test passes all seven cases. No new live count defect blocks the review. F2 to F7 remain recorded debt. AC-4 retains the approved gate exception, and the orchestrator still owes the AC-3 command output. HEAD advanced during the review by two log-only commits. This verdict binds d0476ff, not the new HEAD.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "F8 [Nit] review-a: harness/export-evidence.py:1260-1270 now ignores every rate_defect, not only `null rate`. A synthetic producer row with a non-finite first_round.value can now be counted. The archived bench_evidence spec at line 2017 distinguishes non-finite rates from null rates. Revision 15 has no such observed defect. Record the input distinction and add a guard in a follow-up.",
+    "F9 [Nit] review-a: harness/export-evidence.py:1289 limits the order rule to build rows, as before. The new tests and record rows bypass the rate condition but lack a guard for malformed task order. costorder.py:1902-1906 checks the order for all task rows. No counted live row breaks the order. Record this synthetic input gap for a follow-up.",
+    "F10 [Nit] review-a: the new test file uses opencode-go/deepseek-flash#high and opencode-go/minimax-m3.1-flash, not the provider prefixes of two published rows. It proves the task-count rule with the correct numeric values. The revision 15 comparison proves the actual routes. Use the exact route strings in a future fixture update."
+  ],
+  "evidence": [
+    "Provenance: git log -1 at role start returned d0476ff9dcd92eedbb299cbf89e50b201b06ecc4. The audit used the exact range 7640dbf9aa75f78448c31c5e08f12b877ed3dcd1..d0476ff9dcd92eedbb299cbf89e50b201b06ecc4.",
+    "Final provenance: HEAD advanced to cbd9b2375d18ec10f304e774bc7fa024fb106777. git diff --name-only d0476ff..HEAD lists only compare-titles-p1b.log and green-p1b-92b9232.log under measure/runs/real_work_rows_20261211/. Product files, tests, plans and the publication are identical. The artifact retains the requested audited SHA and reports head_is_current false.",
+    "Scope: git diff 7640dbf..d0476ff -- harness changes one Python function and two test files. Green commit 5ac1d00 changes nine lines in route_producer_row only. Red commit 4558ecb adds the new file and amends one existing test. No exported TypeScript symbol changes, so build-graph does not apply.",
+    "F1 withdrawn: export-evidence.py:1260-1306 removes the rate condition and the rate defect from the producer count rules. Task floor, missing count reasons, build order, effort reasons and all count calculations remain. A null rate leaves first_round_accepted null. All three AC-5 live rows now have counted true and not_counted_reason null.",
+    "FR-4 amendment: spec.md:146-162 removes the producer null-rate restriction and preserves checker rate rules and the legacy path. export-evidence.py:1321-1355 and the legacy loop are byte-identical across the audited diff. The old FR-4 null-rate test amendment at evidence-real-work-routes.test.ts:764-792 follows that decision.",
+    "Test meaning: evidence-real-work-counted.test.ts:175-197 checks exporter exit 0 and output existence. oneBuildRow at lines 95-99 requires exactly one matching row. The AC-5 loop checks the exact counts, effort, counted flag, null reason and null first-round count. The fixtures run the actual Python exporter in a scratch repository.",
+    "The other six cases cover tests and record rows, the floor, invalid order, missing known, checker rate and legacy null rate. Assertions use typed values and exact reason strings, not bare digit matches. The record branch and second and third AC-5 rows were not independently reached in the failing-first run.",
+    "Red proof: red-p1b-7640dbf.log:4-16 shows exit 1 with three specific failures and four guards that pass. Lines 34-52 show the amended existing case fails alone with exit 1. Green logs show both files pass. The fresh heavy-run of evidence-real-work-counted.test.ts at the audited HEAD returned exit 0 and 7 passed.",
+    "Publication: git show cb4ecb3:docs/assets/data/evidence.json and git show HEAD:docs/assets/data/evidence.json each match the working copy by cmp at role start. origin/main resolves to cb4ecb3811b47f8a0caae819c52daf970551344c. Revision 15 holds bench_commit 40f893c, 301 rows, 72 requests and the same route-filter marker as revision 14.",
+    "Live comparison: Python parsed revisions 14 and 15 from git show. Both have 301 unique identities when keyed by area, role, effort, suite, model key, canonical id, routes and outcome shape. The identity sets match. Four rows change counted false to true, and none change true to false. Overall counted rows rise from 119 to 123.",
+    "New counted build rows, tasks/known/accepted: deepseek/deepseek-flash#high 23/4/1; minimax-cn-coding-plan/MiniMax-M3.1-Flash default 28/8/4; opencode/tinsel-alpha-free default 45/2/2. Each has first_round_accepted null, reason null and exactly one counted real_work identity. All meet FR-4 and AC-5.",
+    "New counted tests row: opencode/deepseek-v4.1-flash#high 5/3/1, first_round_accepted null, reason null. It meets amended FR-4. No record row changes counted state. All four rows have nonnegative task values and no competing counted real_work identity.",
+    "Only four other evidence rows change data: deepseek-v4.1-flash high build tasks 2 to 3 and runs 22 to 23; hy4-flash-free high build tasks 3 to 4 and runs 49 to 50; deepseek-v4.1-flash low record runs 26 to 28; sonnet high tests tasks 0 to 1, known null to 0 and runs 23 to 24. The four remain not counted. These changes are consistent with the later ingest and the retained floor.",
+    "Invariant: revision 15 has zero `routes of mixed effort` reasons and zero build `null rate` reasons. All eight counted rows with task fields satisfy 0 <= accepted <= known <= tasks. The remaining counted rows use gate, outcome or batch shapes, where task counts do not apply.",
+    "Round 1 source sums still match: sonnet high 74/21/12, gpt-6-luna high 19/10/5, haiku default 32/6/5, muse-spark high 34/6/6 and deepseek-flash high 23/4/1. Their five-row totals remain 182/47/29, with 831 gate runs and 45 provider errors. The seven counted build rows now total 255/57/35. Revision 14 counted four build rows totaling 159/43/28. No prior counted build row changes its counts.",
+    "Caller coverage: advantage-pr/scripts/jobs/costorder.py:1888-1912 validates task rows without first_round_accepted. Lines 2000-2011 judge accepted/known, known, escapes and provider errors. The four new counted rows have known below 10. They can now receive a below-floor result instead of being skipped for the counted flag. This is code and JSON evidence, not a live cost-order execution.",
+    "Request effect: two request states change to scored, deepseek-flash|high|build and deepseek-v4.1-flash|high|tests. export-evidence.py:1993-2012 defines scored as a newer counted row, not a qualified row. Three previously scored build request IDs disappear from the new request list. No evidence row is lost. Thirteen duplicate outcome identities remain not counted.",
+    "Plan claims: plan.md:246-285 matches the Red log. Lines 294-325 match the Green and individual gate logs (7, 11, 11, 3, 165, 111, 23 and 26 passed). The fresh seven-case run confirms its stated PASS=7, FAIL=0. No current-phase plan claim says both aggregate gates passed.",
+    "Plan claims: the five Phase 1b failure-title lists match the base logs (16 real-work, DS26, U2/U4, R6 and adversarial-wuf). G-META-1 lines 1947-1950 and G-META-2 lines 1946-1949 each show exit 1 and exactly the two allowed go_catalog keys. PROJECT_CHECKS ends with new_red=0 and GATE_EXIT=0. The final recorded jr-green role gate reports PASS, not a claim that G-META exited 0.",
+    "Plan claims: publication metadata and counts at plan.md:349-355 agree with the blob of cb4ecb3. The hand ingest exit and its 465-row count are plan records, not independently replayed here. AC-3 still requires the orchestrator to run and record cost-order show green.",
+    "F2 remains documented at measure/tech-debt.md:601-605. Git show d0476ff:docs/assets/data/real-work.json has no producer_routes table. The three refreshed ingest outputs are intentionally dirty. The entry identifies FR-27 ingest on a skip day as the follow-up. It is not implemented by Phase 1b.",
+    "F3 to F7 are recorded at measure/tech-debt.md:606-621. These cover the placeholder route, mixed known values, missing checker table, test gaps and the accepted G-META exception. They are unchanged by this round.",
+    "Framework checks: the exact phase range changes no orchestration script, framework contract test or registry. The framework-wide A3/A4 checks do not apply. The changed tests require the output file and exact row cardinality. The current task claims were compared with the labeled logs for A5."
+  ],
+  "commands": [
+    "git log -1 --format='%H %s'; git status --short; git log --oneline 7640dbf..d0476ff",
+    "git diff --stat 7640dbf..d0476ff; git diff 7640dbf..d0476ff -- harness; git diff 7640dbf..d0476ff -- docs/assets/data/evidence.json",
+    "git show --stat 4558ecb; git show --stat 5ac1d00; git show --stat cb4ecb3; git log -1 --format='%H %s' origin/main",
+    "git show cb4ecb3:docs/assets/data/evidence.json | cmp - docs/assets/data/evidence.json; git show HEAD:docs/assets/data/evidence.json | cmp - docs/assets/data/evidence.json (both equal at role start)",
+    "python3 -I with git show 493285e and cb4ecb3 to compare JSON row identities, field changes, counted status, task order, totals, duplicate identities and requests; git show HEAD for committed real-work.json keys",
+    "TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && BENCH_META=1 npx vitest run tests/meta/evidence-real-work-counted.test.ts --maxWorkers=1\" (exit 0, 7 passed)",
+    "Read Measure routing artifacts, plan, spec, test strategy, prior audit, current Red/Green logs and tech-debt; grep current and baseline FAIL titles and labeled summaries; read exporter and costorder.py callers",
+    "git log -1 --format='%H %s'; git show --stat cbd9b23; git diff d0476ff..cbd9b23; git diff --name-only d0476ff..HEAD; git show cbd9b23:docs/assets/data/evidence.json | cmp - docs/assets/data/evidence.json (equal; new HEAD has two log-only changes)"
+  ],
+  "changed_files": ["measure/runs/real_work_rows_20261211/review-a-p2-d0476ff.json", "measure/runs/real_work_rows_20261211/review-a-p2-d0476ff.log"],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "retry_audit",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 4,
+      "evidence": "The revision comparison proves four intended state changes and zero bad counted task rows; harness/export-evidence.py:1260-1270 also drops the synthetic non-finite rate distinction."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 4,
+      "evidence": "red-p1b-7640dbf.log shows three new failures and one amended failure, and the new file passes all seven tests at d0476ff."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 5,
+      "evidence": "git diff 7640dbf..d0476ff -- harness shows only the planned producer function and two test files."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 4,
+      "evidence": "The committed JSON comparison confirms revision 15 and the gate logs match the plan, but AC-3 command output and a committed fresh ingest source are absent."
+    }
+  ]
+}

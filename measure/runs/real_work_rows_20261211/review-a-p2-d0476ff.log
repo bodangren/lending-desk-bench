@@ -1,0 +1,68 @@
+Review A round 2: F1 fix in Phase 1b, task 2.1a.
+Route: openai/gpt-6.2-sol#high. Run 10206.
+Phase base: 7640dbf9aa75f78448c31c5e08f12b877ed3dcd1.
+Role base and requested audit commit: d0476ff9dcd92eedbb299cbf89e50b201b06ecc4.
+HEAD matched at role start. The audit used the exact phase-base-to-audit range.
+Verdict for that commit: pass. No live correctness blocker in Phase 1b.
+
+F1 resolution:
+- export-evidence.py:1260-1306 counts a producer route row without a first-round rate if the other count rules pass.
+- The null rate leaves first_round_accepted null. The floor, missing count, build order and effort checks remain.
+- The checker route rate rule and the legacy loop do not change.
+- The amended test at evidence-real-work-routes.test.ts:764-792 follows spec.md:146-162 and AC-5.
+- The new file runs the real exporter on fixture copies and requires exit 0, the output file and exactly one matching row.
+- Red log: 3 of 7 cases fail before Green. The amended file has 1 of 11 cases fail. The gate logs have 7 and 11 pass after Green.
+- Fresh independent test at d0476ff: TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && BENCH_META=1 npx vitest run tests/meta/evidence-real-work-counted.test.ts --maxWorkers=1"
+- Result: exit 0, Test Files 1 passed, Tests 7 passed, PASS=7, FAIL=0.
+
+Publication check:
+- HEAD and origin/main cb4ecb3 have identical evidence.json blobs. Revision 15, bench_commit 40f893c, 301 rows, 72 requests.
+- Revision 14 and 15 have the same 301 unique row identities.
+- Four rows change counted false to true. No row changes true to false. Total counted rows rise from 119 to 123.
+- Each newly counted row has first_round_accepted null, reason null, and one counted real-work identity.
+- Build: deepseek/deepseek-flash#high, 23/4/1 tasks/known/accepted, meets AC-5.
+- Build: minimax-cn-coding-plan/MiniMax-M3.1-Flash, 28/8/4, meets AC-5.
+- Build: opencode/tinsel-alpha-free, 45/2/2, meets AC-5.
+- Tests: opencode/deepseek-v4.1-flash#high, 5/3/1, meets amended FR-4.
+- No record row changes counted state.
+- Four other rows update data and retain counted false. These are deepseek-v4.1-flash high build, hy4-flash-free high build, deepseek-v4.1-flash low record and sonnet high tests.
+- 0 mixed-effort reasons, 0 build null-rate reasons, 0 order defects among the eight counted rows with task counts.
+- Round 1 source count check agrees: sonnet high 74/21/12, gpt-6-luna high 19/10/5, haiku 32/6/5, muse-spark high 34/6/6, deepseek-flash high 23/4/1.
+- Their totals are 182/47/29. The seven counted build rows total 255/57/35.
+- costorder.py:1888-1912 and :2000-2011 read task counts without the first-round count. All four new counted rows have known below 10.
+- Two requested identities become scored because they have newer counted evidence. Scored does not mean qualified (export-evidence.py:1993-2012).
+- AC-3 still requires the orchestrator to run cost-order show green. I did not run it.
+
+Gate and plan evidence:
+- Phase 1b positive gate logs agree with plan.md:313-325: 7, 11, 11, 3, 165, 111, 23 and 26 pass in their respective files.
+- The five baseline failure-title lists agree with the base logs.
+- G-META-1 and G-META-2 exit 1 with only the two allowed go_catalog keys. PROJECT_CHECKS exit 0 with new_red=0.
+- AC-4 as written remains an exception, not a full-suite pass.
+- The final recorded jr-green role gate reports PASS. This is distinct from the G-META gate exits.
+- Publication metadata matches plan.md:349-355. The hand ingest count and exit are reported in the plan, not replayed.
+
+Debt:
+- F2 to F7 are recorded at measure/tech-debt.md:601-621. F2 names FR-27 ingest on a skip day.
+- The committed real-work.json has no producer_routes table. The three refreshed ingest outputs stay dirty by design.
+- F8: non-finite producer rate defects also no longer block counting. Synthetic only, no observed live failure.
+- F9: non-build malformed count order is not guarded by the exporter. The picker rejects it. No live counted task row breaks the order.
+- F10: two fixture route prefixes differ from the live routes. The fixtures prove the count rule. The live JSON comparison proves the actual identities.
+- Send F8 to F10 to tech-debt, not Green. No framework-wide check applies because the phase changes no framework script, contract test or registry.
+
+Provenance at finish:
+- HEAD moved to cbd9b2375d18ec10f304e774bc7fa024fb106777 during the review.
+- git diff --name-only d0476ff..HEAD lists only measure/runs/real_work_rows_20261211/compare-titles-p1b.log and green-p1b-92b9232.log.
+- No audited product file, test, published data or plan changed. This artifact retains d0476ff as its audited SHA. It does not claim a current-HEAD role gate.
+
+MEASURE_AGENT_RESULT
+role: review-a
+status: complete
+track: real_work_rows_20261211
+phase: Phase 2: After shipping
+commits: none
+tests_run: heavy-run.sh evidence-real-work-counted.test.ts -> exit 0, 7 passed, 0 failed; inspected committed Red and Green gate logs
+files_changed: measure/runs/real_work_rows_20261211/review-a-p2-d0476ff.json; measure/runs/real_work_rows_20261211/review-a-p2-d0476ff.log
+plan_updates: none
+known_failures: no new implementation blocker; approved five baseline failure lists and two go_catalog G-META reds; F2-F7 recorded debt; F8-F10 new synthetic or fixture debt
+handoff: F1 passes at d0476ff. Revision 15 has the three AC-5 build rows and one tests row newly counted with valid counts. The orchestrator still owes the AC-3 command output and must retain the AC-4 gate exception. HEAD advanced to cbd9b23 during review with two evidence-log additions only. The JSON binds the requested SHA and recommends a fresh current-HEAD audit if the role gate requires it. No implementation retry is needed.
+END_MEASURE_AGENT_RESULT

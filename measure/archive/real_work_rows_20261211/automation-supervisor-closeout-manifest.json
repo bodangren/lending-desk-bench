@@ -1,0 +1,244 @@
+{
+  "schema_version": 1,
+  "track": "real_work_rows_20261211",
+  "title": "Real-work evidence rows: one route at one effort, true counts",
+  "status": "complete",
+  "closed_out": "2026-12-11",
+  "closed_by": "measure-closeout",
+  "lane": "light",
+  "route": "minimax-cn-coding-plan/MiniMax-M3.1-Flash",
+  "pre_closeout_head": "cbd9b2375d18ec10f304e774bc7fa024fb106777",
+  "archive_move": {
+    "from": "measure/tracks/real_work_rows_20261211",
+    "to": "measure/archive/real_work_rows_20261211",
+    "method": "git mv",
+    "note": "The plan task 2.2 marker was set to [x] with the pre-closeout HEAD before the registry edit, because the measure guard denies a track change to [x] while its plan holds an open task. The evidence folder measure/runs/real_work_rows_20261211/ stays at its path and is force-added by explicit path."
+  },
+  "audits": [
+    {
+      "role": "measure-review-a-correctness",
+      "kind": "quality review, first round",
+      "path": "measure/runs/real_work_rows_20261211/review-a-p2-d30138e.json",
+      "status": "fail",
+      "audited_head": "d30138e3857fb37d951ee10e795f1eb5274a3c17",
+      "baseline_sha": "5720b881d5089c3e8103fa922951008d236b2957",
+      "note": "F1 is blocking: the null rate counted rule hides three below-floor build rows from the picker. Phase 1b fixes F1 at 5ac1d00."
+    },
+    {
+      "role": "measure-review-a-correctness",
+      "kind": "quality review, rerun after the F1 fix",
+      "path": "measure/runs/real_work_rows_20261211/review-a-p2-d0476ff.json",
+      "status": "pass",
+      "audited_head": "d0476ff9dcd92eedbb299cbf89e50b201b06ecc4",
+      "baseline_sha": "7640dbf9aa75f78448c31c5e08f12b877ed3dcd1",
+      "provenance_match": false,
+      "scope_note": "audited_head_sha d0476ff was the HEAD at the review. The current pre-closeout HEAD is cbd9b23. The two later commits 92b9232 and cbd9b23 are measure-only. git diff --name-only d0476ff..cbd9b23 lists only measure/runs/real_work_rows_20261211/compare-titles-p1b.log and green-p1b-92b9232.log. blocking_findings is empty. The verdict binds d0476ff, which is an ancestor of cbd9b23.",
+      "route": "openai/gpt-6.2-sol#high",
+      "nonblocking_findings": ["F8", "F9", "F10"]
+    },
+    {
+      "role": "measure-jr-green",
+      "kind": "implementation gates, Phase 1 and Phase 1b",
+      "paths": [
+        "measure/runs/real_work_rows_20261211/red-p1-5720b88.log",
+        "measure/runs/real_work_rows_20261211/green-p1-4dc7e24.log",
+        "measure/runs/real_work_rows_20261211/red-p1b-7640dbf.log",
+        "measure/runs/real_work_rows_20261211/green-p1b-8f305cb.log",
+        "measure/runs/real_work_rows_20261211/green-gate-p1b-g-meta-1.log",
+        "measure/runs/real_work_rows_20261211/green-gate-p1b-project-checks.log",
+        "measure/runs/real_work_rows_20261211/green-p1b-92b9232.log"
+      ],
+      "status": "pass",
+      "note": "G-META-1 and G-META-2 each exit 1 with exactly the two allowed go_catalog keys, which fail at the base commit too. PROJECT_CHECKS ends with new_red=0 and GATE_EXIT=0."
+    },
+    {
+      "role": "measure-closeout",
+      "kind": "closeout gate",
+      "command": "python3 /home/daniebo/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py closeout --repo /home/daniebo/Desktop/lending-desk-bench --track real_work_rows_20261211",
+      "status": "pass",
+      "result": "PASS: closeout checks passed"
+    }
+  ],
+  "plan_evidence": {
+    "task_lines_top_level": 14,
+    "all_non_deferred_complete": true,
+    "in_progress_markers": 0,
+    "space_markers": 0,
+    "blocked_markers": 0,
+    "blocked_rows": [],
+    "owner_informed": "No task waits on a human. The track is a light lane, so no final acceptance runs. The two dated waits that stay open are work for later tracks, not plan tasks: the batch build rows for deepseek-v4.1-flash (Go reset 2026-12-18 20:16) and for gpt-6-luna (no batch run path for an OpenAI route). Both are recorded in the archived plan, in measure/tech-debt.md and in the registry entry.",
+    "commit_shas": "Every [x] task line carries a commit SHA. Task 2.2 cites the pre-closeout HEAD cbd9b23 and names the archive commit and the closeout record commit.",
+    "pre_closeout_state": "No [~] task, no [ ] task and no [b] task. 14 [x] tasks."
+  },
+  "gates": [
+    {
+      "name": "plan markers",
+      "command": "grep -cE '^- \\[x\\]' measure/archive/real_work_rows_20261211/plan.md; grep -cE '^- \\[~\\]' measure/archive/real_work_rows_20261211/plan.md; grep -cE '^- \\[ \\]' measure/archive/real_work_rows_20261211/plan.md; grep -cE '^- \\[b\\]' measure/archive/real_work_rows_20261211/plan.md",
+      "result": "14 [x], 0 [~], 0 [ ], 0 [b]; no legacy space marker at any indent"
+    },
+    {
+      "name": "A5 false-claim text",
+      "command": "grep -nE 'PASS=[0-9]+.*FAIL=0|all checks pass|all tests pass|completely fixed|fully solved' measure/archive/real_work_rows_20261211/plan.md measure/tracks.md",
+      "result": "One hit at plan.md:388. It names the focused file harness/tests/meta/evidence-real-work-counted.test.ts with 7 checks and exit 0 at d0476ff. The run reproduces: the heavy-run of that file at d0476ff gives PASS=7, FAIL=0, exit 0, and the Review A at d0476ff records the same. No false claim."
+    },
+    {
+      "name": "A6 registry note",
+      "command": "grep -nE 'resolved|completely fixed|fully solved|all (checks |tests )?pass' measure/tracks.md; awk '/^## Archived Tracks/{a=1} !a && /real_work_rows_20261211/{print}' measure/tracks.md",
+      "result": "No overstatement hit. No real_work_rows_20261211 mention before the Archived Tracks heading. One Archived Tracks entry whose description equals metadata.json. The note names the published revision, the counted rule, the two deferred batch rows and the two PM follow-ups, and it claims nothing more."
+    },
+    {
+      "name": "A9 archived-track path, before the move",
+      "command": "git grep -n 'measure/tracks/real_work_rows_20261211' HEAD -- .",
+      "result": "Six files hold the fixed path, all of them run logs under measure/runs/real_work_rows_20261211/. No test, harness script, fixture or support file reads measure/tracks/real_work_rows_20261211. The track_dir_resolve helper and the dual-path edit are not needed."
+    },
+    {
+      "name": "A9 post-move project test gate",
+      "command": "heavy-run.sh -c 'bash /tmp/opencode/rw-closeout-project-gate.sh' (cd harness && env -u BENCH_TRACK RESULT_FILE=/tmp/rw-closeout-meta-1.json npm run test:meta:logic; cd harness && BENCH_TRACK=change RESULT_FILE=/tmp/rw-closeout-meta-change.json npm run test:meta:logic)",
+      "result": "The run after the archive move gives files=70 tests=1583 failed=2 known_red=3 new_red=2 with the same two go_catalog keys as the pre-move G-META-1 and G-META-2 runs of 19:21 and 19:37. The compare script exits 1 on any new red, so the first gate exits 1; the two keys are the approved AC-4 exception and they fail at the base commit too. The BENCH_TRACK=change run gives the same 2 failed and 1581 passed. The archive move changed no test result and broke no reference."
+    },
+    {
+      "name": "closeout interphase check",
+      "command": "measure_interphase_checks.py closeout --track real_work_rows_20261211 --repo .",
+      "result": "PASS: closeout checks passed (exit 0)"
+    }
+  ],
+  "a9_hits": [
+    {
+      "path": "measure/runs/real_work_rows_20261211/green-p1-4dc7e24.log",
+      "hits": 1,
+      "disposition": "Run log that lists measure/tracks/real_work_rows_20261211/plan.md in a files_changed line. It is a historical record of the pre-archive path and stays unchanged."
+    },
+    {
+      "path": "measure/runs/real_work_rows_20261211/green-p1-r2-854bf1e.log",
+      "hits": 1,
+      "disposition": "Run log with the pre-archive path in a files_changed line. Retained unchanged."
+    },
+    {
+      "path": "measure/runs/real_work_rows_20261211/green-p1b-8f305cb.log",
+      "hits": 2,
+      "disposition": "Run log with the pre-archive path in two files_changed lines. Retained unchanged."
+    },
+    {
+      "path": "measure/runs/real_work_rows_20261211/red-p1-5720b88.log",
+      "hits": 2,
+      "disposition": "Run log with the pre-archive path. Retained unchanged."
+    },
+    {
+      "path": "measure/runs/real_work_rows_20261211/red-p1-fix-ec6cbe5.log",
+      "hits": 1,
+      "disposition": "Run log with the pre-archive path. Retained unchanged."
+    },
+    {
+      "path": "measure/runs/real_work_rows_20261211/red-p1b-7640dbf.log",
+      "hits": 1,
+      "disposition": "Run log with the pre-archive path. Retained unchanged."
+    }
+  ],
+  "a9_additional_references": [
+    {
+      "path": "measure/tech-debt.md",
+      "disposition": "Names the track id and the review artifacts under measure/runs/real_work_rows_20261211/. The runs folder does not move, so these paths stay true."
+    },
+    {
+      "path": "measure/runs/real_work_rows_20261211/review-a-p2-d0476ff.json and .log",
+      "disposition": "Provenance-bound audit records that quote the pre-archive plan path. Retained unchanged."
+    },
+    {
+      "path": "harness/opencode-entry.sh",
+      "disposition": "Reads measure/tracks/lending_desk_tests and measure/tracks/lending_desk_change, the fixture tracks of the harness. It does not read this track, and the fixture tracks stay active."
+    }
+  ],
+  "open_nonblocking_findings": [
+    {
+      "id": "F8",
+      "source": "review-a-p2-d0476ff.json nonblocking_findings; measure/tech-debt.md 2026-12-11",
+      "text": "harness/export-evidence.py:1260-1270 now ignores every rate_defect, not only `null rate`. A synthetic producer row with a non-finite first_round.value can now be counted. The archived bench_evidence spec at line 2017 distinguishes non-finite rates from null rates. Revision 15 has no such observed defect. Record the input distinction and add a guard in a follow-up.",
+      "disposition": "Recorded in measure/tech-debt.md. No live row breaks, and no text-debt update is warranted."
+    },
+    {
+      "id": "F9",
+      "source": "review-a-p2-d0476ff.json nonblocking_findings; measure/tech-debt.md 2026-12-11",
+      "text": "harness/export-evidence.py:1289 limits the order rule to build rows, as before. The new tests and record rows bypass the rate condition but lack a guard for malformed task order. costorder.py:1902-1906 checks the order for all task rows. No counted live row breaks the order. Record this synthetic input gap for a follow-up.",
+      "disposition": "Recorded in measure/tech-debt.md. No live row breaks."
+    },
+    {
+      "id": "F10",
+      "source": "review-a-p2-d0476ff.json nonblocking_findings; measure/tech-debt.md 2026-12-11",
+      "text": "The new test file uses opencode-go/deepseek-flash#high and opencode-go/minimax-m3.1-flash, not the provider prefixes of two published rows. It proves the task-count rule with the correct numeric values. The revision 15 comparison proves the actual routes. Use the exact route strings in a future fixture update.",
+      "disposition": "Recorded in measure/tech-debt.md. The live routes are proved by the revision 15 comparison."
+    },
+    {
+      "id": "AC-4 gate exception",
+      "source": "measure/tech-debt.md 2026-12-11 record notes; green-gate-p1b-g-meta-1.log",
+      "text": "G-META shows new_red=2. The two reds are the go_catalog Red cases of tests/meta/go-catalog-selector-priced.test.ts. The same two keys fail at the base commit. The post-archive run of 21:11 gives the same two keys and the same counts as the pre-archive runs of 19:21 and 19:37, so the archive move changed no test result.",
+      "disposition": "Approved exception, recorded in measure/tech-debt.md. The two keys belong to the go_catalog track."
+    },
+    {
+      "id": "Batch build rows for deepseek-v4.1-flash and gpt-6-luna",
+      "source": "measure/tech-debt.md 2026-12-11 record notes",
+      "text": "deepseek-v4.1-flash waits for the Go reset 2026-12-18 20:16 and needs at least 3 counted runs, suite build revision 2 and a worst score of at least 90. gpt-6-luna has no batch run path for an OpenAI route; the backlog holds a non-Go batch run path.",
+      "disposition": "Deferred work for later tracks, recorded in measure/tech-debt.md and named in the registry entry. No plan task waits on it."
+    },
+    {
+      "id": "PM follow-ups",
+      "source": "measure/tech-debt.md 2026-12-11 record notes",
+      "text": "FR-27 runs the ingest on a skip day, and a rerun on a skip day resumes as a skip day instead of DAILY FAIL pick. The opencode symlink is missing after the 14:49 update of @opencode/cli. Three ingest outputs stay dirty by design, and the day records moved aside in reports/daily-handrun-aside/.",
+      "disposition": "Reported to the PM. The three ingest outputs stay unstaged by order."
+    }
+  ],
+  "metadata_status_note": "The archived metadata.json holds status done, completed 2026-12-11, and a description equal to the Archived Tracks registry entry.",
+  "retained_evidence": [
+    "measure/runs/real_work_rows_20261211/review-a-p2-d30138e.json",
+    "measure/runs/real_work_rows_20261211/review-a-p2-d30138e.log",
+    "measure/runs/real_work_rows_20261211/review-a-p2-d0476ff.json",
+    "measure/runs/real_work_rows_20261211/review-a-p2-d0476ff.log",
+    "measure/runs/real_work_rows_20261211/green-gate-p1b-g-meta-1.log",
+    "measure/runs/real_work_rows_20261211/green-gate-p1b-project-checks.log",
+    "measure/runs/real_work_rows_20261211/green-p1b-92b9232.log",
+    "measure/runs/real_work_rows_20261211/compare-titles-p1b.log",
+    "measure/runs/real_work_rows_20261211/closeout-project-gate-cbd9b23.log",
+    "measure/runs/real_work_rows_20261211/closeout-<head>.json",
+    "measure/runs/real_work_rows_20261211/closeout-<head>.log",
+    "measure/archive/real_work_rows_20261211/plan.md",
+    "measure/archive/real_work_rows_20261211/spec.md",
+    "measure/archive/real_work_rows_20261211/test-strategy.md",
+    "measure/archive/real_work_rows_20261211/metadata.json",
+    "measure/archive/real_work_rows_20261211/automation-supervisor-closeout-manifest.json"
+  ],
+  "artifact_cleanup": {
+    "deleted": [],
+    "note": "The orchestrator named no bulky run artifacts. Every file under measure/runs/real_work_rows_20261211/ is retained and committed by explicit path. .opencode/, harness/harness/ and harness/wt.txt are PM-owned untracked paths and are left alone."
+  },
+  "registry": {
+    "moved_from_active": true,
+    "archived_section_entry": true,
+    "description_source": "metadata.json description",
+    "description_matches": true,
+    "index_paths_updated": true
+  },
+  "index_updates": [
+    "measure/index.md: added the Specification, Implementation Plan, Test strategy, Track metadata and Closeout manifest rows for real_work_rows_20261211 under measure/archive/real_work_rows_20261211/."
+  ],
+  "reference_changes": [
+    "measure/tracks.md: removed the active-track bullet and the All tracks table row; added one Archived Tracks entry with the archive link and a description equal to metadata.json.",
+    "measure/index.md: added five archive-path reference rows.",
+    "measure/tech-debt.md: added the Review A rerun section with F8, F9 and F10 and the record notes of 2026-12-11.",
+    "measure/archive/real_work_rows_20261211/plan.md: marked task 2.1a [x] with the Review A rerun evidence and task 2.2 [x] with the closeout evidence.",
+    "measure/archive/real_work_rows_20261211/metadata.json: status done, completed 2026-12-11, description set to the closeout summary."
+  ],
+  "staged_paths": [
+    "measure/archive/real_work_rows_20261211/",
+    "measure/runs/real_work_rows_20261211/",
+    "measure/index.md",
+    "measure/tracks.md",
+    "measure/tech-debt.md"
+  ],
+  "unstaged_by_order": [
+    "docs/assets/data/model-guide.json",
+    "docs/assets/data/real-work.json",
+    "docs/index.html",
+    ".opencode/",
+    "harness/harness/",
+    "harness/wt.txt"
+  ]
+}

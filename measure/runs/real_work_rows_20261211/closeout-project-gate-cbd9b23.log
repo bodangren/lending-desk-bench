@@ -1,0 +1,32 @@
+# A9 post-archive project test gate — real_work_rows_20261211
+# The archive move was already applied in the working tree when this gate ran.
+# Date: 2026-12-11 21:11:27 +0700 to 21:44:43 +0700
+# Wrapper: /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh
+
+# gate: PROJECT_GATE_META (post-archive A9 check)
+# cmd: cd harness && env -u BENCH_TRACK RESULT_FILE=/tmp/rw-closeout-meta-1.json npm run test:meta:logic
+# date: 2026-12-11 21:11:27 +0700
+ Test Files  1 failed | 69 passed (70)
+      Tests  2 failed | 1581 passed (1583)
+   Duration  1003.40s (tests 99%, import 1%)
+files=70 tests=1583 failed=2 known_red=3 new_red=2
+NEW RED tests/meta/go-catalog-selector-priced.test.ts::daily selector price eligibility the daily pick never names a served chat model with no valid public price
+NEW RED tests/meta/go-catalog-selector-priced.test.ts::daily selector price eligibility the eligible candidate set holds no served chat model with no valid public price
+GATE_EXIT=1
+
+# gate: PROJECT_GATE_META_CHANGE (post-archive A9 check)
+# cmd: cd harness && BENCH_TRACK=change RESULT_FILE=/tmp/rw-closeout-meta-change.json npm run test:meta:logic
+# date: 2026-12-11 21:28:10 +0700
+ Test Files  1 failed | 69 passed (70)
+      Tests  2 failed | 1581 passed (1583)
+   Duration  970.51s (tests 99%, import 1%)
+GATE_EXIT=0
+HEAVY_EXIT=0
+
+# Note: the first gate exits 1 because compare_baseline.py exits 1 on any new
+# red. The two reds are the go_catalog Red cases of
+# tests/meta/go-catalog-selector-priced.test.ts. They fail at the base commit
+# too, and the approved AC-4 exception covers them. The pre-archive Phase 1b
+# runs of 19:21 and 19:37 give the same two keys and the same counts:
+# files=70 tests=1583 failed=2 known_red=3 new_red=2, GATE_EXIT=1.
+# The archive move changed no test result and broke no reference.

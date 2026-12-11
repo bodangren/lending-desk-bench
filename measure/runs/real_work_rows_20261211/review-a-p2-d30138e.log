@@ -1,0 +1,72 @@
+Review A (correctness and architecture) for real_work_rows_20261211 Phase 2.
+Audited HEAD: d30138e3857fb37d951ee10e795f1eb5274a3c17.
+Phase base: 5720b881d5089c3e8103fa922951008d236b2957.
+Role base: d30138e3857fb37d951ee10e795f1eb5274a3c17.
+Diff audited: 5720b88..d30138e (Green 4bf3cb9, Red a56c744 and 7c0f8a4, gates 6e86596 and 7cf24fc, publish 493285e).
+Verdict: fail. One blocking finding (F1). Six nonblocking notes (F2 to F7).
+
+What holds:
+- FR-2 route identity. real-work.ts strips the note and each `[1m]` and keeps the variant (real-work.ts:120-123, :579-581, :824-825).
+- FR-2 role type. green and coder give build, red gives tests, record and small give record, and the three acceptance roles give acceptance (real-work.ts:71-79).
+- FR-2 sums. The route row sums the source rows of one route and one role type. first_round and mean_rework keep the denominators of the legacy tables (real-work.ts:525-526, :605-606).
+- FR-2 legacy output. The legacy tables read none of the three new accumulator fields. guide.ts ignores the two new tables (guide.ts:205-224).
+- FR-3 grouping. task_counts groups by first route and by the lower-cased role (ingest.py:113-135). outcomes_tasks.summarize and downstream group the same way (outcomes_tasks.py:72, :484-485, :548-551).
+- FR-3 verdict rule. A task is known when it is accepted or when one gate holds PASS or FAIL (ingest.py:130-134). accepted <= known <= tasks holds by construction.
+- FR-3 key scope. apply_known writes only a producer row (ingest.py:144-146). The source of 2026-12-11 holds 0 gate rows with the key.
+- FR-4 effort. The exporter passes one route to real_work_effort, so no new-path row can carry `routes of mixed effort`.
+- FR-4 legacy path. Without a producer_routes table the old loop runs without a change (export-evidence.py:1444-1654). filtered_real_work removes the two route tables of the derived document (export-evidence.py:2432-2433).
+- FR-4 duplicate identity. 13 rows of revision 14 carry `duplicate identity: outcome row published`: 8 tests rows and 5 record rows. Each of the 13 identities holds exactly one counted row, the outcome row. The rule is right and the counts on each marked row stay true (export-evidence.py:1806-1815).
+- AC-1 arithmetic. I summed the source rows of the private file ra-outcomes-2026-12-11.json. The sums equal the published build rows: sonnet#high 74/21/12 with runs 134, gpt-6-luna#high 19/10/5 with runs 85, haiku 32/6/5 with runs 42, muse-spark#high 34/6/6 with runs 402, deepseek-flash#high 23/4/1 with runs 168.
+- AC-2. Revision 14 holds 0 rows with the reason `routes of mixed effort`. Revision 13 (commit 4339c0b) held 17.
+- Plan claims. Each count in plan.md:173-209 matches its cited log. Revision 14, bench_commit b161570, 301 rows and 75 requests match plan.md:224-228.
+
+Blocking finding F1:
+- The `null rate` counted rule hides a below-floor build row from the picker.
+- Three build rows of revision 14 hold complete true counts and carry `counted` false with the reason `null rate`: deepseek-flash#high (23, 4, 1), minimax-m3.1-flash at default (28, 8, 4), and tinsel-alpha-free-free at default (45, 2, 2).
+- The source rate is null because the first-round rate needs 5 accepted tasks (outcomes_tasks.py:530-532, outcomes_db.py:35).
+- The exporter applies the rule at export-evidence.py:1279-1291.
+- The picker skips each row with `counted` false (costorder.py:1856) and returns `no counted evidence for <key> at <effort> for build` (costorder.py:2217).
+- The picker floor is known 10 and accept_rate 0.7 (cost-order.json:76-77). Each of the three rows is a below-floor row.
+- This contradicts spec.md:152-153 and puts AC-3 at risk.
+- The rule does not protect a qualified row. A row that passes the picker floor holds at least 7 accepted tasks, so its rate is not null.
+- The Red case `FR-4 the null rate reason` pins the rule (evidence-real-work-routes.test.ts:764-792).
+- Recommended fix, option A. The exporter counts a producer route row on its task counts alone: tasks >= 5, no count missing, and accepted <= known <= tasks. A null first-round rate leaves first_round_accepted null. No consumer reads first_round_accepted of a counted row. The picker then returns `below` for the three rows.
+- Option B keeps `counted` false and uses a numeric reason: `first-round rate null: accepted %d below MIN_COUNT %d` when accepted is below 5, and `first-round rate null: accepted %d` in each other case. Option B also needs a picker rule in advantage-pr.
+- I recommend option A. The fix needs a PM decision, because spec.md:146-147 also names the rule `the rate is not null`.
+
+Nonblocking notes (route F2 to F7 to measure/tech-debt.md):
+- F2 finding of record. The committed docs/assets/data/real-work.json is the document of 2026-12-10 and holds no producer_routes table. Revision 14 holds route rows from the private ingest output of 2026-12-11, which no commit holds. The committed files cannot reproduce revision 14. An export without a fresh ingest reads the legacy document and publishes the 17 mixed-effort rows again.
+- F3 placeholder route. The new path publishes the route `x/y` as a build row with the model key `y`. The legacy path dropped it and the outcome path excludes it (export-evidence.py:2089).
+- F4 mixed known. A route row takes known null when one source row holds no known key (real-work.ts:383-389, :599; ingest.py:151-153). Live example: opencode/deepseek-v4.1-flash#high holds tasks 2 and known null. No row with 5 or more tasks has a null known today.
+- F5 envelope guard. A document with producer_routes and no checker_routes loses each checker row without a Fail message (export-evidence.py:1423-1427).
+- F6 test gaps. No case proves that a gate row never gets `known`. No case covers a route row with mixed known values or a document without checker_routes.
+- F7 records. AC-4 is not met as written: the two G-META logs show exit 1 with new_red 2. The two keys are the go_catalog cases, and they fail at the base too. plan.md:192-207 records this. The closeout must state the exception.
+
+Test meaning:
+- red-p1-5720b88.log holds 10 FAIL lines for the exporter file. Each red case fails on the missing behaviour.
+- Each case asserts a labelled value. No case matches a bare digit in output text.
+- The exporter cases run the real exporter in a scratch repository. The ingest cases run the real ingest in dry-run mode on a scratch database.
+- The phase changed no Measure orchestration script, no framework contract test and no registry file. The framework-wide anti-pattern checks do not apply. build-graph does not apply.
+
+Commands at HEAD:
+- TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && BENCH_META=1 npx vitest run tests/meta/evidence-real-work-routes.test.ts --maxWorkers=1"
+  Result: exit 0. Test Files 1 passed (1). Tests 11 passed (11). Total: 11 checks (PASS=11, FAIL=0).
+- TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && BENCH_META=1 npx vitest run model-guide-tests/real-work-routes.test.ts --maxWorkers=1"
+  Result: exit 0. Test Files 1 passed (1). Tests 11 passed (11).
+- TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && BENCH_META=1 npx vitest run schedule-tests/ingest-known.test.ts --maxWorkers=1"
+  Result: exit 0. Test Files 1 passed (1). Tests 3 passed (3).
+- git status after the runs shows only the three untracked paths that the plan names.
+- I did not run cost-order. The allowed commands do not include it. The F1 effect on the picker rests on code reading and on the output that the brief reports.
+
+MEASURE_AGENT_RESULT
+role: review-a
+status: complete
+track: real_work_rows_20261211
+phase: Phase 2: After shipping
+commits: none
+tests_run: heavy-run.sh evidence-real-work-routes.test.ts -> exit 0, 11 passed, 0 failed; heavy-run.sh real-work-routes.test.ts -> exit 0, 11 passed, 0 failed; heavy-run.sh ingest-known.test.ts -> exit 0, 3 passed, 0 failed
+files_changed: measure/runs/real_work_rows_20261211/review-a-p2-d30138e.json; measure/runs/real_work_rows_20261211/review-a-p2-d30138e.log
+plan_updates: none
+known_failures: F1 is blocking. F2 to F7 are nonblocking notes for measure/tech-debt.md.
+handoff: FR-1, FR-2, FR-3, FR-5 and FR-6 hold at d30138e, and revision 14 holds 0 mixed-effort rows with true counts. F1 needs a PM decision. The exporter rule `the rate is not null` gives the reason `null rate` to three build rows with complete counts (deepseek-flash#high 23/4/1, minimax-m3.1-flash 28/8/4, tinsel-alpha-free-free 45/2/2), so the picker reports `no counted evidence` and not `below floor`. This contradicts spec.md:152-153 and puts AC-3 at risk. Recommended fix: count a producer route row on its task counts alone and leave first_round_accepted null when the rate is null. The other option keeps `counted` false and uses the reason `first-round rate null: accepted %d below MIN_COUNT %d`, with a picker rule in advantage-pr. F2 needs a check before closeout: confirm that the next daily job publishes a real-work.json that holds producer_routes, because the committed real-work.json is the legacy document of 2026-12-10 and an export without a fresh ingest publishes the 17 mixed-effort rows again.
+END_MEASURE_AGENT_RESULT

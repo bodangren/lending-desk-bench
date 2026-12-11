@@ -46,6 +46,11 @@
 | Implementation Plan (bench_evidence_20261207) | measure/archive/bench_evidence_20261207/plan.md |
 | Design note (bench_evidence_20261207) | measure/archive/bench_evidence_20261207/design-note-ratings.md |
 | Track metadata (bench_evidence_20261207) | measure/archive/bench_evidence_20261207/metadata.json |
+| Specification (real_work_rows_20261211) | measure/archive/real_work_rows_20261211/spec.md |
+| Implementation Plan (real_work_rows_20261211) | measure/archive/real_work_rows_20261211/plan.md |
+| Test strategy (real_work_rows_20261211) | measure/archive/real_work_rows_20261211/test-strategy.md |
+| Track metadata (real_work_rows_20261211) | measure/archive/real_work_rows_20261211/metadata.json |
+| Closeout manifest (real_work_rows_20261211) | measure/archive/real_work_rows_20261211/automation-supervisor-closeout-manifest.json |
 | Scoring contract | SCORING.md |
 | Model-visible spec (build) | fixture/measure/tracks/lending_desk/spec.md |
 | Model-visible spec (bugfix) | harness/bugfix/model-visible/track/spec.md |

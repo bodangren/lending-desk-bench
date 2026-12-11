@@ -1,0 +1,105 @@
+{
+  "schema_version": 1,
+  "role": "review-a",
+  "track": "real_work_rows_20261211",
+  "phase": "Phase 2: After shipping",
+  "baseline_sha": "5720b881d5089c3e8103fa922951008d236b2957",
+  "phase_base_sha": "5720b881d5089c3e8103fa922951008d236b2957",
+  "role_base_sha": "d30138e3857fb37d951ee10e795f1eb5274a3c17",
+  "audited_head_sha": "d30138e3857fb37d951ee10e795f1eb5274a3c17",
+  "head_is_current": true,
+  "contract_applicability": "applicable",
+  "status": "fail",
+  "summary": "FR-1, FR-2, FR-3, FR-5 and FR-6 hold in the audited diff 5720b88..d30138e, and the three Red files pass at HEAD with 11, 11 and 3 checks. The published revision 14 holds 0 rows with the reason `routes of mixed effort`. I verified the arithmetic of the five build rows with tasks against the private ingest output of 2026-12-11, because the committed docs/assets/data/real-work.json is the old document of 2026-12-10. One blocking finding: the `null rate` counted rule hides a below-floor build row from the picker. Three live build rows hold complete true counts and carry `counted` false with the reason `null rate`. The picker skips each row with `counted` false and reports `no counted evidence`. This contradicts the FR-4 rule that the picker judges the floor, and it puts AC-3 at risk. The fix needs a PM decision, because FR-4 also names the rule `the rate is not null`. Six nonblocking notes go to measure/tech-debt.md.",
+  "blocking_findings": [
+    "F1 [Blocker] review-a: the `null rate` counted rule hides a below-floor build row from the picker. Three build rows of revision 14 hold complete true counts and carry `counted` false with the reason `null rate`: deepseek-flash#high (tasks 23, known 4, accepted 1), minimax-cn-coding-plan/MiniMax-M3.1-Flash at default (28, 8, 4), and opencode/tinsel-alpha-free-free at default (45, 2, 2). The source rate is null because the first-round rate needs 5 accepted tasks (outcomes_tasks.py:530-532, outcomes_db.py:35). The exporter applies the rule at harness/export-evidence.py:1279-1291. The picker skips each row with `counted` false (costorder.py:1856) and then returns `no counted evidence for <key> at <effort> for build` (costorder.py:2217). The picker floor is `known` 10 and `accept_rate` 0.7 (cost-order.json:76-77), so each of the three rows is a below-floor row. This contradicts spec.md:152-153 (`A row whose numbers sit below a floor stays a published row with true counts. The picker judges the floor.`) and puts AC-3 at risk. The rule does not protect a qualified row: a row that passes the picker floor holds at least 7 accepted tasks, so its rate is not null. The Red case `FR-4 the null rate reason` (harness/tests/meta/evidence-real-work-routes.test.ts:764-792) pins the rule with tasks 10, accepted 3 and known 6. Recommended fix, option A: the exporter counts a producer route row on its task counts alone. The rules are `tasks >= 5`, no count missing, and `accepted <= known <= tasks`. A null first-round rate leaves `first_round_accepted` null and does not block the count. The picker then returns `below` for the three rows. No consumer reads `first_round_accepted` of a counted row (grep of harness, docs and costorder.py). The Red case then asserts `counted` true and `first_round_accepted` null. Option B keeps `counted` false and replaces the reason by a numeric string: `first-round rate null: accepted %d below MIN_COUNT %d` when accepted is below 5, and `first-round rate null: accepted %d` in each other case. Option B also needs a picker rule that turns this reason into `below`; that rule belongs to the project advantage-pr. I recommend option A, because it needs no change in the other project."
+  ],
+  "nonblocking_findings": [
+    "F2 [Nit] review-a: finding of record. The committed pair of published files does not agree. docs/assets/data/real-work.json at d30138e is the document of 2026-12-10 with the keys schema, source, coverage, producer, checker, top and by_role. It holds no `producer_routes` table. docs/assets/data/evidence.json revision 14 holds route rows that only a document with `producer_routes` can give. The source of these rows is the private ingest output of 2026-12-11, which no commit holds. The arithmetic of revision 14 cannot be verified from the committed files. Risk: an export that runs without a fresh ingest reads the committed legacy document and publishes the mixed-effort rows again. Revision 13 (commit 4339c0b) shows that output with 17 such rows.",
+    "F3 [Nit] review-a: the new path publishes the placeholder route `x/y` as a build row with the model key `y`. The row holds routes [`x/y`], tasks 0 and gate_runs 4. The source of 2026-12-11 holds one green producer row with the route `x/y` and 4 open runs. The legacy path dropped the row, because real-work.ts:840 keeps only a model with tasks above 0. The outcome path excludes the literal route `x/y` (harness/export-evidence.py:2089). Fix: `route_row_identity` returns None for the literal route `x/y`.",
+    "F4 [Nit] review-a: a build row takes `known` null when one source row holds no `known` key (harness/model-guide/real-work.ts:383-389 and :599). `apply_known` leaves a producer row without a task group without the key (harness/model-guide/ingest.py:151-153). Live example: the build row of opencode/deepseek-v4.1-flash#high holds tasks 2 and known null. No row with 5 or more tasks holds a null known in revision 14, so no published count is wrong today. A route with 5 or more green tasks and a coder row without tasks gets the reason `missing known`, and the exporter does not count it. Fix: `apply_known` sets `known` 0 on a producer row whose tasks equal 0. Add a Red case for the mixed row.",
+    "F5 [Nit] review-a: `real_work_rows` takes the new path when `producer_routes` is a list, and it treats a missing `checker_routes` as an empty list (harness/export-evidence.py:1423-1427). A document with `producer_routes` and no `checker_routes` loses each checker row without a Fail message. Fix: raise the renamed-envelope Fail when `checker_routes` is not a list.",
+    "F6 [Nit] review-a: three claims rest on code reading only. No case proves that a gate row never gets the key `known` (harness/model-guide/ingest.py:145). No case covers a route row with one source row that holds `known` and one source row without it. No case covers a document with `producer_routes` and no `checker_routes`.",
+    "F7 [Nit] review-a: AC-4 is not met as written. The logs green-gate-g-meta-1.log and green-gate-g-meta-2.log show exit 1 with `files=69 tests=1576 failed=2 known_red=3 new_red=2`. The two keys are the cases of tests/meta/go-catalog-selector-priced.test.ts of the other track. They fail at the base commit 5720b88 too. plan.md:192-207 records this correctly. The closeout must state AC-4 with that exception. plan.md:5 names the base commit ec782e9; the gates used 5720b88, which is one commit after ec782e9."
+  ],
+  "evidence": [
+    "Provenance: git rev-parse HEAD = d30138e3857fb37d951ee10e795f1eb5274a3c17. The audited head equals HEAD. git status shows only the untracked .opencode/, harness/harness/ and harness/wt.txt.",
+    "Scope: git diff --stat 5720b88..d30138e -- harness changes 9 files with 2272 insertions and 3 deletions. The product files are harness/model-guide/real-work.ts, harness/model-guide/ingest.py and harness/export-evidence.py. The test files are the three Red files and three fixtures. No other product file changed.",
+    "FR-2 route identity: main strips the note with stripNote (real-work.ts:120-123, :784) and routeOfRow removes each `[1m]` (real-work.ts:579-581). The variant stays in the route. The key of a route accumulator is `<route>|<role type>` (real-work.ts:824-825). A route of the same model with a different variant makes a different row.",
+    "FR-2 role type: roleTypeOf maps green and coder to build, red to tests, record and small to record, and the three acceptance roles to acceptance (real-work.ts:71-79). A role outside these types makes no route row. strategy makes no row, as in the legacy path.",
+    "FR-2 sums: addRow adds tasks, accepted, runs, pass, fail, error, no_result and escapes of each source row (real-work.ts:342-401). first_round keeps the denominator rateAccepted and mean_rework keeps the denominator reworkTasks, the same denominators as the legacy producerRow (real-work.ts:525-526 and :605-606). meanOf rounds the quotient at the ninth decimal only.",
+    "FR-2 known: a route row holds known null when one source row holds no known value (real-work.ts:383-389, :599). The value never comes from pass plus fail.",
+    "FR-2 legacy output: the diff adds three accumulator fields (rows, knownSum, missingKnown) and reads them only in producerRouteRow. producerRow, gateRow, rankRows, pickOf, top and by_role do not change. guide.ts reads only source, producer, checker and by_role (harness/model-guide/guide.ts:205-224), so page B ignores the two new tables.",
+    "FR-2 checker table: gateRouteRow takes runs from the decided count, with pass, fail, error, no_result, escapes and pass_rate (real-work.ts:611-627). The exporter reads these fields in route_checker_row (export-evidence.py:1324-1378).",
+    "FR-3 grouping: task_counts groups a task by first route and by the lower-cased role (ingest.py:113-135). outcomes_tasks.summarize groups by first_route and role (outcomes_tasks.py:484-485), and downstream maps the roles Red, Green and Coder to red, green and coder (outcomes_tasks.py:72, :548-551). The two groupings agree.",
+    "FR-3 verdict rule: a task is known when it is accepted or when one gate holds the verdict PASS or FAIL (ingest.py:130-134). build_tasks puts only a gate with a verdict into the gate list (outcomes_tasks.py:305-307). An accepted task is a known task, so accepted <= known <= tasks holds by construction.",
+    "FR-3 role names: the task list holds Green, Coder and Red. task_counts lower-cases the role (ingest.py:128). The producer rows hold the lower-case role.",
+    "FR-3 key scope: apply_known writes only a row with kind producer (ingest.py:144-146). A gate row never gets the key. The source of 2026-12-11 holds 25 producer rows with known, with the roles coder, green and red, and 0 gate rows with known.",
+    "FR-3 rows without a task group: apply_known leaves the row without the key (ingest.py:151-153). The source of 2026-12-11 holds 103 producer rows with tasks 0 and no known key, and 0 producer rows with tasks above 0 and no known key.",
+    "FR-3 schema: allowed_fields adds known to the key set of the reference file (ingest.py:175). apply_known runs before check_rows (ingest.py:481-482). No other field passes.",
+    "FR-4 effort: route_row_identity passes the list of one route to real_work_effort (export-evidence.py:1220-1221). One variant gives its effort or the reason `route variant outside effort value set`. A list of one route cannot give `routes of mixed effort`. Revision 14 holds 0 rows with that reason in each area.",
+    "FR-4 counted rules: route_producer_row counts a row only when tasks >= 5 and the rate is not null (export-evidence.py:1279). A missing count gives its own reason, for example `missing known`. The order rule applies to a build row (export-evidence.py:1293-1295). The effort reason has the last word (export-evidence.py:1296-1298).",
+    "FR-4 legacy path: the new path starts only when producer_routes is a list (export-evidence.py:1423). Without that table the code runs the old loop without a change (export-evidence.py:1444-1654). The Red case `FR-4 the legacy path` passes at HEAD.",
+    "FR-4 filtered_real_work: the function removes the two route tables from the derived document (export-evidence.py:2432-2433). That document holds one row per run and no task-based known, so the export takes the legacy path for it.",
+    "FR-4 duplicate identity: merge_row_groups marks a real-work row without `decided` as `duplicate identity: outcome row published` when an outcome row holds the same key, canonical id, effort, role type and area (export-evidence.py:1806-1815). The outcome rows carry the role types tests, record, review and strategy (export-evidence.py:41-51), and never build. Revision 14 holds 13 such rows: 8 of role type tests and 5 of role type record. Each of the 13 identities holds exactly one counted row, the outcome row. The rule is right: it stops two counted rows for one identity. The counts on each marked row stay true.",
+    "FR-4 placeholder route: the source of 2026-12-11 holds one green producer row with the route `x/y`, 4 runs and tasks 0. Revision 14 publishes it as a build row with the model key `y`. derive_route gives the key after the first slash (export-evidence.py:553-565).",
+    "FR-6 published rows: docs/assets/data/evidence.json at d30138e equals the file of commit 493285e (cmp). It holds revision 14, bench_commit b161570, 301 rows and 75 requests. plan.md:224-228 states the same values.",
+    "AC-1 arithmetic: I summed the source rows of the private file ra-outcomes-2026-12-11.json and compared the sums with revision 14. claude-agent/sonnet#high: coder (22 tasks, 0 accepted, 0 known) and green (52, 12, 21) give 74, 12 and 21, with runs 134 and errors 8. openai/gpt-6-luna#high: (3, 0, 0) and (16, 5, 10) give 19, 5 and 10, with runs 85 and errors 11. claude-agent/haiku: (3, 0, 0) and (29, 5, 6) give 32, 5 and 6, with runs 42 and errors 3. opencode-go/muse-spark-1.3-contributor#high: (18, 0, 0) and (16, 6, 6) give 34, 6 and 6, with runs 402 and errors 23. deepseek/deepseek-flash#high: (7, 0, 0) and (16, 1, 4) give 23, 1 and 4, with runs 168. Each value equals the published row.",
+    "AC-1 published build rows: the counted build rows are sonnet high, gpt-6-luna high, haiku default and muse-spark-1.3-contributor high. deepseek-flash high is not counted with the reason `null rate`. No build row of revision 14 breaks accepted <= known <= tasks.",
+    "AC-2: revision 14 holds 0 rows with the reason `routes of mixed effort`. Revision 13 (commit 4339c0b) holds 17 such rows, with sonnet 74/146/17, gpt-6-luna 32/87/13 and deepseek-flash 31/95/9.",
+    "F1 cause: outcomes_tasks.metrics_of returns a null first-round rate when accepted is below MIN_RATE_RUNS (outcomes_tasks.py:530-532). MIN_RATE_RUNS is 5 (outcomes_db.py:35). The three null-rate build rows hold 1, 4 and 2 accepted tasks.",
+    "F1 effect: _row_state returns skip for a row with counted false (costorder.py:1856-1857). evidence_class returns the reason `no counted evidence for %s at %s for %s` when no row remains (costorder.py:2217). _decide judges a task row on known and accepted over known (costorder.py:2000-2011). I did not run cost-order; the allowed commands do not include it.",
+    "Plan claims: plan.md:173-176 matches green-gate-real-work-routes.log (11 passed), green-gate-ingest-known.log (3 passed) and green-gate-evidence-real-work-routes.log (11 passed). plan.md:177-179 matches green-gate-evidence-file.log (165 passed), green-gate-standing-routine.log (111 passed) and green-gate-watch-catalog.log (23 passed). plan.md:181 matches green-gate-ingest.log (26 passed). plan.md:192-194 matches the two G-META logs and plan.md:208-209 matches green-gate-project-checks.log.",
+    "Red evidence: red-p1-5720b88.log holds 10 FAIL lines and `Total: 11 checks (PASS=1, FAIL=10)` for the exporter file. Each red case fails on the missing behaviour, for example `expected 146 to be 20` and `expected 'routes of mixed effort' to be 'missing known'`.",
+    "Test meaning: each case asserts a labelled value with toBe, toEqual or toBeNull. No case matches a bare digit in output text. The exporter cases run the real exporter in a scratch repository and assert exit 0. The ingest cases run the real ingest in dry-run mode on a scratch database.",
+    "Framework checks: the phase changed no Measure orchestration script, no contract test of the framework and no registry file. The framework-wide anti-pattern checks do not apply. build-graph does not apply: real-work.ts is a script without an export, and the other two product files are Python.",
+    "Live window note: a route row holds window from and to equal to the read date and the export date (export-evidence.py:1416-1419). The tasks cover 7 days and the runs cover all time. The legacy rows hold the same window, so this is not a change of this track."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git status --short; git log --oneline 5720b88..d30138e",
+    "git diff --stat 5720b88..d30138e -- harness",
+    "git diff 5720b88..d30138e -- harness/model-guide/real-work.ts harness/model-guide/ingest.py harness/export-evidence.py",
+    "python3 -I on docs/assets/data/evidence.json at HEAD and on the file of commit 4339c0b (revision, bench_commit, row count, request count, reason counts per role type, build rows, identity groups)",
+    "git show d30138e:docs/assets/data/evidence.json | cmp - docs/assets/data/evidence.json (equal)",
+    "python3 -I on docs/assets/data/real-work.json (source date 2026-12-10, no producer_routes key)",
+    "python3 -I on the private input ra-outcomes-2026-12-11.json (sums per route and role, rows without the known key, the x/y rows)",
+    "grep and read of harness/export-evidence.py, harness/model-guide/real-work.ts, harness/model-guide/ingest.py, harness/model-guide/guide.ts, harness/cron-daily.sh, advantage-pr/scripts/jobs/outcomes_tasks.py, outcomes_db.py and costorder.py (read-only)",
+    "grep and read of the plan logs under measure/runs/real_work_rows_20261211/ (green-gate-*.log, red-p1-5720b88.log)",
+    "TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && BENCH_META=1 npx vitest run tests/meta/evidence-real-work-routes.test.ts --maxWorkers=1\" (exit 0, 11 passed, 0 failed)",
+    "TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && BENCH_META=1 npx vitest run model-guide-tests/real-work-routes.test.ts --maxWorkers=1\" (exit 0, 11 passed, 0 failed)",
+    "TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && BENCH_META=1 npx vitest run schedule-tests/ingest-known.test.ts --maxWorkers=1\" (exit 0, 3 passed, 0 failed)"
+  ],
+  "changed_files": [
+    "measure/runs/real_work_rows_20261211/review-a-p2-d30138e.json",
+    "measure/runs/real_work_rows_20261211/review-a-p2-d30138e.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "escalate_human",
+  "confidence": "high",
+  "route": "volcengine-agent-plan/glm-5.4#high",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 4,
+      "evidence": "The sums of the source rows of 2026-12-11 equal the published build rows for sonnet#high, gpt-6-luna#high, haiku, muse-spark#high and deepseek-flash#high, and revision 14 holds 0 mixed-effort rows; the `null rate` rule at harness/export-evidence.py:1279 hides three below-floor rows from the picker."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 4,
+      "evidence": "red-p1-5720b88.log shows 10 of 11 exporter cases red on the old code, and the three files pass at HEAD with 11, 11 and 3 checks; no case covers a gate row without `known`, a route row with mixed known values, or a document without `checker_routes`."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 5,
+      "evidence": "git diff --stat 5720b88..d30138e -- harness shows exactly the three product files, the three Red files and three fixtures of plan task 1.1 and 1.3."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 4,
+      "evidence": "Each count in plan.md:173-209 matches its cited log and revision 14 matches plan.md:224-228, but the committed docs/assets/data/real-work.json is the document of 2026-12-10 and does not back the route rows of revision 14."
+    }
+  ]
+}

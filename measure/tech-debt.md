@@ -625,3 +625,47 @@
 - Job fault: the `opencode` symlink is missing after the 14:49 update of
   `@opencode/cli`.
 - Status: non-blocking.
+
+### Review A rerun at d0476ff (2026-12-11)
+
+- Owner: `orchestrator`.
+- Source: `measure/runs/real_work_rows_20261211/review-a-p2-d0476ff.json`
+  and `.log`.
+- F8 [Nit] review-a: harness/export-evidence.py:1260-1270 now ignores every
+  rate_defect, not only `null rate`. A synthetic producer row with a
+  non-finite first_round.value can now be counted. The archived
+  bench_evidence spec at line 2017 distinguishes non-finite rates from null
+  rates. Revision 15 has no such observed defect. Record the input
+  distinction and add a guard in a follow-up.
+- F9 [Nit] review-a: harness/export-evidence.py:1289 limits the order rule to
+  build rows, as before. The new tests and record rows bypass the rate
+  condition but lack a guard for malformed task order. costorder.py:1902-1906
+  checks the order for all task rows. No counted live row breaks the order.
+  Record this synthetic input gap for a follow-up.
+- F10 [Nit] review-a: the new test file uses
+  opencode-go/deepseek-flash#high and opencode-go/minimax-m3.1-flash, not the
+  provider prefixes of two published rows. It proves the task-count rule with
+  the correct numeric values. The revision 15 comparison proves the actual
+  routes. Use the exact route strings in a future fixture update.
+
+### Record notes (2026-12-11)
+
+- AC-3 evidence: the orchestrator ran `cost-order show green` at 18:38 after
+  the refresh. The output reads revision 15. It names `deepseek-flash#high`,
+  `sonnet#high`, `haiku` and `gpt-6-luna#high` as `below`, each with true
+  counts (23/4/1; 74/21/12; 32/6/5; 19/10/5). It names
+  `deepseek-v4.1-flash#high` as `none` (tasks 3, no counted batch row).
+- AC-4 exception: G-META shows `new_red=2`. The two reds are the
+  `go_catalog` Red cases of `tests/meta/go-catalog-selector-priced.test.ts`.
+  The same two keys fail at the base commit. The exception stands.
+- Deferred: batch build rows for `deepseek-v4.1-flash` (Go model: waits for
+  the Go reset 2026-12-18 20:16; needs at least 3 counted runs, suite build
+  revision 2, worst score at least 90) and for `gpt-6-luna` (no batch run path
+  for an OpenAI route; backlog `non-Go batch run path`).
+- Follow-up for the PM: FR-27. The job runs the ingest on a skip day, and a
+  rerun on a skip day resumes as a skip day instead of `DAILY FAIL pick`.
+- Follow-up for the PM: the `opencode` symlink is missing after the 14:49
+  update of `@opencode/cli`.
+- Stop-gap for the PM: three ingest outputs stay dirty by design. The day
+  records moved aside in `reports/daily-handrun-aside/`.
+- Status: non-blocking.

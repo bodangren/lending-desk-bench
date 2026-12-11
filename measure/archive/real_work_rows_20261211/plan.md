@@ -375,7 +375,58 @@ result is exit 0 with `new_red` 0.
   - F1 is blocking: the `null rate` counted rule hides three below-floor
     build rows from the picker. Fix round for Phase 1b.
   - F2 to F7 are nonblocking and go to `measure/tech-debt.md`.
-- [ ] 2.1a Close Review A F1 (rerun Review A on the final HEAD after 1b.4)
+- [x] 2.1a `d0476ff` Close Review A F1 (rerun Review A on the final HEAD after 1b.4)
   Owner role: review-a.
-- [ ] 2.2 Closeout. The track is a light lane. No final acceptance runs.
+
+  Evidence:
+  - The Review A rerun at `d0476ff` passes with empty `blocking_findings`.
+    Artifacts `measure/runs/real_work_rows_20261211/review-a-p2-d0476ff.json`
+    and `.log`. Route `openai/gpt-6.2-sol#high`, run_id 10206.
+  - F1 is closed. The exporter counts a producer route row on its task
+    counts alone. The null rate leaves `first_round_accepted` null.
+  - The focused file `harness/tests/meta/evidence-real-work-counted.test.ts`
+    gives 7 checks, 7 pass, exit 0 at `d0476ff` (log line: `PASS=7, FAIL=0`).
+  - Revision 15 holds the three required build rows counted
+    (`deepseek/deepseek-flash#high` 23/4/1,
+    `minimax-cn-coding-plan/MiniMax-M3.1-Flash` 28/8/4,
+    `opencode/tinsel-alpha-free` 45/2/2) and one tests row
+    (`opencode/deepseek-v4.1-flash#high` 5/3/1).
+  - HEAD advanced to `cbd9b23` by two log-only commits.
+    `git diff --name-only d0476ff..cbd9b23` lists only
+    `measure/runs/real_work_rows_20261211/compare-titles-p1b.log` and
+    `measure/runs/real_work_rows_20261211/green-p1b-92b9232.log`.
+    The result stays bound to `d0476ff`.
+  - Role gate: `python3
+    /home/daniebo/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py
+    role-gate --repo . --role measure-review-a-correctness --track
+    real_work_rows_20261211 --phase "Phase 1b: Count rows on task counts
+    (Review A F1)" --baseline
+    7640dbf9aa75f78448c31c5e08f12b877ed3dcd1 --result-file
+    measure/runs/real_work_rows_20261211/review-a-p2-d0476ff.json --log-file
+    measure/runs/real_work_rows_20261211/review-a-p2-d0476ff.log`
+    → output `PASS: review-a gate passed`, exit code 0. The gate refused
+    nothing. It reads the Phase 1b heading, and every Phase 1b task is
+    `[x]`. The open task 2.2 does not block this gate.
+  - F8, F9 and F10 are nonblocking notes. They go to
+    `measure/tech-debt.md`.
+- [x] 2.2 `cbd9b23` Closeout. The track is a light lane. No final acceptance runs.
   Archive the track and update the registry. Owner role: orchestrator.
+
+  Evidence:
+  - Pre-closeout HEAD is `cbd9b23`. The track moves with git mv to
+    `measure/archive/real_work_rows_20261211`. The archive commit and the
+    closeout record commit are named in
+    `measure/runs/real_work_rows_20261211/closeout-<short head>.json`.
+  - The light lane runs no final acceptance. The last quality check is the
+    Review A rerun at `d0476ff`, which passes with empty blocking findings.
+  - The registry entry under `## Archived Tracks` reads: "Real-work evidence
+    rows: one route at one effort, true counts. Published evidence revision 15
+    (cb4ecb3): no mixed-effort rows, true known counts, route rows counted on
+    task counts. Deferred: batch build rows for deepseek-v4.1-flash (Go reset
+    2026-12-18) and gpt-6-luna (no run path); follow-ups FR-27 and the opencode
+    symlink." The metadata description holds the same text.
+  - The A9 grep found no test, script or fixture that reads
+    `measure/tracks/real_work_rows_20261211`. The project test gate runs after
+    the move.
+  - `measure/tech-debt.md` holds the Review A rerun notes F8, F9 and F10 and
+    the record notes of 2026-12-11.

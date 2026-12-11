@@ -1,10 +1,11 @@
 {
   "id": "real_work_rows_20261211",
   "title": "Real-work evidence rows: one route at one effort, true counts",
-  "description": "Real-work evidence rows: one route at one effort, true counts",
+  "description": "Real-work evidence rows: one route at one effort, true counts. Published evidence revision 15 (cb4ecb3): no mixed-effort rows, true known counts, route rows counted on task counts. Deferred: batch build rows for deepseek-v4.1-flash (Go reset 2026-12-18) and gpt-6-luna (no run path); follow-ups FR-27 and the opencode symlink.",
   "type": "Bug",
-  "status": "in progress",
+  "status": "done",
   "created": "2026-12-11",
+  "completed": "2026-12-11",
   "author_model": "minimax-cn-coding-plan/MiniMax-M3.1-Flash",
   "lane": "light",
   "source": {

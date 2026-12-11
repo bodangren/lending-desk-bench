@@ -2,9 +2,6 @@
 
 ## Tracks in progress
 
-- [~] **Track: Real-work evidence rows: one route at one effort, true counts**
-  *Link: [real_work_rows_20261211](./tracks/real_work_rows_20261211/)*
-
 - [~] **Track: Refresh the OpenCode Go catalog from the public models endpoint**
   *Link: [go_catalog_20261203](./tracks/go_catalog_20261203/)*
 
@@ -12,7 +9,6 @@
 
 | ID | Title | Type | Status | Created |
 |---|---|---|---|---|
-| real_work_rows_20261211 | Real-work evidence rows: one route at one effort, true counts | Bug | in progress | 2026-12-11 |
 | go_catalog_20261203 | Refresh the OpenCode Go catalog from the public models endpoint | Chore | in progress | 2026-12-03 |
 | duel_ratings_20261207 | Duel ratings for the evidence file (part C) | Chore | planned, starts after the Go reset 2026-12-18 | 2026-12-07 |
 | site_prose_20261206 | Cut the site prose to short bullet notes | Chore | waits, not done (PM 2026-12-07) | 2026-12-06 |
@@ -44,6 +40,10 @@ These items have no date and no track yet.
   - *Link: [site_prose_20261206](./tracks/site_prose_20261206/)*
 
 ## Archived Tracks
+
+- [x] **Track: Real-work evidence rows: one route at one effort, true counts**
+  *Link: [real_work_rows_20261211](./archive/real_work_rows_20261211/)*
+  *Real-work evidence rows: one route at one effort, true counts. Published evidence revision 15 (cb4ecb3): no mixed-effort rows, true known counts, route rows counted on task counts. Deferred: batch build rows for deepseek-v4.1-flash (Go reset 2026-12-18) and gpt-6-luna (no run path); follow-ups FR-27 and the opencode symlink.*
 
 - [x] **Track: Publish the bench evidence file and rewrite the standing routine**
   *Link: [bench_evidence_20261207](./archive/bench_evidence_20261207/)*
