@@ -1,0 +1,171 @@
+# Green log, round 2 — track real_work_rows_20261211, Phase 1, task 1.4
+# role: jr-green
+# role base sha: 4dc7e24
+# phase_base_sha: 5720b881d5089c3e8103fa922951008d236b2957
+# date: 2026-12-11
+# model: minimax-cn-coding-plan/MiniMax-M3.1-Flash
+
+## Scope
+
+- The implementation of task 1.3 is commit `4bf3cb9`. It holds the three
+  product files: `harness/model-guide/real-work.ts`, `harness/model-guide/ingest.py`,
+  `harness/export-evidence.py`.
+- The Red fix of task 1.1a is commit `7c0f8a4`. The three Red files pass with it.
+- This round runs the gates of task 1.4. It edits no product file and no test file.
+- The base comparison runs in a detached worktree at `5720b88`. The worktree is
+  removed after each comparison.
+- Untouched: `measure/tracks/go_catalog_20261203/plan.md`, `.opencode/`,
+  `harness/harness/`, `harness/wt.txt`.
+
+## The three Red files in one command
+
+$ TMPDIR=/tmp/pg-green heavy-run.sh -c "cd harness && set -o pipefail && BENCH_META=1 npx vitest run model-guide-tests/real-work-routes.test.ts schedule-tests/ingest-known.test.ts tests/meta/evidence-real-work-routes.test.ts --maxWorkers=1"
+  Test Files  3 passed (3)
+  Tests  25 passed (25)
+EXIT_CODE=0
+
+Log: `measure/runs/real_work_rows_20261211/green-p1-red3-854bf1e.log`.
+
+## The gate runs
+
+Every run went through `heavy-run.sh` with `TMPDIR=/tmp/pg-green` and
+`--maxWorkers=1`, one test file at a time. The logs sit under
+`measure/runs/real_work_rows_20261211/`.
+
+| Gate | File | Result | Exit | Log |
+|---|---|---|---|---|
+| new file | `model-guide-tests/real-work-routes.test.ts` | 11 passed | 0 | `green-gate-real-work-routes.log` |
+| new file | `schedule-tests/ingest-known.test.ts` | 3 passed | 0 | `green-gate-ingest-known.log` |
+| new file | `tests/meta/evidence-real-work-routes.test.ts` | 11 passed | 0 | `green-gate-evidence-real-work-routes.log` |
+| regression | `tests/meta/evidence-file.test.ts` | 165 passed | 0 | `green-gate-evidence-file.log` |
+| regression | `tests/meta/standing-routine.test.ts` | 111 passed | 0 | `green-gate-standing-routine.log` |
+| regression | `tests/meta/watch-catalog.test.ts` | 23 passed | 0 | `green-gate-watch-catalog.log` |
+| legacy ingest | `schedule-tests/ingest.test.ts` | 26 passed | 0 | `green-gate-ingest.log` |
+| regression | `model-guide-tests/real-work.test.ts` | 16 failed | 1 | `green-gate-real-work.log` |
+| page B | `model-guide-tests/guide.test.ts` | 1 failed, 22 passed | 1 | `green-gate-guide.log` |
+| page B | `model-guide-tests/app-code.test.ts` | 7 passed | 0 | `green-gate-app-code.log` |
+| page B | `model-guide-tests/update.test.ts` | 2 failed, 9 passed | 1 | `green-gate-update.log` |
+| page B | `model-guide-tests/update-exec.test.ts` | 6 passed | 0 | `green-gate-update-exec.log` |
+| page B | `model-guide-tests/update-approval.test.ts` | 6 passed | 0 | `green-gate-update-approval.log` |
+| page B | `model-guide-tests/review-score.test.ts` | 1 failed, 32 passed | 1 | `green-gate-review-score.log` |
+| page B | `model-guide-tests/adversarial-wuf.test.ts` | 1 failed, 23 passed | 1 | `green-gate-adversarial-wuf.log` |
+
+The expected counts of the plan hold: `evidence-file.test.ts` 165,
+`standing-routine.test.ts` 111, `watch-catalog.test.ts` 23.
+
+## The red titles and the base commit
+
+The red titles of the five red files are the same at the base commit
+`5720b88` as they are at HEAD. The base runs use a detached worktree and the
+same command form.
+
+| File | Base `5720b88` | HEAD |
+|---|---|---|
+| `model-guide-tests/real-work.test.ts` | 16 failed | 16 failed, same titles |
+| `model-guide-tests/guide.test.ts` | 1 failed | 1 failed, same title |
+| `model-guide-tests/update.test.ts` | 2 failed | 2 failed, same titles |
+| `model-guide-tests/review-score.test.ts` | 1 failed | 1 failed, same title |
+| `model-guide-tests/adversarial-wuf.test.ts` | 1 failed | 1 failed, same title |
+
+The titles are:
+
+- `model-guide-tests/real-work.test.ts`: `DS4: a route note strips at the first
+  space-paren, so keys stay whole and the footer route count is 36`, `DS5: the
+  producer merge weights the first-round rate by accepted and the averages by
+  their own denominators`, `DS6: a null cell leaves the average denominator, an
+  empty average shows a dash, and a zero-task row has no row`, `DS7: the checker
+  merge sums decided, not runs`, `DS8: the minimum is 5 tasks or runs, and a row
+  with 5 tasks and no rate sits in Too few tasks`, `DS9: the producer rank
+  orders by accept %, then lower rework, then more tasks`, `DS10: the checker
+  rank orders by AA net score with not-rated rows last, then findings per run,
+  more runs, and the model key, and the route unknown never shows`, `DS11: the AA
+  net score uses byEffort of the busiest variant, an alias, and the -free
+  suffix`, `DS12: the marks not-for-verdicts and not-allowed sit on the model
+  rows as attributes`, `DS13: each of the ten top lines starts with its role
+  label and a colon, in the given order`, `DS25: a gate pick follows the checker
+  rank order, so a 100 % pass row with a lower net score does not pick`, `DS26:
+  the footer row count equals the outcomes array length, even with a malformed
+  row`, `DS26: a net score of 0 carries the verdict mark and gives no pick
+  (guard: holds at HEAD)`, `DS17: two providers with one plain name stay two
+  rows, the default table has no Routes column, and the routes sit in More
+  columns`, `DS17: a key in model-names.json shows its plain name and an unnamed
+  key drops the plan prefix`, `RA-4: the Roles cell lists a gate role that is
+  not in GATE_ROLES`.
+- `model-guide-tests/guide.test.ts`: `DS26: the overview section text says a
+  model needs 5 tasks or runs, not 10`.
+- `model-guide-tests/update.test.ts`: `U2: after the approval update.sh writes
+  the two data files into docs/assets/data, rebuilds the affected pages, and
+  commits exactly those paths`, `U4: --no-commit writes the docs files, prints
+  written lines, and makes no commit`.
+- `model-guide-tests/review-score.test.ts`: `R6 satisfies the guide.ts reader
+  and names the route in the Code review row`.
+- `model-guide-tests/adversarial-wuf.test.ts`: `duplicate incomplete routes
+  with open passes keep review.html aligned with review.json`.
+
+The base logs are `base-5720b88-real-work.log`, `base-5720b88-guide.log`,
+`base-5720b88-update.log`, `base-5720b88-review-score.log`, and
+`base-5720b88-adversarial-wuf.log`.
+
+The 16 titles of `real-work.test.ts` are the known reds of
+`measure/runs/bench_evidence_20261207/base-known-red.json`. The other four
+files sit outside the PROJECT_CHECKS list, so they do not enter the compare.
+
+## The aggregate gates
+
+The three aggregate gates ran alone in this checkout. Rule T3 of
+`measure/archive/bench_evidence_20261207/test-strategy.md` section 2.3 holds.
+
+G-META-1: `npm run test:meta:logic`. Exit 1.
+`files=69 tests=1576 failed=2 known_red=3 new_red=2`.
+Log: `green-gate-g-meta-1.log`.
+
+G-META-2: `BENCH_TRACK=change npm run test:meta:logic`. Exit 1.
+`files=69 tests=1576 failed=2 known_red=3 new_red=2`.
+Log: `green-gate-g-meta-2.log`.
+
+PROJECT_CHECKS: the schedule tests and the four guard files against
+`base-known-red.json`. Exit 0.
+`files=29 tests=498 failed=34 known_red=35 new_red=0`.
+Log: `green-gate-project-checks.log`.
+
+## The two new reds
+
+Both gates print the same two keys.
+
+```
+NEW RED tests/meta/go-catalog-selector-priced.test.ts::daily selector price eligibility the daily pick never names a served chat model with no valid public price
+NEW RED tests/meta/go-catalog-selector-priced.test.ts::daily selector price eligibility the eligible candidate set holds no served chat model with no valid public price
+```
+
+The file holds the Red cases of the other track `go_catalog_20261203`. Its
+commit is `bfa2471`, `test(go_catalog): add the Phase 4b selector price and net
+guard Red cases`. The plan of that track names the file in task 4b.1.
+
+The file fails the same way at the base commit `5720b88`: 2 failed, 4 passed.
+The change of this track does not cause these reds. The compare of
+`measure/archive/bench_evidence_20261207/test-strategy.md` section 3.4 lets the
+orchestrator accept a printed key when its file is named as a Red file in the
+`go_catalog` plan. The two keys are recorded in plan task 1.4.
+
+## The role gate
+
+$ GREEN_TEST_COMMAND="cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && BENCH_META=1 npx vitest run model-guide-tests/real-work-routes.test.ts schedule-tests/ingest-known.test.ts tests/meta/evidence-real-work-routes.test.ts --maxWorkers=1"
+$ MEASURE_HEAVY_RUN=/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh
+$ python3 /home/daniebo/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --repo /home/daniebo/Desktop/lending-desk-bench --role jr-green --track real_work_rows_20261211 --phase "Phase 1: Fix the real-work rows" --baseline 4dc7e24 --log-file measure/runs/real_work_rows_20261211/green-p1-r2-854bf1e.log
+
+The result is in the plan of this round.
+
+MEASURE_AGENT_RESULT
+role: jr-green
+status: pass
+track: real_work_rows_20261211
+phase: Phase 1: Fix the real-work rows
+baseline_sha: 5720b881d5089c3e8103fa922951008d236b2957
+role_base_sha: 4dc7e24
+commits: 4bf3cb9
+tests_run: the three Red files in one command (25 passed, exit 0); real-work-routes.test.ts (11 passed); ingest-known.test.ts (3 passed); evidence-real-work-routes.test.ts (11 passed); evidence-file.test.ts (165 passed); standing-routine.test.ts (111 passed); watch-catalog.test.ts (23 passed); ingest.test.ts (26 passed); app-code.test.ts (7 passed); update-exec.test.ts (6 passed); update-approval.test.ts (6 passed); real-work.test.ts (16 failed, the known baseline reds); guide.test.ts (1 failed); update.test.ts (2 failed); review-score.test.ts (1 failed); adversarial-wuf.test.ts (1 failed); G-META-1 (files=69 tests=1576 failed=2 known_red=3 new_red=2); G-META-2 (the same counts); PROJECT_CHECKS (files=29 tests=498 failed=34 known_red=35 new_red=0); the base comparisons at 5720b88 of the five red files; the jr-green role gate
+files_changed: harness/model-guide/real-work.ts; harness/model-guide/ingest.py; harness/export-evidence.py; measure/tracks/real_work_rows_20261211/plan.md; measure/runs/real_work_rows_20261211/green-p1-red3-854bf1e.log; measure/runs/real_work_rows_20261211/green-p1-r2-854bf1e.log; measure/runs/real_work_rows_20261211/green-gate-*.log; measure/runs/real_work_rows_20261211/base-5720b88-*.log
+plan_updates: task 1.3 marked [x] with commit 4bf3cb9; task 1.4 marked [x] with the gate evidence and the two keys of the other track; task 1.5 stays [ ] and waits for the orchestrator
+known_failures: the 16 titles of model-guide-tests/real-work.test.ts, the DS26 title of model-guide-tests/guide.test.ts, the U2 and U4 titles of model-guide-tests/update.test.ts, the R6 title of model-guide-tests/review-score.test.ts, the duplicate incomplete routes title of model-guide-tests/adversarial-wuf.test.ts. The same titles fail at the base commit 5720b88. The two keys of tests/meta/go-catalog-selector-priced.test.ts belong to the Red task 4b.1 of the go_catalog_20261203 track.
+handoff: the orchestrator runs the publish task 1.5 through heavy-run.sh before 20:00 ICT, then Review A. The daily timer is not touched.
+END_MEASURE_AGENT_RESULT

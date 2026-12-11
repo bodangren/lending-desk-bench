@@ -1,0 +1,99 @@
+# base comparison at commit 5720b88 (worktree /tmp/opencode/base-5720b88)
+# file: model-guide-tests/adversarial-wuf.test.ts
+# date: 2026-12-11 16:59:56 +07
+
+ RUN  v5.1.2 /tmp/opencode/base-5720b88/harness
+
+ ❯ model-guide-tests/adversarial-wuf.test.ts (24 tests | 1 failed) 31528ms
+   ❯ weekly update adversarial boundary tests (24)
+     ✓ refuses a symlinked public candidate before changing its target 70ms
+     ✓ handles a manifest under a path with spaces, a newline, a leading dash, and a parent segment 1975ms
+     ✓ a second run is a no-op and makes no new commit 3638ms
+     ✓ keeps a dirty unrelated file out of the update commit 1961ms
+     ✓ fails closed when the private input is a empty 79ms
+     ✓ fails closed when the private input is a file 60ms
+     ✓ fails closed when the private input is a missing 61ms
+     ✓ refuses a relative private dir that is valid under the repo root 83ms
+     ✓ refuses a relative private dir dot-private 61ms
+     ✓ refuses a relative private dir dotdot-x 59ms
+     ✓ refuses a seeded diff when its line also appears in the matching source diff 74ms
+     ✓ refuses private input when its only diff line is shorter than 20 characters 73ms
+     ✓ refuses private input when a set folder has no diff files 73ms
+     ✓ accepts a private-input symlink to a valid folder and completes the docs update 1965ms
+     ✓ the default synthetic private input still refuses a planted seeded line in a candidate 1949ms
+     ✓ publish.ts rejects an approval row that points outside docs 3988ms
+     ✓ leak-check refuses a planted key in candidate docs/assets/data/model-guide.json 1927ms
+     ✓ leak-check refuses a planted key in candidate docs/assets/data/real-work.json 1906ms
+     ✓ leak-check refuses a planted key in candidate docs/index.html 1928ms
+     ✓ leak-check refuses a planted key in candidate docs/real-work.html 1923ms
+     ✓ leak-check refuses a planted key in candidate docs/review.html 1910ms
+     ✓ leak-check refuses a planted key in candidate docs/assets/data/review.json 1922ms
+     × duplicate incomplete routes with open passes keep review.html aligned with review.json 3696ms
+     ✓ removes the staging directory after an interrupt before the docs copy 76ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  model-guide-tests/adversarial-wuf.test.ts > weekly update adversarial boundary tests > duplicate incomplete routes with open passes keep review.html aligned with review.json
+AssertionError: expected '{\n  "schema": "model-guide-review-sc…' to be '{\n  "schema": "model-guide-review-sc…' // Object.is equality
+
+- Expected
++ Received
+
+@@ -2,27 +2,26 @@
+    "schema": "model-guide-review-scores/1",
+    "set_id": "synthetic-set",
+    "routes": [
+      {
+        "route": "same-route",
+-       "state": "incomplete",
++       "state": "complete",
+        "passes": [
+          {
+            "date": "2026-10-20",
+-           "score": 41.2,
++           "score": 90,
+-           "state": "open"
++           "state": "complete"
+-         }
++         },
+-       ]
+-     },
++         {
+-     {
+-       "route": "same-route",
++           "date": "2026-10-20",
++           "score": 91,
+-       "state": "incomplete",
++           "state": "complete"
+-       "passes": [
++         },
+          {
+            "date": "2026-10-20",
+-           "score": 42.3,
++           "score": 92,
+-           "state": "open"
++           "state": "complete"
+          }
+        ]
+      }
+    ]
+  }
+
+ ❯ model-guide-tests/adversarial-wuf.test.ts:463:67
+    461|     const update = run(root, manifest);
+    462|     expect(update.status, `${update.stdout}\n${update.stderr}`).toBe(0…
+    463|     expect(readFileSync(join(root, DATA, "review.json"), "utf8")).toBe…
+       |                                                                   ^
+    464|     const review = readFileSync(join(root, "docs", "review.html"), "ut…
+    465|     expect(review).toContain("same-route");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 23 passed (24)
+   Start at  17:03:14
+   Duration  31.67s (tests 100%)
+
+JSON report written to /tmp/opencode/base-5720b88/harness/results.json
+GATE_EXIT=1

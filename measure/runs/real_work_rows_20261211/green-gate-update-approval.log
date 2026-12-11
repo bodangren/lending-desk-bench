@@ -1,0 +1,20 @@
+# gate: update-approval
+# file: model-guide-tests/update-approval.test.ts
+# cmd: TMPDIR=/tmp/pg-green heavy-run.sh -c "cd harness && set -o pipefail && BENCH_META=1 npx vitest run model-guide-tests/update-approval.test.ts --maxWorkers=1"
+# date: 2026-12-11 16:55:19 +07
+
+ RUN  v5.1.2 /home/daniebo/Desktop/lending-desk-bench/harness
+
+ ✓ model-guide-tests/update-approval.test.ts (6 tests) 2111ms
+   ✓ the weekly update approval path (spec FR-1, FR-2) (6)
+     ✓ A2: publish.ts refuses when the stable record is absent, even with an old-path record 341ms
+     ✓ F1: a flagless run with the stable record stays preview-only 862ms
+     ✓ A4: a plain run without --docs keeps the preview-only branch 831ms
+
+ Test Files  1 passed (1)
+      Tests  6 passed (6)
+   Start at  16:55:20
+   Duration  2.21s (tests 99%, import 1%)
+
+JSON report written to /home/daniebo/Desktop/lending-desk-bench/harness/results.json
+GATE_EXIT=0

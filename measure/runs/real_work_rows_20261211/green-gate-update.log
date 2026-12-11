@@ -1,0 +1,80 @@
+# gate: update
+# file: model-guide-tests/update.test.ts
+# cmd: TMPDIR=/tmp/pg-green heavy-run.sh -c "cd harness && set -o pipefail && BENCH_META=1 npx vitest run model-guide-tests/update.test.ts --maxWorkers=1"
+# date: 2026-12-11 16:55:10 +07
+
+ RUN  v5.1.2 /home/daniebo/Desktop/lending-desk-bench/harness
+
+ ❯ model-guide-tests/update.test.ts (11 tests | 2 failed) 6594ms
+   ❯ the weekly update (spec D19, D21) (6)
+     ✓ U1: before the approval update.sh writes the two data files into the preview folder only 887ms
+     × U2: after the approval update.sh writes the two data files into docs/assets/data, rebuilds the affected pages, and commits exactly those paths 1956ms
+     ✓ U3: a failed input check gives exit 2 and changes no file 446ms
+     × U4: --no-commit writes the docs files, prints written lines, and makes no commit 1922ms
+     ✓ U5: --no-commit without --docs refuses on one stdout line and writes nothing 59ms
+     ✓ UP1: update.sh with no argument gives the usage line on stderr, exit 2, and writes no file 58ms
+   ✓ review B round 2: symlinked write targets and newline score names (5)
+     ✓ P2B2-1a: after the approval a symlink at either docs target file gives exit 2 and no outside write 146ms
+     ✓ P2B2-1b: before the approval a symlinked preview folder gives exit 2 and no outside write 61ms
+     ✓ P2B2-1c: before the approval a symlink at either preview target file gives exit 2 and no outside write 127ms
+     ✓ P2B2-1d before the approval a symlinked .tmp parent gives exit 2 and no outside write 64ms
+     ✓ P2B2-2 update: a newest score file whose name holds a newline does not steer the pick (the newest file by modification time wins) 829ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  model-guide-tests/update.test.ts > the weekly update (spec D19, D21) > U2: after the approval update.sh writes the two data files into docs/assets/data, rebuilds the affected pages, and commits exactly those paths
+AssertionError: the commit holds the two data files plus the rebuilt pages and nothing else: expected [ …(3) ] to deeply equal [ …(5) ]
+
+- Expected
++ Received
+
+  [
+    "docs/assets/data/model-guide.json",
+    "docs/assets/data/real-work.json",
+    "docs/index.html",
+-   "docs/real-work.html",
+-   "docs/review.html",
+  ]
+
+ ❯ model-guide-tests/update.test.ts:357:102
+    355|     const committed = git(root, ["show", "--name-only", "--format=", "…
+    356|       .split("\n").filter(Boolean).sort();
+    357|     expect(committed, "the commit holds the two data files plus the re…
+       |                                                                                                      ^
+    358|       [
+    359|         join(DATA_DIR, MODEL_GUIDE_JSON),
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  model-guide-tests/update.test.ts > the weekly update (spec D19, D21) > U4: --no-commit writes the docs files, prints written lines, and makes no commit
+AssertionError: one written line per published path: expected [ …(3) ] to deeply equal [ …(5) ]
+
+- Expected
++ Received
+
+  [
+    "update: written docs/assets/data/model-guide.json",
+    "update: written docs/assets/data/real-work.json",
+    "update: written docs/index.html",
+-   "update: written docs/real-work.html",
+-   "update: written docs/review.html",
+  ]
+
+ ❯ model-guide-tests/update.test.ts:417:8
+    415|     const lines = result.stdout.split("\n").map((line) => line.trim())…
+    416|     expect(lines, "one written line per published path")
+    417|       .toEqual(published.map((path) => `update: written ${path}`));
+       |        ^
+    418|     expect(result.stdout, "no commit line").not.toContain("update: com…
+    419|     for (const path of published) {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 9 passed (11)
+   Start at  16:55:10
+   Duration  6.71s (tests 100%)
+
+JSON report written to /home/daniebo/Desktop/lending-desk-bench/harness/results.json
+GATE_EXIT=1

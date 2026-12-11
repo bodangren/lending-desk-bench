@@ -1,0 +1,373 @@
+# gate: real-work
+# file: model-guide-tests/real-work.test.ts
+# cmd: TMPDIR=/tmp/pg-green heavy-run.sh -c "cd harness && set -o pipefail && BENCH_META=1 npx vitest run model-guide-tests/real-work.test.ts --maxWorkers=1"
+# date: 2026-12-11 16:54:51 +07
+
+ RUN  v5.1.2 /home/daniebo/Desktop/lending-desk-bench/harness
+
+ ❯ model-guide-tests/real-work.test.ts (16 tests | 16 failed) 7186ms
+   ❯ DS4 to DS13: the page built from the page B fixture (11)
+     × DS4: a route note strips at the first space-paren, so keys stay whole and the footer route count is 36 463ms
+     × DS5: the producer merge weights the first-round rate by accepted and the averages by their own denominators 455ms
+     × DS6: a null cell leaves the average denominator, an empty average shows a dash, and a zero-task row has no row 452ms
+     × DS7: the checker merge sums decided, not runs 445ms
+     × DS8: the minimum is 5 tasks or runs, and a row with 5 tasks and no rate sits in Too few tasks 446ms
+     × DS9: the producer rank orders by accept %, then lower rework, then more tasks 438ms
+     × DS10: the checker rank orders by AA net score with not-rated rows last, then findings per run, more runs, and the model key, and the route unknown never shows 448ms
+     × DS11: the AA net score uses byEffort of the busiest variant, an alias, and the -free suffix 448ms
+     × DS12: the marks not-for-verdicts and not-allowed sit on the model rows as attributes 443ms
+     × DS13: each of the ten top lines starts with its role label and a colon, in the given order 449ms
+     × DS25: a gate pick follows the checker rank order, so a 100 % pass row with a lower net score does not pick 449ms
+   ❯ DS26 the footer row count and the zero net gate (task 4.13e) (2)
+     × DS26: the footer row count equals the outcomes array length, even with a malformed row 439ms
+     × DS26: a net score of 0 carries the verdict mark and gives no pick (guard: holds at HEAD) 459ms
+   ❯ DS17: plain names and the routes of a row (2)
+     × DS17: two providers with one plain name stay two rows, the default table has no Routes column, and the routes sit in More columns 448ms
+     × DS17: a key in model-names.json shows its plain name and an unnamed key drops the plan prefix 440ms
+   ❯ RA-4: the checker More columns Roles cell (1)
+     × RA-4: the Roles cell lists a gate role that is not in GATE_ROLES 449ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 16 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  model-guide-tests/real-work.test.ts > DS4 to DS13: the page built from the page B fixture > DS4: a route note strips at the first space-paren, so keys stay whole and the footer route count is 36
+AssertionError: missing /tmp/pg-green/model-guide-real-work-repo-base-eOL4YQ/.tmp/model-guide-preview/real-work.html: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ buildPage model-guide-tests/real-work.test.ts:167:47
+    165|   expect(result.status, `${result.stdout}\n${result.stderr}`).toBe(0);
+    166|   const file = join(previewFolder(root), "real-work.html");
+    167|   expect(existsSync(file), `missing ${file}`).toBe(true);
+       |                                               ^
+    168|   return readFileSync(file, "utf8");
+    169| }
+ ❯ basePage model-guide-tests/real-work.test.ts:174:31
+ ❯ model-guide-tests/real-work.test.ts:369:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/16]⎯
+
+ FAIL  model-guide-tests/real-work.test.ts > DS4 to DS13: the page built from the page B fixture > DS5: the producer merge weights the first-round rate by accepted and the averages by their own denominators
+AssertionError: missing /tmp/pg-green/model-guide-real-work-repo-base-6VXyq3/.tmp/model-guide-preview/real-work.html: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ buildPage model-guide-tests/real-work.test.ts:167:47
+    165|   expect(result.status, `${result.stdout}\n${result.stderr}`).toBe(0);
+    166|   const file = join(previewFolder(root), "real-work.html");
+    167|   expect(existsSync(file), `missing ${file}`).toBe(true);
+       |                                               ^
+    168|   return readFileSync(file, "utf8");
+    169| }
+ ❯ basePage model-guide-tests/real-work.test.ts:174:31
+ ❯ model-guide-tests/real-work.test.ts:383:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/16]⎯
+
+ FAIL  model-guide-tests/real-work.test.ts > DS4 to DS13: the page built from the page B fixture > DS6: a null cell leaves the average denominator, an empty average shows a dash, and a zero-task row has no row
+AssertionError: missing /tmp/pg-green/model-guide-real-work-repo-base-rhjOL9/.tmp/model-guide-preview/real-work.html: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ buildPage model-guide-tests/real-work.test.ts:167:47
+    165|   expect(result.status, `${result.stdout}\n${result.stderr}`).toBe(0);
+    166|   const file = join(previewFolder(root), "real-work.html");
+    167|   expect(existsSync(file), `missing ${file}`).toBe(true);
+       |                                               ^
+    168|   return readFileSync(file, "utf8");
+    169| }
+ ❯ basePage model-guide-tests/real-work.test.ts:174:31
+ ❯ model-guide-tests/real-work.test.ts:394:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/16]⎯
+
+ FAIL  model-guide-tests/real-work.test.ts > DS4 to DS13: the page built from the page B fixture > DS7: the checker merge sums decided, not runs
+AssertionError: missing /tmp/pg-green/model-guide-real-work-repo-base-7CxlyC/.tmp/model-guide-preview/real-work.html: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ buildPage model-guide-tests/real-work.test.ts:167:47
+    165|   expect(result.status, `${result.stdout}\n${result.stderr}`).toBe(0);
+    166|   const file = join(previewFolder(root), "real-work.html");
+    167|   expect(existsSync(file), `missing ${file}`).toBe(true);
+       |                                               ^
+    168|   return readFileSync(file, "utf8");
+    169| }
+ ❯ basePage model-guide-tests/real-work.test.ts:174:31
+ ❯ model-guide-tests/real-work.test.ts:407:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/16]⎯
+
+ FAIL  model-guide-tests/real-work.test.ts > DS4 to DS13: the page built from the page B fixture > DS8: the minimum is 5 tasks or runs, and a row with 5 tasks and no rate sits in Too few tasks
+AssertionError: missing /tmp/pg-green/model-guide-real-work-repo-base-1UFhU5/.tmp/model-guide-preview/real-work.html: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ buildPage model-guide-tests/real-work.test.ts:167:47
+    165|   expect(result.status, `${result.stdout}\n${result.stderr}`).toBe(0);
+    166|   const file = join(previewFolder(root), "real-work.html");
+    167|   expect(existsSync(file), `missing ${file}`).toBe(true);
+       |                                               ^
+    168|   return readFileSync(file, "utf8");
+    169| }
+ ❯ basePage model-guide-tests/real-work.test.ts:174:31
+ ❯ model-guide-tests/real-work.test.ts:430:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/16]⎯
+
+ FAIL  model-guide-tests/real-work.test.ts > DS4 to DS13: the page built from the page B fixture > DS9: the producer rank orders by accept %, then lower rework, then more tasks
+AssertionError: missing /tmp/pg-green/model-guide-real-work-repo-base-XY7z2R/.tmp/model-guide-preview/real-work.html: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ buildPage model-guide-tests/real-work.test.ts:167:47
+    165|   expect(result.status, `${result.stdout}\n${result.stderr}`).toBe(0);
+    166|   const file = join(previewFolder(root), "real-work.html");
+    167|   expect(existsSync(file), `missing ${file}`).toBe(true);
+       |                                               ^
+    168|   return readFileSync(file, "utf8");
+    169| }
+ ❯ basePage model-guide-tests/real-work.test.ts:174:31
+ ❯ model-guide-tests/real-work.test.ts:447:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/16]⎯
+
+ FAIL  model-guide-tests/real-work.test.ts > DS4 to DS13: the page built from the page B fixture > DS10: the checker rank orders by AA net score with not-rated rows last, then findings per run, more runs, and the model key, and the route unknown never shows
+AssertionError: missing /tmp/pg-green/model-guide-real-work-repo-base-6C9bSn/.tmp/model-guide-preview/real-work.html: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ buildPage model-guide-tests/real-work.test.ts:167:47
+    165|   expect(result.status, `${result.stdout}\n${result.stderr}`).toBe(0);
+    166|   const file = join(previewFolder(root), "real-work.html");
+    167|   expect(existsSync(file), `missing ${file}`).toBe(true);
+       |                                               ^
+    168|   return readFileSync(file, "utf8");
+    169| }
+ ❯ basePage model-guide-tests/real-work.test.ts:174:31
+ ❯ model-guide-tests/real-work.test.ts:468:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/16]⎯
+
+ FAIL  model-guide-tests/real-work.test.ts > DS4 to DS13: the page built from the page B fixture > DS11: the AA net score uses byEffort of the busiest variant, an alias, and the -free suffix
+AssertionError: missing /tmp/pg-green/model-guide-real-work-repo-base-TAnINk/.tmp/model-guide-preview/real-work.html: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ buildPage model-guide-tests/real-work.test.ts:167:47
+    165|   expect(result.status, `${result.stdout}\n${result.stderr}`).toBe(0);
+    166|   const file = join(previewFolder(root), "real-work.html");
+    167|   expect(existsSync(file), `missing ${file}`).toBe(true);
+       |                                               ^
+    168|   return readFileSync(file, "utf8");
+    169| }
+ ❯ basePage model-guide-tests/real-work.test.ts:174:31
+ ❯ model-guide-tests/real-work.test.ts:504:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/16]⎯
+
+ FAIL  model-guide-tests/real-work.test.ts > DS4 to DS13: the page built from the page B fixture > DS12: the marks not-for-verdicts and not-allowed sit on the model rows as attributes
+AssertionError: missing /tmp/pg-green/model-guide-real-work-repo-base-v9nDB2/.tmp/model-guide-preview/real-work.html: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ buildPage model-guide-tests/real-work.test.ts:167:47
+    165|   expect(result.status, `${result.stdout}\n${result.stderr}`).toBe(0);
+    166|   const file = join(previewFolder(root), "real-work.html");
+    167|   expect(existsSync(file), `missing ${file}`).toBe(true);
+       |                                               ^
+    168|   return readFileSync(file, "utf8");
+    169| }
+ ❯ basePage model-guide-tests/real-work.test.ts:174:31
+ ❯ model-guide-tests/real-work.test.ts:541:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/16]⎯
+
+ FAIL  model-guide-tests/real-work.test.ts > DS4 to DS13: the page built from the page B fixture > DS13: each of the ten top lines starts with its role label and a colon, in the given order
+AssertionError: missing /tmp/pg-green/model-guide-real-work-repo-base-XC5q4v/.tmp/model-guide-preview/real-work.html: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ buildPage model-guide-tests/real-work.test.ts:167:47
+    165|   expect(result.status, `${result.stdout}\n${result.stderr}`).toBe(0);
+    166|   const file = join(previewFolder(root), "real-work.html");
+    167|   expect(existsSync(file), `missing ${file}`).toBe(true);
+       |                                               ^
+    168|   return readFileSync(file, "utf8");
+    169| }
+ ❯ basePage model-guide-tests/real-work.test.ts:174:31
+ ❯ model-guide-tests/real-work.test.ts:582:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/16]⎯
+
+ FAIL  model-guide-tests/real-work.test.ts > DS4 to DS13: the page built from the page B fixture > DS25: a gate pick follows the checker rank order, so a 100 % pass row with a lower net score does not pick
+AssertionError: missing /tmp/pg-green/model-guide-real-work-repo-base-bKQDCd/.tmp/model-guide-preview/real-work.html: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ buildPage model-guide-tests/real-work.test.ts:167:47
+    165|   expect(result.status, `${result.stdout}\n${result.stderr}`).toBe(0);
+    166|   const file = join(previewFolder(root), "real-work.html");
+    167|   expect(existsSync(file), `missing ${file}`).toBe(true);
+       |                                               ^
+    168|   return readFileSync(file, "utf8");
+    169| }
+ ❯ basePage model-guide-tests/real-work.test.ts:174:31
+ ❯ model-guide-tests/real-work.test.ts:634:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/16]⎯
+
+ FAIL  model-guide-tests/real-work.test.ts > DS26 the footer row count and the zero net gate (task 4.13e) > DS26: the footer row count equals the outcomes array length, even with a malformed row
+AssertionError: missing /tmp/pg-green/model-guide-real-work-repo-row-count-6ocl5y/.tmp/model-guide-preview/real-work.html: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ buildPage model-guide-tests/real-work.test.ts:167:47
+    165|   expect(result.status, `${result.stdout}\n${result.stderr}`).toBe(0);
+    166|   const file = join(previewFolder(root), "real-work.html");
+    167|   expect(existsSync(file), `missing ${file}`).toBe(true);
+       |                                               ^
+    168|   return readFileSync(file, "utf8");
+    169| }
+ ❯ model-guide-tests/real-work.test.ts:668:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/16]⎯
+
+ FAIL  model-guide-tests/real-work.test.ts > DS26 the footer row count and the zero net gate (task 4.13e) > DS26: a net score of 0 carries the verdict mark and gives no pick (guard: holds at HEAD)
+AssertionError: missing /tmp/pg-green/model-guide-real-work-repo-net-zero-v6RIqW/.tmp/model-guide-preview/real-work.html: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ buildPage model-guide-tests/real-work.test.ts:167:47
+    165|   expect(result.status, `${result.stdout}\n${result.stderr}`).toBe(0);
+    166|   const file = join(previewFolder(root), "real-work.html");
+    167|   expect(existsSync(file), `missing ${file}`).toBe(true);
+       |                                               ^
+    168|   return readFileSync(file, "utf8");
+    169| }
+ ❯ model-guide-tests/real-work.test.ts:693:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/16]⎯
+
+ FAIL  model-guide-tests/real-work.test.ts > DS17: plain names and the routes of a row > DS17: two providers with one plain name stay two rows, the default table has no Routes column, and the routes sit in More columns
+AssertionError: missing /tmp/pg-green/model-guide-real-work-repo-base-4L6sZS/.tmp/model-guide-preview/real-work.html: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ buildPage model-guide-tests/real-work.test.ts:167:47
+    165|   expect(result.status, `${result.stdout}\n${result.stderr}`).toBe(0);
+    166|   const file = join(previewFolder(root), "real-work.html");
+    167|   expect(existsSync(file), `missing ${file}`).toBe(true);
+       |                                               ^
+    168|   return readFileSync(file, "utf8");
+    169| }
+ ❯ basePage model-guide-tests/real-work.test.ts:174:31
+ ❯ model-guide-tests/real-work.test.ts:712:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/16]⎯
+
+ FAIL  model-guide-tests/real-work.test.ts > DS17: plain names and the routes of a row > DS17: a key in model-names.json shows its plain name and an unnamed key drops the plan prefix
+AssertionError: missing /tmp/pg-green/model-guide-real-work-repo-names-rAG7sI/.tmp/model-guide-preview/real-work.html: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ buildPage model-guide-tests/real-work.test.ts:167:47
+    165|   expect(result.status, `${result.stdout}\n${result.stderr}`).toBe(0);
+    166|   const file = join(previewFolder(root), "real-work.html");
+    167|   expect(existsSync(file), `missing ${file}`).toBe(true);
+       |                                               ^
+    168|   return readFileSync(file, "utf8");
+    169| }
+ ❯ namedKeyPage model-guide-tests/real-work.test.ts:182:18
+ ❯ model-guide-tests/real-work.test.ts:737:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/16]⎯
+
+ FAIL  model-guide-tests/real-work.test.ts > RA-4: the checker More columns Roles cell > RA-4: the Roles cell lists a gate role that is not in GATE_ROLES
+AssertionError: missing /tmp/pg-green/model-guide-real-work-repo-base-iEJFCh/.tmp/model-guide-preview/real-work.html: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ buildPage model-guide-tests/real-work.test.ts:167:47
+    165|   expect(result.status, `${result.stdout}\n${result.stderr}`).toBe(0);
+    166|   const file = join(previewFolder(root), "real-work.html");
+    167|   expect(existsSync(file), `missing ${file}`).toBe(true);
+       |                                               ^
+    168|   return readFileSync(file, "utf8");
+    169| }
+ ❯ basePage model-guide-tests/real-work.test.ts:174:31
+ ❯ model-guide-tests/real-work.test.ts:756:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/16]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  16 failed (16)
+   Start at  16:54:52
+   Duration  7.29s (tests 100%)
+
+JSON report written to /home/daniebo/Desktop/lending-desk-bench/harness/results.json
+GATE_EXIT=1

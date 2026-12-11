@@ -1,0 +1,25 @@
+# gate: ingest-known
+# file: schedule-tests/ingest-known.test.ts
+# cmd: TMPDIR=/tmp/pg-green heavy-run.sh -c "cd harness && set -o pipefail && BENCH_META=1 npx vitest run schedule-tests/ingest-known.test.ts --maxWorkers=1"
+# date: 2026-12-11 16:49:29 +07
+
+ RUN  v5.1.2 /home/daniebo/Desktop/lending-desk-bench/harness
+
+stdout | schedule-tests/ingest-known.test.ts > FR-3: the ingest counts the known tasks > FR-3: the producer row holds the known count of the task list
+=== FR-3 the known count ===
+
+stdout | schedule-tests/ingest-known.test.ts > FR-3: the ingest counts the known tasks > FR-3: the schema check accepts the new key
+=== FR-3 the allowed fields ===
+
+stdout | schedule-tests/ingest-known.test.ts > FR-3: the ingest counts the known tasks > FR-3: an old producer row without the known key passes the schema check
+=== FR-3 the old producer row ===
+
+ ✓ schedule-tests/ingest-known.test.ts (3 tests) 159ms
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  16:49:30
+   Duration  257ms (tests 91%, import 5%, transform 2%, worker 2%)
+
+JSON report written to /home/daniebo/Desktop/lending-desk-bench/harness/results.json
+GATE_EXIT=0

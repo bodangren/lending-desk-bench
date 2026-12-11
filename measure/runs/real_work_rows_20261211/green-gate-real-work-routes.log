@@ -1,0 +1,49 @@
+# gate: real-work-routes
+# file: model-guide-tests/real-work-routes.test.ts
+# cmd: TMPDIR=/tmp/pg-green heavy-run.sh -c "cd harness && set -o pipefail && BENCH_META=1 npx vitest run model-guide-tests/real-work-routes.test.ts --maxWorkers=1"
+# date: 2026-12-11 16:49:27 +07
+
+ RUN  v5.1.2 /home/daniebo/Desktop/lending-desk-bench/harness
+
+stdout | model-guide-tests/real-work-routes.test.ts > FR-2: the real-work tool writes the two route tables > FR-2: the producer table holds one row per route and role type
+=== FR-2 the producer route rows ===
+
+stdout | model-guide-tests/real-work-routes.test.ts > FR-2: the real-work tool writes the two route tables > FR-2: the checker table holds one row per route and role type
+=== FR-2 the checker route rows ===
+
+stdout | model-guide-tests/real-work-routes.test.ts > FR-2: the real-work tool writes the two route tables > FR-2: the row holds the route, the model, the variant, and the roles
+=== FR-2 the row identity ===
+
+stdout | model-guide-tests/real-work-routes.test.ts > FR-2: the real-work tool writes the two route tables > FR-2: the row holds the sums over its source rows
+=== FR-2 the sums over the source rows ===
+
+stdout | model-guide-tests/real-work-routes.test.ts > FR-2: the real-work tool writes the two route tables > FR-2: the two source roles of one route make one row
+=== FR-2 the merged source roles ===
+
+stdout | model-guide-tests/real-work-routes.test.ts > FR-2: the real-work tool writes the two route tables > FR-2: the role type follows the source role
+=== FR-2 the role type mapping ===
+
+stdout | model-guide-tests/real-work-routes.test.ts > FR-2: the real-work tool writes the two route tables > FR-2: the route keeps its variant and loses its note and its context suffix
+=== FR-2 the route of the row ===
+
+stdout | model-guide-tests/real-work-routes.test.ts > FR-2: the real-work tool writes the two route tables > FR-2: a source row without a known count gives a null known
+=== FR-2 the null known ===
+
+stdout | model-guide-tests/real-work-routes.test.ts > FR-2: the real-work tool writes the two route tables > FR-2: the checker row holds the gate counts
+=== FR-2 the gate counts ===
+
+stdout | model-guide-tests/real-work-routes.test.ts > FR-2: the real-work tool writes the two route tables > FR-2: the legacy tables keep their rows and their merges
+=== FR-2 the unchanged legacy tables ===
+
+stdout | model-guide-tests/real-work-routes.test.ts > FR-2: the real-work tool writes the two route tables > FR-2: the by-role table and the top block keep their rows
+=== FR-2 the unchanged by-role and top blocks ===
+
+ ✓ model-guide-tests/real-work-routes.test.ts (11 tests) 1134ms
+
+ Test Files  1 passed (1)
+      Tests  11 passed (11)
+   Start at  16:49:27
+   Duration  1.24s (tests 98%, import 1%)
+
+JSON report written to /home/daniebo/Desktop/lending-desk-bench/harness/results.json
+GATE_EXIT=0

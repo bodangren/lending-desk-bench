@@ -1,0 +1,16 @@
+# gate: app-code
+# file: model-guide-tests/app-code.test.ts
+# cmd: TMPDIR=/tmp/pg-green heavy-run.sh -c "cd harness && set -o pipefail && BENCH_META=1 npx vitest run model-guide-tests/app-code.test.ts --maxWorkers=1"
+# date: 2026-12-11 16:55:08 +07
+
+ RUN  v5.1.2 /home/daniebo/Desktop/lending-desk-bench/harness
+
+ ✓ model-guide-tests/app-code.test.ts (7 tests) 757ms
+
+ Test Files  1 passed (1)
+      Tests  7 passed (7)
+   Start at  16:55:09
+   Duration  865ms (tests 97%, import 1%, transform 1%)
+
+JSON report written to /home/daniebo/Desktop/lending-desk-bench/harness/results.json
+GATE_EXIT=0

@@ -1,0 +1,16 @@
+# gate: update-exec
+# file: model-guide-tests/update-exec.test.ts
+# cmd: TMPDIR=/tmp/pg-green heavy-run.sh -c "cd harness && set -o pipefail && BENCH_META=1 npx vitest run model-guide-tests/update-exec.test.ts --maxWorkers=1"
+# date: 2026-12-11 16:55:18 +07
+
+ RUN  v5.1.2 /home/daniebo/Desktop/lending-desk-bench/harness
+
+ ✓ model-guide-tests/update-exec.test.ts (6 tests) 22ms
+
+ Test Files  1 passed (1)
+      Tests  6 passed (6)
+   Start at  16:55:19
+   Duration  119ms (tests 60%, import 23%, transform 9%, worker 8%)
+
+JSON report written to /home/daniebo/Desktop/lending-desk-bench/harness/results.json
+GATE_EXIT=0

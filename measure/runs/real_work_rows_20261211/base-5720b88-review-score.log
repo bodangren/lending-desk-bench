@@ -1,0 +1,81 @@
+# base comparison at commit 5720b88 (worktree /tmp/opencode/base-5720b88)
+# file: model-guide-tests/review-score.test.ts
+# date: 2026-12-11 16:58:55 +07
+
+ RUN  v5.1.2 /tmp/opencode/base-5720b88/harness
+
+ ❯ model-guide-tests/review-score.test.ts (33 tests | 1 failed) 7536ms
+   ✓ R1 the match (5)
+     ✓ R1 matches a finding in the window and counts the plant weight once 180ms
+     ✓ R1 accepts an alternate class of accepted_classes 99ms
+     ✓ R1 treats a second finding on a found plant as a duplicate 100ms
+     ✓ R1 ignores finding 31 and later 100ms
+     ✓ R1 looks up a verdict by the route-blind claim id, not the output position 209ms
+   ✓ R2 the window and the nearer plant (5)
+     ✓ R2 matches new_lines[0] - 3 and new_lines[1] + 3, and not one line further 314ms
+     ✓ R2 does not find a wrong class at the right line under a real-defect verdict 101ms
+     ✓ R2 does not find a wrong line outside the window under a real-defect verdict 101ms
+     ✓ R2 matches a finding between two plants to the nearer plant 100ms
+     ✓ R2 matches two findings between two plants to each plant 104ms
+   ✓ R3 the score and the counts (3)
+     ✓ R3 applies max(0, 100 F / W - 2 X) and records the counts 101ms
+     ✓ R3 makes a score below 0 become 0 104ms
+     ✓ R3 counts every plant of an invalid review as missed at every level 103ms
+   ✓ R4 invalid reviews and pass states (3)
+     ✓ R4 makes an invalid review with 0 found and 0 false claims 411ms
+     ✓ R4 marks an unclear verdict provisional and keeps the rank 304ms
+     ✓ R4 gives incomplete with fewer than 3 complete passes 211ms
+   ✓ R5 the rank (3)
+     ✓ R5 ranks by the worst pass 619ms
+     ✓ R5 breaks a tie by the higher worst blocker recall 611ms
+     ✓ R5 breaks a remaining tie by the higher median 612ms
+   ❯ R6 the score file shape and the write flags (6)
+     ✓ R6 holds no secret field and no finding text 102ms
+     ✓ R6 writes routes[].passes as the array of that route's pass records 307ms
+     × R6 satisfies the guide.ts reader and names the route in the Code review row 420ms
+     ✓ P3B1-2 refuses a symlink at the score-file target before any write 100ms
+     ✓ P3B1-5 refuses a set id that is not a plain name 100ms
+     ✓ each missing value exits 2 with one named line and writes nothing 99ms
+   ✓ R7 the incomplete reason of task 4.14 (PM ruling 2026-11-22) (4)
+     ✓ R7 writes incomplete_reason on every incomplete route and keeps every other field 798ms
+     ✓ R7 writes no incomplete_reason when the flag is absent (guard) 396ms
+     ✓ R7 refuses a reason with a key shape without printing the value 99ms
+     ✓ R7 needs a value for --incomplete-reason 100ms
+   ✓ 4.13u the scorer reads the real event stream (Review C 2fdb8f8) (2)
+     ✓ scores an event-stream output the same as the same answer in plain text 208ms
+     ✓ still scores a plain-text output 106ms
+   ✓ F1 the zero-pass pilot route (Review A F1, PM 2026-11-22 fix round) (2)
+     ✓ F1 creates a zero-pass route row with null scores and the reason 99ms
+     ✓ F1 creates a zero-pass route row with no reason field when the flag is absent 98ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  model-guide-tests/review-score.test.ts > R6 the score file shape and the write flags > R6 satisfies the guide.ts reader and names the route in the Code review row
+AssertionError: input-check: benchmark
+
+: expected 2 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 2
+
+ ❯ model-guide-tests/review-score.test.ts:705:65
+    703|       { cwd: HARNESS, env: env(tempDir("home-guide")), encoding: "utf8…
+    704|     );
+    705|     expect(result.status, `${result.stdout}\n${result.stderr}`).toBe(0…
+       |                                                                 ^
+    706|     const guide = JSON.parse(readFileSync(join(out, "model-guide.json"…
+    707|     const row = guide.rows.find((entry: any) => entry.kind === "Code r…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 32 passed (33)
+   Start at  16:59:48
+   Duration  7.68s (tests 99%, transform 1%)
+
+JSON report written to /tmp/opencode/base-5720b88/harness/results.json
+GATE_EXIT=1
