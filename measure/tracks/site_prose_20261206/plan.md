@@ -633,6 +633,27 @@ for the Phase 3c review and acceptance roles after this round is
 `Phase 3d: Close the Review A round 2 findings` (the closed phase), as Phase 3b
 was.
 
+Notes from the record role:
+
+- The live count at `062ce15` reproduces with an independent implementation of
+  the FR-9 rule: 469 static words and 98 data words, so 567 words. The budget
+  is 575 words. The fixture `currentCount` of 567 agrees.
+- The four counted values of F12 are worth 0 counted words when their value is
+  an empty string. Their values at the phase base `45a6ec6` are 18 counted
+  words, and the live count would then be 585. Their values at the base commit
+  `db3e6ac` are 112 counted words, and the live count would then be 679. Both
+  totals are above the budget of 575. Task 3d.2 must keep the empty-string
+  values of those four keys. The fifth key, the `tracks.json` `executor.note`,
+  is not in the counted path list of the fixture, so its value changes the
+  count by 0 words.
+- The 19 words of the 3b.3 evidence line are 18 words under the committed path
+  list of the fixture. The value of the `tracks.json` `executor.note` was never
+  in that list. This is the F13 nit of Review A round 2.
+- The F2 fallback `<li>No failure modes.</li>` sits inside the inline module of
+  `docs/results.html`, so the FR-9 rule counts it as 0 words. Its note rule
+  failure comes from the collector and not from the budget. Task 3d.1 must
+  exclude the whole failure-mode block from the collector.
+
 - [ ] 3d.1 Red round 3: Close F3 of Review A round 2 in
   `harness/site-tests/prose-budget.test.ts` and its fixture. Owner role:
   mid-red. This is ordinary failing Red. The new cases fail at the Red HEAD for
