@@ -523,3 +523,72 @@
 - A frozen day starts no Go batch.
 - A frozen day still runs watch, export and publication.
 - Status: open.
+
+## 2026-12-11 - go_catalog Phase 5 and 6 notes
+
+- Owner: `orchestrator`.
+- Source: `measure/runs/go_catalog_20261203/review-a-p6-32ade5d.json`,
+  `review-a-p6-d54579f.json` and `adversarial-p5-d54579f.json`.
+- Grading reliability defect: the Playwright web server hits `listen
+  EADDRINUSE` on the random port that the grader chooses. A contended host
+  also pushes swap above the 2000MB budget (about 6 GB used during the
+  regrade). Both conditions make grading criteria fail to collect, or drop
+  one criterion. Affected runs: `b-deepseek-v4-1-flash-2026w43-r1` and
+  `a-doubao-seed-evolving-ark1128p-r1` (total null, 56-57 criteria never
+  collected, retried valid); `a-mimo-v2-6-flash-2026w46-r1` (95.7 to 94.6,
+  T1 98 percent); `a-hy4-flash-free-2026w48-r2` (94.5 to 93.4);
+  `b-longcat-2-5-2026w49-r1` (94.2 to 93.1); and
+  `b-qwen3-8-flash-2026w47-r1` (97.5 to 96.4). Each run retried once and
+  matched the baseline. Fix shape: pick a free port per run, or fail the run
+  and restore when a collection error shows. Do not publish a regrade that
+  was graded on a contended host.
+- 14 not-ok regrade runs: 12 old 2026w38 and 2026w39 runs fail with
+  `execution identity is not a schema-2 OpenCode record` at
+  `harness/provenance-record.ts:63`. They keep their previous artifacts.
+  `a-mimo-v2-6-flash-2026w46-r3` fails with `grade.sh stopped with exit 4`.
+  `tt-a-longcat-2-5-2026w49-r1` has gate `typecheck=false`.
+- Review A round 1 F2: the plan misnames the 14th not-ok result. The DeepSeek
+  arm-B result at `regrade.log:397` is invalid with exit 1. The LongCat
+  tests-track result is valid with total 0 and a blocked gate. The 140 valid
+  REGRADED lines and the two invalid lines reconcile the batch. Both restored
+  or retried trusted records stay trusted.
+- Review A round 1 F3: grading under host contention is a harness reliability
+  defect, not a candidate defect. The preserved e2e logs show EADDRINUSE on
+  ports 44778 and 46602. `regrade-run.sh:162-172` checks for free ports
+  without reserving them. `grade.sh:293-300` does not separately classify a
+  web-server bind failure. A later valid retry replaces each invalid result.
+  Add a port reservation or retry policy and a harness-failure
+  classification. Do not reopen the catalog for this defect.
+- Review A round 1 F4: the manifest script uses Python's permissive JSON
+  decoder at `harness/score-go-manifest.py:105`. It accepts bare `NaN` and
+  `Infinity`. Lines 89-90 select the first duplicate `go` property while
+  `JSON.parse` selects the last. Add strict constant rejection and one
+  duplicate-key rule with literal expected hashes. The live 537 score files
+  show neither condition, so the live manifest evidence stays valid.
+- Review A round 1 F5: later `bench_evidence` commits `fd511a8` and `81ff7c6`
+  removed the `publicPriced` condition from `daily-pick.ts:435-440`. A new
+  candidate can pass selection without a priced policy row. `batch.sh:176-184`
+  still requires that row. This is a cross-track selector gap outside Phase 5.
+  Record it with the existing `bench_evidence` pick-rule debt.
+- Review A round 1 F6: the old `reports/go-pricing.sha` file remains on the
+  host. The repo-root `tech-debt.md:591` records it as RA-4. The delivered
+  scripts do not use it as a recost trigger. No tracked change is needed.
+- Review A round 2 F3: the load-dependent grading failure class remains open.
+  This file now records it above. The final retries match the baseline, so it
+  is not a catalog blocker.
+- Adversarial ADV-P5-1: the scanner selects the first duplicate top-level
+  `go` key at `harness/score-go-manifest.py:89-90`. `JSON.parse` and the
+  Python decoder select the last. Three synthetic inputs produce a wrong hash
+  or a wrong sentinel. No live score has a duplicate top-level key.
+- Adversarial ADV-P5-2: the decoder accepts bare `NaN`, `Infinity` and
+  `-Infinity` at `harness/score-go-manifest.py:105`. Three invalid JSON inputs
+  produce hashes instead of `INVALID_JSON`. The strict reference agrees on all
+  537 live scores.
+- Adversarial ADV-P5-3: Python rejects a valid JSON integer with 10000 digits
+  at `harness/score-go-manifest.py:105`. The script returns `INVALID_JSON`
+  instead of the literal `go` hash. No live score uses this input class.
+- Adversarial ADV-P5-4: the script writes a literal newline from a path at
+  `harness/score-go-manifest.py:117`. One argument then makes two physical
+  lines. A space in a path stays intact, but the format regex in strategy
+  section 11 rejects it. All 537 live paths use the supported format.
+- Status: non-blocking. All synthetic findings use synthetic inputs only.

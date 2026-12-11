@@ -787,9 +787,22 @@ TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.s
 
 ## Phase 6: Review and closeout
 
-- [ ] 6.1 Run Review A for catalog mapping, run eligibility, snapshot use,
+- [x] 6.1 `d54579f` Run Review A for catalog mapping, run eligibility, snapshot use,
   legacy preservation, and unchanged published totals. Resolve findings with
   tests and implementation changes. Owner role: review-a.
+
+  Evidence: Round 1 at `32ade5d` FAIL with blocker F1. The 5.7 comparison
+  covered only 12 arm-A rows. LongCat-2.5 arm B changed from 94.2 to 94.0.
+  Task 6.1a fixed this (`e3d6563`, `d54579f`). Round 2 at `d54579f` PASS
+  (route `openai/gpt-6.2-sol#high`, run_id 10128; role gate exit 0 against
+  Phase 5: `PASS: review-a gate passed`). The 24 ranked arms and 56 repeat
+  totals match. The manifest, Pi hash and trusted lists match. The 9 focused
+  tests pass. Nonblocking note F3.
+  Adversarial Phase 5: PASS (`openai/gpt-6.2-sol#high`, run_id 10129); tests
+  `3488978` (`score-go-manifest-adversarial.test.ts`, 34 new cases; with the
+  9 Red cases 43 pass); all 537 live manifest lines match an independent
+  reference; role gate exit 0 (`PROJECT_TESTS` over both files); four
+  nonblocking findings; artifacts `adversarial-p5-d54579f.{json,log}`.
 - [x] 6.1a `e3d6563` Fix F1 of Review A: compare every ranked arm (A and B),
   retry load-affected runs, and re-compare until the ranked-arms diff is empty.
   Owner role: jr-green.

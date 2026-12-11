@@ -1,0 +1,12 @@
+MEASURE_AGENT_RESULT
+role: review-a
+status: complete
+track: go_catalog_20261203
+phase: Phase 6: Review and closeout
+commits: none
+tests_run: TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && BENCH_META=1 npx vitest run tests/meta/score-go-manifest.test.ts --maxWorkers=1" exits 0, 9 passed; committed full logic and change gate summaries each show 65 files and 1521 tests passed; independent evidence checks pass for hashes, references and 12 primary totals; comparison of 24 ranked arm totals fails on LongCat arm B
+files_changed: measure/runs/go_catalog_20261203/review-a-p6-32ade5d.json and review-a-p6-32ade5d.log
+plan_updates: none
+known_failures: F1: LongCat-2.5 ranked arm B changes from 94.2 to 94.0 after regrade. The 12-row diff omits arm B. No focused test failure. F2-F6 are nonblocking notes.
+handoff: FAIL; retry_implementation. Route F1 to Green for a bounded retry of the affected regrade and a comparison of both ranked arms. Preserve the Go manifest and Pi hashes and the trusted references. Stop and report if the controlled retry still differs. Do not publish until all checks pass. Record the grading reliability defect and the remaining nits in tech-debt. See review-a-p6-32ade5d.json. No human decision is required.
+END_MEASURE_AGENT_RESULT

@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "role": "measure-adversarial-testing",
+  "track": "go_catalog_20261203",
+  "phase": "Phase 5: Verify raw score economics and regrade",
+  "baseline_sha": "9d6ecb01d99306ef6a3e12ab804899535141af0c",
+  "phase_base_sha": "9d6ecb01d99306ef6a3e12ab804899535141af0c",
+  "role_base_sha": "d54579f5fe19317e95896e76b5288ccf0ecc773d",
+  "audited_head_sha": "d54579f5fe19317e95896e76b5288ccf0ecc773d",
+  "status": "pass",
+  "summary": "The 537 live manifest lines match an independent strict reference and all three saved manifests. The Pi hash and ranked repeat checks match. All 34 new tests and nine existing tests pass. Four synthetic-only findings go to tech debt.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "ADV-P5-1 [Nit] adversarial-testing: The scanner selects the first duplicate top-level go key at harness/score-go-manifest.py:89-90. JSON.parse and the Python decoder select the last. Three synthetic inputs produce a wrong hash or a wrong sentinel. Prior Review A F4 records this defect. Rationale: None of the 537 live scores has a duplicate top-level go key. Route to measure/tech-debt.md; do not reopen Phase 5.",
+    "ADV-P5-2 [Nit] adversarial-testing: The decoder accepts bare NaN, Infinity, and -Infinity at harness/score-go-manifest.py:105. Three invalid JSON inputs produce hashes instead of INVALID_JSON. Prior Review A F4 records this defect. Rationale: The strict reference agrees on all 537 live scores. Route to measure/tech-debt.md; do not reopen Phase 5.",
+    "ADV-P5-3 [Nit] adversarial-testing: Python rejects a valid JSON integer with 10000 digits at harness/score-go-manifest.py:105. The script returns INVALID_JSON instead of the literal go hash. Rationale: No live score fails the independent manifest comparison for this input class. Route to measure/tech-debt.md.",
+    "ADV-P5-4 [Nit] adversarial-testing: The script writes a literal newline from a path at harness/score-go-manifest.py:117. One argument then produces two physical lines. A space in a path stays intact, but the format regex in strategy section 11 rejects it. Rationale: All 537 live paths have the supported format. Define a path escaping rule in measure/tech-debt.md."
+  ],
+  "evidence": [
+    "Observed initial HEAD d54579f5fe19317e95896e76b5288ccf0ecc773d, equal to role_base_sha and audited_head_sha. Commit 3488978e8b6856024cc4b3a45f94c1fe32aee580 adds only harness/tests/meta/score-go-manifest-adversarial.test.ts. The production script and committed Red file remain byte-identical.",
+    "The existing Red file runs the real Python CLI and asserts full output. Its extractor repeats the production scanner algorithm. The new file uses literal value bytes instead of a second scanner.",
+    "The existing file passes 9 of 9 tests (exit 0). The new file passes 34 of 34 tests (exit 0). Strict TypeScript checking of the new file exits 0.",
+    "A4: The new test at lines 56-70 changes an outer field on the same path and checks that its manifest stays equal. It then changes a go byte and requires a different manifest. The temporary comparison probe also changes one hash and removes one line; both comparisons differ.",
+    "The new tests at lines 72-109 compare literal LF, CRLF, tab, Unicode and escape bytes. All three escaped spellings of go match. The test includes escaped quotes, backslashes, nested decoys and whitespace before the colon.",
+    "The new tests at lines 111-149 check near-match keys, eight non-object go values, five non-object roots, an empty object and six malformed inputs. Every non-object go value returns MISSING_GO. A leading UTF-8 BOM returns INVALID_JSON, as JSON.parse does.",
+    "The new tests at lines 151-182 check 250 and 10000 levels and a score larger than 20 MiB. The running Python 3.14 accepts 10000 levels and the script hashes the exact bytes. The large file test passes in 1245 ms.",
+    "The new tests at lines 184-241 check repeat paths, byte order across uppercase, lowercase, Unicode, slash and dot, stable output, a space in a path, a nonexistent path, a directory and an unreadable file. A direct read of the unreadable fixture fails with EACCES. The CLI exits zero for each case.",
+    "Independent reference: Python JSONDecoder.raw_decode extracts each root member and the exact UTF-8 value substring. It rejects nonstandard constants and selects the last duplicate key. It reads all 537 current scores and compares complete output to the real CLI. Both produce 536 hashes, one INVALID_JSON, and zero MISSING_GO; all 537 lines match.",
+    "The independent manifest and live CLI output both hash to f9053c4671adb06603ec2043fe0beebe7e986074e63290d6b5662daf7a539a70. The before, after, and 61a manifest files each contain 537 lines and match this output byte-for-byte.",
+    "The sole sentinel is the known empty file runs/control-sensitivity-b-image-response-21-muft54l5-e0f89a/artifacts/score.json. The independent scan finds zero duplicate top-level go keys.",
+    "A13: Independent recomputation of the documented Pi hash reads 95 Pi runs and 277 score/results/provenance files. PI_SHA=75a26fe8078f986addf97483b59c89776094d6649f10a6ce1aeec74c3ed32007. It matches pi-before.txt, pi-after.txt, and pi-61a.txt exactly.",
+    "A4: The two ranked total sets contain 12 rows each. The two ranked arm sets contain 24 rows each. Both comparisons exit 0. A read-only check of all 56 recorded ranked repeats reproduces each sorted total list and lower median, with zero mismatches.",
+    "A4: trusted-after.txt and trusted-61a.txt each contain 138 IDs. Both nonempty reference lists contain 130 and 138 IDs; each is a subset of each final list. The temporary reference command exits 0.",
+    "The synthetic defect probe exits 1 with eight mismatches: three duplicate-key cases, three nonstandard constants, one 10000-digit integer and one newline path. It also confirms the BOM, 10000-depth and space path behavior. The log preserves these failed probes separately from the passing tests.",
+    "Prior Review A F4 already records the duplicate and nonstandard-constant defects. The brief routes synthetic-only defects to tech debt. The new tests do not assert the wrong output or introduce a deliberate failure into the full gate.",
+    "A5: grep finds no claim that matches all checks pass or PASS=N, FAIL=0 in plan.md. Both historical full gate logs show 65 passed files and 1521 passed tests, with no FAIL line. The focused reruns have explicit zero exits. The historical logs do not have explicit shell exit lines.",
+    "The all-[~] plan-marker and banned-term filter probes concern infrastructure. They do not apply to the Phase 5 manifest code. No plan-marker check or exclusion filter changed in this phase.",
+    "FROZEN_PRICING and PKG_SAME: git diff --quiet 9d6ecb0..HEAD -- harness/go-pricing.json harness/package.json exits 0. The phase diff under harness passes git diff --check. No docs path changed in the phase.",
+    "Build-graph: a temporary graph scan found the existing runManifest TypeScript test helper. The production scanner is Python, so direct source inspection proves its CLI path. Checkpoint: no-report-warranted.",
+    "The Measure guard required task 6.1 to be marked in progress for the test edit. The marker was restored after the test commit. No plan change is committed. The three PM-owned untracked paths remain untouched.",
+    "No model call, network call, export, regrade, recost, timer action or write to repository runs/ occurred.",
+    "The requested role gate prints INFO: no heavy-run wrapper found; running gate commands directly, then PASS: adversarial-testing gate passed. Exit 0. PROJECT_TESTS itself invokes heavy-run.sh for both focused files."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git diff --stat 9d6ecb0..d54579f; git diff 9d6ecb0..d54579f -- harness/score-go-manifest.py harness/tests/meta/score-go-manifest.test.ts; read spec, phase, strategy and prior Review A F4",
+    "python3 /tmp/opencode/go-manifest-adv-d54579f/reference.py -> exit 0; 537 live lines match; Pi hash matches; reference lists are nonempty and included",
+    "python3 /tmp/opencode/go-manifest-adv-d54579f/probes.py -> exit 1; eight synthetic-only mismatches, as recorded in the log",
+    "TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && BENCH_META=1 npx vitest run tests/meta/score-go-manifest.test.ts --maxWorkers=1\" -> exit 0; 9 passed",
+    "TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && BENCH_META=1 npx vitest run tests/meta/score-go-manifest-adversarial.test.ts --maxWorkers=1\" -> exit 0; 34 passed",
+    "TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && npx tsc --noEmit --strict --target es2022 --module esnext --moduleResolution bundler --skipLibCheck --types node tests/meta/score-go-manifest-adversarial.test.ts\" -> exit 0",
+    "cmp measure/runs/go_catalog_20261203/ranked-totals-{before,after}.json; cmp ranked-arms-before.json ranked-arms-after-61a.json -> exit 0 each",
+    "Python read-only ranked repeat check: sorted live totals and statistics.median_low for all 24 rows -> 56 repeats, 0 mismatches",
+    "grep -nE \"PASS=[0-9]+.*FAIL=0|all checks pass\" measure/tracks/go_catalog_20261203/plan.md -> no hit",
+    "git diff --quiet 9d6ecb0..HEAD -- docs harness/go-pricing.json harness/package.json; git diff --check 9d6ecb0..HEAD -- harness -> both exit 0",
+    "repo-graph scan harness /tmp/opencode/go-manifest-adv-d54579f/graph.db --include tests/meta/score-go-manifest.test.ts; repo-graph search /tmp/opencode/go-manifest-adv-d54579f/graph.db runManifest",
+    "git commit -m 'test(go_catalog): probe exact score manifest bytes and failure paths' -- harness/tests/meta/score-go-manifest-adversarial.test.ts -> 3488978e8b6856024cc4b3a45f94c1fe32aee580",
+    "Role gate: PROJECT_TESTS=TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && BENCH_META=1 npx vitest run tests/meta/score-go-manifest.test.ts --maxWorkers=1 && BENCH_META=1 npx vitest run tests/meta/score-go-manifest-adversarial.test.ts --maxWorkers=1\"; measure_interphase_checks.py role-gate --role measure-adversarial-testing --baseline 9d6ecb01d99306ef6a3e12ab804899535141af0c -> PASS: adversarial-testing gate passed; exit 0"
+  ],
+  "changed_files": [
+    "harness/tests/meta/score-go-manifest-adversarial.test.ts",
+    "measure/runs/go_catalog_20261203/adversarial-p5-d54579f.json",
+    "measure/runs/go_catalog_20261203/adversarial-p5-d54579f.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 3,
+      "evidence": "The strict reference matches all 537 live lines; synthetic duplicate, invalid-constant, integer-length and path cases fail."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 4,
+      "evidence": "harness/tests/meta/score-go-manifest-adversarial.test.ts:56-241 asserts literal hashes, exact sentinels, complete output, and real process exits."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 5,
+      "evidence": "Commit 3488978 adds one test file and changes no production, Red or plan file."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 5,
+      "evidence": "The log preserves the independent raw_decode reference, failed synthetic probes and focused test outputs."
+    }
+  ]
+}
