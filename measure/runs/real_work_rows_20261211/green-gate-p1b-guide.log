@@ -1,0 +1,78 @@
+
+ RUN  v5.1.2 /home/daniebo/Desktop/lending-desk-bench/harness
+
+ ❯ model-guide-tests/guide.test.ts (23 tests | 1 failed) 5326ms
+   ❯ the overview table (spec D18, D19, FR-6) (18)
+     ✓ T2: model-guide.json holds the six rows of D18 in order with the pinned fields 209ms
+     ✓ T3: the first source picks the first and the second choice from its rank 0ms
+     ✓ T3: the evidence cell holds the source, the number, and the run count 0ms
+     ✓ T2: each row carries its evidence date 0ms
+     ✓ T3: the base line shows beside the pick and never changes it 104ms
+     ✓ T4: the print-audit second source picks for the print-book audit row 105ms
+     ✓ T5: a row with no source shows the no-pick words 101ms
+     ✓ FR-6: the table is written when the score flag or the score file is absent 206ms
+     ✓ T6: evidence 15 days old shows stale and 14 days shows none 206ms
+     ✓ T7: a track A route with incomplete does not qualify 2ms
+     ✓ T7b: a track A route with one provisional pass keeps its rank (D13) 102ms
+     ✓ T5 page: the preview index shows the no-pick words for the empty row 852ms
+     ✓ B8-1 page: a hostile model name reaches the overview table HTML escaped 855ms
+     ✓ D18 Q1: the test writing row picks the rank 1 of the producer role red and the evidence cell names the producer table 0ms
+     ✓ D18 Q2: with no complete track A route the code review pick is the no-pick words 930ms
+     ✓ RA-1: the overview pick cells show plain names, a #variant route maps to its model key name, and no-pick words stay 824ms
+     ✓ RA-2: the Test writing pick skips a not-allowed row and a row below the minimum 610ms
+     × DS26: the overview section text says a model needs 5 tasks or runs, not 10 6ms
+   ✓ the docs and ops row from the docs-and-ops track (task 1.6) (4)
+     ✓ D1: the row ranks Arm A of tracks[docs-and-ops].models by total 0ms
+     ✓ D1: the evidence date is the tracks export date 0ms
+     ✓ D1: the base line is the highest docs-and-ops total 0ms
+     ✓ D1-keep: an empty docs-and-ops table keeps the no-pick words 100ms
+   ✓ the docs and ops evidence label and repeat count (review-a F6) (1)
+     ✓ F6: the picked total is labeled as the Arm A total with the selected model repeat count 104ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  model-guide-tests/guide.test.ts > the overview table (spec D18, D19, FR-6) > DS26: the overview section text says a model needs 5 tasks or runs, not 10
+AssertionError: the overview text states the minimum of 5 of spec D18 PM 2026-11-18: expected '<section class="wrap" id="model-guide…' to contain '5 tasks or runs'
+
+- Expected
++ Received
+
+- 5 tasks or runs
++ <section class="wrap" id="model-guide" aria-labelledby="model-guide-title">
++   <div class="card">
++     <h2 id="model-guide-title">For this kind of work, use this model</h2>
++     <p class="section-lede">Guide table shows picks and evidence</p>
++     <!--MODEL-GUIDE:OVERVIEW-STALE-->
++     <div class="table-wrap" tabindex="0" role="region" aria-label="Model guide table"><table>
++       <thead><tr>
++         <th scope="col">Kind of work</th>
++         <th scope="col">Use this model</th>
++         <th scope="col">Second choice</th>
++         <th scope="col">Evidence</th>
++         <th scope="col">Evidence date</th>
++       </tr></thead>
++       <tbody>
++ <!--MODEL-GUIDE:OVERVIEW-ROWS-->
++       </tbody>
++     </table></div>
++   </div>
++ </section>
++
+
+ ❯ model-guide-tests/guide.test.ts:815:7
+    813|       template,
+    814|       "the overview text states the minimum of 5 of spec D18 PM 2026-1…
+    815|     ).toContain("5 tasks or runs");
+       |       ^
+    816|     expect(template, "the overview text no longer says 10 runs or more…
+    817|       "10 runs or more",
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 22 passed (23)
+   Start at  18:46:28
+   Duration  5.43s (tests 100%)
+
+JSON report written to /home/daniebo/Desktop/lending-desk-bench/harness/results.json

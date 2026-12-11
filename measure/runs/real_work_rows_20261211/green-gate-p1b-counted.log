@@ -1,0 +1,42 @@
+
+ RUN  v5.1.2 /home/daniebo/Desktop/lending-desk-bench/harness
+
+stdout | tests/meta/evidence-real-work-counted.test.ts > FR-4 amended: a producer route row counts on its task counts alone > AC-5: the three live rows with a null rate are counted with first_round_accepted null
+=== AC-5 the three live rows ===
+
+stdout | tests/meta/evidence-real-work-counted.test.ts > FR-4 amended: a producer route row counts on its task counts alone > FR-4 amended: a tests row and a record row with a null rate count on their task counts
+=== FR-4 tests and record rows without a rate ===
+
+stdout | tests/meta/evidence-real-work-counted.test.ts > FR-4 amended: a producer route row counts on its task counts alone > FR-4 amended (guard): tasks 3 with a null rate stays below the floor
+=== FR-4 guard the floor with a null rate ===
+
+stdout | tests/meta/evidence-real-work-counted.test.ts > FR-4 amended: a producer route row counts on its task counts alone > FR-4 amended (guard): known above tasks with a null rate keeps the order reason
+=== FR-4 guard the order with a null rate ===
+
+stdout | tests/meta/evidence-real-work-counted.test.ts > FR-4 amended: a producer route row counts on its task counts alone > FR-4 amended (guard): a missing known with a null rate keeps the missing known reason
+=== FR-4 guard the missing known with a null rate ===
+
+stdout | tests/meta/evidence-real-work-counted.test.ts > FR-4 amended: a producer route row counts on its task counts alone > FR-4 amended (guard): a checker route row with a null pass rate keeps the null rate reason
+=== FR-4 guard the checker rate rule ===
+
+stdout | tests/meta/evidence-real-work-counted.test.ts > FR-4 amended: a producer route row counts on its task counts alone > FR-4 amended (guard): the legacy path with a null rate keeps the null rate reason
+=== FR-4 guard the legacy null rate ===
+
+stdout | tests/meta/evidence-real-work-counted.test.ts
+PASS: AC-5 the three live rows
+PASS: FR-4 tests and record rows without a rate
+PASS: FR-4 guard the floor with a null rate
+PASS: FR-4 guard the order with a null rate
+PASS: FR-4 guard the missing known with a null rate
+PASS: FR-4 guard the checker rate rule
+PASS: FR-4 guard the legacy null rate
+=== Total: 7 checks (PASS=7, FAIL=0) ===
+
+ ✓ tests/meta/evidence-real-work-counted.test.ts (7 tests) 803ms
+
+ Test Files  1 passed (1)
+      Tests  7 passed (7)
+   Start at  18:40:07
+   Duration  905ms (tests 98%, import 1%)
+
+JSON report written to /home/daniebo/Desktop/lending-desk-bench/harness/results.json

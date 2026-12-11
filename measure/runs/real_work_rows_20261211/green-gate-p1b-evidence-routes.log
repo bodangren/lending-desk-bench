@@ -1,0 +1,58 @@
+
+ RUN  v5.1.2 /home/daniebo/Desktop/lending-desk-bench/harness
+
+stdout | tests/meta/evidence-real-work-routes.test.ts > FR-4 and FR-5: the exporter reads the real-work route tables > FR-5: the three real cases publish one build row per route with true counts
+=== FR-5 one build row per route ===
+
+stdout | tests/meta/evidence-real-work-routes.test.ts > FR-4 and FR-5: the exporter reads the real-work route tables > FR-4: the known count comes from the source field and never from pass plus fail
+=== FR-4 known comes from the source field ===
+
+stdout | tests/meta/evidence-real-work-routes.test.ts > FR-4 and FR-5: the exporter reads the real-work route tables > FR-4: a row below the count floor stays published with the reason of the floor
+=== FR-4 the count floor reason ===
+
+stdout | tests/meta/evidence-real-work-routes.test.ts > FR-4 and FR-5: the exporter reads the real-work route tables > FR-4: a source with known above tasks is not counted and keeps the order reason
+=== FR-4 the count order reason ===
+
+stdout | tests/meta/evidence-real-work-routes.test.ts > FR-4 and FR-5: the exporter reads the real-work route tables > FR-4: a source without a known count is not counted and names the missing field
+=== FR-4 the missing known reason ===
+
+stdout | tests/meta/evidence-real-work-routes.test.ts > FR-4 and FR-5: the exporter reads the real-work route tables > FR-4 (amended 2026-12-11): a source without a rate is counted on its task counts
+=== FR-4 the null rate is counted ===
+
+stdout | tests/meta/evidence-real-work-routes.test.ts > FR-4 and FR-5: the exporter reads the real-work route tables > FR-1: a route with no variant gives the default effort
+=== FR-1 the default effort ===
+
+stdout | tests/meta/evidence-real-work-routes.test.ts > FR-4 and FR-5: the exporter reads the real-work route tables > FR-1: a variant outside the effort value set gives unrecorded and the set reason
+=== FR-1 the unrecorded effort ===
+
+stdout | tests/meta/evidence-real-work-routes.test.ts > FR-4 and FR-5: the exporter reads the real-work route tables > FR-2: the checker rows publish one row per route with the role type of the source
+=== FR-2 the checker route rows ===
+
+stdout | tests/meta/evidence-real-work-routes.test.ts > FR-4 and FR-5: the exporter reads the real-work route tables > FR-2: the tests role type keeps its own row beside the build row of one route
+=== FR-2 the tests role row ===
+
+stdout | tests/meta/evidence-real-work-routes.test.ts > FR-4 and FR-5: the exporter reads the real-work route tables > FR-4: a document with no producer_routes table keeps the rows of today
+=== FR-4 the legacy path ===
+
+stdout | tests/meta/evidence-real-work-routes.test.ts
+PASS: FR-5 one build row per route
+PASS: FR-4 known comes from the source field
+PASS: FR-4 the count floor reason
+PASS: FR-4 the count order reason
+PASS: FR-4 the missing known reason
+PASS: FR-4 the null rate is counted
+PASS: FR-1 the default effort
+PASS: FR-1 the unrecorded effort
+PASS: FR-2 the checker route rows
+PASS: FR-2 the tests role row
+PASS: FR-4 the legacy path
+=== Total: 11 checks (PASS=11, FAIL=0) ===
+
+ ✓ tests/meta/evidence-real-work-routes.test.ts (11 tests) 1250ms
+
+ Test Files  1 passed (1)
+      Tests  11 passed (11)
+   Start at  18:40:09
+   Duration  1.34s (tests 99%, import 1%)
+
+JSON report written to /home/daniebo/Desktop/lending-desk-bench/harness/results.json
