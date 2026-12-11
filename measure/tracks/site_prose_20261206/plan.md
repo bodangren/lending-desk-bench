@@ -240,7 +240,7 @@ The review roles and the phase acceptance read Phase 2, so Phase 2 holds no
 open task when they run. The final acceptance reads the open tasks of the
 whole plan.
 
-- [x] 3.1 `3a5a906` Review A round 1. Check the prose trim against spec FR-1 to FR-9. Check
+- [x] 3.1 `2bfbb12` Review A round 1. Check the prose trim against spec FR-1 to FR-9. Check
   that every bullet note has 4 to 10 words and names one legend, table or
   graph. Check that the measured prose meets the budget. Check that no new
   public claim appears. The role writes
@@ -251,9 +251,9 @@ whole plan.
   fail. The result file is
   `measure/runs/site_prose_20261206/review-a-b300fbf.json` and the role log is
   `measure/runs/site_prose_20261206/review-a-b300fbf.log`.
-  The plan change and the two result files landed in commit `3a5a906`. A
-  concurrent session committed the shared index first, so that commit carries
-  them under its own message.
+  The plan change landed in commit `8bebd10` and the two result files landed
+  in commit `2bfbb12`. A concurrent session held the shared index during the
+  first commit.
   The role gate
   `python3 ~/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --repo . --role review-a --track site_prose_20261206 --phase "Phase 3: Review, acceptance and closeout" --baseline eb9c7c9 --result-file measure/runs/site_prose_20261206/review-a-b300fbf.json --log-file measure/runs/site_prose_20261206/review-a-b300fbf.log`
   prints `FAIL: audit status must be pass, got 'fail'` with the three blocking
