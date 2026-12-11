@@ -619,3 +619,117 @@ AssertionError: one tests row: expected +0 to be 1 // Object.is equality
 JSON report written to /home/daniebo/Desktop/lending-desk-bench/harness/results.json
 EXIT_CODE=1
 
+
+=== RED_TEST_COMMAND (one command, the three new files) ===
+$ TMPDIR=/tmp/pg-green heavy-run.sh -c "cd harness && set -o pipefail && BENCH_META=1 npx vitest run model-guide-tests/real-work-routes.test.ts schedule-tests/ingest-known.test.ts tests/meta/evidence-real-work-routes.test.ts --maxWorkers=1"
+result: exit 1 — 25 checks, 21 red, 4 green
+
+MEASURE_AGENT_RESULT
+role: mid-red
+status: interim
+track: real_work_rows_20261211
+phase: Phase 1: Fix the real-work rows
+baseline_sha: 5720b881d5089c3e8103fa922951008d236b2957
+commits: a56c744, 9fb46bc
+tests_run: the three new Red files, 25 checks, 21 red, 4 green
+files_changed: the three test files, the fixture folder, the plan, the test strategy
+plan_updates: task 1.1 [x] with commit a56c744, task 1.2 [~]
+known_failures: the new behaviour of FR-2, FR-3, FR-4 and FR-5 is missing at HEAD
+handoff: the final block follows the role gate output.
+END_MEASURE_AGENT_RESULT
+
+
+=== ROLE GATE ===
+$ python3 /home/daniebo/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --repo /home/daniebo/Desktop/lending-desk-bench --role mid-red --track real_work_rows_20261211 --phase "Phase 1: Fix the real-work rows" --baseline 5720b881d5089c3e8103fa922951008d236b2957 --log-file /home/daniebo/Desktop/lending-desk-bench/measure/runs/real_work_rows_20261211/red-p1-5720b88.log
+RED_TEST_COMMAND=cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && BENCH_META=1 npx vitest run model-guide-tests/real-work-routes.test.ts schedule-tests/ingest-known.test.ts tests/meta/evidence-real-work-routes.test.ts --maxWorkers=1
+MEASURE_HEAVY_RUN=/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh
+PASS: mid-red gate passed
+GATE_EXIT=0
+
+MEASURE_AGENT_RESULT
+role: mid-red
+status: pass
+track: real_work_rows_20261211
+phase: Phase 1: Fix the real-work rows
+baseline_sha: 5720b881d5089c3e8103fa922951008d236b2957
+commits: a56c744 (the three test files and the fixture folder), 9fb46bc (the plan and the test strategy), and this commit (the Red log with the role gate output)
+tests_run: harness/model-guide-tests/real-work-routes.test.ts (11 checks, 9 red, 2 green); harness/schedule-tests/ingest-known.test.ts (3 checks, 2 red, 1 green); harness/tests/meta/evidence-real-work-routes.test.ts (11 checks, 10 red, 1 green); the combined RED_TEST_COMMAND (25 checks, 21 red, 4 green, exit 1); the mid-red role gate (exit 0)
+files_changed: harness/model-guide-tests/real-work-routes.test.ts; harness/model-guide-tests/fixtures/real-work-routes/ra-outcomes-2026-12-10.json; harness/model-guide-tests/fixtures/real-work-routes/aa-reliability-2026-12-10.json; harness/model-guide-tests/fixtures/real-work-routes/allowed-routes-2026-12-10.json; harness/schedule-tests/ingest-known.test.ts; harness/tests/meta/evidence-real-work-routes.test.ts; measure/tracks/real_work_rows_20261211/plan.md; measure/tracks/real_work_rows_20261211/test-strategy.md; measure/runs/real_work_rows_20261211/red-p1-5720b88.log
+plan_updates: task 1.1 marked [x] with commit a56c744 and its Red evidence; task 1.2 marked [~] before the gate and [x] with this log commit; measure/tracks/real_work_rows_20261211/test-strategy.md names the new FR-3 file
+known_failures: 21 red cases at HEAD.
+  harness/model-guide-tests/real-work-routes.test.ts:
+    - FR-2 the producer table holds one row per route and role type
+    - FR-2 the checker table holds one row per route and role type
+    - FR-2 the row holds the route, the model, the variant, and the roles
+    - FR-2 the row holds the sums over its source rows
+    - FR-2 the two source roles of one route make one row
+    - FR-2 the role type follows the source role
+    - FR-2 the route keeps its variant and loses its note and its context suffix
+    - FR-2 a source row without a known count gives a null known
+    - FR-2 the checker row holds the gate counts
+  harness/schedule-tests/ingest-known.test.ts:
+    - FR-3 the producer row holds the known count of the task list
+    - FR-3 the schema check accepts the new key
+  harness/tests/meta/evidence-real-work-routes.test.ts:
+    - FR-5 the three real cases publish one build row per route with true counts
+    - FR-4 the known count comes from the source field and never from pass plus fail
+    - FR-4 a row below the count floor stays published with the reason of the floor
+    - FR-4 a source with known above tasks is not counted and keeps the order reason
+    - FR-4 a source without a known count is not counted and names the missing field
+    - FR-4 a source without a rate is not counted and names the null rate
+    - FR-1 a route with no variant gives the default effort
+    - FR-1 a variant outside the effort value set gives unrecorded and the set reason
+    - FR-2 the checker rows publish one row per route with the role type of the source
+    - FR-2 the tests role type keeps its own row beside the build row of one route
+  The 4 green cases are the legacy guards. They pass at HEAD by design:
+    - FR-2 the legacy tables keep their rows and their merges
+    - FR-2 the by-role table and the top block keep their rows
+    - FR-3 an old producer row without the known key passes the schema check
+    - FR-4 a document with no producer_routes table keeps the rows of today
+handoff: Green changes three product files. The Red tests name the exact contract.
+  1. harness/model-guide/real-work.ts adds two top-level tables.
+     - producer_routes holds one row per (route, role_type).
+     - The fields of a producer_routes row are route, model, variant, role_type,
+       roles, tasks, accepted, known, runs, pass, fail, error, no_result,
+       first_round {value, n}, mean_rework, escapes.
+     - checker_routes holds one row per (route, role_type) and uses gate rows.
+     - The fields of a checker_routes row are route, model, variant, role_type,
+       roles, runs, pass, fail, error, no_result, escapes, pass_rate {value, n}.
+     - The role type mapping: green and coder give build; red gives tests;
+       record and small give record; acceptance, phase-acceptance and
+       final-acceptance give acceptance.
+     - The route keeps its variant. The route loses its note and its [1m] suffix.
+     - The tables producer, checker, top and by_role keep their rows and values.
+     - The sum of a new row runs over the source rows of the same route and the
+       same role type. A source row without known gives a null known.
+  2. harness/model-guide/ingest.py adds the field known to each producer row.
+     - known counts the tasks that have a gate verdict (PASS or FAIL) or that
+       are accepted.
+     - The grouping is the same as outcomes_tasks.downstream: first route and
+       role.
+     - The count comes from the tasks list that assemble() builds.
+     - accepted <= known <= tasks holds by construction.
+     - allowed_fields() accepts the key known.
+     - The schema reference harness/model-guide/data/ra-outcomes-2026-11-17.json
+       needs a known key, or harness/schedule-tests/ingest.test.ts fails.
+  3. harness/export-evidence.py reads the new tables when the document holds them.
+     - One table row gives one evidence row. The legacy producer and checker
+       rows give no row when the document holds producer_routes.
+     - The model key comes from the route through derive_route(). The effort
+       comes from the variant through real_work_effort(). The route list of the
+       published row is [route].
+     - The published counts are tasks, known, accepted, first_round_accepted,
+       rework_rounds, gate_runs, escapes and provider_errors.
+     - known comes from the source field known. It never comes from pass + fail.
+     - A build row counts only when tasks >= MIN_COUNT (5), the rate is not
+       null, no count is missing, and accepted <= known <= tasks.
+     - The reason strings are tasks N below MIN_COUNT 5, accepted, known and
+       tasks out of order, missing known, null rate, and route variant outside
+       effort value set.
+     - A document with no producer_routes table keeps today's rows, including the
+       reason routes of mixed effort.
+  Note for Green: the plan task 1.1 named harness/schedule-tests/ingest.test.ts.
+  The committed test files are immutable, so the FR-3 cases live in the new file
+  harness/schedule-tests/ingest-known.test.ts.
+dispositions: none
+END_MEASURE_AGENT_RESULT
