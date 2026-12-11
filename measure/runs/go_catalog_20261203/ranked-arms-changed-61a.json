@@ -1,0 +1,123 @@
+{
+  "changed_rows": [
+    {
+      "arm": "A",
+      "model": "hy4-flash-free",
+      "repeat_totals_now_by_run": {
+        "a-hy4-flash-free-2026w48-r1": 93,
+        "a-hy4-flash-free-2026w48-r2": 94.5,
+        "a-hy4-flash-free-2026w48-r3": 89.5
+      },
+      "runs": [
+        "a-hy4-flash-free-2026w48-r1",
+        "a-hy4-flash-free-2026w48-r2",
+        "a-hy4-flash-free-2026w48-r3"
+      ],
+      "total_after_export": 93.0,
+      "total_before": 93.0,
+      "totals_after_export": [
+        89.5,
+        93.0,
+        93.4
+      ],
+      "totals_before": [
+        89.5,
+        93.0,
+        94.5
+      ]
+    },
+    {
+      "arm": "B",
+      "model": "longcat-2.5",
+      "repeat_totals_now_by_run": {
+        "b-longcat-2-5-2026w49-r1": 94.2,
+        "b-longcat-2-5-2026w49-r2": 94.2,
+        "b-longcat-2-5-2026w49-r3": 94
+      },
+      "runs": [
+        "b-longcat-2-5-2026w49-r1",
+        "b-longcat-2-5-2026w49-r2",
+        "b-longcat-2-5-2026w49-r3"
+      ],
+      "total_after_export": 94.0,
+      "total_before": 94.2,
+      "totals_after_export": [
+        93.1,
+        94.0,
+        94.2
+      ],
+      "totals_before": [
+        94.0,
+        94.2,
+        94.2
+      ]
+    },
+    {
+      "arm": "B",
+      "model": "qwen3.8-flash",
+      "repeat_totals_now_by_run": {
+        "b-qwen3-8-flash-2026w47-r1": 97.5,
+        "b-qwen3-8-flash-2026w47-r2": 97.5,
+        "b-qwen3-8-flash-2026w47-r3": 98.2
+      },
+      "runs": [
+        "b-qwen3-8-flash-2026w47-r1",
+        "b-qwen3-8-flash-2026w47-r2",
+        "b-qwen3-8-flash-2026w47-r3"
+      ],
+      "total_after_export": 97.5,
+      "total_before": 97.5,
+      "totals_after_export": [
+        96.4,
+        97.5,
+        98.2
+      ],
+      "totals_before": [
+        97.5,
+        97.5,
+        98.2
+      ]
+    }
+  ],
+  "final_diff_bytes": 0,
+  "final_ranked_rows": 24,
+  "retries": [
+    {
+      "attempts": [
+        {
+          "host": "HOST NOT READY; load 1.46 on 12 cpu; 17853MB avail; swap above 2000MB budget",
+          "rc": 0,
+          "total": 94.2,
+          "valid": true
+        }
+      ],
+      "baseline_total": 94.2,
+      "run_id": "b-longcat-2-5-2026w49-r1"
+    },
+    {
+      "attempts": [
+        {
+          "host": "HOST NOT READY; load 1.6 on 12 cpu; 17966MB avail; swap above 2000MB budget",
+          "rc": 0,
+          "total": 94.5,
+          "valid": true
+        }
+      ],
+      "baseline_total": 94.5,
+      "run_id": "a-hy4-flash-free-2026w48-r2"
+    },
+    {
+      "attempts": [
+        {
+          "host": "HOST NOT READY; load 2.88 on 12 cpu; 18155MB avail; swap above 2000MB budget",
+          "rc": 0,
+          "total": 97.5,
+          "valid": true
+        }
+      ],
+      "baseline_total": 97.5,
+      "run_id": "b-qwen3-8-flash-2026w47-r1"
+    }
+  ],
+  "task": "6.1a"
+}

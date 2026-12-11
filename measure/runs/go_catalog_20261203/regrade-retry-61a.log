@@ -1,0 +1,89 @@
+==== RETRY-61A START 2026-12-11T09:47:13.895659+07:00
+---- host check 2026-12-11T09:47:13.898784+07:00
+               total        used        free      shared  buff/cache   available
+Mem:           30991       12859        7648        1194       12125       18131
+Swap:          12287        6233        6054
+ 09:47:13 up 1 day, 22:46,  2 users,  load average: 1.41, 1.23, 1.00
+==== attempt 1 run=b-longcat-2-5-2026w49-r1 baseline_total=94.2 2026-12-11T09:47:13.898804+07:00
+[b-longcat-2-5-2026w49-r1] regrade track=build model=opencode-go/longcat-2.5 arm=b revision=2 contract=none
+[b-longcat-2-5-2026w49-r1] candidate dependencies are missing; restoring a private copy
+[b-longcat-2-5-2026w49-r1] HOST NOT READY
+  load        1.46 on 12 cpu = 0.12/cpu   (budget <= 1.0)
+  available   17853MB                    (budget >= 2500MB)
+  swap used   6233MB                    (budget <= 2000MB)
+  top consumers:
+      RSS %CPU COMMAND
+    855044 3.6 opencode
+    606112 2.3 chrome
+    565816 3.9 MainThread
+    535624 0.6 chrome
+    402556 0.8 chrome
+[b-longcat-2-5-2026w49-r1] host busy — proceeding under always-publish policy; timing-sensitive assertions are advisory
+[b-longcat-2-5-2026w49-r1] grading on a contended host — timing assertions are advisory
+[b-longcat-2-5-2026w49-r1] gate typecheck=true build=true
+[b-longcat-2-5-2026w49-r1] TOTAL 94.2  gate=True  T0=100% T1=100% T2=100%
+[b-longcat-2-5-2026w49-r1] doctor ran=True err=0 warn=4 penalty=6 | quality=0.80
+[b-longcat-2-5-2026w49-r1] 1755s on task | in 146919 out 84040 cacheR 8098304 cacheW 0 | $0.0000 | 108 turns
+[b-longcat-2-5-2026w49-r1] SUSPECT: graded under load 1.46 on 12 cpu, 17853MB avail — timing-sensitive failures are advisory under the always-publish policy
+[b-longcat-2-5-2026w49-r1] REGRADED total=94.2 valid=true adherence=1 
+==== ATTEMPT 1 run=b-longcat-2-5-2026w49-r1 rc=0 total=94.2 valid=True baseline_total=94.2
+==== MATCH run=b-longcat-2-5-2026w49-r1 total=94.2
+---- host check 2026-12-11T09:48:36.746448+07:00
+               total        used        free      shared  buff/cache   available
+Mem:           30991       13100        7393        1195       12141       17890
+Swap:          12287        6233        6054
+ 09:48:36 up 1 day, 22:48,  2 users,  load average: 1.56, 1.33, 1.06
+==== attempt 1 run=a-hy4-flash-free-2026w48-r2 baseline_total=94.5 2026-12-11T09:48:36.746469+07:00
+[a-hy4-flash-free-2026w48-r2] regrade track=build model=opencode-go/hy4-flash-free arm=a revision=2 contract=none
+[a-hy4-flash-free-2026w48-r2] candidate dependencies are missing; restoring a private copy
+[a-hy4-flash-free-2026w48-r2] HOST NOT READY
+  load        1.60 on 12 cpu = 0.13/cpu   (budget <= 1.0)
+  available   17966MB                    (budget >= 2500MB)
+  swap used   6233MB                    (budget <= 2000MB)
+  top consumers:
+      RSS %CPU COMMAND
+    837824 3.6 opencode
+    599720 2.3 chrome
+    566108 3.9 MainThread
+    417868 0.6 chrome
+    403156 0.8 chrome
+[a-hy4-flash-free-2026w48-r2] host busy — proceeding under always-publish policy; timing-sensitive assertions are advisory
+[a-hy4-flash-free-2026w48-r2] grading on a contended host — timing assertions are advisory
+[a-hy4-flash-free-2026w48-r2] gate typecheck=true build=true
+[a-hy4-flash-free-2026w48-r2] TOTAL 94.5  gate=True  T0=100% T1=100% T2=100%
+[a-hy4-flash-free-2026w48-r2] doctor ran=True err=0 warn=4 penalty=5 | quality=0.83
+[a-hy4-flash-free-2026w48-r2] 450s on task | in 60452 out 33101 cacheR 2180864 cacheW 0 | $0.0000 | 61 turns
+[a-hy4-flash-free-2026w48-r2] SUSPECT: graded under load 1.6 on 12 cpu, 17966MB avail — timing-sensitive failures are advisory under the always-publish policy
+[a-hy4-flash-free-2026w48-r2] REGRADED total=94.5 valid=true adherence=1 
+==== ATTEMPT 1 run=a-hy4-flash-free-2026w48-r2 rc=0 total=94.5 valid=True baseline_total=94.5
+==== MATCH run=a-hy4-flash-free-2026w48-r2 total=94.5
+---- host check 2026-12-11T09:49:56.034083+07:00
+               total        used        free      shared  buff/cache   available
+Mem:           30991       12766        7723        1198       12148       18224
+Swap:          12287        6232        6055
+ 09:49:56 up 1 day, 22:49,  2 users,  load average: 2.95, 1.84, 1.26
+==== attempt 1 run=b-qwen3-8-flash-2026w47-r1 baseline_total=97.5 2026-12-11T09:49:56.034105+07:00
+[b-qwen3-8-flash-2026w47-r1] regrade track=build model=opencode-go/qwen3.8-flash arm=b revision=2 contract=none
+[b-qwen3-8-flash-2026w47-r1] candidate dependencies are missing; restoring a private copy
+[b-qwen3-8-flash-2026w47-r1] HOST NOT READY
+  load        2.88 on 12 cpu = 0.24/cpu   (budget <= 1.0)
+  available   18147MB                    (budget >= 2500MB)
+  swap used   6232MB                    (budget <= 2000MB)
+  top consumers:
+      RSS %CPU COMMAND
+    839356 3.6 opencode
+    609496 2.3 chrome
+    565876 3.9 MainThread
+    424596 0.6 chrome
+    405876 0.8 chrome
+[b-qwen3-8-flash-2026w47-r1] host busy — proceeding under always-publish policy; timing-sensitive assertions are advisory
+[b-qwen3-8-flash-2026w47-r1] grading on a contended host — timing assertions are advisory
+[b-qwen3-8-flash-2026w47-r1] gate typecheck=true build=true
+[b-qwen3-8-flash-2026w47-r1] TOTAL 97.5  gate=True  T0=100% T1=100% T2=100%
+[b-qwen3-8-flash-2026w47-r1] doctor ran=True err=0 warn=3 penalty=3.5 | quality=0.88
+[b-qwen3-8-flash-2026w47-r1] 858s on task | in 843 out 52255 cacheR 3468296 cacheW 85429 | $0.0000 | 58 turns
+[b-qwen3-8-flash-2026w47-r1] SUSPECT: graded under load 2.88 on 12 cpu, 18155MB avail — timing-sensitive failures are advisory under the always-publish policy
+[b-qwen3-8-flash-2026w47-r1] REGRADED total=97.5 valid=true adherence=1 
+==== ATTEMPT 1 run=b-qwen3-8-flash-2026w47-r1 rc=0 total=97.5 valid=True baseline_total=97.5
+==== MATCH run=b-qwen3-8-flash-2026w47-r1 total=97.5
+==== RETRY-61A DONE 2026-12-11T09:51:19.654982+07:00
