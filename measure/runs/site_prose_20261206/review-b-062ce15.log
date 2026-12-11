@@ -1,0 +1,84 @@
+# Review B — site_prose_20261206 Phase 3b
+
+- run_id: 10284
+- Route: opencode/deepseek-v4.1-flash#high (no duel)
+- Track: site_prose_20261206
+- Phase: Phase 3b: Close the Review A findings
+- Task: 3c.2 Review B
+- Audited HEAD: 062ce157fca48580b06db9224a814c3d5554990e (git rev-parse HEAD confirms)
+- phase_base_sha: 45a6ec633fd3cd15dae4e6faefadfb35e4b2abd6
+- role_base_sha: 062ce157fca48580b06db9224a814c3d5554990e
+- Green commit: 93b630b. Red commit: 72fee5e. No earlier review-b record exists for this track.
+- Deviation recorded: this family wrote the Red round 2 tests (72fee5e). I judge the removal set and the data, not my own tests.
+- Audit-only: no production, test, plan or registry edit, no commit, no suite run, no push, no timer change, no model call, no opencode binary. The working tree holds only the PM-owned untracked paths.
+
+## Verdict
+
+pass. No blocking finding. Five nonblocking findings: one deviation from the A2 base-text rule (F1), one unrun pipeline (F2), and three record notes (F3 to F5).
+
+## Checks
+
+### 1. Removal set and R7/R8
+
+- `git diff --name-status db3e6ac..HEAD --diff-filter=D` gives six files. Four belong to this track and match R1/R2 exactly: `docs/real-work.html`, `docs/review.html`, `harness/model-guide/pages/real-work.html`, `harness/model-guide/pages/review.html` (commit 48e0e57). Two are the go_catalog closeout 571d7db: `measure/tracks/go_catalog_20261203/plan.md` and `metadata.json`; `measure/archive/go_catalog_20261203/` holds the closed copies.
+- 48e0e57 changes the four R1/R2 files and the three pipelines (FR-16). The pipeline diff drops the removed pages from the build, preview, nav and publish lists and keeps the index build.
+- 93b630b touches 37 files; all are in the spec Governed list (script check returns no path outside it). It deletes no file.
+- The removed line groups of 93b630b: the five unrendered data values (`benchmark.arms.a`, `benchmark.arms.b`, `benchmark.scoring.note`, `benchmark.executor.note`, `tracks.json` `executor.note`); the duplicated `History table rows are not ranked` line on index, results and models/index; three tracks.html hero section-lede lines that Phase 2 added; the template history-note line and the summary string on 26 model pages; and note rewrites on every page. Each is a prose trim under FR-1 to FR-9. One exception to the A2 restoration: the dormant `<li>No failure modes.</li>` empty-state text is gone (F1).
+- R7: docs/index.html has no kicker element. R8: the index footer is `<footer class="site-footer wrap"></footer>`. Base db3e6ac had both lines. They stay deleted, as spec A3 and plan 3c.8 require.
+
+### 2. Keep list K1 to K5
+
+- K1: docs/index.html:80 `p.section-lede board-frozen` with the base text; docs/results.html:66 the same class with escapeHtml(BOARD_FROZEN_NOTE); docs/assets/js/site.js byte-identical to base (BOARD_FROZEN_NOTE at :39, boardStanding at :90). The note is word for word.
+- K2: docs/results.html keeps the heatmap (:93-96), the trust matrix (:102-105) and the failure modes (:107, :293-295).
+- K3: docs/index.html:33-45 keeps the guide table with the Evidence and Evidence date columns as text cells and no link to a removed page.
+- K4: docs/assets/data/tracks.json has the four keys bugfix, tests, change, docs-and-ops; docs/tracks.html renders them.
+- K5: docs/models/ holds 26 model pages (18 generated + eight hand-edited) plus index.html. No page added or dropped.
+
+### 3. Data safety
+
+- Structural JSON diff of 93b630b^ vs 93b630b: benchmark.json 17 paths, tracks.json 3 paths. They are the five removed values, the prose strings and `generated_at`. No score, n, rank, price, token or provenance value moved.
+- Each data prose value equals the harness/export-site-data.py source string (tagline, history note, tracks history note, all 11 domain whys).
+- The removed values have no reader. docs has no `arms` and no note key. site.js reads none of them. export-evidence.py reads only `scoring.weights`. harness names the paths only in the fixture path list, and the test skips an absent path (prose-budget.test.ts:137). The only external hit is one historical paper CSV line in advantage-pr (F5).
+- docs/assets/data/bugfix.json equals 45a6ec6; 93b630b does not touch it. Phase 2's cbfbb9a changed only `generated_at` (F3).
+- Independent count: static 469 + benchmark 90 + tracks 8 = 567, budget 575. It matches fixture `currentCount` 567 and the Green log (469 + 98).
+
+### 4. Eight hand-edited model pages
+
+- All eight exist at HEAD. Each equals docs/models/hy3.html apart from the model id and the title. All 26 model pages hold `See History: Pi executor (not ranked) below` once and none holds the old history string.
+- No page, JSON or JS under docs/ links the eight pages. Their ids appear nowhere in benchmark.json. The generator's id set is 18 ids and holds none of the eight, so the daily run cannot overwrite the hand edits.
+
+### 5. Publish path
+
+- cron-daily.sh:1166-1167 runs export-site-data.py and generate-model-pages.py. Both sources hold the new strings; the 18 pages equal the generator output byte for byte at HEAD.
+- update.sh commits only docs/index.html, model-guide.json and real-work.json. preview.sh:274 uses the live docs tree as the index base and splices pages/guide-section.html, which holds the new note at :4. So the pipeline cannot put old text back.
+- ingest.py refuses an output path inside the repo (ingest.py:436-444); ingest.sh calls update.sh --docs. An ingest rewrites no page outside that path set.
+- F2 records that Green did not run the pipeline for the index note; the source and the page agree.
+
+### 6. Secrets
+
+- Added lines of the six site_prose commits hold no /home/ or /Users/ path, email, api key, token, password, Bearer, sk-, ghp_, AKIA or private-key marker.
+- The added hex strings in the range sit in evidence.json and real-work.json (other tracks' sha256 evidence values), not in a site_prose commit.
+
+### A2 and A6
+
+- A2: no draft-to-published status flip and no named-subject data exists; there is no consent gate to check.
+- A6: measure/tracks.md states only "in progress" for this track and claims no resolved security state.
+
+## Changed files
+
+- measure/runs/site_prose_20261206/review-b-062ce15.json
+- measure/runs/site_prose_20261206/review-b-062ce15.log
+
+MEASURE_AGENT_RESULT
+run_id: 10284
+role: review-b
+status: pass
+track: site_prose_20261206
+phase: Phase 3b: Close the Review A findings
+commits: 062ce157fca48580b06db9224a814c3d5554990e, 93b630b1a36a8ab396f899d8e7505378dcb70b6e, 72fee5e
+tests_run: no suite run (audit-only); python3 -I structural JSON diff, generator parity, count reimplementation and leak greps gave the results recorded in the JSON
+files: measure/runs/site_prose_20261206/review-b-062ce15.json, measure/runs/site_prose_20261206/review-b-062ce15.log
+plan_updates: none
+known_failures: none
+handoff: orchestrator routes this passing audit to the next Phase 3c task; F1 and F2 are nonblocking notes for Phase 3b acceptance.
+END_MEASURE_AGENT_RESULT

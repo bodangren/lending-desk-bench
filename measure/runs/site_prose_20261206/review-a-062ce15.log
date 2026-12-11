@@ -1,0 +1,108 @@
+Review A round 2. Run ID: 10281. Route: openai/gpt-6.2-sol#high.
+Track: site_prose_20261206. Task: 3c.1. Audit verdict: fail.
+Phase base: 45a6ec633fd3cd15dae4e6faefadfb35e4b2abd6.
+Role base and audited HEAD: 062ce157fca48580b06db9224a814c3d5554990e.
+Result: measure/runs/site_prose_20261206/review-a-062ce15.json.
+
+Provenance and gate evidence
+----------------------------
+git rev-parse HEAD matched the audited SHA. The range contains Red 72fee5e,
+Green 93b630b and record commits ca5f9c3, c1824b5 and 062ce15.
+The only files after 93b630b are the Green log and plan.
+The Red-to-HEAD test diff shows one change: fixture currentCount 541 to 567.
+No test implementation changed after Red.
+
+The Red log, red-45a6ec6.log:8-10, :21-26 and :619-620, records exit 1.
+The failures cover note labels, muted lines, hero ledes and shared notes.
+The Green log, green-c1824b5.log:19-27, records exit 0 for each gate:
+prose-budget 24/24, one-header 8/8, update-pages 7/7 and PROJECT_CHECKS 16/16.
+PROJECT_LINT also exited 0. No suite ran during this review.
+The counts match plan tasks 3b.2 and 3b.3 and use labeled summary lines.
+The spec-review results confirm the five recorded failures.
+The plan explicitly records the absent passing spec review and the unrun guide pipeline.
+
+The independent raw HTML count gives:
+  db3e6ac: static 5390 + benchmark 344 + tracks 22 = 5756.
+  45a6ec6: static 446 + benchmark 90 + tracks 5 = 541.
+  062ce15: static 469 + benchmark 90 + tracks 8 = 567.
+  Fixture baselineCount 5756; currentCount 567; budget 575; worked example 32.
+The plan says 19 counted words left with the removed fields. The four
+benchmark strings contribute 18 words. The tracks executor note is not counted.
+
+Published behavior
+------------------
+Both frozen note lines and the shared constant match db3e6ac.
+The failure-mode code matches db3e6ac except for the removed fallback.
+An all-safe input leaves an empty ul instead of the base No failure modes item.
+Green identified the cause: the collector reads the fallback inside the script.
+
+The original phantom table and legend references are gone.
+The rewritten notes and branch variants have five to ten words under the tokenizer.
+The guide names its heading. Its table has an Evidence column.
+An in-memory call to the preview insert_overview function replaced one old
+guide note with one new guide note and kept one guide section.
+All 18 generated model pages match the template output in memory.
+All eight hand-edited model pages match with their own names and ids.
+Six history-only pages render the new lede and show the named history heading.
+The base already describes those results as history and not ranked.
+Twelve ranked pages have an empty summary. Eight stale pages show a
+model-not-found error before the lede assignment, as before the change.
+
+Isolation, grading, the domain descriptions, the monthly usage explanation,
+the track axes and the provisional notes agree with the base elements.
+The dormant Skills fallback says no paired scores. The base branch already
+said no model has both arms in the same week. The committed data uses the delta branch.
+The methodology verdict note omits coverage. The GPT 5.6 Luna B result
+has zero failures and is unproven. The matrix shows A-H, not every domain.
+The Results lede associates Domain trust with No Skills.
+The trust data uses both arms, such as the Claude Haiku 5.5 row.
+The score and economics matrix and the trust matrix are separate elements.
+
+The inline modules retain their prior data flow except for the empty-state
+change. site.js and the publish scripts do not change in the audited range.
+The five removed fields change public JSON shape. Searches found no in-tree
+semantic reader for the keys. The benchmark fixture allows four paths to be absent.
+The model records, runs and scores are unchanged. Both data files change
+generated_at from 2026-12-12T01:05:42 to 2026-12-12T04:59:11.
+The change shows in the Overview Last updated chip. The ISO week stays the same.
+
+Test meaning
+------------
+An in-memory fixture replaces the Bug fix card title with Repairs. The owner
+snippet stays in the file and the original words stay in the hero.
+Both checks in the literal owner branch still pass with the card label absent.
+The test reads benchmark.json for every shared note, even the tracks render.
+The test ignores the recorded render condition. It also skips interpolated
+track ledes and the Skills delta. The ranked model lede branch has no assertion.
+The failure-mode exclusion works for the literal fixture but not for the
+restored inline fallback, which the Green log records.
+
+Disposition of routed findings
+------------------------------
+F1 closed: the original missing labels are gone. New truth defects are F10 and F11.
+F2 still open: the length objection is obsolete under A2, but the restore drops the fallback.
+F3 still open: page-local lookup works, but owner and exclusion checks fail the contract.
+F4 closed: fixture currentCount equals the independent HEAD count.
+F5 closed: fixture baselineCount equals the independent base count.
+F6 still open in part: the fixture wording matches, but the test does not read the rule.
+F7 still open in part: static lede coverage works; rendered model branch coverage is incomplete.
+F8 still open in part: render coverage still omits the tracks history value and dynamic muted text.
+F9 still open and deferred: plan task 3c.8 carries R7 and R8.
+No item was explicitly routed as CONTEST. This round is not late under the stop rule.
+The phase changes no framework script, framework contract test or registry.
+No graph.db exists. Source search covers the changed export keys and their callers.
+Build-graph checkpoint: no-report-warranted.
+
+MEASURE_AGENT_RESULT
+role: review-a
+status: complete
+track: site_prose_20261206
+phase: Phase 3b: Close the Review A findings
+commits: 062ce157fca48580b06db9224a814c3d5554990e
+tests_run: No suite rerun; verified Red exit 1 and Green exit 0 from the committed logs; independent read-only counter and fixture checks
+files_changed: measure/runs/site_prose_20261206/review-a-062ce15.json, measure/runs/site_prose_20261206/review-a-062ce15.log
+plan_updates: none
+known_failures: F2 failure-mode fallback; F3 label ownership and exclusion; F10 and F11 false trust notes; F12 export contract and timestamp changes
+handoff: Route F2, F3 and F10 to F12 to Green. Keep F9 deferred in task 3c.8. Run ID 10281; openai/gpt-6.2-sol#high.
+dispositions: none
+END_MEASURE_AGENT_RESULT

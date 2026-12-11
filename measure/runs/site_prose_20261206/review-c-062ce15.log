@@ -1,0 +1,39 @@
+Review C (UX and API) audit — site_prose_20261206 — Phase 3b: Close the Review A findings
+run_id 10282
+Route: opencode/hy4-flash-free#high
+Audited HEAD: 062ce157fca48580b06db9224a814c3d5554990e (git rev-parse HEAD confirms current)
+phase_base_sha = 45a6ec633fd3cd15dae4e6faefadfb35e4b2abd6
+role_base_sha = 062ce157fca48580b06db9224a814c3d5554990e (the audited head)
+Result artifact: measure/runs/site_prose_20261206/review-c-062ce15.json
+
+Provenance and applicability. HEAD equals the supplied audited head and role base and is current. Both bases resolve to commits. git status shows only .opencode/, harness/harness/ and harness/wt.txt untracked and untouched. test-strategy.md sections 11.1 and 11.4 mark Review C applicable to Phase 3b (narrow) and Phase 3c. The exact phase diff 45a6ec6..062ce15 changes the five main pages, the 26 model pages, the model template, both generated data files and the fixture.
+
+Verdict: PASS. Zero blocking findings and zero nonblocking findings.
+
+(1) Nav contract. A read-only python3 -I scan over all 31 published HTML pages (five main pages and 26 model pages) found 31/31 with exactly one nav.site-nav, one hero, one active link, the five labels Overview, Methodology, Results, Models, Tracks in order, and every nav href resolving on disk. Zero problems. No page links to real-work.html or review.html. The template in harness/generate-model-pages.py:30-38 holds the same five-link nav with one active Models link and the hero header at line 43. The four removed page/template files are absent on disk.
+
+(2) Generated pages and stale pages. Loading harness/generate-model-pages.py through importlib and rendering TEMPLATE.format for each of the 18 ids in benchmark.json produced output byte-for-byte equal to all 18 committed model pages; zero mismatches. The generator output set equals the reported 18-page set. The two changed strings are the hero line 'See History: Pi executor (not ranked) below' and removal of the 'No ranked table rows exist yet' lede; all 26 model pages carry the new line and neither old string remains under docs/ or harness/. The eight stale model pages have no href from any page or nav, and their ids are absent from benchmark.json, so the dynamic model-link code at docs/index.html:143,181 and docs/models/index.html:52,78 cannot reach them. tracks.json holds some of those ids as history rows that docs/tracks.html:84,115 renders as plain text.
+
+(3) Pipelines. grep for real-work.html and review.html in harness/model-guide/update.sh, harness/model-guide/preview.sh, harness/cron-daily.sh and harness/export-site-data.py found no match. update.sh COMMIT_REL (lines 256-259) commits only model-guide.json, real-work.json (a data file that stays) and docs/index.html. cron-daily.sh PUBLISH_PATHS (lines 99-106) names only data files and docs/index.html plus model pages whose id is in benchmark.json, with the guard at lines 361-371. No path set commits a page outside the Governed files.
+
+(4) Page wiring. A python3 -I walk of the regenerated data files confirmed every key read by the inline modules and site.js exists: benchmark.name, tagline, purpose, scoring.scored_checks, skills_delta.mean/median/n, generated_at, history.label/note/models, the per-model and per-history-row keys, domains.*.title/why and domain_trust.models/checks/rule.n_min, plus tracks and history in tracks.json. The five removed unrendered values (benchmark.arms, benchmark.scoring.note, benchmark.executor.note, tracks.json executor.note) are absent and read by no page; tracks.json executor keeps only name and series. Interpolated values without a fallback are non-empty (tagline, purpose, scored_checks 81, history.note, every domains.*.why). No page renders an empty element or 'undefined'/'null' because of the trim. The failure-mode block at docs/results.html:292-295 is ul/li again and renders from data.domain_trust; verified failures and gaps are lists, checks is a dict, n_min is 2 and non-safe cells exist. The board frozen note keeps its base class and text.
+
+(5) Guide note. docs/index.html:36 and harness/model-guide/pages/guide-section.html:4 both read 'For this kind of work, use this model, with evidence'. preview.sh:284 exports that template and insert_overview() at lines 408-443 reads it verbatim and replaces only the OVERVIEW-ROWS and OVERVIEW-STALE tokens. The old note text is absent from all of harness/. The pipeline would not replace the note with other text.
+
+(6) Tests. This role ran no product suite. Green's results are cited from green-c1824b5.log: prose-budget.test.ts exit 0 (24 passed), one-header.test.ts exit 0 (8 passed), update-pages.test.ts exit 0 (7 passed), PROJECT_CHECKS exit 0 (16 passed), PROJECT_LINT exit 0; counter baseline 5756, live 567, budget 575.
+
+Prior record. review-c-eb9c7c9 (older base) passed with one nonblocking Major finding about a dropped model-page footer back-link. No CONTEST item was routed to this run, so this is a fresh Review C on the Green HEAD, not a re-review. No implementation, test, plan or spec file was edited. Both artifacts are written under measure/runs/site_prose_20261206/ and are git-ignored by runs/; the orchestrator stages them.
+
+MEASURE_AGENT_RESULT
+run_id: 10282
+role: review-c
+status: complete
+track: site_prose_20261206
+phase: Phase 3b: Close the Review A findings
+commits: none (audit only; audited range 45a6ec6..062ce15, HEAD 062ce15)
+tests_run: none by this role (no product suite); Green logs cited: prose-budget.test.ts 24 passed, one-header.test.ts 8 passed, update-pages.test.ts 7 passed, PROJECT_CHECKS 16 passed, PROJECT_LINT exit 0
+files: measure/runs/site_prose_20261206/review-c-062ce15.json; measure/runs/site_prose_20261206/review-c-062ce15.log
+plan_updates: none
+known_failures: none in Review C scope; Green's deviation 1 (dormant failure-mode empty-state fallback removed) is a collector gap for Mid Red, not a wiring defect
+handoff: Verdict pass with zero blocking findings. Route opencode/hy4-flash-free#high (run_id 10282). Nav, generator parity, stale-page isolation, pipelines, data keys, failure-mode markup and guide-note agreement all pass. Audited HEAD 062ce15 is current. No product code, test, plan or spec edited. Orchestrator stages the two git-ignored artifacts.
+END_MEASURE_AGENT_RESULT

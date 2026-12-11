@@ -1,5 +1,73 @@
 # Tech debt
 
+## 2026-12-12 - site_prose Phase 3c audit notes (062ce15)
+
+- Track: `site_prose_20261206`. Phase 3b audit round at HEAD `062ce15`.
+- Review A route: `openai/gpt-6.2-sol#high`, run_id 10281. Result file:
+  `measure/runs/site_prose_20261206/review-a-062ce15.json`. Status: fail;
+  blocking F2, F3, F10, F11 and F12. These notes are the nonblocking findings.
+- F6 [Major] review-a: The fixture rule now describes the agreed tokenizer and
+  counted text. The test hardcodes the rule at
+  harness/site-tests/prose-budget.test.ts:95-146 and never reads FIXTURE.rule.
+  Rationale: FR-9 and AC-1 require the test to read that definition, so the
+  original wording mismatch is fixed but drift can recur.
+- F7 [Major] review-a: Static hero ledes now have coverage, but
+  harness/site-tests/prose-budget.test.ts:312-325 checks the fallback on every
+  model page without evaluating the render branch. Rationale: Six model pages
+  render it at HEAD. Twelve render empty ranked summaries. Eight reach the
+  model-not-found path before the summary assignment. The test does not cover
+  the ranked branch when it holds text.
+- F8 [Major] review-a: Muted literals and benchmark domain prose now have
+  coverage, but the collector skips interpolation at
+  harness/site-tests/prose-budget.test.ts:249-252. It misses the rendered track
+  ledes and Skills delta. The shared-note case at :419-438 also ignores file and
+  condition. Rationale: The tracks.json history note is counted, but a
+  same-length invalid replacement can pass the shape check.
+- F9 [Major] review-a: The kicker and footer caveat still sit outside the
+  deletion set R1–R6. Plan task 3c.8 and spec A3 explicitly defer both
+  decisions. Rationale: This audit does not need either decision to evaluate
+  Phase 3b.
+- F13 [Nit] review-a: Plan task 3b.3 says the five deleted values saved 19
+  counted words, but they saved 18 under the committed path list. The tracks
+  executor note was never in that list. Rationale: The independent count and
+  currentCount still agree.
+- Review B route: `opencode/deepseek-v4.1-flash#high`, run_id 10284. Result
+  file: `measure/runs/site_prose_20261206/review-b-062ce15.json`. Status: pass.
+- F1 [Minor] review-b: FR-2/A2 require the results.html failure-mode block to
+  return to the base text and base markup. The markup is restored (ul/li at
+  docs/results.html:293-295) and the live failure-mode lines are the base lines,
+  but the dormant empty-state text is gone: base db3e6ac had
+  `${modes.join("") || "<li>No failure modes.</li>"}` and HEAD has
+  `${modes.join("")}`. The block shows the failure modes, so K2 holds; the
+  removed string appears only when no mode exists, and plan 3b.3 discloses the
+  removal as a deviation with a possible Mid Red retry. A strict reading of A2
+  still misses the base text.
+- F2 [Minor] review-b: plan 3b.3 requires the index guide note to be rebuilt
+  through the model-guide pipeline. Green changed the note in
+  harness/model-guide/pages/guide-section.html:4 and in docs/index.html:36 by
+  hand and did not run the pipeline (Green log deviation). The two lines agree,
+  and preview.sh bases the index on the live docs/index.html (preview.sh:274),
+  so the next pipeline run keeps the new note; byte equality of a rebuilt
+  section is unverified here.
+- F3 [Nit] review-b: Phase 2 commit cbfbb9a changed
+  docs/assets/data/bugfix.json (generated_at only, no prose and no number), and
+  bugfix.json is outside the Governed files. Phase 3b and HEAD
+  45a6ec6..062ce15 keep the file unchanged, and the Green log records that the
+  export's write was restored. No value moved; record for scope honesty.
+- F4 [Nit] review-b: the eight hand-edited model pages hold ids that appear
+  nowhere in benchmark.json or its history, so each page throws "Model not
+  found: <id>" at runtime (docs/models/hy3.html:55, copied). The condition
+  exists at base db3e6ac (the pages exist, the ids are absent), so the track did
+  not introduce it; R9 is the owner decision to delete or keep them.
+- F5 [Nit] review-b: one historical reference to benchmark.arms.b survives in
+  /home/daniebo/Desktop/advantage-pr/measure/reports/paper1-data/trial-evidence.csv:42
+  as the provenance text of a count definition. It is a static report line and
+  not a reader of the live file; no code reads the removed values.
+- Review C route: `opencode/hy4-flash-free#high`, run_id 10282. Result file:
+  `measure/runs/site_prose_20261206/review-c-062ce15.json`. Status: pass.
+- Review C records no nonblocking finding and no test-strategy, live-contract,
+  prod-wiring or route-parity violation.
+
 ## 2026-12-12 - go_catalog closeout notes
 
 - Owner: `orchestrator`.

@@ -621,14 +621,70 @@ Notes from the record role:
   - Removed: the unrendered `benchmark.arms`, `scoring.note` and `executor.note` values and the `tracks.json` `executor.note` (19 counted words, no reader).
   - Deviation: the dormant empty-state string `<li>No failure modes.</li>` of the failure-mode block is removed, because the committed collector reads it as a 3-word `li` note. A Mid Red retry may fix the collector and restore it. The model-guide pipeline was not run; the guide note line was changed in the source and in `docs/index.html` by hand.
 
+## Phase 3d: Close the Review A round 2 findings
+
+Phase 3d starts after the Phase 3c audit round at `062ce15`. Review A round 2
+failed there with five blocking findings. Phase base: the parent of the Red
+commit.
+
+Orchestrator decisions 2026-12-12: F9 stays deferred in 3c.8; F6, F7, F8, F13
+and the nonblocking notes of Reviews B and C go to tech-debt; the gate heading
+for the Phase 3c review and acceptance roles after this round is
+`Phase 3d: Close the Review A round 2 findings` (the closed phase), as Phase 3b
+was.
+
+- [ ] 3d.1 Red round 3: Close F3 of Review A round 2 in
+  `harness/site-tests/prose-budget.test.ts` and its fixture. Owner role:
+  mid-red. This is ordinary failing Red. The new cases fail at the Red HEAD for
+  F2 and F12. The mid-red gate expects a failing exit. The Red role gate
+  evidence is part of this task; it has no separate task.
+  - The track-card label check reads the label in the card's own heading
+    element, not anywhere in the file. A renamed Bug fix card must fail.
+  - The collector excludes the whole failure-mode block, including its
+    empty-state template string. The restored base fallback
+    `<li>No failure modes.</li>` stays outside the note rule.
+  - One case checks that the failure-mode empty state exists in
+    `docs/results.html` (the base fallback text).
+  - One case checks that the export keeps the five keys
+    `benchmark.arms.a`, `benchmark.arms.b`, `benchmark.scoring.note`,
+    `benchmark.executor.note` and the `tracks.json` `executor.note`. The values
+    may be empty strings; the keys stay.
+  Red may edit fixture entries. Green edits only `currentCount` again.
+- [ ] 3d.2 Green: Close F2, F10, F11 and F12 of Review A round 2. Owner role:
+  jr-green.
+  - F2: restore the base empty-state `<li>No failure modes.</li>` in
+    `docs/results.html`.
+  - F10: rewrite the trust notes of `docs/methodology.html` (the lines about
+    verdicts and the verdict rule) and `docs/results.html`, so each note is
+    TRUE of its element. Verdicts cover domains A to H only. "Safe" needs
+    enough coverage; low coverage is a separate state. Use the base wording of
+    `db3e6ac` for the claim and add the element label.
+  - F11: the `docs/results.html` lede must not attribute domain trust to the
+    No Skills matrix. Domain trust is a separate matrix and uses both arms. Use
+    the base lede wording.
+  - F12: keep the five export keys `benchmark.arms.a`, `benchmark.arms.b`,
+    `benchmark.scoring.note`, `benchmark.executor.note` and the `tracks.json`
+    `executor.note` in the generator and in the data files, with empty-string
+    values. This is a prose trim of an unrendered value; the key set stays.
+    Update the export test expectations only if a test pins the old values.
+    Stop and report if a test file other than the fixture must change.
+  - `generated_at` changes are accepted. The daily export rewrites it every
+    day; the finding is nonblocking and needs no action.
+  - The budget is 575. `currentCount` equals the live count after the change.
+  - The Green log records its model family. It must differ from the Red family
+    of 3d.1 and not be deepseek if Red is not deepseek. Record both families.
+
 ## Phase 3c: Review and acceptance after the fix round
 
 Phase 3c starts after Green closes 3b.3. Its phase base is the commit that
-closes 3b.3. Every review and acceptance role reads the same HEAD. The Review A,
-Review B and Review C role gates run with
+closes 3b.3. Every review and acceptance role reads the same HEAD. For the
+Phase 3c audit round, the Review A, Review B and Review C role gates run with
 `--phase "Phase 3b: Close the Review A findings"`, the closed phase: the checker
 rejects any incomplete task in the selected phase, including the audit's own
-task. The phase-acceptance tasks run with the heading of their own closed
+task. After 3d.2 closes, the review and acceptance gates use the heading
+`Phase 3d: Close the Review A round 2 findings` (the closed phase), as Phase 3b
+was. The final acceptance remains 3c.7. The phase-acceptance tasks run with the
+heading of their own closed
 phase: 3c.6 with Phase 3b, 3c.6a with Phase 1, 3c.6b with Phase 2 and 3c.6c with
 Phase 3. The adversarial, UX browser, final acceptance and closeout gates
 follow their own task text. The Phase 3c tasks record the audits as evidence.
@@ -646,16 +702,22 @@ precedent.
   the routed findings of round 1. The role writes
   `measure/runs/site_prose_20261206/review-a-<short head>.json`. Owner role:
   review-a.
+  History: round 2 at 062ce15: fail, blocking F2 F3 F10 F11 F12, artifacts
+  review-a-062ce15.{json,log}; round 3 on the Phase 3d Green HEAD.
 - [ ] 3c.2 Review B. Check the removal set against spec FR-10 to FR-17. Check
   that the track deleted nothing outside the deletion set and that the keep
   list K1 to K5 holds. The role writes
   `measure/runs/site_prose_20261206/review-b-<short head>.json`. Owner role:
   review-b.
+  History: pass at 062ce15 (artifacts review-b-062ce15.{json,log}); reruns on
+  the Phase 3d Green HEAD because a remediation commit invalidates the audit.
 - [ ] 3c.3 Review C. Check the nav contract and the page wiring on every
   published page. Check that every nav target resolves on disk and that the
   pipelines no longer build, preview or commit a removed page. The role writes
   `measure/runs/site_prose_20261206/review-c-<short head>.json`. Owner role:
   review-c.
+  History: pass at 062ce15 (artifacts review-c-062ce15.{json,log}); reruns on
+  the Phase 3d Green HEAD because a remediation commit invalidates the audit.
 - [ ] 3c.4 Adversarial. Write cases that try to make the site look trimmed
   while it still carries prose. The cases cover prose in a data value, prose
   in a table cell, prose in a chart label and prose split over two elements.

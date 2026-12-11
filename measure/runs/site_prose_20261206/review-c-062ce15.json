@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "status": "pass",
+  "summary": "Review C Phase 3b/3c contract passes with zero blocking findings. All 31 published pages (five main pages and 26 model pages) hold one nav.site-nav, one hero, one active nav link, the five labels in order, and disk-resolving nav targets; no page links to a removed page. The 18 generated model pages are byte-for-byte identical to the output of harness/generate-model-pages.py at this commit, and the eight stale model pages have no link from any page or nav. The three pipelines and the export hold no removed-page reference and their commit path sets name only data files, docs/index.html and benchmark-id model pages. Every data key read by the inline modules and site.js exists in the regenerated data files; the five removed unrendered values (benchmark.arms, benchmark.scoring.note, benchmark.executor.note, tracks.json executor.note) are absent and unread, so no page renders an empty element or 'undefined'/'null'. The failure-mode block of docs/results.html is ul/li again and renders from data.domain_trust. The guide note in docs/index.html equals the note in harness/model-guide/pages/guide-section.html, and the pipeline copies that source verbatim.",
+  "blocking_findings": [],
+  "nonblocking_findings": [],
+  "evidence": [
+    "Provenance: git rev-parse HEAD = 062ce157fca48580b06db9224a814c3d5554990e, which equals the supplied audited_head_sha and the role_base_sha; phase_base_sha 45a6ec633fd3cd15dae4e6faefadfb35e4b2abd6 resolves to a commit; HEAD is current; git status --short shows only .opencode/, harness/harness/ and harness/wt.txt as untracked and untouched.",
+    "contract_applicability: applicable. test-strategy.md section 11.1 marks Review C applicable to Phase 3b (narrow) and Phase 3c, and section 11.4 names the nav, target-resolution and pipeline checks. The exact phase diff 45a6ec6..062ce15 changes docs/index.html, docs/methodology.html, docs/results.html, docs/tracks.html, docs/models/index.html, the 26 model pages, the model template, both generated data files and the fixture.",
+    "Nav check: read-only python3 -I scan over all 31 published HTML files found 31/31 with (nav=1, hero=1, active=1, five nav labels); zero problems. Labels are Overview, Methodology, Results, Models, Tracks in order. The brand anchor sits outside .nav-links, matching the base structure. Every nav href resolves on disk; no nav href names real-work.html or review.html.",
+    "Template nav: harness/generate-model-pages.py:30-38 holds nav.site-nav with the same five labels and one active Models link; the header at line 43 is class hero hero-model wrap.",
+    "Generator parity: loading harness/generate-model-pages.py via importlib and calling TEMPLATE.format for each of the 18 ids in benchmark.json (12 models plus history-only) produced output byte-for-byte equal to all 18 committed docs/models/<id>.html files; zero mismatches. The generator output set equals the reported 18-page set. The two strings Green changed are the hero line 'See History: Pi executor (not ranked) below' (line 128) and the removal of the 'No ranked table rows exist yet' lede; all 26 model pages carry the new line and neither old string remains anywhere under docs/ or harness/.",
+    "Stale pages: the eight hand-edited model pages (deepseek-v4-flash, deepseek-v4-flash-vision-exp, mimo-v2.5-pro, minimax-m2.5, minimax-m2.7, minimax-m3, omen-alpha, qwen3.6-plus) have no href from any published page and none appears in any nav. Their ids are absent from benchmark.json, so the dynamic model links at docs/index.html:143,181 and docs/models/index.html:52,78 cannot reach them; tracks.json holds some of these ids as history rows that docs/tracks.html:84,115 renders as plain text, not links.",
+    "Removed pages: docs/real-work.html, docs/review.html, harness/model-guide/pages/real-work.html and harness/model-guide/pages/review.html are all ABSENT on disk.",
+    "Pipelines: grep for real-work.html and review.html in harness/model-guide/update.sh, harness/model-guide/preview.sh, harness/cron-daily.sh and harness/export-site-data.py found no match. update.sh COMMIT_REL (lines 256-259) commits only docs/assets/data/model-guide.json, docs/assets/data/real-work.json (a data file that stays) and docs/index.html; cron-daily.sh PUBLISH_PATHS (lines 99-106) names only data files and docs/index.html plus model pages whose id is in benchmark.json (guard at lines 361-371). No path set commits a page outside the Governed files.",
+    "Data keys: a python3 -I walk of docs/assets/data/benchmark.json and tracks.json confirmed every key read by the inline modules and site.js exists: benchmark.name, tagline, purpose, scoring.scored_checks, skills_delta.{mean,median,n}, generated_at, history.{label,note,models}, models[] (id, name, provider_model, summary, score.{total,adherence}, passes.{passed,total}, repeats, go.monthly_pct, usage.{input,output}, thinking, no_skills.score.total, skills.score.total, domains, trust, wall_seconds), history.models[] (id, name, provider_model, executor, no_skills.score.total), domains.*.{title,why}, domain_trust.{models,checks,rule.n_min}, and tracks.{tracks,history}. The one apparent miss (history.models.0.score.total) was a wrong probe path: history rows nest scores under no_skills/skills, and those exist (no_skills.score.total 89.3).",
+    "Removed values: benchmark.arms, benchmark.scoring.note, benchmark.executor.note and tracks.json executor.note are all absent; tracks.json executor keeps only {name,series}. No page or site.js reads any removed key (docs HTML grep: no '.arms'; the only 'scoring' hit is b.scoring.scored_checks at docs/index.html:124; 'executor' hits are per-row provenance with a '—' fallback). Values that interpolate without a fallback are non-empty: tagline 'Lending Desk Bench scores models', purpose 'for real implementation work', scored_checks 81, history.note 'History: Pi executor (not ranked) shows unranked results', and why present for every domain. No page renders an empty element or 'undefined'/'null' because of the trim.",
+    "Failure-mode block: docs/results.html:292-295 renders the block as <ul class=\"muted\">${modes.join(\"\")}</ul> with each mode built as an <li> at line 289, from data.domain_trust. Verified cell.failures and cell.gaps are lists, checks is a dict, rule.n_min is 2, and non-safe cells exist, so the ul renders li rows from data. The board frozen note is p.section-lede.board-frozen at docs/index.html:80 and docs/results.html:66 with unchanged text.",
+    "Guide note: docs/index.html:36 and harness/model-guide/pages/guide-section.html:4 both read 'For this kind of work, use this model, with evidence'. preview.sh:284 exports the guide-section.html template, and insert_overview() at lines 408-443 reads that file verbatim and replaces only the OVERVIEW-ROWS and OVERVIEW-STALE tokens; it holds no note text of its own. The old note 'Guide table shows picks and evidence' is absent from all of harness/.",
+    "Gate logs (cited, not re-run): green-c1824b5.log records prose-budget.test.ts exit 0 (Tests 24 passed), one-header.test.ts exit 0 (8 passed), update-pages.test.ts exit 0 (7 passed), PROJECT_CHECKS exit 0 (16 passed) and PROJECT_LINT exit 0; counter baseline 5756, live 567, budget 575.",
+    "Prior-record context: review-c-eb9c7c9.json (older base eb9c7c9) passed with one nonblocking Major finding F1 about a dropped model-page footer back-link. No CONTEST item was routed to this run. The earlier pass and the byte-for-byte generator parity on this HEAD leave no new Review C finding."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git status --short; git rev-parse --verify <sha>^{commit} for both bases",
+    "git log --oneline 45a6ec6..062ce15; git diff --name-status 45a6ec6..062ce15",
+    "python3 -I read-only nav/hero/active/label/href scan over docs/**/*.html (31 pages)",
+    "python3 -I importlib load of harness/generate-model-pages.py and TEMPLATE.format parity check over 18 model pages",
+    "grep -rInE over docs/**/*.html for stale model ids and href links to them",
+    "grep for the two changed generator strings across docs/ and harness/",
+    "grep -nE 'real-work.html|review.html' in the three pipelines and the export; grep of COMMIT_REL and PUBLISH_PATHS path sets",
+    "python3 -I key-existence and removed-key-absence check over benchmark.json and tracks.json",
+    "grep of inline modules of the five main pages and docs/assets/js/site.js for data key reads",
+    "grep of docs/index.html and harness/model-guide/pages/guide-section.html for the guide note; grep of preview.sh insert_overview()",
+    "read of measure/runs/site_prose_20261206/green-c1824b5.log and review-c-eb9c7c9.{json,log}",
+    "test -e for the four removed page/template files"
+  ],
+  "changed_files": [
+    "measure/runs/site_prose_20261206/review-c-062ce15.json",
+    "measure/runs/site_prose_20261206/review-c-062ce15.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "opencode/hy4-flash-free#high",
+  "ratings": [
+    {"axis": "correctness", "score": 5, "evidence": "Read-only scan shows 31/31 pages with one nav, one hero, one active link, five labels and resolving targets; all 18 generated model pages match harness/generate-model-pages.py output byte-for-byte."},
+    {"axis": "test_meaning", "score": 4, "evidence": "green-c1824b5.log records prose-budget.test.ts 24 passed, one-header.test.ts 8 passed and update-pages.test.ts 7 passed, but Green noted a collector gap for the dormant failure-mode fallback."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "git diff --name-status 45a6ec6..062ce15 touches only governed pages, generators, data files, the fixture and measure/ records."},
+    {"axis": "evidence_quality", "score": 5, "evidence": "Every claim rests on a command result or file:line, for example docs/results.html:292-295 for the ul/li block and preview.sh:408-443 for guide-note sourcing."}
+  ],
+  "phase_base_sha": "45a6ec633fd3cd15dae4e6faefadfb35e4b2abd6",
+  "role_base_sha": "062ce157fca48580b06db9224a814c3d5554990e",
+  "audited_head_sha": "062ce157fca48580b06db9224a814c3d5554990e",
+  "head_current": true,
+  "contract_applicability": "applicable",
+  "ux_applicability": "applicable",
+  "webbridge_status": "not_run",
+  "webbridge_evidence": {
+    "screenshots": [],
+    "accessibility_snapshots": [],
+    "interactions": []
+  },
+  "track": "site_prose_20261206",
+  "phase": "Phase 3b: Close the Review A findings",
+  "role": "review-c"
+}
