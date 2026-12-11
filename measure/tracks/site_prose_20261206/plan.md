@@ -692,7 +692,7 @@ Notes from the record role:
   - The mid-red role gate exits 0 (`PASS: mid-red gate passed`), with
     `--phase "Phase 3d: Close the Review A round 2 findings"` and
     `--baseline f9aeefb`.
-- [~] 3d.2 Green: Close F2, F10, F11 and F12 of Review A round 2. Owner role:
+- [x] 3d.2 `67b1b7a` Green: Close F2, F10, F11 and F12 of Review A round 2. Owner role:
   jr-green.
   - F2: restore the base empty-state `<li>No failure modes.</li>` in
     `docs/results.html`.
@@ -715,6 +715,14 @@ Notes from the record role:
   - The budget is 575. `currentCount` equals the live count after the change.
   - The Green log records its model family. It must differ from the Red family
     of 3d.1 and not be deepseek if Red is not deepseek. Record both families.
+  Evidence (Green round 3, implementation commit `67b1b7a`, family claude, route
+  claude-agent/sonnet#high, run_id 10291; Red round 3 family deepseek):
+  - Heavy-run exits (`TMPDIR=/tmp/pg-green`, one file at a time): `prose-budget.test.ts` exit 0 (`Tests  28 passed (28)`), `one-header.test.ts` exit 0 (`Tests  8 passed (8)`), `update-pages.test.ts` exit 0 (`Tests  7 passed (7)`), `PROJECT_CHECKS` exit 0 (`Tests  16 passed (16)`), `PROJECT_LINT` exit 0. Log: `measure/runs/site_prose_20261206/green-5adcc01.log`.
+  - Counter: baseline 5756; live count 574; budget 575. The fixture `currentCount` is 574 (was 567); no other fixture field changed.
+  - F2: `docs/results.html` holds the base fallback `<li>No failure modes.</li>` again.
+  - F10, F11: `docs/methodology.html` and `docs/results.html` notes rewritten with labels (domain trust notes name domains A-H; verdict rule line states that safe needs enough coverage; the hero lede names Score & economics and Domain heatmap). Old and new text are in the Green log.
+  - F12: `harness/export-site-data.py` keeps the five keys with empty-string values; `docs/assets/data/benchmark.json` and `docs/assets/data/tracks.json` regenerated (only the five keys and `generated_at` changed); `docs/assets/data/bugfix.json` restored.
+  - Not done: "low coverage is unproven" is not in the page text (1 word of budget headroom). The jr-green role gate is the orchestrator's.
 
 ## Phase 3c: Review and acceptance after the fix round
 
