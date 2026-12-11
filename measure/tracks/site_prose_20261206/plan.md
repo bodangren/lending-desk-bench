@@ -654,7 +654,7 @@ Notes from the record role:
   failure comes from the collector and not from the budget. Task 3d.1 must
   exclude the whole failure-mode block from the collector.
 
-- [ ] 3d.1 Red round 3: Close F3 of Review A round 2 in
+- [x] 3d.1 `2f7fc69` Red round 3: Close F3 of Review A round 2 in
   `harness/site-tests/prose-budget.test.ts` and its fixture. Owner role:
   mid-red. This is ordinary failing Red. The new cases fail at the Red HEAD for
   F2 and F12. The mid-red gate expects a failing exit. The Red role gate
@@ -671,7 +671,28 @@ Notes from the record role:
     `benchmark.executor.note` and the `tracks.json` `executor.note`. The values
     may be empty strings; the keys stay.
   Red may edit fixture entries. Green edits only `currentCount` again.
-- [ ] 3d.2 Green: Close F2, F10, F11 and F12 of Review A round 2. Owner role:
+  Evidence (Red round 3, phase base `f9aeefb`; Red commit `2f7fc69`; family
+  deepseek, route opencode/deepseek-v4.1-flash#high, run_id 10287):
+  - `TMPDIR=/tmp/pg-green heavy-run.sh -c "cd harness && set -o pipefail && BENCH_META=1 npx vitest run site-tests/prose-budget.test.ts --maxWorkers=1"` exits 1.
+    Log: `measure/runs/site_prose_20261206/red-f9aeefb.log`.
+    Labeled summary: `Test Files  1 failed (1)`, `Tests  2 failed | 26 passed (28)`.
+    Failing cases: `failure-mode block (FR-2, A2) > keeps the base empty state
+    inside the results failure-mode block` (F2); `export contract (FR-4, FR-5,
+    FR-9, test strategy 7.1) > keeps the five export keys with string values`
+    (F12).
+  - The 24 Red round 2 cases stay green. The new card case and the new collector
+    case pass and prove their bite: a neutralized collector exclusion fails the
+    collector case (`Tests  1 failed | 27 skipped`), and the fixed
+    `cardLabelExample` snippet plus the in-memory rename of the real tracks card
+    fail the card check.
+  - Fixture: `currentCount` stays 567, because no counted file changed. The four
+    track-card elements gain `cardKey`; the worked example gains the inline
+    failure-mode statement with `<li>No failure modes.</li>`; `cardLabelExample`
+    holds the renamed card.
+  - The mid-red role gate exits 0 (`PASS: mid-red gate passed`), with
+    `--phase "Phase 3d: Close the Review A round 2 findings"` and
+    `--baseline f9aeefb`.
+- [~] 3d.2 Green: Close F2, F10, F11 and F12 of Review A round 2. Owner role:
   jr-green.
   - F2: restore the base empty-state `<li>No failure modes.</li>` in
     `docs/results.html`.
