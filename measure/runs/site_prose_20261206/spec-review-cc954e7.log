@@ -1,0 +1,209 @@
+# Spec review — site_prose_20261206 — Phase 3b
+
+Date: 2026-12-12
+Reviewer: spec-review subagent, opencode/deepseek-v4.1-flash
+Track: site_prose_20261206
+Phase: Phase 3b: Close the Review A findings
+Audited HEAD: cc954e7aaba69ebdcd38d749cde0eb950da11174
+Role base and phase base: cc954e7aaba69ebdcd38d749cde0eb950da11174
+HEAD check: `git rev-parse HEAD` equals the audited head. The review ran on the current tree.
+Result file: measure/runs/site_prose_20261206/spec-review-cc954e7.json
+
+## What this track proposes
+
+The track cuts the long explanatory prose on the published site under docs/ to
+bullet notes of 4 to 10 words. Each note names an element that its own page
+shows; the note may name a specific element or a kind the page holds. The
+counted prose must fall to one tenth of the count at the base commit, and the
+track removes six extraneous elements: two pages, a card, two sections and two
+model-page graphs. The nav and the three pipelines move to five links, and the
+board note, the trust matrix and the score tables stay. Amendment A1 to A3
+widens the note kinds, exempts the board frozen note and the trust failure
+modes, and holds the two deleted index lines for Daniel as R7 and R8.
+
+## How the current system works, per this spec
+
+The published pages under docs/ are static HTML written by
+harness/export-site-data.py, harness/generate-model-pages.py and the model-guide
+templates. The pages load benchmark.json with fetch and render the scores, the
+charts, the domain trust matrix and the failure modes in page scripts. The
+prose-budget test reads the fixture prose-budget.json and counts the static
+text plus the prose data values; a note case reads the pages and checks the
+notes. After Phase 2 the nav carries five links, and the Real work and Review
+pages and their templates are gone. The board frozen note and the failure-mode
+block are keep-list items of K1 and K2.
+
+## Per-FR paraphrase
+
+- FR-1: the counted prose of every published page is at most one tenth of the
+  base count. The fixture holds the base and current counts, and the spec holds
+  no count.
+- FR-2: every explanation that stays is a note of 4 to 10 words that names an
+  element of its own page. A1 adds the kinds card, section, tile and row of a
+  table. A2 exempts the board frozen note and the trust failure modes. The hero
+  lede is a 4-to-10-word line and names an element of its page.
+- FR-3: the nav labels, headings, table headers, legend labels, chart labels,
+  axis labels, button labels and plain values keep their text.
+- FR-4: the trim changes text only. It changes no script logic, stylesheet,
+  chart or plain value. FR-15 and FR-16 are the named exceptions. It adds no
+  new page, section, card, table or graph.
+- FR-5: the generator source changes first, and the generator runs after it. A
+  published page holds no hand-edited text.
+- FR-6: the must-keep list holds the five nav labels, the index lede element,
+  the domain trust section, the results wiring, the site.js exports, the frozen
+  note text and the model page hero header.
+- FR-7: the trim adds no claim, number, name, date or status. A note names an
+  element the page already shows.
+- FR-8: each generator change and its pages go into one commit, and the pages
+  match the generator output.
+- FR-9: the fixture holds one definition of counted prose, the base and current
+  counts, and the data path list. The test and the implementation read that one
+  rule. A missing data path counts as absent.
+- FR-10 and FR-11: delete the Real work and Review pages and their templates.
+- FR-12: remove the "Who this is for" card and the audiences block.
+- FR-13: remove the "Sources behind the harness" section and its two
+  subsections.
+- FR-14: remove the "Limits" section.
+- FR-15: remove the radar and bar canvases from the model page template and
+  regenerate the pages.
+- FR-16: the nav carries five links, the model page template carries the same
+  five links, the three pipelines stop building the removed pages, and the
+  tests move to the five-link contract.
+- FR-17: keep the board note, the trust matrix and failure modes, the model
+  guide table, the tracks page and the model page set.
+- AC-1 to AC-11 restate the FRs as acceptance checks. AC-2 names the note rule,
+  AC-3 the hero lede, and AC-9 the keep list.
+
+## Does the amendment change the meaning a later reviewer checks?
+
+- A1 changes the note kind list from three kinds to seven kinds. FR-2 and AC-2
+  now allow a card, a section, a tile and a row of a table. The change does not
+  reach the Definitions entry or test-strategy sections 8.5 and 11.2, so those
+  texts keep the three-kind rule. A later reviewer checks the note rule against
+  a different list than the Red test does.
+- A2 moves the board frozen note and the trust failure modes out of the note
+  rule and restores the base markup of the failure modes. The text of FR-4
+  still says the trim changes no script logic, and the restoration is a change
+  in the inline module of docs/results.html.
+- A3 holds the deleted kicker and footer caveat for Daniel as R7 and R8. It
+  names plan task 3b.10; the plan puts the deletion gate in 3b.11.
+
+## Zoom-out check
+
+1. Root problem, not symptom: the track trims the site prose and removes the
+   extraneous elements, which is the owner's request. A1 answers F1 by adding
+   kinds, not by requiring each note to describe an element the page shows.
+   The kind branch keeps a note about a missing grading table alive.
+2. No speculative feature: the fix round adds no page, section or chart.
+3. No premature optimization: none.
+4. Reuse: the fix reuses harness/site-tests/prose-budget.test.ts and
+   harness/site-tests/fixtures/prose-budget.json. It adds no test file.
+5. Correct place: the spec keeps the prose rule in FR-2 and FR-9, the tests in
+   the Red files, and the prose in the generators and the pages.
+6. Requirement level: the spec stays at the requirement level. The plan 3b.2
+   is detailed at the test level, which is correct for a plan task.
+
+Result: the track still describes one product change with a verifiable end
+state. The fix round has two workstreams of that same change: the test contract
+in 3b.2 and the published prose in 3b.3. It does not aim at two products. R7
+and R8 are one deferred owner decision, not a second aim.
+
+## Zero-decision check
+
+1. Kind name or specific element name: open. FR-2:107-108 names both branches
+   and gives no syntax. The Red test and the Green page must both decide.
+   The rule that settles it: FR-2 names the test for a qualified kind phrase.
+2. The note kind list: open. FR-2 holds seven kinds; test-strategy 8.5 and
+   11.2 hold three. The rule that settles it: the strategy follows the amended
+   FR-2, or FR-2 returns to the three kinds.
+3. Note markup: open. "Bullet note" says a bullet. No page holds a list item;
+   the notes are p.section-lede and p.muted. The rule that settles it: the
+   Definitions name list item or paragraph.
+4. Counted text set: open. The fixture rule names six element kinds; the test
+   counts every text node. The page title text is inside one set and outside
+   the other. The rule that settles it: FR-9 names the set, and the test reads
+   it from the fixture.
+5. Final current count: open. Red 3b.2 writes the current count, Green 3b.3
+   changes the prose, and no task updates the fixture after 3b.3. The rule
+   that settles it: the plan names the task and the HEAD for the final count.
+6. Hero lede element name: open. FR-2 requires the name; AC-3, test-strategy
+   8.3 and plan 3b.2 name only the word count. The rule that settles it: the
+   test checks the name, or FR-2 exempts the lede.
+7. Base-markup restoration and FR-4: open. A2 wants the base markup; FR-4
+   forbids a script-logic change. The rule that settles it: A2 extends FR-4,
+   or states that the tag restoration is not script logic.
+8. Exclusion of the two keep-list blocks: settled enough. FR-2 names the board
+   frozen note and the trust failure modes, and test-strategy 8.3 names the
+   ids board-frozen-note and trust-failures. The fixture note list can omit
+   both. No finding.
+9. Note list completeness: the fixture note list is the only source, so an
+   unlisted prose line escapes the shape rule. Plan 3b.2 names the known muted
+   lines and the domain prose, so the current gaps are covered. No finding.
+10. File location: settled. The Red files are named; the Green files are the
+    governed pages and generators.
+
+## Contradictions between the amended spec, the strategy and the plan
+
+- FR-2 and A1 hold seven kinds; test-strategy 8.5, 11.2 and 4.3 hold three.
+  The Red round 2 must meet 8.5 and 8.6, and Review A round 2 reads 11.2.
+- A1 says the Definitions hold the same wording. spec.md:78-79 does not.
+- A2 restores the base markup of the failure modes. FR-4 says the trim
+  changes no script logic, and A2 says FR-4 holds. The markup lives in the
+  inline module of docs/results.html.
+- Plan 3b.2 closes F4 at the Red HEAD; Green 3b.3 changes the prose and no
+  task updates the current count after it.
+- The strategy covers Phase 3 as tasks 3.1 to 3.7; the plan adds Phase 3b
+  tasks 3b.1 to 3b.11, and the strategy's review table has no Phase 3b row.
+- A3 names task 3b.10 for R7 and R8; the plan puts the gate in 3b.11.
+- The Phase 3b risk note says Review A round 2 must rule on the failure-mode
+  reading; A2 already settles it.
+
+## Findings
+
+- F1 [Blocker] spec.md FR-2 (A1): the kind branch and the specific-name branch
+  are not distinguishable, so the seven methodology table notes pass and F1
+  survives. The Green role cannot tell which notes leave the page.
+- F2 [Blocker] test-strategy 8.5/11.2 vs FR-2: three kinds against seven
+  kinds. The Red round 2 and Review A round 2 must satisfy both.
+- F3 [Major] plan 3b.2 / FR-9: the current count is stale after Green 3b.3.
+- F4 [Major] plan 3b.3 / FR-4 (A2): the base-markup restoration edits a
+  script that FR-4 holds fixed.
+- F5 [Major] Definitions / A1: "bullet note" is undefined for the published
+  markup, and A1's claim about the Definitions is false.
+- F6 [Major] plan 3b.2 / FR-9: the counted text set is undecided, so the
+  baseline, the current count and the budget are not reproducible.
+- F7 [Major] FR-2 / AC-3 / plan 3b.2: the hero-lede element-name rule has no
+  test.
+- F8 [Major] test-strategy 1.1/6.3/11.1 vs plan Phase 3b: the strategy does
+  not cover the fix round or its artifacts.
+- F9 [Nit] spec.md A3: the task number is 3b.10, and the plan says 3b.11.
+- F10 [Nit] plan Phase 3b risk note: it reopens the failure-mode reading that
+  A2 closes.
+
+## Track registry note (not a finding)
+
+measure/tracks.md:7-8 lists the track under Tracks in progress, :16 states
+Phase 3b, and :37-39 lists the same track under Shelved Tracks with "waits, not
+done (PM 2026-12-07)". The shelved line is stale. Plan task 3b.1 is [~]. The
+orchestrator should remove the stale shelved line.
+
+## Verdict
+
+FAIL. Two blocking findings. The fix round cannot start from the documents
+alone: FR-2 leaves the note rule's meaning open, and the strategy and the spec
+name different kind lists. The author must amend FR-2, the Definitions and
+test-strategy sections 4.3, 8.5, 11.2 and 11.1 before the Red round 2 starts.
+The nonblocking findings F3 to F10 can follow in the same amendment pass.
+
+MEASURE_AGENT_RESULT
+role: spec-review
+status: complete
+track: site_prose_20261206
+phase: Phase 3b: Close the Review A findings
+commits: none
+tests_run: none (read-only spec review; no code or test changed)
+files_changed: measure/runs/site_prose_20261206/spec-review-cc954e7.json, measure/runs/site_prose_20261206/spec-review-cc954e7.log
+plan_updates: none (report-only role; the orchestrator writes the task 3b.1 evidence line)
+known_failures: 2 blocking findings (F1, F2) and 8 nonblocking findings (F3 to F10)
+handoff: The fix round is blocked by F1 and F2. F1: FR-2 must say whether a qualified kind phrase is a kind name or must match an element name, because "Grading table shows weights" at docs/methodology.html:55 passes under the kind branch while the page holds only the probe map table. F2: test-strategy 8.5, 11.2 and 4.3 still name one legend, table or graph, while amended FR-2 names seven kinds; the strategy must follow FR-2 or FR-2 must return to three. The author should also close F3 to F10 in the same pass. The registry has a stale Shelved Tracks line for this active track at measure/tracks.md:37-39. The orchestrator sends the kept findings to the user.
+END_MEASURE_AGENT_RESULT

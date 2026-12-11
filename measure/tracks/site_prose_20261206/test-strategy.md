@@ -13,11 +13,12 @@ the published prose. The gates therefore name only the files this track owns.
 
 ### 1.1 Scope of the strategy
 
-The strategy covers three phases:
+The strategy covers four phases:
 
 - Phase 1 writes the Red tests (plan tasks 1.1 to 1.7).
 - Phase 2 trims the prose and deletes the removal set (plan tasks 2.1 to 2.11).
 - Phase 3 reviews, accepts and closes the track (plan tasks 3.1 to 3.7).
+- Phase 3b closes the Review A round 1 findings (plan tasks 3b.1 to 3b.11).
 
 The files this track owns, and the only files the gates name:
 
@@ -270,7 +271,8 @@ the log path:
 
 - the prose count of the published pages is above the budget of FR-1,
 - a bullet note of the published pages has more than ten words,
-- a bullet note names no legend, table or graph of its page,
+- a bullet note holds no visible label of an element of its page: a legend,
+  table, graph, card, section, tile or table row,
 - a hero lede of the published pages is not one short line,
 - `docs/real-work.html` and `docs/review.html` still exist,
 - the page templates of the two removed pages still exist,
@@ -292,10 +294,10 @@ the log path:
 ### 4.5 Fixtures and mocks of Phase 1
 
 - The fixture `harness/site-tests/fixtures/prose-budget.json` holds the one
-  rule for counted prose, the baseline count from the base commit, the current
-  count, the list of the data paths that render as text, the list of the hero
-  ledes, and the list of the harness files that must no longer name a removed
-  page.
+  rule for counted prose, `baselineCount` from the base commit, `currentCount`,
+  the list of the data paths that render as text, the list of the hero ledes,
+  the per-page element list with the visible labels of FR-2, and the list of
+  the harness files that must no longer name a removed page.
 - The Red role derives the path list from the generators and the page scripts.
   It records the derivation in the fixture.
 - The Red test reads the real `docs/` tree. It writes nothing.
@@ -331,6 +333,14 @@ TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.s
 
 Plan task 2.10 states the rule: Green edits no test file. A committed Red test
 that contradicts the spec stops Green and returns a blocked result.
+
+The fixture is the one exception. The fixture holds `baselineCount`, the rule
+text and `currentCount`. Red writes the fixture at its HEAD. Green may edit
+only the `currentCount` field of the fixture, in the same commit as the last
+page change. Green edits no other field. The budget case computes the live
+count, asserts that `currentCount` equals the live count, and then compares the
+live count with the budget. The same rule covers the Green round of Phase 3b
+(task 3b.3).
 
 ### 5.2 The Green gate for Phase 2
 
@@ -379,7 +389,7 @@ proof has two parts.
 | A12 | The plan holds no `[b]` task. A task that must wait becomes `[b]` with `deferred:<owner>` on its line. | A plan that reads as complete while it holds a `[b]` task fails the closeout gate. |
 | A13 | The diff holds no path under `runs/` and no new ignored artifact. | A changed run record or score file fails the gate. |
 
-## 6. Phase 3 — review, acceptance and closeout (plan tasks 3.1 to 3.7)
+## 6. Phase 3 — review, acceptance and closeout (plan tasks 3.1 to 3.7 and 3b.4 to 3b.11)
 
 **Risk class: high.** The phase accepts the published result. The artifact
 cases read bytes on disk. Only the browser role proves that a reader sees a
@@ -407,6 +417,11 @@ adversarial role runs `PROJECT_TESTS` of section 3.5 and it must exit 0.
 - `PROJECT_LINT`, `PROJECT_CHECKS` and `PROJECT_TESTS` all exit 0.
 - The review JSON files of plan tasks 3.1 to 3.7 exist under
   `measure/runs/site_prose_20261206/`.
+- The review JSON files of Phase 3b exist under
+  `measure/runs/site_prose_20261206/` by short head: the spec review of 3b.1,
+  Review A of 3b.4, Review B of 3b.5, Review C of 3b.6, the adversarial result
+  of 3b.7, the browser review of 3b.8, the phase acceptance of 3b.9 and the
+  final acceptance of 3b.10.
 - The plan holds no open task.
 - The registry row of `measure/tracks.md` names the closed track.
 
@@ -525,10 +540,11 @@ text still meets the ratio.
 The budget case compares two labeled integers. It never greps a digit. Its
 message names the baseline count, the current count and the budget.
 
-The counter reads the static text of the page plus the prose values at the
-data paths of the fixture. It excludes the non-prose elements of FR-3. It
-strips the script and the style blocks, because a reader never sees them. A
-data path that no longer exists counts as absent.
+The counter reads every text node of the page after the script and the style
+blocks are removed, plus the prose values at the data paths of the fixture. The
+page title text is inside the set. It excludes the non-prose elements of FR-3.
+Under this rule the baseline is 5734 words, and the budget is 573 words, the
+floor of one tenth. A data path that no longer exists counts as absent.
 
 ### 8.3 The must-keep case list
 
@@ -544,7 +560,7 @@ must-keep task, so the Red role records the task mapping in plan task 1.7.
 | the probe map table | `docs/methodology.html` holds a probe map table with a check id such as `P.action-race` |
 | the five-link nav | every published page holds one `<nav class="site-nav">`, the labels Overview, Methodology, Results, Models and Tracks in order, one `class="active"` link, and every nav target that resolves on disk |
 | the model page nav | the template in `harness/generate-model-pages.py` holds the same five labels and `<header class="hero hero-model wrap">` |
-| the hero lede | `docs/index.html` holds `<p class="lede" id="hero-lede">`, and its rendered text is one line of 4 to 10 words |
+| the hero lede | `docs/index.html` holds `<p class="lede" id="hero-lede">`, and its rendered text is one line of 4 to 10 words that holds the visible label of an element of the page |
 | the model guide table | `docs/index.html` holds `id="model-guide"` and `id="model-guide-title"`, and its Evidence column holds text with no link to a removed page |
 | the keep list | `docs/results.html` holds `id="trust-table"`, `id="trust-failures"`, `id="chart-domains"`, `id="heatmap"` and `id="full-table"`; `docs/tracks.html` holds its four track rows; the set of model pages does not change |
 
@@ -570,18 +586,23 @@ The pipeline case targets the page names. The data files `real-work.json` and
 
 ### 8.5 The prose shape cases
 
-Every explanation that stays is a bullet note of 4 to 10 words that names one
-legend, table or graph. The case reads the note list of the fixture and the
-element names of each page. A note that names no element of its own page
-fails. A hero lede is one short line of 4 to 10 words.
+Every explanation that stays is a bullet note of 4 to 10 words in the note
+markup. The note holds the visible label of one element that its own page
+shows. The element is a legend, a table, a graph, a card, a section, a tile or
+a table row. The visible label is the heading, the caption, the legend title or
+the card title of the element. The case reads the note list and the per-page
+element list of the fixture. A note that holds no element label of its own page
+fails. A kind word alone fails, and so does a qualifier that no element of the
+page holds. A hero lede is one short line of 4 to 10 words that holds an element
+label of its page.
 
 ### 8.6 The falsification conditions
 
 | Test group | Falsification condition |
 |---|---|
-| the budget case | the worked example of the fixture no longer matches the counter |
-| the bullet note cases | a note of 3 words or of 11 words passes, or a note that names no element passes |
-| the hero lede case | a lede of two sentences passes |
+| the budget case | the worked example of the fixture no longer matches the counter, or `currentCount` differs from the live count |
+| the bullet note cases | a note of 3 words or of 11 words passes, a note that holds no element label passes, or a kind word alone passes |
+| the hero lede case | a lede of two sentences passes, or a lede that holds no element label passes |
 | the five-link nav case | a page with six labels, with a wrong order, or with a dead target passes |
 | the board frozen note case | a changed note text passes |
 | the domain trust case | a missing probe map row, or a missing rule text, passes |
@@ -645,14 +666,17 @@ except the one it owns.
 | 1 | no | yes, narrow | yes, narrow | yes | no |
 | 2 | yes | yes | yes | yes | yes |
 | 3 | yes | yes | yes | yes | yes |
+| 3b | yes | yes | yes | yes | yes |
 
 ### 11.2 Review A
 
-Review A applies to Phase 2 and Phase 3. It reads the prose trim against FR-1
-to FR-9, the removal set against FR-10 to FR-17, and the keep list K1 to K5.
-It checks that every bullet note has 4 to 10 words and names one legend, table
-or graph, that the measured prose meets the budget, and that no new public
-claim appears.
+Review A applies to Phase 2, Phase 3 and Phase 3b. It reads the prose trim
+against FR-1 to FR-9, the removal set against FR-10 to FR-17, and the keep list
+K1 to K5. It checks that every bullet note has 4 to 10 words and holds the
+visible label of an element of its page: a legend, table, graph, card, section,
+tile or table row. It checks that a kind word alone and an unmatched qualifier
+both fail. It checks that the measured prose meets the budget, and that no new
+public claim appears.
 
 ### 11.3 Review B (security)
 

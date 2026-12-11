@@ -8,8 +8,9 @@ The published site under `docs/` carries long explanatory prose. The owner
 asked for two changes on 2026-12-06.
 
 First, cut the prose. Keep short bullet notes. Each note has 4 to 10 words and
-names one legend, table or graph. The counted prose across the published pages
-must fall to at most one tenth of the counted prose at the base commit.
+holds the visible label of one element that its page shows. The counted prose
+across the published pages must fall to at most one tenth of the counted prose
+at the base commit.
 
 Second, remove the elements that do not serve the core objective. The core
 objective is to measure how well each model completes real implementation work
@@ -74,9 +75,17 @@ FR-10 deletes `harness/model-guide/pages/real-work.html`. FR-11 deletes
   label or a plain value.
 - **Counted prose:** the prose of every published page, measured by the rule in
   FR-9.
+- **Counted-text set:** every text node of a published page after the script
+  and the style blocks are removed. The page title text is inside the set.
 - **Base commit:** `db3e6ac61ba2b32f7475647957a274ffd684797f`.
-- **Bullet note:** a bullet of 4 to 10 words that names one element that the
-  same page shows.
+- **Bullet note:** a bullet of 4 to 10 words in the note markup that names one
+  element that the same page shows. The element is a legend, a table, a graph,
+  a card, a section, a tile or a table row.
+- **Note markup:** a `p.section-lede` line, a `p.muted` line, or an `li` item
+  where a page holds one.
+- **Visible label:** the heading, the caption, the legend title or the card
+  title of an element that its page shows. A note names an element only when
+  its text holds that label.
 - **Generator source:** a file under `harness/` that writes published text or
   published pages.
 - **Core objective:** measure how well each model completes real implementation
@@ -93,25 +102,35 @@ FR-10 deletes `harness/model-guide/pages/real-work.html`. FR-11 deletes
 
 - The counted prose across every published page is at most one tenth of the
   counted prose at the base commit.
-- The baseline counts the static text and the prose values in the same way as
-  the current count.
-- The fixture `harness/site-tests/fixtures/prose-budget.json` holds the
-  baseline count and the current count. This spec holds no count.
+- The counted prose follows the counted-text set of the Definitions. The test
+  implements that set.
+- The baseline count is the count of the base commit under the same rule.
+- The fixture `harness/site-tests/fixtures/prose-budget.json` holds
+  `baselineCount`, the rule text and `currentCount`. The test computes the live
+  count. This spec holds no count.
 
 ### FR-2 — Prose shape
 
 - Every explanation that stays in the published site is a bullet note.
 - A bullet note has 4 to 10 words.
 - A bullet note names an element that the same page shows. The element is a
-  legend, a table, a graph, a card, a section, a tile or a row of a table.
-- When the note names one element of the page, the element holds that name.
-  When the note names only a kind, the page holds one element of that kind.
+  legend, a table, a graph, a card, a section, a tile or a table row.
+- A note names an element only when its text holds the visible label of that
+  element. The fixture lists each page's elements with their labels.
+- A kind word alone does not name an element. The words "table" and "legend"
+  name a kind.
+- A kind word with a qualifier does not name an element when no element of the
+  page holds that qualifier. The note "Grading table" fails when the page shows
+  no grading table.
+- `docs/methodology.html:55` holds the note "Grading table shows weights". The
+  page's only table is the probe map, and that table holds no such label. The
+  note names no element label, so the note fails and leaves the page.
 - The board frozen note of K1 and the trust failure modes of `docs/results.html`
-  keep their base text. The failure modes are out of scope. The note rule does
-  not read either one.
+  keep their base text and their base markup. The note rule does not read
+  either one.
 - Exception: a hero lede that holds text is one short line of 4 to 10 words.
-  The lede may not grow into a sentence. A hero lede names an element that its
-  page shows.
+  The lede may not grow into a sentence. A hero lede names an element label that
+  its page shows.
 - The hero ledes of `docs/real-work.html` and `docs/review.html` use this
   exception. FR-10 and FR-11 delete both pages, so the exception has no
   target after Phase 2.
@@ -130,9 +149,12 @@ FR-10 deletes `harness/model-guide/pages/real-work.html`. FR-11 deletes
   generator templates.
 - The prose trim changes no script logic, no stylesheet, no chart and no
   plain value.
-- FR-15 is the one removal that edits a script and drops two charts. It is
-  the exception to this rule. FR-16 changes the nav links in the same
+- FR-15 is one removal that edits a script and drops two charts. It is
+  an exception to this rule. FR-16 changes the nav links in the same
   template and drops no chart.
+- Amendment A2 allows one markup restoration in a script. The failure-mode
+  block in the inline module of `docs/results.html` returns to its base markup
+  (`ul` and `li`). The change restores markup and changes no script logic.
 - The track removes only the elements of FR-10 to FR-15. It adds no new page,
   section, card, table or graph.
 
@@ -182,11 +204,19 @@ FR-10 deletes `harness/model-guide/pages/real-work.html`. FR-11 deletes
 - The fixture `harness/site-tests/fixtures/prose-budget.json` holds the one
   definition of counted prose, the baseline count from the base commit and the
   current count.
-- Counted prose is the text a reader sees on a published page. It is the
-  static text of the page plus every prose value that the page renders as
-  text.
+- Counted prose is the text a reader sees on a published page. The counted-text
+  set of the Definitions holds it: every text node of the page after the script
+  and the style blocks are removed, plus every prose value that the page
+  renders as text. The page title text is inside the set.
+- The rule text of the fixture states this rule. The test and the
+  implementation read that one text.
 - The fixture holds the list of the data paths that render as text. The test
   and the implementation read that one list.
+- The fixture lists each page's elements with their visible labels for FR-2.
+- The fixture holds `baselineCount`, `currentCount` and the rule text. The Red
+  role writes the fixture at its HEAD. Green may edit only the `currentCount`
+  field, in the same commit as the last page change. The test asserts that
+  `currentCount` equals the live count.
 - The Red role derives the list from the generators and the page scripts and
   records it in the fixture.
 - A data path that no longer exists counts as absent. It never fails the
@@ -278,12 +308,18 @@ FR-10 deletes `harness/model-guide/pages/real-work.html`. FR-11 deletes
 
 ## Acceptance Criteria
 
-- AC-1: The prose budget test passes. It counts the static text of the pages
-  and the prose values that the pages render. It reads the baseline count, the
-  current count and the data path list from the fixture.
+- AC-1: The prose budget test passes. It counts the counted-text set of the
+  pages and the prose values that the pages render. It reads `baselineCount`,
+  `currentCount`, the rule text and the data path list from the fixture. It
+  asserts that `currentCount` equals the live count.
 - AC-2: Every bullet note in the published pages and in the prose values
-  has 4 to 10 words and names one element that the same page shows.
+  has 4 to 10 words and holds the visible label of an element that the same
+  page shows: a legend, a table, a graph, a card, a section, a tile or a table
+  row. A kind word alone fails. A qualifier that no element of the page holds
+  fails. `docs/methodology.html:55` holds "Grading table shows weights", and
+  the page's only table is the probe map. That note fails.
 - AC-3: Every hero lede that holds text is one short line of 4 to 10 words.
+  Every hero lede holds the visible label of an element that its page shows.
 - AC-4: The nav on every published page carries the five labels in order, and
   every nav target resolves on disk.
 - AC-5: `docs/real-work.html` and `docs/review.html` do not exist. Their page
@@ -317,7 +353,7 @@ Daniel owns deletion. The deletion set is the list R1 to R6 and nothing else.
 
 Daniel may reverse any item before the Phase 2 work starts. A reversal drops
 that requirement and its plan tasks. The other items stay in force. R7 and R8
-came after that date. They wait for Daniel. Plan task 3b.10 holds them.
+came after that date. They wait for Daniel. Plan task 3b.11 holds them.
 
 ## Out of Scope
 
@@ -333,14 +369,18 @@ came after that date. They wait for Daniel. Plan task 3b.10 holds them.
 ## Amendment record
 
 The Review A round 1 of Phase 3 failed on 2026-12-12. Its findings F1, F2 and
-F9 changed this spec. The amendments below carry the reason. The plan task
-3b.1 names each one.
+F9 changed this spec. The spec review of the amendments failed on the same day
+at `cc954e7`, with F1 and F2 blocking and F3 to F10 nonblocking. Its findings
+changed FR-1, FR-2, FR-4, FR-9, the Definitions and AC-1 to AC-3. The
+amendments below carry the reason. Plan task 3b.1 records both rounds.
 
 ### A1 — FR-2 names the elements a page shows
 
 - Change: FR-2 and AC-2 name one element that the same page shows. The list
-  of kinds holds a legend, a table, a graph, a card, a section, a tile or a row
-  of a table. The Definitions hold the same wording.
+  of kinds holds a legend, a table, a graph, a card, a section, a tile or a
+  table row. A note names an element only when its text holds that element's
+  visible label. The Definitions hold the same wording, the note markup and
+  the visible label.
 - Reason: F1 found notes that name a table or a legend their page does not
   show. The old list held only a legend, a table and a graph. The prose
   values `history.note` and `domains.*.why` render on pages that show no
@@ -348,8 +388,12 @@ F9 changed this spec. The amendments below carry the reason. The plan task
   The old list gave those pages no target. The old list forced the fix round
   to delete published prose or to change script logic. FR-4 forbids the
   second one.
-- The rule keeps its force. A note names an element of its own page. A note
-  that names no element of its page still fails.
+- Round 2 of the review settled the kind branch. A kind word alone no longer
+  passes, and a qualifier that no element of the page holds no longer passes.
+  The note "Grading table shows weights" at `docs/methodology.html:55` fails,
+  because the page's only table is the probe map.
+- The rule keeps its force. A note names an element label of its own page. A
+  note that names no element label still fails.
 - The Overview quotes the owner of 2026-12-06. It stays as the request. FR-2
   holds the working rule.
 
@@ -357,14 +401,16 @@ F9 changed this spec. The amendments below carry the reason. The plan task
 
 - Change: FR-2 names two exclusions. The board frozen note of K1 keeps its
   base text. The trust failure modes of `docs/results.html` keep their base
-  text and their base markup. The note rule reads neither one.
+  text and their base markup. The note rule reads neither one. FR-4 gains one
+  exception: the failure-mode block in the inline module of
+  `docs/results.html` returns to its base markup (`ul` and `li`).
 - Reason: F2 found the failure-mode lines outside the note rule. The Phase 2
   trim moved them from list items to paragraphs. The Out of Scope list holds
   the failure modes. K2 keeps them. The lines hold data of the trust matrix
   and run from 20 to 143 words. They cannot become notes. The rule now says
   so in the spec, and the base markup returns.
-- The base text of the failure modes and the base markup return. FR-4 holds:
-  the trim changes no script logic.
+- The base text of the failure modes and the base markup return. The
+  restoration changes markup and no script logic, and FR-4 holds.
 
 ### A3 — The deleted lines of `docs/index.html` wait for Daniel
 
@@ -374,4 +420,4 @@ F9 changed this spec. The amendments below carry the reason. The plan task
   in R1 to R6. The kicker names no element of the page. The footer caveat is
   prose and no element of the page carries it. The trim deletes no line
   outside the deletion set, so the lines are outside it.
-- The lines stay deleted until Daniel decides. Plan task 3b.10 holds them.
+- The lines stay deleted until Daniel decides. Plan task 3b.11 holds them.

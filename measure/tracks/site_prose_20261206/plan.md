@@ -288,18 +288,18 @@ published prose. The review roles run again on the new HEAD.
 
 Notes from the record role:
 
-- FR-1 budget holds at `b300fbf`: an independent count gives 536 prose words
-  (446 static, 90 data) against the budget of 570.
+- FR-1 budget history at `b300fbf`: under the old fixture rule (baseline 5708,
+  budget 570) an independent count gave 536 prose words (446 static, 90 data).
+  Round 2 uses the implemented counted-text set: baseline 5734 words, budget
+  573 words, the floor of one tenth.
 - The Review A round 1 artifacts `review-a-b300fbf.{json,log}` stay as
   history. Round 2 runs on the new HEAD and takes the Green commit that
   closes 3b.3 as its phase base, not `eb9c7c9`.
 - Red and Green use different model families. The Green role writes its model
   family into its log. The Phase 2 Green family was never recorded: record it
   as a deviation, flagged by two reviews.
-- Risk: the committed 3b.3 keeps the failure-mode block as data at the base
-  markup, while the independent check read FR-2 as covering those lines (20
-  to 143 words). Review A round 2 must rule on this reading, so keep the
-  Red/Green evidence of the failure-mode text explicit.
+- A2 settles the reading: the failure-mode lines keep their base text and the
+  note rule reads neither block.
 
 - [~] 3b.1 Spec review of the amendments A1 to A3 and of this phase. The role
   reads `spec.md` and this plan. It paraphrases the spec, it zooms out on the
@@ -308,30 +308,47 @@ Notes from the record role:
   `measure/runs/site_prose_20261206/review-a-b300fbf.json`. The role writes
   `measure/runs/site_prose_20261206/spec-review-<short head>.json`. Owner
   role: spec-review.
+  History: round 1 at cc954e7: fail, F1 F2 blocking, artifacts
+  spec-review-cc954e7.{json,log}; amended in the task 3b.1 commit
+  `measure(site_prose): amend the spec and strategy after the spec review`,
+  reported with its SHA; round 2 on the amended HEAD by another family than the
+  round-1 route.
 - [ ] 3b.2 Red round 2 (gap closing): Close F3, F4, F5, F6, F7 and F8 of
   Review A round 1 in `harness/site-tests/prose-budget.test.ts` and
   `harness/site-tests/fixtures/prose-budget.json`. Owner role: mid-red.
-  The note case reads the note list of the fixture. It checks every note
-  against the element names of its own page, not against one global list.
-  The fixture holds the note list. The element names of a page come from that
-  page: its ids, its aria labels, its heading texts and the kinds it holds.
-  A note that names a specific element fails when the page shows no element
-  with that name. A note that names only a kind fails when the page shows no
-  element of that kind. The collector matches no link element.
-  The fixture holds the baseline count at the base commit `db3e6ac` and the
-  current count, both under the one rule of the fixture. The rule text of
-  the fixture matches the implemented rule. The budget is one tenth of the
-  baseline count under that rule. The hero lede case covers every hero lede
-  of every published page. The muted lines and the rendered domain prose of
-  the track are shape-checked. The board frozen note and the trust failure
-  modes stay out of the note rule, as FR-2 holds after the amendment A2.
+  The note case reads the note list of the fixture and the per-page element
+  list of the fixture. Each page entry holds its elements and the visible
+  label of each element. The case checks every note against the labels of its
+  own page, not against one global list. A note passes only when its text
+  holds the visible label of an element of its page: a legend, a table, a
+  graph, a card, a section, a tile or a table row. A kind word alone fails. A
+  kind word with a qualifier fails when no element of the page holds that
+  qualifier. A note without an element label fails. The fixture rule names the
+  note markup: `p.section-lede`, `p.muted` and `li` where a page holds one.
+  The collector matches no link element.
+  The fixture holds `baselineCount`, the rule text and `currentCount`.
+  `baselineCount` is 5734 words under the counted-text set: every text node of
+  the stripped page, with the script and the style blocks removed and the title
+  text counted. The test derives the budget as the floor of one tenth of
+  `baselineCount`: 573 words. Red writes the fixture at its HEAD, so
+  `currentCount` equals the live count at that HEAD.
+  The hero lede case covers every hero lede of every published page. It
+  asserts that each lede holds the visible label of an element of its page.
+  The muted lines and the rendered domain prose of the track are shape-checked.
+  The board frozen note and the trust failure modes stay out of the note rule,
+  as FR-2 holds after the amendment A2.
 - [ ] 3b.3 Green: Close F1 and F2 of Review A round 1 in the published pages
   and in the generators. Owner role: jr-green.
-  Every note names an element that its own page shows, as FR-2 holds after
-  the amendment A1. A note that names no element of its page leaves the page.
-  The failure-mode block of `docs/results.html` keeps the markup and the text
-  of the base commit `db3e6ac`. The failure-mode text stays. It is data of
-  the trust matrix.
+  Every note holds the visible label of an element that its own page shows, as
+  FR-2 holds after the amendment A1. A note that holds no element label of its
+  page leaves the page. The failure-mode block of `docs/results.html` returns
+  to the markup and the text of the base commit `db3e6ac`: `ul` and `li` in
+  the inline module. Amendment A2 allows that restoration, and FR-4 holds.
+  The failure-mode text stays. It is data of the trust matrix.
+  Green edits only the `currentCount` field of
+  `harness/site-tests/fixtures/prose-budget.json`, in the same commit as the
+  last page change. Green writes the live count at that commit into the field.
+  Green edits no other fixture field and no test file.
 - [ ] 3b.4 Review A round 2: Run Review A again on the Green HEAD. It reads
   the routed findings of round 1. The role writes
   `measure/runs/site_prose_20261206/review-a-<short head>.json`. Owner role:

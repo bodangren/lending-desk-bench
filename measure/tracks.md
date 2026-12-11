@@ -38,9 +38,6 @@ These items have no date and no track yet.
 - [ ] **Track: Current runs for new Go models** — Status: shelved, not done (PM 2026-11-27)
   - *Link: [runs_go_new_models_20261127](./tracks/runs_go_new_models_20261127/)*
 
-- [ ] **Track: Cut the site prose to short bullet notes** — Status: waits, not done (PM 2026-12-07); resumes after the Go catalog closeout of 2026-12-12, with its Review A first
-  - *Link: [site_prose_20261206](./tracks/site_prose_20261206/)*
-
 ## Archived Tracks
 
 - [x] **Track: Refresh the OpenCode Go catalog from the public models endpoint**
