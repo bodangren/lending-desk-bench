@@ -667,6 +667,54 @@ Decision (2026-12-11, orchestrator): the accepted selector contract of the
   one-line check `live.filter((id) => hasRunPath(id) && publicPriced(id))` is
   not committed and must not be committed.
 
+- [x] 4b.1a `0bc8d0d` Red round 2 (gap closing): Rewrite two cases of
+  `harness/tests/meta/go-catalog-selector-priced.test.ts` to the amended
+  FR-5 (spec.md, amendment of 2026-12-11) and add one preflight case. Owner
+  role: mid-red. `red_kind: gap_closing`: every case passes on the unchanged
+  production code, so there is no failing proof of new behavior.
+  Evidence: the two cases of round 1 asserted the superseded F3 rule. They
+  are edited in place and their titles now state the amended contract:
+  `the eligible candidate set keeps a served chat model with no valid public price and lists it as unpriced`
+  and
+  `the daily pick takes the model that the served-list rule selects, an unpriced served model included`.
+  The expected values are the output of the current `daily-pick.ts`: the exact
+  order `unpriced-served`, `free-served`, `priced-served` (cost 0, 0, 50000),
+  counts live=4 candidates=3 eligible=3 untested=3, excluded
+  `{unpriced: [unpriced-served], gone: [], unservable: [priced-unserved], this_week: []}`,
+  and the exact stderr line
+  `DAILY_PICK date=2026-12-04 model=unpriced-served reason=untested last_test=none candidates=3 eligible=3 untested=3`.
+  The three guard cases (priced and served stays a candidate, priced but
+  unserved stays unservable, free model with zero prices stays eligible) and
+  the fixture precondition case are unchanged. One new case, `the run-start
+  preflight rejects the unpriced served candidate before any run`, runs
+  `go-catalog.ts preflight` through the stubbed fetch (`fetch-stub.mjs`
+  preload, no network). The control `priced-served` exits 0 and writes one
+  snapshot. The model `unpriced-served` exits 2, prints `GO_RUN_PREFLIGHT_ERROR`,
+  and writes no snapshot. No committed case asserts the preflight rejection
+  for this fixture model: the existing matrix in
+  `go-catalog-eligibility.test.ts` (case "a requested model with a bad
+  price") uses `grok-4.7` of another fixture, so the new case ties the
+  selector candidate itself to the preflight. The net guard file is
+  unchanged. Run on the unchanged production code through `heavy-run.sh`:
+  the selector file exits 0 with 7 passed (7) (the 6 cases of round 1 plus the
+  new preflight case); `go-catalog-net-guard.test.ts` exits 0 with 4 passed (4);
+  the four suites that drive `daily-pick.ts`
+  (`go-catalog-eligibility`, `go-catalog-phase4-adversarial`,
+  `daily-pick-board`, `daily-pick-retest`) exit 0 with 120 passed (120); strict
+  tsc on the selector file and the net guard file exits 0 each.
+  Breakage proof (a temporary edit, reverted with `git checkout`, files compared
+  byte for byte after the revert): (1) line 439 of `daily-pick.ts` changed to
+  `live.filter((id) => hasRunPath(id) && publicPriced(id))` (the one-line check
+  that must not be committed) turns the two amended selector cases red
+  (2 failed, 5 passed); (2) `checkRunEligibility` in `go-catalog.ts` forced to
+  return `runnable: true` turns the new preflight case red with `the unpriced
+  served model must exit 2` (1 failed, 6 passed). No production file stays
+  changed. Role gate: `RED_TEST_COMMAND` set to the `heavy-run.sh` command of
+  the selector file (it passes) and
+  `python3 ~/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --repo . --role mid-red --track go_catalog_20261203 --phase "Phase 4b: Close the Phase 4 acceptance findings" --baseline c7d3c2a --log-file measure/runs/go_catalog_20261203/red-p4b-r2-c7d3c2a.log`
+  prints `PASS: mid-red gate passed` and exits 0 while the task is `[~]`. Log:
+  `measure/runs/go_catalog_20261203/red-p4b-r2-c7d3c2a.log`.
+
 - [ ] 4b.3 Green: no product change. The Green round showed that the public
   price check in `daily-pick.ts` turns the committed cases 6.1.9 and 12.2 red.
   The amended FR-5 keeps the served list as the run path. Record the evidence:
