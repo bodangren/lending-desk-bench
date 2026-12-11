@@ -735,7 +735,7 @@ Decision (2026-12-11, orchestrator): the accepted selector contract of the
   the unpriced served candidate before any run`. The test sha of the round that
   reconciled the contract is `0bc8d0d`; no product commit exists. The blocked
   Green log is `measure/runs/go_catalog_20261203/green-p4b-5007f41.log`.
-- [~] 4b.4 Green gate: Run GATE_LOGIC and GATE_CHANGE through `heavy-run.sh`.
+- [x] 4b.4 `458a109` Green gate: Run GATE_LOGIC and GATE_CHANGE through `heavy-run.sh`.
   Run GATE_PARSE on both logs. Run NET_GUARD on the regression list and save
   the evidence. Apply the SCHEDULE_SET subset rule of test-strategy.md
   section 3. The SCHEDULE_SET base for this gate is
@@ -743,6 +743,30 @@ Decision (2026-12-11, orchestrator): the accepted selector contract of the
   bench_evidence baseline reds of daily-schedule 6.4.2, 6.4.11 and 6.4.14
   (`measure/runs/bench_evidence_20261207/base-known-red.json`); compare titles,
   never counts. Owner role: jr-green.
+
+  Evidence: GATE_LOGIC exits 0 with `Test Files  70 passed (70)` and
+  `Tests  1584 passed (1584)`, and no line starts with `FAIL`; log
+  `measure/runs/go_catalog_20261203/green-gate-p4b-logic.log`. GATE_CHANGE
+  exits 0 with the same counts, `Test Files  70 passed (70)` and
+  `Tests  1584 passed (1584)`, and no `FAIL` line; log
+  `measure/runs/go_catalog_20261203/green-gate-p4b-change.log`. GATE_PARSE
+  passes on both logs. NET_GUARD runs the 20-file regression list of
+  test-strategy.md section 10.5 under the `deny-fetch.mjs` preload and exits 0
+  with `Test Files  20 passed (20)` and `Tests  399 passed (399)`; log
+  `measure/runs/go_catalog_20261203/green-gate-p4b-netguard.log`. SCHEDULE_SET
+  exits 1 with `Test Files  5 failed | 20 passed (25)` and
+  `Tests  18 failed | 290 passed (308)`; all 18 failing titles sit in the base
+  union of 19 titles (the 17 titles of `schedule-base-4.2-fails.txt` plus
+  daily-schedule 6.4.11 and 6.4.14), and no title sits outside it; log
+  `measure/runs/go_catalog_20261203/green-gate-p4b-schedule.log`. FROZEN_PRICING
+  `git diff --quiet 9d6ecb0 -- harness/go-pricing.json` exits 0 and PKG_SAME
+  `git diff --quiet 9d6ecb0 -- harness/package.json` exits 0. The jr-green role
+  gate exits 1 with two FAIL lines: `current phase still has 3 non-deferred
+  incomplete tasks` (4b.4 was `[~]` while the gate ran, and 4b.5 and 4b.6 stay
+  open) and `some completed [x] tasks lack commit SHA evidence` (the sha of
+  task 4b.2 sits on its continuation line). The gate printed no
+  `GREEN_TEST_COMMAND` failure, so the selector and net guard files passed.
+  Log: `measure/runs/go_catalog_20261203/green-p4b-r2-0d2fef1.log`.
 - [ ] 4b.5 Reviews A, B, C, and adversarial: Run the four roles on the
   integrated Phase 4 HEAD. The integrated HEAD holds fix round 5 and the
   bench_evidence follower changes to `harness/daily-pick.ts`,
