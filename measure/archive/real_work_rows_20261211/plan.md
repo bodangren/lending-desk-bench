@@ -414,9 +414,10 @@ result is exit 0 with `new_red` 0.
 
   Evidence:
   - Pre-closeout HEAD is `cbd9b23`. The track moves with git mv to
-    `measure/archive/real_work_rows_20261211`. The archive commit and the
-    closeout record commit are named in
-    `measure/runs/real_work_rows_20261211/closeout-<short head>.json`.
+    `measure/archive/real_work_rows_20261211`. The archive commit `19651f1`
+    holds the move, the registry and metadata edits, the closeout manifest and
+    the index rows. The closeout record commit writes
+    `measure/runs/real_work_rows_20261211/closeout-19651f1.json`.
   - The light lane runs no final acceptance. The last quality check is the
     Review A rerun at `d0476ff`, which passes with empty blocking findings.
   - The registry entry under `## Archived Tracks` reads: "Real-work evidence

@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "role": "closeout",
+  "track": "real_work_rows_20261211",
+  "phase": "Phase 2: After shipping",
+  "baseline_sha": "5720b881d5089c3e8103fa922951008d236b2957",
+  "pre_closeout_head": "cbd9b2375d18ec10f304e774bc7fa024fb106777",
+  "archive_commit": "19651f1433032660f6b1561366f888daea0335f1",
+  "status": "pass",
+  "provenance_match": false,
+  "summary": "Closeout passes. The track is archived at measure/archive/real_work_rows_20261211. The registry no longer lists it as active and holds one Archived Tracks entry whose description equals metadata.json. metadata.json holds status done and completed 2026-12-11. No [~] or [ ] task remains: 14 [x] tasks and 0 [b] tasks. The light lane runs no final acceptance. The last quality check is the Review A rerun at d0476ff, which passes with empty blocking_findings. The A9 post-move project test gate gives files=70 tests=1583 failed=2 known_red=3 new_red=2 in both suites, and the two new red keys are the approved go_catalog keys. The closeout check and the role gate both pass.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "The Review A rerun is bound to d0476ff, not to the pre-closeout HEAD cbd9b23. The commits 92b9232 and cbd9b23 are log-only: git diff --name-only d0476ff..cbd9b23 lists only measure/runs/real_work_rows_20261211/compare-titles-p1b.log and measure/runs/real_work_rows_20261211/green-p1b-92b9232.log. The review artifact records head_is_current false.",
+    "The A9 post-move project test gate gives new_red=2. The two keys are the go_catalog Red cases of tests/meta/go-catalog-selector-priced.test.ts. They fail at the base commit too, and the approved AC-4 exception covers them. The archive move changed no test result.",
+    "F8, F9 and F10 are nonblocking notes from the Review A rerun. They are recorded in measure/tech-debt.md."
+  ],
+  "evidence": [
+    "Pre-closeout HEAD: cbd9b2375d18ec10f304e774bc7fa024fb106777. Archive commit: 19651f1433032660f6b1561366f888daea0335f1. The commit moves the track, the registry, the metadata, the closeout manifest and the run logs.",
+    "Plan markers after the move: 14 [x] tasks, 0 [~], 0 [ ], 0 [b]. Every [x] task line carries a commit SHA.",
+    "A5: grep finds one PASS/FAIL=0 line at plan.md:388. It names the focused file harness/tests/meta/evidence-real-work-counted.test.ts with 7 checks and exit 0 at d0476ff. No false claim.",
+    "A6: grep finds no overstatement in measure/tracks.md. The track has no mention before the Archived Tracks heading. The Archived Tracks description equals metadata.json description.",
+    "A9: git grep at the pre-closeout HEAD finds six files with the old track path. All six are run logs under measure/runs/real_work_rows_20261211/. No test, harness script, fixture or support file reads the path.",
+    "A9 post-move project test gate: measure/runs/real_work_rows_20261211/closeout-project-gate-cbd9b23.log. Both suites give files=70 tests=1583 failed=2 known_red=3 new_red=2. The only new red keys are the two go_catalog keys of tests/meta/go-catalog-selector-priced.test.ts. HEAVY_EXIT=0.",
+    "Review A rerun: measure/runs/real_work_rows_20261211/review-a-p2-d0476ff.json holds status pass with empty blocking_findings and three nonblocking findings.",
+    "Closeout check: python3 measure_interphase_checks.py closeout --repo . --track real_work_rows_20261211 prints PASS: closeout checks passed with exit 0.",
+    "Registry feedback passes: the archived track has one registry entry, it carries a description, and the description equals the collapsed metadata.json description. metadata.json holds status done and completed 2026-12-11."
+  ],
+  "commands": [
+    "python3 /home/daniebo/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py closeout --repo /home/daniebo/Desktop/lending-desk-bench --track real_work_rows_20261211",
+    "python3 /home/daniebo/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --repo /home/daniebo/Desktop/lending-desk-bench --role measure-closeout --track real_work_rows_20261211 --phase 'Phase 2: After shipping' --baseline 5720b881d5089c3e8103fa922951008d236b2957 --result-file measure/runs/real_work_rows_20261211/closeout-19651f1.json --log-file measure/runs/real_work_rows_20261211/closeout-19651f1.log",
+    "grep -cE '^- \\[x\\]' measure/archive/real_work_rows_20261211/plan.md; grep -cE '^- \\[~\\]' measure/archive/real_work_rows_20261211/plan.md; grep -cE '^- \\[ \\]' measure/archive/real_work_rows_20261211/plan.md; grep -cE '^- \\[b\\]' measure/archive/real_work_rows_20261211/plan.md",
+    "grep -nE 'PASS=[0-9]+.*FAIL=0|all checks pass|all tests pass|completely fixed|fully solved' measure/archive/real_work_rows_20261211/plan.md measure/tracks.md",
+    "grep -nE 'resolved|completely fixed|fully solved|all (checks |tests )?pass' measure/tracks.md",
+    "git grep -n 'measure/tracks/real_work_rows_20261211' cbd9b23 -- .",
+    "git diff --name-only d0476ff..cbd9b23",
+    "heavy-run.sh -c 'bash /tmp/opencode/rw-closeout-project-gate.sh'",
+    "git mv measure/tracks/real_work_rows_20261211 measure/archive/real_work_rows_20261211",
+    "git add -f measure/runs/real_work_rows_20261211; git add measure/archive/real_work_rows_20261211 measure/index.md measure/tech-debt.md measure/tracks.md",
+    "git commit -m 'measure(real_work_rows): close out the track and archive it'"
+  ],
+  "changed_files": [
+    "measure/archive/real_work_rows_20261211/plan.md",
+    "measure/archive/real_work_rows_20261211/spec.md",
+    "measure/archive/real_work_rows_20261211/test-strategy.md",
+    "measure/archive/real_work_rows_20261211/metadata.json",
+    "measure/archive/real_work_rows_20261211/automation-supervisor-closeout-manifest.json",
+    "measure/runs/real_work_rows_20261211/ (force-added run files)",
+    "measure/runs/real_work_rows_20261211/closeout-19651f1.json",
+    "measure/runs/real_work_rows_20261211/closeout-19651f1.log",
+    "measure/tracks.md",
+    "measure/index.md",
+    "measure/tech-debt.md"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "minimax-cn-coding-plan/MiniMax-M3.1-Flash",
+  "deferred_tasks": [],
+  "facts_changed": [
+    "The track real_work_rows_20261211 is complete and archived on 2026-12-11.",
+    "Published evidence revision 15 counts route rows on task counts. The rows hold no mixed-effort values.",
+    "The counted build rows read deepseek/deepseek-flash#high 23/4/1, minimax-cn-coding-plan/MiniMax-M3.1-Flash 28/8/4 and opencode/tinsel-alpha-free 45/2/2.",
+    "The counted tests row reads opencode/deepseek-v4.1-flash#high 5/3/1.",
+    "The batch build rows for deepseek-v4.1-flash and gpt-6-luna stay deferred. They wait for the Go reset of 2026-12-18 and a run path for an OpenAI route."
+  ]
+}

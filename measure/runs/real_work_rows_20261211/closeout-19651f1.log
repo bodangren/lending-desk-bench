@@ -1,0 +1,69 @@
+# Measure closeout log — real_work_rows_20261211
+
+Date: 2026-12-11
+Role: measure-closeout
+Route: minimax-cn-coding-plan/MiniMax-M3.1-Flash
+Pre-closeout HEAD: cbd9b2375d18ec10f304e774bc7fa024fb106777
+Archive commit: 19651f1433032660f6b1561366f888daea0335f1
+
+## What ran
+
+- Read measure/index.md, measure/tracks.md, the track spec, plan, metadata,
+  the Review A rerun result, measure/anti-patterns.md and measure/tech-debt.md.
+- Confirmed the Review A rerun at d0476ff passes with empty blocking
+  findings. The pre-closeout HEAD is cbd9b23. The two commits between them
+  are log-only: git diff d0476ff..cbd9b23 touches only two files under
+  measure/runs/real_work_rows_20261211/. The verdict stays bound to d0476ff.
+- Moved the track with git mv to measure/archive/real_work_rows_20261211.
+- Removed the active bullet and the All tracks table row from
+  measure/tracks.md and added one Archived Tracks entry with a description
+  equal to metadata.json.
+- Set metadata.json to status done and completed 2026-12-11.
+- Added the archive reference rows to measure/index.md.
+- Added the Review A rerun notes F8, F9 and F10 and the record notes of
+  2026-12-11 to measure/tech-debt.md.
+- Wrote automation-supervisor-closeout-manifest.json in the archive folder.
+- Ran the A9 post-move project test gate after the move.
+- Force-added the run files by explicit path and committed the archive.
+
+## Gates
+
+- Plan markers: 14 [x], 0 [~], 0 [ ], 0 [b]. Every [x] line carries a SHA.
+- A5: one PASS/FAIL=0 line at plan.md:388. It names a real 7-check exit-0
+  run. No false claim.
+- A6: no overstatement in measure/tracks.md. The registry description equals
+  metadata.json.
+- A9 path grep: six files hold the old path. All six are run logs. No test
+  or script reads the path.
+- A9 post-move project test gate: both suites give files=70 tests=1583
+  failed=2 known_red=3 new_red=2. The only new red keys are the two
+  go_catalog keys of tests/meta/go-catalog-selector-priced.test.ts. The
+  approved AC-4 exception covers them. HEAVY_EXIT=0.
+- closeout interphase check: PASS: closeout checks passed (exit 0).
+- closeout role gate: PASS: closeout gate passed (exit 0).
+
+## Deferred work for later tracks
+
+- The batch build row for deepseek-v4.1-flash waits for the Go reset of
+  2026-12-18. It needs at least 3 counted runs, suite build revision 2 and a
+  worst score of at least 90.
+- The batch build row for gpt-6-luna waits for a batch run path for an
+  OpenAI route. The backlog holds a non-Go batch run path.
+- Two follow-ups for the PM. FR-27 runs the ingest on a skip day, and a
+  rerun on a skip day resumes as a skip day. The opencode symlink is missing
+  after the 14:49 update of @opencode/cli.
+- Three ingest outputs stay dirty by design. The day records moved aside in
+  reports/daily-handrun-aside/.
+
+MEASURE_AGENT_RESULT
+role: measure-closeout
+status: complete
+track: real_work_rows_20261211
+phase: Phase 2: After shipping
+commits: archive 19651f1; closeout record commit follows
+tests_run: no code or test change; A9 post-move project gate files=70 tests=1583 failed=2 new_red=2 in both suites (the two approved go_catalog reds); closeout interphase check PASS (exit 0); closeout role gate PASS (exit 0)
+files_changed: measure/archive/real_work_rows_20261211/ (plan, metadata, manifest); measure/tracks.md; measure/index.md; measure/tech-debt.md; measure/runs/real_work_rows_20261211/closeout-19651f1.json and .log
+plan_updates: task 2.2 stays [x] with the pre-closeout HEAD cbd9b23 and names the archive commit 19651f1; no other task line changed
+known_failures: none
+handoff: Track archived and the registry is true. The Review A rerun binds d0476ff; the later commits are log-only. The batch build rows for deepseek-v4.1-flash and gpt-6-luna stay deferred for later tracks. Three ingest outputs stay unstaged by order.
+END_MEASURE_AGENT_RESULT
