@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "role": "measure-review-b-security",
+  "track": "go_catalog_20261203",
+  "phase": "Phase 4: Gate runs and price each score from its run",
+  "baseline_sha": "954492f7c9f8eda8ce885a9269b75b90144137e4",
+  "phase_base_sha": "8ca15d6a3c1c18205c5f809b997fc04a477f0349",
+  "role_base_sha": "954492f7c9f8eda8ce885a9269b75b90144137e4",
+  "audited_head_sha": "954492f7c9f8eda8ce885a9269b75b90144137e4",
+  "security_applicability": "applicable",
+  "applicability_evidence": "measure/tracks/go_catalog_20261203/test-strategy.md:359 names --run-dir, --served-file, and --model as caller input. The phase diff 8ca15d6..954492f changes the preflight CLI, the snapshot writer and loader, scoring, scheduling, and the public export.",
+  "status": "fail",
+  "summary": "RB-1 and RB-2 are withdrawn: the caller paths and the snapshot write hold the boundary, and the years, constants, key set, and hash rules match the loader. One new blocking finding (RB-5): the exporter rejects a lone-surrogate snapshot that the loader accepts, so pricing.source and pricing.retrieved show frozen values. The two full gates exited 1 in this session on two guards that read the shared runs/ directory. Those guards pass in isolation on a later run, except one failure of executor-model-route.test.ts.",
+  "blocking_findings": [
+    "RB-5 [Low] review-b: The exporter rejects a run snapshot that the loader accepts. harness/export-site-data.py:175-197 rejects a decoded body that holds a lone surrogate. The loader has no such rule. Input: a raw_body whose JSON text holds a lone surrogate escape such as \\ud83d in an unused field, for example a truncated emoji. The loader accepts that snapshot and prices the run. newest_snapshot_source returns None. Wrong output: pricing.source becomes https://opencode.ai/docs/go/ and pricing.retrieved becomes 2026-10-24 at harness/export-site-data.py:1066-1067. If an older valid snapshot exists, the site shows its date instead. The test at harness/tests/meta/go-catalog-preflight-hardening.test.ts:365-381 pins this exporter-only rule. The recursive helper also rejects a body nested 500 levels or deeper, where json.loads accepts about 990. These lines come from fix round 2. Fix: delete _holds_lone_surrogate and its call. Encode the body as Node hashes it: replace each lone surrogate with U+FFFD before the UTF-8 encode."
+  ],
+  "nonblocking_findings": [
+    "RB-6 [Low] review-b: A check-to-pin window remains in the snapshot writer. harness/go-catalog.ts:428-437 opens the run dir by path. O_NOFOLLOW protects only the last component. If an ancestor becomes a symbolic link between the check at line 471 and the open at line 481, the snapshot lands in the link target. The writer then throws at line 499, but the file stays. Probe case R1 shows this. Static links (S1-S4) and a swap after the pin (R2) stay inside the boundary. An attacker needs write access to the ancestors of the run dir, so the gain is small. Fix: open each component through /proc/self/fd with O_NOFOLLOW and O_DIRECTORY. probe-descent.mjs refuses a linked component with ENOTDIR.",
+    "RB-7 [Nit] review-b: Two more body-level parity gaps remain, both on unlikely input. harness/go-catalog.ts:38-52 turns the invalid JSON lexeme 01e-400 into a string, so the loader accepts an invalid body that the exporter rejects. An integer lexeme of 5000 digits fails json.loads in Python because of the 4300-digit limit, while the loader accepts it. Both cases make the exporter fall back to the frozen values. Fix: reject a leading-zero number in neutralizeUnderflow, and pass a parse_int hook to json.loads.",
+    "RB-8 [Nit] review-b: The preflight refuses a symbolic link in any ancestor of the run dir, including ancestors above the repository. harness/go-catalog.ts:336-368 walks from the root of the file system. harness/run.sh:79 builds ROOT with a logical pwd. A checkout path with a symbolic link, for example a linked home directory, makes every Go preflight exit 2. The current host path has no link. Fix: walk only the components below the repository root, or resolve that root with realpath first.",
+    "RB-9 [Low] review-b: The Phase 4 score test writes fixture runs under the real runs/ directory. harness/tests/meta/score-run-snapshot.test.ts:37 and :95 create runs/score-snap-*/artifacts/go-catalog-2026-12-04.json. For the test duration, newest_snapshot_source in harness/export-site-data.py reads these fixtures as run snapshots, so a concurrent export can publish the fixture fetched_at. Overlapping test processes also fail the guards at harness/tests/meta/docs-ops-registration.test.ts:223 and harness/tests/meta/executor-model-route.test.ts:970. Both full gates failed on these two guards in this audit. Fix: create the fixture runs in a temporary directory, as line 362 of the same file does."
+  ],
+  "evidence": [
+    "Provenance: git rev-parse HEAD returned 954492f7c9f8eda8ce885a9269b75b90144137e4 at the start and at the end. The phase diff is 8ca15d6..954492f. The fix round 2 diff is ef95add..954492f.",
+    "RB-1 withdrawn: harness/go-catalog.ts:299-317 and :336-368 walk every path component with readlink or lstat. The probe harness measure/runs/go_catalog_20261203/probe-b-954492f/probe-boundary.mts refused a symlinked ancestor with an existing run dir (S1), a symlinked ancestor with a missing run dir (S2), a symlinked run dir (S3), and a dangling link (S4). Each case wrote nothing in the target. A decoy temp-name link (S5) and a hard link named like an old snapshot (S6) left the outside file unchanged.",
+    "RB-1 withdrawn: the descriptor pin holds the boundary during the write. In probe case R2 an ancestor became a symbolic link right after the pin. The snapshot landed in the pinned directory, nothing reached the link target, and the writer threw at the post-write check. The remaining check-to-pin window is recorded as RB-6 (R1 and R3) and needs write access to the ancestors.",
+    "RB-1 withdrawn: the focused file tests/meta/go-catalog-preflight-hardening.test.ts passed 29 of 29 tests, including the symlinked parent, the symlinked run dir, the snapshot-named link, and the mode 0600 write.",
+    "RB-2 withdrawn: probe-parity.mts compared loadRunSnapshot with newest_snapshot_source on 24 timestamps and 22 body variants. Years 0000 and 0099 are rejected, years 0100, 0400, 0999, and 9999 are accepted, and invalid calendar days, leap seconds, a lowercase z, an offset, a trailing newline, and non-ASCII digits are rejected by both sides. NaN, Infinity, and -Infinity are rejected by both sides. The url, key set, file-name date, sha256, duplicate id, BOM, trailing text, and control character rules match.",
+    "RB-2 withdrawn: the two defects of the earlier round (years 0100 to 0999 and the nonstandard constants) are fixed. The loader has no lone-surrogate rule, so that part of the fix is a new divergence. It is recorded as RB-5 and not as a retained RB-2.",
+    "RB-5: probe-parity.mts shows ts=ACCEPT and py=reject for a lone surrogate escape in an unused field, for a reversed surrogate pair escape, and for a raw_body text that holds a lone surrogate character. A valid surrogate pair is accepted by both sides. probe-depth.py shows the exporter accepts depth 480 and rejects depth 500, while json.loads accepts depth 900. The frozen values come from harness/go-pricing.json: source https://opencode.ai/docs/go/ and retrieved 2026-10-24.",
+    "RB-7: probe-parity.mts shows ts=ACCEPT and py=reject for the lexeme 01e-400 and for an integer lexeme of 5000 digits.",
+    "Gates: npm run test:meta:logic exited 1 with 1161 of 1162 tests passed and two files failed: docs-ops-registration.test.ts:223 and the afterAll guard of executor-model-route.test.ts:970. BENCH_TRACK=change npm run test:meta:logic exited 1 with 1162 of 1162 tests passed and the same afterAll guard failed. The guard diffs show entries such as score-output-4D8v3F that another process removed during the run. A rerun of docs-ops-registration.test.ts passed 11 of 11. A rerun of executor-model-route.test.ts failed the guard once at 04:42 and passed 81 of 81 at 04:48. This audit does not claim a green gate. Green recorded both gates green at a86f511 in green-gate-default-4.4r2.log and green-gate-change-4.4r2.log.",
+    "Data boundaries: the public request has no authorization header (harness/go-cost.ts). The preflight checks the model grammar and exact catalog membership before it writes a snapshot (harness/go-catalog.ts:617-632 and :689-724). No tenant, organization, or database migration changes occur. The score keeps its prior legacy go block and a failed score leaves the prior score.json (harness/grade.sh score_record).",
+    "Persistence: harness/regrade-run.sh copies score.json and go-catalog-*.json forward and restores the prior artifacts on exits 2, 4, and 5. Symbolic links copy as links, and the loader refuses a linked snapshot with lstat.",
+    "A2: not applicable. The phase diff changes model eligibility and pricing metadata. It flips no draft to published status and names no human subject.",
+    "A6: not applicable. measure/tracks.md:12 marks the track in progress. No line claims a security state is resolved.",
+    "Not re-reported: RB-3 and RB-4 stay in tech-debt.md. RA-6, RA-7, RA-9, and RC-7 belong to other roles. The guard MARKER_RETIRED stays red until the owner deletes reports/go-pricing.sha, and this audit does not fail the phase for it.",
+    "Scope: git diff --name-only HEAD returned no tracked change. The audit wrote only the two result files and the five probe files in measure/runs/go_catalog_20261203/probe-b-954492f/. Each probe removed its own trees."
+  ],
+  "commands": [
+    "git rev-parse HEAD (start and end) — 954492f7c9f8eda8ce885a9269b75b90144137e4",
+    "git diff --stat 8ca15d6..954492f; git diff ef95add..a86f511 -- harness/go-catalog.ts harness/export-site-data.py — inspected the changed lines",
+    "TMPDIR=/tmp/pg-green heavy-run.sh -c \"cd harness && set -o pipefail && BENCH_META=1 npx vitest run tests/meta/go-catalog-preflight-hardening.test.ts --maxWorkers=1\" — 29 passed",
+    "heavy-run.sh -c \"npx tsx ../measure/runs/go_catalog_20261203/probe-b-954492f/probe-parity.mts\" — 46 cases, 9 body cases differ",
+    "heavy-run.sh -c \"npx tsx ../measure/runs/go_catalog_20261203/probe-b-954492f/probe-boundary.mts\" — S1-S6 and R1-R3 results",
+    "python3 -I measure/runs/go_catalog_20261203/probe-b-954492f/probe-depth.py <repo> — exporter rejects at depth 500",
+    "node measure/runs/go_catalog_20261203/probe-b-954492f/probe-descent.mjs — real directory opens, linked component refused with ENOTDIR",
+    "heavy-run.sh -c \"npm run test:meta:logic; BENCH_TRACK=change npm run test:meta:logic\" — both exit 1 (two shared-directory guards)",
+    "heavy-run.sh -c \"npx vitest run tests/meta/docs-ops-registration.test.ts --maxWorkers=1\" — 11 passed; executor-model-route.test.ts — one guard failure, then 81 passed"
+  ],
+  "changed_files": [
+    "measure/runs/go_catalog_20261203/review-b-954492f.json",
+    "measure/runs/go_catalog_20261203/review-b-954492f.log",
+    "measure/runs/go_catalog_20261203/probe-b-954492f/probe-parity.mts",
+    "measure/runs/go_catalog_20261203/probe-b-954492f/probe-parity.ts",
+    "measure/runs/go_catalog_20261203/probe-b-954492f/probe-boundary.mts",
+    "measure/runs/go_catalog_20261203/probe-b-954492f/probe-depth.py",
+    "measure/runs/go_catalog_20261203/probe-b-954492f/probe-descent.mjs"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "escalate_human",
+  "confidence": "high",
+  "route": "claude-agent/sonnet#xhigh",
+  "ratings": [
+    {"axis": "correctness", "score": 3, "evidence": "harness/export-site-data.py:195-197 rejects a lone-surrogate body that loadRunSnapshot accepts (probe-parity.mts), while the year, constant, key, and hash rules match."},
+    {"axis": "test_meaning", "score": 3, "evidence": "go-catalog-preflight-hardening.test.ts:365-381 pins the exporter-only lone-surrogate rule, and no test covers the check-to-pin window."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "git diff --stat ef95add..954492f lists only go-catalog.ts, export-site-data.py, the hardening test, plan.md, spec.md, and tech-debt.md."},
+    {"axis": "evidence_quality", "score": 4, "evidence": "Five probes and the 29-test focused file ran, but both full gates exited 1 in this session on shared-directory guards."}
+  ]
+}

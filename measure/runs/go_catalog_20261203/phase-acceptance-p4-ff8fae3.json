@@ -1,0 +1,104 @@
+{
+  "schema_version": 1,
+  "role": "phase-acceptance",
+  "track": "go_catalog_20261203",
+  "phase": "Phase 4: Gate runs and price each score from its run",
+  "baseline_sha": "ff8fae335e4061261770b181e12d08cd8e8ba55e",
+  "phase_base_sha": "1df133bcb05e2ce58f12eb9b158cc565139b49ca",
+  "role_base_sha": "ff8fae335e4061261770b181e12d08cd8e8ba55e",
+  "audited_head_sha": "ff8fae335e4061261770b181e12d08cd8e8ba55e",
+  "status": "fail",
+  "summary": "Phase 4 cannot pass at ff8fae3. The last passing Reviews A, B, and C target ec58ddb, where adversarial testing failed. Fix round 5 changed product code, but no Phase 4 re-review or adversarial pass followed it. Later bench_evidence commits also changed Phase 4 product files. The current selector does not require a valid public price. Two required strategy guards remain unmet. The prerequisites prevent fresh acceptance gate runs. The earlier Phase 5 gate excerpts report two exit-zero runs at this HEAD.",
+  "blocking_findings": [
+    "F1 [Blocker] phase-acceptance: The prerequisite audit results do not apply to the audited HEAD. Review A/B/C at ec58ddb pass, but adversarial-ec58ddb.json fails with ADV-1. Commit 3f89307 changes harness/go-catalog.ts after those reviews. No Phase 4 Review A, B, C or adversarial result targets 3f89307, 410a45d or ff8fae3. The test-only exception cannot extend an audit across this implementation change. Run all applicable Phase 4 reviews and adversarial testing on the accepted implementation before rerunning acceptance.",
+    "F2 [Blocker] phase-acceptance: The brief's unchanged-product assumption is false. The diff 3f89307..ff8fae3 changes README.md, harness/cron-daily.sh and harness/daily-pick.ts. Commits fd511a8 and 81ff7c6 change the selector contract. Further commits change the daily job, its schedule tests and publication behavior. These are not test-only or measure/runs-only commits. Review the actual integrated product and reconcile the Phase 4 criteria.",
+    "F3 [Blocker] phase-acceptance: The current daily selector can return an unpriced model as eligible. At harness/daily-pick.ts:384-388 live includes unpriced chat rows. Lines 437-439 filter only by provider, id shape and served membership. Lines 465-481 and 503-509, 546-563 use that result for selection. FR-5 at spec.md:264-270 requires a valid priced model and applies runnable to daily-pick.ts. The later bench_evidence FR-9 retires the policy-row requirement, but does not establish that a missing or invalid public price is eligible. The run-start preflight still rejects such a model; the selector nevertheless reports it as eligible. The eligibility test at lines 417-426 and 478-481 does not put an unpriced row in the served set or assert the exact candidate set. Reconcile the superseding contract and restore the public-price eligibility check.",
+    "F4 [Blocker] phase-acceptance: NET_GUARD is mandatory in test-strategy.md:71-73 and :543-556, but harness/tests/meta/fixtures/go-catalog/deny-fetch.mjs is absent. Green-ae8187c.log explicitly records that NET_GUARD was not run. The required no-network regression proof is missing. Supply the guard and its evidence, or obtain a committed accepted equivalent.",
+    "F5 [Blocker] phase-acceptance: The MARKER_RETIRED file guard fails. Spec.md:156-158 requires removal of reports/go-pricing.sha and test-strategy.md:91-92 requires its absence. The file still exists. The reader grep is clean, but that satisfies only the first clause. The PM owns the ignored file and its removal. This role did not delete it."
+  ],
+  "nonblocking_findings": [
+    "N1 [Nit] phase-acceptance: Green logs identify the Red family but do not identify their own provider or route. No Phase 4 Green log shows an OpenAI product-code author. The brief identifies the Green family as Claude. The independence check depends on that brief.",
+    "N2 [Nit] phase-acceptance: Phase 4.3 and later remediation logs label 8ca15d6 as phase_base_sha. This is the task 4.2 completion HEAD, not the phase base 1df133b. The cited implementation and test commits exist in the actual phase range. This acceptance records 1df133b as the phase base.",
+    "N3 [Nit] phase-acceptance: The prior Phase 5 gate excerpts pass the labeled GATE_PARSE check and report exit zero. Their cited managed output files no longer exist. This role cannot independently parse those complete outputs. It does not claim fresh gate evidence.",
+    "N4 [Nit] phase-acceptance: README.md retains the instruction to copy prices into harness/go-pricing.json when a model is unpriced. This predates the fix round 5 HEAD and conflicts with the description of frozen prices. Review the operational guidance with the integrated contract in F2 and F3."
+  ],
+  "evidence": [
+    "HEAD before and after the read-only checks is ff8fae335e4061261770b181e12d08cd8e8ba55e. Git status shows only the three declared untracked paths. The acceptance role base is this same HEAD.",
+    "Phase base 1df133b is the Phase 3 passing acceptance HEAD. Commit 5b501de is the first Phase 4 Red implementation of tests. Red-1df133b.log names that commit and the missing eligibility/preflight/CLI/wiring behavior. The plan marks all four tasks [x] with commits.",
+    "4.1: 5b501de adds the original tests; 8ec7d86 fixes the HTTP 404 stub, price floor and driver seams. Red-98c6ff0.log names the retry and reports its cases against the uncommitted Green tree. Green-redstate-4.2.log confirms 33 intended failures and 2 passing guards at the stashed Red state.",
+    "4.2: 3913308 implements eligibility, preflight, public-list, runnable batch filtering and selector integration. Green-ae8187c.log and both green-gate-*-4.2.log files report exit zero with 55 files and 1055 tests. The current run.sh:1266-1277 still places Go preflight before run_agent_container. Batch.sh:221-224 filters the local files; weekly.sh:51 and cron-daily.sh:783-784 use public-list.",
+    "4.3: fbd3a5f adds the score and legacy-consumer tests. Red-8ca15d6.log identifies the intended cost, hash, score carry, exit and restore failures. Commit c454a66 makes the five no-prior-score fixtures consistent with FR-4. Red-b545cfb.log records 22 score and 5 consumer passes against the Green tree. Green-redstate-4.4.log confirms 16 intended Red failures and 6 passing guards.",
+    "4.4 initial Green: 777f2b5 carries the implementation. Green-a966381.log reports the targeted files and regressions passing, and green-gate-*-4.4.log each reports 57 files and 1082 tests with exit zero. Current score.ts:211-215,371-374, grade.sh:98-120 and regrade-run.sh:97-124,180 retain the resolver, output path, failure mapping and restore logic. The recost and rescore paths remain in scope.",
+    "Fix round 1: 1305361 Red (red-1341485.log) records 7 failures and 8 guards. 4fea31a Green (green-9736815.log) reports 15 focused passes, and green-gate-*-4.4r1.log each holds 59 files, 1148 tests, exit zero. Review B at ef95add still failed on path and reader parity. Review C passed; Review A was inconclusive.",
+    "Fix round 2: 7644cfb Red (red-ef95add.log) records 7 failures and 22 guards. a86f511 Green (green-a8cf887.log) reports 29 focused passes, both gate logs 59 files, 1162 tests and exit zero. Review A/B/C at 954492f found the exporter escaped-surrogate discrepancy (RA-19/RB-5/RC-8).",
+    "Fix round 3: ea20217 Red (red-96dbe80.log) records four failures. 17bf18d Green (green-7f50dcf.log) records 31 and 27 focused passes, both gates 59 files and 1166 tests. Review C at e909959 passed; Review A and B found remaining restore and unreadable-candidate defects.",
+    "Fix round 4: 2d6709a Red (red-9a94457.log) holds 2 failed and 31 passed of 33. db3a908 Green (green-09424a0.log) reports 33 focused passes. Both gates had 1171 passes and 1 failure of 1172. Review A/B/C at ec58ddb pass and withdraw RA-20b/RA-20c. Regrade-run.sh:121-124 still refuses invalid candidates and checks the copy result.",
+    "Fix round 5: adversarial-ec58ddb.json records ADV-1 as a blocker. Commit fc94397 adds the separate 24-case adversarial test file. Commit 4536620 adds the 17-case parity file; red-faba820-parity.log holds 2 failed and 15 passed, exit 1. Commit 3f89307 adds only the UTF-8 guard in go-catalog.ts. Green-b6ef9bc.log records 17 parity passes, 33 regrade passes, 31 hardening passes, 24 adversarial regrade passes, 33 snapshot passes, 58 catalog passes and tsc exit zero. The full gate runs at that time failed. The code and focused Green evidence support the fix, not an independent review pass.",
+    "Late findings: plan.md:568-581 records RA-19/RB-5/RC-8, RA-20, RA-20b, RA-20c and ADV-1 as one-fix-round items. The metadata escalation key records the PM decision on round 5. Root tech-debt.md:669 records ADV-P4-1 CLOSED by 3f89307. The three passing reviews at ec58ddb resolve the earlier regrade findings. No independent audit result verifies the last fix.",
+    "The prerequisite inventory shows Phase 4 Review A/B/C pass artifacts at ec58ddb; adversarial-3a131a2.json is an earlier pass; adversarial-ec58ddb.json is a fail. No later Phase 4 artifact exists in any of those four roles. The Phase 6 Review A and Phase 5 adversarial results at d54579f have different scope and do not review the Phase 4 remediation. Browser review is not applicable per test-strategy.md:357-362.",
+    "Commit scope: git diff ec58ddb..3f89307 shows harness/go-catalog.ts plus a one-line harness/cron-daily.sh change. The fc94397 and 4536620 commits are test-only, but 3f89307 is not. The post-3f89307 diffs identify three changed Phase 4 product files: README.md, harness/cron-daily.sh (205 changed lines) and harness/daily-pick.ts (12 changed lines). Commits fd511a8, 81ff7c6, 798c276, 863916b and others carry bench_evidence product changes. The current HEAD cannot use the test-only exception.",
+    "Archived bench_evidence spec.md:2577-2602 explicitly retires the served-Go-id-plus-policy-row requirement. The old Phase 4 strategy at line 418 says that a model without a table row is never selected. The newer requirement supersedes that old rule but does not establish that an invalid public price is runnable. F3 distinguishes the valid-price check from the policy-row check. The selector currently removes both.",
+    "Historical SCHEDULE_SET: each recorded green-schedule-4.2, 4.4, 4.4r1, 4.4r2 -fails.txt contains the same 17 titles as schedule-base-4.2-fails.txt; set difference is empty for each. A5: the plan's historical both-gates-passed claims for those rounds match exit-zero logs. The plan accurately records the later nonzero gate results. No PASS=N, FAIL=0 or all-checks-pass claim occurs in the plan.",
+    "Gate count history: round 4 logs report 59 files, 1172 tests, including one known ISO rollover failure (RA-24 in root tech-debt.md:665). Round 5 logs report 62 files, 1271 tests with 6 failures default and 2 failures change. The difference is 99 cases: 24 regrade adversarial, 17 parity and 58 evidence-file tests. The prior Phase 5 acceptance reports 66 files and 1555 tests, 284 more than round 5; the two manifest files hold 9 plus 34 cases and the rest of the count growth comes from the intervening bench_evidence work.",
+    "Recorded GATE_LOGIC and GATE_CHANGE at the same ff8fae3 HEAD: accept-p5-gate-logic-ff8fae3.log:22-31 and accept-p5-gate-change-ff8fae3.log:22-31 hold Test Files 66 passed (66), Tests 1555 passed (1555), exit zero, and report zero FAIL lines. A Python labeled integer parser on each excerpt confirms GATE_PARSE for the excerpt. These are prior Phase 5 results, not tests run in this Phase 4 acceptance. Both managed output paths cited at line 7 are absent.",
+    "Static guards: git diff 1df133b..ff8fae3 over harness/go-pricing.json and harness/package.json is empty (FROZEN_PRICING, PKG_SAME). ONE_FETCHER returns exactly the two go-cost.ts hits. NO_BATCH_FETCH, NO_OLD_CATALOG_FLAG and MARKER_RETIRED reader clause return no hits. The marker itself exists and NET_GUARD preload does not exist.",
+    "The Phase 4 track changes product tests and fixtures, not framework contract tests or banned-term filters. The registry change 69c3fd6 orders the tracks; no Phase 4 resolution assertion appears in the added registry lines. Other-track registry entries are outside this phase. A3/A4/A7 framework-wide checks are out of scope; A5 was checked.",
+    "No model, network, timer, regrade, recost, export or shell redirection was used. Both fresh gate runs are deliberately withheld because the phase acceptance role requires the preceding audits to pass first."
+  ],
+  "commands": [
+    "git log -1 --format='%H %s'; git status --short (before and after) -> HEAD ff8fae335e4061261770b181e12d08cd8e8ba55e",
+    "git log --oneline 1df133b..ff8fae3; git log --oneline 3f89307..ff8fae3 -- README.md harness/cron-daily.sh harness/daily-pick.ts",
+    "git diff 3f89307..ff8fae3 --stat -- harness; git diff 3f89307..ff8fae3 --stat -- <all Phase 4 product paths> -> three overlapping product files changed",
+    "git diff 3f89307..ff8fae3 -- harness/daily-pick.ts harness/cron-daily.sh README.md; git show --stat 3f89307 4536620 fc94397; git show 3f89307 -- harness/go-catalog.ts",
+    "python3 -I audit artifact inventory -> latest applicable Reviews A/B/C pass at ec58ddb and adversarial fail at ec58ddb; no Phase 4 prerequisite pass after 3f89307",
+    "python3 -I historical Red/Green log summary extraction and failing-title set comparisons -> recorded tallies and zero new schedule titles",
+    "python3 -I labeled GATE_PARSE on prior Phase 5 excerpts -> 66=66 files, 1555=1555 tests, zero FAIL lines in each excerpt; managed outputs absent",
+    "git diff 1df133b..ff8fae3 -- harness/go-pricing.json harness/package.json -> empty",
+    "rg static guard patterns from test-strategy.md:78-92 -> ONE_FETCHER two allowed hits; other reader checks no hits",
+    "python3 -I pathlib exists checks -> deny-fetch.mjs false, reports/go-pricing.sha true",
+    "rg -n 'PASS=[0-9]+.*FAIL=0|all checks pass' measure/tracks/go_catalog_20261203/plan.md -> no hits; historical gate claims checked against logs",
+    "GATE_LOGIC and GATE_CHANGE requested heavy-run commands -> not run; required preceding Phase 4 audit passes missing"
+  ],
+  "changed_files": [
+    "measure/runs/go_catalog_20261203/phase-acceptance-p4-ff8fae3.json",
+    "measure/runs/go_catalog_20261203/phase-acceptance-p4-ff8fae3.log"
+  ],
+  "test_strategy_violations": [
+    "Required Review A/B/C and adversarial pass on the integrated implementation are missing (F1, F2).",
+    "Phase 4 NET_GUARD proof is missing (F4).",
+    "MARKER_RETIRED existence clause fails (F5)."
+  ],
+  "live_contract_violations": [
+    "The current selector does not enforce FR-5 valid public-price eligibility (F3)."
+  ],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "retry_implementation",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high (run_id 10138)",
+  "ratings": [
+    {"axis": "correctness", "score": 2, "evidence": "Daily-pick.ts:437-439 omits the public-price check required by FR-5, despite the run-start check remaining in run.sh:1266-1277."},
+    {"axis": "test_meaning", "score": 3, "evidence": "Red-faba820-parity.log and green-b6ef9bc.log demonstrate failing-first parity tests, but go-catalog-eligibility.test.ts:417-426 does not put an invalid-priced row in the served set."},
+    {"axis": "scope_discipline", "score": 2, "evidence": "The post-Phase-4 diff changes three Phase 4 product files under the separate bench_evidence track."},
+    {"axis": "evidence_quality", "score": 2, "evidence": "Review A/B/C at ec58ddb and the failing adversarial result precede the last fix, and the required NET_GUARD log is absent."}
+  ],
+  "reviewer_ratings": [
+    {"reviewer_role": "review-a", "reviewer_route": "minimax-cn-coding-plan/MiniMax-M3.1-Flash", "agreed": true, "score": 3, "evidence": "Review-a-3a131a2.json records its historical correctness findings and the marker gap, but does not establish the later integrated state."},
+    {"reviewer_role": "review-a", "reviewer_route": "claude-agent/sonnet#xhigh", "agreed": true, "score": 3, "evidence": "Review-a-ef95add.json correctly records the blocked mutation runs as inconclusive."},
+    {"reviewer_role": "review-a", "reviewer_route": "openai/gpt-6.2-sol#high (ra-quota pick review-a, run_id 8321)", "agreed": true, "score": 4, "evidence": "Review-a-954492f.json identifies RA-19, which Red-96dbe80.log and fix 17bf18d address."},
+    {"reviewer_role": "review-a", "reviewer_route": "openai/gpt-6.2-sol#high", "agreed": true, "score": 4, "evidence": "Review-a-e909959.json identifies the restore defect that red-9a94457.log reproduces."},
+    {"reviewer_role": "review-a", "reviewer_route": "openai/gpt-6.2-sol#high", "agreed": true, "score": 4, "evidence": "Review-a-ec58ddb.json verifies the routed regrade fixes, supported by the changed copy and restore code in db3a908."},
+    {"reviewer_role": "review-b", "reviewer_route": "openai/gpt-6.2-sol#high", "agreed": true, "score": 4, "evidence": "Review-b-3a131a2.json identifies the two defects that red-1341485.log and 4fea31a address."},
+    {"reviewer_role": "review-b", "reviewer_route": "openai/gpt-6.2-sol#high", "agreed": true, "score": 4, "evidence": "Review-b-ef95add.json keeps both parity and containment findings, which the next seven Red failures cover."},
+    {"reviewer_role": "review-b", "reviewer_route": "claude-agent/sonnet#xhigh", "agreed": true, "score": 4, "evidence": "Review-b-954492f.json detects the same exporter divergence as Review A and C, addressed in 17bf18d."},
+    {"reviewer_role": "review-b", "reviewer_route": "minimax-cn-coding-plan/MiniMax-M3#high", "agreed": true, "score": 4, "evidence": "Review-b-e909959.json finds both remaining regrade defects, reproduced in red-9a94457.log."},
+    {"reviewer_role": "review-b", "reviewer_route": "kimi-code-plan-cn/kimi-for-coding", "agreed": true, "score": 4, "evidence": "Review-b-ec58ddb.json verifies the candidate refusal and copy-result rules that remain in regrade-run.sh:121-124."},
+    {"reviewer_role": "review-c", "reviewer_route": "minimax-cn-coding-plan/MiniMax-M3.1-Flash", "agreed": true, "score": 3, "evidence": "Review-c-3a131a2.json records the historical API test gaps and the contract probes."},
+    {"reviewer_role": "review-c", "reviewer_route": "claude-agent/sonnet#xhigh", "agreed": true, "score": 3, "evidence": "Review-c-ef95add.json reports a parity gap and the repaired focused API cases."},
+    {"reviewer_role": "review-c", "reviewer_route": "kimi-code-plan-cn/kimi-for-coding (ra-quota pick review-c, run_id 8328)", "agreed": true, "score": 4, "evidence": "Review-c-954492f.json identifies RC-8, reproduced by round 3 Red and fixed in 17bf18d."},
+    {"reviewer_role": "review-c", "reviewer_route": "openai/gpt-6.2-sol#high", "agreed": false, "score": 1, "evidence": "Review-c-e909959.json passes restore behavior even though Review A and B on the same HEAD demonstrate missing restored score and stale economics."},
+    {"reviewer_role": "review-c", "reviewer_route": "openai/gpt-6.2-sol#high", "agreed": true, "score": 4, "evidence": "Review-c-ec58ddb.json verifies the routed regrade API fixes that db3a908 delivers."},
+    {"reviewer_role": "adversarial", "reviewer_route": "minimax-cn-coding-plan/MiniMax-M3.1-Flash", "agreed": true, "score": 3, "evidence": "Adversarial-3a131a2.json records 48 passes and six detected mutants at the early Phase 4 HEAD, not at the final implementation."},
+    {"reviewer_role": "adversarial", "reviewer_route": "openai/gpt-6.2-sol#high", "agreed": true, "score": 4, "evidence": "Adversarial-ec58ddb.json identifies ADV-1, which red-faba820-parity.log reproduces and 3f89307 changes."}
+  ]
+}

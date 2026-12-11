@@ -1,0 +1,15 @@
+Review A (correctness and architecture) second pass of go_catalog_20261203 Phase 1, range c83fac6..e4e2431 (fix round f89ce05..e4e2431).
+Result JSON: measure/runs/go_catalog_20261203/review-a-e4e2431.json (status fail, retry_implementation).
+
+MEASURE_AGENT_RESULT
+role: measure-review-a-correctness
+status: complete
+track: go_catalog_20261203
+phase: Phase 1: Normalize the public catalog
+commits: none
+tests_run: heavy-run.sh BENCH_META=1 npx vitest run tests/meta/go-catalog.test.ts --maxWorkers=1 -> Test Files 1 passed (1), Tests 58 passed (58); npx tsc --noEmit --strict ... go-catalog.ts go-cost.ts -> exit 2 (go-catalog.ts(177,36) TS2345); FROZEN_PRICING=ok; PKG_SAME=ok
+files_changed: measure/runs/go_catalog_20261203/review-a-e4e2431.json, measure/runs/go_catalog_20261203/review-a-e4e2431.log
+plan_updates: none
+known_failures: RA-8 Blocker: the RA-6 removal in fdf4b24 removed the type narrowing, and strict tsc fails at harness/go-catalog.ts:177 (TS2345, unknown passed to modelOverrides); the same command exited 0 at f89ce05
+handoff: Fixed: RA-1 to RA-7, RB-1, RC-4, and RB-2/RC-3 for the log lines. Route RA-8 to Green: keep the isRecord narrowing of input and output without a dead branch, then rerun strict tsc and the focused test. Nonblocking: RA-9 override cache check at go-catalog.ts:120 has no test; RA-10 repeated-id error at :153 keeps a raw id and the multipliers escape at :175 has no test; RA-11 vacuous 'victim' assertion at go-catalog.test.ts:568; RA-12 non-object 'go' maps to null at :129. No repository file was edited; the ARTIFACT mutant ran on an in-memory copy.
+END_MEASURE_AGENT_RESULT

@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "role": "phase-acceptance",
+  "track": "go_catalog_20261203",
+  "phase": "Phase 5: Verify raw score economics and regrade",
+  "baseline_sha": "ff8fae335e4061261770b181e12d08cd8e8ba55e",
+  "phase_base_sha": "9d6ecb01d99306ef6a3e12ab804899535141af0c",
+  "role_base_sha": "ff8fae335e4061261770b181e12d08cd8e8ba55e",
+  "audited_head_sha": "ff8fae335e4061261770b181e12d08cd8e8ba55e",
+  "status": "pass",
+  "summary": "Phase 5 passes at ff8fae3. All seven tasks are [x] with SHAs and evidence that match the logs. Red 5.1 shows 8 intended failures of 9 for the absent script; Green 5.2 shows 9 passes. Both full gates rerun at HEAD exit 0 with 66 files and 1555 tests (the 65-file, 1521-test recorded baseline plus the 34-case adversarial test file), new_red 0. The unchanged-totals rule reproduces independently: 537 live manifest lines match all three saved manifests, 24 ranked arm rows (12 A, 12 B) and 12 ranked totals match the baseline, the Pi hash and trusted lists match, and both trusted-list diffs are empty. Review A round 2 and the adversarial role passed at d54579f; the two later commits are tests-only and measure-only. The timer is active with the next run 2026-12-12 01:00 ICT. No blocking finding remains.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "N1 [Nit] phase-acceptance: The recorded Phase 5 gate logs (gate-logic.log, gate-change.log) hold the labeled summaries 65 passed (65) and 1521 passed (1521) but no explicit shell exit line, so the 'exits 0' claim in plan task 5.3 rests on the summaries alone. Not blocking: both gates rerun at HEAD ff8fae3 in this acceptance exit 0 (accept-p5-gate-logic-ff8fae3.log, accept-p5-gate-change-ff8fae3.log), which supersedes the missing exit line, and Review A round 2 made the same observation."
+  ],
+  "evidence": [
+    "HEAD is ff8fae335e4061261770b181e12d08cd8e8ba55e before and after both gate reruns; the tracked tree is clean apart from the declared untracked paths .opencode/, harness/harness/ and harness/wt.txt.",
+    "Every Phase 5 task 5.1 to 5.7 is [x] in plan.md with a reachable commit SHA and evidence paths: cde70a7 (5.1), f5bef1c (5.2), 95d77df (5.3), 56fcc18 (5.4), 5daecc2 (5.5), b0e84cf (5.6), 9db6e45 (5.7); 6.1a is [x] at e3d6563 and 6.1 at d54579f; no [~] or [b] marker remains and only Phase 6 task 6.2 is open.",
+    "Red 5.1: red-p5-9d6ecb0.log records exit 1 with 8 failed and 1 passed (9); all 8 failures print the missing-script error for harness/score-go-manifest.py (python3 exit 2) and the fixture guard passes without the script, matching the plan's case list name for name.",
+    "Green 5.2: green-p5-0917487.log records 9 passed (9), py_compile exit 0, and the 537-line smoke manifest with 536 hashes and the known 0-byte INVALID_JSON sentinel runs/control-sensitivity-b-image-response-21-muft54l5-e0f89a/artifacts/score.json.",
+    "Recorded gates: gate-logic.log and gate-change.log each end with 'Test Files  65 passed (65)' and 'Tests  1521 passed (1521)' and hold 0 lines starting with FAIL; they pass GATE_PARSE (nonblocking N1 covers the absent exit line).",
+    "Gate rerun at HEAD: GATE_LOGIC and GATE_CHANGE through heavy-run.sh exit 0 each with 'Test Files  66 passed (66)' and 'Tests  1555 passed (1555)' — the recorded 65 files / 1521 tests plus the 34-case score-go-manifest-adversarial.test.ts committed at 3488978 (1521+34=1555) — and 0 lines starting with FAIL; GATE_PARSE passes on both new logs and new_red is 0.",
+    "Unchanged totals reproduced read-only at HEAD: the live manifest of 537 score files (rc 0, 536 hashes, 1 INVALID_JSON sentinel) is byte-identical to score-go-before.sha256, score-go-after.sha256 and score-go-61a.sha256; cmp of all three pairs exits 0.",
+    "Ranked rows reproduced read-only: the live benchmark.json and benchmark-baseline.json each yield 24 ranked arm rows (12 arm A, 12 arm B) with identical model, arm, total, runs and sorted repeat totals, matching ranked-arms-before.json and ranked-arms-after-61a.json; every headline equals the median_low of its repeats (0 mismatches); ranked-totals-before/after hold 12 rows each and match their extractions; ranked-arms-61a.diff and ranked-totals.diff are 0 bytes; ranked-arms.diff holds exactly the three first-export changes the plan names (hy4-flash-free A repeat 94.5 to 93.4, longcat-2.5 B 94.2 to 94.0, qwen3.8-flash B repeat 97.5 to 96.4).",
+    "Pi hash identical: cmp pi-before.txt pi-after.txt and cmp pi-before.txt pi-61a.txt exit 0; all hold PI_RUNS=95 and PI_SHA=75a26fe8078f986addf97483b59c89776094d6649f10a6ce1aeec74c3ed32007; the adversarial role recomputed it independently from 95 runs and 277 files.",
+    "Trusted lists: trusted-before.txt holds 136 ids and is a subset of the 138-id trusted-after.txt; the only additions are a-doubao-seed-evolving-ark1128p-r1 and a-glm-5-3-flash-ark1128p-r1 as the plan states; both reference lists (rigor_a_h 130 ids, provenance_untracked 138 ids) are non-empty subsets with no missing id; trusted-list-diff.log and trusted-list-diff-61a.log are 0 bytes; trusted-61a.txt equals trusted-after.txt.",
+    "Regrade evidence: regrade.log ends with 'REGRADE-ALL END 2026-12-11T06:46:13+07:00 ok=139 not-ok=14 skipped=158' and holds 13 restore lines each with a cause (12 provenance schema-2 failures on old w38/w39 runs, 1 grade.sh exit 4); 142 '] REGRADED total=' lines reconcile as 140 valid plus 2 invalid (b-deepseek-v4-1-flash-2026w43-r1 total=null valid=false and the doubao Ark rc=1), matching the F2 correction recorded in measure/tech-debt.md.",
+    "Six load-affected runs were retried once each through heavy-run.sh and matched the baseline: b-deepseek-v4-1-flash-2026w43-r1 97.7 and a-doubao-seed-evolving-ark1128p-r1 91.9 valid=true exit 0 (regrade-retry.log), a-mimo-v2-6-flash-2026w46-r1 95.7 valid=true rc=0 (regrade-retry-57.log), b-longcat-2-5-2026w49-r1 94.2, a-hy4-flash-free-2026w48-r2 94.5 and b-qwen3-8-flash-2026w47-r1 97.5, each attempt 1 with rc=0, valid=true and an explicit MATCH line (regrade-retry-61a.log, loads 1.46/1.60/2.88 on 12 cpu).",
+    "The recorded deviations all sit in committed text: the plan 5.5 decision accepts the 14 not-ok runs as regrade-exempt (test-strategy row 5.5 requires REGRADED lines with a labeled positive count and causes on restore lines, not not-ok=0); the grading reliability defect (Playwright EADDRINUSE on ports 44778/46602, contended-host swap above the 2000MB budget) is recorded in measure/tech-debt.md lines 527-594 together with Review A F2-F6 and adversarial ADV-P5-1 to ADV-P5-4.",
+    "Review A round 2 at d54579f passes (review-a-p6-d54579f.json: status pass, blocking_findings empty, retry_recommendation none; log records 'PASS: review-a gate passed'). The adversarial role at d54579f passes (adversarial-p5-d54579f.json: status pass, four synthetic-only findings routed to tech debt; log records 'PASS: adversarial-testing gate passed', exit 0).",
+    "Commits after the reviewed HEAD d54579f: 3488978 touches only harness/tests/meta/score-go-manifest-adversarial.test.ts and ff8fae3 touches only measure artifacts (review and adversarial results, tech-debt notes, plan text). Both qualify under the tests-only/measure-only exception, so the Review A and adversarial results apply at the audited HEAD, which this acceptance records as ff8fae3.",
+    "The timer is active now: systemctl --user is-active prints active and list-timers shows the next run Sat 2026-12-12 01:00:00 +07; timer-start.log records the restart at 08:53:30 +07 after the trusted-list and ranked-totals checks, and timer-stop.log the stop at 03:02:46 +07 before the regrade (timer inactive; service 'failed' from the earlier 01:02:05 run, not active or activating).",
+    "The tracked docs/ tree is clean (git diff --name-only HEAD -- docs is empty) and the regenerated docs/assets/data/benchmark.json is byte-identical to benchmark-baseline.json (cmp exits 0); the export runs exit 0 for both scripts in export.log, export-61a.log and export-61a-post-retry.log.",
+    "The exact phase diff 9d6ecb01..ff8fae3 adds harness/score-go-manifest.py, harness/tests/meta/score-go-manifest.test.ts, harness/tests/meta/score-go-manifest-adversarial.test.ts and the score-sample.json fixture, plus measure/runs evidence, the plan and tech-debt notes. It changes no contract test, no filter and no measure/tracks.md entry, so A3, A4, A6 and A7 are out of scope for this phase.",
+    "A5: grep -nE 'PASS=[0-9]+.*FAIL=0|all checks pass' over plan.md finds no hit, and the plan's 5.3 claim (exits 0, 65 files, 1521 tests) matches the recorded logs.",
+    "FROZEN_PRICING, PKG_SAME and the registry: git diff --quiet 9d6ecb01..ff8fae3 -- harness/go-pricing.json harness/package.json measure/tracks.md exits 0.",
+    "The acceptance wrote only under measure/runs/go_catalog_20261203/: phase-acceptance-p5-ff8fae3.json, phase-acceptance-p5-ff8fae3.log, accept-p5-gate-logic-ff8fae3.log, accept-p5-gate-change-ff8fae3.log. The session permission layer denied shell redirection and file copies, so the two gate logs hold exact excerpts of the completed shell tool results and cite the complete 1797-line and 1791-line output paths, as the a20e0a6 acceptance did."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git log --oneline 9d6ecb01..ff8fae3; git status --porcelain; git show --stat 3488978 and ff8fae3 (commit-scope check for the tests-only exception)",
+    "python3 -I live manifest recomputation over 537 score files vs the three saved manifests -> rc 0, byte-identical, 1 known sentinel",
+    "python3 -I ranked arm and totals extraction from benchmark-baseline.json and docs/assets/data/benchmark.json vs the four saved row files -> 24 arm rows (12 A, 12 B), 12 totals rows, all equal; median_low check 0 mismatches",
+    "python3 -I trusted-list set relations -> 136 subset of 138, additions exactly the two Ark runs, both reference lists subsets with no missing id",
+    "cmp of score-go-before/after/61a, pi-before/after/61a, trusted-after/61a, ranked-totals-before/after, ranked-arms-before/after-61a, benchmark-baseline.json vs docs/assets/data/benchmark.json -> all exit 0",
+    "grep on gate-logic.log and gate-change.log -> 'Test Files  65 passed (65)', 'Tests  1521 passed (1521)', 0 lines starting with FAIL",
+    "TMPDIR=/tmp/pg-green heavy-run.sh -c 'cd harness && set -o pipefail && npm run test:meta:logic' -> Test Files 66 passed (66), Tests 1555 passed (1555), GATE_LOGIC_EXIT=0, 0 FAIL lines",
+    "TMPDIR=/tmp/pg-green heavy-run.sh -c 'cd harness && set -o pipefail && BENCH_TRACK=change npm run test:meta:logic' -> Test Files 66 passed (66), Tests 1555 passed (1555), GATE_CHANGE_EXIT=0, 0 FAIL lines",
+    "grep -c '^FAIL' on both managed gate outputs -> 0; grep -c '] REGRADED total=' regrade.log -> 142; grep for REGRADE-ALL END and restore causes -> matches plan",
+    "systemctl --user is-active lending-desk-daily.timer -> active; list-timers -> next Sat 2026-12-12 01:00:00 +07",
+    "grep -nE 'PASS=[0-9]+.*FAIL=0|all checks pass' plan.md -> no hit (A5)",
+    "git diff --quiet 9d6ecb01..ff8fae3 -- harness/go-pricing.json harness/package.json measure/tracks.md -> 0; git diff --name-only HEAD -- docs -> empty",
+    "grep for [~] and [b] markers in plan.md -> none; only task 6.2 remains open"
+  ],
+  "changed_files": [
+    "measure/runs/go_catalog_20261203/phase-acceptance-p5-ff8fae3.json",
+    "measure/runs/go_catalog_20261203/phase-acceptance-p5-ff8fae3.log",
+    "measure/runs/go_catalog_20261203/accept-p5-gate-logic-ff8fae3.log",
+    "measure/runs/go_catalog_20261203/accept-p5-gate-change-ff8fae3.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "volcengine-agent-plan/glm-5.3-flash (run_id 10133)",
+  "ratings": [
+    {"axis": "correctness", "score": 5, "evidence": "All seven Phase 5 tasks hold committed SHAs and evidence that matches the logs, and the unchanged-totals rule reproduces exactly at HEAD ff8fae3."},
+    {"axis": "test_meaning", "score": 5, "evidence": "Red 5.1 fails 8 of 9 for the absent script with exact-case names; the committed suites total 43 manifest cases (9 Red + 34 adversarial); both gates rerun green at 1555 tests with new_red 0."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "The exact phase diff adds the manifest script, its tests and fixture, and measure evidence; go-pricing.json, package.json and measure/tracks.md have empty diffs."},
+    {"axis": "evidence_quality", "score": 4, "evidence": "Every claim cites a log, a cmp exit or a recomputed comparison; the recorded gate logs lack an explicit exit line (nonblocking N1), which the exit-0 rerun at HEAD supersedes."}
+  ],
+  "reviewer_ratings": [
+    {"reviewer_role": "review-a", "reviewer_route": "openai/gpt-6.2-sol#high", "agreed": true, "score": 5, "evidence": "review-a-p6-d54579f.json re-verified F1 closure with independent 24-arm, 56-repeat, manifest, Pi and trusted comparisons; I reproduced the same comparisons read-only and agree with the PASS verdict."},
+    {"reviewer_role": "adversarial", "reviewer_route": "openai/gpt-6.2-sol#high", "agreed": true, "score": 5, "evidence": "adversarial-p5-d54579f.json ran an independent strict reference over all 537 live lines plus synthetic-only probes; all four findings are recorded in measure/tech-debt.md and my independent manifest recomputation agrees."}
+  ]
+}

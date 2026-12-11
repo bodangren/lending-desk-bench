@@ -1,0 +1,12 @@
+MEASURE_AGENT_RESULT
+role: measure-review-b-security
+status: complete
+track: go_catalog_20261203
+phase: Phase 1: Normalize the public catalog
+commits: none
+tests_run: TMPDIR=/tmp/pg-green heavy-run.sh -c "cd harness && set -o pipefail && mkdir -p /tmp/pg-green && BENCH_META=1 npx vitest run tests/meta/go-catalog.test.ts --maxWorkers=1" => Test Files 1 passed (1); Tests 58 passed (58). Two read-only tsx probes of parsePublicCatalog made no file change.
+files_changed: measure/runs/go_catalog_20261203/review-b-e4e2431.json, measure/runs/go_catalog_20261203/review-b-e4e2431.log
+plan_updates: none
+known_failures: none
+handoff: Verdict PASS on audited HEAD e4e2431 (fix round range f89ce05..e4e2431). RB-1 fixed: harness/go-catalog.ts:167-169 rejects the ids `__proto__`, `constructor`, and `prototype`; the probe confirmed that `Object.getPrototypeOf(models)` stays `Object.prototype` and no global pollution occurs. RB-2 fixed: `logId` at harness/go-catalog.ts:25-28 passes each id through `JSON.stringify` unless it matches `^[A-Za-z0-9._-]+$`; six control-character ids each printed one line with no raw newline. RB-3 fixed: `assertCallsWithoutCredentials` at harness/tests/meta/go-catalog.test.ts:79-98 lower-cases header names from plain objects, `Headers` instances, and entry arrays, and runs on each of the six public paths. RB-4 fixed: harness/tests/meta/go-catalog.test.ts:724 asserts `GO_CATALOG_URL` on each credentialed call. The fix adds no new security defect. The fix round did not change harness/go-cost.ts. Each `reason` string is a fixed literal. One new nonblocking finding, RB-5 [Nit]: the whole-catalog throw at harness/go-catalog.ts:153 prints the raw id for a repeated id. That line predates the fix round and has no caller that logs it in this phase. A2 and A6 are not applicable for this phase. No question for the user. This role makes no commit and changes no product file.
+END_MEASURE_AGENT_RESULT

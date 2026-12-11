@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "role": "measure-review-c-ux-api",
+  "track": "go_catalog_20261203",
+  "phase": "Phase 2: Store and resolve run snapshots",
+  "baseline_sha": "2cd163b",
+  "phase_base_sha": "3290024",
+  "role_base_sha": "2cd163b",
+  "audited_head_sha": "eaecf4a",
+  "contract_applicability": "applicable",
+  "status": "fail",
+  "summary": "RC-1, RC-2, and RC-3 are fixed. RC-4 and RC-5 remain in technical debt. All 26 focused tests pass. The fix adds recursive removal of directories to the snapshot writer. The exported types and loader error contract remain compatible.",
+  "blocking_findings": [
+    "RC-6 [Blocker] review-c: harness/go-catalog.ts:232-235,250 now recursively removes any directory whose name matches go-catalog-*.json, including its contents. The name filter does not check the entry type. FR-4 (spec.md:162-166) and plan task 2.2 authorize replacement of snapshot files, not directory trees. Before the fix, removal of a dated directory failed instead of deleting its contents. Restrict replacement to snapshot files and fail without deleting a directory. Rationale: the writer can return success after it removes run artifacts that are not snapshot files."
+  ],
+  "nonblocking_findings": [],
+  "evidence": [
+    "git rev-parse HEAD returned eaecf4a108db18d8166f685df14dc1b300ef034c before and after the focused test. The supplied fix range is 2cd163b..eaecf4a, with Green commit e699c26.",
+    "Applicability: test-strategy.md:262-267 requires API review for envelope keys, GoSnapshotError, and the loader result. The phase diff changes harness/go-catalog.ts, harness/go-cost.ts, and harness/tests/meta/go-catalog-snapshot.test.ts. It changes no browser page or HTTP route.",
+    "RC-1 fixed: harness/go-catalog.ts:232-235,266-275 counts every matching name. It rejects multiple candidates and malformed names. Tests at harness/tests/meta/go-catalog-snapshot.test.ts:337-387 cover the two loader cases and replacement of a malformed-name file.",
+    "RC-2 fixed: harness/go-catalog.ts:285 requires exact equality with GO_CATALOG_URL. Tests at harness/tests/meta/go-catalog-snapshot.test.ts:446-466 reject both a malformed URL and a different HTTPS URL.",
+    "RC-3 fixed: harness/go-catalog.ts:211-228 verifies calendar fields before it computes the date. Lines 286-289 reject impossible timestamps and date mismatches. Tests at harness/tests/meta/go-catalog-snapshot.test.ts:393-444 cover the writer, invalid stored date, and mismatched file date.",
+    "RC-4 not fixed: harness/go-catalog.ts:299 still sets deepseek_rate to off-peak. The orchestrator recorded this nonblocking item at tech-debt.md:577.",
+    "RC-5 not fixed: harness/tests/meta/go-catalog-snapshot.test.ts:78-81 still casts the loader result to GoPricing. The orchestrator recorded this nonblocking item at tech-debt.md:578.",
+    "The writer signature remains synchronous and returns void at harness/go-catalog.ts:242. Line 244 writes exactly url, fetched_at, sha256, and raw_body. The GoSnapshotError class at lines 199-204 is unchanged.",
+    "The loader signature at harness/go-catalog.ts:261-263 still returns a Promise of the snapshot result or null. Lines 264-280 return null for absence and throw GoSnapshotError for invalid candidates. Lines 282-299 retain the four-key, raw-body, hash, and catalog checks.",
+    "The fix range does not change harness/go-cost.ts. The loader result still fits RecostInput at harness/go-cost.ts:87-89. The existing recost tests pass with the snapshot and provider-prefixed model ids.",
+    "RC-6: the diff at harness/go-catalog.ts:250 changes rmSync(join(runDir, name)) to recursive removal. The candidate filter at lines 232-235 accepts names without checking whether the entry is a file. This is a new data loss risk in the changed lines. The audit did not reproduce the directory removal.",
+    "The focused test returned 26 passed in one test file. The Red log red-2cd163b.log records the eight new tests failing before Green. The independent test run after Green passes all eight.",
+    "Green logs green-gate-default-2.2r1.log and green-gate-change-2.2r1.log each show 932 tests passed and GATE_EXIT=0. green-tsc-2.2r1.log records TSC=0. The audit did not repeat the full gates.",
+    "The frozen table and package guard returned exit 0. Git status showed the same three untracked paths before and after the audit. The audit authored only the two supplied artifacts."
+  ],
+  "commands": [
+    "git rev-parse HEAD 3290024 2cd163b eaecf4a",
+    "git diff --name-status 3290024..eaecf4a",
+    "git diff --name-status 2cd163b..eaecf4a",
+    "git diff 2cd163b..eaecf4a -- harness/go-catalog.ts harness/tests/meta/go-catalog-snapshot.test.ts tech-debt.md",
+    "git log --oneline 2cd163b..eaecf4a",
+    "TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && mkdir -p /tmp/pg-green && BENCH_META=1 npx vitest run tests/meta/go-catalog-snapshot.test.ts --maxWorkers=1\" -> 1 file, 26 tests passed",
+    "git diff --quiet 3290024..eaecf4a -- harness/go-pricing.json harness/package.json -> exit 0",
+    "git rev-parse HEAD; git status --short"
+  ],
+  "changed_files": [],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "retry_implementation",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis": "correctness", "score": 3, "evidence": "The 26 focused tests pass, but harness/go-catalog.ts:250 can remove directory contents outside the snapshot contract."},
+    {"axis": "test_meaning", "score": 4, "evidence": "The Red log records eight failing tests that pass now, but the replacement test at go-catalog-snapshot.test.ts:376-387 creates only a regular file."},
+    {"axis": "scope_discipline", "score": 4, "evidence": "The fix range changes the planned source and test files, but harness/go-catalog.ts:250 expands removal beyond snapshot files."},
+    {"axis": "evidence_quality", "score": 4, "evidence": "The focused run, exact diff, and Green logs support the contract checks; the directory removal finding uses static evidence."}
+  ]
+}

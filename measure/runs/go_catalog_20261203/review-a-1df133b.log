@@ -1,0 +1,12 @@
+MEASURE_AGENT_RESULT
+role: measure-review-a-correctness
+status: complete
+track: go_catalog_20261203
+phase: Phase 3: Edit shelved card scope
+commits: none
+tests_run: python3 -I measure/runs/go_catalog_20261203/card-scope-check.py PASS (exit 0); exact-line log check 0, empty fixture 1, missing log 2; git diff --check PASS
+files_changed: review-a-1df133b.json, review-a-1df133b.log
+plan_updates: none
+known_failures: no blockers; two nonblocking record findings (RA-P3-1 stale estimated_tasks, RA-P3-2 scope command omits evidence paths)
+handoff: Phase 3 review passes. The exact card edits, preserved route, and board rows match the plan. Record the two nonblocking findings as technical debt. No full harness gates apply.
+END_MEASURE_AGENT_RESULT

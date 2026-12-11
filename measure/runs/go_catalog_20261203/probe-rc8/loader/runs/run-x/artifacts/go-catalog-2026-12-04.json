@@ -1,0 +1,6 @@
+{
+  "url": "https://opencode.ai/inference/go/v1/models",
+  "fetched_at": "2026-12-04T10:00:00.000Z",
+  "sha256": "31dd41b133ef56bff6b6cb160e7cb42399007a9e145da6f744f0fc5f97f2d07d",
+  "raw_body": "{\"object\":\"list\",\"data\":[{\"id\":\"m1\",\"type\":\"chat\",\"cost\":{\"text\":{\"input\":{\"price\":1},\"output\":{\"price\":2}}},\"note\":\"\\ud800\"}]}"
+}

@@ -1,0 +1,16 @@
+Review C (UX and API contract), second pass of Phase 1 on audited HEAD e4e2431. Fix round range f89ce05..e4e2431. Result JSON: measure/runs/go_catalog_20261203/review-c-e4e2431.json.
+
+Pass 1 items: RC-1 fixed. RC-3 fixed for the reported newline probe, with a residual in RC-9. RC-4 fixed. RC-2, RC-5, RC-6, and RC-7 keep their dispositions and are not re-raised.
+
+MEASURE_AGENT_RESULT
+role: measure-review-c-ux-api
+status: complete
+track: go_catalog_20261203
+phase: Phase 1: Normalize the public catalog
+commits: none
+tests_run: heavy-run of `BENCH_META=1 npx vitest run tests/meta/go-catalog.test.ts --maxWorkers=1` passed (Test Files 1 passed (1); Tests 58 passed (58)); `npx tsc --noEmit --strict` on go-catalog.ts and go-cost.ts FAILED, exit 2, one error at go-catalog.ts(177,36) TS2345 (the same command exited 0 at f89ce05); the same tsc command passes on provenance.ts, score.ts, doctor.ts, collect.ts, source-signals.ts, and execution-identity.ts; in-memory tsx probes of parsePublicCatalog and of the runner list check; FROZEN_PRICING=ok; PKG_SAME=ok
+files_changed: measure/runs/go_catalog_20261203/review-c-e4e2431.json, measure/runs/go_catalog_20261203/review-c-e4e2431.log
+plan_updates: none
+known_failures: RC-8 Blocker: the fix round deleted the guard `if (!isRecord(input) || !isRecord(output)) throw new Error("missing base prices");` in harness/go-catalog.ts, so tsc --strict fails at harness/go-catalog.ts:177 (TS2345, unknown is not assignable to Record<string, unknown>). Runtime behavior is unchanged, and no test or gate runs tsc.
+handoff: Status fail with one blocker. Route RC-8 to Green once: restore a narrowing guard before modelOverrides(input, output) in harness/go-catalog.ts, then prove it with `npx tsc --noEmit --strict --target es2023 --module esnext --moduleResolution bundler --skipLibCheck --types node go-catalog.ts go-cost.ts` through heavy-run (exit 0) and rerun the focused test. State per pass 1 item: RC-1 fixed (test 'ARTIFACT: runner list' fails in an in-memory mutation when the provenance.ts entry is removed); RC-3 fixed for the newline, CR, and ESC probes, with residual raw U+2028, U+2029, U+0085, and DEL in RC-9 (Nit); RC-4 fixed ({ go: null } gives monthly_usage_usd null). API check: the exports GoRunModel, NormalizedGoCatalog, and parsePublicCatalog are unchanged, go-cost.ts has no diff in the fix round, and the change is stricter rejection only. Log format check: one stable prefix, console.error only, and the token is the bare id for [A-Za-z0-9._-]+ or a JSON-quoted id for any other id. RC-10 (Nit, for the plan owner): spec.md:76 and :271 and the strategy row 'Log lines' do not record the quoting rule. RC-9 may go to tech-debt.md, because a log line is not a wrong delivered result. This is round 2 of the phase, so the late-finding stop rule does not apply yet. No question for the user.
+END_MEASURE_AGENT_RESULT

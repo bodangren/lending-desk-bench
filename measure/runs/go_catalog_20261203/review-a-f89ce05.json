@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "role": "measure-review-a-correctness",
+  "track": "go_catalog_20261203",
+  "phase": "Phase 1: Normalize the public catalog",
+  "baseline_sha": "c83fac6",
+  "audited_head_sha": "f89ce05",
+  "status": "fail",
+  "summary": "parsePublicCatalog and fetchPublicCatalog are correct against FR-1, FR-2, FR-3 (scope of Phase 1), and FR-6. The fetchCatalogIds refactor keeps its behavior. The only runner-list change is the go-catalog.ts entry. One blocker: the test-strategy section 7 row 'ARTIFACT: runner list' has no test, so a removal of the harness/go-catalog.ts entry from runner_sha256 fails no test. Six nonblocking items cover weak test checks, silent defaults for non-object cache fields, dead code, and one regression claim without a saved log.",
+  "blocking_findings": [
+    "RA-1 [Blocker] review-a: test-strategy.md section 7 requires the case 'ARTIFACT: runner list' (the runner_sha256 block of harness/provenance.ts holds harness/go-catalog.ts). No test file holds this case: a grep for 'go-catalog\\.ts|ARTIFACT:' over harness/**/*.test.ts finds only two comment and message strings in tests/meta/go-catalog.test.ts:14 and :101. The mutant 'delete the harness/go-catalog.ts line at harness/provenance.ts:122' fails no test. Add an ARTIFACT:-prefixed test that reads the runner_sha256 list of currentHashes() (or the source block) and asserts the entry. Rationale: the strategy names this row as the defense for the plan task 1.2 deliverable; without it the runner hash can silently omit the new parser module, and stored runs then read fresh after a parser change."
+  ],
+  "nonblocking_findings": [
+    "RA-2 [Nit] review-a: tests/meta/go-catalog.test.ts:590-600 'fetchCatalogIds credential guard' checks 'no log line holds the token' on a one-call success path that emits zero console.error lines, so the loop at :597 cannot fail (A4 vacuous). It also does not assert the returned ids, so a decoding mutant that returns [] passes this test. Rationale: schedule-tests/catalog-fetch-retry.test.ts:60-116 covers the ids and the token on retry paths, so the risk is low; make the Phase 1 guard use a retry step and assert toEqual(['a','b']).",
+    "RA-3 [Nit] review-a: tests/meta/go-catalog.test.ts:515-517 asserts the absence of 'authorization' and 'cookie' only on the first fetchPublicCatalog case, only as lowercase keys of a plain-object headers value. A mutant that sends 'Authorization' or a Headers instance passes. Strategy row 'fetchPublicCatalog' says no authorization header under any case. Rationale: the implementation passes no init (harness/go-cost.ts:295), so the code is correct today; the guard is weaker than the strategy row.",
+    "RA-4 [Nit] review-a: tests/meta/go-catalog.test.ts:547-550 matches attempt lines with /^go-\\w+: .../ instead of the exact credentialed text 'go-cost: catalog attempt ...'. Strategy row 'Retry parity' says the attempt lines equal the credentialed path text. Rationale: a prefix drift in the shared helper for one caller only is not detected.",
+    "RA-5 [Nit] review-a: harness/go-catalog.ts:60, :114, and :122-123 treat a present but non-object 'cache' value (for example null, 5, or \"x\") as absent and map cache read and cache write to 0, and treat a non-object 'go.monthly_usage' as null. FR-1 says a malformed item rejects only that model. Rationale: a malformed cache field gives a silent zero cache price instead of a rejection line; the public endpoint does not send this shape today.",
+    "RA-6 [Nit] review-a: harness/go-catalog.ts:163 ('if (!isRecord(input) || !isRecord(output)) throw ...') is unreachable, because ratesFor at :162 already throws for the same condition. Rationale: dead code; it exists only to narrow types for modelOverrides.",
+    "RA-7 [Nit] review-a: the plan task 1.2 Result line and measure/runs/go_catalog_20261203/green-11a66bc.log claim that schedule-tests/catalog-fetch-retry.test.ts passed, but no saved log holds its labeled summary, and the test:meta:logic gate logs do not include schedule-tests. Rationale: the claim is likely true (the refactor at harness/go-cost.ts:252-288 keeps each log line and throw), but it has no file behind it (A5 evidence quality)."
+  ],
+  "evidence": [
+    "git rev-parse HEAD = f89ce056e5fc202302c70c727e78a92dc2b3806c, equal to audited_head_sha f89ce05.",
+    "Range c83fac6..f89ce05 changes outside measure/: harness/go-catalog.ts, harness/go-cost.ts, harness/provenance.ts, the fixture, and tests/meta/go-catalog.test.ts. This equals the Phase 1 scope guard of test-strategy.md section 7.",
+    "FR-1 chat-only: harness/go-catalog.ts:154 skips decision and embedding rows; :156 rejects other non-chat rows with a log line; tests 'prices chat ids only and rejects nothing' and 'keeps a decision row with an input-only override unpriced and unrejected' pass.",
+    "FR-1 envelope and repeated ids: harness/go-catalog.ts:132-148 throw for non-JSON, non-object, object != list, non-array data, and a repeated string id across all types; six 'throws for ...' tests pass.",
+    "FR-1 per-model rejection: harness/go-catalog.ts:169-173 log 'go-catalog: rejecting model=<id> reason=<reason>' with id=<unknown> for a row with no string id; 8 bad-TTL, 1 duplicate-TTL, 6 bad-override, and 6 price-fault cases assert removal from models, one rejected entry, and one whole-line log match.",
+    "FR-2 TTL ordering: ttlMinutes at harness/go-catalog.ts:25-34 accepts only positive integer m or h; cacheWriteTiers sorts by minutes and rejects duplicate durations; the scrambled {12h,1h,30m,5m} and {2h,90m} cases assert 0.15 and 2.",
+    "FR-2 paired overrides: modelOverrides at harness/go-catalog.ts:90-119 pairs by threshold through two maps, rejects unequal counts, duplicate thresholds, differing sets, non-number, non-finite, or other conditions, and sorts numerically; the reversed-output three-tier case asserts the exact tiers.",
+    "FR-6: multipliers log once at harness/go-catalog.ts:164-166 and rates stay off-peak; cost.audio is never read; tests assert the exact deepseek and gemini rates.",
+    "fetchPublicCatalog at harness/go-cost.ts:291-297 calls fetchImpl(url) with no init, reads response.text(), and shares only fetchWithCatalogRetry; fetchCatalogIds at :252-262 keeps the bearer header and response.json().",
+    "fetchCatalogIds behavior: the old and new code give the same log lines, throws, and retry rule for network errors, 429, 500-599, and other non-200 statuses (diff read line by line).",
+    "provenance.ts diff is one added line, 'harness/go-catalog.ts', in the runner_sha256 list; harness/go-cost.ts was already in that list (settled: stored runs read stale until Phase 5).",
+    "ONE_FETCHER: the only product hits are harness/go-cost.ts:257 and :295; harness/go-catalog.ts holds no fetch call. Other hits are pre-existing test files that the glob did not exclude.",
+    "FROZEN_PRICING=ok and PKG_SAME=ok for c83fac6..f89ce05.",
+    "Gate logs green-gate-default-1.2.log and green-gate-change-1.2.log each hold 'Test Files  50 passed (50)' and 'Tests  632 passed (632)' and zero ^\\s*FAIL lines; both list tests/meta/go-catalog.test.ts (48 tests). A5 claim matches.",
+    "Focused test rerun: Test Files 1 passed (1), Tests 48 passed (48).",
+    "No mutant probe edited a repository file. RA-1 rests on the grep result; the other mutant conclusions rest on reading each assertion against the code."
+  ],
+  "commands": [
+    "git rev-parse HEAD",
+    "git diff --stat c83fac6..f89ce05",
+    "git diff c83fac6..f89ce05 -- harness/go-cost.ts harness/provenance.ts measure/tracks/go_catalog_20261203/plan.md",
+    "TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && mkdir -p /tmp/pg-green && BENCH_META=1 npx vitest run tests/meta/go-catalog.test.ts --maxWorkers=1\" -> Test Files 1 passed (1), Tests 48 passed (48)",
+    "rg -n '\\bfetch\\(|fetchImpl\\(' harness --glob '!node_modules' --glob '!tests/**' --glob '!schedule-tests/**' --glob '!tests-track/**' -g '*.ts'",
+    "git diff --quiet c83fac6 f89ce05 -- harness/go-pricing.json -> FROZEN_PRICING=ok",
+    "git diff --quiet c83fac6 f89ce05 -- harness/package.json -> PKG_SAME=ok",
+    "grep 'go-catalog\\.ts|ARTIFACT:' over harness/**/*.test.ts -> only tests/meta/go-catalog.test.ts:14 and :101"
+  ],
+  "changed_files": [
+    "harness/go-catalog.ts",
+    "harness/go-cost.ts",
+    "harness/provenance.ts",
+    "harness/tests/meta/fixtures/go-catalog/endpoint-2026-12-04.json",
+    "harness/tests/meta/go-catalog.test.ts",
+    "measure/runs/go_catalog_20261203/green-11a66bc.log",
+    "measure/runs/go_catalog_20261203/green-gate-change-1.2.log",
+    "measure/runs/go_catalog_20261203/green-gate-default-1.2.log",
+    "measure/runs/go_catalog_20261203/red-ab7536d.log",
+    "measure/runs/go_catalog_20261203/red-c83fac6.log",
+    "measure/tracks/go_catalog_20261203/plan.md"
+  ],
+  "test_strategy_violations": [
+    "RA-1: test-strategy.md section 7 row 'ARTIFACT: runner list' has no test."
+  ],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "retry_implementation",
+  "confidence": "high",
+  "route": "claude-agent/opus#high",
+  "ratings": [
+    {"axis": "correctness", "score": 4, "evidence": "parsePublicCatalog meets FR-1/FR-2/FR-6 in every tested case, but harness/go-catalog.ts:60 maps a non-object cache value to zero instead of a rejection (RA-5)."},
+    {"axis": "test_meaning", "score": 3, "evidence": "48 real tests pin literal oracle values, but the strategy row 'ARTIFACT: runner list' has no test (RA-1) and the token check at tests/meta/go-catalog.test.ts:597 is vacuous (RA-2)."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "git diff --name-only c83fac6 f89ce05 outside measure/ lists exactly the five files of the section 7 scope guard."},
+    {"axis": "evidence_quality", "score": 4, "evidence": "Both gate logs hold labeled 632 passed (632) summaries, but the catalog-fetch-retry regression claim has no saved log (RA-7)."}
+  ]
+}

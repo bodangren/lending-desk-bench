@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "status": "pass",
+  "summary": "RB-1, RB-2, RB-3, and RB-4 are fixed on audited HEAD e4e2431, each with a failing-first test and a probe result. The three unsafe ids are rejected, and the `models` record keeps the `Object.prototype` prototype. The rejection line and the multipliers line print the id through `JSON.stringify` when the id holds a character outside `[A-Za-z0-9._-]`. The public GET sends no header on each of its six test paths, and the credentialed GET asserts the catalog URL on each call. The fix adds no new security defect. One nonblocking carry-over stays: the whole-catalog throw for a repeated id at harness/go-catalog.ts:153 holds the raw id. That line is outside the fix-round diff and has no caller that logs it in this phase. The focused test passes 58 of 58.",
+  "role": "measure-review-b-security",
+  "track": "go_catalog_20261203",
+  "phase": "Phase 1: Normalize the public catalog",
+  "phase_base_sha": "c83fac6a083912d35dfc3c8670cac11897d7f943",
+  "role_base_sha": "f89ce056e5fc202302c70c727e78a92dc2b3806c",
+  "audited_head_sha": "e4e24310585ae90379268f9425eae360bcf003a7",
+  "security_applicability": "applicable",
+  "applicability_evidence": "test-strategy.md section 7 line 190 marks Security as applicable, narrow: the public GET sends no credential and no log line holds a token. `git diff --stat f89ce05..e4e2431` changes harness/go-catalog.ts (18 lines), harness/tests/meta/go-catalog.test.ts (172 lines), five files under measure/runs/, and plan.md. The fix-round diff touches the parser that reads the remote body and the tests that guard the two fetch paths.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "RB-5 [Nit] review-b, carry-over: the whole-catalog throw at harness/go-catalog.ts:153 prints the raw id in `Go catalog has repeated id ${item.id}`. The probe with two rows of id `a\\nb` threw `Go catalog has repeated id a\\nb` with a raw newline. This line is before the fix round (it is in the Phase 1 base of the diff c83fac6..f89ce05) and the fix round did not change it. Rationale: the body is remote input, and the spec line format applies to the per-model rejection line. No caller in this phase logs the thrown message: `grep parsePublicCatalog` finds only the module and the test. This is the same class as RB-2. Fix: use `logId(item.id)` at line 153 in a later task, or in the closeout fix round. One test case with a repeated id that holds a newline is enough."
+  ],
+  "evidence": [
+    "RB-1 fixed. harness/go-catalog.ts:167-169 throws `unsafe model id` for the ids `__proto__`, `constructor`, and `prototype`. The throw is inside the `try` block, so the row goes to `rejected` and prints the per-model line. Probe on audited HEAD: for each of the three ids with a second valid model, `Object.hasOwn(models, id)` was false, `Object.getPrototypeOf(models) === Object.prototype` was true, `rejected` held the id with reason `unsafe model id`, one log line printed, and the valid model was an own key. `({}).rates` stayed `undefined`, so no global pollution occurs.",
+    "RB-1 test is real and failing-first. harness/tests/meta/go-catalog.test.ts:536-551 asserts, for each id, that `Object.hasOwn(result.models, dangerous)` is false, that `Object.getPrototypeOf(result.models)` is `Object.prototype`, the `rejected` entry, and exactly one whole rejection line. measure/runs/go_catalog_20261203/red-f89ce05.log states that the three variants fail on the pre-fix code because the prototype is replaced or the row is not rejected.",
+    "RB-1 residual, not a defect: the ids `toString`, `hasOwnProperty`, and `__defineGetter__` are priced as own keys, as the probe showed. An own key on a plain object shadows the inherited method, and no prototype changes. A consumer that calls `models.hasOwnProperty` on the returned record will fail, but the module uses `Object.hasOwn` and `Object.keys`. No action is needed for this phase.",
+    "RB-2 fixed. harness/go-catalog.ts:25-28 `logId` returns the id unchanged when it equals `<unknown>` or matches `^[A-Za-z0-9._-]+$`. Each other id goes through `JSON.stringify`. Line 175 (multipliers line) and line 182 (rejection line) use `logId(id)`. Probe on audited HEAD with a forced rejection: the ids `evil\\nforged reason=x`, `a\\rb`, `a\\tb`, `a\\u001b[31mb`, `x\\u2028y`, and `x\\u202By` each printed one line, and no line held a raw newline or carriage return. The multipliers line for the priced id `m\\nx` printed `model=\"m\\nx\"`. `rejected[].id` stays raw, so the data path is unchanged.",
+    "RB-2 test is real and failing-first. harness/tests/meta/go-catalog.test.ts:553-568 asserts one rejection line, no `\\n` in that line, the `JSON.stringify` form, and no `victim` line. red-f89ce05.log states the case fails on the pre-fix code with `one rejection must print one line without a raw newline`.",
+    "RB-2 reason text cannot be forged from the body. Every `reason` in harness/go-catalog.ts is a fixed string literal: lines 20, 32, 36, 42, 47, 50, 62, 65, 75, 91, 99, 104, 109, 113, 120, 130, 134, 165, 168. The only template is `invalid ${label} price` at line 20, and `label` is a code constant at each call site. The probe for a cache-write TTL of `5\\nd` gave the fixed reason `invalid cache-write price` with no remote text.",
+    "RB-3 fixed. harness/tests/meta/go-catalog.test.ts:79-93 `assertNoCredentialHeaders` collects header names from a `Headers` instance, an entry array, or a plain object, then lower-cases each name. Lines 98 call it for each recorded call. The `fetchPublicCatalog` block calls `assertCallsWithoutCredentials` on each of its six paths: lines 630, 640, 650, 662, 686, and 698. A header named `Authorization` or `AUTHORIZATION` now fails the test. red-f89ce05.log lists the strengthened checks as GUARD, so they were green before the fix because the implementation was already correct.",
+    "RB-3 implementation holds. harness/go-cost.ts:295 calls `fetchImpl(url)` with no init argument. No header object of any case exists on the public path.",
+    "RB-4 fixed. harness/tests/meta/go-catalog.test.ts:717-732 drives `fetchCatalogIds` through a 503 and a success, so two calls are recorded. Line 724 asserts `call.url` equals `GO_CATALOG_URL` for each call. Line 726 asserts the bearer header on each call. Line 730 asserts that no console line holds the token. red-f89ce05.log lists the credentialed URL assertion as GUARD, so the test was green before the fix because the implementation was already correct.",
+    "Credential separation is intact after the fix. The fix round did not change harness/go-cost.ts (`git diff f89ce05..e4e2431 -- harness/go-cost.ts` is empty). harness/go-cost.ts:257 is the only line that adds `authorization`, inside the `fetchCatalogIds` closure. harness/go-cost.ts:295 is the only public call and passes no init. `rg fetch(\\|fetchImpl(` over the three product files gives two hits, both in harness/go-cost.ts. GO_CATALOG_URL at harness/go-cost.ts:13 has no query string.",
+    "No log line holds a token after the fix. harness/go-cost.ts:275 and :281 print the attempt number and the HTTP status only. The catch block at line 274 discards the error object. harness/go-catalog.ts prints only fixed text and `logId(id)` (lines 175, 182). The new tests assert the exact `go-cost:` attempt lines at harness/tests/meta/go-catalog.test.ts:663-666, :677-681, and :728.",
+    "Parser rejects hostile input after the fix. harness/go-catalog.ts:19 `requireRate` requires a finite non-negative number. Line 65 and line 120 now reject a non-object `cache` value, where the old code read a silent zero. Line 130 now throws for a non-object `monthly_usage`, where the old code returned a silent null. Line 131 keeps `go: null` as null, so a real null stays a null. Line 142 uses `JSON.parse` only. The module holds no `eval` and no `new Function`.",
+    "Prototype handling after the fix is sound. `models` stays a plain object literal at harness/go-catalog.ts:158. The id check at line 167 runs before the assignment at line 178. A JSON key that is not `__proto__`, `constructor`, or `prototype` cannot change a prototype through an assignment to a plain object. The duplicate-id scan at lines 150-156 uses a `Set`, so an id `__proto__` in the scan cannot pollute anything.",
+    "Focused test on audited HEAD: `TMPDIR=/tmp/pg-green heavy-run.sh -c 'cd harness && set -o pipefail && mkdir -p /tmp/pg-green && BENCH_META=1 npx vitest run tests/meta/go-catalog.test.ts --maxWorkers=1'` printed `Test Files 1 passed (1)` and `Tests 58 passed (58)`. The run started at 07:11:25.",
+    "Gates of the fix round (Green logs, not rerun by this role): measure/runs/go_catalog_20261203/green-gate-change-1.2r1.log and green-gate-default-1.2r1.log each end with `Test Files 50 passed (50)`, `Tests 642 passed (642)`, and `GATE_EXIT=0`. The count rose from 632 to 642 with the ten new cases.",
+    "Tests do not hit the network. harness/tests/meta/go-catalog.test.ts passes `fakeFetch` to each fetch function at lines 626, 638, 648, 658, 672, 693, and 719. `loadParser` and `loadPublicFetcher` import the module only. harness/go-cost.ts:347 runs `main` only when the file is the direct entry. This role ran no preload run because the brief allowed one test run.",
+    "A2 consent-blind publish gate: not applicable. The diff f89ce05..e4e2431 adds no publish step and no draft-to-published status change. test-strategy.md line 658 marks A2 as `n/a: no publish gate` for Phase 1.",
+    "A6 registry overstatement: not applicable. measure/tracks.md:12 shows the track as `in progress`. No row or plan line claims that a security state is resolved. plan.md task 1.2 cites the fix-round commits and logs as evidence, which matches the files in measure/runs/.",
+    "Scope: `git diff --stat f89ce05..e4e2431` lists harness/go-catalog.ts, harness/tests/meta/go-catalog.test.ts, five logs under measure/runs/go_catalog_20261203/, and measure/tracks/go_catalog_20261203/plan.md. This set is inside the scope guard of test-strategy.md section 7 lines 237-239.",
+    "HEAD check: `git rev-parse HEAD` printed e4e24310585ae90379268f9425eae360bcf003a7 before the test, after the test, and after the probes. `git status --short --untracked-files=no` printed no tracked change at each check."
+  ],
+  "commands": [
+    "git rev-parse HEAD => e4e24310585ae90379268f9425eae360bcf003a7 (three times: before the test, after the test, after the probes)",
+    "git diff --stat f89ce05..e4e2431 => 8 files: harness/go-catalog.ts, harness/tests/meta/go-catalog.test.ts, 5 logs under measure/runs/, plan.md",
+    "git diff f89ce05..e4e2431 -- harness/go-cost.ts harness/provenance.ts => empty",
+    "rg 'fetch(\\|fetchImpl(' harness/go-catalog.ts harness/go-cost.ts harness/provenance.ts => 2 hits, both in harness/go-cost.ts (lines 257 and 295)",
+    "npx tsx -e <read-only probe 1 of parsePublicCatalog> => RB-1 ids rejected with prototype intact; RB-2 priced ids print no line; repeated id `a\\nb` threw a message with a raw newline; no file changed",
+    "npx tsx -e <read-only probe 2 of parsePublicCatalog> => six hostile ids with a forced rejection each printed one line with JSON.stringify escaping; the three unsafe ids gave reason `unsafe model id`; no file changed",
+    "TMPDIR=/tmp/pg-green heavy-run.sh -c 'cd harness && set -o pipefail && mkdir -p /tmp/pg-green && BENCH_META=1 npx vitest run tests/meta/go-catalog.test.ts --maxWorkers=1' => Test Files 1 passed (1); Tests 58 passed (58)"
+  ],
+  "changed_files": [
+    "measure/runs/go_catalog_20261203/review-b-e4e2431.json",
+    "measure/runs/go_catalog_20261203/review-b-e4e2431.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "volcengine-agent-plan/glm-5.4#high",
+  "ratings": [
+    {"axis": "correctness", "score": 5, "evidence": "The probe on e4e2431 showed the three unsafe ids rejected with the `models` prototype unchanged at harness/go-catalog.ts:167-169, and six control-character ids escaped at line 182."},
+    {"axis": "test_meaning", "score": 4, "evidence": "red-f89ce05.log records RB-1 and RB-2 as RED on the pre-fix code, and RB-3 and RB-4 were GUARD on already-correct code; no test covers the raw id in the repeated-id throw at harness/go-catalog.ts:153."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "`git diff --stat f89ce05..e4e2431` lists only harness/go-catalog.ts, the test file, files under measure/, and plan.md."},
+    {"axis": "evidence_quality", "score": 5, "evidence": "Each RB state has a file:line, a test title, a probe output, and the focused run result `Tests 58 passed (58)` in this run."}
+  ]
+}

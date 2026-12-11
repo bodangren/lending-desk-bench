@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "confidence": "high",
+  "role": "review-a",
+  "track": "go_catalog_20261203",
+  "phase": "Phase 4: Gate runs and price each score from its run",
+  "baseline_sha": "8ca15d6a3c1c18205c5f809b997fc04a477f0349",
+  "audited_head_sha": "954492f7c9f8eda8ce885a9269b75b90144137e4",
+  "status": "fail",
+  "summary": "Fail. The review withdraws nine routed items and keeps RA-11 in part. A fix-round change causes the exporter to reject a catalog that the run loader accepts. The focused test passes. Both fresh logic gates fail at a shared-directory afterAll check despite all test cases passing.",
+  "blocking_findings": [
+    "RA-19 [Blocker] review-a: harness/export-site-data.py:175-197 rejects an escaped lone surrogate in a decoded, unused catalog field. The raw body is valid UTF-8 JSON text. harness/go-catalog.ts:176-225 accepts the same body and preserves the priced chat row. The exporter thus ignores a valid run snapshot and publishes older or frozen pricing.source and pricing.retrieved values. The new RA-15 test at harness/tests/meta/go-catalog-preflight-hardening.test.ts:365-377 enforces this divergence. Distinguish an unencodable raw_body string from an escaped character in its decoded content."
+  ],
+  "nonblocking_findings": [
+    "RA-11 [Major] review-a: Five validity rules of harness/export-site-data.py have no isolating fixture. The rules are the sha256 match (line 233), the exact key set, the file-name date (line 230), the symlink refusal (line 201), and the calendar check of the timestamp. The impossible-timestamp fixture of harness/tests/meta/go-catalog-preflight-hardening.test.ts:215 keeps a file-name date of 2026-12-04, so the name-date rule rejects it too. Rationale: by trace, deleting any one of these rules leaves every case green (script mutants M4, M5 and M6). The sha256 rule is the integrity rule of RB-2. The code is correct: a read-only probe of _valid_snapshot with a mocked file returned None for a wrong name date, a sha mismatch and an extra key. Fix in Green: add one fixture for each rule, with only that rule broken. | CONTEST kept: Four of the five fixtures now isolate their rules. The calendar fixture at line 405 still uses a different file-name date (2026-03-02 rather than 2026-02-30). The exporter compares the raw timestamp prefix, not the normalized date, at line 257. The remaining calendar fixture therefore does not isolate its rule.",
+    "RA-20 [Major] review-a: harness/regrade-run.sh:103-106 copies only snapshot paths that pass -f. A snapshot-named directory or a dangling symbolic link does not pass this check. With a prior Go block, the new artifacts omit that invalid snapshot and harness/go-catalog.ts:589-600 treats the run as legacy. The downstream score can report success and keep stale economics instead of the required GO_SNAPSHOT_ERROR and exit 4. Preserve invalid candidate entries for the loader or refuse them before grading. This is outside the fix-round lines.",
+    "RA-21 [Nit] review-a: harness/score.ts:379 and harness/go-catalog.ts:556-599 parse and reserialize the prior Go block. The test at harness/tests/meta/go-catalog-phase4-adversarial.test.ts:560-577 compares two reserialized objects, not the original source bytes. A noncanonical legacy Go object would change its raw hash. All 536 readable stored Go blocks in this checkout use the canonical format, so the current manifest has no demonstrated change. This is a late test and contract gap.",
+    "RA-22 [Nit] review-a: measure/tracks/go_catalog_20261203/plan.md:290-291 and test-strategy.md:415 still describe all unserved live ids as unservable. The corrected specification and code limit that list to valid priced live ids. Align these records.",
+    "RA-23 [Nit] review-a: tests/meta/executor-model-route.test.ts:968-970 compares shared real-root directory listings across the whole file. Both fresh gate runs fail that hook on added meta-opencode and opencode-host-run entries. Every test case passes. The failure is consistent with simultaneous test fixtures, not a proven product defect. Isolate this guard from other gate processes."
+  ],
+  "retry_recommendation": "escalate_human",
+  "evidence": [
+    "Initial git rev-parse HEAD matched 954492f7c9f8eda8ce885a9269b75b90144137e4. role_base_sha is the same commit. The exact phase diff is 8ca15d6..954492f.",
+    "RA-7 withdrawn: spec.md:246-247 requires a valid public price and absence from the served list. daily-pick.ts:436 uses publicPriced(id) and !served.has, which matches the corrected specification.",
+    "RA-10 withdrawn: go-catalog-preflight-hardening.test.ts:424-482 runs exporter main against a fixture root and reads the published pricing fields for a valid snapshot and the frozen fallback. Both cases pass.",
+    "RA-12 withdrawn: go-catalog-preflight-hardening.test.ts:317-330 asserts that 10:00:00.500Z wins over 10:00:00Z on the same day. The test passes.",
+    "RA-13 withdrawn: go-catalog-preflight-hardening.test.ts:88-104 creates a real served file and an existing directory for the parent component. The refusal case passes.",
+    "RA-14 withdrawn: go-catalog-preflight-hardening.test.ts:65-69 checks resolve(dir, '..', 'outside'), the actual target of the supplied path. The case passes.",
+    "RA-15 withdrawn: export-site-data.py:198-199, 238-239 and 261-262 catch ValueError and RecursionError, which closes the exceptions of the routed finding. The new escaped-surrogate behavior is a separate defect (RA-19).",
+    "RA-16 withdrawn: export-site-data.py:139-142 compiles both regexes with re.ASCII. Line 166 rejects only years below 0100. The year 0150 case at go-catalog-preflight-hardening.test.ts:332-343 passes.",
+    "RA-17 withdrawn: go-catalog.ts:404-412 opens the temporary file with O_CREAT, O_EXCL and NO_FOLLOW at mode 0600. go-catalog-preflight-hardening.test.ts:202-205 verifies one snapshot at that mode and no temporary file. The case passes.",
+    "RA-18 withdrawn: plan.md:361-445 keeps the task sentence intact and puts the fix-round lines after the task. tech-debt.md:609, 616, 637 acknowledges the retained artifact case and identifies the behavior tests.",
+    "RA-19 proof: the read-only parsePublicCatalog probe returned the priced demo model with input 1, output 2 and rejected []. The Python helper returned False for the identical 129-byte UTF-8 body with an escaped surrogate in its unknown note field. The passing exporter test at lines 365-377 requires None for this condition.",
+    "RA-11 verification: the sha256, extra-key, file-name, and symlink fixtures at hardening.test.ts:383-403 each break one condition. Both calendar fixtures at lines 279-280 and 404-405 also break the name-date condition. The attempted in-memory calendar neutralization probe timed out before any output. The finding rests on the code and fixture trace, not a mutant execution.",
+    "Historical gate logs for tasks 4.2 and 4.4 and both fix rounds have labeled equal passed totals and GATE_EXIT=0. The focused hardening test at HEAD passed 29 of 29.",
+    "A read-only survey of existing score files found 536 canonical raw Go objects, zero noncanonical objects, and one unreadable score. The audit did not run a model, regrade, recost, rescore, or real site export.",
+    "FROZEN_DIFF_EXIT=0 confirms no changes to harness/go-pricing.json, harness/package.json or docs/assets/data/benchmark.json. SCHEDULE_DIFF_EXIT=0 confirms the round-2 failing titles match the baseline.",
+    "ONE_FETCHER returned two lines, both in go-cost.ts. NO_BATCH_FETCH, NO_OLD_CATALOG_FLAG and MARKER_RETIRED reader checks returned no lines. The owner-controlled marker exists (MARKER_ABSENT_EXIT=1), as expected.",
+    "The exact range changes no Measure orchestration script, framework contract test, or registry. The framework-wide A3 and A4 checks do not apply. A5 applies to the current phase records.",
+    "repo-graph is installed, but graph.db is absent. The audit used the build-graph skill and inspected text callers instead of creating a graph database outside the result files. Scope includes score.ts, plan-work.ts, daily-pick.ts, and tests/meta/score-helpers.ts. Build-graph checkpoint: no-report-warranted; no utility defect was observed.",
+    "The last git rev-parse HEAD also returned 954492f7c9f8eda8ce885a9269b75b90144137e4. The verdict is bound to the requested HEAD.",
+    "The fresh sequential command completed after the first result message. Both gates report Test Files 1 failed | 58 passed (59), Tests 1162 passed (1162), and exit 1. The only failure is executor-model-route.test.ts:970 afterAll (F9/FR3).",
+    "The gate output directory-diff parser found one added meta-opencode run and one opencode-host-run scratch entry in the first gate. It found two added entries of each type in the second gate. There were no removed entries or report changes. The evidence is consistent with concurrent test fixtures.",
+    "HEAD matched the audited SHA at the start and end of the gate-result follow-up."
+  ],
+  "commands": [
+    "git rev-parse HEAD",
+    "heavy-run.sh -c 'git diff --stat 8ca15d6..954492f; git log --oneline 8ca15d6..954492f; git show --stat a86f511; git diff 8ca15d6..954492f -- harness/go-catalog.ts harness/export-site-data.py harness/score.ts harness/go-cost.ts'",
+    "heavy-run.sh -c 'git diff 8ca15d6..954492f -- README.md harness/cron-daily.sh harness/cron-weekly.sh harness/daily-pick.ts harness/grade.sh harness/recost.sh harness/regrade-run.sh harness/rescore-doctor.sh harness/weekly.sh harness/schedule-tests; command -v repo-graph; git status --short'",
+    "TMPDIR=/tmp/pg-green heavy-run.sh -c 'cd harness && set -o pipefail && BENCH_META=1 npx vitest run tests/meta/go-catalog-preflight-hardening.test.ts --maxWorkers=1' -> 29 passed",
+    "TMPDIR=/tmp/pg-green heavy-run.sh -c 'cd harness && set -o pipefail && npm run test:meta:logic' -> initial shell timeout at 120 seconds, exit 143",
+    "TMPDIR=/tmp/pg-green heavy-run.sh -c 'cd harness && set -o pipefail; npm run test:meta:logic; BENCH_TRACK=change npm run test:meta:logic' -> DEFAULT_GATE_EXIT=1, CHANGE_GATE_EXIT=1; both fail executor-model-route.test.ts:970 afterAll; 1162 individual tests pass per gate",
+    "heavy-run.sh: node --import tsx --input-type=module read-only parsePublicCatalog probe -> accepted one priced demo model",
+    "heavy-run.sh: node read-only existing score formatting survey -> checked 536, noncanonical 0, missing 0, unreadable 1",
+    "heavy-run.sh: python3 -B with runpy.run_path and _valid_catalog_body only -> exporter_valid_catalog_body=False, utf8_encodable=129",
+    "heavy-run.sh: Python in-memory calendar-check neutralization probe -> shell timeout at 120 seconds, no output; no mutation proof claimed",
+    "heavy-run.sh: static scope, frozen files, schedule failure set comparison and catalog/marker grep guards -> frozen=0, schedule diff=0, no disallowed reader or fetch matches; marker absent=1",
+    "TMPDIR=/tmp/pg-green heavy-run.sh -c 'git rev-parse HEAD' -> 954492f7c9f8eda8ce885a9269b75b90144137e4",
+    "heavy-run.sh: read-only Python comparison of the completed gate output directory lists -> only added meta-opencode and opencode-host-run test entries",
+    "TMPDIR=/tmp/pg-green heavy-run.sh -c 'git rev-parse HEAD' after completed gate results -> 954492f7c9f8eda8ce885a9269b75b90144137e4"
+  ],
+  "changed_files": [
+    "measure/runs/go_catalog_20261203/review-a-954492f.json",
+    "measure/runs/go_catalog_20261203/review-a-954492f.log"
+  ],
+  "route": "openai/gpt-6.2-sol#high (ra-quota pick review-a, run_id 8321)",
+  "ratings": [
+    {"axis": "correctness", "score": 3, "evidence": "The new _holds_lone_surrogate check in harness/export-site-data.py:174-187 disagrees with parsePublicCatalog on a valid priced catalog."},
+    {"axis": "test_meaning", "score": 3, "evidence": "The 29 hardening tests pass, but the calendar fixture at go-catalog-preflight-hardening.test.ts:405 also breaks the filename-date rule."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "The exact phase diff lists only planned harness files, tests, records and README.md."},
+    {"axis": "evidence_quality", "score": 4, "evidence": "The four pairs of historical gate logs have labeled passing totals and GATE_EXIT=0, and the focused rerun passes 29 tests."}
+  ]
+}

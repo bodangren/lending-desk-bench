@@ -1,0 +1,299 @@
+{
+  "schema_version": 1,
+  "track": "go_catalog_20261203",
+  "title": "Refresh the OpenCode Go catalog from the public models endpoint",
+  "status": "complete",
+  "closed_out": "2026-12-12",
+  "closed_by": "measure-closeout",
+  "lane": "light",
+  "lane_note": "metadata.json keeps the declared lane light. The track ran full phases, gates and a final acceptance, and the final acceptance passed at the audited tree 5e26ea0. The passing result satisfies the closeout standard either way. Final acceptance N7 records the stale lane label.",
+  "route": "minimax-cn-coding-plan/MiniMax-M3.1-Flash",
+  "pre_closeout_head": "4e9edd1a9942784516f6222a05289c2e5429cf06",
+  "audited_head_sha": "5e26ea044c686add9a267bd0ef2f1d1a02d8a5d1",
+  "provenance_match": false,
+  "provenance_note": "The final acceptance binds the audited tree 5e26ea0, not the pre-closeout HEAD 4e9edd1. The delta is the daily publication under the orchestrator waiver of 2026-12-12 01:30 ICT, plus the measure-only final-acceptance records. git diff --name-only 5e26ea0 9058ca1 lists seven job-output site data paths (docs/assets/data/*.json and docs/index.html) from the daily publication eea9bd9, and the PM merge 9058ca1 brought them into the branch. git diff --name-only 9058ca1 4e9edd1 lists only measure/runs/go_catalog_20261203/ and measure/tracks/go_catalog_20261203/plan.md. The product, test, plan and evidence tree is byte-identical from 5e26ea0 to the pre-closeout HEAD, so the gates of the final acceptance apply unchanged.",
+  "archive_move": {
+    "from": "measure/tracks/go_catalog_20261203",
+    "to": "measure/archive/go_catalog_20261203",
+    "method": "git mv",
+    "note": "The plan task 6.2 marker was set to [x] with the pre-closeout HEAD 4e9edd1 before the registry edit, because the measure guard denies a track change to [x] while its plan holds an open task. The evidence folder measure/runs/go_catalog_20261203/ stays at its path and is force-added by explicit path."
+  },
+  "audits": [
+    {
+      "role": "measure-final-acceptance",
+      "kind": "final acceptance rerun after 4b.6",
+      "path": "measure/runs/go_catalog_20261203/final-acceptance-5e26ea0.json",
+      "log": "measure/runs/go_catalog_20261203/final-acceptance-5e26ea0.log",
+      "status": "pass",
+      "audited_head": "5e26ea044c686add9a267bd0ef2f1d1a02d8a5d1",
+      "head_at_audit": "9058ca1806500082165c972ebd34412577c13d60",
+      "baseline_sha": "5e26ea044c686add9a267bd0ef2f1d1a02d8a5d1",
+      "route": "opencode/deepseek-v4.1-flash#high",
+      "blocking_findings": [],
+      "note": "The earlier result final-acceptance-ff8fae3.json is superseded. It failed on the missing Phase 4 acceptance, and phase-acceptance-p4-0f9c23d.json now passes for Phase 4. The final-acceptance role gate exited 1 with one line, 'track still has 1 non-deferred incomplete tasks', because task 6.2 was open. That is the same state as the model_guide precedent, and the closeout role closes 6.2."
+    },
+    {
+      "role": "measure-phase-acceptance",
+      "kind": "phase acceptances, one passing result per delivery phase",
+      "paths": [
+        "measure/runs/go_catalog_20261203/phase-acceptance-22b17d7.json",
+        "measure/runs/go_catalog_20261203/phase-acceptance-a20e0a6.json",
+        "measure/runs/go_catalog_20261203/phase-acceptance-1df133b.json",
+        "measure/runs/go_catalog_20261203/phase-acceptance-p4-0f9c23d.json",
+        "measure/runs/go_catalog_20261203/phase-acceptance-p5-ff8fae3.json"
+      ],
+      "status": "pass",
+      "note": "Phase 1 at 22b17d7, Phase 2 at a20e0a6, Phase 3 at 1df133b, Phase 4 at 0f9c23d and Phase 5 at ff8fae3. Each result holds an empty blocking_findings list, and each baseline is an ancestor of its audited HEAD. The superseded records phase-acceptance-2272f89.json and phase-acceptance-p4-ff8fae3.json hold status fail. Phase 4b needs no phase acceptance because 4b.6 is the Phase 4 acceptance task, and Phase 6 is gated by the final acceptance and this closeout."
+    },
+    {
+      "role": "measure-review-a-correctness",
+      "kind": "quality review, Phase 4b",
+      "path": "measure/runs/go_catalog_20261203/review-a-p4b-789f6f5.json",
+      "status": "pass",
+      "audited_head": "789f6f5",
+      "route": "openai/gpt-6.2-sol#high (run_id 10220)",
+      "blocking_findings": []
+    },
+    {
+      "role": "measure-review-b-security",
+      "kind": "quality review, Phase 4b round 2",
+      "path": "measure/runs/go_catalog_20261203/review-b-p4b-r2-789f6f5.json",
+      "status": "pass",
+      "audited_head": "789f6f5",
+      "route": "opencode/deepseek-v4.1-flash#high (run_id 10223)",
+      "blocking_findings": []
+    },
+    {
+      "role": "measure-review-c-ux-api",
+      "kind": "quality review, Phase 4b",
+      "path": "measure/runs/go_catalog_20261203/review-c-p4b-789f6f5.json",
+      "status": "pass",
+      "audited_head": "789f6f5",
+      "route": "opencode/hy4-flash-free#high (run_id 10219)",
+      "blocking_findings": []
+    },
+    {
+      "role": "measure-adversarial-testing",
+      "kind": "adversarial pass, Phase 4b",
+      "path": "measure/runs/go_catalog_20261203/adversarial-p4b-789f6f5.json",
+      "status": "pass",
+      "audited_head": "789f6f5",
+      "route": "openai/gpt-6.2-sol#high (run_id 10222)",
+      "blocking_findings": []
+    },
+    {
+      "role": "measure-review-a-correctness",
+      "kind": "quality review, Phase 6",
+      "path": "measure/runs/go_catalog_20261203/review-a-p6-d54579f.json",
+      "status": "pass",
+      "audited_head": "d54579f",
+      "route": "openai/gpt-6.2-sol#high (run_id 10128)",
+      "blocking_findings": [],
+      "note": "Round 1 at 32ade5d failed with blocker F1. Task 6.1a fixed F1 at e3d6563 and the round 2 at d54579f passes."
+    },
+    {
+      "role": "measure-adversarial-testing",
+      "kind": "adversarial pass, Phase 5",
+      "path": "measure/runs/go_catalog_20261203/adversarial-p5-d54579f.json",
+      "status": "pass",
+      "audited_head": "d54579f",
+      "route": "openai/gpt-6.2-sol#high (run_id 10129)",
+      "blocking_findings": []
+    },
+    {
+      "role": "measure-closeout",
+      "kind": "closeout gate",
+      "command": "python3 /home/daniebo/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py closeout --repo /home/daniebo/Desktop/lending-desk-bench --track go_catalog_20261203",
+      "status": "pass",
+      "result": "PASS: closeout checks passed"
+    }
+  ],
+  "plan_evidence": {
+    "task_lines_top_level": 29,
+    "all_non_deferred_complete": true,
+    "in_progress_markers": 0,
+    "space_markers": 0,
+    "blocked_markers": 0,
+    "blocked_rows": [],
+    "owner_informed": "No task waits on a human. The archived plan holds no [b] line and no open task. The dated waits of the review notes live in measure/tech-debt.md, not in a plan task.",
+    "commit_shas": "Every [x] task line carries a commit SHA. Task 6.2 cites the pre-closeout HEAD 4e9edd1 and names the archive commit and the closeout record commit.",
+    "pre_closeout_state": "No [~] task, no [ ] task and no [b] task. 29 [x] tasks."
+  },
+  "gates": [
+    {
+      "name": "plan markers",
+      "command": "grep -cE '^- \\[x\\]' measure/archive/go_catalog_20261203/plan.md; grep -cE '^- \\[~\\]' measure/archive/go_catalog_20261203/plan.md; grep -cE '^- \\[ \\]' measure/archive/go_catalog_20261203/plan.md; grep -cE '^- \\[b\\]' measure/archive/go_catalog_20261203/plan.md",
+      "result": "29 [x], 0 [~], 0 [ ], 0 [b]; no legacy space marker at any indent"
+    },
+    {
+      "name": "A5 false-claim text",
+      "command": "grep -nE 'PASS=[0-9]+.*FAIL=0|all checks pass|all tests pass|completely fixed|fully solved' measure/archive/go_catalog_20261203/plan.md measure/tracks.md",
+      "result": "No hit in the archived plan and no hit in measure/tracks.md. Every gate tally in the plan names a log that holds the same count, and the final acceptance re-ran both gates at 5e26ea0."
+    },
+    {
+      "name": "A6 registry note",
+      "command": "grep -nE 'resolved|completely fixed|fully solved|all (checks |tests )?pass' measure/tracks.md; awk '/^## Archived Tracks/{a=1} !a && /go_catalog_20261203/{print}' measure/tracks.md",
+      "result": "No overstatement hit. No go_catalog_20261203 mention before the Archived Tracks heading. One Archived Tracks entry whose description equals metadata.json. The note names the FR-5 amendment of 2026-12-11, the accepted phases, the final acceptance at 5e26ea0 and the recorded waiver. It claims nothing more."
+    },
+    {
+      "name": "A9 archived-track path, before the move",
+      "command": "git grep -n 'measure/tracks/go_catalog_20261203' HEAD -- .",
+      "result": "The fixed path appears in 49 tracked files. They are the track's own documents (plan.md, test-strategy.md), 41 run logs and audit records under measure/runs/go_catalog_20261203/, 4 run logs of the archived real_work_rows_20261211 track, the archived plan of that track and the historic closed-finding note at tech-debt.md:637. No test, harness script, fixture or support file reads the path. The harness hits for the loose track id are 23 comment lines in 22 harness files that name the track. The track_dir_resolve helper and the dual-path edit are not needed."
+    },
+    {
+      "name": "A9 post-move project test gate",
+      "command": "TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && BENCH_META=1 npx vitest run tests/meta/go-catalog-selector-priced.test.ts tests/meta/go-catalog-net-guard.test.ts tests/meta/score-go-manifest.test.ts --maxWorkers=1\"",
+      "result": "3 test files passed with 20 tests and exit 0 after the move (measure/runs/go_catalog_20261203/closeout-project-gate-4e9edd1.log). The full-suite evidence is the final acceptance rerun at the audited tree 5e26ea0: both configured gates exit 0 with 71 files and 1615 tests each (final-accept-gate-logic-5e26ea0.log, final-accept-gate-change-5e26ea0.log), the strict tsc exits 0 (final-accept-tsc-5e26ea0.log) and NET_GUARD passes 20 files and 399 tests (final-accept-netguard-5e26ea0.log). The archive move changed no test result and broke no reference."
+    },
+    {
+      "name": "closeout interphase check",
+      "command": "measure_interphase_checks.py closeout --track go_catalog_20261203 --repo .",
+      "result": "PASS: closeout checks passed (exit 0)"
+    }
+  ],
+  "a9_hits": [
+    {
+      "path": "measure/runs/go_catalog_20261203/ (41 files: red-*.log, green-*.log, review-*.json, adversarial-*.json, phase-acceptance-*.json, final-acceptance-*.json)",
+      "hits": 41,
+      "disposition": "Run logs and audit records that name the pre-archive plan path in a files_changed line or a command. They are the historical record of the pre-archive path and stay unchanged. The runs folder does not move."
+    },
+    {
+      "path": "measure/runs/real_work_rows_20261211/ (4 files: green-p1-4dc7e24.log, green-p1-r2-854bf1e.log, green-p1b-92b9232.log, red-p1-fix-ec6cbe5.log)",
+      "hits": 4,
+      "disposition": "Run logs of the archived real_work_rows_20261211 track that name this track as untouched work. They are the historical record of that track and stay unchanged."
+    },
+    {
+      "path": "measure/archive/real_work_rows_20261211/plan.md",
+      "hits": 1,
+      "disposition": "The archived plan of another track states that measure/tracks/go_catalog_20261203/plan.md is not the work of that track. It is historic text and no code reads it."
+    },
+    {
+      "path": "tech-debt.md (repository root)",
+      "hits": 1,
+      "disposition": "Line 637 names the pre-archive plan path in the finding RA-18, closed on 2026-12-05. It is a historic closed-finding note and no code reads it. The closeout did not edit the file; the note stays true as a record of the path at that date."
+    },
+    {
+      "path": "measure/archive/go_catalog_20261203/plan.md and measure/archive/go_catalog_20261203/test-strategy.md",
+      "hits": 4,
+      "disposition": "The track's own documents. The plan quotes the final acceptance command and the test strategy names the track plan path in its own gate commands. Both move with the track."
+    }
+  ],
+  "a9_additional_references": [
+    {
+      "path": "harness/tests/meta/go-catalog*.test.ts (8 files), harness/tests/meta/score-go-manifest.test.ts, harness/tests/meta/score-run-snapshot.test.ts and 12 other harness files",
+      "disposition": "22 harness files hold 23 comment lines that name the loose track id go_catalog_20261203. No file reads a measure path for this track."
+    },
+    {
+      "path": "harness/candidate-contract.ts, harness/opencode-entry.sh, harness/bugfix/make-variant.ts and the other fixture paths",
+      "disposition": "They read measure/tracks/lending_desk, lending_desk_bugfix, lending_desk_change, lending_desk_tests, lending_desk_docs_ops and measure/tracks/rigor_a_h. Those tracks stay active or stay archived, and none of them is go_catalog_20261203."
+    },
+    {
+      "path": "harness/schedule-tests/daily-pick-board.test.ts, harness/schedule-tests/go-pick-list.test.ts, harness/model-guide-tests/update-approval.test.ts",
+      "disposition": "They read measure/archive/daily_model_schedule/pick-oracle.py and measure/archive/model_guide/publish-approval.md. They read archived paths on purpose and do not name this track."
+    }
+  ],
+  "open_nonblocking_findings": [
+    {
+      "id": "N1",
+      "source": "final-acceptance-5e26ea0.json nonblocking_findings",
+      "text": "The delta between the audited tree 5e26ea0 and the head is seven job-output site data paths from the daily publication eea9bd9 and the PM merge 9058ca1. The orchestrator waiver of 2026-12-12 01:30 ICT covers them. The product, test, plan and evidence tree is byte-identical, so no phase acceptance is re-run for a job publication.",
+      "disposition": "Covered by the recorded waiver. The closeout did not touch the site data and did not touch the timer."
+    },
+    {
+      "id": "N3",
+      "source": "final-acceptance-5e26ea0.json nonblocking_findings; measure/tech-debt.md 2026-12-12",
+      "text": "The Phase 4 acceptance recorded its fresh gate result in its JSON and log but saved no raw accept-p4 gate log. The final acceptance re-ran both gates at 5e26ea0 and reproduced 71 files and 1615 tests, so the claim is verified. The record gap stays.",
+      "disposition": "Recorded in measure/tech-debt.md."
+    },
+    {
+      "id": "N4",
+      "source": "final-acceptance-5e26ea0.json nonblocking_findings; measure/tech-debt.md 2026-12-12",
+      "text": "PROJECT_LINT, PROJECT_CHECKS and PROJECT_TESTS are unset in this repository, and measure/gates.json and measure/doctor.sh do not exist. The repository gates live in AGENTS.md. The closeout role gate runs the closeout checks and needs no gate command.",
+      "disposition": "Recorded in measure/tech-debt.md."
+    },
+    {
+      "id": "N7",
+      "source": "final-acceptance-5e26ea0.json nonblocking_findings; measure/tech-debt.md 2026-12-12",
+      "text": "metadata.json says \"lane\": \"light\", and the track ran full phases, gates and a final acceptance. The closeout keeps the lane value and the passing final-acceptance result on record.",
+      "disposition": "Recorded in measure/tech-debt.md. The final acceptance at 5e26ea0 passes the same audit check the closeout gate uses."
+    },
+    {
+      "id": "N8",
+      "source": "final-acceptance-5e26ea0.json nonblocking_findings; measure/tech-debt.md 2026-12-12",
+      "text": "harness/go-catalog.ts:563 sets deepseek_rate to the literal off-peak instead of reading harness/go-pricing.json. The frozen table at harness/go-pricing.json:9 holds the same value, so the recost output and every test are unchanged. It is a fidelity note and not a wrong result.",
+      "disposition": "Recorded in measure/tech-debt.md. The closeout changed no harness file."
+    },
+    {
+      "id": "N9",
+      "source": "final-acceptance-5e26ea0.json nonblocking_findings; measure/tech-debt.md 2026-12-12",
+      "text": "The enabled nightly timer published the site data as eea9bd9 and the PM merge 9058ca1 brought it into the branch after the gate runs. The 24 ranked arm rows and the 537 stored scores are unchanged.",
+      "disposition": "Covered by the waiver. The closeout touched no timer and no site data file."
+    }
+  ],
+  "metadata_status_note": "The archived metadata.json holds status done, completed 2026-12-12, and a description equal to the Archived Tracks registry entry.",
+  "retained_evidence": [
+    "measure/runs/go_catalog_20261203/final-acceptance-5e26ea0.json",
+    "measure/runs/go_catalog_20261203/final-acceptance-5e26ea0.log",
+    "measure/runs/go_catalog_20261203/final-accept-gate-logic-5e26ea0.log",
+    "measure/runs/go_catalog_20261203/final-accept-gate-change-5e26ea0.log",
+    "measure/runs/go_catalog_20261203/final-accept-netguard-5e26ea0.log",
+    "measure/runs/go_catalog_20261203/final-accept-tsc-5e26ea0.log",
+    "measure/runs/go_catalog_20261203/final-acceptance-gate-5e26ea0.log",
+    "measure/runs/go_catalog_20261203/phase-acceptance-22b17d7.json",
+    "measure/runs/go_catalog_20261203/phase-acceptance-a20e0a6.json",
+    "measure/runs/go_catalog_20261203/phase-acceptance-1df133b.json",
+    "measure/runs/go_catalog_20261203/phase-acceptance-p4-0f9c23d.json",
+    "measure/runs/go_catalog_20261203/phase-acceptance-p5-ff8fae3.json",
+    "measure/runs/go_catalog_20261203/review-a-p4b-789f6f5.json",
+    "measure/runs/go_catalog_20261203/review-b-p4b-r2-789f6f5.json",
+    "measure/runs/go_catalog_20261203/review-c-p4b-789f6f5.json",
+    "measure/runs/go_catalog_20261203/adversarial-p4b-789f6f5.json",
+    "measure/runs/go_catalog_20261203/review-a-p6-d54579f.json",
+    "measure/runs/go_catalog_20261203/adversarial-p5-d54579f.json",
+    "measure/runs/go_catalog_20261203/closeout-project-gate-4e9edd1.log",
+    "measure/runs/go_catalog_20261203/closeout-<head>.json",
+    "measure/runs/go_catalog_20261203/closeout-<head>.log",
+    "measure/archive/go_catalog_20261203/plan.md",
+    "measure/archive/go_catalog_20261203/spec.md",
+    "measure/archive/go_catalog_20261203/spec-review.md",
+    "measure/archive/go_catalog_20261203/test-strategy.md",
+    "measure/archive/go_catalog_20261203/index.md",
+    "measure/archive/go_catalog_20261203/metadata.json",
+    "measure/archive/go_catalog_20261203/automation-supervisor-closeout-manifest.json"
+  ],
+  "artifact_cleanup": {
+    "deleted": [],
+    "note": "The orchestrator named no bulky run artifacts. Every file under measure/runs/go_catalog_20261203/ is retained and committed by explicit path. .opencode/, harness/harness/ and harness/wt.txt are PM-owned untracked paths and are left alone."
+  },
+  "registry": {
+    "moved_from_active": true,
+    "archived_section_entry": true,
+    "description_source": "metadata.json description",
+    "description_matches": true,
+    "index_paths_updated": true,
+    "note": "The All tracks table row for go_catalog_20261203 is removed. The site_prose_20261206 shelved entry no longer names the track id, so the track has no mention before the Archived Tracks heading."
+  },
+  "index_updates": [
+    "measure/index.md: added the Specification, Specification review, Implementation Plan, Test strategy, Track metadata and Closeout manifest rows for go_catalog_20261203 under measure/archive/go_catalog_20261203/."
+  ],
+  "reference_changes": [
+    "measure/tracks.md: removed the active-track bullet and the All tracks table row; added one Archived Tracks entry with the archive link and a description equal to metadata.json.",
+    "measure/tracks.md: the site_prose_20261206 shelved entry now reads that it resumes after the Go catalog closeout of 2026-12-12 instead of naming the track id.",
+    "measure/index.md: added six archive-path reference rows.",
+    "measure/tech-debt.md: added the closeout notes of 2026-12-12 with N1, N3, N4, N7, N8 and N9 and the A9 record note.",
+    "measure/archive/go_catalog_20261203/plan.md: marked task 6.2 [x] with the pre-closeout HEAD 4e9edd1 and the closeout evidence.",
+    "measure/archive/go_catalog_20261203/metadata.json: status done, completed 2026-12-12, description set to the closeout summary."
+  ],
+  "staged_paths": [
+    "measure/archive/go_catalog_20261203/",
+    "measure/runs/go_catalog_20261203/",
+    "measure/index.md",
+    "measure/tracks.md",
+    "measure/tech-debt.md"
+  ],
+  "unstaged_by_order": [
+    ".opencode/",
+    "harness/harness/",
+    "harness/wt.txt"
+  ]
+}

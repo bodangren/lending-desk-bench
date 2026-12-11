@@ -1,5 +1,40 @@
 # Tech debt
 
+## 2026-12-12 - go_catalog closeout notes
+
+- Owner: `orchestrator`.
+- Source: `measure/runs/go_catalog_20261203/final-acceptance-5e26ea0.json`.
+- Source log: `measure/runs/go_catalog_20261203/final-acceptance-5e26ea0.log`.
+- The track closed on 2026-12-12. No plan task waits on a human, so the
+  archived plan holds no deferred task and no open task.
+- Final acceptance N7 (metadata lane label): `metadata.json` says
+  `"lane": "light"`. The track ran full phases, gates and a final acceptance,
+  and the final acceptance passed at the audited tree `5e26ea0`. The lane
+  label stays as the orchestrator brief requires. A later track that runs a
+  full final acceptance should set the lane label that matches its lane.
+- Final acceptance N8 (test-strategy fidelity):
+  `harness/go-catalog.ts:563` sets `deepseek_rate` to the literal `off-peak`
+  instead of reading `harness/go-pricing.json`. The frozen table at
+  `harness/go-pricing.json:9` holds the same value, so the recost output and
+  every test stay unchanged. The fix shape is to read the frozen table.
+- Final acceptance N3 (record): the Phase 4 acceptance saved no raw
+  `accept-p4-*.log` gate log. The final acceptance reran both gates at
+  `5e26ea0` and reproduced 71 files and 1615 tests, so the gate claim is
+  verified. The durable record gap stays open.
+- Final acceptance N4 (record): `PROJECT_LINT`, `PROJECT_CHECKS` and
+  `PROJECT_TESTS` are unset in this repository, and `measure/gates.json` and
+  `measure/doctor.sh` do not exist. The repository gates live in `AGENTS.md`
+  as `npm run test:meta:logic` and `BENCH_TRACK=change npm run test:meta:logic`.
+- Final acceptance N9 (environment): the enabled nightly timer published the
+  site data as `eea9bd9`, and the PM merge `9058ca1` brought it into the
+  branch. The orchestrator waiver of 2026-12-12 01:30 ICT covers that delta.
+  The closeout touched no timer and no site data file.
+- A9 (record): the archive move changes no test. No test, script or fixture
+  reads `measure/tracks/go_catalog_20261203`. The root `tech-debt.md` line 637
+  names the pre-archive plan path in a finding closed on 2026-12-05; it is a
+  historic note and no code reads it.
+- Status: non-blocking. Every item above is a record note or a fidelity note.
+
 ## 2026-12-11 - Deferred work from bench_evidence_20261207 closeout
 
 - Owner: `orchestrator`.

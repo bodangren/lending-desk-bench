@@ -1,0 +1,108 @@
+{
+  "schema_version": 1,
+  "role": "phase-acceptance",
+  "track": "go_catalog_20261203",
+  "phase": "Phase 1: Normalize the public catalog",
+  "status": "pass",
+  "summary": "Phase 1 passes acceptance at the local audited HEAD 22b17d7. Tasks 1.1 and 1.2 are [x] with a reachable SHA at the end of each first line and indented evidence lines. Review A, Review B, Review C, and the adversarial pass all report pass on b7e9755. The two commits after b7e9755 touch only the adversarial test file and measure/runs, so the prerequisite results still apply. The fix round 2 gates hold 50 passing files, 642 passing tests, and GATE_EXIT=0. The focused parser and adversarial files rerun at 58 of 58 and 264 of 264. The Phase 1 deliverables match tasks 1.1 and 1.2 and FR-1, FR-2, FR-3, and FR-6. The phase diff changes only harness/go-catalog.ts, harness/go-cost.ts, and harness/provenance.ts outside tests. No blocking finding exists.",
+  "phase_base_sha": "c83fac6a083912d35dfc3c8670cac11897d7f943",
+  "role_base_sha": "22b17d7d6d6f2705595a802e9ee77a91e87b7399",
+  "audited_head_sha": "22b17d7d6d6f2705595a802e9ee77a91e87b7399",
+  "baseline_sha": "22b17d7d6d6f2705595a802e9ee77a91e87b7399",
+  "blocking_findings": [],
+  "nonblocking_findings": [],
+  "evidence": [
+    "HEAD is current: `git rev-parse HEAD` prints 22b17d7d6d6f2705595a802e9ee77a91e87b7399. `git status --short` lists only the untracked `.opencode/`, `harness/harness/`, and `harness/wt.txt`; no tracked change exists.",
+    "Phase base: the strategy commit 833f236 is an ancestor of c83fac6, and `git diff --quiet c83fac6 -- measure/tracks/go_catalog_20261203/test-strategy.md` exits 0, so the PHASE_BASE=ok check passes.",
+    "Task lines: plan.md:30 ends with `f614ce3` and carries two indented Result lines; plan.md:49 ends with `a442b81` and carries three indented Result and Fix round lines. `git merge-base --is-ancestor` confirms both commits are ancestors of HEAD.",
+    "Red evidence: `red-c83fac6.log` and `red-ab7536d.log` record the parser and fetch cases failing for the missing module and the missing export, with the guard cases passing. `red-f89ce05.log` records 9 hardening cases failing and 49 guard cases passing, with the mutant probe for RA-1/RC-1.",
+    "Green gates: `green-gate-default-1.2r2.log` and `green-gate-change-1.2r2.log` each hold `Test Files  50 passed (50)`, `Tests  642 passed (642)`, `GATE_EXIT=0`, and no FAIL line. `green-tsc-1.2r2.log` holds `TSC_EXIT=0`.",
+    "Focused reruns at audited HEAD: `tests/meta/go-catalog.test.ts` passes 58 of 58 and `tests/meta/go-catalog-adversarial.test.ts` passes 264 of 264. Both ran through heavy-run.sh with BENCH_META=1 and --maxWorkers=1.",
+    "Prerequisites: `review-a-b7e9755.json`, `review-b-b7e9755.json`, `review-c-b7e9755.json`, and `adversarial-b7e9755.json` each hold status pass, empty blocking_findings, and audited_head_sha b7e9755. The range b7e9755..22b17d7 holds 66f3e5a (only `harness/tests/meta/go-catalog-adversarial.test.ts`) and 22b17d7 (only `measure/runs/go_catalog_20261203/`), so the test-only rule keeps the results valid.",
+    "Scope: `git diff --stat c83fac6..22b17d7 -- harness ':!harness/tests'` lists only `harness/go-catalog.ts`, `harness/go-cost.ts`, and `harness/provenance.ts`. `git diff --stat c83fac6..22b17d7 -- harness/go-pricing.json harness/package.json` prints nothing.",
+    "FR-1, FR-2, and FR-6 mapping: `harness/go-catalog.ts:147` parses the list envelope; `:170` skips decision and embedding rows; `:67-72` map input, output, cache read, and cache write; `:41-59` order cache-write TTLs; `:104-134` pair overrides by threshold and sort them; `:136-145` map monthly Usage and preserve null; `:182-184` log and ignore cost.multipliers; `go-cost.ts:291-297` fetches with no authorization header and reads `text()`.",
+    "ONE_FETCHER: the only production `fetch(` or `fetchImpl(` hits are `harness/go-cost.ts:257` and `:295`. `harness/go-catalog.ts` has no hit. `fetchPublicCatalog` passes no init, so it sends no authorization or cookie header.",
+    "Runner list: `harness/provenance.ts:122` adds `harness/go-catalog.ts` to the runner_sha256 list. The `ARTIFACT: runner list` case at `go-catalog.test.ts:735` asserts the entry, and the test strategy allows this artifact test for a provenance list.",
+    "Plan text: `plan.md` holds no `PASS=N`, no `FAIL=0`, no pinned test count, and no status word. Its `both logic gates passed` claim matches the r2 gate summaries. `measure/tracks.md:12` keeps the track as `in progress`, and the phase diff changes no registry line.",
+    "Recorded dispositions: `tech-debt.md` at a442b81 lists RA-9, RA-10/RB-5, RA-11, RA-12, RC-9, and RC-2/RC-7. `green-tsc-1.2r2.log` is the recorded RA-8 type-only proof. ADV-1 to ADV-4 and RC-5, RC-6, and RC-10 are not yet in tech-debt.md; the brief records them as scheduled for the plan-owner edit before Red 2.1. `systemctl --user is-active lending-desk-daily.timer` prints `inactive`.",
+    "Scope note: `tech-debt.md` is outside the literal scope-guard list at `test-strategy.md:237-239`, but the orchestrator ordered the entry at a442b81. This acceptance treats the entry as an accepted documentation deviation, not as a product-file change.",
+    "A3, A4, A6, and A7 do not apply to the exact phase diff: it changes no contract test, no filter, and no tracks-registry row. A5 applies, and each plan claim matches a log line or a commit.",
+    "A4 positive control: the Red and Green logs contain non-empty test summaries (58 focused tests and 642 gate tests), so the phase does not pass on an empty or zero-test run."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git status --short; git log --oneline -12",
+    "git merge-base --is-ancestor $(git log -1 --format=%H -- measure/tracks/go_catalog_20261203/test-strategy.md) c83fac6 && git diff --quiet c83fac6 -- measure/tracks/go_catalog_20261203/test-strategy.md && echo PHASE_BASE=ok",
+    "git diff --stat c83fac6..22b17d7 -- harness ':!harness/tests'; git diff --stat c83fac6..22b17d7 -- harness/go-pricing.json harness/package.json",
+    "git diff --name-only b7e9755..22b17d7; git log --oneline b7e9755..22b17d7 --stat",
+    "grep -nE '^\\s*Test Files|^\\s*Tests|GATE_EXIT|^\\s*FAIL|failed' measure/runs/go_catalog_20261203/green-gate-*-1.2r2.log",
+    "TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && mkdir -p /tmp/pg-green && BENCH_META=1 npx vitest run tests/meta/go-catalog.test.ts --maxWorkers=1\" -> Tests 58 passed (58)",
+    "TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && mkdir -p /tmp/pg-green && BENCH_META=1 npx vitest run tests/meta/go-catalog-adversarial.test.ts --maxWorkers=1\" -> Tests 264 passed (264)",
+    "grep -nE '^\\s*(it|test)\\(|ARTIFACT|ADV-DEFECT|PASS=|FAIL=0|all checks pass' harness/tests/meta/go-catalog.test.ts harness/tests/meta/go-catalog-adversarial.test.ts measure/tracks/go_catalog_20261203/plan.md",
+    "grep -nE '\\bfetch\\(|fetchImpl\\(' harness/go-catalog.ts harness/go-cost.ts",
+    "systemctl --user is-active lending-desk-daily.timer; systemctl --user is-active lending-desk-daily.service"
+  ],
+  "changed_files": [
+    "measure/runs/go_catalog_20261203/phase-acceptance-22b17d7.json",
+    "measure/runs/go_catalog_20261203/phase-acceptance-22b17d7.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "handoff": "Phase 1 passes acceptance at local HEAD 22b17d7. Start Phase 2 at this HEAD. Keep the daily timer stopped until the Phase 5 regrade. The plan-owner edit before Red 2.1 must record ADV-1 to ADV-4 and RC-5, RC-6, and RC-10 as the brief schedules. The audited HEAD is local and 6 commits ahead of origin because the push is blocked; this acceptance judges that local HEAD. No acceptance rerun is needed unless HEAD moves.",
+  "route": "opencode/deepseek-v4.1-flash-free#high",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 5,
+      "evidence": "harness/go-catalog.ts:147-193 maps FR-2 rates, TTLs, overrides, and monthly Usage, and the focused parser and adversarial files pass 58 of 58 and 264 of 264 at audited HEAD."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 5,
+      "evidence": "The tests use literal fixture oracles, the Red logs show the cases failing first, and adversarial-mutants-b7e9755.log records 17 of 18 mutants killed."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 4,
+      "evidence": "The harness diff c83fac6..22b17d7 is only go-catalog.ts, go-cost.ts, and provenance.ts, but tech-debt.md is an ordered extra outside the literal test-strategy.md:237-239 guard list."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 5,
+      "evidence": "green-gate-default-1.2r2.log and green-gate-change-1.2r2.log hold 642 passed (642) and GATE_EXIT=0, and every claim in this result names a command, a file:line, or a commit."
+    }
+  ],
+  "reviewer_ratings": [
+    {
+      "reviewer_role": "review-a",
+      "reviewer_route": "claude-agent/opus#high",
+      "agreed": true,
+      "score": 5,
+      "evidence": "review-a-b7e9755.json reported pass with empty findings, and its RA-8 tsc claim matches green-tsc-1.2r2.log TSC_EXIT=0 and the rerun focused pass."
+    },
+    {
+      "reviewer_role": "review-b",
+      "reviewer_route": "volcengine-agent-plan/glm-5.4#high",
+      "agreed": true,
+      "score": 5,
+      "evidence": "review-b-b7e9755.json reported pass with empty findings, and its credential-separation claim matches harness/go-cost.ts:257 and :295, which I rechecked."
+    },
+    {
+      "reviewer_role": "review-c",
+      "reviewer_route": "claude-agent/sonnet#xhigh",
+      "agreed": true,
+      "score": 5,
+      "evidence": "review-c-b7e9755.json reported pass with empty findings, and its 20-case differential-probe claim matches the unchanged parse path at harness/go-catalog.ts:181-186."
+    },
+    {
+      "reviewer_role": "adversarial",
+      "reviewer_route": "claude-agent/sonnet#xhigh",
+      "agreed": true,
+      "score": 5,
+      "evidence": "adversarial-b7e9755.json reported pass with four late nonblocking items, and its 264-test claim matches my rerun of harness/tests/meta/go-catalog-adversarial.test.ts."
+    }
+  ]
+}

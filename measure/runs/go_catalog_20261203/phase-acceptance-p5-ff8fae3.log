@@ -1,0 +1,16 @@
+Phase 5 acceptance for go_catalog_20261203 at ff8fae3 — FINAL.
+
+Verdict: PASS. All seven Phase 5 tasks are [x] with SHAs and evidence that match the logs. Red 5.1: 8 failed of 9, all for the absent script; the fixture guard passes. Green 5.2: 9 passed. The recorded gates (at the ae38f5b baseline) hold 65 files / 1521 tests with no FAIL line; both gates rerun at HEAD ff8fae3 through heavy-run.sh exit 0 with 66 files / 1555 tests (plus the 34-case adversarial file committed at 3488978), new_red 0; GATE_PARSE passes on all four logs. The unchanged-totals rule reproduces read-only at HEAD: the 537-line live manifest matches all three saved manifests, the 24 ranked arm rows (12 A, 12 B) and 12 ranked totals match the baseline with every headline equal to the median_low of its repeats, the Pi hash is identical, and both trusted-list diffs are empty. Review A round 2 (PASS) and the adversarial role (PASS, four synthetic-only findings) bind to d54579f; the later commits 3488978 (tests-only) and ff8fae3 (measure-only) qualify under the tests-only exception. The timer is active with the next run 2026-12-12 01:00 ICT. The tracked docs/ tree is clean and the regenerated benchmark.json equals the baseline. Deviations are recorded: the 14 not-ok regrade runs accepted as exempt in the plan 5.5 decision, the six load-affected runs retried once each to the baseline, and the grading reliability defect in measure/tech-debt.md. One nonblocking finding N1 records the missing explicit exit line in the recorded gate logs; the exit-0 rerun at HEAD supersedes it.
+
+MEASURE_AGENT_RESULT
+role: phase-acceptance
+status: complete
+track: go_catalog_20261203
+phase: Phase 5: Verify raw score economics and regrade
+commits: none
+tests_run: TMPDIR=/tmp/pg-green heavy-run.sh -c "cd harness && set -o pipefail && npm run test:meta:logic" exits 0 with Test Files 66 passed (66) and Tests 1555 passed (1555); the same command with BENCH_TRACK=change exits 0 with 66 files and 1555 tests; GATE_PARSE passes on both new logs and on the two recorded logs (65/1521); live manifest recomputation, 24 ranked arm rows, 12 ranked totals, Pi hash and trusted-list comparisons all reproduce read-only at HEAD
+files_changed: measure/runs/go_catalog_20261203/phase-acceptance-p5-ff8fae3.json, phase-acceptance-p5-ff8fae3.log, accept-p5-gate-logic-ff8fae3.log, accept-p5-gate-change-ff8fae3.log
+plan_updates: none (gate-only role; task 6.2 stays open for closeout)
+known_failures: none blocking; nonblocking N1 (the recorded gate logs carry no explicit exit line; the exit-0 rerun at HEAD supersedes it)
+handoff: Phase 5 is accepted at ff8fae3 with the tests-only commits 3488978 and ff8fae3 allowed. Phase 6 holds only task 6.2 (close and archive). The timer runs next on 2026-12-12 01:00 ICT. The gate logs hold excerpts because the session permission layer denies shell redirection and copies; the complete outputs sit at the paths cited inside those logs.
+END_MEASURE_AGENT_RESULT

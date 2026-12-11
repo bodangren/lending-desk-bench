@@ -1,0 +1,12 @@
+MEASURE_AGENT_RESULT
+role: measure-review-a-correctness
+status: complete
+track: go_catalog_20261203
+phase: Phase 2: Store and resolve run snapshots
+commits: none
+tests_run: heavy-run focused snapshot test 31 passed; strict tsc exit 0; both committed fix round 2 gates 996 passed with exit 0; empty-directory assertion fails; inaccessible-candidate fixture reproduces RA-8.
+files_changed: review-a-4c9befd.json, review-a-4c9befd.log
+plan_updates: none
+known_failures: RA-8: the new lstatSync check in loadRunSnapshot leaks EACCES instead of GoSnapshotError.
+handoff: RA-7 and RC-6 are fixed. ADV-5 through ADV-7 are in tech-debt.md. RA-8 is a regression in the fix round's changed lines. Route RA-8 to Green with retry_implementation, subject to the round limit. Send the open finding to the user before starting a third remediation round. No product edit, commit, or model run occurred.
+END_MEASURE_AGENT_RESULT

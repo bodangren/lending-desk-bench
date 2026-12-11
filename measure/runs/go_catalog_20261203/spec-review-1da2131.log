@@ -1,0 +1,12 @@
+MEASURE_AGENT_RESULT
+role: spec-review
+status: complete
+track: go_catalog_20261203
+phase: track setup
+commits: none
+tests_run: none (report-only role; no test and no model run)
+files_changed: measure/runs/go_catalog_20261203/spec-review-1da2131.json, measure/runs/go_catalog_20261203/spec-review-1da2131.log
+plan_updates: none
+known_failures: Round 3 fails review with one Blocker, F30 in spec-review-1da2131.json (retry_recommendation: escalate_human). F17 to F29 are all fixed in text. Nonblocking: Major F31 to F38, Nit F39 and F40.
+handoff: No question for the user. This is the last spec round. F30: the post-cutoff Go run rule reads route and started_at of execution-identity.json; none of 541 files holds either key and no task writes them, and GO_CATALOG_REQUIRED_AFTER cannot equal the committer time of its own commit. Recommended decision: drop the timestamp and use the rule no snapshot, no prior score, model_ref starting with opencode-go/ (all 206 opencode identities hold model_ref; every stored Go run has a score). Or accept the risk that the guard never fires, since the run.sh preflight still writes a snapshot. Put F31 to F38 in the Red and Green briefs: F31 check text vs task 3.2 text; F32 move the grade.sh test from Red 4.1 to Red 4.3; F33 score.ts output contract vs rescore-doctor.sh score.json.new; F34 treat a missing source as legacy in recostUsage and patchScoreGo; F35 daily-pick --catalog, live ids, and public file format; F36 preflight goes after run.sh line 1138; F37 restore on exits 2, 4, 5 only; F38 baseline benchmark.json at HEAD of task 5.4 and a service check. F39 and F40 go to tech-debt.
+END_MEASURE_AGENT_RESULT

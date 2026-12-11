@@ -2,14 +2,10 @@
 
 ## Tracks in progress
 
-- [~] **Track: Refresh the OpenCode Go catalog from the public models endpoint**
-  *Link: [go_catalog_20261203](./tracks/go_catalog_20261203/)*
-
 ## All tracks
 
 | ID | Title | Type | Status | Created |
 |---|---|---|---|---|
-| go_catalog_20261203 | Refresh the OpenCode Go catalog from the public models endpoint | Chore | in progress | 2026-12-03 |
 | duel_ratings_20261207 | Duel ratings for the evidence file (part C) | Chore | planned, starts after the Go reset 2026-12-18 | 2026-12-07 |
 | site_prose_20261206 | Cut the site prose to short bullet notes | Chore | waits, not done (PM 2026-12-07) | 2026-12-06 |
 | methodology_ruler_20261203 | Methodology ruler sentence | Chore | completed | 2026-12-03 |
@@ -36,10 +32,14 @@ These items have no date and no track yet.
 - [ ] **Track: Current runs for new Go models** — Status: shelved, not done (PM 2026-11-27)
   - *Link: [runs_go_new_models_20261127](./tracks/runs_go_new_models_20261127/)*
 
-- [ ] **Track: Cut the site prose to short bullet notes** — Status: waits, not done (PM 2026-12-07); resumes after go_catalog_20261203 closes, with its Review A first
+- [ ] **Track: Cut the site prose to short bullet notes** — Status: waits, not done (PM 2026-12-07); resumes after the Go catalog closeout of 2026-12-12, with its Review A first
   - *Link: [site_prose_20261206](./tracks/site_prose_20261206/)*
 
 ## Archived Tracks
+
+- [x] **Track: Refresh the OpenCode Go catalog from the public models endpoint**
+  *Link: [go_catalog_20261203](./archive/go_catalog_20261203/)*
+  *OpenCode Go catalog from the public endpoint: one fetcher, one dated snapshot per run, run gate by the public catalog and the served list (FR-5 amended 2026-12-11: unpriced served model stays a selector candidate and the run-start preflight rejects it), regrade of stored scores with unchanged published totals, NET_GUARD fixture. Phases 1 to 6 accepted; final acceptance 5e26ea0 with the daily-publication waiver. Notes in measure/tech-debt.md*
 
 - [x] **Track: Real-work evidence rows: one route at one effort, true counts**
   *Link: [real_work_rows_20261211](./archive/real_work_rows_20261211/)*

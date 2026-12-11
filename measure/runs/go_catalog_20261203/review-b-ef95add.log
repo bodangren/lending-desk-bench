@@ -1,0 +1,12 @@
+MEASURE_AGENT_RESULT
+role: measure-review-b-security
+status: complete
+track: go_catalog_20261203
+phase: Phase 4: Gate runs and price each score from its run
+commits: none
+tests_run: heavy-run.sh with BENCH_META=1 npx vitest run tests/meta/go-catalog-preflight-hardening.test.ts --maxWorkers=1: 15 passed; Node and Python calendar checks passed
+files_changed: review-b-ef95add.json; review-b-ef95add.log
+plan_updates: none
+known_failures: RB-1 incomplete path containment; RB-2 snapshot validity differs between loaders; RB-3 and RB-4 remain in technical debt
+handoff: Verdict FAIL on ef95add. Route RB-1 and RB-2 to Green. Both are defects in the remediation scope. All focused regression tests passed. The audit did not execute separate escape probes. No model call ran.
+END_MEASURE_AGENT_RESULT

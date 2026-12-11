@@ -1,0 +1,12 @@
+MEASURE_AGENT_RESULT
+role: measure-review-a-correctness
+status: complete
+track: go_catalog_20261203
+phase: Phase 2: Store and resolve run snapshots
+commits: none
+tests_run: heavy-run snapshot test 18 passed; legacy go-cost test 9 passed; strict tsc exit 0; both committed logic gate logs 924 passed with exit 0; temporary snapshot validation probes reproduce RA-1 and RA-2; missing-deliverable fixture confirms RA-3.
+files_changed: review-a-2cd163b.json, review-a-2cd163b.log
+plan_updates: none
+known_failures: RA-1: malformed snapshot names permit a null or successful load instead of GoSnapshotError. RA-2: impossible UTC dates and mismatched file dates load as valid snapshots.
+handoff: Route RA-1 and RA-2 to Green with retry_implementation. Both findings expose wrong results from Phase 2 product files. Record RA-3 through RA-6 as nonblocking findings under the late-finding rule. No model run or repository source edit occurred.
+END_MEASURE_AGENT_RESULT

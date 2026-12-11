@@ -1,0 +1,16 @@
+FINAL ACCEPTANCE GATE_CHANGE excerpt at ff8fae3
+
+Command:
+TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && BENCH_TRACK=change npm run test:meta:logic"
+
+Exact summary excerpt from the managed tool output:
+ Test Files  66 passed (66)
+      Tests  1555 passed (1555)
+   Start at  12:38:03
+   Duration  925.27s (tests 99%, import 1%)
+
+No line in the output matches ^\s*FAIL. GATE_PARSE passes: Test Files 66 = 66, Tests 1555 = 1555.
+
+The tool reported the full output path as:
+/home/daniebo/.local/share/opencode/shell/1e9ab1da7065ff579791f9784f83c878fcca5fb3/sh_2639bc592001Cqxj8arRB3xXxd.out
+That transient path was cleaned after the run. This file holds the durable exact summary excerpt.

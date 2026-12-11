@@ -1,0 +1,12 @@
+MEASURE_AGENT_RESULT
+role: measure-review-c-ux-api
+status: complete
+track: go_catalog_20261203
+phase: Phase 4: Gate runs and price each score from its run
+commits: none
+tests_run: heavy-run focused go-catalog-eligibility.test.ts: 1 file, 35 tests passed; heavy-run focused score-run-snapshot.test.ts: 1 file, 22 tests passed; heavy-run focused go-pricing-legacy-consumers.test.ts: 1 file, 5 tests passed; score.ts CLI probe: stdout equals the --output file, exit 5 with GO_LEGACY_COST_MISSING, exit 4 with GO_SNAPSHOT_ERROR; export-site-data.py probe: the greatest fetched_at wins, a corrupt hash is ignored, the frozen fallback holds
+files_changed: measure/runs/go_catalog_20261203/review-c-3a131a2.json; measure/runs/go_catalog_20261203/review-c-3a131a2.log
+plan_updates: none
+known_failures: none blocking; RC-1 to RC-5 are test gaps, and each claim holds in a probe
+handoff: The Phase 4 UX/API contracts hold. The preflight flags, exit codes 2, 4, and 5, the log lines, the score stdout, the daily-pick fields, and the site pricing fields behave as the spec requires. RC-1 to RC-5 name five contract claims with no test. RC-1 lacks a test for the skipping non-runnable line. RC-2 lacks a test for the score.ts output path. RC-3 lacks a test for GO_SNAPSHOT_ERROR. RC-4 lacks a real grade.sh exit 5 case. RC-5 replaces a behavior test with a source pin for the site pricing fields. These are round 1 findings of this phase. Green may fix them. If the orchestrator counts this phase past round 2, record them in measure/tech-debt.md instead. The working tree holds one untracked file from another session, harness/tests/meta/go-catalog-phase4-adversarial.test.ts. It sits outside the audited HEAD.
+END_MEASURE_AGENT_RESULT

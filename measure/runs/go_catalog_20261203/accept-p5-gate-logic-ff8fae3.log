@@ -1,0 +1,33 @@
+Acceptance gate rerun GATE_LOGIC at HEAD ff8fae335e4061261770b181e12d08cd8e8ba55e, 2026-12-11, role phase-acceptance.
+
+Command (plan.md 'Test commands', run through heavy-run.sh, one at a time):
+TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && npm run test:meta:logic"
+
+The session permission layer denies shell redirection and file copies, so this log holds exact excerpts of the completed shell tool result. The complete 1797-line output is preserved at:
+/home/daniebo/.local/share/opencode/shell/1e9ab1da7065ff579791f9784f83c878fcca5fb3/sh_263665113001Q7t8UwFmxQKHaw.out
+
+--- excerpts (exact tool-result lines) ---
+> test:meta:logic
+> BENCH_META=1 vitest run tests/meta --maxWorkers=1 --exclude 'tests/meta/runtime-isolation*.ts' --exclude 'tests/meta/run-executor-provenance.test.ts'
+
+ ✓ tests/meta/score-go-manifest.test.ts (9 tests) 195ms
+ ✓ tests/meta/score-go-manifest-adversarial.test.ts (34 tests) 2043ms
+   ✓ score-go-manifest adversarial (34)
+     ✓ hashes the full value in a 20 MiB score with long strings on both sides of the key 1235ms
+
+=== Total: 169 checks (PASS=169, FAIL=0) ===
+=== Total: 23 checks (PASS=23, FAIL=0) ===
+=== Total: 2 checks (PASS=2, FAIL=0) ===
+
+ Test Files  66 passed (66)
+      Tests  1555 passed (1555)
+   Start at  11:39:40
+   Duration  1033.92s (tests 99%, import 1%)
+
+JSON report written to /home/daniebo/Desktop/lending-desk-bench/harness/results.json
+GATE_LOGIC_EXIT=0
+--- end excerpts ---
+
+GATE_PARSE (test-strategy.md): the log holds the labeled lines 'Test Files  66 passed (66)' and 'Tests  1555 passed (1555)'; both hold equal integers (66=66, 1555=1555); the complete output holds 0 lines starting with FAIL (grep -c '^FAIL' -> 0). GATE_PARSE: PASS.
+
+Tally vs the ae38f5b recorded gate: 65 files -> 66 files (+1, the 34-case score-go-manifest-adversarial.test.ts committed at 3488978), 1521 tests -> 1555 tests (+34), exit 0 -> 0, new_red 0. HEAD unchanged after the run (ff8fae335e4061261770b181e12d08cd8e8ba55e); the tracked tree stays clean apart from the declared untracked paths.

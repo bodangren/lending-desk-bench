@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "role": "measure-review-b-security",
+  "track": "go_catalog_20261203",
+  "phase": "Phase 4: Gate runs and price each score from its run",
+  "baseline_sha": "ef95add3edb793d803496254f8f4f8419a41952d",
+  "phase_base_sha": "8ca15d6a3c1c18205c5f809b997fc04a477f0349",
+  "role_base_sha": "ef95add3edb793d803496254f8f4f8419a41952d",
+  "audited_head_sha": "ef95add3edb793d803496254f8f4f8419a41952d",
+  "security_applicability": "applicable",
+  "applicability_evidence": "measure/tracks/go_catalog_20261203/test-strategy.md:359 identifies caller paths as security inputs. The phase diff changes the preflight, snapshot writer, scoring, scheduling, and public export.",
+  "status": "fail",
+  "summary": "All 15 focused tests passed. RB-1 and RB-2 have partial fixes, but both findings remain open. RB-3 and RB-4 remain in technical debt.",
+  "blocking_findings": [
+    "RB-1 [Blocker] review-b: Path containment is incomplete. harness/go-catalog.ts:310-325 checks the parent with statSync and only checks the final component for a link. The writer at lines 368-388 does not establish containment for the complete directory path. The served-file check at lines 334-343 also checks only the final component. An exclusive file create does not establish directory containment. Use a trusted directory boundary and validate the full path. Preserve that boundary during file operations.",
+    "RB-2 [Blocker] review-b: The exporter still differs from the run snapshot loader. harness/export-site-data.py:159 rejects valid UTC years 0100–0999, which harness/go-catalog.ts:239-252 accepts. The Python JSON decoder at lines 171 and 211 also accepts nonstandard numeric constants that the TypeScript JSON parser rejects. Thus published pricing metadata can omit a valid snapshot or select an invalid one. Apply equivalent JSON and UTC validity rules before selection."
+  ],
+  "nonblocking_findings": [
+    "RB-3 [Nit] review-b: Not fixed. harness/go-catalog.ts:522-529 retains malformed served IDs and has no input size limit. The model grammar and exact membership check still prevent an incorrect selection. The issue is recorded in tech-debt.md:595.",
+    "RB-4 [Nit] review-b: Not fixed. harness/go-cost.ts:345-346 uses different abort controllers for the request and body read. A stalled body can stay open in an importing process. The issue is recorded in tech-debt.md:596."
+  ],
+  "evidence": [
+    "Provenance: git rev-parse HEAD matched ef95add3edb793d803496254f8f4f8419a41952d at start and end. The observed role-start HEAD is the role baseline. The remediation diff is 3a131a26a63d955686c52fe5a2e2c3fc73de5844..ef95add3edb793d803496254f8f4f8419a41952d.",
+    "RB-1 not fixed: six existing defensive path tests passed. These cover parent components, a missing parent, a linked run directory, a snapshot-named link, and write containment on success.",
+    "RB-1: harness/tests/meta/go-catalog-preflight-hardening.test.ts:73-84 tests a missing parent, not an established directory boundary. Lines 116-131 use a snapshot-named link to a regular file, not a directory link. No served-file link test exists in this focused file. The served-file refusal and ancestor containment assessment rely on source inspection.",
+    "RB-1: harness/go-catalog.ts:351-358 now requests exclusive creation, no-follow, and mode 0600. Lines 380-386 reject nonregular snapshot candidates. These changes fix the final-component checks but not complete path containment. No separate escape or link probes were executed.",
+    "RB-2 not fixed: all eight existing exporter tests passed. The staged exporter cases at harness/tests/meta/go-catalog-preflight-hardening.test.ts:151-249 cover a valid snapshot, no snapshot, noncanonical URL, impossible time, invalid body, two files, a directory, and newest selection. The invalid cases return None, which selects the frozen fallback at harness/export-site-data.py:1036-1037.",
+    "RB-2: the Node and Python date checks both returned year 0100 as a valid calendar year. The exporter nevertheless rejects that year at line 159. Its docstring at lines 150-151 says the exclusion ends at 0099.",
+    "RB-2: harness/go-catalog.ts:179-187 calls JSON.parse and rejects malformed JSON. The exporter uses json.loads without strict handling of nonstandard constants at lines 171 and 211. The existing tests do not cover decoder parity.",
+    "RB-3 not fixed: the remediation does not change parseServedIds. RB-4 not fixed: the remediation does not change fetchPublicCatalog. Both have explicit technical debt entries.",
+    "Data boundaries: harness/go-catalog.ts:583-608 validates model syntax and exact catalog membership before it writes a snapshot. The public request has no authorization header at harness/go-cost.ts:345. The public body stays separate from the credentialed inventory. No tenant, organization, or database migration changes occur.",
+    "Persistence: the remediation does not change the legacy score retention or grade error propagation reviewed in review-b-3a131a2.json. The new exporter verifies the canonical URL, envelope keys, digest, file date, and candidate count.",
+    "A2: not applicable. The phase diff changes model eligibility and pricing metadata, not a publication status or a named human subject.",
+    "A6: not applicable. git grep on HEAD shows measure/tracks.md:12 marks the track in progress. The remediation does not change the registry.",
+    "Green records show both full gates passed with 1148 tests: green-gate-default-4.4r1.log:404-410 and green-gate-change-4.4r1.log:401-407. This audit reran only the focused regression file.",
+    "The final git diff --name-only HEAD command returned no tracked modifications. The test runner generated its normal ignored report. The audit changed only the supplied result artifacts."
+  ],
+  "commands": [
+    "git rev-parse HEAD 8ca15d6 3a131a2 ef95add; git diff --name-status 8ca15d6..ef95add; git diff --stat 3a131a2..ef95add — verified SHA values and applicable scope",
+    "git diff 3a131a2..ef95add -- harness/go-catalog.ts harness/export-site-data.py — inspected the remediation data flows",
+    "TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && mkdir -p /tmp/pg-green && BENCH_META=1 npx vitest run tests/meta/go-catalog-preflight-hardening.test.ts --maxWorkers=1\" — 15 tests passed",
+    "node -e 'const year = 100; const date = new Date(Date.UTC(year, 0, 1)); console.log(date.getUTCFullYear(), date.toISOString())' — 100 0100-01-01T00:00:00.000Z",
+    "python3 -c 'import datetime; print(datetime.datetime(100, 1, 1, tzinfo=datetime.timezone.utc).isoformat())' — 0100-01-01T00:00:00+00:00",
+    "git grep -n 'go_catalog_20261203' HEAD -- measure/tracks.md — in progress",
+    "git rev-parse HEAD; git diff --name-only HEAD — HEAD current, no tracked modifications"
+  ],
+  "changed_files": [
+    "measure/runs/go_catalog_20261203/review-b-ef95add.json",
+    "measure/runs/go_catalog_20261203/review-b-ef95add.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "retry_implementation",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis": "correctness", "score": 3, "evidence": "The focused regression file passes, but harness/export-site-data.py:159 differs from the run loader."},
+    {"axis": "test_meaning", "score": 3, "evidence": "harness/tests/meta/go-catalog-preflight-hardening.test.ts:73-84 checks a missing parent rather than a trusted path boundary."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "git diff --stat 3a131a2..ef95add lists the planned remediation files, tests, and records."},
+    {"axis": "evidence_quality", "score": 4, "evidence": "The focused test run passed 15 tests, but not all requested independent path checks ran."}
+  ]
+}

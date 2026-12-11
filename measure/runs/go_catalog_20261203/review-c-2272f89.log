@@ -1,0 +1,12 @@
+MEASURE_AGENT_RESULT
+role: measure-review-c-ux-api
+status: complete
+track: go_catalog_20261203
+phase: Phase 2: Store and resolve run snapshots
+commits: none
+tests_run: heavy-run focused go-catalog-snapshot.test.ts: 1 file, 33 tests passed; frozen file and diff checks exit 0
+files_changed: measure/runs/go_catalog_20261203/review-c-2272f89.json; measure/runs/go_catalog_20261203/review-c-2272f89.log
+plan_updates: none
+known_failures: none blocking; RC-8 is a nonblocking listing permission test gap.
+handoff: RC-7 is fixed. Both functions convert candidate inspection failures to GoSnapshotError. The function signatures and envelope keys remain compatible. Record RC-8 in tech-debt.md; no further fix round.
+END_MEASURE_AGENT_RESULT

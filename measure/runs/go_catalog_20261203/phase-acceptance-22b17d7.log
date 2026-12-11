@@ -1,0 +1,12 @@
+MEASURE_AGENT_RESULT
+role: measure-phase-acceptance
+status: complete
+track: go_catalog_20261203
+phase: Phase 1: Normalize the public catalog
+commits: phase_base c83fac6; audited HEAD 22b17d7; reviews and adversarial b7e9755; test-only advance 66f3e5a; record 22b17d7
+tests_run: `tests/meta/go-catalog.test.ts` -> Tests 58 passed (58); `tests/meta/go-catalog-adversarial.test.ts` -> Tests 264 passed (264); both run through heavy-run.sh with BENCH_META=1. Gate evidence: `green-gate-default-1.2r2.log` and `green-gate-change-1.2r2.log` hold Test Files 50 passed (50), Tests 642 passed (642), and GATE_EXIT=0; `green-tsc-1.2r2.log` holds TSC_EXIT=0.
+files_changed: `measure/runs/go_catalog_20261203/phase-acceptance-22b17d7.json`; `measure/runs/go_catalog_20261203/phase-acceptance-22b17d7.log`; no product, test, plan, or registry file changed.
+plan_updates: none; tasks 1.1 and 1.2 are already [x] with reachable SHAs at the end of each first line and indented evidence lines.
+known_failures: none
+handoff: Phase 1 passes acceptance at local HEAD 22b17d7. Start Phase 2 at this HEAD. Keep the daily timer stopped until the Phase 5 regrade. The plan-owner edit before Red 2.1 must record ADV-1 to ADV-4 and RC-5, RC-6, and RC-10 as the brief schedules. The audited HEAD is local and 6 commits ahead of origin because the push is blocked; this acceptance judges that local HEAD. No acceptance rerun is needed unless HEAD moves.
+END_MEASURE_AGENT_RESULT

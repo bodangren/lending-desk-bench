@@ -1,0 +1,12 @@
+MEASURE_AGENT_RESULT
+role: measure-jr-green
+status: blocked
+track: go_catalog_20261203
+phase: Phase 2: Store and resolve run snapshots
+commits: none
+tests_run: heavy-run.sh focused go-catalog-snapshot.test.ts exit 1 (16 pass, 2 fail on usd 2 vs 4); go-catalog.test.ts, go-catalog-adversarial.test.ts, go-cost.test.ts, catalog-fetch-retry.test.ts pass; strict tsc exit 0; gates not run
+files_changed: harness/go-catalog.ts and harness/go-cost.ts edited, uncommitted
+plan_updates: none; task 2.2 stays [~]
+known_failures: two Red assertions contradict spec FR-2 (see handoff)
+handoff: Request a Mid Red retry. USAGE is input 1000000 and grok-4.7 has a tier above 200000 (input 4, output 12). FR-2 keeps the selector that compares input plus cache tokens with the threshold, so usd is 4 and monthly_pct is 26.667. The Red asserts usd 2 and monthly_pct 13.333 at go-catalog-snapshot.test.ts lines 195-198 and usd 2 at line 221.
+END_MEASURE_AGENT_RESULT

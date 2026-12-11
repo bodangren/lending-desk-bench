@@ -1,0 +1,44 @@
+Phase 4 acceptance at ff8fae335e4061261770b181e12d08cd8e8ba55e.
+Phase base: 1df133bcb05e2ce58f12eb9b158cc565139b49ca.
+Role base: ff8fae335e4061261770b181e12d08cd8e8ba55e.
+
+Prerequisite check: FAIL.
+Review A/B/C pass at ec58ddb. The adversarial result at ec58ddb fails.
+Commit 3f89307 is a product-code fix, not a test-only commit.
+No later Phase 4 Review A/B/C or adversarial pass exists.
+The diff from 3f89307 to ff8fae3 also changes Phase 4 product files:
+README.md, harness/cron-daily.sh and harness/daily-pick.ts.
+The test-only exception does not apply.
+The Phase 4 Green logs show no OpenAI product-code author.
+The Green route is not recorded in those logs.
+
+The current selector has lost the valid public-price eligibility check.
+The Phase 4 closeout NET_GUARD preload is absent.
+The retired reports/go-pricing.sha marker still exists.
+
+GATE_LOGIC and GATE_CHANGE were not rerun.
+The role contract requires passing prerequisite reviews first.
+Prior gate excerpts from accept-p5-gate-logic-ff8fae3.log:
+ Test Files  66 passed (66)
+      Tests  1555 passed (1555)
+GATE_LOGIC_EXIT=0
+Prior gate excerpts from accept-p5-gate-change-ff8fae3.log:
+ Test Files  66 passed (66)
+      Tests  1555 passed (1555)
+GATE_CHANGE_EXIT=0
+Both excerpts pass the labeled integer GATE_PARSE check.
+The complete prior managed outputs are not present.
+These excerpts are prior evidence, not fresh test results.
+
+MEASURE_AGENT_RESULT
+role: phase-acceptance
+status: blocked
+track: go_catalog_20261203
+phase: Phase 4: Gate runs and price each score from its run
+commits: none
+tests_run: No fresh tests (prerequisite audit gate failed). Read-only checks: prior Phase 5 GATE_LOGIC and GATE_CHANGE excerpts report 66 files, 1555 tests, exit 0 each; excerpt GATE_PARSE passes. Static pricing, package, fetch and reader guards pass; MARKER_RETIRED file clause fails; NET_GUARD preload absent.
+files_changed: phase-acceptance-p4-ff8fae3.json, phase-acceptance-p4-ff8fae3.log
+plan_updates: none
+known_failures: F1 missing applicable reviews and adversarial pass after 3f89307; F2 overlapping product changes; F3 current selector lacks valid public-price filter; F4 NET_GUARD evidence absent; F5 marker file exists.
+handoff: Route F1/F2 to the orchestrator, F3/F4 to the implementation and test owners, and F5 to the PM. Reconcile the integrated contract and resolve the required guards. Obtain fresh Phase 4 Review A/B/C and adversarial pass on the new immutable HEAD, then rerun this acceptance and both logic gates. Do not use the historical ec58ddb results as final-phase proof.
+END_MEASURE_AGENT_RESULT

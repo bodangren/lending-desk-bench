@@ -1,0 +1,12 @@
+MEASURE_AGENT_RESULT
+role: phase-acceptance
+status: blocked
+track: go_catalog_20261203
+phase: Phase 2: Store and resolve run snapshots
+commits: none
+tests_run: none
+files_changed: phase-acceptance-2272f89.json; phase-acceptance-2272f89.log
+plan_updates: none
+known_failures: The adversarial audit targets eaecf4a. Product commits c1de026 and 9e865e2 invalidate that result for 2272f89.
+handoff: Run adversarial testing against 2272f89, then rerun acceptance with all three SHA values and the current prerequisite results. No implementation defect is asserted by this prerequisite failure.
+END_MEASURE_AGENT_RESULT

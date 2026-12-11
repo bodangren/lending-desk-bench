@@ -1,0 +1,12 @@
+MEASURE_AGENT_RESULT
+role: measure-review-c-ux-api
+status: complete
+track: go_catalog_20261203
+phase: Phase 4: Gate runs and price each score from its run
+commits: none
+tests_run: heavy-run.sh vitest go-catalog-preflight-hardening.test.ts -> pass (15 tests); heavy-run.sh vitest score-run-snapshot.test.ts -> pass (25 tests); python3 -I probes of the preflight refusals and the exporter parity -> run, findings RC-6 and RC-7
+files_changed: measure/runs/go_catalog_20261203/review-c-ef95add.json, measure/runs/go_catalog_20261203/review-c-ef95add.log
+plan_updates: none
+known_failures: none; two nonblocking Nits. RC-6: newest_snapshot_source differs from the loader on a NaN body, Unicode digits, and the years 0100 to 0999 (hand-crafted snapshots only). RC-7: a missing served file gets the text "it is not a regular file"
+handoff: No Blocker; audit status pass at audited HEAD ef95add (phase_base_sha 8ca15d6). Pass-1 RC-1 to RC-5 are all fixed, each with a passing behavior test (RC-1 go-catalog-preflight-hardening.test.ts:254; RC-2 score-run-snapshot.test.ts:330; RC-3 :318; RC-4 :306; RC-5 go-catalog-preflight-hardening.test.ts:186-252). The preflight flags, exit codes 2, 4, and 5, the log lines, the score.ts output, the daily-pick fields, and pricing.source and pricing.retrieved hold. The exporter refusal of an invalid snapshot keeps the frozen fallback. New Nits RC-6 and RC-7 are test or message gaps with no wrong result of a real run. If this re-review is round 3 or later of the phase, route RC-6 and RC-7 to measure/tech-debt.md under the late-finding stop rule. No question for the user.
+END_MEASURE_AGENT_RESULT

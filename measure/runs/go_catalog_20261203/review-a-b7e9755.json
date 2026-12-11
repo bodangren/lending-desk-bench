@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "role": "measure-review-a-correctness",
+  "track": "go_catalog_20261203",
+  "phase": "Phase 1: Normalize the public catalog",
+  "baseline_sha": "c83fac6",
+  "phase_base_sha": "c83fac6",
+  "role_base_sha": "e4e2431",
+  "audited_head_sha": "b7e9755",
+  "status": "pass",
+  "summary": "Fix round 2 fixes RA-8. Strict tsc on go-catalog.ts and go-cost.ts exits 0, and the focused test passes 58 of 58. The change in a442b81 is a type change only: ratesFor now returns the narrowed input and output records, and these records are the same object references that the old code passed to modelOverrides. The fix round 2 lines contain no new Blocker. The tech-debt.md entry records RA-9 to RA-12, RB-5, RC-9, RC-2, and RC-7 with the review JSON sources.",
+  "blocking_findings": [],
+  "nonblocking_findings": [],
+  "evidence": [
+    "git rev-parse HEAD = b7e975517d11dd1ffdbfd498eba5ec3d24cfad22, equal to audited_head_sha b7e9755. git status --short shows no tracked change after the test run (only the untracked .opencode/, harness/harness/, harness/wt.txt that existed before).",
+    "Fix round 2 range e4e2431..b7e9755 changes harness/go-catalog.ts (18 lines), tech-debt.md (11 lines), plan.md (8 lines), and four logs under measure/runs/go_catalog_20261203/. No test file and no other product file changed.",
+    "RA-8 fixed: harness/go-catalog.ts:61-78 ratesFor returns { rates, input, output } with input and output typed Record<string, unknown>; :188 passes base.input and base.output to modelOverrides (:104, Record parameters). The strict tsc command exits 0 (TSC_EXIT=0), the same as green-tsc-1.2r2.log.",
+    "No runtime change: the isRecord guard at :66 throws before the return for a non-record input or output, so the returned input and output are the same references as the arguments. The old code passed these same references to modelOverrides after the same guard. The rates object has the same four fields. The throw order (ratesFor, multipliers log, modelOverrides, monthlyUsage) is unchanged. ratesFor is not exported and has one caller (:181).",
+    "Tech-debt entry: tech-debt.md section '2026-12-04 — go_catalog_20261203 Phase 1 review nits' cites review-a-e4e2431.json, review-b-e4e2431.json, review-c-e4e2431.json, and review-c-f89ce05.json, and lists RA-9, RA-10/RB-5, RA-11, RA-12, RC-9, and RC-2/RC-7.",
+    "A5: green-gate-default-1.2r2.log:273-274 and green-gate-change-1.2r2.log:283-284 hold 'Test Files  50 passed (50)' and 'Tests  642 passed (642)', with GATE_EXIT=0 at :279 and :289 and zero FAIL lines. go-catalog.test.ts shows 58 tests at :257 and :268. The plan 'Fix round 2 Green' claim matches the logs.",
+    "Plan: task 1.2 first line now ends with a442b81, the implementation commit, in the same position that held fdf4b24.",
+    "FROZEN_PRICING and PKG_SAME: git diff --stat c83fac6..b7e9755 -- harness/go-pricing.json harness/package.json prints nothing."
+  ],
+  "commands": [
+    "git rev-parse HEAD -> b7e975517d11dd1ffdbfd498eba5ec3d24cfad22",
+    "git show --stat a442b81 b7e9755; git show a442b81 -- harness/go-catalog.ts tech-debt.md; git show b7e9755 -- measure/tracks/go_catalog_20261203/plan.md",
+    "TMPDIR=/tmp/pg-green heavy-run.sh -c \"cd harness && set -o pipefail && npx tsc --noEmit --strict --target es2023 --module esnext --moduleResolution bundler --skipLibCheck --types node go-catalog.ts go-cost.ts\" -> TSC_EXIT=0",
+    "same heavy-run call: BENCH_META=1 npx vitest run tests/meta/go-catalog.test.ts --maxWorkers=1 -> Test Files 1 passed (1), Tests 58 passed (58)",
+    "grep -cE '^\\s*(FAIL|×)' green-gate-default-1.2r2.log green-gate-change-1.2r2.log -> 0 and 0",
+    "git diff --stat c83fac6..b7e9755 -- harness/go-pricing.json harness/package.json -> empty",
+    "grep 'ratesFor(' harness -> definition :61 and one call :181"
+  ],
+  "changed_files": [
+    "harness/go-catalog.ts",
+    "tech-debt.md",
+    "measure/tracks/go_catalog_20261203/plan.md",
+    "measure/runs/go_catalog_20261203/green-e4e2431.log",
+    "measure/runs/go_catalog_20261203/green-gate-change-1.2r2.log",
+    "measure/runs/go_catalog_20261203/green-gate-default-1.2r2.log",
+    "measure/runs/go_catalog_20261203/green-tsc-1.2r2.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "claude-agent/opus#high",
+  "ratings": [
+    {"axis": "correctness", "score": 5, "evidence": "Strict tsc exits 0 and harness/go-catalog.ts:66 guards before ratesFor returns the same input and output references, so runtime behavior is unchanged."},
+    {"axis": "test_meaning", "score": 4, "evidence": "The tsc command is the proof for the type-only fix and the focused test passes 58 of 58; the recorded nits RA-9 and RA-11 still leave test gaps."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "git diff --stat e4e2431..b7e9755 lists only harness/go-catalog.ts, tech-debt.md, plan.md, and logs under measure/runs."},
+    {"axis": "evidence_quality", "score": 5, "evidence": "green-tsc-1.2r2.log holds TSC_EXIT=0 and green-gate-default-1.2r2.log:273-279 holds '642 passed (642)' and GATE_EXIT=0."}
+  ]
+}

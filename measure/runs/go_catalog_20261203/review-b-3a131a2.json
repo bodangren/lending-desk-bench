@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "role": "measure-review-b-security",
+  "track": "go_catalog_20261203",
+  "phase": "Phase 4: Gate runs and price each score from its run",
+  "baseline_sha": "3a131a26a63d955686c52fe5a2e2c3fc73de5844",
+  "phase_base_sha": "8ca15d6a3c1c18205c5f809b997fc04a477f0349",
+  "role_base_sha": "3a131a26a63d955686c52fe5a2e2c3fc73de5844",
+  "audited_head_sha": "3a131a26a63d955686c52fe5a2e2c3fc73de5844",
+  "security_applicability": "applicable",
+  "applicability_evidence": "test-strategy.md:359 marks Security applicable. The diff 8ca15d6..3a131a2 changes harness/go-catalog.ts, harness/go-cost.ts, harness/score.ts, harness/grade.sh, harness/recost.sh, harness/regrade-run.sh, harness/daily-pick.ts, harness/export-site-data.py and schedule scripts. The supplied base already contains the preflight changes from 3913308. This audit also inspects that commit as the brief requests.",
+  "status": "fail",
+  "summary": "Both focused test files pass, and a failed preflight stops the model. Path containment and snapshot publication validation fail the security and data integrity review. Route RB-1 and RB-2 to Green.",
+  "blocking_findings": [
+    "RB-1 [Blocker] review-b: Caller path validation and snapshot containment are incomplete. harness/go-catalog.ts:490-509 accepts nonempty run and served paths without traversal or file-type checks. Its snapshot writer at lines 286-305 follows directory symlinks, and its temporary-file write lacks an exclusive, no-follow create. A snapshot write can affect files outside the supplied run directory. Validate the path components and required file types, reject unsafe paths, and use a safe temporary-file create. Add regression coverage for both path arguments and snapshot containment.",
+    "RB-2 [Blocker] review-b: harness/export-site-data.py:133-156 does not apply the validity rules for a run snapshot. It checks the hash and string types, but accepts a noncanonical URL, an invalid timestamp, or an invalid catalog. It also does not reject multiple snapshot files in one run or nonregular snapshot files. The published pricing.source and pricing.retrieved at lines 926-927 can therefore come from an invalid snapshot. Apply the run snapshot validity rules in harness/go-catalog.ts:312-351 before selection. Spec FR-3, lines 149-153, requires the newest valid run snapshot or the frozen fallback."
+  ],
+  "nonblocking_findings": [
+    "RB-3 [Nit] review-b: harness/go-catalog.ts:439-445 retains every nonempty suffix of a Go-prefixed line, even a malformed id or a very long line. The preflight model grammar and exact membership check prevent those malformed ids from selecting a model. Add a shared id grammar and reasonable input bounds. Cover blank lines, CRLF, duplicates, malformed ids, and a long line directly.",
+    "RB-4 [Nit] review-b: harness/go-cost.ts:345-346 bounds the response body wait, but its second abort signal is not connected to the original fetch. A stalled body can remain open in an importing process. The preflight CLI exits 2, so this does not bypass the model gate. Keep the request abort signal active through the body read."
+  ],
+  "evidence": [
+    "Provenance: git rev-parse HEAD returned 3a131a26a63d955686c52fe5a2e2c3fc73de5844 at role start and after both tests. The role baseline is this observed role-start HEAD. git rev-parse 8ca15d6 returned 8ca15d6a3c1c18205c5f809b997fc04a477f0349.",
+    "The supplied phase base 8ca15d6 is the record commit immediately after Green 3913308. git log 8ca15d6..3a131a2 contains Green 777f2b5 but not 3913308. The audit includes the preflight at HEAD and the actual supplied diff.",
+    "harness/go-catalog.ts:499 validates the model argument before it reads the served file or fetches. Lines 428-435 require an own catalog key and exact Set membership. The CLI never invokes a model.",
+    "harness/go-catalog.ts:439-445 trims blank lines and carriage returns, and the Set removes duplicates. Non-Go prefixes are ignored. Embedded spaces and semicolons cannot match a model that passed the CLI grammar. No line is evaluated as shell code. The supplied file is the sole served-list authority under spec FR-5, so membership is not independent proof of account entitlement.",
+    "harness/run.sh:1270-1281 quotes the model and both paths and exits 2 on a failed preflight before run_agent_container. The run branch generates the artifacts path from the validated run ID at lines 20-23 and 93-94.",
+    "RB-1: requireRegularFile at harness/go-catalog.ts:270-280 checks existing snapshot candidates with lstat. It does not validate the directory components or the temporary write at lines 286-305. The CLI only requires truthy path values at lines 502-503. This is a source finding; no exploit was executed.",
+    "The public GET uses only a signal in harness/go-cost.ts:345 and the fixed public URL at line 14. The credentialed inventory call at lines 284-294 is separate. The public snapshot holds only the public URL, timestamp, hash and response body at harness/go-catalog.ts:288.",
+    "harness/go-cost.ts:324-345 aborts each request after 10 seconds, retries with the fixed delays, and reports generic network errors. The never-resolving fetch test passed in 50.335 seconds for three attempts and two delays. The response body has a separate bounded wait, as RB-4 notes.",
+    "The eligibility test file uses a scrubbed environment and a fetch preload, as harness/tests/meta/go-catalog-fixtures.ts:8-16 and :50-73 show. It verifies no authorization header, the exact body and hash, and the model marker at go-catalog-eligibility.test.ts:224-255. Its failure matrix at lines 258-325 tests ten failures with exit 2 and no marker. Its model and timeout cases at lines 328-364 also pass.",
+    "The real run.sh wiring tests use fake Podman and fake OpenCode, as go-catalog-run-wiring.test.ts:9-18 states. Lines 58-105 assert that HTTP 404, absent model, and unserved model stop before the container. All six tests pass.",
+    "Persistence: loadRunSnapshot rejects multiple files, bad names, nonregular candidate files, unexpected keys, a wrong URL, invalid timestamps, a hash mismatch, and invalid catalog JSON at harness/go-catalog.ts:312-351. The hash detects corruption rather than authenticating the source.",
+    "RB-2: the exporter selects by lexical fetched_at after only a type and hash check at harness/export-site-data.py:133-156. It publishes these values at lines 926-927. The artifact test at harness/tests/meta/go-pricing-legacy-consumers.test.ts:177-183 checks source text rather than invalid snapshot behavior.",
+    "Cost migration: harness/go-catalog.ts:383-408 prefers a valid snapshot, preserves an existing legacy go block, and returns errors for missing required data. harness/go-cost.ts:118-129 and :188-190 use own-key lookups. No new database schema, tenant, or organization boundary exists.",
+    "harness/grade.sh:102-125 preserves the prior score when score construction or validation fails. harness/regrade-run.sh:98-114 and :166-169 copy prior cost inputs and restore prior artifacts on exit 2, 4, or 5. harness/go-catalog.ts:620-638 skips legacy scores without rewriting them.",
+    "Green records show both full meta logic gates passed: green-gate-default-4.4.log:343-349 and green-gate-change-4.4.log:340-346 each record 1082 passing tests and GATE_EXIT=0. This role did not rerun those gates.",
+    "A2: not applicable. The supplied diff has no draft-to-published transition or named human or school subject. The export change concerns model pricing metadata. Section 10 contains no consent gate.",
+    "A6: not applicable. git grep on HEAD shows measure/tracks.md:12 marks this track in progress. The supplied range does not change the registry or claim a security state is resolved.",
+    "Final git diff --name-only HEAD returned no tracked modifications. The audit changed only the supplied ignored JSON and log. Existing untracked files were not modified."
+  ],
+  "commands": [
+    "git rev-parse HEAD 8ca15d6 3a131a2 => full SHA values confirmed; HEAD remained 3a131a2",
+    "git diff --name-status 8ca15d6..3a131a2; git log --oneline 8ca15d6..3a131a2; git diff 8ca15d6..3a131a2 -- harness ':!harness/tests' => applicable product data flows",
+    "git show -s --format='%H %P %s' 3913308 8ca15d6 => 3913308 is the parent of the supplied phase base",
+    "TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && mkdir -p /tmp/pg-green && BENCH_META=1 npx vitest run tests/meta/go-catalog-eligibility.test.ts --maxWorkers=1\" => 35 tests passed, 1 file passed",
+    "TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && mkdir -p /tmp/pg-green && BENCH_META=1 npx vitest run tests/meta/go-catalog-run-wiring.test.ts --maxWorkers=1\" => 6 tests passed, 1 file passed",
+    "git grep -n 'go_catalog_20261203' HEAD -- measure/tracks.md => in progress",
+    "git diff --name-only HEAD; git rev-parse HEAD => no tracked changes; audited HEAD current"
+  ],
+  "changed_files": ["measure/runs/go_catalog_20261203/review-b-3a131a2.json", "measure/runs/go_catalog_20261203/review-b-3a131a2.log"],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "retry_implementation",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis": "correctness", "score": 3, "evidence": "The model gate passes its focused tests, but harness/go-catalog.ts:502-503 does not validate path containment."},
+    {"axis": "test_meaning", "score": 3, "evidence": "go-catalog-eligibility.test.ts:299-325 tests concrete failures, but the path containment and exporter validation cases are absent."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "git diff --name-status 8ca15d6..3a131a2 lists only the Phase 4 product files, tests, fixtures, and Measure records."},
+    {"axis": "evidence_quality", "score": 4, "evidence": "The two focused test runs pass, and the findings cite the source paths and contract lines."}
+  ]
+}

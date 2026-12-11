@@ -1,0 +1,19 @@
+MEASURE_AGENT_RESULT
+role: measure-review-b-security
+track: go_catalog_20261203
+phase: Phase 4: Gate runs and price each score from its run
+status: fail
+baseline_sha: 954492f7c9f8eda8ce885a9269b75b90144137e4
+phase_base_sha: 8ca15d6a3c1c18205c5f809b997fc04a477f0349
+role_base_sha: 954492f7c9f8eda8ce885a9269b75b90144137e4
+audited_head_sha: 954492f7c9f8eda8ce885a9269b75b90144137e4
+security_applicability: applicable
+summary: RB-1 and RB-2 are withdrawn. One new blocking finding RB-5: the exporter rejects a lone-surrogate snapshot that the loader accepts, so pricing.source and pricing.retrieved show frozen values. Four nonblocking findings RB-6 to RB-9. Both full gates exited 1 on two shared-directory guards; those guards pass in isolation on a later run, except one failure of executor-model-route.test.ts.
+blocking_findings: RB-5 [Low] review-b: The exporter rejects a run snapshot that the loader accepts. harness/export-site-data.py:175-197 rejects a decoded body that holds a lone surrogate. The loader has no such rule. Wrong output: pricing.source and pricing.retrieved show the frozen values (harness/export-site-data.py:1066-1067). Fix: delete _holds_lone_surrogate and its call, and hash the body as Node does.
+nonblocking_findings: RB-6 [Low] check-to-pin window in the snapshot writer (harness/go-catalog.ts:428-437); RB-7 [Nit] two more body-level parity gaps (01e-400 and a 5000-digit integer); RB-8 [Nit] a symbolic link above the repository root blocks every Go preflight (harness/go-catalog.ts:336-368); RB-9 [Low] score-run-snapshot.test.ts:37 writes fixture runs under the real runs/ directory.
+evidence: RB-1 withdrawn: probe-boundary.mts refused S1-S4 link layouts with no write in the target, and the write after the pin stayed in the pinned directory (R2). RB-2 withdrawn: probe-parity.mts matched 24 timestamps and 13 of 22 body variants, and the years 0100 to 0999 and the JSON constants now match the loader. Focused file passed 29 of 29. Gates exited 1 on docs-ops-registration.test.ts:223 and executor-model-route.test.ts:970. Full detail in review-b-954492f.json.
+commands: git rev-parse HEAD; focused vitest file via heavy-run.sh; probe-parity.mts, probe-boundary.mts, probe-depth.py, probe-descent.mjs; both gates via heavy-run.sh
+changed_files: measure/runs/go_catalog_20261203/review-b-954492f.json; measure/runs/go_catalog_20261203/review-b-954492f.log; measure/runs/go_catalog_20261203/probe-b-954492f/ (five probe files)
+retry_recommendation: escalate_human
+handoff: RB-5 is a wrong-result finding in lines of fix round 2: pricing.source and pricing.retrieved can show the frozen docs URL and 2026-10-24 while a valid snapshot exists. This track allows no third remediation round, so the orchestrator sends RB-5 to the user. RB-6 to RB-9 go to measure/tech-debt.md. RB-1 and RB-2 need no further action.
+END_MEASURE_AGENT_RESULT

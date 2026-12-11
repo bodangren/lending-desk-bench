@@ -1,0 +1,12 @@
+MEASURE_AGENT_RESULT
+role: measure-review-a-correctness
+status: complete
+track: go_catalog_20261203
+phase: Phase 2: Store and resolve run snapshots
+commits: none
+tests_run: heavy-run focused snapshot test 26 passed; strict tsc exit 0; both committed fix round logic gates 932 passed with exit 0; missing-deliverable fixture rejects; temporary directory fixture reproduces RA-7.
+files_changed: review-a-eaecf4a.json, review-a-eaecf4a.log
+plan_updates: none
+known_failures: RA-7: writeRunSnapshot recursively removes a matching directory and its contents, then returns success.
+handoff: RA-1 through RA-3, RA-6, and RC-1 through RC-3 are fixed. RA-4/RA-5 and RC-4/RC-5 remain in tech-debt.md. Route RA-7 to Green with retry_implementation. The defect occurs in a line that the fix round changed. No model run or production edit occurred.
+END_MEASURE_AGENT_RESULT

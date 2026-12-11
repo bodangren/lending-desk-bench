@@ -1,0 +1,16 @@
+Review C (UX and API contract), third pass of Phase 1 on audited HEAD b7e9755. Fix round 2 range e4e2431..b7e9755 (Green a442b81). Result JSON: measure/runs/go_catalog_20261203/review-c-b7e9755.json.
+
+Pass 2 item RC-8: fixed. RC-9, RC-2, and RC-7 are in tech-debt.md. RC-5, RC-6, and RC-10 go to the plan owner. This pass did not re-raise them.
+
+MEASURE_AGENT_RESULT
+role: measure-review-c-ux-api
+status: complete
+track: go_catalog_20261203
+phase: Phase 1: Normalize the public catalog
+commits: none
+tests_run: heavy-run of `npx tsc --noEmit --strict --target es2023 --module esnext --moduleResolution bundler --skipLibCheck --types node go-catalog.ts go-cost.ts` printed TSC_EXIT=0; heavy-run of `BENCH_META=1 npx vitest run tests/meta/go-catalog.test.ts --maxWorkers=1` passed (Test Files 1 passed (1); Tests 58 passed (58)); in-memory tsx differential probe of parsePublicCatalog at e4e2431 against b7e9755 returned cases=20 same=20 diff=0 for the result and the console.error lines
+files_changed: measure/runs/go_catalog_20261203/review-c-b7e9755.json, measure/runs/go_catalog_20261203/review-c-b7e9755.log
+plan_updates: none
+known_failures: none
+handoff: Status pass. RC-8 is fixed: strict tsc exits 0 at b7e9755. Fix round 2 changes only ratesFor and its caller in harness/go-catalog.ts (18 lines) and adds the ordered tech-debt.md entry. The exports GoRunModel, NormalizedGoCatalog, and parsePublicCatalog did not change. The NormalizedGoCatalog shape and the log format did not change, and the differential probe shows identical results and log lines for 20 cases. The Green gate logs show 642 of 642 tests passed with GATE_EXIT=0. No new Blocker exists in the lines that fix round 2 changed. RC-9, RC-2, and RC-7 stay in tech-debt.md. RC-5, RC-6, and RC-10 go to the plan owner. No repository file was edited and no question for the user exists.
+END_MEASURE_AGENT_RESULT

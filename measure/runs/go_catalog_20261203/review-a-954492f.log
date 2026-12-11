@@ -1,0 +1,13 @@
+MEASURE_AGENT_RESULT
+role: review-a
+status: complete
+track: go_catalog_20261203
+phase: Phase 4: Gate runs and price each score from its run
+commits: none
+tests_run: focused hardening test 29 passed; initial logic gate timed out (143); fresh default and BENCH_TRACK=change gates each exit 1 with 1162 tests passed and one file afterAll failure; historical round-2 gates both exit 0
+files_changed: measure/runs/go_catalog_20261203/review-a-954492f.json, measure/runs/go_catalog_20261203/review-a-954492f.log
+plan_updates: none
+known_failures: RA-11 retained in part; RA-19 blocker; RA-20 to RA-23 late findings; owner marker guard exception; executor-model-route.test.ts:970 shared directory afterAll failure in both fresh gates
+handoff: Fail at unchanged audited HEAD. Escalate RA-11, RA-19, and the wrong-result late finding RA-20. Record RA-21 through RA-23 as late debt. Both fresh gate exits are 1. Their only failure is consistent with concurrent test fixtures, and does not change the correctness verdict.
+dispositions: none
+END_MEASURE_AGENT_RESULT

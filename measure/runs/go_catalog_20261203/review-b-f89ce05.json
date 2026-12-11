@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "status": "pass",
+  "summary": "The public GET sends no credential, the credentialed GET keeps its header on its own URL, and no log line or error holds a token. The parser has no eval and rejects negative, string, and non-finite numbers. One fail-open case exists: a model id of `__proto__` is accepted, is not rejected, and becomes the prototype of the `models` record. That case is nonblocking for this phase. The focused test passes 48 of 48 on audited HEAD f89ce05.",
+  "role": "review-b-security",
+  "track": "go_catalog_20261203",
+  "phase": "Phase 1: Normalize the public catalog",
+  "phase_base_sha": "c83fac6a083912d35dfc3c8670cac11897d7f943",
+  "role_base_sha": "f89ce056e5fc202302c70c727e78a92dc2b3806c",
+  "audited_head_sha": "f89ce056e5fc202302c70c727e78a92dc2b3806c",
+  "security_applicability": "applicable",
+  "applicability_evidence": "test-strategy.md section 7 marks Security as applicable, narrow: the public GET sends no credential and no log line holds a token. The diff c83fac6..f89ce05 changes harness/go-catalog.ts, harness/go-cost.ts, and harness/provenance.ts. go-cost.ts holds both fetch calls.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "RB-1 [Major] review-b: parse of an id `__proto__` does not fail closed. A chat row with id `__proto__` and valid prices is not in `rejected` and is not an own key of `models`. The assignment `models[id] = ...` at harness/go-catalog.ts:168 on the plain object from line 150 replaces the prototype of the `models` record with that model. Then `models.rates` and `models.tiers` resolve to its fields through the prototype chain. No global pollution occurs: `Object.prototype` is unchanged. The probe confirmed each point. Rationale: FR-1 says each chat row is priced or rejected. A later lookup such as `pricing.models[model]` at harness/go-cost.ts:111 reads a truthy value for a key that is not a model. Fix: create `models` with `Object.create(null)`, or reject the ids `__proto__`, `constructor`, and `prototype` with a rejection line. Add one test case.",
+    "RB-2 [Nit] review-b: the model id reaches the log line without escaping at harness/go-catalog.ts:172 and the thrown message at line 145. A probe with the id `evil\\nforged reason=x` printed two apparent log lines from one rejection. Rationale: the body is remote input. A control character in an id can forge a log line. The spec fixes the line format `go-catalog: rejecting model=<id> reason=<reason>`. Escape the id, for example with `JSON.stringify(id)`, when the spec permits it. The cache-write TTL reason already uses `JSON.stringify` at line 27.",
+    "RB-3 [Nit] review-b: the test at harness/tests/meta/go-catalog.test.ts:515-517 checks `authorization` and `cookie` in lower case only. The strategy row `fetchPublicCatalog` says no authorization header under any case. The implementation passes no init at harness/go-cost.ts:295, so no header of any case exists. A change to `fetchImpl(url, { headers: { Authorization: ... } })` passes the test. Rationale: the header name is case-insensitive in HTTP. Assert that `calls[0].init` is `undefined`, or assert the header set is empty.",
+    "RB-4 [Nit] review-b: the test at harness/tests/meta/go-catalog.test.ts:590-600 does not assert that the credentialed call goes to `GO_CATALOG_URL`. The helper passes the constant at harness/go-cost.ts:273, so the code is correct. Rationale: the spec D17 rule binds the header to one URL. Add `expect(calls[0].url).toBe(GO_CATALOG_URL)`."
+  ],
+  "evidence": [
+    "Public GET sends no credential: harness/go-cost.ts:295 calls `fetchImpl(url)` with no init argument. No header object exists. harness/go-cost.ts:13 defines GO_CATALOG_URL as a constant with no query string, so the URL holds no credential.",
+    "Credentialed GET is unchanged: harness/go-cost.ts:256-258 builds the closure that adds `authorization: Bearer <token>`. The token is captured only inside that closure.",
+    "The shared helper cannot leak a header: harness/go-cost.ts:264-289 `fetchWithCatalogRetry` is not exported, holds no module state, and takes one `request` callback per call. It passes GO_CATALOG_URL at line 273 and touches no header.",
+    "No log line holds a token: harness/go-cost.ts:275 and :281 print the attempt number and the HTTP status only. The catch block at line 274 discards the error object. The thrown messages at lines 276, 285, 288 hold a status number only. `consoleAccessToken` is called only in `catalogDiff` at line 300; `fetchPublicCatalog` does not call it.",
+    "Parser rejects hostile numbers: harness/go-cost.ts is not involved. harness/go-catalog.ts:19 `requireRate` requires a finite non-negative number. Lines 30-31 require a positive safe integer TTL. Lines 81-83 require a finite non-negative threshold. Line 125 requires a finite non-negative monthly Usage.",
+    "No eval and bounded depth: harness/go-catalog.ts:134 uses `JSON.parse` only. The module holds no `eval`, no `new Function`, and no recursion over the body. Each read has a fixed depth.",
+    "Probe result on audited HEAD (tsx -e, read-only): `1e999` raw price rejected; `-1` rejected; `\"abc\"` rejected; `1e308` accepted as finite; `-0` accepted as zero; `__proto__` as a key of `cost` rejected; `__proto__` as a TTL key rejected; 100000 nested arrays threw `Go catalog envelope is malformed`; a 20 MB body parsed in 14 ms.",
+    "Probe result for RB-1: `Object.keys(models)` held only `ok-model`; `rejected` was `[]`; `Object.getPrototypeOf(models) !== Object.prototype` was true; `models.rates` resolved to the injected model; `({}).rates` stayed `undefined`.",
+    "Tests do not hit the network: harness/tests/meta/go-catalog.test.ts:511-512 and :592-593 pass `fakeFetch` to each fetch function. The test file holds no other call to a fetch function. harness/go-cost.ts:347 runs `main` only when the file is the direct entry, so the import has no side effect. The fixture directory holds only the JSON fixture. The Phase 1 strategy has no `NET_GUARD` command; the brief allowed one test run, so no preload run was made.",
+    "Focused test on audited HEAD: `BENCH_META=1 npx vitest run tests/meta/go-catalog.test.ts --maxWorkers=1` printed `Test Files 1 passed (1)` and `Tests 48 passed (48)`.",
+    "A2 consent-blind publish gate: not applicable. The diff adds no publish step and no draft-to-published status change. test-strategy.md section 13 marks A2 as not applicable for Phase 1.",
+    "A6 registry overstatement: not applicable. measure/tracks.md:12 shows the track as `in progress`. No row or plan line claims that a security state is resolved.",
+    "Scope: `git diff --stat c83fac6..f89ce05` lists harness/go-catalog.ts, harness/go-cost.ts, harness/provenance.ts, the new test, the fixture, and files under measure/. This set equals the scope guard of test-strategy.md section 7.",
+    "HEAD check: `git rev-parse HEAD` printed f89ce056e5fc202302c70c727e78a92dc2b3806c before and after the test run. `git status --short --untracked-files=no` printed no tracked change."
+  ],
+  "commands": [
+    "git rev-parse HEAD => f89ce056e5fc202302c70c727e78a92dc2b3806c (twice, before and after the test run)",
+    "git diff --stat c83fac6..f89ce05 => 11 files: 3 product files, 1 test, 1 fixture, 6 under measure/",
+    "rg for fetch( and fetchImpl( in harness/*.ts outside tests => 2 hits, both in harness/go-cost.ts (ONE_FETCHER holds)",
+    "npx tsx -e <read-only probe of parsePublicCatalog> => results in the evidence list; no file changed",
+    "TMPDIR=/tmp/pg-green heavy-run.sh -c 'cd harness && set -o pipefail && mkdir -p /tmp/pg-green && BENCH_META=1 npx vitest run tests/meta/go-catalog.test.ts --maxWorkers=1' => Test Files 1 passed (1); Tests 48 passed (48)"
+  ],
+  "changed_files": [
+    "measure/runs/go_catalog_20261203/review-b-f89ce05.json",
+    "measure/runs/go_catalog_20261203/review-b-f89ce05.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "volcengine-agent-plan/glm-5.4#high",
+  "ratings": [
+    {"axis": "correctness", "score": 4, "evidence": "The probe showed that an id `__proto__` is neither priced nor rejected at harness/go-catalog.ts:168; each other hostile input failed closed."},
+    {"axis": "test_meaning", "score": 3, "evidence": "48 tests pass and the credential cases are real, but no case covers an id `__proto__`, and harness/tests/meta/go-catalog.test.ts:515-517 checks the header name in one case only."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "`git diff --stat c83fac6..f89ce05` lists only the five files of the scope guard and files under measure/."},
+    {"axis": "evidence_quality", "score": 4, "evidence": "measure/runs/go_catalog_20261203/green-gate-change-1.2.log:276-277 holds the labeled summary `Test Files 50 passed (50)` and `Tests 632 passed (632)`; this review did not rerun the two gates."}
+  ]
+}

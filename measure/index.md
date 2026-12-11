@@ -51,6 +51,12 @@
 | Test strategy (real_work_rows_20261211) | measure/archive/real_work_rows_20261211/test-strategy.md |
 | Track metadata (real_work_rows_20261211) | measure/archive/real_work_rows_20261211/metadata.json |
 | Closeout manifest (real_work_rows_20261211) | measure/archive/real_work_rows_20261211/automation-supervisor-closeout-manifest.json |
+| Specification (go_catalog_20261203) | measure/archive/go_catalog_20261203/spec.md |
+| Specification review (go_catalog_20261203) | measure/archive/go_catalog_20261203/spec-review.md |
+| Implementation Plan (go_catalog_20261203) | measure/archive/go_catalog_20261203/plan.md |
+| Test strategy (go_catalog_20261203) | measure/archive/go_catalog_20261203/test-strategy.md |
+| Track metadata (go_catalog_20261203) | measure/archive/go_catalog_20261203/metadata.json |
+| Closeout manifest (go_catalog_20261203) | measure/archive/go_catalog_20261203/automation-supervisor-closeout-manifest.json |
 | Scoring contract | SCORING.md |
 | Model-visible spec (build) | fixture/measure/tracks/lending_desk/spec.md |
 | Model-visible spec (bugfix) | harness/bugfix/model-visible/track/spec.md |

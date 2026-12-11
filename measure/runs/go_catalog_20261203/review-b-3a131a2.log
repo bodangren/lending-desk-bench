@@ -1,0 +1,12 @@
+MEASURE_AGENT_RESULT
+role: measure-review-b-security
+status: complete
+track: go_catalog_20261203
+phase: Phase 4: Gate runs and price each score from its run
+commits: none
+tests_run: heavy-run.sh with BENCH_META=1 npx vitest run tests/meta/go-catalog-eligibility.test.ts --maxWorkers=1: 35 passed; tests/meta/go-catalog-run-wiring.test.ts: 6 passed
+files_changed: review-b-3a131a2.json; review-b-3a131a2.log
+plan_updates: none
+known_failures: RB-1 unsafe path handling and snapshot containment; RB-2 invalid snapshot metadata can reach the published pricing fields.
+handoff: Verdict FAIL on audited HEAD 3a131a2. Route RB-1 and RB-2 to Green. RB-3 and RB-4 are nonblocking. No question for the user. The supplied phase base excludes Green 3913308; this audit also inspected that commit as requested. No live model or credential call ran.
+END_MEASURE_AGENT_RESULT

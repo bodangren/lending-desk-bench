@@ -1164,5 +1164,22 @@ Decision (2026-12-11, orchestrator): the accepted selector contract of the
   commands each end with exit 0 in `~/.local/state/heavy-run.log`. The refusal
   names task 6.2, the closeout task, which stays open for the closeout role.
   Log: `measure/runs/go_catalog_20261203/final-acceptance-gate-5e26ea0.log`.
-- [ ] 6.2 Close and archive the track. Record commit and evidence paths in the
+- [x] 6.2 `4e9edd1` Close and archive the track. Record commit and evidence paths in the
   registry and closeout artifact. Owner role: closeout.
+
+  Evidence:
+  - Pre-closeout HEAD is `4e9edd1`. The track moves with git mv to
+    `measure/archive/go_catalog_20261203`. The archive commit and the closeout
+    record commit are named in
+    `measure/runs/go_catalog_20261203/closeout-<short head>.json`.
+  - Final acceptance passed at the audited tree `5e26ea0`. The result file is
+    `measure/runs/go_catalog_20261203/final-acceptance-5e26ea0.json` and it
+    holds an empty blocking_findings list. The orchestrator waiver of
+    2026-12-12 01:30 ICT covers the daily publication commits between the
+    audited tree and the head.
+  - The registry entry under `## Archived Tracks` holds the closeout summary.
+    The metadata description holds the same text.
+  - The A9 grep found no test, script or fixture that reads
+    `measure/tracks/go_catalog_20261203`. The project test gate runs after the
+    move.
+  - `measure/tech-debt.md` holds the closeout notes of 2026-12-12.

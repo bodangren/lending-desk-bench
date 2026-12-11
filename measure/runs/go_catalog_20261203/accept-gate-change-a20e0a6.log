@@ -1,0 +1,22 @@
+Acceptance gate at a20e0a6: exact summary excerpt from the completed shell tool output.
+Full output: /home/daniebo/.local/share/opencode/shell/1e9ab1da7065ff579791f9784f83c878fcca5fb3/sh_241a8e642001xjLLF2KbWxGLkU.out
+Command: HEAVY_RUN_TIMEOUT_S=3600 TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && BENCH_TRACK=change npm run test:meta:logic"
+
+> test:meta:logic
+> BENCH_META=1 vitest run tests/meta --maxWorkers=1 --exclude 'tests/meta/runtime-isolation*.ts' --exclude 'tests/meta/run-executor-provenance.test.ts'
+
+ RUN  v5.1.2 /home/daniebo/Desktop/lending-desk-bench/harness
+
+ ✓ tests/meta/go-catalog-adversarial.test.ts (264 tests) 970ms
+ ✓ tests/meta/go-catalog-snapshot-adversarial.test.ts (75 tests) 129ms
+ ✓ tests/meta/go-catalog.test.ts (58 tests) 50ms
+ ✓ tests/meta/go-catalog-snapshot.test.ts (33 tests) 29ms
+ ✓ tests/meta/go-cost.test.ts (9 tests) 13ms
+
+ Test Files  53 passed (53)
+      Tests  1014 passed (1014)
+   Start at  22:25:18
+   Duration  332.32s (tests 98%, import 2%)
+
+JSON report written to /home/daniebo/Desktop/lending-desk-bench/harness/results.json
+GATE_EXIT=0

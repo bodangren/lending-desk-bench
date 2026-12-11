@@ -1,0 +1,150 @@
+FINAL ACCEPTANCE - go_catalog_20261203 - audited HEAD ff8fae335e4061261770b181e12d08cd8e8ba55e
+
+VERDICT: FAIL (one blocking prerequisite). The product and evidence pass. The phase-acceptance set has no Phase 4 result.
+
+1. Scope and HEAD.
+
+- HEAD is ff8fae335e4061261770b181e12d08cd8e8ba55e before and after every check.
+- The tracked tree is clean. `git status --porcelain` lists only the declared untracked
+  `.opencode/`, `harness/harness/` and `harness/wt.txt`.
+- Track base c1ac8b0fcd0cc10b8c83c27b44d0529c7440ddf4 is an ancestor of HEAD.
+
+2. Phase-acceptance prerequisites.
+
+The artifact phase fields do not match the brief's list. A read of every
+phase-acceptance-*.json gives:
+
+| file | phase field | status | audited HEAD |
+|---|---|---|---|
+| phase-acceptance-22b17d7.json | Phase 1: Normalize the public catalog | pass | 22b17d7 |
+| phase-acceptance-2272f89.json | Phase 2: Store and resolve run snapshots | fail | 2272f89 |
+| phase-acceptance-a20e0a6.json | Phase 2: Store and resolve run snapshots | pass | a20e0a6 |
+| phase-acceptance-1df133b.json | Phase 3: Edit shelved card scope | pass | 1df133b |
+| phase-acceptance-p5-ff8fae3.json | Phase 5: Verify raw score economics and regrade | pass | ff8fae3 |
+
+- Every result's phase_base_sha is an ancestor of its audited HEAD.
+- Every audited HEAD is an ancestor of current HEAD.
+- The latest result, the Phase 5 acceptance, has audited HEAD ff8fae3, which equals
+  current HEAD. The two commits after its review base d54579f are 3488978 (one test
+  file) and ff8fae3 (measure evidence).
+- No artifact covers Phase 4: Gate runs and price each score from its run
+  (plan.md:221). No Phase 4 acceptance file was ever committed and removed.
+
+This is blocking F1. It is an orchestration record gap, not a product defect. The
+Phase 4 work has Red, Green, Review A and adversarial evidence and its code passes
+the gates. The fix is one Phase 4 phase-acceptance result at a reachable audited
+HEAD, or an explicit owner waiver, then a rerun of final acceptance.
+
+3. Configured gates at HEAD.
+
+- GATE_LOGIC: exit 0, `Test Files 66 passed (66)`, `Tests 1555 passed (1555)`,
+  0 FAIL lines. The tool reported the full output at
+  /home/daniebo/.local/share/opencode/shell/1e9ab1da7065ff579791f9784f83c878fcca5fb3/sh_2638db010001TMTwwFteV0rSvi.out;
+  that transient path was cleaned after the run. The durable exact excerpt is
+  final-accept-gate-logic-ff8fae3.log.
+- GATE_CHANGE: exit 0, `Test Files 66 passed (66)`, `Tests 1555 passed (1555)`,
+  0 FAIL lines. The tool reported the full output at
+  /home/daniebo/.local/share/opencode/shell/1e9ab1da7065ff579791f9784f83c878fcca5fb3/sh_2639bc592001Cqxj8arRB3xXxd.out;
+  that transient path was cleaned after the run. The durable exact excerpt is
+  final-accept-gate-change-ff8fae3.log.
+- GATE_PARSE: both outputs pass the labeled-summary rule with equal integers and
+  no FAIL line.
+- Strict tsc: TSC_EXIT=0 for `go-catalog.ts go-cost.ts`
+  (final-accept-tsc-ff8fae3.log).
+- PROJECT_LINT, PROJECT_CHECKS and PROJECT_TESTS are unset. measure/gates.json and
+  measure/doctor.sh do not exist. AGENTS.md configures the repository gates as the
+  two `test:meta:logic` commands above. N2 records this note.
+
+4. Static guards.
+
+| guard | command | result |
+|---|---|---|
+| FROZEN_PRICING | git diff --quiet 9d6ecb0 -- harness/go-pricing.json | exit 0 |
+| FROZEN_PRICING | git diff --quiet c1ac8b0 -- harness/go-pricing.json | exit 0 |
+| PKG_SAME | git diff --quiet 9d6ecb0 -- harness/package.json | exit 0 |
+| PKG_SAME | git diff --quiet c1ac8b0 -- harness/package.json | exit 0 |
+| ONE_FETCHER | rg fetch in harness (exclude tests) | only go-cost.ts:290, :345 |
+| NO_BATCH_FETCH | rg public-list/--catalog/preflight in batch.sh | no output |
+| NO_OLD_CATALOG_FLAG | rg --catalog in daily-pick.ts, cron-daily.sh | no output |
+| MARKER_RETIRED reader | rg go-pricing.sha in four scripts | no output |
+| MARKER_RETIRED file | test ! -e reports/go-pricing.sha | exit 1 |
+
+The file reports/go-pricing.sha is 65 bytes, dated 2026-12-02, gitignored by
+.gitignore:13 (`reports/`), untracked, and PM-owned. The strategy row cannot pass
+until the owner deletes it. N1 records this as a record gap, not a track defect.
+
+5. Unchanged stored economics.
+
+- 537 score files. The live `score-go-manifest.py` output equals
+  score-go-before.sha256 (cmp exit 0).
+- score-go-before, score-go-after and score-go-61a each hold 537 lines and compare
+  equal. One known INVALID_JSON sentinel. No MISSING_GO.
+- Pi: PI_RUNS=95, PI_SHA=75a26fe8078f986addf97483b59c89776094d6649f10a6ce1aeec74c3ed32007
+  in all three files; cmp exit 0.
+- Trusted lists: 136 before, 138 after and 138 at 6.1a; both diff logs are 0 bytes.
+- Ranked: 24 arm rows (12 A, 12 B) and 12 totals rows, before equals after; both
+  diff files are 0 bytes. The baseline docs/assets/data/benchmark.json is unchanged
+  at ae38f5b and equals the current file.
+
+6. Plan truthfulness and task evidence.
+
+- No false "PASS=N, FAIL=0" or "all checks pass" claim in plan.md (A5).
+- The recorded gate logs hold 65 files and 1521 tests with no FAIL line, matching
+  plan 5.3.
+- Zero `[b]` markers, zero `[~]` markers, one open task (6.2 closeout).
+- All 19 `[x]` tasks hold a reachable commit SHA in the task or its evidence lines.
+- regrade.log holds `REGRADE-ALL END ... ok=139 not-ok=14 skipped=158`; the 5.5
+  decision and the tech-debt notes are recorded.
+- The registry keeps the track as `[~]` / in progress, which is honest before
+  closeout (A6).
+- No new test reads an archived track path (A9).
+
+7. Acceptance criteria.
+
+- FR-1/2/6: parse, bounds, TTL order, overrides, monthly Usage, multipliers,
+  audio and isolate-bad-row behavior are in go-catalog.ts and covered by the
+  parser tests.
+- FR-3/4: snapshot write and load, one file, raw-body hash, legacy carry, exit 4
+  and exit 5, regrade restore on exits 2, 4 and 5 are in go-catalog.ts, score.ts,
+  grade.sh and regrade-run.sh and covered by the score and regrade tests.
+- FR-5: preflight in run.sh after the reset and before run_agent_container;
+  batch.sh adds no fetch; cron-daily.sh writes the public-list envelope; daily-pick
+  uses --public-catalog and keeps its output fields.
+- FR-7: card-scope-check.log prints its PASS line; both registry titles and the
+  metadata title are updated; kimi-k2.7-code is gone; both replacement sentences
+  are present.
+
+8. Reviewer results.
+
+- Review A (Phase 6) at d54579f: pass, no blockers, route
+  openai/gpt-6.2-sol#high. I reproduced its comparisons.
+- Adversarial (Phase 5) at d54579f: pass, four synthetic-only Nits, route
+  openai/gpt-6.2-sol#high.
+- The Phase 4 adversarial blocker at ec58ddb (loader/exporter parity) was fixed by
+  3f89307 and recorded as closed.
+
+9. Deviations and notes.
+
+- N1: the MARKER_RETIRED file clause fails on the PM-owned file.
+- N2: the generic PROJECT_* variables are unset; the repository gates pass.
+- N3: family overlap. This family ran the Phase 1 acceptance at 22b17d7 and Red
+  tests. No Green log records a route, so no Green log shows this family wrote
+  product code. This is a deviation note, not a family conflict.
+- N4: loadRunSnapshot hardcodes `deepseek_rate: "off-peak"` instead of reading the
+  frozen table. The value equals the frozen value, so no output changes.
+
+Only the two result artifacts and the three excerpt logs were written. No model,
+network call, timer operation, implementation edit or commit occurred.
+
+MEASURE_AGENT_RESULT
+role: final-acceptance
+status: blocked
+track: go_catalog_20261203
+phase: track review
+commits: none
+tests_run: GATE_LOGIC at HEAD exits 0 with Test Files 66 passed (66) and Tests 1555 passed (1555), 0 FAIL lines; GATE_CHANGE with BENCH_TRACK=change exits 0 with 66 files and 1555 tests, 0 FAIL lines; GATE_PARSE passes on both managed outputs; strict tsc exits 0 (TSC_EXIT=0); FROZEN_PRICING and PKG_SAME exit 0 against 9d6ecb0 and c1ac8b0; ONE_FETCHER finds only go-cost.ts:290 and :345; NO_BATCH_FETCH and NO_OLD_CATALOG_FLAG print nothing; the MARKER_RETIRED reader clause prints nothing and its file clause exits 1; the 537-line manifest, Pi hash, trusted lists and 24 ranked arm rows reproduce
+files_changed: measure/runs/go_catalog_20261203/final-acceptance-ff8fae3.json, measure/runs/go_catalog_20261203/final-acceptance-ff8fae3.log, measure/runs/go_catalog_20261203/final-accept-gate-logic-ff8fae3.log, measure/runs/go_catalog_20261203/final-accept-gate-change-ff8fae3.log, measure/runs/go_catalog_20261203/final-accept-tsc-ff8fae3.log
+plan_updates: none (gate-only role; task 6.2 stays open for closeout)
+known_failures: blocking F1, no passing Phase 4 phase-acceptance result exists (the artifacts map 22b17d7=Phase 1, 2272f89=Phase 2 fail, a20e0a6=Phase 2 pass, 1df133b=Phase 3, ff8fae3=Phase 5); nonblocking N1 MARKER_RETIRED file clause fails on the PM-owned reports/go-pricing.sha; N2 PROJECT_* unset with no measure/gates.json or doctor.sh; N3 family overlap recorded as a deviation, no Green log names this family; N4 loadRunSnapshot hardcodes deepseek_rate "off-peak" with the same output value
+handoff: Do not close the track yet. Produce one passing Phase 4 phase-acceptance result at a reachable audited HEAD, or record an explicit owner waiver for the missing Phase 4 gate, then rerun final acceptance. The owner must delete reports/go-pricing.sha before the MARKER_RETIRED row can pass. The product, the two gates, the guards and the unchanged totals otherwise pass at ff8fae3.
+END_MEASURE_AGENT_RESULT

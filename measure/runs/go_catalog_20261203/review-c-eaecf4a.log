@@ -1,0 +1,12 @@
+MEASURE_AGENT_RESULT
+role: measure-review-c-ux-api
+status: complete
+track: go_catalog_20261203
+phase: Phase 2: Store and resolve run snapshots
+commits: none
+tests_run: heavy-run focused go-catalog-snapshot.test.ts: 1 file, 26 tests passed; frozen file guard exit 0
+files_changed: measure/runs/go_catalog_20261203/review-c-eaecf4a.json; measure/runs/go_catalog_20261203/review-c-eaecf4a.log
+plan_updates: none
+known_failures: RC-6: snapshot replacement recursively removes matching directory trees.
+handoff: RC-1, RC-2, and RC-3 are fixed. RC-4 and RC-5 remain in technical debt. Route new RC-6 to Green. The exported signatures and loader error contract remain compatible. No user decision is necessary.
+END_MEASURE_AGENT_RESULT

@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "role": "measure-review-c-ux-api",
+  "track": "go_catalog_20261203",
+  "phase": "Phase 2: Store and resolve run snapshots",
+  "baseline_sha": "eaecf4a",
+  "phase_base_sha": "3290024",
+  "role_base_sha": "eaecf4a",
+  "audited_head_sha": "4c9befd",
+  "contract_applicability": "applicable",
+  "status": "fail",
+  "summary": "RC-6 is fixed. All 31 focused tests pass. The exported signatures and envelope keys remain unchanged. The added file-type check introduces a loader error contract regression.",
+  "blocking_findings": [
+    "RC-7 [Blocker] review-c: harness/go-catalog.ts:239-242,285 calls lstatSync outside the loader's error conversion at lines 287-291. A filesystem error during the metadata check escapes as a native error, not GoSnapshotError. Before the fix, a file access failure at readFileSync became GoSnapshotError. Preserve that typed error for metadata failures. Rationale: spec.md:183-184 and plan.md:100-101 require the invalid snapshot error and its CLI mapping to GO_SNAPSHOT_ERROR, exit 4. The exported loader can now reject with the wrong error type."
+  ],
+  "nonblocking_findings": [],
+  "evidence": [
+    "HEAD resolved to 4c9befdc6f09169b6b5e079343159d958e0efa12 before and after the focused test. Phase base 3290024 and role base eaecf4a resolve to commits. Green commit c1de026 is in the fix range.",
+    "Applicability: test-strategy.md:262-267 requires the UX/API review of envelope keys, GoSnapshotError, and the loader result. The phase diff changes harness/go-catalog.ts, harness/go-cost.ts, and two snapshot test files. No page or HTTP route changes.",
+    "RC-6 fixed: harness/go-catalog.ts:239-242,253-259 checks every candidate before any write or removal. The removal call has no recursive option. The loader checks the same entry type at line 285.",
+    "The tests at harness/tests/meta/go-catalog-snapshot.test.ts:486-505 and 550-570 check directory contents and symlink preservation. Lines 507-548 check typed loader errors. Lines 572-585 check regular-file replacement.",
+    "The focused run passed 31 tests in one file. red-07dbc60.log:7 records three entry-type tests that failed before Green. The focused run passed those tests now.",
+    "The writer still returns void at harness/go-catalog.ts:249. Line 251 writes exactly url, fetched_at, sha256, and raw_body. The GoSnapshotError class at lines 199-204 is unchanged.",
+    "The loader signature at harness/go-catalog.ts:270-272 still returns a Promise of the snapshot result or null. Lines 273-284 preserve null for absence and typed errors for multiple or malformed names. Lines 292-309 preserve the envelope validation and result shape.",
+    "RC-7: the new metadata lookup at harness/go-catalog.ts:240 can throw a native filesystem error. The call at line 285 is outside both loader catch blocks. The prior loader performed its file access inside the catch block. This is static evidence; the focused suite does not exercise a metadata lookup failure.",
+    "The fix range leaves harness/go-cost.ts unchanged. The loader result remains compatible with RecostInput at harness/go-cost.ts:87-89. The focused recost tests pass for both forms of the model id.",
+    "Plan task 4.4 reserves the score and CLI wiring for Phase 4. No route parity or browser check applies to this phase.",
+    "Green logs green-gate-default-2.2r2.log:299-305 and green-gate-change-2.2r2.log:301-307 record 996 passing tests and GATE_EXIT=0. green-tsc-2.2r2.log:1 records TSC=0. The audit did not repeat those gates.",
+    "The frozen table and package diff checks passed. Git status showed the same three unrelated untracked paths before and after the focused test."
+  ],
+  "commands": [
+    "git rev-parse HEAD 3290024 eaecf4a 4c9befd; git status --short",
+    "git diff --name-status 3290024..4c9befd; git diff --name-status eaecf4a..4c9befd",
+    "git log --oneline eaecf4a..4c9befd; git diff eaecf4a..4c9befd -- harness/go-catalog.ts harness/tests/meta/go-catalog-snapshot.test.ts",
+    "TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && mkdir -p /tmp/pg-green && BENCH_META=1 npx vitest run tests/meta/go-catalog-snapshot.test.ts --maxWorkers=1\" -> 1 file, 31 tests passed",
+    "git diff --quiet eaecf4a..4c9befd -- harness/go-cost.ts && git diff --quiet 3290024..4c9befd -- harness/go-pricing.json harness/package.json && git rev-parse HEAD && git status --short -> exit 0",
+    "git diff --check eaecf4a..4c9befd -- harness/go-catalog.ts harness/tests/meta/go-catalog-snapshot.test.ts -> exit 0"
+  ],
+  "changed_files": [],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "escalate_human",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis": "correctness", "score": 3, "evidence": "All 31 focused tests pass, but harness/go-catalog.ts:285 can let a native metadata error escape."},
+    {"axis": "test_meaning", "score": 4, "evidence": "red-07dbc60.log:7 records three failing-first tests, but the added tests omit metadata lookup failures."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "The exact fix diff changes only the snapshot module, its tests, and the phase records."},
+    {"axis": "evidence_quality", "score": 4, "evidence": "The focused run and exact diff support the findings, but RC-7 has static evidence only."}
+  ]
+}

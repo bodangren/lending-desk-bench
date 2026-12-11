@@ -1,0 +1,12 @@
+MEASURE_AGENT_RESULT
+role: spec-review
+status: complete
+track: go_catalog_20261203
+phase: track setup
+commits: none
+tests_run: none (report-only role; no test and no model run)
+files_changed: measure/runs/go_catalog_20261203/spec-review-c1ac8b0.json, measure/runs/go_catalog_20261203/spec-review-c1ac8b0.log
+plan_updates: none
+known_failures: none; the spec fails review with Blockers F1 to F6 in spec-review-c1ac8b0.json (retry_recommendation: escalate_human)
+handoff: Escalate F6 to the user as a product call: a removed model with published board rows (hungerg-free, hy4-flash-free) either keeps its row or drops it; options are (a) keep the row and gate only new runs, (b) drop the row. Then revise plan.md for F1 to F5, re-run spec review once on the new HEAD, and give F8 a decision on public versus credentialed list.
+END_MEASURE_AGENT_RESULT

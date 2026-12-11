@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "role": "measure-review-a-correctness",
+  "track": "go_catalog_20261203",
+  "phase": "Phase 1: Normalize the public catalog",
+  "baseline_sha": "c83fac6",
+  "phase_base_sha": "c83fac6",
+  "role_base_sha": "e4e2431",
+  "audited_head_sha": "e4e2431",
+  "status": "fail",
+  "summary": "Fix round 1 fixes RA-1 to RA-7, RB-1, RC-4, and the log-line part of RB-2/RC-3. The runtime behavior of the fix is correct, and the focused test passes 58 of 58. One blocker is a defect in the changed lines: the removal of the dead check (RA-6) removed the type narrowing, and strict tsc now fails at harness/go-catalog.ts:177. Four nonblocking items cover an untested override cache check, an unescaped id in the repeated-id error and an untested multipliers escape, a vacuous assertion in the newline test, and a silent null for a non-object 'go' value.",
+  "blocking_findings": [
+    "RA-8 [Blocker] review-a: a defect in the lines that the remediation changed. fdf4b24 removed 'if (!isRecord(input) || !isRecord(output)) throw ...' (old harness/go-catalog.ts:163) for RA-6. That line narrowed input and output from unknown to Record<string, unknown>. Now 'npx tsc --noEmit --strict --target es2023 --module esnext --moduleResolution bundler --skipLibCheck --types node go-catalog.ts go-cost.ts' exits 2 with 'go-catalog.ts(177,36): error TS2345: Argument of type 'unknown' is not assignable to parameter of type 'Record<string, unknown>''. The same command exited 0 at f89ce05 (review-c-f89ce05.json evidence), and provenance.ts, score.ts, and usage.ts pass it today. Fix: keep the narrowing without a dead branch, for example check isRecord(input) and isRecord(output) once in parsePublicCatalog and pass the narrowed values to ratesFor, or make ratesFor return the narrowed records. Rationale: tsx strips types, so the runtime does not change, but the module no longer type-checks under strict mode while its neighbors do. Pass-1 RA-6 said the check existed only to narrow types; the fix removed the narrowing with the dead branch."
+  ],
+  "nonblocking_findings": [
+    "RA-9 [Nit] review-a: the new override cache check at harness/go-catalog.ts:120 has no test. Every override cache in tests/meta/go-catalog.test.ts (lines 190, 317-319) is an object, and the new cases at :586-601 change only the base cache. A deletion of line 120 fails no test. A probe shows the real code rejects grok-4.7 with 'invalid override cache' for an override cache 'x'. Rationale: RA-5 named the override path too (old :114); add one override case to BAD_CACHE_VALUES.",
+    "RA-10 [Nit] review-a: two id paths stay unescaped or untested. First, harness/go-catalog.ts:153 throws 'Go catalog has repeated id ${item.id}' with the raw id; a probe gives the message 'Go catalog has repeated id a\\nb' with a raw newline. This is the thrown-message part of RB-2 (old :145), so RB-2 is fixed only for the log lines. Second, the logId call in the multipliers line at :175 has no test: every multipliers case uses the safe id deepseek-v4.1-flash. Rationale: a later phase can print the thrown message in a run log; use logId(item.id) in the message and add one multipliers case with an unsafe id.",
+    "RA-11 [Nit] review-a: tests/meta/go-catalog.test.ts:568 asserts that no line starts with 'go-catalog: rejecting model=victim', but the forged id at :556 is 'evil\\nforged reason=x' and holds no 'victim'. The assertion cannot fail (A4 vacuous). The assertions at :564-567 still make the test meaningful. Rationale: remove the line or make the forged id hold a second 'go-catalog: rejecting model=victim' line.",
+    "RA-12 [Nit] review-a: harness/go-catalog.ts:129 still maps a present but non-object 'go' value (for example 'go': 'x') to monthly_usage_usd null without a rejection; a probe keeps grok-4.7 with no rejection line. The fix rejects a non-object go.monthly_usage (:130) but not a non-object container one level up. Rationale: same class as RA-5; the public endpoint does not send this shape today."
+  ],
+  "evidence": [
+    "git rev-parse HEAD = e4e24310585ae90379268f9425eae360bcf003a7, equal to audited_head_sha e4e2431. git status --short shows no tracked change before and after the test run.",
+    "Fix range f89ce05..e4e2431 changes harness/go-catalog.ts (18 lines), tests/meta/go-catalog.test.ts (172 lines), plan.md, and five logs under measure/runs. No other product file changed. FROZEN_PRICING=ok and PKG_SAME=ok for c83fac6..e4e2431.",
+    "RA-1 fixed: describe 'ARTIFACT: runner list' at tests/meta/go-catalog.test.ts:735 reads the runner_sha256 block of harness/provenance.ts (start at :99, first '])' at :149) and asserts '\"harness/go-catalog.ts\"'. A tsx simulation of the test logic gives real=true and, with the entry line deleted from the source string, mutant_deleted=false, so the test fails on deletion. red-f89ce05.log records the same mutant on the repository file and a restore with git checkout (PROVENANCE_RESTORED=ok).",
+    "RA-2 fixed: the credential guard now uses [statusResponse(503), jsonResponse(['a','b'])], asserts toEqual(['a','b']), two calls, and one exact 'go-cost: catalog attempt 1/3 failed: HTTP 503' line, so the token loop reads a real line.",
+    "RA-3 fixed: assertCallsWithoutCredentials (test :96-100) runs on every call of every fetchPublicCatalog case and lowercases the names of plain objects, Headers instances, and entry arrays.",
+    "RA-4 fixed: the attempt-line regexes use the exact 'go-cost:' prefix, and the 503 exhaustion case now asserts all three attempt lines.",
+    "RA-5 fixed for the base cache and go.monthly_usage: harness/go-catalog.ts:65 and :130 throw for a non-object value; the cases for cache 'x' and 5 and monthly_usage '60' and 60 reject only the one model. Probes: cache null rejects with 'invalid base cache'; monthly_usage [] and { go: '5' } reject with 'invalid monthly Usage'. The override path and a non-object 'go' are RA-9 and RA-12.",
+    "RA-6 fixed as asked (the unreachable check is gone), but the removal introduced RA-8.",
+    "RA-7 fixed: measure/runs/go_catalog_20261203/green-catalog-fetch-retry-1.2r1.log holds 'Test Files  1 passed (1)' and 'Tests  5 passed (5)' for schedule-tests/catalog-fetch-retry.test.ts.",
+    "RB-1 fixed: harness/go-catalog.ts:167-169 throws 'unsafe model id' for __proto__, constructor, and prototype inside the per-model try. Probe: id __proto__ gives rejected [{id:'__proto__',reason:'unsafe model id'}], one rejection line, and Object.getPrototypeOf(models) === Object.prototype. The three tests fail without the check: __proto__ replaces the prototype, and constructor and prototype become own keys; red-f89ce05.log records these 3 cases as RED before fdf4b24.",
+    "RB-2/RC-3 fixed for the log lines: logId at harness/go-catalog.ts:25-28 keeps safe ids raw and JSON-quotes the rest; :175 and :182 use it, and rejected[].id stays raw. Probe: id 'evil\\nforged' prints one line with model=\"evil\\nforged\". The test at :554 fails without logId (raw newline). The thrown repeated-id message is RA-10.",
+    "RC-4 fixed: harness/go-catalog.ts:131 maps go.monthly_usage.go null to null; the test 'keeps a priced chat model whose monthly usage fields are null' asserts the full GoRunModel with toStrictEqual and fails on the old code, which threw 'invalid monthly Usage'.",
+    "logId keeps every fixture id raw (all ids match ^[A-Za-z0-9._-]+$), so the existing whole-line log assertions and the spec format 'model=<id>' hold for the current endpoint. An id with '/' prints quoted (probe: model=\"opencode-go/deepseek\").",
+    "Forward note, not a finding: ids such as 'toString' still become own keys (probe keeps them); later lookups on models must use Object.hasOwn because a missing id such as 'constructor' resolves through Object.prototype.",
+    "A5: green-gate-default-1.2r1.log:274-275 and green-gate-change-1.2r1.log:275-276 hold 'Test Files  50 passed (50)' and 'Tests  642 passed (642)', zero FAIL lines, and 'go-catalog.test.ts (58 tests)'. go-cost.test.ts (9 tests) and provenance-validation.test.ts (1 test) are in the default gate log at :263 and :242. The plan 1.2 Fix round 1 Green claim matches the logs.",
+    "Focused test rerun on e4e2431: Test Files 1 passed (1), Tests 58 passed (58).",
+    "No mutant probe edited a repository file. The ARTIFACT mutant ran on an in-memory copy of provenance.ts; the other mutant conclusions rest on the probes of the real module and on the code."
+  ],
+  "commands": [
+    "git rev-parse HEAD -> e4e24310585ae90379268f9425eae360bcf003a7",
+    "git diff --stat f89ce05..e4e2431",
+    "git diff f89ce05..e4e2431 -- harness/ measure/tracks",
+    "npx tsx -e '<read-only probe: ARTIFACT logic on real and in-memory mutated provenance.ts; parsePublicCatalog on ten edited fixture copies>' -> ARTIFACT real=true mutant_deleted=false; results in the evidence list",
+    "npx tsc --noEmit --strict --target es2023 --module esnext --moduleResolution bundler --skipLibCheck --types node go-catalog.ts go-cost.ts -> TSC_EXIT=2, go-catalog.ts(177,36) TS2345",
+    "npx tsc --noEmit --strict ... provenance.ts score.ts usage.ts -> TSC_OTHER_EXIT=0",
+    "TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && mkdir -p /tmp/pg-green && BENCH_META=1 npx vitest run tests/meta/go-catalog.test.ts --maxWorkers=1\" -> Test Files 1 passed (1), Tests 58 passed (58)",
+    "grep -cE '^\\s*(FAIL|×)' green-gate-default-1.2r1.log green-gate-change-1.2r1.log -> 0 and 0",
+    "git diff --quiet c83fac6 e4e2431 -- harness/go-pricing.json -> FROZEN_PRICING=ok",
+    "git diff --quiet c83fac6 e4e2431 -- harness/package.json -> PKG_SAME=ok"
+  ],
+  "changed_files": [
+    "harness/go-catalog.ts",
+    "harness/tests/meta/go-catalog.test.ts",
+    "measure/runs/go_catalog_20261203/green-0f60bdf.log",
+    "measure/runs/go_catalog_20261203/green-catalog-fetch-retry-1.2r1.log",
+    "measure/runs/go_catalog_20261203/green-gate-change-1.2r1.log",
+    "measure/runs/go_catalog_20261203/green-gate-default-1.2r1.log",
+    "measure/runs/go_catalog_20261203/red-f89ce05.log",
+    "measure/tracks/go_catalog_20261203/plan.md"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "retry_implementation",
+  "confidence": "high",
+  "route": "claude-agent/opus#high",
+  "ratings": [
+    {"axis": "correctness", "score": 4, "evidence": "Probes show every routed runtime fix works, but strict tsc fails at harness/go-catalog.ts:177 after the RA-6 removal (RA-8)."},
+    {"axis": "test_meaning", "score": 4, "evidence": "The ARTIFACT case fails on deletion of the provenance entry (tsx simulation mutant_deleted=false), but the override cache check at harness/go-catalog.ts:120 has no test (RA-9) and tests/meta/go-catalog.test.ts:568 is vacuous (RA-11)."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "git diff --stat f89ce05..e4e2431 lists only harness/go-catalog.ts, the test file, plan.md, and logs under measure/runs."},
+    {"axis": "evidence_quality", "score": 5, "evidence": "Each plan claim has a log with labeled counts: green-gate-default-1.2r1.log:274-275 '642 passed (642)' and green-catalog-fetch-retry-1.2r1.log '5 passed (5)'."}
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "role": "measure-review-c-ux-api",
+  "track": "go_catalog_20261203",
+  "phase": "Phase 2: Store and resolve run snapshots",
+  "baseline_sha": "3290024",
+  "phase_base_sha": "3290024",
+  "role_base_sha": "3290024",
+  "audited_head_sha": "2cd163b",
+  "contract_applicability": "applicable",
+  "status": "fail",
+  "summary": "The exports, types, normal recost results, and legacy calls match task 2.2. All 18 focused tests pass. The loader does not fail closed for three classes of invalid snapshot metadata. Phase 4 can use the existing result and error types.",
+  "blocking_findings": [
+    "RC-1 [Blocker] review-c: harness/go-catalog.ts:206,214-216,251-252 recognizes only dated names. A run with go-catalog-bad.json returns null instead of GoSnapshotError. A run with that file and a valid dated snapshot returns the valid snapshot instead of rejecting multiple files. FR-4 and spec.md:30-33 define the absence rule with go-catalog-*.json. The same glob is used for Phase 4 copy-back. The writer also leaves the non-dated file in place. Count all matching names and reject a malformed name on load. Add cases for a single malformed name and a dated snapshot with a malformed-name sibling. Rationale: Phase 4 can preserve a legacy Go block or emit GO_SNAPSHOT_REQUIRED instead of GO_SNAPSHOT_ERROR, or score a run that has multiple matching files.",
+    "RC-2 [Blocker] review-c: harness/go-catalog.ts:263 accepts any nonempty url string. A snapshot with url set to 'not-a-url', the correct raw-body hash, and the other valid fields passes the loader. The snapshot contract identifies GO_CATALOG_URL as its source (spec.md:5-8,24-27; test-strategy.md:273). Validate the source URL on load. Rationale: a snapshot with an invalid source is treated as valid; Phase 4 can recost it and publish an invalid pricing.source under FR-3.",
+    "RC-3 [Blocker] review-c: harness/go-catalog.ts:208-212,226,264 accepts invalid calendar timestamps that Date.parse normalizes. Node converts 2026-02-30T10:00:00Z to 2026-03-02T10:00:00.000Z. The writer stores the original invalid timestamp but names the file go-catalog-2026-03-02.json. The loader accepts it. It also accepts a valid timestamp with a different date from the file name. Validate the calendar date and its match to the file name. Rationale: FR-4 requires a valid UTC timestamp and dated snapshot; FR-3 uses fetched_at to select the latest valid snapshot for the published retrieval date."
+  ],
+  "nonblocking_findings": [
+    "RC-4 [Nit] review-c: harness/go-catalog.ts:274 hardcodes deepseek_rate as off-peak. test-strategy.md:171-172 says the value comes from the frozen table. The current frozen value at harness/go-pricing.json:9 is off-peak, so the output is correct today. Read the frozen policy field, without using its prices, or align the strategy with the constant. Rationale: the source of the policy field does not match the pinned reading.",
+    "RC-5 [Nit] review-c: harness/tests/meta/go-catalog-snapshot.test.ts:78-81 casts the loader result to legacy GoPricing. The real result matches RecostInput at harness/go-cost.ts:87-89, but the cast hides type incompatibilities in later edits. Use the actual exported type for the valid-load contract. Rationale: test-strategy.md:279,294-295 requires the loader result to feed recostUsage directly."
+  ],
+  "evidence": [
+    "git rev-parse HEAD returned 2cd163b66e1d7ca51592d9cf2c2609c7bf52cbd1 before and after the focused test. The brief supplies the first-review phase range 3290024..2cd163b, used as the role base and phase base.",
+    "Applicability: test-strategy.md:262-267 marks UX/API yes for envelope keys, GoSnapshotError, and loader shape. The exact phase diff changes harness/go-catalog.ts, harness/go-cost.ts, and harness/tests/meta/go-catalog-snapshot.test.ts outside measure/. No page or HTTP route changes.",
+    "The writer exports the requested signature at harness/go-catalog.ts:222. It writes four keys, the catalog URL, the input timestamp, and the raw string hash. The focused tests at go-catalog-snapshot.test.ts:105-178 check these results, UTC date, repeat writes, and write failure.",
+    "GoSnapshotError at harness/go-catalog.ts:199-204 extends Error and sets name to GoSnapshotError. The loader errors at lines 249-272 identify the directory, count, file, or invalid field. Missing snapshots return null, and invalid JSON, key sets, hashes, and malformed catalogs throw the typed error. No code property is required by the Phase 2 plan. Phase 4 can map the instance to GO_SNAPSHOT_ERROR and exit 4.",
+    "The loader returns Promise<{source: 'snapshot'; pricing: GoRunPricing; sha256: string} | null> at harness/go-catalog.ts:241-243. After await and a null check, this type fits the RecostInput union at harness/go-cost.ts:87-89. buildScoreRecord at harness/score.ts:124 is already async. Task 4.4 can add that await without changing its return type.",
+    "Task 4.1 can use the existing NormalizedGoCatalog at harness/go-catalog.ts:12-15 and parsePublicCatalog at line 150. The preflight can pass the fetched raw body and timestamp to the writer. The future score and preflight CLI wiring are outside the Phase 2 diff.",
+    "GoRunPricing and RecostInput match spec.md:59-64 at harness/go-cost.ts:55-58,87-89. recostUsage accepts the union and still defaults to loadPricing. Lines 166-175 return the required null fields for the unmapped source. Lines 152-158 use Object.hasOwn for the exact id and the stripped provider prefix. This branch does not use aliases or the frozen prices.",
+    "Legacy calls remain compatible: loadPricing at harness/go-cost.ts:110-117 and resolveGoModelId at lines 119-130 are unchanged from 3290024. Legacy pricing has aliases, so lines 177-179 retain the original resolver when source is absent or is legacy. patchScoreGo at lines 239-247 still calls recostUsage with the same default. Existing go-cost.test.ts assertions remain unchanged.",
+    "The focused valid-load case at harness/tests/meta/go-catalog-snapshot.test.ts:184-212 gives USD 0.2, monthly percent 1.333, and the raw hash for both id forms. It gives USD 4 and monthly percent 26.667 above the tier threshold. The bad-model case at lines 216-235 prices another valid model. All 18 focused tests passed.",
+    "RC-1: spec.md:30 and plan.md:300-301 use go-catalog-*.json. Node confirmed that the regex at harness/go-catalog.ts:206 does not match go-catalog-bad.json. Lines 214-216 exclude it before the count and error checks. The test at go-catalog-snapshot.test.ts:60-62 uses the broader glob.",
+    "RC-2: harness/go-catalog.ts:263 checks only the string type and nonempty value. The hash comparison at lines 266-267 covers raw_body only as required. No later branch checks url.",
+    "RC-3: a Node date check returned 2026-03-02T10:00:00.000Z for 2026-02-30T10:00:00Z. The regular expression and Date.parse check at harness/go-catalog.ts:208-212 accept that input. The loader does not compare the file date with fetched_at.",
+    "Green logs green-gate-default-2.2.log and green-gate-change-2.2.log each show 52 test files and 924 tests passed with GATE_EXIT=0. green-tsc-2.2.log records TSC=0. The audit reran the focused test, not the full gates.",
+    "The frozen table and package scope guard returned FROZEN_FILES_OK. The three untracked paths at the start remained unchanged in git status. The audit changed only the two supplied result artifacts."
+  ],
+  "commands": [
+    "git rev-parse HEAD 3290024 2cd163b",
+    "git log --oneline 3290024..2cd163b",
+    "git diff --name-status 3290024..2cd163b",
+    "git diff 3290024..2cd163b -- harness/go-catalog.ts harness/go-cost.ts harness/tests/meta/go-catalog-snapshot.test.ts",
+    "TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && mkdir -p /tmp/pg-green && BENCH_META=1 npx vitest run tests/meta/go-catalog-snapshot.test.ts --maxWorkers=1\" -> 1 test file, 18 tests passed",
+    "git diff --quiet 3290024..2cd163b -- harness/go-pricing.json harness/package.json -> exit 0",
+    "node -e <Date normalization and snapshot filename regex checks> -> 2026-02-30 normalized to 2026-03-02; go-catalog-bad.json false; go-catalog-2026-12-04.json true",
+    "git show 3290024:harness/go-cost.ts",
+    "git rev-parse HEAD && git status --short"
+  ],
+  "changed_files": [],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "retry_implementation",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis": "correctness", "score": 3, "evidence": "The normal load and recost tests pass, but harness/go-catalog.ts:206-216,263-264 do not reject all invalid snapshot metadata."},
+    {"axis": "test_meaning", "score": 3, "evidence": "The 18 focused tests pass and pin real costs and error classes, but go-catalog-snapshot.test.ts:268-329 omits the three invalid metadata cases."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "git diff --name-status 3290024..2cd163b lists only the two planned source files and the planned test outside measure/."},
+    {"axis": "evidence_quality", "score": 4, "evidence": "The source diff, focused test, and Node date and filename checks support the findings; the full gate results come from Green logs."}
+  ]
+}

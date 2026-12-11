@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "role": "measure-review-a-correctness",
+  "track": "go_catalog_20261203",
+  "phase": "Phase 2: Store and resolve run snapshots",
+  "baseline_sha": "3290024",
+  "phase_base_sha": "3290024",
+  "role_base_sha": "2cd163b",
+  "audited_head_sha": "2cd163b",
+  "status": "fail",
+  "summary": "The focused snapshot and legacy tests pass, and the strict type check passes. Two snapshot validation defects return a wrong result. The loader can accept a run that has multiple snapshot files, and the writer and loader accept impossible UTC dates. Send those defects to Green.",
+  "blocking_findings": [
+    "RA-1 [Blocker] review-a: harness/go-catalog.ts:206-215,230,251-252 ignores non-dated names that match go-catalog-*.json. spec.md:26-32 and :183-184 require the invalid or multiple snapshot state to fail closed. A run with go-catalog-bad.json alone returns null. After a successful write, that file and go-catalog-2026-12-04.json coexist, and the loader prices grok-4.7 at 0.2 instead of throwing GoSnapshotError. Count all candidate snapshot names before validating the single file.",
+    "RA-2 [Blocker] review-a: harness/go-catalog.ts:210-212,226,264 accepts an impossible UTC timestamp. A write with 2026-02-30T10:00:00Z creates go-catalog-2026-03-02.json and stores the impossible February date. The loader accepts this envelope as source snapshot. It also accepts a valid December 4 envelope renamed to go-catalog-2026-12-05.json. FR-4 requires a UTC timestamp, a matching UTC date path, and an error for an invalid snapshot. Validate the calendar date and the agreement between the timestamp and the file name."
+  ],
+  "nonblocking_findings": [
+    "RA-3 [Nit] review-a: A4: harness/tests/meta/go-catalog-snapshot.test.ts:157-163 uses a count of at most one after two writes. An empty directory passes this assertion. The missing-deliverable fixture confirmed this result. Require exactly one snapshot after the second write. Verify it contains the second envelope. This test gap alone does not demonstrate a wrong product result.",
+    "RA-4 [Nit] review-a: harness/go-catalog.ts:274 hardcodes off-peak instead of obtaining deepseek_rate from the frozen table as test-strategy.md:171-172 specifies. The value currently agrees with harness/go-pricing.json:9 and FR-6. No wrong price or rate is present.",
+    "RA-5 [Nit] review-a: harness/tests/meta/go-catalog-snapshot.test.ts:78-81 casts the loader result to the old pricing type. The test proves runtime use but not the updated type contract. The casts were useful during Red; a typed caller test is appropriate after Green.",
+    "RA-6 [Nit] review-a: harness/tests/meta/go-catalog-snapshot.test.ts:98-100 deletes process.env.TZ after every test. This defeats the restoration at :152 when the caller supplied a timezone. The strategy requires restoration, and the focused test passes in this environment."
+  ],
+  "evidence": [
+    "At role start and after tests, git rev-parse HEAD returned 2cd163b66e1d7ca51592d9cf2c2609c7bf52cbd1, equal to the audited HEAD. The brief supplies no separate role base, so role_base_sha records the observed start as the contract defines it. Phase base 3290024 resolves to 329002492a3cd51e261d41f8b691352993b6d5f2.",
+    "git diff --name-status 3290024..2cd163b lists only go-catalog.ts, go-cost.ts, the new snapshot test, plan.md, and six role and gate logs. Neither runner wiring nor frozen pricing or package configuration changed.",
+    "A targeted Vitest run returned Test Files 1 passed (1), Tests 18 passed (18). The independent go-cost.test.ts run returned Test Files 1 passed (1), Tests 9 passed (9). Strict tsc exited zero.",
+    "The snapshot test at :112-150 asserts exact envelope keys, public URL, raw bytes, independent UTF-8 SHA256, stored timestamp, and the UTC file date under Pacific/Kiritimati. The loader tests use the independent hash again at :194 and assert the returned cost hash at :203.",
+    "The fixture at :199-210 specifies grok-4.7 input rates 2 and 4 above 200000 tokens. For 100000 input tokens, 0.1 times 2 yields 0.2 USD. With monthly Usage 15, the rounded percentage is 1.333. For 1000000 tokens, 1 times 4 yields 4 USD and 26.667 percent. The tests assert these numbers at :200-211.",
+    "go-cost.ts:152-179 checks exact own keys before stripping only opencode-go/. The loader returns a GoRunPricing without aliases. A direct probe returned 0.2 for grok-4.7 and opencode-go/grok-4.7, and null USD with unmapped true for toString, constructor, and other/grok-4.7. Legacy alias resolution remains at :119-130.",
+    "The loader tests at :240-330 assert no sibling lookup, unchanged snapshot bytes, invalid JSON, hash mismatch, absent and extra keys, non-UTC offset, malformed raw body, and two valid dated files. Each invalid case requires the GoSnapshotError instance. The test for an unrelated bad row checks its absence, another model's presence, and an actual cost.",
+    "The RA-1 probe created a temporary go-catalog-bad.json with invalid JSON. loadRunSnapshot returned null. After writeRunSnapshot, readdirSync held both names, and the valid fixture still priced grok-4.7 at 0.2.",
+    "The RA-2 probe wrote 2026-02-30T10:00:00Z. The result was go-catalog-2026-03-02.json with the original impossible timestamp, and the loader returned snapshot. Renaming a valid December 4 envelope to December 5 also returned snapshot.",
+    "A4: an empty temporary directory yields a count of zero and passes the exact <=1 predicate at test line 163. An equality assertion for one file rejects the same fixture with ERR_ASSERTION. The other test at :112-121 requires one file for a first write.",
+    "The plan at :82-94 cites Red ee24e07 and retry ad4590f. red-3290024.log reports exit 1 on missing exports and the hash guard passes. red-4a7d103.log records exit zero with Green's then-uncommitted implementation. This is not a second failing-first run; the deviation is disclosed in green-cb6d781.log.",
+    "A3 and A5: both green-gate-*-2.2.log files contain labeled Test Files 52 passed (52) and Tests 924 passed (924) at lines 292-293, zero FAIL lines, and GATE_EXIT=0 at line 298. Both include go-catalog-snapshot.test.ts and go-cost.test.ts. green-tsc-2.2.log holds TSC=0. The Green log records the separate schedule retry regression pass, but no raw transcript for that file is in the phase diff.",
+    "The planned Phase 4 wiring is not part of the Phase 2 delivery. score.ts:311 still calls recostUsage without a third input. CLI mapping, snapshot-required behavior, and distinct legacy regrade handling remain in task 4.4.",
+    "repo-graph scan of harness indexed 15841 nodes and 19668 edges. Callers of recostUsage are buildScoreRecord, main, and patchScoreGo. Indirect callers include mainFromEnv, makeRecordedWorkspace, and scoreInProcess. New snapshot exports have no graph caller edges; the test uses dynamic imports. Git grep confirms these test calls. The existing callers retain the old input path.",
+    "The graph sees reciprocal imports between go-cost.ts and go-catalog.ts. The import from go-cost.ts to go-catalog.ts is type-only, so there is no new runtime import cycle. Build-graph checkpoint: no-report-warranted; no concrete utility defect observed.",
+    "git diff --check 3290024..2cd163b and the frozen pricing and package scope check pass. git diff --name-only remains empty after the audit. The pre-existing untracked paths are unchanged. No model or real run was started."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git rev-parse 3290024; git diff --name-status 3290024..2cd163b; git diff 3290024..2cd163b -- harness",
+    "TMPDIR=/tmp/pg-green heavy-run.sh -c 'cd harness && set -o pipefail && BENCH_META=1 npx vitest run tests/meta/go-catalog-snapshot.test.ts --maxWorkers=1' -> 18 passed, exit 0",
+    "TMPDIR=/tmp/pg-green heavy-run.sh -c 'cd harness && set -o pipefail && BENCH_META=1 npx vitest run tests/meta/go-cost.test.ts --maxWorkers=1' -> 9 passed, exit 0",
+    "TMPDIR=/tmp/pg-green heavy-run.sh -c 'cd harness && set -o pipefail && npx tsc --noEmit --strict --target es2023 --module esnext --moduleResolution bundler --skipLibCheck --types node go-catalog.ts go-cost.ts' -> exit 0",
+    "heavy-run.sh with npx tsx -e snapshot probe -> exit 1 because the eval uses CJS and go-cost.ts has top-level await; reran with node --import tsx --input-type=module -e -> exit 0",
+    "Two heavy-run node --import tsx --input-type=module -e probes using only temporary snapshot trees -> RA-1 and RA-2 results reproduced; normal and absent model lookup results checked",
+    "node -e missing-deliverable fixture: assert.ok(files.length<=1) passes with 0; assert.equal(files.length,1) rejects",
+    "Python regex parse of green-gate-default-2.2.log and green-gate-change-2.2.log -> labeled summaries equal totals, exit 0, no FAIL lines",
+    "repo-graph scan harness /tmp/pg-green/measure-review-a-2cd163b-graph.db --include '**/*.ts'; repo-graph callers for recostUsage, writeRunSnapshot, loadRunSnapshot, GoSnapshotError, GoCost, GoRunPricing, RecostInput; repo-graph deps for go-cost.ts and go-catalog.ts",
+    "git diff --quiet 3290024..2cd163b -- harness/go-pricing.json harness/package.json -> exit 0; git diff --check 3290024..2cd163b -> exit 0; git rev-parse HEAD and git status --short"
+  ],
+  "changed_files": [
+    "harness/go-catalog.ts",
+    "harness/go-cost.ts",
+    "harness/tests/meta/go-catalog-snapshot.test.ts",
+    "measure/runs/go_catalog_20261203/green-cb6d781.log",
+    "measure/runs/go_catalog_20261203/green-gate-change-2.2.log",
+    "measure/runs/go_catalog_20261203/green-gate-default-2.2.log",
+    "measure/runs/go_catalog_20261203/green-tsc-2.2.log",
+    "measure/runs/go_catalog_20261203/red-3290024.log",
+    "measure/runs/go_catalog_20261203/red-4a7d103.log",
+    "measure/tracks/go_catalog_20261203/plan.md"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "retry_implementation",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis": "correctness", "score": 3, "evidence": "The ordinary snapshot load and costs pass, but the direct probes at go-catalog.ts:206-215 and :210-212 return wrong validation results."},
+    {"axis": "test_meaning", "score": 3, "evidence": "The 18 snapshot tests cover real behavior, but the assertion at test line 163 passes on the missing-deliverable fixture."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "The diff contains the two planned implementation files, the snapshot test, and Measure records only."},
+    {"axis": "evidence_quality", "score": 4, "evidence": "Both committed gate logs show matching labeled totals and exit zero, but red-4a7d103.log discloses that the retry did not run against a Red-only tree."}
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "role": "phase-acceptance",
+  "track": "go_catalog_20261203",
+  "phase": "Phase 2: Store and resolve run snapshots",
+  "baseline_sha": "2272f89f29e37b67a2c003e6aa8f43c0d1d6d9fd",
+  "phase_base_sha": "329002492a3cd51e261d41f8b691352993b6d5f2",
+  "role_base_sha": "2272f89f29e37b67a2c003e6aa8f43c0d1d6d9fd",
+  "audited_head_sha": "2272f89f29e37b67a2c003e6aa8f43c0d1d6d9fd",
+  "status": "fail",
+  "summary": "Acceptance cannot start. The required adversarial result targets eaecf4a, before two changes to the snapshot implementation. The test-only exception does not apply.",
+  "blocking_findings": [
+    "F1 [Blocker] phase-acceptance: adversarial-eaecf4a.json:9 targets eaecf4a, not 2272f89. Commits c1de026 and 9e865e2 change harness/go-catalog.ts after that audit. Run adversarial testing on the reviewed implementation before acceptance."
+  ],
+  "nonblocking_findings": [],
+  "evidence": [
+    "HEAD and origin/main both resolve to 2272f89f29e37b67a2c003e6aa8f43c0d1d6d9fd. The final HEAD check gives the same value.",
+    "The brief supplies the phase base and audited HEAD but no explicit role_base_sha. The observed role start HEAD supplies the value in this record. Confirm the role base in the next brief.",
+    "test-strategy.md:262-267 requires adversarial and UX/API reviews. Security and browser reviews do not apply.",
+    "review-a-2272f89.json:9-12 and review-c-2272f89.json:9-12 record pass on the audited HEAD.",
+    "adversarial-eaecf4a.json:6-10 and :19 record the older audit and test-only commit 05ff210. The subsequent range also contains c1de026, 9e865e2, and plan changes. It does not satisfy the test-only exception.",
+    "The exact phase diff lists only harness/go-catalog.ts and harness/go-cost.ts as product files. No framework contract test, filter, or tracks registry change occurs.",
+    "The committed plan at lines 82 and 96 marks both tasks complete with trailing SHAs. A5 preliminary check: no PASS=N, FAIL=0 or all-checks-pass text occurs in lines 80-144. The two final Green logs report 53 passing files, 998 passing tests and GATE_EXIT=0. These records do not substitute for the missing adversarial result.",
+    "tech-debt.md:577-583 records RA-4/RC-4, RA-5/RC-5 and ADV-5 through ADV-7. The brief schedules RA-9 and RC-8 for the plan owner.",
+    "The acceptance role did not run tests or complete the implementation audit because the prerequisite check failed."
+  ],
+  "commands": [
+    "git rev-parse HEAD origin/main 3290024 eaecf4a 2272f89; git status --short",
+    "git log --format='%h %s' --name-status eaecf4a..2272f89",
+    "git diff --stat 3290024..2272f89; git diff --name-only 3290024..2272f89 -- harness ':!harness/tests'",
+    "git diff --check 3290024..2272f89",
+    "git show 2272f89:measure/tracks/go_catalog_20261203/plan.md | sed -n '80,144p' | grep -nEi 'PASS=[0-9]+.*FAIL=0|all checks pass' (no matches)",
+    "Inspect labeled pass summaries and GATE_EXIT in both final Green gate logs; inspect recorded debt; git rev-parse HEAD"
+  ],
+  "changed_files": [
+    "measure/runs/go_catalog_20261203/phase-acceptance-2272f89.json",
+    "measure/runs/go_catalog_20261203/phase-acceptance-2272f89.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "retry_audit",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high"
+}

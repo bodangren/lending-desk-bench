@@ -1,0 +1,12 @@
+MEASURE_AGENT_RESULT
+role: measure-review-b-security
+status: complete
+track: go_catalog_20261203
+phase: Phase 1: Normalize the public catalog
+commits: none
+tests_run: TMPDIR=/tmp/pg-green heavy-run.sh -c "cd harness && set -o pipefail && mkdir -p /tmp/pg-green && BENCH_META=1 npx vitest run tests/meta/go-catalog.test.ts --maxWorkers=1" => Test Files 1 passed (1); Tests 48 passed (48). One read-only tsx probe of parsePublicCatalog made no file change.
+files_changed: measure/runs/go_catalog_20261203/review-b-f89ce05.json, measure/runs/go_catalog_20261203/review-b-f89ce05.log
+plan_updates: none
+known_failures: none
+handoff: Verdict PASS on audited HEAD f89ce05 (range c83fac6..f89ce05). The public GET sends no header and no credential (harness/go-cost.ts:295). The credentialed GET keeps its bearer header on its own URL (harness/go-cost.ts:256-258, :273). No log line or error message holds a token (harness/go-cost.ts:275, :281). No blocking finding. Four nonblocking findings are in the result JSON. RB-1 [Major]: a model id `__proto__` is not rejected and replaces the prototype of the `models` record (harness/go-catalog.ts:150, :168); no global pollution occurs. RB-2 [Nit]: the model id reaches the log line without escaping (harness/go-catalog.ts:172). RB-3 [Nit]: the header assertion checks lower-case names only (harness/tests/meta/go-catalog.test.ts:515-517). RB-4 [Nit]: the credentialed test does not assert the URL (harness/tests/meta/go-catalog.test.ts:590-600). A2 and A6 are not applicable for this phase. No question for the user. This role makes no commit and changes no product file.
+END_MEASURE_AGENT_RESULT

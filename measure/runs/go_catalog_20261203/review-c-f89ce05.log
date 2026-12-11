@@ -1,0 +1,14 @@
+Review C (UX and API contract) of Phase 1 on audited HEAD f89ce05. Result JSON: measure/runs/go_catalog_20261203/review-c-f89ce05.json.
+
+MEASURE_AGENT_RESULT
+role: measure-review-c-ux-api
+status: complete
+track: go_catalog_20261203
+phase: Phase 1: Normalize the public catalog
+commits: none
+tests_run: heavy-run of `BENCH_META=1 npx vitest run tests/meta/go-catalog.test.ts --maxWorkers=1` passed (Test Files 1 passed (1); Tests 48 passed (48)); `npx tsc --noEmit --strict` on go-catalog.ts and go-cost.ts exit 0; in-memory tsx probes of parsePublicCatalog and recostUsage; FROZEN_PRICING=ok; PKG_SAME=ok; ONE_FETCHER with the corrected globs prints only go-cost.ts:257 and :295
+files_changed: measure/runs/go_catalog_20261203/review-c-f89ce05.json, measure/runs/go_catalog_20261203/review-c-f89ce05.log
+plan_updates: none
+known_failures: RC-1 Blocker (same finding as RA-1): test-strategy.md section 7 row 'ARTIFACT: runner list' has no test, so deleting harness/provenance.ts:122 fails no test
+handoff: Status fail with one blocker. Route RC-1 and RA-1 to Green once: add an ARTIFACT:-prefixed test that asserts the runner_sha256 list holds harness/go-catalog.ts. The API contract is correct: signatures equal spec FR-1 and plan task 1.2, fetchCatalogIds is unchanged, log lines go to stderr and name the id, and fetchedAt is UTC ISO. NormalizedGoCatalog needs no change for tasks 2.2, 4.2, and 4.4. Nonblocking items RC-2 to RC-7: RC-2 vague reason text, RC-3 log-line forging by a hostile id, RC-4 monthly_usage { go: null } rejects a priced model, RC-7 two unclear error messages. RC-5 (Phase 2 sequencing gap for recostUsage and the GoRunPricing and RecostInput types) and RC-6 (the ONE_FETCHER command globs, with a verified fix) belong to the owner of plan.md and the strategy, not to Green. The brief did not supply role_base_sha; this audit used phase_base_sha c83fac6. No question for the user.
+END_MEASURE_AGENT_RESULT

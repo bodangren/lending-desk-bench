@@ -1,0 +1,6 @@
+FINAL ACCEPTANCE strict TypeScript check at ff8fae3
+
+Command, as used by the Green logs (green-tsc-*.log):
+TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && npx tsc --noEmit --strict --target es2023 --module esnext --moduleResolution bundler --skipLibCheck --types node go-catalog.ts go-cost.ts"
+
+Result: TSC_EXIT=0

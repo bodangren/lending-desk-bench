@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "role": "measure-review-c-ux-api",
+  "track": "go_catalog_20261203",
+  "phase": "Phase 1: Normalize the public catalog",
+  "baseline_sha": "c83fac6",
+  "role_base_sha": "e4e2431",
+  "audited_head_sha": "e4e2431",
+  "contract_applicability": "applicable",
+  "status": "fail",
+  "summary": "RC-1 is fixed, RC-3 is fixed for the reported newline probe, and RC-4 is fixed. The exported API and the NormalizedGoCatalog shape did not change, and go-cost.ts has no diff in the fix round. The log line keeps one prefix and names the id. One new blocker: the fix round removed the guard at the old go-catalog.ts:163, so tsc --strict now fails at go-catalog.ts:177 where it passed at f89ce05. Two nonblocking items cover raw Unicode line separators in the log line and an undocumented id quoting rule.",
+  "blocking_findings": [
+    "RC-8 [Blocker] review-c: harness/go-catalog.ts:177 fails type checking. The fix round deleted the line 'if (!isRecord(input) || !isRecord(output)) throw new Error(\"missing base prices\");' (old line 163), and that line narrowed input and output. Probe: tsc --noEmit --strict on go-catalog.ts prints 'go-catalog.ts(177,36): error TS2345: Argument of type unknown is not assignable to parameter of type Record<string, unknown>'. The same command exited 0 at f89ce05, and provenance.ts, score.ts, doctor.ts, collect.ts, source-signals.ts, and execution-identity.ts all pass it now. Rationale: the defect sits in a line that the remediation changed. Runtime behavior is unchanged, because ratesFor throws for a non-object input or output. Vitest strips types, so no test and no gate sees the error. Restore a narrowing guard before modelOverrides(input, output), or narrow the values another way, and prove the fix with the tsc command."
+  ],
+  "nonblocking_findings": [
+    "RC-9 [Nit] review-c: harness/go-catalog.ts:25-28 logId keeps U+2028, U+2029, U+0085, and DEL raw in the log line, because JSON.stringify escapes only C0 controls. Probe: an id 'a<U+2028>go-catalog: rejecting model=victim reason=forged' printed a line that holds a raw U+2028. A reader that splits on U+2028, such as Python splitlines, sees a second line that starts with 'go-catalog: rejecting model=victim'. Newline, CR, and ESC are escaped. Rationale: this is the residual form of RC-3. The reason text also stays unescaped, but each reason is static or built with JSON.stringify. Escape these four characters in the id token, or send the item to tech-debt.md, because the log line is not a wrong delivered result.",
+    "RC-10 [Nit] review-c: spec.md:76 and :271 and test-strategy.md section 7 row 'Log lines' write 'model=<id>', but harness/go-catalog.ts:25-28 writes a JSON-quoted token for each id outside [A-Za-z0-9._-]. Probes: 'opencode-go/grok-4.7', 'kimi:free', and 'my model' printed model=\"opencode-go/grok-4.7\", model=\"kimi:free\", and model=\"my model\". All fixture ids print bare. Rationale: the format is stable and unambiguous, and a quoted token always starts with a double quote. The records do not say so, and a grep for model=<id> misses a quoted id. The plan owner should add one sentence to FR-1 and to the strategy row, as with RC-5 and RC-6.",
+    "RC-3 residual: see RC-9. RC-3 itself is closed for the reported newline probe."
+  ],
+  "evidence": [
+    "git rev-parse HEAD = e4e24310585ae90379268f9425eae360bcf003a7, equal to audited_head_sha e4e2431 and to role_base_sha. Fix round range f89ce05..e4e2431 changes harness/go-catalog.ts and tests/meta/go-catalog.test.ts outside measure/. go-cost.ts and provenance.ts have no diff in the range.",
+    "RC-1 fixed: the new test 'ARTIFACT: runner list' at the end of go-catalog.test.ts reads harness/provenance.ts and requires the string \"harness/go-catalog.ts\" between 'runner_sha256: hashPaths([' and the first '])'. harness/provenance.ts:122 holds the entry. An in-memory copy of the same check returns true now, false with the entry removed, and false with the entry moved into a later comment.",
+    "RC-3 fixed for the reported probe: an id with a newline and a forged 'go-catalog: rejecting model=victim reason=forged' text now prints one line, model=\"victim\\ngo-catalog: rejecting model=victim reason=forged\" reason=invalid base input price. CR and ESC print as \\r and \\u001b. rejected[].id keeps the raw id. The multipliers line uses the same logId. Residual raw U+2028, U+2029, U+0085, and DEL: RC-9.",
+    "RC-4 fixed: a probe with monthly_usage { go: null } kept grok-4.7 with monthly_usage_usd null and logged no rejection. monthly_usage: null gives null. { go: 12.5 } gives 12.5. A string monthly_usage and { go: \"x\" } reject with 'invalid monthly Usage' (the RA-5 fix). The test 'keeps a priced chat model whose monthly usage fields are null' covers the form.",
+    "Export check: go-catalog.ts exports GoRunModel, NormalizedGoCatalog, and parsePublicCatalog. The fix round adds only the private logId. NormalizedGoCatalog is still { models: Record<string, GoRunModel>; rejected: Array<{ id: string; reason: string }> }. go-cost.ts has no diff, so fetchPublicCatalog and fetchCatalogIds keep their signatures. The change is stricter rejection only: a non-object cache, a non-object monthly_usage, and the ids __proto__, constructor, and prototype. Each rejected row gets a clear reason ('invalid base cache', 'invalid monthly Usage', 'unsafe model id').",
+    "Log format check: both lines write with console.error only. The formats are 'go-catalog: rejecting model=<token> reason=<reason>' and 'go-catalog: ignoring cost.multipliers for model=<token>'. The token is the bare id for [A-Za-z0-9._-]+ and for <unknown>, and a JSON-quoted id for any other id. Each rejection prints exactly one line for the ids that I probed (newline, CR, ESC, slash, colon, space, numeric id). A grep for console.log and process.stdout in go-catalog.ts finds nothing.",
+    "Probe of ids toString and hasOwnProperty: both enter models as own properties and are not rejected. The consumer lookups at go-cost.ts:111 and :158 use truthiness on pricing.models[id], which is existing code and a Phase 2 matter. Not raised as a finding.",
+    "Scope guard: files changed outside measure/ in c83fac6..e4e2431 are harness/go-catalog.ts, harness/go-cost.ts, harness/provenance.ts, the fixture, and tests/meta/go-catalog.test.ts. FROZEN_PRICING=ok and PKG_SAME=ok.",
+    "Focused test: Test Files 1 passed (1), Tests 58 passed (58). The run wrote harness/results.json, which git status does not list. git status shows only the three untracked paths that existed at the start.",
+    "tsc --noEmit --strict on go-catalog.ts and go-cost.ts exits 2 with one error at go-catalog.ts(177,36), also without --strict. At f89ce05 the pass 1 run of the same command exited 0. harness has no tsconfig.json, no typecheck script, and no gate that runs tsc, so only this audit sees the error.",
+    "Dispositions from the brief: RC-5 (Phase 2 Green 2.2) and RC-6 (ONE_FETCHER globs) go to the plan owner. RC-2 and RC-7 go to tech-debt.md. This pass did not re-raise any of them. No CONTEST item reached this pass.",
+    "Round count: this is round 2 of the phase (re-review after the first remediation commit), so the late-finding stop rule does not apply yet. RC-8 is a defect in a line that the remediation changed, so it blocks under the re-review scope rule. RC-9 and RC-10 are new findings outside that scope and stay nonblocking.",
+    "Browser review: not applicable. The phase changes no page."
+  ],
+  "commands": [
+    "git rev-parse HEAD",
+    "git status --short",
+    "git log --oneline c83fac6..HEAD",
+    "git diff --stat f89ce05..e4e2431",
+    "git diff f89ce05..e4e2431 -- harness/go-catalog.ts harness/go-cost.ts harness/provenance.ts",
+    "git diff f89ce05..e4e2431 -- harness/tests/meta/go-catalog.test.ts measure/tracks/go_catalog_20261203/plan.md",
+    "git show f89ce05:harness/go-catalog.ts | sed -n 156,175p -> line 163 holds the removed guard",
+    "npx tsx -e <inline probe of parsePublicCatalog: ids with newline, CR, ESC, U+2028, U+2029, U+0085, DEL, slash, colon, space, numeric, __proto__, constructor, prototype, toString, hasOwnProperty; monthly_usage forms null, { go: null }, string, { go: \"x\" }, { go: 12.5 }> -> results in RC-3, RC-4, RC-9, RC-10",
+    "npx tsx -e <inline copy of the ARTIFACT: runner list check on provenance.ts, with the entry kept, removed, and moved to a comment> -> true, false, false",
+    "TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && mkdir -p /tmp/pg-green && BENCH_META=1 npx vitest run tests/meta/go-catalog.test.ts --maxWorkers=1\" -> Test Files 1 passed (1), Tests 58 passed (58)",
+    "npx tsc --noEmit --strict --target es2023 --module esnext --moduleResolution bundler --skipLibCheck --types node go-catalog.ts go-cost.ts -> exit 2, go-catalog.ts(177,36) TS2345",
+    "heavy-run of the same tsc command on provenance.ts, score.ts, doctor.ts, collect.ts, source-signals.ts, and execution-identity.ts -> no error; go-catalog.ts without --strict -> the same TS2345",
+    "git diff --name-only c83fac6..e4e2431 | grep -v '^measure/' -> the five scope files",
+    "git diff --quiet c83fac6 -- harness/go-pricing.json -> FROZEN_PRICING=ok",
+    "git diff --quiet c83fac6 -- harness/package.json -> PKG_SAME=ok",
+    "grep -n \"console.log\\|process.stdout\" harness/go-catalog.ts -> no match"
+  ],
+  "changed_files": [
+    "harness/go-catalog.ts",
+    "harness/tests/meta/go-catalog.test.ts"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "retry_implementation",
+  "confidence": "high",
+  "route": "claude-agent/sonnet#xhigh",
+  "ratings": [
+    {"axis": "correctness", "score": 4, "evidence": "Runtime results are right for RC-1, RC-3, and RC-4 (58 of 58 tests pass), but tsc --strict fails at harness/go-catalog.ts:177 after the guard removal (RC-8)."},
+    {"axis": "test_meaning", "score": 4, "evidence": "tests/meta/go-catalog.test.ts 'ARTIFACT: runner list' fails when the provenance.ts entry is removed (in-memory mutation returned false), but no test or gate sees a type error."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "git diff --name-only c83fac6..e4e2431 outside measure/ lists exactly the five files of the strategy scope guard; FROZEN_PRICING=ok and PKG_SAME=ok."},
+    {"axis": "evidence_quality", "score": 4, "evidence": "green-gate-default-1.2r1.log and the focused run (58 passed) back the claims, but no logged command covers type checking of go-catalog.ts."}
+  ]
+}

@@ -1,0 +1,14 @@
+Review B third pass of go_catalog_20261203 Phase 1 after fix round 2. Final.
+
+MEASURE_AGENT_RESULT
+role: measure-review-b-security
+status: complete
+track: go_catalog_20261203
+phase: Phase 1: Normalize the public catalog
+commits: none
+tests_run: TMPDIR=/tmp/pg-green heavy-run.sh -c "cd harness && set -o pipefail && mkdir -p /tmp/pg-green && BENCH_META=1 npx vitest run tests/meta/go-catalog.test.ts --maxWorkers=1" => Test Files 1 passed (1); Tests 58 passed (58).
+files_changed: measure/runs/go_catalog_20261203/review-b-b7e9755.json, measure/runs/go_catalog_20261203/review-b-b7e9755.log
+plan_updates: none
+known_failures: none
+handoff: Verdict PASS on audited HEAD b7e9755 (fix round range e4e2431..b7e9755). Fix round 2 adds no security regression. The product diff changes only `ratesFor` in harness/go-catalog.ts (13 insertions, 5 deletions). The change narrows the TypeScript return type. The stored rates and the `rejected` record are unchanged. Credential separation in harness/go-cost.ts is unchanged: that file has no diff since e4e2431, the only `authorization` header is at harness/go-cost.ts:257 inside `fetchCatalogIds`, and the public call at line 295 passes no init argument. Prototype-id rejection at harness/go-catalog.ts:175-177 is unchanged. Log escaping through `logId` at harness/go-catalog.ts:25-28 is unchanged. No test file changed. The focused test passes 58 of 58. RB-5 stays recorded at tech-debt.md line 558 and is not raised again. A2 and A6 are not applicable. No blocking finding and no new nonblocking finding. One scope observation for Review A: the fix round adds tech-debt.md, which the scope guard at test-strategy.md lines 237-239 does not name. No question for the user. This role makes no commit and changes no product file.
+END_MEASURE_AGENT_RESULT

@@ -1,10 +1,11 @@
 {
   "id": "go_catalog_20261203",
   "title": "Refresh the OpenCode Go catalog from the public models endpoint",
-  "description": "Use the public Go models endpoint as the price source, pin a dated catalog snapshot to each new run, preserve historical prices, and re-scope the shelved run cards.",
+  "description": "OpenCode Go catalog from the public endpoint: one fetcher, one dated snapshot per run, run gate by the public catalog and the served list (FR-5 amended 2026-12-11: unpriced served model stays a selector candidate and the run-start preflight rejects it), regrade of stored scores with unchanged published totals, NET_GUARD fixture. Phases 1 to 6 accepted; final acceptance 5e26ea0 with the daily-publication waiver. Notes in measure/tech-debt.md",
   "type": "Chore",
-  "status": "pending",
+  "status": "done",
   "created": "2026-12-03",
+  "completed": "2026-12-12",
   "author_model": "openai/gpt-6-luna",
   "lane": "light",
   "escalation": "fifth round: the round 5 adversarial pass found a loader and exporter parity gap in snapshot validity (the loader accepts a raw_body that cannot be encoded as UTF-8); the exporter and the loader must accept the same snapshots, so this round covers the parity table; PM decision 2026-12-07 08:30",

@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "role": "measure-review-c-ux-api",
+  "track": "go_catalog_20261203",
+  "phase": "Phase 1: Normalize the public catalog",
+  "baseline_sha": "c83fac6",
+  "role_base_sha": "c83fac6",
+  "audited_head_sha": "f89ce05",
+  "contract_applicability": "applicable",
+  "status": "fail",
+  "summary": "The exported API matches plan task 1.2 and spec FR-1 exactly: parsePublicCatalog, fetchPublicCatalog, and the unchanged fetchCatalogIds signature. NormalizedGoCatalog feeds the later phases without a Phase 1 change, and a probe priced a snapshot-shaped input through recostUsage. Log lines go to stderr, name the model id, and match FR-1 and FR-6 text. fetchedAt is UTC ISO. One blocker: the strategy row 'ARTIFACT: runner list' has no test (same finding as RA-1). Six nonblocking items cover vague reason text, log-line forging by a hostile id, a null monthly Usage rejection, a Phase 2 sequencing gap, a faulty strategy guard command, and two unclear error messages.",
+  "blocking_findings": [
+    "RC-1 [Blocker] review-c: No test pins harness/go-catalog.ts in the runner_sha256 list of harness/provenance.ts, which test-strategy.md section 7 requires as the case 'ARTIFACT: runner list'. A search of harness/tests and harness/schedule-tests finds runner_sha256 only as fixture input and one zeroed hash in provenance-validation.test.ts, and tests/meta/go-catalog.test.ts holds no ARTIFACT: title. Deleting harness/provenance.ts:122 fails no test. Rationale: this is the same finding as RA-1, so one Green fix closes both. The entry makes stored runs read stale after a parser change, and nothing guards it."
+  ],
+  "nonblocking_findings": [
+    "RC-2 [Nit] review-c: harness/go-catalog.ts:156-158 gives the one reason 'malformed model item' for four faults: a non-object row, a missing or unsupported type, a non-string id, and a missing cost.text. Probe: a chat row retyped to 'image' and a chat row with cost.text deleted both logged 'go-catalog: rejecting model=grok-4.7 reason=malformed model item'. Rationale: task 4.2 checkRunEligibility and the run log reuse rejected[].reason, so the reason must name the fault. Use 'unsupported model type \"<type>\"', 'missing cost.text', and 'missing string id'. The test at go-catalog.test.ts:442 only needs reason=.+, so it stays green.",
+    "RC-3 [Nit] review-c: harness/go-catalog.ts:165 and :172 put the endpoint id into the log line without escaping. Probe: an id that holds a newline and the text 'go-catalog: rejecting model=victim reason=forged' made one console.error call print a second whole line that names the model 'victim'. Rationale: the id comes from the endpoint, and the section 7 case 'Log lines' needs exactly one line per rejected model. Escape control characters and line separators in id and reason inside the log line only. Keep rejected[].id raw. Route to the adversarial pass if it is not fixed here.",
+    "RC-4 [Nit] review-c: harness/go-catalog.ts:122-128 rejects a priced model with 'invalid monthly Usage' when go.monthly_usage is the object { go: null }. Probe: grok-4.7 with monthly_usage { go: null } left the models map and entered rejected. Rationale: spec FR-2 says to map go.monthly_usage.go to monthly_usage_usd and to preserve null. The fixture holds only the form monthly_usage: null, so no test covers this form. Map go: null to null and add one test. RA-5 covers the other direction, a non-object container.",
+    "RC-5 [Nit] review-c: Plan task 2.2 and test-strategy.md section 8 row 'Valid load' need recostUsage(usage, id, loadRunSnapshot(dir)) to price from a snapshot. Spec FR-1 defines GoRunPricing and RecostInput, but no task before 4.4 defines them or changes recostUsage (harness/go-cost.ts:142-146 types its input as GoPricing). Probe: a { models: catalog.models, deepseek_rate } input prices the exact id 'grok-4.7' correctly (usd 4), but the id 'opencode-go/grok-4.7' throws TypeError because resolveGoModelId (go-cost.ts:109-120) reads pricing.aliases. Rationale: NormalizedGoCatalog.models fits GoRunPricing.models with no Phase 1 change. The owner of plan.md and the strategy should name, in task 2.2, who defines the two types and the aliases-free id resolution, or move the recost assertion to task 4.3.",
+    "RC-6 [Nit] review-c: The ONE_FETCHER guard in test-strategy.md section 3 cannot pass as written. The globs '!tests/**', '!schedule-tests/**', and '!tests-track/**' anchor to the repository root, so the command prints 14 hits under harness/tests and harness/tests-track, and 'Every hit sits in harness/go-cost.ts' fails. Verified fix: rg -n -g '*.ts' '\\bfetch\\(|fetchImpl\\(' harness --glob '!node_modules' --glob '!**/tests/**' --glob '!**/schedule-tests/**' --glob '!**/tests-track/**' prints only harness/go-cost.ts:257 and :295. Rationale: the closeout gates of sections 7 and 10.5 use this guard. Fix the command before closeout.",
+    "RC-7 [Nit] review-c: Two error paths are unclear for an operator. First, harness/go-catalog.ts:138-139 gives the one message 'Go catalog envelope is malformed' for three faults: not an object, object other than 'list', and data not an array. Second, harness/go-cost.ts:295 does not wrap a response.text() failure, so a stream error leaves fetchPublicCatalog with no 'Go catalog' prefix and no retry. Rationale: task 4.2 maps these errors to GO_RUN_PREFLIGHT_ERROR text. Name the fault in the envelope message and prefix the text() error."
+  ],
+  "evidence": [
+    "git rev-parse HEAD = f89ce056e5fc202302c70c727e78a92dc2b3806c, equal to audited_head_sha f89ce05. The brief did not supply role_base_sha, so this audit used phase_base_sha c83fac6 as its base.",
+    "Signature match: parsePublicCatalog(rawBody: string): NormalizedGoCatalog at harness/go-catalog.ts:131. fetchPublicCatalog(fetchImpl: typeof fetch = fetch, delaysSeconds: number[] = [5, 15]): Promise<{ rawBody: string; fetchedAt: string }> at harness/go-cost.ts:291-294. Both equal spec FR-1 and plan task 1.2 text.",
+    "fetchCatalogIds(token, fetchImpl = fetch, delaysSeconds = [5, 15]): Promise<string[]> at harness/go-cost.ts:251-255 keeps its signature, its bearer header, and response.json(). Its only callers are catalogDiff (go-cost.ts:301) and the tests. The retry helper fetchWithCatalogRetry keeps the old log lines and throws.",
+    "Public fetch: fetchImpl(url) with no init, so no authorization, no cookie, GET only. response.text() is the only decoder. fetchedAt = new Date().toISOString(), which always ends in Z. The tests at go-catalog.test.ts:508-575 cover these cases and pass.",
+    "Shape: NormalizedGoCatalog and GoRunModel are exported from harness/go-catalog.ts:3-12 with the exact FR-1 keys. GoRunModel is structurally what selectRates needs (rates, tiers). A probe passed { models: catalog.models, deepseek_rate: 'x' } to recostUsage: exact id 'grok-4.7' gave usd 4, and 'iceman-contributor-free' gave usd 0 with monthly_usage_usd null and monthly_pct null. No Phase 1 shape change is needed for tasks 2.2, 4.2, or 4.4. The only gap is RC-5.",
+    "Types still to define in later tasks: GoRunPricing, RecostInput, EligibilityResult, GoSnapshotError, and checkRunEligibility. Plan task 1.2 does not require them.",
+    "Log format: console.error only, no stdout write in harness/go-catalog.ts (rg for console.log and process.stdout finds none). Lines are 'go-catalog: rejecting model=<id> reason=<reason>' (go-catalog.ts:172) and 'go-catalog: ignoring cost.multipliers for model=<id>' (go-catalog.ts:165). Both equal FR-1 and FR-6 text and name the id. Probes confirmed 'id=<unknown>' for a row with no string id.",
+    "Whole-catalog errors are plain Error with the messages 'Go catalog is not valid JSON', 'Go catalog envelope is malformed', and 'Go catalog has repeated id <id>'. A parse of data: [] returns { models: {}, rejected: [] } and logs nothing, which matches strategy pinned reading 2.",
+    "Scope guard: files changed outside measure/ in c83fac6..f89ce05 are harness/go-catalog.ts, harness/go-cost.ts, harness/provenance.ts, the fixture, and tests/meta/go-catalog.test.ts. FROZEN_PRICING=ok and PKG_SAME=ok.",
+    "ONE_FETCHER: the verified command prints only harness/go-cost.ts:257 and :295. rg finds no fetch in harness/go-catalog.ts. The command as written in the strategy fails (RC-6).",
+    "tsc --noEmit --strict on harness/go-catalog.ts and harness/go-cost.ts exited 0.",
+    "Focused test rerun: Test Files 1 passed (1), Tests 48 passed (48). Gate logs green-gate-default-1.2.log and green-gate-change-1.2.log each hold 'Test Files  50 passed (50)', 'Tests  632 passed (632)', and zero FAIL lines. Neither gate log lists schedule-tests/catalog-fetch-retry.test.ts, which matches RA-7.",
+    "Section 7 case coverage: every case of the section 7 table has a test in go-catalog.test.ts except 'ARTIFACT: runner list' (RC-1).",
+    "Overlap with Review A: RC-1 equals RA-1. RA-5 covers a non-object cache or monthly_usage container that maps to zero or null without a rejection. RC-4 covers the different form { go: null }. No other RC item repeats an RA item.",
+    "Browser review: not applicable. The phase changes no page."
+  ],
+  "commands": [
+    "git rev-parse HEAD",
+    "git log --oneline c83fac6..HEAD",
+    "git diff --stat c83fac6..f89ce05",
+    "git diff c83fac6..f89ce05 -- harness/go-cost.ts harness/provenance.ts",
+    "TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && mkdir -p /tmp/pg-green && BENCH_META=1 npx vitest run tests/meta/go-catalog.test.ts --maxWorkers=1\" -> Test Files 1 passed (1), Tests 48 passed (48)",
+    "npx tsc --noEmit --strict --target es2023 --module esnext --moduleResolution bundler --skipLibCheck --types node go-catalog.ts go-cost.ts -> exit 0",
+    "tsx probes of parsePublicCatalog on edited copies of the fixture in memory (unknown type, monthly_usage string, monthly_usage { go: null }, cache string, cache null, id with newline, missing cost.text, empty data) -> results in RC-2, RC-3, RC-4",
+    "tsx probe of recostUsage with { pricing: { models: catalog.models, deepseek_rate }, sha256 } -> exact id priced, provider/id TypeError (RC-5)",
+    "git diff --quiet c83fac6 -- harness/go-pricing.json -> FROZEN_PRICING=ok",
+    "git diff --quiet c83fac6 -- harness/package.json -> PKG_SAME=ok",
+    "rg -n -g '*.ts' '\\bfetch\\(|fetchImpl\\(' harness --glob '!node_modules' --glob '!**/tests/**' --glob '!**/schedule-tests/**' --glob '!**/tests-track/**' -> go-cost.ts:257 and :295 only",
+    "rg -n 'runner_sha256|currentHashes' harness/tests harness/schedule-tests -g '*.ts' -> no membership assertion for go-catalog.ts"
+  ],
+  "changed_files": [
+    "harness/go-catalog.ts",
+    "harness/go-cost.ts",
+    "harness/provenance.ts",
+    "harness/tests/meta/fixtures/go-catalog/endpoint-2026-12-04.json",
+    "harness/tests/meta/go-catalog.test.ts"
+  ],
+  "test_strategy_violations": [
+    "RC-1: test-strategy.md section 7 row 'ARTIFACT: runner list' has no test (same as RA-1)."
+  ],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "retry_implementation",
+  "confidence": "high",
+  "route": "claude-agent/sonnet#xhigh",
+  "ratings": [
+    {"axis": "correctness", "score": 4, "evidence": "harness/go-cost.ts:291-297 and harness/go-catalog.ts:131 match the FR-1 signatures, but a { go: null } monthly Usage rejects a priced model (go-catalog.ts:122-128, RC-4)."},
+    {"axis": "test_meaning", "score": 3, "evidence": "48 tests pass with literal oracles, but the strategy row 'ARTIFACT: runner list' has no test (RC-1) and nothing covers log-line forging (RC-3)."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "git diff --name-only c83fac6..f89ce05 outside measure/ lists exactly the five files of the section 7 scope guard; FROZEN_PRICING=ok and PKG_SAME=ok."},
+    {"axis": "evidence_quality", "score": 4, "evidence": "green-gate-default-1.2.log:280-281 holds 'Test Files  50 passed (50)' and 'Tests  632 passed (632)', but no saved log covers schedule-tests/catalog-fetch-retry.test.ts (RA-7)."}
+  ]
+}

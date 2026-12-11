@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "role": "measure-review-a-correctness",
+  "track": "go_catalog_20261203",
+  "phase": "Phase 3: Edit shelved card scope",
+  "baseline_sha": "a20e0a6",
+  "phase_base_sha": "a20e0a6",
+  "role_base_sha": "1df133b",
+  "audited_head_sha": "1df133b",
+  "status": "pass",
+  "summary": "The four card and registry edits match task 3.2 and FR-7. The one-time check passes. No blocking finding remains.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "RA-P3-1 [Nit] review-a: measure/tracks/runs_tests_track_20261127/metadata.json:7 retains estimated_tasks=4, but plan.md:7-14 contains three tasks. No executable gate reads this field in the searched scripts. Correct the task estimate in a separate record update.",
+    "RA-P3-2 [Nit] review-a: measure/tracks/go_catalog_20261203/test-strategy.md:325-335 specifies an unfiltered scope diff with five paths. The actual phase diff also includes six required evidence files. The five card and plan paths match exactly when the diff excludes measure/runs/. Clarify the scope command to account for evidence files."
+  ],
+  "evidence": [
+    "HEAD equals 1df133bcb05e2ce58f12eb9b158cc565139b49ca before and after verification. The role base is the observed start HEAD. Phase base a20e0a6ed8279152718b46a5c847b062a0bfbe75 is an ancestor.",
+    "The diff a20e0a6..1df133b has 11 paths: four card and registry files, the active plan, and six evidence files. Commit 3494992 contains exactly the four planned card and registry files. Both diff whitespace checks pass.",
+    "The Tests card plan at lines 7, 10, and 13 lists tasks 1.1 glm-5.3-flash arm A, 1.2 mimo-v2.6-flash arm A, and 1.3 qwen3.8-flash arm B. The completion conditions are unchanged. The old tasks were all open and held no SHAs or task dependencies. A committed reference search found no other task-id dependencies on this card.",
+    "The Tests card metadata at line 3 and registry at lines 15 and 31 have the same prescribed title. The other two shelved card titles still match their metadata. Registry status, dates, and links are unchanged.",
+    "The exact added sentences at runs_go_new_models_20261127/plan.md:23,27 match active plan task 3.2, including snapshot path and punctuation. The two task IDs and names stay in scope. Spec-review-1da2131.json:15 identifies the sentence mismatch in F31; line 40 confirms the replacement wording from the plan.",
+    "The preservation diff for runs_current_4models_20261127/plan.md, harness/go-pricing.json, and docs/assets/data/benchmark.json exits 0. The Claude route blocker and both free-model rows and policy fields therefore stay unchanged.",
+    "The one-time script at card-scope-check.py:3-25 implements each assertion of plan task 3.1. Its bytes are unchanged from Red commit 7a337f9. The Red traceback at line 11 records an AssertionError on the old Tests card. The per-assertion probe in red-a20e0a6.log records stale card text, not a field-shape fault.",
+    "The independent run of python3 -I measure/runs/go_catalog_20261203/card-scope-check.py exits 0 and prints the exact PASS line. The broader manual diff also proves the complete task-to-model mapping and unchanged route blocker, which the script alone checks only by substring.",
+    "A4: The strategy's exact-line grep returns 0 on the saved Green log, 1 on the empty fixture /dev/null, and 2 on a nonexistent log path. The script reads each card with Path.read_text and has no missing-file fallback. A separate in-memory fixture command was denied by the shell permission; no files changed.",
+    "A3: The new script has no digit-only count assertion. A5 and A6: the actual check output matches the task 3.2 result. The diff adds no status, count, membership, or caveat text to the cards or registry. A7: the whole added lines were compared. A9: no permanent gate test changed. A14: the registry notes remain applicable to the open shelved cards.",
+    "Plan tasks 3.1 and 3.2 name ancestor commits 7a337f9 and 3494992. The cited Red and Green logs exist and support the stated results. Section 9 of the strategy exempts this text-only phase from the full harness gates.",
+    "RA-P3-1: the metadata has an empty dependencies array and actual_tasks=null. Searches of repository code and installed Measure gate scripts found no executable consumer of estimated_tasks. The Measure status reference uses the field for estimates, not a gate.",
+    "RA-P3-2: the literal unfiltered name-only diff has 11 paths. The filtered card and plan diff has the exact five paths in the strategy. Each of the other six paths is a required or cited phase artifact, not an unrelated product change.",
+    "Build-graph checkpoint: no changed TypeScript symbols or executable product callers. The audit does not need a structural graph refresh."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git rev-parse a20e0a6 1df133b; git merge-base --is-ancestor a20e0a6 1df133b (0)",
+    "git log --oneline a20e0a6..1df133b; git diff --stat a20e0a6..1df133b; git diff a20e0a6..1df133b -- measure/tracks measure/tracks.md; git diff --name-status a20e0a6..1df133b; git show --stat 3494992",
+    "git diff --check a20e0a6..1df133b (0); git diff --check 3494992^..3494992 (0)",
+    "git diff --exit-code a20e0a6..1df133b -- measure/tracks/runs_current_4models_20261127/plan.md harness/go-pricing.json docs/assets/data/benchmark.json (0)",
+    "git diff --exit-code 7a337f9..1df133b -- measure/runs/go_catalog_20261203/card-scope-check.py (0); git show 7a337f9:measure/runs/go_catalog_20261203/card-scope-check.py",
+    "python3 -I measure/runs/go_catalog_20261203/card-scope-check.py (0, exact PASS line)",
+    "grep -qx 'PASS: shelved-card scope and preserved routes and board rows' measure/runs/go_catalog_20261203/card-scope-check.log (0); same pattern on /dev/null (1) and nonexistent-card-scope-check.log (2)",
+    "git grep -n 'runs_tests_track_20261127'; git grep -n 'estimated_tasks' -- ':!measure'; rg -n 'estimated_tasks|actual_tasks' /home/daniebo/.agents/skills/measure-orchestrator /home/daniebo/.agents/skills/measure --glob '*.py' --glob '*.sh' (no match)",
+    "git diff --name-only a20e0a6..1df133b; git diff --name-only a20e0a6..1df133b -- measure/tracks measure/tracks.md; git status --short"
+  ],
+  "changed_files": [
+    "measure/runs/go_catalog_20261203/card-scope-check-red.log",
+    "measure/runs/go_catalog_20261203/card-scope-check.log",
+    "measure/runs/go_catalog_20261203/card-scope-check.py",
+    "measure/runs/go_catalog_20261203/green-7d94145.log",
+    "measure/runs/go_catalog_20261203/green-diff-3.2.log",
+    "measure/runs/go_catalog_20261203/red-a20e0a6.log",
+    "measure/tracks.md",
+    "measure/tracks/go_catalog_20261203/plan.md",
+    "measure/tracks/runs_go_new_models_20261127/plan.md",
+    "measure/tracks/runs_tests_track_20261127/metadata.json",
+    "measure/tracks/runs_tests_track_20261127/plan.md"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high (guard-approved; Green family claude, Red family glm)",
+  "ratings": [
+    {"axis": "correctness", "score": 5, "evidence": "The exact added lines in commit 3494992 match the task 3.2 card edits and preserve the route and board files."},
+    {"axis": "test_meaning", "score": 4, "evidence": "card-scope-check-red.log records a real failed assertion, and the independent Green run passes, but the script relies on the manual diff for exact scope."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "The phase diff contains only the four assigned card and registry files, the phase plan, and six evidence files."},
+    {"axis": "evidence_quality", "score": 4, "evidence": "The independent check and diff support the recorded outcome, but test-strategy.md:325-335 omits the evidence paths from its scope command."}
+  ]
+}

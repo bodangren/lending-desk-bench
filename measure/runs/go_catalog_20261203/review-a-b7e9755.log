@@ -1,0 +1,15 @@
+Review A (correctness and architecture) third pass of go_catalog_20261203 Phase 1, range c83fac6..b7e9755 (fix round 2 e4e2431..b7e9755).
+Result JSON: measure/runs/go_catalog_20261203/review-a-b7e9755.json (status pass, retry_recommendation none).
+
+MEASURE_AGENT_RESULT
+role: measure-review-a-correctness
+status: complete
+track: go_catalog_20261203
+phase: Phase 1: Normalize the public catalog
+commits: none
+tests_run: heavy-run.sh npx tsc --noEmit --strict --target es2023 --module esnext --moduleResolution bundler --skipLibCheck --types node go-catalog.ts go-cost.ts -> TSC_EXIT=0; heavy-run.sh BENCH_META=1 npx vitest run tests/meta/go-catalog.test.ts --maxWorkers=1 -> Test Files 1 passed (1), Tests 58 passed (58)
+files_changed: measure/runs/go_catalog_20261203/review-a-b7e9755.json, measure/runs/go_catalog_20261203/review-a-b7e9755.log
+plan_updates: none
+known_failures: none
+handoff: RA-8 is fixed. Strict tsc exits 0. a442b81 changes types only: ratesFor returns the narrowed input and output, which are the same references that the old code passed to modelOverrides. The fix round 2 lines have no new Blocker. The tech-debt.md entry cites RA-9 to RA-12, RB-5, RC-9, RC-2, and RC-7 with the review JSON sources. The gate logs show 642 of 642 passed and GATE_EXIT=0. No repository file was edited.
+END_MEASURE_AGENT_RESULT

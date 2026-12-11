@@ -1,0 +1,15 @@
+Review A (correctness and architecture) of go_catalog_20261203 Phase 1, range c83fac6..f89ce05.
+Result JSON: measure/runs/go_catalog_20261203/review-a-f89ce05.json (status fail, retry_implementation).
+
+MEASURE_AGENT_RESULT
+role: measure-review-a-correctness
+status: complete
+track: go_catalog_20261203
+phase: Phase 1: Normalize the public catalog
+commits: none
+tests_run: heavy-run.sh BENCH_META=1 npx vitest run tests/meta/go-catalog.test.ts --maxWorkers=1 -> Test Files 1 passed (1), Tests 48 passed (48); FROZEN_PRICING=ok; PKG_SAME=ok; ONE_FETCHER product hits only in harness/go-cost.ts
+files_changed: measure/runs/go_catalog_20261203/review-a-f89ce05.json, measure/runs/go_catalog_20261203/review-a-f89ce05.log
+plan_updates: none
+known_failures: RA-1 Blocker: the test-strategy section 7 row 'ARTIFACT: runner list' has no test; removing harness/go-catalog.ts from runner_sha256 in harness/provenance.ts fails no test
+handoff: Route RA-1 to Green: add an ARTIFACT:-prefixed test that asserts the runner_sha256 list holds harness/go-catalog.ts. Nonblocking RA-2 to RA-7 are Nits (vacuous token check, header check only on one case, loose attempt-line regex, silent zero for a non-object cache field, dead check at go-catalog.ts:163, regression claim without a saved log). Parser, fetcher, and fetchCatalogIds behavior are correct. No mutant probe edited a repository file.
+END_MEASURE_AGENT_RESULT

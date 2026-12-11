@@ -1,0 +1,12 @@
+MEASURE_AGENT_RESULT
+role: measure-review-c-ux-api
+status: complete
+track: go_catalog_20261203
+phase: Phase 2: Store and resolve run snapshots
+commits: none
+tests_run: heavy-run focused go-catalog-snapshot.test.ts: 1 file, 31 tests passed; frozen file guard and diff check exit 0
+files_changed: measure/runs/go_catalog_20261203/review-c-4c9befd.json; measure/runs/go_catalog_20261203/review-c-4c9befd.log
+plan_updates: none
+known_failures: RC-7: the added lstatSync failure path can reject with a native error instead of GoSnapshotError.
+handoff: RC-6 is fixed. The signatures, envelope keys, and tested null versus throw cases remain compatible. Escalate RC-7 under the round limit before any further remediation.
+END_MEASURE_AGENT_RESULT

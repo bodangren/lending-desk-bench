@@ -1,0 +1,12 @@
+MEASURE_AGENT_RESULT
+role: spec-review
+status: complete
+track: go_catalog_20261203
+phase: track setup
+commits: none
+tests_run: none (report-only role; no test and no model run)
+files_changed: measure/runs/go_catalog_20261203/spec-review-6000294.json, measure/runs/go_catalog_20261203/spec-review-6000294.log
+plan_updates: none
+known_failures: Round 2 fails review with Blockers F17 to F20 in spec-review-6000294.json (retry_recommendation: escalate_human). All 16 round 1 findings are fixed in text and the F4, F5, F6, F8, and F10 decisions are stated consistently. Major findings F21 to F27 and Nits F28 and F29 are nonblocking.
+handoff: No question for the user. This is the last review round, so send F17 to F20 to the user as accepted risks or for a decision. F17: grade.sh truncates score.json before score.ts reads it, and regrade-run.sh moves the prior artifacts away, so the Phase 5 regrade of legacy runs cannot find the prior go block. F18: a first grade with no snapshot and no prior score (canary, reference, Ark, fixtures) has no defined result. F19: no task calls writeRunSnapshot or checkRunEligibility from run.sh, batch.sh, or cron-daily.sh. F20: removing rates from go-pricing.json breaks tests/meta/go-cost.test.ts and the daily-pick freePrice check. The scratch file /tmp/go-models-review.json (public endpoint body) is outside the repository; the shell denied its removal, so remove it.
+END_MEASURE_AGENT_RESULT

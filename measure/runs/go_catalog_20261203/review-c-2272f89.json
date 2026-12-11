@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "role": "measure-review-c-ux-api",
+  "track": "go_catalog_20261203",
+  "phase": "Phase 2: Store and resolve run snapshots",
+  "baseline_sha": "4c9befd",
+  "phase_base_sha": "3290024",
+  "role_base_sha": "4c9befd",
+  "audited_head_sha": "2272f89",
+  "contract_applicability": "applicable",
+  "status": "pass",
+  "summary": "RC-7 is fixed. All 33 focused tests pass. Candidate listing and inspection failures use GoSnapshotError in both functions. The function signatures and envelope keys are unchanged. The error constructor adds an optional cause without breaking existing calls.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "RC-8 [Nit] review-c: The tests at harness/tests/meta/go-catalog-snapshot.test.ts:589-651 cover lstat permission failures but not readdir permission failures. Add explicit tests for both functions at the next related edit. Rationale: the listing error conversion at harness/go-catalog.ts:264-268,289-294 is correct by inspection, but the new tests do not exercise those branches with EACCES. Record in tech-debt.md under the late-finding rule."
+  ],
+  "evidence": [
+    "HEAD resolved to 2272f89f29e37b67a2c003e6aa8f43c0d1d6d9fd before and after the focused run. Both base commits resolve. Green commit 9e865e2 is in the fix range.",
+    "Applicability: test-strategy.md:262-267 requires UX/API review of the envelope keys, GoSnapshotError, and the loader result. The phase diff changes harness/go-catalog.ts, harness/go-cost.ts, and two snapshot test files. No page or HTTP route changes.",
+    "RC-7 fixed: harness/go-catalog.ts:238-252 catches lstatSync errors and preserves the original error as the cause. Both the writer and loader use this helper at lines 269 and 300.",
+    "The writer converts all candidate listing failures at harness/go-catalog.ts:264-268. The loader converts all listing failures except ENOENT at lines 289-294. ENOENT remains the absence result.",
+    "The writer rejects an invalid timestamp at harness/go-catalog.ts:260 and nonregular candidates at line 252. It completes inspection before writing or removing files at lines 269-275.",
+    "The loader rejects duplicate candidates, malformed names, nonregular files, unreadable JSON, wrong keys or URL, invalid timestamps, wrong dates, wrong body types, mismatched hashes, and invalid catalog envelopes with GoSnapshotError at harness/go-catalog.ts:295-323.",
+    "The writer has native errors for directory creation, writing, removal, or rename at harness/go-catalog.ts:262,272-278. These unchanged operations are storage failures, not invalid-snapshot validation or inspection. Test-strategy.md:278 requires a throw and no new snapshot for a run directory below a regular file.",
+    "red-4c9befd.log:7 records both permission tests failing with native EACCES before Green. The focused run passed all 33 tests, including both permission tests, as user 1001.",
+    "The writeRunSnapshot and loadRunSnapshot signatures at harness/go-catalog.ts:259,285-287 match the previous HEAD. The constructor at lines 199-204 adds an optional cause parameter. The existing one-argument constructor calls remain valid.",
+    "The envelope at harness/go-catalog.ts:261 retains exactly url, fetched_at, sha256, and raw_body. The loader result at line 324 retains source, pricing, and sha256. The focused test at harness/tests/meta/go-catalog-snapshot.test.ts:129 checks the exact envelope keys.",
+    "The fix range leaves harness/go-cost.ts unchanged. The focused recost test at harness/tests/meta/go-catalog-snapshot.test.ts:207 passes for both model id forms. Phase 4 owns the score and CLI wiring.",
+    "Green logs green-gate-default-2.2r3.log and green-gate-change-2.2r3.log each record 998 passing tests and GATE_EXIT=0. green-tsc-2.2r3.log:1 records TSC=0. This audit did not repeat those gates.",
+    "The diff check and frozen file checks passed. Git status showed the same three unrelated untracked paths before and after the focused test.",
+    "RC-8 is a test gap only. It does not change a delivered result. The late-finding rule sends it to tech-debt.md."
+  ],
+  "commands": [
+    "git rev-parse HEAD 3290024 4c9befd 2272f89; git status --short",
+    "git diff --name-status 3290024..2272f89; git diff --name-status 4c9befd..2272f89; git log --oneline 4c9befd..2272f89",
+    "git diff 4c9befd..2272f89 -- harness/go-catalog.ts harness/tests/meta/go-catalog-snapshot.test.ts",
+    "id -u -> 1001",
+    "TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && mkdir -p /tmp/pg-green && BENCH_META=1 npx vitest run tests/meta/go-catalog-snapshot.test.ts --maxWorkers=1\" -> 1 file, 33 tests passed",
+    "git diff --check 4c9befd..2272f89 -- harness/go-catalog.ts harness/tests/meta/go-catalog-snapshot.test.ts -> exit 0",
+    "git diff --quiet 3290024..2272f89 -- harness/go-pricing.json harness/package.json; git diff --quiet 4c9befd..2272f89 -- harness/go-cost.ts -> both exit 0",
+    "git rev-parse HEAD; git status --short"
+  ],
+  "changed_files": [],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis": "correctness", "score": 5, "evidence": "All 33 focused tests pass, and harness/go-catalog.ts:238-252,264-269,289-300 converts candidate inspection and listing errors."},
+    {"axis": "test_meaning", "score": 4, "evidence": "red-4c9befd.log:7 records two failing-first permission tests, but the new tests do not exercise listing permission failures."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "The exact fix diff changes only the snapshot module, its tests, and the phase records."},
+    {"axis": "evidence_quality", "score": 5, "evidence": "The focused test, exact diff, and Red log establish the error contract, and the recorded Green gates both pass."}
+  ]
+}

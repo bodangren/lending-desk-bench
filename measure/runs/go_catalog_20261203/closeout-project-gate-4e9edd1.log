@@ -1,0 +1,35 @@
+# Measure closeout project gate — go_catalog_20261203
+
+Date: 2026-12-12
+Role: measure-closeout
+Route: minimax-cn-coding-plan/MiniMax-M3.1-Flash
+Pre-closeout HEAD: 4e9edd1a9942784516f6222a05289c2e5429cf06
+Scope: the single heavy-run test that reads the measure paths, run after the
+archive move.
+
+## Command
+
+TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && BENCH_META=1 npx vitest run tests/meta/go-catalog-selector-priced.test.ts tests/meta/go-catalog-net-guard.test.ts tests/meta/score-go-manifest.test.ts --maxWorkers=1"
+
+## Summary lines
+
+ RUN  v5.1.2 /home/daniebo/Desktop/lending-desk-bench/harness
+
+ Test Files  3 passed (3)
+      Tests  20 passed (20)
+   Start at  01:32:02
+   Duration  24.13s (tests 100%)
+
+GATE_EXIT=0
+
+## Result
+
+The three files pass with 20 tests and exit 0 after the archive move. No test
+reads the archived track path, so the move changed no test result.
+
+## Full-suite evidence
+
+The final acceptance reran both configured gates at the audited tree 5e26ea0.
+Each gate exits 0 with 71 files and 1615 tests. The logs are
+measure/runs/go_catalog_20261203/final-accept-gate-logic-5e26ea0.log and
+measure/runs/go_catalog_20261203/final-accept-gate-change-5e26ea0.log.

@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "role": "phase-acceptance",
+  "track": "go_catalog_20261203",
+  "phase": "Phase 3: Edit shelved card scope",
+  "baseline_sha": "1df133bcb05e2ce58f12eb9b158cc565139b49ca",
+  "phase_base_sha": "a20e0a6ed8279152718b46a5c847b062a0bfbe75",
+  "role_base_sha": "1df133bcb05e2ce58f12eb9b158cc565139b49ca",
+  "audited_head_sha": "1df133bcb05e2ce58f12eb9b158cc565139b49ca",
+  "status": "pass",
+  "summary": "Phase 3 passes at 1df133b. Both tasks have commit and check evidence. The card edits meet FR-7 and task 3.2. The phase changes no product or permanent test file.",
+  "blocking_findings": [],
+  "nonblocking_findings": [],
+  "evidence": [
+    "HEAD and origin/main equal 1df133bcb05e2ce58f12eb9b158cc565139b49ca at role start and after the checks. The observed role start HEAD is the role base.",
+    "Review A passes on the exact audited HEAD in review-a-1df133b.json:2-12. No test-only commit exception is necessary.",
+    "Test-strategy.md:303-347 exempts this text-only phase from security, UX/API, adversarial, browser and full harness gates. The exact diff has no change outside measure/.",
+    "Plan.md:148 and :194 have trailing SHAs 7a337f9 and 3494992. Both commits are ancestors of HEAD and contain the tasks' stated changes. The evidence commits f5a17a6 and 1df133b record the results.",
+    "Card-scope-check-red.log records AssertionError at line 11. Red-a20e0a6.log records exit 1 and the separate assertion results. The committed plan at 7a337f9 contains the old kimi-k2.7-code task, which makes line 11 fail.",
+    "The check script is unchanged from 7a337f9 to 1df133b. The independent python3 -I run prints the prescribed PASS line and exits 0. The saved log passes the exact-line check; an empty log fails.",
+    "Commit 3494992 removes the old Tests task 1.2 and renumbers 1.3 and 1.4 correctly. The model and arm assignments for the remaining tasks are unchanged. The metadata title and both registry titles match task 3.2.",
+    "The added lines of runs_go_new_models_20261127/plan.md match both whole replacement sentences of task 3.2. The tasks and their quota conditions are unchanged. The old priced-model error assertions are gone.",
+    "Spec-review-c1ac8b0.json:24-25 records the original scope evidence. Spec-review-1da2131.json:15,38,40 records F31 and the prescribed wording. The implementation and the check agree with that wording.",
+    "The current specification assigns the card edits to FR-7 at spec.md:291-310 and the acceptance criterion at line 340. FR-5 supplies the run eligibility rule that the replacement text references; Phase 4 owns its implementation.",
+    "The exact diff leaves runs_current_4models_20261127/plan.md, harness/go-pricing.json and docs/assets/data/benchmark.json unchanged. The Claude route blocker and both free-model board rows and policy fields remain intact.",
+    "Commit 3494992 changes only the four assigned card and registry paths. The complete phase diff also contains the active plan and six cited evidence files. The diff has no whitespace errors.",
+    "A5: the actual check exit and line match the current-phase plan claim. The phase adds no pinned counts or status text.",
+    "A6: the registry diff changes only the two Tests card titles. It adds no resolution claims, status changes or adversarial-test references.",
+    "A3, A4 and A7 have no changed framework contract or filter surface. The local check uses no digit-only assertion; its two completed tasks and failing-first evidence prevent a vacuous acceptance. Whole-line review covers the card edits.",
+    "A9: the check is a one-time script under measure/runs and no permanent gate test changes. No product callers, executable harness files, package exclusions or published data change.",
+    "The orchestrator assigned RA-P3-1 and RA-P3-2 to the plan owner for tech-debt.md. The stale estimate and unfiltered scope command are confirmed. Neither changes the delivered card scope.",
+    "The daily timer reports inactive. This audit starts no model, regrade, recost, export or timer."
+  ],
+  "commands": [
+    "git rev-parse HEAD origin/main; git rev-parse a20e0a6 1df133b; git status --short (HEAD and origin/main match; only pre-existing untracked paths)",
+    "git diff --stat a20e0a6..1df133b; git log --format='%h %s' --name-status a20e0a6..1df133b; git diff a20e0a6..1df133b -- measure/tracks measure/tracks.md",
+    "git diff --check a20e0a6..1df133b (0); git show --stat 7a337f9; git show --stat 3494992; git merge-base --is-ancestor for phase base and task SHAs (0)",
+    "git diff --exit-code 7a337f9..1df133b -- measure/runs/go_catalog_20261203/card-scope-check.py (0); git show 7a337f9:measure/tracks/runs_tests_track_20261127/plan.md",
+    "python3 -I measure/runs/go_catalog_20261203/card-scope-check.py (CARD_EXIT=0, exact PASS line)",
+    "grep -qx 'PASS: shelved-card scope and preserved routes and board rows' measure/runs/go_catalog_20261203/card-scope-check.log (0); same pattern on /dev/null (1)",
+    "git diff --name-only a20e0a6..1df133b -- measure/tracks measure/tracks.md (exact five card and plan paths)",
+    "git diff --exit-code a20e0a6..1df133b -- ':!measure' (0); git diff --exit-code a20e0a6..1df133b -- measure/tracks/runs_current_4models_20261127/plan.md harness/go-pricing.json docs/assets/data/benchmark.json (0)",
+    "git diff --quiet a20e0a6..1df133b -- harness/package.json (0); git status --short --untracked-files=no (empty)",
+    "systemctl --user is-active lending-desk-daily.timer (inactive, exit 3); git rev-parse HEAD origin/main (unchanged)"
+  ],
+  "changed_files": [
+    "measure/runs/go_catalog_20261203/phase-acceptance-1df133b.json",
+    "measure/runs/go_catalog_20261203/phase-acceptance-1df133b.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high (guard-approved; acceptance family differs from Green claude and Red glm; shares a family with Review A, allowed).",
+  "ratings": [
+    {"axis": "correctness", "score": 5, "evidence": "Commit 3494992 satisfies each card edit in plan task 3.2 and preserves the route, board and policy files."},
+    {"axis": "test_meaning", "score": 4, "evidence": "The same script fails at Red line 11 and passes at HEAD, but the exact mapping and route preservation also require the manual diff."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "The exact phase diff contains only assigned card files, the active plan and evidence."},
+    {"axis": "evidence_quality", "score": 4, "evidence": "The independent run and exact diff support the plan results, but the strategy scope command omits the evidence paths."}
+  ],
+  "reviewer_ratings": [
+    {"reviewer_role": "review-a", "reviewer_route": "openai/gpt-6.2-sol#high (guard-approved; Green family claude, Red family glm)", "agreed": true, "score": 5, "evidence": "The independently verified card check, exact diff, metadata estimate and scope command support the review's passing verdict and two nonblocking findings."}
+  ]
+}

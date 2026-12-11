@@ -1,0 +1,12 @@
+MEASURE_AGENT_RESULT
+role: phase-acceptance
+status: complete
+track: go_catalog_20261203
+phase: Phase 3: Edit shelved card scope
+commits: none
+tests_run: python3 -I measure/runs/go_catalog_20261203/card-scope-check.py PASS (exit 0); exact-line log check PASS; empty-log check rejects; ancestry, exact diff, preservation and whitespace checks PASS; full harness gates not applicable
+files_changed: phase-acceptance-1df133b.json, phase-acceptance-1df133b.log
+plan_updates: none
+known_failures: none blocking; RA-P3-1 and RA-P3-2 go to the plan owner for technical debt
+handoff: Accept Phase 3 at 1df133b. Phase base a20e0a6; role base and audited HEAD 1df133b. Review A applies at the same HEAD. The daily timer remains inactive. Continue to Phase 4.
+END_MEASURE_AGENT_RESULT
