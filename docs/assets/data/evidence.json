@@ -1,8 +1,8 @@
 {
   "schema": "bench-evidence/1",
-  "revision": 13,
-  "published_at": "2026-12-11T10:52:54Z",
-  "bench_commit": "5f5138c2ca5c1e6648c5f2c819ba632975936f93",
+  "revision": 14,
+  "published_at": "2026-12-11T11:00:20Z",
+  "bench_commit": "b161570297fe57a26e042b5a7e68032ebe673342",
   "suites": [
     {
       "id": "build",
@@ -2653,6 +2653,68 @@
     },
     {
       "model": {
+        "key": "qwen3.8-flash",
+        "canonical_id": null,
+        "family": null
+      },
+      "effort": "high",
+      "role_type": "tests",
+      "area": "real_work",
+      "suite": null,
+      "evidence_date": "2026-12-11",
+      "routes": [
+        "bailian-token-plan/qwen3.8-flash#high"
+      ],
+      "counted": false,
+      "not_counted_reason": "tasks 0 below MIN_COUNT 5",
+      "window": {
+        "from": "2026-12-11",
+        "to": "2026-12-11"
+      },
+      "tasks": 0,
+      "known": null,
+      "accepted": 0,
+      "first_round_accepted": null,
+      "rework_rounds": null,
+      "gate_runs": 1,
+      "escapes": 0,
+      "provider_errors": 0,
+      "tokens": null,
+      "tokens_note": "real-work source has no four-class producer-round split"
+    },
+    {
+      "model": {
+        "key": "qwen3.8-max",
+        "canonical_id": null,
+        "family": null
+      },
+      "effort": "high",
+      "role_type": "tests",
+      "area": "real_work",
+      "suite": null,
+      "evidence_date": "2026-12-11",
+      "routes": [
+        "bailian-token-plan/qwen3.8-max#high"
+      ],
+      "counted": false,
+      "not_counted_reason": "tasks 0 below MIN_COUNT 5",
+      "window": {
+        "from": "2026-12-11",
+        "to": "2026-12-11"
+      },
+      "tasks": 0,
+      "known": null,
+      "accepted": 0,
+      "first_round_accepted": null,
+      "rework_rounds": null,
+      "gate_runs": 1,
+      "escapes": 0,
+      "provider_errors": 0,
+      "tokens": null,
+      "tokens_note": "real-work source has no four-class producer-round split"
+    },
+    {
+      "model": {
         "key": "haiku",
         "canonical_id": null,
         "family": null
@@ -2661,24 +2723,86 @@
       "role_type": "build",
       "area": "real_work",
       "suite": null,
-      "evidence_date": "2026-12-10",
+      "evidence_date": "2026-12-11",
       "routes": [
         "claude-agent/haiku"
       ],
       "counted": true,
       "not_counted_reason": null,
       "window": {
-        "from": "2026-12-10",
-        "to": "2026-12-10"
+        "from": "2026-12-11",
+        "to": "2026-12-11"
       },
       "tasks": 32,
-      "known": 13,
+      "known": 6,
       "accepted": 5,
       "first_round_accepted": 5,
       "rework_rounds": 0,
-      "gate_runs": 46,
+      "gate_runs": 42,
       "escapes": 0,
       "provider_errors": 3,
+      "tokens": null,
+      "tokens_note": "real-work source has no four-class producer-round split"
+    },
+    {
+      "model": {
+        "key": "haiku",
+        "canonical_id": null,
+        "family": null
+      },
+      "effort": "default",
+      "role_type": "record",
+      "area": "real_work",
+      "suite": null,
+      "evidence_date": "2026-12-11",
+      "routes": [
+        "claude-agent/haiku"
+      ],
+      "counted": false,
+      "not_counted_reason": "tasks 0 below MIN_COUNT 5",
+      "window": {
+        "from": "2026-12-11",
+        "to": "2026-12-11"
+      },
+      "tasks": 0,
+      "known": null,
+      "accepted": 0,
+      "first_round_accepted": null,
+      "rework_rounds": null,
+      "gate_runs": 2,
+      "escapes": 0,
+      "provider_errors": 0,
+      "tokens": null,
+      "tokens_note": "real-work source has no four-class producer-round split"
+    },
+    {
+      "model": {
+        "key": "haiku",
+        "canonical_id": null,
+        "family": null
+      },
+      "effort": "default",
+      "role_type": "tests",
+      "area": "real_work",
+      "suite": null,
+      "evidence_date": "2026-12-11",
+      "routes": [
+        "claude-agent/haiku"
+      ],
+      "counted": false,
+      "not_counted_reason": "tasks 0 below MIN_COUNT 5",
+      "window": {
+        "from": "2026-12-11",
+        "to": "2026-12-11"
+      },
+      "tasks": 0,
+      "known": null,
+      "accepted": 0,
+      "first_round_accepted": null,
+      "rework_rounds": null,
+      "gate_runs": 2,
+      "escapes": 0,
+      "provider_errors": 0,
       "tokens": null,
       "tokens_note": "real-work source has no four-class producer-round split"
     },
@@ -2688,67 +2812,96 @@
         "canonical_id": null,
         "family": "Claude Sonnet"
       },
-      "effort": "unrecorded",
+      "effort": "high",
       "role_type": "build",
       "area": "real_work",
       "suite": null,
-      "evidence_date": "2026-12-10",
+      "evidence_date": "2026-12-11",
       "routes": [
-        "claude-agent/sonnet#high",
-        "claude-agent/sonnet#xhigh"
+        "claude-agent/sonnet#high"
       ],
-      "counted": false,
-      "not_counted_reason": "routes of mixed effort",
+      "counted": true,
+      "not_counted_reason": null,
       "window": {
-        "from": "2026-12-10",
-        "to": "2026-12-10"
+        "from": "2026-12-11",
+        "to": "2026-12-11"
       },
       "tasks": 74,
-      "known": 146,
-      "accepted": 17,
-      "first_round_accepted": 16,
-      "rework_rounds": 9,
-      "gate_runs": 213,
+      "known": 21,
+      "accepted": 12,
+      "first_round_accepted": 11,
+      "rework_rounds": 5,
+      "gate_runs": 134,
       "escapes": 0,
-      "provider_errors": 12,
+      "provider_errors": 8,
       "tokens": null,
       "tokens_note": "real-work source has no four-class producer-round split"
     },
     {
       "model": {
-        "key": "gpt-6-luna",
+        "key": "sonnet",
         "canonical_id": null,
-        "family": null
+        "family": "Claude Sonnet"
       },
-      "effort": "unrecorded",
-      "role_type": "build",
+      "effort": "high",
+      "role_type": "record",
       "area": "real_work",
       "suite": null,
-      "evidence_date": "2026-12-10",
+      "evidence_date": "2026-12-11",
       "routes": [
-        "openai/gpt-6-luna#high",
-        "openai/gpt-6-luna#medium"
+        "claude-agent/sonnet#high"
       ],
       "counted": false,
-      "not_counted_reason": "routes of mixed effort",
+      "not_counted_reason": "tasks 0 below MIN_COUNT 5",
       "window": {
-        "from": "2026-12-10",
-        "to": "2026-12-10"
+        "from": "2026-12-11",
+        "to": "2026-12-11"
       },
-      "tasks": 32,
-      "known": 87,
-      "accepted": 13,
-      "first_round_accepted": 10,
-      "rework_rounds": 13,
-      "gate_runs": 146,
+      "tasks": 0,
+      "known": null,
+      "accepted": 0,
+      "first_round_accepted": null,
+      "rework_rounds": null,
+      "gate_runs": 10,
       "escapes": 0,
-      "provider_errors": 15,
+      "provider_errors": 0,
       "tokens": null,
       "tokens_note": "real-work source has no four-class producer-round split"
     },
     {
       "model": {
-        "key": "tinsel-alpha-free",
+        "key": "sonnet",
+        "canonical_id": null,
+        "family": "Claude Sonnet"
+      },
+      "effort": "high",
+      "role_type": "tests",
+      "area": "real_work",
+      "suite": null,
+      "evidence_date": "2026-12-11",
+      "routes": [
+        "claude-agent/sonnet#high"
+      ],
+      "counted": false,
+      "not_counted_reason": "duplicate identity: outcome row published",
+      "window": {
+        "from": "2026-12-11",
+        "to": "2026-12-11"
+      },
+      "tasks": 0,
+      "known": null,
+      "accepted": 0,
+      "first_round_accepted": null,
+      "rework_rounds": null,
+      "gate_runs": 23,
+      "escapes": 0,
+      "provider_errors": 3,
+      "tokens": null,
+      "tokens_note": "real-work source has no four-class producer-round split"
+    },
+    {
+      "model": {
+        "key": "claude-haiku-5-5",
         "canonical_id": null,
         "family": null
       },
@@ -2756,24 +2909,334 @@
       "role_type": "build",
       "area": "real_work",
       "suite": null,
-      "evidence_date": "2026-12-10",
+      "evidence_date": "2026-12-11",
       "routes": [
-        "opencode/tinsel-alpha-free"
+        "claude-code/claude-haiku-5-5"
       ],
       "counted": false,
-      "not_counted_reason": "accepted, known and tasks out of order",
+      "not_counted_reason": "tasks 0 below MIN_COUNT 5",
       "window": {
-        "from": "2026-12-10",
-        "to": "2026-12-10"
+        "from": "2026-12-11",
+        "to": "2026-12-11"
       },
-      "tasks": 83,
-      "known": 159,
-      "accepted": 20,
-      "first_round_accepted": 10,
-      "rework_rounds": 30,
-      "gate_runs": 234,
+      "tasks": 0,
+      "known": null,
+      "accepted": 0,
+      "first_round_accepted": null,
+      "rework_rounds": null,
+      "gate_runs": 6,
       "escapes": 0,
-      "provider_errors": 17,
+      "provider_errors": 0,
+      "tokens": null,
+      "tokens_note": "real-work source has no four-class producer-round split"
+    },
+    {
+      "model": {
+        "key": "claude-sonnet-5-5",
+        "canonical_id": null,
+        "family": null
+      },
+      "effort": "high",
+      "role_type": "build",
+      "area": "real_work",
+      "suite": null,
+      "evidence_date": "2026-12-11",
+      "routes": [
+        "claude-code/claude-sonnet-5-5#high"
+      ],
+      "counted": false,
+      "not_counted_reason": "tasks 0 below MIN_COUNT 5",
+      "window": {
+        "from": "2026-12-11",
+        "to": "2026-12-11"
+      },
+      "tasks": 0,
+      "known": null,
+      "accepted": 0,
+      "first_round_accepted": null,
+      "rework_rounds": null,
+      "gate_runs": 27,
+      "escapes": 0,
+      "provider_errors": 0,
+      "tokens": null,
+      "tokens_note": "real-work source has no four-class producer-round split"
+    },
+    {
+      "model": {
+        "key": "claude-sonnet-5-5",
+        "canonical_id": null,
+        "family": null
+      },
+      "effort": "high",
+      "role_type": "record",
+      "area": "real_work",
+      "suite": null,
+      "evidence_date": "2026-12-11",
+      "routes": [
+        "claude-code/claude-sonnet-5-5#high"
+      ],
+      "counted": false,
+      "not_counted_reason": "duplicate identity: outcome row published",
+      "window": {
+        "from": "2026-12-11",
+        "to": "2026-12-11"
+      },
+      "tasks": 0,
+      "known": null,
+      "accepted": 0,
+      "first_round_accepted": null,
+      "rework_rounds": null,
+      "gate_runs": 14,
+      "escapes": 0,
+      "provider_errors": 0,
+      "tokens": null,
+      "tokens_note": "real-work source has no four-class producer-round split"
+    },
+    {
+      "model": {
+        "key": "claude-sonnet-5-5",
+        "canonical_id": null,
+        "family": null
+      },
+      "effort": "high",
+      "role_type": "tests",
+      "area": "real_work",
+      "suite": null,
+      "evidence_date": "2026-12-11",
+      "routes": [
+        "claude-code/claude-sonnet-5-5#high"
+      ],
+      "counted": false,
+      "not_counted_reason": "tasks 0 below MIN_COUNT 5",
+      "window": {
+        "from": "2026-12-11",
+        "to": "2026-12-11"
+      },
+      "tasks": 0,
+      "known": null,
+      "accepted": 0,
+      "first_round_accepted": null,
+      "rework_rounds": null,
+      "gate_runs": 13,
+      "escapes": 0,
+      "provider_errors": 0,
+      "tokens": null,
+      "tokens_note": "real-work source has no four-class producer-round split"
+    },
+    {
+      "model": {
+        "key": "deepseek-flash",
+        "canonical_id": null,
+        "family": null
+      },
+      "effort": "high",
+      "role_type": "build",
+      "area": "real_work",
+      "suite": null,
+      "evidence_date": "2026-12-11",
+      "routes": [
+        "deepseek/deepseek-flash#high"
+      ],
+      "counted": false,
+      "not_counted_reason": "null rate",
+      "window": {
+        "from": "2026-12-11",
+        "to": "2026-12-11"
+      },
+      "tasks": 23,
+      "known": 4,
+      "accepted": 1,
+      "first_round_accepted": null,
+      "rework_rounds": 4,
+      "gate_runs": 168,
+      "escapes": 0,
+      "provider_errors": 0,
+      "tokens": null,
+      "tokens_note": "real-work source has no four-class producer-round split"
+    },
+    {
+      "model": {
+        "key": "deepseek-flash",
+        "canonical_id": null,
+        "family": null
+      },
+      "effort": "high",
+      "role_type": "record",
+      "area": "real_work",
+      "suite": null,
+      "evidence_date": "2026-12-11",
+      "routes": [
+        "deepseek/deepseek-flash#high"
+      ],
+      "counted": false,
+      "not_counted_reason": "tasks 0 below MIN_COUNT 5",
+      "window": {
+        "from": "2026-12-11",
+        "to": "2026-12-11"
+      },
+      "tasks": 0,
+      "known": null,
+      "accepted": 0,
+      "first_round_accepted": null,
+      "rework_rounds": null,
+      "gate_runs": 8,
+      "escapes": 0,
+      "provider_errors": 0,
+      "tokens": null,
+      "tokens_note": "real-work source has no four-class producer-round split"
+    },
+    {
+      "model": {
+        "key": "deepseek-flash",
+        "canonical_id": null,
+        "family": null
+      },
+      "effort": "high",
+      "role_type": "tests",
+      "area": "real_work",
+      "suite": null,
+      "evidence_date": "2026-12-11",
+      "routes": [
+        "deepseek/deepseek-flash#high"
+      ],
+      "counted": false,
+      "not_counted_reason": "duplicate identity: outcome row published",
+      "window": {
+        "from": "2026-12-11",
+        "to": "2026-12-11"
+      },
+      "tasks": 12,
+      "known": 10,
+      "accepted": 10,
+      "first_round_accepted": 5,
+      "rework_rounds": 11,
+      "gate_runs": 39,
+      "escapes": 0,
+      "provider_errors": 0,
+      "tokens": null,
+      "tokens_note": "real-work source has no four-class producer-round split"
+    },
+    {
+      "model": {
+        "key": "deepseek-flash",
+        "canonical_id": null,
+        "family": null
+      },
+      "effort": "low",
+      "role_type": "record",
+      "area": "real_work",
+      "suite": null,
+      "evidence_date": "2026-12-11",
+      "routes": [
+        "deepseek/deepseek-flash#low"
+      ],
+      "counted": false,
+      "not_counted_reason": "tasks 0 below MIN_COUNT 5",
+      "window": {
+        "from": "2026-12-11",
+        "to": "2026-12-11"
+      },
+      "tasks": 0,
+      "known": null,
+      "accepted": 0,
+      "first_round_accepted": null,
+      "rework_rounds": null,
+      "gate_runs": 62,
+      "escapes": 0,
+      "provider_errors": 0,
+      "tokens": null,
+      "tokens_note": "real-work source has no four-class producer-round split"
+    },
+    {
+      "model": {
+        "key": "kimi-for-coding",
+        "canonical_id": null,
+        "family": null
+      },
+      "effort": "default",
+      "role_type": "build",
+      "area": "real_work",
+      "suite": null,
+      "evidence_date": "2026-12-11",
+      "routes": [
+        "kimi-code-plan-cn/kimi-for-coding"
+      ],
+      "counted": false,
+      "not_counted_reason": "tasks 0 below MIN_COUNT 5",
+      "window": {
+        "from": "2026-12-11",
+        "to": "2026-12-11"
+      },
+      "tasks": 0,
+      "known": null,
+      "accepted": 0,
+      "first_round_accepted": null,
+      "rework_rounds": null,
+      "gate_runs": 16,
+      "escapes": 0,
+      "provider_errors": 0,
+      "tokens": null,
+      "tokens_note": "real-work source has no four-class producer-round split"
+    },
+    {
+      "model": {
+        "key": "kimi-for-coding",
+        "canonical_id": null,
+        "family": null
+      },
+      "effort": "default",
+      "role_type": "record",
+      "area": "real_work",
+      "suite": null,
+      "evidence_date": "2026-12-11",
+      "routes": [
+        "kimi-code-plan-cn/kimi-for-coding"
+      ],
+      "counted": false,
+      "not_counted_reason": "tasks 0 below MIN_COUNT 5",
+      "window": {
+        "from": "2026-12-11",
+        "to": "2026-12-11"
+      },
+      "tasks": 0,
+      "known": null,
+      "accepted": 0,
+      "first_round_accepted": null,
+      "rework_rounds": null,
+      "gate_runs": 1,
+      "escapes": 0,
+      "provider_errors": 0,
+      "tokens": null,
+      "tokens_note": "real-work source has no four-class producer-round split"
+    },
+    {
+      "model": {
+        "key": "kimi-for-coding",
+        "canonical_id": null,
+        "family": null
+      },
+      "effort": "default",
+      "role_type": "tests",
+      "area": "real_work",
+      "suite": null,
+      "evidence_date": "2026-12-11",
+      "routes": [
+        "kimi-code-plan-cn/kimi-for-coding"
+      ],
+      "counted": false,
+      "not_counted_reason": "tasks 0 below MIN_COUNT 5",
+      "window": {
+        "from": "2026-12-11",
+        "to": "2026-12-11"
+      },
+      "tasks": 0,
+      "known": null,
+      "accepted": 0,
+      "first_round_accepted": null,
+      "rework_rounds": null,
+      "gate_runs": 1,
+      "escapes": 0,
+      "provider_errors": 0,
       "tokens": null,
       "tokens_note": "real-work source has no four-class producer-round split"
     },
@@ -2787,30 +3250,154 @@
       "role_type": "build",
       "area": "real_work",
       "suite": null,
-      "evidence_date": "2026-12-10",
+      "evidence_date": "2026-12-11",
       "routes": [
         "minimax-cn-coding-plan/MiniMax-M3.1-Flash"
       ],
       "counted": false,
-      "not_counted_reason": "accepted, known and tasks out of order",
+      "not_counted_reason": "null rate",
       "window": {
-        "from": "2026-12-10",
-        "to": "2026-12-10"
+        "from": "2026-12-11",
+        "to": "2026-12-11"
       },
-      "tasks": 39,
-      "known": 220,
-      "accepted": 12,
-      "first_round_accepted": 5,
-      "rework_rounds": 37,
-      "gate_runs": 470,
+      "tasks": 28,
+      "known": 8,
+      "accepted": 4,
+      "first_round_accepted": null,
+      "rework_rounds": 19,
+      "gate_runs": 259,
       "escapes": 0,
-      "provider_errors": 32,
+      "provider_errors": 16,
       "tokens": null,
       "tokens_note": "real-work source has no four-class producer-round split"
     },
     {
       "model": {
-        "key": "deepseek-flash",
+        "key": "minimax-m3.1-flash",
+        "canonical_id": null,
+        "family": "MiniMax M3.1 Flash"
+      },
+      "effort": "default",
+      "role_type": "record",
+      "area": "real_work",
+      "suite": null,
+      "evidence_date": "2026-12-11",
+      "routes": [
+        "minimax-cn-coding-plan/MiniMax-M3.1-Flash"
+      ],
+      "counted": false,
+      "not_counted_reason": "duplicate identity: outcome row published",
+      "window": {
+        "from": "2026-12-11",
+        "to": "2026-12-11"
+      },
+      "tasks": 0,
+      "known": null,
+      "accepted": 0,
+      "first_round_accepted": null,
+      "rework_rounds": null,
+      "gate_runs": 128,
+      "escapes": 0,
+      "provider_errors": 9,
+      "tokens": null,
+      "tokens_note": "real-work source has no four-class producer-round split"
+    },
+    {
+      "model": {
+        "key": "minimax-m3.1-flash",
+        "canonical_id": null,
+        "family": "MiniMax M3.1 Flash"
+      },
+      "effort": "default",
+      "role_type": "tests",
+      "area": "real_work",
+      "suite": null,
+      "evidence_date": "2026-12-11",
+      "routes": [
+        "minimax-cn-coding-plan/MiniMax-M3.1-Flash"
+      ],
+      "counted": false,
+      "not_counted_reason": "duplicate identity: outcome row published",
+      "window": {
+        "from": "2026-12-11",
+        "to": "2026-12-11"
+      },
+      "tasks": 15,
+      "known": 10,
+      "accepted": 8,
+      "first_round_accepted": 1,
+      "rework_rounds": 20,
+      "gate_runs": 87,
+      "escapes": 0,
+      "provider_errors": 4,
+      "tokens": null,
+      "tokens_note": "real-work source has no four-class producer-round split"
+    },
+    {
+      "model": {
+        "key": "deepseek-ai/deepseek-v4.1-flash",
+        "canonical_id": null,
+        "family": null
+      },
+      "effort": "high",
+      "role_type": "build",
+      "area": "real_work",
+      "suite": null,
+      "evidence_date": "2026-12-11",
+      "routes": [
+        "nvidia/deepseek-ai/deepseek-v4.1-flash#high"
+      ],
+      "counted": false,
+      "not_counted_reason": "tasks 0 below MIN_COUNT 5",
+      "window": {
+        "from": "2026-12-11",
+        "to": "2026-12-11"
+      },
+      "tasks": 0,
+      "known": null,
+      "accepted": 0,
+      "first_round_accepted": null,
+      "rework_rounds": null,
+      "gate_runs": 5,
+      "escapes": 0,
+      "provider_errors": 1,
+      "tokens": null,
+      "tokens_note": "real-work source has no four-class producer-round split"
+    },
+    {
+      "model": {
+        "key": "deepseek-ai/deepseek-v4.1-flash",
+        "canonical_id": null,
+        "family": null
+      },
+      "effort": "high",
+      "role_type": "tests",
+      "area": "real_work",
+      "suite": null,
+      "evidence_date": "2026-12-11",
+      "routes": [
+        "nvidia/deepseek-ai/deepseek-v4.1-flash#high"
+      ],
+      "counted": false,
+      "not_counted_reason": "tasks 0 below MIN_COUNT 5",
+      "window": {
+        "from": "2026-12-11",
+        "to": "2026-12-11"
+      },
+      "tasks": 0,
+      "known": null,
+      "accepted": 0,
+      "first_round_accepted": null,
+      "rework_rounds": null,
+      "gate_runs": 1,
+      "escapes": 0,
+      "provider_errors": 0,
+      "tokens": null,
+      "tokens_note": "real-work source has no four-class producer-round split"
+    },
+    {
+      "model": {
+        "key": "minimaxai/minimax-m3.1-flash",
         "canonical_id": null,
         "family": null
       },
@@ -2818,23 +3405,611 @@
       "role_type": "build",
       "area": "real_work",
       "suite": null,
-      "evidence_date": "2026-12-10",
+      "evidence_date": "2026-12-11",
       "routes": [
-        "deepseek/deepseek-flash#high",
-        "deepseek/deepseek-flash#low"
+        "nvidia/minimaxai/minimax-m3.1-flash#thinking"
       ],
       "counted": false,
-      "not_counted_reason": "routes of mixed effort",
+      "not_counted_reason": "route variant outside effort value set",
       "window": {
-        "from": "2026-12-10",
-        "to": "2026-12-10"
+        "from": "2026-12-11",
+        "to": "2026-12-11"
       },
-      "tasks": 31,
-      "known": 95,
-      "accepted": 9,
+      "tasks": 0,
+      "known": null,
+      "accepted": 0,
+      "first_round_accepted": null,
+      "rework_rounds": null,
+      "gate_runs": 5,
+      "escapes": 0,
+      "provider_errors": 0,
+      "tokens": null,
+      "tokens_note": "real-work source has no four-class producer-round split"
+    },
+    {
+      "model": {
+        "key": "minimaxai/minimax-m3.1-flash",
+        "canonical_id": null,
+        "family": null
+      },
+      "effort": "unrecorded",
+      "role_type": "tests",
+      "area": "real_work",
+      "suite": null,
+      "evidence_date": "2026-12-11",
+      "routes": [
+        "nvidia/minimaxai/minimax-m3.1-flash#thinking"
+      ],
+      "counted": false,
+      "not_counted_reason": "route variant outside effort value set",
+      "window": {
+        "from": "2026-12-11",
+        "to": "2026-12-11"
+      },
+      "tasks": 0,
+      "known": null,
+      "accepted": 0,
+      "first_round_accepted": null,
+      "rework_rounds": null,
+      "gate_runs": 4,
+      "escapes": 0,
+      "provider_errors": 0,
+      "tokens": null,
+      "tokens_note": "real-work source has no four-class producer-round split"
+    },
+    {
+      "model": {
+        "key": "gpt-6-luna",
+        "canonical_id": null,
+        "family": null
+      },
+      "effort": "high",
+      "role_type": "build",
+      "area": "real_work",
+      "suite": null,
+      "evidence_date": "2026-12-11",
+      "routes": [
+        "openai/gpt-6-luna#high"
+      ],
+      "counted": true,
+      "not_counted_reason": null,
+      "window": {
+        "from": "2026-12-11",
+        "to": "2026-12-11"
+      },
+      "tasks": 19,
+      "known": 10,
+      "accepted": 5,
       "first_round_accepted": 3,
       "rework_rounds": 15,
-      "gate_runs": 260,
+      "gate_runs": 85,
+      "escapes": 0,
+      "provider_errors": 11,
+      "tokens": null,
+      "tokens_note": "real-work source has no four-class producer-round split"
+    },
+    {
+      "model": {
+        "key": "gpt-6-luna",
+        "canonical_id": null,
+        "family": null
+      },
+      "effort": "high",
+      "role_type": "record",
+      "area": "real_work",
+      "suite": null,
+      "evidence_date": "2026-12-11",
+      "routes": [
+        "openai/gpt-6-luna#high"
+      ],
+      "counted": false,
+      "not_counted_reason": "tasks 0 below MIN_COUNT 5",
+      "window": {
+        "from": "2026-12-11",
+        "to": "2026-12-11"
+      },
+      "tasks": 0,
+      "known": null,
+      "accepted": 0,
+      "first_round_accepted": null,
+      "rework_rounds": null,
+      "gate_runs": 1,
+      "escapes": 0,
+      "provider_errors": 0,
+      "tokens": null,
+      "tokens_note": "real-work source has no four-class producer-round split"
+    },
+    {
+      "model": {
+        "key": "gpt-6-luna",
+        "canonical_id": null,
+        "family": null
+      },
+      "effort": "high",
+      "role_type": "tests",
+      "area": "real_work",
+      "suite": null,
+      "evidence_date": "2026-12-11",
+      "routes": [
+        "openai/gpt-6-luna#high"
+      ],
+      "counted": false,
+      "not_counted_reason": "duplicate identity: outcome row published",
+      "window": {
+        "from": "2026-12-11",
+        "to": "2026-12-11"
+      },
+      "tasks": 10,
+      "known": 5,
+      "accepted": 5,
+      "first_round_accepted": 4,
+      "rework_rounds": 7,
+      "gate_runs": 19,
+      "escapes": 0,
+      "provider_errors": 0,
+      "tokens": null,
+      "tokens_note": "real-work source has no four-class producer-round split"
+    },
+    {
+      "model": {
+        "key": "gpt-6-luna",
+        "canonical_id": null,
+        "family": null
+      },
+      "effort": "medium",
+      "role_type": "record",
+      "area": "real_work",
+      "suite": null,
+      "evidence_date": "2026-12-11",
+      "routes": [
+        "openai/gpt-6-luna#medium"
+      ],
+      "counted": false,
+      "not_counted_reason": "tasks 0 below MIN_COUNT 5",
+      "window": {
+        "from": "2026-12-11",
+        "to": "2026-12-11"
+      },
+      "tasks": 0,
+      "known": null,
+      "accepted": 0,
+      "first_round_accepted": null,
+      "rework_rounds": null,
+      "gate_runs": 33,
+      "escapes": 0,
+      "provider_errors": 4,
+      "tokens": null,
+      "tokens_note": "real-work source has no four-class producer-round split"
+    },
+    {
+      "model": {
+        "key": "deepseek-v4.1-flash",
+        "canonical_id": null,
+        "family": "DeepSeek Flash"
+      },
+      "effort": "default",
+      "role_type": "build",
+      "area": "real_work",
+      "suite": null,
+      "evidence_date": "2026-12-11",
+      "routes": [
+        "opencode-go/deepseek-v4.1-flash"
+      ],
+      "counted": false,
+      "not_counted_reason": "tasks 0 below MIN_COUNT 5",
+      "window": {
+        "from": "2026-12-11",
+        "to": "2026-12-11"
+      },
+      "tasks": 0,
+      "known": null,
+      "accepted": 0,
+      "first_round_accepted": null,
+      "rework_rounds": null,
+      "gate_runs": 133,
+      "escapes": 0,
+      "provider_errors": 0,
+      "tokens": null,
+      "tokens_note": "real-work source has no four-class producer-round split"
+    },
+    {
+      "model": {
+        "key": "deepseek-v4.1-flash",
+        "canonical_id": null,
+        "family": "DeepSeek Flash"
+      },
+      "effort": "default",
+      "role_type": "record",
+      "area": "real_work",
+      "suite": null,
+      "evidence_date": "2026-12-11",
+      "routes": [
+        "opencode-go/deepseek-v4.1-flash"
+      ],
+      "counted": false,
+      "not_counted_reason": "duplicate identity: outcome row published",
+      "window": {
+        "from": "2026-12-11",
+        "to": "2026-12-11"
+      },
+      "tasks": 0,
+      "known": null,
+      "accepted": 0,
+      "first_round_accepted": null,
+      "rework_rounds": null,
+      "gate_runs": 25,
+      "escapes": 0,
+      "provider_errors": 0,
+      "tokens": null,
+      "tokens_note": "real-work source has no four-class producer-round split"
+    },
+    {
+      "model": {
+        "key": "deepseek-v4.1-flash",
+        "canonical_id": null,
+        "family": "DeepSeek Flash"
+      },
+      "effort": "default",
+      "role_type": "tests",
+      "area": "real_work",
+      "suite": null,
+      "evidence_date": "2026-12-11",
+      "routes": [
+        "opencode-go/deepseek-v4.1-flash"
+      ],
+      "counted": false,
+      "not_counted_reason": "duplicate identity: outcome row published",
+      "window": {
+        "from": "2026-12-11",
+        "to": "2026-12-11"
+      },
+      "tasks": 0,
+      "known": null,
+      "accepted": 0,
+      "first_round_accepted": null,
+      "rework_rounds": null,
+      "gate_runs": 44,
+      "escapes": 0,
+      "provider_errors": 0,
+      "tokens": null,
+      "tokens_note": "real-work source has no four-class producer-round split"
+    },
+    {
+      "model": {
+        "key": "glm-5.3",
+        "canonical_id": null,
+        "family": null
+      },
+      "effort": "high",
+      "role_type": "build",
+      "area": "real_work",
+      "suite": null,
+      "evidence_date": "2026-12-11",
+      "routes": [
+        "opencode-go/glm-5.3#high"
+      ],
+      "counted": false,
+      "not_counted_reason": "tasks 0 below MIN_COUNT 5",
+      "window": {
+        "from": "2026-12-11",
+        "to": "2026-12-11"
+      },
+      "tasks": 0,
+      "known": null,
+      "accepted": 0,
+      "first_round_accepted": null,
+      "rework_rounds": null,
+      "gate_runs": 1,
+      "escapes": 0,
+      "provider_errors": 0,
+      "tokens": null,
+      "tokens_note": "real-work source has no four-class producer-round split"
+    },
+    {
+      "model": {
+        "key": "hungerg-free",
+        "canonical_id": null,
+        "family": "Hungerg"
+      },
+      "effort": "default",
+      "role_type": "build",
+      "area": "real_work",
+      "suite": null,
+      "evidence_date": "2026-12-11",
+      "routes": [
+        "opencode-go/hungerg-free"
+      ],
+      "counted": false,
+      "not_counted_reason": "tasks 0 below MIN_COUNT 5",
+      "window": {
+        "from": "2026-12-11",
+        "to": "2026-12-11"
+      },
+      "tasks": 0,
+      "known": null,
+      "accepted": 0,
+      "first_round_accepted": null,
+      "rework_rounds": null,
+      "gate_runs": 111,
+      "escapes": 0,
+      "provider_errors": 7,
+      "tokens": null,
+      "tokens_note": "real-work source has no four-class producer-round split"
+    },
+    {
+      "model": {
+        "key": "hungerg-free",
+        "canonical_id": null,
+        "family": "Hungerg"
+      },
+      "effort": "default",
+      "role_type": "record",
+      "area": "real_work",
+      "suite": null,
+      "evidence_date": "2026-12-11",
+      "routes": [
+        "opencode-go/hungerg-free"
+      ],
+      "counted": false,
+      "not_counted_reason": "tasks 0 below MIN_COUNT 5",
+      "window": {
+        "from": "2026-12-11",
+        "to": "2026-12-11"
+      },
+      "tasks": 0,
+      "known": null,
+      "accepted": 0,
+      "first_round_accepted": null,
+      "rework_rounds": null,
+      "gate_runs": 52,
+      "escapes": 0,
+      "provider_errors": 0,
+      "tokens": null,
+      "tokens_note": "real-work source has no four-class producer-round split"
+    },
+    {
+      "model": {
+        "key": "hungerg-free",
+        "canonical_id": null,
+        "family": "Hungerg"
+      },
+      "effort": "default",
+      "role_type": "tests",
+      "area": "real_work",
+      "suite": null,
+      "evidence_date": "2026-12-11",
+      "routes": [
+        "opencode-go/hungerg-free"
+      ],
+      "counted": false,
+      "not_counted_reason": "tasks 0 below MIN_COUNT 5",
+      "window": {
+        "from": "2026-12-11",
+        "to": "2026-12-11"
+      },
+      "tasks": 0,
+      "known": null,
+      "accepted": 0,
+      "first_round_accepted": null,
+      "rework_rounds": null,
+      "gate_runs": 16,
+      "escapes": 0,
+      "provider_errors": 0,
+      "tokens": null,
+      "tokens_note": "real-work source has no four-class producer-round split"
+    },
+    {
+      "model": {
+        "key": "hy4-flash-free",
+        "canonical_id": null,
+        "family": "Hy"
+      },
+      "effort": "high",
+      "role_type": "build",
+      "area": "real_work",
+      "suite": null,
+      "evidence_date": "2026-12-11",
+      "routes": [
+        "opencode-go/hy4-flash-free#high"
+      ],
+      "counted": false,
+      "not_counted_reason": "tasks 0 below MIN_COUNT 5",
+      "window": {
+        "from": "2026-12-11",
+        "to": "2026-12-11"
+      },
+      "tasks": 0,
+      "known": null,
+      "accepted": 0,
+      "first_round_accepted": null,
+      "rework_rounds": null,
+      "gate_runs": 247,
+      "escapes": 0,
+      "provider_errors": 2,
+      "tokens": null,
+      "tokens_note": "real-work source has no four-class producer-round split"
+    },
+    {
+      "model": {
+        "key": "hy4-flash-free",
+        "canonical_id": null,
+        "family": "Hy"
+      },
+      "effort": "high",
+      "role_type": "record",
+      "area": "real_work",
+      "suite": null,
+      "evidence_date": "2026-12-11",
+      "routes": [
+        "opencode-go/hy4-flash-free#high"
+      ],
+      "counted": false,
+      "not_counted_reason": "duplicate identity: outcome row published",
+      "window": {
+        "from": "2026-12-11",
+        "to": "2026-12-11"
+      },
+      "tasks": 0,
+      "known": null,
+      "accepted": 0,
+      "first_round_accepted": null,
+      "rework_rounds": null,
+      "gate_runs": 66,
+      "escapes": 0,
+      "provider_errors": 0,
+      "tokens": null,
+      "tokens_note": "real-work source has no four-class producer-round split"
+    },
+    {
+      "model": {
+        "key": "hy4-flash-free",
+        "canonical_id": null,
+        "family": "Hy"
+      },
+      "effort": "high",
+      "role_type": "tests",
+      "area": "real_work",
+      "suite": null,
+      "evidence_date": "2026-12-11",
+      "routes": [
+        "opencode-go/hy4-flash-free#high"
+      ],
+      "counted": false,
+      "not_counted_reason": "duplicate identity: outcome row published",
+      "window": {
+        "from": "2026-12-11",
+        "to": "2026-12-11"
+      },
+      "tasks": 0,
+      "known": null,
+      "accepted": 0,
+      "first_round_accepted": null,
+      "rework_rounds": null,
+      "gate_runs": 68,
+      "escapes": 0,
+      "provider_errors": 0,
+      "tokens": null,
+      "tokens_note": "real-work source has no four-class producer-round split"
+    },
+    {
+      "model": {
+        "key": "hy4-flash-free",
+        "canonical_id": null,
+        "family": null
+      },
+      "effort": "medium",
+      "role_type": "record",
+      "area": "real_work",
+      "suite": null,
+      "evidence_date": "2026-12-11",
+      "routes": [
+        "opencode-go/hy4-flash-free#medium"
+      ],
+      "counted": false,
+      "not_counted_reason": "tasks 0 below MIN_COUNT 5",
+      "window": {
+        "from": "2026-12-11",
+        "to": "2026-12-11"
+      },
+      "tasks": 0,
+      "known": null,
+      "accepted": 0,
+      "first_round_accepted": null,
+      "rework_rounds": null,
+      "gate_runs": 2,
+      "escapes": 0,
+      "provider_errors": 0,
+      "tokens": null,
+      "tokens_note": "real-work source has no four-class producer-round split"
+    },
+    {
+      "model": {
+        "key": "hy4-flash-free",
+        "canonical_id": null,
+        "family": null
+      },
+      "effort": "unrecorded",
+      "role_type": "record",
+      "area": "real_work",
+      "suite": null,
+      "evidence_date": "2026-12-11",
+      "routes": [
+        "opencode-go/hy4-flash-free#none"
+      ],
+      "counted": false,
+      "not_counted_reason": "route variant outside effort value set",
+      "window": {
+        "from": "2026-12-11",
+        "to": "2026-12-11"
+      },
+      "tasks": 0,
+      "known": null,
+      "accepted": 0,
+      "first_round_accepted": null,
+      "rework_rounds": null,
+      "gate_runs": 73,
+      "escapes": 0,
+      "provider_errors": 0,
+      "tokens": null,
+      "tokens_note": "real-work source has no four-class producer-round split"
+    },
+    {
+      "model": {
+        "key": "mimo-v2.6-flash",
+        "canonical_id": null,
+        "family": "Go"
+      },
+      "effort": "default",
+      "role_type": "build",
+      "area": "real_work",
+      "suite": null,
+      "evidence_date": "2026-12-11",
+      "routes": [
+        "opencode-go/mimo-v2.6-flash"
+      ],
+      "counted": false,
+      "not_counted_reason": "tasks 0 below MIN_COUNT 5",
+      "window": {
+        "from": "2026-12-11",
+        "to": "2026-12-11"
+      },
+      "tasks": 0,
+      "known": null,
+      "accepted": 0,
+      "first_round_accepted": null,
+      "rework_rounds": null,
+      "gate_runs": 28,
+      "escapes": 0,
+      "provider_errors": 0,
+      "tokens": null,
+      "tokens_note": "real-work source has no four-class producer-round split"
+    },
+    {
+      "model": {
+        "key": "mimo-v2.6-flash",
+        "canonical_id": null,
+        "family": "Go"
+      },
+      "effort": "default",
+      "role_type": "tests",
+      "area": "real_work",
+      "suite": null,
+      "evidence_date": "2026-12-11",
+      "routes": [
+        "opencode-go/mimo-v2.6-flash"
+      ],
+      "counted": false,
+      "not_counted_reason": "tasks 0 below MIN_COUNT 5",
+      "window": {
+        "from": "2026-12-11",
+        "to": "2026-12-11"
+      },
+      "tasks": 0,
+      "known": null,
+      "accepted": 0,
+      "first_round_accepted": null,
+      "rework_rounds": null,
+      "gate_runs": 6,
       "escapes": 0,
       "provider_errors": 0,
       "tokens": null,
@@ -2846,29 +4021,214 @@
         "canonical_id": null,
         "family": "Go"
       },
-      "effort": "unrecorded",
+      "effort": "high",
       "role_type": "build",
       "area": "real_work",
       "suite": null,
-      "evidence_date": "2026-12-10",
+      "evidence_date": "2026-12-11",
       "routes": [
-        "opencode-go/muse-spark-1.3-contributor#high",
+        "opencode-go/muse-spark-1.3-contributor#high"
+      ],
+      "counted": true,
+      "not_counted_reason": null,
+      "window": {
+        "from": "2026-12-11",
+        "to": "2026-12-11"
+      },
+      "tasks": 34,
+      "known": 6,
+      "accepted": 6,
+      "first_round_accepted": 2,
+      "rework_rounds": 16,
+      "gate_runs": 402,
+      "escapes": 0,
+      "provider_errors": 23,
+      "tokens": null,
+      "tokens_note": "real-work source has no four-class producer-round split"
+    },
+    {
+      "model": {
+        "key": "muse-spark-1.3-contributor",
+        "canonical_id": null,
+        "family": "Go"
+      },
+      "effort": "high",
+      "role_type": "record",
+      "area": "real_work",
+      "suite": null,
+      "evidence_date": "2026-12-11",
+      "routes": [
+        "opencode-go/muse-spark-1.3-contributor#high"
+      ],
+      "counted": false,
+      "not_counted_reason": "tasks 0 below MIN_COUNT 5",
+      "window": {
+        "from": "2026-12-11",
+        "to": "2026-12-11"
+      },
+      "tasks": 0,
+      "known": null,
+      "accepted": 0,
+      "first_round_accepted": null,
+      "rework_rounds": null,
+      "gate_runs": 2,
+      "escapes": 0,
+      "provider_errors": 0,
+      "tokens": null,
+      "tokens_note": "real-work source has no four-class producer-round split"
+    },
+    {
+      "model": {
+        "key": "muse-spark-1.3-contributor",
+        "canonical_id": null,
+        "family": "Go"
+      },
+      "effort": "high",
+      "role_type": "tests",
+      "area": "real_work",
+      "suite": null,
+      "evidence_date": "2026-12-11",
+      "routes": [
+        "opencode-go/muse-spark-1.3-contributor#high"
+      ],
+      "counted": false,
+      "not_counted_reason": "duplicate identity: outcome row published",
+      "window": {
+        "from": "2026-12-11",
+        "to": "2026-12-11"
+      },
+      "tasks": 33,
+      "known": 6,
+      "accepted": 6,
+      "first_round_accepted": 0,
+      "rework_rounds": 32,
+      "gate_runs": 440,
+      "escapes": 0,
+      "provider_errors": 22,
+      "tokens": null,
+      "tokens_note": "real-work source has no four-class producer-round split"
+    },
+    {
+      "model": {
+        "key": "muse-spark-1.3-contributor",
+        "canonical_id": null,
+        "family": null
+      },
+      "effort": "medium",
+      "role_type": "record",
+      "area": "real_work",
+      "suite": null,
+      "evidence_date": "2026-12-11",
+      "routes": [
         "opencode-go/muse-spark-1.3-contributor#medium"
       ],
       "counted": false,
-      "not_counted_reason": "routes of mixed effort",
+      "not_counted_reason": "tasks 0 below MIN_COUNT 5",
       "window": {
-        "from": "2026-12-10",
-        "to": "2026-12-10"
+        "from": "2026-12-11",
+        "to": "2026-12-11"
       },
-      "tasks": 72,
-      "known": 430,
-      "accepted": 16,
-      "first_round_accepted": 2,
-      "rework_rounds": 63,
-      "gate_runs": 873,
+      "tasks": 0,
+      "known": null,
+      "accepted": 0,
+      "first_round_accepted": null,
+      "rework_rounds": null,
+      "gate_runs": 27,
       "escapes": 0,
-      "provider_errors": 49,
+      "provider_errors": 4,
+      "tokens": null,
+      "tokens_note": "real-work source has no four-class producer-round split"
+    },
+    {
+      "model": {
+        "key": "deepseek-v4.1-flash",
+        "canonical_id": null,
+        "family": null
+      },
+      "effort": "high",
+      "role_type": "build",
+      "area": "real_work",
+      "suite": null,
+      "evidence_date": "2026-12-11",
+      "routes": [
+        "opencode/deepseek-v4.1-flash#high"
+      ],
+      "counted": false,
+      "not_counted_reason": "tasks 2 below MIN_COUNT 5",
+      "window": {
+        "from": "2026-12-11",
+        "to": "2026-12-11"
+      },
+      "tasks": 2,
+      "known": null,
+      "accepted": 0,
+      "first_round_accepted": null,
+      "rework_rounds": 0,
+      "gate_runs": 22,
+      "escapes": 0,
+      "provider_errors": 1,
+      "tokens": null,
+      "tokens_note": "real-work source has no four-class producer-round split"
+    },
+    {
+      "model": {
+        "key": "deepseek-v4.1-flash",
+        "canonical_id": null,
+        "family": null
+      },
+      "effort": "high",
+      "role_type": "tests",
+      "area": "real_work",
+      "suite": null,
+      "evidence_date": "2026-12-11",
+      "routes": [
+        "opencode/deepseek-v4.1-flash#high"
+      ],
+      "counted": false,
+      "not_counted_reason": "null rate",
+      "window": {
+        "from": "2026-12-11",
+        "to": "2026-12-11"
+      },
+      "tasks": 5,
+      "known": 3,
+      "accepted": 1,
+      "first_round_accepted": null,
+      "rework_rounds": 1,
+      "gate_runs": 11,
+      "escapes": 0,
+      "provider_errors": 1,
+      "tokens": null,
+      "tokens_note": "real-work source has no four-class producer-round split"
+    },
+    {
+      "model": {
+        "key": "deepseek-v4.1-flash",
+        "canonical_id": null,
+        "family": null
+      },
+      "effort": "low",
+      "role_type": "record",
+      "area": "real_work",
+      "suite": null,
+      "evidence_date": "2026-12-11",
+      "routes": [
+        "opencode/deepseek-v4.1-flash#low"
+      ],
+      "counted": false,
+      "not_counted_reason": "tasks 0 below MIN_COUNT 5",
+      "window": {
+        "from": "2026-12-11",
+        "to": "2026-12-11"
+      },
+      "tasks": 0,
+      "known": null,
+      "accepted": 0,
+      "first_round_accepted": null,
+      "rework_rounds": null,
+      "gate_runs": 26,
+      "escapes": 0,
+      "provider_errors": 6,
       "tokens": null,
       "tokens_note": "real-work source has no four-class producer-round split"
     },
@@ -2878,29 +4238,183 @@
         "canonical_id": null,
         "family": null
       },
-      "effort": "unrecorded",
+      "effort": "high",
       "role_type": "build",
       "area": "real_work",
       "suite": null,
-      "evidence_date": "2026-12-10",
+      "evidence_date": "2026-12-11",
       "routes": [
-        "opencode/deepseek-v4.1-flash-free#high",
+        "opencode/deepseek-v4.1-flash-free#high"
+      ],
+      "counted": false,
+      "not_counted_reason": "tasks 1 below MIN_COUNT 5",
+      "window": {
+        "from": "2026-12-11",
+        "to": "2026-12-11"
+      },
+      "tasks": 1,
+      "known": 1,
+      "accepted": 1,
+      "first_round_accepted": null,
+      "rework_rounds": 5,
+      "gate_runs": 65,
+      "escapes": 0,
+      "provider_errors": 2,
+      "tokens": null,
+      "tokens_note": "real-work source has no four-class producer-round split"
+    },
+    {
+      "model": {
+        "key": "deepseek-v4.1-flash-free",
+        "canonical_id": null,
+        "family": null
+      },
+      "effort": "high",
+      "role_type": "record",
+      "area": "real_work",
+      "suite": null,
+      "evidence_date": "2026-12-11",
+      "routes": [
+        "opencode/deepseek-v4.1-flash-free#high"
+      ],
+      "counted": false,
+      "not_counted_reason": "tasks 0 below MIN_COUNT 5",
+      "window": {
+        "from": "2026-12-11",
+        "to": "2026-12-11"
+      },
+      "tasks": 0,
+      "known": null,
+      "accepted": 0,
+      "first_round_accepted": null,
+      "rework_rounds": null,
+      "gate_runs": 16,
+      "escapes": 0,
+      "provider_errors": 0,
+      "tokens": null,
+      "tokens_note": "real-work source has no four-class producer-round split"
+    },
+    {
+      "model": {
+        "key": "deepseek-v4.1-flash-free",
+        "canonical_id": null,
+        "family": null
+      },
+      "effort": "high",
+      "role_type": "tests",
+      "area": "real_work",
+      "suite": null,
+      "evidence_date": "2026-12-11",
+      "routes": [
+        "opencode/deepseek-v4.1-flash-free#high"
+      ],
+      "counted": false,
+      "not_counted_reason": "tasks 0 below MIN_COUNT 5",
+      "window": {
+        "from": "2026-12-11",
+        "to": "2026-12-11"
+      },
+      "tasks": 0,
+      "known": null,
+      "accepted": 0,
+      "first_round_accepted": null,
+      "rework_rounds": null,
+      "gate_runs": 12,
+      "escapes": 0,
+      "provider_errors": 4,
+      "tokens": null,
+      "tokens_note": "real-work source has no four-class producer-round split"
+    },
+    {
+      "model": {
+        "key": "deepseek-v4.1-flash-free",
+        "canonical_id": null,
+        "family": null
+      },
+      "effort": "low",
+      "role_type": "record",
+      "area": "real_work",
+      "suite": null,
+      "evidence_date": "2026-12-11",
+      "routes": [
         "opencode/deepseek-v4.1-flash-free#low"
       ],
       "counted": false,
-      "not_counted_reason": "routes of mixed effort",
+      "not_counted_reason": "tasks 0 below MIN_COUNT 5",
       "window": {
-        "from": "2026-12-10",
-        "to": "2026-12-10"
+        "from": "2026-12-11",
+        "to": "2026-12-11"
       },
-      "tasks": 1,
-      "known": 35,
-      "accepted": 1,
+      "tasks": 0,
+      "known": null,
+      "accepted": 0,
       "first_round_accepted": null,
-      "rework_rounds": 1,
-      "gate_runs": 141,
+      "rework_rounds": null,
+      "gate_runs": 24,
       "escapes": 0,
-      "provider_errors": 17,
+      "provider_errors": 7,
+      "tokens": null,
+      "tokens_note": "real-work source has no four-class producer-round split"
+    },
+    {
+      "model": {
+        "key": "glm-5.3-flash-free",
+        "canonical_id": null,
+        "family": null
+      },
+      "effort": "high",
+      "role_type": "build",
+      "area": "real_work",
+      "suite": null,
+      "evidence_date": "2026-12-11",
+      "routes": [
+        "opencode/glm-5.3-flash-free#high"
+      ],
+      "counted": false,
+      "not_counted_reason": "tasks 0 below MIN_COUNT 5",
+      "window": {
+        "from": "2026-12-11",
+        "to": "2026-12-11"
+      },
+      "tasks": 0,
+      "known": null,
+      "accepted": 0,
+      "first_round_accepted": null,
+      "rework_rounds": null,
+      "gate_runs": 12,
+      "escapes": 0,
+      "provider_errors": 0,
+      "tokens": null,
+      "tokens_note": "real-work source has no four-class producer-round split"
+    },
+    {
+      "model": {
+        "key": "glm-5.3-flash-free",
+        "canonical_id": null,
+        "family": null
+      },
+      "effort": "high",
+      "role_type": "tests",
+      "area": "real_work",
+      "suite": null,
+      "evidence_date": "2026-12-11",
+      "routes": [
+        "opencode/glm-5.3-flash-free#high"
+      ],
+      "counted": false,
+      "not_counted_reason": "tasks 0 below MIN_COUNT 5",
+      "window": {
+        "from": "2026-12-11",
+        "to": "2026-12-11"
+      },
+      "tasks": 0,
+      "known": null,
+      "accepted": 0,
+      "first_round_accepted": null,
+      "rework_rounds": null,
+      "gate_runs": 7,
+      "escapes": 0,
+      "provider_errors": 0,
       "tokens": null,
       "tokens_note": "real-work source has no four-class producer-round split"
     },
@@ -2914,18 +4428,18 @@
       "role_type": "build",
       "area": "real_work",
       "suite": null,
-      "evidence_date": "2026-12-10",
+      "evidence_date": "2026-12-11",
       "routes": [
         "opencode/hy4-flash-free#high"
       ],
       "counted": false,
       "not_counted_reason": "tasks 3 below MIN_COUNT 5",
       "window": {
-        "from": "2026-12-10",
-        "to": "2026-12-10"
+        "from": "2026-12-11",
+        "to": "2026-12-11"
       },
       "tasks": 3,
-      "known": 11,
+      "known": 0,
       "accepted": 0,
       "first_round_accepted": null,
       "rework_rounds": 0,
@@ -2945,24 +4459,179 @@
       "role_type": "build",
       "area": "real_work",
       "suite": null,
-      "evidence_date": "2026-12-10",
+      "evidence_date": "2026-12-11",
       "routes": [
         "opencode/mimo-v2.6-flash-free"
       ],
       "counted": false,
-      "not_counted_reason": "tasks 1 below MIN_COUNT 5",
+      "not_counted_reason": "tasks 0 below MIN_COUNT 5",
       "window": {
-        "from": "2026-12-10",
-        "to": "2026-12-10"
+        "from": "2026-12-11",
+        "to": "2026-12-11"
       },
-      "tasks": 1,
-      "known": 6,
-      "accepted": 1,
+      "tasks": 0,
+      "known": null,
+      "accepted": 0,
       "first_round_accepted": null,
-      "rework_rounds": 2,
-      "gate_runs": 29,
+      "rework_rounds": null,
+      "gate_runs": 9,
       "escapes": 0,
-      "provider_errors": 6,
+      "provider_errors": 0,
+      "tokens": null,
+      "tokens_note": "real-work source has no four-class producer-round split"
+    },
+    {
+      "model": {
+        "key": "mimo-v2.6-flash-free",
+        "canonical_id": null,
+        "family": null
+      },
+      "effort": "default",
+      "role_type": "record",
+      "area": "real_work",
+      "suite": null,
+      "evidence_date": "2026-12-11",
+      "routes": [
+        "opencode/mimo-v2.6-flash-free"
+      ],
+      "counted": false,
+      "not_counted_reason": "tasks 0 below MIN_COUNT 5",
+      "window": {
+        "from": "2026-12-11",
+        "to": "2026-12-11"
+      },
+      "tasks": 0,
+      "known": null,
+      "accepted": 0,
+      "first_round_accepted": null,
+      "rework_rounds": null,
+      "gate_runs": 6,
+      "escapes": 0,
+      "provider_errors": 1,
+      "tokens": null,
+      "tokens_note": "real-work source has no four-class producer-round split"
+    },
+    {
+      "model": {
+        "key": "mimo-v2.6-flash-free",
+        "canonical_id": null,
+        "family": null
+      },
+      "effort": "default",
+      "role_type": "tests",
+      "area": "real_work",
+      "suite": null,
+      "evidence_date": "2026-12-11",
+      "routes": [
+        "opencode/mimo-v2.6-flash-free"
+      ],
+      "counted": false,
+      "not_counted_reason": "tasks 0 below MIN_COUNT 5",
+      "window": {
+        "from": "2026-12-11",
+        "to": "2026-12-11"
+      },
+      "tasks": 0,
+      "known": null,
+      "accepted": 0,
+      "first_round_accepted": null,
+      "rework_rounds": null,
+      "gate_runs": 10,
+      "escapes": 0,
+      "provider_errors": 5,
+      "tokens": null,
+      "tokens_note": "real-work source has no four-class producer-round split"
+    },
+    {
+      "model": {
+        "key": "minimax-m3.1-flash-free",
+        "canonical_id": null,
+        "family": null
+      },
+      "effort": "high",
+      "role_type": "build",
+      "area": "real_work",
+      "suite": null,
+      "evidence_date": "2026-12-11",
+      "routes": [
+        "opencode/minimax-m3.1-flash-free#high"
+      ],
+      "counted": false,
+      "not_counted_reason": "tasks 0 below MIN_COUNT 5",
+      "window": {
+        "from": "2026-12-11",
+        "to": "2026-12-11"
+      },
+      "tasks": 0,
+      "known": null,
+      "accepted": 0,
+      "first_round_accepted": null,
+      "rework_rounds": null,
+      "gate_runs": 36,
+      "escapes": 0,
+      "provider_errors": 0,
+      "tokens": null,
+      "tokens_note": "real-work source has no four-class producer-round split"
+    },
+    {
+      "model": {
+        "key": "minimax-m3.1-flash-free",
+        "canonical_id": null,
+        "family": null
+      },
+      "effort": "high",
+      "role_type": "record",
+      "area": "real_work",
+      "suite": null,
+      "evidence_date": "2026-12-11",
+      "routes": [
+        "opencode/minimax-m3.1-flash-free#high"
+      ],
+      "counted": false,
+      "not_counted_reason": "tasks 0 below MIN_COUNT 5",
+      "window": {
+        "from": "2026-12-11",
+        "to": "2026-12-11"
+      },
+      "tasks": 0,
+      "known": null,
+      "accepted": 0,
+      "first_round_accepted": null,
+      "rework_rounds": null,
+      "gate_runs": 8,
+      "escapes": 0,
+      "provider_errors": 0,
+      "tokens": null,
+      "tokens_note": "real-work source has no four-class producer-round split"
+    },
+    {
+      "model": {
+        "key": "minimax-m3.1-flash-free",
+        "canonical_id": null,
+        "family": null
+      },
+      "effort": "high",
+      "role_type": "tests",
+      "area": "real_work",
+      "suite": null,
+      "evidence_date": "2026-12-11",
+      "routes": [
+        "opencode/minimax-m3.1-flash-free#high"
+      ],
+      "counted": false,
+      "not_counted_reason": "tasks 0 below MIN_COUNT 5",
+      "window": {
+        "from": "2026-12-11",
+        "to": "2026-12-11"
+      },
+      "tasks": 0,
+      "known": null,
+      "accepted": 0,
+      "first_round_accepted": null,
+      "rework_rounds": null,
+      "gate_runs": 31,
+      "escapes": 0,
+      "provider_errors": 0,
       "tokens": null,
       "tokens_note": "real-work source has no four-class producer-round split"
     },
@@ -2976,24 +4645,241 @@
       "role_type": "build",
       "area": "real_work",
       "suite": null,
-      "evidence_date": "2026-12-10",
+      "evidence_date": "2026-12-11",
       "routes": [
         "opencode/subq-savant-1.4-free"
       ],
       "counted": false,
-      "not_counted_reason": "tasks 3 below MIN_COUNT 5",
+      "not_counted_reason": "tasks 2 below MIN_COUNT 5",
       "window": {
-        "from": "2026-12-10",
-        "to": "2026-12-10"
+        "from": "2026-12-11",
+        "to": "2026-12-11"
       },
-      "tasks": 3,
-      "known": 7,
+      "tasks": 2,
+      "known": null,
+      "accepted": 0,
+      "first_round_accepted": null,
+      "rework_rounds": 0,
+      "gate_runs": 8,
+      "escapes": 0,
+      "provider_errors": 1,
+      "tokens": null,
+      "tokens_note": "real-work source has no four-class producer-round split"
+    },
+    {
+      "model": {
+        "key": "subq-savant-1.4-free",
+        "canonical_id": null,
+        "family": null
+      },
+      "effort": "default",
+      "role_type": "tests",
+      "area": "real_work",
+      "suite": null,
+      "evidence_date": "2026-12-11",
+      "routes": [
+        "opencode/subq-savant-1.4-free"
+      ],
+      "counted": false,
+      "not_counted_reason": "tasks 1 below MIN_COUNT 5",
+      "window": {
+        "from": "2026-12-11",
+        "to": "2026-12-11"
+      },
+      "tasks": 1,
+      "known": 0,
       "accepted": 0,
       "first_round_accepted": null,
       "rework_rounds": 1,
-      "gate_runs": 14,
+      "gate_runs": 6,
       "escapes": 0,
-      "provider_errors": 2,
+      "provider_errors": 1,
+      "tokens": null,
+      "tokens_note": "real-work source has no four-class producer-round split"
+    },
+    {
+      "model": {
+        "key": "tinsel-alpha-free",
+        "canonical_id": null,
+        "family": null
+      },
+      "effort": "default",
+      "role_type": "build",
+      "area": "real_work",
+      "suite": null,
+      "evidence_date": "2026-12-11",
+      "routes": [
+        "opencode/tinsel-alpha-free"
+      ],
+      "counted": false,
+      "not_counted_reason": "null rate",
+      "window": {
+        "from": "2026-12-11",
+        "to": "2026-12-11"
+      },
+      "tasks": 45,
+      "known": 2,
+      "accepted": 2,
+      "first_round_accepted": null,
+      "rework_rounds": 2,
+      "gate_runs": 101,
+      "escapes": 0,
+      "provider_errors": 6,
+      "tokens": null,
+      "tokens_note": "real-work source has no four-class producer-round split"
+    },
+    {
+      "model": {
+        "key": "tinsel-alpha-free",
+        "canonical_id": null,
+        "family": null
+      },
+      "effort": "default",
+      "role_type": "record",
+      "area": "real_work",
+      "suite": null,
+      "evidence_date": "2026-12-11",
+      "routes": [
+        "opencode/tinsel-alpha-free"
+      ],
+      "counted": false,
+      "not_counted_reason": "duplicate identity: outcome row published",
+      "window": {
+        "from": "2026-12-11",
+        "to": "2026-12-11"
+      },
+      "tasks": 0,
+      "known": null,
+      "accepted": 0,
+      "first_round_accepted": null,
+      "rework_rounds": null,
+      "gate_runs": 72,
+      "escapes": 0,
+      "provider_errors": 7,
+      "tokens": null,
+      "tokens_note": "real-work source has no four-class producer-round split"
+    },
+    {
+      "model": {
+        "key": "tinsel-alpha-free",
+        "canonical_id": null,
+        "family": null
+      },
+      "effort": "default",
+      "role_type": "tests",
+      "area": "real_work",
+      "suite": null,
+      "evidence_date": "2026-12-11",
+      "routes": [
+        "opencode/tinsel-alpha-free"
+      ],
+      "counted": false,
+      "not_counted_reason": "duplicate identity: outcome row published",
+      "window": {
+        "from": "2026-12-11",
+        "to": "2026-12-11"
+      },
+      "tasks": 38,
+      "known": 20,
+      "accepted": 18,
+      "first_round_accepted": 9,
+      "rework_rounds": 28,
+      "gate_runs": 61,
+      "escapes": 0,
+      "provider_errors": 4,
+      "tokens": null,
+      "tokens_note": "real-work source has no four-class producer-round split"
+    },
+    {
+      "model": {
+        "key": "stealth/tinsel-alpha",
+        "canonical_id": null,
+        "family": null
+      },
+      "effort": "default",
+      "role_type": "build",
+      "area": "real_work",
+      "suite": null,
+      "evidence_date": "2026-12-11",
+      "routes": [
+        "openrouter/stealth/tinsel-alpha"
+      ],
+      "counted": false,
+      "not_counted_reason": "tasks 0 below MIN_COUNT 5",
+      "window": {
+        "from": "2026-12-11",
+        "to": "2026-12-11"
+      },
+      "tasks": 0,
+      "known": null,
+      "accepted": 0,
+      "first_round_accepted": null,
+      "rework_rounds": null,
+      "gate_runs": 10,
+      "escapes": 0,
+      "provider_errors": 0,
+      "tokens": null,
+      "tokens_note": "real-work source has no four-class producer-round split"
+    },
+    {
+      "model": {
+        "key": "stealth/tinsel-alpha",
+        "canonical_id": null,
+        "family": null
+      },
+      "effort": "default",
+      "role_type": "record",
+      "area": "real_work",
+      "suite": null,
+      "evidence_date": "2026-12-11",
+      "routes": [
+        "openrouter/stealth/tinsel-alpha"
+      ],
+      "counted": false,
+      "not_counted_reason": "tasks 0 below MIN_COUNT 5",
+      "window": {
+        "from": "2026-12-11",
+        "to": "2026-12-11"
+      },
+      "tasks": 0,
+      "known": null,
+      "accepted": 0,
+      "first_round_accepted": null,
+      "rework_rounds": null,
+      "gate_runs": 3,
+      "escapes": 0,
+      "provider_errors": 0,
+      "tokens": null,
+      "tokens_note": "real-work source has no four-class producer-round split"
+    },
+    {
+      "model": {
+        "key": "stealth/tinsel-alpha",
+        "canonical_id": null,
+        "family": null
+      },
+      "effort": "default",
+      "role_type": "tests",
+      "area": "real_work",
+      "suite": null,
+      "evidence_date": "2026-12-11",
+      "routes": [
+        "openrouter/stealth/tinsel-alpha"
+      ],
+      "counted": false,
+      "not_counted_reason": "tasks 0 below MIN_COUNT 5",
+      "window": {
+        "from": "2026-12-11",
+        "to": "2026-12-11"
+      },
+      "tasks": 0,
+      "known": null,
+      "accepted": 0,
+      "first_round_accepted": null,
+      "rework_rounds": null,
+      "gate_runs": 2,
+      "escapes": 0,
+      "provider_errors": 1,
       "tokens": null,
       "tokens_note": "real-work source has no four-class producer-round split"
     },
@@ -3003,29 +4889,245 @@
         "canonical_id": null,
         "family": null
       },
-      "effort": "unrecorded",
+      "effort": "high",
       "role_type": "build",
       "area": "real_work",
       "suite": null,
-      "evidence_date": "2026-12-10",
+      "evidence_date": "2026-12-11",
       "routes": [
-        "volcengine-agent-plan/glm-5.3-flash#high",
+        "volcengine-agent-plan/glm-5.3-flash#high"
+      ],
+      "counted": false,
+      "not_counted_reason": "tasks 0 below MIN_COUNT 5",
+      "window": {
+        "from": "2026-12-11",
+        "to": "2026-12-11"
+      },
+      "tasks": 0,
+      "known": null,
+      "accepted": 0,
+      "first_round_accepted": null,
+      "rework_rounds": null,
+      "gate_runs": 4,
+      "escapes": 0,
+      "provider_errors": 0,
+      "tokens": null,
+      "tokens_note": "real-work source has no four-class producer-round split"
+    },
+    {
+      "model": {
+        "key": "glm-5.3-flash",
+        "canonical_id": null,
+        "family": null
+      },
+      "effort": "high",
+      "role_type": "tests",
+      "area": "real_work",
+      "suite": null,
+      "evidence_date": "2026-12-11",
+      "routes": [
+        "volcengine-agent-plan/glm-5.3-flash#high"
+      ],
+      "counted": false,
+      "not_counted_reason": "tasks 0 below MIN_COUNT 5",
+      "window": {
+        "from": "2026-12-11",
+        "to": "2026-12-11"
+      },
+      "tasks": 0,
+      "known": null,
+      "accepted": 0,
+      "first_round_accepted": null,
+      "rework_rounds": null,
+      "gate_runs": 1,
+      "escapes": 0,
+      "provider_errors": 0,
+      "tokens": null,
+      "tokens_note": "real-work source has no four-class producer-round split"
+    },
+    {
+      "model": {
+        "key": "glm-5.3-flash",
+        "canonical_id": null,
+        "family": null
+      },
+      "effort": "low",
+      "role_type": "record",
+      "area": "real_work",
+      "suite": null,
+      "evidence_date": "2026-12-11",
+      "routes": [
         "volcengine-agent-plan/glm-5.3-flash#low"
       ],
       "counted": false,
-      "not_counted_reason": "routes of mixed effort",
+      "not_counted_reason": "tasks 0 below MIN_COUNT 5",
       "window": {
-        "from": "2026-12-10",
-        "to": "2026-12-10"
+        "from": "2026-12-11",
+        "to": "2026-12-11"
       },
-      "tasks": 1,
-      "known": 5,
-      "accepted": 1,
+      "tasks": 0,
+      "known": null,
+      "accepted": 0,
       "first_round_accepted": null,
-      "rework_rounds": 0,
-      "gate_runs": 7,
+      "rework_rounds": null,
+      "gate_runs": 2,
       "escapes": 0,
       "provider_errors": 0,
+      "tokens": null,
+      "tokens_note": "real-work source has no four-class producer-round split"
+    },
+    {
+      "model": {
+        "key": "y",
+        "canonical_id": null,
+        "family": null
+      },
+      "effort": "default",
+      "role_type": "build",
+      "area": "real_work",
+      "suite": null,
+      "evidence_date": "2026-12-11",
+      "routes": [
+        "x/y"
+      ],
+      "counted": false,
+      "not_counted_reason": "tasks 0 below MIN_COUNT 5",
+      "window": {
+        "from": "2026-12-11",
+        "to": "2026-12-11"
+      },
+      "tasks": 0,
+      "known": null,
+      "accepted": 0,
+      "first_round_accepted": null,
+      "rework_rounds": null,
+      "gate_runs": 4,
+      "escapes": 0,
+      "provider_errors": 0,
+      "tokens": null,
+      "tokens_note": "real-work source has no four-class producer-round split"
+    },
+    {
+      "model": {
+        "key": "qwen3.8-max",
+        "canonical_id": null,
+        "family": null
+      },
+      "effort": "high",
+      "role_type": "acceptance",
+      "area": "real_work",
+      "suite": null,
+      "evidence_date": "2026-12-11",
+      "routes": [
+        "bailian-token-plan/qwen3.8-max#high"
+      ],
+      "counted": true,
+      "not_counted_reason": null,
+      "window": {
+        "from": "2026-12-11",
+        "to": "2026-12-11"
+      },
+      "tasks": null,
+      "known": null,
+      "accepted": null,
+      "first_round_accepted": null,
+      "rework_rounds": null,
+      "gate_runs": 6,
+      "escapes": 0,
+      "provider_errors": 1,
+      "tokens": null,
+      "tokens_note": "real-work source has no four-class producer-round split"
+    },
+    {
+      "model": {
+        "key": "opus",
+        "canonical_id": null,
+        "family": null
+      },
+      "effort": "high",
+      "role_type": "acceptance",
+      "area": "real_work",
+      "suite": null,
+      "evidence_date": "2026-12-11",
+      "routes": [
+        "claude-agent/opus#high"
+      ],
+      "counted": false,
+      "not_counted_reason": "runs 2 below MIN_COUNT 5",
+      "window": {
+        "from": "2026-12-11",
+        "to": "2026-12-11"
+      },
+      "tasks": null,
+      "known": null,
+      "accepted": null,
+      "first_round_accepted": null,
+      "rework_rounds": null,
+      "gate_runs": 2,
+      "escapes": 0,
+      "provider_errors": 3,
+      "tokens": null,
+      "tokens_note": "real-work source has no four-class producer-round split"
+    },
+    {
+      "model": {
+        "key": "sonnet",
+        "canonical_id": null,
+        "family": null
+      },
+      "effort": "unrecorded",
+      "role_type": "acceptance",
+      "area": "real_work",
+      "suite": null,
+      "evidence_date": "2026-12-11",
+      "routes": [
+        "claude-agent/sonnet#max"
+      ],
+      "counted": false,
+      "not_counted_reason": "route variant outside effort value set",
+      "window": {
+        "from": "2026-12-11",
+        "to": "2026-12-11"
+      },
+      "tasks": null,
+      "known": null,
+      "accepted": null,
+      "first_round_accepted": null,
+      "rework_rounds": null,
+      "gate_runs": 29,
+      "escapes": 0,
+      "provider_errors": 0,
+      "tokens": null,
+      "tokens_note": "real-work source has no four-class producer-round split"
+    },
+    {
+      "model": {
+        "key": "sonnet",
+        "canonical_id": null,
+        "family": null
+      },
+      "effort": "xhigh",
+      "role_type": "acceptance",
+      "area": "real_work",
+      "suite": null,
+      "evidence_date": "2026-12-11",
+      "routes": [
+        "claude-agent/sonnet#xhigh"
+      ],
+      "counted": true,
+      "not_counted_reason": null,
+      "window": {
+        "from": "2026-12-11",
+        "to": "2026-12-11"
+      },
+      "tasks": null,
+      "known": null,
+      "accepted": null,
+      "first_round_accepted": null,
+      "rework_rounds": null,
+      "gate_runs": 138,
+      "escapes": 0,
+      "provider_errors": 7,
       "tokens": null,
       "tokens_note": "real-work source has no four-class producer-round split"
     },
@@ -3039,18 +5141,18 @@
       "role_type": "acceptance",
       "area": "real_work",
       "suite": null,
-      "evidence_date": "2026-12-10",
+      "evidence_date": "2026-12-11",
       "routes": [
-        "claude-code/claude-fable-5-2[1m]#high"
+        "claude-code/claude-fable-5-2#high"
       ],
       "counted": true,
       "not_counted_reason": null,
       "window": {
-        "from": "2026-12-10",
-        "to": "2026-12-10"
+        "from": "2026-12-11",
+        "to": "2026-12-11"
       },
       "tasks": null,
-      "known": 16,
+      "known": null,
       "accepted": null,
       "first_round_accepted": null,
       "rework_rounds": null,
@@ -3066,218 +5168,26 @@
         "canonical_id": null,
         "family": null
       },
-      "effort": "unrecorded",
-      "role_type": "acceptance",
-      "area": "real_work",
-      "suite": null,
-      "evidence_date": "2026-12-10",
-      "routes": [
-        "claude-code/claude-opus-5-5",
-        "claude-code/claude-opus-5-5[1m]",
-        "claude-code/claude-opus-5-5[1m]#high",
-        "claude-code/claude-opus-5-5[1m]#medium"
-      ],
-      "counted": false,
-      "not_counted_reason": "routes of mixed effort",
-      "window": {
-        "from": "2026-12-10",
-        "to": "2026-12-10"
-      },
-      "tasks": null,
-      "known": 50,
-      "accepted": null,
-      "first_round_accepted": null,
-      "rework_rounds": null,
-      "gate_runs": 50,
-      "escapes": 0,
-      "provider_errors": 1,
-      "tokens": null,
-      "tokens_note": "real-work source has no four-class producer-round split"
-    },
-    {
-      "model": {
-        "key": "opus",
-        "canonical_id": null,
-        "family": null
-      },
-      "effort": "unrecorded",
-      "role_type": "acceptance",
-      "area": "real_work",
-      "suite": null,
-      "evidence_date": "2026-12-10",
-      "routes": [
-        "claude-agent/opus#high",
-        "claude-agent/opus#medium"
-      ],
-      "counted": false,
-      "not_counted_reason": "routes of mixed effort",
-      "window": {
-        "from": "2026-12-10",
-        "to": "2026-12-10"
-      },
-      "tasks": null,
-      "known": 60,
-      "accepted": null,
-      "first_round_accepted": null,
-      "rework_rounds": null,
-      "gate_runs": 60,
-      "escapes": 2,
-      "provider_errors": 6,
-      "tokens": null,
-      "tokens_note": "real-work source has no four-class producer-round split"
-    },
-    {
-      "model": {
-        "key": "gpt-6.1-sol",
-        "canonical_id": null,
-        "family": null
-      },
       "effort": "high",
       "role_type": "acceptance",
       "area": "real_work",
       "suite": null,
-      "evidence_date": "2026-12-10",
+      "evidence_date": "2026-12-11",
       "routes": [
-        "openai/gpt-6.1-sol#high"
-      ],
-      "counted": true,
-      "not_counted_reason": null,
-      "window": {
-        "from": "2026-12-10",
-        "to": "2026-12-10"
-      },
-      "tasks": null,
-      "known": 187,
-      "accepted": null,
-      "first_round_accepted": null,
-      "rework_rounds": null,
-      "gate_runs": 187,
-      "escapes": 0,
-      "provider_errors": 6,
-      "tokens": null,
-      "tokens_note": "real-work source has no four-class producer-round split"
-    },
-    {
-      "model": {
-        "key": "gpt-6.2-sol",
-        "canonical_id": null,
-        "family": "GPT Sol"
-      },
-      "effort": "high",
-      "role_type": "acceptance",
-      "area": "real_work",
-      "suite": null,
-      "evidence_date": "2026-12-10",
-      "routes": [
-        "openai/gpt-6.2-sol#high"
-      ],
-      "counted": true,
-      "not_counted_reason": null,
-      "window": {
-        "from": "2026-12-10",
-        "to": "2026-12-10"
-      },
-      "tasks": null,
-      "known": 970,
-      "accepted": null,
-      "first_round_accepted": null,
-      "rework_rounds": null,
-      "gate_runs": 970,
-      "escapes": 0,
-      "provider_errors": 38,
-      "tokens": null,
-      "tokens_note": "real-work source has no four-class producer-round split"
-    },
-    {
-      "model": {
-        "key": "k3.1-pro",
-        "canonical_id": null,
-        "family": null
-      },
-      "effort": "unrecorded",
-      "role_type": "acceptance",
-      "area": "real_work",
-      "suite": null,
-      "evidence_date": "2026-12-10",
-      "routes": [
-        "kimi-code-plan-cn/k3.1-pro",
-        "kimi-code-plan-cn/k3.1-pro#high"
+        "claude-code/claude-opus-5-5#high"
       ],
       "counted": false,
-      "not_counted_reason": "routes of mixed effort",
+      "not_counted_reason": "runs 2 below MIN_COUNT 5",
       "window": {
-        "from": "2026-12-10",
-        "to": "2026-12-10"
+        "from": "2026-12-11",
+        "to": "2026-12-11"
       },
       "tasks": null,
-      "known": 28,
+      "known": null,
       "accepted": null,
       "first_round_accepted": null,
       "rework_rounds": null,
-      "gate_runs": 28,
-      "escapes": 0,
-      "provider_errors": 1,
-      "tokens": null,
-      "tokens_note": "real-work source has no four-class producer-round split"
-    },
-    {
-      "model": {
-        "key": "muse-spark-1.3-contributor",
-        "canonical_id": null,
-        "family": "Go"
-      },
-      "effort": "unrecorded",
-      "role_type": "acceptance",
-      "area": "real_work",
-      "suite": null,
-      "evidence_date": "2026-12-10",
-      "routes": [
-        "opencode-go/muse-spark-1.3-contributor",
-        "opencode-go/muse-spark-1.3-contributor#high"
-      ],
-      "counted": false,
-      "not_counted_reason": "routes of mixed effort",
-      "window": {
-        "from": "2026-12-10",
-        "to": "2026-12-10"
-      },
-      "tasks": null,
-      "known": 177,
-      "accepted": null,
-      "first_round_accepted": null,
-      "rework_rounds": null,
-      "gate_runs": 177,
-      "escapes": 0,
-      "provider_errors": 11,
-      "tokens": null,
-      "tokens_note": "real-work source has no four-class producer-round split"
-    },
-    {
-      "model": {
-        "key": "gpt-6-sol",
-        "canonical_id": null,
-        "family": null
-      },
-      "effort": "high",
-      "role_type": "acceptance",
-      "area": "real_work",
-      "suite": null,
-      "evidence_date": "2026-12-10",
-      "routes": [
-        "openai/gpt-6-sol#high"
-      ],
-      "counted": true,
-      "not_counted_reason": null,
-      "window": {
-        "from": "2026-12-10",
-        "to": "2026-12-10"
-      },
-      "tasks": null,
-      "known": 7,
-      "accepted": null,
-      "first_round_accepted": null,
-      "rework_rounds": null,
-      "gate_runs": 7,
+      "gate_runs": 2,
       "escapes": 0,
       "provider_errors": 0,
       "tokens": null,
@@ -3285,33 +5195,63 @@
     },
     {
       "model": {
-        "key": "sonnet",
+        "key": "claude-opus-5-5",
         "canonical_id": null,
         "family": null
       },
-      "effort": "unrecorded",
+      "effort": "medium",
       "role_type": "acceptance",
       "area": "real_work",
       "suite": null,
-      "evidence_date": "2026-12-10",
+      "evidence_date": "2026-12-11",
       "routes": [
-        "claude-agent/sonnet#max",
-        "claude-agent/sonnet#xhigh"
+        "claude-code/claude-opus-5-5#medium"
       ],
-      "counted": false,
-      "not_counted_reason": "routes of mixed effort",
+      "counted": true,
+      "not_counted_reason": null,
       "window": {
-        "from": "2026-12-10",
-        "to": "2026-12-10"
+        "from": "2026-12-11",
+        "to": "2026-12-11"
       },
       "tasks": null,
-      "known": 296,
+      "known": null,
       "accepted": null,
       "first_round_accepted": null,
       "rework_rounds": null,
-      "gate_runs": 296,
+      "gate_runs": 8,
       "escapes": 0,
-      "provider_errors": 17,
+      "provider_errors": 0,
+      "tokens": null,
+      "tokens_note": "real-work source has no four-class producer-round split"
+    },
+    {
+      "model": {
+        "key": "claude-sonnet-5-5",
+        "canonical_id": null,
+        "family": null
+      },
+      "effort": "high",
+      "role_type": "acceptance",
+      "area": "real_work",
+      "suite": null,
+      "evidence_date": "2026-12-11",
+      "routes": [
+        "claude-code/claude-sonnet-5-5#high"
+      ],
+      "counted": true,
+      "not_counted_reason": null,
+      "window": {
+        "from": "2026-12-11",
+        "to": "2026-12-11"
+      },
+      "tasks": null,
+      "known": null,
+      "accepted": null,
+      "first_round_accepted": null,
+      "rework_rounds": null,
+      "gate_runs": 13,
+      "escapes": 0,
+      "provider_errors": 0,
       "tokens": null,
       "tokens_note": "real-work source has no four-class producer-round split"
     },
@@ -3325,496 +5265,24 @@
       "role_type": "acceptance",
       "area": "real_work",
       "suite": null,
-      "evidence_date": "2026-12-10",
+      "evidence_date": "2026-12-11",
       "routes": [
-        "claude-code/claude-sonnet-5-5",
-        "claude-code/claude-sonnet-5-5#high",
         "claude-code/claude-sonnet-5-5#max"
-      ],
-      "counted": false,
-      "not_counted_reason": "routes of mixed effort",
-      "window": {
-        "from": "2026-12-10",
-        "to": "2026-12-10"
-      },
-      "tasks": null,
-      "known": 301,
-      "accepted": null,
-      "first_round_accepted": null,
-      "rework_rounds": null,
-      "gate_runs": 301,
-      "escapes": 0,
-      "provider_errors": 1,
-      "tokens": null,
-      "tokens_note": "real-work source has no four-class producer-round split"
-    },
-    {
-      "model": {
-        "key": "stepfun-ai/step-5-preview",
-        "canonical_id": null,
-        "family": null
-      },
-      "effort": "unrecorded",
-      "role_type": "acceptance",
-      "area": "real_work",
-      "suite": null,
-      "evidence_date": "2026-12-10",
-      "routes": [
-        "nvidia/stepfun-ai/step-5-preview",
-        "nvidia/stepfun-ai/step-5-preview#high"
-      ],
-      "counted": false,
-      "not_counted_reason": "routes of mixed effort",
-      "window": {
-        "from": "2026-12-10",
-        "to": "2026-12-10"
-      },
-      "tasks": null,
-      "known": 78,
-      "accepted": null,
-      "first_round_accepted": null,
-      "rework_rounds": null,
-      "gate_runs": 78,
-      "escapes": 0,
-      "provider_errors": 2,
-      "tokens": null,
-      "tokens_note": "real-work source has no four-class producer-round split"
-    },
-    {
-      "model": {
-        "key": "qwen3.8-max",
-        "canonical_id": null,
-        "family": null
-      },
-      "effort": "high",
-      "role_type": "acceptance",
-      "area": "real_work",
-      "suite": null,
-      "evidence_date": "2026-12-10",
-      "routes": [
-        "bailian-token-plan/qwen3.8-max#high"
-      ],
-      "counted": true,
-      "not_counted_reason": null,
-      "window": {
-        "from": "2026-12-10",
-        "to": "2026-12-10"
-      },
-      "tasks": null,
-      "known": 30,
-      "accepted": null,
-      "first_round_accepted": null,
-      "rework_rounds": null,
-      "gate_runs": 30,
-      "escapes": 0,
-      "provider_errors": 1,
-      "tokens": null,
-      "tokens_note": "real-work source has no four-class producer-round split"
-    },
-    {
-      "model": {
-        "key": "glm-5.3",
-        "canonical_id": null,
-        "family": null
-      },
-      "effort": "high",
-      "role_type": "acceptance",
-      "area": "real_work",
-      "suite": null,
-      "evidence_date": "2026-12-10",
-      "routes": [
-        "opencode-go/glm-5.3#high"
-      ],
-      "counted": true,
-      "not_counted_reason": null,
-      "window": {
-        "from": "2026-12-10",
-        "to": "2026-12-10"
-      },
-      "tasks": null,
-      "known": 260,
-      "accepted": null,
-      "first_round_accepted": null,
-      "rework_rounds": null,
-      "gate_runs": 260,
-      "escapes": 0,
-      "provider_errors": 5,
-      "tokens": null,
-      "tokens_note": "real-work source has no four-class producer-round split"
-    },
-    {
-      "model": {
-        "key": "deepseek-flash",
-        "canonical_id": null,
-        "family": null
-      },
-      "effort": "high",
-      "role_type": "acceptance",
-      "area": "real_work",
-      "suite": null,
-      "evidence_date": "2026-12-10",
-      "routes": [
-        "deepseek/deepseek-flash#high"
-      ],
-      "counted": true,
-      "not_counted_reason": null,
-      "window": {
-        "from": "2026-12-10",
-        "to": "2026-12-10"
-      },
-      "tasks": null,
-      "known": 62,
-      "accepted": null,
-      "first_round_accepted": null,
-      "rework_rounds": null,
-      "gate_runs": 62,
-      "escapes": 0,
-      "provider_errors": 3,
-      "tokens": null,
-      "tokens_note": "real-work source has no four-class producer-round split"
-    },
-    {
-      "model": {
-        "key": "deepseek-v4.1-flash",
-        "canonical_id": null,
-        "family": null
-      },
-      "effort": "high",
-      "role_type": "acceptance",
-      "area": "real_work",
-      "suite": null,
-      "evidence_date": "2026-12-10",
-      "routes": [
-        "opencode/deepseek-v4.1-flash#high"
-      ],
-      "counted": true,
-      "not_counted_reason": null,
-      "window": {
-        "from": "2026-12-10",
-        "to": "2026-12-10"
-      },
-      "tasks": null,
-      "known": 50,
-      "accepted": null,
-      "first_round_accepted": null,
-      "rework_rounds": null,
-      "gate_runs": 50,
-      "escapes": 0,
-      "provider_errors": 18,
-      "tokens": null,
-      "tokens_note": "real-work source has no four-class producer-round split"
-    },
-    {
-      "model": {
-        "key": "deepseek-v4.1-flash-free",
-        "canonical_id": null,
-        "family": null
-      },
-      "effort": "high",
-      "role_type": "acceptance",
-      "area": "real_work",
-      "suite": null,
-      "evidence_date": "2026-12-10",
-      "routes": [
-        "opencode/deepseek-v4.1-flash-free#high"
-      ],
-      "counted": true,
-      "not_counted_reason": null,
-      "window": {
-        "from": "2026-12-10",
-        "to": "2026-12-10"
-      },
-      "tasks": null,
-      "known": 64,
-      "accepted": null,
-      "first_round_accepted": null,
-      "rework_rounds": null,
-      "gate_runs": 64,
-      "escapes": 0,
-      "provider_errors": 12,
-      "tokens": null,
-      "tokens_note": "real-work source has no four-class producer-round split"
-    },
-    {
-      "model": {
-        "key": "deepseek-v4.1-flash",
-        "canonical_id": null,
-        "family": "DeepSeek Flash"
-      },
-      "effort": "default",
-      "role_type": "acceptance",
-      "area": "real_work",
-      "suite": null,
-      "evidence_date": "2026-12-10",
-      "routes": [
-        "opencode-go/deepseek-v4.1-flash"
-      ],
-      "counted": true,
-      "not_counted_reason": null,
-      "window": {
-        "from": "2026-12-10",
-        "to": "2026-12-10"
-      },
-      "tasks": null,
-      "known": 89,
-      "accepted": null,
-      "first_round_accepted": null,
-      "rework_rounds": null,
-      "gate_runs": 89,
-      "escapes": 0,
-      "provider_errors": 2,
-      "tokens": null,
-      "tokens_note": "real-work source has no four-class producer-round split"
-    },
-    {
-      "model": {
-        "key": "glm-5.3-flash-free",
-        "canonical_id": null,
-        "family": null
-      },
-      "effort": "unrecorded",
-      "role_type": "acceptance",
-      "area": "real_work",
-      "suite": null,
-      "evidence_date": "2026-12-10",
-      "routes": [
-        "opencode/glm-5.3-flash-free",
-        "opencode/glm-5.3-flash-free#high"
-      ],
-      "counted": false,
-      "not_counted_reason": "routes of mixed effort",
-      "window": {
-        "from": "2026-12-10",
-        "to": "2026-12-10"
-      },
-      "tasks": null,
-      "known": 10,
-      "accepted": null,
-      "first_round_accepted": null,
-      "rework_rounds": null,
-      "gate_runs": 10,
-      "escapes": 0,
-      "provider_errors": 3,
-      "tokens": null,
-      "tokens_note": "real-work source has no four-class producer-round split"
-    },
-    {
-      "model": {
-        "key": "glm-5.3-flash",
-        "canonical_id": null,
-        "family": "GLM Flash"
-      },
-      "effort": "unrecorded",
-      "role_type": "acceptance",
-      "area": "real_work",
-      "suite": null,
-      "evidence_date": "2026-12-10",
-      "routes": [
-        "volcengine-agent-plan/glm-5.3-flash",
-        "volcengine-agent-plan/glm-5.3-flash#high"
-      ],
-      "counted": false,
-      "not_counted_reason": "routes of mixed effort",
-      "window": {
-        "from": "2026-12-10",
-        "to": "2026-12-10"
-      },
-      "tasks": null,
-      "known": 18,
-      "accepted": null,
-      "first_round_accepted": null,
-      "rework_rounds": null,
-      "gate_runs": 18,
-      "escapes": 0,
-      "provider_errors": 2,
-      "tokens": null,
-      "tokens_note": "real-work source has no four-class producer-round split"
-    },
-    {
-      "model": {
-        "key": "minimax-m3",
-        "canonical_id": null,
-        "family": null
-      },
-      "effort": "unrecorded",
-      "role_type": "acceptance",
-      "area": "real_work",
-      "suite": null,
-      "evidence_date": "2026-12-10",
-      "routes": [
-        "minimax-cn-coding-plan/MiniMax-M3",
-        "minimax-cn-coding-plan/MiniMax-M3#high"
-      ],
-      "counted": false,
-      "not_counted_reason": "routes of mixed effort",
-      "window": {
-        "from": "2026-12-10",
-        "to": "2026-12-10"
-      },
-      "tasks": null,
-      "known": 40,
-      "accepted": null,
-      "first_round_accepted": null,
-      "rework_rounds": null,
-      "gate_runs": 40,
-      "escapes": 0,
-      "provider_errors": 0,
-      "tokens": null,
-      "tokens_note": "real-work source has no four-class producer-round split"
-    },
-    {
-      "model": {
-        "key": "minimax-m3.1-flash",
-        "canonical_id": null,
-        "family": "MiniMax M3.1 Flash"
-      },
-      "effort": "default",
-      "role_type": "acceptance",
-      "area": "real_work",
-      "suite": null,
-      "evidence_date": "2026-12-10",
-      "routes": [
-        "minimax-cn-coding-plan/MiniMax-M3.1-Flash"
-      ],
-      "counted": true,
-      "not_counted_reason": null,
-      "window": {
-        "from": "2026-12-10",
-        "to": "2026-12-10"
-      },
-      "tasks": null,
-      "known": 175,
-      "accepted": null,
-      "first_round_accepted": null,
-      "rework_rounds": null,
-      "gate_runs": 175,
-      "escapes": 6,
-      "provider_errors": 4,
-      "tokens": null,
-      "tokens_note": "real-work source has no four-class producer-round split"
-    },
-    {
-      "model": {
-        "key": "minimaxai/minimax-m3.1-flash",
-        "canonical_id": null,
-        "family": null
-      },
-      "effort": "unrecorded",
-      "role_type": "acceptance",
-      "area": "real_work",
-      "suite": null,
-      "evidence_date": "2026-12-10",
-      "routes": [
-        "nvidia/minimaxai/minimax-m3.1-flash#thinking"
       ],
       "counted": false,
       "not_counted_reason": "route variant outside effort value set",
       "window": {
-        "from": "2026-12-10",
-        "to": "2026-12-10"
+        "from": "2026-12-11",
+        "to": "2026-12-11"
       },
       "tasks": null,
-      "known": 16,
+      "known": null,
       "accepted": null,
       "first_round_accepted": null,
       "rework_rounds": null,
-      "gate_runs": 16,
+      "gate_runs": 77,
       "escapes": 0,
       "provider_errors": 0,
-      "tokens": null,
-      "tokens_note": "real-work source has no four-class producer-round split"
-    },
-    {
-      "model": {
-        "key": "minimax-m3.1-flash-free",
-        "canonical_id": null,
-        "family": null
-      },
-      "effort": "high",
-      "role_type": "acceptance",
-      "area": "real_work",
-      "suite": null,
-      "evidence_date": "2026-12-10",
-      "routes": [
-        "opencode/minimax-m3.1-flash-free#high"
-      ],
-      "counted": true,
-      "not_counted_reason": null,
-      "window": {
-        "from": "2026-12-10",
-        "to": "2026-12-10"
-      },
-      "tasks": null,
-      "known": 24,
-      "accepted": null,
-      "first_round_accepted": null,
-      "rework_rounds": null,
-      "gate_runs": 24,
-      "escapes": 0,
-      "provider_errors": 0,
-      "tokens": null,
-      "tokens_note": "real-work source has no four-class producer-round split"
-    },
-    {
-      "model": {
-        "key": "mimo-v2.6-flash",
-        "canonical_id": null,
-        "family": "Go"
-      },
-      "effort": "default",
-      "role_type": "acceptance",
-      "area": "real_work",
-      "suite": null,
-      "evidence_date": "2026-12-10",
-      "routes": [
-        "opencode-go/mimo-v2.6-flash"
-      ],
-      "counted": true,
-      "not_counted_reason": null,
-      "window": {
-        "from": "2026-12-10",
-        "to": "2026-12-10"
-      },
-      "tasks": null,
-      "known": 113,
-      "accepted": null,
-      "first_round_accepted": null,
-      "rework_rounds": null,
-      "gate_runs": 113,
-      "escapes": 0,
-      "provider_errors": 4,
-      "tokens": null,
-      "tokens_note": "real-work source has no four-class producer-round split"
-    },
-    {
-      "model": {
-        "key": "kimi-for-coding",
-        "canonical_id": null,
-        "family": null
-      },
-      "effort": "unrecorded",
-      "role_type": "acceptance",
-      "area": "real_work",
-      "suite": null,
-      "evidence_date": "2026-12-10",
-      "routes": [
-        "kimi-code-plan-cn/kimi-for-coding",
-        "kimi-code-plan-cn/kimi-for-coding#high"
-      ],
-      "counted": false,
-      "not_counted_reason": "routes of mixed effort",
-      "window": {
-        "from": "2026-12-10",
-        "to": "2026-12-10"
-      },
-      "tasks": null,
-      "known": 223,
-      "accepted": null,
-      "first_round_accepted": null,
-      "rework_rounds": null,
-      "gate_runs": 223,
-      "escapes": 0,
-      "provider_errors": 6,
       "tokens": null,
       "tokens_note": "real-work source has no four-class producer-round split"
     },
@@ -3828,18 +5296,18 @@
       "role_type": "acceptance",
       "area": "real_work",
       "suite": null,
-      "evidence_date": "2026-12-10",
+      "evidence_date": "2026-12-11",
       "routes": [
         "coding-plan/doubao-seed-evolving#high"
       ],
       "counted": false,
       "not_counted_reason": "runs 1 below MIN_COUNT 5",
       "window": {
-        "from": "2026-12-10",
-        "to": "2026-12-10"
+        "from": "2026-12-11",
+        "to": "2026-12-11"
       },
       "tasks": null,
-      "known": 1,
+      "known": null,
       "accepted": null,
       "first_round_accepted": null,
       "rework_rounds": null,
@@ -3859,18 +5327,700 @@
       "role_type": "acceptance",
       "area": "real_work",
       "suite": null,
-      "evidence_date": "2026-12-10",
+      "evidence_date": "2026-12-11",
       "routes": [
         "coding-plan/glm-5.3-flash#high"
       ],
       "counted": false,
       "not_counted_reason": "runs 1 below MIN_COUNT 5",
       "window": {
-        "from": "2026-12-10",
-        "to": "2026-12-10"
+        "from": "2026-12-11",
+        "to": "2026-12-11"
       },
       "tasks": null,
-      "known": 1,
+      "known": null,
+      "accepted": null,
+      "first_round_accepted": null,
+      "rework_rounds": null,
+      "gate_runs": 1,
+      "escapes": 0,
+      "provider_errors": 0,
+      "tokens": null,
+      "tokens_note": "real-work source has no four-class producer-round split"
+    },
+    {
+      "model": {
+        "key": "deepseek-flash",
+        "canonical_id": null,
+        "family": null
+      },
+      "effort": "high",
+      "role_type": "acceptance",
+      "area": "real_work",
+      "suite": null,
+      "evidence_date": "2026-12-11",
+      "routes": [
+        "deepseek/deepseek-flash#high"
+      ],
+      "counted": false,
+      "not_counted_reason": "runs 3 below MIN_COUNT 5",
+      "window": {
+        "from": "2026-12-11",
+        "to": "2026-12-11"
+      },
+      "tasks": null,
+      "known": null,
+      "accepted": null,
+      "first_round_accepted": null,
+      "rework_rounds": null,
+      "gate_runs": 3,
+      "escapes": 0,
+      "provider_errors": 0,
+      "tokens": null,
+      "tokens_note": "real-work source has no four-class producer-round split"
+    },
+    {
+      "model": {
+        "key": "k3.1-pro",
+        "canonical_id": null,
+        "family": null
+      },
+      "effort": "high",
+      "role_type": "acceptance",
+      "area": "real_work",
+      "suite": null,
+      "evidence_date": "2026-12-11",
+      "routes": [
+        "kimi-code-plan-cn/k3.1-pro#high"
+      ],
+      "counted": true,
+      "not_counted_reason": null,
+      "window": {
+        "from": "2026-12-11",
+        "to": "2026-12-11"
+      },
+      "tasks": null,
+      "known": null,
+      "accepted": null,
+      "first_round_accepted": null,
+      "rework_rounds": null,
+      "gate_runs": 26,
+      "escapes": 0,
+      "provider_errors": 1,
+      "tokens": null,
+      "tokens_note": "real-work source has no four-class producer-round split"
+    },
+    {
+      "model": {
+        "key": "kimi-for-coding",
+        "canonical_id": null,
+        "family": null
+      },
+      "effort": "default",
+      "role_type": "acceptance",
+      "area": "real_work",
+      "suite": null,
+      "evidence_date": "2026-12-11",
+      "routes": [
+        "kimi-code-plan-cn/kimi-for-coding"
+      ],
+      "counted": false,
+      "not_counted_reason": "runs 2 below MIN_COUNT 5",
+      "window": {
+        "from": "2026-12-11",
+        "to": "2026-12-11"
+      },
+      "tasks": null,
+      "known": null,
+      "accepted": null,
+      "first_round_accepted": null,
+      "rework_rounds": null,
+      "gate_runs": 2,
+      "escapes": 0,
+      "provider_errors": 0,
+      "tokens": null,
+      "tokens_note": "real-work source has no four-class producer-round split"
+    },
+    {
+      "model": {
+        "key": "kimi-for-coding",
+        "canonical_id": null,
+        "family": null
+      },
+      "effort": "high",
+      "role_type": "acceptance",
+      "area": "real_work",
+      "suite": null,
+      "evidence_date": "2026-12-11",
+      "routes": [
+        "kimi-code-plan-cn/kimi-for-coding#high"
+      ],
+      "counted": false,
+      "not_counted_reason": "runs 1 below MIN_COUNT 5",
+      "window": {
+        "from": "2026-12-11",
+        "to": "2026-12-11"
+      },
+      "tasks": null,
+      "known": null,
+      "accepted": null,
+      "first_round_accepted": null,
+      "rework_rounds": null,
+      "gate_runs": 1,
+      "escapes": 0,
+      "provider_errors": 0,
+      "tokens": null,
+      "tokens_note": "real-work source has no four-class producer-round split"
+    },
+    {
+      "model": {
+        "key": "minimax-m3",
+        "canonical_id": null,
+        "family": null
+      },
+      "effort": "high",
+      "role_type": "acceptance",
+      "area": "real_work",
+      "suite": null,
+      "evidence_date": "2026-12-11",
+      "routes": [
+        "minimax-cn-coding-plan/MiniMax-M3#high"
+      ],
+      "counted": false,
+      "not_counted_reason": "runs 1 below MIN_COUNT 5",
+      "window": {
+        "from": "2026-12-11",
+        "to": "2026-12-11"
+      },
+      "tasks": null,
+      "known": null,
+      "accepted": null,
+      "first_round_accepted": null,
+      "rework_rounds": null,
+      "gate_runs": 1,
+      "escapes": 0,
+      "provider_errors": 0,
+      "tokens": null,
+      "tokens_note": "real-work source has no four-class producer-round split"
+    },
+    {
+      "model": {
+        "key": "minimax-m3.1-flash",
+        "canonical_id": null,
+        "family": "MiniMax M3.1 Flash"
+      },
+      "effort": "default",
+      "role_type": "acceptance",
+      "area": "real_work",
+      "suite": null,
+      "evidence_date": "2026-12-11",
+      "routes": [
+        "minimax-cn-coding-plan/MiniMax-M3.1-Flash"
+      ],
+      "counted": false,
+      "not_counted_reason": "runs 4 below MIN_COUNT 5",
+      "window": {
+        "from": "2026-12-11",
+        "to": "2026-12-11"
+      },
+      "tasks": null,
+      "known": null,
+      "accepted": null,
+      "first_round_accepted": null,
+      "rework_rounds": null,
+      "gate_runs": 4,
+      "escapes": 0,
+      "provider_errors": 0,
+      "tokens": null,
+      "tokens_note": "real-work source has no four-class producer-round split"
+    },
+    {
+      "model": {
+        "key": "minimaxai/minimax-m3.1-flash",
+        "canonical_id": null,
+        "family": null
+      },
+      "effort": "unrecorded",
+      "role_type": "acceptance",
+      "area": "real_work",
+      "suite": null,
+      "evidence_date": "2026-12-11",
+      "routes": [
+        "nvidia/minimaxai/minimax-m3.1-flash#thinking"
+      ],
+      "counted": false,
+      "not_counted_reason": "route variant outside effort value set",
+      "window": {
+        "from": "2026-12-11",
+        "to": "2026-12-11"
+      },
+      "tasks": null,
+      "known": null,
+      "accepted": null,
+      "first_round_accepted": null,
+      "rework_rounds": null,
+      "gate_runs": 1,
+      "escapes": 0,
+      "provider_errors": 0,
+      "tokens": null,
+      "tokens_note": "real-work source has no four-class producer-round split"
+    },
+    {
+      "model": {
+        "key": "stepfun-ai/step-5-preview",
+        "canonical_id": null,
+        "family": null
+      },
+      "effort": "high",
+      "role_type": "acceptance",
+      "area": "real_work",
+      "suite": null,
+      "evidence_date": "2026-12-11",
+      "routes": [
+        "nvidia/stepfun-ai/step-5-preview#high"
+      ],
+      "counted": true,
+      "not_counted_reason": null,
+      "window": {
+        "from": "2026-12-11",
+        "to": "2026-12-11"
+      },
+      "tasks": null,
+      "known": null,
+      "accepted": null,
+      "first_round_accepted": null,
+      "rework_rounds": null,
+      "gate_runs": 19,
+      "escapes": 0,
+      "provider_errors": 1,
+      "tokens": null,
+      "tokens_note": "real-work source has no four-class producer-round split"
+    },
+    {
+      "model": {
+        "key": "gpt-6-sol",
+        "canonical_id": null,
+        "family": null
+      },
+      "effort": "high",
+      "role_type": "acceptance",
+      "area": "real_work",
+      "suite": null,
+      "evidence_date": "2026-12-11",
+      "routes": [
+        "openai/gpt-6-sol#high"
+      ],
+      "counted": false,
+      "not_counted_reason": "runs 1 below MIN_COUNT 5",
+      "window": {
+        "from": "2026-12-11",
+        "to": "2026-12-11"
+      },
+      "tasks": null,
+      "known": null,
+      "accepted": null,
+      "first_round_accepted": null,
+      "rework_rounds": null,
+      "gate_runs": 1,
+      "escapes": 0,
+      "provider_errors": 0,
+      "tokens": null,
+      "tokens_note": "real-work source has no four-class producer-round split"
+    },
+    {
+      "model": {
+        "key": "gpt-6.1-sol",
+        "canonical_id": null,
+        "family": null
+      },
+      "effort": "high",
+      "role_type": "acceptance",
+      "area": "real_work",
+      "suite": null,
+      "evidence_date": "2026-12-11",
+      "routes": [
+        "openai/gpt-6.1-sol#high"
+      ],
+      "counted": true,
+      "not_counted_reason": null,
+      "window": {
+        "from": "2026-12-11",
+        "to": "2026-12-11"
+      },
+      "tasks": null,
+      "known": null,
+      "accepted": null,
+      "first_round_accepted": null,
+      "rework_rounds": null,
+      "gate_runs": 6,
+      "escapes": 0,
+      "provider_errors": 0,
+      "tokens": null,
+      "tokens_note": "real-work source has no four-class producer-round split"
+    },
+    {
+      "model": {
+        "key": "gpt-6.2-sol",
+        "canonical_id": null,
+        "family": "GPT Sol"
+      },
+      "effort": "high",
+      "role_type": "acceptance",
+      "area": "real_work",
+      "suite": null,
+      "evidence_date": "2026-12-11",
+      "routes": [
+        "openai/gpt-6.2-sol#high"
+      ],
+      "counted": true,
+      "not_counted_reason": null,
+      "window": {
+        "from": "2026-12-11",
+        "to": "2026-12-11"
+      },
+      "tasks": null,
+      "known": null,
+      "accepted": null,
+      "first_round_accepted": null,
+      "rework_rounds": null,
+      "gate_runs": 185,
+      "escapes": 0,
+      "provider_errors": 8,
+      "tokens": null,
+      "tokens_note": "real-work source has no four-class producer-round split"
+    },
+    {
+      "model": {
+        "key": "deepseek-v4.1-flash",
+        "canonical_id": null,
+        "family": "DeepSeek Flash"
+      },
+      "effort": "default",
+      "role_type": "acceptance",
+      "area": "real_work",
+      "suite": null,
+      "evidence_date": "2026-12-11",
+      "routes": [
+        "opencode-go/deepseek-v4.1-flash"
+      ],
+      "counted": true,
+      "not_counted_reason": null,
+      "window": {
+        "from": "2026-12-11",
+        "to": "2026-12-11"
+      },
+      "tasks": null,
+      "known": null,
+      "accepted": null,
+      "first_round_accepted": null,
+      "rework_rounds": null,
+      "gate_runs": 10,
+      "escapes": 0,
+      "provider_errors": 0,
+      "tokens": null,
+      "tokens_note": "real-work source has no four-class producer-round split"
+    },
+    {
+      "model": {
+        "key": "glm-5.3",
+        "canonical_id": null,
+        "family": null
+      },
+      "effort": "high",
+      "role_type": "acceptance",
+      "area": "real_work",
+      "suite": null,
+      "evidence_date": "2026-12-11",
+      "routes": [
+        "opencode-go/glm-5.3#high"
+      ],
+      "counted": true,
+      "not_counted_reason": null,
+      "window": {
+        "from": "2026-12-11",
+        "to": "2026-12-11"
+      },
+      "tasks": null,
+      "known": null,
+      "accepted": null,
+      "first_round_accepted": null,
+      "rework_rounds": null,
+      "gate_runs": 43,
+      "escapes": 0,
+      "provider_errors": 1,
+      "tokens": null,
+      "tokens_note": "real-work source has no four-class producer-round split"
+    },
+    {
+      "model": {
+        "key": "mimo-v2.6-flash",
+        "canonical_id": null,
+        "family": "Go"
+      },
+      "effort": "default",
+      "role_type": "acceptance",
+      "area": "real_work",
+      "suite": null,
+      "evidence_date": "2026-12-11",
+      "routes": [
+        "opencode-go/mimo-v2.6-flash"
+      ],
+      "counted": true,
+      "not_counted_reason": null,
+      "window": {
+        "from": "2026-12-11",
+        "to": "2026-12-11"
+      },
+      "tasks": null,
+      "known": null,
+      "accepted": null,
+      "first_round_accepted": null,
+      "rework_rounds": null,
+      "gate_runs": 7,
+      "escapes": 0,
+      "provider_errors": 0,
+      "tokens": null,
+      "tokens_note": "real-work source has no four-class producer-round split"
+    },
+    {
+      "model": {
+        "key": "muse-spark-1.3-contributor",
+        "canonical_id": null,
+        "family": null
+      },
+      "effort": "default",
+      "role_type": "acceptance",
+      "area": "real_work",
+      "suite": null,
+      "evidence_date": "2026-12-11",
+      "routes": [
+        "opencode-go/muse-spark-1.3-contributor"
+      ],
+      "counted": false,
+      "not_counted_reason": "runs 1 below MIN_COUNT 5",
+      "window": {
+        "from": "2026-12-11",
+        "to": "2026-12-11"
+      },
+      "tasks": null,
+      "known": null,
+      "accepted": null,
+      "first_round_accepted": null,
+      "rework_rounds": null,
+      "gate_runs": 1,
+      "escapes": 0,
+      "provider_errors": 0,
+      "tokens": null,
+      "tokens_note": "real-work source has no four-class producer-round split"
+    },
+    {
+      "model": {
+        "key": "muse-spark-1.3-contributor",
+        "canonical_id": null,
+        "family": "Go"
+      },
+      "effort": "high",
+      "role_type": "acceptance",
+      "area": "real_work",
+      "suite": null,
+      "evidence_date": "2026-12-11",
+      "routes": [
+        "opencode-go/muse-spark-1.3-contributor#high"
+      ],
+      "counted": true,
+      "not_counted_reason": null,
+      "window": {
+        "from": "2026-12-11",
+        "to": "2026-12-11"
+      },
+      "tasks": null,
+      "known": null,
+      "accepted": null,
+      "first_round_accepted": null,
+      "rework_rounds": null,
+      "gate_runs": 34,
+      "escapes": 0,
+      "provider_errors": 0,
+      "tokens": null,
+      "tokens_note": "real-work source has no four-class producer-round split"
+    },
+    {
+      "model": {
+        "key": "deepseek-v4.1-flash",
+        "canonical_id": null,
+        "family": null
+      },
+      "effort": "high",
+      "role_type": "acceptance",
+      "area": "real_work",
+      "suite": null,
+      "evidence_date": "2026-12-11",
+      "routes": [
+        "opencode/deepseek-v4.1-flash#high"
+      ],
+      "counted": true,
+      "not_counted_reason": null,
+      "window": {
+        "from": "2026-12-11",
+        "to": "2026-12-11"
+      },
+      "tasks": null,
+      "known": null,
+      "accepted": null,
+      "first_round_accepted": null,
+      "rework_rounds": null,
+      "gate_runs": 15,
+      "escapes": 0,
+      "provider_errors": 2,
+      "tokens": null,
+      "tokens_note": "real-work source has no four-class producer-round split"
+    },
+    {
+      "model": {
+        "key": "deepseek-v4.1-flash-free",
+        "canonical_id": null,
+        "family": null
+      },
+      "effort": "high",
+      "role_type": "acceptance",
+      "area": "real_work",
+      "suite": null,
+      "evidence_date": "2026-12-11",
+      "routes": [
+        "opencode/deepseek-v4.1-flash-free#high"
+      ],
+      "counted": true,
+      "not_counted_reason": null,
+      "window": {
+        "from": "2026-12-11",
+        "to": "2026-12-11"
+      },
+      "tasks": null,
+      "known": null,
+      "accepted": null,
+      "first_round_accepted": null,
+      "rework_rounds": null,
+      "gate_runs": 15,
+      "escapes": 0,
+      "provider_errors": 4,
+      "tokens": null,
+      "tokens_note": "real-work source has no four-class producer-round split"
+    },
+    {
+      "model": {
+        "key": "glm-5.3-flash-free",
+        "canonical_id": null,
+        "family": null
+      },
+      "effort": "high",
+      "role_type": "acceptance",
+      "area": "real_work",
+      "suite": null,
+      "evidence_date": "2026-12-11",
+      "routes": [
+        "opencode/glm-5.3-flash-free#high"
+      ],
+      "counted": false,
+      "not_counted_reason": "runs 3 below MIN_COUNT 5",
+      "window": {
+        "from": "2026-12-11",
+        "to": "2026-12-11"
+      },
+      "tasks": null,
+      "known": null,
+      "accepted": null,
+      "first_round_accepted": null,
+      "rework_rounds": null,
+      "gate_runs": 3,
+      "escapes": 0,
+      "provider_errors": 0,
+      "tokens": null,
+      "tokens_note": "real-work source has no four-class producer-round split"
+    },
+    {
+      "model": {
+        "key": "minimax-m3.1-flash-free",
+        "canonical_id": null,
+        "family": null
+      },
+      "effort": "high",
+      "role_type": "acceptance",
+      "area": "real_work",
+      "suite": null,
+      "evidence_date": "2026-12-11",
+      "routes": [
+        "opencode/minimax-m3.1-flash-free#high"
+      ],
+      "counted": false,
+      "not_counted_reason": "runs 1 below MIN_COUNT 5",
+      "window": {
+        "from": "2026-12-11",
+        "to": "2026-12-11"
+      },
+      "tasks": null,
+      "known": null,
+      "accepted": null,
+      "first_round_accepted": null,
+      "rework_rounds": null,
+      "gate_runs": 1,
+      "escapes": 0,
+      "provider_errors": 0,
+      "tokens": null,
+      "tokens_note": "real-work source has no four-class producer-round split"
+    },
+    {
+      "model": {
+        "key": "glm-5.3-flash",
+        "canonical_id": null,
+        "family": "GLM Flash"
+      },
+      "effort": "default",
+      "role_type": "acceptance",
+      "area": "real_work",
+      "suite": null,
+      "evidence_date": "2026-12-11",
+      "routes": [
+        "volcengine-agent-plan/glm-5.3-flash"
+      ],
+      "counted": true,
+      "not_counted_reason": null,
+      "window": {
+        "from": "2026-12-11",
+        "to": "2026-12-11"
+      },
+      "tasks": null,
+      "known": null,
+      "accepted": null,
+      "first_round_accepted": null,
+      "rework_rounds": null,
+      "gate_runs": 13,
+      "escapes": 0,
+      "provider_errors": 2,
+      "tokens": null,
+      "tokens_note": "real-work source has no four-class producer-round split"
+    },
+    {
+      "model": {
+        "key": "glm-5.3-flash",
+        "canonical_id": null,
+        "family": null
+      },
+      "effort": "high",
+      "role_type": "acceptance",
+      "area": "real_work",
+      "suite": null,
+      "evidence_date": "2026-12-11",
+      "routes": [
+        "volcengine-agent-plan/glm-5.3-flash#high"
+      ],
+      "counted": false,
+      "not_counted_reason": "runs 1 below MIN_COUNT 5",
+      "window": {
+        "from": "2026-12-11",
+        "to": "2026-12-11"
+      },
+      "tasks": null,
+      "known": null,
       "accepted": null,
       "first_round_accepted": null,
       "rework_rounds": null,
@@ -3890,18 +6040,18 @@
       "role_type": "acceptance",
       "area": "real_work",
       "suite": null,
-      "evidence_date": "2026-12-10",
+      "evidence_date": "2026-12-11",
       "routes": [
         "volcengine-agent-plan/glm-latest#high"
       ],
       "counted": false,
       "not_counted_reason": "runs 1 below MIN_COUNT 5",
       "window": {
-        "from": "2026-12-10",
-        "to": "2026-12-10"
+        "from": "2026-12-11",
+        "to": "2026-12-11"
       },
       "tasks": null,
-      "known": 1,
+      "known": null,
       "accepted": null,
       "first_round_accepted": null,
       "rework_rounds": null,
@@ -5758,26 +7908,6 @@
         "family": null
       },
       "effort": "unrecorded",
-      "role_type": "tests",
-      "area": "batch",
-      "suite": null,
-      "evidence_date": null,
-      "routes": [],
-      "counted": false,
-      "not_counted_reason": "no evidence",
-      "runs": [],
-      "n": 0,
-      "worst": null,
-      "median": null,
-      "tokens": null
-    },
-    {
-      "model": {
-        "key": "mimo-v2.6-flash-free",
-        "canonical_id": null,
-        "family": null
-      },
-      "effort": "unrecorded",
       "role_type": "acceptance",
       "area": "batch",
       "suite": null,
@@ -5798,26 +7928,6 @@
         "family": null
       },
       "effort": "unrecorded",
-      "role_type": "record",
-      "area": "batch",
-      "suite": null,
-      "evidence_date": null,
-      "routes": [],
-      "counted": false,
-      "not_counted_reason": "no evidence",
-      "runs": [],
-      "n": 0,
-      "worst": null,
-      "median": null,
-      "tokens": null
-    },
-    {
-      "model": {
-        "key": "mimo-v2.6-flash-free",
-        "canonical_id": null,
-        "family": null
-      },
-      "effort": "unrecorded",
       "role_type": "strategy",
       "area": "batch",
       "suite": null,
@@ -5838,47 +7948,7 @@
         "family": null
       },
       "effort": "unrecorded",
-      "role_type": "record",
-      "area": "batch",
-      "suite": null,
-      "evidence_date": null,
-      "routes": [],
-      "counted": false,
-      "not_counted_reason": "no evidence",
-      "runs": [],
-      "n": 0,
-      "worst": null,
-      "median": null,
-      "tokens": null
-    },
-    {
-      "model": {
-        "key": "muse-spark-1.3-contributor",
-        "canonical_id": null,
-        "family": null
-      },
-      "effort": "unrecorded",
       "role_type": "strategy",
-      "area": "batch",
-      "suite": null,
-      "evidence_date": null,
-      "routes": [],
-      "counted": false,
-      "not_counted_reason": "no evidence",
-      "runs": [],
-      "n": 0,
-      "worst": null,
-      "median": null,
-      "tokens": null
-    },
-    {
-      "model": {
-        "key": "glm-5.3",
-        "canonical_id": null,
-        "family": null
-      },
-      "effort": "unrecorded",
-      "role_type": "build",
       "area": "batch",
       "suite": null,
       "evidence_date": null,
@@ -5939,46 +8009,6 @@
       },
       "effort": "unrecorded",
       "role_type": "strategy",
-      "area": "batch",
-      "suite": null,
-      "evidence_date": null,
-      "routes": [],
-      "counted": false,
-      "not_counted_reason": "no evidence",
-      "runs": [],
-      "n": 0,
-      "worst": null,
-      "median": null,
-      "tokens": null
-    },
-    {
-      "model": {
-        "key": "deepseek-v4.1-flash-free",
-        "canonical_id": null,
-        "family": null
-      },
-      "effort": "unrecorded",
-      "role_type": "tests",
-      "area": "batch",
-      "suite": null,
-      "evidence_date": null,
-      "routes": [],
-      "counted": false,
-      "not_counted_reason": "no evidence",
-      "runs": [],
-      "n": 0,
-      "worst": null,
-      "median": null,
-      "tokens": null
-    },
-    {
-      "model": {
-        "key": "deepseek-v4.1-flash-free",
-        "canonical_id": null,
-        "family": null
-      },
-      "effort": "unrecorded",
-      "role_type": "record",
       "area": "batch",
       "suite": null,
       "evidence_date": null,
@@ -6133,26 +8163,6 @@
     },
     {
       "model": {
-        "key": "sonnet",
-        "canonical_id": null,
-        "family": null
-      },
-      "effort": "unrecorded",
-      "role_type": "record",
-      "area": "batch",
-      "suite": null,
-      "evidence_date": null,
-      "routes": [],
-      "counted": false,
-      "not_counted_reason": "no evidence",
-      "runs": [],
-      "n": 0,
-      "worst": null,
-      "median": null,
-      "tokens": null
-    },
-    {
-      "model": {
         "key": "opus",
         "canonical_id": null,
         "family": null
@@ -6219,66 +8229,6 @@
       },
       "effort": "unrecorded",
       "role_type": "strategy",
-      "area": "batch",
-      "suite": null,
-      "evidence_date": null,
-      "routes": [],
-      "counted": false,
-      "not_counted_reason": "no evidence",
-      "runs": [],
-      "n": 0,
-      "worst": null,
-      "median": null,
-      "tokens": null
-    },
-    {
-      "model": {
-        "key": "kimi-for-coding",
-        "canonical_id": null,
-        "family": null
-      },
-      "effort": "unrecorded",
-      "role_type": "build",
-      "area": "batch",
-      "suite": null,
-      "evidence_date": null,
-      "routes": [],
-      "counted": false,
-      "not_counted_reason": "no evidence",
-      "runs": [],
-      "n": 0,
-      "worst": null,
-      "median": null,
-      "tokens": null
-    },
-    {
-      "model": {
-        "key": "kimi-for-coding",
-        "canonical_id": null,
-        "family": null
-      },
-      "effort": "unrecorded",
-      "role_type": "tests",
-      "area": "batch",
-      "suite": null,
-      "evidence_date": null,
-      "routes": [],
-      "counted": false,
-      "not_counted_reason": "no evidence",
-      "runs": [],
-      "n": 0,
-      "worst": null,
-      "median": null,
-      "tokens": null
-    },
-    {
-      "model": {
-        "key": "kimi-for-coding",
-        "canonical_id": null,
-        "family": null
-      },
-      "effort": "unrecorded",
-      "role_type": "record",
       "area": "batch",
       "suite": null,
       "evidence_date": null,
@@ -6718,47 +8668,7 @@
         "family": null
       },
       "effort": "unrecorded",
-      "role_type": "record",
-      "area": "batch",
-      "suite": null,
-      "evidence_date": null,
-      "routes": [],
-      "counted": false,
-      "not_counted_reason": "no evidence",
-      "runs": [],
-      "n": 0,
-      "worst": null,
-      "median": null,
-      "tokens": null
-    },
-    {
-      "model": {
-        "key": "gpt-6-luna",
-        "canonical_id": null,
-        "family": null
-      },
-      "effort": "unrecorded",
       "role_type": "strategy",
-      "area": "batch",
-      "suite": null,
-      "evidence_date": null,
-      "routes": [],
-      "counted": false,
-      "not_counted_reason": "no evidence",
-      "runs": [],
-      "n": 0,
-      "worst": null,
-      "median": null,
-      "tokens": null
-    },
-    {
-      "model": {
-        "key": "haiku",
-        "canonical_id": null,
-        "family": null
-      },
-      "effort": "unrecorded",
-      "role_type": "tests",
       "area": "batch",
       "suite": null,
       "evidence_date": null,
@@ -6799,26 +8709,6 @@
       },
       "effort": "unrecorded",
       "role_type": "acceptance",
-      "area": "batch",
-      "suite": null,
-      "evidence_date": null,
-      "routes": [],
-      "counted": false,
-      "not_counted_reason": "no evidence",
-      "runs": [],
-      "n": 0,
-      "worst": null,
-      "median": null,
-      "tokens": null
-    },
-    {
-      "model": {
-        "key": "haiku",
-        "canonical_id": null,
-        "family": null
-      },
-      "effort": "unrecorded",
-      "role_type": "record",
       "area": "batch",
       "suite": null,
       "evidence_date": null,
@@ -7299,26 +9189,6 @@
       },
       "effort": "unrecorded",
       "role_type": "review",
-      "area": "batch",
-      "suite": null,
-      "evidence_date": null,
-      "routes": [],
-      "counted": false,
-      "not_counted_reason": "no evidence",
-      "runs": [],
-      "n": 0,
-      "worst": null,
-      "median": null,
-      "tokens": null
-    },
-    {
-      "model": {
-        "key": "glm-5.3-flash",
-        "canonical_id": null,
-        "family": null
-      },
-      "effort": "unrecorded",
-      "role_type": "record",
       "area": "batch",
       "suite": null,
       "evidence_date": null,
@@ -7478,26 +9348,6 @@
         "family": null
       },
       "effort": "unrecorded",
-      "role_type": "record",
-      "area": "batch",
-      "suite": null,
-      "evidence_date": null,
-      "routes": [],
-      "counted": false,
-      "not_counted_reason": "no evidence",
-      "runs": [],
-      "n": 0,
-      "worst": null,
-      "median": null,
-      "tokens": null
-    },
-    {
-      "model": {
-        "key": "deepseek-flash",
-        "canonical_id": null,
-        "family": null
-      },
-      "effort": "unrecorded",
       "role_type": "strategy",
       "area": "batch",
       "suite": null,
@@ -7578,46 +9428,6 @@
         "family": null
       },
       "effort": "unrecorded",
-      "role_type": "build",
-      "area": "batch",
-      "suite": null,
-      "evidence_date": null,
-      "routes": [],
-      "counted": false,
-      "not_counted_reason": "no evidence",
-      "runs": [],
-      "n": 0,
-      "worst": null,
-      "median": null,
-      "tokens": null
-    },
-    {
-      "model": {
-        "key": "stealth/tinsel-alpha",
-        "canonical_id": null,
-        "family": null
-      },
-      "effort": "unrecorded",
-      "role_type": "tests",
-      "area": "batch",
-      "suite": null,
-      "evidence_date": null,
-      "routes": [],
-      "counted": false,
-      "not_counted_reason": "no evidence",
-      "runs": [],
-      "n": 0,
-      "worst": null,
-      "median": null,
-      "tokens": null
-    },
-    {
-      "model": {
-        "key": "stealth/tinsel-alpha",
-        "canonical_id": null,
-        "family": null
-      },
-      "effort": "unrecorded",
       "role_type": "review",
       "area": "batch",
       "suite": null,
@@ -7658,47 +9468,7 @@
         "family": null
       },
       "effort": "unrecorded",
-      "role_type": "record",
-      "area": "batch",
-      "suite": null,
-      "evidence_date": null,
-      "routes": [],
-      "counted": false,
-      "not_counted_reason": "no evidence",
-      "runs": [],
-      "n": 0,
-      "worst": null,
-      "median": null,
-      "tokens": null
-    },
-    {
-      "model": {
-        "key": "stealth/tinsel-alpha",
-        "canonical_id": null,
-        "family": null
-      },
-      "effort": "unrecorded",
       "role_type": "strategy",
-      "area": "batch",
-      "suite": null,
-      "evidence_date": null,
-      "routes": [],
-      "counted": false,
-      "not_counted_reason": "no evidence",
-      "runs": [],
-      "n": 0,
-      "worst": null,
-      "median": null,
-      "tokens": null
-    },
-    {
-      "model": {
-        "key": "subq-savant-1.4-free",
-        "canonical_id": null,
-        "family": null
-      },
-      "effort": "unrecorded",
-      "role_type": "tests",
       "area": "batch",
       "suite": null,
       "evidence_date": null,
@@ -7796,14 +9566,14 @@
     {
       "id": "claude-fable-5-2|high|acceptance",
       "state": "scored",
-      "date": "2026-12-10",
+      "date": "2026-12-11",
       "reason": "counted row with newer evidence_date"
     },
     {
       "id": "deepseek-flash|high|acceptance",
-      "state": "scored",
-      "date": "2026-12-10",
-      "reason": "counted row with newer evidence_date"
+      "state": "skipped",
+      "date": null,
+      "reason": "no batch path for this provider"
     },
     {
       "id": "deepseek-flash|high|build",
@@ -7826,7 +9596,7 @@
     {
       "id": "deepseek-v4.1-flash|high|acceptance",
       "state": "scored",
-      "date": "2026-12-10",
+      "date": "2026-12-11",
       "reason": "counted row with newer evidence_date"
     },
     {
@@ -7916,7 +9686,7 @@
     {
       "id": "glm-5.3|high|acceptance",
       "state": "scored",
-      "date": "2026-12-10",
+      "date": "2026-12-11",
       "reason": "counted row with newer evidence_date"
     },
     {
@@ -7945,9 +9715,9 @@
     },
     {
       "id": "gpt-6-luna|high|build",
-      "state": "scheduled",
-      "date": "2026-12-12",
-      "reason": "next routine run"
+      "state": "scored",
+      "date": "2026-12-11",
+      "reason": "counted row with newer evidence_date"
     },
     {
       "id": "gpt-6-luna|high|record",
@@ -7970,7 +9740,7 @@
     {
       "id": "gpt-6.2-sol|high|acceptance",
       "state": "scored",
-      "date": "2026-12-10",
+      "date": "2026-12-11",
       "reason": "counted row with newer evidence_date"
     },
     {
@@ -8011,9 +9781,9 @@
     },
     {
       "id": "k3.1-pro|high|acceptance",
-      "state": "skipped",
-      "date": null,
-      "reason": "no batch path for this provider"
+      "state": "scored",
+      "date": "2026-12-11",
+      "reason": "counted row with newer evidence_date"
     },
     {
       "id": "kimi-for-coding|unrecorded|acceptance",
@@ -8125,9 +9895,9 @@
     },
     {
       "id": "muse-spark-1.3-contributor|high|build",
-      "state": "scheduled",
-      "date": "2026-12-12",
-      "reason": "next routine run"
+      "state": "scored",
+      "date": "2026-12-11",
+      "reason": "counted row with newer evidence_date"
     },
     {
       "id": "muse-spark-1.3-contributor|high|record",
@@ -8191,9 +9961,9 @@
     },
     {
       "id": "sonnet|high|build",
-      "state": "skipped",
-      "date": null,
-      "reason": "no batch path for this provider"
+      "state": "scored",
+      "date": "2026-12-11",
+      "reason": "counted row with newer evidence_date"
     },
     {
       "id": "sonnet|high|record",
