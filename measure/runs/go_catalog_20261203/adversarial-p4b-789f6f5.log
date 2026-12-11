@@ -1,0 +1,136 @@
+Initial HEAD 789f6f52f78f50f8143196f50bbd9929114fa9e7
+Phase 4 base 1df133bcb05e2ce58f12eb9b158cc565139b49ca
+Phase 4b base 3e6754c0829b82158fbf405eed2cbd6986a059fe
+Test-only commit af7408791e28cbf228cd6711472d9e6d323013ad
+
+TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && BENCH_META=1 npx vitest run tests/meta/go-catalog-phase4b-adversarial.test.ts --maxWorkers=1"
+
+ RUN  v5.1.2 /home/daniebo/Desktop/lending-desk-bench/harness
+
+stderr | tests/meta/go-catalog-phase4b-adversarial.test.ts > Phase 4b amended FR-5 selector and preflight > preflight checks the request paid-ok against the same two lists
+go-catalog: rejecting model=unpriced-z reason=invalid base input price
+go-catalog: rejecting model=unpriced-a reason=invalid base cache
+go-catalog: rejecting model=unpriced-b reason=invalid input overrides
+go-catalog: rejecting model=tableless-unpriced reason=invalid base input price
+go-catalog: rejecting model=unknown-type reason=malformed model item
+
+stderr | tests/meta/go-catalog-phase4b-adversarial.test.ts > Phase 4b amended FR-5 selector and preflight > preflight checks the request opencode-go/tableless-free against the same two lists
+go-catalog: rejecting model=unpriced-z reason=invalid base input price
+go-catalog: rejecting model=unpriced-a reason=invalid base cache
+go-catalog: rejecting model=unpriced-b reason=invalid input overrides
+go-catalog: rejecting model=tableless-unpriced reason=invalid base input price
+go-catalog: rejecting model=unknown-type reason=malformed model item
+
+ ✓ tests/meta/go-catalog-phase4b-adversarial.test.ts (31 tests) 8669ms
+   ✓ Phase 4b amended FR-5 selector and preflight (14)
+     ✓ uses exact served membership and keeps unpriced rows in the ordered candidate set 582ms
+     ✓ uses byte order for tied tableless candidates, including unpriced rows 1150ms
+     ✓ rejects the unpriced served pick in the real runner before a Podman call or snapshot write 1151ms
+   ✓ Phase 4b real batch dry-run (2)
+     ✓ FORCE=1 filters the whole matrix offline (public file exists: true) 705ms
+     ✓ FORCE=1 filters the whole matrix offline (public file exists: false) 667ms
+   ✓ Phase 4b free-model refill (2)
+     ✓ a public tier with input price 0 controls the free retest 575ms
+     ✓ a public tier with input price 0.01 controls the free retest 633ms
+
+ Test Files  1 passed (1)
+      Tests  31 passed (31)
+   Start at  23:06:28
+   Duration  9.10s (tests 96%, import 2%, transform 2%)
+
+JSON report written to /home/daniebo/Desktop/lending-desk-bench/harness/results.json
+EXIT=0
+
+TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && npx tsc --noEmit --strict --target es2022 --module esnext --moduleResolution bundler --skipLibCheck --types node tests/meta/go-catalog-phase4b-adversarial.test.ts"
+EXIT=0
+
+Read-only saved-report and synthetic metadata probe
+{
+  "fetched_at": "2026-12-11T11:36:28.290Z",
+  "validHash": true,
+  "currentKeys": [
+    "fetched_at",
+    "raw_body",
+    "sha256",
+    "url"
+  ],
+  "live": 31,
+  "unpriced": [],
+  "exactServed": [
+    "deepseek-v4.1-flash",
+    "glm-5.3",
+    "glm-5.3-flash",
+    "gpt-5.6-luna",
+    "gpt-6-luna",
+    "mimo-v2.6-flash",
+    "mimo-v2.6-pro",
+    "minimax-m3.1-flash",
+    "muse-spark-1.3-contributor",
+    "qwen4-max"
+  ],
+  "invalidServed": [],
+  "expected": [
+    "deepseek-v4.1-flash",
+    "glm-5.3-flash",
+    "gpt-6-luna",
+    "mimo-v2.6-flash",
+    "mimo-v2.6-pro",
+    "minimax-m3.1-flash",
+    "muse-spark-1.3-contributor"
+  ],
+  "actual": [
+    "deepseek-v4.1-flash",
+    "glm-5.3-flash",
+    "gpt-6-luna",
+    "mimo-v2.6-flash",
+    "mimo-v2.6-pro",
+    "minimax-m3.1-flash",
+    "muse-spark-1.3-contributor"
+  ],
+  "liveSnapshotCount": 0,
+  "counts": {
+    "live": 31,
+    "candidates": 7,
+    "eligible": 7,
+    "untested": 7
+  },
+  "match": true
+}
+synthetic report shape missing metadata accept
+synthetic report shape extra metadata accept
+synthetic report shape date not a timestamp accept
+EXIT=0
+
+Real selector results on synthetic report copies
+report=report-date-not-a-timestamp.json
+DAILY_PICK date=2026-12-11 model=muse-spark-1.3-contributor reason=untested last_test=none candidates=7 eligible=7 untested=7
+EXIT=0
+model muse-spark-1.3-contributor counts {'live': 31, 'candidates': 7, 'eligible': 7, 'untested': 7}
+report=report-extra-metadata.json
+DAILY_PICK date=2026-12-11 model=muse-spark-1.3-contributor reason=untested last_test=none candidates=7 eligible=7 untested=7
+EXIT=0
+model muse-spark-1.3-contributor counts {'live': 31, 'candidates': 7, 'eligible': 7, 'untested': 7}
+report=report-missing-metadata.json
+DAILY_PICK date=2026-12-11 model=muse-spark-1.3-contributor reason=untested last_test=none candidates=7 eligible=7 untested=7
+EXIT=0
+model muse-spark-1.3-contributor counts {'live': 31, 'candidates': 7, 'eligible': 7, 'untested': 7}
+
+F1: synthetic-only metadata defect. Route to tech debt. No implementation change.
+Role gate
+INFO: no heavy-run wrapper found; running gate commands directly
+PASS: adversarial-testing gate passed
+ROLE_GATE_EXIT=0
+
+MEASURE_AGENT_RESULT
+role: measure-adversarial-testing
+status: complete
+track: go_catalog_20261203
+phase: Phase 4b: Close the Phase 4 acceptance findings
+commits: af7408791e28cbf228cd6711472d9e6d323013ad
+tests_run: New test file 31 passed, exit 0; strict tsc exit 0; saved-report candidate reference exit 0; role gate PASS, exit 0.
+files_changed: harness/tests/meta/go-catalog-phase4b-adversarial.test.ts; measure/runs/go_catalog_20261203/adversarial-p4b-789f6f5.json; measure/runs/go_catalog_20261203/adversarial-p4b-789f6f5.log
+plan_updates: Task 4b.5 marked [~] temporarily for the Measure guard and restored to [ ]. No committed plan change.
+known_failures: F1 synthetic cached report metadata validation gap; no live mismatch or blocking finding.
+handoff: PASS. Route F1 to measure/tech-debt.md. No Green retry is needed. Test-only commit af74087 leaves the audited implementation unchanged.
+END_MEASURE_AGENT_RESULT
+RESULT: PASS

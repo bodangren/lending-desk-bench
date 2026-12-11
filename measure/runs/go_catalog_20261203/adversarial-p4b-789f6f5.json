@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "role": "measure-adversarial-testing",
+  "track": "go_catalog_20261203",
+  "phase": "Phase 4b: Close the Phase 4 acceptance findings",
+  "baseline_sha": "3e6754c0829b82158fbf405eed2cbd6986a059fe",
+  "phase_base_sha": "3e6754c0829b82158fbf405eed2cbd6986a059fe",
+  "role_base_sha": "789f6f52f78f50f8143196f50bbd9929114fa9e7",
+  "audited_head_sha": "789f6f52f78f50f8143196f50bbd9929114fa9e7",
+  "status": "pass",
+  "summary": "The 31 new tests pass on the integrated Phase 4 implementation. The saved public catalog and served list agree with an independent candidate calculation. One synthetic report metadata finding goes to tech debt. No blocking finding.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "F1 [Nit] adversarial-testing: harness/go-catalog.ts:675-687 accepts cached public report files with missing or extra envelope keys or an invalid fetched_at. The real daily picker accepts all three synthetic forms and exits zero. Rationale: the sole saved public report has the four contract keys, the correct digest and a UTC timestamp. The run-start preflight fetches its own catalog. No observed live input triggers this defect. Route to measure/tech-debt.md, not Green."
+  ],
+  "evidence": [
+    "Initial HEAD was 789f6f52f78f50f8143196f50bbd9929114fa9e7. Phase 4 base is 1df133bcb05e2ce58f12eb9b158cc565139b49ca. Phase 4b base is 3e6754c0829b82158fbf405eed2cbd6986a059fe. The role base and audited implementation HEAD match.",
+    "Read the spec, amended FR-5, Phase 4 and 4b strategy and plan, project anti-patterns, prior adversarial artifacts, Phase 4 acceptance F1-F5, and both tech-debt files. The exact Phase 4 product diff is /tmp/opencode/go-phase4b-product.diff. Phase 4b has no change to go-catalog.ts, daily-pick.ts, cron-daily.sh, run.sh, batch.sh or export-site-data.py.",
+    "The original selector Red file covers one unpriced served model. The new matrix adds null cache and overrides, multiple invalid prices, tableless candidates, duplicate served lines, CRLF, exact alias and substring cases, a wrong provider, decision and unknown types.",
+    "The selector tests assert the full JSON object, the exact order, all four excluded arrays, the exact labeled stderr line, and the empty runs and day directories. Exclusion of the first five models leaves two tied tableless models. A second exclusion leaves the tableless unpriced model alone.",
+    "The preflight matrix makes one stub fetch without authorization for each request. It accepts the paid model and the provider-prefixed tableless free model. It rejects nine other requests with exit 2, the error line and no artifacts directory. Accepted snapshots contain the exact source body and independent SHA256. The real loader accepts both.",
+    "The real run.sh driver uses prepareOpencodeRun with a fake executable and Podman recorder. An unpriced served beam-free model gives exit 2, one unauthenticated fixture fetch, no go-catalog snapshot and no Podman start or call record. The recorder cannot start a real container.",
+    "FORCE=1 runs the real batch.sh dry-run on the same price and served matrix. The full exact plan contains only the two priced served policy rows, on both arms for both repeats. With the public file absent the plan is empty. Named skip lines match each rejected policy row. Both preserve the fixture run marker and price table bytes and record no fetch.",
+    "The free refill fixture provides two dated board rows and an empty high-use list. The oldest row wins when its public context override is zero. With a nonzero override the next free row wins. Both tests assert the route, date, exact candidate counts and retest reason.",
+    "Thirteen new parity fixtures run the real recost-score CLI and the full Python exporter in isolated temporary trees. Three valid forms produce USD 0.015, the exact expected SHA256 and the snapshot source and timestamp. Ten invalid forms give GO_SNAPSHOT_ERROR, exit 4, the prior score bytes unchanged and the frozen publication.",
+    "The parity cases add a supplementary Unicode code point, a leap day with a long fractional timestamp, an unrelated invalid price, a duplicate ID across chat and embedding types, nested nonstandard constants, a lone low surrogate, three UTC date shape faults, uppercase digest and missing or mistyped envelope fields. The prior ADV-P4-1 fix also remains covered by the committed round 5 parity file.",
+    "Focused heavy-run: Test Files 1 passed (1), Tests 31 passed (31), exit 0. Strict tsc exits 0. The commands and complete focused output are in the role log.",
+    "Live read-only probe: reports/go-public-catalog-2026w50.json fetched_at 2026-12-11T11:36:28.290Z has a correct independent hash and the four contract keys. It holds 31 chat models and zero unpriced rows. Ten exact served chat IDs all pass the eligibility helper.",
+    "An independent list calculation on the saved report and frozen policy gives seven candidates. The real picker returns the same seven IDs with empty temporary history. The live probe exits zero. The current runs directory contains zero run snapshots; this role does not claim live snapshot parity.",
+    "F1: the cached report reader checks the body and digest but does not check the complete envelope metadata. Three synthetic copies of the saved report return accept in the reader and exit 0 in the picker. The actual saved report has valid metadata. The separate run-level preflight does not use the cached file.",
+    "A4 and A7 infrastructure probes do not apply to this product phase. The new tests compare exact results, exit codes, byte content, and complete selected or skipped ID lists. FROZEN_PRICING and PKG_SAME exit zero; the gate exclude list did not grow. A5: the specified phrase scan of plan.md finds no claim to rerun.",
+    "Build-graph callers of loadRunSnapshot are resolveRunGoCost and runRecostScore; callers of checkRunEligibility are runFilterRunnable and runPreflight. The graph is in /tmp/opencode/go-p4b-789f6f5-graph.db. Checkpoint: no-report-warranted; the queries returned the expected call paths.",
+    "Commit af7408791e28cbf228cd6711472d9e6d323013ad adds only harness/tests/meta/go-catalog-phase4b-adversarial.test.ts. No product, spec, frozen pricing or package file changes. The Phase 4 product diff passes git diff --check. MARKER_RETIRED existence check exits zero.",
+    "The Measure guard required a temporary task 4b.5 marker. The original marker is restored after the gate. The three purposefully dirty docs paths and the three PM-owned untracked paths remain untouched. All subprocess data uses fixtures or a private temporary tree except the existing fake runner helper, which cleans its uniquely named fixture run.",
+    "No real model, network call, push, timer change, live export, or live recost took place.",
+    "The requested role gate prints INFO: no heavy-run wrapper found; running gate commands directly, then PASS: adversarial-testing gate passed. Exit 0. PROJECT_TESTS invokes heavy-run.sh for the new file."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git status --short; git diff --stat 1df133b..789f6f5; git diff 1df133b..789f6f5 -- <Phase 4 product paths>; git diff 3e6754c..789f6f5 -- harness/go-catalog.ts harness/daily-pick.ts harness/cron-daily.sh harness/run.sh harness/batch.sh harness/export-site-data.py",
+    "repo-graph scan harness /tmp/opencode/go-p4b-789f6f5-graph.db --include go-catalog.ts; repo-graph callers /tmp/opencode/go-p4b-789f6f5-graph.db loadRunSnapshot; repo-graph callers /tmp/opencode/go-p4b-789f6f5-graph.db checkRunEligibility",
+    "TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && BENCH_META=1 npx vitest run tests/meta/go-catalog-phase4b-adversarial.test.ts --maxWorkers=1\" -> exit 0; 31 passed",
+    "TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && npx tsc --noEmit --strict --target es2022 --module esnext --moduleResolution bundler --skipLibCheck --types node tests/meta/go-catalog-phase4b-adversarial.test.ts\" -> exit 0",
+    "NODE_OPTIONS=\"--import <repo>/harness/tests/meta/fixtures/go-catalog/deny-fetch.mjs\" harness/node_modules/.bin/tsx /tmp/opencode/go-p4b-probe-789f6f5/live.mts -> exit 0; actual and expected candidate sets match",
+    "Run daily-pick.ts with each synthetic report in /tmp/opencode/go-p4b-probe-789f6f5/report-*.json, the saved served file and the frozen table, under the deny-fetch preload -> each exit 0, seven candidates",
+    "git diff --quiet 1df133b..789f6f5 -- harness/go-pricing.json harness/package.json; git diff --check 1df133b..789f6f5 -- <Phase 4 product paths>; test ! -e reports/go-pricing.sha -> each exit 0",
+    "git add -- harness/tests/meta/go-catalog-phase4b-adversarial.test.ts; git commit -m \"test(go_catalog): cover integrated selector and snapshot boundaries\" -m \"track_id: go_catalog_20261203\" -- harness/tests/meta/go-catalog-phase4b-adversarial.test.ts -> af7408791e28cbf228cd6711472d9e6d323013ad",
+    "PROJECT_TESTS set to the heavy-run command above; python3 /home/daniebo/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --repo /home/daniebo/Desktop/lending-desk-bench --role measure-adversarial-testing --track go_catalog_20261203 --phase \"Phase 4b: Close the Phase 4 acceptance findings\" --baseline 3e6754c0829b82158fbf405eed2cbd6986a059fe --result-file measure/runs/go_catalog_20261203/adversarial-p4b-789f6f5.json --log-file measure/runs/go_catalog_20261203/adversarial-p4b-789f6f5.log -> PASS; exit 0"
+  ],
+  "changed_files": [
+    "harness/tests/meta/go-catalog-phase4b-adversarial.test.ts",
+    "measure/runs/go_catalog_20261203/adversarial-p4b-789f6f5.json",
+    "measure/runs/go_catalog_20261203/adversarial-p4b-789f6f5.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high (run_id 10222)",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 4,
+      "evidence": "The new 31 tests pass, and the independent saved-report candidate calculation matches the picker; the synthetic metadata gap remains."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 4,
+      "evidence": "go-catalog-phase4b-adversarial.test.ts runs the real picker, preflight, runner, batch, recost CLI and full exporter with exact outcomes."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 5,
+      "evidence": "git diff --name-only 789f6f5 af74087 lists only go-catalog-phase4b-adversarial.test.ts."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 5,
+      "evidence": "The role log contains the focused test and strict tsc exits, saved-report probe and three synthetic picker results."
+    }
+  ]
+}
