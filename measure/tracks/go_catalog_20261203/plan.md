@@ -635,6 +635,9 @@ testing on the integrated HEAD. F5 waits for the owner.
   `node --check` on the fixture exits 0. The four suites that drive
   `daily-pick.ts` stay green with 120 passed (120) and exit 0. Log:
   `measure/runs/go_catalog_20261203/red-p4b-3e6754c.log`.
+
+  Round 2 (2026-12-11): Red rewrites the selector cases to the amended
+  contract; see the amendment in spec.md FR-5.
 - [x] 4b.2 Red gate: Run the role gate for `mid-red`. The new selector cases
   must fail for the right reason on the current code. The unpriced model
   comes back as a candidate. The fixture cases pass. Owner role: mid-red.
@@ -651,26 +654,35 @@ testing on the integrated HEAD. F5 waits for the owner.
   gate needs a `[~]` task of the phase while the role runs. The other checks
   of that run passed. Log:
   `measure/runs/go_catalog_20261203/red-p4b-3e6754c.log`.
-- [ ] 4b.3 Green: Restore the public price eligibility check in
-  `harness/daily-pick.ts`. Keep the later bench_evidence behavior. The
-  `go-pricing.json` policy row does not gate a model. The served list proves
-  the run path. Change nothing else.
+Decision (2026-12-11, orchestrator): the accepted selector contract of the
+  bench_evidence track supersedes the selector sentence of FR-5. The run-level
+  price check stays in force. History: at `ec58ddb` the selector required the
+  public price and a policy row. Commit `fd511a8` removed both and rewrote the
+  committed cases 6.1.9 and 12.2 to the new contract. The served list proves
+  the run path. An unpriced served model stays a candidate with cost 0 and is
+  listed in `excluded.unpriced`. The PM accepted that contract with the
+  bench_evidence acceptance. The run-start preflight of FR-5 stays in force: a
+  requested model with a missing or invalid price rejects that Go run with
+  `GO_RUN_PREFLIGHT_ERROR` and exit code 2. No unpriced model runs. The
+  one-line check `live.filter((id) => hasRunPath(id) && publicPriced(id))` is
+  not committed and must not be committed.
 
-  Blocked at `5007f41`: the one-line check
-  `live.filter((id) => hasRunPath(id) && publicPriced(id))` makes the Red
-  cases pass, and it turns the committed schedule cases
-  `6.1.9 unpriced Go model with served run path stays eligible` and
-  `12.2 unpriced served id: alias metadata does not gate its run path` red.
-  The check is not committed. A Mid Red round must reconcile the two
-  schedule cases with the contract. Log:
-  `measure/runs/go_catalog_20261203/green-p4b-5007f41.log`.
+- [ ] 4b.3 Green: no product change. The Green round showed that the public
+  price check in `daily-pick.ts` turns the committed cases 6.1.9 and 12.2 red.
+  The amended FR-5 keeps the served list as the run path. Record the evidence:
+  the Green log `green-p4b-5007f41.log` and the decision above. Owner role:
+  jr-green.
 
   Run the targeted tests. Run the schedule tests. Run the NET_GUARD run of
-  the regression list of test-strategy.md section 10.5. Owner role: jr-green.
+  the regression list of test-strategy.md section 10.5.
 - [ ] 4b.4 Green gate: Run GATE_LOGIC and GATE_CHANGE through `heavy-run.sh`.
   Run GATE_PARSE on both logs. Run NET_GUARD on the regression list and save
   the evidence. Apply the SCHEDULE_SET subset rule of test-strategy.md
-  section 3. Owner role: jr-green.
+  section 3. The SCHEDULE_SET base for this gate is
+  `measure/runs/go_catalog_20261203/schedule-base-4.2.log` plus the accepted
+  bench_evidence baseline reds of daily-schedule 6.4.2, 6.4.11 and 6.4.14
+  (`measure/runs/bench_evidence_20261207/base-known-red.json`); compare titles,
+  never counts. Owner role: jr-green.
 - [ ] 4b.5 Reviews A, B, C, and adversarial: Run the four roles on the
   integrated Phase 4 HEAD. The integrated HEAD holds fix round 5 and the
   bench_evidence follower changes to `harness/daily-pick.ts`,

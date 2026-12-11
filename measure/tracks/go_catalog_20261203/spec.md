@@ -269,6 +269,11 @@ fields remain separate from run eligibility.
   selection, including `FORCE=1`. Automatic selection also keeps its existing
   `high_usage` and `batch` checks. The Ark `PIN_MODEL` route bypasses Go
   preflight.
+- Amendment 2026-12-11: `daily-pick.ts` takes its run path from the served
+  list only (bench_evidence FR-9, commit fd511a8). A served chat model with no
+  valid public price stays a candidate there and is listed in
+  `excluded.unpriced`. The run-start preflight rejects such a model before any
+  run (`GO_RUN_PREFLIGHT_ERROR`, exit 2), so no unpriced model runs.
 - List selection skips a non-runnable model and logs
   `go-catalog: skipping non-runnable model=<id> reason=<reason>`. Its board
   row and policy fields remain unchanged.
