@@ -99,8 +99,31 @@ result is exit 0 with `new_red` 0.
   - The gate ran the RED_TEST_COMMAND with the three new files. The command exits 1 with 25 checks, 21 red, and 4 green.
   - The Red log names each failing case: `measure/runs/real_work_rows_20261211/red-p1-5720b88.log`.
   - The log ends with the `MEASURE_AGENT_RESULT` block and the handoff for Green.
-- [b] 1.3 Green: Change the three product files in the smallest way that
-  passes the Red cases. Owner role: jr-green. (deferred:mid-red)
+- [x] 1.1a Red test fix: Fix the self-contradictory FR-2 checker row case in
+  `harness/tests/meta/evidence-real-work-routes.test.ts`. The case asserts one
+  acceptance row and one more acceptance row over the same two-row checker
+  fixture, so no exporter output meets it. Assert the two acceptance rows,
+  pick the sonnet row and the deepseek row by their route, and keep every other
+  expectation of the case. Change no other case and no production file.
+  Commit `7c0f8a4`. Owner role: mid-red.
+  Evidence:
+  - The case `FR-2 the checker route rows` now asserts two acceptance rows and
+    picks the sonnet row and the deepseek row by their route. Every other
+    expectation of the case stays the same. No other case changed.
+  - Run: `BENCH_META=1 npx vitest run tests/meta/evidence-real-work-routes.test.ts --maxWorkers=1` → exit 0. Eleven checks, eleven pass.
+  - Run of the three Red files → exit 0. Twenty-five checks, twenty-five pass.
+  - Breakage proof: the old exporter of commit `4bf3cb9~1` makes the case fail
+    with `two acceptance rows: expected 1 to be 2`.
+  - The exporter path was restored after the proof.
+    `git diff --stat -- harness/export-evidence.py` is empty and the stash list
+    is empty.
+  - `npx tsc --noEmit --strict` on the three Red test files → exit 0.
+  - The commit holds one test file and no production file.
+  - Red log: `measure/runs/real_work_rows_20261211/red-p1-fix-ec6cbe5.log`.
+  - Note for Green: task 1.3 is unblocked. The fixed case passes with the
+    Green exporter of commit `4bf3cb9`.
+- [~] 1.3 Green: Change the three product files in the smallest way that
+  passes the Red cases. Owner role: jr-green.
   Evidence:
   - Implementation commit `4bf3cb9`. It holds the three product files and no
     test file.
@@ -126,7 +149,10 @@ result is exit 0 with `new_red` 0.
   - The filtered aggregate of `filtered_real_work` keeps the legacy tables,
     because its rows are one row per run and hold no task-based known. This
     keeps the EV-43 cases of `evidence-file.test.ts` green (FR-4 legacy path).
-  - Blocker: the Mid Red retry must change the acceptance-row case.
+  - Blocker cleared: the Red fix of task 1.1a changed the acceptance-row case.
+    The three Red files pass with the exporter of commit `4bf3cb9`: twenty-five
+    checks, twenty-five pass. The Green role confirms the implementation and
+    runs the Green gate of task 1.4.
 - [ ] 1.4 Green gate: Run the new test files one at a time. Run the existing
   `tests/meta/evidence-file.test.ts`, `tests/meta/standing-routine.test.ts`,
   `tests/meta/watch-catalog.test.ts`, and `model-guide-tests/real-work.test.ts`.

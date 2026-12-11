@@ -1,0 +1,246 @@
+# Red log — track real_work_rows_20261211, Phase 1 (test fix, FR-2 checker row case)
+# role: mid-red
+# phase_base_sha: 5720b881d5089c3e8103fa922951008d236b2957
+# role_base_sha: ec6cbe57bb01e5d92b0ac0b4ce0112f72082f97b
+# short role base head: ec6cbe5
+# date: 2026-12-11T09:43:48Z
+# red_kind: gap_closing
+
+# The case FR-2 the checker route rows of
+# harness/tests/meta/evidence-real-work-routes.test.ts contradicted itself. It
+# asked for one acceptance row and for one more acceptance row over the same
+# two-row checker fixture. No exporter output met both. This round fixes the
+# test only. It changes no production file and weakens no other assertion.
+
+=== RUN tests/meta/evidence-real-work-routes.test.ts (fixed case at HEAD) ===
+$ TMPDIR=/tmp/pg-green heavy-run.sh -c "cd harness && set -o pipefail && BENCH_META=1 npx vitest run tests/meta/evidence-real-work-routes.test.ts --maxWorkers=1"
+
+ RUN  v5.1.2 /home/daniebo/Desktop/lending-desk-bench/harness
+
+stdout | tests/meta/evidence-real-work-routes.test.ts > FR-4 and FR-5: the exporter reads the real-work route tables > FR-5: the three real cases publish one build row per route with true counts
+=== FR-5 one build row per route ===
+
+stdout | tests/meta/evidence-real-work-routes.test.ts > FR-4 and FR-5: the exporter reads the real-work route tables > FR-4: the known count comes from the source field and never from pass plus fail
+=== FR-4 known comes from the source field ===
+
+stdout | tests/meta/evidence-real-work-routes.test.ts > FR-4 and FR-5: the exporter reads the real-work route tables > FR-4: a row below the count floor stays published with the reason of the floor
+=== FR-4 the count floor reason ===
+
+stdout | tests/meta/evidence-real-work-routes.test.ts > FR-4 and FR-5: the exporter reads the real-work route tables > FR-4: a source with known above tasks is not counted and keeps the order reason
+=== FR-4 the count order reason ===
+
+stdout | tests/meta/evidence-real-work-routes.test.ts > FR-4 and FR-5: the exporter reads the real-work route tables > FR-4: a source without a known count is not counted and names the missing field
+=== FR-4 the missing known reason ===
+
+stdout | tests/meta/evidence-real-work-routes.test.ts > FR-4 and FR-5: the exporter reads the real-work route tables > FR-4: a source without a rate is not counted and names the null rate
+=== FR-4 the null rate reason ===
+
+stdout | tests/meta/evidence-real-work-routes.test.ts > FR-4 and FR-5: the exporter reads the real-work route tables > FR-1: a route with no variant gives the default effort
+=== FR-1 the default effort ===
+
+stdout | tests/meta/evidence-real-work-routes.test.ts > FR-4 and FR-5: the exporter reads the real-work route tables > FR-1: a variant outside the effort value set gives unrecorded and the set reason
+=== FR-1 the unrecorded effort ===
+
+stdout | tests/meta/evidence-real-work-routes.test.ts > FR-4 and FR-5: the exporter reads the real-work route tables > FR-2: the checker rows publish one row per route with the role type of the source
+=== FR-2 the checker route rows ===
+
+stdout | tests/meta/evidence-real-work-routes.test.ts > FR-4 and FR-5: the exporter reads the real-work route tables > FR-2: the tests role type keeps its own row beside the build row of one route
+=== FR-2 the tests role row ===
+
+stdout | tests/meta/evidence-real-work-routes.test.ts > FR-4 and FR-5: the exporter reads the real-work route tables > FR-4: a document with no producer_routes table keeps the rows of today
+=== FR-4 the legacy path ===
+
+stdout | tests/meta/evidence-real-work-routes.test.ts
+PASS: FR-5 one build row per route
+PASS: FR-4 known comes from the source field
+PASS: FR-4 the count floor reason
+PASS: FR-4 the count order reason
+PASS: FR-4 the missing known reason
+PASS: FR-4 the null rate reason
+PASS: FR-1 the default effort
+PASS: FR-1 the unrecorded effort
+PASS: FR-2 the checker route rows
+PASS: FR-2 the tests role row
+PASS: FR-4 the legacy path
+=== Total: 11 checks (PASS=11, FAIL=0) ===
+
+ ✓ tests/meta/evidence-real-work-routes.test.ts (11 tests) 1187ms
+
+ Test Files  1 passed (1)
+      Tests  11 passed (11)
+   Start at  16:42:45
+   Duration  1.28s (tests 99%, import 1%)
+
+JSON report written to /home/daniebo/Desktop/lending-desk-bench/harness/results.json
+RUN1_EXIT=0
+
+=== RUN the three Red files (RED_TEST_COMMAND of the role gate, without the gate script) ===
+$ TMPDIR=/tmp/pg-green heavy-run.sh -c "cd harness && set -o pipefail && BENCH_META=1 npx vitest run model-guide-tests/real-work-routes.test.ts schedule-tests/ingest-known.test.ts tests/meta/evidence-real-work-routes.test.ts --maxWorkers=1"
+
+ RUN  v5.1.2 /home/daniebo/Desktop/lending-desk-bench/harness
+
+stdout | tests/meta/evidence-real-work-routes.test.ts > FR-4 and FR-5: the exporter reads the real-work route tables > FR-5: the three real cases publish one build row per route with true counts
+=== FR-5 one build row per route ===
+
+stdout | tests/meta/evidence-real-work-routes.test.ts > FR-4 and FR-5: the exporter reads the real-work route tables > FR-4: the known count comes from the source field and never from pass plus fail
+=== FR-4 known comes from the source field ===
+
+stdout | tests/meta/evidence-real-work-routes.test.ts > FR-4 and FR-5: the exporter reads the real-work route tables > FR-4: a row below the count floor stays published with the reason of the floor
+=== FR-4 the count floor reason ===
+
+stdout | tests/meta/evidence-real-work-routes.test.ts > FR-4 and FR-5: the exporter reads the real-work route tables > FR-4: a source with known above tasks is not counted and keeps the order reason
+=== FR-4 the count order reason ===
+
+stdout | tests/meta/evidence-real-work-routes.test.ts > FR-4 and FR-5: the exporter reads the real-work route tables > FR-4: a source without a known count is not counted and names the missing field
+=== FR-4 the missing known reason ===
+
+stdout | tests/meta/evidence-real-work-routes.test.ts > FR-4 and FR-5: the exporter reads the real-work route tables > FR-4: a source without a rate is not counted and names the null rate
+=== FR-4 the null rate reason ===
+
+stdout | tests/meta/evidence-real-work-routes.test.ts > FR-4 and FR-5: the exporter reads the real-work route tables > FR-1: a route with no variant gives the default effort
+=== FR-1 the default effort ===
+
+stdout | tests/meta/evidence-real-work-routes.test.ts > FR-4 and FR-5: the exporter reads the real-work route tables > FR-1: a variant outside the effort value set gives unrecorded and the set reason
+=== FR-1 the unrecorded effort ===
+
+stdout | tests/meta/evidence-real-work-routes.test.ts > FR-4 and FR-5: the exporter reads the real-work route tables > FR-2: the checker rows publish one row per route with the role type of the source
+=== FR-2 the checker route rows ===
+
+stdout | tests/meta/evidence-real-work-routes.test.ts > FR-4 and FR-5: the exporter reads the real-work route tables > FR-2: the tests role type keeps its own row beside the build row of one route
+=== FR-2 the tests role row ===
+
+stdout | tests/meta/evidence-real-work-routes.test.ts > FR-4 and FR-5: the exporter reads the real-work route tables > FR-4: a document with no producer_routes table keeps the rows of today
+=== FR-4 the legacy path ===
+
+stdout | tests/meta/evidence-real-work-routes.test.ts
+PASS: FR-5 one build row per route
+PASS: FR-4 known comes from the source field
+PASS: FR-4 the count floor reason
+PASS: FR-4 the count order reason
+PASS: FR-4 the missing known reason
+PASS: FR-4 the null rate reason
+PASS: FR-1 the default effort
+PASS: FR-1 the unrecorded effort
+PASS: FR-2 the checker route rows
+PASS: FR-2 the tests role row
+PASS: FR-4 the legacy path
+=== Total: 11 checks (PASS=11, FAIL=0) ===
+
+ ✓ tests/meta/evidence-real-work-routes.test.ts (11 tests) 1177ms
+stdout | model-guide-tests/real-work-routes.test.ts > FR-2: the real-work tool writes the two route tables > FR-2: the producer table holds one row per route and role type
+=== FR-2 the producer route rows ===
+
+stdout | model-guide-tests/real-work-routes.test.ts > FR-2: the real-work tool writes the two route tables > FR-2: the checker table holds one row per route and role type
+=== FR-2 the checker route rows ===
+
+stdout | model-guide-tests/real-work-routes.test.ts > FR-2: the real-work tool writes the two route tables > FR-2: the row holds the route, the model, the variant, and the roles
+=== FR-2 the row identity ===
+
+stdout | model-guide-tests/real-work-routes.test.ts > FR-2: the real-work tool writes the two route tables > FR-2: the row holds the sums over its source rows
+=== FR-2 the sums over the source rows ===
+
+stdout | model-guide-tests/real-work-routes.test.ts > FR-2: the real-work tool writes the two route tables > FR-2: the two source roles of one route make one row
+=== FR-2 the merged source roles ===
+
+stdout | model-guide-tests/real-work-routes.test.ts > FR-2: the real-work tool writes the two route tables > FR-2: the role type follows the source role
+=== FR-2 the role type mapping ===
+
+stdout | model-guide-tests/real-work-routes.test.ts > FR-2: the real-work tool writes the two route tables > FR-2: the route keeps its variant and loses its note and its context suffix
+=== FR-2 the route of the row ===
+
+stdout | model-guide-tests/real-work-routes.test.ts > FR-2: the real-work tool writes the two route tables > FR-2: a source row without a known count gives a null known
+=== FR-2 the null known ===
+
+stdout | model-guide-tests/real-work-routes.test.ts > FR-2: the real-work tool writes the two route tables > FR-2: the checker row holds the gate counts
+=== FR-2 the gate counts ===
+
+stdout | model-guide-tests/real-work-routes.test.ts > FR-2: the real-work tool writes the two route tables > FR-2: the legacy tables keep their rows and their merges
+=== FR-2 the unchanged legacy tables ===
+
+stdout | model-guide-tests/real-work-routes.test.ts > FR-2: the real-work tool writes the two route tables > FR-2: the by-role table and the top block keep their rows
+=== FR-2 the unchanged by-role and top blocks ===
+
+ ✓ model-guide-tests/real-work-routes.test.ts (11 tests) 1126ms
+stdout | schedule-tests/ingest-known.test.ts > FR-3: the ingest counts the known tasks > FR-3: the producer row holds the known count of the task list
+=== FR-3 the known count ===
+
+stdout | schedule-tests/ingest-known.test.ts > FR-3: the ingest counts the known tasks > FR-3: the schema check accepts the new key
+=== FR-3 the allowed fields ===
+
+stdout | schedule-tests/ingest-known.test.ts > FR-3: the ingest counts the known tasks > FR-3: an old producer row without the known key passes the schema check
+=== FR-3 the old producer row ===
+
+ ✓ schedule-tests/ingest-known.test.ts (3 tests) 155ms
+
+ Test Files  3 passed (3)
+      Tests  25 passed (25)
+   Start at  16:43:40
+   Duration  2.73s (tests 98%, import 1%)
+
+JSON report written to /home/daniebo/Desktop/lending-desk-bench/harness/results.json
+RUN2_EXIT=0
+
+=== BREAKAGE PROOF: the fixed case against the old exporter ===
+$ git stash push -- harness/export-evidence.py
+No local changes to save
+# The Green exporter change is commit 4bf3cb9 and is an ancestor of HEAD
+# ec6cbe5, so the working tree holds no local change for that path and the
+# path-limited stash is a no-op. The old exporter is the parent version
+# 4bf3cb9~1, which equals the phase base version of the file
+# (git diff 4bf3cb9~1 5720b88 -- harness/export-evidence.py is empty). The proof
+# restores that one path with a path-limited checkout.
+$ git checkout 4bf3cb9~1 -- harness/export-evidence.py
+$ TMPDIR=/tmp/pg-green heavy-run.sh -c "cd harness && set -o pipefail && BENCH_META=1 npx vitest run tests/meta/evidence-real-work-routes.test.ts --maxWorkers=1"
+FAIL: FR-5 one build row per route: the build rows: [["claude-agent/sonnet#high","claude-agent/sonnet#xhigh"],["openai/gpt-6-luna#high","openai/gpt-6-luna#medium"],["deepseek/deepseek-flash#high","deepseek/deepseek-flash#low"]]: expected 3 to be 6 // Object.is equality
+FAIL: FR-4 known comes from the source field: the known count of sonnet#high: expected 146 to be 20 // Object.is equality
+FAIL: FR-4 the count floor reason: one build row for openai/gpt-6-luna#low, got 0: expected +0 to be 1 // Object.is equality
+FAIL: FR-4 the count order reason: the reason of the source with known above tasks: expected 'routes of mixed effort' to be 'accepted, known and tasks out of order' // Object.is equality
+FAIL: FR-4 the missing known reason: the reason of the source without a known count: expected 'routes of mixed effort' to be 'missing known' // Object.is equality
+FAIL: FR-4 the null rate reason: the reason of the source without a rate: expected 'routes of mixed effort' to be 'null rate' // Object.is equality
+FAIL: FR-1 the default effort: one build row for anthropic/claude-opus-5, got 0: expected +0 to be 1 // Object.is equality
+FAIL: FR-1 the unrecorded effort: one build row for anthropic/claude-opus-5#thinking, got 0: expected +0 to be 1 // Object.is equality
+FAIL: FR-2 the checker route rows: two acceptance rows: expected 1 to be 2 // Object.is equality
+FAIL: FR-2 the tests role row: one tests row: expected +0 to be 1 // Object.is equality
+=== Total: 11 checks (PASS=1, FAIL=10) ===
+RUN3_EXIT=1
+# The fixed case fails on the old exporter:
+#   FAIL: FR-2 the checker route rows: two acceptance rows: expected 1 to be 2
+# The other nine Red cases of the file fail on the old exporter too, because
+# the old exporter has no route tables.
+
+=== RESTORE the exporter ===
+$ git checkout HEAD -- harness/export-evidence.py
+$ git diff --stat -- harness/export-evidence.py
+# (empty: the path matches HEAD)
+$ git stash list
+# (empty: no stash was created)
+
+=== TYPECHECK ===
+$ npx tsc --noEmit --strict --target es2022 --module esnext --moduleResolution bundler --skipLibCheck --types node tests/meta/evidence-real-work-routes.test.ts model-guide-tests/real-work-routes.test.ts schedule-tests/ingest-known.test.ts
+TSC_EXIT=0
+
+=== PLAN UPDATES ===
+- task 1.1a is [x] with commit 7c0f8a4 and its evidence.
+- task 1.3 is unblocked and [~]. Its blocker was the acceptance-row case.
+- The unrelated dirty file measure/tracks/go_catalog_20261203/plan.md and the
+  untracked paths .opencode/, harness/harness/ and harness/wt.txt are untouched.
+- The role gate was not run. The orchestrator runs it.
+
+MEASURE_AGENT_RESULT
+role: mid-red
+status: complete
+track: real_work_rows_20261211
+phase: Phase 1: Fix the real-work rows
+red_kind: gap_closing
+baseline_sha: 5720b881d5089c3e8103fa922951008d236b2957
+role_base_sha: ec6cbe57bb01e5d92b0ac0b4ce0112f72082f97b
+resulting_head: 7c0f8a4 (Red test fix commit; plan/log evidence commit follows)
+commits: 7c0f8a4 — fix the self-contradictory FR-2 checker row case
+gaps: the FR-2 checker row case asked for one acceptance row and for one more acceptance row over the same two-row fixture, so no exporter output met it and the Red file could never pass
+breakage_proof: The fixed case fails on the old exporter of commit 4bf3cb9~1, which is the phase base exporter, with "FR-2 the checker route rows: two acceptance rows: expected 1 to be 2". The run of the file against that exporter exits 1 with ten failed and one passed. The exporter path was restored after the proof: git diff --stat -- harness/export-evidence.py is empty and the stash list is empty.
+tests_run: evidence-real-work-routes.test.ts exit 0 (11 checks, 11 pass); the three Red files exit 0 (25 checks, 25 pass); the same file against the old exporter exit 1 (10 failed, 1 passed); strict tsc on the three Red test files exit 0
+files_changed: harness/tests/meta/evidence-real-work-routes.test.ts; measure/tracks/real_work_rows_20261211/plan.md; measure/runs/real_work_rows_20261211/red-p1-fix-ec6cbe5.log
+plan_updates: task 1.1a [x] with commit 7c0f8a4 and its evidence; task 1.3 unblocked and [~] for Green
+known_failures: none in the three Red files
+handoff: No push. The exporter path matches HEAD. Green takes task 1.3 and the Green gate of task 1.4. The gate expects the RED_TEST_COMMAND to pass, because this round is gap_closing.
+END_MEASURE_AGENT_RESULT
