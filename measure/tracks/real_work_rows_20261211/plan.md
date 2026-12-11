@@ -229,7 +229,7 @@ result is exit 0 with `new_red` 0.
 
 ## Phase 1b: Count rows on task counts (Review A F1)
 
-- [ ] 1b.1 Red: Add `harness/tests/meta/evidence-real-work-counted.test.ts`.
+- [x] 1b.1 `4558ecb` Red: Add `harness/tests/meta/evidence-real-work-counted.test.ts`.
   The three live rows give `counted` true, `first_round_accepted` null, and no
   reason `null rate`. The rows are `deepseek-flash#high` (tasks 23, known 4,
   accepted 1), `minimax-m3.1-flash` (28, 8, 4), and `tinsel-alpha-free`
@@ -242,7 +242,33 @@ result is exit 0 with `new_red` 0.
   case with the spec amendment of 2026-12-11 as its reason, as the 1.1a round
   did. New cases go in the new file. The checker route row keeps its rate
   rule. Owner role: mid-red.
-- [ ] 1b.2 Red gate: Run the role gate for `mid-red`. The baseline is the
+
+  Evidence:
+  - Red commit `4558ecb`. It holds the new test file and the amended case of
+    `evidence-real-work-routes.test.ts`. It holds no production file.
+  - New file `evidence-real-work-counted.test.ts`: 7 checks, 3 fail and 4 pass,
+    exit 1. The failures are `AC-5 the three live rows` (reason `null rate`
+    on `deepseek-flash#high`), `FR-4 tests and record rows without a rate`
+    (reason `null rate` on the tests row), and `FR-4 guard the order with a
+    null rate` (the current code gives `null rate` and the amended rule
+    gives `accepted, known and tasks out of order`).
+  - Guards that pass at HEAD: the floor with a null rate (`tasks 3 below
+    MIN_COUNT 5`), the missing known with a null rate (`missing known`), the
+    checker route row with a null pass rate (`null rate`), and the legacy
+    path with a null rate (`null rate`).
+  - Amended committed case: `FR-4: a source without a rate is not counted and
+    names the null rate` (label `FR-4 the null rate reason`) became `FR-4
+    (amended 2026-12-11): a source without a rate is counted on its task
+    counts` (label `FR-4 the null rate is counted`). The reason is the spec
+    amendment of 2026-12-11. It now asserts counted true, a reason other than
+    `null rate`, and `first_round_accepted` null. No other assertion changed.
+    The file gives 10 pass and 1 fail at HEAD.
+  - `npx tsc --noEmit --strict` on the two files, exit 0.
+  - Red log: `measure/runs/real_work_rows_20261211/red-p1b-7640dbf.log`.
+  - Note for Green: the record route row case stops at the tests row at HEAD.
+    The record row is not yet proven.
+
+- [~] 1b.2 Red gate: Run the role gate for `mid-red`. The baseline is the
   Phase 1b `role_base_sha`. The new cases must fail for the right reason on
   the current code. Owner role: mid-red.
 - [ ] 1b.3 Green: Make the smallest change in `harness/export-evidence.py`.

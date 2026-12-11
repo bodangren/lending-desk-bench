@@ -1,0 +1,56 @@
+# Red round, Phase 1b: Count rows on task counts (Review A F1)
+# phase_base_sha=7640dbf9aa75f78448c31c5e08f12b877ed3dcd1 role_base_sha=7640dbf9aa75f78448c31c5e08f12b877ed3dcd1
+
+=== RUN new file (expected exit 1) ===
+FAIL: AC-5 the three live rows: the counted flag of opencode-go/deepseek-flash#high (reason null rate): expected false to be true // Object.is equality
+FAIL: FR-4 tests and record rows without a rate: the counted flag of the tests row (reason null rate): expected false to be true // Object.is equality
+PASS: FR-4 guard the floor with a null rate
+FAIL: FR-4 guard the order with a null rate: the order reason: expected 'null rate' to be 'accepted, known and tasks out of order' // Object.is equality
+PASS: FR-4 guard the missing known with a null rate
+PASS: FR-4 guard the checker rate rule
+PASS: FR-4 guard the legacy null rate
+=== Total: 7 checks (PASS=4, FAIL=3) ===
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+ Test Files  1 failed (1)
+      Tests  3 failed | 4 passed (7)
+NEW_FILE_EXIT=1
+
+=== RUN existing routes file (must stay 11 passed except amended case) ===
+PASS: FR-5 one build row per route
+PASS: FR-4 known comes from the source field
+PASS: FR-4 the count floor reason
+PASS: FR-4 the count order reason
+PASS: FR-4 the missing known reason
+PASS: FR-4 the null rate reason
+PASS: FR-1 the default effort
+PASS: FR-1 the unrecorded effort
+PASS: FR-2 the checker route rows
+PASS: FR-2 the tests role row
+PASS: FR-4 the legacy path
+=== Total: 11 checks (PASS=11, FAIL=0) ===
+ Test Files  1 passed (1)
+      Tests  11 passed (11)
+
+=== AMENDED: evidence-real-work-routes.test.ts case 'FR-4 the null rate reason' -> 'FR-4 the null rate is counted' (spec FR-4 amended 2026-12-11) ===
+# The old case asserted counted false and reason 'null rate' for a producer ROUTE row. The amended case asserts counted true, reason not 'null rate', first_round_accepted null. No other assertion changed.
+=== RUN existing routes file after amendment (expected exit 1: only the amended case fails) ===
+PASS: FR-5 one build row per route
+PASS: FR-4 known comes from the source field
+PASS: FR-4 the count floor reason
+PASS: FR-4 the count order reason
+PASS: FR-4 the missing known reason
+FAIL: FR-4 the null rate is counted: a source without a rate is counted on its task counts: expected false to be true // Object.is equality
+PASS: FR-1 the default effort
+PASS: FR-1 the unrecorded effort
+PASS: FR-2 the checker route rows
+PASS: FR-2 the tests role row
+PASS: FR-4 the legacy path
+=== Total: 11 checks (PASS=10, FAIL=1) ===
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ Test Files  1 failed (1)
+      Tests  1 failed | 10 passed (11)
+ROUTES_FILE_EXIT=1
+
+=== TYPECHECK ===
+$ npx tsc --noEmit --strict --target es2022 --module esnext --moduleResolution bundler --skipLibCheck --types node tests/meta/evidence-real-work-counted.test.ts tests/meta/evidence-real-work-routes.test.ts
+TSC_EXIT=0
