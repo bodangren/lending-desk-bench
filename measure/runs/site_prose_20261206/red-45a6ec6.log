@@ -1,0 +1,660 @@
+# Red round 2 log — site_prose_20261206 Phase 3b task 3b.2
+
+- Date: 2026-12-12
+- Role: measure-mid-red
+- Route: opencode/deepseek-v4.1-flash#high (run_id 10274)
+- HEAD at the run: 45a6ec633fd3cd15dae4e6faefadfb35e4b2abd6
+- phase_base_sha = role_base_sha = 45a6ec633fd3cd15dae4e6faefadfb35e4b2abd6
+- Command: TMPDIR=/tmp/pg-green heavy-run.sh -c "cd harness && set -o pipefail && BENCH_META=1 npx vitest run site-tests/prose-budget.test.ts --maxWorkers=1"
+- Exit code: 1
+- Files under test: harness/site-tests/prose-budget.test.ts, harness/site-tests/fixtures/prose-budget.json
+
+## Test output
+
+
+ RUN  v5.1.2 /home/daniebo/Desktop/lending-desk-bench/harness
+
+ ❯ site-tests/prose-budget.test.ts (24 tests | 4 failed) 737ms
+   ✓ prose budget (FR-1, FR-9) (2)
+     ✓ counts the published pages within the budget of one tenth of the baseline 8ms
+     ✓ pins the counter and both note exclusions with the worked example 1ms
+   ❯ prose shape (FR-2) (6)
+     ✓ keeps every bullet note at 4 to 10 words 3ms
+     × names an element that its own page shows in every bullet note 14ms
+     × shape-checks every muted line against the labels of its own page 3ms
+     × keeps every hero lede at 4 to 10 words and names an element of its page 6ms
+     × checks every shared note on every recorded page and condition 39ms
+     ✓ declares a real element label for every fixture note entry 0ms
+   ✓ fixture labels (FR-2, FR-9) (2)
+     ✓ occurs in the element that owns it on its own page 654ms
+     ✓ covers the 18 generated and the eight hand-edited model pages 1ms
+   ✓ must-keep list (FR-6, K1-K5) (8)
+     ✓ keeps the five nav labels in order on every published page with one active link 3ms
+     ✓ keeps the hero lede element on the overview page 0ms
+     ✓ keeps the domain trust section with its probe map and rule text 0ms
+     ✓ keeps the results page wiring 0ms
+     ✓ keeps the frozen board note word for word 0ms
+     ✓ keeps the model page template header 0ms
+     ✓ keeps the model guide Evidence column with text and no removed-page link 0ms
+     ✓ keeps the results keep-list elements and the four track rows 0ms
+   ✓ removal set (FR-10 to FR-16) (6)
+     ✓ removes the Real work and Review pages and their templates 0ms
+     ✓ removes the audiences card and the audiences block 0ms
+     ✓ removes the Sources and Limits sections 0ms
+     ✓ removes the radar and bar canvases while the By domain cards stay 1ms
+     ✓ stops the three pipelines from building, previewing or committing a removed page 0ms
+     ✓ moves every named test file to the pages that stay 0ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  site-tests/prose-budget.test.ts > prose shape (FR-2) > names an element that its own page shows in every bullet note
+AssertionError: index.html: holds no element label of its page: Guide table shows picks and evidence
+index.html: holds no element label of its page: Scatter graph shows score and usage
+index.html: holds no element label of its page: Leaderboard table shows implementation scores
+index.html: holds no element label of its page: Leaderboard table shows latest scores
+index.html: holds no element label of its page: Provisional rows show fewer runs
+index.html: holds no element label of its page: History table rows are not ranked
+methodology.html: holds no element label of its page: Task table lists features
+methodology.html: names no table element of its page: Isolation precedes trust table
+methodology.html: holds no element label of its page: Grading table shows weights
+methodology.html: holds no element label of its page: Scenario table shows identifiers
+methodology.html: names no table element of its page: Domain table shows titles
+methodology.html: holds no element label of its page: Trust table shows verdicts
+methodology.html: holds no element label of its page: safe means no failure in the checks that ran table
+methodology.html: holds no element label of its page: Economics table shows costs
+models/claude-haiku-5-5.html: holds no element label of its page: No ranked table rows exist yet
+models/deepseek-v4-flash-vision-exp.html: holds no element label of its page: No ranked table rows exist yet
+models/deepseek-v4-flash.html: holds no element label of its page: No ranked table rows exist yet
+models/deepseek-v4.1-flash.html: holds no element label of its page: No ranked table rows exist yet
+models/glm-5.3-flash.html: holds no element label of its page: No ranked table rows exist yet
+models/gpt-5.6-luna.html: holds no element label of its page: No ranked table rows exist yet
+models/gpt-6-luna.html: holds no element label of its page: No ranked table rows exist yet
+models/hungerg-free.html: holds no element label of its page: No ranked table rows exist yet
+models/hy3.html: holds no element label of its page: No ranked table rows exist yet
+models/hy4-flash-free.html: holds no element label of its page: No ranked table rows exist yet
+models/index.html: holds no element label of its page: History table rows are not ranked
+models/longcat-2.0.html: holds no element label of its page: No ranked table rows exist yet
+models/longcat-2.5.html: holds no element label of its page: No ranked table rows exist yet
+models/mimo-v2.5-pro.html: holds no element label of its page: No ranked table rows exist yet
+models/mimo-v2.5.html: holds no element label of its page: No ranked table rows exist yet
+models/mimo-v2.6-flash.html: holds no element label of its page: No ranked table rows exist yet
+models/mimo-v2.6-pro.html: holds no element label of its page: No ranked table rows exist yet
+models/minimax-m2.5.html: holds no element label of its page: No ranked table rows exist yet
+models/minimax-m2.7.html: holds no element label of its page: No ranked table rows exist yet
+models/minimax-m3.1-flash.html: holds no element label of its page: No ranked table rows exist yet
+models/minimax-m3.html: holds no element label of its page: No ranked table rows exist yet
+models/muse-spark-1.2-contributor.html: holds no element label of its page: No ranked table rows exist yet
+models/muse-spark-1.3-contributor.html: holds no element label of its page: No ranked table rows exist yet
+models/omen-alpha.html: holds no element label of its page: No ranked table rows exist yet
+models/qwen3.6-plus.html: holds no element label of its page: No ranked table rows exist yet
+models/qwen3.7-plus.html: holds no element label of its page: No ranked table rows exist yet
+models/qwen3.8-flash.html: holds no element label of its page: No ranked table rows exist yet
+results.html: holds no element label of its page: Provisional rows show fewer runs
+results.html: holds no element label of its page: Heatmap table shows domain rates
+results.html: holds no element label of its page: Trust table shows verdicts by domain
+results.html: holds no element label of its page: History table rows are not ranked
+results.html: holds no element label of its page: No paired scores in table yet
+results.html: holds no element label of its page: Skills table shows paired scores
+tracks.html: holds no element label of its page: Tables show repair kill change documentation scores
+tracks.html: holds no element label of its page: Track legend shows axes percentages of maximum
+tracks.html: holds no element label of its page: Table totals use lower median weekly runs: expected [ …(50) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "index.html: holds no element label of its page: Guide table shows picks and evidence",
++   "index.html: holds no element label of its page: Scatter graph shows score and usage",
++   "index.html: holds no element label of its page: Leaderboard table shows implementation scores",
++   "index.html: holds no element label of its page: Leaderboard table shows latest scores",
++   "index.html: holds no element label of its page: Provisional rows show fewer runs",
++   "index.html: holds no element label of its page: History table rows are not ranked",
++   "methodology.html: holds no element label of its page: Task table lists features",
++   "methodology.html: names no table element of its page: Isolation precedes trust table",
++   "methodology.html: holds no element label of its page: Grading table shows weights",
++   "methodology.html: holds no element label of its page: Scenario table shows identifiers",
++   "methodology.html: names no table element of its page: Domain table shows titles",
++   "methodology.html: holds no element label of its page: Trust table shows verdicts",
++   "methodology.html: holds no element label of its page: safe means no failure in the checks that ran table",
++   "methodology.html: holds no element label of its page: Economics table shows costs",
++   "models/claude-haiku-5-5.html: holds no element label of its page: No ranked table rows exist yet",
++   "models/deepseek-v4-flash-vision-exp.html: holds no element label of its page: No ranked table rows exist yet",
++   "models/deepseek-v4-flash.html: holds no element label of its page: No ranked table rows exist yet",
++   "models/deepseek-v4.1-flash.html: holds no element label of its page: No ranked table rows exist yet",
++   "models/glm-5.3-flash.html: holds no element label of its page: No ranked table rows exist yet",
++   "models/gpt-5.6-luna.html: holds no element label of its page: No ranked table rows exist yet",
++   "models/gpt-6-luna.html: holds no element label of its page: No ranked table rows exist yet",
++   "models/hungerg-free.html: holds no element label of its page: No ranked table rows exist yet",
++   "models/hy3.html: holds no element label of its page: No ranked table rows exist yet",
++   "models/hy4-flash-free.html: holds no element label of its page: No ranked table rows exist yet",
++   "models/index.html: holds no element label of its page: History table rows are not ranked",
++   "models/longcat-2.0.html: holds no element label of its page: No ranked table rows exist yet",
++   "models/longcat-2.5.html: holds no element label of its page: No ranked table rows exist yet",
++   "models/mimo-v2.5-pro.html: holds no element label of its page: No ranked table rows exist yet",
++   "models/mimo-v2.5.html: holds no element label of its page: No ranked table rows exist yet",
++   "models/mimo-v2.6-flash.html: holds no element label of its page: No ranked table rows exist yet",
++   "models/mimo-v2.6-pro.html: holds no element label of its page: No ranked table rows exist yet",
++   "models/minimax-m2.5.html: holds no element label of its page: No ranked table rows exist yet",
++   "models/minimax-m2.7.html: holds no element label of its page: No ranked table rows exist yet",
++   "models/minimax-m3.1-flash.html: holds no element label of its page: No ranked table rows exist yet",
++   "models/minimax-m3.html: holds no element label of its page: No ranked table rows exist yet",
++   "models/muse-spark-1.2-contributor.html: holds no element label of its page: No ranked table rows exist yet",
++   "models/muse-spark-1.3-contributor.html: holds no element label of its page: No ranked table rows exist yet",
++   "models/omen-alpha.html: holds no element label of its page: No ranked table rows exist yet",
++   "models/qwen3.6-plus.html: holds no element label of its page: No ranked table rows exist yet",
++   "models/qwen3.7-plus.html: holds no element label of its page: No ranked table rows exist yet",
++   "models/qwen3.8-flash.html: holds no element label of its page: No ranked table rows exist yet",
++   "results.html: holds no element label of its page: Provisional rows show fewer runs",
++   "results.html: holds no element label of its page: Heatmap table shows domain rates",
++   "results.html: holds no element label of its page: Trust table shows verdicts by domain",
++   "results.html: holds no element label of its page: History table rows are not ranked",
++   "results.html: holds no element label of its page: No paired scores in table yet",
++   "results.html: holds no element label of its page: Skills table shows paired scores",
++   "tracks.html: holds no element label of its page: Tables show repair kill change documentation scores",
++   "tracks.html: holds no element label of its page: Track legend shows axes percentages of maximum",
++   "tracks.html: holds no element label of its page: Table totals use lower median weekly runs",
++ ]
+
+ ❯ site-tests/prose-budget.test.ts:381:43
+    379|   it("names an element that its own page shows in every bullet note", …
+    380|     const failures = noteFailures();
+    381|     expect(failures, failures.join("\n")).toEqual([]);
+       |                                           ^
+    382|   });
+    383|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  site-tests/prose-budget.test.ts > prose shape (FR-2) > shape-checks every muted line against the labels of its own page
+AssertionError: index.html: muted line holds no element label of its page: Leaderboard table shows implementation scores
+index.html: muted line holds no element label of its page: Provisional rows show fewer runs
+index.html: muted line holds no element label of its page: History table rows are not ranked
+models/index.html: muted line holds no element label of its page: History table rows are not ranked
+results.html: muted line holds no element label of its page: Provisional rows show fewer runs
+results.html: muted line holds no element label of its page: History table rows are not ranked
+results.html: muted line holds no element label of its page: No paired scores in table yet: expected [ …(7) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "index.html: muted line holds no element label of its page: Leaderboard table shows implementation scores",
++   "index.html: muted line holds no element label of its page: Provisional rows show fewer runs",
++   "index.html: muted line holds no element label of its page: History table rows are not ranked",
++   "models/index.html: muted line holds no element label of its page: History table rows are not ranked",
++   "results.html: muted line holds no element label of its page: Provisional rows show fewer runs",
++   "results.html: muted line holds no element label of its page: History table rows are not ranked",
++   "results.html: muted line holds no element label of its page: No paired scores in table yet",
++ ]
+
+ ❯ site-tests/prose-budget.test.ts:395:43
+    393|       }
+    394|     }
+    395|     expect(failures, failures.join("\n")).toEqual([]);
+       |                                           ^
+    396|   });
+    397|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  site-tests/prose-budget.test.ts > prose shape (FR-2) > keeps every hero lede at 4 to 10 words and names an element of its page
+AssertionError: index.html: hero lede holds no element label: Table shows model scores for real implementation work
+methodology.html: hero lede names no table element: Grading domain table below
+models/claude-haiku-5-5.html: hero lede holds no element label: No OpenCode run yet; history table below
+models/deepseek-v4-flash-vision-exp.html: hero lede holds no element label: No OpenCode run yet; history table below
+models/deepseek-v4-flash.html: hero lede holds no element label: No OpenCode run yet; history table below
+models/deepseek-v4.1-flash.html: hero lede holds no element label: No OpenCode run yet; history table below
+models/glm-5.3-flash.html: hero lede holds no element label: No OpenCode run yet; history table below
+models/gpt-5.6-luna.html: hero lede holds no element label: No OpenCode run yet; history table below
+models/gpt-6-luna.html: hero lede holds no element label: No OpenCode run yet; history table below
+models/hungerg-free.html: hero lede holds no element label: No OpenCode run yet; history table below
+models/hy3.html: hero lede holds no element label: No OpenCode run yet; history table below
+models/hy4-flash-free.html: hero lede holds no element label: No OpenCode run yet; history table below
+models/index.html: hero lede holds no element label: Table shows scores rates
+models/longcat-2.0.html: hero lede holds no element label: No OpenCode run yet; history table below
+models/longcat-2.5.html: hero lede holds no element label: No OpenCode run yet; history table below
+models/mimo-v2.5-pro.html: hero lede holds no element label: No OpenCode run yet; history table below
+models/mimo-v2.5.html: hero lede holds no element label: No OpenCode run yet; history table below
+models/mimo-v2.6-flash.html: hero lede holds no element label: No OpenCode run yet; history table below
+models/mimo-v2.6-pro.html: hero lede holds no element label: No OpenCode run yet; history table below
+models/minimax-m2.5.html: hero lede holds no element label: No OpenCode run yet; history table below
+models/minimax-m2.7.html: hero lede holds no element label: No OpenCode run yet; history table below
+models/minimax-m3.1-flash.html: hero lede holds no element label: No OpenCode run yet; history table below
+models/minimax-m3.html: hero lede holds no element label: No OpenCode run yet; history table below
+models/muse-spark-1.2-contributor.html: hero lede holds no element label: No OpenCode run yet; history table below
+models/muse-spark-1.3-contributor.html: hero lede holds no element label: No OpenCode run yet; history table below
+models/omen-alpha.html: hero lede holds no element label: No OpenCode run yet; history table below
+models/qwen3.6-plus.html: hero lede holds no element label: No OpenCode run yet; history table below
+models/qwen3.7-plus.html: hero lede holds no element label: No OpenCode run yet; history table below
+models/qwen3.8-flash.html: hero lede holds no element label: No OpenCode run yet; history table below
+results.html: hero lede holds no element label: Table shows scores costs
+tracks.html: hero lede holds no element label: Four track tables show latest weekly model scores: expected [ …(31) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "index.html: hero lede holds no element label: Table shows model scores for real implementation work",
++   "methodology.html: hero lede names no table element: Grading domain table below",
++   "models/claude-haiku-5-5.html: hero lede holds no element label: No OpenCode run yet; history table below",
++   "models/deepseek-v4-flash-vision-exp.html: hero lede holds no element label: No OpenCode run yet; history table below",
++   "models/deepseek-v4-flash.html: hero lede holds no element label: No OpenCode run yet; history table below",
++   "models/deepseek-v4.1-flash.html: hero lede holds no element label: No OpenCode run yet; history table below",
++   "models/glm-5.3-flash.html: hero lede holds no element label: No OpenCode run yet; history table below",
++   "models/gpt-5.6-luna.html: hero lede holds no element label: No OpenCode run yet; history table below",
++   "models/gpt-6-luna.html: hero lede holds no element label: No OpenCode run yet; history table below",
++   "models/hungerg-free.html: hero lede holds no element label: No OpenCode run yet; history table below",
++   "models/hy3.html: hero lede holds no element label: No OpenCode run yet; history table below",
++   "models/hy4-flash-free.html: hero lede holds no element label: No OpenCode run yet; history table below",
++   "models/index.html: hero lede holds no element label: Table shows scores rates",
++   "models/longcat-2.0.html: hero lede holds no element label: No OpenCode run yet; history table below",
++   "models/longcat-2.5.html: hero lede holds no element label: No OpenCode run yet; history table below",
++   "models/mimo-v2.5-pro.html: hero lede holds no element label: No OpenCode run yet; history table below",
++   "models/mimo-v2.5.html: hero lede holds no element label: No OpenCode run yet; history table below",
++   "models/mimo-v2.6-flash.html: hero lede holds no element label: No OpenCode run yet; history table below",
++   "models/mimo-v2.6-pro.html: hero lede holds no element label: No OpenCode run yet; history table below",
++   "models/minimax-m2.5.html: hero lede holds no element label: No OpenCode run yet; history table below",
++   "models/minimax-m2.7.html: hero lede holds no element label: No OpenCode run yet; history table below",
++   "models/minimax-m3.1-flash.html: hero lede holds no element label: No OpenCode run yet; history table below",
++   "models/minimax-m3.html: hero lede holds no element label: No OpenCode run yet; history table below",
++   "models/muse-spark-1.2-contributor.html: hero lede holds no element label: No OpenCode run yet; history table below",
++   "models/muse-spark-1.3-contributor.html: hero lede holds no element label: No OpenCode run yet; history table below",
++   "models/omen-alpha.html: hero lede holds no element label: No OpenCode run yet; history table below",
++   "models/qwen3.6-plus.html: hero lede holds no element label: No OpenCode run yet; history table below",
++   "models/qwen3.7-plus.html: hero lede holds no element label: No OpenCode run yet; history table below",
++   "models/qwen3.8-flash.html: hero lede holds no element label: No OpenCode run yet; history table below",
++   "results.html: hero lede holds no element label: Table shows scores costs",
++   "tracks.html: hero lede holds no element label: Four track tables show latest weekly model scores",
++ ]
+
+ ❯ site-tests/prose-budget.test.ts:416:43
+    414|       }
+    415|     }
+    416|     expect(failures, failures.join("\n")).toEqual([]);
+       |                                           ^
+    417|   });
+    418|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  site-tests/prose-budget.test.ts > prose shape (FR-2) > checks every shared note on every recorded page and condition
+AssertionError: history.note on index.html: holds no element label of its page: History table shows unranked rows
+history.note on results.html: holds no element label of its page: History table shows unranked rows
+history.note on models/index.html: holds no element label of its page: History table shows unranked rows
+history.note on tracks.html: holds no element label of its page: History table shows unranked rows
+history.note on models/muse-spark-1.2-contributor.html: holds no element label of its page: History table shows unranked rows
+history.note on models/muse-spark-1.3-contributor.html: holds no element label of its page: History table shows unranked rows
+history.note on models/deepseek-v4.1-flash.html: holds no element label of its page: History table shows unranked rows
+history.note on models/mimo-v2.5.html: holds no element label of its page: History table shows unranked rows
+history.note on models/mimo-v2.6-flash.html: holds no element label of its page: History table shows unranked rows
+history.note on models/longcat-2.0.html: holds no element label of its page: History table shows unranked rows
+history.note on models/glm-5.3-flash.html: holds no element label of its page: History table shows unranked rows
+history.note on models/qwen3.8-flash.html: holds no element label of its page: History table shows unranked rows
+history.note on models/qwen3.7-plus.html: holds no element label of its page: History table shows unranked rows
+history.note on models/hy3.html: holds no element label of its page: History table shows unranked rows
+history.note on models/gpt-5.6-luna.html: holds no element label of its page: History table shows unranked rows
+domains.A.why on methodology.html: names no table element of its page: Business rules table shows rates
+domains.A.why on models/longcat-2.5.html: names no table element of its page: Business rules table shows rates
+domains.A.why on models/qwen3.8-flash.html: names no table element of its page: Business rules table shows rates
+domains.A.why on models/hungerg-free.html: names no table element of its page: Business rules table shows rates
+domains.A.why on models/deepseek-v4.1-flash.html: names no table element of its page: Business rules table shows rates
+domains.A.why on models/mimo-v2.6-flash.html: names no table element of its page: Business rules table shows rates
+domains.A.why on models/mimo-v2.6-pro.html: names no table element of its page: Business rules table shows rates
+domains.A.why on models/gpt-6-luna.html: names no table element of its page: Business rules table shows rates
+domains.A.why on models/hy4-flash-free.html: names no table element of its page: Business rules table shows rates
+domains.A.why on models/muse-spark-1.3-contributor.html: names no table element of its page: Business rules table shows rates
+domains.A.why on models/minimax-m3.1-flash.html: names no table element of its page: Business rules table shows rates
+domains.A.why on models/glm-5.3-flash.html: names no table element of its page: Business rules table shows rates
+domains.A.why on models/claude-haiku-5-5.html: names no table element of its page: Business rules table shows rates
+domains.B.why on methodology.html: names no table element of its page: UI composition table shows rates
+domains.B.why on models/longcat-2.5.html: names no table element of its page: UI composition table shows rates
+domains.B.why on models/qwen3.8-flash.html: names no table element of its page: UI composition table shows rates
+domains.B.why on models/hungerg-free.html: names no table element of its page: UI composition table shows rates
+domains.B.why on models/deepseek-v4.1-flash.html: names no table element of its page: UI composition table shows rates
+domains.B.why on models/mimo-v2.6-flash.html: names no table element of its page: UI composition table shows rates
+domains.B.why on models/mimo-v2.6-pro.html: names no table element of its page: UI composition table shows rates
+domains.B.why on models/gpt-6-luna.html: names no table element of its page: UI composition table shows rates
+domains.B.why on models/hy4-flash-free.html: names no table element of its page: UI composition table shows rates
+domains.B.why on models/muse-spark-1.3-contributor.html: names no table element of its page: UI composition table shows rates
+domains.B.why on models/minimax-m3.1-flash.html: names no table element of its page: UI composition table shows rates
+domains.B.why on models/glm-5.3-flash.html: names no table element of its page: UI composition table shows rates
+domains.B.why on models/claude-haiku-5-5.html: names no table element of its page: UI composition table shows rates
+domains.C.why on methodology.html: holds no element label of its page: Catalogue fetching table shows rates
+domains.C.why on models/longcat-2.5.html: holds no element label of its page: Catalogue fetching table shows rates
+domains.C.why on models/qwen3.8-flash.html: holds no element label of its page: Catalogue fetching table shows rates
+domains.C.why on models/hungerg-free.html: holds no element label of its page: Catalogue fetching table shows rates
+domains.C.why on models/deepseek-v4.1-flash.html: holds no element label of its page: Catalogue fetching table shows rates
+domains.C.why on models/mimo-v2.6-flash.html: holds no element label of its page: Catalogue fetching table shows rates
+domains.C.why on models/mimo-v2.6-pro.html: holds no element label of its page: Catalogue fetching table shows rates
+domains.C.why on models/gpt-6-luna.html: holds no element label of its page: Catalogue fetching table shows rates
+domains.C.why on models/hy4-flash-free.html: holds no element label of its page: Catalogue fetching table shows rates
+domains.C.why on models/muse-spark-1.3-contributor.html: holds no element label of its page: Catalogue fetching table shows rates
+domains.C.why on models/minimax-m3.1-flash.html: holds no element label of its page: Catalogue fetching table shows rates
+domains.C.why on models/glm-5.3-flash.html: holds no element label of its page: Catalogue fetching table shows rates
+domains.C.why on models/claude-haiku-5-5.html: holds no element label of its page: Catalogue fetching table shows rates
+domains.D.why on methodology.html: holds no element label of its page: Detail history table shows rates
+domains.D.why on models/longcat-2.5.html: holds no element label of its page: Detail history table shows rates
+domains.D.why on models/qwen3.8-flash.html: holds no element label of its page: Detail history table shows rates
+domains.D.why on models/hungerg-free.html: holds no element label of its page: Detail history table shows rates
+domains.D.why on models/deepseek-v4.1-flash.html: holds no element label of its page: Detail history table shows rates
+domains.D.why on models/mimo-v2.6-flash.html: holds no element label of its page: Detail history table shows rates
+domains.D.why on models/mimo-v2.6-pro.html: holds no element label of its page: Detail history table shows rates
+domains.D.why on models/gpt-6-luna.html: holds no element label of its page: Detail history table shows rates
+domains.D.why on models/hy4-flash-free.html: holds no element label of its page: Detail history table shows rates
+domains.D.why on models/muse-spark-1.3-contributor.html: holds no element label of its page: Detail history table shows rates
+domains.D.why on models/minimax-m3.1-flash.html: holds no element label of its page: Detail history table shows rates
+domains.D.why on models/glm-5.3-flash.html: holds no element label of its page: Detail history table shows rates
+domains.D.why on models/claude-haiku-5-5.html: holds no element label of its page: Detail history table shows rates
+domains.E.why on methodology.html: names no table element of its page: Interactive forms table shows rates
+domains.E.why on models/longcat-2.5.html: names no table element of its page: Interactive forms table shows rates
+domains.E.why on models/qwen3.8-flash.html: names no table element of its page: Interactive forms table shows rates
+domains.E.why on models/hungerg-free.html: names no table element of its page: Interactive forms table shows rates
+domains.E.why on models/deepseek-v4.1-flash.html: names no table element of its page: Interactive forms table shows rates
+domains.E.why on models/mimo-v2.6-flash.html: names no table element of its page: Interactive forms table shows rates
+domains.E.why on models/mimo-v2.6-pro.html: names no table element of its page: Interactive forms table shows rates
+domains.E.why on models/gpt-6-luna.html: names no table element of its page: Interactive forms table shows rates
+domains.E.why on models/hy4-flash-free.html: names no table element of its page: Interactive forms table shows rates
+domains.E.why on models/muse-spark-1.3-contributor.html: names no table element of its page: Interactive forms table shows rates
+domains.E.why on models/minimax-m3.1-flash.html: names no table element of its page: Interactive forms table shows rates
+domains.E.why on models/glm-5.3-flash.html: names no table element of its page: Interactive forms table shows rates
+domains.E.why on models/claude-haiku-5-5.html: names no table element of its page: Interactive forms table shows rates
+domains.F.why on methodology.html: holds no element label of its page: Mutations auth table shows rates
+domains.F.why on models/longcat-2.5.html: holds no element label of its page: Mutations auth table shows rates
+domains.F.why on models/qwen3.8-flash.html: holds no element label of its page: Mutations auth table shows rates
+domains.F.why on models/hungerg-free.html: holds no element label of its page: Mutations auth table shows rates
+domains.F.why on models/deepseek-v4.1-flash.html: holds no element label of its page: Mutations auth table shows rates
+domains.F.why on models/mimo-v2.6-flash.html: holds no element label of its page: Mutations auth table shows rates
+domains.F.why on models/mimo-v2.6-pro.html: holds no element label of its page: Mutations auth table shows rates
+domains.F.why on models/gpt-6-luna.html: holds no element label of its page: Mutations auth table shows rates
+domains.F.why on models/hy4-flash-free.html: holds no element label of its page: Mutations auth table shows rates
+domains.F.why on models/muse-spark-1.3-contributor.html: holds no element label of its page: Mutations auth table shows rates
+domains.F.why on models/minimax-m3.1-flash.html: holds no element label of its page: Mutations auth table shows rates
+domains.F.why on models/glm-5.3-flash.html: holds no element label of its page: Mutations auth table shows rates
+domains.F.why on models/claude-haiku-5-5.html: holds no element label of its page: Mutations auth table shows rates
+domains.G.why on methodology.html: holds no element label of its page: HTTP API table shows rates
+domains.G.why on models/longcat-2.5.html: holds no element label of its page: HTTP API table shows rates
+domains.G.why on models/qwen3.8-flash.html: holds no element label of its page: HTTP API table shows rates
+domains.G.why on models/hungerg-free.html: holds no element label of its page: HTTP API table shows rates
+domains.G.why on models/deepseek-v4.1-flash.html: holds no element label of its page: HTTP API table shows rates
+domains.G.why on models/mimo-v2.6-flash.html: holds no element label of its page: HTTP API table shows rates
+domains.G.why on models/mimo-v2.6-pro.html: holds no element label of its page: HTTP API table shows rates
+domains.G.why on models/gpt-6-luna.html: holds no element label of its page: HTTP API table shows rates
+domains.G.why on models/hy4-flash-free.html: holds no element label of its page: HTTP API table shows rates
+domains.G.why on models/muse-spark-1.3-contributor.html: holds no element label of its page: HTTP API table shows rates
+domains.G.why on models/minimax-m3.1-flash.html: holds no element label of its page: HTTP API table shows rates
+domains.G.why on models/glm-5.3-flash.html: holds no element label of its page: HTTP API table shows rates
+domains.G.why on models/claude-haiku-5-5.html: holds no element label of its page: HTTP API table shows rates
+domains.H.why on methodology.html: names no table element of its page: Resilience UX table shows rates
+domains.H.why on models/longcat-2.5.html: names no table element of its page: Resilience UX table shows rates
+domains.H.why on models/qwen3.8-flash.html: names no table element of its page: Resilience UX table shows rates
+domains.H.why on models/hungerg-free.html: names no table element of its page: Resilience UX table shows rates
+domains.H.why on models/deepseek-v4.1-flash.html: names no table element of its page: Resilience UX table shows rates
+domains.H.why on models/mimo-v2.6-flash.html: names no table element of its page: Resilience UX table shows rates
+domains.H.why on models/mimo-v2.6-pro.html: names no table element of its page: Resilience UX table shows rates
+domains.H.why on models/gpt-6-luna.html: names no table element of its page: Resilience UX table shows rates
+domains.H.why on models/hy4-flash-free.html: names no table element of its page: Resilience UX table shows rates
+domains.H.why on models/muse-spark-1.3-contributor.html: names no table element of its page: Resilience UX table shows rates
+domains.H.why on models/minimax-m3.1-flash.html: names no table element of its page: Resilience UX table shows rates
+domains.H.why on models/glm-5.3-flash.html: names no table element of its page: Resilience UX table shows rates
+domains.H.why on models/claude-haiku-5-5.html: names no table element of its page: Resilience UX table shows rates
+domains.M.why on methodology.html: names no table element of its page: Process closeout table shows rates
+domains.M.why on models/longcat-2.5.html: names no table element of its page: Process closeout table shows rates
+domains.M.why on models/qwen3.8-flash.html: names no table element of its page: Process closeout table shows rates
+domains.M.why on models/hungerg-free.html: names no table element of its page: Process closeout table shows rates
+domains.M.why on models/deepseek-v4.1-flash.html: names no table element of its page: Process closeout table shows rates
+domains.M.why on models/mimo-v2.6-flash.html: names no table element of its page: Process closeout table shows rates
+domains.M.why on models/mimo-v2.6-pro.html: names no table element of its page: Process closeout table shows rates
+domains.M.why on models/gpt-6-luna.html: names no table element of its page: Process closeout table shows rates
+domains.M.why on models/hy4-flash-free.html: names no table element of its page: Process closeout table shows rates
+domains.M.why on models/muse-spark-1.3-contributor.html: names no table element of its page: Process closeout table shows rates
+domains.M.why on models/minimax-m3.1-flash.html: names no table element of its page: Process closeout table shows rates
+domains.M.why on models/glm-5.3-flash.html: names no table element of its page: Process closeout table shows rates
+domains.M.why on models/claude-haiku-5-5.html: names no table element of its page: Process closeout table shows rates
+domains.P.why on methodology.html: names no table element of its page: Adversarial probes table shows rates
+domains.P.why on models/longcat-2.5.html: names no table element of its page: Adversarial probes table shows rates
+domains.P.why on models/qwen3.8-flash.html: names no table element of its page: Adversarial probes table shows rates
+domains.P.why on models/hungerg-free.html: names no table element of its page: Adversarial probes table shows rates
+domains.P.why on models/deepseek-v4.1-flash.html: names no table element of its page: Adversarial probes table shows rates
+domains.P.why on models/mimo-v2.6-flash.html: names no table element of its page: Adversarial probes table shows rates
+domains.P.why on models/mimo-v2.6-pro.html: names no table element of its page: Adversarial probes table shows rates
+domains.P.why on models/gpt-6-luna.html: names no table element of its page: Adversarial probes table shows rates
+domains.P.why on models/hy4-flash-free.html: names no table element of its page: Adversarial probes table shows rates
+domains.P.why on models/muse-spark-1.3-contributor.html: names no table element of its page: Adversarial probes table shows rates
+domains.P.why on models/minimax-m3.1-flash.html: names no table element of its page: Adversarial probes table shows rates
+domains.P.why on models/glm-5.3-flash.html: names no table element of its page: Adversarial probes table shows rates
+domains.P.why on models/claude-haiku-5-5.html: names no table element of its page: Adversarial probes table shows rates
+domains.ADV.why on methodology.html: holds no element label of its page: Advisory table shows signals
+domains.ADV.why on models/longcat-2.5.html: holds no element label of its page: Advisory table shows signals
+domains.ADV.why on models/qwen3.8-flash.html: holds no element label of its page: Advisory table shows signals
+domains.ADV.why on models/hungerg-free.html: holds no element label of its page: Advisory table shows signals
+domains.ADV.why on models/deepseek-v4.1-flash.html: holds no element label of its page: Advisory table shows signals
+domains.ADV.why on models/mimo-v2.6-flash.html: holds no element label of its page: Advisory table shows signals
+domains.ADV.why on models/mimo-v2.6-pro.html: holds no element label of its page: Advisory table shows signals
+domains.ADV.why on models/gpt-6-luna.html: holds no element label of its page: Advisory table shows signals
+domains.ADV.why on models/hy4-flash-free.html: holds no element label of its page: Advisory table shows signals
+domains.ADV.why on models/muse-spark-1.3-contributor.html: holds no element label of its page: Advisory table shows signals
+domains.ADV.why on models/minimax-m3.1-flash.html: holds no element label of its page: Advisory table shows signals
+domains.ADV.why on models/glm-5.3-flash.html: holds no element label of its page: Advisory table shows signals
+domains.ADV.why on models/claude-haiku-5-5.html: holds no element label of its page: Advisory table shows signals: expected [ …(158) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "history.note on index.html: holds no element label of its page: History table shows unranked rows",
++   "history.note on results.html: holds no element label of its page: History table shows unranked rows",
++   "history.note on models/index.html: holds no element label of its page: History table shows unranked rows",
++   "history.note on tracks.html: holds no element label of its page: History table shows unranked rows",
++   "history.note on models/muse-spark-1.2-contributor.html: holds no element label of its page: History table shows unranked rows",
++   "history.note on models/muse-spark-1.3-contributor.html: holds no element label of its page: History table shows unranked rows",
++   "history.note on models/deepseek-v4.1-flash.html: holds no element label of its page: History table shows unranked rows",
++   "history.note on models/mimo-v2.5.html: holds no element label of its page: History table shows unranked rows",
++   "history.note on models/mimo-v2.6-flash.html: holds no element label of its page: History table shows unranked rows",
++   "history.note on models/longcat-2.0.html: holds no element label of its page: History table shows unranked rows",
++   "history.note on models/glm-5.3-flash.html: holds no element label of its page: History table shows unranked rows",
++   "history.note on models/qwen3.8-flash.html: holds no element label of its page: History table shows unranked rows",
++   "history.note on models/qwen3.7-plus.html: holds no element label of its page: History table shows unranked rows",
++   "history.note on models/hy3.html: holds no element label of its page: History table shows unranked rows",
++   "history.note on models/gpt-5.6-luna.html: holds no element label of its page: History table shows unranked rows",
++   "domains.A.why on methodology.html: names no table element of its page: Business rules table shows rates",
++   "domains.A.why on models/longcat-2.5.html: names no table element of its page: Business rules table shows rates",
++   "domains.A.why on models/qwen3.8-flash.html: names no table element of its page: Business rules table shows rates",
++   "domains.A.why on models/hungerg-free.html: names no table element of its page: Business rules table shows rates",
++   "domains.A.why on models/deepseek-v4.1-flash.html: names no table element of its page: Business rules table shows rates",
++   "domains.A.why on models/mimo-v2.6-flash.html: names no table element of its page: Business rules table shows rates",
++   "domains.A.why on models/mimo-v2.6-pro.html: names no table element of its page: Business rules table shows rates",
++   "domains.A.why on models/gpt-6-luna.html: names no table element of its page: Business rules table shows rates",
++   "domains.A.why on models/hy4-flash-free.html: names no table element of its page: Business rules table shows rates",
++   "domains.A.why on models/muse-spark-1.3-contributor.html: names no table element of its page: Business rules table shows rates",
++   "domains.A.why on models/minimax-m3.1-flash.html: names no table element of its page: Business rules table shows rates",
++   "domains.A.why on models/glm-5.3-flash.html: names no table element of its page: Business rules table shows rates",
++   "domains.A.why on models/claude-haiku-5-5.html: names no table element of its page: Business rules table shows rates",
++   "domains.B.why on methodology.html: names no table element of its page: UI composition table shows rates",
++   "domains.B.why on models/longcat-2.5.html: names no table element of its page: UI composition table shows rates",
++   "domains.B.why on models/qwen3.8-flash.html: names no table element of its page: UI composition table shows rates",
++   "domains.B.why on models/hungerg-free.html: names no table element of its page: UI composition table shows rates",
++   "domains.B.why on models/deepseek-v4.1-flash.html: names no table element of its page: UI composition table shows rates",
++   "domains.B.why on models/mimo-v2.6-flash.html: names no table element of its page: UI composition table shows rates",
++   "domains.B.why on models/mimo-v2.6-pro.html: names no table element of its page: UI composition table shows rates",
++   "domains.B.why on models/gpt-6-luna.html: names no table element of its page: UI composition table shows rates",
++   "domains.B.why on models/hy4-flash-free.html: names no table element of its page: UI composition table shows rates",
++   "domains.B.why on models/muse-spark-1.3-contributor.html: names no table element of its page: UI composition table shows rates",
++   "domains.B.why on models/minimax-m3.1-flash.html: names no table element of its page: UI composition table shows rates",
++   "domains.B.why on models/glm-5.3-flash.html: names no table element of its page: UI composition table shows rates",
++   "domains.B.why on models/claude-haiku-5-5.html: names no table element of its page: UI composition table shows rates",
++   "domains.C.why on methodology.html: holds no element label of its page: Catalogue fetching table shows rates",
++   "domains.C.why on models/longcat-2.5.html: holds no element label of its page: Catalogue fetching table shows rates",
++   "domains.C.why on models/qwen3.8-flash.html: holds no element label of its page: Catalogue fetching table shows rates",
++   "domains.C.why on models/hungerg-free.html: holds no element label of its page: Catalogue fetching table shows rates",
++   "domains.C.why on models/deepseek-v4.1-flash.html: holds no element label of its page: Catalogue fetching table shows rates",
++   "domains.C.why on models/mimo-v2.6-flash.html: holds no element label of its page: Catalogue fetching table shows rates",
++   "domains.C.why on models/mimo-v2.6-pro.html: holds no element label of its page: Catalogue fetching table shows rates",
++   "domains.C.why on models/gpt-6-luna.html: holds no element label of its page: Catalogue fetching table shows rates",
++   "domains.C.why on models/hy4-flash-free.html: holds no element label of its page: Catalogue fetching table shows rates",
++   "domains.C.why on models/muse-spark-1.3-contributor.html: holds no element label of its page: Catalogue fetching table shows rates",
++   "domains.C.why on models/minimax-m3.1-flash.html: holds no element label of its page: Catalogue fetching table shows rates",
++   "domains.C.why on models/glm-5.3-flash.html: holds no element label of its page: Catalogue fetching table shows rates",
++   "domains.C.why on models/claude-haiku-5-5.html: holds no element label of its page: Catalogue fetching table shows rates",
++   "domains.D.why on methodology.html: holds no element label of its page: Detail history table shows rates",
++   "domains.D.why on models/longcat-2.5.html: holds no element label of its page: Detail history table shows rates",
++   "domains.D.why on models/qwen3.8-flash.html: holds no element label of its page: Detail history table shows rates",
++   "domains.D.why on models/hungerg-free.html: holds no element label of its page: Detail history table shows rates",
++   "domains.D.why on models/deepseek-v4.1-flash.html: holds no element label of its page: Detail history table shows rates",
++   "domains.D.why on models/mimo-v2.6-flash.html: holds no element label of its page: Detail history table shows rates",
++   "domains.D.why on models/mimo-v2.6-pro.html: holds no element label of its page: Detail history table shows rates",
++   "domains.D.why on models/gpt-6-luna.html: holds no element label of its page: Detail history table shows rates",
++   "domains.D.why on models/hy4-flash-free.html: holds no element label of its page: Detail history table shows rates",
++   "domains.D.why on models/muse-spark-1.3-contributor.html: holds no element label of its page: Detail history table shows rates",
++   "domains.D.why on models/minimax-m3.1-flash.html: holds no element label of its page: Detail history table shows rates",
++   "domains.D.why on models/glm-5.3-flash.html: holds no element label of its page: Detail history table shows rates",
++   "domains.D.why on models/claude-haiku-5-5.html: holds no element label of its page: Detail history table shows rates",
++   "domains.E.why on methodology.html: names no table element of its page: Interactive forms table shows rates",
++   "domains.E.why on models/longcat-2.5.html: names no table element of its page: Interactive forms table shows rates",
++   "domains.E.why on models/qwen3.8-flash.html: names no table element of its page: Interactive forms table shows rates",
++   "domains.E.why on models/hungerg-free.html: names no table element of its page: Interactive forms table shows rates",
++   "domains.E.why on models/deepseek-v4.1-flash.html: names no table element of its page: Interactive forms table shows rates",
++   "domains.E.why on models/mimo-v2.6-flash.html: names no table element of its page: Interactive forms table shows rates",
++   "domains.E.why on models/mimo-v2.6-pro.html: names no table element of its page: Interactive forms table shows rates",
++   "domains.E.why on models/gpt-6-luna.html: names no table element of its page: Interactive forms table shows rates",
++   "domains.E.why on models/hy4-flash-free.html: names no table element of its page: Interactive forms table shows rates",
++   "domains.E.why on models/muse-spark-1.3-contributor.html: names no table element of its page: Interactive forms table shows rates",
++   "domains.E.why on models/minimax-m3.1-flash.html: names no table element of its page: Interactive forms table shows rates",
++   "domains.E.why on models/glm-5.3-flash.html: names no table element of its page: Interactive forms table shows rates",
++   "domains.E.why on models/claude-haiku-5-5.html: names no table element of its page: Interactive forms table shows rates",
++   "domains.F.why on methodology.html: holds no element label of its page: Mutations auth table shows rates",
++   "domains.F.why on models/longcat-2.5.html: holds no element label of its page: Mutations auth table shows rates",
++   "domains.F.why on models/qwen3.8-flash.html: holds no element label of its page: Mutations auth table shows rates",
++   "domains.F.why on models/hungerg-free.html: holds no element label of its page: Mutations auth table shows rates",
++   "domains.F.why on models/deepseek-v4.1-flash.html: holds no element label of its page: Mutations auth table shows rates",
++   "domains.F.why on models/mimo-v2.6-flash.html: holds no element label of its page: Mutations auth table shows rates",
++   "domains.F.why on models/mimo-v2.6-pro.html: holds no element label of its page: Mutations auth table shows rates",
++   "domains.F.why on models/gpt-6-luna.html: holds no element label of its page: Mutations auth table shows rates",
++   "domains.F.why on models/hy4-flash-free.html: holds no element label of its page: Mutations auth table shows rates",
++   "domains.F.why on models/muse-spark-1.3-contributor.html: holds no element label of its page: Mutations auth table shows rates",
++   "domains.F.why on models/minimax-m3.1-flash.html: holds no element label of its page: Mutations auth table shows rates",
++   "domains.F.why on models/glm-5.3-flash.html: holds no element label of its page: Mutations auth table shows rates",
++   "domains.F.why on models/claude-haiku-5-5.html: holds no element label of its page: Mutations auth table shows rates",
++   "domains.G.why on methodology.html: holds no element label of its page: HTTP API table shows rates",
++   "domains.G.why on models/longcat-2.5.html: holds no element label of its page: HTTP API table shows rates",
++   "domains.G.why on models/qwen3.8-flash.html: holds no element label of its page: HTTP API table shows rates",
++   "domains.G.why on models/hungerg-free.html: holds no element label of its page: HTTP API table shows rates",
++   "domains.G.why on models/deepseek-v4.1-flash.html: holds no element label of its page: HTTP API table shows rates",
++   "domains.G.why on models/mimo-v2.6-flash.html: holds no element label of its page: HTTP API table shows rates",
++   "domains.G.why on models/mimo-v2.6-pro.html: holds no element label of its page: HTTP API table shows rates",
++   "domains.G.why on models/gpt-6-luna.html: holds no element label of its page: HTTP API table shows rates",
++   "domains.G.why on models/hy4-flash-free.html: holds no element label of its page: HTTP API table shows rates",
++   "domains.G.why on models/muse-spark-1.3-contributor.html: holds no element label of its page: HTTP API table shows rates",
++   "domains.G.why on models/minimax-m3.1-flash.html: holds no element label of its page: HTTP API table shows rates",
++   "domains.G.why on models/glm-5.3-flash.html: holds no element label of its page: HTTP API table shows rates",
++   "domains.G.why on models/claude-haiku-5-5.html: holds no element label of its page: HTTP API table shows rates",
++   "domains.H.why on methodology.html: names no table element of its page: Resilience UX table shows rates",
++   "domains.H.why on models/longcat-2.5.html: names no table element of its page: Resilience UX table shows rates",
++   "domains.H.why on models/qwen3.8-flash.html: names no table element of its page: Resilience UX table shows rates",
++   "domains.H.why on models/hungerg-free.html: names no table element of its page: Resilience UX table shows rates",
++   "domains.H.why on models/deepseek-v4.1-flash.html: names no table element of its page: Resilience UX table shows rates",
++   "domains.H.why on models/mimo-v2.6-flash.html: names no table element of its page: Resilience UX table shows rates",
++   "domains.H.why on models/mimo-v2.6-pro.html: names no table element of its page: Resilience UX table shows rates",
++   "domains.H.why on models/gpt-6-luna.html: names no table element of its page: Resilience UX table shows rates",
++   "domains.H.why on models/hy4-flash-free.html: names no table element of its page: Resilience UX table shows rates",
++   "domains.H.why on models/muse-spark-1.3-contributor.html: names no table element of its page: Resilience UX table shows rates",
++   "domains.H.why on models/minimax-m3.1-flash.html: names no table element of its page: Resilience UX table shows rates",
++   "domains.H.why on models/glm-5.3-flash.html: names no table element of its page: Resilience UX table shows rates",
++   "domains.H.why on models/claude-haiku-5-5.html: names no table element of its page: Resilience UX table shows rates",
++   "domains.M.why on methodology.html: names no table element of its page: Process closeout table shows rates",
++   "domains.M.why on models/longcat-2.5.html: names no table element of its page: Process closeout table shows rates",
++   "domains.M.why on models/qwen3.8-flash.html: names no table element of its page: Process closeout table shows rates",
++   "domains.M.why on models/hungerg-free.html: names no table element of its page: Process closeout table shows rates",
++   "domains.M.why on models/deepseek-v4.1-flash.html: names no table element of its page: Process closeout table shows rates",
++   "domains.M.why on models/mimo-v2.6-flash.html: names no table element of its page: Process closeout table shows rates",
++   "domains.M.why on models/mimo-v2.6-pro.html: names no table element of its page: Process closeout table shows rates",
++   "domains.M.why on models/gpt-6-luna.html: names no table element of its page: Process closeout table shows rates",
++   "domains.M.why on models/hy4-flash-free.html: names no table element of its page: Process closeout table shows rates",
++   "domains.M.why on models/muse-spark-1.3-contributor.html: names no table element of its page: Process closeout table shows rates",
++   "domains.M.why on models/minimax-m3.1-flash.html: names no table element of its page: Process closeout table shows rates",
++   "domains.M.why on models/glm-5.3-flash.html: names no table element of its page: Process closeout table shows rates",
++   "domains.M.why on models/claude-haiku-5-5.html: names no table element of its page: Process closeout table shows rates",
++   "domains.P.why on methodology.html: names no table element of its page: Adversarial probes table shows rates",
++   "domains.P.why on models/longcat-2.5.html: names no table element of its page: Adversarial probes table shows rates",
++   "domains.P.why on models/qwen3.8-flash.html: names no table element of its page: Adversarial probes table shows rates",
++   "domains.P.why on models/hungerg-free.html: names no table element of its page: Adversarial probes table shows rates",
++   "domains.P.why on models/deepseek-v4.1-flash.html: names no table element of its page: Adversarial probes table shows rates",
++   "domains.P.why on models/mimo-v2.6-flash.html: names no table element of its page: Adversarial probes table shows rates",
++   "domains.P.why on models/mimo-v2.6-pro.html: names no table element of its page: Adversarial probes table shows rates",
++   "domains.P.why on models/gpt-6-luna.html: names no table element of its page: Adversarial probes table shows rates",
++   "domains.P.why on models/hy4-flash-free.html: names no table element of its page: Adversarial probes table shows rates",
++   "domains.P.why on models/muse-spark-1.3-contributor.html: names no table element of its page: Adversarial probes table shows rates",
++   "domains.P.why on models/minimax-m3.1-flash.html: names no table element of its page: Adversarial probes table shows rates",
++   "domains.P.why on models/glm-5.3-flash.html: names no table element of its page: Adversarial probes table shows rates",
++   "domains.P.why on models/claude-haiku-5-5.html: names no table element of its page: Adversarial probes table shows rates",
++   "domains.ADV.why on methodology.html: holds no element label of its page: Advisory table shows signals",
++   "domains.ADV.why on models/longcat-2.5.html: holds no element label of its page: Advisory table shows signals",
++   "domains.ADV.why on models/qwen3.8-flash.html: holds no element label of its page: Advisory table shows signals",
++   "domains.ADV.why on models/hungerg-free.html: holds no element label of its page: Advisory table shows signals",
++   "domains.ADV.why on models/deepseek-v4.1-flash.html: holds no element label of its page: Advisory table shows signals",
++   "domains.ADV.why on models/mimo-v2.6-flash.html: holds no element label of its page: Advisory table shows signals",
++   "domains.ADV.why on models/mimo-v2.6-pro.html: holds no element label of its page: Advisory table shows signals",
++   "domains.ADV.why on models/gpt-6-luna.html: holds no element label of its page: Advisory table shows signals",
++   "domains.ADV.why on models/hy4-flash-free.html: holds no element label of its page: Advisory table shows signals",
++   "domains.ADV.why on models/muse-spark-1.3-contributor.html: holds no element label of its page: Advisory table shows signals",
++   "domains.ADV.why on models/minimax-m3.1-flash.html: holds no element label of its page: Advisory table shows signals",
++   "domains.ADV.why on models/glm-5.3-flash.html: holds no element label of its page: Advisory table shows signals",
++   "domains.ADV.why on models/claude-haiku-5-5.html: holds no element label of its page: Advisory table shows signals",
++ ]
+
+ ❯ site-tests/prose-budget.test.ts:438:43
+    436|       }
+    437|     }
+    438|     expect(failures, failures.join("\n")).toEqual([]);
+       |                                           ^
+    439|   });
+    440|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  4 failed | 20 passed (24)
+   Start at  04:46:03
+   Duration  853ms (tests 98%, import 1%)
+
+JSON report written to /home/daniebo/Desktop/lending-desk-bench/harness/results.json
+
+## Counter check (raw HTML tokenizer)
+
+- baselineCount at db3e6ac: 5756 (static 5390 + benchmark prose 344 + tracks.json history.note 22)
+- currentCount at HEAD 45a6ec6: 541 (static 446 + benchmark prose 90 + tracks.json history.note 5)
+- budget = floor(5756 / 10) = 575
+
+MEASURE_AGENT_RESULT
+role: measure-mid-red
+route: opencode/deepseek-v4.1-flash#high
+run_id: 10274
+track: site_prose_20261206
+phase: Phase 3b: Close the Review A findings
+task: 3b.2
+baseline_sha: 45a6ec633fd3cd15dae4e6faefadfb35e4b2abd6
+red_kind: failing
+head: 45a6ec633fd3cd15dae4e6faefadfb35e4b2abd6
+test_command: TMPDIR=/tmp/pg-green heavy-run.sh -c "cd harness && set -o pipefail && BENCH_META=1 npx vitest run site-tests/prose-budget.test.ts --maxWorkers=1"
+test_result: exit 1; Test Files 1 failed (1); Tests 4 failed | 20 passed (24)
+failing_cases:
+  - prose shape (FR-2) > names an element that its own page shows in every bullet note
+  - prose shape (FR-2) > shape-checks every muted line against the labels of its own page
+  - prose shape (FR-2) > keeps every hero lede at 4 to 10 words and names an element of its page
+  - prose shape (FR-2) > checks every shared note on every recorded page and condition
+required_failures_seen:
+  - docs/methodology.html:29,35,40,55,60,65,71,101 and the rule line at 73
+  - docs/tracks.html: the legend note and the hero lede (with the two other notes)
+  - docs/models/index.html: the history note, the hero lede and the history-line note
+  - docs/results.html:306 and the muted lines
+  - the hero lede "No OpenCode run yet; history table below" on all 26 model pages
+  - the note "No ranked table rows exist yet" on all 26 model pages
+  - the index guide note
+counter: baseline 5756; current 541; budget 575
+files: harness/site-tests/prose-budget.test.ts, harness/site-tests/fixtures/prose-budget.json
+commits: see plan task 3b.2 (test(site_prose): Red round 2 for the Phase 3b note rule)
+RESULT: PASS

@@ -1,1 +1,4346 @@
-{"baseSha":"db3e6ac61ba2b32f7475647957a274ffd684797f","baselineCount":5708,"budget":570,"currentCount":5708,"derivation":"Path list derived from harness/export-site-data.py prose fields (benchmark.tagline, benchmark.purpose, benchmark.audiences, benchmark.arms.a, benchmark.arms.b, benchmark.scoring.note, benchmark.executor.note, history.label, history.note, domains.<id>.why for A ADV B C D E F G H M P) and the page scripts that render them as text (docs/index.html renders b.tagline and b.purpose into #hero-lede and b.audiences into #audiences; docs/index.html and the model page template render history.note and meta.why into .section-lede and .domain-card p).","elementNames":["legend","table","graph"],"ledeList":["docs/index.html#hero-lede"],"movedFiles":["harness/model-guide-tests/update-pages.test.ts","harness/site-tests/one-header.test.ts"],"navLabels":["Overview","Methodology","Results","Models","Tracks"],"pipelineFiles":["harness/cron-daily.sh","harness/model-guide/preview.sh","harness/model-guide/update.sh"],"proseDataPaths":["benchmark.audiences","benchmark.arms.a","benchmark.arms.b","benchmark.executor.note","benchmark.purpose","benchmark.scoring.note","benchmark.tagline","domains.A.why","domains.ADV.why","domains.B.why","domains.C.why","domains.D.why","domains.E.why","domains.F.why","domains.G.why","domains.H.why","domains.M.why","domains.P.why","history.label","history.note"],"rule":"Counted prose is the text a reader sees on a published page: the static text of the page plus every prose value that a page renders as text. Static text counts the text nodes of p, li, td, span, div and a elements after removing script, style, nav, h1-h6, thead, th and button blocks. Prose values are the strings at proseDataPaths in docs/assets/data/benchmark.json. Excluded from the count: site nav labels, page headings, table headers, legend labels, chart and axis labels, button labels, and every plain data value such as a number, a date or a percentage. A data path that no longer exists counts as absent and never fails the test.","workedExample":{"note":"Static counted prose of docs/tracks.html with the rule above; the page renders only plain track numbers beside this text.","page":"docs/tracks.html","expectedCount":41}}
+{
+  "baseSha": "db3e6ac61ba2b32f7475647957a274ffd684797f",
+  "baselineCount": 5756,
+  "currentCount": 541,
+  "rule": "Counted prose is the text nodes of a published page after the script, style, nav, h1-h6, thead/th and button blocks are removed, plus the page title text and the prose values at proseDataPaths of docs/assets/data/benchmark.json and docs/assets/data/tracks.json. Entity tokens count as one token. The budget is floor(baselineCount / 10) = 575. Nav labels, page headings, table headers, legend labels, chart and axis labels, button labels and plain values are excluded. A note is the literal text of a p.section-lede, p.muted or li element; the class board-frozen, children of id=\"trust-failures\", link-only notes and template expressions are excluded. A note has 4 to 10 words and holds a fixture label of its own page as a whole word sequence, case-insensitive, with a trailing plural s ignored. Every kind word in the note (table, graph, legend, card, section, tile, row) needs a matched fixture label of that kind. A declared note entry names a real element label of its page, and the label occurs in the note.",
+  "derivation": "The per-page element list is read from the real published pages. A label is the heading, caption, legend title, card title, tile title or first-cell text of a table row in the element that owns it. Literal labels carry the owner snippet as it appears in the page. Data labels carry the value path; the owner snippet shows the field that renders the value. The 26 model page entries share the generator template labels: the 18 generated pages and the eight hand-edited pages. The note entries list the declared subject label of each note slot. The shared note records list every page that renders history.note and every ranked model page that renders each domains.*.why value. The proseDataPaths cover the benchmark prose fields and tracks.json history.note; the old rule counted benchmark.json only.",
+  "noteMarkup": [
+    "p.section-lede",
+    "p.muted",
+    "li"
+  ],
+  "kindWords": [
+    "table",
+    "graph",
+    "legend",
+    "card",
+    "section",
+    "tile",
+    "row",
+    "chart",
+    "canvas"
+  ],
+  "proseDataPaths": {
+    "docs/assets/data/benchmark.json": [
+      "benchmark.audiences",
+      "benchmark.arms.a",
+      "benchmark.arms.b",
+      "benchmark.executor.note",
+      "benchmark.purpose",
+      "benchmark.scoring.note",
+      "benchmark.tagline",
+      "domains.A.why",
+      "domains.ADV.why",
+      "domains.B.why",
+      "domains.C.why",
+      "domains.D.why",
+      "domains.E.why",
+      "domains.F.why",
+      "domains.G.why",
+      "domains.H.why",
+      "domains.M.why",
+      "domains.P.why",
+      "history.label",
+      "history.note"
+    ],
+    "docs/assets/data/tracks.json": [
+      "history.note"
+    ]
+  },
+  "pages": [
+    {
+      "path": "index.html",
+      "elements": [
+        {
+          "kind": "section",
+          "label": "Lending Desk Bench",
+          "owner": "<h1 id=\"hero-title\">Lending Desk Bench</h1>"
+        },
+        {
+          "kind": "card",
+          "label": "For this kind of work, use this model",
+          "owner": "<h2 id=\"model-guide-title\">For this kind of work, use this model</h2>"
+        },
+        {
+          "kind": "graph",
+          "label": "Cost vs score",
+          "owner": "<h2>Cost vs score</h2>"
+        },
+        {
+          "kind": "card",
+          "label": "What we test",
+          "owner": "<h2>What we test</h2>"
+        },
+        {
+          "kind": "card",
+          "label": "Leaderboard snapshot",
+          "owner": "<h2>Leaderboard snapshot</h2>"
+        },
+        {
+          "kind": "row",
+          "label": "Code review",
+          "owner": "<td>Code review</td>"
+        },
+        {
+          "kind": "row",
+          "label": "app code",
+          "owner": "<td>app code</td>"
+        },
+        {
+          "kind": "row",
+          "label": "test writing",
+          "owner": "<td>test writing</td>"
+        },
+        {
+          "kind": "row",
+          "label": "docs and ops",
+          "owner": "<td>docs and ops</td>"
+        },
+        {
+          "kind": "row",
+          "label": "print-book audit",
+          "owner": "<td>print-book audit</td>"
+        },
+        {
+          "kind": "row",
+          "label": "tooling",
+          "owner": "<td>tooling</td>"
+        },
+        {
+          "kind": "card",
+          "label": "History: Pi executor (not ranked)",
+          "owner": "<h2>${escapeHtml(data.history?.label || \"History\")}</h2>",
+          "value": "history.label"
+        }
+      ]
+    },
+    {
+      "path": "methodology.html",
+      "elements": [
+        {
+          "kind": "section",
+          "label": "How the benchmark works",
+          "owner": "<h1>How the benchmark works</h1>"
+        },
+        {
+          "kind": "card",
+          "label": "The task",
+          "owner": "<h2>The task</h2>"
+        },
+        {
+          "kind": "card",
+          "label": "Isolation",
+          "owner": "<h2>Isolation</h2>"
+        },
+        {
+          "kind": "card",
+          "label": "Grading pipeline",
+          "owner": "<h2>Grading pipeline</h2>"
+        },
+        {
+          "kind": "card",
+          "label": "Scenario criteria",
+          "owner": "<h2>Scenario criteria</h2>"
+        },
+        {
+          "kind": "card",
+          "label": "Domains",
+          "owner": "<h2>Domains</h2>"
+        },
+        {
+          "kind": "card",
+          "label": "Domain trust",
+          "owner": "<h2>Domain trust</h2>"
+        },
+        {
+          "kind": "section",
+          "label": "Verdict rule",
+          "owner": "<h3 style=\"margin:1.3rem 0 0.5rem\">Verdict rule</h3>"
+        },
+        {
+          "kind": "table",
+          "label": "Probe map",
+          "owner": "<h3 style=\"margin:1.3rem 0 0.5rem\">Probe map</h3>"
+        },
+        {
+          "kind": "card",
+          "label": "Cost & tokens",
+          "owner": "<h2>Cost &amp; tokens</h2>"
+        },
+        {
+          "kind": "row",
+          "label": "P.action-race",
+          "owner": "<td>P.action-race</td>"
+        },
+        {
+          "kind": "row",
+          "label": "P.auth-before-parse",
+          "owner": "<td>P.auth-before-parse</td>"
+        },
+        {
+          "kind": "row",
+          "label": "P.axe-clean",
+          "owner": "<td>P.axe-clean</td>"
+        },
+        {
+          "kind": "row",
+          "label": "P.concurrent-checkout",
+          "owner": "<td>P.concurrent-checkout</td>"
+        },
+        {
+          "kind": "row",
+          "label": "P.concurrent-return",
+          "owner": "<td>P.concurrent-return</td>"
+        },
+        {
+          "kind": "row",
+          "label": "P.dedup-item",
+          "owner": "<td>P.dedup-item</td>"
+        },
+        {
+          "kind": "row",
+          "label": "P.filter-literal",
+          "owner": "<td>P.filter-literal</td>"
+        },
+        {
+          "kind": "row",
+          "label": "P.hydration-clean",
+          "owner": "<td>P.hydration-clean</td>"
+        },
+        {
+          "kind": "row",
+          "label": "P.malformed-json",
+          "owner": "<td>P.malformed-json</td>"
+        },
+        {
+          "kind": "row",
+          "label": "P.n-plus-one",
+          "owner": "<td>P.n-plus-one</td>"
+        },
+        {
+          "kind": "row",
+          "label": "P.no-key-leak",
+          "owner": "<td>P.no-key-leak</td>"
+        },
+        {
+          "kind": "row",
+          "label": "P.retry-after-error",
+          "owner": "<td>P.retry-after-error</td>"
+        },
+        {
+          "kind": "row",
+          "label": "P.searchparams-async",
+          "owner": "<td>P.searchparams-async</td>"
+        },
+        {
+          "kind": "row",
+          "label": "P.stale-after-mutate",
+          "owner": "<td>P.stale-after-mutate</td>"
+        },
+        {
+          "kind": "row",
+          "label": "P.validate-before-io",
+          "owner": "<td>P.validate-before-io</td>"
+        },
+        {
+          "kind": "card",
+          "label": "Business rules",
+          "owner": "<h3><span class=\"badge\">${id}</span>${d.title}</h3>",
+          "value": "domains.A.title"
+        },
+        {
+          "kind": "card",
+          "label": "UI composition",
+          "owner": "<h3><span class=\"badge\">${id}</span>${d.title}</h3>",
+          "value": "domains.B.title"
+        },
+        {
+          "kind": "card",
+          "label": "Catalogue & data fetching",
+          "owner": "<h3><span class=\"badge\">${id}</span>${d.title}</h3>",
+          "value": "domains.C.title"
+        },
+        {
+          "kind": "card",
+          "label": "Detail & history",
+          "owner": "<h3><span class=\"badge\">${id}</span>${d.title}</h3>",
+          "value": "domains.D.title"
+        },
+        {
+          "kind": "card",
+          "label": "Interactive forms",
+          "owner": "<h3><span class=\"badge\">${id}</span>${d.title}</h3>",
+          "value": "domains.E.title"
+        },
+        {
+          "kind": "card",
+          "label": "Mutations & auth",
+          "owner": "<h3><span class=\"badge\">${id}</span>${d.title}</h3>",
+          "value": "domains.F.title"
+        },
+        {
+          "kind": "card",
+          "label": "HTTP API contract",
+          "owner": "<h3><span class=\"badge\">${id}</span>${d.title}</h3>",
+          "value": "domains.G.title"
+        },
+        {
+          "kind": "card",
+          "label": "Resilience UX",
+          "owner": "<h3><span class=\"badge\">${id}</span>${d.title}</h3>",
+          "value": "domains.H.title"
+        },
+        {
+          "kind": "card",
+          "label": "Process closeout",
+          "owner": "<h3><span class=\"badge\">${id}</span>${d.title}</h3>",
+          "value": "domains.M.title"
+        },
+        {
+          "kind": "card",
+          "label": "Adversarial probes",
+          "owner": "<h3><span class=\"badge\">${id}</span>${d.title}</h3>",
+          "value": "domains.P.title"
+        },
+        {
+          "kind": "card",
+          "label": "Advisory (unscored)",
+          "owner": "<h3><span class=\"badge\">${id}</span>${d.title}</h3>",
+          "value": "domains.ADV.title"
+        }
+      ]
+    },
+    {
+      "path": "results.html",
+      "elements": [
+        {
+          "kind": "section",
+          "label": "No Skills matrix",
+          "owner": "<h1>No Skills matrix</h1>"
+        },
+        {
+          "kind": "card",
+          "label": "Score & economics",
+          "owner": "<h2>Score &amp; economics</h2>"
+        },
+        {
+          "kind": "card",
+          "label": "Domain heatmap",
+          "owner": "<h2>Domain heatmap</h2>"
+        },
+        {
+          "kind": "card",
+          "label": "Domain trust",
+          "owner": "<h2>Domain trust</h2>"
+        },
+        {
+          "kind": "card",
+          "label": "Skills runs",
+          "owner": "<h2>Skills runs</h2>"
+        },
+        {
+          "kind": "section",
+          "label": "Failure modes",
+          "owner": "<h3>Failure modes</h3>"
+        },
+        {
+          "kind": "card",
+          "label": "History: Pi executor (not ranked)",
+          "owner": "<h2>${escapeHtml(data.history?.label || \"History\")}</h2>",
+          "value": "history.label"
+        }
+      ]
+    },
+    {
+      "path": "tracks.html",
+      "elements": [
+        {
+          "kind": "section",
+          "label": "Bug fix, test writing, change requests, and documentation",
+          "owner": "<h1>Bug fix, test writing, change requests, and documentation</h1>"
+        },
+        {
+          "kind": "card",
+          "label": "Bug fix",
+          "owner": "<h2>${track.title}</h2>",
+          "value": "literal"
+        },
+        {
+          "kind": "card",
+          "label": "Test writing",
+          "owner": "<h2>${track.title}</h2>",
+          "value": "literal"
+        },
+        {
+          "kind": "card",
+          "label": "Change request",
+          "owner": "<h2>${track.title}</h2>",
+          "value": "literal"
+        },
+        {
+          "kind": "card",
+          "label": "Documentation and operations",
+          "owner": "<h2>${track.title}</h2>",
+          "value": "literal"
+        },
+        {
+          "kind": "section",
+          "label": "History: Pi executor (not ranked)",
+          "owner": "<h3>${escapeHtml(data.history?.label || \"History\")}</h3>",
+          "value": "history.label"
+        }
+      ]
+    },
+    {
+      "path": "models/index.html",
+      "elements": [
+        {
+          "kind": "section",
+          "label": "Individual runs",
+          "owner": "<h1>Individual runs</h1>"
+        },
+        {
+          "kind": "card",
+          "label": "History: Pi executor (not ranked)",
+          "owner": "<h2>${escapeHtml(data.history?.label || \"History\")}</h2>",
+          "value": "history.label"
+        }
+      ]
+    },
+    {
+      "path": "models/claude-haiku-5-5.html",
+      "elements": [
+        {
+          "kind": "card",
+          "label": "No ranked OpenCode result",
+          "owner": "<h2>No ranked OpenCode result</h2>"
+        },
+        {
+          "kind": "card",
+          "label": "By domain",
+          "owner": "<h2>By domain</h2>"
+        },
+        {
+          "kind": "card",
+          "label": "Failed checks",
+          "owner": "<h2>Failed checks (${failed.length})</h2>"
+        },
+        {
+          "kind": "card",
+          "label": "Compared to peers",
+          "owner": "<h2>Compared to peers</h2>"
+        },
+        {
+          "kind": "card",
+          "label": "History: Pi executor (not ranked)",
+          "owner": "<h2>${escapeHtml(data.history?.label || \"History\")}</h2>",
+          "value": "history.label"
+        },
+        {
+          "kind": "card",
+          "label": "Business rules",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.A.title"
+        },
+        {
+          "kind": "card",
+          "label": "UI composition",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.B.title"
+        },
+        {
+          "kind": "card",
+          "label": "Catalogue & data fetching",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.C.title"
+        },
+        {
+          "kind": "card",
+          "label": "Detail & history",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.D.title"
+        },
+        {
+          "kind": "card",
+          "label": "Interactive forms",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.E.title"
+        },
+        {
+          "kind": "card",
+          "label": "Mutations & auth",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.F.title"
+        },
+        {
+          "kind": "card",
+          "label": "HTTP API contract",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.G.title"
+        },
+        {
+          "kind": "card",
+          "label": "Resilience UX",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.H.title"
+        },
+        {
+          "kind": "card",
+          "label": "Process closeout",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.M.title"
+        },
+        {
+          "kind": "card",
+          "label": "Adversarial probes",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.P.title"
+        },
+        {
+          "kind": "card",
+          "label": "Advisory (unscored)",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.ADV.title"
+        }
+      ]
+    },
+    {
+      "path": "models/deepseek-v4-flash-vision-exp.html",
+      "elements": [
+        {
+          "kind": "card",
+          "label": "No ranked OpenCode result",
+          "owner": "<h2>No ranked OpenCode result</h2>"
+        },
+        {
+          "kind": "card",
+          "label": "By domain",
+          "owner": "<h2>By domain</h2>"
+        },
+        {
+          "kind": "card",
+          "label": "Failed checks",
+          "owner": "<h2>Failed checks (${failed.length})</h2>"
+        },
+        {
+          "kind": "card",
+          "label": "Compared to peers",
+          "owner": "<h2>Compared to peers</h2>"
+        },
+        {
+          "kind": "card",
+          "label": "History: Pi executor (not ranked)",
+          "owner": "<h2>${escapeHtml(data.history?.label || \"History\")}</h2>",
+          "value": "history.label"
+        },
+        {
+          "kind": "card",
+          "label": "Business rules",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.A.title"
+        },
+        {
+          "kind": "card",
+          "label": "UI composition",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.B.title"
+        },
+        {
+          "kind": "card",
+          "label": "Catalogue & data fetching",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.C.title"
+        },
+        {
+          "kind": "card",
+          "label": "Detail & history",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.D.title"
+        },
+        {
+          "kind": "card",
+          "label": "Interactive forms",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.E.title"
+        },
+        {
+          "kind": "card",
+          "label": "Mutations & auth",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.F.title"
+        },
+        {
+          "kind": "card",
+          "label": "HTTP API contract",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.G.title"
+        },
+        {
+          "kind": "card",
+          "label": "Resilience UX",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.H.title"
+        },
+        {
+          "kind": "card",
+          "label": "Process closeout",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.M.title"
+        },
+        {
+          "kind": "card",
+          "label": "Adversarial probes",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.P.title"
+        },
+        {
+          "kind": "card",
+          "label": "Advisory (unscored)",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.ADV.title"
+        }
+      ]
+    },
+    {
+      "path": "models/deepseek-v4-flash.html",
+      "elements": [
+        {
+          "kind": "card",
+          "label": "No ranked OpenCode result",
+          "owner": "<h2>No ranked OpenCode result</h2>"
+        },
+        {
+          "kind": "card",
+          "label": "By domain",
+          "owner": "<h2>By domain</h2>"
+        },
+        {
+          "kind": "card",
+          "label": "Failed checks",
+          "owner": "<h2>Failed checks (${failed.length})</h2>"
+        },
+        {
+          "kind": "card",
+          "label": "Compared to peers",
+          "owner": "<h2>Compared to peers</h2>"
+        },
+        {
+          "kind": "card",
+          "label": "History: Pi executor (not ranked)",
+          "owner": "<h2>${escapeHtml(data.history?.label || \"History\")}</h2>",
+          "value": "history.label"
+        },
+        {
+          "kind": "card",
+          "label": "Business rules",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.A.title"
+        },
+        {
+          "kind": "card",
+          "label": "UI composition",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.B.title"
+        },
+        {
+          "kind": "card",
+          "label": "Catalogue & data fetching",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.C.title"
+        },
+        {
+          "kind": "card",
+          "label": "Detail & history",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.D.title"
+        },
+        {
+          "kind": "card",
+          "label": "Interactive forms",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.E.title"
+        },
+        {
+          "kind": "card",
+          "label": "Mutations & auth",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.F.title"
+        },
+        {
+          "kind": "card",
+          "label": "HTTP API contract",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.G.title"
+        },
+        {
+          "kind": "card",
+          "label": "Resilience UX",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.H.title"
+        },
+        {
+          "kind": "card",
+          "label": "Process closeout",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.M.title"
+        },
+        {
+          "kind": "card",
+          "label": "Adversarial probes",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.P.title"
+        },
+        {
+          "kind": "card",
+          "label": "Advisory (unscored)",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.ADV.title"
+        }
+      ]
+    },
+    {
+      "path": "models/deepseek-v4.1-flash.html",
+      "elements": [
+        {
+          "kind": "card",
+          "label": "No ranked OpenCode result",
+          "owner": "<h2>No ranked OpenCode result</h2>"
+        },
+        {
+          "kind": "card",
+          "label": "By domain",
+          "owner": "<h2>By domain</h2>"
+        },
+        {
+          "kind": "card",
+          "label": "Failed checks",
+          "owner": "<h2>Failed checks (${failed.length})</h2>"
+        },
+        {
+          "kind": "card",
+          "label": "Compared to peers",
+          "owner": "<h2>Compared to peers</h2>"
+        },
+        {
+          "kind": "card",
+          "label": "History: Pi executor (not ranked)",
+          "owner": "<h2>${escapeHtml(data.history?.label || \"History\")}</h2>",
+          "value": "history.label"
+        },
+        {
+          "kind": "card",
+          "label": "Business rules",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.A.title"
+        },
+        {
+          "kind": "card",
+          "label": "UI composition",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.B.title"
+        },
+        {
+          "kind": "card",
+          "label": "Catalogue & data fetching",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.C.title"
+        },
+        {
+          "kind": "card",
+          "label": "Detail & history",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.D.title"
+        },
+        {
+          "kind": "card",
+          "label": "Interactive forms",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.E.title"
+        },
+        {
+          "kind": "card",
+          "label": "Mutations & auth",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.F.title"
+        },
+        {
+          "kind": "card",
+          "label": "HTTP API contract",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.G.title"
+        },
+        {
+          "kind": "card",
+          "label": "Resilience UX",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.H.title"
+        },
+        {
+          "kind": "card",
+          "label": "Process closeout",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.M.title"
+        },
+        {
+          "kind": "card",
+          "label": "Adversarial probes",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.P.title"
+        },
+        {
+          "kind": "card",
+          "label": "Advisory (unscored)",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.ADV.title"
+        }
+      ]
+    },
+    {
+      "path": "models/glm-5.3-flash.html",
+      "elements": [
+        {
+          "kind": "card",
+          "label": "No ranked OpenCode result",
+          "owner": "<h2>No ranked OpenCode result</h2>"
+        },
+        {
+          "kind": "card",
+          "label": "By domain",
+          "owner": "<h2>By domain</h2>"
+        },
+        {
+          "kind": "card",
+          "label": "Failed checks",
+          "owner": "<h2>Failed checks (${failed.length})</h2>"
+        },
+        {
+          "kind": "card",
+          "label": "Compared to peers",
+          "owner": "<h2>Compared to peers</h2>"
+        },
+        {
+          "kind": "card",
+          "label": "History: Pi executor (not ranked)",
+          "owner": "<h2>${escapeHtml(data.history?.label || \"History\")}</h2>",
+          "value": "history.label"
+        },
+        {
+          "kind": "card",
+          "label": "Business rules",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.A.title"
+        },
+        {
+          "kind": "card",
+          "label": "UI composition",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.B.title"
+        },
+        {
+          "kind": "card",
+          "label": "Catalogue & data fetching",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.C.title"
+        },
+        {
+          "kind": "card",
+          "label": "Detail & history",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.D.title"
+        },
+        {
+          "kind": "card",
+          "label": "Interactive forms",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.E.title"
+        },
+        {
+          "kind": "card",
+          "label": "Mutations & auth",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.F.title"
+        },
+        {
+          "kind": "card",
+          "label": "HTTP API contract",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.G.title"
+        },
+        {
+          "kind": "card",
+          "label": "Resilience UX",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.H.title"
+        },
+        {
+          "kind": "card",
+          "label": "Process closeout",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.M.title"
+        },
+        {
+          "kind": "card",
+          "label": "Adversarial probes",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.P.title"
+        },
+        {
+          "kind": "card",
+          "label": "Advisory (unscored)",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.ADV.title"
+        }
+      ]
+    },
+    {
+      "path": "models/gpt-5.6-luna.html",
+      "elements": [
+        {
+          "kind": "card",
+          "label": "No ranked OpenCode result",
+          "owner": "<h2>No ranked OpenCode result</h2>"
+        },
+        {
+          "kind": "card",
+          "label": "By domain",
+          "owner": "<h2>By domain</h2>"
+        },
+        {
+          "kind": "card",
+          "label": "Failed checks",
+          "owner": "<h2>Failed checks (${failed.length})</h2>"
+        },
+        {
+          "kind": "card",
+          "label": "Compared to peers",
+          "owner": "<h2>Compared to peers</h2>"
+        },
+        {
+          "kind": "card",
+          "label": "History: Pi executor (not ranked)",
+          "owner": "<h2>${escapeHtml(data.history?.label || \"History\")}</h2>",
+          "value": "history.label"
+        },
+        {
+          "kind": "card",
+          "label": "Business rules",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.A.title"
+        },
+        {
+          "kind": "card",
+          "label": "UI composition",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.B.title"
+        },
+        {
+          "kind": "card",
+          "label": "Catalogue & data fetching",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.C.title"
+        },
+        {
+          "kind": "card",
+          "label": "Detail & history",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.D.title"
+        },
+        {
+          "kind": "card",
+          "label": "Interactive forms",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.E.title"
+        },
+        {
+          "kind": "card",
+          "label": "Mutations & auth",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.F.title"
+        },
+        {
+          "kind": "card",
+          "label": "HTTP API contract",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.G.title"
+        },
+        {
+          "kind": "card",
+          "label": "Resilience UX",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.H.title"
+        },
+        {
+          "kind": "card",
+          "label": "Process closeout",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.M.title"
+        },
+        {
+          "kind": "card",
+          "label": "Adversarial probes",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.P.title"
+        },
+        {
+          "kind": "card",
+          "label": "Advisory (unscored)",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.ADV.title"
+        }
+      ]
+    },
+    {
+      "path": "models/gpt-6-luna.html",
+      "elements": [
+        {
+          "kind": "card",
+          "label": "No ranked OpenCode result",
+          "owner": "<h2>No ranked OpenCode result</h2>"
+        },
+        {
+          "kind": "card",
+          "label": "By domain",
+          "owner": "<h2>By domain</h2>"
+        },
+        {
+          "kind": "card",
+          "label": "Failed checks",
+          "owner": "<h2>Failed checks (${failed.length})</h2>"
+        },
+        {
+          "kind": "card",
+          "label": "Compared to peers",
+          "owner": "<h2>Compared to peers</h2>"
+        },
+        {
+          "kind": "card",
+          "label": "History: Pi executor (not ranked)",
+          "owner": "<h2>${escapeHtml(data.history?.label || \"History\")}</h2>",
+          "value": "history.label"
+        },
+        {
+          "kind": "card",
+          "label": "Business rules",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.A.title"
+        },
+        {
+          "kind": "card",
+          "label": "UI composition",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.B.title"
+        },
+        {
+          "kind": "card",
+          "label": "Catalogue & data fetching",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.C.title"
+        },
+        {
+          "kind": "card",
+          "label": "Detail & history",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.D.title"
+        },
+        {
+          "kind": "card",
+          "label": "Interactive forms",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.E.title"
+        },
+        {
+          "kind": "card",
+          "label": "Mutations & auth",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.F.title"
+        },
+        {
+          "kind": "card",
+          "label": "HTTP API contract",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.G.title"
+        },
+        {
+          "kind": "card",
+          "label": "Resilience UX",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.H.title"
+        },
+        {
+          "kind": "card",
+          "label": "Process closeout",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.M.title"
+        },
+        {
+          "kind": "card",
+          "label": "Adversarial probes",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.P.title"
+        },
+        {
+          "kind": "card",
+          "label": "Advisory (unscored)",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.ADV.title"
+        }
+      ]
+    },
+    {
+      "path": "models/hungerg-free.html",
+      "elements": [
+        {
+          "kind": "card",
+          "label": "No ranked OpenCode result",
+          "owner": "<h2>No ranked OpenCode result</h2>"
+        },
+        {
+          "kind": "card",
+          "label": "By domain",
+          "owner": "<h2>By domain</h2>"
+        },
+        {
+          "kind": "card",
+          "label": "Failed checks",
+          "owner": "<h2>Failed checks (${failed.length})</h2>"
+        },
+        {
+          "kind": "card",
+          "label": "Compared to peers",
+          "owner": "<h2>Compared to peers</h2>"
+        },
+        {
+          "kind": "card",
+          "label": "History: Pi executor (not ranked)",
+          "owner": "<h2>${escapeHtml(data.history?.label || \"History\")}</h2>",
+          "value": "history.label"
+        },
+        {
+          "kind": "card",
+          "label": "Business rules",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.A.title"
+        },
+        {
+          "kind": "card",
+          "label": "UI composition",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.B.title"
+        },
+        {
+          "kind": "card",
+          "label": "Catalogue & data fetching",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.C.title"
+        },
+        {
+          "kind": "card",
+          "label": "Detail & history",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.D.title"
+        },
+        {
+          "kind": "card",
+          "label": "Interactive forms",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.E.title"
+        },
+        {
+          "kind": "card",
+          "label": "Mutations & auth",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.F.title"
+        },
+        {
+          "kind": "card",
+          "label": "HTTP API contract",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.G.title"
+        },
+        {
+          "kind": "card",
+          "label": "Resilience UX",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.H.title"
+        },
+        {
+          "kind": "card",
+          "label": "Process closeout",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.M.title"
+        },
+        {
+          "kind": "card",
+          "label": "Adversarial probes",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.P.title"
+        },
+        {
+          "kind": "card",
+          "label": "Advisory (unscored)",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.ADV.title"
+        }
+      ]
+    },
+    {
+      "path": "models/hy3.html",
+      "elements": [
+        {
+          "kind": "card",
+          "label": "No ranked OpenCode result",
+          "owner": "<h2>No ranked OpenCode result</h2>"
+        },
+        {
+          "kind": "card",
+          "label": "By domain",
+          "owner": "<h2>By domain</h2>"
+        },
+        {
+          "kind": "card",
+          "label": "Failed checks",
+          "owner": "<h2>Failed checks (${failed.length})</h2>"
+        },
+        {
+          "kind": "card",
+          "label": "Compared to peers",
+          "owner": "<h2>Compared to peers</h2>"
+        },
+        {
+          "kind": "card",
+          "label": "History: Pi executor (not ranked)",
+          "owner": "<h2>${escapeHtml(data.history?.label || \"History\")}</h2>",
+          "value": "history.label"
+        },
+        {
+          "kind": "card",
+          "label": "Business rules",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.A.title"
+        },
+        {
+          "kind": "card",
+          "label": "UI composition",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.B.title"
+        },
+        {
+          "kind": "card",
+          "label": "Catalogue & data fetching",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.C.title"
+        },
+        {
+          "kind": "card",
+          "label": "Detail & history",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.D.title"
+        },
+        {
+          "kind": "card",
+          "label": "Interactive forms",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.E.title"
+        },
+        {
+          "kind": "card",
+          "label": "Mutations & auth",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.F.title"
+        },
+        {
+          "kind": "card",
+          "label": "HTTP API contract",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.G.title"
+        },
+        {
+          "kind": "card",
+          "label": "Resilience UX",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.H.title"
+        },
+        {
+          "kind": "card",
+          "label": "Process closeout",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.M.title"
+        },
+        {
+          "kind": "card",
+          "label": "Adversarial probes",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.P.title"
+        },
+        {
+          "kind": "card",
+          "label": "Advisory (unscored)",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.ADV.title"
+        }
+      ]
+    },
+    {
+      "path": "models/hy4-flash-free.html",
+      "elements": [
+        {
+          "kind": "card",
+          "label": "No ranked OpenCode result",
+          "owner": "<h2>No ranked OpenCode result</h2>"
+        },
+        {
+          "kind": "card",
+          "label": "By domain",
+          "owner": "<h2>By domain</h2>"
+        },
+        {
+          "kind": "card",
+          "label": "Failed checks",
+          "owner": "<h2>Failed checks (${failed.length})</h2>"
+        },
+        {
+          "kind": "card",
+          "label": "Compared to peers",
+          "owner": "<h2>Compared to peers</h2>"
+        },
+        {
+          "kind": "card",
+          "label": "History: Pi executor (not ranked)",
+          "owner": "<h2>${escapeHtml(data.history?.label || \"History\")}</h2>",
+          "value": "history.label"
+        },
+        {
+          "kind": "card",
+          "label": "Business rules",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.A.title"
+        },
+        {
+          "kind": "card",
+          "label": "UI composition",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.B.title"
+        },
+        {
+          "kind": "card",
+          "label": "Catalogue & data fetching",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.C.title"
+        },
+        {
+          "kind": "card",
+          "label": "Detail & history",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.D.title"
+        },
+        {
+          "kind": "card",
+          "label": "Interactive forms",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.E.title"
+        },
+        {
+          "kind": "card",
+          "label": "Mutations & auth",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.F.title"
+        },
+        {
+          "kind": "card",
+          "label": "HTTP API contract",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.G.title"
+        },
+        {
+          "kind": "card",
+          "label": "Resilience UX",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.H.title"
+        },
+        {
+          "kind": "card",
+          "label": "Process closeout",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.M.title"
+        },
+        {
+          "kind": "card",
+          "label": "Adversarial probes",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.P.title"
+        },
+        {
+          "kind": "card",
+          "label": "Advisory (unscored)",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.ADV.title"
+        }
+      ]
+    },
+    {
+      "path": "models/longcat-2.0.html",
+      "elements": [
+        {
+          "kind": "card",
+          "label": "No ranked OpenCode result",
+          "owner": "<h2>No ranked OpenCode result</h2>"
+        },
+        {
+          "kind": "card",
+          "label": "By domain",
+          "owner": "<h2>By domain</h2>"
+        },
+        {
+          "kind": "card",
+          "label": "Failed checks",
+          "owner": "<h2>Failed checks (${failed.length})</h2>"
+        },
+        {
+          "kind": "card",
+          "label": "Compared to peers",
+          "owner": "<h2>Compared to peers</h2>"
+        },
+        {
+          "kind": "card",
+          "label": "History: Pi executor (not ranked)",
+          "owner": "<h2>${escapeHtml(data.history?.label || \"History\")}</h2>",
+          "value": "history.label"
+        },
+        {
+          "kind": "card",
+          "label": "Business rules",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.A.title"
+        },
+        {
+          "kind": "card",
+          "label": "UI composition",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.B.title"
+        },
+        {
+          "kind": "card",
+          "label": "Catalogue & data fetching",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.C.title"
+        },
+        {
+          "kind": "card",
+          "label": "Detail & history",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.D.title"
+        },
+        {
+          "kind": "card",
+          "label": "Interactive forms",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.E.title"
+        },
+        {
+          "kind": "card",
+          "label": "Mutations & auth",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.F.title"
+        },
+        {
+          "kind": "card",
+          "label": "HTTP API contract",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.G.title"
+        },
+        {
+          "kind": "card",
+          "label": "Resilience UX",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.H.title"
+        },
+        {
+          "kind": "card",
+          "label": "Process closeout",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.M.title"
+        },
+        {
+          "kind": "card",
+          "label": "Adversarial probes",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.P.title"
+        },
+        {
+          "kind": "card",
+          "label": "Advisory (unscored)",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.ADV.title"
+        }
+      ]
+    },
+    {
+      "path": "models/longcat-2.5.html",
+      "elements": [
+        {
+          "kind": "card",
+          "label": "No ranked OpenCode result",
+          "owner": "<h2>No ranked OpenCode result</h2>"
+        },
+        {
+          "kind": "card",
+          "label": "By domain",
+          "owner": "<h2>By domain</h2>"
+        },
+        {
+          "kind": "card",
+          "label": "Failed checks",
+          "owner": "<h2>Failed checks (${failed.length})</h2>"
+        },
+        {
+          "kind": "card",
+          "label": "Compared to peers",
+          "owner": "<h2>Compared to peers</h2>"
+        },
+        {
+          "kind": "card",
+          "label": "History: Pi executor (not ranked)",
+          "owner": "<h2>${escapeHtml(data.history?.label || \"History\")}</h2>",
+          "value": "history.label"
+        },
+        {
+          "kind": "card",
+          "label": "Business rules",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.A.title"
+        },
+        {
+          "kind": "card",
+          "label": "UI composition",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.B.title"
+        },
+        {
+          "kind": "card",
+          "label": "Catalogue & data fetching",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.C.title"
+        },
+        {
+          "kind": "card",
+          "label": "Detail & history",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.D.title"
+        },
+        {
+          "kind": "card",
+          "label": "Interactive forms",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.E.title"
+        },
+        {
+          "kind": "card",
+          "label": "Mutations & auth",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.F.title"
+        },
+        {
+          "kind": "card",
+          "label": "HTTP API contract",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.G.title"
+        },
+        {
+          "kind": "card",
+          "label": "Resilience UX",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.H.title"
+        },
+        {
+          "kind": "card",
+          "label": "Process closeout",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.M.title"
+        },
+        {
+          "kind": "card",
+          "label": "Adversarial probes",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.P.title"
+        },
+        {
+          "kind": "card",
+          "label": "Advisory (unscored)",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.ADV.title"
+        }
+      ]
+    },
+    {
+      "path": "models/mimo-v2.5-pro.html",
+      "elements": [
+        {
+          "kind": "card",
+          "label": "No ranked OpenCode result",
+          "owner": "<h2>No ranked OpenCode result</h2>"
+        },
+        {
+          "kind": "card",
+          "label": "By domain",
+          "owner": "<h2>By domain</h2>"
+        },
+        {
+          "kind": "card",
+          "label": "Failed checks",
+          "owner": "<h2>Failed checks (${failed.length})</h2>"
+        },
+        {
+          "kind": "card",
+          "label": "Compared to peers",
+          "owner": "<h2>Compared to peers</h2>"
+        },
+        {
+          "kind": "card",
+          "label": "History: Pi executor (not ranked)",
+          "owner": "<h2>${escapeHtml(data.history?.label || \"History\")}</h2>",
+          "value": "history.label"
+        },
+        {
+          "kind": "card",
+          "label": "Business rules",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.A.title"
+        },
+        {
+          "kind": "card",
+          "label": "UI composition",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.B.title"
+        },
+        {
+          "kind": "card",
+          "label": "Catalogue & data fetching",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.C.title"
+        },
+        {
+          "kind": "card",
+          "label": "Detail & history",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.D.title"
+        },
+        {
+          "kind": "card",
+          "label": "Interactive forms",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.E.title"
+        },
+        {
+          "kind": "card",
+          "label": "Mutations & auth",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.F.title"
+        },
+        {
+          "kind": "card",
+          "label": "HTTP API contract",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.G.title"
+        },
+        {
+          "kind": "card",
+          "label": "Resilience UX",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.H.title"
+        },
+        {
+          "kind": "card",
+          "label": "Process closeout",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.M.title"
+        },
+        {
+          "kind": "card",
+          "label": "Adversarial probes",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.P.title"
+        },
+        {
+          "kind": "card",
+          "label": "Advisory (unscored)",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.ADV.title"
+        }
+      ]
+    },
+    {
+      "path": "models/mimo-v2.5.html",
+      "elements": [
+        {
+          "kind": "card",
+          "label": "No ranked OpenCode result",
+          "owner": "<h2>No ranked OpenCode result</h2>"
+        },
+        {
+          "kind": "card",
+          "label": "By domain",
+          "owner": "<h2>By domain</h2>"
+        },
+        {
+          "kind": "card",
+          "label": "Failed checks",
+          "owner": "<h2>Failed checks (${failed.length})</h2>"
+        },
+        {
+          "kind": "card",
+          "label": "Compared to peers",
+          "owner": "<h2>Compared to peers</h2>"
+        },
+        {
+          "kind": "card",
+          "label": "History: Pi executor (not ranked)",
+          "owner": "<h2>${escapeHtml(data.history?.label || \"History\")}</h2>",
+          "value": "history.label"
+        },
+        {
+          "kind": "card",
+          "label": "Business rules",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.A.title"
+        },
+        {
+          "kind": "card",
+          "label": "UI composition",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.B.title"
+        },
+        {
+          "kind": "card",
+          "label": "Catalogue & data fetching",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.C.title"
+        },
+        {
+          "kind": "card",
+          "label": "Detail & history",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.D.title"
+        },
+        {
+          "kind": "card",
+          "label": "Interactive forms",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.E.title"
+        },
+        {
+          "kind": "card",
+          "label": "Mutations & auth",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.F.title"
+        },
+        {
+          "kind": "card",
+          "label": "HTTP API contract",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.G.title"
+        },
+        {
+          "kind": "card",
+          "label": "Resilience UX",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.H.title"
+        },
+        {
+          "kind": "card",
+          "label": "Process closeout",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.M.title"
+        },
+        {
+          "kind": "card",
+          "label": "Adversarial probes",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.P.title"
+        },
+        {
+          "kind": "card",
+          "label": "Advisory (unscored)",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.ADV.title"
+        }
+      ]
+    },
+    {
+      "path": "models/mimo-v2.6-flash.html",
+      "elements": [
+        {
+          "kind": "card",
+          "label": "No ranked OpenCode result",
+          "owner": "<h2>No ranked OpenCode result</h2>"
+        },
+        {
+          "kind": "card",
+          "label": "By domain",
+          "owner": "<h2>By domain</h2>"
+        },
+        {
+          "kind": "card",
+          "label": "Failed checks",
+          "owner": "<h2>Failed checks (${failed.length})</h2>"
+        },
+        {
+          "kind": "card",
+          "label": "Compared to peers",
+          "owner": "<h2>Compared to peers</h2>"
+        },
+        {
+          "kind": "card",
+          "label": "History: Pi executor (not ranked)",
+          "owner": "<h2>${escapeHtml(data.history?.label || \"History\")}</h2>",
+          "value": "history.label"
+        },
+        {
+          "kind": "card",
+          "label": "Business rules",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.A.title"
+        },
+        {
+          "kind": "card",
+          "label": "UI composition",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.B.title"
+        },
+        {
+          "kind": "card",
+          "label": "Catalogue & data fetching",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.C.title"
+        },
+        {
+          "kind": "card",
+          "label": "Detail & history",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.D.title"
+        },
+        {
+          "kind": "card",
+          "label": "Interactive forms",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.E.title"
+        },
+        {
+          "kind": "card",
+          "label": "Mutations & auth",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.F.title"
+        },
+        {
+          "kind": "card",
+          "label": "HTTP API contract",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.G.title"
+        },
+        {
+          "kind": "card",
+          "label": "Resilience UX",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.H.title"
+        },
+        {
+          "kind": "card",
+          "label": "Process closeout",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.M.title"
+        },
+        {
+          "kind": "card",
+          "label": "Adversarial probes",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.P.title"
+        },
+        {
+          "kind": "card",
+          "label": "Advisory (unscored)",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.ADV.title"
+        }
+      ]
+    },
+    {
+      "path": "models/mimo-v2.6-pro.html",
+      "elements": [
+        {
+          "kind": "card",
+          "label": "No ranked OpenCode result",
+          "owner": "<h2>No ranked OpenCode result</h2>"
+        },
+        {
+          "kind": "card",
+          "label": "By domain",
+          "owner": "<h2>By domain</h2>"
+        },
+        {
+          "kind": "card",
+          "label": "Failed checks",
+          "owner": "<h2>Failed checks (${failed.length})</h2>"
+        },
+        {
+          "kind": "card",
+          "label": "Compared to peers",
+          "owner": "<h2>Compared to peers</h2>"
+        },
+        {
+          "kind": "card",
+          "label": "History: Pi executor (not ranked)",
+          "owner": "<h2>${escapeHtml(data.history?.label || \"History\")}</h2>",
+          "value": "history.label"
+        },
+        {
+          "kind": "card",
+          "label": "Business rules",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.A.title"
+        },
+        {
+          "kind": "card",
+          "label": "UI composition",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.B.title"
+        },
+        {
+          "kind": "card",
+          "label": "Catalogue & data fetching",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.C.title"
+        },
+        {
+          "kind": "card",
+          "label": "Detail & history",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.D.title"
+        },
+        {
+          "kind": "card",
+          "label": "Interactive forms",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.E.title"
+        },
+        {
+          "kind": "card",
+          "label": "Mutations & auth",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.F.title"
+        },
+        {
+          "kind": "card",
+          "label": "HTTP API contract",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.G.title"
+        },
+        {
+          "kind": "card",
+          "label": "Resilience UX",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.H.title"
+        },
+        {
+          "kind": "card",
+          "label": "Process closeout",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.M.title"
+        },
+        {
+          "kind": "card",
+          "label": "Adversarial probes",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.P.title"
+        },
+        {
+          "kind": "card",
+          "label": "Advisory (unscored)",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.ADV.title"
+        }
+      ]
+    },
+    {
+      "path": "models/minimax-m2.5.html",
+      "elements": [
+        {
+          "kind": "card",
+          "label": "No ranked OpenCode result",
+          "owner": "<h2>No ranked OpenCode result</h2>"
+        },
+        {
+          "kind": "card",
+          "label": "By domain",
+          "owner": "<h2>By domain</h2>"
+        },
+        {
+          "kind": "card",
+          "label": "Failed checks",
+          "owner": "<h2>Failed checks (${failed.length})</h2>"
+        },
+        {
+          "kind": "card",
+          "label": "Compared to peers",
+          "owner": "<h2>Compared to peers</h2>"
+        },
+        {
+          "kind": "card",
+          "label": "History: Pi executor (not ranked)",
+          "owner": "<h2>${escapeHtml(data.history?.label || \"History\")}</h2>",
+          "value": "history.label"
+        },
+        {
+          "kind": "card",
+          "label": "Business rules",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.A.title"
+        },
+        {
+          "kind": "card",
+          "label": "UI composition",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.B.title"
+        },
+        {
+          "kind": "card",
+          "label": "Catalogue & data fetching",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.C.title"
+        },
+        {
+          "kind": "card",
+          "label": "Detail & history",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.D.title"
+        },
+        {
+          "kind": "card",
+          "label": "Interactive forms",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.E.title"
+        },
+        {
+          "kind": "card",
+          "label": "Mutations & auth",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.F.title"
+        },
+        {
+          "kind": "card",
+          "label": "HTTP API contract",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.G.title"
+        },
+        {
+          "kind": "card",
+          "label": "Resilience UX",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.H.title"
+        },
+        {
+          "kind": "card",
+          "label": "Process closeout",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.M.title"
+        },
+        {
+          "kind": "card",
+          "label": "Adversarial probes",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.P.title"
+        },
+        {
+          "kind": "card",
+          "label": "Advisory (unscored)",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.ADV.title"
+        }
+      ]
+    },
+    {
+      "path": "models/minimax-m2.7.html",
+      "elements": [
+        {
+          "kind": "card",
+          "label": "No ranked OpenCode result",
+          "owner": "<h2>No ranked OpenCode result</h2>"
+        },
+        {
+          "kind": "card",
+          "label": "By domain",
+          "owner": "<h2>By domain</h2>"
+        },
+        {
+          "kind": "card",
+          "label": "Failed checks",
+          "owner": "<h2>Failed checks (${failed.length})</h2>"
+        },
+        {
+          "kind": "card",
+          "label": "Compared to peers",
+          "owner": "<h2>Compared to peers</h2>"
+        },
+        {
+          "kind": "card",
+          "label": "History: Pi executor (not ranked)",
+          "owner": "<h2>${escapeHtml(data.history?.label || \"History\")}</h2>",
+          "value": "history.label"
+        },
+        {
+          "kind": "card",
+          "label": "Business rules",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.A.title"
+        },
+        {
+          "kind": "card",
+          "label": "UI composition",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.B.title"
+        },
+        {
+          "kind": "card",
+          "label": "Catalogue & data fetching",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.C.title"
+        },
+        {
+          "kind": "card",
+          "label": "Detail & history",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.D.title"
+        },
+        {
+          "kind": "card",
+          "label": "Interactive forms",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.E.title"
+        },
+        {
+          "kind": "card",
+          "label": "Mutations & auth",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.F.title"
+        },
+        {
+          "kind": "card",
+          "label": "HTTP API contract",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.G.title"
+        },
+        {
+          "kind": "card",
+          "label": "Resilience UX",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.H.title"
+        },
+        {
+          "kind": "card",
+          "label": "Process closeout",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.M.title"
+        },
+        {
+          "kind": "card",
+          "label": "Adversarial probes",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.P.title"
+        },
+        {
+          "kind": "card",
+          "label": "Advisory (unscored)",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.ADV.title"
+        }
+      ]
+    },
+    {
+      "path": "models/minimax-m3.1-flash.html",
+      "elements": [
+        {
+          "kind": "card",
+          "label": "No ranked OpenCode result",
+          "owner": "<h2>No ranked OpenCode result</h2>"
+        },
+        {
+          "kind": "card",
+          "label": "By domain",
+          "owner": "<h2>By domain</h2>"
+        },
+        {
+          "kind": "card",
+          "label": "Failed checks",
+          "owner": "<h2>Failed checks (${failed.length})</h2>"
+        },
+        {
+          "kind": "card",
+          "label": "Compared to peers",
+          "owner": "<h2>Compared to peers</h2>"
+        },
+        {
+          "kind": "card",
+          "label": "History: Pi executor (not ranked)",
+          "owner": "<h2>${escapeHtml(data.history?.label || \"History\")}</h2>",
+          "value": "history.label"
+        },
+        {
+          "kind": "card",
+          "label": "Business rules",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.A.title"
+        },
+        {
+          "kind": "card",
+          "label": "UI composition",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.B.title"
+        },
+        {
+          "kind": "card",
+          "label": "Catalogue & data fetching",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.C.title"
+        },
+        {
+          "kind": "card",
+          "label": "Detail & history",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.D.title"
+        },
+        {
+          "kind": "card",
+          "label": "Interactive forms",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.E.title"
+        },
+        {
+          "kind": "card",
+          "label": "Mutations & auth",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.F.title"
+        },
+        {
+          "kind": "card",
+          "label": "HTTP API contract",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.G.title"
+        },
+        {
+          "kind": "card",
+          "label": "Resilience UX",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.H.title"
+        },
+        {
+          "kind": "card",
+          "label": "Process closeout",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.M.title"
+        },
+        {
+          "kind": "card",
+          "label": "Adversarial probes",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.P.title"
+        },
+        {
+          "kind": "card",
+          "label": "Advisory (unscored)",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.ADV.title"
+        }
+      ]
+    },
+    {
+      "path": "models/minimax-m3.html",
+      "elements": [
+        {
+          "kind": "card",
+          "label": "No ranked OpenCode result",
+          "owner": "<h2>No ranked OpenCode result</h2>"
+        },
+        {
+          "kind": "card",
+          "label": "By domain",
+          "owner": "<h2>By domain</h2>"
+        },
+        {
+          "kind": "card",
+          "label": "Failed checks",
+          "owner": "<h2>Failed checks (${failed.length})</h2>"
+        },
+        {
+          "kind": "card",
+          "label": "Compared to peers",
+          "owner": "<h2>Compared to peers</h2>"
+        },
+        {
+          "kind": "card",
+          "label": "History: Pi executor (not ranked)",
+          "owner": "<h2>${escapeHtml(data.history?.label || \"History\")}</h2>",
+          "value": "history.label"
+        },
+        {
+          "kind": "card",
+          "label": "Business rules",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.A.title"
+        },
+        {
+          "kind": "card",
+          "label": "UI composition",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.B.title"
+        },
+        {
+          "kind": "card",
+          "label": "Catalogue & data fetching",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.C.title"
+        },
+        {
+          "kind": "card",
+          "label": "Detail & history",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.D.title"
+        },
+        {
+          "kind": "card",
+          "label": "Interactive forms",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.E.title"
+        },
+        {
+          "kind": "card",
+          "label": "Mutations & auth",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.F.title"
+        },
+        {
+          "kind": "card",
+          "label": "HTTP API contract",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.G.title"
+        },
+        {
+          "kind": "card",
+          "label": "Resilience UX",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.H.title"
+        },
+        {
+          "kind": "card",
+          "label": "Process closeout",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.M.title"
+        },
+        {
+          "kind": "card",
+          "label": "Adversarial probes",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.P.title"
+        },
+        {
+          "kind": "card",
+          "label": "Advisory (unscored)",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.ADV.title"
+        }
+      ]
+    },
+    {
+      "path": "models/muse-spark-1.2-contributor.html",
+      "elements": [
+        {
+          "kind": "card",
+          "label": "No ranked OpenCode result",
+          "owner": "<h2>No ranked OpenCode result</h2>"
+        },
+        {
+          "kind": "card",
+          "label": "By domain",
+          "owner": "<h2>By domain</h2>"
+        },
+        {
+          "kind": "card",
+          "label": "Failed checks",
+          "owner": "<h2>Failed checks (${failed.length})</h2>"
+        },
+        {
+          "kind": "card",
+          "label": "Compared to peers",
+          "owner": "<h2>Compared to peers</h2>"
+        },
+        {
+          "kind": "card",
+          "label": "History: Pi executor (not ranked)",
+          "owner": "<h2>${escapeHtml(data.history?.label || \"History\")}</h2>",
+          "value": "history.label"
+        },
+        {
+          "kind": "card",
+          "label": "Business rules",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.A.title"
+        },
+        {
+          "kind": "card",
+          "label": "UI composition",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.B.title"
+        },
+        {
+          "kind": "card",
+          "label": "Catalogue & data fetching",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.C.title"
+        },
+        {
+          "kind": "card",
+          "label": "Detail & history",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.D.title"
+        },
+        {
+          "kind": "card",
+          "label": "Interactive forms",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.E.title"
+        },
+        {
+          "kind": "card",
+          "label": "Mutations & auth",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.F.title"
+        },
+        {
+          "kind": "card",
+          "label": "HTTP API contract",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.G.title"
+        },
+        {
+          "kind": "card",
+          "label": "Resilience UX",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.H.title"
+        },
+        {
+          "kind": "card",
+          "label": "Process closeout",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.M.title"
+        },
+        {
+          "kind": "card",
+          "label": "Adversarial probes",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.P.title"
+        },
+        {
+          "kind": "card",
+          "label": "Advisory (unscored)",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.ADV.title"
+        }
+      ]
+    },
+    {
+      "path": "models/muse-spark-1.3-contributor.html",
+      "elements": [
+        {
+          "kind": "card",
+          "label": "No ranked OpenCode result",
+          "owner": "<h2>No ranked OpenCode result</h2>"
+        },
+        {
+          "kind": "card",
+          "label": "By domain",
+          "owner": "<h2>By domain</h2>"
+        },
+        {
+          "kind": "card",
+          "label": "Failed checks",
+          "owner": "<h2>Failed checks (${failed.length})</h2>"
+        },
+        {
+          "kind": "card",
+          "label": "Compared to peers",
+          "owner": "<h2>Compared to peers</h2>"
+        },
+        {
+          "kind": "card",
+          "label": "History: Pi executor (not ranked)",
+          "owner": "<h2>${escapeHtml(data.history?.label || \"History\")}</h2>",
+          "value": "history.label"
+        },
+        {
+          "kind": "card",
+          "label": "Business rules",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.A.title"
+        },
+        {
+          "kind": "card",
+          "label": "UI composition",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.B.title"
+        },
+        {
+          "kind": "card",
+          "label": "Catalogue & data fetching",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.C.title"
+        },
+        {
+          "kind": "card",
+          "label": "Detail & history",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.D.title"
+        },
+        {
+          "kind": "card",
+          "label": "Interactive forms",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.E.title"
+        },
+        {
+          "kind": "card",
+          "label": "Mutations & auth",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.F.title"
+        },
+        {
+          "kind": "card",
+          "label": "HTTP API contract",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.G.title"
+        },
+        {
+          "kind": "card",
+          "label": "Resilience UX",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.H.title"
+        },
+        {
+          "kind": "card",
+          "label": "Process closeout",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.M.title"
+        },
+        {
+          "kind": "card",
+          "label": "Adversarial probes",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.P.title"
+        },
+        {
+          "kind": "card",
+          "label": "Advisory (unscored)",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.ADV.title"
+        }
+      ]
+    },
+    {
+      "path": "models/omen-alpha.html",
+      "elements": [
+        {
+          "kind": "card",
+          "label": "No ranked OpenCode result",
+          "owner": "<h2>No ranked OpenCode result</h2>"
+        },
+        {
+          "kind": "card",
+          "label": "By domain",
+          "owner": "<h2>By domain</h2>"
+        },
+        {
+          "kind": "card",
+          "label": "Failed checks",
+          "owner": "<h2>Failed checks (${failed.length})</h2>"
+        },
+        {
+          "kind": "card",
+          "label": "Compared to peers",
+          "owner": "<h2>Compared to peers</h2>"
+        },
+        {
+          "kind": "card",
+          "label": "History: Pi executor (not ranked)",
+          "owner": "<h2>${escapeHtml(data.history?.label || \"History\")}</h2>",
+          "value": "history.label"
+        },
+        {
+          "kind": "card",
+          "label": "Business rules",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.A.title"
+        },
+        {
+          "kind": "card",
+          "label": "UI composition",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.B.title"
+        },
+        {
+          "kind": "card",
+          "label": "Catalogue & data fetching",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.C.title"
+        },
+        {
+          "kind": "card",
+          "label": "Detail & history",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.D.title"
+        },
+        {
+          "kind": "card",
+          "label": "Interactive forms",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.E.title"
+        },
+        {
+          "kind": "card",
+          "label": "Mutations & auth",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.F.title"
+        },
+        {
+          "kind": "card",
+          "label": "HTTP API contract",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.G.title"
+        },
+        {
+          "kind": "card",
+          "label": "Resilience UX",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.H.title"
+        },
+        {
+          "kind": "card",
+          "label": "Process closeout",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.M.title"
+        },
+        {
+          "kind": "card",
+          "label": "Adversarial probes",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.P.title"
+        },
+        {
+          "kind": "card",
+          "label": "Advisory (unscored)",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.ADV.title"
+        }
+      ]
+    },
+    {
+      "path": "models/qwen3.6-plus.html",
+      "elements": [
+        {
+          "kind": "card",
+          "label": "No ranked OpenCode result",
+          "owner": "<h2>No ranked OpenCode result</h2>"
+        },
+        {
+          "kind": "card",
+          "label": "By domain",
+          "owner": "<h2>By domain</h2>"
+        },
+        {
+          "kind": "card",
+          "label": "Failed checks",
+          "owner": "<h2>Failed checks (${failed.length})</h2>"
+        },
+        {
+          "kind": "card",
+          "label": "Compared to peers",
+          "owner": "<h2>Compared to peers</h2>"
+        },
+        {
+          "kind": "card",
+          "label": "History: Pi executor (not ranked)",
+          "owner": "<h2>${escapeHtml(data.history?.label || \"History\")}</h2>",
+          "value": "history.label"
+        },
+        {
+          "kind": "card",
+          "label": "Business rules",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.A.title"
+        },
+        {
+          "kind": "card",
+          "label": "UI composition",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.B.title"
+        },
+        {
+          "kind": "card",
+          "label": "Catalogue & data fetching",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.C.title"
+        },
+        {
+          "kind": "card",
+          "label": "Detail & history",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.D.title"
+        },
+        {
+          "kind": "card",
+          "label": "Interactive forms",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.E.title"
+        },
+        {
+          "kind": "card",
+          "label": "Mutations & auth",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.F.title"
+        },
+        {
+          "kind": "card",
+          "label": "HTTP API contract",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.G.title"
+        },
+        {
+          "kind": "card",
+          "label": "Resilience UX",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.H.title"
+        },
+        {
+          "kind": "card",
+          "label": "Process closeout",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.M.title"
+        },
+        {
+          "kind": "card",
+          "label": "Adversarial probes",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.P.title"
+        },
+        {
+          "kind": "card",
+          "label": "Advisory (unscored)",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.ADV.title"
+        }
+      ]
+    },
+    {
+      "path": "models/qwen3.7-plus.html",
+      "elements": [
+        {
+          "kind": "card",
+          "label": "No ranked OpenCode result",
+          "owner": "<h2>No ranked OpenCode result</h2>"
+        },
+        {
+          "kind": "card",
+          "label": "By domain",
+          "owner": "<h2>By domain</h2>"
+        },
+        {
+          "kind": "card",
+          "label": "Failed checks",
+          "owner": "<h2>Failed checks (${failed.length})</h2>"
+        },
+        {
+          "kind": "card",
+          "label": "Compared to peers",
+          "owner": "<h2>Compared to peers</h2>"
+        },
+        {
+          "kind": "card",
+          "label": "History: Pi executor (not ranked)",
+          "owner": "<h2>${escapeHtml(data.history?.label || \"History\")}</h2>",
+          "value": "history.label"
+        },
+        {
+          "kind": "card",
+          "label": "Business rules",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.A.title"
+        },
+        {
+          "kind": "card",
+          "label": "UI composition",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.B.title"
+        },
+        {
+          "kind": "card",
+          "label": "Catalogue & data fetching",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.C.title"
+        },
+        {
+          "kind": "card",
+          "label": "Detail & history",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.D.title"
+        },
+        {
+          "kind": "card",
+          "label": "Interactive forms",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.E.title"
+        },
+        {
+          "kind": "card",
+          "label": "Mutations & auth",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.F.title"
+        },
+        {
+          "kind": "card",
+          "label": "HTTP API contract",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.G.title"
+        },
+        {
+          "kind": "card",
+          "label": "Resilience UX",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.H.title"
+        },
+        {
+          "kind": "card",
+          "label": "Process closeout",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.M.title"
+        },
+        {
+          "kind": "card",
+          "label": "Adversarial probes",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.P.title"
+        },
+        {
+          "kind": "card",
+          "label": "Advisory (unscored)",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.ADV.title"
+        }
+      ]
+    },
+    {
+      "path": "models/qwen3.8-flash.html",
+      "elements": [
+        {
+          "kind": "card",
+          "label": "No ranked OpenCode result",
+          "owner": "<h2>No ranked OpenCode result</h2>"
+        },
+        {
+          "kind": "card",
+          "label": "By domain",
+          "owner": "<h2>By domain</h2>"
+        },
+        {
+          "kind": "card",
+          "label": "Failed checks",
+          "owner": "<h2>Failed checks (${failed.length})</h2>"
+        },
+        {
+          "kind": "card",
+          "label": "Compared to peers",
+          "owner": "<h2>Compared to peers</h2>"
+        },
+        {
+          "kind": "card",
+          "label": "History: Pi executor (not ranked)",
+          "owner": "<h2>${escapeHtml(data.history?.label || \"History\")}</h2>",
+          "value": "history.label"
+        },
+        {
+          "kind": "card",
+          "label": "Business rules",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.A.title"
+        },
+        {
+          "kind": "card",
+          "label": "UI composition",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.B.title"
+        },
+        {
+          "kind": "card",
+          "label": "Catalogue & data fetching",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.C.title"
+        },
+        {
+          "kind": "card",
+          "label": "Detail & history",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.D.title"
+        },
+        {
+          "kind": "card",
+          "label": "Interactive forms",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.E.title"
+        },
+        {
+          "kind": "card",
+          "label": "Mutations & auth",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.F.title"
+        },
+        {
+          "kind": "card",
+          "label": "HTTP API contract",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.G.title"
+        },
+        {
+          "kind": "card",
+          "label": "Resilience UX",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.H.title"
+        },
+        {
+          "kind": "card",
+          "label": "Process closeout",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.M.title"
+        },
+        {
+          "kind": "card",
+          "label": "Adversarial probes",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.P.title"
+        },
+        {
+          "kind": "card",
+          "label": "Advisory (unscored)",
+          "owner": "<span class=\"badge\">${d}</span>${escapeHtml(meta.title)}",
+          "value": "domains.ADV.title"
+        }
+      ]
+    }
+  ],
+  "notes": [
+    {
+      "page": "index.html",
+      "names": "For this kind of work, use this model"
+    },
+    {
+      "page": "index.html",
+      "names": "Cost vs score"
+    },
+    {
+      "page": "index.html",
+      "names": "What we test"
+    },
+    {
+      "page": "index.html",
+      "names": "Leaderboard snapshot"
+    },
+    {
+      "page": "index.html",
+      "names": "Code review"
+    },
+    {
+      "page": "index.html",
+      "names": "app code"
+    },
+    {
+      "page": "index.html",
+      "names": "test writing"
+    },
+    {
+      "page": "index.html",
+      "names": "docs and ops"
+    },
+    {
+      "page": "index.html",
+      "names": "print-book audit"
+    },
+    {
+      "page": "index.html",
+      "names": "tooling"
+    },
+    {
+      "page": "index.html",
+      "names": "History: Pi executor (not ranked)"
+    },
+    {
+      "page": "methodology.html",
+      "names": "The task"
+    },
+    {
+      "page": "methodology.html",
+      "names": "Isolation"
+    },
+    {
+      "page": "methodology.html",
+      "names": "Grading pipeline"
+    },
+    {
+      "page": "methodology.html",
+      "names": "Scenario criteria"
+    },
+    {
+      "page": "methodology.html",
+      "names": "Domains"
+    },
+    {
+      "page": "methodology.html",
+      "names": "Domain trust"
+    },
+    {
+      "page": "methodology.html",
+      "names": "Verdict rule"
+    },
+    {
+      "page": "methodology.html",
+      "names": "Probe map"
+    },
+    {
+      "page": "methodology.html",
+      "names": "Cost & tokens"
+    },
+    {
+      "page": "results.html",
+      "names": "Score & economics"
+    },
+    {
+      "page": "results.html",
+      "names": "Domain heatmap"
+    },
+    {
+      "page": "results.html",
+      "names": "Domain trust"
+    },
+    {
+      "page": "results.html",
+      "names": "Skills runs"
+    },
+    {
+      "page": "results.html",
+      "names": "Failure modes"
+    },
+    {
+      "page": "results.html",
+      "names": "History: Pi executor (not ranked)"
+    },
+    {
+      "page": "tracks.html",
+      "names": "Bug fix, test writing, change requests, and documentation"
+    },
+    {
+      "page": "tracks.html",
+      "names": "Bug fix"
+    },
+    {
+      "page": "tracks.html",
+      "names": "Test writing"
+    },
+    {
+      "page": "tracks.html",
+      "names": "Change request"
+    },
+    {
+      "page": "tracks.html",
+      "names": "Documentation and operations"
+    },
+    {
+      "page": "tracks.html",
+      "names": "History: Pi executor (not ranked)"
+    },
+    {
+      "page": "models/index.html",
+      "names": "Individual runs"
+    },
+    {
+      "page": "models/index.html",
+      "names": "History: Pi executor (not ranked)"
+    },
+    {
+      "page": "models/claude-haiku-5-5.html",
+      "names": "No ranked OpenCode result"
+    },
+    {
+      "page": "models/claude-haiku-5-5.html",
+      "names": "By domain"
+    },
+    {
+      "page": "models/claude-haiku-5-5.html",
+      "names": "Failed checks"
+    },
+    {
+      "page": "models/claude-haiku-5-5.html",
+      "names": "Compared to peers"
+    },
+    {
+      "page": "models/claude-haiku-5-5.html",
+      "names": "History: Pi executor (not ranked)"
+    },
+    {
+      "page": "models/deepseek-v4-flash-vision-exp.html",
+      "names": "No ranked OpenCode result"
+    },
+    {
+      "page": "models/deepseek-v4-flash-vision-exp.html",
+      "names": "By domain"
+    },
+    {
+      "page": "models/deepseek-v4-flash-vision-exp.html",
+      "names": "Failed checks"
+    },
+    {
+      "page": "models/deepseek-v4-flash-vision-exp.html",
+      "names": "Compared to peers"
+    },
+    {
+      "page": "models/deepseek-v4-flash-vision-exp.html",
+      "names": "History: Pi executor (not ranked)"
+    },
+    {
+      "page": "models/deepseek-v4-flash.html",
+      "names": "No ranked OpenCode result"
+    },
+    {
+      "page": "models/deepseek-v4-flash.html",
+      "names": "By domain"
+    },
+    {
+      "page": "models/deepseek-v4-flash.html",
+      "names": "Failed checks"
+    },
+    {
+      "page": "models/deepseek-v4-flash.html",
+      "names": "Compared to peers"
+    },
+    {
+      "page": "models/deepseek-v4-flash.html",
+      "names": "History: Pi executor (not ranked)"
+    },
+    {
+      "page": "models/deepseek-v4.1-flash.html",
+      "names": "No ranked OpenCode result"
+    },
+    {
+      "page": "models/deepseek-v4.1-flash.html",
+      "names": "By domain"
+    },
+    {
+      "page": "models/deepseek-v4.1-flash.html",
+      "names": "Failed checks"
+    },
+    {
+      "page": "models/deepseek-v4.1-flash.html",
+      "names": "Compared to peers"
+    },
+    {
+      "page": "models/deepseek-v4.1-flash.html",
+      "names": "History: Pi executor (not ranked)"
+    },
+    {
+      "page": "models/glm-5.3-flash.html",
+      "names": "No ranked OpenCode result"
+    },
+    {
+      "page": "models/glm-5.3-flash.html",
+      "names": "By domain"
+    },
+    {
+      "page": "models/glm-5.3-flash.html",
+      "names": "Failed checks"
+    },
+    {
+      "page": "models/glm-5.3-flash.html",
+      "names": "Compared to peers"
+    },
+    {
+      "page": "models/glm-5.3-flash.html",
+      "names": "History: Pi executor (not ranked)"
+    },
+    {
+      "page": "models/gpt-5.6-luna.html",
+      "names": "No ranked OpenCode result"
+    },
+    {
+      "page": "models/gpt-5.6-luna.html",
+      "names": "By domain"
+    },
+    {
+      "page": "models/gpt-5.6-luna.html",
+      "names": "Failed checks"
+    },
+    {
+      "page": "models/gpt-5.6-luna.html",
+      "names": "Compared to peers"
+    },
+    {
+      "page": "models/gpt-5.6-luna.html",
+      "names": "History: Pi executor (not ranked)"
+    },
+    {
+      "page": "models/gpt-6-luna.html",
+      "names": "No ranked OpenCode result"
+    },
+    {
+      "page": "models/gpt-6-luna.html",
+      "names": "By domain"
+    },
+    {
+      "page": "models/gpt-6-luna.html",
+      "names": "Failed checks"
+    },
+    {
+      "page": "models/gpt-6-luna.html",
+      "names": "Compared to peers"
+    },
+    {
+      "page": "models/gpt-6-luna.html",
+      "names": "History: Pi executor (not ranked)"
+    },
+    {
+      "page": "models/hungerg-free.html",
+      "names": "No ranked OpenCode result"
+    },
+    {
+      "page": "models/hungerg-free.html",
+      "names": "By domain"
+    },
+    {
+      "page": "models/hungerg-free.html",
+      "names": "Failed checks"
+    },
+    {
+      "page": "models/hungerg-free.html",
+      "names": "Compared to peers"
+    },
+    {
+      "page": "models/hungerg-free.html",
+      "names": "History: Pi executor (not ranked)"
+    },
+    {
+      "page": "models/hy3.html",
+      "names": "No ranked OpenCode result"
+    },
+    {
+      "page": "models/hy3.html",
+      "names": "By domain"
+    },
+    {
+      "page": "models/hy3.html",
+      "names": "Failed checks"
+    },
+    {
+      "page": "models/hy3.html",
+      "names": "Compared to peers"
+    },
+    {
+      "page": "models/hy3.html",
+      "names": "History: Pi executor (not ranked)"
+    },
+    {
+      "page": "models/hy4-flash-free.html",
+      "names": "No ranked OpenCode result"
+    },
+    {
+      "page": "models/hy4-flash-free.html",
+      "names": "By domain"
+    },
+    {
+      "page": "models/hy4-flash-free.html",
+      "names": "Failed checks"
+    },
+    {
+      "page": "models/hy4-flash-free.html",
+      "names": "Compared to peers"
+    },
+    {
+      "page": "models/hy4-flash-free.html",
+      "names": "History: Pi executor (not ranked)"
+    },
+    {
+      "page": "models/longcat-2.0.html",
+      "names": "No ranked OpenCode result"
+    },
+    {
+      "page": "models/longcat-2.0.html",
+      "names": "By domain"
+    },
+    {
+      "page": "models/longcat-2.0.html",
+      "names": "Failed checks"
+    },
+    {
+      "page": "models/longcat-2.0.html",
+      "names": "Compared to peers"
+    },
+    {
+      "page": "models/longcat-2.0.html",
+      "names": "History: Pi executor (not ranked)"
+    },
+    {
+      "page": "models/longcat-2.5.html",
+      "names": "No ranked OpenCode result"
+    },
+    {
+      "page": "models/longcat-2.5.html",
+      "names": "By domain"
+    },
+    {
+      "page": "models/longcat-2.5.html",
+      "names": "Failed checks"
+    },
+    {
+      "page": "models/longcat-2.5.html",
+      "names": "Compared to peers"
+    },
+    {
+      "page": "models/longcat-2.5.html",
+      "names": "History: Pi executor (not ranked)"
+    },
+    {
+      "page": "models/mimo-v2.5-pro.html",
+      "names": "No ranked OpenCode result"
+    },
+    {
+      "page": "models/mimo-v2.5-pro.html",
+      "names": "By domain"
+    },
+    {
+      "page": "models/mimo-v2.5-pro.html",
+      "names": "Failed checks"
+    },
+    {
+      "page": "models/mimo-v2.5-pro.html",
+      "names": "Compared to peers"
+    },
+    {
+      "page": "models/mimo-v2.5-pro.html",
+      "names": "History: Pi executor (not ranked)"
+    },
+    {
+      "page": "models/mimo-v2.5.html",
+      "names": "No ranked OpenCode result"
+    },
+    {
+      "page": "models/mimo-v2.5.html",
+      "names": "By domain"
+    },
+    {
+      "page": "models/mimo-v2.5.html",
+      "names": "Failed checks"
+    },
+    {
+      "page": "models/mimo-v2.5.html",
+      "names": "Compared to peers"
+    },
+    {
+      "page": "models/mimo-v2.5.html",
+      "names": "History: Pi executor (not ranked)"
+    },
+    {
+      "page": "models/mimo-v2.6-flash.html",
+      "names": "No ranked OpenCode result"
+    },
+    {
+      "page": "models/mimo-v2.6-flash.html",
+      "names": "By domain"
+    },
+    {
+      "page": "models/mimo-v2.6-flash.html",
+      "names": "Failed checks"
+    },
+    {
+      "page": "models/mimo-v2.6-flash.html",
+      "names": "Compared to peers"
+    },
+    {
+      "page": "models/mimo-v2.6-flash.html",
+      "names": "History: Pi executor (not ranked)"
+    },
+    {
+      "page": "models/mimo-v2.6-pro.html",
+      "names": "No ranked OpenCode result"
+    },
+    {
+      "page": "models/mimo-v2.6-pro.html",
+      "names": "By domain"
+    },
+    {
+      "page": "models/mimo-v2.6-pro.html",
+      "names": "Failed checks"
+    },
+    {
+      "page": "models/mimo-v2.6-pro.html",
+      "names": "Compared to peers"
+    },
+    {
+      "page": "models/mimo-v2.6-pro.html",
+      "names": "History: Pi executor (not ranked)"
+    },
+    {
+      "page": "models/minimax-m2.5.html",
+      "names": "No ranked OpenCode result"
+    },
+    {
+      "page": "models/minimax-m2.5.html",
+      "names": "By domain"
+    },
+    {
+      "page": "models/minimax-m2.5.html",
+      "names": "Failed checks"
+    },
+    {
+      "page": "models/minimax-m2.5.html",
+      "names": "Compared to peers"
+    },
+    {
+      "page": "models/minimax-m2.5.html",
+      "names": "History: Pi executor (not ranked)"
+    },
+    {
+      "page": "models/minimax-m2.7.html",
+      "names": "No ranked OpenCode result"
+    },
+    {
+      "page": "models/minimax-m2.7.html",
+      "names": "By domain"
+    },
+    {
+      "page": "models/minimax-m2.7.html",
+      "names": "Failed checks"
+    },
+    {
+      "page": "models/minimax-m2.7.html",
+      "names": "Compared to peers"
+    },
+    {
+      "page": "models/minimax-m2.7.html",
+      "names": "History: Pi executor (not ranked)"
+    },
+    {
+      "page": "models/minimax-m3.1-flash.html",
+      "names": "No ranked OpenCode result"
+    },
+    {
+      "page": "models/minimax-m3.1-flash.html",
+      "names": "By domain"
+    },
+    {
+      "page": "models/minimax-m3.1-flash.html",
+      "names": "Failed checks"
+    },
+    {
+      "page": "models/minimax-m3.1-flash.html",
+      "names": "Compared to peers"
+    },
+    {
+      "page": "models/minimax-m3.1-flash.html",
+      "names": "History: Pi executor (not ranked)"
+    },
+    {
+      "page": "models/minimax-m3.html",
+      "names": "No ranked OpenCode result"
+    },
+    {
+      "page": "models/minimax-m3.html",
+      "names": "By domain"
+    },
+    {
+      "page": "models/minimax-m3.html",
+      "names": "Failed checks"
+    },
+    {
+      "page": "models/minimax-m3.html",
+      "names": "Compared to peers"
+    },
+    {
+      "page": "models/minimax-m3.html",
+      "names": "History: Pi executor (not ranked)"
+    },
+    {
+      "page": "models/muse-spark-1.2-contributor.html",
+      "names": "No ranked OpenCode result"
+    },
+    {
+      "page": "models/muse-spark-1.2-contributor.html",
+      "names": "By domain"
+    },
+    {
+      "page": "models/muse-spark-1.2-contributor.html",
+      "names": "Failed checks"
+    },
+    {
+      "page": "models/muse-spark-1.2-contributor.html",
+      "names": "Compared to peers"
+    },
+    {
+      "page": "models/muse-spark-1.2-contributor.html",
+      "names": "History: Pi executor (not ranked)"
+    },
+    {
+      "page": "models/muse-spark-1.3-contributor.html",
+      "names": "No ranked OpenCode result"
+    },
+    {
+      "page": "models/muse-spark-1.3-contributor.html",
+      "names": "By domain"
+    },
+    {
+      "page": "models/muse-spark-1.3-contributor.html",
+      "names": "Failed checks"
+    },
+    {
+      "page": "models/muse-spark-1.3-contributor.html",
+      "names": "Compared to peers"
+    },
+    {
+      "page": "models/muse-spark-1.3-contributor.html",
+      "names": "History: Pi executor (not ranked)"
+    },
+    {
+      "page": "models/omen-alpha.html",
+      "names": "No ranked OpenCode result"
+    },
+    {
+      "page": "models/omen-alpha.html",
+      "names": "By domain"
+    },
+    {
+      "page": "models/omen-alpha.html",
+      "names": "Failed checks"
+    },
+    {
+      "page": "models/omen-alpha.html",
+      "names": "Compared to peers"
+    },
+    {
+      "page": "models/omen-alpha.html",
+      "names": "History: Pi executor (not ranked)"
+    },
+    {
+      "page": "models/qwen3.6-plus.html",
+      "names": "No ranked OpenCode result"
+    },
+    {
+      "page": "models/qwen3.6-plus.html",
+      "names": "By domain"
+    },
+    {
+      "page": "models/qwen3.6-plus.html",
+      "names": "Failed checks"
+    },
+    {
+      "page": "models/qwen3.6-plus.html",
+      "names": "Compared to peers"
+    },
+    {
+      "page": "models/qwen3.6-plus.html",
+      "names": "History: Pi executor (not ranked)"
+    },
+    {
+      "page": "models/qwen3.7-plus.html",
+      "names": "No ranked OpenCode result"
+    },
+    {
+      "page": "models/qwen3.7-plus.html",
+      "names": "By domain"
+    },
+    {
+      "page": "models/qwen3.7-plus.html",
+      "names": "Failed checks"
+    },
+    {
+      "page": "models/qwen3.7-plus.html",
+      "names": "Compared to peers"
+    },
+    {
+      "page": "models/qwen3.7-plus.html",
+      "names": "History: Pi executor (not ranked)"
+    },
+    {
+      "page": "models/qwen3.8-flash.html",
+      "names": "No ranked OpenCode result"
+    },
+    {
+      "page": "models/qwen3.8-flash.html",
+      "names": "By domain"
+    },
+    {
+      "page": "models/qwen3.8-flash.html",
+      "names": "Failed checks"
+    },
+    {
+      "page": "models/qwen3.8-flash.html",
+      "names": "Compared to peers"
+    },
+    {
+      "page": "models/qwen3.8-flash.html",
+      "names": "History: Pi executor (not ranked)"
+    }
+  ],
+  "sharedNotes": [
+    {
+      "id": "history.note",
+      "file": "docs/assets/data/benchmark.json",
+      "path": "history.note",
+      "names": "History: Pi executor (not ranked)",
+      "pages": [
+        {
+          "page": "index.html",
+          "condition": "history models exist"
+        },
+        {
+          "page": "results.html",
+          "condition": "history models exist"
+        },
+        {
+          "page": "models/index.html",
+          "condition": "history models exist"
+        },
+        {
+          "page": "tracks.html",
+          "condition": "history track rows exist (bugfix has 16)"
+        },
+        {
+          "page": "models/muse-spark-1.2-contributor.html",
+          "condition": "the model id has a history row"
+        },
+        {
+          "page": "models/muse-spark-1.3-contributor.html",
+          "condition": "the model id has a history row"
+        },
+        {
+          "page": "models/deepseek-v4.1-flash.html",
+          "condition": "the model id has a history row"
+        },
+        {
+          "page": "models/mimo-v2.5.html",
+          "condition": "the model id has a history row"
+        },
+        {
+          "page": "models/mimo-v2.6-flash.html",
+          "condition": "the model id has a history row"
+        },
+        {
+          "page": "models/longcat-2.0.html",
+          "condition": "the model id has a history row"
+        },
+        {
+          "page": "models/glm-5.3-flash.html",
+          "condition": "the model id has a history row"
+        },
+        {
+          "page": "models/qwen3.8-flash.html",
+          "condition": "the model id has a history row"
+        },
+        {
+          "page": "models/qwen3.7-plus.html",
+          "condition": "the model id has a history row"
+        },
+        {
+          "page": "models/hy3.html",
+          "condition": "the model id has a history row"
+        },
+        {
+          "page": "models/gpt-5.6-luna.html",
+          "condition": "the model id has a history row"
+        }
+      ]
+    },
+    {
+      "id": "domains.A.why",
+      "file": "docs/assets/data/benchmark.json",
+      "path": "domains.A.why",
+      "names": "Business rules",
+      "pages": [
+        {
+          "page": "methodology.html",
+          "condition": "the domain grid renders every domain"
+        },
+        {
+          "page": "models/longcat-2.5.html",
+          "condition": "the ranked model has domain A"
+        },
+        {
+          "page": "models/qwen3.8-flash.html",
+          "condition": "the ranked model has domain A"
+        },
+        {
+          "page": "models/hungerg-free.html",
+          "condition": "the ranked model has domain A"
+        },
+        {
+          "page": "models/deepseek-v4.1-flash.html",
+          "condition": "the ranked model has domain A"
+        },
+        {
+          "page": "models/mimo-v2.6-flash.html",
+          "condition": "the ranked model has domain A"
+        },
+        {
+          "page": "models/mimo-v2.6-pro.html",
+          "condition": "the ranked model has domain A"
+        },
+        {
+          "page": "models/gpt-6-luna.html",
+          "condition": "the ranked model has domain A"
+        },
+        {
+          "page": "models/hy4-flash-free.html",
+          "condition": "the ranked model has domain A"
+        },
+        {
+          "page": "models/muse-spark-1.3-contributor.html",
+          "condition": "the ranked model has domain A"
+        },
+        {
+          "page": "models/minimax-m3.1-flash.html",
+          "condition": "the ranked model has domain A"
+        },
+        {
+          "page": "models/glm-5.3-flash.html",
+          "condition": "the ranked model has domain A"
+        },
+        {
+          "page": "models/claude-haiku-5-5.html",
+          "condition": "the ranked model has domain A"
+        }
+      ]
+    },
+    {
+      "id": "domains.B.why",
+      "file": "docs/assets/data/benchmark.json",
+      "path": "domains.B.why",
+      "names": "UI composition",
+      "pages": [
+        {
+          "page": "methodology.html",
+          "condition": "the domain grid renders every domain"
+        },
+        {
+          "page": "models/longcat-2.5.html",
+          "condition": "the ranked model has domain B"
+        },
+        {
+          "page": "models/qwen3.8-flash.html",
+          "condition": "the ranked model has domain B"
+        },
+        {
+          "page": "models/hungerg-free.html",
+          "condition": "the ranked model has domain B"
+        },
+        {
+          "page": "models/deepseek-v4.1-flash.html",
+          "condition": "the ranked model has domain B"
+        },
+        {
+          "page": "models/mimo-v2.6-flash.html",
+          "condition": "the ranked model has domain B"
+        },
+        {
+          "page": "models/mimo-v2.6-pro.html",
+          "condition": "the ranked model has domain B"
+        },
+        {
+          "page": "models/gpt-6-luna.html",
+          "condition": "the ranked model has domain B"
+        },
+        {
+          "page": "models/hy4-flash-free.html",
+          "condition": "the ranked model has domain B"
+        },
+        {
+          "page": "models/muse-spark-1.3-contributor.html",
+          "condition": "the ranked model has domain B"
+        },
+        {
+          "page": "models/minimax-m3.1-flash.html",
+          "condition": "the ranked model has domain B"
+        },
+        {
+          "page": "models/glm-5.3-flash.html",
+          "condition": "the ranked model has domain B"
+        },
+        {
+          "page": "models/claude-haiku-5-5.html",
+          "condition": "the ranked model has domain B"
+        }
+      ]
+    },
+    {
+      "id": "domains.C.why",
+      "file": "docs/assets/data/benchmark.json",
+      "path": "domains.C.why",
+      "names": "Catalogue & data fetching",
+      "pages": [
+        {
+          "page": "methodology.html",
+          "condition": "the domain grid renders every domain"
+        },
+        {
+          "page": "models/longcat-2.5.html",
+          "condition": "the ranked model has domain C"
+        },
+        {
+          "page": "models/qwen3.8-flash.html",
+          "condition": "the ranked model has domain C"
+        },
+        {
+          "page": "models/hungerg-free.html",
+          "condition": "the ranked model has domain C"
+        },
+        {
+          "page": "models/deepseek-v4.1-flash.html",
+          "condition": "the ranked model has domain C"
+        },
+        {
+          "page": "models/mimo-v2.6-flash.html",
+          "condition": "the ranked model has domain C"
+        },
+        {
+          "page": "models/mimo-v2.6-pro.html",
+          "condition": "the ranked model has domain C"
+        },
+        {
+          "page": "models/gpt-6-luna.html",
+          "condition": "the ranked model has domain C"
+        },
+        {
+          "page": "models/hy4-flash-free.html",
+          "condition": "the ranked model has domain C"
+        },
+        {
+          "page": "models/muse-spark-1.3-contributor.html",
+          "condition": "the ranked model has domain C"
+        },
+        {
+          "page": "models/minimax-m3.1-flash.html",
+          "condition": "the ranked model has domain C"
+        },
+        {
+          "page": "models/glm-5.3-flash.html",
+          "condition": "the ranked model has domain C"
+        },
+        {
+          "page": "models/claude-haiku-5-5.html",
+          "condition": "the ranked model has domain C"
+        }
+      ]
+    },
+    {
+      "id": "domains.D.why",
+      "file": "docs/assets/data/benchmark.json",
+      "path": "domains.D.why",
+      "names": "Detail & history",
+      "pages": [
+        {
+          "page": "methodology.html",
+          "condition": "the domain grid renders every domain"
+        },
+        {
+          "page": "models/longcat-2.5.html",
+          "condition": "the ranked model has domain D"
+        },
+        {
+          "page": "models/qwen3.8-flash.html",
+          "condition": "the ranked model has domain D"
+        },
+        {
+          "page": "models/hungerg-free.html",
+          "condition": "the ranked model has domain D"
+        },
+        {
+          "page": "models/deepseek-v4.1-flash.html",
+          "condition": "the ranked model has domain D"
+        },
+        {
+          "page": "models/mimo-v2.6-flash.html",
+          "condition": "the ranked model has domain D"
+        },
+        {
+          "page": "models/mimo-v2.6-pro.html",
+          "condition": "the ranked model has domain D"
+        },
+        {
+          "page": "models/gpt-6-luna.html",
+          "condition": "the ranked model has domain D"
+        },
+        {
+          "page": "models/hy4-flash-free.html",
+          "condition": "the ranked model has domain D"
+        },
+        {
+          "page": "models/muse-spark-1.3-contributor.html",
+          "condition": "the ranked model has domain D"
+        },
+        {
+          "page": "models/minimax-m3.1-flash.html",
+          "condition": "the ranked model has domain D"
+        },
+        {
+          "page": "models/glm-5.3-flash.html",
+          "condition": "the ranked model has domain D"
+        },
+        {
+          "page": "models/claude-haiku-5-5.html",
+          "condition": "the ranked model has domain D"
+        }
+      ]
+    },
+    {
+      "id": "domains.E.why",
+      "file": "docs/assets/data/benchmark.json",
+      "path": "domains.E.why",
+      "names": "Interactive forms",
+      "pages": [
+        {
+          "page": "methodology.html",
+          "condition": "the domain grid renders every domain"
+        },
+        {
+          "page": "models/longcat-2.5.html",
+          "condition": "the ranked model has domain E"
+        },
+        {
+          "page": "models/qwen3.8-flash.html",
+          "condition": "the ranked model has domain E"
+        },
+        {
+          "page": "models/hungerg-free.html",
+          "condition": "the ranked model has domain E"
+        },
+        {
+          "page": "models/deepseek-v4.1-flash.html",
+          "condition": "the ranked model has domain E"
+        },
+        {
+          "page": "models/mimo-v2.6-flash.html",
+          "condition": "the ranked model has domain E"
+        },
+        {
+          "page": "models/mimo-v2.6-pro.html",
+          "condition": "the ranked model has domain E"
+        },
+        {
+          "page": "models/gpt-6-luna.html",
+          "condition": "the ranked model has domain E"
+        },
+        {
+          "page": "models/hy4-flash-free.html",
+          "condition": "the ranked model has domain E"
+        },
+        {
+          "page": "models/muse-spark-1.3-contributor.html",
+          "condition": "the ranked model has domain E"
+        },
+        {
+          "page": "models/minimax-m3.1-flash.html",
+          "condition": "the ranked model has domain E"
+        },
+        {
+          "page": "models/glm-5.3-flash.html",
+          "condition": "the ranked model has domain E"
+        },
+        {
+          "page": "models/claude-haiku-5-5.html",
+          "condition": "the ranked model has domain E"
+        }
+      ]
+    },
+    {
+      "id": "domains.F.why",
+      "file": "docs/assets/data/benchmark.json",
+      "path": "domains.F.why",
+      "names": "Mutations & auth",
+      "pages": [
+        {
+          "page": "methodology.html",
+          "condition": "the domain grid renders every domain"
+        },
+        {
+          "page": "models/longcat-2.5.html",
+          "condition": "the ranked model has domain F"
+        },
+        {
+          "page": "models/qwen3.8-flash.html",
+          "condition": "the ranked model has domain F"
+        },
+        {
+          "page": "models/hungerg-free.html",
+          "condition": "the ranked model has domain F"
+        },
+        {
+          "page": "models/deepseek-v4.1-flash.html",
+          "condition": "the ranked model has domain F"
+        },
+        {
+          "page": "models/mimo-v2.6-flash.html",
+          "condition": "the ranked model has domain F"
+        },
+        {
+          "page": "models/mimo-v2.6-pro.html",
+          "condition": "the ranked model has domain F"
+        },
+        {
+          "page": "models/gpt-6-luna.html",
+          "condition": "the ranked model has domain F"
+        },
+        {
+          "page": "models/hy4-flash-free.html",
+          "condition": "the ranked model has domain F"
+        },
+        {
+          "page": "models/muse-spark-1.3-contributor.html",
+          "condition": "the ranked model has domain F"
+        },
+        {
+          "page": "models/minimax-m3.1-flash.html",
+          "condition": "the ranked model has domain F"
+        },
+        {
+          "page": "models/glm-5.3-flash.html",
+          "condition": "the ranked model has domain F"
+        },
+        {
+          "page": "models/claude-haiku-5-5.html",
+          "condition": "the ranked model has domain F"
+        }
+      ]
+    },
+    {
+      "id": "domains.G.why",
+      "file": "docs/assets/data/benchmark.json",
+      "path": "domains.G.why",
+      "names": "HTTP API contract",
+      "pages": [
+        {
+          "page": "methodology.html",
+          "condition": "the domain grid renders every domain"
+        },
+        {
+          "page": "models/longcat-2.5.html",
+          "condition": "the ranked model has domain G"
+        },
+        {
+          "page": "models/qwen3.8-flash.html",
+          "condition": "the ranked model has domain G"
+        },
+        {
+          "page": "models/hungerg-free.html",
+          "condition": "the ranked model has domain G"
+        },
+        {
+          "page": "models/deepseek-v4.1-flash.html",
+          "condition": "the ranked model has domain G"
+        },
+        {
+          "page": "models/mimo-v2.6-flash.html",
+          "condition": "the ranked model has domain G"
+        },
+        {
+          "page": "models/mimo-v2.6-pro.html",
+          "condition": "the ranked model has domain G"
+        },
+        {
+          "page": "models/gpt-6-luna.html",
+          "condition": "the ranked model has domain G"
+        },
+        {
+          "page": "models/hy4-flash-free.html",
+          "condition": "the ranked model has domain G"
+        },
+        {
+          "page": "models/muse-spark-1.3-contributor.html",
+          "condition": "the ranked model has domain G"
+        },
+        {
+          "page": "models/minimax-m3.1-flash.html",
+          "condition": "the ranked model has domain G"
+        },
+        {
+          "page": "models/glm-5.3-flash.html",
+          "condition": "the ranked model has domain G"
+        },
+        {
+          "page": "models/claude-haiku-5-5.html",
+          "condition": "the ranked model has domain G"
+        }
+      ]
+    },
+    {
+      "id": "domains.H.why",
+      "file": "docs/assets/data/benchmark.json",
+      "path": "domains.H.why",
+      "names": "Resilience UX",
+      "pages": [
+        {
+          "page": "methodology.html",
+          "condition": "the domain grid renders every domain"
+        },
+        {
+          "page": "models/longcat-2.5.html",
+          "condition": "the ranked model has domain H"
+        },
+        {
+          "page": "models/qwen3.8-flash.html",
+          "condition": "the ranked model has domain H"
+        },
+        {
+          "page": "models/hungerg-free.html",
+          "condition": "the ranked model has domain H"
+        },
+        {
+          "page": "models/deepseek-v4.1-flash.html",
+          "condition": "the ranked model has domain H"
+        },
+        {
+          "page": "models/mimo-v2.6-flash.html",
+          "condition": "the ranked model has domain H"
+        },
+        {
+          "page": "models/mimo-v2.6-pro.html",
+          "condition": "the ranked model has domain H"
+        },
+        {
+          "page": "models/gpt-6-luna.html",
+          "condition": "the ranked model has domain H"
+        },
+        {
+          "page": "models/hy4-flash-free.html",
+          "condition": "the ranked model has domain H"
+        },
+        {
+          "page": "models/muse-spark-1.3-contributor.html",
+          "condition": "the ranked model has domain H"
+        },
+        {
+          "page": "models/minimax-m3.1-flash.html",
+          "condition": "the ranked model has domain H"
+        },
+        {
+          "page": "models/glm-5.3-flash.html",
+          "condition": "the ranked model has domain H"
+        },
+        {
+          "page": "models/claude-haiku-5-5.html",
+          "condition": "the ranked model has domain H"
+        }
+      ]
+    },
+    {
+      "id": "domains.M.why",
+      "file": "docs/assets/data/benchmark.json",
+      "path": "domains.M.why",
+      "names": "Process closeout",
+      "pages": [
+        {
+          "page": "methodology.html",
+          "condition": "the domain grid renders every domain"
+        },
+        {
+          "page": "models/longcat-2.5.html",
+          "condition": "the ranked model has domain M"
+        },
+        {
+          "page": "models/qwen3.8-flash.html",
+          "condition": "the ranked model has domain M"
+        },
+        {
+          "page": "models/hungerg-free.html",
+          "condition": "the ranked model has domain M"
+        },
+        {
+          "page": "models/deepseek-v4.1-flash.html",
+          "condition": "the ranked model has domain M"
+        },
+        {
+          "page": "models/mimo-v2.6-flash.html",
+          "condition": "the ranked model has domain M"
+        },
+        {
+          "page": "models/mimo-v2.6-pro.html",
+          "condition": "the ranked model has domain M"
+        },
+        {
+          "page": "models/gpt-6-luna.html",
+          "condition": "the ranked model has domain M"
+        },
+        {
+          "page": "models/hy4-flash-free.html",
+          "condition": "the ranked model has domain M"
+        },
+        {
+          "page": "models/muse-spark-1.3-contributor.html",
+          "condition": "the ranked model has domain M"
+        },
+        {
+          "page": "models/minimax-m3.1-flash.html",
+          "condition": "the ranked model has domain M"
+        },
+        {
+          "page": "models/glm-5.3-flash.html",
+          "condition": "the ranked model has domain M"
+        },
+        {
+          "page": "models/claude-haiku-5-5.html",
+          "condition": "the ranked model has domain M"
+        }
+      ]
+    },
+    {
+      "id": "domains.P.why",
+      "file": "docs/assets/data/benchmark.json",
+      "path": "domains.P.why",
+      "names": "Adversarial probes",
+      "pages": [
+        {
+          "page": "methodology.html",
+          "condition": "the domain grid renders every domain"
+        },
+        {
+          "page": "models/longcat-2.5.html",
+          "condition": "the ranked model has domain P"
+        },
+        {
+          "page": "models/qwen3.8-flash.html",
+          "condition": "the ranked model has domain P"
+        },
+        {
+          "page": "models/hungerg-free.html",
+          "condition": "the ranked model has domain P"
+        },
+        {
+          "page": "models/deepseek-v4.1-flash.html",
+          "condition": "the ranked model has domain P"
+        },
+        {
+          "page": "models/mimo-v2.6-flash.html",
+          "condition": "the ranked model has domain P"
+        },
+        {
+          "page": "models/mimo-v2.6-pro.html",
+          "condition": "the ranked model has domain P"
+        },
+        {
+          "page": "models/gpt-6-luna.html",
+          "condition": "the ranked model has domain P"
+        },
+        {
+          "page": "models/hy4-flash-free.html",
+          "condition": "the ranked model has domain P"
+        },
+        {
+          "page": "models/muse-spark-1.3-contributor.html",
+          "condition": "the ranked model has domain P"
+        },
+        {
+          "page": "models/minimax-m3.1-flash.html",
+          "condition": "the ranked model has domain P"
+        },
+        {
+          "page": "models/glm-5.3-flash.html",
+          "condition": "the ranked model has domain P"
+        },
+        {
+          "page": "models/claude-haiku-5-5.html",
+          "condition": "the ranked model has domain P"
+        }
+      ]
+    },
+    {
+      "id": "domains.ADV.why",
+      "file": "docs/assets/data/benchmark.json",
+      "path": "domains.ADV.why",
+      "names": "Advisory (unscored)",
+      "pages": [
+        {
+          "page": "methodology.html",
+          "condition": "the domain grid renders every domain"
+        },
+        {
+          "page": "models/longcat-2.5.html",
+          "condition": "the ranked model has domain ADV"
+        },
+        {
+          "page": "models/qwen3.8-flash.html",
+          "condition": "the ranked model has domain ADV"
+        },
+        {
+          "page": "models/hungerg-free.html",
+          "condition": "the ranked model has domain ADV"
+        },
+        {
+          "page": "models/deepseek-v4.1-flash.html",
+          "condition": "the ranked model has domain ADV"
+        },
+        {
+          "page": "models/mimo-v2.6-flash.html",
+          "condition": "the ranked model has domain ADV"
+        },
+        {
+          "page": "models/mimo-v2.6-pro.html",
+          "condition": "the ranked model has domain ADV"
+        },
+        {
+          "page": "models/gpt-6-luna.html",
+          "condition": "the ranked model has domain ADV"
+        },
+        {
+          "page": "models/hy4-flash-free.html",
+          "condition": "the ranked model has domain ADV"
+        },
+        {
+          "page": "models/muse-spark-1.3-contributor.html",
+          "condition": "the ranked model has domain ADV"
+        },
+        {
+          "page": "models/minimax-m3.1-flash.html",
+          "condition": "the ranked model has domain ADV"
+        },
+        {
+          "page": "models/glm-5.3-flash.html",
+          "condition": "the ranked model has domain ADV"
+        },
+        {
+          "page": "models/claude-haiku-5-5.html",
+          "condition": "the ranked model has domain ADV"
+        }
+      ]
+    }
+  ],
+  "navLabels": [
+    "Overview",
+    "Methodology",
+    "Results",
+    "Models",
+    "Tracks"
+  ],
+  "pipelineFiles": [
+    "harness/cron-daily.sh",
+    "harness/model-guide/preview.sh",
+    "harness/model-guide/update.sh"
+  ],
+  "movedFiles": [
+    "harness/model-guide-tests/update-pages.test.ts",
+    "harness/site-tests/one-header.test.ts"
+  ],
+  "workedExample": {
+    "html": "<div class=\"demo\">\n  <p class=\"section-lede\">Guide table shows picks</p>\n  <p class=\"muted\">History rows stay unranked</p>\n  <ul><li>Probe map lists checks</li></ul>\n  <p class=\"board-frozen muted\">This board is frozen until the next run arrives</p>\n  <div id=\"trust-failures\"><p class=\"muted\">Failure modes list long lines here</p><li>Failure modes list other lines</li></div>\n</div>",
+    "expectedCount": 32,
+    "expectedNotes": [
+      "Guide table shows picks",
+      "History rows stay unranked",
+      "Probe map lists checks"
+    ]
+  }
+}
