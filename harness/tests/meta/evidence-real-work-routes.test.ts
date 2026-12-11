@@ -761,8 +761,8 @@ describe("FR-4 and FR-5: the exporter reads the real-work route tables", () => {
     });
   });
 
-  it("FR-4: a source without a rate is not counted and names the null rate", async () => {
-    await check("FR-4 the null rate reason", () => {
+  it("FR-4 (amended 2026-12-11): a source without a rate is counted on its task counts", async () => {
+    await check("FR-4 the null rate is counted", () => {
       const routes = [
         producerRoute({
           route: "openai/gpt-6-luna#high",
@@ -786,8 +786,9 @@ describe("FR-4 and FR-5: the exporter reads the real-work route tables", () => {
       ];
       const doc = runExporter(makeScratch(realDoc(routes, [])));
       const row = oneBuildRow(doc, "openai/gpt-6-luna#high");
-      expect(row.counted, "a source without a rate is not counted").toBe(false);
-      expect(rowReason(row), "the reason of the source without a rate").toBe("null rate");
+      expect(row.counted, "a source without a rate is counted on its task counts").toBe(true);
+      expect(rowReason(row), "the reason of the source without a rate").not.toBe("null rate");
+      expect(row.first_round_accepted, "the first-round count of a source without a rate").toBeNull();
     });
   });
 
