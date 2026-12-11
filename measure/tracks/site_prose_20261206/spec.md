@@ -33,8 +33,32 @@ Published pages and assets:
 - `docs/results.html`
 - `docs/tracks.html`
 - `docs/models/index.html`
-- `docs/models/<id>.html`
 - `docs/assets/js/site.js`
+
+Model pages (the output of `harness/generate-model-pages.py`):
+
+- `docs/models/claude-haiku-5-5.html`
+- `docs/models/deepseek-v4.1-flash.html`
+- `docs/models/glm-5.3-flash.html`
+- `docs/models/gpt-5.6-luna.html`
+- `docs/models/gpt-6-luna.html`
+- `docs/models/hungerg-free.html`
+- `docs/models/hy3.html`
+- `docs/models/hy4-flash-free.html`
+- `docs/models/longcat-2.0.html`
+- `docs/models/longcat-2.5.html`
+- `docs/models/mimo-v2.5.html`
+- `docs/models/mimo-v2.6-flash.html`
+- `docs/models/mimo-v2.6-pro.html`
+- `docs/models/minimax-m3.1-flash.html`
+- `docs/models/muse-spark-1.2-contributor.html`
+- `docs/models/muse-spark-1.3-contributor.html`
+- `docs/models/qwen3.7-plus.html`
+- `docs/models/qwen3.8-flash.html`
+
+The generator writes one page for each model id of
+`docs/assets/data/benchmark.json` and each history-only id. The 18 pages above
+are that output.
 
 Generated data files (the output of `harness/export-site-data.py`):
 
@@ -92,7 +116,10 @@ persists.
   `docs/assets/data/benchmark.json` and `docs/assets/data/tracks.json`;
   baseline 5756 at the base commit, pre-Green measurement 541, budget
   `floor(5756 / 10)` = 575. The live current value lives only in the fixture
-  `currentCount`.
+  `currentCount`. The counter is the existing raw HTML tokenizer of the test.
+  An entity token counts as one token, as the base measurement does. An HTML
+  parser decodes the entities, gives a lower base of 5730 and the same 541 at
+  HEAD.
 - **Base commit:** `db3e6ac61ba2b32f7475647957a274ffd684797f`.
 - **Bullet note:** a bullet of 4 to 10 words in the note markup that names one
   element that the same page shows. The element is a legend, a table, a graph,
@@ -178,6 +205,15 @@ persists.
 - The hero ledes of `docs/real-work.html` and `docs/review.html` use this
   exception. FR-10 and FR-11 delete both pages, so the exception has no
   target after Phase 2.
+- A model page takes its hero lede and its notes from the template in
+  `harness/generate-model-pages.py`. The template holds two fixed prose strings
+  for a history-only model page: the summary line "No OpenCode run yet;
+  history table below" and the note "No ranked table rows exist yet". The page
+  renders both, and neither names an element that the page shows, as F21
+  found.
+  Green changes those strings in the template and regenerates the 18 model
+  pages of the Governed files. A hand edit of a model page does not persist,
+  because the generator rewrites it.
 
 ### FR-3 — Non-prose elements stay
 
@@ -212,6 +248,8 @@ persists.
 - The export writes `docs/assets/data/benchmark.json` and
   `docs/assets/data/tracks.json`. The prose values live in the export source.
 - `harness/generate-model-pages.py` holds the model page template.
+- `harness/generate-model-pages.py` writes the 18 model pages of the Governed
+  files. The template holds their hero lede and note prose.
 - `harness/model-guide/pages/guide-section.html` holds the overview guide
   section.
 - Change the generator source first. Then run the generator.
@@ -250,6 +288,9 @@ persists.
 - Each generator change and its regenerated pages go into one commit.
 - The two regenerated data files `docs/assets/data/benchmark.json` and
   `docs/assets/data/tracks.json` go into that same commit.
+- The template `harness/generate-model-pages.py` and the 18 model pages it
+  writes go into one commit. The pages under `docs/models/` match the output of
+  the template at the same commit.
 - The pages under `docs/` match the output of the generator at the same
   commit.
 - The daily job regenerates both data files from the same generator.
@@ -265,6 +306,10 @@ persists.
   `docs/assets/data/tracks.json`; baseline 5756 at the base commit, pre-Green
   measurement 541, budget `floor(5756 / 10)` = 575. The live current value
   lives only in the fixture `currentCount`.
+- The counter is the existing raw HTML tokenizer of the test. An entity token
+  counts as one token, as the base measurement does. An HTML parser decodes the
+  entities, gives a lower base of 5730 and the same 541 at HEAD. These figures
+  do not change: baseline 5756, pre-Green 541, budget 575.
 - The rule text of the fixture states this rule. The test and the
   implementation read that one text.
 - The fixture holds the list of the data paths that render as text. The list
@@ -455,7 +500,10 @@ nonblocking. Its findings changed FR-2, FR-9, AC-2, the Definitions, A1 to A3
 and this plan. Round 3 failed on the same day at `1d35a08`, with F20 to F22
 blocking and F12, F13, F23 and F24 major and F25 a nit. Its findings changed
 the Governed files, FR-1, FR-2, FR-4, FR-5, FR-8, FR-9, AC-1, AC-2, AC-11, the
-Definitions, A4 and the plan. Plan task 3b.1 records every round.
+Definitions, A4 and the plan. Round 4 failed on the same day at `a5976d0`, with
+F21 and F22 blocking and F26 and F27 nits. Its findings changed the Governed
+files, FR-2, FR-5, FR-8, FR-9, the Definitions, A4, the plan and the test
+strategy. Plan task 3b.1 records every round.
 
 ### A1 — FR-2 names the elements a page shows
 
@@ -512,7 +560,7 @@ Definitions, A4 and the plan. Plan task 3b.1 records every round.
 - The lines stay deleted until Daniel decides. Plan task 3c.8 holds both
   decisions.
 
-### A4 — Round 3: generated data, the count rule and the gate scopes
+### A4 — Rounds 3 and 4: generated data, the count rule, the gate scopes and the model pages
 
 - Change: the Governed files hold `docs/assets/data/benchmark.json` and
   `docs/assets/data/tracks.json` as generated outputs of
@@ -540,7 +588,8 @@ Definitions, A4 and the plan. Plan task 3b.1 records every round.
 - Reason: F12 found the plan restored only the failure-mode block. FR-2 and A2
   require the board note markup too.
 - Change: Phase 3b holds 3b.1 to 3b.3 only. A new Phase 3c holds the review and
-  acceptance tasks 3c.1 to 3c.8. Each role gate counts only its own phase.
+  acceptance tasks 3c.1 to 3c.8. The Green gate counts Phase 3b. Round 4 gives
+  the four role gates of Phase 3c the closed Phase 3b heading.
 - Reason: F22 found the Green gate counted the seven later review tasks as
   incomplete work after 3b.3 closed.
 - Change: plan task 3b.2 is ordinary failing Red. Its cases fail at the Red HEAD
@@ -556,3 +605,24 @@ Definitions, A4 and the plan. Plan task 3b.1 records every round.
 - Change: FR-1, FR-9 and the plan mark 541 as the pre-Green measurement. The
   live value lives only in the fixture `currentCount`.
 - Reason: F25 found four places stated a current value that the fixture owns.
+- Round 4 change: the Governed files list the 18 model pages that
+  `harness/generate-model-pages.py` writes. FR-2, FR-5 and FR-8 name the
+  template and its output pages. The template holds the hero lede and the
+  history note of a history-only model page. Green changes that prose in the
+  template and regenerates the pages. FR-4 holds: the change touches the prose
+  strings and no script logic.
+- Reason: F21 found the plan excluded the template and its pages. The hy3 page
+  is history-only, and its lede and note come from the template, not from the
+  JSON.
+- Round 4 change: the Review A, Review B, Review C and phase acceptance role
+  gates run with `--phase "Phase 3b: Close the Review A findings"`, the closed
+  phase. The adversarial, UX browser and final acceptance gates follow their
+  own task text. The Phase 3c tasks record the audits as evidence.
+- Reason: F22 found the checker rejects any incomplete task in the selected
+  phase, including the audit's own task. Phase 3c holds open tasks at each
+  audit point, and Phase 3b is closed.
+- Round 4 change: the counted-text set and FR-9 name the existing raw HTML
+  tokenizer of the counter. The figures stay baseline 5756, pre-Green 541 and
+  budget 575. An HTML parser gives a lower base and the same 541 at HEAD.
+- Reason: F27 found the rule did not name the tokenizer. Entity tokens count as
+  the base measurement does.

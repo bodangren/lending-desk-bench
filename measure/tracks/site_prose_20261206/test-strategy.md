@@ -13,7 +13,7 @@ the published prose. The gates therefore name only the files this track owns.
 
 ### 1.1 Scope of the strategy
 
-The strategy covers four phases:
+The strategy covers five phases:
 
 - Phase 1 writes the Red tests (plan tasks 1.1 to 1.7).
 - Phase 2 trims the prose and deletes the removal set (plan tasks 2.1 to 2.11).
@@ -434,11 +434,17 @@ adversarial role runs `PROJECT_TESTS` of section 3.5 and it must exit 0.
 - `PROJECT_LINT`, `PROJECT_CHECKS` and `PROJECT_TESTS` all exit 0.
 - The history review JSON of plan task 3.1 exists under
   `measure/runs/site_prose_20261206/`.
-- The review JSON files of Phase 3c exist under
-  `measure/runs/site_prose_20261206/` by short head: the spec review of 3b.1,
-  Review A of 3c.1, Review B of 3c.2, Review C of 3c.3, the adversarial result
-  of 3c.4, the browser review of 3c.5, the phase acceptance of 3c.6 and the
-  final acceptance of 3c.7. The deletion gate of 3c.8 stays deferred.
+- The Review A, Review B, Review C and phase-acceptance role gates run with
+  `--phase "Phase 3b: Close the Review A findings"`, the closed phase. The
+  checker rejects any incomplete task in the selected phase, including the
+  audit's own task. The adversarial, UX browser and final acceptance gates
+  follow their own task text. The Phase 3c tasks record the audits as
+  evidence.
+- The review JSON files exist under `measure/runs/site_prose_20261206/` by
+  short head: the spec review of 3b.1 under Phase 3b, the Review A of 3c.1,
+  Review B of 3c.2, Review C of 3c.3, the adversarial result of 3c.4, the
+  browser review of 3c.5, the phase acceptance of 3c.6 and the final acceptance
+  of 3c.7. The deletion gate of 3c.8 stays deferred.
 - The plan holds no open task.
 - The registry row of `measure/tracks.md` names the closed track.
 
@@ -569,7 +575,9 @@ page title text and the prose values of `docs/assets/data/benchmark.json` and
 `docs/assets/data/tracks.json`; baseline 5756 at the base commit, pre-Green
 measurement 541, budget `floor(5756 / 10)` = 575. The live current value lives
 only in the fixture `currentCount`. A data path that no longer exists counts as
-absent.
+absent. The counter is the existing raw HTML tokenizer of the test. An entity
+token counts as one token, as the base measurement does. An HTML parser decodes
+the entities, gives a lower base of 5730 and the same 541 at HEAD.
 
 ### 8.3 The must-keep case list
 
@@ -738,7 +746,7 @@ public claim appears.
 
 ### 11.3 Review B (security)
 
-Review B applies to all four phases, at a narrow scope.
+Review B applies to all five phases, at a narrow scope.
 
 - Phase 1: the Red test runs no model, calls no network endpoint, and reads
   no file of the private folder. It writes nothing outside the temp folder.
@@ -750,7 +758,7 @@ Review B applies to all four phases, at a narrow scope.
 
 ### 11.4 Review C (UX and API)
 
-Review C applies to all four phases.
+Review C applies to all five phases.
 
 - Phase 1: the Red file names the nav labels, the nav targets and the page
   wiring. It reads the page files and the pipeline sources.

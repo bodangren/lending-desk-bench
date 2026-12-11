@@ -1,0 +1,35 @@
+Verdict: fail
+retry_recommendation: escalate_human
+Audited HEAD: a5976d0fcef5137bf1baccfe213e2c9920cda8ad
+Round: 4
+Reviewer: openai/gpt-6.2-sol#high (run 10267)
+Deviation: The pick with --not-family openai returned no route with exit code 3. Round 4 uses the same family as round 3.
+
+### What this track proposes
+The track cuts public prose to 4 to 10 words per note and removes six site elements. Each note names an element that its page shows. The counted prose must not exceed one tenth of the base count. Phase 3b fixes the false notes, and Phase 3c reviews and accepts the fix. The two deletion decisions remain deferred.
+
+### How the current system works, per this spec
+GitHub Pages serves static HTML. The pages use the HTML and exported JSON to render notes. The committed test reads the old fixture and checks note kinds against one global list. Several surviving notes name elements that their pages do not show.
+
+### Findings
+- F21 [Blocker] plan.md 3b.3; spec.md FR-2, FR-5 and FR-8: The two generated JSON files are now in scope, but 3b.3 excludes the model page generator and its published pages. Authorize their prose changes. Rationale: hy3 is history-only and its page renders a hero lede and a note with no owning label. The text comes from the template, not the JSON. Regeneration without a template change preserves both failures, so Green cannot pass the page cases within its file list.
+- F22 [Blocker] plan.md Phase 3c; spec.md A4: The split fixes the Green gate, but the documents still direct Review A/B/C and phase acceptance to count their own Phase 3c tasks. Use the closed Phase 3b heading for these mechanical checks. Rationale: At the required execution points, Phase 3c still contains incomplete tasks. The checker rejects any incomplete task in the selected phase, including the audit's own task.
+- F26 [Nit] test-strategy.md 1.1, 6.3, 11.3 and 11.4: The strategy says four phases but lists five. It also groups the 3b.1 spec review artifact under Phase 3c. Rationale: The task IDs are correct and the checker does not read these descriptive lines.
+- F27 [Nit] spec.md Definitions and FR-9; plan.md 3b.2; test-strategy.md 8.2: Name the existing raw HTML tokenizer in the measurement rule. Rationale: The raw count includes entity tokens at the base commit. An HTML parser decodes those entities and gives a lower base count, but both methods give 541 at HEAD.
+
+The count is 541 against 575. F12, F13, F20 and F23 to F25 are closed. Use Phase 3b for the Red and Green gates. Keep 3b.2 at [~] until the Red gate passes. A Phase 3c task count cannot include 3b.1. The deferred [b] task 3c.8 does not block any reviewed gate. The JSON has the line references and role gate evidence.
+
+MEASURE_AGENT_RESULT
+run_id: 10267
+role: spec-review
+status: blocked
+track: site_prose_20261206
+phase: track setup
+commits: none
+tests_run: No suites. Independent Python prose and gate counts completed.
+files: measure/runs/site_prose_20261206/spec-review-a5976d0.json and .log
+plan_updates: none
+known_failures: F21 excludes the model page edits Green needs. F22 leaves the wrong audit gate scope in the documents.
+handoff: Authorize the model template and affected model page edits. Record Phase 3b as the mechanical gate heading for Review A/B/C and phase acceptance. Keep the audits in Phase 3c.
+END_MEASURE_AGENT_RESULT
+RESULT: FAIL

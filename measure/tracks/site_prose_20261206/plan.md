@@ -335,9 +335,10 @@ Notes from the record role:
   reported with its SHA; round 2 at fdd4e8b: fail, F11 blocking, artifacts
   spec-review-fdd4e8b.{json,log}; amended again in the commit named by its
   message; round 3 at 1d35a08: fail, F20 to F22 blocking, artifacts
-  spec-review-1d35a08.{json,log}; amended again; round 4 on the amended HEAD
-  by a fourth family (not deepseek, not claude, not openai), scope: F20 to F25
-  closed and the plan executes; no new design choices.
+  spec-review-1d35a08.{json,log}; amended again; round 4 at a5976d0: fail, F21
+  and F22 blocking, artifacts spec-review-a5976d0.{json,log}; amended again;
+  round 5 on the amended HEAD, scope: F21 and F22 closed only, same family as
+  round 3 and 4 by pick (no other route).
 - [ ] 3b.2 Red round 2: Close F3, F4, F5, F6, F7 and F8 of
   Review A round 1 in `harness/site-tests/prose-budget.test.ts` and
   `harness/site-tests/fixtures/prose-budget.json`. Owner role: mid-red.
@@ -379,7 +380,10 @@ Notes from the record role:
   `docs/assets/data/tracks.json`, including the `tracks.json` `history.note`
   that `docs/tracks.html` renders; baseline 5756 at the base commit, pre-Green
   measurement 541, budget `floor(5756 / 10)` = 575. The live current value
-  lives only in `currentCount`. The test derives the budget as the floor
+  lives only in `currentCount`. The counter is the existing raw HTML tokenizer:
+  an entity token counts as one token, as the base measurement does. An HTML
+  parser gives a lower base of 5730 and the same 541 at HEAD. The test derives
+  the budget as the floor
   of one tenth of `baselineCount`: 575 words. Red writes the fixture at its
   HEAD, so `currentCount` equals the live count at that HEAD.
   The worked example is a fixed inline HTML snippet, held as a string in the
@@ -399,6 +403,27 @@ Notes from the record role:
     `docs/methodology.html`, `docs/results.html`, `docs/tracks.html` and
     `docs/models/index.html`;
   - `harness/export-site-data.py`, the generator of the notes;
+  - `harness/generate-model-pages.py`, the model page template. Green changes
+    only its prose strings and no script logic, as FR-4 holds;
+  - the 18 model pages that the template writes:
+    `docs/models/claude-haiku-5-5.html`,
+    `docs/models/deepseek-v4.1-flash.html`,
+    `docs/models/glm-5.3-flash.html`,
+    `docs/models/gpt-5.6-luna.html`,
+    `docs/models/gpt-6-luna.html`,
+    `docs/models/hungerg-free.html`,
+    `docs/models/hy3.html`,
+    `docs/models/hy4-flash-free.html`,
+    `docs/models/longcat-2.0.html`,
+    `docs/models/longcat-2.5.html`,
+    `docs/models/mimo-v2.5.html`,
+    `docs/models/mimo-v2.6-flash.html`,
+    `docs/models/mimo-v2.6-pro.html`,
+    `docs/models/minimax-m3.1-flash.html`,
+    `docs/models/muse-spark-1.2-contributor.html`,
+    `docs/models/muse-spark-1.3-contributor.html`,
+    `docs/models/qwen3.7-plus.html`,
+    `docs/models/qwen3.8-flash.html`;
   - the two generated data files `docs/assets/data/benchmark.json` and
     `docs/assets/data/tracks.json`;
   - the `currentCount` field of
@@ -412,6 +437,11 @@ Notes from the record role:
   (`#hero-lede`, from `benchmark.tagline` and `benchmark.purpose`),
   `docs/methodology.html`, `docs/results.html`, `docs/tracks.html` and
   `docs/models/index.html`.
+  The template also holds two fixed prose strings that a history-only model
+  page renders: the summary line "No OpenCode run yet; history table below" and
+  the note "No ranked table rows exist yet". Green fixes both in the template
+  and regenerates the 18 model pages in the same commit, so the reader no
+  longer sees prose that names no element of the page.
   The board frozen note on `docs/index.html` and `docs/results.html` returns to
   its base class `p.section-lede.board-frozen` from `p.board-frozen.muted` at
   HEAD, in the page HTML. The failure-mode block of `docs/results.html` returns
@@ -419,10 +449,11 @@ Notes from the record role:
   inline module. Amendment A2 and FR-2 allow both restorations, and FR-4 holds.
   The failure-mode text stays. It is data of the trust matrix. Both blocks stay
   outside the note rule.
-  Green changes the notes in `harness/export-site-data.py` and regenerates both
-  data files and the pages. The regenerated data files and the pages go into the
-  Green commit. A hand edit of a generated file does not persist, because the
-  daily job rewrites both files from the same generator. Green writes the live
+  Green changes the notes in `harness/export-site-data.py` and the model page
+  prose in `harness/generate-model-pages.py`. It regenerates both data files
+  and the pages. The regenerated data files and the pages go into the Green
+  commit. A hand edit of a generated file does not persist, because the daily
+  job rewrites both files from the same generator. Green writes the live
   count at that commit into `currentCount`, in the same commit as the last page
   change. Green does not re-pin the worked example: the snippet is Red's fixed
   text. No test pins the word count of a real page, except through
@@ -431,9 +462,12 @@ Notes from the record role:
 ## Phase 3c: Review and acceptance after the fix round
 
 Phase 3c starts after Green closes 3b.3. Its phase base is the commit that
-closes 3b.3. Every review and acceptance role reads the same HEAD. Each role
-gate counts the tasks of this phase only, so the completed Phase 3b work does
-not wait on 3c.
+closes 3b.3. Every review and acceptance role reads the same HEAD. The Review A,
+Review B, Review C and phase-acceptance role gates run with
+`--phase "Phase 3b: Close the Review A findings"`, the closed phase: the checker
+rejects any incomplete task in the selected phase, including the audit's own
+task. The adversarial, UX browser and final acceptance gates follow their own
+task text. The Phase 3c tasks record the audits as evidence.
 
 - [ ] 3c.1 Review A round 2: Run Review A again on the Green HEAD. It reads
   the routed findings of round 1. The role writes

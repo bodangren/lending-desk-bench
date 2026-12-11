@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "role": "spec-review",
+  "track": "site_prose_20261206",
+  "phase": "Phase 3b: Close the Review A findings",
+  "status": "fail",
+  "summary": "The prose count is 541 against a budget of 575. The Red exit rule and the Green task count are correct. Green still cannot change the template that writes false notes on model pages. The plan also gives the early review and phase acceptance gates the wrong phase scope. The handoff supplies the gate heading that works.",
+  "blocking_findings": [
+    "F21 [Blocker] plan.md 3b.3; spec.md FR-2, FR-5 and FR-8: The two generated JSON files are now in scope, but 3b.3 excludes the model page generator and its published pages. Authorize their prose changes. Rationale: hy3 is history-only and its page renders a hero lede and a note with no owning label. The text comes from the template, not the JSON. Regeneration without a template change preserves both failures, so Green cannot pass the page cases within its file list.",
+    "F22 [Blocker] plan.md Phase 3c; spec.md A4: The split fixes the Green gate, but the documents still direct Review A/B/C and phase acceptance to count their own Phase 3c tasks. Use the closed Phase 3b heading for these mechanical checks. Rationale: At the required execution points, Phase 3c still contains incomplete tasks. The checker rejects any incomplete task in the selected phase, including the audit's own task."
+  ],
+  "nonblocking_findings": [
+    "F26 [Nit] test-strategy.md 1.1, 6.3, 11.3 and 11.4: The strategy says four phases but lists five. It also groups the 3b.1 spec review artifact under Phase 3c. Rationale: The task IDs are correct and the checker does not read these descriptive lines.",
+    "F27 [Nit] spec.md Definitions and FR-9; plan.md 3b.2; test-strategy.md 8.2: Name the existing raw HTML tokenizer in the measurement rule. Rationale: The raw count includes entity tokens at the base commit. An HTML parser decodes those entities and gives a lower base count, but both methods give 541 at HEAD."
+  ],
+  "evidence": [
+    "Provenance: HEAD matched a5976d0fcef5137bf1baccfe213e2c9920cda8ad at entry and exit. The role base, phase base and audited SHA match. The PM-owned untracked paths stayed untouched.",
+    "Deviation: Round 4 used openai/gpt-6.2-sol#high, run 10267. The pick with --not-family openai returned no route with exit code 3. Round 4 uses the same family as round 3.",
+    "F12 closed: spec.md:166-174, plan.md:415-421 and test-strategy.md:620-626 restore both board notes to p.section-lede.board-frozen and exclude both protected blocks. I verified base markup at docs/index.html:109 and docs/results.html:73. HEAD has p.board-frozen.muted at docs/index.html:80 and docs/results.html:66.",
+    "F13 closed: spec.md:102-110, 145-154, 275-282 and 390-397 require labels in their owning elements. plan.md:359-374 and test-strategy.md:628-645 require each shared note's render pages and conditions in the fixture. Text in a note alone cannot prove a fixture label.",
+    "F20 closed: plan.md:341-348 and test-strategy.md:157-166 require ordinary failing Red without red_kind. The new label case must fail on existing text, for example Grading table shows weights at docs/methodology.html:55. The only table is under Probe map at lines 74-85. This is a static check, not a Red run.",
+    "Mid-red: Use Phase 3b. Keep 3b.2 marked [~] until its gate passes and leave 3b.3 open. With 3b.1 done and the tests committed, phase_counts returns (3, 1, 1, 2, 1). If 3b.2 closes first, the tuple becomes (3, 2, 0, 1, 2), and the gate requires a [~] task. The gate needs a track commit and expects a nonzero test exit without red_kind (measure_interphase_checks.py:1317-1357). No 3c task can block it.",
+    "F21 partially closed: spec.md:39-44, 68-73, 196-199, 209-220 and 248-255 authorize the export and both JSON outputs. plan.md:395-414 and 422-429 allow those files and currentCount but exclude the model template and model output files. plan.md:390-391 still requires a test for every nonempty hero lede.",
+    "F21 gate proof: docs/models/hy3.html:85,112,135-136 renders a labeled history section, a lede that only says history table, and a ranked-table note where there is no ranked table. benchmark.json contains hy3 in history.models but not in models. The two fixed strings come from harness/generate-model-pages.py:126-128 and 148-154. The generator writes that history-only page at lines 255-268.",
+    "F22 Green scope fixed: plan.md:300-304,325-346,395-396 and 431-477 split tasks 3b.1 to 3b.3 from 3c.1 to 3c.8. test-strategy.md:60-61 assigns separate phase bases. At Green, use Phase 3b and close all three tasks with a SHA on each task line. jr_green_phase_counts returns (3, 3, 0, 0, 3). The gate needs a track commit and exit 0. No 3c task can block it (measure_interphase_checks.py:1358-1376).",
+    "F22 review and phase acceptance scope: Run the audits on the Phase 3c reading and the Green HEAD. Use --phase 'Phase 3b: Close the Review A findings' for their mechanical role gates after 3b.3 closes. phase_counts returns zero incomplete tasks there. Use the Phase 3c heading for a phase-completion check only after all seven non-deferred tasks close. With Phase 3c selected, the checker counts seven open tasks just after Green and two at the start of 3c.6 when 3c.1 to 3c.5 are closed. It cannot count 3b.1 under that heading, even if 3b.1 is left open (measure_interphase_checks.py:381-403,1393-1398).",
+    "Other audit gates: Adversarial and UX gates do not check the phase task count. Final acceptance counts the whole track regardless of heading. It counts any open 3b.1 or other non-deferred task. It requires 3c.1 to 3c.7 closed, including 3c.7 with its audit evidence, before its mechanical gate. The deferred [b] 3c.8 never enters these task counts (measure_interphase_checks.py:104,431-436,1399-1414).",
+    "F23 closed for file scope and figures: spec.md:90-95 and 262-274, plan.md:312-315 and 375-384, and test-strategy.md:566-572 use both JSON files and the 5756/541/575 figures. docs/tracks.html:127 renders tracks.json:history.note. Old figures are explicitly historical at plan.md:308-311 and spec.md:526-528. Red owns the still-stale committed fixture.",
+    "Independent count: I counted the page title once, removed the stated blocks, and used the existing word and numeric rules. The committed base has 33 pages and 5390 static words, plus 344 from benchmark.json and 22 from tracks.json. HEAD has 31 pages and 446 static words, plus 90 and 5 from those files. The raw totals are 5756 and 541. The budget is floor(5756/10) = 575, so HEAD is 34 words below it. Decoding the HTML entities before tokenizing gives 5730 at base and 541 at HEAD. See F27.",
+    "F24 closed: plan.md:42-60 and 463-472, spec.md:411-412 and test-strategy.md:180-212 specify the three owned tests plus PROJECT_LINT and PROJECT_CHECKS. No live acceptance instruction requires a broad site suite or an aggregate logic suite.",
+    "F25 closed: spec.md:130-135 and 265-267, plan.md:7-11,312-315 and 380-384, and test-strategy.md:569-571 identify 541 as the pre-Green measurement. The live count belongs to currentCount. The site did not change from 1d35a08 to a5976d0.",
+    "Earlier fixes remain in the documents: F1/F2/F5/F14 retain the visible label, seven kinds and unmatched qualifier rule (spec.md:96-110,137-165; plan.md:349-374). F3/F11 retain the count equality and fixed snippet (spec.md:283-285,381-385; plan.md:382-389,425-429). F4/F10 retain the A2 restoration and scope (spec.md:203-205,484-500). F6 keeps the same count sentence across the documents. F7/F15 still require every nonempty hero lede (plan.md:390-391; spec.md:398-399), but F21 blocks some of the fixes.",
+    "Earlier records: F8/F16 now point to the review artifacts and split phase bases (test-strategy.md:57-61,435-441,720-726); F26 records the new wording drift. F9/F18 retain R7 and R8 at deferred task 3c.8 (spec.md:425-434,502-513; plan.md:473-477). F17 keeps the working rule out of the owner's words (spec.md:480-482). F19 marks the old note rule as history and points the live risk check to 8.5 (plan.md:81-83; test-strategy.md:41)."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git status --short: confirmed immutable HEAD and preserved the PM-owned paths.",
+    "git diff 1d35a08 HEAD; rg; read; git show: checked the amended documents, gate source, prior evidence and published inputs.",
+    "python3 -I (stdin): counted committed prose and ran the installed phase count functions against in-memory marker states.",
+    "No test suite, generator, model or role gate ran."
+  ],
+  "changed_files": [
+    "measure/runs/site_prose_20261206/spec-review-a5976d0.json",
+    "measure/runs/site_prose_20261206/spec-review-a5976d0.log"
+  ],
+  "test_strategy_violations": [
+    "F21: plan.md:397-406 bars the source edits needed to satisfy the all-page lede check of plan.md:390-391."
+  ],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "escalate_human",
+  "confidence": "high",
+  "paraphrase": {
+    "proposes": "The track cuts public prose to 4 to 10 words per note and removes six site elements. Each note names an element that its page shows. The counted prose must not exceed one tenth of the base count. Phase 3b fixes the false notes, and Phase 3c reviews and accepts the fix. The two deletion decisions remain deferred.",
+    "current_system": "GitHub Pages serves static HTML. The pages use the HTML and exported JSON to render notes. The committed test reads the old fixture and checks note kinds against one global list. Several surviving notes name elements that their pages do not show."
+  },
+  "baseline_sha": "a5976d0fcef5137bf1baccfe213e2c9920cda8ad",
+  "role_base_sha": "a5976d0fcef5137bf1baccfe213e2c9920cda8ad",
+  "phase_base_sha": "a5976d0fcef5137bf1baccfe213e2c9920cda8ad",
+  "audited_head_sha": "a5976d0fcef5137bf1baccfe213e2c9920cda8ad",
+  "head_current": true,
+  "contract_applicability": "applicable"
+}
