@@ -304,7 +304,7 @@ result is exit 0 with `new_red` 0.
   and G-META-2 against the baseline. `new_red` may name only the two
   `go_catalog` Red keys of
   `tests/meta/go-catalog-selector-priced.test.ts`. Owner role: jr-green.
-- [ ] 1b.5 Publish: Run the hand ingest, then the job, as in task 1.5. Add the
+- [~] 1b.5 Publish: Run the hand ingest, then the job, as in task 1.5. Add the
   opencode binary override. The three ingest outputs stay in the working
   tree. Owner role: orchestrator.
 
