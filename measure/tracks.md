@@ -5,12 +5,15 @@
 - [~] **Track: Duel ratings for the evidence file (part C)**
   *Link: [duel_ratings_20261207](./tracks/duel_ratings_20261207/)*
 
+- [~] **Track: Cut the site prose to short bullet notes**
+  *Link: [site_prose_20261206](./tracks/site_prose_20261206/)*
+
 ## All tracks
 
 | ID | Title | Type | Status | Created |
 |---|---|---|---|---|
 | duel_ratings_20261207 | Duel ratings for the evidence file (part C) | Chore | in progress (C1 design note now; C2 fit waits for counted duel results) | 2026-12-07 |
-| site_prose_20261206 | Cut the site prose to short bullet notes | Chore | waits, not done (PM 2026-12-07) | 2026-12-06 |
+| site_prose_20261206 | Cut the site prose to short bullet notes | Chore | in progress (Phase 3b fix round; Review A round 1 failed with F1 to F9) | 2026-12-06 |
 | methodology_ruler_20261203 | Methodology ruler sentence | Chore | completed | 2026-12-03 |
 | runs_current_4models_20261127 | Current runs for deepseek-v4.1-flash, gpt-6-luna, minimax-m3.1-flash, and claude-haiku-5-5 | Chore | shelved, waits for the Go month reset 2026-12-18 | 2026-11-27 |
 | runs_tests_track_20261127 | Tests runs for glm-5.3-flash, mimo-v2.6-flash, and qwen3.8-flash | Chore | shelved, waits for the Go month reset 2026-12-18 | 2026-11-27 |

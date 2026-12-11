@@ -275,7 +275,7 @@ whole plan.
   - F4 to F8 (nonblocking): the fixture counts, the fixture rule text, the
     hero lede coverage and the shape coverage of the muted lines.
   - F9 (nonblocking): the trim deleted the kicker and the footer caveat of
-    `docs/index.html` outside the deletion set R1 to R6. Task 3b.10 holds
+    `docs/index.html` outside the deletion set R1 to R6. Task 3b.11 holds
     that decision.
   The fix round is Phase 3b. The Red round fixes the test contract first. The
   Green round then fixes the published prose.
@@ -292,70 +292,81 @@ Notes from the record role:
   (446 static, 90 data) against the budget of 570.
 - The Review A round 1 artifacts `review-a-b300fbf.{json,log}` stay as
   history. Round 2 runs on the new HEAD and takes the Green commit that
-  closes 3b.2 as its phase base, not `eb9c7c9`.
+  closes 3b.3 as its phase base, not `eb9c7c9`.
 - Red and Green use different model families. The Green role writes its model
   family into its log. The Phase 2 Green family was never recorded: record it
   as a deviation, flagged by two reviews.
-- Risk: the committed 3b.2 keeps the failure-mode block as data at the base
+- Risk: the committed 3b.3 keeps the failure-mode block as data at the base
   markup, while the independent check read FR-2 as covering those lines (20
   to 143 words). Review A round 2 must rule on this reading, so keep the
   Red/Green evidence of the failure-mode text explicit.
 
-- [~] 3b.1 Red round 2 (gap closing): Close F3, F4, F5, F6, F7 and F8 of
+- [~] 3b.1 Spec review of the amendments A1 to A3 and of this phase. The role
+  reads `spec.md` and this plan. It paraphrases the spec, it zooms out on the
+  track, and it looks for decisions the spec leaves open. It reads the
+  Review A round 1 result file
+  `measure/runs/site_prose_20261206/review-a-b300fbf.json`. The role writes
+  `measure/runs/site_prose_20261206/spec-review-<short head>.json`. Owner
+  role: spec-review.
+- [ ] 3b.2 Red round 2 (gap closing): Close F3, F4, F5, F6, F7 and F8 of
   Review A round 1 in `harness/site-tests/prose-budget.test.ts` and
   `harness/site-tests/fixtures/prose-budget.json`. Owner role: mid-red.
   The note case reads the note list of the fixture. It checks every note
   against the element names of its own page, not against one global list.
-  The fixture holds the note list and the element names of every published
-  page. The collector matches no link element. The fixture holds the baseline
-  count at the base commit `db3e6ac` and the current count, both under the
-  one rule of the fixture. The rule text of the fixture matches the
-  implemented rule. The budget is one tenth of the baseline count under that
-  rule. The hero lede case covers every hero lede of every published page.
-  The muted lines and the rendered domain prose of the track are
-  shape-checked. The failure-mode lines are data values. They stay counted
-  and they are not notes.
-- [ ] 3b.2 Green: Close F1 and F2 of Review A round 1 in the published pages
+  The fixture holds the note list. The element names of a page come from that
+  page: its ids, its aria labels, its heading texts and the kinds it holds.
+  A note that names a specific element fails when the page shows no element
+  with that name. A note that names only a kind fails when the page shows no
+  element of that kind. The collector matches no link element.
+  The fixture holds the baseline count at the base commit `db3e6ac` and the
+  current count, both under the one rule of the fixture. The rule text of
+  the fixture matches the implemented rule. The budget is one tenth of the
+  baseline count under that rule. The hero lede case covers every hero lede
+  of every published page. The muted lines and the rendered domain prose of
+  the track are shape-checked. The board frozen note and the trust failure
+  modes stay out of the note rule, as FR-2 holds after the amendment A2.
+- [ ] 3b.3 Green: Close F1 and F2 of Review A round 1 in the published pages
   and in the generators. Owner role: jr-green.
-  Every note names an element that its own page shows. A note that names no
-  element of its page leaves the page. The failure-mode block of
-  `docs/results.html` keeps the markup of the base commit `db3e6ac`. The
-  failure-mode text stays. It is data of the trust matrix.
-- [ ] 3b.3 Review A round 2: Run Review A again on the Green HEAD. It reads
+  Every note names an element that its own page shows, as FR-2 holds after
+  the amendment A1. A note that names no element of its page leaves the page.
+  The failure-mode block of `docs/results.html` keeps the markup and the text
+  of the base commit `db3e6ac`. The failure-mode text stays. It is data of
+  the trust matrix.
+- [ ] 3b.4 Review A round 2: Run Review A again on the Green HEAD. It reads
   the routed findings of round 1. The role writes
   `measure/runs/site_prose_20261206/review-a-<short head>.json`. Owner role:
   review-a.
-- [ ] 3b.4 Review B. Check the removal set against spec FR-10 to FR-17. Check
+- [ ] 3b.5 Review B. Check the removal set against spec FR-10 to FR-17. Check
   that the track deleted nothing outside the deletion set and that the keep
   list K1 to K5 holds. The role writes
   `measure/runs/site_prose_20261206/review-b-<short head>.json`. Owner role:
   review-b.
-- [ ] 3b.5 Review C. Check the nav contract and the page wiring on every
+- [ ] 3b.6 Review C. Check the nav contract and the page wiring on every
   published page. Check that every nav target resolves on disk and that the
   pipelines no longer build, preview or commit a removed page. The role writes
   `measure/runs/site_prose_20261206/review-c-<short head>.json`. Owner role:
   review-c.
-- [ ] 3b.6 Adversarial. Write cases that try to make the site look trimmed
+- [ ] 3b.7 Adversarial. Write cases that try to make the site look trimmed
   while it still carries prose. The cases cover prose in a data value, prose
   in a table cell, prose in a chart label and prose split over two elements.
   They cover a bullet note that names no element on its page. The role writes
   `measure/runs/site_prose_20261206/adversarial-<short head>.json`. Owner role:
   adversarial-testing.
-- [ ] 3b.7 UX browser review. Open the published pages at desktop and mobile
+- [ ] 3b.8 UX browser review. Open the published pages at desktop and mobile
   widths. Check that each page shows one nav, one hero and one active nav
   link, and that the shorter prose leaves no empty box. The role writes
   `measure/runs/site_prose_20261206/ux-browser-review-<short head>.json`.
   Owner role: ux-browser-review.
-- [ ] 3b.8 Phase acceptance. Check the phase against the spec and the plan.
+- [ ] 3b.9 Phase acceptance. Check the phase against the spec and the plan.
   Run the site gate and the two logic gates from the Test commands section.
   The role writes
   `measure/runs/site_prose_20261206/phase-acceptance-<short head>.json`.
   Owner role: phase-acceptance.
-- [ ] 3b.9 Final acceptance. Check the whole track at the final HEAD. The role
+- [ ] 3b.10 Final acceptance. Check the whole track at the final HEAD. The role
   writes
   `measure/runs/site_prose_20261206/final-acceptance-<short head>.json`. Owner
   role: final-acceptance.
-- [b] 3b.10 F9 deletion gate: The trim deleted the kicker and the footer
+- [b] 3b.11 F9 deletion gate: The trim deleted the kicker and the footer
   caveat of `docs/index.html`. Both sit outside the deletion set R1 to R6.
-  The owner decides whether the caveat stays. Task 3b.10 waits for that
+  The owner decides whether the caveat stays. Task 3b.11 waits for that
   answer. (deferred:deletion)

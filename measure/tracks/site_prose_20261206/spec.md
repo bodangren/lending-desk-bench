@@ -75,8 +75,8 @@ FR-10 deletes `harness/model-guide/pages/real-work.html`. FR-11 deletes
 - **Counted prose:** the prose of every published page, measured by the rule in
   FR-9.
 - **Base commit:** `db3e6ac61ba2b32f7475647957a274ffd684797f`.
-- **Bullet note:** a bullet of 4 to 10 words that names one legend, table or
-  graph.
+- **Bullet note:** a bullet of 4 to 10 words that names one element that the
+  same page shows.
 - **Generator source:** a file under `harness/` that writes published text or
   published pages.
 - **Core objective:** measure how well each model completes real implementation
@@ -102,9 +102,16 @@ FR-10 deletes `harness/model-guide/pages/real-work.html`. FR-11 deletes
 
 - Every explanation that stays in the published site is a bullet note.
 - A bullet note has 4 to 10 words.
-- A bullet note names one legend, table or graph.
+- A bullet note names an element that the same page shows. The element is a
+  legend, a table, a graph, a card, a section, a tile or a row of a table.
+- When the note names one element of the page, the element holds that name.
+  When the note names only a kind, the page holds one element of that kind.
+- The board frozen note of K1 and the trust failure modes of `docs/results.html`
+  keep their base text. The failure modes are out of scope. The note rule does
+  not read either one.
 - Exception: a hero lede that holds text is one short line of 4 to 10 words.
-  The lede may not grow into a sentence.
+  The lede may not grow into a sentence. A hero lede names an element that its
+  page shows.
 - The hero ledes of `docs/real-work.html` and `docs/review.html` use this
   exception. FR-10 and FR-11 delete both pages, so the exception has no
   target after Phase 2.
@@ -275,7 +282,7 @@ FR-10 deletes `harness/model-guide/pages/real-work.html`. FR-11 deletes
   and the prose values that the pages render. It reads the baseline count, the
   current count and the data path list from the fixture.
 - AC-2: Every bullet note in the published pages and in the prose values
-  has 4 to 10 words and names one legend, table or graph.
+  has 4 to 10 words and names one element that the same page shows.
 - AC-3: Every hero lede that holds text is one short line of 4 to 10 words.
 - AC-4: The nav on every published page carries the five labels in order, and
   every nav target resolves on disk.
@@ -301,9 +308,16 @@ Daniel owns deletion. The deletion set is the list R1 to R6 and nothing else.
   subsections.
 - R5 (FR-14): the "Limits" section.
 - R6 (FR-15): the two domain graphs on the model pages.
+- R7 (pending): the kicker of `docs/index.html`. The Phase 2 trim deleted it.
+  The line sits outside R1 to R6. It names no element of the page. Daniel
+  decides whether the line returns.
+- R8 (pending): the site footer caveat of `docs/index.html`. The Phase 2 trim
+  deleted it. The line sits outside R1 to R6. It is prose and no element of
+  the page carries it. Daniel decides whether the line returns.
 
 Daniel may reverse any item before the Phase 2 work starts. A reversal drops
-that requirement and its plan tasks. The other items stay in force.
+that requirement and its plan tasks. The other items stay in force. R7 and R8
+came after that date. They wait for Daniel. Plan task 3b.10 holds them.
 
 ## Out of Scope
 
@@ -315,3 +329,49 @@ that requirement and its plan tasks. The other items stay in force.
 - A new model page and a removed model page.
 - The model guide data files and their pipeline inputs. The track removes no
   data file.
+
+## Amendment record
+
+The Review A round 1 of Phase 3 failed on 2026-12-12. Its findings F1, F2 and
+F9 changed this spec. The amendments below carry the reason. The plan task
+3b.1 names each one.
+
+### A1 — FR-2 names the elements a page shows
+
+- Change: FR-2 and AC-2 name one element that the same page shows. The list
+  of kinds holds a legend, a table, a graph, a card, a section, a tile or a row
+  of a table. The Definitions hold the same wording.
+- Reason: F1 found notes that name a table or a legend their page does not
+  show. The old list held only a legend, a table and a graph. The prose
+  values `history.note` and `domains.*.why` render on pages that show no
+  legend, no table and no graph. `docs/models/index.html` shows cards only.
+  The old list gave those pages no target. The old list forced the fix round
+  to delete published prose or to change script logic. FR-4 forbids the
+  second one.
+- The rule keeps its force. A note names an element of its own page. A note
+  that names no element of its page still fails.
+- The Overview quotes the owner of 2026-12-06. It stays as the request. FR-2
+  holds the working rule.
+
+### A2 — FR-2 reads no keep-list note and no out-of-scope block
+
+- Change: FR-2 names two exclusions. The board frozen note of K1 keeps its
+  base text. The trust failure modes of `docs/results.html` keep their base
+  text and their base markup. The note rule reads neither one.
+- Reason: F2 found the failure-mode lines outside the note rule. The Phase 2
+  trim moved them from list items to paragraphs. The Out of Scope list holds
+  the failure modes. K2 keeps them. The lines hold data of the trust matrix
+  and run from 20 to 143 words. They cannot become notes. The rule now says
+  so in the spec, and the base markup returns.
+- The base text of the failure modes and the base markup return. FR-4 holds:
+  the trim changes no script logic.
+
+### A3 — The deleted lines of `docs/index.html` wait for Daniel
+
+- Change: the deletion set holds R7 and R8 as pending items. The kicker and
+  the site footer caveat of `docs/index.html` wait for Daniel.
+- Reason: F9 found that the Phase 2 trim deleted both lines. Neither line sat
+  in R1 to R6. The kicker names no element of the page. The footer caveat is
+  prose and no element of the page carries it. The trim deletes no line
+  outside the deletion set, so the lines are outside it.
+- The lines stay deleted until Daniel decides. Plan task 3b.10 holds them.
