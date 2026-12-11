@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "role": "phase-acceptance",
+  "track": "site_prose_20261206",
+  "phase": "Phase 1: Prose budget and removal tests",
+  "baseline_sha": "a6a24fa5adedef02a57c5a98d3060ffe7a317209",
+  "phase_base_sha": "15c3f94e3512dbfcf7a02a900901096e2b1c36a7",
+  "role_base_sha": "a6a24fa5adedef02a57c5a98d3060ffe7a317209",
+  "audited_head_sha": "a6a24fa5adedef02a57c5a98d3060ffe7a317209",
+  "status": "fail",
+  "summary": "The three Phase 1 files, PROJECT_LINT, and both PROJECT_CHECKS files pass at a6a24fa. The historical Red failures match the plan. Acceptance fails on prerequisite SHA binding, the task 1.7 record, missing keep checks, and tests that still expect removed pages.",
+  "blocking_findings": [
+    "F1 [Blocker] phase-acceptance: The five prerequisite audits name f99d56d, not a6a24fa. The test-and-run-record exception covers 21ee7f0. It does not cover ee5172d or a6a24fa, which touch plan.md or measure/tech-debt.md outside measure/runs/. The product tree is unchanged, but the required HEAD binding fails. Owner: orchestrator.",
+    "F2 [Blocker] phase-acceptance: Task 1.7 at plan.md:134–158 cites the pre-Red HEAD 15c3f94, not a commit that delivers its result. The Red log at lines 68 and 73 names f8bdced as the record commit. The commit on the audited branch that closes task 1.7 is 8a2683f, as green-8a2683f.log:5–7 confirms. Record the reachable evidence commit and reconcile the Red log's stale reference. Owner: plan and record.",
+    "F3 [Blocker] phase-acceptance: Task 1.5 promises to keep the By domain cards and their numbers, reason, and failed checks. The Red assertion at 0415b37:harness/site-tests/prose-budget.test.ts:297–307 checks only the template's heading and both canvases' absence. The current case at lines 730–741 still does not check the card content on any page. The scoped browser result also states that it did not view a ranked model page. Owner: Green for the test, or plan and record for the claim.",
+    "F4 [Blocker] phase-acceptance: Task 1.6 and FR-16 require the affected tests to move to the five-link contract. Task 1.6 leaves some files for Green, but harness/model-guide-tests/preview-gate.test.ts:3358–3368 still runs the preview and requires both removed pages and both removed links. This is an obsolete positive assertion, not a generic filename or a negative check. The three-file gate does not exercise it. Owner: Green.",
+    "F5 [Blocker] phase-acceptance: Strategy section 8.3 requires exact text for the frozen board note and the named Results import. The Red assertions at 0415b37:harness/site-tests/prose-budget.test.ts:216–230 use substring checks. The current assertions at lines 647–660 do the same. Appending text to the displayed note, or removing just the named import, can pass those assertions. Owner: Green for the test, or plan and record for the claim."
+  ],
+  "nonblocking_findings": [
+    "N1 [Nit] phase-acceptance: The 390 px UX extension is pending. ux-browser-review-f99d56d.json:35 and :40 still report no ranked-page view or measured overflow. Browser review does not apply to the historical test-only Phase 1."
+  ],
+  "evidence": [
+    "strategy-741657e.log:64 and red-15c3f94.log:12–15 name 15c3f94 as the Phase 1 base. Git identifies it as the parent of 0415b37. The prose baseline db3e6ac and the strategy base-run HEAD 741657e are different commits.",
+    "The Phase 1 range is 15c3f94..8a2683f. Commit 0415b37 adds the prose test and fixture and changes the header and update tests. Commit 8a2683f changes only the plan and Red logs. No product, framework, filter, registry, or package file changes in this range.",
+    "Task 1.1 adds the counter and fixture for FR-1, FR-3, and FR-9. Task 1.2 adds the note and lede cases for FR-2. Review A round 1 F3–F8 describe the original gaps in these cases. The later 72fee5e and 2f7fc69 tests cover per-page labels, muted lines, shared notes, count checks, and card ownership. The historical F3–F8 gaps do not cause this failure.",
+    "Tasks 1.3 and 1.4 add the expected failures for FR-10–FR-14 and FR-16. Task 1.5 adds the canvas removal cases for FR-15. Its keep-side gap is F3. Task 1.6 updates one-header and update-pages. The legacy preview expectation is F4.",
+    "FR-6 and FR-17 have artifact cases for the page wiring, guide table, tracks, and model pages. The frozen-note proof has the F5 gap. FR-4, FR-5, FR-7, and FR-8 also use later review, lint, and regeneration evidence. The original Red suite alone does not prove those requirements.",
+    "The four Red logs report 11/8, 3/5, and 4/3 failed/passed cases, and 18/16 combined. The combined failure-title set equals the union of the individual sets. The plan and role log record exit 1. The individual Vitest transcripts show failed runs, not an explicit process-exit line.",
+    "A5: The current plan has no all-checks-pass or PASS=N/FAIL=0 claim. Phase 1 describes the Red runs as failures, and the labeled summaries and titles agree. A3, A4, A6, and A7 framework checks do not apply to the exact Phase 1 range.",
+    "All five prerequisite files report pass and no blockers at f99d56d. The allowed test and run-record commit is 21ee7f0. The two later record commits are ee5172d and a6a24fa. Git confirms no docs or harness changes in the range except prose-budget-adversarial.test.ts.",
+    "The orchestrator ruling treats Measure-only record commits as product-tree coverage. Git confirms that premise. The role's exact-HEAD rule permits only tests and measure/runs/ for automatic carry-forward. Findings F2–F5 fail Phase 1 independently of F1.",
+    "Fresh gates: prose-budget 28 passed; one-header 8 passed; update-pages 7 passed; lint exit 0; docs-ops-registration 11 passed; go-pricing-legacy-consumers 5 passed. Each Vitest run collected one file. No broad suite or aggregate logic suite ran.",
+    "The update-pages cases run the pipeline in a temporary Git repository. docs-ops-registration.test.ts:246–272 executes the export in a temporary tree. go-pricing-legacy-consumers.test.ts:177–179 checks the export source and does not prove a live export.",
+    "HEAD was a6a24fa5adedef02a57c5a98d3060ffe7a317209 before and after the tests. Git status showed only the three declared PM-owned untracked paths."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git status --porcelain",
+    "git log --format='%H %P %s' -2 0415b37; git diff --name-status 15c3f94..8a2683f; git diff --exit-code 0415b37..8a2683f -- harness/ docs/ -> exit 0",
+    "git log --format='%H %P %s' --ancestry-path 15c3f94..HEAD -- measure/runs/site_prose_20261206/red-15c3f94.log; git show 8a2683f:measure/runs/site_prose_20261206/red-15c3f94.log",
+    "git log --name-status f99d56d..HEAD; git diff --exit-code f99d56d..a6a24fa -- docs harness ':!harness/site-tests/prose-budget-adversarial.test.ts' -> exit 0",
+    "python3 -I labeled parse of the four Red test logs -> 18 distinct combined failure titles; all match the per-file runs",
+    "rg -in 'PASS=[0-9]+.*FAIL=0|all (checks|tests|gates) pass' measure/tracks/site_prose_20261206/plan.md -> no matches",
+    "Plan.md:51 via heavy-run -> exit 0; Test Files 1 passed (1); Tests 28 passed (28)",
+    "Plan.md:52 via heavy-run -> exit 0; Test Files 1 passed (1); Tests 8 passed (8)",
+    "Plan.md:53 via heavy-run -> exit 0; Test Files 1 passed (1); Tests 7 passed (7)",
+    "Test strategy section 3.3 via heavy-run -> exit 0; no output",
+    "Plan.md:56 via heavy-run -> exit 0; Test Files 1 passed (1); Tests 11 passed (11)",
+    "Plan.md:57 via heavy-run -> exit 0; Test Files 1 passed (1); Tests 5 passed (5)"
+  ],
+  "changed_files": [
+    "measure/runs/site_prose_20261206/phase-acceptance-p1-a6a24fa.json",
+    "measure/runs/site_prose_20261206/phase-acceptance-p1-a6a24fa.log"
+  ],
+  "test_strategy_violations": [
+    "F3: The canvas case does not assert that the model cards keep their data.",
+    "F4: The legacy preview case still expects the removed pages and links.",
+    "F5: The board-note assertion does not use the exact-text check that strategy section 8.3 requires."
+  ],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "retry_implementation",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis": "correctness", "score": 3, "evidence": "The three Phase 1 files pass at a6a24fa, but preview-gate.test.ts:3358–3368 still tests the old contract."},
+    {"axis": "test_meaning", "score": 3, "evidence": "The Red logs expose 18 failing cases, but prose-budget.test.ts:730–741 does not protect the card data."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "The diff from 15c3f94 to 8a2683f contains only tests, the fixture, the plan, and the Red logs."},
+    {"axis": "evidence_quality", "score": 3, "evidence": "The labeled Red counts match the plan, but red-15c3f94.log:68 cites a record commit outside the audited branch."}
+  ],
+  "reviewer_ratings": [
+    {"reviewer_role": "review-a", "reviewer_route": "minimax-cn-coding-plan/MiniMax-M3.1-Flash", "agreed": true, "score": 5, "evidence": "The original fixture and collector at 0415b37 support the F3–F8 findings in review-a-b300fbf.json."},
+    {"reviewer_role": "review-a", "reviewer_route": "openai/gpt-6.2-sol#high", "agreed": true, "score": 4, "evidence": "The scoped Phase 3d result matches the fresh 28-case prose run and the restored fallback at docs/results.html:294."},
+    {"reviewer_role": "review-b", "reviewer_route": "opencode/deepseek-v4.1-flash#high", "agreed": true, "score": 4, "evidence": "The removal assertions and the seven-case update run support the scoped Phase 3d verdict in review-b-f99d56d.json."},
+    {"reviewer_role": "review-c", "reviewer_route": "opencode/hy4-flash-free#high", "agreed": true, "score": 4, "evidence": "The fresh header and update runs confirm the static nav and commit checks in review-c-f99d56d.json."},
+    {"reviewer_role": "adversarial", "reviewer_route": "openai/gpt-6.2-sol#high", "agreed": true, "score": 4, "evidence": "Commit 21ee7f0 contains only the new test and its two run records, and the prior log reports 19 passing cases."}
+  ]
+}

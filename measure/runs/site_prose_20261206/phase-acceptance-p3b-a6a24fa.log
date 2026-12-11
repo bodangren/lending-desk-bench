@@ -1,0 +1,39 @@
+run_id: 10303
+Route: openai/gpt-6.2-sol#high
+Final audit verdict: FAIL.
+Phase base: 45a6ec633fd3cd15dae4e6faefadfb35e4b2abd6
+Role base and audited HEAD: a6a24fa5adedef02a57c5a98d3060ffe7a317209
+
+The five prerequisite results target f99d56d. The test-only exception permits
+21ee7f0. It does not permit ee5172d or a6a24fa, which change plan.md or
+measure/tech-debt.md. The published tree does not change in that range.
+I verified the orchestrator's product-tree comparison. The earlier acceptance
+used a wider exception than the current gate permits.
+The 390 px UX extension remains pending in the current record.
+
+An independent count gives 574 at HEAD (476 static, 90 benchmark, 8 tracks).
+Baseline: 5756. Budget: 575. The fixture agrees.
+All three Phase 3b tasks are marked [x] and cite their commits and evidence.
+The Red log records the four exact failing titles and exit 1. The Green log
+records exit 0 for all its gates. It runs the two PROJECT_CHECKS files together.
+The decision to skip a sixth spec review is recorded. It is not a separate
+blocker for this phase. No spec-review result passes.
+
+The current tests still miss the fixture rule, shared render conditions and
+ranked hero branch. The source and published guide notes agree, but the
+required rebuild did not run. These four findings fail Phase 3b even without
+the prerequisite SHA and UX findings. See the JSON for lines and owners.
+No acceptance test ran because prerequisite validation failed.
+MEASURE_AGENT_RESULT
+role: phase-acceptance
+status: blocked
+track: site_prose_20261206
+phase: Phase 3b: Close the Review A findings
+commits: none
+tests_run: Independent raw-token count: 574 of 575. No fresh heavy-run gate ran because the prerequisite checks failed.
+files_changed: phase-acceptance-p3b-a6a24fa.json, phase-acceptance-p3b-a6a24fa.log
+plan_updates: none
+known_failures: F1 prerequisite SHA mismatch; F2 unused fixture rule; F3 incomplete shared and rendered note checks; F4 unchecked ranked hero branch; F5 missing guide rebuild proof; F6 incomplete mobile browser review.
+handoff: Do not close task 3c.6. Route F1 to the orchestrator, F2-F4 to Red, F5 to Green and F6 to UX. Run acceptance again on the new HEAD after the prerequisite results pass.
+END_MEASURE_AGENT_RESULT
+RESULT: FAIL

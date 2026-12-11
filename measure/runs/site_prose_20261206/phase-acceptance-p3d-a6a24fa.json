@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "role": "phase-acceptance",
+  "track": "site_prose_20261206",
+  "phase": "Phase 3d: Close the Review A round 2 findings",
+  "baseline_sha": "a6a24fa5adedef02a57c5a98d3060ffe7a317209",
+  "phase_base_sha": "f9aeefb7c826470fecca1e53d51da562884f6f8b",
+  "role_base_sha": "a6a24fa5adedef02a57c5a98d3060ffe7a317209",
+  "audited_head_sha": "a6a24fa5adedef02a57c5a98d3060ffe7a317209",
+  "status": "fail",
+  "summary": "Run 10302 stopped before the acceptance tests. The prerequisite audits target an earlier HEAD, and the browser review leaves required checks incomplete.",
+  "blocking_findings": [
+    "F1 [Blocker] phase-acceptance: All five prerequisite results bind to f99d56d, not a6a24fa. Commit 21ee7f0 qualifies for the test-only exception. Commits ee5172d and a6a24fa do not: they modify plan.md or tech-debt.md outside measure/runs/. The product bytes are unchanged, but the acceptance rule requires every intervening commit to qualify.",
+    "F2 [Blocker] phase-acceptance: The browser review does not complete the required 390 px checks. It does not verify document overflow or view the By domain cards on a ranked model page. The two pre-existing UX defects can remain in debt. Their disposition does not replace the checks in test-strategy.md:808-816."
+  ],
+  "nonblocking_findings": [],
+  "evidence": [
+    "git rev-parse HEAD confirms a6a24fa5adedef02a57c5a98d3060ffe7a317209. The parent of 2f7fc69 is f9aeefb7c826470fecca1e53d51da562884f6f8b.",
+    "All five f99d56d audit JSON files report pass with no blocking findings. Their audited_head_sha is f99d56d25df4c6f14ebcfcaa9e10e438179ac17e.",
+    "Git lists three commits after f99d56d. Commit 21ee7f0 adds the adversarial test and its two records under measure/runs/. Commit ee5172d also changes the track plan and measure/tech-debt.md. Commit a6a24fa changes the track plan. The diff over docs and harness contains only the added adversarial test.",
+    "ux-browser-review-f99d56d.log:9-18 records the 390 px captures and their limits. The summary is a scoped pass. The JSON at lines 35 and 40-41 confirms no ranked model page or document overflow check.",
+    "Plan lines 657 and 695 mark both Phase 3d tasks complete and cite the actual Red and Green commits. Red log lines 36-50 record exit 1 for the missing fallback and export keys. Green log lines 54-62 record the gate results. These are records of earlier runs, not fresh acceptance runs.",
+    "A source diff confirms the fallback at docs/results.html:294 and the revised lede at line 30. It confirms the verdict notes at docs/methodology.html:71-74 and docs/results.html:103. The restored keys appear at harness/export-site-data.py:984-1000 and :1039-1043, and in both committed JSON files.",
+    "A5: The plan contains no PASS=N, FAIL=0 or all-checks-pass claim. The Phase 3d Red and Green exit summaries match the cited logs. The phase diff does not change framework contract tests, framework filters, or the registry.",
+    "measure/tech-debt.md:938-1039 records the f99d56d audit notes. Plan lines 743-745 and 881-883 now require the Phase 3d result for final acceptance.",
+    "No acceptance test, lint gate, or independent budget count ran because the prerequisite checks did not pass. The previously recorded 574 of 575 is not a fresh verification."
+  ],
+  "commands": [
+    "git rev-parse HEAD f99d56d 2f7fc69^",
+    "git status --short",
+    "git log --format='%h %H %s' --name-status f99d56d..HEAD",
+    "git diff --name-status f9aeefb7c826470fecca1e53d51da562884f6f8b HEAD",
+    "git diff --name-status f99d56d..a6a24fa -- harness docs",
+    "git show --name-status 2f7fc69 5adcc01 67b1b7a f99d56d",
+    "git diff f9aeefb..a6a24fa -- docs/results.html docs/methodology.html harness/export-site-data.py",
+    "rg -ni 'PASS\\s*=\\s*[0-9]+.*FAIL\\s*=\\s*0|all checks pass' measure/tracks/site_prose_20261206/plan.md"
+  ],
+  "changed_files": [
+    "measure/runs/site_prose_20261206/phase-acceptance-p3d-a6a24fa.json",
+    "measure/runs/site_prose_20261206/phase-acceptance-p3d-a6a24fa.log"
+  ],
+  "test_strategy_violations": [
+    "The browser record does not prove the required 390 px document overflow check or the ranked model card check in test-strategy.md:808-816."
+  ],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "retry_audit",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "reviewer_ratings": [
+    {
+      "reviewer_role": "review-a",
+      "reviewer_route": "openai/gpt-6.2-sol#high",
+      "agreed": true,
+      "score": 4,
+      "evidence": "The diff confirms the restored fallback at docs/results.html:294 and the revised verdict notes at docs/methodology.html:71-74."
+    },
+    {
+      "reviewer_role": "review-b",
+      "reviewer_route": "opencode/deepseek-v4.1-flash#high",
+      "agreed": true,
+      "score": 4,
+      "evidence": "The diff confirms that the exporter restores empty strings at harness/export-site-data.py:984-1000 and :1039-1043."
+    },
+    {
+      "reviewer_role": "review-c",
+      "reviewer_route": "opencode/hy4-flash-free#high",
+      "agreed": true,
+      "score": 3,
+      "evidence": "The static markup review does not establish the browser's active link at /models/, as ux-browser-review-f99d56d.log:22 shows."
+    },
+    {
+      "reviewer_role": "adversarial",
+      "reviewer_route": "openai/gpt-6.2-sol#high",
+      "agreed": true,
+      "score": 4,
+      "evidence": "The log records 19 passes, and git confirms that 21ee7f0 adds only the focused test and its audit records."
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+Run ID: 10302
+Route: openai/gpt-6.2-sol#high
+Phase base: f9aeefb7c826470fecca1e53d51da562884f6f8b
+Role base and current audited HEAD: a6a24fa5adedef02a57c5a98d3060ffe7a317209
+Final verdict: FAIL. Prerequisite checks did not pass.
+
+All five prerequisite results target f99d56d25df4c6f14ebcfcaa9e10e438179ac17e.
+Git confirms that 21ee7f0 adds only the adversarial test and its audit records.
+Commits ee5172d and a6a24fa also change Measure records outside measure/runs/.
+Those two commits do not qualify for the test-only exception.
+Git shows no intervening product change.
+
+The UX result passes the scoped prose review, not the full browser gate.
+The UX log records no ranked model view or document overflow check at 390 px.
+The two pre-existing UX defects remain in measure/tech-debt.md.
+The missing checks are separate from those defects.
+
+Plan tasks 3d.1 and 3d.2 are [x] with 2f7fc69 and 67b1b7a.
+The Red log records two expected failures. The Green log records exit 0 for the owned gates.
+The Phase 3d plan claims match those records. Acceptance did not repeat the runs or count the words.
+The only visible untracked paths are the three PM-owned paths.
+
+MEASURE_AGENT_RESULT
+role: phase-acceptance
+status: blocked
+track: site_prose_20261206
+phase: Phase 3d: Close the Review A round 2 findings
+commits: none
+tests_run: none; prerequisite checks stopped the acceptance runs
+files_changed: measure/runs/site_prose_20261206/phase-acceptance-p3d-a6a24fa.json; measure/runs/site_prose_20261206/phase-acceptance-p3d-a6a24fa.log
+plan_updates: none
+known_failures: The five prerequisite audits target f99d56d. Two intervening record commits do not qualify for the test-only exception. The required 390 px browser checks are incomplete.
+handoff: Refresh Review A/B/C, adversarial and UX evidence on the current HEAD. Complete the 390 px overflow and ranked model card checks. Rerun acceptance before any further plan or debt commit.
+END_MEASURE_AGENT_RESULT
+RESULT: FAIL

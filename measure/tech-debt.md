@@ -1038,3 +1038,105 @@
   fix is outside FR-4. Evidence: model-hy3-390.png and identical Models links
   and setActiveNav code. In a separate track, match both Models paths and keep
   the active style and ARIA state consistent.
+
+## 2026-12-12 - site_prose acceptance late findings
+
+- Owner: `orchestrator`.
+- Source: the five phase-acceptance results at `a6a24fa` under
+  `measure/runs/site_prose_20261206/`:
+  `phase-acceptance-p1-a6a24fa.json` (run_id 10304),
+  `phase-acceptance-p2-a6a24fa.json` (run_id 10305),
+  `phase-acceptance-p3-a6a24fa.json` (run_id 10306),
+  `phase-acceptance-p3b-a6a24fa.json` (run_id 10303) and
+  `phase-acceptance-p3d-a6a24fa.json` (run_id 10302).
+- Audited HEAD: `a6a24fa`. The five results report fail.
+- Status: late findings after the second remediation round. The plan
+  holds the disposition of each finding under its phase heading.
+
+### Phase 1: Prose budget and removal tests (run_id 10304)
+
+Blocking findings:
+
+- F1 [Blocker] phase-acceptance: The five prerequisite audits name f99d56d, not a6a24fa. The test-and-run-record exception covers 21ee7f0. It does not cover ee5172d or a6a24fa, which touch plan.md or measure/tech-debt.md outside measure/runs/. The product tree is unchanged, but the required HEAD binding fails. Owner: orchestrator.
+- F2 [Blocker] phase-acceptance: Task 1.7 at plan.md:134–158 cites the pre-Red HEAD 15c3f94, not a commit that delivers its result. The Red log at lines 68 and 73 names f8bdced as the record commit. The commit on the audited branch that closes task 1.7 is 8a2683f, as green-8a2683f.log:5–7 confirms. Record the reachable evidence commit and reconcile the Red log's stale reference. Owner: plan and record.
+- F3 [Blocker] phase-acceptance: Task 1.5 promises to keep the By domain cards and their numbers, reason, and failed checks. The Red assertion at 0415b37:harness/site-tests/prose-budget.test.ts:297–307 checks only the template's heading and both canvases' absence. The current case at lines 730–741 still does not check the card content on any page. The scoped browser result also states that it did not view a ranked model page. Owner: Green for the test, or plan and record for the claim.
+- F4 [Blocker] phase-acceptance: Task 1.6 and FR-16 require the affected tests to move to the five-link contract. Task 1.6 leaves some files for Green, but harness/model-guide-tests/preview-gate.test.ts:3358–3368 still runs the preview and requires both removed pages and both removed links. This is an obsolete positive assertion, not a generic filename or a negative check. The three-file gate does not exercise it. Owner: Green.
+- F5 [Blocker] phase-acceptance: Strategy section 8.3 requires exact text for the frozen board note and the named Results import. The Red assertions at 0415b37:harness/site-tests/prose-budget.test.ts:216–230 use substring checks. The current assertions at lines 647–660 do the same. Appending text to the displayed note, or removing just the named import, can pass those assertions. Owner: Green for the test, or plan and record for the claim.
+
+Nonblocking findings:
+
+- N1 [Nit] phase-acceptance: The 390 px UX extension is pending. ux-browser-review-f99d56d.json:35 and :40 still report no ranked-page view or measured overflow. Browser review does not apply to the historical test-only Phase 1.
+
+### Phase 2: Trim the prose and remove the extraneous elements (run_id 10305)
+
+Blocking findings:
+
+- F1 [Blocker] phase-acceptance: All five prerequisite results name f99d56d, not a6a24fa. Commit 21ee7f0 qualifies for the test-only exception. Commits ee5172d and a6a24fa change the plan, and ee5172d also changes tech debt. The orchestrator's ruling confirms identical product files, but those paths are outside the role's tests-or-measure/runs exception. Refresh the prerequisites on the current HEAD without another plan commit after the refresh.
+- F2 [Blocker] phase-acceptance: The browser extension is pending. The UX result at lines 35 and 40 says it did not inspect a ranked model page or measure document overflow. Test strategy lines 808–816 require those 390 px checks. The scoped pass does not prove them.
+- F3 [Blocker] phase-acceptance: FR-16 still fails in tests that exercise the changed pipelines. preview-gate.test.ts:497–511 requires the removed Real work page and the old nav. update.test.ts:355–365 and :408–417 require the two removed HTML outputs. These are live expectations, not generic filenames. Plan task 1.6 excludes the tests, but the failure cause is the Phase 2 change. Update those callers or move tests for retired behavior out of the suite with a recorded reason.
+- F4 [Blocker] phase-acceptance: The Phase 2 generator change removed the All models footer link from all model detail pages. The base template has it at lines 56–58. FR-3 and FR-4 preserve non-prose navigation outside R1–R6, and R7/R8 cover only the index lines. Review C already reported this removal in review-c-eb9c7c9.json:7. The top nav still works, but it does not restore the destination at the footer.
+
+Nonblocking findings:
+
+- N1 [Nit] phase-acceptance: The Phase 2 Green log gives no route or model family. Plan lines 319–321 record the deviation. The record cannot prove Green independence for the original phase.
+- N2 [Nit] phase-acceptance: The generator and index guide note match at both checked HEADs. The template change is in cbfbb9a, while the matching index change is in 0ac3eab. The Green log cites a preview pass but gives no raw preview output or complete regeneration comparison. Commit 48e0e57 carries the pipeline edits and no regenerated files. This does not prove the same-commit and rerun claims in tasks 2.3 and 2.9.
+- N3 [Nit] phase-acceptance: cbfbb9a changed only generated_at in docs/assets/data/bugfix.json. The spec lists benchmark.json and tracks.json as governed generated data. No value used for a score changed.
+
+### Phase 3: Review, acceptance and closeout (run_id 10306)
+
+Blocking findings:
+
+- F1 [Blocker] phase-acceptance: The five prerequisite results target f99d56d, not a6a24fa. Commit 21ee7f0 qualifies for the test-only exception. Commits ee5172d and a6a24fa change plan or debt records outside measure/runs/. The orchestrator ruling confirms product coverage. The acceptance role still requires the same HEAD or the specified test-only exception.
+- F2 [Blocker] UX browser review: The 390 px extension is pending. The result does not measure page overflow or show the By domain cards on a ranked model page. Test strategy lines 808–816 require this live evidence. Static checks do not replace it.
+- F3 [Blocker] Phase 3b remediation: Phase 3b acceptance reports open test and rebuild gaps. The shared-note checker uses benchmark data and ignores the render condition at prose-budget.test.ts:518–537. Tracks renders its note from tracks.json at docs/tracks.html:109–124,138–140. This leaves part of the original test finding open. Route implementation findings through the Phase 3b result.
+
+Nonblocking findings:
+
+- N1 [Nit] track record: The registry row still says Phase 3b fix round. Test strategy lines 440–455 still name the pre-3d routing and four acceptance results. The current successor map in plan.md:727–749 includes Phase 3d. Align the records before final acceptance.
+
+### Phase 3b: Close the Review A findings (run_id 10303)
+
+Blocking findings:
+
+- F1 [Blocker] orchestrator: Review A/B/C, adversarial and UX all target f99d56d. The test-only exception permits 21ee7f0, but ee5172d and a6a24fa also change the plan and tech-debt records outside measure/runs/. Rebind the prerequisite results to the new HEAD after remediation.
+- F2 [Blocker] mid-red: FR-9 and AC-1 require the test to read the fixture rule text. The suite reads the two counts and the path list at prose-budget.test.ts:19-27, but hardcodes the counting rule at :102-159 and never reads FIXTURE.rule. The passing budget assertion proves the count but not the single-source rule. This is Review A round 2 F6.
+- F3 [Blocker] mid-red: The shared-note case does not check the file or render condition required by plan.md:478-481 and AC-2. The lookup always reads benchmark.json (prose-budget.test.ts:87-98, :518-537). The fixture lists tracks.html against that file (prose-budget.json:3595-3617), but the live page calls loadTracks and reads its own history note (docs/tracks.html:109-124, :138-140). A same-length false tracks note leaves both the budget and shared-note assertions green. The collector also skips the rendered track-card and Skills delta notes (prose-budget.test.ts:269-286; docs/tracks.html:94-95; docs/results.html:298-306).
+- F4 [Blocker] mid-red: Task 3b.2 and AC-3 cover every hero lede that holds text. prose-budget.test.ts:396-409 checks the model fallback even for ranked pages and never checks their m.summary branch. The 12 current ranked summaries are empty, but a future invalid visible summary would not fail the shape test. This is Review A round 2 F7.
+- F5 [Blocker] jr-green: FR-2, spec amendment A5 and task 3b.3 require a model-guide pipeline rebuild. green-c1824b5.log:115 says Green edited the source and the published index by hand. The note lines agree, but update-pages.test.ts:374-386 asserts the fixture section marker, not the published note or rebuilt section. Provide a reproducible rebuild or amend the required evidence.
+- F6 [Blocker] ux-browser-review: The browser result admits it did not view a ranked model detail page and did not complete the 390 px check (ux-browser-review-f99d56d.json:35,40). Strategy section 11.6 requires browser proof for the By domain cards and blocks an incomplete mobile check. The history-only Hy3 screenshot and ranked source inspection cannot prove that behavior.
+
+Nonblocking findings:
+
+- N1 [Nit] orchestrator: plan.md:621 and green-c1824b5.log:110 record 19 counted words saved. Plan lines 649-651 correct that record to 18 because the tracks executor note was not in the path list. The current count and budget agree.
+- N2 [Nit] orchestrator: green-c1824b5.log:8 calls c1824b5 the phase base and the role base. It is the Green role base and the parent of 93b630b. The Phase 3b base is 45a6ec6, the parent of 72fee5e.
+- N3 [Nit] orchestrator: Spec A5 and strategy section 6 still list four phase results. The later plan lists five, including Phase 3d. The current task 3c.6 maps correctly to Phase 3b. Align the final acceptance records before task 3c.7.
+
+### Phase 3d: Close the Review A round 2 findings (run_id 10302)
+
+Blocking findings:
+
+- F1 [Blocker] phase-acceptance: All five prerequisite results bind to f99d56d, not a6a24fa. Commit 21ee7f0 qualifies for the test-only exception. Commits ee5172d and a6a24fa do not: they modify plan.md or tech-debt.md outside measure/runs/. The product bytes are unchanged, but the acceptance rule requires every intervening commit to qualify.
+- F2 [Blocker] phase-acceptance: The browser review does not complete the required 390 px checks. It does not verify document overflow or view the By domain cards on a ranked model page. The two pre-existing UX defects can remain in debt. Their disposition does not replace the checks in test-strategy.md:808-816.
+
+Nonblocking findings:
+
+- None.
+
+### Pre-existing UX defects (listed again from the 2026-12-12 notes above)
+
+- F1 (chart clipping at 390 px on `results.html`): PRE-EXISTING at `db3e6ac`.
+  The Results chart grid and its children do not shrink to the card width,
+  and the chart clips in the 390 px view. Evidence: `results-390.png`; the
+  chart grid, the two canvas elements, the setup, the data inputs and the
+  styles are identical at base and HEAD. Suggested fix: in a separate track,
+  let the chart grid and its children shrink to the card width. Verify the
+  full chart at 390 px.
+- F2 (no active Models link on `/models/<id>.html`): PRE-EXISTING at
+  `db3e6ac`. The Models links and the `setActiveNav` code are identical, and
+  the path condition clears the active class in both revisions. Evidence:
+  `model-hy3-390.png`. Suggested fix: in a separate track, match both Models
+  paths in the active-link path rule of `docs/assets/js/site.js`, and keep the
+  active style and the ARIA state consistent.
+
+follow-up card: stale pipeline tests (preview-gate.test.ts, update.test.ts)
+and the two base UX defects

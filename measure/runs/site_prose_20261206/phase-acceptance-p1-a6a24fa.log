@@ -1,0 +1,45 @@
+run_id: 10304
+route: openai/gpt-6.2-sol#high
+phase_base_sha: 15c3f94e3512dbfcf7a02a900901096e2b1c36a7
+role_base_sha: a6a24fa5adedef02a57c5a98d3060ffe7a317209
+audited_head_sha: a6a24fa5adedef02a57c5a98d3060ffe7a317209
+
+The Phase 1 test commit is 0415b37. The reachable closure commit is 8a2683f.
+The historical Red run reports 18 failures and 16 passes. All 18 failure titles match the single-file logs.
+The five prerequisite audits pass at f99d56d. The test-only exception covers 21ee7f0, but not the subsequent plan and debt records.
+The orchestrator ruling confirms product-tree coverage. The other Phase 1 findings block acceptance independently of the exact-HEAD rule.
+The 390 px UX extension remains pending. It does not change the historical Phase 1 verdict.
+
+Fresh gate outputs at a6a24fa. Each command used TMPDIR=/tmp/pg-green, heavy-run.sh and set -o pipefail:
+
+site-tests/prose-budget.test.ts, exit 0
+ Test Files  1 passed (1)
+      Tests  28 passed (28)
+site-tests/one-header.test.ts, exit 0
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+model-guide-tests/update-pages.test.ts, exit 0
+ Test Files  1 passed (1)
+      Tests  7 passed (7)
+PROJECT_LINT, exit 0, no output
+tests/meta/docs-ops-registration.test.ts, exit 0
+ Test Files  1 passed (1)
+      Tests  11 passed (11)
+tests/meta/go-pricing-legacy-consumers.test.ts, exit 0
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+
+MEASURE_AGENT_RESULT
+role: phase-acceptance
+status: blocked
+track: site_prose_20261206
+phase: Phase 1: Prose budget and removal tests
+commits: none
+tests_run: Plan.md:51–53 and :56–57 via heavy-run: prose-budget 28 passed; one-header 8 passed; update-pages 7 passed; docs-ops-registration 11 passed; go-pricing-legacy-consumers 5 passed. PROJECT_LINT via heavy-run: exit 0.
+files_changed: measure/runs/site_prose_20261206/phase-acceptance-p1-a6a24fa.json, measure/runs/site_prose_20261206/phase-acceptance-p1-a6a24fa.log
+plan_updates: none
+known_failures: F1 prerequisite SHA mismatch; F2 stale task 1.7 SHA record; F3 missing model-card checks; F4 obsolete preview tests; F5 missing exact frozen-note checks.
+handoff: Route F1 to the orchestrator and F2 to the plan owner. Route F3–F5 to Green or the plan owner as applicable. Rerun acceptance on the resulting HEAD after the prerequisite audits.
+END_MEASURE_AGENT_RESULT
+
+RESULT: FAIL

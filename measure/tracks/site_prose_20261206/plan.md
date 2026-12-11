@@ -61,6 +61,10 @@ The `PROJECT_LINT` command string stands in test strategy section 3.3.
 
 ## Phase 1: Prose budget and removal tests
 
+- Late finding F3: tech-debt (task 1.5 By domain card content not asserted; test tooling)
+- Late finding F4: tech-debt (harness/model-guide-tests/preview-gate.test.ts:3358-3368 still requires the removed pages; test tooling)
+- Late finding F5: tech-debt (the frozen note and the Results import asserted by substring; test tooling)
+
 The Red role writes the tests. It changes no file outside `harness/` test
 folders and `measure/`.
 
@@ -131,7 +135,7 @@ folders and `measure/`.
   green-excluded and Green removes or repoints what the deletion set requires.
   Default chosen: no extra file joins the gate this round, so the gate set stays
   the three files of the test strategy.
-- [x] 1.7 Red: Run each new test file one at a time through
+- [x] 1.7 `8a2683f` Red: Run each new test file one at a time through
   `heavy-run.sh`. Save the logs at `measure/runs/site_prose_20261206/`. Record
   the exit code and the failing case names in this task. Owner role: mid-red.
   Evidence (Red round, HEAD 15c3f94 plus uncommitted Red tests):
@@ -156,8 +160,12 @@ folders and `measure/`.
   - Combined `RED_TEST_COMMAND` (all three files) exits 1.
     Log: `measure/runs/site_prose_20261206/red-combined.log`.
     Labeled summary: `Test Files  3 failed (3)`, `Tests  18 failed | 16 passed (34)`.
+  - Record note: the Red log names `f8bdced` as the record commit; `15c3f94` was the pre-Red HEAD.
 
 ## Phase 2: Trim the prose and remove the extraneous elements
+
+- Late finding F3: tech-debt (preview-gate.test.ts:497-511 and update.test.ts:355-365 and :408-417 still expect the removed pages; test tooling; a follow-up card tracks the full suite failure)
+- Late finding F4: one-fix-round (the All models footer link of the model pages was dropped by the generator; owner item R10 under task 3c.8, deferred:deletion)
 
 The Green role writes the implementation. It closes every task in this phase
 before the phase ends.
@@ -298,6 +306,11 @@ whole plan.
   Green round then fixes the published prose.
 
 ## Phase 3b: Close the Review A findings
+
+- Late finding F2: tech-debt (the test does not read FIXTURE.rule; test tooling)
+- Late finding F3: tech-debt (the shared-note case reads benchmark.json only; the tracks note and the card notes are not collected; test tooling)
+- Late finding F4: tech-debt (the hero case checks the model fallback on ranked pages; test tooling)
+- Late finding F5: tech-debt (the guide note was edited by hand with no pipeline rebuild proof; record evidence; the note text agrees with its source)
 
 Review A round 1 failed with three blocking findings. This phase fixes them.
 The Red round fixes the test contract first. The Green round then fixes the
@@ -749,6 +762,13 @@ exactly `track still has 1 non-deferred incomplete tasks`. That refusal is the
 expected closeout state, and the `go_catalog` tasks 6.3 and 6.2 set the
 precedent.
 
+**Orchestrator ruling 2026-12-12 (coverage of record commits)**: record-only
+commits whose paths all lie under measure/ (plan.md, tech-debt.md, metadata,
+runs/**) and the adversarial test file commit 21ee7f0 do not change the audited
+product tree (docs/, harness/ except that test file, README: byte-identical
+from f99d56d). The audits at f99d56d cover HEAD. The go_catalog Phase 4
+acceptance at 0f9c23d applied the same rule.
+
 - [x] 3c.1 `ee5172d` Review A round 2: Run Review A again on the Green HEAD. It reads
   the routed findings of round 1. The role writes
   `measure/runs/site_prose_20261206/review-a-<short head>.json`. Owner role:
@@ -890,7 +910,11 @@ precedent.
   The owner decides whether each line returns. A line that returns comes back as
   a note under FR-2, or it needs a spec change. Task 3c.8 waits for both
   answers. New item R9: owner decision: delete or keep the eight hand-edited
-  model pages; no task waits on it. (deferred:deletion)
+  model pages; no task waits on it. New item R10: the All models footer link on
+  the model pages (base template lines 56 to 58) was dropped; restoring it adds
+  counted words on 26 pages and breaks the 575 budget (574 now); owner
+  decision: restore with a budget change, or drop; no task waits on it.
+  (deferred:deletion)
 - [ ] 3c.9 Close and archive the track. Move the track to
   `measure/archive/site_prose_20261206/`, update `measure/tracks.md` and the
   metadata, and write the closeout manifest and record. Owner role: closeout.

@@ -440,20 +440,21 @@ adversarial role runs `PROJECT_TESTS` of section 3.5 and it must exit 0.
 - The Review A, Review B and Review C role gates run with
   `--phase "Phase 3b: Close the Review A findings"`, the closed phase. The
   phase-acceptance tasks run with their own closed phase heading: 3c.6 with
-  Phase 3b, 3c.6a with Phase 1, 3c.6b with Phase 2 and 3c.6c with Phase 3. The
-  checker rejects any incomplete task in the selected phase, including the
-  audit's own task. The adversarial, UX browser, final acceptance and closeout
-  gates follow their own task text.
+  Phase 3b, 3c.6a with Phase 1, 3c.6b with Phase 2, 3c.6c with Phase 3 and
+  3c.6d with Phase 3d. The checker rejects any incomplete task in the selected
+  phase, including the audit's own task. The adversarial, UX browser, final
+  acceptance and closeout gates follow their own task text.
 - The review JSON files exist under `measure/runs/site_prose_20261206/` by
   short head: the spec review of 3b.1 under Phase 3b, the Review A of 3c.1,
   Review B of 3c.2, Review C of 3c.3, the adversarial result of 3c.4, the
-  browser review of 3c.5, the phase acceptances of 3c.6, 3c.6a, 3c.6b and
-  3c.6c, the final acceptance of 3c.7 and the closeout of 3c.9. The deletion
+  browser review of 3c.5, the phase acceptances of 3c.6, 3c.6a, 3c.6b, 3c.6c
+  and 3c.6d, the final acceptance of 3c.7 and the closeout of 3c.9. The deletion
   gate of 3c.8 stays deferred.
-- The final acceptance needs the four passing phase results: Phase 1, Phase 2,
-  Phase 3 and Phase 3b. Phase 3c needs no separate result, because the final
-  acceptance and the closeout gate it. The orchestrator marks 3c.7 `[x]` before
-  the final-acceptance gate runs, and 3c.9 stays open. The gate refuses with
+- The final acceptance needs the five passing phase results: Phase 1, Phase 2,
+  Phase 3, Phase 3b and Phase 3d. Phase 3c needs no separate result, because
+  the final acceptance and the closeout gate it. The orchestrator marks 3c.7
+  `[x]` before the final-acceptance gate runs, and 3c.9 stays open. The gate
+  refuses with
   `track still has 1 non-deferred incomplete tasks`; that refusal is the
   expected closeout state, as in `go_catalog` tasks 6.3 and 6.2.
 - The plan holds no open task.

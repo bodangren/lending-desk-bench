@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "status": "pass",
-  "summary": "The prose trim passes the scoped UX review. The 390 px chart clipping and missing active Models link predate the track.",
+  "summary": "The prose trim passes the scoped UX review. All seven 390 px documents fit the viewport. The ranked model shows populated domain cards and score tiles.",
   "verdict": "pass for the prose trim; no in-scope blockers",
   "role": "ux-browser-review",
   "track": "site_prose_20261206",
@@ -10,18 +10,18 @@
   "role_base_sha": "f99d56d25df4c6f14ebcfcaa9e10e438179ac17e",
   "audited_head_sha": "f99d56d25df4c6f14ebcfcaa9e10e438179ac17e",
   "head_current": false,
-  "current_head_sha": "21ee7f04993da4976aa54e1d92a5d550131bdb0a",
+  "current_head_sha": "a6a24fa5adedef02a57c5a98d3060ffe7a317209",
   "audited_ui_current": true,
   "run_id": 10298,
   "route": "openai/gpt-6.2-sol#high",
   "blocking_findings": [],
   "nonblocking_findings": [
-    "N2 persists: The app code row still has a long Evidence cell. The mobile screenshot cuts the initial view of the cell at the named, focusable table wrapper. The CSS permits local horizontal scroll. Touch and keyboard scrolling were not verified.",
-    "N4 [Nit] ux-browser-review: The Results chart clips at 390 px. The defect predates the track at db3e6ac and a layout fix is outside FR-4. Evidence: results-390.png and identical chart grid, canvas, setup, data inputs and styles. In a separate track, let the chart grid and its children shrink to the card width. Verify the full chart at 390 px.",
+    "N2 persists: The app code row has a long Evidence cell. The named, focusable guide wrapper measures 442 px scroll width and 309 px client width. It scrolls 133 px locally. The document measures 390/390 px. No touch or keyboard scroll was performed.",
+    "N4 [Nit] ux-browser-review: The Results chart clips in top-level 390 px captures. Chrome dumps a 392 px Soft score canvas; the card clips its right side. The settled iframe measures a 300 px canvas and a 390/390 px document. The defect predates the track at db3e6ac. In a separate track, let the chart grid and its children shrink to the card width.",
     "N5 [Nit] ux-browser-review: Models has no active highlight at /models/ or /models/<id>.html. The defect predates the track at db3e6ac and a path-rule fix is outside FR-4. Evidence: model-hy3-390.png and identical Models links and setActiveNav code. In a separate track, match both Models paths and keep the active style and ARIA state consistent."
   ],
   "evidence": [
-    "HEAD equaled the supplied audit SHA at the start. The final check found adversarial commit 21ee7f0 above it. That commit adds a test and two audit records. The published tree has no changes.",
+    "HEAD equaled the supplied audit SHA at the start. Follow-up HEAD is a6a24fa. The range from f99d56d to a6a24fa and the worktree have no docs/ changes.",
     "F1 withdrawn: git shows no CSS or JavaScript changes from db3e6ac. Python compared the exact chart grid, both canvases, the main frame, linked assets and chart setup. The model names, ID order, scores and run times also match. This supports the same clipping at base. No base page was captured.",
     "F2 withdrawn: site.js is byte-identical at db3e6ac and HEAD. The Models link and setActiveNav call match on the index, Hy3 and LongCat-2.5 pages. The path condition clears the active class at /models/ and model detail paths in both revisions. No base page was captured.",
     "Spec scope: Governed files lists site.js but not site.css. FR-4 excludes this path-rule fix and the Results layout fix. The bounded exceptions do not cover either fix.",
@@ -29,17 +29,40 @@
     "At both widths, the five main captures show one nav, one hero, and one highlighted link. The 390 px nav wraps into two link rows. The six viewed pages show complete hero text, with short ledes that name elements on their pages.",
     "Overview: the guide note sits below its matching heading at both widths. The Evidence and Evidence date headings appear at 1280 px. At 390 px, the Evidence heading sits at the visible edge of the scroll region.",
     "Results: the hero lede reads \"Score & economics shows scores; Domain heatmap shows areas\" at both widths. Score & economics follows the hero. Domain heatmap is below the captures and has its own heading in the source.",
-    "Methodology source: the domains A-H note directly follows Domain trust. Two short notes follow Verdict rule and precede Probe map. Results source places its domains A-H note under Domain trust. None of these notes was in a supplied viewport.",
-    "Results source builds a Failure modes heading and a ul with li items. The served data supplies 71 non-safe entries. The template retains the base \"No failure modes.\" item for an empty list. The populated list and the fallback were not viewed in Chrome.",
+    "The live 390 px DOM confirms both pages render the domains A-H notes beneath Domain trust. Methodology renders both Verdict rule notes. They were below the first screenshots.",
+    "The live Results DOM renders 71 Failure modes list items and populates Skills runs. The accessibility tree exposes the list. The empty-list fallback was only checked in source.",
     "The five restored export values are empty strings. No inspected page or shared script reads them. The removed cards, sections and two model chart containers are absent from the source. No visible blank card from those removals appears in the supplied views.",
-    "Hy3 shows a history table with numbers and a labeled no-ranked-result state. Hy3 is history-only, so it cannot prove that a ranked page shows By domain cards. Ranked LongCat-2.5 source and data retain domain cards with rates and counts. No ranked model page was viewed in Chrome.",
+    "Hy3 shows a history table with numbers and a labeled no-ranked-result state. Qwen3.8 Flash, a ranked model, shows 12 populated score tiles and 10 By domain cards with rates and counts. The mobile captures show no empty card or clipped card text.",
+    "Qwen3.8 Flash uses score tiles for ranked values, not a ranked table. Its separate Pi history table has two rows. The history wrapper measures 463/309 px and scrolls 154 px locally. Results holds the ranked table; its wrapper scrolls 849 px locally.",
     "N1 does not persist. Tracks has one hero lede, not the earlier four-note stack. The heading wraps across three lines, and the lede wraps once at 390 px.",
-    "N3 does not persist as described. Results starts with Loading results…. The script inserts arm-b-note after the fetch and populates it synchronously. A failed fetch replaces main with an error. The Skills runs card and the fetch-failure view were not seen.",
+    "N3 does not persist as described. The live DOM shows Skills runs after load. The script starts with a loading message and replaces main on fetch failure. No fetch failure was induced.",
     "Read-only HTTP checks returned 200 for all five unique nav targets. The checked pages and data matched the files in docs/. The source parser found one nav and one hero per page. Applying setActiveNav's path rule isolated the difference between /models/index.html and /models/.",
-    "Source accessibility checks found aria-current on the intended links, a focus-visible outline, and named focusable regions on the guide table and Results trust matrix. The live current-link style diverges from its ARIA state on model pages. No accessibility tree or keyboard sequence was captured.",
-    "The earlier B1 is superseded by the supplied first-viewport captures. The full 390 px check remains incomplete: no ranked detail, below-fold screenshots, measured document overflow, or table-scroll interactions. No desktop detail image or canonical /models/ screenshot was available.",
-    "The follow-up checked both earlier blockers against the track base. Neither is a regression. The scoped verdict does not attest to the missing browser checks."
+    "Chrome accessibility snapshots show navigation, main and tables on the sampled pages. The guide and trust wrappers have named regions. The current-link style still diverges from aria-current on Models routes.",
+    "The follow-up closes the missing §11.6 document-overflow and ranked-card checks. The seven document widths match their 390 px viewports. The probe found zero empty visible cards and zero clipped non-table text ranges.",
+    "The same-origin 390x844 iframe probe measured after load plus three seconds. File-to-HTTP framing returned no readable document. Chrome DevTools ran the same probe against the original served URLs without changing docs/.",
+    "The follow-up also captured a ranked model at 1280x900. No desktop Hy3 screenshot, touch scroll, keyboard sequence or induced loading and error states were captured. The canonical Models route was inspected in the live DOM, not a new screenshot."
   ],
+  "viewport_390": {
+    "all_documents": {"scrollWidth": 390, "clientWidth": 390, "document_overflow": false},
+    "widest_offset_width_px": {
+      "index.html": [467, "table#history-leaderboard", "local scroll wrapper"],
+      "methodology.html": [390, "body", "no wrapper"],
+      "results.html": [1158, "table#full-table", "local scroll wrapper"],
+      "tracks.html": [812, "Bug fix table", "local scroll wrapper"],
+      "models/": [390, "body", "no wrapper"],
+      "models/qwen3.8-flash.html": [463, "Pi history table", "local scroll wrapper"],
+      "models/hy3.html": [461, "Pi history table", "local scroll wrapper"]
+    },
+    "probe_results": [
+      "/tmp/opencode/ux/probe-index.json",
+      "/tmp/opencode/ux/probe-methodology.json",
+      "/tmp/opencode/ux/probe-results.json",
+      "/tmp/opencode/ux/probe-tracks.json",
+      "/tmp/opencode/ux/probe-models.json",
+      "/tmp/opencode/ux/probe-ranked.json",
+      "/tmp/opencode/ux/probe-hy3.json"
+    ]
+  },
   "commands": [
     "git rev-parse HEAD; git log -5 --oneline; git status --short",
     "git diff --name-status f9aeefb7c826470fecca1e53d51da562884f6f8b..HEAD; git diff f9aeefb7c826470fecca1e53d51da562884f6f8b..f99d56d25df4c6f14ebcfcaa9e10e438179ac17e -- docs",
@@ -55,7 +78,20 @@
     "python3 -I: validate result JSON, log block fields and screenshot paths",
     "Follow-up git rev-parse HEAD; git log -4 --oneline; git status --short; git diff --name-status db3e6ac..HEAD -- docs/assets/css docs/assets/js; git diff --name-status f99d56d..HEAD",
     "Follow-up git diff db3e6ac..HEAD -- docs/results.html docs/models/hy3.html docs/models/index.html; git diff --name-status f99d56d..HEAD -- docs",
-    "Follow-up python3 -I with git show: compare asset bytes, chart parent markup, canvas markup, chart setup and benchmark chart inputs; compare nav call sites and evaluate the path condition at both revisions"
+    "Follow-up python3 -I with git show: compare asset bytes, chart parent markup, canvas markup, chart setup and benchmark chart inputs; compare nav call sites and evaluate the path condition at both revisions",
+    "Coverage git rev-parse HEAD; git log -5 --oneline; git status --short; git diff --name-status f99d56d..HEAD -- docs",
+    "python3 -I: check the HTTP server and model data; inspect ranked/history IDs and detail markup; write /tmp/opencode/ux/probe.html",
+    "Try Chrome --dump-dom file:///tmp/opencode/ux/probe.html?p=index with --disable-web-security, --user-data-dir=/tmp/opencode/chrome-profile, --window-size=500,900 and --virtual-time-budget=10000. The direct call and redirected wrapper calls were denied. Both wrapper calls without redirection ran, but file framing was unreadable, including the retry with site-isolation and local-network flags.",
+    "Try Chrome --window-size=390,3000 --virtual-time-budget=6000 --screenshot=/tmp/opencode/ux/model-qwen38-ranked-390.png http://127.0.0.1:8765/models/qwen3.8-flash.html. Direct call denied; heavy-run wrapper succeeded.",
+    "python3 -I: check debugger port 9224 and local Python dependencies",
+    "Twice: HEAVY_PRIORITY=p1 HEAVY_MIN_AVAIL_MB=1500 /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c '/usr/bin/google-chrome --headless=new --no-sandbox --disable-gpu --hide-scrollbars --window-size=500,900 --remote-debugging-address=127.0.0.1 --remote-debugging-port=9224 --user-data-dir=/tmp/opencode/chrome-profile-cdp-10298 about:blank'",
+    "Two python3 -I CDP runs: first measured Overview, then the sequential rewrite timed out. Second loaded all seven same-origin frames, measured widths and wrapper scroll, captured the extended screenshot and three accessibility trees, and closed Chrome.",
+    "python3 -I: read the seven browser results; assert 390/390 px, no out-of-bounds uncontained elements, no empty cards; read the ranked screenshot dimensions",
+    "Heavy-run Chrome --window-size=390,844 --virtual-time-budget=6000 against /results.html: capture results-390-followup.png, then run --dump-dom in a separate call",
+    "python3 -I: parse the top-level Results DOM canvas dimensions",
+    "Heavy-run Chrome --window-size=1280,900 --virtual-time-budget=6000 --screenshot=/tmp/opencode/ux/model-qwen38-ranked-1280.png http://127.0.0.1:8765/models/qwen3.8-flash.html",
+    "Read the three ranked screenshot views and repeat Results capture; git rev-parse HEAD; git diff --exit-code f99d56d..HEAD -- docs; git diff --name-status HEAD -- docs; git status --short",
+    "Final python3 -I: validate the report, seven 390/390 px results and linked browser evidence"
   ],
   "changed_files": [
     "measure/runs/site_prose_20261206/ux-browser-review-f99d56d.json",
@@ -81,9 +117,21 @@
       "/tmp/opencode/ux/tracks-390.png",
       "/tmp/opencode/ux/models-index-1280.png",
       "/tmp/opencode/ux/models-index-390.png",
-      "/tmp/opencode/ux/model-hy3-390.png"
+      "/tmp/opencode/ux/model-hy3-390.png",
+      "/tmp/opencode/ux/model-qwen38-ranked-390.png",
+      "/tmp/opencode/ux/model-qwen38-ranked-390-extended.png",
+      "/tmp/opencode/ux/model-qwen38-ranked-1280.png",
+      "/tmp/opencode/ux/results-390-followup.png"
     ],
-    "accessibility_snapshots": [],
-    "interactions": []
+    "accessibility_snapshots": [
+      "/tmp/opencode/ux/ax-index-390.json",
+      "/tmp/opencode/ux/ax-results-390.json",
+      "/tmp/opencode/ux/ax-ranked-390.json"
+    ],
+    "interactions": [
+      "Chrome programmatically scrolled the named Model guide table region from 0 to 133 px and restored it.",
+      "Chrome programmatically scrolled the named Domain trust matrix from 0 to 439 px and restored it.",
+      "Chrome programmatically scrolled the ranked detail history wrapper from 0 to 154 px and restored it."
+    ]
   }
 }

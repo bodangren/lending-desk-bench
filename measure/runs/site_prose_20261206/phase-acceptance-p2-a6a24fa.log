@@ -1,0 +1,21 @@
+Route: openai/gpt-6.2-sol#high (run_id 10305)
+Audited HEAD and role base: a6a24fa5adedef02a57c5a98d3060ffe7a317209. Phase base: 8a2683f320e942db42f16bc5974397fde3a3bdca.
+Independent FR-9 count: base 5756; historical Green 542; audited HEAD 574; budget 575.
+All 11 Phase 2 task SHAs match the historical Green log. The committed files retain R1–R6 and K1–K5. F9 remains deferred in plan task 3c.8.
+The prerequisite product files match. Commit 21ee7f0 qualifies for the test-only exception. The two record commits touch paths outside that exception.
+The browser extension is pending. The existing UX result does not cover 390 px document overflow or a ranked model's domain cards.
+Two changed pipelines still have obsolete test expectations outside the focused gate. The model detail footer back-link remains deleted outside R1–R6.
+The fresh heavy-run gates did not start. The recorded Green counts are historical evidence only.
+MEASURE_AGENT_RESULT
+role: phase-acceptance
+status: blocked
+track: site_prose_20261206
+phase: Phase 2: Trim the prose and remove the extraneous elements
+commits: none
+tests_run: none; prerequisite browser and HEAD evidence is incomplete
+files_changed: phase-acceptance-p2-a6a24fa.json, phase-acceptance-p2-a6a24fa.log
+plan_updates: none
+known_failures: F1 prerequisite HEAD; F2 incomplete browser checks; F3 stale pipeline tests; F4 missing model footer link
+handoff: Route F3 and F4 to the owning roles. Refresh prerequisites on the resulting current HEAD, including ranked-model and overflow checks at 390 px. Then rerun acceptance.
+END_MEASURE_AGENT_RESULT
+RESULT: FAIL

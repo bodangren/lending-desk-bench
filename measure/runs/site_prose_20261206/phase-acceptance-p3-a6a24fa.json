@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "role": "phase-acceptance",
+  "track": "site_prose_20261206",
+  "phase": "Phase 3: Review, acceptance and closeout",
+  "baseline_sha": "a6a24fa5adedef02a57c5a98d3060ffe7a317209",
+  "phase_base_sha": "eb9c7c95f4c09f0e93fcdeaf3092fda167422fd4",
+  "role_base_sha": "a6a24fa5adedef02a57c5a98d3060ffe7a317209",
+  "audited_head_sha": "a6a24fa5adedef02a57c5a98d3060ffe7a317209",
+  "status": "fail",
+  "summary": "Run 10306 verified the Phase 3 task record and independently counted 574 of 575 words. Acceptance remains blocked by prerequisite commit scope, incomplete 390 px browser evidence and open Phase 3b findings. No fresh acceptance gate ran.",
+  "blocking_findings": [
+    "F1 [Blocker] phase-acceptance: The five prerequisite results target f99d56d, not a6a24fa. Commit 21ee7f0 qualifies for the test-only exception. Commits ee5172d and a6a24fa change plan or debt records outside measure/runs/. The orchestrator ruling confirms product coverage. The acceptance role still requires the same HEAD or the specified test-only exception.",
+    "F2 [Blocker] UX browser review: The 390 px extension is pending. The result does not measure page overflow or show the By domain cards on a ranked model page. Test strategy lines 808–816 require this live evidence. Static checks do not replace it.",
+    "F3 [Blocker] Phase 3b remediation: Phase 3b acceptance reports open test and rebuild gaps. The shared-note checker uses benchmark data and ignores the render condition at prose-budget.test.ts:518–537. Tracks renders its note from tracks.json at docs/tracks.html:109–124,138–140. This leaves part of the original test finding open. Route implementation findings through the Phase 3b result."
+  ],
+  "nonblocking_findings": [
+    "N1 [Nit] track record: The registry row still says Phase 3b fix round. Test strategy lines 440–455 still name the pre-3d routing and four acceptance results. The current successor map in plan.md:727–749 includes Phase 3d. Align the records before final acceptance."
+  ],
+  "evidence": [
+    "HEAD and role base both equal a6a24fa5adedef02a57c5a98d3060ffe7a317209. The only unrelated working paths are the three PM-owned untracked paths.",
+    "Phase base is eb9c7c9. Test strategy line 59 specifies the commit that closes task 2.11. Commit eb9c7c9 records that closure and cites 48e0e57 as the implementation HEAD. The historical Review A result and plan role-gate command both use eb9c7c9.",
+    "At b300fbf, the Phase 3 section had seven open task markers. At a6a24fa, the same section has only 3.1 [x]. Commit 2bfbb12 contains the original Review A result and log. The plan records the fail verdict and audited SHA, not a passing review.",
+    "The successor map is 3.2→3c.2, 3.3→3c.3, 3.4→3c.4, 3.5→3c.5, 3.6→the phase acceptances including 3c.6c, and 3.7→3c.7. The review tasks have result records. The acceptance tasks remain scheduled. The status checker lists Phase 3c alone for this track, with 7/12 remaining.",
+    "Round 1 blockers went to Phase 3b. Red 72fee5e added page-local note checks and Green 93b630b updated the prose and restored the list markup. Round 2 found residual F2 and F3 plus F10–F12. Phase 3d Red 2f7fc69 and Green 67b1b7a addressed them.",
+    "The failure-mode block matches the original source, with the base fallback restored. The current methodology states the A–H limit and the coverage rule. The Results lede separates the score table from the heatmap. All five restored export keys hold empty strings.",
+    "F9 remains in the owner-owned deletion task 3c.8. This historical phase audit needs no decision on that task.",
+    "Both successor acceptances report fail at a6a24fa. Phase 3d identifies the earlier-HEAD and browser evidence gaps. Phase 3b also identifies a hardcoded count rule, missed shared-note and ranked hero checks, and missing guide rebuild proof.",
+    "I confirmed the shared-note file mismatch. I also confirmed that Green reports a manual index edit and no guide rebuild at green-c1824b5.log:115. Task 3b.3 requires the rebuild at plan.md:594–597 and discloses the deviation at line 622.",
+    "Independent FR-9 count from committed blobs: base 5390 static + 344 benchmark + 22 tracks = 5756. Current 476 static + 90 benchmark + 8 tracks = 574. Fixture baselineCount=5756 and currentCount=574. The budget is floor(5756/10)=575.",
+    "A static scan found one nav, one hero and one active link in the markup of all 31 pages. All five nav targets resolve on disk. This does not prove the live active link. The four removed pages and templates are absent. The three pipelines have no references to those removed HTML files.",
+    "The five f99d56d prerequisite JSONs report pass with zero blockers. Outside measure/, the only diff to a6a24fa is the added adversarial test. No product remediation landed after f99d56d. The record commits still fall outside the phase-acceptance prerequisite exception.",
+    "A5: The plan contains no PASS=N, FAIL=0 or all-checks-pass claim. Task 3.1 accurately records a failing audit. Its seven open markers at the historical HEAD match the plan's recorded gate diagnosis. The current phase has no false pass claim.",
+    "The phase adds no framework contract test, checker or framework filter. A3, A4 and A7 are out of scope. The registry changed, so A6 applies to the track row. That row makes no resolution claim.",
+    "Green log lines 56–60 record prior exits of zero: 28 prose-budget tests, 8 one-header tests, 7 update-pages tests, 16 PROJECT_CHECKS tests and PROJECT_LINT. These are not fresh acceptance runs. The browser prerequisite remains incomplete."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git status --short --branch",
+    "git show eb9c7c9 -- measure/tracks/site_prose_20261206/plan.md; git show --stat 2bfbb12",
+    "git log --format='%h %s' --name-status eb9c7c9..a6a24fa --grep='^\\(measure\\|test\\|feat\\|docs\\)(site_prose)'",
+    "git log --format=oneline --name-status f99d56d..a6a24fa; git diff --name-status f99d56d..a6a24fa -- . ':!measure'",
+    "python3 ~/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py status --repo /home/daniebo/Desktop/lending-desk-bench",
+    "python3 -I read-only count of committed HTML text and fixture-listed JSON values at db3e6ac and a6a24fa",
+    "python3 -I read-only marker, nav, deletion, fallback and export checks",
+    "git diff 062ce15..f99d56d -- docs/methodology.html docs/results.html harness/export-site-data.py",
+    "rg -ni 'pass\\s*=\\s*[0-9]+.*fail\\s*=\\s*0|all checks pass' measure/tracks/site_prose_20261206/plan.md",
+    "git diff eb9c7c9..a6a24fa -- measure/tracks.md"
+  ],
+  "changed_files": [
+    "measure/runs/site_prose_20261206/phase-acceptance-p3-a6a24fa.json",
+    "measure/runs/site_prose_20261206/phase-acceptance-p3-a6a24fa.log"
+  ],
+  "test_strategy_violations": [
+    "The scoped browser pass does not cover the 390 px overflow and ranked detail checks in test-strategy.md:808–816.",
+    "The shared-note case does not exercise the tracks.json note or its render condition as required by test-strategy.md:659–662."
+  ],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "retry_audit",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis": "correctness", "score": 4, "evidence": "The status checker lists no open task in Phase 3, and the committed FR-9 count is 574 of 575."},
+    {"axis": "test_meaning", "score": 3, "evidence": "red-f9aeefb.log:39 records two failures, and green-5adcc01.log:56 records 28 passes."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "git diff f99d56d..a6a24fa outside measure/ shows only the new adversarial test."},
+    {"axis": "evidence_quality", "score": 3, "evidence": "ux-browser-review-f99d56d.json:35–41 states which live checks remain incomplete."}
+  ],
+  "reviewer_ratings": [
+    {"reviewer_role": "review-a", "reviewer_route": "minimax-cn-coding-plan/MiniMax-M3.1-Flash", "agreed": true, "score": 4, "evidence": "review-a-b300fbf.json:6–8 identifies the original test and markup gaps, and 2bfbb12 records the failure."},
+    {"reviewer_role": "review-a", "reviewer_route": "openai/gpt-6.2-sol#high", "agreed": true, "score": 5, "evidence": "git diff 062ce15..f99d56d confirms that round 2 identified the missing fallback and export keys before the fixes."},
+    {"reviewer_role": "review-a", "reviewer_route": "openai/gpt-6.2-sol#high", "agreed": true, "score": 5, "evidence": "docs/results.html:294 matches the base fallback, and the independent recount confirms the round 3 budget."},
+    {"reviewer_role": "review-b", "reviewer_route": "opencode/deepseek-v4.1-flash#high", "agreed": true, "score": 4, "evidence": "The five export values are strings in committed data, and the four removed HTML paths are absent."},
+    {"reviewer_role": "review-c", "reviewer_route": "opencode/hy4-flash-free#high", "agreed": true, "score": 4, "evidence": "A static scan confirms the 31-page markup result but cannot prove the live Models highlight."},
+    {"reviewer_role": "adversarial", "reviewer_route": "openai/gpt-6.2-sol#high", "agreed": true, "score": 4, "evidence": "adversarial-f99d56d.log:17–23 records 19 passes and exit zero for the test added in 21ee7f0."}
+  ]
+}

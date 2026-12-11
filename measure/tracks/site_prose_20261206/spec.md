@@ -680,8 +680,8 @@ every round.
 - Reason: F21 found that the published guide note has no visible owning label
   and that a page-only edit does not persist.
 - Change: Phase 3c holds one phase-acceptance task for each delivery phase
-  (Phase 1, Phase 2, Phase 3 and Phase 3b) and one closeout task. The final
-  acceptance requires those results, and it runs before the closeout.
+  (Phase 1, Phase 2, Phase 3, Phase 3b and Phase 3d) and one closeout task.
+  The final acceptance requires those results, and it runs before the closeout.
 - Reason: F28 found that Final Acceptance was an open plan task when the role
   requires no open task, and that the plan scheduled one phase result where the
   role requires one per phase.

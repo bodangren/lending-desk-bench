@@ -1,0 +1,45 @@
+Route: openai/gpt-6.2-sol#high
+run_id: 10306
+Audited HEAD and role base: a6a24fa5adedef02a57c5a98d3060ffe7a317209
+Phase base: eb9c7c95f4c09f0e93fcdeaf3092fda167422fd4
+Phase 2 implementation HEAD: 48e0e57cb9d1492cc1b6042f6fb628dad3465c98
+
+Phase 3 marker check: b300fbf had seven open markers. At a6a24fa, only 3.1 [x] remains.
+The original Review A result is fail at b300fbf. Commit 2bfbb12 records the result and log.
+The other tasks have successors in Phase 3c. Phase 3b and Phase 3d contain the fix rounds.
+Checker status for the track: Phase 3c: Review and acceptance after the fix round (7/12 remaining).
+The checker lists no open Phase 3 task.
+
+Independent prose recount from committed blobs:
+Baseline: 33 pages, 5390 static + 344 benchmark + 22 tracks = 5756.
+Current: 31 pages, 476 static + 90 benchmark + 8 tracks = 574.
+Budget: 575 words. The fixture agrees with both counts.
+Static nav check: 31 pages, zero violations. This does not prove the live active link.
+The four removed paths are absent. The failure-mode block matches the base.
+The five restored export fields are empty strings.
+
+All five required audits name f99d56d. Commit 21ee7f0 qualifies for the test-only exception.
+Commits ee5172d and a6a24fa change Measure plan or debt records outside measure/runs/.
+The orchestrator ruling confirms that those commits do not change product bytes.
+The acceptance role requires the same HEAD or the specified test-only exception.
+The 390 px browser extension is pending. The existing result lacks measured overflow and a ranked model card check.
+Phase 3d acceptance reports fail for the same prerequisite gaps.
+Phase 3b acceptance reports fail for additional test and rebuild gaps.
+The shared-note test does not read the live Tracks data source. Green reports no guide rebuild.
+
+Acceptance gate runs: not run because the prerequisites are incomplete.
+The earlier Green log records zero exits for the three owned tests, PROJECT_LINT and PROJECT_CHECKS.
+Those exits are not evidence of a fresh acceptance run.
+MEASURE_AGENT_RESULT
+role: phase-acceptance
+status: blocked
+track: site_prose_20261206
+phase: Phase 3: Review, acceptance and closeout
+commits: none
+tests_run: Status, read-only static checks and independent count complete; acceptance gates not run because prerequisites are incomplete.
+files_changed: phase-acceptance-p3-a6a24fa.json and phase-acceptance-p3-a6a24fa.log
+plan_updates: none
+known_failures: Prerequisite results bind to f99d56d; 390 px browser evidence is missing; Phase 3b remediation remains open.
+handoff: Route the Phase 3b findings to their owners. Complete the 390 px checks. Refresh the prerequisite audits at the acceptance HEAD. Then rerun the scoped acceptance gates.
+END_MEASURE_AGENT_RESULT
+RESULT: FAIL
