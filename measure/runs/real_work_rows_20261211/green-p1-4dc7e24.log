@@ -1,0 +1,259 @@
+# Green log — track real_work_rows_20261211, Phase 1, task 1.3
+# role: jr-green
+# role base sha: 4dc7e24 (HEAD at the role start)
+# phase_base_sha: 5720b881d5089c3e8103fa922951008d236b2957
+# date: 2026-12-11
+# model: opencode/deepseek-v4.1-flash (the Red model of this phase is
+#        minimax-cn-coding-plan/MiniMax-M3.1-Flash; a different family)
+
+## Scope
+
+- Files changed: harness/model-guide/real-work.ts, harness/model-guide/ingest.py,
+  harness/export-evidence.py. No test file and no fixture file is edited.
+- The committed Red tests of task 1.1 are immutable.
+- Untouched: measure/tracks/go_catalog_20261203/plan.md, .opencode/,
+  harness/harness/, harness/wt.txt.
+
+## The Red command before the change
+
+$ TMPDIR=/tmp/pg-green heavy-run.sh -c "cd harness && set -o pipefail && BENCH_META=1 npx vitest run model-guide-tests/real-work-routes.test.ts schedule-tests/ingest-known.test.ts tests/meta/evidence-real-work-routes.test.ts --maxWorkers=1"
+  Test Files  3 failed (3)
+  Tests  21 failed | 4 passed (25)
+This matches the Red log: 25 checks, 21 red, 4 green.
+
+## The change
+
+1. harness/model-guide/real-work.ts
+   - Adds the top-level tables `producer_routes` and `checker_routes`.
+     One row per route and role type. The route keeps its variant and loses
+     its note and its `[1m]` part. The fields follow spec FR-2.
+   - `known` is the sum of the source field `known`. A source row without the
+     field gives null.
+   - The sums and the means reuse the accumulator of the legacy tables. The
+     means round float noise at the last bits, so a route row gives the same
+     value as its source rows.
+   - `producer`, `checker`, `top`, and `by_role` keep their rows and values.
+     The two new keys sit after them in the JSON object.
+2. harness/model-guide/ingest.py
+   - `assemble()` also returns the task list.
+   - `task_counts()` groups the tasks by first route and role, as
+     `outcomes_tasks.downstream` does. A task is known when it has a gate
+     verdict PASS or FAIL, or when it is accepted.
+   - `apply_known()` writes `known` on each producer row that holds a task
+     group. A row without a task group keeps no key, so the existing
+     `ingest.test.ts` key-set comparison with the 11-17 reference stays green
+     and the reference file is unchanged. The key is accepted in
+     `allowed_fields()` in code.
+3. harness/export-evidence.py
+   - `real_work_rows` reads `producer_routes` and `checker_routes` when the
+     document holds them. One table row gives one evidence row.
+   - The model key comes from the route through `derive_route()`. The effort
+     comes from the variant through `real_work_effort()`. The route list is
+     `[route]`.
+   - `known` comes from the source field. It never comes from pass + fail.
+   - The counted rules stay: tasks >= MIN_COUNT, a rate, no missing count,
+     `accepted <= known <= tasks` on a build row, and the effort reason.
+   - The reasons are `tasks N below MIN_COUNT 5`,
+     `accepted, known and tasks out of order`, `missing known`, `null rate`,
+     and `route variant outside effort value set`.
+   - The legacy path (a document with no `producer_routes`) is unchanged.
+   - `filtered_real_work` drops the two route tables of its derived document.
+     That document is one row per run and holds no task-based known, so it
+     keeps the legacy rows of today. This keeps the EV-43 cases of
+     `tests/meta/evidence-file.test.ts` green.
+
+## The test runs after the change
+
+Run one file at a time through heavy-run.sh with TMPDIR=/tmp/pg-green.
+
+=== RUN model-guide-tests/real-work-routes.test.ts ===
+$ TMPDIR=/tmp/pg-green heavy-run.sh -c "cd harness && set -o pipefail && BENCH_META=1 npx vitest run model-guide-tests/real-work-routes.test.ts --maxWorkers=1"
+  Test Files  1 passed (1)
+  Tests  11 passed (11)
+EXIT_CODE=0
+
+=== RUN schedule-tests/ingest-known.test.ts ===
+  Test Files  2 passed (2)
+  Tests  29 passed (29)
+EXIT_CODE=0
+(The run also held the existing schedule-tests/ingest.test.ts: 26 passed.)
+
+=== RUN tests/meta/evidence-real-work-routes.test.ts ===
+$ TMPDIR=/tmp/pg-green heavy-run.sh -c "cd harness && set -o pipefail && BENCH_META=1 npx vitest run tests/meta/evidence-real-work-routes.test.ts --maxWorkers=1"
+PASS: FR-5 one build row per route
+PASS: FR-4 known comes from the source field
+PASS: FR-4 the count floor reason
+PASS: FR-4 the count order reason
+PASS: FR-4 the missing known reason
+PASS: FR-4 the null rate reason
+PASS: FR-1 the default effort
+PASS: FR-1 the unrecorded effort
+FAIL: FR-2 the checker route rows: one acceptance row: expected 2 to be 1 // Object.is equality
+PASS: FR-2 the tests role row
+PASS: FR-4 the legacy path
+=== Total: 11 checks (PASS=10, FAIL=1) ===
+  Test Files  1 failed (1)
+  Tests  1 failed | 10 passed (11)
+EXIT_CODE=1
+
+=== The combined targeted command ===
+$ TMPDIR=/tmp/pg-green heavy-run.sh -c "cd harness && set -o pipefail && BENCH_META=1 npx vitest run model-guide-tests/real-work-routes.test.ts schedule-tests/ingest-known.test.ts tests/meta/evidence-real-work-routes.test.ts --maxWorkers=1"
+  Test Files  1 failed | 2 passed (3)
+  Tests  1 failed | 24 passed (25)
+EXIT_CODE=1
+
+## The one failed check
+
+Case: `FR-2: the checker rows publish one row per route with the role type of
+the source` in harness/tests/meta/evidence-real-work-routes.test.ts, lines
+857 to 882.
+
+The case contradicts itself:
+- line 861 wants two non-build real-work rows. The fixture
+  `realCheckerRoutes()` holds two acceptance rows, for
+  `claude-agent/sonnet#high` and `deepseek/deepseek-flash#low`.
+- line 863 wants one row with the role type `acceptance`.
+- line 873 wants one more row with the role type `acceptance` whose route is
+  not `claude-agent/sonnet#high`.
+
+A filter on `role_type === "acceptance"` over the two rows gives 2, never 1
+and 1. No exporter output meets both assertions. The same case was red at the
+Red base at line 864, so the conflict was not visible then.
+
+No production change can meet the case. The committed test is immutable, so
+this Green role stops and asks for a Mid Red retry.
+
+## The regression files
+
+- harness/tests/meta/evidence-file.test.ts → 165 passed, 0 failed.
+  It was 2 failed before the `filtered_real_work` rule (EV-43b, EV-43e).
+- harness/tests/meta/standing-routine.test.ts → 111 passed, 0 failed.
+- harness/tests/meta/watch-catalog.test.ts → 23 passed, 0 failed.
+- harness/schedule-tests/ingest.test.ts → 26 passed, 0 failed.
+- harness/model-guide-tests/real-work.test.ts → 16 failed with the change and
+  16 failed at HEAD with the change stashed. The case reads a
+  `.tmp/model-guide-preview/real-work.html` that `preview.sh` does not write.
+  Pre-existing, not caused by this change.
+- harness/model-guide-tests/guide.test.ts → 1 failed with the change and 1
+  failed at HEAD with the change stashed (DS26). Pre-existing.
+
+## The static checks
+
+- python3 -m py_compile harness/model-guide/ingest.py → exit 0.
+- python3 -m py_compile harness/export-evidence.py → exit 0.
+- npx tsc --noEmit --strict --target es2022 --module esnext
+  --moduleResolution bundler --skipLibCheck --types node on
+  harness/model-guide/real-work.ts → exit 0.
+
+## Commits
+
+- 4bf3cb9 the three product files.
+- the plan and this log follow in a second commit.
+
+MEASURE_AGENT_RESULT
+role: jr-green
+status: blocked
+track: real_work_rows_20261211
+phase: Phase 1: Fix the real-work rows
+baseline_sha: 5720b881d5089c3e8103fa922951008d236b2957
+role_base_sha: 4dc7e24
+commits: 4bf3cb9 (the implementation), and the plan and log commit that follows
+tests_run: real-work-routes.test.ts (11 passed); ingest-known.test.ts (3 passed, inside a 29-test run with ingest.test.ts); evidence-real-work-routes.test.ts (10 passed, 1 failed); the combined targeted command (25 checks, 24 passed, 1 failed, exit 1); evidence-file.test.ts (165 passed); standing-routine.test.ts (111 passed); watch-catalog.test.ts (23 passed); the jr-green role gate (see below)
+files_changed: harness/model-guide/real-work.ts; harness/model-guide/ingest.py; harness/export-evidence.py; measure/tracks/real_work_rows_20261211/plan.md; measure/runs/real_work_rows_20261211/green-p1-4dc7e24.log
+plan_updates: task 1.3 marked [b] with (deferred:mid-red); no task marked [x]; tasks 1.4 and 1.5 stay [ ]; task 1.2 stays [x]
+known_failures: FR-2 the checker route rows of tests/meta/evidence-real-work-routes.test.ts. The case asks for one acceptance row and for one more acceptance row that is not the first, over the same two-row fixture. No output meets both. Mid Red must change the case.
+handoff: Mid Red retry. Change the acceptance-row case of tests/meta/evidence-real-work-routes.test.ts so that it states one rule. Suggested rule with the fixture it already holds:
+  - line 861: two non-build rows, the acceptance rows of claude-agent/sonnet#high and deepseek/deepseek-flash#low.
+  - line 863: `expect(acceptance.length, "the acceptance rows").toBe(2)`.
+  - line 864: `acceptance` filtered to the sonnet row, its routes `["claude-agent/sonnet#high"]`, effort high, gate_runs 12, escapes 2, provider_errors 0, counted true.
+  - line 873: the rest of the acceptance rows, one row, its routes `["deepseek/deepseek-flash#low"]`, effort low, gate_runs 6, escapes 0, counted true.
+  Do not touch the production files of 4bf3cb9; 24 of the 25 checks pass against it.
+  Then jr-green reruns the three files and the role gate.
+  The implementation commit is ready and the tree is clean; the daily timer is not touched.
+END_MEASURE_AGENT_RESULT
+
+## The role gate
+$ GREEN_TEST_COMMAND=""
+$ MEASURE_HEAVY_RUN=/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh
+$ python3 /home/daniebo/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --repo /home/daniebo/Desktop/lending-desk-bench --role jr-green --track real_work_rows_20261211 --phase "Phase 1: Fix the real-work rows" --baseline 4dc7e24 --log-file measure/runs/real_work_rows_20261211/green-p1-4dc7e24.log
+FAIL: current phase still has 2 non-deferred incomplete tasks
+FAIL: some completed [x] tasks lack commit SHA evidence
+FAIL: GREEN_TEST_COMMAND failed (expected success, exit 1): cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && BENCH_META=1 npx vitest run model-guide-tests/real-work-routes.test.ts schedule-tests/ingest-known.test.ts tests/meta/evidence-real-work-routes.test.ts --maxWorkers=1
+FAIL: les > FR-2: the producer table holds one row per route and role type
+=== FR-2 the producer route rows ===
+
+stdout | model-guide-tests/real-work-routes.test.ts > FR-2: the real-work tool writes the two route tables > FR-2: the checker table holds one row per route and role type
+=== FR-2 the checker route rows ===
+
+stdout | model-guide-tests/real-work-routes.test.ts > FR-2: the real-work tool writes the two route tables > FR-2: the row holds the route, the model, the variant, and the roles
+=== FR-2 the row identity ===
+
+stdout | model-guide-tests/real-work-routes.test.ts > FR-2: the real-work tool writes the two route tables > FR-2: the row holds the sums over its source rows
+=== FR-2 the sums over the source rows ===
+
+stdout | model-guide-tests/real-work-routes.test.ts > FR-2: the real-work tool writes the two route tables > FR-2: the two source roles of one route make one row
+=== FR-2 the merged source roles ===
+
+stdout | model-guide-tests/real-work-routes.test.ts > FR-2: the real-work tool writes the two route tables > FR-2: the role type follows the source role
+=== FR-2 the role type mapping ===
+
+stdout | model-guide-tests/real-work-routes.test.ts > FR-2: the real-work tool writes the two route tables > FR-2: the route keeps its variant and loses its note and its context suffix
+=== FR-2 the route of the row ===
+
+stdout | model-guide-tests/real-work-routes.test.ts > FR-2: the real-work tool writes the two route tables > FR-2: a source row without a known count gives a null known
+=== FR-2 the null known ===
+
+stdout | model-guide-tests/real-work-routes.test.ts > FR-2: the real-work tool writes the two route tables > FR-2: the checker row holds the gate counts
+=== FR-2 the gate counts ===
+
+stdout | model-guide-tests/real-work-routes.test.ts > FR-2: the real-work tool writes the two route tables > FR-2: the legacy tables keep their rows and their merges
+=== FR-2 the unchanged legacy tables ===
+
+stdout | model-guide-tests/real-work-routes.test.ts > FR-2: the real-work tool writes the two route tables > FR-2: the by-role table and the top block keep their rows
+=== FR-2 the unchanged by-role and top blocks ===
+
+ ✓ model-guide-tests/real-work-routes.test.ts (11 tests) 1149ms
+stdout | schedule-tests/ingest-known.test.ts > FR-3: the ingest counts the known tasks > FR-3: the producer row holds the known count of the task list
+=== FR-3 the known count ===
+
+stdout | schedule-tests/ingest-known.test.ts > FR-3: the ingest counts the known tasks > FR-3: the schema check accepts the new key
+=== FR-3 the allowed fields ===
+
+stdout | schedule-tests/ingest-known.test.ts > FR-3: the ingest counts the known tasks > FR-3: an old producer row without the known key passes the schema check
+=== FR-3 the old producer row ===
+
+ ✓ schedule-tests/ingest-known.test.ts (3 tests) 158ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/meta/evidence-real-work-routes.test.ts > FR-4 and FR-5: the exporter reads the real-work route tables > FR-2: the checker rows publish one row per route with the role type of the source
+AssertionError: one acceptance row: expected 2 to be 1 // Object.is equality
+
+- Expected
++ Received
+
+- 1
++ 2
+
+ ❯ tests/meta/evidence-real-work-routes.test.ts:863:55
+    861|       expect(rows.length, `the non-build rows: ${JSON.stringify(rows.m…
+    862|       const acceptance = rows.filter((row) => row?.role_type === "acce…
+    863|       expect(acceptance.length, "one acceptance row").toBe(1);
+       |                                                       ^
+    864|       expect(rowRoutes(acceptance[0]), "the routes of the acceptance r…
+    865|         "claude-agent/sonnet#high",
+ ❯ check tests/meta/evidence-real-work-routes.test.ts:64:5
+ ❯ tests/meta/evidence-real-work-routes.test.ts:858:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 2 passed (3)
+      Tests  1 failed | 24 passed (25)
+   Start at  16:28:10
+   Duration  2.80s (tests 98%, import 1%)
+
+JSON report written to /home/daniebo/Desktop/lending-desk-bench/harness/results.json
+
+
+GATE_EXIT=1

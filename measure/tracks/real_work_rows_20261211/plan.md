@@ -99,18 +99,34 @@ result is exit 0 with `new_red` 0.
   - The gate ran the RED_TEST_COMMAND with the three new files. The command exits 1 with 25 checks, 21 red, and 4 green.
   - The Red log names each failing case: `measure/runs/real_work_rows_20261211/red-p1-5720b88.log`.
   - The log ends with the `MEASURE_AGENT_RESULT` block and the handoff for Green.
-- [ ] 1.3 Green: Change the three product files in the smallest way that
-  passes the Red cases. Owner role: jr-green.
-  In `harness/model-guide/real-work.ts`, add the tables `producer_routes` and
-  `checker_routes`. Keep the existing tables unchanged. Do not change the
-  output of page B.
-  In `harness/model-guide/ingest.py`, add the field `known` to each producer
-  row. Accept the key in `allowed_fields()`. Compute the value from the
-  `tasks` list of `assemble()`.
-  In `harness/export-evidence.py`, read the new tables when the real-work
-  document holds them. Take `known` from the source field. Keep today's
-  behavior for a document with no `producer_routes` table.
-  Owner role: jr-green.
+- [b] 1.3 Green: Change the three product files in the smallest way that
+  passes the Red cases. Owner role: jr-green. (deferred:mid-red)
+  Evidence:
+  - Implementation commit `4bf3cb9`. It holds the three product files and no
+    test file.
+  - `real-work-routes.test.ts` → 11 passed. `ingest-known.test.ts` → 3 passed.
+  - `evidence-real-work-routes.test.ts` → 10 passed, 1 failed:
+    `FR-2 the checker route rows: one acceptance row: expected 2 to be 1`.
+    The case contradicts itself: line 861 wants two non-build rows
+    (`claude-agent/sonnet#high`, `deepseek/deepseek-flash#low`), line 863
+    wants one acceptance row, and line 873 wants one acceptance row that is
+    not `claude-agent/sonnet#high`. No exporter output meets both.
+  - The other 24 checks pass, including the three real cases, the count
+    floor, the order reason, the missing known, the null rate, the default and
+    unrecorded efforts, the tests row, and the legacy path.
+  - Regression files: `tests/meta/evidence-file.test.ts` 165 passed,
+    `tests/meta/standing-routine.test.ts` 111 passed,
+    `tests/meta/watch-catalog.test.ts` 23 passed.
+  - Pre-existing red at HEAD with the same counts (the change is stashed):
+    `model-guide-tests/real-work.test.ts` 16 failed (the case reads a
+    `.tmp/model-guide-preview/real-work.html` that `preview.sh` does not
+    write), `model-guide-tests/guide.test.ts` 1 failed (DS26).
+  - `python3 -m py_compile` on `ingest.py` and `export-evidence.py` → exit 0.
+    Strict `tsc` on `real-work.ts` → exit 0.
+  - The filtered aggregate of `filtered_real_work` keeps the legacy tables,
+    because its rows are one row per run and hold no task-based known. This
+    keeps the EV-43 cases of `evidence-file.test.ts` green (FR-4 legacy path).
+  - Blocker: the Mid Red retry must change the acceptance-row case.
 - [ ] 1.4 Green gate: Run the new test files one at a time. Run the existing
   `tests/meta/evidence-file.test.ts`, `tests/meta/standing-routine.test.ts`,
   `tests/meta/watch-catalog.test.ts`, and `model-guide-tests/real-work.test.ts`.
