@@ -1267,7 +1267,7 @@ def route_producer_row(entry, identity, window, evidence_date):
         mean_rework, rework_defect = None, "missing mean_rework"
     defects = (known_defect, task_defect, accepted_defect, pass_defect,
                fail_defect, error_defect, escapes_defect, runs_defect,
-               rate_defect, rework_defect)
+               rework_defect)
     defect = next((item for item in defects if item is not None), None)
     first_round_accepted = (round_int(rate * accepted)
                             if rate is not None and accepted is not None
@@ -1276,7 +1276,7 @@ def route_producer_row(entry, identity, window, evidence_date):
                      if mean_rework is not None and tasks is not None
                      else None)
     role = identity["role"]
-    counted = tasks is not None and tasks >= MIN_COUNT and rate is not None
+    counted = tasks is not None and tasks >= MIN_COUNT
     if tasks is None or tasks < MIN_COUNT:
         counted = False
         reason = "tasks %d below MIN_COUNT %d" % (
@@ -1284,11 +1284,8 @@ def route_producer_row(entry, identity, window, evidence_date):
     elif defect is not None:
         counted = False
         reason = defect
-    elif counted:
-        reason = None
     else:
-        counted = False
-        reason = "null rate"
+        reason = None
     if (counted and role == "build"
             and not (accepted <= known <= tasks)):
         counted = False
