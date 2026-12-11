@@ -586,7 +586,7 @@ The Phase 4 acceptance at `ff8fae3` failed with five findings. F3 and F4
 need a fix round. F1 and F2 need fresh Phase 4 reviews and adversarial
 testing on the integrated HEAD. F5 waits for the owner.
 
-- [ ] 4b.1 Red: Add
+- [x] 4b.1 `bfa2471` Red: Add
   `harness/tests/meta/go-catalog-selector-priced.test.ts` and
   `harness/tests/meta/fixtures/go-catalog/deny-fetch.mjs`. Committed tests
   are immutable, so the new cases live in a new file. The selector cases
@@ -604,7 +604,38 @@ testing on the integrated HEAD. F5 waits for the owner.
   Loopback and `file:` URLs pass. Add a case that NET_GUARD blocks a
   non-loopback fetch from a `run.sh` driver test. The fixture follows the
   NET_GUARD rule of test-strategy.md lines 71-73. Owner role: mid-red.
-- [ ] 4b.2 Red gate: Run the role gate for `mid-red`. The new selector cases
+  `bfa2471`
+  Evidence: the Red command
+  `cd harness && BENCH_META=1 npx vitest run tests/meta/go-catalog-selector-priced.test.ts --maxWorkers=1`
+  through `heavy-run.sh` exits 1 with 2 failed and 4 passed (6). The two
+  failures name the unpriced model `unpriced-served`:
+  `the eligible candidate set holds no served chat model with no valid public price`
+  (the received order holds `unpriced-served` first, and the received counts
+  are candidates=3, eligible=3, untested=3 instead of 2, 2, 2) and
+  `the daily pick never names a served chat model with no valid public price`
+  (the received labeled line reads
+  `DAILY_PICK date=2026-12-04 model=unpriced-served reason=untested last_test=none candidates=3 eligible=3 untested=3`).
+  The four guard cases pass at HEAD:
+  `fixture precondition: the served chat model has no valid public price`,
+  `a priced and served model stays a candidate`,
+  `a priced but unserved model stays excluded as unservable`, and
+  `a free model with explicit zero prices stays eligible`.
+  The net guard command
+  `cd harness && BENCH_META=1 npx vitest run tests/meta/go-catalog-net-guard.test.ts --maxWorkers=1`
+  through `heavy-run.sh` exits 0 with 4 passed (4). Its cases are
+  `blocks a fetch to a non-loopback host` (the probe prints `BLOCKED`),
+  `passes a loopback fetch to the original fetch` (the probe prints
+  `ALLOWED pong`),
+  `passes a file URL to the original fetch` (the probe prints
+  `PASSED-THROUGH TypeError`), and
+  `keeps a run.sh-driving meta test green under the guard` (the inner run of
+  `tests/meta/go-catalog-run-wiring.test.ts` exits 0 with `Test Files  1 passed (1)`
+  and `Tests  6 passed (6)`, and the marker file of the preload holds one
+  `deny-fetch: loaded` line). Strict tsc on the two new files exits 0, and
+  `node --check` on the fixture exits 0. The four suites that drive
+  `daily-pick.ts` stay green with 120 passed (120) and exit 0. Log:
+  `measure/runs/go_catalog_20261203/red-p4b-3e6754c.log`.
+- [~] 4b.2 Red gate: Run the role gate for `mid-red`. The new selector cases
   must fail for the right reason on the current code. The unpriced model
   comes back as a candidate. The fixture cases pass. Owner role: mid-red.
 - [ ] 4b.3 Green: Restore the public price eligibility check in
