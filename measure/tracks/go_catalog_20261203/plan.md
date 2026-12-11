@@ -635,9 +635,17 @@ testing on the integrated HEAD. F5 waits for the owner.
   `node --check` on the fixture exits 0. The four suites that drive
   `daily-pick.ts` stay green with 120 passed (120) and exit 0. Log:
   `measure/runs/go_catalog_20261203/red-p4b-3e6754c.log`.
-- [~] 4b.2 Red gate: Run the role gate for `mid-red`. The new selector cases
+- [x] 4b.2 Red gate: Run the role gate for `mid-red`. The new selector cases
   must fail for the right reason on the current code. The unpriced model
   comes back as a candidate. The fixture cases pass. Owner role: mid-red.
+  `bfa2471b112555186e2b3a1c0a41eb3d0adb1d99`
+  Evidence: the role gate
+  `python3 ~/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --repo . --role mid-red --track go_catalog_20261203 --phase "Phase 4b: Close the Phase 4 acceptance findings" --baseline 3e6754c --log-file measure/runs/go_catalog_20261203/red-p4b-3e6754c.log`
+  prints `INFO: no heavy-run wrapper found; running gate commands directly`,
+  then `PASS: mid-red gate passed`, and exits 0. The gate ran the
+  `RED_TEST_COMMAND` of the selector file, which exits 1 at HEAD. The gate
+  read the `MEASURE_AGENT_RESULT` block of the log. Log:
+  `measure/runs/go_catalog_20261203/red-p4b-3e6754c.log`.
 - [ ] 4b.3 Green: Restore the public price eligibility check in
   `harness/daily-pick.ts`. Keep the later bench_evidence behavior. The
   `go-pricing.json` policy row does not gate a model. The served list proves

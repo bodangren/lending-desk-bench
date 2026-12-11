@@ -1,0 +1,495 @@
+Measure Red log - Phase 4b, task 4b.1
+Track: go_catalog_20261203
+Role: mid-red
+Phase: Phase 4b: Close the Phase 4 acceptance findings
+role_base_sha: 3e6754c0829b82158fbf405eed2cbd6986a059fe
+phase_base_sha: 3e6754c0829b82158fbf405eed2cbd6986a059fe
+The phase base and the role base are the same commit: 3e6754c opened Phase 4b.
+Red commit: bfa2471b112555186e2b3a1c0a41eb3d0adb1d99
+Files: harness/tests/meta/go-catalog-selector-priced.test.ts,
+       harness/tests/meta/go-catalog-net-guard.test.ts,
+       harness/tests/meta/fixtures/go-catalog/deny-fetch.mjs
+Date: 2026-12-11
+
+=== Red command 1: the selector price cases (acceptance finding F3) ===
+$ TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && BENCH_META=1 npx vitest run tests/meta/go-catalog-selector-priced.test.ts --maxWorkers=1"
+
+ RUN  v5.1.2 /home/daniebo/Desktop/lending-desk-bench/harness
+
+ ❯ tests/meta/go-catalog-selector-priced.test.ts (6 tests | 2 failed) 2977ms
+   ❯ daily selector price eligibility (6)
+     ✓ fixture precondition: the served chat model has no valid public price 3ms
+     × the eligible candidate set holds no served chat model with no valid public price 603ms
+     × the daily pick never names a served chat model with no valid public price 595ms
+     ✓ a priced and served model stays a candidate 598ms
+     ✓ a priced but unserved model stays excluded as unservable 596ms
+     ✓ a free model with explicit zero prices stays eligible 580ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/meta/go-catalog-selector-priced.test.ts > daily selector price eligibility > the eligible candidate set holds no served chat model with no valid public price
+AssertionError: a served chat model with no valid public price must not be a candidate: expected [ …(3) ] to deeply equal [ Array(2) ]
+
+- Expected
++ Received
+
+@@ -1,8 +1,13 @@
+  [
+    {
+      "last_test": null,
++     "model": "unpriced-served",
++     "requests_per_month": 0,
++   },
++   {
++     "last_test": null,
+      "model": "free-served",
+      "requests_per_month": 0,
+    },
+    {
+      "last_test": null,
+
+ ❯ tests/meta/go-catalog-selector-priced.test.ts:205:10
+    203|       expect(output.week, "the picker reads the ISO week of the date")…
+    204|       expect(output.order, "a served chat model with no valid public p…
+    205|         .toEqual(EXPECTED_ORDER);
+       |          ^
+    206|       expect(output.counts, "the candidate counts must not count an un…
+    207|         .toEqual(EXPECTED_COUNTS);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/meta/go-catalog-selector-priced.test.ts > daily selector price eligibility > the daily pick never names a served chat model with no valid public price
+AssertionError: the labeled line must name the eligible pick and the candidate counts: expected 'DAILY_PICK date=2026-12-04 model=unpr…' to be 'DAILY_PICK date=2026-12-04 model=free…' // Object.is equality
+
+- Expected
++ Received
+
+- DAILY_PICK date=2026-12-04 model=free-served reason=untested last_test=none candidates=2 eligible=2 untested=2
++ DAILY_PICK date=2026-12-04 model=unpriced-served reason=untested last_test=none candidates=3 eligible=3 untested=3
+
+
+ ❯ tests/meta/go-catalog-selector-priced.test.ts:220:10
+    218|       const { output, stderr } = pick(f);
+    219|       expect(stderr, "the labeled line must name the eligible pick and…
+    220|         .toBe(EXPECTED_LINE);
+       |          ^
+    221|       expect(output.model, "the pick must not be a served chat model w…
+    222|         .toBe("free-served");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 4 passed (6)
+   Start at  13:45:23
+   Duration  3.08s (tests 99%)
+
+JSON report written to /home/daniebo/Desktop/lending-desk-bench/harness/results.json
+RED_SELECTOR_EXIT=1
+
+=== Red command 2: the NET_GUARD fixture cases (acceptance finding F4) ===
+$ TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && BENCH_META=1 npx vitest run tests/meta/go-catalog-net-guard.test.ts --maxWorkers=1"
+
+ RUN  v5.1.2 /home/daniebo/Desktop/lending-desk-bench/harness
+
+ ✓ tests/meta/go-catalog-net-guard.test.ts (4 tests) 20198ms
+   ✓ NET_GUARD deny-fetch preload (4)
+     ✓ keeps a run.sh-driving meta test green under the guard 20061ms
+
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+   Start at  13:45:34
+   Duration  20.31s (tests 100%)
+
+JSON report written to /home/daniebo/Desktop/lending-desk-bench/harness/results.json
+RED_NET_GUARD_EXIT=0
+
+=== Strict type check of the two new test files ===
+$ cd harness && npx tsc --noEmit --strict --target es2022 --module esnext --moduleResolution bundler --skipLibCheck --types node tests/meta/go-catalog-selector-priced.test.ts
+TSC_SELECTOR_EXIT=0
+$ cd harness && npx tsc --noEmit --strict --target es2022 --module esnext --moduleResolution bundler --skipLibCheck --types node tests/meta/go-catalog-net-guard.test.ts
+TSC_NET_GUARD_EXIT=0
+$ node --check harness/tests/meta/fixtures/go-catalog/deny-fetch.mjs
+NODE_CHECK_EXIT=0
+
+=== Regression: the suites that drive daily-pick.ts stay green ===
+$ TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && BENCH_META=1 npx vitest run tests/meta/go-catalog-eligibility.test.ts tests/meta/go-catalog-phase4-adversarial.test.ts schedule-tests/daily-pick-board.test.ts schedule-tests/daily-pick-retest.test.ts --maxWorkers=1"
+
+ RUN  v5.1.2 /home/daniebo/Desktop/lending-desk-bench/harness
+
+ ✓ tests/meta/go-catalog-eligibility.test.ts (35 tests) 71905ms
+   ✓ go-catalog.ts preflight CLI (13)
+     ✓ fetches once, writes one snapshot, and gates the model call on success 882ms
+     ✓ exits 2 with GO_RUN_PREFLIGHT_ERROR for HTTP 404 and never writes a snapshot 6271ms
+     ✓ exits 2 with GO_RUN_PREFLIGHT_ERROR for a malformed envelope and never writes a snapshot 871ms
+     ✓ exits 2 with GO_RUN_PREFLIGHT_ERROR for an empty list and never writes a snapshot 866ms
+     ✓ exits 2 with GO_RUN_PREFLIGHT_ERROR for a requested model that is absent and never writes a snapshot 874ms
+     ✓ exits 2 with GO_RUN_PREFLIGHT_ERROR for a requested model with a bad price and never writes a snapshot 885ms
+     ✓ exits 2 with GO_RUN_PREFLIGHT_ERROR for a requested model that is unserved and never writes a snapshot 870ms
+     ✓ exits 2 with GO_RUN_PREFLIGHT_ERROR for a served file that is missing and never writes a snapshot 862ms
+     ✓ exits 2 with GO_RUN_PREFLIGHT_ERROR for a served file that is empty and never writes a snapshot 878ms
+     ✓ exits 2 with GO_RUN_PREFLIGHT_ERROR for a served file with only other-provider lines and never writes a snapshot 854ms
+     ✓ exits 2 with GO_RUN_PREFLIGHT_ERROR for a snapshot write failure and never writes a snapshot 848ms
+     ✓ rejects a missing, empty, or path-traversal model argument with exit 2 1124ms
+     ✓ aborts a never-resolving fetch and never starts the model 50326ms
+   ✓ go-catalog.ts public-list CLI (4)
+     ✓ writes the envelope with the stub body and no credential 577ms
+     ✓ exits non-zero for HTTP 404, keeps a prior output file, and leaves no file on a first run 882ms
+     ✓ exits non-zero for a malformed envelope, keeps a prior output file, and leaves no file on a first run 878ms
+     ✓ exits non-zero for an empty list, keeps a prior output file, and leaves no file on a first run 868ms
+   ✓ daily-pick.ts --public-catalog (3)
+     ✓ derives live, unpriced, gone, and unservable from the raw rows and keeps the output fields 764ms
+     ✓ rejects the old --catalog flag with a fault 753ms
+     ✓ exits non-zero when --public-catalog is missing 761ms
+stderr | tests/meta/go-catalog-phase4-adversarial.test.ts > public catalog fetch timeout > aborts a fetch that rejects after the timeout and leaves no unhandled rejection
+go-cost: catalog attempt 1/3 failed: network error
+
+stderr | tests/meta/go-catalog-phase4-adversarial.test.ts > public catalog fetch timeout > aborts a fetch that rejects after the timeout and leaves no unhandled rejection
+go-cost: catalog attempt 2/3 failed: network error
+
+stderr | tests/meta/go-catalog-phase4-adversarial.test.ts > public catalog fetch timeout > aborts a fetch that rejects after the timeout and leaves no unhandled rejection
+go-cost: catalog attempt 3/3 failed: network error
+
+stderr | tests/meta/go-catalog-phase4-adversarial.test.ts > public catalog fetch timeout > aborts a fetch that never resolves
+go-cost: catalog attempt 1/3 failed: network error
+
+stderr | tests/meta/go-catalog-phase4-adversarial.test.ts > public catalog fetch timeout > aborts a fetch that never resolves
+go-cost: catalog attempt 2/3 failed: network error
+
+stderr | tests/meta/go-catalog-phase4-adversarial.test.ts > public catalog fetch timeout > aborts a fetch that never resolves
+go-cost: catalog attempt 3/3 failed: network error
+
+ ✓ tests/meta/go-catalog-phase4-adversarial.test.ts (48 tests) 16384ms
+   ✓ go-catalog.ts preflight fault matrix (15)
+     ✓ exits 2 for a JSON array body and writes no snapshot 575ms
+     ✓ exits 2 for a JSON null body and writes no snapshot 566ms
+     ✓ exits 2 for a JSON string body and writes no snapshot 570ms
+     ✓ exits 2 for a JSON number body and writes no snapshot 566ms
+     ✓ exits 2 for a data field that is not an array and writes no snapshot 565ms
+     ✓ exits 2 for a body without a data field and writes no snapshot 569ms
+     ✓ exits 2 for a body whose object is not list and writes no snapshot 572ms
+     ✓ exits 2 for a body with no chat row and writes no snapshot 610ms
+     ✓ exits 2 for a body with a repeated id and writes no snapshot 570ms
+     ✓ exits 2 and keeps a snapshot-named directory in the run directory 569ms
+     ✓ exits 2 when the run directory is a symlink to a regular file 573ms
+     ✓ exits 2 for a symlinked run directory and leaves the link target unchanged 575ms
+     ✓ exits 2 when the served file is a directory 579ms
+     ✓ exits 2 for a missing or empty run directory and served file 1440ms
+     ✓ keeps a prior snapshot and fetches once with no credential when the model is not runnable 562ms
+   ✓ go-catalog.ts public-list boundaries (3)
+     ✓ exits non-zero and writes no file for a body that is not a catalog 564ms
+     ✓ creates the output directory and writes the envelope with an independent hash 563ms
+     ✓ exits non-zero and keeps the directory when the output path is a directory 560ms
+   ✓ public catalog fetch timeout (2)
+     ✓ aborts a fetch that rejects after the timeout and leaves no unhandled rejection 555ms
+   ✓ daily-pick.ts served and catalog boundaries (4)
+     ✓ never serves a model through a hostile served line 761ms
+     ✓ fails with a fault for a public catalog file whose hash does not match 756ms
+     ✓ fails with a fault for an empty served list 757ms
+     ✓ fails with a fault for a public catalog with no live chat model 844ms
+stdout | schedule-tests/daily-pick-retest.test.ts > daily pick retest > R1 an empty pick returns the oldest board entry with reason=retest
+=== R1 an empty pick returns the oldest board entry with reason=retest ===
+
+stdout | schedule-tests/daily-pick-retest.test.ts > daily pick retest > R2 the exclude list moves the retest pick to the next oldest entry
+=== R2 the exclude list moves the retest pick to the next oldest entry ===
+
+stdout | schedule-tests/daily-pick-retest.test.ts > daily pick retest > R3 the job accepts reason=retest at the high-use guard and still refuses any other reason
+=== R3 the job accepts reason=retest at the high-use guard and still refuses any other reason ===
+
+stdout | schedule-tests/daily-pick-retest.test.ts > daily pick retest > R4 a gone oldest entry is skipped for the next oldest entry
+=== R4 a gone oldest entry is skipped for the next oldest entry ===
+
+stdout | schedule-tests/daily-pick-retest.test.ts > daily pick retest > R4 an unservable oldest entry is skipped for the next oldest entry
+=== R4 an unservable oldest entry is skipped for the next oldest entry ===
+
+stdout | schedule-tests/daily-pick-retest.test.ts > daily pick retest > R4 an unpriced oldest entry is skipped for the next oldest entry
+=== R4 an unpriced oldest entry is skipped for the next oldest entry ===
+
+stdout | schedule-tests/daily-pick-retest.test.ts > daily pick retest > R4 a this-week oldest entry is skipped for the next oldest entry
+=== R4 a this-week oldest entry is skipped for the next oldest entry ===
+
+stdout | schedule-tests/daily-pick-retest.test.ts > daily pick retest > R5 a paid oldest entry is skipped for the next oldest free entry
+=== R5 a paid oldest entry is skipped for the next oldest free entry ===
+
+stdout | schedule-tests/daily-pick-retest.test.ts > daily pick retest > R6 an excluded-or-paid board keeps the exit-3 skip
+=== R6 an excluded-or-paid board keeps the exit-3 skip ===
+
+stdout | schedule-tests/daily-pick-retest.test.ts > daily pick retest > R7 an off-list current-week entry is skipped for the next oldest entry
+=== R7 an off-list current-week entry is skipped for the next oldest entry ===
+
+stdout | schedule-tests/daily-pick-retest.test.ts > daily pick retest > R8 empty rates are not free
+=== R8 empty rates are not free ===
+
+stdout | schedule-tests/daily-pick-retest.test.ts > daily pick retest > R8 a non-zero input rate is not free
+=== R8 a non-zero input rate is not free ===
+
+stdout | schedule-tests/daily-pick-retest.test.ts > daily pick retest > R8 a non-zero output rate is not free
+=== R8 a non-zero output rate is not free ===
+
+stdout | schedule-tests/daily-pick-retest.test.ts > daily pick retest > R8 a non-zero cacheRead rate is not free
+=== R8 a non-zero cacheRead rate is not free ===
+
+stdout | schedule-tests/daily-pick-retest.test.ts > daily pick retest > R8 a non-zero cacheWrite rate is not free
+=== R8 a non-zero cacheWrite rate is not free ===
+
+stdout | schedule-tests/daily-pick-retest.test.ts > daily pick retest > R8 a string rate is not free
+=== R8 a string rate is not free ===
+
+stdout | schedule-tests/daily-pick-retest.test.ts > daily pick retest > R8 a null rate is not free
+=== R8 a null rate is not free ===
+
+stdout | schedule-tests/daily-pick-retest.test.ts > daily pick retest > R8 an absent price record is not free
+=== R8 an absent price record is not free ===
+
+stdout | schedule-tests/daily-pick-retest.test.ts > daily pick retest > R8 a paid token tier is not free
+=== R8 a paid token tier is not free ===
+
+stdout | schedule-tests/daily-pick-retest.test.ts > daily pick retest > R8 four explicit zero rates with no tiers are free
+=== R8 four explicit zero rates with no tiers are free ===
+
+stdout | schedule-tests/daily-pick-retest.test.ts > daily pick retest > R9 a newer published run beats an older local run
+=== R9 a newer published run beats an older local run ===
+
+stdout | schedule-tests/daily-pick-retest.test.ts > daily pick retest > R9 an older local run does not override a newer published run
+=== R9 an older local run does not override a newer published run ===
+
+stdout | schedule-tests/daily-pick-retest.test.ts > daily pick retest > R9 a day record dates its run id in the merge
+=== R9 a day record dates its run id in the merge ===
+
+stdout | schedule-tests/daily-pick-retest.test.ts > daily pick retest > R9d a day record before the week Sunday rules its run id
+=== R9d a day record before the week Sunday rules its run id ===
+
+stdout | schedule-tests/daily-pick-retest.test.ts
+PASS: R1 an empty pick returns the oldest board entry with reason=retest
+PASS: R2 the exclude list moves the retest pick to the next oldest entry
+PASS: R3 the job accepts reason=retest at the high-use guard and still refuses any other reason
+PASS: R4 a gone oldest entry is skipped for the next oldest entry
+PASS: R4 an unservable oldest entry is skipped for the next oldest entry
+PASS: R4 an unpriced oldest entry is skipped for the next oldest entry
+PASS: R4 a this-week oldest entry is skipped for the next oldest entry
+PASS: R5 a paid oldest entry is skipped for the next oldest free entry
+PASS: R6 an excluded-or-paid board keeps the exit-3 skip
+PASS: R7 an off-list current-week entry is skipped for the next oldest entry
+PASS: R8 empty rates are not free
+PASS: R8 a non-zero input rate is not free
+PASS: R8 a non-zero output rate is not free
+PASS: R8 a non-zero cacheRead rate is not free
+PASS: R8 a non-zero cacheWrite rate is not free
+PASS: R8 a string rate is not free
+PASS: R8 a null rate is not free
+PASS: R8 an absent price record is not free
+PASS: R8 a paid token tier is not free
+PASS: R8 four explicit zero rates with no tiers are free
+PASS: R9 a newer published run beats an older local run
+PASS: R9 an older local run does not override a newer published run
+PASS: R9 a day record dates its run id in the merge
+PASS: R9d a day record before the week Sunday rules its run id
+=== Total: 24 checks (PASS=24, FAIL=0) ===
+
+ ✓ schedule-tests/daily-pick-retest.test.ts (24 tests) 20448ms
+   ✓ daily pick retest (24)
+     ✓ R1 an empty pick returns the oldest board entry with reason=retest 588ms
+     ✓ R2 the exclude list moves the retest pick to the next oldest entry 603ms
+     ✓ R3 the job accepts reason=retest at the high-use guard and still refuses any other reason 4658ms
+     ✓ R4 a gone oldest entry is skipped for the next oldest entry 587ms
+     ✓ R4 an unservable oldest entry is skipped for the next oldest entry 592ms
+     ✓ R4 an unpriced oldest entry is skipped for the next oldest entry 589ms
+     ✓ R4 a this-week oldest entry is skipped for the next oldest entry 591ms
+     ✓ R5 a paid oldest entry is skipped for the next oldest free entry 584ms
+     ✓ R6 an excluded-or-paid board keeps the exit-3 skip 582ms
+     ✓ R7 an off-list current-week entry is skipped for the next oldest entry 1744ms
+     ✓ R8 empty rates are not free 573ms
+     ✓ R8 a non-zero input rate is not free 586ms
+     ✓ R8 a non-zero output rate is not free 583ms
+     ✓ R8 a non-zero cacheRead rate is not free 569ms
+     ✓ R8 a non-zero cacheWrite rate is not free 580ms
+     ✓ R8 a string rate is not free 578ms
+     ✓ R8 a null rate is not free 579ms
+     ✓ R8 an absent price record is not free 580ms
+     ✓ R8 a paid token tier is not free 601ms
+     ✓ R8 four explicit zero rates with no tiers are free 608ms
+     ✓ R9 a newer published run beats an older local run 582ms
+     ✓ R9 an older local run does not override a newer published run 584ms
+     ✓ R9 a day record dates its run id in the merge 1160ms
+     ✓ R9d a day record before the week Sunday rules its run id 1162ms
+stdout | schedule-tests/daily-pick-board.test.ts > daily pick board order > P1 output without --board stays byte-for-byte unchanged
+=== P1 output without --board stays byte-for-byte unchanged ===
+
+stdout | schedule-tests/daily-pick-board.test.ts > daily pick board order > P2 the TypeScript picker selects the first new model in the list order
+=== P2 the TypeScript picker selects the first new model in the list order ===
+
+stdout | schedule-tests/daily-pick-board.test.ts > daily pick board order > P3 the Python oracle selects the first new model in the list order
+=== P3 the Python oracle selects the first new model in the list order ===
+
+stdout | schedule-tests/daily-pick-board.test.ts > daily pick board order > P4 the TypeScript and Python labeled lines stay equal
+=== P4 the TypeScript and Python labeled lines stay equal ===
+
+stdout | schedule-tests/daily-pick-board.test.ts > daily pick board order > P5 a model on the board is never picked
+=== P5 a model on the board is never picked ===
+
+stdout | schedule-tests/daily-pick-board.test.ts > daily pick board order > P6 no new model gives exit 3
+=== P6 no new model gives exit 3 ===
+
+stdout | schedule-tests/daily-pick-board.test.ts > daily pick board order > P7 a history model counts as new
+=== P7 a history model counts as new ===
+
+stdout | schedule-tests/daily-pick-board.test.ts > daily pick board order > Q1 a model at or under 10,000 requests is never picked
+=== Q1 a model at or under 10,000 requests is never picked ===
+
+stdout | schedule-tests/daily-pick-board.test.ts > daily pick board order > Q2 a superseded model with the highest count is never picked
+=== Q2 a superseded model with the highest count is never picked ===
+
+stdout | schedule-tests/daily-pick-board.test.ts > daily pick board order > Q3 the unlimited models come first
+=== Q3 the unlimited models come first ===
+
+stdout | schedule-tests/daily-pick-board.test.ts > daily pick board order > Q4 equal counts keep the page row order
+=== Q4 equal counts keep the page row order ===
+
+stdout | schedule-tests/daily-pick-board.test.ts > daily pick board order > Q5 kimi-k2.7-code and hy4-preview are never picked
+=== Q5 kimi-k2.7-code and hy4-preview are never picked ===
+
+stdout | schedule-tests/daily-pick-board.test.ts > daily pick board order > Q6 the exclude flag keeps the tried models out
+=== Q6 the exclude flag keeps the tried models out ===
+
+stdout | schedule-tests/daily-pick-board.test.ts
+PASS: P1 output without --board stays byte-for-byte unchanged
+PASS: P2 the TypeScript picker selects the first new model in the list order
+PASS: P3 the Python oracle selects the first new model in the list order
+PASS: P4 the TypeScript and Python labeled lines stay equal
+PASS: P5 a model on the board is never picked
+PASS: P6 no new model gives exit 3
+PASS: P7 a history model counts as new
+PASS: Q1 a model at or under 10,000 requests is never picked
+PASS: Q2 a superseded model with the highest count is never picked
+PASS: Q3 the unlimited models come first
+PASS: Q4 equal counts keep the page row order
+PASS: Q5 kimi-k2.7-code and hy4-preview are never picked
+PASS: Q6 the exclude flag keeps the tried models out
+=== Total: 13 checks (PASS=13, FAIL=0) ===
+
+ ✓ schedule-tests/daily-pick-board.test.ts (13 tests) 7261ms
+   ✓ daily pick board order (13)
+     ✓ P1 output without --board stays byte-for-byte unchanged 613ms
+     ✓ P2 the TypeScript picker selects the first new model in the list order 579ms
+     ✓ P4 the TypeScript and Python labeled lines stay equal 609ms
+     ✓ P5 a model on the board is never picked 596ms
+     ✓ P6 no new model gives exit 3 605ms
+     ✓ P7 a history model counts as new 610ms
+     ✓ Q1 a model at or under 10,000 requests is never picked 602ms
+     ✓ Q2 a superseded model with the highest count is never picked 609ms
+     ✓ Q3 the unlimited models come first 601ms
+     ✓ Q4 equal counts keep the page row order 598ms
+     ✓ Q5 kimi-k2.7-code and hy4-preview are never picked 600ms
+     ✓ Q6 the exclude flag keeps the tried models out 616ms
+
+ Test Files  4 passed (4)
+      Tests  120 passed (120)
+   Start at  13:46:04
+   Duration  116.39s (tests 100%)
+
+JSON report written to /home/daniebo/Desktop/lending-desk-bench/harness/results.json
+REGRESSION_EXIT=0
+Red interpretation:
+The selector file exits 1 with 2 failed and 4 passed (6). Both failures name
+the unpriced model, so they fail for the intended reason and not from a typo
+in the expectations.
+
+Failing cases:
+1. "the eligible candidate set holds no served chat model with no valid public
+   price". The fixture holds a served chat model "unpriced-served" whose input
+   price is null, so the public parser rejects the row. The selector lists the
+   model as live and unpriced, and it still offers the model as a candidate.
+   The received order is [unpriced-served, free-served, priced-served]; the
+   expected order is [free-served, priced-served]. The received counts are
+   {live: 4, candidates: 3, eligible: 3, untested: 3}; the expected counts are
+   {live: 4, candidates: 2, eligible: 2, untested: 2}. The failure prints the
+   received order, so the reason is the unpriced candidate itself.
+2. "the daily pick never names a served chat model with no valid public price".
+   The received labeled line is
+   "DAILY_PICK date=2026-12-04 model=unpriced-served reason=untested
+   last_test=none candidates=3 eligible=3 untested=3".
+   The expected labeled line is
+   "DAILY_PICK date=2026-12-04 model=free-served reason=untested
+   last_test=none candidates=2 eligible=2 untested=2".
+   The difference is the model name and the candidate counts.
+
+Passing guard cases at HEAD (the same file):
+1. "fixture precondition: the served chat model has no valid public price".
+   It reads the catalog file with readPublicCatalogFile and pins the live ids,
+   the unpriced list, the missing model of the unpriced row, the four zero
+   prices of the free row, and the served list.
+2. "a priced and served model stays a candidate".
+3. "a priced but unserved model stays excluded as unservable".
+4. "a free model with explicit zero prices stays eligible".
+The four guards hold at HEAD and must hold after the Green fix.
+
+The fixture file: harness/tests/meta/fixtures/go-catalog/deny-fetch.mjs is a
+node --import preload. It replaces globalThis.fetch. A fetch to a non-loopback
+host throws an Error whose message is "network access in test". A loopback
+host (127.0.0.1, localhost, ::1) and a file: URL pass to the original fetch.
+The preload opens no socket on its own.
+
+The net guard file exits 0 with 4 passed (4). The fixture cases pass at HEAD
+because the fixture is test infrastructure that this Red round adds:
+1. "blocks a fetch to a non-loopback host" prints exactly "BLOCKED".
+2. "passes a loopback fetch to the original fetch" prints exactly
+   "ALLOWED pong" from a local server on 127.0.0.1 port 0.
+3. "passes a file URL to the original fetch" prints exactly
+   "PASSED-THROUGH TypeError", so the guard did not block the file URL.
+4. "keeps a run.sh-driving meta test green under the guard" runs
+   tests/meta/go-catalog-run-wiring.test.ts (the run.sh driver of the
+   test-strategy section 10.5 explicit list) under
+   NODE_OPTIONS="--import <abs>/harness/tests/meta/fixtures/go-catalog/deny-fetch.mjs".
+   The inner run exits 0 with "Test Files  1 passed (1)" and "Tests  6 passed
+   (6)". The marker file of the preload holds one "deny-fetch: loaded" line,
+   so the guard loaded inside the guarded run. The inner output holds no
+   "network access in test" line.
+No case of the net guard file reaches the network. The probe script checks
+that the preload loaded before it calls fetch, so a broken guard prints
+"NO-GUARD" instead of opening a socket.
+
+Regression: the four suites that drive daily-pick.ts stay green at HEAD with
+120 passed (120) and exit 0. The two new files and the fixture are additive,
+so no other suite turns red.
+
+Strict type check: the two new test files pass the strict tsc of the earlier
+Red logs (exit 0 each). The fixture passes node --check (exit 0).
+
+Red command for the role gate:
+TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && BENCH_META=1 npx vitest run tests/meta/go-catalog-selector-priced.test.ts --maxWorkers=1"
+It exits 1 at HEAD, so the mid-red gate sees the intended failure.
+MEASURE_AGENT_RESULT
+role: mid-red
+status: complete
+track: go_catalog_20261203
+phase: Phase 4b: Close the Phase 4 acceptance findings
+baseline_sha: 3e6754c0829b82158fbf405eed2cbd6986a059fe
+commits: bfa2471b112555186e2b3a1c0a41eb3d0adb1d99
+tests_run: the Red command `TMPDIR=/tmp/pg-green heavy-run.sh -c "cd harness && set -o pipefail && BENCH_META=1 npx vitest run tests/meta/go-catalog-selector-priced.test.ts --maxWorkers=1"` exits 1 with 2 failed and 4 passed (6); the net guard command `TMPDIR=/tmp/pg-green heavy-run.sh -c "cd harness && set -o pipefail && BENCH_META=1 npx vitest run tests/meta/go-catalog-net-guard.test.ts --maxWorkers=1"` exits 0 with 4 passed (4); strict tsc on the two new files exits 0; node --check on the fixture exits 0; the four suites that drive daily-pick.ts pass with 120 passed (120) and exit 0
+failing_cases: the eligible candidate set holds no served chat model with no valid public price; the daily pick never names a served chat model with no valid public price
+files_changed: harness/tests/meta/go-catalog-selector-priced.test.ts, harness/tests/meta/go-catalog-net-guard.test.ts, harness/tests/meta/fixtures/go-catalog/deny-fetch.mjs, measure/tracks/go_catalog_20261203/plan.md, measure/runs/go_catalog_20261203/red-p4b-3e6754c.log
+plan_updates: task 4b.1 is [x] with `bfa2471` and the Red evidence (failing case names, exit codes, the four guard cases, this log); task 4b.2 is [~] for the role gate
+known_failures: harness/daily-pick.ts does not check the public price of a candidate at HEAD, so the served chat model `unpriced-served` comes back as a candidate and as the pick; no case fails on a typo in an expected value
+handoff: Green 4b.3 restores the public price eligibility check in harness/daily-pick.ts. The contract: a candidate needs a valid public price, so the served chat model `unpriced-served` leaves the candidate set, the candidate counts fall from 3 to 2, and the pick becomes `free-served`. A priced and served model stays a candidate, a priced but unserved model stays in the excluded unservable list, and a free model with explicit zero prices stays eligible. The served list keeps proving the run path; the go-pricing.json policy row does not gate a model. The NET_GUARD preload `harness/tests/meta/fixtures/go-catalog/deny-fetch.mjs` is in place and its cases pass; Green 4b.4 runs NET_GUARD over the regression list of test-strategy.md section 10.5 and saves the evidence.
+END_MEASURE_AGENT_RESULT
+=== Role gate: mid-red, Phase 4b, baseline 3e6754c, task 4b.2 at [~] ===
+$ RED_TEST_COMMAND="TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && BENCH_META=1 npx vitest run tests/meta/go-catalog-selector-priced.test.ts --maxWorkers=1\"" python3 /home/daniebo/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --repo /home/daniebo/Desktop/lending-desk-bench --role mid-red --track go_catalog_20261203 --phase "Phase 4b: Close the Phase 4 acceptance findings" --baseline 3e6754c --log-file measure/runs/go_catalog_20261203/red-p4b-3e6754c.log
+INFO: no heavy-run wrapper found; running gate commands directly
+PASS: mid-red gate passed
+GATE_EXIT=0
+
+Final result block of the mid-red role for Phase 4b:
+MEASURE_AGENT_RESULT
+role: mid-red
+status: complete
+track: go_catalog_20261203
+phase: Phase 4b: Close the Phase 4 acceptance findings
+baseline_sha: 3e6754c0829b82158fbf405eed2cbd6986a059fe
+commits: bfa2471b112555186e2b3a1c0a41eb3d0adb1d99, 4adf6ec972da8e8c1cfd46966c814a7878af3aba
+tests_run: the Red command `TMPDIR=/tmp/pg-green heavy-run.sh -c "cd harness && set -o pipefail && BENCH_META=1 npx vitest run tests/meta/go-catalog-selector-priced.test.ts --maxWorkers=1"` exits 1 with 2 failed and 4 passed (6); the net guard command `TMPDIR=/tmp/pg-green heavy-run.sh -c "cd harness && set -o pipefail && BENCH_META=1 npx vitest run tests/meta/go-catalog-net-guard.test.ts --maxWorkers=1"` exits 0 with 4 passed (4); strict tsc on the two new files exits 0; node --check on the fixture exits 0; the four suites that drive daily-pick.ts pass with 120 passed (120) and exit 0; the mid-red role gate prints `PASS: mid-red gate passed` and exits 0
+failing_cases: the eligible candidate set holds no served chat model with no valid public price; the daily pick never names a served chat model with no valid public price
+files_changed: harness/tests/meta/go-catalog-selector-priced.test.ts, harness/tests/meta/go-catalog-net-guard.test.ts, harness/tests/meta/fixtures/go-catalog/deny-fetch.mjs, measure/tracks/go_catalog_20261203/plan.md, measure/runs/go_catalog_20261203/red-p4b-3e6754c.log
+plan_updates: task 4b.1 is [x] with `bfa2471` and the Red evidence (failing case names, exit codes, the four guard cases, this log); task 4b.2 is [x] with `4adf6ec` and the role gate evidence (`PASS: mid-red gate passed`, exit 0, this log)
+known_failures: harness/daily-pick.ts does not check the public price of a candidate at HEAD, so the served chat model `unpriced-served` comes back as a candidate and as the pick; no case fails on a typo in an expected value
+handoff: Green 4b.3 restores the public price eligibility check in harness/daily-pick.ts. The contract: a candidate needs a valid public price, so the served chat model `unpriced-served` leaves the candidate set, the candidate counts fall from 3 to 2, and the pick becomes `free-served`. A priced and served model stays a candidate, a priced but unserved model stays in the excluded unservable list, and a free model with explicit zero prices stays eligible. The served list keeps proving the run path; the go-pricing.json policy row does not gate a model. The NET_GUARD preload `harness/tests/meta/fixtures/go-catalog/deny-fetch.mjs` is in place and its cases pass; Green 4b.4 runs NET_GUARD over the regression list of test-strategy.md section 10.5 and saves the evidence.
+END_MEASURE_AGENT_RESULT
