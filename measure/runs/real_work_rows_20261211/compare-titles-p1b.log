@@ -1,0 +1,42 @@
+# Title compare for the Phase 1b gate logs of task 1b.4
+# The FAIL titles of the five red files at HEAD against the Phase 1 gate logs and against the base commit 5720b88.
+# date: 2026-12-11 20:19:03 +07
+
+== real-work: p1b=16 phase1=16 base=16
+   vs phase1 gate new: 0
+   vs phase1 gate gone: 0
+   vs base 5720b88 new: 0
+   vs base 5720b88 gone: 0
+== guide: p1b=1 phase1=1 base=1
+   vs phase1 gate new: 0
+   vs phase1 gate gone: 0
+   vs base 5720b88 new: 0
+   vs base 5720b88 gone: 0
+== update: p1b=2 phase1=2 base=2
+   vs phase1 gate new: 0
+   vs phase1 gate gone: 0
+   vs base 5720b88 new: 0
+   vs base 5720b88 gone: 0
+== review-score: p1b=1 phase1=1 base=1
+   vs phase1 gate new: 0
+   vs phase1 gate gone: 0
+   vs base 5720b88 new: 0
+   vs base 5720b88 gone: 0
+== adversarial-wuf: p1b=1 phase1=1 base=1
+   vs phase1 gate new: 0
+   vs phase1 gate gone: 0
+   vs base 5720b88 new: 0
+   vs base 5720b88 gone: 0
+TOTAL_NEW=0
+COMPARE_EXIT=0
+
+# The aggregate gates. The new red keys of G-META-1 and G-META-2:
+NEW RED tests/meta/go-catalog-selector-priced.test.ts::daily selector price eligibility the daily pick never names a served chat model with no valid public price
+NEW RED tests/meta/go-catalog-selector-priced.test.ts::daily selector price eligibility the eligible candidate set holds no served chat model with no valid public price
+NEW RED tests/meta/go-catalog-selector-priced.test.ts::daily selector price eligibility the daily pick never names a served chat model with no valid public price
+NEW RED tests/meta/go-catalog-selector-priced.test.ts::daily selector price eligibility the eligible candidate set holds no served chat model with no valid public price
+
+# The aggregate gate counts:
+files=70 tests=1583 failed=2 known_red=3 new_red=2
+files=70 tests=1583 failed=2 known_red=3 new_red=2
+files=29 tests=498 failed=34 known_red=35 new_red=0
