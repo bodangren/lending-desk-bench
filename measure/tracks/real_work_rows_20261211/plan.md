@@ -304,9 +304,22 @@ result is exit 0 with `new_red` 0.
   and G-META-2 against the baseline. `new_red` may name only the two
   `go_catalog` Red keys of
   `tests/meta/go-catalog-selector-priced.test.ts`. Owner role: jr-green.
-- [~] 1b.5 Publish: Run the hand ingest, then the job, as in task 1.5. Add the
+- [x] `40f893c` 1b.5 Publish: Run the hand ingest, then the job, as in task 1.5. Add the
   opencode binary override. The three ingest outputs stay in the working
   tree. Owner role: orchestrator.
+
+  Evidence:
+  - The hand ingest exited 0 with 465 rows. The job exited 0 and ran as a
+    skip day. Publish commit `cb4ecb3` holds
+    `docs/assets/data/evidence.json` only.
+  - Published evidence revision 15, bench_commit `40f893c`, 301 rows, 72
+    requests. The count of `routes of mixed effort` rows is 0. The count of
+    `null rate` rows among build rows is 0.
+  - The rows `deepseek/deepseek-flash#high`, `minimax-cn-coding-plan/MiniMax-M3.1-Flash`
+    (default) and `opencode/tinsel-alpha-free` (default) are counted.
+  - The last daily record moved to
+    `reports/daily-handrun-aside/2026-12-11.json.run3`. The three ingest
+    outputs stay dirty for the next skip-day export (tech-debt F2).
 
 ## Phase 2: After shipping
 
