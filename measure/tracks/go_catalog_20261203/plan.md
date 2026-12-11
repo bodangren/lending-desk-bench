@@ -1153,5 +1153,16 @@ Decision (2026-12-11, orchestrator): the accepted selector contract of the
   records the open tasks 6.3 and 6.2. N7 records the metadata lane. N8 records
   the literal deepseek_rate value. N9 records the nightly timer environment. No
   blocking finding remains.
+
+  The final-acceptance role gate runs with the three project values of this
+  repository. PROJECT_LINT holds the lint command and the two `bash -n`
+  checks. PROJECT_CHECKS holds the heavy run of
+  `tests/meta/score-go-manifest.test.ts`. PROJECT_TESTS holds the heavy run of
+  `tests/meta/go-catalog-selector-priced.test.ts` and
+  `tests/meta/go-catalog-net-guard.test.ts`. The gate exits 1 with one FAIL
+  line: `track still has 1 non-deferred incomplete tasks`. The three gate
+  commands each end with exit 0 in `~/.local/state/heavy-run.log`. The refusal
+  names task 6.2, the closeout task, which stays open for the closeout role.
+  Log: `measure/runs/go_catalog_20261203/final-acceptance-gate-5e26ea0.log`.
 - [ ] 6.2 Close and archive the track. Record commit and evidence paths in the
   registry and closeout artifact. Owner role: closeout.

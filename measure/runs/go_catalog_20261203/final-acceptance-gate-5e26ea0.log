@@ -1,0 +1,11 @@
+# Final acceptance role gate — go_catalog_20261203 — track review — audited tree 5e26ea0 — head 9d4a83f
+# Date: 2026-12-12T01:27:43+07:00
+# Command: MEASURE_HEAVY_RUN=/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh python3 -I /home/daniebo/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --repo /home/daniebo/Desktop/lending-desk-bench --role measure-final-acceptance --track go_catalog_20261203 --phase "Phase 6: Review and closeout" --baseline c1ac8b0 --result-file measure/runs/go_catalog_20261203/final-acceptance-5e26ea0.json --log-file measure/runs/go_catalog_20261203/final-acceptance-5e26ea0.log
+# PROJECT_LINT: cd /home/daniebo/Desktop/lending-desk-bench/harness && python3 -I -c "print('lint ok')" && bash -n cron-daily.sh && bash -n regrade-run.sh
+# PROJECT_CHECKS: cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && BENCH_META=1 npx vitest run tests/meta/score-go-manifest.test.ts --maxWorkers=1
+# PROJECT_TESTS: cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && BENCH_META=1 npx vitest run tests/meta/go-catalog-selector-priced.test.ts tests/meta/go-catalog-net-guard.test.ts --maxWorkers=1
+
+FAIL: track still has 1 non-deferred incomplete tasks
+
+GATE_EXIT=1
+# Expected: the gate refuses only because task 6.2 (closeout) is still open.
