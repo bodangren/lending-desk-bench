@@ -1,11 +1,11 @@
-EXPORT START 2026-12-11T07:47:39+07:00
+EXPORT START 2026-12-11T08:52:52+07:00
 wrote /home/daniebo/Desktop/lending-desk-bench/docs/assets/data/benchmark.json
 wrote /home/daniebo/Desktop/lending-desk-bench/docs/assets/data/tracks.json (bugfix=18, tests=24, change=17, docs-and-ops=6)
   LongCat-2.5            score= 95.2 pass=79/81 monthly=0.261%
   Qwen3.8 Flash          score= 95.2 pass=79/81 monthly=0.293%
   HungerG Free           score= 95.2 pass=79/81 monthly=—
   DeepSeek V4.1 Flash    score= 95.0 pass=79/81 monthly=0.079%
-  MiMo V2.6 Flash        score= 94.6 pass=78/81 monthly=0.102%
+  MiMo V2.6 Flash        score= 95.0 pass=79/81 monthly=0.066%
   MiMo V2.6 Pro          score= 94.6 pass=78/81 monthly=1.277%
   GPT 6 Luna             score= 94.5 pass=79/81 monthly=0.079%
   Hy4 Flash Free         score= 93.0 pass=77/81 monthly=—
@@ -15,7 +15,7 @@ wrote /home/daniebo/Desktop/lending-desk-bench/docs/assets/data/tracks.json (bug
   Claude Haiku 5.5       score= 88.9 pass=78/81 monthly=0.205%
 history (Pi executor, not ranked): 11 models, bugfix=16, tests=0, change=0, docs-and-ops=0
 export-site-data rc=0
-GENERATE START 2026-12-11T07:47:40+07:00
+GENERATE START 2026-12-11T08:52:52+07:00
 wrote /home/daniebo/Desktop/lending-desk-bench/docs/models/longcat-2.5.html
 wrote /home/daniebo/Desktop/lending-desk-bench/docs/models/qwen3.8-flash.html
 wrote /home/daniebo/Desktop/lending-desk-bench/docs/models/hungerg-free.html
@@ -35,4 +35,4 @@ wrote /home/daniebo/Desktop/lending-desk-bench/docs/models/qwen3.7-plus.html
 wrote /home/daniebo/Desktop/lending-desk-bench/docs/models/hy3.html
 wrote /home/daniebo/Desktop/lending-desk-bench/docs/models/gpt-5.6-luna.html
 generate-model-pages rc=0
-END 2026-12-11T07:47:40+07:00
+END 2026-12-11T08:52:52+07:00

@@ -1,0 +1,22 @@
+[a-mimo-v2-6-flash-2026w46-r1] regrade track=build model=opencode-go/mimo-v2.6-flash arm=a revision=2 contract=none
+[a-mimo-v2-6-flash-2026w46-r1] candidate dependencies are missing; restoring a private copy
+[a-mimo-v2-6-flash-2026w46-r1] HOST NOT READY
+  load        0.51 on 12 cpu = 0.04/cpu   (budget <= 1.0)
+  available   18598MB                    (budget >= 2500MB)
+  swap used   6255MB                    (budget <= 2000MB)
+  top consumers:
+      RSS %CPU COMMAND
+    879932 3.6 opencode
+    560856 3.9 MainThread
+    527836 2.1 chrome
+    400016 0.6 chrome
+    397412 1.0 chrome
+[a-mimo-v2-6-flash-2026w46-r1] host busy — proceeding under always-publish policy; timing-sensitive assertions are advisory
+[a-mimo-v2-6-flash-2026w46-r1] grading on a contended host — timing assertions are advisory
+[a-mimo-v2-6-flash-2026w46-r1] gate typecheck=true build=true
+[a-mimo-v2-6-flash-2026w46-r1] TOTAL 95.7  gate=True  T0=100% T1=100% T2=100%
+[a-mimo-v2-6-flash-2026w46-r1] doctor ran=True err=0 warn=1 penalty=1.5 | quality=0.95
+[a-mimo-v2-6-flash-2026w46-r1] 3041s on task | in 129435 out 88622 cacheR 6518720 cacheW 0 | $0.0000 | 81 turns
+[a-mimo-v2-6-flash-2026w46-r1] SUSPECT: graded under load 0.51 on 12 cpu, 18598MB avail — timing-sensitive failures are advisory under the always-publish policy
+[a-mimo-v2-6-flash-2026w46-r1] REGRADED total=95.7 valid=true adherence=1 
+RETRY END 2026-12-11T08:52:33+07:00 rc=0

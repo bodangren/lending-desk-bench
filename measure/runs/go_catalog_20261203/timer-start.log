@@ -1,0 +1,11 @@
+TIMER START 2026-12-11T08:53:30+07:00
+before: inactive
+start rc=0
+after is-active: active
+--- list-timers
+NEXT                        LEFT LAST                        PASSED UNIT                     ACTIVATES
+Sat 2026-12-12 01:00:00 +07  16h Fri 2026-12-11 01:00:13 +07 7h ago lending-desk-daily.timer lending-desk-daily.service
+
+1 timers listed.
+Pass --all to see loaded but inactive timers, too.
+END 2026-12-11T08:53:30+07:00
