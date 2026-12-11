@@ -1,18 +1,22 @@
 import { createHash } from "node:crypto";
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { spawnSync } from "node:child_process";
 import { describe, expect, it } from "vitest";
 import { readPublicCatalogFile } from "../../go-catalog";
+import { cliEnv } from "./go-catalog-fixtures";
 
 /**
  * Phase 4b Red of the public Go catalog track (go_catalog_20261203).
  *
  * The file holds the price eligibility cases of the daily selector
- * (spec.md FR-5, lines 255-280). A served chat model with no valid public
- * price sits in `publicCatalog.live` and in `publicCatalog.unpriced`. The
- * selector must never offer that model as a candidate and never pick it.
+ * (spec.md FR-5 with the amendment of 2026-12-11). A served chat model with
+ * no valid public price sits in `publicCatalog.live` and in
+ * `publicCatalog.unpriced`. The selector takes its run path from the served
+ * list only (bench_evidence FR-9, commit fd511a8): that model stays a
+ * candidate with cost 0 and is listed in `excluded.unpriced`. The run-start
+ * preflight rejects that model before any run, so no unpriced model runs.
  *
  * Every case builds its own catalog envelope, served list, price table, runs
  * root, and day directory under the temporary root. The picker runs offline:
@@ -32,23 +36,25 @@ const UNPRICED_IDS = ["unpriced-served"];
 const UNSERVED_IDS = ["priced-unserved"];
 const SERVED_IDS = ["opencode-go/unpriced-served", "opencode-go/free-served", "opencode-go/priced-served"];
 
-/** The eligible candidate set of the fixed selector, in the order of the pick list. */
+/** The eligible candidate set of the amended selector, in the order of the pick list. */
 const EXPECTED_ORDER = [
+  { model: "unpriced-served", last_test: null, requests_per_month: 0 },
   { model: "free-served", last_test: null, requests_per_month: 0 },
   { model: "priced-served", last_test: null, requests_per_month: 50000 },
 ];
-const EXPECTED_COUNTS = { live: 4, candidates: 2, eligible: 2, untested: 2 };
+const EXPECTED_COUNTS = { live: 4, candidates: 3, eligible: 3, untested: 3 };
 const EXPECTED_EXCLUDED = {
   unpriced: UNPRICED_IDS,
   gone: [],
   unservable: UNSERVED_IDS,
   this_week: [],
 };
-const EXPECTED_LINE = "DAILY_PICK date=2026-12-04 model=free-served reason=untested"
-  + " last_test=none candidates=2 eligible=2 untested=2\n";
+const EXPECTED_LINE = "DAILY_PICK date=2026-12-04 model=unpriced-served reason=untested"
+  + " last_test=none candidates=3 eligible=3 untested=3\n";
 
 type Fixture = {
   root: string;
+  rawBody: string;
   home: string;
   catalog: string;
   served: string;
@@ -140,7 +146,7 @@ function makeFixture(): Fixture {
     },
   }));
 
-  return { root, home, catalog, served, pricing, runs, days };
+  return { root, rawBody, home, catalog, served, pricing, runs, days };
 }
 
 /** Runs the picker with a fresh environment. No inherited seam value reaches it. */
@@ -196,14 +202,14 @@ describe("daily selector price eligibility", () => {
     }
   }, 60_000);
 
-  it("the eligible candidate set holds no served chat model with no valid public price", () => {
+  it("the eligible candidate set keeps a served chat model with no valid public price and lists it as unpriced", () => {
     const f = makeFixture();
     try {
       const { output } = pick(f);
       expect(output.week, "the picker reads the ISO week of the date").toBe(WEEK);
-      expect(output.order, "a served chat model with no valid public price must not be a candidate")
+      expect(output.order, "the served list proves the run path, so the unpriced model stays a candidate with cost 0")
         .toEqual(EXPECTED_ORDER);
-      expect(output.counts, "the candidate counts must not count an unpriced model")
+      expect(output.counts, "the candidate counts hold the unpriced served model")
         .toEqual(EXPECTED_COUNTS);
       expect(output.excluded, "the unpriced and unservable lists must name their models")
         .toEqual(EXPECTED_EXCLUDED);
@@ -212,14 +218,14 @@ describe("daily selector price eligibility", () => {
     }
   }, 120_000);
 
-  it("the daily pick never names a served chat model with no valid public price", () => {
+  it("the daily pick takes the model that the served-list rule selects, an unpriced served model included", () => {
     const f = makeFixture();
     try {
       const { output, stderr } = pick(f);
-      expect(stderr, "the labeled line must name the eligible pick and the candidate counts")
+      expect(stderr, "the labeled line must name the pick and the candidate counts")
         .toBe(EXPECTED_LINE);
-      expect(output.model, "the pick must not be a served chat model with no valid public price")
-        .toBe("free-served");
+      expect(output.model, "the first untested model of the pick list is the unpriced served model")
+        .toBe("unpriced-served");
       expect(output.reason, "the pick reason stays untested").toBe("untested");
       expect(output.last_test, "an untested model has no last test date").toBeNull();
     } finally {
@@ -264,4 +270,44 @@ describe("daily selector price eligibility", () => {
       rmSync(f.root, { recursive: true, force: true });
     }
   }, 120_000);
+
+  it("the run-start preflight rejects the unpriced served candidate before any run", () => {
+    const f = makeFixture();
+    try {
+      const run = (model: string, runDir: string) => spawnSync(TSX, [
+        join(HARNESS, "go-catalog.ts"), "preflight",
+        "--model", model,
+        "--run-dir", runDir,
+        "--served-file", f.served,
+      ], {
+        cwd: HARNESS,
+        env: cliEnv({ home: f.home, fetchMode: "ok", fetchBody: f.rawBody }),
+        encoding: "utf8",
+        timeout: 120_000,
+        maxBuffer: 8 * 1024 * 1024,
+      });
+      const snapshots = (dir: string) => (existsSync(dir)
+        ? readdirSync(dir).filter((name) => name.startsWith("go-catalog-") && name.endsWith(".json"))
+        : []);
+
+      // Control: the priced and served candidate passes the same preflight,
+      // so the setup (served file, stubbed body) is valid and a rejection
+      // below comes from the missing price only.
+      const okDir = join(f.root, "artifacts-ok");
+      const ok = run("priced-served", okDir);
+      expect(ok.status, `control: the priced and served model must pass\nstderr: ${ok.stderr}`).toBe(0);
+      expect(snapshots(okDir), "control: a passed preflight writes one snapshot").toHaveLength(1);
+
+      // The unpriced served model is a selector candidate (cases above), yet
+      // the preflight rejects it with exit 2 and writes no snapshot.
+      const badDir = join(f.root, "artifacts-unpriced");
+      const bad = run("unpriced-served", badDir);
+      expect(bad.status, `the unpriced served model must exit 2\nstdout: ${bad.stdout}\nstderr: ${bad.stderr}`).toBe(2);
+      expect(bad.stderr + bad.stdout, "the rejection carries the preflight error token")
+        .toContain("GO_RUN_PREFLIGHT_ERROR");
+      expect(snapshots(badDir), "a rejected preflight writes no snapshot").toEqual([]);
+    } finally {
+      rmSync(f.root, { recursive: true, force: true });
+    }
+  }, 240_000);
 });
