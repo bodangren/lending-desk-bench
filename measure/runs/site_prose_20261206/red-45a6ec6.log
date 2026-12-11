@@ -631,30 +631,18 @@ JSON report written to /home/daniebo/Desktop/lending-desk-bench/harness/results.
 
 MEASURE_AGENT_RESULT
 role: measure-mid-red
-route: opencode/deepseek-v4.1-flash#high
+status: pass
 run_id: 10274
+route: opencode/deepseek-v4.1-flash#high
 track: site_prose_20261206
 phase: Phase 3b: Close the Review A findings
-task: 3b.2
 baseline_sha: 45a6ec633fd3cd15dae4e6faefadfb35e4b2abd6
-red_kind: failing
 head: 45a6ec633fd3cd15dae4e6faefadfb35e4b2abd6
-test_command: TMPDIR=/tmp/pg-green heavy-run.sh -c "cd harness && set -o pipefail && BENCH_META=1 npx vitest run site-tests/prose-budget.test.ts --maxWorkers=1"
-test_result: exit 1; Test Files 1 failed (1); Tests 4 failed | 20 passed (24)
-failing_cases:
-  - prose shape (FR-2) > names an element that its own page shows in every bullet note
-  - prose shape (FR-2) > shape-checks every muted line against the labels of its own page
-  - prose shape (FR-2) > keeps every hero lede at 4 to 10 words and names an element of its page
-  - prose shape (FR-2) > checks every shared note on every recorded page and condition
-required_failures_seen:
-  - docs/methodology.html:29,35,40,55,60,65,71,101 and the rule line at 73
-  - docs/tracks.html: the legend note and the hero lede (with the two other notes)
-  - docs/models/index.html: the history note, the hero lede and the history-line note
-  - docs/results.html:306 and the muted lines
-  - the hero lede "No OpenCode run yet; history table below" on all 26 model pages
-  - the note "No ranked table rows exist yet" on all 26 model pages
-  - the index guide note
-counter: baseline 5756; current 541; budget 575
-files: harness/site-tests/prose-budget.test.ts, harness/site-tests/fixtures/prose-budget.json
-commits: see plan task 3b.2 (test(site_prose): Red round 2 for the Phase 3b note rule)
-RESULT: PASS
+commits: 72fee5e (tests, fixture, log), ca5f9c3 (plan evidence)
+tests_run: TMPDIR=/tmp/pg-green heavy-run.sh -c "cd harness && set -o pipefail && BENCH_META=1 npx vitest run site-tests/prose-budget.test.ts --maxWorkers=1" -> exit 1; Test Files 1 failed (1); Tests 4 failed | 20 passed (24)
+files_changed: harness/site-tests/prose-budget.test.ts, harness/site-tests/fixtures/prose-budget.json, measure/runs/site_prose_20261206/red-45a6ec6.log, measure/tracks/site_prose_20261206/plan.md
+plan_updates: 3b.2 [x] with the failing case titles, the exit code, the log path and the counter numbers; 3b.3 marked [~] as the current phase task
+known_failures: prose shape (FR-2) names an element that its own page shows in every bullet note; shape-checks every muted line against the labels of its own page; keeps every hero lede at 4 to 10 words and names an element of its page; checks every shared note on every recorded page and condition
+counter: baseline 5756 at db3e6ac (static 5390 + data 366); current 541 at HEAD (static 446 + data 95); budget floor(5756/10) = 575
+handoff: task 3b.3 Green fixes the false notes and the two fixed model-page strings in the governed files and updates only currentCount in the fixture; the 20 passing cases stay green
+END_MEASURE_AGENT_RESULT

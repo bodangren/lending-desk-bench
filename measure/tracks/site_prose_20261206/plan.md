@@ -527,7 +527,7 @@ Notes from the record role:
     holds a `p.section-lede`, a `p.muted`, an `li`, a `p.board-frozen` and a
     child of `id="trust-failures"`; the case proves both exclusions.
   - The fixture label-ownership case and the 20 other cases pass at this HEAD.
-- [ ] 3b.3 Green: Close F1 and F2 of Review A round 1 in the published pages
+- [~] 3b.3 Green: Close F1 and F2 of Review A round 1 in the published pages
   and in the generators. Owner role: jr-green.
   Green may edit only these files:
   - the page sources under `docs/`: `docs/index.html`,
