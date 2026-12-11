@@ -860,24 +860,26 @@ describe("FR-4 and FR-5: the exporter reads the real-work route tables", () => {
       const rows = realRows(doc).filter((row) => row?.role_type !== "build");
       expect(rows.length, `the non-build rows: ${JSON.stringify(rows.map((item) => item?.role_type))}`).toBe(2);
       const acceptance = rows.filter((row) => row?.role_type === "acceptance");
-      expect(acceptance.length, "one acceptance row").toBe(1);
-      expect(rowRoutes(acceptance[0]), "the routes of the acceptance row").toEqual([
+      expect(acceptance.length, "two acceptance rows").toBe(2);
+      const sonnet = acceptance.find((row) => rowRoutes(row)[0] === "claude-agent/sonnet#high");
+      expect(sonnet, "the sonnet acceptance row").toBeDefined();
+      expect(rowRoutes(sonnet!), "the routes of the acceptance row").toEqual([
         "claude-agent/sonnet#high",
       ]);
-      expect(acceptance[0].effort, "the effort of the acceptance row").toBe("high");
-      expect(acceptance[0].gate_runs, "the runs of the acceptance row").toBe(12);
-      expect(acceptance[0].escapes, "the escape count of the acceptance row").toBe(2);
-      expect(acceptance[0].provider_errors, "the error count of the acceptance row").toBe(0);
-      expect(acceptance[0].counted, "the acceptance row counts").toBe(true);
-      const second = rows.filter((row) => row?.role_type === "acceptance" && rowRoutes(row)[0] !== "claude-agent/sonnet#high");
-      expect(second.length, "one more acceptance row").toBe(1);
-      expect(rowRoutes(second[0]), "the routes of the second acceptance row").toEqual([
+      expect(sonnet!.effort, "the effort of the acceptance row").toBe("high");
+      expect(sonnet!.gate_runs, "the runs of the acceptance row").toBe(12);
+      expect(sonnet!.escapes, "the escape count of the acceptance row").toBe(2);
+      expect(sonnet!.provider_errors, "the error count of the acceptance row").toBe(0);
+      expect(sonnet!.counted, "the acceptance row counts").toBe(true);
+      const deepseek = acceptance.find((row) => rowRoutes(row)[0] === "deepseek/deepseek-flash#low");
+      expect(deepseek, "the deepseek acceptance row").toBeDefined();
+      expect(rowRoutes(deepseek!), "the routes of the second acceptance row").toEqual([
         "deepseek/deepseek-flash#low",
       ]);
-      expect(second[0].effort, "the effort of the second acceptance row").toBe("low");
-      expect(second[0].gate_runs, "the runs of the second acceptance row").toBe(6);
-      expect(second[0].escapes, "the escape count of the second acceptance row").toBe(0);
-      expect(second[0].counted, "the second acceptance row counts").toBe(true);
+      expect(deepseek!.effort, "the effort of the second acceptance row").toBe("low");
+      expect(deepseek!.gate_runs, "the runs of the second acceptance row").toBe(6);
+      expect(deepseek!.escapes, "the escape count of the second acceptance row").toBe(0);
+      expect(deepseek!.counted, "the second acceptance row counts").toBe(true);
     });
   });
 
