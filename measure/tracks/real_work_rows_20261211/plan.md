@@ -159,12 +159,56 @@ result is exit 0 with `new_red` 0.
     The three Red files pass with the exporter of commit `4bf3cb9`: twenty-five
     checks, twenty-five pass. The Green role confirms the implementation and
     runs the Green gate of task 1.4.
-- [~] 1.4 Green gate: Run the new test files one at a time. Run the existing
+- [x] 1.4 `6e86596` Green gate: Run the new test files one at a time. Run the existing
   `tests/meta/evidence-file.test.ts`, `tests/meta/standing-routine.test.ts`,
   `tests/meta/watch-catalog.test.ts`, and `model-guide-tests/real-work.test.ts`.
   Run G-META-1 and G-META-2 through `heavy-run.sh`. Compare the labeled
   result with the baseline reds of test-strategy.md section 3. The expected
   result is `new_red` 0. Owner role: jr-green.
+  Evidence:
+  - Gate log commit `6e86596`. It holds the gate logs and the base logs under
+    `measure/runs/real_work_rows_20261211/`.
+  - Every run went through `heavy-run.sh` with `TMPDIR=/tmp/pg-green`, one test
+    file at a time.
+  - The three new files: exit 0. `real-work-routes.test.ts` 11 passed,
+    `ingest-known.test.ts` 3 passed, `evidence-real-work-routes.test.ts` 11
+    passed. Logs `green-gate-real-work-routes.log`,
+    `green-gate-ingest-known.log`, `green-gate-evidence-real-work-routes.log`.
+  - The regression files: exit 0. `evidence-file.test.ts` 165 passed,
+    `standing-routine.test.ts` 111 passed, `watch-catalog.test.ts` 23 passed.
+    Logs `green-gate-evidence-file.log`, `green-gate-standing-routine.log`,
+    `green-gate-watch-catalog.log`.
+  - The legacy ingest: exit 0. `schedule-tests/ingest.test.ts` 26 passed. Log
+    `green-gate-ingest.log`.
+  - The red files: `model-guide-tests/real-work.test.ts` 16 failed,
+    `guide.test.ts` 1 failed, `update.test.ts` 2 failed, `review-score.test.ts`
+    1 failed, `adversarial-wuf.test.ts` 1 failed. The same titles fail at the
+    base commit `5720b88`. Logs `green-gate-real-work.log`,
+    `green-gate-guide.log`, `green-gate-update.log`,
+    `green-gate-review-score.log`, `green-gate-adversarial-wuf.log`, and the
+    base logs `base-5720b88-real-work.log`, `base-5720b88-guide.log`,
+    `base-5720b88-update.log`, `base-5720b88-review-score.log`,
+    `base-5720b88-adversarial-wuf.log`. No new red.
+  - G-META-1: exit 1. `files=69 tests=1576 failed=2 known_red=3 new_red=2`.
+    G-META-2: exit 1. The same counts. Logs `green-gate-g-meta-1.log`,
+    `green-gate-g-meta-2.log`.
+  - The two new reds of the compare are the Red cases of the other track
+    `go_catalog_20261203`. Commit `bfa2471`, task 4b.1 of its plan, names the
+    file `tests/meta/go-catalog-selector-priced.test.ts`. The keys are
+    `tests/meta/go-catalog-selector-priced.test.ts::daily selector price
+    eligibility the daily pick never names a served chat model with no valid
+    public price` and
+    `tests/meta/go-catalog-selector-priced.test.ts::daily selector price
+    eligibility the eligible candidate set holds no served chat model with no
+    valid public price`. The file fails the same way at the base commit
+    `5720b88`. The compare of
+    `measure/archive/bench_evidence_20261207/test-strategy.md` section 3.4
+    accepts a printed key whose file is named as a Red file in the
+    `go_catalog` plan. This track adds no red.
+  - PROJECT_CHECKS: exit 0. `files=29 tests=498 failed=34 known_red=35
+    new_red=0`. The 34 failures are the allowed baseline reds. Log
+    `green-gate-project-checks.log`.
+  - Role log: `measure/runs/real_work_rows_20261211/green-p1-r2-854bf1e.log`.
 - [ ] 1.5 Publish: Run the daily job once by hand through `heavy-run.sh`
   before 20:00 ICT. Use the command of
   `measure/archive/bench_evidence_20261207/plan.md` task 2.8. Check the
