@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "role": "adversarial-testing",
+  "track": "site_prose_20261206",
+  "phase": "Phase 3d: Close the Review A round 2 findings",
+  "baseline_sha": "f9aeefb7c826470fecca1e53d51da562884f6f8b",
+  "phase_base_sha": "f9aeefb7c826470fecca1e53d51da562884f6f8b",
+  "role_base_sha": "f99d56d25df4c6f14ebcfcaa9e10e438179ac17e",
+  "audited_head_sha": "f99d56d25df4c6f14ebcfcaa9e10e438179ac17e",
+  "status": "pass",
+  "summary": "All 19 adversarial cases pass on the audited implementation. The cases reject invalid notes, changed labels, invalid export values, and excess counted prose. The original budget still passes at 574 words against 575.",
+  "blocking_findings": [],
+  "nonblocking_findings": [],
+  "evidence": [
+    "Run 10297 confirmed f99d56d25df4c6f14ebcfcaa9e10e438179ac17e as HEAD and the role base. The exact phase diff is /tmp/opencode/site-prose-phase3d-f99d56d.diff.",
+    "Reviewed FR-1 to FR-9, A1 to A4, task 3c.4, the Phase 3d routing, the strategy, and the project anti-patterns. Reviews A, B, and C report pass on the same HEAD.",
+    "Review A uses the same OpenAI family because no other route fits. Red uses DeepSeek, Green uses Claude, Review B uses DeepSeek, and Review C uses HY.",
+    "The harness runs the existing assertion callbacks with in-memory reads at the filesystem boundary. It does not replace the counter, collector, or label checks.",
+    "The data field, table body cell, and model title each add two counted words. Each reaches 576. The budget rejects 576 even when the in-memory fixture count matches.",
+    "A one-word title extension reaches 575 and passes after the in-memory recount. An HTML entity adds one raw token. Script and style text add none.",
+    "The real domain chart constructor passes Domain pass rates (%) to Chart. A prose title changes that output but leaves the raw budget green, as FR-9 excludes script. The new test checks the chart title separately.",
+    "Splitting the real Results note leaves the budget unchanged but fails the size and label checks. A nine-word note naming a Methodology label also fails on Results.",
+    "The owner check rejects heading text in a muted line, a renamed Bug fix card, and a label present only in the document title.",
+    "An empty failure-mode list renders one exact base fallback item. Moving that item outside the block fails both the fallback check and the note-size check. A long item is excluded only inside the block.",
+    "Five separate mutations reject null, zero, false, an array, and an object at the five restored keys. All five live values are empty strings.",
+    "The original nav label case accepts a dead target with the same link text. The new case checks that the Results nav targets resolve on disk and rejects the removed Review page.",
+    "The A4 fixture with two [~] tasks produces a role gate exit of 1 and reports two incomplete tasks. The A7 pipeline probe rejects real-work.html on a line with 'never'. The harness package file is unchanged.",
+    "The A5 search finds no matching plan claim. Reviewed the prior F6-F8 and F14-F16 notes. This run does not close those notes or change acceptance routing.",
+    "Focused heavy-run: Test Files 1 passed (1); Tests 19 passed (19); exit 0. The role log records the command and output.",
+    "Build graph identifies currentCount as a caller of staticWords and noteFailures as a caller of whyNoteFails. Checkpoint: no-report-warranted."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git diff f9aeefb7c826470fecca1e53d51da562884f6f8b..f99d56d25df4c6f14ebcfcaa9e10e438179ac17e; git diff --check f9aeefb..f99d56d",
+    "repo-graph scan harness /tmp/opencode/site-prose-f99d56d-graph.db --include site-tests/prose-budget.test.ts; repo-graph callers /tmp/opencode/site-prose-f99d56d-graph.db staticWords; repo-graph callers /tmp/opencode/site-prose-f99d56d-graph.db whyNoteFails",
+    "TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd harness && set -o pipefail && BENCH_META=1 RESULT_FILE=/tmp/opencode/site-prose-adversarial-10297-vitest.json npx --no-install vitest run site-tests/prose-budget-adversarial.test.ts --maxWorkers=1' -> exit 0, 19 passed",
+    "Run role-gate --role review-a with a private plan that holds only two [~] lines, through heavy-run -> exit 1, two non-deferred incomplete tasks",
+    "rg -n 'all checks pass|PASS=[0-9]+.*FAIL=0' measure/tracks/site_prose_20261206/plan.md -> no match; git diff --quiet f9aeefb..f99d56d -- harness/package.json -> exit 0"
+  ],
+  "changed_files": [
+    "harness/site-tests/prose-budget-adversarial.test.ts",
+    "measure/runs/site_prose_20261206/adversarial-f99d56d.json",
+    "measure/runs/site_prose_20261206/adversarial-f99d56d.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis": "correctness", "score": 4, "evidence": "The focused run passes all 19 cases, including the exact fallback render and the 575 to 576 word boundary."},
+    {"axis": "test_meaning", "score": 4, "evidence": "The probes at prose-budget-adversarial.test.ts:160-177 keep the budget green but require the original note checks to reject the mutations."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "Only the new test and the two audit records are staged for the role commit."},
+    {"axis": "evidence_quality", "score": 5, "evidence": "The role log records the audited SHAs, focused command, labeled case count, exit code, and marker probe."}
+  ]
+}

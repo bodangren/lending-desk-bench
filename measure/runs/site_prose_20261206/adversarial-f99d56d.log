@@ -1,0 +1,50 @@
+Route: openai/gpt-6.2-sol#high (run_id 10297; no duel).
+Review A uses the same model family because no other route fits.
+Audited HEAD and role base: f99d56d25df4c6f14ebcfcaa9e10e438179ac17e
+Phase base: f9aeefb7c826470fecca1e53d51da562884f6f8b
+Final audit verdict: pass.
+
+Focused test
+TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd harness && set -o pipefail && BENCH_META=1 RESULT_FILE=/tmp/opencode/site-prose-adversarial-10297-vitest.json npx --no-install vitest run site-tests/prose-budget-adversarial.test.ts --maxWorkers=1'
+
+ RUN  v5.1.2 /home/daniebo/Desktop/lending-desk-bench/harness
+
+ ✓ site-tests/prose-budget-adversarial.test.ts (19 tests) 1880ms
+   ✓ adversarial note shape and label ownership (FR-2, FR-9, A1, A2) (7)
+     ✓ does not accept heading text copied into a muted line 1150ms
+     ✓ rejects a renamed Bug fix card even though its old note still names it 568ms
+
+ Test Files  1 passed (1)
+      Tests  19 passed (19)
+   Start at  05:53:47
+   Duration  2.36s (tests 83%, import 12%, transform 4%)
+
+JSON report written to /tmp/opencode/site-prose-adversarial-10297-vitest.json
+FOCUSED_EXIT=0
+
+A4 marker probe
+FAIL: current phase still has 2 non-deferred incomplete tasks
+MARKER_GATE_EXIT=1
+MARKER_PROBE_EXIT=0
+
+The original suite rejects the note, owner, failure-mode, export, and counted prose mutations. The new cases check the chart title and nav target separately.
+The original count is 574. A counted data value, a table body cell, or a title with two extra words reaches 576. Recounting the fixture in memory does not permit 576. A title with one extra word reaches 575 and passes after the recount.
+The all-safe fallback renders the exact base list item. The same item outside its block fails both checks.
+The A7 case rejects a removed pipeline path on a line with "never". The A5 phrase scan finds no plan claim to rerun.
+Review A F6-F8 and F14-F16 remain outside this test change. The orchestrator handles F16 before final acceptance.
+Build-graph checkpoint: no-report-warranted. The two caller queries give the expected local functions.
+The commit that carries this log adds the new test and the two audit records. The final handoff records the commit SHA and the post-commit gate result.
+
+MEASURE_AGENT_RESULT
+role: measure-adversarial-testing
+status: complete
+track: site_prose_20261206
+phase: Phase 3d: Close the Review A round 2 findings
+commits: none
+tests_run: Focused heavy-run: 19 passed, 0 failed, exit 0. A4 all-[~] phase correctly rejected, probe exit 0.
+files_changed: harness/site-tests/prose-budget-adversarial.test.ts; measure/runs/site_prose_20261206/adversarial-f99d56d.json; measure/runs/site_prose_20261206/adversarial-f99d56d.log
+plan_updates: Task 3c.4 marked [~] for the guard. No plan change in the role commit.
+known_failures: none
+handoff: No Green retry. Run 10297 used openai/gpt-6.2-sol#high, the same family as Review A. The orchestrator records task 3c.4 and resolves prior finding F16.
+END_MEASURE_AGENT_RESULT
+RESULT: PASS
