@@ -697,7 +697,7 @@ Decision (2026-12-11, orchestrator): the accepted selector contract of the
   `phase` field reads exactly
   `Phase 4: Gate runs and price each score from its run`. Owner role:
   phase-acceptance.
-- [b] 4b.7 F5: Delete `reports/go-pricing.sha`. The MARKER_RETIRED file
+- [~] 4b.7 F5: Delete `reports/go-pricing.sha`. The MARKER_RETIRED file
   clause requires the file to be absent. The clause sits in spec.md lines
   156-158 and test-strategy.md lines 91-92. The file is gitignored.
 
