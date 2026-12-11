@@ -1,0 +1,11 @@
+--- measure/runs/go_catalog_20261203/ranked-totals-before.json	2026-12-11 07:47:56.487064228 +0700
++++ measure/runs/go_catalog_20261203/ranked-totals-after.json	2026-12-11 07:47:56.509088349 +0700
+@@ -37,7 +37,7 @@
+   {
+     "arm": "a",
+     "id": "mimo-v2.6-flash",
+-    "total": 95.0
++    "total": 94.6
+   },
+   {
+     "arm": "a",

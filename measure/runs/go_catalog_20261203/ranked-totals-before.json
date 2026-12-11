@@ -1,0 +1,62 @@
+[
+  {
+    "arm": "a",
+    "id": "claude-haiku-5-5",
+    "total": 88.9
+  },
+  {
+    "arm": "a",
+    "id": "deepseek-v4.1-flash",
+    "total": 95.0
+  },
+  {
+    "arm": "a",
+    "id": "glm-5.3-flash",
+    "total": 89.9
+  },
+  {
+    "arm": "a",
+    "id": "gpt-6-luna",
+    "total": 94.5
+  },
+  {
+    "arm": "a",
+    "id": "hungerg-free",
+    "total": 95.2
+  },
+  {
+    "arm": "a",
+    "id": "hy4-flash-free",
+    "total": 93.0
+  },
+  {
+    "arm": "a",
+    "id": "longcat-2.5",
+    "total": 95.2
+  },
+  {
+    "arm": "a",
+    "id": "mimo-v2.6-flash",
+    "total": 95.0
+  },
+  {
+    "arm": "a",
+    "id": "mimo-v2.6-pro",
+    "total": 94.6
+  },
+  {
+    "arm": "a",
+    "id": "minimax-m3.1-flash",
+    "total": 91.1
+  },
+  {
+    "arm": "a",
+    "id": "muse-spark-1.3-contributor",
+    "total": 92.7
+  },
+  {
+    "arm": "a",
+    "id": "qwen3.8-flash",
+    "total": 95.2
+  }
+]
