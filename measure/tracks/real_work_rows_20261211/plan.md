@@ -56,7 +56,7 @@ result is exit 0 with `new_red` 0.
 
 ## Phase 1: Fix the real-work rows
 
-- [x] 1.1 Red: Write the tests of FR-2, FR-3, FR-4, and FR-5. Commit `a56c744`.
+- [x] 1.1 `a56c744` Red: Write the tests of FR-2, FR-3, FR-4, and FR-5.
   Owner role: mid-red.
   Evidence:
   - Commit `a56c744` holds the three test files, the fixture folder, and the
@@ -90,22 +90,22 @@ result is exit 0 with `new_red` 0.
   fixture that holds no `producer_routes` table.
   Write no production code in this task. Run no model and no network call in
   each case. Owner role: mid-red.
-- [x] 1.2 Red gate: Run the role gate for `mid-red`. The new cases must fail
+- [x] 1.2 `b3b55b4` Red gate: Run the role gate for `mid-red`. The new cases must fail
   for the right reason on the current code. The Red log names each failing
-  case. Commit `b3b55b4`. Owner role: mid-red.
+  case. Owner role: mid-red.
   Evidence:
   - Command: `python3 /home/daniebo/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --repo /home/daniebo/Desktop/lending-desk-bench --role mid-red --track real_work_rows_20261211 --phase "Phase 1: Fix the real-work rows" --baseline 5720b881d5089c3e8103fa922951008d236b2957 --log-file /home/daniebo/Desktop/lending-desk-bench/measure/runs/real_work_rows_20261211/red-p1-5720b88.log`
   - Output: `PASS: mid-red gate passed`. Exit code 0.
   - The gate ran the RED_TEST_COMMAND with the three new files. The command exits 1 with 25 checks, 21 red, and 4 green.
   - The Red log names each failing case: `measure/runs/real_work_rows_20261211/red-p1-5720b88.log`.
   - The log ends with the `MEASURE_AGENT_RESULT` block and the handoff for Green.
-- [x] 1.1a Red test fix: Fix the self-contradictory FR-2 checker row case in
+- [x] 1.1a `7c0f8a4` Red test fix: Fix the self-contradictory FR-2 checker row case in
   `harness/tests/meta/evidence-real-work-routes.test.ts`. The case asserts one
   acceptance row and one more acceptance row over the same two-row checker
   fixture, so no exporter output meets it. Assert the two acceptance rows,
   pick the sonnet row and the deepseek row by their route, and keep every other
   expectation of the case. Change no other case and no production file.
-  Commit `7c0f8a4`. Owner role: mid-red.
+  Owner role: mid-red.
   Evidence:
   - The case `FR-2 the checker route rows` now asserts two acceptance rows and
     picks the sonnet row and the deepseek row by their route. Every other
@@ -122,11 +122,17 @@ result is exit 0 with `new_red` 0.
   - Red log: `measure/runs/real_work_rows_20261211/red-p1-fix-ec6cbe5.log`.
   - Note for Green: task 1.3 is unblocked. The fixed case passes with the
     Green exporter of commit `4bf3cb9`.
-- [~] 1.3 Green: Change the three product files in the smallest way that
+- [x] 1.3 `4bf3cb9` Green: Change the three product files in the smallest way that
   passes the Red cases. Owner role: jr-green.
   Evidence:
   - Implementation commit `4bf3cb9`. It holds the three product files and no
     test file.
+  - Run of the three Red files in one command through `heavy-run.sh` with
+    `TMPDIR=/tmp/pg-green` → exit 0. Twenty-five checks, twenty-five pass.
+    `harness/model-guide-tests/real-work-routes.test.ts` → 11 passed.
+    `harness/schedule-tests/ingest-known.test.ts` → 3 passed.
+    `harness/tests/meta/evidence-real-work-routes.test.ts` → 11 passed.
+    Log: `measure/runs/real_work_rows_20261211/green-p1-red3-854bf1e.log`.
   - `real-work-routes.test.ts` → 11 passed. `ingest-known.test.ts` → 3 passed.
   - `evidence-real-work-routes.test.ts` → 10 passed, 1 failed:
     `FR-2 the checker route rows: one acceptance row: expected 2 to be 1`.
@@ -153,7 +159,7 @@ result is exit 0 with `new_red` 0.
     The three Red files pass with the exporter of commit `4bf3cb9`: twenty-five
     checks, twenty-five pass. The Green role confirms the implementation and
     runs the Green gate of task 1.4.
-- [ ] 1.4 Green gate: Run the new test files one at a time. Run the existing
+- [~] 1.4 Green gate: Run the new test files one at a time. Run the existing
   `tests/meta/evidence-file.test.ts`, `tests/meta/standing-routine.test.ts`,
   `tests/meta/watch-catalog.test.ts`, and `model-guide-tests/real-work.test.ts`.
   Run G-META-1 and G-META-2 through `heavy-run.sh`. Compare the labeled
