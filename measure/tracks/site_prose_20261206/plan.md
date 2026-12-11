@@ -346,7 +346,7 @@ Notes from the record role:
   board out of the publish path set. They stay on origin/main. The fix round
   needs a decision on the eight pages before Red writes the note case.
 
-- [x] 3b.1 Spec review of the amendments A1 to A5 and of this phase. The role
+- [x] 3b.1 `5607a34` Spec review of the amendments A1 to A5 and of this phase. The role
   reads `spec.md` and this plan. It paraphrases the spec, it zooms out on the
   track, and it looks for decisions the spec leaves open. It reads the
   Review A round 1 result file
