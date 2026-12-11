@@ -213,7 +213,7 @@ result is exit 0 with `new_red` 0.
     `current phase still has 1 non-deferred incomplete tasks`. That line names
     task 1.5, the publish task of the orchestrator. The GREEN_TEST_COMMAND of
     the gate exits 0 with 25 checks and 25 pass.
-- [ ] 1.5 Publish: Run the daily job once by hand through `heavy-run.sh`
+- [~] 1.5 Publish: Run the daily job once by hand through `heavy-run.sh`
   before 20:00 ICT. Use the command of
   `measure/archive/bench_evidence_20261207/plan.md` task 2.8. Check the
   published `docs/assets/data/evidence.json`. Check rows 58, 59, and 62 and
