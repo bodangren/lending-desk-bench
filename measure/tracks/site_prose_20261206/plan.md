@@ -321,6 +321,30 @@ Notes from the record role:
   as a deviation, flagged by two reviews.
 - A2 settles the reading: the failure-mode lines keep their base text and the
   note rule reads neither block.
+- The three figures of FR-1 and FR-9 reproduce. An independent count with the
+  raw HTML tokenizer of the test gives 5390 static words and 366 data words at
+  the base commit `db3e6ac`, so 5756. At the Red HEAD it gives 446 static
+  words and 95 data words, so 541. The budget is `floor(5756 / 10)` = 575.
+- Eight tracked model pages are no generator output. The generator
+  `harness/generate-model-pages.py` writes 18 pages. The ids come from
+  `docs/assets/data/benchmark.json`, which holds 12 model ids and 11 history
+  ids. These eight pages hold ids that file no longer holds:
+  `docs/models/deepseek-v4-flash.html`,
+  `docs/models/deepseek-v4-flash-vision-exp.html`,
+  `docs/models/mimo-v2.5-pro.html`, `docs/models/minimax-m2.5.html`,
+  `docs/models/minimax-m2.7.html`, `docs/models/minimax-m3.html`,
+  `docs/models/omen-alpha.html` and `docs/models/qwen3.6-plus.html`. Each one
+  is byte-identical to `docs/models/hy3.html` apart from the model id and the
+  title.
+- The eight stale pages publish the two strings that FR-2 and task 3b.3 send
+  to the generator. Each one holds the hero lede "No OpenCode run yet; history
+  table below" and the note "No ranked table rows exist yet". The Governed
+  files of the spec and the file list of task 3b.3 name only the 18 generated
+  pages. Green cannot reach the eight. Their 45 counted words also sit in the
+  541 pre-Green count. No published page links to them, and
+  `harness/cron-daily.sh` keeps a model page of a model that is not on the
+  board out of the publish path set. They stay on origin/main. The fix round
+  needs a decision on the eight pages before Red writes the note case.
 
 - [~] 3b.1 Spec review of the amendments A1 to A3 and of this phase. The role
   reads `spec.md` and this plan. It paraphrases the spec, it zooms out on the
