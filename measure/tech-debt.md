@@ -669,3 +669,165 @@
 - Stop-gap for the PM: three ingest outputs stay dirty by design. The day
   records moved aside in `reports/daily-handrun-aside/`.
 - Status: non-blocking.
+
+## 2026-12-11 - go_catalog Phase 4b audit notes
+
+- Owner: `orchestrator`.
+- Source: `measure/runs/go_catalog_20261203/review-a-p4b-789f6f5.json`,
+  `review-b-p4b-789f6f5.json`, `review-b-p4b-r2-789f6f5.json`,
+  `review-c-p4b-789f6f5.json`, and `adversarial-p4b-789f6f5.json`.
+- Audited HEAD: `789f6f5`. The four audits pass, and none holds a blocking
+  finding.
+- Status: non-blocking.
+
+### Review A (run_id 10220)
+
+- Route: `openai/gpt-6.2-sol#high`.
+- Result file: `measure/runs/go_catalog_20261203/review-a-p4b-789f6f5.json`.
+- RA-P4B-1 [Nit] review-a: The loader and exporter differ on a snapshot file
+  with invalid UTF-8 source bytes. At harness/go-catalog.ts:539, Node replaces
+  invalid bytes during decoding. The exporter at
+  harness/export-site-data.py:224 uses strict UTF-8 decoding. A synthetic file
+  with a valid model price and a malformed byte in an unused text field gives
+  valid rates in the loader but no snapshot in the exporter. The valid UTF-8
+  control passes both. This differs from the actual lone surrogate string
+  fixed in round 5. The live runs tree has no snapshot candidates, and the
+  public week file decodes and hashes correctly. Send this synthetic input
+  case to tech debt, not Green in this phase. Add strict source-byte decoding
+  and a parity case in a later hardening change.
+- RA-P4B-2 [Nit] review-a: The NET_GUARD integration test at
+  harness/tests/meta/go-catalog-net-guard.test.ts:151-174 proves that the
+  preload loads in the nested test runner. It does not independently prove
+  that the preflight child keeps that preload. The helper at
+  harness/tests/meta/go-catalog-fixtures.ts:42 and :66 replaces NODE_OPTIONS
+  with fetch-stub.mjs. That stub supplies the separate no-network boundary for
+  the preflight child. The direct non-loopback and loopback test cases provide
+  real guard coverage. Record the distinction and make the integration test
+  check the child environment in a later test-only change.
+
+### Review B round 2 (run_id 10223)
+
+- Route: `opencode/deepseek-v4.1-flash#high`.
+- Result file:
+  `measure/runs/go_catalog_20261203/review-b-p4b-r2-789f6f5.json`.
+- Round 2 replaces round 1, because the skill rule needs Review A and Review B
+  to use different families.
+- F1 [Nit] review-b: Set a response size limit and an explicit redirect policy
+  on the public catalog fetch. harness/go-cost.ts:345-346 bounds each attempt
+  in time and reads the complete body, but it uses the default redirect
+  behavior and has no size cap. Rationale: a hostile or broken response can
+  consume memory in the daily job, and a redirect can move the request; the
+  initial URL is a fixed HTTPS constant and the request carries no credential,
+  so no live evidence shows a fault.
+- F2 [Nit] review-b: Use an exclusive, no-follow temporary file for
+  public-list. harness/go-catalog.ts:755-761 builds
+  `${output}.tmp-${process.pid}` and writes with a normal open before the
+  rename. Rationale: a planted link at the predictable temporary path can
+  redirect the write; the run snapshot writer at :420-427 has the stronger
+  create, and the daily job uses a fixed reports path.
+- F3 [Nit] review-b: Replace the recost score file atomically.
+  harness/go-catalog.ts:853 writes score.json in place after the snapshot
+  read. Rationale: a kill during that write can leave a truncated score;
+  grade.sh:105-120 writes score.json.new and validates it before the replace,
+  and no such interruption appears in the evidence.
+- F4 [Nit] review-b: State the limits of the NET_GUARD evidence.
+  harness/tests/meta/fixtures/go-catalog/deny-fetch.mjs:42-46 checks only the
+  first fetch destination and only globalThis.fetch.
+  harness/tests/meta/go-catalog-fixtures.ts:42 and :66 replace the child
+  preload with the offline fetch stub. Rationale: a loopback redirect or a
+  direct node:https call bypasses the guard; the stub throws on any URL other
+  than the catalog URL, so no guarded child reaches the network.
+- F5 [Nit] review-b: Validate the url and fetched_at of the daily public
+  catalog envelope. harness/go-catalog.ts:670-695 checks the envelope shape
+  and the raw_body hash only. Rationale: a hand-written envelope with a
+  recomputed hash passes the selector, while loadRunSnapshot at :543-556 also
+  checks the canonical URL and the UTC timestamp; the served list and the run
+  preflight still gate the run, so no spend follows.
+- F6 [Nit] review-b: Refuse a symbolic link in the run directory that
+  newest_snapshot_source reads. harness/export-site-data.py:270 selects each
+  runs/* entry with path.is_dir(), which follows a link; the leaf snapshot
+  file is checked at :214. Rationale: a planted link makes the exporter read
+  outside runs/; only the fixed canonical URL and a UTC timestamp publish, so
+  no text leaks.
+- F7 [Nit] review-b: Record the model family of the Phase 4 work. The Phase 4
+  Red and Green logs red-1df133b.log, red-8ca15d6.log, green-ae8187c.log and
+  green-a966381.log name commits but no route. green-p4b-5007f41.log:9 names
+  deepseek as the Green family of task 4b.3, and that task made no product
+  change. Rationale: this review runs as deepseek, and the records do not show
+  which family wrote the Phase 4 product code; no deviation is recorded from
+  the available evidence, and the orchestrator owns the independence decision.
+- F8 [Nit] review-b: Record the HEAD advance after the audit. git rev-parse
+  HEAD now returns 2b5f143e552365510998a790131c60e91aa4c68b. Rationale: the
+  pinned audited HEAD 789f6f5 is an ancestor, and the delta 789f6f5..2b5f143
+  holds only harness/tests/meta/go-catalog-phase4b-adversarial.test.ts and the
+  adversarial-p4b-789f6f5.json and .log records; the orchestrator decides
+  whether to re-run this review at the new HEAD.
+
+### Review B round 1 (run_id 10221, replaced)
+
+- Route: `openai/gpt-6.2-sol#high`.
+- Result file: `measure/runs/go_catalog_20261203/review-b-p4b-789f6f5.json`.
+- This round used the same family as Review A, so it does not count.
+- Its F1 to F4 name the same defect classes as the round 2 F1 to F4, with
+  different wording.
+- Its F5 is the record note that the round 2 F7 restates.
+- F1 [Nit] review-b: Add a public response size limit and an explicit HTTPS
+  destination and redirect policy. harness/go-cost.ts:345-346 sets a fixed
+  HTTPS initial URL but uses the default fetch redirect behavior and reads the
+  complete response into memory. The parser validates the body after download.
+  No live response in the audit evidence triggers a fault, and the request
+  carries no credential. Route to tech debt.
+- F2 [Nit] review-b: Use an exclusive, private temporary file for public-list.
+  harness/go-catalog.ts:755-761 uses a process-id temporary name and a normal
+  write before rename. The run snapshot writer has stronger file protections.
+  The daily job supplies a fixed reports path and no live input shows an
+  unsafe path. Route to tech debt.
+- F3 [Nit] review-b: Make the recost score replacement atomic.
+  harness/go-catalog.ts:853 writes the score directly after validation, unlike
+  grade.sh:103-119. An interrupted write can leave an incomplete score. No
+  such interruption appears in the live evidence. Route to tech debt.
+- F4 [Nit] review-b: NET_GUARD evidence does not establish that the guard is
+  active in every spawned process.
+  harness/tests/meta/go-catalog-net-guard.test.ts:172-173 checks only a
+  positive marker count. harness/tests/meta/go-catalog-fixtures.ts:42 and :66
+  set the child preload to the offline stub. The stub itself makes no network
+  request, but the test does not independently prove the guard in that child.
+  Also, deny-fetch.mjs:42-46 checks the initial fetch destination only. Add
+  child coverage and a destination policy for redirects in a follow-up. This
+  is a test-tooling finding, not a delivered run failure. Route to tech debt.
+- F5 [Nit] review-b: Independence record deviation. The Phase 4 Green
+  implementation logs do not identify their own model routes, and Review A's
+  provisional artifact records the same route as this review. The available
+  logs do not establish that this review family wrote production code. Record
+  the missing route evidence and the duplicated review family; the
+  orchestrator owns the independent review assignment.
+
+### Review C (run_id 10219)
+
+- Route: `opencode/hy4-flash-free#high`.
+- Result file: `measure/runs/go_catalog_20261203/review-c-p4b-789f6f5.json`.
+- F1 [Nit] review-c: README.md:316 still says to add an unpriced model's price
+  to harness/go-pricing.json and that it then becomes an untested candidate.
+  The amended FR-5 (spec.md:272-276) makes an unpriced served model a
+  candidate already, and FR-3 (spec.md:118-120) freezes that table, so the
+  instruction cannot change selection or allow a run. The line is unchanged
+  across 1df133b..789f6f5 and is not triggered by a live input. This is the
+  Phase 4 acceptance N4 item and is not yet in measure/tech-debt.md. Route to
+  tech-debt as a nonblocking doc note. Rationale: keep operational guidance
+  consistent with the frozen table and served-list run path.
+
+### Adversarial testing (run_id 10222)
+
+- Route: `openai/gpt-6.2-sol#high`.
+- Result file:
+  `measure/runs/go_catalog_20261203/adversarial-p4b-789f6f5.json`.
+- The new test file
+  `harness/tests/meta/go-catalog-phase4b-adversarial.test.ts` holds 31 cases,
+  and all 31 pass.
+- F1 [Nit] adversarial-testing: harness/go-catalog.ts:675-687 accepts cached
+  public report files with missing or extra envelope keys or an invalid
+  fetched_at. The real daily picker accepts all three synthetic forms and
+  exits zero. Rationale: the sole saved public report has the four contract
+  keys, the correct digest and a UTC timestamp. The run-start preflight
+  fetches its own catalog. No observed live input triggers this defect. Route
+  to measure/tech-debt.md, not Green.

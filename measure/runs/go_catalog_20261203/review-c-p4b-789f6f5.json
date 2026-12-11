@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "role": "measure-review-c-ux-api",
+  "track": "go_catalog_20261203",
+  "phase": "Phase 4b: Close the Phase 4 acceptance findings",
+  "baseline_sha": "789f6f52f78f50f8143196f50bbd9929114fa9e7",
+  "phase_base_sha": "1df133bcb05e2ce58f12eb9b158cc565139b49ca",
+  "role_base_sha": "789f6f52f78f50f8143196f50bbd9929114fa9e7",
+  "audited_head_sha": "789f6f52f78f50f8143196f50bbd9929114fa9e7",
+  "contract_applicability": "applicable",
+  "status": "pass",
+  "summary": "Review C interface and docs contract applies and passes on the integrated Phase 4 HEAD. The go-catalog.ts CLI, exit codes 2/4/5, error tokens, snapshot envelope, daily-pick.ts flags, output fields and DAILY_PICK line all match spec.md, plan.md and test-strategy.md. The retired reports/go-pricing.sha marker is absent and no doc names it as live. One stale README sentence is a nonblocking note routed to tech-debt; it predates the phase diff and is the Phase 4 acceptance N4 item. No blocking findings, no new violations.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "F1 [Nit] review-c: README.md:316 still says to add an unpriced model's price to harness/go-pricing.json and that it then becomes an untested candidate. The amended FR-5 (spec.md:272-276) makes an unpriced served model a candidate already, and FR-3 (spec.md:118-120) freezes that table, so the instruction cannot change selection or allow a run. The line is unchanged across 1df133b..789f6f5 and is not triggered by a live input. This is the Phase 4 acceptance N4 item and is not yet in measure/tech-debt.md. Route to tech-debt as a nonblocking doc note. Rationale: keep operational guidance consistent with the frozen table and served-list run path."
+  ],
+  "evidence": [
+    "Provenance: git rev-parse HEAD returned 789f6f52f78f50f8143196f50bbd9929114fa9e7 before and after the read-only checks. The brief's audited_head_sha, role_base_sha and baseline all match the current HEAD. phase_base_sha is 1df133bcb05e2ce58f12eb9b158cc565139b49ca. Git status shows only the three declared dirty files (docs/assets/data/model-guide.json, docs/assets/data/real-work.json, docs/index.html) and the PM-owned untracked paths; none were staged, restored or edited.",
+    "Applicability: test-strategy.md:360 marks UX/API 'yes' for CLI flags, exit codes 2, 4 and 5, log lines and daily-pick.ts output fields. The exact Phase 4 + 4b diff (1df133b..789f6f5 -- harness README.md) includes harness/go-catalog.ts, harness/daily-pick.ts, harness/cron-daily.sh and README.md, so the contract is applicable. Browser review is 'no' at test-strategy.md:362; no browser inspection was used.",
+    "Scope: git show --stat 789f6f5 changes only measure/tracks/go_catalog_20261203/plan.md. git diff 3e6754c..789f6f5 -- README.md harness/go-catalog.ts harness/daily-pick.ts harness/cron-daily.sh is empty, matching plan task 4b.3 'no product change'. The audited HEAD is byte-identical to the product tree at the recorded gate commits.",
+    "CLI dispatch: go-catalog.ts:857-865 maps preflight, public-list, filter-runnable and recost-score and exits 2 on an unknown command. preflight (707-741) validates --model, --run-dir and --served-file, reads the served file, fetches once, checks eligibility and writes one snapshot; every failure calls preflightFail (697-700) which prints GO_RUN_PREFLIGHT_ERROR to stderr and exits 2 before any model start. public-list (743-767) writes exactly the envelope through a temporary file and rename, exits 1 on failure and preserves a prior output file.",
+    "Eligibility contract: checkRunEligibility (635-648) returns runnable true only when Object.hasOwn(catalog.models, bare id) and the served set holds the id, with distinct reason strings for absent, rejected and unserved. Preflight line 734-735 rejects a requested unpriced or unserved model. GO_SNAPSHOT_ERROR is emitted with exit 4 at go-catalog.ts:833-834 (recost-score) and mapped from GoSnapshotError at 604 and 568-574; exit 5 is reserved for GO_LEGACY_COST_MISSING.",
+    "daily-pick.ts flags and output: header at lines 1-9 documents --public-catalog <file> --served <file> --date; the old --catalog flag is absent (arg parse at 84). hasRunPath (437-439) uses the served list only with safeRunId, so an unpriced served chat model stays a candidate. unpriced comes from publicCatalog.unpriced (433), derived from raw chat rows without a valid price, not from rejected (go-catalog.ts:688-694). unservable (440) holds live ids with a valid public price and absent from served. Output at 483-493 keeps schema, date, week, model, reason, last_test, counts.live/candidates/eligible/untested and excluded.unpriced/gone/unservable/this_week; counts.live equals live.length. The DAILY_PICK stderr line is emitted at 495-497 and 602 with date, model, reason, last_test, candidates, eligible and untested.",
+    "Envelope and day-record fields: publicCatalogEnvelope (go-catalog.ts:660-663) returns exactly url, fetched_at, sha256, raw_body; SNAPSHOT_KEYS at 236 matches and loadRunSnapshot validation at 544-556 enforces those keys, a UTC fetched_at, a matching sha256 over raw_body and UTF-8 encodability. cron-daily.sh:638-655 writes day records with date, reason, run_ids, runner_exit and go_guard_stop; daily-pick.ts:233-259 reads date, model and run_ids. Writer and reader field names agree.",
+    "Error messages: GO_RUN_PREFLIGHT_ERROR at go-catalog.ts:698, GO_SNAPSHOT_ERROR at 604 and 833, go-catalog: skipping non-runnable model=<id> reason=<reason> at 806, and go-catalog: preflight ok at 740 are all present and match spec.md FR-4/FR-5 and test-strategy.md:396,426.",
+    "Docs against code: README.md:187-189 states each run prices itself from its own snapshot, a price change needs no recost trigger and the frozen go-pricing.json rates stay as legacy data; this matches FR-3/FR-4. README.md:309-311 says daily-pick.ts selects a model with a supported run path, matching the amended FR-5 served-list rule. No README or harness doc names reports/go-pricing.sha as live; test -e reports/go-pricing.sha returns absent, resolving Phase 4 acceptance F5. The marker was moved to measure/archive by commit ec782e9 per plan 4b.7.",
+    "Nonblocking doc note: README.md:316 is the only stale sentence found. It is unchanged in the phase diff (confirmed by git diff 1df133b..789f6f5 -- README.md) and is the Phase 4 acceptance N4 item; it is not in measure/tech-debt.md. It is recorded here as a new tech-debt note, not as a blocker, per the late-finding rule for findings outside the phase change set and not triggered by a live input.",
+    "Known superseded note not repeated: test-strategy.md:418 still says a live priced chat id with no table row is never selected. The FR-5 amendment (spec.md:272-276) and plan 4b.2 decision (plan.md:657-668) supersede that sentence. Phase 4 acceptance evidence already records the supersession; no new finding is raised.",
+    "Test evidence (recorded, not re-run in this audit): plan 4b.1a records the rewritten selector file at 7 passed (7) on unchanged production code with breakage proof at plan.md:705-711 (a one-line publicPriced filter breaks the two selector cases; forcing checkRunEligibility true breaks the preflight case). red-p4b-r2-c7d3c2a.log records selector 1 file/7 tests passed, net guard 1 file/4 tests passed and the four daily-pick suites 4 files/120 tests passed. green-gate-p4b-logic.log and green-gate-p4b-change.log each record 70 files/1584 tests passed with exit 0. green-gate-p4b-netguard.log records 20 files/399 tests passed. These support the interface and docs contract; a fresh test run was not needed for a read-only contract comparison.",
+    "No implementation, test, plan, tech-debt or registry file was edited and no commit was made. No model, network call, timer or shell redirection was used. All test commands were read from existing logs."
+  ],
+  "commands": [
+    "git status --short; git rev-parse HEAD -> 789f6f52f78f50f8143196f50bbd9929114fa9e7",
+    "git log --oneline 1df133b..789f6f5; git diff --stat 1df133b..789f6f5 -- harness README.md; git log --oneline 3e6754c..789f6f5",
+    "git show --stat --oneline 789f6f5; git show --stat --oneline 458a109; git diff --name-only 3e6754c..789f6f5 -- README.md 'harness/*.ts' 'harness/*.sh'",
+    "grep -n CLI/exit/flag/error tokens harness/go-catalog.ts harness/daily-pick.ts harness/cron-daily.sh README.md",
+    "sed -n '355,504p' harness/daily-pick.ts; sed -n '630,869p' harness/go-catalog.ts; sed -n '635,679p' harness/cron-daily.sh",
+    "sed -n '583,795p' measure/tracks/go_catalog_20261203/plan.md; sed -n '50,149p;352,581p' measure/tracks/go_catalog_20261203/test-strategy.md",
+    "grep -rn --include='*.md' -e '--public-catalog' -e 'public-list' -e 'go-pricing.sha' -e 'unpriced' README.md harness docs measure/tech-debt.md tech-debt.md",
+    "test -e reports/go-pricing.sha -> absent",
+    "grep -n 'Test Files\\|Tests ' measure/runs/go_catalog_20261203/green-gate-p4b-logic.log measure/runs/go_catalog_20261203/green-gate-p4b-change.log measure/runs/go_catalog_20261203/green-gate-p4b-netguard.log measure/runs/go_catalog_20261203/red-p4b-r2-c7d3c2a.log"
+  ],
+  "changed_files": [
+    "measure/runs/go_catalog_20261203/review-c-p4b-789f6f5.json",
+    "measure/runs/go_catalog_20261203/review-c-p4b-789f6f5.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "opencode/hy4-flash-free#high",
+  "ratings": [
+    {"axis": "correctness", "score": 4, "evidence": "go-catalog.ts:697-741 and 743-767 and daily-pick.ts:437-497 match the CLI, exit, envelope and output contract; README.md:316 is a stale doc edge."},
+    {"axis": "test_meaning", "score": 4, "evidence": "plan.md:705-711 records breakage proof for the two selector cases and the preflight case; red-p4b-r2-c7d3c2a.log records 7 selector and 4 net-guard passes."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "git diff 3e6754c..789f6f5 -- README.md harness/go-catalog.ts harness/daily-pick.ts harness/cron-daily.sh is empty; 789f6f5 changes only plan.md."},
+    {"axis": "evidence_quality", "score": 5, "evidence": "Each claim cites a file:line or a recorded command result, including the absent reports/go-pricing.sha and the four gate-log summaries."}
+  ]
+}

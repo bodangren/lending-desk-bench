@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "role": "measure-review-b-security",
+  "track": "go_catalog_20261203",
+  "phase": "Phase 4b: Close the Phase 4 acceptance findings",
+  "baseline_sha": "3e6754c0829b82158fbf405eed2cbd6986a059fe",
+  "phase_base_sha": "3e6754c0829b82158fbf405eed2cbd6986a059fe",
+  "role_base_sha": "789f6f52f78f50f8143196f50bbd9929114fa9e7",
+  "audited_head_sha": "789f6f52f78f50f8143196f50bbd9929114fa9e7",
+  "security_applicability": "applicable",
+  "applicability_evidence": "test-strategy.md:355-361 marks Phase 4 critical for security: caller paths --run-dir, --served-file and --model, quoting, and no model call. The diff 1df133b..789f6f5 changes harness/go-catalog.ts, go-cost.ts, run.sh, batch.sh, score.ts, regrade-run.sh, recost.sh, grade.sh and cron-daily.sh. The Phase 4b delta adds the selector tests, the preflight case and the NET_GUARD preload. Security review applies.",
+  "status": "pass",
+  "summary": "No blocking security or data-handling finding at the audited HEAD 789f6f5. The public fetch sends no credential, is bounded per attempt, and its body is validated before use. The run-start preflight gates spend on the priced catalog and the served list. The snapshot write uses an exclusive no-follow create, a pinned directory and a post-write containment check. The regrade restores the prior artifacts on exits 2, 4 and 5. Model ids stay quoted in every changed shell path. The publication allowlist and the leak scan are unchanged by this phase. The Phase 4b selector file passes 7 of 7 at the audited HEAD. This review runs as deepseek, and the first Review B and Review A ran as openai, so this review is independent of Review A. Eight new hardening and record notes go to the orchestrator. The audited HEAD is no longer the current HEAD: two commits landed after it, and each one adds only a test file or run records.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "F1 [Nit] review-b: Set a response size limit and an explicit redirect policy on the public catalog fetch. harness/go-cost.ts:345-346 bounds each attempt in time and reads the complete body, but it uses the default redirect behavior and has no size cap. Rationale: a hostile or broken response can consume memory in the daily job, and a redirect can move the request; the initial URL is a fixed HTTPS constant and the request carries no credential, so no live evidence shows a fault.",
+    "F2 [Nit] review-b: Use an exclusive, no-follow temporary file for public-list. harness/go-catalog.ts:755-761 builds `${output}.tmp-${process.pid}` and writes with a normal open before the rename. Rationale: a planted link at the predictable temporary path can redirect the write; the run snapshot writer at :420-427 has the stronger create, and the daily job uses a fixed reports path.",
+    "F3 [Nit] review-b: Replace the recost score file atomically. harness/go-catalog.ts:853 writes score.json in place after the snapshot read. Rationale: a kill during that write can leave a truncated score; grade.sh:105-120 writes score.json.new and validates it before the replace, and no such interruption appears in the evidence.",
+    "F4 [Nit] review-b: State the limits of the NET_GUARD evidence. harness/tests/meta/fixtures/go-catalog/deny-fetch.mjs:42-46 checks only the first fetch destination and only globalThis.fetch. harness/tests/meta/go-catalog-fixtures.ts:42 and :66 replace the child preload with the offline fetch stub. Rationale: a loopback redirect or a direct node:https call bypasses the guard; the stub throws on any URL other than the catalog URL, so no guarded child reaches the network.",
+    "F5 [Nit] review-b: Validate the url and fetched_at of the daily public catalog envelope. harness/go-catalog.ts:670-695 checks the envelope shape and the raw_body hash only. Rationale: a hand-written envelope with a recomputed hash passes the selector, while loadRunSnapshot at :543-556 also checks the canonical URL and the UTC timestamp; the served list and the run preflight still gate the run, so no spend follows.",
+    "F6 [Nit] review-b: Refuse a symbolic link in the run directory that newest_snapshot_source reads. harness/export-site-data.py:270 selects each runs/* entry with path.is_dir(), which follows a link; the leaf snapshot file is checked at :214. Rationale: a planted link makes the exporter read outside runs/; only the fixed canonical URL and a UTC timestamp publish, so no text leaks.",
+    "F7 [Nit] review-b: Record the model family of the Phase 4 work. The Phase 4 Red and Green logs red-1df133b.log, red-8ca15d6.log, green-ae8187c.log and green-a966381.log name commits but no route. green-p4b-5007f41.log:9 names deepseek as the Green family of task 4b.3, and that task made no product change. Rationale: this review runs as deepseek, and the records do not show which family wrote the Phase 4 product code; no deviation is recorded from the available evidence, and the orchestrator owns the independence decision.",
+    "F8 [Nit] review-b: Record the HEAD advance after the audit. git rev-parse HEAD now returns 2b5f143e552365510998a790131c60e91aa4c68b. Rationale: the pinned audited HEAD 789f6f5 is an ancestor, and the delta 789f6f5..2b5f143 holds only harness/tests/meta/go-catalog-phase4b-adversarial.test.ts and the adversarial-p4b-789f6f5.json and .log records; the orchestrator decides whether to re-run this review at the new HEAD."
+  ],
+  "evidence": [
+    "Provenance: git rev-parse HEAD returned 789f6f52f78f50f8143196f50bbd9929114fa9e7 before the test run. It returned 2b5f143e552365510998a790131c60e91aa4c68b after the test run. git merge-base --is-ancestor reported 0 for 1df133b to 789f6f5, for 3e6754c to 789f6f5, and for 789f6f5 to 2b5f143. The audited HEAD is the supplied immutable SHA.",
+    "Phase 4b delta: git diff --name-status 3e6754c..789f6f5 lists no change to harness/go-catalog.ts, go-cost.ts, daily-pick.ts, run.sh, batch.sh, regrade-run.sh, recost.sh or score.ts. git diff 3e6754c..789f6f5 -- harness/daily-pick.ts is empty. The product surface of this phase is the Phase 4 code at 1df133b..789f6f5.",
+    "Spec FR-5 amendment: spec.md:272-276 lets a served unpriced chat model stay a selector candidate and lists it in excluded.unpriced. The run-start preflight rejects such a model with GO_RUN_PREFLIGHT_ERROR and exit 2. daily-pick.ts:407-439 filters candidates with safeRunId and exact `<provider>/<id>` served membership. go-catalog.ts:635-648 requires Object.hasOwn in the catalog and the served set.",
+    "Public fetch: harness/go-cost.ts:327-348 calls fetchImpl with only the abort signal, so no authorization header is sent. go-catalog-eligibility.test.ts:383 asserts auth false on the public-list fetch, and go-catalog-run-wiring.test.ts:45 asserts auth false on the preflight fetch. The per-attempt wait is bounded at 10 seconds by PUBLIC_CATALOG_TIMEOUT_MS.",
+    "Body validation: harness/go-catalog.ts:176-226 rejects a malformed envelope, a repeated id, a non-chat row, the ids __proto__, constructor and prototype, a price outside 1e-300 to 1e6, and an unsupported override. The raw body is stored byte for byte. go-catalog.ts:543-556 checks the four keys, the canonical URL, the UTC timestamp, the file-name date, the sha256 and the UTF-8 encoding on load.",
+    "Run gate: harness/run.sh:1266-1277 runs tsx go-catalog.ts preflight with quoted --model, --run-dir and --served-file before run_agent_container. go-catalog.ts:707-741 validates --model against ^(opencode-go/)?[a-z0-9][a-z0-9.-]*$, refuses a .. component and a symlink component in the caller paths, and exits 2 on any fault. The selector test go-catalog-selector-priced.test.ts:274-312 shows a priced control that exits 0 with one snapshot and an unpriced rejection that exits 2 with no snapshot.",
+    "Snapshot write: harness/go-catalog.ts:420-427 creates the temporary file with O_CREAT, O_EXCL, O_WRONLY and O_NOFOLLOW at mode 0600. go-catalog.ts:480-515 refuses a .. component and a symlink component, opens the run directory once with O_DIRECTORY and O_NOFOLLOW, renames the temporary file to go-catalog-<UTC date>.json, and re-checks containment. The file name comes from the fetch timestamp, never from a model id.",
+    "Snapshot read and restore: go-catalog.ts:521-563 rejects a snapshot that is not a regular file, a second snapshot, a bad name date, a bad hash and an unencodable raw_body. regrade-run.sh:119-124 rejects a linked, unreadable or non-regular snapshot candidate before the copy and restores on exit 4. regrade-run.sh:180 restores on grade exits 2, 4 and 5 with the same code.",
+    "Score write: grade.sh:105-120 writes score.json.new, validates it as a JSON object and replaces score.json only on success. The exit codes 4 and 5 pass through at grade.sh:111-113. score.ts:368-390 writes the --output file only after the record exists.",
+    "Shell quoting: run.sh:1272 quotes every preflight argument. batch.sh:220-226 passes the model list to filter-runnable as data and splits each line on the three-field | format that the frozen table builds. cron-daily.sh:1003-1025 reads the picked id and bounds it with safeRunId at daily-pick.ts:407-408. cron-daily.sh:1148 quotes the batch --model value. regrade-run.sh:124 quotes every snapshot path. recost.sh quotes each score path. None of these paths builds shell code from a catalog id.",
+    "Injection tests: green-gate-p4b-netguard.log records 399 passing tests, including 'a model ID with a space exits 2 at the Go preflight' and 'a model ID with a semicolon exits 2 at the Go preflight'.",
+    "Credential path: git diff 1df133b..789f6f5 -- harness/opencode-credential.sh is empty. go-cost.ts:254-275 reads the export only in consoleAccessToken, and go-cost.ts:284-295 attaches Bearer only in fetchCatalogIds. weekly.sh:41 keeps the credentialed inventory call; the public fetch never reaches it.",
+    "Public-repo boundary: .gitignore:12-13 excludes runs/ and reports/, and :17 excludes harness/results.json. git ls-files 'runs/*/artifacts/go-catalog-*.json' 'reports/go-public-catalog-*' 'reports/go-served-*' returns 0 paths. harness/model-guide/leak-check.ts has no commit in 1df133b..789f6f5. cron-daily.sh:466-478 runs the leak check, and :1459 fails the publish on a leak. The allowlist change adds docs/assets/data/evidence.json and removes the two deleted pages; the added file belongs to the other track in the range.",
+    "One fetcher and no second request: rg for \\bfetch(|fetchImpl( over harness .ts files outside tests returns only go-cost.ts:290 and :345. rg for 'public-list|go-cost.ts.*--catalog|go-catalog.ts.*preflight' in batch.sh returns nothing.",
+    "Gate provenance: git diff --quiet 76ed699..789f6f5 -- harness README.md exits 0, so the recorded Green gate results bind the audited product files. green-gate-p4b-logic.log and green-gate-p4b-change.log each show 'Test Files 70 passed (70)' and 'Tests 1584 passed (1584)'. green-gate-p4b-netguard.log shows 'Test Files 20 passed (20)' and 'Tests 399 passed (399)'. green-gate-p4b-schedule.log shows 18 failing titles; each one sits in the accepted base union of 19 titles.",
+    "A2 does not apply: git diff 1df133b..789f6f5 -- harness README.md holds no draft-to-published status flip and no consent artifact. The changed publication path prints model benchmark facts, not a named subject.",
+    "A6 does not apply: grep for 'resolved' in measure/tracks.md returns nothing. The go_catalog_20261203 row reads 'in progress'. No security state is claimed as resolved.",
+    "Independence from Review A: review-a-p4b-789f6f5.json records route openai/gpt-6.2-sol#high and review-b-p4b-789f6f5.json records the same route. This review runs as opencode/deepseek-v4.1-flash#high, so its family differs from Review A. No CONTEST item arrived with this round. This audit read the code and the spec first and compared the earlier notes afterwards: F1 to F4 agree with the earlier notes, F5 and F6 are new, F7 restates the earlier F5 with the deepseek route evidence, and F8 is new."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git status --porcelain — 789f6f5 at the start, 2b5f143 after; the three owner-dirty files and the untracked PM paths stayed untouched",
+    "git cat-file -t and git log -1 for 1df133b, 3e6754c, 789f6f5, 0bc8d0d and e67cffe",
+    "git merge-base --is-ancestor 1df133b 789f6f5; for 3e6754c; for 789f6f5 2b5f143 — each exits 0",
+    "git diff --stat and --name-status 1df133b..789f6f5 -- harness README.md; git diff --stat and --name-status 3e6754c..789f6f5",
+    "git diff 1df133b..789f6f5 -- harness/go-cost.ts harness/score.ts harness/run.sh harness/batch.sh harness/regrade-run.sh harness/recost.sh harness/rescore-doctor.sh harness/grade.sh harness/export-site-data.py",
+    "git diff 3e6754c..789f6f5 -- harness/daily-pick.ts — empty",
+    "git diff 1df133b..789f6f5 -- harness/opencode-credential.sh — empty",
+    "rg -n -g '*.ts' '\\bfetch\\(|fetchImpl\\(' harness --glob '!node_modules' --glob '!**/tests/**' --glob '!**/schedule-tests/**' — two hits, both go-cost.ts",
+    "rg -n -- '--catalog' harness/daily-pick.ts; rg -n 'public-list|go-cost.ts.*--catalog|go-catalog.ts.*preflight' harness/batch.sh — both empty",
+    "git ls-files 'runs/*/artifacts/go-catalog-*.json' 'reports/go-public-catalog-*' 'reports/go-served-*' — 0 paths",
+    "TMPDIR=/tmp/pg-green heavy-run.sh -c \"cd harness && set -o pipefail && BENCH_META=1 npx vitest run tests/meta/go-catalog-selector-priced.test.ts --maxWorkers=1\" — exit 0, 7 passed",
+    "git diff --quiet 76ed699..789f6f5 -- harness README.md — exit 0",
+    "git diff --name-status 789f6f5..2b5f143 — one new test file and two run records",
+    "grep for Route and model family in the Phase 4 and 4b role logs; grep for 'resolved' in measure/tracks.md"
+  ],
+  "changed_files": [
+    "measure/runs/go_catalog_20261203/review-b-p4b-r2-789f6f5.json",
+    "measure/runs/go_catalog_20261203/review-b-p4b-r2-789f6f5.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "opencode/deepseek-v4.1-flash#high",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 4,
+      "evidence": "harness/run.sh:1266-1277 and harness/go-catalog.ts:707-741 gate the run and write the snapshot; the public-list, recost and redirect edges stay in F1 to F3."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 4,
+      "evidence": "go-catalog-selector-priced.test.ts:274-312 pairs a passing priced control with an unpriced exit-2 rejection, and the round-2 breakage proof flips both cases with the forbidden one-line filter."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 5,
+      "evidence": "git diff 3e6754c..789f6f5 -- harness/daily-pick.ts is empty; the phase adds only spec.md FR-5 text, the selector test file and the deny-fetch fixture."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 4,
+      "evidence": "The gate logs and git diff --quiet 76ed699..789f6f5 bind the claims, but the Phase 4 role logs omit the model family and HEAD advanced past the pinned SHA."
+    }
+  ]
+}

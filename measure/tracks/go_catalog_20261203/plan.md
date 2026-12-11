@@ -638,7 +638,7 @@ testing on the integrated HEAD. F5 waits for the owner.
 
   Round 2 (2026-12-11): Red rewrites the selector cases to the amended
   contract; see the amendment in spec.md FR-5.
-- [x] 4b.2 Red gate: Run the role gate for `mid-red`. The new selector cases
+- [x] 4b.2 `bfa2471` Red gate: Run the role gate for `mid-red`. The new selector cases
   must fail for the right reason on the current code. The unpriced model
   comes back as a candidate. The fixture cases pass. Owner role: mid-red.
   `bfa2471b112555186e2b3a1c0a41eb3d0adb1d99`
@@ -767,7 +767,7 @@ Decision (2026-12-11, orchestrator): the accepted selector contract of the
   task 4b.2 sits on its continuation line). The gate printed no
   `GREEN_TEST_COMMAND` failure, so the selector and net guard files passed.
   Log: `measure/runs/go_catalog_20261203/green-p4b-r2-0d2fef1.log`.
-- [ ] 4b.5 Reviews A, B, C, and adversarial: Run the four roles on the
+- [x] 4b.5 `2b5f143` Reviews A, B, C, and adversarial: Run the four roles on the
   integrated Phase 4 HEAD. The integrated HEAD holds fix round 5 and the
   bench_evidence follower changes to `harness/daily-pick.ts`,
   `harness/cron-daily.sh`, and `README.md`.
@@ -775,6 +775,48 @@ Decision (2026-12-11, orchestrator): the accepted selector contract of the
   Each role uses a fresh pick. Each role uses a family other than Red,
   Green, and the final acceptance route. Owner roles: review-a, review-b,
   review-c, adversarial-testing.
+
+  Evidence: the audited HEAD is `789f6f5`. All four audits pass, and none
+  holds a blocking finding. Each audit wrote a `.json` result file and a
+  `.log` file under `measure/runs/go_catalog_20261203/`.
+
+  Review A ran as `openai/gpt-6.2-sol#high` (run_id 10220). Review B
+  round 1 ran as `openai/gpt-6.2-sol#high` (run_id 10221). Review B round 2
+  ran as `opencode/deepseek-v4.1-flash#high` (run_id 10223). Review C ran
+  as `opencode/hy4-flash-free#high` (run_id 10219). The adversarial run
+  ran as `openai/gpt-6.2-sol#high` (run_id 10222).
+
+  The Review A result file is
+  `measure/runs/go_catalog_20261203/review-a-p4b-789f6f5.json`. The Review B
+  round 2 result file is
+  `measure/runs/go_catalog_20261203/review-b-p4b-r2-789f6f5.json`. The
+  Review C result file is
+  `measure/runs/go_catalog_20261203/review-c-p4b-789f6f5.json`. The
+  adversarial result file is
+  `measure/runs/go_catalog_20261203/adversarial-p4b-789f6f5.json`. The
+  replaced Review B round 1 result file is
+  `measure/runs/go_catalog_20261203/review-b-p4b-789f6f5.json`.
+
+  Review B round 1 used the same family as Review A. The skill rule needs
+  Review A and Review B to use different families, so round 1 does not
+  count. Review B round 2 replaces it, and it is independent of Review A.
+  Round 2 holds the eight notes F1 to F8.
+
+  The new test file
+  `harness/tests/meta/go-catalog-phase4b-adversarial.test.ts` holds 31
+  cases, and all 31 pass. Its role gate exits 0. The commits `af74087` and
+  `2b5f143` change only the adversarial test file and the run records. No
+  product file changes in them.
+
+  The Phase 4 Green family is not recorded in the role logs (Review B round
+  2, F7). The only recorded 4b route for Green is deepseek, and task 4b.3
+  made no product change. The orchestrator ran three role gates:
+  review-a, review-b, and review-c. Each gate ran against the completed
+  Phase 5 heading, because the Phase 4b heading holds the open tasks 4b.5
+  and 4b.6. Each gate prints PASS and exits 0.
+
+  The nonblocking notes of the four audits go to `measure/tech-debt.md`.
+  They sit under `## 2026-12-11 - go_catalog Phase 4b audit notes`.
 - [ ] 4b.6 Phase acceptance: Run the phase acceptance for Phase 4 at the
   final HEAD. Write the result to
   `measure/runs/go_catalog_20261203/phase-acceptance-p4-<sha>.json`. The

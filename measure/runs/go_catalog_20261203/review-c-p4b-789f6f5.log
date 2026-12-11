@@ -1,0 +1,28 @@
+Review C (UX and API end-to-end contract) on the integrated Phase 4 HEAD.
+Audited HEAD 789f6f52f78f50f8143196f50bbd9929114fa9e7, confirmed current by git rev-parse HEAD.
+phase_base_sha 1df133bcb05e2ce58f12eb9b158cc565139b49ca; role_base_sha 789f6f5.
+Contract applicable per test-strategy.md:360; browser review 'no' per :362.
+
+Interface and docs contract verified against spec.md FR-1..FR-7, plan.md Phase 4/4b and test-strategy.md 9-10:
+- go-catalog.ts CLI dispatch and exit codes: preflight GO_RUN_PREFLIGHT_ERROR exit 2 (:697-741), public-list envelope and exit 1 (:743-767), GO_SNAPSHOT_ERROR exit 4 (:604, :833-834), GO_LEGACY_COST_MISSING exit 5.
+- checkRunEligibility uses Object.hasOwn and the served set (:635-648); checkRunEligibility forces with daily-pick served-only hasRunPath (:437-439).
+- daily-pick.ts --public-catalog and --served (:84, header :1-9); unpriced from raw chat rows (:433, go-catalog.ts:688-694); unservable from priced live ids absent from served (:440); output fields and counts.live=live.length (:483-493); DAILY_PICK line (:495-497, :602).
+- Snapshot envelope exactly url/fetched_at/sha256/raw_body (:660-663, SNAPSHOT_KEYS :236, validation :544-556). Day-record fields agree between cron-daily.sh:638-655 and daily-pick.ts:233-259.
+- README.md:187-189 and :309-311 match FR-3/FR-4 and the amended FR-5. No doc names reports/go-pricing.sha as live; the marker is absent (Phase 4 acceptance F5 resolved by ec782e9).
+- Nonblocking doc note: README.md:316 stale unpriced-price guidance, unchanged in the phase diff, Phase 4 acceptance N4 not yet in tech-debt.md; routed to tech-debt, not a blocker.
+
+Recorded test evidence (not re-run in this read-only audit): selector 7/7 and net guard 4/4 at red-p4b-r2-c7d3c2a.log; GATE_LOGIC and GATE_CHANGE 70 files/1584 tests exit 0; NET_GUARD 20 files/399 tests.
+No implementation, test, plan, tech-debt or registry file edited; no commit; no model, network, timer or shell redirection used.
+
+MEASURE_AGENT_RESULT
+role: measure-review-c-ux-api
+status: complete
+track: go_catalog_20261203
+phase: Phase 4b: Close the Phase 4 acceptance findings
+commits: none
+tests_run: none newly run; read-only contract audit using recorded logs green-gate-p4b-logic.log (70 files/1584 tests, exit 0), green-gate-p4b-change.log (70 files/1584 tests, exit 0), green-gate-p4b-netguard.log (20 files/399 tests), red-p4b-r2-c7d3c2a.log (selector 7/7, net guard 4/4, daily-pick suites 120/120)
+files_changed: measure/runs/go_catalog_20261203/review-c-p4b-789f6f5.json, measure/runs/go_catalog_20261203/review-c-p4b-789f6f5.log
+plan_updates: none (audit-only; task 4b.5 already marked [~] by the guard/orchestrator)
+known_failures: none blocking; one nonblocking doc note (README.md:316 stale unpriced-price guidance) routed to tech-debt
+handoff: Review C passes. Contract applicable and satisfied on audited HEAD 789f6f5. Phase 4 acceptance F5 (marker) resolved and F4 (NET_GUARD fixture) present. README.md:316 is the Phase 4 acceptance N4 doc note for tech-debt. Reviews A/B and adversarial still required before Phase 4 acceptance. No CONTEST items routed to this role in this run.
+END_MEASURE_AGENT_RESULT
