@@ -697,14 +697,17 @@ Decision (2026-12-11, orchestrator): the accepted selector contract of the
   `phase` field reads exactly
   `Phase 4: Gate runs and price each score from its run`. Owner role:
   phase-acceptance.
-- [~] 4b.7 F5: Delete `reports/go-pricing.sha`. The MARKER_RETIRED file
+- [x] 4b.7 `ec782e9` F5: Retire `reports/go-pricing.sha`. The MARKER_RETIRED file
   clause requires the file to be absent. The clause sits in spec.md lines
   156-158 and test-strategy.md lines 91-92. The file is gitignored.
 
-  (deferred:deletion) The owner approves the deletion. The PM opens the
-  owner task. Task: pending. Closeout may pass with this item open as a
-  recorded gap only if the owner has not answered. The final acceptance
-  names it as a note.
+  F5 resolved by a move, not a deletion (PM decision 2026-12-11 14:30; no
+  owner approval needed): reports/go-pricing.sha was moved to
+  measure/archive/go_catalog_20261203-go-pricing.sha.2026-12-11; the
+  MARKER_RETIRED file clause (test ! -e reports/go-pricing.sha) now passes.
+  Evidence: sha256 ff4993a5d839ecd787bb1b347932ea8cbdfc197823e5a981790fda46545b61b1
+  before and after; the file content is one 64-hex sha256 line of
+  harness/go-pricing.json, and it holds no key, token, or URL.
 
 ## Phase 5: Verify raw score economics and regrade
 
