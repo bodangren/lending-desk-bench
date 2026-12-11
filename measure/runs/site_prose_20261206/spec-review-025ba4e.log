@@ -1,0 +1,42 @@
+Verdict: fail
+retry_recommendation: escalate_human
+Audited HEAD: 025ba4e630c1fdf4f7c242213233cbeb4e416eb5
+Round: 5
+Reviewer: openai/gpt-6.2-sol#high (run 10270)
+Deviation: The pick with --not-family openai gave no route. Round 5 uses openai/gpt-6.2-sol#high, run 10270, the same family as rounds 3 and 4.
+
+### What this track proposes
+The track cuts public prose to short notes and removes six site elements. Each note names a visible element on its page. Phase 3b fixes the note sources and tests, and Phase 3c reviews the result.
+
+### How the current system works, per this spec
+GitHub Pages serves static HTML. The pages render notes from HTML, page templates and exported JSON. Some notes still name elements that their pages do not show.
+
+### Findings
+- F21 [Blocker] plan.md 3b.3; spec.md FR-2, FR-5 and FR-8: The list allows the model page template and all 18 outputs. Add harness/model-guide/pages/guide-section.html for the index note. Rationale: The published note has no visible owning label. Green can edit the page but cannot fix its source. The publish path would restore the false note.
+- F28 [Blocker] plan.md 3c.7; spec.md A4: Final Acceptance is an open plan task when its role must verify that no plan tasks remain open. Rationale: The checker counts the whole track, regardless of heading. The role also requires one passing Phase Acceptance result per phase, but the plan schedules only one result.
+
+### Gate task counts
+mid-red | Phase 3b: Close the Review A findings | Counts 3b.2 [~] and 3b.3 [ ]; pass after the Red test commit and the expected nonzero test exit. Closing 3b.2 before the gate blocks it.
+jr-green | Phase 3b: Close the Review A findings | No open tasks after 3b.3 closes; pass with three task-line SHAs, a Green commit and test exit 0.
+review-a | Phase 3b: Close the Review A findings | No open tasks; pass with a passing audit result. The checker does not count the open Phase 3c tasks.
+review-b | Phase 3b: Close the Review A findings | No open tasks; pass with a passing audit result. The checker does not count the open Phase 3c tasks.
+review-c | Phase 3b: Close the Review A findings | No open tasks; pass with a passing audit result. The checker does not count the open Phase 3c tasks.
+phase-acceptance | Phase 3b: Close the Review A findings | No open tasks; pass with a passing audit result. The checker does not count 3c.6 or 3c.7.
+final-acceptance | Phase 3c: Review and acceptance after the fix round (heading ignored) | Counts open 3c.7 across the whole track; block. After 3c.7 closes, the task count is zero. The gate still needs a passing audit and all three command exits to be 0.
+
+The JSON records the file scope proof and line references. The 5756/541/575 figures agree across all three documents.
+
+MEASURE_AGENT_RESULT
+run_id: 10270
+role: spec-review
+status: blocked
+track: site_prose_20261206
+phase: track setup
+commits: none
+tests_run: No suites. In-memory task counts and file scope checks completed.
+files: measure/runs/site_prose_20261206/spec-review-025ba4e.json and measure/runs/site_prose_20261206/spec-review-025ba4e.log
+plan_updates: none
+known_failures: F21 omits the index guide template. F28 blocks Final Acceptance at its scheduled entry point.
+handoff: Add the index guide template to 3b.3. Schedule Final Acceptance after all plan tasks close and supply the required phase results. Keep the amended Phase 3b gate headings.
+END_MEASURE_AGENT_RESULT
+RESULT: FAIL

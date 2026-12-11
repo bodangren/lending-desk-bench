@@ -18,11 +18,11 @@ The strategy covers five phases:
 - Phase 1 writes the Red tests (plan tasks 1.1 to 1.7).
 - Phase 2 trims the prose and deletes the removal set (plan tasks 2.1 to 2.11).
 - Phase 3 ran the first review round (history: plan task 3.1; the review and
-  acceptance tasks are now 3c.1 to 3c.7).
+  acceptance tasks are now 3c.1 to 3c.9).
 - Phase 3b closes the Review A findings in three tasks (plan tasks 3b.1 to
   3b.3: spec review, Red and Green).
-- Phase 3c runs the reviews and the acceptance after the fix round (plan tasks
-  3c.1 to 3c.8).
+- Phase 3c runs the reviews, the phase acceptances and the closeout after the
+  fix round (plan tasks 3c.1 to 3c.9).
 
 The files this track owns, and the only files the gates name:
 
@@ -312,7 +312,10 @@ the log path:
   one worked example as a fixed inline HTML snippet, the list of the data paths
   that render as text, the list of the hero ledes, the per-page element list
   with the visible labels of FR-2, the `names` field of each note entry, and the
-  list of the harness files that must no longer name a removed page.
+  list of the harness files that must no longer name a removed page. The
+  per-page element list covers the 18 generated model pages and the eight
+  hand-edited model pages of the Governed files, so the note case checks all 26
+  pages.
 - The Red role derives the path list from the generators and the page scripts.
   It records the derivation in the fixture.
 - The Red test reads the real `docs/` tree. It writes nothing.
@@ -406,7 +409,7 @@ proof has two parts.
 | A12 | The plan holds no `[b]` task. A task that must wait becomes `[b]` with `deferred:<owner>` on its line. | A plan that reads as complete while it holds a `[b]` task fails the closeout gate. |
 | A13 | The diff holds no path under `runs/` and no new ignored artifact. | A changed run record or score file fails the gate. |
 
-## 6. Phase 3 — review, acceptance and closeout (history task 3.1 and plan tasks 3c.1 to 3c.8)
+## 6. Phase 3 — review, acceptance and closeout (history task 3.1 and plan tasks 3c.1 to 3c.9)
 
 **Risk class: high.** The phase accepts the published result. The artifact
 cases read bytes on disk. Only the browser role proves that a reader sees a
@@ -434,17 +437,25 @@ adversarial role runs `PROJECT_TESTS` of section 3.5 and it must exit 0.
 - `PROJECT_LINT`, `PROJECT_CHECKS` and `PROJECT_TESTS` all exit 0.
 - The history review JSON of plan task 3.1 exists under
   `measure/runs/site_prose_20261206/`.
-- The Review A, Review B, Review C and phase-acceptance role gates run with
+- The Review A, Review B and Review C role gates run with
   `--phase "Phase 3b: Close the Review A findings"`, the closed phase. The
+  phase-acceptance tasks run with their own closed phase heading: 3c.6 with
+  Phase 3b, 3c.6a with Phase 1, 3c.6b with Phase 2 and 3c.6c with Phase 3. The
   checker rejects any incomplete task in the selected phase, including the
-  audit's own task. The adversarial, UX browser and final acceptance gates
-  follow their own task text. The Phase 3c tasks record the audits as
-  evidence.
+  audit's own task. The adversarial, UX browser, final acceptance and closeout
+  gates follow their own task text.
 - The review JSON files exist under `measure/runs/site_prose_20261206/` by
   short head: the spec review of 3b.1 under Phase 3b, the Review A of 3c.1,
   Review B of 3c.2, Review C of 3c.3, the adversarial result of 3c.4, the
-  browser review of 3c.5, the phase acceptance of 3c.6 and the final acceptance
-  of 3c.7. The deletion gate of 3c.8 stays deferred.
+  browser review of 3c.5, the phase acceptances of 3c.6, 3c.6a, 3c.6b and
+  3c.6c, the final acceptance of 3c.7 and the closeout of 3c.9. The deletion
+  gate of 3c.8 stays deferred.
+- The final acceptance needs the four passing phase results: Phase 1, Phase 2,
+  Phase 3 and Phase 3b. Phase 3c needs no separate result, because the final
+  acceptance and the closeout gate it. The orchestrator marks 3c.7 `[x]` before
+  the final-acceptance gate runs, and 3c.9 stays open. The gate refuses with
+  `track still has 1 non-deferred incomplete tasks`; that refusal is the
+  expected closeout state, as in `go_catalog` tasks 6.3 and 6.2.
 - The plan holds no open task.
 - The registry row of `measure/tracks.md` names the closed track.
 

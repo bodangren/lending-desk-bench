@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "role": "spec-review",
+  "track": "site_prose_20261206",
+  "phase": "Phase 3b: Close the Review A findings",
+  "status": "fail",
+  "summary": "The model page edits are in scope, but Green cannot fix the source of the index guide note. The amended headings work for Review A/B/C and Phase Acceptance. Final Acceptance still has an open task and lacks a path to its required phase results. The 5756/541/575 figures agree.",
+  "blocking_findings": [
+    "F21 [Blocker] plan.md 3b.3; spec.md FR-2, FR-5 and FR-8: The list allows the model page template and all 18 outputs. Add harness/model-guide/pages/guide-section.html for the index note. Rationale: The published note has no visible owning label. Green can edit the page but cannot fix its source. The publish path would restore the false note.",
+    "F28 [Blocker] plan.md 3c.7; spec.md A4: Final Acceptance is an open plan task when its role must verify that no plan tasks remain open. Rationale: The checker counts the whole track, regardless of heading. The role also requires one passing Phase Acceptance result per phase, but the plan schedules only one result."
+  ],
+  "nonblocking_findings": [],
+  "evidence": [
+    "HEAD matched the audited SHA at entry.",
+    "Deviation: The pick with --not-family openai gave no route. Round 5 uses openai/gpt-6.2-sol#high, run 10270, the same family as rounds 3 and 4.",
+    "Provenance: HEAD matched 025ba4e630c1fdf4f7c242213233cbeb4e416eb5 at entry and exit. The role base, phase base and audited SHA match. The PM-owned untracked paths stayed untouched.",
+    "F21 fixed for the active model pages: spec.md:38-61,208-216,245-252,286-293 and plan.md:405-428,440-444 authorize the template and all outputs. The ranked and history IDs in benchmark.json match the 18 listed files. There are 12 ranked IDs and six history-only IDs. The generator takes their union at harness/generate-model-pages.py:255-268. The fallback strings come from lines 126-128 and 148-154.",
+    "Model coverage: Eight other published files have no ID in either data set. They are docs/models/deepseek-v4-flash-vision-exp.html, docs/models/deepseek-v4-flash.html, docs/models/mimo-v2.5-pro.html, docs/models/minimax-m2.5.html, docs/models/minimax-m2.7.html, docs/models/minimax-m3.html, docs/models/omen-alpha.html and docs/models/qwen3.6-plus.html. At each file, line 30 starts with an empty lede and line 55 exits to the error handler before lines 112 and 136 can render. They remain in the page inventory but need no edit for these rendered note and lede cases at this HEAD.",
+    "Page and data coverage: plan.md:350-375,394-398 defines the Red cases. Lines 401-431 allow the five static page files, the two JSON files and both Python generators. Static ledes and notes are at docs/methodology.html:29-101, docs/results.html:30,94,103,162,306, docs/tracks.html:29-32 and docs/models/index.html:29,96. The index hero reads the export at docs/index.html:119. The shared notes render at docs/index.html:163, docs/results.html:120, docs/models/index.html:73, docs/tracks.html:127, docs/methodology.html:118 and harness/generate-model-pages.py:102,209. The texts come from harness/export-site-data.py:410-450,969-983,1048-1052.",
+    "F21 remaining missing file: harness/model-guide/pages/guide-section.html:3-6 supplies the note at docs/index.html:35-38. The note says Guide table, but the table has no visible caption. The wrapper has an aria-label only. No visible heading or first cell supplies the note’s label. Plan 2.1 to 2.3 and spec.md:253-256 identify the template as the source. harness/model-guide/preview.sh:408-441 replaces the section from that source. harness/model-guide/update.sh:221-225,251-259 takes that output into the publish set. A page-only edit cannot meet both the label rule and the regeneration rule.",
+    "F22 closed for the four amended gates: plan.md:462-470, spec.md:617-623 and test-strategy.md:437-442 all name the closed Phase 3b heading. measure_interphase_checks.py:1393-1398 counts only the named phase. The old Phase 3c heading would count seven open tasks just after Green and two at Phase Acceptance entry.",
+    "Gate count method: I ran the installed count functions on in-memory copies of the task markers. The checker reads the exact heading at measure_interphase_checks.py:381-427. Its Red, Green and audit branches are at lines 1317-1414. Pass in the gate rows refers to task counts, subject to the required command and audit results.",
+    "mid-red | Phase 3b: Close the Review A findings | Counts 3b.2 [~] and 3b.3 [ ]; pass after the Red test commit and the expected nonzero test exit. Closing 3b.2 before the gate blocks it.",
+    "jr-green | Phase 3b: Close the Review A findings | No open tasks after 3b.3 closes; pass with three task-line SHAs, a Green commit and test exit 0.",
+    "review-a | Phase 3b: Close the Review A findings | No open tasks; pass with a passing audit result. The checker does not count the open Phase 3c tasks.",
+    "review-b | Phase 3b: Close the Review A findings | No open tasks; pass with a passing audit result. The checker does not count the open Phase 3c tasks.",
+    "review-c | Phase 3b: Close the Review A findings | No open tasks; pass with a passing audit result. The checker does not count the open Phase 3c tasks.",
+    "phase-acceptance | Phase 3b: Close the Review A findings | No open tasks; pass with a passing audit result. The checker does not count 3c.6 or 3c.7.",
+    "final-acceptance | Phase 3c: Review and acceptance after the fix round (heading ignored) | Counts open 3c.7 across the whole track; block. After 3c.7 closes, the task count is zero. The gate still needs a passing audit and all three command exits to be 0.",
+    "F28 role prerequisite: measure_interphase_checks.py:431-436,1408-1414 count the whole plan and skip [b] task 3c.8. The installed measure-final-acceptance.md:122,141-151 requires passing Phase Acceptance results for every phase and no open tasks before it writes its result. The track has no phase-acceptance JSON. Plan.md:497-506 schedules only the Phase 3c result and leaves 3c.7 open until Final Acceptance. The post-closure count does not give the role a valid entry point.",
+    "Figures agree: spec.md:114-122,303-312; plan.md:312-315,377-388; and test-strategy.md:573-580 state base 5756, pre-Green 541 and budget floor(5756 / 10) = 575. The fixture owns the live count. git diff a5976d0 HEAD -- docs harness returned no files.",
+    "F26 closed: test-strategy.md:14-25,443-447,749-768 lists five phases and puts the spec review under Phase 3b. F27 closed: spec.md:119-122,309-312; plan.md:383-385; and test-strategy.md:577-580 specify the raw HTML tokenizer."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git status --short: confirmed the audited HEAD and the PM-owned untracked paths.",
+    "git show; git diff; rg; read: checked the amended documents, gate code, role prerequisites and published sources.",
+    "python3 -I (stdin): compared the model ID sets and document figures, and ran the task-count functions in memory.",
+    "No test suite, generator, role gate or model ran."
+  ],
+  "changed_files": [
+    "measure/runs/site_prose_20261206/spec-review-025ba4e.json",
+    "measure/runs/site_prose_20261206/spec-review-025ba4e.log"
+  ],
+  "test_strategy_violations": [
+    "F21: plan.md:399-431 omits the source needed to fix the index guide note under test-strategy.md:622-626,636-646 and spec.md:245-258,286-295."
+  ],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "escalate_human",
+  "confidence": "high",
+  "paraphrase": {
+    "proposes": "The track cuts public prose to short notes and removes six site elements. Each note names a visible element on its page. Phase 3b fixes the note sources and tests, and Phase 3c reviews the result.",
+    "current_system": "GitHub Pages serves static HTML. The pages render notes from HTML, page templates and exported JSON. Some notes still name elements that their pages do not show."
+  },
+  "baseline_sha": "025ba4e630c1fdf4f7c242213233cbeb4e416eb5",
+  "role_base_sha": "025ba4e630c1fdf4f7c242213233cbeb4e416eb5",
+  "phase_base_sha": "025ba4e630c1fdf4f7c242213233cbeb4e416eb5",
+  "audited_head_sha": "025ba4e630c1fdf4f7c242213233cbeb4e416eb5",
+  "head_current": true,
+  "contract_applicability": "applicable"
+}

@@ -60,6 +60,21 @@ The generator writes one page for each model id of
 `docs/assets/data/benchmark.json` and each history-only id. The 18 pages above
 are that output.
 
+Hand-edited model pages (no generator writes them):
+
+- `docs/models/deepseek-v4-flash.html`
+- `docs/models/deepseek-v4-flash-vision-exp.html`
+- `docs/models/mimo-v2.5-pro.html`
+- `docs/models/minimax-m2.5.html`
+- `docs/models/minimax-m2.7.html`
+- `docs/models/minimax-m3.html`
+- `docs/models/omen-alpha.html`
+- `docs/models/qwen3.6-plus.html`
+
+These eight pages are copies of `docs/models/hy3.html` apart from the model id
+and the title. No generator writes them. Green edits their prose by hand under
+the same rules as the template strings. They stay published.
+
 Generated data files (the output of `harness/export-site-data.py`):
 
 - `docs/assets/data/benchmark.json`
@@ -214,6 +229,14 @@ persists.
   Green changes those strings in the template and regenerates the 18 model
   pages of the Governed files. A hand edit of a model page does not persist,
   because the generator rewrites it.
+- The eight hand-edited model pages of the Governed files hold the same two
+  strings. No generator writes those pages, so Green edits the strings in the
+  pages by hand in the same commit.
+- The guide note of `docs/index.html` comes from
+  `harness/model-guide/pages/guide-section.html`. The note names the visible
+  label of the guide table. Green changes the note in that file and rebuilds
+  the index section through the model-guide pipeline. A page-only edit does not
+  persist, because the pipeline rewrites the section from that source.
 
 ### FR-3 — Non-prose elements stay
 
@@ -251,7 +274,11 @@ persists.
 - `harness/generate-model-pages.py` writes the 18 model pages of the Governed
   files. The template holds their hero lede and note prose.
 - `harness/model-guide/pages/guide-section.html` holds the overview guide
-  section.
+  section. The model-guide pipeline rewrites the index section from that
+  source.
+- A model page that no generator writes holds no generator text. The eight
+  hand-edited model pages of the Governed files hold the same prose strings,
+  and Green edits them by hand under the rules of this section.
 - Change the generator source first. Then run the generator.
 - A published page holds no hand-edited text that a generator overwrites.
 - The daily job runs the same export, so a note changes only in the generator
@@ -289,10 +316,14 @@ persists.
 - The two regenerated data files `docs/assets/data/benchmark.json` and
   `docs/assets/data/tracks.json` go into that same commit.
 - The template `harness/generate-model-pages.py` and the 18 model pages it
-  writes go into one commit. The pages under `docs/models/` match the output of
-  the template at the same commit.
-- The pages under `docs/` match the output of the generator at the same
-  commit.
+  writes go into one commit. Those 18 pages under `docs/models/` match the
+  output of the template at the same commit.
+- The eight hand-edited model pages of the Governed files hold no generator
+  output. Green edits their prose by hand in the same commit. They stay
+  published and hold the same prose strings as the template.
+- The pages under `docs/` that a generator writes match the output of that
+  generator at the same commit. The eight hand-edited model pages are the only
+  exception.
 - The daily job regenerates both data files from the same generator.
 
 ### FR-9 — Prose measurement defined once
@@ -473,10 +504,14 @@ Daniel owns deletion. The deletion set is the list R1 to R6 and nothing else.
 - R8 (pending): the site footer caveat of `docs/index.html`. The Phase 2 trim
   deleted it. The line sits outside R1 to R6. It is prose and no element of
   the page carries it. Daniel decides whether the line returns.
+- R9 (owner decision, no waiting task): delete or keep the eight hand-edited
+  model pages of the Governed files. This track changes their prose and does
+  not delete them.
 
 Daniel may reverse any item before the Phase 2 work starts. A reversal drops
-that requirement and its plan tasks. The other items stay in force. R7 and R8
-came after that date. They wait for Daniel. Plan task 3c.8 holds them.
+that requirement and its plan tasks. The other items stay in force. R7, R8 and
+R9 came after that date. R7 and R8 wait for Daniel, and plan task 3c.8 holds
+them. R9 waits for no task.
 
 ## Out of Scope
 
@@ -503,7 +538,11 @@ the Governed files, FR-1, FR-2, FR-4, FR-5, FR-8, FR-9, AC-1, AC-2, AC-11, the
 Definitions, A4 and the plan. Round 4 failed on the same day at `a5976d0`, with
 F21 and F22 blocking and F26 and F27 nits. Its findings changed the Governed
 files, FR-2, FR-5, FR-8, FR-9, the Definitions, A4, the plan and the test
-strategy. Plan task 3b.1 records every round.
+strategy. Round 5 failed on the same day at `025ba4e`, with F21 and F28
+blocking. Its findings changed the Governed files, FR-2, FR-5, FR-8, the
+Deletion gate, A5 and the plan. The orchestrator closed F21 and F28 in the
+amendment commit of task 3b.1 and ran no sixth round. Plan task 3b.1 records
+every round.
 
 ### A1 — FR-2 names the elements a page shows
 
@@ -626,3 +665,27 @@ strategy. Plan task 3b.1 records every round.
   budget 575. An HTML parser gives a lower base and the same 541 at HEAD.
 - Reason: F27 found the rule did not name the tokenizer. Entity tokens count as
   the base measurement does.
+
+### A5 — Round 5: the note source, the hand-edited pages and the acceptance schedule
+
+- Change: the Governed files hold the eight hand-edited model pages, and FR-2,
+  FR-5 and FR-8 name them. No generator writes them. Green edits their two
+  prose strings by hand under the rules of the template.
+- Reason: F21 found that Green could reach only the 18 generated pages. Eight
+  published pages hold the same two strings and stay published.
+- Change: FR-2, FR-5 and FR-8 name
+  `harness/model-guide/pages/guide-section.html` as the source of the index
+  guide note. Green changes the note there and rebuilds the index section
+  through the model-guide pipeline.
+- Reason: F21 found that the published guide note has no visible owning label
+  and that a page-only edit does not persist.
+- Change: Phase 3c holds one phase-acceptance task for each delivery phase
+  (Phase 1, Phase 2, Phase 3 and Phase 3b) and one closeout task. The final
+  acceptance requires those results, and it runs before the closeout.
+- Reason: F28 found that Final Acceptance was an open plan task when the role
+  requires no open task, and that the plan scheduled one phase result where the
+  role requires one per phase.
+- Change: the Deletion gate holds R9, the owner decision to delete or keep the
+  eight hand-edited model pages. No task waits on R9.
+- Reason: F21 and the orchestrator decision of 2026-12-12 keep the eight pages
+  outside the deletion set of this track.

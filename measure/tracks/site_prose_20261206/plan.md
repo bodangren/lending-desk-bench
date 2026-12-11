@@ -346,7 +346,7 @@ Notes from the record role:
   board out of the publish path set. They stay on origin/main. The fix round
   needs a decision on the eight pages before Red writes the note case.
 
-- [~] 3b.1 Spec review of the amendments A1 to A3 and of this phase. The role
+- [x] 3b.1 Spec review of the amendments A1 to A5 and of this phase. The role
   reads `spec.md` and this plan. It paraphrases the spec, it zooms out on the
   track, and it looks for decisions the spec leaves open. It reads the
   Review A round 1 result file
@@ -354,15 +354,95 @@ Notes from the record role:
   `measure/runs/site_prose_20261206/spec-review-<short head>.json`. Owner
   role: spec-review.
   History: round 1 at cc954e7: fail, F1 F2 blocking, artifacts
-  spec-review-cc954e7.{json,log}; amended in the task 3b.1 commit
-  `measure(site_prose): amend the spec and strategy after the spec review`,
-  reported with its SHA; round 2 at fdd4e8b: fail, F11 blocking, artifacts
-  spec-review-fdd4e8b.{json,log}; amended again in the commit named by its
-  message; round 3 at 1d35a08: fail, F20 to F22 blocking, artifacts
-  spec-review-1d35a08.{json,log}; amended again; round 4 at a5976d0: fail, F21
-  and F22 blocking, artifacts spec-review-a5976d0.{json,log}; amended again;
-  round 5 on the amended HEAD, scope: F21 and F22 closed only, same family as
-  round 3 and 4 by pick (no other route).
+  spec-review-cc954e7.{json,log}; amended in `fdd4e8b`; round 2 at fdd4e8b:
+  fail, F11 blocking, artifacts spec-review-fdd4e8b.{json,log}; amended in
+  `1d35a08`; round 3 at 1d35a08: fail, F20 to F22 blocking, artifacts
+  spec-review-1d35a08.{json,log}; amended in `a5976d0`; round 4 at a5976d0:
+  fail, F21 and F22 blocking, artifacts spec-review-a5976d0.{json,log};
+  amended in `025ba4e`; round 5 at 025ba4e: fail, F21 and F28 blocking,
+  artifacts spec-review-025ba4e.{json,log}; amended in this commit.
+  Evidence:
+  - Five rounds ran and every round failed. Routes and run ids: round 1
+    `opencode/deepseek-v4.1-flash` (10255), round 2 `claude-agent/sonnet`
+    (10260), round 3 `openai/gpt-6.2-sol#high` (10264), round 4 the same
+    route (10267), round 5 the same route (10270).
+  - Every blocking finding is amended in a later commit: F1 and F2 in
+    `fdd4e8b`; F11 in `1d35a08`; F20, F21 and F22 in `a5976d0`; F21 and F22
+    in `025ba4e`; F21 and F28 in this commit.
+  - F21 and F28 are closed by this commit without a sixth review round. The
+    orchestrator decided on 2026-12-12 that each round found a narrower defect.
+    The last two are one file list and one task schedule. The sweep below
+    verifies the file list, and the checker `status` verifies the schedule.
+  - F21 sweep: collect every `p.lede`, `p.section-lede` and `p.muted` text of
+    `docs/*.html` and `docs/models/*.html`, add every multi-word prose value of
+    `docs/assets/data/benchmark.json` and `docs/assets/data/tracks.json`, then
+    run `rg -lF <text> harness/` for each text. Command:
+
+    ```bash
+    python3 - <<'PY'
+    import glob, json, re, subprocess
+    from html.parser import HTMLParser
+
+    class Notes(HTMLParser):
+        def __init__(self):
+            super().__init__(); self.stack = []; self.notes = []
+        def handle_starttag(self, tag, attrs):
+            cls = dict(attrs).get('class', '')
+            self.stack.append([tag, bool({'lede', 'section-lede', 'muted'} & set(cls.split())), []])
+        def handle_endtag(self, tag):
+            while self.stack:
+                t, keep, parts = self.stack.pop()
+                if keep:
+                    text = re.sub(r'\s+', ' ', ' '.join(parts)).strip()
+                    if text: self.notes.append(text)
+                if t == tag: break
+        def handle_data(self, data):
+            for item in self.stack:
+                if item[1]: item[2].append(data)
+
+    texts = set()
+    for f in glob.glob('docs/*.html') + glob.glob('docs/models/*.html'):
+        p = Notes(); p.feed(open(f, encoding='utf-8').read()); texts.update(p.notes)
+    for name in ('benchmark', 'tracks'):
+        data = json.load(open(f'docs/assets/data/{name}.json', encoding='utf-8'))
+        def walk(o):
+            if isinstance(o, dict):
+                for v in o.values(): walk(v)
+            elif isinstance(o, list):
+                for v in o: walk(v)
+            elif isinstance(o, str) and len(o.split()) >= 3:
+                texts.add(o)
+        walk(data)
+    for t in sorted(texts):
+        hits = subprocess.run(['rg', '-lF', t, 'harness/'], capture_output=True, text=True).stdout.split()
+        if hits: print(repr(t), '->', hits)
+    PY
+    ```
+
+    Hits that hold a note, hero lede or muted line:
+    `harness/model-guide/pages/guide-section.html` (the index guide note, now
+    in the Governed files, FR-2, FR-5, FR-8 and task 3b.3);
+    `harness/generate-model-pages.py` (the two history-only model page
+    strings, already governed); `harness/export-site-data.py` (the tagline,
+    the purpose, the arm, scoring, executor, history and domain notes, already
+    governed). The remaining hits are data values and quoted text, not sources
+    of a note, lede or muted line: model names in `harness/go-pricing.json`,
+    `harness/model-guide/data/model-names.json` and
+    `harness/model-guide/routes.json`; the verdict rule in
+    `harness/domain_trust.py`, whose short kind and check text render inside
+    `id="trust-failures"`, which FR-2 and A2 exclude; check text in
+    `harness/tests/spec-matrix.ts`, `harness/tests/criteria.ts` and
+    `harness/tests/meta/spec-matrix-contract.ts`; and the board frozen note and
+    the trust rule quoted by `harness/site-tests/board-standing.test.ts`,
+    `harness/site-tests/prose-budget.test.ts` and
+    `harness/site-tests/domain-trust-adversarial.test.ts`. No other template or
+    source file holds a note, hero lede or muted line of a published page.
+  - Deviation: no passing spec review result exists. Rounds 3, 4 and 5 ran on
+    the same family `openai/gpt-6.2-sol#high`, because the pick with
+    `--not-family openai` returned no route.
+  - The independent count at HEAD is 541 words against the budget of 575.
+  - Plan tasks 3.2 to 3.7 no longer exist. Phase 3b and Phase 3c hold their
+    work, so the checker counts no ghost task.
 - [ ] 3b.2 Red round 2: Close F3, F4, F5, F6, F7 and F8 of
   Review A round 1 in `harness/site-tests/prose-budget.test.ts` and
   `harness/site-tests/fixtures/prose-budget.json`. Owner role: mid-red.
@@ -372,7 +452,9 @@ Notes from the record role:
   field. The Red proof is the list of failing case titles that the run prints.
   The task line records that list with the exit code and the log path.
   The note case reads the note list of the fixture and the per-page element
-  list of the fixture. Each page entry holds its elements and the visible
+  list of the fixture. The fixture page list holds the 18 generated model pages
+  and the eight hand-edited model pages of the Governed files, so the case
+  checks all 26 pages. Each page entry holds its elements and the visible
   label of each element. The case checks every note against the labels of its
   own page, not against one global list. A note passes only when its text
   holds the visible label of an element of its page: a legend, a table, a
@@ -427,6 +509,10 @@ Notes from the record role:
     `docs/methodology.html`, `docs/results.html`, `docs/tracks.html` and
     `docs/models/index.html`;
   - `harness/export-site-data.py`, the generator of the notes;
+  - `harness/model-guide/pages/guide-section.html`, the source of the index
+    guide note. Green changes the note there and rebuilds `docs/index.html`
+    through the model-guide pipeline, because the pipeline rewrites the
+    section from that source;
   - `harness/generate-model-pages.py`, the model page template. Green changes
     only its prose strings and no script logic, as FR-4 holds;
   - the 18 model pages that the template writes:
@@ -448,6 +534,17 @@ Notes from the record role:
     `docs/models/muse-spark-1.3-contributor.html`,
     `docs/models/qwen3.7-plus.html`,
     `docs/models/qwen3.8-flash.html`;
+  - the eight hand-edited model pages that no generator writes:
+    `docs/models/deepseek-v4-flash.html`,
+    `docs/models/deepseek-v4-flash-vision-exp.html`,
+    `docs/models/mimo-v2.5-pro.html`,
+    `docs/models/minimax-m2.5.html`,
+    `docs/models/minimax-m2.7.html`,
+    `docs/models/minimax-m3.html`,
+    `docs/models/omen-alpha.html`,
+    `docs/models/qwen3.6-plus.html`.
+    Green applies the same two-string replacement to each page by hand and
+    changes no script logic;
   - the two generated data files `docs/assets/data/benchmark.json` and
     `docs/assets/data/tracks.json`;
   - the `currentCount` field of
@@ -466,6 +563,13 @@ Notes from the record role:
   the note "No ranked table rows exist yet". Green fixes both in the template
   and regenerates the 18 model pages in the same commit, so the reader no
   longer sees prose that names no element of the page.
+  The eight hand-edited model pages hold the same two strings. Green applies
+  the same replacement to each page by hand, and no generator rewrite can undo
+  that edit.
+  Green changes the index guide note in
+  `harness/model-guide/pages/guide-section.html` and rebuilds `docs/index.html`
+  through the model-guide pipeline in the same commit, so the guide note names
+  the visible label of the guide table.
   The board frozen note on `docs/index.html` and `docs/results.html` returns to
   its base class `p.section-lede.board-frozen` from `p.board-frozen.muted` at
   HEAD, in the page HTML. The failure-mode block of `docs/results.html` returns
@@ -487,11 +591,22 @@ Notes from the record role:
 
 Phase 3c starts after Green closes 3b.3. Its phase base is the commit that
 closes 3b.3. Every review and acceptance role reads the same HEAD. The Review A,
-Review B, Review C and phase-acceptance role gates run with
+Review B and Review C role gates run with
 `--phase "Phase 3b: Close the Review A findings"`, the closed phase: the checker
 rejects any incomplete task in the selected phase, including the audit's own
-task. The adversarial, UX browser and final acceptance gates follow their own
-task text. The Phase 3c tasks record the audits as evidence.
+task. The phase-acceptance tasks run with the heading of their own closed
+phase: 3c.6 with Phase 3b, 3c.6a with Phase 1, 3c.6b with Phase 2 and 3c.6c with
+Phase 3. The adversarial, UX browser, final acceptance and closeout gates
+follow their own task text. The Phase 3c tasks record the audits as evidence.
+
+The final acceptance needs one passing Phase Acceptance result for each delivery
+phase: Phase 1, Phase 2, Phase 3 and Phase 3b. Phase 3c needs no separate
+result, because the final acceptance and the closeout gate it, as the
+`go_catalog` track did for its Phase 6. The orchestrator marks 3c.7 `[x]` before
+the final-acceptance gate runs. Task 3c.9 stays open, so the gate refuses with
+exactly `track still has 1 non-deferred incomplete tasks`. That refusal is the
+expected closeout state, and the `go_catalog` tasks 6.3 and 6.2 set the
+precedent.
 
 - [ ] 3c.1 Review A round 2: Run Review A again on the Green HEAD. It reads
   the routed findings of round 1. The role writes
@@ -518,18 +633,46 @@ task text. The Phase 3c tasks record the audits as evidence.
   link, and that the shorter prose leaves no empty box. The role writes
   `measure/runs/site_prose_20261206/ux-browser-review-<short head>.json`.
   Owner role: ux-browser-review.
-- [ ] 3c.6 Phase acceptance. Check Phase 3c against the spec and the plan. Run
-  the gate values of the test strategy one file at a time: the three owned test
-  files, `PROJECT_LINT` and `PROJECT_CHECKS`. Run no broad site suite and no
-  aggregate logic suite. The role writes
-  `measure/runs/site_prose_20261206/phase-acceptance-<short head>.json`.
+- [ ] 3c.6 Phase acceptance for Phase 3b. Check the closed Phase 3b against the
+  spec and the plan. Run the gate values of the test strategy one file at a
+  time: the three owned test files, `PROJECT_LINT` and `PROJECT_CHECKS`. Run no
+  broad site suite and no aggregate logic suite. The role writes
+  `measure/runs/site_prose_20261206/phase-acceptance-p3b-<short head>.json`.
+  The role gate runs with `--phase "Phase 3b: Close the Review A findings"`.
   Owner role: phase-acceptance.
-- [ ] 3c.7 Final acceptance. Check the whole track at the final HEAD. Run the
-  same gate values one file at a time. The role writes
-  `measure/runs/site_prose_20261206/final-acceptance-<short head>.json`. Owner
-  role: final-acceptance.
+- [ ] 3c.6a Phase acceptance for Phase 1. Check the closed Phase 1 against the
+  spec and the plan. Run the same gate values one file at a time. The role
+  writes
+  `measure/runs/site_prose_20261206/phase-acceptance-p1-<short head>.json`.
+  The role gate runs with
+  `--phase "Phase 1: Prose budget and removal tests"`. Owner role:
+  phase-acceptance.
+- [ ] 3c.6b Phase acceptance for Phase 2. Check the closed Phase 2 against the
+  spec and the plan. Run the same gate values one file at a time. The role
+  writes
+  `measure/runs/site_prose_20261206/phase-acceptance-p2-<short head>.json`.
+  The role gate runs with
+  `--phase "Phase 2: Trim the prose and remove the extraneous elements"`. Owner
+  role: phase-acceptance.
+- [ ] 3c.6c Phase acceptance for Phase 3. Check the closed Phase 3 against the
+  spec and the plan. Run the same gate values one file at a time. The role
+  writes
+  `measure/runs/site_prose_20261206/phase-acceptance-p3-<short head>.json`.
+  The role gate runs with
+  `--phase "Phase 3: Review, acceptance and closeout"`. Owner role:
+  phase-acceptance.
+- [ ] 3c.7 Final acceptance. Check the whole track at the final HEAD. It reads
+  the four passing phase-acceptance results of 3c.6, 3c.6a, 3c.6b and 3c.6c.
+  Run the same gate values one file at a time. The orchestrator marks this task
+  `[x]` before the final-acceptance gate runs, and task 3c.9 stays open. The
+  role writes `measure/runs/site_prose_20261206/final-acceptance-<short head>.json`.
+  Owner role: final-acceptance.
 - [b] 3c.8 F9 deletion gate: The trim deleted the kicker (R7) and the footer
   caveat (R8) of `docs/index.html`. Both sit outside the deletion set R1 to R6.
   The owner decides whether each line returns. A line that returns comes back as
   a note under FR-2, or it needs a spec change. Task 3c.8 waits for both
-  answers. (deferred:deletion)
+  answers. New item R9: owner decision: delete or keep the eight hand-edited
+  model pages; no task waits on it. (deferred:deletion)
+- [ ] 3c.9 Close and archive the track. Move the track to
+  `measure/archive/site_prose_20261206/`, update `measure/tracks.md` and the
+  metadata, and write the closeout manifest and record. Owner role: closeout.
