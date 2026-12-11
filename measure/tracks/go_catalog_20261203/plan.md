@@ -790,5 +790,32 @@ TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.s
 - [ ] 6.1 Run Review A for catalog mapping, run eligibility, snapshot use,
   legacy preservation, and unchanged published totals. Resolve findings with
   tests and implementation changes. Owner role: review-a.
+- [x] 6.1a `e3d6563` Fix F1 of Review A: compare every ranked arm (A and B),
+  retry load-affected runs, and re-compare until the ranked-arms diff is empty.
+  Owner role: jr-green.
+
+  Evidence: the baseline `benchmark-baseline.json` holds 24 ranked arm rows
+  (12 arm A and 12 arm B). The first post-regrade export changed three rows.
+  `hy4-flash-free` arm A: the `a-hy4-flash-free-2026w48-r2` repeat went from
+  94.5 to 93.4; the headline stayed 93.0. `longcat-2.5` arm B: the
+  `b-longcat-2-5-2026w49-r1` repeat went from 94.2 to 93.1; the headline went
+  from 94.2 to 94.0. `qwen3.8-flash` arm B: the
+  `b-qwen3-8-flash-2026w47-r1` repeat went from 97.5 to 96.4; the headline
+  stayed 97.5. File `ranked-arms.diff` holds this first diff.
+  Retries: each changed run ran once through `heavy-run.sh` and `regrade-run.sh`.
+  All three runs matched the baseline on attempt 1 with rc=0 and valid=true:
+  `b-longcat-2-5-2026w49-r1` total 94.2, `a-hy4-flash-free-2026w48-r2` total
+  94.5, `b-qwen3-8-flash-2026w47-r1` total 97.5. Loads were 1.46, 1.6 and
+  2.88 on 12 cpu. Each host check printed `HOST NOT READY` because swap stayed
+  above the 2000MB budget. Log: `regrade-retry-61a.log`.
+  Final: both export scripts exit 0 in `export-61a-post-retry.log`. The
+  regenerated `docs/assets/data/benchmark.json` gives 24 rows, and
+  `ranked-arms-61a.diff` is empty (0 bytes). `score-go-61a.sha256` holds 537
+  lines and `cmp` with `score-go-before.sha256` exits 0. `pi-61a.txt` holds
+  `PI_RUNS=95` and the same `PI_SHA`, and `cmp` with `pi-before.txt` exits 0.
+  `trusted-61a.txt` holds 138 run IDs, and `trusted-list-diff-61a.log` is empty
+  (0 bytes). Cleanup restored the three dirty `docs/` files to HEAD; the tree
+  is clean apart from this plan and the preserved untracked paths. Evidence
+  commit `e3d6563`.
 - [ ] 6.2 Close and archive the track. Record commit and evidence paths in the
   registry and closeout artifact. Owner role: closeout.
