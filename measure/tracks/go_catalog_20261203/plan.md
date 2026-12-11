@@ -1113,8 +1113,45 @@ Decision (2026-12-11, orchestrator): the accepted selector contract of the
   (0 bytes). Cleanup restored the three dirty `docs/` files to HEAD; the tree
   is clean apart from this plan and the preserved untracked paths. Evidence
   commit `e3d6563`.
-- [ ] 6.3 Final acceptance rerun after 4b.6 (the earlier result
+- [x] 6.3 Final acceptance rerun after 4b.6 (the earlier result
   final-acceptance-ff8fae3.json is blocked for the missing Phase 4
   acceptance). Owner role: final-acceptance.
+
+  Evidence: the result file is
+  `measure/runs/go_catalog_20261203/final-acceptance-5e26ea0.json` and the log
+  is `measure/runs/go_catalog_20261203/final-acceptance-5e26ea0.log`. The status
+  reads `pass` at the audited tree `5e26ea0`. The route is
+  `opencode/deepseek-v4.1-flash#high` (run_id 10230). The current head is
+  `9058ca1`, the PM merge of origin/main's `eea9bd9`. The gate logs are
+  `measure/runs/go_catalog_20261203/final-accept-gate-logic-5e26ea0.log`,
+  `measure/runs/go_catalog_20261203/final-accept-gate-change-5e26ea0.log`,
+  `measure/runs/go_catalog_20261203/final-accept-netguard-5e26ea0.log` and
+  `measure/runs/go_catalog_20261203/final-accept-tsc-5e26ea0.log`.
+
+  The orchestrator waiver of 2026-12-12 01:30 ICT reads: 'Daily publication
+  commits made by lending-desk-daily.timer (docs/assets/data/*.json and
+  docs/index.html, job output) and the merges that bring them into main are not
+  track changes. They do not need a new phase acceptance. The audited tree for
+  this track is the product, test, plan and evidence tree, which is byte-identical
+  from 5e26ea0 to HEAD.' The waiver sits in the summary and in the deviations of
+  the result file. `git diff --stat 5e26ea0 9058ca1 -- harness
+  measure/tracks/go_catalog_20261203 measure/runs/go_catalog_20261203 README.md`
+  prints nothing, so the track tree holds the same bytes.
+
+  The gates at the audited tree pass. GATE_LOGIC and GATE_CHANGE each exit 0
+  with 71 files and 1615 tests. GATE_PARSE passes on both logs, with zero FAIL
+  lines. The strict tsc command exits 0. NET_GUARD passes 20 files and 399
+  tests. The five phase-acceptance role gates pass. The static guards
+  FROZEN_PRICING, PKG_SAME, ONE_FETCHER, NO_BATCH_FETCH, NO_OLD_CATALOG_FLAG
+  and MARKER_RETIRED pass. The 537-line manifest, the Pi hash and the trusted
+  lists reproduce. The 24 ranked arm rows of arm A and arm B reproduce.
+
+  The result holds nine nonblocking notes, N1 to N9. N1 records the waived
+  daily-publication delta. N2 records the move of reports/go-pricing.sha to
+  measure/archive. N3 records the missing raw accept-p4 log. N4 records the
+  unset PROJECT_* values. N5 records the family overlap of the route. N6
+  records the open tasks 6.3 and 6.2. N7 records the metadata lane. N8 records
+  the literal deepseek_rate value. N9 records the nightly timer environment. No
+  blocking finding remains.
 - [ ] 6.2 Close and archive the track. Record commit and evidence paths in the
   registry and closeout artifact. Owner role: closeout.

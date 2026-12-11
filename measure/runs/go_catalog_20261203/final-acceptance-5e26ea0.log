@@ -1,0 +1,32 @@
+# Final acceptance — go_catalog_20261203 — track review — audited tree 5e26ea0 — head 9058ca1
+
+Result: pass. The audited tree is the immutable 5e26ea0 product, test, plan and
+evidence tree. The current head 9058ca1 is the PM merge of origin/main's
+eea9bd9, the lending-desk-daily.timer daily publication of seven docs site data
+files. The orchestrator waived that job output in writing on 2026-12-12 01:30
+ICT (waiver text in the JSON `deviations` field and below). The product, test,
+plan and evidence tree is byte-identical from 5e26ea0 to 9058ca1.
+
+Every delivery phase (1, 2, 3, 4, 5) has exactly one passing phase-acceptance
+result; the Phase 4 acceptance at 0f9c23d passes with a passing role gate and
+closes the ff8fae3 F1 blocker. Both configured gates rerun through heavy-run.sh
+with the exact plan.md commands and pass at 71 files and 1615 tests each, with
+GATE_PARSE pass and zero FAIL lines. Strict tsc exits 0; NET_GUARD passes 20
+files and 399 tests; FROZEN_PRICING, PKG_SAME, ONE_FETCHER, NO_BATCH_FETCH,
+NO_OLD_CATALOG_FLAG and MARKER_RETIRED pass; the 537-line manifest, Pi hash,
+trusted lists and 24 ranked arm rows A/B reproduce. reports/go-pricing.sha was
+moved to measure/archive by PM decision (task 4b.7). The deepseek family overlap
+is recorded as a deviation. No blocking finding remains.
+
+MEASURE_AGENT_RESULT
+role: final-acceptance
+status: complete
+track: go_catalog_20261203
+phase: track review
+commits: none
+tests_run: GATE_LOGIC via heavy-run.sh at 5e26ea0 exit 0 (71 files, 1615 tests, GATE_PARSE pass, 0 FAIL lines); GATE_CHANGE via heavy-run.sh at 5e26ea0 exit 0 (71 files, 1615 tests, GATE_PARSE pass, 0 FAIL lines); strict tsc exit 0 (TSC_EXIT=0); NET_GUARD 20 files 399 tests exit 0; five phase-acceptance role gates PASS exit 0; static guards FROZEN_PRICING, PKG_SAME, ONE_FETCHER, NO_BATCH_FETCH, NO_OLD_CATALOG_FLAG and MARKER_RETIRED pass; 537-line manifest cmp exit 0; Pi and trusted lists match; 24 ranked arm rows A/B equal
+files_changed: measure/runs/go_catalog_20261203/final-acceptance-5e26ea0.json; measure/runs/go_catalog_20261203/final-acceptance-5e26ea0.log; measure/runs/go_catalog_20261203/final-accept-gate-logic-5e26ea0.log; measure/runs/go_catalog_20261203/final-accept-gate-change-5e26ea0.log; measure/runs/go_catalog_20261203/final-accept-tsc-5e26ea0.log; measure/runs/go_catalog_20261203/final-accept-netguard-5e26ea0.log
+plan_updates: none (gate-only role); task 6.3 stays open for the orchestrator, task 6.2 stays open for closeout
+known_failures: none. N1 records the waived daily-publication delta: the seven job-output docs paths changed by eea9bd9 and the merge 9058ca1 are covered by the orchestrator waiver of 2026-12-12 01:30 ICT. The other notes are records only (raw accept-p4 log gap, unset PROJECT_*, family overlap, open 6.3/6.2, metadata lane, literal deepseek_rate).
+handoff: The orchestrator routes to measure-closeout. WAIVER RECORD (orchestrator, 2026-12-12 01:30 ICT): 'Daily publication commits made by lending-desk-daily.timer (docs/assets/data/*.json and docs/index.html, job output) and the merges that bring them into main are not track changes. They do not need a new phase acceptance. The audited tree for this track is the product, test, plan and evidence tree, which is byte-identical from 5e26ea0 to HEAD.' Set PROJECT_LINT, PROJECT_CHECKS and PROJECT_TESTS before the final-acceptance role gate; mark 6.3 [x] with this result and record 6.2 as deferred to closeout (or close it), because the gate's track_incomplete counts open 6.3 and 6.2. Closeout sets metadata status done at the archive move; metadata lane is "light" although the full gates ran. Do not archive before that gate passes.
+END_MEASURE_AGENT_RESULT

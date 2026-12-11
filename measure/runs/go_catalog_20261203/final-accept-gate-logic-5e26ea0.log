@@ -1,0 +1,27 @@
+# GATE_LOGIC at HEAD 5e26ea0 — exact excerpt
+
+Command (plan.md "Test commands", no redirection):
+
+TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && npm run test:meta:logic"
+
+Exit status: 0 (shell tool reported no error; the run ended with the summary).
+
+Labeled summary, verbatim:
+
+ Test Files  71 passed (71)
+      Tests  1615 passed (1615)
+   Start at  00:21:03
+   Duration  944.05s (tests 99%, import 1%)
+
+JSON report written to /home/daniebo/Desktop/lending-desk-bench/harness/results.json
+
+GATE_PARSE (python3 -I, labeled-summary rule of test-strategy.md section 3):
+- Test Files pair (71, 71): pass
+- Tests pair (1615, 1615): pass
+- Lines matching ^\s*FAIL: 0
+- GATE_PARSE: PASS
+
+Full output (1911 lines) saved by the shell tool at:
+/home/daniebo/.local/share/opencode/shell/1e9ab1da7065ff579791f9784f83c878fcca5fb3/sh_2661f60d4001TF1CD0ZG8bQCOI.out
+
+Why this run is valid at 5e26ea0: `git diff --stat 0f9c23d..5e26ea0 -- harness` prints nothing, so the harness tree is byte-identical to the 0f9c23d tree where the Phase 4 acceptance measured 71 files and 1615 tests. This rerun confirms that claim at HEAD.

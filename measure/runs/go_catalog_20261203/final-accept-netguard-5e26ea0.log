@@ -1,0 +1,16 @@
+# NET_GUARD at HEAD 5e26ea0 — exact excerpt
+
+Command (test-strategy.md section 10.5 20-file regression list under the deny-fetch preload, through heavy-run.sh, no redirection):
+
+TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && NODE_OPTIONS=--import\ /home/daniebo/Desktop/lending-desk-bench/harness/tests/meta/fixtures/go-catalog/deny-fetch.mjs BENCH_META=1 npx vitest run tests/meta/go-catalog.test.ts tests/meta/go-catalog-snapshot.test.ts tests/meta/go-catalog-eligibility.test.ts tests/meta/go-catalog-run-wiring.test.ts tests/meta/score-run-snapshot.test.ts tests/meta/go-pricing-legacy-consumers.test.ts tests/meta/go-cost.test.ts tests/meta/grade-exit.test.ts tests/meta/docs-ops-registration.test.ts tests/meta/skill-pins.test.ts tests/meta/arm-b-frozen-skills.test.ts tests/meta/executor-model-route.test.ts tests/meta/opencode-executor.test.ts tests/meta/opencode-fixture.test.ts tests/meta/runner-safety.test.ts tests/meta/preflight-model-api.test.ts tests/meta/docs-ops-isolation.test.ts tests/meta/docs-ops-startup.test.ts schedule-tests/catalog-fetch-retry.test.ts schedule-tests/rescore-guard.test.ts --maxWorkers=1"
+
+Labeled summary, verbatim:
+
+ Test Files  20 passed (20)
+      Tests  399 passed (399)
+   Start at  00:53:46
+   Duration  425.84s (tests 99%, import 1%)
+
+GATE_PARSE: the two labeled pairs are (20, 20) and (399, 399); 0 lines match ^\s*FAIL. PASS.
+
+Result: pass, exit 0. This matches the plan 4b.4 NET_GUARD claim and the Phase 4 acceptance F4 evidence (green-gate-p4b-netguard.log, 20 files, 399 tests).
