@@ -1,0 +1,50 @@
+=== Green gate run: Phase 4b, task 4b.4 (jr-green) ===
+HEAD at the gate run: 76ed699281c9a9b95ac2b7e483d2cd71a3cf6cf6 (task 4b.3 closed)
+
+GATE_LOGIC
+command: TMPDIR=/tmp/pg-green heavy-run.sh -c "cd harness && set -o pipefail && npm run test:meta:logic"
+exit 0. Test Files 70 passed (70). Tests 1584 passed (1584). No FAIL line.
+log: measure/runs/go_catalog_20261203/green-gate-p4b-logic.log
+
+GATE_CHANGE
+command: TMPDIR=/tmp/pg-green heavy-run.sh -c "cd harness && set -o pipefail && BENCH_TRACK=change npm run test:meta:logic"
+exit 0. Test Files 70 passed (70). Tests 1584 passed (1584). No FAIL line.
+log: measure/runs/go_catalog_20261203/green-gate-p4b-change.log
+
+GATE_PARSE on both logs: pass. The 'Test Files' and 'Tests' lines each give the
+same integer, and no line starts with FAIL.
+
+NET_GUARD (test-strategy.md section 10.5 regression list, 20 files)
+command: ONE with NODE_OPTIONS="--import .../harness/tests/meta/fixtures/go-catalog/deny-fetch.mjs"
+exit 0. Test Files 20 passed (20). Tests 399 passed (399).
+log: measure/runs/go_catalog_20261203/green-gate-p4b-netguard.log
+
+SCHEDULE_SET
+command: TMPDIR=/tmp/pg-green heavy-run.sh -c "cd harness && BENCH_META=1 npx vitest run schedule-tests --maxWorkers=1"
+exit 1. Test Files 5 failed | 20 passed (25). Tests 18 failed | 290 passed (308).
+Comparison by title against schedule-base-4.2-fails.txt (17 titles) plus the
+accepted bench_evidence baseline reds (daily-schedule 6.4.2, 6.4.11, 6.4.14;
+daily-publish-notice N1, N3, N4, N5, N7, N9), a union of 19 titles:
+observed 18 titles; 0 titles outside the union. The union title not observed is
+"publish and notice N14 monthly 99.9: the day runs and exits 0". PASS.
+log: measure/runs/go_catalog_20261203/green-gate-p4b-schedule.log
+
+FROZEN_PRICING: git diff --quiet 9d6ecb0 -- harness/go-pricing.json exits 0.
+PKG_SAME: git diff --quiet 9d6ecb0 -- harness/package.json exits 0.
+
+MEASURE_AGENT_RESULT
+role: jr-green
+status: complete
+track: go_catalog_20261203
+phase: Phase 4b: Close the Phase 4 acceptance findings
+baseline_sha: 5007f41d2534b3e3c11e83cd53c7ba6a9001a369
+phase_base_sha: 3e6754c0829b82158fbf405eed2cbd6986a059fe
+head_sha: 76ed699281c9a9b95ac2b7e483d2cd71a3cf6cf6
+commits: none for product. Task 4b.3 needed no product change; harness/daily-pick.ts and harness/go-catalog.ts are byte-identical to 3e6754c.
+tests_run: GATE_LOGIC exit 0, 70 files and 1584 tests passed; GATE_CHANGE exit 0, 70 files and 1584 tests passed; GATE_PARSE passes on both logs; NET_GUARD regression run exit 0 with 20 files and 399 tests passed; SCHEDULE_SET exit 1 with 18 failed and 290 passed (308), and the 18 failing titles sit inside the accepted base union; FROZEN_PRICING and PKG_SAME exit 0 against 9d6ecb0.
+failing_cases: none outside the accepted base union.
+files_changed: measure/runs/go_catalog_20261203/green-gate-p4b-logic.log, green-gate-p4b-change.log, green-gate-p4b-netguard.log, green-gate-p4b-schedule.log, green-p4b-r2-0d2fef1.log (this log), measure/tracks/go_catalog_20261203/plan.md.
+plan_updates: task 4b.4 closes with the gate evidence. Tasks 4b.5 and 4b.6 stay open.
+known_failures: the SCHEDULE_SET known reds of the accepted baseline only.
+handoff: Phase 4b gates pass. Reviews A, B, C and adversarial (task 4b.5) and the Phase 4 phase acceptance (task 4b.6) remain.
+END_MEASURE_AGENT_RESULT
