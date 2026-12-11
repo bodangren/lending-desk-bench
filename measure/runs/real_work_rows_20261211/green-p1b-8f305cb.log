@@ -52,3 +52,28 @@ END_MEASURE_AGENT_RESULT
 command: GREEN_TEST_COMMAND='TMPDIR=/tmp/pg-green heavy-run.sh -c "cd harness && set -o pipefail && BENCH_META=1 npx vitest run tests/meta/evidence-real-work-counted.test.ts tests/meta/evidence-real-work-routes.test.ts --maxWorkers=1"' python3 measure_interphase_checks.py role-gate --role jr-green --track real_work_rows_20261211 --phase "Phase 1b: Count rows on task counts (Review A F1)" --baseline 8f305cb --log-file measure/runs/real_work_rows_20261211/green-p1b-8f305cb.log
 GATE: INFO: no heavy-run wrapper found; running gate commands directly|FAIL: current phase still has 2 non-deferred incomplete tasks|GATE_EXIT=1
 # The GREEN_TEST_COMMAND passed: the gate printed no failure line for it. The only FAIL names task 1b.4 and 1b.5, which stay open for the Green gate and the publish.
+
+=== TASK 1b.4 GREEN GATE ===
+Group (a): counted 7 passed, evidence-routes 11 passed, real-work-routes 11 passed, ingest-known 3 passed, exit 0.
+Group (b): evidence-file 165 passed, standing-routine 111 passed, watch-catalog 23 passed, ingest 26 passed, exit 0.
+Group (c): real-work 16 failed, guide 1 failed, update 2 failed, review-score 1 failed, adversarial-wuf 1 failed; the FAIL titles equal base-5720b88 and green-gate, no new title.
+G-META-1 and G-META-2: files=70 tests=1583 failed=2 known_red=3 new_red=2; the two new reds are the accepted go_catalog keys of tests/meta/go-catalog-selector-priced.test.ts.
+PROJECT_CHECKS: files=29 tests=498 failed=34 known_red=35 new_red=0, GATE_EXIT=0.
+Logs: measure/runs/real_work_rows_20261211/green-gate-p1b-*.log
+
+MEASURE_AGENT_RESULT
+role: jr-green
+status: pass
+track: real_work_rows_20261211
+phase: Phase 1b: Count rows on task counts (Review A F1)
+baseline_sha: 8f305cb0152edc5be5b2bbada40e2c808c65e682
+role_base_sha: 8f305cb
+commits: 5ac1d000cf24df285a10debd0f93d18807fd2c68; 1c0361902a9db8ffd1856613bbaa8b5a97bf057c
+tests_run: evidence-real-work-counted.test.ts 7 passed; evidence-real-work-routes.test.ts 11 passed; real-work-routes.test.ts 11 passed; ingest-known.test.ts 3 passed; evidence-file.test.ts 165 passed; standing-routine.test.ts 111 passed; watch-catalog.test.ts 23 passed; ingest.test.ts 26 passed; the five base-red files with the base titles only; G-META-1 and G-META-2 with the two accepted go_catalog keys; PROJECT_CHECKS new_red 0
+files_changed: measure/tracks/real_work_rows_20261211/plan.md; measure/runs/real_work_rows_20261211/green-gate-p1b-*.log; measure/runs/real_work_rows_20261211/green-p1b-8f305cb.log
+plan_updates: task 1b.4 marked [x] with the gate log commit 1c03619 and the gate evidence
+known_failures: the known base reds of real-work, guide, update, review-score, and adversarial-wuf; the two accepted go_catalog Red keys of tests/meta/go-catalog-selector-priced.test.ts
+handoff: no push. The orchestrator runs task 2.1a, the Review A rerun on the final HEAD.
+END_MEASURE_AGENT_RESULT
+INFO: no heavy-run wrapper found; running gate commands directly
+PASS: jr-green gate passed

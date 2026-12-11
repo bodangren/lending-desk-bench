@@ -296,7 +296,7 @@ result is exit 0 with `new_red` 0.
     11 passed; `real-work-routes.test.ts` 11 passed; `ingest-known.test.ts`
     3 passed; `evidence-file.test.ts` 165 passed; `standing-routine.test.ts`
     111 passed; `python3 -m py_compile harness/export-evidence.py` exit 0.
-- [ ] 1b.4 Green gate: Run one test file at a time through `heavy-run.sh`.
+- [x] `1c03619` 1b.4 Green gate: Run one test file at a time through `heavy-run.sh`.
   Run `evidence-real-work-counted.test.ts`,
   `evidence-real-work-routes.test.ts`, `real-work-routes.test.ts`,
   `ingest-known.test.ts`, `evidence-file.test.ts`,
@@ -304,6 +304,42 @@ result is exit 0 with `new_red` 0.
   and G-META-2 against the baseline. `new_red` may name only the two
   `go_catalog` Red keys of
   `tests/meta/go-catalog-selector-priced.test.ts`. Owner role: jr-green.
+
+  Evidence:
+  - Gate log commit `1c03619` holds the logs under
+    `measure/runs/real_work_rows_20261211/`.
+  - Every run went through `heavy-run.sh` with `TMPDIR=/tmp/pg-green`, one test
+    file at a time, `--maxWorkers=1`.
+  - Group (a): exit 0. `evidence-real-work-counted.test.ts` 7 passed,
+    `evidence-real-work-routes.test.ts` 11 passed,
+    `real-work-routes.test.ts` 11 passed, `ingest-known.test.ts` 3 passed.
+    Logs `green-gate-p1b-counted.log`,
+    `green-gate-p1b-evidence-routes.log`,
+    `green-gate-p1b-real-work-routes.log`,
+    `green-gate-p1b-ingest-known.log`.
+  - Group (b): exit 0. `evidence-file.test.ts` 165 passed,
+    `standing-routine.test.ts` 111 passed, `watch-catalog.test.ts` 23 passed,
+    `schedule-tests/ingest.test.ts` 26 passed. Logs
+    `green-gate-p1b-evidence-file.log`,
+    `green-gate-p1b-standing-routine.log`,
+    `green-gate-p1b-watch-catalog.log`, `green-gate-p1b-ingest.log`.
+  - Group (c): the failing titles equal the base-commit titles.
+    `real-work.test.ts` 16 failed, `guide.test.ts` 1 failed,
+    `update.test.ts` 2 failed, `review-score.test.ts` 1 failed,
+    `adversarial-wuf.test.ts` 1 failed. The compare of the FAIL lines with
+    `base-5720b88-*.log` and `green-gate-*.log` gives no new title. Logs
+    `green-gate-p1b-real-work.log`, `green-gate-p1b-guide.log`,
+    `green-gate-p1b-update.log`, `green-gate-p1b-review-score.log`,
+    `green-gate-p1b-adversarial-wuf.log`.
+  - G-META-1: exit 1. `files=70 tests=1583 failed=2 known_red=3 new_red=2`.
+    G-META-2: exit 1. The same counts. The two new reds are the accepted
+    `go_catalog` keys of `tests/meta/go-catalog-selector-priced.test.ts`. Logs
+    `green-gate-p1b-g-meta-1.log`, `green-gate-p1b-g-meta-2.log`.
+  - PROJECT_CHECKS: exit 0. `files=29 tests=498 failed=34 known_red=35
+    new_red=0`. Log `green-gate-p1b-project-checks.log`.
+  - The jr-green role gate: exit 0, `PASS: jr-green gate passed`. The
+    GREEN_TEST_COMMAND of the gate exits 0 with 7 and 11 checks. Log
+    `green-p1b-8f305cb.log`.
 - [x] `40f893c` 1b.5 Publish: Run the hand ingest, then the job, as in task 1.5. Add the
   opencode binary override. The three ingest outputs stay in the working
   tree. Owner role: orchestrator.
