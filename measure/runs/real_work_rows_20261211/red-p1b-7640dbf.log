@@ -54,3 +54,21 @@ ROUTES_FILE_EXIT=1
 === TYPECHECK ===
 $ npx tsc --noEmit --strict --target es2022 --module esnext --moduleResolution bundler --skipLibCheck --types node tests/meta/evidence-real-work-counted.test.ts tests/meta/evidence-real-work-routes.test.ts
 TSC_EXIT=0
+
+MEASURE_AGENT_RESULT
+role: mid-red
+status: complete
+track: real_work_rows_20261211
+phase: Phase 1b: Count rows on task counts (Review A F1)
+baseline_sha: 7640dbf9aa75f78448c31c5e08f12b877ed3dcd1
+role_base_sha: 7640dbf9aa75f78448c31c5e08f12b877ed3dcd1
+resulting_head: see git log (Red commit 4558ecb, plan and log commit follows)
+commits: 4558ecb — test(real_work_rows): Red cases for counting producer route rows on task counts (Review A F1)
+tests_run: evidence-real-work-counted.test.ts exit 1 (7 checks, 3 fail, 4 pass); evidence-real-work-routes.test.ts exit 1 (11 checks, 1 fail = amended case, 10 pass); strict tsc on both files exit 0
+failing_cases: AC-5 the three live rows (reason null rate); FR-4 tests and record rows without a rate (reason null rate); FR-4 guard the order with a null rate (gets null rate, wants the order reason); FR-4 the null rate is counted (amended case in evidence-real-work-routes.test.ts)
+files_changed: harness/tests/meta/evidence-real-work-counted.test.ts; harness/tests/meta/evidence-real-work-routes.test.ts; measure/tracks/real_work_rows_20261211/plan.md; measure/runs/real_work_rows_20261211/red-p1b-7640dbf.log
+plan_updates: task 1b.1 [x] with 4558ecb; task 1b.2 [~]
+known_failures: the four cases above fail at HEAD for the expected reason (current code gives null rate)
+handoff: No push. Green (1b.3) edits only the new path of harness/export-evidence.py (the producer route function near lines 1279-1295): count on tasks >= MIN_COUNT, no count defect, and accepted <= known <= tasks; a null rate leaves first_round_accepted null and gives no reason null rate. Apply the order check even when the rate is null (the guard case needs it). Keep the checker route rate rule and the legacy path. The record route row is not yet proven by a failing case; the tests row stops the case first.
+END_MEASURE_AGENT_RESULT
+GATE: INFO: no heavy-run wrapper found; running gate commands directly|PASS: mid-red gate passed|GATE_EXIT=0|

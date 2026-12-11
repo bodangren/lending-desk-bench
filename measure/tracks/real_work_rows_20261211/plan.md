@@ -268,9 +268,22 @@ result is exit 0 with `new_red` 0.
   - Note for Green: the record route row case stops at the tests row at HEAD.
     The record row is not yet proven.
 
-- [~] 1b.2 Red gate: Run the role gate for `mid-red`. The baseline is the
+- [x] 1b.2 `4558ecb` Red gate: Run the role gate for `mid-red`. The baseline is the
   Phase 1b `role_base_sha`. The new cases must fail for the right reason on
   the current code. Owner role: mid-red.
+
+  Evidence:
+  - Command: `measure_interphase_checks.py role-gate --role mid-red
+    --baseline 7640dbf9aa75f78448c31c5e08f12b877ed3dcd1` with
+    `RED_TEST_COMMAND` set to the heavy-run command of the new file and
+    `--log-file measure/runs/real_work_rows_20261211/red-p1b-7640dbf.log`.
+  - Output: `INFO: no heavy-run wrapper found; running gate commands directly`
+    then `PASS: mid-red gate passed`. Exit 0. A first run before the
+    `MEASURE_AGENT_RESULT` block gave `FAIL: missing MEASURE_AGENT_RESULT
+    block`, exit 1.
+  - The new cases fail at HEAD with the reason `null rate`: 3 of 7 in the new
+    file and 1 of 11 in the amended file. The Red commit is `4558ecb`.
+
 - [ ] 1b.3 Green: Make the smallest change in `harness/export-evidence.py`.
   Change the new path only. A producer route row is counted on its task
   counts alone: `tasks >= 5`, no count missing, and
