@@ -284,12 +284,18 @@ result is exit 0 with `new_red` 0.
   - The new cases fail at HEAD with the reason `null rate`: 3 of 7 in the new
     file and 1 of 11 in the amended file. The Red commit is `4558ecb`.
 
-- [ ] 1b.3 Green: Make the smallest change in `harness/export-evidence.py`.
+- [x] 1b.3 `5ac1d00` Green: Make the smallest change in `harness/export-evidence.py`.
   Change the new path only. A producer route row is counted on its task
   counts alone: `tasks >= 5`, no count missing, and
   `accepted <= known <= tasks`. A null rate leaves `first_round_accepted`
   null and does not block the count. The legacy path does not change.
   Owner role: jr-green.
+
+  Evidence:
+  - `evidence-real-work-counted.test.ts` 7 passed; `evidence-real-work-routes.test.ts`
+    11 passed; `real-work-routes.test.ts` 11 passed; `ingest-known.test.ts`
+    3 passed; `evidence-file.test.ts` 165 passed; `standing-routine.test.ts`
+    111 passed; `python3 -m py_compile harness/export-evidence.py` exit 0.
 - [ ] 1b.4 Green gate: Run one test file at a time through `heavy-run.sh`.
   Run `evidence-real-work-counted.test.ts`,
   `evidence-real-work-routes.test.ts`, `real-work-routes.test.ts`,

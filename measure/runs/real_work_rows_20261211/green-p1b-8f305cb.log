@@ -1,0 +1,54 @@
+# Green round, Phase 1b task 1b.3
+# phase_base_sha=7640dbf9aa75f78448c31c5e08f12b877ed3dcd1 role_base_sha=8f305cb0152edc5be5b2bbada40e2c808c65e682
+
+=== RED RERUN BEFORE THE CHANGE (expected exit 1) ===
+command: TMPDIR=/tmp/pg-green heavy-run.sh -c "cd harness && set -o pipefail && BENCH_META=1 npx vitest run tests/meta/evidence-real-work-counted.test.ts --maxWorkers=1"
+FAIL: AC-5 the three live rows (reason null rate)
+FAIL: FR-4 tests and record rows without a rate (reason null rate)
+FAIL: FR-4 guard the order with a null rate (gets null rate, wants the order reason)
+Test Files  1 failed (1)
+      Tests  3 failed | 4 passed (7)
+
+=== CHANGE ===
+File: harness/export-evidence.py, route_producer_row only.
+- Removed rate_defect from the count defects tuple.
+- counted = tasks is not None and tasks >= MIN_COUNT (no rate condition).
+- The non-counted else branch gives reason None, so "null rate" never names a producer route row.
+- The order check runs on the counted flag, so a null-rate row with known > tasks gives
+  "accepted, known and tasks out of order".
+- Checker route rows, the legacy path, and every other reason string are unchanged.
+
+=== GREEN RUNS, ONE FILE AT A TIME ===
+counted:  command: TMPDIR=/tmp/pg-green heavy-run.sh -c "cd harness && set -o pipefail && BENCH_META=1 npx vitest run tests/meta/evidence-real-work-counted.test.ts --maxWorkers=1"
+          Test Files  1 passed (1) | Tests  7 passed (7) | exit 0
+routes:   command: TMPDIR=/tmp/pg-green heavy-run.sh -c "cd harness && set -o pipefail && BENCH_META=1 npx vitest run tests/meta/evidence-real-work-routes.test.ts --maxWorkers=1"
+          Test Files  1 passed (1) | Tests  11 passed (11) | exit 0
+mg-routes:command: TMPDIR=/tmp/pg-green heavy-run.sh -c "cd harness && set -o pipefail && BENCH_META=1 npx vitest run model-guide-tests/real-work-routes.test.ts --maxWorkers=1"
+          Test Files  1 passed (1) | Tests  11 passed (11) | exit 0
+ingest:   command: TMPDIR=/tmp/pg-green heavy-run.sh -c "cd harness && set -o pipefail && BENCH_META=1 npx vitest run schedule-tests/ingest-known.test.ts --maxWorkers=1"
+          Test Files  1 passed (1) | Tests  3 passed (3) | exit 0
+file:     command: TMPDIR=/tmp/pg-green heavy-run.sh -c "cd harness && set -o pipefail && BENCH_META=1 npx vitest run tests/meta/evidence-file.test.ts --maxWorkers=1"
+          Test Files  1 passed (1) | Tests  165 passed (165) | exit 0
+routine:  command: TMPDIR=/tmp/pg-green heavy-run.sh -c "cd harness && set -o pipefail && BENCH_META=1 npx vitest run tests/meta/standing-routine.test.ts --maxWorkers=1"
+          Test Files  1 passed (1) | Tests  111 passed (111) | exit 0
+compile:  python3 -m py_compile harness/export-evidence.py | exit 0
+
+MEASURE_AGENT_RESULT
+role: jr-green
+status: complete
+track: real_work_rows_20261211
+phase: Phase 1b: Count rows on task counts (Review A F1)
+baseline_sha: 7640dbf9aa75f78448c31c5e08f12b877ed3dcd1
+role_base_sha: 8f305cb0152edc5be5b2bbada40e2c808c65e682
+commits: 5ac1d000cf24df285a10debd0f93d18807fd2c68 — fix(real_work_rows): count producer route rows on task counts (Review A F1); plan-evidence commit follows
+tests_run: evidence-real-work-counted.test.ts 7 passed; evidence-real-work-routes.test.ts 11 passed; model-guide-tests/real-work-routes.test.ts 11 passed; schedule-tests/ingest-known.test.ts 3 passed; tests/meta/evidence-file.test.ts 165 passed; tests/meta/standing-routine.test.ts 111 passed; py_compile exit 0; all heavy-run, one file at a time, --maxWorkers=1
+files_changed: harness/export-evidence.py; measure/tracks/real_work_rows_20261211/plan.md; measure/runs/real_work_rows_20261211/green-p1b-8f305cb.log
+plan_updates: task 1b.3 [x] with 5ac1d00 and Evidence counts
+known_failures: 1b.4 and 1b.5 are still open; the jr-green role gate may report them as non-deferred incomplete tasks
+handoff: No push. Task 1b.4 owns the full-file gates and G-META-1/G-META-2. Task 1b.5 owns the publish. The committed Red tests were not edited. Untracked .opencode/, harness/harness/, harness/wt.txt are PM-owned and not staged.
+END_MEASURE_AGENT_RESULT
+
+=== ROLE GATE (jr-green) ===
+command: GREEN_TEST_COMMAND='TMPDIR=/tmp/pg-green heavy-run.sh -c "cd harness && set -o pipefail && BENCH_META=1 npx vitest run tests/meta/evidence-real-work-counted.test.ts tests/meta/evidence-real-work-routes.test.ts --maxWorkers=1"' python3 measure_interphase_checks.py role-gate --role jr-green --track real_work_rows_20261211 --phase "Phase 1b: Count rows on task counts (Review A F1)" --baseline 8f305cb --log-file measure/runs/real_work_rows_20261211/green-p1b-8f305cb.log
+GATE: INFO: no heavy-run wrapper found; running gate commands directly|FAIL: current phase still has 2 non-deferred incomplete tasks|GATE_EXIT=1
+# The GREEN_TEST_COMMAND passed: the gate printed no failure line for it. The only FAIL names task 1b.4 and 1b.5, which stay open for the Green gate and the publish.
