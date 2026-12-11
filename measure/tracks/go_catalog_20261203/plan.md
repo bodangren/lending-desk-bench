@@ -656,6 +656,15 @@ testing on the integrated HEAD. F5 waits for the owner.
   `go-pricing.json` policy row does not gate a model. The served list proves
   the run path. Change nothing else.
 
+  Blocked at `5007f41`: the one-line check
+  `live.filter((id) => hasRunPath(id) && publicPriced(id))` makes the Red
+  cases pass, and it turns the committed schedule cases
+  `6.1.9 unpriced Go model with served run path stays eligible` and
+  `12.2 unpriced served id: alias metadata does not gate its run path` red.
+  The check is not committed. A Mid Red round must reconcile the two
+  schedule cases with the contract. Log:
+  `measure/runs/go_catalog_20261203/green-p4b-5007f41.log`.
+
   Run the targeted tests. Run the schedule tests. Run the NET_GUARD run of
   the regression list of test-strategy.md section 10.5. Owner role: jr-green.
 - [ ] 4b.4 Green gate: Run GATE_LOGIC and GATE_CHANGE through `heavy-run.sh`.

@@ -1,0 +1,205 @@
+Measure Green log - Phase 4b, task 4b.3
+Track: go_catalog_20261203
+Role: jr-green
+Phase: Phase 4b: Close the Phase 4 acceptance findings
+role_base_sha: 5007f41d2534b3e3c11e83cd53c7ba6a9001a369
+phase_base_sha: 3e6754c0829b82158fbf405eed2cbd6986a059fe
+Red commit: bfa2471b112555186e2b3a1c0a41eb3d0adb1d99
+Red model family of this phase: minimax-cn-coding-plan
+Green model family of this role: deepseek
+Date: 2026-12-11
+Status: blocked. The change is not committed. See "Decision" and the result block.
+
+=== Step 0: repository state before the edit ===
+$ git status --short
+?? .opencode/
+?? harness/harness/
+?? harness/wt.txt
+The three untracked paths are PM-owned. This role leaves them alone and never
+stages them. `git rev-parse HEAD` prints
+5007f41d2534b3e3c11e83cd53c7ba6a9001a369, which is the role base.
+
+The committed Red change is inside phase_base_sha..HEAD:
+$ git diff --stat 3e6754c0829b82158fbf405eed2cbd6986a059fe..HEAD -- harness/tests/meta
+ .../tests/meta/fixtures/go-catalog/deny-fetch.mjs  |  57 +++++
+ harness/tests/meta/go-catalog-net-guard.test.ts    | 178 ++++++++++++++
+ .../tests/meta/go-catalog-selector-priced.test.ts  | 267 +++++++++++++++++++++
+ 3 files changed, 502 insertions(+)
+The selector and net-guard files are committed at `bfa2471`. This role does
+not edit either file.
+
+=== Step 1: rerun the targeted Red command at the role base ===
+$ TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "cd
+/home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && BENCH_META=1 npx vitest run
+tests/meta/go-catalog-selector-priced.test.ts --maxWorkers=1"
+  × the eligible candidate set holds no served chat model with no valid public price
+  × the daily pick never names a served chat model with no valid public price
+  Test Files  1 failed (1)
+  Tests  2 failed | 4 passed (6)
+Exit 1. The two failures are the Red contract cases and print the same
+received values as `red-p4b-3e6754c.log`:
+  DAILY_PICK date=2026-12-04 model=unpriced-served reason=untested last_test=none candidates=3 eligible=3 untested=3
+The four guard cases pass. The failure reason is the missing public price
+check and not a typo in an expected value.
+
+=== Step 2: the smallest change (working tree only, not committed) ===
+File: harness/daily-pick.ts. One line, line 439.
+
+-  const priced = live.filter(hasRunPath).sort(byteOrder);
++  // A candidate needs a valid public price and a served run path. A row in
++  // the price table does not replace the public price: the run-start
++  // preflight rejects an unpriced model, so the selector must not offer it.
++  const priced = live.filter((id) => hasRunPath(id) && publicPriced(id)).sort(byteOrder);
+
+`publicPriced` is the existing helper at line 388:
+  const publicPriced = (id: string): boolean => Object.hasOwn(publicCatalog.catalog.models, id);
+The helper `freeModel` and the `unservable` list keep their existing uses of
+`publicPriced`. The `priced` value feeds both the rule 4/5 branch
+(`const candidates = priced`, line 465) and the D26 branch
+(`const candidates = priced.filter(...)`, line 547), so both branches now
+apply the same public-price rule. `live.length` keeps `counts.live`, so the
+live count stays 4 and only candidates, eligible, and untested fall to 2.
+The `unpriced` list stays `publicCatalog.unpriced` sorted in byte order. The
+`go-pricing.json` policy row does not gate a model: `hasRunPath` still uses
+only the provider, the id shape, and the served list.
+
+=== Step 3: targeted tests with the change ===
+$ TMPDIR=/tmp/pg-green ... vitest run tests/meta/go-catalog-selector-priced.test.ts --maxWorkers=1
+  Test Files  1 passed (1)
+  Tests  6 passed (6)
+Exit 0. All six cases pass:
+  ✓ the eligible candidate set holds no served chat model with no valid public price
+  ✓ the daily pick never names a served chat model with no valid public price
+  ✓ a priced and served model stays a candidate
+  ✓ a priced but unserved model stays excluded as unservable
+  ✓ a free model with explicit zero prices stays eligible
+The labeled line now reads
+  DAILY_PICK date=2026-12-04 model=free-served reason=untested last_test=none candidates=2 eligible=2 untested=2
+and the counts are {live: 4, candidates: 2, eligible: 2, untested: 2}.
+
+$ TMPDIR=/tmp/pg-green ... vitest run tests/meta/go-catalog-net-guard.test.ts --maxWorkers=1
+  Test Files  1 passed (1)
+  Tests  4 passed (4)
+Exit 0.
+
+=== Step 4: the four suites that drive daily-pick.ts with the change ===
+$ TMPDIR=/tmp/pg-green ... vitest run tests/meta/go-catalog-eligibility.test.ts
+tests/meta/go-catalog-phase4-adversarial.test.ts schedule-tests/daily-pick-board.test.ts
+schedule-tests/daily-pick-retest.test.ts --maxWorkers=1
+  Test Files  4 passed (4)
+  Tests  120 passed (120)
+Exit 0 (151.66s), the same 120 passes as the Red baseline.
+
+=== Step 5: the schedule tests with the change ===
+$ TMPDIR=/tmp/pg-green ... vitest run schedule-tests --maxWorkers=1
+  Test Files  5 failed | 19 passed (24)
+  Tests  20 failed | 285 passed (305)
+Exit 1 (792.83s).
+
+Requested base file: measure/runs/go_catalog_20261203/schedule-base.log. That
+path does not exist. The track holds `schedule-base-4.2.log` and
+`schedule-base-4.2-fails.txt` (the 4.2 base, 17 titles). This log compares
+against those 17 titles.
+
+Two titles fail because of this change. Verbatim:
+  schedule-tests/daily-schedule.test.ts > selector > 6.1.9 unpriced Go model with served run path stays eligible
+  schedule-tests/daily-schedule.test.ts > adversarial > 12.2 unpriced served id: alias metadata does not gate its run path
+Both cases put a served, live chat id with an invalid public price in
+`publicCatalog.unpriced` and outside the `go-pricing.json` table, and both
+expect that id to be a candidate:
+  6.1.9 expects order [row("a", 100), row("z-unpriced", 0)] and counts [2, 2, 2, 2].
+  12.2 expects order [row("a", 50), row("x-alias", 0)] and counts [2, 2, 2, 2].
+The Red contract and spec FR-5 require both ids to be non-runnable, so no
+single behavior satisfies the Red file and these two committed cases.
+
+=== Step 6: attribution at HEAD without the change ===
+The working change is stashed (`git stash push -- harness/daily-pick.ts`).
+$ TMPDIR=/tmp/pg-green ... vitest run schedule-tests/daily-schedule.test.ts -t 'unpriced' --maxWorkers=1
+  ✓ 6.1.9 unpriced Go model with served run path stays eligible
+  ✓ 12.2 unpriced served id: alias metadata does not gate its run path
+  Tests  2 passed | 116 skipped (118)
+So the two new failures come from this change alone.
+
+Two other titles fail at HEAD without the change (2 failed | 4 passed | 112 skipped):
+  schedule-tests/daily-schedule.test.ts > artifacts > 6.4.11 a rename from outside the allowlist refuses the push
+  schedule-tests/daily-schedule.test.ts > artifacts > 6.4.14 a copy from the remote base still publishes
+Both print `publish: no model page: docs/assets/data/benchmark.json is
+missing or unreadable`. They are outside the 4.2 base set already, before
+this task. The base title `N14 monthly 99.9: the day runs and exits 0` no
+longer exists; the current title `N14 monthly 99.9: the day stops at the
+budget limit` passes. The schedule subset rule cannot pass at HEAD even
+without this change.
+
+The full 20-title list of the run with the change:
+  daily-heavy-steps.test.ts > the D24 heavy steps > H5 each candidate grading step uses heavy-run and the agent step stays outside
+  daily-heavy-steps.test.ts > the D24 heavy steps > H6 a heavy grading failure keeps the grade exit code
+  daily-heavy-steps.test.ts > the D24 heavy steps > H7 light paths do not call heavy-run
+  daily-publish-label.test.ts > publish label from the run models > L1 a pinned catch-up day: the label names the run model, not the day record model
+  daily-publish-label.test.ts > publish label from the run models > L2 a D27 day with two models: each publish names only the model of its own publish range
+  daily-publish-label.test.ts > publish label from the run models > L3 a zero-run guard stop keeps the D15 message
+  daily-publish-label.test.ts > publish label from the run models > L4 a resume keeps the resume reason and the excluded body lines
+  daily-publish-label.test.ts > publish label from the run models > L5 a pinned publish on a record with published entries of other models names only the pinned model
+  daily-publish-notice.test.ts > publish and notice > N1 zero-run guard stop: the job commits docs/ and pushes it
+  daily-publish-notice.test.ts > publish and notice > N3 a full day: the push carries the other local commit
+  daily-publish-notice.test.ts > publish and notice > N4 origin/main moved: the push fails and the remote stays unchanged
+  daily-publish-notice.test.ts > publish and notice > N5 failed fetch: the push fails and the commit stays local
+  daily-publish-notice.test.ts > publish and notice > N7 publish and skip notice: the sink holds one line per run
+  daily-publish-notice.test.ts > publish and notice > N9 failed notice: the job prints the failure and keeps its exit status
+  daily-schedule.test.ts > adversarial > 12.2 unpriced served id: alias metadata does not gate its run path
+  daily-schedule.test.ts > artifacts > 6.4.11 a rename from outside the allowlist refuses the push
+  daily-schedule.test.ts > artifacts > 6.4.14 a copy from the remote base still publishes
+  daily-schedule.test.ts > artifacts > 6.4.2 batch.sh retains the exact self-check scrub list
+  daily-schedule.test.ts > selector > 6.1.9 unpriced Go model with served run path stays eligible
+  opencode-host-isolation.test.ts > the OpenCode host isolation of FR-7 > keeps every run call out of the shared home
+
+=== Step 7: strict type check ===
+$ cd harness && npx tsc --noEmit --strict --target es2022 --module esnext --moduleResolution bundler --skipLibCheck --types node daily-pick.ts
+Exit 0.
+
+=== Decision ===
+The brief says: if a bench_evidence schedule test turns red because of this
+change, report the case names verbatim and STOP without editing tests. Two
+committed schedule cases turn red for the intended reason (6.1.9 and 12.2).
+The brief also says the schedule tests stay as they are. The Red file is
+immutable. The two contracts cannot both hold.
+
+This role does not commit the change and does not edit a committed test. The
+working tree is restored to HEAD after this log is written. Task 4b.3 stays
+open. A Mid Red round must reconcile the two committed schedule cases with the
+superseding price-eligibility contract before Green 4b.3 can land.
+
+MEASURE_AGENT_RESULT
+role: jr-green
+status: blocked
+track: go_catalog_20261203
+phase: Phase 4b: Close the Phase 4 acceptance findings
+baseline_sha: 5007f41d2534b3e3c11e83cd53c7ba6a9001a369
+phase_base_sha: 3e6754c0829b82158fbf405eed2cbd6986a059fe
+head_sha: 5007f41d2534b3e3c11e83cd53c7ba6a9001a369
+commits: none. The implementation is not committed, because two committed schedule cases turn red for the intended reason.
+tests_run: targeted Red rerun before the edit exits 1 with 2 failed | 4 passed (6); with the one-line change the selector file exits 0 with 6 passed (6) and the net-guard file exits 0 with 4 passed (4); the four daily-pick suites exit 0 with 120 passed (120); strict tsc on harness/daily-pick.ts exits 0; the schedule set exits 1 with 20 failed | 285 passed (305), and exactly 2 of the 20 failures come from this change
+failing_cases: schedule-tests/daily-schedule.test.ts > selector > 6.1.9 unpriced Go model with served run path stays eligible; schedule-tests/daily-schedule.test.ts > adversarial > 12.2 unpriced served id: alias metadata does not gate its run path. Both pass at HEAD without the change. Two further titles fail at HEAD without the change: 6.4.11 a rename from outside the allowlist refuses the push; 6.4.14 a copy from the remote base still publishes.
+files_changed: measure/runs/go_catalog_20261203/green-p4b-5007f41.log (this log); measure/tracks/go_catalog_20261203/plan.md (task 4b.3 state and the block note). No product file is committed.
+plan_updates: task 4b.3 stays open with a block note. Tasks 4b.4, 4b.5, and 4b.6 stay open. Task 4b.7 stays [b] (deferred:deletion).
+known_failures: the committed schedule cases 6.1.9 and 12.2 require an unpriced served model to stay eligible; spec FR-5, the acceptance finding F3, and the Red file require it to be non-runnable. The schedule base file named in the brief (schedule-base.log) is absent; the track holds schedule-base-4.2.log. At HEAD, 6.4.11 and 6.4.14 already fail outside that base set.
+handoff: BLOCKED for the orchestrator. The exact question: how must the two committed schedule cases be reconciled with the price-eligibility contract? Option A: open a Mid Red round that rewrites the 6.1.9 and 12.2 expectations to the superseding contract (unpriced served id is not a candidate), then rerun Green 4b.3; this edits bench_evidence tests, which the Green brief forbids. Option B: keep 6.1.9 and 12.2 as they are and narrow the product rule (an invalid public price blocks a model only when the frozen table names it); this keeps a real F3 defect and contradicts FR-5 and the immutable Red contract. Option C: the owner or PM decides another resolution. This role recommends Option A and will not choose it alone, because the brief says the schedule tests stay as they are. A separate item for the orchestrator: at HEAD 5007f41, the schedule set already fails 6.4.11 and 6.4.14 outside the 4.2 base set, so the 4b.4 schedule subset gate cannot pass without a decision on those two titles.
+END_MEASURE_AGENT_RESULT
+
+=== Role gate: jr-green, Phase 4b, baseline 5007f41, task 4b.3 at [~] ===
+$ GREEN_TEST_COMMAND='TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && BENCH_META=1 npx vitest run tests/meta/go-catalog-selector-priced.test.ts tests/meta/go-catalog-net-guard.test.ts --maxWorkers=1"' python3 /home/daniebo/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --repo /home/daniebo/Desktop/lending-desk-bench --role jr-green --track go_catalog_20261203 --phase "Phase 4b: Close the Phase 4 acceptance findings" --baseline 5007f41d2534b3e3c11e83cd53c7ba6a9001a369 --log-file measure/runs/go_catalog_20261203/green-p4b-5007f41.log
+INFO: no heavy-run wrapper found; running gate commands directly
+FAIL: expected committed Green-phase implementation change, but HEAD did not advance
+FAIL: current phase still has 4 non-deferred incomplete tasks
+FAIL: some completed [x] tasks lack commit SHA evidence
+GATE_EXIT=1
+
+The gate printed no GREEN_TEST_COMMAND failure line, so that command exited 0
+with the working change in place. The three failure lines are:
+1. "expected committed Green-phase implementation change, but HEAD did not
+   advance". This role did not commit the change, by the Decision above.
+2. "current phase still has 4 non-deferred incomplete tasks". Tasks 4b.3,
+   4b.4, 4b.5, and 4b.6 are open. The brief predicts this refusal.
+3. "some completed [x] tasks lack commit SHA evidence". Task 4b.2 is [x] but
+   its commit `4adf6ec972da8e8c1cfd46966c814a7878af3aba` sits on the
+   continuation line, not on the task line, so the count helper does not see
+   it. This role did not edit that task line.
