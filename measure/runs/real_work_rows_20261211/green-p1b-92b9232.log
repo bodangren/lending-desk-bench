@@ -1,0 +1,37 @@
+# jr-green role gate, track real_work_rows_20261211, Phase 1b, task 1b.4
+# role: jr-green
+# role base sha: 8f305cb
+# phase base sha: 7640dbf9aa75f78448c31c5e08f12b877ed3dcd1
+# head: 92b9232
+# date: 2026-12-11
+
+## Scope
+
+- This run repeats the jr-green role gate of task 1b.4 at the final HEAD. The
+  gate run of the task itself is in `green-p1b-8f305cb.log`.
+- The implementation of task 1b.3 is commit `5ac1d00`. It changes
+  `harness/export-evidence.py` only.
+- The gate logs of task 1b.4 are in commit `1c03619`. The title compare is in
+  commit `92b9232`.
+- The run edits no product file and no test file.
+- Untouched: `measure/tracks/go_catalog_20261203/plan.md`, `.opencode/`,
+  `harness/harness/`, `harness/wt.txt`.
+
+MEASURE_AGENT_RESULT
+role: jr-green
+status: pass
+track: real_work_rows_20261211
+phase: Phase 1b: Count rows on task counts (Review A F1)
+baseline_sha: 7640dbf9aa75f78448c31c5e08f12b877ed3dcd1
+role_base_sha: 8f305cb0152edc5be5b2bbada40e2c808c65e682
+commits: 5ac1d000cf24df285a10debd0f93d18807fd2c68; 1c0361902a9db8ffd1856613bbaa8b5a97bf057c; 92b9232
+tests_run: the jr-green role gate of task 1b.4 repeated at HEAD 92b9232 with GREEN_TEST_COMMAND of the two Red files of the counted rule (7 and 11 checks); the gate logs of task 1b.4 under measure/runs/real_work_rows_20261211/green-gate-p1b-*.log; the title compare under measure/runs/real_work_rows_20261211/compare-titles-p1b.log
+files_changed: measure/runs/real_work_rows_20261211/green-p1b-92b9232.log
+plan_updates: none. Task 1b.4 keeps its mark [x] and its evidence from commit d0476ff.
+known_failures: the known base reds of model-guide-tests/real-work.test.ts, guide.test.ts, update.test.ts, review-score.test.ts and adversarial-wuf.test.ts; the two accepted go_catalog Red keys of tests/meta/go-catalog-selector-priced.test.ts
+handoff: the orchestrator runs task 2.1a, the Review A rerun on the final HEAD. No push. The daily timer is not touched.
+END_MEASURE_AGENT_RESULT
+=== ROLE GATE (jr-green), repeated at HEAD 92b9232 ===
+command: GREEN_TEST_COMMAND="cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && BENCH_META=1 npx vitest run tests/meta/evidence-real-work-counted.test.ts tests/meta/evidence-real-work-routes.test.ts --maxWorkers=1" MEASURE_HEAVY_RUN=/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh TMPDIR=/tmp/pg-green python3 /home/daniebo/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --repo /home/daniebo/Desktop/lending-desk-bench --role jr-green --track real_work_rows_20261211 --phase "Phase 1b: Count rows on task counts (Review A F1)" --baseline 8f305cb --log-file measure/runs/real_work_rows_20261211/green-p1b-92b9232.log
+PASS: jr-green gate passed
+GATE_EXIT=0
