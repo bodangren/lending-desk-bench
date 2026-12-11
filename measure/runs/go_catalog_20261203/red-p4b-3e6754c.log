@@ -493,3 +493,9 @@ plan_updates: task 4b.1 is [x] with `bfa2471` and the Red evidence (failing case
 known_failures: harness/daily-pick.ts does not check the public price of a candidate at HEAD, so the served chat model `unpriced-served` comes back as a candidate and as the pick; no case fails on a typo in an expected value
 handoff: Green 4b.3 restores the public price eligibility check in harness/daily-pick.ts. The contract: a candidate needs a valid public price, so the served chat model `unpriced-served` leaves the candidate set, the candidate counts fall from 3 to 2, and the pick becomes `free-served`. A priced and served model stays a candidate, a priced but unserved model stays in the excluded unservable list, and a free model with explicit zero prices stays eligible. The served list keeps proving the run path; the go-pricing.json policy row does not gate a model. The NET_GUARD preload `harness/tests/meta/fixtures/go-catalog/deny-fetch.mjs` is in place and its cases pass; Green 4b.4 runs NET_GUARD over the regression list of test-strategy.md section 10.5 and saves the evidence.
 END_MEASURE_AGENT_RESULT
+
+Second role gate run, after the final result block was written:
+$ RED_TEST_COMMAND="TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && BENCH_META=1 npx vitest run tests/meta/go-catalog-selector-priced.test.ts --maxWorkers=1\"" python3 /home/daniebo/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --repo /home/daniebo/Desktop/lending-desk-bench --role mid-red --track go_catalog_20261203 --phase "Phase 4b: Close the Phase 4 acceptance findings" --baseline 3e6754c --log-file measure/runs/go_catalog_20261203/red-p4b-3e6754c.log
+INFO: no heavy-run wrapper found; running gate commands directly
+PASS: mid-red gate passed
+GATE_EXIT=0
