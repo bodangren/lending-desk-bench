@@ -84,7 +84,7 @@ The faithful Green implementation was fully built and verified against the
 R cases before the stop; it can be reapplied within minutes once the
 orchestrator picks a remedy.
 
-## MEASURE_AGENT_RESULT
+MEASURE_AGENT_RESULT
 
 track: review_json_refresh_20261212
 phase: Phase 2: Green

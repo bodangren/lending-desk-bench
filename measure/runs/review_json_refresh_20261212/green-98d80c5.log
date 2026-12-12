@@ -79,7 +79,7 @@ were not run here; the final acceptance runs them once.
 - 2.3 stays `[ ]` (adversarial-testing owner). The two logic gates stay with
   the final acceptance.
 
-## MEASURE_AGENT_RESULT
+MEASURE_AGENT_RESULT
 
 track: review_json_refresh_20261212
 phase: Phase 2: Green
@@ -94,6 +94,6 @@ targeted_red_command: TMPDIR=/tmp/pg-green heavy-run.sh "cd harness && set -o pi
 gates: PROJECT_LINT exit 0; PROJECT_CHECKS update-pages 13/13 exit 0, update-exec 6/6 exit 0, update-approval 6/6 exit 0; PROJECT_TESTS 13/13 exit 0
 new_files: measure/runs/review_json_refresh_20261212/green-98d80c5.log, green-red-rerun-98d80c5.log, green-update-pages-98d80c5.log, green-update-exec-98d80c5.log, green-update-approval-98d80c5.log (force-added, *.log is gitignored)
 phase_base_sha: 98d80c592372e109cf396599aad0dcd41ed2c9e9
-green_head: see the plan-evidence commit that follows 6a281410
+green_head: de8fe74
 
 END_MEASURE_AGENT_RESULT
