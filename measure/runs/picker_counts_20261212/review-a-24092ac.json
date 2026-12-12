@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "role": "review-a",
+  "track": "picker_counts_20261212",
+  "phase": "Phase 2: Green",
+  "baseline_sha": "a99c00d2292bf59ae60732ebc27c5237925714e0",
+  "phase_base_sha": "a99c00d2292bf59ae60732ebc27c5237925714e0",
+  "role_base_sha": "24092acb3a9ed0844dbdfa3b9f6b727e88645159",
+  "audited_head_sha": "24092acb3a9ed0844dbdfa3b9f6b727e88645159",
+  "status": "pass",
+  "summary": "Rebind of review-a-3cdcf6b at 24092ac. The product files, the Red tests, the adversarial tests, and the rebuilt data files of the track are byte-identical to 3cdcf6b, so the audit result holds without change. The adversarial test file passes again at 24092ac (14 tests). The record changes under measure/ alter no product claim of this result. The final acceptance reads FAIL at aa0948d and eb30f76 on two process findings (FA-2, FA-3) that belong to the orchestrator. No blocking finding. Seven nonblocking notes stand. This verdict binds 24092ac only.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "RA-P2-1 [Minor] review-a: The two logic gates of task 2.4 do not run harness/schedule-tests/ingest-known.test.ts. The gate command is `vitest run tests/meta`, and the file sits in `schedule-tests`. The FR-1 case and the T18d case (the FR-3 schema case) are in that file. This audit ran the file once through heavy-run at a00fdc9: exit 0, 4 passed. The gate value PROJECT_TESTS of test-strategy.md section 7 now names the file for the role gate of each acceptance. The two logic gates still do not run the file. Add the file to a logic gate in a later test-only change.",
+    "RA-P2-2 [Minor] review-a: Task 2.4 of the plan states `new_red` 0 and exit 0 for each gate. Each gate log holds the labeled lines `Test Files  71 passed (71)` and `Tests  1617 passed (1617)`. Each log holds no `new_red` line and no exit-code line. The claims agree with the labeled summaries. The exit codes rest on the report of the Green role.",
+    "RA-P2-3 [Minor] review-a: Two public task rows of docs/assets/data/real-work.json hold tasks and `known: null`: `opencode/deepseek-v4.1-flash#high` (build, 6 tasks) and `opencode/subq-savant-1.4-free` (build, 2 tasks). harness/model-guide/real-work.ts:599 writes null when one row of the group has no `known` field. The result is 17 of 19 public task rows with a known task (359 of 382 tasks). The bench ingest reads 26 of 26 groups with a known task (367 of 382 tasks). The builder is outside the scope of this track. Send this row to measure/tech-debt.md.",
+    "RA-P2-4 [Note] review-a: Commit 11018bf changed three public files in addition to evidence.json: docs/assets/data/real-work.json, docs/assets/data/model-guide.json, and docs/index.html. The rebuild moved daily numbers that the facts-changed list of the Green log does not name: the rate or the count of 4 top picks, the producer rank of muse-spark-1.3-contributor (5 to none), one new checker route (gpt-6.2-astra), and 3 evidence dates. No pick model changed. A later push put these files on origin/main at 97b80a5. The plan rebuild command produces these files by design. Record the changed public numbers in the facts-changed list of the track.",
+    "RA-P2-5 [Minor] review-a: The order `accepted <= known` no longer holds by construction. A task with a PASS acceptance and no verdict on its own round reads accepted and not known. harness/export-evidence.py:1289-1292 then sets `counted` false on the build row, with the reason `accepted, known and tasks out of order`. Before this track the gate-list rule gave each accepted task a known count, so the rule did not fire on an accepted task. The rebuilt files hold no such row: 0 of 19 public task rows in real-work.json, 0 of 110 task rows in evidence.json, and 0 of 26 ingest rows break the order, and 0 rows of evidence.json carry that reason. The adversarial round reproduced the behavior (ADV-P2-2, cases ADV-PC-8 and ADV-PC-9). The decision of the PM on that item stays open.",
+    "RA-P2-6 [Nit] review-a: harness/model-guide/ingest.py:131 counts a task as known only when the field is the Python value `True`. The value 1 or the text `true` reads as not known. The field is always a bool from `outcomes_tasks.py` line 494, so the rule is safe with the task list of today.",
+    "RA-P2-7 [Minor] review-a: The query now names the `notes` column, so a runs table without that column stops the export. An in-memory table without the column gives `OperationalError no such column: notes` on the query of AC-1. Before this track the same table exported. The adversarial round records the same result (ADV-P2-1) and pins the refusal with case ADV-PC-6. The live database holds the column. Keep this note with ADV-P2-1."
+  ],
+  "evidence": [
+    "rebind of review-a-3cdcf6b at 24092ac. git rev-parse HEAD gives 24092acb3a9ed0844dbdfa3b9f6b727e88645159, equal to the rebound head. The commits since 3cdcf6b are 6ff6f78, acf2dfb, eb30f76, aa0948d, and 24092ac.",
+    "Scope of the rebind: `git diff --name-only 3cdcf6b 24092ac` holds 21 paths. All 21 paths are under measure/. Class 1, run artifacts of this track under measure/runs/picker_counts_20261212 (18 paths): adversarial-3cdcf6b (2), final-accept-gate (2), final-acceptance-aa0948d (2), final-acceptance-eb30f76 (2), phase-acceptance-p1 (4), phase-acceptance-p2 (4), review-a-3cdcf6b (2). Class 2, measure records (3 paths): measure/tech-debt.md, measure/tracks/picker_counts_20261212/plan.md, and measure/tracks/picker_counts_20261212/test-strategy.md. No path of harness/ or docs/ changed. No path of another track changed.",
+    "Product files: `git diff 3cdcf6b 24092ac` is empty for harness/model-guide/ingest.py, harness/export-evidence.py, harness/tests/meta/evidence-file.test.ts, harness/schedule-tests/ingest-known.test.ts, harness/tests/meta/picker-counts-adversarial.test.ts, docs/assets/data/evidence.json, docs/assets/data/real-work.json, docs/assets/data/model-guide.json, and docs/index.html. The 9 files are byte-identical to 3cdcf6b.",
+    "Record check, plan.md: the diff moves the adversarial round from task 3.2 to task 2.5 in Phase 2. It closes task 3.3 with the two phase-acceptance results at 6ff6f78 (pass, 0 blocking findings each). It adds task 3.6 and moves the final acceptance and the closeout to Phase 4 (tasks 4.1 and 4.2). The evidence lines of tasks 2.1 to 2.4 did not change. The line of task 3.1 did not change. No requirement, count, or command of the plan changed.",
+    "Record check, spec.md: the diff from 3cdcf6b is empty.",
+    "Record check, test-strategy.md: the diff adds 3 rows to the table of section 5 (phase acceptance, final acceptance, closeout) and section 7 with the project gate values. PROJECT_TESTS names harness/schedule-tests/ingest-known.test.ts and harness/tests/meta/picker-counts-adversarial.test.ts. Sections 1 to 6 did not change. The gate values change no claim of this result. They give a role-gate run to the FR-1 test file (RA-P2-1).",
+    "Record check, measure/tech-debt.md: the diff adds RA-P2-7 word for word. No other entry changed.",
+    "Adversarial test run: harness/tests/meta/picker-counts-adversarial.test.ts through heavy-run at 24092ac: exit 0, `Test Files  1 passed (1)`, `Tests  14 passed (14)`.",
+    "Gate evidence since 3cdcf6b: the two gate logs of the final acceptance at eb30f76 each hold `Test Files  72 passed (72)` and `Tests  1631 passed (1631)`. The counts equal the 71 files and 1617 tests of task 2.4 plus the adversarial file with its 14 tests. Both logs hold the pass line of evidence-file.test.ts and of the adversarial file.",
+    "Acceptance results of other roles: the phase acceptance of Phase 2 at 6ff6f78 reads pass with 0 blocking findings. The final acceptance reads FAIL at aa0948d and eb30f76 with 2 blocking findings, FA-2 (Phase 3 has no passing phase-acceptance result) and FA-3 (revision coverage of track paths). Both findings concern the phase structure and the record coverage. They name no product defect of FR-1 to FR-4. They belong to the orchestrator.",
+    "The findings and the checks of review-a-3cdcf6b stand: FR-1 to FR-4 hold, the filter is case sensitive, the `notes` column stays out of the row dict and the files, and the rebuilt counts equal the counts of the plan. The detail is in review-a-3cdcf6b.json and review-a-3cdcf6b.log.",
+    "This rebind changed only the two result files of review-a-24092ac. It ran no role gate, no commit, no model, and no network call."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git rev-parse 24092ac (24092acb3a9ed0844dbdfa3b9f6b727e88645159)",
+    "git diff --name-only 3cdcf6b 24092ac (21 paths, all under measure/)",
+    "git diff 3cdcf6b 24092ac -- harness/model-guide/ingest.py harness/export-evidence.py harness/tests/meta/evidence-file.test.ts harness/schedule-tests/ingest-known.test.ts harness/tests/meta/picker-counts-adversarial.test.ts docs/assets/data/evidence.json docs/assets/data/real-work.json docs/assets/data/model-guide.json docs/index.html (empty)",
+    "git diff 3cdcf6b 24092ac -- measure/tracks/picker_counts_20261212/plan.md measure/tracks/picker_counts_20261212/spec.md measure/tracks/picker_counts_20261212/test-strategy.md measure/tech-debt.md",
+    "git log --oneline 3cdcf6b..24092ac",
+    "python3 -I <read of the acceptance result files under measure/runs/picker_counts_20261212>; grep of the labeled Test Files and Tests lines in final-accept-gate-logic-eb30f76.log and final-accept-gate-change-eb30f76.log (72 and 1631 each)",
+    "heavy-run of BENCH_META=1 npx vitest run tests/meta/picker-counts-adversarial.test.ts --maxWorkers=1 at 24092ac (exit 0, 14 passed)"
+  ],
+  "changed_files": [
+    "measure/runs/picker_counts_20261212/review-a-24092ac.json",
+    "measure/runs/picker_counts_20261212/review-a-24092ac.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "volcengine-agent-plan/glm-5.4#high",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 4,
+      "evidence": "The product files and the rebuilt data files are byte-identical to 3cdcf6b, and the order rule at harness/export-evidence.py:1289-1292 drops a build row when an accepted task has no verdict (no rebuilt row is dropped)."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 4,
+      "evidence": "harness/tests/meta/picker-counts-adversarial.test.ts passes 14 tests at 24092ac, and harness/schedule-tests/ingest-known.test.ts still sits outside the two logic gates of task 2.4."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 4,
+      "evidence": "The 21 paths since 3cdcf6b are all under measure/, and commit 11018bf also rebuilt three public data files that the plan rebuild command produces."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 4,
+      "evidence": "The adversarial file was run again at 24092ac with a labeled 14 passed line, and the gate logs of task 2.4 hold the labeled 71 and 1617 lines but no exit-code line."
+    }
+  ]
+}

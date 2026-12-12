@@ -1,0 +1,108 @@
+# Review A log — picker_counts_20261212 — Phase 2: Green (rebind)
+
+Date: 2026-12-12
+Run: run_id 10411
+Route: volcengine-agent-plan/glm-5.4#high
+Role: review-a
+Track: picker_counts_20261212
+Phase: Phase 2: Green
+phase_base_sha: a99c00d2292bf59ae60732ebc27c5237925714e0
+role_base_sha: 24092acb3a9ed0844dbdfa3b9f6b727e88645159
+audited_head_sha: 24092acb3a9ed0844dbdfa3b9f6b727e88645159
+HEAD at start: 24092acb3a9ed0844dbdfa3b9f6b727e88645159 (equal to the rebound head)
+HEAD at end: 24092acb3a9ed0844dbdfa3b9f6b727e88645159
+
+Result: PASS. Rebind of review-a-3cdcf6b at 24092ac. No blocking finding.
+Seven nonblocking notes (RA-P2-1 to RA-P2-7). The detail is in
+`review-a-24092ac.json`.
+
+## Provenance
+
+- `git rev-parse HEAD` gives 24092acb3a9ed0844dbdfa3b9f6b727e88645159.
+- The commits since 3cdcf6b are 6ff6f78, acf2dfb, eb30f76, aa0948d, and
+  24092ac.
+
+## Scope of the rebind
+
+- `git diff --name-only 3cdcf6b 24092ac` holds 21 paths. All 21 are under
+  `measure/`:
+  - Run artifacts of this track under `measure/runs/picker_counts_20261212`
+    (18): `adversarial-3cdcf6b` (2), `final-accept-gate` (2),
+    `final-acceptance-aa0948d` (2), `final-acceptance-eb30f76` (2),
+    `phase-acceptance-p1` (4), `phase-acceptance-p2` (4), `review-a-3cdcf6b`
+    (2).
+  - Measure records (3): `measure/tech-debt.md`, the plan of the track, and
+    the test strategy of the track.
+- No path of `harness/` or `docs/` changed. No path of another track changed.
+- The diff from 3cdcf6b is empty for 9 files: `ingest.py`, `export-evidence.py`,
+  `evidence-file.test.ts`, `ingest-known.test.ts`,
+  `picker-counts-adversarial.test.ts`, `evidence.json`, `real-work.json`,
+  `model-guide.json`, and `index.html`. The files are byte-identical to
+  3cdcf6b.
+
+## Record check
+
+- `plan.md`: the adversarial round moved from task 3.2 to task 2.5 in
+  Phase 2. Task 3.3 is closed with two passing phase acceptances at 6ff6f78.
+  Task 3.6 is new. The final acceptance and the closeout moved to Phase 4.
+  The evidence lines of tasks 2.1 to 2.4 and of task 3.1 did not change.
+- `spec.md`: the diff from 3cdcf6b is empty.
+- `test-strategy.md`: section 5 has 3 new rows, and section 7 is new. Section 7
+  names `ingest-known.test.ts` and the adversarial file in PROJECT_TESTS.
+  Sections 1 to 6 did not change.
+- `measure/tech-debt.md`: the diff adds RA-P2-7 word for word.
+- No record change alters a product claim of this result.
+
+## Test run
+
+- The adversarial file passed through heavy-run at 24092ac: exit 0, 14 tests.
+- The two gate logs of the final acceptance at eb30f76 each read 72 files and
+  1631 tests passed. The counts equal the 71 and 1617 of task 2.4 plus the
+  adversarial file.
+
+## Results of other roles
+
+- The phase acceptance of Phase 2 at 6ff6f78 reads pass.
+- The final acceptance reads FAIL at aa0948d and at eb30f76. The two findings
+  are FA-2 (Phase 3 has no passing phase-acceptance result) and FA-3
+  (revision coverage). They name no product defect of FR-1 to FR-4. They
+  belong to the orchestrator.
+
+## Nonblocking notes
+
+- RA-P2-1: the two logic gates of task 2.4 do not run the FR-1 test file. The
+  gate value PROJECT_TESTS of section 7 now names the file for each
+  acceptance.
+- RA-P2-2: the gate logs hold no `new_red` line and no exit-code line.
+- RA-P2-3: two public task rows hold tasks and `known: null`.
+- RA-P2-4: the rebuild changed three more public files and moved daily numbers.
+- RA-P2-5: `accepted <= known` no longer holds by construction. A build row
+  with such a task is not counted. No rebuilt row is affected. The PM decision
+  on ADV-P2-2 stays open.
+- RA-P2-6: the known rule accepts the Python value `True` only.
+- RA-P2-7: the query needs the `notes` column. A table without it stops the
+  export.
+
+## Actions of this rebind
+
+This rebind changed only this log and the result JSON of review-a-24092ac. It
+ran no role gate, no commit, no model, and no network call.
+
+MEASURE_AGENT_RESULT
+run_id: 10411
+route: volcengine-agent-plan/glm-5.4#high
+role: review-a
+status: pass
+track: picker_counts_20261212
+phase: Phase 2: Green
+baseline_sha: a99c00d2292bf59ae60732ebc27c5237925714e0
+phase_base_sha: a99c00d2292bf59ae60732ebc27c5237925714e0
+role_base_sha: 24092acb3a9ed0844dbdfa3b9f6b727e88645159
+audited_head_sha: 24092acb3a9ed0844dbdfa3b9f6b727e88645159
+commits: audited range a99c00d..24092ac; commits since 3cdcf6b are 6ff6f78, acf2dfb, eb30f76, aa0948d, 24092ac
+tests_run: tests/meta/picker-counts-adversarial.test.ts at 24092ac (exit 0, 14 passed); product files byte-identical to 3cdcf6b, so the run of schedule-tests/ingest-known.test.ts at a00fdc9 (exit 0, 4 passed) stands
+files: measure/runs/picker_counts_20261212/review-a-24092ac.json, measure/runs/picker_counts_20261212/review-a-24092ac.log
+plan_updates: none (the role is audit-only)
+known_failures: none
+handoff: no blocker at 24092ac. The final-acceptance findings FA-2 and FA-3 belong to the orchestrator. The PM decision on ADV-P2-2 (RA-P2-5) stays open.
+END_MEASURE_AGENT_RESULT
