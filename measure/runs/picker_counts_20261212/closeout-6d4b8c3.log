@@ -1,0 +1,41 @@
+Closeout for track picker_counts_20261212 (record 6d4b8c3)
+
+Pre-closeout HEAD 43d1ed0; final acceptance audited tree 43d1ed0: provenance matches.
+Archive commit 6d4b8c3: git mv measure/tracks/picker_counts_20261212 -> measure/archive/picker_counts_20261212; registry, index, tech-debt, manifest updated.
+
+Commands:
+$ python3 measure_interphase_checks.py closeout --repo . --track picker_counts_20261212
+(pre-move dry run: seven pre-closeout structural FAILs, resolved by the closeout)
+
+$ MEASURE_HEAVY_RUN=/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh \
+    bash -c 'cd harness && BENCH_META=1 npx vitest run tests/meta/evidence-file.test.ts --maxWorkers=1'
+Tests  167 passed (167)  exit 0
+
+$ MEASURE_HEAVY_RUN=/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh \
+    bash -c 'cd harness && BENCH_META=1 npx vitest run schedule-tests/ingest-known.test.ts tests/meta/picker-counts-adversarial.test.ts --maxWorkers=1'
+Tests  18 passed (18)  exit 0
+
+Full-suite evidence (not re-run, bounded): final-accept-gate-logic-eb30f76.log and
+final-accept-gate-change-eb30f76.log, 72 files, 1631 tests, exit 0 each.
+
+A9 pre-move grep: no tracked test, script, README or harness file reads
+measure/tracks/picker_counts_20261212; only the track's own documents and its run logs.
+
+Role gate (orchestrator-run below):
+$ python3 measure_interphase_checks.py role-gate --repo . --role measure-closeout \
+    --track picker_counts_20261212 --phase "Phase 3: Review and acceptance" \
+    --baseline 6895f295e89e763b91490e24ede16221782f5bd2 \
+    --result-file measure/runs/picker_counts_20261212/closeout-6d4b8c3.json \
+    --log-file measure/runs/picker_counts_20261212/closeout-6d4b8c3.log
+MEASURE_AGENT_RESULT
+role: measure-closeout
+status: complete
+track: picker_counts_20261212
+phase: Phase 3: Review and acceptance
+commits: archive 6d4b8c3; closeout record commit follows
+tests_run: no code or test change; A9 post-move project gate PROJECT_CHECKS 167 tests exit 0 and PROJECT_TESTS 18 tests exit 0 (closeout-project-gate-43d1ed0.log); final acceptance full gates 72 files 1631 tests at the unchanged product tree eb30f76; closeout interphase check PASS inside the role gate
+files_changed: measure/archive/picker_counts_20261212/ (plan, metadata, manifest); measure/tracks.md; measure/index.md; measure/tech-debt.md; measure/runs/picker_counts_20261212/ (closeout-project-gate-43d1ed0.log, closeout-6d4b8c3.json and .log)
+plan_updates: task 4.2 is [x] with the pre-closeout HEAD 43d1ed0 on the first line and keeps the (deferred:closeout) history; no other task line changed
+known_failures: none
+handoff: Track archived and the registry is true. The final acceptance binds 43d1ed0, which equals the pre-closeout HEAD: the provenance matches. The model-family overlaps (Review A and adversarial glm-5.4; the acceptances and final acceptance openai) and the interleaved site_prose commits that forced the audit rebinds stay recorded in the manifest and measure/tech-debt.md. The untracked .opencode/, harness/harness/ and harness/wt.txt paths stay PM-owned and unstaged. No site_prose path was staged, edited or archived.
+END_MEASURE_AGENT_RESULT
