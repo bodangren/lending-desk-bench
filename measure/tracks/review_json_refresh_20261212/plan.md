@@ -66,11 +66,20 @@ The expected result is exit 0 with `new_red` 0.
 - [x] 1.2 Red role gate. Run the gate for `mid-red`. The new cases must fail at HEAD for the right reason. Owner role: mid-red. — `2e499f80c1f16bbb4a684e6ef9b5f82a5275ae2d`
   Evidence: `MEASURE_HEAVY_RUN=/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh RED_TEST_COMMAND="TMPDIR=/tmp/pg-green cd harness && BENCH_META=1 npx vitest run model-guide-tests/update-pages.test.ts --maxWorkers=1" python3 ~/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --repo /home/daniebo/Desktop/lending-desk-bench --role measure-mid-red --track review_json_refresh_20261212 --phase "Phase 1: Red" --baseline cbfbffb21583945d99ece8e5051acb268efbb3cf --log-file measure/runs/review_json_refresh_20261212/red-cbfbffb.log` returned `PASS: mid-red gate passed` with exit code 0. The test run had the expected failures in R1, R4, and R6. Full evidence: `measure/runs/review_json_refresh_20261212/red-cbfbffb.log`.
 
-- [ ] 1.3 Red round 2: add the daily-path cases of `test-strategy.md`
+- [x] 1.3 Red round 2: add the daily-path cases of `test-strategy.md` — `5a5609f`
   section 8 (RJ-D1 to RJ-D4, and the change of the seven-path cases to eight
   paths). Owner role: mid-red. Record its Red gate evidence: the new and
   changed cases fail at HEAD for the right reason, and the guard cases pass.
   Review A F1 of 2026-12-12 and spec amendment A1 cause this task.
+  Evidence: base at `e294218` (heavy-run, one file at a time): `evidence-file.test.ts`
+  exit 0, 167 passed; `standing-routine.test.ts` exit 0, 111 passed. After the
+  edits, `cron-daily.sh` unchanged: `evidence-file.test.ts` exit 0, 169 passed
+  (guards RJ-D1, RJ-D2); `standing-routine.test.ts` exit 1, 10 failed | 104
+  passed (R-DT-5, R-DT-5b, R-DT-6, RJ-D3, RJ-D4, ADV-DT-11 x4, ADV-DT-26: the
+  job passes seven paths, not eight). Guard RJ-D5 passes. Gate: `role-gate
+  --role measure-mid-red --phase "Phase 1: Red" --baseline e294218` returned
+  `PASS: mid-red gate passed`, exit 0. Logs:
+  `measure/runs/review_json_refresh_20261212/{red-e294218,base-*-e294218,red2-*-e294218}.log`.
 
 ## Phase 2: Green
 
