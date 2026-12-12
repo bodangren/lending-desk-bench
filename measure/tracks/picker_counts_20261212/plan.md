@@ -175,8 +175,9 @@ archived track `real_work_rows_20261211` and the daily job use this command.
 
 Phase 3 holds no delivery: Review A, the two phase acceptances and the
 Phase 3 acceptance (task 3.6). The final acceptance and the closeout are
-closeout-section tasks (4.1, 4.2), moved by the orchestrator ruling of 2026-12-12 (final
-acceptance answer 2), as in go_catalog Phase 6 and site_prose Phase 3e.
+closeout-section items: the final acceptance is a workflow step and the
+closeout is task 4.2. The orchestrator ruling of 2026-12-12 (final acceptance
+answers 2 and 4) moved them, as in go_catalog Phase 6 and site_prose Phase 3e.
 
 Orchestrator ruling 2026-12-12: record-commit coverage: after the Phase 1,
 2 and 3 acceptances at the amended HEAD, only plan files and measure/runs
@@ -244,10 +245,13 @@ acceptance and the closeout, which gate the track as in go_catalog Phase 6 and
 site_prose Phase 3e. The final acceptance reads the passing phase-acceptance
 results of Phase 1, Phase 2 and Phase 3.
 
-- [ ] 4.1 Final acceptance (was 3.4). It reads the passing phase-acceptance
-  results of Phase 1, Phase 2 and Phase 3. The orchestrator marks this task
-  `[x]` before the final-acceptance gate runs and task 4.2 stays open. Owner
-  role: final-acceptance.
+Final acceptance (workflow step, was task 3.4): the final-acceptance role
+writes measure/runs/picker_counts_20261212/final-acceptance-<short head>.json;
+the orchestrator runs the final-acceptance role gate with PROJECT_LINT,
+PROJECT_CHECKS and PROJECT_TESTS from test-strategy.md section 7. The plan
+lists no open non-deferred task for it, so the gate counts only the closeout,
+which is deferred. The result of the final acceptance is recorded in the
+closeout record.
 
 - [b] 4.2 Closeout (was 3.5). Archive the track and update the registry.
   Owner role: closeout. (deferred:closeout) The closeout role runs after the

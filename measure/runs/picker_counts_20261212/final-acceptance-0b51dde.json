@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "role": "final-acceptance",
+  "track": "picker_counts_20261212",
+  "phase": "track review",
+  "track_base_sha": "f6ef2395a53ca801f18ba53d38601fc1d56199d9",
+  "phase_base_sha": "3d8b1cc0bcb080f6881a3f05e61946798d6da1cc",
+  "role_base_sha": "0b51dde9e14ee193e767675448ac8aee5f98dd34",
+  "baseline_sha": "0b51dde9e14ee193e767675448ac8aee5f98dd34",
+  "audited_head_sha": "0b51dde9e14ee193e767675448ac8aee5f98dd34",
+  "head": "0b51dde9e14ee193e767675448ac8aee5f98dd34",
+  "status": "fail",
+  "summary": "FA-2, FA-3, and FA-4 are closed at 0b51dde. Task 4.2 is deferred. Task 4.1 is the sole open non-deferred task and blocks final acceptance under the current closeout standard. The configured gates pass.",
+  "deviations": [
+    "The final acceptance and all three phase acceptances use the same OpenAI model family. Green used Claude. Review A and adversarial testing share GLM-5.4.",
+    "The closeout section is not a plan phase. The checker associates its task markers with Phase 3 for status reporting. Task 4.2 defers the archive to closeout.",
+    "The c256efe project gates and eb30f76 full logic gates apply to the same product and test files. The later plan and evidence edits do not change the gate commands or their inputs."
+  ],
+  "blocking_findings": [
+    "FA-5 [Blocker] closeout readiness: Plan task 4.1 remains non-deferred and open. | CONTEST kept: plan.md:247 still has [ ] for 4.1. The checker reports one remaining task. The current role requires zero non-deferred tasks, without an exception for the live final-acceptance task."
+  ],
+  "nonblocking_findings": [
+    "N1 [Nit] strategy: Lines 152–159 retain the former Phase 4 heading and expected refusal. The new plan defines three phases and defers task 4.2. Section 7 still defines the same three project commands.",
+    "N2 [Nit] supersession: The old Phase 1 and Phase 2 passes at 6ff6f78 remain historical. The later strategy and debt changes invalidate their coverage, leaving one applicable pass for each phase.",
+    "N3 [Nit] archive path debt: No tests/*.sh exist. The existing unrelated domain_trust site-test references remain in root tech-debt.md:414."
+  ],
+  "evidence": [
+    "git rev-parse HEAD: 0b51dde9e14ee193e767675448ac8aee5f98dd34 on main. git diff --name-only 0b51dde HEAD: empty.",
+    "git diff --name-only c256efe HEAD:\nmeasure/runs/picker_counts_20261212/final-acceptance-c256efe.json\nmeasure/runs/picker_counts_20261212/final-acceptance-c256efe.log\nmeasure/tracks/picker_counts_20261212/plan.md",
+    "git diff --name-only 3d8b1cc HEAD:\nmeasure/runs/picker_counts_20261212/final-acceptance-c256efe.json\nmeasure/runs/picker_counts_20261212/final-acceptance-c256efe.log\nmeasure/runs/picker_counts_20261212/phase-acceptance-p1-3d8b1cc.json\nmeasure/runs/picker_counts_20261212/phase-acceptance-p1-3d8b1cc.log\nmeasure/runs/picker_counts_20261212/phase-acceptance-p2-3d8b1cc.json\nmeasure/runs/picker_counts_20261212/phase-acceptance-p2-3d8b1cc.log\nmeasure/runs/picker_counts_20261212/phase-acceptance-p3-3d8b1cc.json\nmeasure/runs/picker_counts_20261212/phase-acceptance-p3-3d8b1cc.log\nmeasure/tracks/picker_counts_20261212/plan.md",
+    "git diff --name-only 24092ac HEAD:\nmeasure/runs/picker_counts_20261212/adversarial-24092ac.json\nmeasure/runs/picker_counts_20261212/adversarial-24092ac.log\nmeasure/runs/picker_counts_20261212/final-acceptance-c256efe.json\nmeasure/runs/picker_counts_20261212/final-acceptance-c256efe.log\nmeasure/runs/picker_counts_20261212/phase-acceptance-p1-3d8b1cc.json\nmeasure/runs/picker_counts_20261212/phase-acceptance-p1-3d8b1cc.log\nmeasure/runs/picker_counts_20261212/phase-acceptance-p2-3d8b1cc.json\nmeasure/runs/picker_counts_20261212/phase-acceptance-p2-3d8b1cc.log\nmeasure/runs/picker_counts_20261212/phase-acceptance-p3-3d8b1cc.json\nmeasure/runs/picker_counts_20261212/phase-acceptance-p3-3d8b1cc.log\nmeasure/runs/picker_counts_20261212/review-a-24092ac.json\nmeasure/runs/picker_counts_20261212/review-a-24092ac.log\nmeasure/tracks/picker_counts_20261212/plan.md",
+    "git diff eb30f76 HEAD -- harness docs: empty. git diff --name-only c256efe HEAD -- harness docs measure/tracks/picker_counts_20261212/test-strategy.md measure/tech-debt.md: empty.",
+    "git diff c256efe HEAD -- measure/tracks/picker_counts_20261212/plan.md: replaces the Phase 4 heading, explains the closeout section, and defers task 4.2. It leaves task 4.1 open.",
+    "Track scope: final-acceptance-c256efe.json records the exact f6ef239 range and the six excluded tagged site_prose commits. New commit 0b51dde has the canonical picker_counts_20261212 ID and touches the three listed plan and evidence paths only.",
+    "FA-2 withdrawn: phase-acceptance-p3-3d8b1cc.json passes and the orchestrator reports its role gate passed. FA-3 withdrawn: every later path after 3d8b1cc is an allowed plan or evidence file.",
+    "FA-4 withdrawn: the plan now lists three phases only. Each has one covered passing result at 3d8b1cc. The earlier Phase 1 and Phase 2 passes at 6ff6f78 are historical and not covered at this HEAD.",
+    "FA-5 partially resolved: plan.md:252–254 marks 4.2 [b] and names deferred:closeout. Task 4.1 still has [ ] at line 247. The status checker reports 1 of 4 remaining under Phase 3. No delivery defect remains open.",
+    "All prior result baselines precede or equal their audited heads. Every recorded audit head precedes or equals 0b51dde. The track base f6ef239 also precedes 3d8b1cc and 0b51dde. Every git merge-base --is-ancestor check exited 0.",
+    "The 11 completed task lines each carry a reachable SHA. The plan, strategy, memory and debt checks in final-acceptance-c256efe.json remain applicable except for the revised closeout section.",
+    "FR-1 through FR-4 and AC-1 through AC-4 retain the evidence in final-acceptance-c256efe.json. The Python changes, their callers, assertion files, and public outputs remain unchanged.",
+    "A new Python recount verifies 359 known of 382 tasks, 17 of 19 public groups with known tasks, 48 outcome rows, 3951 decisions, and evidence revision 17 at bench_commit 30a70cb. The prior audit verified all 26 ingest groups and the source hash.",
+    "The c256efe result pair records PROJECT_LINT exit 0, PROJECT_CHECKS exit 0 with 1 file, 167 tests and 171 checks, and PROJECT_TESTS exit 0 with 2 files and 18 tests. These commands ran through heavy-run on unchanged inputs.",
+    "Both final-accept-gate-*-eb30f76.log files label 72 passed (72) files and 1631 passed (1631) tests, with no failing titles. The final-acceptance-eb30f76.log records exit 0 for both. The full gates did not rerun.",
+    "A5: no general all-pass or PASS=N, FAIL=0 claim in the revised plan. The historical task 2.4 logs each label 71 files and 1617 tests. A6: the picker registry row stays in progress and makes no unsupported adversarial claim. A9: git ls-files 'tests/*.sh' is empty.",
+    "No measure/doctor.sh exists in this tree. Git reports no whitespace errors in the reviewed paths. No role gate, commit, daily job, timer operation, or push occurred."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git branch --show-current; git status --short",
+    "git diff --name-only c256efe HEAD; git diff --name-only 3d8b1cc HEAD; git diff --name-only 24092ac HEAD; git diff --name-only 0b51dde HEAD",
+    "git diff eb30f76 HEAD -- harness docs; git diff --name-only c256efe HEAD -- harness docs measure/tracks/picker_counts_20261212/test-strategy.md measure/tech-debt.md; git diff c256efe HEAD -- measure/tracks/picker_counts_20261212/plan.md",
+    "git log -3 --format='%h %p %s%n%b'; git diff --check f6ef239 HEAD -- harness docs measure/tracks/picker_counts_20261212",
+    "python3 -I scan of the plan, prior results, and public JSON; git merge-base --is-ancestor <baseline> <audited head> and <audited head> HEAD",
+    "python3 -I parse of the eb30f76 and 11633db Vitest log labels and failing titles; read final-acceptance-c256efe.log for the three project gate exits",
+    "rg -ni 'PASS=[0-9]+.*FAIL=0|all checks pass|all gates pass|everything passes' measure/tracks/picker_counts_20261212/plan.md; rg -ni 'picker_counts|completely fixed|fully solved|all (checks |tests )?pass' measure/tracks.md; git ls-files 'tests/*.sh'",
+    "python3 -I /home/daniebo/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py status --repo .",
+    "python3 -I /home/daniebo/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py audit-result --role final-acceptance --file measure/runs/picker_counts_20261212/final-acceptance-0b51dde.json"
+  ],
+  "changed_files": [
+    "measure/runs/picker_counts_20261212/final-acceptance-0b51dde.json",
+    "measure/runs/picker_counts_20261212/final-acceptance-0b51dde.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "escalate_human",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis": "correctness", "score": 4, "evidence": "The public recount confirms revision 17, while ADV-PC-9 records an ordering constraint outside the published rows."},
+    {"axis": "test_meaning", "score": 5, "evidence": "red-6895f29.log records both expected first failures, and adversarial-a00fdc9.log records seven mutation failures."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "The commit 0b51dde changes only the plan and the previous result pair."},
+    {"axis": "evidence_quality", "score": 4, "evidence": "The tests, ancestry checks, and path lists prove the product and phase coverage, but plan.md:247 still records an open task."}
+  ],
+  "reviewer_ratings": [
+    {"reviewer_role": "review-a", "reviewer_route": "volcengine-agent-plan/glm-5.4#high", "agreed": true, "score": 5, "evidence": "The empty product diff and the recount support review-a-24092ac.json."},
+    {"reviewer_role": "adversarial", "reviewer_route": "volcengine-agent-plan/glm-5.4#high", "agreed": true, "score": 4, "evidence": "The stored PROJECT_TESTS run confirms all 14 cases in adversarial-24092ac.json."}
+  ]
+}

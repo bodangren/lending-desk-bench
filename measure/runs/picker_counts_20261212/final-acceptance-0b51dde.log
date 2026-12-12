@@ -1,0 +1,24 @@
+Run ID: 10458
+Route: openai/gpt-6.2-sol#high
+HEAD: 0b51dde9e14ee193e767675448ac8aee5f98dd34 on main.
+FA-2, FA-3, and FA-4 are closed. The plan has three phases, each with one covered pass at 3d8b1cc.
+The diff since c256efe lists the plan and the previous final-acceptance pair only. No path under harness or docs changed since eb30f76.
+The c256efe project gates passed: lint exit 0, checks exit 0 with 167 tests, tests exit 0 with 18 tests. Both eb30f76 full suites exit 0 with 72 files and 1631 tests each.
+The recount confirms 359 known of 382, 48 outcome rows, 3951 decisions, and revision 17.
+FA-5 is narrowed to task 4.1, the only open non-deferred task. Task 4.2 is deferred to closeout.
+The audit-result checker validated the JSON and exited 0. No role gate ran.
+
+MEASURE_AGENT_RESULT
+run_id: 10458
+role: final-acceptance
+status: blocked
+track: picker_counts_20261212
+phase: track review
+commits: none
+tests_run: reused PROJECT_LINT exit 0; PROJECT_CHECKS exit 0 (167 tests, 171 checks); PROJECT_TESTS exit 0 (18 tests); both stored full gates exit 0 (72 files and 1631 tests each)
+files: measure/runs/picker_counts_20261212/final-acceptance-0b51dde.json and final-acceptance-0b51dde.log
+plan_updates: none
+known_failures: FA-5 task 4.1 remains open and non-deferred; no product defect
+handoff: Keep the final-acceptance step in the workflow. Remove its self-referential open task from the gated plan task list without marking it complete before it passes.
+END_MEASURE_AGENT_RESULT
+RESULT: FAIL
