@@ -123,6 +123,9 @@ The case spawns `python3` on the exporter with a fixture outcomes database.
 | Review C (API, route, UX) | No | The track changes no UI, no API, and no route. |
 | Adversarial | Yes | The filter has boundary cases: the prefix in lower case, empty notes, NULL notes, and mixed case `Inferred:` that must not match. |
 | UX browser review | No | The track publishes no page and changes no page. |
+| Phase acceptance | Yes | Task 3.3 accepts Phase 1 and Phase 2; task 3.6 accepts Phase 3. Each acceptance runs the gate values of section 7. |
+| Final acceptance | Yes | Task 4.1 reads the passing phase-acceptance results of Phases 1, 2 and 3 and runs the gate values of section 7 at the final HEAD. |
+| Closeout | Yes | Task 4.2 archives the track and updates the registry. |
 
 ## 6. The adversarial cases
 
@@ -145,3 +148,12 @@ PROJECT_TESTS = TMPDIR=/tmp/pg-green heavy-run of 'cd harness && BENCH_META=1 np
 ```
 
 The orchestrator passes them to the final-acceptance role gate.
+
+Gate headings. The final acceptance runs with the phase heading
+`Phase 4: Final acceptance and closeout`. The three phase acceptances run
+with the headings `Phase 1: Red` and `Phase 2: Green` (the two results of
+task 3.3) and `Phase 3: Review and acceptance` (the result of task 3.6).
+The orchestrator marks plan task 4.1 `[x]` before the final-acceptance gate
+runs and task 4.2 stays open; the gate refusal
+`track still has 1 non-deferred incomplete tasks` is the expected closeout
+state, as in `go_catalog` tasks 6.3 and 6.2.

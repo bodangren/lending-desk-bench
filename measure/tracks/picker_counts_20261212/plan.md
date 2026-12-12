@@ -173,9 +173,14 @@ archived track `real_work_rows_20261211` and the daily job use this command.
 
 ## Phase 3: Review and acceptance
 
-Phase 3 holds no delivery: Review A, the acceptances, the final acceptance
-and the closeout; the Phase 3 gates are the final acceptance and the
-closeout, as in go_catalog Phase 6.
+Phase 3 holds no delivery: Review A, the two phase acceptances and the
+Phase 3 acceptance (task 3.6). The final acceptance and the closeout are
+Phase 4 tasks, moved by the orchestrator ruling of 2026-12-12 (final
+acceptance answer 2), as in go_catalog Phase 6 and site_prose Phase 3e.
+
+Orchestrator ruling 2026-12-12: record-commit coverage: after the Phase 1,
+2 and 3 acceptances at the amended HEAD, only plan files and measure/runs
+artifacts are committed; the final acceptance reads them.
 
 - [x] 3.1 `7ba5113` Review A. Check FR-1 to FR-4, the case-sensitive filter, the
   notes column, and the rebuilt counts. Owner role: review-a.
@@ -213,7 +218,22 @@ closeout, as in go_catalog Phase 6.
   `8200582` and `f2270ed`; the interleaved site_prose commit `80f9193`
   caused the blocks, and the tracks were serialized after.
 
-- [ ] 3.4 Final acceptance. Owner role: final-acceptance.
+- [ ] 3.6 Phase acceptance for Phase 3. Check the closed Phase 3 (Review A,
+  the two phase acceptances) against the spec and the plan. Run the gate
+  values of test-strategy.md section 7 once. The role writes
+  `measure/runs/picker_counts_20261212/phase-acceptance-p3-<short head>.json`.
+  The role gate runs with `--phase "Phase 3: Review and acceptance"`. Owner
+  role: phase-acceptance.
 
-- [ ] 3.5 Closeout. Archive the track and update the registry. Owner role:
-  closeout.
+## Phase 4: Final acceptance and closeout
+
+Phase 4 holds no delivery; its gates are the final acceptance and the
+closeout, as go_catalog Phase 6 and site_prose Phase 3e.
+
+- [ ] 4.1 Final acceptance (was 3.4). It reads the passing phase-acceptance
+  results of Phase 1, Phase 2 and Phase 3. The orchestrator marks this task
+  `[x]` before the final-acceptance gate runs and task 4.2 stays open. Owner
+  role: final-acceptance.
+
+- [ ] 4.2 Closeout (was 3.5). Archive the track and update the registry.
+  Owner role: closeout.

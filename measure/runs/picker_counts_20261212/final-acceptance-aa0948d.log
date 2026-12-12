@@ -1,0 +1,27 @@
+Run ID: 10458
+Route: openai/gpt-6.2-sol#high
+HEAD: aa0948de27ffd3c1648ff913fd97f25f54524a2a on main.
+PROJECT_LINT: exit 0. Bash and Python syntax checks pass.
+PROJECT_CHECKS: exit 0. Test Files 1 passed (1); Tests 167 passed (167); checks PASS=171, FAIL=0.
+PROJECT_TESTS: exit 0. Test Files 2 passed (2); Tests 18 passed (18).
+Stored full gates at eb30f76: both exit 0; Test Files 72 passed (72); Tests 1631 passed (1631) each. No product or test delta.
+Counts: 359 known of 382 public tasks; 26 of 26 ingest groups have known tasks; 48 outcome rows and 3951 decisions at revision 17.
+FA-1 withdrawn. FA-2 remains: Phase 3 has no passing phase acceptance.
+FA-3 blocks: test-strategy.md and measure/tech-debt.md changed after 6ff6f78 and neither path qualifies for the plan and evidence exception.
+The final and closeout tasks remain open. The shared acceptance model family is a recorded deviation.
+The audit-result checker printed PASS and exited 0. This validates the JSON, not the track.
+
+MEASURE_AGENT_RESULT
+run_id: 10458
+role: final-acceptance
+status: blocked
+track: picker_counts_20261212
+phase: track review
+commits: none
+tests_run: PROJECT_LINT exit 0; PROJECT_CHECKS exit 0 (1 file, 167 tests, 171 checks); PROJECT_TESTS exit 0 (2 files, 18 tests); stored logic and change gates exit 0 (72 files, 1631 tests each)
+files: measure/runs/picker_counts_20261212/final-acceptance-aa0948d.json and final-acceptance-aa0948d.log
+plan_updates: none
+known_failures: FA-2 missing Phase 3 acceptance; FA-3 uncovered later strategy and debt changes
+handoff: Do not route to closeout. Obtain one passing acceptance for each phase on the updated tree, then rerun final acceptance.
+END_MEASURE_AGENT_RESULT
+RESULT: FAIL
