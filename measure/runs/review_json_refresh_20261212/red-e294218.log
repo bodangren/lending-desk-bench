@@ -1,0 +1,81 @@
+# Red log, round 2 — review_json_refresh_20261212 (task 1.3)
+
+run_id: 10544; route: claude-agent/sonnet#high.
+phase_base_sha: e2942189e985b3351b4859e695c059429bb9a2d9
+role_base_sha: e2942189e985b3351b4859e695c059429bb9a2d9
+Scope: the daily-path cases of test-strategy.md section 8 (spec FR-4, AC-6, amendment A1).
+No production file changed. `harness/cron-daily.sh` and `harness/export-evidence.py` have no diff.
+
+## 1. Base-commit results (before any edit)
+
+Both files ran at e294218 through heavy-run, one file at a time, `BENCH_META=1`, `--maxWorkers=1`, `TMPDIR=/tmp/pg-green`.
+
+| File | Exit | Result | Log |
+|---|---|---|---|
+| tests/meta/evidence-file.test.ts | 0 | 167 passed (167) | measure/runs/review_json_refresh_20261212/base-evidence-file-e294218.log |
+| tests/meta/standing-routine.test.ts | 0 | 111 passed (111) | measure/runs/review_json_refresh_20261212/base-standing-routine-e294218.log |
+
+Neither file fails at base. No stale failure. No exclusion needed for section 7.
+This is the PROJECT_CHECKS baseline of the two files. No exit code 75 occurred.
+
+## 2. Test changes
+
+evidence-file.test.ts (constant of seven paths unchanged, as section 8.2 states):
+- RJ-D1 added. Guard: passes at HEAD.
+- RJ-D2 added. Guard: passes at HEAD.
+
+standing-routine.test.ts:
+- The constant JOB_OUTPUT_PATHS holds eight paths: the six ingest outputs, `docs/assets/data/review.json`, and `docs/assets/data/evidence.json`.
+- Helpers: `ingestRewriteStub` takes an optional list of extra rewritten paths. `runIngestJob` takes `rewriteReview`.
+- The number and the wording changed from seven to eight in R-DT-5, R-DT-5b, R-DT-6, ADV-DT-11 (four rows), and ADV-DT-26.
+- RJ-D3, RJ-D4, and RJ-D5 added.
+
+Ambiguity in section 8.1 for RJ-D5: the table says "passes at HEAD", and the same cell says the case adds that review.json is in the list.
+Both cannot hold at HEAD. RJ-D5 follows section 8.3 (guard, passes at HEAD): exit 2, the dirty-tree reason, and the unrelated path outside the list.
+The count of eight paths is proved by R-DT-5b and R-DT-5, which fail at HEAD.
+
+## 3. Red run at HEAD (after the test edits, cron-daily.sh unchanged)
+
+Command form, one file at a time:
+`TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && BENCH_META=1 npx vitest run <file> --maxWorkers=1"`
+
+### 3.1 tests/meta/evidence-file.test.ts: exit 0, 169 passed (169)
+
+Guards that pass at HEAD: RJ-D1, RJ-D2. The exporter is unchanged, so they pass.
+Log: measure/runs/review_json_refresh_20261212/red2-evidence-file-e294218.log
+
+### 3.2 tests/meta/standing-routine.test.ts: exit 1, 10 failed | 104 passed (114)
+
+Failing cases (the right reason is in brackets):
+1. FR-26 job-output rows > R-DT-5 a picked day with ingest outputs exports through the job-output list [the job passes seven paths, not eight]
+2. FR-26 job-output rows > R-DT-5b an unrelated tracked change fails the job with the list passed [seven paths, not eight]
+3. FR-26 job-output rows > RJ-D3 the job-output case list and PUBLISH_ALLOW name docs/assets/data/review.json [the case list of cron-daily.sh lacks review.json]
+4. FR-26 job-output rows > RJ-D4 a picked day whose ingest rewrites a committed review.json exports and never exits 2 [the list lacks review.json, so the job exits 2 on the dirty tree]
+5. FR-26 job-output rows > R-DT-6 the job-output list equals the six ingest outputs plus review.json and evidence.json and no other path [seven paths, not eight]
+6. Phase 2e adversarial job rows > ADV-DT-11 the job passes the eight paths and no other value: normal picked day [expected 7 to be 8]
+7. Phase 2e adversarial job rows > ADV-DT-11 the job passes the eight paths and no other value: FR-25 skip day [expected 7 to be 8]
+8. Phase 2e adversarial job rows > ADV-DT-11 the job passes the eight paths and no other value: list mode picked day [expected 7 to be 8]
+9. Phase 2e adversarial job rows > ADV-DT-11 the job passes the eight paths and no other value: list mode skip day [expected 7 to be 8]
+10. Phase 2e adversarial job rows > ADV-DT-26 every export call of a three-day run passes exactly eight paths [expected 7 to be 8]
+
+Guard that passes at HEAD: RJ-D5.
+All other 103 cases of the file pass at HEAD, as at base.
+Log: measure/runs/review_json_refresh_20261212/red2-standing-routine-e294218.log
+
+## 4. Role gate
+
+The gate takes one command. The file standing-routine.test.ts holds all ten failing cases, so RED_TEST_COMMAND runs that file.
+The gate output is in the section "Role gate output" below.
+
+MEASURE_AGENT_RESULT
+role: measure-mid-red
+track: review_json_refresh_20261212
+phase: Phase 1: Red
+baseline_sha: e2942189e985b3351b4859e695c059429bb9a2d9
+resulting_head: pending
+commits: pending
+tests: harness/tests/meta/standing-routine.test.ts (10 expected failures: R-DT-5, R-DT-5b, R-DT-6, RJ-D3, RJ-D4, ADV-DT-11 x4, ADV-DT-26; RJ-D5 guard passes); harness/tests/meta/evidence-file.test.ts (RJ-D1, RJ-D2 guards pass; 169 passed)
+files: harness/tests/meta/standing-routine.test.ts, harness/tests/meta/evidence-file.test.ts, measure/tracks/review_json_refresh_20261212/plan.md, measure/runs/review_json_refresh_20261212/red-e294218.log
+status: pending
+handoff: pending
+END_MEASURE_AGENT_RESULT

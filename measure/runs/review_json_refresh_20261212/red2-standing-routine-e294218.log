@@ -1,0 +1,891 @@
+
+ RUN  v5.1.2 /home/daniebo/Desktop/lending-desk-bench/harness
+
+stdout | tests/meta/standing-routine.test.ts > SR-1 to SR-9 routine text > SR-1 five numbered steps in order
+=== SR-1 five numbered steps in order ===
+
+stdout | tests/meta/standing-routine.test.ts > SR-1 to SR-9 routine text > SR-1-step1 step 1 evidence by role type
+=== SR-1-step1 step 1 evidence by role type ===
+
+stdout | tests/meta/standing-routine.test.ts > SR-1 to SR-9 routine text > SR-1-step2 step 2 catalog watch
+=== SR-1-step2 step 2 catalog watch ===
+
+stdout | tests/meta/standing-routine.test.ts > SR-1 to SR-9 routine text > SR-1-step3 step 3 real-work read
+=== SR-1-step3 step 3 real-work read ===
+
+stdout | tests/meta/standing-routine.test.ts > SR-1 to SR-9 routine text > SR-1-step4 step 4 one publication
+=== SR-1-step4 step 4 one publication ===
+
+stdout | tests/meta/standing-routine.test.ts > SR-1 to SR-9 routine text > SR-1-step5 step 5 daily budget
+=== SR-1-step5 step 5 daily budget ===
+
+stdout | tests/meta/standing-routine.test.ts > SR-1 to SR-9 routine text > SR-2 card sentence exact
+=== SR-2 card sentence exact ===
+
+stdout | tests/meta/standing-routine.test.ts > SR-1 to SR-9 routine text > SR-3 dated Go freeze
+=== SR-3 dated Go freeze ===
+
+stdout | tests/meta/standing-routine.test.ts > SR-1 to SR-9 routine text > SR-4 budget 80 percent stop
+=== SR-4 budget 80 percent stop ===
+
+stdout | tests/meta/standing-routine.test.ts > SR-1 to SR-9 routine text > SR-5 retired steps exactly two
+=== SR-5 retired steps exactly two ===
+
+stdout | tests/meta/standing-routine.test.ts > SR-1 to SR-9 routine text > SR-9 no non-Go batch path
+=== SR-9 no non-Go batch path ===
+
+stdout | tests/meta/standing-routine.test.ts > follower cases SR-6 to SR-8 and SR-F > SR-6 cron-daily header invoker
+=== SR-6 cron-daily header invoker ===
+
+stdout | tests/meta/standing-routine.test.ts > follower cases SR-6 to SR-8 and SR-F > SR-F-watch daily job runs the watch step
+=== SR-F-watch daily job runs the watch step ===
+
+stdout | tests/meta/standing-routine.test.ts > follower cases SR-6 to SR-8 and SR-F > SR-F-export daily job runs the evidence export
+=== SR-F-export daily job runs the evidence export ===
+
+stdout | tests/meta/standing-routine.test.ts > follower cases SR-6 to SR-8 and SR-F > SR-F-order watch before export in the daily job
+=== SR-F-order watch before export in the daily job ===
+
+stdout | tests/meta/standing-routine.test.ts > follower cases SR-6 to SR-8 and SR-F > SR-F-allow publish allow list holds evidence.json exactly
+=== SR-F-allow publish allow list holds evidence.json exactly ===
+
+stdout | tests/meta/standing-routine.test.ts > follower cases SR-6 to SR-8 and SR-F > SR-7 README Daily model schedule invoker
+=== SR-7 README Daily model schedule invoker ===
+
+stdout | tests/meta/standing-routine.test.ts > follower cases SR-6 to SR-8 and SR-F > SR-8 README Public results site method section
+=== SR-8 README Public results site method section ===
+
+stdout | tests/meta/standing-routine.test.ts > SR-W job-copy behavior > SR-G1 guard: a docs change publishes with no evidence write
+=== SR-G1 guard: a docs change publishes with no evidence write ===
+
+stdout | tests/meta/standing-routine.test.ts > SR-W job-copy behavior > SR-W1 watch then export once before the publish commit
+=== SR-W1 watch then export once before the publish commit ===
+
+stdout | tests/meta/standing-routine.test.ts > SR-W job-copy behavior > SR-W2 scoreless day still publishes the evidence change
+=== SR-W2 scoreless day still publishes the evidence change ===
+
+stdout | tests/meta/standing-routine.test.ts > SR-W job-copy behavior > SR-W3 exporter exit 3 publishes nothing and records the reason
+=== SR-W3 exporter exit 3 publishes nothing and records the reason ===
+
+stdout | tests/meta/standing-routine.test.ts > SR-W job-copy behavior > SR-W4 exporter exit 2 fails the job and commits nothing
+=== SR-W4 exporter exit 2 fails the job and commits nothing ===
+
+stdout | tests/meta/standing-routine.test.ts > SR-W job-copy behavior > SR-W5 leak in the evidence candidate refuses the push
+=== SR-W5 leak in the evidence candidate refuses the push ===
+
+stdout | tests/meta/standing-routine.test.ts > SR-W6 exact publish allow match > SR-W6 evidence.json accepted
+=== SR-W6 evidence.json accepted ===
+
+stdout | tests/meta/standing-routine.test.ts > SR-W6 exact publish allow match > SR-W6 evidence.jsonx refused
+=== SR-W6 evidence.jsonx refused ===
+
+stdout | tests/meta/standing-routine.test.ts > SR-W6 exact publish allow match > SR-W6 evidence.json.bak refused
+=== SR-W6 evidence.json.bak refused ===
+
+stdout | tests/meta/standing-routine.test.ts > SR-W6 exact publish allow match > SR-W6 other.json refused
+=== SR-W6 other.json refused ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-24 U1 Go freeze guard table > R-U1-1 date=2026-12-07 mode=live picked=yes
+=== R-U1-1 date=2026-12-07 mode=live picked=yes ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-24 U1 Go freeze guard table > R-U1-2 date=2026-12-07 mode=live picked=no
+=== R-U1-2 date=2026-12-07 mode=live picked=no ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-24 U1 Go freeze guard table > R-U1-3 date=2026-12-07 mode=list picked=yes
+=== R-U1-3 date=2026-12-07 mode=list picked=yes ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-24 U1 Go freeze guard table > R-U1-4 date=2026-12-07 mode=list picked=no
+=== R-U1-4 date=2026-12-07 mode=list picked=no ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-24 U1 Go freeze guard table > R-U1-5 date=2026-12-07 mode=dry picked=yes
+=== R-U1-5 date=2026-12-07 mode=dry picked=yes ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-24 U1 Go freeze guard table > R-U1-6 date=2026-12-07 mode=dry picked=no
+=== R-U1-6 date=2026-12-07 mode=dry picked=no ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-24 U1 Go freeze guard table > R-U1-7 date=2026-12-17 mode=live picked=yes
+=== R-U1-7 date=2026-12-17 mode=live picked=yes ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-24 U1 Go freeze guard table > R-U1-8 date=2026-12-17 mode=live picked=no
+=== R-U1-8 date=2026-12-17 mode=live picked=no ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-24 U1 Go freeze guard table > R-U1-9 date=2026-12-17 mode=list picked=yes
+=== R-U1-9 date=2026-12-17 mode=list picked=yes ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-24 U1 Go freeze guard table > R-U1-10 date=2026-12-17 mode=list picked=no
+=== R-U1-10 date=2026-12-17 mode=list picked=no ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-24 U1 Go freeze guard table > R-U1-11 date=2026-12-17 mode=dry picked=yes
+=== R-U1-11 date=2026-12-17 mode=dry picked=yes ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-24 U1 Go freeze guard table > R-U1-12 date=2026-12-17 mode=dry picked=no
+=== R-U1-12 date=2026-12-17 mode=dry picked=no ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-24 U1 Go freeze guard table > R-U1-13 date=2026-12-18 mode=live picked=yes
+=== R-U1-13 date=2026-12-18 mode=live picked=yes ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-24 U1 Go freeze guard table > R-U1-14 date=2026-12-18 mode=live picked=no
+=== R-U1-14 date=2026-12-18 mode=live picked=no ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-24 U1 Go freeze guard table > R-U1-15 date=2026-12-18 mode=list picked=yes
+=== R-U1-15 date=2026-12-18 mode=list picked=yes ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-24 U1 Go freeze guard table > R-U1-16 date=2026-12-18 mode=list picked=no
+=== R-U1-16 date=2026-12-18 mode=list picked=no ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-24 U1 Go freeze guard table > R-U1-17 date=2026-12-18 mode=dry picked=yes
+=== R-U1-17 date=2026-12-18 mode=dry picked=yes ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-24 U1 Go freeze guard table > R-U1-18 date=2026-12-18 mode=dry picked=no
+=== R-U1-18 date=2026-12-18 mode=dry picked=no ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-24 U1 Go freeze guard table > R-U1-19 date=2026-12-19 mode=live picked=yes
+=== R-U1-19 date=2026-12-19 mode=live picked=yes ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-24 U1 Go freeze guard table > R-U1-20 date=2026-12-19 mode=live picked=no
+=== R-U1-20 date=2026-12-19 mode=live picked=no ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-24 U1 Go freeze guard table > R-U1-21 date=2026-12-19 mode=list picked=yes
+=== R-U1-21 date=2026-12-19 mode=list picked=yes ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-24 U1 Go freeze guard table > R-U1-22 date=2026-12-19 mode=list picked=no
+=== R-U1-22 date=2026-12-19 mode=list picked=no ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-24 U1 Go freeze guard table > R-U1-23 date=2026-12-19 mode=dry picked=yes
+=== R-U1-23 date=2026-12-19 mode=dry picked=yes ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-24 U1 Go freeze guard table > R-U1-24 date=2026-12-19 mode=dry picked=no
+=== R-U1-24 date=2026-12-19 mode=dry picked=no ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-24 U1 Go freeze guard table > R-U1-25 date=2027-01-01 mode=live picked=yes
+=== R-U1-25 date=2027-01-01 mode=live picked=yes ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-24 U1 Go freeze guard table > R-U1-26 date=2027-01-01 mode=live picked=no
+=== R-U1-26 date=2027-01-01 mode=live picked=no ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-24 U1 Go freeze guard table > R-U1-27 date=2027-01-01 mode=list picked=yes
+=== R-U1-27 date=2027-01-01 mode=list picked=yes ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-24 U1 Go freeze guard table > R-U1-28 date=2027-01-01 mode=list picked=no
+=== R-U1-28 date=2027-01-01 mode=list picked=no ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-24 U1 Go freeze guard table > R-U1-29 date=2027-01-01 mode=dry picked=yes
+=== R-U1-29 date=2027-01-01 mode=dry picked=yes ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-24 U1 Go freeze guard table > R-U1-30 date=2027-01-01 mode=dry picked=no
+=== R-U1-30 date=2027-01-01 mode=dry picked=no ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-24 U1 Go freeze guard table > R-U1-31 freeze date constant named once beside an FR-10 comment
+=== R-U1-31 freeze date constant ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-25 skip-day refresh table > R-SK-1 list-mode pinned skip writes its day record
+=== R-SK-1 list-mode pinned skip writes its day record ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-25 skip-day refresh table > R-SK-2 pinned skip runs watch then export once
+=== R-SK-2 pinned skip runs watch then export once ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-25 skip-day refresh table > R-SK-3 export exit 3 records reason and does not publish
+=== R-SK-3 export exit 3 records reason and does not publish ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-25 skip-day refresh table > R-SK-4 writing exporter publishes and exits zero
+=== R-SK-4 writing exporter publishes and exits zero ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-25 skip-day refresh table > R-SK-5 non-list pinned skip refreshes
+=== R-SK-5 non-list pinned skip refreshes ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-25 skip-day refresh table > R-SK-6 dry pinned skip keeps all refresh steps off
+=== R-SK-6 dry pinned skip keeps all refresh steps off ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-25 skip-day refresh table > R-SK-7 publish-off pinned skip keeps refresh steps off
+=== R-SK-7 publish-off pinned skip keeps refresh steps off ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-25 skip-day refresh table > R-SK-8 lock stop keeps refresh steps off
+=== R-SK-8 lock stop keeps refresh steps off ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-25 skip-day refresh table > R-SK-9 last-start stop keeps refresh steps off
+=== R-SK-9 last-start stop keeps refresh steps off ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-25 skip-day refresh table > R-SK-10 supersedes exactly the ten unpicked live and list U1 rows
+=== R-SK-10 superseded U1 rows refresh ===
+
+stdout | tests/meta/standing-routine.test.ts > Phase 2d adversarial: the old skip stays dead > ADV-SK-1 frozen skip day with a stop-level Go window still refreshes
+=== ADV-SK-1 frozen skip day with a stop-level Go window still refreshes ===
+
+stdout | tests/meta/standing-routine.test.ts > Phase 2d adversarial: the old skip stays dead > ADV-SK-2 an ingest hook on disk stays unrun on a skip day
+=== ADV-SK-2 an ingest hook on disk stays unrun on a skip day ===
+
+stdout | tests/meta/standing-routine.test.ts > Phase 2d adversarial: the old skip stays dead > ADV-SK-2b the same ingest hook runs on a picked day
+=== ADV-SK-2b the same ingest hook runs on a picked day ===
+
+stdout | tests/meta/standing-routine.test.ts > Phase 2d adversarial: the old skip stays dead > ADV-SK-3 the low-memory stop still refreshes nothing
+=== ADV-SK-3 the low-memory stop still refreshes nothing ===
+
+stdout | tests/meta/standing-routine.test.ts > Phase 2d adversarial: the old skip stays dead > ADV-SK-4 an off-list pick still stops before the refresh
+=== ADV-SK-4 an off-list pick still stops before the refresh ===
+
+stdout | tests/meta/standing-routine.test.ts > Phase 2d adversarial: the old skip stays dead > ADV-SK-5 the model cap still ends a list day after one model
+=== ADV-SK-5 the model cap still ends a list day after one model ===
+
+stdout | tests/meta/standing-routine.test.ts > Phase 2d adversarial: the old skip stays dead > ADV-SK-6 the caught-up stop keeps the model-cycle day record
+=== ADV-SK-6 the caught-up stop keeps the model-cycle day record ===
+
+stdout | tests/meta/standing-routine.test.ts > Phase 2d adversarial: the old skip stays dead > ADV-SK-7 a skip day with no content change exits 3, no push
+=== ADV-SK-7 a skip day with no content change exits 3, no push ===
+
+stdout | tests/meta/standing-routine.test.ts > Phase 2d adversarial: the old skip stays dead > ADV-SK-8 a non-list skip day that pushes exits 0
+=== ADV-SK-8 a non-list skip day that pushes exits 0 ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-24 U3 monthly 80 percent stop table > R-U3-1 window=weekly used=79
+=== R-U3-1 window=weekly used=79 ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-24 U3 monthly 80 percent stop table > R-U3-2 window=weekly used=80
+=== R-U3-2 window=weekly used=80 ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-24 U3 monthly 80 percent stop table > R-U3-3 window=weekly used=80.5
+=== R-U3-3 window=weekly used=80.5 ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-24 U3 monthly 80 percent stop table > R-U3-4 window=weekly used=99
+=== R-U3-4 window=weekly used=99 ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-24 U3 monthly 80 percent stop table > R-U3-5 window=weekly used=100
+=== R-U3-5 window=weekly used=100 ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-24 U3 monthly 80 percent stop table > R-U3-6 window=monthly used=79
+=== R-U3-6 window=monthly used=79 ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-24 U3 monthly 80 percent stop table > R-U3-7 window=monthly used=80
+=== R-U3-7 window=monthly used=80 ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-24 U3 monthly 80 percent stop table > R-U3-8 window=monthly used=80.5
+=== R-U3-8 window=monthly used=80.5 ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-24 U3 monthly 80 percent stop table > R-U3-9 window=monthly used=99
+=== R-U3-9 window=monthly used=99 ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-24 U3 monthly 80 percent stop table > R-U3-10 window=monthly used=100
+=== R-U3-10 window=monthly used=100 ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-24 U4 README and routine text claims > R-U4-1 nightly timer calendar
+=== R-U4-1 nightly timer calendar ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-24 U4 README and routine text claims > R-U4-2 freeze attributed to the job guard
+=== R-U4-2 freeze attributed to the job guard ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-24 U4 README and routine text claims > R-U4-3 go price-copy paragraph restored unchanged
+=== R-U4-3 go price-copy paragraph restored unchanged ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-24 U4 README and routine text claims > R-U4-4 eighty percent stop on either window in README
+=== R-U4-4 eighty percent stop on either window in README ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-24 U4 README and routine text claims > R-U4-5 eighty percent stop on either window in routine
+=== R-U4-5 eighty percent stop on either window in routine ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-24 U4 README and routine text claims > R-U4-6 no old timer calendar in README
+=== R-U4-6 no old timer calendar in README ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-26 job-output rows > R-DT-5 a picked day with ingest outputs exports through the job-output list
+=== R-DT-5 a picked day with ingest outputs exports through the job-output list ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-26 job-output rows > R-DT-5b an unrelated tracked change fails the job with the list passed
+=== R-DT-5b an unrelated tracked change fails the job with the list passed ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-26 job-output rows > RJ-D3 the job-output case list and PUBLISH_ALLOW name docs/assets/data/review.json
+=== RJ-D3 job-output case list names review.json ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-26 job-output rows > RJ-D4 a picked day whose ingest rewrites a committed review.json exports and never exits 2
+=== RJ-D4 a picked day whose ingest rewrites a committed review.json exports and never exits 2 ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-26 job-output rows > RJ-D5 a changed review.json plus an unrelated tracked change still fails with exit 2
+=== RJ-D5 a changed review.json plus an unrelated tracked change still fails with exit 2 ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-26 job-output rows > R-DT-6 the job-output list equals the six ingest outputs plus review.json and evidence.json and no other path
+=== R-DT-6 job-output list contents ===
+
+stdout | tests/meta/standing-routine.test.ts > Phase 2e adversarial job rows > ADV-DT-11 the job passes the eight paths and no other value: normal picked day
+=== ADV-DT-11 the job passes the eight paths and no other value: normal picked day ===
+
+stdout | tests/meta/standing-routine.test.ts > Phase 2e adversarial job rows > ADV-DT-11 the job passes the eight paths and no other value: FR-25 skip day
+=== ADV-DT-11 the job passes the eight paths and no other value: FR-25 skip day ===
+
+stdout | tests/meta/standing-routine.test.ts > Phase 2e adversarial job rows > ADV-DT-11 the job passes the eight paths and no other value: list mode picked day
+=== ADV-DT-11 the job passes the eight paths and no other value: list mode picked day ===
+
+stdout | tests/meta/standing-routine.test.ts > Phase 2e adversarial job rows > ADV-DT-11 the job passes the eight paths and no other value: list mode skip day
+=== ADV-DT-11 the job passes the eight paths and no other value: list mode skip day ===
+
+stdout | tests/meta/standing-routine.test.ts > Phase 2e adversarial job rows > ADV-DT-12 a publish-off run and a dry run pass no export call, so no extra path
+=== ADV-DT-12 a publish-off run and a dry run pass no export call, so no extra path ===
+
+stdout | tests/meta/standing-routine.test.ts > Phase 2e adversarial job rows > ADV-DT-13 two successive days export when local main equals origin/main
+=== ADV-DT-13 two successive days export when local main equals origin/main ===
+
+stdout | tests/meta/standing-routine.test.ts > Phase 2e adversarial job rows > ADV-DT-14 two successive days export when local main holds an unpublished commit
+=== ADV-DT-14 two successive days export when local main holds an unpublished commit ===
+
+stdout | tests/meta/standing-routine.test.ts > Phase 2e adversarial job rows > ADV-DT-15 with evidence.json restored after day 1, day 2 exports through the six listed paths
+=== ADV-DT-15 with evidence.json restored after day 1, day 2 exports through the six listed paths ===
+
+stdout | tests/meta/standing-routine.test.ts > Phase 2e adversarial job rows > ADV-DT-23 three successive days each export and each published revision rises by one
+=== ADV-DT-23 three successive days each export and each published revision rises by one ===
+
+stdout | tests/meta/standing-routine.test.ts > Phase 2e adversarial job rows > ADV-DT-24 a day with an unlisted tracked change exits 2 and writes no evidence file
+=== ADV-DT-24 a day with an unlisted tracked change exits 2 and writes no evidence file ===
+
+stdout | tests/meta/standing-routine.test.ts > Phase 2e adversarial job rows > ADV-DT-25 a skip day then a publish day export and publish a new revision
+=== ADV-DT-25 a skip day then a publish day export and publish a new revision ===
+
+stdout | tests/meta/standing-routine.test.ts > Phase 2e adversarial job rows > ADV-DT-26 every export call of a three-day run passes exactly eight paths
+=== ADV-DT-26 every export call of a three-day run passes exactly eight paths ===
+
+stdout | tests/meta/standing-routine.test.ts > Phase 2e adversarial job rows > ADV-DT-28 a day whose seventh path was deleted from the work tree still exports a valid document
+=== ADV-DT-28 a day whose seventh path was deleted from the work tree still exports a valid document ===
+
+stdout | tests/meta/standing-routine.test.ts > guards that pass at Red > SR-G2 standing fixtures parse and hold labeled values
+=== SR-G2 standing fixtures parse and hold labeled values ===
+
+stdout | tests/meta/standing-routine.test.ts
+PASS: SR-1 five numbered steps in order
+PASS: SR-1-step1 step 1 evidence by role type
+PASS: SR-1-step2 step 2 catalog watch
+PASS: SR-1-step3 step 3 real-work read
+PASS: SR-1-step4 step 4 one publication
+PASS: SR-1-step5 step 5 daily budget
+PASS: SR-2 card sentence exact
+PASS: SR-3 dated Go freeze
+PASS: SR-4 budget 80 percent stop
+PASS: SR-5 retired steps exactly two
+PASS: SR-9 no non-Go batch path
+PASS: SR-6 cron-daily header invoker
+PASS: SR-F-watch daily job runs the watch step
+PASS: SR-F-export daily job runs the evidence export
+PASS: SR-F-order watch before export in the daily job
+PASS: SR-F-allow publish allow list holds evidence.json exactly
+PASS: SR-7 README Daily model schedule invoker
+PASS: SR-8 README Public results site method section
+PASS: SR-G1 guard: a docs change publishes with no evidence write
+PASS: SR-W1 watch then export once before the publish commit
+PASS: SR-W2 scoreless day still publishes the evidence change
+PASS: SR-W3 exporter exit 3 publishes nothing and records the reason
+PASS: SR-W4 exporter exit 2 fails the job and commits nothing
+PASS: SR-W5 leak in the evidence candidate refuses the push
+PASS: SR-W6 evidence.json accepted
+PASS: SR-W6 evidence.jsonx refused
+PASS: SR-W6 evidence.json.bak refused
+PASS: SR-W6 other.json refused
+PASS: R-U1-1 date=2026-12-07 mode=live picked=yes
+PASS: R-U1-2 date=2026-12-07 mode=live picked=no
+PASS: R-U1-3 date=2026-12-07 mode=list picked=yes
+PASS: R-U1-4 date=2026-12-07 mode=list picked=no
+PASS: R-U1-5 date=2026-12-07 mode=dry picked=yes
+PASS: R-U1-6 date=2026-12-07 mode=dry picked=no
+PASS: R-U1-7 date=2026-12-17 mode=live picked=yes
+PASS: R-U1-8 date=2026-12-17 mode=live picked=no
+PASS: R-U1-9 date=2026-12-17 mode=list picked=yes
+PASS: R-U1-10 date=2026-12-17 mode=list picked=no
+PASS: R-U1-11 date=2026-12-17 mode=dry picked=yes
+PASS: R-U1-12 date=2026-12-17 mode=dry picked=no
+PASS: R-U1-13 date=2026-12-18 mode=live picked=yes
+PASS: R-U1-14 date=2026-12-18 mode=live picked=no
+PASS: R-U1-15 date=2026-12-18 mode=list picked=yes
+PASS: R-U1-16 date=2026-12-18 mode=list picked=no
+PASS: R-U1-17 date=2026-12-18 mode=dry picked=yes
+PASS: R-U1-18 date=2026-12-18 mode=dry picked=no
+PASS: R-U1-19 date=2026-12-19 mode=live picked=yes
+PASS: R-U1-20 date=2026-12-19 mode=live picked=no
+PASS: R-U1-21 date=2026-12-19 mode=list picked=yes
+PASS: R-U1-22 date=2026-12-19 mode=list picked=no
+PASS: R-U1-23 date=2026-12-19 mode=dry picked=yes
+PASS: R-U1-24 date=2026-12-19 mode=dry picked=no
+PASS: R-U1-25 date=2027-01-01 mode=live picked=yes
+PASS: R-U1-26 date=2027-01-01 mode=live picked=no
+PASS: R-U1-27 date=2027-01-01 mode=list picked=yes
+PASS: R-U1-28 date=2027-01-01 mode=list picked=no
+PASS: R-U1-29 date=2027-01-01 mode=dry picked=yes
+PASS: R-U1-30 date=2027-01-01 mode=dry picked=no
+PASS: R-U1-31 freeze date constant
+PASS: R-SK-1 list-mode pinned skip writes its day record
+PASS: R-SK-2 pinned skip runs watch then export once
+PASS: R-SK-3 export exit 3 records reason and does not publish
+PASS: R-SK-4 writing exporter publishes and exits zero
+PASS: R-SK-5 non-list pinned skip refreshes
+PASS: R-SK-6 dry pinned skip keeps all refresh steps off
+PASS: R-SK-7 publish-off pinned skip keeps refresh steps off
+PASS: R-SK-8 lock stop keeps refresh steps off
+PASS: R-SK-9 last-start stop keeps refresh steps off
+PASS: R-SK-10 superseded U1 rows refresh
+PASS: ADV-SK-1 frozen skip day with a stop-level Go window still refreshes
+PASS: ADV-SK-2 an ingest hook on disk stays unrun on a skip day
+PASS: ADV-SK-2b the same ingest hook runs on a picked day
+PASS: ADV-SK-3 the low-memory stop still refreshes nothing
+PASS: ADV-SK-4 an off-list pick still stops before the refresh
+PASS: ADV-SK-5 the model cap still ends a list day after one model
+PASS: ADV-SK-6 the caught-up stop keeps the model-cycle day record
+PASS: ADV-SK-7 a skip day with no content change exits 3, no push
+PASS: ADV-SK-8 a non-list skip day that pushes exits 0
+PASS: R-U3-1 window=weekly used=79
+PASS: R-U3-2 window=weekly used=80
+PASS: R-U3-3 window=weekly used=80.5
+PASS: R-U3-4 window=weekly used=99
+PASS: R-U3-5 window=weekly used=100
+PASS: R-U3-6 window=monthly used=79
+PASS: R-U3-7 window=monthly used=80
+PASS: R-U3-8 window=monthly used=80.5
+PASS: R-U3-9 window=monthly used=99
+PASS: R-U3-10 window=monthly used=100
+PASS: R-U4-1 nightly timer calendar
+PASS: R-U4-2 freeze attributed to the job guard
+PASS: R-U4-3 go price-copy paragraph restored unchanged
+PASS: R-U4-4 eighty percent stop on either window in README
+PASS: R-U4-5 eighty percent stop on either window in routine
+PASS: R-U4-6 no old timer calendar in README
+FAIL: R-DT-5 a picked day with ingest outputs exports through the job-output list: R-DT-5: the exporter must receive the eight --job-output paths; stdout=DAILY START 2026-12-12T13:51:08+07:00
+DAILY OPENCODE_HOME /tmp/pg-green/standing-routine-YfoUuf/repo/.tmp/opencode-host-daily-2405860
+DAILY CATCHUP local=2026-12-19 run_day=no board=0 due=19
+DAILY HEAVY /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh
+DAILY GO-GUARD weekly=10 monthly=10
+DAILY GO-GUARD weekly=10 monthly=10
+DAILY GO-GUARD weekly=10 monthly=10
+DAILY GO-GUARD weekly=10 monthly=10
+DAILY RUNNER exit=0
+DAILY RUNS 8
+DAILY INGEST FAIL /tmp/pg-green/standing-routine-YfoUuf/repo/harness/model-guide/ingest.sh: line 6: `done'
+DAILY WATCH events=0
+no content change: SR_STUB_NO_CHANGE
+DAILY EVIDENCE unchanged reason=no content change: SR_STUB_NO_CHANGE
+DAILY PUBLISH none
+DAILY END 2026-12-12T13:51:10+07:00
+OPENCODE_HOME CLEANUP stopped=0 path=/tmp/pg-green/standing-routine-YfoUuf/repo/.tmp/opencode-host-daily-2405860
+DAILY NOTIFY lending-desk-daily SKIP 2026-12-19 exit=3: evidence: no content change: SR_STUB_NO_CHANGE; publish=none rows=8
+ stderr=: expected 7 to be 8 // Object.is equality
+FAIL: R-DT-5b an unrelated tracked change fails the job with the list passed: R-DT-5b: the exporter must receive the eight paths; stdout=DAILY START 2026-12-12T13:51:11+07:00
+DAILY OPENCODE_HOME /tmp/pg-green/standing-routine-Hsfrwy/repo/.tmp/opencode-host-daily-2406276
+DAILY CATCHUP local=2026-12-19 run_day=no board=0 due=19
+DAILY HEAVY /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh
+DAILY GO-GUARD weekly=10 monthly=10
+DAILY GO-GUARD weekly=10 monthly=10
+DAILY GO-GUARD weekly=10 monthly=10
+DAILY GO-GUARD weekly=10 monthly=10
+DAILY RUNNER exit=0
+DAILY RUNS 8
+DAILY INGEST FAIL /tmp/pg-green/standing-routine-Hsfrwy/repo/harness/model-guide/ingest.sh: line 6: `done'
+DAILY WATCH events=0
+dirty tree: the repository has uncommitted changes
+OPENCODE_HOME CLEANUP stopped=0 path=/tmp/pg-green/standing-routine-Hsfrwy/repo/.tmp/opencode-host-daily-2406276
+DAILY NOTIFY lending-desk-daily FAIL 2026-12-19 exit=2: evidence: exporter exited 2 log=reports/cron-daily.log
+ stderr=DAILY FAIL evidence: exporter exited 2
+: expected 7 to be 8 // Object.is equality
+FAIL: RJ-D3 job-output case list names review.json: RJ-D3: the --job-output case list must name docs/assets/data/review.json; got ["docs/assets/data/benchmark.json","docs/assets/data/bugfix.json","docs/assets/data/model-guide.json","docs/assets/data/real-work.json","docs/assets/data/tracks.json","docs/assets/data/evidence.json","docs/index.html"]: expected [ …(7) ] to include 'docs/assets/data/review.json'
+FAIL: RJ-D4 a picked day whose ingest rewrites a committed review.json exports and never exits 2: RJ-D4: the job must pass docs/assets/data/review.json to the exporter; stdout=DAILY START 2026-12-12T13:51:14+07:00
+DAILY OPENCODE_HOME /tmp/pg-green/standing-routine-OEnKfs/repo/.tmp/opencode-host-daily-2406759
+DAILY CATCHUP local=2026-12-19 run_day=no board=0 due=19
+DAILY HEAVY /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh
+DAILY GO-GUARD weekly=10 monthly=10
+DAILY GO-GUARD weekly=10 monthly=10
+DAILY GO-GUARD weekly=10 monthly=10
+DAILY GO-GUARD weekly=10 monthly=10
+DAILY RUNNER exit=0
+DAILY RUNS 8
+DAILY INGEST FAIL /tmp/pg-green/standing-routine-OEnKfs/repo/harness/model-guide/ingest.sh: line 6: `done'
+DAILY WATCH events=0
+no content change: SR_STUB_NO_CHANGE
+DAILY EVIDENCE unchanged reason=no content change: SR_STUB_NO_CHANGE
+DAILY PUBLISH none
+DAILY END 2026-12-12T13:51:16+07:00
+OPENCODE_HOME CLEANUP stopped=0 path=/tmp/pg-green/standing-routine-OEnKfs/repo/.tmp/opencode-host-daily-2406759
+DAILY NOTIFY lending-desk-daily SKIP 2026-12-19 exit=3: evidence: no content change: SR_STUB_NO_CHANGE; publish=none rows=8
+ stderr=: expected [ …(7) ] to include 'docs/assets/data/review.json'
+PASS: RJ-D5 a changed review.json plus an unrelated tracked change still fails with exit 2
+FAIL: R-DT-6 job-output list contents: R-DT-6: the list must hold eight paths; got ["docs/assets/data/benchmark.json","docs/assets/data/tracks.json","docs/assets/data/bugfix.json","docs/assets/data/real-work.json","docs/assets/data/model-guide.json","docs/assets/data/evidence.json","docs/index.html"]: expected 7 to be 8 // Object.is equality
+FAIL: ADV-DT-11 the job passes the eight paths and no other value: normal picked day: ADV-DT-11 normal picked day: eight --job-output values, one for each path: expected 7 to be 8 // Object.is equality
+FAIL: ADV-DT-11 the job passes the eight paths and no other value: FR-25 skip day: ADV-DT-11 FR-25 skip day: eight --job-output values, one for each path: expected 7 to be 8 // Object.is equality
+FAIL: ADV-DT-11 the job passes the eight paths and no other value: list mode picked day: ADV-DT-11 list mode picked day: eight --job-output values, one for each path: expected 7 to be 8 // Object.is equality
+FAIL: ADV-DT-11 the job passes the eight paths and no other value: list mode skip day: ADV-DT-11 list mode skip day: eight --job-output values, one for each path: expected 7 to be 8 // Object.is equality
+PASS: ADV-DT-12 a publish-off run and a dry run pass no export call, so no extra path
+PASS: ADV-DT-13 two successive days export when local main equals origin/main
+PASS: ADV-DT-14 two successive days export when local main holds an unpublished commit
+PASS: ADV-DT-15 with evidence.json restored after day 1, day 2 exports through the six listed paths
+PASS: ADV-DT-23 three successive days each export and each published revision rises by one
+PASS: ADV-DT-24 a day with an unlisted tracked change exits 2 and writes no evidence file
+PASS: ADV-DT-25 a skip day then a publish day export and publish a new revision
+FAIL: ADV-DT-26 every export call of a three-day run passes exactly eight paths: ADV-DT-26: every export call must pass eight paths: expected 7 to be 8 // Object.is equality
+PASS: ADV-DT-28 a day whose seventh path was deleted from the work tree still exports a valid document
+PASS: SR-G2 standing fixtures parse and hold labeled values
+=== Total: 114 checks (PASS=104, FAIL=10) ===
+
+ ❯ tests/meta/standing-routine.test.ts (114 tests | 10 failed) 287617ms
+   ✓ SR-1 to SR-9 routine text (11)
+     ✓ SR-1 five numbered steps in order 2ms
+     ✓ SR-1-step1 step 1 evidence by role type 1ms
+     ✓ SR-1-step2 step 2 catalog watch 0ms
+     ✓ SR-1-step3 step 3 real-work read 0ms
+     ✓ SR-1-step4 step 4 one publication 0ms
+     ✓ SR-1-step5 step 5 daily budget 0ms
+     ✓ SR-2 card sentence exact 0ms
+     ✓ SR-3 dated Go freeze 1ms
+     ✓ SR-4 budget 80 percent stop 1ms
+     ✓ SR-5 retired steps exactly two 1ms
+     ✓ SR-9 no non-Go batch path 0ms
+   ✓ follower cases SR-6 to SR-8 and SR-F (7)
+     ✓ SR-6 cron-daily header invoker 1ms
+     ✓ SR-F-watch daily job runs the watch step 1ms
+     ✓ SR-F-export daily job runs the evidence export 2ms
+     ✓ SR-F-order watch before export in the daily job 1ms
+     ✓ SR-F-allow publish allow list holds evidence.json exactly 0ms
+     ✓ SR-7 README Daily model schedule invoker 1ms
+     ✓ SR-8 README Public results site method section 0ms
+   ✓ SR-W job-copy behavior (6)
+     ✓ SR-G1 guard: a docs change publishes with no evidence write 4108ms
+     ✓ SR-W1 watch then export once before the publish commit 4016ms
+     ✓ SR-W2 scoreless day still publishes the evidence change 4140ms
+     ✓ SR-W3 exporter exit 3 publishes nothing and records the reason 3603ms
+     ✓ SR-W4 exporter exit 2 fails the job and commits nothing 3668ms
+     ✓ SR-W5 leak in the evidence candidate refuses the push 4326ms
+   ✓ SR-W6 exact publish allow match (4)
+     ✓ SR-W6 evidence.json accepted 24ms
+     ✓ SR-W6 evidence.jsonx refused 24ms
+     ✓ SR-W6 evidence.json.bak refused 24ms
+     ✓ SR-W6 other.json refused 23ms
+   ✓ FR-24 U1 Go freeze guard table (31)
+     ✓ R-U1-1 date=2026-12-07 mode=live picked=yes 3440ms
+     ✓ R-U1-2 date=2026-12-07 mode=live picked=no 2629ms
+     ✓ R-U1-3 date=2026-12-07 mode=list picked=yes 8541ms
+     ✓ R-U1-4 date=2026-12-07 mode=list picked=no 7994ms
+     ✓ R-U1-5 date=2026-12-07 mode=dry picked=yes 1897ms
+     ✓ R-U1-6 date=2026-12-07 mode=dry picked=no 1707ms
+     ✓ R-U1-7 date=2026-12-17 mode=live picked=yes 8405ms
+     ✓ R-U1-8 date=2026-12-17 mode=live picked=no 2605ms
+     ✓ R-U1-9 date=2026-12-17 mode=list picked=yes 3442ms
+     ✓ R-U1-10 date=2026-12-17 mode=list picked=no 2606ms
+     ✓ R-U1-11 date=2026-12-17 mode=dry picked=yes 1878ms
+     ✓ R-U1-12 date=2026-12-17 mode=dry picked=no 1717ms
+     ✓ R-U1-13 date=2026-12-18 mode=live picked=yes 3775ms
+     ✓ R-U1-14 date=2026-12-18 mode=live picked=no 2553ms
+     ✓ R-U1-15 date=2026-12-18 mode=list picked=yes 3845ms
+     ✓ R-U1-16 date=2026-12-18 mode=list picked=no 2614ms
+     ✓ R-U1-17 date=2026-12-18 mode=dry picked=yes 1999ms
+     ✓ R-U1-18 date=2026-12-18 mode=dry picked=no 1731ms
+     ✓ R-U1-19 date=2026-12-19 mode=live picked=yes 3856ms
+     ✓ R-U1-20 date=2026-12-19 mode=live picked=no 2626ms
+     ✓ R-U1-21 date=2026-12-19 mode=list picked=yes 4029ms
+     ✓ R-U1-22 date=2026-12-19 mode=list picked=no 2695ms
+     ✓ R-U1-23 date=2026-12-19 mode=dry picked=yes 2046ms
+     ✓ R-U1-24 date=2026-12-19 mode=dry picked=no 1792ms
+     ✓ R-U1-25 date=2027-01-01 mode=live picked=yes 3854ms
+     ✓ R-U1-26 date=2027-01-01 mode=live picked=no 2640ms
+     ✓ R-U1-27 date=2027-01-01 mode=list picked=yes 4027ms
+     ✓ R-U1-28 date=2027-01-01 mode=list picked=no 2874ms
+     ✓ R-U1-29 date=2027-01-01 mode=dry picked=yes 2090ms
+     ✓ R-U1-30 date=2027-01-01 mode=dry picked=no 1857ms
+     ✓ R-U1-31 freeze date constant named once beside an FR-10 comment 1ms
+   ✓ FR-25 skip-day refresh table (10)
+     ✓ R-SK-1 list-mode pinned skip writes its day record 2680ms
+     ✓ R-SK-2 pinned skip runs watch then export once 2735ms
+     ✓ R-SK-3 export exit 3 records reason and does not publish 2039ms
+     ✓ R-SK-4 writing exporter publishes and exits zero 8141ms
+     ✓ R-SK-5 non-list pinned skip refreshes 2697ms
+     ✓ R-SK-6 dry pinned skip keeps all refresh steps off 1802ms
+     ✓ R-SK-7 publish-off pinned skip keeps refresh steps off 1856ms
+     ✓ R-SK-8 lock stop keeps refresh steps off 112ms
+     ✓ R-SK-9 last-start stop keeps refresh steps off 1900ms
+     ✓ R-SK-10 supersedes exactly the ten unpicked live and list U1 rows 1ms
+   ✓ Phase 2d adversarial: the old skip stays dead (9)
+     ✓ ADV-SK-1 frozen skip day with a stop-level Go window still refreshes 2766ms
+     ✓ ADV-SK-2 an ingest hook on disk stays unrun on a skip day 2697ms
+     ✓ ADV-SK-2b the same ingest hook runs on a picked day 3877ms
+     ✓ ADV-SK-3 the low-memory stop still refreshes nothing 118ms
+     ✓ ADV-SK-4 an off-list pick still stops before the refresh 1914ms
+     ✓ ADV-SK-5 the model cap still ends a list day after one model 9055ms
+     ✓ ADV-SK-6 the caught-up stop keeps the model-cycle day record 3991ms
+     ✓ ADV-SK-7 a skip day with no content change exits 3, no push 1977ms
+     ✓ ADV-SK-8 a non-list skip day that pushes exits 0 2639ms
+   ✓ FR-24 U3 monthly 80 percent stop table (10)
+     ✓ R-U3-1 window=weekly used=79 2072ms
+     ✓ R-U3-2 window=weekly used=80 2054ms
+     ✓ R-U3-3 window=weekly used=80.5 1958ms
+     ✓ R-U3-4 window=weekly used=99 1895ms
+     ✓ R-U3-5 window=weekly used=100 1867ms
+     ✓ R-U3-6 window=monthly used=79 2012ms
+     ✓ R-U3-7 window=monthly used=80 1992ms
+     ✓ R-U3-8 window=monthly used=80.5 1843ms
+     ✓ R-U3-9 window=monthly used=99 1856ms
+     ✓ R-U3-10 window=monthly used=100 1883ms
+   ✓ FR-24 U4 README and routine text claims (6)
+     ✓ R-U4-1 nightly timer calendar 0ms
+     ✓ R-U4-2 freeze attributed to the job guard 0ms
+     ✓ R-U4-3 go price-copy paragraph restored unchanged 0ms
+     ✓ R-U4-4 eighty percent stop on either window in README 0ms
+     ✓ R-U4-5 eighty percent stop on either window in routine 0ms
+     ✓ R-U4-6 no old timer calendar in README 0ms
+   ❯ FR-26 job-output rows (6)
+     × R-DT-5 a picked day with ingest outputs exports through the job-output list 3004ms
+     × R-DT-5b an unrelated tracked change fails the job with the list passed 3018ms
+     × RJ-D3 the job-output case list and PUBLISH_ALLOW name docs/assets/data/review.json 2ms
+     × RJ-D4 a picked day whose ingest rewrites a committed review.json exports and never exits 2 3013ms
+     ✓ RJ-D5 a changed review.json plus an unrelated tracked change still fails with exit 2 3024ms
+     × R-DT-6 the job-output list equals the six ingest outputs plus review.json and evidence.json and no other path 3200ms
+   ❯ Phase 2e adversarial job rows (13)
+     × ADV-DT-11 the job passes the eight paths and no other value: normal picked day 3226ms
+     × ADV-DT-11 the job passes the eight paths and no other value: FR-25 skip day 1942ms
+     × ADV-DT-11 the job passes the eight paths and no other value: list mode picked day 3165ms
+     × ADV-DT-11 the job passes the eight paths and no other value: list mode skip day 1923ms
+     ✓ ADV-DT-12 a publish-off run and a dry run pass no export call, so no extra path 4934ms
+     ✓ ADV-DT-13 two successive days export when local main equals origin/main 7350ms
+     ✓ ADV-DT-14 two successive days export when local main holds an unpublished commit 7354ms
+     ✓ ADV-DT-15 with evidence.json restored after day 1, day 2 exports through the six listed paths 7855ms
+     ✓ ADV-DT-23 three successive days each export and each published revision rises by one 11387ms
+     ✓ ADV-DT-24 a day with an unlisted tracked change exits 2 and writes no evidence file 7112ms
+     ✓ ADV-DT-25 a skip day then a publish day export and publish a new revision 6487ms
+     × ADV-DT-26 every export call of a three-day run passes exactly eight paths 7829ms
+     ✓ ADV-DT-28 a day whose seventh path was deleted from the work tree still exports a valid document 7616ms
+   ✓ guards that pass at Red (1)
+     ✓ SR-G2 standing fixtures parse and hold labeled values 0ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 10 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/meta/standing-routine.test.ts > FR-26 job-output rows > R-DT-5 a picked day with ingest outputs exports through the job-output list
+AssertionError: R-DT-5: the exporter must receive the eight --job-output paths; stdout=DAILY START 2026-12-12T13:51:08+07:00
+DAILY OPENCODE_HOME /tmp/pg-green/standing-routine-YfoUuf/repo/.tmp/opencode-host-daily-2405860
+DAILY CATCHUP local=2026-12-19 run_day=no board=0 due=19
+DAILY HEAVY /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh
+DAILY GO-GUARD weekly=10 monthly=10
+DAILY GO-GUARD weekly=10 monthly=10
+DAILY GO-GUARD weekly=10 monthly=10
+DAILY GO-GUARD weekly=10 monthly=10
+DAILY RUNNER exit=0
+DAILY RUNS 8
+DAILY INGEST FAIL /tmp/pg-green/standing-routine-YfoUuf/repo/harness/model-guide/ingest.sh: line 6: `done'
+DAILY WATCH events=0
+no content change: SR_STUB_NO_CHANGE
+DAILY EVIDENCE unchanged reason=no content change: SR_STUB_NO_CHANGE
+DAILY PUBLISH none
+DAILY END 2026-12-12T13:51:10+07:00
+OPENCODE_HOME CLEANUP stopped=0 path=/tmp/pg-green/standing-routine-YfoUuf/repo/.tmp/opencode-host-daily-2405860
+DAILY NOTIFY lending-desk-daily SKIP 2026-12-19 exit=3: evidence: no content change: SR_STUB_NO_CHANGE; publish=none rows=8
+ stderr=: expected 7 to be 8 // Object.is equality
+
+- Expected
++ Received
+
+- 8
++ 7
+
+ ❯ tests/meta/standing-routine.test.ts:1395:8
+    1393|     const passed = argv[0] ?? [];
+    1394|     expect(passed.length, `R-DT-5: the exporter must receive the eight…
+    1395|       .toBe(JOB_OUTPUT_PATHS.length);
+       |        ^
+    1396|     expect([...passed].sort(), `R-DT-5: the list must equal the six in…
+    1397|       .toEqual([...JOB_OUTPUT_PATHS].sort());
+ ❯ tests/meta/standing-routine.test.ts:612:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/10]⎯
+
+ FAIL  tests/meta/standing-routine.test.ts > FR-26 job-output rows > R-DT-5b an unrelated tracked change fails the job with the list passed
+AssertionError: R-DT-5b: the exporter must receive the eight paths; stdout=DAILY START 2026-12-12T13:51:11+07:00
+DAILY OPENCODE_HOME /tmp/pg-green/standing-routine-Hsfrwy/repo/.tmp/opencode-host-daily-2406276
+DAILY CATCHUP local=2026-12-19 run_day=no board=0 due=19
+DAILY HEAVY /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh
+DAILY GO-GUARD weekly=10 monthly=10
+DAILY GO-GUARD weekly=10 monthly=10
+DAILY GO-GUARD weekly=10 monthly=10
+DAILY GO-GUARD weekly=10 monthly=10
+DAILY RUNNER exit=0
+DAILY RUNS 8
+DAILY INGEST FAIL /tmp/pg-green/standing-routine-Hsfrwy/repo/harness/model-guide/ingest.sh: line 6: `done'
+DAILY WATCH events=0
+dirty tree: the repository has uncommitted changes
+OPENCODE_HOME CLEANUP stopped=0 path=/tmp/pg-green/standing-routine-Hsfrwy/repo/.tmp/opencode-host-daily-2406276
+DAILY NOTIFY lending-desk-daily FAIL 2026-12-19 exit=2: evidence: exporter exited 2 log=reports/cron-daily.log
+ stderr=DAILY FAIL evidence: exporter exited 2
+: expected 7 to be 8 // Object.is equality
+
+- Expected
++ Received
+
+- 8
++ 7
+
+ ❯ tests/meta/standing-routine.test.ts:1408:8
+    1406|     expect(argv.length, `R-DT-5b: the exporter stub must run once\n${r…
+    1407|     expect(argv[0]?.length ?? 0, `R-DT-5b: the exporter must receive t…
+    1408|       .toBe(JOB_OUTPUT_PATHS.length);
+       |        ^
+    1409|     expect(r.status, `R-DT-5b: an unlisted tracked path must fail the …
+    1410|       .toBe(2);
+ ❯ tests/meta/standing-routine.test.ts:612:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/10]⎯
+
+ FAIL  tests/meta/standing-routine.test.ts > FR-26 job-output rows > RJ-D3 the job-output case list and PUBLISH_ALLOW name docs/assets/data/review.json
+AssertionError: RJ-D3: the --job-output case list must name docs/assets/data/review.json; got ["docs/assets/data/benchmark.json","docs/assets/data/bugfix.json","docs/assets/data/model-guide.json","docs/assets/data/real-work.json","docs/assets/data/tracks.json","docs/assets/data/evidence.json","docs/index.html"]: expected [ …(7) ] to include 'docs/assets/data/review.json'
+ ❯ tests/meta/standing-routine.test.ts:1425:10
+    1423|       const entries = [...(caseList as RegExpExecArray)[1].matchAll(/"…
+    1424|       expect(entries, `RJ-D3: the --job-output case list must name ${R…
+    1425|         .toContain(REVIEW_JSON_PATH);
+       |          ^
+    1426|       expect(entries.filter((entry) => entry === REVIEW_JSON_PATH).len…
+    1427|         "RJ-D3: the --job-output case list must name review.json once"…
+ ❯ check tests/meta/standing-routine.test.ts:60:11
+ ❯ tests/meta/standing-routine.test.ts:1416:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/10]⎯
+
+ FAIL  tests/meta/standing-routine.test.ts > FR-26 job-output rows > RJ-D4 a picked day whose ingest rewrites a committed review.json exports and never exits 2
+AssertionError: RJ-D4: the job must pass docs/assets/data/review.json to the exporter; stdout=DAILY START 2026-12-12T13:51:14+07:00
+DAILY OPENCODE_HOME /tmp/pg-green/standing-routine-OEnKfs/repo/.tmp/opencode-host-daily-2406759
+DAILY CATCHUP local=2026-12-19 run_day=no board=0 due=19
+DAILY HEAVY /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh
+DAILY GO-GUARD weekly=10 monthly=10
+DAILY GO-GUARD weekly=10 monthly=10
+DAILY GO-GUARD weekly=10 monthly=10
+DAILY GO-GUARD weekly=10 monthly=10
+DAILY RUNNER exit=0
+DAILY RUNS 8
+DAILY INGEST FAIL /tmp/pg-green/standing-routine-OEnKfs/repo/harness/model-guide/ingest.sh: line 6: `done'
+DAILY WATCH events=0
+no content change: SR_STUB_NO_CHANGE
+DAILY EVIDENCE unchanged reason=no content change: SR_STUB_NO_CHANGE
+DAILY PUBLISH none
+DAILY END 2026-12-12T13:51:16+07:00
+OPENCODE_HOME CLEANUP stopped=0 path=/tmp/pg-green/standing-routine-OEnKfs/repo/.tmp/opencode-host-daily-2406759
+DAILY NOTIFY lending-desk-daily SKIP 2026-12-19 exit=3: evidence: no content change: SR_STUB_NO_CHANGE; publish=none rows=8
+ stderr=: expected [ …(7) ] to include 'docs/assets/data/review.json'
+ ❯ tests/meta/standing-routine.test.ts:1444:8
+    1442|     expect(argv.length, `RJ-D4: the exporter stub must run once\n${r.s…
+    1443|     expect(argv[0] ?? [], `RJ-D4: the job must pass ${REVIEW_JSON_PATH…
+    1444|       .toContain(REVIEW_JSON_PATH);
+       |        ^
+    1445|     expect(r.status, `RJ-D4: a changed review.json must not fail the j…
+    1446|       .not.toBe(2);
+ ❯ tests/meta/standing-routine.test.ts:612:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/10]⎯
+
+ FAIL  tests/meta/standing-routine.test.ts > FR-26 job-output rows > R-DT-6 the job-output list equals the six ingest outputs plus review.json and evidence.json and no other path
+AssertionError: R-DT-6: the list must hold eight paths; got ["docs/assets/data/benchmark.json","docs/assets/data/tracks.json","docs/assets/data/bugfix.json","docs/assets/data/real-work.json","docs/assets/data/model-guide.json","docs/assets/data/evidence.json","docs/index.html"]: expected 7 to be 8 // Object.is equality
+
+- Expected
++ Received
+
+- 8
++ 7
+
+ ❯ tests/meta/standing-routine.test.ts:1480:104
+    1478|         expect(argv.length, "R-DT-6: the exporter stub must run once")…
+    1479|         const passed = argv[0] ?? [];
+    1480|         expect(passed.length, `R-DT-6: the list must hold eight paths;…
+       |                                                                                                        ^
+    1481|         expect([...passed].sort(), "R-DT-6: the list must equal the si…
+    1482|         for (const rel of passed) {
+ ❯ check tests/meta/standing-routine.test.ts:60:11
+ ❯ tests/meta/standing-routine.test.ts:1469:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/10]⎯
+
+ FAIL  tests/meta/standing-routine.test.ts > Phase 2e adversarial job rows > ADV-DT-11 the job passes the eight paths and no other value: normal picked day
+AssertionError: ADV-DT-11 normal picked day: eight --job-output values, one for each path: expected 7 to be 8 // Object.is equality
+
+- Expected
++ Received
+
+- 8
++ 7
+
+ ❯ tests/meta/standing-routine.test.ts:1647:100
+    1645|       expect([...new Set(flags)].sort(), `ADV-DT-11 ${row.name}: the f…
+    1646|       const values = jobOutputValues(args);
+    1647|       expect(values.length, `ADV-DT-11 ${row.name}: eight --job-output…
+       |                                                                                                    ^
+    1648|       expect([...values].sort(), `ADV-DT-11 ${row.name}: the list must…
+    1649|       expect(new Set(values).size, `ADV-DT-11 ${row.name}: no duplicat…
+ ❯ tests/meta/standing-routine.test.ts:612:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/10]⎯
+
+ FAIL  tests/meta/standing-routine.test.ts > Phase 2e adversarial job rows > ADV-DT-11 the job passes the eight paths and no other value: FR-25 skip day
+AssertionError: ADV-DT-11 FR-25 skip day: eight --job-output values, one for each path: expected 7 to be 8 // Object.is equality
+
+- Expected
++ Received
+
+- 8
++ 7
+
+ ❯ tests/meta/standing-routine.test.ts:1647:100
+    1645|       expect([...new Set(flags)].sort(), `ADV-DT-11 ${row.name}: the f…
+    1646|       const values = jobOutputValues(args);
+    1647|       expect(values.length, `ADV-DT-11 ${row.name}: eight --job-output…
+       |                                                                                                    ^
+    1648|       expect([...values].sort(), `ADV-DT-11 ${row.name}: the list must…
+    1649|       expect(new Set(values).size, `ADV-DT-11 ${row.name}: no duplicat…
+ ❯ tests/meta/standing-routine.test.ts:612:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/10]⎯
+
+ FAIL  tests/meta/standing-routine.test.ts > Phase 2e adversarial job rows > ADV-DT-11 the job passes the eight paths and no other value: list mode picked day
+AssertionError: ADV-DT-11 list mode picked day: eight --job-output values, one for each path: expected 7 to be 8 // Object.is equality
+
+- Expected
++ Received
+
+- 8
++ 7
+
+ ❯ tests/meta/standing-routine.test.ts:1647:100
+    1645|       expect([...new Set(flags)].sort(), `ADV-DT-11 ${row.name}: the f…
+    1646|       const values = jobOutputValues(args);
+    1647|       expect(values.length, `ADV-DT-11 ${row.name}: eight --job-output…
+       |                                                                                                    ^
+    1648|       expect([...values].sort(), `ADV-DT-11 ${row.name}: the list must…
+    1649|       expect(new Set(values).size, `ADV-DT-11 ${row.name}: no duplicat…
+ ❯ tests/meta/standing-routine.test.ts:612:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/10]⎯
+
+ FAIL  tests/meta/standing-routine.test.ts > Phase 2e adversarial job rows > ADV-DT-11 the job passes the eight paths and no other value: list mode skip day
+AssertionError: ADV-DT-11 list mode skip day: eight --job-output values, one for each path: expected 7 to be 8 // Object.is equality
+
+- Expected
++ Received
+
+- 8
++ 7
+
+ ❯ tests/meta/standing-routine.test.ts:1647:100
+    1645|       expect([...new Set(flags)].sort(), `ADV-DT-11 ${row.name}: the f…
+    1646|       const values = jobOutputValues(args);
+    1647|       expect(values.length, `ADV-DT-11 ${row.name}: eight --job-output…
+       |                                                                                                    ^
+    1648|       expect([...values].sort(), `ADV-DT-11 ${row.name}: the list must…
+    1649|       expect(new Set(values).size, `ADV-DT-11 ${row.name}: no duplicat…
+ ❯ tests/meta/standing-routine.test.ts:612:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/10]⎯
+
+ FAIL  tests/meta/standing-routine.test.ts > Phase 2e adversarial job rows > ADV-DT-26 every export call of a three-day run passes exactly eight paths
+AssertionError: ADV-DT-26: every export call must pass eight paths: expected 7 to be 8 // Object.is equality
+
+- Expected
++ Received
+
+- 8
++ 7
+
+ ❯ tests/meta/standing-routine.test.ts:1855:83
+    1853|     for (const args of argv) {
+    1854|       const values = jobOutputValues(args);
+    1855|       expect(values.length, "ADV-DT-26: every export call must pass ei…
+       |                                                                                   ^
+    1856|       expect([...values].sort(), "ADV-DT-26: the list must equal the s…
+    1857|         .toEqual([...JOB_OUTPUT_PATHS].sort());
+ ❯ tests/meta/standing-routine.test.ts:612:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/10]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  10 failed | 104 passed (114)
+   Start at  13:47:54
+   Duration  287.78s (tests 100%)
+
+JSON report written to /home/daniebo/Desktop/lending-desk-bench/harness/results.json

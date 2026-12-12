@@ -734,6 +734,56 @@ describe("EV-1 to EV-11 file shape and publication", () => {
     });
   });
 
+  // ---------- review.json job-output rows (amendment A1, plan task 1.3) ----------
+  // The exporter is unchanged by the track. These two cases pass at the base
+  // commit and guard the rule that the job list of eight paths relies on.
+
+  const REVIEW_JSON = "docs/assets/data/review.json";
+  // The eight --job-output paths of the daily job: the seven of FR-26 and review.json.
+  const EIGHT_JOB_OUTPUT_PATHS = [...JOB_OUTPUT_PATHS, REVIEW_JSON];
+
+  // RJ-D1 falsified by: an exporter that refuses a changed tracked review.json
+  // although the job lists it.
+  it("RJ-D1 a changed review.json passes with the eight listed paths and writes the file", async () => {
+    await check("RJ-D1 changed review.json is allowed when listed", () => {
+      const scratch = makeScratch();
+      const head = commitJobOutputs(scratch);
+      touchTracked(scratch, REVIEW_JSON);
+      expect(git(scratch.repo, ["status", "--porcelain"]), "RJ-D1: review.json must be the one tracked change")
+        .toContain(REVIEW_JSON);
+      const result = flagRun(scratch, head, "evidence-rjd1.json", EIGHT_JOB_OUTPUT_PATHS);
+      expect(result.status, `RJ-D1 must exit 0; stdout=${result.stdout} stderr=${result.stderr}`).toBe(0);
+      expect(existsSync(result.out), "RJ-D1 must write the evidence file").toBe(true);
+      expect(`${result.stdout}${result.stderr}`, "RJ-D1 must give no dirty-tree text")
+        .not.toContain("dirty tree");
+    });
+  });
+
+  // RJ-D2 falsified by: an allow-all that ignores a tracked path outside the
+  // list of eight, or a rule that treats review.json as a stand-in for it.
+  it("RJ-D2 a changed review.json plus an unlisted tracked change exits 2 with no file", async () => {
+    await check("RJ-D2 unlisted tracked path is refused beside review.json", () => {
+      const scratch = makeScratch();
+      commitJobOutputs(scratch);
+      const unlisted = "docs/assets/data/rjd2-unlisted.json";
+      writeText(join(scratch.repo, unlisted), "{}\n");
+      git(scratch.repo, ["add", "--", unlisted]);
+      git(scratch.repo, ["commit", "-qm", "track an unlisted path"]);
+      const head = git(scratch.repo, ["rev-parse", "HEAD"]);
+      touchTracked(scratch, REVIEW_JSON);
+      touchTracked(scratch, unlisted);
+      const result = flagRun(scratch, head, "evidence-rjd2.json", EIGHT_JOB_OUTPUT_PATHS);
+      expect(result.status, `RJ-D2 must exit 2; stdout=${result.stdout} stderr=${result.stderr}`).toBe(2);
+      expect(`${result.stdout}${result.stderr}`, "RJ-D2 must give the dirty-tree reason")
+        .toContain("dirty tree: the repository has uncommitted changes");
+      expect(existsSync(result.out), "RJ-D2 must write no file").toBe(false);
+      // Control: with the unlisted path restored, the eight listed paths pass.
+      git(scratch.repo, ["checkout", "--", unlisted]);
+      const control = flagRun(scratch, head, "evidence-rjd2-control.json", EIGHT_JOB_OUTPUT_PATHS);
+      expect(control.status, `RJ-D2 control must exit 0; stdout=${control.stdout} stderr=${control.stderr}`).toBe(0);
+    });
+  });
+
 
   // ---------- Phase 2e adversarial rows (plan task 2.38) ----------
   // Each row runs the real exporter in a scratch repository. A refused run

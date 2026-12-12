@@ -1,0 +1,766 @@
+
+ RUN  v5.1.2 /home/daniebo/Desktop/lending-desk-bench/harness
+
+stdout | tests/meta/evidence-file.test.ts > EV-1 to EV-11 file shape and publication > EV-1 top-level keys are the eight FR-1 keys, with no filter key when unfiltered
+=== EV-1 top-level key set ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-1 to EV-11 file shape and publication > EV-2 schema equals bench-evidence/1
+=== EV-2 schema string ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-1 to EV-11 file shape and publication > EV-3 revision starts at 1, rises by 1 from previous, and rejects bad revisions
+=== EV-3 revision rules ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-1 to EV-11 file shape and publication > EV-4 published_at equals the clock override and parses without one
+=== EV-4 published_at from clock ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-1 to EV-11 file shape and publication > EV-5 bench_commit equals scratch HEAD and the override wins
+=== EV-5 bench_commit rules ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-1 to EV-11 file shape and publication > EV-6 dirty and staged trees exit 2 with no file; clean tree exits 0
+=== EV-6 dirty tree rule ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-1 to EV-11 file shape and publication > R-DT-1 a listed dirty tree passes with --job-output and writes the file
+=== R-DT-1 listed dirty tree is allowed ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-1 to EV-11 file shape and publication > R-DT-2 a listed dirty path plus an unlisted dirty path exits 2 with no file
+=== R-DT-2 unlisted dirty path is refused ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-1 to EV-11 file shape and publication > R-DT-3 no flag and one listed path dirty exits 2 and keeps EV-6
+=== R-DT-3 no flag keeps the old rule ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-1 to EV-11 file shape and publication > R-DT-4 a staged listed change is allowed; a staged unlisted change exits 2
+=== R-DT-4 staged listed path is allowed ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-1 to EV-11 file shape and publication > R-DT-4 a staged listed change is allowed; a staged unlisted change exits 2
+=== R-DT-4 staged unlisted path is refused ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-1 to EV-11 file shape and publication > RJ-D1 a changed review.json passes with the eight listed paths and writes the file
+=== RJ-D1 changed review.json is allowed when listed ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-1 to EV-11 file shape and publication > RJ-D2 a changed review.json plus an unlisted tracked change exits 2 with no file
+=== RJ-D2 unlisted tracked path is refused beside review.json ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-1 to EV-11 file shape and publication > ADV-DT-1 a partial or normalized flag value allows nothing
+=== ADV-DT-1 partial path values are refused ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-1 to EV-11 file shape and publication > ADV-DT-2 a deleted listed path is allowed; a rename across the list is refused
+=== ADV-DT-2 deleted and staged-deleted listed paths are allowed ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-1 to EV-11 file shape and publication > ADV-DT-2 a deleted listed path is allowed; a rename across the list is refused
+=== ADV-DT-2 a staged rename from a listed path to an unlisted path is refused ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-1 to EV-11 file shape and publication > ADV-DT-2 a deleted listed path is allowed; a rename across the list is refused
+=== ADV-DT-2 a staged rename from an unlisted path onto a listed path is refused ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-1 to EV-11 file shape and publication > ADV-DT-3 staged and unstaged mixes are decided by path
+=== ADV-DT-3 status mixes ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-1 to EV-11 file shape and publication > ADV-DT-4 one unlisted tracked path beside six listed paths gives exit 2
+=== ADV-DT-4 unlisted trees are refused ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-1 to EV-11 file shape and publication > ADV-DT-5 an empty value allows nothing and a repeated flag keeps every value
+=== ADV-DT-5 empty and repeated values ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-1 to EV-11 file shape and publication > ADV-DT-6 an absolute value and a parent-directory value exit 2 with no file
+=== ADV-DT-6 unsafe values are refused before the export ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-1 to EV-11 file shape and publication > ADV-DT-7 a dirty path with a space, a quote, or a non-ASCII byte is decided by its exact name
+=== ADV-DT-7 odd path names ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-1 to EV-11 file shape and publication > ADV-DT-8 no flag keeps exit 2 on the six-file log state
+=== ADV-DT-8 no flag on the log state ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-1 to EV-11 file shape and publication > ADV-DT-9 an unmerged unlisted path gives exit 2; an unmerged listed path follows the exact-path rule
+=== ADV-DT-9 unmerged unlisted path is refused ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-1 to EV-11 file shape and publication > ADV-DT-9 an unmerged unlisted path gives exit 2; an unmerged listed path follows the exact-path rule
+=== ADV-DT-9 unmerged listed path does not break the status read ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-1 to EV-11 file shape and publication > ADV-DT-10 a modified evidence.json beside six listed paths gives exit 2
+=== ADV-DT-10 modified evidence.json is refused ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-1 to EV-11 file shape and publication > ADV-DT-16 one listed path does not stand for the others
+=== ADV-DT-16 the seven-path list is exact ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-1 to EV-11 file shape and publication > ADV-DT-17 the seventh path passes in every tracked state
+=== ADV-DT-17 the seventh path in every tracked state ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-1 to EV-11 file shape and publication > ADV-DT-18 a symlinked seventh path is not written through
+=== ADV-DT-18 a symlink at the seventh path ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-1 to EV-11 file shape and publication > ADV-DT-19 a directory at the seventh path is refused and leaves no temp file
+=== ADV-DT-19 a directory at the seventh path ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-1 to EV-11 file shape and publication > ADV-DT-20 an untracked copy at the seventh path writes a valid file and changes no index state
+=== ADV-DT-20 an untracked copy at the seventh path ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-1 to EV-11 file shape and publication > ADV-DT-22 the working-tree previous file decides the revision
+=== ADV-DT-22 the revision of the working-tree previous file ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-1 to EV-11 file shape and publication > ADV-DT-29 a dirty listed seventh path keeps the exit 3 meaning
+=== ADV-DT-29 the exit 3 meaning with a dirty listed path ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-1 to EV-11 file shape and publication > EV-7 suites hold six ids with 64-hex hashes; one score edit changes one hash
+=== EV-7 suite hashes ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-1 to EV-11 file shape and publication > EV-8 atomic publication leaves no temp file and keeps previous bytes on failure
+=== EV-8 atomic publication ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-1 to EV-11 file shape and publication > EV-9 exit 0 for a new revision, exit 3 on metadata-only change, exit 2 on usage errors
+=== EV-9 exit codes 0, 3 and 2 ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-1 to EV-11 file shape and publication > EV-10 each BENCH_EVIDENCE seam works alone and a flag beats its seam
+=== EV-10 env seams table ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-1 to EV-11 file shape and publication > EV-11 with HOME at the scratch folder and no routes input exits 2
+=== EV-11 no routed list at default paths ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-20 to EV-26 identity and count rule > EV-20 key derivation table holds for at least eight route strings
+=== EV-20 route key derivation ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-20 to EV-26 identity and count rule > EV-21 two providers with one key and null ids give two rows
+=== EV-21 null canonical collision stays two rows ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-20 to EV-26 identity and count rule > EV-22 one key with two canonical ids gives two rows
+=== EV-22 canonical id separation ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-20 to EV-26 identity and count rule > EV-23 evidence at one effort never counts for another effort
+=== EV-23 effort isolation ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-20 to EV-26 identity and count rule > EV-24 suite to role-type table holds and no row averages two suites
+=== EV-24 suite role mapping ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-20 to EV-26 identity and count rule > EV-25 count rule table per source file with malformed field reasons
+=== EV-25 count rule per source ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-20 to EV-26 identity and count rule > EV-26 evidence_date is a source date, never the clock date
+=== EV-26 evidence dates ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-30 to EV-35 batch rows > EV-30 each run holds run_id, date, score, state and four-class tokens
+=== EV-30 run shape ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-30 to EV-35 batch rows > EV-31 tracks rows give null tokens; a benchmark n=1 row maps usage one to one
+=== EV-31 token mapping and nulls ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-30 to EV-35 batch rows > EV-32 regraded keeps run_id, old revision is withdrawn and leaves n, worst and median
+=== EV-32 run states ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-30 to EV-35 batch rows > EV-33 a malformed source row never carries the previous counted score
+=== EV-33 no stale score carry ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-30 to EV-35 batch rows > EV-34 review rows carry per-run recall and false claims or do not count
+=== EV-34 review per-run values ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-30 to EV-35 batch rows > EV-35 a withdrawn mark in previous.json stays withdrawn
+=== EV-35 withdrawn mark preserved ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-40 to EV-44 real-work rows > EV-40 one merged model gives one mixed-effort row with aggregates once
+=== EV-40 merged real-work row and task sum ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-40 to EV-44 real-work rows > EV-41 real-work tokens are null with the stated reason; window and sums follow the source
+=== EV-41 real-work token rule and fields ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-40 to EV-44 real-work rows > EV-42 real_work rows exist only for build, tests, record and acceptance
+=== EV-42 real-work role set ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-40 to EV-44 real-work rows > EV-43a absent run_check database gives no filter key and ignores outcome input
+=== EV-43a filter absent path ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-40 to EV-44 real-work rows > EV-43b only the checked left_pick=0 run enters the sums
+=== EV-43b run_check filter sums ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-40 to EV-44 real-work rows > EV-43c a database without the table or a column exits 2 and publishes nothing
+=== EV-43c incomplete database fails closed ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-40 to EV-44 real-work rows > EV-43d the database opens read-only on a read-only file
+=== EV-43d read-only database open ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-40 to EV-44 real-work rows > EV-43e with the database present the outcome input is the source
+=== EV-43e outcome input differential ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-40 to EV-44 real-work rows > EV-43f database present with missing outcome input exits 2 and publishes nothing
+=== EV-43f missing outcome input fails closed ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-40 to EV-44 real-work rows > EV-43g run-check flag beats seam; a named missing file exits 2; default path applies
+=== EV-43g run_check seams and default path ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-40 to EV-44 real-work rows > EV-44 real-work counts at five and not at four; a null rate never counts
+=== EV-44 real-work MIN_COUNT boundary ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-50 to EV-53 coverage and read failures > EV-50 coverage grid holds for every routed key and role type
+=== EV-50 coverage grid ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-50 to EV-53 coverage and read failures > EV-51 a routed model with no evidence never takes a sibling score
+=== EV-51 no sibling fill ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-50 to EV-53 coverage and read failures > EV-52 empty routed list keeps rebuilt rows marked no evidence; a vanished previous row is not copied; renamed envelope exits 2
+=== EV-52 empty and renamed routed lists ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-50 to EV-53 coverage and read failures > EV-53 failed catalog reads publish nothing; a named missing catalog exits 2; an unnamed path gives no catalog
+=== EV-53 catalog read failures ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-60 to EV-66 requests > EV-60 requests is an empty list with no request source
+=== EV-60 requests empty by default ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-60 to EV-66 requests > EV-61 answers equal requests by id, seven of seven
+=== EV-61 answer per request ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-60 to EV-66 requests > EV-62 the PM subq request is skipped with the exact provider reason
+=== EV-62 PM request variants A, B and C ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-60 to EV-66 requests > EV-63 the scorable synthetic request is scored on the evidence date
+=== EV-63 scored request date ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-60 to EV-66 requests > EV-64 stale evidence and wrong effort never score a request
+=== EV-64 request date and effort match ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-60 to EV-66 requests > EV-65 unknown key, effort and role type give skipped answers with the rule name
+=== EV-65 unknown request fields ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-60 to EV-66 requests > EV-66 malformed request files fail closed or answer every request
+=== EV-66 malformed requests ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-70 to EV-90 read failures and committed file > EV-70 read-failure matrix per source and failure kind
+=== EV-70 read failure matrix ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-70 to EV-90 read failures and committed file > EV-80 hostile source fields never reach the output
+=== EV-80 hostile row fields filtered ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-70 to EV-90 read failures and committed file > EV-81 leak check passes over the exporter output
+=== EV-81 leak check on output ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-70 to EV-90 read failures and committed file > EV-82 leak check bites on a planted private path (control first)
+=== EV-82 leak check control ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-70 to EV-90 read failures and committed file > EV-90 the committed evidence file matches the shape table
+=== EV-90 committed file shape ===
+
+stdout | tests/meta/evidence-file.test.ts > guards that pass at Red > EV-G1 every fixture parses and the count equals the labeled count
+=== EV-G1 fixture parse and count ===
+
+stdout | tests/meta/evidence-file.test.ts > guards that pass at Red > EV-G2 the coverage helper fails on empty rows
+=== EV-G2 coverage helper on empty rows ===
+
+stdout | tests/meta/evidence-file.test.ts > guards that pass at Red > EV-G3 the key table holds at least the labeled minimum
+=== EV-G3 key table size ===
+
+stdout | tests/meta/evidence-file.test.ts > guards that pass at Red > EV-G4 the scratch builder gives a clean tree
+=== EV-G4 scratch builder clean tree ===
+
+stdout | tests/meta/evidence-file.test.ts > guards that pass at Red > EV-G5 fixture and live evidence hashes are unchanged
+=== EV-G5 no fixture or live writes ===
+
+stdout | tests/meta/evidence-file.test.ts > guards that pass at Red > EV-G6 the EV-90 validator rejects the ten bad copies
+=== EV-G6 validator bad copies ===
+
+stdout | tests/meta/evidence-file.test.ts > guards that pass at Red > EV-G7 the suite does not run as root
+=== EV-G7 not root ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-100 to EV-118 FR-13 run date and FR-14 run effort > EV-100 a dated run takes the UTC date of info.time.created; row evidence_date is the newest
+=== EV-100 dated run and row date ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-100 to EV-118 FR-13 run date and FR-14 run effort > EV-101 a run with no session export gets date null and stays in the row
+=== EV-101 no session export gives null date ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-100 to EV-118 FR-13 run date and FR-14 run effort > EV-102 a regraded run keeps the agent run date from its session export
+=== EV-102 regraded run keeps agent date ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-100 to EV-118 FR-13 run date and FR-14 run effort > EV-103 a withdrawn run is ignored for row evidence_date; its record effort still gives the row effort
+=== EV-103 withdrawn run date and record effort ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-100 to EV-118 FR-13 run date and FR-14 run effort > EV-104 a named effort on all runs becomes the row effort
+=== EV-104 named effort on all runs ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-100 to EV-118 FR-13 run date and FR-14 run effort > EV-105 a named effort plus a default run gives mixed run effort
+=== EV-105 named plus default is mixed ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-100 to EV-118 FR-13 run date and FR-14 run effort > EV-106 two different named efforts give counted false with mixed run effort
+=== EV-106 mixed run effort ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-100 to EV-118 FR-13 run date and FR-14 run effort > EV-107 a null record variant with a default session variant gives effort default
+=== EV-107 silent record gives default effort ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-100 to EV-118 FR-13 run date and FR-14 run effort > EV-108 a default record wins over the route-suffix effort
+=== EV-108 record wins over suffix ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-100 to EV-118 FR-13 run date and FR-14 run effort > EV-109 revision rises by 1 over a previous revision 2 file to revision 3
+=== EV-109 revision 3 over previous rev2 ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-100 to EV-118 FR-13 run date and FR-14 run effort > EV-110 BENCH_EVIDENCE_RUNS works and the --runs-dir flag beats the seam
+=== EV-110 runs seam flag and env ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-100 to EV-118 FR-13 run date and FR-14 run effort > EV-111 the FR-14 run makes no network call (no network import in the exporter)
+=== EV-111 no network import ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-100 to EV-118 FR-13 run date and FR-14 run effort > EV-112 a run with no readable identity file gives no effort
+=== EV-112 no readable identity file ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-100 to EV-118 FR-13 run date and FR-14 run effort > EV-113 default runs plus missing-record runs give effort default
+=== EV-113 default plus missing record ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-100 to EV-118 FR-13 run date and FR-14 run effort > EV-114 a named run plus a default run with a named suffix gives mixed run effort and suffix effort
+=== EV-114 mixed named plus default with suffix ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-100 to EV-118 FR-13 run date and FR-14 run effort > EV-115 real-work routes with one in-set effort keep counted true
+=== EV-115 real-work uniform effort ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-100 to EV-118 FR-13 run date and FR-14 run effort > EV-116 real-work routes of mixed effort give counted false with aggregates once
+=== EV-116 real-work mixed routes ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-100 to EV-118 FR-13 run date and FR-14 run effort > EV-117 a uniform variant outside the value set gives counted false and effort unrecorded
+=== EV-117 real-work outside-set variant ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-100 to EV-118 FR-13 run date and FR-14 run effort > EV-118 the effort set holds and a default request matches a default row
+=== EV-118 effort value set and default request ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-120 to EV-132 FR-15 revision 4 outcomes rows > EV-120 a previous rev3 row takes no copy (no stale twin, no vanished row)
+=== EV-120 no stale twin or vanished previous row ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-120 to EV-132 FR-15 revision 4 outcomes rows > EV-121 withdrawn marks carry by run_id across an effort change
+=== EV-121 withdrawn across effort change ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-120 to EV-132 FR-15 revision 4 outcomes rows > EV-122 an all-withdrawn suite entry rebuilds counted false
+=== EV-122 all runs withdrawn rebuilds ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-120 to EV-132 FR-15 revision 4 outcomes rows > EV-123 a new row holds the FR-15 fields with decided pass and fail counts
+=== EV-123 new row fields and rate ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-120 to EV-132 FR-15 revision 4 outcomes rows > EV-124 a group needs ten decided runs; nine gives no row
+=== EV-124 threshold exactly ten decided ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-120 to EV-132 FR-15 revision 4 outcomes rows > EV-125 route cleaning excludes bad shapes and tallies them on stderr only
+=== EV-125 route cleaning and excluded tally ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-120 to EV-132 FR-15 revision 4 outcomes rows > EV-126 left-pick exclusion keeps runs with no run_check row
+=== EV-126 narrow left-pick rule ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-120 to EV-132 FR-15 revision 4 outcomes rows > EV-127 role mapping holds and build and acceptance keep real-work.json rows
+=== EV-127 role-type mapping ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-120 to EV-132 FR-15 revision 4 outcomes rows > EV-128 an outside-set effort gets a row counted false
+=== EV-128 outside-set effort rows ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-120 to EV-132 FR-15 revision 4 outcomes rows > EV-129 no column beyond the five allowed reaches the file; the database stays unchanged
+=== EV-129 leak columns and read-only outcomes open ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-120 to EV-132 FR-15 revision 4 outcomes rows > EV-130 revision 4 over previous rev3 and real-work rows rebuilt
+=== EV-130 revision 4 and rebuilt rows ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-120 to EV-132 FR-15 revision 4 outcomes rows > EV-131 BENCH_EVIDENCE_OUTCOMES_DB works and the flag beats the seam
+=== EV-131 outcomes-db seam and flag ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-120 to EV-132 FR-15 revision 4 outcomes rows > EV-132 runs_checked counts checked left_pick 0 runs only
+=== EV-132 checked and unchecked counts ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-120 to EV-132 FR-15 revision 4 outcomes rows > EV-132a the inferred filter drops the inferred rows from the decided count
+=== EV-132a inferred rows excluded ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-120 to EV-132 FR-15 revision 4 outcomes rows > EV-132a guard: capital-I, leading-space, empty and NULL notes are not filtered
+=== EV-132a guard keeps the boundary notes ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-133 to EV-140 FR-16 provisional review passes > EV-133 three counted passes at floor 3 count; value 0 is carried; each run carries pass_state
+=== EV-133 provisional passes count ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-133 to EV-140 FR-16 provisional review passes > EV-134 two counted passes give fewer than 3 counted passes
+=== EV-134 floor of three counted passes ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-133 to EV-140 FR-16 provisional review passes > EV-135 a provisional pass missing a field fails the row with the missing-field reason
+=== EV-135 provisional missing fields ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-133 to EV-140 FR-16 provisional review passes > EV-136 a non-complete route stays uncounted with the route state reason
+=== EV-136 route state not complete ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-133 to EV-140 FR-16 provisional review passes > EV-137 a pass with another state does not count
+=== EV-137 other pass states do not count ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-133 to EV-140 FR-16 provisional review passes > EV-138 record batch rows and a route with no passes keep no evidence
+=== EV-138 record and no-pass routes keep no evidence ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-133 to EV-140 FR-16 provisional review passes > EV-139 the real-work floor stays at MIN_COUNT 5
+=== EV-139 real-work floor stays five ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-133 to EV-140 FR-16 provisional review passes > EV-140 revision 5 over previous rev4 and a withdrawn mark sticks
+=== EV-140 revision 5 and withdrawn provisional run ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-141 to EV-151 FR-17 revision 6 fix round > EV-141 track arms recompute over live runs and each run carries arm; build rows carry arms; review runs have no arm
+=== EV-141 arms recompute ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-141 to EV-151 FR-17 revision 6 fix round > EV-142 a withdrawn review pass leaves the aggregates, the date and the floor
+=== EV-142 withdrawn review passes ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-141 to EV-151 FR-17 revision 6 fix round > EV-143 every benchmark.json row of the FR-17 required-fields table gives its named reason
+=== EV-143 benchmark required fields ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-141 to EV-151 FR-17 revision 6 fix round > EV-144 every tracks.json row of the FR-17 table gives its named reason; review and real-work pins stay
+=== EV-144 tracks required fields and review real-work pins ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-141 to EV-151 FR-17 revision 6 fix round > EV-145 the bench order rule gives the out-of-order reason; outcome rows of each role type stay counted
+=== EV-145 picker bench rules ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-141 to EV-151 FR-17 revision 6 fix round > EV-146 stored identity restores only on the same key and the exact route list
+=== EV-146 identity restore route match ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-141 to EV-151 FR-17 revision 6 fix round > EV-147 nested envelope keys marked fix fail the read with exit 2 and publish nothing
+=== EV-147 nested envelopes ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-141 to EV-151 FR-17 revision 6 fix round > EV-148 the request file answers every request under the default path, both shapes and the duplicate rule
+=== EV-148 request file shapes and default path ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-141 to EV-151 FR-17 revision 6 fix round > EV-149 one outcome row per key effort and role type carries providers and the canonical rule
+=== EV-149 outcome providers and canonical rule ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-141 to EV-151 FR-17 revision 6 fix round > EV-150 revision 6 over previous rev5 with no network call
+=== EV-150 revision 6 ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-141 to EV-151 FR-17 revision 6 fix round > EV-151 the scratch git helper uses a scratch HOME and isolated git config
+=== EV-151 git helper isolation ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-152 to EV-157 FR-19 revision 7 fix round 2 > EV-152 merged withdrawal eligibility comes from the merged live runs
+=== EV-152 merged withdrawal eligibility ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-152 to EV-157 FR-19 revision 7 fix round 2 > EV-153 a stored canonical id never overrides a current catalog conflict on an outcome row
+=== EV-153 stored canonical id and current catalog ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-152 to EV-157 FR-19 revision 7 fix round 2 > EV-154 a directory or socket at a request path fails the read with exit 2 and publishes nothing
+=== EV-154 request path file type ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-152 to EV-157 FR-19 revision 7 fix round 2 > EV-155 a present null or non-object tracks suite fails the read with exit 2 and publishes nothing
+=== EV-155 present null suite ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-152 to EV-157 FR-19 revision 7 fix round 2 > EV-156 a counted pass without a numeric score gives the missing-score reason; no counted row carries null aggregates
+=== EV-156 review pass score ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-152 to EV-157 FR-19 revision 7 fix round 2 > EV-157 revision 7 over previous rev6 with the merged live arm counted
+=== EV-157 revision 7 ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-158 to EV-169 FR-20 and FR-21 revision 8 and 9 fix rounds > EV-158 plain-route sticky withdrawal keeps one default row with the live arm counted
+=== EV-158 plain-route sticky withdrawal ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-158 to EV-169 FR-20 and FR-21 revision 8 and 9 fix rounds > EV-159 the FR-21 effort table gives one row per case for one and several entries in both sources
+=== EV-159 FR-21 effort table ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-158 to EV-169 FR-20 and FR-21 revision 8 and 9 fix rounds > EV-160 both totals arrays [null] give counted false with missing score through the aggregate guard
+=== EV-160 aggregate guard missing score ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-158 to EV-169 FR-20 and FR-21 revision 8 and 9 fix rounds > EV-161 a named absent path for each changed source exits 2 and keeps the sentinel bytes
+=== EV-161 named absent paths ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-158 to EV-169 FR-20 and FR-21 revision 8 and 9 fix rounds > EV-162 the FR-20 spot cells (directory, empty, invalid, wrong top level, null nested) exit 2
+=== EV-162 FR-20 spot table ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-158 to EV-169 FR-20 and FR-21 revision 8 and 9 fix rounds > EV-163 unnamed default absent paths keep their no-input results
+=== EV-163 default absent paths ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-158 to EV-169 FR-20 and FR-21 revision 8 and 9 fix rounds > EV-164 a review pass score NaN and 1e309 give counted false with the non-finite reason and strict JSON
+=== EV-164 review non-finite scores ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-158 to EV-169 FR-20 and FR-21 revision 8 and 9 fix rounds > EV-165 each FR-20 numeric field row gives counted false with the non-finite reason and a null value
+=== EV-165 non-finite numeric fields ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-158 to EV-169 FR-20 and FR-21 revision 8 and 9 fix rounds > EV-166 the publication serializer uses allow_nan false and the output parses as strict JSON
+=== EV-166 serializer backstop ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-158 to EV-169 FR-20 and FR-21 revision 8 and 9 fix rounds > EV-167 revision 8 over a previous revision 7 file
+=== EV-167 revision 8 ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-158 to EV-169 FR-20 and FR-21 revision 8 and 9 fix rounds > EV-168 the FR-21 reproducer rows R-E-A1, R-E-A2, R-E-C1 and R-E-C2 hold
+=== EV-168 FR-21 reproducers ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-158 to EV-169 FR-20 and FR-21 revision 8 and 9 fix rounds > EV-169 revision 9 over a previous revision 8 file
+=== EV-169 revision 9 ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-170 to EV-179 FR-22 revision 10 hardening round > EV-170 S1 usage tokens loop over value kinds by field and over the combination rows
+=== EV-170 S1 usage tokens ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-170 to EV-179 FR-22 revision 10 hardening round > EV-171 S2 benchmark and tracks field tables give the first-defect reason and the published aggregates
+=== EV-171 S2 batch field tables ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-170 to EV-179 FR-22 revision 10 hardening round > EV-172 S2 review, producer and checker tables give first-defect reasons and derived nulls
+=== EV-172 S2 review and real-work tables ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-170 to EV-179 FR-22 revision 10 hardening round > EV-173 S3 effort source table over suffix kinds and record kinds
+=== EV-173 S3 effort source ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-170 to EV-179 FR-22 revision 10 hardening round > EV-174 S4 regrade shapes publish one run per run id
+=== EV-174 S4 regrade shapes ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-170 to EV-179 FR-22 revision 10 hardening round > EV-175 S5 request matching on the full model key
+=== EV-175 S5 request matching ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-170 to EV-179 FR-22 revision 10 hardening round > EV-176 S6 coverage identity on model key, canonical id and role type
+=== EV-176 S6 coverage identity ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-170 to EV-179 FR-22 revision 10 hardening round > EV-177 S7 legacy and outcome rows on one identity never merge
+=== EV-177 S7 legacy outcome identity ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-170 to EV-179 FR-22 revision 10 hardening round > EV-178 S8 UTC dates from started_at instants
+=== EV-178 S8 UTC dates ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-170 to EV-179 FR-22 revision 10 hardening round > EV-179 revision 10 over a previous revision 9 file
+=== EV-179 revision 10 ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-180 to EV-184 FR-23 Part A final fix round > EV-180 T1 run-id dedup looped over the permutation matrix and the source shapes
+=== EV-180 T1 run-id dedup ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-180 to EV-184 FR-23 Part A final fix round > EV-181 T2 one aggregate looped over the pass lists in source order
+=== EV-181 T2 one aggregate ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-180 to EV-184 FR-23 Part A final fix round > EV-182 T3 request matching looped over the requested keys and routed route sets
+=== EV-182 T3 request matching ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-180 to EV-184 FR-23 Part A final fix round > EV-183 T4 usage wrong-type tokens looped over each field and each kind
+=== EV-183 T4 usage wrong-type cells ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-180 to EV-184 FR-23 Part A final fix round > EV-184 revision 10 over a previous revision 9 file
+=== EV-184 revision 10 ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-185 to EV-186 FR-24 U2 left-model effect > EV-185 U2 applicability table looped over route kind and catalog state
+=== EV-185 U2 applicability table ===
+
+stdout | tests/meta/evidence-file.test.ts > EV-185 to EV-186 FR-24 U2 left-model effect > EV-186 U2 effect table crossed with marked and unmarked applicability rows
+=== EV-186 U2 effect table ===
+
+stdout | tests/meta/evidence-file.test.ts
+PASS: EV-1 top-level key set
+PASS: EV-2 schema string
+PASS: EV-3 revision rules
+PASS: EV-4 published_at from clock
+PASS: EV-5 bench_commit rules
+PASS: EV-6 dirty tree rule
+PASS: R-DT-1 listed dirty tree is allowed
+PASS: R-DT-2 unlisted dirty path is refused
+PASS: R-DT-3 no flag keeps the old rule
+PASS: R-DT-4 staged listed path is allowed
+PASS: R-DT-4 staged unlisted path is refused
+PASS: RJ-D1 changed review.json is allowed when listed
+PASS: RJ-D2 unlisted tracked path is refused beside review.json
+PASS: ADV-DT-1 partial path values are refused
+PASS: ADV-DT-2 deleted and staged-deleted listed paths are allowed
+PASS: ADV-DT-2 a staged rename from a listed path to an unlisted path is refused
+PASS: ADV-DT-2 a staged rename from an unlisted path onto a listed path is refused
+PASS: ADV-DT-3 status mixes
+PASS: ADV-DT-4 unlisted trees are refused
+PASS: ADV-DT-5 empty and repeated values
+PASS: ADV-DT-6 unsafe values are refused before the export
+PASS: ADV-DT-7 odd path names
+PASS: ADV-DT-8 no flag on the log state
+PASS: ADV-DT-9 unmerged unlisted path is refused
+PASS: ADV-DT-9 unmerged listed path does not break the status read
+PASS: ADV-DT-10 modified evidence.json is refused
+PASS: ADV-DT-16 the seven-path list is exact
+PASS: ADV-DT-17 the seventh path in every tracked state
+PASS: ADV-DT-18 a symlink at the seventh path
+PASS: ADV-DT-19 a directory at the seventh path
+PASS: ADV-DT-20 an untracked copy at the seventh path
+PASS: ADV-DT-22 the revision of the working-tree previous file
+PASS: ADV-DT-29 the exit 3 meaning with a dirty listed path
+PASS: EV-7 suite hashes
+PASS: EV-8 atomic publication
+PASS: EV-9 exit codes 0, 3 and 2
+PASS: EV-10 env seams table
+PASS: EV-11 no routed list at default paths
+PASS: EV-20 route key derivation
+PASS: EV-21 null canonical collision stays two rows
+PASS: EV-22 canonical id separation
+PASS: EV-23 effort isolation
+PASS: EV-24 suite role mapping
+PASS: EV-25 count rule per source
+PASS: EV-26 evidence dates
+PASS: EV-30 run shape
+PASS: EV-31 token mapping and nulls
+PASS: EV-32 run states
+PASS: EV-33 no stale score carry
+PASS: EV-34 review per-run values
+PASS: EV-35 withdrawn mark preserved
+PASS: EV-40 merged real-work row and task sum
+PASS: EV-41 real-work token rule and fields
+PASS: EV-42 real-work role set
+PASS: EV-43a filter absent path
+PASS: EV-43b run_check filter sums
+PASS: EV-43c incomplete database fails closed
+PASS: EV-43d read-only database open
+PASS: EV-43e outcome input differential
+PASS: EV-43f missing outcome input fails closed
+PASS: EV-43g run_check seams and default path
+PASS: EV-44 real-work MIN_COUNT boundary
+PASS: EV-50 coverage grid
+PASS: EV-51 no sibling fill
+PASS: EV-52 empty and renamed routed lists
+PASS: EV-53 catalog read failures
+PASS: EV-60 requests empty by default
+PASS: EV-61 answer per request
+PASS: EV-62 PM request variants A, B and C
+PASS: EV-63 scored request date
+PASS: EV-64 request date and effort match
+PASS: EV-65 unknown request fields
+PASS: EV-66 malformed requests
+PASS: EV-70 read failure matrix
+PASS: EV-80 hostile row fields filtered
+PASS: EV-81 leak check on output
+PASS: EV-82 leak check control
+PASS: EV-90 committed file shape
+PASS: EV-G1 fixture parse and count
+PASS: EV-G2 coverage helper on empty rows
+PASS: EV-G3 key table size
+PASS: EV-G4 scratch builder clean tree
+PASS: EV-G5 no fixture or live writes
+PASS: EV-G6 validator bad copies
+PASS: EV-G7 not root
+PASS: EV-100 dated run and row date
+PASS: EV-101 no session export gives null date
+PASS: EV-102 regraded run keeps agent date
+PASS: EV-103 withdrawn run date and record effort
+PASS: EV-104 named effort on all runs
+PASS: EV-105 named plus default is mixed
+PASS: EV-106 mixed run effort
+PASS: EV-107 silent record gives default effort
+PASS: EV-108 record wins over suffix
+PASS: EV-109 revision 3 over previous rev2
+PASS: EV-110 runs seam flag and env
+PASS: EV-111 no network import
+PASS: EV-112 no readable identity file
+PASS: EV-113 default plus missing record
+PASS: EV-114 mixed named plus default with suffix
+PASS: EV-115 real-work uniform effort
+PASS: EV-116 real-work mixed routes
+PASS: EV-117 real-work outside-set variant
+PASS: EV-118 effort value set and default request
+PASS: EV-120 no stale twin or vanished previous row
+PASS: EV-121 withdrawn across effort change
+PASS: EV-122 all runs withdrawn rebuilds
+PASS: EV-123 new row fields and rate
+PASS: EV-124 threshold exactly ten decided
+PASS: EV-125 route cleaning and excluded tally
+PASS: EV-126 narrow left-pick rule
+PASS: EV-127 role-type mapping
+PASS: EV-128 outside-set effort rows
+PASS: EV-129 leak columns and read-only outcomes open
+PASS: EV-130 revision 4 and rebuilt rows
+PASS: EV-131 outcomes-db seam and flag
+PASS: EV-132 checked and unchecked counts
+PASS: EV-132a inferred rows excluded
+PASS: EV-132a guard keeps the boundary notes
+PASS: EV-133 provisional passes count
+PASS: EV-134 floor of three counted passes
+PASS: EV-135 provisional missing fields
+PASS: EV-136 route state not complete
+PASS: EV-137 other pass states do not count
+PASS: EV-138 record and no-pass routes keep no evidence
+PASS: EV-139 real-work floor stays five
+PASS: EV-140 revision 5 and withdrawn provisional run
+PASS: EV-141 arms recompute
+PASS: EV-142 withdrawn review passes
+PASS: EV-143 benchmark required fields
+PASS: EV-144 tracks required fields and review real-work pins
+PASS: EV-145 picker bench rules
+PASS: EV-146 identity restore route match
+PASS: EV-147 nested envelopes
+PASS: EV-148 request file shapes and default path
+PASS: EV-149 outcome providers and canonical rule
+PASS: EV-150 revision 6
+PASS: EV-151 git helper isolation
+PASS: EV-152 merged withdrawal eligibility
+PASS: EV-153 stored canonical id and current catalog
+PASS: EV-154 request path file type
+PASS: EV-155 present null suite
+PASS: EV-156 review pass score
+PASS: EV-157 revision 7
+PASS: EV-158 plain-route sticky withdrawal
+PASS: EV-159 FR-21 effort table
+PASS: EV-160 aggregate guard missing score
+PASS: EV-161 named absent paths
+PASS: EV-162 FR-20 spot table
+PASS: EV-163 default absent paths
+PASS: EV-164 review non-finite scores
+PASS: EV-165 non-finite numeric fields
+PASS: EV-166 serializer backstop
+PASS: EV-167 revision 8
+PASS: EV-168 FR-21 reproducers
+PASS: EV-169 revision 9
+PASS: EV-170 S1 usage tokens
+PASS: EV-171 S2 batch field tables
+PASS: EV-172 S2 review and real-work tables
+PASS: EV-173 S3 effort source
+PASS: EV-174 S4 regrade shapes
+PASS: EV-175 S5 request matching
+PASS: EV-176 S6 coverage identity
+PASS: EV-177 S7 legacy outcome identity
+PASS: EV-178 S8 UTC dates
+PASS: EV-179 revision 10
+PASS: EV-180 T1 run-id dedup
+PASS: EV-181 T2 one aggregate
+PASS: EV-182 T3 request matching
+PASS: EV-183 T4 usage wrong-type cells
+PASS: EV-184 revision 10
+PASS: EV-185 U2 applicability table
+PASS: EV-186 U2 effect table
+=== Total: 173 checks (PASS=173, FAIL=0) ===
+
+ ✓ tests/meta/evidence-file.test.ts (169 tests) 51710ms
+   ✓ EV-1 to EV-11 file shape and publication (34)
+     ✓ EV-3 revision starts at 1, rises by 1 from previous, and rejects bad revisions 666ms
+     ✓ ADV-DT-1 a partial or normalized flag value allows nothing 1318ms
+     ✓ ADV-DT-2 a deleted listed path is allowed; a rename across the list is refused 439ms
+     ✓ ADV-DT-3 staged and unstaged mixes are decided by path 1790ms
+     ✓ ADV-DT-4 one unlisted tracked path beside six listed paths gives exit 2 1757ms
+     ✓ ADV-DT-5 an empty value allows nothing and a repeated flag keeps every value 461ms
+     ✓ ADV-DT-6 an absolute value and a parent-directory value exit 2 with no file 798ms
+     ✓ ADV-DT-7 a dirty path with a space, a quote, or a non-ASCII byte is decided by its exact name 2152ms
+     ✓ ADV-DT-9 an unmerged unlisted path gives exit 2; an unmerged listed path follows the exact-path rule 378ms
+     ✓ ADV-DT-16 one listed path does not stand for the others 420ms
+     ✓ ADV-DT-17 the seventh path passes in every tracked state 738ms
+     ✓ EV-7 suites hold six ids with 64-hex hashes; one score edit changes one hash 306ms
+     ✓ EV-9 exit 0 for a new revision, exit 3 on metadata-only change, exit 2 on usage errors 348ms
+     ✓ EV-10 each BENCH_EVIDENCE seam works alone and a flag beats its seam 1050ms
+   ✓ EV-20 to EV-26 identity and count rule (7)
+     ✓ EV-25 count rule table per source file with malformed field reasons 326ms
+   ✓ EV-40 to EV-44 real-work rows (11)
+     ✓ EV-43b only the checked left_pick=0 run enters the sums 333ms
+     ✓ EV-43c a database without the table or a column exits 2 and publishes nothing 690ms
+     ✓ EV-43d the database opens read-only on a read-only file 306ms
+     ✓ EV-43e with the database present the outcome input is the source 400ms
+     ✓ EV-43f database present with missing outcome input exits 2 and publishes nothing 360ms
+     ✓ EV-43g run-check flag beats seam; a named missing file exits 2; default path applies 614ms
+   ✓ EV-50 to EV-53 coverage and read failures (4)
+     ✓ EV-52 empty routed list keeps rebuilt rows marked no evidence; a vanished previous row is not copied; renamed envelope exits 2 308ms
+     ✓ EV-53 failed catalog reads publish nothing; a named missing catalog exits 2; an unnamed path gives no catalog 460ms
+   ✓ EV-60 to EV-66 requests (7)
+     ✓ EV-66 malformed request files fail closed or answer every request 352ms
+   ✓ EV-70 to EV-90 read failures and committed file (5)
+     ✓ EV-70 read-failure matrix per source and failure kind 1042ms
+     ✓ EV-82 leak check bites on a planted private path (control first) 348ms
+   ✓ EV-100 to EV-118 FR-13 run date and FR-14 run effort (19)
+     ✓ EV-112 a run with no readable identity file gives no effort 315ms
+   ✓ EV-141 to EV-151 FR-17 revision 6 fix round (11)
+     ✓ EV-141 track arms recompute over live runs and each run carries arm; build rows carry arms; review runs have no arm 315ms
+     ✓ EV-144 every tracks.json row of the FR-17 table gives its named reason; review and real-work pins stay 313ms
+     ✓ EV-146 stored identity restores only on the same key and the exact route list 306ms
+     ✓ EV-147 nested envelope keys marked fix fail the read with exit 2 and publish nothing 624ms
+     ✓ EV-148 the request file answers every request under the default path, both shapes and the duplicate rule 764ms
+     ✓ EV-149 one outcome row per key effort and role type carries providers and the canonical rule 336ms
+   ✓ EV-152 to EV-157 FR-19 revision 7 fix round 2 (6)
+     ✓ EV-154 a directory or socket at a request path fails the read with exit 2 and publishes nothing 379ms
+     ✓ EV-155 a present null or non-object tracks suite fails the read with exit 2 and publishes nothing 363ms
+   ✓ EV-158 to EV-169 FR-20 and FR-21 revision 8 and 9 fix rounds (12)
+     ✓ EV-159 the FR-21 effort table gives one row per case for one and several entries in both sources 443ms
+     ✓ EV-161 a named absent path for each changed source exits 2 and keeps the sentinel bytes 739ms
+     ✓ EV-162 the FR-20 spot cells (directory, empty, invalid, wrong top level, null nested) exit 2 2723ms
+     ✓ EV-165 each FR-20 numeric field row gives counted false with the non-finite reason and a null value 992ms
+   ✓ EV-170 to EV-179 FR-22 revision 10 hardening round (10)
+     ✓ EV-174 S4 regrade shapes publish one run per run id 1455ms
+     ✓ EV-175 S5 request matching on the full model key 969ms
+     ✓ EV-176 S6 coverage identity on model key, canonical id and role type 528ms
+     ✓ EV-177 S7 legacy and outcome rows on one identity never merge 1367ms
+   ✓ EV-180 to EV-184 FR-23 Part A final fix round (5)
+     ✓ EV-180 T1 run-id dedup looped over the permutation matrix and the source shapes 326ms
+     ✓ EV-182 T3 request matching looped over the requested keys and routed route sets 1593ms
+   ✓ EV-185 to EV-186 FR-24 U2 left-model effect (2)
+     ✓ EV-185 U2 applicability table looped over route kind and catalog state 435ms
+     ✓ EV-186 U2 effect table crossed with marked and unmarked applicability rows 432ms
+
+ Test Files  1 passed (1)
+      Tests  169 passed (169)
+   Start at  13:47:01
+   Duration  52.39s (tests 99%, transform 1%)
+
+JSON report written to /home/daniebo/Desktop/lending-desk-bench/harness/results.json

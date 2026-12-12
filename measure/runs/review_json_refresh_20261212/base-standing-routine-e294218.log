@@ -1,0 +1,543 @@
+
+ RUN  v5.1.2 /home/daniebo/Desktop/lending-desk-bench/harness
+
+stdout | tests/meta/standing-routine.test.ts > SR-1 to SR-9 routine text > SR-1 five numbered steps in order
+=== SR-1 five numbered steps in order ===
+
+stdout | tests/meta/standing-routine.test.ts > SR-1 to SR-9 routine text > SR-1-step1 step 1 evidence by role type
+=== SR-1-step1 step 1 evidence by role type ===
+
+stdout | tests/meta/standing-routine.test.ts > SR-1 to SR-9 routine text > SR-1-step2 step 2 catalog watch
+=== SR-1-step2 step 2 catalog watch ===
+
+stdout | tests/meta/standing-routine.test.ts > SR-1 to SR-9 routine text > SR-1-step3 step 3 real-work read
+=== SR-1-step3 step 3 real-work read ===
+
+stdout | tests/meta/standing-routine.test.ts > SR-1 to SR-9 routine text > SR-1-step4 step 4 one publication
+=== SR-1-step4 step 4 one publication ===
+
+stdout | tests/meta/standing-routine.test.ts > SR-1 to SR-9 routine text > SR-1-step5 step 5 daily budget
+=== SR-1-step5 step 5 daily budget ===
+
+stdout | tests/meta/standing-routine.test.ts > SR-1 to SR-9 routine text > SR-2 card sentence exact
+=== SR-2 card sentence exact ===
+
+stdout | tests/meta/standing-routine.test.ts > SR-1 to SR-9 routine text > SR-3 dated Go freeze
+=== SR-3 dated Go freeze ===
+
+stdout | tests/meta/standing-routine.test.ts > SR-1 to SR-9 routine text > SR-4 budget 80 percent stop
+=== SR-4 budget 80 percent stop ===
+
+stdout | tests/meta/standing-routine.test.ts > SR-1 to SR-9 routine text > SR-5 retired steps exactly two
+=== SR-5 retired steps exactly two ===
+
+stdout | tests/meta/standing-routine.test.ts > SR-1 to SR-9 routine text > SR-9 no non-Go batch path
+=== SR-9 no non-Go batch path ===
+
+stdout | tests/meta/standing-routine.test.ts > follower cases SR-6 to SR-8 and SR-F > SR-6 cron-daily header invoker
+=== SR-6 cron-daily header invoker ===
+
+stdout | tests/meta/standing-routine.test.ts > follower cases SR-6 to SR-8 and SR-F > SR-F-watch daily job runs the watch step
+=== SR-F-watch daily job runs the watch step ===
+
+stdout | tests/meta/standing-routine.test.ts > follower cases SR-6 to SR-8 and SR-F > SR-F-export daily job runs the evidence export
+=== SR-F-export daily job runs the evidence export ===
+
+stdout | tests/meta/standing-routine.test.ts > follower cases SR-6 to SR-8 and SR-F > SR-F-order watch before export in the daily job
+=== SR-F-order watch before export in the daily job ===
+
+stdout | tests/meta/standing-routine.test.ts > follower cases SR-6 to SR-8 and SR-F > SR-F-allow publish allow list holds evidence.json exactly
+=== SR-F-allow publish allow list holds evidence.json exactly ===
+
+stdout | tests/meta/standing-routine.test.ts > follower cases SR-6 to SR-8 and SR-F > SR-7 README Daily model schedule invoker
+=== SR-7 README Daily model schedule invoker ===
+
+stdout | tests/meta/standing-routine.test.ts > follower cases SR-6 to SR-8 and SR-F > SR-8 README Public results site method section
+=== SR-8 README Public results site method section ===
+
+stdout | tests/meta/standing-routine.test.ts > SR-W job-copy behavior > SR-G1 guard: a docs change publishes with no evidence write
+=== SR-G1 guard: a docs change publishes with no evidence write ===
+
+stdout | tests/meta/standing-routine.test.ts > SR-W job-copy behavior > SR-W1 watch then export once before the publish commit
+=== SR-W1 watch then export once before the publish commit ===
+
+stdout | tests/meta/standing-routine.test.ts > SR-W job-copy behavior > SR-W2 scoreless day still publishes the evidence change
+=== SR-W2 scoreless day still publishes the evidence change ===
+
+stdout | tests/meta/standing-routine.test.ts > SR-W job-copy behavior > SR-W3 exporter exit 3 publishes nothing and records the reason
+=== SR-W3 exporter exit 3 publishes nothing and records the reason ===
+
+stdout | tests/meta/standing-routine.test.ts > SR-W job-copy behavior > SR-W4 exporter exit 2 fails the job and commits nothing
+=== SR-W4 exporter exit 2 fails the job and commits nothing ===
+
+stdout | tests/meta/standing-routine.test.ts > SR-W job-copy behavior > SR-W5 leak in the evidence candidate refuses the push
+=== SR-W5 leak in the evidence candidate refuses the push ===
+
+stdout | tests/meta/standing-routine.test.ts > SR-W6 exact publish allow match > SR-W6 evidence.json accepted
+=== SR-W6 evidence.json accepted ===
+
+stdout | tests/meta/standing-routine.test.ts > SR-W6 exact publish allow match > SR-W6 evidence.jsonx refused
+=== SR-W6 evidence.jsonx refused ===
+
+stdout | tests/meta/standing-routine.test.ts > SR-W6 exact publish allow match > SR-W6 evidence.json.bak refused
+=== SR-W6 evidence.json.bak refused ===
+
+stdout | tests/meta/standing-routine.test.ts > SR-W6 exact publish allow match > SR-W6 other.json refused
+=== SR-W6 other.json refused ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-24 U1 Go freeze guard table > R-U1-1 date=2026-12-07 mode=live picked=yes
+=== R-U1-1 date=2026-12-07 mode=live picked=yes ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-24 U1 Go freeze guard table > R-U1-2 date=2026-12-07 mode=live picked=no
+=== R-U1-2 date=2026-12-07 mode=live picked=no ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-24 U1 Go freeze guard table > R-U1-3 date=2026-12-07 mode=list picked=yes
+=== R-U1-3 date=2026-12-07 mode=list picked=yes ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-24 U1 Go freeze guard table > R-U1-4 date=2026-12-07 mode=list picked=no
+=== R-U1-4 date=2026-12-07 mode=list picked=no ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-24 U1 Go freeze guard table > R-U1-5 date=2026-12-07 mode=dry picked=yes
+=== R-U1-5 date=2026-12-07 mode=dry picked=yes ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-24 U1 Go freeze guard table > R-U1-6 date=2026-12-07 mode=dry picked=no
+=== R-U1-6 date=2026-12-07 mode=dry picked=no ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-24 U1 Go freeze guard table > R-U1-7 date=2026-12-17 mode=live picked=yes
+=== R-U1-7 date=2026-12-17 mode=live picked=yes ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-24 U1 Go freeze guard table > R-U1-8 date=2026-12-17 mode=live picked=no
+=== R-U1-8 date=2026-12-17 mode=live picked=no ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-24 U1 Go freeze guard table > R-U1-9 date=2026-12-17 mode=list picked=yes
+=== R-U1-9 date=2026-12-17 mode=list picked=yes ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-24 U1 Go freeze guard table > R-U1-10 date=2026-12-17 mode=list picked=no
+=== R-U1-10 date=2026-12-17 mode=list picked=no ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-24 U1 Go freeze guard table > R-U1-11 date=2026-12-17 mode=dry picked=yes
+=== R-U1-11 date=2026-12-17 mode=dry picked=yes ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-24 U1 Go freeze guard table > R-U1-12 date=2026-12-17 mode=dry picked=no
+=== R-U1-12 date=2026-12-17 mode=dry picked=no ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-24 U1 Go freeze guard table > R-U1-13 date=2026-12-18 mode=live picked=yes
+=== R-U1-13 date=2026-12-18 mode=live picked=yes ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-24 U1 Go freeze guard table > R-U1-14 date=2026-12-18 mode=live picked=no
+=== R-U1-14 date=2026-12-18 mode=live picked=no ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-24 U1 Go freeze guard table > R-U1-15 date=2026-12-18 mode=list picked=yes
+=== R-U1-15 date=2026-12-18 mode=list picked=yes ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-24 U1 Go freeze guard table > R-U1-16 date=2026-12-18 mode=list picked=no
+=== R-U1-16 date=2026-12-18 mode=list picked=no ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-24 U1 Go freeze guard table > R-U1-17 date=2026-12-18 mode=dry picked=yes
+=== R-U1-17 date=2026-12-18 mode=dry picked=yes ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-24 U1 Go freeze guard table > R-U1-18 date=2026-12-18 mode=dry picked=no
+=== R-U1-18 date=2026-12-18 mode=dry picked=no ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-24 U1 Go freeze guard table > R-U1-19 date=2026-12-19 mode=live picked=yes
+=== R-U1-19 date=2026-12-19 mode=live picked=yes ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-24 U1 Go freeze guard table > R-U1-20 date=2026-12-19 mode=live picked=no
+=== R-U1-20 date=2026-12-19 mode=live picked=no ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-24 U1 Go freeze guard table > R-U1-21 date=2026-12-19 mode=list picked=yes
+=== R-U1-21 date=2026-12-19 mode=list picked=yes ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-24 U1 Go freeze guard table > R-U1-22 date=2026-12-19 mode=list picked=no
+=== R-U1-22 date=2026-12-19 mode=list picked=no ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-24 U1 Go freeze guard table > R-U1-23 date=2026-12-19 mode=dry picked=yes
+=== R-U1-23 date=2026-12-19 mode=dry picked=yes ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-24 U1 Go freeze guard table > R-U1-24 date=2026-12-19 mode=dry picked=no
+=== R-U1-24 date=2026-12-19 mode=dry picked=no ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-24 U1 Go freeze guard table > R-U1-25 date=2027-01-01 mode=live picked=yes
+=== R-U1-25 date=2027-01-01 mode=live picked=yes ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-24 U1 Go freeze guard table > R-U1-26 date=2027-01-01 mode=live picked=no
+=== R-U1-26 date=2027-01-01 mode=live picked=no ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-24 U1 Go freeze guard table > R-U1-27 date=2027-01-01 mode=list picked=yes
+=== R-U1-27 date=2027-01-01 mode=list picked=yes ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-24 U1 Go freeze guard table > R-U1-28 date=2027-01-01 mode=list picked=no
+=== R-U1-28 date=2027-01-01 mode=list picked=no ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-24 U1 Go freeze guard table > R-U1-29 date=2027-01-01 mode=dry picked=yes
+=== R-U1-29 date=2027-01-01 mode=dry picked=yes ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-24 U1 Go freeze guard table > R-U1-30 date=2027-01-01 mode=dry picked=no
+=== R-U1-30 date=2027-01-01 mode=dry picked=no ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-24 U1 Go freeze guard table > R-U1-31 freeze date constant named once beside an FR-10 comment
+=== R-U1-31 freeze date constant ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-25 skip-day refresh table > R-SK-1 list-mode pinned skip writes its day record
+=== R-SK-1 list-mode pinned skip writes its day record ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-25 skip-day refresh table > R-SK-2 pinned skip runs watch then export once
+=== R-SK-2 pinned skip runs watch then export once ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-25 skip-day refresh table > R-SK-3 export exit 3 records reason and does not publish
+=== R-SK-3 export exit 3 records reason and does not publish ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-25 skip-day refresh table > R-SK-4 writing exporter publishes and exits zero
+=== R-SK-4 writing exporter publishes and exits zero ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-25 skip-day refresh table > R-SK-5 non-list pinned skip refreshes
+=== R-SK-5 non-list pinned skip refreshes ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-25 skip-day refresh table > R-SK-6 dry pinned skip keeps all refresh steps off
+=== R-SK-6 dry pinned skip keeps all refresh steps off ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-25 skip-day refresh table > R-SK-7 publish-off pinned skip keeps refresh steps off
+=== R-SK-7 publish-off pinned skip keeps refresh steps off ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-25 skip-day refresh table > R-SK-8 lock stop keeps refresh steps off
+=== R-SK-8 lock stop keeps refresh steps off ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-25 skip-day refresh table > R-SK-9 last-start stop keeps refresh steps off
+=== R-SK-9 last-start stop keeps refresh steps off ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-25 skip-day refresh table > R-SK-10 supersedes exactly the ten unpicked live and list U1 rows
+=== R-SK-10 superseded U1 rows refresh ===
+
+stdout | tests/meta/standing-routine.test.ts > Phase 2d adversarial: the old skip stays dead > ADV-SK-1 frozen skip day with a stop-level Go window still refreshes
+=== ADV-SK-1 frozen skip day with a stop-level Go window still refreshes ===
+
+stdout | tests/meta/standing-routine.test.ts > Phase 2d adversarial: the old skip stays dead > ADV-SK-2 an ingest hook on disk stays unrun on a skip day
+=== ADV-SK-2 an ingest hook on disk stays unrun on a skip day ===
+
+stdout | tests/meta/standing-routine.test.ts > Phase 2d adversarial: the old skip stays dead > ADV-SK-2b the same ingest hook runs on a picked day
+=== ADV-SK-2b the same ingest hook runs on a picked day ===
+
+stdout | tests/meta/standing-routine.test.ts > Phase 2d adversarial: the old skip stays dead > ADV-SK-3 the low-memory stop still refreshes nothing
+=== ADV-SK-3 the low-memory stop still refreshes nothing ===
+
+stdout | tests/meta/standing-routine.test.ts > Phase 2d adversarial: the old skip stays dead > ADV-SK-4 an off-list pick still stops before the refresh
+=== ADV-SK-4 an off-list pick still stops before the refresh ===
+
+stdout | tests/meta/standing-routine.test.ts > Phase 2d adversarial: the old skip stays dead > ADV-SK-5 the model cap still ends a list day after one model
+=== ADV-SK-5 the model cap still ends a list day after one model ===
+
+stdout | tests/meta/standing-routine.test.ts > Phase 2d adversarial: the old skip stays dead > ADV-SK-6 the caught-up stop keeps the model-cycle day record
+=== ADV-SK-6 the caught-up stop keeps the model-cycle day record ===
+
+stdout | tests/meta/standing-routine.test.ts > Phase 2d adversarial: the old skip stays dead > ADV-SK-7 a skip day with no content change exits 3, no push
+=== ADV-SK-7 a skip day with no content change exits 3, no push ===
+
+stdout | tests/meta/standing-routine.test.ts > Phase 2d adversarial: the old skip stays dead > ADV-SK-8 a non-list skip day that pushes exits 0
+=== ADV-SK-8 a non-list skip day that pushes exits 0 ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-24 U3 monthly 80 percent stop table > R-U3-1 window=weekly used=79
+=== R-U3-1 window=weekly used=79 ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-24 U3 monthly 80 percent stop table > R-U3-2 window=weekly used=80
+=== R-U3-2 window=weekly used=80 ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-24 U3 monthly 80 percent stop table > R-U3-3 window=weekly used=80.5
+=== R-U3-3 window=weekly used=80.5 ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-24 U3 monthly 80 percent stop table > R-U3-4 window=weekly used=99
+=== R-U3-4 window=weekly used=99 ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-24 U3 monthly 80 percent stop table > R-U3-5 window=weekly used=100
+=== R-U3-5 window=weekly used=100 ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-24 U3 monthly 80 percent stop table > R-U3-6 window=monthly used=79
+=== R-U3-6 window=monthly used=79 ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-24 U3 monthly 80 percent stop table > R-U3-7 window=monthly used=80
+=== R-U3-7 window=monthly used=80 ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-24 U3 monthly 80 percent stop table > R-U3-8 window=monthly used=80.5
+=== R-U3-8 window=monthly used=80.5 ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-24 U3 monthly 80 percent stop table > R-U3-9 window=monthly used=99
+=== R-U3-9 window=monthly used=99 ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-24 U3 monthly 80 percent stop table > R-U3-10 window=monthly used=100
+=== R-U3-10 window=monthly used=100 ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-24 U4 README and routine text claims > R-U4-1 nightly timer calendar
+=== R-U4-1 nightly timer calendar ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-24 U4 README and routine text claims > R-U4-2 freeze attributed to the job guard
+=== R-U4-2 freeze attributed to the job guard ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-24 U4 README and routine text claims > R-U4-3 go price-copy paragraph restored unchanged
+=== R-U4-3 go price-copy paragraph restored unchanged ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-24 U4 README and routine text claims > R-U4-4 eighty percent stop on either window in README
+=== R-U4-4 eighty percent stop on either window in README ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-24 U4 README and routine text claims > R-U4-5 eighty percent stop on either window in routine
+=== R-U4-5 eighty percent stop on either window in routine ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-24 U4 README and routine text claims > R-U4-6 no old timer calendar in README
+=== R-U4-6 no old timer calendar in README ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-26 job-output rows > R-DT-5 a picked day with ingest outputs exports through the job-output list
+=== R-DT-5 a picked day with ingest outputs exports through the job-output list ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-26 job-output rows > R-DT-5b an unrelated tracked change fails the job with the list passed
+=== R-DT-5b an unrelated tracked change fails the job with the list passed ===
+
+stdout | tests/meta/standing-routine.test.ts > FR-26 job-output rows > R-DT-6 the job-output list equals the six ingest outputs plus evidence.json and no other path
+=== R-DT-6 job-output list contents ===
+
+stdout | tests/meta/standing-routine.test.ts > Phase 2e adversarial job rows > ADV-DT-11 the job passes the seven paths and no other value: normal picked day
+=== ADV-DT-11 the job passes the seven paths and no other value: normal picked day ===
+
+stdout | tests/meta/standing-routine.test.ts > Phase 2e adversarial job rows > ADV-DT-11 the job passes the seven paths and no other value: FR-25 skip day
+=== ADV-DT-11 the job passes the seven paths and no other value: FR-25 skip day ===
+
+stdout | tests/meta/standing-routine.test.ts > Phase 2e adversarial job rows > ADV-DT-11 the job passes the seven paths and no other value: list mode picked day
+=== ADV-DT-11 the job passes the seven paths and no other value: list mode picked day ===
+
+stdout | tests/meta/standing-routine.test.ts > Phase 2e adversarial job rows > ADV-DT-11 the job passes the seven paths and no other value: list mode skip day
+=== ADV-DT-11 the job passes the seven paths and no other value: list mode skip day ===
+
+stdout | tests/meta/standing-routine.test.ts > Phase 2e adversarial job rows > ADV-DT-12 a publish-off run and a dry run pass no export call, so no extra path
+=== ADV-DT-12 a publish-off run and a dry run pass no export call, so no extra path ===
+
+stdout | tests/meta/standing-routine.test.ts > Phase 2e adversarial job rows > ADV-DT-13 two successive days export when local main equals origin/main
+=== ADV-DT-13 two successive days export when local main equals origin/main ===
+
+stdout | tests/meta/standing-routine.test.ts > Phase 2e adversarial job rows > ADV-DT-14 two successive days export when local main holds an unpublished commit
+=== ADV-DT-14 two successive days export when local main holds an unpublished commit ===
+
+stdout | tests/meta/standing-routine.test.ts > Phase 2e adversarial job rows > ADV-DT-15 with evidence.json restored after day 1, day 2 exports through the six listed paths
+=== ADV-DT-15 with evidence.json restored after day 1, day 2 exports through the six listed paths ===
+
+stdout | tests/meta/standing-routine.test.ts > Phase 2e adversarial job rows > ADV-DT-23 three successive days each export and each published revision rises by one
+=== ADV-DT-23 three successive days each export and each published revision rises by one ===
+
+stdout | tests/meta/standing-routine.test.ts > Phase 2e adversarial job rows > ADV-DT-24 a day with an unlisted tracked change exits 2 and writes no evidence file
+=== ADV-DT-24 a day with an unlisted tracked change exits 2 and writes no evidence file ===
+
+stdout | tests/meta/standing-routine.test.ts > Phase 2e adversarial job rows > ADV-DT-25 a skip day then a publish day export and publish a new revision
+=== ADV-DT-25 a skip day then a publish day export and publish a new revision ===
+
+stdout | tests/meta/standing-routine.test.ts > Phase 2e adversarial job rows > ADV-DT-26 every export call of a three-day run passes exactly seven paths
+=== ADV-DT-26 every export call of a three-day run passes exactly seven paths ===
+
+stdout | tests/meta/standing-routine.test.ts > Phase 2e adversarial job rows > ADV-DT-28 a day whose seventh path was deleted from the work tree still exports a valid document
+=== ADV-DT-28 a day whose seventh path was deleted from the work tree still exports a valid document ===
+
+stdout | tests/meta/standing-routine.test.ts > guards that pass at Red > SR-G2 standing fixtures parse and hold labeled values
+=== SR-G2 standing fixtures parse and hold labeled values ===
+
+stdout | tests/meta/standing-routine.test.ts
+PASS: SR-1 five numbered steps in order
+PASS: SR-1-step1 step 1 evidence by role type
+PASS: SR-1-step2 step 2 catalog watch
+PASS: SR-1-step3 step 3 real-work read
+PASS: SR-1-step4 step 4 one publication
+PASS: SR-1-step5 step 5 daily budget
+PASS: SR-2 card sentence exact
+PASS: SR-3 dated Go freeze
+PASS: SR-4 budget 80 percent stop
+PASS: SR-5 retired steps exactly two
+PASS: SR-9 no non-Go batch path
+PASS: SR-6 cron-daily header invoker
+PASS: SR-F-watch daily job runs the watch step
+PASS: SR-F-export daily job runs the evidence export
+PASS: SR-F-order watch before export in the daily job
+PASS: SR-F-allow publish allow list holds evidence.json exactly
+PASS: SR-7 README Daily model schedule invoker
+PASS: SR-8 README Public results site method section
+PASS: SR-G1 guard: a docs change publishes with no evidence write
+PASS: SR-W1 watch then export once before the publish commit
+PASS: SR-W2 scoreless day still publishes the evidence change
+PASS: SR-W3 exporter exit 3 publishes nothing and records the reason
+PASS: SR-W4 exporter exit 2 fails the job and commits nothing
+PASS: SR-W5 leak in the evidence candidate refuses the push
+PASS: SR-W6 evidence.json accepted
+PASS: SR-W6 evidence.jsonx refused
+PASS: SR-W6 evidence.json.bak refused
+PASS: SR-W6 other.json refused
+PASS: R-U1-1 date=2026-12-07 mode=live picked=yes
+PASS: R-U1-2 date=2026-12-07 mode=live picked=no
+PASS: R-U1-3 date=2026-12-07 mode=list picked=yes
+PASS: R-U1-4 date=2026-12-07 mode=list picked=no
+PASS: R-U1-5 date=2026-12-07 mode=dry picked=yes
+PASS: R-U1-6 date=2026-12-07 mode=dry picked=no
+PASS: R-U1-7 date=2026-12-17 mode=live picked=yes
+PASS: R-U1-8 date=2026-12-17 mode=live picked=no
+PASS: R-U1-9 date=2026-12-17 mode=list picked=yes
+PASS: R-U1-10 date=2026-12-17 mode=list picked=no
+PASS: R-U1-11 date=2026-12-17 mode=dry picked=yes
+PASS: R-U1-12 date=2026-12-17 mode=dry picked=no
+PASS: R-U1-13 date=2026-12-18 mode=live picked=yes
+PASS: R-U1-14 date=2026-12-18 mode=live picked=no
+PASS: R-U1-15 date=2026-12-18 mode=list picked=yes
+PASS: R-U1-16 date=2026-12-18 mode=list picked=no
+PASS: R-U1-17 date=2026-12-18 mode=dry picked=yes
+PASS: R-U1-18 date=2026-12-18 mode=dry picked=no
+PASS: R-U1-19 date=2026-12-19 mode=live picked=yes
+PASS: R-U1-20 date=2026-12-19 mode=live picked=no
+PASS: R-U1-21 date=2026-12-19 mode=list picked=yes
+PASS: R-U1-22 date=2026-12-19 mode=list picked=no
+PASS: R-U1-23 date=2026-12-19 mode=dry picked=yes
+PASS: R-U1-24 date=2026-12-19 mode=dry picked=no
+PASS: R-U1-25 date=2027-01-01 mode=live picked=yes
+PASS: R-U1-26 date=2027-01-01 mode=live picked=no
+PASS: R-U1-27 date=2027-01-01 mode=list picked=yes
+PASS: R-U1-28 date=2027-01-01 mode=list picked=no
+PASS: R-U1-29 date=2027-01-01 mode=dry picked=yes
+PASS: R-U1-30 date=2027-01-01 mode=dry picked=no
+PASS: R-U1-31 freeze date constant
+PASS: R-SK-1 list-mode pinned skip writes its day record
+PASS: R-SK-2 pinned skip runs watch then export once
+PASS: R-SK-3 export exit 3 records reason and does not publish
+PASS: R-SK-4 writing exporter publishes and exits zero
+PASS: R-SK-5 non-list pinned skip refreshes
+PASS: R-SK-6 dry pinned skip keeps all refresh steps off
+PASS: R-SK-7 publish-off pinned skip keeps refresh steps off
+PASS: R-SK-8 lock stop keeps refresh steps off
+PASS: R-SK-9 last-start stop keeps refresh steps off
+PASS: R-SK-10 superseded U1 rows refresh
+PASS: ADV-SK-1 frozen skip day with a stop-level Go window still refreshes
+PASS: ADV-SK-2 an ingest hook on disk stays unrun on a skip day
+PASS: ADV-SK-2b the same ingest hook runs on a picked day
+PASS: ADV-SK-3 the low-memory stop still refreshes nothing
+PASS: ADV-SK-4 an off-list pick still stops before the refresh
+PASS: ADV-SK-5 the model cap still ends a list day after one model
+PASS: ADV-SK-6 the caught-up stop keeps the model-cycle day record
+PASS: ADV-SK-7 a skip day with no content change exits 3, no push
+PASS: ADV-SK-8 a non-list skip day that pushes exits 0
+PASS: R-U3-1 window=weekly used=79
+PASS: R-U3-2 window=weekly used=80
+PASS: R-U3-3 window=weekly used=80.5
+PASS: R-U3-4 window=weekly used=99
+PASS: R-U3-5 window=weekly used=100
+PASS: R-U3-6 window=monthly used=79
+PASS: R-U3-7 window=monthly used=80
+PASS: R-U3-8 window=monthly used=80.5
+PASS: R-U3-9 window=monthly used=99
+PASS: R-U3-10 window=monthly used=100
+PASS: R-U4-1 nightly timer calendar
+PASS: R-U4-2 freeze attributed to the job guard
+PASS: R-U4-3 go price-copy paragraph restored unchanged
+PASS: R-U4-4 eighty percent stop on either window in README
+PASS: R-U4-5 eighty percent stop on either window in routine
+PASS: R-U4-6 no old timer calendar in README
+PASS: R-DT-5 a picked day with ingest outputs exports through the job-output list
+PASS: R-DT-5b an unrelated tracked change fails the job with the list passed
+PASS: R-DT-6 job-output list contents
+PASS: ADV-DT-11 the job passes the seven paths and no other value: normal picked day
+PASS: ADV-DT-11 the job passes the seven paths and no other value: FR-25 skip day
+PASS: ADV-DT-11 the job passes the seven paths and no other value: list mode picked day
+PASS: ADV-DT-11 the job passes the seven paths and no other value: list mode skip day
+PASS: ADV-DT-12 a publish-off run and a dry run pass no export call, so no extra path
+PASS: ADV-DT-13 two successive days export when local main equals origin/main
+PASS: ADV-DT-14 two successive days export when local main holds an unpublished commit
+PASS: ADV-DT-15 with evidence.json restored after day 1, day 2 exports through the six listed paths
+PASS: ADV-DT-23 three successive days each export and each published revision rises by one
+PASS: ADV-DT-24 a day with an unlisted tracked change exits 2 and writes no evidence file
+PASS: ADV-DT-25 a skip day then a publish day export and publish a new revision
+PASS: ADV-DT-26 every export call of a three-day run passes exactly seven paths
+PASS: ADV-DT-28 a day whose seventh path was deleted from the work tree still exports a valid document
+PASS: SR-G2 standing fixtures parse and hold labeled values
+=== Total: 111 checks (PASS=111, FAIL=0) ===
+
+ ✓ tests/meta/standing-routine.test.ts (111 tests) 296760ms
+   ✓ SR-W job-copy behavior (6)
+     ✓ SR-G1 guard: a docs change publishes with no evidence write 4256ms
+     ✓ SR-W1 watch then export once before the publish commit 4074ms
+     ✓ SR-W2 scoreless day still publishes the evidence change 4030ms
+     ✓ SR-W3 exporter exit 3 publishes nothing and records the reason 3468ms
+     ✓ SR-W4 exporter exit 2 fails the job and commits nothing 3330ms
+     ✓ SR-W5 leak in the evidence candidate refuses the push 4007ms
+   ✓ FR-24 U1 Go freeze guard table (31)
+     ✓ R-U1-1 date=2026-12-07 mode=live picked=yes 3532ms
+     ✓ R-U1-2 date=2026-12-07 mode=live picked=no 7622ms
+     ✓ R-U1-3 date=2026-12-07 mode=list picked=yes 8449ms
+     ✓ R-U1-4 date=2026-12-07 mode=list picked=no 2616ms
+     ✓ R-U1-5 date=2026-12-07 mode=dry picked=yes 1954ms
+     ✓ R-U1-6 date=2026-12-07 mode=dry picked=no 1739ms
+     ✓ R-U1-7 date=2026-12-17 mode=live picked=yes 3514ms
+     ✓ R-U1-8 date=2026-12-17 mode=live picked=no 2619ms
+     ✓ R-U1-9 date=2026-12-17 mode=list picked=yes 3696ms
+     ✓ R-U1-10 date=2026-12-17 mode=list picked=no 8089ms
+     ✓ R-U1-11 date=2026-12-17 mode=dry picked=yes 1999ms
+     ✓ R-U1-12 date=2026-12-17 mode=dry picked=no 1782ms
+     ✓ R-U1-13 date=2026-12-18 mode=live picked=yes 3868ms
+     ✓ R-U1-14 date=2026-12-18 mode=live picked=no 2650ms
+     ✓ R-U1-15 date=2026-12-18 mode=list picked=yes 3977ms
+     ✓ R-U1-16 date=2026-12-18 mode=list picked=no 2648ms
+     ✓ R-U1-17 date=2026-12-18 mode=dry picked=yes 2011ms
+     ✓ R-U1-18 date=2026-12-18 mode=dry picked=no 1767ms
+     ✓ R-U1-19 date=2026-12-19 mode=live picked=yes 3902ms
+     ✓ R-U1-20 date=2026-12-19 mode=live picked=no 2623ms
+     ✓ R-U1-21 date=2026-12-19 mode=list picked=yes 4022ms
+     ✓ R-U1-22 date=2026-12-19 mode=list picked=no 2635ms
+     ✓ R-U1-23 date=2026-12-19 mode=dry picked=yes 2013ms
+     ✓ R-U1-24 date=2026-12-19 mode=dry picked=no 1743ms
+     ✓ R-U1-25 date=2027-01-01 mode=live picked=yes 3950ms
+     ✓ R-U1-26 date=2027-01-01 mode=live picked=no 2701ms
+     ✓ R-U1-27 date=2027-01-01 mode=list picked=yes 4046ms
+     ✓ R-U1-28 date=2027-01-01 mode=list picked=no 2765ms
+     ✓ R-U1-29 date=2027-01-01 mode=dry picked=yes 2007ms
+     ✓ R-U1-30 date=2027-01-01 mode=dry picked=no 1728ms
+   ✓ FR-25 skip-day refresh table (10)
+     ✓ R-SK-1 list-mode pinned skip writes its day record 2615ms
+     ✓ R-SK-2 pinned skip runs watch then export once 2741ms
+     ✓ R-SK-3 export exit 3 records reason and does not publish 1897ms
+     ✓ R-SK-4 writing exporter publishes and exits zero 8234ms
+     ✓ R-SK-5 non-list pinned skip refreshes 2722ms
+     ✓ R-SK-6 dry pinned skip keeps all refresh steps off 1741ms
+     ✓ R-SK-7 publish-off pinned skip keeps refresh steps off 1789ms
+     ✓ R-SK-9 last-start stop keeps refresh steps off 1839ms
+   ✓ Phase 2d adversarial: the old skip stays dead (9)
+     ✓ ADV-SK-1 frozen skip day with a stop-level Go window still refreshes 2736ms
+     ✓ ADV-SK-2 an ingest hook on disk stays unrun on a skip day 2725ms
+     ✓ ADV-SK-2b the same ingest hook runs on a picked day 3946ms
+     ✓ ADV-SK-4 an off-list pick still stops before the refresh 1855ms
+     ✓ ADV-SK-5 the model cap still ends a list day after one model 9233ms
+     ✓ ADV-SK-6 the caught-up stop keeps the model-cycle day record 3835ms
+     ✓ ADV-SK-7 a skip day with no content change exits 3, no push 1893ms
+     ✓ ADV-SK-8 a non-list skip day that pushes exits 0 13012ms
+   ✓ FR-24 U3 monthly 80 percent stop table (10)
+     ✓ R-U3-1 window=weekly used=79 1989ms
+     ✓ R-U3-2 window=weekly used=80 1991ms
+     ✓ R-U3-3 window=weekly used=80.5 1829ms
+     ✓ R-U3-4 window=weekly used=99 1838ms
+     ✓ R-U3-5 window=weekly used=100 1862ms
+     ✓ R-U3-6 window=monthly used=79 2023ms
+     ✓ R-U3-7 window=monthly used=80 1988ms
+     ✓ R-U3-8 window=monthly used=80.5 1892ms
+     ✓ R-U3-9 window=monthly used=99 1878ms
+     ✓ R-U3-10 window=monthly used=100 1900ms
+   ✓ FR-26 job-output rows (3)
+     ✓ R-DT-5 a picked day with ingest outputs exports through the job-output list 3059ms
+     ✓ R-DT-5b an unrelated tracked change fails the job with the list passed 3040ms
+     ✓ R-DT-6 the job-output list equals the six ingest outputs plus evidence.json and no other path 3055ms
+   ✓ Phase 2e adversarial job rows (13)
+     ✓ ADV-DT-11 the job passes the seven paths and no other value: normal picked day 3059ms
+     ✓ ADV-DT-11 the job passes the seven paths and no other value: FR-25 skip day 1919ms
+     ✓ ADV-DT-11 the job passes the seven paths and no other value: list mode picked day 3126ms
+     ✓ ADV-DT-11 the job passes the seven paths and no other value: list mode skip day 1953ms
+     ✓ ADV-DT-12 a publish-off run and a dry run pass no export call, so no extra path 4922ms
+     ✓ ADV-DT-13 two successive days export when local main equals origin/main 7197ms
+     ✓ ADV-DT-14 two successive days export when local main holds an unpublished commit 12278ms
+     ✓ ADV-DT-15 with evidence.json restored after day 1, day 2 exports through the six listed paths 7804ms
+     ✓ ADV-DT-23 three successive days each export and each published revision rises by one 11412ms
+     ✓ ADV-DT-24 a day with an unlisted tracked change exits 2 and writes no evidence file 7107ms
+     ✓ ADV-DT-25 a skip day then a publish day export and publish a new revision 6687ms
+     ✓ ADV-DT-26 every export call of a three-day run passes exactly seven paths 8166ms
+     ✓ ADV-DT-28 a day whose seventh path was deleted from the work tree still exports a valid document 7788ms
+
+ Test Files  1 passed (1)
+      Tests  111 passed (111)
+   Start at  13:40:27
+   Duration  296.89s (tests 100%)
+
+JSON report written to /home/daniebo/Desktop/lending-desk-bench/harness/results.json
