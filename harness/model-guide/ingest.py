@@ -114,9 +114,10 @@ def task_counts(tasks):
     """The tasks and the known tasks per first route and role (FR-3).
 
     The grouping is the same as `outcomes_tasks.downstream`: first route and
-    role. A task is known when it has a gate verdict (PASS or FAIL) or when
-    it is accepted. A group of the task list keeps its entry even with no
-    known task, so `accepted <= known <= tasks` holds by construction."""
+    role. A task is known when its own round ends with a verdict: the field
+    `known` of the task list is true. The gate list and the accepted flag do
+    not decide. A group of the task list keeps its entry even with no known
+    task."""
     stats = {}
     for task in tasks:
         if not isinstance(task, dict):
@@ -127,11 +128,7 @@ def task_counts(tasks):
             continue
         item = stats.setdefault((route, role.lower()), {"tasks": 0, "known": 0})
         item["tasks"] += 1
-        verdicts = [gate.get("verdict") for gate in task.get("gates") or []
-                    if isinstance(gate, dict)]
-        if task.get("accepted") or any(
-                verdict in ("PASS", "FAIL") for verdict in verdicts):
-            item["known"] += 1
+        item["known"] += 1 if task.get("known") is True else 0
     return stats
 
 

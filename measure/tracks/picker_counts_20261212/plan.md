@@ -108,7 +108,7 @@ archived track `real_work_rows_20261211` and the daily job use this command.
 
 ## Phase 2: Green
 
-- [ ] 2.1 Change the known rule in `harness/model-guide/ingest.py`, function
+- [~] 2.1 Change the known rule in `harness/model-guide/ingest.py`, function
   `task_counts`, in one line. A task is known when the field `known` of the
   task list is true. Keep the accepted count as it is. Owner role:
   jr-green.

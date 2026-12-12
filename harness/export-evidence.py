@@ -2136,7 +2136,8 @@ def read_outcomes_db(db_path, required=False):
     try:
         try:
             cursor = connection.execute(
-                "SELECT id, started_at, role, route, result FROM runs")
+                "SELECT id, started_at, role, route, result FROM runs "
+                "WHERE substr(coalesce(notes, ''), 1, 9) <> 'inferred:'")
             fetched = cursor.fetchall()
         except sqlite3.Error as exc:
             raise Fail("outcomes-db: cannot read table runs: %s" % exc)
