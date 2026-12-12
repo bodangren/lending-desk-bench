@@ -1,0 +1,61 @@
+# Green log — picker_counts_20261212 — Phase 2 (jr-green)
+
+Date: 2026-12-12
+Run: run_id 10322
+Route: claude-agent/sonnet#high (model family: claude)
+Red model: opencode/deepseek-v4.1-flash#high (run 10318, family deepseek): different family.
+phase_base_sha: ea6f4c83ef514998ab5be70c751192d6df8854e7
+role_base_sha: ea6f4c83ef514998ab5be70c751192d6df8854e7
+Status: blocked. No implementation commit. Tasks 2.1 to 2.4 stay `[ ]`.
+
+## What ran
+
+Task 2.1 edit (`harness/model-guide/ingest.py`, `task_counts`): the three-line
+gate-list condition became `item["known"] += 1 if task.get("known") is True else 0`.
+Task 2.2 edit (`harness/export-evidence.py`, `read_outcomes_db`): the query
+gained `WHERE substr(coalesce(notes, ''), 1, 9) <> 'inferred:'`.
+The patch is kept at `/tmp/pg-green/green-partial.patch`. The tree was restored.
+
+## Results with both edits
+
+- `tests/meta/evidence-file.test.ts`: exit 0, 167 passed. EV-132a, its guard case, and EV-129 pass.
+- `schedule-tests/ingest-known.test.ts`: exit 1, 1 failed | 3 passed.
+  - The new FR-1 case passes.
+  - The existing case `FR-3: the producer row holds the known count of the task list` fails:
+    `the known count of the producer row: expected +0 to be 2`.
+
+## Why it blocks
+
+The existing FR-3 case builds a fixture OpenCode database. Its work sessions end with the
+text "the work is done" and hold no verdict. The task list comes from the real
+`outcomes_tasks.py`, so the `known` field reads false for all 3 tasks. The case expects
+`known` 2 from the gate list (a PASS acceptance and a FAIL gate). That is the old rule that
+FR-1 removes. No implementation of the `known` field can give 2 here and also 1 in the new
+FR-1 case. A rule of `known or accepted` gives 1, not 2. The case contradicts the specification.
+The case is committed test code. This role may not edit it.
+
+## Handoff
+
+A Mid Red retry must update the existing FR-3 case `FR-3: the producer row holds the known
+count of the task list` in `harness/schedule-tests/ingest-known.test.ts`. Choose one of:
+(a) give the fixture work sessions a verdict text so the `known` field reads true for 2 of 3
+tasks and the accepted count stays 1; or
+(b) change the expected `known` to 0 and keep `tasks` 3 and `accepted` 1.
+Option (a) keeps the case meaningful. Also correct the file header comment, which names the
+old expected counts. Then rerun Green with `/tmp/pg-green/green-partial.patch` (a one-line
+ingest change and a two-line exporter change). Task 2.3 (rebuild of `evidence.json`) was not
+started. The exporter also needs the ingest run in the daily job to refresh the known counts
+in the model-guide input; check that source before the rebuild.
+
+Facts changed: none.
+
+MEASURE_AGENT_RESULT
+run_id: 10322
+route: claude-agent/sonnet#high
+family: claude
+role: measure-jr-green
+status: blocked
+phase_base_sha: ea6f4c83ef514998ab5be70c751192d6df8854e7
+role_base_sha: ea6f4c83ef514998ab5be70c751192d6df8854e7
+handoff: Request a Mid Red retry for the existing FR-3 case (see "Handoff" above).
+END_MEASURE_AGENT_RESULT
