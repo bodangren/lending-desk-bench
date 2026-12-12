@@ -1,0 +1,45 @@
+Closeout for track site_prose_20261206 (record 70e5c57)
+
+Pre-closeout HEAD ef39b3b; final acceptance audited tree ef39b3b: provenance matches.
+Archive commit 70e5c57: git mv measure/tracks/site_prose_20261206 -> measure/archive/site_prose_20261206; registry, index, tech-debt, manifest updated.
+
+Commands:
+$ python3 measure_interphase_checks.py closeout --repo . --track site_prose_20261206
+(pre-move dry run: seven pre-closeout structural FAILs, resolved by the closeout;
+ after the archive commit: PASS: closeout checks passed, exit 0)
+
+$ heavy-run.sh -c PROJECT_LINT (test-strategy.md section 3.3)
+LINT_EXIT=0
+
+$ heavy-run.sh -c 'cd harness && env -u BENCH_TRACK BENCH_META=1 npx vitest run tests/meta/docs-ops-registration.test.ts tests/meta/go-pricing-legacy-consumers.test.ts --maxWorkers=1'
+Test Files  2 passed (2)  Tests  16 passed (16)  exit 0
+
+$ heavy-run.sh -c 'cd harness && BENCH_META=1 npx vitest run site-tests/prose-budget.test.ts site-tests/one-header.test.ts model-guide-tests/update-pages.test.ts --maxWorkers=1'
+Test Files  3 passed (3)  Tests  44 passed (44)  exit 0
+
+Full-suite evidence (not re-run, bounded): final-accept-gate-logic-ef39b3b.log and
+final-accept-gate-change-ef39b3b.log, 72 files, 1631 tests, exit 0 each.
+
+A9 pre-move grep: no tracked test, script, README or harness file reads
+measure/tracks/site_prose_20261206; only the track's own documents, its run logs
+and audit records, and historic picker_counts_20261212 run records carry the path.
+harness/site-tests/prose-budget.test.ts:2 names only the loose track id in a comment.
+
+Role gate:
+$ python3 measure_interphase_checks.py role-gate --repo . --role measure-closeout \
+    --track site_prose_20261206 --phase "Phase 3c: Review and acceptance after the fix round" \
+    --baseline 93b630b \
+    --result-file measure/runs/site_prose_20261206/closeout-70e5c57.json \
+    --log-file measure/runs/site_prose_20261206/closeout-70e5c57.log
+MEASURE_AGENT_RESULT
+role: measure-closeout
+status: complete
+track: site_prose_20261206
+phase: Phase 3c: Review and acceptance after the fix round
+commits: archive 70e5c57; closeout record commit follows
+tests_run: no code or test change; A9 post-move project gates PROJECT_LINT exit 0, PROJECT_CHECKS 16 tests exit 0, PROJECT_TESTS 44 tests exit 0 (closeout-project-gate-ef39b3b.log); final acceptance full gates 72 files 1631 tests at the unchanged product tree ef39b3b; closeout interphase check PASS
+files_changed: measure/archive/site_prose_20261206/ (plan, metadata, manifest); measure/tracks.md; measure/index.md; measure/tech-debt.md; measure/runs/site_prose_20261206/ (closeout-project-gate-ef39b3b.log, closeout-70e5c57.json and .log)
+plan_updates: task 3e.3 is [x] with the pre-closeout HEAD ef39b3b on the first line; the (deferred:closeout) text is removed and a history clause stays; no other task line changed
+known_failures: none
+handoff: Track archived and the registry is true. The final acceptance binds ef39b3b, which equals the pre-closeout HEAD: the provenance matches. F5 (the removed review.json copy step of harness/model-guide/update.sh, 48e0e57) is deferred to the card review_json_refresh_20261212; the orchestrator creates it. The model-family overlaps, the five failed spec review rounds and the notes N1 to N5 are recorded in the manifest and in measure/tech-debt.md. The untracked .opencode/, harness/harness/ and harness/wt.txt paths stay PM-owned and unstaged.
+END_MEASURE_AGENT_RESULT
