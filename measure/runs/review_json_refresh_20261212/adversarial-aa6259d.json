@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "role": "adversarial-testing",
+  "track": "review_json_refresh_20261212",
+  "phase": "Phase 2: Green",
+  "baseline_sha": "98d80c592372e109cf396599aad0dcd41ed2c9e9",
+  "phase_base_sha": "98d80c592372e109cf396599aad0dcd41ed2c9e9",
+  "role_base_sha": "aa6259d458c8d2f9e968718d0c28c021bedb529f",
+  "audited_head_sha": "aa6259d458c8d2f9e968718d0c28c021bedb529f",
+  "status": "pass",
+  "summary": "All 13 fixture cases passed at aa6259d. The update refused both private inputs and the output link. No case added an HTML page.",
+  "blocking_findings": [],
+  "nonblocking_findings": [],
+  "evidence": [
+    "run_id 10536; Red also used OpenAI. Green used GLM.",
+    "Route: openai/gpt-6.2-astra#high. Red used openai/gpt-6-luna, the same provider family. Green used GLM, a different family.",
+    "Green changed only harness/model-guide/update.sh in the product. The other seven phase paths hold Green records or the plan.",
+    "update.sh:79-92 compares file modification times, not dates in names. The middle of three common-prefix names won when its modification time was greatest.",
+    "FR-1 compares the selected score with published bytes, not publication time. A differing older score with an incomplete route replaced an existing review.json.",
+    "Without a published file, an incomplete route produced no commit. A directory with a .json suffix also produced no commit.",
+    "Four cases passed at review-refresh-adversarial.test.ts:131-141. Malformed and empty scores exited 2 with input-check: scores, with or without published bytes. guide.ts rejected them before the leak check.",
+    "The symlink case kept the link, the target bytes, docs, the Git index and HEAD unchanged. The update printed the exact refusal line.",
+    "The field and path cases each returned 2 and printed only update: leak docs/assets/data/review.json. Both preserved docs, the Git index and HEAD.",
+    "The flagless run wrote only the two preview files. The --no-commit run wrote the score but did not stage it or commit it.",
+    "The second publication run printed update: no change and preserved all docs bytes and HEAD. Each call checked the docs HTML inventory and Git history for added pages.",
+    "A4: track_incomplete returned 2 for two [~] tasks and 0 for two [x] tasks in a temporary plan. No role gate ran.",
+    "A5: the track plan contains neither an all-checks-pass claim nor a PASS=N, FAIL=0 claim. The Red and Green logs distinguish their exit codes.",
+    "A7: the private field case combined the new_lines key and never on one JSON line. The leak check refused it.",
+    "R6 at update-pages.test.ts:550-565 proves the default exporter path by source text, as the strategy specifies. It does not exercise exporter execution.",
+    "Graph checkpoint: no-report-warranted. The existing graph identified main as a caller of readTrackARank. The current source confirmed the call at guide.ts:639."
+  ],
+  "commands": [
+    "git rev-parse HEAD -> aa6259d458c8d2f9e968718d0c28c021bedb529f",
+    "git diff --numstat 98d80c5 aa6259d -> eight paths; update.sh is the only product file",
+    "git diff --exit-code 8eec15a aa6259d -- harness/model-guide/preview.sh harness/cron-daily.sh harness/export-evidence.py -> exit 0",
+    "git show 48e0e57^:harness/model-guide/update.sh -> the old complete-route test applied only without a published file",
+    "TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && TMPDIR=/tmp/pg-green RESULT_FILE=/tmp/pg-green/review-refresh-10536.json BENCH_META=1 npm_config_offline=true npx vitest run model-guide-tests/review-refresh-adversarial.test.ts --maxWorkers=1' -> exit 0; 1 file passed, 13 tests passed",
+    "heavy-run, track_incomplete on a temporary two-task plan -> [~]: 2, [x]: 0",
+    "repo-graph callers /tmp/opencode/site-prose-f99d56d-graph.db readTrackARank --depth 1 -> main, ./model-guide/guide.ts"
+  ],
+  "changed_files": [
+    "harness/model-guide-tests/review-refresh-adversarial.test.ts",
+    "measure/runs/review_json_refresh_20261212/adversarial-aa6259d.json",
+    "measure/runs/review_json_refresh_20261212/adversarial-aa6259d.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-astra#high",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 5,
+      "evidence": "The 13 passing cases checked selection, refusal, first publication, replacement and the second run."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 4,
+      "evidence": "The new cases run the real update and Git; update-pages.test.ts:561 checks exporter source instead of executing it."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 5,
+      "evidence": "git diff --numstat 98d80c5 aa6259d lists only update.sh, Green records and the plan."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 5,
+      "evidence": "The single-file heavy-run exited 0; each result cites the fixture case, source, or command."
+    }
+  ]
+}

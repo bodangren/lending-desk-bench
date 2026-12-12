@@ -1,0 +1,45 @@
+run_id 10536
+Route: openai/gpt-6.2-astra#high
+Red family overlap: OpenAI. Green family: GLM.
+Audited HEAD and role base: aa6259d458c8d2f9e968718d0c28c021bedb529f
+Phase base: 98d80c592372e109cf396599aad0dcd41ed2c9e9
+Command: TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && TMPDIR=/tmp/pg-green RESULT_FILE=/tmp/pg-green/review-refresh-10536.json BENCH_META=1 npm_config_offline=true npx vitest run model-guide-tests/review-refresh-adversarial.test.ts --maxWorkers=1'
+
+ RUN  v5.1.2 /home/daniebo/Desktop/lending-desk-bench/harness
+
+ ✓ model-guide-tests/review-refresh-adversarial.test.ts (13 tests) 26240ms
+   ✓ publishes once, then reports no change for the equal score 3967ms
+   ✓ selects the newest modification time among files with the same prefix 2373ms
+   ✓ replaces differing published bytes even when the only score predates the publication 2372ms
+   ✓ refuses malformed score bytes with baseline=true 1169ms
+   ✓ refuses malformed score bytes with baseline=false 1162ms
+   ✓ refuses empty score bytes with baseline=true 1026ms
+   ✓ refuses empty score bytes with baseline=false 1004ms
+   ✓ ignores a directory named like a score and does not publish an incomplete first score 5706ms
+   ✓ refuses a private field in the score before writing docs 2020ms
+   ✓ refuses a private path in the score before writing docs 2121ms
+   ✓ keeps docs unchanged without --docs and writes only preview data 1053ms
+   ✓ writes the checked score without a commit in --no-commit mode 2206ms
+
+ Test Files  1 passed (1)
+      Tests  13 passed (13)
+   Start at  13:31:24
+   Duration  26.39s (tests 100%)
+
+JSON report written to /tmp/pg-green/review-refresh-10536.json
+Exit: 0
+The JSON reporter also lists the fast symlink case: passed.
+A4: track_incomplete returned 2 for [~] and 0 for [x].
+
+MEASURE_AGENT_RESULT
+role: measure-adversarial-testing
+status: complete
+track: review_json_refresh_20261212
+phase: Phase 2: Green
+commits: This log accompanies the adversarial test commit.
+tests_run: heavy-run on model-guide-tests/review-refresh-adversarial.test.ts at aa6259d; exit 0, 13 passed.
+files_changed: harness/model-guide-tests/review-refresh-adversarial.test.ts; measure/runs/review_json_refresh_20261212/adversarial-aa6259d.json; measure/runs/review_json_refresh_20261212/adversarial-aa6259d.log
+plan_updates: Task 2.3 uses separate orchestrator bookkeeping.
+known_failures: none in the adversarial file
+handoff: Run the role gate on phase base 98d80c5 and audited HEAD aa6259d. The role ran no gate.
+END_MEASURE_AGENT_RESULT
