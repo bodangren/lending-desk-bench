@@ -14,7 +14,7 @@ import {
 } from "node:fs";
 import { createHash } from "node:crypto";
 import { tmpdir } from "node:os";
-import { join, resolve } from "node:path";
+import { join, resolve, sep } from "node:path";
 import { afterAll, describe, expect, it } from "vitest";
 
 /**
@@ -249,6 +249,12 @@ function scoresDirOf(root: string): string {
   return dir;
 }
 
+function writeScoreFile(root: string, contents: string): string {
+  const file = join(scoresDirOf(root), "mg-2026-11a.json");
+  writeFileSync(file, contents);
+  return file;
+}
+
 /** SHA-256 of every file of the temp tree, used to prove a refused run
  * changes nothing. */
 function treeHashes(root: string): Record<string, string> {
@@ -285,15 +291,26 @@ function docsBytes(root: string): Record<string, string | null> {
   return out;
 }
 /** A temp repo with docs pages, data files, and the export pair. */
-function updateRepo(tag: string, withScores: boolean): { root: string; manifest: string } {
+function updateRepo(tag: string): { root: string; manifest: string } {
   const root = tempDir(tag);
   mkdirSync(join(root, "harness"), { recursive: true });
+  const liveScores = join(SOURCE, "data", "review-scores");
+  const generatedCache = join(SOURCE, "__pycache__");
   cpSync(SOURCE, join(root, "harness", "model-guide"), {
     recursive: true,
-    // The real approval record stays out of every fixture; a case that
-    // needs consent writes its own record after the copy.
-    filter: (source) => !source.endsWith("publish-approval.md"),
+    // Exclude live scores, generated cache files, and approval. Cases add
+    // their own score and consent fixtures when they need them.
+    filter: (source) =>
+      !source.endsWith("publish-approval.md") &&
+      source !== liveScores &&
+      !source.startsWith(`${liveScores}${sep}`) &&
+      source !== generatedCache &&
+      !source.startsWith(`${generatedCache}${sep}`),
   });
+  expect(
+    existsSync(join(root, "harness", "model-guide", "data", "review-scores")),
+    "the fixture does not copy live review scores",
+  ).toBe(false);
   mkdirSync(join(root, "docs", "assets", "css"), { recursive: true });
   mkdirSync(join(root, "docs", "assets", "data"), { recursive: true });
   writeFileSync(join(root, "docs", "index.html"), INDEX_HTML);
@@ -306,11 +323,6 @@ function updateRepo(tag: string, withScores: boolean): { root: string; manifest:
     printAuditData(tag),
     join(root, "harness", "model-guide", "data", "print-audit-2026-11.json"),
   );
-  if (withScores) {
-    const scoresDir = join(root, "harness", "model-guide", "data", "review-scores");
-    mkdirSync(scoresDir, { recursive: true });
-    writeFileSync(join(scoresDir, "mg-2026-11a.json"), scoreDoc());
-  }
   mkdirSync(join(root, "fixture-b"), { recursive: true });
   for (const name of [OUTCOMES_NAME, AA_NAME, ALLOWED_NAME, MANIFEST_NAME]) {
     copyFileSync(join(PAGE_B, name), join(root, "fixture-b", name));
@@ -358,7 +370,7 @@ const PAGE_PATHS = [join("docs", "index.html")].sort();
 
 describe("the weekly update page refresh (spec FR-3)", () => {
   it("P1: the approved run commits the two data files plus index.html and no removed page", () => {
-    const { root, manifest } = updateRepo("pages-commit", false);
+    const { root, manifest } = updateRepo("pages-commit");
     approve(root);
     const commits = git(root, ["rev-list", "--count", "HEAD"]);
 
@@ -372,7 +384,7 @@ describe("the weekly update page refresh (spec FR-3)", () => {
   });
 
   it("P3: the rebuild runs through preview.sh and guide.ts, so fixture data reaches the pages", () => {
-    const { root, manifest } = updateRepo("pages-marker", false);
+    const { root, manifest } = updateRepo("pages-marker");
     approve(root);
 
     const result = runDocsUpdate(root, manifest);
@@ -387,7 +399,7 @@ describe("the weekly update page refresh (spec FR-3)", () => {
   });
 
   it("P4: a rerun with unchanged data exits 0 and makes no commit", () => {
-    const { root, manifest } = updateRepo("pages-rerun", false);
+    const { root, manifest } = updateRepo("pages-rerun");
     approve(root);
 
     const first = runDocsUpdate(root, manifest);
@@ -401,7 +413,7 @@ describe("the weekly update page refresh (spec FR-3)", () => {
   });
 
   it("P5: staging uses explicit paths, so an unrelated dirty file stays uncommitted", () => {
-    const { root, manifest } = updateRepo("pages-explicit", false);
+    const { root, manifest } = updateRepo("pages-explicit");
     approve(root);
     writeFileSync(
       join(root, "docs", "methodology.html"),
@@ -419,7 +431,7 @@ describe("the weekly update page refresh (spec FR-3)", () => {
   });
 
   it("F7: a missing overview template refuses before any commit", () => {
-    const { root, manifest } = updateRepo("pages-no-overview", false);
+    const { root, manifest } = updateRepo("pages-no-overview");
     approve(root);
     rmSync(join(root, "harness", "model-guide", "pages", "guide-section.html"));
     const before = treeHashes(root);
@@ -432,7 +444,7 @@ describe("the weekly update page refresh (spec FR-3)", () => {
   });
 
   it("F9a: a commit prints one update: committed line per committed path", () => {
-    const { root, manifest } = updateRepo("pages-log", false);
+    const { root, manifest } = updateRepo("pages-log");
     approve(root);
 
     const result = runDocsUpdate(root, manifest);
@@ -445,7 +457,7 @@ describe("the weekly update page refresh (spec FR-3)", () => {
   });
 
   it("F9b: a no-op prints update: no change and exits 0", () => {
-    const { root, manifest } = updateRepo("pages-noop", false);
+    const { root, manifest } = updateRepo("pages-noop");
     approve(root);
 
     const first = runDocsUpdate(root, manifest);
@@ -459,11 +471,12 @@ describe("the weekly update page refresh (spec FR-3)", () => {
   });
 
   it("R1: a newer score replaces review.json and is listed in the commit", () => {
-    const { root, manifest } = updateRepo("review-newer", true);
+    const { root, manifest } = updateRepo("review-newer");
     approve(root);
+    const scorePath = writeScoreFile(root, scoreDoc());
     const reviewPath = join(root, DATA_DIR, "review.json");
     writeFileSync(reviewPath, scoreCompleteTwo());
-    const expected = readFileSync(join(scoresDirOf(root), "mg-2026-11a.json"));
+    const expected = readFileSync(scorePath);
 
     const result = runDocsUpdate(root, manifest);
 
@@ -476,9 +489,9 @@ describe("the weekly update page refresh (spec FR-3)", () => {
   });
 
   it("R2: an equal score does not change review.json or add it to the commit", () => {
-    const { root, manifest } = updateRepo("review-equal", true);
+    const { root, manifest } = updateRepo("review-equal");
     approve(root);
-    const scorePath = join(scoresDirOf(root), "mg-2026-11a.json");
+    const scorePath = writeScoreFile(root, scoreDoc());
     const reviewPath = join(root, DATA_DIR, "review.json");
     copyFileSync(scorePath, reviewPath);
 
@@ -491,12 +504,9 @@ describe("the weekly update page refresh (spec FR-3)", () => {
   });
 
   it("R3: a score with no complete route is not published without a baseline", () => {
-    const { root, manifest } = updateRepo("review-incomplete", false);
+    const { root, manifest } = updateRepo("review-incomplete");
     approve(root);
-    writeFileSync(
-      join(scoresDirOf(root), "mg-2026-11a.json"),
-      scoreIncomplete(),
-    );
+    writeScoreFile(root, scoreIncomplete());
     const reviewPath = join(root, DATA_DIR, "review.json");
 
     const result = runDocsUpdate(root, manifest);
@@ -507,12 +517,9 @@ describe("the weekly update page refresh (spec FR-3)", () => {
   });
 
   it("R4: a complete score without a baseline is published in the commit", () => {
-    const { root, manifest } = updateRepo("review-first-publish", false);
+    const { root, manifest } = updateRepo("review-first-publish");
     approve(root);
-    writeFileSync(
-      join(scoresDirOf(root), "mg-2026-11a.json"),
-      scoreComplete(),
-    );
+    writeScoreFile(root, scoreComplete());
     const reviewPath = join(root, DATA_DIR, "review.json");
 
     const result = runDocsUpdate(root, manifest);
@@ -526,8 +533,9 @@ describe("the weekly update page refresh (spec FR-3)", () => {
   });
 
   it("R5: the refresh creates and commits no removed HTML page", () => {
-    const { root, manifest } = updateRepo("review-no-pages", true);
+    const { root, manifest } = updateRepo("review-no-pages");
     approve(root);
+    writeScoreFile(root, scoreDoc());
 
     const result = runDocsUpdate(root, manifest);
 
@@ -540,12 +548,9 @@ describe("the weekly update page refresh (spec FR-3)", () => {
   });
 
   it("R6: the exporter reads the path written by the refresh", () => {
-    const { root, manifest } = updateRepo("review-exporter-path", false);
+    const { root, manifest } = updateRepo("review-exporter-path");
     approve(root);
-    writeFileSync(
-      join(scoresDirOf(root), "mg-2026-11a.json"),
-      scoreComplete(),
-    );
+    writeScoreFile(root, scoreComplete());
 
     const result = runDocsUpdate(root, manifest);
     const writtenPath = join(DATA_DIR, "review.json");

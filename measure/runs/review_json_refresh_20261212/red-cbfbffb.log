@@ -171,3 +171,18 @@ files: harness/model-guide-tests/update-pages.test.ts, measure/runs/review_json_
 status: Red evidence committed; mid-red gate passed
 handoff: Phase 1 Red work is complete; Green may begin.
 END_MEASURE_AGENT_RESULT
+
+## Hermetic fixture correction
+
+The fixtures now exclude the live `data/review-scores` directory, the generated
+`__pycache__` directory, and the approval file. Each score-dependent case writes
+its own score fixture. The remaining copied data files are tracked project inputs.
+Every fixture asserts that no review-scores directory was copied.
+
+The single-file heavy-run command was rerun after this correction. It exited 1
+with the expected failures: R1, R4, and R6. The other 10 cases passed, including
+P1, P3, P4, P5, F7, F9a, F9b, R2, R3, and R5. P3 passed without a `--scores` input.
+Captured output: `/tmp/pg-green/update-pages-hermetic.log`.
+
+This run proves independence by checking each fixture lacks `review-scores`
+before any case writes a synthetic score. No live score file was moved or read.
