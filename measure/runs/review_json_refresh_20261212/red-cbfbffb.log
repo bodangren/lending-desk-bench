@@ -12,11 +12,11 @@ role: measure-mid-red
 track: review_json_refresh_20261212
 phase: Phase 1: Red
 baseline_sha: cbfbffb21583945d99ece8e5051acb268efbb3cf
-resulting_head: pending
-commits: pending
-status: pending
+resulting_head: fb044dc791fe529db3452c3369f7a298a1cf6c2b
+commits: fb044dc791fe529db3452c3369f7a298a1cf6c2b (Red tests and log)
+status: Red test evidence committed
 red_kind: failing_first
-handoff: pending
+handoff: role gate pending; 1.2 remains in progress
 END_MEASURE_AGENT_RESULT
 
  RUN  v5.1.2 /home/daniebo/Desktop/lending-desk-bench/harness
