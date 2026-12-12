@@ -7,17 +7,6 @@ role_base_sha: cbfbffb21583945d99ece8e5051acb268efbb3cf
 Test command: pending.
 Result: pending.
 
-MEASURE_AGENT_RESULT
-role: measure-mid-red
-track: review_json_refresh_20261212
-phase: Phase 1: Red
-baseline_sha: cbfbffb21583945d99ece8e5051acb268efbb3cf
-resulting_head: fb044dc791fe529db3452c3369f7a298a1cf6c2b
-commits: fb044dc791fe529db3452c3369f7a298a1cf6c2b (Red tests and log)
-status: Red test evidence committed
-handoff: role gate pending; 1.2 remains in progress
-END_MEASURE_AGENT_RESULT
-
 ## Gate retry note
 
 The first role-gate invocation exited 1 because the result block used the
@@ -172,11 +161,10 @@ role: measure-mid-red
 track: review_json_refresh_20261212
 phase: Phase 1: Red
 baseline_sha: cbfbffb21583945d99ece8e5051acb268efbb3cf
-resulting_head: pending
-commits: pending
+resulting_head: 1335024960cc58b45ddad00bccfe90194803a967
+commits: fb044dc791fe529db3452c3369f7a298a1cf6c2b (tests and Red log); 4880d821294b1ad0a0b570eb583e588bba9043da (close task 1.1); 1335024960cc58b45ddad00bccfe90194803a967 (gate-schema correction)
 tests: harness/model-guide-tests/update-pages.test.ts (R1, R4, R6 fail as expected; R2, R3, R5 pass)
 files: harness/model-guide-tests/update-pages.test.ts, measure/runs/review_json_refresh_20261212/red-cbfbffb.log
-status: pending
-red_kind: failing_first
-handoff: pending
+status: Red test evidence committed; gate retry pending
+handoff: role gate pending; 1.2 remains in progress
 END_MEASURE_AGENT_RESULT
