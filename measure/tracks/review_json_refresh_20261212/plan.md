@@ -119,11 +119,29 @@ The expected result is exit 0 with `new_red` 0.
   `cron-daily.sh` after it. A rebind round of the adversarial role follows
   after task 2.4, at the new HEAD, before Review A reruns.
 
-- [ ] 2.4 Green: add `docs/assets/data/review.json` to the `--job-output` case
+- [x] 2.4 Green: add `docs/assets/data/review.json` to the `--job-output` case — `7ee6475`
   list in `harness/cron-daily.sh` (line 1334; one path, no other change), then
   rerun the gates: `PROJECT_LINT`, `PROJECT_CHECKS`, and `PROJECT_TESTS` of
   `test-strategy.md` section 7. Record the logs under
   `measure/runs/review_json_refresh_20261212/`. Owner role: jr-green.
+  Evidence: the change adds the path to the pattern list of the `case "$path"`
+  statement that feeds `EVIDENCE_ARGS+=(--job-output "$path")`. The diff
+  against the track base `8eec15a` is one line in one file. The exporter and
+  `preview.sh` hold an empty diff against `8eec15a`. The committed Red tests
+  hold an empty diff against `980351c`.
+  Targeted Red rerun before the change (heavy-run, one file at a time,
+  `TMPDIR=/tmp/pg-green`, `BENCH_META=1`, `--maxWorkers=1`):
+  `tests/meta/standing-routine.test.ts` exit 1, 10 failed | 104 passed (114).
+  The failures were R-DT-5, R-DT-5b, RJ-D3, RJ-D4, R-DT-6, ADV-DT-11 x4, and
+  ADV-DT-26, all on the seven-path list.
+  After the change: `standing-routine.test.ts` exit 0, 114 passed (114);
+  `evidence-file.test.ts` exit 0, 169 passed (169); `PROJECT_LINT` exit 0;
+  `PROJECT_CHECKS` update-pages 13/13 exit 0, update-exec 6/6 exit 0,
+  update-approval 6/6 exit 0, standing-routine 114/114 exit 0,
+  evidence-file 169/169 exit 0; `PROJECT_TESTS` 13/13 exit 0; the adversarial
+  file 13/13 exit 0. No exit code 75 occurred. Logs:
+  `measure/runs/review_json_refresh_20261212/green-{980351c,red-rerun-980351c,standing-routine-980351c,evidence-file-980351c,lint-980351c,checks-*-980351c,tests-update-pages-980351c,adversarial-980351c}.log`.
+  The two logic gates stay with the final acceptance.
 
 ## Phase 3: Review and acceptance
 

@@ -1,0 +1,23 @@
+
+ RUN  v5.1.2 /home/daniebo/Desktop/lending-desk-bench/harness
+
+ ✓ model-guide-tests/review-refresh-adversarial.test.ts (13 tests) 29857ms
+   ✓ publishes once, then reports no change for the equal score 3780ms
+   ✓ selects the newest modification time among files with the same prefix 2144ms
+   ✓ replaces differing published bytes even when the only score predates the publication 2138ms
+   ✓ refuses malformed score bytes with baseline=true 981ms
+   ✓ refuses malformed score bytes with baseline=false 991ms
+   ✓ refuses empty score bytes with baseline=true 987ms
+   ✓ refuses empty score bytes with baseline=false 1008ms
+   ✓ ignores a directory named like a score and does not publish an incomplete first score 5419ms
+   ✓ refuses a private field in the score before writing docs 2131ms
+   ✓ refuses a private path in the score before writing docs 2051ms
+   ✓ keeps docs unchanged without --docs and writes only preview data 1035ms
+   ✓ writes the checked score without a commit in --no-commit mode 7130ms
+
+ Test Files  1 passed (1)
+      Tests  13 passed (13)
+   Start at  14:31:03
+   Duration  30.00s (tests 100%)
+
+JSON report written to /home/daniebo/Desktop/lending-desk-bench/harness/results.json

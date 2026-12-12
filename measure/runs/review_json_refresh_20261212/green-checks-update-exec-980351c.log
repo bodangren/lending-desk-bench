@@ -1,0 +1,11 @@
+
+ RUN  v5.1.2 /home/daniebo/Desktop/lending-desk-bench/harness
+
+ ✓ model-guide-tests/update-exec.test.ts (6 tests) 22ms
+
+ Test Files  1 passed (1)
+      Tests  6 passed (6)
+   Start at  14:24:32
+   Duration  136ms (tests 54%, import 23%, transform 14%, worker 9%)
+
+JSON report written to /home/daniebo/Desktop/lending-desk-bench/harness/results.json

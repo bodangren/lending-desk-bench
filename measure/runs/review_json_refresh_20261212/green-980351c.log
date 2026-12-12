@@ -1,0 +1,119 @@
+# Green log — review_json_refresh_20261212 (task 2.4)
+
+- Role: jr-green
+- Phase: Phase 2: Green
+- Base: phase_base_sha = role_base_sha = 980351cddc662f102c40678053463d217730f935
+- run_id: 10551
+- Route: minimax-cn-coding-plan/MiniMax-M3.1-Flash
+- Model family: minimax
+- Implementation commit: `7ee6475` — `fix(review_json_refresh): add review.json
+  to the daily job-output list`
+
+## Change
+
+`harness/cron-daily.sh` only. The pattern list of the `case "$path" in`
+statement that feeds `EVIDENCE_ARGS+=(--job-output "$path")` (line 1334) gains
+the path `docs/assets/data/review.json`. The list holds eight paths now.
+
+The diff against the track base `8eec15a` is one line in one file:
+
+```
+-"docs/assets/data/benchmark.json"|...|"docs/assets/data/tracks.json"|"docs/assets/data/evidence.json"|"docs/index.html")
++"docs/assets/data/benchmark.json"|...|"docs/assets/data/real-work.json"|"docs/assets/data/review.json"|"docs/assets/data/tracks.json"|"docs/assets/data/evidence.json"|"docs/index.html")
+```
+
+No other line of `cron-daily.sh` changed. `harness/export-evidence.py` and
+`harness/model-guide/preview.sh` hold an empty diff against `8eec15a`. The
+committed Red tests hold an empty diff against `980351c`. No committed Red test
+was edited.
+
+`PUBLISH_ALLOW` already held `docs/assets/data/review.json` before this
+change. The case list did not name it. The job passed seven paths to the
+exporter, so the exporter refused a changed tracked `review.json` with
+`dirty tree` and exit 2 (spec FR-4, AC-6, amendment A1).
+
+## Targeted Red rerun
+
+Command form, one file at a time:
+
+`TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && BENCH_META=1 npx vitest run <file> --maxWorkers=1"`
+
+Before the change: `tests/meta/standing-routine.test.ts` exited 1 with
+10 failed | 104 passed (114). The ten failures were R-DT-5, R-DT-5b, RJ-D3,
+RJ-D4, R-DT-6, ADV-DT-11 x4, and ADV-DT-26. The reason was the same in every
+case: the job passes seven paths, not eight. Log:
+`measure/runs/review_json_refresh_20261212/green-red-rerun-980351c.log`.
+
+After the change: the same file exited 0 with 114 passed (114). The ten Red
+failures pass. Log:
+`measure/runs/review_json_refresh_20261212/green-standing-routine-980351c.log`.
+
+## Gates
+
+Every test ran through `heavy-run.sh`, one file at a time,
+`TMPDIR=/tmp/pg-green`, `BENCH_META=1`, `--maxWorkers=1`. No exit code 75
+occurred.
+
+| Gate | File | Exit | Count | Log |
+|---|---|---|---|---|
+| Targeted Red rerun (pre-change) | `tests/meta/standing-routine.test.ts` | 1 | 10 failed \| 104 passed (114) | `green-red-rerun-980351c.log` |
+| Targeted Red rerun (post-change) | `tests/meta/standing-routine.test.ts` | 0 | 114 passed (114) | `green-standing-routine-980351c.log` |
+| Exporter rule file | `tests/meta/evidence-file.test.ts` | 0 | 169 passed (169) | `green-evidence-file-980351c.log` |
+| PROJECT_LINT | `bash -n` on update.sh, preview.sh, cron-daily.sh | 0 | — | `green-lint-980351c.log` |
+| PROJECT_CHECKS 1/5 | `model-guide-tests/update-pages.test.ts` | 0 | 13 passed (13) | `green-checks-update-pages-980351c.log` |
+| PROJECT_CHECKS 2/5 | `model-guide-tests/update-exec.test.ts` | 0 | 6 passed (6) | `green-checks-update-exec-980351c.log` |
+| PROJECT_CHECKS 3/5 | `model-guide-tests/update-approval.test.ts` | 0 | 6 passed (6) | `green-checks-update-approval-980351c.log` |
+| PROJECT_CHECKS 4/5 | `tests/meta/standing-routine.test.ts` | 0 | 114 passed (114) | `green-checks-standing-routine-980351c.log` |
+| PROJECT_CHECKS 5/5 | `tests/meta/evidence-file.test.ts` | 0 | 169 passed (169) | `green-checks-evidence-file-980351c.log` |
+| PROJECT_TESTS | `model-guide-tests/update-pages.test.ts` | 0 | 13 passed (13) | `green-tests-update-pages-980351c.log` |
+| Extra check | `model-guide-tests/review-refresh-adversarial.test.ts` | 0 | 13 passed (13) | `green-adversarial-980351c.log` |
+
+The extra check is the adversarial file of task 2.3. It reads no line of
+`cron-daily.sh`, and it passes at the new HEAD. The adversarial rebind round
+that plan task 2.3 names still runs at the new HEAD before Review A.
+
+The two repo logic gates (`test:meta:logic`, plain and `BENCH_TRACK=change`)
+were not run here. The final acceptance runs them once.
+
+## Acceptance criteria
+
+- AC-6: the job passes eight paths, the list names
+  `docs/assets/data/review.json` (RJ-D3), a changed tracked `review.json` does
+  not fail the job (RJ-D4), and a changed tracked file outside the list still
+  fails with `dirty tree` and exit 2 (RJ-D5, R-DT-5b).
+- FR-4: the exporter reads the refreshed file. `export-evidence.py` has no
+  diff.
+- FR-2 and AC-3: no page returns. `preview.sh` and `export-evidence.py` have no
+  diff. `cron-daily.sh` changed by one path only.
+- AC-1 to AC-5 stay green: the three model-guide test files pass with 13, 6,
+  and 6 cases.
+
+## Tasks
+
+- 2.4 `[x]` — the one-path change of `harness/cron-daily.sh` and the gate runs
+  of the table above.
+- 2.1, 2.2, and 2.3 stay `[x]` from the earlier rounds. The two logic gates
+  stay with the final acceptance.
+
+MEASURE_AGENT_RESULT
+
+track: review_json_refresh_20261212
+phase: Phase 2: Green
+role: jr-green
+run_id: 10551
+route: minimax-cn-coding-plan/MiniMax-M3.1-Flash
+model_family: minimax
+phase_base_sha: 980351cddc662f102c40678053463d217730f935
+role_base_sha: 980351cddc662f102c40678053463d217730f935
+status: pass
+implementation_commit: 7ee6475
+targeted_red_command: TMPDIR=/tmp/pg-green heavy-run.sh "cd harness && set -o pipefail && BENCH_META=1 npx vitest run tests/meta/standing-routine.test.ts --maxWorkers=1" — pre-change exit 1, 10 failed | 104 passed (114) with R-DT-5, R-DT-5b, RJ-D3, RJ-D4, R-DT-6, ADV-DT-11 x4, and ADV-DT-26 failing on the seven-path list; post-change exit 0, 114 passed (114)
+gates: PROJECT_LINT exit 0; PROJECT_CHECKS update-pages 13/13 exit 0, update-exec 6/6 exit 0, update-approval 6/6 exit 0, standing-routine 114/114 exit 0, evidence-file 169/169 exit 0; PROJECT_TESTS 13/13 exit 0; adversarial file 13/13 exit 0
+new_files: measure/runs/review_json_refresh_20261212/green-980351c.log, green-red-rerun-980351c.log, green-standing-routine-980351c.log, green-evidence-file-980351c.log, green-lint-980351c.log, green-checks-update-pages-980351c.log, green-checks-update-exec-980351c.log, green-checks-update-approval-980351c.log, green-checks-standing-routine-980351c.log, green-checks-evidence-file-980351c.log, green-tests-update-pages-980351c.log, green-adversarial-980351c.log (force-added, *.log is gitignored)
+files_changed: harness/cron-daily.sh
+plan_updates: task 2.4 marked [x] with the implementation commit SHA and an Evidence block
+known_failures: none in the gate values of test-strategy.md section 7; the two logic gates and the jr-green role gate stay with the final acceptance
+handoff: Review A and the phase acceptances read the eight-path job list at the Green HEAD. The adversarial rebind round of plan task 2.3 runs at the new HEAD before Review A.
+green_head: see the plan-evidence commit that follows 7ee6475
+
+END_MEASURE_AGENT_RESULT

@@ -1,0 +1,15 @@
+
+ RUN  v5.1.2 /home/daniebo/Desktop/lending-desk-bench/harness
+
+ ✓ model-guide-tests/update-approval.test.ts (6 tests) 2255ms
+   ✓ the weekly update approval path (spec FR-1, FR-2) (6)
+     ✓ A2: publish.ts refuses when the stable record is absent, even with an old-path record 349ms
+     ✓ F1: a flagless run with the stable record stays preview-only 917ms
+     ✓ A4: a plain run without --docs keeps the preview-only branch 896ms
+
+ Test Files  1 passed (1)
+      Tests  6 passed (6)
+   Start at  14:24:36
+   Duration  2.39s (tests 99%, import 1%)
+
+JSON report written to /home/daniebo/Desktop/lending-desk-bench/harness/results.json
