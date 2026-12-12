@@ -1,0 +1,102 @@
+# Review B — site_prose_20261206 Phase 3d (rebind at the integrated HEAD)
+
+- run_id: 10294
+- Route: opencode/deepseek-v4.1-flash#high (no duel)
+- Track: site_prose_20261206
+- Phase: Phase 3d: Close the Review A round 2 findings
+- Task: 3c.2 Review B, rebind to the current HEAD
+- Audited HEAD: 14a30f4786c01a6b5a5f349f37f2f2a2a50a15f6 (git rev-parse HEAD confirms; HEAD is current on main)
+- phase_base_sha: f9aeefb7c826470fecca1e53d51da562884f6f8b
+- role_base_sha: 14a30f4786c01a6b5a5f349f37f2f2a2a50a15f6
+- Range under audit: 062ce15..f99d56d for the product change, f99d56d..ebec7d4 for the first rebind, and ebec7d4..14a30f4 for the integrated HEAD.
+- Commits since ebec7d4: f6ef239 (rebound artifacts), the picker_counts commits (a99c00d, 02cc767, 30a70cb, 11018bf, 11633db, 55d2a3d, 97b80a5) and the site_prose records 8cbae04, 160d1c6 and 14a30f4.
+- Rebind of review-b-ebec7d4 at the integrated HEAD. The only site_prose Governed path changed is docs/index.html, and its diff is three Evidence date cells in the generated model-guide section.
+- Deviation recorded: this family wrote the Red tests of this phase (2f7fc69). This audit judges the removal set and the data, not its own tests.
+- Audit-only: no production, test, plan or registry edit, no commit, no push, no timer change, no model call, no opencode binary, no suite run, and no role gate. Only the two named result files were written.
+
+## Verdict
+
+pass. No blocking finding. Three nonblocking notes (N1 to N3). N4 of the prior rebind is withdrawn: spec.md now records R10 in the Deletion gate.
+
+## Sorted diff ebec7d4..14a30f4
+
+- site_prose Governed paths changed: docs/index.html only.
+- Other tracks: harness/model-guide/ingest.py, harness/export-evidence.py, harness/schedule-tests/ingest-known.test.ts, harness/tests/meta/evidence-file.test.ts and the regenerated docs/assets/data/evidence.json, model-guide.json and real-work.json. These are the picker_counts track; they do not touch this scope.
+- Measure records: the site_prose run artifacts, the picker_counts plan/spec/test-strategy/metadata and logs, measure/tech-debt.md, measure/tracks.md and the four site_prose records.
+- A loop over the spec Governed list finds no other changed governed path.
+
+### docs/index.html diff
+
+- Three table cells change only: the Evidence date of the test writing, print-book audit and tooling rows moves from 2026-12-11 to 2026-12-12. They are the generated model-guide section's date cells from the picker_counts rebuild.
+- No note, lede, heading, footer or link text changed. The dates are plain values that the FR-9 rule skips, so the count is unchanged.
+
+### Data safety at the integrated HEAD
+
+- git diff --stat ebec7d4..HEAD -- docs/assets/data/benchmark.json tracks.json bugfix.json is empty; the blob hashes are equal at both heads.
+- The five keys still read {'a': '', 'b': ''}, benchmark.scoring.note '', benchmark.executor.note '' and tracks.json executor.note ''. No consumer reads them and no page renders them.
+- The structural diff of 062ce15 vs HEAD is still the five empty keys plus generated_at only. No score, ranking, price or provenance value moved.
+
+### Picker_counts cross-track
+
+- ingest.py task_counts now reads task['known']; export-evidence.py filters runs whose notes start with 'inferred:'; the two tests cover those rules. The regenerated evidence.json, model-guide.json and real-work.json follow from that track.
+- None reads or writes benchmark.arms, benchmark.scoring.note, benchmark.executor.note or tracks.json executor.note. The scope of this audit is untouched.
+
+## Checks
+
+### 1. Removal set and Governed files
+
+- `git diff --name-status 062ce15..HEAD --diff-filter=D` lists only the four R1/R2 files and the archived go_catalog closeout pair. A `test -e` check confirms the four R1/R2 paths are absent.
+- 67b1b7a touches seven files, all Governed or under measure/. 2f7fc69 touches only its two test artifacts and its log.
+- R7 and R8 stay deleted and the PM approved their removal on 2026-12-12 07:55. R10 stays removed and R9 is kept; the 575-word budget stays.
+
+### 2. Keep list K1 to K5
+
+- K1: docs/index.html:80 `p.section-lede board-frozen` with the base note word for word; docs/results.html:66 the same class with `escapeHtml(BOARD_FROZEN_NOTE)`; docs/assets/js/site.js is unchanged from db3e6ac.
+- K2: docs/results.html keeps the heatmap (:96), the trust matrix (:105) and the failure modes (:107, :292-294) with the base render code and the fallback at :294.
+- K3: docs/index.html:33-44 keeps the guide table id=model-guide with the Evidence and Evidence date columns as text cells and no removed-page link; only three date values moved.
+- K4: docs/assets/data/tracks.json holds the four keys; docs/tracks.html:47,54,61,68 renders the four titles.
+- K5: docs/models/ holds 27 html files (26 model pages plus index.html), the same set as 062ce15.
+
+### 3. Count
+
+- An independent python3 -I implementation of the fixture rule gives static 476 + benchmark 90 + tracks 8 = 574 words against the budget 575. The fixture currentCount is 574. The index date cells add no token.
+
+### 4. Failure-mode block and publish path
+
+- docs/results.html:280-294 equals db3e6ac:291-305 line for line; the base data path and fallback hold.
+- cron-daily.sh:1166-1167 runs the two generators; PUBLISH_ALLOW and COMMIT_REL name only data files and docs/index.html. The generator holds the five keys as empty strings and no old text. docs/methodology.html and docs/results.html are not regenerated.
+
+### 5. Eight hand-edited model pages and secrets
+
+- No docs/models file changed since 062ce15; all 26 model pages equal hy3.html apart from id and title.
+- The public-file diff of the range holds no secret, path, email or token.
+
+### 6. Record diffs since ebec7d4
+
+- spec.md: R7, R8 and R10 are "removed, approved by the PM 2026-12-12 07:55"; R9 kept; the 575 budget stays; the gate is closed. This resolves the prior N4 caveat, so N4 is withdrawn.
+- plan.md: tasks 3c.6, 3c.6a, 3c.6c, 3c.6d and 3c.8 close with evidence at f6ef239; the coverage ruling still applies.
+- test-strategy.md: the deletion gate of 3c.8 is closed. tech-debt.md: one line that the owner question is closed. tracks.md: the picker_counts row is added and duel_ratings is shelved.
+- None changes a claim this pass rests on: the product tree, the data values, the count, K1 to K5 and the deletion set are the same.
+
+### A2 and A6
+
+- A2: no draft-to-published status flip and no named-subject data exists. A6: measure/tracks.md states only "in progress" for this track and claims no resolved security state.
+
+## Changed files
+
+- measure/runs/site_prose_20261206/review-b-14a30f4.json
+- measure/runs/site_prose_20261206/review-b-14a30f4.log
+
+MEASURE_AGENT_RESULT
+run_id: 10294
+role: review-b
+status: pass
+track: site_prose_20261206
+phase: Phase 3d: Close the Review A round 2 findings
+commits: 14a30f4786c01a6b5a5f349f37f2f2a2a50a15f6, ebec7d4, f6ef239, 8cbae04, 97b80a5
+tests_run: no suite run (audit-only); python3 -I FR-9 count reimplementation, sorted path classification, data blob comparison and record diff reads gave the results recorded in the JSON
+files: measure/runs/site_prose_20261206/review-b-14a30f4.json, measure/runs/site_prose_20261206/review-b-14a30f4.log
+plan_updates: none
+known_failures: none
+handoff: orchestrator runs the role gate at 14a30f4; N1 to N3 are nonblocking notes and N4 is withdrawn because spec.md now records R10 in the Deletion gate.
+END_MEASURE_AGENT_RESULT

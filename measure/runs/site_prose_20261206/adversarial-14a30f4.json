@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "role": "adversarial-testing",
+  "track": "site_prose_20261206",
+  "phase": "Phase 3d: Close the Review A round 2 findings",
+  "baseline_sha": "f9aeefb7c826470fecca1e53d51da562884f6f8b",
+  "phase_base_sha": "f9aeefb7c826470fecca1e53d51da562884f6f8b",
+  "role_base_sha": "14a30f4786c01a6b5a5f349f37f2f2a2a50a15f6",
+  "audited_head_sha": "14a30f4786c01a6b5a5f349f37f2f2a2a50a15f6",
+  "status": "pass",
+  "summary": "The 19-case adversarial pass still applies. Only three Evidence dates changed in the governed product files. The independent count remains 574 of 575 words.",
+  "blocking_findings": [],
+  "nonblocking_findings": [],
+  "evidence": [
+    "rebind of adversarial-ebec7d4 at the integrated HEAD",
+    "Run 10297 confirmed 14a30f4786c01a6b5a5f349f37f2f2a2a50a15f6 as HEAD and role base. The same-family overlap with Review A remains recorded.",
+    "The sorted diff contains one governed product path, seven picker_counts paths outside measure, and 46 measure records. The only governed path is docs/index.html.",
+    "The other track changes docs/assets/data/evidence.json, model-guide.json, and real-work.json, plus harness/export-evidence.py, harness/model-guide/ingest.py, harness/schedule-tests/ingest-known.test.ts, and harness/tests/meta/evidence-file.test.ts. These seven paths do not change the claims this audit checks.",
+    "The measure paths are under the two tracks' run and track directories, plus measure/tech-debt.md and measure/tracks.md. The audit read the site_prose plan, spec, strategy, and tech-debt diffs.",
+    "In the generated overview guide, the Evidence dates for test writing, print-book audit, and tooling change from 2026-12-11 to 2026-12-12. Masking only those cells makes both index versions byte-identical. No note or lede changes.",
+    "The independent FR-9 count gives identical token lists for 31 HTML pages at both revisions. Both have 476 static words, 90 benchmark words, and 8 tracks words, for 574 of 575.",
+    "benchmark.json, tracks.json, and bugfix.json have identical Git blobs at both revisions. Scores and provenance did not change in those files. All five restored export values remain empty strings.",
+    "The prior adversarial test, original prose-budget test, fixture, and README are unchanged. The original 19 cases passed. No Vitest or role gate ran for the rebind.",
+    "The original notes and count probes still apply: the same-length bad notes fail, and two added counted words reach 576. A one-word title extension reaches 575 after the recount.",
+    "The original chart probe checks the title separately from the raw budget. The exact fallback renders inside its block. The nav probe rejects the removed Review target.",
+    "The plan, spec, strategy, and debt records close the Deletion gate. The PM ruled that R7, R8, and R10 stay removed and R9 stays kept. The budget stays 575. These records change the prior deferred status, not the tested bytes.",
+    "Task 3c.6, 3c.6a, 3c.6c, and 3c.6d now cite four passing acceptances at f6ef239. Phase 2 remains open in the plan. These records do not alter the Phase 3d adversarial verdict.",
+    "The earlier F6 to F8 and F14 to F15 notes stay in debt, and task 3c.6d resolves the prior F16 routing gap. The current A5 scan has no matching false-claim phrase."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git diff --name-only ebec7d4 14a30f4; git log --reverse --oneline ebec7d4..14a30f4",
+    "git diff ebec7d4 14a30f4 -- docs/index.html -> three Evidence date cells",
+    "TMPDIR=/tmp/pg-green heavy-run.sh with set -o pipefail and a read-only Python Git probe -> exit 0; classified all 54 paths, masked only three date cells, compared tokens and counts at both revisions, checked the three data blobs and the five export values",
+    "git diff ebec7d4..14a30f4 -- measure/tracks/site_prose_20261206/plan.md measure/tracks/site_prose_20261206/spec.md measure/tracks/site_prose_20261206/test-strategy.md measure/tech-debt.md; read the four cited acceptance JSON files",
+    "git diff --exit-code ebec7d4 14a30f4 -- harness/site-tests/prose-budget-adversarial.test.ts harness/site-tests/prose-budget.test.ts harness/site-tests/fixtures/prose-budget.json README.md -> exit 0",
+    "rg -n 'all checks pass|PASS=[0-9]+.*FAIL=0' measure/tracks/site_prose_20261206/plan.md -> no match"
+  ],
+  "changed_files": [
+    "measure/runs/site_prose_20261206/adversarial-14a30f4.json",
+    "measure/runs/site_prose_20261206/adversarial-14a30f4.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis": "correctness", "score": 4, "evidence": "The independent recount gives the same tokens and 574 words at both revisions, and the original 19 cases pass."},
+    {"axis": "test_meaning", "score": 4, "evidence": "The unchanged prose-budget-adversarial.test.ts:160-177 cases hold the budget constant while challenging note size and label ownership."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "The classified diff has one governed path, with only three generated Evidence dates changed."},
+    {"axis": "evidence_quality", "score": 5, "evidence": "The integration probe exits 0 after comparing all page token lists, the three data blobs, and the five restored keys."}
+  ]
+}

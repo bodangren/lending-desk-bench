@@ -1,0 +1,54 @@
+UX browser review rebind. Run ID 10298. Route: openai/gpt-6.2-sol#high.
+Verdict: PASS for the prose trim. Phase base: f9aeefb7c826470fecca1e53d51da562884f6f8b.
+Role base and audited HEAD: 14a30f4786c01a6b5a5f349f37f2f2a2a50a15f6.
+rebind of ux-browser-review-ebec7d4 at the integrated HEAD
+
+Path classification:
+- One governed product path changed: docs/index.html.
+- Seven other paths belong to picker_counts: evidence.json, model-guide.json, real-work.json, export-evidence.py, ingest.py and its two test files. The result JSON lists exact paths.
+- The other 46 paths are Measure records. They comprise nine picker records, 32 site_prose run records, three site_prose track records, and two shared records.
+- The picker code and data do not affect the audited UI beyond the generated Evidence dates. No audited page fetches the three changed picker JSON assets.
+
+Integrated index diff from picker_counts commit 11018bf:
+- test writing Evidence date: <td>2026-12-11</td> → <td>2026-12-12</td>
+- print-book audit Evidence date: <td>2026-12-11</td> → <td>2026-12-12</td>
+- tooling Evidence date: <td>2026-12-11</td> → <td>2026-12-12</td>
+Those substitutions reproduce the updated index byte for byte. No note, lede, markup or counted token changed.
+Independent count: 476 HTML words across 31 pages plus 98 data words. Total: 574 against 575 at both revisions.
+benchmark.json, tracks.json, bugfix.json, CSS, site.js, and all other scoped pages are byte-identical.
+
+Record review:
+- The plan records passing acceptances at f6ef239 for Phases 1, 3, 3b and 3d. Phase 2 remains open in the plan. The browser requirements in §11.6 did not change.
+- The Deletion gate closed. R7, R8 and R10 stay absent. All eight R9 pages stay published. The budget stays at 575.
+- The plan, spec, strategy and tech debt agree on the closure. R10 no longer waits for a decision. It does not change the Models highlight finding.
+- The registry changes apply to picker_counts and duel ratings. The site_prose row does not change.
+
+Retained browser evidence:
+- The 15 screenshots cover five main pages at 1280x900 and 390x844, Hy3 at 390x844, and ranked Qwen3.8 Flash at desktop and mobile widths.
+- The seven 390 px probe results and three accessibility snapshots remain available. The prior probes all measured 390/390 px.
+- Ranked Qwen3.8 Flash shows 10 populated domain cards and 12 score tiles. No fresh capture was needed for the date-only index delta.
+- N2, N4 and N5 remain nonblocking. F1 and F2 remain withdrawn as blockers. The prior Results card and list checks still apply.
+
+Commands:
+- git rev-parse HEAD; git diff --name-only ebec7d4 14a30f4; git diff ebec7d4 14a30f4 -- docs/index.html; git log --oneline ebec7d4..14a30f4.
+- git diff --name-status HEAD -- docs harness README.md; git status --short.
+- git diff ebec7d4..14a30f4 for plan.md, spec.md, test-strategy.md, tech-debt.md and the shared registry.
+- git diff --exit-code ebec7d4 14a30f4 for benchmark.json, tracks.json and bugfix.json. Git diff --name-status for CSS, JS and the other scoped pages returned no paths.
+- python3 -I classified the paths, compared the three date cells, counted prose independently, and verified benchmark data parity.
+- git log for docs/index.html identified commit 11018bf. Git grep found no direct references to changed picker assets in the audited pages or site.js.
+- python3 -I with git show and git cat-file confirmed the deletion records against the product and checked the browser evidence paths.
+- The prior browser commands are in ux-browser-review-f99d56d.log. No role gate, test suite, browser rerun or commit.
+
+MEASURE_AGENT_RESULT
+run_id: 10298
+role: ux-browser-review
+status: complete
+track: site_prose_20261206
+phase: Phase 3d: Close the Review A round 2 findings
+commits: none
+tests_run: Git classified the integrated delta. Python counted 574 of 575 words and verified the retained browser evidence. No role gate ran.
+files: measure/runs/site_prose_20261206/ux-browser-review-14a30f4.json; measure/runs/site_prose_20261206/ux-browser-review-14a30f4.log
+plan_updates: none
+known_failures: No in-scope blockers. Baseline N2, N4 and N5 remain nonblocking.
+handoff: Orchestrator: use the new scoped UX pass bound to 14a30f4. The Phase 2 task remains open in the plan.
+END_MEASURE_AGENT_RESULT

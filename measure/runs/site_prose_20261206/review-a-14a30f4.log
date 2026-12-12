@@ -1,0 +1,56 @@
+Review A rebind. run_id 10292. Route: openai/gpt-6.2-sol#high.
+Track: site_prose_20261206. Task 3c.1. Verdict: pass.
+Phase base: f9aeefb7c826470fecca1e53d51da562884f6f8b.
+Role base and audited HEAD: 14a30f4786c01a6b5a5f349f37f2f2a2a50a15f6.
+rebind of review-a-ebec7d4 at the integrated HEAD
+
+Git confirms the supplied SHA. The integration diff has 54 paths.
+The only governed path is docs/index.html. Its complete change:
+  Evidence date, test writing (line 49): 2026-12-11 -> 2026-12-12
+  Evidence date, print-book audit (line 51): 2026-12-11 -> 2026-12-12
+  Evidence date, tooling (line 52): 2026-12-11 -> 2026-12-12
+All other bytes match the prior index. No note, lede or counted prose changed.
+The independent count is 476 static + 90 benchmark + 8 tracks = 574 at
+both heads. The Overview gives 149 at both heads. The budget stays 575.
+
+Seven paths belong to picker_counts outside the governed files:
+  docs/assets/data/evidence.json
+  docs/assets/data/model-guide.json
+  docs/assets/data/real-work.json
+  harness/export-evidence.py
+  harness/model-guide/ingest.py
+  harness/schedule-tests/ingest-known.test.ts
+  harness/tests/meta/evidence-file.test.ts
+The changed tests name neither removed page nor template.
+The 46 other paths are Measure records: five picker logs, four picker track
+files, 32 site prose run artifacts, plan/spec/strategy for site prose, the
+shared registry and tech debt. The registry changes other tracks only.
+The exact phase-range paths are in the result JSON.
+
+The prior dispositions for F2, F3, F10, F11 and F12 stand. The data files
+benchmark.json, tracks.json and bugfix.json match ebec7d4 byte for byte.
+The five restored export values and the source that writes them are unchanged.
+F14 and F15 remain nonblocking. F16 stays closed.
+
+The plan, Deletion gate and strategy record the PM decision. R7, R8 and R10
+stay removed, and R9 keeps all eight hand-edited pages. Task 3c.8 closes F9.
+The record changes do not alter the Phase 3d product claims.
+The four acceptance passes at f6ef239 are recorded for Phases 1, 3, 3b and
+3d. Phase 2 is still open. Its last result records a HEAD binding blocker,
+not a prose defect. This rebind does not replace phase or final acceptance.
+The full integration whitespace check reports a trailing blank line in
+tech debt. It reports no problem outside Measure. No test or role gate ran.
+
+MEASURE_AGENT_RESULT
+role: review-a
+status: complete
+track: site_prose_20261206
+phase: Phase 3d: Close the Review A round 2 findings
+commits: 14a30f4786c01a6b5a5f349f37f2f2a2a50a15f6
+tests_run: No tests or role gate run. Passed the Git parity and independent recount checks.
+files_changed: measure/runs/site_prose_20261206/review-a-14a30f4.json, measure/runs/site_prose_20261206/review-a-14a30f4.log
+plan_updates: none
+known_failures: No Phase 3d blocker. Phase 2 acceptance remains separate and open.
+handoff: Run the Review A role gate on 14a30f4. Run ID 10292; openai/gpt-6.2-sol#high.
+dispositions: none
+END_MEASURE_AGENT_RESULT

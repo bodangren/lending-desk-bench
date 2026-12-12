@@ -1,0 +1,53 @@
+Review C (UX and API) audit — site_prose_20261206 — Phase 3d: Close the Review A round 2 findings
+run_id 10293
+Route: opencode/hy4-flash-free#high
+Audited HEAD: 14a30f4786c01a6b5a5f349f37f2f2a2a50a15f6 (git rev-parse HEAD confirms current)
+phase_base_sha = f9aeefb7c826470fecca1e53d51da562884f6f8b
+role_base_sha = 14a30f4786c01a6b5a5f349f37f2f2a2a50a15f6 (the audited head)
+Result artifact: measure/runs/site_prose_20261206/review-c-14a30f4.json
+
+rebind of review-c-ebec7d4 at the integrated HEAD. Verdict: PASS. Zero blocking findings and zero nonblocking findings.
+
+(1) Provenance. git rev-parse HEAD = 14a30f4786c01a6b5a5f349f37f2f2a2a50a15f6, equal to the supplied audited_head_sha and role_base_sha, and current. phase_base_sha f9aeefb resolves to a commit. git status shows only PM-owned untracked .opencode/, harness/harness/ and harness/wt.txt.
+
+(2) Path sort of git diff --name-only ebec7d4 14a30f4. The only site_prose governed path (spec.md Governed files) is docs/index.html. Other-track picker_counts paths are docs/assets/data/evidence.json, docs/assets/data/model-guide.json, docs/assets/data/real-work.json, harness/export-evidence.py, harness/model-guide/ingest.py, harness/schedule-tests/ingest-known.test.ts, harness/tests/meta/evidence-file.test.ts, measure/runs/picker_counts_20261212/* and measure/tracks/picker_counts_20261212/*. Measure records are f6ef239 rebound runs, the site_prose run artifacts, measure/tech-debt.md, measure/tracks.md and measure/tracks/site_prose_20261206/{plan.md,spec.md,test-strategy.md}.
+
+(3) Governed diff and count. git diff ebec7d4 14a30f4 -- docs/index.html shows exactly three <td> date cells changing from 2026-12-11 to 2026-12-12 in the generated model-guide table (test writing, print-book audit and tooling rows). No note, lede, section-lede, muted line or other prose changed. Date tokens match the fixture's excluded date pattern. A python3 -I implementation of the fixture rule gives static 476 + data 98 = 574 words against budget floor(5756/10)=575, equal to fixture currentCount 574. The index static-word count is 149 at ebec7d4 and 149 at 14a30f4 via git show on both commits, so the date-cell edit adds no counted prose.
+
+(4) Review B data safety. benchmark.json, tracks.json and bugfix.json are byte-identical from ebec7d4 to 14a30f4. A grep found no credential, secret, private path or local home path in them; the only URL is the pre-existing public source https://opencode.ai/docs/go/ in benchmark.json, so no new network edge appears. The changed data files evidence.json, model-guide.json and real-work.json belong to picker_counts and are site_prose Out of Scope.
+
+(5) Other-track separation. The picker_counts code (harness/model-guide/ingest.py task_counts, harness/export-evidence.py query filter, and its two tests) and its regenerated data files are another track. They change no site_prose governed page, generator, pipeline or prose value. The site_prose generators update.sh, preview.sh, cron-daily.sh, export-site-data.py, generate-model-pages.py, guide-section.html, site.js and all model pages are byte-identical.
+
+(6) Record diffs. I read git diff ebec7d4 14a30f4 over plan.md, spec.md, test-strategy.md and tech-debt.md. The PM decision of 2026-12-12 07:55 closes R7 (index kicker) and R8 (index footer caveat) as removed, keeps R9 (eight hand-edited model pages), closes R10 (All models footer link) as removed with the 575-word budget unchanged, and closes the 3c.8 deletion gate. Four phase acceptances (3c.6, 3c.6a, 3c.6c, 3c.6d) record pass at f6ef239 with zero blocking findings. The Deletion gate text and task markers change accordingly, and tech-debt.md records the decision. None of these changes touches a claim this result rests on; R10 was already recorded as a dropped footer link in the previous rebind and the nav contract never required it. test-strategy.md sections 11.1 and 11.4 are unchanged, so contract_applicability stays applicable.
+
+Carried-over checks, still valid on the byte-identical product tree:
+
+Nav contract. A read-only python3 -I HTMLParser scan over all 31 published HTML files found 31/31 with exactly one nav.site-nav, one hero, one active link, the five labels Overview, Methodology, Results, Models, Tracks in order, and every nav href resolving on disk. PROBLEM_COUNT is 0. No page links to real-work.html or review.html. The template in harness/generate-model-pages.py:30-41 holds the same five-link nav and the hero header at line 43.
+
+Generated pages. python3 -I loaded harness/generate-model-pages.py through importlib and rendered TEMPLATE.format for each of the 18 ids in benchmark.json. Output was byte-for-byte equal to all 18 committed docs/models/<id>.html files (EXPECTED_PAGE_COUNT 18, MISMATCH_COUNT 0).
+
+Page wiring. python3 -I resolved every data chain in the five main pages against its source data file: DEAD_KEY_COUNT 0. site.js only fetches the two JSON files (loadData line 110, loadTracks line 21) and reads no individual key. No inline module or site.js reads benchmark.arms.a/b, benchmark.scoring.note, benchmark.executor.note or tracks executor.note; all five keys exist and hold empty strings. No page renders an empty element or 'undefined'/'null' from the trim.
+
+Failure-mode block. docs/results.html:279-295 builds each mode as an <li> from trust.models cells' failures/gaps and renders <ul class="muted">${modes.join("") || "<li>No failure modes.</li>"}</ul>. domain_trust holds models (18), checks, rule.n_min=2, failures and gaps lists, and non-safe cells. git show db3e6ac:docs/results.html line 305 holds the identical expression.
+
+Markup integrity. python3 -I HTMLParser check on docs/results.html and docs/methodology.html reported dup_ids=[], unclosed=[] and unbalanced=[]. The rewritten notes and lede each render in their own element.
+
+Pipelines. The literal grep for 'real-work.html|review.html' in harness/model-guide/update.sh, harness/model-guide/preview.sh, harness/cron-daily.sh and harness/export-site-data.py returned NONE; other hits are data paths such as review.json and review-scores. All four removed page/template files are ABSENT. update.sh COMMIT_REL (lines 256-259) and cron-daily.sh PUBLISH_PATHS (lines 99-106) hold only data files and docs/index.html, with benchmark-id model pages admitted by a separate guard. No path set commits a removed page.
+
+Tests. This role ran no product suite. Green's results are cited from green-5adcc01.log:56-60: prose-budget.test.ts exit 0 (28 passed), one-header.test.ts exit 0 (8 passed), update-pages.test.ts exit 0 (7 passed), PROJECT_CHECKS exit 0 (16 passed), PROJECT_LINT exit 0.
+
+Re-review context. No CONTEST item was routed to this run and the earlier review-c-062ce15 pass had zero findings, so nothing is withdrawn or kept. No new finding was raised, so the late-finding stop rule does not apply. This rebind keeps the findings and notes of review-c-ebec7d4 and adds the integrated-HEAD path sort, the index date-cell diff and count, the Review B data-safety confirmation, the PM deletion decision and the four phase acceptances. No implementation, test, plan, spec or tech-debt file was edited; only the two result artifacts were written. No commit and no role gate were run by this role.
+
+MEASURE_AGENT_RESULT
+run_id: 10293
+role: review-c
+status: complete
+track: site_prose_20261206
+phase: Phase 3d: Close the Review A round 2 findings
+commits: none (audit only; integrated HEAD 14a30f4)
+tests_run: none by this role (no product suite); Green logs cited: prose-budget.test.ts 28 passed, one-header.test.ts 8 passed, update-pages.test.ts 7 passed, PROJECT_CHECKS 16 passed, PROJECT_LINT exit 0
+files: measure/runs/site_prose_20261206/review-c-14a30f4.json; measure/runs/site_prose_20261206/review-c-14a30f4.log
+plan_updates: none
+known_failures: none in Review C scope
+handoff: Rebind pass with zero blocking findings. Route opencode/hy4-flash-free#high (run_id 10293). Audited HEAD 14a30f4 current; only governed change is three index date cells; count 574 of 575; record diffs read and summarized. Orchestrator runs the role gate at 14a30f4 and stages the two git-ignored artifacts. No commit was made.
+END_MEASURE_AGENT_RESULT

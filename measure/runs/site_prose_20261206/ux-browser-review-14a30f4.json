@@ -1,0 +1,128 @@
+{
+  "schema_version": 1,
+  "status": "pass",
+  "summary": "The scoped browser review passes at 14a30f4. Only three generated Evidence dates changed in the governed product. The prose remains 574 of 575 words.",
+  "verdict": "pass for the prose trim; no in-scope blockers",
+  "role": "ux-browser-review",
+  "track": "site_prose_20261206",
+  "phase": "Phase 3d: Close the Review A round 2 findings",
+  "phase_base_sha": "f9aeefb7c826470fecca1e53d51da562884f6f8b",
+  "role_base_sha": "14a30f4786c01a6b5a5f349f37f2f2a2a50a15f6",
+  "audited_head_sha": "14a30f4786c01a6b5a5f349f37f2f2a2a50a15f6",
+  "head_current": true,
+  "current_head_sha": "14a30f4786c01a6b5a5f349f37f2f2a2a50a15f6",
+  "audited_ui_current": true,
+  "run_id": 10298,
+  "route": "openai/gpt-6.2-sol#high",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "N2 persists: The app code row has a long Evidence cell. At the prior browser capture, the named, focusable guide wrapper measured 442 px scroll width and 309 px client width. It scrolled 133 px locally. The cell text and wrapper markup are unchanged.",
+    "N4 [Nit] ux-browser-review: The Results chart clips in top-level 390 px captures. Chrome dumps a 392 px Soft score canvas; the card clips its right side. The settled iframe measures a 300 px canvas and a 390/390 px document. The defect predates the track at db3e6ac. In a separate track, let the chart grid and its children shrink to the card width.",
+    "N5 [Nit] ux-browser-review: Models has no active highlight at /models/ or /models/<id>.html. The defect predates the track at db3e6ac and a path-rule fix is outside FR-4. Evidence: model-hy3-390.png and identical Models links and setActiveNav code. In a separate track, match both Models paths and keep the active style and ARIA state consistent."
+  ],
+  "evidence": [
+    "rebind of ux-browser-review-ebec7d4 at the integrated HEAD",
+    "HEAD is 14a30f4786c01a6b5a5f349f37f2f2a2a50a15f6. The only changed governed path is docs/index.html. Commit 11018bf generated the index delta for picker_counts.",
+    "Only the Evidence date cells for test writing, print-book audit and tooling changed, each from 2026-12-11 to 2026-12-12. Substituting those three dates reproduces the new index byte for byte. No note, lede, markup or counted token changed.",
+    "Independent count on both revisions: 476 HTML words across 31 pages plus 98 data words equals 574. The fixture agrees. The budget remains 575.",
+    "The seven other changed product or test paths belong to picker_counts. The audited pages do not fetch its three changed JSON assets. Its ingestion and export code and tests are outside this role's scope.",
+    "benchmark.json, tracks.json and bugfix.json match byte for byte. So do the CSS, browser JavaScript, Results, Methodology, Tracks and model pages.",
+    "Plan task 3c.8, the spec Deletion gate, strategy section 6 and tech debt agree: the PM closed R7, R8, R9 and R10. R7, R8 and R10 stay absent; all eight R9 pages stay published. The 575-word budget is unchanged.",
+    "R10 supersedes the earlier deferred note. The owner approved the missing All models footer link. That decision does not change the separate Models highlight finding.",
+    "The plan records passing Phase 1, 3, 3b and 3d acceptances at f6ef239. Phase 2 remains open in the plan. These records do not change §11.6 or the browser findings.",
+    "The shared registry adds picker_counts and shelves the duel track. It leaves the site_prose row unchanged.",
+    "The prior browser evidence remains available: 15 screenshots, seven 390 px width probes and three accessibility snapshots. Qwen3.8 Flash shows 10 populated domain cards and 12 score tiles.",
+    "The prior mobile probes all measured 390/390 px and found no empty card or uncontained overflow. These are retained measurements, not new captures of the index dates.",
+    "F1 and F2 remain withdrawn as blockers. N1 and N3 remain resolved as described in the previous audit. The Results list has 71 items and Skills runs renders after load."
+  ],
+  "path_classification": {
+    "site_prose_governed": ["docs/index.html"],
+    "other_track": [
+      "docs/assets/data/evidence.json",
+      "docs/assets/data/model-guide.json",
+      "docs/assets/data/real-work.json",
+      "harness/export-evidence.py",
+      "harness/model-guide/ingest.py",
+      "harness/schedule-tests/ingest-known.test.ts",
+      "harness/tests/meta/evidence-file.test.ts"
+    ],
+    "measure_records": [
+      {"path_or_prefix": "measure/runs/picker_counts_20261212/", "count": 5},
+      {"path_or_prefix": "measure/tracks/picker_counts_20261212/", "count": 4},
+      {"path_or_prefix": "measure/runs/site_prose_20261206/", "count": 32},
+      {"path_or_prefix": "measure/tracks/site_prose_20261206/", "count": 3},
+      {"path_or_prefix": "measure/tech-debt.md", "count": 1},
+      {"path_or_prefix": "measure/tracks.md", "count": 1}
+    ]
+  },
+  "viewport_390": {
+    "all_documents": {"scrollWidth": 390, "clientWidth": 390, "document_overflow": false},
+    "widest_offset_width_px": {
+      "index.html": [467, "table#history-leaderboard", "local scroll wrapper"],
+      "methodology.html": [390, "body", "no wrapper"],
+      "results.html": [1158, "table#full-table", "local scroll wrapper"],
+      "tracks.html": [812, "Bug fix table", "local scroll wrapper"],
+      "models/": [390, "body", "no wrapper"],
+      "models/qwen3.8-flash.html": [463, "Pi history table", "local scroll wrapper"],
+      "models/hy3.html": [461, "Pi history table", "local scroll wrapper"]
+    },
+    "probe_results": [
+      "/tmp/opencode/ux/probe-index.json",
+      "/tmp/opencode/ux/probe-methodology.json",
+      "/tmp/opencode/ux/probe-results.json",
+      "/tmp/opencode/ux/probe-tracks.json",
+      "/tmp/opencode/ux/probe-models.json",
+      "/tmp/opencode/ux/probe-ranked.json",
+      "/tmp/opencode/ux/probe-hy3.json"
+    ]
+  },
+  "commands": [
+    "git rev-parse HEAD; git diff --name-only ebec7d4 14a30f4; git diff ebec7d4 14a30f4 -- docs/index.html; git log --oneline ebec7d4..14a30f4; git diff --name-status HEAD -- docs harness README.md; git status --short",
+    "git diff ebec7d4..14a30f4 -- measure/tracks/site_prose_20261206/plan.md measure/tracks/site_prose_20261206/spec.md measure/tracks/site_prose_20261206/test-strategy.md measure/tech-debt.md; git diff --exit-code ebec7d4 14a30f4 -- docs/assets/data/benchmark.json docs/assets/data/tracks.json docs/assets/data/bugfix.json",
+    "Read the governed file list and counter. Python 3 isolated mode: classify all 54 paths, assert date-cell-only byte delta, independently count prose tokens at both revisions and compare the three benchmark data files.",
+    "git log --oneline ebec7d4..14a30f4 -- docs/index.html; git diff --name-status ebec7d4..14a30f4 -- docs/assets/css docs/assets/js docs/models docs/results.html docs/methodology.html docs/tracks.html; git diff ebec7d4..14a30f4 -- measure/tracks.md",
+    "python3 -I with git show and git cat-file: verify R7 to R10 and all retained browser evidence paths; git grep for the three picker JSON filenames and fetch calls in the audited pages and site.js",
+    "Original browser commands: measure/runs/site_prose_20261206/ux-browser-review-f99d56d.log"
+  ],
+  "changed_files": [
+    "measure/runs/site_prose_20261206/ux-browser-review-14a30f4.json",
+    "measure/runs/site_prose_20261206/ux-browser-review-14a30f4.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "ux_applicability": "applicable",
+  "webbridge_status": "unhealthy",
+  "webbridge_evidence": {
+    "screenshots": [
+      "/tmp/opencode/ux/index-1280.png",
+      "/tmp/opencode/ux/index-390.png",
+      "/tmp/opencode/ux/methodology-1280.png",
+      "/tmp/opencode/ux/methodology-390.png",
+      "/tmp/opencode/ux/results-1280.png",
+      "/tmp/opencode/ux/results-390.png",
+      "/tmp/opencode/ux/tracks-1280.png",
+      "/tmp/opencode/ux/tracks-390.png",
+      "/tmp/opencode/ux/models-index-1280.png",
+      "/tmp/opencode/ux/models-index-390.png",
+      "/tmp/opencode/ux/model-hy3-390.png",
+      "/tmp/opencode/ux/model-qwen38-ranked-390.png",
+      "/tmp/opencode/ux/model-qwen38-ranked-390-extended.png",
+      "/tmp/opencode/ux/model-qwen38-ranked-1280.png",
+      "/tmp/opencode/ux/results-390-followup.png"
+    ],
+    "accessibility_snapshots": [
+      "/tmp/opencode/ux/ax-index-390.json",
+      "/tmp/opencode/ux/ax-results-390.json",
+      "/tmp/opencode/ux/ax-ranked-390.json"
+    ],
+    "interactions": [
+      "Chrome programmatically scrolled the named Model guide table region from 0 to 133 px and restored it.",
+      "Chrome programmatically scrolled the named Domain trust matrix from 0 to 439 px and restored it.",
+      "Chrome programmatically scrolled the ranked detail history wrapper from 0 to 154 px and restored it."
+    ]
+  }
+}
