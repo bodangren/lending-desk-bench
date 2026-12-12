@@ -75,3 +75,8 @@
 | Test strategy (review_json_refresh_20261212) | measure/archive/review_json_refresh_20261212/test-strategy.md |
 | Track metadata (review_json_refresh_20261212) | measure/archive/review_json_refresh_20261212/metadata.json |
 | Closeout manifest (review_json_refresh_20261212) | measure/archive/review_json_refresh_20261212/automation-supervisor-closeout-manifest.json |
+| Specification (clean_tree_measure_20261213) | measure/archive/clean_tree_measure_20261213/spec.md |
+| Implementation Plan (clean_tree_measure_20261213) | measure/archive/clean_tree_measure_20261213/plan.md |
+| Test strategy (clean_tree_measure_20261213) | measure/archive/clean_tree_measure_20261213/test-strategy.md |
+| Track metadata (clean_tree_measure_20261213) | measure/archive/clean_tree_measure_20261213/metadata.json |
+| Closeout manifest (clean_tree_measure_20261213) | measure/archive/clean_tree_measure_20261213/automation-supervisor-closeout-manifest.json |

@@ -100,14 +100,25 @@ The expected result is exit 0 with `new_red` 0.
 
 ## Phase 3: Review
 
-- [ ] 3.1 Review A, one round. Check FR-1 to FR-3, the look-alike names, the
+- [x] 3.1 `d33eb9c` Review A, one round. Check FR-1 to FR-3, the look-alike names, the
   rename and copy rule, and the diff scope (`export-evidence.py` and the test
   file only). Owner role: review-a.
+  Evidence: run 10771, route `minimax-cn-coding-plan/MiniMax-M3.1-Flash`,
+  status pass at the audited HEAD `d33eb9ca5246a129b6e1cbf59d34242f2efd1ec6`.
+  No blocking finding. Two nonblocking findings, both in `measure/tech-debt.md`:
+  F1 (the `-z` switch in the branch of `check_clean_tree` without
+  `--job-output`) and F2 (the pre-existing `??` skip). The orchestrator ran
+  the review-a role gate (phase `Phase 2: Green`, baseline `1233b73`):
+  `PASS: review-a gate passed`, exit code 0. Family note: Red kimi (run
+  10762), Green openai (run 10764), Review A minimax; the three families are
+  independent. Records:
+  `measure/runs/clean_tree_measure_20261213/review-a-d33eb9c.{json,log}`.
 
 ## Closeout: Archive
 
 This section holds no delivery and is not a phase. The light lane has no final
 acceptance.
 
-- [b] 4.1 Closeout. Archive the track and update the registry. Owner role:
-  closeout. (deferred:closeout)
+- [b] 4.1 `d33eb9c` Closeout. Archive the track and update the registry. Owner role:
+  closeout. (deferred:closeout) The pre-closeout HEAD is `d33eb9c`. The closeout
+  archives the track at `measure/archive/clean_tree_measure_20261213`.

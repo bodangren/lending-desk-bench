@@ -1,0 +1,131 @@
+{
+  "schema_version": 1,
+  "track": "clean_tree_measure_20261213",
+  "title": "The evidence exporter ignores dirty Measure files",
+  "status": "complete",
+  "closed_out": "2026-12-13",
+  "closed_by": "measure-closeout",
+  "lane": "light",
+  "route": "claude-agent/sonnet#high (run_id 10773, closeout role)",
+  "pre_closeout_head": "d33eb9ca5246a129b6e1cbf59d34242f2efd1ec6",
+  "audited_head_sha": "d33eb9ca5246a129b6e1cbf59d34242f2efd1ec6",
+  "provenance_match": true,
+  "provenance_note": "The light lane has no final acceptance. The last audit is Review A (run 10771), which binds audited_head_sha d33eb9c. The pre-closeout HEAD is the same commit. The closeout changes only measure/ paths and adds no code change.",
+  "archive_move": {
+    "from": "measure/tracks/clean_tree_measure_20261213",
+    "to": "measure/archive/clean_tree_measure_20261213",
+    "method": "git mv",
+    "note": "The evidence folder measure/runs/clean_tree_measure_20261213/ stays at its path. The closeout adds the two untracked files of the folder (the Review A pair) with git add -f."
+  },
+  "audits": [
+    {
+      "role": "measure-final-acceptance",
+      "status": "not required",
+      "note": "Light lane: the closeout check prints 'INFO: light lane, no final acceptance'. The track has no phase acceptance and no adversarial round."
+    },
+    {
+      "role": "measure-review-a-correctness",
+      "path": "measure/runs/clean_tree_measure_20261213/review-a-d33eb9c.json",
+      "log": "measure/runs/clean_tree_measure_20261213/review-a-d33eb9c.log",
+      "status": "pass",
+      "audited_head": "d33eb9c",
+      "route": "minimax-cn-coding-plan/MiniMax-M3.1-Flash",
+      "run_id": 10771,
+      "blocking_findings": [],
+      "nonblocking_findings": ["F1", "F2"],
+      "note": "The orchestrator ran the review-a role gate (phase 'Phase 2: Green', baseline 1233b73): PASS, exit 0."
+    },
+    {
+      "role": "measure-mid-red",
+      "status": "pass",
+      "commit": "23622f0",
+      "route": "kimi-code-plan-cn/kimi-for-coding",
+      "run_id": 10762,
+      "note": "Mid-red role gate PASS, exit 0 (plan task 1.2)."
+    },
+    {
+      "role": "measure-jr-green",
+      "status": "pass",
+      "commit": "b368456",
+      "route": "openai/gpt-6-luna#high",
+      "run_id": 10764,
+      "note": "jr-green role gate PASS, exit 0, run by the orchestrator. Both logic gates exit 0 with 73 files and 1680 tests each (TMPDIR=/home/daniebo/pg)."
+    }
+  ],
+  "commands": [
+    "git grep -n 'measure/tracks/clean_tree_measure_20261213' -- ':!measure' (A9 pre-move grep: no hit, exit 1)",
+    "git mv measure/tracks/clean_tree_measure_20261213 measure/archive/clean_tree_measure_20261213",
+    "python3 /home/daniebo/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py closeout --repo . --track clean_tree_measure_20261213",
+    "python3 /home/daniebo/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --repo . --role measure-closeout --track clean_tree_measure_20261213 --phase 'Phase 3: Review' --baseline 1233b735c8b19e2461dc38d48c8f6791df87f170 (after the archive commit)"
+  ],
+  "shas": {
+    "pre_closeout_head": "d33eb9c",
+    "audited_head_sha": "d33eb9c",
+    "red_commit": "23622f0",
+    "green_commit": "b368456",
+    "track_base": "cc15331",
+    "phase_base": "1233b73",
+    "archive_commit": "the commit that holds this manifest"
+  },
+  "families": "Red kimi, Green openai, Review A minimax: independent.",
+  "a9_hits": [
+    {
+      "path": "tests, scripts, harness, docs (outside measure/)",
+      "hits": 2,
+      "disposition": "harness/tests/meta/evidence-file.test.ts lines 938 and 1282 name the track id in code comments only. They hold no path 'measure/tracks/clean_tree_measure_20261213/'. The git grep for the fixed path outside measure/ finds no hit. No test edit and no track_dir_resolve change is needed."
+    },
+    {
+      "path": "measure/runs/clean_tree_measure_20261213/ (audit records and logs)",
+      "hits": "red-1233b73.log",
+      "disposition": "Historical record of the pre-archive path. It stays unchanged. The runs folder does not move."
+    },
+    {
+      "path": "measure/tracks/clean_tree_measure_20261213/ own documents",
+      "hits": "plan.md, metadata.json",
+      "disposition": "They move with the track."
+    }
+  ],
+  "a9_post_move_project_gate": "Not rerun. No test or script reads the track path (zero path hits outside measure/), so the move cannot break a check. The full-suite evidence is the jr-green gate: both logic gates exit 0 with 73 files and 1680 tests at the Green commit b368456. The closeout changes no harness, docs or product file.",
+  "plan_evidence": {
+    "all_non_deferred_complete": true,
+    "in_progress_markers": 0,
+    "space_markers": 0,
+    "blocked_markers": 1,
+    "blocked_rows": ["4.1 Closeout (deferred:closeout), owned by this closeout role; its line holds the done sha d33eb9c"],
+    "a5": "No overstatement pattern in the plan. Every claimed result carries a commit SHA or an Evidence block."
+  },
+  "tech_debt_added": "measure/tech-debt.md, section '2026-12-13 - clean_tree_measure notes': Review A F1 (the -z switch in the branch without --job-output) and F2 (the pre-existing ?? skip), and one line on the daily job and Measure board files.",
+  "deviations": [],
+  "open_nonblocking_findings": ["F1", "F2"],
+  "retained_evidence": [
+    "measure/runs/clean_tree_measure_20261213/ (all files, committed with git add -f)",
+    "measure/archive/clean_tree_measure_20261213/plan.md",
+    "measure/archive/clean_tree_measure_20261213/spec.md",
+    "measure/archive/clean_tree_measure_20261213/test-strategy.md",
+    "measure/archive/clean_tree_measure_20261213/metadata.json",
+    "measure/archive/clean_tree_measure_20261213/automation-supervisor-closeout-manifest.json"
+  ],
+  "artifact_cleanup": {
+    "deleted": [],
+    "note": "The orchestrator named no bulky run artifact. Every file of the runs folder is retained. The stray measure/runs/orchestrator-audit-20261213/ folder, .opencode/, harness/harness/ and harness/wt.txt are not touched."
+  },
+  "registry": {
+    "moved_from_active": true,
+    "archived_section_entry": true,
+    "description_matches": true,
+    "other_rows_and_order_kept": true
+  },
+  "staged_paths": [
+    "measure/archive/clean_tree_measure_20261213/",
+    "measure/tracks.md",
+    "measure/index.md",
+    "measure/tech-debt.md",
+    "measure/runs/clean_tree_measure_20261213/ (untracked files, git add -f)"
+  ],
+  "unstaged_by_order": [
+    ".opencode/",
+    "harness/harness/",
+    "harness/wt.txt",
+    "measure/runs/orchestrator-audit-20261213/"
+  ]
+}

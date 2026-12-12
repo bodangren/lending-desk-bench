@@ -2,14 +2,10 @@
 
 ## Tracks in progress
 
-- [~] **Track: The evidence exporter ignores dirty Measure files**
-  *Link: [clean_tree_measure_20261213](./tracks/clean_tree_measure_20261213/)*
-
 ## All tracks
 
 | ID | Title | Type | Status | Created |
 |---|---|---|---|---|
-| clean_tree_measure_20261213 | The evidence exporter ignores dirty Measure files | Bug | in progress | 2026-12-13 |
 | duel_ratings_20261207 | Duel ratings for the evidence file (part C) | Chore | waits, C2 deferred to 2026-12-19 (PM) | 2026-12-07 |
 | methodology_ruler_20261203 | Methodology ruler sentence | Chore | completed | 2026-12-03 |
 | runs_current_4models_20261127 | Current runs for deepseek-v4.1-flash, gpt-6-luna, minimax-m3.1-flash, and claude-haiku-5-5 | Chore | shelved, waits for the Go month reset 2026-12-18 | 2026-11-27 |
@@ -39,6 +35,10 @@ These items have no date and no track yet.
   - *Link: [runs_go_new_models_20261127](./tracks/runs_go_new_models_20261127/)*
 
 ## Archived Tracks
+
+- [x] **Track: The evidence exporter ignores dirty Measure files**
+  *Link: [clean_tree_measure_20261213](./archive/clean_tree_measure_20261213/)*
+  *check_clean_tree in harness/export-evidence.py ignores every changed or untracked path under measure/ in both of its branches. Measure files are session records, never an evidence input. A dirty path outside measure/ still exits 2. Phases 1 and 2 done, Review A passed at d33eb9c (one round, no blocking finding). Notes in measure/tech-debt.md*
 
 - [x] **Track: Restore the review.json refresh in the model-guide update**
   *Link: [review_json_refresh_20261212](./archive/review_json_refresh_20261212/)*

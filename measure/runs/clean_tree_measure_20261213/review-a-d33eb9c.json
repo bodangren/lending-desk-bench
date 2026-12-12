@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "role": "review-a",
+  "track": "clean_tree_measure_20261213",
+  "phase": "Phase 2: Green",
+  "baseline_sha": "1233b735c8b19e2461dc38d48c8f6791df87f170",
+  "phase_base_sha": "1233b735c8b19e2461dc38d48c8f6791df87f170",
+  "role_base_sha": "d33eb9ca5246a129b6e1cbf59d34242f2efd1ec6",
+  "audited_head_sha": "d33eb9ca5246a129b6e1cbf59d34242f2efd1ec6",
+  "status": "pass",
+  "summary": "Review A, round 1 of the light lane, passes at d33eb9c. The phase diff changes two files under harness/: harness/export-evidence.py and harness/tests/meta/evidence-file.test.ts. check_clean_tree ignores paths under measure/ in both branches and refuses every other path. The look-alike names, the absolute and parent paths, the quote-prefixed names, the rename and copy rules, and the two-field rename record all hold. The exporter path, the dirty-tree reason, and exit code 2 are unchanged. No blocking finding. Two nonblocking notes describe the one behavior change beyond the ignore rule and the pre-existing untracked skip.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "F1 [Nit] review-a: The branch without --job-output now reads git status --porcelain -z in bytes. The base at 1233b73 read the plain form. The change is required by FR-1: the plain form prints a path with a space as \"measure/odd name.txt\", so the code cannot see the Measure prefix. The probe recorded both forms. One difference stays outside the ignore rule: a malformed porcelain entry now reports \"dirty tree: git status failed\" instead of the dirty-tree reason. No real git output reaches that line. The reachable reason text and exit code 2 are unchanged. Rationale: the record must show the one behavior change beyond the ignore rule, and name the reason it is needed.",
+    "F2 [Nit] review-a: The ?? skip stays in both branches, so an untracked path outside measure/ is still not refused. A dirty tracked harness/ file gives exit 2 with the dirty-tree reason. The base at 1233b73 had the same skip in both branches, FR-3 forbids another change, and AC-3 names a tracked file. Rationale: a reader of FR-2 may expect every dirty path outside measure/ to fail. The record must say that the untracked case is unchanged on purpose."
+  ],
+  "evidence": [
+    "Run 10771, round 1, light lane. Route minimax-cn-coding-plan/MiniMax-M3.1-Flash. git rev-parse HEAD returned d33eb9ca5246a129b6e1cbf59d34242f2efd1ec6, equal to role_base_sha and audited_head_sha. The three families differ: Red kimi (run 10762), Green openai (run 10764), Review A minimax.",
+    "The phase range 1233b73..d33eb9c holds eight commits. Two touch harness/: 23622f0 (Red tests) and b368456 (the Green fix). The other six touch only measure/. git diff 1233b73 HEAD --stat -- harness/ lists harness/export-evidence.py and harness/tests/meta/evidence-file.test.ts only.",
+    "FR-1: export-evidence.py:437-442 adds is_measure_path. It requires a relative path, no .. part, and the exact prefix measure/. The branch without --job-output at lines 444-477 ignores a path under measure/ and refuses any other. The branch with --job-output at lines 479-511 adds the same rule at line 510. The probe confirmed a tracked, an untracked, and a renamed measure/ path are clean in both branches.",
+    "FR-2: the probe refused measure-x/a, measures/a, and docs/measure/a in both branches. It refused a tracked harness/ file, a tracked docs/ file, and a measure/ file beside a harness/ file, each with the exact reason dirty tree: the repository has uncommitted changes. It refused the parent paths ../measure/a and measure/../harness/a and the absolute path /abs/measure/a.",
+    "FR-2 rename and copy: the probe refused a rename from harness/x into measure/x and a rename from measure/x out to harness/x. Stubs of the two-field records C and R are clean only when both paths sit under measure/. A copy with one path outside measure/ is refused.",
+    "FR-2 quoting: the probe printed both porcelain forms. The plain form prints M \"measure/odd name.txt\" and M \"\\\"quoted.txt\". The -z form prints M measure/odd name.txt and M \"quoted.txt. A file whose name starts with a quote is refused in both branches. The plain form quotes a path with a space, a quote, or a newline, so the plain form cannot serve the Measure rule. The -z switch is required by FR-1.",
+    "FR-2 no dropped entry: the raw -z output of a staged rename beside a dirty harness/ file is M harness/x NUL R measure/a2.md NUL measure/a.md NUL. The probe refused it in both branches. Two renames in measure/ beside a dirty harness/ file were also refused. The loop at lines 459-477 consumes two fields for a rename and keeps the next entry.",
+    "FR-3: git diff --exit-code 1233b73 HEAD -- harness/cron-daily.sh returned 0. The exporter diff holds one hunk, lines 434 to 511, so only check_clean_tree changed. The Fail message and the mapping to exit 2 at lines 2693-2694 are unchanged. run_git at line 405 is still used by head_commit at line 515, so no dead helper was left.",
+    "Callers: check_clean_tree has one production call site, export-evidence.py:2494 in build_document. harness/cron-daily.sh:1340 runs the exporter and reads its exit code, and that file has no diff. The graph.db for this repo is absent, so I traced the Python and shell callers directly.",
+    "Tests bite: red-evidence-file-1233b73.log records the base run at 1233b73 with the exporter unchanged: Total 182 checks PASS=179 FAIL=3, Tests 3 failed | 175 passed (178), and the FAIL lines name CT-1, CT-2, and CT-6. The CT cases fail on the missing rule, so no case passes on a missing deliverable. The diff adds no marker check and no deliverable-presence check.",
+    "A3: the new cases add no count assertion. The summary line at evidence-file.test.ts:374 prints the counters PASS_COUNT and FAIL_COUNT from lines 41 to 56, so the count is a labeled integer and not a bare-digit match.",
+    "A5: my run of evidence-file.test.ts ended with VITEST_EXIT=0, Tests 178 passed (178), and Total 182 checks PASS=182 FAIL=0. That matches plan.md:86-88 and 94. The Red claim at plan.md:66-68 matches red-evidence-file-1233b73.log. The plan claim about the two logic gates at plan.md:97-98 rests on green-9e7f8a2.log; I did not rerun the two full logic gates.",
+    "AC-6: I ran the two named gate files one at a time. evidence-file.test.ts gave VITEST_EXIT=0 with 178 tests and 182 checks PASS=182 FAIL=0. standing-routine.test.ts gave VITEST_EXIT=0 with 114 tests passed. The plan at lines 93-95 claims 114 passed and 114 checks PASS, 0 FAIL; the file reports 114 passed (114) and exit 0.",
+    "Caller coverage: review-daily-adversarial.test.ts attacks the same function with R and C records and the real exporter. It gave VITEST_EXIT=0 with 35 tests passed. The changed branch has a caller suite that covers it.",
+    "Test strategy: section 1 of test-strategy.md matches the nine cases in the file. CT-9 uses a unit stub, which section 1 allows in its last row. Section 4 of the strategy covers the removal of measure/notes.json from ADV-DT-4, and the file keeps the other seven paths and the positive control. Section 3 of the strategy names the same proofs I ran.",
+    "Scope: git diff --name-only 1233b73 HEAD -- harness/ lists the two files. git status --porcelain after the runs shows only .opencode/, harness/harness/, and harness/wt.txt, the three PM-owned paths from plan.md:13-16. The probe wrote only under /home/daniebo/pg and removed its scratch repo. HEAD stayed d33eb9c."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git status --porcelain",
+    "git diff --stat 1233b735c8b19e2461dc38d48c8f6791df87f170 d33eb9ca5246a129b6e1cbf59d34242f2efd1ec6 -- harness/",
+    "git diff --name-only 1233b73..HEAD -- harness/; git log --oneline 1233b73..HEAD -- harness/",
+    "git diff --exit-code 1233b73 HEAD -- harness/cron-daily.sh; git diff --exit-code b368456d3fea0943e61b76a891d713e1b304b72c HEAD -- harness/export-evidence.py",
+    "git diff 1233b73 HEAD -- harness/export-evidence.py; git diff 1233b73 HEAD -- harness/tests/meta/evidence-file.test.ts",
+    "grep -rn check_clean_tree harness/ --include=*.py --include=*.ts --include=*.sh; grep -rn export-evidence.py harness/ --include=*.sh",
+    "TMPDIR=/home/daniebo/pg /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && BENCH_META=1 npx vitest run tests/meta/evidence-file.test.ts --maxWorkers=1; echo VITEST_EXIT=\\$?\" -> VITEST_EXIT=0, 178 passed (178), 182 checks PASS=182 FAIL=0",
+    "TMPDIR=/home/daniebo/pg /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && BENCH_META=1 npx vitest run tests/meta/standing-routine.test.ts --maxWorkers=1; echo VITEST_EXIT=\\$?\" -> VITEST_EXIT=0, 114 passed (114)",
+    "TMPDIR=/home/daniebo/pg /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && BENCH_META=1 npx vitest run tests/meta/review-daily-adversarial.test.ts --maxWorkers=1; echo VITEST_EXIT=\\$?\" -> VITEST_EXIT=0, 35 passed (35)",
+    "TMPDIR=/home/daniebo/pg /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"python3 -c \\\"\\$PROBE\\\"\" -> scratch repo under /home/daniebo/pg: 25 cases, all pass, PROBE OK, scratch removed",
+    "TMPDIR=/home/daniebo/pg /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"python3 -c \\\"\\$PROBE\\\"\" -> second probe: rename record followed by another entry, 6 cases, all pass, PROBE OK"
+  ],
+  "changed_files": [
+    "measure/runs/clean_tree_measure_20261213/review-a-d33eb9c.json",
+    "measure/runs/clean_tree_measure_20261213/review-a-d33eb9c.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "minimax-cn-coding-plan/MiniMax-M3.1-Flash",
+  "ratings": [
+    {"axis": "correctness", "score": 5, "evidence": "export-evidence.py:437-511 holds the exact measure/ prefix rule in both branches, and the 31-case probe confirmed every look-alike, absolute, parent, quote, rename, and copy case."},
+    {"axis": "test_meaning", "score": 4, "evidence": "CT-1, CT-2, and CT-6 failed at base 1233b73 with the exporter unchanged, and the guards fail when the rule is too broad, but the suite has no case for a rename record followed by another dirty entry."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "git diff --name-only 1233b73..HEAD -- harness/ lists only harness/export-evidence.py and harness/tests/meta/evidence-file.test.ts, and harness/cron-daily.sh has no diff."},
+    {"axis": "evidence_quality", "score": 4, "evidence": "Three test files gave VITEST_EXIT=0 with their labeled counts, and two probes gave PROBE OK, but I did not rerun the two full logic gates that plan.md:97-98 records."}
+  ]
+}

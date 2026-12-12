@@ -1,0 +1,89 @@
+Run 10771. Review A, round 1, light lane. Route: minimax-cn-coding-plan/MiniMax-M3.1-Flash
+Track: clean_tree_measure_20261213
+Phase: Phase 2: Green
+phase_base_sha: 1233b735c8b19e2461dc38d48c8f6791df87f170
+role_base_sha: d33eb9ca5246a129b6e1cbf59d34242f2efd1ec6
+audited_head_sha: d33eb9ca5246a129b6e1cbf59d34242f2efd1ec6
+
+Scope and evidence
+git rev-parse HEAD returned d33eb9ca5246a129b6e1cbf59d34242f2efd1ec6. It equals role_base_sha and audited_head_sha.
+The phase range 1233b73..d33eb9c holds eight commits. Two touch harness/: 23622f0 and b368456. The other six touch only measure/.
+git diff --stat 1233b73 HEAD -- harness/ lists harness/export-evidence.py and harness/tests/meta/evidence-file.test.ts.
+git diff --exit-code 1233b73 HEAD -- harness/cron-daily.sh returned 0.
+git status --porcelain after the runs shows only .opencode/, harness/harness/, and harness/wt.txt, the PM paths from plan.md:13-16.
+The three model families differ: Red kimi (run 10762), Green openai (run 10764), Review A minimax (run 10771).
+
+FR-1, both branches ignore the Measure paths
+export-evidence.py:437-442 adds is_measure_path: relative, no .. part, exact prefix measure/.
+Lines 444-477 are the branch without --job-output. Lines 479-511 are the branch with --job-output; line 510 adds the rule.
+The probe found a tracked, an untracked, and a renamed measure/ path clean in both branches.
+
+FR-2, every other path still fails
+The probe refused measure-x/a, measures/a, and docs/measure/a in both branches.
+It refused a tracked harness/ file, a tracked docs/ file, and a measure/ file beside a harness/ file.
+Every refusal carried the exact reason dirty tree: the repository has uncommitted changes.
+It refused ../measure/a, measure/../harness/a, measure/.., and /abs/measure/a.
+A rename from harness/x into measure/x and a rename from measure/x out to harness/x were refused.
+Stubbed C and R records with two fields are clean only when both paths sit under measure/.
+The plain porcelain form prints M "measure/odd name.txt" and M "\"quoted.txt".
+The -z form prints M measure/odd name.txt and M "quoted.txt. A name that starts with a quote is refused.
+The plain form quotes a path with a space, a quote, or a newline. The -z switch is required by FR-1.
+The raw -z record of a rename beside a dirty harness/ file is M harness/x NUL R measure/a2.md NUL measure/a.md NUL.
+The probe refused that record in both branches, so the rename record drops no entry.
+Two renames in measure/ beside a dirty harness/ file were also refused.
+
+FR-3, no other change
+The exporter diff holds one hunk, lines 434 to 511, so only check_clean_tree changed.
+The Fail message and the mapping to exit 2 at lines 2693-2694 are unchanged.
+run_git at line 405 is still used by head_commit at line 515. No dead helper was left.
+check_clean_tree has one production call site, export-evidence.py:2494.
+harness/cron-daily.sh:1340 runs the exporter and reads its exit code. That file has no diff.
+The graph.db for this repo is absent, so I traced the Python and shell callers directly.
+
+Tests bite
+red-evidence-file-1233b73.log records the base run at 1233b73 with the exporter unchanged.
+It shows Total 182 checks PASS=179 FAIL=3 and Tests 3 failed | 175 passed (178).
+The FAIL lines name CT-1, CT-2, and CT-6. The CT cases fail on the missing rule.
+The diff adds no marker check and no deliverable-presence check.
+A3: the new cases add no count assertion. The summary at evidence-file.test.ts:374 prints PASS_COUNT and FAIL_COUNT.
+A5: my run gave VITEST_EXIT=0, Tests 178 passed (178), and Total 182 checks PASS=182 FAIL=0. That matches plan.md:86-88.
+The Red claim at plan.md:66-68 matches red-evidence-file-1233b73.log.
+The plan claim about the two logic gates at plan.md:97-98 rests on green-9e7f8a2.log. I did not rerun the two full logic gates.
+
+Gate transcript summary
+Wrapper: TMPDIR=/home/daniebo/pg /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && BENCH_META=1 npx vitest run <file> --maxWorkers=1"
+PROJECT_TESTS: tests/meta/evidence-file.test.ts. VITEST_EXIT=0, 178 passed (178), 182 checks PASS=182 FAIL=0.
+PROJECT_CHECKS: tests/meta/standing-routine.test.ts. VITEST_EXIT=0, 114 passed (114).
+Caller suite: tests/meta/review-daily-adversarial.test.ts. VITEST_EXIT=0, 35 passed (35). It attacks the same function with R and C records.
+Probe one: a scratch repo under /home/daniebo/pg. 25 cases, all pass, PROBE OK, scratch removed.
+Probe two: a scratch repo under /home/daniebo/pg. 6 cases, all pass, PROBE OK, scratch removed.
+Every command ran through heavy-run.sh. No load hold. No live job ran. The orchestrator owns the role gate.
+
+Findings
+F1 [Nit] review-a: The branch without --job-output now reads git status --porcelain -z in bytes. The base at 1233b73 read the plain form.
+The change is required by FR-1: the plain form prints a path with a space as "measure/odd name.txt", so the code cannot see the Measure prefix.
+The probe recorded both forms. One difference stays outside the ignore rule: a malformed porcelain entry now reports dirty tree: git status failed instead of the dirty-tree reason.
+No real git output reaches that line. The reachable reason text and exit code 2 are unchanged. Rationale: the record must show the one behavior change beyond the ignore rule.
+F2 [Nit] review-a: The ?? skip stays in both branches, so an untracked path outside measure/ is still not refused.
+A dirty tracked harness/ file gives exit 2 with the dirty-tree reason. The base at 1233b73 had the same skip in both branches, FR-3 forbids another change, and AC-3 names a tracked file.
+Rationale: a reader of FR-2 may expect every dirty path outside measure/ to fail. The record must say that the untracked case is unchanged on purpose.
+No blocking finding. No test strategy violation. No live contract violation. No prod wiring violation. No route parity violation.
+
+Plan and handoff
+The audit changed no product file, no test, no plan, and no registry. It wrote only this log and the result JSON.
+plan.md task 3.1 stays [ ]. The orchestrator owns the marker line and the closeout.
+Facts changed: none.
+
+MEASURE_AGENT_RESULT
+run_id: 10771
+role: review-a
+status: pass
+track: clean_tree_measure_20261213
+phase: Phase 2: Green
+commits: none (audit-only; no commit, no push)
+tests_run: evidence-file.test.ts VITEST_EXIT=0, 178 passed (178), 182 checks PASS=182 FAIL=0; standing-routine.test.ts VITEST_EXIT=0, 114 passed (114); review-daily-adversarial.test.ts VITEST_EXIT=0, 35 passed (35); scratch-repo probe 31 cases, PROBE OK
+files: measure/runs/clean_tree_measure_20261213/review-a-d33eb9c.json, measure/runs/clean_tree_measure_20261213/review-a-d33eb9c.log
+plan_updates: none (audit-only role; the orchestrator marks task 3.1)
+known_failures: none; two nonblocking notes F1 and F2 in the result JSON
+handoff: orchestrator marks task 3.1 in measure/tracks/clean_tree_measure_20261213/plan.md with this run_id 10771 and the result path, then routes task 4.1 closeout to the closeout role
+END_MEASURE_AGENT_RESULT

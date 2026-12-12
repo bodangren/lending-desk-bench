@@ -1399,3 +1399,11 @@ R7 to R10 decided by the PM 2026-12-12 07:55; the owner question is closed.
 - phase-acceptance G3 (round 5 at `dbec4ab`, late finding): `role-gates-dbec4ab.log` held one gate block when the acceptance ran. Commit `0f34499` records all five passing role gate blocks.
 - final-acceptance EV-154 [Nit] harness fixture (`0f34499`): `harness/tests/meta/evidence-file.test.ts:5029` builds a Unix socket path under `TMPDIR`. The test fails when `TMPDIR` is longer than 23 bytes, as with `/tmp/pg-green` on a quota-limited tmpfs. The defect predates the track and is not a track defect. The logic gates need a short `TMPDIR`, such as `/home/daniebo/pg`.
 - process note (round 5): a plan commit or a debt-register commit after an audit forces a new audit round, because the debt register is a track path. Keep record commits to `measure/runs/<track>/` until the final acceptance.
+
+## 2026-12-13 - clean_tree_measure notes
+
+- Owner: `orchestrator`.
+- Source: `measure/runs/clean_tree_measure_20261213/review-a-d33eb9c.json`.
+- Review A F1 [Nit] (round 1 at `d33eb9c`, 2026-12-13): the branch without `--job-output` now reads `git status --porcelain -z` in bytes. The base at `1233b73` read the plain form. The change is required by FR-1: the plain form prints a path with a space as `"measure/odd name.txt"`, so the code cannot see the Measure prefix. One difference stays outside the ignore rule: a malformed porcelain entry now reports `dirty tree: git status failed` instead of the dirty-tree reason. No real git output reaches that line. The reachable reason text and exit code 2 are unchanged.
+- Review A F2 [Nit] (round 1 at `d33eb9c`, 2026-12-13): the `??` skip stays in both branches, so an untracked path outside `measure/` is still not refused. A dirty tracked `harness/` file gives exit 2 with the dirty-tree reason. The base at `1233b73` had the same skip in both branches, FR-3 forbids another change, and AC-3 names a tracked file. A reader of FR-2 may expect every dirty path outside `measure/` to fail. The untracked case is unchanged on purpose.
+- The daily job refuses a dirty tree outside measure/ only; a Measure board file edited during a run no longer stops the evidence export.
