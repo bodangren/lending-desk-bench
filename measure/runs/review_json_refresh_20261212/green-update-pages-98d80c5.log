@@ -1,0 +1,24 @@
+
+ RUN  v5.1.2 /home/daniebo/Desktop/lending-desk-bench/harness
+
+ ✓ model-guide-tests/update-pages.test.ts (13 tests) 28501ms
+   ✓ the weekly update page refresh (spec FR-3) (13)
+     ✓ P1: the approved run commits the two data files plus index.html and no removed page 2077ms
+     ✓ P3: the rebuild runs through preview.sh and guide.ts, so fixture data reaches the pages 2009ms
+     ✓ P4: a rerun with unchanged data exits 0 and makes no commit 3664ms
+     ✓ P5: staging uses explicit paths, so an unrelated dirty file stays uncommitted 2022ms
+     ✓ F9a: a commit prints one update: committed line per committed path 2096ms
+     ✓ F9b: a no-op prints update: no change and exits 0 3805ms
+     ✓ R1: a newer score replaces review.json and is listed in the commit 2051ms
+     ✓ R2: an equal score does not change review.json or add it to the commit 2154ms
+     ✓ R3: a score with no complete route is not published without a baseline 2062ms
+     ✓ R4: a complete score without a baseline is published in the commit 2169ms
+     ✓ R5: the refresh creates and commits no removed HTML page 2167ms
+     ✓ R6: the exporter reads the path written by the refresh 2091ms
+
+ Test Files  1 passed (1)
+      Tests  13 passed (13)
+   Start at  13:23:02
+   Duration  28.61s (tests 100%)
+
+JSON report written to /home/daniebo/Desktop/lending-desk-bench/harness/results.json

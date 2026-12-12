@@ -68,19 +68,34 @@ The expected result is exit 0 with `new_red` 0.
 
 ## Phase 2: Green
 
-- [ ] 2.1 Restore the JSON refresh in `harness/model-guide/update.sh`: the
+- [x] 2.1 Restore the JSON refresh in `harness/model-guide/update.sh`: the
   variables `PUBLISH_REVIEW` and `PUBLISH_SCORE`, the helper
   `score_has_complete_route`, the `cmp` rule, the copy of the score file to
   `$CAND/docs/assets/data/review.json`, and the entry in `COMMIT_REL`. Read
   `git show 48e0e57 -- harness/model-guide/update.sh` for the removed lines.
   Restore no HTML part. Copy `$SCORES` directly (spec, Problem). Update the
   header comment. Change no other file. Owner role: jr-green.
+  — `6a281410`
+  Evidence: `git diff 8eec15a -- harness/model-guide/preview.sh
+  harness/cron-daily.sh harness/export-evidence.py` is empty. The restored
+  lines match `48e0e57` except that the D1 branch also sets `PUBLISH_SCORE=1`
+  (spec FR-1, decision D1) and the copy reads `$SCORES` directly (spec,
+  Problem). Full log: `measure/runs/review_json_refresh_20261212/green-98d80c5.log`.
 
-- [ ] 2.2 Run the gates of this phase: the update-pages test file alone, then
+- [x] 2.2 Run the gates of this phase: the update-pages test file alone, then
   `PROJECT_LINT`, `PROJECT_CHECKS`, and `PROJECT_TESTS` of test-strategy.md
   section 7. Record the logs under `measure/runs/review_json_refresh_20261212/`.
   The two logic gates run once, in the final acceptance. Owner role:
   jr-green.
+  Evidence: all through `heavy-run.sh`, `TMPDIR=/tmp/pg-green`,
+  `--maxWorkers=1`. Red rerun at `98d80c5` before the change: exit 1,
+  3 failed | 10 passed (13), R1/R4/R6 fail on the missing review.json.
+  After `6a281410`: `PROJECT_LINT` (bash -n on the three scripts) exit 0;
+  `update-pages.test.ts` exit 0, 13 passed (13); `update-exec.test.ts`
+  exit 0, 6 passed (6); `update-approval.test.ts` exit 0, 6 passed (6);
+  `PROJECT_TESTS` exit 0, 13 passed (13). Logs:
+  `measure/runs/review_json_refresh_20261212/green-{red-rerun,update-pages,update-exec,update-approval}-98d80c5.log`.
+  No exit code 75 occurred.
 
 - [ ] 2.3 Adversarial round. Run the cases of test-strategy.md section 6 in a
   new test file `harness/model-guide-tests/review-refresh-adversarial.test.ts`.
