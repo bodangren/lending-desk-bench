@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "role": "phase-acceptance",
+  "track": "site_prose_20261206",
+  "phase": "Phase 3b: Close the Review A findings",
+  "baseline_sha": "ae5319d8a3b277d95cbdc8bac367b7d7c06b3174",
+  "phase_base_sha": "45a6ec633fd3cd15dae4e6faefadfb35e4b2abd6",
+  "role_base_sha": "ae5319d8a3b277d95cbdc8bac367b7d7c06b3174",
+  "audited_head_sha": "ae5319d8a3b277d95cbdc8bac367b7d7c06b3174",
+  "status": "pass",
+  "summary": "Phase 3b passes at ae5319d. All five prerequisite results bind to 6dd7259. The only later commit adds one test and run artifacts. All eight fresh commands exit 0. The count is 574 of 575, and the Skills delta restoration passes test and browser checks.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "F2 [Major] mid-red: The counter does not read FIXTURE.rule. The independent count agrees with the fixture. Late finding F2, plan.md:310.",
+    "F3 [Major] mid-red: The test omits some rendered notes and reads the wrong source for the Tracks history note. No wrong delivered note was found. Late finding F3, plan.md:311.",
+    "F4 [Major] mid-red: The hero test reads the model fallback instead of the ranked summary. The current ranked summaries are empty. Late finding F4, plan.md:312.",
+    "F5 [Major] jr-green: The guide note agrees with its source, but the published rebuild did not run. Late finding F5, plan.md:313.",
+    "N1 [Nit] orchestrator: The Phase 3d notes correct the historical saved word count from 19 to 18. The current budget calculation is unaffected.",
+    "N2 [Nit] orchestrator: The Phase 3b Green log mislabels c1824b5 as both bases. It is the Green role base. The Phase 3b base is 45a6ec6.",
+    "N3 [Nit] orchestrator: red-final-f1.log:1 names 80f9193 as the checkout before the test commit. Plan.md:1012 names d1e4d58. The recorded failing title matches the case committed in d1e4d58, and both commits precede the product fix."
+  ],
+  "evidence": [
+    "Run 10303 supersedes the earlier Phase 3b result. HEAD and role base are ae5319d8a3b277d95cbdc8bac367b7d7c06b3174. The tracked worktree stayed clean. The three PM-owned untracked paths stayed untouched.",
+    "F1 remains withdrawn: all five prerequisite JSON files report pass, no blockers or violations, and role base and audited HEAD 6dd7259e6eebee28079e1478d0c7243c909ddcdf. The orchestrator reports that all five role gates passed there.",
+    "Git confirms ae5319d is the sole commit after 6dd7259. It adds harness/site-tests/prose-budget-adversarial-delta.test.ts and 20 run artifacts. This is within the test-or-runs exception. No plan, spec, strategy, tech-debt or product file changed in that commit.",
+    "Phase 3b tasks 3b.1, 3b.2 and 3b.3 remain marked [x] and cite 5607a34, 72fee5e and 93b630b at plan.md:362,459,543. The 45a6ec6 child records 3b.1 and is Red's parent. Red reports exit 1 with four exact failing titles and 20 passes. Green reports exit 0 for its five gate values.",
+    "The five spec-review failures and the decision not to run a sixth round remain recorded. The committed amendments address the last two findings. The missing passing spec-review result is not a separate Phase 3b blocker.",
+    "The prose still uses page-specific labels. The restored board classes and failure-mode fallback remain at docs/index.html:80 and docs/results.html:66,279-295. The source and published guide note remain equal at guide-section.html:4 and docs/index.html:36.",
+    "The independent Python count gives 5756 at db3e6ac and 574 at ae5319d: 476 static, 90 benchmark and 8 tracks. The fixture agrees. The budget is floor(5756 / 10) = 575.",
+    "Spec A6 and tasks 3c.10–3c.11 restore the base Skills delta format. Git shows one product line changed in cb8cfce. docs/results.html:301 prints both positive signs, the pair count and both result counts. The inline script does not change the prose count.",
+    "red-final-f1.log:4-9 records exit 1 with one failing title and 28 passes. At ae5319d the executing render case passes for positive and negative values. The four new cases check mixed signs, zero values, and the missing and null fallbacks.",
+    "F6 remains withdrawn. ux-browser-review-6dd7259.json:44,47 records the live delta text, and a 390/390 px document without uncontained overflow. The retained ranked model evidence covers the populated domain cards. Chart clipping and the missing Models highlight remain base debt.",
+    "F2-F5 are late test or record findings at plan.md:310-313. They do not show incorrect current output. The PM's 07:55 decision closed R7, R8 and R10 as removed and kept R9 (plan.md:1004).",
+    "A7 matches current routing: task 3c.12 accepts Phase 3c, final acceptance is a workflow step, and the archive task waits outside the phase list. Git confirms 21ee7f0, not ee5172d, added the original adversarial pair.",
+    "A5: The plan contains no PASS=N, FAIL=0 or all checks pass claim. Its historical Phase 3b gate exits match the logs. A3, A4, A6 and A7 did not change their framework surfaces in the exact Phase 3b diff. The later site registry row records remediation state and makes no resolved claim.",
+    "Family deviations are recorded. Red and Green for Phase 3b use DeepSeek and Claude. This acceptance uses OpenAI. Review A, Review C, adversarial and UX share OpenAI, while Review B uses Claude. One DeepSeek route wrote both the later delta case and the one-line product restoration.",
+    "All eight heavy-run commands ran once at ae5319d, one file at a time, inside one OpenChamber heavy slot. The seven Vitest invocations each report Test Files 1 passed (1). PROJECT_LINT reports exit 0. No role gate or broad suite ran."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git status --short; git log -1 --format='%H %P'",
+    "git diff --name-only 6dd7259 ae5319d; git diff --check 6dd7259..ae5319d; git diff --name-only 45a6ec6..062ce15",
+    "git show --stat --oneline d1e4d58 cb8cfce 6dd7259; git show --format=short --name-only 21ee7f0 ee5172d",
+    "python3 -I: read the five prerequisite JSON and log pairs; count raw prose at db3e6ac and ae5319d",
+    "Heavy-run, plan command: site-tests/prose-budget.test.ts -> exit 0; Test Files 1 passed (1); Tests 29 passed (29)",
+    "Heavy-run, plan command: site-tests/one-header.test.ts -> exit 0; Test Files 1 passed (1); Tests 8 passed (8)",
+    "Heavy-run, plan command: model-guide-tests/update-pages.test.ts -> exit 0; Test Files 1 passed (1); Tests 7 passed (7)",
+    "Heavy-run: BENCH_META=1 npx vitest run site-tests/prose-budget-adversarial.test.ts --maxWorkers=1 -> exit 0; Test Files 1 passed (1); Tests 19 passed (19)",
+    "Heavy-run: BENCH_META=1 npx vitest run site-tests/prose-budget-adversarial-delta.test.ts --maxWorkers=1 -> exit 0; Test Files 1 passed (1); Tests 4 passed (4)",
+    "Heavy-run, PROJECT_LINT from strategy section 3.3 -> exit 0",
+    "Heavy-run, PROJECT_CHECKS plan command: tests/meta/docs-ops-registration.test.ts -> exit 0; Test Files 1 passed (1); Tests 11 passed (11)",
+    "Heavy-run, PROJECT_CHECKS plan command: tests/meta/go-pricing-legacy-consumers.test.ts -> exit 0; Test Files 1 passed (1); Tests 5 passed (5)"
+  ],
+  "changed_files": [
+    "measure/runs/site_prose_20261206/phase-acceptance-p3b-ae5319d.json",
+    "measure/runs/site_prose_20261206/phase-acceptance-p3b-ae5319d.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis": "correctness", "score": 4, "evidence": "docs/results.html:301 restores the base Skills delta values, and the independent budget remains 574."},
+    {"axis": "test_meaning", "score": 4, "evidence": "The new delta cases execute the published module, but prose-budget.test.ts:518-537 still misses shared render conditions."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "The only diff after 6dd7259 is one adversarial test and the run artifacts."},
+    {"axis": "evidence_quality", "score": 5, "evidence": "All eight fresh commands report exit 0, and the five prerequisite results name the exact parent SHA."}
+  ],
+  "reviewer_ratings": [
+    {"reviewer_role": "review-a", "reviewer_route": "openai/gpt-6.2-astra#high", "agreed": true, "score": 5, "evidence": "The 574-word count and all 29 focused budget cases reproduce at ae5319d."},
+    {"reviewer_role": "review-b", "reviewer_route": "claude-agent/sonnet#xhigh", "agreed": true, "score": 4, "evidence": "The one-line delta diff and both passing export checks corroborate the scoped pass."},
+    {"reviewer_role": "review-c", "reviewer_route": "openai/gpt-6.2-astra#high", "agreed": true, "score": 4, "evidence": "The fresh one-header test passes and the delta cases verify the restored output fields."},
+    {"reviewer_role": "adversarial", "reviewer_route": "openai/gpt-6.2-astra#high", "agreed": true, "score": 5, "evidence": "Both adversarial files pass at ae5319d with 19 and four cases."}
+  ]
+}

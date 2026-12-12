@@ -1,0 +1,39 @@
+run_id: 10500
+Route: claude-agent/sonnet#xhigh
+phase_base_sha: 93b630b1a36a8ab396f899d8e7505378dcb70b6e
+role_base_sha: ae5319d8a3b277d95cbdc8bac367b7d7c06b3174
+audited_head_sha: ae5319d8a3b277d95cbdc8bac367b7d7c06b3174
+Deviation: this route shares the claude family with Green round 2 (93b630b, run 10278) and Green round 3 (67b1b7a, run 10291). Only the openai and claude routes are available.
+
+Phase base 93b630b closes task 3b.3. HEAD is ae5319d before and after the checks. The tracked tree is clean.
+The five audits at 6dd7259 pass: review-a, review-b, review-c, adversarial and ux-browser-review. The only later commit is ae5319d. It adds one test file and run artifacts.
+The five phase acceptances at ae5319d (p1, p2, p3, p3b, p3d) pass with zero blocking findings.
+Phase 3c tasks 3c.1 to 3c.11 are [x] with a first-line sha. Task 3c.12 is this task. Task 3e.3 stays deferred:closeout.
+The Skills delta line at docs/results.html:301 matches the base expression at db3e6ac:docs/results.html:312-314.
+The Red case fails at d1e4d58: exit 1, Tests 1 failed | 28 passed (29). Four mutations of the delta line fail it.
+
+Gate values at ae5319d, through heavy-run.sh, one command at a time:
+prose-budget exit 0: Test Files 1 passed (1); Tests 29 passed (29).
+one-header exit 0: Tests 8 passed (8).
+update-pages exit 0: Tests 7 passed (7).
+prose-budget-adversarial exit 0: Tests 19 passed (19).
+prose-budget-adversarial-delta exit 0: Tests 4 passed (4).
+PROJECT_LINT exit 0. The bash -n checks parse cron-daily.sh and do not run it.
+PROJECT_CHECKS exit 0: Test Files 2 passed (2); Tests 16 passed (16), split 11 and 5.
+
+Nonblocking: N1 stale audit evidence on tasks 3c.1 to 3c.6d. N2 stale deferred:deletion label at plan.md:168. N3 Review B N4 and N5 are not in tech-debt. N4 the delta test file is not named in task 3d.3. N5 route family overlap.
+No role gate, aggregate logic suite, cron-daily.sh, network call, model run, commit, push or timer change occurred.
+
+MEASURE_AGENT_RESULT
+role: phase-acceptance
+status: complete
+track: site_prose_20261206
+phase: Phase 3c: Review and acceptance after the fix round
+commits: none
+tests_run: prose-budget exit 0, Tests 29 passed (29); one-header exit 0, Tests 8 passed (8); update-pages exit 0, Tests 7 passed (7); prose-budget-adversarial exit 0, Tests 19 passed (19); prose-budget-adversarial-delta exit 0, Tests 4 passed (4); PROJECT_LINT exit 0; PROJECT_CHECKS exit 0, Test Files 2 passed (2), Tests 16 passed (16); Red at d1e4d58 exit 1, Tests 1 failed | 28 passed (29)
+files_changed: measure/runs/site_prose_20261206/phase-acceptance-p3c-ae5319d.json and .log
+plan_updates: none
+known_failures: none
+handoff: Run 10500 on claude-agent/sonnet#xhigh accepts ae5319d. Record task 3c.12 as complete, then run its role gate with the Phase 3c heading. In the record commit, cite the 6dd7259 audits and ae5319d reruns on the task lines, fix the label at plan.md:168, and add N3 and N4 to tech-debt.
+END_MEASURE_AGENT_RESULT
+RESULT: PASS

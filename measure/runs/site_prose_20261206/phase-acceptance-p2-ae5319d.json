@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "role": "phase-acceptance",
+  "track": "site_prose_20261206",
+  "phase": "Phase 2: Trim the prose and remove the extraneous elements",
+  "baseline_sha": "ae5319d8a3b277d95cbdc8bac367b7d7c06b3174",
+  "phase_base_sha": "8a2683f320e942db42f16bc5974397fde3a3bdca",
+  "role_base_sha": "ae5319d8a3b277d95cbdc8bac367b7d7c06b3174",
+  "audited_head_sha": "ae5319d8a3b277d95cbdc8bac367b7d7c06b3174",
+  "status": "pass",
+  "summary": "Run 10305 accepts Phase 2 at ae5319d. All five prerequisite audits apply. All eight serial gate commands exit 0. The restored Skills delta line preserves the published values and signs. The independent count is 574 of 575.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "N1 [Nit] phase-acceptance: The original Phase 2 Green family is unrecorded, as plan.md:333 notes. The acceptance route shares the OpenAI family with Review A, Review C, adversarial and UX. The orchestrator records this deviation.",
+    "N2 [Nit] phase-acceptance: The historical guide regeneration lacks a raw comparison. The guide note and template match, and the approved pipeline case passes.",
+    "N3 [Nit] phase-acceptance: The original generator run changed the bugfix.json timestamp outside the governed export file list. It changed no score value."
+  ],
+  "evidence": [
+    "F5 remains withdrawn: Review A, B and C, adversarial and UX report pass at 6dd7259e6eebee28079e1478d0c7243c909ddcdf. The only later commit is ae5319d. It adds only prose-budget-adversarial-delta.test.ts and 20 files under measure/runs/.",
+    "The independent FR-9 count from committed blobs is 574 at 95a25fd and ae5319d. Current components are 476 static, 90 benchmark and 8 tracks words. The base totals 5756. The fixture gives 574 and the budget is 575.",
+    "Final acceptance F1: docs/results.html:301 restores the independent plus-sign rules and two outcome counts from db3e6ac:312–314. The committed payload gives +3.6 mean, +3.6 median, 12 models, 11 improved and 1 worse.",
+    "F4 remains withdrawn: R10 was decided by the PM 2026-12-12 07:55: stays dropped. Spec.md:501–518 records that R7 and R8 stay removed and R9 is kept. The 575-word budget stays.",
+    "F3 remains withdrawn: plan.md:167 and measure/tech-debt.md:1260 route the obsolete pipeline expectations to tech debt. The approved live pipeline case still commits no removed page.",
+    "F2 remains withdrawn: ux-browser-review-6dd7259.json:44–52 confirms the restored Skills paragraph, 390/390 px overflow check and retained ranked model cards. Base chart clipping and the Models highlight remain separate debt.",
+    "Tasks 2.1–2.11 remain [x] at plan.md:173–259 and match green-8a2683f.log:8–10. The exact Phase 2 implementation range is 8a2683f..48e0e57. The current site retains R1–R6 and K1–K5 from phase-acceptance-p2-95a25fd.json.",
+    "The four removed page and template paths remain absent. The guide Evidence header is still at docs/index.html:43, the trust table at docs/results.html:105 and the By domain section at generate-model-pages.py:180.",
+    "The original Phase 2 published result was incomplete: its display dropped two signs and two plain values. Amendment A6 restores them in cb8cfce after the d1e4d58 render case. Red evidence records one intended failure. The new four-case suite executes the actual Results module against mixed signs, a tie and missing or null data.",
+    "A7 correctly attributes the first adversarial result pair to 21ee7f0. Git shows that ee5172d does not change the pair. The Phase 3c acceptance task is 3c.12. Closeout holds no delivery task.",
+    "A5: The plan has no matching all-checks-pass or PASS=N, FAIL=0 statement. Historical gate summaries for Phase 2 match their logs. The exact Phase 2 diff changed no framework contract tests, filters or registry assertion surface.",
+    "The earlier cross-track date-cell deviation remains recorded in phase-acceptance-p2-95a25fd.json. The index and both counted JSON files are unchanged from that acceptance. The only later published change is the restored Results line.",
+    "The eight serial commands ran at ae5319d with TMPDIR=/tmp/pg-green and pipefail. Each passed on its first attempt. No broad suite or role gate ran. HEAD did not change."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git log -1 --format='%H %P %s'; git status --short",
+    "git diff --name-only 6dd7259 ae5319d; git diff --check 6dd7259 ae5319d",
+    "python3 -I read-only parse of the five prerequisite results and independent FR-9 recount",
+    "git diff --unified=3 95a25fd ae5319d -- docs/results.html; git show db3e6ac:docs/results.html -> restored sign rule and counts",
+    "git show --format= --name-status 21ee7f0; git show --format= --name-status ee5172d -> adversarial pair belongs to 21ee7f0",
+    "Heavy-run prose-budget.test.ts -> exit 0; Test Files 1 passed (1); Tests 29 passed (29)",
+    "Heavy-run one-header.test.ts -> exit 0; Test Files 1 passed (1); Tests 8 passed (8)",
+    "Heavy-run update-pages.test.ts -> exit 0; Test Files 1 passed (1); Tests 7 passed (7)",
+    "Heavy-run prose-budget-adversarial.test.ts -> exit 0; Test Files 1 passed (1); Tests 19 passed (19)",
+    "Heavy-run prose-budget-adversarial-delta.test.ts -> exit 0; Test Files 1 passed (1); Tests 4 passed (4)",
+    "Heavy-run PROJECT_LINT per test strategy 3.3 -> exit 0; no output",
+    "Heavy-run PROJECT_CHECKS docs-ops-registration.test.ts -> exit 0; Test Files 1 passed (1); Tests 11 passed (11)",
+    "Heavy-run PROJECT_CHECKS go-pricing-legacy-consumers.test.ts -> exit 0; Test Files 1 passed (1); Tests 5 passed (5)",
+    "git rev-parse HEAD; git status --short after the fresh gates -> ae5319d; only the three PM-owned untracked paths"
+  ],
+  "changed_files": ["measure/runs/site_prose_20261206/phase-acceptance-p2-ae5319d.json", "measure/runs/site_prose_20261206/phase-acceptance-p2-ae5319d.log"],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis": "correctness", "score": 5, "evidence": "The count is 574 and docs/results.html:301 restores the base fields and signs."},
+    {"axis": "test_meaning", "score": 4, "evidence": "The original Red regression and four new module-render cases exercise real output, with obsolete pipeline tests left in tech debt."},
+    {"axis": "scope_discipline", "score": 4, "evidence": "The exact Phase 2 commits stay attributable, and the later public change is one Results expression."},
+    {"axis": "evidence_quality", "score": 5, "evidence": "The five bound audits, independent recount and fresh labeled test summaries support the scoped result."}
+  ],
+  "reviewer_ratings": [
+    {"reviewer_role": "review-a", "reviewer_route": "openai/gpt-6.2-astra#high", "agreed": true, "score": 5, "evidence": "The independent raw-text count confirms Review A's 574 result."},
+    {"reviewer_role": "review-b", "reviewer_route": "claude-agent/sonnet#xhigh", "agreed": true, "score": 5, "evidence": "The five committed Skills delta values match the fields Review B lists."},
+    {"reviewer_role": "review-c", "reviewer_route": "openai/gpt-6.2-astra#high", "agreed": true, "score": 5, "evidence": "The fresh one-header and update-pages files pass the scoped nav and wiring cases."},
+    {"reviewer_role": "adversarial", "reviewer_route": "openai/gpt-6.2-astra#high", "agreed": true, "score": 5, "evidence": "Both adversarial files pass again with 19 and four cases, and Git confirms the corrected artifact attribution."}
+  ]
+}

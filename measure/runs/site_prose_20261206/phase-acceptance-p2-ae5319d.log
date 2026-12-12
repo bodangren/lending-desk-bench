@@ -1,0 +1,28 @@
+Route: openai/gpt-6.2-sol#high (run_id 10305)
+HEAD and role base: ae5319d8a3b277d95cbdc8bac367b7d7c06b3174. Phase base: 8a2683f320e942db42f16bc5974397fde3a3bdca.
+The five prerequisite passes bind to 6dd7259. Only one test file and 20 run artifacts follow that commit.
+The independent budget count is 574 of 575. The Skills delta line restores both positive signs and both outcome counts. The 390 px audit confirms the live output.
+R7, R8 and R10 stay removed by the PM decision of 2026-12-12 07:55. R9 is kept. Obsolete pipeline assertions remain tracked as tech debt.
+Serial heavy-run results at ae5319d, with TMPDIR=/tmp/pg-green and pipefail:
+prose-budget.test.ts: exit 0; Test Files 1 passed (1); Tests 29 passed (29).
+one-header.test.ts: exit 0; Test Files 1 passed (1); Tests 8 passed (8).
+update-pages.test.ts: exit 0; Test Files 1 passed (1); Tests 7 passed (7).
+prose-budget-adversarial.test.ts: exit 0; Test Files 1 passed (1); Tests 19 passed (19).
+prose-budget-adversarial-delta.test.ts: exit 0; Test Files 1 passed (1); Tests 4 passed (4).
+PROJECT_LINT: exit 0; no output.
+PROJECT_CHECKS docs-ops-registration.test.ts: exit 0; Test Files 1 passed (1); Tests 11 passed (11).
+PROJECT_CHECKS go-pricing-legacy-consumers.test.ts: exit 0; Test Files 1 passed (1); Tests 5 passed (5).
+All eight commands passed on their first attempt. All seven test files passed, with 83 tests in total. HEAD stayed at ae5319d. No role gate ran.
+MEASURE_AGENT_RESULT
+role: phase-acceptance
+status: complete
+track: site_prose_20261206
+phase: Phase 2: Trim the prose and remove the extraneous elements
+commits: none
+tests_run: all exit 0; prose-budget 29, one-header 8, update-pages 7, adversarial 19, adversarial-delta 4, lint, PROJECT_CHECKS 11 and 5
+files_changed: phase-acceptance-p2-ae5319d.json, phase-acceptance-p2-ae5319d.log
+plan_updates: none
+known_failures: none in the acceptance gates
+handoff: Record this pass at ae5319d for task 3c.6b. It supersedes earlier Phase 2 results. The orchestrator runs the role gate.
+END_MEASURE_AGENT_RESULT
+RESULT: PASS

@@ -165,7 +165,7 @@ folders and `measure/`.
 ## Phase 2: Trim the prose and remove the extraneous elements
 
 - Late finding F3: tech-debt (preview-gate.test.ts:497-511 and update.test.ts:355-365 and :408-417 still expect the removed pages; test tooling; a follow-up card tracks the full suite failure)
-- Late finding F4: one-fix-round (the All models footer link of the model pages was dropped by the generator; owner item R10 under task 3c.8, deferred:deletion)
+- Late finding F4: one-fix-round (the All models footer link of the model pages was dropped by the generator; owner item R10 under task 3c.8, deferred:deletion) (closed by the PM decision of 2026-12-12 07:55: R10 stays dropped)
 
 The Green role writes the implementation. It closes every task in this phase
 before the phase ends.
@@ -758,6 +758,9 @@ Notes from the record role:
   the baseline `f9aeefb` and `PROJECT_TESTS` set. Zero nonblocking findings.
   Deviation: the adversarial role shares the `openai` family with Review A.
   The overlap is recorded as a same-family overlap.
+  The delta test file `harness/site-tests/prose-budget-adversarial-delta.test.ts`
+  (4 cases, commit `ae5319d`) is an additional adversarial file of the Skills
+  delta restoration.
 
 ## Phase 3c: Review and acceptance after the fix round
 
@@ -906,6 +909,7 @@ acceptance at 0f9c23d applied the same rule.
   results bind to its parent `ebec7d4`, and the later cross-track commits
   change the published index date cells only (run 10305). Late findings F2 to
   F5 go to tech-debt (the Phase 3b late findings above).
+  Superseded at the final rerun by phase-acceptance-p3b-ae5319d (pass, run 10303; role gate PASS exit 0); this result stays as history.
 - [x] 3c.6a `8cbae04` Phase acceptance for Phase 1. Check the closed Phase 1 against the
   spec and the plan. Run the same gate values one file at a time. The role
   writes
@@ -924,6 +928,7 @@ acceptance at 0f9c23d applied the same rule.
   prerequisite results bind to its parent `ebec7d4`, and the later cross-track
   commits change the published index date cells only (run 10305). Late
   findings F3 to F5 go to tech-debt (the Phase 1 late findings above).
+  Superseded at the final rerun by phase-acceptance-p1-ae5319d (pass, run 10304; role gate PASS exit 0); this result stays as history.
 - [x] 3c.6b `f0f721c` Phase acceptance for Phase 2. Check the closed Phase 2 against the
   spec and the plan. Run the same gate values one file at a time. The role
   writes
@@ -951,6 +956,7 @@ acceptance at 0f9c23d applied the same rule.
   `phase-acceptance-p2-ebec7d4.{json,log}` (F1 and F4),
   `phase-acceptance-p2-f6ef239.{json,log}` (R10 pending) and
   `phase-acceptance-p2-f6ef239b.{json,log}` (the current-HEAD requirement).
+  Superseded at the final rerun by phase-acceptance-p2-ae5319d (pass, run 10305; role gate PASS exit 0); this result stays as history.
 - [x] 3c.6c `8cbae04` Phase acceptance for Phase 3. Check the closed Phase 3 against the
   spec and the plan. Run the same gate values one file at a time. The role
   writes
@@ -971,6 +977,7 @@ acceptance at 0f9c23d applied the same rule.
   N2 routes the Phase 3b test and record gaps to tech-debt (the Phase 3b late
   findings above); N1, the stale registry row, is fixed by this commit under
   task 3c.6c and by the closeout task 3e.3.
+  Superseded at the final rerun by phase-acceptance-p3-ae5319d (pass, run 10306; role gate PASS exit 0); this result stays as history.
 - [x] 3c.6d `8cbae04` Phase acceptance for Phase 3d. Check the closed Phase 3d against
   the spec and the plan. Run the same gate values one file at a time, plus the
   adversarial test file. The role writes
@@ -991,6 +998,7 @@ acceptance at 0f9c23d applied the same rule.
   change the published index date cells only (run 10305). The Phase 3d range
   also holds the adversarial test commit `21ee7f0`, now task 3d.3, and the
   acceptance ran that test file.
+  Superseded at the final rerun by phase-acceptance-p3d-ae5319d (pass, run 10302; role gate PASS exit 0); this result stays as history.
 - [x] 3c.8 `8cbae04` F9 deletion gate: The trim deleted the kicker (R7) and the footer
   caveat (R8) of `docs/index.html`. Both sit outside the deletion set R1 to R6.
   The owner decides whether each line returns. A line that returns comes back as
@@ -1027,7 +1035,7 @@ acceptance at 0f9c23d applied the same rule.
   case and the one-line Green restoration, because the pair is one test case
   and one expression. The route is `opencode/deepseek-v4.1-flash`; the family
   equals the Red round 3 family, and the pair has no separate Green family.
-- [~] 3c.12 Phase acceptance for Phase 3c (was 3e.1). Check the closed Phase 3c against
+- [x] 3c.12 `ae5319d` Phase acceptance for Phase 3c (was 3e.1). Check the closed Phase 3c against
   the spec and the plan. Run the gate values of the test strategy one file at
   a time: the three owned test files, `PROJECT_LINT` and `PROJECT_CHECKS`. Run
   the adversarial test file as well. The role writes
@@ -1036,6 +1044,16 @@ acceptance at 0f9c23d applied the same rule.
   `--phase "Phase 3c: Review and acceptance after the fix round"`. Owner role:
   phase-acceptance. The final acceptance reads this result as the latest
   phase result that binds to the final HEAD.
+  Evidence (route `claude-agent/sonnet#xhigh`, run 10500): status pass at
+  `ae5319d`; phase base `93b630b`. Artifacts
+  `measure/runs/site_prose_20261206/phase-acceptance-p3c-ae5319d.json` and
+  `phase-acceptance-p3c-ae5319d.log`. Gates: prose-budget 29 passed, one-header
+  8 passed, update-pages 7 passed, adversarial 19 passed, adversarial-delta 4
+  passed, PROJECT_LINT exit 0, PROJECT_CHECKS 16 passed. The role gate runs
+  right after this record commit. The other five phase acceptances pass at
+  `ae5319d` too (runs 10302 to 10306); their role gates print PASS and exit 0.
+  Deviation: the `claude` family shares the Green rounds 2 and 3 and Review B
+  at `6dd7259`. Nonblocking N1 to N5 stay in the result file.
 
 ## Closeout: Final acceptance and archive
 

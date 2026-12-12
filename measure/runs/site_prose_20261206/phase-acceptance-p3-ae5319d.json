@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "role": "phase-acceptance",
+  "track": "site_prose_20261206",
+  "phase": "Phase 3: Review, acceptance and closeout",
+  "baseline_sha": "ae5319d8a3b277d95cbdc8bac367b7d7c06b3174",
+  "phase_base_sha": "eb9c7c95f4c09f0e93fcdeaf3092fda167422fd4",
+  "role_base_sha": "ae5319d8a3b277d95cbdc8bac367b7d7c06b3174",
+  "audited_head_sha": "ae5319d8a3b277d95cbdc8bac367b7d7c06b3174",
+  "status": "pass",
+  "summary": "Run 10306 accepts Phase 3 at ae5319d. All five prerequisites apply. Eight scoped commands exited zero, and seven test files passed 83 tests. The Skills delta displays all restored values. The prose count is 574 of 575 words.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "N1 [Nit] Phase 3b test and record gaps: Plan.md:310–313 routes the fixture rule, shared-note coverage, ranked hero case and guide rebuild evidence to debt.",
+    "N2 [Nit] Skills delta test: The positive case uses a substring for the worse count. The live browser shows the exact count, and the new adversarial file checks complete rendered paragraphs. The original gap remains in measure/tech-debt.md:1270."
+  ],
+  "evidence": [
+    "HEAD and role base equal ae5319d8a3b277d95cbdc8bac367b7d7c06b3174. Phase base eb9c7c9 records Phase 2 task 2.11. Only the three declared PM-owned untracked paths remain.",
+    "F1 remains withdrawn: all five prerequisite JSONs bind to parent 6dd7259e6eebee28079e1478d0c7243c909ddcdf and report pass with no blockers or violations. The only intervening commit, ae5319d, adds one adversarial test and 20 run records.",
+    "The orchestrator reports all five role gates passed at 6dd7259. This role did not run a role gate. The broader historical coverage ruling is recorded in the plan but is not needed for this binding.",
+    "Phase 3 still contains only task 3.1 [x]. Commit 2bfbb12 holds the Review A failure at b300fbf. The status checker lists only Phase 3c for this track, with task 3c.12 in progress.",
+    "The rerun follows amendment A7. Phase 3c acceptance is task 3c.12. Final acceptance is a workflow step in the non-phase Closeout section. The adversarial record pair came from 21ee7f0; ee5172d did not change it.",
+    "The PM decision at 07:55 on 2026-12-12 closes task 3c.8: R7, R8 and R10 stay removed, and R9 stays published. The registry now identifies Phase 3c remediation.",
+    "F2 remains withdrawn: the retained seven mobile probes found no document overflow, and the fresh Results check at 6dd7259 measures 390/390 px. The ranked model evidence still applies. The Soft score clipping and missing Models highlight remain baseline debt.",
+    "F3 remains withdrawn: the Phase 3b test and rebuild gaps remain in debt under plan.md:310–313. They identify no current wrong public output.",
+    "The restored Skills delta is present at docs/results.html:301. Commit d1e4d58 added the run-time case and recorded one failure; cb8cfce restored the signs and counts on one product line.",
+    "The committed Skills delta has mean and median 3.6, 12 pairs, 11 improved and 1 worse. The browser shows both plus signs and both counts at desktop and mobile widths. The four new cases check mixed signs, a tie, and missing or null data.",
+    "Independent FR-9 count from Git blobs: base 5390 static + 344 benchmark + 22 tracks = 5756. Current 476 static + 90 benchmark + 8 tracks = 574. The fixture agrees, and the budget is 575. The restored line is inside the excluded inline module.",
+    "A5: The plan has no blanket passing claim. The committed Red log reports exit 1 with 1 failed and 28 passed. The eight current commands all exited zero. No phase framework contract test or filter changed; the registry makes no resolution overstatement for this track.",
+    "Route deviations: Review A, Review C, adversarial, UX and acceptance share the OpenAI family. Review B uses Claude; the last Red and Green share the orchestrator's DeepSeek route as recorded in plan.md:1026–1029. Acceptance did not author the product change."
+  ],
+  "commands": [
+    "git rev-parse HEAD HEAD^ ae5319d eb9c7c9; git status --short",
+    "git diff --name-status 6dd7259 ae5319d; git log --format='%h %s' 6dd7259..ae5319d",
+    "git show --stat --oneline d1e4d58 cb8cfce 6dd7259; git diff f6ef239..ae5319d -- docs/results.html harness/site-tests/prose-budget.test.ts harness/site-tests/fixtures/prose-budget.json",
+    "git diff --name-status 21ee7f0^ 21ee7f0; git diff --name-status ee5172d^ ee5172d -- measure/runs/site_prose_20261206/adversarial-f99d56d.json measure/runs/site_prose_20261206/adversarial-f99d56d.log",
+    "python3 -I: verify parent and prerequisite identities, all changed paths, independent FR-9 counts, and the committed Skills delta",
+    "python3 ~/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py status --repo /home/daniebo/Desktop/lending-desk-bench",
+    "Admitted OpenChamber heavy job; use the plan's single-file commands and test strategy section 3.3 through heavy-run with TMPDIR=/tmp/pg-green and pipefail",
+    "site-tests/prose-budget.test.ts: Test Files 1 passed (1); Tests 29 passed (29); exit 0",
+    "site-tests/one-header.test.ts: Test Files 1 passed (1); Tests 8 passed (8); exit 0",
+    "model-guide-tests/update-pages.test.ts: Test Files 1 passed (1); Tests 7 passed (7); exit 0",
+    "PROJECT_CHECKS tests/meta/docs-ops-registration.test.ts: Test Files 1 passed (1); Tests 11 passed (11); exit 0",
+    "PROJECT_CHECKS tests/meta/go-pricing-legacy-consumers.test.ts: Test Files 1 passed (1); Tests 5 passed (5); exit 0",
+    "site-tests/prose-budget-adversarial.test.ts: Test Files 1 passed (1); Tests 19 passed (19); exit 0",
+    "site-tests/prose-budget-adversarial-delta.test.ts: Test Files 1 passed (1); Tests 4 passed (4); exit 0",
+    "PROJECT_LINT: two Python checks and three Bash checks; exit 0"
+  ],
+  "changed_files": [
+    "measure/runs/site_prose_20261206/phase-acceptance-p3-ae5319d.json",
+    "measure/runs/site_prose_20261206/phase-acceptance-p3-ae5319d.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis": "correctness", "score": 5, "evidence": "The browser shows the restored Skills values and the independent count is 574 of 575 words."},
+    {"axis": "test_meaning", "score": 4, "evidence": "The named final F1 case fails in red-final-f1.log, and all four current adversarial delta cases pass."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "Git shows one restored product line and one added adversarial test in their respective source commits."},
+    {"axis": "evidence_quality", "score": 5, "evidence": "The five bound prerequisite JSONs and eight fresh gate exits agree with the committed diff."}
+  ],
+  "reviewer_ratings": [
+    {"reviewer_role": "review-a", "reviewer_route": "openai/gpt-6.2-astra#high", "agreed": true, "score": 5, "evidence": "The independent blob count and restored line at docs/results.html:301 confirm its verdict."},
+    {"reviewer_role": "review-b", "reviewer_route": "claude-agent/sonnet#xhigh", "agreed": true, "score": 5, "evidence": "The committed JSON confirms the five numeric values at docs/results.html:301."},
+    {"reviewer_role": "review-c", "reviewer_route": "openai/gpt-6.2-astra#high", "agreed": true, "score": 5, "evidence": "The mobile audit and 29-case prose suite confirm the Results wiring and delta output."},
+    {"reviewer_role": "adversarial", "reviewer_route": "openai/gpt-6.2-astra#high", "agreed": true, "score": 5, "evidence": "The fresh runs reproduce 19 original adversarial passes and four delta passes."}
+  ]
+}

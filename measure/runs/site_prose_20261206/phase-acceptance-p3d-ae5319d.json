@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "role": "phase-acceptance",
+  "track": "site_prose_20261206",
+  "phase": "Phase 3d: Close the Review A round 2 findings",
+  "baseline_sha": "ae5319d8a3b277d95cbdc8bac367b7d7c06b3174",
+  "phase_base_sha": "f9aeefb7c826470fecca1e53d51da562884f6f8b",
+  "role_base_sha": "ae5319d8a3b277d95cbdc8bac367b7d7c06b3174",
+  "audited_head_sha": "ae5319d8a3b277d95cbdc8bac367b7d7c06b3174",
+  "status": "pass",
+  "summary": "Run 10302 passes Phase 3d at ae5319d. All eight focused gate commands exited 0. The prose count is 574 of 575 words. The restored Skills delta holds.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "N1 [Nit] phase-acceptance: red-final-f1.log:1 names the pre-fix plan commit, not the commit that adds the Red case. Task 3c.10 correctly names d1e4d58 as the test delivery commit. The log names the case and shows its expected failure. This is a record label gap, not a delivery defect."
+  ],
+  "evidence": [
+    "F1 withdrawn: All five 6dd7259 prerequisite JSON files match the current phase and base. They pass with empty blocking and violation lists. The only intervening commit, ae5319d, adds one adversarial test and 20 files under measure/runs/site_prose_20261206/. It qualifies for the exception.",
+    "F2 withdrawn: ux-browser-review-6dd7259.json preserves the seven mobile probes and ranked model evidence. Its new Results probe measures 390/390 px. The browser shows both plus signs and both counts. The baseline chart clipping and Models highlight remain in measure/tech-debt.md:1244 onward.",
+    "Plan tasks 3d.1–3d.3 are [x] with 2f7fc69, 67b1b7a and 21ee7f0. The Red log records exit 1 with two named failures and 26 passes. Green records the owned gates passing. The 19-case suite and its original audit pair came from 21ee7f0, not ee5172d.",
+    "Phase 3d fixes hold: the base fallback matches verbatim at docs/results.html:294. The trust notes and lede at docs/methodology.html:71-74 and docs/results.html:30,103 match their elements. The export keys at harness/export-site-data.py:984-1000 and :1039-1043 remain empty strings in both committed outputs.",
+    "Independent FR-9 count of committed blobs: baseline 5390 static + 344 benchmark + 22 tracks = 5756. At ae5319d, 476 static + 90 benchmark + 8 tracks = 574. The worked example gives 32, the fixture agrees, and the ceiling is 575.",
+    "Later Phase 3c remediation is in force and covered at this HEAD. Commit d1e4d58 added the failing-first Skills delta case. cb8cfce restores both positive-sign branches and both outcome counts at docs/results.html:301. Committed data gives +3.6 mean, +3.6 median, 12 models, 11 improved and 1 worse.",
+    "The new adversarial file executes the published inline module with data and DOM stubs. The cases check mixed signs, zero counts and missing or null delta. This is render-path test evidence, not proof of browser layout. The UX record supplies the browser evidence.",
+    "A5: The plan has no PASS=N, FAIL=0 or all-checks-pass claim. Its historical Phase 3d exit claims match the logs. No framework gate test or banned-term filter changed in Phase 3d. The site_prose registry update states remediation is in progress and makes no false resolution claim.",
+    "Amendment A7 corrects task 3d.3 attribution and puts Phase 3c acceptance at task 3c.12. Final acceptance is a workflow step in the Closeout section. Earlier phase results remain historical.",
+    "F14 and F15 remain late test debt at measure/tech-debt.md:1071-1081. The legacy delta substring assertion is recorded at line 1270. Neither shows wrong delivered output. Task 3c.8 and the Deletion gate record the 07:55 PM decision: R7, R8 and R10 stay removed, and R9 stays kept.",
+    "Routing deviation: Only OpenAI and Claude are available. Acceptance shares the OpenAI family with Review A, Review C, adversarial testing and UX. Review B uses the earlier Claude Green family. Acceptance shares no family with the Phase 3d Green or the later DeepSeek restoration.",
+    "All eight commands exited 0 at ae5319d. The seven Vitest runs report Test Files 1 passed (1) each, with 29, 8, 7, 19, 4, 11 and 5 tests respectively. PROJECT_LINT exited 0. No retry or aggregate suite ran."
+  ],
+  "commands": [
+    "git rev-parse HEAD 6dd7259 HEAD^ 2f7fc69^",
+    "git status --short",
+    "git diff --name-only 6dd7259 ae5319d; git diff --check 6dd7259..ae5319d",
+    "python3 -I read-only validation of five prerequisite JSON and log pairs and the 21 intervening paths",
+    "git show cb8cfce -- docs/results.html; git show --stat d1e4d58; git show --name-status 21ee7f0 ee5172d 8cbae04",
+    "python3 -I independent FR-9 recount from committed blobs and Skills delta, fallback and export checks",
+    "git diff f9aeefb..ae5319d -- measure/tracks.md; rg -ni 'PASS\\s*=\\s*[0-9]+.*FAIL\\s*=\\s*0|all checks pass' measure/tracks/site_prose_20261206/plan.md",
+    "TMPDIR=/tmp/pg-green heavy-run.sh with plan.md:51: prose-budget.test.ts, exit 0, Tests 29 passed (29)",
+    "TMPDIR=/tmp/pg-green heavy-run.sh with plan.md:52: one-header.test.ts, exit 0, Tests 8 passed (8)",
+    "TMPDIR=/tmp/pg-green heavy-run.sh with plan.md:53: update-pages.test.ts, exit 0, Tests 7 passed (7)",
+    "TMPDIR=/tmp/pg-green heavy-run.sh with plan.md:51 single-file form: prose-budget-adversarial.test.ts, exit 0, Tests 19 passed (19)",
+    "TMPDIR=/tmp/pg-green heavy-run.sh with plan.md:51 single-file form: prose-budget-adversarial-delta.test.ts, exit 0, Tests 4 passed (4)",
+    "TMPDIR=/tmp/pg-green heavy-run.sh with set -o pipefail and test-strategy.md:192: PROJECT_LINT, exit 0",
+    "TMPDIR=/tmp/pg-green heavy-run.sh with plan.md:56: docs-ops-registration.test.ts, exit 0, Tests 11 passed (11)",
+    "TMPDIR=/tmp/pg-green heavy-run.sh with plan.md:57: go-pricing-legacy-consumers.test.ts, exit 0, Tests 5 passed (5)"
+  ],
+  "changed_files": [
+    "measure/runs/site_prose_20261206/phase-acceptance-p3d-ae5319d.json",
+    "measure/runs/site_prose_20261206/phase-acceptance-p3d-ae5319d.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis": "correctness", "score": 5, "evidence": "The budget recount gives 574 of 575, and docs/results.html:301 restores both signs and counts from the committed data."},
+    {"axis": "test_meaning", "score": 4, "evidence": "The new delta tests exercise the real inline module, while prose-budget.test.ts:700 still has the recorded substring limitation."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "git show cb8cfce shows one restored expression, and the ae5319d diff contains only a test and run records."},
+    {"axis": "evidence_quality", "score": 5, "evidence": "The fresh heavy-run output records all eight exit codes and seven labeled test totals at the current HEAD."}
+  ],
+  "reviewer_ratings": [
+    {"reviewer_role": "review-a", "reviewer_route": "openai/gpt-6.2-astra#high", "agreed": true, "score": 5, "evidence": "The independent count and docs/results.html:301 reproduce the budget and the restored values."},
+    {"reviewer_role": "review-b", "reviewer_route": "claude-agent/sonnet#xhigh", "agreed": true, "score": 5, "evidence": "The independent JSON probe confirms five empty export values and the numeric Skills delta fields."},
+    {"reviewer_role": "review-c", "reviewer_route": "openai/gpt-6.2-astra#high", "agreed": true, "score": 4, "evidence": "one-header.test.ts passed, while the browser review records the baseline active-link defect that static markup cannot detect."},
+    {"reviewer_role": "adversarial", "reviewer_route": "openai/gpt-6.2-astra#high", "agreed": true, "score": 5, "evidence": "The fresh heavy-run reports all 19 original and all four delta cases passing."}
+  ]
+}

@@ -1,0 +1,45 @@
+Run ID: 10302
+Route: openai/gpt-6.2-sol#high
+Phase base: f9aeefb7c826470fecca1e53d51da562884f6f8b
+Role base and audited HEAD: ae5319d8a3b277d95cbdc8bac367b7d7c06b3174
+Final verdict: PASS.
+
+F1 withdrawn: The five prerequisite results pass at 6dd7259. The only next
+commit adds one adversarial test and 20 run artifacts, within the exception.
+F2 withdrawn: The mobile probes and ranked model evidence still apply.
+The new Results probe also reports 390/390 px.
+
+Phase 3d tasks 3d.1–3d.3 cite 2f7fc69, 67b1b7a and 21ee7f0.
+Amendment A7 correctly links the 19-case test and audit pair to 21ee7f0.
+The source and committed data confirm the prior Phase 3d fixes.
+The later Skills delta fix restores the positive signs and outcome counts.
+Independent count: 476 static + 90 benchmark + 8 tracks = 574.
+Baseline: 5390 static + 344 benchmark + 22 tracks = 5756. Budget: 575.
+The PM closed R7, R8 and R10 as removed and kept R9.
+The prior late test findings and baseline UX defects remain in tech debt.
+
+Fresh gate results at ae5319d, one command at a time through heavy-run.
+The runs used TMPDIR=/tmp/pg-green and set -o pipefail. Each Vitest run used --maxWorkers=1.
+- 11:46:28 site-tests/prose-budget.test.ts: exit 0; Test Files 1 passed (1); Tests 29 passed (29).
+- 11:46:30 site-tests/one-header.test.ts: exit 0; Test Files 1 passed (1); Tests 8 passed (8).
+- 11:46:32 model-guide-tests/update-pages.test.ts: exit 0; Test Files 1 passed (1); Tests 7 passed (7).
+- 11:46:58 site-tests/prose-budget-adversarial.test.ts: exit 0; Test Files 1 passed (1); Tests 19 passed (19).
+- 11:47:01 site-tests/prose-budget-adversarial-delta.test.ts: exit 0; Test Files 1 passed (1); Tests 4 passed (4).
+- PROJECT_LINT (strategy section 3.3): exit 0.
+- 11:47:07 PROJECT_CHECKS, tests/meta/docs-ops-registration.test.ts: exit 0; Test Files 1 passed (1); Tests 11 passed (11).
+- 11:47:19 PROJECT_CHECKS, tests/meta/go-pricing-legacy-consumers.test.ts: exit 0; Test Files 1 passed (1); Tests 5 passed (5).
+No gate required a retry. No aggregate suite or role gate ran.
+
+MEASURE_AGENT_RESULT
+role: phase-acceptance
+status: complete
+track: site_prose_20261206
+phase: Phase 3d: Close the Review A round 2 findings
+commits: none
+tests_run: Eight commands exited 0 at ae5319d. Vitest passes by file: 29, 8, 7, 19, 4, 11 and 5. PROJECT_LINT exited 0. Independent count: 574 of 575.
+files_changed: measure/runs/site_prose_20261206/phase-acceptance-p3d-ae5319d.json; measure/runs/site_prose_20261206/phase-acceptance-p3d-ae5319d.log
+plan_updates: none
+known_failures: none in Phase 3d; F1 and F2 withdrawn
+handoff: Accept exactly ae5319d8a3b277d95cbdc8bac367b7d7c06b3174. The only commit after the prerequisite HEAD adds one test and run records. The orchestrator runs the role gate.
+END_MEASURE_AGENT_RESULT
+RESULT: PASS

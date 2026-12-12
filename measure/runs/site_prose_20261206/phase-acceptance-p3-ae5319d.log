@@ -1,0 +1,39 @@
+Route: openai/gpt-6.2-sol#high
+run_id: 10306
+Audited HEAD and role base: ae5319d8a3b277d95cbdc8bac367b7d7c06b3174
+Phase base: eb9c7c95f4c09f0e93fcdeaf3092fda167422fd4
+Prerequisite target: 6dd7259e6eebee28079e1478d0c7243c909ddcdf
+
+All five prerequisite JSONs pass at the parent. The sole intervening commit adds one test and 20 run records.
+The Phase 3 record contains only 3.1 [x], with the historical Review A failure in 2bfbb12.
+The checker lists Phase 3c alone for this track. Task 3c.12 is its remaining open task.
+Amendment A7 attributes the adversarial pair to 21ee7f0 and places final acceptance in the non-phase Closeout section.
+The PM closed R7, R8 and R10 as removed and kept R9 on 2026-12-12 at 07:55.
+The 390 px browser evidence is complete. The Skills delta shows +3.6 mean, +3.6 median, 12 models, 11 improved and 1 worse.
+The independent count gives 476 static + 90 benchmark + 8 tracks = 574 of 575 words.
+The late test and record findings remain in debt. Family overlap is a recorded deviation.
+
+Fresh gate runs at ae5319d. Each run used heavy-run with TMPDIR=/tmp/pg-green and pipefail.
+11:45:09 site-tests/prose-budget.test.ts: Test Files 1 passed (1); Tests 29 passed (29); exit 0.
+11:45:11 site-tests/one-header.test.ts: Test Files 1 passed (1); Tests 8 passed (8); exit 0.
+11:45:12 model-guide-tests/update-pages.test.ts: Test Files 1 passed (1); Tests 7 passed (7); exit 0.
+11:45:34 PROJECT_CHECKS docs-ops-registration.test.ts: Test Files 1 passed (1); Tests 11 passed (11); exit 0.
+11:45:51 PROJECT_CHECKS go-pricing-legacy-consumers.test.ts: Test Files 1 passed (1); Tests 5 passed (5); exit 0.
+11:46:01 site-tests/prose-budget-adversarial.test.ts: Test Files 1 passed (1); Tests 19 passed (19); exit 0.
+11:46:07 site-tests/prose-budget-adversarial-delta.test.ts: Test Files 1 passed (1); Tests 4 passed (4); exit 0.
+PROJECT_LINT: two Python checks and three Bash checks; exit 0.
+Each command ran once. No aggregate suite or role gate ran.
+
+MEASURE_AGENT_RESULT
+role: phase-acceptance
+status: complete
+track: site_prose_20261206
+phase: Phase 3: Review, acceptance and closeout
+commits: none
+tests_run: All eight scoped heavy-run commands exited 0 at ae5319d; seven files passed 83 tests and PROJECT_LINT passed.
+files_changed: phase-acceptance-p3-ae5319d.json and phase-acceptance-p3-ae5319d.log
+plan_updates: none
+known_failures: none blocking
+handoff: Record the passing Phase 3 result at ae5319d. The orchestrator runs the role gate. This result supersedes the earlier Phase 3 record.
+END_MEASURE_AGENT_RESULT
+RESULT: PASS

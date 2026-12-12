@@ -1,0 +1,35 @@
+run_id: 10304
+route: openai/gpt-6.2-sol#high
+phase_base_sha: 15c3f94e3512dbfcf7a02a900901096e2b1c36a7
+role_base_sha: ae5319d8a3b277d95cbdc8bac367b7d7c06b3174
+audited_head_sha: ae5319d8a3b277d95cbdc8bac367b7d7c06b3174
+
+The five prerequisite audits pass at 6dd7259. The only intervening commit adds one test file and 20 run records. The test-only exception applies.
+Phase 1 tasks 1.1–1.7 and the historical Red evidence remain complete. F3–F5 remain test debt. The Skills delta regression was fixed in Phase 3c.
+The fixture and independent count agree at 574 of 575. The 390 px checks are complete. The PM decision leaves R7, R8, and R10 removed and keeps R9.
+The JSON uses Phase 1: Red as requested. The block uses the plan heading.
+
+Fresh gates at ae5319d: one command at a time, heavy-run, TMPDIR=/tmp/pg-green, and set -o pipefail.
+site-tests/prose-budget.test.ts: exit 0; Test Files 1 passed (1); Tests 29 passed (29)
+site-tests/one-header.test.ts: exit 0; Test Files 1 passed (1); Tests 8 passed (8)
+model-guide-tests/update-pages.test.ts: exit 0; Test Files 1 passed (1); Tests 7 passed (7)
+PROJECT_LINT: exit 0; no output
+tests/meta/docs-ops-registration.test.ts: exit 0; Test Files 1 passed (1); Tests 11 passed (11)
+tests/meta/go-pricing-legacy-consumers.test.ts: exit 0; Test Files 1 passed (1); Tests 5 passed (5)
+site-tests/prose-budget-adversarial.test.ts: exit 0; Test Files 1 passed (1); Tests 19 passed (19)
+site-tests/prose-budget-adversarial-delta.test.ts: exit 0; Test Files 1 passed (1); Tests 4 passed (4)
+
+MEASURE_AGENT_RESULT
+role: phase-acceptance
+status: complete
+track: site_prose_20261206
+phase: Phase 1: Prose budget and removal tests
+commits: none
+tests_run: Eight heavy-run commands exited 0 at ae5319d. The seven single-file runs passed 83 tests. PROJECT_LINT passed.
+files_changed: measure/runs/site_prose_20261206/phase-acceptance-p1-ae5319d.json, measure/runs/site_prose_20261206/phase-acceptance-p1-ae5319d.log
+plan_updates: none
+known_failures: No blockers. F3–F5 remain test debt.
+handoff: Accept ae5319d for task 3c.6a. The orchestrator runs the role gate with the exact plan heading.
+END_MEASURE_AGENT_RESULT
+
+RESULT: PASS
