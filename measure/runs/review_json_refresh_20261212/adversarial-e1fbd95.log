@@ -1,0 +1,79 @@
+run_id 10618
+Route: claude-agent/sonnet#xhigh
+Red family overlap: Red round 2 ran on claude-agent/sonnet#high (same family: claude-agent/sonnet). No other route after the exclusions.
+Audited HEAD and role base: e1fbd95aab169bd005fab4d5a9846f091505b857
+Phase base: 98d80c592372e109cf396599aad0dcd41ed2c9e9
+Note: the first dispatch stopped at status blocked because measure-guard held no [~] task. The orchestrator cleared the guard with [~] 3.1. This log replaces the provisional record.
+
+== Part 1: rebind of adversarial-aa6259d ==
+git rev-parse HEAD -> e1fbd95aab169bd005fab4d5a9846f091505b857
+git diff --exit-code aa6259d e1fbd95 -- harness/model-guide -> exit 0, no output
+git rev-parse aa6259d:harness/model-guide/update.sh e1fbd95:harness/model-guide/update.sh -> 85b482374485e984b7fe820c584dfadc827b4423 (both)
+git diff --numstat aa6259d e1fbd95 -- harness/cron-daily.sh -> 1 1 harness/cron-daily.sh (the one-path change of task 2.4)
+Command: TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && TMPDIR=/tmp/pg-green RESULT_FILE=/tmp/pg-green/review-refresh-10618.json BENCH_META=1 npm_config_offline=true npx vitest run model-guide-tests/review-refresh-adversarial.test.ts --maxWorkers=1'
+Result: exit 0; 1 file passed, 13 tests passed (the reporter lists 12 lines; the 13th case is the fast symlink case).
+The rebind holds: update.sh is byte-identical to the blob that aa6259d bound.
+
+== Part 2: harness/tests/meta/review-daily-adversarial.test.ts (new, 35 cases) ==
+Command: TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && TMPDIR=/tmp/pg-green RESULT_FILE=/tmp/pg-green/review-daily-10618.json BENCH_META=1 npx vitest run tests/meta/review-daily-adversarial.test.ts --maxWorkers=1'
+Result: exit 0; Test Files 1 passed (1); Tests 35 passed (35); Duration 33.80s.
+Groups: E 25 cases (real exporter in a scratch repo), J 7 cases (job copy, argv-logging exporter stub), JR 3 cases (job copy, real exporter behind an argv wrapper).
+No exit code 75 occurred. Every case passed at HEAD e1fbd95. No case exposed a defect.
+
+Case results (all passed):
+  E1  control: a changed tracked review.json passes with the eight paths.
+  E2  changed review.json beside a changed unrelated tracked file -> exit 2 "dirty tree", no file; control with the unrelated path restored -> exit 0.
+  E2b the same with staged changes -> exit 2.
+  E3  deleted tracked review.json, unstaged and staged -> the tree rule passes (listed) and the input check refuses: exit 2 "review: not a regular file", no file. The seven-path list refuses at the tree rule.
+  E4a review.json renamed to an unlisted path (R status) -> exit 2 "dirty tree".
+  E4b review.json moved without Git (delete plus untracked) -> exit 2 "review: not a regular file", no file.
+  E5a an unrelated tracked file renamed to a listed name absent at HEAD (R unrelated -> bugfix) -> exit 2; a listed-to-listed rename passes (the R entry parses).
+  E5b an unrelated tracked file renamed INTO review.json (R old-review -> review) -> exit 2; the control that lists the source passes.
+  E6a/b/c copy status (status.renames=copies): review.json copied to a listed name -> exit 0; to an unlisted name -> exit 2; an unrelated modified file copied to a listed name -> exit 2. Each case asserts the C status first.
+  E7a review.json replaced by a symlink to a dirty unrelated tracked file -> exit 2.
+  E7b review.json replaced by a symlink to a file outside the repo that holds a private marker -> the exporter exits 0 and writes the file; the marker is absent from the output text and from evidence.json.
+  E8a-g flag strings Review.json, REVIEW.JSON, review.json/, ./docs/.../review.json, review.jsonx, review.json plus a trailing space, docs//assets/data/review.json -> each exits 2 "dirty tree" with a changed tracked review.json; each control with the exact string exits 0.
+  E8h a dot-dot path and an absolute path -> argument error, exit 2, "--job-output must be a safe repo-relative path".
+  E9  the review.json flag twice (split form and = form) -> exit 0 and a byte-identical evidence file to the single flag.
+  E9b the flag twice does not allow an unrelated dirty path -> exit 2.
+  E10 first publication: an untracked review.json passes with eight or seven paths; a staged add passes with eight paths and exits 2 with seven.
+  J0  source reading (complement): the case list holds the eight literal quoted paths, no glob, and PUBLISH_ALLOW holds each.
+  J1  one picked day: the exporter argv holds exactly the eight --job-output values in PUBLISH_ALLOW order; without review.json they equal the seven base paths in order; review.json once.
+  J2  PUBLISH_ALLOW without review.json (case list still names it) -> the job passes the seven base paths and no review.json.
+  J3  PUBLISH_ALLOW entry replaced by Review.json, review.json/, ./docs/.../review.json, review.jsonx -> the job passes the seven base paths only.
+  JR1 job with the real exporter: ingest rewrites review.json and an unrelated tracked file is dirty -> job exit 2 "dirty tree", the argv holds the eight paths and not the unrelated path, origin unchanged.
+  JR2 job with the real exporter: review.json rewritten alone -> job exit 0, no dirty-tree text, the publish commit lists review.json and only allowed paths.
+  JR3 job with PUBLISH_ALLOW lacking review.json plus a rewritten review.json -> the argv holds the seven paths and the job fails closed with exit 2, origin unchanged.
+
+== Discriminating-power probes (extra runs of renamed copies of the file; no production file changed; copies deleted) ==
+Base cron: the cases ran against cron-daily.sh from 8eec15a (git show 8eec15a:harness/cron-daily.sh): exit 1; 5 failed | 30 passed. Failed: J0, J1, J2, JR1, JR2. Passed by design: J3, JR3, and all E cases.
+Mutation M1 (exporter reads the second path of an R or C entry but does not test it): exit 1; 2 failed | 33 passed. Failed: E5a, E5b.
+Mutation M2 (exporter folds case and strips slashes and spaces before the list match): exit 1; 4 failed | 31 passed. Failed: E8a, E8b, E8c, E8f.
+Mutation M3 (exporter ignores unlisted tracked paths once review.json is listed): 10 cases failed: E2, E2b, E4a, E5a, E5b, E6b, E6c, E7a, E9b, JR1. In that run JR2 and JR3 stopped on a transient disk quota error (errno -122 in the fixture write). The rerun of JR2 and JR3 against M3 exited 0, 2 passed, as expected: M3 does not change those two outcomes.
+E7b probe copy printed: exit=0 out_exists=true text="" (the symlink to an outside file is read, no private value reaches the output).
+
+== Observations (nonblocking) ==
+N1 The exporter follows a symlinked review.json. check_clean_tree sees a type change (" T") on a listed path and passes; the read then follows the link (E7b exit 0). The exporter reads only known fields, so the private marker did not reach evidence.json. update.sh refuses a symlinked review.json (adversarial-aa6259d), so the daily update never writes one. The spec has no rule for it. No fix required for this track.
+N2 Git reports the modified source of a copy as its own M entry, so the C-entry source test of check_clean_tree cannot be isolated: an unlisted source is refused by its M entry. E6 proves the C entry parses (E6a exit 0) and that the destination is tested (E6b, E6c).
+N3 The exporter stub of R-DT-5b, RJ-D4 and RJ-D5 (standing-routine.test.ts:1320-1357) tests only the rename destination of non -z porcelain output. The real exporter tests both paths of an R or C entry (export-evidence.py:474-481). Cases E5a, E5b, JR1 and JR3 cover the real rule.
+
+== Anti-pattern checks ==
+A4 vacuous pass: every refusal case asserts a Git status precondition, an exit code, a reason text, and no output file; most have a control that passes on the same state with the corrected list. The base-cron and mutation probes above show the cases fail when the rule breaks.
+A5 false claim: plan.md task 2.4 cites 169/169 and 114/114; this role did not rerun those two files.
+A7 over-broad filter: no case filters output text; E7b searches the whole output text for the private marker.
+
+Commit: this log accompanies the commit 'test(review_json_refresh): adversarial rebind and daily-path cases'.
+The role ran no gate. The two logic gates stay with the final acceptance.
+
+MEASURE_AGENT_RESULT
+role: measure-adversarial-testing
+status: complete
+track: review_json_refresh_20261212
+phase: Phase 2: Green
+commits: This log accompanies the adversarial test commit.
+tests_run: heavy-run on model-guide-tests/review-refresh-adversarial.test.ts at e1fbd95 (exit 0, 13 passed); heavy-run on tests/meta/review-daily-adversarial.test.ts at e1fbd95 (exit 0, 35 passed). Probe copies: base cron 5 failed, M1 2 failed, M2 4 failed, M3 10 failed.
+files_changed: harness/tests/meta/review-daily-adversarial.test.ts; measure/runs/review_json_refresh_20261212/adversarial-e1fbd95.json; measure/runs/review_json_refresh_20261212/adversarial-e1fbd95.log
+plan_updates: none. plan.md holds the orchestrator [~] 3.1 marker and was not staged.
+known_failures: none. Three nonblocking observations N1 to N3.
+handoff: Run the role gate on phase base 98d80c5 and audited HEAD e1fbd95. The role ran no gate. Review A can proceed.
+END_MEASURE_AGENT_RESULT
