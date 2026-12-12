@@ -1,0 +1,120 @@
+# Review A log — picker_counts_20261212 — Phase 2: Green
+
+Date: 2026-12-12
+Run: run_id 10411
+Route: volcengine-agent-plan/glm-5.4#high
+Role: review-a
+Track: picker_counts_20261212
+Phase: Phase 2: Green
+phase_base_sha: a99c00d2292bf59ae60732ebc27c5237925714e0
+role_base_sha: a00fdc9a19852895f6805acc1a66f921b0fd683c
+audited_head_sha: a00fdc9a19852895f6805acc1a66f921b0fd683c
+HEAD at start: a00fdc9a19852895f6805acc1a66f921b0fd683c (equal to the audited head; tracked tree clean)
+HEAD at end: a00fdc9a19852895f6805acc1a66f921b0fd683c
+
+Result: PASS. No blocking finding. Six nonblocking notes (RA-P2-1 to RA-P2-6).
+The detail of each check is in `review-a-a00fdc9.json`.
+
+## Scope
+
+The harness diff from 30a70cb~1 holds two files: `harness/export-evidence.py`
+and `harness/model-guide/ingest.py`. The spec, the test strategy, and
+`metadata.json` did not change in this phase. The commits of other tracks in
+the range are outside this audit.
+
+## FR-1 — the known rule
+
+- `ingest.py:131` counts a task as known when the field `known` is `True`.
+  The old gate-list condition is gone. The docstring states the new rule.
+- `task_counts` never computed `accepted`. The accepted count comes from
+  `outcomes_tasks.summarize` in advantage-pr, which this track did not change.
+- `outcomes_tasks.py` line 494 writes the field `known`. Contract 19.8 rule 1
+  states the same rule.
+- The old source read from git gives known 2 on the Red fixture. The new source
+  gives known 1. The FR-1 case discriminates the two rules.
+
+## FR-2 and FR-3 — the inferred filter
+
+- `export-evidence.py:2138-2140` holds the query of AC-1. The file diff holds
+  one hunk only.
+- An in-memory SQLite check on 18 note forms gave the result of the spec:
+  NULL and the empty string are kept; `Inferred:`, `INFERRED:`, and a leading
+  space are kept; `inferred:` of 9 characters and each longer note that starts
+  with it are dropped.
+- The query selects five columns. The row dict holds five keys. The rebuilt
+  public files hold no `notes` key and no `inferred:` text.
+- The guard case of EV-132a fails on four wrong query forms (lower-case match,
+  trimmed match, no `coalesce`, LIKE match).
+
+## FR-4 — the rebuilt files
+
+- Bench ingest export of 2026-12-12: 26 groups, 26 with a known task; 9 coder
+  groups, 9 with a known task; tasks 382, known 367, accepted 77.
+- Picker side of the hand-off: 356 of 370 known tasks, 26 of 26, 9 of 9. The
+  group counts agree. The known share is 96 percent on each side.
+- `real-work.json`: tasks 382, known 359, accepted 77. `evidence.json`: 17 of
+  19 task rows with a known task. The order `accepted <= known <= tasks` holds
+  on each row that holds a number.
+- `evidence.json`: 48 decided outcome rows, decided sum 3,951. Revision 17.
+  `bench_commit` 30a70cb3841757920e6ea02ece4aa22de54db56c is a real commit.
+- Commit 11018bf changed `evidence.json`, `real-work.json`, `model-guide.json`,
+  `index.html`, and the Green log.
+- Revision 16 held 48 rows and 3,921 decided runs without a filter in the code.
+  Revisions 16 and 17 hold the same 48 row identities. Only 8 rows changed, and
+  each one grew (+30). The rebuild removed no row from the published file. The
+  difference comes from the database content: the `inferred:` notes come from
+  the picker close-runs job, which advantage-pr changed in 6e4ace31 at
+  2026-12-12 00:58:58 +0700. The database holds no column that dates a note.
+- Live check through `build_outcomes_rows`, read-only: unfiltered 56 rows and
+  5,053 decided runs; filtered 48 rows and 3,973. The live database grew by 22
+  decided runs after the rebuild.
+
+## Tests
+
+- The two gate logs each hold `Test Files  71 passed (71)` and
+  `Tests  1617 passed (1617)`, with `evidence-file.test.ts (167 tests)`.
+- The gates do not run `schedule-tests/ingest-known.test.ts`. This audit ran
+  that file once through heavy-run: exit 0, 4 passed.
+
+## Public claims
+
+- No file under `docs/` holds the text `tool measure`. No public page shows the
+  `known` count.
+- The rebuild moved daily numbers in three public files (RA-P2-4). No pick model
+  changed. A later push put the files on `origin/main` at 97b80a5.
+
+## Nonblocking notes
+
+- RA-P2-1: the logic gates do not run the FR-1 test file.
+- RA-P2-2: the gate logs hold no `new_red` line and no exit-code line.
+- RA-P2-3: two public task rows hold tasks and `known: null`
+  (`real-work.ts:599`).
+- RA-P2-4: the rebuild changed three more public files and moved daily numbers.
+- RA-P2-5: `accepted <= known` no longer holds by construction. No rebuilt row
+  breaks the order.
+- RA-P2-6: the known rule accepts the Python value `True` only.
+
+## Actions of this audit
+
+This audit changed no production file, test, plan, or registry file. It ran no
+model, no network call, no cron job, and no push. It wrote only this log and
+the result JSON.
+
+MEASURE_AGENT_RESULT
+run_id: 10411
+route: volcengine-agent-plan/glm-5.4#high
+role: review-a
+status: pass
+track: picker_counts_20261212
+phase: Phase 2: Green
+baseline_sha: a99c00d2292bf59ae60732ebc27c5237925714e0
+phase_base_sha: a99c00d2292bf59ae60732ebc27c5237925714e0
+role_base_sha: a00fdc9a19852895f6805acc1a66f921b0fd683c
+audited_head_sha: a00fdc9a19852895f6805acc1a66f921b0fd683c
+commits: product 30a70cb; data 11018bf; records 11633db, 55d2a3d, 97b80a5
+tests_run: schedule-tests/ingest-known.test.ts (exit 0, 4 passed); gate logs gate-logic-11633db.log and gate-change-11633db.log read (71 files, 1617 tests each)
+files: measure/runs/picker_counts_20261212/review-a-a00fdc9.json, measure/runs/picker_counts_20261212/review-a-a00fdc9.log
+plan_updates: none (the role is audit-only; the orchestrator holds task 3.1)
+known_failures: none
+handoff: no blocker. Record the FR-1 test run of this audit in task 3.1. Send RA-P2-3 and RA-P2-1 to measure/tech-debt.md. Add the public numbers of RA-P2-4 to the facts-changed list of the track.
+END_MEASURE_AGENT_RESULT

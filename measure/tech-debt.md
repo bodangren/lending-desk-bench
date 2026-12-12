@@ -1,5 +1,98 @@
 # Tech debt
 
+## 2026-12-12 - picker_counts audit notes (a00fdc9)
+
+- Track: `picker_counts_20261212`. Phase 2 audit round at HEAD `a00fdc9`.
+- Review A route: `volcengine-agent-plan/glm-5.4#high`, run_id 10411. Result
+  file: `measure/runs/picker_counts_20261212/review-a-a00fdc9.json`. Status:
+  pass; no blocking finding. These notes are the nonblocking findings.
+- RA-P2-1 [Minor] review-a: The two logic gates do not run
+  harness/schedule-tests/ingest-known.test.ts. The gate command is
+  `vitest run tests/meta`, and the file sits in `schedule-tests`. The FR-1
+  case and the T18d case (the FR-3 schema case) are in that file. Thus the
+  gates give no proof of FR-1 at the audited HEAD. This audit ran the file
+  once through heavy-run: exit 0, 4 passed. Record this run in the task 3.1
+  evidence. Add the file to a gate in a later test-only change.
+- RA-P2-2 [Minor] review-a: Task 2.4 of the plan states `new_red` 0 and exit
+  0 for each gate. Each gate log holds the labeled lines
+  `Test Files  71 passed (71)` and `Tests  1617 passed (1617)`. Each log
+  holds no `new_red` line and no exit-code line. The claims agree with the
+  labeled summaries. The exit codes rest on the report of the Green role.
+- RA-P2-3 [Minor] review-a: Two public task rows of
+  docs/assets/data/real-work.json hold tasks and `known: null`:
+  `opencode/deepseek-v4.1-flash#high` (build, 6 tasks) and
+  `opencode/subq-savant-1.4-free` (build, 2 tasks).
+  harness/model-guide/real-work.ts:599 writes null when one row of the group
+  has no `known` field. The result is 17 of 19 public task rows with a known
+  task (359 of 382 tasks). The bench ingest reads 26 of 26 groups with a
+  known task (367 of 382 tasks). The builder is outside the scope of this
+  track. Send this row to measure/tech-debt.md.
+- RA-P2-4 [Note] review-a: Commit 11018bf changed three public files in
+  addition to evidence.json: docs/assets/data/real-work.json,
+  docs/assets/data/model-guide.json, and docs/index.html. The rebuild moved
+  daily numbers that the facts-changed list of the Green log does not name:
+  the rate or the count of 4 top picks, the producer rank of
+  muse-spark-1.3-contributor (5 to none), one new checker route
+  (gpt-6.2-astra), and 3 evidence dates. No pick model changed. A later push
+  put these files on origin/main at 97b80a5. The plan rebuild command
+  produces these files by design. Record the changed public numbers in the
+  facts-changed list of the track.
+- RA-P2-5 [Nit] review-a: The order `accepted <= known` no longer holds by
+  construction. A task with a PASS acceptance and no verdict on its own
+  round reads accepted and not known. The Green role removed the claim from
+  the docstring of `task_counts`. The rebuilt files hold no such row: 0 of
+  19 public task rows in real-work.json, 0 of 110 task rows in
+  evidence.json, and 0 of 26 ingest rows break the order.
+- RA-P2-6 [Nit] review-a: harness/model-guide/ingest.py:131 counts a task as
+  known only when the field is the Python value `True`. The value 1 or the
+  text `true` reads as not known. The field is always a bool from
+  `outcomes_tasks.py` line 494, so the rule is safe with the task list of
+  today.
+- Adversarial route: `volcengine-agent-plan/glm-5.4#high`, run_id 10412; the
+  same family as Review A. The brief records the overlap, and no other route
+  fitted. Result file:
+  `measure/runs/picker_counts_20261212/adversarial-a00fdc9.json`. Status:
+  pass; no blocking finding. 14 cases in
+  harness/tests/meta/picker-counts-adversarial.test.ts (tests commit
+  `9a6e06e`), all pass.
+- ADV-P2-1 [Note] adversarial-testing: A database without the `notes` column
+  now stops the export. `read_outcomes_db` raises
+  `outcomes-db: cannot read table runs: no such column: notes`, the exporter
+  exits 2, and it writes no file. Before this track the same table exported,
+  because the query did not name `notes`. The oldest commit of
+  `scripts/jobs/outcomes_db.py` that holds the text `notes` is c0b00cfa of
+  2026-11-07 (the first outcomes database commit), and the hand-off names no
+  old database. ADV-PC-6 pins the refusal and a control with the column
+  added. Judgment: no action for this track.
+- ADV-P2-2 [Major] adversarial-testing: A task with a PASS acceptance and no
+  verdict on its own round makes its build row not counted. Reproduction 1
+  (ADV-PC-8, the real ingest on a fixture): task 1.1 has a work round with
+  no verdict and a PASS acceptance; task 1.2 has both. The producer row
+  reads tasks 2, accepted 2, known 1. Reproduction 2 (ADV-PC-9, the real
+  exporter): a `producer_routes` build row with tasks 6, accepted 6, known 5
+  reads `counted` false with the reason `accepted, known and tasks out of
+  order`; the same row with known 6 reads `counted` true. The order rule is
+  at harness/export-evidence.py:1289-1292 and dates from 4bf3cb92. Before
+  this track the gate-list rule gave each accepted task a known count, so
+  the rule did not fire on an accepted task. FR-1 keeps the meaning of
+  accepted (spec), so ADV-PC-8 and ADV-PC-9 pin the behavior and pass. The
+  public files hold no such row at a00fdc9 (review-a, RA-P2-5: 0 of 19, 0 of
+  110 and 0 of 26). Decision for the PM: a coder group that holds one
+  accepted task without a verdict loses its build row from the counted set.
+  Send the item to measure/tech-debt.md or to the PM.
+- ADV-P2-3 [Nit] adversarial-testing: The new file sits in tests/meta, so
+  the two logic gates now run it. The gates thus run direct FR-1 cases
+  (ADV-PC-7) for the first time. The file
+  harness/schedule-tests/ingest-known.test.ts and the full-ingest case
+  ADV-PC-8 of the new file still run only when a role names the file. The
+  next gate run holds one test file more than the 71 of plan task 2.4 and 14
+  tests more than the 1617.
+- facts changed for the PM: bench known count of the public real-work file
+  102 -> 359 of 382 tasks; the three public data files (real-work.json,
+  model-guide.json, evidence.json) moved daily numbers in the rebuild
+  (RA-P2-4).
+- Status: non-blocking.
+
 ## 2026-12-12 - site_prose Phase 3c audit notes (062ce15)
 
 - Track: `site_prose_20261206`. Phase 3b audit round at HEAD `062ce15`.

@@ -155,11 +155,34 @@ archived track `real_work_rows_20261211` and the daily job use this command.
 
 ## Phase 3: Review and acceptance
 
-- [ ] 3.1 Review A. Check FR-1 to FR-4, the case-sensitive filter, the
+- [x] 3.1 Review A. Check FR-1 to FR-4, the case-sensitive filter, the
   notes column, and the rebuilt counts. Owner role: review-a.
 
-- [ ] 3.2 Adversarial round. Run the cases of test-strategy.md section 6.
-  Owner role: adversarial-testing.
+  Evidence: result files
+  `measure/runs/picker_counts_20261212/review-a-a00fdc9.json` and
+  `review-a-a00fdc9.log`. Route `volcengine-agent-plan/glm-5.4#high`, run_id
+  10411. Status pass at `a00fdc9`, phase `Phase 2: Green`, baseline
+  `a99c00d2292bf59ae60732ebc27c5237925714e0`. No blocking finding;
+  nonblocking RA-P2-1 to RA-P2-6, copied to `measure/tech-debt.md`. The
+  orchestrator ran the role gate: `PASS: review-a gate passed`, exit 0. The
+  audit also closed the open point of Green: revisions 16 and 17 of
+  `evidence.json` hold the same 48 outcome rows, so the filter removed no
+  published row (the database content, the picker's close-runs notes,
+  explains the 48).
+
+- [x] 3.2 `9a6e06e` Adversarial round. Run the cases of test-strategy.md
+  section 6. Owner role: adversarial-testing.
+
+  Evidence: result files
+  `measure/runs/picker_counts_20261212/adversarial-a00fdc9.json` and
+  `adversarial-a00fdc9.log`, committed in `9a6e06e` with the test file. Route
+  `volcengine-agent-plan/glm-5.4#high`, run_id 10412; the same family as
+  Review A. The brief records the overlap, and no other route fitted. Status
+  pass at `a00fdc9`. 14 cases in
+  `harness/tests/meta/picker-counts-adversarial.test.ts` (tests commit
+  `9a6e06e`), all pass. No blocking finding; nonblocking ADV-P2-1, ADV-P2-2
+  and ADV-P2-3, copied to `measure/tech-debt.md`. The orchestrator ran the
+  role gate: PASS, exit 0.
 
 - [ ] 3.3 Phase acceptance. Run one acceptance for Phase 1 and one
   acceptance for Phase 2. Owner role: phase-acceptance.
