@@ -990,13 +990,13 @@ acceptance at 0f9c23d applied the same rule.
   counted words on 26 pages and breaks the 575 budget (574 now); owner
   decision: restore with a budget change, or drop; no task waits on it.
   Evidence: PM 2026-12-12 07:55: R7, R8, R10 stay removed; R9 kept
-- [~] 3c.10 Red: Keep the Results Skills delta values and their signs. Add one
+- [x] 3c.10 `d1e4d58` Red: Keep the Results Skills delta values and their signs. Add one
   case to `harness/site-tests/prose-budget.test.ts`. The case renders
   `docs/results.html` with the real script and a crafted
   `benchmark.skills_delta`. It fails while the page hides the improved and the
   worse count and the sign of a positive mean or median. Owner role: mid-red.
   Final acceptance F1 of 2026-12-12.
-- [ ] 3c.11 Green: Restore the Skills delta values and their signs in the
+- [~] 3c.11 Green: Restore the Skills delta values and their signs in the
   `docs/results.html` delta line. The line returns to the base expression's
   behavior: the sign branch of the mean and the median, and the improved and
   worse counts. No other page behavior changes. Owner role: jr-green.

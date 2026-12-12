@@ -298,7 +298,7 @@
       const note = document.getElementById("arm-b-note");
       const delta = data.benchmark.skills_delta;
       const deltaLine = delta
-        ? `<p class="muted">Skills runs delta: ${delta.mean.toFixed(1)} mean, ${delta.median.toFixed(1)} median, ${delta.n} models</p>`
+        ? `<p class="muted">Skills runs delta: ${delta.mean > 0 ? "+" : ""}${delta.mean.toFixed(1)} mean, ${delta.median > 0 ? "+" : ""}${delta.median.toFixed(1)} median, ${delta.n} models, ${delta.improved} improved, ${delta.worse} worse</p>`
         : `<p class="muted">Skills runs show no paired scores</p>`;
       note.innerHTML = `
         <h2>Skills runs</h2>
