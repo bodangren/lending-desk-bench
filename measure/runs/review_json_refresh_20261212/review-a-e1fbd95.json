@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "role": "review-a",
+  "track": "review_json_refresh_20261212",
+  "phase": "Phase 2: Green",
+  "baseline_sha": "98d80c592372e109cf396599aad0dcd41ed2c9e9",
+  "phase_base_sha": "98d80c592372e109cf396599aad0dcd41ed2c9e9",
+  "role_base_sha": "e1fbd95aab169bd005fab4d5a9846f091505b857",
+  "audited_head_sha": "e1fbd95aab169bd005fab4d5a9846f091505b857",
+  "status": "pass",
+  "summary": "F1 is closed. The daily job now passes eight --job-output paths, and the real exporter accepts a changed tracked review.json. An unlisted tracked change still fails with dirty tree. The product diff is one path in cron-daily.sh plus the round 1 update.sh restoration. One late test-fixture finding goes to tech-debt.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "F3 [Major, late finding: tech-debt] review-a: test-strategy.md 8.1 says that RJ-D4 fails at HEAD with exit 2. At Red the job exited 3, because the ingest stub at harness/tests/meta/standing-routine.test.ts:1312 has a bash syntax error. The line mkdir -p \"$(dirname ${JSON.stringify(repo)}/$rel\")\" leaves an unbalanced quote. Every job run prints 'DAILY INGEST FAIL ... ingest.sh: line 6: `done'' and rewrites no docs path. Thus RJ-D4 failed on the list assertion only, and it never makes review.json dirty. The defect dates from 91b70eb and also empties the dirty-ingest premise of R-DT-5 and R-DT-5b. AC-6 stays covered by RJ-D3 (the job list), RJ-D1 (the real exporter), the probe of this audit, and the adversarial file harness/tests/meta/review-daily-adversarial.test.ts (37f2fd0). Fix the quoting in a later card. Then confirm that RJ-D4 exits 0 or 3 with a dirty review.json."
+  ],
+  "evidence": [
+    "Run 10617. Route claude-agent/opus#high. Round 2 of Review A in Phase 2. Red round 2 used claude-agent/sonnet#high, the same family: the overlap is recorded. Green used GLM (2.1) and MiniMax (2.4).",
+    "HEAD equals e1fbd95aab169bd005fab4d5a9846f091505b857 (git rev-parse HEAD) at audit time.",
+    "Tests-only exception: after the audited head, 37f2fd0 adds only harness/tests/meta/review-daily-adversarial.test.ts and measure/runs/review_json_refresh_20261212/adversarial-e1fbd95.{json,log} (git diff --name-status e1fbd95 37f2fd0). No product file changed, so this audit stays bound to e1fbd95.",
+    "Orchestrator ruling of this run: the RJ-D4 strategy mismatch is the late finding F3 (test tooling). It moved from test_strategy_violations to nonblocking_findings.",
+    "F1 closed: git diff 98d80c5 e1fbd95 -- harness/cron-daily.sh is one changed line, harness/cron-daily.sh:1334. The case list gains \"docs/assets/data/review.json\" and nothing else. PUBLISH_ALLOW (lines 98-107) and INGEST_ALLOW (lines 112-117) did not change.",
+    "git diff --stat 8eec15a HEAD -- harness/export-evidence.py harness/model-guide/preview.sh is empty. git diff 6a28141 HEAD -- harness/model-guide/update.sh is empty, and update.sh at 98d80c5 equals update.sh at 8eec15a. Thus the update.sh restoration is the one that round 1 verified against 48e0e57.",
+    "git diff --check 98d80c5 HEAD -- harness/ exit 0. git diff --quiet 8eec15a HEAD -- docs/ exit 0.",
+    "Probe (heavy-run python3 -IB, TMPDIR=/tmp/pg-green): the parsed job list holds 8 paths and includes review.json; PUBLISH_ALLOW minus the list is empty. The real check_clean_tree ran on a scratch git repository with a committed seed. Changed tracked review.json: ALLOWED. review.json plus unrelated tracked file: REFUSED 'dirty tree: the repository has uncommitted changes'. Unrelated tracked file only: REFUSED. All eight listed paths changed: ALLOWED. Exit 0, 'probe MATCH'.",
+    "standing-routine.test.ts at HEAD through heavy-run: exit 0, 114 passed (114). RJ-D3, RJ-D4, RJ-D5, R-DT-5, R-DT-5b, R-DT-6, ADV-DT-11 x4 and ADV-DT-26 pass.",
+    "evidence-file.test.ts at HEAD through heavy-run: exit 0, 169 passed (169), 'Total: 173 checks (PASS=173, FAIL=0)'. RJ-D1 and RJ-D2 pass with the real exporter.",
+    "Red bite: red2-standing-routine-e294218.log lines 620-638 show 10 failures: R-DT-5, R-DT-5b, RJ-D3, RJ-D4, R-DT-6, ADV-DT-11 x4, ADV-DT-26. RJ-D3 got the 7-path list without review.json (line 720). The count cases got 'expected 7 to be 8'. A3 check: the count assertions compare parsed path lists with toBe(JOB_OUTPUT_PATHS.length) and toEqual on the sorted list, not bare digits.",
+    "RJ-D1, RJ-D2 and RJ-D5 are guards by design (test-strategy.md 8.3). RJ-D2 and RJ-D5 bite on an unlisted tracked change: the test writes that path directly, so the broken ingest stub of F3 does not affect them. RJ-D1 uses the real exporter, not the stub.",
+    "AC-6 and FR-4: the job passes eight paths; the case list names every PUBLISH_ALLOW path once. No other path of the job changed. The exporter is unchanged and reads docs/assets/data/review.json (round 1: export-evidence.py:2470-2471).",
+    "Daily publish trace for a new score: ingest.sh:41-45 calls update.sh --docs --no-commit. update.sh:297-306 adds review.json to COMMIT_REL, and lines 338-339 write it to docs without a commit. The exporter accepts the change (probe). publication_path_set at cron-daily.sh:400-403 adds INGEST_ALLOW paths, which hold review.json, after a successful ingest.",
+    "Today's state: ~/.local/share/lending-desk-bench/model-guide/review-scores does not exist. harness/model-guide/data/review-scores holds only mg-2026-11a.json, and cmp against docs/assets/data/review.json exits 0. The review.json blob stays 91e361f0424729682ecdb67bfd8f844599f7e55e and the evidence.json blob stays 394730b91c46b85e97b5c7cad32931ab79218b23. No evidence row changes. Public facts changed: none.",
+    "F2 withdrawn: review-refresh-adversarial.test.ts:101-108 publishes a score once, then a second run prints 'update: no change'. This covers the AC-4 rerun after a refresh.",
+    "Late-finding count: Review A round 1 at aa6259d, the adversarial pass round 2, this re-review round 3. F3 is a new finding on test fixtures, so it fails the first test of the wrong-result exception. Late finding F3: tech-debt (test tooling, not a delivered product file; the delivered cron change is correct).",
+    "Green log claims checked: green-980351c.log records standing-routine 114/114 and evidence-file 169/169; this audit reproduced both counts at e1fbd95. No 'all checks pass' claim in the plan contradicts a test exit.",
+    "Graph caller check: no TypeScript export changed and no graph.db exists. The only product change is a shell case pattern, whose single consumer is EVIDENCE_ARGS at cron-daily.sh:1335. This audit ran no daily job, role gate, live update, model, or network call."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git log --oneline 98d80c5..HEAD; git diff --stat 98d80c5 HEAD",
+    "git diff 98d80c5 e1fbd95 -- harness/cron-daily.sh",
+    "git diff --stat 8eec15a HEAD -- harness/export-evidence.py harness/model-guide/preview.sh; git diff --stat 6a28141 HEAD -- harness/model-guide/update.sh; git diff --quiet 8eec15a 98d80c5 -- harness/model-guide/update.sh",
+    "git diff 98d80c5 HEAD -- harness/tests/meta/standing-routine.test.ts harness/tests/meta/evidence-file.test.ts",
+    "TMPDIR=/tmp/pg-green BENCH_META=1 heavy-run.sh python3 -IB -c <check_clean_tree probe on a scratch git repo with the parsed cron list>: exit 0, probe MATCH",
+    "TMPDIR=/tmp/pg-green heavy-run.sh -c 'cd harness && set -o pipefail && BENCH_META=1 npx vitest run tests/meta/standing-routine.test.ts --maxWorkers=1': exit 0, 114 passed (114)",
+    "TMPDIR=/tmp/pg-green heavy-run.sh -c 'cd harness && set -o pipefail && BENCH_META=1 npx vitest run tests/meta/evidence-file.test.ts --maxWorkers=1': exit 0, 169 passed (169)",
+    "node -e <the ingestRewriteStub template> | bash -n: exit 2, 'syntax error near unexpected token `done''; grep -c 'DAILY INGEST FAIL' red2-standing-routine-e294218.log: 6",
+    "cmp -s harness/model-guide/data/review-scores/mg-2026-11a.json docs/assets/data/review.json: exit 0; git rev-parse HEAD:docs/assets/data/review.json HEAD:docs/assets/data/evidence.json"
+  ],
+  "changed_files": ["measure/runs/review_json_refresh_20261212/review-a-e1fbd95.json", "measure/runs/review_json_refresh_20261212/review-a-e1fbd95.log"],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "claude-agent/opus#high",
+  "ratings": [
+    {"axis": "correctness", "score": 5, "evidence": "harness/cron-daily.sh:1334 adds review.json; the check_clean_tree probe allowed a changed tracked review.json and refused an unlisted tracked change."},
+    {"axis": "test_meaning", "score": 3, "evidence": "RJ-D3 and the eight-path count cases failed first (red2-standing-routine-e294218.log:620-638), but RJ-D4's exit assertion passes without a dirty review.json because the ingest stub at standing-routine.test.ts:1312 has a syntax error."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "git diff 98d80c5 e1fbd95 -- harness/cron-daily.sh is one line; export-evidence.py and preview.sh have an empty diff against 8eec15a."},
+    {"axis": "evidence_quality", "score": 4, "evidence": "green-980351c.log counts (114/114, 169/169) match this audit's reruns, but the Red log credits RJ-D4 to the seven-path list without noting the DAILY INGEST FAIL lines."}
+  ]
+}

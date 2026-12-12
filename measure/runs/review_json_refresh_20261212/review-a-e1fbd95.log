@@ -1,0 +1,51 @@
+Run 10617. Route: claude-agent/opus#high. Review A, round 2 (task 3.1).
+Phase range: 98d80c592372e109cf396599aad0dcd41ed2c9e9..e1fbd95aab169bd005fab4d5a9846f091505b857.
+Family overlap: Red round 2 ran on claude-agent/sonnet#high, the same family. Green used GLM (2.1) and MiniMax (2.4).
+F1 is closed. The cron diff is one path at harness/cron-daily.sh:1334. export-evidence.py and preview.sh have no diff against 8eec15a.
+update.sh has no diff since 6a28141. Public facts changed: none.
+
+Probe: TMPDIR=/tmp/pg-green BENCH_META=1 heavy-run.sh python3 -IB -c <inline>.
+The probe parsed the case list and PUBLISH_ALLOW from harness/cron-daily.sh.
+It loaded harness/export-evidence.py with runpy and called the real check_clean_tree.
+Each case used a scratch git repository with all PUBLISH_ALLOW paths and one unrelated path committed.
+Output:
+job-output paths 8 includes review True
+PUBLISH_ALLOW minus passed []
+changed tracked review.json ALLOWED
+changed review.json plus unrelated tracked REFUSED dirty tree: the repository has uncommitted changes
+changed unrelated tracked only REFUSED dirty tree: the repository has uncommitted changes
+all eight listed paths changed ALLOWED
+probe MATCH
+exit 0
+
+Tests (heavy-run, one file at a time, --maxWorkers=1):
+tests/meta/standing-routine.test.ts: exit 0, Tests 114 passed (114).
+tests/meta/evidence-file.test.ts: exit 0, Tests 169 passed (169), Total: 173 checks (PASS=173, FAIL=0).
+No exit code 75 occurred.
+
+F3 (late finding, tech-debt): the ingest stub template at standing-routine.test.ts:1312 fails bash -n.
+node -e <template> | bash -n: exit 2, "syntax error near unexpected token `done'".
+red2-standing-routine-e294218.log holds 6 "DAILY INGEST FAIL ... line 6: `done'" lines.
+RJ-D4 at Red: the job exited 3; the case failed only on the list assertion.
+The defect dates from 91b70eb. AC-6 stays proven by RJ-D3, RJ-D1, and the probe above.
+
+Revision (orchestrator ruling, same run 10617): the role gate refused the first result.
+It refused because test_strategy_violations held the RJ-D4 mismatch.
+Test-strategy 8.1 says that RJ-D4 fails at HEAD with exit 2; the job exited 3 because of the stub error.
+The mismatch is the late finding F3 (test tooling). It now sits in nonblocking_findings only.
+test_strategy_violations is empty. AC-6 coverage also includes review-daily-adversarial.test.ts (37f2fd0).
+Tests-only exception: 37f2fd0 after e1fbd95 adds one test file and the adversarial run artifacts only.
+
+MEASURE_AGENT_RESULT
+run_id: 10617
+role: review-a
+status: pass
+track: review_json_refresh_20261212
+phase: Phase 2: Green
+commits: none
+tests_run: heavy-run check_clean_tree probe exit 0 (review.json allowed, unlisted tracked change refused); standing-routine.test.ts exit 0, 114/114; evidence-file.test.ts exit 0, 169/169
+files: measure/runs/review_json_refresh_20261212/review-a-e1fbd95.json and measure/runs/review_json_refresh_20261212/review-a-e1fbd95.log
+plan_updates: none
+known_failures: F3 (nonblocking, late finding, tech-debt): the ingest stub of standing-routine.test.ts:1312 has a bash syntax error, so RJ-D4 exited 3, not 2 as strategy 8.1 says, and never dirties review.json. 37f2fd0 after e1fbd95 is tests-only.
+handoff: Orchestrator: record F3 in measure/tech-debt.md as a late finding, then run the phase acceptances of task 3.2.
+END_MEASURE_AGENT_RESULT

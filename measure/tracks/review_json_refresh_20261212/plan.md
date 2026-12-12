@@ -115,9 +115,16 @@ The expected result is exit 0 with `new_red` 0.
   new test file `harness/model-guide-tests/review-refresh-adversarial.test.ts`.
   Owner role: adversarial-testing.
   Evidence: `measure/runs/review_json_refresh_20261212/adversarial-aa6259d.log`.
-  Note (2026-12-12): the result binds `aa6259d`. Task 2.4 changes
-  `cron-daily.sh` after it. A rebind round of the adversarial role follows
-  after task 2.4, at the new HEAD, before Review A reruns.
+  Note (2026-12-12): the round 1 result binds `aa6259d`. The round rebinds at
+  `e1fbd95` (run 10618, route `claude-agent/sonnet#xhigh`).
+  Artifacts: `measure/runs/review_json_refresh_20261212/adversarial-e1fbd95.{json,log}`.
+  The 13 cases of `review-refresh-adversarial.test.ts` rebound.
+  The daily-path file `harness/tests/meta/review-daily-adversarial.test.ts`
+  holds 35 cases. Its commits are `37f2fd0` and `7847670`.
+  The role gate run by the orchestrator returned `PASS` with exit code 0.
+  The file passed 35 of 35. The stability fix at `7847670` uses light copies,
+  cleanup and longer timeouts. The result holds the nonblocking notes N1 to N3.
+  The route shares the family of Red round 2.
 
 - [x] 2.4 Green: add `docs/assets/data/review.json` to the `--job-output` case — `7ee6475`
   list in `harness/cron-daily.sh` (line 1334; one path, no other change), then
@@ -148,12 +155,35 @@ The expected result is exit 0 with `new_red` 0.
 Phase 3 holds no delivery: Review A, the phase acceptances of Phase 1 and
 Phase 2, and the Phase 3 acceptance (task 3.3).
 
-- [ ] 3.1 Review A. Check FR-1 to FR-4, the restored lines against
+- [x] 3.1 Review A. Check FR-1 to FR-4, the restored lines against — `e1fbd95`
   `48e0e57`, the leak candidate path, the symlink refusal list, D1, and the
   one-path change of `cron-daily.sh` (AC-6). Rerun at the new HEAD after task
   2.4 and the adversarial rebind round. Owner role: review-a.
   History: round 1 at `aa6259d`: blocked F1, artifacts
   `measure/runs/review_json_refresh_20261212/review-a-aa6259d.{json,log}`.
+  Evidence: Review A round 2. Artifacts:
+  `measure/runs/review_json_refresh_20261212/review-a-e1fbd95.{json,log}`.
+  Route `claude-agent/opus#high`, run_id 10617, status pass.
+  F1 of round 1 is closed. `harness/cron-daily.sh:1334` gains exactly
+  `docs/assets/data/review.json`. `harness/export-evidence.py` and
+  `harness/model-guide/preview.sh` hold no diff.
+  `harness/model-guide/update.sh` holds no diff since `6a28141`.
+
+  The probe of the real `check_clean_tree` exited 0. A changed tracked
+  `review.json` is allowed. An unlisted tracked change is refused.
+  `tests/meta/standing-routine.test.ts` passed 114 of 114.
+  `tests/meta/evidence-file.test.ts` passed 169 of 169. Today's live score
+  equals the published `docs/assets/data/review.json`. The role gate run by
+  the orchestrator returned `PASS: review-a gate passed` with exit code 0.
+  Its phase was `Phase 2: Green`. Its baseline was
+  `98d80c592372e109cf396599aad0dcd41ed2c9e9`.
+
+  F3 is nonblocking. It is a late finding for tech debt. The ingest stub at
+  `harness/tests/meta/standing-routine.test.ts:1312` has a bash syntax error.
+  RJ-D4 failed on the list assertion at Red with exit 3, not the exit 2 of the
+  strategy. AC-6 stays covered by RJ-D3, RJ-D1, the probe and the adversarial
+  file. Family overlap: Review A and the adversarial role (claude) share the
+  family of Red round 2 (`claude-agent/sonnet#high`, run 10544).
 
 - [ ] 3.2 Phase acceptance. Run one acceptance for Phase 1 and one acceptance
   for Phase 2. Owner role: phase-acceptance.
