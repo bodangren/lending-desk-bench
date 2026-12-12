@@ -20,8 +20,10 @@
 # overrides it.
 #
 # A docs run builds the full candidate set in a staging folder: the two data
-# files and index.html. It renders through
-# preview.sh and guide.ts. A missing overview template refuses before any
+# files, index.html, and the review score when the consumed score differs from
+# the published baseline (D1 of review_json_refresh_20261212: with no published
+# baseline, a complete route puts the score file in the commit set). It renders
+# through preview.sh and guide.ts. A missing overview template refuses before any
 # write. leak-check.ts scans exactly the candidate files. Only after the render
 # and leak checks pass does the script copy candidates into docs/. A refusal
 # leaves docs/ byte-identical and makes no commit.
@@ -90,6 +92,45 @@ newest_score_file() {
 }
 SCORES="$(newest_score_file "$GUIDE_DATA/review-scores")"
 
+# A review score with one route in state `complete` is publishable on its own.
+score_has_complete_route() {
+  local file="$1"
+  [ -n "$file" ] && [ -f "$file" ] || return 1
+  python3 - "$file" <<'PY'
+import json
+import sys
+
+try:
+    with open(sys.argv[1], encoding="utf-8") as handle:
+        doc = json.load(handle)
+except (OSError, ValueError):
+    raise SystemExit(1)
+routes = doc.get("routes") if isinstance(doc, dict) else None
+raise SystemExit(0 if any(
+    isinstance(row, dict) and row.get("state") == "complete"
+    for row in (routes or [])
+) else 1)
+PY
+}
+
+# The review score joins the candidate set when the consumed score differs
+# from the published baseline. Without a published score, a complete route is
+# the new result worth publishing (D1 of review_json_refresh_20261212: the
+# score file itself goes into the commit set in this case too, or no
+# publication would ever happen).
+PUBLISH_REVIEW=0
+PUBLISH_SCORE=0
+if [ -n "$SCORES" ]; then
+  if [ -f "$REVIEW_JSON_OUT" ]; then
+    if ! cmp -s "$SCORES" "$REVIEW_JSON_OUT"; then
+      PUBLISH_REVIEW=1
+      PUBLISH_SCORE=1
+    fi
+  elif score_has_complete_route "$SCORES"; then
+    PUBLISH_REVIEW=1
+    PUBLISH_SCORE=1
+  fi
+fi
 
 # A real private input holds seeded-line data. Replicate the folder rule of
 # leak-check.ts: <private>/sets/<set>/diffs/*.diff must carry a line of at
@@ -253,11 +294,17 @@ mkdir -p "$CAND/docs/assets/data"
 cp "$STAGING/real-work.json" "$CAND/docs/assets/data/real-work.json"
 cp "$STAGING/model-guide.json" "$CAND/docs/assets/data/model-guide.json"
 cp "$PAGES_PREVIEW/index.html" "$CAND/docs/index.html"
+if [ "$PUBLISH_SCORE" -eq 1 ]; then
+  cp "$SCORES" "$CAND/docs/assets/data/review.json"
+fi
 COMMIT_REL=(
   "docs/assets/data/model-guide.json"
   "docs/assets/data/real-work.json"
   "docs/index.html"
 )
+if [ "$PUBLISH_SCORE" -eq 1 ]; then
+  COMMIT_REL+=("docs/assets/data/review.json")
+fi
 
 # Scan exactly the candidate files in a throwaway repo. The raw finding never
 # reaches stdout: one `update: leak <path>` line is the public refusal.
