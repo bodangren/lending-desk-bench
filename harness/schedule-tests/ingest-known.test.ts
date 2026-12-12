@@ -10,10 +10,13 @@
  * The child env holds no `BENCH_TRACK` and no `NODE_OPTIONS` (A11). No case
  * reads the network or calls a model.
  *
- * The task list of the fixture holds three tasks of one route and one role:
- * one task with a PASS acceptance, one task with a FAIL gate, and one task
- * with no verdict. The expected counts are the exact numbers of FR-5:
- * tasks 3, known 2, accepted 1.
+ * The task list of the fixture holds three tasks of one route and one role.
+ * The work rounds of tasks 1.1 and 1.2 end with `RESULT: PASS`, so the task
+ * list field `known` is true for two tasks; task 1.3 ends with no verdict.
+ * One task has a PASS acceptance and one task has a FAIL gate. The expected
+ * counts are tasks 3, known 2, accepted 1. The case holds under both the old
+ * gate-list rule and the new task-list field rule; the FR-1 case below is the
+ * one that separates them.
  */
 import { spawnSync } from "node:child_process";
 import {
@@ -120,12 +123,19 @@ interface Session {
   data: Json;
 }
 
-/** The work message of one task: the model gives the first route. */
-function workMessage(): Json {
+/** The work message of one task: the model gives the first route.
+ *
+ * With a verdict, the last assistant message ends with `RESULT: <verdict>`.
+ * `outcomes_tasks.py` reads that form and writes the task list field `known`
+ * true for the task. Without a verdict, the round ends with no verdict. */
+function workMessage(verdict?: string): Json {
   return {
     model: { providerID: "opencode-go", id: "test-model", variant: "high" },
     tokens: { input: 1000, output: 500 },
-    content: [{ type: "text", text: "the work is done" }],
+    content: [{
+      type: "text",
+      text: verdict ? `the work is done\nRESULT: ${verdict}` : "the work is done",
+    }],
   };
 }
 
@@ -184,7 +194,7 @@ function fixture(tag: string): Fixture {
     {
       id: "work-1", agent: "measure-jr-green",
       title: `Green · P1 1.1 · ${TRACK}`,
-      created: now - 300_000, data: workMessage(),
+      created: now - 300_000, data: workMessage("PASS"),
     },
     {
       id: "accept-1", agent: "measure-phase-acceptance",
@@ -194,7 +204,7 @@ function fixture(tag: string): Fixture {
     {
       id: "work-2", agent: "measure-jr-green",
       title: `Green · P1 1.2 · ${TRACK}`,
-      created: now - 290_000, data: workMessage(),
+      created: now - 290_000, data: workMessage("PASS"),
     },
     {
       id: "gate-2", agent: "measure-adversarial-testing",

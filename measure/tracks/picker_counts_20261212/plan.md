@@ -76,6 +76,9 @@ archived track `real_work_rows_20261211` and the daily job use this command.
   FR-3 cases passed. Run: exit 1,
   `harness/schedule-tests/ingest-known.test.ts`, 1 failed | 3 passed. Log:
   `measure/runs/picker_counts_20261212/red-6895f29.log`.
+  Follow-up: the Green block showed the old FR-3 fixture only passed on the
+  gate-list rule; its work rounds now end with `RESULT: PASS`, so the FR-3
+  case reads known 2 under both rules while FR-1 still separates them.
 
 - [x] 1.2 Write the failing case for FR-2 and FR-3 in `c6cbd43`
   `harness/tests/meta/evidence-file.test.ts`. Put case EV-132a inside the
