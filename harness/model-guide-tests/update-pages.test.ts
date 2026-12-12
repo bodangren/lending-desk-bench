@@ -457,4 +457,105 @@ describe("the weekly update page refresh (spec FR-3)", () => {
     expect(second.stdout, "the no-op line").toBe("update: no change\n");
     expect(git(root, ["rev-list", "--count", "HEAD"]), "no commit").toBe(commits);
   });
+
+  it("R1: a newer score replaces review.json and is listed in the commit", () => {
+    const { root, manifest } = updateRepo("review-newer", true);
+    approve(root);
+    const reviewPath = join(root, DATA_DIR, "review.json");
+    writeFileSync(reviewPath, scoreCompleteTwo());
+    const expected = readFileSync(join(scoresDirOf(root), "mg-2026-11a.json"));
+
+    const result = runDocsUpdate(root, manifest);
+
+    expect(result.status, `${result.stdout}\n${result.stderr}`).toBe(0);
+    expect(readFileSync(reviewPath)).toEqual(expected);
+    expect(commitPaths(root)).toContain(join(DATA_DIR, "review.json"));
+    expect(result.stdout.split("\n")).toContain(
+      `update: committed ${join(DATA_DIR, "review.json")}`,
+    );
+  });
+
+  it("R2: an equal score does not change review.json or add it to the commit", () => {
+    const { root, manifest } = updateRepo("review-equal", true);
+    approve(root);
+    const scorePath = join(scoresDirOf(root), "mg-2026-11a.json");
+    const reviewPath = join(root, DATA_DIR, "review.json");
+    copyFileSync(scorePath, reviewPath);
+
+    const result = runDocsUpdate(root, manifest);
+
+    expect(result.status, `${result.stdout}\n${result.stderr}`).toBe(0);
+    expect(readFileSync(reviewPath)).toEqual(readFileSync(scorePath));
+    expect(commitPaths(root)).not.toContain(join(DATA_DIR, "review.json"));
+    expect(result.stdout).not.toContain(`update: committed ${join(DATA_DIR, "review.json")}`);
+  });
+
+  it("R3: a score with no complete route is not published without a baseline", () => {
+    const { root, manifest } = updateRepo("review-incomplete", false);
+    approve(root);
+    writeFileSync(
+      join(scoresDirOf(root), "mg-2026-11a.json"),
+      scoreIncomplete(),
+    );
+    const reviewPath = join(root, DATA_DIR, "review.json");
+
+    const result = runDocsUpdate(root, manifest);
+
+    expect(result.status, `${result.stdout}\n${result.stderr}`).toBe(0);
+    expect(existsSync(reviewPath)).toBe(false);
+    expect(commitPaths(root)).not.toContain(join(DATA_DIR, "review.json"));
+  });
+
+  it("R4: a complete score without a baseline is published in the commit", () => {
+    const { root, manifest } = updateRepo("review-first-publish", false);
+    approve(root);
+    writeFileSync(
+      join(scoresDirOf(root), "mg-2026-11a.json"),
+      scoreComplete(),
+    );
+    const reviewPath = join(root, DATA_DIR, "review.json");
+
+    const result = runDocsUpdate(root, manifest);
+
+    expect(result.status, `${result.stdout}\n${result.stderr}`).toBe(0);
+    expect(readFileSync(reviewPath, "utf8")).toBe(scoreComplete());
+    expect(commitPaths(root)).toContain(join(DATA_DIR, "review.json"));
+    expect(result.stdout.split("\n")).toContain(
+      `update: committed ${join(DATA_DIR, "review.json")}`,
+    );
+  });
+
+  it("R5: the refresh creates and commits no removed HTML page", () => {
+    const { root, manifest } = updateRepo("review-no-pages", true);
+    approve(root);
+
+    const result = runDocsUpdate(root, manifest);
+
+    expect(result.status, `${result.stdout}\n${result.stderr}`).toBe(0);
+    expect(existsSync(join(root, "docs", "review.html"))).toBe(false);
+    expect(existsSync(join(root, "docs", "real-work.html"))).toBe(false);
+    expect(commitPaths(root).filter((path) => path.endsWith(".html"))).toEqual([
+      join("docs", "index.html"),
+    ]);
+  });
+
+  it("R6: the exporter reads the path written by the refresh", () => {
+    const { root, manifest } = updateRepo("review-exporter-path", false);
+    approve(root);
+    writeFileSync(
+      join(scoresDirOf(root), "mg-2026-11a.json"),
+      scoreComplete(),
+    );
+
+    const result = runDocsUpdate(root, manifest);
+    const writtenPath = join(DATA_DIR, "review.json");
+    const exporter = readFileSync(join(ROOT, "harness", "export-evidence.py"), "utf8");
+
+    expect(result.status, `${result.stdout}\n${result.stderr}`).toBe(0);
+    expect(readFileSync(join(root, writtenPath), "utf8")).toBe(scoreComplete());
+    expect(exporter).toContain(
+      'os.path.join(repo, "docs", "assets", "data", "review.json")',
+    );
+    expect(writtenPath).toBe(join("docs", "assets", "data", "review.json"));
+  });
 });

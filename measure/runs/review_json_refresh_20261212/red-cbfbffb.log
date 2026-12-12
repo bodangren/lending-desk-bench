@@ -1,0 +1,177 @@
+# Red log — review_json_refresh_20261212
+
+Provisional record before the Red test run.
+Run: 10523; route: openai/gpt-6-luna#high.
+phase_base_sha: cbfbffb21583945d99ece8e5051acb268efbb3cf
+role_base_sha: cbfbffb21583945d99ece8e5051acb268efbb3cf
+Test command: pending.
+Result: pending.
+
+MEASURE_AGENT_RESULT
+role: measure-mid-red
+track: review_json_refresh_20261212
+phase: Phase 1: Red
+baseline_sha: cbfbffb21583945d99ece8e5051acb268efbb3cf
+resulting_head: pending
+commits: pending
+status: pending
+red_kind: failing_first
+handoff: pending
+END_MEASURE_AGENT_RESULT
+
+ RUN  v5.1.2 /home/daniebo/Desktop/lending-desk-bench/harness
+
+ ❯ model-guide-tests/update-pages.test.ts (13 tests | 3 failed) 28402ms
+   ❯ the weekly update page refresh (spec FR-3) (13)
+     ✓ P1: the approved run commits the two data files plus index.html and no removed page 1993ms
+     ✓ P3: the rebuild runs through preview.sh and guide.ts, so fixture data reaches the pages 2095ms
+     ✓ P4: a rerun with unchanged data exits 0 and makes no commit 3762ms
+     ✓ P5: staging uses explicit paths, so an unrelated dirty file stays uncommitted 2112ms
+     ✓ F7: a missing overview template refuses before any commit 94ms
+     ✓ F9a: a commit prints one update: committed line per committed path 2098ms
+     ✓ F9b: a no-op prints update: no change and exits 0 3844ms
+     × R1: a newer score replaces review.json and is listed in the commit 2012ms
+     ✓ R2: an equal score does not change review.json or add it to the commit 2115ms
+     ✓ R3: a score with no complete route is not published without a baseline 2060ms
+     × R4: a complete score without a baseline is published in the commit 2051ms
+     ✓ R5: the refresh creates and commits no removed HTML page 2043ms
+     × R6: the exporter reads the path written by the refresh 2080ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  model-guide-tests/update-pages.test.ts > the weekly update page refresh (spec FR-3) > R1: a newer score replaces review.json and is listed in the commit
+AssertionError: expected Buffer[ 123, 10, 32, 32, 34, 115, …(403) ] to deeply equal Buffer[ 123, 10, 32, 32, 34, 115, …(404) ]
+
+- Expected
++ Received
+
+@@ -106,13 +106,12 @@
+      101,
+      34,
+      58,
+      32,
+      34,
+-     114,
+-     101,
+-     100,
++     115,
++     50,
+      45,
+      109,
+      111,
+      100,
+      101,
+@@ -224,12 +223,12 @@
+      114,
+      101,
+      34,
+      58,
+      32,
+-     57,
+-     48,
++     56,
++     56,
+      44,
+      10,
+      32,
+      32,
+      32,
+@@ -330,12 +329,12 @@
+      114,
+      101,
+      34,
+      58,
+      32,
++     56,
+      57,
+-     49,
+      44,
+      10,
+      32,
+      32,
+      32,
+@@ -437,11 +436,11 @@
+      101,
+      34,
+      58,
+      32,
+      57,
+-     50,
++     48,
+      44,
+      10,
+      32,
+      32,
+      32,
+
+ ❯ model-guide-tests/update-pages.test.ts:471:38
+    469|
+    470|     expect(result.status, `${result.stdout}\n${result.stderr}`).toBe(0…
+    471|     expect(readFileSync(reviewPath)).toEqual(expected);
+       |                                      ^
+    472|     expect(commitPaths(root)).toContain(join(DATA_DIR, "review.json"));
+    473|     expect(result.stdout.split("\n")).toContain(
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  model-guide-tests/update-pages.test.ts > the weekly update page refresh (spec FR-3) > R4: a complete score without a baseline is published in the commit
+Error: ENOENT: no such file or directory, open '/tmp/pg-green/model-guide-pages-review-first-publish-GHEuXk/docs/assets/data/review.json'
+ ❯ model-guide-tests/update-pages.test.ts:521:12
+    519|
+    520|     expect(result.status, `${result.stdout}\n${result.stderr}`).toBe(0…
+    521|     expect(readFileSync(reviewPath, "utf8")).toBe(scoreComplete());
+       |            ^
+    522|     expect(commitPaths(root)).toContain(join(DATA_DIR, "review.json"));
+    523|     expect(result.stdout.split("\n")).toContain(
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  model-guide-tests/update-pages.test.ts > the weekly update page refresh (spec FR-3) > R6: the exporter reads the path written by the refresh
+Error: ENOENT: no such file or directory, open '/tmp/pg-green/model-guide-pages-review-exporter-path-tmkD0T/docs/assets/data/review.json'
+ ❯ model-guide-tests/update-pages.test.ts:555:12
+    553|
+    554|     expect(result.status, `${result.stdout}\n${result.stderr}`).toBe(0…
+    555|     expect(readFileSync(join(root, writtenPath), "utf8")).toBe(scoreCo…
+       |            ^
+    556|     expect(exporter).toContain(
+    557|       'os.path.join(repo, "docs", "assets", "data", "review.json")',
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 10 passed (13)
+   Start at  12:54:58
+   Duration  28.50s (tests 100%)
+
+JSON report written to /home/daniebo/Desktop/lending-desk-bench/harness/results.json
+
+HEAVY_RUN_EXIT=1
+
+## Red result
+
+Command:
+`TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && BENCH_META=1 npx vitest run model-guide-tests/update-pages.test.ts --maxWorkers=1"`
+
+Exit code: 1. The output above is the captured heavy-run output in this log.
+Expected failures:
+- `R1: a newer score replaces review.json and is listed in the commit` — the existing review file keeps the old bytes.
+- `R4: a complete score without a baseline is published in the commit` — the output file does not exist.
+- `R6: the exporter reads the path written by the refresh` — the output file does not exist.
+
+Guard cases passed: R2, R3, and R5. Existing cases passed: P1, P3, P4, P5, F7, F9a, and F9b.
+The remaining 1.1 cases fail for the missing JSON refresh, not for fixture setup or script execution.
+
+MEASURE_AGENT_RESULT
+role: measure-mid-red
+track: review_json_refresh_20261212
+phase: Phase 1: Red
+baseline_sha: cbfbffb21583945d99ece8e5051acb268efbb3cf
+resulting_head: pending
+commits: pending
+tests: harness/model-guide-tests/update-pages.test.ts (R1, R4, R6 fail as expected; R2, R3, R5 pass)
+files: harness/model-guide-tests/update-pages.test.ts, measure/runs/review_json_refresh_20261212/red-cbfbffb.log
+status: pending
+red_kind: failing_first
+handoff: pending
+END_MEASURE_AGENT_RESULT
