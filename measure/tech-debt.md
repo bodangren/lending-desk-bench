@@ -1387,3 +1387,15 @@ R7 to R10 decided by the PM 2026-12-12 07:55; the owner question is closed.
 - phase-acceptance T4 (at `19fdca1`, late finding): the comment of ADV-DT-24 at `harness/tests/meta/standing-routine.test.ts:1801` says "seven listed paths". The job list holds eight paths. The comment predates the track.
 - phase-acceptance NB4 (at `19fdca1`, late finding): the plan held no late finding line for F3, F4 and ADV-5. The plan now holds the lines.
 - phase-acceptance G2 (at `19fdca1`, late finding): the plan of task 3.2 named only the two acceptances at `f2d0e18`. It named neither `phase-acceptance-p1-19fdca1` nor `phase-acceptance-p2-19fdca1` of run 10700. The plan now names both.
+
+## 2026-12-13 - review_json_refresh closeout notes
+
+- Owner: `orchestrator`.
+- Source: `measure/runs/review_json_refresh_20261212/final-acceptance-0f34499.json`,
+  `measure/runs/review_json_refresh_20261212/adversarial-dbec4ab.json` and
+  `measure/runs/review_json_refresh_20261212/phase-acceptance-p3-dbec4ab.json`.
+- Earlier notes: F3, T1 to T4, NB2 to NB4, N1 to N3 and ADV-4 are in the sections of 2026-12-12 and 2026-12-13 above.
+- adversarial ADV-6 (round 5 at `dbec4ab`, late finding): the plan text of the Phase 3 acceptance pinned a count of late-finding lines (11 at `19fdca1`). Git shows 6 lines then and 12 later. The count came from an uncommitted working copy. Fixed in the closeout commit: the sentence names the late-finding lines of the track and holds no count.
+- phase-acceptance G3 (round 5 at `dbec4ab`, late finding): `role-gates-dbec4ab.log` held one gate block when the acceptance ran. Commit `0f34499` records all five passing role gate blocks.
+- final-acceptance EV-154 [Nit] harness fixture (`0f34499`): `harness/tests/meta/evidence-file.test.ts:5029` builds a Unix socket path under `TMPDIR`. The test fails when `TMPDIR` is longer than 23 bytes, as with `/tmp/pg-green` on a quota-limited tmpfs. The defect predates the track and is not a track defect. The logic gates need a short `TMPDIR`, such as `/home/daniebo/pg`.
+- process note (round 5): a plan commit or a debt-register commit after an audit forces a new audit round, because the debt register is a track path. Keep record commits to `measure/runs/<track>/` until the final acceptance.

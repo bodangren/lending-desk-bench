@@ -1,0 +1,153 @@
+{
+  "schema_version": 1,
+  "track": "review_json_refresh_20261212",
+  "title": "Restore the review.json refresh in the model-guide update",
+  "status": "complete",
+  "closed_out": "2026-12-13",
+  "closed_by": "measure-closeout",
+  "lane": "normal",
+  "route": "claude-agent/sonnet#high (run_id 10757, closeout role)",
+  "pre_closeout_head": "0f3449928dabafb82672da0bbc7470ee900abd38",
+  "audited_head_sha": "0f3449928dabafb82672da0bbc7470ee900abd38",
+  "provenance_match": true,
+  "provenance_note": "The final acceptance binds audited_head_sha 0f34499 and the pre-closeout HEAD is the same commit. No commit followed the passing final acceptance. The closeout changes only measure/ paths and adds no code change.",
+  "archive_move": {
+    "from": "measure/tracks/review_json_refresh_20261212",
+    "to": "measure/archive/review_json_refresh_20261212",
+    "method": "git mv",
+    "note": "The evidence folder measure/runs/review_json_refresh_20261212/ stays at its path. The closeout adds the eight files of the folder that were not yet committed (the final-acceptance pair and the three superseded phase-acceptance p1 pairs) with git add -f."
+  },
+  "audits": [
+    {
+      "role": "measure-final-acceptance",
+      "path": "measure/runs/review_json_refresh_20261212/final-acceptance-0f34499.json",
+      "log": "measure/runs/review_json_refresh_20261212/final-acceptance-0f34499.log",
+      "status": "pass",
+      "audited_head": "0f34499",
+      "route": "openai/gpt-6.2-sol#high",
+      "run_id": 10721,
+      "blocking_findings": [],
+      "note": "Both logic gates exit 0 with 73 files, 1671 tests and new_red 0 (TMPDIR=/home/daniebo/pg). PROJECT_LINT, five PROJECT_CHECKS files and PROJECT_TESTS exit 0. The orchestrator ran the final-acceptance role gate (phase 'Phase 4: Final acceptance and closeout', baseline 8eec15a): PASS, exit 0."
+    },
+    {
+      "role": "measure-phase-acceptance",
+      "paths": [
+        "measure/runs/review_json_refresh_20261212/phase-acceptance-p1-dbec4ab.json",
+        "measure/runs/review_json_refresh_20261212/phase-acceptance-p2-dbec4ab.json",
+        "measure/runs/review_json_refresh_20261212/phase-acceptance-p3-dbec4ab.json"
+      ],
+      "status": "pass",
+      "audited_head": "dbec4ab",
+      "route": "claude-agent/sonnet#xhigh",
+      "run_ids": [10712, 10713, 10714],
+      "blocking_findings": [],
+      "note": "One passing result per delivery phase at dbec4ab. Earlier rounds at 7847670, f2d0e18 and 19fdca1 stay as history."
+    },
+    {
+      "role": "measure-review-a-correctness",
+      "path": "measure/runs/review_json_refresh_20261212/review-a-dbec4ab.json",
+      "status": "pass",
+      "audited_head": "dbec4ab",
+      "route": "openai/gpt-6.3-astra#high",
+      "run_id": 10707,
+      "blocking_findings": []
+    },
+    {
+      "role": "measure-adversarial-testing",
+      "path": "measure/runs/review_json_refresh_20261212/adversarial-dbec4ab.json",
+      "status": "pass",
+      "audited_head": "dbec4ab",
+      "route": "openai/gpt-6.3-astra#high",
+      "run_id": 10710,
+      "blocking_findings": []
+    },
+    {
+      "role": "role-gates",
+      "path": "measure/runs/review_json_refresh_20261212/role-gates-dbec4ab.log",
+      "status": "pass",
+      "note": "Five role gate blocks, each PASS with exit code 0 (commit 0f34499)."
+    }
+  ],
+  "commands": [
+    "python3 /home/daniebo/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py closeout --repo . --track review_json_refresh_20261212 (pre-move: seven structural FAILs, as expected before the archive move)",
+    "git grep -n 'measure/tracks/review_json_refresh_20261212' -- ':!measure' (A9 pre-move grep: no hit, exit 1)",
+    "git mv measure/tracks/review_json_refresh_20261212 measure/archive/review_json_refresh_20261212",
+    "python3 /home/daniebo/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py closeout --repo . --track review_json_refresh_20261212 (post-move)",
+    "python3 /home/daniebo/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --repo . --role measure-closeout --track review_json_refresh_20261212 --phase 'Phase 4: Final acceptance and closeout' --baseline 8eec15a607a35e6f08835f9a0d020d98be3225d1 (after the archive commit)"
+  ],
+  "shas": {
+    "pre_closeout_head": "0f34499",
+    "audited_head_sha": "0f34499",
+    "final_acceptance_audited_head": "0f34499",
+    "phase_acceptances_review_a_adversarial": "dbec4ab",
+    "track_base": "8eec15a",
+    "archive_commit": "the commit that holds this manifest"
+  },
+  "a9_hits": [
+    {
+      "path": "tests, scripts, harness, docs (outside measure/)",
+      "hits": 0,
+      "disposition": "git grep for measure/tracks/review_json_refresh_20261212 outside measure/ finds no hit. No test edit and no track_dir_resolve change is needed."
+    },
+    {
+      "path": "measure/runs/review_json_refresh_20261212/ (audit records and logs)",
+      "hits": "several files",
+      "disposition": "Historical records of the pre-archive path. They stay unchanged. The runs folder does not move."
+    },
+    {
+      "path": "measure/tracks/review_json_refresh_20261212/ own documents",
+      "hits": "plan.md, metadata.json",
+      "disposition": "They move with the track."
+    }
+  ],
+  "a9_post_move_project_gate": "Not rerun. No test or script reads the track path (zero hits outside measure/), so the move cannot break a check. The full-suite evidence is the final acceptance: both logic gates exit 0 with 73 files and 1671 tests at 0f34499, and the closeout changes no harness, docs or product file.",
+  "plan_evidence": {
+    "all_non_deferred_complete": true,
+    "in_progress_markers": 0,
+    "space_markers": 0,
+    "blocked_markers": 1,
+    "blocked_rows": ["4.1 Closeout (deferred:closeout), owned by this closeout role; its line holds the done sha 0f34499"],
+    "a5": "No overstatement pattern in the plan. The ADV-6 sentence holds no count of late-finding lines."
+  },
+  "tech_debt_added": "measure/tech-debt.md, section '2026-12-13 - review_json_refresh closeout notes': ADV-6, G3, EV-154, the process note and a pointer to F3, T1-T4, NB2-NB4, N1-N3, ADV-4.",
+  "deviations": [
+    "Family overlap: the final acceptance (openai/gpt-6.2-sol) shares the OpenAI family with Review A (openai/gpt-6.3-astra). The picks left no other family; DeepSeek is metered and not approved."
+  ],
+  "open_nonblocking_findings": [
+    "F3", "T1-T4", "NB2-NB4", "N1-N3", "ADV-4", "EV-154",
+    "Stale pre-existing test files preview-gate.test.ts, update.test.ts, update-leak.test.ts (in measure/tech-debt.md)"
+  ],
+  "retained_evidence": [
+    "measure/runs/review_json_refresh_20261212/ (all files, committed with git add -f)",
+    "measure/archive/review_json_refresh_20261212/plan.md",
+    "measure/archive/review_json_refresh_20261212/spec.md",
+    "measure/archive/review_json_refresh_20261212/test-strategy.md",
+    "measure/archive/review_json_refresh_20261212/metadata.json",
+    "measure/archive/review_json_refresh_20261212/automation-supervisor-closeout-manifest.json"
+  ],
+  "artifact_cleanup": {
+    "deleted": [],
+    "note": "The orchestrator named no bulky run artifact. Every file of the runs folder is retained. The stray measure/runs/orchestrator-audit-20261213/ folder, .opencode/, harness/harness/, harness/wt.txt and the daily-run docs files are not touched."
+  },
+  "registry": {
+    "moved_from_active": true,
+    "archived_section_entry": true,
+    "description_matches": true,
+    "other_rows_and_order_kept": true
+  },
+  "staged_paths": [
+    "measure/archive/review_json_refresh_20261212/",
+    "measure/tracks.md",
+    "measure/index.md",
+    "measure/tech-debt.md",
+    "measure/runs/review_json_refresh_20261212/ (untracked files, git add -f)"
+  ],
+  "unstaged_by_order": [
+    ".opencode/",
+    "harness/harness/",
+    "harness/wt.txt",
+    "docs/assets/data/*.json",
+    "docs/index.html",
+    "measure/runs/orchestrator-audit-20261213/"
+  ]
+}

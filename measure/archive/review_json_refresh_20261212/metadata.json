@@ -1,9 +1,9 @@
 {
   "id": "review_json_refresh_20261212",
   "title": "Restore the review.json refresh in the model-guide update",
-  "description": "Restore the step of harness/model-guide/update.sh that copies a newer review score file to docs/assets/data/review.json and puts it in the commit set when it differs from the published file. Commit 48e0e57 removed the step with the Review page. No page returns.",
+  "description": "Restore the review.json refresh in the model-guide update: update.sh copies a newer complete review score file to docs/assets/data/review.json and puts it in the commit set when it differs from the published file; no page returns. The daily exporter accepts the path as job output (amendment A1, cron-daily.sh). Phases 1 to 3 accepted; final acceptance 0f34499. Notes in measure/tech-debt.md",
   "type": "Bug",
-  "status": "in progress",
+  "status": "done",
   "created": "2026-12-12",
   "author_model": "claude-agent/sonnet#high",
   "lane": "normal",
@@ -22,5 +22,6 @@
       "Red tests in harness/model-guide-tests/update-pages.test.ts",
       "Adversarial cases in a new test file of harness/model-guide-tests"
     ]
-  }
+  },
+  "completed": "2026-12-13"
 }

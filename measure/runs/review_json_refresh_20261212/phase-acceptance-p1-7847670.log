@@ -1,0 +1,17 @@
+Run 10679. Route openai/gpt-6.2-sol#high.
+Review A and adversarial results carry forward from e1fbd95 to 7847670. The exception covers 37f2fd0 and 7847670.
+The current Git HEAD is f2d0e18f51da5f2da5a4e95aa3ada30ca2d53a88. The requested audited HEAD is 784767082eebc43f514ec624eb6bf9fbd22619a0.
+The rule at /home/daniebo/.config/opencode/agents/measure-phase-acceptance.md:122 requires that the audited HEAD be current. No test or role gate ran.
+MEASURE_AGENT_RESULT
+role: phase-acceptance
+status: blocked
+track: review_json_refresh_20261212
+phase: Phase 1: Red
+commits: none
+tests_run: none; the requested audited commit is not current
+files_changed: phase-acceptance-p1-7847670.json and .log
+plan_updates: none
+known_failures: G2 current-HEAD mismatch; F3, N1–N3, and the stale suites remain nonblocking.
+handoff: Dispatch acceptance in a checkout whose current HEAD is 7847670. Leave main and the prior artifacts unchanged. Run 10679. Route openai/gpt-6.2-sol#high.
+END_MEASURE_AGENT_RESULT
+RESULT: FAIL

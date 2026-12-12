@@ -70,3 +70,8 @@
 | Scoring contract | SCORING.md |
 | Model-visible spec (build) | fixture/measure/tracks/lending_desk/spec.md |
 | Model-visible spec (bugfix) | harness/bugfix/model-visible/track/spec.md |
+| Specification (review_json_refresh_20261212) | measure/archive/review_json_refresh_20261212/spec.md |
+| Implementation Plan (review_json_refresh_20261212) | measure/archive/review_json_refresh_20261212/plan.md |
+| Test strategy (review_json_refresh_20261212) | measure/archive/review_json_refresh_20261212/test-strategy.md |
+| Track metadata (review_json_refresh_20261212) | measure/archive/review_json_refresh_20261212/metadata.json |
+| Closeout manifest (review_json_refresh_20261212) | measure/archive/review_json_refresh_20261212/automation-supervisor-closeout-manifest.json |

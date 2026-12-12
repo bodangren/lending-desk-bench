@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "role": "phase-acceptance",
+  "track": "review_json_refresh_20261212",
+  "phase": "Phase 1: Red",
+  "baseline_sha": "cbfbffb21583945d99ece8e5051acb268efbb3cf",
+  "phase_base_sha": "cbfbffb21583945d99ece8e5051acb268efbb3cf",
+  "role_base_sha": "f2d0e18f51da5f2da5a4e95aa3ada30ca2d53a88",
+  "audited_head_sha": "f2d0e18f51da5f2da5a4e95aa3ada30ca2d53a88",
+  "status": "fail",
+  "summary": "The re-review kept G1. The product tree is unchanged, but the plan and tech-debt edits prevent the prerequisite results from carrying forward to f2d0e18. No tests ran.",
+  "blocking_findings": [
+    "G1 [Blocker] Acceptance prerequisite: Review A and adversarial results name e1fbd95 as audited HEAD. The intervening commit f2d0e18 changes the track plan and measure/tech-debt.md. Both paths are outside the test-only exception. Obtain fresh prerequisite results at f2d0e18 before rerunning acceptance. | CONTEST kept: /home/daniebo/.config/opencode/agents/measure-phase-acceptance.md:122 permits carry-forward only when every intervening commit touches only test files or measure/runs/. Unchanged production files and the reported gate passes at 7847670 do not satisfy that condition for f2d0e18."
+  ],
+  "nonblocking_findings": [
+    "F3: The ingest stub at harness/tests/meta/standing-routine.test.ts:1312 has a shell syntax error. At Red, RJ-D4 failed on the missing path in the list. The job exited 3 without changing review.json, not 2 as the strategy and Red summary claim.",
+    "N1: The real exporter follows a symlink on the listed review.json path. E7b observed no private marker in the export, and the update refuses a symlink at that path.",
+    "N2: Git reports the modified copy source as a separate M entry. E6a checks copy parsing, and E6b and E6c check the destination. These cases do not isolate the source check.",
+    "N3: The standing-routine exporter stub checks only the rename destination. The real exporter checks both paths, with coverage in E5a, E5b, JR1 and JR3.",
+    "Known debt: preview-gate.test.ts requires a deleted template. update.test.ts (U2, U4) and update-leak.test.ts (L1, L2, F4a) expect deleted pages in the commit set. Test strategy section 7 records the base failures and excludes the three files."
+  ],
+  "evidence": [
+    "Run 10679. Route openai/gpt-6.2-sol#high. Git confirmed main at f2d0e18f51da5f2da5a4e95aa3ada30ca2d53a88.",
+    "Review A and adversarial both passed at e1fbd95. The file lists for 37f2fd0 and 7847670 qualify for the test-only exception. That exception does not cover f2d0e18, even though the product files are unchanged.",
+    "Re-review: git diff --name-status e1fbd95 f2d0e18 lists one new adversarial test, four run artifacts and two modified Measure documents. No product file, existing test or spec changed.",
+    "Role rule, /home/daniebo/.config/opencode/agents/measure-phase-acceptance.md:122: \"confirm the audited HEAD is current and every prerequisite result targets the same HEAD.\" The exception requires that \"every commit between a prerequisite result's HEAD and the audited HEAD touches only test files or `measure/runs/`\".",
+    "Test strategy section 5 records Review B, Review C and UX browser review as not applicable. The diff changes no route or page. Review A and adversarial cases cover the existing leak and symlink rules.",
+    "Plan lines 60–82 mark tasks 1.1, 1.2 and 1.3 complete and cite fb044dc, 2e499f8 and 5a5609f. All three SHAs resolve; the recorded Red gates report exit 0.",
+    "The Red ranges cbfbffb..98d80c5 and e294218..980351c change tests and Measure records only. Green commits 6a28141 and 7ee6475 account for the production changes in the full range.",
+    "red-cbfbffb.log lines 21–35, 39–134 and 175–195 record stale bytes for R1 and missing output for R4 and R6. R2, R3 and R5 pass, including after the fixture excludes live scores.",
+    "R6 confirms the exporter path in source text. It does not execute the exporter. RJ-D1 and RJ-D2 execute the real exporter in scratch repositories.",
+    "The e294218 base logs record 167 passing evidence-file cases and 111 passing standing-routine cases. The Red reruns record RJ-D1, RJ-D2 and RJ-D5 passing.",
+    "red2-standing-routine-e294218.log lines 620–638 and 719–798 show the path failures. RJ-D3 and the seven-to-eight assertions detect the missing eighth path. F3 limits what RJ-D4 proves.",
+    "RJ-D5 follows the passing guard in strategy section 8.3. It checks the unlisted path and the dirty-tree refusal, not the conflicting review.json membership clause in section 8.1.",
+    "A5: The Phase 1 plan has no blanket pass claim. The cited logs separate the historical Red test exits from the recorded mid-red gate exits.",
+    "A3: The changed job-output contract tests count parsed arguments and compare the exact paths. The Red ranges do not change marker logic, registry text or banned-term filters.",
+    "green-checks-update-pages-980351c.log lines 4–20 record 13 passing tests. This is prior evidence, not an acceptance rerun."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git branch --show-current",
+    "git log --oneline --name-status cbfbffb..HEAD; git diff --name-status e1fbd95..HEAD; git show --stat f2d0e18",
+    "git diff --name-only 37f2fd0^ 37f2fd0; git diff --name-only 7847670^ 7847670; git diff --name-only f2d0e18^ f2d0e18",
+    "git diff --name-status cbfbffb..98d80c5; git diff --name-status e294218..980351c; git diff --check cbfbffb..98d80c5; git diff --check e294218..980351c",
+    "git rev-parse --verify for cbfbffb, fb044dc, 2e499f8 and 5a5609f",
+    "git diff --exit-code 8eec15a HEAD -- docs/ harness/model-guide/preview.sh harness/export-evidence.py; git ls-tree -r --name-only HEAD for both retired pages and their templates",
+    "git diff --exit-code 980351c HEAD -- harness/model-guide-tests/update-pages.test.ts harness/tests/meta/standing-routine.test.ts harness/tests/meta/evidence-file.test.ts",
+    "Re-review: git rev-parse HEAD; git diff --name-status e1fbd95 f2d0e18; git log --format='%h %s' --name-only e1fbd95..f2d0e18"
+  ],
+  "changed_files": [
+    "measure/runs/review_json_refresh_20261212/phase-acceptance-p1-f2d0e18.json",
+    "measure/runs/review_json_refresh_20261212/phase-acceptance-p1-f2d0e18.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "escalate_human",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis": "correctness", "score": 4, "evidence": "red-cbfbffb.log:30–35 records the intended failures and guards; RJ-D4 detects the list error but not the dirty-tree refusal."},
+    {"axis": "test_meaning", "score": 3, "evidence": "red2-standing-routine-e294218.log:744–756 shows RJ-D4 reached the path assertion without a working ingest fixture."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "The diffs for cbfbffb..98d80c5 and e294218..980351c list no production files."},
+    {"axis": "evidence_quality", "score": 4, "evidence": "red-e294218.log:13–16 links both base runs, but line 53 gives the wrong RJ-D4 exit."}
+  ],
+  "reviewer_ratings": [
+    {"reviewer_role": "review-a", "reviewer_route": "openai/gpt-6.2-astra#high", "agreed": true, "score": 5, "evidence": "The cron diff from aa6259d shows that the earlier list omitted review.json."},
+    {"reviewer_role": "adversarial", "reviewer_route": "openai/gpt-6.2-astra#high", "agreed": true, "score": 4, "evidence": "adversarial-aa6259d.json:21–25 records fixture coverage of refusal and the post-refresh no-op."},
+    {"reviewer_role": "review-a", "reviewer_route": "claude-agent/opus#high", "agreed": true, "score": 5, "evidence": "The cron diff confirms F1 closed at e1fbd95, and red2-standing-routine-e294218.log:744–756 confirms F3."},
+    {"reviewer_role": "adversarial", "reviewer_route": "claude-agent/sonnet#xhigh", "agreed": true, "score": 4, "evidence": "adversarial-e1fbd95.log:69–77 separates the unstable run from the two successful runs after the fixture fix."}
+  ]
+}

@@ -1,0 +1,19 @@
+Final acceptance passes at 0f3449928dabafb82672da0bbc7470ee900abd38. Run 10721, route openai/gpt-6.2-sol#high.
+Both full logic gates exit 0: 73 files, 1671 tests, new_red=0 each. TMPDIR=/home/daniebo/pg.
+EV-154 passes in both runs. Record the pre-existing socket limit for TMPDIR paths over 23 bytes as nonblocking fixture debt.
+All three phase acceptances remain valid. PROJECT_LINT, all five PROJECT_CHECKS files, and PROJECT_TESTS retain exit 0 at the same HEAD.
+The JSON records the commands, transcripts, family deviation, and late findings. The audit changed only its JSON and log.
+MEASURE_AGENT_RESULT
+run_id: 10721
+role: final-acceptance
+status: pass
+track: review_json_refresh_20261212
+phase: Phase 4: Final acceptance and closeout
+commits: none
+tests_run: PROJECT_LINT, all five PROJECT_CHECKS files and PROJECT_TESTS retain exit 0. Both full logic gates exit 0 with 73 files, 1671 tests and new_red=0 each.
+files: measure/runs/review_json_refresh_20261212/final-acceptance-0f34499.json and .log
+plan_updates: none
+known_failures: No configured gate failure. EV-154 requires a short TMPDIR. The three stale test files remain excluded under strategy section 7.
+handoff: Orchestrator: run the final-acceptance role gate and route closeout. Record the nonblocking findings in the debt register at closeout.
+END_MEASURE_AGENT_RESULT
+RESULT: PASS

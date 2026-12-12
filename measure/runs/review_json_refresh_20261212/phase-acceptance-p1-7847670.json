@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "role": "phase-acceptance",
+  "track": "review_json_refresh_20261212",
+  "phase": "Phase 1: Red",
+  "baseline_sha": "cbfbffb21583945d99ece8e5051acb268efbb3cf",
+  "phase_base_sha": "cbfbffb21583945d99ece8e5051acb268efbb3cf",
+  "role_base_sha": "f2d0e18f51da5f2da5a4e95aa3ada30ca2d53a88",
+  "audited_head_sha": "784767082eebc43f514ec624eb6bf9fbd22619a0",
+  "status": "fail",
+  "summary": "The reviews carry forward to 7847670, but the current Git HEAD is f2d0e18. The current-HEAD check stopped acceptance before the test rerun.",
+  "blocking_findings": [
+    "G2 [Blocker] Acceptance prerequisite: /home/daniebo/.config/opencode/agents/measure-phase-acceptance.md:122 requires that the audited HEAD be current. Git HEAD is f2d0e18, not the requested 7847670. Run acceptance in a checkout whose HEAD is 7847670."
+  ],
+  "nonblocking_findings": [
+    "F3: The ingest stub at harness/tests/meta/standing-routine.test.ts:1312 has a shell syntax error. At Red, RJ-D4 failed on the missing path in the list. The job exited 3 without changing review.json, not 2.",
+    "N1: The real exporter follows a symlink on the listed review.json path. E7b found no private marker in the export. The update refuses that symlink.",
+    "N2: Git reports the modified copy source as a separate M entry. E6a to E6c do not isolate the copy source check.",
+    "N3: The standing-routine exporter stub checks only the rename destination. E5a, E5b, JR1 and JR3 cover the real exporter's two-path rule.",
+    "Known debt: preview-gate.test.ts requires a deleted template. update.test.ts and update-leak.test.ts expect deleted pages in the commit set. Test strategy section 7 records the exclusions."
+  ],
+  "evidence": [
+    "Run 10679. Route openai/gpt-6.2-sol#high. This result leaves the f2d0e18 artifacts unchanged.",
+    "G1 does not apply to the requested revision 7847670. The only intervening commits from e1fbd95 are 37f2fd0 and 7847670. Each touches only review-daily-adversarial.test.ts and the two adversarial artifacts under measure/runs/.",
+    "Git confirms f2d0e18 is current on main. Its diff from 7847670 is the plan, measure/tech-debt.md and the two Review A artifacts. The harness tree is unchanged.",
+    "The plan at f2d0e18 marks tasks 1.1, 1.2 and 1.3 complete and cites fb044dc, 2e499f8 and 5a5609f. The Red ranges contain no production edits.",
+    "Git shows R1–R6 and RJ-D1–RJ-D5 at 7847670. The code at that commit copies review.json into the candidate set and lists it as an exporter job output.",
+    "The existing Red logs record R1, R4 and R6 failing; R2, R3 and R5 passing; RJ-D1, RJ-D2 and RJ-D5 passing; and RJ-D3 and the count checks detecting seven paths. F3 limits the RJ-D4 proof.",
+    "The e294218 base logs record 167 passing evidence-file cases and 111 passing standing-routine cases. The historical Green log records 13 passing update-pages cases, not an acceptance rerun."
+  ],
+  "commands": [
+    "git branch --show-current; git rev-parse HEAD 7847670",
+    "git diff --name-status e1fbd95 7847670; git log --format='%h %s' --name-status e1fbd95..7847670",
+    "git diff --name-status 7847670 HEAD; git diff --exit-code 7847670 HEAD -- harness",
+    "git show f2d0e18:measure/tracks/review_json_refresh_20261212/plan.md",
+    "git show 7847670:<path> for update-pages.test.ts, standing-routine.test.ts, evidence-file.test.ts, update.sh and cron-daily.sh"
+  ],
+  "changed_files": [
+    "measure/runs/review_json_refresh_20261212/phase-acceptance-p1-7847670.json",
+    "measure/runs/review_json_refresh_20261212/phase-acceptance-p1-7847670.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "retry_audit",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high"
+}

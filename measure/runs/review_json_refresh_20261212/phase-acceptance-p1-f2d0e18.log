@@ -1,0 +1,20 @@
+Run 10679. Route openai/gpt-6.2-sol#high.
+HEAD is f2d0e18f51da5f2da5a4e95aa3ada30ca2d53a88 on main.
+Review A and adversarial results target e1fbd95. Commits 37f2fd0 and 7847670 qualify for the test-only exception. Commit f2d0e18 does not.
+CONTEST kept: /home/daniebo/.config/opencode/agents/measure-phase-acceptance.md:122 requires that "every commit between a prerequisite result's HEAD and the audited HEAD touches only test files or `measure/runs/`".
+The re-review confirmed that the product tree is unchanged. The plan and tech-debt edits still exceed the exception. Prior gate passes at 7847670 do not cover f2d0e18.
+The Red ranges contain no production edits. The JSON records the Phase 1 evidence and the carried findings.
+The prerequisite mismatch stopped acceptance before any test or role gate ran.
+MEASURE_AGENT_RESULT
+role: phase-acceptance
+status: blocked
+track: review_json_refresh_20261212
+phase: Phase 1: Red
+commits: none
+tests_run: none; prerequisite HEAD mismatch
+files_changed: phase-acceptance-p1-f2d0e18.json and .log
+plan_updates: none
+known_failures: Review A and adversarial results are stale; F3, N1–N3, and the three stale suites remain nonblocking.
+handoff: Escalate the kept CONTEST. Obtain passing Review A and adversarial results that name f2d0e18, then rerun acceptance and the update-pages test. Run 10679. Route openai/gpt-6.2-sol#high.
+END_MEASURE_AGENT_RESULT
+RESULT: FAIL

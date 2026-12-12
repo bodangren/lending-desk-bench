@@ -293,9 +293,8 @@ Phase 2, and the Phase 3 acceptance (task 3.3).
   the final acceptance.
   The role checked the claims of tasks 3.1, 2.3 and 3.2 against the logs and
   the commits. It found no masking, no stale intentional-red case, and no
-  plan or commit-SHA mismatch. The 11 late finding lines that existed at that
-  HEAD match the required form. The plan now holds 12 lines, with G2 of this
-  round added.
+  plan or commit-SHA mismatch. The late-finding lines of this track match the
+  required form.
   The finding G1 of the blocked attempt of 2026-12-12 is withdrawn.
   Nonblocking findings: F3, F4, ADV-5, T1 to T4, N1 to N3, ADV-4, NB2 to
   NB4, and G2. All of them are in `measure/tech-debt.md`.
@@ -323,7 +322,37 @@ gate with the same three values. The plan lists no open non-deferred task for
 it, so the gate counts only the closeout, which is deferred. The result is
 recorded in the closeout record.
 
-- [b] 4.1 Closeout. Archive the track and update the registry. Owner role:
-  closeout. (deferred:closeout) The closeout role runs after the
+Round 5 record (commit `0f34499`). The commit holds the audits and the
+acceptances at `dbec4ab`:
+
+- Review A: `review-a-dbec4ab`, run 10707, route `openai/gpt-6.3-astra#high`.
+- Adversarial pass: `adversarial-dbec4ab`, run 10710, same route.
+- Phase acceptances: p1 run 10712, p2 run 10713, p3 run 10714, each on route
+  `claude-agent/sonnet#xhigh`.
+- The five role gates returned `PASS` with exit code 0. The gate outputs are
+  in `measure/runs/review_json_refresh_20261212/role-gates-dbec4ab.log`.
+- Late findings of round 5: ADV-6 (this plan pinned a count of late-finding
+  lines; the Phase 3 acceptance text now holds no count) and G3 (the gate log
+  of the round held one gate block; `0f34499` completes it). Both are in
+  `measure/tech-debt.md`.
+
+Final acceptance record. Result:
+`measure/runs/review_json_refresh_20261212/final-acceptance-0f34499.{json,log}`,
+run 10721, route `openai/gpt-6.2-sol#high`, status pass at the audited HEAD
+`0f3449928dabafb82672da0bbc7470ee900abd38`, baseline `8eec15a`.
+
+- Both logic gates exit 0 with 73 files, 1671 tests and `new_red` 0.
+  `TMPDIR=/home/daniebo/pg` was set.
+- `PROJECT_LINT`, the five `PROJECT_CHECKS` files and `PROJECT_TESTS` exit 0.
+- The orchestrator ran the final-acceptance role gate with phase
+  `Phase 4: Final acceptance and closeout`: `PASS`, exit code 0.
+- Family deviation: the final acceptance shares the OpenAI family with
+  Review A (`openai/gpt-6.3-astra`). The picks left no other family: the
+  phase acceptances use Claude, DeepSeek is metered and not approved, and
+  there is no Green family left.
+
+- [b] 4.1 `0f34499` Closeout. Archive the track and update the registry.
+  Owner role: closeout. (deferred:closeout) The closeout role runs after the
   final-acceptance role gate passes. The final-acceptance gate counts no
-  other open task.
+  other open task. The pre-closeout HEAD is `0f34499`. The closeout archives
+  the track at `measure/archive/review_json_refresh_20261212`.
