@@ -448,8 +448,9 @@ adversarial role runs `PROJECT_TESTS` of section 3.5 and it must exit 0.
   short head: the spec review of 3b.1 under Phase 3b, the Review A of 3c.1,
   Review B of 3c.2, Review C of 3c.3, the adversarial result of 3c.4, the
   browser review of 3c.5, the phase acceptances of 3c.6, 3c.6a, 3c.6b, 3c.6c
-  and 3c.6d, the final acceptance of 3c.7 and the closeout of 3c.9. The deletion
-  gate of 3c.8 stays deferred.
+  and 3c.6d, the final acceptance of 3c.7 and the closeout of 3c.9. The PM
+  2026-12-12 07:55 closed the deletion gate of 3c.8: R7, R8 and R10 stay
+  removed; R9 kept.
 - The final acceptance needs the five passing phase results: Phase 1, Phase 2,
   Phase 3, Phase 3b and Phase 3d. Phase 3c needs no separate result, because
   the final acceptance and the closeout gate it. The orchestrator marks 3c.7

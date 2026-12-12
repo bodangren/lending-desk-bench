@@ -513,10 +513,9 @@ Daniel owns deletion. The deletion set is the list R1 to R6 and nothing else.
   link of the model pages. The Phase 2 trim dropped it. It stays removed, and
   the 575-word budget stays.
 
-Daniel may reverse any item before the Phase 2 work starts. A reversal drops
-that requirement and its plan tasks. The other items stay in force. R7, R8 and
-R9 came after that date. R7 and R8 wait for Daniel, and plan task 3c.8 holds
-them. R9 waits for no task.
+PM 2026-12-12 07:55 closed the gate: R7, R8 and R10 stay removed; R9 kept;
+the 575-word budget stays. History: R7 and R8 waited for Daniel under plan
+task 3c.8.
 
 ## Out of Scope
 
