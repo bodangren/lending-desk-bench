@@ -87,9 +87,8 @@ The expected result is exit 0 with `new_red` 0.
   checks PASS, 0 FAIL). CT-1 to CT-9 passed. Implementation commit:
   `b368456d3fea0943e61b76a891d713e1b304b72c`.
 
-- [x] 2.2 Run the gates: `evidence-file.test.ts`, then `standing-routine.test.ts`, then the two logic gates. Code commit: `b368456d3fea0943e61b76a891d713e1b304b72c`.
-  Then run `bash -n harness/cron-daily.sh` once at the end. Expect exit 0 and
-  `new_red` 0. Record logs under
+- [x] 2.2 Run the gates: `evidence-file.test.ts`, then `standing-routine.test.ts`, syntax and Python checks, then both logic gates at the end. Code commit: `b368456d3fea0943e61b76a891d713e1b304b72c`.
+  Expect exit 0 and `new_red` 0. Record logs under
   `measure/runs/clean_tree_measure_20261213/`. Owner role: jr-green.
   Evidence: `evidence-file.test.ts` exited 0 (178 passed; 182 checks PASS,
   0 FAIL); `standing-routine.test.ts` exited 0 (114 passed; 114 checks PASS,
