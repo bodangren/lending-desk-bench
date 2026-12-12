@@ -1,0 +1,31 @@
+Run 10535. Route: openai/gpt-6.2-astra#high. No duel.
+Phase range: 98d80c592372e109cf396599aad0dcd41ed2c9e9..aa6259d458c8d2f9e968718d0c28c021bedb529f.
+Review A shares the OpenAI family with Red. Green used GLM.
+The standalone restoration passes. The daily integration fails for a changed tracked score.
+The current score matches the published file. Public facts changed: none.
+
+Read-only probe: heavy-run.sh python3 -IB, TMPDIR=/tmp/pg-green, BENCH_META=1.
+Read the actual seven paths from the case arm before EVIDENCE_ARGS+=(--job-output ...).
+Load harness/export-evidence.py with runpy. Call its check_clean_tree with those paths.
+Use unittest.mock.patch.object(subprocess, "run") to return one NUL-terminated porcelain status per case.
+The fixtures were " M docs/assets/data/review.json", "?? docs/assets/data/review.json", and " M docs/assets/data/real-work.json".
+The first probe did not reach the guard because the command wrapper expanded its search string. The corrected probe returned:
+cron job-output paths 7 includes review False
+changed tracked score REFUSED dirty tree: the repository has uncommitted changes
+untracked first score ALLOWED
+tracked listed control ALLOWED
+Probe exit 0 means all three outcomes matched. The exporter's main maps the first outcome to exit 2.
+
+MEASURE_AGENT_RESULT
+run_id: 10535
+role: review-a
+status: blocked
+track: review_json_refresh_20261212
+phase: Phase 2: Green
+commits: none
+tests_run: heavy-run.sh python3 -IB check_clean_tree probe: tracked score refused; both controls allowed. Green's update-pages, update-exec and update-approval logs report 13, 6 and 6 passes.
+files: measure/runs/review_json_refresh_20261212/review-a-aa6259d.json and measure/runs/review_json_refresh_20261212/review-a-aa6259d.log
+plan_updates: none
+known_failures: F1: the daily exporter exits 2 before publishing a changed tracked score.
+handoff: Orchestrator: Should Green (A) extend the daily --job-output contract and its tests here (recommended), or (B) defer that fix and leave daily publication unresolved?
+END_MEASURE_AGENT_RESULT

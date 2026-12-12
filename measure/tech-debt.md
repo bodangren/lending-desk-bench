@@ -1351,3 +1351,12 @@ R7 to R10 decided by the PM 2026-12-12 07:55; the owner question is closed.
 - Owner: `orchestrator`.
 - Source: `measure/runs/site_prose_20261206/adversarial-3cdcf6b.json`.
 - adversarial N1 (round 3 at 3cdcf6b): harness/site-tests/prose-budget.test.ts:700 accepts 11 worse when it expects 1 worse (substring match); the HEAD output is correct; test gap, tech debt.
+
+
+## 2026-12-12 - review_json_refresh notes
+
+- Owner: `orchestrator`.
+- Source: `measure/runs/review_json_refresh_20261212/adversarial-aa6259d.json`
+  and `measure/runs/review_json_refresh_20261212/review-a-aa6259d.json`.
+- adversarial finding (aa6259d): modification time selects the score; an older incomplete score can replace differing published bytes under FR-1; malformed and empty scores refuse before publication.
+- Review A F1 (round 1 at `aa6259d`, 2026-12-12): the daily exporter refused a changed tracked `docs/assets/data/review.json`, because `cron-daily.sh` did not pass the path with `--job-output`. Fixed inside the track by amendment A1 (spec FR-4, AC-6; plan tasks 1.3 and 2.4).

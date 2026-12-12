@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "role": "review-a",
+  "track": "review_json_refresh_20261212",
+  "phase": "Phase 2: Green",
+  "baseline_sha": "98d80c592372e109cf396599aad0dcd41ed2c9e9",
+  "phase_base_sha": "98d80c592372e109cf396599aad0dcd41ed2c9e9",
+  "role_base_sha": "aa6259d458c8d2f9e968718d0c28c021bedb529f",
+  "audited_head_sha": "aa6259d458c8d2f9e968718d0c28c021bedb529f",
+  "status": "fail",
+  "summary": "The standalone update restores the score correctly. The daily job rejects a changed tracked review.json before the exporter reads it or the job publishes it. Today's score matches the published file. No public claim or evidence row changed.",
+  "blocking_findings": [
+    "F1 [Blocker] review-a: A future refresh of the tracked review.json stops the daily job with exit 2. Ingest writes the changed file with --no-commit. The file belongs to both publication lists but not the exporter's --job-output list at harness/cron-daily.sh:1331–1337. The exporter refuses the tracked modification before reading the score. The job exits at line 1344, before it constructs the publish set at line 1373. The published review rows stay stale. R6 checks the path string but never exercises this guard."
+  ],
+  "nonblocking_findings": [
+    "F2 [Nit] review-a: The Green log credits P4 with the post-refresh no-op. P4 runs twice without a score. R2 checks equal review bytes but permits another commit. The separate adversarial round owns the equal-score, no-commit proof. Use a second run after a successful refresh to establish AC-4."
+  ],
+  "evidence": [
+    "Run 10535, no duel. Review A and Red (openai/gpt-6-luna) share the OpenAI family. Green used the separate GLM family.",
+    "HEAD matched aa6259d458c8d2f9e968718d0c28c021bedb529f. The exact phase diff has eight paths: one product script, six Green logs, and the track plan. Only 6a281410 changes a product file. de8fe74 and aa6259d4 change records. The Red test file has no phase diff.",
+    "Origin: site_prose_20261206/final-acceptance-ef39b3b.json, F5. The page removal also removed the writer of the public JSON. No newer score was present when the finding was deferred.",
+    "FR-1, all three default-context hunks of 98d80c5..6a281410 in update.sh: (1) -20,8/+20,10 documents the JSON candidate and D1. (2) -90,6/+92,45 restores the helper, both flags, the byte comparison, and D1. (3) -253,11/+294,17 copies the selected score to the candidate and adds the relative path to COMMIT_REL. With zero lines of context, the copy and the list entry appear as two insertions. No other script line changed.",
+    "The helper at update.sh:96–114 matches 48e0e57^ byte for byte. The decision block matches after accounting for one intentional line: PUBLISH_SCORE=1 in the no-baseline, complete-route branch. PUBLISH_REVIEW remains a write-only historical flag. The spec explicitly requires it.",
+    "D1: before 48e0e57, update.sh:127–128,308–318 published the first complete route as a page and copied its JSON for scanning only. The old preview copied the score bytes. The new writer copies those same bytes directly and commits the first complete JSON instead. It does not restore the page.",
+    "FR-1/AC-5: update.sh:212–219 refuses symlinked destinations. Lines 297–298 put the score in the candidate docs tree. leak-check.ts:243–247 reads every file there. update.sh:312–329 refuses on a failed scan before copying to docs. The adversarial role owns the runtime leak case.",
+    "FR-2: the two retired pages and their templates are absent from the audited tree. No review template check returned. Only the existing index.html remains in COMMIT_REL. The three protected scripts and docs/ have an empty diff from 8eec15a.",
+    "FR-3: no score, equal bytes, or an incomplete first score leaves PUBLISH_SCORE at zero. Thus the update neither copies nor stages review.json. With unchanged independent inputs, update.sh:344–348 reports no change and makes no commit. This does not suppress unrelated updates to the index or the other data files.",
+    "FR-4 local path: export-evidence.py:2470–2471 defaults to the update destination. Lines 2506 and 2571 load it and derive the review rows. Under cron, ingest.sh:41–45 selects --docs --no-commit. cron-daily.sh:104,115 includes the output in both allowlists. Lines 400–403 select existing ingest files, and lines 297–307 copy and stage selected files.",
+    "FR-4 daily failure: cron-daily.sh:1273–1278 runs ingest before export. Lines 1332–1337 pass only seven dirty paths to the exporter. export-evidence.py:2464 checks the tree before choosing review_path. Lines 462–481 reject any unlisted tracked change. Lines 2662–2665 map the refusal to exit 2. Publication never starts on this branch.",
+    "Read-only heavy-run probe: the real check_clean_tree used the seven paths parsed from cron. Only the Git status response was synthetic. A tracked modification of review.json produced 'dirty tree: the repository has uncommitted changes'. An untracked first score and a tracked change to real-work.json both passed. standing-routine.test.ts:1377–1386,1400–1415 pins the existing seven-path contract.",
+    "Live comparison: the requested ~/.local/share/lending-desk-bench/model-guide/review-scores directory does not exist. The updater actually selects from harness/model-guide/data/review-scores at lines 71,81–93. Its only file, mg-2026-11a.json, matches docs/assets/data/review.json: cmp exit 0, 57,618 bytes. The restored branch makes no score change today.",
+    "Public facts: the review.json blob remains 91e361f0424729682ecdb67bfd8f844599f7e55e. The evidence.json blob remains 394730b91c46b85e97b5c7cad32931ab79218b23, revision 17. The working files also have no diff. No evidence row or public claim changed.",
+    "Test isolation: update-pages.test.ts:84–88 uses synthetic private input and a temporary HOME. Lines 294–313 exclude live review scores before copying and assert their absence. Lines 246–255 write synthetic scores. R1 checks bytes, commit membership and output. R4 checks first publication. R5 protects the retired pages. R6 checks output bytes and a literal exporter path, not the exporter's dirty-tree rule.",
+    "Task 2.2: red-cbfbffb.log and green-red-rerun-98d80c5.log record R1 with stale bytes and R4/R6 with missing files. The corrected Red result was 3 failed, 10 passed. Green recorded update-pages 13/13, syntax checks exit 0, PROJECT_CHECKS 13/13, 6/6, 6/6, and PROJECT_TESTS 13/13. Both uses of update-pages cite the same raw log. The two full logic gates belong to final acceptance; this audit claims neither.",
+    "Graph caller check: no TypeScript export changed and no graph.db exists. The shell and Python path checks cover the actual callers. No graph tool defect: no-report-warranted. This audit ran no daily job, role gate, live update, model, or network call."
+  ],
+  "commands": [
+    "git rev-parse HEAD aa6259d4; git diff --name-status 98d80c5..aa6259d4; git log --oneline --name-only 98d80c5..aa6259d4",
+    "git diff 98d80c5 6a281410 -- harness/model-guide/update.sh; git diff --check 98d80c5..aa6259d4",
+    "git show 48e0e57 -- harness/model-guide/update.sh harness/model-guide/preview.sh; git show 48e0e57^:harness/model-guide/update.sh",
+    "Python comparison of the old and current helper and normalized decision blocks: both matched.",
+    "git diff 8eec15a HEAD -- harness/model-guide/preview.sh harness/cron-daily.sh harness/export-evidence.py; git diff --exit-code 8eec15a aa6259d4 -- docs/",
+    "git ls-tree -r aa6259d4 -- docs/review.html docs/real-work.html harness/model-guide/pages/{real-work,review}.html",
+    "cmp -s harness/model-guide/data/review-scores/mg-2026-11a.json docs/assets/data/review.json; sha256sum docs/assets/data/review.json",
+    "TMPDIR=/tmp/pg-green BENCH_META=1 heavy-run.sh python3 -IB -c <in-memory check_clean_tree probe, recorded in the role log>: exit 0; the tracked score was refused."
+  ],
+  "changed_files": ["measure/runs/review_json_refresh_20261212/review-a-aa6259d.json", "measure/runs/review_json_refresh_20261212/review-a-aa6259d.log"],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": ["F1: The daily export refuses a changed tracked review.json before the publisher can stage it."],
+  "route_parity_violations": [],
+  "retry_recommendation": "escalate_human",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-astra#high",
+  "ratings": [
+    {"axis":"correctness","score":3,"evidence":"The standalone R1 and R4 cases pass, but cron-daily.sh:1334 omits the tracked score from the exporter's permitted changes."},
+    {"axis":"test_meaning","score":3,"evidence":"R1, R4, and R6 failed before Green; update-pages.test.ts:550–565 does not exercise the daily exporter's refusal."},
+    {"axis":"scope_discipline","score":5,"evidence":"git diff --name-status 98d80c5..aa6259d4 shows only update.sh outside the Measure records."},
+    {"axis":"evidence_quality","score":4,"evidence":"green-update-pages-98d80c5.log records 13 passing tests, but P4 does not run after a JSON refresh."}
+  ]
+}

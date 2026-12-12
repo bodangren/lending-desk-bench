@@ -21,7 +21,8 @@ Review page only.
 - `harness/export-evidence.py` (line 2471) reads
   `docs/assets/data/review.json`.
 - `harness/cron-daily.sh` publishes `docs/assets/data/review.json` (lines 104
-  and 115).
+  and 115). It does not pass the path to the exporter with `--job-output`
+  (lines 1332 to 1338). Amendment A1 below changes this.
 - Today nothing is wrong: no score is newer than the published file. After a
   future new score, the published review rows stay stale.
 
@@ -61,8 +62,8 @@ orchestrator or the PM can reverse this decision.
 ### FR-2 — No page returns
 
 `docs/review.html`, `docs/real-work.html`, and their templates stay deleted.
-`preview.sh` and `cron-daily.sh` build and commit no page. The track edits
-neither script.
+`preview.sh` and `cron-daily.sh` build and commit no page. The track does not
+edit `preview.sh`. The only edit of `cron-daily.sh` is the one path of FR-4.
 
 ### FR-3 — A run with no newer score changes nothing
 
@@ -76,6 +77,12 @@ file, or with no complete route and no published file, changes no file under
 with no change to the exporter. A Red case proves that the path the exporter
 reads is the path the update writes.
 
+`export-evidence.py` stays untouched. `cron-daily.sh` changes by exactly one
+path: the case list that feeds `--job-output` (line 1334) gains
+`docs/assets/data/review.json`. No other line of `cron-daily.sh` changes.
+Without the path, the exporter refuses a changed tracked `review.json` with
+`dirty tree` and exit 2 (amendment A1).
+
 ## Acceptance criteria
 
 - **AC-1:** A newer score that differs from the published `review.json` is
@@ -87,16 +94,35 @@ reads is the path the update writes.
 - **AC-3:** No HTML file is created or committed by the update. The two
   deleted pages and their templates stay absent.
 - **AC-4:** A rerun after a refresh exits 0, prints `update: no change`, and
-  makes no commit. `export-evidence.py`, `preview.sh`, and `cron-daily.sh`
-  have no diff against the base commit.
+  makes no commit. `export-evidence.py` and `preview.sh` have no diff against
+  the base commit. The diff of `cron-daily.sh` against the base commit is
+  exactly the one path of FR-4 (AC-6).
 - **AC-5:** The leak check scans the refreshed file. A score file that
   carries a leak refuses with one `update: leak <path>` line and leaves
   `docs/` byte-identical.
 
+- **AC-6:** The job passes `docs/assets/data/review.json` to the exporter
+  with `--job-output`, so the job passes eight paths. A daily exporter run
+  with a changed tracked `docs/assets/data/review.json` passes the
+  clean-tree check. A changed tracked file outside the list still fails the
+  check with `dirty tree` and exit 2.
+
+## Amendments
+
+- **A1 (2026-12-12):** FR-4 first said that `cron-daily.sh` and
+  `export-evidence.py` stay untouched. Review A, round 1 at `aa6259d`, found
+  finding F1: `check_clean_tree` of `harness/export-evidence.py` (line 436)
+  exits 2 on a changed tracked `docs/assets/data/review.json`, because the
+  `--job-output` case list of `cron-daily.sh` (lines 1332 to 1338) does not
+  name the path. After the refresh, the daily publication would refuse. The
+  orchestrator decided option A: extend the daily contract inside this card
+  by the one path of FR-4. `export-evidence.py` stays unchanged. The
+  artifacts of round 1 are `measure/runs/review_json_refresh_20261212/review-a-aa6259d.{json,log}`.
+
 ## Out of scope
 
-- Every other part of `update.sh`, `preview.sh`, `cron-daily.sh`, and
-  `export-evidence.py`.
+- Every other part of `update.sh`, `preview.sh`, `cron-daily.sh` (except the
+  one path of FR-4), and `export-evidence.py`.
 - The Review page and the Real work page.
 - The published `docs/assets/data/review.json` of today. The track does not
   refresh the live file.

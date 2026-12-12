@@ -66,6 +66,12 @@ The expected result is exit 0 with `new_red` 0.
 - [x] 1.2 Red role gate. Run the gate for `mid-red`. The new cases must fail at HEAD for the right reason. Owner role: mid-red. — `2e499f80c1f16bbb4a684e6ef9b5f82a5275ae2d`
   Evidence: `MEASURE_HEAVY_RUN=/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh RED_TEST_COMMAND="TMPDIR=/tmp/pg-green cd harness && BENCH_META=1 npx vitest run model-guide-tests/update-pages.test.ts --maxWorkers=1" python3 ~/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --repo /home/daniebo/Desktop/lending-desk-bench --role measure-mid-red --track review_json_refresh_20261212 --phase "Phase 1: Red" --baseline cbfbffb21583945d99ece8e5051acb268efbb3cf --log-file measure/runs/review_json_refresh_20261212/red-cbfbffb.log` returned `PASS: mid-red gate passed` with exit code 0. The test run had the expected failures in R1, R4, and R6. Full evidence: `measure/runs/review_json_refresh_20261212/red-cbfbffb.log`.
 
+- [ ] 1.3 Red round 2: add the daily-path cases of `test-strategy.md`
+  section 8 (RJ-D1 to RJ-D4, and the change of the seven-path cases to eight
+  paths). Owner role: mid-red. Record its Red gate evidence: the new and
+  changed cases fail at HEAD for the right reason, and the guard cases pass.
+  Review A F1 of 2026-12-12 and spec amendment A1 cause this task.
+
 ## Phase 2: Green
 
 - [x] 2.1 Restore the JSON refresh in `harness/model-guide/update.sh`: the — `6a281410`
@@ -96,9 +102,19 @@ The expected result is exit 0 with `new_red` 0.
   `measure/runs/review_json_refresh_20261212/green-{red-rerun,update-pages,update-exec,update-approval}-98d80c5.log`.
   No exit code 75 occurred.
 
-- [ ] 2.3 Adversarial round. Run the cases of test-strategy.md section 6 in a
+- [x] 2.3 Adversarial round. Run the cases of test-strategy.md section 6 in a — `e68801a`
   new test file `harness/model-guide-tests/review-refresh-adversarial.test.ts`.
   Owner role: adversarial-testing.
+  Evidence: `measure/runs/review_json_refresh_20261212/adversarial-aa6259d.log`.
+  Note (2026-12-12): the result binds `aa6259d`. Task 2.4 changes
+  `cron-daily.sh` after it. A rebind round of the adversarial role follows
+  after task 2.4, at the new HEAD, before Review A reruns.
+
+- [ ] 2.4 Green: add `docs/assets/data/review.json` to the `--job-output` case
+  list in `harness/cron-daily.sh` (line 1334; one path, no other change), then
+  rerun the gates: `PROJECT_LINT`, `PROJECT_CHECKS`, and `PROJECT_TESTS` of
+  `test-strategy.md` section 7. Record the logs under
+  `measure/runs/review_json_refresh_20261212/`. Owner role: jr-green.
 
 ## Phase 3: Review and acceptance
 
@@ -106,8 +122,11 @@ Phase 3 holds no delivery: Review A, the phase acceptances of Phase 1 and
 Phase 2, and the Phase 3 acceptance (task 3.3).
 
 - [ ] 3.1 Review A. Check FR-1 to FR-4, the restored lines against
-  `48e0e57`, the leak candidate path, the symlink refusal list, and D1.
-  Owner role: review-a.
+  `48e0e57`, the leak candidate path, the symlink refusal list, D1, and the
+  one-path change of `cron-daily.sh` (AC-6). Rerun at the new HEAD after task
+  2.4 and the adversarial rebind round. Owner role: review-a.
+  History: round 1 at `aa6259d`: blocked F1, artifacts
+  `measure/runs/review_json_refresh_20261212/review-a-aa6259d.{json,log}`.
 
 - [ ] 3.2 Phase acceptance. Run one acceptance for Phase 1 and one acceptance
   for Phase 2. Owner role: phase-acceptance.

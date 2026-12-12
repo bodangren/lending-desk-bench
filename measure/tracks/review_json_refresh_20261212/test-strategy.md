@@ -3,12 +3,15 @@
 This strategy tells Red, Green, Review A, and the orchestrator how the track
 is proved. Spec: `spec.md`. Plan: `plan.md`.
 
-The track changes one product file: `harness/model-guide/update.sh`. It
-changes no other product file.
+The track changes two product files: `harness/model-guide/update.sh` and, by
+one path in the `--job-output` case list (spec FR-4, amendment A1),
+`harness/cron-daily.sh`. It changes no other product file.
 
 Every case runs on a temp repo built by the fixture helpers of the test file.
 No case reads the live tree, the network, a model, the private folder, or a
-live data file. No case runs `harness/cron-daily.sh`.
+live data file. No case runs the live `harness/cron-daily.sh`. The daily-path
+cases of section 8 run a copy of the script in a temp repo with stubs, as the
+existing cases of `tests/meta/standing-routine.test.ts` do.
 
 ## 1. Test files and Red cases
 
@@ -16,6 +19,8 @@ live data file. No case runs `harness/cron-daily.sh`.
 |---|---|---|
 | `harness/model-guide-tests/update-pages.test.ts` | Red, task 1.1 | FR-1 to FR-4 |
 | `harness/model-guide-tests/review-refresh-adversarial.test.ts` | Adversarial, task 2.3 | Section 6 |
+| `harness/tests/meta/standing-routine.test.ts` | Red round 2, task 1.3 | Section 8: FR-4, AC-6 (job path) |
+| `harness/tests/meta/evidence-file.test.ts` | Red round 2, task 1.3 | Section 8: FR-4, AC-6 (exporter rule) |
 
 Add the cases to the existing `describe` block of `update-pages.test.ts`.
 Reuse `updateRepo`, `scoreDoc`, `scoresDirOf`, `SIX_DOCS_FILES`, `git`, and
@@ -57,13 +62,14 @@ acceptance role. The expected result is exit 0 with `new_red` 0.
 | Requirement | Proof |
 |---|---|
 | FR-1 | R1 and R4 of `update-pages.test.ts`; the restored lines in the Review A task |
-| FR-2 | R5, and `git diff 8eec15a -- harness/model-guide/preview.sh harness/cron-daily.sh` empty |
+| FR-2 | R5, and `git diff 8eec15a -- harness/model-guide/preview.sh` empty; the `cron-daily.sh` diff is the one path of section 8 |
 | FR-3 | R2, R3, and the rerun of the R1 fixture (P4 form) |
-| FR-4 | R6, and `git diff 8eec15a -- harness/export-evidence.py` empty |
+| FR-4 | R6, RJ-D1 to RJ-D4 of section 8, and `git diff 8eec15a -- harness/export-evidence.py` empty |
 | AC-1 | R1, R2 |
 | AC-2 | R3, R4 |
 | AC-3 | R5 |
-| AC-4 | The rerun case and the three empty diffs |
+| AC-4 | The rerun case, the empty diffs of `export-evidence.py` and `preview.sh`, and the one-path diff of `cron-daily.sh` |
+| AC-6 | RJ-D1 to RJ-D4 of section 8 |
 | AC-5 | The adversarial leak case of section 6 |
 
 ## 4. The shell script
@@ -106,6 +112,54 @@ in task 2.3 and confirms these cases:
 - with `--no-commit`, the run prints `update: written docs/assets/data/review.json`
   and makes no commit.
 
+## 8. The daily-path cases (Red round 2, amendment A1)
+
+Review A F1 shows that the daily job does not pass `review.json` to the
+exporter. The existing tests of the daily path are:
+
+- `harness/tests/meta/evidence-file.test.ts`: the real exporter in a scratch
+  repo. Cases R-DT-1 to R-DT-4 (job-output flag and the dirty-tree rule).
+  R-DT-2 and R-DT-4 use `docs/assets/data/review.json` as the unlisted dirty
+  path with the six-path flag list. They stay valid and are not edited.
+- `harness/tests/meta/standing-routine.test.ts`: the job copy of
+  `cron-daily.sh` with an ingest stub and an exporter stub. Cases R-DT-5,
+  R-DT-5b, R-DT-6 (describe `FR-26 job-output rows`), ADV-DT-11, and ADV-DT-26
+  (describe `Phase 2e adversarial job rows`).
+
+The two files are in `test:meta:logic`. Red round 2 runs both files at HEAD
+first and records the result. A file that fails at HEAD for a reason that
+is not this track goes in the exclusion list of section 7, with the reason.
+
+### 8.1 New cases
+
+| Case | File | Fixture | Expectation |
+|---|---|---|---|
+| RJ-D1 | `evidence-file.test.ts` | The scratch repo commits the eight paths (the seven of FR-26 and `docs/assets/data/review.json`). The test modifies `review.json` and runs the real exporter with `--job-output` for the eight paths. | Exit 0. The exporter writes the file. The output holds no `dirty tree` text. (The exporter is unchanged, so this case passes at HEAD and guards the rule.) |
+| RJ-D2 | `evidence-file.test.ts` | The same eight-path run with a modified tracked file outside the list. | Exit 2. The output holds `dirty tree: the repository has uncommitted changes`. No file is written. (Passes at HEAD, guard.) |
+| RJ-D3 | `standing-routine.test.ts` | A source reading of the job copy, as R-DT-6 reads `PUBLISH_ALLOW`: the `case` list that precedes `EVIDENCE_ARGS+=(--job-output "$path")` holds the string `"docs/assets/data/review.json"`, and `PUBLISH_ALLOW` holds it. | The list names the path. Fails at HEAD. |
+| RJ-D4 | `standing-routine.test.ts` | A job run of a picked day. The ingest stub also rewrites a committed `docs/assets/data/review.json`. The exporter stub applies the dirty-tree rule of R-DT-5b. | The job exits 0 or 3, never 2. The logged list holds `docs/assets/data/review.json`. Fails at HEAD (exit 2). |
+| RJ-D5 | `standing-routine.test.ts` | The RJ-D4 fixture with a modified tracked file outside the list (the form of R-DT-5b). | Exit 2 with the list passed. (Passes at HEAD, guard.) R-DT-5b already holds this form: RJ-D5 only adds that `review.json` is in the passed list. |
+
+### 8.2 Changed existing cases
+
+The constant `JOB_OUTPUT_PATHS` of `standing-routine.test.ts` holds seven
+paths. R-DT-5, R-DT-5b, R-DT-6, ADV-DT-11, and ADV-DT-26 compare the passed
+list with it and with the number seven. Red round 2 changes the constant to
+the eight paths (the six ingest outputs, `docs/assets/data/review.json`, and
+`docs/assets/data/evidence.json`) and the number and the wording of those
+five cases from seven to eight. These cases then fail at HEAD for the right
+reason: the job passes seven paths. The Green change makes them pass.
+The constant of `evidence-file.test.ts` stays at seven: its cases pass the
+flags themselves and test the exporter rule, not the job list.
+
+### 8.3 Red expectation
+
+At HEAD: RJ-D3 and RJ-D4 fail, and R-DT-5, R-DT-5b, R-DT-6, ADV-DT-11, and
+ADV-DT-26 fail on the list of seven. RJ-D1, RJ-D2, and RJ-D5 pass by design.
+After task 2.4, all pass. The Red log records which case failed and which
+passed. `git diff` of `export-evidence.py` against the base commit stays
+empty.
+
 ## 7. Project gate values
 
 Facts at base commit `8eec15a` (run 2026-12-12 through `heavy-run.sh`):
@@ -127,9 +181,13 @@ not fix them. The final acceptance records them as a nonblocking item for
 
 ```
 PROJECT_LINT = cd harness && bash -n model-guide/update.sh && bash -n model-guide/preview.sh && bash -n cron-daily.sh
-PROJECT_CHECKS = three runs, one test file at a time, each through TMPDIR=/tmp/pg-green heavy-run of 'cd harness && BENCH_META=1 npx vitest run <file> --maxWorkers=1' with <file> = model-guide-tests/update-pages.test.ts, then model-guide-tests/update-exec.test.ts, then model-guide-tests/update-approval.test.ts
+PROJECT_CHECKS = five runs, one test file at a time, each through TMPDIR=/tmp/pg-green heavy-run of 'cd harness && BENCH_META=1 npx vitest run <file> --maxWorkers=1' with <file> = model-guide-tests/update-pages.test.ts, then model-guide-tests/update-exec.test.ts, then model-guide-tests/update-approval.test.ts, then tests/meta/standing-routine.test.ts, then tests/meta/evidence-file.test.ts
 PROJECT_TESTS = TMPDIR=/tmp/pg-green heavy-run of 'cd harness && BENCH_META=1 npx vitest run model-guide-tests/update-pages.test.ts --maxWorkers=1'
 ```
+
+Amendment A1 (2026-12-12) added the two `tests/meta` files to
+`PROJECT_CHECKS`. The baseline of both files at the base commit is not
+recorded here. Red round 2 records it (section 8).
 
 The orchestrator passes them to the final-acceptance role gate.
 
