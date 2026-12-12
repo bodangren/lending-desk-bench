@@ -8,7 +8,7 @@
   "role_base_sha": "e1fbd95aab169bd005fab4d5a9846f091505b857",
   "audited_head_sha": "e1fbd95aab169bd005fab4d5a9846f091505b857",
   "status": "pass",
-  "summary": "The rebind of aa6259d holds: update.sh is byte-identical and 13 cases pass. The 35 new daily-path cases all pass at e1fbd95. No unrelated path, private value or HTML page got through.",
+  "summary": "The rebind of aa6259d holds: update.sh is byte-identical and 13 cases pass. The 35 new daily-path cases all pass at e1fbd95, in two successive runs after a stability fix. No unrelated path, private value or HTML page got through.",
   "blocking_findings": [],
   "nonblocking_findings": [
     "N1: export-evidence.py follows a symlinked docs/assets/data/review.json. check_clean_tree sees a type change on a listed path and passes, and the read follows the link (E7b: exit 0, file written). A private marker in the outside target did not reach evidence.json. update.sh refuses a symlinked review.json, so the daily update never writes one. The spec has no rule for it.",
@@ -34,6 +34,9 @@
     "Probe against cron-daily.sh from 8eec15a: 5 failed (J0, J1, J2, JR1, JR2), 30 passed. Mutation M1 (R/C second path untested): E5a, E5b fail. M2 (case fold, slash and space strip): E8a, E8b, E8c, E8f fail. M3 (unlisted paths ignored once review.json is listed): E2, E2b, E4a, E5a, E5b, E6b, E6c, E7a, E9b, JR1 fail. The probes ran renamed copies of the file against /tmp copies; no production file changed.",
     "In the M3 probe run, JR2 and JR3 stopped on a transient disk quota error (errno -122 in the fixture write); the rerun of JR2 and JR3 exited 0 with 2 passed, as expected for M3. The main run of the file had no such error.",
     "A4: every refusal case asserts a Git status precondition, an exit code, a reason text and no output file, and has a control that passes on the same state with the corrected list. A5: this role did not rerun the 169/169 and 114/114 files that plan.md task 2.4 cites. A7: no case filters output text; E7b searches the whole output text for the private marker.",
+    "Stability fix: the orchestrator gate at 37f2fd0 failed 3 of 35 (JR2 ETIMEDOUT at the 100 s job timeout; JR1 and JR3 EDQUOT while copying the 62-file fixture runs tree). The test file now points the exporter at the fixture runs directory through BENCH_EVIDENCE_RUNS (the exporter only reads it, export-evidence.py:2488-2496), removes every scratch repo and job copy in afterEach (also after a failure), and uses a 240 s job timeout and a 300 s case timeout.",
+    "Two heavy-run runs of tests/meta/review-daily-adversarial.test.ts after the fix: exit 0, 35 of 35 passed, 33.13 s and 33.33 s, 0 review-daily-job-* or review-daily-adv-* directories left after each run, no exit code 75.",
+    "Cleanup on failure: a renamed probe copy against cron-daily.sh from 8eec15a failed the same five cases as before (J0, J1, J2, JR1, JR2), so the lighter cases still discriminate, and left 0 directories. find /tmp -maxdepth 3 for review-daily-job-* and review-daily-adv-* found no stale directory; nothing was deleted.",
     "build-graph was not run: this round adds one test file and the audited product diff is one path in cron-daily.sh; the call sites were read directly in cron-daily.sh and export-evidence.py."
   ],
   "commands": [
@@ -43,7 +46,9 @@
     "git diff --numstat aa6259d e1fbd95 -- harness/cron-daily.sh -> 1 1 harness/cron-daily.sh",
     "TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && TMPDIR=/tmp/pg-green RESULT_FILE=/tmp/pg-green/review-refresh-10618.json BENCH_META=1 npm_config_offline=true npx vitest run model-guide-tests/review-refresh-adversarial.test.ts --maxWorkers=1' -> exit 0; 1 file passed, 13 tests passed",
     "TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && TMPDIR=/tmp/pg-green RESULT_FILE=/tmp/pg-green/review-daily-10618.json BENCH_META=1 npx vitest run tests/meta/review-daily-adversarial.test.ts --maxWorkers=1' -> exit 0; 1 file passed, 35 tests passed",
-    "heavy-run of renamed probe copies against git show 8eec15a:harness/cron-daily.sh and three mutated exporter copies in /tmp/pg-green/probe -> exit 1 each; 5, 2, 4 and 10 cases failed as listed in the log"
+    "heavy-run of renamed probe copies against git show 8eec15a:harness/cron-daily.sh and three mutated exporter copies in /tmp/pg-green/probe -> exit 1 each; 5, 2, 4 and 10 cases failed as listed in the log",
+    "after the stability fix, twice: TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && TMPDIR=/tmp/pg-green RESULT_FILE=/tmp/pg-green/review-daily-10618-run<N>.json BENCH_META=1 npx vitest run tests/meta/review-daily-adversarial.test.ts --maxWorkers=1' -> exit 0; 35 passed (run 1 33.13 s, run 2 33.33 s)",
+    "probe copy against the base cron after the fix -> exit 1; 5 failed | 30 passed; 0 leftover directories"
   ],
   "changed_files": [
     "harness/tests/meta/review-daily-adversarial.test.ts",
@@ -66,7 +71,7 @@
     {
       "axis": "test_meaning",
       "score": 4,
-      "evidence": "Probes show the base cron fails J0, J1, J2, JR1, JR2 and three exporter mutants fail E5, E8 and E2 cases; E7b accepts exit 0 or 2 and J0 reads source text."
+      "evidence": "Probes show the base cron fails J0, J1, J2, JR1, JR2 (again after the stability fix) and three exporter mutants fail E5, E8 and E2 cases; E7b accepts exit 0 or 2 and J0 reads source text."
     },
     {
       "axis": "scope_discipline",

@@ -36,7 +36,7 @@ import {
 } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
-import { afterAll, describe, expect, it } from "vitest";
+import { afterAll, afterEach, describe, expect, it, vi } from "vitest";
 
 const ROOT = resolve(import.meta.dirname, "../../..");
 const HARNESS = resolve(ROOT, "harness");
@@ -66,10 +66,24 @@ const BASE_SEVEN = [
 ];
 const EIGHT = [...BASE_SEVEN.slice(0, 5), REVIEW, ...BASE_SEVEN.slice(5)];
 
+// The exporter reads run records (dates and efforts) from this directory and
+// never writes into it. Every scratch repository and job copy points at the
+// fixture directory through BENCH_EVIDENCE_RUNS, so no case copies the tree.
+const RUNS_FIXTURE = join(FIX, "runs");
+
+// A job run starts Git, Python, and tsx. A loaded machine needs more time than
+// the 180 s default, so a case never fails for load alone.
+vi.setConfig({ testTimeout: 300_000, hookTimeout: 300_000 });
+const JOB_TIMEOUT_MS = 240_000;
+
+// Every scratch repository and job copy is removed after its case, also after
+// a failed case, so a run leaves nothing in the temp folder.
 const ROOTS: string[] = [];
-afterAll(() => {
-  for (const root of ROOTS) rmSync(root, { recursive: true, force: true });
-});
+function removeRoots(): void {
+  for (const root of ROOTS.splice(0)) rmSync(root, { recursive: true, force: true });
+}
+afterEach(removeRoots);
+afterAll(removeRoots);
 
 function script(path: string, body: string): void {
   mkdirSync(dirname(path), { recursive: true });
@@ -129,7 +143,6 @@ function makeScratch(): Scratch {
   cpSync(EXPORTER, join(repo, "harness/export-evidence.py"));
   cpSync(join(HARNESS, "model-guide/real-work.ts"), join(repo, "harness/model-guide/real-work.ts"));
   cpSync(join(HARNESS, "revisions.ts"), join(repo, "harness/revisions.ts"));
-  cpSync(join(FIX, "runs"), join(repo, "runs"), { recursive: true });
   symlinkSync(resolve(HARNESS, "node_modules"), join(repo, "harness/node_modules"), "dir");
   const inputs: Record<string, string> = {
     [`${DATA}/benchmark.json`]: "benchmark.json",
@@ -168,9 +181,9 @@ function runExporter(s: Scratch, flags: string[], name?: string): Run {
     "--bench-commit", sgTrim(s, ["rev-parse", "HEAD"]), "--catalog", join(FIX, "catalog.json"), ...flags,
   ], {
     cwd: s.repo,
-    env: { PATH: process.env.PATH ?? "/usr/bin:/bin", LANG: "C.UTF-8", HOME: s.home },
+    env: { PATH: process.env.PATH ?? "/usr/bin:/bin", LANG: "C.UTF-8", HOME: s.home, BENCH_EVIDENCE_RUNS: RUNS_FIXTURE },
     encoding: "utf8",
-    timeout: 120_000,
+    timeout: JOB_TIMEOUT_MS,
   });
   return { status: r.status, text: `${r.stdout ?? ""}${r.stderr ?? ""}`, out };
 }
@@ -575,7 +588,7 @@ function runJob(j: Job): JobResult {
     SR_BATCH_LOG: j.batchLog, SR_PICK_EXIT: "0", BENCH_MEMINFO: j.meminfo,
   };
   const r = spawnSync("bash", [join(j.repo, "harness/cron-daily.sh")], {
-    cwd: j.repo, env, encoding: "utf8", timeout: 100_000, maxBuffer: 8 * 1024 * 1024,
+    cwd: j.repo, env, encoding: "utf8", timeout: JOB_TIMEOUT_MS, maxBuffer: 8 * 1024 * 1024,
   });
   if (r.error) throw new Error(`cron-daily.sh: ${r.error.message}`);
   return { status: r.status, stdout: r.stdout ?? "", stderr: r.stderr ?? "", text: `${r.stdout ?? ""}\n${r.stderr ?? ""}` };
@@ -727,14 +740,20 @@ describe("J: the --job-output case list of the job copy", () => {
 
 const UNRELATED_TXT = `${DATA}/unrelated.txt`;
 
-/** The real exporter, logged: the job runs this file, which logs argv and runs the real file. */
+/**
+ * The real exporter, logged: the job runs this file, which logs argv and runs
+ * the real file. The wrapper sets the run records directory to the fixture, so
+ * the job copy holds no runs tree.
+ */
 function wrapperExporter(log: string): string {
   return `#!/usr/bin/env python3
 import json, os, subprocess, sys
 with open(${JSON.stringify(log)}, "a", encoding="utf-8") as handle:
     handle.write(json.dumps(sys.argv[1:]) + "\\n")
 real = os.path.join(os.path.dirname(os.path.abspath(__file__)), "export-evidence-real.py")
-sys.exit(subprocess.run([sys.executable, real] + sys.argv[1:]).returncode)
+env = dict(os.environ)
+env["BENCH_EVIDENCE_RUNS"] = ${JSON.stringify(RUNS_FIXTURE)}
+sys.exit(subprocess.run([sys.executable, real] + sys.argv[1:], env=env).returncode)
 `;
 }
 
@@ -780,7 +799,6 @@ function runRealDay(
   copyFileSync(EXPORTER, join(j.repo, "harness/export-evidence-real.py"));
   copyFileSync(join(HARNESS, "model-guide/real-work.ts"), join(j.repo, "harness/model-guide/real-work.ts"));
   copyFileSync(join(HARNESS, "revisions.ts"), join(j.repo, "harness/revisions.ts"));
-  cpSync(join(FIX, "runs"), join(j.repo, "runs"), { recursive: true });
   const inputs: Record<string, string> = {
     [`${DATA}/benchmark.json`]: "benchmark.json",
     [`${DATA}/tracks.json`]: "tracks.json",
@@ -804,8 +822,8 @@ function runRealDay(
   jg(j, ["add", "-A"]);
   jg(j, ["commit", "-qm", "seed real evidence inputs"]);
   const first = spawnSync("python3", ["harness/export-evidence-real.py", "--out", `${DATA}/evidence.json`], {
-    cwd: j.repo, encoding: "utf8",
-    env: { PATH: `${dirname(process.execPath)}:/usr/bin:/bin`, HOME: j.home, LANG: "C.UTF-8" },
+    cwd: j.repo, encoding: "utf8", timeout: JOB_TIMEOUT_MS,
+    env: { PATH: `${dirname(process.execPath)}:/usr/bin:/bin`, HOME: j.home, LANG: "C.UTF-8", BENCH_EVIDENCE_RUNS: RUNS_FIXTURE },
   });
   if (first.status !== 0) throw new Error(`JR seed: the first real export must exit 0; ${first.stdout}${first.stderr}`);
   commitAll(j, "seed evidence revision 1");

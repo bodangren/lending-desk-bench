@@ -62,18 +62,31 @@ A4 vacuous pass: every refusal case asserts a Git status precondition, an exit c
 A5 false claim: plan.md task 2.4 cites 169/169 and 114/114; this role did not rerun those two files.
 A7 over-broad filter: no case filters output text; E7b searches the whole output text for the private marker.
 
-Commit: this log accompanies the commit 'test(review_json_refresh): adversarial rebind and daily-path cases'.
+Commit of part 2: 37f2fd0 'test(review_json_refresh): adversarial rebind and daily-path cases'.
 The role ran no gate. The two logic gates stay with the final acceptance.
+
+== Part 3: stability fix (second dispatch, commit 'test(review_json_refresh): make the daily-path adversarial cases light and stable') ==
+Cause. The orchestrator's role gate (PROJECT_TESTS = the new file) failed twice at 37f2fd0: JR2 'spawnSync bash ETIMEDOUT' (the 100 s job timeout under load); JR1 and JR3 'EDQUOT, Disk quota exceeded' while cpSync copied the fixture runs tree (62 files, 632K, per case) into the job copy. 3 failed | 32 passed. The earlier run of this file (33.80 s, 35 passed) was before that load.
+Facts checked before the change: the exporter only reads the run records (export-evidence.py:61-170, run_record_date and run_record_effort); it takes the directory from --runs-dir or BENCH_EVIDENCE_RUNS (export-evidence.py:2488-2496) and never writes into it (its only writes are the output file at 2688 and a temp work folder at 2393-2402). The job reads runs through BENCH_RUNS_ROOT, a different folder outside the repo.
+Changes, in harness/tests/meta/review-daily-adversarial.test.ts only (no production file, no existing test):
+  1 No case copies the fixture runs tree. Every scratch repo (E section) and every job copy (JR section) points the exporter at tests/meta/fixtures/evidence/runs through BENCH_EVIDENCE_RUNS (RUNS_FIXTURE). In the JR section the argv wrapper sets the variable for the real exporter, and the seed export sets it too. Each scratch repo and job copy lost 62 files.
+  2 afterEach removes every scratch repo and job copy of the case, also after a failed case; afterAll removes the rest.
+  3 The job timeout and the exporter timeout rise from 100 s and 120 s to 240 s (JOB_TIMEOUT_MS, also on the seed export); vi.setConfig sets testTimeout and hookTimeout to 300 s for the file. The cases stay separate: each case needs its own cron text or ingest state, so a shared job copy would couple them.
+Stale directories: find /tmp -maxdepth 3 for review-daily-job-* and review-daily-adv-* returned nothing; no directory was deleted. Nothing else in /tmp was touched.
+Run 1: TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && TMPDIR=/tmp/pg-green RESULT_FILE=/tmp/pg-green/review-daily-10618-run1.json BENCH_META=1 npx vitest run tests/meta/review-daily-adversarial.test.ts --maxWorkers=1' -> exit 0; Test Files 1 passed (1); Tests 35 passed (35); Duration 33.13s. Directories review-daily-job-* and review-daily-adv-* after the run: 0.
+Run 2 (same command, RESULT_FILE review-daily-10618-run2.json) -> exit 0; Test Files 1 passed (1); Tests 35 passed (35); Duration 33.33s. Directories after the run: 0. No exit code 75 occurred.
+Cleanup on failure: a renamed probe copy of the file against cron-daily.sh from 8eec15a (the base) -> exit 1; 5 failed | 30 passed (J0, J1, J2, JR1, JR2: the same five as before the fix, so the lighter cases still discriminate); directories after the failing run: 0. The probe copy and its /tmp files were deleted.
+I cannot reproduce the EDQUOT here: the quota error is an environment limit, not a case defect. The fix removes the largest write of each case (62 files) and the leftover directories.
 
 MEASURE_AGENT_RESULT
 role: measure-adversarial-testing
 status: complete
 track: review_json_refresh_20261212
 phase: Phase 2: Green
-commits: This log accompanies the adversarial test commit.
-tests_run: heavy-run on model-guide-tests/review-refresh-adversarial.test.ts at e1fbd95 (exit 0, 13 passed); heavy-run on tests/meta/review-daily-adversarial.test.ts at e1fbd95 (exit 0, 35 passed). Probe copies: base cron 5 failed, M1 2 failed, M2 4 failed, M3 10 failed.
+commits: 37f2fd00163912ccbad2249b766ec30dab532813 (test file and first artifacts); this log accompanies the stability-fix commit.
+tests_run: heavy-run on model-guide-tests/review-refresh-adversarial.test.ts at e1fbd95 (exit 0, 13 passed); heavy-run on tests/meta/review-daily-adversarial.test.ts at e1fbd95 after the stability fix, twice (exit 0, 35 passed each run). Probe copies: base cron 5 failed, M1 2 failed, M2 4 failed, M3 10 failed.
 files_changed: harness/tests/meta/review-daily-adversarial.test.ts; measure/runs/review_json_refresh_20261212/adversarial-e1fbd95.json; measure/runs/review_json_refresh_20261212/adversarial-e1fbd95.log
 plan_updates: none. plan.md holds the orchestrator [~] 3.1 marker and was not staged.
-known_failures: none. Three nonblocking observations N1 to N3.
-handoff: Run the role gate on phase base 98d80c5 and audited HEAD e1fbd95. The role ran no gate. Review A can proceed.
+known_failures: none. Three nonblocking observations N1 to N3. The EDQUOT of the orchestrator gate is an environment limit; the fix makes the file light.
+handoff: Rerun the adversarial role gate on phase base 98d80c5 and audited HEAD e1fbd95 with the fixed file. The role ran no gate.
 END_MEASURE_AGENT_RESULT
