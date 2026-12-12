@@ -97,8 +97,8 @@ phase: Phase 1: Red
 baseline_sha: 1233b735c8b19e2461dc38d48c8f6791df87f170
 phase_base_sha: 1233b735c8b19e2461dc38d48c8f6791df87f170
 role_base_sha: 1233b735c8b19e2461dc38d48c8f6791df87f170
-resulting_head: (pending Red commit)
-commits: (pending Red commit)
+resulting_head: 23622f0982aee4261ace374173e22703716e53c9
+commits: 23622f0982aee4261ace374173e22703716e53c9
 tests_run: TMPDIR=/home/daniebo/pg heavy-run.sh -c "cd harness && BENCH_META=1 npx vitest run tests/meta/evidence-file.test.ts --maxWorkers=1" -> base exit 0 (169 passed); Red exit 1 (3 failed | 175 passed; 182 checks PASS=179 FAIL=3)
 files_changed: harness/tests/meta/evidence-file.test.ts, measure/runs/clean_tree_measure_20261213/red-1233b73.log, measure/runs/clean_tree_measure_20261213/base-evidence-file-1233b73.log, measure/runs/clean_tree_measure_20261213/red-evidence-file-1233b73.log
 plan_updates: task 1.1 marked [~] before test edits

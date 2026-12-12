@@ -57,12 +57,20 @@ The expected result is exit 0 with `new_red` 0.
 
 ## Phase 1: Red
 
-- [~] 1.1 Write the failing cases CT-1 to CT-9 of `test-strategy.md` in
+- [x] 1.1 Write the failing cases CT-1 to CT-9 of `test-strategy.md` in — `23622f0982aee4261ace374173e22703716e53c9`
   `harness/tests/meta/evidence-file.test.ts`. Remove `measure/notes.json` from
   the unlisted list of case ADV-DT-4 (section 4 of the strategy). Change no
   other existing case. Owner role: mid-red.
+  Evidence: base at `1233b73` (`evidence-file.test.ts` through heavy-run):
+  exit 0, 169 passed (173 checks, PASS=173, FAIL=0). Red run at `23622f0`
+  (exporter unchanged): exit 1, 3 failed | 175 passed (178); 182 checks
+  (PASS=179, FAIL=3). Failing: CT-1, CT-2 (staged-new state; `??` already
+  exits 0 at HEAD), and CT-6, each with exit 2 and the dirty-tree reason in
+  both branches. Guards CT-3, CT-4, CT-5, CT-7, CT-8, CT-9 and ADV-DT-4 pass.
+  `harness/export-evidence.py` is unchanged. Logs:
+  `measure/runs/clean_tree_measure_20261213/{red-1233b73,base-evidence-file-1233b73,red-evidence-file-1233b73}.log`.
 
-- [ ] 1.2 Red role gate. Run the gate for `mid-red`. CT-1, CT-2, and CT-6 must
+- [~] 1.2 Red role gate. Run the gate for `mid-red`. CT-1, CT-2, and CT-6 must
   fail at HEAD for the right reason. The guard cases must pass. Owner role:
   mid-red.
 
