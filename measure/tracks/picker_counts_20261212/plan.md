@@ -93,9 +93,15 @@ archived track `real_work_rows_20261211` and the daily job use this command.
   `harness/tests/meta/evidence-file.test.ts`, 1 failed | 166 passed. Log:
   `measure/runs/picker_counts_20261212/red-6895f29.log`.
 
-- [~] 1.3 Red role gate. Run the gate for `mid-red`. The new cases must fail
+- [x] 1.3 Red role gate. Run the gate for `mid-red`. The new cases must fail
   at HEAD for the right reason. Record each failing case in the Red log.
   Owner role: mid-red.
+
+  Evidence: `measure_interphase_checks.py role-gate --role measure-mid-red`
+  printed `PASS: mid-red gate passed`, exit 0, at HEAD `d712dad` (baseline
+  `6895f295`). The gate ran the joined Red command and saw exit 1. Both
+  failing cases are recorded in
+  `measure/runs/picker_counts_20261212/red-6895f29.log`.
 
 ## Phase 2: Green
 
