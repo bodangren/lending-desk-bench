@@ -175,7 +175,7 @@ archived track `real_work_rows_20261211` and the daily job use this command.
 
 Phase 3 holds no delivery: Review A, the two phase acceptances and the
 Phase 3 acceptance (task 3.6). The final acceptance and the closeout are
-Phase 4 tasks, moved by the orchestrator ruling of 2026-12-12 (final
+closeout-section tasks (4.1, 4.2), moved by the orchestrator ruling of 2026-12-12 (final
 acceptance answer 2), as in go_catalog Phase 6 and site_prose Phase 3e.
 
 Orchestrator ruling 2026-12-12: record-commit coverage: after the Phase 1,
@@ -237,15 +237,19 @@ artifacts are committed; the final acceptance reads them.
   checks); PROJECT_TESTS exit 0 (2 files, 18 tests). Review A and adversarial
   bound to `24092ac`; only four run artifacts follow it (`3d8b1cc`).
 
-## Phase 4: Final acceptance and closeout
+## Closeout: Final acceptance and archive
 
-Phase 4 holds no delivery; its gates are the final acceptance and the
-closeout, as go_catalog Phase 6 and site_prose Phase 3e.
+This section holds no delivery and is not a phase: it holds the final
+acceptance and the closeout, which gate the track as in go_catalog Phase 6 and
+site_prose Phase 3e. The final acceptance reads the passing phase-acceptance
+results of Phase 1, Phase 2 and Phase 3.
 
 - [ ] 4.1 Final acceptance (was 3.4). It reads the passing phase-acceptance
   results of Phase 1, Phase 2 and Phase 3. The orchestrator marks this task
   `[x]` before the final-acceptance gate runs and task 4.2 stays open. Owner
   role: final-acceptance.
 
-- [ ] 4.2 Closeout (was 3.5). Archive the track and update the registry.
-  Owner role: closeout.
+- [b] 4.2 Closeout (was 3.5). Archive the track and update the registry.
+  Owner role: closeout. (deferred:closeout) The closeout role runs after the
+  final-acceptance role gate passes; the final-acceptance gate counts no other
+  open task.

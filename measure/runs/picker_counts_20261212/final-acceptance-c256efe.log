@@ -1,0 +1,29 @@
+Run ID: 10458
+Route: openai/gpt-6.2-sol#high
+HEAD: c256efec4c50db1036a2e86649f14fde4ed926d7 on main.
+FA-2 withdrawn: Phase 3 has a passing result at 3d8b1cc.
+FA-3 withdrawn: The 24092ac and 3d8b1cc diffs to HEAD list only the plan and run artifacts. All ancestry checks pass.
+PROJECT_LINT exit 0. PROJECT_CHECKS exit 0: 1 file, 167 tests and 171 checks. PROJECT_TESTS exit 0: 2 files and 18 tests.
+Both stored logic gates at eb30f76 exit 0 with 72 files and 1631 tests each. The harness and docs diff is empty.
+The public count is 359 known of 382. Evidence revision 17 has 48 outcome rows and 3951 decisions.
+FA-4 blocks: The new Phase 4 has no passing phase-acceptance result.
+FA-5 blocks closeout readiness: Tasks 4.1 and 4.2 remain open and have no deferral.
+The orchestrator rules that these are lifecycle exceptions and cites the go_catalog and bench_evidence precedents. I verified both precedents.
+The current role text still requires a passing result for every plan phase and zero open non-deferred tasks. No product defect remains open.
+The shared acceptance model family is a recorded deviation.
+The audit-result checker validated the JSON and exited 0. This does not pass the track.
+
+MEASURE_AGENT_RESULT
+run_id: 10458
+role: final-acceptance
+status: blocked
+track: picker_counts_20261212
+phase: track review
+commits: none
+tests_run: PROJECT_LINT exit 0; PROJECT_CHECKS exit 0 (167 tests, 171 checks); PROJECT_TESTS exit 0 (18 tests); both stored full gates exit 0 (72 files and 1631 tests each)
+files: measure/runs/picker_counts_20261212/final-acceptance-c256efe.json and final-acceptance-c256efe.log
+plan_updates: none
+known_failures: FA-4 missing Phase 4 result; FA-5 open non-deferred Phase 4 tasks
+handoff: Do not archive. Which remediation should proceed? A) Revise the plan to satisfy both current requirements. B) Revise the governing role to state how it handles lifecycle-only phases and their pending tasks.
+END_MEASURE_AGENT_RESULT
+RESULT: FAIL
