@@ -135,3 +135,13 @@ The adversarial round adds no product file edit. It confirms these cases:
 - `Inferred:` and `INFERRED:` are not filtered;
 - a note that holds `inferred:` after other text is not filtered;
 - the `notes` column does not reach the evidence file.
+
+## 7. Project gate values
+
+```
+PROJECT_LINT = bash -n harness/cron-daily.sh && python3 -I -m py_compile harness/model-guide/ingest.py harness/export-evidence.py (run from the repo root; py_compile writes __pycache__ only if allowed: use PYTHONDONTWRITEBYTECODE=1 python3 -I -c "import ast,sys;[ast.parse(open(p).read(),p) for p in sys.argv[1:]]" harness/model-guide/ingest.py harness/export-evidence.py instead)
+PROJECT_CHECKS = TMPDIR=/tmp/pg-green heavy-run of 'cd harness && BENCH_META=1 npx vitest run tests/meta/evidence-file.test.ts --maxWorkers=1'
+PROJECT_TESTS = TMPDIR=/tmp/pg-green heavy-run of 'cd harness && BENCH_META=1 npx vitest run schedule-tests/ingest-known.test.ts tests/meta/picker-counts-adversarial.test.ts --maxWorkers=1'
+```
+
+The orchestrator passes them to the final-acceptance role gate.

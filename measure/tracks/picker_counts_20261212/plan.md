@@ -153,7 +153,29 @@ archived track `real_work_rows_20261211` and the daily job use this command.
   `measure/runs/picker_counts_20261212/gate-logic-11633db.log` and
   `measure/runs/picker_counts_20261212/gate-change-11633db.log`.
 
+- [x] 2.5 `9a6e06e` Adversarial round. Run the cases of test-strategy.md
+  section 6. Owner role: adversarial-testing.
+
+  Moved from Phase 3 task 3.2 by the orchestrator ruling of 2026-12-12 after
+  final acceptance FA-2: a delivery task in the review phase needs a Phase 3
+  acceptance result; the Phase 2 acceptance ran this file.
+
+  Evidence: result files
+  `measure/runs/picker_counts_20261212/adversarial-a00fdc9.json` and
+  `adversarial-a00fdc9.log`, committed in `9a6e06e` with the test file. Route
+  `volcengine-agent-plan/glm-5.4#high`, run_id 10412; the same family as
+  Review A. The brief records the overlap, and no other route fitted. Status
+  pass at `a00fdc9`. 14 cases in
+  `harness/tests/meta/picker-counts-adversarial.test.ts` (tests commit
+  `9a6e06e`), all pass. No blocking finding; nonblocking ADV-P2-1, ADV-P2-2
+  and ADV-P2-3, copied to `measure/tech-debt.md`. The orchestrator ran the
+  role gate: PASS, exit 0.
+
 ## Phase 3: Review and acceptance
+
+Phase 3 holds no delivery: Review A, the acceptances, the final acceptance
+and the closeout; the Phase 3 gates are the final acceptance and the
+closeout, as in go_catalog Phase 6.
 
 - [x] 3.1 `7ba5113` Review A. Check FR-1 to FR-4, the case-sensitive filter, the
   notes column, and the rebuilt counts. Owner role: review-a.
@@ -169,20 +191,6 @@ archived track `real_work_rows_20261211` and the daily job use this command.
   `evidence.json` hold the same 48 outcome rows, so the filter removed no
   published row (the database content, the picker's close-runs notes,
   explains the 48).
-
-- [x] 3.2 `9a6e06e` Adversarial round. Run the cases of test-strategy.md
-  section 6. Owner role: adversarial-testing.
-
-  Evidence: result files
-  `measure/runs/picker_counts_20261212/adversarial-a00fdc9.json` and
-  `adversarial-a00fdc9.log`, committed in `9a6e06e` with the test file. Route
-  `volcengine-agent-plan/glm-5.4#high`, run_id 10412; the same family as
-  Review A. The brief records the overlap, and no other route fitted. Status
-  pass at `a00fdc9`. 14 cases in
-  `harness/tests/meta/picker-counts-adversarial.test.ts` (tests commit
-  `9a6e06e`), all pass. No blocking finding; nonblocking ADV-P2-1, ADV-P2-2
-  and ADV-P2-3, copied to `measure/tech-debt.md`. The orchestrator ran the
-  role gate: PASS, exit 0.
 
 - [x] 3.3 `acf2dfb` Phase acceptance. Run one acceptance for Phase 1 and one
   acceptance for Phase 2. Owner role: phase-acceptance.

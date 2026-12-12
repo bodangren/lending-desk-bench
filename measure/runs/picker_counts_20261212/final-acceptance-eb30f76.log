@@ -1,0 +1,27 @@
+Run ID: 10439
+Route: openai/gpt-6.2-sol#high
+Audited HEAD: eb30f76a76a7ef189349ef98d056cc5ae5954fc9
+Track base: f6ef2395a53ca801f18ba53d38601fc1d56199d9
+Role base: eb30f76a76a7ef189349ef98d056cc5ae5954fc9
+
+Both documented logic gates pass: 72 files and 1,631 tests each, exit 0. No test title failed.
+Phase 1 and Phase 2 each have one passing result. The later paths are plan and run evidence only.
+Phase 3 has no passing phase result. PROJECT_LINT, PROJECT_CHECKS, and PROJECT_TESTS are unset.
+The product counts match the evidence: 26 of 26 ingest groups, 9 of 9 coder groups, and 48 decided rows.
+Facts changed: the public bench known count rose from 102 of 372 to 359 of 382.
+The overlap with the phase-acceptance family is a nonblocking deviation.
+
+MEASURE_AGENT_RESULT
+run_id: 10439
+role: final-acceptance
+status: fail
+track: picker_counts_20261212
+phase: track review
+commits: none
+tests_run: npm run test:meta:logic and BENCH_TRACK=change npm run test:meta:logic through heavy-run; both exit 0, 72 files and 1,631 tests each.
+files: final-acceptance-eb30f76.json, final-acceptance-eb30f76.log, final-accept-gate-logic-eb30f76.log, final-accept-gate-change-eb30f76.log under measure/runs/picker_counts_20261212/.
+plan_updates: none
+known_failures: No Phase 3 acceptance result; PROJECT_LINT, PROJECT_CHECKS, and PROJECT_TESTS unset.
+handoff: Orchestrator: keep closeout on hold, supply the configured gate commands, and obtain Phase 3 acceptance.
+END_MEASURE_AGENT_RESULT
+RESULT: FAIL

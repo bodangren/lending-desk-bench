@@ -48,6 +48,13 @@
   text `true` reads as not known. The field is always a bool from
   `outcomes_tasks.py` line 494, so the rule is safe with the task list of
   today.
+- RA-P2-7 [Minor] review-a: The query now names the `notes` column, so a
+  runs table without that column stops the export. An in-memory table
+  without the column gives `OperationalError no such column: notes` on the
+  query of AC-1. Before this track the same table exported. The adversarial
+  round records the same result (ADV-P2-1) and pins the refusal with case
+  ADV-PC-6. The live database holds the column. Keep this note with
+  ADV-P2-1.
 - Adversarial route: `volcengine-agent-plan/glm-5.4#high`, run_id 10412; the
   same family as Review A. The brief records the overlap, and no other route
   fitted. Result file:
