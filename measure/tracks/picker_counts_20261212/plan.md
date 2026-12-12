@@ -155,7 +155,7 @@ archived track `real_work_rows_20261211` and the daily job use this command.
 
 ## Phase 3: Review and acceptance
 
-- [x] 3.1 Review A. Check FR-1 to FR-4, the case-sensitive filter, the
+- [x] 3.1 `7ba5113` Review A. Check FR-1 to FR-4, the case-sensitive filter, the
   notes column, and the rebuilt counts. Owner role: review-a.
 
   Evidence: result files
