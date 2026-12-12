@@ -791,6 +791,14 @@ F2: the adversarial task moves to Phase 3d as 3d.3, and its evidence names
 `ee5172d` as the commit of the result pair. F3: this commit updates the
 registry row. F4: task 3e.1 runs a passing Phase 3c acceptance.
 
+Audit round 3: the restoration changes `docs/results.html`, so Review A,
+Review B, Review C, the adversarial role and the UX browser role run again at
+the commit that holds this text. A runs-only commit after that commit holds
+their artifacts, named by its short head. The round-2 results at `f99d56d`
+stay as history. Task 3e.1 then accepts the Phase 3c tasks at the
+artifact-only commit, so every intervening commit is test-only or under
+`measure/runs/`.
+
 **Orchestrator ruling 2026-12-12 (coverage of record commits)**: record-only
 commits whose paths all lie under measure/ (plan.md, tech-debt.md, metadata,
 runs/**) and the adversarial test file commit 21ee7f0 do not change the audited
@@ -1023,7 +1031,7 @@ runs the final acceptance, and task 3e.3 closes and archives the track. The
 plan needs no Phase 3e acceptance result: the final acceptance and the closeout
 gate this phase, as the `go_catalog` Phase 6 was gated.
 
-- [ ] 3e.1 Phase acceptance for Phase 3c. Check the closed Phase 3c against
+- [~] 3e.1 Phase acceptance for Phase 3c. Check the closed Phase 3c against
   the spec and the plan. Run the gate values of the test strategy one file at
   a time: the three owned test files, `PROJECT_LINT` and `PROJECT_CHECKS`. Run
   the adversarial test file as well. The role writes
