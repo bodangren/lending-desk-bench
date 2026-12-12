@@ -1,5 +1,5 @@
 MEASURE_AGENT_RESULT
-status: in_progress
+status: pass
 run_id: 10764
 route: openai/gpt-6-luna#high
 Green model family: openai
@@ -36,5 +36,7 @@ Logic gate 2:
 `TMPDIR=/home/daniebo/pg /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && BENCH_TRACK=change npm run test:meta:logic"`
 Exit 0: Test Files 73 passed (73); Tests 1680 passed (1680).
 
-A preliminary role-gate call exited 1 before running tests because the plan still had two incomplete phase tasks. The tasks will be marked complete with commit evidence before rerunning the role gate.
+Role-gate attempts: the first call exited 1 because two phase tasks remained incomplete. The second call exited 1 because the completed task marker lines did not contain their commit SHAs. After correcting the marker lines in plan commit `e5400e6af817c9049ae8f09a5835c235e5b44660`, the role gate exited 0 with `PASS: jr-green gate passed`.
+
+Implementation commit: `b368456d3fea0943e61b76a891d713e1b304b72c`. Plan evidence commits: `4a153f59dd2af5b0eab6eab225636ec801ee701e` and `e5400e6af817c9049ae8f09a5835c235e5b44660`. The immutable phase base is `1233b735c8b19e2461dc38d48c8f6791df87f170`. New implementation files: none.
 END_MEASURE_AGENT_RESULT
