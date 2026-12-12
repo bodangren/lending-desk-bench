@@ -863,7 +863,7 @@ acceptance at 0f9c23d applied the same rule.
   at 390 px. N5: Models has no active highlight at `/models/` or at a model
   detail path. Deviation: UX ran on the `openai` family, which Review A and the
   adversarial role share; no other route fitted the pick.
-- [x] 3c.6 Phase acceptance for Phase 3b. Check the closed Phase 3b against the
+- [x] 3c.6 `8cbae04` Phase acceptance for Phase 3b. Check the closed Phase 3b against the
   spec and the plan. Run the gate values of the test strategy one file at a
   time: the three owned test files, `PROJECT_LINT` and `PROJECT_CHECKS`. Run no
   broad site suite and no aggregate logic suite. The role writes
@@ -882,7 +882,7 @@ acceptance at 0f9c23d applied the same rule.
   results bind to its parent `ebec7d4`, and the later cross-track commits
   change the published index date cells only (run 10305). Late findings F2 to
   F5 go to tech-debt (the Phase 3b late findings above).
-- [x] 3c.6a Phase acceptance for Phase 1. Check the closed Phase 1 against the
+- [x] 3c.6a `8cbae04` Phase acceptance for Phase 1. Check the closed Phase 1 against the
   spec and the plan. Run the same gate values one file at a time. The role
   writes
   `measure/runs/site_prose_20261206/phase-acceptance-p1-<short head>.json`.
@@ -907,7 +907,7 @@ acceptance at 0f9c23d applied the same rule.
   The role gate runs with
   `--phase "Phase 2: Trim the prose and remove the extraneous elements"`. Owner
   role: phase-acceptance.
-- [x] 3c.6c Phase acceptance for Phase 3. Check the closed Phase 3 against the
+- [x] 3c.6c `8cbae04` Phase acceptance for Phase 3. Check the closed Phase 3 against the
   spec and the plan. Run the same gate values one file at a time. The role
   writes
   `measure/runs/site_prose_20261206/phase-acceptance-p3-<short head>.json`.
@@ -927,7 +927,7 @@ acceptance at 0f9c23d applied the same rule.
   N2 routes the Phase 3b test and record gaps to tech-debt (the Phase 3b late
   findings above); N1, the stale registry row, stays with the closeout task
   3c.9.
-- [x] 3c.6d Phase acceptance for Phase 3d. Check the closed Phase 3d against
+- [x] 3c.6d `8cbae04` Phase acceptance for Phase 3d. Check the closed Phase 3d against
   the spec and the plan. Run the same gate values one file at a time, plus the
   adversarial test file. The role writes
   `measure/runs/site_prose_20261206/phase-acceptance-p3d-<short head>.json`.
@@ -952,7 +952,7 @@ acceptance at 0f9c23d applied the same rule.
   `[x]` before the final-acceptance gate runs, and task 3c.9 stays open. The
   role writes `measure/runs/site_prose_20261206/final-acceptance-<short head>.json`.
   Owner role: final-acceptance.
-- [x] 3c.8 F9 deletion gate: The trim deleted the kicker (R7) and the footer
+- [x] 3c.8 `8cbae04` F9 deletion gate: The trim deleted the kicker (R7) and the footer
   caveat (R8) of `docs/index.html`. Both sit outside the deletion set R1 to R6.
   The owner decides whether each line returns. A line that returns comes back as
   a note under FR-2, or it needs a spec change. Task 3c.8 waited for both
