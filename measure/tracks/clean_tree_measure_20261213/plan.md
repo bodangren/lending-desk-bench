@@ -70,9 +70,14 @@ The expected result is exit 0 with `new_red` 0.
   `harness/export-evidence.py` is unchanged. Logs:
   `measure/runs/clean_tree_measure_20261213/{red-1233b73,base-evidence-file-1233b73,red-evidence-file-1233b73}.log`.
 
-- [~] 1.2 Red role gate. Run the gate for `mid-red`. CT-1, CT-2, and CT-6 must
+- [x] 1.2 Red role gate. Run the gate for `mid-red`. CT-1, CT-2, and CT-6 must — `23622f0982aee4261ace374173e22703716e53c9`
   fail at HEAD for the right reason. The guard cases must pass. Owner role:
   mid-red.
+  Evidence: task 1.2 stayed `[~]` during the run. Command:
+  `MEASURE_HEAVY_RUN=/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh RED_TEST_COMMAND="TMPDIR=/home/daniebo/pg cd harness && BENCH_META=1 npx vitest run tests/meta/evidence-file.test.ts --maxWorkers=1" python3 ~/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --repo /home/daniebo/Desktop/lending-desk-bench --role measure-mid-red --track clean_tree_measure_20261213 --phase "Phase 1: Red" --baseline 1233b735c8b19e2461dc38d48c8f6791df87f170 --log-file measure/runs/clean_tree_measure_20261213/red-1233b73.log`
+  returned `PASS: mid-red gate passed` with exit code 0. The gate reran
+  `evidence-file.test.ts` and read the expected failures in CT-1, CT-2, and
+  CT-6. Full record: `measure/runs/clean_tree_measure_20261213/red-1233b73.log`.
 
 ## Phase 2: Green
 
