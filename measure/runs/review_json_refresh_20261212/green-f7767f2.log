@@ -1,0 +1,103 @@
+# Green log — review_json_refresh_20261212
+
+- Role: jr-green
+- Phase: Phase 2: Green
+- Base: phase_base_sha = role_base_sha = f7767f2cbb588ef4f6fa579f646e253f3687069a
+- run_id: 10527
+- Route: volcengine-agent-plan/glm-5.3-flash#high
+- Model family: glm (Red ran on openai, run 10523: a different family. Red and
+  Green model independence holds. No quota error was reported on the route.)
+
+## Result: BLOCKED — Red test set contradicts the spec (FR-1 / D1)
+
+The work stopped before any implementation commit. The working tree holds no
+diff against `f7767f2` (`git status --short | grep -v '^??'` is empty). No
+committed Red test was edited. The plan tasks stayed `[ ]`.
+
+### What was done
+
+1. Reran the targeted Red command through `heavy-run.sh`
+   (`model-guide-tests/update-pages.test.ts`, one file, `--maxWorkers=1`).
+   Result: R1, R4, R6 fail for the right reason (`ENOENT ... review.json` —
+   the score file is not copied). 3 failed | 10 passed (13).
+2. Restored the JSON parts of `48e0e57` in `harness/model-guide/update.sh`
+   verbatim (helper `score_has_complete_route`, `PUBLISH_REVIEW`,
+   `PUBLISH_SCORE`, the `cmp -s` rule, D1, the `cp "$SCORES"` copy, the
+   `COMMIT_REL` entry, header comment). `bash -n` passed.
+3. Reran the same command. R1, R4, R5, R6, R2, R3, P3, P4, F7, F9b pass.
+   **P1, P5, F9a now fail**: each shows an added commit line
+   `update: committed docs/assets/data/review.json` and a commit set that
+   holds `docs/assets/data/review.json`. 3 failed | 10 passed (13).
+
+### The contradiction (evidence)
+
+- `updateRepo` in the committed Red test file copies the live
+  `harness/model-guide` tree into every fixture; its `filter` excludes only
+  `publish-approval.md`. So every fixture inherits the live score file
+  `harness/model-guide/data/review-scores/mg-2026-11a.json` (57,618 bytes,
+  8 routes, 6 with `state: "complete"`).
+- The P1, P5, and F9a fixtures create no published
+  `docs/assets/data/review.json`. Under FR-1 with the spec-mandated helper
+  ("as before `48e0e57`", true for any complete route) and decision D1,
+  `PUBLISH_SCORE` becomes 1 and the run commits `review.json`. The three
+  cases pin the exact commit set and fail.
+- The Red cases that write their own score file (R1 to R6) overwrite the
+  leaked file first, so they pass. Only the guard cases that leave the
+  leaked file in place break.
+
+So the committed test set cannot be 13 of 13 green under the spec as
+written:
+
+- Spec FR-1 pins the D1 condition to the helper "as before `48e0e57`"
+  (broad: any complete route). Under it, P1, P5, and F9a fail.
+- Test-strategy section 7 and the orchestrator handoff require 13 of 13
+  after Green. Under that, the D1 branch needs a narrower condition that
+  the spec does not state (for example: exactly one route, or a schema
+  check). Every such condition deviates from the spec parenthetical and
+  from the restored `48e0e57` lines that task 3.1 (Review A) checks.
+
+Neither the committed Red tests nor the spec may be edited by this role.
+The choice is a product decision: D1 itself says "The orchestrator or the
+PM can reverse this decision." Per the role charter, Green stops and hands
+back instead of silently narrowing the contract.
+
+### Handoff (request to the orchestrator)
+
+Request: a Mid Red retry, or an explicit D1 amendment. Two clean remedies:
+
+1. **Mid Red retry, fixture fix (recommended).** Make `updateRepo`'s copy
+   exclude `data/review-scores` (or remove the score file in the P1, P3,
+   P4, P5, F7, F9a, F9b fixtures). The guard cases then run in the FR-3
+   world ("a refresh run with no score file ... changes no file"), the
+   fixtures become hermetic (they no longer embed a 57 KB live data file),
+   and the faithful broad D1 passes 13 of 13. R1 to R6 are unaffected:
+   `scoresDirOf` plus the case's own write still builds the score folder.
+   Red must re-verify P3 (the overview section renders without `--scores`;
+   `guide.ts` documents that `--scores` may be absent).
+2. **Spec amendment.** The author narrows D1 (for example: "a first score
+   with exactly one complete route", or a schema-gated rule) so the D1
+   branch distinguishes `scoreComplete()` from the live multi-route score
+   file. Green then implements the amended FR-1 and Review A checks it
+   against the amended spec, not against `48e0e57`.
+
+The faithful Green implementation was fully built and verified against the
+R cases before the stop; it can be reapplied within minutes once the
+orchestrator picks a remedy.
+
+## MEASURE_AGENT_RESULT
+
+track: review_json_refresh_20261212
+phase: Phase 2: Green
+role: jr-green
+run_id: 10527
+route: volcengine-agent-plan/glm-5.3-flash#high
+model_family: glm
+phase_base_sha: f7767f2cbb588ef4f6fa579f646e253f3687069a
+status: blocked
+handoff: The committed test set and spec FR-1/D1 cannot both hold: the fixtures of P1, P5, and F9a inherit the live complete-route score file harness/model-guide/data/review-scores/mg-2026-11a.json through updateRepo's copy, so the spec-mandated helper "score_has_complete_route" (as before 48e0e57, any complete route) makes D1 commit review.json in those fixtures and the exact-commit-set assertions fail. 13 of 13 after Green is unreachable without either (1) a Mid Red retry that makes updateRepo's copy exclude data/review-scores (recommended; fixtures become hermetic; Red re-verifies P3 without --scores) or (2) an explicit D1 amendment that narrows the no-baseline publication rule. The faithful implementation was built, passed R1, R4, R5, R6, R2, R3, P3, P4, F7, F9b, and was reverted; no commit holds it. No Red test was edited. Request: Mid Red retry or orchestrator/PM decision on D1.
+tasks_flipped: none (2.1 and 2.2 remain [ ]; the [~] marker was reverted)
+targeted_red_command: TMPDIR=/tmp/pg-green heavy-run.sh "cd harness && set -o pipefail && BENCH_META=1 npx vitest run model-guide-tests/update-pages.test.ts --maxWorkers=1" — pre-change: 3 failed | 10 passed (13), R1/R4/R6 fail on missing review.json; with the faithful restore: 3 failed | 10 passed (13), R1/R4/R6/R5/R2/R3/P3/P4/F7/F9b pass, P1/P5/F9a fail on an added review.json commit line
+new_files: measure/runs/review_json_refresh_20261212/green-f7767f2.log (this log, force-added)
+phase_base_sha: f7767f2cbb588ef4f6fa579f646e253f3687069a
+
+END_MEASURE_AGENT_RESULT
