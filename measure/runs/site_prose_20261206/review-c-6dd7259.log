@@ -1,0 +1,51 @@
+run_id 10494
+Route: openai/gpt-6.2-astra#high
+Audited HEAD and role base: 6dd7259e6eebee28079e1478d0c7243c909ddcdf.
+Phase base: f9aeefb7c826470fecca1e53d51da562884f6f8b (ancestor).
+Contract: applicable. Verdict: PASS.
+
+Path classification: git diff --name-only 14a30f4 6dd7259.
+These disjoint groups account for all 69 paths:
+  site_prose (2): docs/results.html; harness/site-tests/prose-budget.test.ts.
+  picker_counts (49): harness/tests/meta/picker-counts-adversarial.test.ts; every path under measure/archive/picker_counts_20261212/ and measure/runs/picker_counts_20261212/.
+  Measure records (18): every path under measure/runs/site_prose_20261206/ and measure/tracks/site_prose_20261206/; measure/index.md; measure/tech-debt.md; measure/tracks.md.
+There are no unclassified paths. Only docs/results.html changed in the published site.
+git diff --exit-code 3cdcf6b HEAD -- docs harness: exit 0. The 6dd7259 amendment changes records only.
+
+Navigation and markup: python3 -I checked 5 main and 26 detail pages.
+Each has one nav.site-nav, one header.hero and one correctly marked static link.
+Five menu links appear in order. All 155 menu links and 31 brand links resolve to their intended local files.
+This static check does not clear the known runtime Models highlight issue (measure/tech-debt.md:1142-1159).
+The 18 generated detail pages match the generator template byte for byte.
+
+Wiring: All 31 real inline modules ran against disk-backed JSON and the real site.js helpers.
+The probe did not access the network. It used in-memory DOM elements and a chart stand-in.
+Five main pages and 18 detail pages rendered data. The eight retained detail URLs displayed their existing Model not found message.
+Proxies observed 482 distinct paths. Only promise assimilation read absent properties (benchmark.json.then and tracks.json.then), not page code.
+Source: docs/results.html:298-305. The real field values are mean=3.6, median=3.6, n=12, improved=11 and worse=1.
+Both 3.6 values select '+'. toFixed(1) preserves '3.6'. Substitution gives the following exact line:
+Skills runs delta: +3.6 mean, +3.6 median, 12 models, 11 improved, 1 worse
+The real module produced the same line. No rendered output contained undefined or NaN.
+The cb8cfce product diff replaces only the text and interpolations inside a paragraph. The static Results HTML and all rendered fragments balance.
+Four pipeline sources have no removed page references. Both published pages and their two source templates are absent.
+
+FR-1: The independent counter returned 476 static + 98 data = 574 of 575.
+The fixture rule skips benchmark.audiences because the field is absent. No inspected module depends on that field.
+The earlier Red log records the failing-first case. The passing tests at 3cdcf6b cover the same product tree.
+Review C did not run the role gate or a Vitest suite. No browser inspection was necessary.
+Deviation: Review C shares the OpenAI family with Review A, adversarial testing and browser review. Only OpenAI and Claude were available.
+The recorded DeepSeek family wrote the Red case and Green fix. No CONTEST or new finding remains.
+
+MEASURE_AGENT_RESULT
+run_id: 10494
+role: review-c
+status: complete
+track: site_prose_20261206
+phase: Phase 3d: Close the Review A round 2 findings
+commits: none
+tests_run: python3 -I contract checks and offline Node module checks passed; no role gate
+files: measure/runs/site_prose_20261206/review-c-6dd7259.json; measure/runs/site_prose_20261206/review-c-6dd7259.log
+plan_updates: none
+known_failures: none in the remediation; existing runtime Models highlight issue remains outside scope
+handoff: Orchestrator owns the role gate at 6dd7259. Route openai/gpt-6.2-astra#high overlaps with Review A, adversarial testing and browser review.
+END_MEASURE_AGENT_RESULT

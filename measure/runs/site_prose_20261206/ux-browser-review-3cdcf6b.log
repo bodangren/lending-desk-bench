@@ -1,0 +1,38 @@
+Phase base: 93b630b1a36a8ab396f899d8e7505378dcb70b6e.
+Role base and audited HEAD: 3cdcf6b5d30188d2c02dba618f89177223345834.
+HEAD matched the audit SHA at entry. At exit, HEAD was 6ff6f786dd6539352e2709ef11af517b4bece4b9.
+The advance adds picker_counts audit records only. The audited UI stays byte-identical.
+
+Kimi WebBridge passed its health check. It opened Results and followed the verdict link to the Methodology anchor.
+Chrome DevTools captured the exact viewports, complete card images and accessibility trees.
+The served HTML, benchmark data, CSS and scripts match the audited files.
+
+1280×800: One nav, one hero, one current link (Results). The document measures 1280/1280 px.
+390×844: One nav, one hero, one current link (Results). The document measures 390/390 px.
+Both widths: One Skills runs card follows Domain trust. It contains its heading, note, delta and 12 model rows.
+Both widths: The delta reads "Skills runs delta: +3.6 mean, +3.6 median, 12 models, 11 improved, 1 worse".
+The delta occupies one line on desktop and two on mobile. Neither the delta nor the card overflows horizontally.
+Score & economics, Domain heatmap and Domain trust remain. The trust note and link render.
+Tab reaches the verdict link with a visible outline at both widths. Enter opens the Domain trust anchor.
+The mobile loading, controlled error and empty Skills states render. The live values return after the interception ends.
+N2, N4 and N5 remain prior debt. This round adds no findings.
+The UX role gate exits 0.
+
+Screenshots:
+/tmp/opencode/ux-round3/results-1280x800-top.png
+/tmp/opencode/ux-round3/results-1280x800-skills-card.png
+/tmp/opencode/ux-round3/results-390x844-top.png
+/tmp/opencode/ux-round3/results-390x844-skills-card.png
+
+MEASURE_AGENT_RESULT
+role: ux-browser-review
+status: complete
+track: site_prose_20261206
+phase: Phase 3c: Review and acceptance after the fix round
+commits: none
+tests_run: Kimi WebBridge, Chrome at 1280×800 and 390×844, served-file parity checks, and the UX role gate passed.
+files: measure/runs/site_prose_20261206/ux-browser-review-3cdcf6b.json; measure/runs/site_prose_20261206/ux-browser-review-3cdcf6b.log
+plan_updates: none
+known_failures: No in-scope failures. N2, N4 and N5 remain prior debt.
+handoff: Orchestrator: UX passes at 3cdcf6b. Verify the records-only advance to 6ff6f78 and bind the result to the acceptance HEAD.
+END_MEASURE_AGENT_RESULT

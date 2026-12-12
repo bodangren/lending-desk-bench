@@ -1,0 +1,204 @@
+{
+  "schema_version": 1,
+  "status": "pass",
+  "verdict": "pass for the prose trim",
+  "summary": "Results shows both plus signs and both counts at desktop and mobile widths. The 390 px document fits the viewport. No new blocker.",
+  "phase": "Phase 3d: Close the Review A round 2 findings",
+  "role": "ux-browser-review",
+  "track": "site_prose_20261206",
+  "phase_base_sha": "f9aeefb7c826470fecca1e53d51da562884f6f8b",
+  "role_base_sha": "6dd7259e6eebee28079e1478d0c7243c909ddcdf",
+  "audited_head_sha": "6dd7259e6eebee28079e1478d0c7243c909ddcdf",
+  "head_current": true,
+  "run_id": 10496,
+  "route": "openai/gpt-6.2-astra#high",
+  "ux_applicability": "applicable",
+  "webbridge_status": "healthy",
+  "webbridge_evidence": {
+    "screenshots": [
+      "/tmp/opencode/ux/6dd7259-results-1280x900.png",
+      "/tmp/opencode/ux/6dd7259-results-390x844.png",
+      "/tmp/opencode/ux/6dd7259-results-390x3000.png",
+      "/tmp/opencode/ux/10496/1280-skills.png",
+      "/tmp/opencode/ux/10496/390-skills-viewport.png"
+    ],
+    "accessibility_snapshots": [
+      "/tmp/opencode/ux/10496/1280-skills-ax.txt",
+      "/tmp/opencode/ux/10496/390-skills-ax.txt"
+    ],
+    "interactions": [
+      "At both widths, Enter on the focused verdict link opened /methodology.html#domain-trust.",
+      "The mobile probe scrolled the named Domain trust matrix by 444 px and restored its starting position."
+    ]
+  },
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "N2: The long Evidence cell still requires local scrolling inside the Overview guide. The retained probe measured 133 px of travel.",
+    "N4: The Results charts still clip in the top-level 390 px screenshot. This predates the track at db3e6ac.",
+    "N5: Models still lacks an active link on the index and detail routes. The prior evidence applies because the pages and path rule did not change."
+  ],
+  "evidence": [
+    "Only docs/results.html changed under docs/ since 14a30f4. Commit cb8cfce restored one expression, and d1e4d58 added its test. No other-track page or data changed in this interval.",
+    "The wider phase includes picker_counts changes to three JSON assets and the Overview date cells. Those preceded 14a30f4. The other changed harness test belongs to picker_counts.",
+    "Chrome loaded Results, the benchmark, CSS and scripts from loopback. Remote font requests were disabled. WebBridge reported a connected extension; isolated Chrome performed the captures.",
+    "The live card shows “Skills runs delta: +3.6 mean, +3.6 median, 12 models, 11 improved, 1 worse”. Both accessibility snapshots expose the full paragraph after the level-two heading.",
+    "The desktop delta fits one line; the mobile delta wraps onto two. Both signs and counts remain legible, with space before the model rows. Each card contains 12 rows.",
+    "Client and scroll widths match: 1073 px desktop and 311 px mobile for the delta; 1118 px and 356 px for the card.",
+    "The 390×844 iframe reports 390/390 px, no empty card, no clipped text outside tables and no uncontained edge. The widest table scrolls inside its wrapper.",
+    "Result headings, nav and the hero remain present. Only Results has the active class and aria-current. Enter followed the verdict link at both widths.",
+    "The 390×3000 top capture does not reach Skills runs. The separate 390×844 scrolled viewport shows its delta below the sticky nav.",
+    "F1 withdrawn: the cropped mobile chart matches the prior baseline defect. Git found no CSS or JavaScript differences from db3e6ac.",
+    "F2 withdrawn: the byte-identical Models pages and unchanged site.js path rule preserve the prior missing Models highlight. It remains debt, not a new blocker.",
+    "Retained from 14a30f4: Overview, Methodology, Tracks, Models index, Hy3 and ranked Qwen3.8 Flash. The ranked detail has 10 populated domain cards and 12 score tiles.",
+    "The complete docs tree matches 3cdcf6b. Its loading, controlled error and empty Skills checks therefore apply without another simulated failure.",
+    "The server stopped after the review. The role ran no gate and made no commit."
+  ],
+  "changed_files": [
+    "measure/runs/site_prose_20261206/ux-browser-review-6dd7259.json",
+    "measure/runs/site_prose_20261206/ux-browser-review-6dd7259.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "baseline_sha": "f9aeefb7c826470fecca1e53d51da562884f6f8b",
+  "current_head_sha": "6dd7259e6eebee28079e1478d0c7243c909ddcdf",
+  "audited_ui_current": true,
+  "project_dev_url": "http://127.0.0.1:8130/results.html",
+  "commands": [
+    "git rev-parse HEAD; git branch --show-current; git diff --name-only 14a30f4 6dd7259; git diff 14a30f4 HEAD -- docs/results.html",
+    "git diff --stat f9aeefb 6dd7259 -- docs; git diff f9aeefb 6dd7259 -- docs/index.html docs/methodology.html docs/results.html; git log --oneline f9aeefb..HEAD -- docs/assets/data",
+    "git diff db3e6ac HEAD -- docs/assets/css docs/assets/js; git diff --exit-code 14a30f4 HEAD -- docs :!docs/results.html; git diff --exit-code 3cdcf6b HEAD -- docs; git diff --exit-code HEAD -- docs",
+    "~/.kimi-webbridge/bin/kimi-webbridge status",
+    "cd docs && python3 -m http.server 8130 --bind 127.0.0.1",
+    "HEAVY_PRIORITY=p1 HEAVY_MIN_AVAIL_MB=1500 /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c '/usr/bin/google-chrome --headless=new --no-sandbox --disable-gpu --hide-scrollbars --window-size=1280,900 --virtual-time-budget=6000 --screenshot=/tmp/opencode/ux/6dd7259-results-1280x900.png --no-proxy-server --host-resolver-rules=\"MAP * ~NOTFOUND, EXCLUDE 127.0.0.1\" --disable-background-networking --user-data-dir=/tmp/opencode/ux/10496/profile-desktop http://127.0.0.1:8130/results.html'",
+    "HEAVY_PRIORITY=p1 HEAVY_MIN_AVAIL_MB=1500 /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c '/usr/bin/google-chrome --headless=new --no-sandbox --disable-gpu --hide-scrollbars --window-size=390,844 --virtual-time-budget=6000 --screenshot=/tmp/opencode/ux/6dd7259-results-390x844.png --no-proxy-server --host-resolver-rules=\"MAP * ~NOTFOUND, EXCLUDE 127.0.0.1\" --disable-background-networking --user-data-dir=/tmp/opencode/ux/10496/profile-mobile http://127.0.0.1:8130/results.html'",
+    "HEAVY_PRIORITY=p1 HEAVY_MIN_AVAIL_MB=1500 /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c '/usr/bin/google-chrome --headless=new --no-sandbox --disable-gpu --hide-scrollbars --window-size=390,3000 --virtual-time-budget=6000 --screenshot=/tmp/opencode/ux/6dd7259-results-390x3000.png --no-proxy-server --host-resolver-rules=\"MAP * ~NOTFOUND, EXCLUDE 127.0.0.1\" --disable-background-networking --user-data-dir=/tmp/opencode/ux/10496/profile-tall http://127.0.0.1:8130/results.html'",
+    "Python copied /tmp/opencode/ux/probe.html to /tmp/opencode/ux/10496/probe.html and changed only the server port.",
+    "HEAVY_PRIORITY=p1 HEAVY_MIN_AVAIL_MB=1500 /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'node -' (Playwright: local-only routes, 1280×900 and 390×844 card screenshots, ariaSnapshot, Range.getClientRects, Enter navigation and the 390 px same-origin iframe probe).",
+    "HEAVY_PRIORITY=p1 HEAVY_MIN_AVAIL_MB=1500 /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'node -' (scroll the Skills runs heading below the sticky nav at 390×844; capture the viewport without changing the page).",
+    "kill 688884; curl --noproxy '*' --max-time 1 -s -o /dev/null -w '%{http_code}\\n' http://127.0.0.1:8130/results.html (no listener after shutdown)."
+  ],
+  "path_classification": {
+    "site_prose_page": [
+      "docs/results.html"
+    ],
+    "site_prose_test": [
+      "harness/site-tests/prose-budget.test.ts"
+    ],
+    "other_track_test": [
+      "harness/tests/meta/picker-counts-adversarial.test.ts"
+    ],
+    "other_track_pages_or_data": [],
+    "measure_records": [
+      "measure/archive/picker_counts_20261212/automation-supervisor-closeout-manifest.json",
+      "measure/archive/picker_counts_20261212/metadata.json",
+      "measure/archive/picker_counts_20261212/plan.md",
+      "measure/archive/picker_counts_20261212/spec.md",
+      "measure/archive/picker_counts_20261212/test-strategy.md",
+      "measure/index.md",
+      "measure/runs/picker_counts_20261212/adversarial-24092ac.json",
+      "measure/runs/picker_counts_20261212/adversarial-24092ac.log",
+      "measure/runs/picker_counts_20261212/adversarial-3cdcf6b.json",
+      "measure/runs/picker_counts_20261212/adversarial-3cdcf6b.log",
+      "measure/runs/picker_counts_20261212/adversarial-8200582.json",
+      "measure/runs/picker_counts_20261212/adversarial-8200582.log",
+      "measure/runs/picker_counts_20261212/adversarial-a00fdc9.json",
+      "measure/runs/picker_counts_20261212/adversarial-a00fdc9.log",
+      "measure/runs/picker_counts_20261212/closeout-6d4b8c3.json",
+      "measure/runs/picker_counts_20261212/closeout-6d4b8c3.log",
+      "measure/runs/picker_counts_20261212/closeout-project-gate-43d1ed0.log",
+      "measure/runs/picker_counts_20261212/final-accept-gate-change-eb30f76.log",
+      "measure/runs/picker_counts_20261212/final-accept-gate-logic-eb30f76.log",
+      "measure/runs/picker_counts_20261212/final-acceptance-0b51dde.json",
+      "measure/runs/picker_counts_20261212/final-acceptance-0b51dde.log",
+      "measure/runs/picker_counts_20261212/final-acceptance-aa0948d.json",
+      "measure/runs/picker_counts_20261212/final-acceptance-aa0948d.log",
+      "measure/runs/picker_counts_20261212/final-acceptance-c256efe.json",
+      "measure/runs/picker_counts_20261212/final-acceptance-c256efe.log",
+      "measure/runs/picker_counts_20261212/final-acceptance-eb30f76.json",
+      "measure/runs/picker_counts_20261212/final-acceptance-eb30f76.log",
+      "measure/runs/picker_counts_20261212/phase-acceptance-p1-3d8b1cc.json",
+      "measure/runs/picker_counts_20261212/phase-acceptance-p1-3d8b1cc.log",
+      "measure/runs/picker_counts_20261212/phase-acceptance-p1-6ff6f78.json",
+      "measure/runs/picker_counts_20261212/phase-acceptance-p1-6ff6f78.log",
+      "measure/runs/picker_counts_20261212/phase-acceptance-p1-8200582.json",
+      "measure/runs/picker_counts_20261212/phase-acceptance-p1-8200582.log",
+      "measure/runs/picker_counts_20261212/phase-acceptance-p2-3d8b1cc.json",
+      "measure/runs/picker_counts_20261212/phase-acceptance-p2-3d8b1cc.log",
+      "measure/runs/picker_counts_20261212/phase-acceptance-p2-6ff6f78.json",
+      "measure/runs/picker_counts_20261212/phase-acceptance-p2-6ff6f78.log",
+      "measure/runs/picker_counts_20261212/phase-acceptance-p2-8200582.json",
+      "measure/runs/picker_counts_20261212/phase-acceptance-p2-8200582.log",
+      "measure/runs/picker_counts_20261212/phase-acceptance-p3-3d8b1cc.json",
+      "measure/runs/picker_counts_20261212/phase-acceptance-p3-3d8b1cc.log",
+      "measure/runs/picker_counts_20261212/review-a-24092ac.json",
+      "measure/runs/picker_counts_20261212/review-a-24092ac.log",
+      "measure/runs/picker_counts_20261212/review-a-3cdcf6b.json",
+      "measure/runs/picker_counts_20261212/review-a-3cdcf6b.log",
+      "measure/runs/picker_counts_20261212/review-a-8200582.json",
+      "measure/runs/picker_counts_20261212/review-a-8200582.log",
+      "measure/runs/picker_counts_20261212/review-a-a00fdc9.json",
+      "measure/runs/picker_counts_20261212/review-a-a00fdc9.log",
+      "measure/runs/site_prose_20261206/adversarial-14a30f4.json",
+      "measure/runs/site_prose_20261206/adversarial-14a30f4.log",
+      "measure/runs/site_prose_20261206/phase-acceptance-p2-95a25fd.json",
+      "measure/runs/site_prose_20261206/phase-acceptance-p2-95a25fd.log",
+      "measure/runs/site_prose_20261206/review-a-14a30f4.json",
+      "measure/runs/site_prose_20261206/review-a-14a30f4.log",
+      "measure/runs/site_prose_20261206/review-b-14a30f4.json",
+      "measure/runs/site_prose_20261206/review-b-14a30f4.log",
+      "measure/runs/site_prose_20261206/review-c-14a30f4.json",
+      "measure/runs/site_prose_20261206/review-c-14a30f4.log",
+      "measure/runs/site_prose_20261206/ux-browser-review-14a30f4.json",
+      "measure/runs/site_prose_20261206/ux-browser-review-14a30f4.log",
+      "measure/tech-debt.md",
+      "measure/tracks.md",
+      "measure/tracks/site_prose_20261206/plan.md",
+      "measure/tracks/site_prose_20261206/spec.md",
+      "measure/tracks/site_prose_20261206/test-strategy.md"
+    ]
+  },
+  "deviations": [
+    "Quota limited this round to OpenAI and Claude. UX shares the OpenAI family with Review A, Review C and adversarial testing.",
+    "The previous UX reviewer also used OpenAI. The author of the one-line restoration used DeepSeek for both Red and Green, as plan task 3c.11 records.",
+    "The environment did not set PROJECT_DEV_URL. The handoff selected port 8130 instead of the strategy default, 8765."
+  ],
+  "viewport_390": {
+    "scrollWidth": 390,
+    "clientWidth": 390,
+    "document_overflow": false,
+    "probe": "/tmp/opencode/ux/10496/probe-390.json"
+  },
+  "retained_evidence": {
+    "screenshots": [
+      "/tmp/opencode/ux/index-1280.png",
+      "/tmp/opencode/ux/index-390.png",
+      "/tmp/opencode/ux/methodology-1280.png",
+      "/tmp/opencode/ux/methodology-390.png",
+      "/tmp/opencode/ux/tracks-1280.png",
+      "/tmp/opencode/ux/tracks-390.png",
+      "/tmp/opencode/ux/models-index-1280.png",
+      "/tmp/opencode/ux/models-index-390.png",
+      "/tmp/opencode/ux/model-hy3-390.png",
+      "/tmp/opencode/ux/model-qwen38-ranked-390.png",
+      "/tmp/opencode/ux/model-qwen38-ranked-390-extended.png",
+      "/tmp/opencode/ux/model-qwen38-ranked-1280.png"
+    ],
+    "probe_results": [
+      "/tmp/opencode/ux/probe-index.json",
+      "/tmp/opencode/ux/probe-methodology.json",
+      "/tmp/opencode/ux/probe-tracks.json",
+      "/tmp/opencode/ux/probe-models.json",
+      "/tmp/opencode/ux/probe-ranked.json",
+      "/tmp/opencode/ux/probe-hy3.json"
+    ],
+    "accessibility_snapshots": [
+      "/tmp/opencode/ux/ax-index-390.json",
+      "/tmp/opencode/ux/ax-ranked-390.json"
+    ],
+    "loading_empty_error": "/tmp/opencode/ux-round3/results-390x844-states.json"
+  }
+}

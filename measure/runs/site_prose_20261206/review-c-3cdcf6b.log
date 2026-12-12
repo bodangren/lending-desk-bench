@@ -1,0 +1,35 @@
+Review C (UX and API) audit, round 3 — site_prose_20261206 — Phase 3c: Review and acceptance after the fix round
+Route: opencode/hy4-flash-free#high
+Audited HEAD: 3cdcf6b5d30188d2c02dba618f89177223345834 (git rev-parse HEAD confirms current)
+phase_base_sha = 93b630b1a36a8ab396f899d8e7505378dcb70b6e
+role_base_sha = 3cdcf6b5d30188d2c02dba618f89177223345834 (the audited head)
+Result artifact: measure/runs/site_prose_20261206/review-c-3cdcf6b.json
+
+Provenance and applicability. HEAD was 3cdcf6b, the supplied audited head and role base, at audit start and throughout the audit. After the audit, a concurrent picker_counts records-only commit moved HEAD to 6ff6f78. git diff --stat 3cdcf6b 6ff6f78 -- docs harness is empty, so the audited product tree is unchanged. Both bases resolve to commits and each is an ancestor of 3cdcf6b. git status --short shows only .opencode/, harness/harness/ and harness/wt.txt as untracked and untouched. test-strategy.md:746-752 marks Review C yes for Phase 3c. Section 11.4 at lines 779 and 786 applies the same nav, target-resolution and pipeline checks to Phase 3c. The exact phase diff 93b630b..3cdcf6b changes docs/results.html:301 and adds one prose-budget case. No nav, page set or pipeline path changed. Review C is applicable.
+
+Verdict: PASS. Zero blocking findings and zero nonblocking findings. This is round 3 after final acceptance failed on F1. Commits d1e4d58 and cb8cfce fix F1. No CONTEST item was routed to this run. The round-2 pass review-c-f99d56d held zero findings, so nothing was withdrawn or kept. No new finding was raised, so the late-finding stop rule does not apply.
+
+(1) Nav contract. A read-only python3 -I scan checked all 31 published HTML files under docs/. It found 31 of 31 with one nav.site-nav, one hero header, one active link and the five labels Overview, Methodology, Results, Models, Tracks in order. PROBLEM_COUNT is 0. Every nav href resolves on disk after fragment and query removal. The docs/results.html nav is at lines 15-24. Commit cb8cfce changes only line 301, below the nav. The grep for nav, href or active lines in that fix diff returned no match. The nav is unchanged.
+
+(2) Page wiring. docs/results.html:44 imports ./assets/js/site.js. The Skills card id arm-b-note is at line 110. Lines 297-304 assign the restored deltaLine into that card through note.innerHTML. The other ids remain: full-table:68, heatmap:96, chart-domains:98, trust-table:105 and trust-failures:107. The restored expression at line 301 prints delta.improved, delta.worse and explicit plus signs for positive mean and median. Commit d1e4d58 adds prose-budget.test.ts:654-705. That case runs the inline module against a stub document and reads #arm-b-note. It asserts +3.6 mean, +3.6 median, 12 models, 11 improved and 1 worse. It also asserts -1.2 mean with no plus sign. prose-budget.test.ts passes 29 tests, up from 28 before d1e4d58. The restored line renders inside the card.
+
+(3) Pipelines. The literal grep for real-work.html|review.html in harness/model-guide/update.sh, harness/model-guide/preview.sh and harness/cron-daily.sh returned NONE. The grep across docs returned NONE, so no page links to a removed page. The four removed page files are absent on disk. update.sh COMMIT_REL at lines 256-259 names only model-guide.json, real-work.json and docs/index.html. cron-daily.sh PUBLISH_ALLOW at lines 98-106 names only data files and docs/index.html. The model page guard at lines 361-372 admits only benchmark-id pages. No path set commits a removed page.
+
+(4) Published page set. find docs -name '*.html' -type f | sort lists 31 files. The set is four main pages (index, methodology, results, tracks), docs/models/index.html and 26 model pages. This matches the published count. No removed page appears in the list.
+
+(5) Gates, run one file at a time through heavy-run.sh with TMPDIR=/tmp/pg-green. site-tests/one-header.test.ts exits 0 with 8 passed. model-guide-tests/update-pages.test.ts exits 0 with 7 passed. The counts match the expected 8 and 7. An added check of site-tests/prose-budget.test.ts exits 0 with 29 passed.
+
+No implementation, test, plan, registry or metadata file was edited. Both artifacts sit under measure/runs/site_prose_20261206/ and are git-ignored by runs/. The orchestrator stages them.
+
+MEASURE_AGENT_RESULT
+role: review-c
+status: complete
+track: site_prose_20261206
+phase: Phase 3c: Review and acceptance after the fix round
+commits: none (audit only; audited head 3cdcf6b, phase base 93b630b)
+tests_run: through heavy-run.sh with TMPDIR=/tmp/pg-green: site-tests/one-header.test.ts exit 0 (8 passed); model-guide-tests/update-pages.test.ts exit 0 (7 passed); site-tests/prose-budget.test.ts exit 0 (29 passed)
+files: measure/runs/site_prose_20261206/review-c-3cdcf6b.json; measure/runs/site_prose_20261206/review-c-3cdcf6b.log
+plan_updates: none
+known_failures: none in Review C scope
+handoff: Verdict pass with zero blocking and zero nonblocking findings. HEAD was 3cdcf6b when audited; it later advanced to 6ff6f78 through a records-only commit of another track with no docs or harness change. F1 from final acceptance is fixed and verified. Nav, page wiring, restored delta render, page set and pipeline path sets all pass. Both required wiring gates pass with 8 and 7 tests. Audited HEAD 3cdcf6b is current. No CONTEST item was routed and no new finding was raised. Route opencode/hy4-flash-free#high. No product code, test, plan, registry or metadata edited. Orchestrator stages the two git-ignored artifacts.
+END_MEASURE_AGENT_RESULT

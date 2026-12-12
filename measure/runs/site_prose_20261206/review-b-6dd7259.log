@@ -1,0 +1,112 @@
+# Review B — site_prose_20261206 Phase 3d (rebind at 6dd7259)
+
+- run_id: 10493
+- Route: claude-agent/sonnet#xhigh (the approved claude route of role review-b)
+- Track: site_prose_20261206
+- Phase: Phase 3d: Close the Review A round 2 findings
+- Audited HEAD: 6dd7259e6eebee28079e1478d0c7243c909ddcdf (git rev-parse HEAD confirms at start and at end; HEAD is current on main)
+- phase_base_sha: f9aeefb7c826470fecca1e53d51da562884f6f8b
+- role_base_sha: 6dd7259e6eebee28079e1478d0c7243c909ddcdf
+- Rebind of review-b-3cdcf6b and review-b-14a30f4. Commits since 14a30f4 with product paths: d1e4d58 (Red case), cb8cfce (restored Skills delta line), 9a6e06e (picker_counts adversarial test). The commit 6dd7259 is a record commit (plan, spec, strategy, tech-debt).
+- Deviation recorded: this route (claude) is the family that wrote Green code of earlier site_prose phases. This audit judges the removal set, the data and the restored line, not its own code. Review A runs on openai, so A and B differ.
+- Audit-only: no production, test, plan or registry edit, no commit, no push, no timer change, no model call, no opencode binary, no cron-daily.sh run, no suite run, no role gate. Only the two named result files were written.
+- Tree note: git status shows the PM-owned untracked paths (.opencode/, harness/harness/, harness/wt.txt) and one later untracked file, harness/site-tests/prose-budget-adversarial-delta.test.ts (written by a parallel role after this run began). This audit reads committed HEAD only and cites nothing from that file.
+
+## Verdict
+
+pass. No blocking finding. Notes N1 to N4 carry over from review-b-3cdcf6b; N5 is new. No CONTEST item was routed to this run.
+
+## 1. Path classification, git diff --name-only 14a30f4 6dd7259 (69 paths)
+
+- site_prose governed (2): docs/results.html, harness/site-tests/prose-budget.test.ts.
+- picker_counts other track (49): harness/tests/meta/picker-counts-adversarial.test.ts, measure/archive/picker_counts_20261212/*, measure/runs/picker_counts_20261212/*.
+- measure records of site_prose (15): measure/runs/site_prose_20261206/* and measure/tracks/site_prose_20261206/{plan,spec,test-strategy}.md.
+- shared measure records (3): measure/index.md, measure/tech-debt.md, measure/tracks.md.
+- No path is unclassified. docs/index.html, docs/methodology.html, docs/tracks.html, docs/models/**, docs/assets/js/site.js, docs/assets/data/**, harness/export-site-data.py and the fixture did not change.
+- git diff 14a30f4 6dd7259 -- docs shows one added line: docs/results.html:301.
+
+## 2. Scope: removal set and data
+
+### Removal set
+
+- git diff --name-status db3e6ac 6dd7259 --diff-filter=D outside measure/ lists only docs/real-work.html, docs/review.html, harness/model-guide/pages/real-work.html and harness/model-guide/pages/review.html (R1 and R2). test -e confirms the four paths are absent. git diff --name-status f9aeefb 6dd7259 --diff-filter=D lists no path outside measure/.
+- R7, R8 and R10 stay removed by the PM decision of 2026-12-12 07:55. R9 is kept: docs/models holds 27 html files (26 model pages and index.html), the same set as 062ce15. The 575 budget stays.
+
+### Keep list K1 to K5 at HEAD
+
+- K1: docs/index.html:80 keeps p.section-lede.board-frozen; :120 sets it from BOARD_FROZEN_NOTE. docs/results.html:66 keeps the same class with escapeHtml(BOARD_FROZEN_NOTE). docs/assets/js/site.js is unchanged (BOARD_FROZEN_NOTE :39, boardStanding :90).
+- K2: docs/results.html keeps table id=heatmap (:96), table id=trust-table (:105) and div id=trust-failures (:107, render :292-295 with the base fallback).
+- K3: docs/index.html:33-44 keeps the guide section id=model-guide with the Evidence and Evidence date columns. No public page and no site.js holds a real-work.html or review.html link.
+- K4: docs/assets/data/tracks.json tracks = bugfix, tests, change, docs-and-ops.
+- K5: docs/models holds 27 html files.
+
+### Data files
+
+- Blob hashes are equal at 14a30f4 and 6dd7259: benchmark.json 96384e15157f30e57ec9537b5c99fdaa9eb6259d, tracks.json 8cf1bc4cd87c172eb69500c6c2157b8d72bec7eb, bugfix.json 15e06e6ecd0eb3f0a6f19eef8a49d9f487ca2d07.
+- Structural diff of 062ce15 and of f9aeefb against HEAD: benchmark.json = added benchmark.arms, benchmark.executor.note and benchmark.scoring.note (the empty keys) plus generated_at. tracks.json = added executor.note plus generated_at. bugfix.json = no diff. No score, ranking, price or provenance value moved in this track.
+- Structural diff of db3e6ac against HEAD: benchmark.json 33 differences = prose strings (arms, notes, purpose, tagline, domains.*.why, history.note), the removed audience keys, generated_at, and one boolean: models[4] (mimo-v2.6-flash) trust.under_load True to False in the model and in its no_skills arm. The boolean flipped in the daily publish commit 7801ba4 (2026-12-10), before 062ce15 and outside the phase range. It is not a track change. tracks.json = executor.note, history.note, generated_at. bugfix.json = generated_at.
+
+### Restored Skills delta line (final acceptance F1)
+
+- docs/results.html:301 prints `Skills runs delta: ${delta.mean > 0 ? "+" : ""}${delta.mean.toFixed(1)} mean, ${delta.median > 0 ? "+" : ""}${delta.median.toFixed(1)} median, ${delta.n} models, ${delta.improved} improved, ${delta.worse} worse`.
+- The base db3e6ac:docs/results.html:312-314 prints the same five fields with the same sign rule inside a longer sentence. FR-3 and FR-4 hold: the page shows base values again and adds no behavior.
+- Fields exist: benchmark.benchmark.skills_delta = {n: 12 int, mean: 3.6 float, median: 3.6 float, improved: 11 int, worse: 1 int, pairs: 12}. The pairs hold 11 positive and 1 negative delta, so improved + worse = n. The rendered text for the live data is `Skills runs delta: +3.6 mean, +3.6 median, 12 models, 11 improved, 1 worse`.
+- The generator writes the fields: harness/export-site-data.py:706-736 (paired_skills_delta), emitted at :1002. The null branch at docs/results.html:302 is the base 'no paired scores' fallback.
+- The line sits in the inline module script, so the counter skips it.
+
+### Secrets and paths in the public diff since 14a30f4
+
+- Added lines of git diff 14a30f4 6dd7259 -- docs: line 301 only. No /home/, /Users/, /tmp/, email, key, password, Bearer, sk-, ghp_, AKIA or private-key marker.
+- Added lines of harness/site-tests: only the JS variable name `key` of the test helper.
+- harness/tests/meta/picker-counts-adversarial.test.ts (picker_counts, outside docs/) holds /home/daniebo/Desktop/advantage-pr/scripts/jobs (:48, the same path as f99d56d:harness/model-guide/ingest.py:44 and harness/cron-daily.sh:759), '/tmp/pc-adv-fixture' and 'adversarial@example.invalid'. No credential and no personal email. See N4.
+- Added lines of the site_prose records, tech-debt.md and tracks.md: no path, email or token. git diff f9aeefb 6dd7259 -- docs added lines: none.
+
+## 3. Record diffs since 14a30f4
+
+- plan.md: the Phase 3d heading gets [checkpoint: f6ef239]; task 3d.3 holds the adversarial evidence (result pair at 21ee7f0); tasks 3c.10 and 3c.11 hold the evidence d1e4d58 and cb8cfce; task 3c.12 is [~]; the Closeout section holds the deferred 3e.3.
+- spec.md: amendments A6 and A7 (the Skills delta restoration; the Phase 3c acceptance as 3c.12; the final acceptance as a workflow step). The Deletion gate lines of R7 to R10 and the 575 budget are unchanged.
+- test-strategy.md: the phase list and the 3c.12 gate heading change.
+- tech-debt.md: the picker_counts closeout and audit notes, and the site_prose adversarial round 3 note (prose-budget.test.ts:700, substring match of '1 worse').
+- tracks.md: the picker_counts row moves to Archived; the site_prose row names the Phase 3c remediation.
+- None changes a claim this result rests on: the removal set, the keep list, the data values, the 575 budget and the count are the same.
+
+## 4. Own FR-1 count at HEAD (budget 575)
+
+- python3 -I reimplementation of the fixture rule over the 31 published pages and the fixture proseDataPaths: static 476 + benchmark.json 90 + tracks.json 8 = 574 words against floor(5756/10) = 575. The fixture currentCount is 574; baselineCount 5756. Headroom: 1 word.
+
+## 5. Test meaning (read only; no suite ran here)
+
+- harness/site-tests/prose-budget.test.ts:654-705 runs the page's own inline script against a crafted skills_delta payload. It asserts '+3.6 mean', '+3.6 median', '12 models', '11 improved', '1 worse', and for a negative payload '-1.2 mean', '-0.4 median' with no '+-'. The plan records the case failing at d1e4d58 (1 failed, 28 passed) and passing at cb8cfce (29 passed). review-b-3cdcf6b records the gate run (29 passed, exit 0).
+- Known gap, already in tech-debt: :700 uses a substring match, so '11 worse' would satisfy '1 worse'. The live output is correct.
+
+## 6. Notes
+
+- N1 still holds: no 'low coverage is unproven' sentence in docs/methodology.html (budget headroom 1 word). The unproven state shows at docs/results.html:235, :241 and :256.
+- N2 still holds: docs/methodology.html:73 'Verdict rule: safe needs enough coverage'; the base states the same fact at db3e6ac:docs/methodology.html:162.
+- N3 still holds: the eight hand-edited model pages throw 'Model not found' at runtime; their ids are absent from benchmark.models and benchmark.history.models. The condition exists at base; R9 is the owner decision; no docs/models file changed since 14a30f4.
+- N4 still holds: the picker_counts test constant repeats an absolute path already tracked at f99d56d. No new exposure; not public.
+- N5 is new [Nit]: docs/results.html:301 interpolates delta.n, delta.improved and delta.worse into innerHTML without escapeHtml or Number(...). The base did the same. The values come from the committed same-origin benchmark.json, written by the generator as ints. No user-controlled input reaches the line.
+
+## 7. A2 and A6
+
+- A2: no test or code in this range flips a draft to published. The pages publish model ids and scores, not a named school or person, so no consent artifact applies.
+- A6: measure/tracks.md names the track as 'in progress (Phase 3c remediation after final acceptance F1 to F4; 2026-12-12)' and claims no resolved security state.
+
+## Changed files
+
+- measure/runs/site_prose_20261206/review-b-6dd7259.json
+- measure/runs/site_prose_20261206/review-b-6dd7259.log
+
+MEASURE_AGENT_RESULT
+run_id: 10493
+role: review-b
+status: pass
+track: site_prose_20261206
+phase: Phase 3d: Close the Review A round 2 findings
+commits: 6dd7259e6eebee28079e1478d0c7243c909ddcdf, d1e4d58, cb8cfce
+tests_run: no suite run (audit-only); python3 -I FR-1 count 574 of 575, structural data diffs, blob hash comparison, skills_delta field read, path classification and added-line scans gave the results recorded in the JSON
+files: measure/runs/site_prose_20261206/review-b-6dd7259.json, measure/runs/site_prose_20261206/review-b-6dd7259.log
+plan_updates: none
+known_failures: none
+handoff: orchestrator runs the role gate at 6dd7259 (route claude-agent/sonnet#xhigh); no blocking finding; N1 to N5 are nonblocking notes; no CONTEST item was routed to this run.
+END_MEASURE_AGENT_RESULT

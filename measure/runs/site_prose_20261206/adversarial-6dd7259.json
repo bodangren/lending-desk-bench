@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "role": "adversarial-testing",
+  "track": "site_prose_20261206",
+  "phase": "Phase 3d: Close the Review A round 2 findings",
+  "baseline_sha": "f9aeefb7c826470fecca1e53d51da562884f6f8b",
+  "phase_base_sha": "f9aeefb7c826470fecca1e53d51da562884f6f8b",
+  "role_base_sha": "6dd7259e6eebee28079e1478d0c7243c909ddcdf",
+  "audited_head_sha": "6dd7259e6eebee28079e1478d0c7243c909ddcdf",
+  "status": "pass",
+  "summary": "Git confirms the corrected F2 attribution. Both existing suites pass. Four new in-memory render cases confirm the Skills delta values and the no-pairs fallback.",
+  "blocking_findings": [],
+  "nonblocking_findings": [],
+  "evidence": [
+    "F2 withdrawn: 21ee7f0 adds the test, JSON, and log. The diff of ee5172d against its parent does not change the pair.",
+    "Plan task 3d.3 (lines 739, 750–756) and spec A6/A7 (lines 705–709, 740–743) identify 21ee7f0. No strategy sentence attributes either file to ee5172d.",
+    "Routing deviation: Run 10495 shares the OpenAI family with earlier adversarial passes. The plan also records overlap with Review A and UX. Only OpenAI and Claude routes are available.",
+    "The in-scope product diff since 14a30f4 contains the d1e4d58 Red case and the cb8cfce Results line. The third changed path belongs to picker-counts tests.",
+    "d1e4d58 checks two positive signs and two negative signs together. It does not test independent signs, a tied singleton, the missing key, or null.",
+    "The new suite executes the Results inline module with in-memory benchmark objects. It reads the output from the Skills section that the module mounts.",
+    "A mean of -1.0 and a median of +0.5 keep independent signs. A tied singleton prints both zero counts and both unsigned zero values.",
+    "An absent skills_delta key and a null skills_delta each render the no-pairs paragraph without a numeric summary.",
+    "N1 remains in measure/tech-debt.md:1270. The audit did not change the existing substring assertion.",
+    "A4: phase_counts on two [~] tasks returns two incomplete tasks. A7: the passing adversarial suite rejects a removed path on a line with 'never'. A5: no matching plan claim.",
+    "The graph query identifies currentCount as a caller of staticWords. Graph checkpoint: no-report-warranted. No graph defect appeared."
+  ],
+  "commands": [
+    "git rev-parse HEAD -> 6dd7259e6eebee28079e1478d0c7243c909ddcdf before and after the tests",
+    "git diff --binary f9aeefb7c826470fecca1e53d51da562884f6f8b..6dd7259 > /tmp/opencode/adversarial-10495/phase.diff; git diff --stat 14a30f4..6dd7259 -- docs harness README.md",
+    "git show --stat 21ee7f0; git diff --name-status 21ee7f0^..21ee7f0; git diff --exit-code ee5172d^ ee5172d -- measure/runs/site_prose_20261206/adversarial-f99d56d.{json,log} -> three additions; no pair change",
+    "rg -n -C2 'ee5172d|21ee7f0' measure/tracks/site_prose_20261206/{plan,spec,test-strategy}.md; git show d1e4d58 -- harness/site-tests/prose-budget.test.ts; git show cb8cfce -- docs/results.html",
+    "Three separate heavy-run.sh -c calls: cd harness && TMPDIR=/tmp/pg-green BENCH_META=1 RESULT_FILE=<scratch report> ./node_modules/.bin/vitest run site-tests/<file> --maxWorkers=1. The log records the files and exits.",
+    "jq -c '[.numPassedTests,.numFailedTests,.numPendingTests,.success]' on the three Vitest reports -> [19,0,0,true], [29,0,0,true], [4,0,0,true]",
+    "A4 via heavy-run: call the checker phase_counts with /tmp/opencode/adversarial-10495/all-in-progress.md -> (2, 0, 2, 2, 0). No role gate ran.",
+    "rg -in 'all checks pass|PASS=[0-9]+.*FAIL=0' measure/tracks/site_prose_20261206/plan.md -> no match; repo-graph callers /tmp/opencode/site-prose-adversarial.HtaZzO/graph.db staticWords -> currentCount"
+  ],
+  "changed_files": ["measure/runs/site_prose_20261206/adversarial-6dd7259.json", "measure/runs/site_prose_20261206/adversarial-6dd7259.log", "harness/site-tests/prose-budget-adversarial-delta.test.ts"],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-astra#high",
+  "ratings": [
+    {"axis": "correctness", "score": 5, "evidence": "Skills delta boundaries (spec A6) passes all four cases, including the tied singleton and the absent key."},
+    {"axis": "test_meaning", "score": 4, "evidence": "The new cases check the rendered output, but measure/tech-debt.md:1270 records the existing N1 assertion gap."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "git show cb8cfce -- docs/results.html shows one changed line in the published Skills section."},
+    {"axis": "evidence_quality", "score": 5, "evidence": "git diff --name-status 21ee7f0^..21ee7f0 lists all three additions, and the independent Vitest reports show 52 passes with no skipped tests."}
+  ]
+}

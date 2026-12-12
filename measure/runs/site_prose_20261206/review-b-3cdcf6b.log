@@ -1,0 +1,79 @@
+# Review B — site_prose_20261206 Phase 3c (round 3)
+
+- Route: opencode/deepseek-v4.1-flash#high (no duel)
+- Track: site_prose_20261206
+- Phase: Phase 3c: Review and acceptance after the fix round
+- Task: 3e.1 Phase acceptance support, Review B round 3
+- Audited HEAD: 3cdcf6b5d30188d2c02dba618f89177223345834 (`git rev-parse HEAD` confirms; HEAD is current on main)
+- phase_base_sha: 93b630b1a36a8ab396f899d8e7505378dcb70b6e
+- role_base_sha: f99d56d25df4c6f14ebcfcaa9e10e438179ac17e
+- Range under audit: f99d56d..HEAD for the product diff, and 93b630b..HEAD for the phase.
+- Commits of this track in the range: Red d1e4d58 (test), Green cb8cfce (docs/results.html), records a707196 and 3cdcf6b (plan only).
+- Working tree: only the PM-owned untracked paths (.opencode/, harness/harness/, harness/wt.txt).
+- Audit-only: no production, test, plan or registry edit, no commit.
+
+## Verdict
+
+pass. No blocking finding. Four nonblocking notes: N1 to N3 carried from round 2 and still true, plus one new note (N4).
+
+## Checks
+
+### 1. The change adds no security sink
+
+- `git diff f99d56d 3cdcf6b -- docs/results.html` changes one line, :301.
+- The line reads: `Skills runs delta: ${delta.mean > 0 ? "+" : ""}${delta.mean.toFixed(1)} mean, ${delta.median > 0 ? "+" : ""}${delta.median.toFixed(1)} median, ${delta.n} models, ${delta.improved} improved, ${delta.worse} worse`.
+- Types in docs/assets/data/benchmark.json: n int 12, mean float 3.6, median float 3.6, improved int 11, worse int 1.
+- The generator builds them at harness/export-site-data.py:706-740 as len, round of fmean and median, and two sums; :1002 writes the dict.
+- `toFixed(1)` returns digits, a sign and one decimal. `n` and the two counts render as numbers. A string value would throw at `toFixed` before any markup could render, and a string cannot pass `> 0` to add a `+`. So the line cannot carry markup.
+- Input path: docs/results.html:50 calls `loadData()`; docs/assets/js/site.js:110-118 fetches `../data/benchmark.json`, a committed file. The page reads no query string, storage or message. site.js:224 reads `location.pathname` only for the nav.
+- The model names in the same block keep `escapeHtml` (docs/results.html:306).
+
+### 2. Leak scan of the product diff
+
+- `git diff f99d56d 3cdcf6b -- docs harness README.md` holds 12 paths. The site_prose commits touch only docs/results.html and harness/site-tests/prose-budget.test.ts. The other hunks come from the picker_counts track commits in the same linear history.
+- Added lines hold no /home/, /Users/, /tmp/, email, api key, password, Bearer, sk-, ghp_, AKIA, private-key marker or URL.
+- The name `daniebo` appears only in the jobs path. That path is already tracked at f99d56d:harness/model-guide/ingest.py:44 and harness/cron-daily.sh:759. The new use at harness/tests/meta/picker-counts-adversarial.test.ts:48 adds no new exposure (N4).
+- The picker_counts data rebuilds (evidence.json, real-work.json, model-guide.json, docs/index.html dates) hold dates, hashes and counts only. Their review is measure/runs/picker_counts_20261212/review-a-8200582.json.
+- harness/export-evidence.py:2136-2140 adds a constant WHERE clause with no bound parameter and no user value. It is read-only, not an injection sink, not a migration.
+
+### 3. Removal set and keep list
+
+- `test -e` reports ABSENT for docs/real-work.html, docs/review.html, harness/model-guide/pages/real-work.html and harness/model-guide/pages/review.html.
+- A grep of harness and docs scripts finds no builder of those pages. The only hits are negative fixtures in harness/site-tests and harness/schedule-tests.
+- harness/cron-daily.sh:98-107 publishes data files and docs/index.html only.
+- K1: docs/index.html:80 board-frozen note, docs/results.html:66 `escapeHtml(BOARD_FROZEN_NOTE)`, docs/assets/js/site.js:39.
+- K2: docs/results.html:96 heatmap, :105 trust-table, :107 and :292 trust-failures.
+- K3: docs/index.html:33 section id=model-guide, Evidence column :43, Evidence date column :44.
+- K4: docs/assets/data/tracks.json holds bugfix, tests, change and docs-and-ops; docs/tracks.html renders them.
+- K5: docs/models/ holds 27 html files (26 model pages plus index.html).
+
+### 4. The new test
+
+- The added block is harness/site-tests/prose-budget.test.ts:654-706.
+- It imports docs/assets/js/site.js through `pathToFileURL`, runs the page module with an in-memory `document`, and stubs `loadData`, `setActiveNav`, `initSortable` and `chartDefaults`.
+- It asserts `+3.6 mean`, `+3.6 median`, `12 models`, `11 improved`, `1 worse`, then `-1.2 mean` and `-0.4 median` with no `+`.
+- A grep finds no child_process, spawn, execSync, http, https or fetch. The `exec` hits are `regex.exec`.
+- `git diff --stat` reads `54 +`, so the change deletes no assertion and weakens no budget.
+- Failing first: `git show d1e4d58:docs/results.html` line 301 lacks the signs, the improved count and the worse count, so the new assertions fail at d1e4d58.
+
+### 5. Gate
+
+```
+TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh \
+  -c "cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && \
+      BENCH_META=1 npx vitest run site-tests/prose-budget.test.ts --maxWorkers=1"
+```
+
+Exit code 0. `Test Files 1 passed (1)`, `Tests 29 passed (29)`. A verbose rerun prints the named case `keeps the printed Skills delta values and their signs (final acceptance F1)`.
+
+### 6. Notes
+
+- N1 still holds: docs/methodology.html has no `low coverage is unproven` sentence; the budget keeps one word of headroom (fixture currentCount 574 against the floor 575). The unproven state stays visible at docs/results.html:235, :241 and :256.
+- N2 still holds: docs/methodology.html:73 adds the coverage fact, and db3e6ac:docs/methodology.html:162 states it too.
+- N3 still holds: docs/models/omen-alpha.html:55 and seven more pages still throw `Model not found`, and a python3 check finds the eight ids in neither benchmark.models nor benchmark.history.models.
+- N4 is new: the range carries picker_counts commits, and their test path constant repeats a path already tracked at f99d56d. No new exposure.
+
+### 7. A2 and A6
+
+- A2: no test or code in this range flips a draft to published. The page publishes model ids and scores, not a named school or person. No consent artifact applies.
+- A6: measure/tracks.md:17 says `in progress (Phase 3c remediation after final acceptance F1 to F4; 2026-12-12)` and claims no resolved security state. The F1 case it names is green in the gate.

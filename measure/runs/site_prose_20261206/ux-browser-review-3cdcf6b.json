@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "role": "ux-browser-review",
+  "track": "site_prose_20261206",
+  "phase": "Phase 3c: Review and acceptance after the fix round",
+  "baseline_sha": "93b630b1a36a8ab396f899d8e7505378dcb70b6e",
+  "phase_base_sha": "93b630b1a36a8ab396f899d8e7505378dcb70b6e",
+  "role_base_sha": "3cdcf6b5d30188d2c02dba618f89177223345834",
+  "audited_head_sha": "3cdcf6b5d30188d2c02dba618f89177223345834",
+  "head_current_at_start": true,
+  "head_current": false,
+  "current_head_sha": "6ff6f786dd6539352e2709ef11af517b4bece4b9",
+  "audited_ui_current": true,
+  "route": "openai/gpt-6.2-sol#high",
+  "project_dev_url": "http://127.0.0.1:8123",
+  "status": "pass",
+  "summary": "The Results page restores both plus signs and both counts at 1280×800 and 390×844. The Skills runs card has no horizontal overflow.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "N2 remains prior debt: The Overview Evidence cell requires local horizontal scroll. This round does not recheck Overview.",
+    "N4 remains prior debt: The earlier audit records mobile Results chart clipping. This round does not change the chart or its layout.",
+    "N5 remains prior debt: The Models routes lack a current nav highlight. This round does not recheck those routes."
+  ],
+  "evidence": [
+    "HEAD matched 3cdcf6b at entry. During the review, 6ff6f78 added only picker_counts audit records. Git confirms no change to docs/, harness/ or README.md.",
+    "The server returned 200. The served Results and Methodology pages, benchmark data, shared CSS, site module and Chart script match the audited files.",
+    "The exact product diff for cb8cfce changes only the Skills delta expression. The browser evidence from round 2 remains the reference for the other pages.",
+    "At both widths, the page has one nav and one hero. Only Results has the active class and aria-current=page. The mobile nav links wrap into two rows.",
+    "The card follows Domain trust and contains its heading, note, delta and 12 model rows. The DOM has one Skills runs card and no card nested inside it.",
+    "The exact restored line is \"Skills runs delta: +3.6 mean, +3.6 median, 12 models, 11 improved, 1 worse\". Both accessibility snapshots expose the full line.",
+    "The delta occupies one line at 1280 px and two lines at 390 px. Delta client and scroll widths match at 1073 px and 311 px, respectively.",
+    "Card client and scroll widths match at 1118 px and 356 px. Document client and scroll widths match the viewport at 1280 px and 390 px.",
+    "Score & economics, Domain heatmap and Domain trust remain in the heading order. The Domain trust note and the How the verdict rule works link remain visible.",
+    "The four PNGs show the top of both viewports and both complete Skills runs cards. The mobile card capture extends below the viewport.",
+    "The browser review passes for 3cdcf6b. The UX role gate also passes. The orchestrator must verify the records-only advance before it rebinds this result."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git rev-parse 93b630b; git status --short; git diff --name-status 93b630b..3cdcf6b",
+    "git diff 93b630b..3cdcf6b -- docs; git diff cb8cfce^ cb8cfce -- docs/results.html; git diff --stat f99d56d..3cdcf6b -- docs",
+    "curl -fsS and cmp with git show for results.html, methodology.html, benchmark.json, site.css, site.js and chart.umd.min.js",
+    "~/.kimi-webbridge/bin/kimi-webbridge status; WebBridge navigate, snapshot, click and close_session",
+    "heavy-run.sh -c '/usr/bin/google-chrome --headless=new --disable-gpu --hide-scrollbars --remote-debugging-address=127.0.0.1 --remote-debugging-port=9237 --user-data-dir=/tmp/opencode/chrome-profile-ux-round3 about:blank'",
+    "Node.js and Chrome DevTools Protocol: Emulation.setDeviceMetricsOverride, Runtime.evaluate, Page.captureScreenshot and Accessibility.getFullAXTree",
+    "Node.js and Chrome DevTools Protocol: Input.dispatchKeyEvent, Fetch.enable, Fetch.fulfillRequest, Fetch.disable and Browser.close",
+    "Python and Pillow: check PNG dimensions and read the accessibility snapshots; read all four screenshots",
+    "git rev-parse HEAD; git log --oneline 3cdcf6b..HEAD; git diff --name-status 3cdcf6b..HEAD; git diff --exit-code 3cdcf6b HEAD -- docs harness README.md",
+    "PROJECT_DEV_URL=http://127.0.0.1:8123 python3 ~/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --repo . --role ux-browser-review --track site_prose_20261206 --phase 'Phase 3c: Review and acceptance after the fix round' --baseline 93b630b --result-file measure/runs/site_prose_20261206/ux-browser-review-3cdcf6b.json --log-file measure/runs/site_prose_20261206/ux-browser-review-3cdcf6b.log"
+  ],
+  "changed_files": [
+    "measure/runs/site_prose_20261206/ux-browser-review-3cdcf6b.json",
+    "measure/runs/site_prose_20261206/ux-browser-review-3cdcf6b.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "ux_applicability": "applicable",
+  "webbridge_status": "healthy",
+  "webbridge_evidence": {
+    "screenshots": [
+      "/tmp/opencode/ux-round3/results-1280x800-top.png",
+      "/tmp/opencode/ux-round3/results-1280x800-skills-card.png",
+      "/tmp/opencode/ux-round3/results-390x844-top.png",
+      "/tmp/opencode/ux-round3/results-390x844-skills-card.png"
+    ],
+    "accessibility_snapshots": [
+      "/tmp/opencode/ux-round3/results-1280x800-ax.json",
+      "/tmp/opencode/ux-round3/results-390x844-ax.json"
+    ],
+    "interactions": [
+      "Kimi WebBridge opened Results and followed How the verdict rule works to /methodology.html#domain-trust. Chrome DevTools captured the exact viewport sizes.",
+      "Chrome Tab reached the verdict rule link with a visible solid outline at both widths. Enter opened the Domain trust anchor.",
+      "/tmp/opencode/ux-round3/results-1280x800-keyboard.json",
+      "/tmp/opencode/ux-round3/results-390x844-keyboard.json",
+      "At 390×844, a paused benchmark response showed the loading message. A controlled 503 replaced it with the load error.",
+      "An empty Skills response showed both fallback messages in the card. Removing the interception restored the live values.",
+      "/tmp/opencode/ux-round3/results-390x844-states.json"
+    ]
+  }
+}

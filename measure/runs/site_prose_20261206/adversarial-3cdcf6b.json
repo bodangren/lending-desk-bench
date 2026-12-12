@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "role": "adversarial-testing",
+  "track": "site_prose_20261206",
+  "phase": "Phase 3c: Review and acceptance after the fix round",
+  "baseline_sha": "93b630b1a36a8ab396f899d8e7505378dcb70b6e",
+  "phase_base_sha": "93b630b1a36a8ab396f899d8e7505378dcb70b6e",
+  "role_base_sha": "3cdcf6b5d30188d2c02dba618f89177223345834",
+  "audited_head_sha": "3cdcf6b5d30188d2c02dba618f89177223345834",
+  "status": "fail",
+  "summary": "The Results restoration and all targeted suites pass. The F2 provenance check fails: 21ee7f0 adds the adversarial test and both audit records, not the test alone.",
+  "blocking_findings": [
+    "F2 [Blocker] adversarial-testing: plan.md:750-756 and spec.md:704-707 attribute the adversarial result pair to ee5172d. Both Git tree diffs show that 21ee7f0 adds the test and the pair, and ee5172d does not change the pair."
+  ],
+  "nonblocking_findings": [
+    "N1 [Nit] adversarial-testing: prose-budget.test.ts:700 accepts 11 worse when it expects 1 worse. An isolated mutation confirms the substring match. The HEAD output is correct. Route this test gap to tech debt."
+  ],
+  "evidence": [
+    "The phase diff compares 93b630b to 3cdcf6b. The Results and site test diff passes git diff --check.",
+    "The pre-fix scratch run uses the d1e4d58 Results page and the same test bytes as 3cdcf6b. The test executes the inline module and checks the rendered arm-b-note.",
+    "The pre-fix run exits 1 on the missing +3.6 mean. The fixed run exits 0 with the same test and the same inputs.",
+    "An independent expression probe compares the exact five labeled values with db3e6ac for the live data and for negative, zero and mixed signs. The null case matches d1e4d58.",
+    "The live paired result shows +3.6 mean, +3.6 median, 12 models, 11 improved and 1 worse.",
+    "The Results counted text and collected notes match before and after the fix. The inline module adds 0 counted words.",
+    "The live count is 476 HTML words plus 98 data words, across 31 pages. The total is 574 of 575.",
+    "An independent HTML parse finds 14 applicable static notes. Each has 4 to 10 words and a declared label on its own page.",
+    "The budget suite also checks literal notes inside templates: its collector returns 19 notes with zero label failures. The fixture and note collector do not change in the remediation.",
+    "prose-budget-adversarial.test.ts:95-101 adds two words to benchmark.purpose. The budget rejects 576 words even after an in-memory recount.",
+    "prose-budget-adversarial.test.ts:103-107 adds two words to an Overview table body cell. The budget rejects 576 words even after an in-memory recount.",
+    "prose-budget-adversarial.test.ts:128-155 replaces the Domain pass rates chart title with prose. The budget stays green, but the exact Chart title assertion rejects the change.",
+    "prose-budget-adversarial.test.ts:160-169 splits a Results note across two paragraphs without changing the total. The size check rejects the first fragment and the label check rejects the second.",
+    "prose-budget-adversarial.test.ts:171-178 inserts a nine-word note with a Methodology label on Results. The size and budget checks pass, but the own-page label check rejects it.",
+    "The keep test accepts a wrong count of 11 worse in a scratch page. The independent HEAD probe checks exact fields and reports the correct count.",
+    "The A4 all-[~] phase probe fails with two incomplete tasks. The A7 pipeline probe rejects real-work.html on a line with never. The gate exclusions stay unchanged.",
+    "The A5 phrase scan finds no matching plan claim. The separate F2 tree check disproves the artifact attribution in the plan and spec.",
+    "Both artifact paths are absent at 21ee7f0^ and present at 21ee7f0. The same blob IDs appear at ee5172d and its parent.",
+    "The build graph confirms that currentCount calls staticWords and noteFailures calls whyNoteFails. Checkpoint: no-report-warranted.",
+    "After the test runs, HEAD advances to 6ff6f78. The new commit changes only eight picker track run records. This audit remains bound to 3cdcf6b."
+  ],
+  "commands": [
+    "git diff --binary 93b630b..3cdcf6b > /tmp/opencode/site-prose-adversarial.HtaZzO/phase.diff; git diff --check 93b630b..3cdcf6b -- docs harness",
+    "TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && BENCH_META=1 npx vitest run site-tests/prose-budget-adversarial.test.ts --maxWorkers=1\" -> exit 0, 19 passed",
+    "Through heavy-run, run BENCH_META=1 npx vitest run <file> --maxWorkers=1 for site-tests/prose-budget.test.ts, site-tests/one-header.test.ts and model-guide-tests/update-pages.test.ts -> exits 0, 29, 8 and 7 passed",
+    "Scratch Git archive at /tmp/opencode/site-prose-adversarial.HtaZzO/snapshot; compare test blobs, swap only docs/results.html, and run focused Vitest -> pre-fix exit 1, fixed exit 0",
+    "Node VM probes of the committed delta expressions and the live prose counter; Python HTMLParser probe of fixture note labels -> delta-parity.out, budget-probe.out and static-notes.out in the scratch directory",
+    "Scratch Vitest mutation: prepend 1 to the rendered worse count and filter to the new keep case -> exit 0",
+    "Run the review-a role gate with a private plan that has only two [~] tasks -> exit 1, two incomplete tasks",
+    "rg -ni 'all checks pass|PASS=[0-9]+.*FAIL=0' measure/tracks/site_prose_20261206/plan.md -> exit 1, no match",
+    "git show --format= --name-only 21ee7f0; git show --format= --name-only ee5172d; git --no-replace-objects diff-tree --no-commit-id -r --no-renames --name-status <commit>^ <commit>; git ls-tree -r <commit>",
+    "repo-graph scan harness /tmp/opencode/site-prose-adversarial.HtaZzO/graph.db; repo-graph callers <db> staticWords; repo-graph callers <db> whyNoteFails",
+    "git rev-parse HEAD; git diff --name-status 3cdcf6b..6ff6f78"
+  ],
+  "changed_files": [
+    "measure/runs/site_prose_20261206/adversarial-3cdcf6b.json",
+    "measure/runs/site_prose_20261206/adversarial-3cdcf6b.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "retry_audit",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis": "correctness", "score": 4, "evidence": "The exact-field expression probe matches the base, but Git disproves the F2 attribution in plan.md:755."},
+    {"axis": "test_meaning", "score": 4, "evidence": "The pre-fix keep case fails on the missing sign, but prose-budget.test.ts:700 accepts the wrong count mutation."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "The audit writes only the required JSON and log under measure/runs/site_prose_20261206."},
+    {"axis": "evidence_quality", "score": 5, "evidence": "The log lists the exact commit tree changes, the before and after test exits, and the computed word count."}
+  ]
+}

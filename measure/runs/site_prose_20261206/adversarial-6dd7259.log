@@ -1,0 +1,49 @@
+run_id: 10495
+Route: openai/gpt-6.2-astra#high
+Audited HEAD: 6dd7259e6eebee28079e1478d0c7243c909ddcdf
+Routing deviation: Earlier adversarial passes used the same provider family. Only OpenAI and Claude routes are available.
+phase_base_sha: f9aeefb7c826470fecca1e53d51da562884f6f8b
+role_base_sha: 6dd7259e6eebee28079e1478d0c7243c909ddcdf
+Scratch directory: /tmp/opencode/adversarial-10495
+
+F2 withdrawn: git diff --name-status 21ee7f0^..21ee7f0 shows three additions:
+A harness/site-tests/prose-budget-adversarial.test.ts
+A measure/runs/site_prose_20261206/adversarial-f99d56d.json
+A measure/runs/site_prose_20261206/adversarial-f99d56d.log
+git show --stat 21ee7f0: 3 files changed, 376 insertions(+).
+git diff --exit-code ee5172d^ ee5172d -- measure/runs/site_prose_20261206/adversarial-f99d56d.{json,log}: exit 0.
+The plan gives the correct attribution at lines 750–756 and 789. Spec A6 and A7 agree. The strategy contains neither SHA.
+
+The following commands ran separately from the repository root. Each used the wrapper and one worker:
+TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd /home/daniebo/Desktop/lending-desk-bench/harness && TMPDIR=/tmp/pg-green BENCH_META=1 RESULT_FILE=/tmp/opencode/adversarial-10495/existing-adversarial.json ./node_modules/.bin/vitest run site-tests/prose-budget-adversarial.test.ts --maxWorkers=1'
+Test Files 1 passed (1); Tests 19 passed (19); exit 0.
+TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd /home/daniebo/Desktop/lending-desk-bench/harness && TMPDIR=/tmp/pg-green BENCH_META=1 RESULT_FILE=/tmp/opencode/adversarial-10495/existing-budget.json ./node_modules/.bin/vitest run site-tests/prose-budget.test.ts --maxWorkers=1'
+Test Files 1 passed (1); Tests 29 passed (29); exit 0.
+TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd /home/daniebo/Desktop/lending-desk-bench/harness && TMPDIR=/tmp/pg-green BENCH_META=1 RESULT_FILE=/tmp/opencode/adversarial-10495/delta.json ./node_modules/.bin/vitest run site-tests/prose-budget-adversarial-delta.test.ts --maxWorkers=1'
+Test Files 1 passed (1); Tests 4 passed (4); exit 0.
+
+The Red case renders only same-sign means and medians. The added cases use independent signs, a tied singleton, a missing key and a null delta.
+The mixed-sign render prints -1.0 mean, +0.5 median, 3 models, 2 improved, 1 worse.
+The singleton render prints a pair count of one, two unsigned zero values and two zero counts.
+Both missing-value cases show the no-pairs paragraph without a numeric summary.
+The tests run the committed inline module in memory. They do not write a published page, generator, or data file.
+N1 remains in measure/tech-debt.md:1270. No change to its test.
+A4: phase_counts returns (2, 0, 2, 2, 0) for two [~] tasks, with two incomplete tasks. The role gate did not run.
+A7: prose-budget-adversarial.test.ts:248 rejects a removed path on a line with 'never'.
+A5: the plan phrase scan has no match.
+Build graph: currentCount calls staticWords. Checkpoint: no-report-warranted; the query reported the expected edge.
+
+MEASURE_AGENT_RESULT
+run_id: 10495
+role: measure-adversarial-testing
+status: pass
+track: site_prose_20261206
+phase: Phase 3d: Close the Review A round 2 findings
+commits: none
+tests_run: Three heavy-run Vitest commands: adversarial 19 passed; prose budget 29 passed; new Skills delta cases 4 passed. Each exited 0.
+files: measure/runs/site_prose_20261206/adversarial-6dd7259.json; measure/runs/site_prose_20261206/adversarial-6dd7259.log; harness/site-tests/prose-budget-adversarial-delta.test.ts
+plan_updates: none
+known_failures: No blocking findings. N1 remains recorded as tech debt.
+handoff: Orchestrator: commit both audit records and the new test. F2 is withdrawn. The OpenAI family overlap is recorded.
+END_MEASURE_AGENT_RESULT
+RESULT: PASS

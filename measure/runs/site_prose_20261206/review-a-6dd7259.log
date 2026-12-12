@@ -1,0 +1,141 @@
+Run ID: 10492 (run_id 10492)
+Route: openai/gpt-6.2-astra#high
+Phase base: f9aeefb7c826470fecca1e53d51da562884f6f8b
+Role base and audited head: 6dd7259e6eebee28079e1478d0c7243c909ddcdf
+
+Run 10492. HEAD equals the supplied role base. The parent of 2f7fc69 equals the supplied phase base. The exact phase diff has 142 paths.
+The integration diff from 14a30f4 has 69 paths: two site_prose paths, one picker_counts test and 66 Measure records. No product or test file changed after 3cdcf6b.
+FR-1/FR-9: An independent Python counter read Git blobs for all 31 HEAD pages and the two JSON files. It retained raw entity tokens and titles and excluded the specified blocks and numeric tokens.
+HEAD: 476 HTML + 90 benchmark + 8 tracks = 574. The fixture currentCount is 574. Base db3e6ac: 5390 + 344 + 22 = 5756. The budget is 575. The worked example gives 32.
+FR-2: The fixture covers 31 pages and 12 shared-note entries. The tests check lengths, labels in their owning elements and shared-note conditions. The literal notes and ledes match 14a30f4.
+The Overview notes describe the guide, latest scores and usage plot. Methodology describes the task, grading steps, domains, trust rule and cost unit. These statements match their named elements.
+Results distinguishes score and heatmap from the A–H trust matrix. Safe requires coverage and no failures. The track notes identify the scoring axes. The history note identifies unranked Pi results.
+The model domain notes describe their checks. The history-only lede points to the history section. The frozen note and failure-mode list retain their specified exceptions.
+FR-2/FR-3: The populated Skills line labels five plain values. Its p.muted wrapper does not turn numeric results into explanatory prose. A6 requires those values and signs.
+The fixture excludes template expressions from literal notes. The collector implements that rule. The new test separately executes the Results module. The six-word literal fallback names the empty Skills state.
+FR-3/FR-4: Base lines 309–315 and HEAD lines 298–306 read the same five values. Both sign branches test > 0. Both format mean and median to one decimal place. The labels are shorter.
+Live replay: +3.6 mean, +3.6 median, 12 models, 11 improved, 1 worse. Mixed signs, zero, rounding and zero improved also matched base. The null fallback did not change.
+Since 14a30f4 no other published line changed. Across the phase, the earlier failure-mode fallback also restores base behavior. The three Overview date cells belong to picker_counts.
+FR-5/FR-8: 67b1b7a changed the export and its two outputs together. The phase's structural data diff contains only the five empty strings and generated_at changes. No generator or model page changed after 14a30f4.
+FR-6: The passing suite checks the five nav labels, frozen note, hero, methodology grid, probe map and Results import. The delta uses the existing producer at harness/export-site-data.py:706,1002.
+FR-7: The base already printed both counts. The restored numbers report measurements, not a new claim or volunteered weakness. The rebind changes no benchmark result.
+3d.1 and 3d.2: red-f9aeefb.log records two failures. green-5adcc01.log records 28 passes and the restored fields. The current 29-case run includes the final F1 case.
+3d.3: 21ee7f0 added the adversarial test and both f99d56d artifacts. ee5172d did not touch that pair. N2 withdrawn: the earlier Review A report attributed the pair to the wrong commit.
+3c.10/11: The local ignored red-final-f1.log records exit 1 before the Red commit. Replaying d1e4d58 independently confirms the missing signs and counts. The Green test passes at HEAD.
+A7: plan.md:1030 has 3c.12 in progress. At :1040 Closeout is not a phase. Final acceptance is a workflow step after six fresh phase results. At :1055 task 3e.3 is deferred.
+Earlier N5 no longer applies to the plan. The f6ef239 acceptance verified prior test records, not fresh runs. The earlier coverage ruling does not replace the current audits.
+Existing debt F14/F15 remains at measure/tech-debt.md:1071–1081. An in-memory missing-block fixture passes the weak presence check but fails the fallback assertion. The generator check still matches only the arms key spelling.
+Adversarial N1 at measure/tech-debt.md:1270 records the substring assertion that accepts 11 worse for 1 worse. Direct comparison confirms 1 worse at HEAD. No CONTEST item was routed.
+Family deviation: Review A, Review C, adversarial and UX share OpenAI. Review B uses Claude. Only these two families were available. DeepSeek wrote both the F1 Red and Green changes.
+No governed TypeScript export changed. No graph.db exists. The Results consumer reads the unchanged paired_skills_delta contract. Build-graph checkpoint: no-report-warranted. No role gate ran.
+
+Integration diff, every path (14a30f4..6dd7259):
+site_prose governed: docs/results.html
+site_prose governed: harness/site-tests/prose-budget.test.ts
+picker_counts other track: harness/tests/meta/picker-counts-adversarial.test.ts
+Measure record: measure/archive/picker_counts_20261212/automation-supervisor-closeout-manifest.json
+Measure record: measure/archive/picker_counts_20261212/metadata.json
+Measure record: measure/archive/picker_counts_20261212/plan.md
+Measure record: measure/archive/picker_counts_20261212/spec.md
+Measure record: measure/archive/picker_counts_20261212/test-strategy.md
+Measure record: measure/index.md
+Measure record: measure/runs/picker_counts_20261212/adversarial-24092ac.json
+Measure record: measure/runs/picker_counts_20261212/adversarial-24092ac.log
+Measure record: measure/runs/picker_counts_20261212/adversarial-3cdcf6b.json
+Measure record: measure/runs/picker_counts_20261212/adversarial-3cdcf6b.log
+Measure record: measure/runs/picker_counts_20261212/adversarial-8200582.json
+Measure record: measure/runs/picker_counts_20261212/adversarial-8200582.log
+Measure record: measure/runs/picker_counts_20261212/adversarial-a00fdc9.json
+Measure record: measure/runs/picker_counts_20261212/adversarial-a00fdc9.log
+Measure record: measure/runs/picker_counts_20261212/closeout-6d4b8c3.json
+Measure record: measure/runs/picker_counts_20261212/closeout-6d4b8c3.log
+Measure record: measure/runs/picker_counts_20261212/closeout-project-gate-43d1ed0.log
+Measure record: measure/runs/picker_counts_20261212/final-accept-gate-change-eb30f76.log
+Measure record: measure/runs/picker_counts_20261212/final-accept-gate-logic-eb30f76.log
+Measure record: measure/runs/picker_counts_20261212/final-acceptance-0b51dde.json
+Measure record: measure/runs/picker_counts_20261212/final-acceptance-0b51dde.log
+Measure record: measure/runs/picker_counts_20261212/final-acceptance-aa0948d.json
+Measure record: measure/runs/picker_counts_20261212/final-acceptance-aa0948d.log
+Measure record: measure/runs/picker_counts_20261212/final-acceptance-c256efe.json
+Measure record: measure/runs/picker_counts_20261212/final-acceptance-c256efe.log
+Measure record: measure/runs/picker_counts_20261212/final-acceptance-eb30f76.json
+Measure record: measure/runs/picker_counts_20261212/final-acceptance-eb30f76.log
+Measure record: measure/runs/picker_counts_20261212/phase-acceptance-p1-3d8b1cc.json
+Measure record: measure/runs/picker_counts_20261212/phase-acceptance-p1-3d8b1cc.log
+Measure record: measure/runs/picker_counts_20261212/phase-acceptance-p1-6ff6f78.json
+Measure record: measure/runs/picker_counts_20261212/phase-acceptance-p1-6ff6f78.log
+Measure record: measure/runs/picker_counts_20261212/phase-acceptance-p1-8200582.json
+Measure record: measure/runs/picker_counts_20261212/phase-acceptance-p1-8200582.log
+Measure record: measure/runs/picker_counts_20261212/phase-acceptance-p2-3d8b1cc.json
+Measure record: measure/runs/picker_counts_20261212/phase-acceptance-p2-3d8b1cc.log
+Measure record: measure/runs/picker_counts_20261212/phase-acceptance-p2-6ff6f78.json
+Measure record: measure/runs/picker_counts_20261212/phase-acceptance-p2-6ff6f78.log
+Measure record: measure/runs/picker_counts_20261212/phase-acceptance-p2-8200582.json
+Measure record: measure/runs/picker_counts_20261212/phase-acceptance-p2-8200582.log
+Measure record: measure/runs/picker_counts_20261212/phase-acceptance-p3-3d8b1cc.json
+Measure record: measure/runs/picker_counts_20261212/phase-acceptance-p3-3d8b1cc.log
+Measure record: measure/runs/picker_counts_20261212/review-a-24092ac.json
+Measure record: measure/runs/picker_counts_20261212/review-a-24092ac.log
+Measure record: measure/runs/picker_counts_20261212/review-a-3cdcf6b.json
+Measure record: measure/runs/picker_counts_20261212/review-a-3cdcf6b.log
+Measure record: measure/runs/picker_counts_20261212/review-a-8200582.json
+Measure record: measure/runs/picker_counts_20261212/review-a-8200582.log
+Measure record: measure/runs/picker_counts_20261212/review-a-a00fdc9.json
+Measure record: measure/runs/picker_counts_20261212/review-a-a00fdc9.log
+Measure record: measure/runs/site_prose_20261206/adversarial-14a30f4.json
+Measure record: measure/runs/site_prose_20261206/adversarial-14a30f4.log
+Measure record: measure/runs/site_prose_20261206/phase-acceptance-p2-95a25fd.json
+Measure record: measure/runs/site_prose_20261206/phase-acceptance-p2-95a25fd.log
+Measure record: measure/runs/site_prose_20261206/review-a-14a30f4.json
+Measure record: measure/runs/site_prose_20261206/review-a-14a30f4.log
+Measure record: measure/runs/site_prose_20261206/review-b-14a30f4.json
+Measure record: measure/runs/site_prose_20261206/review-b-14a30f4.log
+Measure record: measure/runs/site_prose_20261206/review-c-14a30f4.json
+Measure record: measure/runs/site_prose_20261206/review-c-14a30f4.log
+Measure record: measure/runs/site_prose_20261206/ux-browser-review-14a30f4.json
+Measure record: measure/runs/site_prose_20261206/ux-browser-review-14a30f4.log
+Measure record: measure/tech-debt.md
+Measure record: measure/tracks.md
+Measure record: measure/tracks/site_prose_20261206/plan.md
+Measure record: measure/tracks/site_prose_20261206/spec.md
+Measure record: measure/tracks/site_prose_20261206/test-strategy.md
+
+diff --git a/docs/results.html b/docs/results.html
+index f77d8cf..16da009 100644
+--- a/docs/results.html
++++ b/docs/results.html
+@@ -298,7 +298,7 @@
+       const note = document.getElementById("arm-b-note");
+       const delta = data.benchmark.skills_delta;
+       const deltaLine = delta
+-        ? `<p class="muted">Skills runs delta: ${delta.mean.toFixed(1)} mean, ${delta.median.toFixed(1)} median, ${delta.n} models</p>`
++        ? `<p class="muted">Skills runs delta: ${delta.mean > 0 ? "+" : ""}${delta.mean.toFixed(1)} mean, ${delta.median > 0 ? "+" : ""}${delta.median.toFixed(1)} median, ${delta.n} models, ${delta.improved} improved, ${delta.worse} worse</p>`
+         : `<p class="muted">Skills runs show no paired scores</p>`;
+       note.innerHTML = `
+         <h2>Skills runs</h2>
+
+Base db3e6ac:docs/results.html:309-315
+      const note = document.getElementById("arm-b-note");
+      const delta = data.benchmark.skills_delta;
+      const deltaLine = delta
+        ? `<p class="section-lede"><strong>Paired Skills effect:</strong> ${delta.mean > 0 ? "+" : ""}${delta.mean.toFixed(1)} points on average
+           (median ${delta.median > 0 ? "+" : ""}${delta.median.toFixed(1)}) over ${delta.n} models with both arms in the same week;
+           ${delta.improved} improved and ${delta.worse} got worse with skills.</p>`
+        : `<p class="section-lede">No model has both arms in the same week yet.</p>`;
+
+Test Files 1 passed (1); Tests 29 passed (29): prose-budget.test.ts
+Test Files 1 passed (1); Tests 19 passed (19): prose-budget-adversarial.test.ts
+
+MEASURE_AGENT_RESULT
+role: review-a
+status: complete
+track: site_prose_20261206
+phase: Phase 3d: Close the Review A round 2 findings
+commits: none
+tests_run: Heavy-run: prose-budget 29/29; adversarial 19/19. Independent count: 574/575, fixture 574. Base parity passed.
+files_changed: measure/runs/site_prose_20261206/review-a-6dd7259.json, measure/runs/site_prose_20261206/review-a-6dd7259.log
+plan_updates: none
+known_failures: No blocking finding. Previously recorded test gaps remain nonblocking.
+handoff: Run 10492, openai/gpt-6.2-astra#high. Proceed to the orchestrator role gate. Review A shares a family with Review C, adversarial and UX.
+END_MEASURE_AGENT_RESULT
+RESULT: PASS

@@ -1,0 +1,26 @@
+Route: openai/gpt-6.2-sol#high
+Phase base: 93b630b1a36a8ab396f899d8e7505378dcb70b6e
+Role base and audited HEAD: 3cdcf6b5d30188d2c02dba618f89177223345834
+Result: measure/runs/site_prose_20261206/review-a-3cdcf6b.json
+
+The Results page prints +3.6 mean, +3.6 median, 12 models, 11 improved, 1 worse.
+The in-memory Red replay lacks both signs and both counts and fails the first assertion.
+The independent prose count is 574 of 575 at Red and HEAD. The baseline is 5756.
+The exact Phase 3c heading resolves to 12 completed tasks with 12 reachable SHAs.
+The phase gate fails only on the intentionally missing audit result after supplying --track.
+All five earlier Review A blockers remain closed.
+The Review A gate passes. Concurrent commit 6ff6f78 adds only picker_counts run records.
+
+MEASURE_AGENT_RESULT
+role: review-a
+status: complete
+track: site_prose_20261206
+phase: Phase 3c: Review and acceptance after the fix round
+commits: none
+tests_run: Heavy-run Vitest: prose-budget 29, one-header 8, update-pages 7, adversarial 19, docs-ops-registration 11, go-pricing-legacy-consumers 5. PROJECT_LINT passed. Red replay and absent-output fixture failed as expected.
+files: measure/runs/site_prose_20261206/review-a-3cdcf6b.json; measure/runs/site_prose_20261206/review-a-3cdcf6b.log
+plan_updates: none
+known_failures: No blocking findings. The Phase 3c checker rejected the intentionally missing result.
+handoff: Finish the fresh audits for 3cdcf6b. Record the runs-only advance to 6ff6f78 before Phase 3c acceptance. Preserve the documented marker-only final-gate exception.
+END_MEASURE_AGENT_RESULT
+RESULT: PASS

@@ -1,0 +1,74 @@
+Route: openai/gpt-6.2-sol#high
+track_base_sha: db3e6ac61ba2b32f7475647957a274ffd684797f
+phase_base_sha: 93b630b1a36a8ab396f899d8e7505378dcb70b6e
+role_base_sha: 3cdcf6b5d30188d2c02dba618f89177223345834
+audited_head_sha: 3cdcf6b5d30188d2c02dba618f89177223345834
+Scratch: /tmp/opencode/site-prose-adversarial.HtaZzO/
+
+The audit reads the exact phase diff, the plan, the spec, the test strategy, the anti-patterns and the prior audit records.
+The phase diff includes other track work. The Results restoration changes one line of docs/results.html after d1e4d58.
+After the tests, HEAD advances to 6ff6f78. The new commit changes only picker track run records. The audit still binds to 3cdcf6b.
+
+Focused adversarial gate
+TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && BENCH_META=1 npx vitest run site-tests/prose-budget-adversarial.test.ts --maxWorkers=1"
+Test Files  1 passed (1)
+     Tests  19 passed (19)
+ADVERSARIAL_EXIT=0
+
+The PROJECT_TESTS files run separately through heavy-run.
+site-tests/prose-budget.test.ts: Test Files 1 passed (1); Tests 29 passed (29); exit 0.
+site-tests/one-header.test.ts: Test Files 1 passed (1); Tests 8 passed (8); exit 0.
+model-guide-tests/update-pages.test.ts: Test Files 1 passed (1); Tests 7 passed (7); exit 0.
+
+Keep case bite
+The scratch run uses the d1e4d58 test bytes, which match HEAD. It swaps only docs/results.html.
+The case executes the page's inline module. It supplies test data and reads the text set in #arm-b-note.
+d1e4d58: Tests 1 failed | 5 passed | 23 skipped (29); exit 1.
+Expected: "+3.6 mean"
+Received: "Skills runs Skills runs list each model's Skills score Skills runs delta: 3.6 mean, 3.6 median, 12 models No Skills-arm runs yet."
+3cdcf6b: Tests 6 passed | 23 skipped (29); exit 0.
+The exact fields for the live data are +3.6 mean, +3.6 median, 12 models, 11 improved and 1 worse.
+Negative, zero and mixed signs match the track base. A null delta shows the same fallback as before the fix.
+N1: A scratch mutation prints 11 worse instead of 1 worse. The keep case still exits 0. The substring assertion is a test gap.
+
+Budget and note probes
+Results: 16 -> 16 counted words; five identical notes collected by the test. The script line adds zero counted words.
+Site: 31 pages; 476 static words + 98 data words = 574. Baseline: 5756. Cap: 575.
+Static HTML parse: 14 applicable notes; no missing labels or invalid sizes. The suite also covers literal template notes.
+
+The focused adversarial run exercises these existing cases:
+- Data value, lines 95-101: two extra words in benchmark.purpose exceed the budget, even after a recount.
+- Table cell, lines 103-107: two extra words in a body cell exceed the budget, even after a recount.
+- Chart label, lines 128-155: the exact title check rejects prose in the chart title. The raw budget does not see the change.
+- Split note, lines 160-169: the count stays the same. The word limit rejects the first fragment and the label check rejects the second.
+- Unowned note, lines 171-178: the nine-word note passes the size and budget checks. Its Methodology label fails on Results.
+
+A4: An all-[~] scratch phase exits 1 with "current phase still has 2 non-deferred incomplete tasks".
+A7: The pipeline case rejects real-work.html on a line with "never". The package file has no diff.
+A5: The prescribed phrase search returns no match. The F2 provenance check below fails.
+Build graph: currentCount calls staticWords; noteFailures calls whyNoteFails. Checkpoint: no-report-warranted.
+
+F2 commit attribution
+git show --format= --name-only 21ee7f0
+harness/site-tests/prose-budget-adversarial.test.ts
+measure/runs/site_prose_20261206/adversarial-f99d56d.json
+measure/runs/site_prose_20261206/adversarial-f99d56d.log
+
+The tree diff of 21ee7f0^ to 21ee7f0 adds all three paths. The tree diff of ee5172d^ to ee5172d contains neither adversarial record.
+git ls-tree shows both blobs at 21ee7f0 and neither at its parent. Both blobs remain identical at ee5172d.
+The JSON blob is 845f70251b8db9224739ec40f793b1ef3c2f9b8b. The log blob is b7fc70c60a42a399867bee9e2d58d713c11c3eb2.
+The result pair comes from 21ee7f0 in this repository. The plan and spec state the inverse.
+
+MEASURE_AGENT_RESULT
+role: measure-adversarial-testing
+status: fail
+track: site_prose_20261206
+phase: Phase 3c: Review and acceptance after the fix round
+commits: none
+tests_run: Adversarial 19 passed; prose budget 29 passed; one-header 8 passed; update-pages 7 passed. All exit 0. The scratch keep case fails before the fix and passes after it.
+files: measure/runs/site_prose_20261206/adversarial-3cdcf6b.json; measure/runs/site_prose_20261206/adversarial-3cdcf6b.log
+plan_updates: none
+known_failures: F2: 21ee7f0 adds the adversarial JSON and log. ee5172d does not. N1: The keep case accepts an incorrect count that ends with the expected count.
+handoff: Orchestrator: correct the F2 attribution in the plan and spec before acceptance. Route N1 to tech debt. No product fix is needed.
+END_MEASURE_AGENT_RESULT
+RESULT: FAIL
