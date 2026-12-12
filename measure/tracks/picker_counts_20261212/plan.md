@@ -63,13 +63,21 @@ archived track `real_work_rows_20261211` and the daily job use this command.
 
 ## Phase 1: Red
 
-- [ ] 1.1 Write the failing case for FR-1 in
+- [x] 1.1 Write the failing case for FR-1 in `c6cbd43`
   `harness/schedule-tests/ingest-known.test.ts`. Load `ingest.py` with
   `importlib`. Call `task_counts` on the two-task list of test-strategy.md
   section 1.2. Assert `tasks` 2 and `known` 1. Edit no existing case. Owner
   role: mid-red.
 
-- [ ] 1.2 Write the failing case for FR-2 and FR-3 in
+  Evidence: at HEAD the new case
+  `FR-1: task_counts counts a task as known from the task list field` failed
+  with `the known count of the task list field: expected 2 to be 1` (the old
+  gate-list rule read task A's PASS and task B's FAIL); the three existing
+  FR-3 cases passed. Run: exit 1,
+  `harness/schedule-tests/ingest-known.test.ts`, 1 failed | 3 passed. Log:
+  `measure/runs/picker_counts_20261212/red-6895f29.log`.
+
+- [x] 1.2 Write the failing case for FR-2 and FR-3 in `c6cbd43`
   `harness/tests/meta/evidence-file.test.ts`. Put case EV-132a inside the
   block `EV-120 to EV-132 FR-15 revision 4 outcomes rows`. Build the fixture
   database with `buildOutcomesDb`. Use 10 runs with the notes text
@@ -77,7 +85,15 @@ archived track `real_work_rows_20261211` and the daily job use this command.
   without notes. Assert decided 10. Add the four traps of test-strategy.md
   section 1.1. Keep EV-129 as it is. Owner role: mid-red.
 
-- [ ] 1.3 Red role gate. Run the gate for `mid-red`. The new cases must fail
+  Evidence: at HEAD the new case
+  `EV-132a the inferred filter drops the inferred rows from the decided count`
+  failed with `EV-132a the decided count must read 10, not 20: expected 20 to
+  be 10` (HEAD has no filter). The EV-132a guard case (`Inferred:`,
+  ` inferred:`, `''`, NULL are kept) and EV-129 passed. Run: exit 1,
+  `harness/tests/meta/evidence-file.test.ts`, 1 failed | 166 passed. Log:
+  `measure/runs/picker_counts_20261212/red-6895f29.log`.
+
+- [~] 1.3 Red role gate. Run the gate for `mid-red`. The new cases must fail
   at HEAD for the right reason. Record each failing case in the Red log.
   Owner role: mid-red.
 

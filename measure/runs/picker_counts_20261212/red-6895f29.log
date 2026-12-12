@@ -95,7 +95,7 @@ status: pass
 track: picker_counts_20261212
 phase: Phase 1: Red
 baseline_sha: 6895f295e89e763b91490e24ede16221782f5bd2
-commits: pending; the tests and this log are one commit, the plan close-out is the next
+commits: c6cbd43c27f2f8c6e7457dda13f1454d3f9d3d05 (tests + log); this plan close-out is the next commit
 tests_run: harness/tests/meta/evidence-file.test.ts (exit 1: EV-132a failed, 166 passed); harness/schedule-tests/ingest-known.test.ts (exit 1: FR-1 failed, 3 passed)
 files_changed: harness/tests/meta/evidence-file.test.ts, harness/schedule-tests/ingest-known.test.ts, measure/tracks/picker_counts_20261212/plan.md, measure/tracks/picker_counts_20261212/test-strategy.md, measure/runs/picker_counts_20261212/red-6895f29.log
 plan_updates: 1.1 and 1.2 marked [~]; 1.3 marked [~] for the role gate; no production file edited
