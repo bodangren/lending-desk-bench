@@ -62,6 +62,11 @@
 | Test strategy (picker_counts_20261212) | measure/archive/picker_counts_20261212/test-strategy.md |
 | Track metadata (picker_counts_20261212) | measure/archive/picker_counts_20261212/metadata.json |
 | Closeout manifest (picker_counts_20261212) | measure/archive/picker_counts_20261212/automation-supervisor-closeout-manifest.json |
+| Specification (site_prose_20261206) | measure/archive/site_prose_20261206/spec.md |
+| Implementation Plan (site_prose_20261206) | measure/archive/site_prose_20261206/plan.md |
+| Test strategy (site_prose_20261206) | measure/archive/site_prose_20261206/test-strategy.md |
+| Track metadata (site_prose_20261206) | measure/archive/site_prose_20261206/metadata.json |
+| Closeout manifest (site_prose_20261206) | measure/archive/site_prose_20261206/automation-supervisor-closeout-manifest.json |
 | Scoring contract | SCORING.md |
 | Model-visible spec (build) | fixture/measure/tracks/lending_desk/spec.md |
 | Model-visible spec (bugfix) | harness/bugfix/model-visible/track/spec.md |

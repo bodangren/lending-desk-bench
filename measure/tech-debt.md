@@ -1,5 +1,88 @@
 # Tech debt
 
+## 2026-12-12 - site_prose closeout notes
+
+- Track: `site_prose_20261206`, archived to
+  `measure/archive/site_prose_20261206` at the pre-closeout HEAD `ef39b3b`.
+  The passing final acceptance
+  `measure/runs/site_prose_20261206/final-acceptance-ef39b3b.json` (run
+  10503, route `openai/gpt-6.2-sol#high`) binds the audited tree `ef39b3b`,
+  which equals the pre-closeout HEAD: the provenance matches. The first final
+  acceptance at `a00fdc9` failed with F1 to F4; the fix round closed all four.
+- F5 deferral: the removed `review.json` copy step of
+  `harness/model-guide/update.sh` (commit `48e0e57`). Stale rows are possible
+  only after a future new review score. The final acceptance records it as a
+  nonblocking note, owner-accepted by the orchestrator under the PM
+  instruction of 2026-12-12 13:30. It moves to the card
+  `review_json_refresh_20261212` (the orchestrator creates it). Fix: restore
+  the review JSON copy step without restoring either retired HTML page.
+- Review B round 4 notes at `6dd7259`
+  (`measure/runs/site_prose_20261206/review-b-6dd7259.json`):
+  - N4 [Nit] review-b: the range since 14a30f4 also carries picker_counts
+    commits. Their test constant at
+    harness/tests/meta/picker-counts-adversarial.test.ts:48 repeats the
+    absolute path /home/daniebo/Desktop/advantage-pr/scripts/jobs. The same
+    path is already tracked at f99d56d:harness/model-guide/ingest.py:44 and
+    harness/cron-daily.sh:759, and the file is a test outside docs/, so no
+    public exposure and no new host, username or credential. It is a
+    portability nit for that track, not for this phase.
+  - N5 [Nit] review-b: docs/results.html:301 interpolates delta.n,
+    delta.improved and delta.worse into innerHTML without escapeHtml or a
+    Number coercion (mean and median pass through toFixed, which throws on a
+    non-number). The base expression at db3e6ac:docs/results.html:312-314 did
+    the same. The values come from the committed same-origin benchmark.json;
+    the generator writes them as ints from len(pairs) and sum(1 ...)
+    (export-site-data.py:706-736). No user-controlled input reaches the line,
+    so the risk is nil today. A later change could wrap the three values in
+    Number(...) or escapeHtml(String(...)); this phase restores the base
+    behavior and need not.
+- Delta test file: `harness/site-tests/prose-budget-adversarial-delta.test.ts`
+  guards the printed Skills delta (values and signs). The adversarial round 3
+  note N1 (`prose-budget.test.ts:700` accepts `11 worse` when it expects
+  `1 worse`, a substring match) stays a test gap; the new delta suite catches
+  the worse-count mutation.
+- Final acceptance nonblocking notes N1 to N5
+  (`final-acceptance-ef39b3b.json`):
+  - N1 [Nit] Test debt: the fixture rule text, shared-note conditions, ranked
+    hero coverage, guide rebuild proof, and old preview/update expectations
+    remain disclosed in the plan and debt.
+  - N2 [Nit] UX debt: local Evidence scrolling, Results chart clipping, and
+    the missing live Models highlight remain recorded. R9 keeps the eight
+    unlinked base pages.
+  - N3 [Nit] Historical records: the early Review A binding lives in its log.
+    The early UX result mistypes phase_base_sha, but its baseline_sha and
+    audited_head_sha are valid.
+  - N4 [Nit] Late notes: the new delta suite catches the worse-count
+    mutation. Measure debt still lists the narrower substring gap and omits
+    the final Review B N5 note (recorded above).
+  - N5 [Nit] Docs contract: README.md:332 still describes the retired HTML
+    outputs. Do not use it as proof of the current candidate list.
+- Model-family overlaps (deviation, accepted by the orchestrator): Review A,
+  the adversarial pass, Review C and the UX review ran on
+  `openai/gpt-6.2-astra#high`, and the phase acceptances and the final
+  acceptance ran on `openai/gpt-6.2-sol#high` (family `openai`). The
+  `claude` family (`claude-agent/sonnet`) ran Green rounds 2 and 3, Review B
+  and the Phase 3c acceptance. The Green round of Phase 3c (tasks 3c.10 and
+  3c.11) ran on the family of Red round 3 (`deepseek`). The Phase 2 Green
+  family was never recorded. Each role still ran independently.
+- Spec review: five rounds (at `cc954e7`, `fdd4e8b`, `1d35a08`, `a5976d0` and
+  `025ba4e`) all ended `fail`; no spec review result passes. Rounds 3, 4 and
+  5 ran on `openai/gpt-6.2-sol#high` because the pick with `--not-family
+  openai` returned no route. The orchestrator accepted the amendments and
+  went on; the plan task 3b.1 records the history.
+- Lifecycle: the plan was restructured several times (Phases 3b, 3d and 3c
+  were added after Review A and the first final acceptance; tasks 3e.1 and
+  3e.2 became task 3c.12 and a workflow step). The picker_counts commits
+  interleaved with this track (`80f9193` and others) and the two tracks were
+  serialized; this track was paused while picker_counts closed out.
+- A9: the pre-move grep finds no tracked test, script or README that reads
+  `measure/tracks/site_prose_20261206`; only the track's own documents and its
+  run logs carry the path. `harness/site-tests/prose-budget.test.ts:2` names
+  the loose track id in a comment. The closeout runs the PROJECT_CHECKS and
+  PROJECT_TESTS values once through heavy-run; the full-suite evidence stays
+  the final acceptance gates at `ef39b3b` (72 files, 1631 tests, exit 0
+  each).
+
 ## 2026-12-12 - picker_counts closeout notes
 
 - Track: `picker_counts_20261212`, archived to

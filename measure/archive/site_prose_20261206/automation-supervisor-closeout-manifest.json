@@ -1,0 +1,280 @@
+{
+  "schema_version": 1,
+  "track": "site_prose_20261206",
+  "title": "Cut the site prose to short bullet notes",
+  "status": "complete",
+  "closed_out": "2026-12-12",
+  "closed_by": "measure-closeout",
+  "lane": "normal",
+  "route": "claude-agent/sonnet#high (closeout role)",
+  "pre_closeout_head": "ef39b3b",
+  "audited_head_sha": "ef39b3b",
+  "provenance_match": true,
+  "provenance_note": "The final acceptance binds the audited tree ef39b3b (full sha ef39b3bf97a57cce7afc8cc2be8312ef4e0ad885) and the pre-closeout HEAD is the same commit. No product, test or evidence commit followed the passing final acceptance. The closeout adds only measure/ artifacts (the plan task 3e.3 marker, the archive move, the registry, the index, the tech debt, the manifest and the gate logs) and no code change.",
+  "archive_move": {
+    "from": "measure/tracks/site_prose_20261206",
+    "to": "measure/archive/site_prose_20261206",
+    "method": "git mv",
+    "note": "The plan task 3e.3 was set to [x] with the backticked pre-closeout HEAD ef39b3b on the first line; the (deferred:closeout) text is removed and a history clause 'deferred to the closeout role' stays. The evidence folder measure/runs/site_prose_20261206/ stays at its path."
+  },
+  "audits": [
+    {
+      "role": "measure-final-acceptance",
+      "kind": "final acceptance",
+      "path": "measure/runs/site_prose_20261206/final-acceptance-ef39b3b.json",
+      "log": "measure/runs/site_prose_20261206/final-acceptance-ef39b3b.log",
+      "status": "pass",
+      "audited_head": "ef39b3b",
+      "route": "openai/gpt-6.2-sol#high",
+      "run_id": 10503,
+      "blocking_findings": [],
+      "note": "F1 to F4 of the first final acceptance (a00fdc9, fail) are closed. The orchestrator ran the final-acceptance role gate with the PROJECT_* values of test-strategy.md sections 3.3 to 3.5: 'PASS: final-acceptance gate passed', exit 0. F5 (the removed review.json copy step of harness/model-guide/update.sh, commit 48e0e57) is a nonblocking note deferred to the card review_json_refresh_20261212."
+    },
+    {
+      "role": "measure-phase-acceptance",
+      "kind": "phase acceptances, one passing result per phase",
+      "paths": [
+        "measure/runs/site_prose_20261206/phase-acceptance-p1-ae5319d.json",
+        "measure/runs/site_prose_20261206/phase-acceptance-p2-ae5319d.json",
+        "measure/runs/site_prose_20261206/phase-acceptance-p3-ae5319d.json",
+        "measure/runs/site_prose_20261206/phase-acceptance-p3b-ae5319d.json",
+        "measure/runs/site_prose_20261206/phase-acceptance-p3d-ae5319d.json",
+        "measure/runs/site_prose_20261206/phase-acceptance-p3c-ae5319d.json"
+      ],
+      "status": "pass",
+      "audited_head": "ae5319d",
+      "note": "Phases 1, 2, 3, 3b and 3d pass on openai/gpt-6.2-sol#high (runs 10302 to 10306); Phase 3c passes on claude-agent/sonnet#xhigh (run 10500). All role gates print PASS, exit 0. Earlier rounds at a6a24fa, ebec7d4, f6ef239 and others stay as history."
+    },
+    {
+      "role": "measure-review-a-correctness",
+      "kind": "quality review",
+      "path": "measure/runs/site_prose_20261206/review-a-6dd7259.json",
+      "status": "pass",
+      "audited_head": "6dd7259",
+      "route": "openai/gpt-6.2-astra#high",
+      "blocking_findings": []
+    },
+    {
+      "role": "measure-review-b",
+      "kind": "quality review (removal set)",
+      "path": "measure/runs/site_prose_20261206/review-b-6dd7259.json",
+      "status": "pass",
+      "audited_head": "6dd7259",
+      "route": "claude-agent/sonnet#xhigh",
+      "run_id": 10493,
+      "blocking_findings": [],
+      "note": "Nonblocking N1 to N5; N4 and N5 are copied to measure/tech-debt.md."
+    },
+    {
+      "role": "measure-review-c",
+      "kind": "quality review (nav contract and page wiring)",
+      "path": "measure/runs/site_prose_20261206/review-c-6dd7259.json",
+      "status": "pass",
+      "audited_head": "6dd7259",
+      "route": "openai/gpt-6.2-astra#high",
+      "blocking_findings": []
+    },
+    {
+      "role": "measure-adversarial-testing",
+      "kind": "adversarial pass",
+      "path": "measure/runs/site_prose_20261206/adversarial-6dd7259.json",
+      "status": "pass",
+      "audited_head": "6dd7259",
+      "route": "openai/gpt-6.2-astra#high",
+      "blocking_findings": [],
+      "note": "The delta cases are in harness/site-tests/prose-budget-adversarial-delta.test.ts."
+    },
+    {
+      "role": "measure-ux-browser-review",
+      "kind": "browser review",
+      "path": "measure/runs/site_prose_20261206/ux-browser-review-6dd7259.json",
+      "status": "pass",
+      "audited_head": "6dd7259",
+      "route": "openai/gpt-6.2-astra#high",
+      "run_id": 10496,
+      "blocking_findings": []
+    },
+    {
+      "role": "measure-spec-review",
+      "kind": "spec review",
+      "paths": [
+        "measure/runs/site_prose_20261206/spec-review-cc954e7.json",
+        "measure/runs/site_prose_20261206/spec-review-fdd4e8b.json",
+        "measure/runs/site_prose_20261206/spec-review-1d35a08.json",
+        "measure/runs/site_prose_20261206/spec-review-a5976d0.json",
+        "measure/runs/site_prose_20261206/spec-review-025ba4e.json"
+      ],
+      "status": "no passing result",
+      "note": "Five rounds, all fail. Rounds 3, 4 and 5 ran on openai/gpt-6.2-sol#high because the pick with --not-family openai returned no route. Recorded as a deviation in the plan (task 3b.1) and in measure/tech-debt.md."
+    },
+    {
+      "role": "measure-closeout",
+      "kind": "closeout gate",
+      "command": "python3 /home/daniebo/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --repo . --role measure-closeout --track site_prose_20261206 --phase \"Phase 3c: Review and acceptance after the fix round\" --baseline 93b630b --result-file measure/runs/site_prose_20261206/closeout-<sha>.json --log-file measure/runs/site_prose_20261206/closeout-<sha>.log",
+      "status": "recorded after the archive commit",
+      "result": "See closeout-<sha>.json and closeout-<sha>.log"
+    }
+  ],
+  "commands": [
+    "python3 /home/daniebo/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py closeout --repo . --track site_prose_20261206 (pre-move dry run: seven pre-closeout structural FAILs, track not archived, no registry entry, no manifest; the role gate re-runs it after the archive commit)",
+    "git grep -ln 'measure/tracks/site_prose_20261206' (A9 pre-move grep)",
+    "git grep -n 'measure/tracks\\|site_prose' -- ':!measure' (A9 pre-move grep outside measure/)",
+    "git mv measure/tracks/site_prose_20261206 measure/archive/site_prose_20261206",
+    "heavy-run.sh -c 'cd harness && python3 -c ... (PROJECT_LINT, section 3.3)' (exit 0)",
+    "heavy-run.sh -c 'cd harness && env -u BENCH_TRACK BENCH_META=1 npx vitest run tests/meta/docs-ops-registration.test.ts tests/meta/go-pricing-legacy-consumers.test.ts --maxWorkers=1' (PROJECT_CHECKS: 2 files, 16 tests, exit 0)",
+    "heavy-run.sh -c 'cd harness && BENCH_META=1 npx vitest run site-tests/prose-budget.test.ts site-tests/one-header.test.ts model-guide-tests/update-pages.test.ts --maxWorkers=1' (PROJECT_TESTS: 3 files, 44 tests, exit 0)"
+  ],
+  "shas": {
+    "pre_closeout_head": "ef39b3b",
+    "audited_head_sha": "ef39b3b",
+    "final_acceptance_audited_head": "ef39b3b",
+    "phase_acceptances": "ae5319d",
+    "review_audits_and_adversarial": "6dd7259",
+    "full_suite_evidence": "ef39b3b",
+    "archive_commit": "recorded in closeout-<sha>.json",
+    "closeout_record_commit": "recorded in closeout-<sha>.json"
+  },
+  "gates": [
+    {
+      "name": "plan markers",
+      "command": "grep -cE '^- \\[x\\]' measure/archive/site_prose_20261206/plan.md; grep -cE '^- \\[~\\]|^- \\[ \\]|^- \\[b\\]' measure/archive/site_prose_20261206/plan.md",
+      "result": "39 tasks are [x]; no [~], [ ] or [b] task remains. Task 3e.3 was the last [b] (deferred to the closeout role) and is closed here with the pre-closeout HEAD ef39b3b on its first line."
+    },
+    {
+      "name": "A5 false-claim text",
+      "command": "grep -nE 'PASS=[0-9]+.*FAIL=0|all checks pass|all tests pass|completely fixed|fully solved' measure/archive/site_prose_20261206/plan.md measure/tracks.md",
+      "result": "No hit."
+    },
+    {
+      "name": "A6 registry note",
+      "command": "grep -n 'site_prose' measure/tracks.md",
+      "result": "One hit: the Archived Tracks entry. The active bullet and the All-tracks row are removed; the track had no Shelved Tracks bullet. The entry description equals metadata.json."
+    },
+    {
+      "name": "A9 pre-move grep",
+      "command": "git grep -ln 'measure/tracks/site_prose_20261206'",
+      "result": "Hits only in the track's own documents (plan.md, metadata.json, spec.md, test-strategy.md, moved with the track), run logs and audit records under measure/runs/site_prose_20261206/, and historic run records of picker_counts_20261212. No test, script, README or harness file reads the path; harness/site-tests/prose-budget.test.ts:2 names only the loose track id in a comment. No track_dir_resolve or dual-path edit is needed."
+    },
+    {
+      "name": "A9 post-move project gates (shortcut)",
+      "command": "see measure/runs/site_prose_20261206/closeout-project-gate-ef39b3b.log",
+      "result": "PROJECT_LINT exit 0; PROJECT_CHECKS 2 files 16 tests exit 0; PROJECT_TESTS 3 files 44 tests exit 0; each once through heavy-run after the move, no exit 75. The full-suite evidence is the final acceptance logic and change gates at ef39b3b: 72 files, 1631 tests, exit 0 each (final-accept-gate-logic-ef39b3b.log, final-accept-gate-change-ef39b3b.log). The 40-minute logic gates were not started."
+    },
+    {
+      "name": "closeout interphase check",
+      "command": "measure_interphase_checks.py closeout --track site_prose_20261206 --repo .",
+      "result": "Inside the closeout role gate after the archive commit; see closeout-<sha>.log"
+    }
+  ],
+  "a9_hits": [
+    {
+      "path": "measure/runs/site_prose_20261206/ (audit records and logs)",
+      "hits": "about 40 files",
+      "disposition": "Run logs and audit records that name the pre-archive path. They are the historical record and stay unchanged. The runs folder does not move."
+    },
+    {
+      "path": "measure/runs/picker_counts_20261212/ (adversarial-3cdcf6b.*, adversarial-8200582.*, review-a-8200582.json)",
+      "hits": 5,
+      "disposition": "Historic text of another track; stays unchanged."
+    },
+    {
+      "path": "measure/tracks/site_prose_20261206/plan.md, metadata.json, spec.md, test-strategy.md (now measure/archive/site_prose_20261206/)",
+      "hits": "track documents",
+      "disposition": "The track's own documents. They move with the track."
+    },
+    {
+      "path": "harness/site-tests/prose-budget.test.ts:2",
+      "hits": 0,
+      "disposition": "Names only the loose track id site_prose_20261206 in a comment; it reads no measure path. Not an A9 hit and not edited."
+    }
+  ],
+  "plan_evidence": {
+    "all_non_deferred_complete": true,
+    "in_progress_markers": 0,
+    "space_markers": 0,
+    "blocked_markers": 0,
+    "blocked_rows": [],
+    "owner_informed": "The only [b] task was 3e.3, owned by this closeout role and closed here; no other task waits on a human.",
+    "commit_shas": "Every delivery task line carries a commit SHA; task 3e.3 cites the pre-closeout HEAD ef39b3b."
+  },
+  "lifecycle_notes": {
+    "plan_restructures": "The plan grew Phases 3b, 3d and 3c after Review A round 1, the Review A round 2 findings and the first final acceptance (a00fdc9, F1 to F4). The old tasks 3e.1 and 3e.2 became task 3c.12 and a workflow step; the closeout is task 3e.3. The phase acceptances were rebound several times (a6a24fa, ebec7d4, f6ef239, ae5319d).",
+    "model_family_overlaps": "Review A, the adversarial pass, Review C and the UX review ran on openai/gpt-6.2-astra#high; the phase acceptances (except 3c) and the final acceptance ran on openai/gpt-6.2-sol#high. The claude family ran Green rounds 2 and 3, Review B and the Phase 3c acceptance. The Phase 3c Green round shares the Red round 3 family (deepseek). The Phase 2 Green family was never recorded. Accepted deviations; each role ran independently.",
+    "spec_review": "Five spec review rounds, all fail, no passing result.",
+    "interleaved_picker_counts_commits_and_pause": "The picker_counts commits (80f9193 and others) interleaved with this track, changed the audited tree and forced rebinds. The two tracks were serialized and this track stayed paused while picker_counts closed out (6d4b8c3, 420db3b)."
+  },
+  "deviations": [
+    "Model-family overlaps as listed in lifecycle_notes.",
+    "No passing spec review result (five fail rounds).",
+    "The Phase 2 Green family was never recorded.",
+    "The A9 post-move gate used the bounded shortcut; the 40-minute logic gates were not started."
+  ],
+  "open_nonblocking_findings": [
+    "F5: the removed review.json copy step of harness/model-guide/update.sh (48e0e57); deferred to card review_json_refresh_20261212 (the orchestrator creates it).",
+    "Final acceptance N1 to N5, Review B N1 to N5, adversarial round 3 N1: recorded in measure/tech-debt.md.",
+    "Pre-existing UX defects (Results chart clipping at 390 px, no active Models link on model pages) and the stale pipeline tests: recorded in measure/tech-debt.md."
+  ],
+  "metadata_status_note": "The archived metadata.json holds status done, completed 2026-12-12, and a description equal to the Archived Tracks registry entry.",
+  "retained_evidence": [
+    "measure/runs/site_prose_20261206/final-acceptance-ef39b3b.json",
+    "measure/runs/site_prose_20261206/final-acceptance-ef39b3b.log",
+    "measure/runs/site_prose_20261206/final-accept-gate-logic-ef39b3b.log",
+    "measure/runs/site_prose_20261206/final-accept-gate-change-ef39b3b.log",
+    "measure/runs/site_prose_20261206/final-acceptance-a00fdc9.json",
+    "measure/runs/site_prose_20261206/phase-acceptance-p1-ae5319d.json",
+    "measure/runs/site_prose_20261206/phase-acceptance-p2-ae5319d.json",
+    "measure/runs/site_prose_20261206/phase-acceptance-p3-ae5319d.json",
+    "measure/runs/site_prose_20261206/phase-acceptance-p3b-ae5319d.json",
+    "measure/runs/site_prose_20261206/phase-acceptance-p3d-ae5319d.json",
+    "measure/runs/site_prose_20261206/phase-acceptance-p3c-ae5319d.json",
+    "measure/runs/site_prose_20261206/review-a-6dd7259.json",
+    "measure/runs/site_prose_20261206/review-b-6dd7259.json",
+    "measure/runs/site_prose_20261206/review-c-6dd7259.json",
+    "measure/runs/site_prose_20261206/adversarial-6dd7259.json",
+    "measure/runs/site_prose_20261206/ux-browser-review-6dd7259.json",
+    "measure/runs/site_prose_20261206/closeout-project-gate-ef39b3b.log",
+    "measure/runs/site_prose_20261206/closeout-<sha>.json",
+    "measure/runs/site_prose_20261206/closeout-<sha>.log",
+    "measure/archive/site_prose_20261206/plan.md",
+    "measure/archive/site_prose_20261206/spec.md",
+    "measure/archive/site_prose_20261206/test-strategy.md",
+    "measure/archive/site_prose_20261206/metadata.json",
+    "measure/archive/site_prose_20261206/automation-supervisor-closeout-manifest.json"
+  ],
+  "artifact_cleanup": {
+    "deleted": [],
+    "note": "The orchestrator named no bulky run artifacts. Every file under measure/runs/site_prose_20261206/ is retained. .opencode/, harness/harness/ and harness/wt.txt are PM-owned untracked paths and are left alone."
+  },
+  "registry": {
+    "moved_from_active": true,
+    "archived_section_entry": true,
+    "description_source": "the orchestrator's closeout summary, equal to metadata.json description",
+    "description_matches": true,
+    "index_paths_updated": true,
+    "note": "The active bullet and the All tracks table row for site_prose_20261206 are removed from measure/tracks.md; one Archived Tracks entry is added."
+  },
+  "index_updates": [
+    "measure/index.md: added the Specification, Implementation Plan, Test strategy, Track metadata and Closeout manifest rows for site_prose_20261206 under measure/archive/site_prose_20261206/."
+  ],
+  "reference_changes": [
+    "measure/tracks.md: removed the active-track bullet and the All tracks table row; added one Archived Tracks entry.",
+    "measure/index.md: added five archive-path reference rows.",
+    "measure/tech-debt.md: added the 2026-12-12 site_prose closeout notes.",
+    "measure/archive/site_prose_20261206/plan.md: marked task 3e.3 [x] with the pre-closeout HEAD ef39b3b on the first line; removed the (deferred:closeout) text.",
+    "measure/archive/site_prose_20261206/metadata.json: status done, completed 2026-12-12, description set to the registry text."
+  ],
+  "staged_paths": [
+    "measure/archive/site_prose_20261206/",
+    "measure/runs/site_prose_20261206/closeout-project-gate-ef39b3b.log",
+    "measure/runs/site_prose_20261206/closeout-<sha>.json",
+    "measure/runs/site_prose_20261206/closeout-<sha>.log",
+    "measure/index.md",
+    "measure/tracks.md",
+    "measure/tech-debt.md"
+  ],
+  "unstaged_by_order": [
+    ".opencode/",
+    "harness/harness/",
+    "harness/wt.txt"
+  ]
+}

@@ -1070,8 +1070,24 @@ History: the checkbox tasks 3e.1 (Phase acceptance for Phase 3c) and 3e.2
 (Final acceptance) are removed. Task 3e.1 is now task 3c.12 (was 3e.1). The
 final acceptance is a workflow step (was 3e.2).
 
-- [b] 3e.3 Close and archive the track. Move the track to
+- [x] 3e.3 `ef39b3b` Close and archive the track. Move the track to
   `measure/archive/site_prose_20261206/`, update `measure/tracks.md` and the
   metadata, and write the closeout manifest and record. Owner role: closeout.
-  (deferred:closeout) The closeout role runs after the final-acceptance role
-  gate passes.
+  History: the task was deferred to the closeout role (it ran after the
+  final-acceptance role gate passed).
+
+  Evidence: the pre-closeout HEAD is `ef39b3b`, the audited tree of the
+  passing final acceptance
+  `measure/runs/site_prose_20261206/final-acceptance-ef39b3b.json` (run
+  10503, route `openai/gpt-6.2-sol#high`; the orchestrator ran the
+  final-acceptance role gate with the PROJECT_* values of test-strategy.md
+  sections 3.3 to 3.5: `PASS: final-acceptance gate passed`, exit 0). The
+  closeout moves the track to `measure/archive/site_prose_20261206`, records
+  the registry and index updates in
+  `measure/archive/site_prose_20261206/automation-supervisor-closeout-manifest.json`
+  and the closeout result in `closeout-<sha>.json` and `closeout-<sha>.log`.
+  The A9 pre-move grep finds no tracked test or script that reads the old
+  path `measure/tracks/site_prose_20261206`. The final acceptance finding F5
+  (the removed `review.json` copy step of `harness/model-guide/update.sh`,
+  commit `48e0e57`) is a nonblocking note deferred to the card
+  `review_json_refresh_20261212`.

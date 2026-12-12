@@ -2,15 +2,11 @@
 
 ## Tracks in progress
 
-- [~] **Track: Cut the site prose to short bullet notes**
-  *Link: [site_prose_20261206](./tracks/site_prose_20261206/)*
-
 ## All tracks
 
 | ID | Title | Type | Status | Created |
 |---|---|---|---|---|
 | duel_ratings_20261207 | Duel ratings for the evidence file (part C) | Chore | waits, C2 deferred to 2026-12-19 (PM) | 2026-12-07 |
-| site_prose_20261206 | Cut the site prose to short bullet notes | Chore | in progress (Phase 3c remediation after final acceptance F1 to F4; 2026-12-12) | 2026-12-06 |
 | methodology_ruler_20261203 | Methodology ruler sentence | Chore | completed | 2026-12-03 |
 | runs_current_4models_20261127 | Current runs for deepseek-v4.1-flash, gpt-6-luna, minimax-m3.1-flash, and claude-haiku-5-5 | Chore | shelved, waits for the Go month reset 2026-12-18 | 2026-11-27 |
 | runs_tests_track_20261127 | Tests runs for glm-5.3-flash, mimo-v2.6-flash, and qwen3.8-flash | Chore | shelved, waits for the Go month reset 2026-12-18 | 2026-11-27 |
@@ -39,6 +35,10 @@ These items have no date and no track yet.
   - *Link: [runs_go_new_models_20261127](./tracks/runs_go_new_models_20261127/)*
 
 ## Archived Tracks
+
+- [x] **Track: Cut the site prose to short bullet notes**
+  *Link: [site_prose_20261206](./archive/site_prose_20261206/)*
+  *Cut the site prose to short bullet notes: counted prose 5,756 -> 574 words (budget 575); the Real work page, the Review page, the audiences card and the sources section removed; notes name an element of their own page; the Skills delta line keeps its values and signs. R7 kicker, R8 footer caveat and R10 All models footer link stay removed and R9 (eight unlinked model pages) kept by the PM decision of 2026-12-12; final acceptance ef39b3b; the review.json refresh step is deferred to card review_json_refresh_20261212. Notes in measure/tech-debt.md*
 
 - [x] **Track: Bench counts agree with the picker: known tasks and inferred rows**
   *Link: [picker_counts_20261212](./archive/picker_counts_20261212/)*

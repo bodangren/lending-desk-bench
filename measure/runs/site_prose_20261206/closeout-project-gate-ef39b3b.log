@@ -1,0 +1,20 @@
+Closeout A9 post-move project gates (bounded shortcut), track site_prose_20261206
+Pre-closeout HEAD ef39b3b. Run once each through heavy-run after the archive move (TMPDIR=/tmp/pg-green); no exit 75.
+
+PROJECT_LINT (test-strategy.md section 3.3)
+  LINT_EXIT=0
+
+PROJECT_CHECKS (section 3.4)
+  $ cd harness && env -u BENCH_TRACK BENCH_META=1 npx vitest run tests/meta/docs-ops-registration.test.ts tests/meta/go-pricing-legacy-consumers.test.ts --maxWorkers=1
+  Test Files  2 passed (2)
+       Tests  16 passed (16)
+  CHECKS_EXIT=0
+
+PROJECT_TESTS (section 3.5)
+  $ cd harness && BENCH_META=1 npx vitest run site-tests/prose-budget.test.ts site-tests/one-header.test.ts model-guide-tests/update-pages.test.ts --maxWorkers=1
+  Test Files  3 passed (3)
+       Tests  44 passed (44)
+  TESTS_EXIT=0
+
+Full-suite evidence (not re-run, bounded): final-accept-gate-logic-ef39b3b.log and
+final-accept-gate-change-ef39b3b.log, 72 files, 1631 tests, exit 0 each.

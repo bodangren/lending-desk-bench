@@ -1,9 +1,10 @@
 {
   "id": "site_prose_20261206",
   "title": "Cut the site prose to short bullet notes",
-  "description": "Cut the published site prose to short bullet notes of 4 to 10 words and remove the pages, cards, sections and graphs that show neither the benchmark measurement nor the method behind it.",
+  "description": "Cut the site prose to short bullet notes: counted prose 5,756 -> 574 words (budget 575); the Real work page, the Review page, the audiences card and the sources section removed; notes name an element of their own page; the Skills delta line keeps its values and signs. R7 kicker, R8 footer caveat and R10 All models footer link stay removed and R9 (eight unlinked model pages) kept by the PM decision of 2026-12-12; final acceptance ef39b3b; the review.json refresh step is deferred to card review_json_refresh_20261212. Notes in measure/tech-debt.md",
   "type": "Chore",
-  "status": "pending",
+  "status": "done",
+  "completed": "2026-12-12",
   "created": "2026-12-06",
   "author_model": "minimax-cn-coding-plan/MiniMax-M3.1-Flash",
   "source": {
