@@ -1,0 +1,25 @@
+Closeout for track review_json_refresh_20261212 (record 0d7218f)
+
+Pre-closeout HEAD 0f34499; final acceptance audited HEAD 0f34499: provenance matches.
+Archive commit 0d7218f: git mv measure/tracks/review_json_refresh_20261212 -> measure/archive/review_json_refresh_20261212; registry, index, tech-debt, manifest updated.
+
+Commands:
+$ python3 measure_interphase_checks.py closeout --repo . --track review_json_refresh_20261212
+(pre-move: seven structural FAILs, resolved by the move; post-move: PASS, exit 0)
+
+A9 pre-move grep: git grep 'measure/tracks/review_json_refresh_20261212' -- ':!measure' finds no hit.
+Post-move project test gate: not rerun. No test or script reads the old path. Full-suite evidence is the
+final acceptance: both logic gates 73 files, 1671 tests, exit 0 each at 0f34499.
+
+MEASURE_AGENT_RESULT
+role: measure-closeout
+status: complete
+track: review_json_refresh_20261212
+phase: Phase 4: Final acceptance and closeout
+commits: archive 0d7218f; closeout record follows
+tests_run: no code or test change; closeout interphase check PASS exit 0; final acceptance logic gates 73 files 1671 tests exit 0 each at 0f34499
+files_changed: measure/archive/review_json_refresh_20261212/; measure/tracks.md; measure/index.md; measure/tech-debt.md; measure/runs/review_json_refresh_20261212/ (final-acceptance pair, three superseded phase-acceptance p1 pairs, closeout-0d7218f.json and .log)
+plan_updates: task 4.1 stays [b] deferred:closeout with the done sha 0f34499; the ADV-6 sentence holds no count; the round 5 record and the final acceptance record are added
+known_failures: none
+handoff: Track archived and the registry is true. Provenance matches. The family overlap of the final acceptance with Review A stays recorded in the manifest. The untracked .opencode/, harness/harness/, harness/wt.txt, the daily-run docs files and measure/runs/orchestrator-audit-20261213/ were not touched.
+END_MEASURE_AGENT_RESULT
