@@ -703,12 +703,14 @@ every round.
 - Reason: final acceptance F1 found that the trim removed two published plain
   values and the positive-sign branch. FR-3 and FR-4 allow no behavior removal.
 - Change: the adversarial test task is plan task 3d.3, in Phase 3d. The commit
-  `21ee7f0` falls inside the Phase 3d range. The result pair comes from
-  `ee5172d`, not from the tests commit. Phase 3c ends at task 3c.11.
+  `21ee7f0` falls inside the Phase 3d range. The result pair
+  `adversarial-f99d56d.{json,log}` comes from `21ee7f0`, the same commit that
+  adds the test file. The commit `ee5172d` does not change the pair. Phase 3c
+  ends at task 3c.11 (amendment A7 adds task 3c.12).
 - Reason: F2 found the plan named the wrong commit for the result pair. F4
   found a delivery task in Phase 3c with no Phase 3c acceptance result.
-- Change: Phase 3e holds task 3e.1, the Phase 3c acceptance, task 3e.2, the
-  final acceptance, and task 3e.3, the closeout. The final acceptance needs six
+- Change (replaced by amendment A7): Phase 3e held task 3e.1, the Phase 3c
+  acceptance, task 3e.2, the final acceptance, and task 3e.3, the closeout. The final acceptance needs six
   passing phase results: Phase 1, Phase 2, Phase 3, Phase 3b, Phase 3c and
   Phase 3d. No Phase 3e result exists: the final acceptance and the closeout
   gate Phase 3e, as the `go_catalog` Phase 6 was gated.
@@ -717,3 +719,31 @@ every round.
 - Change: the registry row of `measure/tracks.md` names the current state: the
   Phase 3c remediation after the final acceptance of 2026-12-12.
 - Reason: F3 found the row still named the Phase 3b fix round.
+
+### A7 — Amendment before the final audit round, 2026-12-12
+
+- Change: the Phase 3c acceptance is plan task 3c.12 (was 3e.1), in Phase 3c.
+  The role gate runs with `--phase "Phase 3c: Review and acceptance after the
+  fix round"`. The orchestrator marks 3c.12 `[x]` after the role result and
+  before the role gate, as `picker_counts` 3.6 did.
+- Reason: the Phase 3e section held a delivery acceptance, and Phase 3e is not
+  a phase of delivery.
+- Change: `## Phase 3e` becomes `## Closeout: Final acceptance and archive`. The
+  section is not a phase. The final acceptance is a workflow step (was 3e.2),
+  not a plan task. The final-acceptance role writes
+  `measure/runs/site_prose_20261206/final-acceptance-<short head>.json`, and the
+  orchestrator runs the final-acceptance role gate with the project gate values
+  of test-strategy.md. The closeout is task 3e.3, `[b]` deferred:closeout, as
+  in `go_catalog` 6.2 and `picker_counts` 4.2.
+- Reason: the final acceptance role requires no open plan task, and the
+  closeout must wait for the final acceptance.
+- Change: the result pair of the adversarial task comes from `21ee7f0`, not
+  from `ee5172d` (the A6 text is corrected).
+- Reason: the adversarial retry at `3cdcf6b` found that `ee5172d` does not
+  change the pair.
+- Change: the phase acceptances of tasks 3c.6, 3c.6a, 3c.6b, 3c.6c, 3c.6d and
+  3c.12 are rerun at one head after the last strategy, spec, plan and
+  tech-debt change. The new result of a phase supersedes the earlier one for
+  that phase. The earlier artifacts stay as history. No task is added for the
+  rerun.
+- Reason: orchestrator ruling of 2026-12-12 (rerun of the acceptances).

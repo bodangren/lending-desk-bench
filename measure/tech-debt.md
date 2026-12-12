@@ -1262,3 +1262,9 @@ and the two base UX defects
 
 R7 to R10 decided by the PM 2026-12-12 07:55; the owner question is closed.
 
+
+## 2026-12-12 - site_prose adversarial round 3 notes (3cdcf6b)
+
+- Owner: `orchestrator`.
+- Source: `measure/runs/site_prose_20261206/adversarial-3cdcf6b.json`.
+- adversarial N1 (round 3 at 3cdcf6b): harness/site-tests/prose-budget.test.ts:700 accepts 11 worse when it expects 1 worse (substring match); the HEAD output is correct; test gap, tech debt.

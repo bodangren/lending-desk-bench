@@ -21,11 +21,11 @@ The strategy covers five delivery phases and the review and closeout phases:
 - Phase 3b closes the Review A findings in three tasks (plan tasks 3b.1 to
   3b.3: spec review, Red and Green).
 - Phase 3c runs the reviews, the phase acceptances and the remediation after
-  the fix round (plan tasks 3c.1 to 3c.11).
+  the fix round (plan tasks 3c.1 to 3c.12).
 - Phase 3d closes the Review A round 2 findings (plan tasks 3d.1 to 3d.3).
-- Phase 3e runs the Phase 3c acceptance, the final acceptance and the closeout
-  (plan tasks 3e.1 to 3e.3). It delivers nothing, so it needs no acceptance of
-  its own.
+- The Closeout section is not a phase. It holds the final acceptance, a
+  workflow step, and the closeout, plan task 3e.3. It delivers nothing, so it
+  needs no acceptance of its own.
 
 The files this track owns, and the only files the gates name:
 
@@ -412,7 +412,7 @@ proof has two parts.
 | A12 | The plan holds no `[b]` task. A task that must wait becomes `[b]` with `deferred:<owner>` on its line. | A plan that reads as complete while it holds a `[b]` task fails the closeout gate. |
 | A13 | The diff holds no path under `runs/` and no new ignored artifact. | A changed run record or score file fails the gate. |
 
-## 6. Phase 3 — review, acceptance and closeout (history task 3.1 and plan tasks 3c.1 to 3c.11 and 3e.1 to 3e.3)
+## 6. Phase 3 — review, acceptance and closeout (history task 3.1 and plan tasks 3c.1 to 3c.12 and 3e.3)
 
 **Risk class: high.** The phase accepts the published result. The artifact
 cases read bytes on disk. Only the browser role proves that a reader sees a
@@ -444,26 +444,27 @@ adversarial role runs `PROJECT_TESTS` of section 3.5 and it must exit 0.
   `--phase "Phase 3b: Close the Review A findings"`, the closed phase. The
   phase-acceptance tasks run with their own closed phase heading: 3c.6 with
   Phase 3b, 3c.6a with Phase 1, 3c.6b with Phase 2, 3c.6c with Phase 3, 3c.6d
-  with Phase 3d and 3e.1 with Phase 3c. The checker rejects any incomplete task
+  with Phase 3d and 3c.12 with Phase 3c. The checker rejects any incomplete task
   in the selected phase, including the audit's own task. The adversarial, UX
   browser, final acceptance and closeout gates follow their own task text.
 - The review JSON files exist under `measure/runs/site_prose_20261206/` by
   short head: the spec review of 3b.1 under Phase 3b, the Review A of 3c.1,
   Review B of 3c.2, Review C of 3c.3, the adversarial result of 3d.3, the
   browser review of 3c.5, the phase acceptances of 3c.6, 3c.6a, 3c.6b, 3c.6c,
-  3c.6d and 3e.1, the final acceptance of 3e.2 and the closeout of 3e.3. The PM
+  3c.6d and 3c.12, the final acceptance (a workflow step) and the closeout of
+  3e.3. The PM
   2026-12-12 07:55 closed the deletion gate of 3c.8: R7, R8 and R10 stay
   removed; R9 kept.
 - The final acceptance needs the six passing phase results: Phase 1, Phase 2,
-  Phase 3, Phase 3b, Phase 3c and Phase 3d. Task 3e.1 supplies the Phase 3c
-  result after tasks 3c.1 to 3c.11 close. Phase 3e needs no separate result:
-  3e.2 is the final acceptance and 3e.3 is the closeout, so the final
-  acceptance and the closeout gate Phase 3e, as the `go_catalog` Phase 6 was
-  gated. The orchestrator marks 3e.2 `[x]` before the final-acceptance gate
-  runs, and 3e.3 stays open. The gate refuses with
-  `track still has 1 non-deferred incomplete tasks`; that refusal is the
-  expected closeout state, as in `go_catalog` tasks 6.3 and 6.2.
-- The plan holds no open task.
+  Phase 3, Phase 3b, Phase 3c and Phase 3d. Task 3c.12 (was 3e.1) supplies the
+  Phase 3c result after tasks 3c.1 to 3c.11 close. The final acceptance is a
+  workflow step (was 3e.2), not a plan task. The final-acceptance role writes
+  `measure/runs/site_prose_20261206/final-acceptance-<short head>.json`, and the
+  orchestrator runs the final-acceptance role gate with the project gate values
+  of this strategy. The closeout is task 3e.3, `[b]` deferred:closeout, as in
+  `go_catalog` 6.2 and `picker_counts` 4.2. The closeout role runs after the
+  final-acceptance role gate passes.
+- The plan holds no open task except the deferred closeout task 3e.3.
 - The registry row of `measure/tracks.md` names the closed track.
 
 ### 6.4 Anti-pattern coverage of Phase 3

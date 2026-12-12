@@ -752,8 +752,8 @@ Notes from the record role:
   `f99d56d`. Route `openai/gpt-6.2-sol#high` (run_id 10297), status pass, 19
   cases, exit 0. Artifacts
   `measure/runs/site_prose_20261206/adversarial-f99d56d.json` and
-  `adversarial-f99d56d.log`. The record commit `ee5172d` adds that JSON and log
-  pair; the tests commit holds only the test file. The role gate
+  `adversarial-f99d56d.log`. The same commit `21ee7f0` adds that JSON and log
+  pair. The record commit `ee5172d` does not change the pair. The role gate
   prints PASS and exits 0; the orchestrator ran it with the Phase 3d heading,
   the baseline `f9aeefb` and `PROJECT_TESTS` set. Zero nonblocking findings.
   Deviation: the adversarial role shares the `openai` family with Review A.
@@ -770,34 +770,38 @@ task. After 3d.2 closes, the review and acceptance gates use the heading
 `Phase 3d: Close the Review A round 2 findings` (the closed phase), as Phase 3b
 was. The phase-acceptance tasks run with the heading of their own closed
 phase: 3c.6 with Phase 3b, 3c.6a with Phase 1, 3c.6b with Phase 2, 3c.6c with
-Phase 3 and 3c.6d with Phase 3d. Task 3e.1 runs the Phase 3c acceptance with
-`--phase "Phase 3c: Review and acceptance after the fix round"`, after every
-Phase 3c task is `[x]`. The adversarial, UX browser, final acceptance and
+Phase 3 and 3c.6d with Phase 3d. Task 3c.12 runs the Phase 3c acceptance with
+`--phase "Phase 3c: Review and acceptance after the fix round"`. The
+orchestrator marks 3c.12 `[x]` after the role result and before the role gate,
+as `picker_counts` 3.6 did. The adversarial, UX browser, final acceptance and
 closeout gates follow their own task text. The Phase 3c tasks record the audits
 as evidence.
 
-Final acceptance, task 3e.2, needs one passing Phase Acceptance result for
-every delivery phase and for Phase 3c: Phase 1, Phase 2, Phase 3, Phase 3b,
-Phase 3c and Phase 3d. Phase 3e needs no separate result: 3e.2 is the final
-acceptance and 3e.3 is the closeout, so the final acceptance and the closeout
-gate Phase 3e. This is the `go_catalog` Phase 6 rule. The orchestrator marks
-3e.2 `[x]` before the final-acceptance gate runs. Task 3e.3 stays open, so the
-gate refuses with exactly `track still has 1 non-deferred incomplete tasks`.
-That refusal is the expected closeout state.
+The final acceptance is a workflow step, not a plan task. It needs one passing
+Phase Acceptance result for every delivery phase and for Phase 3c: Phase 1,
+Phase 2, Phase 3, Phase 3b, Phase 3c and Phase 3d. The Closeout section holds
+no delivery and is not a phase. The closeout is task 3e.3, deferred as
+`deferred:closeout`, as in `go_catalog` 6.2 and `picker_counts` 4.2.
 
 The final acceptance of 2026-12-12 failed at `a00fdc9` with F1 to F4. This
 round closes them. F1: tasks 3c.10 and 3c.11 restore the Results delta values.
 F2: the adversarial task moves to Phase 3d as 3d.3, and its evidence names
-`ee5172d` as the commit of the result pair. F3: this commit updates the
-registry row. F4: task 3e.1 runs a passing Phase 3c acceptance.
+`21ee7f0` as the commit of the result pair. F3: this commit updates the
+registry row. F4: task 3c.12 (was 3e.1) runs a passing Phase 3c acceptance.
 
 Audit round 3: the restoration changes `docs/results.html`, so Review A,
 Review B, Review C, the adversarial role and the UX browser role run again at
 the commit that holds this text. A runs-only commit after that commit holds
 their artifacts, named by its short head. The round-2 results at `f99d56d`
-stay as history. Task 3e.1 then accepts the Phase 3c tasks at the
+stay as history. Task 3c.12 then accepts the Phase 3c tasks at the
 artifact-only commit, so every intervening commit is test-only or under
 `measure/runs/`.
+
+Orchestrator ruling 2026-12-12 (rerun of the acceptances): the phase
+acceptances of tasks 3c.6, 3c.6a, 3c.6b, 3c.6c, 3c.6d and 3c.12 are rerun at
+one head after the last strategy, spec, plan and tech-debt change; the new
+result of a phase supersedes the earlier one for that phase; the earlier
+artifacts stay as history; no task is added for the rerun.
 
 **Orchestrator ruling 2026-12-12 (coverage of record commits)**: record-only
 commits whose paths all lie under measure/ (plan.md, tech-debt.md, metadata,
@@ -1023,15 +1027,7 @@ acceptance at 0f9c23d applied the same rule.
   case and the one-line Green restoration, because the pair is one test case
   and one expression. The route is `opencode/deepseek-v4.1-flash`; the family
   equals the Red round 3 family, and the pair has no separate Green family.
-
-## Phase 3e: Final acceptance and closeout
-
-Phase 3e holds no delivery. Task 3e.1 accepts the closed Phase 3c, task 3e.2
-runs the final acceptance, and task 3e.3 closes and archives the track. The
-plan needs no Phase 3e acceptance result: the final acceptance and the closeout
-gate this phase, as the `go_catalog` Phase 6 was gated.
-
-- [~] 3e.1 Phase acceptance for Phase 3c. Check the closed Phase 3c against
+- [~] 3c.12 Phase acceptance for Phase 3c (was 3e.1). Check the closed Phase 3c against
   the spec and the plan. Run the gate values of the test strategy one file at
   a time: the three owned test files, `PROJECT_LINT` and `PROJECT_CHECKS`. Run
   the adversarial test file as well. The role writes
@@ -1040,13 +1036,24 @@ gate this phase, as the `go_catalog` Phase 6 was gated.
   `--phase "Phase 3c: Review and acceptance after the fix round"`. Owner role:
   phase-acceptance. The final acceptance reads this result as the latest
   phase result that binds to the final HEAD.
-- [ ] 3e.2 Final acceptance. Check the whole track at the final HEAD. It reads
-  the six passing phase-acceptance results of 3c.6, 3c.6a, 3c.6b, 3c.6c,
-  3c.6d and 3e.1.
-  Run the same gate values one file at a time. The orchestrator marks this task
-  `[x]` before the final-acceptance gate runs, and task 3e.3 stays open. The
-  role writes `measure/runs/site_prose_20261206/final-acceptance-<short head>.json`.
-  Owner role: final-acceptance.
-- [ ] 3e.3 Close and archive the track. Move the track to
+
+## Closeout: Final acceptance and archive
+
+This section holds no delivery and is not a phase: it holds the final
+acceptance, a workflow step, and the closeout. The final acceptance reads the
+passing phase-acceptance results of Phase 1, Phase 2, Phase 3, Phase 3b, Phase
+3d and Phase 3c. The final acceptance is not a plan task: the final-acceptance
+role writes `measure/runs/site_prose_20261206/final-acceptance-<short head>.json`;
+the orchestrator runs the final-acceptance role gate with the project gate
+values of test-strategy.md. The closeout is task 3e.3, `[b]` deferred:closeout,
+as in go_catalog 6.2 and picker_counts 4.2.
+
+History: the checkbox tasks 3e.1 (Phase acceptance for Phase 3c) and 3e.2
+(Final acceptance) are removed. Task 3e.1 is now task 3c.12 (was 3e.1). The
+final acceptance is a workflow step (was 3e.2).
+
+- [b] 3e.3 Close and archive the track. Move the track to
   `measure/archive/site_prose_20261206/`, update `measure/tracks.md` and the
   metadata, and write the closeout manifest and record. Owner role: closeout.
+  (deferred:closeout) The closeout role runs after the final-acceptance role
+  gate passes.
