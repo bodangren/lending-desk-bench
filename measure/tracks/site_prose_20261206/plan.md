@@ -996,10 +996,25 @@ acceptance at 0f9c23d applied the same rule.
   `benchmark.skills_delta`. It fails while the page hides the improved and the
   worse count and the sign of a positive mean or median. Owner role: mid-red.
   Final acceptance F1 of 2026-12-12.
-- [~] 3c.11 Green: Restore the Skills delta values and their signs in the
+  Evidence: `BENCH_META=1 npx vitest run site-tests/prose-budget.test.ts
+  --maxWorkers=1` exits 1 at `d1e4d58` with `Tests  1 failed | 28 passed (29)`.
+  The failing case is `must-keep list (FR-6, K1-K5) > keeps the printed Skills
+  delta values and their signs (final acceptance F1)`; the page prints no sign
+  and no improved or worse count. Log:
+  `measure/runs/site_prose_20261206/red-final-f1.log`.
+- [x] 3c.11 `cb8cfce` Green: Restore the Skills delta values and their signs in the
   `docs/results.html` delta line. The line returns to the base expression's
   behavior: the sign branch of the mean and the median, and the improved and
   worse counts. No other page behavior changes. Owner role: jr-green.
+  Evidence: `docs/results.html` prints `+3.6 mean, +3.6 median, 12 models, 11
+  improved, 1 worse` for the live `skills_delta`. The restored text sits inside
+  the inline module, so the counted prose stays 574 of 575. Gate exits at
+  `cb8cfce`, one file at a time through `heavy-run.sh`: prose-budget 29 passed,
+  one-header 8 passed, update-pages 7 passed, PROJECT_CHECKS 11 passed then 5
+  passed, PROJECT_LINT exit 0. Deviation: the orchestrator wrote both the Red
+  case and the one-line Green restoration, because the pair is one test case
+  and one expression. The route is `opencode/deepseek-v4.1-flash`; the family
+  equals the Red round 3 family, and the pair has no separate Green family.
 
 ## Phase 3e: Final acceptance and closeout
 
