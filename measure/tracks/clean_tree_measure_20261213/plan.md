@@ -57,7 +57,7 @@ The expected result is exit 0 with `new_red` 0.
 
 ## Phase 1: Red
 
-- [ ] 1.1 Write the failing cases CT-1 to CT-9 of `test-strategy.md` in
+- [~] 1.1 Write the failing cases CT-1 to CT-9 of `test-strategy.md` in
   `harness/tests/meta/evidence-file.test.ts`. Remove `measure/notes.json` from
   the unlisted list of case ADV-DT-4 (section 4 of the strategy). Change no
   other existing case. Owner role: mid-red.

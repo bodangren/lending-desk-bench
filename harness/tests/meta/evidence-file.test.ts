@@ -935,10 +935,12 @@ describe("EV-1 to EV-11 file shape and publication", () => {
 
   // ADV-DT-4 falsified by: a list that lets a sibling tree pass, or a check
   // that forgets the exporter's own output file.
+  // clean_tree_measure_20261213 FR-1 removes measure/notes.json from this list;
+  // CT-1 covers a dirty tracked file under measure/.
   it("ADV-DT-4 one unlisted tracked path beside six listed paths gives exit 2", async () => {
     await check("ADV-DT-4 unlisted trees are refused", () => {
       const unlistedPaths = [
-        "harness/notes.json", "measure/notes.json", "reports/notes.json", "docs/models/x.html",
+        "harness/notes.json", "reports/notes.json", "docs/models/x.html",
         "docs/assets/data/evidence.json", "docs/assets/data/review.json", "README.md", ".gitignore",
       ];
       const failures: string[] = [];
@@ -1274,6 +1276,254 @@ describe("EV-1 to EV-11 file shape and publication", () => {
       expect(second.status, `ADV-DT-29: the second export must exit 3; stdout=${second.stdout} stderr=${second.stderr}`).toBe(3);
       expect(`${second.stdout}${second.stderr}`, "ADV-DT-29: the reason must name the no-change").toContain("no content change");
       expect(readFileSync(join(scratch.repo, SEVENTH), "utf8"), "ADV-DT-29: the exit 3 run must write nothing").toBe(bytes);
+    });
+  });
+
+  // ---------- clean_tree_measure_20261213 Phase 1: CT-1 to CT-9 ----------
+  // Each case runs the real exporter in a scratch repo in both branches of
+  // check_clean_tree: without --job-output, and with one clean --job-output
+  // path (docs/index.html) that is not the dirty path.
+
+  function bothBranchRuns(scratch: Scratch, slug: string): Array<{ branch: string; result: RunResult }> {
+    return [
+      {
+        branch: "no --job-output",
+        result: runExporter(
+          scratch,
+          ["--clock", String(EXPECTED.clock), "--catalog", catalogArg()],
+          {},
+          `evidence-${slug}-none.json`,
+        ),
+      },
+      {
+        branch: "one --job-output",
+        result: advRun(scratch, `evidence-${slug}-flag.json`, ["docs/index.html"]),
+      },
+    ];
+  }
+
+  function acceptProblem(result: RunResult): string | null {
+    if (result.status !== 0 || !existsSync(result.out)) {
+      return `exit ${result.status}, file written ${existsSync(result.out)}; ${JSON.stringify(`${result.stdout}${result.stderr}`)}`;
+    }
+    return null;
+  }
+
+  function refusalProblem(result: RunResult, scratch: Scratch): string | null {
+    const message = `${result.stdout}${result.stderr}`;
+    const left = readdirSync(scratch.outDir);
+    if (result.status !== 2 || !message.includes(DIRTY_MSG) || left.length !== 0) {
+      return `exit ${result.status}, files ${JSON.stringify(left)}; ${JSON.stringify(message)}`;
+    }
+    return null;
+  }
+
+  // CT-1 falsified by: an exact-path list only, or a prefix check that misses
+  // measure/ files.
+  it("CT-1 a dirty tracked measure/tech-debt.md is ignored in both branches", async () => {
+    await check("CT-1 dirty tracked measure/tech-debt.md passes in both branches", () => {
+      const scratch = makeScratch();
+      commitPaths(scratch, ["measure/tech-debt.md"]);
+      touchTracked(scratch, "measure/tech-debt.md");
+      expect(git(scratch.repo, ["status", "--porcelain"]), "CT-1: only measure/tech-debt.md is dirty")
+        .toContain("measure/tech-debt.md");
+      const failures: string[] = [];
+      for (const { branch, result } of bothBranchRuns(scratch, "ct1")) {
+        const problem = acceptProblem(result);
+        if (problem) failures.push(`${branch}: ${problem}`);
+      }
+      expect(failures, "CT-1: a dirty tracked measure/ file must exit 0 and write the file in both branches").toEqual([]);
+    });
+  });
+
+  // CT-2 falsified by: an ignore rule that covers edits only, or a branch
+  // that refuses a new file under measure/. The ?? state already exits 0 at
+  // HEAD (export-evidence.py skips ?? in both branches), so CT-2 also covers
+  // the staged new-file state (A), which is absent from HEAD and exits 2 at
+  // HEAD in both branches.
+  it("CT-2 an untracked or newly staged file under measure/ is ignored in both branches", async () => {
+    await check("CT-2 untracked and newly staged measure/ files pass in both branches", () => {
+      const failures: string[] = [];
+      const untracked = makeScratch();
+      writeText(join(untracked.repo, "measure/tracks/x/plan.md"), "# Plan\n");
+      expect(git(untracked.repo, ["status", "--porcelain"]), "CT-2: the new file must be untracked")
+        .toBe("?? measure/");
+      for (const { branch, result } of bothBranchRuns(untracked, "ct2-untracked")) {
+        const problem = acceptProblem(result);
+        if (problem) failures.push(`untracked ${branch}: ${problem}`);
+      }
+
+      const staged = makeScratch();
+      writeText(join(staged.repo, "measure/tracks/x/plan.md"), "# Plan\n");
+      git(staged.repo, ["add", "--", "measure/tracks/x/plan.md"]);
+      expect(git(staged.repo, ["status", "--porcelain"]), "CT-2: the new file must be staged")
+        .toContain("measure/tracks/x/plan.md");
+      for (const { branch, result } of bothBranchRuns(staged, "ct2-staged")) {
+        const problem = acceptProblem(result);
+        if (problem) failures.push(`staged-new ${branch}: ${problem}`);
+      }
+      expect(failures, "CT-2: untracked and newly staged measure/ files must exit 0 in both branches").toEqual([]);
+    });
+  });
+
+  // CT-3 falsified by: an allow-all that ignores dirty paths outside measure/.
+  it("CT-3 a dirty tracked harness/ file exits 2 in both branches", async () => {
+    await check("CT-3 dirty tracked harness/ file is refused in both branches", () => {
+      const scratch = makeScratch();
+      commitPaths(scratch, ["harness/notes.txt"]);
+      touchTracked(scratch, "harness/notes.txt");
+      const failures: string[] = [];
+      for (const { branch, result } of bothBranchRuns(scratch, "ct3")) {
+        const problem = refusalProblem(result, scratch);
+        if (problem) failures.push(`${branch}: ${problem}`);
+      }
+      expect(failures, "CT-3: a dirty harness/ file must exit 2 with the dirty-tree reason and no file").toEqual([]);
+    });
+  });
+
+  // CT-4 falsified by: a rule that stops at the first measure/ entry and
+  // skips the remaining dirty paths.
+  it("CT-4 a dirty docs/ file beside a dirty measure/ file exits 2 in both branches", async () => {
+    await check("CT-4 dirty docs/ file beside dirty measure/ file is refused", () => {
+      const scratch = makeScratch();
+      commitPaths(scratch, ["docs/guide.md", "measure/tech-debt.md"]);
+      touchTracked(scratch, "measure/tech-debt.md");
+      touchTracked(scratch, "docs/guide.md");
+      const status = git(scratch.repo, ["status", "--porcelain"]);
+      expect(status, "CT-4: both paths must be dirty").toContain("docs/guide.md");
+      expect(status, "CT-4: both paths must be dirty").toContain("measure/tech-debt.md");
+      const failures: string[] = [];
+      for (const { branch, result } of bothBranchRuns(scratch, "ct4")) {
+        const problem = refusalProblem(result, scratch);
+        if (problem) failures.push(`${branch}: ${problem}`);
+      }
+      expect(failures, "CT-4: a dirty docs/ file beside a dirty measure/ file must exit 2").toEqual([]);
+    });
+  });
+
+  // CT-5 falsified by: a bare "measure" prefix match, or a substring match
+  // for "measure/" at any depth.
+  it("CT-5 look-alike paths measure-x/a, measures/a, and docs/measure/a exit 2 in both branches", async () => {
+    await check("CT-5 look-alike paths are refused in both branches", () => {
+      const lookAlikes = ["measure-x/a", "measures/a", "docs/measure/a"];
+      const failures: string[] = [];
+      for (const rel of lookAlikes) {
+        const scratch = makeScratch();
+        commitPaths(scratch, [rel]);
+        touchTracked(scratch, rel);
+        for (const { branch, result } of bothBranchRuns(scratch, `ct5-${rel.replace(/\//g, "-")}`)) {
+          const problem = refusalProblem(result, scratch);
+          if (problem) failures.push(`${rel} ${branch}: ${problem}`);
+        }
+      }
+      expect(failures, "CT-5: each look-alike path must exit 2 with the dirty-tree reason and no file").toEqual([]);
+    });
+  });
+
+  // CT-6 falsified by: an ignore rule that reads one path of a rename, or a
+  // status parser that drops the rename record.
+  it("CT-6 a staged rename inside measure/ is ignored in both branches", async () => {
+    await check("CT-6 staged rename inside measure/ passes in both branches", () => {
+      const scratch = makeScratch();
+      commitPaths(scratch, ["measure/old-plan.md"]);
+      git(scratch.repo, ["mv", "measure/old-plan.md", "measure/new-plan.md"]);
+      expect(git(scratch.repo, ["status", "--porcelain"]), "CT-6: the fixture must hold one rename record")
+        .toBe("R  measure/old-plan.md -> measure/new-plan.md");
+      const failures: string[] = [];
+      for (const { branch, result } of bothBranchRuns(scratch, "ct6")) {
+        const problem = acceptProblem(result);
+        if (problem) failures.push(`${branch}: ${problem}`);
+      }
+      expect(failures, "CT-6: a rename inside measure/ must exit 0 and write the file in both branches").toEqual([]);
+    });
+  });
+
+  // CT-7 falsified by: a rename rule that checks the destination path only.
+  it("CT-7 a staged rename from harness/x into measure/x exits 2 in both branches", async () => {
+    await check("CT-7 staged rename from harness/ into measure/ is refused", () => {
+      const scratch = makeScratch();
+      commitPaths(scratch, ["harness/x"]);
+      mkdirSync(join(scratch.repo, "measure"), { recursive: true });
+      git(scratch.repo, ["mv", "harness/x", "measure/x"]);
+      expect(git(scratch.repo, ["status", "--porcelain"]), "CT-7: the fixture must hold one rename record")
+        .toBe("R  harness/x -> measure/x");
+      const failures: string[] = [];
+      for (const { branch, result } of bothBranchRuns(scratch, "ct7")) {
+        const problem = refusalProblem(result, scratch);
+        if (problem) failures.push(`${branch}: ${problem}`);
+      }
+      expect(failures, "CT-7: a rename from outside into measure/ must exit 2 in both branches").toEqual([]);
+    });
+  });
+
+  // CT-8 falsified by: a rename rule that checks the source path only.
+  it("CT-8 a staged rename from measure/x out to harness/x exits 2 in both branches", async () => {
+    await check("CT-8 staged rename from measure/ into harness/ is refused", () => {
+      const scratch = makeScratch();
+      commitPaths(scratch, ["measure/x"]);
+      git(scratch.repo, ["mv", "measure/x", "harness/x"]);
+      expect(git(scratch.repo, ["status", "--porcelain"]), "CT-8: the fixture must hold one rename record")
+        .toBe("R  measure/x -> harness/x");
+      const failures: string[] = [];
+      for (const { branch, result } of bothBranchRuns(scratch, "ct8")) {
+        const problem = refusalProblem(result, scratch);
+        if (problem) failures.push(`${branch}: ${problem}`);
+      }
+      expect(failures, "CT-8: a rename from measure/ out to harness/ must exit 2 in both branches").toEqual([]);
+    });
+  });
+
+  // CT-9 falsified by: a prefix check that accepts measure/../harness/a, or a
+  // normalized check that resolves ../measure/a into measure/.
+  // Git never prints ../ or absolute paths in porcelain output, so this unit
+  // case feeds those paths straight to check_clean_tree (test-strategy.md 1).
+  it("CT-9 paths with a .. part or an absolute form are never ignored", async () => {
+    await check("CT-9 parent-directory and absolute paths exit 2", () => {
+      const scratch = makeScratch();
+      const unitExporter = join(scratch.repo, "harness/export-evidence.py");
+      expect(existsSync(unitExporter), "CT-9: the scratch exporter must exist").toBe(true);
+      const script = [
+        "import importlib.util, subprocess, sys",
+        "spec = importlib.util.spec_from_file_location('export_evidence', sys.argv[1])",
+        "mod = importlib.util.module_from_spec(spec)",
+        "spec.loader.exec_module(mod)",
+        "repo, raw = sys.argv[2], sys.argv[3]",
+        "class FakeResult:",
+        "    returncode = 0",
+        "    stdout = (' M ' + raw + '\\n').encode('utf-8')",
+        "    def __init__(self, nul):",
+        "        if nul: self.stdout = (' M ' + raw + '\\0').encode('utf-8')",
+        "def fake_run_git(_repo, _args):",
+        "    return subprocess.CompletedProcess(_args, 0, stdout=' M ' + raw + '\\n', stderr='')",
+        "real_run = subprocess.run",
+        "mod.run_git = fake_run_git",
+        "for job_outputs in (None, ['docs/index.html']):",
+        "    mod.subprocess.run = lambda *a, **kw: FakeResult('-z' in a[0])",
+        "    try:",
+        "        mod.check_clean_tree(repo, job_outputs)",
+        "    except mod.Fail as exc:",
+        "        if str(exc) != 'dirty tree: the repository has uncommitted changes':",
+        "            print(f'{job_outputs!r}: wrong reason: {exc}', file=sys.stderr)",
+        "            sys.exit(1)",
+        "        print(f'{job_outputs!r}: {exc}', file=sys.stderr)",
+        "    else:",
+        "        print(f'{job_outputs!r}: {raw} was ignored', file=sys.stdout)",
+        "        sys.exit(0)",
+        "    finally:",
+        "        mod.subprocess.run = real_run",
+        "sys.exit(2)",
+      ].join("\n");
+      const unsafe = ["../measure/a", "/abs/measure/a", "measure/../harness/a", "measure/.."];
+      for (const raw of unsafe) {
+        const res = spawnSync("python3", ["-c", script, unitExporter, scratch.repo, raw], {
+          cwd: scratch.repo,
+          env: childEnv(scratch),
+          encoding: "utf8",
+          timeout: 60_000,
+        });
+        expect(res.status, `CT-9 ${raw}: must exit 2 (never ignored); stdout=${res.stdout} stderr=${res.stderr}`).toBe(2);
+        expect(`${res.stdout}${res.stderr}`, `CT-9 ${raw}: must keep the dirty-tree reason`).toContain(DIRTY_MSG);
+      }
     });
   });
 

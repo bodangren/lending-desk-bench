@@ -1,0 +1,107 @@
+# Red log — clean_tree_measure_20261213 (Phase 1: Red)
+
+- run_id: 10762
+- route: kimi-code-plan-cn/kimi-for-coding
+- model_family: kimi
+- model_name: Kimi K2.8 Preview
+- phase_base_sha: 1233b735c8b19e2461dc38d48c8f6791df87f170
+- role_base_sha: 1233b735c8b19e2461dc38d48c8f6791df87f170
+- HEAD at start: `1233b735c8b19e2461dc38d48c8f6791df87f170` (confirmed with `git rev-parse HEAD`, branch `main`)
+
+## 1. Dirty paths at start
+
+`git status --short` listed only three untracked paths:
+- `.opencode/` (PM-owned, unrelated; left untouched)
+- `harness/harness/` (PM-owned, unrelated; left untouched)
+- `harness/wt.txt` (PM-owned, unrelated; left untouched)
+
+No tracked file was modified at start.
+
+## 2. Base result (before any test edit)
+
+Command:
+```bash
+TMPDIR=/home/daniebo/pg /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && BENCH_META=1 npx vitest run tests/meta/evidence-file.test.ts --maxWorkers=1"
+```
+
+- Exit code: 0
+- Vitest summary: `Test Files  1 passed (1)`, `Tests  169 passed (169)`
+- Harness summary: `=== Total: 173 checks (PASS=173, FAIL=0) ===`
+- Stale failures: none. No case failed at base.
+- Load-guard exit 75: none.
+- Full output: `measure/runs/clean_tree_measure_20261213/base-evidence-file-1233b73.log`
+
+## 3. Test changes
+
+File: `harness/tests/meta/evidence-file.test.ts`.
+No production file changed. `harness/export-evidence.py` and `harness/cron-daily.sh` have an empty diff.
+
+- Added CT-1 to CT-9 from `test-strategy.md` section 1.
+- Every case runs the real exporter in a scratch repo in both branches:
+  1. no `--job-output` (`job_outputs is None`);
+  2. one `--job-output docs/index.html` (`job_outputs` is given, and the listed path is not the dirty path).
+- ADV-DT-4 (section 4 of the strategy): removed the `measure/notes.json` entry from `unlistedPaths`. No other existing case changed.
+
+### Note on CT-2 (contract tightened at Red)
+
+At HEAD, `check_clean_tree` skips `??` entries in both branches (`export-evidence.py` lines 442-443 and 472-473). An untracked (`??`) `measure/tracks/x/plan.md` therefore exits 0 at HEAD already. CT-2 keeps that `??` check and adds the staged new-file state (`A `) of `measure/tracks/x/plan.md`. The staged new file is absent from HEAD, and it exits 2 at HEAD in both branches. This keeps AC-2 covered and makes CT-2 fail at HEAD for the dirty-tree reason.
+
+## 4. Red run (after the test edits, exporter unchanged)
+
+Command: same as section 2.
+- Exit code: 1
+- Vitest summary: `Test Files  1 failed (1)`, `Tests  3 failed | 175 passed (178)`
+- Harness summary: `=== Total: 182 checks (PASS=179, FAIL=3) ===`
+- Full output: `measure/runs/clean_tree_measure_20261213/red-evidence-file-1233b73.log`
+
+### Failing cases (exit 2 on a dirty `measure/` path in both branches)
+
+1. `EV-1 to EV-11 file shape and publication > CT-1 a dirty tracked measure/tech-debt.md is ignored in both branches`
+   - `no --job-output: exit 2, file written false; "dirty tree: the repository has uncommitted changes\n"`
+   - `one --job-output: exit 2, file written false; "dirty tree: the repository has uncommitted changes\n"`
+2. `EV-1 to EV-11 file shape and publication > CT-2 an untracked or newly staged file under measure/ is ignored in both branches`
+   - `staged-new no --job-output: exit 2, file written false; "dirty tree: the repository has uncommitted changes\n"`
+   - `staged-new one --job-output: exit 2, file written false; "dirty tree: the repository has uncommitted changes\n"`
+   - The untracked (`??`) sub-case passed in both branches.
+3. `EV-1 to EV-11 file shape and publication > CT-6 a staged rename inside measure/ is ignored in both branches`
+   - `no --job-output: exit 2, file written false; "dirty tree: the repository has uncommitted changes\n"`
+   - `one --job-output: exit 2, file written false; "dirty tree: the repository has uncommitted changes\n"`
+
+### Passing guard cases at HEAD
+
+- `CT-3 a dirty tracked harness/ file exits 2 in both branches`
+- `CT-4 a dirty docs/ file beside a dirty measure/ file exits 2 in both branches`
+- `CT-5 look-alike paths measure-x/a, measures/a, and docs/measure/a exit 2 in both branches`
+- `CT-7 a staged rename from harness/x into measure/x exits 2 in both branches`
+- `CT-8 a staged rename from measure/x out to harness/x exits 2 in both branches`
+- `CT-9 paths with a .. part or an absolute form are never ignored`
+- `ADV-DT-4 one unlisted tracked path beside six listed paths gives exit 2` (with `measure/notes.json` removed)
+- All 169 base cases still pass.
+
+## 5. Mid-red role gate
+
+Task 1.2 stayed `[~]` while the gate ran.
+
+Command:
+```bash
+MEASURE_HEAVY_RUN=/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh RED_TEST_COMMAND="TMPDIR=/home/daniebo/pg cd harness && BENCH_META=1 npx vitest run tests/meta/evidence-file.test.ts --maxWorkers=1" python3 ~/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --repo /home/daniebo/Desktop/lending-desk-bench --role measure-mid-red --track clean_tree_measure_20261213 --phase "Phase 1: Red" --baseline 1233b735c8b19e2461dc38d48c8f6791df87f170 --log-file measure/runs/clean_tree_measure_20261213/red-1233b73.log
+```
+
+Gate output: (pending)
+
+MEASURE_AGENT_RESULT
+role: measure-mid-red
+status: red-committed-gate-pending
+track: clean_tree_measure_20261213
+phase: Phase 1: Red
+baseline_sha: 1233b735c8b19e2461dc38d48c8f6791df87f170
+phase_base_sha: 1233b735c8b19e2461dc38d48c8f6791df87f170
+role_base_sha: 1233b735c8b19e2461dc38d48c8f6791df87f170
+resulting_head: (pending Red commit)
+commits: (pending Red commit)
+tests_run: TMPDIR=/home/daniebo/pg heavy-run.sh -c "cd harness && BENCH_META=1 npx vitest run tests/meta/evidence-file.test.ts --maxWorkers=1" -> base exit 0 (169 passed); Red exit 1 (3 failed | 175 passed; 182 checks PASS=179 FAIL=3)
+files_changed: harness/tests/meta/evidence-file.test.ts, measure/runs/clean_tree_measure_20261213/red-1233b73.log, measure/runs/clean_tree_measure_20261213/base-evidence-file-1233b73.log, measure/runs/clean_tree_measure_20261213/red-evidence-file-1233b73.log
+plan_updates: task 1.1 marked [~] before test edits
+known_failures: CT-1 (both branches exit 2); CT-2 staged-new (both branches exit 2); CT-6 (both branches exit 2)
+handoff: run task 1.2 mid-red role gate, then Green task 2.1 updates check_clean_tree in harness/export-evidence.py
+END_MEASURE_AGENT_RESULT
