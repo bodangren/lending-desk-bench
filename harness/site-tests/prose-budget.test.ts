@@ -10,6 +10,7 @@
  */
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { join, resolve } from "node:path";
+import { pathToFileURL } from "node:url";
 import { describe, expect, it } from "vitest";
 
 const ROOT = resolve(import.meta.dirname, "../..");
@@ -648,6 +649,59 @@ describe("must-keep list (FR-6, K1-K5)", () => {
     const html = readPage("results.html");
     expect(html).toContain('from "./assets/js/site.js"');
     expect(html).toContain('href="./methodology.html#domain-trust"');
+  });
+
+  it("keeps the printed Skills delta values and their signs (final acceptance F1)", async () => {
+    const html = readPage("results.html");
+    const script = /<script type="module">([\s\S]*?)<\/script>/.exec(html)?.[1] ?? "";
+    const importStatement = /import\s*\{([\s\S]*?)\}\s*from\s*"\.\/assets\/js\/site\.js";/.exec(script);
+    expect(importStatement, "results.html imports its helpers from assets/js/site.js").not.toBeNull();
+    const body = script.replace(importStatement![0], `const {${importStatement![1]}} = __site;`);
+    const site = (await import(pathToFileURL(join(DOCS, "assets", "js", "site.js")).href)) as Record<string, unknown>;
+    const AsyncFunction = Object.getPrototypeOf(async () => undefined).constructor as new (
+      ...args: string[]
+    ) => (...values: unknown[]) => Promise<unknown>;
+    const elements = new Map<string, { innerHTML: string }>();
+    const element = (key: string) => {
+      if (!elements.has(key)) elements.set(key, { innerHTML: "" });
+      return elements.get(key)!;
+    };
+    const document = {
+      getElementById: (id: string) => element(`#${id}`),
+      querySelector: (selector: string) => element(selector),
+      querySelectorAll: () => [],
+    };
+    const render = async (delta: unknown): Promise<string> => {
+      elements.clear();
+      const payload = {
+        schema: 1,
+        generated_at: "2026-11-24T00:00:00",
+        models: [],
+        history: { models: [] },
+        domains: {},
+        benchmark: { skills_delta: delta },
+        domain_trust: { models: [], checks: {}, rule: { n_min: 2 } },
+      };
+      const helpers = {
+        ...site,
+        loadData: async () => payload,
+        setActiveNav: () => undefined,
+        initSortable: () => undefined,
+        chartDefaults: () => ({ grid: "" }),
+      };
+      await new AsyncFunction("document", "__site", "Chart", body)(document, helpers, undefined);
+      return element("#arm-b-note").innerHTML.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+    };
+    const positive = await render({ n: 12, mean: 3.6, median: 3.6, improved: 11, worse: 1, pairs: [] });
+    expect(positive, "the delta line shows the mean with a + sign").toContain("+3.6 mean");
+    expect(positive, "the delta line shows the median with a + sign").toContain("+3.6 median");
+    expect(positive, "the delta line shows the pair count").toContain("12 models");
+    expect(positive, "the delta line shows the improved count").toContain("11 improved");
+    expect(positive, "the delta line shows the worse count").toContain("1 worse");
+    const negative = await render({ n: 3, mean: -1.2, median: -0.4, improved: 0, worse: 3, pairs: [] });
+    expect(negative, "the delta line shows a negative mean").toContain("-1.2 mean");
+    expect(negative, "the delta line shows a negative median").toContain("-0.4 median");
+    expect(negative, "a negative value gains no + sign").not.toContain("+-");
   });
 
   it("keeps the frozen board note word for word", () => {

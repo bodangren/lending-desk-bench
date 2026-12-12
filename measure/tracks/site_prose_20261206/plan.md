@@ -634,7 +634,7 @@ Notes from the record role:
   - Removed: the unrendered `benchmark.arms`, `scoring.note` and `executor.note` values and the `tracks.json` `executor.note` (19 counted words, no reader).
   - Deviation: the dormant empty-state string `<li>No failure modes.</li>` of the failure-mode block is removed, because the committed collector reads it as a 3-word `li` note. A Mid Red retry may fix the collector and restore it. The model-guide pipeline was not run; the guide note line was changed in the source and in `docs/index.html` by hand.
 
-## Phase 3d: Close the Review A round 2 findings
+## Phase 3d: Close the Review A round 2 findings [checkpoint: f6ef239]
 
 Phase 3d starts after the Phase 3c audit round at `062ce15`. Review A round 2
 failed there with five blocking findings. Phase base: the parent of the Red
@@ -990,9 +990,9 @@ acceptance at 0f9c23d applied the same rule.
   counted words on 26 pages and breaks the 575 budget (574 now); owner
   decision: restore with a budget change, or drop; no task waits on it.
   Evidence: PM 2026-12-12 07:55: R7, R8, R10 stay removed; R9 kept
-- [ ] 3c.10 Red: Keep the Results Skills delta values and their signs. Add one
-  case to `harness/site-tests/domain-trust-adversarial.test.ts`. The case
-  renders `docs/results.html` with the real script and a crafted
+- [~] 3c.10 Red: Keep the Results Skills delta values and their signs. Add one
+  case to `harness/site-tests/prose-budget.test.ts`. The case renders
+  `docs/results.html` with the real script and a crafted
   `benchmark.skills_delta`. It fails while the page hides the improved and the
   worse count and the sign of a positive mean or median. Owner role: mid-red.
   Final acceptance F1 of 2026-12-12.
