@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "role": "phase-acceptance",
+  "track": "picker_counts_20261212",
+  "phase": "Phase 1: Red",
+  "baseline_sha": "3d8b1cc0bcb080f6881a3f05e61946798d6da1cc",
+  "phase_base_sha": "6895f295e89e763b91490e24ede16221782f5bd2",
+  "role_base_sha": "3d8b1cc0bcb080f6881a3f05e61946798d6da1cc",
+  "audited_head_sha": "3d8b1cc0bcb080f6881a3f05e61946798d6da1cc",
+  "status": "pass",
+  "summary": "Phase 1 passes at 3d8b1cc. Both prerequisite audits pass at its direct parent. The intervening commit adds four run records only. All project checks and focused tests exit 0.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "F2 [Nit] phase-acceptance: The historical joined Red command returns only the second file's exit code. The separate Red runs and the independent old-code check prove both failures."
+  ],
+  "evidence": [
+    "F1 withdrawn: Review A and adversarial testing pass at 24092ac, the direct parent. The single intervening commit 3d8b1cc adds only their four run records.",
+    "Run 10422. Git confirms main at 3d8b1cc0bcb080f6881a3f05e61946798d6da1cc before and after the tests. The only untracked paths are PM-owned.",
+    "Both prerequisite audits have empty blocking and violation arrays. The orchestrator reports that their role gates passed at 24092ac. This role did not run a role gate.",
+    "The diff from the prior acceptance HEAD 6ff6f78 is empty for harness, docs, and the spec. The restructuring changes delivery and acceptance task placement, not the Phase 1 tasks.",
+    "The plan keeps tasks 1.1–1.3 closed with c6cbd43, c6cbd43, and ea6f4c8 on their task lines. The exact Red range remains 6895f295..a99c00d.",
+    "The Red log at lines 31–78 records both exit 1 runs. FR-1 read known 2 instead of 1. EV-132a read decided 20 instead of 10. The guard and EV-129 passed.",
+    "red-6895f29.log:92–113 records the FR-3 fixture correction. Its existing case passed and FR-1 still failed. The prior in-memory check reproduced both Red failures.",
+    "The evidence rerun executes EV-129, EV-132a, and the boundary guard. The tests exercise the production code on fixtures and do not prove live counts.",
+    "The exporter query matches AC-1. AC-2 has direct fixture coverage. AC-3 and AC-4 are Green deliverables, not Red claims.",
+    "adversarial-a00fdc9.log:61–72 records failures in all seven mutation runs. The current adversarial file passes all 14 cases.",
+    "The seven Review A notes and three adversarial notes appear in measure/tech-debt.md. RA-P2-7 records the same behavior as ADV-P2-1.",
+    "The test strategy at lines 117–128 excludes Review B, Review C, and UX browser review. Review A and adversarial testing share one route. Acceptance uses a different family.",
+    "A5: The Phase 1 plan has no false all-checks-pass or PASS=N, FAIL=0 claim. The historical mid-red pass corresponds to the recorded expected test exit 1.",
+    "A3, A4, A6, and A7 do not apply to the exact Phase 1 diff. It changes no Measure contract test, banned-term filter, or registry."
+  ],
+  "commands": [
+    "git rev-parse HEAD HEAD^; git status --short; git log --name-status 24092ac..HEAD -> one commit, 3d8b1cc",
+    "git diff --name-only 24092ac HEAD -> four files under measure/runs/picker_counts_20261212/; git diff --exit-code 24092ac HEAD -- . ':!measure/runs/**' -> exit 0",
+    "git diff --exit-code 6ff6f78 HEAD -- harness docs measure/tracks/picker_counts_20261212/spec.md -> exit 0; git diff --name-status 6895f295 a99c00d",
+    "PROJECT_LINT: bash -n harness/cron-daily.sh && PYTHONDONTWRITEBYTECODE=1 python3 -I -c 'import ast,sys;[ast.parse(open(p).read(),p) for p in sys.argv[1:]]' harness/model-guide/ingest.py harness/export-evidence.py -> exit 0",
+    "PROJECT_CHECKS and focused evidence-file: TMPDIR=/tmp/pg-green heavy-run.sh -c 'cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && BENCH_META=1 npx vitest run tests/meta/evidence-file.test.ts --maxWorkers=1 --reporter=default' -> exit 0; Test Files 1 passed (1); Tests 167 passed (167); Checks PASS=171, FAIL=0",
+    "Focused ingest-known: same heavy-run command with schedule-tests/ingest-known.test.ts -> exit 0; Test Files 1 passed (1); Tests 4 passed (4)",
+    "Focused adversarial: same heavy-run command with tests/meta/picker-counts-adversarial.test.ts -> exit 0; Test Files 1 passed (1); Tests 14 passed (14)",
+    "PROJECT_TESTS: same heavy-run command with schedule-tests/ingest-known.test.ts tests/meta/picker-counts-adversarial.test.ts -> exit 0; Test Files 2 passed (2); Tests 18 passed (18)"
+  ],
+  "changed_files": [
+    "measure/runs/picker_counts_20261212/phase-acceptance-p1-3d8b1cc.json",
+    "measure/runs/picker_counts_20261212/phase-acceptance-p1-3d8b1cc.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis": "correctness", "score": 5, "evidence": "The focused tests pass at 3d8b1cc, and red-6895f29.log:31–78 records both expected old-code failures."},
+    {"axis": "test_meaning", "score": 4, "evidence": "The separate Red runs prove both failures, while red-6895f29.log:86 shows that the joined command reports only the second exit."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "Git confirms 6895f295..a99c00d changes only the two Red test files, run records, plan, and strategy."},
+    {"axis": "evidence_quality", "score": 5, "evidence": "The tests report labeled results and Git confirms that 24092ac..3d8b1cc adds only four run records."}
+  ],
+  "reviewer_ratings": [
+    {"reviewer_role": "review-a", "reviewer_route": "volcengine-agent-plan/glm-5.4#high", "agreed": true, "score": 4, "evidence": "The empty code and test diff and fresh focused results confirm the Red coverage in review-a-24092ac.json:25–30."},
+    {"reviewer_role": "adversarial", "reviewer_route": "volcengine-agent-plan/glm-5.4#high", "agreed": true, "score": 5, "evidence": "The direct rerun confirms the 14 passes at adversarial-24092ac.log:47–54 after the run-record-only commit."}
+  ]
+}

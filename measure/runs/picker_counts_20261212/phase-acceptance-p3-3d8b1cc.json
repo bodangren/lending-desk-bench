@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "role": "phase-acceptance",
+  "track": "picker_counts_20261212",
+  "phase": "Phase 3: Review and acceptance",
+  "baseline_sha": "3d8b1cc0bcb080f6881a3f05e61946798d6da1cc",
+  "phase_base_sha": "97b80a56d3959d27c3cf9da389179a414a3792b3",
+  "role_base_sha": "3d8b1cc0bcb080f6881a3f05e61946798d6da1cc",
+  "audited_head_sha": "3d8b1cc0bcb080f6881a3f05e61946798d6da1cc",
+  "status": "pass",
+  "summary": "Run 10468 accepts Phase 3 at 3d8b1cc. Both prior phases pass at this HEAD. Review A and adversarial testing apply through one run-only commit. The three section 7 commands exit 0.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "N1 [Nit] phase-acceptance: The coverage sentence in ADV-P2-3 is stale. Both later aggregate logs select the entire adversarial file, including ADV-PC-8. The schedule file still needs PROJECT_TESTS."
+  ],
+  "evidence": [
+    "Git reports 3d8b1cc on main before and after the checks. The tracked tree is clean. Commit 97b80a5 directly follows 55d2a3d and closes task 2.4.",
+    "Task 3.1 cites 7ba5113. It contains the original Review A pair and updates the task. Task 3.3 cites acf2dfb, which contains both original passing phase pairs and updates the task. Both SHAs are reachable.",
+    "Review A and adversarial testing pass at 24092ac. Both have zero blockers and empty violation arrays. The brief and the Phase 1 and Phase 2 reruns report their role-gate passes at 24092ac.",
+    "The sole commit from 24092ac to 3d8b1cc is 3d8b1cc. It adds only review-a-24092ac.json and .log and adversarial-24092ac.json and .log. This commit qualifies for the run-artifact exception. No test or product bytes change in that range.",
+    "Both 6ff6f78 phase pairs and their recorded role-gate passes support the historical task 3.3 record. The new phase-acceptance-p1-3d8b1cc and phase-acceptance-p2-3d8b1cc pairs pass at current HEAD with no blockers or violations.",
+    "Spec.md is unchanged in the Phase 3 range. Test-strategy.md:117–128 and :142–159 align with plan.md:156–239: task 2.5 owns the adversarial file, task 3.6 owns this audit, and tasks 4.1 and 4.2 own final acceptance and closeout.",
+    "Review B, Review C and UX browser review do not apply under test-strategy.md:117–125. The changes add a constant read-only SQL filter and change no API, route or interaction. The earlier generated index diff changes three dates only.",
+    "The exact repository range includes earlier site_prose files. The picker commits after the phase base change only records and the adversarial test at 9a6e06e, which the amended plan assigns to Phase 2.",
+    "Phase 3 is a review phase with no delivery. Tasks 3.1 and 3.3 are complete. Task 3.6 and Phase 4 stay open as scheduled. The orchestrator records task 3.6 before the role gate.",
+    "The historical FA-2 and FA-3 results remain bound to their old HEADs. This result supplies Phase 3 coverage. The Phase 1 and Phase 2 reruns now cover the amended strategy and debt record at 3d8b1cc. Later coverage requires only the planned record changes.",
+    "The final-acceptance role owns its verdict and the historical finding dispositions. Section 7 describes the known open-closeout refusal. It does not turn a refusal into a gate pass.",
+    "FR-1 and AC-1: ingest.py:113–152 uses the boolean known field and preserves accepted. Export-evidence.py:2133–2155 opens read-only, projects five fields and applies the exact case-sensitive prefix. The caller at :2545 still passes the rows to the builder.",
+    "AC-2: The Red log shows both intended failures separately. Fresh runs pass FR-1, T18d, EV-129, EV-132a and its guard. The adversarial log records seven mutations that failed. The fresh adversarial run passes all 14 cases.",
+    "AC-3 and AC-4: The independent public recount gives 359 known of 382 tasks and 77 accepted, with 17 of 19 positive-task groups known. Evidence revision 17 has 48 decided rows and 3,951 decisions. It has no notes field.",
+    "The Phase 2 rerun records the separate ingest result (367 of 382, all 26 groups). The Green log reports the unfiltered control from the rebuild. This audit uses fixture proof and committed data, not a fresh live-source run.",
+    "measure/tech-debt.md:9–96 contains RA-P2-1 to RA-P2-7 and ADV-P2-1 to ADV-P2-3. Lines 97–100 record the public known count and the three changed data files. The earlier count is 102 of 372.",
+    "A5: The plan has no false all-checks-pass or PASS=N, FAIL=0 claim. Task 3.3's historical focused totals match its logs. Task 2.5's 14 passing cases match the current run. The aggregate logs contain no failing test summary.",
+    "The 11633db logs show 71 files and 1,617 tests passed in each mode. They do not print new_red or the exit code. The eb30f76 logs show 72 files and 1,631 tests and exit 0 in each mode. Harness and docs files are unchanged since eb30f76.",
+    "The exact range changes no Measure contract test, marker check or banned-term filter. A3, A4 and A7 do not apply. For A6, the only registry change records a site_prose remediation, not a resolution. The picker row is unchanged.",
+    "The historical Red join could mask the first exit, but the separate Red records prove both expected failures. No stale intentional Red case appeared in the stored aggregate results. No fixture result is used as live proof."
+  ],
+  "commands": [
+    "git rev-parse HEAD 97b80a5 24092ac; git rev-parse 97b80a5^; git status --short --branch -> exact HEAD, phase base and parent; no tracked edits",
+    "git log --format='%h %s%n%b' --name-status 97b80a5..3d8b1cc; git diff --name-only 24092ac 3d8b1cc -> one commit, four run artifacts",
+    "git diff 97b80a5 3d8b1cc -- measure/tracks/picker_counts_20261212 measure/tracks.md measure/tech-debt.md; git show --name-only 7ba5113 acf2dfb 9a6e06e -> phase records and reachable task evidence",
+    "git diff --exit-code eb30f76 HEAD -- harness docs -> exit 0; git diff --check 97b80a5 HEAD -- measure/tracks/picker_counts_20261212 harness/tests/meta/picker-counts-adversarial.test.ts -> exit 0",
+    "jq validates both 3d8b1cc phase results and both 24092ac audit results. git show plus jq recounts both public data sources at 11018bf^ and HEAD.",
+    "All gates used TMPDIR=/tmp/pg-green, /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh and set -o pipefail. The test commands used npm offline mode.",
+    "PROJECT_LINT: bash -n harness/cron-daily.sh and the documented no-write Python AST check on both Python sources -> exit 0, no test count",
+    "PROJECT_CHECKS: cd harness && BENCH_META=1 npx vitest run tests/meta/evidence-file.test.ts --maxWorkers=1 -> exit 0; Test Files 1 passed (1); Tests 167 passed (167); Checks PASS=171, FAIL=0",
+    "PROJECT_TESTS: cd harness && BENCH_META=1 npx vitest run schedule-tests/ingest-known.test.ts tests/meta/picker-counts-adversarial.test.ts --maxWorkers=1 -> exit 0; Test Files 2 passed (2); Tests 18 passed (18), split 4 and 14",
+    "Read both stored logic modes at 11633db and eb30f76. No aggregate suite or role gate ran in this audit."
+  ],
+  "changed_files": ["measure/runs/picker_counts_20261212/phase-acceptance-p3-3d8b1cc.json", "measure/runs/picker_counts_20261212/phase-acceptance-p3-3d8b1cc.log"],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis": "correctness", "score": 5, "evidence": "Both current phase pairs pass, and plan.md:185–239 places the evidence and gate tasks in the specified phases."},
+    {"axis": "test_meaning", "score": 4, "evidence": "EV-132a and the adversarial cases run the production paths on fixtures, while the public totals need a separate data recount."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "The per-commit diff shows no picker delivery in Phase 3 after plan.md:156–161 assigns the adversarial test to Phase 2."},
+    {"axis": "evidence_quality", "score": 4, "evidence": "The three fresh commands report their exits, but the 24092ac role-gate exits are reported by the orchestrator."}
+  ],
+  "reviewer_ratings": [
+    {"reviewer_role": "review-a", "reviewer_route": "volcengine-agent-plan/glm-5.4#high", "agreed": true, "score": 5, "evidence": "The independent recount matches the public totals in review-a-a00fdc9.json."},
+    {"reviewer_role": "review-a", "reviewer_route": "volcengine-agent-plan/glm-5.4#high", "agreed": true, "score": 4, "evidence": "The owned product diff and fresh focused tests support the rebound verdict in review-a-3cdcf6b.json."},
+    {"reviewer_role": "review-a", "reviewer_route": "volcengine-agent-plan/glm-5.4#high", "agreed": true, "score": 5, "evidence": "The four-artifact diff and the fresh 14 adversarial passes support review-a-24092ac.json:23–30."},
+    {"reviewer_role": "adversarial", "reviewer_route": "volcengine-agent-plan/glm-5.4#high", "agreed": true, "score": 4, "evidence": "Adversarial-a00fdc9.log records seven mutation failures, but ADV-P2-3 misstates aggregate selection of ADV-PC-8."},
+    {"reviewer_role": "adversarial", "reviewer_route": "volcengine-agent-plan/glm-5.4#high", "agreed": true, "score": 4, "evidence": "The same test file passes again and supports adversarial-3cdcf6b.json, but the ADV-P2-3 selection claim persists."},
+    {"reviewer_role": "adversarial", "reviewer_route": "volcengine-agent-plan/glm-5.4#high", "agreed": true, "score": 4, "evidence": "PROJECT_TESTS reproduces the 14 passes in adversarial-24092ac.log, but ADV-P2-3 still misstates aggregate selection."}
+  ]
+}

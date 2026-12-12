@@ -217,13 +217,25 @@ artifacts are committed; the final acceptance reads them.
   tasks, 48 decided rows, 3951 runs. History: earlier blocked results at
   `8200582` and `f2270ed`; the interleaved site_prose commit `80f9193`
   caused the blocks, and the tracks were serialized after.
+  Rerun at `3d8b1cc` after the plan restructure and the strategy section 7:
+  phase-acceptance-p1-3d8b1cc (run 10422) and phase-acceptance-p2-3d8b1cc
+  (run 10423), both pass; role gates PASS exit 0 (run by the orchestrator);
+  the 6ff6f78 results stay as history.
 
-- [ ] 3.6 Phase acceptance for Phase 3. Check the closed Phase 3 (Review A,
-  the two phase acceptances) against the spec and the plan. Run the gate
-  values of test-strategy.md section 7 once. The role writes
+- [x] 3.6 `3d8b1cc` Phase acceptance for Phase 3. Check the closed Phase 3
+  (Review A, the two phase acceptances) against the spec and the plan. Run
+  the gate values of test-strategy.md section 7 once. The role writes
   `measure/runs/picker_counts_20261212/phase-acceptance-p3-<short head>.json`.
   The role gate runs with `--phase "Phase 3: Review and acceptance"`. Owner
   role: phase-acceptance.
+
+  Evidence: result files
+  `measure/runs/picker_counts_20261212/phase-acceptance-p3-3d8b1cc.json` and
+  `phase-acceptance-p3-3d8b1cc.log`. Run 10468, route
+  `openai/gpt-6.2-sol#high`. Status pass at `3d8b1cc`, zero blockers. Gate
+  values: PROJECT_LINT exit 0; PROJECT_CHECKS exit 0 (1 file, 167 tests, 171
+  checks); PROJECT_TESTS exit 0 (2 files, 18 tests). Review A and adversarial
+  bound to `24092ac`; only four run artifacts follow it (`3d8b1cc`).
 
 ## Phase 4: Final acceptance and closeout
 

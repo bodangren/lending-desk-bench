@@ -1,0 +1,40 @@
+run_id 10423
+Route: openai/gpt-6.2-sol#high
+Track: picker_counts_20261212
+Phase: Phase 2: Green
+phase_base_sha: a99c00d2292bf59ae60732ebc27c5237925714e0
+role_base_sha: 3d8b1cc0bcb080f6881a3f05e61946798d6da1cc
+audited_head_sha: 3d8b1cc0bcb080f6881a3f05e61946798d6da1cc
+
+Verdict: PASS. F1 withdrawn: Review A and adversarial testing pass at 24092ac. The only intervening commit is 3d8b1cc. It adds their four run artifacts.
+The exact diff from 6ff6f78 confirms no product or test changes. Task 2.5 now records the existing adversarial suite in Phase 2.
+The test uses fixtures with the real exporter and ingest. It checks exact note forms, count boundaries, and notes privacy. All 14 cases pass.
+
+Section 7 gates at 3d8b1cc:
+- PROJECT_LINT: shell syntax and the documented Python AST checks; exit 0.
+- PROJECT_CHECKS: evidence-file.test.ts; exit 0; Test Files 1 passed (1); Tests 167 passed (167).
+- PROJECT_TESTS: ingest-known and picker-counts-adversarial; exit 0; Test Files 2 passed (2); Tests 18 passed (18).
+The one-file focused runs give evidence 167, ingest 4 and adversarial 14. Each exits 0.
+Test runs use heavy-run, TMPDIR=/tmp/pg-green, pipefail, BENCH_META=1 and --maxWorkers=1.
+
+AC-1 and AC-2: the exact query and caller, EV-129, EV-132a, its guard, and the schedule cases agree with the spec.
+AC-3: ingest has 382 tasks, 367 known and 77 accepted. All 26 route and role groups and all 9 coder groups have a known task.
+Both public JSONs have 382 tasks, 359 known and 77 accepted. Of 19 public task groups, 17 have a known task.
+AC-4: evidence revision 17 has 48 decided rows and 3,951 decided runs. The Green log records 5,018 unfiltered runs for that snapshot.
+A5: the historical task 2.4 runs show 71 files and 1,617 tests. Both later eb30f76 aggregate runs show 72 files and 1,631 tests. No new aggregate run was needed.
+A6 finds no registry claim of resolution. A3, A4 and A7 have no corresponding framework change. No role gate ran in this audit.
+
+MEASURE_AGENT_RESULT
+run_id: 10423
+role: phase-acceptance
+status: pass
+track: picker_counts_20261212
+phase: Phase 2: Green
+commits: none
+tests_run: PROJECT_LINT exit 0; PROJECT_CHECKS exit 0 (167); PROJECT_TESTS exit 0 (18); separate ingest and adversarial files exit 0 (4 and 14)
+files: measure/runs/picker_counts_20261212/phase-acceptance-p2-3d8b1cc.json and .log
+plan_updates: none
+known_failures: none
+handoff: Orchestrator: record Phase 2 acceptance at 3d8b1cc. F1 is withdrawn. Task 2.5 passes.
+END_MEASURE_AGENT_RESULT
+RESULT: PASS
