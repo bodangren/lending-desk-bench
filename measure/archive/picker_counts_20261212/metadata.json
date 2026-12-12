@@ -1,10 +1,11 @@
 {
   "id": "picker_counts_20261212",
   "title": "Bench counts agree with the picker: known tasks and inferred rows",
-  "description": "Bench counts agree with the picker: known tasks and inferred rows. The ingest counts a task as known when the task list field is true (contract 19.8 rule 1). The exporter drops the inferred rows in the SQL query. The evidence file is rebuilt.",
+  "description": "Bench counts agree with the picker: a task is known when its own round ends with a verdict (task list field known, contract 19.8 rule 1); the outcomes query drops inferred rows in SQL, case sensitive; evidence revision 17 rebuilt. Public bench known count 102 -> 359 of 382 tasks. Phases 1 to 3 accepted; final acceptance 43d1ed0. Notes in measure/tech-debt.md",
   "type": "Bug",
-  "status": "in progress",
+  "status": "done",
   "created": "2026-12-12",
+  "completed": "2026-12-12",
   "author_model": "opencode/deepseek-v4.1-flash#low",
   "lane": "normal",
   "outcome": "bench-evidence",

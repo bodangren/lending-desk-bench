@@ -2,9 +2,6 @@
 
 ## Tracks in progress
 
-- [~] **Track: Bench counts agree with the picker: known tasks and inferred rows**
-  *Link: [picker_counts_20261212](./tracks/picker_counts_20261212/)*
-
 - [~] **Track: Cut the site prose to short bullet notes**
   *Link: [site_prose_20261206](./tracks/site_prose_20261206/)*
 
@@ -12,7 +9,6 @@
 
 | ID | Title | Type | Status | Created |
 |---|---|---|---|---|
-| picker_counts_20261212 | Bench counts agree with the picker: known tasks and inferred rows | Bug | in progress | 2026-12-12 |
 | duel_ratings_20261207 | Duel ratings for the evidence file (part C) | Chore | waits, C2 deferred to 2026-12-19 (PM) | 2026-12-07 |
 | site_prose_20261206 | Cut the site prose to short bullet notes | Chore | in progress (Phase 3c remediation after final acceptance F1 to F4; 2026-12-12) | 2026-12-06 |
 | methodology_ruler_20261203 | Methodology ruler sentence | Chore | completed | 2026-12-03 |
@@ -43,6 +39,10 @@ These items have no date and no track yet.
   - *Link: [runs_go_new_models_20261127](./tracks/runs_go_new_models_20261127/)*
 
 ## Archived Tracks
+
+- [x] **Track: Bench counts agree with the picker: known tasks and inferred rows**
+  *Link: [picker_counts_20261212](./archive/picker_counts_20261212/)*
+  *Bench counts agree with the picker: a task is known when its own round ends with a verdict (task list field known, contract 19.8 rule 1); the outcomes query drops inferred rows in SQL, case sensitive; evidence revision 17 rebuilt. Public bench known count 102 -> 359 of 382 tasks. Phases 1 to 3 accepted; final acceptance 43d1ed0. Notes in measure/tech-debt.md*
 
 - [x] **Track: Refresh the OpenCode Go catalog from the public models endpoint**
   *Link: [go_catalog_20261203](./archive/go_catalog_20261203/)*

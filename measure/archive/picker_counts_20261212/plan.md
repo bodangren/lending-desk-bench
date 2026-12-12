@@ -253,7 +253,20 @@ lists no open non-deferred task for it, so the gate counts only the closeout,
 which is deferred. The result of the final acceptance is recorded in the
 closeout record.
 
-- [b] 4.2 Closeout (was 3.5). Archive the track and update the registry.
+- [x] 4.2 `43d1ed0` Closeout (was 3.5). Archive the track and update the registry.
   Owner role: closeout. (deferred:closeout) The closeout role runs after the
   final-acceptance role gate passes; the final-acceptance gate counts no other
   open task.
+
+  Evidence: the pre-closeout HEAD is `43d1ed0`, the audited tree of the
+  passing final acceptance
+  `measure/runs/picker_counts_20261212/final-acceptance-43d1ed0.json`
+  (run 10458, route `openai/gpt-6.2-sol#high`; the orchestrator ran the
+  final-acceptance role gate with the three PROJECT_* values of
+  test-strategy.md section 7: `PASS: final-acceptance gate passed`, exit 0).
+  The closeout moves the track to `measure/archive/picker_counts_20261212`,
+  records the registry and index updates in
+  `measure/archive/picker_counts_20261212/automation-supervisor-closeout-manifest.json`
+  and the closeout result in `closeout-<sha>.json` and `closeout-<sha>.log`.
+  The A9 pre-move grep finds no tracked test or script that reads the old
+  path `measure/tracks/picker_counts_20261212`.

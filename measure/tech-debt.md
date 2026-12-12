@@ -1,5 +1,24 @@
 # Tech debt
 
+## 2026-12-12 - picker_counts closeout notes
+
+- Track: `picker_counts_20261212`, archived to
+  `measure/archive/picker_counts_20261212` at the pre-closeout HEAD
+  `43d1ed0`. The passing final acceptance
+  `measure/runs/picker_counts_20261212/final-acceptance-43d1ed0.json` binds
+  the audited tree `43d1ed0`, which equals the pre-closeout HEAD: the
+  provenance matches.
+- Deviations of the track lifecycle: model-family overlaps (Review A and the
+  adversarial pass both on `glm-5.4`; the phase acceptances and the final
+  acceptance on `openai/gpt-6.2-sol`), and the interleaved site_prose commits
+  (`80f9193` and others) that forced the audit rebinds and the serialization
+  of the two tracks.
+- A9: the pre-move grep finds no tracked test or script that reads
+  `measure/tracks/picker_counts_20261212`; only the track's own documents
+  and its run logs carry the path. The closeout runs the section 7 project
+  gates once through heavy-run; the full-suite evidence stays the final
+  acceptance gates at `eb30f76` (72 files, 1631 tests, exit 0 each).
+
 ## 2026-12-12 - picker_counts audit notes (a00fdc9)
 
 - Track: `picker_counts_20261212`. Phase 2 audit round at HEAD `a00fdc9`.

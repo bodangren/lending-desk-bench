@@ -1,0 +1,219 @@
+{
+  "schema_version": 1,
+  "track": "picker_counts_20261212",
+  "title": "Bench counts agree with the picker: known tasks and inferred rows",
+  "status": "complete",
+  "closed_out": "2026-12-12",
+  "closed_by": "measure-closeout",
+  "lane": "normal",
+  "route": "volcengine-agent-plan/glm-5.3-flash#low (run_id 10478, closeout role)",
+  "pre_closeout_head": "43d1ed0",
+  "audited_head_sha": "43d1ed0",
+  "provenance_match": true,
+  "provenance_note": "The final acceptance binds the audited tree 43d1ed0 and the pre-closeout HEAD is the same commit 43d1ed0 (full sha 43d1ed0..., see closeout-<sha>.json). No product, test or evidence commit followed the passing final acceptance. The closeout adds only measure/ artifacts (plan task 4.2 marker, the archive move, the registry, the index, the manifest, the gate log) and no code change.",
+  "archive_move": {
+    "from": "measure/tracks/picker_counts_20261212",
+    "to": "measure/archive/picker_counts_20261212",
+    "method": "git mv",
+    "note": "The plan task 4.2 marker was set to [x] with the backticked pre-closeout HEAD 43d1ed0 on the first line before the move; the (deferred:closeout) history stays on the line. The evidence folder measure/runs/picker_counts_20261212/ stays at its path; all its files were already tracked."
+  },
+  "audits": [
+    {
+      "role": "measure-final-acceptance",
+      "kind": "final acceptance",
+      "path": "measure/runs/picker_counts_20261212/final-acceptance-43d1ed0.json",
+      "log": "measure/runs/picker_counts_20261212/final-acceptance-43d1ed0.log",
+      "status": "pass",
+      "audited_head": "43d1ed0",
+      "route": "openai/gpt-6.2-sol#high",
+      "run_id": 10458,
+      "blocking_findings": [],
+      "note": "The orchestrator ran the final-acceptance role gate with the three PROJECT_* values of test-strategy.md section 7: 'PASS: final-acceptance gate passed', exit 0. Earlier superseded rounds at aa0948d, c256efe, 0b51dde and eb30f76 record the plan restructure history."
+    },
+    {
+      "role": "measure-phase-acceptance",
+      "kind": "phase acceptances, one passing result per delivery phase",
+      "paths": [
+        "measure/runs/picker_counts_20261212/phase-acceptance-p1-3d8b1cc.json",
+        "measure/runs/picker_counts_20261212/phase-acceptance-p2-3d8b1cc.json",
+        "measure/runs/picker_counts_20261212/phase-acceptance-p3-3d8b1cc.json"
+      ],
+      "status": "pass",
+      "note": "Phase 1 (Red), Phase 2 (Green) and Phase 3 (Review and acceptance) each pass at 3d8b1cc, run 10422, 10423 and 10468, route openai/gpt-6.2-sol#high, zero blocking findings, role gates PASS exit 0. Earlier rounds at 6ff6f78, 8200582 and f2270ed stay as history after the interleaved site_prose commit 80f9193 forced rebinds and serialization."
+    },
+    {
+      "role": "measure-review-a-correctness",
+      "kind": "quality review",
+      "path": "measure/runs/picker_counts_20261212/review-a-24092ac.json",
+      "status": "pass",
+      "audited_head": "24092ac",
+      "route": "volcengine-agent-plan/glm-5.4#high",
+      "blocking_findings": [],
+      "note": "Earlier rounds at 3cdcf6b, a00fdc9 and 8200582 stay as history."
+    },
+    {
+      "role": "measure-adversarial-testing",
+      "kind": "adversarial pass",
+      "path": "measure/runs/picker_counts_20261212/adversarial-24092ac.json",
+      "status": "pass",
+      "audited_head": "24092ac",
+      "route": "volcengine-agent-plan/glm-5.4#high",
+      "blocking_findings": [],
+      "note": "Earlier rounds at 3cdcf6b, a00fdc9 and 8200582 stay as history."
+    },
+    {
+      "role": "measure-closeout",
+      "kind": "closeout gate",
+      "command": "python3 /home/daniebo/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --repo . --role measure-closeout --track picker_counts_20261212 --phase \"Phase 3: Review and acceptance\" --baseline 6895f295e89e763b91490e24ede16221782f5bd2 --result-file measure/runs/picker_counts_20261212/closeout-<sha>.json --log-file measure/runs/picker_counts_20261212/closeout-<sha>.log",
+      "status": "recorded after the archive commit",
+      "result": "See closeout-<sha>.json and closeout-<sha>.log"
+    }
+  ],
+  "commands": [
+    "python3 /home/daniebo/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py closeout --repo . --track picker_counts_20261212 (pre-move dry run: reports the seven pre-closeout structural FAILs — track not yet archived, no registry entry, no manifest — which this closeout resolves; re-run inside the role gate)",
+    "git grep -n 'measure/tracks/picker_counts_20261212' -- ':!measure' (A9 pre-move grep: NO_HITS_OUTSIDE_MEASURE)",
+    "MEASURE_HEAVY_RUN=.../heavy-run.sh BENCH_META=1 npx vitest run tests/meta/evidence-file.test.ts (PROJECT_CHECKS, 167 tests, exit 0)",
+    "MEASURE_HEAVY_RUN=.../heavy-run.sh BENCH_META=1 npx vitest run schedule-tests/ingest-known.test.ts tests/meta/picker-counts-adversarial.test.ts (PROJECT_TESTS, 18 tests, exit 0)",
+    "git mv measure/tracks/picker_counts_20261212 measure/archive/picker_counts_20261212"
+  ],
+  "shas": {
+    "pre_closeout_head": "43d1ed0",
+    "audited_head_sha": "43d1ed0",
+    "final_acceptance_audited_head": "43d1ed0",
+    "phase_acceptances": "3d8b1cc",
+    "review_a_and_adversarial": "24092ac",
+    "full_suite_evidence": "eb30f76",
+    "archive_commit": "recorded in closeout-<sha>.json",
+    "closeout_record_commit": "recorded in closeout-<sha>.json"
+  },
+  "gates": [
+    {
+      "name": "plan markers",
+      "command": "grep -cE '^- \\[x\\]' measure/archive/picker_counts_20261212/plan.md; grep -cE '^- \\[~\\]' measure/archive/picker_counts_20261212/plan.md; grep -cE '^- \\[ \\]' measure/archive/picker_counts_20261212/plan.md; grep -cE '^- \\[b\\]' measure/archive/picker_counts_20261212/plan.md",
+      "result": "See closeout-<sha>.json summary. The only task that was not [x] was the deferred [b] 4.2, closed by this closeout with the pre-closeout HEAD 43d1ed0 on its first line."
+    },
+    {
+      "name": "A5 false-claim text",
+      "command": "grep -nE 'PASS=[0-9]+.*FAIL=0|all checks pass|all tests pass|completely fixed|fully solved' measure/archive/picker_counts_20261212/plan.md measure/tracks.md",
+      "result": "No overstatement hit. Every gate tally in the plan names the log that holds the count."
+    },
+    {
+      "name": "A6 registry note",
+      "command": "grep -nE 'resolved|completely fixed|fully solved|all (checks |tests )?pass' measure/tracks.md",
+      "result": "No overstatement hit. One Archived Tracks entry for picker_counts_20261212 whose description equals metadata.json; no mention before the Archived Tracks heading; the active bullet and the All-tracks row are removed."
+    },
+    {
+      "name": "A9 pre-move grep",
+      "command": "git grep -ln 'measure/tracks/picker_counts_20261212'",
+      "result": "Hits only in the track's own documents (plan.md, metadata.json) and the run logs and audit records under measure/runs/picker_counts_20261212/. No test, script, README or harness file reads the path; harness/tests/meta/picker-counts-adversarial.test.ts names only the loose track id in a comment. No track_dir_resolve or dual-path edit is needed."
+    },
+    {
+      "name": "A9 post-move project test gate (section 7 shortcut)",
+      "command": "MEASURE_HEAVY_RUN=/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh bash -c 'cd harness && BENCH_META=1 npx vitest run tests/meta/evidence-file.test.ts --maxWorkers=1' and the same for schedule-tests/ingest-known.test.ts tests/meta/picker-counts-adversarial.test.ts (log measure/runs/picker_counts_20261212/closeout-project-gate-43d1ed0.log)",
+      "result": "PROJECT_CHECKS: 167 passed (167), exit 0. PROJECT_TESTS: 18 passed (18), exit 0. Both ran after the move; no exit 75. The full-suite evidence is the final acceptance at eb30f76: both logic gates 72 files and 1631 tests, exit 0 each (final-accept-gate-logic-eb30f76.log, final-accept-gate-change-eb30f76.log), product tree unchanged. The 40-minute logic gates were not started."
+    },
+    {
+      "name": "closeout interphase check",
+      "command": "measure_interphase_checks.py closeout --track picker_counts_20261212 --repo .",
+      "result": "Inside the closeout role gate after the archive commit; see closeout-<sha>.log"
+    }
+  ],
+  "a9_hits": [
+    {
+      "path": "measure/runs/picker_counts_20261212/ (audit records and logs: review-a-*.json, adversarial-*.json, phase-acceptance-*.json, final-acceptance-*.json and logs)",
+      "hits": 22,
+      "disposition": "Run logs and audit records that name the pre-archive plan path. They are the historical record of the pre-archive path and stay unchanged. The runs folder does not move."
+    },
+    {
+      "path": "measure/tracks/picker_counts_20261212/plan.md and metadata.json (now measure/archive/picker_counts_20261212/)",
+      "hits": 2,
+      "disposition": "The track's own documents. They move with the track."
+    },
+    {
+      "path": "harness/tests/meta/picker-counts-adversarial.test.ts",
+      "hits": 0,
+      "disposition": "Names only the loose track id picker_counts_20261212 in a comment (plan task 3.2); it reads no measure path. Not an A9 hit and not edited."
+    }
+  ],
+  "plan_evidence": {
+    "all_non_deferred_complete": true,
+    "in_progress_markers": 0,
+    "space_markers": 0,
+    "blocked_markers": 0,
+    "blocked_rows": [],
+    "owner_informed": "The only [b] task was 4.2, deferred:closeout, owned by this closeout role and closed here; no other task waits on a human.",
+    "commit_shas": "Every delivery task line carries a commit SHA; tasks 3.3 and 3.6 cite 3d8b1cc; task 4.2 cites the pre-closeout HEAD 43d1ed0.",
+    "pre_closeout_state": "No [~] task and no [ ] task; one [b] task (4.2, deferred:closeout), closed by this closeout."
+  },
+  "lifecycle_notes": {
+    "plan_restructure_2026_12_12": "The closing section became a closeout section: the final acceptance moved from task 3.4 to a workflow step and the closeout moved from 3.5 to task 4.2 as [b] deferred:closeout (commits 0b51dde and 43d1ed0). The final acceptance rounds at aa0948d, c256efe, 0b51dde and eb30f76 and the phase-acceptance rebinds to 3d8b1cc record the restructure.",
+    "model_family_overlaps": "Review A and the adversarial pass both ran on volcengine-agent-plan/glm-5.4#high; the phase acceptances and the final acceptance ran on openai/gpt-6.2-sol#high. The overlaps are a deviation from a fully distinct model family per audit role, accepted by the orchestrator; each role still ran independently.",
+    "interleaved_site_prose_commits": "The interleaved site_prose commits (80f9193 and others) changed the audited tree under the audits and forced rebinds and reruns: the phase acceptance blocks at 8200582 and f2270ed, and the serialization of the two tracks afterwards. The site_prose track stays PAUSED and untouched by this closeout."
+  },
+  "deviations": [
+    "Model-family overlaps: Review A and adversarial glm-5.4; the acceptances and final acceptance openai/gpt-6.2-sol.",
+    "The interleaved site_prose commits forced the audit rebinds and the track serialization.",
+    "The plan restructure of 2026-12-12 moved the final acceptance to a workflow step and the closeout to task 4.2."
+  ],
+  "open_nonblocking_findings": [],
+  "metadata_status_note": "The archived metadata.json holds status done, completed 2026-12-12, and a description equal to the Archived Tracks registry entry.",
+  "retained_evidence": [
+    "measure/runs/picker_counts_20261212/final-acceptance-43d1ed0.json",
+    "measure/runs/picker_counts_20261212/final-acceptance-43d1ed0.log",
+    "measure/runs/picker_counts_20261212/final-accept-gate-logic-eb30f76.log",
+    "measure/runs/picker_counts_20261212/final-accept-gate-change-eb30f76.log",
+    "measure/runs/picker_counts_20261212/final-acceptance-eb30f76.json",
+    "measure/runs/picker_counts_20261212/phase-acceptance-p1-3d8b1cc.json",
+    "measure/runs/picker_counts_20261212/phase-acceptance-p2-3d8b1cc.json",
+    "measure/runs/picker_counts_20261212/phase-acceptance-p3-3d8b1cc.json",
+    "measure/runs/picker_counts_20261212/review-a-24092ac.json",
+    "measure/runs/picker_counts_20261212/adversarial-24092ac.json",
+    "measure/runs/picker_counts_20261212/red-6895f29.log",
+    "measure/runs/picker_counts_20261212/green-a99c00d.log",
+    "measure/runs/picker_counts_20261212/green-ea6f4c8.log",
+    "measure/runs/picker_counts_20261212/closeout-project-gate-43d1ed0.log",
+    "measure/runs/picker_counts_20261212/closeout-<sha>.json",
+    "measure/runs/picker_counts_20261212/closeout-<sha>.log",
+    "measure/archive/picker_counts_20261212/plan.md",
+    "measure/archive/picker_counts_20261212/spec.md",
+    "measure/archive/picker_counts_20261212/test-strategy.md",
+    "measure/archive/picker_counts_20261212/metadata.json",
+    "measure/archive/picker_counts_20261212/automation-supervisor-closeout-manifest.json"
+  ],
+  "artifact_cleanup": {
+    "deleted": [],
+    "note": "The orchestrator named no bulky run artifacts. Every file under measure/runs/picker_counts_20261212/ is retained and committed by explicit path. .opencode/, harness/harness/ and harness/wt.txt are PM-owned untracked paths and are left alone. No site_prose path was staged, edited or archived."
+  },
+  "registry": {
+    "moved_from_active": true,
+    "archived_section_entry": true,
+    "description_source": "the orchestrator's closeout summary, equal to metadata.json description",
+    "description_matches": true,
+    "index_paths_updated": true,
+    "note": "The active bullet and the All tracks table row for picker_counts_20261212 are removed from measure/tracks.md; one Archived Tracks entry is added. measure/index.md gains the Specification, Implementation Plan, Test strategy, Track metadata and Closeout manifest rows."
+  },
+  "index_updates": [
+    "measure/index.md: added the Specification, Implementation Plan, Test strategy, Track metadata and Closeout manifest rows for picker_counts_20261212 under measure/archive/picker_counts_20261212/."
+  ],
+  "reference_changes": [
+    "measure/tracks.md: removed the active-track bullet and the All tracks table row; added one Archived Tracks entry.",
+    "measure/index.md: added five archive-path reference rows.",
+    "measure/tech-debt.md: added the 2026-12-12 picker_counts closeout notes (provenance match, lifecycle deviations, A9 record).",
+    "measure/archive/picker_counts_20261212/plan.md: marked task 4.2 [x] with the pre-closeout HEAD 43d1ed0 on the first line; the deferred history stays.",
+    "measure/archive/picker_counts_20261212/metadata.json: status done, completed 2026-12-12, description set to the registry text."
+  ],
+  "staged_paths": [
+    "measure/archive/picker_counts_20261212/",
+    "measure/runs/picker_counts_20261212/closeout-project-gate-43d1ed0.log",
+    "measure/runs/picker_counts_20261212/closeout-<sha>.json",
+    "measure/runs/picker_counts_20261212/closeout-<sha>.log",
+    "measure/index.md",
+    "measure/tracks.md",
+    "measure/tech-debt.md"
+  ],
+  "unstaged_by_order": [
+    ".opencode/",
+    "harness/harness/",
+    "harness/wt.txt"
+  ]
+}

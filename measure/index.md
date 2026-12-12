@@ -57,6 +57,11 @@
 | Test strategy (go_catalog_20261203) | measure/archive/go_catalog_20261203/test-strategy.md |
 | Track metadata (go_catalog_20261203) | measure/archive/go_catalog_20261203/metadata.json |
 | Closeout manifest (go_catalog_20261203) | measure/archive/go_catalog_20261203/automation-supervisor-closeout-manifest.json |
+| Specification (picker_counts_20261212) | measure/archive/picker_counts_20261212/spec.md |
+| Implementation Plan (picker_counts_20261212) | measure/archive/picker_counts_20261212/plan.md |
+| Test strategy (picker_counts_20261212) | measure/archive/picker_counts_20261212/test-strategy.md |
+| Track metadata (picker_counts_20261212) | measure/archive/picker_counts_20261212/metadata.json |
+| Closeout manifest (picker_counts_20261212) | measure/archive/picker_counts_20261212/automation-supervisor-closeout-manifest.json |
 | Scoring contract | SCORING.md |
 | Model-visible spec (build) | fixture/measure/tracks/lending_desk/spec.md |
 | Model-visible spec (bugfix) | harness/bugfix/model-visible/track/spec.md |
