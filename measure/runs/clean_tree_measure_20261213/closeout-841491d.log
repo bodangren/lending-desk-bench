@@ -1,0 +1,27 @@
+Closeout for track clean_tree_measure_20261213 (record 841491d)
+
+Pre-closeout HEAD d33eb9c; Review A audited HEAD d33eb9c (light lane, no final acceptance): provenance matches.
+Archive commit 841491d: git mv measure/tracks/clean_tree_measure_20261213 -> measure/archive/clean_tree_measure_20261213; registry, index, tech-debt, manifest updated.
+
+Commands:
+$ python3 measure_interphase_checks.py closeout --repo . --track clean_tree_measure_20261213
+INFO: light lane, no final acceptance
+INFO: no measure/generated folder, skipping the generated freshness check
+PASS: closeout checks passed (exit 0)
+
+A9 pre-move grep: git grep 'measure/tracks/clean_tree_measure_20261213' -- ':!measure' finds no hit (exit 1).
+Post-move project test gate: not rerun. No test or script reads the old path. Full-suite evidence is the
+jr-green gate: both logic gates 73 files, 1680 tests, exit 0 each at b368456.
+
+MEASURE_AGENT_RESULT
+role: measure-closeout
+status: complete
+track: clean_tree_measure_20261213
+phase: Phase 3: Review
+commits: archive 841491d; closeout record follows
+tests_run: no code or test change; closeout interphase check PASS exit 0; jr-green logic gates 73 files 1680 tests exit 0 each at b368456
+files_changed: measure/archive/clean_tree_measure_20261213/; measure/tracks.md; measure/index.md; measure/tech-debt.md; measure/runs/clean_tree_measure_20261213/ (review-a-d33eb9c pair, closeout-841491d.json and .log)
+plan_updates: task 3.1 [x] with sha d33eb9c and Evidence block; task 4.1 stays [b] deferred:closeout with the done sha d33eb9c
+known_failures: none
+handoff: Track archived and the registry is true. Provenance matches. Review A F1 and F2 are in measure/tech-debt.md. The untracked .opencode/, harness/harness/, harness/wt.txt and measure/runs/orchestrator-audit-20261213/ were not touched.
+END_MEASURE_AGENT_RESULT

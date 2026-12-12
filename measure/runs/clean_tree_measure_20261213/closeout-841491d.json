@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "role": "closeout",
+  "track": "clean_tree_measure_20261213",
+  "phase": "Phase 3: Review",
+  "baseline_sha": "1233b735c8b19e2461dc38d48c8f6791df87f170",
+  "pre_closeout_head": "d33eb9ca5246a129b6e1cbf59d34242f2efd1ec6",
+  "archive_commit": "841491d1e6731ad278514fb3f22d91a424a1dfe5",
+  "audited_head_sha": "d33eb9ca5246a129b6e1cbf59d34242f2efd1ec6",
+  "status": "pass",
+  "provenance_match": true,
+  "summary": "Closeout passes. The track is archived at measure/archive/clean_tree_measure_20261213 (git mv, archive commit 841491d). The registry lists it only in Archived Tracks with a description equal to metadata.json. measure/index.md holds the five archive rows. metadata.json holds status done and completed 2026-12-13. No [~] or [ ] task remains. The single [b] task 4.1 (deferred:closeout) holds the done sha d33eb9c. The light lane has no final acceptance. The last audit, Review A (run 10771), binds d33eb9c, which equals the pre-closeout HEAD. The A9 pre-move grep finds no path hit outside measure/, so no test needs an edit. The closeout check exits 0.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "Review A F1 [Nit]: the branch of check_clean_tree without --job-output reads git status --porcelain -z. Recorded in measure/tech-debt.md.",
+    "Review A F2 [Nit]: the ?? skip is unchanged on purpose. Recorded in measure/tech-debt.md.",
+    "The closeout role gate result is recorded after the archive commit, so it is not part of that commit.",
+    "The post-move project test gate was not rerun: no test or script reads the old path, and the closeout changes no harness, docs or product file."
+  ],
+  "evidence": [
+    "Pre-closeout HEAD d33eb9ca5246a129b6e1cbf59d34242f2efd1ec6 equals audited_head_sha of review-a-d33eb9c.json (status pass, no blocking findings). The light lane has no final acceptance.",
+    "Closeout check post-move: INFO: light lane, no final acceptance; PASS: closeout checks passed; exit 0.",
+    "Plan markers in the archived plan: 3.1 and the earlier tasks [x] with a sha, 0 [~], 0 [ ], one [b] (4.1, deferred:closeout, done sha d33eb9c).",
+    "A9: git grep 'measure/tracks/clean_tree_measure_20261213' outside measure/: no hit (exit 1). The two comment hits in harness/tests/meta/evidence-file.test.ts name the track id only. Hits inside measure/runs/ are historical records and stay.",
+    "tech-debt.md section '2026-12-13 - clean_tree_measure notes' holds F1, F2 and the one line on the daily job."
+  ],
+  "commands": [
+    "python3 ~/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py closeout --repo . --track clean_tree_measure_20261213",
+    "git grep -n 'measure/tracks/clean_tree_measure_20261213' -- ':!measure'",
+    "git mv measure/tracks/clean_tree_measure_20261213 measure/archive/clean_tree_measure_20261213",
+    "git commit -m 'measure(clean_tree_measure): record Review A and close out the track'"
+  ],
+  "changed_files": [
+    "measure/archive/clean_tree_measure_20261213/ (plan, spec, test-strategy, metadata, automation-supervisor-closeout-manifest.json)",
+    "measure/tracks.md",
+    "measure/index.md",
+    "measure/tech-debt.md",
+    "measure/runs/clean_tree_measure_20261213/ (review-a-d33eb9c pair; closeout-841491d.json and .log after the commit)"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "claude-agent/sonnet#high (run_id 10773)",
+  "deferred_tasks": [],
+  "facts_changed": []
+}
