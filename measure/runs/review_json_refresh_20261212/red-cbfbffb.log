@@ -15,9 +15,14 @@ baseline_sha: cbfbffb21583945d99ece8e5051acb268efbb3cf
 resulting_head: fb044dc791fe529db3452c3369f7a298a1cf6c2b
 commits: fb044dc791fe529db3452c3369f7a298a1cf6c2b (Red tests and log)
 status: Red test evidence committed
-red_kind: failing_first
 handoff: role gate pending; 1.2 remains in progress
 END_MEASURE_AGENT_RESULT
+
+## Gate retry note
+
+The first role-gate invocation exited 1 because the result block used the
+unsupported value `red_kind: failing_first`. The value is removed. The round
+uses failing-first behavior, so it does not declare `red_kind`.
 
  RUN  v5.1.2 /home/daniebo/Desktop/lending-desk-bench/harness
 
