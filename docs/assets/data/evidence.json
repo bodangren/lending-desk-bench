@@ -1,8 +1,8 @@
 {
   "schema": "bench-evidence/1",
-  "revision": 17,
-  "published_at": "2026-12-12T00:25:11Z",
-  "bench_commit": "30a70cb3841757920e6ea02ece4aa22de54db56c",
+  "revision": 18,
+  "published_at": "2026-12-12T20:43:37Z",
+  "bench_commit": "7ecb2b4d30049a8a3f234166f77a5275781c7cc7",
   "suites": [
     {
       "id": "build",
@@ -2790,16 +2790,16 @@
         "claude-agent/haiku"
       ],
       "counted": false,
-      "not_counted_reason": "tasks 0 below MIN_COUNT 5",
+      "not_counted_reason": "tasks 1 below MIN_COUNT 5",
       "window": {
         "from": "2026-12-12",
         "to": "2026-12-12"
       },
-      "tasks": 0,
-      "known": null,
-      "accepted": 0,
+      "tasks": 1,
+      "known": 1,
+      "accepted": 1,
       "first_round_accepted": null,
-      "rework_rounds": null,
+      "rework_rounds": 7,
       "gate_runs": 2,
       "escapes": 0,
       "provider_errors": 0,
@@ -2826,12 +2826,12 @@
         "from": "2026-12-12",
         "to": "2026-12-12"
       },
-      "tasks": 76,
-      "known": 74,
-      "accepted": 13,
-      "first_round_accepted": 13,
-      "rework_rounds": 4,
-      "gate_runs": 111,
+      "tasks": 81,
+      "known": 80,
+      "accepted": 17,
+      "first_round_accepted": 17,
+      "rework_rounds": 5,
+      "gate_runs": 118,
       "escapes": 0,
       "provider_errors": 8,
       "tokens": null,
@@ -2862,7 +2862,7 @@
       "accepted": 0,
       "first_round_accepted": null,
       "rework_rounds": null,
-      "gate_runs": 10,
+      "gate_runs": 42,
       "escapes": 0,
       "provider_errors": 0,
       "tokens": null,
@@ -2888,12 +2888,12 @@
         "from": "2026-12-12",
         "to": "2026-12-12"
       },
-      "tasks": 3,
-      "known": 3,
-      "accepted": 0,
+      "tasks": 7,
+      "known": 7,
+      "accepted": 3,
       "first_round_accepted": null,
       "rework_rounds": 1,
-      "gate_runs": 23,
+      "gate_runs": 31,
       "escapes": 0,
       "provider_errors": 3,
       "tokens": null,
@@ -3043,12 +3043,12 @@
         "from": "2026-12-12",
         "to": "2026-12-12"
       },
-      "tasks": 23,
-      "known": 22,
+      "tasks": 24,
+      "known": 23,
       "accepted": 1,
       "first_round_accepted": null,
       "rework_rounds": 4,
-      "gate_runs": 98,
+      "gate_runs": 105,
       "escapes": 0,
       "provider_errors": 0,
       "tokens": null,
@@ -3105,12 +3105,12 @@
         "from": "2026-12-12",
         "to": "2026-12-12"
       },
-      "tasks": 12,
-      "known": 12,
+      "tasks": 13,
+      "known": 13,
       "accepted": 10,
       "first_round_accepted": 5,
       "rework_rounds": 11,
-      "gate_runs": 22,
+      "gate_runs": 26,
       "escapes": 0,
       "provider_errors": 0,
       "tokens": null,
@@ -3141,9 +3141,9 @@
       "accepted": 0,
       "first_round_accepted": null,
       "rework_rounds": null,
-      "gate_runs": 62,
+      "gate_runs": 68,
       "escapes": 0,
-      "provider_errors": 0,
+      "provider_errors": 1,
       "tokens": null,
       "tokens_note": "real-work source has no four-class producer-round split"
     },
@@ -3162,17 +3162,17 @@
         "kimi-code-plan-cn/kimi-for-coding"
       ],
       "counted": false,
-      "not_counted_reason": "tasks 0 below MIN_COUNT 5",
+      "not_counted_reason": "tasks 1 below MIN_COUNT 5",
       "window": {
         "from": "2026-12-12",
         "to": "2026-12-12"
       },
-      "tasks": 0,
+      "tasks": 1,
       "known": null,
       "accepted": 0,
       "first_round_accepted": null,
-      "rework_rounds": null,
-      "gate_runs": 9,
+      "rework_rounds": 1,
+      "gate_runs": 10,
       "escapes": 0,
       "provider_errors": 0,
       "tokens": null,
@@ -3260,14 +3260,14 @@
         "from": "2026-12-12",
         "to": "2026-12-12"
       },
-      "tasks": 25,
-      "known": 24,
+      "tasks": 28,
+      "known": 27,
       "accepted": 4,
       "first_round_accepted": null,
-      "rework_rounds": 19,
-      "gate_runs": 175,
+      "rework_rounds": 12,
+      "gate_runs": 184,
       "escapes": 0,
-      "provider_errors": 17,
+      "provider_errors": 19,
       "tokens": null,
       "tokens_note": "real-work source has no four-class producer-round split"
     },
@@ -3296,7 +3296,7 @@
       "accepted": 0,
       "first_round_accepted": null,
       "rework_rounds": null,
-      "gate_runs": 139,
+      "gate_runs": 144,
       "escapes": 0,
       "provider_errors": 9,
       "tokens": null,
@@ -3322,14 +3322,14 @@
         "from": "2026-12-12",
         "to": "2026-12-12"
       },
-      "tasks": 14,
-      "known": 14,
-      "accepted": 4,
+      "tasks": 13,
+      "known": 13,
+      "accepted": 2,
       "first_round_accepted": null,
-      "rework_rounds": 15,
-      "gate_runs": 41,
+      "rework_rounds": 8,
+      "gate_runs": 46,
       "escapes": 0,
-      "provider_errors": 5,
+      "provider_errors": 6,
       "tokens": null,
       "tokens_note": "real-work source has no four-class producer-round split"
     },
@@ -3477,12 +3477,12 @@
         "from": "2026-12-12",
         "to": "2026-12-12"
       },
-      "tasks": 18,
-      "known": 17,
-      "accepted": 5,
-      "first_round_accepted": 3,
+      "tasks": 19,
+      "known": 18,
+      "accepted": 6,
+      "first_round_accepted": 4,
       "rework_rounds": 24,
-      "gate_runs": 75,
+      "gate_runs": 77,
       "escapes": 0,
       "provider_errors": 11,
       "tokens": null,
@@ -3539,12 +3539,12 @@
         "from": "2026-12-12",
         "to": "2026-12-12"
       },
-      "tasks": 10,
-      "known": 10,
-      "accepted": 5,
-      "first_round_accepted": 4,
+      "tasks": 11,
+      "known": 11,
+      "accepted": 7,
+      "first_round_accepted": 6,
       "rework_rounds": 7,
-      "gate_runs": 15,
+      "gate_runs": 16,
       "escapes": 0,
       "provider_errors": 0,
       "tokens": null,
@@ -3606,7 +3606,7 @@
       "accepted": 0,
       "first_round_accepted": null,
       "rework_rounds": null,
-      "gate_runs": 97,
+      "gate_runs": 96,
       "escapes": 0,
       "provider_errors": 0,
       "tokens": null,
@@ -3823,7 +3823,7 @@
       "accepted": 0,
       "first_round_accepted": null,
       "rework_rounds": null,
-      "gate_runs": 149,
+      "gate_runs": 147,
       "escapes": 0,
       "provider_errors": 2,
       "tokens": null,
@@ -4035,12 +4035,12 @@
         "from": "2026-12-12",
         "to": "2026-12-12"
       },
-      "tasks": 34,
-      "known": 31,
-      "accepted": 3,
-      "first_round_accepted": null,
+      "tasks": 32,
+      "known": 30,
+      "accepted": 5,
+      "first_round_accepted": 2,
       "rework_rounds": 13,
-      "gate_runs": 247,
+      "gate_runs": 236,
       "escapes": 0,
       "provider_errors": 24,
       "tokens": null,
@@ -4097,11 +4097,11 @@
         "from": "2026-12-12",
         "to": "2026-12-12"
       },
-      "tasks": 29,
-      "known": 26,
-      "accepted": 3,
-      "first_round_accepted": null,
-      "rework_rounds": 27,
+      "tasks": 30,
+      "known": 28,
+      "accepted": 6,
+      "first_round_accepted": 4,
+      "rework_rounds": 25,
       "gate_runs": 323,
       "escapes": 0,
       "provider_errors": 22,
@@ -4133,7 +4133,7 @@
       "accepted": 0,
       "first_round_accepted": null,
       "rework_rounds": null,
-      "gate_runs": 27,
+      "gate_runs": 28,
       "escapes": 0,
       "provider_errors": 4,
       "tokens": null,
@@ -4159,12 +4159,12 @@
         "from": "2026-12-12",
         "to": "2026-12-12"
       },
-      "tasks": 6,
+      "tasks": 5,
       "known": null,
-      "accepted": 0,
+      "accepted": 2,
       "first_round_accepted": null,
       "rework_rounds": 1,
-      "gate_runs": 20,
+      "gate_runs": 15,
       "escapes": 0,
       "provider_errors": 1,
       "tokens": null,
@@ -4192,10 +4192,10 @@
       },
       "tasks": 10,
       "known": 9,
-      "accepted": 4,
-      "first_round_accepted": null,
+      "accepted": 6,
+      "first_round_accepted": 2,
       "rework_rounds": 4,
-      "gate_runs": 12,
+      "gate_runs": 7,
       "escapes": 0,
       "provider_errors": 1,
       "tokens": null,
@@ -4443,7 +4443,7 @@
       "accepted": 0,
       "first_round_accepted": null,
       "rework_rounds": 0,
-      "gate_runs": 31,
+      "gate_runs": 34,
       "escapes": 0,
       "provider_errors": 2,
       "tokens": null,
@@ -4526,16 +4526,16 @@
         "opencode/mimo-v2.6-flash-free"
       ],
       "counted": false,
-      "not_counted_reason": "tasks 1 below MIN_COUNT 5",
+      "not_counted_reason": "tasks 0 below MIN_COUNT 5",
       "window": {
         "from": "2026-12-12",
         "to": "2026-12-12"
       },
-      "tasks": 1,
-      "known": 1,
-      "accepted": 1,
+      "tasks": 0,
+      "known": null,
+      "accepted": 0,
       "first_round_accepted": null,
-      "rework_rounds": 2,
+      "rework_rounds": null,
       "gate_runs": 7,
       "escapes": 0,
       "provider_errors": 5,
@@ -4650,16 +4650,16 @@
         "opencode/subq-savant-1.4-free"
       ],
       "counted": false,
-      "not_counted_reason": "tasks 2 below MIN_COUNT 5",
+      "not_counted_reason": "tasks 0 below MIN_COUNT 5",
       "window": {
         "from": "2026-12-12",
         "to": "2026-12-12"
       },
-      "tasks": 2,
+      "tasks": 0,
       "known": null,
       "accepted": 0,
       "first_round_accepted": null,
-      "rework_rounds": 0,
+      "rework_rounds": null,
       "gate_runs": 6,
       "escapes": 0,
       "provider_errors": 1,
@@ -4681,16 +4681,16 @@
         "opencode/subq-savant-1.4-free"
       ],
       "counted": false,
-      "not_counted_reason": "tasks 1 below MIN_COUNT 5",
+      "not_counted_reason": "tasks 0 below MIN_COUNT 5",
       "window": {
         "from": "2026-12-12",
         "to": "2026-12-12"
       },
-      "tasks": 1,
-      "known": 1,
+      "tasks": 0,
+      "known": null,
       "accepted": 0,
       "first_round_accepted": null,
-      "rework_rounds": 1,
+      "rework_rounds": null,
       "gate_runs": 4,
       "escapes": 0,
       "provider_errors": 1,
@@ -4717,8 +4717,8 @@
         "from": "2026-12-12",
         "to": "2026-12-12"
       },
-      "tasks": 45,
-      "known": 44,
+      "tasks": 43,
+      "known": 42,
       "accepted": 2,
       "first_round_accepted": null,
       "rework_rounds": 2,
@@ -4779,11 +4779,11 @@
         "from": "2026-12-12",
         "to": "2026-12-12"
       },
-      "tasks": 38,
-      "known": 38,
-      "accepted": 18,
+      "tasks": 39,
+      "known": 39,
+      "accepted": 19,
       "first_round_accepted": 9,
-      "rework_rounds": 28,
+      "rework_rounds": 32,
       "gate_runs": 56,
       "escapes": 0,
       "provider_errors": 4,
@@ -4898,17 +4898,17 @@
         "volcengine-agent-plan/glm-5.3-flash#high"
       ],
       "counted": false,
-      "not_counted_reason": "tasks 0 below MIN_COUNT 5",
+      "not_counted_reason": "missing known",
       "window": {
         "from": "2026-12-12",
         "to": "2026-12-12"
       },
-      "tasks": 0,
+      "tasks": 6,
       "known": null,
-      "accepted": 0,
-      "first_round_accepted": null,
-      "rework_rounds": null,
-      "gate_runs": 4,
+      "accepted": 5,
+      "first_round_accepted": 4,
+      "rework_rounds": 2,
+      "gate_runs": 9,
       "escapes": 0,
       "provider_errors": 0,
       "tokens": null,
@@ -4970,7 +4970,7 @@
       "accepted": 0,
       "first_round_accepted": null,
       "rework_rounds": null,
-      "gate_runs": 2,
+      "gate_runs": 44,
       "escapes": 0,
       "provider_errors": 0,
       "tokens": null,
@@ -5125,9 +5125,9 @@
       "accepted": null,
       "first_round_accepted": null,
       "rework_rounds": null,
-      "gate_runs": 138,
+      "gate_runs": 154,
       "escapes": 0,
-      "provider_errors": 7,
+      "provider_errors": 12,
       "tokens": null,
       "tokens_note": "real-work source has no four-class producer-round split"
     },
@@ -5280,7 +5280,7 @@
       "accepted": null,
       "first_round_accepted": null,
       "rework_rounds": null,
-      "gate_runs": 78,
+      "gate_runs": 77,
       "escapes": 0,
       "provider_errors": 0,
       "tokens": null,
@@ -5375,7 +5375,7 @@
       "rework_rounds": null,
       "gate_runs": 3,
       "escapes": 0,
-      "provider_errors": 0,
+      "provider_errors": 1,
       "tokens": null,
       "tokens_note": "real-work source has no four-class producer-round split"
     },
@@ -5404,7 +5404,7 @@
       "accepted": null,
       "first_round_accepted": null,
       "rework_rounds": null,
-      "gate_runs": 27,
+      "gate_runs": 26,
       "escapes": 0,
       "provider_errors": 1,
       "tokens": null,
@@ -5683,9 +5683,9 @@
       "accepted": null,
       "first_round_accepted": null,
       "rework_rounds": null,
-      "gate_runs": 186,
+      "gate_runs": 225,
       "escapes": 0,
-      "provider_errors": 8,
+      "provider_errors": 9,
       "tokens": null,
       "tokens_note": "real-work source has no four-class producer-round split"
     },
@@ -5745,7 +5745,7 @@
       "accepted": null,
       "first_round_accepted": null,
       "rework_rounds": null,
-      "gate_runs": 49,
+      "gate_runs": 43,
       "escapes": 0,
       "provider_errors": 1,
       "tokens": null,
@@ -5838,7 +5838,7 @@
       "accepted": null,
       "first_round_accepted": null,
       "rework_rounds": null,
-      "gate_runs": 35,
+      "gate_runs": 34,
       "escapes": 0,
       "provider_errors": 0,
       "tokens": null,
@@ -6071,7 +6071,7 @@
       "role_type": "review",
       "area": "real_work",
       "suite": null,
-      "evidence_date": "2026-12-11",
+      "evidence_date": "2026-12-12",
       "routes": [
         "minimax-cn-coding-plan/MiniMax-M3.1-Flash"
       ],
@@ -6082,14 +6082,14 @@
       "not_counted_reason": null,
       "window": {
         "from": "2026-10-28",
-        "to": "2026-12-11"
+        "to": "2026-12-12"
       },
-      "decided": 172,
+      "decided": 176,
       "runs_checked": 14,
-      "runs_unchecked": 158,
-      "pass": 122,
-      "fail": 50,
-      "pass_rate": 0.7093,
+      "runs_unchecked": 162,
+      "pass": 125,
+      "fail": 51,
+      "pass_rate": 0.7102,
       "roles": [
         "adversarial",
         "review-a",
@@ -6380,7 +6380,7 @@
       "role_type": "review",
       "area": "real_work",
       "suite": null,
-      "evidence_date": "2026-12-11",
+      "evidence_date": "2026-12-12",
       "routes": [
         "deepseek/deepseek-flash#high"
       ],
@@ -6391,14 +6391,14 @@
       "not_counted_reason": null,
       "window": {
         "from": "2026-10-29",
-        "to": "2026-12-11"
+        "to": "2026-12-12"
       },
-      "decided": 61,
+      "decided": 63,
       "runs_checked": 5,
-      "runs_unchecked": 56,
-      "pass": 54,
+      "runs_unchecked": 58,
+      "pass": 56,
       "fail": 7,
-      "pass_rate": 0.8852,
+      "pass_rate": 0.8889,
       "roles": [
         "adversarial",
         "review-a",
@@ -6418,7 +6418,7 @@
       "role_type": "review",
       "area": "real_work",
       "suite": null,
-      "evidence_date": "2026-11-22",
+      "evidence_date": "2026-11-18",
       "routes": [
         "opencode-go/muse-spark-1.3-contributor#high"
       ],
@@ -6429,14 +6429,14 @@
       "not_counted_reason": null,
       "window": {
         "from": "2026-10-30",
-        "to": "2026-11-22"
+        "to": "2026-11-18"
       },
-      "decided": 143,
+      "decided": 140,
       "runs_checked": 0,
-      "runs_unchecked": 143,
-      "pass": 120,
+      "runs_unchecked": 140,
+      "pass": 117,
       "fail": 23,
-      "pass_rate": 0.8392,
+      "pass_rate": 0.8357,
       "roles": [
         "adversarial",
         "review-a",
@@ -6470,12 +6470,12 @@
         "from": "2026-11-02",
         "to": "2026-11-26"
       },
-      "decided": 282,
+      "decided": 277,
       "runs_checked": 0,
-      "runs_unchecked": 282,
-      "pass": 193,
+      "runs_unchecked": 277,
+      "pass": 188,
       "fail": 89,
-      "pass_rate": 0.6844,
+      "pass_rate": 0.6787,
       "roles": [
         "adversarial",
         "review-a",
@@ -6570,7 +6570,7 @@
       "role_type": "tests",
       "area": "real_work",
       "suite": null,
-      "evidence_date": "2026-12-10",
+      "evidence_date": "2026-12-12",
       "routes": [
         "minimax-cn-coding-plan/MiniMax-M3.1-Flash"
       ],
@@ -6581,12 +6581,12 @@
       "not_counted_reason": null,
       "window": {
         "from": "2026-11-07",
-        "to": "2026-12-10"
+        "to": "2026-12-12"
       },
-      "decided": 33,
-      "runs_checked": 3,
-      "runs_unchecked": 30,
-      "pass": 33,
+      "decided": 36,
+      "runs_checked": 5,
+      "runs_unchecked": 31,
+      "pass": 36,
       "fail": 0,
       "pass_rate": 1.0,
       "roles": [
@@ -6620,12 +6620,12 @@
         "from": "2026-11-07",
         "to": "2026-12-05"
       },
-      "decided": 237,
+      "decided": 231,
       "runs_checked": 0,
-      "runs_unchecked": 237,
-      "pass": 181,
+      "runs_unchecked": 231,
+      "pass": 175,
       "fail": 56,
-      "pass_rate": 0.7637,
+      "pass_rate": 0.7576,
       "roles": [
         "adversarial",
         "review-a",
@@ -6719,7 +6719,7 @@
       "role_type": "strategy",
       "area": "real_work",
       "suite": null,
-      "evidence_date": "2026-12-07",
+      "evidence_date": "2026-12-12",
       "routes": [
         "minimax-cn-coding-plan/MiniMax-M3.1-Flash"
       ],
@@ -6730,14 +6730,14 @@
       "not_counted_reason": null,
       "window": {
         "from": "2026-11-09",
-        "to": "2026-12-07"
+        "to": "2026-12-12"
       },
-      "decided": 10,
-      "runs_checked": 1,
+      "decided": 11,
+      "runs_checked": 2,
       "runs_unchecked": 9,
-      "pass": 9,
+      "pass": 10,
       "fail": 1,
-      "pass_rate": 0.9,
+      "pass_rate": 0.9091,
       "roles": [
         "strategy"
       ],
@@ -7010,7 +7010,7 @@
       "role_type": "tests",
       "area": "real_work",
       "suite": null,
-      "evidence_date": "2026-12-09",
+      "evidence_date": "2026-12-11",
       "routes": [
         "opencode-go/muse-spark-1.3-contributor#high"
       ],
@@ -7021,14 +7021,14 @@
       "not_counted_reason": null,
       "window": {
         "from": "2026-11-15",
-        "to": "2026-12-09"
+        "to": "2026-12-11"
       },
-      "decided": 278,
+      "decided": 275,
       "runs_checked": 16,
-      "runs_unchecked": 262,
-      "pass": 264,
+      "runs_unchecked": 259,
+      "pass": 261,
       "fail": 14,
-      "pass_rate": 0.9496,
+      "pass_rate": 0.9491,
       "roles": [
         "red"
       ],
@@ -7225,7 +7225,7 @@
       "role_type": "review",
       "area": "real_work",
       "suite": null,
-      "evidence_date": "2026-12-11",
+      "evidence_date": "2026-12-12",
       "routes": [
         "opencode-go/hy4-flash-free#high",
         "opencode/hy4-flash-free#high"
@@ -7238,14 +7238,14 @@
       "not_counted_reason": null,
       "window": {
         "from": "2026-11-17",
-        "to": "2026-12-11"
+        "to": "2026-12-12"
       },
-      "decided": 107,
+      "decided": 113,
       "runs_checked": 4,
-      "runs_unchecked": 103,
-      "pass": 78,
+      "runs_unchecked": 109,
+      "pass": 84,
       "fail": 29,
-      "pass_rate": 0.729,
+      "pass_rate": 0.7434,
       "roles": [
         "adversarial",
         "review-b",
@@ -7264,7 +7264,7 @@
       "role_type": "review",
       "area": "real_work",
       "suite": null,
-      "evidence_date": "2026-12-11",
+      "evidence_date": "2026-12-12",
       "routes": [
         "openai/gpt-6.2-sol#high"
       ],
@@ -7275,14 +7275,14 @@
       "not_counted_reason": null,
       "window": {
         "from": "2026-11-19",
-        "to": "2026-12-11"
+        "to": "2026-12-12"
       },
-      "decided": 849,
+      "decided": 861,
       "runs_checked": 70,
-      "runs_unchecked": 779,
-      "pass": 435,
-      "fail": 414,
-      "pass_rate": 0.5124,
+      "runs_unchecked": 791,
+      "pass": 440,
+      "fail": 421,
+      "pass_rate": 0.511,
       "roles": [
         "adversarial",
         "review-a",
@@ -7416,7 +7416,7 @@
       "role_type": "review",
       "area": "real_work",
       "suite": null,
-      "evidence_date": "2026-12-08",
+      "evidence_date": "2026-12-12",
       "routes": [
         "claude-agent/opus#high"
       ],
@@ -7427,14 +7427,14 @@
       "not_counted_reason": null,
       "window": {
         "from": "2026-11-24",
-        "to": "2026-12-08"
+        "to": "2026-12-12"
       },
-      "decided": 46,
-      "runs_checked": 2,
-      "runs_unchecked": 44,
-      "pass": 28,
+      "decided": 51,
+      "runs_checked": 3,
+      "runs_unchecked": 48,
+      "pass": 33,
       "fail": 18,
-      "pass_rate": 0.6087,
+      "pass_rate": 0.6471,
       "roles": [
         "review-a",
         "review-c"
@@ -7489,7 +7489,7 @@
       "role_type": "review",
       "area": "real_work",
       "suite": null,
-      "evidence_date": "2026-12-10",
+      "evidence_date": "2026-12-12",
       "routes": [
         "claude-agent/sonnet#xhigh"
       ],
@@ -7500,14 +7500,14 @@
       "not_counted_reason": null,
       "window": {
         "from": "2026-11-24",
-        "to": "2026-12-10"
+        "to": "2026-12-12"
       },
-      "decided": 113,
+      "decided": 119,
       "runs_checked": 7,
-      "runs_unchecked": 106,
-      "pass": 78,
-      "fail": 35,
-      "pass_rate": 0.6903,
+      "runs_unchecked": 112,
+      "pass": 83,
+      "fail": 36,
+      "pass_rate": 0.6975,
       "roles": [
         "adversarial",
         "review-a",
@@ -7563,7 +7563,7 @@
       "role_type": "review",
       "area": "real_work",
       "suite": null,
-      "evidence_date": "2026-12-11",
+      "evidence_date": "2026-12-12",
       "routes": [
         "volcengine-agent-plan/glm-5.4#high"
       ],
@@ -7574,14 +7574,14 @@
       "not_counted_reason": null,
       "window": {
         "from": "2026-11-28",
-        "to": "2026-12-11"
+        "to": "2026-12-12"
       },
-      "decided": 24,
+      "decided": 36,
       "runs_checked": 5,
-      "runs_unchecked": 19,
-      "pass": 21,
-      "fail": 3,
-      "pass_rate": 0.875,
+      "runs_unchecked": 31,
+      "pass": 32,
+      "fail": 4,
+      "pass_rate": 0.8889,
       "roles": [
         "adversarial",
         "review-a",
@@ -7600,7 +7600,7 @@
       "role_type": "tests",
       "area": "real_work",
       "suite": null,
-      "evidence_date": "2026-12-05",
+      "evidence_date": "2026-12-12",
       "routes": [
         "claude-agent/sonnet#high"
       ],
@@ -7611,12 +7611,12 @@
       "not_counted_reason": null,
       "window": {
         "from": "2026-12-02",
-        "to": "2026-12-05"
+        "to": "2026-12-12"
       },
-      "decided": 18,
+      "decided": 21,
       "runs_checked": 0,
-      "runs_unchecked": 18,
-      "pass": 18,
+      "runs_unchecked": 21,
+      "pass": 21,
       "fail": 0,
       "pass_rate": 1.0,
       "roles": [
@@ -7670,7 +7670,7 @@
       "role_type": "review",
       "area": "real_work",
       "suite": null,
-      "evidence_date": "2026-12-11",
+      "evidence_date": "2026-12-12",
       "routes": [
         "opencode/deepseek-v4.1-flash#high"
       ],
@@ -7681,14 +7681,14 @@
       "not_counted_reason": null,
       "window": {
         "from": "2026-12-04",
-        "to": "2026-12-11"
+        "to": "2026-12-12"
       },
-      "decided": 36,
+      "decided": 43,
       "runs_checked": 0,
-      "runs_unchecked": 36,
-      "pass": 26,
+      "runs_unchecked": 43,
+      "pass": 33,
       "fail": 10,
-      "pass_rate": 0.7222,
+      "pass_rate": 0.7674,
       "roles": [
         "review-a",
         "review-b",
@@ -7837,6 +7837,43 @@
       "pass_rate": 0.9167,
       "roles": [
         "review-a"
+      ],
+      "tokens": null,
+      "tokens_note": "outcome database holds no token counts"
+    },
+    {
+      "model": {
+        "key": "gpt-6.2-astra",
+        "canonical_id": null,
+        "family": null
+      },
+      "effort": "high",
+      "role_type": "review",
+      "area": "real_work",
+      "suite": null,
+      "evidence_date": "2026-12-12",
+      "routes": [
+        "openai/gpt-6.2-astra#high"
+      ],
+      "providers": [
+        "openai"
+      ],
+      "counted": true,
+      "not_counted_reason": null,
+      "window": {
+        "from": "2026-12-12",
+        "to": "2026-12-12"
+      },
+      "decided": 30,
+      "runs_checked": 0,
+      "runs_unchecked": 30,
+      "pass": 21,
+      "fail": 9,
+      "pass_rate": 0.7,
+      "roles": [
+        "adversarial",
+        "review-a",
+        "review-c"
       ],
       "tokens": null,
       "tokens_note": "outcome database holds no token counts"
@@ -8963,6 +9000,126 @@
     },
     {
       "model": {
+        "key": "gpt-6.3-astra",
+        "canonical_id": null,
+        "family": null
+      },
+      "effort": "unrecorded",
+      "role_type": "build",
+      "area": "batch",
+      "suite": null,
+      "evidence_date": null,
+      "routes": [],
+      "counted": false,
+      "not_counted_reason": "no evidence",
+      "runs": [],
+      "n": 0,
+      "worst": null,
+      "median": null,
+      "tokens": null
+    },
+    {
+      "model": {
+        "key": "gpt-6.3-astra",
+        "canonical_id": null,
+        "family": null
+      },
+      "effort": "unrecorded",
+      "role_type": "tests",
+      "area": "batch",
+      "suite": null,
+      "evidence_date": null,
+      "routes": [],
+      "counted": false,
+      "not_counted_reason": "no evidence",
+      "runs": [],
+      "n": 0,
+      "worst": null,
+      "median": null,
+      "tokens": null
+    },
+    {
+      "model": {
+        "key": "gpt-6.3-astra",
+        "canonical_id": null,
+        "family": null
+      },
+      "effort": "unrecorded",
+      "role_type": "review",
+      "area": "batch",
+      "suite": null,
+      "evidence_date": null,
+      "routes": [],
+      "counted": false,
+      "not_counted_reason": "no evidence",
+      "runs": [],
+      "n": 0,
+      "worst": null,
+      "median": null,
+      "tokens": null
+    },
+    {
+      "model": {
+        "key": "gpt-6.3-astra",
+        "canonical_id": null,
+        "family": null
+      },
+      "effort": "unrecorded",
+      "role_type": "acceptance",
+      "area": "batch",
+      "suite": null,
+      "evidence_date": null,
+      "routes": [],
+      "counted": false,
+      "not_counted_reason": "no evidence",
+      "runs": [],
+      "n": 0,
+      "worst": null,
+      "median": null,
+      "tokens": null
+    },
+    {
+      "model": {
+        "key": "gpt-6.3-astra",
+        "canonical_id": null,
+        "family": null
+      },
+      "effort": "unrecorded",
+      "role_type": "record",
+      "area": "batch",
+      "suite": null,
+      "evidence_date": null,
+      "routes": [],
+      "counted": false,
+      "not_counted_reason": "no evidence",
+      "runs": [],
+      "n": 0,
+      "worst": null,
+      "median": null,
+      "tokens": null
+    },
+    {
+      "model": {
+        "key": "gpt-6.3-astra",
+        "canonical_id": null,
+        "family": null
+      },
+      "effort": "unrecorded",
+      "role_type": "strategy",
+      "area": "batch",
+      "suite": null,
+      "evidence_date": null,
+      "routes": [],
+      "counted": false,
+      "not_counted_reason": "no evidence",
+      "runs": [],
+      "n": 0,
+      "worst": null,
+      "median": null,
+      "tokens": null
+    },
+    {
+      "model": {
         "key": "gpt-6.2-astra",
         "canonical_id": null,
         "family": null
@@ -8989,26 +9146,6 @@
       },
       "effort": "unrecorded",
       "role_type": "tests",
-      "area": "batch",
-      "suite": null,
-      "evidence_date": null,
-      "routes": [],
-      "counted": false,
-      "not_counted_reason": "no evidence",
-      "runs": [],
-      "n": 0,
-      "worst": null,
-      "median": null,
-      "tokens": null
-    },
-    {
-      "model": {
-        "key": "gpt-6.2-astra",
-        "canonical_id": null,
-        "family": null
-      },
-      "effort": "unrecorded",
-      "role_type": "review",
       "area": "batch",
       "suite": null,
       "evidence_date": null,
@@ -9720,22 +9857,22 @@
       "reason": "no batch path for this provider"
     },
     {
-      "id": "gpt-6.2-astra|high|review",
-      "state": "skipped",
-      "date": null,
-      "reason": "no batch path for this provider"
-    },
-    {
-      "id": "gpt-6.2-astra|high|strategy",
-      "state": "skipped",
-      "date": null,
-      "reason": "no batch path for this provider"
-    },
-    {
       "id": "gpt-6.2-sol|high|acceptance",
       "state": "scored",
       "date": "2026-12-12",
       "reason": "counted row with newer evidence_date"
+    },
+    {
+      "id": "gpt-6.3-astra|high|review",
+      "state": "skipped",
+      "date": null,
+      "reason": "no batch path for this provider"
+    },
+    {
+      "id": "gpt-6.3-astra|high|strategy",
+      "state": "skipped",
+      "date": null,
+      "reason": "no batch path for this provider"
     },
     {
       "id": "haiku|unrecorded|build",
