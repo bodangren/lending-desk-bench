@@ -62,9 +62,8 @@ The expected result is exit 0 with `new_red` 0.
 - [x] 1.1 Write the failing cases in `harness/model-guide-tests/update-pages.test.ts`. — `fb044dc791fe529db3452c3369f7a298a1cf6c2b`
   Evidence: `TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && BENCH_META=1 npx vitest run model-guide-tests/update-pages.test.ts --maxWorkers=1"` exited 1. R1, R4, and R6 failed for the missing JSON refresh. R2, R3, and R5 passed. Full output: `measure/runs/review_json_refresh_20261212/red-cbfbffb.log`.
 
-- [~] 1.2 Red role gate. Run the gate for `mid-red`. The new cases must fail
-  at HEAD for the right reason. Record each failing case in the Red log under
-  `measure/runs/review_json_refresh_20261212/`. Owner role: mid-red.
+- [x] 1.2 Red role gate. Run the gate for `mid-red`. The new cases must fail at HEAD for the right reason. Owner role: mid-red.
+  Evidence: `measure_interphase_checks.py role-gate --role measure-mid-red --track review_json_refresh_20261212 --phase "Phase 1: Red" --baseline cbfbffb21583945d99ece8e5051acb268efbb3cf --log-file measure/runs/review_json_refresh_20261212/red-cbfbffb.log` returned `PASS: mid-red gate passed` with exit code 0. The Red cases that failed were R1, R4, and R6. Full command output and test evidence: `measure/runs/review_json_refresh_20261212/red-cbfbffb.log`.
 
 ## Phase 2: Green
 
