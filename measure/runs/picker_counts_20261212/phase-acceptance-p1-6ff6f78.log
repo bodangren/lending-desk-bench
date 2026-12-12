@@ -1,0 +1,37 @@
+Run ID: 10422
+Route: openai/gpt-6.2-sol#high
+Audited HEAD: 6ff6f786dd6539352e2709ef11af517b4bece4b9
+Phase base: 6895f295e89e763b91490e24ede16221782f5bd2
+Role base: 6ff6f786dd6539352e2709ef11af517b4bece4b9
+Verdict: pass.
+
+F1 withdrawn: Both prerequisite results pass at 3cdcf6b. The one intervening commit, 6ff6f78, adds only eight run records.
+Both prerequisite arrays for blockers and violations are empty. The orchestrator reports both role gates passed at 3cdcf6b.
+The product, tests, and picker_counts track records match 8200582. The earlier site_prose changes precede the refreshed audit HEAD.
+Review B, Review C, and UX browser review do not apply under test-strategy.md:117–125.
+
+Each focused run used heavy-run, TMPDIR=/tmp/pg-green, set -o pipefail, BENCH_META=1, and --maxWorkers=1.
+  schedule-tests/ingest-known.test.ts: EXIT=0; Test Files 1 passed (1); Tests 4 passed (4).
+  tests/meta/evidence-file.test.ts: EXIT=0; Test Files 1 passed (1); Tests 167 passed (167); Checks PASS=171, FAIL=0.
+  tests/meta/picker-counts-adversarial.test.ts: EXIT=0; Test Files 1 passed (1); Tests 14 passed (14).
+
+Tasks 1.1–1.3 are closed with reachable SHAs. The Red log records known 2 instead of 1 and decided 20 instead of 10.
+The joined Red command returns only the last exit. The earlier separate runs and the independent source check verify both expected failures.
+A5 finds no false Phase 1 pass claim. A3, A4, A6, and A7 do not apply to the exact Phase 1 diff.
+Measure Guard reported missing SHAs for tasks 1.3, 2.1–2.4, and 3.1–3.2. Each cited SHA is on its task line and resolves in Git.
+This role changed only this result pair. It made no commit and ran no role gate.
+
+MEASURE_AGENT_RESULT
+run_id: 10422
+role: phase-acceptance
+status: complete
+track: picker_counts_20261212
+phase: Phase 1: Red
+commits: none
+tests_run: heavy-run Vitest at 6ff6f78; ingest-known exit 0, 4 passed; evidence-file exit 0, 167 passed; adversarial exit 0, 14 passed
+files: measure/runs/picker_counts_20261212/phase-acceptance-p1-6ff6f78.json and .log
+plan_updates: none
+known_failures: none
+handoff: F1 withdrawn. Phase 1 passed at 6ff6f78. Orchestrator: run the role gate. Measure Guard reported missing SHAs for 1.3, 2.1–2.4, and 3.1–3.2, but the task lines contain reachable SHAs.
+END_MEASURE_AGENT_RESULT
+RESULT: PASS

@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "role": "phase-acceptance",
+  "track": "picker_counts_20261212",
+  "phase": "Phase 2: Green",
+  "baseline_sha": "a99c00d2292bf59ae60732ebc27c5237925714e0",
+  "phase_base_sha": "a99c00d2292bf59ae60732ebc27c5237925714e0",
+  "role_base_sha": "6ff6f786dd6539352e2709ef11af517b4bece4b9",
+  "audited_head_sha": "6ff6f786dd6539352e2709ef11af517b4bece4b9",
+  "status": "pass",
+  "summary": "Run 10423 accepts Phase 2 at 6ff6f78. The required audits apply through one run-artifact-only commit. All three focused files pass.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "RA-P2-1: The aggregate gates do not select the schedule test. The separate run at 6ff6f78 passes all four cases, including FR-1 and the T18d schema check.",
+    "ADV-P2-3: The new adversarial file passes at 6ff6f78. It also passed in change mode at f2270ed without a product or test change since. The historical gate counts remain accurate. No aggregate rerun is needed for this test addition on the configured host.",
+    "N1 [Nit] phase-acceptance: Both aggregate gates select ADV-PC-8. The case needs the absolute advantage-pr jobs path at picker-counts-adversarial.test.ts:48 and :675–684."
+  ],
+  "evidence": [
+    "F1 withdrawn: Review A and adversarial testing pass at 3cdcf6b. The sole intervening commit, 6ff6f78, adds eight files under measure/runs/picker_counts_20261212/ and changes nothing else.",
+    "HEAD and role base equal 6ff6f786dd6539352e2709ef11af517b4bece4b9 on main. The Phase 1 Red HEAD a99c00d is an ancestor and the parent of 30a70cb. The tracked tree and index are clean.",
+    "Both rebound JSON and log pairs identify the same phase and bound HEAD. The JSONs have no blockers or violations. The orchestrator reports both role gates passed at 3cdcf6b.",
+    "The diff from 8200582 confirms both Python sources, the three owned tests, the three public JSONs and docs/index.html are byte-identical. The picker_counts plan and tech-debt record also match.",
+    "Between 8200582 and 3cdcf6b, site_prose changed its records, docs/results.html and harness/site-tests/prose-budget.test.ts. Neither route nor test changes a picker_counts caller. These commits precede the prerequisite HEAD and do not need the exception.",
+    "Review B, Review C and UX browser review are not applicable under test-strategy.md:117–125. The picker rebuild changes three dates in the index, not its structure or interaction.",
+    "Task 2.1 and FR-1: 30a70cb uses the boolean known field at ingest.py:131. The accepted count still comes from outcomes_tasks.summarize. The old FR-3 fixture now has work verdicts, and the schedule file passes.",
+    "Task 2.2 and AC-1: export-evidence.py:2138–2140 has the exact case-sensitive query. Lines 2133 and 2146–2152 keep read-only access and the five fields. The unchanged call site uses the filtered rows.",
+    "AC-2: EV-132a asserts 10 decided runs, not 20. Its guard covers case, whitespace, empty and NULL notes. EV-129 checks the database hash and rejected fields. These cases and the T18d schema check pass.",
+    "Task 2.3 and AC-3: The dated ingest export has 382 tasks, 367 known and 77 accepted. All 26 route and role groups and all 9 coder groups have a known task.",
+    "Both public JSONs have 382 tasks, 359 known and 77 accepted. Of 19 public task groups, 17 have a known task. Of 10 public build groups, 8 have one. Two groups report null. These groups differ from the 26 ingest groups.",
+    "AC-4: 11018bf commits evidence revision 17 with bench_commit 30a70cb. The recount gives 48 decided rows, 3,951 decided runs, 2,873 passes and 1,078 failures.",
+    "The Green log reports 55 rows and 5,018 runs unfiltered versus 48 and 3,951 filtered from the same database snapshot. Review A reports a later read-only comparison. The JSON recount proves the public total, not the live comparison.",
+    "The documented local rebuild ran ingest.sh then the exporter without the network catalog. No public file calls the bench count a tool measure. Tech-debt.md:30–39 and :90–94 record the public count change and daily numbers.",
+    "Task 2.4 and A5: All four Green tasks identify valid commits. The plan identifies 11633db as the aggregate gate HEAD. Each log shows 71 files and 1,617 tests passed. Neither log prints a separate exit code or new_red field.",
+    "A5: The plan has no all-checks-pass or PASS=N, FAIL=0 claim. Its targeted claims match the fresh runs. Its aggregate counts refer to 11633db, not the current suite.",
+    "A6: The registry change reports site_prose work in progress. It claims no finding was resolved. The exact phase diff changes no framework contract test or text filter, so A3, A4 and A7 do not apply.",
+    "ADV-P2-2 remains in tech debt. The test shows the pre-existing exporter rule rejects examples with accepted above known. The public and dated ingest counts have no numeric row that breaks this order.",
+    "Measure Guard reported missing SHAs for site_prose tasks 3c.10 and 3c.11. The lines at 1001 and 1013 contain d1e4d58 and cb8cfce. No site_prose file was edited."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git merge-base --is-ancestor a99c00d HEAD; git status --short -> expected HEAD, phase base is an ancestor, only PM-owned untracked work",
+    "git diff --name-only 3cdcf6b HEAD; git log --name-status 3cdcf6b..HEAD -> eight run artifacts in one commit, 6ff6f78",
+    "git diff --name-status a99c00d HEAD; git diff --name-status 8200582 HEAD -- docs harness measure/tracks/picker_counts_20261212 -> only the Results page and its site test in the latter scope",
+    "git diff --exit-code 8200582 HEAD -- the two Python sources, the three owned tests, the four public outputs, picker_counts track documents and tech-debt.md -> exit 0, no differences",
+    "python3 -I read of the rebound audit JSONs -> common bound HEAD 3cdcf6b, both pass with zero blockers and zero violations",
+    "python3 -I recount of public JSONs and the dated ingest -> public known 359 of 382, ingest known 367 of 382, 26 of 26 ingest groups with known, 48 decided rows and 3,951 decided runs",
+    "rg -n -i 'tool measure|inferred:|close-runs' docs --glob '!*.min.js' -> no match",
+    "TMPDIR=/tmp/pg-green heavy-run.sh with pipefail, BENCH_META=1 and npx --no-install vitest run schedule-tests/ingest-known.test.ts --maxWorkers=1 -> exit 0, Test Files 1 passed (1), Tests 4 passed (4)",
+    "Same command for tests/meta/evidence-file.test.ts -> exit 0, Test Files 1 passed (1), Tests 167 passed (167); labeled checks PASS=171, FAIL=0",
+    "Same command for tests/meta/picker-counts-adversarial.test.ts -> exit 0, Test Files 1 passed (1), Tests 14 passed (14)"
+  ],
+  "changed_files": ["measure/runs/picker_counts_20261212/phase-acceptance-p2-6ff6f78.json", "measure/runs/picker_counts_20261212/phase-acceptance-p2-6ff6f78.log"],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis": "correctness", "score": 4, "evidence": "The recount confirms both published totals, and ADV-PC-9 identifies the remaining order constraint for other inputs."},
+    {"axis": "test_meaning", "score": 4, "evidence": "EV-132a distinguishes 10 from 20, and four schedule tests pass outside the aggregate gate."},
+    {"axis": "scope_discipline", "score": 4, "evidence": "Commit 11018bf changes three extra outputs of the planned rebuild and does not hand-edit page content."},
+    {"axis": "evidence_quality", "score": 4, "evidence": "The fresh tests have exit codes and labeled counts, but the historical gate logs omit explicit exit codes."}
+  ],
+  "reviewer_ratings": [
+    {"reviewer_role": "review-a", "reviewer_route": "volcengine-agent-plan/glm-5.4#high", "agreed": true, "score": 5, "evidence": "The independent recount and four fresh schedule cases reproduce the verdict bound to 3cdcf6b."},
+    {"reviewer_role": "adversarial", "reviewer_route": "volcengine-agent-plan/glm-5.4#high", "agreed": true, "score": 4, "evidence": "All 14 cases pass again, but ADV-P2-3 overlooks aggregate selection of ADV-PC-8."}
+  ]
+}

@@ -184,8 +184,26 @@ archived track `real_work_rows_20261211` and the daily job use this command.
   and ADV-P2-3, copied to `measure/tech-debt.md`. The orchestrator ran the
   role gate: PASS, exit 0.
 
-- [ ] 3.3 Phase acceptance. Run one acceptance for Phase 1 and one
+- [x] 3.3 Phase acceptance. Run one acceptance for Phase 1 and one
   acceptance for Phase 2. Owner role: phase-acceptance.
+
+  Evidence: result files
+  `measure/runs/picker_counts_20261212/phase-acceptance-p1-6ff6f78.json`
+  and `phase-acceptance-p1-6ff6f78.log` (Phase 1: Red),
+  `phase-acceptance-p2-6ff6f78.json` and `phase-acceptance-p2-6ff6f78.log`
+  (Phase 2: Green). Route `openai/gpt-6.2-sol#high`, run_id 10422 (Phase 1)
+  and 10423 (Phase 2). Both status pass at `6ff6f78`, zero blocking
+  findings. Phase 1 baseline
+  `6895f295e89e763b91490e24ede16221782f5bd2`; Phase 2 baseline
+  `a99c00d2292bf59ae60732ebc27c5237925714e0`. The orchestrator ran the role
+  gate for each: `PASS: phase-acceptance gate passed`, exit 0. Focused tests
+  at `6ff6f78`: `ingest-known` 4, `evidence-file` 167,
+  `picker-counts-adversarial` 14, all exit 0. The prerequisite audits Review
+  A and adversarial bound to `3cdcf6b` (pairs `-3cdcf6b`); the only commit
+  between is `6ff6f78` (eight run artifacts). Public export 359 known of 382
+  tasks, 48 decided rows, 3951 runs. History: earlier blocked results at
+  `8200582` and `f2270ed`; the interleaved site_prose commit `80f9193`
+  caused the blocks, and the tracks were serialized after.
 
 - [ ] 3.4 Final acceptance. Owner role: final-acceptance.
 

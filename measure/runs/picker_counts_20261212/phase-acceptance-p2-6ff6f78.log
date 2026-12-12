@@ -1,0 +1,40 @@
+run_id 10423
+Route: openai/gpt-6.2-sol#high
+Track: picker_counts_20261212
+Phase: Phase 2: Green
+phase_base_sha: a99c00d2292bf59ae60732ebc27c5237925714e0
+role_base_sha: 6ff6f786dd6539352e2709ef11af517b4bece4b9
+audited_head_sha: 6ff6f786dd6539352e2709ef11af517b4bece4b9
+
+Verdict: PASS. F1 withdrawn: the two audits pass at 3cdcf6b. Only 6ff6f78 follows that commit. It adds eight files under measure/runs/picker_counts_20261212/.
+The picker_counts product, tests and track documents match 8200582. The earlier site_prose changes precede 3cdcf6b and are outside this track.
+Review B, Review C and UX browser review are not applicable under the test strategy. No role gate, cron, push, model or network action ran in this audit.
+
+Fresh heavy-run tests at 6ff6f78 with TMPDIR=/tmp/pg-green, pipefail, BENCH_META=1 and --maxWorkers=1:
+- schedule-tests/ingest-known.test.ts: exit 0; Test Files 1 passed (1); Tests 4 passed (4).
+- tests/meta/evidence-file.test.ts: exit 0; Test Files 1 passed (1); Tests 167 passed (167).
+- tests/meta/picker-counts-adversarial.test.ts: exit 0; Test Files 1 passed (1); Tests 14 passed (14).
+
+Both historical 11633db logs show 71 files and 1,617 tests passed. The plan identifies that HEAD. The new file adds 14 cases. No aggregate rerun is needed for the test addition.
+AC-1 and AC-2: the exact query and caller, EV-129, EV-132a, its guard, and the schedule cases agree with the spec.
+AC-3: ingest has 382 tasks, 367 known, 77 accepted, 26 of 26 groups with known and 9 of 9 coder groups with known.
+Both public JSONs have 382 tasks, 359 known, 77 accepted, 17 of 19 groups with known and 8 of 10 public build groups with known.
+AC-4: evidence revision 17 has 48 decided rows and 3,951 decided runs. The Green comparison reports 5,018 runs unfiltered for the same snapshot.
+The public files do not call the count a tool measure. Tech-debt.md records the public changes.
+A5 finds no false plan claim. A6 finds no registry claim of resolution. A3, A4 and A7 are outside the diff.
+Guard note: site_prose tasks 3c.10 and 3c.11 were flagged for missing SHAs. Their lines contain d1e4d58 and cb8cfce. No edits were made there.
+
+MEASURE_AGENT_RESULT
+run_id: 10423
+role: phase-acceptance
+status: pass
+track: picker_counts_20261212
+phase: Phase 2: Green
+commits: none
+tests_run: heavy-run at 6ff6f78; ingest-known exit 0 (4); evidence-file exit 0 (167); picker-counts-adversarial exit 0 (14)
+files: measure/runs/picker_counts_20261212/phase-acceptance-p2-6ff6f78.json and .log
+plan_updates: none
+known_failures: none
+handoff: Orchestrator: record acceptance at 6ff6f78 and run the role gate. F1 is withdrawn.
+END_MEASURE_AGENT_RESULT
+RESULT: PASS
