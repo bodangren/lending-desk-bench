@@ -1,0 +1,72 @@
+Run 10707. Review A, round 5. Route: openai/gpt-6.3-astra#high
+Track: review_json_refresh_20261212
+Phase: Phase 2: Green
+phase_base_sha: 98d80c592372e109cf396599aad0dcd41ed2c9e9
+role_base_sha: dbec4abf23dbe521aea94b94dee33feeb30d2262
+audited_head_sha: dbec4abf23dbe521aea94b94dee33feeb30d2262
+
+Scope and evidence
+git rev-parse HEAD matched the requested SHA.
+git diff --stat 98d80c5..dbec4ab: 62 paths, including six harness files.
+git diff --stat 19fdca1 dbec4ab -- harness/ docs/: empty. The exit-code check returned 0.
+git diff --stat: six unrelated generated files in docs/. No tracked harness file differs from HEAD.
+git status --short also shows the three untracked paths from plan.md:14–16.
+The round 4 commit changes the plan and the debt register outside measure/runs/. This audit uses no carry-forward exception.
+
+I checked the track spec, its amendment A1, the plan, the test strategy and all four prior Review A results.
+Task 2.1: 6a281410 changes only update.sh. The helper and comparison match the code that 48e0e57 removed.
+The first complete route sets PUBLISH_SCORE too. The candidate uses the score bytes directly. No retired page or template returns.
+Task 2.2: de8fe74 records R1, R4 and R6 failing first. Green logged 13, 6 and 6 passes.
+The first round cites the same update-pages output twice. The later round has separate logs.
+Task 2.3: e68801a, 37f2fd0 and 7847670 match the adversarial files and the fixture changes.
+The adversarial logs for f2d0e18 and 19fdca1 each report 13 refresh and 35 daily cases passing.
+Task 2.4: 7ee6475 adds only the review path to cron-daily.sh:1334. The three Red files match 980351c.
+The Red rerun shows ten failures and 104 passes. Green logged 13, 6, 6, 114 and 169 passes, then 13 more.
+The empty lint log remains empty. green-lint-f2d0e18.log records exit 0.
+Task 3.1: runs 10617, 10688 and 10698 confirm F1 closure after the first block.
+Task 3.2: runs 10690 and 10700 both passed the two phases. G1 no longer applies.
+Task 3.3: run 10706 passed at 19fdca1. The four prerequisites match that SHA.
+I matched each gate to its result and baseline. role-gates-f2d0e18.log holds four passes. role-gates-19fdca1.log holds five. Each exit was 0.
+The role logs do not establish the earlier e1fbd95 gate exits. ADV-4 and NB2 cover this gap.
+The checkpoints 980351c and f2d0e18 resolve. All 12 current late findings match the required form and have debt entries.
+The committed plan at 19fdca1 had six lines. Run 10706 checked 11 in its modified working copy. Its log records both edits at lines 10–11.
+The current plan adds G2 to the 11 that run 10706 checked. It also records the missing run 10700 results.
+F4 withdrawn: the register now names all three exclusions at measure/tech-debt.md:1343–1344 and records F4 and ADV-5 at lines 1385–1386.
+F3: red2-standing-routine-e294218.log:744–756 records the ingest error, job exit 3 and the failed list assertion.
+Late finding F3: tech-debt (the test stub is not a product file and causes no wrong output for a consumer)
+
+Gate transcript summary
+Wrapper: TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && BENCH_META=1 npx vitest run <file> --maxWorkers=1"
+PROJECT_LINT: same wrapper with bash -n model-guide/update.sh && bash -n model-guide/preview.sh && bash -n cron-daily.sh. Exit 0.
+PROJECT_CHECKS 1 model-guide-tests/update-pages.test.ts: 13 passed (13), exit 0, 29.22s.
+PROJECT_CHECKS 2 model-guide-tests/update-exec.test.ts: 6 passed (6), exit 0, 126ms.
+PROJECT_CHECKS 3 model-guide-tests/update-approval.test.ts: 6 passed (6), exit 0, 2.56s.
+PROJECT_CHECKS 4 tests/meta/standing-routine.test.ts: 114 passed (114), exit 0, 274.76s. Total: 114 checks (PASS=114, FAIL=0).
+PROJECT_CHECKS 5 tests/meta/evidence-file.test.ts: 169 passed (169), exit 0, 52.35s. Total: 173 checks (PASS=173, FAIL=0).
+PROJECT_TESTS model-guide-tests/update-pages.test.ts: 13 passed (13), exit 0, 27.65s.
+F3 probe: heavy-run.sh with TMPDIR=/tmp/pg-green, pipefail and BENCH_META=1 node -e "$F3_PROBE". Exit 0.
+I extracted the ingestRewriteStub template, supplied fixture paths and sent the expanded script to bash -n in memory.
+The syntax check returned 2: bash: line 6: syntax error near unexpected token `done' while looking for matching `)'.
+Extra runs: heavy.cjs admitted each job before heavy-run.sh started it.
+tests/meta/review-daily-adversarial.test.ts: 35 passed (35), exit 0, 37.40s.
+E3 checked both missing-file cases. The exporter refused both with exit 2 and wrote no evidence file.
+JR1 refused an unrelated tracked change. JR2 published review.json to the local origin. JR3 reproduced the refusal without the allowance.
+model-guide-tests/review-refresh-adversarial.test.ts: 13 passed (13), exit 0, 24.51s.
+The rerun, symlink, leak, malformed input and no-commit cases passed.
+No wrapper returned 75, 65, 77 or 201. No live job ran. Final acceptance owns both logic gates.
+HEAD stayed at dbec4abf23dbe521aea94b94dee33feeb30d2262. The unrelated working changes stayed outside the audit. Facts changed: none.
+
+MEASURE_AGENT_RESULT
+run_id: 10707
+role: review-a
+status: pass
+track: review_json_refresh_20261212
+phase: Phase 2: Green
+commits: none
+tests_run: PROJECT_LINT exit 0. PROJECT_CHECKS passed 13/13, 6/6, 6/6, 114/114 and 169/169. PROJECT_TESTS passed 13/13. Daily and refresh adversarial suites passed 35/35 and 13/13. The F3 probe reproduced the syntax error.
+files: measure/runs/review_json_refresh_20261212/review-a-dbec4ab.json, measure/runs/review_json_refresh_20261212/review-a-dbec4ab.log
+plan_updates: none
+known_failures: F3 remains nonblocking test debt at standing-routine.test.ts:1312. F1 stays closed. F4 is withdrawn. No new finding.
+handoff: Orchestrator: run the Review A role gate at dbec4ab with baseline 98d80c5. No Green change is necessary.
+END_MEASURE_AGENT_RESULT
+RESULT: PASS

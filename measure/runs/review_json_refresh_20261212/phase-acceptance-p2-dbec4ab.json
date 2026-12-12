@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "role": "phase-acceptance",
+  "track": "review_json_refresh_20261212",
+  "phase": "Phase 2: Green",
+  "run_id": 10713,
+  "baseline_sha": "98d80c592372e109cf396599aad0dcd41ed2c9e9",
+  "phase_base_sha": "98d80c592372e109cf396599aad0dcd41ed2c9e9",
+  "role_base_sha": "dbec4abf23dbe521aea94b94dee33feeb30d2262",
+  "audited_head_sha": "dbec4abf23dbe521aea94b94dee33feeb30d2262",
+  "status": "pass",
+  "summary": "Phase 2 passes at dbec4ab. Tasks 2.1 to 2.4 are [x] with a commit SHA and evidence that matches the repository and the logs. PROJECT_LINT, the five PROJECT_CHECKS files and PROJECT_TESTS exited 0 in this run. AC-1 to AC-6 have proof. Review A (run 10707) and adversarial (run 10710) name dbec4ab and pass. The product tree under harness/ and docs/ equals 19fdca1, so the earlier acceptance still describes the same product. No blocking finding.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "F3 [Major] carried from review-a (still holds at dbec4ab): the ingest stub at harness/tests/meta/standing-routine.test.ts:1312 has an unbalanced quote (mkdir -p \"$(dirname ${repo}/$rel\")\"). RJ-D4, R-DT-5 and R-DT-5b never make review.json dirty. Their list assertions still bind the eight paths. AC-6 stays proven by RJ-D1, RJ-D3 and JR1 to JR3, which run the real exporter. Disposition: tech-debt, measure/tech-debt.md:1366.",
+    "T4 [Nit] carried: the comment of ADV-DT-24 at harness/tests/meta/standing-routine.test.ts:1801 says seven listed paths. The job list holds eight. Disposition: tech-debt, measure/tech-debt.md:1387.",
+    "NB2 and ADV-4 [Nit] carried: plan.md:129 cites a role gate exit of the e1fbd95 round that no log holds. Disposition: tech-debt, measure/tech-debt.md:1380.",
+    "NB3 [Nit] carried: green-lint-980351c.log holds 0 bytes. green-lint-f2d0e18.log holds exit 0 and PROJECT_LINT exited 0 in this run. Disposition: tech-debt, measure/tech-debt.md:1381.",
+    "NB4 [Nit] resolved: the plan now holds 12 late finding lines, and all 12 match the required form. Record: measure/tech-debt.md:1388.",
+    "N1 to N3 of the adversarial result still hold (measure/tech-debt.md:1367-1369): the exporter follows a symlink at the listed review.json path (update.sh refuses it), E6c cannot isolate the copy source, and the standing-routine stub tests only the rename destination.",
+    "ADV-6 [Nit] carried from adversarial run 10710: plan.md:296-298 attributes 11 late finding lines to HEAD 19fdca1. The commit holds 6. The acceptance checked 11 in its working copy. The plan holds 12 now. Disposition: tech-debt. The register has no ADV-6 entry yet; the orchestrator records it.",
+    "T1 to T3 still hold (plan.md:84-86, measure/tech-debt.md:1382-1384): R1 and R4 use toContain on the committed line, test-strategy section 3 cites a rerun case that section 1 does not list, and R6 reads the exporter source text while RJ-D1, RJ-D2 and JR2 run the real exporter.",
+    "Stale test files, out of scope (test-strategy.md section 7, measure/tech-debt.md:1343-1344): preview-gate.test.ts, update.test.ts and update-leak.test.ts. All three are excluded from the gate values. Family overlap of the review roles (Red round 2 on claude-agent/sonnet; Review A and adversarial on openai/gpt-6.3-astra#high; Green on glm and minimax) is recorded in tasks 2.3 and 3.1."
+  ],
+  "evidence": [
+    "git rev-parse HEAD returned dbec4abf23dbe521aea94b94dee33feeb30d2262 at the start and at the end. git status --short lists only the six modified docs/assets/data and docs/index.html files of the daily run and the three untracked PM paths. No tracked harness or measure file differs from HEAD. harness/results.json is ignored by git.",
+    "Product tree: git diff --stat 19fdca1 dbec4ab -- harness/ docs/ is empty (exit 0). git diff --name-only 19fdca1 dbec4ab lists only measure/runs/review_json_refresh_20261212/ artifacts, measure/tech-debt.md and the plan. No test file changed, so no carry-forward exception is needed: both prerequisite results name dbec4ab.",
+    "Prerequisites: review-a-dbec4ab.json (run 10707) and adversarial-dbec4ab.json (run 10710) both have status pass, zero blocking findings, role_base_sha and audited_head_sha dbec4ab and phase_base_sha 98d80c5, route openai/gpt-6.3-astra#high. The logs end with RESULT: PASS. role-gates-dbec4ab.log holds the adversarial gate (PASS, exit 0). It holds no Review A block when I read it. The brief states the Review A gate returned PASS; the orchestrator owns that log and I did not rely on it. I did not re-run either role.",
+    "Plan: tasks 2.1 (6a281410), 2.2 (de8fe74), 2.3 (e68801a) and 2.4 (7ee6475) are [x], each with a SHA and an Evidence block. All cited SHAs resolve (6a281410, de8fe74, e68801a, 37f2fd0, 7847670, 7ee6475, 98d80c5, 8eec15a, 48e0e57). 6a28141 has parent 98d80c5. The cited logs exist under measure/runs/review_json_refresh_20261212/ (green-98d80c5, green-red-rerun-98d80c5, green-update-{pages,exec,approval}-98d80c5, and the green-*-980351c set). Checkpoints plan.md:60 (980351c) and plan.md:89 (f2d0e18) resolve.",
+    "Phase diff: git diff --stat 98d80c5 HEAD -- harness/model-guide shows one file, update.sh, 49 insertions and 2 deletions. git diff --exit-code 6a28141 HEAD -- harness/model-guide/update.sh returns 0, so the whole diff is the 6a28141 restoration. The diff holds the header comment, score_has_complete_route, PUBLISH_REVIEW and PUBLISH_SCORE with the cmp rule, the D1 branch, the direct copy of $SCORES, and the COMMIT_REL entry. No HTML part returned.",
+    "git diff 8eec15a HEAD -- harness/cron-daily.sh is one line: line 1334 gains \"docs/assets/data/review.json\" in the case list that feeds EVIDENCE_ARGS+=(--job-output \"$path\"). git diff --exit-code 8eec15a HEAD -- harness/export-evidence.py harness/model-guide/preview.sh returns 0. harness/cron-daily.sh and harness/export-evidence.py are the only files in harness/ that mention job-output.",
+    "Retired pages: docs/review.html and docs/real-work.html do not exist. harness/model-guide/pages/ holds only guide-section.html. No tracked file named review*.html or real-work*.html exists outside the unrelated harness/skills-arm-b/measure/assets/design-preview-template.html.",
+    "Gates in this run, each through TMPDIR=/tmp/pg-green heavy-run.sh with set -o pipefail, one file at a time, --maxWorkers=1, BENCH_META=1: PROJECT_LINT exit 0. PROJECT_CHECKS: update-pages 13 passed (13), 27.60 s; update-exec 6 passed (6); update-approval 6 passed (6); standing-routine 114 passed (114), 268.57 s, PASS=114 FAIL=0; evidence-file 169 passed (169), 51.62 s, VITEST_EXIT=0. PROJECT_TESTS: update-pages 13 passed (13), VITEST_EXIT=0. The tool result showed no non-zero exit for any run. No exit code 75, 65, 77 or 201 occurred. I did not run the two logic gates.",
+    "AC-1: R1, R2. AC-2: R3, R4 (D1). AC-3: R5 and the empty diffs of preview.sh and docs/. AC-4: P4, F9b and the empty diffs of export-evidence.py and preview.sh. AC-5: the leak cases of review-refresh-adversarial.test.ts (adversarial-dbec4ab.log:29-30). AC-6: RJ-D1, RJ-D3, RJ-D4, RJ-D5, R-DT-6, ADV-DT-11, ADV-DT-26 and JR1 to JR3. FR-4: R6 and cron-daily.sh:1334. D1: R4. All pass in this run or in adversarial-dbec4ab.log (13/13, 35/35, 13/13, each exit 0).",
+    "A3: no added assertion uses a bare-digit match; the Red files have no diff since 980351c and the counts compare parsed lengths. A4: no changed test checks Measure markers. adversarial-dbec4ab.log:129 records track_incomplete returning 2 for all [~] tasks and 0 for all [x] tasks. A5: grep for PASS=, FAIL=0 and all checks pass in plan.md, spec.md and test-strategy.md returns no match (rc 1); every numeric claim of tasks 2.1 to 2.4 matches a log or my reruns (13, 6, 6, 114, 169, 13). A6 and A7: git diff --stat 98d80c5 HEAD -- measure/tracks.md is empty and no banned-term filter changed, so both are out of scope.",
+    "Fake-gate and stale-red scan: a grep for it/test/describe skip, todo, only, fails, xit and xdescribe in the seven test files returns no match. Both aggregate files (standing-routine, evidence-file) pass at HEAD, so no intentional-red case remains. The plan holds 12 late finding lines at HEAD and 12 of 12 match the required form (grep count).",
+    "Earlier findings: F3 holds (line 1312 read again at dbec4ab). T4, NB2, NB3, N1 to N3 and T1 to T3 hold because no harness file changed since f2d0e18. NB4 is resolved. ADV-5 and F4 are closed: measure/tech-debt.md:1343-1344 and :1385-1386 name update-leak.test.ts.",
+    "Facts changed: none. The phase changes no company-facing text or number. Graph checkpoint: no-report-warranted."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git status --short; git diff --stat HEAD -- harness measure; git log --oneline 98d80c5..HEAD",
+    "git diff --stat 19fdca1 dbec4ab -- harness/ docs/; git diff --name-only 19fdca1 dbec4ab",
+    "git diff --stat 98d80c5 HEAD -- harness/model-guide; git diff 98d80c5 HEAD -- harness/model-guide/update.sh; git diff --exit-code 6a28141 HEAD -- harness/model-guide/update.sh",
+    "git diff 8eec15a HEAD -- harness/cron-daily.sh; git diff --exit-code 8eec15a HEAD -- harness/export-evidence.py harness/model-guide/preview.sh",
+    "git show HEAD:measure/tracks/review_json_refresh_20261212/plan.md (task markers, late finding count and regex); git cat-file -e for each cited SHA",
+    "TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && bash -n model-guide/update.sh && bash -n model-guide/preview.sh && bash -n cron-daily.sh\" -> exit 0 (PROJECT_LINT)",
+    "TMPDIR=/tmp/pg-green heavy-run.sh -c \"cd .../harness && set -o pipefail && BENCH_META=1 npx vitest run model-guide-tests/update-pages.test.ts --maxWorkers=1\" -> exit 0, 13 passed (13)",
+    "same form, model-guide-tests/update-exec.test.ts -> exit 0, 6 passed (6)",
+    "same form, model-guide-tests/update-approval.test.ts -> exit 0, 6 passed (6)",
+    "same form, tests/meta/standing-routine.test.ts -> exit 0, 114 passed (114)",
+    "same form, tests/meta/evidence-file.test.ts -> exit 0 (VITEST_EXIT=0), 169 passed (169)",
+    "PROJECT_TESTS: same form, model-guide-tests/update-pages.test.ts -> exit 0 (VITEST_EXIT=0), 13 passed (13)",
+    "grep scans: PASS=|FAIL=0|all checks pass in the three track documents; skip/todo/only/fails/xit/xdescribe in the seven test files; F3 and debt-register entries in measure/tech-debt.md; job-output callers in harness/",
+    "Log reads: review-a-dbec4ab.log, adversarial-dbec4ab.log, role-gates-dbec4ab.log, phase-acceptance-p2-19fdca1.{json,log}"
+  ],
+  "changed_files": [
+    "measure/runs/review_json_refresh_20261212/phase-acceptance-p2-dbec4ab.json",
+    "measure/runs/review_json_refresh_20261212/phase-acceptance-p2-dbec4ab.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "claude-agent/sonnet#xhigh",
+  "ratings": [
+    {"axis": "correctness", "score": 5, "evidence": "update-pages R1 to R6 passed 13/13 and the added path at harness/cron-daily.sh:1334 makes standing-routine pass 114/114 with eight job-output paths."},
+    {"axis": "test_meaning", "score": 4, "evidence": "RJ-D1, RJ-D3 and JR1 to JR3 prove AC-6 with the real exporter, but the ingest stub at standing-routine.test.ts:1312 leaves RJ-D4 unable to dirty review.json."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "git diff --stat 98d80c5 HEAD -- harness/model-guide shows only update.sh (49/2), and git diff 8eec15a HEAD -- harness/cron-daily.sh shows one line."},
+    {"axis": "evidence_quality", "score": 4, "evidence": "Every count in plan.md tasks 2.1 to 2.4 matches a log or my rerun, but plan.md:129 cites a gate exit with no log and green-lint-980351c.log holds 0 bytes."}
+  ],
+  "reviewer_ratings": [
+    {"reviewer_role": "review-a", "reviewer_route": "openai/gpt-6.3-astra#high", "agreed": true, "score": 5, "evidence": "I re-read its F3 quote at standing-routine.test.ts:1312 and reproduced its 13, 6, 6, 114, 169 and 13 counts with my own heavy-run reruns."},
+    {"reviewer_role": "adversarial", "reviewer_route": "openai/gpt-6.3-astra#high", "agreed": true, "score": 4, "evidence": "Its empty product diff 19fdca1..dbec4ab, its 13/13 and 13/13 update-pages counts and its ADV-6 count (6 lines at 19fdca1, 12 at HEAD) hold against my git checks, but I did not re-run its 13-case and 35-case suites."}
+  ]
+}

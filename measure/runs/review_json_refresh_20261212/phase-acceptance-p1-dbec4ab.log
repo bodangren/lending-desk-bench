@@ -1,0 +1,66 @@
+Phase acceptance, Phase 1: Red. Run 10712. Route claude-agent/sonnet#xhigh.
+Track review_json_refresh_20261212.
+phase_base_sha: 8eec15a607a35e6f08835f9a0d020d98be3225d1
+role_base_sha: dbec4abf23dbe521aea94b94dee33feeb30d2262
+audited_head_sha: dbec4abf23dbe521aea94b94dee33feeb30d2262
+
+HEAD check
+git rev-parse HEAD returned dbec4abf23dbe521aea94b94dee33feeb30d2262 at the start and after the test run.
+git status --short: M docs/assets/data/{benchmark,bugfix,model-guide,real-work,tracks}.json and docs/index.html (the daily run output), and the untracked .opencode/, harness/harness/, harness/wt.txt (plan.md:14-17). I left them all.
+git diff --stat HEAD -- harness is empty. No tracked product file differs from HEAD.
+
+Prerequisites
+review-a-dbec4ab.json (run 10707) and adversarial-dbec4ab.json (run 10710), both openai/gpt-6.3-astra#high, name role_base_sha and audited_head_sha dbec4abf23dbe521aea94b94dee33feeb30d2262. Both are status pass with no blocking finding. Their logs name the same HEAD. No carry-forward exception is used.
+Review B, Review C and the UX browser review are not applicable (test-strategy.md section 5).
+role-gates-dbec4ab.log held only the adversarial gate block (PASS, exit 0) when I read it. The brief states that the Review A gate returned PASS. The orchestrator owns that log.
+git diff --stat 19fdca1 dbec4ab -- harness/ docs/ is empty. The three Red test files have an empty diff between 980351c and dbec4ab.
+
+Gate value run by this role (heavy-run, TMPDIR=/tmp/pg-green, BENCH_META=1, --maxWorkers=1, set -o pipefail)
+model-guide-tests/update-pages.test.ts: WRAPPER_EXIT=0, 13 passed (13), 28.63s. R1 to R6 and the existing cases passed. No exit code 75.
+The other gate values at dbec4ab are the ones in review-a-dbec4ab.log:40-46: lint exit 0, update-exec 6/6, update-approval 6/6, standing-routine 114/114, evidence-file 169/169 (Total: 173 checks, PASS=173, FAIL=0), PROJECT_TESTS 13/13. I did not re-run them.
+
+Red evidence (recorded logs)
+Task 1.1: red-cbfbffb.log:140 records 3 failed | 10 passed (13). R1 fails on stale bytes (403 vs 404 entries). R4 and R6 fail with ENOENT for docs/assets/data/review.json. R2, R3 and R5 pass as guards. The hermetic rerun log exists.
+Task 1.2: red-cbfbffb.log:17 and :195 record "PASS: mid-red gate passed", exit code 0, baseline cbfbffb.
+Task 1.3: base 167 and 111 passed; after the edits 169 passed and 10 failed | 104 passed. Each number matches its log. The ten failures are "expected 7 to be 8" (R-DT-5, R-DT-5b, R-DT-6, ADV-DT-11 x4, ADV-DT-26), RJ-D3 (case list lacks review.json) and RJ-D4 (job does not pass review.json). RJ-D1, RJ-D2 and RJ-D5 pass as guards. red-e294218.log:72 records the mid-red gate PASS, exit 0.
+The Red bite of run 10700 still applies: the Red files and the product tree are unchanged since 19fdca1. I did not re-run it.
+
+No production file in Phase 1
+The brief's literal command git diff 8eec15a 980351c -- cron-daily.sh update.sh export-evidence.py preview.sh returns 3149 bytes, all in update.sh.
+The cause is order, not Phase 1 work. Green commit 6a28141 (task 2.1) sits inside 8eec15a..980351c, because Red round 2 (5a5609f) came after the first Green pass (Review A F1, amendment A1).
+Substantive checks hold:
+- git show --stat of fb044dc, 3c08e2e and 5a5609f lists only test files and run logs.
+- git diff 8eec15a 98d80c5 on the four paths is 0 bytes (end of Red round 1).
+- git diff e294218 5a5609f on the four paths is 0 bytes (Red round 2).
+- git log 8eec15a..980351c on the four paths names only 6a28141.
+- The cron-daily.sh diff to 980351c is empty. Commit 7ee6475 comes after 980351c.
+This is a brief imprecision, not a defect of a Phase 1 deliverable. It is not a finding.
+
+Plan claims
+A3: no added line of the Phase 1 test files holds rg -q, grep -q, toMatch, .match(, [0-9] or \d (exit 1). Count assertions compare parsed lengths and exact sorted lists.
+A4: Phase 1 holds 3 [x] tasks, each with a commit SHA and an Evidence line. No vacuous pass is possible.
+A5: plan.md Phase 1 holds no blanket pass claim. Every number matches a log or my run. One log sentence is wrong: red-e294218.log gives exit 2 for RJ-D4, the real exit is 3. This is the carried F3.
+A6 and A7: not applicable. The phase changed measure/tracks.md only by the new "in progress" row and changed no filter.
+SHAs resolve: fb044dc, 3c08e2e, 2e499f8, 5a5609f, checkpoint 980351c. Four late finding lines T1 to T4 (plan.md:84-87) match the required form.
+No stale intentional-red case remains. The three excluded stale files are named in measure/tech-debt.md:1343-1344.
+
+Findings
+Blocking: none.
+Nonblocking (carried): F3 (stub quote at standing-routine.test.ts:1312, tech-debt.md:1366), T1 to T3, T4 (stale "seven" comment at standing-routine.test.ts:1801, predates the track), N1 to N3, and the three stale files preview-gate, update, update-leak.
+
+Facts changed: none.
+
+MEASURE_AGENT_RESULT
+run_id: 10712
+role: phase-acceptance
+status: pass
+track: review_json_refresh_20261212
+phase: Phase 1: Red
+commits: none
+tests_run: HEAD dbec4ab confirmed. model-guide-tests/update-pages.test.ts 13/13, exit 0, through heavy-run.sh. Other gate values read from review-a-dbec4ab.log (lint exit 0; 6/6, 6/6, 114/114, 169/169; PROJECT_TESTS 13/13). Red bite not re-run; the run 10700 bite still applies.
+files: measure/runs/review_json_refresh_20261212/phase-acceptance-p1-dbec4ab.json and measure/runs/review_json_refresh_20261212/phase-acceptance-p1-dbec4ab.log
+plan_updates: none
+known_failures: F3, T1 to T4, N1 to N3, and the three stale files preview-gate, update, update-leak (test-strategy section 7). All nonblocking and already in the plan or in measure/tech-debt.md.
+handoff: Orchestrator: run the phase-acceptance role gate for "Phase 1: Red" at dbec4ab. No new late finding. The brief's prod-diff command is not empty because 6a28141 lies inside 8eec15a..980351c; use the Red-commit checks in this log. Keep HEAD unchanged. Facts changed: none.
+END_MEASURE_AGENT_RESULT
+RESULT: PASS

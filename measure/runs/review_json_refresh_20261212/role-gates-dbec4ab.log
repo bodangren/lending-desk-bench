@@ -1,0 +1,28 @@
+Role gate runs of track review_json_refresh_20261212 at HEAD dbec4ab
+gate script: ~/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate
+
+=== (a) measure-review-a-correctness | Phase 2: Green ===
+$ python3 /home/daniebo/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --repo . --role measure-review-a-correctness --track review_json_refresh_20261212 --phase 'Phase 2: Green' --baseline 98d80c592372e109cf396599aad0dcd41ed2c9e9 --result-file measure/runs/review_json_refresh_20261212/review-a-dbec4ab.json --log-file measure/runs/review_json_refresh_20261212/review-a-dbec4ab.log
+PASS: review-a gate passed
+exit code: 0
+
+=== (b) measure-adversarial-testing | Phase 2: Green ===
+$ MEASURE_HEAVY_RUN=/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh PROJECT_TESTS='TMPDIR=/tmp/pg-green cd harness && BENCH_META=1 npx vitest run tests/meta/review-daily-adversarial.test.ts --maxWorkers=1' python3 /home/daniebo/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --repo . --role measure-adversarial-testing --track review_json_refresh_20261212 --phase 'Phase 2: Green' --baseline 98d80c592372e109cf396599aad0dcd41ed2c9e9 --result-file measure/runs/review_json_refresh_20261212/adversarial-dbec4ab.json --log-file measure/runs/review_json_refresh_20261212/adversarial-dbec4ab.log
+PASS: adversarial-testing gate passed
+exit code: 0
+
+=== (c) phase-acceptance | Phase 1: Red ===
+$ python3 /home/daniebo/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --repo . --role phase-acceptance --track review_json_refresh_20261212 --phase 'Phase 1: Red' --baseline 8eec15a --result-file measure/runs/review_json_refresh_20261212/phase-acceptance-p1-dbec4ab.json --log-file measure/runs/review_json_refresh_20261212/phase-acceptance-p1-dbec4ab.log
+PASS: phase-acceptance gate passed
+exit code: 0
+
+=== (d) phase-acceptance | Phase 2: Green ===
+$ python3 /home/daniebo/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --repo . --role phase-acceptance --track review_json_refresh_20261212 --phase 'Phase 2: Green' --baseline 98d80c592372e109cf396599aad0dcd41ed2c9e9 --result-file measure/runs/review_json_refresh_20261212/phase-acceptance-p2-dbec4ab.json --log-file measure/runs/review_json_refresh_20261212/phase-acceptance-p2-dbec4ab.log
+PASS: phase-acceptance gate passed
+exit code: 0
+
+=== (e) phase-acceptance | Phase 3: Review and acceptance ===
+$ python3 /home/daniebo/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --repo . --role phase-acceptance --track review_json_refresh_20261212 --phase 'Phase 3: Review and acceptance' --baseline f2d0e18f51da5f2da5a4e95aa3ada30ca2d53a88 --result-file measure/runs/review_json_refresh_20261212/phase-acceptance-p3-dbec4ab.json --log-file measure/runs/review_json_refresh_20261212/phase-acceptance-p3-dbec4ab.log
+PASS: phase-acceptance gate passed
+exit code: 0
+

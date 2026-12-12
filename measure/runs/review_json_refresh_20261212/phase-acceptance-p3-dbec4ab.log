@@ -1,0 +1,100 @@
+Phase acceptance, Phase 3: Review and acceptance. Run 10714. Route claude-agent/sonnet#xhigh.
+Track review_json_refresh_20261212.
+phase_base_sha: f2d0e18f51da5f2da5a4e95aa3ada30ca2d53a88
+role_base_sha: dbec4abf23dbe521aea94b94dee33feeb30d2262
+audited_head_sha: dbec4abf23dbe521aea94b94dee33feeb30d2262
+
+## HEAD check
+
+git rev-parse HEAD returned dbec4abf23dbe521aea94b94dee33feeb30d2262 at the start, after every gate run, and before the result write.
+git status --short: M docs/assets/data/{benchmark,bugfix,model-guide,real-work,tracks}.json and docs/index.html (the daily run output), and the untracked .opencode/, harness/harness/, harness/wt.txt (PM-owned). I left them alone.
+git diff --stat HEAD -- harness is empty. The tests run in temp repos, so the modified docs/ files do not affect the gates.
+
+## Phase 3 holds no delivery
+
+git diff --exit-code 19fdca1 dbec4ab -- harness docs returned 0. git diff --stat 19fdca1 dbec4ab -- harness/ docs/ is empty.
+git log 19fdca1..dbec4ab holds the single commit dbec4ab. Outside measure/runs/, it changes only measure/tech-debt.md and the track plan.md.
+measure/tracks.md, spec.md and test-strategy.md hold no diff in f2d0e18..dbec4ab.
+Product tree against the base 8eec15a: cron-daily.sh differs at line 1334 only (the path docs/assets/data/review.json, AC-6). export-evidence.py, preview.sh and docs/ hold no diff (AC-4).
+update.sh holds no diff against 6a28141. The three Red test files hold no diff against 980351c.
+The retired pages docs/review.html and docs/real-work.html and their templates are absent at HEAD. docs/ holds index, methodology, results and tracks HTML.
+cmp of the live score mg-2026-11a.json and docs/assets/data/review.json: equal.
+
+## Prerequisites (read in full, not re-run)
+
+review-a-dbec4ab.json: run 10707, status pass, zero blockers, openai/gpt-6.3-astra#high. Finding F3 (nonblocking). F1 stays closed. F4 is withdrawn.
+adversarial-dbec4ab.json: run 10710, status pass, zero blockers, same route. 13, 35 and 13 passed. Findings N1 to N3, ADV-4, ADV-6 (nonblocking). ADV-5 is closed.
+phase-acceptance-p1-dbec4ab.json (run 10712) and phase-acceptance-p2-dbec4ab.json (run 10713): status pass, zero blockers, claude-agent/sonnet#xhigh.
+All four results name role_base_sha and audited_head_sha dbec4abf23dbe521aea94b94dee33feeb30d2262. Each log ends with END_MEASURE_AGENT_RESULT and RESULT: PASS.
+No result names an older SHA. I used no carry-forward exception.
+Review B, Review C and the UX browser review are not applicable (test-strategy.md:81-92, plan.md:10-12). The run directory holds no result for them.
+
+## Gate receipts
+
+role-gates-dbec4ab.log holds one block: adversarial-testing, Phase 2: Green, baseline 98d80c5, PASS, exit code 0. It held the same one block at the start and at the end of this run.
+The brief states PASS for Review A and the two phase acceptances. I did not rely on a receipt that is not on disk (finding G3).
+role-gates-19fdca1.log holds five PASS blocks with exit code 0, including phase-acceptance Phase 3 with baseline f2d0e18, as plan task 3.3 claims.
+
+## Plan claims against artifacts and commits
+
+Task 3.1 (e1fbd95): run 10617 on claude-agent/opus#high matches review-a-e1fbd95.log:1. Probe MATCH, 114 and 169 passed are at lines 18-23. F1 closed.
+  Run 10688 matches review-a-f2d0e18.log. Run 10698 matches review-a-19fdca1.log. review-a-aa6259d.json is status fail with one blocker (F1).
+Task 2.3 (e68801a, 37f2fd0, 7847670): run 10618 (adversarial-e1fbd95, claude-agent/sonnet#xhigh), run 10689 and run 10699 match. adversarial-19fdca1.log records 13, 35 and 13 passed.
+Task 3.2 (f2d0e18): runs 10690 and 10700 pass with zero blockers. The blocked attempt phase-acceptance-p1-f2d0e18.json stays status fail on disk.
+Task 3.3 (19fdca1): run 10706, base f2d0e18, status pass, zero blockers, four prerequisite results at 19fdca1, five gate blocks at 19fdca1.
+Artifacts: 54 paths cited in plan.md resolve after brace expansion. None is missing. The final-acceptance path is a template.
+Commits: 21 cited SHAs resolve with the cited messages.
+Markers: Phase 1 has 3 [x]. Phase 2 has 4 [x]. Phase 3 has [x] 3.1, [x] 3.2 and [x] 3.3. The closeout has [b] 4.1 deferred:closeout. Each [x] line carries a SHA.
+Late finding lines: 12 of 12 match the form "- Late finding <id>: <tech-debt|one-fix-round> (<reason>)" (lines 84-87, 175-181, 310).
+
+## Gate values (heavy-run, one file at a time, TMPDIR=/tmp/pg-green, BENCH_META=1, --maxWorkers=1, set -o pipefail)
+
+PROJECT_LINT (bash -n on update.sh, preview.sh, cron-daily.sh): exit 0
+PROJECT_CHECKS 1 model-guide-tests/update-pages.test.ts: exit 0, 13 passed (13), 28.75 s
+PROJECT_CHECKS 2 model-guide-tests/update-exec.test.ts: exit 0, 6 passed (6), 132 ms
+PROJECT_CHECKS 3 model-guide-tests/update-approval.test.ts: exit 0, 6 passed (6), 2.40 s
+PROJECT_CHECKS 4 tests/meta/standing-routine.test.ts: exit 0, 114 passed (114), 274.84 s
+PROJECT_CHECKS 5 tests/meta/evidence-file.test.ts: exit 0, 169 passed (169), 53.16 s
+PROJECT_TESTS model-guide-tests/update-pages.test.ts: exit 0, 13 passed (13), 34.35 s
+The exit codes came from PIPESTATUS[0] of the heavy-run pipeline (tail trimmed the output). No exit code 75 occurred.
+The two logic gates belong to the final acceptance and did not run.
+
+## Contract checks
+
+A5: grep for PASS=N, FAIL=0, "all checks pass" and "all tests pass" over plan.md, spec.md and test-strategy.md returns no match (exit 1). Each numeric claim of Phase 3 matches a log or my run. The one wrong figure is the late finding count at plan.md:295-298 (ADV-6, nonblocking).
+A3, A4, A6, A7: out of scope for the framework surface. The exact phase diff f2d0e18..dbec4ab changes no test file, no measure/tracks.md and no filter. The marker count is not vacuous: Phase 3 holds 3 [x] tasks.
+Fake-gate and stale-red scan: both aggregate files pass at HEAD. The Red files hold no diff since 980351c. No intentional-red case remains.
+Callers: the product tree equals 19fdca1, where I traced them. cron-daily.sh:1334 is the only builder of --job-output. export-evidence.py only parses it. No caller needs an update.
+
+## Findings
+
+Blocking: none.
+Nonblocking:
+ADV-6 [Nit] (carried, reproduced): plan.md:295-298 says 11 late finding lines existed at 19fdca1. git show gives 6 at 19fdca1 and 12 at dbec4ab. The 11 counted the uncommitted working copy of the earlier acceptance. Record at closeout.
+  Late finding ADV-6: tech-debt (the count concerns a plan record, not a product file, and shows no wrong output for a consumer)
+G3 [Nit] (new): role-gates-dbec4ab.log holds one of four gate blocks, and the plan holds no round 5 record for tasks 3.1, 2.3, 3.2 and 3.3 yet. Same class as the closed G2. Record at closeout.
+  Late finding G3: tech-debt (the finding names a gate log and a plan record, and states no wrong output for a consumer)
+F3 (carried): the ingest stub at standing-routine.test.ts:1312 has an unbalanced quote. AC-6 stays proved by RJ-D1, RJ-D3 and JR1 to JR3.
+T1 to T4, N1 to N3, ADV-4, NB2, NB3 (carried), the three stale test files (test-strategy section 7) and the family overlaps: all nonblocking and recorded.
+Closed and checked: F4, ADV-5 (register names all three stale files at measure/tech-debt.md:1343-1344), G2 (plan.md:265-272), NB4 (plan.md:176-178).
+
+Handoff note on HEAD: the commit that records these artifacts must touch only measure/runs/ (and test files). Then the carry-forward exception holds, and the final acceptance names the exact HEAD and the runs-only commit it allowed. A plan or register edit before the final acceptance moves HEAD outside the exception and needs another rebind round. Record ADV-6, G3 and the round 5 notes at closeout, after the final acceptance.
+The dbec4ab artifacts are ignored by .gitignore:12 (runs/). Add them with git add -f, as for the earlier rounds.
+
+I edited no implementation, test, plan or registry file and made no commit. I wrote only the two artifact files.
+Facts changed: none.
+
+MEASURE_AGENT_RESULT
+run_id: 10714
+role: phase-acceptance
+status: pass
+track: review_json_refresh_20261212
+phase: Phase 3: Review and acceptance
+commits: none; accepted HEAD dbec4abf23dbe521aea94b94dee33feeb30d2262, all four prerequisite results name this HEAD, no carry-forward exception used
+tests_run: HEAD dbec4ab confirmed. PROJECT_LINT exit 0. PROJECT_CHECKS through heavy-run.sh, one file at a time: update-pages 13/13, update-exec 6/6, update-approval 6/6, standing-routine 114/114, evidence-file 169/169, each exit 0. PROJECT_TESTS update-pages 13/13 exit 0. No exit code 75. The two logic gates were not run (final acceptance).
+files: measure/runs/review_json_refresh_20261212/phase-acceptance-p3-dbec4ab.json, measure/runs/review_json_refresh_20261212/phase-acceptance-p3-dbec4ab.log
+plan_updates: none (gate-only role); the orchestrator records ADV-6, G3 and the round 5 notes at closeout, after the final acceptance
+known_failures: none blocking; ADV-6 (plan.md:295-298 count), G3 (role-gates-dbec4ab.log holds one of four blocks; no round 5 plan record yet), F3 (ingest stub quote at standing-routine.test.ts:1312), T1 to T4, N1 to N3, ADV-4, NB2, NB3, and the three stale files preview-gate, update, update-leak (test-strategy section 7). All nonblocking.
+handoff: Orchestrator: append the three missing gate blocks to role-gates-dbec4ab.log, then run the phase-acceptance role gate with --phase "Phase 3: Review and acceptance" at dbec4ab (baseline f2d0e18). Commit the dbec4ab artifacts with git add -f in a commit that touches only measure/runs/, so the carry-forward exception holds for the final acceptance. Change no plan or register file before the final acceptance. The two logic gates run once in the final acceptance. Facts changed: none.
+END_MEASURE_AGENT_RESULT
+RESULT: PASS
