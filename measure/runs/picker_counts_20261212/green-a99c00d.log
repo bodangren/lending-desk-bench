@@ -1,0 +1,61 @@
+# Green log — picker_counts_20261212 — Phase 2 (jr-green), rerun
+
+Date: 2026-12-12
+Run: run_id 10322 (rerun on the new Red HEAD)
+Route: claude-agent/sonnet#high (model family: claude)
+Red model: opencode/deepseek-v4.1-flash#high (run 10318, family deepseek): different family.
+phase_base_sha: a99c00d2292bf59ae60732ebc27c5237925714e0
+role_base_sha: a99c00d2292bf59ae60732ebc27c5237925714e0
+Earlier log kept as history: `green-ea6f4c8.log` (blocked on the old FR-3 fixture).
+
+## Code (commit 30a70cb)
+
+- `harness/model-guide/ingest.py`, `task_counts`: a task is known when `task.get("known") is True`.
+  The docstring states the new rule. The accepted column is unchanged.
+- `harness/export-evidence.py`, `read_outcomes_db`: the query reads
+  `SELECT id, started_at, role, route, result FROM runs WHERE substr(coalesce(notes, ''), 1, 9) <> 'inferred:'`.
+  The notes column stays out of the row dict.
+
+## Tests (one file at a time, heavy-run, BENCH_META=1, --maxWorkers=1)
+
+- `schedule-tests/ingest-known.test.ts`: exit 0, 4 passed.
+- `tests/meta/evidence-file.test.ts`: exit 0, 167 passed (EV-132a, its guard case, EV-129 green).
+- The two logic gates were not run here: the orchestrator runs them. Task 2.4 stays `[ ]`.
+
+## Rebuild (task 2.3), local steps only, in job order
+
+1. `INGEST_ENABLED=1 INGEST_NO_COMMIT=1 bash harness/model-guide/ingest.sh` through heavy-run: exit 0.
+   It read the local outcomes database and the local OpenCode database. It wrote the dated files
+   into the private input folder and wrote `docs/assets/data/real-work.json`,
+   `docs/assets/data/model-guide.json` and `docs/index.html` (`--no-commit`, no push).
+2. `python3 harness/export-evidence.py --out docs/assets/data/evidence.json` with the
+   `--job-output` paths of the job: exit 0, revision 16 to 17. The `--catalog` flag was left out:
+   the job fetches that file over the network. `cron-daily.sh` was not run.
+   Deviation: the exporter refuses a dirty tracked tree, so the code was committed first (30a70cb).
+   The evidence `bench_commit` reads 30a70cb.
+
+## Counts
+
+Ingest producer rows (route and role groups, the picker view): groups 26, groups with a known task 26,
+coder groups 9, coder groups with a known task 9. Tasks 382, known 367, accepted 77.
+Public real-work.json producer_routes: tasks 382, known 359, accepted 77.
+Evidence.json real_work model rows with tasks: 19 before and after; rows with a known task 14 before, 17 after.
+Evidence known sum: 102 before, 359 after; tasks 372 before, 382 after; accepted 76 before, 77 after.
+Decided outcome rows: 48 rows (decided sum 3921) before; 48 rows (decided sum 3951) after.
+A direct check on the live outcomes database: unfiltered 55 rows (decided 5018), filtered 48 rows (decided 3951).
+
+## Handoff
+
+Changed paths: harness/export-evidence.py, harness/model-guide/ingest.py,
+measure/tracks/picker_counts_20261212/plan.md, docs/assets/data/evidence.json,
+docs/assets/data/real-work.json, docs/assets/data/model-guide.json, docs/index.html.
+New files: this log. Facts changed: the public bench known count moves from 102 to 359 of 382 tasks.
+
+MEASURE_AGENT_RESULT
+run_id: 10322
+route: claude-agent/sonnet#high
+family: claude
+role: measure-jr-green
+status: ok
+phase_base_sha: a99c00d2292bf59ae60732ebc27c5237925714e0
+END_MEASURE_AGENT_RESULT
