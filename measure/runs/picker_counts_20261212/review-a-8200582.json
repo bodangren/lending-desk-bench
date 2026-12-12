@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "role": "review-a",
+  "track": "picker_counts_20261212",
+  "phase": "Phase 2: Green",
+  "baseline_sha": "a99c00d2292bf59ae60732ebc27c5237925714e0",
+  "phase_base_sha": "a99c00d2292bf59ae60732ebc27c5237925714e0",
+  "role_base_sha": "8200582af92dc0c8e7c2e3d63ac484a335346ab0",
+  "audited_head_sha": "8200582af92dc0c8e7c2e3d63ac484a335346ab0",
+  "status": "pass",
+  "summary": "Rebind of review-a-a00fdc9 at the integrated HEAD. The product files, the Red tests, and the rebuilt data files of the track are byte-identical to a00fdc9, so the audit result holds without change. The record changes under measure/ alter no claim of this result. The new adversarial test file passes at 8200582 (14 tests). No blocking finding. Seven nonblocking notes stand. This verdict binds 8200582 only.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "RA-P2-1 [Minor] review-a: The two logic gates do not run harness/schedule-tests/ingest-known.test.ts. The gate command is `vitest run tests/meta`, and the file sits in `schedule-tests`. The FR-1 case and the T18d case (the FR-3 schema case) are in that file. Thus the gates give no proof of FR-1 at the audited HEAD. This audit ran the file once through heavy-run: exit 0, 4 passed. Record this run in the task 3.1 evidence. Add the file to a gate in a later test-only change.",
+    "RA-P2-2 [Minor] review-a: Task 2.4 of the plan states `new_red` 0 and exit 0 for each gate. Each gate log holds the labeled lines `Test Files  71 passed (71)` and `Tests  1617 passed (1617)`. Each log holds no `new_red` line and no exit-code line. The claims agree with the labeled summaries. The exit codes rest on the report of the Green role.",
+    "RA-P2-3 [Minor] review-a: Two public task rows of docs/assets/data/real-work.json hold tasks and `known: null`: `opencode/deepseek-v4.1-flash#high` (build, 6 tasks) and `opencode/subq-savant-1.4-free` (build, 2 tasks). harness/model-guide/real-work.ts:599 writes null when one row of the group has no `known` field. The result is 17 of 19 public task rows with a known task (359 of 382 tasks). The bench ingest reads 26 of 26 groups with a known task (367 of 382 tasks). The builder is outside the scope of this track. Send this row to measure/tech-debt.md.",
+    "RA-P2-4 [Note] review-a: Commit 11018bf changed three public files in addition to evidence.json: docs/assets/data/real-work.json, docs/assets/data/model-guide.json, and docs/index.html. The rebuild moved daily numbers that the facts-changed list of the Green log does not name: the rate or the count of 4 top picks, the producer rank of muse-spark-1.3-contributor (5 to none), one new checker route (gpt-6.2-astra), and 3 evidence dates. No pick model changed. A later push put these files on origin/main at 97b80a5. The plan rebuild command produces these files by design. Record the changed public numbers in the facts-changed list of the track.",
+    "RA-P2-5 [Minor] review-a: The order `accepted <= known` no longer holds by construction. A task with a PASS acceptance and no verdict on its own round reads accepted and not known. harness/export-evidence.py:1289-1292 then sets `counted` false on the build row, with the reason `accepted, known and tasks out of order`. Before this track the gate-list rule gave each accepted task a known count, so the rule did not fire on an accepted task. The rebuilt files hold no such row: 0 of 19 public task rows in real-work.json, 0 of 110 task rows in evidence.json, and 0 of 26 ingest rows break the order, and 0 rows of evidence.json carry that reason. The adversarial round reproduced the behavior (ADV-P2-2, cases ADV-PC-8 and ADV-PC-9). The decision of the PM on that item stays open.",
+    "RA-P2-6 [Nit] review-a: harness/model-guide/ingest.py:131 counts a task as known only when the field is the Python value `True`. The value 1 or the text `true` reads as not known. The field is always a bool from `outcomes_tasks.py` line 494, so the rule is safe with the task list of today.",
+    "RA-P2-7 [Minor] review-a: The query now names the `notes` column, so a runs table without that column stops the export. An in-memory table without the column gives `OperationalError no such column: notes` on the query of AC-1. Before this track the same table exported. The adversarial round records the same result (ADV-P2-1) and pins the refusal with case ADV-PC-6. The live database holds the column. Keep this note with ADV-P2-1."
+  ],
+  "evidence": [
+    "rebind of review-a-a00fdc9 at the integrated HEAD. git rev-parse HEAD gives 8200582af92dc0c8e7c2e3d63ac484a335346ab0, equal to the rebound head. The commits since a00fdc9 are 9a6e06e, 7ba5113, and 8200582.",
+    "Scope of the rebind: `git diff --name-only a00fdc9 8200582` holds 7 paths. The only path outside measure/ is harness/tests/meta/picker-counts-adversarial.test.ts. The other 6 paths are the adversarial result pair, the Review A result pair, measure/tech-debt.md, and the plan of the track.",
+    "Product files: `git diff a00fdc9 8200582` is empty for harness/model-guide/ingest.py, harness/export-evidence.py, harness/tests/meta/evidence-file.test.ts, harness/schedule-tests/ingest-known.test.ts, docs/assets/data/evidence.json, docs/assets/data/real-work.json, docs/assets/data/model-guide.json, and docs/index.html. The 8 files are byte-identical to a00fdc9. `git diff --stat a00fdc9 8200582 -- harness docs` holds only the new adversarial test file (790 insertions).",
+    "Record check, plan.md: the diff since a00fdc9 closes tasks 3.1 and 3.2 with evidence lines. The lines copy the status, the route, the run id, the notes RA-P2-1 to RA-P2-6, and the revision 16 result of review-a-a00fdc9. The lines change no requirement, count, or command of the plan. The role gate result in the lines is a record of the orchestrator, not a claim of this audit.",
+    "Record check, measure/tech-debt.md: the new section of 2026-12-12 copies RA-P2-1 to RA-P2-6 word for word and adds the three adversarial notes. No entry changes a claim of this result.",
+    "Adversarial test run: harness/tests/meta/picker-counts-adversarial.test.ts through heavy-run at 8200582: exit 0, `Test Files  1 passed (1)`, `Tests  14 passed (14)`. The file is new since a00fdc9. The two gate logs of task 2.4 (71 files, 1617 tests) predate the file.",
+    "RA-P2-5 check at 8200582: harness/export-evidence.py:1289-1292 sets `counted` false when a build row breaks `accepted <= known <= tasks`. The rebuilt evidence.json holds 0 task rows with the reason `accepted, known and tasks out of order`.",
+    "RA-P2-7 check: an in-memory SQLite table `runs` without the `notes` column gives `OperationalError no such column: notes` on the query of AC-1. The live outcomes database holds the column (this audit read it at a00fdc9).",
+    "The findings and the checks of review-a-a00fdc9 stand: FR-1 to FR-4 hold, the filter is case sensitive, the `notes` column stays out of the row dict and the files, and the rebuilt counts equal the counts of the plan. The detail is in review-a-a00fdc9.json and review-a-a00fdc9.log.",
+    "The work tree holds one modified file of another track, measure/tracks/site_prose_20261206/plan.md. It is outside this audit and this audit did not touch it.",
+    "This rebind changed only the two result files of review-a-8200582. It ran no role gate, no commit, no model, and no network call."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git rev-parse 8200582; git status --short (8200582af92dc0c8e7c2e3d63ac484a335346ab0)",
+    "git diff --name-only a00fdc9 8200582; git diff --name-only a00fdc9 8200582 -- . \":(exclude)measure/**\" (one path: harness/tests/meta/picker-counts-adversarial.test.ts)",
+    "git diff a00fdc9 8200582 -- harness/model-guide/ingest.py harness/export-evidence.py harness/tests/meta/evidence-file.test.ts harness/schedule-tests/ingest-known.test.ts docs/assets/data/evidence.json docs/assets/data/real-work.json docs/assets/data/model-guide.json docs/index.html (empty)",
+    "git diff --stat a00fdc9 8200582 -- harness docs; git log --oneline a00fdc9..8200582",
+    "git diff a00fdc9 8200582 -- measure/tracks/picker_counts_20261212/plan.md measure/tech-debt.md",
+    "TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && BENCH_META=1 npx vitest run tests/meta/picker-counts-adversarial.test.ts --maxWorkers=1\" (exit 0, 14 passed)",
+    "sed -n 1283,1294p harness/export-evidence.py; python3 -I <count of evidence.json task rows with the order reason> (0)",
+    "python3 -I <in-memory SQLite table without the notes column, query of AC-1> (OperationalError no such column: notes)"
+  ],
+  "changed_files": [
+    "measure/runs/picker_counts_20261212/review-a-8200582.json",
+    "measure/runs/picker_counts_20261212/review-a-8200582.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "volcengine-agent-plan/glm-5.4#high",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 4,
+      "evidence": "The product files and the rebuilt data files are byte-identical to a00fdc9, and the order rule at harness/export-evidence.py:1289-1292 drops a build row when an accepted task has no verdict (no rebuilt row is dropped)."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 4,
+      "evidence": "The new file harness/tests/meta/picker-counts-adversarial.test.ts passes 14 tests at 8200582, and harness/schedule-tests/ingest-known.test.ts still sits outside the two logic gates."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 4,
+      "evidence": "The only path outside measure/ since a00fdc9 is the adversarial test file, and commit 11018bf also rebuilt three public data files that the plan rebuild command produces."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 4,
+      "evidence": "Each count of plan tasks 2.1 to 2.3 was reproduced at a00fdc9 from files and database, and the gate logs hold the labeled 71 and 1617 lines but no exit-code line."
+    }
+  ]
+}

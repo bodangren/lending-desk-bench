@@ -1,0 +1,70 @@
+# Adversarial log (rebind) — picker_counts_20261212 — Phase 2: Green
+
+Date: 2026-12-12
+Run: run_id 10412
+Route: volcengine-agent-plan/glm-5.4#high (no duel; same route as Review A: the brief names the overlap, no other route fits)
+Role: measure-adversarial-testing
+Track: picker_counts_20261212
+Phase: Phase 2: Green
+Task: 3.2 (Adversarial), rebind
+phase_base_sha: a99c00d2292bf59ae60732ebc27c5237925714e0
+role_base_sha: 8200582af92dc0c8e7c2e3d63ac484a335346ab0
+audited_head_sha: 8200582af92dc0c8e7c2e3d63ac484a335346ab0
+Rebind of adversarial-a00fdc9 at the integrated HEAD.
+
+Final audit verdict: pass. No blocking finding. The three nonblocking findings
+ADV-P2-1 to ADV-P2-3 stay as they are. The detail is in `adversarial-8200582.json`.
+
+## Rebind checks
+
+- HEAD: `git rev-parse HEAD` gives
+  8200582af92dc0c8e7c2e3d63ac484a335346ab0.
+- Commits since a00fdc9: 9a6e06e (the adversarial test file and its result
+  pair), 7ba5113 and 8200582 (records under measure/ only).
+- `git diff --name-only a00fdc9 8200582` lists 7 paths. The only path outside
+  measure/ is harness/tests/meta/picker-counts-adversarial.test.ts.
+- `git diff a00fdc9 8200582` is empty for these files: harness/model-guide/ingest.py,
+  harness/export-evidence.py, harness/tests/meta/evidence-file.test.ts,
+  harness/schedule-tests/ingest-known.test.ts, docs/assets/data/evidence.json,
+  docs/assets/data/real-work.json, docs/assets/data/model-guide.json and
+  docs/index.html. They are byte-identical to a00fdc9.
+- `git diff 9a6e06e 8200582 -- harness` is empty.
+- Record diffs: plan.md sets tasks 3.1 and 3.2 to [x] with commit shas.
+  tech-debt.md adds the audit notes with RA-P2-1 to RA-P2-6 and ADV-P2-1 to
+  ADV-P2-3. Each copy of my three findings agrees with the first result. No
+  record changes a claim of this result.
+- Record note: the plan line of task 3.2 names the passing role gate only.
+  The first log also records one gate attempt with exit 120 at 09:07:21 for
+  an unknown cause.
+
+## Fresh run at 8200582
+
+Command:
+TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && BENCH_META=1 npx vitest run tests/meta/picker-counts-adversarial.test.ts --maxWorkers=1"
+
+Test Files  1 passed (1)
+     Tests  14 passed (14)
+EXIT=0
+
+No other test ran again: the harness tree did not change since the runs of
+the first result. The case list, the mutation runs and the A4, A5 and A7
+probes are in `adversarial-a00fdc9.log`.
+
+This rebind changed only the two files `adversarial-8200582.json` and
+`adversarial-8200582.log`. It ran no role gate, no model, no network call, no
+cron job, no push and no commit. The working tree holds one tracked change
+outside this track, measure/tracks/site_prose_20261206/plan.md. This role did
+not touch it.
+
+MEASURE_AGENT_RESULT
+role: measure-adversarial-testing
+status: complete
+track: picker_counts_20261212
+phase: Phase 2: Green
+commits: none (the rebind writes records only; the tests commit is 9a6e06e)
+tests_run: heavy-run on tests/meta/picker-counts-adversarial.test.ts at 8200582 -> exit 0, Test Files 1 passed (1), Tests 14 passed (14); no role gate for this rebind, as the brief says
+files_changed: measure/runs/picker_counts_20261212/adversarial-8200582.json; measure/runs/picker_counts_20261212/adversarial-8200582.log
+plan_updates: none
+known_failures: none
+handoff: The adversarial result now binds to 8200582 with status pass and the same three nonblocking findings ADV-P2-1 to ADV-P2-3. ADV-P2-2 still waits for the PM decision. The two new files are not committed. One tracked file outside this track is modified in the working tree: measure/tracks/site_prose_20261206/plan.md.
+END_MEASURE_AGENT_RESULT

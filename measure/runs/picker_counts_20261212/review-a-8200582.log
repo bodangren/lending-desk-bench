@@ -1,0 +1,87 @@
+# Review A log — picker_counts_20261212 — Phase 2: Green (rebind)
+
+Date: 2026-12-12
+Run: run_id 10411
+Route: volcengine-agent-plan/glm-5.4#high
+Role: review-a
+Track: picker_counts_20261212
+Phase: Phase 2: Green
+phase_base_sha: a99c00d2292bf59ae60732ebc27c5237925714e0
+role_base_sha: 8200582af92dc0c8e7c2e3d63ac484a335346ab0
+audited_head_sha: 8200582af92dc0c8e7c2e3d63ac484a335346ab0
+HEAD at start: 8200582af92dc0c8e7c2e3d63ac484a335346ab0 (equal to the rebound head)
+HEAD at end: 8200582af92dc0c8e7c2e3d63ac484a335346ab0
+
+Result: PASS. Rebind of review-a-a00fdc9 at the integrated HEAD. No blocking
+finding. Seven nonblocking notes (RA-P2-1 to RA-P2-7).
+The detail is in `review-a-8200582.json`.
+
+## Provenance
+
+- `git rev-parse HEAD` gives 8200582af92dc0c8e7c2e3d63ac484a335346ab0.
+- The commits since a00fdc9 are 9a6e06e, 7ba5113, and 8200582.
+
+## Scope of the rebind
+
+- `git diff --name-only a00fdc9 8200582` holds 7 paths. The only path outside
+  `measure/` is `harness/tests/meta/picker-counts-adversarial.test.ts`.
+- The diff from a00fdc9 is empty for 8 files: `ingest.py`,
+  `export-evidence.py`, `evidence-file.test.ts`, `ingest-known.test.ts`,
+  `evidence.json`, `real-work.json`, `model-guide.json`, and `index.html`.
+  The files are byte-identical to a00fdc9. The audit result holds.
+
+## Record check
+
+- `plan.md`: the diff closes tasks 3.1 and 3.2 with evidence lines. The lines
+  copy the status, the route, the run id, and the notes RA-P2-1 to RA-P2-6.
+  No line changes a requirement, a count, or a command.
+- `measure/tech-debt.md`: the new section copies RA-P2-1 to RA-P2-6 word for
+  word and adds the three adversarial notes. No entry changes a claim of this
+  result.
+
+## Checks at 8200582
+
+- The adversarial test file passed through heavy-run: exit 0, 14 tests.
+- RA-P2-5 now names the consequence. `export-evidence.py:1289-1292` sets
+  `counted` false on a build row that breaks `accepted <= known <= tasks`.
+  The rebuilt `evidence.json` holds 0 task rows with that reason.
+- RA-P2-7 is new. A `runs` table without the `notes` column stops the export.
+  An in-memory table gave `OperationalError no such column: notes`. The
+  adversarial round records the same result (ADV-P2-1).
+
+## Nonblocking notes
+
+- RA-P2-1: the logic gates do not run the FR-1 test file.
+- RA-P2-2: the gate logs hold no `new_red` line and no exit-code line.
+- RA-P2-3: two public task rows hold tasks and `known: null`.
+- RA-P2-4: the rebuild changed three more public files and moved daily numbers.
+- RA-P2-5: `accepted <= known` no longer holds by construction. A build row
+  with such a task is not counted. No rebuilt row is affected. The PM decision
+  on ADV-P2-2 stays open.
+- RA-P2-6: the known rule accepts the Python value `True` only.
+- RA-P2-7: the query needs the `notes` column. A table without it stops the
+  export.
+
+## Actions of this rebind
+
+This rebind changed only this log and the result JSON of review-a-8200582. It
+ran no role gate, no commit, no model, and no network call.
+
+MEASURE_AGENT_RESULT
+run_id: 10411
+route: volcengine-agent-plan/glm-5.4#high
+role: review-a
+status: pass
+track: picker_counts_20261212
+phase: Phase 2: Green
+baseline_sha: a99c00d2292bf59ae60732ebc27c5237925714e0
+phase_base_sha: a99c00d2292bf59ae60732ebc27c5237925714e0
+role_base_sha: 8200582af92dc0c8e7c2e3d63ac484a335346ab0
+audited_head_sha: 8200582af92dc0c8e7c2e3d63ac484a335346ab0
+commits: audited range a99c00d..8200582; commits since a00fdc9 are 9a6e06e, 7ba5113, 8200582
+tests_run: tests/meta/picker-counts-adversarial.test.ts (exit 0, 14 passed); product files byte-identical to a00fdc9, so the earlier run of schedule-tests/ingest-known.test.ts (exit 0, 4 passed) stands
+files: measure/runs/picker_counts_20261212/review-a-8200582.json, measure/runs/picker_counts_20261212/review-a-8200582.log
+plan_updates: none (the role is audit-only)
+known_failures: none
+handoff: no blocker at 8200582. The PM decision on ADV-P2-2 (RA-P2-5) stays open. Add RA-P2-7 to measure/tech-debt.md with ADV-P2-1.
+END_MEASURE_AGENT_RESULT
