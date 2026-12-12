@@ -1,0 +1,40 @@
+MEASURE_AGENT_RESULT
+status: in_progress
+run_id: 10764
+route: openai/gpt-6-luna#high
+Green model family: openai
+Red model: kimi-code-plan-cn/kimi-for-coding
+Red model family: kimi
+phase_base_sha: 1233b735c8b19e2461dc38d48c8f6791df87f170
+role_base_sha: 9e7f8a2f3ec62e1d0b2e2bd3e0986de00fbc66c6
+HEAD at role start: 9e7f8a2f3ec62e1d0b2e2bd3e0986de00fbc66c6
+Boundary verification: `git merge-base --is-ancestor 1233b735c8b19e2461dc38d48c8f6791df87f170 23622f0982aee4261ace374173e22703716e53c9` exited 0. `git log 1233b735c8b19e2461dc38d48c8f6791df87f170..HEAD` includes Red commit `23622f0982aee4261ace374173e22703716e53c9`.
+
+Targeted Red command before implementation:
+`TMPDIR=/home/daniebo/pg /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && BENCH_META=1 npx vitest run tests/meta/evidence-file.test.ts --maxWorkers=1"`
+Exit 1 as expected: Test Files 1 failed; Tests 3 failed | 175 passed (178); checks PASS=179, FAIL=3. CT-1, CT-2, CT-6 failed with the dirty-tree reason. The other CT guards passed.
+
+Implementation: only `check_clean_tree` changed in `harness/export-evidence.py`. Both branches now ignore relative, safe paths with the exact `measure/` prefix. Rename and copy entries are ignored only when both paths qualify. The existing `??` skipping and dirty-tree failure remain unchanged.
+
+Targeted gate command, final run:
+`TMPDIR=/home/daniebo/pg /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && BENCH_META=1 npx vitest run tests/meta/evidence-file.test.ts --maxWorkers=1"`
+Exit 0: Test Files 1 passed; Tests 178 passed (178); checks PASS=182, FAIL=0. CT-1 through CT-9 all passed.
+
+Standing routine command:
+`TMPDIR=/home/daniebo/pg /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && BENCH_META=1 npx vitest run tests/meta/standing-routine.test.ts --maxWorkers=1"`
+Exit 0: Test Files 1 passed; Tests 114 passed (114); checks PASS=114, FAIL=0.
+
+Lint commands:
+`bash -n harness/model-guide/update.sh harness/model-guide/preview.sh harness/cron-daily.sh`
+`python3 -I -m py_compile harness/export-evidence.py`
+Both exited 0.
+
+Logic gate 1:
+`TMPDIR=/home/daniebo/pg /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && npm run test:meta:logic"`
+Exit 0: Test Files 73 passed (73); Tests 1680 passed (1680).
+Logic gate 2:
+`TMPDIR=/home/daniebo/pg /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && BENCH_TRACK=change npm run test:meta:logic"`
+Exit 0: Test Files 73 passed (73); Tests 1680 passed (1680).
+
+A preliminary role-gate call exited 1 before running tests because the plan still had two incomplete phase tasks. The tasks will be marked complete with commit evidence before rerunning the role gate.
+END_MEASURE_AGENT_RESULT

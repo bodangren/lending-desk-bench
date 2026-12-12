@@ -434,16 +434,46 @@ def find_repo():
 
 
 def check_clean_tree(repo, job_outputs=None):
+    def is_measure_path(path):
+        return (
+            not os.path.isabs(path)
+            and ".." not in path.split("/")
+            and path.startswith("measure/")
+        )
+
     if job_outputs is None:
-        result = run_git(repo, ["status", "--porcelain"])
+        try:
+            result = subprocess.run(
+                ["git", "status", "--porcelain", "-z"],
+                cwd=repo,
+                stdout=subprocess.PIPE,
+                stderr=subprocess.PIPE,
+                timeout=60,
+            )
+        except OSError as exc:
+            raise Fail("git unavailable: %s" % exc)
         if result.returncode != 0:
             raise Fail("dirty tree: git status failed")
-        for line in result.stdout.splitlines():
-            if line.startswith("??"):
+        entries = result.stdout.split(b"\0")
+        index = 0
+        while index < len(entries):
+            entry = entries[index]
+            index += 1
+            if not entry:
                 continue
-            if line.strip() == "":
+            if len(entry) < 4 or entry[2:3] != b" ":
+                raise Fail("dirty tree: git status failed")
+            status = entry[:2]
+            if status == b"??":
                 continue
-            raise Fail("dirty tree: the repository has uncommitted changes")
+            paths = [os.fsdecode(entry[3:])]
+            if b"R" in status or b"C" in status:
+                if index >= len(entries) or not entries[index]:
+                    raise Fail("dirty tree: git status failed")
+                paths.append(os.fsdecode(entries[index]))
+                index += 1
+            if not all(is_measure_path(path) for path in paths):
+                raise Fail("dirty tree: the repository has uncommitted changes")
         return
 
     try:
@@ -477,7 +507,7 @@ def check_clean_tree(repo, job_outputs=None):
                 raise Fail("dirty tree: git status failed")
             paths.append(os.fsdecode(entries[index]))
             index += 1
-        if any(path not in allowed for path in paths):
+        if any(path not in allowed and not is_measure_path(path) for path in paths):
             raise Fail("dirty tree: the repository has uncommitted changes")
 
 
