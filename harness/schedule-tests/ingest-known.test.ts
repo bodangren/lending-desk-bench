@@ -307,3 +307,56 @@ print(json.dumps({"rows": len(rows), "producers": len(producers),
     });
   });
 });
+
+describe("FR-1: the known rule of the task list", () => {
+  // The fixture separates the old and the new rule. Task A is not known but
+  // holds a PASS verdict: the old gate-list rule counts it. Task B is known
+  // and holds a FAIL verdict: both rules count it. The old rule reads 2; the
+  // task-list field reads 1.
+  const TASKS = [
+    {
+      track: TRACK,
+      phase: "Phase 1",
+      task: "1.1",
+      role: ROLE,
+      first_route: ROUTE,
+      accepted: false,
+      known: false,
+      gates: [{ verdict: "PASS" }],
+    },
+    {
+      track: TRACK,
+      phase: "Phase 1",
+      task: "1.2",
+      role: ROLE,
+      first_route: ROUTE,
+      accepted: false,
+      known: true,
+      gates: [{ verdict: "FAIL" }],
+    },
+  ];
+
+  it("FR-1: task_counts counts a task as known from the task list field", async () => {
+    await check("FR-1 the known field decides", () => {
+      const code = `
+import importlib.util, json, sys
+spec = importlib.util.spec_from_file_location("ingest", sys.argv[1])
+ingest = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(ingest)
+tasks = json.loads(sys.argv[2])
+counts = ingest.task_counts(tasks)
+print(json.dumps([[route, role, value] for (route, role), value in counts.items()]))
+`;
+      const r = spawnSync("python3", ["-c", code, INGEST_PY, JSON.stringify(TASKS)], {
+        env: childEnv({}), encoding: "utf8", timeout: 60_000,
+      });
+      expect(r.status, `task_counts: ${r.stdout}\n${r.stderr}`).toBe(0);
+      const counts = JSON.parse(r.stdout) as Array<[string, string, Json]>;
+      const found = counts.find(([route, role]) => route === ROUTE && role === ROLE);
+      expect(found, `the group of ${ROUTE} and ${ROLE}: ${r.stdout}`).toBeTruthy();
+      const item = found![2];
+      expect(item.tasks, "the task count").toBe(2);
+      expect(item.known, "the known count of the task list field").toBe(1);
+    });
+  });
+});

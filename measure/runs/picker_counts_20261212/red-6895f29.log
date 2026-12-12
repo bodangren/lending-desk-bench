@@ -1,0 +1,104 @@
+# Red log — picker_counts_20261212 — Phase 1 (mid-red)
+
+Date: 2026-12-12
+Run: run_id 10318
+Route: opencode/deepseek-v4.1-flash#high
+Role: measure-mid-red
+Track: picker_counts_20261212
+Phase: Phase 1: Red
+phase_base_sha: 6895f295e89e763b91490e24ede16221782f5bd2
+role_base_sha: 6895f295e89e763b91490e24ede16221782f5bd2
+HEAD at start: 6895f295e89e763b91490e24ede16221782f5bd2 (tracked tree clean; untracked `.opencode/`, `harness/harness/`, `harness/wt.txt` are PM-owned and not touched)
+
+## Task 1.1 — FR-1 known rule
+
+File: `harness/schedule-tests/ingest-known.test.ts`
+New case: `FR-1: task_counts counts a task as known from the task list field`
+Fixture: two tasks of one route and one role.
+- Task A: `known` false, gate list holds one PASS verdict.
+- Task B: `known` true, gate list holds one FAIL verdict.
+Expected: `tasks` 2, `known` 1.
+HEAD (old gate-list rule) reads task A's PASS and task B's FAIL, so it gives
+`known` 2. The case fails at HEAD for that reason. `test-strategy.md` section
+1.2 is corrected to this discriminating fixture (task B now holds one FAIL).
+
+Command:
+
+```
+TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && BENCH_META=1 npx vitest run schedule-tests/ingest-known.test.ts --maxWorkers=1"
+```
+
+Exit code: 1. Log: `/tmp/pg-green/ingest-known.log`.
+
+Failing case:
+
+```
+FAIL  schedule-tests/ingest-known.test.ts > FR-1: the known rule of the task list > FR-1: task_counts counts a task as known from the task list field
+AssertionError: the known count of the task list field: expected 2 to be 1
+Tests  1 failed | 3 passed (4)
+```
+
+The three existing FR-3 cases pass.
+
+## Task 1.2 — FR-2 and FR-3 inferred filter
+
+File: `harness/tests/meta/evidence-file.test.ts`
+Block: `EV-120 to EV-132 FR-15 revision 4 outcomes rows`
+New red case: `EV-132a the inferred filter drops the inferred rows from the decided count`
+Fixture: 20 decided pass runs of one route (`prov/fr15-noisy#high`) and one
+role (`red`); 10 notes start at character 1 with
+`inferred: closed by close-runs: the caller reports pass`; 10 have NULL notes.
+Expected decided 10. HEAD has no filter, so it reads 20.
+
+Command:
+
+```
+TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && BENCH_META=1 npx vitest run tests/meta/evidence-file.test.ts --maxWorkers=1"
+```
+
+Exit code: 1. Log: `/tmp/pg-green/ev-132a.log`.
+
+Failing case:
+
+```
+FAIL  tests/meta/evidence-file.test.ts > EV-120 to EV-132 FR-15 revision 4 outcomes rows > EV-132a the inferred filter drops the inferred rows from the decided count
+AssertionError: EV-132a the decided count must read 10, not 20: expected 20 to be 10
+Tests  1 failed | 166 passed (167)
+```
+
+Guard case (already green at HEAD, allowed): `EV-132a guard: capital-I,
+leading-space, empty and NULL notes are not filtered` passed in the same run.
+It proves the exclusion of `Inferred: ...` (capital I), ` inferred: ...`
+(leading space), `''` and NULL. It stays green at HEAD because HEAD filters
+nothing; it becomes a real guard after the FR-2 fix, when an over-matching
+query (case-folded match, trimmed match, NULL dropped) would fail it.
+
+EV-129 passed in the same run, so it stays green: the file holds no `notes`
+column and the database file keeps its hash. The evidence-file run's 166
+passing cases include EV-129.
+
+## Result
+
+Both test files fail at this Red HEAD for the expected reasons. The mid-red
+gate runs both commands joined in one shell (the gate takes one command):
+
+```
+cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && BENCH_META=1 npx vitest run tests/meta/evidence-file.test.ts --maxWorkers=1; BENCH_META=1 npx vitest run schedule-tests/ingest-known.test.ts --maxWorkers=1
+```
+
+Each file runs on its own; the joined command takes the exit code of the
+ingest-known run (1).
+
+MEASURE_AGENT_RESULT
+role: measure-mid-red
+status: pass
+track: picker_counts_20261212
+phase: Phase 1: Red
+baseline_sha: 6895f295e89e763b91490e24ede16221782f5bd2
+commits: pending; the tests and this log are one commit, the plan close-out is the next
+tests_run: harness/tests/meta/evidence-file.test.ts (exit 1: EV-132a failed, 166 passed); harness/schedule-tests/ingest-known.test.ts (exit 1: FR-1 failed, 3 passed)
+files_changed: harness/tests/meta/evidence-file.test.ts, harness/schedule-tests/ingest-known.test.ts, measure/tracks/picker_counts_20261212/plan.md, measure/tracks/picker_counts_20261212/test-strategy.md, measure/runs/picker_counts_20261212/red-6895f29.log
+plan_updates: 1.1 and 1.2 marked [~]; 1.3 marked [~] for the role gate; no production file edited
+known_failures: EV-132a decided 20 not 10 (HEAD has no inferred filter); FR-1 known 2 not 1 (HEAD reads the gate list)
+handoff: the next role is a different model family (jr-green) to fix harness/model-guide/ingest.py task_counts and the harness/export-evidence.py read_outcomes_db query; EV-129 must stay green
+END_MEASURE_AGENT_RESULT

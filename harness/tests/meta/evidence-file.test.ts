@@ -3191,7 +3191,7 @@ interface OutcomeRunInput {
   directory?: string;
   session_id?: string;
   task_tag?: string;
-  notes?: string;
+  notes?: string | null;
 }
 
 function outcomeRun(id: number, role: string, route: string, result: string | null, date: string): OutcomeRunInput {
@@ -3211,8 +3211,17 @@ function decidedRuns(
     outcomeRun(firstId + i, Array.isArray(roles) ? roles[i] : roles, route, i < passCount ? "pass" : "fail", date));
 }
 
-function buildOutcomesDb(dbPath: string, runs: OutcomeRunInput[]): void {
+function buildOutcomesDb(
+  dbPath: string,
+  runs: OutcomeRunInput[],
+  options: { preserveNotes?: boolean } = {},
+): void {
   mkdirSync(dirname(dbPath), { recursive: true });
+  // The default fills every non-read column with a poison marker. A case that
+  // needs an empty or NULL notes value asks for the verbatim value instead.
+  const notesExpr = options.preserveNotes
+    ? "r.get('notes')"
+    : "r.get('notes') or ('NOTES-POISON-%s' % r['id'])";
   const script = [
     "import json, sqlite3, sys",
     "db = sys.argv[1]",
@@ -3220,7 +3229,7 @@ function buildOutcomesDb(dbPath: string, runs: OutcomeRunInput[]): void {
     "con = sqlite3.connect(db)",
     "con.execute('CREATE TABLE runs (id INTEGER PRIMARY KEY, started_at TEXT, role TEXT, route TEXT, result TEXT, ended_at TEXT, plan TEXT, directory TEXT, session_id TEXT, task_tag TEXT, notes TEXT)')",
     "for r in runs:",
-    "    con.execute('INSERT INTO runs VALUES (?,?,?,?,?,?,?,?,?,?,?)', (r['id'], r['started_at'], r['role'], r['route'], r['result'], r.get('ended_at') or '2029-01-01T00:00:00Z', r.get('plan') or ('PLAN-POISON-%s' % r['id']), r.get('directory') or ('/private/DIR-POISON-%s' % r['id']), r.get('session_id') or ('SESSION-POISON-%s' % r['id']), r.get('task_tag') or ('TAG-POISON-%s' % r['id']), r.get('notes') or ('NOTES-POISON-%s' % r['id'])))",
+    `    con.execute('INSERT INTO runs VALUES (?,?,?,?,?,?,?,?,?,?,?)', (r['id'], r['started_at'], r['role'], r['route'], r['result'], r.get('ended_at') or '2029-01-01T00:00:00Z', r.get('plan') or ('PLAN-POISON-%s' % r['id']), r.get('directory') or ('/private/DIR-POISON-%s' % r['id']), r.get('session_id') or ('SESSION-POISON-%s' % r['id']), r.get('task_tag') or ('TAG-POISON-%s' % r['id']), ${notesExpr}))`,
     "con.commit(); con.close()",
   ].join("\n");
   const res = spawnSync("python3", ["-I", "-c", script, dbPath], {
@@ -3722,6 +3731,56 @@ describe("EV-120 to EV-132 FR-15 revision 4 outcomes rows", () => {
       const betaAccept = oneRow(doc, (r) => r.area === "real_work" && r.role_type === "acceptance" && rowKey(r) === "beta-2", "EV-132 beta acceptance");
       expect("runs_checked" in betaAccept).toBe(false);
       expect("runs_unchecked" in betaAccept).toBe(false);
+    });
+  });
+
+  // EV-132a falsified by: an inferred row counted (20 decided instead of 10).
+  it("EV-132a the inferred filter drops the inferred rows from the decided count", async () => {
+    await check("EV-132a inferred rows excluded", () => {
+      const route = "prov/fr15-noisy#high";
+      const inferred = "inferred: closed by close-runs: the caller reports pass";
+      const runs: OutcomeRunInput[] = [];
+      for (let i = 1; i <= 10; i += 1) {
+        runs.push({ ...outcomeRun(i, "red", route, "pass", "2026-12-02"), notes: inferred });
+      }
+      for (let i = 11; i <= 20; i += 1) {
+        runs.push({ ...outcomeRun(i, "red", route, "pass", "2026-12-02"), notes: null });
+      }
+      const scratch = makeScratch();
+      const dbPath = join(scratch.inputs, "inferred.sqlite");
+      buildOutcomesDb(dbPath, runs, { preserveNotes: true });
+      const { result, doc } = runOutcomes(scratch, dbPath);
+      const row = decidedRow(doc, "fr15-noisy", "tests", "EV-132a fr15-noisy");
+      expect(row.decided, "EV-132a the decided count must read 10, not 20").toBe(10);
+      expect(row.pass).toBe(10);
+      expect(row.fail).toBe(0);
+      const text = readFileSync(result.out, "utf8");
+      expect(text, "EV-132a the evidence file must hold no notes column").not.toContain('"notes":');
+      expect(text, "EV-132a the evidence file must hold no inferred text").not.toContain("inferred:");
+      expect(text, "EV-132a the evidence file must hold no inferred note text").not.toContain("closed by close-runs");
+    });
+  });
+
+  // EV-132a guard, already green at HEAD: the filter is case sensitive and
+  // keeps the empty and the NULL notes. It fails after the fix if the query
+  // over-matches (lower-cases the match, trims spaces, or drops NULL).
+  it("EV-132a guard: capital-I, leading-space, empty and NULL notes are not filtered", async () => {
+    await check("EV-132a guard keeps the boundary notes", () => {
+      const route = "prov/fr15-guard#high";
+      const runs: OutcomeRunInput[] = [
+        { ...outcomeRun(1, "red", route, "pass", "2026-12-02"), notes: "Inferred: closed by close-runs" },
+        { ...outcomeRun(2, "red", route, "pass", "2026-12-02"), notes: " inferred: closed by close-runs" },
+        { ...outcomeRun(3, "red", route, "pass", "2026-12-02"), notes: "" },
+        { ...outcomeRun(4, "red", route, "pass", "2026-12-02"), notes: null },
+        ...decidedRuns(5, "red", route, 6, 0, "2026-12-02"),
+      ];
+      const scratch = makeScratch();
+      const dbPath = join(scratch.inputs, "inferred-guard.sqlite");
+      buildOutcomesDb(dbPath, runs, { preserveNotes: true });
+      const { doc } = runOutcomes(scratch, dbPath);
+      const row = decidedRow(doc, "fr15-guard", "tests", "EV-132a guard fr15-guard");
+      expect(row.decided).toBe(10);
+      expect(row.pass).toBe(10);
     });
   });
 });

@@ -55,13 +55,14 @@ The case loads `harness/model-guide/ingest.py` with `importlib`. It calls
 | Task | `known` field | Gate list |
 |---|---|---|
 | A | false | one PASS verdict |
-| B | true | empty |
+| B | true | one FAIL verdict |
 
 The result holds `tasks` 2 and `known` 1.
 
-The old code reads the gate list. It gives `known` 2. The new code reads the
-`known` field. It gives `known` 1. The case fails at HEAD for the right
-reason.
+The fixture separates the two rules. The old code reads the gate list: task A
+has a PASS and task B has a FAIL, so it gives `known` 2. The new code reads
+the `known` field: A is false and B is true, so it gives `known` 1. The case
+fails at HEAD for the right reason.
 
 ## 2. Commands
 
