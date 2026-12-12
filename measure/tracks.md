@@ -2,8 +2,8 @@
 
 ## Tracks in progress
 
-- [~] **Track: Duel ratings for the evidence file (part C)**
-  *Link: [duel_ratings_20261207](./tracks/duel_ratings_20261207/)*
+- [~] **Track: Bench counts agree with the picker: known tasks and inferred rows**
+  *Link: [picker_counts_20261212](./tracks/picker_counts_20261212/)*
 
 - [~] **Track: Cut the site prose to short bullet notes**
   *Link: [site_prose_20261206](./tracks/site_prose_20261206/)*
@@ -12,7 +12,8 @@
 
 | ID | Title | Type | Status | Created |
 |---|---|---|---|---|
-| duel_ratings_20261207 | Duel ratings for the evidence file (part C) | Chore | in progress (C1 done; C2 deferred to 2026-12-19, needs counted duel results) | 2026-12-07 |
+| picker_counts_20261212 | Bench counts agree with the picker: known tasks and inferred rows | Bug | in progress | 2026-12-12 |
+| duel_ratings_20261207 | Duel ratings for the evidence file (part C) | Chore | waits, C2 deferred to 2026-12-19 (PM) | 2026-12-07 |
 | site_prose_20261206 | Cut the site prose to short bullet notes | Chore | in progress (Phase 3b fix round; Review A round 1 failed with F1 to F9) | 2026-12-06 |
 | methodology_ruler_20261203 | Methodology ruler sentence | Chore | completed | 2026-12-03 |
 | runs_current_4models_20261127 | Current runs for deepseek-v4.1-flash, gpt-6-luna, minimax-m3.1-flash, and claude-haiku-5-5 | Chore | shelved, waits for the Go month reset 2026-12-18 | 2026-11-27 |
@@ -28,6 +29,9 @@ These items have no date and no track yet.
 - Daily pick widen branch (PM 2026-11-30 10:45): widen the pick to the routes in ra-quota allowedRoutes and pins that are not on the board and reachable at no extra cost. Needs plan reachability, a policy refresh before each batch, and the cost rules. Open review findings F1 to F5 are in measure/archive/daily_pick_refill_20261130/review-a-*.json. No date.
 
 ## Shelved Tracks
+
+- [ ] **Track: Duel ratings for the evidence file (part C)** — Status: waits, not done (PM 2026-12-12)
+  - *Link: [duel_ratings_20261207](./tracks/duel_ratings_20261207/)*
 
 - [ ] **Track: Current runs for deepseek-v4.1-flash, gpt-6-luna, minimax-m3.1-flash, and claude-haiku-5-5** — Status: shelved, waits for the Go month reset 2026-12-18 (PM 2026-11-28)
   - *Link: [runs_current_4models_20261127](./tracks/runs_current_4models_20261127/)*

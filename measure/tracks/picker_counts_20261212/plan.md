@@ -1,0 +1,118 @@
+# Implementation plan — picker_counts_20261212
+
+Bench counts agree with the picker: known tasks and inferred rows. Spec:
+`spec.md`. Test strategy: `test-strategy.md`. Base commit: `f6ef239`.
+
+PM hand-off of 2026-12-12 07:25. Priority: ahead of the other open cards.
+Needed 2026-12-14.
+
+The track runs the normal gates at the lightest the risk allows. Review B
+and Review C are not applicable. Section 5 of `test-strategy.md` gives the
+reason for each role.
+
+The checkout holds untracked paths that are not the work of this track:
+`.opencode/`, `harness/harness/`, and `harness/wt.txt`. The PM owns them.
+Leave them alone.
+
+## Marker use
+
+- `[ ]` marks a task that is open and not started.
+- `[~]` marks the task that is open now.
+- `[x]` marks a task that is done. Its line carries a commit SHA.
+
+## Commit messages
+
+- `measure(picker_counts):` for the plan edits and the registry edits.
+- `test(picker_counts):` for the Red test commits.
+- `fix(picker_counts):` for the Green fix.
+- `docs(picker_counts):` for the rebuilt evidence file.
+
+## Test commands
+
+Run every command through
+`/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh`. Set
+`TMPDIR=/tmp/pg-green` and `set -o pipefail`. Run one test file at a time
+with `--maxWorkers=1`. Exit code 75 means the load guard held the run. Stop
+and retry the same command later.
+
+Inner-loop command form:
+
+```bash
+TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && BENCH_META=1 npx vitest run <file> --maxWorkers=1"
+```
+
+Gate commands:
+
+```bash
+TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && npm run test:meta:logic"
+TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && BENCH_TRACK=change npm run test:meta:logic"
+```
+
+The two gate commands follow the repo `AGENTS.md`. The expected result is
+exit 0 with `new_red` 0.
+
+The rebuild command of task 2.3:
+
+```bash
+TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && ./cron-daily.sh"
+```
+
+The daily job calls `python3 harness/export-evidence.py` with
+`--out docs/assets/data/evidence.json` and the publish allow-list. The
+archived track `real_work_rows_20261211` and the daily job use this command.
+
+## Phase 1: Red
+
+- [ ] 1.1 Write the failing case for FR-1 in
+  `harness/schedule-tests/ingest-known.test.ts`. Load `ingest.py` with
+  `importlib`. Call `task_counts` on the two-task list of test-strategy.md
+  section 1.2. Assert `tasks` 2 and `known` 1. Edit no existing case. Owner
+  role: mid-red.
+
+- [ ] 1.2 Write the failing case for FR-2 and FR-3 in
+  `harness/tests/meta/evidence-file.test.ts`. Put case EV-132a inside the
+  block `EV-120 to EV-132 FR-15 revision 4 outcomes rows`. Build the fixture
+  database with `buildOutcomesDb`. Use 10 runs with the notes text
+  `inferred: closed by close-runs: the caller reports pass` and 10 runs
+  without notes. Assert decided 10. Add the four traps of test-strategy.md
+  section 1.1. Keep EV-129 as it is. Owner role: mid-red.
+
+- [ ] 1.3 Red role gate. Run the gate for `mid-red`. The new cases must fail
+  at HEAD for the right reason. Record each failing case in the Red log.
+  Owner role: mid-red.
+
+## Phase 2: Green
+
+- [ ] 2.1 Change the known rule in `harness/model-guide/ingest.py`, function
+  `task_counts`, in one line. A task is known when the field `known` of the
+  task list is true. Keep the accepted count as it is. Owner role:
+  jr-green.
+
+- [ ] 2.2 Change the query in `harness/export-evidence.py`, function
+  `read_outcomes_db`, to
+  `SELECT id, started_at, role, route, result FROM runs WHERE substr(coalesce(notes, ''), 1, 9) <> 'inferred:'`.
+  Change no other line of the file. Owner role: jr-green.
+
+- [ ] 2.3 Rebuild `docs/assets/data/evidence.json` with the rebuild command
+  above. Report the counts: known against tasks, groups with a known task,
+  and the groups total. Owner role: orchestrator.
+
+- [ ] 2.4 Run the two logic gates. The result must read exit 0 with
+  `new_red` 0. Record the logs under
+  `measure/runs/picker_counts_20261212/`. Owner role: jr-green.
+
+## Phase 3: Review and acceptance
+
+- [ ] 3.1 Review A. Check FR-1 to FR-4, the case-sensitive filter, the
+  notes column, and the rebuilt counts. Owner role: review-a.
+
+- [ ] 3.2 Adversarial round. Run the cases of test-strategy.md section 6.
+  Owner role: adversarial-testing.
+
+- [ ] 3.3 Phase acceptance. Run one acceptance for Phase 1 and one
+  acceptance for Phase 2. Owner role: phase-acceptance.
+
+- [ ] 3.4 Final acceptance. Owner role: final-acceptance.
+
+- [ ] 3.5 Closeout. Archive the track and update the registry. Owner role:
+  closeout.

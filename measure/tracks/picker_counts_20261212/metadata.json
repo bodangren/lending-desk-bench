@@ -1,0 +1,27 @@
+{
+  "id": "picker_counts_20261212",
+  "title": "Bench counts agree with the picker: known tasks and inferred rows",
+  "description": "Bench counts agree with the picker: known tasks and inferred rows. The ingest counts a task as known when the task list field is true (contract 19.8 rule 1). The exporter drops the inferred rows in the SQL query. The evidence file is rebuilt.",
+  "type": "Bug",
+  "status": "in progress",
+  "created": "2026-12-12",
+  "author_model": "opencode/deepseek-v4.1-flash#low",
+  "lane": "normal",
+  "outcome": "bench-evidence",
+  "funding": "funded",
+  "source": {
+    "method": "PM hand-off of 2026-12-12 07:25. Change two lines in two product files and rebuild the evidence file. The ingest counts a known task from the task list field known (contract 19.8 rule 1). The exporter filters the inferred rows in its SQL query.",
+    "evidence": "Bench: 101 of 370 tasks of the last 7 days read as known; 14 of 26 groups hold a known task. Rule 19.8: 356 of 370 known, 26 of 26 groups, 9 of 9 coder groups. Picker: 1,978 inferred rows (1,763 pass, 215 fail); bench 55 groups, 48 without the inferred rows. Hand-off 2026-12-12 07:25, needed 2026-12-14.",
+    "dependencies": [],
+    "related_tracks": [
+      "real_work_rows_20261211",
+      "bench_evidence_20261207"
+    ],
+    "scope": [
+      "The known rule in harness/model-guide/ingest.py function task_counts",
+      "The inferred-row filter in the query of harness/export-evidence.py function read_outcomes_db",
+      "Red tests in harness/tests/meta/evidence-file.test.ts and harness/schedule-tests/ingest-known.test.ts",
+      "One rebuilt file docs/assets/data/evidence.json"
+    ]
+  }
+}
