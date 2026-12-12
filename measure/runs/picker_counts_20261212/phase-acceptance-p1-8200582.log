@@ -1,0 +1,43 @@
+Run ID: 10422
+Route: openai/gpt-6.2-sol#high
+Audited HEAD: 8200582af92dc0c8e7c2e3d63ac484a335346ab0
+Phase base: 6895f295e89e763b91490e24ede16221782f5bd2
+Role base: 8200582af92dc0c8e7c2e3d63ac484a335346ab0
+Verdict: blocked on prerequisite SHA binding. No product blocker found in Phase 1.
+
+Git confirms HEAD on main. Tasks 1.1–1.3 are closed with reachable SHAs.
+The exact Red range ends at a99c00d. The Red log records both expected exit 1 results and the mid-red gate exit 0 at d712dad.
+The independent in-memory check gives red_known=2, current_known=1, red_decided=20, current_decided=10.
+EV-129 stays unchanged. The adversarial log records failures on seven mutated product copies.
+A5: No false Phase 1 pass claim. The historical joined command can mask the first exit, but the individual results verify both failures.
+A3, A4, A6, and A7 do not apply. The Phase 1 diff changes no corresponding Measure surface.
+
+Focused tests at 8200582, through /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh:
+  TMPDIR=/tmp/pg-green, HEAVY_HANG_NOTIFY_CMD=:, set -o pipefail, BENCH_META=1, npm offline, --maxWorkers=1.
+  schedule-tests/ingest-known.test.ts: EXIT=0; Test Files 1 passed (1); Tests 4 passed (4).
+  tests/meta/evidence-file.test.ts: EXIT=0; Test Files 1 passed (1); Tests 167 passed (167); Checks PASS=171, FAIL=0.
+  tests/meta/picker-counts-adversarial.test.ts: EXIT=0; Test Files 1 passed (1); Tests 14 passed (14).
+
+Review A and adversarial testing pass at a00fdc9. Their nine nonblocking notes are in measure/tech-debt.md:9–89.
+Review B, Review C, and UX browser review do not apply under test-strategy.md:117–125.
+Coverage ruling deviation: The orchestrator requested inheritance across product-identical Measure record changes.
+The two product files, Red tests, and docs match exactly. No site_prose commit follows a00fdc9.
+9a6e06e changes only the adversarial test and run records. It qualifies for the test-and-run-record exception.
+7ba5113 changes plan.md, measure/tech-debt.md, and run records. 8200582 changes plan.md. Neither qualifies.
+F1 [Blocker] phase-acceptance: Review A and adversarial testing target a00fdc9, not 8200582. | CONTEST kept: 7ba5113 changes plan.md and measure/tech-debt.md, and 8200582 changes plan.md. The test-and-run-record exception does not cover either commit.
+This role created no commit and did not run the role gate.
+
+MEASURE_AGENT_RESULT
+run_id: 10422
+role: phase-acceptance
+status: blocked
+track: picker_counts_20261212
+phase: Phase 1: Red
+commits: none
+tests_run: heavy-run Vitest; ingest-known exit 0, 4 passed; evidence-file exit 0, 167 passed; adversarial exit 0, 14 passed
+files: measure/runs/picker_counts_20261212/phase-acceptance-p1-8200582.json and .log
+plan_updates: none
+known_failures: F1 prerequisite audits bind a00fdc9, not 8200582
+handoff: Orchestrator: obtain Review A and adversarial results at the current HEAD. Then rerun acceptance.
+END_MEASURE_AGENT_RESULT
+RESULT: FAIL

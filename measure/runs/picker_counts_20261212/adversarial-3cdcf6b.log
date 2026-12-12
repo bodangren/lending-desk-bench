@@ -1,0 +1,79 @@
+# Adversarial log (rebind) — picker_counts_20261212 — Phase 2: Green
+
+Date: 2026-12-12
+Run: run_id 10412
+Route: volcengine-agent-plan/glm-5.4#high (no duel; same route as Review A: the brief names the overlap, no other route fits)
+Role: measure-adversarial-testing
+Track: picker_counts_20261212
+Phase: Phase 2: Green
+Task: 3.2 (Adversarial), second rebind
+phase_base_sha: a99c00d2292bf59ae60732ebc27c5237925714e0
+role_base_sha: 3cdcf6b5d30188d2c02dba618f89177223345834
+audited_head_sha: 3cdcf6b5d30188d2c02dba618f89177223345834
+Rebind of adversarial-8200582 at 3cdcf6b.
+
+Final audit verdict: pass. No blocking finding. The three nonblocking findings
+ADV-P2-1 to ADV-P2-3 stay as they are. The detail is in `adversarial-3cdcf6b.json`.
+
+## Rebind checks
+
+- HEAD: `git rev-parse HEAD` gives
+  3cdcf6b5d30188d2c02dba618f89177223345834.
+- Commits since 8200582: f2270ed (this track, rebound audit records, runs
+  only); 80f9193, d1e4d58, cb8cfce, a707196 and 3cdcf6b (site_prose, now
+  paused).
+- `git diff --name-only 8200582 3cdcf6b` lists 10 paths.
+  - picker_counts runs artifacts (4): adversarial-8200582.json and .log,
+    review-a-8200582.json and .log.
+  - site_prose (5): docs/results.html,
+    harness/site-tests/prose-budget.test.ts, and plan.md, spec.md and
+    test-strategy.md of measure/tracks/site_prose_20261206.
+  - measure records (1): measure/tracks.md. The one changed line is the
+    status text of the site_prose row.
+- `git diff 8200582 3cdcf6b` is empty for these files: harness/model-guide/ingest.py,
+  harness/export-evidence.py, harness/tests/meta/evidence-file.test.ts,
+  harness/schedule-tests/ingest-known.test.ts,
+  harness/tests/meta/picker-counts-adversarial.test.ts,
+  docs/assets/data/evidence.json, docs/assets/data/real-work.json and
+  docs/assets/data/model-guide.json. They are byte-identical to 8200582.
+- docs/index.html did not change since 8200582, so its generated model-guide
+  section did not change. The site_prose fix cb8cfce changed
+  docs/results.html only.
+- `git diff 8200582 3cdcf6b -- measure/tracks/picker_counts_20261212
+  measure/tech-debt.md` is empty. No record of this track changed, so no
+  claim of this result changed.
+- Review A notes at 8200582: review-a-8200582.json holds RA-P2-1 to RA-P2-7.
+  RA-P2-7 is the fact of ADV-P2-1 and names case ADV-PC-6. RA-P2-5 names the
+  exporter rule of ADV-P2-2 and cases ADV-PC-8 and ADV-PC-9. Both notes agree
+  with this result. RA-P2-7 is a finding of Review A, and this result keeps
+  it as a cross-reference on ADV-P2-1.
+
+## Fresh run at 3cdcf6b
+
+Command:
+TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && BENCH_META=1 npx vitest run tests/meta/picker-counts-adversarial.test.ts --maxWorkers=1"
+
+Test Files  1 passed (1)
+     Tests  14 passed (14)
+EXIT=0
+
+No other test ran again: the product files and the three test files of this
+track did not change since the runs of the first result. The case list, the
+mutation runs and the A4, A5 and A7 probes are in `adversarial-a00fdc9.log`.
+
+This rebind changed only the two files `adversarial-3cdcf6b.json` and
+`adversarial-3cdcf6b.log`. It ran no role gate, no model, no network call, no
+cron job, no push and no commit. The working tree shows no tracked change.
+
+MEASURE_AGENT_RESULT
+role: measure-adversarial-testing
+status: complete
+track: picker_counts_20261212
+phase: Phase 2: Green
+commits: none (the rebind writes records only; the tests commit is 9a6e06e)
+tests_run: heavy-run on tests/meta/picker-counts-adversarial.test.ts at 3cdcf6b -> exit 0, Test Files 1 passed (1), Tests 14 passed (14); no role gate for this rebind, as the brief says
+files_changed: measure/runs/picker_counts_20261212/adversarial-3cdcf6b.json; measure/runs/picker_counts_20261212/adversarial-3cdcf6b.log
+plan_updates: none
+known_failures: none
+handoff: The adversarial result binds to 3cdcf6b with status pass and the same three nonblocking findings ADV-P2-1 to ADV-P2-3. ADV-P2-1 now names RA-P2-7 of Review A as the same fact. ADV-P2-2 still waits for the PM decision. The two new files are ignored by .gitignore (runs/) and are not committed.
+END_MEASURE_AGENT_RESULT

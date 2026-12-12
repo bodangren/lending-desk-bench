@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "role": "adversarial-testing",
+  "track": "picker_counts_20261212",
+  "phase": "Phase 2: Green",
+  "baseline_sha": "a99c00d2292bf59ae60732ebc27c5237925714e0",
+  "phase_base_sha": "a99c00d2292bf59ae60732ebc27c5237925714e0",
+  "role_base_sha": "3cdcf6b5d30188d2c02dba618f89177223345834",
+  "audited_head_sha": "3cdcf6b5d30188d2c02dba618f89177223345834",
+  "status": "pass",
+  "summary": "Rebind of adversarial-8200582 at 3cdcf6b. The 14 cases of harness/tests/meta/picker-counts-adversarial.test.ts pass at 3cdcf6b (exit 0, Tests 14 passed). The product files of this track, its three test files and the three public data files are byte-identical to 8200582, and docs/index.html did not change. The commits since 8200582 are the rebound audit records of this track and the commits of the paused site_prose track; they change no record of this track. The findings ADV-P2-1 to ADV-P2-3 stay as they were. Review A records the fact of ADV-P2-1 as RA-P2-7. No case lets an inferred row count or drops a kept run. This verdict binds 3cdcf6b only.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "ADV-P2-1 [Note] adversarial-testing: A database without the `notes` column now stops the export. Review A records the same result as RA-P2-7 and asks to keep the two notes together. `read_outcomes_db` raises `outcomes-db: cannot read table runs: no such column: notes`, the exporter exits 2, and it writes no file. Before this track the same table exported, because the query did not name `notes`. The oldest commit of `scripts/jobs/outcomes_db.py` that holds the text `notes` is c0b00cfa of 2026-11-07 (the first outcomes database commit), and the hand-off names no old database. ADV-PC-6 pins the refusal and a control with the column added. Judgment: no action for this track.",
+    "ADV-P2-2 [Major] adversarial-testing: A task with a PASS acceptance and no verdict on its own round makes its build row not counted. Reproduction 1 (ADV-PC-8, the real ingest on a fixture): task 1.1 has a work round with no verdict and a PASS acceptance; task 1.2 has both. The producer row reads tasks 2, accepted 2, known 1. Reproduction 2 (ADV-PC-9, the real exporter): a `producer_routes` build row with tasks 6, accepted 6, known 5 reads `counted` false with the reason `accepted, known and tasks out of order`; the same row with known 6 reads `counted` true. The order rule is at harness/export-evidence.py:1289-1292 and dates from 4bf3cb92. Before this track the gate-list rule gave each accepted task a known count, so the rule did not fire on an accepted task. FR-1 keeps the meaning of accepted (spec), so ADV-PC-8 and ADV-PC-9 pin the behavior and pass. The public files hold no such row at a00fdc9 (review-a, RA-P2-5: 0 of 19, 0 of 110 and 0 of 26). Decision for the PM: a coder group that holds one accepted task without a verdict loses its build row from the counted set. Send the item to measure/tech-debt.md or to the PM.",
+    "ADV-P2-3 [Nit] adversarial-testing: The new file sits in tests/meta, so the two logic gates now run it. The gates thus run direct FR-1 cases (ADV-PC-7) for the first time. The file harness/schedule-tests/ingest-known.test.ts and the full-ingest case ADV-PC-8 of the new file still run only when a role names the file. The next gate run holds one test file more than the 71 of plan task 2.4 and 14 tests more than the 1617."
+  ],
+  "evidence": [
+    "rebind of adversarial-8200582 at 3cdcf6b. The earlier results are measure/runs/picker_counts_20261212/adversarial-a00fdc9.json and adversarial-8200582.json (run_id 10412). This record binds the same findings to 3cdcf6b.",
+    "Provenance: `git rev-parse HEAD` gives 3cdcf6b5d30188d2c02dba618f89177223345834, which starts with 3cdcf6b. The commits since 8200582 are f2270ed (this track: the rebound audit records, runs only), 80f9193, d1e4d58, cb8cfce, a707196 and 3cdcf6b (site_prose: plan, spec, test strategy, one site test, docs/results.html and measure/tracks.md).",
+    "Path classes since 8200582: `git diff --name-only 8200582 3cdcf6b` lists 10 paths. Class picker_counts runs artifacts: measure/runs/picker_counts_20261212/adversarial-8200582.json, adversarial-8200582.log, review-a-8200582.json, review-a-8200582.log (4). Class site_prose: docs/results.html, harness/site-tests/prose-budget.test.ts, measure/tracks/site_prose_20261206/plan.md, spec.md, test-strategy.md (5). Class measure records: measure/tracks.md (1). The one changed line of measure/tracks.md is the status text of the site_prose row.",
+    "Product files: `git diff 8200582 3cdcf6b` is empty for harness/model-guide/ingest.py, harness/export-evidence.py, harness/tests/meta/evidence-file.test.ts, harness/schedule-tests/ingest-known.test.ts, harness/tests/meta/picker-counts-adversarial.test.ts, docs/assets/data/evidence.json, docs/assets/data/real-work.json and docs/assets/data/model-guide.json. They are byte-identical to 8200582. `git diff 9a6e06e 3cdcf6b -- harness/tests/meta harness/schedule-tests harness/export-evidence.py harness/model-guide` is also empty.",
+    "docs/index.html: `git diff --stat 8200582 3cdcf6b -- docs/index.html` is empty. The file did not change, so its generated model-guide section did not change. The site_prose commit cb8cfce changed docs/results.html only.",
+    "Record diffs of this track since 8200582: `git diff 8200582 3cdcf6b -- measure/tracks/picker_counts_20261212 measure/tech-debt.md` is empty. The plan and the tech-debt notes of this track did not change, so no claim of this result changed.",
+    "Review A notes at 8200582: review-a-8200582.json holds RA-P2-1 to RA-P2-7. RA-P2-7 is the fact of ADV-P2-1 (a runs table without the `notes` column stops the export) and names case ADV-PC-6. RA-P2-5 now names the exporter rule of ADV-P2-2 and cases ADV-PC-8 and ADV-PC-9. Both notes agree with this result. RA-P2-7 is a finding of Review A; this result keeps it as a cross-reference on ADV-P2-1.",
+    "Fresh run at 3cdcf6b: the adversarial test file through heavy-run, BENCH_META=1, --maxWorkers=1, gives exit 0, `Test Files  1 passed (1)`, `Tests  14 passed (14)`. No other test ran again: the product files and the three test files of this track did not change since the runs of the first result.",
+    "The findings and the case evidence of the first result stay valid because the product files and the test file did not change: 23 note forms (ADV-PC-1), inferred runs only (ADV-PC-2), the ten-run threshold (ADV-PC-3), half inferred groups (ADV-PC-4), the notes column (ADV-PC-5), the table without the notes column (ADV-PC-6), the known rule (ADV-PC-7), and the accepted count beside the known count (ADV-PC-8, ADV-PC-9). Seven mutated copies of the two product files each failed at least one case in the first result.",
+    "The A4, A5 and A7 probes of the first result read plan text and product files of this track that did not change since a00fdc9. The probes need no new run for this rebind.",
+    "Working tree at the rebind: `git status --short` shows no tracked change. The untracked paths `.opencode/`, `harness/harness/` and `harness/wt.txt` belong to the PM.",
+    "This rebind changed only the two files adversarial-3cdcf6b.json and adversarial-3cdcf6b.log. It ran no role gate, no model, no network call, no cron job, no push and no commit.",
+    "Route overlap: review-a and this role run on volcengine-agent-plan/glm-5.4#high. The brief names the overlap: no other route fits."
+  ],
+  "commands": [
+    "git rev-parse HEAD -> 3cdcf6b5d30188d2c02dba618f89177223345834",
+    "git log --format='%h %s' 8200582..HEAD -> f2270ed, 80f9193, d1e4d58, cb8cfce, a707196, 3cdcf6b",
+    "git diff --name-only 8200582 3cdcf6b -> 10 paths (4 picker_counts runs artifacts, 5 site_prose, 1 measure record)",
+    "git diff --stat 8200582 3cdcf6b -- harness/model-guide/ingest.py harness/export-evidence.py harness/tests/meta/evidence-file.test.ts harness/schedule-tests/ingest-known.test.ts harness/tests/meta/picker-counts-adversarial.test.ts docs/assets/data/evidence.json docs/assets/data/real-work.json docs/assets/data/model-guide.json -> empty",
+    "git diff --stat 8200582 3cdcf6b -- docs/index.html -> empty",
+    "git diff --stat 8200582 3cdcf6b -- measure/tracks/picker_counts_20261212 measure/tech-debt.md -> empty",
+    "git diff 8200582 3cdcf6b -- measure/tracks.md -> one status line of the site_prose row",
+    "TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd harness && set -o pipefail && BENCH_META=1 npx vitest run tests/meta/picker-counts-adversarial.test.ts --maxWorkers=1' -> exit 0, Test Files 1 passed (1), Tests 14 passed (14)",
+    "git status --short -> no tracked change"
+  ],
+  "changed_files": [
+    "measure/runs/picker_counts_20261212/adversarial-3cdcf6b.json",
+    "measure/runs/picker_counts_20261212/adversarial-3cdcf6b.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "volcengine-agent-plan/glm-5.4#high",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 4,
+      "evidence": "The product files are byte-identical to 8200582 and the file passes 14 of 14 at 3cdcf6b; a build row with accepted above known still reads counted false (ADV-PC-9, export-evidence.py:1289)."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 4,
+      "evidence": "The test file is byte-identical to 9a6e06e, where seven mutated copies of the two product files each failed at least one case; ADV-PC-8 and ADV-PC-9 pin behavior."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 5,
+      "evidence": "The rebind writes only adversarial-3cdcf6b.json and .log; the diff since 8200582 holds no product file or test file of this track."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 5,
+      "evidence": "Each claim of this rebind names a git command with its result or the fresh heavy-run with exit 0 and 14 passed."
+    }
+  ]
+}

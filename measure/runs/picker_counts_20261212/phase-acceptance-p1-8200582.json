@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "role": "phase-acceptance",
+  "track": "picker_counts_20261212",
+  "phase": "Phase 1: Red",
+  "baseline_sha": "8200582af92dc0c8e7c2e3d63ac484a335346ab0",
+  "phase_base_sha": "6895f295e89e763b91490e24ede16221782f5bd2",
+  "role_base_sha": "8200582af92dc0c8e7c2e3d63ac484a335346ab0",
+  "audited_head_sha": "8200582af92dc0c8e7c2e3d63ac484a335346ab0",
+  "status": "fail",
+  "summary": "Phase 1 tests pass at 8200582, and both Red failures reproduce against the old code. Acceptance is blocked because the prerequisite audits bind a00fdc9 and two intervening commits change records outside measure/runs/.",
+  "blocking_findings": [
+    "F1 [Blocker] phase-acceptance: Review A and adversarial testing target a00fdc9, not 8200582. | CONTEST kept: 7ba5113 changes plan.md and measure/tech-debt.md, and 8200582 changes plan.md. The test-and-run-record exception does not cover either commit."
+  ],
+  "nonblocking_findings": [
+    "F2 [Nit] phase-acceptance: The historical joined Red command returns only the second file's exit code. The individual Red runs and the independent old-code check prove both failures."
+  ],
+  "evidence": [
+    "Run 10422. Git confirms main at 8200582af92dc0c8e7c2e3d63ac484a335346ab0. No tracked file is dirty.",
+    "The exact Phase 1 range is 6895f295..a99c00d. It changes two test files, two run logs, the plan, and the strategy. 02cc767 records the initial Green block and changes only its log.",
+    "Tasks 1.1 and 1.2 are [x] at plan.md:66,83 and cite c6cbd43 on their first lines. That commit adds FR-1, EV-132a, and the guard. The EV-129 body stays unchanged.",
+    "Task 1.3 is [x] at plan.md:99 and cites ea6f4c8. That commit records the Red gate exit 0 on d712dad. The joined test command exited 1 as required.",
+    "The Red log at lines 31–39 and 59–78 records both exit 1 runs. FR-1 reads known 2 instead of 1. EV-132a reads decided 20 instead of 10. The guard and EV-129 pass.",
+    "a99c00d adds two PASS work verdicts to the existing FR-3 fixture. red-6895f29.log:92–113 records the fixture pass and the FR-1 failure after that change.",
+    "An independent in-memory check reads the exact old and current source. It returns red_known 2, current_known 1, red_decided 20, and current_decided 10.",
+    "The guard uses real NULL and empty notes, not poison values. EV-129 checks the database hash, the five allowed fields, and the absence of forbidden fields; the code opens the database read-only.",
+    "The test wrappers rethrow assertion failures at ingest-known.test.ts:70–78 and evidence-file.test.ts:58–66. The focused runs execute the Python code on fixtures. They do not prove live counts.",
+    "AC-1 matches export-evidence.py:2138–2140. The run rows go to build_outcomes_rows. AC-2 has direct fixture coverage. AC-3 and AC-4 are Green deliverables, not Phase 1 gate claims.",
+    "Review A and adversarial JSON both pass at a00fdc9 with empty blocking and violation arrays. Test strategy section 5 excludes Review B, Review C, and UX browser review.",
+    "Adversarial log lines 61–72 report seven product mutations that fail 1, 1, 6, 1, 8, 4, and 1 case respectively. Those runs use the first 13 adversarial cases.",
+    "All nine prerequisite notes appear at measure/tech-debt.md:9–89. ADV-P2-2 remains a Green behavior note and does not invalidate the Red tests.",
+    "Coverage ruling deviation: The orchestrator requested the product-tree rule and cited go_catalog and site_prose. Git confirms the product, Red tests, and docs are byte-identical. No site_prose commit follows a00fdc9.",
+    "9a6e06e qualifies for the test-and-run-record exception. 7ba5113 and 8200582 do not. The only non-measure path in the range is the adversarial test file.",
+    "A5: The Phase 1 plan has no all-checks-pass or PASS=N, FAIL=0 claim. Its historical gate exit agrees with red-6895f29.log:115–133 and the separate Red results.",
+    "A3, A4, A6, and A7 do not apply. The exact Phase 1 range changes no Measure contract test, banned-term filter, or registry.",
+    "The historical logic logs each label 71 test files and 1617 tests passed. They omit the exit and new_red lines. The focused ingest run covers the file that those gates omit."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git branch --show-current; git status --short",
+    "git diff --name-status 6895f295 a99c00d; git log --reverse --name-only 6895f295..a99c00d",
+    "git diff --name-only a00fdc9 HEAD; git log --name-only a00fdc9..HEAD; git diff --exit-code a00fdc9 HEAD -- <two Python files, two Red tests, docs> -> exit 0",
+    "python3 -I <in-memory old and current task_counts and SQLite query check> -> exit 0; red_known 2, current_known 1, red_decided 20, current_decided 10",
+    "TMPDIR=/tmp/pg-green HEAVY_HANG_NOTIFY_CMD=: heavy-run.sh -c 'cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && BENCH_META=1 npm_config_offline=true npm_config_update_notifier=false npx vitest run schedule-tests/ingest-known.test.ts --maxWorkers=1' -> exit 0; Test Files 1 passed (1); Tests 4 passed (4)",
+    "TMPDIR=/tmp/pg-green HEAVY_HANG_NOTIFY_CMD=: heavy-run.sh -c 'cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && BENCH_META=1 npm_config_offline=true npm_config_update_notifier=false npx vitest run tests/meta/evidence-file.test.ts --maxWorkers=1' -> exit 0; Test Files 1 passed (1); Tests 167 passed (167); Checks PASS=171, FAIL=0",
+    "TMPDIR=/tmp/pg-green HEAVY_HANG_NOTIFY_CMD=: heavy-run.sh -c 'cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && BENCH_META=1 npm_config_offline=true npm_config_update_notifier=false npx vitest run tests/meta/picker-counts-adversarial.test.ts --maxWorkers=1 --reporter=default' -> exit 0; Test Files 1 passed (1); Tests 14 passed (14)"
+  ],
+  "changed_files": [
+    "measure/runs/picker_counts_20261212/phase-acceptance-p1-8200582.json",
+    "measure/runs/picker_counts_20261212/phase-acceptance-p1-8200582.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "escalate_human",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis": "correctness", "score": 5, "evidence": "The old and current source check gives known 2 to 1 and decided 20 to 10, as tasks 1.1 and 1.2 require."},
+    {"axis": "test_meaning", "score": 4, "evidence": "red-6895f29.log:31–78 proves both Red failures, but its joined command at line 86 reports only the second exit."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "git diff --name-status 6895f295 a99c00d lists only the Red tests, run records, plan, and strategy."},
+    {"axis": "evidence_quality", "score": 4, "evidence": "All three focused runs have labeled results, but the two prerequisite JSON files target a00fdc9 rather than 8200582."}
+  ],
+  "reviewer_ratings": [
+    {"reviewer_role": "review-a", "reviewer_route": "volcengine-agent-plan/glm-5.4#high", "agreed": true, "score": 4, "evidence": "The focused Red runs and the old-code check confirm the test results in review-a-a00fdc9.json:26–31."},
+    {"reviewer_role": "adversarial", "reviewer_route": "volcengine-agent-plan/glm-5.4#high", "agreed": true, "score": 4, "evidence": "The new adversarial run passes all 14 cases, and adversarial-a00fdc9.log:61–72 records the seven mutation outcomes."}
+  ]
+}

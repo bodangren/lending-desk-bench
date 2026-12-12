@@ -1,0 +1,93 @@
+# Review A log — picker_counts_20261212 — Phase 2: Green (rebind)
+
+Date: 2026-12-12
+Run: run_id 10411
+Route: volcengine-agent-plan/glm-5.4#high
+Role: review-a
+Track: picker_counts_20261212
+Phase: Phase 2: Green
+phase_base_sha: a99c00d2292bf59ae60732ebc27c5237925714e0
+role_base_sha: 3cdcf6b5d30188d2c02dba618f89177223345834
+audited_head_sha: 3cdcf6b5d30188d2c02dba618f89177223345834
+HEAD at start: 3cdcf6b5d30188d2c02dba618f89177223345834 (equal to the rebound head)
+HEAD at end: 3cdcf6b5d30188d2c02dba618f89177223345834
+
+Result: PASS. Rebind of review-a-8200582 at 3cdcf6b. No blocking finding.
+Seven nonblocking notes (RA-P2-1 to RA-P2-7). The detail is in
+`review-a-3cdcf6b.json`.
+
+## Provenance
+
+- `git rev-parse HEAD` gives 3cdcf6b5d30188d2c02dba618f89177223345834.
+- The commits since 8200582 are f2270ed, 80f9193, d1e4d58, cb8cfce, a707196,
+  and 3cdcf6b.
+
+## Scope of the rebind
+
+- `git diff --name-only 8200582 3cdcf6b` holds 10 paths in 3 classes:
+  - Artifacts of this track under `measure/runs/picker_counts_20261212` (4):
+    `adversarial-8200582.json`, `adversarial-8200582.log`,
+    `review-a-8200582.json`, `review-a-8200582.log`.
+  - site_prose (2): `docs/results.html` and
+    `harness/site-tests/prose-budget.test.ts`.
+  - Measure records (4): `measure/tracks.md` and the plan, the spec, and the
+    test strategy of `site_prose_20261206`.
+- The diff from 8200582 is empty for 8 files: `ingest.py`, `export-evidence.py`,
+  `evidence-file.test.ts`, `ingest-known.test.ts`,
+  `picker-counts-adversarial.test.ts`, `evidence.json`, `real-work.json`, and
+  `model-guide.json`. The files are byte-identical to 8200582.
+- `docs/index.html` did not change. Its generated model-guide section is the
+  same.
+
+## Record check
+
+- The diff of the plan of the track and of `measure/tech-debt.md` from 8200582
+  is empty. No claim changed.
+- The line of `picker_counts_20261212` in `measure/tracks.md` did not change.
+- The committed `review-a-8200582.json` equals the file that this audit wrote.
+  The adversarial result at 8200582 reads pass, with 0 blocking and 3
+  nonblocking notes.
+
+## Tests
+
+No test ran in this rebind. The product files and the test files are
+byte-identical to 8200582. The run of the adversarial file at 8200582
+(exit 0, 14 passed) and the run of `ingest-known.test.ts` at a00fdc9
+(exit 0, 4 passed) stand.
+
+## Nonblocking notes
+
+- RA-P2-1: the logic gates do not run the FR-1 test file.
+- RA-P2-2: the gate logs hold no `new_red` line and no exit-code line.
+- RA-P2-3: two public task rows hold tasks and `known: null`.
+- RA-P2-4: the rebuild changed three more public files and moved daily numbers.
+- RA-P2-5: `accepted <= known` no longer holds by construction. A build row
+  with such a task is not counted. No rebuilt row is affected. The PM decision
+  on ADV-P2-2 stays open.
+- RA-P2-6: the known rule accepts the Python value `True` only.
+- RA-P2-7: the query needs the `notes` column. A table without it stops the
+  export.
+
+## Actions of this rebind
+
+This rebind changed only this log and the result JSON of review-a-3cdcf6b. It
+ran no role gate, no commit, no model, and no network call.
+
+MEASURE_AGENT_RESULT
+run_id: 10411
+route: volcengine-agent-plan/glm-5.4#high
+role: review-a
+status: pass
+track: picker_counts_20261212
+phase: Phase 2: Green
+baseline_sha: a99c00d2292bf59ae60732ebc27c5237925714e0
+phase_base_sha: a99c00d2292bf59ae60732ebc27c5237925714e0
+role_base_sha: 3cdcf6b5d30188d2c02dba618f89177223345834
+audited_head_sha: 3cdcf6b5d30188d2c02dba618f89177223345834
+commits: audited range a99c00d..3cdcf6b; commits since 8200582 are f2270ed, 80f9193, d1e4d58, cb8cfce, a707196, 3cdcf6b
+tests_run: none in this rebind; product files and test files byte-identical to 8200582, so the run of tests/meta/picker-counts-adversarial.test.ts at 8200582 (exit 0, 14 passed) and the run of schedule-tests/ingest-known.test.ts at a00fdc9 (exit 0, 4 passed) stand
+files: measure/runs/picker_counts_20261212/review-a-3cdcf6b.json, measure/runs/picker_counts_20261212/review-a-3cdcf6b.log
+plan_updates: none (the role is audit-only)
+known_failures: none
+handoff: no blocker at 3cdcf6b. The PM decision on ADV-P2-2 (RA-P2-5) stays open. Add RA-P2-7 to measure/tech-debt.md with ADV-P2-1.
+END_MEASURE_AGENT_RESULT

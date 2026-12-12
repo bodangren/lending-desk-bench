@@ -1,0 +1,48 @@
+run_id 10423
+Route: openai/gpt-6.2-sol#high
+Track: picker_counts_20261212
+Phase: Phase 2: Green
+phase_base_sha: a99c00d2292bf59ae60732ebc27c5237925714e0
+role_base_sha: 8200582af92dc0c8e7c2e3d63ac484a335346ab0
+audited_head_sha: 8200582af92dc0c8e7c2e3d63ac484a335346ab0
+
+Verdict: FAIL. The product criteria have evidence. The required audits do not bind to the current HEAD.
+
+Review A and adversarial results pass at a00fdc9. Review B, Review C and browser review are not applicable under test-strategy.md:117–125.
+Coverage ruling, 2026-12-12: the orchestrator permits the records after a00fdc9 because the product bytes match. The exact diff confirms the premise.
+F1 | CONTEST kept: 9a6e06e adds only the test and run artifacts. 7ba5113 and 8200582 change records outside measure/runs/, which the exception does not permit.
+The cited go_catalog and site_prose precedents use only the test or run-artifact exception. The orchestrator can refresh audits at 8200582 and commit only their run artifacts.
+
+Fresh tests at 8200582, through heavy-run.sh with TMPDIR=/tmp/pg-green, pipefail, BENCH_META=1 and --maxWorkers=1:
+- schedule-tests/ingest-known.test.ts: exit 0; Test Files 1 passed (1); Tests 4 passed (4).
+- tests/meta/evidence-file.test.ts: exit 0; Test Files 1 passed (1); Tests 167 passed (167).
+- tests/meta/picker-counts-adversarial.test.ts: exit 0; Test Files 1 passed (1); Tests 14 passed (14).
+- tests/meta/picker-counts-adversarial.test.ts with BENCH_TRACK=change: exit 0; Test Files 1 passed (1); Tests 14 passed (14).
+
+The 11633db logs each show 71 files and 1,617 tests passed. They do not print a separate exit or new_red field.
+The new file adds one file and 14 cases in both modes. No aggregate rerun is needed for this delta on the configured host. The expected totals are not fresh results.
+ADV-PC-8 also runs in the aggregate gates. Its absolute jobs path is a test portability concern. The schedule file remains outside those gates.
+
+AC-1 and AC-2: the exact query, its call site, EV-129, EV-132a, its guard and the schedule cases agree with the spec.
+AC-3: ingest has 382 tasks, 367 known, 77 accepted, 26 of 26 groups with known and 9 of 9 coder groups with known.
+The two public JSONs have 382 tasks, 359 known, 77 accepted, 17 of 19 groups with known and 8 of 10 public build groups with known.
+AC-4: evidence revision 17 has 48 decided rows and 3,951 decided runs. The Green database comparison reports 5,018 unfiltered runs for that snapshot.
+No public file calls the count a tool measure. The facts changed are recorded in measure/tech-debt.md:30–39 and :90–94.
+A5: the plan labels its two gate runs as historical. The fresh file runs match its targeted claims. A3, A4, A6 and A7 are outside this diff.
+No role gate, cron, push, model or network action ran. HEAD did not move.
+The final status showed concurrent site_prose plan and spec edits. This audit did not touch those files.
+
+MEASURE_AGENT_RESULT
+run_id: 10423
+role: phase-acceptance
+status: blocked
+track: picker_counts_20261212
+phase: Phase 2: Green
+commits: none
+tests_run: heavy-run at 8200582; ingest-known exit 0 (4); evidence-file exit 0 (167); picker-counts-adversarial exit 0 (14) in default and change modes
+files: measure/runs/picker_counts_20261212/phase-acceptance-p2-8200582.json and .log
+plan_updates: none
+known_failures: F1; the two required audit results do not bind to 8200582
+handoff: Orchestrator: escalate F1. Obtain passing audits on 8200582. Commit only the run artifacts before rerunning acceptance. Keep task 3.3 open.
+END_MEASURE_AGENT_RESULT
+RESULT: FAIL
