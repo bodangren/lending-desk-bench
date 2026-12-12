@@ -96,7 +96,7 @@ archived track `real_work_rows_20261211` and the daily job use this command.
   `harness/tests/meta/evidence-file.test.ts`, 1 failed | 166 passed. Log:
   `measure/runs/picker_counts_20261212/red-6895f29.log`.
 
-- [x] 1.3 Red role gate. Run the gate for `mid-red`. The new cases must fail
+- [x] 1.3 Red role gate in `ea6f4c8`. Run the gate for `mid-red`. The new cases must fail
   at HEAD for the right reason. Record each failing case in the Red log.
   Owner role: mid-red.
 
@@ -108,19 +108,38 @@ archived track `real_work_rows_20261211` and the daily job use this command.
 
 ## Phase 2: Green
 
-- [~] 2.1 Change the known rule in `harness/model-guide/ingest.py`, function
+- [x] 2.1 Change the known rule in `harness/model-guide/ingest.py` in `30a70cb`, function
   `task_counts`, in one line. A task is known when the field `known` of the
   task list is true. Keep the accepted count as it is. Owner role:
   jr-green.
 
-- [ ] 2.2 Change the query in `harness/export-evidence.py`, function
+  Evidence: the docstring of `task_counts` states the new rule. Run:
+  `schedule-tests/ingest-known.test.ts` exit 0, 4 passed. Log:
+  `measure/runs/picker_counts_20261212/green-a99c00d.log`.
+
+- [x] 2.2 Change the query in `harness/export-evidence.py` in `30a70cb`, function
   `read_outcomes_db`, to
   `SELECT id, started_at, role, route, result FROM runs WHERE substr(coalesce(notes, ''), 1, 9) <> 'inferred:'`.
   Change no other line of the file. Owner role: jr-green.
 
-- [ ] 2.3 Rebuild `docs/assets/data/evidence.json` with the rebuild command
+  Evidence: `tests/meta/evidence-file.test.ts` exit 0, 167 passed (EV-132a,
+  its guard case, EV-129). On the live outcomes database the filter gives 48
+  groups and 3,951 decided runs; without it 55 groups and 5,018.
+
+- [x] 2.3 Rebuild in `11018bf` `docs/assets/data/evidence.json` with the rebuild command
   above. Report the counts: known against tasks, groups with a known task,
   and the groups total. Owner role: orchestrator.
+
+  Evidence: local steps only, in job order: `ingest.sh` (exit 0, writes
+  `real-work.json`, `model-guide.json`, `index.html`), then
+  `export-evidence.py` (exit 0, revision 16 to 17, `bench_commit` `30a70cb`).
+  No `cron-daily.sh`, no push, no network; the catalog flag was left out.
+  Counts of the ingest producer rows (route and role): 26 groups, 26 with a
+  known task; 9 coder groups, 9 with a known task; tasks 382, known 367,
+  accepted 77. Public `real-work.json`: known 359 of 382 tasks (102 of 372
+  before). `evidence.json`: 17 of 19 task rows hold a known task (14 before);
+  48 decided outcome rows before and after (decided sum 3,921 before, 3,951
+  after). Log: `measure/runs/picker_counts_20261212/green-a99c00d.log`.
 
 - [ ] 2.4 Run the two logic gates. The result must read exit 0 with
   `new_red` 0. Record the logs under
