@@ -900,7 +900,7 @@ acceptance at 0f9c23d applied the same rule.
   prerequisite results bind to its parent `ebec7d4`, and the later cross-track
   commits change the published index date cells only (run 10305). Late
   findings F3 to F5 go to tech-debt (the Phase 1 late findings above).
-- [x] 3c.6b Phase acceptance for Phase 2. Check the closed Phase 2 against the
+- [x] 3c.6b `f0f721c` Phase acceptance for Phase 2. Check the closed Phase 2 against the
   spec and the plan. Run the same gate values one file at a time. The role
   writes
   `measure/runs/site_prose_20261206/phase-acceptance-p2-<short head>.json`.
