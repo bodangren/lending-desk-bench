@@ -141,9 +141,17 @@ archived track `real_work_rows_20261211` and the daily job use this command.
   48 decided outcome rows before and after (decided sum 3,921 before, 3,951
   after). Log: `measure/runs/picker_counts_20261212/green-a99c00d.log`.
 
-- [ ] 2.4 Run the two logic gates. The result must read exit 0 with
+- [x] 2.4 `55d2a3d` Run the two logic gates. The result must read exit 0 with
   `new_red` 0. Record the logs under
   `measure/runs/picker_counts_20261212/`. Owner role: jr-green.
+
+  Evidence: both gates ran on HEAD `11633db` through `heavy-run.sh`, one at a
+  time. `npm run test:meta:logic`: exit 0, Test Files 71 passed (71), Tests
+  1617 passed (1617), `new_red` 0 (no failing test). `BENCH_TRACK=change npm run
+  test:meta:logic`: exit 0, Test Files 71 passed (71), Tests 1617 passed
+  (1617), `new_red` 0. Logs:
+  `measure/runs/picker_counts_20261212/gate-logic-11633db.log` and
+  `measure/runs/picker_counts_20261212/gate-change-11633db.log`.
 
 ## Phase 3: Review and acceptance
 
