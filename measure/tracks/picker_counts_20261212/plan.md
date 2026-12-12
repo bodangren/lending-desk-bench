@@ -184,7 +184,7 @@ archived track `real_work_rows_20261211` and the daily job use this command.
   and ADV-P2-3, copied to `measure/tech-debt.md`. The orchestrator ran the
   role gate: PASS, exit 0.
 
-- [x] 3.3 Phase acceptance. Run one acceptance for Phase 1 and one
+- [x] 3.3 `acf2dfb` Phase acceptance. Run one acceptance for Phase 1 and one
   acceptance for Phase 2. Owner role: phase-acceptance.
 
   Evidence: result files
