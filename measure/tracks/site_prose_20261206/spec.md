@@ -631,7 +631,7 @@ every round.
 - Reason: F12 found the plan restored only the failure-mode block. FR-2 and A2
   require the board note markup too.
 - Change: Phase 3b holds 3b.1 to 3b.3 only. A new Phase 3c holds the review and
-  acceptance tasks 3c.1 to 3c.8. The Green gate counts Phase 3b. Round 4 gives
+  acceptance tasks 3c.1 to 3c.11. The Green gate counts Phase 3b. Round 4 gives
   the four role gates of Phase 3c the closed Phase 3b heading.
 - Reason: F22 found the Green gate counted the seven later review tasks as
   incomplete work after 3b.3 closed.
@@ -693,3 +693,27 @@ every round.
   eight hand-edited model pages. No task waits on R9.
 - Reason: F21 and the orchestrator decision of 2026-12-12 keep the eight pages
   outside the deletion set of this track.
+
+### A6 — Final acceptance remediation, 2026-12-12
+
+- Change: the Skills delta line of `docs/results.html` prints the improved
+  count, the worse count, and the sign `+` before a positive mean or median
+  again. The line returns to the behavior of the base commit. No other page
+  behavior changes.
+- Reason: final acceptance F1 found that the trim removed two published plain
+  values and the positive-sign branch. FR-3 and FR-4 allow no behavior removal.
+- Change: the adversarial test task is plan task 3d.3, in Phase 3d. The commit
+  `21ee7f0` falls inside the Phase 3d range. The result pair comes from
+  `ee5172d`, not from the tests commit. Phase 3c ends at task 3c.11.
+- Reason: F2 found the plan named the wrong commit for the result pair. F4
+  found a delivery task in Phase 3c with no Phase 3c acceptance result.
+- Change: Phase 3e holds task 3e.1, the Phase 3c acceptance, task 3e.2, the
+  final acceptance, and task 3e.3, the closeout. The final acceptance needs six
+  passing phase results: Phase 1, Phase 2, Phase 3, Phase 3b, Phase 3c and
+  Phase 3d. No Phase 3e result exists: the final acceptance and the closeout
+  gate Phase 3e, as the `go_catalog` Phase 6 was gated.
+- Reason: F4 found that Phase 3c held open tasks at every earlier acceptance
+  point, and that the plan gave the review phase no result of its own.
+- Change: the registry row of `measure/tracks.md` names the current state: the
+  Phase 3c remediation after the final acceptance of 2026-12-12.
+- Reason: F3 found the row still named the Phase 3b fix round.

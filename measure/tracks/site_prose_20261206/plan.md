@@ -736,6 +736,28 @@ Notes from the record role:
   - F10, F11: `docs/methodology.html` and `docs/results.html` notes rewritten with labels (domain trust notes name domains A-H; verdict rule line states that safe needs enough coverage; the hero lede names Score & economics and Domain heatmap). Old and new text are in the Green log.
   - F12: `harness/export-site-data.py` keeps the five keys with empty-string values; `docs/assets/data/benchmark.json` and `docs/assets/data/tracks.json` regenerated (only the five keys and `generated_at` changed); `docs/assets/data/bugfix.json` restored.
   - Not done: "low coverage is unproven" is not in the page text (1 word of budget headroom). The jr-green role gate is the orchestrator's.
+- [x] 3d.3 `21ee7f0` Adversarial. Write cases that try to make the site look
+  trimmed while it still carries prose. The cases cover prose in a data value,
+  prose in a table cell, prose in a chart label and prose split over two
+  elements. They cover a bullet note that names no element on its page. The
+  role writes
+  `measure/runs/site_prose_20261206/adversarial-<short head>.json`. Owner role:
+  adversarial-testing.
+  The commit `21ee7f0` falls inside the Phase 3d range, and the Phase 3d
+  acceptance of task 3c.6d runs the adversarial test file. The final
+  acceptance of 2026-12-12 moved this task here from Phase 3c, because a
+  delivery task in Phase 3c needs a Phase 3c acceptance result (finding F4).
+  Evidence: the tests commit `21ee7f0` holds
+  `harness/site-tests/prose-budget-adversarial.test.ts`. The audit ran at
+  `f99d56d`. Route `openai/gpt-6.2-sol#high` (run_id 10297), status pass, 19
+  cases, exit 0. Artifacts
+  `measure/runs/site_prose_20261206/adversarial-f99d56d.json` and
+  `adversarial-f99d56d.log`. The record commit `ee5172d` adds that JSON and log
+  pair; the tests commit holds only the test file. The role gate
+  prints PASS and exits 0; the orchestrator ran it with the Phase 3d heading,
+  the baseline `f9aeefb` and `PROJECT_TESTS` set. Zero nonblocking findings.
+  Deviation: the adversarial role shares the `openai` family with Review A.
+  The overlap is recorded as a same-family overlap.
 
 ## Phase 3c: Review and acceptance after the fix round
 
@@ -746,21 +768,28 @@ Phase 3c audit round, the Review A, Review B and Review C role gates run with
 rejects any incomplete task in the selected phase, including the audit's own
 task. After 3d.2 closes, the review and acceptance gates use the heading
 `Phase 3d: Close the Review A round 2 findings` (the closed phase), as Phase 3b
-was. The final acceptance remains 3c.7. The phase-acceptance tasks run with the
-heading of their own closed
+was. The phase-acceptance tasks run with the heading of their own closed
 phase: 3c.6 with Phase 3b, 3c.6a with Phase 1, 3c.6b with Phase 2, 3c.6c with
-Phase 3 and 3c.6d with Phase 3d. The adversarial, UX browser, final acceptance
-and closeout gates
-follow their own task text. The Phase 3c tasks record the audits as evidence.
+Phase 3 and 3c.6d with Phase 3d. Task 3e.1 runs the Phase 3c acceptance with
+`--phase "Phase 3c: Review and acceptance after the fix round"`, after every
+Phase 3c task is `[x]`. The adversarial, UX browser, final acceptance and
+closeout gates follow their own task text. The Phase 3c tasks record the audits
+as evidence.
 
-The final acceptance needs one passing Phase Acceptance result for each delivery
-phase: Phase 1, Phase 2, Phase 3, Phase 3b and Phase 3d. Phase 3c needs no
-separate result, because the final acceptance and the closeout gate it, as the
-`go_catalog` track did for its Phase 6. The orchestrator marks 3c.7 `[x]` before
-the final-acceptance gate runs. Task 3c.9 stays open, so the gate refuses with
-exactly `track still has 1 non-deferred incomplete tasks`. That refusal is the
-expected closeout state, and the `go_catalog` tasks 6.3 and 6.2 set the
-precedent.
+Final acceptance, task 3e.2, needs one passing Phase Acceptance result for
+every delivery phase and for Phase 3c: Phase 1, Phase 2, Phase 3, Phase 3b,
+Phase 3c and Phase 3d. Phase 3e needs no separate result: 3e.2 is the final
+acceptance and 3e.3 is the closeout, so the final acceptance and the closeout
+gate Phase 3e. This is the `go_catalog` Phase 6 rule. The orchestrator marks
+3e.2 `[x]` before the final-acceptance gate runs. Task 3e.3 stays open, so the
+gate refuses with exactly `track still has 1 non-deferred incomplete tasks`.
+That refusal is the expected closeout state.
+
+The final acceptance of 2026-12-12 failed at `a00fdc9` with F1 to F4. This
+round closes them. F1: tasks 3c.10 and 3c.11 restore the Results delta values.
+F2: the adversarial task moves to Phase 3d as 3d.3, and its evidence names
+`ee5172d` as the commit of the result pair. F3: this commit updates the
+registry row. F4: task 3e.1 runs a passing Phase 3c acceptance.
 
 **Orchestrator ruling 2026-12-12 (coverage of record commits)**: record-only
 commits whose paths all lie under measure/ (plan.md, tech-debt.md, metadata,
@@ -784,8 +813,8 @@ acceptance at 0f9c23d applied the same rule.
   close: F2, F3, F10, F11 and F12. Nonblocking: F14, F15 and F16. F14: the
   block-presence assertion passes when both parts are absent. F15: the
   arms-key source check reads the key spelling only. F16: the plan names Phase
-  3d for the gates and 3c.7 listed no Phase 3d acceptance result; task 3c.6d
-  resolves it. The live count is 574 against the budget of 575. Deviation:
+  3d for the gates and the final-acceptance task listed no Phase 3d
+  acceptance result; task 3c.6d resolves it. The live count is 574 against the budget of 575. Deviation:
   Review A shares the `openai` family with the adversarial role and the UX
   role; no other route fitted the pick.
 - [x] 3c.2 `ee5172d` Review B. Check the removal set against spec FR-10 to FR-17. Check
@@ -821,23 +850,6 @@ acceptance at 0f9c23d applied the same rule.
   orchestrator ran it with the Phase 3d heading and the baseline `f9aeefb`.
   The audit reads 31 published pages, and every page holds one nav, one hero
   and one active link.
-- [x] 3c.4 `21ee7f0` Adversarial. Write cases that try to make the site look
-  trimmed while it still carries prose. The cases cover prose in a data value,
-  prose in a table cell, prose in a chart label and prose split over two
-  elements. They cover a bullet note that names no element on its page. The
-  role writes
-  `measure/runs/site_prose_20261206/adversarial-<short head>.json`. Owner role:
-  adversarial-testing.
-  Evidence: the tests commit `21ee7f0` holds
-  `harness/site-tests/prose-budget-adversarial.test.ts`. The audit ran at
-  `f99d56d`. Route `openai/gpt-6.2-sol#high` (run_id 10297), status pass, 19
-  cases, exit 0. Artifacts
-  `measure/runs/site_prose_20261206/adversarial-f99d56d.json` and
-  `adversarial-f99d56d.log`; the tests commit already holds them. The role gate
-  prints PASS and exits 0; the orchestrator ran it with the Phase 3d heading,
-  the baseline `f9aeefb` and `PROJECT_TESTS` set. Zero nonblocking findings.
-  Deviation: the adversarial role shares the `openai` family with Review A.
-  The overlap is recorded as a same-family overlap.
 - [x] 3c.5 `ee5172d` UX browser review. Open the published pages at desktop and mobile
   widths. Check that each page shows one nav, one hero and one active nav
   link, and that the shorter prose leaves no empty box. The role writes
@@ -945,8 +957,8 @@ acceptance at 0f9c23d applied the same rule.
   the five prerequisite results bind to its parent `ebec7d4`, and the later
   cross-track commits change the published index date cells only (run 10305).
   N2 routes the Phase 3b test and record gaps to tech-debt (the Phase 3b late
-  findings above); N1, the stale registry row, stays with the closeout task
-  3c.9.
+  findings above); N1, the stale registry row, is fixed by this commit under
+  task 3c.6c and by the closeout task 3e.3.
 - [x] 3c.6d `8cbae04` Phase acceptance for Phase 3d. Check the closed Phase 3d against
   the spec and the plan. Run the same gate values one file at a time, plus the
   adversarial test file. The role writes
@@ -964,14 +976,9 @@ acceptance at 0f9c23d applied the same rule.
   result binds to `f6ef239`, a runs-only record commit; the orchestrator ruling
   of 2026-12-12 (coverage of record commits) covers it, the five prerequisite
   results bind to its parent `ebec7d4`, and the later cross-track commits
-  change the published index date cells only (run 10305).
-- [ ] 3c.7 Final acceptance. Check the whole track at the final HEAD. It reads
-  the five passing phase-acceptance results of 3c.6, 3c.6a, 3c.6b, 3c.6c and
-  3c.6d.
-  Run the same gate values one file at a time. The orchestrator marks this task
-  `[x]` before the final-acceptance gate runs, and task 3c.9 stays open. The
-  role writes `measure/runs/site_prose_20261206/final-acceptance-<short head>.json`.
-  Owner role: final-acceptance.
+  change the published index date cells only (run 10305). The Phase 3d range
+  also holds the adversarial test commit `21ee7f0`, now task 3d.3, and the
+  acceptance ran that test file.
 - [x] 3c.8 `8cbae04` F9 deletion gate: The trim deleted the kicker (R7) and the footer
   caveat (R8) of `docs/index.html`. Both sit outside the deletion set R1 to R6.
   The owner decides whether each line returns. A line that returns comes back as
@@ -983,6 +990,40 @@ acceptance at 0f9c23d applied the same rule.
   counted words on 26 pages and breaks the 575 budget (574 now); owner
   decision: restore with a budget change, or drop; no task waits on it.
   Evidence: PM 2026-12-12 07:55: R7, R8, R10 stay removed; R9 kept
-- [ ] 3c.9 Close and archive the track. Move the track to
+- [ ] 3c.10 Red: Keep the Results Skills delta values and their signs. Add one
+  case to `harness/site-tests/domain-trust-adversarial.test.ts`. The case
+  renders `docs/results.html` with the real script and a crafted
+  `benchmark.skills_delta`. It fails while the page hides the improved and the
+  worse count and the sign of a positive mean or median. Owner role: mid-red.
+  Final acceptance F1 of 2026-12-12.
+- [ ] 3c.11 Green: Restore the Skills delta values and their signs in the
+  `docs/results.html` delta line. The line returns to the base expression's
+  behavior: the sign branch of the mean and the median, and the improved and
+  worse counts. No other page behavior changes. Owner role: jr-green.
+
+## Phase 3e: Final acceptance and closeout
+
+Phase 3e holds no delivery. Task 3e.1 accepts the closed Phase 3c, task 3e.2
+runs the final acceptance, and task 3e.3 closes and archives the track. The
+plan needs no Phase 3e acceptance result: the final acceptance and the closeout
+gate this phase, as the `go_catalog` Phase 6 was gated.
+
+- [ ] 3e.1 Phase acceptance for Phase 3c. Check the closed Phase 3c against
+  the spec and the plan. Run the gate values of the test strategy one file at
+  a time: the three owned test files, `PROJECT_LINT` and `PROJECT_CHECKS`. Run
+  the adversarial test file as well. The role writes
+  `measure/runs/site_prose_20261206/phase-acceptance-p3c-<short head>.json`.
+  The role gate runs with
+  `--phase "Phase 3c: Review and acceptance after the fix round"`. Owner role:
+  phase-acceptance. The final acceptance reads this result as the latest
+  phase result that binds to the final HEAD.
+- [ ] 3e.2 Final acceptance. Check the whole track at the final HEAD. It reads
+  the six passing phase-acceptance results of 3c.6, 3c.6a, 3c.6b, 3c.6c,
+  3c.6d and 3e.1.
+  Run the same gate values one file at a time. The orchestrator marks this task
+  `[x]` before the final-acceptance gate runs, and task 3e.3 stays open. The
+  role writes `measure/runs/site_prose_20261206/final-acceptance-<short head>.json`.
+  Owner role: final-acceptance.
+- [ ] 3e.3 Close and archive the track. Move the track to
   `measure/archive/site_prose_20261206/`, update `measure/tracks.md` and the
   metadata, and write the closeout manifest and record. Owner role: closeout.
