@@ -1340,8 +1340,8 @@ Nonblocking findings:
   paths in the active-link path rule of `docs/assets/js/site.js`, and keep the
   active style and the ARIA state consistent.
 
-follow-up card: stale pipeline tests (preview-gate.test.ts, update.test.ts)
-and the two base UX defects
+follow-up card: stale pipeline tests (preview-gate.test.ts, update.test.ts,
+update-leak.test.ts) and the two base UX defects
 
 R7 to R10 decided by the PM 2026-12-12 07:55; the owner question is closed.
 
@@ -1382,3 +1382,8 @@ R7 to R10 decided by the PM 2026-12-12 07:55; the owner question is closed.
 - phase-acceptance T1 (at `f2d0e18`, late finding): R1 and R4 of `harness/model-guide-tests/update-pages.test.ts` use `toContain`. A duplicate `update: committed` line passes. `COMMIT_REL` holds each path once, so the output holds one line.
 - phase-acceptance T2 (at `f2d0e18`, late finding): test-strategy section 3 lists a rerun of the R1 fixture as proof of FR-3 and AC-4. Section 1 holds no such Red case. The proof sits in `harness/model-guide-tests/review-refresh-adversarial.test.ts`.
 - phase-acceptance T3 (at `f2d0e18`, late finding): R6 reads the exporter source text and does not run the exporter. RJ-D1, RJ-D2 and JR2 run the real exporter.
+- adversarial ADV-5 (round 4 at `19fdca1`, late finding): the debt register named only two of the three excluded test files. `harness/model-guide-tests/update-leak.test.ts` was missing. The register now names all three.
+- review-a F4 (round 4 at `19fdca1`, late finding): the plan claims that the debt register lists all three excluded test files. The register named only `preview-gate.test.ts` and `update.test.ts`. The register now names `update-leak.test.ts` too. The excluded cases check score leaks, not HTML output.
+- phase-acceptance T4 (at `19fdca1`, late finding): the comment of ADV-DT-24 at `harness/tests/meta/standing-routine.test.ts:1801` says "seven listed paths". The job list holds eight paths. The comment predates the track.
+- phase-acceptance NB4 (at `19fdca1`, late finding): the plan held no late finding line for F3, F4 and ADV-5. The plan now holds the lines.
+- phase-acceptance G2 (at `19fdca1`, late finding): the plan of task 3.2 named only the two acceptances at `f2d0e18`. It named neither `phase-acceptance-p1-19fdca1` nor `phase-acceptance-p2-19fdca1` of run 10700. The plan now names both.

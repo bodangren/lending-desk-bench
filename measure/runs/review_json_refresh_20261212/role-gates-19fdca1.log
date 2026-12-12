@@ -1,0 +1,39 @@
+Role gate runs of track review_json_refresh_20261212 at HEAD 19fdca16039d35a004a4a79d1977166a75cf7a72
+gate script: ~/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate
+heavy-run wrapper: /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh
+TMPDIR: /tmp/pg-green
+
+=== measure-adversarial-testing | phase: Phase 2: Green | baseline: 98d80c5 ===
+result file: measure/runs/review_json_refresh_20261212/adversarial-19fdca1.json
+log file: measure/runs/review_json_refresh_20261212/adversarial-19fdca1.log
+--- output ---
+PASS: adversarial-testing gate passed
+exit code: 0
+
+=== measure-review-a-correctness | phase: Phase 2: Green | baseline: 98d80c5 ===
+result file: measure/runs/review_json_refresh_20261212/review-a-19fdca1.json
+log file: measure/runs/review_json_refresh_20261212/review-a-19fdca1.log
+--- output ---
+PASS: review-a gate passed
+exit code: 0
+
+=== measure-phase-acceptance | phase: Phase 2: Green | baseline: 98d80c5 ===
+result file: measure/runs/review_json_refresh_20261212/phase-acceptance-p2-19fdca1.json
+log file: measure/runs/review_json_refresh_20261212/phase-acceptance-p2-19fdca1.log
+--- output ---
+PASS: phase-acceptance gate passed
+exit code: 0
+
+=== measure-phase-acceptance | phase: Phase 1: Red | baseline: 8eec15a ===
+result file: measure/runs/review_json_refresh_20261212/phase-acceptance-p1-19fdca1.json
+log file: measure/runs/review_json_refresh_20261212/phase-acceptance-p1-19fdca1.log
+--- output ---
+PASS: phase-acceptance gate passed
+exit code: 0
+
+=== measure-phase-acceptance | phase: Phase 3: Review and acceptance | baseline: f2d0e18 ===
+result file: measure/runs/review_json_refresh_20261212/phase-acceptance-p3-19fdca1.json
+log file: measure/runs/review_json_refresh_20261212/phase-acceptance-p3-19fdca1.log
+--- output ---
+PASS: phase-acceptance gate passed
+exit code: 0

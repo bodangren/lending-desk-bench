@@ -1,0 +1,64 @@
+Phase acceptance, Phase 1: Red. Run 10700. Route claude-agent/sonnet#xhigh.
+Track review_json_refresh_20261212.
+phase_base_sha: 8eec15a607a35e6f08835f9a0d020d98be3225d1
+role_base_sha: 19fdca16039d35a004a4a79d1977166a75cf7a72
+audited_head_sha: 19fdca16039d35a004a4a79d1977166a75cf7a72
+
+HEAD check
+git rev-parse HEAD returned 19fdca16039d35a004a4a79d1977166a75cf7a72 at the start, after the runs and before the result write.
+git status --short: M measure/tech-debt.md, M plan.md (task 3.3 marker [~] at line 247), and the untracked .opencode/, harness/harness/, harness/wt.txt (plan.md:14-17).
+git diff holds only the task 3.3 marker and the update-leak.test.ts entry of the debt register. No tracked product file differs from HEAD.
+
+Withdrawn CONTEST item
+G1 withdrawn: review-a-19fdca1.json (run 10698) and adversarial-19fdca1.json (run 10699) both name role_base_sha and audited_head_sha 19fdca16039d35a004a4a79d1977166a75cf7a72, status pass, no blocking finding. Their logs name the same HEAD. role-gates-19fdca1.log records PASS, exit code 0, for both gates. No carry-forward exception is used. The two earlier attempts stay on disk as history.
+
+Gate values (heavy-run, one file at a time, TMPDIR=/tmp/pg-green, BENCH_META=1, --maxWorkers=1, set -o pipefail)
+PROJECT_LINT (bash -n on update.sh, preview.sh, cron-daily.sh): exit 0
+PROJECT_CHECKS 1 model-guide-tests/update-pages.test.ts: exit 0, 13 passed (13)
+PROJECT_CHECKS 2 model-guide-tests/update-exec.test.ts: exit 0, 6 passed (6)
+PROJECT_CHECKS 3 model-guide-tests/update-approval.test.ts: exit 0, 6 passed (6)
+PROJECT_CHECKS 4 tests/meta/standing-routine.test.ts: exit 0, 114 passed (114), 291.77s
+PROJECT_CHECKS 5 tests/meta/evidence-file.test.ts: exit 0, 169 passed (169), Total: 173 checks (PASS=173, FAIL=0)
+PROJECT_TESTS model-guide-tests/update-pages.test.ts: exit 0, 13 passed (13). The wrapper timeout moved this run to the background. It finished with PIPE_EXIT=0.
+No exit code 75, 65, 77 or 201 occurred. The two logic gates belong to the final acceptance and did not run.
+
+Red bite (independent, scratch copies of HEAD under the session scratchpad)
+Task 1.1: update.sh restored to 8eec15a (cmp equal). update-pages.test.ts: exit 1, 3 failed | 10 passed (13).
+  R1 stale review.json bytes (403 vs 404 entries). R4 and R6 ENOENT for docs/assets/data/review.json. R2, R3, R5 pass as guards.
+Task 1.3: cron-daily.sh restored to 8eec15a (the diff to HEAD is line 1334 only). standing-routine.test.ts: exit 1, PASS=104 FAIL=10, 10 failed | 104 passed (114).
+  Failing: R-DT-5, R-DT-5b, RJ-D3, RJ-D4, R-DT-6, ADV-DT-11 x4, ADV-DT-26. RJ-D5 passes as a guard.
+  The count cases fail with "expected 7 to be 8". RJ-D3 fails on the seven-entry case list. RJ-D4 fails on the list assertion (line 1444).
+Both bites match red-cbfbffb.log and red2-standing-routine-e294218.log.
+
+Plan claims (A5)
+Plan lines 60-82 hold no blanket pass claim. Every number (13, 10 passed, 167, 111, 169, 10 failed | 104 passed) matches a log or my run.
+The SHAs of tasks 1.1, 1.2 and 1.3 (fb044dc, 2e499f8, 5a5609f) and the checkpoint 980351c resolve. The Red tests have an empty diff to HEAD.
+One log sentence is wrong: red-e294218.log gives exit 2 for RJ-D4. The real exit is 3. This is the carried F3.
+A3: no added line of the Phase 1 test files holds a digit-only or regex count check. Count assertions compare parsed .length with JOB_OUTPUT_PATHS.length and the sorted exact list.
+A4: the diff adds no marker or deliverable check. Phase 1 holds 3 [x] tasks, each with a SHA and an Evidence line.
+A6 and A7: not applicable. The registry change is the new track row. No filter changed.
+Caller check: five files hold job-output logic. The evidence-file constant stays at seven by design. No caller lacks an update.
+
+Findings
+Blocking: none.
+Nonblocking: F3 (carried, tech-debt.md:1366), T1 to T3 (carried), T4 (new, stale "seven" comment at standing-routine.test.ts:1801, predates the track), N1 to N3 (carried), known debt of the three stale files.
+Late finding T4: tech-debt (the finding names a stale comment, and states no wrong output for a consumer)
+F3 stays nonblocking: the ingest stub at line 1312 has a quote error ("INGEST FAIL ... line 6: `done'" in my bite B output). RJ-D4 still bites on its list assertion. AC-6 stays proved by RJ-D3, R-DT-5, R-DT-6, ADV-DT-11, ADV-DT-26, RJ-D1, RJ-D2 and the real-exporter cases JR1 and JR2.
+The debt register now names update-leak.test.ts in the working copy (late findings ADV-5 and F4). That edit is the work of task 3.3. It is not a finding for Phase 1.
+
+Facts changed: none.
+
+MEASURE_AGENT_RESULT
+run_id: 10700
+role: phase-acceptance
+status: pass
+track: review_json_refresh_20261212
+phase: Phase 1: Red
+commits: none
+tests_run: HEAD 19fdca1 confirmed. PROJECT_LINT exit 0. PROJECT_CHECKS update-pages 13/13, update-exec 6/6, update-approval 6/6, standing-routine 114/114, evidence-file 169/169, all exit 0. PROJECT_TESTS update-pages 13/13 exit 0. Red bite at base: update-pages 3 failed | 10 passed (R1, R4, R6), standing-routine 10 failed | 104 passed. All through heavy-run.sh.
+files: measure/runs/review_json_refresh_20261212/phase-acceptance-p1-19fdca1.json and measure/runs/review_json_refresh_20261212/phase-acceptance-p1-19fdca1.log
+plan_updates: none
+known_failures: F3 (RJ-D4 stub quoting, tech-debt.md:1366), T1 to T3 and T4 nits, N1 to N3, and the three stale files preview-gate, update, update-leak (test-strategy section 7). All nonblocking. G1 is withdrawn: both prerequisite results name 19fdca1.
+handoff: Orchestrator: run the phase-acceptance role gate for "Phase 1: Red" at 19fdca1. Record the late finding T4 with the next plan update. Late finding T4: tech-debt (the finding names a stale comment, and states no wrong output for a consumer). The Phase 2 acceptance runs separately. Keep HEAD unchanged. Facts changed: none.
+END_MEASURE_AGENT_RESULT
+RESULT: PASS

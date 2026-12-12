@@ -1,0 +1,103 @@
+Phase acceptance, Phase 2: Green. Run 10700. Route: claude-agent/sonnet#xhigh.
+Track: review_json_refresh_20261212.
+phase_base_sha: 98d80c592372e109cf396599aad0dcd41ed2c9e9
+role_base_sha: 19fdca16039d35a004a4a79d1977166a75cf7a72
+audited_head_sha: 19fdca16039d35a004a4a79d1977166a75cf7a72
+
+## Identity and tree
+
+git rev-parse HEAD returned 19fdca16039d35a004a4a79d1977166a75cf7a72 at the start, after the gate runs, and at the end.
+git status --short: M measure/tech-debt.md, M plan.md (the task 3.3 marker [~] only), and the three untracked PM paths of plan.md:14-16.
+git diff --stat: 2 files, 5 insertions, 3 deletions. No tracked product file differs from HEAD.
+git diff --exit-code f2d0e18 HEAD -- harness docs returned 0. The harness and docs trees equal f2d0e18 and 7847670.
+
+## Prerequisites
+
+review-a-19fdca1.json: run 10698, status pass, zero blocking findings, audited_head_sha 19fdca1, phase_base_sha 98d80c5.
+adversarial-19fdca1.json: run 10699, status pass, zero blocking findings, audited_head_sha 19fdca1, phase_base_sha 98d80c5.
+Both ran on openai/gpt-6.3-astra#high. Green ran on glm (run 10527) and minimax (run 10551), so the families differ.
+role-gates-19fdca1.log records PASS with exit code 0 for both role gates.
+Both results name the audited HEAD, so no carry-forward exception applies. I did not re-run either role.
+
+## Gate values (all through TMPDIR=/tmp/pg-green heavy-run.sh, set -o pipefail, one file at a time)
+
+PROJECT_LINT: exit 0.
+PROJECT_CHECKS 1 model-guide-tests/update-pages.test.ts: exit 0, 13 passed (13), 27.89 s.
+PROJECT_CHECKS 2 model-guide-tests/update-exec.test.ts: exit 0, 6 passed (6), 146 ms.
+PROJECT_CHECKS 3 model-guide-tests/update-approval.test.ts: exit 0, 6 passed (6), 4.33 s.
+PROJECT_CHECKS 4 tests/meta/standing-routine.test.ts: exit 0, 114 passed (114), 281.66 s.
+PROJECT_CHECKS 5 tests/meta/evidence-file.test.ts: exit 0, 169 passed (169), 67.70 s.
+PROJECT_TESTS model-guide-tests/update-pages.test.ts: exit 0, 13 passed (13), 29.29 s.
+No run returned exit code 75, 65, 77 or 201.
+Runs 4, 5 and the last run went through a tail pipe. The heavy-run status came from PIPESTATUS[0] and was 0.
+The two logic gates (npm run test:meta:logic) stay with the final acceptance. This role did not run them.
+I did not re-run review-refresh-adversarial.test.ts (13 cases) or review-daily-adversarial.test.ts (35 cases). adversarial-19fdca1.log records both at exit 0, and the harness tree has no diff since the runs.
+
+## Tasks
+
+2.1 (6a281410): one file, update.sh, 49 insertions and 2 deletions.
+  git diff --exit-code 8eec15a 6a281410 -- preview.sh cron-daily.sh export-evidence.py returned 0, as plan.md:97-98 claims.
+  The helper, the two flags and the cmp rule match the removed lines of 48e0e57. D1 adds PUBLISH_SCORE=1 for the first complete route (update.sh:129-131).
+  The copy reads $SCORES directly (update.sh:297-299). COMMIT_REL gains review.json once (update.sh:305-307).
+  $REVIEW_JSON_OUT stays in the symlink refusal list (update.sh:213). No HTML part returned. update.sh has no diff from 6a28141 to HEAD.
+2.2 (de8fe74): green-red-rerun-98d80c5.log records 3 failed | 10 passed (13). The three Green logs record 13, 6 and 6 passed. The plan numbers match.
+2.3 (e68801a, 37f2fd0, 7847670): the three commits exist. The 13-case and 35-case runs and the round-3 rebind match adversarial-e1fbd95 and adversarial-f2d0e18.
+2.4 (7ee6475): cron-daily.sh:1334 gains docs/assets/data/review.json. The diff against 8eec15a is one line in one file.
+  The three Red files have no diff since 980351c. The logs cited at plan.md:160-161 exist.
+  green-red-rerun-980351c.log:886-887 records 10 failed | 104 passed (114) on the seven-path list.
+  The after-change logs record 114, 169, 13, 6, 6, 13 and 13 passed.
+
+## Findings of the earlier attempt (f2d0e18) at this HEAD
+
+F3: still holds. standing-routine.test.ts:1312 is unchanged. Review A round 4 reproduced the bash syntax error. Tech debt at measure/tech-debt.md:1366.
+NB2: still holds for the earlier rounds. role-gates-f2d0e18.log and role-gates-19fdca1.log log the round-3 and round-4 gates. The gate exits of the e1fbd95 round have no log.
+NB3: green-lint-980351c.log is still 0 bytes. green-lint-f2d0e18.log holds exit code 0. plan.md:162-164 states both. PROJECT_LINT passed in this run. The plan claim is true now.
+N1 to N3: still hold. No harness file changed since f2d0e18. Tech debt at measure/tech-debt.md:1367-1369.
+T1 to T3: still hold. update-pages.test.ts is unchanged since 980351c. Tech debt at measure/tech-debt.md:1382-1384.
+
+## Plan lines new since f2d0e18
+
+Late finding lines (plan.md:84-86, 167-169): 6 of 6 match the regex ^- Late finding [A-Za-z0-9-]+: (tech-debt|one-fix-round) \(.+\)$.
+Each reason names a record or a test and states no consumer output. The six entries are in measure/tech-debt.md:1379-1384.
+Checkpoints: plan.md:60 (980351c) and plan.md:88 (f2d0e18) resolve to commits.
+Task 3.1 and 3.2 rebind notes cite artifacts that exist.
+Claim at plan.md:240-242: the debt register holds the three stale test files. At the committed HEAD the register names two files. The working tree adds update-leak.test.ts at measure/tech-debt.md:1344. The orchestrator commits that edit. The brief rules the edit not a finding.
+
+## Contract checks
+
+A3: no added assertion uses a bare-digit match. The counts compare parsed lengths (standing-routine.test.ts:1393-1399). Green did not break the Phase 1 change from seven to eight paths.
+A4: no changed test checks Measure markers. adversarial-19fdca1.log records track_incomplete returning 2 for all [~] and 0 for all [x].
+A5: no "PASS=N, FAIL=0" or "all checks pass" text exists in plan.md, spec.md or test-strategy.md. Each numeric claim of the phase matches a log or my rerun.
+A6 and A7: the phase diff changes neither measure/tracks.md nor a banned-term filter. Out of scope.
+Fake-gate and stale-red scan: no skip, todo, only, fails, xit or xdescribe in the seven test files. Both aggregate files pass at HEAD.
+Callers: cron-daily.sh:1335 is the only builder of --job-output. export-evidence.py:388-392 only parses it. No other caller needs an update.
+Retired pages: docs/review.html, docs/real-work.html and their templates do not exist.
+
+## Acceptance criteria
+
+AC-1: R1, R2. AC-2: R3, R4 (D1). AC-3: R5 and the empty diffs of preview.sh and docs/. AC-4: P4, F9b and the empty diffs of export-evidence.py and preview.sh.
+AC-5: the leak case of review-refresh-adversarial.test.ts. AC-6: RJ-D1, RJ-D3, R-DT-6, ADV-DT-11, J1 and JR1 to JR3. FR-4: R6 and cron-daily.sh:1334.
+
+## Findings
+
+Blocking: none.
+Nonblocking: F3, NB2, NB3, N1 to N3, T1 to T3 (all in tech debt), and NB4.
+NB4 [Nit]: plan.md holds no exact-form late finding line for F3, F4 and ADV-5. The orchestrator adds them at the next plan update.
+Late finding NB4: tech-debt (the finding names a plan record, and states no wrong output for a consumer)
+
+Facts changed: none.
+
+MEASURE_AGENT_RESULT
+run_id: 10700
+role: phase-acceptance
+status: pass
+track: review_json_refresh_20261212
+phase: Phase 2: Green
+commits: none; accepted HEAD 19fdca16039d35a004a4a79d1977166a75cf7a72, both prerequisite results name this HEAD, no carry-forward exception used
+tests_run: PROJECT_LINT exit 0; PROJECT_CHECKS through heavy-run.sh, one file at a time: update-pages 13/13, update-exec 6/6, update-approval 6/6, standing-routine 114/114, evidence-file 169/169, each exit 0; PROJECT_TESTS update-pages 13/13 exit 0; no exit code 75
+files: measure/runs/review_json_refresh_20261212/phase-acceptance-p2-19fdca1.json, measure/runs/review_json_refresh_20261212/phase-acceptance-p2-19fdca1.log
+plan_updates: none
+known_failures: none blocking; F3 (ingest stub quote at standing-routine.test.ts:1312), NB2 (gate exits of the e1fbd95 round have no log), NB3 (empty green-lint-980351c.log, replacement log exists), N1 to N3, T1 to T3 and NB4 stay nonblocking tech debt
+handoff: Orchestrator: record this pass for task 3.2 (Phase 2 half) at 19fdca1. Commit the working-tree edit of measure/tech-debt.md (update-leak.test.ts, ADV-5, F4). Add the late finding lines for F3, F4, ADV-5 and NB4 to plan.md. The commit moves HEAD, so Phase 3 and the final acceptance need results that name the new HEAD. The two logic gates run once in the final acceptance. Facts changed: none.
+END_MEASURE_AGENT_RESULT
+RESULT: PASS

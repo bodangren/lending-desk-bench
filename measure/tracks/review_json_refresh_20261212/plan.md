@@ -84,6 +84,7 @@ The expected result is exit 0 with `new_red` 0.
 - Late finding T1: tech-debt (the finding names a test assertion that uses `toContain`, and states no wrong output for a consumer)
 - Late finding T2: tech-debt (the finding names a missing Red case in the phase 1 table, and states no wrong output for a consumer)
 - Late finding T3: tech-debt (the finding names a test that reads the exporter source text, and states no wrong output for a consumer)
+- Late finding T4: tech-debt (the finding names a stale comment, and states no wrong output for a consumer)
 
 ## Phase 2: Green [checkpoint: f2d0e18]
 
@@ -136,6 +137,13 @@ The expected result is exit 0 with `new_red` 0.
   `measure/runs/review_json_refresh_20261212/adversarial-f2d0e18.{json,log}`.
   All 48 cases of the two adversarial files exit 0. Notes N1 to N3 still hold.
   The round adds the late finding ADV-4. It adds no test file and no commit.
+  Round 4 rebinds at `19fdca1` (run_id 10699, route
+  `openai/gpt-6.3-astra#high`), status pass, artifacts
+  `measure/runs/review_json_refresh_20261212/adversarial-19fdca1.{json,log}`.
+  All 48 cases exit 0. Notes N1 to N3 still hold. The round adds the late
+  finding ADV-5. It adds no test file and no commit. Its role gate returned
+  `PASS` with exit code 0. The gate output is in
+  `measure/runs/review_json_refresh_20261212/role-gates-19fdca1.log`.
 
 - [x] 2.4 Green: add `docs/assets/data/review.json` to the `--job-output` case — `7ee6475`
   list in `harness/cron-daily.sh` (line 1334; one path, no other change), then
@@ -165,8 +173,12 @@ The expected result is exit 0 with `new_red` 0.
   The two logic gates stay with the final acceptance.
 
 - Late finding ADV-4: tech-debt (the finding names a record, and states no wrong output for a consumer)
+- Late finding F3: tech-debt (the finding names a test stub, and states no wrong output for a consumer)
+- Late finding F4: tech-debt (the finding names a debt register, and states no wrong output for a consumer)
+- Late finding ADV-5: tech-debt (the finding names a debt register, and states no wrong output for a consumer)
 - Late finding NB2: tech-debt (the finding names plan claims without a gate log, and states no wrong output for a consumer)
 - Late finding NB3: tech-debt (the finding names an empty lint log, and states no wrong output for a consumer)
+- Late finding NB4: tech-debt (the finding names a plan record, and states no wrong output for a consumer)
 
 ## Phase 3: Review and acceptance
 
@@ -209,6 +221,13 @@ Phase 2, and the Phase 3 acceptance (task 3.3).
   `measure/runs/review_json_refresh_20261212/review-a-f2d0e18.{json,log}`.
   F1 stays closed. F3 still holds and stays nonblocking. The round adds no
   commit.
+  Round 4 rebinds at `19fdca1` (run_id 10698, route
+  `openai/gpt-6.3-astra#high`), status pass, artifacts
+  `measure/runs/review_json_refresh_20261212/review-a-19fdca1.{json,log}`.
+  F1 stays closed. F3 still holds. The round adds the late finding F4. It adds
+  no commit. Its role gate returned `PASS` with exit code 0. The gate output
+  is in
+  `measure/runs/review_json_refresh_20261212/role-gates-19fdca1.log`.
 
 - [x] 3.2 Phase acceptance. Run one acceptance for Phase 1 and one acceptance — `f2d0e18`
   for Phase 2. Owner role: phase-acceptance.
@@ -243,11 +262,52 @@ Phase 2, and the Phase 3 acceptance (task 3.3).
   Note: this plan commit moves HEAD past `f2d0e18`. A plan commit touches no
   test file, so the prerequisite results of task 3.3 must name the new HEAD.
   Task 3.3 needs fresh Review A, adversarial and acceptance results.
+  The round rebinds at `19fdca1` (run_id 10700, route
+  `claude-agent/sonnet#xhigh`), status pass, artifacts
+  `measure/runs/review_json_refresh_20261212/phase-acceptance-p1-19fdca1.{json,log}`
+  and
+  `measure/runs/review_json_refresh_20261212/phase-acceptance-p2-19fdca1.{json,log}`.
+  The phase bases stay `8eec15a` for Phase 1 and `98d80c5` for Phase 2. Both
+  role gates returned `PASS` with exit code 0. The gate outputs are in
+  `measure/runs/review_json_refresh_20261212/role-gates-19fdca1.log`.
 
-- [ ] 3.3 Phase acceptance for Phase 3. Check the closed Phase 3 (Review A and
+- [x] 3.3 Phase acceptance for Phase 3. Check the closed Phase 3 (Review A and — `19fdca1`
   the two phase acceptances) against the spec and the plan. Run the gate
   values of test-strategy.md section 7 once. The role gate runs with
   `--phase "Phase 3: Review and acceptance"`. Owner role: phase-acceptance.
+  Evidence: status pass at the audited HEAD
+  `19fdca16039d35a004a4a79d1977166a75cf7a72`, route `claude-agent/sonnet#xhigh`,
+  run_id 10706, zero blocking findings. Artifacts
+  `measure/runs/review_json_refresh_20261212/phase-acceptance-p3-19fdca1.{json,log}`.
+  The phase base is `f2d0e18`. The phase holds no delivery:
+  `git diff f2d0e18 19fdca1 -- harness docs` is empty.
+  All four prerequisite results name the audited HEAD: Review A round 4, the
+  adversarial round 4, and the two phase acceptances of task 3.2. Their role
+  gates returned `PASS` with exit code 0. The gate outputs are in
+  `measure/runs/review_json_refresh_20261212/role-gates-19fdca1.log`.
+  The role ran the gate values of test-strategy.md section 7 once through
+  `heavy-run.sh`, one file at a time. `PROJECT_LINT` exit 0. update-pages
+  13/13, update-exec 6/6, update-approval 6/6, standing-routine 114/114,
+  evidence-file 169/169, each exit 0. `PROJECT_TESTS` 13/13 exit 0. No exit
+  code 75 occurred. The role did not run the two logic gates; they stay with
+  the final acceptance.
+  The role checked the claims of tasks 3.1, 2.3 and 3.2 against the logs and
+  the commits. It found no masking, no stale intentional-red case, and no
+  plan or commit-SHA mismatch. The 11 late finding lines that existed at that
+  HEAD match the required form. The plan now holds 12 lines, with G2 of this
+  round added.
+  The finding G1 of the blocked attempt of 2026-12-12 is withdrawn.
+  Nonblocking findings: F3, F4, ADV-5, T1 to T4, N1 to N3, ADV-4, NB2 to
+  NB4, and G2. All of them are in `measure/tech-debt.md`.
+  Note: this commit moves HEAD past `19fdca1`. It changes the plan of the
+  track, the debt register of the repo and the run artifacts of the track.
+  The debt register is a path of the track, so the final acceptance needs a
+  rebind round at the new HEAD: Review A, the adversarial pass and the three
+  phase acceptances run again there, and the final acceptance reads those
+  results. The round 5 artifacts and the role gates are in
+  `measure/runs/review_json_refresh_20261212/`.
+
+- Late finding G2: tech-debt (the finding names a plan record, and states no wrong output for a consumer)
 
 ## Closeout: Final acceptance and archive
 

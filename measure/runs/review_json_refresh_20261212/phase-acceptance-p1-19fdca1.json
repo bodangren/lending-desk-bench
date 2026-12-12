@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "role": "phase-acceptance",
+  "track": "review_json_refresh_20261212",
+  "phase": "Phase 1: Red",
+  "phase_base_sha": "8eec15a607a35e6f08835f9a0d020d98be3225d1",
+  "role_base_sha": "19fdca16039d35a004a4a79d1977166a75cf7a72",
+  "audited_head_sha": "19fdca16039d35a004a4a79d1977166a75cf7a72",
+  "run_id": 10700,
+  "status": "pass",
+  "summary": "Phase 1 (Red) is accepted at 19fdca1. Tasks 1.1, 1.2 and 1.3 match the repo, the logs and the commits. The Red cases fail at the base for the right reason and pass now. All gate values exit 0. G1 is withdrawn: both prerequisite results name 19fdca1. No blocker remains.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "F3 [Major] test (carried, nonblocking): The ingest stub at harness/tests/meta/standing-routine.test.ts:1312 has an unbalanced quote, so the stub never rewrites review.json. The exit-code and dirty-tree assertions of RJ-D4 (lines 1445-1450) cannot fail. RJ-D4 still bites on its list assertion (line 1443-1444). red-e294218.log and test-strategy 8.1 name exit 2 for RJ-D4. The real Red exit was 3. AC-6 stays proved by RJ-D3, R-DT-5, R-DT-6, ADV-DT-11, ADV-DT-26, RJ-D1/RJ-D2 (real exporter) and JR1/JR2 (real exporter in the job copy). Recorded in measure/tech-debt.md:1366.",
+    "T1 [Nit] (carried) update-pages.test.ts:486-488 and :530-532: R1 and R4 use toContain on the split stdout. A duplicate update: committed line would pass. COMMIT_REL holds each path once, so the risk is low.",
+    "T2 [Nit] (carried) Test-strategy section 3 lists the rerun of the R1 fixture as proof of FR-3 and AC-4. Section 1 holds no such Red case. The proof is review-refresh-adversarial.test.ts:101-110.",
+    "T3 [Nit] (carried) R6 (update-pages.test.ts:550-565) reads the exporter source text and does not run the exporter. RJ-D1, RJ-D2 and JR2 run the real exporter.",
+    "T4 [Nit] (new) harness/tests/meta/standing-routine.test.ts:1801: the comment of ADV-DT-24 says 'the seven listed paths'. The job list holds eight paths now. The line predates the track (git blame cf862620, 2026-12-10), the phase diff does not touch it, and the case logic does not use the count. Late finding T4: tech-debt (the finding names a stale comment, and states no wrong output for a consumer)",
+    "N1-N3 (carried from adversarial-f2d0e18, recorded in measure/tech-debt.md:1367-1369): the unchanged exporter follows a symlink at the listed review.json path; E6c cannot isolate the copy source; the standing-routine exporter stub tests only the rename destination.",
+    "Known debt (test-strategy section 7): preview-gate.test.ts, update.test.ts (U2, U4) and update-leak.test.ts (L1, L2, F4a) expect the two deleted pages. They are excluded from the gate values and are out of scope. The working copy of measure/tech-debt.md names all three (late findings ADV-5 and F4); that edit is uncommitted and is the work of task 3.3."
+  ],
+  "evidence": [
+    "Run 10700. Route claude-agent/sonnet#xhigh. git rev-parse HEAD returned 19fdca16039d35a004a4a79d1977166a75cf7a72 at the start, after the gate runs and before this write. git status --short: M measure/tech-debt.md, M plan.md, and the untracked .opencode/, harness/harness/, harness/wt.txt (plan.md:14-17). git diff holds only the task 3.3 marker ([ ] to [~], plan.md:247) and the update-leak.test.ts entry in the debt register. No tracked product file differs from HEAD.",
+    "G1 withdrawn: review-a-19fdca1.json and adversarial-19fdca1.json each name role_base_sha and audited_head_sha 19fdca16039d35a004a4a79d1977166a75cf7a72 with status pass and no blocking finding (runs 10698 and 10699). Both logs name the same HEAD. role-gates-19fdca1.log records PASS exit 0 for both gates. The prerequisites target the audited HEAD, so no carry-forward exception is used. The earlier artifacts phase-acceptance-p1-f2d0e18.{json,log} and -r2 stay on disk as history.",
+    "Prerequisite roles: Review B, Review C and the UX browser review are not applicable (test-strategy.md section 5). Both results carry phase 'Phase 2: Green' and base 98d80c5. They audit the whole track diff from that base and cite Phase 1 items, so they serve as the prerequisites of this acceptance, as the brief states.",
+    "Task 1.1 (fb044dc, then 3c08e2e): the SHAs of plan.md:62, 67 and 69 resolve (fb044dc791fe..., 2e499f80c1f1..., 5a5609f5eb0a...). update-pages.test.ts holds R1 to R6. red-cbfbffb.log records 3 failed | 10 passed, R1/R4/R6 failing and R2/R3/R5 passing. The hermetic rerun log /tmp/pg-green/update-pages-hermetic.log exists (4471 bytes). update-pages.test.ts:297-313 asserts that no review-scores directory is copied into the fixture.",
+    "Red bite, task 1.1, independent: a scratch copy of HEAD with harness/model-guide/update.sh restored to 8eec15a (cmp equal) ran update-pages.test.ts through heavy-run: exit 1, 3 failed | 10 passed (13). R1 failed on stale review.json bytes (Buffer 403 vs 404 entries). R4 and R6 failed on ENOENT for docs/assets/data/review.json. R2, R3, R5, P1, P3, P4, P5, F7, F9a, F9b passed. This matches plan.md:63-64 and red-cbfbffb.log.",
+    "Task 1.2 (2e499f8): plan.md:67 cites the role-gate command and PASS exit 0. red-cbfbffb.log holds the same command, 'PASS: mid-red gate passed' and 'Exit code: 0' for the first and the refreshed gate, and its result block names baseline cbfbffb.",
+    "Task 1.3 (5a5609f): plan.md:74-82 claims base 167 and 111 passed, then 169 passed and 10 failed | 104 passed. The logs match: base-evidence-file-e294218.log 167 passed; base-standing-routine-e294218.log 111 passed; red2-evidence-file-e294218.log 169 passed; red2-standing-routine-e294218.log '10 failed | 104 passed (114)'. red-e294218.log records the mid-red gate PASS, exit 0, and names the baseline e294218.",
+    "Red bite, task 1.3, independent: a scratch copy of HEAD with harness/cron-daily.sh restored to 8eec15a (the diff to HEAD is the one path at line 1334) ran standing-routine.test.ts through heavy-run: exit 1, 'Total: 114 checks (PASS=104, FAIL=10)', 10 failed | 104 passed. The failures are R-DT-5, R-DT-5b, RJ-D3, RJ-D4, R-DT-6, ADV-DT-11 x4 and ADV-DT-26. R-DT-5, R-DT-5b, R-DT-6, ADV-DT-11 and ADV-DT-26 fail with 'expected 7 to be 8'. RJ-D3 fails because the case list holds seven entries and no review.json. RJ-D4 fails on the list assertion (line 1444). RJ-D5 passes as a guard.",
+    "Red tests unchanged since Red: git diff 2e499f8 HEAD for update-pages.test.ts and git diff 5a5609f HEAD for standing-routine.test.ts and evidence-file.test.ts are empty. No Green commit edited a Red test, so no later edit masks a failure. The Red commits fb044dc, 3c08e2e and 5a5609f change test files and run logs only (git show --stat). The product changes are in Green commits 6a28141 (update.sh) and 7ee6475 (one path at cron-daily.sh:1334): git diff 8eec15a HEAD -U0 -- harness/cron-daily.sh shows that one line.",
+    "Pass now, at HEAD, through heavy-run, one file at a time, TMPDIR=/tmp/pg-green, BENCH_META=1, --maxWorkers=1, set -o pipefail: PROJECT_LINT exit 0; update-pages 13/13 exit 0; update-exec 6/6 exit 0; update-approval 6/6 exit 0; standing-routine 114/114 exit 0; evidence-file 169/169 exit 0 (Total: 173 checks, PASS=173, FAIL=0); PROJECT_TESTS (update-pages again) 13/13 exit 0. The PROJECT_TESTS run moved to the background through the wrapper timeout and finished with PIPE_EXIT=0. No exit code 75, 65, 77 or 201 occurred. The two logic gates belong to the final acceptance and did not run.",
+    "No stale intentional-red case remains: all ten Red failures and the three update-pages failures pass at HEAD in the aggregate files. RJ-D1, RJ-D2 and RJ-D5 are guards that pass by design (test-strategy 8.3). The excluded stale files (preview-gate, update, update-leak) are not in the gate values by section 7.",
+    "A3: no added line of the three Phase 1 test files matches [0-9], \\d, rg -q, grep -q, toMatch or .match (git diff 8eec15a 980351c -U0 | grep, exit 1). The count assertions compare the .length of a parsed array with JOB_OUTPUT_PATHS.length and the exact sorted list (standing-routine.test.ts:1394-1399, 1407-1408, 1480-1481, and the ADV-DT-11 and ADV-DT-26 rows). RJ-D3 counts entries parsed from the case list with a quoted-string regex (line 1423-1427). The seven-to-eight change goes through the constant at line 1283.",
+    "A4: the Phase 1 diff adds no markers-consistent or deliverable-count check. Phase 1 holds 3 [x] tasks (awk count 3), each with a commit SHA and an Evidence line, so a zero-task vacuous pass cannot occur. The R2, R3 and R5 guards are not vacuous: R4 uses the same score helper and publishes, so R3 proves score discovery works.",
+    "A5: plan.md Phase 1 (lines 60-82) holds no blanket 'all checks pass' or 'PASS=N, FAIL=0' claim. Every numeric claim (13, 10 passed, 167, 111, 169, 10 failed | 104 passed) matches a log or my run. The gate PASS claims match the logs. One log sentence is wrong: red-e294218.log RJ-D4 text says the job exits 2. The real exit is 3. This is the carried F3.",
+    "A6 and A7 not applicable: the exact phase diff changed measure/tracks.md only by the new track row ('in progress'), which makes no 'resolved' claim, and it changed no banned-term filter.",
+    "Plan and commit-SHA match: plan.md:60 checkpoint 980351c ('close Red round 2 (task 1.3)') resolves. The SHAs of tasks 1.1, 1.2 and 1.3 resolve and name the commits that hold the cited work. Plan 1.1 does not name 3c08e2e (the hermetic fixture commit). Its evidence line describes the hermetic rerun, so this is not a mismatch.",
+    "Caller check: git grep for job-output and JOB_OUTPUT at HEAD finds five files: cron-daily.sh, export-evidence.py, evidence-file.test.ts, review-daily-adversarial.test.ts and standing-routine.test.ts. The evidence-file constant stays at seven by design (test-strategy 8.2). No caller lacks an update. git diff 8eec15a HEAD for export-evidence.py, preview.sh and docs/ is empty. The retired pages and their templates are absent from git ls-tree HEAD.",
+    "F3 re-check: my bite B output shows 'DAILY INGEST FAIL ... ingest.sh: line 6: `done'' in the job logs of R-DT-5, R-DT-5b and RJ-D4. The stub of line 1307-1316 is the same for all of them. RJ-D4 exit 3 and the missing review.json in the list are the real Red signal. JR1 and JR2 of review-daily-adversarial.test.ts use the real exporter and bite at the base (confirmed in the earlier acceptance at f2d0e18; I did not re-run that file, as the brief says).",
+    "Acceptance coverage by Phase 1: AC-1 R1/R2; AC-2 R3/R4; AC-3 R5; FR-4 R6 plus RJ-D1/RJ-D2 (real exporter) and RJ-D3; AC-6 RJ-D1 to RJ-D5 plus the changed R-DT/ADV-DT cases. AC-4 (rerun) and AC-5 (leak) have their Red-level proof in the adversarial file (T2). Phase 1 asked for the Red cases of test-strategy sections 1 and 8. All exist and bite.",
+    "Scratch copies lived under the session scratchpad only. I edited no implementation, test, plan or registry file and made no commit. I wrote only the two artifact files. Facts changed: none."
+  ],
+  "commands": [
+    "git rev-parse HEAD -> 19fdca16039d35a004a4a79d1977166a75cf7a72; git status --short; git diff; git diff --stat 8eec15a HEAD -- harness docs; git diff --name-status 8eec15a HEAD -- harness docs measure/tracks.md; git log --oneline 8eec15a..HEAD",
+    "git rev-parse --verify --quiet <sha>^{commit} for fb044dc, 3c08e2e, 2e499f8, 5a5609f, 980351c, e294218, cbfbffb, 98d80c5, 8eec15a, 6a28141, 7ee6475 -> all resolve; git show --stat fb044dc 3c08e2e 5a5609f",
+    "git diff 2e499f8 HEAD --stat -- update-pages.test.ts; git diff 5a5609f HEAD --stat -- standing-routine.test.ts evidence-file.test.ts -> empty; git diff 8eec15a HEAD --stat -- export-evidence.py preview.sh docs -> empty; git diff 8eec15a HEAD -U0 -- harness/cron-daily.sh -> one line; git ls-tree -r --name-only HEAD | grep retired pages -> none",
+    "cd harness && bash -n model-guide/update.sh && bash -n model-guide/preview.sh && bash -n cron-daily.sh (through heavy-run, TMPDIR=/tmp/pg-green) -> exit 0",
+    "TMPDIR=/tmp/pg-green heavy-run.sh -c 'cd harness && set -o pipefail && BENCH_META=1 npx vitest run <file> --maxWorkers=1' once per file: model-guide-tests/update-pages.test.ts -> exit 0, 13 passed; update-exec -> exit 0, 6 passed; update-approval -> exit 0, 6 passed; tests/meta/standing-routine.test.ts -> exit 0, 114 passed; tests/meta/evidence-file.test.ts -> exit 0, 169 passed (173 checks, FAIL=0)",
+    "PROJECT_TESTS: same form, model-guide-tests/update-pages.test.ts -> exit 0, 13 passed",
+    "Red bite A: git archive HEAD into scratchpad/biteA, git archive 8eec15a harness/model-guide/update.sh over it (cmp equal), node_modules symlinked; heavy-run vitest update-pages.test.ts -> exit 1, 3 failed (R1, R4, R6) | 10 passed (13)",
+    "Red bite B: git archive HEAD into scratchpad/biteB, git archive 8eec15a harness/cron-daily.sh over it (cmp equal; diff to HEAD is line 1334 only); heavy-run vitest tests/meta/standing-routine.test.ts -> exit 1, PASS=104 FAIL=10, 10 failed | 104 passed (114)",
+    "git diff 8eec15a 980351c -U0 -- <three Phase 1 test files> | grep for [0-9], \\d, rg -q, grep -q, toMatch, .match -> exit 1 (no hits); grep for seven in standing-routine.test.ts -> line 1801 only; git blame -L 1801,1801 -> cf862620 (2026-12-10)",
+    "awk of plan.md Phase 1 section: marker lines, [x] count 3, late-finding lines T1 to T3; git diff 8eec15a HEAD -- measure/tracks.md (new track row only); git grep -lE 'job-output|JOB_OUTPUT' HEAD -- harness",
+    "grep of base-*-e294218.log and red2-*-e294218.log for Tests and Test Files lines; ls /tmp/pg-green/update-pages-hermetic.log",
+    "Read: spec.md, plan.md, test-strategy.md, review-a-19fdca1.{json,log}, adversarial-19fdca1.{json,log}, role-gates-19fdca1.log, phase-acceptance-p1-f2d0e18{,-r2}.json, phase-acceptance-p1-f2d0e18-r2.log, red-cbfbffb.log, red-e294218.log, measure/tech-debt.md:1360-1388"
+  ],
+  "changed_files": [
+    "measure/runs/review_json_refresh_20261212/phase-acceptance-p1-19fdca1.json",
+    "measure/runs/review_json_refresh_20261212/phase-acceptance-p1-19fdca1.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "claude-agent/sonnet#xhigh",
+  "ratings": [
+    {"axis": "correctness", "score": 4, "evidence": "My bite A and bite B runs show 3 failed | 10 passed and 10 failed | 104 passed at the base and 13/13, 114/114, 169/169 at HEAD; the RJ-D4 exit assertions cannot fail (standing-routine.test.ts:1312)."},
+    {"axis": "test_meaning", "score": 4, "evidence": "Both Red bites fail for the stated reason ('expected 7 to be 8', ENOENT on review.json); R6 is a source-text check (T3) and RJ-D4 exit checks are vacuous (F3)."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "git show --stat of fb044dc, 3c08e2e and 5a5609f lists only test files and Measure run logs, and the Red tests have an empty diff to HEAD."},
+    {"axis": "evidence_quality", "score": 4, "evidence": "Every plan figure matches a log (red2-standing-routine-e294218.log '10 failed | 104 passed (114)'), except the RJ-D4 exit 2 text in red-e294218.log (carried F3)."}
+  ],
+  "reviewer_ratings": [
+    {"reviewer_role": "review-a", "reviewer_route": "openai/gpt-6.3-astra#high", "agreed": true, "score": 5, "evidence": "Its F3 reproduced in my bite B output (INGEST FAIL ... line 6: `done') and its 114/114, 169/169 and 13/13 results matched my heavy-run results at 19fdca1."},
+    {"reviewer_role": "adversarial", "reviewer_route": "openai/gpt-6.3-astra#high", "agreed": true, "score": 4, "evidence": "Its 13/13 update-pages result and the one-line cron-daily.sh diff matched my run and my git diff; its ADV-5 claim matched the update-leak.test.ts entry in the debt register diff; I did not re-run its 48 adversarial cases, as the brief says."}
+  ]
+}

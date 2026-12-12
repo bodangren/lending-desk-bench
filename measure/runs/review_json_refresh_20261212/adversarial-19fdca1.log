@@ -1,0 +1,135 @@
+Run 10699. Adversarial rebind, round 4. Route: openai/gpt-6.3-astra#high
+Track: review_json_refresh_20261212
+Phase: Phase 2: Green
+phase_base_sha: 98d80c592372e109cf396599aad0dcd41ed2c9e9
+role_base_sha: 19fdca16039d35a004a4a79d1977166a75cf7a72
+audited_head_sha: 19fdca16039d35a004a4a79d1977166a75cf7a72
+
+git rev-parse HEAD returned the audited SHA before and after the tests.
+git status --short:
+ M measure/tracks/review_json_refresh_20261212/plan.md
+?? .opencode/
+?? harness/harness/
+?? harness/wt.txt
+The only tracked edit marks task 3.3 [~] at plan.md:247. Lines 14–17 identify the three untracked paths as PM work.
+git diff --exit-code HEAD -- harness/ docs/ returned 0.
+
+Command: TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && BENCH_META=1 npx vitest run model-guide-tests/review-refresh-adversarial.test.ts --maxWorkers=1"
+
+ RUN  v5.1.2 /home/daniebo/Desktop/lending-desk-bench/harness
+
+ ✓ model-guide-tests/review-refresh-adversarial.test.ts (13 tests) 36320ms
+   ✓ publishes once, then reports no change for the equal score 3971ms
+   ✓ selects the newest modification time among files with the same prefix 2283ms
+   ✓ replaces differing published bytes even when the only score predates the publication 2271ms
+   ✓ refuses malformed score bytes with baseline=true 975ms
+   ✓ refuses malformed score bytes with baseline=false 6416ms
+   ✓ refuses empty score bytes with baseline=true 1027ms
+   ✓ refuses empty score bytes with baseline=false 1039ms
+   ✓ ignores a directory named like a score and does not publish an incomplete first score 5664ms
+   ✓ refuses a private field in the score before writing docs 7167ms
+   ✓ refuses a private path in the score before writing docs 2131ms
+   ✓ keeps docs unchanged without --docs and writes only preview data 1068ms
+   ✓ writes the checked score without a commit in --no-commit mode 2240ms
+
+ Test Files  1 passed (1)
+      Tests  13 passed (13)
+   Start at  00:16:16
+   Duration  36.44s (tests 100%)
+
+JSON report written to /home/daniebo/Desktop/lending-desk-bench/harness/results.json
+Exit: 0
+
+Command: TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && BENCH_META=1 npx vitest run tests/meta/review-daily-adversarial.test.ts --maxWorkers=1"
+
+ RUN  v5.1.2 /home/daniebo/Desktop/lending-desk-bench/harness
+
+ ✓ tests/meta/review-daily-adversarial.test.ts (35 tests) 33446ms
+   ✓ E: the real exporter and the review.json job-output rule (25)
+     ✓ E10 first publication: an untracked review.json passes; a staged add needs the review.json flag 302ms
+   ✓ J: the --job-output case list of the job copy (7)
+     ✓ J1 one picked day passes the seven base paths unchanged and in order, plus review.json once 3231ms
+     ✓ J2 PUBLISH_ALLOW without review.json: the job passes seven paths and no review.json 3185ms
+     ✓ J3 a PUBLISH_ALLOW entry "docs/assets/data/Review.json" is not passed as a job output 3228ms
+     ✓ J3 a PUBLISH_ALLOW entry "docs/assets/data/review.json/" is not passed as a job output 3248ms
+     ✓ J3 a PUBLISH_ALLOW entry "./docs/assets/data/review.json" is not passed as a job output 3108ms
+     ✓ J3 a PUBLISH_ALLOW entry "docs/assets/data/review.jsonx" is not passed as a job output 3185ms
+   ✓ JR: the job copy with the real exporter (3)
+     ✓ JR1 a rewritten review.json beside a dirty unrelated tracked file fails the job with exit 2 and no publication 3367ms
+     ✓ JR2 a rewritten review.json alone exits 0 and the publish commit lists review.json and only allowed paths 4222ms
+     ✓ JR3 PUBLISH_ALLOW without review.json and a rewritten review.json fail the job with exit 2 3203ms
+
+ Test Files  1 passed (1)
+      Tests  35 passed (35)
+   Start at  00:17:03
+   Duration  33.58s (tests 100%)
+
+JSON report written to /home/daniebo/Desktop/lending-desk-bench/harness/results.json
+Exit: 0
+
+PROJECT_TESTS: TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && BENCH_META=1 npx vitest run model-guide-tests/update-pages.test.ts --maxWorkers=1"
+
+ RUN  v5.1.2 /home/daniebo/Desktop/lending-desk-bench/harness
+
+ ✓ model-guide-tests/update-pages.test.ts (13 tests) 30042ms
+   ✓ the weekly update page refresh (spec FR-3) (13)
+     ✓ P1: the approved run commits the two data files plus index.html and no removed page 2137ms
+     ✓ P3: the rebuild runs through preview.sh and guide.ts, so fixture data reaches the pages 2066ms
+     ✓ P4: a rerun with unchanged data exits 0 and makes no commit 3990ms
+     ✓ P5: staging uses explicit paths, so an unrelated dirty file stays uncommitted 2289ms
+     ✓ F9a: a commit prints one update: committed line per committed path 2152ms
+     ✓ F9b: a no-op prints update: no change and exits 0 4057ms
+     ✓ R1: a newer score replaces review.json and is listed in the commit 2143ms
+     ✓ R2: an equal score does not change review.json or add it to the commit 2247ms
+     ✓ R3: a score with no complete route is not published without a baseline 2221ms
+     ✓ R4: a complete score without a baseline is published in the commit 2261ms
+     ✓ R5: the refresh creates and commits no removed HTML page 2228ms
+     ✓ R6: the exporter reads the path written by the refresh 2119ms
+
+ Test Files  1 passed (1)
+      Tests  13 passed (13)
+   Start at  00:17:54
+   Duration  30.17s (tests 100%)
+
+JSON report written to /home/daniebo/Desktop/lending-desk-bench/harness/results.json
+Exit: 0
+
+Rebind checks
+git diff --exit-code aa6259d e1fbd95 -- harness/model-guide: exit 0.
+git diff --numstat aa6259d e1fbd95 -- harness/cron-daily.sh: 1 1 harness/cron-daily.sh.
+git diff --stat e1fbd95 f2d0e18 -- harness/: 1 file changed, 889 insertions(+), tests/meta/review-daily-adversarial.test.ts only.
+git diff --exit-code e1fbd95 f2d0e18 -- harness/ docs/ ':(exclude)harness/tests/meta/review-daily-adversarial.test.ts': exit 0.
+git diff --stat f2d0e18 19fdca1 -- harness/: empty.
+git diff --exit-code f2d0e18 19fdca1 -- harness/ docs/: exit 0. The plan and tech-debt edits prevent carry-forward.
+git diff --exit-code 7847670 19fdca1 -- harness/ docs/: exit 0.
+
+Records and prior notes
+Task 2.3: e68801a added the refresh file. Commits 37f2fd0 and 7847670 added and stabilized the daily file.
+adversarial-e1fbd95.log:1–15,69–78 confirms run 10618, both file runs after the fix and the Sonnet overlap with red-e294218.log:3.
+N1 still holds. The update refuses a symlink. The exporter follows it. E7b checks the marker but allows exit 0 or 2.
+N2 still holds. E6 touches and stages the source. Its separate M entry prevents an isolated check of the copy source.
+N3 still holds. The stub keeps only the destination. The exporter checks both paths. E5a and E5b cover the real rule.
+ADV-4 still holds for plan.md:128 only. The earlier file runs do not prove a gate exit. role-gates-f2d0e18.log:13–18 confirms round 3.
+Tasks 2.3 and 3.1: adversarial-f2d0e18.log and review-a-f2d0e18.log confirm runs 10689 and 10688, both passes and no commits.
+Task 3.2: phase-acceptance-p1-f2d0e18-r2.log:1–31 and phase-acceptance-p2-f2d0e18.log:3–37 confirm both passes, gate counts and bases for run 10690.
+role-gates-f2d0e18.log:6–32 confirms all four exit codes. The Phase 1 rerun withdrew G1. The earlier blocked files remain on disk.
+The checkpoints name 980351c for Red and f2d0e18 for Green. The Red tests match 980351c. Both accepted results name f2d0e18.
+The wrapped marker probe counted two incomplete tasks for [~], zero for [x], and one in the current plan.
+The six late finding lines matched the contract at plan.md:84–86,167–169. The reasons match measure/tech-debt.md:1379–1384.
+ADV-5 [Nit] adversarial-testing: plan.md:240–242 says the debt file lists all three stale suites. measure/tech-debt.md:1343 names only preview-gate.test.ts and update.test.ts. Section 7 and phase-acceptance-p1-f2d0e18-r2.json:19 also name update-leak.test.ts.
+- Late finding ADV-5: tech-debt (the missing entry concerns a test record, not a delivered product file, and shows no wrong output for a consumer)
+
+MEASURE_AGENT_RESULT
+run_id: 10699
+role: adversarial-testing
+status: pass
+track: review_json_refresh_20261212
+phase: Phase 2: Green
+commits: none
+tests_run: heavy-run.sh, one Vitest file at a time: review-refresh-adversarial 13/13, review-daily-adversarial 35/35, PROJECT_TESTS update-pages 13/13. Each exited 0.
+files: measure/runs/review_json_refresh_20261212/adversarial-19fdca1.json, measure/runs/review_json_refresh_20261212/adversarial-19fdca1.log
+plan_updates: none
+known_failures: No test failures. N1–N3 and ADV-4 remain nonblocking. ADV-5 concerns the missing update-leak.test.ts debt entry.
+handoff: Orchestrator: run the adversarial role gate at 19fdca1 for task 3.3. Record ADV-5 as tech debt. No Green change.
+END_MEASURE_AGENT_RESULT
+RESULT: PASS
