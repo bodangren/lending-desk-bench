@@ -1367,3 +1367,18 @@ R7 to R10 decided by the PM 2026-12-12 07:55; the owner question is closed.
 - adversarial N1 (rebind at `e1fbd95`, 2026-12-12): `export-evidence.py` follows a symlinked `docs/assets/data/review.json`. `check_clean_tree` sees a type change on a listed path and passes, and the read follows the link (E7b: exit 0, file written). A private marker in the outside target did not reach `evidence.json`. `update.sh` refuses a symlinked `review.json`, so the daily update never writes one. The spec has no rule for it.
 - adversarial N2 (rebind at `e1fbd95`, 2026-12-12): Git reports the modified source of a copy as its own M entry, so the C-entry source test of `check_clean_tree` cannot be isolated. E6a proves the C entry parses. E6b and E6c prove the destination test.
 - adversarial N3 (rebind at `e1fbd95`, 2026-12-12): the exporter stub of R-DT-5b, RJ-D4 and RJ-D5 (`standing-routine.test.ts:1320-1357`) tests only the rename destination. The real exporter tests both paths of an R or C entry (`export-evidence.py:474-481`). E5a, E5b, JR1 and JR3 cover the real rule.
+
+## 2026-12-13 - review_json_refresh round 3 notes
+
+- Owner: `orchestrator`.
+- Source (round 3 at `f2d0e18`):
+  `measure/runs/review_json_refresh_20261212/review-a-f2d0e18.json`,
+  `measure/runs/review_json_refresh_20261212/adversarial-f2d0e18.json`,
+  `measure/runs/review_json_refresh_20261212/phase-acceptance-p1-f2d0e18-r2.json`,
+  and `measure/runs/review_json_refresh_20261212/phase-acceptance-p2-f2d0e18.json`.
+- adversarial ADV-4 (round 3 at `f2d0e18`, late finding): the plan cited a role gate exit that no log held. The gate outputs of the round-3 runs are now in `measure/runs/review_json_refresh_20261212/role-gates-f2d0e18.log`. The gate exits of the earlier rounds stay unlogged.
+- phase-acceptance NB2 (at `f2d0e18`, late finding): the plan cited gate passes of the earlier rounds without a log file. The round-3 gates are logged. The earlier gate exits have no log.
+- phase-acceptance NB3 (at `f2d0e18`, late finding): `measure/runs/review_json_refresh_20261212/green-lint-980351c.log` holds no bytes. The lint at `f2d0e18` exits 0. Its log is `measure/runs/review_json_refresh_20261212/green-lint-f2d0e18.log`.
+- phase-acceptance T1 (at `f2d0e18`, late finding): R1 and R4 of `harness/model-guide-tests/update-pages.test.ts` use `toContain`. A duplicate `update: committed` line passes. `COMMIT_REL` holds each path once, so the output holds one line.
+- phase-acceptance T2 (at `f2d0e18`, late finding): test-strategy section 3 lists a rerun of the R1 fixture as proof of FR-3 and AC-4. Section 1 holds no such Red case. The proof sits in `harness/model-guide-tests/review-refresh-adversarial.test.ts`.
+- phase-acceptance T3 (at `f2d0e18`, late finding): R6 reads the exporter source text and does not run the exporter. RJ-D1, RJ-D2 and JR2 run the real exporter.

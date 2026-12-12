@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "role": "phase-acceptance",
+  "track": "review_json_refresh_20261212",
+  "phase": "Phase 2: Green",
+  "run_id": 10690,
+  "baseline_sha": "98d80c592372e109cf396599aad0dcd41ed2c9e9",
+  "phase_base_sha": "98d80c592372e109cf396599aad0dcd41ed2c9e9",
+  "role_base_sha": "f2d0e18f51da5f2da5a4e95aa3ada30ca2d53a88",
+  "audited_head_sha": "f2d0e18f51da5f2da5a4e95aa3ada30ca2d53a88",
+  "status": "pass",
+  "summary": "Phase 2 passes at f2d0e18. Tasks 2.1 to 2.4 match the repository, the logs and the commits. PROJECT_LINT, PROJECT_CHECKS and PROJECT_TESTS exited 0 in this run. AC-1 to AC-6 have proof. No blocking finding.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "F3 [Major] carried from review-a: the ingest stub at harness/tests/meta/standing-routine.test.ts:1312 has an unbalanced quote. RJ-D4, R-DT-5 and R-DT-5b never make review.json dirty. Their list assertions still bind the eight paths. AC-6 stays proven by RJ-D1, RJ-D3 and JR1 to JR3. Disposition: tech-debt, recorded in measure/tech-debt.md (section 2026-12-12 - review_json_refresh notes). The defect is in the Phase 1 tests and dates from 91b70eb.",
+    "NB2 [Nit] phase-acceptance: plan.md:124 and plan.md:176-179 report passes of the role gate run by the orchestrator. No log in measure/runs/review_json_refresh_20261212/ records the output of those gates. The tests behind the claims pass at HEAD in this run. Same point as ADV-4 of the adversarial result. Disposition: tech-debt.",
+    "NB3 [Nit] phase-acceptance: measure/runs/review_json_refresh_20261212/green-lint-980351c.log is 0 bytes. plan.md:145 and green-980351c.log:62 list it as the PROJECT_LINT evidence. The claim holds: PROJECT_LINT exited 0 in this run. Disposition: tech-debt.",
+    "N1 to N3 of the adversarial result stay nonblocking and are already in measure/tech-debt.md: the exporter follows a symlink at the listed path, E6c cannot isolate the copy source, and the standing-routine stub tests only the rename destination."
+  ],
+  "evidence": [
+    "git rev-parse HEAD returned f2d0e18f51da5f2da5a4e95aa3ada30ca2d53a88 at the start and after every test run. git status --short lists plan.md (the task 3.2 marker [~] at plan.md:188) and the three untracked PM paths of plan.md:14-16. No tracked product file differs from HEAD.",
+    "Prerequisites: review-a-f2d0e18.json (run 10688) and adversarial-f2d0e18.json (run 10689) both have status pass, no blocking finding, audited_head_sha f2d0e18 and phase_base_sha 98d80c5. No commit lies between their HEAD and the audited HEAD. Both ran on openai/gpt-6.3-astra#high. Green ran on glm (run 10527) and minimax (run 10551), so the families differ. The gate exits of both prerequisites come from the brief. I did not re-run the gates or the prerequisite tests.",
+    "Task 2.1 (6a28141, plan 6a281410 resolves to the same commit): the commit changes only harness/model-guide/update.sh (49 insertions, 2 deletions). git diff --numstat 8eec15a HEAD over harness/cron-daily.sh, harness/model-guide/ and docs/ lists only update.sh and cron-daily.sh. preview.sh, export-evidence.py and docs/ hold no diff against 8eec15a.",
+    "Task 2.1 against 48e0e57^: score_has_complete_route (update.sh:96), PUBLISH_REVIEW and PUBLISH_SCORE (update.sh:121-131) and the cmp rule match the old lines 96-128. D1 adds PUBLISH_SCORE=1 at the complete-route branch (update.sh:129-131). The copy of $SCORES is at update.sh:297-299. The COMMIT_REL entry is at update.sh:305-307. The symlink refusal list holds $REVIEW_JSON_OUT (update.sh:213). The header comment names D1. No HTML part returned.",
+    "Task 2.2 (de8fe74, equal to green_head of green-98d80c5.log:97): green-red-rerun-98d80c5.log records exit 1 with 3 failed | 10 passed (13). The three post-change logs record 13, 6 and 6 passed. All numbers in plan.md:105-111 match the logs. In this run PROJECT_LINT exited 0 and update-pages, update-exec, update-approval, standing-routine and evidence-file passed 13/13, 6/6, 6/6, 114/114 and 169/169, each exit 0 through heavy-run.sh with TMPDIR=/tmp/pg-green, BENCH_META=1 and --maxWorkers=1. PROJECT_TESTS passed 13/13, exit 0. No exit code 75, 65, 77 or 201 occurred.",
+    "Task 2.3 (e68801a, 37f2fd0, 7847670): adversarial-f2d0e18.log:39-40, 61-62 and 83-84 record 13/13, 35/35 and 13/13 passes, each Exit 0, at f2d0e18. git diff e1fbd95 f2d0e18 over harness/ and docs/ holds only review-daily-adversarial.test.ts (889 insertions). The harness and docs trees match 7847670.",
+    "Task 2.4 (7ee6475): the commit changes one line of harness/cron-daily.sh. Line 1334 gains docs/assets/data/review.json. git diff --numstat 8eec15a HEAD for cron-daily.sh is 1 1. The three Red test files hold an empty diff between 980351c and 7ee6475. green-red-rerun-980351c.log:886-887 records 10 failed | 104 passed on the seven-path list. standing-routine passed 114/114 and evidence-file passed 169/169 after the change, and again in this run.",
+    "Caller check: cron-daily.sh:104 and :115 (PUBLISH_ALLOW and INGEST_ALLOW) hold review.json. ingest.sh:41-46 calls update.sh --docs and adds --no-commit for the job. export-evidence.py:388-392 only parses --job-output. A grep of harness/ finds no other caller that builds a job-output list.",
+    "AC-1: R1, R2. AC-2: R3, R4. AC-3: R5 and the empty diffs for preview.sh and docs/. AC-4: P4, F9b and the empty diffs of export-evidence.py and preview.sh. AC-5: the leak case of review-refresh-adversarial.test.ts (13/13 at HEAD). AC-6: RJ-D1 (real exporter), RJ-D3 (case list), R-DT-6 and ADV-DT-11 (eight paths), J1 and JR1 to JR3 (real exporter in the job copy: JR2 exit 0 with review.json in the publish commit, JR1 and JR3 exit 2). FR-4: R6.",
+    "A3: no assertion uses a bare-digit match. The counts compare parsed lengths (standing-routine.test.ts:1393-1399, :1407-1408). Green changed no test file: the diff of the three Red files from 980351c to HEAD is empty. No finding.",
+    "A4: no changed test file checks Measure markers. The adversarial result records track_incomplete returning 2 for an all-[~] fixture and 0 for an all-[x] control (adversarial-f2d0e18.log:103). No finding.",
+    "A5: no 'PASS=N, FAIL=0' or 'all checks pass' text exists in plan.md, spec.md or test-strategy.md (grep). The numeric claims 13, 6, 6, 114, 169, 10 failed | 104 passed and 13 for PROJECT_TESTS match the logs and my reruns. No false claim. NB2 and NB3 concern record gaps only.",
+    "A6 and A7: the phase diff changes neither measure/tracks.md nor a banned-term filter, so both stay out of scope. The adversarial result checked review-refresh-adversarial.test.ts:171 (new_lines combined with never) and the exact leak line passed.",
+    "Fake-gate and stale-red scan: grep finds no skip, todo, fails or only marker in the five gate files or the two adversarial files. Both aggregate files (standing-routine, evidence-file) pass at HEAD, so no intentional-red case stays. The work tree after all runs shows the same status as at the start.",
+    "Public facts changed: none. The phase changes no company-facing text or number."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git status --short; git log --oneline 98d80c5..HEAD; git diff --stat 98d80c5..HEAD",
+    "git diff 98d80c5..HEAD -- harness/cron-daily.sh harness/model-guide/update.sh; git diff --numstat 8eec15a HEAD -- harness/cron-daily.sh harness/model-guide/ harness/export-evidence.py docs/",
+    "git diff --stat 980351c HEAD -- harness/model-guide-tests harness/tests harness/export-evidence.py harness/model-guide/preview.sh; git diff --stat 980351c 7ee6475 -- harness/model-guide-tests harness/tests",
+    "git show 48e0e57^:harness/model-guide/update.sh (compared by grep with update.sh); git rev-parse --verify <sha> for the twelve SHAs of the plan and the brief",
+    "TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c \"cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && bash -n model-guide/update.sh && bash -n model-guide/preview.sh && bash -n cron-daily.sh\" -> exit 0 (PROJECT_LINT)",
+    "TMPDIR=/tmp/pg-green heavy-run.sh -c \"cd .../harness && set -o pipefail && BENCH_META=1 npx vitest run model-guide-tests/update-pages.test.ts --maxWorkers=1\" -> exit 0, 13 passed (13)",
+    "same form, model-guide-tests/update-exec.test.ts -> exit 0, 6 passed (6)",
+    "same form, model-guide-tests/update-approval.test.ts -> exit 0, 6 passed (6)",
+    "same form, tests/meta/standing-routine.test.ts -> exit 0, 114 passed (114)",
+    "same form, tests/meta/evidence-file.test.ts -> exit 0, 169 passed (169)",
+    "PROJECT_TESTS: same form, model-guide-tests/update-pages.test.ts -> exit 0, 13 passed (13)",
+    "grep scans: PASS=|all checks pass in the track folder; skip/todo/fails/only in the seven test files; bare-digit patterns in the added tests; job-output callers in harness/"
+  ],
+  "changed_files": [
+    "measure/runs/review_json_refresh_20261212/phase-acceptance-p2-f2d0e18.json",
+    "measure/runs/review_json_refresh_20261212/phase-acceptance-p2-f2d0e18.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "claude-agent/sonnet#xhigh",
+  "ratings": [
+    {"axis": "correctness", "score": 5, "evidence": "update-pages R1 to R6 passed 13/13 and the added path at harness/cron-daily.sh:1334 makes standing-routine pass 114/114 with eight job-output paths."},
+    {"axis": "test_meaning", "score": 4, "evidence": "RJ-D1, RJ-D3 and JR1 to JR3 prove AC-6 with the real exporter, but the ingest stub at standing-routine.test.ts:1312 leaves RJ-D4 unable to dirty review.json."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "git diff --numstat 8eec15a HEAD shows only update.sh (49/2) and one line of cron-daily.sh; preview.sh, export-evidence.py and docs/ hold no diff."},
+    {"axis": "evidence_quality", "score": 4, "evidence": "Every count in plan.md:99-150 matches a log or my rerun, but the orchestrator gate output of plan.md:124 has no log and green-lint-980351c.log is 0 bytes."}
+  ],
+  "reviewer_ratings": [
+    {"reviewer_role": "review-a", "reviewer_route": "openai/gpt-6.3-astra#high", "agreed": true, "score": 5, "evidence": "I re-checked its FR-1, D1, AC-6 and F3 claims against update.sh, cron-daily.sh:1334, standing-routine.test.ts:1312 and the tech-debt entry, and my reruns of the five checks match its 13, 6, 6, 114 and 169."},
+    {"reviewer_role": "adversarial", "reviewer_route": "openai/gpt-6.3-astra#high", "agreed": true, "score": 4, "evidence": "Its diff claims, the 13/13 and 35/35 counts at adversarial-f2d0e18.log:39-84 and the N1 to N3 notes hold against the repository, but I did not re-run its two suites."}
+  ]
+}

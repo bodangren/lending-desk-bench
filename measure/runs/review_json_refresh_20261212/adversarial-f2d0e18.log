@@ -1,0 +1,122 @@
+run_id 10689
+Route: openai/gpt-6.3-astra#high
+Round 3 rebind of adversarial-e1fbd95. Phase 2: Green.
+Phase base: 98d80c592372e109cf396599aad0dcd41ed2c9e9
+Role base and HEAD (git rev-parse HEAD): f2d0e18f51da5f2da5a4e95aa3ada30ca2d53a88
+
+The initial and final HEAD checks matched. The orchestrator excluded minimax and glm, the two Green families.
+git status --short:
+ M measure/tracks/review_json_refresh_20261212/plan.md
+?? .opencode/
+?? harness/harness/
+?? harness/wt.txt
+The only tracked edit sets task 3.2 to [~]. Plan lines 14–17 identify the three untracked paths. This run left them alone.
+
+git diff --exit-code aa6259d e1fbd95 -- harness/model-guide: exit 0, no output.
+git diff --numstat aa6259d e1fbd95 -- harness/cron-daily.sh: 1 1 harness/cron-daily.sh.
+git diff --stat e1fbd95 f2d0e18 -- harness/: 1 file changed, 889 insertions(+).
+git diff --exit-code e1fbd95 f2d0e18 -- harness/ docs/: exit 1. The only difference is harness/tests/meta/review-daily-adversarial.test.ts.
+git diff --exit-code e1fbd95 f2d0e18 -- harness/ docs/ ':(exclude)harness/tests/meta/review-daily-adversarial.test.ts': exit 0.
+git diff --exit-code 7847670 f2d0e18 -- harness/ docs/: exit 0.
+git diff --exit-code HEAD -- harness/ docs/: exit 0.
+The product files match e1fbd95. The update.sh blob at aa6259d, e1fbd95 and f2d0e18 is 85b482374485e984b7fe820c584dfadc827b4423.
+
+Command: TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && BENCH_META=1 npx vitest run model-guide-tests/review-refresh-adversarial.test.ts --maxWorkers=1"
+ RUN  v5.1.2 /home/daniebo/Desktop/lending-desk-bench/harness
+ ✓ model-guide-tests/review-refresh-adversarial.test.ts (13 tests) 30375ms
+   ✓ publishes once, then reports no change for the equal score 3872ms
+   ✓ selects the newest modification time among files with the same prefix 2179ms
+   ✓ replaces differing published bytes even when the only score predates the publication 2130ms
+   ✓ refuses malformed score bytes with baseline=true 988ms
+   ✓ refuses malformed score bytes with baseline=false 992ms
+   ✓ refuses empty score bytes with baseline=true 980ms
+   ✓ refuses empty score bytes with baseline=false 1015ms
+   ✓ ignores a directory named like a score and does not publish an incomplete first score 5434ms
+   ✓ refuses a private field in the score before writing docs 7495ms
+   ✓ refuses a private path in the score before writing docs 2042ms
+   ✓ keeps docs unchanged without --docs and writes only preview data 1049ms
+   ✓ writes the checked score without a commit in --no-commit mode 2140ms
+ Test Files  1 passed (1)
+      Tests  13 passed (13)
+   Start at  23:41:40
+   Duration  30.49s (tests 100%)
+Exit: 0
+
+Command: TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && BENCH_META=1 npx vitest run tests/meta/review-daily-adversarial.test.ts --maxWorkers=1"
+ RUN  v5.1.2 /home/daniebo/Desktop/lending-desk-bench/harness
+ ✓ tests/meta/review-daily-adversarial.test.ts (35 tests) 32787ms
+   ✓ E: the real exporter and the review.json job-output rule (25)
+     ✓ E10 first publication: an untracked review.json passes; a staged add needs the review.json flag 304ms
+   ✓ J: the --job-output case list of the job copy (7)
+     ✓ J1 one picked day passes the seven base paths unchanged and in order, plus review.json once 3136ms
+     ✓ J2 PUBLISH_ALLOW without review.json: the job passes seven paths and no review.json 3125ms
+     ✓ J3 a PUBLISH_ALLOW entry "docs/assets/data/Review.json" is not passed as a job output 3120ms
+     ✓ J3 a PUBLISH_ALLOW entry "docs/assets/data/review.json/" is not passed as a job output 3131ms
+     ✓ J3 a PUBLISH_ALLOW entry "./docs/assets/data/review.json" is not passed as a job output 3129ms
+     ✓ J3 a PUBLISH_ALLOW entry "docs/assets/data/review.jsonx" is not passed as a job output 3122ms
+   ✓ JR: the job copy with the real exporter (3)
+     ✓ JR1 a rewritten review.json beside a dirty unrelated tracked file fails the job with exit 2 and no publication 3217ms
+     ✓ JR2 a rewritten review.json alone exits 0 and the publish commit lists review.json and only allowed paths 4149ms
+     ✓ JR3 PUBLISH_ALLOW without review.json and a rewritten review.json fail the job with exit 2 3229ms
+ Test Files  1 passed (1)
+      Tests  35 passed (35)
+   Start at  23:42:18
+   Duration  32.90s (tests 100%)
+Exit: 0
+
+PROJECT_TESTS: TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && BENCH_META=1 npx vitest run model-guide-tests/update-pages.test.ts --maxWorkers=1"
+ RUN  v5.1.2 /home/daniebo/Desktop/lending-desk-bench/harness
+ ✓ model-guide-tests/update-pages.test.ts (13 tests) 28568ms
+   ✓ the weekly update page refresh (spec FR-3) (13)
+     ✓ P1: the approved run commits the two data files plus index.html and no removed page 2125ms
+     ✓ P3: the rebuild runs through preview.sh and guide.ts, so fixture data reaches the pages 2073ms
+     ✓ P4: a rerun with unchanged data exits 0 and makes no commit 3761ms
+     ✓ P5: staging uses explicit paths, so an unrelated dirty file stays uncommitted 2079ms
+     ✓ F9a: a commit prints one update: committed line per committed path 2041ms
+     ✓ F9b: a no-op prints update: no change and exits 0 3773ms
+     ✓ R1: a newer score replaces review.json and is listed in the commit 2121ms
+     ✓ R2: an equal score does not change review.json or add it to the commit 2097ms
+     ✓ R3: a score with no complete route is not published without a baseline 2085ms
+     ✓ R4: a complete score without a baseline is published in the commit 2035ms
+     ✓ R5: the refresh creates and commits no removed HTML page 2139ms
+     ✓ R6: the exporter reads the path written by the refresh 2105ms
+ Test Files  1 passed (1)
+      Tests  13 passed (13)
+   Start at  23:43:32
+   Duration  28.68s (tests 100%)
+Exit: 0
+
+Task 2.3 evidence:
+e68801a added the refresh suite. adversarial-aa6259d.log:4–31 and adversarial-e1fbd95.log:8–15 record the first run and the rebind.
+adversarial-e1fbd95.log:1–5 and red-e294218.log:3 confirm run 10618 and the shared Sonnet family.
+37f2fd0 added the daily suite. 7847670 replaced fixture copies with BENCH_EVIDENCE_RUNS, added per-case cleanup and increased timeouts.
+adversarial-e1fbd95.log:69,76–77,91 records earlier gate failures and two successful file runs. The log asks the orchestrator to rerun the gate.
+The cited logs do not independently confirm or refute the later orchestrator gate pass at plan.md:124.
+- Late finding ADV-4: tech-debt (The missing gate receipt concerns a record, not a delivered product file. It shows no wrong output for a consumer.)
+
+N1 still holds. The exporter follows the link (export-evidence.py:529–538). The update refuses it (update.sh:213–217). E7b found no marker.
+E7b allows exit 0 or 2. The exit 0 observation comes from adversarial-e1fbd95.log:53, not this run.
+N2 still holds. E6 modifies and stages the source, so Git can reject the separate M entry. E6c does not isolate the copy source.
+N3 still holds. The stub at standing-routine.test.ts:1344–1350 tests the destination only. The exporter at export-evidence.py:474–481 checks both paths. E5a and E5b passed.
+measure/tech-debt.md:1356–1369 already records N1–N3 and F3. JR1–JR3 exercise the real exporter without the F3 ingest stub.
+
+A4: The wrapped track_incomplete probe returned 2 for all [~] and 0 for all [x]. Exit 0.
+A5: The plan has no blanket pass claim. Both task 2.3 suites passed here.
+A7: review-refresh-adversarial.test.ts:171 combines new_lines with never. The exact leak refusal passed.
+repo-graph inspect runRealDay confirmed calls to realIngest, wrapperExporter and runJob. The source at lines 846, 862 and 881 confirms the callback sites.
+Graph checkpoint: no-report-warranted. Open and closed searches for 'scan test file callers' returned no matches. The graph resolved the named helpers.
+
+MEASURE_AGENT_RESULT
+run_id: 10689
+role: measure-adversarial-testing
+status: complete
+track: review_json_refresh_20261212
+phase: Phase 2: Green
+commits: none
+tests_run: heavy-run.sh with BENCH_META=1 npx vitest run per file and --maxWorkers=1: review-refresh-adversarial 13/13, review-daily-adversarial 35/35, update-pages 13/13. All exited 0.
+files: measure/runs/review_json_refresh_20261212/adversarial-f2d0e18.json, measure/runs/review_json_refresh_20261212/adversarial-f2d0e18.log
+plan_updates: none
+known_failures: No test failures. N1–N3 still hold. ADV-4 concerns the historical gate record only.
+handoff: Orchestrator: run the role gate at f2d0e18 and retain its output. The harness diff since e1fbd95 adds only the daily test.
+Route: openai/gpt-6.3-astra#high
+END_MEASURE_AGENT_RESULT

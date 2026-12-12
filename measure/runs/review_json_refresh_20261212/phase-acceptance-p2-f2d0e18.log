@@ -1,0 +1,82 @@
+# Phase acceptance log — review_json_refresh_20261212, Phase 2: Green
+
+Run 10690. Route claude-agent/sonnet#xhigh.
+phase_base_sha 98d80c592372e109cf396599aad0dcd41ed2c9e9.
+role_base_sha and audited_head_sha f2d0e18f51da5f2da5a4e95aa3ada30ca2d53a88.
+Result JSON: measure/runs/review_json_refresh_20261212/phase-acceptance-p2-f2d0e18.json.
+
+## HEAD and prerequisites
+
+- git rev-parse HEAD returned f2d0e18f51da5f2da5a4e95aa3ada30ca2d53a88. It stayed the same after every test run.
+- git status --short: plan.md (task 3.2 marker [~] at plan.md:188) and the three untracked PM paths (.opencode/, harness/harness/, harness/wt.txt). No tracked product file differs from HEAD.
+- review-a-f2d0e18.json (run 10688): status pass, no blocking finding, audited HEAD f2d0e18, phase base 98d80c5.
+- adversarial-f2d0e18.json (run 10689): status pass, no blocking finding, audited HEAD f2d0e18, phase base 98d80c5.
+- No commit lies between the HEAD of the prerequisites and the audited HEAD.
+- Both prerequisites ran on openai/gpt-6.3-astra#high. Green ran on glm (run 10527) and minimax (run 10551). The families differ.
+- The gate exits of the prerequisites come from the brief. I did not re-run the gates or the prerequisite tests.
+
+## Phase 2 tasks
+
+- 2.1 (6a28141, plan 6a281410 resolves to it): only harness/model-guide/update.sh changed (49 insertions, 2 deletions).
+  The helper, PUBLISH_REVIEW, PUBLISH_SCORE, the cmp rule, the copy and the COMMIT_REL entry match 48e0e57^. D1 adds PUBLISH_SCORE=1 for a complete first route.
+  preview.sh, export-evidence.py and docs/ hold no diff against 8eec15a. Restored lines: update.sh:96, 121-131, 297-299, 305-307. The symlink list holds REVIEW_JSON_OUT at update.sh:213.
+- 2.2 (de8fe74, equal to green_head of green-98d80c5.log): the Red rerun log records exit 1, 3 failed | 10 passed (13). The three post-change logs record 13, 6 and 6 passed. Every number of plan.md:105-111 matches.
+- 2.3 (e68801a, 37f2fd0, 7847670): adversarial-f2d0e18.log records 13/13, 35/35 and 13/13, each Exit 0, at f2d0e18. Since e1fbd95 the harness and docs diff holds only review-daily-adversarial.test.ts.
+- 2.4 (7ee6475): one line of harness/cron-daily.sh (line 1334) gains docs/assets/data/review.json. The numstat against 8eec15a is 1 1. The three Red test files hold an empty diff between 980351c and 7ee6475. The Red rerun log records 10 failed | 104 passed on the seven-path list. After the change standing-routine passed 114/114 and evidence-file passed 169/169.
+
+## Gates run in this audit
+
+Each test ran through heavy-run.sh with TMPDIR=/tmp/pg-green, set -o pipefail, BENCH_META=1 and --maxWorkers=1, one file at a time. No exit code 75, 65, 77 or 201 occurred.
+
+PROJECT_LINT: bash -n on update.sh, preview.sh and cron-daily.sh. Exit 0.
+PROJECT_CHECKS 1: model-guide-tests/update-pages.test.ts. Exit 0. 13 passed (13), 28.71s.
+PROJECT_CHECKS 2: model-guide-tests/update-exec.test.ts. Exit 0. 6 passed (6), 139ms.
+PROJECT_CHECKS 3: model-guide-tests/update-approval.test.ts. Exit 0. 6 passed (6), 2.41s.
+PROJECT_CHECKS 4: tests/meta/standing-routine.test.ts. Exit 0. 114 passed (114), 273.57s.
+PROJECT_CHECKS 5: tests/meta/evidence-file.test.ts. Exit 0. 169 passed (169), 51.97s.
+PROJECT_TESTS: model-guide-tests/update-pages.test.ts. Exit 0. 13 passed (13), 28.29s.
+
+## Acceptance criteria
+
+- AC-1: R1, R2. AC-2: R3, R4. AC-3: R5 and the empty diffs of preview.sh and docs/.
+- AC-4: P4, F9b and the empty diffs of export-evidence.py and preview.sh. The cron-daily.sh diff is the one path of FR-4.
+- AC-5: the leak case of review-refresh-adversarial.test.ts (13/13 at HEAD, adversarial result).
+- AC-6: RJ-D1 (real exporter, eight paths), RJ-D3 (case list), R-DT-6 and ADV-DT-11 (eight paths), J1 and JR1 to JR3 (real exporter in the job copy: JR2 exit 0 with review.json in the publish commit, JR1 and JR3 exit 2).
+- FR-4: R6 and the empty export-evidence.py diff.
+
+## Checks A3 to A7
+
+- A3: no bare-digit assertion. Counts compare parsed lengths (standing-routine.test.ts:1393-1399 and :1407-1408). Green changed no test file. No finding.
+- A4: no changed test checks Measure markers. The adversarial probe returned 2 for an all-[~] fixture and 0 for an all-[x] control. No finding.
+- A5: plan.md, spec.md and test-strategy.md hold no "PASS=N, FAIL=0" or "all checks pass" text. The numeric claims match the logs and my reruns. No false claim.
+- A6 and A7: the phase diff changes neither measure/tracks.md nor a banned-term filter. Out of scope.
+
+## Masking and wiring scan
+
+- No skip, todo, fails or only marker in the five gate files or the two adversarial files.
+- Both aggregate files pass at HEAD, so no intentional-red case stays.
+- cron-daily.sh:104 and :115 hold review.json. ingest.sh:41-46 calls update.sh. export-evidence.py:388-392 only parses --job-output. No other caller builds a job-output list.
+
+## Nonblocking findings
+
+- F3 [Major] carried: the ingest stub at standing-routine.test.ts:1312 has an unbalanced quote. RJ-D4, R-DT-5 and R-DT-5b never make review.json dirty. Their list assertions still bind the eight paths. AC-6 stays proven by RJ-D1, RJ-D3 and JR1 to JR3. Disposition: tech-debt, already recorded in measure/tech-debt.md. The defect dates from 91b70eb and sits in the Phase 1 tests.
+- NB2 [Nit]: plan.md:124 and plan.md:176-179 report passes of the role gate run by the orchestrator. No log in the run folder records that output. The tests behind the claims pass at HEAD. Disposition: tech-debt.
+- NB3 [Nit]: green-lint-980351c.log is 0 bytes. PROJECT_LINT exited 0 in this run. Disposition: tech-debt.
+- N1 to N3 of the adversarial result stay nonblocking and are already in measure/tech-debt.md.
+
+Facts changed: none.
+
+MEASURE_AGENT_RESULT
+run_id: 10690
+role: phase-acceptance
+status: pass
+track: review_json_refresh_20261212
+phase: Phase 2: Green
+commits: none; accepted HEAD f2d0e18f51da5f2da5a4e95aa3ada30ca2d53a88, no test-only commit between the prerequisite HEAD and the audited HEAD
+tests_run: PROJECT_LINT exit 0; PROJECT_CHECKS through heavy-run.sh, one file at a time: update-pages 13/13, update-exec 6/6, update-approval 6/6, standing-routine 114/114, evidence-file 169/169, each exit 0; PROJECT_TESTS update-pages 13/13 exit 0; no exit code 75
+files: measure/runs/review_json_refresh_20261212/phase-acceptance-p2-f2d0e18.json, measure/runs/review_json_refresh_20261212/phase-acceptance-p2-f2d0e18.log
+plan_updates: none
+known_failures: none blocking; F3 (ingest stub quote at standing-routine.test.ts:1312), NB2 (orchestrator gate output not in a log), NB3 (empty green-lint-980351c.log) and adversarial N1 to N3 stay nonblocking tech debt
+handoff: Orchestrator: record this pass for task 3.2 (Phase 2 half) and keep HEAD unchanged until the Phase 1 acceptance result lands. Phase 3 acceptance (task 3.3) and the final acceptance run the two logic gates once. Route claude-agent/sonnet#xhigh.
+END_MEASURE_AGENT_RESULT
+RESULT: PASS

@@ -1,0 +1,56 @@
+Review A round 3. Run 10688. Route: openai/gpt-6.3-astra#high.
+HEAD on main: f2d0e18f51da5f2da5a4e95aa3ada30ca2d53a88.
+Phase base: 98d80c592372e109cf396599aad0dcd41ed2c9e9.
+git diff --name-status e1fbd95 f2d0e18 showed one new test file, four run artifacts, tech-debt.md and plan.md.
+The product files match e1fbd95. The new test is harness/tests/meta/review-daily-adversarial.test.ts.
+The only tracked working change is the task 3.2 marker. The three untracked paths match plan.md:14–16.
+
+The exact range contains the JSON restoration at 6a28141 and the one-path cron change at 7ee6475.
+The exporter, preview and docs match 8eec15a. The sole score matches the published file.
+The update scans the candidate before it writes docs. The destination symlink check remains in place.
+The job passes the eight paths to the exporter. F1 stays closed. F2 stays withdrawn.
+
+Plan task 2.3: adversarial-aa6259d.log:25 and adversarial-e1fbd95.log:13–21,68–78 support the counts.
+Run 10618 used claude-agent/sonnet#xhigh. Commits 37f2fd0 and 7847670 added and stabilized the daily tests.
+Both review-daily-10618-run*.json files show 35 passed and zero failed. The refresh report shows 13 passed.
+Plan task 3.1: review-a-e1fbd95.log:1–24,39–49 records run 10617 on claude-agent/opus#high, the probe and both meta suites.
+Red round 2 used claude-agent/sonnet#high (red-e294218.log:3). The recorded family overlap is correct.
+The plan reports both orchestrator gate passes. The prior acceptance log also refers to them.
+The cited role logs do not include the final orchestrator gate output. I verified the test results separately.
+
+PROJECT_LINT: TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && bash -n model-guide/update.sh && bash -n model-guide/preview.sh && bash -n cron-daily.sh"
+Exit 0.
+Each Vitest run: TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && BENCH_META=1 npx vitest run <file> --maxWorkers=1"
+PROJECT_CHECKS 1: model-guide-tests/update-pages.test.ts, exit 0, 13 passed (13), 29.47s.
+PROJECT_CHECKS 2: model-guide-tests/update-exec.test.ts, exit 0, 6 passed (6), 137ms.
+PROJECT_CHECKS 3: model-guide-tests/update-approval.test.ts, exit 0, 6 passed (6), 2.40s.
+PROJECT_CHECKS 4: tests/meta/standing-routine.test.ts, exit 0, 114 passed (114), 283.18s.
+PROJECT_CHECKS 5: tests/meta/evidence-file.test.ts, exit 0, 169 passed (169), 51.57s. Total: 173 checks (PASS=173, FAIL=0).
+PROJECT_TESTS: model-guide-tests/update-pages.test.ts, exit 0, 13 passed (13), 28.06s.
+Extra: tests/meta/review-daily-adversarial.test.ts, exit 0, 35 passed (35), 32.14s.
+Extra: model-guide-tests/review-refresh-adversarial.test.ts, exit 0, 13 passed (13), 24.57s.
+E3 refused a missing review file in both staged and unstaged fixtures. JR3 refused the missing allowance.
+JR1 refused an unrelated tracked change. JR2 verified that the publication commit contains review.json.
+
+F3 probe: heavy-run with TMPDIR=/tmp/pg-green, pipefail and BENCH_META=1.
+Node read the ingestRewriteStub template from standing-routine.test.ts and expanded it in memory with the review path.
+Node passed the expanded string to bash -n and checked exit 2 and the syntax diagnostic. Probe exit 0.
+F3 bash -n status: 2 bash: line 6: syntax error near unexpected token `done' while looking for matching `)'
+The Red job itself exited 3. See red2-standing-routine-e294218.log:744–756.
+Late finding F3: tech-debt (the test fixture is not a delivered product file and causes no wrong product output).
+The existing entry in measure/tech-debt.md applies. No new finding. No plan edit.
+The final HEAD check matched the supplied SHA. No live job, role gate or final logic gate ran.
+
+MEASURE_AGENT_RESULT
+run_id: 10688
+role: review-a
+status: pass
+track: review_json_refresh_20261212
+phase: Phase 2: Green
+commits: none
+tests_run: PROJECT_LINT passed. PROJECT_CHECKS passed 13/13, 6/6, 6/6, 114/114 and 169/169. PROJECT_TESTS passed 13/13. Daily and refresh adversarial tests passed 35/35 and 13/13. The F3 probe confirmed the syntax error.
+files: measure/runs/review_json_refresh_20261212/review-a-f2d0e18.json and measure/runs/review_json_refresh_20261212/review-a-f2d0e18.log
+plan_updates: none
+known_failures: F3 remains nonblocking. The ingest stub at standing-routine.test.ts:1312 prevents RJ-D4 from changing review.json.
+handoff: Orchestrator: run the Review A gate and confirm both prerequisites at f2d0e18 before task 3.2. Keep HEAD unchanged.
+END_MEASURE_AGENT_RESULT

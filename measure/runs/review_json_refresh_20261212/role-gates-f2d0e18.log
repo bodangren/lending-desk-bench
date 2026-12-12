@@ -1,0 +1,32 @@
+Role gate runs of track review_json_refresh_20261212 at HEAD f2d0e18f51da5f2da5a4e95aa3ada30ca2d53a88
+gate script: ~/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate
+heavy-run wrapper: /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh
+TMPDIR: /tmp/pg-green
+
+=== measure-review-a-correctness | phase: Phase 2: Green | baseline: 98d80c5 ===
+result file: /home/daniebo/Desktop/lending-desk-bench/measure/runs/review_json_refresh_20261212/review-a-f2d0e18.json
+log file: /home/daniebo/Desktop/lending-desk-bench/measure/runs/review_json_refresh_20261212/review-a-f2d0e18.log
+--- output ---
+PASS: review-a gate passed
+exit code: 0
+
+=== measure-adversarial-testing | phase: Phase 2: Green | baseline: 98d80c5 ===
+result file: /home/daniebo/Desktop/lending-desk-bench/measure/runs/review_json_refresh_20261212/adversarial-f2d0e18.json
+log file: /home/daniebo/Desktop/lending-desk-bench/measure/runs/review_json_refresh_20261212/adversarial-f2d0e18.log
+--- output ---
+PASS: adversarial-testing gate passed
+exit code: 0
+
+=== measure-phase-acceptance | phase: Phase 1: Red | baseline: 8eec15a ===
+result file: /home/daniebo/Desktop/lending-desk-bench/measure/runs/review_json_refresh_20261212/phase-acceptance-p1-f2d0e18-r2.json
+log file: /home/daniebo/Desktop/lending-desk-bench/measure/runs/review_json_refresh_20261212/phase-acceptance-p1-f2d0e18-r2.log
+--- output ---
+PASS: phase-acceptance gate passed
+exit code: 0
+
+=== measure-phase-acceptance | phase: Phase 2: Green | baseline: 98d80c5 ===
+result file: /home/daniebo/Desktop/lending-desk-bench/measure/runs/review_json_refresh_20261212/phase-acceptance-p2-f2d0e18.json
+log file: /home/daniebo/Desktop/lending-desk-bench/measure/runs/review_json_refresh_20261212/phase-acceptance-p2-f2d0e18.log
+--- output ---
+PASS: phase-acceptance gate passed
+exit code: 0

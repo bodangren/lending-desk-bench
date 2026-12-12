@@ -57,7 +57,7 @@ TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.s
 
 The expected result is exit 0 with `new_red` 0.
 
-## Phase 1: Red
+## Phase 1: Red [checkpoint: 980351c]
 
 - [x] 1.1 Write the failing cases in `harness/model-guide-tests/update-pages.test.ts`. — `fb044dc791fe529db3452c3369f7a298a1cf6c2b`
   Evidence: `TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && BENCH_META=1 npx vitest run model-guide-tests/update-pages.test.ts --maxWorkers=1"` exited 1. R1, R4, and R6 failed for the missing JSON refresh. R2, R3, and R5 passed. Full output: `measure/runs/review_json_refresh_20261212/red-cbfbffb.log`.
@@ -81,7 +81,11 @@ The expected result is exit 0 with `new_red` 0.
   `PASS: mid-red gate passed`, exit 0. Logs:
   `measure/runs/review_json_refresh_20261212/{red-e294218,base-*-e294218,red2-*-e294218}.log`.
 
-## Phase 2: Green
+- Late finding T1: tech-debt (the finding names a test assertion that uses `toContain`, and states no wrong output for a consumer)
+- Late finding T2: tech-debt (the finding names a missing Red case in the phase 1 table, and states no wrong output for a consumer)
+- Late finding T3: tech-debt (the finding names a test that reads the exporter source text, and states no wrong output for a consumer)
+
+## Phase 2: Green [checkpoint: f2d0e18]
 
 - [x] 2.1 Restore the JSON refresh in `harness/model-guide/update.sh`: the — `6a281410`
   variables `PUBLISH_REVIEW` and `PUBLISH_SCORE`, the helper
@@ -122,9 +126,16 @@ The expected result is exit 0 with `new_red` 0.
   The daily-path file `harness/tests/meta/review-daily-adversarial.test.ts`
   holds 35 cases. Its commits are `37f2fd0` and `7847670`.
   The role gate run by the orchestrator returned `PASS` with exit code 0.
+  The gate output of the round-3 run is in
+  `measure/runs/review_json_refresh_20261212/role-gates-f2d0e18.log`.
   The file passed 35 of 35. The stability fix at `7847670` uses light copies,
   cleanup and longer timeouts. The result holds the nonblocking notes N1 to N3.
   The route shares the family of Red round 2.
+  Round 3 rebinds at `f2d0e18` (run_id 10689, route
+  `openai/gpt-6.3-astra#high`), status pass, artifacts
+  `measure/runs/review_json_refresh_20261212/adversarial-f2d0e18.{json,log}`.
+  All 48 cases of the two adversarial files exit 0. Notes N1 to N3 still hold.
+  The round adds the late finding ADV-4. It adds no test file and no commit.
 
 - [x] 2.4 Green: add `docs/assets/data/review.json` to the `--job-output` case — `7ee6475`
   list in `harness/cron-daily.sh` (line 1334; one path, no other change), then
@@ -148,7 +159,14 @@ The expected result is exit 0 with `new_red` 0.
   evidence-file 169/169 exit 0; `PROJECT_TESTS` 13/13 exit 0; the adversarial
   file 13/13 exit 0. No exit code 75 occurred. Logs:
   `measure/runs/review_json_refresh_20261212/green-{980351c,red-rerun-980351c,standing-routine-980351c,evidence-file-980351c,lint-980351c,checks-*-980351c,tests-update-pages-980351c,adversarial-980351c}.log`.
+  The lint log of that round holds no bytes. The lint at `f2d0e18` exits 0 and
+  its log is
+  `measure/runs/review_json_refresh_20261212/green-lint-f2d0e18.log`.
   The two logic gates stay with the final acceptance.
+
+- Late finding ADV-4: tech-debt (the finding names a record, and states no wrong output for a consumer)
+- Late finding NB2: tech-debt (the finding names plan claims without a gate log, and states no wrong output for a consumer)
+- Late finding NB3: tech-debt (the finding names an empty lint log, and states no wrong output for a consumer)
 
 ## Phase 3: Review and acceptance
 
@@ -177,6 +195,8 @@ Phase 2, and the Phase 3 acceptance (task 3.3).
   the orchestrator returned `PASS: review-a gate passed` with exit code 0.
   Its phase was `Phase 2: Green`. Its baseline was
   `98d80c592372e109cf396599aad0dcd41ed2c9e9`.
+  The gate output of the round-3 run at `f2d0e18` is in
+  `measure/runs/review_json_refresh_20261212/role-gates-f2d0e18.log`.
 
   F3 is nonblocking. It is a late finding for tech debt. The ingest stub at
   `harness/tests/meta/standing-routine.test.ts:1312` has a bash syntax error.
@@ -184,9 +204,45 @@ Phase 2, and the Phase 3 acceptance (task 3.3).
   strategy. AC-6 stays covered by RJ-D3, RJ-D1, the probe and the adversarial
   file. Family overlap: Review A and the adversarial role (claude) share the
   family of Red round 2 (`claude-agent/sonnet#high`, run 10544).
+  Round 3 rebinds at `f2d0e18` (run_id 10688, route
+  `openai/gpt-6.3-astra#high`), status pass, artifacts
+  `measure/runs/review_json_refresh_20261212/review-a-f2d0e18.{json,log}`.
+  F1 stays closed. F3 still holds and stays nonblocking. The round adds no
+  commit.
 
-- [ ] 3.2 Phase acceptance. Run one acceptance for Phase 1 and one acceptance
+- [x] 3.2 Phase acceptance. Run one acceptance for Phase 1 and one acceptance — `f2d0e18`
   for Phase 2. Owner role: phase-acceptance.
+  Evidence: two results at the audited HEAD
+  `f2d0e18f51da5f2da5a4e95aa3ada30ca2d53a88`. Route `claude-agent/sonnet#xhigh`,
+  run_id 10690. Both status pass with zero blocking findings.
+  Phase 1: Red, base `8eec15a`, artifacts
+  `measure/runs/review_json_refresh_20261212/phase-acceptance-p1-f2d0e18-r2.{json,log}`.
+  Phase 2: Green, base `98d80c5`, artifacts
+  `measure/runs/review_json_refresh_20261212/phase-acceptance-p2-f2d0e18.{json,log}`.
+  The role gates for both run at this HEAD. The four gate outputs are in
+  `measure/runs/review_json_refresh_20261212/role-gates-f2d0e18.log`. Each gate
+  returned `PASS` with exit code 0.
+  Both roles ran the gate values of test-strategy.md section 7 through
+  `heavy-run.sh`, one file at a time. `PROJECT_LINT` exit 0. update-pages
+  13/13, update-exec 6/6, update-approval 6/6, standing-routine 114/114,
+  evidence-file 169/169, each exit 0. `PROJECT_TESTS` 13/13 exit 0. No exit
+  code 75 occurred.
+  The Phase 1 role checked the Red bite at the Red base. The update-pages cases
+  fail 3 of 13 (R1, R4, R6). The standing-routine cases fail 10 of 114
+  (R-DT-5, R-DT-5b, R-DT-6, ADV-DT-11 x4, ADV-DT-26, RJ-D3, RJ-D4). RJ-D5
+  passes as a guard. No Green commit edited a Red test.
+  The Phase 2 role checked tasks 2.1 to 2.4 against the commits and the logs:
+  `6a28141`, `de8fe74`, `e68801a` with `37f2fd0` and `7847670`, and `7ee6475`.
+  The blocked attempt of 2026-12-12 stays on disk as
+  `measure/runs/review_json_refresh_20261212/phase-acceptance-p1-f2d0e18.{json,log}`.
+  Its finding G1 is withdrawn. Both prerequisite results name `f2d0e18`, so no
+  carry-forward exception applies.
+  Nonblocking findings: F3 (carried), T1 to T3, N1 to N3, and the three stale
+  test files of test-strategy.md section 7. All of them are in
+  `measure/tech-debt.md`.
+  Note: this plan commit moves HEAD past `f2d0e18`. A plan commit touches no
+  test file, so the prerequisite results of task 3.3 must name the new HEAD.
+  Task 3.3 needs fresh Review A, adversarial and acceptance results.
 
 - [ ] 3.3 Phase acceptance for Phase 3. Check the closed Phase 3 (Review A and
   the two phase acceptances) against the spec and the plan. Run the gate

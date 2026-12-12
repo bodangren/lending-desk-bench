@@ -1,0 +1,8 @@
+PROJECT_LINT of measure/tracks/review_json_refresh_20261212/test-strategy.md section 7
+
+head: f2d0e18f51da5f2da5a4e95aa3ada30ca2d53a88
+command: cd harness && bash -n model-guide/update.sh && bash -n model-guide/preview.sh && bash -n cron-daily.sh
+wrapper: TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && bash -n model-guide/update.sh && bash -n model-guide/preview.sh && bash -n cron-daily.sh"
+exit code: 0
+output: none. bash -n prints nothing when every file parses.
+note: this log replaces the empty green-lint-980351c.log as the lint evidence of the current head. The empty file stays in the repository as history.
