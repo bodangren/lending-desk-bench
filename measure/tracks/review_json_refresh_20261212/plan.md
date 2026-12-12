@@ -1,0 +1,131 @@
+# Implementation plan — review_json_refresh_20261212
+
+Restore the review.json refresh in the model-guide update. Spec: `spec.md`.
+Test strategy: `test-strategy.md`. Base commit: `8eec15a`.
+
+Origin: finding F5 of the final acceptance of `site_prose_20261206`. The
+orchestrator deferred it to this track under the PM instruction of
+2026-12-12 13:30.
+
+The track runs the normal gates at the lightest the risk allows. Review B,
+Review C, and the UX browser review are not applicable. Section 5 of
+`test-strategy.md` gives the reason for each role.
+
+The checkout holds untracked paths that are not the work of this track:
+`.opencode/`, `harness/harness/`, and `harness/wt.txt`. The PM owns them.
+Leave them alone. Stage by explicit path only. Do not push. Do not touch the
+timer. Do not run `harness/cron-daily.sh`.
+
+## Marker use
+
+- `[ ]` marks a task that is open and not started.
+- `[~]` marks the task that is open now.
+- `[x]` marks a task that is done. Its line carries a commit SHA or an
+  `Evidence:` line.
+- `[b]` marks a task that waits. Its line names the owner of the wait.
+
+## Commit messages
+
+- `measure(review_json_refresh):` for the plan edits and the registry edits.
+- `test(review_json_refresh):` for the Red test commits and the adversarial
+  test commit.
+- `fix(review_json_refresh):` for the Green fix.
+
+Every commit body holds the line `track_id: review_json_refresh_20261212`.
+
+## Test commands
+
+Run every command through
+`/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh`. Set
+`TMPDIR=/tmp/pg-green` and `set -o pipefail`. Run one test file at a time
+with `--maxWorkers=1`. Exit code 75 means the load guard held the run. Stop
+and retry the same command later.
+
+Inner-loop command form:
+
+```bash
+TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && BENCH_META=1 npx vitest run <file> --maxWorkers=1"
+```
+
+The two logic gates of the repo `AGENTS.md` run once, in the final
+acceptance role at the end of the track:
+
+```bash
+TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && npm run test:meta:logic"
+TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && BENCH_TRACK=change npm run test:meta:logic"
+```
+
+The expected result is exit 0 with `new_red` 0.
+
+## Phase 1: Red
+
+- [ ] 1.1 Write the failing cases in
+  `harness/model-guide-tests/update-pages.test.ts`. Reuse the fixture helpers
+  of the file (`updateRepo`, `scoreDoc`, `scoresDirOf`, `SIX_DOCS_FILES`).
+  Edit no existing case. Add the cases of test-strategy.md section 1:
+  R1 a newer score that differs from the published `review.json` is copied
+  and listed in the commit; R2 an equal score changes nothing; R3 a score
+  with no complete route and no published file is not published; R4 a score
+  with a complete route and no published file is published (D1); R5 no HTML
+  file is created or committed; R6 the exporter path equals the written path
+  (FR-4). Owner role: mid-red.
+
+- [ ] 1.2 Red role gate. Run the gate for `mid-red`. The new cases must fail
+  at HEAD for the right reason. Record each failing case in the Red log under
+  `measure/runs/review_json_refresh_20261212/`. Owner role: mid-red.
+
+## Phase 2: Green
+
+- [ ] 2.1 Restore the JSON refresh in `harness/model-guide/update.sh`: the
+  variables `PUBLISH_REVIEW` and `PUBLISH_SCORE`, the helper
+  `score_has_complete_route`, the `cmp` rule, the copy of the score file to
+  `$CAND/docs/assets/data/review.json`, and the entry in `COMMIT_REL`. Read
+  `git show 48e0e57 -- harness/model-guide/update.sh` for the removed lines.
+  Restore no HTML part. Copy `$SCORES` directly (spec, Problem). Update the
+  header comment. Change no other file. Owner role: jr-green.
+
+- [ ] 2.2 Run the gates of this phase: the update-pages test file alone, then
+  `PROJECT_LINT`, `PROJECT_CHECKS`, and `PROJECT_TESTS` of test-strategy.md
+  section 7. Record the logs under `measure/runs/review_json_refresh_20261212/`.
+  The two logic gates run once, in the final acceptance. Owner role:
+  jr-green.
+
+- [ ] 2.3 Adversarial round. Run the cases of test-strategy.md section 6 in a
+  new test file `harness/model-guide-tests/review-refresh-adversarial.test.ts`.
+  Owner role: adversarial-testing.
+
+## Phase 3: Review and acceptance
+
+Phase 3 holds no delivery: Review A, the phase acceptances of Phase 1 and
+Phase 2, and the Phase 3 acceptance (task 3.3).
+
+- [ ] 3.1 Review A. Check FR-1 to FR-4, the restored lines against
+  `48e0e57`, the leak candidate path, the symlink refusal list, and D1.
+  Owner role: review-a.
+
+- [ ] 3.2 Phase acceptance. Run one acceptance for Phase 1 and one acceptance
+  for Phase 2. Owner role: phase-acceptance.
+
+- [ ] 3.3 Phase acceptance for Phase 3. Check the closed Phase 3 (Review A and
+  the two phase acceptances) against the spec and the plan. Run the gate
+  values of test-strategy.md section 7 once. The role gate runs with
+  `--phase "Phase 3: Review and acceptance"`. Owner role: phase-acceptance.
+
+## Closeout: Final acceptance and archive
+
+This section holds no delivery and is not a phase. It holds the final
+acceptance and the closeout. The final acceptance reads the passing
+phase-acceptance results of Phase 1, Phase 2, and Phase 3.
+
+Final acceptance (workflow step, not a plan task): the final-acceptance role
+writes `measure/runs/review_json_refresh_20261212/final-acceptance-<short head>.json`.
+The role runs the two logic gates once and the three `PROJECT_*` values of
+test-strategy.md section 7. The orchestrator runs the final-acceptance role
+gate with the same three values. The plan lists no open non-deferred task for
+it, so the gate counts only the closeout, which is deferred. The result is
+recorded in the closeout record.
+
+- [b] 4.1 Closeout. Archive the track and update the registry. Owner role:
+  closeout. (deferred:closeout) The closeout role runs after the
+  final-acceptance role gate passes. The final-acceptance gate counts no
+  other open task.

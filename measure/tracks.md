@@ -2,10 +2,14 @@
 
 ## Tracks in progress
 
+- [~] **Track: Restore the review.json refresh in the model-guide update**
+  *Link: [review_json_refresh_20261212](./tracks/review_json_refresh_20261212/)*
+
 ## All tracks
 
 | ID | Title | Type | Status | Created |
 |---|---|---|---|---|
+| review_json_refresh_20261212 | Restore the review.json refresh in the model-guide update | Bug | in progress | 2026-12-12 |
 | duel_ratings_20261207 | Duel ratings for the evidence file (part C) | Chore | waits, C2 deferred to 2026-12-19 (PM) | 2026-12-07 |
 | methodology_ruler_20261203 | Methodology ruler sentence | Chore | completed | 2026-12-03 |
 | runs_current_4models_20261127 | Current runs for deepseek-v4.1-flash, gpt-6-luna, minimax-m3.1-flash, and claude-haiku-5-5 | Chore | shelved, waits for the Go month reset 2026-12-18 | 2026-11-27 |

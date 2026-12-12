@@ -1,0 +1,26 @@
+{
+  "id": "review_json_refresh_20261212",
+  "title": "Restore the review.json refresh in the model-guide update",
+  "description": "Restore the step of harness/model-guide/update.sh that copies a newer review score file to docs/assets/data/review.json and puts it in the commit set when it differs from the published file. Commit 48e0e57 removed the step with the Review page. No page returns.",
+  "type": "Bug",
+  "status": "in progress",
+  "created": "2026-12-12",
+  "author_model": "claude-agent/sonnet#high",
+  "lane": "normal",
+  "outcome": "bench-evidence",
+  "funding": "funded",
+  "source": {
+    "method": "Finding F5 of the final acceptance of site_prose_20261206 (measure/archive/site_prose_20261206 and measure/runs/site_prose_20261206/final-acceptance-ef39b3b.json). Commit 48e0e57 removed the Review and Real work pages and, with them, the step of harness/model-guide/update.sh that copied a newer review score file to docs/assets/data/review.json and put that file into the commit set when the score differs from the published file. The spec of site_prose approved the removal of the Review page only. Deferral decided by the orchestrator under the PM instruction of 2026-12-12 13:30 (site_prose closed).",
+    "evidence": "The evidence exporter harness/export-evidence.py (line 2471) reads docs/assets/data/review.json. harness/cron-daily.sh publishes the file (lines 104 and 115). Today nothing is wrong: no review score newer than the published review.json exists. After a future new score, the published review rows stay stale.",
+    "dependencies": [],
+    "related_tracks": [
+      "site_prose_20261206",
+      "picker_counts_20261212"
+    ],
+    "scope": [
+      "The review.json refresh in harness/model-guide/update.sh",
+      "Red tests in harness/model-guide-tests/update-pages.test.ts",
+      "Adversarial cases in a new test file of harness/model-guide-tests"
+    ]
+  }
+}
