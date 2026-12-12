@@ -72,10 +72,10 @@ role: measure-mid-red
 track: review_json_refresh_20261212
 phase: Phase 1: Red
 baseline_sha: e2942189e985b3351b4859e695c059429bb9a2d9
-resulting_head: pending
-commits: pending
+resulting_head: 5a5609f5eb0af92117ae67de5cf2c673433d089b
+commits: 5a5609f5eb0af92117ae67de5cf2c673433d089b (Red round 2 tests and logs)
 tests: harness/tests/meta/standing-routine.test.ts (10 expected failures: R-DT-5, R-DT-5b, R-DT-6, RJ-D3, RJ-D4, ADV-DT-11 x4, ADV-DT-26; RJ-D5 guard passes); harness/tests/meta/evidence-file.test.ts (RJ-D1, RJ-D2 guards pass; 169 passed)
 files: harness/tests/meta/standing-routine.test.ts, harness/tests/meta/evidence-file.test.ts, measure/tracks/review_json_refresh_20261212/plan.md, measure/runs/review_json_refresh_20261212/red-e294218.log
-status: pending
-handoff: pending
+status: Red round 2 evidence committed; role gate pending
+handoff: Green task 2.4 adds docs/assets/data/review.json to the --job-output case list of harness/cron-daily.sh (one path).
 END_MEASURE_AGENT_RESULT
