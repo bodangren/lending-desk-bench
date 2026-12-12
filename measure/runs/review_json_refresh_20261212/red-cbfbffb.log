@@ -164,12 +164,12 @@ role: measure-mid-red
 track: review_json_refresh_20261212
 phase: Phase 1: Red
 baseline_sha: cbfbffb21583945d99ece8e5051acb268efbb3cf
-resulting_head: 05ed05a629212d264c7a807f07b9b8b056f3001c
-commits: fb044dc791fe529db3452c3369f7a298a1cf6c2b (tests and Red log); 4880d821294b1ad0a0b570eb583e588bba9043da (close task 1.1); 1335024960cc58b45ddad00bccfe90194803a967 (gate schema); 05ed05a629212d264c7a807f07b9b8b056f3001c (final Red log)
+resulting_head: 3c08e2e94346570ebcf7489dadf0493984945707
+commits: fb044dc791fe529db3452c3369f7a298a1cf6c2b (initial tests); 4880d821294b1ad0a0b570eb583e588bba9043da (close task 1.1); 1335024960cc58b45ddad00bccfe90194803a967 (gate schema); 05ed05a629212d264c7a807f07b9b8b056f3001c (initial Red log); 3c08e2e94346570ebcf7489dadf0493984945707 (hermetic fixture correction)
 tests: harness/model-guide-tests/update-pages.test.ts (R1, R4, R6 fail as expected; R2, R3, R5 pass)
-files: harness/model-guide-tests/update-pages.test.ts, measure/runs/review_json_refresh_20261212/red-cbfbffb.log
-status: Red evidence committed; mid-red gate passed
-handoff: Phase 1 Red work is complete; Green may begin.
+files: harness/model-guide-tests/update-pages.test.ts, measure/tracks/review_json_refresh_20261212/plan.md, measure/runs/review_json_refresh_20261212/red-cbfbffb.log
+status: Hermetic Red run passed the expected-failure pattern; refreshed role gate pending
+handoff: Run the mid-red gate before closing task 1.2.
 END_MEASURE_AGENT_RESULT
 
 ## Hermetic fixture correction
