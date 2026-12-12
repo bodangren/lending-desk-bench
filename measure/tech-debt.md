@@ -1140,3 +1140,6 @@ Nonblocking findings:
 
 follow-up card: stale pipeline tests (preview-gate.test.ts, update.test.ts)
 and the two base UX defects
+
+R7 to R10 decided by the PM 2026-12-12 07:55; the owner question is closed.
+

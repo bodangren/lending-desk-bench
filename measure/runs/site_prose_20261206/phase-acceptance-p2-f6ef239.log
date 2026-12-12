@@ -1,0 +1,27 @@
+Route: openai/gpt-6.2-sol#high (run_id 10305)
+Audited HEAD and role base: f6ef2395a53ca801f18ba53d38601fc1d56199d9. Phase base: 8a2683f320e942db42f16bc5974397fde3a3bdca.
+F1 withdrawn: All five passing prerequisite results bind to ebec7d4. The direct child f6ef239 changes only 20 run artifacts.
+F2 remains withdrawn: The seven 390 px probes and ranked model cards meet the scoped browser check.
+F3 remains withdrawn: Plan line 167 records the obsolete tests as tech debt.
+F4 remains: The plan defers R10, but the spec does not authorize its removal. The owner must settle the missing footer link.
+Verified gate results at the unchanged ebec7d4 product and test tree:
+prose-budget.test.ts: exit 0; Test Files 1 passed (1); Tests 28 passed (28).
+one-header.test.ts: exit 0; Test Files 1 passed (1); Tests 8 passed (8).
+update-pages.test.ts: exit 0; Test Files 1 passed (1); Tests 7 passed (7).
+PROJECT_LINT: exit 0.
+PROJECT_CHECKS docs-ops-registration.test.ts: exit 0; Test Files 1 passed (1); Tests 11 passed (11).
+PROJECT_CHECKS go-pricing-legacy-consumers.test.ts: exit 0; Test Files 1 passed (1); Tests 5 passed (5).
+prose-budget-adversarial.test.ts: exit 0; Test Files 1 passed (1); Tests 19 passed (19).
+MEASURE_AGENT_RESULT
+role: phase-acceptance
+status: blocked
+track: site_prose_20261206
+phase: Phase 2: Trim the prose and remove the extraneous elements
+commits: none
+tests_run: no rerun; seven verified commands at ebec7d4 exit 0 (28, 8, 7, lint, 11, 5, 19)
+files_changed: phase-acceptance-p2-f6ef239.json, phase-acceptance-p2-f6ef239.log
+plan_updates: none
+known_failures: F4 owner decision on R10
+handoff: Ask Daniel: What should happen to the All models footer link on the 26 model detail pages? (A) Approve removal and amend the deletion set. (B) Restore the link with a new prose budget.
+END_MEASURE_AGENT_RESULT
+RESULT: FAIL

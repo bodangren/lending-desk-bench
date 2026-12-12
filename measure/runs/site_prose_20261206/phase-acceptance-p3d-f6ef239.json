@@ -1,0 +1,105 @@
+{
+  "schema_version": 1,
+  "role": "phase-acceptance",
+  "track": "site_prose_20261206",
+  "phase": "Phase 3d: Close the Review A round 2 findings",
+  "baseline_sha": "f6ef2395a53ca801f18ba53d38601fc1d56199d9",
+  "phase_base_sha": "f9aeefb7c826470fecca1e53d51da562884f6f8b",
+  "role_base_sha": "f6ef2395a53ca801f18ba53d38601fc1d56199d9",
+  "audited_head_sha": "f6ef2395a53ca801f18ba53d38601fc1d56199d9",
+  "status": "pass",
+  "summary": "Run 10302 passes Phase 3d at f6ef239. Five passing prerequisites qualify for the run-record exception. Seven gate commands exited 0 at the unchanged test tree. The independent count is 574 of 575 words.",
+  "blocking_findings": [],
+  "nonblocking_findings": [],
+  "evidence": [
+    "F1 withdrawn: Review A/B/C, adversarial testing and UX all bind to ebec7d4a43a6f55205c671cd719d3a71d0397754 and pass without blockers or violations. The sole intervening commit, f6ef239, adds exactly 20 files under measure/runs/site_prose_20261206/. It qualifies for the test-or-run-record exception.",
+    "F2 withdrawn: The rebound UX log at lines 6-10 retains seven 390/390 px probes and a ranked model with 10 populated domain cards and 12 score tiles. The wide tables scroll within their wrappers. The chart clipping and Models highlight remain baseline debt at measure/tech-debt.md:1125 onward.",
+    "Plan task 3d.1 at line 670 is [x] with Red commit 2f7fc69. Its parent is the supplied phase base. red-f9aeefb.log:34-50 records exit 1 for the missing fallback and export keys. Lines 60-69 and 84-92 record failing-first proof for the collector and card label.",
+    "Plan task 3d.2 at line 708 is [x] with Green commit 67b1b7a. green-5adcc01.log:54-62 records all Green gates passing. Red used DeepSeek and Green used Claude. Acceptance does not share either author's route.",
+    "Review A round 2 F2 and F3: docs/results.html:294 restores the original fallback verbatim. The proof at prose-budget.test.ts:573-597 rejects a renamed card even when the old label remains elsewhere.",
+    "Review A round 2 F10 and F11: docs/methodology.html:71-74 limits the verdicts to A-H and states both safe conditions. docs/results.html:103 and :245-259 connect the note to the domain trust matrix. The lede at line 30 names score and heatmap sections, not the No Skills matrix.",
+    "Review A round 2 F12: harness/export-site-data.py:984-1000 and :1039-1043 restore the five keys. An independent structural comparison found all five strings empty in the committed JSON. After removing the restored keys and generated_at, the JSON equals the phase base.",
+    "Independent FR-9 count of committed blobs: baseline 5390 static + 344 benchmark + 22 tracks = 5756 words. At f6ef239, 476 static + 90 benchmark + 8 tracks = 574 words across 31 pages and two data files. The fixture agrees and the floor of 5756 / 10 is 575.",
+    "Seven heavy-run commands at ebec7d4: prose-budget.test.ts exit 0 with 28 passes; one-header.test.ts exit 0 with 8; update-pages.test.ts exit 0 with 7; PROJECT_LINT exit 0; docs-ops-registration.test.ts exit 0 with 11; go-pricing-legacy-consumers.test.ts exit 0 with 5; prose-budget-adversarial.test.ts exit 0 with 19.",
+    "The seven outcomes come from phase-acceptance-p1-ebec7d4.log:14-21 and phase-acceptance-p3b-ebec7d4.log:7-16. The exact command scope is in phase-acceptance-p3-ebec7d4.json:42-48. This run did not repeat them because git shows identical input files outside measure/runs/.",
+    "A5: The plan has no PASS=N, FAIL=0 or all-checks-pass statement. The Phase 3d Red and Green claims match the recorded exits and labeled totals. The exact phase diff changes no framework contract tests, framework filters or tracks registry.",
+    "Late test findings F14 and F15 remain in measure/tech-debt.md:952-961. They do not show wrong delivered output. F16 is resolved by the Phase 3d acceptance task and the updated final acceptance list. R10 remains an owner item at plan.md:913-917.",
+    "The broader record-coverage ruling at plan.md:765-770 remains a documented deviation. This acceptance does not rely on it. The prerequisite records bind to ebec7d4, and only the permitted run records advance HEAD. The accepted model-family overlap does not include the Green author.",
+    "The orchestrator reports that the prerequisite role gates passed at ebec7d4. This role did not run a role gate or advance HEAD."
+  ],
+  "commands": [
+    "git rev-parse HEAD HEAD^ 2f7fc69^",
+    "git log --format='%h %H %s' --name-status ebec7d4..HEAD",
+    "git diff --name-status ebec7d4 HEAD -- . ':(exclude)measure/runs/**'",
+    "git diff --check f9aeefb..f6ef239",
+    "git diff --name-status f9aeefb..f6ef239 -- docs harness",
+    "python3 -I read-only validation of the five prerequisite JSON and log pairs and the 20 intervening paths",
+    "python3 -I independent FR-9 count from git show and git ls-tree",
+    "python3 -I read-only structural comparison of the committed JSON files and the base fallback",
+    "rg -ni 'PASS\\s*=\\s*[0-9]+.*FAIL\\s*=\\s*0|all checks pass' measure/tracks/site_prose_20261206/plan.md",
+    "git status --short"
+  ],
+  "changed_files": [
+    "measure/runs/site_prose_20261206/phase-acceptance-p3d-f6ef239.json",
+    "measure/runs/site_prose_20261206/phase-acceptance-p3d-f6ef239.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 5,
+      "evidence": "The independent blob comparison confirms the base fallback, all five empty keys and no other data change except generated_at."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 4,
+      "evidence": "red-f9aeefb.log:34-69 shows real failing-first cases, but the arms-key source check still has the F15 limitation."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 5,
+      "evidence": "The diff at 67b1b7a changes only the planned pages, export, generated data, fixture and log."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 5,
+      "evidence": "All seven exit codes have committed logs, and the independent count reproduces 574 against 575."
+    }
+  ],
+  "reviewer_ratings": [
+    {
+      "reviewer_role": "review-a",
+      "reviewer_route": "openai/gpt-6.2-sol#high",
+      "agreed": true,
+      "score": 5,
+      "evidence": "The independent count reproduced the Review A total, and docs/results.html:294 matched the base fallback verbatim."
+    },
+    {
+      "reviewer_role": "review-b",
+      "reviewer_route": "opencode/deepseek-v4.1-flash#high",
+      "agreed": true,
+      "score": 5,
+      "evidence": "The structural comparison reproduced the five additions and the generated_at change without any other data change."
+    },
+    {
+      "reviewer_role": "review-c",
+      "reviewer_route": "opencode/hy4-flash-free#high",
+      "agreed": true,
+      "score": 3,
+      "evidence": "The static markup result supports the scoped pass, but ux-browser-review-ebec7d4.log:9 shows the live Models highlight exception."
+    },
+    {
+      "reviewer_role": "adversarial",
+      "reviewer_route": "openai/gpt-6.2-sol#high",
+      "agreed": true,
+      "score": 5,
+      "evidence": "The ebec7d4 gate log independently records 19 adversarial passes, and the committed test is unchanged at f6ef239."
+    }
+  ]
+}

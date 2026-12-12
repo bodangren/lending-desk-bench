@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "role": "phase-acceptance",
+  "track": "site_prose_20261206",
+  "phase": "Phase 2: Trim the prose and remove the extraneous elements",
+  "baseline_sha": "f6ef2395a53ca801f18ba53d38601fc1d56199d9",
+  "phase_base_sha": "8a2683f320e942db42f16bc5974397fde3a3bdca",
+  "role_base_sha": "f6ef2395a53ca801f18ba53d38601fc1d56199d9",
+  "audited_head_sha": "f6ef2395a53ca801f18ba53d38601fc1d56199d9",
+  "status": "fail",
+  "summary": "Run 10305 verified the prerequisite binding at f6ef239. All seven passing gate results at ebec7d4 still apply. R10 is the only blocker. The deferred plan entry records the pending decision but does not change the approved deletion set.",
+  "blocking_findings": [
+    "F4 [Blocker] phase-acceptance: The Phase 2 generator change removed the All models footer link from all model detail pages. The base template has it at lines 56–58. FR-3 and FR-4 preserve non-prose navigation outside R1–R6, and R7/R8 cover only the index lines. Review C already reported this removal in review-c-eb9c7c9.json:7. The top nav still works, but it does not restore the destination at the footer. | CONTEST kept: The spec explicitly permits the pending R7/R8 treatment in amendment A3 at lines 589–600. It gives no such permission for R10. The plan at lines 913–917 records the decision but does not authorize the removal. A reader at the bottom of each model page lost a return link. The owner's choice must resolve the delivered navigation and budget. Cause class: record drift."
+  ],
+  "nonblocking_findings": [
+    "N1 [Nit] phase-acceptance: The original Phase 2 Green family remains unrecorded. See plan.md:332–334 and green-8a2683f.log.",
+    "N2 [Nit] phase-acceptance: Historical guide regeneration lacks a raw comparison. The published guide note and the template match.",
+    "N3 [Nit] phase-acceptance: The original generator run changed the timestamp in bugfix.json outside the governed export file list. It changed no score value."
+  ],
+  "evidence": [
+    "F1 withdrawn: Review A, Review B, Review C, adversarial and UX each report pass at ebec7d4a43a6f55205c671cd719d3a71d0397754. Each has no blocker or contract violation. The current HEAD f6ef239 is its direct child.",
+    "The only intervening commit is f6ef239. It changes exactly 20 files, all under measure/runs/site_prose_20261206/. No tracked path outside measure/runs differs. The run-artifact exception applies to this commit.",
+    "The plan's broader coverage ruling for the older record commits remains a deviation. The five new prerequisite bindings and the run-artifact exception remove the need to rely on that ruling.",
+    "F2 remains withdrawn: ux-browser-review-ebec7d4.json retains the proof of seven 390 px probes and a ranked model with 10 populated domain cards and 12 score tiles. The base chart clipping and Models highlight remain recorded as debt.",
+    "F3 remains withdrawn: plan.md:167 classifies the obsolete pipeline assertions as test tooling. The follow-up card at measure/tech-debt.md:1141 tracks them.",
+    "R10 arithmetic from the ebec7d4 audit still applies: 26 pages times two words adds 52. Restoring the links alone takes the count from 574 to 626, above 575. Each page still has the top Models link.",
+    "The Phase 2 task SHAs, R1–R6, K1–K5, generator comparisons and Review A round 1 dispositions retain the evidence in phase-acceptance-p2-ebec7d4.json. The committed docs and harness files match that HEAD.",
+    "A5 has no matching false-pass statement. The exact Phase 2 diff has no framework contract test, filter or tracks registry change, so A3, A4, A6 and A7 are out of scope.",
+    "All gate counts below come from the serial heavy-run commands at ebec7d4. The source and test inputs are unchanged, so no command needed a repeat."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git log -1 --format='%H %P %s'; git status --short -> f6ef239, parent ebec7d4, only the three PM-owned untracked paths",
+    "git diff --name-only ebec7d4 f6ef239 -> 20 paths under measure/runs/site_prose_20261206/ only",
+    "git diff --exit-code ebec7d4 f6ef239 -- . ':!measure/runs/**' -> exit 0, no output",
+    "python3 -I parse of the five ebec7d4 audit JSON and log pairs -> five passes with exact audited_head_sha and no blockers or violations",
+    "At ebec7d4, heavy-run prose-budget.test.ts -> exit 0; 1 file passed, 28 tests passed",
+    "At ebec7d4, heavy-run one-header.test.ts -> exit 0; 1 file passed, 8 tests passed",
+    "At ebec7d4, heavy-run update-pages.test.ts -> exit 0; 1 file passed, 7 tests passed",
+    "At ebec7d4, heavy-run PROJECT_LINT -> exit 0; no output",
+    "At ebec7d4, heavy-run PROJECT_CHECKS docs-ops-registration.test.ts -> exit 0; 1 file passed, 11 tests passed",
+    "At ebec7d4, heavy-run PROJECT_CHECKS go-pricing-legacy-consumers.test.ts -> exit 0; 1 file passed, 5 tests passed",
+    "At ebec7d4, heavy-run prose-budget-adversarial.test.ts -> exit 0; 1 file passed, 19 tests passed"
+  ],
+  "changed_files": ["measure/runs/site_prose_20261206/phase-acceptance-p2-f6ef239.json", "measure/runs/site_prose_20261206/phase-acceptance-p2-f6ef239.log"],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "escalate_human",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis": "correctness", "score": 3, "evidence": "The prose budget passes, but the footer return link in the base template at lines 56–58 is absent."},
+    {"axis": "test_meaning", "score": 4, "evidence": "The 19 adversarial cases pass, and plan.md:167 records the obsolete suite expectations separately."},
+    {"axis": "scope_discipline", "score": 3, "evidence": "The exact Phase 2 diff removes the footer outside the deletion set in spec.md:492–500."},
+    {"axis": "evidence_quality", "score": 4, "evidence": "The seven command exits and the new five audit bindings apply through the verified run-artifact-only commit."}
+  ],
+  "reviewer_ratings": [
+    {"reviewer_role": "review-a", "reviewer_route": "openai/gpt-6.2-sol#high", "agreed": true, "score": 5, "evidence": "The bound Phase 3d result reports 574 at ebec7d4, and the prose test passes at that HEAD."},
+    {"reviewer_role": "review-b", "reviewer_route": "opencode/deepseek-v4.1-flash#high", "agreed": false, "score": 3, "evidence": "The bound result records R10 but treats the loss of that footer navigation as nonblocking."},
+    {"reviewer_role": "review-c", "reviewer_route": "opencode/hy4-flash-free#high", "agreed": true, "score": 4, "evidence": "The five-link nav passes and the first Review C identified the separate footer removal."},
+    {"reviewer_role": "adversarial", "reviewer_route": "openai/gpt-6.2-sol#high", "agreed": true, "score": 5, "evidence": "The bound verdict matches the independent 19-case pass at that same HEAD."}
+  ]
+}

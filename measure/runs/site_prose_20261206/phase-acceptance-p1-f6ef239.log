@@ -1,0 +1,33 @@
+run_id: 10304
+route: openai/gpt-6.2-sol#high
+phase_base_sha: 15c3f94e3512dbfcf7a02a900901096e2b1c36a7
+role_base_sha: f6ef2395a53ca801f18ba53d38601fc1d56199d9
+audited_head_sha: f6ef2395a53ca801f18ba53d38601fc1d56199d9
+
+F1 withdrawn: all five prerequisite records pass at ebec7d4. Git confirms that f6ef239 adds only 20 run artifacts.
+Task 1.7 cites 8a2683f. F3–F5 remain nonblocking test debt. The scoped 390 px UX checks are complete.
+The prior product-tree deviation remains in the plan. This acceptance uses the narrower run-artifact exception.
+
+Gate results from the unchanged ebec7d4 test inputs, carried to f6ef239:
+site-tests/prose-budget.test.ts: exit 0; Test Files 1 passed (1); Tests 28 passed (28)
+site-tests/one-header.test.ts: exit 0; Test Files 1 passed (1); Tests 8 passed (8)
+model-guide-tests/update-pages.test.ts: exit 0; Test Files 1 passed (1); Tests 7 passed (7)
+PROJECT_LINT: exit 0; no output
+tests/meta/docs-ops-registration.test.ts: exit 0; Test Files 1 passed (1); Tests 11 passed (11)
+tests/meta/go-pricing-legacy-consumers.test.ts: exit 0; Test Files 1 passed (1); Tests 5 passed (5)
+site-tests/prose-budget-adversarial.test.ts: exit 0; Test Files 1 passed (1); Tests 19 passed (19)
+
+MEASURE_AGENT_RESULT
+role: phase-acceptance
+status: complete
+track: site_prose_20261206
+phase: Phase 1: Prose budget and removal tests
+commits: none
+tests_run: Not rerun at f6ef239. All seven heavy-run commands at ebec7d4 exited 0: 78 tests passed; PROJECT_LINT passed.
+files_changed: measure/runs/site_prose_20261206/phase-acceptance-p1-f6ef239.json, measure/runs/site_prose_20261206/phase-acceptance-p1-f6ef239.log
+plan_updates: none
+known_failures: No blockers. F3–F5 remain nonblocking test debt.
+handoff: Accept f6ef239 for task 3c.6a. The runs-only commit qualifies for the prerequisite exception. The orchestrator runs the role gate.
+END_MEASURE_AGENT_RESULT
+
+RESULT: PASS

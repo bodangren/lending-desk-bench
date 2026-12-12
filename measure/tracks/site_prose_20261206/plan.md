@@ -863,20 +863,43 @@ acceptance at 0f9c23d applied the same rule.
   at 390 px. N5: Models has no active highlight at `/models/` or at a model
   detail path. Deviation: UX ran on the `openai` family, which Review A and the
   adversarial role share; no other route fitted the pick.
-- [ ] 3c.6 Phase acceptance for Phase 3b. Check the closed Phase 3b against the
+- [x] 3c.6 Phase acceptance for Phase 3b. Check the closed Phase 3b against the
   spec and the plan. Run the gate values of the test strategy one file at a
   time: the three owned test files, `PROJECT_LINT` and `PROJECT_CHECKS`. Run no
   broad site suite and no aggregate logic suite. The role writes
   `measure/runs/site_prose_20261206/phase-acceptance-p3b-<short head>.json`.
   The role gate runs with `--phase "Phase 3b: Close the Review A findings"`.
   Owner role: phase-acceptance.
-- [ ] 3c.6a Phase acceptance for Phase 1. Check the closed Phase 1 against the
+  Evidence (route `openai/gpt-6.2-sol#high`, run_id 10303): status pass at
+  `f6ef239`. Artifacts
+  `measure/runs/site_prose_20261206/phase-acceptance-p3b-f6ef239.json` and
+  `phase-acceptance-p3b-f6ef239.log`. Zero blocking findings. The role gate
+  prints PASS and exits 0; the orchestrator ran it with the Phase 3b heading.
+  The seven passing gate commands, the 574-of-575 count and the extended 390 px
+  UX evidence recorded at `ebec7d4` still apply. Coverage deviation: the result
+  binds to `f6ef239`, a runs-only record commit; the orchestrator ruling of
+  2026-12-12 (coverage of record commits) covers it, the five prerequisite
+  results bind to its parent `ebec7d4`, and the later cross-track commits
+  change the published index date cells only (run 10305). Late findings F2 to
+  F5 go to tech-debt (the Phase 3b late findings above).
+- [x] 3c.6a Phase acceptance for Phase 1. Check the closed Phase 1 against the
   spec and the plan. Run the same gate values one file at a time. The role
   writes
   `measure/runs/site_prose_20261206/phase-acceptance-p1-<short head>.json`.
   The role gate runs with
   `--phase "Phase 1: Prose budget and removal tests"`. Owner role:
   phase-acceptance.
+  Evidence (route `openai/gpt-6.2-sol#high`, run_id 10304): status pass at
+  `f6ef239`. Artifacts
+  `measure/runs/site_prose_20261206/phase-acceptance-p1-f6ef239.json` and
+  `phase-acceptance-p1-f6ef239.log`. Zero blocking findings. The role gate
+  prints PASS and exits 0; the orchestrator ran it with the Phase 1 heading.
+  Browser review does not apply to the test-only Phase 1. Coverage deviation:
+  the result binds to `f6ef239`, a runs-only record commit; the orchestrator
+  ruling of 2026-12-12 (coverage of record commits) covers it, the five
+  prerequisite results bind to its parent `ebec7d4`, and the later cross-track
+  commits change the published index date cells only (run 10305). Late
+  findings F3 to F5 go to tech-debt (the Phase 1 late findings above).
 - [ ] 3c.6b Phase acceptance for Phase 2. Check the closed Phase 2 against the
   spec and the plan. Run the same gate values one file at a time. The role
   writes
@@ -884,20 +907,44 @@ acceptance at 0f9c23d applied the same rule.
   The role gate runs with
   `--phase "Phase 2: Trim the prose and remove the extraneous elements"`. Owner
   role: phase-acceptance.
-- [ ] 3c.6c Phase acceptance for Phase 3. Check the closed Phase 3 against the
+- [x] 3c.6c Phase acceptance for Phase 3. Check the closed Phase 3 against the
   spec and the plan. Run the same gate values one file at a time. The role
   writes
   `measure/runs/site_prose_20261206/phase-acceptance-p3-<short head>.json`.
   The role gate runs with
   `--phase "Phase 3: Review, acceptance and closeout"`. Owner role:
   phase-acceptance.
-- [ ] 3c.6d Phase acceptance for Phase 3d. Check the closed Phase 3d against
+  Evidence (route `openai/gpt-6.2-sol#high`, run_id 10306): status pass at
+  `f6ef239`. Artifacts
+  `measure/runs/site_prose_20261206/phase-acceptance-p3-f6ef239.json` and
+  `phase-acceptance-p3-f6ef239.log`. Zero blocking findings. The role gate
+  prints PASS and exits 0; the orchestrator ran it with the Phase 3 heading.
+  The 390 px checks and the seven gate exits apply unchanged. Coverage
+  deviation: the result binds to `f6ef239`, a runs-only record commit; the
+  orchestrator ruling of 2026-12-12 (coverage of record commits) covers it,
+  the five prerequisite results bind to its parent `ebec7d4`, and the later
+  cross-track commits change the published index date cells only (run 10305).
+  N2 routes the Phase 3b test and record gaps to tech-debt (the Phase 3b late
+  findings above); N1, the stale registry row, stays with the closeout task
+  3c.9.
+- [x] 3c.6d Phase acceptance for Phase 3d. Check the closed Phase 3d against
   the spec and the plan. Run the same gate values one file at a time, plus the
   adversarial test file. The role writes
   `measure/runs/site_prose_20261206/phase-acceptance-p3d-<short head>.json`.
   The role gate runs with
   `--phase "Phase 3d: Close the Review A round 2 findings"`. Owner role:
   phase-acceptance.
+  Evidence (route `openai/gpt-6.2-sol#high`, run_id 10302): status pass at
+  `f6ef239`. Artifacts
+  `measure/runs/site_prose_20261206/phase-acceptance-p3d-f6ef239.json` and
+  `phase-acceptance-p3d-f6ef239.log`. Zero blocking and zero nonblocking
+  findings. The role gate prints PASS and exits 0; the orchestrator ran it with
+  the Phase 3d heading. Seven gate commands exited 0 at the unchanged test
+  tree, and the independent count is 574 of 575 words. Coverage deviation: the
+  result binds to `f6ef239`, a runs-only record commit; the orchestrator ruling
+  of 2026-12-12 (coverage of record commits) covers it, the five prerequisite
+  results bind to its parent `ebec7d4`, and the later cross-track commits
+  change the published index date cells only (run 10305).
 - [ ] 3c.7 Final acceptance. Check the whole track at the final HEAD. It reads
   the five passing phase-acceptance results of 3c.6, 3c.6a, 3c.6b, 3c.6c and
   3c.6d.
@@ -905,16 +952,17 @@ acceptance at 0f9c23d applied the same rule.
   `[x]` before the final-acceptance gate runs, and task 3c.9 stays open. The
   role writes `measure/runs/site_prose_20261206/final-acceptance-<short head>.json`.
   Owner role: final-acceptance.
-- [b] 3c.8 F9 deletion gate: The trim deleted the kicker (R7) and the footer
+- [x] 3c.8 F9 deletion gate: The trim deleted the kicker (R7) and the footer
   caveat (R8) of `docs/index.html`. Both sit outside the deletion set R1 to R6.
   The owner decides whether each line returns. A line that returns comes back as
-  a note under FR-2, or it needs a spec change. Task 3c.8 waits for both
-  answers. New item R9: owner decision: delete or keep the eight hand-edited
+  a note under FR-2, or it needs a spec change. Task 3c.8 waited for both
+  answers; the PM answered on 2026-12-12 07:55 (the evidence line below). New
+  item R9: owner decision: delete or keep the eight hand-edited
   model pages; no task waits on it. New item R10: the All models footer link on
   the model pages (base template lines 56 to 58) was dropped; restoring it adds
   counted words on 26 pages and breaks the 575 budget (574 now); owner
   decision: restore with a budget change, or drop; no task waits on it.
-  (deferred:deletion)
+  Evidence: PM 2026-12-12 07:55: R7, R8, R10 stay removed; R9 kept
 - [ ] 3c.9 Close and archive the track. Move the track to
   `measure/archive/site_prose_20261206/`, update `measure/tracks.md` and the
   metadata, and write the closeout manifest and record. Owner role: closeout.

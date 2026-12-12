@@ -1,0 +1,23 @@
+Route: openai/gpt-6.2-sol#high (run_id 10305)
+Supplied audit SHA: f6ef2395a53ca801f18ba53d38601fc1d56199d9. Observed HEAD: 11633dbc2698f0563a1ad23fd248d93a80d6ccd5.
+F4 withdrawn. R10 was decided by the PM 2026-12-12 07:55: stays dropped. The 575-word budget stays.
+The f6ef239 prerequisite proof remains valid for that snapshot. The later picker_counts product commits are outside the run-artifact exception.
+Deviation: cross-track generated section, ruling of the orchestrator 2026-12-12.
+Of 48 explicit governed paths, only docs/index.html changed. Neither changed picker test names a removed page or template.
+Complete governed diff: docs/index.html:49 (test writing), :51 (print-book audit), and :52 (tooling) each change the Evidence date from 2026-12-11 to 2026-12-12.
+All eight index note and lede paragraphs match. The independent count at both commits is 476 static + 90 benchmark + 8 tracks = 574 of 575.
+The scoped product check passes. F5 stays open because the role's binding exception does not cover a cross-track HTML change.
+The historical heavy-run results at ebec7d4 were prose-budget 28, one-header 8, update-pages 7, lint, checks 11 and 5, and adversarial 19. All seven commands returned exit 0.
+MEASURE_AGENT_RESULT
+role: phase-acceptance
+status: blocked
+track: site_prose_20261206
+phase: Phase 2: Trim the prose and remove the extraneous elements
+commits: none
+tests_run: no rerun; seven historical commands at ebec7d4 exit 0 (28, 8, 7, lint, 11, 5, 19)
+files_changed: phase-acceptance-p2-f6ef239b.json, phase-acceptance-p2-f6ef239b.log
+plan_updates: none
+known_failures: F5 current-HEAD prerequisite binding only; no site prose regression
+handoff: Bind the prerequisites to the current integrated HEAD and rerun acceptance. No owner decision remains open.
+END_MEASURE_AGENT_RESULT
+RESULT: FAIL

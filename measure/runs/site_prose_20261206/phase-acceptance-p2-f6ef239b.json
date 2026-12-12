@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "role": "phase-acceptance",
+  "track": "site_prose_20261206",
+  "phase": "Phase 2: Trim the prose and remove the extraneous elements",
+  "baseline_sha": "f6ef2395a53ca801f18ba53d38601fc1d56199d9",
+  "phase_base_sha": "8a2683f320e942db42f16bc5974397fde3a3bdca",
+  "role_base_sha": "f6ef2395a53ca801f18ba53d38601fc1d56199d9",
+  "audited_head_sha": "f6ef2395a53ca801f18ba53d38601fc1d56199d9",
+  "status": "fail",
+  "summary": "Run 10305 independently confirms 574 of 575 words at current HEAD 11633db. The sole governed change is three generated Evidence date cells. The scoped product check passes. The role's current-HEAD requirement still blocks formal acceptance.",
+  "blocking_findings": [
+    "F5 [Blocker] phase-acceptance: The requested audited HEAD is f6ef239, but the current HEAD is 11633db. The prerequisite results name ebec7d4. The run-artifact exception covers f6ef239, not the later picker_counts product commits. Refresh the prerequisite results against the current integrated HEAD and rerun acceptance. | CONTEST kept: The governed-path comparison finds no prose regression. It does find a change to the published index. The role exception covers test files and run artifacts, not a cross-track HTML change. Cause class: record drift."
+  ],
+  "nonblocking_findings": [
+    "N1 [Nit] phase-acceptance: The original Phase 2 Green family remains unrecorded. See plan.md:332–334 and green-8a2683f.log.",
+    "N2 [Nit] phase-acceptance: Historical guide regeneration lacks a raw comparison. The published guide note and template still match.",
+    "N3 [Nit] phase-acceptance: The original generator run changed the timestamp in bugfix.json outside the governed export file list. It changed no score value."
+  ],
+  "evidence": [
+    "F4 withdrawn: R10 was decided by the PM 2026-12-12 07:55: stays dropped. The PM kept the 575-word budget. This is owner approval for the text trim, not approval to delete files or data.",
+    "The same PM decision leaves R7 and R8 removed and keeps the eight hand-edited model pages (R9). No model page was deleted. The decision came through the orchestrator and is not yet in the committed site_prose spec or plan.",
+    "F1 remains withdrawn for the f6ef239 snapshot: the five passing ebec7d4 prerequisite results apply through the one run-artifact-only commit f6ef239. F5 concerns the later advance to 11633db, not that earlier exception.",
+    "git rev-parse HEAD at the start and after the inspection returned 11633dbc2698f0563a1ad23fd248d93a80d6ccd5. The worktree has a picker_counts plan edit and the three declared PM-owned untracked paths.",
+    "The f6ef239..11633db commits belong to picker_counts. Commits c6cbd43 and a99c00d change picker tests. Commit 30a70cb changes ingest.py and export-evidence.py. Commit 11018bf rewrites picker data and generated index rows. The other committed paths are under measure/.",
+    "The product diff names eight paths: docs/assets/data/evidence.json, model-guide.json and real-work.json; docs/index.html; harness/export-evidence.py and model-guide/ingest.py; harness/schedule-tests/ingest-known.test.ts and tests/meta/evidence-file.test.ts. README.md is unchanged.",
+    "Deviation: cross-track generated section, ruling of the orchestrator 2026-12-12. The scope check intersects the diff with 48 explicit governed paths. The only hit is docs/index.html. The two changed picker tests name neither removed page nor template.",
+    "The complete governed-path diff changes 2026-12-11 to 2026-12-12 in the Evidence date cells for test writing (line 49), print-book audit (line 51) and tooling (line 52). The normalized index and its eight note and lede paragraphs are identical. No new site_prose edit is necessary.",
+    "Independent FR-9 recount at f6ef239 and 11633db: 31 pages, 476 static words, 90 benchmark words and 8 tracks words, total 574 at both commits. The budget is 575. The date changes do not count.",
+    "F2 remains withdrawn: the seven 390 px probes and ranked-model card evidence are in ux-browser-review-ebec7d4.json. F3 remains withdrawn: plan.md:167 and measure/tech-debt.md:1141 track the stale pipeline tests.",
+    "The Phase 2 task SHAs, R1–R6, K1–K5, model generator comparison and Review A round 1 findings remain documented in phase-acceptance-p2-ebec7d4.json. No site_prose plan or generator changed since f6ef239.",
+    "A5 stays clear; the site_prose plan did not change in this range. The original Phase 2 range has no framework contract test, filter or registry change, so the framework-wide A3, A4, A6 and A7 checks remain out of scope.",
+    "All seven gate results below are historical results at ebec7d4. No test command or role gate ran for this re-review."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git log -1 --format='%H %P %s'; git status --short -> 11633db, picker_counts plan edit and three declared untracked paths",
+    "git diff --name-only f6ef239 HEAD -- docs harness README.md; git log --format='%h %s%n%b' --name-status f6ef239..HEAD -> eight picker_counts product/test paths and picker records",
+    "git diff --unified=0 f6ef239 HEAD -- docs/index.html; python3 -I compare 48 governed paths and normalize index date cells -> only the three listed date cells differ",
+    "python3 -I independently count FR-9 text from both committed trees and compare index notes and ledes -> both totals 574; all eight paragraphs identical",
+    "At ebec7d4, heavy-run prose-budget.test.ts -> exit 0; 28 tests passed",
+    "At ebec7d4, heavy-run one-header.test.ts -> exit 0; 8 tests passed",
+    "At ebec7d4, heavy-run update-pages.test.ts -> exit 0; 7 tests passed",
+    "At ebec7d4, heavy-run PROJECT_LINT -> exit 0",
+    "At ebec7d4, heavy-run PROJECT_CHECKS docs-ops-registration.test.ts -> exit 0; 11 tests passed",
+    "At ebec7d4, heavy-run PROJECT_CHECKS go-pricing-legacy-consumers.test.ts -> exit 0; 5 tests passed",
+    "At ebec7d4, heavy-run prose-budget-adversarial.test.ts -> exit 0; 19 tests passed"
+  ],
+  "changed_files": ["measure/runs/site_prose_20261206/phase-acceptance-p2-f6ef239b.json", "measure/runs/site_prose_20261206/phase-acceptance-p2-f6ef239b.log"],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "escalate_human",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high"
+}

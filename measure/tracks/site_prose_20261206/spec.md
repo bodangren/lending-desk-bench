@@ -498,15 +498,20 @@ Daniel owns deletion. The deletion set is the list R1 to R6 and nothing else.
   subsections.
 - R5 (FR-14): the "Limits" section.
 - R6 (FR-15): the two domain graphs on the model pages.
-- R7 (pending): the kicker of `docs/index.html`. The Phase 2 trim deleted it.
-  The line sits outside R1 to R6. It names no element of the page. Daniel
-  decides whether the line returns.
-- R8 (pending): the site footer caveat of `docs/index.html`. The Phase 2 trim
+- R7 (removed, approved by the PM 2026-12-12 07:55): the kicker of
+  `docs/index.html`. The Phase 2 trim deleted it.
+  The line sits outside R1 to R6. It names no element of the page. It stays
+  removed.
+- R8 (removed, approved by the PM 2026-12-12 07:55): the site footer caveat of
+  `docs/index.html`. The Phase 2 trim
   deleted it. The line sits outside R1 to R6. It is prose and no element of
-  the page carries it. Daniel decides whether the line returns.
-- R9 (owner decision, no waiting task): delete or keep the eight hand-edited
-  model pages of the Governed files. This track changes their prose and does
-  not delete them.
+  the page carries it. It stays removed.
+- R9 kept, nothing deleted (PM 2026-12-12 07:55): delete or keep the eight
+  hand-edited model pages of the Governed files. This track changes their
+  prose and does not delete them.
+- R10 (removed, approved by the PM 2026-12-12 07:55): the All models footer
+  link of the model pages. The Phase 2 trim dropped it. It stays removed, and
+  the 575-word budget stays.
 
 Daniel may reverse any item before the Phase 2 work starts. A reversal drops
 that requirement and its plan tasks. The other items stay in force. R7, R8 and

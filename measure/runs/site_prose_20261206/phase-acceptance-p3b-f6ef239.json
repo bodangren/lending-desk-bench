@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "role": "phase-acceptance",
+  "track": "site_prose_20261206",
+  "phase": "Phase 3b: Close the Review A findings",
+  "baseline_sha": "f6ef2395a53ca801f18ba53d38601fc1d56199d9",
+  "phase_base_sha": "45a6ec633fd3cd15dae4e6faefadfb35e4b2abd6",
+  "role_base_sha": "f6ef2395a53ca801f18ba53d38601fc1d56199d9",
+  "audited_head_sha": "f6ef2395a53ca801f18ba53d38601fc1d56199d9",
+  "status": "pass",
+  "summary": "Phase 3b passes at f6ef239. All five prerequisite results bind to its parent ebec7d4. The only later commit adds 20 run artifacts. The seven passing gate commands, 574-of-575 count, and extended 390 px UX evidence still apply.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "F2 [Major] mid-red: The counter does not read FIXTURE.rule. The independent count agrees with the fixture. Disposition: Late finding F2, plan.md:310.",
+    "F3 [Major] mid-red: The test omits some rendered notes and reads the wrong source for the Tracks history note. No wrong delivered note was found. Disposition: Late finding F3, plan.md:311.",
+    "F4 [Major] mid-red: The hero test checks the model fallback instead of the ranked summary. All current ranked summaries are empty. Disposition: Late finding F4, plan.md:312.",
+    "F5 [Major] jr-green: The guide note matches its source, but the published rebuild did not run. Disposition: Late finding F5, plan.md:313.",
+    "N1 [Nit] orchestrator: The Phase 3d notes correct the historical saved word count from 19 to 18. The current budget calculation is unaffected.",
+    "N2 [Nit] orchestrator: The Green log mislabels c1824b5 as both bases. It is the Green role base. The Phase 3b base is 45a6ec6."
+  ],
+  "evidence": [
+    "F1 withdrawn: Review A/B/C, adversarial and UX report pass with audited_head_sha and role_base_sha equal to ebec7d4a43a6f55205c671cd719d3a71d0397754. f6ef239 is its direct child and adds exactly 20 files under measure/runs/site_prose_20261206/. It qualifies under the runs-only exception. No wider waiver is needed.",
+    "The orchestrator reports that all five role gates passed at ebec7d4. I read the five JSON and log pairs and verified the status, binding and empty blocker and violation lists. I did not run the role gate.",
+    "The Git diff outside measure/runs/ is empty. The tracked tree is clean and HEAD is f6ef2395a53ca801f18ba53d38601fc1d56199d9. The three PM-owned untracked paths are untouched.",
+    "The historical coverage ruling in plan.md:765-770 remains a documented deviation. The current binding relies only on the explicit runs-only exception for f6ef239, not on that ruling.",
+    "Phase 3b tasks 3b.1, 3b.2 and 3b.3 remain [x] at 5607a34, 72fee5e and 93b630b. The former acceptance artifact verifies the four exact Red titles and historical Green exits. The distinction between the 45a6ec6 phase base and the c1824b5 Green role base still holds.",
+    "The five failed spec-review rounds and absence of a sixth round remain recorded. The committed amendments address the final F21 and F28 findings. The missing passing spec-review result is not a separate blocker for this phase.",
+    "The independent count at ebec7d4 was 476 static + 90 benchmark + 8 tracks = 574. The baseline is 5756 and the budget is 575. The count inputs and fixture are byte-identical at f6ef239.",
+    "F6 withdrawn: ux-browser-review-ebec7d4.json:36-38 retains seven 390/390 px checks and the ranked Qwen3.8 Flash view with 12 score tiles and 10 populated domain cards. The wide tables scroll locally. The two pre-existing UX defects remain debt.",
+    "F2-F5 remain late test or record findings under the stop rule. Neither their evidence nor current output changed. R10 stays a deferred owner item and no task waits on it.",
+    "All seven exact heavy-run commands were run one file at a time at ebec7d4. I checked the labeled counts and exits in phase-acceptance-p3b-ebec7d4.log:7-16 against the prior tool results. No relevant input changed, so I did not rerun them.",
+    "A5: The plan still has no PASS=N, FAIL=0 or all checks pass claim. The historical Phase 3b exit claims match the logs. The exact phase diff changes no framework contract test, filter or tracks registry."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git status --short; git log -1 --format='%H %P'",
+    "git diff --name-status ebec7d4 f6ef239 -> 20 added run artifacts; git diff --name-status ebec7d4 f6ef239 -- . ':(exclude)measure/runs/**' -> empty; git diff --check ebec7d4 f6ef239 -> exit 0",
+    "python3 -I: validate the five prerequisite JSON files and their exact HEAD binding; confirm only 20 run artifacts in the intervening commit",
+    "Retained at ebec7d4, heavy-run: site-tests/prose-budget.test.ts -> exit 0, Tests 28 passed (28)",
+    "Retained at ebec7d4, heavy-run: site-tests/one-header.test.ts -> exit 0, Tests 8 passed (8)",
+    "Retained at ebec7d4, heavy-run: model-guide-tests/update-pages.test.ts -> exit 0, Tests 7 passed (7)",
+    "Retained at ebec7d4, heavy-run: PROJECT_LINT -> exit 0",
+    "Retained at ebec7d4, heavy-run: PROJECT_CHECKS tests/meta/docs-ops-registration.test.ts -> exit 0, Tests 11 passed (11)",
+    "Retained at ebec7d4, heavy-run: PROJECT_CHECKS tests/meta/go-pricing-legacy-consumers.test.ts -> exit 0, Tests 5 passed (5)",
+    "Retained at ebec7d4, heavy-run: site-tests/prose-budget-adversarial.test.ts -> exit 0, Tests 19 passed (19)"
+  ],
+  "changed_files": [
+    "measure/runs/site_prose_20261206/phase-acceptance-p3b-f6ef239.json",
+    "measure/runs/site_prose_20261206/phase-acceptance-p3b-f6ef239.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis": "correctness", "score": 4, "evidence": "The unchanged count is 574 and ux-browser-review-ebec7d4.json:36-38 confirms populated ranked cards."},
+    {"axis": "test_meaning", "score": 3, "evidence": "The six suites pass, but prose-budget.test.ts:518-537 still misses render conditions."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "Git shows exactly 20 added run artifacts and no other path change from ebec7d4."},
+    {"axis": "evidence_quality", "score": 4, "evidence": "The five prerequisite JSON files bind to ebec7d4 and the seven gate exits are in phase-acceptance-p3b-ebec7d4.log:7-16."}
+  ],
+  "reviewer_ratings": [
+    {"reviewer_role": "review-a", "reviewer_route": "openai/gpt-6.2-sol#high", "agreed": true, "score": 4, "evidence": "review-a-ebec7d4.json keeps the routed blockers closed, and the recorded 574 count agrees."},
+    {"reviewer_role": "review-b", "reviewer_route": "opencode/deepseek-v4.1-flash#high", "agreed": true, "score": 4, "evidence": "The export and its consumers are unchanged through f6ef239 and both retained export checks pass."},
+    {"reviewer_role": "review-c", "reviewer_route": "opencode/hy4-flash-free#high", "agreed": true, "score": 4, "evidence": "The static nav contract corroborates the retained eight-case one-header run on the same published bytes."},
+    {"reviewer_role": "adversarial", "reviewer_route": "openai/gpt-6.2-sol#high", "agreed": true, "score": 5, "evidence": "The retained adversarial command at the rebound HEAD reports 19 passed with exit 0."}
+  ]
+}

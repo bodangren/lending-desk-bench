@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "role": "phase-acceptance",
+  "track": "site_prose_20261206",
+  "phase": "Phase 3: Review, acceptance and closeout",
+  "baseline_sha": "f6ef2395a53ca801f18ba53d38601fc1d56199d9",
+  "phase_base_sha": "eb9c7c95f4c09f0e93fcdeaf3092fda167422fd4",
+  "role_base_sha": "f6ef2395a53ca801f18ba53d38601fc1d56199d9",
+  "audited_head_sha": "f6ef2395a53ca801f18ba53d38601fc1d56199d9",
+  "status": "pass",
+  "summary": "Run 10306 accepts Phase 3 at f6ef239. All five prerequisites pass at ebec7d4. The only later commit adds 20 run records. The 390 px checks and seven gate exits apply unchanged. The prose count remains 574 of 575 words.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "N1 [Nit] track record: The registry row at measure/tracks.md:16 still says Phase 3b fix round. The status checker identifies Phase 3c as the open phase.",
+    "N2 [Nit] Phase 3b test and record gaps: Plan.md:310–313 routes the fixture rule, shared-note coverage, ranked hero case and guide rebuild evidence to debt."
+  ],
+  "evidence": [
+    "F1 withdrawn: I verified all five replacement prerequisite JSONs bind to ebec7d4 and report pass with no blockers or violations. Git shows exactly one intervening commit, f6ef239. It changes only 20 paths under measure/runs/site_prose_20261206/.",
+    "HEAD and role base equal f6ef2395a53ca801f18ba53d38601fc1d56199d9. Parent ebec7d4 is the prerequisite target. Phase base eb9c7c9 records Phase 2 task 2.11, whose implementation commit is 48e0e57.",
+    "The five prerequisites are Review A, Review B, Review C, adversarial testing and UX browser review. Their result and log pairs are committed at f6ef239. The orchestrator reports all five role gates passed at ebec7d4.",
+    "The tree did not change outside measure/runs/ after ebec7d4. The seven scoped gate exits at ebec7d4 still apply. The six test files contain no reference to the new run records.",
+    "Historical coverage deviation: plan.md:765–770 records the product-coverage ruling for the older f99d56d audits. Git confirms only the new adversarial test changed outside measure/ before ebec7d4. The accepted binding now uses the rebound results and the runs-only exception, not that broader ruling.",
+    "Phase 3 contains only task 3.1 [x]. Commit 2bfbb12 preserves the historical Review A failure at b300fbf. Tasks 3.2 to 3.7 have successors in Phase 3c. The status checker lists only Phase 3c, with 7 of 12 tasks remaining.",
+    "The two fix rounds remain Phase 3b and Phase 3d. The rebound Review A records all five routed blockers closed. The base failure-mode fallback and the A–H and coverage notes remain in the unchanged product.",
+    "F2 withdrawn: The rebound UX result preserves seven browser measurements of 390/390 px. The ranked Qwen3.8 Flash page shows ten populated domain cards and twelve score tiles. Wide tables scroll inside their wrappers.",
+    "The Soft score cut-off and missing Models active style remain baseline defects. The UX result separates those defects from the 390 px checks. The product has not changed.",
+    "F3 withdrawn: Plan.md:310–313 routes the late Phase 3b test and rebuild gaps to debt. The live Tracks history note names its heading, and the guide note equals its template text. The gaps do not establish a wrong product result. R10 remains a separate owner item.",
+    "The independent count at ebec7d4 gives 5390 static + 344 benchmark + 22 tracks = 5756 at base. Current 476 static + 90 benchmark + 8 tracks = 574. Git parity carries that count to f6ef239.",
+    "All seven commands at ebec7d4 exited 0: prose-budget 28, one-header 8, update-pages 7, docs-ops-registration 11, go-pricing-legacy-consumers 5, adversarial 19, and PROJECT_LINT.",
+    "A5: No blanket passing claim appears in the Phase 3 plan. The historical fail result is intact. The registry change carries no resolution claim for this track. The diff changes no framework contract test or filter, so A3, A4 and A7 are out of scope."
+  ],
+  "commands": [
+    "git rev-parse HEAD HEAD^ f6ef239 eb9c7c9; git status --short",
+    "git show --stat --oneline f6ef239; git diff --name-only ebec7d4 f6ef239; git diff --quiet ebec7d4 f6ef239 -- . ':!measure/runs' (exit 0)",
+    "python3 -I: validate the five prerequisite result identities, all 20 intervening paths and the retained mobile result",
+    "python3 ~/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py status --repo /home/daniebo/Desktop/lending-desk-bench",
+    "git diff --name-status f99d56d..ebec7d4 -- . ':!measure'; git show 2bfbb12:measure/runs/site_prose_20261206/review-a-b300fbf.json",
+    "rg -ni 'pass\\s*=\\s*[0-9]+.*fail\\s*=\\s*0|all checks pass' measure/tracks/site_prose_20261206/plan.md (no match)",
+    "Read phase-acceptance-p3-ebec7d4.log:19–29 for the seven recorded heavy-run commands and exits. No gate reran."
+  ],
+  "changed_files": [
+    "measure/runs/site_prose_20261206/phase-acceptance-p3-f6ef239.json",
+    "measure/runs/site_prose_20261206/phase-acceptance-p3-f6ef239.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis": "correctness", "score": 4, "evidence": "The checker finds no open Phase 3 task, and the unchanged prose tree remains at 574 of 575 words."},
+    {"axis": "test_meaning", "score": 4, "evidence": "The six isolated test files pass 78 cases, and plan.md:310–313 records the remaining coverage gaps."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "git diff --quiet ebec7d4 f6ef239 outside measure/runs/ exits 0."},
+    {"axis": "evidence_quality", "score": 5, "evidence": "The five prerequisite JSONs name ebec7d4, and phase-acceptance-p3-ebec7d4.log records each gate exit."}
+  ],
+  "reviewer_ratings": [
+    {"reviewer_role": "review-a", "reviewer_route": "openai/gpt-6.2-sol#high", "agreed": true, "score": 5, "evidence": "The rebound result names ebec7d4 and retains the verified 574-of-575 count and the five routed fixes."},
+    {"reviewer_role": "review-b", "reviewer_route": "opencode/deepseek-v4.1-flash#high", "agreed": true, "score": 4, "evidence": "The rebound result describes the unchanged export, and Git confirms no product change after its target."},
+    {"reviewer_role": "review-c", "reviewer_route": "opencode/hy4-flash-free#high", "agreed": true, "score": 4, "evidence": "The prior static nav result holds on unchanged markup, and the browser audit records the baseline active-style difference."},
+    {"reviewer_role": "adversarial", "reviewer_route": "openai/gpt-6.2-sol#high", "agreed": true, "score": 5, "evidence": "The ebec7d4 acceptance log independently records 19 passes for the unchanged adversarial file."}
+  ]
+}

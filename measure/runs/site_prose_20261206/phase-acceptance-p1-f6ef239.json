@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "role": "phase-acceptance",
+  "track": "site_prose_20261206",
+  "phase": "Phase 1: Prose budget and removal tests",
+  "baseline_sha": "f6ef2395a53ca801f18ba53d38601fc1d56199d9",
+  "phase_base_sha": "15c3f94e3512dbfcf7a02a900901096e2b1c36a7",
+  "role_base_sha": "f6ef2395a53ca801f18ba53d38601fc1d56199d9",
+  "audited_head_sha": "f6ef2395a53ca801f18ba53d38601fc1d56199d9",
+  "status": "pass",
+  "summary": "Phase 1 passes at f6ef239. All five prerequisites pass at its parent ebec7d4. The single intervening commit changes only run records. The seven gate exits carry forward. The late test findings remain nonblocking.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "F3 [Nit] phase-acceptance: The Phase 1 case does not assert model-card content. The extended UX confirms populated ranked cards. See plan.md:64 and measure/tech-debt.md:1062.",
+    "F4 [Nit] phase-acceptance: The obsolete preview test expects retired outputs. This remains test debt. See plan.md:65 and measure/tech-debt.md:1063,1141.",
+    "F5 [Nit] phase-acceptance: The board-note and Results import assertions use substrings. This remains test debt. See plan.md:66 and measure/tech-debt.md:1064."
+  ],
+  "evidence": [
+    "F1 withdrawn: The five matching review-a, review-b, review-c, adversarial, and UX JSON files report pass at ebec7d4a43a6f55205c671cd719d3a71d0397754. They have no blockers or violations. Git confirms the only intervening commit f6ef239 adds 20 files under measure/runs/site_prose_20261206/. It qualifies for the same-HEAD exception.",
+    "F2 withdrawn: Plan.md:138 cites the reachable record commit 8a2683f. Plan.md:163 distinguishes the old log reference f8bdced and the pre-Red HEAD 15c3f94.",
+    "Git confirms the Phase 1 range 15c3f94..8a2683f changes three test files, one fixture, the plan, and five Red logs. Tasks 1.1–1.6 cite 0415b37. Task 1.7 cites 8a2683f.",
+    "Tasks 1.1 and 1.2 cover the count and note shape. Tasks 1.3–1.5 cover removals. Task 1.6 updates the two owned test callers. Task 1.7 records Red. FR-4, FR-5, FR-7, and FR-8 also rely on later lint, review, and regeneration evidence.",
+    "The historical single-file logs record 11/8, 3/5, and 4/3 failed/passed. The combined log records 18/16 and names the same 18 failures. Later note cases address the historical Review A F3–F8 findings.",
+    "F3–F5 name test assertions rather than wrong output from a Phase 1 product file. The plan routes each to tech debt. These findings do not qualify for the wrong-result exception in contracts.md:170–176.",
+    "The rebound UX report records seven 390/390 px documents, local table scroll, and 12 score tiles and 10 populated cards on ranked Qwen3.8 Flash. The chart clipping and missing Models highlight remain baseline debt. Browser review does not apply to historical Phase 1.",
+    "The earlier product-tree deviation remains recorded in plan.md:765–770. The rebound audits resolve binding without using that broader rule. Review A, adversarial, UX, and acceptance share an OpenAI family. Review A and Review B use different families.",
+    "The excluded-scope diff from ebec7d4 to f6ef239 exits 0 outside measure/runs/. The seven focused gate results from phase-acceptance-p1-ebec7d4.log:14–21 apply. No command was rerun for this rebind.",
+    "A5: The current plan contains no all-checks-pass or PASS=N/FAIL=0 claim. The historical Phase 1 Red claims match the labeled logs. The exact Phase 1 diff changes no framework contract test, filter, or registry surface.",
+    "Git reported the declared PM-owned untracked paths only. This role did not run the role gate or make a commit."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git status --short; git log -1 --format='%H %P %s'",
+    "git diff --name-status ebec7d4 f6ef239 -> 20 added run records; git diff --exit-code ebec7d4 f6ef239 -- . ':!measure/runs/**' -> exit 0",
+    "python3 -I JSON binding check -> five passing prerequisites at ebec7d4; all blocking and violation arrays empty",
+    "git diff --name-status 15c3f94..8a2683f; rg -in 'PASS=[0-9]+.*FAIL=0|all (checks|tests|gates) pass' measure/tracks/site_prose_20261206/plan.md -> no matches for the pass-claim search",
+    "Carried gate at ebec7d4 via heavy-run: plan.md:51 -> exit 0; Test Files 1 passed (1); Tests 28 passed (28)",
+    "Carried gate at ebec7d4 via heavy-run: plan.md:52 -> exit 0; Test Files 1 passed (1); Tests 8 passed (8)",
+    "Carried gate at ebec7d4 via heavy-run: plan.md:53 -> exit 0; Test Files 1 passed (1); Tests 7 passed (7)",
+    "Carried gate at ebec7d4 via heavy-run: PROJECT_LINT per strategy section 3.3 -> exit 0; no output",
+    "Carried gate at ebec7d4 via heavy-run: plan.md:56 -> exit 0; Test Files 1 passed (1); Tests 11 passed (11)",
+    "Carried gate at ebec7d4 via heavy-run: plan.md:57 -> exit 0; Test Files 1 passed (1); Tests 5 passed (5)",
+    "Carried gate at ebec7d4 via heavy-run: site-tests/prose-budget-adversarial.test.ts with BENCH_META=1 and --maxWorkers=1 -> exit 0; Test Files 1 passed (1); Tests 19 passed (19)"
+  ],
+  "changed_files": ["measure/runs/site_prose_20261206/phase-acceptance-p1-f6ef239.json", "measure/runs/site_prose_20261206/phase-acceptance-p1-f6ef239.log"],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis": "correctness", "score": 4, "evidence": "The three Phase 1 gate files pass at ebec7d4, and f6ef239 leaves the test inputs unchanged."},
+    {"axis": "test_meaning", "score": 3, "evidence": "The historical combined Red log records 18 failures, and plan.md:64–66 records the known test gaps."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "Git shows that 0415b37 changes only three tests and one fixture."},
+    {"axis": "evidence_quality", "score": 5, "evidence": "Plan.md:138, the seven gate exit codes, and the 20-path range check bind the evidence to the accepted HEAD."}
+  ],
+  "reviewer_ratings": [
+    {"reviewer_role": "review-a", "reviewer_route": "openai/gpt-6.2-sol#high", "agreed": true, "score": 4, "evidence": "review-a-ebec7d4.json retains the Phase 3d verdict, and the prior 28-case prose run remains applicable."},
+    {"reviewer_role": "review-b", "reviewer_route": "opencode/deepseek-v4.1-flash#high", "agreed": true, "score": 4, "evidence": "The update test at ebec7d4 and unchanged product tree support the scoped review-b-ebec7d4.json verdict."},
+    {"reviewer_role": "review-c", "reviewer_route": "opencode/hy4-flash-free#high", "agreed": true, "score": 4, "evidence": "The carried header and update runs support the static navigation and pipeline checks in review-c-ebec7d4.json."},
+    {"reviewer_role": "adversarial", "reviewer_route": "openai/gpt-6.2-sol#high", "agreed": true, "score": 5, "evidence": "The 19-case adversarial command passed at ebec7d4, and its source is unchanged at f6ef239."}
+  ]
+}

@@ -1,0 +1,40 @@
+Route: openai/gpt-6.2-sol#high
+run_id: 10306
+Audited HEAD and role base: f6ef2395a53ca801f18ba53d38601fc1d56199d9
+Phase base: eb9c7c95f4c09f0e93fcdeaf3092fda167422fd4
+Prerequisite target: ebec7d4a43a6f55205c671cd719d3a71d0397754
+
+F1 withdrawn: All five rebound prerequisite results pass at ebec7d4 with no blockers or violations.
+The only later commit, f6ef239, adds 20 files under measure/runs/site_prose_20261206/.
+Git reports no change in any other path. This commit meets the prerequisite exception.
+The prior broad coverage ruling remains in plan.md:765–770. This acceptance uses the new audit bindings instead.
+
+Phase 3 contains only 3.1 [x]. The historical Review A failure remains in commit 2bfbb12.
+No stray task remains. The checker identifies Phase 3c as the open phase for this track.
+F2 withdrawn: Seven browser probes show 390/390 px. Ranked Qwen3.8 Flash shows ten populated domain cards and twelve score tiles.
+F3 withdrawn: Plan.md:310–313 routes late test and rebuild gaps to debt. The current findings establish no wrong live output.
+The independent count remains 574 of 575 words. No blanket test-pass claim appears in the Phase 3 plan.
+
+The following heavy-run results are from ebec7d4. No gate reran at f6ef239.
+site-tests/prose-budget.test.ts: 28 passed; exit 0.
+site-tests/one-header.test.ts: 8 passed; exit 0.
+model-guide-tests/update-pages.test.ts: 7 passed; exit 0.
+PROJECT_CHECKS tests/meta/docs-ops-registration.test.ts: 11 passed; exit 0.
+PROJECT_CHECKS tests/meta/go-pricing-legacy-consumers.test.ts: 5 passed; exit 0.
+PROJECT_LINT: exit 0.
+site-tests/prose-budget-adversarial.test.ts: 19 passed; exit 0.
+Source: phase-acceptance-p3-ebec7d4.log:19–29. No broad suite, aggregate suite or role gate ran.
+
+MEASURE_AGENT_RESULT
+role: phase-acceptance
+status: complete
+track: site_prose_20261206
+phase: Phase 3: Review, acceptance and closeout
+commits: none
+tests_run: Seven scoped heavy-run exits of 0 at ebec7d4 apply unchanged; six test files passed 78 tests and PROJECT_LINT passed. No rerun.
+files_changed: phase-acceptance-p3-f6ef239.json and phase-acceptance-p3-f6ef239.log
+plan_updates: none
+known_failures: none blocking
+handoff: Record the passing Phase 3 result at f6ef239. The orchestrator runs the role gate for task 3c.6c.
+END_MEASURE_AGENT_RESULT
+RESULT: PASS

@@ -1,0 +1,45 @@
+Run ID: 10302
+Route: openai/gpt-6.2-sol#high
+Phase base: f9aeefb7c826470fecca1e53d51da562884f6f8b
+Role base and audited HEAD: f6ef2395a53ca801f18ba53d38601fc1d56199d9
+Final verdict: PASS.
+
+F1 withdrawn: All five prerequisite results pass and name ebec7d4 as their audited HEAD.
+The only later commit is f6ef239, which adds 20 files under measure/runs/site_prose_20261206/.
+No input file for the gate commands changed. The run-record exception applies.
+The wider plan ruling remains documented. It was not needed for this result.
+F2 withdrawn: Seven browser probes show 390/390 px with local table scroll.
+The ranked model shows 10 populated domain cards and 12 populated score tiles.
+The two baseline UX defects and late test findings remain in measure/tech-debt.md.
+
+Verified gate records at ebec7d4: phase-acceptance-p1-ebec7d4.log:14-21 and phase-acceptance-p3b-ebec7d4.log:7-16.
+The logs report one file at a time with TMPDIR=/tmp/pg-green and set -o pipefail through heavy-run.
+- site-tests/prose-budget.test.ts: exit 0; Tests 28 passed (28).
+- site-tests/one-header.test.ts: exit 0; Tests 8 passed (8).
+- model-guide-tests/update-pages.test.ts: exit 0; Tests 7 passed (7).
+- PROJECT_LINT: exit 0.
+- tests/meta/docs-ops-registration.test.ts: exit 0; Tests 11 passed (11).
+- tests/meta/go-pricing-legacy-consumers.test.ts: exit 0; Tests 5 passed (5).
+- site-tests/prose-budget-adversarial.test.ts: exit 0; Tests 19 passed (19).
+All six Vitest commands report Test Files 1 passed (1).
+This role verified the evidence at identical inputs and did not repeat these commands.
+
+Independent count: 476 static + 90 benchmark + 8 tracks = 574.
+Baseline: 5390 static + 344 benchmark + 22 tracks = 5756. Budget: 575.
+Both Phase 3d tasks cite reachable shas. The Red and Green logs match their plan claims.
+Source and committed data confirm the restored fallback, scope of the verdict notes, and five empty export keys.
+No role gate ran in this role.
+
+MEASURE_AGENT_RESULT
+role: phase-acceptance
+status: complete
+track: site_prose_20261206
+phase: Phase 3d: Close the Review A round 2 findings
+commits: none
+tests_run: Verified ebec7d4 logs against unchanged inputs: seven exits 0; six Vitest files with 28, 8, 7, 11, 5 and 19 passes. Independent count at f6ef239: 574 of 575.
+files_changed: measure/runs/site_prose_20261206/phase-acceptance-p3d-f6ef239.json; measure/runs/site_prose_20261206/phase-acceptance-p3d-f6ef239.log
+plan_updates: none
+known_failures: none in Phase 3d; F1 and F2 withdrawn
+handoff: Accept exactly f6ef2395a53ca801f18ba53d38601fc1d56199d9. The only allowed intervening commit from the prerequisite HEAD is f6ef239, which adds run records only. The orchestrator runs the role gate.
+END_MEASURE_AGENT_RESULT
+RESULT: PASS
