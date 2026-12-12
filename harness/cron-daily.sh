@@ -1331,7 +1331,7 @@ if (fs.existsSync(recordPath)) {
   EVIDENCE_ARGS=(--out "$ROOT/docs/assets/data/evidence.json")
   for path in "${PUBLISH_ALLOW[@]}"; do
     case "$path" in
-      "docs/assets/data/benchmark.json"|"docs/assets/data/bugfix.json"|"docs/assets/data/model-guide.json"|"docs/assets/data/real-work.json"|"docs/assets/data/tracks.json"|"docs/assets/data/evidence.json"|"docs/index.html")
+      "docs/assets/data/benchmark.json"|"docs/assets/data/bugfix.json"|"docs/assets/data/model-guide.json"|"docs/assets/data/real-work.json"|"docs/assets/data/review.json"|"docs/assets/data/tracks.json"|"docs/assets/data/evidence.json"|"docs/index.html")
         EVIDENCE_ARGS+=(--job-output "$path")
         ;;
     esac
