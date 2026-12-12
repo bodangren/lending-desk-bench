@@ -1,0 +1,22 @@
+Route: openai/gpt-6.2-sol#high (run_id 10305)
+Accepted HEAD and role base: 95a25fd1bad642cc6b18afa29296a43d1de479bf. Phase base: 8a2683f320e942db42f16bc5974397fde3a3bdca.
+F5 withdrawn. Five prerequisite results pass at 14a30f4. Commit 95a25fd adds only their ten run artifacts and qualifies for the exception.
+F4 withdrawn. R10 was decided by the PM 2026-12-12 07:55: stays dropped. R7 and R8 stay removed. R9 is kept. The 575-word budget stays.
+F3 remains in tech debt. F2 stays closed by the seven 390 px probes and ranked-model cards.
+Deviation: cross-track generated section, ruling of the orchestrator 2026-12-12. Only three generated Evidence dates changed in docs/index.html. All notes and ledes match.
+Independent count: 476 static + 90 benchmark + 8 tracks = 574 of 575.
+Fresh heavy-run results at 95a25fd, one file per command: prose-budget exit 0, 28 passed; one-header exit 0, 8 passed; update-pages exit 0, 7 passed.
+Historical heavy-run results at ebec7d4: prose-budget 28, one-header 8, update-pages 7, lint, checks 11 and 5, and adversarial 19. All seven commands exit 0.
+MEASURE_AGENT_RESULT
+role: phase-acceptance
+status: complete
+track: site_prose_20261206
+phase: Phase 2: Trim the prose and remove the extraneous elements
+commits: none
+tests_run: fresh prose-budget 28, one-header 8, update-pages 7 passed; seven historical gate commands at ebec7d4 exit 0
+files_changed: phase-acceptance-p2-95a25fd.json, phase-acceptance-p2-95a25fd.log
+plan_updates: none
+known_failures: none in the acceptance gates
+handoff: Record Phase 2 acceptance at 95a25fd in task 3c.6b. The orchestrator runs the role gate.
+END_MEASURE_AGENT_RESULT
+RESULT: PASS

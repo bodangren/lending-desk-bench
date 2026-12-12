@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "role": "phase-acceptance",
+  "track": "site_prose_20261206",
+  "phase": "Phase 2: Trim the prose and remove the extraneous elements",
+  "baseline_sha": "95a25fd1bad642cc6b18afa29296a43d1de479bf",
+  "phase_base_sha": "8a2683f320e942db42f16bc5974397fde3a3bdca",
+  "role_base_sha": "95a25fd1bad642cc6b18afa29296a43d1de479bf",
+  "audited_head_sha": "95a25fd1bad642cc6b18afa29296a43d1de479bf",
+  "status": "pass",
+  "summary": "Run 10305 accepts Phase 2 at 95a25fd. All five prerequisite results apply through the run-artifact-only advance. The prose count is 574 of 575, all three owned files pass again, and the owner decision closes R10.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "N1 [Nit] phase-acceptance: The original Phase 2 Green family remains unrecorded. See plan.md:332–334 and green-8a2683f.log.",
+    "N2 [Nit] phase-acceptance: The historical guide regeneration lacks a raw output comparison. The committed guide note and its template match.",
+    "N3 [Nit] phase-acceptance: The original generator run changed the timestamp in bugfix.json outside the governed export file list. It changed no score value."
+  ],
+  "evidence": [
+    "F5 withdrawn: Current HEAD and role base are 95a25fd1bad642cc6b18afa29296a43d1de479bf. Review A, B and C, adversarial and UX each report pass at 14a30f4786c01a6b5a5f349f37f2f2a2a50a15f6 with no blockers or violation entries.",
+    "The one commit after 14a30f4 is 95a25fd. It adds exactly ten JSON and log files under measure/runs/site_prose_20261206/. This commit qualifies for the run-artifact exception. The audit accepts 95a25fd, not an earlier product snapshot.",
+    "F4 withdrawn: R10 was decided by the PM 2026-12-12 07:55: stays dropped. Spec.md:501–518 and plan task 3c.8 record that R7 and R8 stay removed, R9 is kept, and the 575-word budget stays.",
+    "F3 remains withdrawn: plan.md:167 and measure/tech-debt.md:1141 route the obsolete pipeline assertions to tech debt. The current owned pipeline file passes all seven cases.",
+    "F2 remains withdrawn: ux-browser-review-14a30f4.json:34–35 cites seven 390/390 px measurements, 10 populated ranked domain cards and 12 score tiles. Wide tables scroll inside their wrappers. The base chart clipping and Models highlight remain in tech debt.",
+    "Deviation: cross-track generated section, ruling of the orchestrator 2026-12-12. Of 48 explicit governed paths, only docs/index.html changed since f6ef239. Neither changed picker test names a removed page or template.",
+    "The complete governed diff changes the Evidence dates at docs/index.html:49, :51 and :52 from 2026-12-11 to 2026-12-12. The rows are test writing, print-book audit and tooling. All eight index note and lede paragraphs match. The other seven changed paths belong to picker_counts.",
+    "Independent FR-9 count at 95a25fd: 31 pages, 476 static words, 90 benchmark words and 8 tracks words. The total is 574 at both f6ef239 and 95a25fd. It matches the fixture and is one below the 575 limit.",
+    "The Phase 2 base is 8a2683f, the parent of cbfbb9a. All 11 Phase 2 tasks are [x] with SHAs that match green-8a2683f.log:8–10. The historical implementation range is 8a2683f..48e0e57.",
+    "The static findings and file references in phase-acceptance-p2-ebec7d4.json still apply. The four removed HTML and template paths are absent. R1–R6 and K1–K5 remain in force. The guide Evidence cells remain text with no link to the deleted pages.",
+    "Review A round 1 F1–F8 fixes remain in place, including page-owned labels and the restored failure-mode list and fallback. F9 is resolved by the recorded PM decision on R7 and R8.",
+    "A5: No matching PASS=N, FAIL=0 or all-checks-pass claim is present. Phase 2's historical gate tallies match the labeled logs. The exact Phase 2 diff changed no framework contract tests, filters or tracker registry. A3, A4, A6 and A7 are out of scope.",
+    "The three owned files ran again at 95a25fd, one file at a time through heavy-run with TMPDIR=/tmp/pg-green and pipefail. The lint inputs, check files, relevant export source and adversarial test match ebec7d4. The seven historical exits are cited below.",
+    "No broad site suite, aggregate logic suite or separate role gate ran. The tracked worktree stayed clean."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git log -1 --format='%H %P %s'; git status --short -> 95a25fd, parent 14a30f4, only PM-owned untracked paths",
+    "git diff --name-only 14a30f4 95a25fd; git diff --exit-code 14a30f4 95a25fd -- . ':!measure/runs/**' -> ten run artifacts, no other changes",
+    "python3 -I parse of five 14a30f4 audit JSON and log pairs -> five passes, same audited SHA, no blockers or violations",
+    "git diff --name-status f6ef239 95a25fd -- docs harness README.md; git diff --unified=0 f6ef239 95a25fd -- docs/index.html -> eight picker paths, three date substitutions in the only governed file",
+    "python3 -I independent recount and note comparison -> 574 at both commits; eight matching index note and lede paragraphs",
+    "At 95a25fd, heavy-run exact plan line 51 -> exit 0; Test Files 1 passed (1), Tests 28 passed (28)",
+    "At 95a25fd, heavy-run exact plan line 52 -> exit 0; Test Files 1 passed (1), Tests 8 passed (8)",
+    "At 95a25fd, heavy-run exact plan line 53 -> exit 0; Test Files 1 passed (1), Tests 7 passed (7)",
+    "At ebec7d4, heavy-run prose-budget.test.ts -> exit 0; 28 tests passed",
+    "At ebec7d4, heavy-run one-header.test.ts -> exit 0; 8 tests passed",
+    "At ebec7d4, heavy-run update-pages.test.ts -> exit 0; 7 tests passed",
+    "At ebec7d4, heavy-run PROJECT_LINT -> exit 0; no output",
+    "At ebec7d4, heavy-run PROJECT_CHECKS docs-ops-registration.test.ts -> exit 0; 11 tests passed",
+    "At ebec7d4, heavy-run PROJECT_CHECKS go-pricing-legacy-consumers.test.ts -> exit 0; 5 tests passed",
+    "At ebec7d4, heavy-run prose-budget-adversarial.test.ts -> exit 0; 19 tests passed"
+  ],
+  "changed_files": ["measure/runs/site_prose_20261206/phase-acceptance-p2-95a25fd.json", "measure/runs/site_prose_20261206/phase-acceptance-p2-95a25fd.log"],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "openai/gpt-6.2-sol#high",
+  "ratings": [
+    {"axis": "correctness", "score": 5, "evidence": "The independent count is 574, the three owned files pass, and spec.md:501–518 records the approved text trims."},
+    {"axis": "test_meaning", "score": 4, "evidence": "The 43 owned cases pass at 95a25fd, and the stale pipeline tests remain separately tracked at plan.md:167."},
+    {"axis": "scope_discipline", "score": 4, "evidence": "Only the three picker-generated Evidence dates change in governed product files since f6ef239."},
+    {"axis": "evidence_quality", "score": 5, "evidence": "The five prerequisite bindings, ten-path commit, seven historical exits and three fresh results have command evidence."}
+  ],
+  "reviewer_ratings": [
+    {"reviewer_role": "review-a", "reviewer_route": "openai/gpt-6.2-sol#high", "agreed": true, "score": 5, "evidence": "The independent recount reproduces the bound Review A count of 574."},
+    {"reviewer_role": "review-b", "reviewer_route": "opencode/deepseek-v4.1-flash#high", "agreed": true, "score": 5, "evidence": "The current spec at lines 512–518 confirms the approved R10 disposition cited by Review B."},
+    {"reviewer_role": "review-c", "reviewer_route": "opencode/hy4-flash-free#high", "agreed": true, "score": 5, "evidence": "The fresh nav and pipeline tests confirm the still-valid Review C wiring checks."},
+    {"reviewer_role": "adversarial", "reviewer_route": "openai/gpt-6.2-sol#high", "agreed": true, "score": 4, "evidence": "The 19-case log and unchanged adversarial test support the bound verdict."}
+  ]
+}

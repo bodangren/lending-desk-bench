@@ -900,13 +900,33 @@ acceptance at 0f9c23d applied the same rule.
   prerequisite results bind to its parent `ebec7d4`, and the later cross-track
   commits change the published index date cells only (run 10305). Late
   findings F3 to F5 go to tech-debt (the Phase 1 late findings above).
-- [ ] 3c.6b Phase acceptance for Phase 2. Check the closed Phase 2 against the
+- [x] 3c.6b Phase acceptance for Phase 2. Check the closed Phase 2 against the
   spec and the plan. Run the same gate values one file at a time. The role
   writes
   `measure/runs/site_prose_20261206/phase-acceptance-p2-<short head>.json`.
   The role gate runs with
   `--phase "Phase 2: Trim the prose and remove the extraneous elements"`. Owner
   role: phase-acceptance.
+  Evidence (route `openai/gpt-6.2-sol#high`, run_id 10305): status pass at
+  `95a25fd`; the audited HEAD and the role base are equal. Artifacts
+  `measure/runs/site_prose_20261206/phase-acceptance-p2-95a25fd.json` and
+  `phase-acceptance-p2-95a25fd.log`. Zero blocking findings. The role gate
+  prints `PASS: phase-acceptance gate passed` and exits 0; the orchestrator ran
+  it with the Phase 2 heading and the baseline
+  `8a2683f320e942db42f16bc5974397fde3a3bdca`. Fresh gates at `95a25fd`, one
+  file at a time through `heavy-run.sh`: `prose-budget` exits 0 with 28
+  passed, `one-header` exits 0 with 8 passed, `update-pages` exits 0 with 7
+  passed. The independent FR-9 recount is 574 of 575 words. The five
+  prerequisite results bind to `14a30f4`; `95a25fd` adds only their ten run
+  artifacts, which the orchestrator ruling of 2026-12-12 (coverage of record
+  commits) covers. The PM decided R10 on 2026-12-12 07:55: the link stays
+  dropped. Nonblocking N1 to N3 are nits on the unrecorded Phase 2 Green
+  family, the raw comparison of the guide regeneration and the `bugfix.json`
+  timestamp. History: earlier blocked results
+  `phase-acceptance-p2-a6a24fa.{json,log}`,
+  `phase-acceptance-p2-ebec7d4.{json,log}` (F1 and F4),
+  `phase-acceptance-p2-f6ef239.{json,log}` (R10 pending) and
+  `phase-acceptance-p2-f6ef239b.{json,log}` (the current-HEAD requirement).
 - [x] 3c.6c `8cbae04` Phase acceptance for Phase 3. Check the closed Phase 3 against the
   spec and the plan. Run the same gate values one file at a time. The role
   writes
