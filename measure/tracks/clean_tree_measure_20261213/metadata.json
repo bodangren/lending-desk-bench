@@ -1,0 +1,24 @@
+{
+  "id": "clean_tree_measure_20261213",
+  "title": "The evidence exporter ignores dirty Measure files",
+  "description": "check_clean_tree in harness/export-evidence.py ignores every changed or untracked path under measure/ in both of its branches. Measure files are session records, never an evidence input. A dirty path outside measure/ still exits 2.",
+  "type": "Bug",
+  "status": "in progress",
+  "created": "2026-12-13",
+  "author_model": "claude-agent/sonnet#high",
+  "lane": "light",
+  "outcome": "bench-evidence",
+  "funding": "funded",
+  "source": {
+    "method": "PM order of 2026-12-13 01:10, decision 3.",
+    "evidence": "The daily job lending-desk-daily failed on 2026-12-12 with 'evidence: exporter exited 2'. check_clean_tree refused the uncommitted edits of measure/tech-debt.md and measure/tracks/review_json_refresh_20261212/plan.md. A session edits these Measure board files while a track runs.",
+    "dependencies": [],
+    "related_tracks": [
+      "review_json_refresh_20261212"
+    ],
+    "scope": [
+      "check_clean_tree in harness/export-evidence.py",
+      "Red cases in harness/tests/meta/evidence-file.test.ts"
+    ]
+  }
+}

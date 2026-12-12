@@ -1,0 +1,92 @@
+# Implementation plan — clean_tree_measure_20261213
+
+The evidence exporter ignores dirty Measure files. Spec: `spec.md`.
+Test strategy: `test-strategy.md`. Base commit: `cc15331`.
+
+Origin: the daily job failed on 2026-12-12 with `evidence: exporter exited 2`
+(PM order of 2026-12-13 01:10, decision 3).
+
+This is a light track. It has one Review A round. It has no Review B, Review
+C, UX review, adversarial round, phase acceptance, or final acceptance.
+Section 5 of `test-strategy.md` gives the reason for each role.
+
+The checkout holds untracked paths that are not the work of this track:
+`.opencode/`, `harness/harness/`, and `harness/wt.txt`. The PM owns them.
+Leave them alone. Stage by explicit path only. Do not push. Do not touch the
+timer. Do not run `harness/cron-daily.sh`.
+
+## Marker use
+
+- `[ ]` marks a task that is open and not started.
+- `[~]` marks the task that is open now.
+- `[x]` marks a task that is done. Its line carries a commit SHA or an
+  `Evidence:` line.
+- `[b]` marks a task that waits. Its line names the owner of the wait.
+
+## Commit messages
+
+- `measure(clean_tree_measure):` for the plan edits and the registry edits.
+- `test(clean_tree_measure):` for the Red test commit.
+- `fix(clean_tree_measure):` for the Green fix.
+
+Every commit body holds the line `track_id: clean_tree_measure_20261213`.
+
+## Test commands
+
+Run every command through
+`/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh`. Set
+`TMPDIR=/home/daniebo/pg` (a path of 23 bytes or less, for EV-154) and
+`set -o pipefail`. Run one test file at a time with `--maxWorkers=1`. Exit
+code 75 means the load guard held the run. Stop and retry the same command
+later.
+
+Inner-loop command form:
+
+```bash
+TMPDIR=/home/daniebo/pg /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && BENCH_META=1 npx vitest run <file> --maxWorkers=1"
+```
+
+The two logic gates of the repo `AGENTS.md` run once, at the end of task 2.2:
+
+```bash
+TMPDIR=/home/daniebo/pg /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && npm run test:meta:logic"
+TMPDIR=/home/daniebo/pg /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && BENCH_TRACK=change npm run test:meta:logic"
+```
+
+The expected result is exit 0 with `new_red` 0.
+
+## Phase 1: Red
+
+- [ ] 1.1 Write the failing cases CT-1 to CT-9 of `test-strategy.md` in
+  `harness/tests/meta/evidence-file.test.ts`. Remove `measure/notes.json` from
+  the unlisted list of case ADV-DT-4 (section 4 of the strategy). Change no
+  other existing case. Owner role: mid-red.
+
+- [ ] 1.2 Red role gate. Run the gate for `mid-red`. CT-1, CT-2, and CT-6 must
+  fail at HEAD for the right reason. The guard cases must pass. Owner role:
+  mid-red.
+
+## Phase 2: Green
+
+- [ ] 2.1 Change `check_clean_tree` in `harness/export-evidence.py` only, in
+  both branches (spec FR-1 and FR-2). Change no other function and no other
+  file. Owner role: jr-green.
+
+- [ ] 2.2 Run the gates: `evidence-file.test.ts`, then `standing-routine.test.ts`,
+  then `bash -n harness/cron-daily.sh`, then the two logic gates once at the
+  end. Expect exit 0 and `new_red` 0. Record the logs under
+  `measure/runs/clean_tree_measure_20261213/`. Owner role: jr-green.
+
+## Phase 3: Review
+
+- [ ] 3.1 Review A, one round. Check FR-1 to FR-3, the look-alike names, the
+  rename and copy rule, and the diff scope (`export-evidence.py` and the test
+  file only). Owner role: review-a.
+
+## Closeout: Archive
+
+This section holds no delivery and is not a phase. The light lane has no final
+acceptance.
+
+- [b] 4.1 Closeout. Archive the track and update the registry. Owner role:
+  closeout. (deferred:closeout)
