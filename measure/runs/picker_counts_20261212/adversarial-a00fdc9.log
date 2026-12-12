@@ -1,0 +1,127 @@
+# Adversarial log — picker_counts_20261212 — Phase 2: Green
+
+Date: 2026-12-12
+Run: run_id 10412
+Route: volcengine-agent-plan/glm-5.4#high (run_id 10412; no duel; same route as
+Review A: the brief names the overlap, no other route fits)
+Role: measure-adversarial-testing
+Track: picker_counts_20261212
+Phase: Phase 2: Green
+Task: 3.2 (Adversarial)
+phase_base_sha: a99c00d2292bf59ae60732ebc27c5237925714e0
+role_base_sha: a00fdc9a19852895f6805acc1a66f921b0fd683c
+audited_head_sha: a00fdc9a19852895f6805acc1a66f921b0fd683c
+HEAD at start: a00fdc9a19852895f6805acc1a66f921b0fd683c (equal to the audited head; tracked tree clean)
+
+Final audit verdict: pass. No blocking finding. Three nonblocking findings
+(ADV-P2-1 to ADV-P2-3). The detail of each finding is in `adversarial-a00fdc9.json`.
+
+## What this role did
+
+- It wrote a new test file: `harness/tests/meta/picker-counts-adversarial.test.ts`.
+  It edited no existing test, no product file, and no plan file.
+- The measure guard needed the marker `[~]` on task 3.2 for the write of the test
+  file. This role set the marker back to `[ ]` before the commit.
+
+## Cases (14)
+
+- ADV-PC-1: 23 note forms in one fixture database, one group per form. The
+  spec prefix rule decides each form. The dropped forms are 6: `inferred:` of
+  9 characters, the spec text, with a space, with a newline, 100,009
+  characters, and with SQL meta characters. The kept forms are 17.
+- ADV-PC-2: a database with inferred runs only. Exit 0, no decided row, decided
+  sum 0. The direct call of `read_outcomes_db` returns an empty list.
+- ADV-PC-3: the ten-run threshold counts the kept runs only.
+- ADV-PC-4: two groups where half the runs are inferred. The decided count,
+  the pass rate, the routes, the providers, the window and the run_check counts
+  use the kept rows only.
+- ADV-PC-5: the notes column reaches no row dict, no file, and no exporter
+  output. The database file keeps its hash.
+- ADV-PC-6: a table without the `notes` column. Exit 2, the message names the
+  table and the column, no file. A control with the column reads decided 10.
+- ADV-PC-7: the known rule. Only the value True counts. An empty task list gives
+  no group. `apply_known` writes known 0 to a group with no known task.
+- ADV-PC-8: the real ingest on a fixture. A task with a PASS acceptance and no
+  verdict on its own round reads tasks 2, accepted 2, known 1.
+- ADV-PC-9: the real exporter on a build row with accepted 6 and known 5. The
+  row reads `counted` false with the reason `accepted, known and tasks out of
+  order`. The same row with known 6 reads `counted` true.
+
+## Test run (one file, heavy-run, BENCH_META=1, --maxWorkers=1)
+
+Command:
+TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c "cd /home/daniebo/Desktop/lending-desk-bench/harness && set -o pipefail && BENCH_META=1 npx vitest run tests/meta/picker-counts-adversarial.test.ts --maxWorkers=1"
+
+Test Files  1 passed (1)
+     Tests  14 passed (14)
+EXIT=0
+
+The same command with BENCH_TRACK=change: Tests 14 passed (14), exit 0.
+
+## Test meaning: mutated copies (outside the tree, /tmp/opencode/pc-mut)
+
+Each copy holds the harness with one change in one product file. Each run used
+the command above on the copy, on the first 13 cases of the file.
+
+- Lower-case match in the query: 1 case fails (ADV-PC-1, 3 capital forms).
+- Trimmed match in the query: 1 case fails (ADV-PC-1, the leading-space form).
+- Query without `coalesce`: 6 cases fail.
+- LIKE match in the query: 1 case fails (ADV-PC-1, 8 forms).
+- No filter: 8 cases fail.
+- Old gate-list rule in `ingest.py`: 4 cases fail (ADV-PC-7 three times, ADV-PC-8).
+- Truthy known rule in `ingest.py`: 1 case fails (ADV-PC-7, 6 truthy values).
+
+## Anti-pattern probes
+
+- A4: a private clone holds the plan with the four tasks of `Phase 2: Green`
+  set to `[~]`. The role-gate check for review-a exits 1 and reports
+  `current phase still has 4 non-deferred incomplete tasks`. With the plan as
+  committed, the same check exits 0. The marker check is not vacuous.
+- A5: the plan holds no `all checks pass` text. The two cited test files exit 0
+  at the audited HEAD: `evidence-file.test.ts` 167 passed, `ingest-known.test.ts`
+  4 passed.
+- A7: the phase adds no text scan and no filter word. A7 does not apply.
+
+## Findings
+
+- ADV-P2-1 [Note]: a database without the `notes` column stops the export with
+  exit 2. The column is in the outcomes schema since 2026-11-07 (c0b00cfa).
+- ADV-P2-2 [Major]: a build row where accepted is above known reads `counted`
+  false. The reproduction is ADV-PC-8 and ADV-PC-9. The public files hold no
+  such row today. The PM decides the action.
+- ADV-P2-3 [Nit]: the new file sits in `tests/meta`, so the two logic gates run
+  it. The next gate run holds one test file more than the 71 of plan task 2.4 and 14 tests more than the 1617.
+
+This role ran no model, no network call, no cron job and no push. It read no
+live database.
+
+## Role gate (run before the commit, at HEAD a00fdc9)
+
+Command:
+MEASURE_HEAVY_RUN=/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh PROJECT_TESTS="TMPDIR=/tmp/pg-green cd harness && BENCH_META=1 npx vitest run tests/meta/picker-counts-adversarial.test.ts --maxWorkers=1" python3 ~/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py role-gate --repo /home/daniebo/Desktop/lending-desk-bench --role measure-adversarial-testing --track picker_counts_20261212 --phase "Phase 2: Green" --baseline a99c00d2292bf59ae60732ebc27c5237925714e0 --result-file measure/runs/picker_counts_20261212/adversarial-a00fdc9.json --log-file measure/runs/picker_counts_20261212/adversarial-a00fdc9.log
+
+PASS: adversarial-testing gate passed
+GATE_EXIT=0
+
+A second attempt of the same gate command at 09:07:21 gave exit 120 with no
+output. The heavy-run log shows that its test command ended exit 1 after 3 s,
+in the second when another session ended a heavy-run job and logged two
+leftover kills. The output of that test run is lost, so the cause is not known.
+Eight more runs of the file gave exit 0 with 14 passed. A third attempt of the
+gate command at 09:07:52 gave:
+
+PASS: adversarial-testing gate passed
+GATE_EXIT=0
+
+MEASURE_AGENT_RESULT
+role: measure-adversarial-testing
+status: complete
+track: picker_counts_20261212
+phase: Phase 2: Green
+commits: the commit that carries this log (tests and result artifacts only; the SHA is in the report of this role)
+tests_run: heavy-run on tests/meta/picker-counts-adversarial.test.ts -> exit 0, Test Files 1 passed (1), Tests 14 passed (14); the same with BENCH_TRACK=change -> exit 0, 14 passed; evidence-file.test.ts -> exit 0, 167 passed; schedule-tests/ingest-known.test.ts -> exit 0, 4 passed; 7 mutated copies -> exit 1 each
+files_changed: harness/tests/meta/picker-counts-adversarial.test.ts (new); measure/runs/picker_counts_20261212/adversarial-a00fdc9.json; measure/runs/picker_counts_20261212/adversarial-a00fdc9.log
+plan_updates: none committed. The marker [~] on task 3.2 was set for the guard and set back to [ ] before the commit.
+known_failures: none
+handoff: No case lets an inferred row count or drop a kept run. Record task 3.2 with the commit SHA. Send ADV-P2-2 to the PM (a build row with accepted above known reads counted false; reproduction ADV-PC-8 and ADV-PC-9). Send ADV-P2-1 and ADV-P2-3 to measure/tech-debt.md or close them. The next logic gate run holds one test file more than the 71 and 14 tests more than the 1617 of plan task 2.4. Review A stays valid: the commit holds tests and result artifacts only.
+END_MEASURE_AGENT_RESULT

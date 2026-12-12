@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "role": "adversarial-testing",
+  "track": "picker_counts_20261212",
+  "phase": "Phase 2: Green",
+  "baseline_sha": "a99c00d2292bf59ae60732ebc27c5237925714e0",
+  "phase_base_sha": "a99c00d2292bf59ae60732ebc27c5237925714e0",
+  "role_base_sha": "a00fdc9a19852895f6805acc1a66f921b0fd683c",
+  "audited_head_sha": "a00fdc9a19852895f6805acc1a66f921b0fd683c",
+  "status": "pass",
+  "summary": "The new file harness/tests/meta/picker-counts-adversarial.test.ts holds 14 cases. All 14 pass at the audited HEAD: 8 runs of the real exporter on fixture databases, 2 direct calls of read_outcomes_db, 4 cases of task_counts and apply_known, and 1 run of the real ingest on a fixture. Seven mutated copies of the two product files, built outside the tree, each make at least 1 case fail. No case lets an inferred row count or drops a kept run. Three nonblocking findings concern a database without the notes column, a build row where accepted is above known, and the gate counts. This verdict binds a00fdc9 only.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "ADV-P2-1 [Note] adversarial-testing: A database without the `notes` column now stops the export. `read_outcomes_db` raises `outcomes-db: cannot read table runs: no such column: notes`, the exporter exits 2, and it writes no file. Before this track the same table exported, because the query did not name `notes`. The oldest commit of `scripts/jobs/outcomes_db.py` that holds the text `notes` is c0b00cfa of 2026-11-07 (the first outcomes database commit), and the hand-off names no old database. ADV-PC-6 pins the refusal and a control with the column added. Judgment: no action for this track.",
+    "ADV-P2-2 [Major] adversarial-testing: A task with a PASS acceptance and no verdict on its own round makes its build row not counted. Reproduction 1 (ADV-PC-8, the real ingest on a fixture): task 1.1 has a work round with no verdict and a PASS acceptance; task 1.2 has both. The producer row reads tasks 2, accepted 2, known 1. Reproduction 2 (ADV-PC-9, the real exporter): a `producer_routes` build row with tasks 6, accepted 6, known 5 reads `counted` false with the reason `accepted, known and tasks out of order`; the same row with known 6 reads `counted` true. The order rule is at harness/export-evidence.py:1289-1292 and dates from 4bf3cb92. Before this track the gate-list rule gave each accepted task a known count, so the rule did not fire on an accepted task. FR-1 keeps the meaning of accepted (spec), so ADV-PC-8 and ADV-PC-9 pin the behavior and pass. The public files hold no such row at a00fdc9 (review-a, RA-P2-5: 0 of 19, 0 of 110 and 0 of 26). Decision for the PM: a coder group that holds one accepted task without a verdict loses its build row from the counted set. Send the item to measure/tech-debt.md or to the PM.",
+    "ADV-P2-3 [Nit] adversarial-testing: The new file sits in tests/meta, so the two logic gates now run it. The gates thus run direct FR-1 cases (ADV-PC-7) for the first time. The file harness/schedule-tests/ingest-known.test.ts and the full-ingest case ADV-PC-8 of the new file still run only when a role names the file. The next gate run holds one test file more than the 71 of plan task 2.4 and 14 tests more than the 1617."
+  ],
+  "evidence": [
+    "Provenance: `git rev-parse HEAD` gives a00fdc9a19852895f6805acc1a66f921b0fd683c, equal to the audited head. Phase base a99c00d is an ancestor. The tracked tree was clean at the start. The untracked paths `.opencode/`, `harness/harness/`, and `harness/wt.txt` belong to the PM. The exact diff of the two product files from the phase base is 2 hunks: the WHERE clause at harness/export-evidence.py:2139-2140 and the known line at harness/model-guide/ingest.py:131.",
+    "Scope read: spec FR-1 to FR-4, test-strategy section 6, the plan tasks 2.1 to 3.2, the anti-pattern catalog A4, A5 and A7, and the six notes RA-P2-1 to RA-P2-6 of review-a-a00fdc9.json.",
+    "Route overlap: review-a and this role run on volcengine-agent-plan/glm-5.4#high. The brief names the overlap: no other route fits.",
+    "Section 6 list, ADV-PC-1: one fixture database holds 23 groups. Each group holds 10 pass runs with one note form and 10 NULL-note fail runs. `inferred:` at character 1 (exactly 9 characters, the spec text, with a space, with a newline, 100,009 characters, and with SQL meta characters) reads decided 10. A leading space, a leading tab, a leading newline, the empty string, NULL, `Inferred:`, `INFERRED:`, `iNfErReD:`, a full-width colon, a Cyrillic i, `inferred` with no colon, `inferred:` after other text, `%inferred:%`, `infer_ed:`, and the numbers 0 and 5 read decided 20.",
+    "Notes column, ADV-PC-5: a direct call of `read_outcomes_db` returns row dicts with the five keys id, result, role, route and started_at only. The evidence file, stdout and stderr hold no note text, no `inferred`, no `notes` key and no poison value of the other columns. The database file keeps its hash, size and mtime, and the folder gets no journal file.",
+    "All runs inferred, ADV-PC-2: 40 inferred runs of two groups give exit 0, revision 4 over previous-rev3.json, no row of the two keys, and a decided sum of 0. The direct call returns an empty list.",
+    "Threshold, ADV-PC-3: 9 kept runs and 1 inferred run give no row; 19 inferred runs and 1 kept run give no row; 10 kept runs and 1 inferred run give decided 10.",
+    "Half inferred, ADV-PC-4: the tests group reads decided 10, pass 6, fail 4 and pass_rate 0.6 where the unfiltered group reads 30, 26 and 0.8667. The review group reads decided 10, pass 2, fail 8 and pass_rate 0.2. A provider with inferred runs only is absent from `routes` and `providers`. The window and the evidence date stay on the kept date 2026-12-02. A checked mark and a left pick on inferred runs do not reach `runs_checked`, `runs_unchecked` or the stderr tally.",
+    "FR-1, ADV-PC-7: False, None, a missing field, `true`, `True`, 1, 1.0, `[]` and `{}` give known 0 of 9 tasks, each task with a PASS gate. The value True with accepted false and no gate gives known 1. An empty list, a list of non-dict items and a task without a role string give no group. `apply_known` writes known 0 to a group with no known task and no field to a producer row without a task group.",
+    "Test meaning: 7 mutated copies of the harness under /tmp/opencode/pc-mut, each run once through heavy-run on the first 13 cases of the new file (ADV-PC-9 reads no outcomes database and was added later). A lower-case match fails ADV-PC-1 on 3 capital forms. A trimmed match fails ADV-PC-1 on the leading-space form. A query without `coalesce` fails 6 cases. A LIKE match fails ADV-PC-1 on 8 forms. No filter fails 8 cases. The old gate-list rule in ingest.py fails 4 cases (ADV-PC-7 three times and ADV-PC-8). A truthy known rule fails ADV-PC-7 on the 6 truthy values. The file in the tree passes 14 of 14.",
+    "ADV-PC-8 and ADV-PC-9 are behavior pins, not spec claims. They pass at this HEAD and hold the reproduction of ADV-P2-2.",
+    "A4 probe: a private clone at /tmp/opencode/pc-a4 holds the plan with the four tasks of `Phase 2: Green` set to `[~]`. The role-gate check for review-a on that clone exits 1 with `current phase still has 4 non-deferred incomplete tasks`. The same check with the plan as committed exits 0. The marker check is not vacuous.",
+    "A5 check: the plan holds no text `all checks pass` and no `PASS=N, FAIL=0`. The two test files that the plan cites exit 0 at the audited HEAD: `tests/meta/evidence-file.test.ts` reads 167 passed (167) and `schedule-tests/ingest-known.test.ts` reads 4 passed (4).",
+    "A7 check: the phase adds no text scan and no filter word to a test script or a gate script. The harness diff from the phase base holds the two product files only. A7 does not apply.",
+    "Live data: this audit read no live database and no live evidence file. It ran no model, no network call, no cron job and no push.",
+    "Plan marker: the measure guard needed the marker `[~]` on task 3.2 for the test file write. This role set the marker back to `[ ]` before the commit, because the orchestrator records the result of the task.",
+    "Gate anomaly: the role gate ran three times on the final result files at HEAD a00fdc9. Attempt 1 at about 09:06 gave exit 0. Attempt 2 at 09:07:21 gave exit 120 with no output; the heavy-run log shows its test command ended exit 1 after 3 s, in the second when another session ended a heavy-run job and logged two leftover kills. The output of that test run is lost, so the cause is not known. Eight more runs of the file and gate attempt 3 at 09:07:52 gave exit 0 with 14 passed. The role gate reads only the result files and the test command, so the gate result binds the final files."
+  ],
+  "commands": [
+    "git rev-parse HEAD; git merge-base --is-ancestor a99c00d HEAD; git diff a99c00d..a00fdc9 -- harness/export-evidence.py harness/model-guide/ingest.py",
+    "TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd harness && set -o pipefail && BENCH_META=1 npx vitest run tests/meta/picker-counts-adversarial.test.ts --maxWorkers=1' -> exit 0, Test Files 1 passed (1), Tests 14 passed (14)",
+    "the same command with BENCH_TRACK=change -> exit 0, Tests 14 passed (14)",
+    "7 mutated copies of harness under /tmp/opencode/pc-mut, each: TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd /tmp/opencode/pc-mut/<name>/harness && set -o pipefail && BENCH_META=1 npx vitest run tests/meta/picker-counts-adversarial.test.ts --maxWorkers=1' -> exit 1 with 1, 1, 6, 1, 8, 4 and 1 failed cases; the unmutated copy gives exit 0",
+    "TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd harness && set -o pipefail && BENCH_META=1 npx vitest run tests/meta/evidence-file.test.ts --maxWorkers=1' -> exit 0, 167 passed (A5)",
+    "TMPDIR=/tmp/pg-green /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd harness && set -o pipefail && BENCH_META=1 npx vitest run schedule-tests/ingest-known.test.ts --maxWorkers=1' -> exit 0, 4 passed (A5)",
+    "git clone --no-hardlinks . /tmp/opencode/pc-a4/repo; set the four Phase 2 tasks to [~]; MEASURE_HEAVY_RUN=<heavy-run> python3 measure_interphase_checks.py role-gate --role review-a --phase 'Phase 2: Green' ... -> exit 1, `current phase still has 4 non-deferred incomplete tasks`; with the plan as committed -> exit 0, `PASS: review-a gate passed`",
+    "python3 -I <read_outcomes_db on a fixture table without the notes column> -> `Fail: outcomes-db: cannot read table runs: no such column: notes`",
+    "git -C ~/Desktop/advantage-pr log --format='%h %ad %s' --date=short -S'notes' -- scripts/jobs/outcomes_db.py | tail -3 (read-only; oldest hit c0b00cfa 2026-11-07)",
+    "git blame -L 1289,1292 harness/export-evidence.py (4bf3cb92, 2026-12-11)",
+    "grep -nE 'all checks pass|PASS=[0-9]+.*FAIL=0' measure/tracks/picker_counts_20261212/plan.md -> no match"
+  ],
+  "changed_files": [
+    "harness/tests/meta/picker-counts-adversarial.test.ts",
+    "measure/runs/picker_counts_20261212/adversarial-a00fdc9.json",
+    "measure/runs/picker_counts_20261212/adversarial-a00fdc9.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "volcengine-agent-plan/glm-5.4#high",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 4,
+      "evidence": "The filter keeps or drops each of 23 note forms as the spec says and the known rule reads only the value True, but a build row with accepted above known now reads counted false (ADV-PC-9, export-evidence.py:1289)."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 4,
+      "evidence": "Seven mutated copies of the two product files each fail at least one of the new cases, but ADV-PC-8 and ADV-PC-9 pin behavior and the full-ingest case sits outside the two logic gates."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 5,
+      "evidence": "The commit holds one new test file and the two result artifacts; no existing test, product file, plan or registry file changed."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 5,
+      "evidence": "Each claim names a command with its exit code and labeled count, a file:line, or a case name, and the mutation runs are in /tmp/opencode/pc-mut."
+    }
+  ]
+}
