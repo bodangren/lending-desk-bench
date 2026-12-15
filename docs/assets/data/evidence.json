@@ -1,8 +1,8 @@
 {
   "schema": "bench-evidence/1",
-  "revision": 20,
-  "published_at": "2026-12-14T18:01:58Z",
-  "bench_commit": "393de1ed02069d4dbd308fa65690c4436b6d9e23",
+  "revision": 21,
+  "published_at": "2026-12-15T18:01:48Z",
+  "bench_commit": "63ea200234960e3bbfe2ef7ec76bba7700161b28",
   "suites": [
     {
       "id": "build",
@@ -2661,15 +2661,15 @@
       "role_type": "tests",
       "area": "real_work",
       "suite": null,
-      "evidence_date": "2026-12-14",
+      "evidence_date": "2026-12-15",
       "routes": [
         "bailian-token-plan/qwen3.8-flash#high"
       ],
       "counted": false,
       "not_counted_reason": "tasks 0 below MIN_COUNT 5",
       "window": {
-        "from": "2026-12-14",
-        "to": "2026-12-14"
+        "from": "2026-12-15",
+        "to": "2026-12-15"
       },
       "tasks": 0,
       "known": null,
@@ -2692,15 +2692,15 @@
       "role_type": "tests",
       "area": "real_work",
       "suite": null,
-      "evidence_date": "2026-12-14",
+      "evidence_date": "2026-12-15",
       "routes": [
         "bailian-token-plan/qwen3.8-max#high"
       ],
       "counted": false,
       "not_counted_reason": "tasks 0 below MIN_COUNT 5",
       "window": {
-        "from": "2026-12-14",
-        "to": "2026-12-14"
+        "from": "2026-12-15",
+        "to": "2026-12-15"
       },
       "tasks": 0,
       "known": null,
@@ -2723,15 +2723,15 @@
       "role_type": "build",
       "area": "real_work",
       "suite": null,
-      "evidence_date": "2026-12-14",
+      "evidence_date": "2026-12-15",
       "routes": [
         "claude-agent/haiku"
       ],
       "counted": false,
       "not_counted_reason": "missing known",
       "window": {
-        "from": "2026-12-14",
-        "to": "2026-12-14"
+        "from": "2026-12-15",
+        "to": "2026-12-15"
       },
       "tasks": 5,
       "known": null,
@@ -2754,15 +2754,15 @@
       "role_type": "record",
       "area": "real_work",
       "suite": null,
-      "evidence_date": "2026-12-14",
+      "evidence_date": "2026-12-15",
       "routes": [
         "claude-agent/haiku"
       ],
       "counted": false,
       "not_counted_reason": "tasks 0 below MIN_COUNT 5",
       "window": {
-        "from": "2026-12-14",
-        "to": "2026-12-14"
+        "from": "2026-12-15",
+        "to": "2026-12-15"
       },
       "tasks": 0,
       "known": null,
@@ -2785,15 +2785,15 @@
       "role_type": "tests",
       "area": "real_work",
       "suite": null,
-      "evidence_date": "2026-12-14",
+      "evidence_date": "2026-12-15",
       "routes": [
         "claude-agent/haiku"
       ],
       "counted": false,
       "not_counted_reason": "tasks 0 below MIN_COUNT 5",
       "window": {
-        "from": "2026-12-14",
-        "to": "2026-12-14"
+        "from": "2026-12-15",
+        "to": "2026-12-15"
       },
       "tasks": 0,
       "known": null,
@@ -2816,24 +2816,24 @@
       "role_type": "build",
       "area": "real_work",
       "suite": null,
-      "evidence_date": "2026-12-14",
+      "evidence_date": "2026-12-15",
       "routes": [
         "claude-agent/sonnet#high"
       ],
       "counted": true,
       "not_counted_reason": null,
       "window": {
-        "from": "2026-12-14",
-        "to": "2026-12-14"
+        "from": "2026-12-15",
+        "to": "2026-12-15"
       },
-      "tasks": 94,
-      "known": 93,
-      "accepted": 25,
-      "first_round_accepted": 22,
-      "rework_rounds": 41,
-      "gate_runs": 217,
+      "tasks": 74,
+      "known": 73,
+      "accepted": 22,
+      "first_round_accepted": 19,
+      "rework_rounds": 38,
+      "gate_runs": 218,
       "escapes": 0,
-      "provider_errors": 8,
+      "provider_errors": 10,
       "tokens": null,
       "tokens_note": "real-work source has no four-class producer-round split"
     },
@@ -2847,22 +2847,22 @@
       "role_type": "record",
       "area": "real_work",
       "suite": null,
-      "evidence_date": "2026-12-14",
+      "evidence_date": "2026-12-15",
       "routes": [
         "claude-agent/sonnet#high"
       ],
       "counted": false,
       "not_counted_reason": "tasks 0 below MIN_COUNT 5",
       "window": {
-        "from": "2026-12-14",
-        "to": "2026-12-14"
+        "from": "2026-12-15",
+        "to": "2026-12-15"
       },
       "tasks": 0,
       "known": null,
       "accepted": 0,
       "first_round_accepted": null,
       "rework_rounds": null,
-      "gate_runs": 82,
+      "gate_runs": 95,
       "escapes": 0,
       "provider_errors": 0,
       "tokens": null,
@@ -2878,22 +2878,22 @@
       "role_type": "tests",
       "area": "real_work",
       "suite": null,
-      "evidence_date": "2026-12-14",
+      "evidence_date": "2026-12-15",
       "routes": [
         "claude-agent/sonnet#high"
       ],
       "counted": false,
       "not_counted_reason": "duplicate identity: outcome row published",
       "window": {
-        "from": "2026-12-14",
-        "to": "2026-12-14"
+        "from": "2026-12-15",
+        "to": "2026-12-15"
       },
-      "tasks": 13,
-      "known": 13,
+      "tasks": 14,
+      "known": 14,
       "accepted": 8,
       "first_round_accepted": 4,
-      "rework_rounds": 11,
-      "gate_runs": 44,
+      "rework_rounds": 12,
+      "gate_runs": 42,
       "escapes": 0,
       "provider_errors": 3,
       "tokens": null,
@@ -2909,15 +2909,15 @@
       "role_type": "build",
       "area": "real_work",
       "suite": null,
-      "evidence_date": "2026-12-14",
+      "evidence_date": "2026-12-15",
       "routes": [
         "claude-code/claude-haiku-5-5"
       ],
       "counted": false,
       "not_counted_reason": "tasks 0 below MIN_COUNT 5",
       "window": {
-        "from": "2026-12-14",
-        "to": "2026-12-14"
+        "from": "2026-12-15",
+        "to": "2026-12-15"
       },
       "tasks": 0,
       "known": null,
@@ -2940,15 +2940,15 @@
       "role_type": "build",
       "area": "real_work",
       "suite": null,
-      "evidence_date": "2026-12-14",
+      "evidence_date": "2026-12-15",
       "routes": [
         "claude-code/claude-sonnet-5-5#high"
       ],
       "counted": false,
       "not_counted_reason": "tasks 0 below MIN_COUNT 5",
       "window": {
-        "from": "2026-12-14",
-        "to": "2026-12-14"
+        "from": "2026-12-15",
+        "to": "2026-12-15"
       },
       "tasks": 0,
       "known": null,
@@ -2971,15 +2971,15 @@
       "role_type": "record",
       "area": "real_work",
       "suite": null,
-      "evidence_date": "2026-12-14",
+      "evidence_date": "2026-12-15",
       "routes": [
         "claude-code/claude-sonnet-5-5#high"
       ],
       "counted": false,
       "not_counted_reason": "duplicate identity: outcome row published",
       "window": {
-        "from": "2026-12-14",
-        "to": "2026-12-14"
+        "from": "2026-12-15",
+        "to": "2026-12-15"
       },
       "tasks": 0,
       "known": null,
@@ -3002,15 +3002,15 @@
       "role_type": "tests",
       "area": "real_work",
       "suite": null,
-      "evidence_date": "2026-12-14",
+      "evidence_date": "2026-12-15",
       "routes": [
         "claude-code/claude-sonnet-5-5#high"
       ],
       "counted": false,
       "not_counted_reason": "tasks 0 below MIN_COUNT 5",
       "window": {
-        "from": "2026-12-14",
-        "to": "2026-12-14"
+        "from": "2026-12-15",
+        "to": "2026-12-15"
       },
       "tasks": 0,
       "known": null,
@@ -3033,24 +3033,24 @@
       "role_type": "build",
       "area": "real_work",
       "suite": null,
-      "evidence_date": "2026-12-14",
+      "evidence_date": "2026-12-15",
       "routes": [
         "deepseek/deepseek-flash#high"
       ],
       "counted": true,
       "not_counted_reason": null,
       "window": {
-        "from": "2026-12-14",
-        "to": "2026-12-14"
+        "from": "2026-12-15",
+        "to": "2026-12-15"
       },
-      "tasks": 43,
-      "known": 42,
-      "accepted": 2,
+      "tasks": 49,
+      "known": 48,
+      "accepted": 4,
       "first_round_accepted": null,
-      "rework_rounds": 4,
-      "gate_runs": 144,
+      "rework_rounds": 5,
+      "gate_runs": 158,
       "escapes": 0,
-      "provider_errors": 1,
+      "provider_errors": 3,
       "tokens": null,
       "tokens_note": "real-work source has no four-class producer-round split"
     },
@@ -3064,15 +3064,15 @@
       "role_type": "record",
       "area": "real_work",
       "suite": null,
-      "evidence_date": "2026-12-14",
+      "evidence_date": "2026-12-15",
       "routes": [
         "deepseek/deepseek-flash#high"
       ],
       "counted": false,
       "not_counted_reason": "tasks 0 below MIN_COUNT 5",
       "window": {
-        "from": "2026-12-14",
-        "to": "2026-12-14"
+        "from": "2026-12-15",
+        "to": "2026-12-15"
       },
       "tasks": 0,
       "known": null,
@@ -3095,24 +3095,24 @@
       "role_type": "tests",
       "area": "real_work",
       "suite": null,
-      "evidence_date": "2026-12-14",
+      "evidence_date": "2026-12-15",
       "routes": [
         "deepseek/deepseek-flash#high"
       ],
       "counted": false,
       "not_counted_reason": "duplicate identity: outcome row published",
       "window": {
-        "from": "2026-12-14",
-        "to": "2026-12-14"
+        "from": "2026-12-15",
+        "to": "2026-12-15"
       },
-      "tasks": 16,
-      "known": 16,
-      "accepted": 14,
-      "first_round_accepted": 6,
-      "rework_rounds": 17,
-      "gate_runs": 34,
+      "tasks": 22,
+      "known": 22,
+      "accepted": 16,
+      "first_round_accepted": 7,
+      "rework_rounds": 18,
+      "gate_runs": 43,
       "escapes": 0,
-      "provider_errors": 0,
+      "provider_errors": 2,
       "tokens": null,
       "tokens_note": "real-work source has no four-class producer-round split"
     },
@@ -3126,22 +3126,22 @@
       "role_type": "record",
       "area": "real_work",
       "suite": null,
-      "evidence_date": "2026-12-14",
+      "evidence_date": "2026-12-15",
       "routes": [
         "deepseek/deepseek-flash#low"
       ],
       "counted": false,
       "not_counted_reason": "tasks 0 below MIN_COUNT 5",
       "window": {
-        "from": "2026-12-14",
-        "to": "2026-12-14"
+        "from": "2026-12-15",
+        "to": "2026-12-15"
       },
       "tasks": 0,
       "known": null,
       "accepted": 0,
       "first_round_accepted": null,
       "rework_rounds": null,
-      "gate_runs": 73,
+      "gate_runs": 91,
       "escapes": 0,
       "provider_errors": 1,
       "tokens": null,
@@ -3157,22 +3157,22 @@
       "role_type": "build",
       "area": "real_work",
       "suite": null,
-      "evidence_date": "2026-12-14",
+      "evidence_date": "2026-12-15",
       "routes": [
         "kimi-code-plan-cn/kimi-for-coding"
       ],
       "counted": false,
-      "not_counted_reason": "tasks 1 below MIN_COUNT 5",
+      "not_counted_reason": "tasks 3 below MIN_COUNT 5",
       "window": {
-        "from": "2026-12-14",
-        "to": "2026-12-14"
+        "from": "2026-12-15",
+        "to": "2026-12-15"
       },
-      "tasks": 1,
+      "tasks": 3,
       "known": null,
-      "accepted": 0,
+      "accepted": 1,
       "first_round_accepted": null,
       "rework_rounds": 1,
-      "gate_runs": 10,
+      "gate_runs": 14,
       "escapes": 0,
       "provider_errors": 0,
       "tokens": null,
@@ -3188,15 +3188,15 @@
       "role_type": "record",
       "area": "real_work",
       "suite": null,
-      "evidence_date": "2026-12-14",
+      "evidence_date": "2026-12-15",
       "routes": [
         "kimi-code-plan-cn/kimi-for-coding"
       ],
       "counted": false,
       "not_counted_reason": "tasks 0 below MIN_COUNT 5",
       "window": {
-        "from": "2026-12-14",
-        "to": "2026-12-14"
+        "from": "2026-12-15",
+        "to": "2026-12-15"
       },
       "tasks": 0,
       "known": null,
@@ -3219,15 +3219,15 @@
       "role_type": "tests",
       "area": "real_work",
       "suite": null,
-      "evidence_date": "2026-12-14",
+      "evidence_date": "2026-12-15",
       "routes": [
         "kimi-code-plan-cn/kimi-for-coding"
       ],
       "counted": false,
       "not_counted_reason": "tasks 1 below MIN_COUNT 5",
       "window": {
-        "from": "2026-12-14",
-        "to": "2026-12-14"
+        "from": "2026-12-15",
+        "to": "2026-12-15"
       },
       "tasks": 1,
       "known": 1,
@@ -3250,22 +3250,22 @@
       "role_type": "build",
       "area": "real_work",
       "suite": null,
-      "evidence_date": "2026-12-14",
+      "evidence_date": "2026-12-15",
       "routes": [
         "minimax-cn-coding-plan/MiniMax-M3.1-Flash"
       ],
       "counted": true,
       "not_counted_reason": null,
       "window": {
-        "from": "2026-12-14",
-        "to": "2026-12-14"
+        "from": "2026-12-15",
+        "to": "2026-12-15"
       },
-      "tasks": 17,
-      "known": 17,
-      "accepted": 4,
+      "tasks": 11,
+      "known": 11,
+      "accepted": 3,
       "first_round_accepted": null,
-      "rework_rounds": 5,
-      "gate_runs": 191,
+      "rework_rounds": 27,
+      "gate_runs": 188,
       "escapes": 0,
       "provider_errors": 20,
       "tokens": null,
@@ -3281,15 +3281,15 @@
       "role_type": "record",
       "area": "real_work",
       "suite": null,
-      "evidence_date": "2026-12-14",
+      "evidence_date": "2026-12-15",
       "routes": [
         "minimax-cn-coding-plan/MiniMax-M3.1-Flash"
       ],
       "counted": false,
       "not_counted_reason": "duplicate identity: outcome row published",
       "window": {
-        "from": "2026-12-14",
-        "to": "2026-12-14"
+        "from": "2026-12-15",
+        "to": "2026-12-15"
       },
       "tasks": 0,
       "known": null,
@@ -3312,22 +3312,22 @@
       "role_type": "tests",
       "area": "real_work",
       "suite": null,
-      "evidence_date": "2026-12-14",
+      "evidence_date": "2026-12-15",
       "routes": [
         "minimax-cn-coding-plan/MiniMax-M3.1-Flash"
       ],
       "counted": false,
       "not_counted_reason": "duplicate identity: outcome row published",
       "window": {
-        "from": "2026-12-14",
-        "to": "2026-12-14"
+        "from": "2026-12-15",
+        "to": "2026-12-15"
       },
       "tasks": 14,
       "known": 14,
       "accepted": 3,
       "first_round_accepted": null,
       "rework_rounds": 8,
-      "gate_runs": 52,
+      "gate_runs": 51,
       "escapes": 0,
       "provider_errors": 6,
       "tokens": null,
@@ -3343,15 +3343,15 @@
       "role_type": "build",
       "area": "real_work",
       "suite": null,
-      "evidence_date": "2026-12-14",
+      "evidence_date": "2026-12-15",
       "routes": [
         "nvidia/deepseek-ai/deepseek-v4.1-flash#high"
       ],
       "counted": false,
       "not_counted_reason": "tasks 0 below MIN_COUNT 5",
       "window": {
-        "from": "2026-12-14",
-        "to": "2026-12-14"
+        "from": "2026-12-15",
+        "to": "2026-12-15"
       },
       "tasks": 0,
       "known": null,
@@ -3374,15 +3374,15 @@
       "role_type": "tests",
       "area": "real_work",
       "suite": null,
-      "evidence_date": "2026-12-14",
+      "evidence_date": "2026-12-15",
       "routes": [
         "nvidia/deepseek-ai/deepseek-v4.1-flash#high"
       ],
       "counted": false,
       "not_counted_reason": "tasks 0 below MIN_COUNT 5",
       "window": {
-        "from": "2026-12-14",
-        "to": "2026-12-14"
+        "from": "2026-12-15",
+        "to": "2026-12-15"
       },
       "tasks": 0,
       "known": null,
@@ -3405,15 +3405,15 @@
       "role_type": "build",
       "area": "real_work",
       "suite": null,
-      "evidence_date": "2026-12-14",
+      "evidence_date": "2026-12-15",
       "routes": [
         "nvidia/minimaxai/minimax-m3.1-flash#thinking"
       ],
       "counted": false,
       "not_counted_reason": "route variant outside effort value set",
       "window": {
-        "from": "2026-12-14",
-        "to": "2026-12-14"
+        "from": "2026-12-15",
+        "to": "2026-12-15"
       },
       "tasks": 0,
       "known": null,
@@ -3436,15 +3436,15 @@
       "role_type": "tests",
       "area": "real_work",
       "suite": null,
-      "evidence_date": "2026-12-14",
+      "evidence_date": "2026-12-15",
       "routes": [
         "nvidia/minimaxai/minimax-m3.1-flash#thinking"
       ],
       "counted": false,
       "not_counted_reason": "route variant outside effort value set",
       "window": {
-        "from": "2026-12-14",
-        "to": "2026-12-14"
+        "from": "2026-12-15",
+        "to": "2026-12-15"
       },
       "tasks": 0,
       "known": null,
@@ -3467,21 +3467,21 @@
       "role_type": "build",
       "area": "real_work",
       "suite": null,
-      "evidence_date": "2026-12-14",
+      "evidence_date": "2026-12-15",
       "routes": [
         "openai/gpt-6-luna#high"
       ],
       "counted": true,
       "not_counted_reason": null,
       "window": {
-        "from": "2026-12-14",
-        "to": "2026-12-14"
+        "from": "2026-12-15",
+        "to": "2026-12-15"
       },
-      "tasks": 23,
-      "known": 22,
-      "accepted": 10,
-      "first_round_accepted": 8,
-      "rework_rounds": 26,
+      "tasks": 17,
+      "known": 17,
+      "accepted": 8,
+      "first_round_accepted": 6,
+      "rework_rounds": 4,
       "gate_runs": 89,
       "escapes": 0,
       "provider_errors": 11,
@@ -3498,15 +3498,15 @@
       "role_type": "record",
       "area": "real_work",
       "suite": null,
-      "evidence_date": "2026-12-14",
+      "evidence_date": "2026-12-15",
       "routes": [
         "openai/gpt-6-luna#high"
       ],
       "counted": false,
       "not_counted_reason": "tasks 0 below MIN_COUNT 5",
       "window": {
-        "from": "2026-12-14",
-        "to": "2026-12-14"
+        "from": "2026-12-15",
+        "to": "2026-12-15"
       },
       "tasks": 0,
       "known": null,
@@ -3529,24 +3529,24 @@
       "role_type": "tests",
       "area": "real_work",
       "suite": null,
-      "evidence_date": "2026-12-14",
+      "evidence_date": "2026-12-15",
       "routes": [
         "openai/gpt-6-luna#high"
       ],
       "counted": false,
       "not_counted_reason": "duplicate identity: outcome row published",
       "window": {
-        "from": "2026-12-14",
-        "to": "2026-12-14"
+        "from": "2026-12-15",
+        "to": "2026-12-15"
       },
-      "tasks": 26,
-      "known": 24,
-      "accepted": 16,
-      "first_round_accepted": 10,
-      "rework_rounds": 13,
+      "tasks": 27,
+      "known": 27,
+      "accepted": 21,
+      "first_round_accepted": 12,
+      "rework_rounds": 16,
       "gate_runs": 35,
       "escapes": 0,
-      "provider_errors": 0,
+      "provider_errors": 1,
       "tokens": null,
       "tokens_note": "real-work source has no four-class producer-round split"
     },
@@ -3560,15 +3560,15 @@
       "role_type": "record",
       "area": "real_work",
       "suite": null,
-      "evidence_date": "2026-12-14",
+      "evidence_date": "2026-12-15",
       "routes": [
         "openai/gpt-6-luna#medium"
       ],
       "counted": false,
       "not_counted_reason": "tasks 0 below MIN_COUNT 5",
       "window": {
-        "from": "2026-12-14",
-        "to": "2026-12-14"
+        "from": "2026-12-15",
+        "to": "2026-12-15"
       },
       "tasks": 0,
       "known": null,
@@ -3591,22 +3591,22 @@
       "role_type": "build",
       "area": "real_work",
       "suite": null,
-      "evidence_date": "2026-12-14",
+      "evidence_date": "2026-12-15",
       "routes": [
         "openai/gpt-6.3-astra#low"
       ],
       "counted": false,
       "not_counted_reason": "tasks 0 below MIN_COUNT 5",
       "window": {
-        "from": "2026-12-14",
-        "to": "2026-12-14"
+        "from": "2026-12-15",
+        "to": "2026-12-15"
       },
       "tasks": 0,
       "known": null,
       "accepted": 0,
       "first_round_accepted": null,
       "rework_rounds": null,
-      "gate_runs": 15,
+      "gate_runs": 18,
       "escapes": 0,
       "provider_errors": 0,
       "tokens": null,
@@ -3622,22 +3622,53 @@
       "role_type": "record",
       "area": "real_work",
       "suite": null,
-      "evidence_date": "2026-12-14",
+      "evidence_date": "2026-12-15",
       "routes": [
         "openai/gpt-6.3-astra#low"
       ],
       "counted": false,
       "not_counted_reason": "tasks 0 below MIN_COUNT 5",
       "window": {
-        "from": "2026-12-14",
-        "to": "2026-12-14"
+        "from": "2026-12-15",
+        "to": "2026-12-15"
       },
       "tasks": 0,
       "known": null,
       "accepted": 0,
       "first_round_accepted": null,
       "rework_rounds": null,
-      "gate_runs": 2,
+      "gate_runs": 4,
+      "escapes": 0,
+      "provider_errors": 0,
+      "tokens": null,
+      "tokens_note": "real-work source has no four-class producer-round split"
+    },
+    {
+      "model": {
+        "key": "gpt-6.3-astra",
+        "canonical_id": null,
+        "family": null
+      },
+      "effort": "low",
+      "role_type": "tests",
+      "area": "real_work",
+      "suite": null,
+      "evidence_date": "2026-12-15",
+      "routes": [
+        "openai/gpt-6.3-astra#low"
+      ],
+      "counted": false,
+      "not_counted_reason": "tasks 1 below MIN_COUNT 5",
+      "window": {
+        "from": "2026-12-15",
+        "to": "2026-12-15"
+      },
+      "tasks": 1,
+      "known": 1,
+      "accepted": 0,
+      "first_round_accepted": null,
+      "rework_rounds": 0,
+      "gate_runs": 1,
       "escapes": 0,
       "provider_errors": 0,
       "tokens": null,
@@ -3653,15 +3684,15 @@
       "role_type": "build",
       "area": "real_work",
       "suite": null,
-      "evidence_date": "2026-12-14",
+      "evidence_date": "2026-12-15",
       "routes": [
         "opencode-go/deepseek-v4.1-flash"
       ],
       "counted": false,
       "not_counted_reason": "tasks 0 below MIN_COUNT 5",
       "window": {
-        "from": "2026-12-14",
-        "to": "2026-12-14"
+        "from": "2026-12-15",
+        "to": "2026-12-15"
       },
       "tasks": 0,
       "known": null,
@@ -3684,15 +3715,15 @@
       "role_type": "record",
       "area": "real_work",
       "suite": null,
-      "evidence_date": "2026-12-14",
+      "evidence_date": "2026-12-15",
       "routes": [
         "opencode-go/deepseek-v4.1-flash"
       ],
       "counted": false,
       "not_counted_reason": "duplicate identity: outcome row published",
       "window": {
-        "from": "2026-12-14",
-        "to": "2026-12-14"
+        "from": "2026-12-15",
+        "to": "2026-12-15"
       },
       "tasks": 0,
       "known": null,
@@ -3715,15 +3746,15 @@
       "role_type": "tests",
       "area": "real_work",
       "suite": null,
-      "evidence_date": "2026-12-14",
+      "evidence_date": "2026-12-15",
       "routes": [
         "opencode-go/deepseek-v4.1-flash"
       ],
       "counted": false,
       "not_counted_reason": "duplicate identity: outcome row published",
       "window": {
-        "from": "2026-12-14",
-        "to": "2026-12-14"
+        "from": "2026-12-15",
+        "to": "2026-12-15"
       },
       "tasks": 0,
       "known": null,
@@ -3746,15 +3777,15 @@
       "role_type": "build",
       "area": "real_work",
       "suite": null,
-      "evidence_date": "2026-12-14",
+      "evidence_date": "2026-12-15",
       "routes": [
         "opencode-go/glm-5.3#high"
       ],
       "counted": false,
       "not_counted_reason": "tasks 0 below MIN_COUNT 5",
       "window": {
-        "from": "2026-12-14",
-        "to": "2026-12-14"
+        "from": "2026-12-15",
+        "to": "2026-12-15"
       },
       "tasks": 0,
       "known": null,
@@ -3777,15 +3808,15 @@
       "role_type": "build",
       "area": "real_work",
       "suite": null,
-      "evidence_date": "2026-12-14",
+      "evidence_date": "2026-12-15",
       "routes": [
         "opencode-go/hungerg-free"
       ],
       "counted": false,
       "not_counted_reason": "tasks 0 below MIN_COUNT 5",
       "window": {
-        "from": "2026-12-14",
-        "to": "2026-12-14"
+        "from": "2026-12-15",
+        "to": "2026-12-15"
       },
       "tasks": 0,
       "known": null,
@@ -3808,15 +3839,15 @@
       "role_type": "record",
       "area": "real_work",
       "suite": null,
-      "evidence_date": "2026-12-14",
+      "evidence_date": "2026-12-15",
       "routes": [
         "opencode-go/hungerg-free"
       ],
       "counted": false,
       "not_counted_reason": "tasks 0 below MIN_COUNT 5",
       "window": {
-        "from": "2026-12-14",
-        "to": "2026-12-14"
+        "from": "2026-12-15",
+        "to": "2026-12-15"
       },
       "tasks": 0,
       "known": null,
@@ -3839,15 +3870,15 @@
       "role_type": "tests",
       "area": "real_work",
       "suite": null,
-      "evidence_date": "2026-12-14",
+      "evidence_date": "2026-12-15",
       "routes": [
         "opencode-go/hungerg-free"
       ],
       "counted": false,
       "not_counted_reason": "tasks 0 below MIN_COUNT 5",
       "window": {
-        "from": "2026-12-14",
-        "to": "2026-12-14"
+        "from": "2026-12-15",
+        "to": "2026-12-15"
       },
       "tasks": 0,
       "known": null,
@@ -3870,15 +3901,15 @@
       "role_type": "build",
       "area": "real_work",
       "suite": null,
-      "evidence_date": "2026-12-14",
+      "evidence_date": "2026-12-15",
       "routes": [
         "opencode-go/hy4-flash-free#high"
       ],
       "counted": false,
       "not_counted_reason": "tasks 0 below MIN_COUNT 5",
       "window": {
-        "from": "2026-12-14",
-        "to": "2026-12-14"
+        "from": "2026-12-15",
+        "to": "2026-12-15"
       },
       "tasks": 0,
       "known": null,
@@ -3901,15 +3932,15 @@
       "role_type": "record",
       "area": "real_work",
       "suite": null,
-      "evidence_date": "2026-12-14",
+      "evidence_date": "2026-12-15",
       "routes": [
         "opencode-go/hy4-flash-free#high"
       ],
       "counted": false,
       "not_counted_reason": "duplicate identity: outcome row published",
       "window": {
-        "from": "2026-12-14",
-        "to": "2026-12-14"
+        "from": "2026-12-15",
+        "to": "2026-12-15"
       },
       "tasks": 0,
       "known": null,
@@ -3932,15 +3963,15 @@
       "role_type": "tests",
       "area": "real_work",
       "suite": null,
-      "evidence_date": "2026-12-14",
+      "evidence_date": "2026-12-15",
       "routes": [
         "opencode-go/hy4-flash-free#high"
       ],
       "counted": false,
       "not_counted_reason": "duplicate identity: outcome row published",
       "window": {
-        "from": "2026-12-14",
-        "to": "2026-12-14"
+        "from": "2026-12-15",
+        "to": "2026-12-15"
       },
       "tasks": 0,
       "known": null,
@@ -3963,15 +3994,15 @@
       "role_type": "record",
       "area": "real_work",
       "suite": null,
-      "evidence_date": "2026-12-14",
+      "evidence_date": "2026-12-15",
       "routes": [
         "opencode-go/hy4-flash-free#medium"
       ],
       "counted": false,
       "not_counted_reason": "tasks 0 below MIN_COUNT 5",
       "window": {
-        "from": "2026-12-14",
-        "to": "2026-12-14"
+        "from": "2026-12-15",
+        "to": "2026-12-15"
       },
       "tasks": 0,
       "known": null,
@@ -3994,15 +4025,15 @@
       "role_type": "record",
       "area": "real_work",
       "suite": null,
-      "evidence_date": "2026-12-14",
+      "evidence_date": "2026-12-15",
       "routes": [
         "opencode-go/hy4-flash-free#none"
       ],
       "counted": false,
       "not_counted_reason": "route variant outside effort value set",
       "window": {
-        "from": "2026-12-14",
-        "to": "2026-12-14"
+        "from": "2026-12-15",
+        "to": "2026-12-15"
       },
       "tasks": 0,
       "known": null,
@@ -4025,15 +4056,15 @@
       "role_type": "build",
       "area": "real_work",
       "suite": null,
-      "evidence_date": "2026-12-14",
+      "evidence_date": "2026-12-15",
       "routes": [
         "opencode-go/mimo-v2.6-flash"
       ],
       "counted": false,
       "not_counted_reason": "tasks 0 below MIN_COUNT 5",
       "window": {
-        "from": "2026-12-14",
-        "to": "2026-12-14"
+        "from": "2026-12-15",
+        "to": "2026-12-15"
       },
       "tasks": 0,
       "known": null,
@@ -4056,15 +4087,15 @@
       "role_type": "tests",
       "area": "real_work",
       "suite": null,
-      "evidence_date": "2026-12-14",
+      "evidence_date": "2026-12-15",
       "routes": [
         "opencode-go/mimo-v2.6-flash"
       ],
       "counted": false,
       "not_counted_reason": "tasks 0 below MIN_COUNT 5",
       "window": {
-        "from": "2026-12-14",
-        "to": "2026-12-14"
+        "from": "2026-12-15",
+        "to": "2026-12-15"
       },
       "tasks": 0,
       "known": null,
@@ -4087,22 +4118,22 @@
       "role_type": "build",
       "area": "real_work",
       "suite": null,
-      "evidence_date": "2026-12-14",
+      "evidence_date": "2026-12-15",
       "routes": [
         "opencode-go/muse-spark-1.3-contributor#high"
       ],
       "counted": false,
       "not_counted_reason": "missing known",
       "window": {
-        "from": "2026-12-14",
-        "to": "2026-12-14"
+        "from": "2026-12-15",
+        "to": "2026-12-15"
       },
       "tasks": 9,
       "known": null,
       "accepted": 4,
       "first_round_accepted": null,
       "rework_rounds": 10,
-      "gate_runs": 239,
+      "gate_runs": 240,
       "escapes": 0,
       "provider_errors": 24,
       "tokens": null,
@@ -4118,15 +4149,15 @@
       "role_type": "record",
       "area": "real_work",
       "suite": null,
-      "evidence_date": "2026-12-14",
+      "evidence_date": "2026-12-15",
       "routes": [
         "opencode-go/muse-spark-1.3-contributor#high"
       ],
       "counted": false,
       "not_counted_reason": "tasks 0 below MIN_COUNT 5",
       "window": {
-        "from": "2026-12-14",
-        "to": "2026-12-14"
+        "from": "2026-12-15",
+        "to": "2026-12-15"
       },
       "tasks": 0,
       "known": null,
@@ -4149,15 +4180,15 @@
       "role_type": "tests",
       "area": "real_work",
       "suite": null,
-      "evidence_date": "2026-12-14",
+      "evidence_date": "2026-12-15",
       "routes": [
         "opencode-go/muse-spark-1.3-contributor#high"
       ],
       "counted": false,
       "not_counted_reason": "duplicate identity: outcome row published",
       "window": {
-        "from": "2026-12-14",
-        "to": "2026-12-14"
+        "from": "2026-12-15",
+        "to": "2026-12-15"
       },
       "tasks": 8,
       "known": 8,
@@ -4180,22 +4211,22 @@
       "role_type": "record",
       "area": "real_work",
       "suite": null,
-      "evidence_date": "2026-12-14",
+      "evidence_date": "2026-12-15",
       "routes": [
         "opencode-go/muse-spark-1.3-contributor#medium"
       ],
       "counted": false,
       "not_counted_reason": "tasks 0 below MIN_COUNT 5",
       "window": {
-        "from": "2026-12-14",
-        "to": "2026-12-14"
+        "from": "2026-12-15",
+        "to": "2026-12-15"
       },
       "tasks": 0,
       "known": null,
       "accepted": 0,
       "first_round_accepted": null,
       "rework_rounds": null,
-      "gate_runs": 28,
+      "gate_runs": 29,
       "escapes": 0,
       "provider_errors": 4,
       "tokens": null,
@@ -4211,15 +4242,15 @@
       "role_type": "build",
       "area": "real_work",
       "suite": null,
-      "evidence_date": "2026-12-14",
+      "evidence_date": "2026-12-15",
       "routes": [
         "opencode/deepseek-v4.1-flash#high"
       ],
       "counted": false,
       "not_counted_reason": "missing known",
       "window": {
-        "from": "2026-12-14",
-        "to": "2026-12-14"
+        "from": "2026-12-15",
+        "to": "2026-12-15"
       },
       "tasks": 5,
       "known": null,
@@ -4242,15 +4273,15 @@
       "role_type": "tests",
       "area": "real_work",
       "suite": null,
-      "evidence_date": "2026-12-14",
+      "evidence_date": "2026-12-15",
       "routes": [
         "opencode/deepseek-v4.1-flash#high"
       ],
       "counted": true,
       "not_counted_reason": null,
       "window": {
-        "from": "2026-12-14",
-        "to": "2026-12-14"
+        "from": "2026-12-15",
+        "to": "2026-12-15"
       },
       "tasks": 10,
       "known": 9,
@@ -4273,15 +4304,15 @@
       "role_type": "record",
       "area": "real_work",
       "suite": null,
-      "evidence_date": "2026-12-14",
+      "evidence_date": "2026-12-15",
       "routes": [
         "opencode/deepseek-v4.1-flash#low"
       ],
       "counted": false,
       "not_counted_reason": "tasks 0 below MIN_COUNT 5",
       "window": {
-        "from": "2026-12-14",
-        "to": "2026-12-14"
+        "from": "2026-12-15",
+        "to": "2026-12-15"
       },
       "tasks": 0,
       "known": null,
@@ -4304,15 +4335,15 @@
       "role_type": "build",
       "area": "real_work",
       "suite": null,
-      "evidence_date": "2026-12-14",
+      "evidence_date": "2026-12-15",
       "routes": [
         "opencode/deepseek-v4.1-flash-free#high"
       ],
       "counted": false,
       "not_counted_reason": "tasks 0 below MIN_COUNT 5",
       "window": {
-        "from": "2026-12-14",
-        "to": "2026-12-14"
+        "from": "2026-12-15",
+        "to": "2026-12-15"
       },
       "tasks": 0,
       "known": null,
@@ -4335,15 +4366,15 @@
       "role_type": "record",
       "area": "real_work",
       "suite": null,
-      "evidence_date": "2026-12-14",
+      "evidence_date": "2026-12-15",
       "routes": [
         "opencode/deepseek-v4.1-flash-free#high"
       ],
       "counted": false,
       "not_counted_reason": "tasks 0 below MIN_COUNT 5",
       "window": {
-        "from": "2026-12-14",
-        "to": "2026-12-14"
+        "from": "2026-12-15",
+        "to": "2026-12-15"
       },
       "tasks": 0,
       "known": null,
@@ -4366,15 +4397,15 @@
       "role_type": "tests",
       "area": "real_work",
       "suite": null,
-      "evidence_date": "2026-12-14",
+      "evidence_date": "2026-12-15",
       "routes": [
         "opencode/deepseek-v4.1-flash-free#high"
       ],
       "counted": false,
       "not_counted_reason": "tasks 0 below MIN_COUNT 5",
       "window": {
-        "from": "2026-12-14",
-        "to": "2026-12-14"
+        "from": "2026-12-15",
+        "to": "2026-12-15"
       },
       "tasks": 0,
       "known": null,
@@ -4397,15 +4428,15 @@
       "role_type": "record",
       "area": "real_work",
       "suite": null,
-      "evidence_date": "2026-12-14",
+      "evidence_date": "2026-12-15",
       "routes": [
         "opencode/deepseek-v4.1-flash-free#low"
       ],
       "counted": false,
       "not_counted_reason": "tasks 0 below MIN_COUNT 5",
       "window": {
-        "from": "2026-12-14",
-        "to": "2026-12-14"
+        "from": "2026-12-15",
+        "to": "2026-12-15"
       },
       "tasks": 0,
       "known": null,
@@ -4428,15 +4459,15 @@
       "role_type": "build",
       "area": "real_work",
       "suite": null,
-      "evidence_date": "2026-12-14",
+      "evidence_date": "2026-12-15",
       "routes": [
         "opencode/glm-5.3-flash-free#high"
       ],
       "counted": false,
       "not_counted_reason": "tasks 0 below MIN_COUNT 5",
       "window": {
-        "from": "2026-12-14",
-        "to": "2026-12-14"
+        "from": "2026-12-15",
+        "to": "2026-12-15"
       },
       "tasks": 0,
       "known": null,
@@ -4459,15 +4490,15 @@
       "role_type": "tests",
       "area": "real_work",
       "suite": null,
-      "evidence_date": "2026-12-14",
+      "evidence_date": "2026-12-15",
       "routes": [
         "opencode/glm-5.3-flash-free#high"
       ],
       "counted": false,
       "not_counted_reason": "tasks 0 below MIN_COUNT 5",
       "window": {
-        "from": "2026-12-14",
-        "to": "2026-12-14"
+        "from": "2026-12-15",
+        "to": "2026-12-15"
       },
       "tasks": 0,
       "known": null,
@@ -4490,22 +4521,22 @@
       "role_type": "build",
       "area": "real_work",
       "suite": null,
-      "evidence_date": "2026-12-14",
+      "evidence_date": "2026-12-15",
       "routes": [
         "opencode/hy4-flash-free#high"
       ],
       "counted": false,
-      "not_counted_reason": "tasks 4 below MIN_COUNT 5",
+      "not_counted_reason": "tasks 3 below MIN_COUNT 5",
       "window": {
-        "from": "2026-12-14",
-        "to": "2026-12-14"
+        "from": "2026-12-15",
+        "to": "2026-12-15"
       },
-      "tasks": 4,
-      "known": 3,
+      "tasks": 3,
+      "known": 2,
       "accepted": 0,
       "first_round_accepted": null,
       "rework_rounds": 0,
-      "gate_runs": 47,
+      "gate_runs": 53,
       "escapes": 0,
       "provider_errors": 2,
       "tokens": null,
@@ -4521,15 +4552,15 @@
       "role_type": "build",
       "area": "real_work",
       "suite": null,
-      "evidence_date": "2026-12-14",
+      "evidence_date": "2026-12-15",
       "routes": [
         "opencode/mimo-v2.6-flash-free"
       ],
       "counted": false,
       "not_counted_reason": "tasks 0 below MIN_COUNT 5",
       "window": {
-        "from": "2026-12-14",
-        "to": "2026-12-14"
+        "from": "2026-12-15",
+        "to": "2026-12-15"
       },
       "tasks": 0,
       "known": null,
@@ -4552,15 +4583,15 @@
       "role_type": "record",
       "area": "real_work",
       "suite": null,
-      "evidence_date": "2026-12-14",
+      "evidence_date": "2026-12-15",
       "routes": [
         "opencode/mimo-v2.6-flash-free"
       ],
       "counted": false,
       "not_counted_reason": "tasks 0 below MIN_COUNT 5",
       "window": {
-        "from": "2026-12-14",
-        "to": "2026-12-14"
+        "from": "2026-12-15",
+        "to": "2026-12-15"
       },
       "tasks": 0,
       "known": null,
@@ -4583,15 +4614,15 @@
       "role_type": "tests",
       "area": "real_work",
       "suite": null,
-      "evidence_date": "2026-12-14",
+      "evidence_date": "2026-12-15",
       "routes": [
         "opencode/mimo-v2.6-flash-free"
       ],
       "counted": false,
       "not_counted_reason": "tasks 0 below MIN_COUNT 5",
       "window": {
-        "from": "2026-12-14",
-        "to": "2026-12-14"
+        "from": "2026-12-15",
+        "to": "2026-12-15"
       },
       "tasks": 0,
       "known": null,
@@ -4614,15 +4645,15 @@
       "role_type": "build",
       "area": "real_work",
       "suite": null,
-      "evidence_date": "2026-12-14",
+      "evidence_date": "2026-12-15",
       "routes": [
         "opencode/minimax-m3.1-flash-free#high"
       ],
       "counted": false,
       "not_counted_reason": "tasks 0 below MIN_COUNT 5",
       "window": {
-        "from": "2026-12-14",
-        "to": "2026-12-14"
+        "from": "2026-12-15",
+        "to": "2026-12-15"
       },
       "tasks": 0,
       "known": null,
@@ -4645,15 +4676,15 @@
       "role_type": "record",
       "area": "real_work",
       "suite": null,
-      "evidence_date": "2026-12-14",
+      "evidence_date": "2026-12-15",
       "routes": [
         "opencode/minimax-m3.1-flash-free#high"
       ],
       "counted": false,
       "not_counted_reason": "tasks 0 below MIN_COUNT 5",
       "window": {
-        "from": "2026-12-14",
-        "to": "2026-12-14"
+        "from": "2026-12-15",
+        "to": "2026-12-15"
       },
       "tasks": 0,
       "known": null,
@@ -4676,15 +4707,15 @@
       "role_type": "tests",
       "area": "real_work",
       "suite": null,
-      "evidence_date": "2026-12-14",
+      "evidence_date": "2026-12-15",
       "routes": [
         "opencode/minimax-m3.1-flash-free#high"
       ],
       "counted": false,
       "not_counted_reason": "tasks 0 below MIN_COUNT 5",
       "window": {
-        "from": "2026-12-14",
-        "to": "2026-12-14"
+        "from": "2026-12-15",
+        "to": "2026-12-15"
       },
       "tasks": 0,
       "known": null,
@@ -4707,21 +4738,21 @@
       "role_type": "build",
       "area": "real_work",
       "suite": null,
-      "evidence_date": "2026-12-14",
+      "evidence_date": "2026-12-15",
       "routes": [
         "opencode/muse-ember-1.1-free"
       ],
       "counted": false,
-      "not_counted_reason": "tasks 0 below MIN_COUNT 5",
+      "not_counted_reason": "tasks 1 below MIN_COUNT 5",
       "window": {
-        "from": "2026-12-14",
-        "to": "2026-12-14"
+        "from": "2026-12-15",
+        "to": "2026-12-15"
       },
-      "tasks": 0,
-      "known": null,
+      "tasks": 1,
+      "known": 1,
       "accepted": 0,
       "first_round_accepted": null,
-      "rework_rounds": null,
+      "rework_rounds": 0,
       "gate_runs": 1,
       "escapes": 0,
       "provider_errors": 0,
@@ -4738,15 +4769,15 @@
       "role_type": "build",
       "area": "real_work",
       "suite": null,
-      "evidence_date": "2026-12-14",
+      "evidence_date": "2026-12-15",
       "routes": [
         "opencode/subq-savant-1.4-free"
       ],
       "counted": false,
       "not_counted_reason": "tasks 0 below MIN_COUNT 5",
       "window": {
-        "from": "2026-12-14",
-        "to": "2026-12-14"
+        "from": "2026-12-15",
+        "to": "2026-12-15"
       },
       "tasks": 0,
       "known": null,
@@ -4769,15 +4800,15 @@
       "role_type": "tests",
       "area": "real_work",
       "suite": null,
-      "evidence_date": "2026-12-14",
+      "evidence_date": "2026-12-15",
       "routes": [
         "opencode/subq-savant-1.4-free"
       ],
       "counted": false,
       "not_counted_reason": "tasks 0 below MIN_COUNT 5",
       "window": {
-        "from": "2026-12-14",
-        "to": "2026-12-14"
+        "from": "2026-12-15",
+        "to": "2026-12-15"
       },
       "tasks": 0,
       "known": null,
@@ -4800,21 +4831,21 @@
       "role_type": "build",
       "area": "real_work",
       "suite": null,
-      "evidence_date": "2026-12-14",
+      "evidence_date": "2026-12-15",
       "routes": [
         "opencode/tinsel-alpha-free"
       ],
-      "counted": true,
-      "not_counted_reason": null,
+      "counted": false,
+      "not_counted_reason": "tasks 0 below MIN_COUNT 5",
       "window": {
-        "from": "2026-12-14",
-        "to": "2026-12-14"
+        "from": "2026-12-15",
+        "to": "2026-12-15"
       },
-      "tasks": 23,
-      "known": 22,
-      "accepted": 1,
+      "tasks": 0,
+      "known": null,
+      "accepted": 0,
       "first_round_accepted": null,
-      "rework_rounds": 0,
+      "rework_rounds": null,
       "gate_runs": 86,
       "escapes": 0,
       "provider_errors": 6,
@@ -4831,15 +4862,15 @@
       "role_type": "record",
       "area": "real_work",
       "suite": null,
-      "evidence_date": "2026-12-14",
+      "evidence_date": "2026-12-15",
       "routes": [
         "opencode/tinsel-alpha-free"
       ],
       "counted": false,
       "not_counted_reason": "duplicate identity: outcome row published",
       "window": {
-        "from": "2026-12-14",
-        "to": "2026-12-14"
+        "from": "2026-12-15",
+        "to": "2026-12-15"
       },
       "tasks": 0,
       "known": null,
@@ -4862,21 +4893,21 @@
       "role_type": "tests",
       "area": "real_work",
       "suite": null,
-      "evidence_date": "2026-12-14",
+      "evidence_date": "2026-12-15",
       "routes": [
         "opencode/tinsel-alpha-free"
       ],
       "counted": false,
       "not_counted_reason": "duplicate identity: outcome row published",
       "window": {
-        "from": "2026-12-14",
-        "to": "2026-12-14"
+        "from": "2026-12-15",
+        "to": "2026-12-15"
       },
-      "tasks": 21,
-      "known": 21,
-      "accepted": 15,
-      "first_round_accepted": 8,
-      "rework_rounds": 17,
+      "tasks": 0,
+      "known": null,
+      "accepted": 0,
+      "first_round_accepted": null,
+      "rework_rounds": null,
       "gate_runs": 56,
       "escapes": 0,
       "provider_errors": 4,
@@ -4893,15 +4924,15 @@
       "role_type": "build",
       "area": "real_work",
       "suite": null,
-      "evidence_date": "2026-12-14",
+      "evidence_date": "2026-12-15",
       "routes": [
         "openrouter/stealth/tinsel-alpha"
       ],
       "counted": false,
       "not_counted_reason": "tasks 0 below MIN_COUNT 5",
       "window": {
-        "from": "2026-12-14",
-        "to": "2026-12-14"
+        "from": "2026-12-15",
+        "to": "2026-12-15"
       },
       "tasks": 0,
       "known": null,
@@ -4924,15 +4955,15 @@
       "role_type": "record",
       "area": "real_work",
       "suite": null,
-      "evidence_date": "2026-12-14",
+      "evidence_date": "2026-12-15",
       "routes": [
         "openrouter/stealth/tinsel-alpha"
       ],
       "counted": false,
       "not_counted_reason": "tasks 0 below MIN_COUNT 5",
       "window": {
-        "from": "2026-12-14",
-        "to": "2026-12-14"
+        "from": "2026-12-15",
+        "to": "2026-12-15"
       },
       "tasks": 0,
       "known": null,
@@ -4955,15 +4986,15 @@
       "role_type": "tests",
       "area": "real_work",
       "suite": null,
-      "evidence_date": "2026-12-14",
+      "evidence_date": "2026-12-15",
       "routes": [
         "openrouter/stealth/tinsel-alpha"
       ],
       "counted": false,
       "not_counted_reason": "tasks 0 below MIN_COUNT 5",
       "window": {
-        "from": "2026-12-14",
-        "to": "2026-12-14"
+        "from": "2026-12-15",
+        "to": "2026-12-15"
       },
       "tasks": 0,
       "known": null,
@@ -4986,15 +5017,15 @@
       "role_type": "build",
       "area": "real_work",
       "suite": null,
-      "evidence_date": "2026-12-14",
+      "evidence_date": "2026-12-15",
       "routes": [
         "volcengine-agent-plan/glm-5.3-flash#high"
       ],
       "counted": false,
       "not_counted_reason": "missing known",
       "window": {
-        "from": "2026-12-14",
-        "to": "2026-12-14"
+        "from": "2026-12-15",
+        "to": "2026-12-15"
       },
       "tasks": 6,
       "known": null,
@@ -5017,15 +5048,15 @@
       "role_type": "tests",
       "area": "real_work",
       "suite": null,
-      "evidence_date": "2026-12-14",
+      "evidence_date": "2026-12-15",
       "routes": [
         "volcengine-agent-plan/glm-5.3-flash#high"
       ],
       "counted": false,
       "not_counted_reason": "tasks 0 below MIN_COUNT 5",
       "window": {
-        "from": "2026-12-14",
-        "to": "2026-12-14"
+        "from": "2026-12-15",
+        "to": "2026-12-15"
       },
       "tasks": 0,
       "known": null,
@@ -5048,15 +5079,15 @@
       "role_type": "record",
       "area": "real_work",
       "suite": null,
-      "evidence_date": "2026-12-14",
+      "evidence_date": "2026-12-15",
       "routes": [
         "volcengine-agent-plan/glm-5.3-flash#low"
       ],
       "counted": false,
       "not_counted_reason": "tasks 0 below MIN_COUNT 5",
       "window": {
-        "from": "2026-12-14",
-        "to": "2026-12-14"
+        "from": "2026-12-15",
+        "to": "2026-12-15"
       },
       "tasks": 0,
       "known": null,
@@ -5079,15 +5110,15 @@
       "role_type": "build",
       "area": "real_work",
       "suite": null,
-      "evidence_date": "2026-12-14",
+      "evidence_date": "2026-12-15",
       "routes": [
         "x/y"
       ],
       "counted": false,
       "not_counted_reason": "tasks 0 below MIN_COUNT 5",
       "window": {
-        "from": "2026-12-14",
-        "to": "2026-12-14"
+        "from": "2026-12-15",
+        "to": "2026-12-15"
       },
       "tasks": 0,
       "known": null,
@@ -5110,15 +5141,15 @@
       "role_type": "acceptance",
       "area": "real_work",
       "suite": null,
-      "evidence_date": "2026-12-14",
+      "evidence_date": "2026-12-15",
       "routes": [
         "bailian-token-plan/qwen3.8-max#high"
       ],
       "counted": true,
       "not_counted_reason": null,
       "window": {
-        "from": "2026-12-14",
-        "to": "2026-12-14"
+        "from": "2026-12-15",
+        "to": "2026-12-15"
       },
       "tasks": null,
       "known": null,
@@ -5141,22 +5172,22 @@
       "role_type": "acceptance",
       "area": "real_work",
       "suite": null,
-      "evidence_date": "2026-12-14",
+      "evidence_date": "2026-12-15",
       "routes": [
         "claude-agent/opus#high"
       ],
       "counted": false,
-      "not_counted_reason": "runs 2 below MIN_COUNT 5",
+      "not_counted_reason": "runs 3 below MIN_COUNT 5",
       "window": {
-        "from": "2026-12-14",
-        "to": "2026-12-14"
+        "from": "2026-12-15",
+        "to": "2026-12-15"
       },
       "tasks": null,
       "known": null,
       "accepted": null,
       "first_round_accepted": null,
       "rework_rounds": null,
-      "gate_runs": 2,
+      "gate_runs": 3,
       "escapes": 0,
       "provider_errors": 3,
       "tokens": null,
@@ -5172,15 +5203,15 @@
       "role_type": "acceptance",
       "area": "real_work",
       "suite": null,
-      "evidence_date": "2026-12-14",
+      "evidence_date": "2026-12-15",
       "routes": [
         "claude-agent/sonnet#max"
       ],
       "counted": false,
       "not_counted_reason": "route variant outside effort value set",
       "window": {
-        "from": "2026-12-14",
-        "to": "2026-12-14"
+        "from": "2026-12-15",
+        "to": "2026-12-15"
       },
       "tasks": null,
       "known": null,
@@ -5203,15 +5234,15 @@
       "role_type": "acceptance",
       "area": "real_work",
       "suite": null,
-      "evidence_date": "2026-12-14",
+      "evidence_date": "2026-12-15",
       "routes": [
         "claude-agent/sonnet#xhigh"
       ],
       "counted": true,
       "not_counted_reason": null,
       "window": {
-        "from": "2026-12-14",
-        "to": "2026-12-14"
+        "from": "2026-12-15",
+        "to": "2026-12-15"
       },
       "tasks": null,
       "known": null,
@@ -5234,15 +5265,15 @@
       "role_type": "acceptance",
       "area": "real_work",
       "suite": null,
-      "evidence_date": "2026-12-14",
+      "evidence_date": "2026-12-15",
       "routes": [
         "claude-code/claude-fable-5-2#high"
       ],
       "counted": true,
       "not_counted_reason": null,
       "window": {
-        "from": "2026-12-14",
-        "to": "2026-12-14"
+        "from": "2026-12-15",
+        "to": "2026-12-15"
       },
       "tasks": null,
       "known": null,
@@ -5265,15 +5296,15 @@
       "role_type": "acceptance",
       "area": "real_work",
       "suite": null,
-      "evidence_date": "2026-12-14",
+      "evidence_date": "2026-12-15",
       "routes": [
         "claude-code/claude-opus-5-5#high"
       ],
       "counted": false,
       "not_counted_reason": "runs 2 below MIN_COUNT 5",
       "window": {
-        "from": "2026-12-14",
-        "to": "2026-12-14"
+        "from": "2026-12-15",
+        "to": "2026-12-15"
       },
       "tasks": null,
       "known": null,
@@ -5296,15 +5327,15 @@
       "role_type": "acceptance",
       "area": "real_work",
       "suite": null,
-      "evidence_date": "2026-12-14",
+      "evidence_date": "2026-12-15",
       "routes": [
         "claude-code/claude-opus-5-5#medium"
       ],
       "counted": true,
       "not_counted_reason": null,
       "window": {
-        "from": "2026-12-14",
-        "to": "2026-12-14"
+        "from": "2026-12-15",
+        "to": "2026-12-15"
       },
       "tasks": null,
       "known": null,
@@ -5327,15 +5358,15 @@
       "role_type": "acceptance",
       "area": "real_work",
       "suite": null,
-      "evidence_date": "2026-12-14",
+      "evidence_date": "2026-12-15",
       "routes": [
         "claude-code/claude-sonnet-5-5#high"
       ],
       "counted": true,
       "not_counted_reason": null,
       "window": {
-        "from": "2026-12-14",
-        "to": "2026-12-14"
+        "from": "2026-12-15",
+        "to": "2026-12-15"
       },
       "tasks": null,
       "known": null,
@@ -5358,15 +5389,15 @@
       "role_type": "acceptance",
       "area": "real_work",
       "suite": null,
-      "evidence_date": "2026-12-14",
+      "evidence_date": "2026-12-15",
       "routes": [
         "claude-code/claude-sonnet-5-5#max"
       ],
       "counted": false,
       "not_counted_reason": "route variant outside effort value set",
       "window": {
-        "from": "2026-12-14",
-        "to": "2026-12-14"
+        "from": "2026-12-15",
+        "to": "2026-12-15"
       },
       "tasks": null,
       "known": null,
@@ -5389,15 +5420,15 @@
       "role_type": "acceptance",
       "area": "real_work",
       "suite": null,
-      "evidence_date": "2026-12-14",
+      "evidence_date": "2026-12-15",
       "routes": [
         "coding-plan/doubao-seed-evolving#high"
       ],
       "counted": false,
       "not_counted_reason": "runs 1 below MIN_COUNT 5",
       "window": {
-        "from": "2026-12-14",
-        "to": "2026-12-14"
+        "from": "2026-12-15",
+        "to": "2026-12-15"
       },
       "tasks": null,
       "known": null,
@@ -5420,15 +5451,15 @@
       "role_type": "acceptance",
       "area": "real_work",
       "suite": null,
-      "evidence_date": "2026-12-14",
+      "evidence_date": "2026-12-15",
       "routes": [
         "coding-plan/glm-5.3-flash#high"
       ],
       "counted": false,
       "not_counted_reason": "runs 1 below MIN_COUNT 5",
       "window": {
-        "from": "2026-12-14",
-        "to": "2026-12-14"
+        "from": "2026-12-15",
+        "to": "2026-12-15"
       },
       "tasks": null,
       "known": null,
@@ -5451,22 +5482,22 @@
       "role_type": "acceptance",
       "area": "real_work",
       "suite": null,
-      "evidence_date": "2026-12-14",
+      "evidence_date": "2026-12-15",
       "routes": [
         "deepseek/deepseek-flash#high"
       ],
-      "counted": false,
-      "not_counted_reason": "runs 3 below MIN_COUNT 5",
+      "counted": true,
+      "not_counted_reason": null,
       "window": {
-        "from": "2026-12-14",
-        "to": "2026-12-14"
+        "from": "2026-12-15",
+        "to": "2026-12-15"
       },
       "tasks": null,
       "known": null,
       "accepted": null,
       "first_round_accepted": null,
       "rework_rounds": null,
-      "gate_runs": 3,
+      "gate_runs": 5,
       "escapes": 0,
       "provider_errors": 1,
       "tokens": null,
@@ -5482,22 +5513,22 @@
       "role_type": "acceptance",
       "area": "real_work",
       "suite": null,
-      "evidence_date": "2026-12-14",
+      "evidence_date": "2026-12-15",
       "routes": [
         "kimi-code-plan-cn/k3.1-pro#high"
       ],
       "counted": true,
       "not_counted_reason": null,
       "window": {
-        "from": "2026-12-14",
-        "to": "2026-12-14"
+        "from": "2026-12-15",
+        "to": "2026-12-15"
       },
       "tasks": null,
       "known": null,
       "accepted": null,
       "first_round_accepted": null,
       "rework_rounds": null,
-      "gate_runs": 30,
+      "gate_runs": 31,
       "escapes": 0,
       "provider_errors": 1,
       "tokens": null,
@@ -5513,15 +5544,15 @@
       "role_type": "acceptance",
       "area": "real_work",
       "suite": null,
-      "evidence_date": "2026-12-14",
+      "evidence_date": "2026-12-15",
       "routes": [
         "kimi-code-plan-cn/kimi-for-coding"
       ],
       "counted": false,
       "not_counted_reason": "runs 2 below MIN_COUNT 5",
       "window": {
-        "from": "2026-12-14",
-        "to": "2026-12-14"
+        "from": "2026-12-15",
+        "to": "2026-12-15"
       },
       "tasks": null,
       "known": null,
@@ -5544,15 +5575,15 @@
       "role_type": "acceptance",
       "area": "real_work",
       "suite": null,
-      "evidence_date": "2026-12-14",
+      "evidence_date": "2026-12-15",
       "routes": [
         "kimi-code-plan-cn/kimi-for-coding#high"
       ],
       "counted": false,
       "not_counted_reason": "runs 1 below MIN_COUNT 5",
       "window": {
-        "from": "2026-12-14",
-        "to": "2026-12-14"
+        "from": "2026-12-15",
+        "to": "2026-12-15"
       },
       "tasks": null,
       "known": null,
@@ -5575,15 +5606,15 @@
       "role_type": "acceptance",
       "area": "real_work",
       "suite": null,
-      "evidence_date": "2026-12-14",
+      "evidence_date": "2026-12-15",
       "routes": [
         "minimax-cn-coding-plan/MiniMax-M3#high"
       ],
       "counted": false,
       "not_counted_reason": "runs 1 below MIN_COUNT 5",
       "window": {
-        "from": "2026-12-14",
-        "to": "2026-12-14"
+        "from": "2026-12-15",
+        "to": "2026-12-15"
       },
       "tasks": null,
       "known": null,
@@ -5606,15 +5637,15 @@
       "role_type": "acceptance",
       "area": "real_work",
       "suite": null,
-      "evidence_date": "2026-12-14",
+      "evidence_date": "2026-12-15",
       "routes": [
         "minimax-cn-coding-plan/MiniMax-M3.1-Flash"
       ],
       "counted": false,
       "not_counted_reason": "runs 4 below MIN_COUNT 5",
       "window": {
-        "from": "2026-12-14",
-        "to": "2026-12-14"
+        "from": "2026-12-15",
+        "to": "2026-12-15"
       },
       "tasks": null,
       "known": null,
@@ -5637,15 +5668,15 @@
       "role_type": "acceptance",
       "area": "real_work",
       "suite": null,
-      "evidence_date": "2026-12-14",
+      "evidence_date": "2026-12-15",
       "routes": [
         "nvidia/minimaxai/minimax-m3.1-flash#thinking"
       ],
       "counted": false,
       "not_counted_reason": "route variant outside effort value set",
       "window": {
-        "from": "2026-12-14",
-        "to": "2026-12-14"
+        "from": "2026-12-15",
+        "to": "2026-12-15"
       },
       "tasks": null,
       "known": null,
@@ -5668,15 +5699,15 @@
       "role_type": "acceptance",
       "area": "real_work",
       "suite": null,
-      "evidence_date": "2026-12-14",
+      "evidence_date": "2026-12-15",
       "routes": [
         "nvidia/stepfun-ai/step-5-preview#high"
       ],
       "counted": true,
       "not_counted_reason": null,
       "window": {
-        "from": "2026-12-14",
-        "to": "2026-12-14"
+        "from": "2026-12-15",
+        "to": "2026-12-15"
       },
       "tasks": null,
       "known": null,
@@ -5699,15 +5730,15 @@
       "role_type": "acceptance",
       "area": "real_work",
       "suite": null,
-      "evidence_date": "2026-12-14",
+      "evidence_date": "2026-12-15",
       "routes": [
         "openai/gpt-6-sol#high"
       ],
       "counted": false,
       "not_counted_reason": "runs 1 below MIN_COUNT 5",
       "window": {
-        "from": "2026-12-14",
-        "to": "2026-12-14"
+        "from": "2026-12-15",
+        "to": "2026-12-15"
       },
       "tasks": null,
       "known": null,
@@ -5730,15 +5761,15 @@
       "role_type": "acceptance",
       "area": "real_work",
       "suite": null,
-      "evidence_date": "2026-12-14",
+      "evidence_date": "2026-12-15",
       "routes": [
         "openai/gpt-6.1-sol#high"
       ],
       "counted": true,
       "not_counted_reason": null,
       "window": {
-        "from": "2026-12-14",
-        "to": "2026-12-14"
+        "from": "2026-12-15",
+        "to": "2026-12-15"
       },
       "tasks": null,
       "known": null,
@@ -5761,15 +5792,15 @@
       "role_type": "acceptance",
       "area": "real_work",
       "suite": null,
-      "evidence_date": "2026-12-14",
+      "evidence_date": "2026-12-15",
       "routes": [
         "openai/gpt-6.2-sol#high"
       ],
       "counted": true,
       "not_counted_reason": null,
       "window": {
-        "from": "2026-12-14",
-        "to": "2026-12-14"
+        "from": "2026-12-15",
+        "to": "2026-12-15"
       },
       "tasks": null,
       "known": null,
@@ -5792,15 +5823,15 @@
       "role_type": "acceptance",
       "area": "real_work",
       "suite": null,
-      "evidence_date": "2026-12-14",
+      "evidence_date": "2026-12-15",
       "routes": [
         "opencode-go/deepseek-v4.1-flash"
       ],
       "counted": true,
       "not_counted_reason": null,
       "window": {
-        "from": "2026-12-14",
-        "to": "2026-12-14"
+        "from": "2026-12-15",
+        "to": "2026-12-15"
       },
       "tasks": null,
       "known": null,
@@ -5823,15 +5854,15 @@
       "role_type": "acceptance",
       "area": "real_work",
       "suite": null,
-      "evidence_date": "2026-12-14",
+      "evidence_date": "2026-12-15",
       "routes": [
         "opencode-go/glm-5.3#high"
       ],
       "counted": true,
       "not_counted_reason": null,
       "window": {
-        "from": "2026-12-14",
-        "to": "2026-12-14"
+        "from": "2026-12-15",
+        "to": "2026-12-15"
       },
       "tasks": null,
       "known": null,
@@ -5854,15 +5885,15 @@
       "role_type": "acceptance",
       "area": "real_work",
       "suite": null,
-      "evidence_date": "2026-12-14",
+      "evidence_date": "2026-12-15",
       "routes": [
         "opencode-go/mimo-v2.6-flash"
       ],
       "counted": true,
       "not_counted_reason": null,
       "window": {
-        "from": "2026-12-14",
-        "to": "2026-12-14"
+        "from": "2026-12-15",
+        "to": "2026-12-15"
       },
       "tasks": null,
       "known": null,
@@ -5885,15 +5916,15 @@
       "role_type": "acceptance",
       "area": "real_work",
       "suite": null,
-      "evidence_date": "2026-12-14",
+      "evidence_date": "2026-12-15",
       "routes": [
         "opencode-go/muse-spark-1.3-contributor"
       ],
       "counted": false,
       "not_counted_reason": "runs 1 below MIN_COUNT 5",
       "window": {
-        "from": "2026-12-14",
-        "to": "2026-12-14"
+        "from": "2026-12-15",
+        "to": "2026-12-15"
       },
       "tasks": null,
       "known": null,
@@ -5916,15 +5947,15 @@
       "role_type": "acceptance",
       "area": "real_work",
       "suite": null,
-      "evidence_date": "2026-12-14",
+      "evidence_date": "2026-12-15",
       "routes": [
         "opencode-go/muse-spark-1.3-contributor#high"
       ],
       "counted": true,
       "not_counted_reason": null,
       "window": {
-        "from": "2026-12-14",
-        "to": "2026-12-14"
+        "from": "2026-12-15",
+        "to": "2026-12-15"
       },
       "tasks": null,
       "known": null,
@@ -5947,15 +5978,15 @@
       "role_type": "acceptance",
       "area": "real_work",
       "suite": null,
-      "evidence_date": "2026-12-14",
+      "evidence_date": "2026-12-15",
       "routes": [
         "opencode/deepseek-v4.1-flash#high"
       ],
       "counted": true,
       "not_counted_reason": null,
       "window": {
-        "from": "2026-12-14",
-        "to": "2026-12-14"
+        "from": "2026-12-15",
+        "to": "2026-12-15"
       },
       "tasks": null,
       "known": null,
@@ -5978,15 +6009,15 @@
       "role_type": "acceptance",
       "area": "real_work",
       "suite": null,
-      "evidence_date": "2026-12-14",
+      "evidence_date": "2026-12-15",
       "routes": [
         "opencode/deepseek-v4.1-flash-free#high"
       ],
       "counted": true,
       "not_counted_reason": null,
       "window": {
-        "from": "2026-12-14",
-        "to": "2026-12-14"
+        "from": "2026-12-15",
+        "to": "2026-12-15"
       },
       "tasks": null,
       "known": null,
@@ -6009,15 +6040,15 @@
       "role_type": "acceptance",
       "area": "real_work",
       "suite": null,
-      "evidence_date": "2026-12-14",
+      "evidence_date": "2026-12-15",
       "routes": [
         "opencode/glm-5.3-flash-free#high"
       ],
       "counted": false,
       "not_counted_reason": "runs 3 below MIN_COUNT 5",
       "window": {
-        "from": "2026-12-14",
-        "to": "2026-12-14"
+        "from": "2026-12-15",
+        "to": "2026-12-15"
       },
       "tasks": null,
       "known": null,
@@ -6040,15 +6071,15 @@
       "role_type": "acceptance",
       "area": "real_work",
       "suite": null,
-      "evidence_date": "2026-12-14",
+      "evidence_date": "2026-12-15",
       "routes": [
         "opencode/minimax-m3.1-flash-free#high"
       ],
       "counted": false,
       "not_counted_reason": "runs 1 below MIN_COUNT 5",
       "window": {
-        "from": "2026-12-14",
-        "to": "2026-12-14"
+        "from": "2026-12-15",
+        "to": "2026-12-15"
       },
       "tasks": null,
       "known": null,
@@ -6071,22 +6102,22 @@
       "role_type": "acceptance",
       "area": "real_work",
       "suite": null,
-      "evidence_date": "2026-12-14",
+      "evidence_date": "2026-12-15",
       "routes": [
         "volcengine-agent-plan/glm-5.3-flash"
       ],
       "counted": true,
       "not_counted_reason": null,
       "window": {
-        "from": "2026-12-14",
-        "to": "2026-12-14"
+        "from": "2026-12-15",
+        "to": "2026-12-15"
       },
       "tasks": null,
       "known": null,
       "accepted": null,
       "first_round_accepted": null,
       "rework_rounds": null,
-      "gate_runs": 14,
+      "gate_runs": 25,
       "escapes": 0,
       "provider_errors": 2,
       "tokens": null,
@@ -6102,15 +6133,15 @@
       "role_type": "acceptance",
       "area": "real_work",
       "suite": null,
-      "evidence_date": "2026-12-14",
+      "evidence_date": "2026-12-15",
       "routes": [
         "volcengine-agent-plan/glm-5.3-flash#high"
       ],
       "counted": false,
       "not_counted_reason": "runs 1 below MIN_COUNT 5",
       "window": {
-        "from": "2026-12-14",
-        "to": "2026-12-14"
+        "from": "2026-12-15",
+        "to": "2026-12-15"
       },
       "tasks": null,
       "known": null,
@@ -6133,15 +6164,15 @@
       "role_type": "acceptance",
       "area": "real_work",
       "suite": null,
-      "evidence_date": "2026-12-14",
+      "evidence_date": "2026-12-15",
       "routes": [
         "volcengine-agent-plan/glm-latest#high"
       ],
       "counted": false,
       "not_counted_reason": "runs 1 below MIN_COUNT 5",
       "window": {
-        "from": "2026-12-14",
-        "to": "2026-12-14"
+        "from": "2026-12-15",
+        "to": "2026-12-15"
       },
       "tasks": null,
       "known": null,
@@ -6473,7 +6504,7 @@
       "role_type": "review",
       "area": "real_work",
       "suite": null,
-      "evidence_date": "2026-12-13",
+      "evidence_date": "2026-12-15",
       "routes": [
         "deepseek/deepseek-flash#high"
       ],
@@ -6484,14 +6515,14 @@
       "not_counted_reason": null,
       "window": {
         "from": "2026-10-29",
-        "to": "2026-12-13"
+        "to": "2026-12-15"
       },
-      "decided": 64,
-      "runs_checked": 5,
-      "runs_unchecked": 59,
-      "pass": 57,
-      "fail": 7,
-      "pass_rate": 0.8906,
+      "decided": 125,
+      "runs_checked": 34,
+      "runs_unchecked": 91,
+      "pass": 88,
+      "fail": 37,
+      "pass_rate": 0.704,
       "roles": [
         "adversarial",
         "review-a",
@@ -6587,7 +6618,7 @@
       "role_type": "review",
       "area": "real_work",
       "suite": null,
-      "evidence_date": "2026-12-13",
+      "evidence_date": "2026-12-15",
       "routes": [
         "kimi-code-plan-cn/kimi-for-coding"
       ],
@@ -6598,14 +6629,14 @@
       "not_counted_reason": null,
       "window": {
         "from": "2026-10-31",
-        "to": "2026-12-13"
+        "to": "2026-12-15"
       },
-      "decided": 177,
-      "runs_checked": 11,
-      "runs_unchecked": 166,
-      "pass": 137,
+      "decided": 183,
+      "runs_checked": 14,
+      "runs_unchecked": 169,
+      "pass": 143,
       "fail": 40,
-      "pass_rate": 0.774,
+      "pass_rate": 0.7814,
       "roles": [
         "adversarial",
         "review-a",
@@ -6739,7 +6770,7 @@
       "role_type": "tests",
       "area": "real_work",
       "suite": null,
-      "evidence_date": "2026-12-14",
+      "evidence_date": "2026-12-15",
       "routes": [
         "deepseek/deepseek-flash#high"
       ],
@@ -6750,14 +6781,14 @@
       "not_counted_reason": null,
       "window": {
         "from": "2026-11-07",
-        "to": "2026-12-14"
+        "to": "2026-12-15"
       },
-      "decided": 20,
-      "runs_checked": 14,
-      "runs_unchecked": 6,
-      "pass": 19,
+      "decided": 26,
+      "runs_checked": 17,
+      "runs_unchecked": 9,
+      "pass": 25,
       "fail": 1,
-      "pass_rate": 0.95,
+      "pass_rate": 0.9615,
       "roles": [
         "red"
       ],
@@ -7370,11 +7401,11 @@
         "from": "2026-11-19",
         "to": "2026-12-14"
       },
-      "decided": 873,
-      "runs_checked": 73,
+      "decided": 875,
+      "runs_checked": 75,
       "runs_unchecked": 800,
-      "pass": 445,
-      "fail": 428,
+      "pass": 446,
+      "fail": 429,
       "pass_rate": 0.5097,
       "roles": [
         "adversarial",
@@ -7396,7 +7427,7 @@
       "role_type": "review",
       "area": "real_work",
       "suite": null,
-      "evidence_date": "2026-11-22",
+      "evidence_date": "2026-12-14",
       "routes": [
         "openai/gpt-6.1-sol#high"
       ],
@@ -7407,14 +7438,14 @@
       "not_counted_reason": null,
       "window": {
         "from": "2026-11-19",
-        "to": "2026-11-22"
+        "to": "2026-12-14"
       },
-      "decided": 189,
+      "decided": 190,
       "runs_checked": 0,
-      "runs_unchecked": 189,
-      "pass": 117,
+      "runs_unchecked": 190,
+      "pass": 118,
       "fail": 72,
-      "pass_rate": 0.619,
+      "pass_rate": 0.6211,
       "roles": [
         "adversarial",
         "review-a",
@@ -7522,12 +7553,12 @@
         "from": "2026-11-24",
         "to": "2026-12-14"
       },
-      "decided": 64,
-      "runs_checked": 5,
+      "decided": 65,
+      "runs_checked": 6,
       "runs_unchecked": 59,
-      "pass": 43,
+      "pass": 44,
       "fail": 21,
-      "pass_rate": 0.6719,
+      "pass_rate": 0.6769,
       "roles": [
         "review-a",
         "review-c"
@@ -7582,7 +7613,7 @@
       "role_type": "review",
       "area": "real_work",
       "suite": null,
-      "evidence_date": "2026-12-14",
+      "evidence_date": "2026-12-15",
       "routes": [
         "claude-agent/sonnet#xhigh"
       ],
@@ -7593,14 +7624,14 @@
       "not_counted_reason": null,
       "window": {
         "from": "2026-11-24",
-        "to": "2026-12-14"
+        "to": "2026-12-15"
       },
-      "decided": 125,
-      "runs_checked": 13,
+      "decided": 129,
+      "runs_checked": 17,
       "runs_unchecked": 112,
-      "pass": 89,
-      "fail": 36,
-      "pass_rate": 0.712,
+      "pass": 91,
+      "fail": 38,
+      "pass_rate": 0.7054,
       "roles": [
         "adversarial",
         "review-a",
@@ -7621,7 +7652,7 @@
       "role_type": "strategy",
       "area": "real_work",
       "suite": null,
-      "evidence_date": "2026-12-08",
+      "evidence_date": "2026-12-15",
       "routes": [
         "claude-agent/sonnet#xhigh"
       ],
@@ -7632,12 +7663,12 @@
       "not_counted_reason": null,
       "window": {
         "from": "2026-11-28",
-        "to": "2026-12-08"
+        "to": "2026-12-15"
       },
-      "decided": 34,
+      "decided": 35,
       "runs_checked": 4,
-      "runs_unchecked": 30,
-      "pass": 34,
+      "runs_unchecked": 31,
+      "pass": 35,
       "fail": 0,
       "pass_rate": 1.0,
       "roles": [
@@ -7728,7 +7759,7 @@
       "role_type": "tests",
       "area": "real_work",
       "suite": null,
-      "evidence_date": "2026-12-13",
+      "evidence_date": "2026-12-15",
       "routes": [
         "openai/gpt-6-luna#high"
       ],
@@ -7739,14 +7770,14 @@
       "not_counted_reason": null,
       "window": {
         "from": "2026-12-03",
-        "to": "2026-12-13"
+        "to": "2026-12-15"
       },
-      "decided": 14,
-      "runs_checked": 11,
-      "runs_unchecked": 3,
-      "pass": 13,
-      "fail": 1,
-      "pass_rate": 0.9286,
+      "decided": 23,
+      "runs_checked": 19,
+      "runs_unchecked": 4,
+      "pass": 21,
+      "fail": 2,
+      "pass_rate": 0.913,
       "roles": [
         "red"
       ],
@@ -7981,7 +8012,7 @@
       "role_type": "review",
       "area": "real_work",
       "suite": null,
-      "evidence_date": "2026-12-14",
+      "evidence_date": "2026-12-15",
       "routes": [
         "openai/gpt-6.3-astra#high"
       ],
@@ -7992,14 +8023,14 @@
       "not_counted_reason": null,
       "window": {
         "from": "2026-12-12",
-        "to": "2026-12-14"
+        "to": "2026-12-15"
       },
-      "decided": 54,
-      "runs_checked": 15,
+      "decided": 68,
+      "runs_checked": 29,
       "runs_unchecked": 39,
-      "pass": 27,
-      "fail": 27,
-      "pass_rate": 0.5,
+      "pass": 30,
+      "fail": 38,
+      "pass_rate": 0.4412,
       "roles": [
         "adversarial",
         "review-a",
@@ -9118,26 +9149,6 @@
       },
       "effort": "unrecorded",
       "role_type": "strategy",
-      "area": "batch",
-      "suite": null,
-      "evidence_date": null,
-      "routes": [],
-      "counted": false,
-      "not_counted_reason": "no evidence",
-      "runs": [],
-      "n": 0,
-      "worst": null,
-      "median": null,
-      "tokens": null
-    },
-    {
-      "model": {
-        "key": "gpt-6.3-astra",
-        "canonical_id": null,
-        "family": null
-      },
-      "effort": "unrecorded",
-      "role_type": "tests",
       "area": "batch",
       "suite": null,
       "evidence_date": null,
@@ -9775,14 +9786,14 @@
     {
       "id": "claude-fable-5-2|high|acceptance",
       "state": "scored",
-      "date": "2026-12-14",
+      "date": "2026-12-15",
       "reason": "counted row with newer evidence_date"
     },
     {
       "id": "deepseek-flash|high|acceptance",
-      "state": "skipped",
-      "date": null,
-      "reason": "no batch path for this provider"
+      "state": "scored",
+      "date": "2026-12-15",
+      "reason": "counted row with newer evidence_date"
     },
     {
       "id": "deepseek-flash|high|record",
@@ -9799,103 +9810,103 @@
     {
       "id": "deepseek-v4.1-flash|high|acceptance",
       "state": "scored",
-      "date": "2026-12-14",
+      "date": "2026-12-15",
       "reason": "counted row with newer evidence_date"
     },
     {
       "id": "deepseek-v4.1-flash|high|build",
       "state": "scheduled",
-      "date": "2026-12-15",
+      "date": "2026-12-16",
       "reason": "next routine run"
     },
     {
       "id": "deepseek-v4.1-flash|high|record",
       "state": "scheduled",
-      "date": "2026-12-15",
+      "date": "2026-12-16",
       "reason": "next routine run"
     },
     {
       "id": "deepseek-v4.1-flash|high|strategy",
       "state": "scheduled",
-      "date": "2026-12-15",
+      "date": "2026-12-16",
       "reason": "next routine run"
     },
     {
       "id": "deepseek-v4.1-flash|unrecorded|acceptance",
       "state": "scheduled",
-      "date": "2026-12-15",
+      "date": "2026-12-16",
       "reason": "next routine run"
     },
     {
       "id": "deepseek-v4.1-flash|unrecorded|build",
       "state": "scheduled",
-      "date": "2026-12-15",
+      "date": "2026-12-16",
       "reason": "next routine run"
     },
     {
       "id": "deepseek-v4.1-flash|unrecorded|record",
       "state": "scheduled",
-      "date": "2026-12-15",
+      "date": "2026-12-16",
       "reason": "next routine run"
     },
     {
       "id": "deepseek-v4.1-flash|unrecorded|review",
       "state": "scheduled",
-      "date": "2026-12-15",
+      "date": "2026-12-16",
       "reason": "next routine run"
     },
     {
       "id": "deepseek-v4.1-flash|unrecorded|strategy",
       "state": "scheduled",
-      "date": "2026-12-15",
+      "date": "2026-12-16",
       "reason": "next routine run"
     },
     {
       "id": "deepseek-v4.1-flash|unrecorded|tests",
       "state": "scheduled",
-      "date": "2026-12-15",
+      "date": "2026-12-16",
       "reason": "next routine run"
     },
     {
       "id": "glm-5.3-flash|high|acceptance",
       "state": "scheduled",
-      "date": "2026-12-15",
+      "date": "2026-12-16",
       "reason": "next routine run"
     },
     {
       "id": "glm-5.3-flash|high|build",
       "state": "scheduled",
-      "date": "2026-12-15",
+      "date": "2026-12-16",
       "reason": "next routine run"
     },
     {
       "id": "glm-5.3-flash|high|record",
       "state": "scheduled",
-      "date": "2026-12-15",
+      "date": "2026-12-16",
       "reason": "next routine run"
     },
     {
       "id": "glm-5.3-flash|high|tests",
       "state": "scheduled",
-      "date": "2026-12-15",
+      "date": "2026-12-16",
       "reason": "next routine run"
     },
     {
       "id": "glm-5.3|high|acceptance",
       "state": "scored",
-      "date": "2026-12-14",
+      "date": "2026-12-15",
       "reason": "counted row with newer evidence_date"
     },
     {
       "id": "glm-5.3|high|build",
       "state": "scheduled",
-      "date": "2026-12-15",
+      "date": "2026-12-16",
       "reason": "next routine run"
     },
     {
       "id": "glm-5.3|high|record",
       "state": "scheduled",
-      "date": "2026-12-15",
+      "date": "2026-12-16",
       "reason": "next routine run"
     },
     {
@@ -9907,19 +9918,19 @@
     {
       "id": "gpt-6-luna|high|acceptance",
       "state": "scheduled",
-      "date": "2026-12-15",
+      "date": "2026-12-16",
       "reason": "next routine run"
     },
     {
       "id": "gpt-6-luna|high|record",
       "state": "scheduled",
-      "date": "2026-12-15",
+      "date": "2026-12-16",
       "reason": "next routine run"
     },
     {
       "id": "gpt-6-luna|high|strategy",
       "state": "scheduled",
-      "date": "2026-12-15",
+      "date": "2026-12-16",
       "reason": "next routine run"
     },
     {
@@ -9931,7 +9942,7 @@
     {
       "id": "gpt-6.2-sol|high|acceptance",
       "state": "scored",
-      "date": "2026-12-14",
+      "date": "2026-12-15",
       "reason": "counted row with newer evidence_date"
     },
     {
@@ -9985,25 +9996,25 @@
     {
       "id": "hy4-flash-free|high|build",
       "state": "scheduled",
-      "date": "2026-12-15",
+      "date": "2026-12-16",
       "reason": "next routine run"
     },
     {
       "id": "hy4-flash|high|build",
       "state": "scheduled",
-      "date": "2026-12-15",
+      "date": "2026-12-16",
       "reason": "next routine run"
     },
     {
       "id": "hy4-flash|high|tests",
       "state": "scheduled",
-      "date": "2026-12-15",
+      "date": "2026-12-16",
       "reason": "next routine run"
     },
     {
       "id": "k3.1-pro|high|acceptance",
       "state": "scored",
-      "date": "2026-12-14",
+      "date": "2026-12-15",
       "reason": "counted row with newer evidence_date"
     },
     {
@@ -10045,67 +10056,67 @@
     {
       "id": "mimo-v2.6-flash|unrecorded|acceptance",
       "state": "scheduled",
-      "date": "2026-12-15",
+      "date": "2026-12-16",
       "reason": "next routine run"
     },
     {
       "id": "mimo-v2.6-flash|unrecorded|build",
       "state": "scheduled",
-      "date": "2026-12-15",
+      "date": "2026-12-16",
       "reason": "next routine run"
     },
     {
       "id": "mimo-v2.6-flash|unrecorded|record",
       "state": "scheduled",
-      "date": "2026-12-15",
+      "date": "2026-12-16",
       "reason": "next routine run"
     },
     {
       "id": "mimo-v2.6-flash|unrecorded|review",
       "state": "scheduled",
-      "date": "2026-12-15",
+      "date": "2026-12-16",
       "reason": "next routine run"
     },
     {
       "id": "mimo-v2.6-flash|unrecorded|strategy",
       "state": "scheduled",
-      "date": "2026-12-15",
+      "date": "2026-12-16",
       "reason": "next routine run"
     },
     {
       "id": "mimo-v2.6-flash|unrecorded|tests",
       "state": "scheduled",
-      "date": "2026-12-15",
+      "date": "2026-12-16",
       "reason": "next routine run"
     },
     {
       "id": "minimax-m3.1-flash|unrecorded|acceptance",
       "state": "scheduled",
-      "date": "2026-12-15",
+      "date": "2026-12-16",
       "reason": "next routine run"
     },
     {
       "id": "minimax-m3.1-flash|unrecorded|build",
       "state": "scheduled",
-      "date": "2026-12-15",
+      "date": "2026-12-16",
       "reason": "next routine run"
     },
     {
       "id": "minimax-m3.1-flash|unrecorded|record",
       "state": "scheduled",
-      "date": "2026-12-15",
+      "date": "2026-12-16",
       "reason": "next routine run"
     },
     {
       "id": "minimax-m3.1-flash|unrecorded|strategy",
       "state": "scheduled",
-      "date": "2026-12-15",
+      "date": "2026-12-16",
       "reason": "next routine run"
     },
     {
       "id": "minimax-m3.1-flash|unrecorded|tests",
       "state": "scheduled",
-      "date": "2026-12-15",
+      "date": "2026-12-16",
       "reason": "next routine run"
     },
     {
@@ -10115,9 +10126,15 @@
       "reason": "no batch path for this provider"
     },
     {
+      "id": "muse-spark-1.3-contributor|high|build",
+      "state": "scheduled",
+      "date": "2026-12-16",
+      "reason": "next routine run"
+    },
+    {
       "id": "muse-spark-1.3-contributor|high|record",
       "state": "scheduled",
-      "date": "2026-12-15",
+      "date": "2026-12-16",
       "reason": "next routine run"
     },
     {
