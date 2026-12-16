@@ -57,6 +57,8 @@ holds counted results (revision 17).
   are `harness/systemd/lending-desk-ratings.{service,timer}`, not installed.
   Log: `measure/runs/duel_ratings_20261207/jr-green-a7fbf62.log`. Owner
   role: jr-green.
-- [~] C3 Run the fit on Sat 2026-12-19 09:00 and report to the PM with the
-  table path, the commit ids and the facts-changed list. Report the design
-  note path too. Owner role: jr-green. Date for the run: 2026-12-19.
+- [b] C3 Run the fit on Sat 2026-12-19 09:00 and report to the PM with the
+  entry point command, the commit ids, the design note path and the
+  facts-changed list. The entry point command is
+  `python3 harness/duel_ratings.py publish`. Owner role: jr-green. Date for
+  the run: 2026-12-19. — deferred:date 2026-12-19
