@@ -1,11 +1,13 @@
 {
   "id": "duel_ratings_20261207",
   "title": "Duel ratings for the evidence file (part C)",
+  "description": "Part C of the evidence card: Bradley-Terry duel ratings by model, effort, and role type in a 90-day window. Ratings need 12 duels and 3 opponents, and carry a 200-sample bootstrap interval. The publish command writes ratings and ratings_window to docs/assets/data/evidence.json. First live publish f732c4e leaves ratings empty and ratings_window 2026-09-17 to 2026-12-16. Backstop timer installed at 9194180; the PR duel publish and the daily timer run the next fits. Review A passed at e31ffda (run 11626, round 3). Notes in measure/tech-debt.md",
   "type": "Chore",
-  "status": "pending",
+  "status": "done",
   "created": "2026-12-07",
+  "completed": "2026-12-16",
   "estimated_tasks": 3,
-  "actual_tasks": null,
+  "actual_tasks": 7,
   "author_model": "opencode/tinsel-alpha-free",
   "lane": "light",
   "source": {

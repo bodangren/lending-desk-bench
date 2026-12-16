@@ -1,0 +1,116 @@
+{
+  "schema_version": 1,
+  "track": "duel_ratings_20261207",
+  "title": "Duel ratings for the evidence file (part C)",
+  "status": "complete",
+  "closed_out": "2026-12-16",
+  "closed_by": "measure-closeout",
+  "lane": "light",
+  "route": "deepseek/deepseek-flash#low (run_id 11627, closeout role)",
+  "pre_closeout_head": "70eea457e010c474fba920d3ed0d2652b0c25ea5",
+  "audited_head_sha": "e31ffda82de625f45272622ab502aec2218c438a",
+  "provenance_match": false,
+  "provenance_note": "The light lane has no final acceptance. The last audit is Review A (run 11626, round 3), which binds audited_head_sha e31ffda. The pre-closeout HEAD is 70eea45. The two commits between them (9194180 and 70eea45) are record commits of the track: plan evidence, tech-debt, and the design note. They change no code and no test. The track has no final acceptance check on this lane; the closeout changes only measure/ paths.",
+  "archive_move": {
+    "from": "measure/tracks/duel_ratings_20261207",
+    "to": "measure/archive/duel_ratings_20261207",
+    "method": "git mv",
+    "note": "The evidence folder measure/runs/duel_ratings_20261207/ stays at its path. This commit adds its untracked files with git add -f, as the model track clean_tree_measure_20261213 did."
+  },
+  "audits": [
+    {
+      "role": "measure-final-acceptance",
+      "status": "not required",
+      "note": "Light lane: the closeout check prints 'INFO: light lane, no final acceptance'. The track has no spec, no phase acceptance, and no adversarial round."
+    },
+    {
+      "role": "measure-review-a-correctness",
+      "path": "measure/runs/duel_ratings_20261207/review-a-e31ffda.json",
+      "log": "measure/runs/duel_ratings_20261207/review-a-e31ffda.log",
+      "status": "pass",
+      "round": 3,
+      "audited_head": "e31ffda",
+      "route": "claude-agent/sonnet#xhigh",
+      "run_id": 11626,
+      "blocking_findings": [],
+      "nonblocking_findings": ["F6", "F7", "F8", "F9", "F10"],
+      "note": "Earlier rounds: runs 11621 and 11622 fail; 11624 fail and 11625 pass. The duels d-11621 and d-11624 are recorded. Late findings F6 to F10 are in measure/tech-debt.md."
+    }
+  ],
+  "commands": [
+    "git grep -n 'measure/tracks/duel_ratings_20261207' -- ':!measure' (A9 pre-move grep: no hit, exit 1)",
+    "git mv measure/tracks/duel_ratings_20261207 measure/archive/duel_ratings_20261207",
+    "TMPDIR=/home/daniebo/pg /home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh -c 'cd harness && set -o pipefail && npm run test:meta:logic' (after the move; see a9_post_move_project_gate)",
+    "python3 /home/daniebo/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py closeout --repo . --track duel_ratings_20261207"
+  ],
+  "shas": {
+    "pre_closeout_head": "70eea45",
+    "audited_head_sha": "e31ffda",
+    "c1_commit": "35f3716",
+    "c2a_commit": "ae30f5e",
+    "c2b_commit": "4580685",
+    "c2c_commit": "4580685",
+    "c2d_commit": "8519b42",
+    "c2e_commit": "0d6c025",
+    "c3_commits": ["f732c4e", "9194180"],
+    "review_a_round_3": "e31ffda",
+    "archive_commit": "the commit that holds this manifest"
+  },
+  "a9_hits": [
+    {
+      "path": "tests, scripts, harness, docs (outside measure/)",
+      "hits": 0,
+      "disposition": "The git grep for the fixed path outside measure/ finds no hit. No test or script reads measure/tracks/duel_ratings_20261207/. No test edit and no track_dir_resolve change is needed."
+    },
+    {
+      "path": "measure/runs/duel_ratings_20261207/ (audit records and logs)",
+      "hits": "plan and log references",
+      "disposition": "Historical records of the pre-archive path. They stay unchanged. The runs folder does not move."
+    },
+    {
+      "path": "measure/archive/duel_ratings_20261207/ own documents",
+      "hits": "plan.md, metadata.json, design-note.md",
+      "disposition": "They move with the track."
+    }
+  ],
+  "a9_post_move_project_gate": "After the move, the logic gate `cd harness && npm run test:meta:logic` ran through heavy-run.sh with TMPDIR=/home/daniebo/pg and exited 0: Test Files 75 passed (75), Tests 1716 passed (1716). Summary lines: measure/runs/duel_ratings_20261207/closeout-gate-70eea45.log. No test in the suite reads the archived track path.",
+  "plan_evidence": {
+    "all_non_deferred_complete": true,
+    "in_progress_markers": 0,
+    "space_markers": 0,
+    "blocked_markers": 0,
+    "a5": "No overstatement pattern in the plan. Every claimed result carries a commit SHA or an Evidence block."
+  },
+  "tech_debt_added": "measure/tech-debt.md, closeout note under the 2026-12-16 duel_ratings section. Late findings F6 to F10 and the deferred items were already recorded there.",
+  "deviations": [],
+  "open_nonblocking_findings": ["F6", "F7", "F8", "F9", "F10"],
+  "retained_evidence": [
+    "measure/runs/duel_ratings_20261207/ (all files, committed with git add -f)",
+    "measure/archive/duel_ratings_20261207/plan.md",
+    "measure/archive/duel_ratings_20261207/design-note.md",
+    "measure/archive/duel_ratings_20261207/metadata.json",
+    "measure/archive/duel_ratings_20261207/automation-supervisor-closeout-manifest.json"
+  ],
+  "artifact_cleanup": {
+    "deleted": [],
+    "note": "The orchestrator named no bulky run artifact. Every file of the runs folder is retained. The untracked paths .opencode/, harness/harness/ and harness/wt.txt are not touched."
+  },
+  "registry": {
+    "moved_from_active": true,
+    "archived_section_entry": true,
+    "description_matches": true,
+    "other_rows_and_order_kept": true
+  },
+  "staged_paths": [
+    "measure/archive/duel_ratings_20261207/",
+    "measure/tracks.md",
+    "measure/index.md",
+    "measure/tech-debt.md",
+    "measure/runs/duel_ratings_20261207/ (untracked files, git add -f)"
+  ],
+  "unstaged_by_order": [
+    ".opencode/",
+    "harness/harness/",
+    "harness/wt.txt"
+  ]
+}

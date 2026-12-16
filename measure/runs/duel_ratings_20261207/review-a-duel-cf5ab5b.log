@@ -1,0 +1,12 @@
+MEASURE_AGENT_RESULT
+role: review-a
+status: fail
+track: duel_ratings_20261207
+phase: Phase 1
+commits: none
+tests_run: run 11622 (duel d-11621 side b); heavy-run.sh vitest duel-ratings.test.ts exit 0 (27 passed); duel-ratings-tokens.test.ts exit 0 (2 passed); evidence-file.test.ts -t EV-90 exit 0; evidence_replay.py exit 1 (9 failures, pre-existing); evidence_replay2.py exit 1 (30 failures, pre-existing); evidence_replay3.py exit 0; real-data dry run on a scratch copy: tokens exit 0 in 0.050 s, publish exit 0 in 0.045 s, second run byte-identical
+files_changed: measure/runs/duel_ratings_20261207/review-a-duel-cf5ab5b.json, measure/runs/duel_ratings_20261207/review-a-duel-cf5ab5b.log
+plan_updates: none
+known_failures: F1 the first publish adds ratings_window, and EV-90 (evidence-file.test.ts:398-400,446) then fails on the live file; F2 lending-desk-ratings.service:9 and the C3 command run publish without tokens, so tokens_in and tokens_out are always null; pre-existing P1 evidence_replay.py and evidence_replay2.py fail on a one-argument lambda for check_clean_tree (since f291a55)
+handoff: Run 11622, verdict fail, retry_implementation. Route F1 and F2 to Green: update the EV-90 validator for ratings_window and rating entries, and wire token input into the default publish path or the service. Nonblocking: F3 shared bootstrap random stream across role types, F4 invented 0.001 interval width, F5 self-duel counts twice, F6 no evidence schema check, F7 interval, seed and prior weight not pinned by tests, F8 prior form differs from design note, F9 PM data notes (review verdict versus outcome, tokens_in excludes cache_read, ratings-only change does not publish), F10 argparse usage is 4 lines. Dry run: ratings [], ratings_window 2026-09-17 to 2026-12-16, other keys unchanged, 0 entries reach 12 duels and 3 opponents; astra 9 duels accepted 4 tokens 1243555/142111, sol 9 duels accepted 3 tokens 1573071/147350, both equal to hand SQL sums.
+END_MEASURE_AGENT_RESULT

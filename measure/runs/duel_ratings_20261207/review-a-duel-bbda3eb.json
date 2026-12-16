@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "role": "review-a",
+  "track": "duel_ratings_20261207",
+  "phase": "Phase 1",
+  "baseline_sha": "a7fbf625b97699fbda6b59feac998c9639c9eb85",
+  "phase_base_sha": "a7fbf625b97699fbda6b59feac998c9639c9eb85",
+  "role_base_sha": "cf5ab5bcba296b11f934c79b95221c1fd0bb1a94",
+  "audited_head_sha": "bbda3eb9533f96392ef799db72bffaf7e2302cca",
+  "run_id": "11625",
+  "duel": "d-11624 side b",
+  "round": 2,
+  "status": "pass",
+  "summary": "Round 2 pass. The fixes for F1, F2, F3, F5 and the key-order nit are correct, and probes on the live data confirm them. The core fit rules still hold. Four nonblocking findings remain: one false magnitude claim in the tech-debt F8 line, one round 1 finding with no disposition, three validator rules without a dedicated EV-G6 bad copy, and a two-line stderr case.",
+  "dispositions_checked": {
+    "F1": "FIXED. validateEvidence accepts ratings_window and the entry shape (evidence-file.test.ts:390-466,476,522). A publish of a copy of the live file with each real duel doubled and MIN_OPPONENTS 1 gives 2 entries with duels 18, and the validator gives []. With MIN 1/1 the 9-duel entries give only the defect 'rating duels', which is the correct 12-duel floor. EV-G6 holds 38 bad copies; each gives a non-empty defect list, and 17 of 20 single-rule knockouts fail EV-G6. The old rules for every other key are unchanged (diff shows only the allowed-key list and the ratings rule changed).",
+    "F2": "FIXED. read_run_tokens opens file:<path>?mode=ro (duel_ratings.py:606). DUEL_RATINGS_COST_DB unset gives /home/daniebo/.local/state/ra-quota/cost/cost-order.sqlite (:522-528). A missing file gives exit 0, one stderr line, and tokens null. Real default probe: gpt-6.2-sol high tokens_in 1573071 tokens_out 147350, gpt-6.3-astra high tokens_in 1243555 tokens_out 142111; independent SQL sums are equal. opus and sonnet keep null because 1 of 2 run ids is not in run_cost. The database sha256 82889693013cfe38..., mtime 1797430695 and sidecar count 1 are the same before and after.",
+    "F3": "FIXED. load_evidence requires schema bench-evidence/1 (:189-190). Probe: harness/package.json as evidence gives exit 2, one line, 0 writes. An empty --evidence or --duel-results gives exit 2 'missing path', 0 writes. TR-6 and TR-7 also check the file bytes.",
+    "F5": "FIXED. select_duels skips key_a == key_b (:282-283). Probe: 12 self duels plus 3 real duels give ratings []. TR-8 pins it.",
+    "Nit key order": "FIXED. with_ratings (:531-547) puts ratings_window right after ratings. The probe output order is schema, revision, published_at, bench_commit, suites, rows, requests, ratings, ratings_window, real_work_filter, equal to export-evidence.py:2669-2682.",
+    "Deferred": "Present in measure/tech-debt.md:1411-1420 for reviewer b F3, F4, F7, F8, F10 and P1. The F8 line is false (see N1). Reviewer a F5 has no record (see N2). Reviewer b F9 is in the Green log pm_notes."
+  },
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "N1 [nonblocking] measure/tech-debt.md:1418 states that the prior form differs from the design note by 'at most 0.008 for start values up to 2.5'. This claim is false (A5). Evidence: an in-memory fit of 12 duels against 3 opponents with start 0 compares fit_role with the design-note form (4 x sigmoid(start) wins against rating 0). The rating differs by 0.145 to 0.174 at start 0.5, 0.374 to 0.734 at start 2.0, and up to 0.893 at start 2.5. At start 0 both forms give -1.6203, 0.0 and 1.6203, so the comparison is sound. The live batch starts are -2.065 to 0.853. The deferral of reviewer b F8 rests on this number. Bounded fix (orchestrator): replace the number with the measured range, and send the prior-form choice to the PM, or record the implemented form in design-note.md section 5.",
+    "N2 [nonblocking] Round 1 reviewer a F5 (loose checks at harness/duel_ratings.py:261 'free is True' and :266-267 string date compare) has no disposition in the Green log and no line in measure/tech-debt.md:1411-1420. The code is unchanged. Bounded fix (orchestrator): add one tech-debt line, or route the fix.",
+    "N3 [nonblocking] EV-G6 does not pin three validator rules on their own (A4 gap). A knockout of each bad.push line in the new helpers leaves EV-G6 green for evidence-file.test.ts:429 ('rating keys': the only bad copy deletes cost, which the cost-shape rule also catches), :432 ('rating model': no bad copy sets model to a non-object), and :452 ('rating cost': caught only through 'rating keys'). The fixed count expect(badCopies.length).toBe(10) became a label-uniqueness check, so a dropped bad copy is not detected. The validator also does not require ratings_window when ratings is non-empty. Bounded fix (Red/Green): add bad copies entry.extra = 1, model = null and cost = null, and pin the bad-copy count.",
+    "N4 [nonblocking] harness/duel_ratings.py:573-577 prints the default-database note before the main work. A later failure then gives exit 2 with two stderr lines. Probe: DUEL_RATINGS_COST_DB=/nonexistent/x.sqlite and a write that raises give ['tokens: missing database /nonexistent/x.sqlite', 'out: cannot write file: ...']. Input errors stay one line, because the database read comes after the input loads. Bounded fix: hold the note and print it only on exit 0."
+  ],
+  "evidence": [
+    "git rev-parse HEAD = bbda3eb9533f96392ef799db72bffaf7e2302cca (equals audited_head_sha).",
+    "heavy-run.sh BENCH_META=1 npx vitest run tests/meta/duel-ratings.test.ts --maxWorkers=1: exit 0, 27 passed.",
+    "heavy-run.sh BENCH_META=1 npx vitest run tests/meta/duel-ratings-tokens.test.ts --maxWorkers=1: exit 0, 8 passed.",
+    "heavy-run.sh BENCH_META=1 npx vitest run tests/meta/evidence-file.test.ts --maxWorkers=1: exit 0, 179 passed, 183 checks PASS=183 FAIL=0, EV-90, EV-90b and EV-G6 PASS.",
+    "Probe live-copy publish (in memory, write captured), default minimum: exit 0, ratings [], ratings_window 2026-09-17 to 2026-12-16, other keys equal to the live file, validator [].",
+    "Probe live-copy publish with each duel doubled, MIN_OPPONENTS 1: 2 entries, sol r=0.1 [0.0,0.255] n=18, astra r=-0.1 [-0.255,0.0] n=18, validator [].",
+    "Live data: revision 18, 17 results, 12 counted, 1 free, 0 self duels, dates 2026-12-13 to 2026-12-16.",
+    "Live evidence sha256 00cb89facf50b9ef... before and after every probe; cost database sha256 82889693013cfe38..., mtime 1797430695, 1 sqlite file before and after.",
+    "Core probe: 400 duels with 75 percent wins give r_m - r_x = 1.076 (ln 3 = 1.099 before prior shrink); sign correct.",
+    "Core probe: window export 2026-12-19 excludes 2026-09-19 and 2026-12-20, includes 2026-09-20 and 2026-12-19T23:59:00+07:00.",
+    "Core probe: 11 duels/3 opponents and 12/2 are not published; 12/3 is published with duels 12.",
+    "Core probe: adding a.free and b.free duels leaves the paid ratings equal; reversed input order gives an equal output; 0 counted duels give [].",
+    "Core probe: 400 duels over 12 entries fit in 0.29 s; DR-36 passes.",
+    "write_text_atomic (duel_ratings.py:477-508) is unchanged since round 1: mkstemp in the target folder, then os.replace.",
+    "DR publish helper sets HOME to tmpdir (duel-ratings.test.ts:917), so the tests never read the real cost database."
+  ],
+  "commands": [
+    "git diff cf5ab5b..bbda3eb; git diff --stat a7fbf62..bbda3eb",
+    "heavy-run.sh vitest duel-ratings.test.ts / duel-ratings-tokens.test.ts / evidence-file.test.ts, one file each, --maxWorkers=1",
+    "python3 -I -B -c <in-memory publish with write_text_atomic captured> | node -e <validateEvidence extracted from evidence-file.test.ts with stripTypeScriptTypes>",
+    "node -e <EV-G6 bad copies and single-rule knockouts>",
+    "python3 -I -B -c <prior-form comparison, core rule probes, stderr probe>",
+    "sha256sum / stat on docs/assets/data/evidence.json and ~/.local/state/ra-quota/cost/cost-order.sqlite before and after"
+  ],
+  "changed_files": [
+    "harness/duel_ratings.py",
+    "harness/tests/meta/duel-ratings-tokens.test.ts",
+    "harness/tests/meta/evidence-file.test.ts",
+    "measure/tech-debt.md",
+    "measure/tracks/duel_ratings_20261207/plan.md"
+  ],
+  "test_strategy_violations": 0,
+  "live_contract_violations": 0,
+  "prod_wiring_violations": 0,
+  "route_parity_violations": 0,
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "claude-agent/opus#high",
+  "ratings": [
+    {"axis": "correctness", "score": 4, "evidence": "All five fixes and the core rules hold in probes; the stderr note at harness/duel_ratings.py:573-577 can add a second line on exit 2 (N4)."},
+    {"axis": "test_meaning", "score": 4, "evidence": "TR-3 to TR-8 and EV-90b test the fixes, but three validator rules at evidence-file.test.ts:429,432,452 survive a knockout in EV-G6 (N3)."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "git diff cf5ab5b..bbda3eb changes only the five files that the remediation names."},
+    {"axis": "evidence_quality", "score": 3, "evidence": "The Green log cites exact test results, but measure/tech-debt.md:1418 states 'at most 0.008', and the measured gap is up to 0.893 (N1)."}
+  ]
+}

@@ -1,0 +1,44 @@
+MEASURE_AGENT_RESULT
+role: measure-jr-green
+run_id: 11619
+status: pass
+track: duel_ratings_20261207
+phase: Phase 1 (tasks C2b and C2c)
+baseline_sha: a7fbf625b97699fbda6b59feac998c9639c9eb85
+role_base_sha: a7fbf625b97699fbda6b59feac998c9639c9eb85
+phase_base_sha: a7fbf625b97699fbda6b59feac998c9639c9eb85
+red_model: claude-agent/sonnet#high (run 11607)
+green_model: deepseek/deepseek-flash#high (run 11619)
+head_sha: cf5ab5bcba296b11f934c79b95221c1fd0bb1a94
+commits: 4580685 (implementation), fea7002 (plan evidence), cf5ab5b (C3 deferred by date)
+tasks_flipped_x:
+  - C2a `ae30f5e` Red tests are complete. The fit and publish pass them.
+  - C2b `4580685` Green fit module, exporter carry-over, and cost block.
+  - C2c `4580685` Green publish entry point, token helper, and timer units.
+tasks_flipped_bracketed:
+  - C3 set to `[b]` with `— deferred:date 2026-12-19`. No open task exists.
+red_rerun: cd harness && BENCH_META=1 npx vitest run tests/meta/duel-ratings.test.ts --maxWorkers=1 via heavy-run.sh, exit 1: 26 failed, 1 passed (27 checks).
+targeted_green: cd harness && BENCH_META=1 npx vitest run tests/meta/duel-ratings.test.ts tests/meta/duel-ratings-tokens.test.ts --maxWorkers=1 via heavy-run.sh, exit 0: 29 passed (27 duel-ratings checks, PASS=27 FAIL=0; 2 token helper tests).
+evidence_file_test: cd harness && BENCH_META=1 npx vitest run tests/meta/evidence-file.test.ts --maxWorkers=1 via heavy-run.sh, exit 0: 178 passed.
+adversarial_tests:
+  - evidence_replay.py exit 1 (9 failures). Cause: the committed test patches check_clean_tree with a one-argument lambda. The exporter calls check_clean_tree(repo, args.job_output) with two arguments. The baseline a7fbf62 exporter fails the same 9 tests in a scratch copy.
+  - evidence_replay2.py exit 1 (30 failures). Same patched lambda argument mismatch.
+  - evidence_replay3.py exit 0. The read-only live closure scan reports ratings empty.
+full_suite: cd harness && npm run test:meta:logic via heavy-run.sh, exit 0: 75 files, 1709 tests.
+files_new:
+  - harness/duel_ratings.py
+  - harness/systemd/lending-desk-ratings.service
+  - harness/systemd/lending-desk-ratings.timer
+  - harness/tests/meta/duel-ratings-tokens.test.ts
+files_changed:
+  - harness/export-evidence.py (carry-over of ratings and ratings_window only)
+  - measure/tracks/duel_ratings_20261207/plan.md
+token_helper: The stored token counts live in ~/.local/state/ra-quota/cost/cost-order.sqlite, table run_cost, keyed by run_id. The run_id is the outcomes runs.id that ra-quota pick prints and the duel sides refer to. outcomes_tasks.py and task-cost read session tokens from the OpenCode database by session, not by run_id. The new `python3 harness/duel_ratings.py tokens --out PATH [--db PATH]` reads run_cost read-only and sums input and output per run_id. The live helper exit 0 wrote 1197 run ids. Every counted duel side in the live duel-results file has a token row. The helper uses `--db` for a test database. No number is invented.
+plan_updates: C2a, C2b, and C2c are `[x]` with commit shas. C2c is rewritten for the PM change of 2026-12-16 21:00. C3 is `[b]` with `— deferred:date 2026-12-19`. The plan cites this log and holds no test count.
+notes:
+  - The live docs/assets/data/evidence.json is unchanged. publish was not run against it.
+  - The timer units are not installed.
+  - The untracked paths .opencode/, harness/harness/, and harness/wt.txt are preserved.
+facts_changed: none.
+handoff: Review the Green commits 4580685, fea7002, and cf5ab5b. The phase_base_sha is a7fbf625b97699fbda6b59feac998c9639c9eb85. The final Green HEAD is cf5ab5bcba296b11f934c79b95221c1fd0bb1a94. The stale adversarial replay scripts fail on a baseline exporter fault that this track did not touch. C3 runs the fit on 2026-12-19.
+END_MEASURE_AGENT_RESULT

@@ -1,0 +1,21 @@
+MEASURE_AGENT_RESULT
+role: measure-jr-green
+run_id: 11619
+status: pass
+track: duel_ratings_20261207
+phase: Phase 1 remediation round 3 (Review A round 2 at bbda3eb)
+baseline_sha: a7fbf625b97699fbda6b59feac998c9639c9eb85
+role_base_sha: bbda3eb9533f96392ef799db72bffaf7e2302cca
+phase_base_sha: a7fbf625b97699fbda6b59feac998c9639c9eb85
+head_sha: e31ffda82de625f45272622ab502aec2218c438a
+commits: 0d6c025 (tests and docstring), e31ffda (plan and tech-debt)
+tests_run: heavy-run.sh, one file at a time, --maxWorkers=1: duel-ratings.test.ts exit 0 (27 passed, PASS=27 FAIL=0); duel-ratings-tokens.test.ts exit 0 (8 passed); evidence-file.test.ts exit 0 (179 passed); npm run test:meta:logic exit 0 (75 files, 1716 tests).
+files_changed: harness/duel_ratings.py (docstring and stderr note timing only); harness/tests/meta/duel-ratings-tokens.test.ts; harness/tests/meta/evidence-file.test.ts; measure/tracks/duel_ratings_20261207/plan.md; measure/tech-debt.md.
+old_module_proof: The old module came from git show cf5ab5b:harness/duel_ratings.py into /tmp/opencode/oldmod/duel_ratings.py. A scratch copy of the tokens test replaced the module path with that file. Command: cd /tmp/opencode/oldmod && BENCH_META=1 /home/daniebo/Desktop/lending-desk-bench/harness/node_modules/.bin/vitest run tests/tokens.test.ts --maxWorkers=1. Result: exit 1, 4 failed and 4 passed. TR-3 failed on key order. TR-6 failed because the old module exited 0 on a wrong schema. TR-7 failed because the old module exited 0 on empty --evidence. TR-8 failed because the old module published m-solo with 27 duels. EV-G6 does not call the module, so it has no old-module failure. Its 41 bad copies include the three isolating cases: entry extra key, model not an object, and cost not an object.
+probe_note: A scratch publish with a read-only evidence folder and a missing cost database gave exit 2 and one stderr line. The missing database note did not print on the failed exit.
+plan_updates: C2d first sentence is split into sentences under 25 words. C2e is [x] with 0d6c025. C3 is [~] with PM 2026-12-16 21:30: run now. The deferred field and the Date for the run sentence are removed.
+tech_debt_updates: Added the F5 reviewer a round 1 line for loose free and date checks. Corrected the F8 prior-form numbers and sent the prior-form choice to the PM.
+notes: C3 stays open for the PM run now. The untracked paths .opencode/, harness/harness/, and harness/wt.txt are preserved.
+handoff: Verdict pass. HEAD is e31ffda82de625f45272622ab502aec2218c438a. phase_base_sha is a7fbf625b97699fbda6b59feac998c9639c9eb85 and role_base_sha is bbda3eb9533f96392ef799db72bffaf7e2302cca. F1 tests now fail on the old module. F2 EV-G6 has 41 bad copies with three isolating cases and an exact count. F3 has the two tech-debt lines. F4 names DUEL_RATINGS_COST_DB and prints the missing database note only on exit 0. F5 splits the C2d sentence and sets C3 to run now.
+dispositions: F1=FIX; F2=FIX; F3=FIX; F4=FIX; F5=FIX
+END_MEASURE_AGENT_RESULT

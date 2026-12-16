@@ -1,0 +1,16 @@
+INFO: light lane, no final acceptance
+INFO: no measure/generated folder, skipping the generated freshness check
+PASS: closeout checks passed
+MEASURE_AGENT_RESULT
+role: measure-closeout
+status: complete
+track: duel_ratings_20261207
+phase: track
+run_id: 11627
+commits: d335d69
+tests_run: heavy-run test:meta:logic exit 0 (75 files, 1716 tests); closeout checker exit 0 (PASS)
+files_changed: measure/archive/duel_ratings_20261207/ (metadata.json, plan.md, design-note.md, closeout manifest), measure/tracks.md, measure/index.md, measure/tech-debt.md, measure/runs/duel_ratings_20261207/ (added with git add -f)
+plan_updates: archived plan; all 7 tasks [x] with SHA evidence; metadata status done, completed 2026-12-16, actual_tasks 7
+known_failures: none
+handoff: Track archived at measure/archive/duel_ratings_20261207. Checker exit 0. Next fits run by the PR duel publish and the daily lending-desk-ratings timer; start no other card. Late findings F6 to F10 and deferred items stay in measure/tech-debt.md. Untracked paths .opencode/, harness/harness/, harness/wt.txt are preserved. Do not push from here.
+END_MEASURE_AGENT_RESULT

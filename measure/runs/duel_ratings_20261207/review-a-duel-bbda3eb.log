@@ -1,0 +1,13 @@
+MEASURE_AGENT_RESULT
+role: review-a
+run_id: 11625
+status: pass
+track: duel_ratings_20261207
+phase: Phase 1
+commits: none
+tests_run: run 11625 (duel d-11624 side b); heavy-run.sh one file each --maxWorkers=1: duel-ratings.test.ts exit 0 (27 passed); duel-ratings-tokens.test.ts exit 0 (8 passed); evidence-file.test.ts exit 0 (179 passed, 183 checks PASS=183 FAIL=0); in-memory probes on the live data with writes captured; live evidence and cost database hashes unchanged
+files_changed: measure/runs/duel_ratings_20261207/review-a-duel-bbda3eb.json, measure/runs/duel_ratings_20261207/review-a-duel-bbda3eb.log
+plan_updates: none
+known_failures: none blocking; N1 measure/tech-debt.md:1418 claims a prior-form gap of at most 0.008, measured up to 0.893; N2 reviewer a F5 has no disposition; N3 EV-G6 leaves rules at evidence-file.test.ts:429,432,452 unpinned; N4 two stderr lines on a late exit 2
+handoff: Run 11625, verdict pass, retry none. F1 F2 F3 F5 and the key-order nit are fixed. Probes: doubled-duel publish gives sol n=18 and astra n=18, validator []; default minimum gives ratings [], window 2026-09-17 to 2026-12-16; real default tokens sol 1573071/147350, astra 1243555/142111, equal to SQL; opus and sonnet null (1 of 2 run ids absent); cost database sha256 82889693013cfe38 unchanged; live evidence sha256 00cb89facf50b9ef unchanged. Core: diff 1.076 against ln 3 1.099, window edges correct, 12/3 minimum correct, free class apart, order-free and deterministic, 400 duels in 0.29 s. Nonblocking for the orchestrator: correct the F8 number in tech-debt and send the prior-form choice to the PM; record reviewer a F5; add three EV-G6 bad copies; print the database note only on exit 0.
+END_MEASURE_AGENT_RESULT

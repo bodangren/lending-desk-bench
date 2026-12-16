@@ -2,14 +2,10 @@
 
 ## Tracks in progress
 
-- [~] **Track: Duel ratings for the evidence file (part C)**
-  *Link: [duel_ratings_20261207](./tracks/duel_ratings_20261207/)*
-
 ## All tracks
 
 | ID | Title | Type | Status | Created |
 |---|---|---|---|---|
-| duel_ratings_20261207 | Duel ratings for the evidence file (part C) | Chore | C3 done; fits run by duel publish and the daily timer (PM 2026-12-16) | 2026-12-07 |
 | methodology_ruler_20261203 | Methodology ruler sentence | Chore | completed | 2026-12-03 |
 | runs_current_4models_20261127 | Current runs for deepseek-v4.1-flash, gpt-6-luna, minimax-m3.1-flash, and claude-haiku-5-5 | Chore | shelved, waits for the Go month reset 2026-12-18 | 2026-11-27 |
 | runs_tests_track_20261127 | Tests runs for glm-5.3-flash, mimo-v2.6-flash, and qwen3.8-flash | Chore | shelved, waits for the Go month reset 2026-12-18 | 2026-11-27 |
@@ -35,6 +31,10 @@ These items have no date and no track yet.
   - *Link: [runs_go_new_models_20261127](./tracks/runs_go_new_models_20261127/)*
 
 ## Archived Tracks
+
+- [x] **Track: Duel ratings for the evidence file (part C)**
+  *Link: [duel_ratings_20261207](./archive/duel_ratings_20261207/)*
+  *Part C of the evidence card: Bradley-Terry duel ratings by model, effort, and role type in a 90-day window. Ratings need 12 duels and 3 opponents, and carry a 200-sample bootstrap interval. The publish command writes ratings and ratings_window to docs/assets/data/evidence.json. First live publish f732c4e leaves ratings empty and ratings_window 2026-09-17 to 2026-12-16. Backstop timer installed at 9194180; the PR duel publish and the daily timer run the next fits. Review A passed at e31ffda (run 11626, round 3). Notes in measure/tech-debt.md*
 
 - [x] **Track: The evidence exporter ignores dirty Measure files**
   *Link: [clean_tree_measure_20261213](./archive/clean_tree_measure_20261213/)*

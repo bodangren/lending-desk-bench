@@ -80,3 +80,7 @@
 | Test strategy (clean_tree_measure_20261213) | measure/archive/clean_tree_measure_20261213/test-strategy.md |
 | Track metadata (clean_tree_measure_20261213) | measure/archive/clean_tree_measure_20261213/metadata.json |
 | Closeout manifest (clean_tree_measure_20261213) | measure/archive/clean_tree_measure_20261213/automation-supervisor-closeout-manifest.json |
+| Design note (duel_ratings_20261207) | measure/archive/duel_ratings_20261207/design-note.md |
+| Implementation Plan (duel_ratings_20261207) | measure/archive/duel_ratings_20261207/plan.md |
+| Track metadata (duel_ratings_20261207) | measure/archive/duel_ratings_20261207/metadata.json |
+| Closeout manifest (duel_ratings_20261207) | measure/archive/duel_ratings_20261207/automation-supervisor-closeout-manifest.json |

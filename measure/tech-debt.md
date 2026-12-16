@@ -1425,3 +1425,6 @@ R7 to R10 decided by the PM 2026-12-12 07:55; the owner question is closed.
 - F10 reviewer a (round 3): the plan input note said the duel file holds revision 17. The live file holds revision 20, with 18 results and 13 counted. The note no longer names a revision.
 - P1: evidence_replay.py and evidence_replay2.py use a one-argument lambda for check_clean_tree since f291a55; pre-existing, not of this track.
 - Green route: the Green role of this track ran on `deepseek/deepseek-flash#high` (run 11619), the route that ra-quota pick printed. The PM confirmation of the route is open as a note only.
+- Closeout 2026-12-16: the track is archived at `measure/archive/duel_ratings_20261207` at the pre-closeout HEAD `70eea45`. Light lane: no final acceptance. The last audit is Review A at `e31ffda` (run 11626, round 3, pass). The pre-move A9 grep finds no fixed path outside `measure/`.
+- Next fits: the PR duel publish and the daily `lending-desk-ratings.timer` run `python3 harness/duel_ratings.py publish`. Start no other card for this work.
+- Deferred items stay in the 2026-12-16 review notes above: F3, F4, F5, F6, F7, F8, F9, F10, and P1.

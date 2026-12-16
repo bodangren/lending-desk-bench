@@ -74,7 +74,7 @@ holds counted results.
   prints only on exit 0. Log:
   `measure/runs/duel_ratings_20261207/jr-green-bbda3eb.log`. Owner role:
   jr-green.
-- [x] C3 The live run and the report to the PM. The first live publish ran on
+- [x] C3 `f732c4e` `9194180` The live run and the report to the PM. The first live publish ran on
   2026-12-16 (data commit `f732c4e`): `ratings` is empty, `ratings_window` is
   dated, and 0 rated entries hold. The backstop timer is installed (measure
   commit `9194180`). Owner role: jr-green.

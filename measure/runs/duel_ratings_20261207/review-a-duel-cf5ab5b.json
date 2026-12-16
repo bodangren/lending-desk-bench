@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "role": "review-a",
+  "track": "duel_ratings_20261207",
+  "phase": "Phase 1",
+  "baseline_sha": "a7fbf625b97699fbda6b59feac998c9639c9eb85",
+  "phase_base_sha": "a7fbf625b97699fbda6b59feac998c9639c9eb85",
+  "role_base_sha": "a7fbf625b97699fbda6b59feac998c9639c9eb85",
+  "audited_head_sha": "cf5ab5bcba296b11f934c79b95221c1fd0bb1a94",
+  "run_id": "11622",
+  "duel": "d-11621 side b",
+  "status": "fail",
+  "summary": "The Bradley-Terry fit, window, tie rule, free class, minimum count, cost sums and write safety are correct, and the real-data dry run is fast and deterministic. Two blockers stop the phase: the first publish makes the live-file validator EV-90 fail, and the production entry point never gives token counts to the cost block.",
+  "blocking_findings": [
+    "F1 [blocking] The live-file shape validator rejects the publish output. harness/duel_ratings.py:541-542 adds the key ratings_window and a non-empty ratings list. harness/tests/meta/evidence-file.test.ts:390,398-400,446 (EV-90 at 2900-2911) allows only the old top keys and requires ratings == []. Evidence: EV-90 is active and passes today (vitest -t EV-90 PASS). The EV-90 rules applied to the scratch copy after publish give the defect: extra key ratings_window. The first timer run or the C3 run makes npm run test:meta:logic fail. Bounded fix (Green): in evidence-file.test.ts allow ratings_window as an object with from and to date strings, replace the ratings == [] rule with an entry shape check (keys, finite numbers, low <= rating <= high, duels >= 12, cost block), and change the EV-G6 bad copy 'ratings non-empty' to a bad entry shape.",
+    "F2 [blocking] The production entry point never gives token counts to the cost block. harness/systemd/lending-desk-ratings.service:9 and the C3 command in measure/tracks/duel_ratings_20261207/plan.md:62-63 run publish without --tokens. harness/duel_ratings.py:536 then sets tokens to None, so collect_cost (354-356, 365-367) writes tokens_in null and tokens_out null for every entry. A manual run with --tokens is overwritten with null by the next daily timer run. C2c claims 'token inputs per entry'. Bounded fix (Green): when --tokens is absent, publish reads the default cost-order sqlite read-only through read_run_tokens (keep --tokens as an override, and keep null when the database is absent), or the service adds an ExecStartPre tokens step and passes --tokens to publish; add one test that the default publish path fills tokens_in from a test database."
+  ],
+  "nonblocking_findings": [
+    "F3 [nonblocking] The bootstrap random stream is shared across role types. harness/duel_ratings.py:402 makes one random.Random, and the role loop at 405-438 uses it in role order. Evidence: the review fixture intervals change when the build fixture duels are added (review m-alpha/high: low 0.02, high 1.294 alone; low 0.0, high 1.39 with build), while the ratings stay equal. Fix: make one random.Random per role type with a seed from the export date and the role type.",
+    "F4 [nonblocking] A degenerate interval is widened by an invented 0.001. harness/duel_ratings.py:450-454 clamps low and high to the rating and then adds 0.001 when low equals high. Evidence: 12 tie duels give rating 0.0, low -0.001, high 0.001. Fix: keep the bootstrap bounds as computed (low equal to high is a true result) and relax DR-6 to low <= high, or record the widening rule in the design note.",
+    "F5 [nonblocking] A duel of an entry against itself counts two duels for that entry. harness/duel_ratings.py:416-424 adds 1 to counts for each side also when left equals right. Evidence: 9 self duels and 3 real duels give duels 21, and the entry is published. Fix: skip a duel with equal entry keys in select_duels.",
+    "F6 [nonblocking] publish does not check the evidence schema. EVIDENCE_SCHEMA at harness/duel_ratings.py:30 is not used, and load_evidence (185-189) accepts any JSON object. Evidence: an evidence file with schema 'other/9' gets exit 0 and is modified. Fix: require schema bench-evidence/1 in load_evidence and add a DR-33 case.",
+    "F7 [nonblocking] Tests that pass for a wrong reason. With BOOTSTRAP_SAMPLES = 0 the fixture entries get low = rating - 0.001 and high = rating + 0.001, and all DR-6 interval asserts still hold; no test pins 200 resamples, the 2.5 and 97.5 percent bounds, or the date seed. DR-11 passes for a prior of 4, 8 and 16 pseudo-duels and fails only for 2 or less, so the value 4 is not pinned. TR-1 and TR-2 in harness/tests/meta/duel-ratings-tokens.test.ts do not assert read-only access. Fix (Red): add an interval width check against an independent reference bootstrap, a date-seed check, and a read-only database check (hash or a read-only file mode).",
+    "F8 [nonblocking] The prior differs in form from the design note. harness/duel_ratings.py:35-36,109-111,122-127 uses 2 wins and 2 losses against a virtual opponent at the start value. design-note.md section 5 states 4 pseudo-duels against an average opponent. Both put the prior mode at the start value, but the strength differs for a start far from 0. Fix: record the chosen form in the design note, or use 4 x sigmoid(start) wins against rating 0.",
+    "F9 [nonblocking, for the PM] Data observations, no code change in this phase. (a) In review duels the outcome and the verdicts are independent: d-11127 has outcome b with b verdict fail. So 'accepted' for a review entry counts approvals, not won duels, and design-note section 3 ('equal verdicts' give a tie) does not describe review duels. (b) tokens_in is the run_cost input column only and excludes cache_read (run 11132: input 72, output 37448). (c) A ratings-only change does not reach the public site: the exporter exits 3 when only ratings changed (DR-22 pins this), so ratings go out only on a day with another exporter change.",
+    "F10 [nonblocking] An unknown publish option prints the 4-line argparse usage (exit 2). The one-line rule covers file inputs only. Fix: optional; catch SystemExit from argparse and print one line.",
+    "P1 [pre-existing, not this track] harness/tests/meta/adversarial/evidence_replay.py:101-102 patches check_clean_tree with 'lambda _: None', but harness/export-evidence.py:2494 calls check_clean_tree(repo, args.job_output) with two arguments since f291a55 (2026-12-10), before the phase base a7fbf62. evidence_replay.py gives 9 failures and evidence_replay2.py gives 30 failures with the message 'takes 1 positional argument but 2 were given'. evidence_replay3.py passes and reports ratings empty."
+  ],
+  "evidence": [
+    "HEAD equals audited_head_sha cf5ab5bcba296b11f934c79b95221c1fd0bb1a94. The diff a7fbf62..cf5ab5b holds duel_ratings.py, export-evidence.py, two systemd units, duel-ratings-tokens.test.ts and plan.md.",
+    "duel-ratings.test.ts: 27 passed (PASS=27, FAIL=0) through heavy-run.sh. duel-ratings-tokens.test.ts: 2 passed. evidence-file.test.ts -t EV-90: EV-90 passes on the unchanged live file.",
+    "Fit: the sign is correct (a win raises the rating: DR-4; real data gives sol +0.091 after d-11127 outcome b). Entry key (model_key, effort, role_type) at duel_ratings.py:240-241. Tie 0.5 from the outcome field at 267-275. Window: from = export - 90 days inclusive, to = export inclusive (264-266, DR-9). Start (score - mean) / spread with the population spread, missing score 0 (297-312). Free on either side is excluded (259-260). counted false and unknown outcomes are skipped. The source field is not read, so replay counts (DR-14). Minimum 12 duels and 3 opponents (428-430). The bootstrap resamples duels, not entries (434-435). A resample that loses an entry gives the start value of that entry (fit_role returns 0.7 and -0.3 for absent entries with starts 0.7 and -0.3). Newton converges (max gradient 3.8e-15 on 400 random duels; a 120-win sweep gives a finite 3.49). round3 normalizes -0.0.",
+    "Dry run tokens: wall 0.050 s, exit 0, 1197 run ids. cost-order.sqlite sha256 20765aaa... is unchanged before and after, and no -wal or -shm file appears. The connection uses 'file:...?mode=ro' with uri=True (duel_ratings.py:563-565).",
+    "Dry run publish on a scratch copy: wall 0.045 s, exit 0. ratings []. ratings_window from 2026-09-17 to 2026-12-16. All other keys are equal in content. The text equals json.dumps(indent=2, ensure_ascii=True) plus a newline. Second run: 0.044 s, exit 0, byte-identical (sha256 d009283f...). The live docs/assets/data/evidence.json sha256 00cb89fa... is unchanged.",
+    "Real results (revision 17): 16 results, 11 counted, 1 counted duel excluded as free (d-11453), 10 paid counted duels. gpt-6.3-astra/high vs gpt-6.2-sol/high: 9 duels, 1 opponent each. opus/high vs sonnet/xhigh: 1 duel. 0 entries reach 12 duels and 3 opponents today.",
+    "Cost hand check (minimum lowered in a scratch process): astra accepted 4, tokens_in 1243555, tokens_out 142111; sol accepted 3, tokens_in 1573071, tokens_out 147350. Independent SQL sums over the 9 run ids of each side give the same numbers.",
+    "Write safety: a missing duel file, a bad schema, a tokens path that is a folder, a negative or bool token, a NaN evidence file and a bad date each give exit 2, one stderr line, no traceback, and unchanged evidence bytes. The write uses mkstemp in the same folder and os.replace (473-504). An equal result skips the write (481-482).",
+    "Exporter: carry-over only (export-evidence.py:2660-2680). evidence_replay3.py passes with ratings empty when no previous ratings exist.",
+    "Timer: OnCalendar=daily, Persistent=true, Unit=lending-desk-ratings.service. ExecStart=/usr/bin/python3 /home/daniebo/Desktop/lending-desk-bench/harness/duel_ratings.py publish, with the same WorkingDirectory, PATH and log folder as lending-desk-daily.service. ~/.config/systemd/user holds only the daily units, so no install step ran.",
+    "The Green log claims (jr-green-a7fbf62.log) for the targeted files and the replay scripts match these runs. This audit did not re-run the full-suite claim (75 files, 1709 tests)."
+  ],
+  "commands": [
+    "heavy-run.sh -c 'cd harness && BENCH_META=1 npx vitest run tests/meta/duel-ratings.test.ts --maxWorkers=1': exit 0, 27 passed",
+    "heavy-run.sh -c 'cd harness && BENCH_META=1 npx vitest run tests/meta/duel-ratings-tokens.test.ts --maxWorkers=1': exit 0, 2 passed",
+    "heavy-run.sh -c 'cd harness && BENCH_META=1 npx vitest run tests/meta/evidence-file.test.ts --maxWorkers=1 -t EV-90': exit 0, EV-90 PASS",
+    "heavy-run.sh python3 -I -B harness/tests/meta/adversarial/evidence_replay.py: exit 1, 9 failures (pre-existing)",
+    "heavy-run.sh python3 -I -B harness/tests/meta/adversarial/evidence_replay2.py: exit 1, 30 failures (pre-existing)",
+    "heavy-run.sh python3 -I -B harness/tests/meta/adversarial/evidence_replay3.py: exit 0",
+    "python3 harness/duel_ratings.py tokens --out SCRATCH/tokens.json: exit 0, 0.050 s",
+    "python3 harness/duel_ratings.py publish --duel-results ~/Desktop/advantage-pr/measure/reports/duel-results.json --evidence SCRATCH/evidence.json --tokens SCRATCH/tokens.json: exit 0, 0.045 s; second run exit 0, 0.044 s, same bytes"
+  ],
+  "changed_files": [
+    "harness/duel_ratings.py",
+    "harness/export-evidence.py",
+    "harness/systemd/lending-desk-ratings.service",
+    "harness/systemd/lending-desk-ratings.timer",
+    "harness/tests/meta/duel-ratings-tokens.test.ts",
+    "measure/tracks/duel_ratings_20261207/plan.md"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [
+    "F2: harness/systemd/lending-desk-ratings.service:9 runs publish without token input, so the cost block is always null in production."
+  ],
+  "route_parity_violations": [],
+  "retry_recommendation": "retry_implementation",
+  "confidence": "high",
+  "route": "claude-agent/opus#high",
+  "ratings": [
+    {"axis": "correctness", "score": 3, "evidence": "The fit is correct on fixtures and real data, but the first publish breaks EV-90 (evidence-file.test.ts:398-400,446) and the service never passes tokens (lending-desk-ratings.service:9)."},
+    {"axis": "test_meaning", "score": 3, "evidence": "A BOOTSTRAP_SAMPLES = 0 mutant still meets every DR-6 interval assert, and DR-11 passes for 4, 8 and 16 pseudo-duels."},
+    {"axis": "scope_discipline", "score": 5, "evidence": "git diff a7fbf62..cf5ab5b touches only the planned module, the exporter carry-over, two unit files, one token test and plan.md."},
+    {"axis": "evidence_quality", "score": 4, "evidence": "The Green log claims (27 passed, 2 passed, replay 9 and 30 failures) match the re-runs; the full-suite count was not re-run."}
+  ]
+}

@@ -1,0 +1,20 @@
+MEASURE_AGENT_RESULT
+role: measure-jr-green
+run_id: 11619
+status: pass
+track: duel_ratings_20261207
+phase: Phase 1 remediation round (Review A at cf5ab5b)
+baseline_sha: a7fbf625b97699fbda6b59feac998c9639c9eb85
+role_base_sha: cf5ab5bcba296b11f934c79b95221c1fd0bb1a94
+phase_base_sha: a7fbf625b97699fbda6b59feac998c9639c9eb85
+head_sha: bbda3eb9533f96392ef799db72bffaf7e2302cca
+commits: 8519b42 (code and tests), bbda3eb (plan and tech-debt)
+tests_run: heavy-run.sh, one file at a time, --maxWorkers=1: duel-ratings.test.ts exit 0 (27 passed, PASS=27 FAIL=0); duel-ratings-tokens.test.ts exit 0 (8 passed); evidence-file.test.ts exit 0 (179 passed); npm run test:meta:logic exit 0 (75 files, 1716 tests).
+files_changed: harness/duel_ratings.py; harness/tests/meta/duel-ratings-tokens.test.ts; harness/tests/meta/evidence-file.test.ts; measure/tracks/duel_ratings_20261207/plan.md; measure/tech-debt.md.
+plan_updates: C2a stale count removed and the Red log path cited. C2b and C2c cite 4580685 and 8519b42. C2d is [x] with 8519b42. C3 stays [b] with — deferred:date 2026-12-19. No test count is in the plan.
+scratch_publish_check: publish ran on a scratch copy of docs/assets/data/evidence.json with exit 0. The copy holds ratings [] and ratings_window {from 2026-09-17, to 2026-12-16}. The key order ends rows, requests, ratings, ratings_window, real_work_filter. The EV-90 validator lines from evidence-file.test.ts return [] on the copy (exit 0). The live evidence file sha256 stays 00cb89facf50b9efdf058521211da77b0b4794e1c44952c1a88928d82bcc1677.
+known_failures: P1 is pre-existing: evidence_replay.py and evidence_replay2.py fail on the one-argument check_clean_tree lambda since f291a55. The six deferred items are recorded in measure/tech-debt.md under the duel_ratings_20261207 heading.
+pm_notes: In review duels the outcome and the verdicts are independent (d-11127: outcome b, verdicts a pass and b fail). cost.accepted counts passes. tokens_in excludes cache reads. A ratings-only change makes the exporter exit 3.
+handoff: Verdict pass. HEAD is bbda3eb9533f96392ef799db72bffaf7e2302cca. phase_base_sha is a7fbf625b97699fbda6b59feac998c9639c9eb85 and role_base_sha is cf5ab5bcba296b11f934c79b95221c1fd0bb1a94. F1 updated validateEvidence, EV-90, EV-G6 and EV-90b in evidence-file.test.ts. F2 reads the default cost database through DUEL_RATINGS_COST_DB in tests and keeps tokens null when it is absent. F3 checks the evidence schema and rejects empty path values. F5 drops self duels. The nit fixes the ratings_window key order and removes the stale plan count. C3 runs the fit on 2026-12-19.
+dispositions: F1=FIX; F2=FIX; F3=FIX; F5=FIX; F-NIT=FIX; RB-F3=DECLINE; RB-F4=DECLINE; F7=DECLINE; F8=DECLINE; F10=DECLINE; P1=DECLINE
+END_MEASURE_AGENT_RESULT

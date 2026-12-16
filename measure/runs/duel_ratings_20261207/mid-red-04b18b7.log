@@ -1,0 +1,16 @@
+MEASURE_AGENT_RESULT
+role: measure-mid-red
+run_id: 11607
+status: pass
+track: duel_ratings_20261207
+phase: Phase 1 (task C2a)
+baseline_sha: 04b18b7560a6a9bd21a325b5ec5f294ac31e5260
+role_base_sha: 04b18b7560a6a9bd21a325b5ec5f294ac31e5260
+head_sha: a7fbf625b97699fbda6b59feac998c9639c9eb85
+commits: ae30f5e, 19fe332, a7fbf62
+tests_run: cd harness && BENCH_META=1 npx vitest run tests/meta/duel-ratings.test.ts --maxWorkers=1 via heavy-run.sh, exit 1: Tests 26 failed | 1 passed (27)
+files_changed: harness/tests/meta/duel-ratings.test.ts; harness/tests/meta/fixtures/duel-ratings/duel-results-build.json; harness/tests/meta/fixtures/duel-ratings/duel-results-review.json; harness/tests/meta/fixtures/duel-ratings/duel-results-export.json; measure/tracks/duel_ratings_20261207/plan.md
+plan_updates: C2a marked [x] with sha ae30f5e and the Red command evidence. C2b and C2c lines are not edited.
+known_failures: 26 of 27 checks fail for the expected reasons. ModuleNotFoundError duel_ratings (DR-2 to DR-16). harness/duel_ratings.py absent for publish (DR-22, DR-30 to DR-36). Exporter writes [] instead of the previous ratings (DR-21). Timer unit files absent (DR-40). DR-20 passes at HEAD: it guards the unchanged exporter output (ratings [] and no ratings_window without a previous file, and no --duel-results option).
+handoff: Green owns C2b and C2c. Create harness/duel_ratings.py (fit_ratings(results, export_date, batch_scores, seed=None, tokens=None), load_tokens(path), publish command), the exporter carry-over of ratings and ratings_window, and harness/systemd/lending-desk-ratings.{service,timer}. A scratch reference implementation made all 27 checks pass, so the contract is consistent. Defaults chosen where the brief was silent: tokens passed to fit_ratings as keyword tokens; batch score of a model key is the largest median of its counted rows with area batch and suite id build in the evidence file; valid duel file is schema duel-results/1 with a results list; valid tokens file is an object whose values hold integer input and output; accepted counts the side pass verdicts (a tie counts for both). The table, the table CLI and the exporter option --duel-results are out of scope after the PM change of 2026-12-16 21:00. Facts changed: none.
+END_MEASURE_AGENT_RESULT
