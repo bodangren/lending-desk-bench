@@ -31,10 +31,14 @@ Why 90 days: the duel tool keeps the handoff file at 90 days, so the fit reads t
 A new model starts at its batch score. One fixed map turns the batch score into the rating scale: the score minus the role mean, divided by the role spread.
 The start value is a prior worth 4 pseudo-duels against an average opponent. Duels move the rating away from the start value.
 
+Amendment, decision of the orchestrator 2026-12-16: the prior is centred on each entry's own start value. It is worth 4 pseudo-duels: 2 wins and 2 losses against an opponent at the start value.
+
 ## 6. The interval
 
 The interval is 95 percent, from 200 bootstrap resamples of the window's duels. A fixed seed from the export date makes the same input give the same file.
 `low` is the 2.5 percent bound and `high` is the 97.5 percent bound.
+
+Amendment, decision of the orchestrator 2026-12-16: the entry point is `python3 harness/duel_ratings.py publish`. It writes the keys `ratings` and `ratings_window`. Each entry holds a cost block (`accepted`, `tokens_in`, `tokens_out`). The block is the input for the cost order of ra-quota pick. The weekly table for Daniel is dropped (PM 2026-12-16 21:00).
 
 ## 7. A free offer
 
@@ -54,7 +58,7 @@ The output is the `ratings` key of `docs/assets/data/evidence.json`. The key is 
 
 ## 10. What the rating means
 
-The rating rates output quality only. It uses no cost, no subscription and no token spend.
+The rating rates output quality only. It uses no cost, no subscription and no token spend. The cost block of an entry carries the token counts for the cost order of ra-quota pick.
 
 ## 11. The company-facing rule
 

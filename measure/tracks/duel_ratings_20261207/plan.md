@@ -74,10 +74,10 @@ holds counted results.
   prints only on exit 0. Log:
   `measure/runs/duel_ratings_20261207/jr-green-bbda3eb.log`. Owner role:
   jr-green.
-- [~] C3 Run the fit on Sat 2026-12-19 09:00 and report to the PM with the
-  entry point command, the commit ids, the design note path and the
-  facts-changed list. The entry point command is
-  `python3 harness/duel_ratings.py publish`. Owner role: jr-green.
+- [x] C3 The live run and the report to the PM. The first live publish ran on
+  2026-12-16 (data commit `f732c4e`): `ratings` is empty, `ratings_window` is
+  dated, and 0 rated entries hold. The backstop timer is installed (measure
+  commit `9194180`). Owner role: jr-green.
   PM 2026-12-16 21:30: run now.
   First live run on 2026-12-16: the command `python3 harness/duel_ratings.py publish`
   from the repo root exited 0 in 0.05 s. It read the default duel file, the live
@@ -103,5 +103,6 @@ holds counted results.
   The daily timer row reads `Thu 2026-12-17 01:00:00 +07` with the unit `lending-desk-daily.timer`.
   The next elapse is Thu 2026-12-17 00:00:00 +07 (ICT). The status line reads
   `Trigger: Thu 2026-12-17 00:00:00 +07; 2h 16min left`.
-  The open step: run publish again when the replay pairs (source marker replay) appear in
-  `duel-results.json`. Then report the count of rated routes to the PM.
+  The open step: the next fits run without a person. The PR duel publish calls
+  `python3 harness/duel_ratings.py publish` after each counted duel. The user
+  timer `lending-desk-ratings.timer` runs daily at 00:00.

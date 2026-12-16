@@ -1416,7 +1416,7 @@ R7 to R10 decided by the PM 2026-12-12 07:55; the owner question is closed.
 - F4 reviewer b: the bootstrap interval widens by an invented 0.001 when low equals high; defer the widening rule.
 - F7 reviewer b: the tests do not pin 200 resamples, the date seed, the prior of 4, or the read-only mode; defer those assertions.
 - F5 reviewer a (round 1): the free check accepts free values other than Boolean true. The date compare lets a short date like "2026-1" enter the window. Real data holds no such value. Defer the strict checks.
-- F8 reviewer b: the code prior is stronger because its pseudo-opponent sits at the entry start value, not at rating 0. Both forms agree at start value 0. The 12-win case at start 2.5 gives 0.893. Live start values run from -2.065 to 0.853. The choice of prior form goes to the PM.
+- F8 reviewer b: the code prior is stronger because its pseudo-opponent sits at the entry start value, not at rating 0. Both forms agree at start value 0. The 12-win case at start 2.5 gives 0.893. Live start values run from -2.065 to 0.853. Decided 2026-12-16: keep the implemented form, the prior centred on the entry's own start value. The design note holds the amendment.
 - F10 reviewer b: argparse usage is 4 lines; defer the one-line catch.
 - F6 reviewer a (round 3): no test pins the timing of the missing database note. Add one case with a read-only evidence folder and a missing database. Assert exit 2 and one stderr line.
 - F7 reviewer a (round 3): the F8 line named the wrong cause and read as a full range. Both prior forms peak at the start value and differ in strength: curvature 1.000 against 0.420 at start 2.0. The gap 0.37 to 0.73 holds for a sweep only; other outcomes give 0.003 to 0.193.
@@ -1424,3 +1424,4 @@ R7 to R10 decided by the PM 2026-12-12 07:55; the owner question is closed.
 - F9 reviewer a (round 3): the Green log says TR-3 fails on key order on the old module. It fails earlier, at duel-ratings-tokens.test.ts:253, on null tokens. The claim in the plan stays true. Correct the log line.
 - F10 reviewer a (round 3): the plan input note said the duel file holds revision 17. The live file holds revision 20, with 18 results and 13 counted. The note no longer names a revision.
 - P1: evidence_replay.py and evidence_replay2.py use a one-argument lambda for check_clean_tree since f291a55; pre-existing, not of this track.
+- Green route: the Green role of this track ran on `deepseek/deepseek-flash#high` (run 11619), the route that ra-quota pick printed. The PM confirmation of the route is open as a note only.
