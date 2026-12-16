@@ -24,7 +24,7 @@ holds counted results (revision 17).
   with an interval. It states the batch-score start value for a new
   model. It keeps a free offer (`b.free` true) apart from a later paid
   offer of the same route when the fit needs it. Owner role: jr-green.
-- [~] C2a `ae30f5e` Red: tests on fixtures for the Bradley-Terry fit (window 90
+- [x] C2a `ae30f5e` Red: tests on fixtures for the Bradley-Terry fit (window 90
   days, tie rule, batch-score start value worth 4 pseudo-duels,
   200-sample bootstrap interval with a date seed, smallest count 12
   duels and 3 opponents, free class kept apart, source marker replay
@@ -43,15 +43,20 @@ holds counted results (revision 17).
   Proof that the tests can pass: a scratch reference fit, a scratch exporter patch, and
   scratch unit files made all 27 checks pass. Those scratch files were removed and are not
   committed.
-- [ ] C2b Green: the fit module and the exporter write of key ratings in
-  `docs/assets/data/evidence.json`. Each entry holds `model.key`,
-  `effort`, `role_type`, `rating`, `low`, `high`, `duels`, `window` from
-  and to. Owner role: jr-green.
-- [ ] C2c Green: one output for Daniel. Per role type, each lower model
-  with rating, interval, duel count, and the cost axis (share of the
-  subscription per accepted result, from the stored token counts). Opus,
-  Sonnet, Astra, Sol, Terra and Fable are reference rows only. Owner
+- [x] C2b `4580685` Green: the fit module `harness/duel_ratings.py` and the
+  exporter carry-over of `ratings` and `ratings_window` in
+  `harness/export-evidence.py`. Each entry holds `model.key`, `effort`,
+  `role_type`, `rating`, `low`, `high`, `duels`, `cost`, and `window` from
+  and to. The publish command writes only the two keys. Targeted test exit
+  0; log: `measure/runs/duel_ratings_20261207/jr-green-a7fbf62.log`.
+  Owner role: jr-green.
+- [x] C2c `4580685` Green: the publish entry point, token inputs per entry,
+  and the daily backstop timer files. PM 2026-12-16 21:00 dropped the table
+  for Daniel. `harness/duel_ratings.py tokens` builds the run id token map
+  read-only from the stored run token counts in `run_cost`. The timer units
+  are `harness/systemd/lending-desk-ratings.{service,timer}`, not installed.
+  Log: `measure/runs/duel_ratings_20261207/jr-green-a7fbf62.log`. Owner
   role: jr-green.
-- [ ] C3 Run the fit on Sat 2026-12-19 09:00 and report to the PM with the
+- [~] C3 Run the fit on Sat 2026-12-19 09:00 and report to the PM with the
   table path, the commit ids and the facts-changed list. Report the design
   note path too. Owner role: jr-green. Date for the run: 2026-12-19.
