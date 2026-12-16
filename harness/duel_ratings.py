@@ -2,6 +2,8 @@
 """Duel ratings for the bench evidence file (track duel_ratings_20261207).
 
 Python 3 standard library only. No network call.
+The DUEL_RATINGS_COST_DB environment variable selects the cost database
+path for tests.
 
 The fit uses counted duels of the last 90 days. It fits one Bradley-Terry
 rating per entry. An entry is a model key, an effort and a role type. A tie
@@ -566,6 +568,7 @@ def cmd_publish(argv):
         export_text = day.isoformat()
         duel_doc = load_duel_results(duel_path)
         evidence_doc = load_evidence(evidence_path)
+        note = None
         if args.tokens is not None:
             tokens = load_tokens(args.tokens)
         else:
@@ -573,7 +576,7 @@ def cmd_publish(argv):
             try:
                 tokens = read_run_tokens(default_cost_db())
             except (RatingsError, OSError, sqlite3.Error) as exc:
-                print(one_line(str(exc)), file=sys.stderr)
+                note = one_line(str(exc))
                 tokens = None
         scores = batch_scores(evidence_doc)
         ratings = fit_ratings(
@@ -582,6 +585,8 @@ def cmd_publish(argv):
         window = {"from": start_text, "to": end_text}
         evidence_doc = with_ratings(evidence_doc, ratings, window)
         write_text_atomic(evidence_path, evidence_text(evidence_doc))
+        if note is not None:
+            print(note, file=sys.stderr)
     except RatingsError as exc:
         print(one_line(str(exc)), file=sys.stderr)
         return 2

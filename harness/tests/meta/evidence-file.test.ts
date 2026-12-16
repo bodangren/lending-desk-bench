@@ -3127,6 +3127,8 @@ describe("guards that pass at Red", () => {
         ["ratings not array", (d) => { d.ratings = {}; }],
         ["rating entry not object", (d) => { d.ratings = [null]; }],
         ["rating keys", (d) => { delete d.ratings[0].cost; }],
+        ["rating entry extra key", (d) => { d.ratings[0].extra = 1; }],
+        ["rating model not object", (d) => { d.ratings[0].model = "x"; }],
         ["rating model keys", (d) => { d.ratings[0].model.extra = "x"; }],
         ["rating model key", (d) => { d.ratings[0].model.key = ""; }],
         ["rating effort", (d) => { d.ratings[0].effort = ""; }],
@@ -3139,6 +3141,7 @@ describe("guards that pass at Red", () => {
         ["rating duels type", (d) => { d.ratings[0].duels = 12.5; }],
         ["rating duels floor", (d) => { d.ratings[0].duels = 11; }],
         ["rating cost keys", (d) => { d.ratings[0].cost.extra = 1; }],
+        ["rating cost not object", (d) => { d.ratings[0].cost = null; }],
         ["rating cost accepted", (d) => { d.ratings[0].cost.accepted = -1; }],
         ["rating cost tokens_in", (d) => { d.ratings[0].cost.tokens_in = -1; }],
         ["rating cost tokens_out", (d) => { d.ratings[0].cost.tokens_out = 1.5; }],
@@ -3154,7 +3157,7 @@ describe("guards that pass at Red", () => {
         ["ratings_window to", (d) => { d.ratings_window.to = "2026-9-20"; }],
         ["ratings_window order", (d) => { d.ratings_window.from = "2026-12-20"; }],
       ];
-      expect(new Set(badCopies.map(([label]) => label)).size).toBe(badCopies.length);
+      expect(badCopies.length).toBe(41);
       for (const [label, mutate] of badCopies) {
         const copy = JSON.parse(JSON.stringify(good)) as Json;
         mutate(copy);

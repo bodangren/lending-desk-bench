@@ -182,7 +182,13 @@ function setupPublish(): { dir: string; evidence: string; duels: string; results
   const evidence = join(dir, "evidence.json");
   const duels = join(dir, "duels.json");
   const results = buildDuels();
-  writeJson(evidence, { schema: "bench-evidence/1", rows: [] });
+  writeJson(evidence, {
+    schema: "bench-evidence/1",
+    rows: [],
+    requests: [],
+    ratings: [],
+    real_work_filter: "cost-order/run_check/1",
+  });
   writeJson(duels, { schema: "duel-results/1", results });
   return { dir, evidence, duels, results };
 }
@@ -247,7 +253,8 @@ describe("duel ratings token helper", () => {
     expect(entry.cost).toEqual(expectedCost(results, "m-alpha", "high"));
     expect(typeof entry.cost.tokens_in).toBe("number");
     const keys = Object.keys(doc);
-    expect(keys.indexOf("ratings_window")).toBe(keys.indexOf("ratings") + 1);
+    const tail = keys.slice(keys.indexOf("rows"));
+    expect(tail).toEqual(["rows", "requests", "ratings", "ratings_window", "real_work_filter"]);
     expect(sha256(db), "the default cost database stays unchanged").toBe(hashBefore);
     expect(statSync(db).mtimeMs).toBe(statBefore.mtimeMs);
     expect(readdirSync(dir).sort(), "no sqlite sidecar file appears").toEqual(listBefore);
@@ -325,35 +332,40 @@ describe("publish input checks", () => {
     }
   });
 
-  it("TR-7 publish rejects an empty --evidence or --duel-results value", () => {
+  it("TR-7 publish rejects empty --evidence, --duel-results and --export-date values", () => {
     const dir = scratchDir();
     mkdirSync(join(dir, "harness"), { recursive: true });
     const script = join(dir, "harness", "duel_ratings.py");
     cpSync(MODULE, script);
-    const duels = join(dir, "duels.json");
-    writeJson(duels, { schema: "duel-results/1", results: [] });
-    const evidence = join(dir, "evidence.json");
-    writeJson(evidence, { schema: "bench-evidence/1", rows: [] });
-    const env = baseEnv({ HOME: join(dir, "home"), DUEL_RATINGS_COST_DB: join(dir, "absent.sqlite") });
-    const emptyEvidence = runPublish(
-      script,
-      ["--duel-results", duels, "--evidence", "", "--export-date", "2026-12-19"],
-      env,
-    );
-    expect(emptyEvidence.status, emptyEvidence.stderr).toBe(2);
-    expect(emptyEvidence.stderr.trim().split("\n").length).toBe(1);
-    expect(emptyEvidence.stderr).not.toContain("Traceback");
-    expect(existsSync(join(dir, "docs/assets/data/evidence.json"))).toBe(false);
-    const before = readFileSync(evidence);
-    const emptyDuels = runPublish(
-      script,
-      ["--duel-results", "", "--evidence", evidence, "--export-date", "2026-12-19"],
-      env,
-    );
-    expect(emptyDuels.status, emptyDuels.stderr).toBe(2);
-    expect(emptyDuels.stderr.trim().split("\n").length).toBe(1);
-    expect(emptyDuels.stderr).not.toContain("Traceback");
-    expect(Buffer.compare(before, readFileSync(evidence))).toBe(0);
+    const home = join(dir, "home");
+    const defaultEvidence = join(dir, "docs", "assets", "data", "evidence.json");
+    const defaultDuels = join(home, "Desktop", "advantage-pr", "measure", "reports", "duel-results.json");
+    writeJson(defaultEvidence, {
+      schema: "bench-evidence/1",
+      rows: [],
+      requests: [],
+      ratings: [],
+      real_work_filter: "cost-order/run_check/1",
+    });
+    writeJson(defaultDuels, { schema: "duel-results/1", results: [] });
+    const evidenceBefore = readFileSync(defaultEvidence);
+    const duelsBefore = readFileSync(defaultDuels);
+    const env = baseEnv({ HOME: home, DUEL_RATINGS_COST_DB: join(dir, "absent.sqlite") });
+    const cases: Array<[string, string[]]> = [
+      ["empty --evidence", ["--duel-results", defaultDuels, "--evidence", "", "--export-date", "2026-12-19"]],
+      ["empty --duel-results", ["--duel-results", "", "--evidence", defaultEvidence, "--export-date", "2026-12-19"]],
+      ["empty --export-date", ["--duel-results", defaultDuels, "--evidence", defaultEvidence, "--export-date", ""]],
+    ];
+    for (const [label, args] of cases) {
+      const run = runPublish(script, args, env);
+      expect(run.status, `${label}: ${run.stderr}`).toBe(2);
+      const lines = run.stderr.trim().split("\n");
+      expect(lines.length, `${label}: one stderr line`).toBe(1);
+      expect(lines[0].length, `${label}: message not empty`).toBeGreaterThan(0);
+      expect(run.stderr, `${label}: no traceback`).not.toContain("Traceback");
+      expect(Buffer.compare(evidenceBefore, readFileSync(defaultEvidence)), `${label}: evidence unchanged`).toBe(0);
+      expect(Buffer.compare(duelsBefore, readFileSync(defaultDuels)), `${label}: duel file unchanged`).toBe(0);
+    }
   });
 
   it("TR-8 a self duel is dropped and does not count for the minimum", () => {
