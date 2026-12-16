@@ -10241,5 +10241,9 @@
     }
   ],
   "ratings": [],
+  "ratings_window": {
+    "from": "2026-09-17",
+    "to": "2026-12-16"
+  },
   "real_work_filter": "cost-order/run_check/1"
 }
