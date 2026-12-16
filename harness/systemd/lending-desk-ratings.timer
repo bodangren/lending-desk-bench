@@ -1,0 +1,10 @@
+[Unit]
+Description=Run the Lending Desk duel ratings publish daily
+
+[Timer]
+OnCalendar=daily
+Persistent=true
+Unit=lending-desk-ratings.service
+
+[Install]
+WantedBy=timers.target

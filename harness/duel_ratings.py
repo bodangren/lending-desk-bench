@@ -1,0 +1,635 @@
+#!/usr/bin/env python3
+"""Duel ratings for the bench evidence file (track duel_ratings_20261207).
+
+Python 3 standard library only. No network call.
+
+The fit uses counted duels of the last 90 days. It fits one Bradley-Terry
+rating per entry. An entry is a model key, an effort and a role type. A tie
+adds half a win to each side. The batch score gives the start value. The
+start value is a prior worth 4 pseudo-duels. The interval is a 95 percent
+bootstrap of 200 resamples with a seed from the export date.
+
+A free duel stays out of the paid entries. An entry needs 12 duels and 3
+opponents for publication. Its cost block counts pass verdicts and sums the
+run tokens only when every run id is in the token map.
+"""
+
+import argparse
+import datetime
+import hashlib
+import json
+import math
+import os
+import random
+import re
+import sqlite3
+import sys
+import tempfile
+
+DUEL_SCHEMA = "duel-results/1"
+EVIDENCE_SCHEMA = "bench-evidence/1"
+WINDOW_DAYS = 90
+MIN_DUELS = 12
+MIN_OPPONENTS = 3
+BOOTSTRAP_SAMPLES = 200
+PRIOR_WINS = 2.0
+PRIOR_LOSSES = 2.0
+DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+
+
+class RatingsError(Exception):
+    """A controlled failure: exit 2 with a clean one-line message."""
+
+
+def one_line(text):
+    return " ".join(str(text).split())
+
+
+def round3(value):
+    result = round(float(value), 3)
+    return 0.0 if result == 0.0 else result
+
+
+def parse_export_date(value):
+    if not isinstance(value, str) or DATE_RE.match(value) is None:
+        raise RatingsError("export date: need YYYY-MM-DD")
+    try:
+        return datetime.date.fromisoformat(value)
+    except ValueError:
+        raise RatingsError("export date: bad YYYY-MM-DD value")
+
+
+def window_of(export_date):
+    day = parse_export_date(export_date)
+    start = day - datetime.timedelta(days=WINDOW_DAYS)
+    return start.isoformat(), day.isoformat()
+
+
+def sigmoid(value):
+    if value >= 0.0:
+        return 1.0 / (1.0 + math.exp(-value))
+    scaled = math.exp(value)
+    return scaled / (1.0 + scaled)
+
+
+def log_sigmoid(value):
+    if value >= 0.0:
+        return -math.log1p(math.exp(-value))
+    return value - math.log1p(math.exp(value))
+
+
+def solve_linear(matrix, vector):
+    size = len(vector)
+    rows = [matrix[i][:] + [vector[i]] for i in range(size)]
+    for col in range(size):
+        pivot = max(range(col, size), key=lambda row: abs(rows[row][col]))
+        if abs(rows[pivot][col]) < 1e-15:
+            continue
+        if pivot != col:
+            rows[col], rows[pivot] = rows[pivot], rows[col]
+        divisor = rows[col][col]
+        for index in range(col, size + 1):
+            rows[col][index] /= divisor
+        for row in range(size):
+            if row == col:
+                continue
+            factor = rows[row][col]
+            if factor == 0.0:
+                continue
+            for index in range(col, size + 1):
+                rows[row][index] -= factor * rows[col][index]
+    return [rows[i][size] for i in range(size)]
+
+
+def objective(value, duels, starts):
+    total = 0.0
+    for left, right, win in duels:
+        diff = value[left] - value[right]
+        total += win * log_sigmoid(diff) + (1.0 - win) * log_sigmoid(-diff)
+    for index in range(len(value)):
+        diff = value[index] - starts[index]
+        total += PRIOR_WINS * log_sigmoid(diff) + PRIOR_LOSSES * log_sigmoid(-diff)
+    return total
+
+
+def fit_role(size, duels, starts, init=None, iterations=30):
+    """Maximize the penalized Bradley-Terry log likelihood with Newton steps."""
+    value = list(init) if init is not None else list(starts)
+    current = objective(value, duels, starts)
+    for _ in range(iterations):
+        gradient = [0.0] * size
+        hessian = [[0.0] * size for _ in range(size)]
+        for index in range(size):
+            diff = value[index] - starts[index]
+            prob = sigmoid(diff)
+            gradient[index] += PRIOR_WINS - (PRIOR_WINS + PRIOR_LOSSES) * prob
+            hessian[index][index] += (
+                (PRIOR_WINS + PRIOR_LOSSES) * prob * (1.0 - prob) + 1e-9)
+        for left, right, win in duels:
+            diff = value[left] - value[right]
+            prob = sigmoid(diff)
+            delta = win - prob
+            gradient[left] += delta
+            gradient[right] -= delta
+            weight = prob * (1.0 - prob)
+            hessian[left][left] += weight
+            hessian[right][right] += weight
+            hessian[left][right] -= weight
+            hessian[right][left] -= weight
+        step = solve_linear(hessian, gradient)
+        scale = 1.0
+        accepted = False
+        for _ in range(25):
+            candidate = [value[i] + scale * step[i] for i in range(size)]
+            candidate_value = objective(candidate, duels, starts)
+            if candidate_value >= current - 1e-12:
+                value = candidate
+                current = candidate_value
+                accepted = True
+                break
+            scale *= 0.5
+        if not accepted:
+            break
+        if max(abs(item) for item in step) < 1e-9:
+            break
+    return value
+
+
+def load_json(path, label):
+    if not isinstance(path, str) or path == "":
+        raise RatingsError("%s: missing path" % label)
+    if not os.path.exists(path):
+        raise RatingsError("%s: missing file %s" % (label, path))
+    if not os.path.isfile(path):
+        raise RatingsError("%s: not a regular file %s" % (label, path))
+    try:
+        with open(path, encoding="utf-8") as handle:
+            return json.load(handle)
+    except (OSError, UnicodeDecodeError):
+        raise RatingsError("%s: cannot read file %s" % (label, path))
+    except ValueError:
+        raise RatingsError("%s: bad JSON in %s" % (label, path))
+
+
+def load_duel_results(path):
+    doc = load_json(path, "duel results")
+    if not isinstance(doc, dict):
+        raise RatingsError("duel results: wrong shape: need a JSON object")
+    if doc.get("schema") != DUEL_SCHEMA:
+        raise RatingsError("duel results: wrong schema")
+    if not isinstance(doc.get("results"), list):
+        raise RatingsError("duel results: wrong shape: need a results list")
+    return doc
+
+
+def load_evidence(path):
+    doc = load_json(path, "evidence")
+    if not isinstance(doc, dict):
+        raise RatingsError("evidence: wrong shape: need a JSON object")
+    return doc
+
+
+def load_tokens(path):
+    doc = load_json(path, "tokens")
+    if not isinstance(doc, dict):
+        raise RatingsError("tokens: wrong shape: need a JSON object")
+    table = {}
+    for run_id, record in doc.items():
+        if not isinstance(run_id, str) or not isinstance(record, dict):
+            raise RatingsError("tokens: bad entry")
+        tokens_in = record.get("input")
+        tokens_out = record.get("output")
+        if type(tokens_in) is not int or tokens_in < 0:
+            raise RatingsError("tokens: entry needs integer input")
+        if type(tokens_out) is not int or tokens_out < 0:
+            raise RatingsError("tokens: entry needs integer output")
+        table[run_id] = {"input": tokens_in, "output": tokens_out}
+    return table
+
+
+def batch_scores(doc):
+    """The largest counted build batch median per model key."""
+    scores = {}
+    rows = doc.get("rows")
+    if not isinstance(rows, list):
+        return scores
+    for row in rows:
+        if not isinstance(row, dict):
+            continue
+        if row.get("area") != "batch" or row.get("counted") is not True:
+            continue
+        suite = row.get("suite")
+        if not isinstance(suite, dict) or suite.get("id") != "build":
+            continue
+        median = row.get("median")
+        if isinstance(median, bool) or not isinstance(median, (int, float)):
+            continue
+        if not math.isfinite(median):
+            continue
+        model = row.get("model")
+        if not isinstance(model, dict):
+            continue
+        key = model.get("key")
+        if not isinstance(key, str):
+            continue
+        if key not in scores or median > scores[key]:
+            scores[key] = float(median)
+    return scores
+
+
+def side_key(side):
+    return side.get("model_key"), side.get("effort")
+
+
+def select_duels(results, start_text, end_text):
+    """Counted, in-window, paid duels in a canonical order."""
+    selected = []
+    for duel in results:
+        if not isinstance(duel, dict):
+            continue
+        if duel.get("counted") is not True:
+            continue
+        role_type = duel.get("role_type")
+        if not isinstance(role_type, str):
+            continue
+        side_a = duel.get("a")
+        side_b = duel.get("b")
+        if not isinstance(side_a, dict) or not isinstance(side_b, dict):
+            continue
+        if side_a.get("free") is True or side_b.get("free") is True:
+            continue
+        date_text = duel.get("date")
+        if not isinstance(date_text, str):
+            continue
+        day = date_text[:10]
+        if day < start_text or day > end_text:
+            continue
+        outcome = duel.get("outcome")
+        if outcome == "a":
+            win = 1.0
+        elif outcome == "b":
+            win = 0.0
+        elif outcome == "tie":
+            win = 0.5
+        else:
+            continue
+        key_a = side_key(side_a)
+        key_b = side_key(side_b)
+        if not all(isinstance(part, str) for part in key_a + key_b):
+            continue
+        selected.append({
+            "role_type": role_type,
+            "a": key_a,
+            "b": key_b,
+            "win": win,
+            "duel": duel,
+        })
+    selected.sort(key=lambda item: (
+        item["role_type"],
+        item["a"][0], item["a"][1],
+        item["b"][0], item["b"][1],
+        item["win"],
+        json.dumps(item["duel"], sort_keys=True, ensure_ascii=True),
+    ))
+    return selected
+
+
+def role_starts(model_keys, scores):
+    present = [scores[key] for key in model_keys
+               if key in scores and isinstance(scores[key], (int, float))
+               and not isinstance(scores[key], bool)]
+    if not present:
+        return {key: 0.0 for key in model_keys}
+    mean = sum(present) / len(present)
+    variance = sum((item - mean) ** 2 for item in present) / len(present)
+    spread = math.sqrt(variance)
+    starts = {}
+    for key in model_keys:
+        if spread > 0.0 and key in scores:
+            starts[key] = (scores[key] - mean) / spread
+        else:
+            starts[key] = 0.0
+    return starts
+
+
+def quantile(values, fraction):
+    ordered = sorted(values)
+    if len(ordered) == 1:
+        return ordered[0]
+    position = fraction * (len(ordered) - 1)
+    lower = int(math.floor(position))
+    upper = int(math.ceil(position))
+    if lower == upper:
+        return ordered[lower]
+    weight = position - lower
+    return ordered[lower] * (1.0 - weight) + ordered[upper] * weight
+
+
+def seed_from_date(export_text):
+    digest = hashlib.sha256(export_text.encode("utf-8")).digest()
+    return int.from_bytes(digest[:8], "big")
+
+
+def collect_cost(selected, role_entries, tokens):
+    """Count pass verdicts and sum tokens per entry from the paid duels."""
+    totals = {}
+    for role_type, entry_map in role_entries.items():
+        for entry_key in entry_map:
+            totals[(role_type,) + entry_key] = {
+                "accepted": 0,
+                "input": 0,
+                "output": 0,
+                "missing": False,
+            }
+    for item in selected:
+        role_type = item["role_type"]
+        for name in ("a", "b"):
+            side = item["duel"][name]
+            key = (role_type,) + item[name]
+            record = totals.get(key)
+            if record is None:
+                continue
+            if side.get("verdict") == "pass":
+                record["accepted"] += 1
+            if tokens is None:
+                record["missing"] = True
+                continue
+            entry = tokens.get(str(side.get("run_id")))
+            if entry is None:
+                record["missing"] = True
+                continue
+            record["input"] += entry["input"]
+            record["output"] += entry["output"]
+    result = {}
+    for key, record in totals.items():
+        if tokens is None or record["missing"]:
+            tokens_in = None
+            tokens_out = None
+        else:
+            tokens_in = record["input"]
+            tokens_out = record["output"]
+        result[key] = {
+            "accepted": record["accepted"],
+            "tokens_in": tokens_in,
+            "tokens_out": tokens_out,
+        }
+    return result
+
+
+def fit_ratings(results, export_date, batch_scores=None, seed=None, tokens=None):
+    """Return the published rating entries for the counted duels in the window."""
+    start_text, end_text = window_of(export_date)
+    if batch_scores is None:
+        batch_scores = {}
+    selected = select_duels(results, start_text, end_text)
+
+    by_role = {}
+    for item in selected:
+        by_role.setdefault(item["role_type"], []).append(item)
+
+    role_entries = {}
+    for role_type, items in by_role.items():
+        keys = set()
+        for item in items:
+            keys.add(item["a"])
+            keys.add(item["b"])
+        ordered = sorted(keys)
+        role_entries[role_type] = {key: index for index, key in enumerate(ordered)}
+
+    cost_blocks = collect_cost(selected, role_entries, tokens)
+
+    base_seed = seed_from_date(end_text) if seed is None else int(seed)
+    rng = random.Random(base_seed)
+
+    output = []
+    for role_type in sorted(role_entries):
+        entry_map = role_entries[role_type]
+        ordered = sorted(entry_map, key=lambda key: entry_map[key])
+        size = len(ordered)
+        model_keys = sorted({key[0] for key in ordered})
+        starts_by_key = role_starts(model_keys, batch_scores)
+        starts = [starts_by_key[key[0]] for key in ordered]
+
+        duels = []
+        counts = [0] * size
+        opponents = [set() for _ in range(size)]
+        for item in by_role[role_type]:
+            left = entry_map[item["a"]]
+            right = entry_map[item["b"]]
+            duels.append((left, right, item["win"]))
+            counts[left] += 1
+            counts[right] += 1
+            if left != right:
+                opponents[left].add(right)
+                opponents[right].add(left)
+
+        point = fit_role(size, duels, starts)
+
+        published = [index for index in range(size)
+                     if counts[index] >= MIN_DUELS
+                     and len(opponents[index]) >= MIN_OPPONENTS]
+        samples = {index: [] for index in published}
+        if published and duels:
+            for _ in range(BOOTSTRAP_SAMPLES):
+                resampled = [duels[rng.randrange(len(duels))]
+                             for _ in range(len(duels))]
+                estimate = fit_role(size, resampled, starts, init=point)
+                for index in published:
+                    samples[index].append(estimate[index])
+
+        for index in published:
+            key = ordered[index]
+            rating = round3(point[index])
+            values = samples[index]
+            if values:
+                low_value = round3(quantile(values, 0.025))
+                high_value = round3(quantile(values, 0.975))
+            else:
+                low_value = rating
+                high_value = rating
+            low = min(low_value, rating)
+            high = max(high_value, rating)
+            if low == high:
+                low = round3(low - 0.001)
+                high = round3(high + 0.001)
+            cost_key = (role_type,) + key
+            output.append({
+                "model": {"key": key[0]},
+                "effort": key[1],
+                "role_type": role_type,
+                "rating": rating,
+                "low": low,
+                "high": high,
+                "duels": counts[index],
+                "cost": cost_blocks[cost_key],
+                "window": {"from": start_text, "to": end_text},
+            })
+
+    output.sort(key=lambda entry: (
+        entry["role_type"], entry["model"]["key"], entry["effort"]))
+    return output
+
+
+def write_text_atomic(path, text):
+    existing = None
+    if os.path.exists(path):
+        try:
+            with open(path, encoding="utf-8") as handle:
+                existing = handle.read()
+        except OSError:
+            existing = None
+    if existing == text:
+        return False
+    parent = os.path.dirname(os.path.abspath(path))
+    try:
+        os.makedirs(parent, exist_ok=True)
+    except OSError as exc:
+        raise RatingsError("out: cannot make parent directory: %s" % exc)
+    temp_path = None
+    try:
+        handle, temp_path = tempfile.mkstemp(
+            dir=parent, prefix=".evidence-", suffix=".tmp")
+        with os.fdopen(handle, "w", encoding="utf-8") as stream:
+            stream.write(text)
+        os.replace(temp_path, path)
+        temp_path = None
+    except OSError as exc:
+        raise RatingsError("out: cannot write file: %s" % exc)
+    finally:
+        if temp_path is not None:
+            try:
+                os.remove(temp_path)
+            except OSError:
+                pass
+    return True
+
+
+def evidence_text(doc):
+    try:
+        return json.dumps(doc, indent=2, ensure_ascii=True, allow_nan=False) + "\n"
+    except (TypeError, ValueError) as exc:
+        raise RatingsError("evidence: cannot serialize strict JSON: %s" % exc)
+
+
+def default_repo_root():
+    return os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+
+def cmd_publish(argv):
+    parser = argparse.ArgumentParser(prog="duel_ratings.py publish")
+    parser.add_argument("--duel-results", default=None)
+    parser.add_argument("--evidence", default=None)
+    parser.add_argument("--tokens", default=None)
+    parser.add_argument("--export-date", default=None)
+    args = parser.parse_args(argv)
+    home = os.environ.get("HOME") or os.path.expanduser("~")
+    duel_path = args.duel_results or os.path.join(
+        home, "Desktop", "advantage-pr", "measure", "reports", "duel-results.json")
+    evidence_path = args.evidence or os.path.join(
+        default_repo_root(), "docs", "assets", "data", "evidence.json")
+    export_text = args.export_date or datetime.date.today().isoformat()
+    try:
+        day = parse_export_date(export_text)
+        export_text = day.isoformat()
+        duel_doc = load_duel_results(duel_path)
+        evidence_doc = load_evidence(evidence_path)
+        tokens = load_tokens(args.tokens) if args.tokens is not None else None
+        scores = batch_scores(evidence_doc)
+        ratings = fit_ratings(
+            duel_doc["results"], export_text, scores, tokens=tokens)
+        start_text, end_text = window_of(export_text)
+        evidence_doc["ratings"] = ratings
+        evidence_doc["ratings_window"] = {"from": start_text, "to": end_text}
+        write_text_atomic(evidence_path, evidence_text(evidence_doc))
+    except RatingsError as exc:
+        print(one_line(str(exc)), file=sys.stderr)
+        return 2
+    except (OSError, ValueError, sqlite3.Error) as exc:
+        print(one_line(str(exc)), file=sys.stderr)
+        return 2
+    except Exception as exc:  # noqa: BLE001 - fail closed, never a traceback
+        print("duel_ratings: internal error: %s" % one_line(str(exc)),
+              file=sys.stderr)
+        return 1
+    return 0
+
+
+def read_run_tokens(db_path):
+    """Run token sums from the cost-order database, read only."""
+    if not os.path.exists(db_path):
+        raise RatingsError("tokens: missing database %s" % db_path)
+    if not os.path.isfile(db_path):
+        raise RatingsError("tokens: not a regular file %s" % db_path)
+    quoted = db_path.replace("%", "%25").replace("?", "%3F").replace("#", "%23")
+    try:
+        connection = sqlite3.connect("file:%s?mode=ro" % quoted, uri=True)
+    except sqlite3.Error:
+        raise RatingsError("tokens: cannot open database %s" % db_path)
+    try:
+        try:
+            rows = connection.execute(
+                "SELECT run_id, input, output FROM run_cost").fetchall()
+        except sqlite3.Error:
+            raise RatingsError("tokens: cannot read table run_cost")
+    finally:
+        connection.close()
+    sums = {}
+    for run_id, tokens_in, tokens_out in rows:
+        if type(run_id) is not int:
+            continue
+        if tokens_in is None:
+            tokens_in = 0
+        if tokens_out is None:
+            tokens_out = 0
+        if type(tokens_in) is not int or type(tokens_out) is not int:
+            continue
+        key = str(run_id)
+        record = sums.setdefault(key, {"input": 0, "output": 0})
+        record["input"] += tokens_in
+        record["output"] += tokens_out
+    ordered = {}
+    for key in sorted(sums, key=int):
+        ordered[key] = sums[key]
+    return ordered
+
+
+def cmd_tokens(argv):
+    parser = argparse.ArgumentParser(prog="duel_ratings.py tokens")
+    parser.add_argument("--out", required=True)
+    parser.add_argument("--db", default=None)
+    args = parser.parse_args(argv)
+    home = os.environ.get("HOME") or os.path.expanduser("~")
+    db_path = args.db or os.path.join(
+        home, ".local", "state", "ra-quota", "cost", "cost-order.sqlite")
+    try:
+        table = read_run_tokens(db_path)
+        text = json.dumps(table, indent=2, ensure_ascii=True, allow_nan=False) + "\n"
+        write_text_atomic(args.out, text)
+    except RatingsError as exc:
+        print(one_line(str(exc)), file=sys.stderr)
+        return 2
+    except (OSError, ValueError, sqlite3.Error) as exc:
+        print(one_line(str(exc)), file=sys.stderr)
+        return 2
+    except Exception as exc:  # noqa: BLE001 - fail closed, never a traceback
+        print("duel_ratings: internal error: %s" % one_line(str(exc)),
+              file=sys.stderr)
+        return 1
+    return 0
+
+
+def main(argv=None):
+    args = sys.argv[1:] if argv is None else list(argv)
+    if not args:
+        print("duel_ratings: need a command: publish or tokens", file=sys.stderr)
+        return 2
+    if args[0] == "publish":
+        return cmd_publish(args[1:])
+    if args[0] == "tokens":
+        return cmd_tokens(args[1:])
+    print("duel_ratings: unknown command %s" % one_line(args[0]), file=sys.stderr)
+    return 2
+
+
+if __name__ == "__main__":
+    sys.exit(main())

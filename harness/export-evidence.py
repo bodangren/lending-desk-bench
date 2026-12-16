@@ -2657,6 +2657,15 @@ def build_document(args, script_harness, repo, home):
         revision = prev_doc.get("revision", 0) + 1
     else:
         revision = 1
+    ratings = []
+    ratings_window = None
+    has_ratings_window = False
+    if prev_doc is not None:
+        if isinstance(prev_doc.get("ratings"), list):
+            ratings = prev_doc["ratings"]
+        if "ratings_window" in prev_doc:
+            ratings_window = prev_doc["ratings_window"]
+            has_ratings_window = True
     doc = {
         "schema": SCHEMA,
         "revision": revision,
@@ -2665,8 +2674,10 @@ def build_document(args, script_harness, repo, home):
         "suites": suites,
         "rows": rows,
         "requests": answers,
-        "ratings": [],
+        "ratings": ratings,
     }
+    if has_ratings_window:
+        doc["ratings_window"] = ratings_window
     if filter_active:
         doc["real_work_filter"] = FILTER_VALUE
     return doc, out_path, commit, prev_doc

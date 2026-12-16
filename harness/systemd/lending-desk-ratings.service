@@ -1,0 +1,11 @@
+[Unit]
+Description=Lending Desk daily duel ratings publish
+
+[Service]
+Type=oneshot
+Environment=PATH=%h/.local/share/pnpm/bin:%h/.local/bin:%h/.nvm/versions/node/v24.19.0/bin:/usr/local/bin:/usr/bin:/bin
+TimeoutStartSec=300
+WorkingDirectory=/home/daniebo/Desktop/lending-desk-bench
+ExecStart=/usr/bin/python3 /home/daniebo/Desktop/lending-desk-bench/harness/duel_ratings.py publish
+StandardOutput=append:/home/daniebo/Desktop/lending-desk-bench/reports/duel-ratings.log
+StandardError=append:/home/daniebo/Desktop/lending-desk-bench/reports/duel-ratings.log
