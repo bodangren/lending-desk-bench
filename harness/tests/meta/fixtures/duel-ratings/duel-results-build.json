@@ -1,0 +1,728 @@
+{
+  "generated_at": "2026-12-16T19:05:47+07:00",
+  "revision": 1,
+  "schema": "duel-results/1",
+  "source_commit": "fixture",
+  "results": [
+    {
+      "id": "d-001",
+      "date": "2026-11-25",
+      "kind": "build",
+      "role": "coder-a",
+      "role_type": "build",
+      "outcome": "a",
+      "counted": true,
+      "not_counted_reason": null,
+      "a": {
+        "run_id": 10002,
+        "binding": "bound",
+        "effort": "high",
+        "model_key": "m-alpha",
+        "pure": true,
+        "route": "fixture/m-alpha#high",
+        "verdict": "pass"
+      },
+      "b": {
+        "run_id": 10003,
+        "binding": "bound",
+        "effort": "high",
+        "model_key": "m-beta",
+        "pure": true,
+        "route": "fixture/m-beta#high",
+        "verdict": "fail",
+        "class": "next",
+        "free": false
+      }
+    },
+    {
+      "id": "d-002",
+      "date": "2026-11-26",
+      "kind": "build",
+      "role": "coder-a",
+      "role_type": "build",
+      "outcome": "b",
+      "counted": true,
+      "not_counted_reason": null,
+      "a": {
+        "run_id": 10004,
+        "binding": "bound",
+        "effort": "high",
+        "model_key": "m-beta",
+        "pure": true,
+        "route": "fixture/m-beta#high",
+        "verdict": "fail"
+      },
+      "b": {
+        "run_id": 10005,
+        "binding": "bound",
+        "effort": "high",
+        "model_key": "m-alpha",
+        "pure": true,
+        "route": "fixture/m-alpha#high",
+        "verdict": "pass",
+        "class": "next",
+        "free": false
+      }
+    },
+    {
+      "id": "d-003",
+      "date": "2026-11-27",
+      "kind": "build",
+      "role": "coder-a",
+      "role_type": "build",
+      "outcome": "tie",
+      "counted": true,
+      "not_counted_reason": null,
+      "a": {
+        "run_id": 10006,
+        "binding": "bound",
+        "effort": "high",
+        "model_key": "m-alpha",
+        "pure": true,
+        "route": "fixture/m-alpha#high",
+        "verdict": "pass"
+      },
+      "b": {
+        "run_id": 10007,
+        "binding": "bound",
+        "effort": "high",
+        "model_key": "m-beta",
+        "pure": true,
+        "route": "fixture/m-beta#high",
+        "verdict": "pass",
+        "class": "next",
+        "free": false
+      }
+    },
+    {
+      "id": "d-004",
+      "date": "2026-11-28",
+      "kind": "build",
+      "role": "coder-a",
+      "role_type": "build",
+      "outcome": "a",
+      "counted": true,
+      "not_counted_reason": null,
+      "a": {
+        "run_id": 10008,
+        "binding": "bound",
+        "effort": "high",
+        "model_key": "m-beta",
+        "pure": true,
+        "route": "fixture/m-beta#high",
+        "verdict": "pass"
+      },
+      "b": {
+        "run_id": 10009,
+        "binding": "bound",
+        "effort": "high",
+        "model_key": "m-alpha",
+        "pure": true,
+        "route": "fixture/m-alpha#high",
+        "verdict": "fail",
+        "class": "next",
+        "free": false
+      }
+    },
+    {
+      "id": "d-005",
+      "date": "2026-11-29",
+      "kind": "build",
+      "role": "coder-a",
+      "role_type": "build",
+      "outcome": "a",
+      "counted": true,
+      "not_counted_reason": null,
+      "a": {
+        "run_id": 10010,
+        "binding": "bound",
+        "effort": "high",
+        "model_key": "m-alpha",
+        "pure": true,
+        "route": "fixture/m-alpha#high",
+        "verdict": "pass"
+      },
+      "b": {
+        "run_id": 10011,
+        "binding": "bound",
+        "effort": "high",
+        "model_key": "m-gamma",
+        "pure": true,
+        "route": "fixture/m-gamma#high",
+        "verdict": "fail",
+        "class": "next",
+        "free": false
+      }
+    },
+    {
+      "id": "d-006",
+      "date": "2026-11-30",
+      "kind": "build",
+      "role": "coder-a",
+      "role_type": "build",
+      "outcome": "b",
+      "counted": true,
+      "not_counted_reason": null,
+      "a": {
+        "run_id": 10012,
+        "binding": "bound",
+        "effort": "high",
+        "model_key": "m-gamma",
+        "pure": true,
+        "route": "fixture/m-gamma#high",
+        "verdict": "fail"
+      },
+      "b": {
+        "run_id": 10013,
+        "binding": "bound",
+        "effort": "high",
+        "model_key": "m-alpha",
+        "pure": true,
+        "route": "fixture/m-alpha#high",
+        "verdict": "pass",
+        "class": "next",
+        "free": false
+      }
+    },
+    {
+      "id": "d-007",
+      "date": "2026-12-01",
+      "kind": "build",
+      "role": "coder-a",
+      "role_type": "build",
+      "outcome": "a",
+      "counted": true,
+      "not_counted_reason": null,
+      "a": {
+        "run_id": 10014,
+        "binding": "bound",
+        "effort": "high",
+        "model_key": "m-alpha",
+        "pure": true,
+        "route": "fixture/m-alpha#high",
+        "verdict": "pass"
+      },
+      "b": {
+        "run_id": 10015,
+        "binding": "bound",
+        "effort": "high",
+        "model_key": "m-gamma",
+        "pure": true,
+        "route": "fixture/m-gamma#high",
+        "verdict": "fail",
+        "class": "next",
+        "free": false
+      }
+    },
+    {
+      "id": "d-008",
+      "date": "2026-12-02",
+      "kind": "build",
+      "role": "coder-a",
+      "role_type": "build",
+      "outcome": "tie",
+      "counted": true,
+      "not_counted_reason": null,
+      "a": {
+        "run_id": 10016,
+        "binding": "bound",
+        "effort": "high",
+        "model_key": "m-gamma",
+        "pure": true,
+        "route": "fixture/m-gamma#high",
+        "verdict": "pass"
+      },
+      "b": {
+        "run_id": 10017,
+        "binding": "bound",
+        "effort": "high",
+        "model_key": "m-alpha",
+        "pure": true,
+        "route": "fixture/m-alpha#high",
+        "verdict": "pass",
+        "class": "next",
+        "free": false
+      }
+    },
+    {
+      "id": "d-009",
+      "date": "2026-12-03",
+      "kind": "build",
+      "role": "coder-a",
+      "role_type": "build",
+      "outcome": "a",
+      "counted": true,
+      "not_counted_reason": null,
+      "a": {
+        "run_id": 10018,
+        "binding": "bound",
+        "effort": "high",
+        "model_key": "m-alpha",
+        "pure": true,
+        "route": "fixture/m-alpha#high",
+        "verdict": "pass"
+      },
+      "b": {
+        "run_id": 10019,
+        "binding": "bound",
+        "effort": "high",
+        "model_key": "m-delta",
+        "pure": true,
+        "route": "fixture/m-delta#high",
+        "verdict": "fail",
+        "class": "next",
+        "free": false
+      }
+    },
+    {
+      "id": "d-010",
+      "date": "2026-12-04",
+      "kind": "build",
+      "role": "coder-a",
+      "role_type": "build",
+      "outcome": "b",
+      "counted": true,
+      "not_counted_reason": null,
+      "a": {
+        "run_id": 10020,
+        "binding": "bound",
+        "effort": "high",
+        "model_key": "m-delta",
+        "pure": true,
+        "route": "fixture/m-delta#high",
+        "verdict": "fail"
+      },
+      "b": {
+        "run_id": 10021,
+        "binding": "bound",
+        "effort": "high",
+        "model_key": "m-alpha",
+        "pure": true,
+        "route": "fixture/m-alpha#high",
+        "verdict": "pass",
+        "class": "next",
+        "free": false
+      }
+    },
+    {
+      "id": "d-011",
+      "date": "2026-12-05",
+      "kind": "build",
+      "role": "coder-a",
+      "role_type": "build",
+      "outcome": "a",
+      "counted": true,
+      "not_counted_reason": null,
+      "a": {
+        "run_id": 10022,
+        "binding": "bound",
+        "effort": "high",
+        "model_key": "m-alpha",
+        "pure": true,
+        "route": "fixture/m-alpha#high",
+        "verdict": "pass"
+      },
+      "b": {
+        "run_id": 10023,
+        "binding": "bound",
+        "effort": "high",
+        "model_key": "m-delta",
+        "pure": true,
+        "route": "fixture/m-delta#high",
+        "verdict": "fail",
+        "class": "next",
+        "free": false
+      }
+    },
+    {
+      "id": "d-012",
+      "date": "2026-12-06",
+      "kind": "build",
+      "role": "coder-a",
+      "role_type": "build",
+      "outcome": "a",
+      "counted": true,
+      "not_counted_reason": null,
+      "a": {
+        "run_id": 10024,
+        "binding": "bound",
+        "effort": "high",
+        "model_key": "m-delta",
+        "pure": true,
+        "route": "fixture/m-delta#high",
+        "verdict": "pass"
+      },
+      "b": {
+        "run_id": 10025,
+        "binding": "bound",
+        "effort": "high",
+        "model_key": "m-alpha",
+        "pure": true,
+        "route": "fixture/m-alpha#high",
+        "verdict": "fail",
+        "class": "next",
+        "free": false
+      }
+    },
+    {
+      "id": "d-013",
+      "date": "2026-12-07",
+      "kind": "build",
+      "role": "coder-a",
+      "role_type": "build",
+      "outcome": "a",
+      "counted": true,
+      "not_counted_reason": null,
+      "a": {
+        "run_id": 10026,
+        "binding": "bound",
+        "effort": "high",
+        "model_key": "m-beta",
+        "pure": true,
+        "route": "fixture/m-beta#high",
+        "verdict": "pass"
+      },
+      "b": {
+        "run_id": 10027,
+        "binding": "bound",
+        "effort": "high",
+        "model_key": "m-gamma",
+        "pure": true,
+        "route": "fixture/m-gamma#high",
+        "verdict": "fail",
+        "class": "next",
+        "free": false
+      }
+    },
+    {
+      "id": "d-014",
+      "date": "2026-12-08",
+      "kind": "build",
+      "role": "coder-a",
+      "role_type": "build",
+      "outcome": "b",
+      "counted": true,
+      "not_counted_reason": null,
+      "a": {
+        "run_id": 10028,
+        "binding": "bound",
+        "effort": "high",
+        "model_key": "m-gamma",
+        "pure": true,
+        "route": "fixture/m-gamma#high",
+        "verdict": "fail"
+      },
+      "b": {
+        "run_id": 10029,
+        "binding": "bound",
+        "effort": "high",
+        "model_key": "m-beta",
+        "pure": true,
+        "route": "fixture/m-beta#high",
+        "verdict": "pass",
+        "class": "next",
+        "free": false
+      }
+    },
+    {
+      "id": "d-015",
+      "date": "2026-12-09",
+      "kind": "build",
+      "role": "coder-a",
+      "role_type": "build",
+      "outcome": "b",
+      "counted": true,
+      "not_counted_reason": null,
+      "a": {
+        "run_id": 10030,
+        "binding": "bound",
+        "effort": "high",
+        "model_key": "m-beta",
+        "pure": true,
+        "route": "fixture/m-beta#high",
+        "verdict": "fail"
+      },
+      "b": {
+        "run_id": 10031,
+        "binding": "bound",
+        "effort": "high",
+        "model_key": "m-gamma",
+        "pure": true,
+        "route": "fixture/m-gamma#high",
+        "verdict": "pass",
+        "class": "next",
+        "free": false
+      }
+    },
+    {
+      "id": "d-016",
+      "date": "2026-12-10",
+      "kind": "build",
+      "role": "coder-a",
+      "role_type": "build",
+      "outcome": "tie",
+      "counted": true,
+      "not_counted_reason": null,
+      "a": {
+        "run_id": 10032,
+        "binding": "bound",
+        "effort": "high",
+        "model_key": "m-gamma",
+        "pure": true,
+        "route": "fixture/m-gamma#high",
+        "verdict": "pass"
+      },
+      "b": {
+        "run_id": 10033,
+        "binding": "bound",
+        "effort": "high",
+        "model_key": "m-beta",
+        "pure": true,
+        "route": "fixture/m-beta#high",
+        "verdict": "pass",
+        "class": "next",
+        "free": false
+      }
+    },
+    {
+      "id": "d-017",
+      "date": "2026-12-11",
+      "kind": "build",
+      "role": "coder-a",
+      "role_type": "build",
+      "outcome": "a",
+      "counted": true,
+      "not_counted_reason": null,
+      "a": {
+        "run_id": 10034,
+        "binding": "bound",
+        "effort": "high",
+        "model_key": "m-beta",
+        "pure": true,
+        "route": "fixture/m-beta#high",
+        "verdict": "pass"
+      },
+      "b": {
+        "run_id": 10035,
+        "binding": "bound",
+        "effort": "high",
+        "model_key": "m-delta",
+        "pure": true,
+        "route": "fixture/m-delta#high",
+        "verdict": "fail",
+        "class": "next",
+        "free": false
+      }
+    },
+    {
+      "id": "d-018",
+      "date": "2026-12-12",
+      "kind": "build",
+      "role": "coder-a",
+      "role_type": "build",
+      "outcome": "b",
+      "counted": true,
+      "not_counted_reason": null,
+      "a": {
+        "run_id": 10036,
+        "binding": "bound",
+        "effort": "high",
+        "model_key": "m-delta",
+        "pure": true,
+        "route": "fixture/m-delta#high",
+        "verdict": "fail"
+      },
+      "b": {
+        "run_id": 10037,
+        "binding": "bound",
+        "effort": "high",
+        "model_key": "m-beta",
+        "pure": true,
+        "route": "fixture/m-beta#high",
+        "verdict": "pass",
+        "class": "next",
+        "free": false
+      }
+    },
+    {
+      "id": "d-019",
+      "date": "2026-12-13",
+      "kind": "build",
+      "role": "coder-a",
+      "role_type": "build",
+      "outcome": "tie",
+      "counted": true,
+      "not_counted_reason": null,
+      "a": {
+        "run_id": 10038,
+        "binding": "bound",
+        "effort": "high",
+        "model_key": "m-beta",
+        "pure": true,
+        "route": "fixture/m-beta#high",
+        "verdict": "pass"
+      },
+      "b": {
+        "run_id": 10039,
+        "binding": "bound",
+        "effort": "high",
+        "model_key": "m-delta",
+        "pure": true,
+        "route": "fixture/m-delta#high",
+        "verdict": "pass",
+        "class": "next",
+        "free": false
+      }
+    },
+    {
+      "id": "d-020",
+      "date": "2026-12-14",
+      "kind": "build",
+      "role": "coder-a",
+      "role_type": "build",
+      "outcome": "b",
+      "counted": true,
+      "not_counted_reason": null,
+      "a": {
+        "run_id": 10040,
+        "binding": "bound",
+        "effort": "high",
+        "model_key": "m-delta",
+        "pure": true,
+        "route": "fixture/m-delta#high",
+        "verdict": "fail"
+      },
+      "b": {
+        "run_id": 10041,
+        "binding": "bound",
+        "effort": "high",
+        "model_key": "m-beta",
+        "pure": true,
+        "route": "fixture/m-beta#high",
+        "verdict": "pass",
+        "class": "next",
+        "free": false
+      }
+    },
+    {
+      "id": "d-021",
+      "date": "2026-12-15",
+      "kind": "build",
+      "role": "coder-a",
+      "role_type": "build",
+      "outcome": "a",
+      "counted": true,
+      "not_counted_reason": null,
+      "a": {
+        "run_id": 10042,
+        "binding": "bound",
+        "effort": "high",
+        "model_key": "m-gamma",
+        "pure": true,
+        "route": "fixture/m-gamma#high",
+        "verdict": "pass"
+      },
+      "b": {
+        "run_id": 10043,
+        "binding": "bound",
+        "effort": "high",
+        "model_key": "m-delta",
+        "pure": true,
+        "route": "fixture/m-delta#high",
+        "verdict": "fail",
+        "class": "next",
+        "free": false
+      }
+    },
+    {
+      "id": "d-022",
+      "date": "2026-11-25",
+      "kind": "build",
+      "role": "coder-a",
+      "role_type": "build",
+      "outcome": "tie",
+      "counted": true,
+      "not_counted_reason": null,
+      "a": {
+        "run_id": 10044,
+        "binding": "bound",
+        "effort": "high",
+        "model_key": "m-delta",
+        "pure": true,
+        "route": "fixture/m-delta#high",
+        "verdict": "pass"
+      },
+      "b": {
+        "run_id": 10045,
+        "binding": "bound",
+        "effort": "high",
+        "model_key": "m-gamma",
+        "pure": true,
+        "route": "fixture/m-gamma#high",
+        "verdict": "pass",
+        "class": "next",
+        "free": false
+      }
+    },
+    {
+      "id": "d-023",
+      "date": "2026-11-26",
+      "kind": "build",
+      "role": "coder-a",
+      "role_type": "build",
+      "outcome": "b",
+      "counted": true,
+      "not_counted_reason": null,
+      "a": {
+        "run_id": 10046,
+        "binding": "bound",
+        "effort": "high",
+        "model_key": "m-gamma",
+        "pure": true,
+        "route": "fixture/m-gamma#high",
+        "verdict": "fail"
+      },
+      "b": {
+        "run_id": 10047,
+        "binding": "bound",
+        "effort": "high",
+        "model_key": "m-delta",
+        "pure": true,
+        "route": "fixture/m-delta#high",
+        "verdict": "pass",
+        "class": "next",
+        "free": false
+      }
+    },
+    {
+      "id": "d-024",
+      "date": "2026-11-27",
+      "kind": "build",
+      "role": "coder-a",
+      "role_type": "build",
+      "outcome": "b",
+      "counted": true,
+      "not_counted_reason": null,
+      "a": {
+        "run_id": 10048,
+        "binding": "bound",
+        "effort": "high",
+        "model_key": "m-delta",
+        "pure": true,
+        "route": "fixture/m-delta#high",
+        "verdict": "fail"
+      },
+      "b": {
+        "run_id": 10049,
+        "binding": "bound",
+        "effort": "high",
+        "model_key": "m-gamma",
+        "pure": true,
+        "route": "fixture/m-gamma#high",
+        "verdict": "pass",
+        "class": "next",
+        "free": false
+      }
+    }
+  ]
+}

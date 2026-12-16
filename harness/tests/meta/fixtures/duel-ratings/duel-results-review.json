@@ -1,0 +1,728 @@
+{
+  "generated_at": "2026-12-16T19:05:47+07:00",
+  "revision": 1,
+  "schema": "duel-results/1",
+  "source_commit": "fixture",
+  "results": [
+    {
+      "id": "d-101",
+      "date": "2026-11-25",
+      "kind": "review",
+      "role": "review-a",
+      "role_type": "review",
+      "outcome": "a",
+      "counted": true,
+      "not_counted_reason": null,
+      "a": {
+        "run_id": 10202,
+        "binding": "bound",
+        "effort": "high",
+        "model_key": "m-alpha",
+        "pure": true,
+        "route": "fixture/m-alpha#high",
+        "verdict": "pass"
+      },
+      "b": {
+        "run_id": 10203,
+        "binding": "bound",
+        "effort": "low",
+        "model_key": "m-alpha",
+        "pure": true,
+        "route": "fixture/m-alpha#low",
+        "verdict": "fail",
+        "class": "next",
+        "free": false
+      }
+    },
+    {
+      "id": "d-102",
+      "date": "2026-11-26",
+      "kind": "review",
+      "role": "review-a",
+      "role_type": "review",
+      "outcome": "b",
+      "counted": true,
+      "not_counted_reason": null,
+      "a": {
+        "run_id": 10204,
+        "binding": "bound",
+        "effort": "low",
+        "model_key": "m-alpha",
+        "pure": true,
+        "route": "fixture/m-alpha#low",
+        "verdict": "fail"
+      },
+      "b": {
+        "run_id": 10205,
+        "binding": "bound",
+        "effort": "high",
+        "model_key": "m-alpha",
+        "pure": true,
+        "route": "fixture/m-alpha#high",
+        "verdict": "pass",
+        "class": "next",
+        "free": false
+      }
+    },
+    {
+      "id": "d-103",
+      "date": "2026-11-27",
+      "kind": "review",
+      "role": "review-a",
+      "role_type": "review",
+      "outcome": "tie",
+      "counted": true,
+      "not_counted_reason": null,
+      "a": {
+        "run_id": 10206,
+        "binding": "bound",
+        "effort": "high",
+        "model_key": "m-alpha",
+        "pure": true,
+        "route": "fixture/m-alpha#high",
+        "verdict": "pass"
+      },
+      "b": {
+        "run_id": 10207,
+        "binding": "bound",
+        "effort": "low",
+        "model_key": "m-alpha",
+        "pure": true,
+        "route": "fixture/m-alpha#low",
+        "verdict": "pass",
+        "class": "next",
+        "free": false
+      }
+    },
+    {
+      "id": "d-104",
+      "date": "2026-11-28",
+      "kind": "review",
+      "role": "review-a",
+      "role_type": "review",
+      "outcome": "a",
+      "counted": true,
+      "not_counted_reason": null,
+      "a": {
+        "run_id": 10208,
+        "binding": "bound",
+        "effort": "low",
+        "model_key": "m-alpha",
+        "pure": true,
+        "route": "fixture/m-alpha#low",
+        "verdict": "pass"
+      },
+      "b": {
+        "run_id": 10209,
+        "binding": "bound",
+        "effort": "high",
+        "model_key": "m-alpha",
+        "pure": true,
+        "route": "fixture/m-alpha#high",
+        "verdict": "fail",
+        "class": "next",
+        "free": false
+      }
+    },
+    {
+      "id": "d-105",
+      "date": "2026-11-29",
+      "kind": "review",
+      "role": "review-a",
+      "role_type": "review",
+      "outcome": "a",
+      "counted": true,
+      "not_counted_reason": null,
+      "a": {
+        "run_id": 10210,
+        "binding": "bound",
+        "effort": "high",
+        "model_key": "m-alpha",
+        "pure": true,
+        "route": "fixture/m-alpha#high",
+        "verdict": "pass"
+      },
+      "b": {
+        "run_id": 10211,
+        "binding": "bound",
+        "effort": "high",
+        "model_key": "m-beta",
+        "pure": true,
+        "route": "fixture/m-beta#high",
+        "verdict": "fail",
+        "class": "next",
+        "free": false
+      }
+    },
+    {
+      "id": "d-106",
+      "date": "2026-11-30",
+      "kind": "review",
+      "role": "review-a",
+      "role_type": "review",
+      "outcome": "b",
+      "counted": true,
+      "not_counted_reason": null,
+      "a": {
+        "run_id": 10212,
+        "binding": "bound",
+        "effort": "high",
+        "model_key": "m-beta",
+        "pure": true,
+        "route": "fixture/m-beta#high",
+        "verdict": "fail"
+      },
+      "b": {
+        "run_id": 10213,
+        "binding": "bound",
+        "effort": "high",
+        "model_key": "m-alpha",
+        "pure": true,
+        "route": "fixture/m-alpha#high",
+        "verdict": "pass",
+        "class": "next",
+        "free": false
+      }
+    },
+    {
+      "id": "d-107",
+      "date": "2026-12-01",
+      "kind": "review",
+      "role": "review-a",
+      "role_type": "review",
+      "outcome": "a",
+      "counted": true,
+      "not_counted_reason": null,
+      "a": {
+        "run_id": 10214,
+        "binding": "bound",
+        "effort": "high",
+        "model_key": "m-alpha",
+        "pure": true,
+        "route": "fixture/m-alpha#high",
+        "verdict": "pass"
+      },
+      "b": {
+        "run_id": 10215,
+        "binding": "bound",
+        "effort": "high",
+        "model_key": "m-beta",
+        "pure": true,
+        "route": "fixture/m-beta#high",
+        "verdict": "fail",
+        "class": "next",
+        "free": false
+      }
+    },
+    {
+      "id": "d-108",
+      "date": "2026-12-02",
+      "kind": "review",
+      "role": "review-a",
+      "role_type": "review",
+      "outcome": "tie",
+      "counted": true,
+      "not_counted_reason": null,
+      "a": {
+        "run_id": 10216,
+        "binding": "bound",
+        "effort": "high",
+        "model_key": "m-beta",
+        "pure": true,
+        "route": "fixture/m-beta#high",
+        "verdict": "pass"
+      },
+      "b": {
+        "run_id": 10217,
+        "binding": "bound",
+        "effort": "high",
+        "model_key": "m-alpha",
+        "pure": true,
+        "route": "fixture/m-alpha#high",
+        "verdict": "pass",
+        "class": "next",
+        "free": false
+      }
+    },
+    {
+      "id": "d-109",
+      "date": "2026-12-03",
+      "kind": "review",
+      "role": "review-a",
+      "role_type": "review",
+      "outcome": "a",
+      "counted": true,
+      "not_counted_reason": null,
+      "a": {
+        "run_id": 10218,
+        "binding": "bound",
+        "effort": "high",
+        "model_key": "m-alpha",
+        "pure": true,
+        "route": "fixture/m-alpha#high",
+        "verdict": "pass"
+      },
+      "b": {
+        "run_id": 10219,
+        "binding": "bound",
+        "effort": "high",
+        "model_key": "m-gamma",
+        "pure": true,
+        "route": "fixture/m-gamma#high",
+        "verdict": "fail",
+        "class": "next",
+        "free": false
+      }
+    },
+    {
+      "id": "d-110",
+      "date": "2026-12-04",
+      "kind": "review",
+      "role": "review-a",
+      "role_type": "review",
+      "outcome": "b",
+      "counted": true,
+      "not_counted_reason": null,
+      "a": {
+        "run_id": 10220,
+        "binding": "bound",
+        "effort": "high",
+        "model_key": "m-gamma",
+        "pure": true,
+        "route": "fixture/m-gamma#high",
+        "verdict": "fail"
+      },
+      "b": {
+        "run_id": 10221,
+        "binding": "bound",
+        "effort": "high",
+        "model_key": "m-alpha",
+        "pure": true,
+        "route": "fixture/m-alpha#high",
+        "verdict": "pass",
+        "class": "next",
+        "free": false
+      }
+    },
+    {
+      "id": "d-111",
+      "date": "2026-12-05",
+      "kind": "review",
+      "role": "review-a",
+      "role_type": "review",
+      "outcome": "a",
+      "counted": true,
+      "not_counted_reason": null,
+      "a": {
+        "run_id": 10222,
+        "binding": "bound",
+        "effort": "high",
+        "model_key": "m-alpha",
+        "pure": true,
+        "route": "fixture/m-alpha#high",
+        "verdict": "pass"
+      },
+      "b": {
+        "run_id": 10223,
+        "binding": "bound",
+        "effort": "high",
+        "model_key": "m-gamma",
+        "pure": true,
+        "route": "fixture/m-gamma#high",
+        "verdict": "fail",
+        "class": "next",
+        "free": false
+      }
+    },
+    {
+      "id": "d-112",
+      "date": "2026-12-06",
+      "kind": "review",
+      "role": "review-a",
+      "role_type": "review",
+      "outcome": "a",
+      "counted": true,
+      "not_counted_reason": null,
+      "a": {
+        "run_id": 10224,
+        "binding": "bound",
+        "effort": "high",
+        "model_key": "m-gamma",
+        "pure": true,
+        "route": "fixture/m-gamma#high",
+        "verdict": "pass"
+      },
+      "b": {
+        "run_id": 10225,
+        "binding": "bound",
+        "effort": "high",
+        "model_key": "m-alpha",
+        "pure": true,
+        "route": "fixture/m-alpha#high",
+        "verdict": "fail",
+        "class": "next",
+        "free": false
+      }
+    },
+    {
+      "id": "d-113",
+      "date": "2026-12-07",
+      "kind": "review",
+      "role": "review-a",
+      "role_type": "review",
+      "outcome": "a",
+      "counted": true,
+      "not_counted_reason": null,
+      "a": {
+        "run_id": 10226,
+        "binding": "bound",
+        "effort": "low",
+        "model_key": "m-alpha",
+        "pure": true,
+        "route": "fixture/m-alpha#low",
+        "verdict": "pass"
+      },
+      "b": {
+        "run_id": 10227,
+        "binding": "bound",
+        "effort": "high",
+        "model_key": "m-beta",
+        "pure": true,
+        "route": "fixture/m-beta#high",
+        "verdict": "fail",
+        "class": "next",
+        "free": false
+      }
+    },
+    {
+      "id": "d-114",
+      "date": "2026-12-08",
+      "kind": "review",
+      "role": "review-a",
+      "role_type": "review",
+      "outcome": "b",
+      "counted": true,
+      "not_counted_reason": null,
+      "a": {
+        "run_id": 10228,
+        "binding": "bound",
+        "effort": "high",
+        "model_key": "m-beta",
+        "pure": true,
+        "route": "fixture/m-beta#high",
+        "verdict": "fail"
+      },
+      "b": {
+        "run_id": 10229,
+        "binding": "bound",
+        "effort": "low",
+        "model_key": "m-alpha",
+        "pure": true,
+        "route": "fixture/m-alpha#low",
+        "verdict": "pass",
+        "class": "next",
+        "free": false
+      }
+    },
+    {
+      "id": "d-115",
+      "date": "2026-12-09",
+      "kind": "review",
+      "role": "review-a",
+      "role_type": "review",
+      "outcome": "b",
+      "counted": true,
+      "not_counted_reason": null,
+      "a": {
+        "run_id": 10230,
+        "binding": "bound",
+        "effort": "low",
+        "model_key": "m-alpha",
+        "pure": true,
+        "route": "fixture/m-alpha#low",
+        "verdict": "fail"
+      },
+      "b": {
+        "run_id": 10231,
+        "binding": "bound",
+        "effort": "high",
+        "model_key": "m-beta",
+        "pure": true,
+        "route": "fixture/m-beta#high",
+        "verdict": "pass",
+        "class": "next",
+        "free": false
+      }
+    },
+    {
+      "id": "d-116",
+      "date": "2026-12-10",
+      "kind": "review",
+      "role": "review-a",
+      "role_type": "review",
+      "outcome": "tie",
+      "counted": true,
+      "not_counted_reason": null,
+      "a": {
+        "run_id": 10232,
+        "binding": "bound",
+        "effort": "high",
+        "model_key": "m-beta",
+        "pure": true,
+        "route": "fixture/m-beta#high",
+        "verdict": "pass"
+      },
+      "b": {
+        "run_id": 10233,
+        "binding": "bound",
+        "effort": "low",
+        "model_key": "m-alpha",
+        "pure": true,
+        "route": "fixture/m-alpha#low",
+        "verdict": "pass",
+        "class": "next",
+        "free": false
+      }
+    },
+    {
+      "id": "d-117",
+      "date": "2026-12-11",
+      "kind": "review",
+      "role": "review-a",
+      "role_type": "review",
+      "outcome": "a",
+      "counted": true,
+      "not_counted_reason": null,
+      "a": {
+        "run_id": 10234,
+        "binding": "bound",
+        "effort": "low",
+        "model_key": "m-alpha",
+        "pure": true,
+        "route": "fixture/m-alpha#low",
+        "verdict": "pass"
+      },
+      "b": {
+        "run_id": 10235,
+        "binding": "bound",
+        "effort": "high",
+        "model_key": "m-gamma",
+        "pure": true,
+        "route": "fixture/m-gamma#high",
+        "verdict": "fail",
+        "class": "next",
+        "free": false
+      }
+    },
+    {
+      "id": "d-118",
+      "date": "2026-12-12",
+      "kind": "review",
+      "role": "review-a",
+      "role_type": "review",
+      "outcome": "b",
+      "counted": true,
+      "not_counted_reason": null,
+      "a": {
+        "run_id": 10236,
+        "binding": "bound",
+        "effort": "high",
+        "model_key": "m-gamma",
+        "pure": true,
+        "route": "fixture/m-gamma#high",
+        "verdict": "fail"
+      },
+      "b": {
+        "run_id": 10237,
+        "binding": "bound",
+        "effort": "low",
+        "model_key": "m-alpha",
+        "pure": true,
+        "route": "fixture/m-alpha#low",
+        "verdict": "pass",
+        "class": "next",
+        "free": false
+      }
+    },
+    {
+      "id": "d-119",
+      "date": "2026-12-13",
+      "kind": "review",
+      "role": "review-a",
+      "role_type": "review",
+      "outcome": "tie",
+      "counted": true,
+      "not_counted_reason": null,
+      "a": {
+        "run_id": 10238,
+        "binding": "bound",
+        "effort": "low",
+        "model_key": "m-alpha",
+        "pure": true,
+        "route": "fixture/m-alpha#low",
+        "verdict": "pass"
+      },
+      "b": {
+        "run_id": 10239,
+        "binding": "bound",
+        "effort": "high",
+        "model_key": "m-gamma",
+        "pure": true,
+        "route": "fixture/m-gamma#high",
+        "verdict": "pass",
+        "class": "next",
+        "free": false
+      }
+    },
+    {
+      "id": "d-120",
+      "date": "2026-12-14",
+      "kind": "review",
+      "role": "review-a",
+      "role_type": "review",
+      "outcome": "b",
+      "counted": true,
+      "not_counted_reason": null,
+      "a": {
+        "run_id": 10240,
+        "binding": "bound",
+        "effort": "high",
+        "model_key": "m-gamma",
+        "pure": true,
+        "route": "fixture/m-gamma#high",
+        "verdict": "fail"
+      },
+      "b": {
+        "run_id": 10241,
+        "binding": "bound",
+        "effort": "low",
+        "model_key": "m-alpha",
+        "pure": true,
+        "route": "fixture/m-alpha#low",
+        "verdict": "pass",
+        "class": "next",
+        "free": false
+      }
+    },
+    {
+      "id": "d-121",
+      "date": "2026-12-15",
+      "kind": "review",
+      "role": "review-a",
+      "role_type": "review",
+      "outcome": "a",
+      "counted": true,
+      "not_counted_reason": null,
+      "a": {
+        "run_id": 10242,
+        "binding": "bound",
+        "effort": "high",
+        "model_key": "m-beta",
+        "pure": true,
+        "route": "fixture/m-beta#high",
+        "verdict": "pass"
+      },
+      "b": {
+        "run_id": 10243,
+        "binding": "bound",
+        "effort": "high",
+        "model_key": "m-gamma",
+        "pure": true,
+        "route": "fixture/m-gamma#high",
+        "verdict": "fail",
+        "class": "next",
+        "free": false
+      }
+    },
+    {
+      "id": "d-122",
+      "date": "2026-11-25",
+      "kind": "review",
+      "role": "review-a",
+      "role_type": "review",
+      "outcome": "tie",
+      "counted": true,
+      "not_counted_reason": null,
+      "a": {
+        "run_id": 10244,
+        "binding": "bound",
+        "effort": "high",
+        "model_key": "m-gamma",
+        "pure": true,
+        "route": "fixture/m-gamma#high",
+        "verdict": "pass"
+      },
+      "b": {
+        "run_id": 10245,
+        "binding": "bound",
+        "effort": "high",
+        "model_key": "m-beta",
+        "pure": true,
+        "route": "fixture/m-beta#high",
+        "verdict": "pass",
+        "class": "next",
+        "free": false
+      }
+    },
+    {
+      "id": "d-123",
+      "date": "2026-11-26",
+      "kind": "review",
+      "role": "review-a",
+      "role_type": "review",
+      "outcome": "b",
+      "counted": true,
+      "not_counted_reason": null,
+      "a": {
+        "run_id": 10246,
+        "binding": "bound",
+        "effort": "high",
+        "model_key": "m-beta",
+        "pure": true,
+        "route": "fixture/m-beta#high",
+        "verdict": "fail"
+      },
+      "b": {
+        "run_id": 10247,
+        "binding": "bound",
+        "effort": "high",
+        "model_key": "m-gamma",
+        "pure": true,
+        "route": "fixture/m-gamma#high",
+        "verdict": "pass",
+        "class": "next",
+        "free": false
+      }
+    },
+    {
+      "id": "d-124",
+      "date": "2026-11-27",
+      "kind": "review",
+      "role": "review-a",
+      "role_type": "review",
+      "outcome": "b",
+      "counted": true,
+      "not_counted_reason": null,
+      "a": {
+        "run_id": 10248,
+        "binding": "bound",
+        "effort": "high",
+        "model_key": "m-gamma",
+        "pure": true,
+        "route": "fixture/m-gamma#high",
+        "verdict": "fail"
+      },
+      "b": {
+        "run_id": 10249,
+        "binding": "bound",
+        "effort": "high",
+        "model_key": "m-beta",
+        "pure": true,
+        "route": "fixture/m-beta#high",
+        "verdict": "pass",
+        "class": "next",
+        "free": false
+      }
+    }
+  ]
+}
