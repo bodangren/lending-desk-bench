@@ -24,7 +24,7 @@ holds counted results (revision 17).
   with an interval. It states the batch-score start value for a new
   model. It keeps a free offer (`b.free` true) apart from a later paid
   offer of the same route when the fit needs it. Owner role: jr-green.
-- [x] C2a `ae30f5e` Red: tests on fixtures for the Bradley-Terry fit (window 90
+- [~] C2a `ae30f5e` Red: tests on fixtures for the Bradley-Terry fit (window 90
   days, tie rule, batch-score start value worth 4 pseudo-duels,
   200-sample bootstrap interval with a date seed, smallest count 12
   duels and 3 opponents, free class kept apart, source marker replay
