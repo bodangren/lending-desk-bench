@@ -13,7 +13,7 @@ no subscription.
 
 Input note: From Fri 2026-12-18 the PR replay bench adds paired results
 with source marker replay; treat them as counted duels. Today the file
-holds counted results (revision 17).
+holds counted results.
 
 ## Phase 1
 
@@ -79,3 +79,29 @@ holds counted results (revision 17).
   facts-changed list. The entry point command is
   `python3 harness/duel_ratings.py publish`. Owner role: jr-green.
   PM 2026-12-16 21:30: run now.
+  First live run on 2026-12-16: the command `python3 harness/duel_ratings.py publish`
+  from the repo root exited 0 in 0.05 s. It read the default duel file, the live
+  evidence file and the default cost database. The command wrote
+  `docs/assets/data/evidence.json`. The diff added 4 lines.
+  The file keeps `ratings` empty and gains `ratings_window` from 2026-09-17 to 2026-12-16.
+  The live duel file holds 18 results and 13 counted duels. The window holds 12 paid duels.
+  The fit holds 4 paid entries and publishes 0 entries.
+  No entry reaches 12 duels and 3 opponents. The largest duel count is 9.
+  The data commit is `f732c4e`. It changes only `docs/assets/data/evidence.json`.
+  A second run of the same command exited 0 and left the file bytes equal.
+  The file sha256 was c9359043d1c473477c2cbc9652646348ee486ffa7b89edb59f99123d575d96f2 before and after.
+  Check: `cd harness && BENCH_META=1 npx vitest run tests/meta/evidence-file.test.ts --maxWorkers=1`
+  through `heavy-run.sh` exited 0. Log: `measure/runs/duel_ratings_20261207/c3-verify-e31ffda.log`.
+  Timer evidence file:
+  `/tmp/claude-1001/-home-daniebo-Desktop-lending-desk-bench/39a617d6-6d19-4a18-97bc-730a32c13ecf/scratchpad/ratings-timer-evidence.txt`.
+  The unit files were copied into `~/.config/systemd/user/`, the same method as
+  `lending-desk-daily`. The copy matched the repo files.
+  `systemctl --user enable --now lending-desk-ratings.timer` exited 0.
+  The daily timer stayed active and enabled.
+  The list-timers row for the ratings timer is
+  `Thu 2026-12-17 00:00:00 +07 2h 16min - - lending-desk-ratings.timer lending-desk-ratings.service`.
+  The daily timer row reads `Thu 2026-12-17 01:00:00 +07` with the unit `lending-desk-daily.timer`.
+  The next elapse is Thu 2026-12-17 00:00:00 +07 (ICT). The status line reads
+  `Trigger: Thu 2026-12-17 00:00:00 +07; 2h 16min left`.
+  The open step: run publish again when the replay pairs (source marker replay) appear in
+  `duel-results.json`. Then report the count of rated routes to the PM.

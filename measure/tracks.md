@@ -9,7 +9,7 @@
 
 | ID | Title | Type | Status | Created |
 |---|---|---|---|---|
-| duel_ratings_20261207 | Duel ratings for the evidence file (part C) | Chore | in progress, rank 2, C2 now (PM 2026-12-16) | 2026-12-07 |
+| duel_ratings_20261207 | Duel ratings for the evidence file (part C) | Chore | in progress, rank 2, C3 first live publish 2026-12-16 | 2026-12-07 |
 | methodology_ruler_20261203 | Methodology ruler sentence | Chore | completed | 2026-12-03 |
 | runs_current_4models_20261127 | Current runs for deepseek-v4.1-flash, gpt-6-luna, minimax-m3.1-flash, and claude-haiku-5-5 | Chore | shelved, waits for the Go month reset 2026-12-18 | 2026-11-27 |
 | runs_tests_track_20261127 | Tests runs for glm-5.3-flash, mimo-v2.6-flash, and qwen3.8-flash | Chore | shelved, waits for the Go month reset 2026-12-18 | 2026-11-27 |
