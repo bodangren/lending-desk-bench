@@ -388,16 +388,92 @@ afterAll(() => {
 
 
 const TOP_KEYS = ["schema", "revision", "published_at", "bench_commit", "suites", "rows", "requests", "ratings"];
+const ALLOWED_KEYS = [...TOP_KEYS, "ratings_window", "real_work_filter"];
+const RATING_KEYS = ["cost", "duels", "effort", "high", "low", "model", "rating", "role_type", "window"];
+const COST_KEYS = ["accepted", "tokens_in", "tokens_out"];
 const SUITE_IDS = ["build", "bugfix", "tests", "change", "review", "docs-and-ops"];
+
+function validDateText(value: unknown): boolean {
+  if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+  const parsed = new Date(`${value}T00:00:00Z`);
+  return !Number.isNaN(parsed.getTime()) && parsed.toISOString().slice(0, 10) === value;
+}
+
+function validateWindowShape(value: unknown, label: string, bad: string[]): void {
+  if (value === null || typeof value !== "object" || Array.isArray(value)) {
+    bad.push(`${label} shape`);
+    return;
+  }
+  const window = value as Json;
+  if (JSON.stringify(Object.keys(window).sort()) !== JSON.stringify(["from", "to"])) {
+    bad.push(`${label} keys`);
+  }
+  if (!validDateText(window.from)) bad.push(`${label} from`);
+  if (!validDateText(window.to)) bad.push(`${label} to`);
+  if (validDateText(window.from) && validDateText(window.to) && String(window.from) > String(window.to)) {
+    bad.push(`${label} order`);
+  }
+}
+
+function validateRatingsShape(value: unknown, bad: string[]): void {
+  if (!Array.isArray(value)) {
+    bad.push("ratings");
+    return;
+  }
+  for (const raw of value) {
+    if (raw === null || typeof raw !== "object" || Array.isArray(raw)) {
+      bad.push("rating entry shape");
+      continue;
+    }
+    const entry = raw as Json;
+    if (JSON.stringify(Object.keys(entry).sort()) !== JSON.stringify(RATING_KEYS)) bad.push("rating keys");
+    const model = entry.model;
+    if (model === null || typeof model !== "object" || Array.isArray(model)) {
+      bad.push("rating model");
+    } else {
+      if (JSON.stringify(Object.keys(model).sort()) !== JSON.stringify(["key"])) bad.push("rating model keys");
+      if (typeof (model as Json).key !== "string" || (model as Json).key === "") bad.push("rating model key");
+    }
+    if (typeof entry.effort !== "string" || entry.effort === "") bad.push("rating effort");
+    if (typeof entry.role_type !== "string" || entry.role_type === "") bad.push("rating role_type");
+    const numbers: Record<string, boolean> = {};
+    for (const field of ["rating", "low", "high"]) {
+      const finite = typeof entry[field] === "number" && Number.isFinite(entry[field]);
+      numbers[field] = finite;
+      if (!finite) bad.push(`rating ${field}`);
+    }
+    if (numbers.rating && numbers.low && numbers.high
+        && (entry.low > entry.rating || entry.rating > entry.high)) {
+      bad.push("rating interval");
+    }
+    if (!Number.isInteger(entry.duels) || entry.duels < 12) bad.push("rating duels");
+    const cost = entry.cost;
+    if (cost === null || typeof cost !== "object" || Array.isArray(cost)) {
+      bad.push("rating cost");
+    } else {
+      const costDoc = cost as Json;
+      if (JSON.stringify(Object.keys(costDoc).sort()) !== JSON.stringify(COST_KEYS)) bad.push("rating cost keys");
+      if (!Number.isInteger(costDoc.accepted) || costDoc.accepted < 0) bad.push("rating cost accepted");
+      for (const field of ["tokens_in", "tokens_out"]) {
+        const tokenValue = costDoc[field];
+        if (!(tokenValue === null || (Number.isInteger(tokenValue) && tokenValue >= 0))) {
+          bad.push(`rating cost ${field}`);
+        }
+      }
+    }
+    validateWindowShape(entry.window, "rating window", bad);
+  }
+}
 
 /** EV-90 shape validator (strategy 4.5). Returns a list of defect labels. */
 function validateEvidence(doc: Json): string[] {
   const bad: string[] = [];
   if (doc === null || typeof doc !== "object" || Array.isArray(doc)) return ["not an object"];
   const keys = Object.keys(doc).sort();
-  const allowed = [...TOP_KEYS, "real_work_filter"].sort();
+  const allowed = [...ALLOWED_KEYS].sort();
   for (const key of TOP_KEYS) if (!keys.includes(key)) bad.push(`missing key ${key}`);
   for (const key of keys) if (!allowed.includes(key)) bad.push(`extra key ${key}`);
+  if ("ratings_window" in doc) validateWindowShape(doc.ratings_window, "ratings_window", bad);
   if ("real_work_filter" in doc && doc.real_work_filter !== "cost-order/run_check/1") {
     bad.push("real_work_filter value");
   }
@@ -443,7 +519,7 @@ function validateEvidence(doc: Json): string[] {
       }
     }
   }
-  if (JSON.stringify(doc.ratings) !== "[]") bad.push("ratings");
+  validateRatingsShape(doc.ratings, bad);
   if (!Array.isArray(doc.requests)) {
     bad.push("requests");
   } else {
@@ -490,6 +566,27 @@ function goodEvidenceDoc(): Json {
     requests: [],
     ratings: [],
   };
+}
+
+function publishedRatingEntry(): Json {
+  return {
+    model: { key: "alpha-1" },
+    effort: "high",
+    role_type: "build",
+    rating: 0.5,
+    low: 0.1,
+    high: 0.9,
+    duels: 12,
+    cost: { accepted: 7, tokens_in: 1200, tokens_out: 340 },
+    window: { from: "2026-09-20", to: "2026-12-19" },
+  };
+}
+
+function publishedEvidenceDoc(): Json {
+  const doc = goodEvidenceDoc();
+  doc.ratings = [publishedRatingEntry()];
+  doc.ratings_window = { from: "2026-09-20", to: "2026-12-19" };
+  return doc;
 }
 
 describe("EV-1 to EV-11 file shape and publication", () => {
@@ -2904,9 +3001,48 @@ describe("EV-70 to EV-90 read failures and committed file", () => {
       const defects = validateEvidence(doc);
       expect(defects, `EV-90 defects: ${defects.join(", ")}`).toEqual([]);
       const keys = Object.keys(doc).sort();
-      const allowed = [...TOP_KEYS, "real_work_filter"].sort();
+      const allowed = [...ALLOWED_KEYS].sort();
       for (const key of keys) expect(allowed).toContain(key);
       expect((doc.rows as Row[]).length).toBeGreaterThan(0);
+    });
+  });
+
+  // EV-90b falsified by: a publish output that fails the shape table.
+  it("EV-90b a published fixture matches the shape table", async () => {
+    await check("EV-90b published fixture shape", () => {
+      const dir = mkdtempSync(join(tmpdir(), "bench-evidence-published-"));
+      try {
+        const doc = goodEvidenceDoc();
+        const evidencePath = join(dir, "evidence.json");
+        writeJson(evidencePath, doc);
+        const duelModule = resolve(HARNESS, "duel_ratings.py");
+        const duelFixture = resolve(HARNESS, "tests/meta/fixtures/duel-ratings/duel-results-build.json");
+        const res = spawnSync(
+          "python3",
+          [duelModule, "publish", "--duel-results", duelFixture,
+           "--evidence", evidencePath, "--export-date", "2026-12-19"],
+          {
+            cwd: dir,
+            env: { PATH: process.env.PATH ?? "/usr/bin:/bin", LANG: "C.UTF-8", HOME: join(dir, "home") },
+            encoding: "utf8",
+            timeout: 120_000,
+          },
+        );
+        expect(res.status, `publish exit; stderr=${res.stderr}`).toBe(0);
+        const published = readJson(evidencePath);
+        expect(validateEvidence(published), `EV-90b defects: ${validateEvidence(published).join(", ")}`).toEqual([]);
+        expect(Array.isArray(published.ratings)).toBe(true);
+        expect(published.ratings.length).toBeGreaterThan(0);
+        expect(published.ratings_window).toEqual({ from: "2026-09-20", to: "2026-12-19" });
+        const keys = Object.keys(published);
+        expect(keys.indexOf("ratings_window")).toBe(keys.indexOf("ratings") + 1);
+        for (const entry of published.ratings as Json[]) {
+          expect(entry.cost.tokens_in, "a missing cost database keeps tokens null").toBeNull();
+          expect(entry.cost.tokens_out).toBeNull();
+        }
+      } finally {
+        rmSync(dir, { recursive: true, force: true });
+      }
     });
   });
 });
@@ -2974,23 +3110,51 @@ describe("guards that pass at Red", () => {
   });
 
   // EV-G6 falsified by: a shape validator that passes a bad copy (A4).
-  it("EV-G6 the EV-90 validator rejects the ten bad copies", async () => {
+  it("EV-G6 the EV-90 validator rejects each bad copy", async () => {
     await check("EV-G6 validator bad copies", () => {
-      const good = goodEvidenceDoc();
+      const good = publishedEvidenceDoc();
       expect(validateEvidence(good), "EV-G6 good doc must pass").toEqual([]);
       const badCopies: Array<[string, (d: Json) => void]> = [
         ["removed key", (d) => { delete d.ratings; }],
         ["extra key", (d) => { d.generated_at = "2026-12-09T00:00:00Z"; }],
         ["rows empty", (d) => { d.rows = []; }],
-        ["ratings non-empty", (d) => { d.ratings = [{ model: { key: "x" } }]; }],
         ["revision zero", (d) => { d.revision = 0; }],
         ["tokens string", (d) => { d.rows[0].tokens = "many"; }],
         ["filter null", (d) => { d.real_work_filter = null; }],
         ["filter empty", (d) => { d.real_work_filter = ""; }],
         ["filter other string", (d) => { d.real_work_filter = "other/filter/9"; }],
         ["effort empty", (d) => { d.rows[0].effort = ""; }],
+        ["ratings not array", (d) => { d.ratings = {}; }],
+        ["rating entry not object", (d) => { d.ratings = [null]; }],
+        ["rating keys", (d) => { delete d.ratings[0].cost; }],
+        ["rating model keys", (d) => { d.ratings[0].model.extra = "x"; }],
+        ["rating model key", (d) => { d.ratings[0].model.key = ""; }],
+        ["rating effort", (d) => { d.ratings[0].effort = ""; }],
+        ["rating role_type", (d) => { d.ratings[0].role_type = 7; }],
+        ["rating value type", (d) => { d.ratings[0].rating = "0.5"; }],
+        ["rating low type", (d) => { d.ratings[0].low = "0.1"; }],
+        ["rating high type", (d) => { d.ratings[0].high = null; }],
+        ["rating low above rating", (d) => { d.ratings[0].low = 0.6; }],
+        ["rating above high", (d) => { d.ratings[0].high = 0.4; }],
+        ["rating duels type", (d) => { d.ratings[0].duels = 12.5; }],
+        ["rating duels floor", (d) => { d.ratings[0].duels = 11; }],
+        ["rating cost keys", (d) => { d.ratings[0].cost.extra = 1; }],
+        ["rating cost accepted", (d) => { d.ratings[0].cost.accepted = -1; }],
+        ["rating cost tokens_in", (d) => { d.ratings[0].cost.tokens_in = -1; }],
+        ["rating cost tokens_out", (d) => { d.ratings[0].cost.tokens_out = 1.5; }],
+        ["rating window shape", (d) => { d.ratings[0].window = []; }],
+        ["rating window keys", (d) => { d.ratings[0].window.extra = "x"; }],
+        ["rating window from", (d) => { d.ratings[0].window.from = "2026/09/20"; }],
+        ["rating window to", (d) => { d.ratings[0].window.to = "2026-9-20"; }],
+        ["rating window invalid day", (d) => { d.ratings[0].window.to = "2026-09-31"; }],
+        ["rating window order", (d) => { d.ratings[0].window.from = "2026-12-20"; }],
+        ["ratings_window shape", (d) => { d.ratings_window = []; }],
+        ["ratings_window keys", (d) => { d.ratings_window.extra = "x"; }],
+        ["ratings_window from", (d) => { d.ratings_window.from = "2026/09/20"; }],
+        ["ratings_window to", (d) => { d.ratings_window.to = "2026-9-20"; }],
+        ["ratings_window order", (d) => { d.ratings_window.from = "2026-12-20"; }],
       ];
-      expect(badCopies.length).toBe(10);
+      expect(new Set(badCopies.map(([label]) => label)).size).toBe(badCopies.length);
       for (const [label, mutate] of badCopies) {
         const copy = JSON.parse(JSON.stringify(good)) as Json;
         mutate(copy);

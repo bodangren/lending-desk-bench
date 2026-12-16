@@ -186,6 +186,8 @@ def load_evidence(path):
     doc = load_json(path, "evidence")
     if not isinstance(doc, dict):
         raise RatingsError("evidence: wrong shape: need a JSON object")
+    if doc.get("schema") != EVIDENCE_SCHEMA:
+        raise RatingsError("evidence: wrong schema: need %s" % EVIDENCE_SCHEMA)
     return doc
 
 
@@ -276,6 +278,8 @@ def select_duels(results, start_text, end_text):
         key_a = side_key(side_a)
         key_b = side_key(side_b)
         if not all(isinstance(part, str) for part in key_a + key_b):
+            continue
+        if key_a == key_b:
             continue
         selected.append({
             "role_type": role_type,
@@ -515,6 +519,34 @@ def default_repo_root():
     return os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
+def default_cost_db():
+    override = os.environ.get("DUEL_RATINGS_COST_DB")
+    if override is not None:
+        return override
+    home = os.environ.get("HOME") or os.path.expanduser("~")
+    return os.path.join(
+        home, ".local", "state", "ra-quota", "cost", "cost-order.sqlite")
+
+
+def with_ratings(doc, ratings, window):
+    """Place ratings and ratings_window as the exporter writes them."""
+    ordered = {}
+    placed = False
+    for key, value in doc.items():
+        if key == "ratings_window":
+            continue
+        if key == "ratings":
+            ordered[key] = ratings
+            ordered["ratings_window"] = window
+            placed = True
+        else:
+            ordered[key] = value
+    if not placed:
+        ordered["ratings"] = ratings
+        ordered["ratings_window"] = window
+    return ordered
+
+
 def cmd_publish(argv):
     parser = argparse.ArgumentParser(prog="duel_ratings.py publish")
     parser.add_argument("--duel-results", default=None)
@@ -523,23 +555,32 @@ def cmd_publish(argv):
     parser.add_argument("--export-date", default=None)
     args = parser.parse_args(argv)
     home = os.environ.get("HOME") or os.path.expanduser("~")
-    duel_path = args.duel_results or os.path.join(
+    duel_path = args.duel_results if args.duel_results is not None else os.path.join(
         home, "Desktop", "advantage-pr", "measure", "reports", "duel-results.json")
-    evidence_path = args.evidence or os.path.join(
+    evidence_path = args.evidence if args.evidence is not None else os.path.join(
         default_repo_root(), "docs", "assets", "data", "evidence.json")
-    export_text = args.export_date or datetime.date.today().isoformat()
+    export_text = args.export_date if args.export_date is not None \
+        else datetime.date.today().isoformat()
     try:
         day = parse_export_date(export_text)
         export_text = day.isoformat()
         duel_doc = load_duel_results(duel_path)
         evidence_doc = load_evidence(evidence_path)
-        tokens = load_tokens(args.tokens) if args.tokens is not None else None
+        if args.tokens is not None:
+            tokens = load_tokens(args.tokens)
+        else:
+            tokens = None
+            try:
+                tokens = read_run_tokens(default_cost_db())
+            except (RatingsError, OSError, sqlite3.Error) as exc:
+                print(one_line(str(exc)), file=sys.stderr)
+                tokens = None
         scores = batch_scores(evidence_doc)
         ratings = fit_ratings(
             duel_doc["results"], export_text, scores, tokens=tokens)
         start_text, end_text = window_of(export_text)
-        evidence_doc["ratings"] = ratings
-        evidence_doc["ratings_window"] = {"from": start_text, "to": end_text}
+        window = {"from": start_text, "to": end_text}
+        evidence_doc = with_ratings(evidence_doc, ratings, window)
         write_text_atomic(evidence_path, evidence_text(evidence_doc))
     except RatingsError as exc:
         print(one_line(str(exc)), file=sys.stderr)
@@ -598,9 +639,7 @@ def cmd_tokens(argv):
     parser.add_argument("--out", required=True)
     parser.add_argument("--db", default=None)
     args = parser.parse_args(argv)
-    home = os.environ.get("HOME") or os.path.expanduser("~")
-    db_path = args.db or os.path.join(
-        home, ".local", "state", "ra-quota", "cost", "cost-order.sqlite")
+    db_path = args.db if args.db is not None else default_cost_db()
     try:
         table = read_run_tokens(db_path)
         text = json.dumps(table, indent=2, ensure_ascii=True, allow_nan=False) + "\n"
