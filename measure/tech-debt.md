@@ -1407,3 +1407,14 @@ R7 to R10 decided by the PM 2026-12-12 07:55; the owner question is closed.
 - Review A F1 [Nit] (round 1 at `d33eb9c`, 2026-12-13): the branch without `--job-output` now reads `git status --porcelain -z` in bytes. The base at `1233b73` read the plain form. The change is required by FR-1: the plain form prints a path with a space as `"measure/odd name.txt"`, so the code cannot see the Measure prefix. One difference stays outside the ignore rule: a malformed porcelain entry now reports `dirty tree: git status failed` instead of the dirty-tree reason. No real git output reaches that line. The reachable reason text and exit code 2 are unchanged.
 - Review A F2 [Nit] (round 1 at `d33eb9c`, 2026-12-13): the `??` skip stays in both branches, so an untracked path outside `measure/` is still not refused. A dirty tracked `harness/` file gives exit 2 with the dirty-tree reason. The base at `1233b73` had the same skip in both branches, FR-3 forbids another change, and AC-3 names a tracked file. A reader of FR-2 may expect every dirty path outside `measure/` to fail. The untracked case is unchanged on purpose.
 - The daily job refuses a dirty tree outside measure/ only; a Measure board file edited during a run no longer stops the evidence export.
+
+## 2026-12-16 - duel_ratings_20261207 review notes
+
+- Owner: `orchestrator`.
+- Source: `measure/runs/duel_ratings_20261207/review-a-cf5ab5b.json` and `measure/runs/duel_ratings_20261207/review-a-duel-cf5ab5b.json`.
+- F3 reviewer b: one bootstrap random stream serves all role types; defer one stream per role type.
+- F4 reviewer b: the bootstrap interval widens by an invented 0.001 when low equals high; defer the widening rule.
+- F7 reviewer b: the tests do not pin 200 resamples, the date seed, the prior of 4, or the read-only mode; defer those assertions.
+- F8 reviewer b: the prior is centred on each entry's own start value, not rating 0; the difference is at most 0.008 for start values up to 2.5.
+- F10 reviewer b: argparse usage is 4 lines; defer the one-line catch.
+- P1: evidence_replay.py and evidence_replay2.py use a one-argument lambda for check_clean_tree since f291a55; pre-existing, not of this track.

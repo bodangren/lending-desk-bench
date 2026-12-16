@@ -35,28 +35,39 @@ holds counted results (revision 17).
   Evidence: test file `harness/tests/meta/duel-ratings.test.ts`, fixtures in
   `harness/tests/meta/fixtures/duel-ratings/`.
   Red command: `cd harness && BENCH_META=1 npx vitest run tests/meta/duel-ratings.test.ts --maxWorkers=1`
-  through `heavy-run.sh`. Result at HEAD: 26 failed, 1 passed (27 checks). The one pass,
+  through `heavy-run.sh`. Result: see
+  `measure/runs/duel_ratings_20261207/mid-red-04b18b7.log`. The one pass,
   DR-20, is a guard on the unchanged exporter output.
   Failure reasons: `ModuleNotFoundError: duel_ratings` (fit and `load_tokens` cases),
   `can't open file harness/duel_ratings.py` (publish cases), exporter writes `[]` instead
   of the previous `ratings` (DR-21), and the two timer unit files are absent (DR-40).
   Proof that the tests can pass: a scratch reference fit, a scratch exporter patch, and
-  scratch unit files made all 27 checks pass. Those scratch files were removed and are not
+  scratch unit files made the checks pass. Those scratch files were removed and are not
   committed.
-- [x] C2b `4580685` Green: the fit module `harness/duel_ratings.py` and the
+- [x] C2b `4580685` `8519b42` Green: the fit module `harness/duel_ratings.py` and the
   exporter carry-over of `ratings` and `ratings_window` in
   `harness/export-evidence.py`. Each entry holds `model.key`, `effort`,
   `role_type`, `rating`, `low`, `high`, `duels`, `cost`, and `window` from
   and to. The publish command writes only the two keys. Targeted test exit
-  0; log: `measure/runs/duel_ratings_20261207/jr-green-a7fbf62.log`.
-  Owner role: jr-green.
-- [x] C2c `4580685` Green: the publish entry point, token inputs per entry,
+  0; logs: `measure/runs/duel_ratings_20261207/jr-green-a7fbf62.log` and
+  `measure/runs/duel_ratings_20261207/jr-green-cf5ab5b.log`. Owner role:
+  jr-green.
+- [x] C2c `4580685` `8519b42` Green: the publish entry point, token inputs per entry,
   and the daily backstop timer files. PM 2026-12-16 21:00 dropped the table
-  for Daniel. `harness/duel_ratings.py tokens` builds the run id token map
-  read-only from the stored run token counts in `run_cost`. The timer units
-  are `harness/systemd/lending-desk-ratings.{service,timer}`, not installed.
-  Log: `measure/runs/duel_ratings_20261207/jr-green-a7fbf62.log`. Owner
-  role: jr-green.
+  for Daniel. `publish` reads the default cost database read-only when
+  `--tokens` is absent; `harness/duel_ratings.py tokens` builds the run id
+  token map. The timer units are
+  `harness/systemd/lending-desk-ratings.{service,timer}`, not installed.
+  Logs: `measure/runs/duel_ratings_20261207/jr-green-a7fbf62.log` and
+  `measure/runs/duel_ratings_20261207/jr-green-cf5ab5b.log`. Owner role:
+  jr-green.
+- [x] C2d `8519b42` Review A remediation round: the EV-90 shape validator
+  accepts `ratings_window` and rating entries, publish reads the default cost
+  database, checks the evidence schema, drops self duels, and orders the
+  ratings keys as the exporter writes them. The stale count is removed. The
+  deferred findings are in `measure/tech-debt.md`. Log:
+  `measure/runs/duel_ratings_20261207/jr-green-cf5ab5b.log`. Owner role:
+  jr-green.
 - [b] C3 Run the fit on Sat 2026-12-19 09:00 and report to the PM with the
   entry point command, the commit ids, the design note path and the
   facts-changed list. The entry point command is
