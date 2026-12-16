@@ -1415,6 +1415,7 @@ R7 to R10 decided by the PM 2026-12-12 07:55; the owner question is closed.
 - F3 reviewer b: one bootstrap random stream serves all role types; defer one stream per role type.
 - F4 reviewer b: the bootstrap interval widens by an invented 0.001 when low equals high; defer the widening rule.
 - F7 reviewer b: the tests do not pin 200 resamples, the date seed, the prior of 4, or the read-only mode; defer those assertions.
-- F8 reviewer b: the prior is centred on each entry's own start value, not rating 0; the difference is at most 0.008 for start values up to 2.5.
+- F5 reviewer a (round 1): the free check accepts free values other than Boolean true, and the date compare lets a short date like "2026-1" enter the window; real data holds no such value; defer the strict checks.
+- F8 reviewer b: the prior is centred on each entry's own start value, not rating 0 as the design note says; the difference is 0.37 to 0.73 at start value 2.0 with 12 duels and up to 0.89 at start value 2.5; at start value 0 both forms agree; live start values run from -2.065 to 0.853; the choice of prior form goes to the PM.
 - F10 reviewer b: argparse usage is 4 lines; defer the one-line catch.
 - P1: evidence_replay.py and evidence_replay2.py use a one-argument lambda for check_clean_tree since f291a55; pre-existing, not of this track.

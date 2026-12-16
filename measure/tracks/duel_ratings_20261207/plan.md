@@ -61,15 +61,21 @@ holds counted results (revision 17).
   Logs: `measure/runs/duel_ratings_20261207/jr-green-a7fbf62.log` and
   `measure/runs/duel_ratings_20261207/jr-green-cf5ab5b.log`. Owner role:
   jr-green.
-- [x] C2d `8519b42` Review A remediation round: the EV-90 shape validator
-  accepts `ratings_window` and rating entries, publish reads the default cost
-  database, checks the evidence schema, drops self duels, and orders the
-  ratings keys as the exporter writes them. The stale count is removed. The
-  deferred findings are in `measure/tech-debt.md`. Log:
+- [x] C2d `8519b42` Review A remediation round: update the EV-90 shape
+  validator and add its bad copies. Publish reads the default cost database.
+  It checks the evidence schema, drops self duels, and orders the ratings
+  keys as the exporter writes them. The stale count is removed. The deferred
+  findings are in `measure/tech-debt.md`. Log:
   `measure/runs/duel_ratings_20261207/jr-green-cf5ab5b.log`. Owner role:
   jr-green.
-- [b] C3 Run the fit on Sat 2026-12-19 09:00 and report to the PM with the
+- [x] C2e `0d6c025` Review A round 2 remediation: TR-3, TR-6, TR-7, and TR-8
+  fail on the old module. EV-G6 holds 41 bad copies and pins the count. The
+  module docstring names DUEL_RATINGS_COST_DB, and the missing database note
+  prints only on exit 0. Log:
+  `measure/runs/duel_ratings_20261207/jr-green-bbda3eb.log`. Owner role:
+  jr-green.
+- [~] C3 Run the fit on Sat 2026-12-19 09:00 and report to the PM with the
   entry point command, the commit ids, the design note path and the
   facts-changed list. The entry point command is
-  `python3 harness/duel_ratings.py publish`. Owner role: jr-green. Date for
-  the run: 2026-12-19. — deferred:date 2026-12-19
+  `python3 harness/duel_ratings.py publish`. Owner role: jr-green.
+  PM 2026-12-16 21:30: run now.
