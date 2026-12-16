@@ -24,11 +24,25 @@ holds counted results (revision 17).
   with an interval. It states the batch-score start value for a new
   model. It keeps a free offer (`b.free` true) apart from a later paid
   offer of the same route when the fit needs it. Owner role: jr-green.
-- [~] C2a Red: tests on fixtures for the Bradley-Terry fit (window 90
+- [x] C2a `ae30f5e` Red: tests on fixtures for the Bradley-Terry fit (window 90
   days, tie rule, batch-score start value worth 4 pseudo-duels,
   200-sample bootstrap interval with a date seed, smallest count 12
   duels and 3 opponents, free class kept apart, source marker replay
   counted as a duel). Owner role: mid-red.
+  Scope of the tests after the PM change of 2026-12-16 21:00: the fit with a cost block,
+  `load_tokens`, the `publish` command, the exporter carry-over of `ratings` and
+  `ratings_window`, and the timer units. No table and no exporter option.
+  Evidence: test file `harness/tests/meta/duel-ratings.test.ts`, fixtures in
+  `harness/tests/meta/fixtures/duel-ratings/`.
+  Red command: `cd harness && BENCH_META=1 npx vitest run tests/meta/duel-ratings.test.ts --maxWorkers=1`
+  through `heavy-run.sh`. Result at HEAD: 26 failed, 1 passed (27 checks). The one pass,
+  DR-20, is a guard on the unchanged exporter output.
+  Failure reasons: `ModuleNotFoundError: duel_ratings` (fit and `load_tokens` cases),
+  `can't open file harness/duel_ratings.py` (publish cases), exporter writes `[]` instead
+  of the previous `ratings` (DR-21), and the two timer unit files are absent (DR-40).
+  Proof that the tests can pass: a scratch reference fit, a scratch exporter patch, and
+  scratch unit files made all 27 checks pass. Those scratch files were removed and are not
+  committed.
 - [ ] C2b Green: the fit module and the exporter write of key ratings in
   `docs/assets/data/evidence.json`. Each entry holds `model.key`,
   `effort`, `role_type`, `rating`, `low`, `high`, `duels`, `window` from
