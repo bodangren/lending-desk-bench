@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "track": "bugfix",
-  "generated_at": "2026-12-16T01:01:32",
+  "generated_at": "2026-12-17T01:01:25",
   "scoring": {
     "weights": {
       "repair": 0.45,
