@@ -1,6 +1,6 @@
 {
   "schema": "bench-evidence/1",
-  "revision": 22,
+  "revision": 23,
   "published_at": "2026-12-16T18:01:39Z",
   "bench_commit": "abfad05325f2a0b017538054f77be7cc70a8ee82",
   "suites": [

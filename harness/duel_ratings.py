@@ -587,7 +587,13 @@ def cmd_publish(argv):
             duel_doc["results"], export_text, scores, tokens=tokens)
         start_text, end_text = window_of(export_text)
         window = {"from": start_text, "to": end_text}
+        before = (evidence_doc.get("ratings"), evidence_doc.get("ratings_window"))
         evidence_doc = with_ratings(evidence_doc, ratings, window)
+        after = (evidence_doc.get("ratings"), evidence_doc.get("ratings_window"))
+        if after != before and isinstance(evidence_doc.get("revision"), int):
+            # A reader refuses the same revision with other content
+            # (cost-order, 2026-12-17), so a changed fit raises it by 1.
+            evidence_doc["revision"] = evidence_doc["revision"] + 1
         write_text_atomic(evidence_path, evidence_text(evidence_doc))
         if note is not None:
             print(note, file=sys.stderr)

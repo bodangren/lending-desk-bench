@@ -1040,9 +1040,11 @@ describe("publish command", () => {
       const originalKeys = Object.keys(p.doc).filter((k) => k !== "ratings_window");
       expect(Object.keys(doc).filter((k) => k !== "ratings_window")).toEqual(originalKeys);
       expect(Object.keys(doc)).toContain("ratings_window");
-      for (const key of originalKeys.filter((k) => k !== "ratings")) {
+      for (const key of originalKeys.filter((k) => k !== "ratings" && k !== "revision")) {
         expect(JSON.stringify(doc[key]), `key ${key} stays equal`).toBe(JSON.stringify(p.doc[key]));
       }
+      // A changed fit raises the revision by 1 (a reader refuses the same revision with other content).
+      expect(doc.revision).toBe((p.doc.revision as number) + 1);
       const results = readJson(p.duels).results as Json[];
       const scores = batchScoresOf(p.doc);
       for (const key of ["beta-2", "gamma-3", "eta-7", "theta-8"]) {
@@ -1072,7 +1074,7 @@ describe("publish command", () => {
         const doc = readJson(p.evidence);
         expect(doc.ratings, label).toEqual([]);
         expect(doc.ratings_window, label).toEqual({ from: "2026-10-07", to: "2027-01-05" });
-        expect(doc.revision).toBe(p.doc.revision);
+        expect(doc.revision).toBe((p.doc.revision as number) + 1);
         expect(doc.published_at).toBe(p.doc.published_at);
       }
     });
