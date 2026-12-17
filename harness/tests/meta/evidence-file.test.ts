@@ -389,7 +389,7 @@ afterAll(() => {
 
 const TOP_KEYS = ["schema", "revision", "published_at", "bench_commit", "suites", "rows", "requests", "ratings"];
 const ALLOWED_KEYS = [...TOP_KEYS, "ratings_window", "real_work_filter"];
-const RATING_KEYS = ["cost", "duels", "effort", "high", "low", "model", "rating", "role_type", "window"];
+const RATING_KEYS = ["cost", "duels", "effort", "free", "high", "low", "model", "rating", "role_type", "window"];
 const COST_KEYS = ["accepted", "tokens_in", "tokens_out"];
 const SUITE_IDS = ["build", "bugfix", "tests", "change", "review", "docs-and-ops"];
 
@@ -573,6 +573,7 @@ function publishedRatingEntry(): Json {
     model: { key: "alpha-1" },
     effort: "high",
     role_type: "build",
+    free: false,
     rating: 0.5,
     low: 0.1,
     high: 0.9,

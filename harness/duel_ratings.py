@@ -246,7 +246,7 @@ def side_key(side):
 
 
 def select_duels(results, start_text, end_text):
-    """Counted, in-window, paid duels in a canonical order."""
+    """Counted, in-window duels (free and paid) in a canonical order."""
     selected = []
     for duel in results:
         if not isinstance(duel, dict):
@@ -259,8 +259,6 @@ def select_duels(results, start_text, end_text):
         side_a = duel.get("a")
         side_b = duel.get("b")
         if not isinstance(side_a, dict) or not isinstance(side_b, dict):
-            continue
-        if side_a.get("free") is True or side_b.get("free") is True:
             continue
         date_text = duel.get("date")
         if not isinstance(date_text, str):
@@ -430,6 +428,11 @@ def fit_ratings(results, export_date, batch_scores=None, seed=None, tokens=None)
                 opponents[right].add(left)
 
         point = fit_role(size, duels, starts)
+        free_keys = set()
+        for item in by_role[role_type]:
+            for side in ("a", "b"):
+                if item["duel"].get(side, {}).get("free") is True:
+                    free_keys.add(item[side])
 
         published = [index for index in range(size)
                      if counts[index] >= MIN_DUELS
@@ -463,6 +466,7 @@ def fit_ratings(results, export_date, batch_scores=None, seed=None, tokens=None)
                 "model": {"key": key[0]},
                 "effort": key[1],
                 "role_type": role_type,
+                "free": key in free_keys,
                 "rating": rating,
                 "low": low,
                 "high": high,

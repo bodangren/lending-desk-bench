@@ -346,7 +346,7 @@ describe("duel ratings fit", () => {
         "review/m-gamma/high",
       ]);
       for (const entry of entries) {
-        expect(Object.keys(entry).sort(), entryKey(entry)).toEqual(["cost", "duels", "effort", "high", "low", "model", "rating", "role_type", "window"]);
+        expect(Object.keys(entry).sort(), entryKey(entry)).toEqual(["cost", "duels", "effort", "free", "high", "low", "model", "rating", "role_type", "window"]);
         expect(Object.keys(entry.model), entryKey(entry)).toEqual(["key"]);
         expect(Object.keys(entry.window).sort(), entryKey(entry)).toEqual(["from", "to"]);
         expect(entry.window).toEqual({ from: "2026-09-20", to: EXPORT_DATE });
@@ -560,31 +560,20 @@ describe("duel ratings fit", () => {
     });
   });
 
-  it("DR-12 free duels never change a paid entry and never appear", async () => {
-    await check("DR-12 free class apart", () => {
+  it("DR-12 free duels count in the fit (rule of 2026-12-17: rank the cheap and free models)", async () => {
+    await check("DR-12 free class counts", () => {
       const base = fit(buildResults());
       const free: Json[] = [];
-      for (const opp of ["m-beta", "m-gamma", "m-delta"]) {
-        const duels = series("build", [opp, "high"], ["m-alpha", "high"], ["b", "b", "b", "b", "b"], "f");
-        free.push(...duels.map((d) => markFree(d, "b")));
-      }
-      const onSideA = series("build", ["m-alpha", "high"], ["m-beta", "high"], ["b", "b", "b"], "fa");
-      free.push(...onSideA.map((d) => markFree(d, "a")));
       for (const opp of ["m-alpha", "m-beta", "m-gamma"]) {
         const duels = series("build", [opp, "high"], ["free-model", "high"], ["b", "b", "b", "b", "tie"], "fm");
         free.push(...duels.map((d) => markFree(d, "b")));
       }
-      expect(free.length).toBeGreaterThanOrEqual(30);
-      expect(free.length).toBeLessThan(40);
       const withFree = fit([...buildResults(), ...free]);
-      expect(JSON.stringify(withFree)).toBe(JSON.stringify(base));
-      expect(keys(withFree)).not.toContain("build/free-model/high");
-      const onlyFree = fit(free);
-      expect(onlyFree).toEqual([]);
-      const tokens = tokenMap([...buildResults(), ...free]);
-      const costed = fit([...buildResults(), ...free], EXPORT_DATE, {}, undefined, tokens);
-      const costedBase = fit(buildResults(), EXPORT_DATE, {}, undefined, tokenMap(buildResults()));
-      expect(costed.map((e) => e.cost)).toEqual(costedBase.map((e) => e.cost));
+      expect(JSON.stringify(withFree)).not.toBe(JSON.stringify(base));
+      const entry = withFree.find((e) => e.model.key === "free-model");
+      expect(entry, "free-model is published").toBeDefined();
+      expect(entry!.free).toBe(true);
+      expect(withFree.filter((e) => e.model.key !== "free-model").every((e) => e.free === false)).toBe(true);
     });
   });
 
@@ -689,6 +678,83 @@ describe("duel ratings fit", () => {
       writeJson(path, map);
       const loaded = JSON.parse(runPython(TOKENS_DRIVER, null, [path])) as Json;
       expect(loaded).toEqual(map);
+    });
+  });
+
+  it("DR-17 free and paid duels fit together; a free entry is published with free true", async () => {
+    await check("DR-17 free class published", () => {
+      const mix: Outcome[] = ["a", "tie", "b", "a"];
+      const free = (duels: Json[]): Json[] => duels.map((d) => markFree(d, "a"));
+      const fm: Who = ["free-m", "high"];
+      const p1: Who = ["pay-1", "high"];
+      const p2: Who = ["pay-2", "high"];
+      const p3: Who = ["pay-3", "high"];
+      const results: Json[] = [
+        // free-m: 12 duels, 3 distinct opponent entries, all paid.
+        ...free(series("build", fm, p1, mix, "x")),
+        ...free(series("build", fm, p2, mix, "x")),
+        ...free(series("build", fm, p3, mix, "x")),
+        // The paid entries meet each other, so each paid entry reaches 12 duels and 3 opponents.
+        ...series("build", p1, p2, mix, "x"),
+        ...series("build", p1, p3, mix, "x"),
+        ...series("build", p2, p3, mix, "x"),
+        // Floors: 11 duels against 3 opponents, free and paid.
+        ...free(series("build", ["free-11", "high"], p1, mix, "x")),
+        ...free(series("build", ["free-11", "high"], p2, mix, "x")),
+        ...free(series("build", ["free-11", "high"], p3, mix.slice(0, 3), "x")),
+        ...series("build", ["paid-11", "high"], p1, mix, "x"),
+        ...series("build", ["paid-11", "high"], p2, mix, "x"),
+        ...series("build", ["paid-11", "high"], p3, mix.slice(0, 3), "x"),
+        // Floors: 12 duels against 2 opponents, free and paid.
+        ...free(series("build", ["free-2o", "high"], p1, [...mix, "a", "b"], "x")),
+        ...free(series("build", ["free-2o", "high"], p2, [...mix, "tie", "b"], "x")),
+        ...series("build", ["paid-2o", "high"], p1, [...mix, "a", "b"], "x"),
+        ...series("build", ["paid-2o", "high"], p2, [...mix, "tie", "b"], "x"),
+      ];
+      const tokens = tokenMap(results);
+      const entries = fit(results, EXPORT_DATE, {}, undefined, tokens);
+      const modelsOf = (flag: boolean): string[] => entries.filter((e) => e.free === flag).map((e) => e.model.key);
+      const published = entries.map((e) => `${e.model.key}:${String(e.free)}`).sort();
+      const freeEntry = entries.find((e) => e.model.key === "free-m" && e.effort === "high" && e.role_type === "build");
+      expect(freeEntry, `a published free entry for free-m; published: [${published.join(", ")}]`).toBeDefined();
+      expect(freeEntry!.free).toBe(true);
+      const paidEntry = entries.find((e) => e.model.key === "pay-1" && e.effort === "high" && e.role_type === "build");
+      expect(paidEntry, `a published paid entry for pay-1; published: [${published.join(", ")}]`).toBeDefined();
+      expect(paidEntry!.free).toBe(false);
+
+      expect(Object.keys(freeEntry!)).toEqual(["model", "effort", "role_type", "free", "rating", "low", "high", "duels", "cost", "window"]);
+      expect(Object.keys(paidEntry!)).toEqual(["model", "effort", "role_type", "free", "rating", "low", "high", "duels", "cost", "window"]);
+
+      // The free entry holds exactly 12 duels and 3 opponent entries, so both floors are met.
+      expect(freeEntry!.duels).toBe(12);
+      expect(modelsOf(true)).toEqual(["free-m"]);
+      expect([...modelsOf(false)].sort()).toEqual(["pay-1", "pay-2", "pay-3"]);
+
+      // The floors hold for the free class and for the paid class.
+      for (const short of ["free-11", "paid-11", "free-2o", "paid-2o"]) {
+        expect(entries.map((e) => e.model.key), `${short} stays below a floor and is not published`).not.toContain(short);
+      }
+
+      // One model per role type: a free-vs-paid duel moves both ratings.
+      const swap: Record<string, Outcome> = { a: "b", b: "a", tie: "tie" };
+      const flipped = results.map((d) => (d.a.free === true ? { ...d, outcome: swap[d.outcome] } : d));
+      const flippedEntries = fit(flipped, EXPORT_DATE, {}, undefined, tokens);
+      const paidFlipped = flippedEntries.find((e) => e.model.key === "pay-1");
+      expect(paidFlipped, "pay-1 stays published when the free outcomes change").toBeDefined();
+      expect(paidFlipped!.rating, "pay-1 rates higher when the free entry loses more of its duels").toBeGreaterThan(paidEntry!.rating);
+
+      // Cost counts accepted passes and tokens of the free entry.
+      let accepted = 0;
+      let tokensIn = 0;
+      let tokensOut = 0;
+      for (const duel of results) {
+        if (duel.a.model_key !== "free-m") continue;
+        if (duel.a.verdict === "pass") accepted += 1;
+        tokensIn += tokens[String(duel.a.run_id)].input;
+        tokensOut += tokens[String(duel.a.run_id)].output;
+      }
+      expect(accepted).toBe(9);
+      expect(freeEntry!.cost).toEqual({ accepted, tokens_in: tokensIn, tokens_out: tokensOut });
     });
   });
 });

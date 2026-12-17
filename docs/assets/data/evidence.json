@@ -9783,7 +9783,71 @@
     }
   ],
   "requests": [],
-  "ratings": [],
+  "ratings": [
+    {
+      "model": {
+        "key": "haiku"
+      },
+      "effort": "default",
+      "role_type": "build",
+      "free": false,
+      "rating": 0.052,
+      "low": -0.186,
+      "high": 0.295,
+      "duels": 21,
+      "cost": {
+        "accepted": 16,
+        "tokens_in": null,
+        "tokens_out": null
+      },
+      "window": {
+        "from": "2026-09-18",
+        "to": "2026-12-17"
+      }
+    },
+    {
+      "model": {
+        "key": "haiku"
+      },
+      "effort": "high",
+      "role_type": "build",
+      "free": false,
+      "rating": -0.115,
+      "low": -0.417,
+      "high": 0.12,
+      "duels": 21,
+      "cost": {
+        "accepted": 14,
+        "tokens_in": null,
+        "tokens_out": null
+      },
+      "window": {
+        "from": "2026-09-18",
+        "to": "2026-12-17"
+      }
+    },
+    {
+      "model": {
+        "key": "hy4-flash-free"
+      },
+      "effort": "high",
+      "role_type": "build",
+      "free": true,
+      "rating": 0.063,
+      "low": -0.139,
+      "high": 0.274,
+      "duels": 19,
+      "cost": {
+        "accepted": 15,
+        "tokens_in": null,
+        "tokens_out": null
+      },
+      "window": {
+        "from": "2026-09-18",
+        "to": "2026-12-17"
+      }
+    }
+  ],
   "ratings_window": {
     "from": "2026-09-18",
     "to": "2026-12-17"
