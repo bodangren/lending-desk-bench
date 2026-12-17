@@ -1,6 +1,6 @@
 {
   "schema": "bench-evidence/1",
-  "revision": 23,
+  "revision": 24,
   "published_at": "2026-12-16T18:01:39Z",
   "bench_commit": "abfad05325f2a0b017538054f77be7cc70a8ee82",
   "suites": [
@@ -9786,17 +9786,38 @@
   "ratings": [
     {
       "model": {
+        "key": "glm-5.4"
+      },
+      "effort": "default",
+      "role_type": "build",
+      "free": false,
+      "rating": -0.361,
+      "low": -0.818,
+      "high": 0.067,
+      "duels": 12,
+      "cost": {
+        "accepted": 6,
+        "tokens_in": null,
+        "tokens_out": null
+      },
+      "window": {
+        "from": "2026-09-18",
+        "to": "2026-12-17"
+      }
+    },
+    {
+      "model": {
         "key": "haiku"
       },
       "effort": "default",
       "role_type": "build",
       "free": false,
-      "rating": 0.052,
-      "low": -0.186,
-      "high": 0.295,
-      "duels": 21,
+      "rating": 0.422,
+      "low": 0.064,
+      "high": 0.751,
+      "duels": 28,
       "cost": {
-        "accepted": 16,
+        "accepted": 22,
         "tokens_in": null,
         "tokens_out": null
       },
@@ -9812,12 +9833,12 @@
       "effort": "high",
       "role_type": "build",
       "free": false,
-      "rating": -0.115,
-      "low": -0.417,
-      "high": 0.12,
-      "duels": 21,
+      "rating": 0.268,
+      "low": -0.003,
+      "high": 0.553,
+      "duels": 24,
       "cost": {
-        "accepted": 14,
+        "accepted": 17,
         "tokens_in": null,
         "tokens_out": null
       },
@@ -9833,12 +9854,12 @@
       "effort": "high",
       "role_type": "build",
       "free": true,
-      "rating": 0.063,
-      "low": -0.139,
-      "high": 0.274,
-      "duels": 19,
+      "rating": 0.389,
+      "low": 0.107,
+      "high": 0.678,
+      "duels": 22,
       "cost": {
-        "accepted": 15,
+        "accepted": 17,
         "tokens_in": null,
         "tokens_out": null
       },
