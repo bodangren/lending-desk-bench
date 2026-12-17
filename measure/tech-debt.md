@@ -870,3 +870,5 @@ R7 to R10 decided by the PM 2026-12-12 07:55; the owner question is closed.
 - F5 review-a: the entry tokens are null. The cost database stops at run id 11703. The duel file holds `side.tokens`, which the module does not read. The defect is pre-existing. Route it to a token card.
 - F6 review-a: the plan text named items that the PM commit did not make. The F2 line overstated the delivery. The F3 line said the data commit holds only the data file. The plan text is corrected now.
 - The rule amendments of 2026-12-17 are in the Decisions section of the plan.
+- Closeout 2026-12-17: the track is archived at `measure/archive/free_ratings_20261217` at the pre-closeout HEAD `897a4ef`. Light lane: no final acceptance. The last audit is Review A at `0c94fc0` (runs 11737 and 11738, duel `d-11737` tie, pass). The pre-move A9 grep finds no fixed path outside `measure/`.
+- Deferred items stay in the 2026-12-17 review notes above: F1, F2, F3, F4, F5 and F6.

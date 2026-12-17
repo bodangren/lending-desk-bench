@@ -1,12 +1,13 @@
 {
   "id": "free_ratings_20261217",
   "title": "Publish the free class in the duel ratings",
-  "description": "Free and paid duels are fitted together in one Bradley-Terry model per role type. Every published entry carries a free flag, so the cheap and free models are ranked for each job. The floors stay: 12 duels and 3 opponents.",
+  "description": "Free and paid duels are fitted together in one Bradley-Terry model per role type. Every published entry carries a free flag, so the cheap and free models are ranked for each job. The floors stay: 12 duels and 3 opponents. The PM made the change directly in eceb522; first live publish holds 3 entries, 1 free (hy4-flash-free high build). Review A passed at 0c94fc0 (runs 11737 and 11738, duel d-11737 tie). Notes in measure/tech-debt.md",
   "type": "Chore",
-  "status": "in progress",
+  "status": "done",
   "created": "2026-12-17",
+  "completed": "2026-12-17",
   "estimated_tasks": 3,
-  "actual_tasks": null,
+  "actual_tasks": 4,
   "author_model": "unknown",
   "lane": "light",
   "source": {

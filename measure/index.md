@@ -84,3 +84,6 @@
 | Implementation Plan (duel_ratings_20261207) | measure/archive/duel_ratings_20261207/plan.md |
 | Track metadata (duel_ratings_20261207) | measure/archive/duel_ratings_20261207/metadata.json |
 | Closeout manifest (duel_ratings_20261207) | measure/archive/duel_ratings_20261207/automation-supervisor-closeout-manifest.json |
+| Implementation Plan (free_ratings_20261217) | measure/archive/free_ratings_20261217/plan.md |
+| Track metadata (free_ratings_20261217) | measure/archive/free_ratings_20261217/metadata.json |
+| Closeout manifest (free_ratings_20261217) | measure/archive/free_ratings_20261217/automation-supervisor-closeout-manifest.json |

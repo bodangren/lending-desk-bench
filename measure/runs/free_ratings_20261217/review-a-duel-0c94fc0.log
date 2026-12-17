@@ -1,0 +1,13 @@
+MEASURE_AGENT_RESULT
+run_id: 11738
+role: review-a
+status: pass
+track: free_ratings_20261217
+phase: Phase 1
+commits: none
+tests_run: heavy-run.sh vitest duel-ratings.test.ts exit 0 (28 passed); duel-ratings-tokens.test.ts exit 0 (8 passed); evidence-file.test.ts exit 0 (179 passed); 81128d5 module in a scratch tree: duel-ratings.test.ts 3 failed (DR-2, DR-12, DR-17), evidence-file.test.ts -t EV-90|EV-G6 1 failed (EV-90b); publish re-run on a scratch evidence copy exit 0, byte-identical to the live file
+files: measure/runs/free_ratings_20261217/review-a-duel-0c94fc0.json, measure/runs/free_ratings_20261217/review-a-duel-0c94fc0.log
+plan_updates: none
+known_failures: none blocking; nonblocking F1 a route with free and paid duels pools into one free=true entry (Decision 2 difference, not in live data); F2 EV-90 accepts a non-boolean free; F3 stale docstrings duel_ratings.py:14 and :338; F4 tokens null because 0 of 61 run ids are in run_cost (pre-existing); F5 plan.md:41 F2 text overstates the delivered items
+handoff: Orchestrator: record a decision on F1 (amend Decision 2 to the PM rule, or open a fix with side_key keyed by the free flag); send F2, F3, F5 to closeout as tech debt or one follow-up task; F4 to a separate token track. Then closeout. Facts changed: none by this review; the published ratings hold 3 entries, 1 free (hy4-flash-free high build, rating 0.063, 19 duels), as the plan states.
+END_MEASURE_AGENT_RESULT

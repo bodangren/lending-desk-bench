@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "track": "free_ratings_20261217",
+  "title": "Publish the free class in the duel ratings",
+  "status": "complete",
+  "closed_out": "2026-12-17",
+  "closed_by": "measure-closeout",
+  "lane": "light",
+  "route": "deepseek/deepseek-flash#low (run_id 11742, closeout role)",
+  "pre_closeout_head": "897a4ef49465649e4b509c23cdaa1de8578fec53",
+  "audited_head_sha": "0c94fc05796c14263bc3ec4de8969880b14f27d8",
+  "provenance_match": false,
+  "provenance_note": "The light lane has no final acceptance. The last audit is Review A (runs 11737 and 11738, duel d-11737 tie), which binds audited_head_sha 0c94fc0. The pre-closeout HEAD is 897a4ef. The two commits between them (0c94fc0 and 897a4ef) are record commits of the track: plan evidence and tech-debt. They change no code and no test. The track has no final acceptance check on this lane; the closeout changes only measure/ paths.",
+  "archive_move": {
+    "from": "measure/tracks/free_ratings_20261217",
+    "to": "measure/archive/free_ratings_20261217",
+    "method": "git mv",
+    "note": "The evidence folder measure/runs/free_ratings_20261217/ stays at its path. This commit adds its untracked files with git add -f, as the model track duel_ratings_20261207 did."
+  },
+  "audits": [
+    {
+      "role": "measure-final-acceptance",
+      "status": "not required",
+      "note": "Light lane: the closeout check prints 'INFO: light lane, no final acceptance'. The track has no spec, no phase acceptance, and no adversarial round."
+    },
+    {
+      "role": "measure-review-a-correctness",
+      "path": "measure/runs/free_ratings_20261217/review-a-0c94fc0.json",
+      "log": "measure/runs/free_ratings_20261217/review-a-0c94fc0.log",
+      "status": "pass",
+      "round": 1,
+      "audited_head": "0c94fc0",
+      "route": "claude-agent/sonnet#xhigh",
+      "run_id": 11737,
+      "blocking_findings": [],
+      "nonblocking_findings": ["F1", "F2", "F3", "F4", "F5", "F6"],
+      "note": "Duel d-11737 tie: side b ran as run 11738 on claude-agent/opus#high and recorded measure/runs/free_ratings_20261217/review-a-duel-0c94fc0.json with status pass and no blocking finding. Findings F1 to F6 are in measure/tech-debt.md."
+    }
+  ],
+  "commands": [
+    "git grep -n 'measure/tracks/free_ratings_20261217' -- ':!measure' (A9 pre-move grep: no hit, exit 1)",
+    "git grep -n 'free_ratings_20261217' -- ':!measure' (A9 pre-move grep for the track id: no hit, exit 1)",
+    "git mv measure/tracks/free_ratings_20261217 measure/archive/free_ratings_20261217",
+    "python3 /home/daniebo/.agents/skills/measure-orchestrator/scripts/measure_interphase_checks.py closeout --repo . --track free_ratings_20261217"
+  ],
+  "shas": {
+    "pre_closeout_head": "897a4ef",
+    "audited_head_sha": "0c94fc0",
+    "track_creation_commit": "81128d5",
+    "pm_change_commit": "eceb522",
+    "review_a_record_commit": "0c94fc0",
+    "review_a_findings_commit": "897a4ef",
+    "archive_commit": "the commit that holds this manifest"
+  },
+  "a9_hits": [
+    {
+      "path": "tests, scripts, harness, docs (outside measure/)",
+      "hits": 0,
+      "disposition": "The git grep for the fixed path and for the track id outside measure/ finds no hit. No test or script reads measure/tracks/free_ratings_20261217/. No test edit and no track_dir_resolve change is needed."
+    },
+    {
+      "path": "measure/runs/free_ratings_20261217/ (audit records and logs)",
+      "hits": "log references",
+      "disposition": "Historical records of the pre-archive path. They stay unchanged. The runs folder does not move."
+    },
+    {
+      "path": "measure/archive/free_ratings_20261217/ own documents",
+      "hits": "plan.md, metadata.json",
+      "disposition": "They move with the track."
+    }
+  ],
+  "a9_post_move_project_gate": "Not run. The orchestrator directed no full test suite for this closeout, because the closeout changes no code and no test. The pre-move A9 grep finds no fixed path outside measure/.",
+  "plan_evidence": {
+    "all_non_deferred_complete": true,
+    "in_progress_markers": 0,
+    "space_markers": 0,
+    "blocked_markers": 0,
+    "a5": "No overstatement pattern in the plan. Every claimed result carries a commit SHA or an Evidence block. The F2 line names the parts that the PM commit did not make and points to measure/tech-debt.md."
+  },
+  "tech_debt_added": "measure/tech-debt.md, closeout note under the 2026-12-17 free_ratings section. Findings F1 to F6 were already recorded there.",
+  "deviations": [],
+  "open_nonblocking_findings": ["F1", "F2", "F3", "F4", "F5", "F6"],
+  "retained_evidence": [
+    "measure/runs/free_ratings_20261217/ (all files, committed with git add -f)",
+    "measure/archive/free_ratings_20261217/plan.md",
+    "measure/archive/free_ratings_20261217/metadata.json",
+    "measure/archive/free_ratings_20261217/automation-supervisor-closeout-manifest.json"
+  ],
+  "artifact_cleanup": {
+    "deleted": [],
+    "note": "The orchestrator named no bulky run artifact. Every file of the runs folder is retained. The untracked paths .opencode/, harness/harness/ and harness/wt.txt are not touched."
+  },
+  "registry": {
+    "moved_from_active": true,
+    "archived_section_entry": true,
+    "description_matches": true,
+    "other_rows_and_order_kept": true
+  },
+  "staged_paths": [
+    "measure/archive/free_ratings_20261217/",
+    "measure/tracks.md",
+    "measure/index.md",
+    "measure/tech-debt.md",
+    "measure/runs/free_ratings_20261217/ (untracked files, git add -f)"
+  ],
+  "unstaged_by_order": [
+    ".opencode/",
+    "harness/harness/",
+    "harness/wt.txt"
+  ]
+}

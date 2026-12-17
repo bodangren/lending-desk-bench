@@ -1,0 +1,12 @@
+MEASURE_AGENT_RESULT
+role: review-a
+status: pass
+track: free_ratings_20261217
+phase: Phase 1
+commits: none
+tests_run: heavy-run.sh vitest duel-ratings.test.ts (28 passed, PASS=28 FAIL=0); duel-ratings-tokens.test.ts (8 passed); evidence-file.test.ts (179 passed); failing-first on the 81128d5 module: DR-2, DR-12, DR-17 and EV-90b fail as expected
+files_changed: measure/runs/free_ratings_20261217/review-a-0c94fc0.json, measure/runs/free_ratings_20261217/review-a-0c94fc0.log
+plan_updates: none (audit only; plan.md not edited)
+known_failures: none blocking; 6 nonblocking findings F1 to F6 in the result JSON
+handoff: run_id 11737, audited HEAD 0c94fc0. Verdict pass. No blocking finding. F1 mixed free and paid same-route flag rule untested (one free duel in 36 gives free true); F2 EV-90 validator has no boolean check and EV-G6 has no free bad copy; F3 module docstring lines 14 and 338 are stale; F4 stale expectedCost skip at duel-ratings.test.ts:228; F5 live cost tokens are null because the cost database lacks the duel run ids (route to tech-debt); F6 plan Decision 2 and 6 text and the F2 checkbox differ from the delivery. Facts changed: none by this audit; the re-run reproduced the 3 published entries (1 free).
+END_MEASURE_AGENT_RESULT

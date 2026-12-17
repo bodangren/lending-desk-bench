@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "role": "review-a",
+  "track": "free_ratings_20261217",
+  "phase": "Phase 1",
+  "baseline_sha": "81128d58e495bb096025648f95df1b3338c86b05",
+  "phase_base_sha": "81128d58e495bb096025648f95df1b3338c86b05",
+  "role_base_sha": "81128d58e495bb096025648f95df1b3338c86b05",
+  "audited_head_sha": "0c94fc05796c14263bc3ec4de8969880b14f27d8",
+  "run_id": "11738",
+  "duel": "d-11737 side b",
+  "status": "pass",
+  "summary": "eceb522 publishes the free class correctly on the live file: 3 entries, hy4-flash-free high build free=true, byte-identical on re-run. The changed tests fail on the 81128d5 module. Five nonblocking findings: a latent pooled entry for a route with free and paid duels (Decision 2 difference), no boolean check for free in EV-90, two stale docstrings, null tokens from absent run ids, and an overstated F2 task line.",
+  "blocking_findings": [],
+  "nonblocking_findings": [
+    "F1 [Nit] nonblocking, latent: harness/duel_ratings.py:244-245, 282-283, 431-435, 469. The entry key is (model_key, effort). When one route has free and paid duels, the fit makes one entry with free true, one pooled duel count, one pooled cost block, and drops a free-vs-paid duel of that route as a self-duel. The flag is 'any duel had a free side', not the last seen, and it does not depend on file order. Decision 2 asks for two entries. Scratch fixture: route mx wins 12 free duels and loses 12 paid duels; output is one entry mx free=true duels=24 rating=0.0 accepted=12. The live file has no counted route with both states, so the published file is correct today. The live file holds hy4-flash-free with free absent on 3 uncounted duels (d-11566, d-11578, d-11581), so the case is plausible. Bounded fix: either key side_key by (model_key, effort, free is True), carry the flag from the key, and add a DR case with one route free and paid; or amend Decision 2 to the PM rule. The orchestrator records which.",
+    "F2 [Nit] nonblocking: harness/tests/meta/evidence-file.test.ts:418-466 and 3118-3161. The EV-90 validator rejects a missing free (label 'rating keys') but accepts free \"yes\", null, and 1. Decision 6 requires a non-boolean free to be a bad copy. EV-G6 did not change. Probe on a scratch copy: free missing -> [\"rating keys\"]; free \"yes\" -> []; free null -> []; free 1 -> []. The module always writes a Python bool (key in free_keys), so the live file is correct. Bounded fix: add `if (typeof entry.free !== \"boolean\") bad.push(\"rating free\");` and EV-G6 bad copies 'rating free missing' and 'rating free type', count 41 -> 43.",
+    "F3 [Nit] nonblocking: harness/duel_ratings.py:14 says 'A free duel stays out of the paid entries.' and harness/duel_ratings.py:338 says 'from the paid duels'. Both are wrong after eceb522. The plan PM-change section names line 14 only. Bounded fix: rewrite both docstrings to the free-and-paid rule.",
+    "F4 [Nit] nonblocking, pre-existing, not from eceb522: tokens_in and tokens_out are null on all 3 entries. The cost database ~/.local/state/ra-quota/cost/cost-order.sqlite exists (run_cost: 1239 rows, max run_id 11703), but 0 of the 61 run ids of the 3 published entries are in run_cost (examples 11667, 11704, 11711, 11728). The cause is absent run ids, not an absent database. The duel file carries side.tokens, which the module does not read. Bounded fix (separate track): read side.tokens when the run id is absent from run_cost, or backfill run_cost for replay runs.",
+    "F5 [Nit] nonblocking: measure/tracks/free_ratings_20261217/plan.md:41 marks F2 [x] and its text names deliverables that eceb522 did not make (docstring, EV-G6 bad copies, non-boolean bad copy). The evidence line points to the PM-change section, so the claim is not false, but the task text overstates. plan.md:42 says the data commit holds only evidence.json; eceb522 holds code, tests and data together. Bounded fix: closeout notes the open items as tech debt or a follow-up task."
+  ],
+  "evidence": [
+    "HEAD == audited_head_sha 0c94fc05796c14263bc3ec4de8969880b14f27d8 (git rev-parse HEAD).",
+    "Diff 81128d5..0c94fc0 -- harness docs: duel_ratings.py (+free_keys, -free drop), duel-ratings.test.ts (DR-2 key list, DR-12 rewritten, DR-17 new), evidence-file.test.ts (RATING_KEYS, good fixture), docs/assets/data/evidence.json (3 entries). export-evidence.py unchanged; lines 2660-2680 copy ratings as they are, so free carries over.",
+    "Q1 live file (52 results, 46 counted, 46 selected, 0 counted self-duels): no counted (role, model_key, effort) holds both free true and paid. hy4-flash-free build high: 19 counted with free true; 4 uncounted (1 free true, 3 free absent).",
+    "Q1 fixture: mixed route gives one entry free=true with pooled duels and cost (see F1); reversing file order gives identical output.",
+    "Q2 key order in the module (duel_ratings.py:465-476) and in the live file: model, effort, role_type, free, rating, low, high, duels, cost, window. DR-17 pins the order. EV-90 compares sorted keys, so it does not check the order. Validator: missing free rejected, non-boolean free accepted (F2). Plan claim confirmed.",
+    "Q3 floors on live file: haiku/default 21 duels 3 opponents, haiku/high 21 duels 3 opponents, hy4-flash-free/high 19 duels 3 opponents; kimi-for-coding 3, deepseek-flash 1, muse-ember 1, review entries 10/10/3/3 with 1 opponent each: not published. Window 2026-09-18..2026-12-17 (90 days). Cost block present on the free entry (accepted 15).",
+    "Q3 old module 81128d5 on the live file gives [] (paid haiku entries reach 3 opponents only through hy4-flash-free), new module gives 3 entries.",
+    "Q3 re-run publish on a scratch copy of evidence.json with the live duel file and --export-date 2026-12-17: exit 0, scratch copy byte-identical to docs/assets/data/evidence.json (cmp). Live evidence.json sha256 a536ad51... unchanged before and after.",
+    "Q4 HEAD: duel-ratings.test.ts 28 passed (PASS=28, FAIL=0); duel-ratings-tokens.test.ts 8 passed; evidence-file.test.ts 179 passed (checks PASS=183, FAIL=0). Each through heavy-run.sh, exit 0.",
+    "Q4 old module 81128d5 in a scratch tree: duel-ratings.test.ts fails DR-2 (key list), DR-12 (output unchanged), DR-17 (no free entry; published [pay-1:undefined, pay-2:undefined]); 25 passed, 3 failed. evidence-file.test.ts -t 'EV-90|EV-G6': EV-90b fails with 'rating keys' x4; EV-90 and EV-G6 pass. The changed tests can fail.",
+    "DR-17 covers free absent (side a paid) and free false (side b) as paid, the free floors (11 duels; 2 opponents) and the free cost block. No test covers one route with both free states (F1).",
+    "side.class holds free, trial, paid, next; the module reads only side.free is True, so muse-ember-1.1-free (class trial, free true) counts as free. Not published today (1 duel).",
+    "docs/ holds no JS or HTML reader of ratings (grep), so no site consumer changes with the new key."
+  ],
+  "commands": [
+    "git diff 81128d5..0c94fc0 -- harness docs",
+    "python3 harness/duel_ratings.py publish --duel-results /tmp/claude-1001/-home-daniebo-Desktop-lending-desk-bench/4f0c0bc7-74c6-4236-8f64-a5e3143ac50b/scratchpad/rb/duel-results-live.json --evidence /tmp/claude-1001/-home-daniebo-Desktop-lending-desk-bench/4f0c0bc7-74c6-4236-8f64-a5e3143ac50b/scratchpad/rb/evidence-copy.json --export-date 2026-12-17 (exit 0; cmp byte-identical)",
+    "heavy-run.sh -c 'BENCH_META=1 npx vitest run tests/meta/duel-ratings.test.ts --maxWorkers=1' (exit 0, 28 passed)",
+    "heavy-run.sh -c 'BENCH_META=1 npx vitest run tests/meta/duel-ratings-tokens.test.ts --maxWorkers=1' (exit 0, 8 passed)",
+    "heavy-run.sh -c 'BENCH_META=1 npx vitest run tests/meta/evidence-file.test.ts --maxWorkers=1' (exit 0, 179 passed)",
+    "scratch tree with 81128d5 module: heavy-run.sh duel-ratings.test.ts (3 failed DR-2, DR-12, DR-17); heavy-run.sh evidence-file.test.ts -t 'EV-90|EV-G6' (1 failed EV-90b)",
+    "scratch tree with HEAD module and probe bad copies: npx vitest run tests/meta/evidence-file.test.ts -t EV-G6 (single filtered test, run without heavy-run.sh)",
+    "python3 read-only checks: select_duels counts and opponents on the live file; read_run_tokens on cost-order.sqlite; mixed-route fixture"
+  ],
+  "changed_files": [
+    "measure/runs/free_ratings_20261217/review-a-duel-0c94fc0.json",
+    "measure/runs/free_ratings_20261217/review-a-duel-0c94fc0.log"
+  ],
+  "test_strategy_violations": [],
+  "live_contract_violations": [],
+  "prod_wiring_violations": [],
+  "route_parity_violations": [],
+  "retry_recommendation": "none",
+  "confidence": "high",
+  "route": "claude-agent/opus#high",
+  "ratings": [
+    {
+      "axis": "correctness",
+      "score": 4,
+      "evidence": "Scratch re-run is byte-identical with the live 3 entries; a mixed free/paid route pools into one free=true entry (F1, duel_ratings.py:431-435,469)."
+    },
+    {
+      "axis": "test_meaning",
+      "score": 4,
+      "evidence": "DR-2, DR-12, DR-17 and EV-90b fail on the 81128d5 module and pass on HEAD; no check for a non-boolean free (evidence-file.test.ts:418-466) and no mixed-route case."
+    },
+    {
+      "axis": "scope_discipline",
+      "score": 4,
+      "evidence": "eceb522 changes only the free drop, the flag, the tests and the data, but holds code and data in one commit against plan.md:42."
+    },
+    {
+      "axis": "evidence_quality",
+      "score": 4,
+      "evidence": "Plan F3 numbers and the PM-change differences match the commands; plan.md:41 F2 text names deliverables that were not made (F5)."
+    }
+  ]
+}
