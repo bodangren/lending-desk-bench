@@ -13,14 +13,14 @@ Input note: the live file holds counted results today. The fit reads the duel fi
 
 ## Decisions
 
-Decisions of 2026-12-17, orchestrator. No open question.
+Decisions of 2026-12-17, orchestrator. No open question. The amendments of 2026-12-17 follow the PM change section.
 
 1. Free and paid duels are fitted together in one Bradley-Terry model per role type. `select_duels` no longer drops a duel for a free side. A duel of an entry against itself is still dropped.
-2. An entry is keyed by model key, effort and the free flag. The free flag is true only when `side.free` is True. An absent or false flag is paid. A free offer and a later paid offer of the same route are two entries. Each entry has its own duel count and its own start value from the batch score of the model key.
+2. An entry is keyed by model key, effort and the free flag. The free flag is true only when `side.free` is True. An absent or false flag is paid. A free offer and a later paid offer of the same route are two entries. Each entry has its own duel count and its own start value from the batch score of the model key. Amended 2026-12-17 below.
 3. Every published entry carries `free: true` or `free: false`. The entry key order is: model, effort, role_type, free, rating, low, high, duels, cost, window.
 4. The floors stay: 12 duels and 3 distinct opponent entries. The window holds counted duels of the last 90 days. The tie rule stays. The prior is worth 4 pseudo-duels. The interval is a 200-sample bootstrap with the date seed.
 5. Cost stays a separate axis. Each entry keeps `cost` with `accepted`, `tokens_in` and `tokens_out`, free entries too. The rating rates quality only.
-6. The exporter carry-over in `harness/export-evidence.py` changes with the entry shape. The EV-90 shape validator and the EV-G6 bad copies in `harness/tests/meta/evidence-file.test.ts` change with the entry shape. The module docstring names the entry shape. A `free` key is a required boolean on each ratings entry. A missing or non-boolean `free` is a bad copy.
+6. The exporter carry-over in `harness/export-evidence.py` changes with the entry shape. The EV-90 shape validator and the EV-G6 bad copies in `harness/tests/meta/evidence-file.test.ts` change with the entry shape. The module docstring names the entry shape. A `free` key is a required boolean on each ratings entry. A missing or non-boolean `free` is a bad copy. Amended 2026-12-17 below.
 
 ### PM change eceb522
 
@@ -35,9 +35,14 @@ Differences from the Decisions, one line each:
 - Decision 6: the EV-G6 bad copies did not change. The commit changed the key list and the good fixture only.
 - Decision 6: the exporter carry-over in `harness/export-evidence.py` did not change. It copies the `ratings` list from the previous document as it is, so the new key needs no code there.
 
+### Amendments of 2026-12-17, orchestrator. No open question.
+
+- Decision 2 is amended to the delivered rule: one entry per (model key, effort). The free flag is true when any counted duel of that entry had a free side. A model key with both states in one effort pools into one entry. The live file holds no such route.
+- Decision 6 is amended: the EV-90 boolean check on `free` and its EV-G6 bad copies are open. They stay in `measure/tech-debt.md`.
+
 ## Phase 1
 
 - [x] F1 Red: tests. A Red test case in `harness/tests/meta/duel-ratings.test.ts` covers a free-vs-paid duel set. It gives a published free entry with `free` true and a paid entry with `free` false. The floors hold in the same case: an entry needs 12 duels and 3 opponents. Owner role: mid-red. Red command: `cd harness && BENCH_META=1 npx vitest run tests/meta/duel-ratings.test.ts --maxWorkers=1` through `heavy-run.sh`. Evidence: commit `eceb522`. The PM made the change directly. The PM stopped Red at 2026-12-17 11:05, so no Red role and no Green role ran. The commit holds the test cases and the implementation together.
-- [x] F2 Green: change `select_duels`, the entry key, `fit_ratings`, `collect_cost`, the docstring, the exporter carry-over and the EV-90 validator. Green updates the EV-G6 bad copies. A missing `free` and a non-boolean `free` are bad copies. Owner role: jr-green. Evidence: commit `eceb522`. The PM made the change directly. The PM stopped Red at 2026-12-17 11:05, so no Red role and no Green role ran. The diff shows `select_duels`, `fit_ratings` and the EV-90 key list. The parts the diff does not show are listed in the PM change section.
-- [x] F3 Live run: run `python3 harness/duel_ratings.py publish` once on the live file. Report the entry count and the free entries to the PM. The data commit holds only `docs/assets/data/evidence.json`. Done when the published ratings hold free entries. Owner role: jr-green. Evidence: commit `eceb522`. The PM made the change directly. The live result: 3 published entries, 1 free (`hy4-flash-free` high build). The data sits in the same commit `eceb522`. The window runs 2026-09-18 to 2026-12-17.
-- [ ] Review A runs on `eceb522` (audit only), then closeout.
+- [x] F2 Green: change `select_duels`, the entry key, `fit_ratings`, `collect_cost`, the docstring, the exporter carry-over and the EV-90 validator. Green updates the EV-G6 bad copies. A missing `free` and a non-boolean `free` are bad copies. Owner role: jr-green. Evidence: commit `eceb522`. The PM made the change directly. The PM stopped Red at 2026-12-17 11:05, so no Red role and no Green role ran. The diff shows `select_duels`, `fit_ratings` and the EV-90 key list. The parts the diff does not show are listed in the PM change section. The PM commit did not make the docstring, the EV-G6 bad copies or the boolean check on `free`. They stay open in `measure/tech-debt.md`.
+- [x] F3 Live run: run `python3 harness/duel_ratings.py publish` once on the live file. Report the entry count and the free entries to the PM. Done when the published ratings hold free entries. Owner role: jr-green. Evidence: commit `eceb522`. The PM made the change directly. The live result: 3 published entries, 1 free (`hy4-flash-free` high build). The commit holds the code, the tests and the data together. The window runs 2026-09-18 to 2026-12-17.
+- [x] F4 Review A on `eceb522` (audit only). Evidence: runs 11737 and 11738 passed at 0c94fc0, duel d-11737, nonblocking findings in tech-debt.md. Owner role: review-a. Result files: `measure/runs/free_ratings_20261217/review-a-0c94fc0.json` and `measure/runs/free_ratings_20261217/review-a-duel-0c94fc0.json`.

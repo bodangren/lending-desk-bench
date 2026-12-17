@@ -2,319 +2,85 @@
 
 ## 2026-12-12 - site_prose closeout notes
 
-- Track: `site_prose_20261206`, archived to
-  `measure/archive/site_prose_20261206` at the pre-closeout HEAD `ef39b3b`.
-  The passing final acceptance
-  `measure/runs/site_prose_20261206/final-acceptance-ef39b3b.json` (run
-  10503, route `openai/gpt-6.2-sol#high`) binds the audited tree `ef39b3b`,
-  which equals the pre-closeout HEAD: the provenance matches. The first final
-  acceptance at `a00fdc9` failed with F1 to F4; the fix round closed all four.
-- F5 deferral: the removed `review.json` copy step of
-  `harness/model-guide/update.sh` (commit `48e0e57`). Stale rows are possible
-  only after a future new review score. The final acceptance records it as a
-  nonblocking note, owner-accepted by the orchestrator under the PM
-  instruction of 2026-12-12 13:30. It moves to the card
-  `review_json_refresh_20261212` (the orchestrator creates it). Fix: restore
-  the review JSON copy step without restoring either retired HTML page.
-- Review B round 4 notes at `6dd7259`
-  (`measure/runs/site_prose_20261206/review-b-6dd7259.json`):
-  - N4 [Nit] review-b: the range since 14a30f4 also carries picker_counts
-    commits. Their test constant at
-    harness/tests/meta/picker-counts-adversarial.test.ts:48 repeats the
-    absolute path /home/daniebo/Desktop/advantage-pr/scripts/jobs. The same
-    path is already tracked at f99d56d:harness/model-guide/ingest.py:44 and
-    harness/cron-daily.sh:759, and the file is a test outside docs/, so no
-    public exposure and no new host, username or credential. It is a
-    portability nit for that track, not for this phase.
-  - N5 [Nit] review-b: docs/results.html:301 interpolates delta.n,
-    delta.improved and delta.worse into innerHTML without escapeHtml or a
-    Number coercion (mean and median pass through toFixed, which throws on a
-    non-number). The base expression at db3e6ac:docs/results.html:312-314 did
-    the same. The values come from the committed same-origin benchmark.json;
-    the generator writes them as ints from len(pairs) and sum(1 ...)
-    (export-site-data.py:706-736). No user-controlled input reaches the line,
-    so the risk is nil today. A later change could wrap the three values in
-    Number(...) or escapeHtml(String(...)); this phase restores the base
-    behavior and need not.
-- Delta test file: `harness/site-tests/prose-budget-adversarial-delta.test.ts`
-  guards the printed Skills delta (values and signs). The adversarial round 3
-  note N1 (`prose-budget.test.ts:700` accepts `11 worse` when it expects
-  `1 worse`, a substring match) stays a test gap; the new delta suite catches
-  the worse-count mutation.
-- Final acceptance nonblocking notes N1 to N5
-  (`final-acceptance-ef39b3b.json`):
-  - N1 [Nit] Test debt: the fixture rule text, shared-note conditions, ranked
-    hero coverage, guide rebuild proof, and old preview/update expectations
-    remain disclosed in the plan and debt.
-  - N2 [Nit] UX debt: local Evidence scrolling, Results chart clipping, and
-    the missing live Models highlight remain recorded. R9 keeps the eight
-    unlinked base pages.
-  - N3 [Nit] Historical records: the early Review A binding lives in its log.
-    The early UX result mistypes phase_base_sha, but its baseline_sha and
-    audited_head_sha are valid.
-  - N4 [Nit] Late notes: the new delta suite catches the worse-count
-    mutation. Measure debt still lists the narrower substring gap and omits
-    the final Review B N5 note (recorded above).
-  - N5 [Nit] Docs contract: README.md:332 still describes the retired HTML
-    outputs. Do not use it as proof of the current candidate list.
-- Model-family overlaps (deviation, accepted by the orchestrator): Review A,
-  the adversarial pass, Review C and the UX review ran on
-  `openai/gpt-6.2-astra#high`, and the phase acceptances and the final
-  acceptance ran on `openai/gpt-6.2-sol#high` (family `openai`). The
-  `claude` family (`claude-agent/sonnet`) ran Green rounds 2 and 3, Review B
-  and the Phase 3c acceptance. The Green round of Phase 3c (tasks 3c.10 and
-  3c.11) ran on the family of Red round 3 (`deepseek`). The Phase 2 Green
-  family was never recorded. Each role still ran independently.
-- Spec review: five rounds (at `cc954e7`, `fdd4e8b`, `1d35a08`, `a5976d0` and
-  `025ba4e`) all ended `fail`; no spec review result passes. Rounds 3, 4 and
-  5 ran on `openai/gpt-6.2-sol#high` because the pick with `--not-family
-  openai` returned no route. The orchestrator accepted the amendments and
-  went on; the plan task 3b.1 records the history.
-- Lifecycle: the plan was restructured several times (Phases 3b, 3d and 3c
-  were added after Review A and the first final acceptance; tasks 3e.1 and
-  3e.2 became task 3c.12 and a workflow step). The picker_counts commits
-  interleaved with this track (`80f9193` and others) and the two tracks were
-  serialized; this track was paused while picker_counts closed out.
-- A9: the pre-move grep finds no tracked test, script or README that reads
-  `measure/tracks/site_prose_20261206`; only the track's own documents and its
-  run logs carry the path. `harness/site-tests/prose-budget.test.ts:2` names
-  the loose track id in a comment. The closeout runs the PROJECT_CHECKS and
-  PROJECT_TESTS values once through heavy-run; the full-suite evidence stays
-  the final acceptance gates at `ef39b3b` (72 files, 1631 tests, exit 0
-  each).
+- Track: `site_prose_20261206`, archived to `measure/archive/site_prose_20261206` at the pre-closeout HEAD `ef39b3b`. The passing final acceptance `measure/runs/site_prose_20261206/final-acceptance-ef39b3b.json` (run 10503, route `openai/gpt-6.2-sol#high`) binds the audited tree `ef39b3b`, which equals the pre-closeout HEAD: the provenance matches. The first final acceptance at `a00fdc9` failed with F1 to F4; the fix round closed all four.
+- F5 deferral: the removed `review.json` copy step of `harness/model-guide/update.sh` (commit `48e0e57`). Stale rows are possible only after a future new review score. The final acceptance records it as a nonblocking note, owner-accepted by the orchestrator under the PM instruction of 2026-12-12 13:30. It moves to the card `review_json_refresh_20261212` (the orchestrator creates it). Fix: restore the review JSON copy step without restoring either retired HTML page.
+- Review B round 4 notes at `6dd7259` (`measure/runs/site_prose_20261206/review-b-6dd7259.json`):
+  - N4 [Nit] review-b: the range since 14a30f4 also carries picker_counts commits. Their test constant at harness/tests/meta/picker-counts-adversarial.test.ts:48 repeats the absolute path /home/daniebo/Desktop/advantage-pr/scripts/jobs. The same path is already tracked at f99d56d:harness/model-guide/ingest.py:44 and harness/cron-daily.sh:759, and the file is a test outside docs/, so no public exposure and no new host, username or credential. It is a portability nit for that track, not for this phase.
+  - N5 [Nit] review-b: docs/results.html:301 interpolates delta.n, delta.improved and delta.worse into innerHTML without escapeHtml or a Number coercion (mean and median pass through toFixed, which throws on a non-number). The base expression at db3e6ac:docs/results.html:312-314 did the same. The values come from the committed same-origin benchmark.json; the generator writes them as ints from len(pairs) and sum(1 ...) (export-site-data.py:706-736). No user-controlled input reaches the line, so the risk is nil today. A later change could wrap the three values in Number(...) or escapeHtml(String(...)); this phase restores the base behavior and need not.
+- Delta test file: `harness/site-tests/prose-budget-adversarial-delta.test.ts` guards the printed Skills delta (values and signs). The adversarial round 3 note N1 (`prose-budget.test.ts:700` accepts `11 worse` when it expects `1 worse`, a substring match) stays a test gap; the new delta suite catches the worse-count mutation.
+- Final acceptance nonblocking notes N1 to N5 (`final-acceptance-ef39b3b.json`):
+  - N1 [Nit] Test debt: the fixture rule text, shared-note conditions, ranked hero coverage, guide rebuild proof, and old preview/update expectations remain disclosed in the plan and debt.
+  - N2 [Nit] UX debt: local Evidence scrolling, Results chart clipping, and the missing live Models highlight remain recorded. R9 keeps the eight unlinked base pages.
+  - N3 [Nit] Historical records: the early Review A binding lives in its log. The early UX result mistypes phase_base_sha, but its baseline_sha and audited_head_sha are valid.
+  - N4 [Nit] Late notes: the new delta suite catches the worse-count mutation. Measure debt still lists the narrower substring gap and omits the final Review B N5 note (recorded above).
+  - N5 [Nit] Docs contract: README.md:332 still describes the retired HTML outputs. Do not use it as proof of the current candidate list.
+- Model-family overlaps (deviation, accepted by the orchestrator): Review A, the adversarial pass, Review C and the UX review ran on `openai/gpt-6.2-astra#high`, and the phase acceptances and the final acceptance ran on `openai/gpt-6.2-sol#high` (family `openai`). The `claude` family (`claude-agent/sonnet`) ran Green rounds 2 and 3, Review B and the Phase 3c acceptance. The Green round of Phase 3c (tasks 3c.10 and 3c.11) ran on the family of Red round 3 (`deepseek`). The Phase 2 Green family was never recorded. Each role still ran independently.
+- Spec review: five rounds (at `cc954e7`, `fdd4e8b`, `1d35a08`, `a5976d0` and `025ba4e`) all ended `fail`; no spec review result passes. Rounds 3, 4 and 5 ran on `openai/gpt-6.2-sol#high` because the pick with `--not-family openai` returned no route. The orchestrator accepted the amendments and went on; the plan task 3b.1 records the history.
+- Lifecycle: the plan was restructured several times (Phases 3b, 3d and 3c were added after Review A and the first final acceptance; tasks 3e.1 and 3e.2 became task 3c.12 and a workflow step). The picker_counts commits interleaved with this track (`80f9193` and others) and the two tracks were serialized; this track was paused while picker_counts closed out.
+- A9: the pre-move grep finds no tracked test, script or README that reads `measure/tracks/site_prose_20261206`; only the track's own documents and its run logs carry the path. `harness/site-tests/prose-budget.test.ts:2` names the loose track id in a comment. The closeout runs the PROJECT_CHECKS and PROJECT_TESTS values once through heavy-run; the full-suite evidence stays the final acceptance gates at `ef39b3b` (72 files, 1631 tests, exit 0 each).
 
 ## 2026-12-12 - picker_counts closeout notes
 
-- Track: `picker_counts_20261212`, archived to
-  `measure/archive/picker_counts_20261212` at the pre-closeout HEAD
-  `43d1ed0`. The passing final acceptance
-  `measure/runs/picker_counts_20261212/final-acceptance-43d1ed0.json` binds
-  the audited tree `43d1ed0`, which equals the pre-closeout HEAD: the
-  provenance matches.
-- Deviations of the track lifecycle: model-family overlaps (Review A and the
-  adversarial pass both on `glm-5.4`; the phase acceptances and the final
-  acceptance on `openai/gpt-6.2-sol`), and the interleaved site_prose commits
-  (`80f9193` and others) that forced the audit rebinds and the serialization
-  of the two tracks.
-- A9: the pre-move grep finds no tracked test or script that reads
-  `measure/tracks/picker_counts_20261212`; only the track's own documents
-  and its run logs carry the path. The closeout runs the section 7 project
-  gates once through heavy-run; the full-suite evidence stays the final
-  acceptance gates at `eb30f76` (72 files, 1631 tests, exit 0 each).
+- Track: `picker_counts_20261212`, archived to `measure/archive/picker_counts_20261212` at the pre-closeout HEAD `43d1ed0`. The passing final acceptance `measure/runs/picker_counts_20261212/final-acceptance-43d1ed0.json` binds the audited tree `43d1ed0`, which equals the pre-closeout HEAD: the provenance matches.
+- Deviations of the track lifecycle: model-family overlaps (Review A and the adversarial pass both on `glm-5.4`; the phase acceptances and the final acceptance on `openai/gpt-6.2-sol`), and the interleaved site_prose commits (`80f9193` and others) that forced the audit rebinds and the serialization of the two tracks.
+- A9: the pre-move grep finds no tracked test or script that reads `measure/tracks/picker_counts_20261212`; only the track's own documents and its run logs carry the path. The closeout runs the section 7 project gates once through heavy-run; the full-suite evidence stays the final acceptance gates at `eb30f76` (72 files, 1631 tests, exit 0 each).
 
 ## 2026-12-12 - picker_counts audit notes (a00fdc9)
 
 - Track: `picker_counts_20261212`. Phase 2 audit round at HEAD `a00fdc9`.
-- Review A route: `volcengine-agent-plan/glm-5.4#high`, run_id 10411. Result
-  file: `measure/runs/picker_counts_20261212/review-a-a00fdc9.json`. Status:
-  pass; no blocking finding. These notes are the nonblocking findings.
-- RA-P2-1 [Minor] review-a: The two logic gates do not run
-  harness/schedule-tests/ingest-known.test.ts. The gate command is
-  `vitest run tests/meta`, and the file sits in `schedule-tests`. The FR-1
-  case and the T18d case (the FR-3 schema case) are in that file. Thus the
-  gates give no proof of FR-1 at the audited HEAD. This audit ran the file
-  once through heavy-run: exit 0, 4 passed. Record this run in the task 3.1
-  evidence. Add the file to a gate in a later test-only change.
-- RA-P2-2 [Minor] review-a: Task 2.4 of the plan states `new_red` 0 and exit
-  0 for each gate. Each gate log holds the labeled lines
-  `Test Files  71 passed (71)` and `Tests  1617 passed (1617)`. Each log
-  holds no `new_red` line and no exit-code line. The claims agree with the
-  labeled summaries. The exit codes rest on the report of the Green role.
-- RA-P2-3 [Minor] review-a: Two public task rows of
-  docs/assets/data/real-work.json hold tasks and `known: null`:
-  `opencode/deepseek-v4.1-flash#high` (build, 6 tasks) and
-  `opencode/subq-savant-1.4-free` (build, 2 tasks).
-  harness/model-guide/real-work.ts:599 writes null when one row of the group
-  has no `known` field. The result is 17 of 19 public task rows with a known
-  task (359 of 382 tasks). The bench ingest reads 26 of 26 groups with a
-  known task (367 of 382 tasks). The builder is outside the scope of this
-  track. Send this row to measure/tech-debt.md.
-- RA-P2-4 [Note] review-a: Commit 11018bf changed three public files in
-  addition to evidence.json: docs/assets/data/real-work.json,
-  docs/assets/data/model-guide.json, and docs/index.html. The rebuild moved
-  daily numbers that the facts-changed list of the Green log does not name:
-  the rate or the count of 4 top picks, the producer rank of
-  muse-spark-1.3-contributor (5 to none), one new checker route
-  (gpt-6.2-astra), and 3 evidence dates. No pick model changed. A later push
-  put these files on origin/main at 97b80a5. The plan rebuild command
-  produces these files by design. Record the changed public numbers in the
-  facts-changed list of the track.
-- RA-P2-5 [Nit] review-a: The order `accepted <= known` no longer holds by
-  construction. A task with a PASS acceptance and no verdict on its own
-  round reads accepted and not known. The Green role removed the claim from
-  the docstring of `task_counts`. The rebuilt files hold no such row: 0 of
-  19 public task rows in real-work.json, 0 of 110 task rows in
-  evidence.json, and 0 of 26 ingest rows break the order.
-- RA-P2-6 [Nit] review-a: harness/model-guide/ingest.py:131 counts a task as
-  known only when the field is the Python value `True`. The value 1 or the
-  text `true` reads as not known. The field is always a bool from
-  `outcomes_tasks.py` line 494, so the rule is safe with the task list of
-  today.
-- RA-P2-7 [Minor] review-a: The query now names the `notes` column, so a
-  runs table without that column stops the export. An in-memory table
-  without the column gives `OperationalError no such column: notes` on the
-  query of AC-1. Before this track the same table exported. The adversarial
-  round records the same result (ADV-P2-1) and pins the refusal with case
-  ADV-PC-6. The live database holds the column. Keep this note with
-  ADV-P2-1.
-- Adversarial route: `volcengine-agent-plan/glm-5.4#high`, run_id 10412; the
-  same family as Review A. The brief records the overlap, and no other route
-  fitted. Result file:
-  `measure/runs/picker_counts_20261212/adversarial-a00fdc9.json`. Status:
-  pass; no blocking finding. 14 cases in
-  harness/tests/meta/picker-counts-adversarial.test.ts (tests commit
-  `9a6e06e`), all pass.
-- ADV-P2-1 [Note] adversarial-testing: A database without the `notes` column
-  now stops the export. `read_outcomes_db` raises
-  `outcomes-db: cannot read table runs: no such column: notes`, the exporter
-  exits 2, and it writes no file. Before this track the same table exported,
-  because the query did not name `notes`. The oldest commit of
-  `scripts/jobs/outcomes_db.py` that holds the text `notes` is c0b00cfa of
-  2026-11-07 (the first outcomes database commit), and the hand-off names no
-  old database. ADV-PC-6 pins the refusal and a control with the column
-  added. Judgment: no action for this track.
-- ADV-P2-2 [Major] adversarial-testing: A task with a PASS acceptance and no
-  verdict on its own round makes its build row not counted. Reproduction 1
-  (ADV-PC-8, the real ingest on a fixture): task 1.1 has a work round with
-  no verdict and a PASS acceptance; task 1.2 has both. The producer row
-  reads tasks 2, accepted 2, known 1. Reproduction 2 (ADV-PC-9, the real
-  exporter): a `producer_routes` build row with tasks 6, accepted 6, known 5
-  reads `counted` false with the reason `accepted, known and tasks out of
-  order`; the same row with known 6 reads `counted` true. The order rule is
-  at harness/export-evidence.py:1289-1292 and dates from 4bf3cb92. Before
-  this track the gate-list rule gave each accepted task a known count, so
-  the rule did not fire on an accepted task. FR-1 keeps the meaning of
-  accepted (spec), so ADV-PC-8 and ADV-PC-9 pin the behavior and pass. The
-  public files hold no such row at a00fdc9 (review-a, RA-P2-5: 0 of 19, 0 of
-  110 and 0 of 26). Decision for the PM: a coder group that holds one
-  accepted task without a verdict loses its build row from the counted set.
-  Send the item to measure/tech-debt.md or to the PM.
-- ADV-P2-3 [Nit] adversarial-testing: The new file sits in tests/meta, so
-  the two logic gates now run it. The gates thus run direct FR-1 cases
-  (ADV-PC-7) for the first time. The file
-  harness/schedule-tests/ingest-known.test.ts and the full-ingest case
-  ADV-PC-8 of the new file still run only when a role names the file. The
-  next gate run holds one test file more than the 71 of plan task 2.4 and 14
-  tests more than the 1617.
-- facts changed for the PM: bench known count of the public real-work file
-  102 -> 359 of 382 tasks; the three public data files (real-work.json,
-  model-guide.json, evidence.json) moved daily numbers in the rebuild
-  (RA-P2-4).
+- Review A route: `volcengine-agent-plan/glm-5.4#high`, run_id 10411. Result file: `measure/runs/picker_counts_20261212/review-a-a00fdc9.json`. Status: pass; no blocking finding. These notes are the nonblocking findings.
+- RA-P2-1 [Minor] review-a: The two logic gates do not run harness/schedule-tests/ingest-known.test.ts. The gate command is `vitest run tests/meta`, and the file sits in `schedule-tests`. The FR-1 case and the T18d case (the FR-3 schema case) are in that file. Thus the gates give no proof of FR-1 at the audited HEAD. This audit ran the file once through heavy-run: exit 0, 4 passed. Record this run in the task 3.1 evidence. Add the file to a gate in a later test-only change.
+- RA-P2-2 [Minor] review-a: Task 2.4 of the plan states `new_red` 0 and exit 0 for each gate. Each gate log holds the labeled lines `Test Files  71 passed (71)` and `Tests  1617 passed (1617)`. Each log holds no `new_red` line and no exit-code line. The claims agree with the labeled summaries. The exit codes rest on the report of the Green role.
+- RA-P2-3 [Minor] review-a: Two public task rows of docs/assets/data/real-work.json hold tasks and `known: null`: `opencode/deepseek-v4.1-flash#high` (build, 6 tasks) and `opencode/subq-savant-1.4-free` (build, 2 tasks). harness/model-guide/real-work.ts:599 writes null when one row of the group has no `known` field. The result is 17 of 19 public task rows with a known task (359 of 382 tasks). The bench ingest reads 26 of 26 groups with a known task (367 of 382 tasks). The builder is outside the scope of this track. Send this row to measure/tech-debt.md.
+- RA-P2-4 [Note] review-a: Commit 11018bf changed three public files in addition to evidence.json: docs/assets/data/real-work.json, docs/assets/data/model-guide.json, and docs/index.html. The rebuild moved daily numbers that the facts-changed list of the Green log does not name: the rate or the count of 4 top picks, the producer rank of muse-spark-1.3-contributor (5 to none), one new checker route (gpt-6.2-astra), and 3 evidence dates. No pick model changed. A later push put these files on origin/main at 97b80a5. The plan rebuild command produces these files by design. Record the changed public numbers in the facts-changed list of the track.
+- RA-P2-5 [Nit] review-a: The order `accepted <= known` no longer holds by construction. A task with a PASS acceptance and no verdict on its own round reads accepted and not known. The Green role removed the claim from the docstring of `task_counts`. The rebuilt files hold no such row: 0 of 19 public task rows in real-work.json, 0 of 110 task rows in evidence.json, and 0 of 26 ingest rows break the order.
+- RA-P2-6 [Nit] review-a: harness/model-guide/ingest.py:131 counts a task as known only when the field is the Python value `True`. The value 1 or the text `true` reads as not known. The field is always a bool from `outcomes_tasks.py` line 494, so the rule is safe with the task list of today.
+- RA-P2-7 [Minor] review-a: The query now names the `notes` column, so a runs table without that column stops the export. An in-memory table without the column gives `OperationalError no such column: notes` on the query of AC-1. Before this track the same table exported. The adversarial round records the same result (ADV-P2-1) and pins the refusal with case ADV-PC-6. The live database holds the column. Keep this note with ADV-P2-1.
+- Adversarial route: `volcengine-agent-plan/glm-5.4#high`, run_id 10412; the same family as Review A. The brief records the overlap, and no other route fitted. Result file: `measure/runs/picker_counts_20261212/adversarial-a00fdc9.json`. Status: pass; no blocking finding. 14 cases in harness/tests/meta/picker-counts-adversarial.test.ts (tests commit `9a6e06e`), all pass.
+- ADV-P2-1 [Note] adversarial-testing: A database without the `notes` column now stops the export. `read_outcomes_db` raises `outcomes-db: cannot read table runs: no such column: notes`, the exporter exits 2, and it writes no file. Before this track the same table exported, because the query did not name `notes`. The oldest commit of `scripts/jobs/outcomes_db.py` that holds the text `notes` is c0b00cfa of 2026-11-07 (the first outcomes database commit), and the hand-off names no old database. ADV-PC-6 pins the refusal and a control with the column added. Judgment: no action for this track.
+- ADV-P2-2 [Major] adversarial-testing: A task with a PASS acceptance and no verdict on its own round makes its build row not counted. Reproduction 1 (ADV-PC-8, the real ingest on a fixture): task 1.1 has a work round with no verdict and a PASS acceptance; task 1.2 has both. The producer row reads tasks 2, accepted 2, known 1. Reproduction 2 (ADV-PC-9, the real exporter): a `producer_routes` build row with tasks 6, accepted 6, known 5 reads `counted` false with the reason `accepted, known and tasks out of order`; the same row with known 6 reads `counted` true. The order rule is at harness/export-evidence.py:1289-1292 and dates from 4bf3cb92. Before this track the gate-list rule gave each accepted task a known count, so the rule did not fire on an accepted task. FR-1 keeps the meaning of accepted (spec), so ADV-PC-8 and ADV-PC-9 pin the behavior and pass. The public files hold no such row at a00fdc9 (review-a, RA-P2-5: 0 of 19, 0 of 110 and 0 of 26). Decision for the PM: a coder group that holds one accepted task without a verdict loses its build row from the counted set. Send the item to measure/tech-debt.md or to the PM.
+- ADV-P2-3 [Nit] adversarial-testing: The new file sits in tests/meta, so the two logic gates now run it. The gates thus run direct FR-1 cases (ADV-PC-7) for the first time. The file harness/schedule-tests/ingest-known.test.ts and the full-ingest case ADV-PC-8 of the new file still run only when a role names the file. The next gate run holds one test file more than the 71 of plan task 2.4 and 14 tests more than the 1617.
+- facts changed for the PM: bench known count of the public real-work file 102 -> 359 of 382 tasks; the three public data files (real-work.json, model-guide.json, evidence.json) moved daily numbers in the rebuild (RA-P2-4).
 - Status: non-blocking.
 
 ## 2026-12-12 - site_prose Phase 3c audit notes (062ce15)
 
 - Track: `site_prose_20261206`. Phase 3b audit round at HEAD `062ce15`.
-- Review A route: `openai/gpt-6.2-sol#high`, run_id 10281. Result file:
-  `measure/runs/site_prose_20261206/review-a-062ce15.json`. Status: fail;
-  blocking F2, F3, F10, F11 and F12. These notes are the nonblocking findings.
-- F6 [Major] review-a: The fixture rule now describes the agreed tokenizer and
-  counted text. The test hardcodes the rule at
-  harness/site-tests/prose-budget.test.ts:95-146 and never reads FIXTURE.rule.
-  Rationale: FR-9 and AC-1 require the test to read that definition, so the
-  original wording mismatch is fixed but drift can recur.
-- F7 [Major] review-a: Static hero ledes now have coverage, but
-  harness/site-tests/prose-budget.test.ts:312-325 checks the fallback on every
-  model page without evaluating the render branch. Rationale: Six model pages
-  render it at HEAD. Twelve render empty ranked summaries. Eight reach the
-  model-not-found path before the summary assignment. The test does not cover
-  the ranked branch when it holds text.
-- F8 [Major] review-a: Muted literals and benchmark domain prose now have
-  coverage, but the collector skips interpolation at
-  harness/site-tests/prose-budget.test.ts:249-252. It misses the rendered track
-  ledes and Skills delta. The shared-note case at :419-438 also ignores file and
-  condition. Rationale: The tracks.json history note is counted, but a
-  same-length invalid replacement can pass the shape check.
-- F9 [Major] review-a: The kicker and footer caveat still sit outside the
-  deletion set R1–R6. Plan task 3c.8 and spec A3 explicitly defer both
-  decisions. Rationale: This audit does not need either decision to evaluate
-  Phase 3b.
-- F13 [Nit] review-a: Plan task 3b.3 says the five deleted values saved 19
-  counted words, but they saved 18 under the committed path list. The tracks
-  executor note was never in that list. Rationale: The independent count and
-  currentCount still agree.
-- Review B route: `opencode/deepseek-v4.1-flash#high`, run_id 10284. Result
-  file: `measure/runs/site_prose_20261206/review-b-062ce15.json`. Status: pass.
-- F1 [Minor] review-b: FR-2/A2 require the results.html failure-mode block to
-  return to the base text and base markup. The markup is restored (ul/li at
-  docs/results.html:293-295) and the live failure-mode lines are the base lines,
-  but the dormant empty-state text is gone: base db3e6ac had
-  `${modes.join("") || "<li>No failure modes.</li>"}` and HEAD has
-  `${modes.join("")}`. The block shows the failure modes, so K2 holds; the
-  removed string appears only when no mode exists, and plan 3b.3 discloses the
-  removal as a deviation with a possible Mid Red retry. A strict reading of A2
-  still misses the base text.
-- F2 [Minor] review-b: plan 3b.3 requires the index guide note to be rebuilt
-  through the model-guide pipeline. Green changed the note in
-  harness/model-guide/pages/guide-section.html:4 and in docs/index.html:36 by
-  hand and did not run the pipeline (Green log deviation). The two lines agree,
-  and preview.sh bases the index on the live docs/index.html (preview.sh:274),
-  so the next pipeline run keeps the new note; byte equality of a rebuilt
-  section is unverified here.
-- F3 [Nit] review-b: Phase 2 commit cbfbb9a changed
-  docs/assets/data/bugfix.json (generated_at only, no prose and no number), and
-  bugfix.json is outside the Governed files. Phase 3b and HEAD
-  45a6ec6..062ce15 keep the file unchanged, and the Green log records that the
-  export's write was restored. No value moved; record for scope honesty.
-- F4 [Nit] review-b: the eight hand-edited model pages hold ids that appear
-  nowhere in benchmark.json or its history, so each page throws "Model not
-  found: <id>" at runtime (docs/models/hy3.html:55, copied). The condition
-  exists at base db3e6ac (the pages exist, the ids are absent), so the track did
-  not introduce it; R9 is the owner decision to delete or keep them.
-- F5 [Nit] review-b: one historical reference to benchmark.arms.b survives in
-  /home/daniebo/Desktop/advantage-pr/measure/reports/paper1-data/trial-evidence.csv:42
-  as the provenance text of a count definition. It is a static report line and
-  not a reader of the live file; no code reads the removed values.
-- Review C route: `opencode/hy4-flash-free#high`, run_id 10282. Result file:
-  `measure/runs/site_prose_20261206/review-c-062ce15.json`. Status: pass.
-- Review C records no nonblocking finding and no test-strategy, live-contract,
-  prod-wiring or route-parity violation.
+- Review A route: `openai/gpt-6.2-sol#high`, run_id 10281. Result file: `measure/runs/site_prose_20261206/review-a-062ce15.json`. Status: fail; blocking F2, F3, F10, F11 and F12. These notes are the nonblocking findings.
+- F6 [Major] review-a: The fixture rule now describes the agreed tokenizer and counted text. The test hardcodes the rule at harness/site-tests/prose-budget.test.ts:95-146 and never reads FIXTURE.rule. Rationale: FR-9 and AC-1 require the test to read that definition, so the original wording mismatch is fixed but drift can recur.
+- F7 [Major] review-a: Static hero ledes now have coverage, but harness/site-tests/prose-budget.test.ts:312-325 checks the fallback on every model page without evaluating the render branch. Rationale: Six model pages render it at HEAD. Twelve render empty ranked summaries. Eight reach the model-not-found path before the summary assignment. The test does not cover the ranked branch when it holds text.
+- F8 [Major] review-a: Muted literals and benchmark domain prose now have coverage, but the collector skips interpolation at harness/site-tests/prose-budget.test.ts:249-252. It misses the rendered track ledes and Skills delta. The shared-note case at :419-438 also ignores file and condition. Rationale: The tracks.json history note is counted, but a same-length invalid replacement can pass the shape check.
+- F9 [Major] review-a: The kicker and footer caveat still sit outside the deletion set R1–R6. Plan task 3c.8 and spec A3 explicitly defer both decisions. Rationale: This audit does not need either decision to evaluate Phase 3b.
+- F13 [Nit] review-a: Plan task 3b.3 says the five deleted values saved 19 counted words, but they saved 18 under the committed path list. The tracks executor note was never in that list. Rationale: The independent count and currentCount still agree.
+- Review B route: `opencode/deepseek-v4.1-flash#high`, run_id 10284. Result file: `measure/runs/site_prose_20261206/review-b-062ce15.json`. Status: pass.
+- F1 [Minor] review-b: FR-2/A2 require the results.html failure-mode block to return to the base text and base markup. The markup is restored (ul/li at docs/results.html:293-295) and the live failure-mode lines are the base lines, but the dormant empty-state text is gone: base db3e6ac had `${modes.join("") || "<li>No failure modes.</li>"}` and HEAD has `${modes.join("")}`. The block shows the failure modes, so K2 holds; the removed string appears only when no mode exists, and plan 3b.3 discloses the removal as a deviation with a possible Mid Red retry. A strict reading of A2 still misses the base text.
+- F2 [Minor] review-b: plan 3b.3 requires the index guide note to be rebuilt through the model-guide pipeline. Green changed the note in harness/model-guide/pages/guide-section.html:4 and in docs/index.html:36 by hand and did not run the pipeline (Green log deviation). The two lines agree, and preview.sh bases the index on the live docs/index.html (preview.sh:274), so the next pipeline run keeps the new note; byte equality of a rebuilt section is unverified here.
+- F3 [Nit] review-b: Phase 2 commit cbfbb9a changed docs/assets/data/bugfix.json (generated_at only, no prose and no number), and bugfix.json is outside the Governed files. Phase 3b and HEAD 45a6ec6..062ce15 keep the file unchanged, and the Green log records that the export's write was restored. No value moved; record for scope honesty.
+- F4 [Nit] review-b: the eight hand-edited model pages hold ids that appear nowhere in benchmark.json or its history, so each page throws "Model not found: <id>" at runtime (docs/models/hy3.html:55, copied). The condition exists at base db3e6ac (the pages exist, the ids are absent), so the track did not introduce it; R9 is the owner decision to delete or keep them.
+- F5 [Nit] review-b: one historical reference to benchmark.arms.b survives in /home/daniebo/Desktop/advantage-pr/measure/reports/paper1-data/trial-evidence.csv:42 as the provenance text of a count definition. It is a static report line and not a reader of the live file; no code reads the removed values.
+- Review C route: `opencode/hy4-flash-free#high`, run_id 10282. Result file: `measure/runs/site_prose_20261206/review-c-062ce15.json`. Status: pass.
+- Review C records no nonblocking finding and no test-strategy, live-contract, prod-wiring or route-parity violation.
 
 ## 2026-12-12 - go_catalog closeout notes
 
 - Owner: `orchestrator`.
 - Source: `measure/runs/go_catalog_20261203/final-acceptance-5e26ea0.json`.
 - Source log: `measure/runs/go_catalog_20261203/final-acceptance-5e26ea0.log`.
-- The track closed on 2026-12-12. No plan task waits on a human, so the
-  archived plan holds no deferred task and no open task.
-- Final acceptance N7 (metadata lane label): `metadata.json` says
-  `"lane": "light"`. The track ran full phases, gates and a final acceptance,
-  and the final acceptance passed at the audited tree `5e26ea0`. The lane
-  label stays as the orchestrator brief requires. A later track that runs a
-  full final acceptance should set the lane label that matches its lane.
-- Final acceptance N8 (test-strategy fidelity):
-  `harness/go-catalog.ts:563` sets `deepseek_rate` to the literal `off-peak`
-  instead of reading `harness/go-pricing.json`. The frozen table at
-  `harness/go-pricing.json:9` holds the same value, so the recost output and
-  every test stay unchanged. The fix shape is to read the frozen table.
-- Final acceptance N3 (record): the Phase 4 acceptance saved no raw
-  `accept-p4-*.log` gate log. The final acceptance reran both gates at
-  `5e26ea0` and reproduced 71 files and 1615 tests, so the gate claim is
-  verified. The durable record gap stays open.
-- Final acceptance N4 (record): `PROJECT_LINT`, `PROJECT_CHECKS` and
-  `PROJECT_TESTS` are unset in this repository, and `measure/gates.json` and
-  `measure/doctor.sh` do not exist. The repository gates live in `AGENTS.md`
-  as `npm run test:meta:logic` and `BENCH_TRACK=change npm run test:meta:logic`.
-- Final acceptance N9 (environment): the enabled nightly timer published the
-  site data as `eea9bd9`, and the PM merge `9058ca1` brought it into the
-  branch. The orchestrator waiver of 2026-12-12 01:30 ICT covers that delta.
-  The closeout touched no timer and no site data file.
-- A9 (record): the archive move changes no test. No test, script or fixture
-  reads `measure/tracks/go_catalog_20261203`. The root `tech-debt.md` line 637
-  names the pre-archive plan path in a finding closed on 2026-12-05; it is a
-  historic note and no code reads it.
+- The track closed on 2026-12-12. No plan task waits on a human, so the archived plan holds no deferred task and no open task.
+- Final acceptance N7 (metadata lane label): `metadata.json` says `"lane": "light"`. The track ran full phases, gates and a final acceptance, and the final acceptance passed at the audited tree `5e26ea0`. The lane label stays as the orchestrator brief requires. A later track that runs a full final acceptance should set the lane label that matches its lane.
+- Final acceptance N8 (test-strategy fidelity): `harness/go-catalog.ts:563` sets `deepseek_rate` to the literal `off-peak` instead of reading `harness/go-pricing.json`. The frozen table at `harness/go-pricing.json:9` holds the same value, so the recost output and every test stay unchanged. The fix shape is to read the frozen table.
+- Final acceptance N3 (record): the Phase 4 acceptance saved no raw `accept-p4-*.log` gate log. The final acceptance reran both gates at `5e26ea0` and reproduced 71 files and 1615 tests, so the gate claim is verified. The durable record gap stays open.
+- Final acceptance N4 (record): `PROJECT_LINT`, `PROJECT_CHECKS` and `PROJECT_TESTS` are unset in this repository, and `measure/gates.json` and `measure/doctor.sh` do not exist. The repository gates live in `AGENTS.md` as `npm run test:meta:logic` and `BENCH_TRACK=change npm run test:meta:logic`.
+- Final acceptance N9 (environment): the enabled nightly timer published the site data as `eea9bd9`, and the PM merge `9058ca1` brought it into the branch. The orchestrator waiver of 2026-12-12 01:30 ICT covers that delta. The closeout touched no timer and no site data file.
+- A9 (record): the archive move changes no test. No test, script or fixture reads `measure/tracks/go_catalog_20261203`. The root `tech-debt.md` line 637 names the pre-archive plan path in a finding closed on 2026-12-05; it is a historic note and no code reads it.
 - Status: non-blocking. Every item above is a record note or a fidelity note.
 
 ## 2026-12-11 - Deferred work from bench_evidence_20261207 closeout
 
 - Owner: `orchestrator`.
 - The track closed on 2026-12-11 with two dated waits still open.
-- Deferred from bench_evidence_20261207: 1.32 Write FR-18 after revision 6
-  publishes. The tests repeats of FR-18 wait for the Go reset of
-  2026-12-18 and then publish revision 11 of the tests suite.
-- Deferred from bench_evidence_20261207: 3.4 Part C build (duel ratings in
-  the exporter and the `ratings` entries). It waits for the expected second
-  card with the duel result format and for the Part C date of 2026-12-20.
+- Deferred from bench_evidence_20261207: 1.32 Write FR-18 after revision 6 publishes. The tests repeats of FR-18 wait for the Go reset of 2026-12-18 and then publish revision 11 of the tests suite.
+- Deferred from bench_evidence_20261207: 3.4 Part C build (duel ratings in the exporter and the `ratings` entries). It waits for the expected second card with the duel result format and for the Part C date of 2026-12-20.
 - Status: non-blocking; both lines stay visible in the archived plan.
 
 ## 2026-12-10 - Phase 2d and 2e acceptance notes
@@ -322,116 +88,65 @@
 - Owner: `bench_evidence`.
 - Source: `measure/runs/bench_evidence_20261207/phase-acceptance-p2e-a9afd6c.json`.
 - Source log: `measure/runs/bench_evidence_20261207/phase-acceptance-p2e-a9afd6c.log`.
-- No test asserts the pick facts or `watch_events` in the FR-25 skip-day
-  record. Row R-SK-1 asserts the date, the reason and the run ids only.
-  The code writes both facts, so the gap is test meaning only.
-- The Phase 2d Red route is not recorded. The log
-  `measure/runs/bench_evidence_20261207/red-p2d-d1fa94c.log` holds no model
-  route. The family rule of tasks 2.35 to 2.38 cannot be shown for Phase 2d.
-- Tasks 2.26 to 2.29 hold no role-gate line. Their role logs hold no
-  role-gate exit code, so the record gap stays here.
-- FR-25 was not exercised live on day 1. The day was a picked day stopped by
-  the Go guard, so the skip-day path had no live run.
+- No test asserts the pick facts or `watch_events` in the FR-25 skip-day record. Row R-SK-1 asserts the date, the reason and the run ids only. The code writes both facts, so the gap is test meaning only.
+- The Phase 2d Red route is not recorded. The log `measure/runs/bench_evidence_20261207/red-p2d-d1fa94c.log` holds no model route. The family rule of tasks 2.35 to 2.38 cannot be shown for Phase 2d.
+- Tasks 2.26 to 2.29 hold no role-gate line. Their role logs hold no role-gate exit code, so the record gap stays here.
+- FR-25 was not exercised live on day 1. The day was a picked day stopped by the Go guard, so the skip-day path had no live run.
 - Status: non-blocking.
 
 ## 2026-12-10 - Phase 2e second round notes
 
 - Owner: `bench_evidence`.
-- Source: `measure/runs/bench_evidence_20261207/review-a-p2e-2399332.json`,
-  `review-b-p2e-2399332.json`, `review-c-p2e-2399332.json`, and
-  `adversarial-p2e-2399332.json`.
+- Source: `measure/runs/bench_evidence_20261207/review-a-p2e-2399332.json`, `review-b-p2e-2399332.json`, `review-c-p2e-2399332.json`, and `adversarial-p2e-2399332.json`.
 - Source logs use the matching `.log` filenames.
-- Review A F1: no case observes the day-2 revision.
-  ADV-DT-23 now covers three days.
-- Review B B-F5: a dirty `evidence.json` is read as the previous document with
-  a light check.
-- B-F6: the working-tree read and the `--previous` read judge one document
-  differently.
-  The revision can repeat or fall.
-- B-F7: this note overlaps Review A F1.
-  Rows ADV-DT-16 to ADV-DT-26 now cover it.
-- Review C N1: `--job-output` has no help string
-  (`harness/export-evidence.py` near line 388).
-- N2: `harness/standing-routine.md` lines 17 to 24 and `README.md` lines 318
-  to 322 omit the dirty-tree rule, the flag and the seven paths.
-- N3: a stale comment at `harness/tests/meta/evidence-file.test.ts` near lines
-  1051 to 1052 states the pre-amendment rule.
+- Review A F1: no case observes the day-2 revision. ADV-DT-23 now covers three days.
+- Review B B-F5: a dirty `evidence.json` is read as the previous document with a light check.
+- B-F6: the working-tree read and the `--previous` read judge one document differently. The revision can repeat or fall.
+- B-F7: this note overlaps Review A F1. Rows ADV-DT-16 to ADV-DT-26 now cover it.
+- Review C N1: `--job-output` has no help string (`harness/export-evidence.py` near line 388).
+- N2: `harness/standing-routine.md` lines 17 to 24 and `README.md` lines 318 to 322 omit the dirty-tree rule, the flag and the seven paths.
+- N3: a stale comment at `harness/tests/meta/evidence-file.test.ts` near lines 1051 to 1052 states the pre-amendment rule.
 - N4: `test-strategy.md` 7.8 names no ADV-DT-1 to ADV-DT-10 row.
 - N5: no row forces exit 3 with the flag.
-- Adversarial F1: a tampered or stale working-tree previous `evidence.json`
-  keeps a withdrawn mark sticky.
-  A bad revision such as `"9"` lowers the published revision 2 to 1.
-  Fix shape: validate the previous document by schema == `"bench-evidence/1"`
-  and fail closed on a bad revision.
-  A foreign or placeholder file at the output path must keep the ignore
-  behavior, or ADV-DT-29 breaks.
-  Two red rows ADV-DT-21 and ADV-DT-30 were removed.
-  Their text is in the appendix of
-  `measure/runs/bench_evidence_20261207/adversarial-p2e-2399332.log`.
+- Adversarial F1: a tampered or stale working-tree previous `evidence.json` keeps a withdrawn mark sticky. A bad revision such as `"9"` lowers the published revision 2 to 1. Fix shape: validate the previous document by schema == `"bench-evidence/1"` and fail closed on a bad revision. A foreign or placeholder file at the output path must keep the ignore behavior, or ADV-DT-29 breaks. Two red rows ADV-DT-21 and ADV-DT-30 were removed. Their text is in the appendix of `measure/runs/bench_evidence_20261207/adversarial-p2e-2399332.log`.
 - Adversarial F2: a tampered whole number is carried into the publication.
-- Adversarial F3: the post-push fast-forward is refused behind `|| true` in
-  `cron-daily.sh` when the files are dirty or local main is ahead.
-  The published `bench_commit` can then be stale.
-  Check this on the first live day before you call it fixed.
+- Adversarial F3: the post-push fast-forward is refused behind `|| true` in `cron-daily.sh` when the files are dirty or local main is ahead. The published `bench_commit` can then be stale. Check this on the first live day before you call it fixed.
 - Adversarial F4: a stale ADV-DT-10 comment, same as Review C N3.
 - Status: non-blocking.
 
 ## 2026-12-10 — Phase 2e review and adversarial notes
 
 - Owner: `bench_evidence`.
-- Source: `measure/runs/bench_evidence_20261207/review-a-p2e-a260e1c.json`,
-  `review-b-p2e-a260e1c.json`, and `adversarial-p2e-a260e1c.json`.
+- Source: `measure/runs/bench_evidence_20261207/review-a-p2e-a260e1c.json`, `review-b-p2e-a260e1c.json`, and `adversarial-p2e-a260e1c.json`.
 - Source logs use the matching `.log` filenames.
-- A-F2: no R-DT row covers a rename, a quoted path, a deleted tracked file,
-  an untracked file beside the flag, or an absolute path or a `..` value.
-  The ADV-DT rows now cover most of these cases.
+- A-F2: no R-DT row covers a rename, a quoted path, a deleted tracked file, an untracked file beside the flag, or an absolute path or a `..` value. The ADV-DT rows now cover most of these cases.
 - A-F3: `test-strategy.md` 7.8 omits R-DT-5b.
-- A-F4: the `harness/export-evidence.py` docstring at lines 11 to 13 lacks
-  the FR-26 exception.
-- A-F5: `harness/cron-daily.sh` near line 1334 repeats the six paths as
-  literals next to `PUBLISH_ALLOW`.
-- B-F1: the check accepts a typechange or an unmerged state on a listed path.
-  The leak scan stays the control for that content.
-- B-F2: the `INGEST SKIPPED` branch near lines 1449 to 1455 publishes
-  `evidence.json` without the ingest paths.
-- B-F3: `generate-model-pages.py` rewrites the tracked
-  `docs/models/<id>.html` pages before the export. The export then exits 2,
-  so the job fails closed.
-- B-F4: the R-DT rows lack a rename, an absolute path, a typechange and a
-  delete case.
-- ADV-F2: `harness/export-evidence.py` near line 391 rejects any value with
-  two dots, for example `docs/a..b.json`. The check fails closed.
+- A-F4: the `harness/export-evidence.py` docstring at lines 11 to 13 lacks the FR-26 exception.
+- A-F5: `harness/cron-daily.sh` near line 1334 repeats the six paths as literals next to `PUBLISH_ALLOW`.
+- B-F1: the check accepts a typechange or an unmerged state on a listed path. The leak scan stays the control for that content.
+- B-F2: the `INGEST SKIPPED` branch near lines 1449 to 1455 publishes `evidence.json` without the ingest paths.
+- B-F3: `generate-model-pages.py` rewrites the tracked `docs/models/<id>.html` pages before the export. The export then exits 2, so the job fails closed.
+- B-F4: the R-DT rows lack a rename, an absolute path, a typechange and a delete case.
+- ADV-F2: `harness/export-evidence.py` near line 391 rejects any value with two dots, for example `docs/a..b.json`. The check fails closed.
 - ADV-F3: the PROJECT_LINT log of plan task 2.34 is 0 bytes.
-- ADV-F4: `harness/cron-daily.sh` near lines 1333 to 1334 holds a second
-  hard-coded copy of the six paths.
+- ADV-F4: `harness/cron-daily.sh` near lines 1333 to 1334 holds a second hard-coded copy of the six paths.
 - Status: non-blocking.
-- Blocking finding F1 of the adversarial pass is not an item here. Spec
-  FR-26 now holds `docs/assets/data/evidence.json` as the seventh job output,
-  and plan tasks 2.39 to 2.42 carry the fix.
+- Blocking finding F1 of the adversarial pass is not an item here. Spec FR-26 now holds `docs/assets/data/evidence.json` as the seventh job output, and plan tasks 2.39 to 2.42 carry the fix.
 
 ## 2026-12-09 — Phase 2d review and adversarial notes
 
 - Owner: `bench_evidence`.
-- Source: `measure/runs/bench_evidence_20261207/review-a-p2d-0e94144.json`,
-  `review-b-p2d-0e94144.json`, `review-c-p2d-0e94144.json`, and
-  `adversarial-p2d-0e94144.json`.
+- Source: `measure/runs/bench_evidence_20261207/review-a-p2d-0e94144.json`, `review-b-p2d-0e94144.json`, `review-c-p2d-0e94144.json`, and `adversarial-p2d-0e94144.json`.
 - Source logs use the matching `.log` filenames.
-- A-F1: `test-strategy.md:1033` says `daily-schedule.test.ts` changes for
-  no FR-25 case, but cases 6.3.9 and 6.5.21 changed (task 2.22a).
-- A-F2: plan task 2.24 quotes 86 passed for the `863916b` log, which
-  records 112 tests in 2 files.
-- A-F3: the post-fix schedule result (115 passed, 3 known failures) has
-  only a narrative log.
+- A-F1: `test-strategy.md:1033` says `daily-schedule.test.ts` changes for no FR-25 case, but cases 6.3.9 and 6.5.21 changed (task 2.22a).
+- A-F2: plan task 2.24 quotes 86 passed for the `863916b` log, which records 112 tests in 2 files.
+- A-F3: the post-fix schedule result (115 passed, 3 known failures) has only a narrative log.
 - B-F1: the test-strategy 7.7 file list is stale.
-- B-F2: `skip_day_record` resets a same-day record to `run_ids: []`.
-  Adversarial F1 found that an empty-pick rerun erases a completed run list;
-  FR-25 defines this as a pinned skip.
+- B-F2: `skip_day_record` resets a same-day record to `run_ids: []`. Adversarial F1 found that an empty-pick rerun erases a completed run list; FR-25 defines this as a pinned skip.
 - B-F3: the `skip_day_record` call result is unchecked.
-- B-F4: the “no docs change” reason in `publish_none_exit` is unreachable
-  (pre-existing).
+- B-F4: the “no docs change” reason in `publish_none_exit` is unreachable (pre-existing).
 - C-N1: the routine text and README omit FR-25 skip text.
-- C-N2: no assertion checks the skip-day commit message or the `DAILY SKIP`
-  line.
+- C-N2: no assertion checks the skip-day commit message or the `DAILY SKIP` line.
 - Status: non-blocking.
 
 ## 2026-12-08 — Arbitrary-size integers overflow `math.isfinite`
@@ -832,364 +547,130 @@
 ## 2026-12-11 - go_catalog Phase 5 and 6 notes
 
 - Owner: `orchestrator`.
-- Source: `measure/runs/go_catalog_20261203/review-a-p6-32ade5d.json`,
-  `review-a-p6-d54579f.json` and `adversarial-p5-d54579f.json`.
-- Grading reliability defect: the Playwright web server hits `listen
-  EADDRINUSE` on the random port that the grader chooses. A contended host
-  also pushes swap above the 2000MB budget (about 6 GB used during the
-  regrade). Both conditions make grading criteria fail to collect, or drop
-  one criterion. Affected runs: `b-deepseek-v4-1-flash-2026w43-r1` and
-  `a-doubao-seed-evolving-ark1128p-r1` (total null, 56-57 criteria never
-  collected, retried valid); `a-mimo-v2-6-flash-2026w46-r1` (95.7 to 94.6,
-  T1 98 percent); `a-hy4-flash-free-2026w48-r2` (94.5 to 93.4);
-  `b-longcat-2-5-2026w49-r1` (94.2 to 93.1); and
-  `b-qwen3-8-flash-2026w47-r1` (97.5 to 96.4). Each run retried once and
-  matched the baseline. Fix shape: pick a free port per run, or fail the run
-  and restore when a collection error shows. Do not publish a regrade that
-  was graded on a contended host.
-- 14 not-ok regrade runs: 12 old 2026w38 and 2026w39 runs fail with
-  `execution identity is not a schema-2 OpenCode record` at
-  `harness/provenance-record.ts:63`. They keep their previous artifacts.
-  `a-mimo-v2-6-flash-2026w46-r3` fails with `grade.sh stopped with exit 4`.
-  `tt-a-longcat-2-5-2026w49-r1` has gate `typecheck=false`.
-- Review A round 1 F2: the plan misnames the 14th not-ok result. The DeepSeek
-  arm-B result at `regrade.log:397` is invalid with exit 1. The LongCat
-  tests-track result is valid with total 0 and a blocked gate. The 140 valid
-  REGRADED lines and the two invalid lines reconcile the batch. Both restored
-  or retried trusted records stay trusted.
-- Review A round 1 F3: grading under host contention is a harness reliability
-  defect, not a candidate defect. The preserved e2e logs show EADDRINUSE on
-  ports 44778 and 46602. `regrade-run.sh:162-172` checks for free ports
-  without reserving them. `grade.sh:293-300` does not separately classify a
-  web-server bind failure. A later valid retry replaces each invalid result.
-  Add a port reservation or retry policy and a harness-failure
-  classification. Do not reopen the catalog for this defect.
-- Review A round 1 F4: the manifest script uses Python's permissive JSON
-  decoder at `harness/score-go-manifest.py:105`. It accepts bare `NaN` and
-  `Infinity`. Lines 89-90 select the first duplicate `go` property while
-  `JSON.parse` selects the last. Add strict constant rejection and one
-  duplicate-key rule with literal expected hashes. The live 537 score files
-  show neither condition, so the live manifest evidence stays valid.
-- Review A round 1 F5: later `bench_evidence` commits `fd511a8` and `81ff7c6`
-  removed the `publicPriced` condition from `daily-pick.ts:435-440`. A new
-  candidate can pass selection without a priced policy row. `batch.sh:176-184`
-  still requires that row. This is a cross-track selector gap outside Phase 5.
-  Record it with the existing `bench_evidence` pick-rule debt.
-- Review A round 1 F6: the old `reports/go-pricing.sha` file remains on the
-  host. The repo-root `tech-debt.md:591` records it as RA-4. The delivered
-  scripts do not use it as a recost trigger. No tracked change is needed.
-- Review A round 2 F3: the load-dependent grading failure class remains open.
-  This file now records it above. The final retries match the baseline, so it
-  is not a catalog blocker.
-- Adversarial ADV-P5-1: the scanner selects the first duplicate top-level
-  `go` key at `harness/score-go-manifest.py:89-90`. `JSON.parse` and the
-  Python decoder select the last. Three synthetic inputs produce a wrong hash
-  or a wrong sentinel. No live score has a duplicate top-level key.
-- Adversarial ADV-P5-2: the decoder accepts bare `NaN`, `Infinity` and
-  `-Infinity` at `harness/score-go-manifest.py:105`. Three invalid JSON inputs
-  produce hashes instead of `INVALID_JSON`. The strict reference agrees on all
-  537 live scores.
-- Adversarial ADV-P5-3: Python rejects a valid JSON integer with 10000 digits
-  at `harness/score-go-manifest.py:105`. The script returns `INVALID_JSON`
-  instead of the literal `go` hash. No live score uses this input class.
-- Adversarial ADV-P5-4: the script writes a literal newline from a path at
-  `harness/score-go-manifest.py:117`. One argument then makes two physical
-  lines. A space in a path stays intact, but the format regex in strategy
-  section 11 rejects it. All 537 live paths use the supported format.
+- Source: `measure/runs/go_catalog_20261203/review-a-p6-32ade5d.json`, `review-a-p6-d54579f.json` and `adversarial-p5-d54579f.json`.
+- Grading reliability defect: the Playwright web server hits `listen EADDRINUSE` on the random port that the grader chooses. A contended host also pushes swap above the 2000MB budget (about 6 GB used during the regrade). Both conditions make grading criteria fail to collect, or drop one criterion. Affected runs: `b-deepseek-v4-1-flash-2026w43-r1` and `a-doubao-seed-evolving-ark1128p-r1` (total null, 56-57 criteria never collected, retried valid); `a-mimo-v2-6-flash-2026w46-r1` (95.7 to 94.6, T1 98 percent); `a-hy4-flash-free-2026w48-r2` (94.5 to 93.4); `b-longcat-2-5-2026w49-r1` (94.2 to 93.1); and `b-qwen3-8-flash-2026w47-r1` (97.5 to 96.4). Each run retried once and matched the baseline. Fix shape: pick a free port per run, or fail the run and restore when a collection error shows. Do not publish a regrade that was graded on a contended host.
+- 14 not-ok regrade runs: 12 old 2026w38 and 2026w39 runs fail with `execution identity is not a schema-2 OpenCode record` at `harness/provenance-record.ts:63`. They keep their previous artifacts. `a-mimo-v2-6-flash-2026w46-r3` fails with `grade.sh stopped with exit 4`. `tt-a-longcat-2-5-2026w49-r1` has gate `typecheck=false`.
+- Review A round 1 F2: the plan misnames the 14th not-ok result. The DeepSeek arm-B result at `regrade.log:397` is invalid with exit 1. The LongCat tests-track result is valid with total 0 and a blocked gate. The 140 valid REGRADED lines and the two invalid lines reconcile the batch. Both restored or retried trusted records stay trusted.
+- Review A round 1 F3: grading under host contention is a harness reliability defect, not a candidate defect. The preserved e2e logs show EADDRINUSE on ports 44778 and 46602. `regrade-run.sh:162-172` checks for free ports without reserving them. `grade.sh:293-300` does not separately classify a web-server bind failure. A later valid retry replaces each invalid result. Add a port reservation or retry policy and a harness-failure classification. Do not reopen the catalog for this defect.
+- Review A round 1 F4: the manifest script uses Python's permissive JSON decoder at `harness/score-go-manifest.py:105`. It accepts bare `NaN` and `Infinity`. Lines 89-90 select the first duplicate `go` property while `JSON.parse` selects the last. Add strict constant rejection and one duplicate-key rule with literal expected hashes. The live 537 score files show neither condition, so the live manifest evidence stays valid.
+- Review A round 1 F5: later `bench_evidence` commits `fd511a8` and `81ff7c6` removed the `publicPriced` condition from `daily-pick.ts:435-440`. A new candidate can pass selection without a priced policy row. `batch.sh:176-184` still requires that row. This is a cross-track selector gap outside Phase 5. Record it with the existing `bench_evidence` pick-rule debt.
+- Review A round 1 F6: the old `reports/go-pricing.sha` file remains on the host. The repo-root `tech-debt.md:591` records it as RA-4. The delivered scripts do not use it as a recost trigger. No tracked change is needed.
+- Review A round 2 F3: the load-dependent grading failure class remains open. This file now records it above. The final retries match the baseline, so it is not a catalog blocker.
+- Adversarial ADV-P5-1: the scanner selects the first duplicate top-level `go` key at `harness/score-go-manifest.py:89-90`. `JSON.parse` and the Python decoder select the last. Three synthetic inputs produce a wrong hash or a wrong sentinel. No live score has a duplicate top-level key.
+- Adversarial ADV-P5-2: the decoder accepts bare `NaN`, `Infinity` and `-Infinity` at `harness/score-go-manifest.py:105`. Three invalid JSON inputs produce hashes instead of `INVALID_JSON`. The strict reference agrees on all 537 live scores.
+- Adversarial ADV-P5-3: Python rejects a valid JSON integer with 10000 digits at `harness/score-go-manifest.py:105`. The script returns `INVALID_JSON` instead of the literal `go` hash. No live score uses this input class.
+- Adversarial ADV-P5-4: the script writes a literal newline from a path at `harness/score-go-manifest.py:117`. One argument then makes two physical lines. A space in a path stays intact, but the format regex in strategy section 11 rejects it. All 537 live paths use the supported format.
 - Status: non-blocking. All synthetic findings use synthetic inputs only.
 
 ## 2026-12-11 - real_work_rows notes
 
 - Owner: `orchestrator`.
-- Source: `measure/runs/real_work_rows_20261211/review-a-p2-d30138e.json`
-  and `.log`.
-- F2: the committed `docs/assets/data/real-work.json` holds no
-  `producer_routes` table. An export without a fresh ingest republishes the
-  mixed-effort rows. The job does not ingest on a skip day (FR-25). The hand
-  ingest outputs stay dirty in the working tree. Follow-up: FR-27 ingest on a
-  skip day.
-- F3: the new path publishes the placeholder route `x/y` as a build row with
-  the model key `y`. The source is one green test-session row with 4 open
-  runs. The legacy path dropped the row. Fix: `route_row_identity` returns
-  None for the literal route `x/y`.
-- F4: a route row takes `known` null when one source row lacks the key. The
-  case is live for `opencode/deepseek-v4.1-flash#high`. Fix: `apply_known`
-  sets `known` 0 on a producer row whose tasks equal 0. Add a mixed-row Red
-  case.
-- F5: a document with `producer_routes` and without `checker_routes` loses
-  every checker row without an error. Fix: raise the renamed-envelope Fail
-  when `checker_routes` is not a list.
-- F6: no test covers a gate row without `known`, mixed `known` values, or a
-  missing `checker_routes`.
-- F7: AC-4 as written fails. G-META shows `new_red=2` from the `go_catalog`
-  Red file `tests/meta/go-catalog-selector-priced.test.ts`. The closeout
-  states this exception.
-- Job fault: the skip-day rerun fails. The selector resumes from a skip-day
-  record with no model. The model is null, then the log says `DAILY FAIL
-  pick`.
-- Job fault: the `opencode` symlink is missing after the 14:49 update of
-  `@opencode/cli`.
+- Source: `measure/runs/real_work_rows_20261211/review-a-p2-d30138e.json` and `.log`.
+- F2: the committed `docs/assets/data/real-work.json` holds no `producer_routes` table. An export without a fresh ingest republishes the mixed-effort rows. The job does not ingest on a skip day (FR-25). The hand ingest outputs stay dirty in the working tree. Follow-up: FR-27 ingest on a skip day.
+- F3: the new path publishes the placeholder route `x/y` as a build row with the model key `y`. The source is one green test-session row with 4 open runs. The legacy path dropped the row. Fix: `route_row_identity` returns None for the literal route `x/y`.
+- F4: a route row takes `known` null when one source row lacks the key. The case is live for `opencode/deepseek-v4.1-flash#high`. Fix: `apply_known` sets `known` 0 on a producer row whose tasks equal 0. Add a mixed-row Red case.
+- F5: a document with `producer_routes` and without `checker_routes` loses every checker row without an error. Fix: raise the renamed-envelope Fail when `checker_routes` is not a list.
+- F6: no test covers a gate row without `known`, mixed `known` values, or a missing `checker_routes`.
+- F7: AC-4 as written fails. G-META shows `new_red=2` from the `go_catalog` Red file `tests/meta/go-catalog-selector-priced.test.ts`. The closeout states this exception.
+- Job fault: the skip-day rerun fails. The selector resumes from a skip-day record with no model. The model is null, then the log says `DAILY FAIL pick`.
+- Job fault: the `opencode` symlink is missing after the 14:49 update of `@opencode/cli`.
 - Status: non-blocking.
 
 ### Review A rerun at d0476ff (2026-12-11)
 
 - Owner: `orchestrator`.
-- Source: `measure/runs/real_work_rows_20261211/review-a-p2-d0476ff.json`
-  and `.log`.
-- F8 [Nit] review-a: harness/export-evidence.py:1260-1270 now ignores every
-  rate_defect, not only `null rate`. A synthetic producer row with a
-  non-finite first_round.value can now be counted. The archived
-  bench_evidence spec at line 2017 distinguishes non-finite rates from null
-  rates. Revision 15 has no such observed defect. Record the input
-  distinction and add a guard in a follow-up.
-- F9 [Nit] review-a: harness/export-evidence.py:1289 limits the order rule to
-  build rows, as before. The new tests and record rows bypass the rate
-  condition but lack a guard for malformed task order. costorder.py:1902-1906
-  checks the order for all task rows. No counted live row breaks the order.
-  Record this synthetic input gap for a follow-up.
-- F10 [Nit] review-a: the new test file uses
-  opencode-go/deepseek-flash#high and opencode-go/minimax-m3.1-flash, not the
-  provider prefixes of two published rows. It proves the task-count rule with
-  the correct numeric values. The revision 15 comparison proves the actual
-  routes. Use the exact route strings in a future fixture update.
+- Source: `measure/runs/real_work_rows_20261211/review-a-p2-d0476ff.json` and `.log`.
+- F8 [Nit] review-a: harness/export-evidence.py:1260-1270 now ignores every rate_defect, not only `null rate`. A synthetic producer row with a non-finite first_round.value can now be counted. The archived bench_evidence spec at line 2017 distinguishes non-finite rates from null rates. Revision 15 has no such observed defect. Record the input distinction and add a guard in a follow-up.
+- F9 [Nit] review-a: harness/export-evidence.py:1289 limits the order rule to build rows, as before. The new tests and record rows bypass the rate condition but lack a guard for malformed task order. costorder.py:1902-1906 checks the order for all task rows. No counted live row breaks the order. Record this synthetic input gap for a follow-up.
+- F10 [Nit] review-a: the new test file uses opencode-go/deepseek-flash#high and opencode-go/minimax-m3.1-flash, not the provider prefixes of two published rows. It proves the task-count rule with the correct numeric values. The revision 15 comparison proves the actual routes. Use the exact route strings in a future fixture update.
 
 ### Record notes (2026-12-11)
 
-- AC-3 evidence: the orchestrator ran `cost-order show green` at 18:38 after
-  the refresh. The output reads revision 15. It names `deepseek-flash#high`,
-  `sonnet#high`, `haiku` and `gpt-6-luna#high` as `below`, each with true
-  counts (23/4/1; 74/21/12; 32/6/5; 19/10/5). It names
-  `deepseek-v4.1-flash#high` as `none` (tasks 3, no counted batch row).
-- AC-4 exception: G-META shows `new_red=2`. The two reds are the
-  `go_catalog` Red cases of `tests/meta/go-catalog-selector-priced.test.ts`.
-  The same two keys fail at the base commit. The exception stands.
-- Deferred: batch build rows for `deepseek-v4.1-flash` (Go model: waits for
-  the Go reset 2026-12-18 20:16; needs at least 3 counted runs, suite build
-  revision 2, worst score at least 90) and for `gpt-6-luna` (no batch run path
-  for an OpenAI route; backlog `non-Go batch run path`).
-- Follow-up for the PM: FR-27. The job runs the ingest on a skip day, and a
-  rerun on a skip day resumes as a skip day instead of `DAILY FAIL pick`.
-- Follow-up for the PM: the `opencode` symlink is missing after the 14:49
-  update of `@opencode/cli`.
-- Stop-gap for the PM: three ingest outputs stay dirty by design. The day
-  records moved aside in `reports/daily-handrun-aside/`.
+- AC-3 evidence: the orchestrator ran `cost-order show green` at 18:38 after the refresh. The output reads revision 15. It names `deepseek-flash#high`, `sonnet#high`, `haiku` and `gpt-6-luna#high` as `below`, each with true counts (23/4/1; 74/21/12; 32/6/5; 19/10/5). It names `deepseek-v4.1-flash#high` as `none` (tasks 3, no counted batch row).
+- AC-4 exception: G-META shows `new_red=2`. The two reds are the `go_catalog` Red cases of `tests/meta/go-catalog-selector-priced.test.ts`. The same two keys fail at the base commit. The exception stands.
+- Deferred: batch build rows for `deepseek-v4.1-flash` (Go model: waits for the Go reset 2026-12-18 20:16; needs at least 3 counted runs, suite build revision 2, worst score at least 90) and for `gpt-6-luna` (no batch run path for an OpenAI route; backlog `non-Go batch run path`).
+- Follow-up for the PM: FR-27. The job runs the ingest on a skip day, and a rerun on a skip day resumes as a skip day instead of `DAILY FAIL pick`.
+- Follow-up for the PM: the `opencode` symlink is missing after the 14:49 update of `@opencode/cli`.
+- Stop-gap for the PM: three ingest outputs stay dirty by design. The day records moved aside in `reports/daily-handrun-aside/`.
 - Status: non-blocking.
 
 ## 2026-12-11 - go_catalog Phase 4b audit notes
 
 - Owner: `orchestrator`.
-- Source: `measure/runs/go_catalog_20261203/review-a-p4b-789f6f5.json`,
-  `review-b-p4b-789f6f5.json`, `review-b-p4b-r2-789f6f5.json`,
-  `review-c-p4b-789f6f5.json`, and `adversarial-p4b-789f6f5.json`.
-- Audited HEAD: `789f6f5`. The four audits pass, and none holds a blocking
-  finding.
+- Source: `measure/runs/go_catalog_20261203/review-a-p4b-789f6f5.json`, `review-b-p4b-789f6f5.json`, `review-b-p4b-r2-789f6f5.json`, `review-c-p4b-789f6f5.json`, and `adversarial-p4b-789f6f5.json`.
+- Audited HEAD: `789f6f5`. The four audits pass, and none holds a blocking finding.
 - Status: non-blocking.
 
 ### Review A (run_id 10220)
 
 - Route: `openai/gpt-6.2-sol#high`.
 - Result file: `measure/runs/go_catalog_20261203/review-a-p4b-789f6f5.json`.
-- RA-P4B-1 [Nit] review-a: The loader and exporter differ on a snapshot file
-  with invalid UTF-8 source bytes. At harness/go-catalog.ts:539, Node replaces
-  invalid bytes during decoding. The exporter at
-  harness/export-site-data.py:224 uses strict UTF-8 decoding. A synthetic file
-  with a valid model price and a malformed byte in an unused text field gives
-  valid rates in the loader but no snapshot in the exporter. The valid UTF-8
-  control passes both. This differs from the actual lone surrogate string
-  fixed in round 5. The live runs tree has no snapshot candidates, and the
-  public week file decodes and hashes correctly. Send this synthetic input
-  case to tech debt, not Green in this phase. Add strict source-byte decoding
-  and a parity case in a later hardening change.
-- RA-P4B-2 [Nit] review-a: The NET_GUARD integration test at
-  harness/tests/meta/go-catalog-net-guard.test.ts:151-174 proves that the
-  preload loads in the nested test runner. It does not independently prove
-  that the preflight child keeps that preload. The helper at
-  harness/tests/meta/go-catalog-fixtures.ts:42 and :66 replaces NODE_OPTIONS
-  with fetch-stub.mjs. That stub supplies the separate no-network boundary for
-  the preflight child. The direct non-loopback and loopback test cases provide
-  real guard coverage. Record the distinction and make the integration test
-  check the child environment in a later test-only change.
+- RA-P4B-1 [Nit] review-a: The loader and exporter differ on a snapshot file with invalid UTF-8 source bytes. At harness/go-catalog.ts:539, Node replaces invalid bytes during decoding. The exporter at harness/export-site-data.py:224 uses strict UTF-8 decoding. A synthetic file with a valid model price and a malformed byte in an unused text field gives valid rates in the loader but no snapshot in the exporter. The valid UTF-8 control passes both. This differs from the actual lone surrogate string fixed in round 5. The live runs tree has no snapshot candidates, and the public week file decodes and hashes correctly. Send this synthetic input case to tech debt, not Green in this phase. Add strict source-byte decoding and a parity case in a later hardening change.
+- RA-P4B-2 [Nit] review-a: The NET_GUARD integration test at harness/tests/meta/go-catalog-net-guard.test.ts:151-174 proves that the preload loads in the nested test runner. It does not independently prove that the preflight child keeps that preload. The helper at harness/tests/meta/go-catalog-fixtures.ts:42 and :66 replaces NODE_OPTIONS with fetch-stub.mjs. That stub supplies the separate no-network boundary for the preflight child. The direct non-loopback and loopback test cases provide real guard coverage. Record the distinction and make the integration test check the child environment in a later test-only change.
 
 ### Review B round 2 (run_id 10223)
 
 - Route: `opencode/deepseek-v4.1-flash#high`.
-- Result file:
-  `measure/runs/go_catalog_20261203/review-b-p4b-r2-789f6f5.json`.
-- Round 2 replaces round 1, because the skill rule needs Review A and Review B
-  to use different families.
-- F1 [Nit] review-b: Set a response size limit and an explicit redirect policy
-  on the public catalog fetch. harness/go-cost.ts:345-346 bounds each attempt
-  in time and reads the complete body, but it uses the default redirect
-  behavior and has no size cap. Rationale: a hostile or broken response can
-  consume memory in the daily job, and a redirect can move the request; the
-  initial URL is a fixed HTTPS constant and the request carries no credential,
-  so no live evidence shows a fault.
-- F2 [Nit] review-b: Use an exclusive, no-follow temporary file for
-  public-list. harness/go-catalog.ts:755-761 builds
-  `${output}.tmp-${process.pid}` and writes with a normal open before the
-  rename. Rationale: a planted link at the predictable temporary path can
-  redirect the write; the run snapshot writer at :420-427 has the stronger
-  create, and the daily job uses a fixed reports path.
-- F3 [Nit] review-b: Replace the recost score file atomically.
-  harness/go-catalog.ts:853 writes score.json in place after the snapshot
-  read. Rationale: a kill during that write can leave a truncated score;
-  grade.sh:105-120 writes score.json.new and validates it before the replace,
-  and no such interruption appears in the evidence.
-- F4 [Nit] review-b: State the limits of the NET_GUARD evidence.
-  harness/tests/meta/fixtures/go-catalog/deny-fetch.mjs:42-46 checks only the
-  first fetch destination and only globalThis.fetch.
-  harness/tests/meta/go-catalog-fixtures.ts:42 and :66 replace the child
-  preload with the offline fetch stub. Rationale: a loopback redirect or a
-  direct node:https call bypasses the guard; the stub throws on any URL other
-  than the catalog URL, so no guarded child reaches the network.
-- F5 [Nit] review-b: Validate the url and fetched_at of the daily public
-  catalog envelope. harness/go-catalog.ts:670-695 checks the envelope shape
-  and the raw_body hash only. Rationale: a hand-written envelope with a
-  recomputed hash passes the selector, while loadRunSnapshot at :543-556 also
-  checks the canonical URL and the UTC timestamp; the served list and the run
-  preflight still gate the run, so no spend follows.
-- F6 [Nit] review-b: Refuse a symbolic link in the run directory that
-  newest_snapshot_source reads. harness/export-site-data.py:270 selects each
-  runs/* entry with path.is_dir(), which follows a link; the leaf snapshot
-  file is checked at :214. Rationale: a planted link makes the exporter read
-  outside runs/; only the fixed canonical URL and a UTC timestamp publish, so
-  no text leaks.
-- F7 [Nit] review-b: Record the model family of the Phase 4 work. The Phase 4
-  Red and Green logs red-1df133b.log, red-8ca15d6.log, green-ae8187c.log and
-  green-a966381.log name commits but no route. green-p4b-5007f41.log:9 names
-  deepseek as the Green family of task 4b.3, and that task made no product
-  change. Rationale: this review runs as deepseek, and the records do not show
-  which family wrote the Phase 4 product code; no deviation is recorded from
-  the available evidence, and the orchestrator owns the independence decision.
-- F8 [Nit] review-b: Record the HEAD advance after the audit. git rev-parse
-  HEAD now returns 2b5f143e552365510998a790131c60e91aa4c68b. Rationale: the
-  pinned audited HEAD 789f6f5 is an ancestor, and the delta 789f6f5..2b5f143
-  holds only harness/tests/meta/go-catalog-phase4b-adversarial.test.ts and the
-  adversarial-p4b-789f6f5.json and .log records; the orchestrator decides
-  whether to re-run this review at the new HEAD.
+- Result file: `measure/runs/go_catalog_20261203/review-b-p4b-r2-789f6f5.json`.
+- Round 2 replaces round 1, because the skill rule needs Review A and Review B to use different families.
+- F1 [Nit] review-b: Set a response size limit and an explicit redirect policy on the public catalog fetch. harness/go-cost.ts:345-346 bounds each attempt in time and reads the complete body, but it uses the default redirect behavior and has no size cap. Rationale: a hostile or broken response can consume memory in the daily job, and a redirect can move the request; the initial URL is a fixed HTTPS constant and the request carries no credential, so no live evidence shows a fault.
+- F2 [Nit] review-b: Use an exclusive, no-follow temporary file for public-list. harness/go-catalog.ts:755-761 builds `${output}.tmp-${process.pid}` and writes with a normal open before the rename. Rationale: a planted link at the predictable temporary path can redirect the write; the run snapshot writer at :420-427 has the stronger create, and the daily job uses a fixed reports path.
+- F3 [Nit] review-b: Replace the recost score file atomically. harness/go-catalog.ts:853 writes score.json in place after the snapshot read. Rationale: a kill during that write can leave a truncated score; grade.sh:105-120 writes score.json.new and validates it before the replace, and no such interruption appears in the evidence.
+- F4 [Nit] review-b: State the limits of the NET_GUARD evidence. harness/tests/meta/fixtures/go-catalog/deny-fetch.mjs:42-46 checks only the first fetch destination and only globalThis.fetch. harness/tests/meta/go-catalog-fixtures.ts:42 and :66 replace the child preload with the offline fetch stub. Rationale: a loopback redirect or a direct node:https call bypasses the guard; the stub throws on any URL other than the catalog URL, so no guarded child reaches the network.
+- F5 [Nit] review-b: Validate the url and fetched_at of the daily public catalog envelope. harness/go-catalog.ts:670-695 checks the envelope shape and the raw_body hash only. Rationale: a hand-written envelope with a recomputed hash passes the selector, while loadRunSnapshot at :543-556 also checks the canonical URL and the UTC timestamp; the served list and the run preflight still gate the run, so no spend follows.
+- F6 [Nit] review-b: Refuse a symbolic link in the run directory that newest_snapshot_source reads. harness/export-site-data.py:270 selects each runs/* entry with path.is_dir(), which follows a link; the leaf snapshot file is checked at :214. Rationale: a planted link makes the exporter read outside runs/; only the fixed canonical URL and a UTC timestamp publish, so no text leaks.
+- F7 [Nit] review-b: Record the model family of the Phase 4 work. The Phase 4 Red and Green logs red-1df133b.log, red-8ca15d6.log, green-ae8187c.log and green-a966381.log name commits but no route. green-p4b-5007f41.log:9 names deepseek as the Green family of task 4b.3, and that task made no product change. Rationale: this review runs as deepseek, and the records do not show which family wrote the Phase 4 product code; no deviation is recorded from the available evidence, and the orchestrator owns the independence decision.
+- F8 [Nit] review-b: Record the HEAD advance after the audit. git rev-parse HEAD now returns 2b5f143e552365510998a790131c60e91aa4c68b. Rationale: the pinned audited HEAD 789f6f5 is an ancestor, and the delta 789f6f5..2b5f143 holds only harness/tests/meta/go-catalog-phase4b-adversarial.test.ts and the adversarial-p4b-789f6f5.json and .log records; the orchestrator decides whether to re-run this review at the new HEAD.
 
 ### Review B round 1 (run_id 10221, replaced)
 
 - Route: `openai/gpt-6.2-sol#high`.
 - Result file: `measure/runs/go_catalog_20261203/review-b-p4b-789f6f5.json`.
 - This round used the same family as Review A, so it does not count.
-- Its F1 to F4 name the same defect classes as the round 2 F1 to F4, with
-  different wording.
+- Its F1 to F4 name the same defect classes as the round 2 F1 to F4, with different wording.
 - Its F5 is the record note that the round 2 F7 restates.
-- F1 [Nit] review-b: Add a public response size limit and an explicit HTTPS
-  destination and redirect policy. harness/go-cost.ts:345-346 sets a fixed
-  HTTPS initial URL but uses the default fetch redirect behavior and reads the
-  complete response into memory. The parser validates the body after download.
-  No live response in the audit evidence triggers a fault, and the request
-  carries no credential. Route to tech debt.
-- F2 [Nit] review-b: Use an exclusive, private temporary file for public-list.
-  harness/go-catalog.ts:755-761 uses a process-id temporary name and a normal
-  write before rename. The run snapshot writer has stronger file protections.
-  The daily job supplies a fixed reports path and no live input shows an
-  unsafe path. Route to tech debt.
-- F3 [Nit] review-b: Make the recost score replacement atomic.
-  harness/go-catalog.ts:853 writes the score directly after validation, unlike
-  grade.sh:103-119. An interrupted write can leave an incomplete score. No
-  such interruption appears in the live evidence. Route to tech debt.
-- F4 [Nit] review-b: NET_GUARD evidence does not establish that the guard is
-  active in every spawned process.
-  harness/tests/meta/go-catalog-net-guard.test.ts:172-173 checks only a
-  positive marker count. harness/tests/meta/go-catalog-fixtures.ts:42 and :66
-  set the child preload to the offline stub. The stub itself makes no network
-  request, but the test does not independently prove the guard in that child.
-  Also, deny-fetch.mjs:42-46 checks the initial fetch destination only. Add
-  child coverage and a destination policy for redirects in a follow-up. This
-  is a test-tooling finding, not a delivered run failure. Route to tech debt.
-- F5 [Nit] review-b: Independence record deviation. The Phase 4 Green
-  implementation logs do not identify their own model routes, and Review A's
-  provisional artifact records the same route as this review. The available
-  logs do not establish that this review family wrote production code. Record
-  the missing route evidence and the duplicated review family; the
-  orchestrator owns the independent review assignment.
+- F1 [Nit] review-b: Add a public response size limit and an explicit HTTPS destination and redirect policy. harness/go-cost.ts:345-346 sets a fixed HTTPS initial URL but uses the default fetch redirect behavior and reads the complete response into memory. The parser validates the body after download. No live response in the audit evidence triggers a fault, and the request carries no credential. Route to tech debt.
+- F2 [Nit] review-b: Use an exclusive, private temporary file for public-list. harness/go-catalog.ts:755-761 uses a process-id temporary name and a normal write before rename. The run snapshot writer has stronger file protections. The daily job supplies a fixed reports path and no live input shows an unsafe path. Route to tech debt.
+- F3 [Nit] review-b: Make the recost score replacement atomic. harness/go-catalog.ts:853 writes the score directly after validation, unlike grade.sh:103-119. An interrupted write can leave an incomplete score. No such interruption appears in the live evidence. Route to tech debt.
+- F4 [Nit] review-b: NET_GUARD evidence does not establish that the guard is active in every spawned process. harness/tests/meta/go-catalog-net-guard.test.ts:172-173 checks only a positive marker count. harness/tests/meta/go-catalog-fixtures.ts:42 and :66 set the child preload to the offline stub. The stub itself makes no network request, but the test does not independently prove the guard in that child. Also, deny-fetch.mjs:42-46 checks the initial fetch destination only. Add child coverage and a destination policy for redirects in a follow-up. This is a test-tooling finding, not a delivered run failure. Route to tech debt.
+- F5 [Nit] review-b: Independence record deviation. The Phase 4 Green implementation logs do not identify their own model routes, and Review A's provisional artifact records the same route as this review. The available logs do not establish that this review family wrote production code. Record the missing route evidence and the duplicated review family; the orchestrator owns the independent review assignment.
 
 ### Review C (run_id 10219)
 
 - Route: `opencode/hy4-flash-free#high`.
 - Result file: `measure/runs/go_catalog_20261203/review-c-p4b-789f6f5.json`.
-- F1 [Nit] review-c: README.md:316 still says to add an unpriced model's price
-  to harness/go-pricing.json and that it then becomes an untested candidate.
-  The amended FR-5 (spec.md:272-276) makes an unpriced served model a
-  candidate already, and FR-3 (spec.md:118-120) freezes that table, so the
-  instruction cannot change selection or allow a run. The line is unchanged
-  across 1df133b..789f6f5 and is not triggered by a live input. This is the
-  Phase 4 acceptance N4 item and is not yet in measure/tech-debt.md. Route to
-  tech-debt as a nonblocking doc note. Rationale: keep operational guidance
-  consistent with the frozen table and served-list run path.
+- F1 [Nit] review-c: README.md:316 still says to add an unpriced model's price to harness/go-pricing.json and that it then becomes an untested candidate. The amended FR-5 (spec.md:272-276) makes an unpriced served model a candidate already, and FR-3 (spec.md:118-120) freezes that table, so the instruction cannot change selection or allow a run. The line is unchanged across 1df133b..789f6f5 and is not triggered by a live input. This is the Phase 4 acceptance N4 item and is not yet in measure/tech-debt.md. Route to tech-debt as a nonblocking doc note. Rationale: keep operational guidance consistent with the frozen table and served-list run path.
 
 ### Adversarial testing (run_id 10222)
 
 - Route: `openai/gpt-6.2-sol#high`.
-- Result file:
-  `measure/runs/go_catalog_20261203/adversarial-p4b-789f6f5.json`.
-- The new test file
-  `harness/tests/meta/go-catalog-phase4b-adversarial.test.ts` holds 31 cases,
-  and all 31 pass.
-- F1 [Nit] adversarial-testing: harness/go-catalog.ts:675-687 accepts cached
-  public report files with missing or extra envelope keys or an invalid
-  fetched_at. The real daily picker accepts all three synthetic forms and
-  exits zero. Rationale: the sole saved public report has the four contract
-  keys, the correct digest and a UTC timestamp. The run-start preflight
-  fetches its own catalog. No observed live input triggers this defect. Route
-  to measure/tech-debt.md, not Green.
+- Result file: `measure/runs/go_catalog_20261203/adversarial-p4b-789f6f5.json`.
+- The new test file `harness/tests/meta/go-catalog-phase4b-adversarial.test.ts` holds 31 cases, and all 31 pass.
+- F1 [Nit] adversarial-testing: harness/go-catalog.ts:675-687 accepts cached public report files with missing or extra envelope keys or an invalid fetched_at. The real daily picker accepts all three synthetic forms and exits zero. Rationale: the sole saved public report has the four contract keys, the correct digest and a UTC timestamp. The run-start preflight fetches its own catalog. No observed live input triggers this defect. Route to measure/tech-debt.md, not Green.
 
 ## 2026-12-12 - site_prose Phase 3c audit notes (f99d56d)
 
 - Owner: `orchestrator`.
-- Source: `measure/runs/site_prose_20261206/review-a-f99d56d.json`,
-  `review-b-f99d56d.json`, `review-c-f99d56d.json`,
-  `adversarial-f99d56d.json` and `ux-browser-review-f99d56d.json`.
-- Audited HEAD: `f99d56d`. The five results pass, and none holds a blocking
-  finding.
+- Source: `measure/runs/site_prose_20261206/review-a-f99d56d.json`, `review-b-f99d56d.json`, `review-c-f99d56d.json`, `adversarial-f99d56d.json` and `ux-browser-review-f99d56d.json`.
+- Audited HEAD: `f99d56d`. The five results pass, and none holds a blocking finding.
 - Status: non-blocking.
 
 ### Review A (run_id 10292)
 
 - Route: `openai/gpt-6.2-sol#high`.
 - Result file: `measure/runs/site_prose_20261206/review-a-f99d56d.json`.
-- F14 [Nit] review-a: The presence assertion at
-  harness/site-tests/prose-budget.test.ts:461 passes when both parts of the
-  block are absent. Rationale: The helper returns a newline, not an empty
-  string. The fallback assertion fails on that fixture, and the keep-list case
-  still requires the container.
-- F15 [Nit] review-a: The source assertion at
-  harness/site-tests/prose-budget.test.ts:617-618 checks only the spelling of
-  the arms key. Rationale: Removing a note from the generator alone can leave
-  this case green against existing data files. The generator AST and the
-  committed data agree at this HEAD.
-- F16 [Nit] review-a: plan.md:734-744 names Phase 3d for the current gates, but
-  task 3c.7 lists no Phase 3d acceptance result. Rationale: The final-acceptance
-  role requires a passing result for each delivery phase. Reconcile the routing
-  before final acceptance. Task 3c.6d and its Phase 3d result close this note.
-- Prose budget margin: the live count is 574 words against the budget of 575.
-  A generated model title that grows by two words reaches 576 and fails the
-  budget. A one-word growth reaches 575 and needs a fixture `currentCount`
-  change.
+- F14 [Nit] review-a: The presence assertion at harness/site-tests/prose-budget.test.ts:461 passes when both parts of the block are absent. Rationale: The helper returns a newline, not an empty string. The fallback assertion fails on that fixture, and the keep-list case still requires the container.
+- F15 [Nit] review-a: The source assertion at harness/site-tests/prose-budget.test.ts:617-618 checks only the spelling of the arms key. Rationale: Removing a note from the generator alone can leave this case green against existing data files. The generator AST and the committed data agree at this HEAD.
+- F16 [Nit] review-a: plan.md:734-744 names Phase 3d for the current gates, but task 3c.7 lists no Phase 3d acceptance result. Rationale: The final-acceptance role requires a passing result for each delivery phase. Reconcile the routing before final acceptance. Task 3c.6d and its Phase 3d result close this note.
+- Prose budget margin: the live count is 574 words against the budget of 575. A generated model title that grows by two words reaches 576 and fails the budget. A one-word growth reaches 575 and needs a fixture `currentCount` change.
 
 ### Review B (run_id 10294)
 
 - Route: `opencode/deepseek-v4.1-flash#high`.
 - Result file: `measure/runs/site_prose_20261206/review-b-f99d56d.json`.
-- N1 [Nit] review-b: plan task 3d.2 records that the sentence 'low coverage is
-  unproven' is not in the page text because the budget holds one word of
-  headroom. docs/methodology.html:73 states 'Verdict rule: safe needs enough
-  coverage', and the trust matrix renders the unproven state in its cells
-  (docs/results.html:235 and :254-257). K2 holds; the explicit unproven
-  sentence is absent, as the plan discloses.
-- N2 [Nit] review-b: docs/methodology.html:73 adds the line 'Verdict rule: safe
-  needs enough coverage' as page text. The base commit db3e6ac published the
-  same fact inside the verdict rule list (db3e6ac:docs/methodology.html:162
-  'N_MIN is the coverage that safe needs for each check'), so FR-7 holds in
-  substance. The line adds no number, name, date or status.
-- N3 [Nit] review-b: the eight hand-edited model pages still throw 'Model not
-  found: <id>' at runtime (docs/models/omen-alpha.html:55, copied from
-  hy3.html:55), because their ids are absent from benchmark.json. The condition
-  exists at base db3e6ac, R9 is the owner decision, and this round changes none
-  of the eight.
+- N1 [Nit] review-b: plan task 3d.2 records that the sentence 'low coverage is unproven' is not in the page text because the budget holds one word of headroom. docs/methodology.html:73 states 'Verdict rule: safe needs enough coverage', and the trust matrix renders the unproven state in its cells (docs/results.html:235 and :254-257). K2 holds; the explicit unproven sentence is absent, as the plan discloses.
+- N2 [Nit] review-b: docs/methodology.html:73 adds the line 'Verdict rule: safe needs enough coverage' as page text. The base commit db3e6ac published the same fact inside the verdict rule list (db3e6ac:docs/methodology.html:162 'N_MIN is the coverage that safe needs for each check'), so FR-7 holds in substance. The line adds no number, name, date or status.
+- N3 [Nit] review-b: the eight hand-edited model pages still throw 'Model not found: <id>' at runtime (docs/models/omen-alpha.html:55, copied from hy3.html:55), because their ids are absent from benchmark.json. The condition exists at base db3e6ac, R9 is the owner decision, and this round changes none of the eight.
 
 ### Review C (run_id 10293)
 
@@ -1202,58 +683,25 @@
 - Route: `openai/gpt-6.2-sol#high`.
 - Result file: `measure/runs/site_prose_20261206/adversarial-f99d56d.json`.
 - The result holds zero nonblocking findings. The 19 cases pass at `f99d56d`.
-- Note from the result: it reviewed the prior F6 to F8 and F14 to F16 notes.
-  Quoted: "This run does not close those notes or change acceptance routing."
+- Note from the result: it reviewed the prior F6 to F8 and F14 to F16 notes. Quoted: "This run does not close those notes or change acceptance routing."
 - Deviation: the adversarial role shares the `openai` family with Review A.
 
 ### UX browser review (run_id 10298)
 
 - Route: `openai/gpt-6.2-sol#high`.
-- Result file:
-  `measure/runs/site_prose_20261206/ux-browser-review-f99d56d.json`.
-- N2 persists: The app code row still has a long Evidence cell. The mobile
-  screenshot cuts the initial view of the cell at the named, focusable table
-  wrapper. The CSS permits local horizontal scroll. Touch and keyboard
-  scrolling were not verified.
-- F1 (chart clipping at 390 px on `results.html`): PRE-EXISTING at `db3e6ac`.
-  The first result raised it as a blocker, and the scope check withdrew it.
-  Evidence: `results-390.png` shows the clip; the chart grid, the two canvas
-  elements, the setup, the data inputs and the styles are identical at base and
-  HEAD. The base page was not captured. Suggested fix: in a separate track,
-  let the chart grid and its children shrink to the card width. Verify the full
-  chart at 390 px.
-- F2 (no active Models link on `/models/<id>.html`): PRE-EXISTING at
-  `db3e6ac`. The first result raised it as a blocker, and the scope check
-  withdrew it. Evidence: `model-hy3-390.png` shows the missing highlight; the
-  Models links and the `setActiveNav` code are identical, and the path
-  condition clears the active class in both revisions. The base page was not
-  captured. Suggested fix: in a separate track, match both Models paths in the
-  active-link path rule of `docs/assets/js/site.js`, and keep the active style
-  and the ARIA state consistent.
-- N4 [Nit] ux-browser-review: The Results chart clips at 390 px. The defect
-  predates the track at db3e6ac and a layout fix is outside FR-4. Evidence:
-  results-390.png and identical chart grid, canvas, setup, data inputs and
-  styles. In a separate track, let the chart grid and its children shrink to
-  the card width. Verify the full chart at 390 px.
-- N5 [Nit] ux-browser-review: Models has no active highlight at /models/ or
-  /models/<id>.html. The defect predates the track at db3e6ac and a path-rule
-  fix is outside FR-4. Evidence: model-hy3-390.png and identical Models links
-  and setActiveNav code. In a separate track, match both Models paths and keep
-  the active style and ARIA state consistent.
+- Result file: `measure/runs/site_prose_20261206/ux-browser-review-f99d56d.json`.
+- N2 persists: The app code row still has a long Evidence cell. The mobile screenshot cuts the initial view of the cell at the named, focusable table wrapper. The CSS permits local horizontal scroll. Touch and keyboard scrolling were not verified.
+- F1 (chart clipping at 390 px on `results.html`): PRE-EXISTING at `db3e6ac`. The first result raised it as a blocker, and the scope check withdrew it. Evidence: `results-390.png` shows the clip; the chart grid, the two canvas elements, the setup, the data inputs and the styles are identical at base and HEAD. The base page was not captured. Suggested fix: in a separate track, let the chart grid and its children shrink to the card width. Verify the full chart at 390 px.
+- F2 (no active Models link on `/models/<id>.html`): PRE-EXISTING at `db3e6ac`. The first result raised it as a blocker, and the scope check withdrew it. Evidence: `model-hy3-390.png` shows the missing highlight; the Models links and the `setActiveNav` code are identical, and the path condition clears the active class in both revisions. The base page was not captured. Suggested fix: in a separate track, match both Models paths in the active-link path rule of `docs/assets/js/site.js`, and keep the active style and the ARIA state consistent.
+- N4 [Nit] ux-browser-review: The Results chart clips at 390 px. The defect predates the track at db3e6ac and a layout fix is outside FR-4. Evidence: results-390.png and identical chart grid, canvas, setup, data inputs and styles. In a separate track, let the chart grid and its children shrink to the card width. Verify the full chart at 390 px.
+- N5 [Nit] ux-browser-review: Models has no active highlight at /models/ or /models/<id>.html. The defect predates the track at db3e6ac and a path-rule fix is outside FR-4. Evidence: model-hy3-390.png and identical Models links and setActiveNav code. In a separate track, match both Models paths and keep the active style and ARIA state consistent.
 
 ## 2026-12-12 - site_prose acceptance late findings
 
 - Owner: `orchestrator`.
-- Source: the five phase-acceptance results at `a6a24fa` under
-  `measure/runs/site_prose_20261206/`:
-  `phase-acceptance-p1-a6a24fa.json` (run_id 10304),
-  `phase-acceptance-p2-a6a24fa.json` (run_id 10305),
-  `phase-acceptance-p3-a6a24fa.json` (run_id 10306),
-  `phase-acceptance-p3b-a6a24fa.json` (run_id 10303) and
-  `phase-acceptance-p3d-a6a24fa.json` (run_id 10302).
+- Source: the five phase-acceptance results at `a6a24fa` under `measure/runs/site_prose_20261206/`: `phase-acceptance-p1-a6a24fa.json` (run_id 10304), `phase-acceptance-p2-a6a24fa.json` (run_id 10305), `phase-acceptance-p3-a6a24fa.json` (run_id 10306), `phase-acceptance-p3b-a6a24fa.json` (run_id 10303) and `phase-acceptance-p3d-a6a24fa.json` (run_id 10302).
 - Audited HEAD: `a6a24fa`. The five results report fail.
-- Status: late findings after the second remediation round. The plan
-  holds the disposition of each finding under its phase heading.
+- Status: late findings after the second remediation round. The plan holds the disposition of each finding under its phase heading.
 
 ### Phase 1: Prose budget and removal tests (run_id 10304)
 
@@ -1326,22 +774,10 @@ Nonblocking findings:
 
 ### Pre-existing UX defects (listed again from the 2026-12-12 notes above)
 
-- F1 (chart clipping at 390 px on `results.html`): PRE-EXISTING at `db3e6ac`.
-  The Results chart grid and its children do not shrink to the card width,
-  and the chart clips in the 390 px view. Evidence: `results-390.png`; the
-  chart grid, the two canvas elements, the setup, the data inputs and the
-  styles are identical at base and HEAD. Suggested fix: in a separate track,
-  let the chart grid and its children shrink to the card width. Verify the
-  full chart at 390 px.
-- F2 (no active Models link on `/models/<id>.html`): PRE-EXISTING at
-  `db3e6ac`. The Models links and the `setActiveNav` code are identical, and
-  the path condition clears the active class in both revisions. Evidence:
-  `model-hy3-390.png`. Suggested fix: in a separate track, match both Models
-  paths in the active-link path rule of `docs/assets/js/site.js`, and keep the
-  active style and the ARIA state consistent.
+- F1 (chart clipping at 390 px on `results.html`): PRE-EXISTING at `db3e6ac`. The Results chart grid and its children do not shrink to the card width, and the chart clips in the 390 px view. Evidence: `results-390.png`; the chart grid, the two canvas elements, the setup, the data inputs and the styles are identical at base and HEAD. Suggested fix: in a separate track, let the chart grid and its children shrink to the card width. Verify the full chart at 390 px.
+- F2 (no active Models link on `/models/<id>.html`): PRE-EXISTING at `db3e6ac`. The Models links and the `setActiveNav` code are identical, and the path condition clears the active class in both revisions. Evidence: `model-hy3-390.png`. Suggested fix: in a separate track, match both Models paths in the active-link path rule of `docs/assets/js/site.js`, and keep the active style and the ARIA state consistent.
 
-follow-up card: stale pipeline tests (preview-gate.test.ts, update.test.ts,
-update-leak.test.ts) and the two base UX defects
+follow-up card: stale pipeline tests (preview-gate.test.ts, update.test.ts, update-leak.test.ts) and the two base UX defects
 
 R7 to R10 decided by the PM 2026-12-12 07:55; the owner question is closed.
 
@@ -1356,11 +792,8 @@ R7 to R10 decided by the PM 2026-12-12 07:55; the owner question is closed.
 ## 2026-12-12 - review_json_refresh notes
 
 - Owner: `orchestrator`.
-- Source: `measure/runs/review_json_refresh_20261212/adversarial-aa6259d.json`
-  and `measure/runs/review_json_refresh_20261212/review-a-aa6259d.json`.
-- Source (round 2 and the rebind):
-  `measure/runs/review_json_refresh_20261212/review-a-e1fbd95.json` and
-  `measure/runs/review_json_refresh_20261212/adversarial-e1fbd95.json`.
+- Source: `measure/runs/review_json_refresh_20261212/adversarial-aa6259d.json` and `measure/runs/review_json_refresh_20261212/review-a-aa6259d.json`.
+- Source (round 2 and the rebind): `measure/runs/review_json_refresh_20261212/review-a-e1fbd95.json` and `measure/runs/review_json_refresh_20261212/adversarial-e1fbd95.json`.
 - adversarial finding (aa6259d): modification time selects the score; an older incomplete score can replace differing published bytes under FR-1; malformed and empty scores refuse before publication.
 - Review A F1 (round 1 at `aa6259d`, 2026-12-12): the daily exporter refused a changed tracked `docs/assets/data/review.json`, because `cron-daily.sh` did not pass the path with `--job-output`. Fixed inside the track by amendment A1 (spec FR-4, AC-6; plan tasks 1.3 and 2.4).
 - Review A F3 (round 2 at `e1fbd95`, 2026-12-12, late finding): test-strategy 8.1 says that RJ-D4 fails at HEAD with exit 2. At Red the job exited 3, because the ingest stub at `harness/tests/meta/standing-routine.test.ts:1312` has a bash syntax error. The line `mkdir -p "$(dirname ${JSON.stringify(repo)}/$rel)"` leaves an unbalanced quote. Every job run prints `DAILY INGEST FAIL ... ingest.sh: line 6: 'done'` and rewrites no docs path. Thus RJ-D4 failed on the list assertion only, and it never makes `review.json` dirty. The defect dates from `91b70eb` and also empties the dirty-ingest premise of R-DT-5 and R-DT-5b. AC-6 stays covered by RJ-D3 (the job list), RJ-D1 (the real exporter), the probe of the Review A audit, and the adversarial file `harness/tests/meta/review-daily-adversarial.test.ts` (`37f2fd0`). Fix the quoting in a later card. Then confirm that RJ-D4 exits 0 or 3 with a dirty `review.json`.
@@ -1371,11 +804,7 @@ R7 to R10 decided by the PM 2026-12-12 07:55; the owner question is closed.
 ## 2026-12-13 - review_json_refresh round 3 notes
 
 - Owner: `orchestrator`.
-- Source (round 3 at `f2d0e18`):
-  `measure/runs/review_json_refresh_20261212/review-a-f2d0e18.json`,
-  `measure/runs/review_json_refresh_20261212/adversarial-f2d0e18.json`,
-  `measure/runs/review_json_refresh_20261212/phase-acceptance-p1-f2d0e18-r2.json`,
-  and `measure/runs/review_json_refresh_20261212/phase-acceptance-p2-f2d0e18.json`.
+- Source (round 3 at `f2d0e18`): `measure/runs/review_json_refresh_20261212/review-a-f2d0e18.json`, `measure/runs/review_json_refresh_20261212/adversarial-f2d0e18.json`, `measure/runs/review_json_refresh_20261212/phase-acceptance-p1-f2d0e18-r2.json`, and `measure/runs/review_json_refresh_20261212/phase-acceptance-p2-f2d0e18.json`.
 - adversarial ADV-4 (round 3 at `f2d0e18`, late finding): the plan cited a role gate exit that no log held. The gate outputs of the round-3 runs are now in `measure/runs/review_json_refresh_20261212/role-gates-f2d0e18.log`. The gate exits of the earlier rounds stay unlogged.
 - phase-acceptance NB2 (at `f2d0e18`, late finding): the plan cited gate passes of the earlier rounds without a log file. The round-3 gates are logged. The earlier gate exits have no log.
 - phase-acceptance NB3 (at `f2d0e18`, late finding): `measure/runs/review_json_refresh_20261212/green-lint-980351c.log` holds no bytes. The lint at `f2d0e18` exits 0. Its log is `measure/runs/review_json_refresh_20261212/green-lint-f2d0e18.log`.
@@ -1391,9 +820,7 @@ R7 to R10 decided by the PM 2026-12-12 07:55; the owner question is closed.
 ## 2026-12-13 - review_json_refresh closeout notes
 
 - Owner: `orchestrator`.
-- Source: `measure/runs/review_json_refresh_20261212/final-acceptance-0f34499.json`,
-  `measure/runs/review_json_refresh_20261212/adversarial-dbec4ab.json` and
-  `measure/runs/review_json_refresh_20261212/phase-acceptance-p3-dbec4ab.json`.
+- Source: `measure/runs/review_json_refresh_20261212/final-acceptance-0f34499.json`, `measure/runs/review_json_refresh_20261212/adversarial-dbec4ab.json` and `measure/runs/review_json_refresh_20261212/phase-acceptance-p3-dbec4ab.json`.
 - Earlier notes: F3, T1 to T4, NB2 to NB4, N1 to N3 and ADV-4 are in the sections of 2026-12-12 and 2026-12-13 above.
 - adversarial ADV-6 (round 5 at `dbec4ab`, late finding): the plan text of the Phase 3 acceptance pinned a count of late-finding lines (11 at `19fdca1`). Git shows 6 lines then and 12 later. The count came from an uncommitted working copy. Fixed in the closeout commit: the sentence names the late-finding lines of the track and holds no count.
 - phase-acceptance G3 (round 5 at `dbec4ab`, late finding): `role-gates-dbec4ab.log` held one gate block when the acceptance ran. Commit `0f34499` records all five passing role gate blocks.
@@ -1428,3 +855,18 @@ R7 to R10 decided by the PM 2026-12-12 07:55; the owner question is closed.
 - Closeout 2026-12-16: the track is archived at `measure/archive/duel_ratings_20261207` at the pre-closeout HEAD `70eea45`. Light lane: no final acceptance. The last audit is Review A at `e31ffda` (run 11626, round 3, pass). The pre-move A9 grep finds no fixed path outside `measure/`.
 - Next fits: the PR duel publish and the daily `lending-desk-ratings.timer` run `python3 harness/duel_ratings.py publish`. Start no other card for this work.
 - Deferred items stay in the 2026-12-16 review notes above: F3, F4, F5, F6, F7, F8, F9, F10, and P1.
+
+## 2026-12-17 - free_ratings_20261217 review notes
+
+- Owner: `orchestrator`.
+- Source: `measure/runs/free_ratings_20261217/review-a-0c94fc0.json`.
+- Source: `measure/runs/free_ratings_20261217/review-a-duel-0c94fc0.json`.
+- Side a ran as run 11737 on `claude-agent/sonnet#xhigh`. Side b ran as run 11738 on `claude-agent/opus#high`. Duel `d-11737` ended in a tie.
+- Review A passed at `0c94fc0` with no blocking finding.
+- F1 review-a: no test covers a route with free and paid duels. The flag rule is not pinned. Both sides report it.
+- F2 review-a: the EV-90 validator has no boolean check on `free`. EV-G6 has no bad copy for `free`. The count 41 would become 43.
+- F3 review-a: the docstrings at `harness/duel_ratings.py` lines 14 and 338 still say free duels stay out of the paid entries.
+- F4 review-a: the `expectedCost` oracle at `harness/tests/meta/duel-ratings.test.ts:228` still skips free duels. The CARRIED fixture entry has no `free` key.
+- F5 review-a: the entry tokens are null. The cost database stops at run id 11703. The duel file holds `side.tokens`, which the module does not read. The defect is pre-existing. Route it to a token card.
+- F6 review-a: the plan text named items that the PM commit did not make. The F2 line overstated the delivery. The F3 line said the data commit holds only the data file. The plan text is corrected now.
+- The rule amendments of 2026-12-17 are in the Decisions section of the plan.
