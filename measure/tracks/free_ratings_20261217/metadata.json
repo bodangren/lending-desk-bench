@@ -1,0 +1,20 @@
+{
+  "id": "free_ratings_20261217",
+  "title": "Publish the free class in the duel ratings",
+  "description": "Free and paid duels are fitted together in one Bradley-Terry model per role type. Every published entry carries a free flag, so the cheap and free models are ranked for each job. The floors stay: 12 duels and 3 opponents.",
+  "type": "Chore",
+  "status": "in progress",
+  "created": "2026-12-17",
+  "estimated_tasks": 3,
+  "actual_tasks": null,
+  "author_model": "unknown",
+  "lane": "light",
+  "source": {
+    "method": "Fit the free class with the paid class in one Bradley-Terry model per role type. Publish the free entries with a free flag on every entry.",
+    "evidence": "PM card 2026-12-17 11:20, rank 2, outcome bench-evidence, due 2026-12-17 13:00 ICT. Source file duel-results.json in advantage-pr (schema duel-results/1), read only. The live file holds 19 counted green duels of role type build for hy4-flash-free#high, and no entry reaches a rating.",
+    "dependencies": [],
+    "related_tracks": [
+      "duel_ratings_20261207"
+    ]
+  }
+}
