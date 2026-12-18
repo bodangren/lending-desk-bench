@@ -2,6 +2,8 @@
 
 PM decision 2026-11-27: light lane.
 
+PM decision 2026-12-18: the track is parked on Kimi capacity and the Go month limit. The PM runs the reset check and releases the runs.
+
 ## Phase 1: Current Lending, Bugfix, and Change runs
 
 - [ ] 1.1 Add a current run for `deepseek-v4.1-flash` on Lending, Bugfix, and Change.

@@ -21,7 +21,7 @@ These items have no date and no track yet.
 
 ## Shelved Tracks
 
-- [ ] **Track: Current runs for deepseek-v4.1-flash, gpt-6-luna, minimax-m3.1-flash, and claude-haiku-5-5** — Status: shelved, waits for the Go month reset 2026-12-18 (PM 2026-11-28)
+- [ ] **Track: Current runs for deepseek-v4.1-flash, gpt-6-luna, minimax-m3.1-flash, and claude-haiku-5-5** — Status: shelved, parked on Kimi capacity and the Go month limit; the PM runs the reset check (PM 2026-12-18)
   - *Link: [runs_current_4models_20261127](./tracks/runs_current_4models_20261127/)*
 
 - [ ] **Track: Tests runs for glm-5.3-flash, mimo-v2.6-flash, and qwen3.8-flash** — Status: shelved, waits for the Go month reset 2026-12-18 (PM 2026-11-28)
