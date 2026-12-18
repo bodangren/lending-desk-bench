@@ -7,7 +7,7 @@
 | ID | Title | Type | Status | Created |
 |---|---|---|---|---|
 | methodology_ruler_20261203 | Methodology ruler sentence | Chore | completed | 2026-12-03 |
-| runs_current_4models_20261127 | Current runs for deepseek-v4.1-flash, gpt-6-luna, minimax-m3.1-flash, and claude-haiku-5-5 | Chore | shelved, waits for the Go month reset 2026-12-18 | 2026-11-27 |
+| runs_current_4models_20261127 | Current runs for deepseek-v4.1-flash, gpt-6-luna, minimax-m3.1-flash, and claude-haiku-5-5 | Chore | shelved, parked on Kimi capacity and the Go month limit; PM runs the reset check (PM 2026-12-18) | 2026-11-27 |
 | runs_tests_track_20261127 | Tests runs for glm-5.3-flash, mimo-v2.6-flash, and qwen3.8-flash | Chore | shelved, waits for the Go month reset 2026-12-18 | 2026-11-27 |
 | runs_go_new_models_20261127 | Current runs for new Go models | Chore | shelved, not done (PM 2026-11-27) | 2026-11-27 |
 
