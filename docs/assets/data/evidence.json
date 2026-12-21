@@ -1,28 +1,28 @@
 {
   "schema": "bench-evidence/1",
-  "revision": 45,
-  "published_at": "2026-12-21T15:34:48Z",
-  "bench_commit": "df8e8a98e97a1188574a5a32a7dee2ae9c015400",
+  "revision": 48,
+  "published_at": "2026-12-21T21:09:31Z",
+  "bench_commit": "8db1fc711bc9961580b48ff8f359f37052994ade",
   "suites": [
     {
       "id": "build",
       "revision": 2,
-      "hash": "7c7f0a399d4b0c6f0a0d91175bc9317ed11ea873cca09d590d682413096d535b"
+      "hash": "52e87f624e4c80e8680f37e675e01682a19c18a4fbae5ebd82ca4c13376ee56b"
     },
     {
       "id": "bugfix",
       "revision": 2,
-      "hash": "5fb3dabaa8431d707747d4c86d9c5e3c5eb276f15045266affeffd953302752c"
+      "hash": "ee8d5dab8f49c48727ffa2c1769d683e645e61566524f798f7b2c8ad1fbd7db6"
     },
     {
       "id": "tests",
       "revision": 2,
-      "hash": "adcc572383a5bd1ed60272154e68feeec4aec4ec2dfe4f83aab4dd7ab5321830"
+      "hash": "238bd0e0a9745d5440dae45b4c3a2120c947dde4119d2fd684968b721b1f3039"
     },
     {
       "id": "change",
       "revision": 2,
-      "hash": "d5b922c8347beb4b666ad177619ba59e0aec3fbf157e561567d9c849ba3575bb"
+      "hash": "aa89498945c1c12c230c7a4e8a57b19e79cc9dfa419fc509a9c6b3c68a2ff02d"
     },
     {
       "id": "review",
@@ -103,76 +103,6 @@
         "input": 25991,
         "output": 21298,
         "cache_read": 447488,
-        "cache_write": 0
-      }
-    },
-    {
-      "model": {
-        "key": "longcat-2.5",
-        "canonical_id": null,
-        "family": null
-      },
-      "effort": "default",
-      "role_type": "build",
-      "area": "batch",
-      "suite": {
-        "id": "build",
-        "revision": 2
-      },
-      "evidence_date": "2026-12-01",
-      "routes": [
-        "opencode-go/longcat-2.5"
-      ],
-      "counted": true,
-      "not_counted_reason": null,
-      "runs": [
-        {
-          "run_id": "a-longcat-2-5-2026w49-r1",
-          "arm": "a",
-          "date": "2026-12-01",
-          "score": 90.2,
-          "state": "counted",
-          "tokens": {
-            "input": 118027,
-            "output": 77215,
-            "cache_read": 4751104,
-            "cache_write": 0
-          }
-        },
-        {
-          "run_id": "a-longcat-2-5-2026w49-r2",
-          "arm": "a",
-          "date": "2026-12-01",
-          "score": 95.2,
-          "state": "counted",
-          "tokens": {
-            "input": 118027,
-            "output": 77215,
-            "cache_read": 4751104,
-            "cache_write": 0
-          }
-        },
-        {
-          "run_id": "a-longcat-2-5-2026w49-r3",
-          "arm": "a",
-          "date": "2026-12-01",
-          "score": 95.2,
-          "state": "counted",
-          "tokens": {
-            "input": 118027,
-            "output": 77215,
-            "cache_read": 4751104,
-            "cache_write": 0
-          }
-        }
-      ],
-      "n": 3,
-      "worst": 90.2,
-      "median": 95.2,
-      "tokens": {
-        "input": 118027,
-        "output": 77215,
-        "cache_read": 4751104,
         "cache_write": 0
       }
     },
@@ -661,91 +591,52 @@
       "not_counted_reason": null,
       "runs": [
         {
-          "run_id": "a-beam-contributor-2026w51-r1",
+          "run_id": "a-beam-contributor-2026w52-r1",
+          "arm": "a",
+          "date": "2026-12-21",
+          "score": 90.9,
+          "state": "counted",
+          "tokens": {
+            "input": 43855,
+            "output": 24310,
+            "cache_read": 1779648,
+            "cache_write": 0
+          }
+        },
+        {
+          "run_id": "a-beam-contributor-2026w52-r2",
           "arm": "a",
           "date": "2026-12-21",
           "score": 91.4,
           "state": "counted",
           "tokens": {
-            "input": 36787,
-            "output": 18837,
-            "cache_read": 914240,
+            "input": 43855,
+            "output": 24310,
+            "cache_read": 1779648,
             "cache_write": 0
           }
         },
         {
-          "run_id": "a-beam-contributor-2026w51-r2",
+          "run_id": "a-beam-contributor-2026w52-r3",
           "arm": "a",
           "date": "2026-12-21",
-          "score": 91.9,
+          "score": 94.0,
           "state": "counted",
           "tokens": {
-            "input": 36787,
-            "output": 18837,
-            "cache_read": 914240,
-            "cache_write": 0
-          }
-        },
-        {
-          "run_id": "a-beam-contributor-2026w51-r3",
-          "arm": "a",
-          "date": "2026-12-21",
-          "score": 91.9,
-          "state": "counted",
-          "tokens": {
-            "input": 36787,
-            "output": 18837,
-            "cache_read": 914240,
-            "cache_write": 0
-          }
-        },
-        {
-          "run_id": "a-beam-contributor-2026w51-r4",
-          "arm": "a",
-          "date": "2026-12-21",
-          "score": 93.3,
-          "state": "counted",
-          "tokens": {
-            "input": 36787,
-            "output": 18837,
-            "cache_read": 914240,
-            "cache_write": 0
-          }
-        },
-        {
-          "run_id": "a-beam-contributor-2026w51-r5",
-          "arm": "a",
-          "date": "2026-12-21",
-          "score": 93.8,
-          "state": "counted",
-          "tokens": {
-            "input": 36787,
-            "output": 18837,
-            "cache_read": 914240,
-            "cache_write": 0
-          }
-        },
-        {
-          "run_id": "a-beam-contributor-2026w51-r6",
-          "arm": "a",
-          "date": "2026-12-21",
-          "score": 95.2,
-          "state": "counted",
-          "tokens": {
-            "input": 36787,
-            "output": 18837,
-            "cache_read": 914240,
+            "input": 43855,
+            "output": 24310,
+            "cache_read": 1779648,
             "cache_write": 0
           }
         }
       ],
-      "n": 6,
-      "worst": 91.4,
-      "median": 92.6,
+      "n": 3,
+      "worst": 90.9,
+      "median": 91.4,
       "tokens": {
-        "input": 36787,
-        "output": 18837,
-        "cache_read": 914240,
+        "input": 43855,
+        "output": 24310,
+        "cache_read": 1779648,
         "cache_write": 0
       }
     },
@@ -790,6 +681,63 @@
         "input": 109535,
         "output": 82564,
         "cache_read": 4426450,
+        "cache_write": 0
+      }
+    },
+    {
+      "model": {
+        "key": "longcat-2.5",
+        "canonical_id": null,
+        "family": null
+      },
+      "effort": "default",
+      "role_type": "build",
+      "area": "batch",
+      "suite": {
+        "id": "build",
+        "revision": 2
+      },
+      "evidence_date": "2026-12-21",
+      "routes": [
+        "opencode-go/longcat-2.5"
+      ],
+      "counted": true,
+      "not_counted_reason": null,
+      "runs": [
+        {
+          "run_id": "a-longcat-2-5-2026w52-r1",
+          "arm": "a",
+          "date": "2026-12-21",
+          "score": 90.4,
+          "state": "counted",
+          "tokens": {
+            "input": 227300,
+            "output": 56334,
+            "cache_read": 3518848,
+            "cache_write": 0
+          }
+        },
+        {
+          "run_id": "a-longcat-2-5-2026w52-r2",
+          "arm": "a",
+          "date": "2026-12-21",
+          "score": 94.7,
+          "state": "counted",
+          "tokens": {
+            "input": 227300,
+            "output": 56334,
+            "cache_read": 3518848,
+            "cache_write": 0
+          }
+        }
+      ],
+      "n": 2,
+      "worst": 90.4,
+      "median": 92.55000000000001,
+      "tokens": {
+        "input": 227300,
+        "output": 56334,
+        "cache_read": 3518848,
         "cache_write": 0
       }
     },
@@ -906,48 +854,6 @@
         "cache_read": 722481,
         "cache_write": 51787
       }
-    },
-    {
-      "model": {
-        "key": "beam-contributor",
-        "canonical_id": null,
-        "family": null
-      },
-      "effort": "default",
-      "role_type": "build",
-      "area": "batch",
-      "suite": {
-        "id": "bugfix",
-        "revision": 2
-      },
-      "evidence_date": "2026-12-21",
-      "routes": [
-        "opencode-go/beam-contributor"
-      ],
-      "counted": true,
-      "not_counted_reason": null,
-      "runs": [
-        {
-          "run_id": "bf-a-beam-contributor-2026w51-r1",
-          "arm": "a",
-          "date": "2026-12-21",
-          "score": 100.0,
-          "state": "counted",
-          "tokens": null
-        },
-        {
-          "run_id": "bf-b-beam-contributor-2026w51-r1",
-          "arm": "b",
-          "date": "2026-12-21",
-          "score": 94.8,
-          "state": "counted",
-          "tokens": null
-        }
-      ],
-      "n": 2,
-      "worst": 94.8,
-      "median": 97.4,
-      "tokens": null
     },
     {
       "model": {
@@ -1387,6 +1293,48 @@
     },
     {
       "model": {
+        "key": "beam-contributor",
+        "canonical_id": null,
+        "family": null
+      },
+      "effort": "default",
+      "role_type": "build",
+      "area": "batch",
+      "suite": {
+        "id": "bugfix",
+        "revision": 2
+      },
+      "evidence_date": "2026-12-21",
+      "routes": [
+        "opencode-go/beam-contributor"
+      ],
+      "counted": true,
+      "not_counted_reason": null,
+      "runs": [
+        {
+          "run_id": "bf-a-beam-contributor-2026w52-r1",
+          "arm": "a",
+          "date": "2026-12-21",
+          "score": 95.0,
+          "state": "counted",
+          "tokens": null
+        },
+        {
+          "run_id": "bf-b-beam-contributor-2026w52-r1",
+          "arm": "b",
+          "date": "2026-12-21",
+          "score": 95.0,
+          "state": "counted",
+          "tokens": null
+        }
+      ],
+      "n": 2,
+      "worst": 95.0,
+      "median": 95.0,
+      "tokens": null
+    },
+    {
+      "model": {
         "key": "deepseek-v4.1-flash",
         "canonical_id": null,
         "family": "DeepSeek Flash"
@@ -1425,6 +1373,48 @@
       "n": 2,
       "worst": 99.2,
       "median": 99.5,
+      "tokens": null
+    },
+    {
+      "model": {
+        "key": "mimo-v2.6-flash",
+        "canonical_id": null,
+        "family": "Go"
+      },
+      "effort": "default",
+      "role_type": "tests",
+      "area": "batch",
+      "suite": {
+        "id": "tests",
+        "revision": 2
+      },
+      "evidence_date": "2026-12-21",
+      "routes": [
+        "opencode-go/mimo-v2.6-flash"
+      ],
+      "counted": true,
+      "not_counted_reason": null,
+      "runs": [
+        {
+          "run_id": "tt-a-mimo-v2-6-flash-2026w52-r1",
+          "arm": "a",
+          "date": "2026-12-21",
+          "score": 99.2,
+          "state": "counted",
+          "tokens": null
+        },
+        {
+          "run_id": "tt-b-mimo-v2-6-flash-2026w46-r1",
+          "arm": "b",
+          "date": "2026-11-15",
+          "score": 96.0,
+          "state": "counted",
+          "tokens": null
+        }
+      ],
+      "n": 2,
+      "worst": 96.0,
+      "median": 97.6,
       "tokens": null
     },
     {
@@ -1707,82 +1697,6 @@
     },
     {
       "model": {
-        "key": "mimo-v2.6-flash",
-        "canonical_id": null,
-        "family": "Go"
-      },
-      "effort": "default",
-      "role_type": "tests",
-      "area": "batch",
-      "suite": {
-        "id": "tests",
-        "revision": 2
-      },
-      "evidence_date": "2026-11-15",
-      "routes": [
-        "opencode-go/mimo-v2.6-flash"
-      ],
-      "counted": true,
-      "not_counted_reason": null,
-      "runs": [
-        {
-          "run_id": "tt-b-mimo-v2-6-flash-2026w46-r1",
-          "arm": "b",
-          "date": "2026-11-15",
-          "score": 96.0,
-          "state": "counted",
-          "tokens": null
-        },
-        {
-          "run_id": "tt-a-mimo-v2-6-flash-2026w46-r1",
-          "arm": "a",
-          "date": "2026-11-15",
-          "score": 0.0,
-          "state": "counted",
-          "tokens": null
-        }
-      ],
-      "n": 2,
-      "worst": 0.0,
-      "median": 48.0,
-      "tokens": null
-    },
-    {
-      "model": {
-        "key": "beam-contributor",
-        "canonical_id": null,
-        "family": null
-      },
-      "effort": "default",
-      "role_type": "tests",
-      "area": "batch",
-      "suite": {
-        "id": "tests",
-        "revision": 2
-      },
-      "evidence_date": "2026-12-21",
-      "routes": [
-        "opencode-go/beam-contributor"
-      ],
-      "counted": true,
-      "not_counted_reason": null,
-      "runs": [
-        {
-          "run_id": "tt-a-beam-contributor-2026w51-r1",
-          "arm": "a",
-          "date": "2026-12-21",
-          "score": 94.9,
-          "state": "counted",
-          "tokens": null
-        }
-      ],
-      "n": 1,
-      "worst": 94.9,
-      "median": 94.9,
-      "tokens": null
-    },
-    {
-      "model": {
         "key": "muse-spark-1.2-contributor",
         "canonical_id": null,
         "family": null
@@ -1813,6 +1727,40 @@
       "n": 1,
       "worst": 94.4,
       "median": 94.4,
+      "tokens": null
+    },
+    {
+      "model": {
+        "key": "beam-contributor",
+        "canonical_id": null,
+        "family": null
+      },
+      "effort": "default",
+      "role_type": "tests",
+      "area": "batch",
+      "suite": {
+        "id": "tests",
+        "revision": 2
+      },
+      "evidence_date": "2026-12-21",
+      "routes": [
+        "opencode-go/beam-contributor"
+      ],
+      "counted": true,
+      "not_counted_reason": null,
+      "runs": [
+        {
+          "run_id": "tt-a-beam-contributor-2026w52-r1",
+          "arm": "a",
+          "date": "2026-12-21",
+          "score": 94.3,
+          "state": "counted",
+          "tokens": null
+        }
+      ],
+      "n": 1,
+      "worst": 94.3,
+      "median": 94.3,
       "tokens": null
     },
     {
@@ -2056,7 +2004,7 @@
       "not_counted_reason": null,
       "runs": [
         {
-          "run_id": "ch-a-beam-contributor-2026w51-r1",
+          "run_id": "ch-a-beam-contributor-2026w52-r1",
           "arm": "a",
           "date": "2026-12-21",
           "score": 100.0,
@@ -2064,7 +2012,7 @@
           "tokens": null
         },
         {
-          "run_id": "ch-b-beam-contributor-2026w51-r1",
+          "run_id": "ch-b-beam-contributor-2026w52-r1",
           "arm": "b",
           "date": "2026-12-21",
           "score": 100.0,
@@ -3218,12 +3166,12 @@
         "from": "2026-12-21",
         "to": "2026-12-21"
       },
-      "tasks": 61,
-      "known": 61,
-      "accepted": 13,
+      "tasks": 57,
+      "known": 57,
+      "accepted": 14,
       "first_round_accepted": 10,
       "rework_rounds": 28,
-      "gate_runs": 351,
+      "gate_runs": 352,
       "escapes": 0,
       "provider_errors": 41,
       "tokens": null,
@@ -3254,9 +3202,9 @@
       "accepted": 0,
       "first_round_accepted": null,
       "rework_rounds": null,
-      "gate_runs": 143,
+      "gate_runs": 154,
       "escapes": 0,
-      "provider_errors": 55,
+      "provider_errors": 56,
       "tokens": null,
       "tokens_note": "real-work source has no four-class producer-round split"
     },
@@ -3280,12 +3228,12 @@
         "from": "2026-12-21",
         "to": "2026-12-21"
       },
-      "tasks": 58,
-      "known": 56,
-      "accepted": 45,
-      "first_round_accepted": 15,
-      "rework_rounds": 107,
-      "gate_runs": 126,
+      "tasks": 61,
+      "known": 60,
+      "accepted": 49,
+      "first_round_accepted": 18,
+      "rework_rounds": 116,
+      "gate_runs": 129,
       "escapes": 0,
       "provider_errors": 21,
       "tokens": null,
@@ -3435,11 +3383,11 @@
         "from": "2026-12-21",
         "to": "2026-12-21"
       },
-      "tasks": 30,
-      "known": 29,
+      "tasks": 24,
+      "known": 23,
       "accepted": 11,
-      "first_round_accepted": 8,
-      "rework_rounds": 9,
+      "first_round_accepted": 7,
+      "rework_rounds": 10,
       "gate_runs": 214,
       "escapes": 0,
       "provider_errors": 37,
@@ -3497,12 +3445,12 @@
         "from": "2026-12-21",
         "to": "2026-12-21"
       },
-      "tasks": 32,
-      "known": 32,
-      "accepted": 24,
+      "tasks": 33,
+      "known": 33,
+      "accepted": 28,
       "first_round_accepted": 6,
-      "rework_rounds": 30,
-      "gate_runs": 94,
+      "rework_rounds": 31,
+      "gate_runs": 95,
       "escapes": 0,
       "provider_errors": 22,
       "tokens": null,
@@ -3553,18 +3501,18 @@
       "routes": [
         "kimi-code-plan-cn/kimi-for-coding"
       ],
-      "counted": false,
-      "not_counted_reason": "tasks 4 below MIN_COUNT 5",
+      "counted": true,
+      "not_counted_reason": null,
       "window": {
         "from": "2026-12-21",
         "to": "2026-12-21"
       },
-      "tasks": 4,
-      "known": 4,
+      "tasks": 6,
+      "known": 6,
       "accepted": 1,
       "first_round_accepted": null,
       "rework_rounds": 0,
-      "gate_runs": 24,
+      "gate_runs": 28,
       "escapes": 0,
       "provider_errors": 2,
       "tokens": null,
@@ -3595,7 +3543,7 @@
       "accepted": 0,
       "first_round_accepted": null,
       "rework_rounds": null,
-      "gate_runs": 5,
+      "gate_runs": 8,
       "escapes": 0,
       "provider_errors": 0,
       "tokens": null,
@@ -3616,17 +3564,17 @@
         "kimi-code-plan-cn/kimi-for-coding"
       ],
       "counted": false,
-      "not_counted_reason": "tasks 0 below MIN_COUNT 5",
+      "not_counted_reason": "tasks 1 below MIN_COUNT 5",
       "window": {
         "from": "2026-12-21",
         "to": "2026-12-21"
       },
-      "tasks": 0,
-      "known": null,
-      "accepted": 0,
+      "tasks": 1,
+      "known": 1,
+      "accepted": 1,
       "first_round_accepted": null,
-      "rework_rounds": null,
-      "gate_runs": 2,
+      "rework_rounds": 1,
+      "gate_runs": 3,
       "escapes": 0,
       "provider_errors": 1,
       "tokens": null,
@@ -4055,11 +4003,11 @@
         "from": "2026-12-21",
         "to": "2026-12-21"
       },
-      "tasks": 7,
-      "known": 7,
-      "accepted": 6,
-      "first_round_accepted": 2,
-      "rework_rounds": 10,
+      "tasks": 3,
+      "known": 3,
+      "accepted": 2,
+      "first_round_accepted": null,
+      "rework_rounds": 7,
       "gate_runs": 36,
       "escapes": 0,
       "provider_errors": 1,
@@ -4181,7 +4129,7 @@
       },
       "tasks": 5,
       "known": 4,
-      "accepted": 3,
+      "accepted": 4,
       "first_round_accepted": null,
       "rework_rounds": 1,
       "gate_runs": 7,
@@ -4646,8 +4594,8 @@
       },
       "tasks": 6,
       "known": 6,
-      "accepted": 4,
-      "first_round_accepted": null,
+      "accepted": 5,
+      "first_round_accepted": 2,
       "rework_rounds": 9,
       "gate_runs": 56,
       "escapes": 0,
@@ -4886,20 +4834,20 @@
       "routes": [
         "opencode-go/subq-savant-1.4-free"
       ],
-      "counted": false,
-      "not_counted_reason": "tasks 1 below MIN_COUNT 5",
+      "counted": true,
+      "not_counted_reason": null,
       "window": {
         "from": "2026-12-21",
         "to": "2026-12-21"
       },
-      "tasks": 1,
-      "known": null,
+      "tasks": 6,
+      "known": 6,
       "accepted": 1,
       "first_round_accepted": null,
       "rework_rounds": 19,
-      "gate_runs": 17,
+      "gate_runs": 28,
       "escapes": 0,
-      "provider_errors": 6,
+      "provider_errors": 7,
       "tokens": null,
       "tokens_note": "real-work source has no four-class producer-round split"
     },
@@ -4959,9 +4907,9 @@
       "accepted": 1,
       "first_round_accepted": null,
       "rework_rounds": 5,
-      "gate_runs": 12,
+      "gate_runs": 13,
       "escapes": 0,
-      "provider_errors": 6,
+      "provider_errors": 7,
       "tokens": null,
       "tokens_note": "real-work source has no four-class producer-round split"
     },
@@ -5290,19 +5238,19 @@
         "opencode/flint-v1.1-free"
       ],
       "counted": false,
-      "not_counted_reason": "tasks 3 below MIN_COUNT 5",
+      "not_counted_reason": "tasks 4 below MIN_COUNT 5",
       "window": {
         "from": "2026-12-21",
         "to": "2026-12-21"
       },
-      "tasks": 3,
-      "known": 2,
-      "accepted": 1,
+      "tasks": 4,
+      "known": 3,
+      "accepted": 3,
       "first_round_accepted": null,
-      "rework_rounds": 8,
-      "gate_runs": 9,
+      "rework_rounds": 9,
+      "gate_runs": 10,
       "escapes": 0,
-      "provider_errors": 6,
+      "provider_errors": 7,
       "tokens": null,
       "tokens_note": "real-work source has no four-class producer-round split"
     },
@@ -5390,12 +5338,12 @@
       },
       "tasks": 1,
       "known": 0,
-      "accepted": 0,
+      "accepted": 1,
       "first_round_accepted": null,
       "rework_rounds": 0,
-      "gate_runs": 8,
+      "gate_runs": 9,
       "escapes": 0,
-      "provider_errors": 4,
+      "provider_errors": 5,
       "tokens": null,
       "tokens_note": "real-work source has no four-class producer-round split"
     },
@@ -5450,12 +5398,12 @@
         "from": "2026-12-21",
         "to": "2026-12-21"
       },
-      "tasks": 16,
-      "known": 15,
+      "tasks": 19,
+      "known": 16,
       "accepted": 2,
       "first_round_accepted": null,
       "rework_rounds": 4,
-      "gate_runs": 70,
+      "gate_runs": 74,
       "escapes": 0,
       "provider_errors": 25,
       "tokens": null,
@@ -5486,9 +5434,9 @@
       "accepted": 0,
       "first_round_accepted": null,
       "rework_rounds": null,
-      "gate_runs": 24,
+      "gate_runs": 25,
       "escapes": 0,
-      "provider_errors": 2,
+      "provider_errors": 3,
       "tokens": null,
       "tokens_note": "real-work source has no four-class producer-round split"
     },
@@ -5512,12 +5460,12 @@
         "from": "2026-12-21",
         "to": "2026-12-21"
       },
-      "tasks": 5,
+      "tasks": 6,
       "known": 5,
       "accepted": 4,
       "first_round_accepted": null,
       "rework_rounds": 22,
-      "gate_runs": 29,
+      "gate_runs": 30,
       "escapes": 0,
       "provider_errors": 8,
       "tokens": null,
@@ -5822,14 +5770,14 @@
         "from": "2026-12-21",
         "to": "2026-12-21"
       },
-      "tasks": 9,
-      "known": 6,
+      "tasks": 14,
+      "known": 13,
       "accepted": 3,
       "first_round_accepted": null,
       "rework_rounds": 7,
-      "gate_runs": 36,
+      "gate_runs": 48,
       "escapes": 0,
-      "provider_errors": 10,
+      "provider_errors": 12,
       "tokens": null,
       "tokens_note": "real-work source has no four-class producer-round split"
     },
@@ -6158,19 +6106,50 @@
         "openkodo/deepseek-v4.1-flash-1214#high"
       ],
       "counted": false,
-      "not_counted_reason": "tasks 1 below MIN_COUNT 5",
+      "not_counted_reason": "tasks 2 below MIN_COUNT 5",
       "window": {
         "from": "2026-12-21",
         "to": "2026-12-21"
       },
-      "tasks": 1,
+      "tasks": 2,
       "known": null,
       "accepted": 0,
       "first_round_accepted": null,
       "rework_rounds": 0,
-      "gate_runs": 13,
+      "gate_runs": 15,
       "escapes": 0,
       "provider_errors": 5,
+      "tokens": null,
+      "tokens_note": "real-work source has no four-class producer-round split"
+    },
+    {
+      "model": {
+        "key": "deepseek-v4.1-flash-1214",
+        "canonical_id": null,
+        "family": null
+      },
+      "effort": "high",
+      "role_type": "record",
+      "area": "real_work",
+      "suite": null,
+      "evidence_date": "2026-12-21",
+      "routes": [
+        "openkodo/deepseek-v4.1-flash-1214#high"
+      ],
+      "counted": false,
+      "not_counted_reason": "tasks 0 below MIN_COUNT 5",
+      "window": {
+        "from": "2026-12-21",
+        "to": "2026-12-21"
+      },
+      "tasks": 0,
+      "known": null,
+      "accepted": 0,
+      "first_round_accepted": null,
+      "rework_rounds": null,
+      "gate_runs": 1,
+      "escapes": 0,
+      "provider_errors": 0,
       "tokens": null,
       "tokens_note": "real-work source has no four-class producer-round split"
     },
@@ -6196,7 +6175,7 @@
       },
       "tasks": 3,
       "known": 3,
-      "accepted": 1,
+      "accepted": 3,
       "first_round_accepted": null,
       "rework_rounds": 2,
       "gate_runs": 5,
@@ -6375,19 +6354,19 @@
         "openrouter/google/gemma-4-31b-it:free"
       ],
       "counted": false,
-      "not_counted_reason": "tasks 2 below MIN_COUNT 5",
+      "not_counted_reason": "tasks 3 below MIN_COUNT 5",
       "window": {
         "from": "2026-12-21",
         "to": "2026-12-21"
       },
-      "tasks": 2,
+      "tasks": 3,
       "known": null,
-      "accepted": 1,
+      "accepted": 3,
       "first_round_accepted": null,
-      "rework_rounds": 7,
-      "gate_runs": 11,
+      "rework_rounds": 8,
+      "gate_runs": 12,
       "escapes": 0,
-      "provider_errors": 9,
+      "provider_errors": 10,
       "tokens": null,
       "tokens_note": "real-work source has no four-class producer-round split"
     },
@@ -6540,9 +6519,9 @@
       "accepted": 0,
       "first_round_accepted": null,
       "rework_rounds": null,
-      "gate_runs": 11,
+      "gate_runs": 12,
       "escapes": 0,
-      "provider_errors": 1,
+      "provider_errors": 2,
       "tokens": null,
       "tokens_note": "real-work source has no four-class producer-round split"
     },
@@ -6602,9 +6581,9 @@
       "accepted": 0,
       "first_round_accepted": null,
       "rework_rounds": 0,
-      "gate_runs": 10,
+      "gate_runs": 11,
       "escapes": 0,
-      "provider_errors": 5,
+      "provider_errors": 6,
       "tokens": null,
       "tokens_note": "real-work source has no four-class producer-round split"
     },
@@ -6661,9 +6640,9 @@
       },
       "tasks": 1,
       "known": 1,
-      "accepted": 0,
+      "accepted": 1,
       "first_round_accepted": null,
-      "rework_rounds": 2,
+      "rework_rounds": 4,
       "gate_runs": 4,
       "escapes": 0,
       "provider_errors": 3,
@@ -6788,9 +6767,9 @@
       "accepted": 1,
       "first_round_accepted": null,
       "rework_rounds": 2,
-      "gate_runs": 24,
+      "gate_runs": 25,
       "escapes": 0,
-      "provider_errors": 21,
+      "provider_errors": 22,
       "tokens": null,
       "tokens_note": "real-work source has no four-class producer-round split"
     },
@@ -7470,7 +7449,7 @@
       "accepted": null,
       "first_round_accepted": null,
       "rework_rounds": null,
-      "gate_runs": 41,
+      "gate_runs": 46,
       "escapes": 0,
       "provider_errors": 7,
       "tokens": null,
@@ -8036,6 +8015,37 @@
     },
     {
       "model": {
+        "key": "deepseek-v4.1-flash-1214",
+        "canonical_id": null,
+        "family": null
+      },
+      "effort": "high",
+      "role_type": "acceptance",
+      "area": "real_work",
+      "suite": null,
+      "evidence_date": "2026-12-21",
+      "routes": [
+        "openkodo/deepseek-v4.1-flash-1214#high"
+      ],
+      "counted": false,
+      "not_counted_reason": "runs 1 below MIN_COUNT 5",
+      "window": {
+        "from": "2026-12-21",
+        "to": "2026-12-21"
+      },
+      "tasks": null,
+      "known": null,
+      "accepted": null,
+      "first_round_accepted": null,
+      "rework_rounds": null,
+      "gate_runs": 1,
+      "escapes": 0,
+      "provider_errors": 0,
+      "tokens": null,
+      "tokens_note": "real-work source has no four-class producer-round split"
+    },
+    {
+      "model": {
         "key": "glm-5.3-flash",
         "canonical_id": null,
         "family": "GLM Flash"
@@ -8461,12 +8471,12 @@
         "from": "2026-10-29",
         "to": "2026-12-21"
       },
-      "decided": 183,
-      "runs_checked": 62,
-      "runs_unchecked": 121,
-      "pass": 135,
+      "decided": 185,
+      "runs_checked": 63,
+      "runs_unchecked": 122,
+      "pass": 137,
       "fail": 48,
-      "pass_rate": 0.7377,
+      "pass_rate": 0.7405,
       "roles": [
         "adversarial",
         "review-a",
@@ -8562,7 +8572,7 @@
       "role_type": "review",
       "area": "real_work",
       "suite": null,
-      "evidence_date": "2026-12-20",
+      "evidence_date": "2026-12-21",
       "routes": [
         "kimi-code-plan-cn/kimi-for-coding"
       ],
@@ -8573,14 +8583,14 @@
       "not_counted_reason": null,
       "window": {
         "from": "2026-10-31",
-        "to": "2026-12-20"
+        "to": "2026-12-21"
       },
-      "decided": 217,
-      "runs_checked": 30,
-      "runs_unchecked": 187,
-      "pass": 164,
+      "decided": 227,
+      "runs_checked": 35,
+      "runs_unchecked": 192,
+      "pass": 174,
       "fail": 53,
-      "pass_rate": 0.7558,
+      "pass_rate": 0.7665,
       "roles": [
         "adversarial",
         "review-a",
@@ -8727,12 +8737,12 @@
         "from": "2026-11-07",
         "to": "2026-12-21"
       },
-      "decided": 67,
-      "runs_checked": 60,
+      "decided": 68,
+      "runs_checked": 61,
       "runs_unchecked": 7,
-      "pass": 66,
+      "pass": 67,
       "fail": 1,
-      "pass_rate": 0.9851,
+      "pass_rate": 0.9853,
       "roles": [
         "red"
       ],
@@ -9532,12 +9542,12 @@
         "from": "2026-11-24",
         "to": "2026-12-21"
       },
-      "decided": 231,
-      "runs_checked": 82,
-      "runs_unchecked": 149,
-      "pass": 157,
+      "decided": 239,
+      "runs_checked": 86,
+      "runs_unchecked": 153,
+      "pass": 165,
       "fail": 74,
-      "pass_rate": 0.6797,
+      "pass_rate": 0.6904,
       "roles": [
         "adversarial",
         "review-a",
@@ -9606,12 +9616,12 @@
         "from": "2026-11-24",
         "to": "2026-12-21"
       },
-      "decided": 282,
-      "runs_checked": 91,
-      "runs_unchecked": 191,
-      "pass": 210,
-      "fail": 72,
-      "pass_rate": 0.7447,
+      "decided": 288,
+      "runs_checked": 95,
+      "runs_unchecked": 193,
+      "pass": 212,
+      "fail": 76,
+      "pass_rate": 0.7361,
       "roles": [
         "adversarial",
         "review-a",
@@ -9717,10 +9727,10 @@
         "from": "2026-12-02",
         "to": "2026-12-21"
       },
-      "decided": 94,
-      "runs_checked": 64,
-      "runs_unchecked": 30,
-      "pass": 94,
+      "decided": 98,
+      "runs_checked": 69,
+      "runs_unchecked": 29,
+      "pass": 98,
       "fail": 0,
       "pass_rate": 1.0,
       "roles": [
@@ -9752,12 +9762,12 @@
         "from": "2026-12-02",
         "to": "2026-12-21"
       },
-      "decided": 36,
-      "runs_checked": 11,
-      "runs_unchecked": 25,
-      "pass": 36,
-      "fail": 0,
-      "pass_rate": 1.0,
+      "decided": 46,
+      "runs_checked": 15,
+      "runs_unchecked": 31,
+      "pass": 45,
+      "fail": 1,
+      "pass_rate": 0.9783,
       "roles": [
         "record",
         "small"
@@ -9969,13 +9979,14 @@
         "from": "2026-12-07",
         "to": "2026-12-21"
       },
-      "decided": 55,
-      "runs_checked": 25,
-      "runs_unchecked": 30,
-      "pass": 48,
-      "fail": 7,
-      "pass_rate": 0.8727,
+      "decided": 67,
+      "runs_checked": 34,
+      "runs_unchecked": 33,
+      "pass": 55,
+      "fail": 12,
+      "pass_rate": 0.8209,
       "roles": [
+        "adversarial",
         "review-a",
         "review-c"
       ],
@@ -10343,6 +10354,42 @@
       "roles": [
         "record",
         "small"
+      ],
+      "tokens": null,
+      "tokens_note": "outcome database holds no token counts"
+    },
+    {
+      "model": {
+        "key": "muse-ember-1.1",
+        "canonical_id": null,
+        "family": null
+      },
+      "effort": "high",
+      "role_type": "review",
+      "area": "real_work",
+      "suite": null,
+      "evidence_date": "2026-12-21",
+      "routes": [
+        "openkodo/muse-ember-1.1#high"
+      ],
+      "providers": [
+        "openkodo"
+      ],
+      "counted": true,
+      "not_counted_reason": null,
+      "window": {
+        "from": "2026-12-21",
+        "to": "2026-12-21"
+      },
+      "decided": 12,
+      "runs_checked": 5,
+      "runs_unchecked": 7,
+      "pass": 12,
+      "fail": 0,
+      "pass_rate": 1.0,
+      "roles": [
+        "review-a",
+        "review-c"
       ],
       "tokens": null,
       "tokens_note": "outcome database holds no token counts"
@@ -13394,26 +13441,6 @@
         "family": null
       },
       "effort": "unrecorded",
-      "role_type": "review",
-      "area": "batch",
-      "suite": null,
-      "evidence_date": null,
-      "routes": [],
-      "counted": false,
-      "not_counted_reason": "no evidence",
-      "runs": [],
-      "n": 0,
-      "worst": null,
-      "median": null,
-      "tokens": null
-    },
-    {
-      "model": {
-        "key": "muse-ember-1.1",
-        "canonical_id": null,
-        "family": null
-      },
-      "effort": "unrecorded",
       "role_type": "acceptance",
       "area": "batch",
       "suite": null,
@@ -14195,26 +14222,6 @@
       },
       "effort": "unrecorded",
       "role_type": "review",
-      "area": "batch",
-      "suite": null,
-      "evidence_date": null,
-      "routes": [],
-      "counted": false,
-      "not_counted_reason": "no evidence",
-      "runs": [],
-      "n": 0,
-      "worst": null,
-      "median": null,
-      "tokens": null
-    },
-    {
-      "model": {
-        "key": "deepseek-v4.1-flash-1214",
-        "canonical_id": null,
-        "family": null
-      },
-      "effort": "unrecorded",
-      "role_type": "acceptance",
       "area": "batch",
       "suite": null,
       "evidence_date": null,
@@ -15063,8 +15070,8 @@
       "role_type": "build",
       "free": true,
       "rating": 0.128,
-      "low": -0.053,
-      "high": 0.345,
+      "low": -0.085,
+      "high": 0.4,
       "duels": 11,
       "provisional": true,
       "cost": {
@@ -15083,8 +15090,8 @@
         "usd_per_accepted": null
       },
       "window": {
-        "from": "2026-09-22",
-        "to": "2026-12-21"
+        "from": "2026-09-23",
+        "to": "2026-12-22"
       }
     },
     {
@@ -15095,8 +15102,8 @@
       "role_type": "build",
       "free": false,
       "rating": 0.287,
-      "low": 0.073,
-      "high": 0.465,
+      "low": 0.069,
+      "high": 0.451,
       "duels": 4,
       "provisional": true,
       "cost": {
@@ -15115,8 +15122,8 @@
         "usd_per_accepted": null
       },
       "window": {
-        "from": "2026-09-22",
-        "to": "2026-12-21"
+        "from": "2026-09-23",
+        "to": "2026-12-22"
       }
     },
     {
@@ -15126,9 +15133,9 @@
       "effort": "high",
       "role_type": "build",
       "free": false,
-      "rating": 0.501,
-      "low": 0.229,
-      "high": 0.725,
+      "rating": 0.5,
+      "low": 0.27,
+      "high": 0.73,
       "duels": 33,
       "provisional": false,
       "cost": {
@@ -15147,8 +15154,8 @@
         "usd_per_accepted": null
       },
       "window": {
-        "from": "2026-09-22",
-        "to": "2026-12-21"
+        "from": "2026-09-23",
+        "to": "2026-12-22"
       }
     },
     {
@@ -15158,9 +15165,9 @@
       "effort": "default",
       "role_type": "build",
       "free": false,
-      "rating": 0.454,
-      "low": 0.224,
-      "high": 0.706,
+      "rating": 0.453,
+      "low": 0.257,
+      "high": 0.68,
       "duels": 23,
       "provisional": false,
       "cost": {
@@ -15179,8 +15186,8 @@
         "usd_per_accepted": null
       },
       "window": {
-        "from": "2026-09-22",
-        "to": "2026-12-21"
+        "from": "2026-09-23",
+        "to": "2026-12-22"
       }
     },
     {
@@ -15190,9 +15197,9 @@
       "effort": "high",
       "role_type": "build",
       "free": false,
-      "rating": 0.252,
-      "low": -0.018,
-      "high": 0.577,
+      "rating": 0.251,
+      "low": -0.039,
+      "high": 0.582,
       "duels": 16,
       "provisional": false,
       "cost": {
@@ -15211,8 +15218,8 @@
         "usd_per_accepted": null
       },
       "window": {
-        "from": "2026-09-22",
-        "to": "2026-12-21"
+        "from": "2026-09-23",
+        "to": "2026-12-22"
       }
     },
     {
@@ -15222,9 +15229,9 @@
       "effort": "default",
       "role_type": "build",
       "free": false,
-      "rating": 0.442,
-      "low": 0.241,
-      "high": 0.64,
+      "rating": 0.441,
+      "low": 0.209,
+      "high": 0.657,
       "duels": 25,
       "provisional": false,
       "cost": {
@@ -15243,8 +15250,8 @@
         "usd_per_accepted": null
       },
       "window": {
-        "from": "2026-09-22",
-        "to": "2026-12-21"
+        "from": "2026-09-23",
+        "to": "2026-12-22"
       }
     },
     {
@@ -15255,8 +15262,8 @@
       "role_type": "build",
       "free": false,
       "rating": -0.083,
-      "low": -0.388,
-      "high": 0.207,
+      "low": -0.451,
+      "high": 0.212,
       "duels": 16,
       "provisional": false,
       "cost": {
@@ -15275,8 +15282,8 @@
         "usd_per_accepted": null
       },
       "window": {
-        "from": "2026-09-22",
-        "to": "2026-12-21"
+        "from": "2026-09-23",
+        "to": "2026-12-22"
       }
     },
     {
@@ -15286,9 +15293,9 @@
       "effort": "default",
       "role_type": "build",
       "free": false,
-      "rating": -0.369,
-      "low": -1.042,
-      "high": 0.122,
+      "rating": -0.368,
+      "low": -0.961,
+      "high": 0.033,
       "duels": 11,
       "provisional": true,
       "cost": {
@@ -15307,8 +15314,8 @@
         "usd_per_accepted": null
       },
       "window": {
-        "from": "2026-09-22",
-        "to": "2026-12-21"
+        "from": "2026-09-23",
+        "to": "2026-12-22"
       }
     },
     {
@@ -15318,9 +15325,9 @@
       "effort": "default",
       "role_type": "build",
       "free": false,
-      "rating": -0.582,
-      "low": -1.081,
-      "high": -0.099,
+      "rating": -0.583,
+      "low": -1.176,
+      "high": -0.147,
       "duels": 15,
       "provisional": false,
       "cost": {
@@ -15339,8 +15346,8 @@
         "usd_per_accepted": null
       },
       "window": {
-        "from": "2026-09-22",
-        "to": "2026-12-21"
+        "from": "2026-09-23",
+        "to": "2026-12-22"
       }
     },
     {
@@ -15350,9 +15357,9 @@
       "effort": "high",
       "role_type": "build",
       "free": false,
-      "rating": 0.299,
-      "low": 0.097,
-      "high": 0.601,
+      "rating": 0.284,
+      "low": 0.069,
+      "high": 0.582,
       "duels": 4,
       "provisional": true,
       "cost": {
@@ -15371,8 +15378,8 @@
         "usd_per_accepted": null
       },
       "window": {
-        "from": "2026-09-22",
-        "to": "2026-12-21"
+        "from": "2026-09-23",
+        "to": "2026-12-22"
       }
     },
     {
@@ -15382,9 +15389,9 @@
       "effort": "low",
       "role_type": "build",
       "free": false,
-      "rating": 0.188,
-      "low": -0.081,
-      "high": 0.564,
+      "rating": 0.189,
+      "low": -0.077,
+      "high": 0.576,
       "duels": 4,
       "provisional": true,
       "cost": {
@@ -15403,8 +15410,8 @@
         "usd_per_accepted": null
       },
       "window": {
-        "from": "2026-09-22",
-        "to": "2026-12-21"
+        "from": "2026-09-23",
+        "to": "2026-12-22"
       }
     },
     {
@@ -15415,8 +15422,8 @@
       "role_type": "build",
       "free": false,
       "rating": 0.099,
-      "low": -0.151,
-      "high": 0.359,
+      "low": -0.126,
+      "high": 0.336,
       "duels": 46,
       "provisional": false,
       "cost": {
@@ -15435,8 +15442,8 @@
         "usd_per_accepted": null
       },
       "window": {
-        "from": "2026-09-22",
-        "to": "2026-12-21"
+        "from": "2026-09-23",
+        "to": "2026-12-22"
       }
     },
     {
@@ -15446,9 +15453,9 @@
       "effort": "high",
       "role_type": "build",
       "free": false,
-      "rating": -0.072,
-      "low": -0.317,
-      "high": 0.131,
+      "rating": -0.073,
+      "low": -0.346,
+      "high": 0.169,
       "duels": 39,
       "provisional": false,
       "cost": {
@@ -15467,8 +15474,8 @@
         "usd_per_accepted": null
       },
       "window": {
-        "from": "2026-09-22",
-        "to": "2026-12-21"
+        "from": "2026-09-23",
+        "to": "2026-12-22"
       }
     },
     {
@@ -15478,9 +15485,9 @@
       "effort": "high",
       "role_type": "build",
       "free": true,
-      "rating": 0.042,
-      "low": -0.313,
-      "high": 0.304,
+      "rating": 0.039,
+      "low": -0.223,
+      "high": 0.3,
       "duels": 33,
       "provisional": false,
       "cost": {
@@ -15499,8 +15506,8 @@
         "usd_per_accepted": null
       },
       "window": {
-        "from": "2026-09-22",
-        "to": "2026-12-21"
+        "from": "2026-09-23",
+        "to": "2026-12-22"
       }
     },
     {
@@ -15510,9 +15517,9 @@
       "effort": "default",
       "role_type": "build",
       "free": true,
-      "rating": -0.046,
-      "low": -0.388,
-      "high": 0.189,
+      "rating": -0.041,
+      "low": -0.373,
+      "high": 0.192,
       "duels": 7,
       "provisional": true,
       "cost": {
@@ -15531,8 +15538,8 @@
         "usd_per_accepted": 0.0
       },
       "window": {
-        "from": "2026-09-22",
-        "to": "2026-12-21"
+        "from": "2026-09-23",
+        "to": "2026-12-22"
       }
     },
     {
@@ -15543,8 +15550,8 @@
       "role_type": "build",
       "free": false,
       "rating": -0.152,
-      "low": -0.518,
-      "high": 0.058,
+      "low": -0.473,
+      "high": 0.079,
       "duels": 4,
       "provisional": true,
       "cost": {
@@ -15563,8 +15570,8 @@
         "usd_per_accepted": null
       },
       "window": {
-        "from": "2026-09-22",
-        "to": "2026-12-21"
+        "from": "2026-09-23",
+        "to": "2026-12-22"
       }
     },
     {
@@ -15574,9 +15581,9 @@
       "effort": "default",
       "role_type": "build",
       "free": false,
-      "rating": -1.429,
-      "low": -1.981,
-      "high": -1.008,
+      "rating": -1.43,
+      "low": -2.04,
+      "high": -1.015,
       "duels": 27,
       "provisional": false,
       "cost": {
@@ -15595,8 +15602,8 @@
         "usd_per_accepted": null
       },
       "window": {
-        "from": "2026-09-22",
-        "to": "2026-12-21"
+        "from": "2026-09-23",
+        "to": "2026-12-22"
       }
     },
     {
@@ -15607,8 +15614,8 @@
       "role_type": "build",
       "free": false,
       "rating": -0.428,
-      "low": -0.797,
-      "high": -0.105,
+      "low": -0.795,
+      "high": -0.115,
       "duels": 17,
       "provisional": false,
       "cost": {
@@ -15627,8 +15634,8 @@
         "usd_per_accepted": null
       },
       "window": {
-        "from": "2026-09-22",
-        "to": "2026-12-21"
+        "from": "2026-09-23",
+        "to": "2026-12-22"
       }
     },
     {
@@ -15638,9 +15645,9 @@
       "effort": "high",
       "role_type": "build",
       "free": false,
-      "rating": 0.247,
-      "low": -0.002,
-      "high": 0.646,
+      "rating": 0.248,
+      "low": -0.003,
+      "high": 0.577,
       "duels": 4,
       "provisional": true,
       "cost": {
@@ -15659,8 +15666,8 @@
         "usd_per_accepted": null
       },
       "window": {
-        "from": "2026-09-22",
-        "to": "2026-12-21"
+        "from": "2026-09-23",
+        "to": "2026-12-22"
       }
     },
     {
@@ -15671,8 +15678,8 @@
       "role_type": "build",
       "free": true,
       "rating": 0.237,
-      "low": -0.003,
-      "high": 0.626,
+      "low": -0.032,
+      "high": 0.631,
       "duels": 4,
       "provisional": true,
       "cost": {
@@ -15691,8 +15698,8 @@
         "usd_per_accepted": null
       },
       "window": {
-        "from": "2026-09-22",
-        "to": "2026-12-21"
+        "from": "2026-09-23",
+        "to": "2026-12-22"
       }
     },
     {
@@ -15702,9 +15709,9 @@
       "effort": "default",
       "role_type": "build",
       "free": true,
-      "rating": -0.029,
-      "low": -0.161,
-      "high": 0.099,
+      "rating": -0.028,
+      "low": -0.17,
+      "high": 0.096,
       "duels": 5,
       "provisional": true,
       "cost": {
@@ -15723,8 +15730,8 @@
         "usd_per_accepted": 0.0
       },
       "window": {
-        "from": "2026-09-22",
-        "to": "2026-12-21"
+        "from": "2026-09-23",
+        "to": "2026-12-22"
       }
     },
     {
@@ -15734,8 +15741,8 @@
       "effort": "default",
       "role_type": "review",
       "free": true,
-      "rating": -0.012,
-      "low": -0.041,
+      "rating": -0.013,
+      "low": -0.039,
       "high": 0.0,
       "duels": 6,
       "provisional": true,
@@ -15755,29 +15762,29 @@
         "usd_per_accepted": null
       },
       "window": {
-        "from": "2026-09-22",
-        "to": "2026-12-21"
+        "from": "2026-09-23",
+        "to": "2026-12-22"
       }
     },
     {
       "model": {
-        "key": "opus"
+        "key": "muse-ember-1.1"
       },
       "effort": "high",
       "role_type": "review",
       "free": false,
-      "rating": -0.105,
-      "low": -0.262,
+      "rating": -0.199,
+      "low": -0.454,
       "high": 0.0,
-      "duels": 16,
+      "duels": 5,
       "provisional": true,
       "cost": {
-        "accepted": 10,
-        "tokens_in": 1086,
-        "tokens_out": 613149,
-        "tokens_cache_read": 61842994,
-        "runs": 16,
-        "runs_with_cost": 16,
+        "accepted": 5,
+        "tokens_in": 523324,
+        "tokens_out": 29238,
+        "tokens_cache_read": 2703619,
+        "runs": 5,
+        "runs_with_cost": 5,
         "coverage": 1.0,
         "points_total": null,
         "points_runs": 0,
@@ -15787,8 +15794,40 @@
         "usd_per_accepted": null
       },
       "window": {
-        "from": "2026-09-22",
-        "to": "2026-12-21"
+        "from": "2026-09-23",
+        "to": "2026-12-22"
+      }
+    },
+    {
+      "model": {
+        "key": "opus"
+      },
+      "effort": "high",
+      "role_type": "review",
+      "free": false,
+      "rating": -0.115,
+      "low": -0.242,
+      "high": 0.0,
+      "duels": 17,
+      "provisional": false,
+      "cost": {
+        "accepted": 11,
+        "tokens_in": 1138,
+        "tokens_out": 631623,
+        "tokens_cache_read": 63894076,
+        "runs": 17,
+        "runs_with_cost": 17,
+        "coverage": 1.0,
+        "points_total": null,
+        "points_runs": 0,
+        "points_per_accepted": null,
+        "money_total": null,
+        "money_runs": 0,
+        "usd_per_accepted": null
+      },
+      "window": {
+        "from": "2026-09-23",
+        "to": "2026-12-22"
       }
     },
     {
@@ -15799,7 +15838,7 @@
       "role_type": "tests",
       "free": true,
       "rating": -0.434,
-      "low": -0.836,
+      "low": -0.799,
       "high": 0.0,
       "duels": 4,
       "provisional": true,
@@ -15819,14 +15858,14 @@
         "usd_per_accepted": 0.0
       },
       "window": {
-        "from": "2026-09-22",
-        "to": "2026-12-21"
+        "from": "2026-09-23",
+        "to": "2026-12-22"
       }
     }
   ],
   "ratings_window": {
-    "from": "2026-09-22",
-    "to": "2026-12-21"
+    "from": "2026-09-23",
+    "to": "2026-12-22"
   },
   "real_work_filter": "cost-order/run_check/1"
 }
