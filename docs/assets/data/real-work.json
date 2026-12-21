@@ -1,15 +1,15 @@
 {
   "schema": "model-guide-real-work/2",
   "source": {
-    "sha256": "a28c0aa2f1161bfc5b0821afaa0593c04d43cd2536b73351631c49311bd13ef2",
+    "sha256": "e0789bebbbdf43a73973fecb4921ad994df32204aa56811c41437a4b43bd7ae4",
     "generated_on": "2026-12-21",
     "read_date": "2026-12-21",
     "export_date": "2026-12-21",
     "files": [
       {
         "name": "ra-outcomes-2026-12-21.json",
-        "sha256": "a28c0aa2f1161bfc5b0821afaa0593c04d43cd2536b73351631c49311bd13ef2",
-        "size": 282913
+        "sha256": "e0789bebbbdf43a73973fecb4921ad994df32204aa56811c41437a4b43bd7ae4",
+        "size": 286429
       },
       {
         "name": "aa-reliability-2026-12-21.json",
@@ -24,11 +24,11 @@
     ]
   },
   "coverage": {
-    "rows": 604,
-    "routes": 113,
+    "rows": 611,
+    "routes": 114,
     "unknown_rows": 6,
-    "unknown_share": 0.9933774834437087,
-    "escapes_total": 150
+    "unknown_share": 0.9819967266775778,
+    "escapes_total": 333
   },
   "producer": [
     {
@@ -44,72 +44,31 @@
         "record",
         "red"
       ],
-      "tasks": 40,
-      "accepted": 10,
+      "tasks": 43,
+      "accepted": 11,
       "first_round": {
-        "value": 0.6,
-        "n": 10
+        "value": 0.5454545454545454,
+        "n": 11
       },
-      "mean_rework": 0.325,
-      "cleanup_share": 0.2994369688297555,
-      "tokens_per_accepted": 71256.6,
-      "runs": 188,
-      "pass": 123,
+      "mean_rework": 0.32558139534883723,
+      "cleanup_share": 0.2793158374402846,
+      "tokens_per_accepted": 74947.45454545454,
+      "runs": 199,
+      "pass": 127,
       "fail": 14,
       "error": 39,
-      "no_result": 11,
+      "no_result": 19,
       "blocking_findings": 0,
       "escapes": 0,
       "pass_rate": {
-        "value": 0.6988636363636364,
-        "n": 176
+        "value": 0.7055555555555556,
+        "n": 180
       },
       "net_score": 12.3,
       "allowed": true,
       "not_for_verdicts": false,
       "rank": 1,
-      "rate_count": 40
-    },
-    {
-      "model": "openai/gpt-6-luna",
-      "kind": "producer",
-      "routes": [
-        "openai/gpt-6-luna#high",
-        "openai/gpt-6-luna#medium"
-      ],
-      "roles": [
-        "coder",
-        "green",
-        "record",
-        "red",
-        "small",
-        "strategy"
-      ],
-      "tasks": 9,
-      "accepted": 8,
-      "first_round": {
-        "value": 0.5,
-        "n": 8
-      },
-      "mean_rework": 1.1111111111111112,
-      "cleanup_share": 0.22668543644525022,
-      "tokens_per_accepted": 1577293.25,
-      "runs": 167,
-      "pass": 87,
-      "fail": 16,
-      "error": 20,
-      "no_result": 44,
-      "blocking_findings": 0,
-      "escapes": 0,
-      "pass_rate": {
-        "value": 0.7073170731707317,
-        "n": 123
-      },
-      "net_score": -12.8,
-      "allowed": true,
-      "not_for_verdicts": true,
-      "rank": 2,
-      "rate_count": 9
+      "rate_count": 43
     },
     {
       "model": "claude-agent/sonnet",
@@ -126,31 +85,31 @@
         "small",
         "strategy"
       ],
-      "tasks": 117,
-      "accepted": 56,
+      "tasks": 119,
+      "accepted": 58,
       "first_round": {
-        "value": 0.45454545454545453,
-        "n": 55
+        "value": 0.42105263157894735,
+        "n": 57
       },
-      "mean_rework": 1.1025641025641026,
-      "cleanup_share": 0.5707817257687997,
-      "tokens_per_accepted": 300844.4285714286,
-      "runs": 655,
-      "pass": 426,
+      "mean_rework": 1.134453781512605,
+      "cleanup_share": 0.6011583176115137,
+      "tokens_per_accepted": 291253.6551724138,
+      "runs": 690,
+      "pass": 440,
       "fail": 7,
-      "error": 133,
-      "no_result": 88,
+      "error": 134,
+      "no_result": 106,
       "blocking_findings": 0,
       "escapes": 0,
       "pass_rate": {
-        "value": 0.7526501766784452,
-        "n": 566
+        "value": 0.7573149741824441,
+        "n": 581
       },
       "net_score": 18.73,
       "allowed": true,
       "not_for_verdicts": false,
-      "rank": 3,
-      "rate_count": 117
+      "rank": 2,
+      "rate_count": 119
     },
     {
       "model": "deepseek/deepseek-flash",
@@ -167,31 +126,72 @@
         "small",
         "strategy"
       ],
-      "tasks": 63,
-      "accepted": 34,
+      "tasks": 62,
+      "accepted": 35,
       "first_round": {
-        "value": 0.4117647058823529,
-        "n": 34
+        "value": 0.4,
+        "n": 35
       },
-      "mean_rework": 0.6031746031746031,
-      "cleanup_share": 0.267041687092178,
-      "tokens_per_accepted": 257354.47058823536,
-      "runs": 427,
-      "pass": 227,
+      "mean_rework": 0.6290322580645161,
+      "cleanup_share": 0.2713488110775357,
+      "tokens_per_accepted": 256416.14285714287,
+      "runs": 429,
+      "pass": 229,
       "fail": 15,
       "error": 96,
       "no_result": 89,
       "blocking_findings": 0,
       "escapes": 0,
       "pass_rate": {
-        "value": 0.6715976331360947,
-        "n": 338
+        "value": 0.6735294117647059,
+        "n": 340
       },
       "net_score": 1.53,
       "allowed": true,
       "not_for_verdicts": false,
+      "rank": 3,
+      "rate_count": 62
+    },
+    {
+      "model": "openai/gpt-6-luna",
+      "kind": "producer",
+      "routes": [
+        "openai/gpt-6-luna#high",
+        "openai/gpt-6-luna#medium"
+      ],
+      "roles": [
+        "coder",
+        "green",
+        "record",
+        "red",
+        "small",
+        "strategy"
+      ],
+      "tasks": 8,
+      "accepted": 6,
+      "first_round": {
+        "value": 0.3333333333333333,
+        "n": 6
+      },
+      "mean_rework": 1.25,
+      "cleanup_share": 0.24336240578468882,
+      "tokens_per_accepted": 1710465.8333333333,
+      "runs": 168,
+      "pass": 88,
+      "fail": 16,
+      "error": 20,
+      "no_result": 44,
+      "blocking_findings": 0,
+      "escapes": 0,
+      "pass_rate": {
+        "value": 0.7096774193548387,
+        "n": 124
+      },
+      "net_score": -12.8,
+      "allowed": true,
+      "not_for_verdicts": true,
       "rank": 4,
-      "rate_count": 63
+      "rate_count": 8
     },
     {
       "model": "kimi-code-plan-cn/kimi-for-coding",
@@ -207,7 +207,7 @@
         "small",
         "strategy"
       ],
-      "tasks": 3,
+      "tasks": 4,
       "accepted": 1,
       "first_round": {
         "value": null,
@@ -216,22 +216,22 @@
       "mean_rework": 0,
       "cleanup_share": 0,
       "tokens_per_accepted": 411004,
-      "runs": 32,
-      "pass": 20,
+      "runs": 33,
+      "pass": 21,
       "fail": 1,
       "error": 3,
       "no_result": 8,
       "blocking_findings": 0,
       "escapes": 0,
       "pass_rate": {
-        "value": 0.8333333333333334,
-        "n": 24
+        "value": 0.84,
+        "n": 25
       },
       "net_score": null,
       "allowed": true,
       "not_for_verdicts": true,
       "rank": null,
-      "rate_count": 3
+      "rate_count": 4
     },
     {
       "model": "minimax-cn-coding-plan/DeepSeek-Flash",
@@ -326,24 +326,24 @@
         "small"
       ],
       "tasks": 64,
-      "accepted": 3,
+      "accepted": 5,
       "first_round": {
         "value": null,
         "n": 0
       },
       "mean_rework": 0.0625,
       "cleanup_share": 0.036713574426859026,
-      "tokens_per_accepted": 72962.33333333333,
+      "tokens_per_accepted": 70632.4,
       "runs": 107,
-      "pass": 74,
+      "pass": 75,
       "fail": 2,
       "error": 6,
       "no_result": 24,
       "blocking_findings": 0,
       "escapes": 0,
       "pass_rate": {
-        "value": 0.9024390243902439,
-        "n": 82
+        "value": 0.9036144578313253,
+        "n": 83
       },
       "net_score": null,
       "allowed": true,
@@ -489,13 +489,13 @@
       "runs": 72,
       "pass": 58,
       "fail": 1,
-      "error": 2,
+      "error": 3,
       "no_result": 10,
       "blocking_findings": 0,
       "escapes": 0,
       "pass_rate": {
-        "value": 0.9508196721311475,
-        "n": 61
+        "value": 0.9354838709677419,
+        "n": 62
       },
       "net_score": -10.83,
       "allowed": true,
@@ -513,7 +513,7 @@
         "coder",
         "green"
       ],
-      "tasks": 1,
+      "tasks": 3,
       "accepted": 0,
       "first_round": {
         "value": null,
@@ -522,22 +522,22 @@
       "mean_rework": 0,
       "cleanup_share": 0,
       "tokens_per_accepted": null,
-      "runs": 4,
-      "pass": 3,
+      "runs": 7,
+      "pass": 5,
       "fail": 0,
-      "error": 0,
+      "error": 1,
       "no_result": 0,
       "blocking_findings": 0,
       "escapes": 0,
       "pass_rate": {
-        "value": 1,
-        "n": 3
+        "value": 0.8333333333333334,
+        "n": 6
       },
       "net_score": null,
       "allowed": true,
       "not_for_verdicts": true,
       "rank": null,
-      "rate_count": 1
+      "rate_count": 3
     },
     {
       "model": "opencode-go/muse-spark-1.3-contributor",
@@ -588,7 +588,8 @@
       ],
       "roles": [
         "coder",
-        "green"
+        "green",
+        "red"
       ],
       "tasks": 1,
       "accepted": 1,
@@ -596,19 +597,19 @@
         "value": null,
         "n": 0
       },
-      "mean_rework": 14,
-      "cleanup_share": 0.6933246811968166,
-      "tokens_per_accepted": 4706352,
-      "runs": 14,
-      "pass": 8,
+      "mean_rework": 19,
+      "cleanup_share": 0.7463483987750816,
+      "tokens_per_accepted": 5690175,
+      "runs": 18,
+      "pass": 11,
       "fail": 0,
-      "error": 5,
+      "error": 6,
       "no_result": 0,
       "blocking_findings": 0,
       "escapes": 0,
       "pass_rate": {
-        "value": 0.6153846153846154,
-        "n": 13
+        "value": 0.6470588235294118,
+        "n": 17
       },
       "net_score": null,
       "allowed": true,
@@ -678,7 +679,7 @@
       "pass": 0,
       "fail": 2,
       "error": 6,
-      "no_result": 0,
+      "no_result": 1,
       "blocking_findings": 0,
       "escapes": 0,
       "pass_rate": {
@@ -741,31 +742,31 @@
         "red",
         "small"
       ],
-      "tasks": 13,
-      "accepted": 4,
+      "tasks": 21,
+      "accepted": 6,
       "first_round": {
         "value": null,
         "n": 0
       },
-      "mean_rework": 1.5384615384615385,
-      "cleanup_share": 0.2299567528528825,
-      "tokens_per_accepted": 624307.5,
-      "runs": 107,
-      "pass": 47,
-      "fail": 11,
-      "error": 33,
-      "no_result": 16,
+      "mean_rework": 1.2380952380952381,
+      "cleanup_share": 0.218835619392114,
+      "tokens_per_accepted": 607645.1666666666,
+      "runs": 123,
+      "pass": 59,
+      "fail": 12,
+      "error": 35,
+      "no_result": 17,
       "blocking_findings": 0,
       "escapes": 0,
       "pass_rate": {
-        "value": 0.5164835164835165,
-        "n": 91
+        "value": 0.5566037735849056,
+        "n": 106
       },
       "net_score": null,
       "allowed": true,
       "not_for_verdicts": true,
       "rank": null,
-      "rate_count": 13
+      "rate_count": 21
     },
     {
       "model": "opencode/mimo-v2.6-flash-free",
@@ -790,16 +791,16 @@
       "mean_rework": 3,
       "cleanup_share": 0.3921629722053146,
       "tokens_per_accepted": 629242,
-      "runs": 55,
+      "runs": 56,
       "pass": 13,
       "fail": 1,
-      "error": 34,
+      "error": 35,
       "no_result": 7,
       "blocking_findings": 0,
       "escapes": 0,
       "pass_rate": {
-        "value": 0.2708333333333333,
-        "n": 48
+        "value": 0.2653061224489796,
+        "n": 49
       },
       "net_score": -10.83,
       "allowed": true,
@@ -862,16 +863,16 @@
       "mean_rework": 0,
       "cleanup_share": 0,
       "tokens_per_accepted": null,
-      "runs": 14,
+      "runs": 15,
       "pass": 1,
       "fail": 3,
-      "error": 6,
+      "error": 9,
       "no_result": 1,
       "blocking_findings": 0,
       "escapes": 0,
       "pass_rate": {
-        "value": 0.1,
-        "n": 10
+        "value": 0.07692307692307693,
+        "n": 13
       },
       "net_score": null,
       "allowed": true,
@@ -890,31 +891,31 @@
         "green",
         "red"
       ],
-      "tasks": 3,
-      "accepted": 1,
+      "tasks": 10,
+      "accepted": 4,
       "first_round": {
         "value": null,
         "n": 0
       },
-      "mean_rework": 2.6666666666666665,
-      "cleanup_share": 0.3493645757759177,
-      "tokens_per_accepted": 655958,
-      "runs": 33,
-      "pass": 18,
+      "mean_rework": 1.1,
+      "cleanup_share": 0.19505278289255026,
+      "tokens_per_accepted": 419724.25,
+      "runs": 43,
+      "pass": 24,
       "fail": 2,
       "error": 11,
-      "no_result": 1,
+      "no_result": 2,
       "blocking_findings": 0,
       "escapes": 0,
       "pass_rate": {
-        "value": 0.5806451612903226,
-        "n": 31
+        "value": 0.6486486486486487,
+        "n": 37
       },
       "net_score": null,
       "allowed": true,
       "not_for_verdicts": true,
       "rank": null,
-      "rate_count": 3
+      "rate_count": 10
     },
     {
       "model": "opendesign/deepseek-v4.1-flash-1214",
@@ -974,15 +975,15 @@
       "cleanup_share": 0,
       "tokens_per_accepted": null,
       "runs": 25,
-      "pass": 9,
+      "pass": 10,
       "fail": 0,
-      "error": 14,
+      "error": 15,
       "no_result": 0,
       "blocking_findings": 0,
       "escapes": 0,
       "pass_rate": {
-        "value": 0.391304347826087,
-        "n": 23
+        "value": 0.4,
+        "n": 25
       },
       "net_score": null,
       "allowed": false,
@@ -998,20 +999,21 @@
         "openkodo/deepseek-v4.1-flash-1214#low"
       ],
       "roles": [
+        "coder",
         "green",
         "record",
         "red"
       ],
-      "tasks": 3,
+      "tasks": 4,
       "accepted": 1,
       "first_round": {
         "value": null,
         "n": 0
       },
-      "mean_rework": 0.6666666666666666,
-      "cleanup_share": 0.44464971075646514,
+      "mean_rework": 0.5,
+      "cleanup_share": 0.33348728306734887,
       "tokens_per_accepted": 70964,
-      "runs": 18,
+      "runs": 19,
       "pass": 8,
       "fail": 0,
       "error": 8,
@@ -1026,7 +1028,7 @@
       "allowed": true,
       "not_for_verdicts": false,
       "rank": null,
-      "rate_count": 3
+      "rate_count": 4
     },
     {
       "model": "openkodo/deepseek-v4.1-flash-economy",
@@ -1048,15 +1050,15 @@
       "cleanup_share": 0,
       "tokens_per_accepted": null,
       "runs": 8,
-      "pass": 3,
+      "pass": 4,
       "fail": 0,
-      "error": 2,
+      "error": 3,
       "no_result": 1,
       "blocking_findings": 0,
       "escapes": 0,
       "pass_rate": {
-        "value": 0.6,
-        "n": 5
+        "value": 0.5714285714285714,
+        "n": 7
       },
       "net_score": null,
       "allowed": false,
@@ -1107,6 +1109,7 @@
         "openrouter/google/gemma-4-31b-it:free"
       ],
       "roles": [
+        "coder",
         "green",
         "record",
         "red"
@@ -1120,16 +1123,16 @@
       "mean_rework": 3.5,
       "cleanup_share": 1,
       "tokens_per_accepted": 143836,
-      "runs": 11,
+      "runs": 13,
       "pass": 0,
       "fail": 1,
-      "error": 9,
+      "error": 11,
       "no_result": 1,
       "blocking_findings": 0,
       "escapes": 0,
       "pass_rate": {
         "value": 0,
-        "n": 10
+        "n": 12
       },
       "net_score": null,
       "allowed": true,
@@ -1159,16 +1162,16 @@
       "mean_rework": 0.6666666666666666,
       "cleanup_share": 0.15083981860405962,
       "tokens_per_accepted": 573993,
-      "runs": 44,
+      "runs": 46,
       "pass": 16,
       "fail": 10,
-      "error": 14,
+      "error": 16,
       "no_result": 4,
       "blocking_findings": 0,
       "escapes": 0,
       "pass_rate": {
-        "value": 0.4,
-        "n": 40
+        "value": 0.38095238095238093,
+        "n": 42
       },
       "net_score": null,
       "allowed": true,
@@ -1189,31 +1192,31 @@
         "red",
         "small"
       ],
-      "tasks": 1,
+      "tasks": 2,
       "accepted": 0,
       "first_round": {
         "value": null,
         "n": 0
       },
-      "mean_rework": 0,
-      "cleanup_share": 0,
+      "mean_rework": 1,
+      "cleanup_share": 0.07361014575815275,
       "tokens_per_accepted": null,
-      "runs": 14,
+      "runs": 16,
       "pass": 2,
-      "fail": 2,
-      "error": 9,
+      "fail": 3,
+      "error": 10,
       "no_result": 1,
       "blocking_findings": 0,
       "escapes": 0,
       "pass_rate": {
-        "value": 0.15384615384615385,
-        "n": 13
+        "value": 0.13333333333333333,
+        "n": 15
       },
       "net_score": null,
       "allowed": true,
       "not_for_verdicts": true,
       "rank": null,
-      "rate_count": 1
+      "rate_count": 2
     },
     {
       "model": "openrouter/z-ai/glm-5.3:free",
@@ -1237,16 +1240,16 @@
       "mean_rework": 1.25,
       "cleanup_share": 0.4781591605902977,
       "tokens_per_accepted": 142085,
-      "runs": 36,
-      "pass": 0,
+      "runs": 38,
+      "pass": 1,
       "fail": 4,
-      "error": 32,
+      "error": 33,
       "no_result": 0,
       "blocking_findings": 0,
       "escapes": 0,
       "pass_rate": {
-        "value": 0,
-        "n": 36
+        "value": 0.02631578947368421,
+        "n": 38
       },
       "net_score": 6.03,
       "allowed": true,
@@ -1269,7 +1272,7 @@
         "red",
         "small"
       ],
-      "tasks": 1,
+      "tasks": 3,
       "accepted": 0,
       "first_round": {
         "value": null,
@@ -1278,22 +1281,22 @@
       "mean_rework": 0,
       "cleanup_share": 0,
       "tokens_per_accepted": null,
-      "runs": 59,
-      "pass": 10,
+      "runs": 62,
+      "pass": 11,
       "fail": 0,
       "error": 31,
-      "no_result": 18,
+      "no_result": 19,
       "blocking_findings": 0,
       "escapes": 0,
       "pass_rate": {
-        "value": 0.24390243902439024,
-        "n": 41
+        "value": 0.2619047619047619,
+        "n": 42
       },
       "net_score": 0.67,
       "allowed": true,
       "not_for_verdicts": false,
       "rank": null,
-      "rate_count": 1
+      "rate_count": 3
     }
   ],
   "checker": [
@@ -1377,24 +1380,24 @@
         "review-c",
         "vision-review"
       ],
-      "runs": 231,
-      "pass": 167,
-      "fail": 64,
+      "runs": 296,
+      "pass": 214,
+      "fail": 82,
       "error": 24,
-      "no_result": 11,
-      "blocking_findings": 526,
-      "escapes": 43,
-      "findings": 526,
-      "findings_per_run": 2.277056277056277,
+      "no_result": 30,
+      "blocking_findings": 745,
+      "escapes": 109,
+      "findings": 745,
+      "findings_per_run": 2.516891891891892,
       "pass_rate": {
-        "value": 0.7229437229437229,
-        "n": 231
+        "value": 0.722972972972973,
+        "n": 296
       },
       "net_score": 42.37,
       "allowed": true,
       "not_for_verdicts": false,
       "rank": 3,
-      "rate_count": 231
+      "rate_count": 296
     },
     {
       "model": "openai/gpt-6.1-sol",
@@ -1446,24 +1449,24 @@
         "review-c",
         "spec-review"
       ],
-      "runs": 1122,
-      "pass": 589,
-      "fail": 533,
+      "runs": 1126,
+      "pass": 590,
+      "fail": 536,
       "error": 63,
       "no_result": 46,
-      "blocking_findings": 2861,
+      "blocking_findings": 2877,
       "escapes": 0,
-      "findings": 2861,
-      "findings_per_run": 2.549910873440285,
+      "findings": 2877,
+      "findings_per_run": 2.5550621669626996,
       "pass_rate": {
-        "value": 0.5249554367201426,
-        "n": 1122
+        "value": 0.5239786856127886,
+        "n": 1126
       },
       "net_score": 38.3,
       "allowed": true,
       "not_for_verdicts": false,
       "rank": 5,
-      "rate_count": 1122
+      "rate_count": 1126
     },
     {
       "model": "opencode-go/kimi-k3.1-pro",
@@ -1697,24 +1700,24 @@
         "spec-review",
         "vision-review"
       ],
-      "runs": 520,
-      "pass": 416,
-      "fail": 104,
-      "error": 96,
-      "no_result": 28,
-      "blocking_findings": 1787,
-      "escapes": 7,
-      "findings": 1787,
-      "findings_per_run": 3.4365384615384613,
+      "runs": 540,
+      "pass": 428,
+      "fail": 112,
+      "error": 99,
+      "no_result": 48,
+      "blocking_findings": 1903,
+      "escapes": 59,
+      "findings": 1903,
+      "findings_per_run": 3.524074074074074,
       "pass_rate": {
-        "value": 0.8,
-        "n": 520
+        "value": 0.7925925925925926,
+        "n": 540
       },
       "net_score": 20.6,
       "allowed": true,
       "not_for_verdicts": false,
       "rank": 13,
-      "rate_count": 520
+      "rate_count": 540
     },
     {
       "model": "claude-code/claude-sonnet-5-5",
@@ -1842,10 +1845,10 @@
       "fail": 63,
       "error": 22,
       "no_result": 4,
-      "blocking_findings": 597,
+      "blocking_findings": 598,
       "escapes": 0,
-      "findings": 597,
-      "findings_per_run": 2.023728813559322,
+      "findings": 598,
+      "findings_per_run": 2.0271186440677966,
       "pass_rate": {
         "value": 0.7864406779661017,
         "n": 295
@@ -1901,24 +1904,24 @@
         "review-b",
         "review-c"
       ],
-      "runs": 175,
-      "pass": 130,
-      "fail": 45,
+      "runs": 189,
+      "pass": 142,
+      "fail": 47,
       "error": 36,
       "no_result": 12,
-      "blocking_findings": 302,
-      "escapes": 45,
-      "findings": 302,
-      "findings_per_run": 1.7257142857142858,
+      "blocking_findings": 326,
+      "escapes": 84,
+      "findings": 326,
+      "findings_per_run": 1.7248677248677249,
       "pass_rate": {
-        "value": 0.7428571428571429,
-        "n": 175
+        "value": 0.7513227513227513,
+        "n": 189
       },
       "net_score": 1.53,
       "allowed": true,
       "not_for_verdicts": false,
       "rank": 19,
-      "rate_count": 175
+      "rate_count": 189
     },
     {
       "model": "opencode/deepseek-v4.1-flash",
@@ -2035,24 +2038,24 @@
         "review-a",
         "review-b"
       ],
-      "runs": 5,
-      "pass": 3,
+      "runs": 6,
+      "pass": 4,
       "fail": 2,
       "error": 4,
       "no_result": 0,
-      "blocking_findings": 3,
+      "blocking_findings": 4,
       "escapes": 0,
-      "findings": 3,
-      "findings_per_run": 0.6,
+      "findings": 4,
+      "findings_per_run": 0.6666666666666666,
       "pass_rate": {
-        "value": 0.6,
-        "n": 5
+        "value": 0.6666666666666666,
+        "n": 6
       },
       "net_score": 0.7,
       "allowed": true,
       "not_for_verdicts": false,
       "rank": 23,
-      "rate_count": 5
+      "rate_count": 6
     },
     {
       "model": "opencode/glm-5.3-flash-free",
@@ -2136,24 +2139,24 @@
         "review-a",
         "review-b"
       ],
-      "runs": 58,
-      "pass": 39,
+      "runs": 61,
+      "pass": 42,
       "fail": 19,
       "error": 5,
       "no_result": 0,
-      "blocking_findings": 95,
+      "blocking_findings": 103,
       "escapes": 3,
-      "findings": 95,
-      "findings_per_run": 1.6379310344827587,
+      "findings": 103,
+      "findings_per_run": 1.6885245901639345,
       "pass_rate": {
-        "value": 0.6724137931034483,
-        "n": 58
+        "value": 0.6885245901639344,
+        "n": 61
       },
       "net_score": -5.5,
       "allowed": true,
       "not_for_verdicts": true,
       "rank": 26,
-      "rate_count": 58
+      "rate_count": 61
     },
     {
       "model": "minimax-cn-coding-plan/MiniMax-M3.1-Flash",
@@ -2168,24 +2171,24 @@
         "review-a",
         "review-c"
       ],
-      "runs": 224,
-      "pass": 160,
+      "runs": 226,
+      "pass": 162,
       "fail": 64,
       "error": 18,
       "no_result": 6,
-      "blocking_findings": 704,
+      "blocking_findings": 711,
       "escapes": 19,
-      "findings": 704,
-      "findings_per_run": 3.142857142857143,
+      "findings": 711,
+      "findings_per_run": 3.146017699115044,
       "pass_rate": {
-        "value": 0.7142857142857143,
-        "n": 224
+        "value": 0.7168141592920354,
+        "n": 226
       },
       "net_score": -6.4,
       "allowed": true,
       "not_for_verdicts": true,
       "rank": 27,
-      "rate_count": 224
+      "rate_count": 226
     },
     {
       "model": "nvidia/minimaxai/minimax-m3.1-flash",
@@ -2265,24 +2268,24 @@
         "review-b",
         "review-c"
       ],
-      "runs": 152,
-      "pass": 121,
+      "runs": 153,
+      "pass": 122,
       "fail": 31,
       "error": 9,
       "no_result": 4,
-      "blocking_findings": 329,
+      "blocking_findings": 331,
       "escapes": 1,
-      "findings": 329,
-      "findings_per_run": 2.164473684210526,
+      "findings": 331,
+      "findings_per_run": 2.1633986928104574,
       "pass_rate": {
-        "value": 0.7960526315789473,
-        "n": 152
+        "value": 0.7973856209150327,
+        "n": 153
       },
       "net_score": -10.83,
       "allowed": true,
       "not_for_verdicts": true,
       "rank": 30,
-      "rate_count": 152
+      "rate_count": 153
     },
     {
       "model": "opencode/mimo-v2.6-flash-free",
@@ -2356,24 +2359,24 @@
         "review-a",
         "review-b"
       ],
-      "runs": 42,
-      "pass": 37,
+      "runs": 43,
+      "pass": 38,
       "fail": 5,
       "error": 1,
       "no_result": 3,
-      "blocking_findings": 148,
+      "blocking_findings": 149,
       "escapes": 0,
-      "findings": 148,
-      "findings_per_run": 3.5238095238095237,
+      "findings": 149,
+      "findings_per_run": 3.4651162790697674,
       "pass_rate": {
-        "value": 0.8809523809523809,
-        "n": 42
+        "value": 0.8837209302325582,
+        "n": 43
       },
       "net_score": null,
       "allowed": true,
       "not_for_verdicts": true,
       "rank": 33,
-      "rate_count": 42
+      "rate_count": 43
     },
     {
       "model": "openai/gpt-6.3-astra",
@@ -2389,53 +2392,24 @@
         "spec-review",
         "vision-review"
       ],
-      "runs": 167,
+      "runs": 168,
       "pass": 61,
-      "fail": 106,
+      "fail": 107,
       "error": 43,
       "no_result": 13,
-      "blocking_findings": 537,
-      "escapes": 15,
-      "findings": 537,
-      "findings_per_run": 3.215568862275449,
+      "blocking_findings": 548,
+      "escapes": 41,
+      "findings": 548,
+      "findings_per_run": 3.261904761904762,
       "pass_rate": {
-        "value": 0.3652694610778443,
-        "n": 167
+        "value": 0.3630952380952381,
+        "n": 168
       },
       "net_score": null,
       "allowed": true,
       "not_for_verdicts": true,
       "rank": 34,
-      "rate_count": 167
-    },
-    {
-      "model": "openrouter/recursive/flint-v1.1:free",
-      "kind": "gate",
-      "routes": [
-        "openrouter/recursive/flint-v1.1:free"
-      ],
-      "roles": [
-        "review-a",
-        "review-c"
-      ],
-      "runs": 6,
-      "pass": 4,
-      "fail": 2,
-      "error": 5,
-      "no_result": 0,
-      "blocking_findings": 15,
-      "escapes": 0,
-      "findings": 15,
-      "findings_per_run": 2.5,
-      "pass_rate": {
-        "value": 0.6666666666666666,
-        "n": 6
-      },
-      "net_score": null,
-      "allowed": true,
-      "not_for_verdicts": true,
-      "rank": 35,
-      "rate_count": 6
+      "rate_count": 168
     },
     {
       "model": "openai/gpt-6.2-astra",
@@ -2465,7 +2439,7 @@
       "net_score": null,
       "allowed": true,
       "not_for_verdicts": true,
-      "rank": 36,
+      "rank": 35,
       "rate_count": 30
     },
     {
@@ -2494,7 +2468,7 @@
       "net_score": null,
       "allowed": true,
       "not_for_verdicts": true,
-      "rank": 37,
+      "rank": 36,
       "rate_count": 8
     },
     {
@@ -2523,8 +2497,37 @@
       "net_score": null,
       "allowed": false,
       "not_for_verdicts": true,
-      "rank": 38,
+      "rank": 37,
       "rate_count": 40
+    },
+    {
+      "model": "openrouter/recursive/flint-v1.1:free",
+      "kind": "gate",
+      "routes": [
+        "openrouter/recursive/flint-v1.1:free"
+      ],
+      "roles": [
+        "review-a",
+        "review-c"
+      ],
+      "runs": 11,
+      "pass": 9,
+      "fail": 2,
+      "error": 5,
+      "no_result": 2,
+      "blocking_findings": 17,
+      "escapes": 0,
+      "findings": 17,
+      "findings_per_run": 1.5454545454545454,
+      "pass_rate": {
+        "value": 0.8181818181818182,
+        "n": 11
+      },
+      "net_score": null,
+      "allowed": true,
+      "not_for_verdicts": true,
+      "rank": 38,
+      "rate_count": 11
     },
     {
       "model": "opencode/iceman-free",
@@ -2536,24 +2539,24 @@
         "review-a",
         "review-c"
       ],
-      "runs": 33,
-      "pass": 26,
+      "runs": 36,
+      "pass": 29,
       "fail": 7,
       "error": 6,
       "no_result": 2,
-      "blocking_findings": 54,
+      "blocking_findings": 55,
       "escapes": 0,
-      "findings": 54,
-      "findings_per_run": 1.6363636363636365,
+      "findings": 55,
+      "findings_per_run": 1.5277777777777777,
       "pass_rate": {
-        "value": 0.7878787878787878,
-        "n": 33
+        "value": 0.8055555555555556,
+        "n": 36
       },
       "net_score": null,
       "allowed": true,
       "not_for_verdicts": true,
       "rank": 39,
-      "rate_count": 33
+      "rate_count": 36
     },
     {
       "model": "kimi-code-plan-cn/kimi-for-coding",
@@ -2604,7 +2607,7 @@
       "runs": 10,
       "pass": 8,
       "fail": 2,
-      "error": 8,
+      "error": 10,
       "no_result": 0,
       "blocking_findings": 11,
       "escapes": 13,
@@ -2677,6 +2680,35 @@
       "not_for_verdicts": true,
       "rank": 43,
       "rate_count": 39
+    },
+    {
+      "model": "claude-agent/claude-fable-5-2",
+      "kind": "gate",
+      "routes": [
+        "claude-agent/claude-fable-5-2#high"
+      ],
+      "roles": [
+        "acceptance",
+        "final-acceptance"
+      ],
+      "runs": 0,
+      "pass": 0,
+      "fail": 0,
+      "error": 0,
+      "no_result": 9,
+      "blocking_findings": 0,
+      "escapes": 0,
+      "findings": 0,
+      "findings_per_run": 0,
+      "pass_rate": {
+        "value": null,
+        "n": 0
+      },
+      "net_score": 64.03,
+      "allowed": true,
+      "not_for_verdicts": false,
+      "rank": null,
+      "rate_count": 0
     },
     {
       "model": "coding-plan/deepseek-v4-pro",
@@ -2904,6 +2936,34 @@
       "rate_count": 0
     },
     {
+      "model": "opencode-go/hy4-flash",
+      "kind": "gate",
+      "routes": [
+        "opencode-go/hy4-flash#high"
+      ],
+      "roles": [
+        "adversarial"
+      ],
+      "runs": 1,
+      "pass": 1,
+      "fail": 0,
+      "error": 0,
+      "no_result": 0,
+      "blocking_findings": 0,
+      "escapes": 0,
+      "findings": 0,
+      "findings_per_run": 0,
+      "pass_rate": {
+        "value": 1,
+        "n": 1
+      },
+      "net_score": null,
+      "allowed": true,
+      "not_for_verdicts": true,
+      "rank": null,
+      "rate_count": 1
+    },
+    {
       "model": "opencode-go/hy4-preview",
       "kind": "gate",
       "routes": [
@@ -3088,24 +3148,24 @@
         "review-b",
         "review-c"
       ],
-      "runs": 2,
-      "pass": 2,
+      "runs": 4,
+      "pass": 4,
       "fail": 0,
       "error": 21,
       "no_result": 0,
-      "blocking_findings": 0,
+      "blocking_findings": 6,
       "escapes": 0,
-      "findings": 0,
-      "findings_per_run": 0,
+      "findings": 6,
+      "findings_per_run": 1.5,
       "pass_rate": {
         "value": 1,
-        "n": 2
+        "n": 4
       },
       "net_score": null,
       "allowed": false,
       "not_for_verdicts": true,
       "rank": null,
-      "rate_count": 2
+      "rate_count": 4
     },
     {
       "model": "openkodo/deepseek-v4.1-flash-economy",
@@ -3174,24 +3234,24 @@
         "review-b",
         "review-c"
       ],
-      "runs": 1,
-      "pass": 1,
+      "runs": 2,
+      "pass": 2,
       "fail": 0,
       "error": 5,
       "no_result": 0,
-      "blocking_findings": 0,
+      "blocking_findings": 2,
       "escapes": 0,
-      "findings": 0,
-      "findings_per_run": 0,
+      "findings": 2,
+      "findings_per_run": 1,
       "pass_rate": {
         "value": 1,
-        "n": 1
+        "n": 2
       },
       "net_score": null,
       "allowed": false,
       "not_for_verdicts": true,
       "rank": null,
-      "rate_count": 1
+      "rate_count": 2
     },
     {
       "model": "openrouter/google/gemma-4-31b-it:free",
@@ -3448,19 +3508,19 @@
         "coder",
         "green"
       ],
-      "tasks": 40,
-      "accepted": 10,
-      "known": 37,
-      "runs": 166,
-      "pass": 113,
+      "tasks": 43,
+      "accepted": 11,
+      "known": 40,
+      "runs": 177,
+      "pass": 117,
       "fail": 13,
       "error": 29,
-      "no_result": 10,
+      "no_result": 18,
       "first_round": {
-        "value": 0.6,
-        "n": 10
+        "value": 0.545454545,
+        "n": 11
       },
-      "mean_rework": 0.325,
+      "mean_rework": 0.325581395,
       "escapes": 0
     },
     {
@@ -3541,19 +3601,19 @@
         "coder",
         "green"
       ],
-      "tasks": 65,
-      "accepted": 16,
-      "known": 64,
-      "runs": 339,
-      "pass": 261,
+      "tasks": 61,
+      "accepted": 13,
+      "known": 61,
+      "runs": 351,
+      "pass": 264,
       "fail": 7,
-      "error": 40,
-      "no_result": 31,
+      "error": 41,
+      "no_result": 37,
       "first_round": {
-        "value": 0.8,
-        "n": 15
+        "value": 0.75,
+        "n": 12
       },
-      "mean_rework": 0.430769231,
+      "mean_rework": 0.459016393,
       "escapes": 0
     },
     {
@@ -3568,11 +3628,11 @@
       "tasks": 0,
       "accepted": 0,
       "known": null,
-      "runs": 131,
-      "pass": 32,
+      "runs": 143,
+      "pass": 36,
       "fail": 0,
       "error": 55,
-      "no_result": 44,
+      "no_result": 52,
       "first_round": {
         "value": null,
         "n": 0
@@ -3588,19 +3648,19 @@
       "roles": [
         "red"
       ],
-      "tasks": 52,
-      "accepted": 40,
-      "known": 51,
-      "runs": 115,
-      "pass": 87,
+      "tasks": 58,
+      "accepted": 45,
+      "known": 56,
+      "runs": 126,
+      "pass": 94,
       "fail": 0,
       "error": 21,
-      "no_result": 6,
+      "no_result": 10,
       "first_round": {
-        "value": 0.325,
-        "n": 40
+        "value": 0.333333333,
+        "n": 45
       },
-      "mean_rework": 1.942307692,
+      "mean_rework": 1.844827586,
       "escapes": 0
     },
     {
@@ -3706,11 +3766,11 @@
         "coder",
         "green"
       ],
-      "tasks": 31,
+      "tasks": 30,
       "accepted": 11,
-      "known": 30,
-      "runs": 212,
-      "pass": 143,
+      "known": 29,
+      "runs": 214,
+      "pass": 145,
       "fail": 13,
       "error": 37,
       "no_result": 19,
@@ -3718,7 +3778,7 @@
         "value": 0.727272727,
         "n": 11
       },
-      "mean_rework": 0.258064516,
+      "mean_rework": 0.3,
       "escapes": 0
     },
     {
@@ -3754,7 +3814,7 @@
         "red"
       ],
       "tasks": 32,
-      "accepted": 23,
+      "accepted": 24,
       "known": 32,
       "runs": 94,
       "pass": 66,
@@ -3762,8 +3822,8 @@
       "error": 22,
       "no_result": 5,
       "first_round": {
-        "value": 0.260869565,
-        "n": 23
+        "value": 0.25,
+        "n": 24
       },
       "mean_rework": 0.9375,
       "escapes": 0
@@ -3801,11 +3861,11 @@
         "coder",
         "green"
       ],
-      "tasks": 3,
+      "tasks": 4,
       "accepted": 1,
-      "known": null,
-      "runs": 23,
-      "pass": 13,
+      "known": 4,
+      "runs": 24,
+      "pass": 14,
       "fail": 1,
       "error": 2,
       "no_result": 7,
@@ -4129,11 +4189,11 @@
         "coder",
         "green"
       ],
-      "tasks": 0,
+      "tasks": 1,
       "accepted": 0,
       "known": null,
-      "runs": 90,
-      "pass": 53,
+      "runs": 91,
+      "pass": 54,
       "fail": 10,
       "error": 15,
       "no_result": 12,
@@ -4141,7 +4201,7 @@
         "value": null,
         "n": 0
       },
-      "mean_rework": null,
+      "mean_rework": 0,
       "escapes": 0
     },
     {
@@ -4175,19 +4235,19 @@
       "roles": [
         "red"
       ],
-      "tasks": 9,
-      "accepted": 8,
-      "known": 9,
+      "tasks": 7,
+      "accepted": 6,
+      "known": 7,
       "runs": 36,
       "pass": 23,
       "fail": 2,
       "error": 1,
       "no_result": 10,
       "first_round": {
-        "value": 0.5,
-        "n": 8
+        "value": 0.333333333,
+        "n": 6
       },
-      "mean_rework": 1.111111111,
+      "mean_rework": 1.428571429,
       "escapes": 0
     },
     {
@@ -4227,7 +4287,7 @@
       "accepted": 2,
       "known": 55,
       "runs": 94,
-      "pass": 67,
+      "pass": 68,
       "fail": 1,
       "error": 5,
       "no_result": 20,
@@ -4271,7 +4331,7 @@
         "red"
       ],
       "tasks": 5,
-      "accepted": 1,
+      "accepted": 3,
       "known": 4,
       "runs": 7,
       "pass": 6,
@@ -4631,7 +4691,7 @@
       "runs": 56,
       "pass": 44,
       "fail": 1,
-      "error": 2,
+      "error": 3,
       "no_result": 8,
       "first_round": {
         "value": null,
@@ -4695,13 +4755,13 @@
         "coder",
         "green"
       ],
-      "tasks": 1,
+      "tasks": 3,
       "accepted": 0,
       "known": null,
-      "runs": 4,
-      "pass": 3,
+      "runs": 7,
+      "pass": 5,
       "fail": 0,
-      "error": 0,
+      "error": 1,
       "no_result": 0,
       "first_round": {
         "value": null,
@@ -4816,16 +4876,39 @@
       "tasks": 1,
       "accepted": 1,
       "known": null,
-      "runs": 14,
-      "pass": 8,
+      "runs": 17,
+      "pass": 11,
       "fail": 0,
-      "error": 5,
+      "error": 6,
       "no_result": 0,
       "first_round": {
         "value": null,
         "n": 0
       },
-      "mean_rework": 14,
+      "mean_rework": 19,
+      "escapes": 0
+    },
+    {
+      "route": "opencode-go/subq-savant-1.4-free",
+      "model": "opencode-go/subq-savant-1.4-free",
+      "variant": null,
+      "role_type": "tests",
+      "roles": [
+        "red"
+      ],
+      "tasks": 0,
+      "accepted": 0,
+      "known": null,
+      "runs": 1,
+      "pass": 0,
+      "fail": 0,
+      "error": 0,
+      "no_result": 0,
+      "first_round": {
+        "value": null,
+        "n": 0
+      },
+      "mean_rework": null,
       "escapes": 0
     },
     {
@@ -5103,7 +5186,7 @@
       "pass": 0,
       "fail": 2,
       "error": 6,
-      "no_result": 0,
+      "no_result": 1,
       "first_round": {
         "value": null,
         "n": 0
@@ -5213,19 +5296,19 @@
         "coder",
         "green"
       ],
-      "tasks": 10,
-      "accepted": 1,
-      "known": 10,
-      "runs": 62,
-      "pass": 18,
-      "fail": 7,
+      "tasks": 16,
+      "accepted": 2,
+      "known": 15,
+      "runs": 70,
+      "pass": 24,
+      "fail": 8,
       "error": 25,
-      "no_result": 12,
+      "no_result": 13,
       "first_round": {
         "value": null,
         "n": 0
       },
-      "mean_rework": 0.3,
+      "mean_rework": 0.25,
       "escapes": 0
     },
     {
@@ -5240,8 +5323,8 @@
       "tasks": 0,
       "accepted": 0,
       "known": null,
-      "runs": 20,
-      "pass": 15,
+      "runs": 24,
+      "pass": 19,
       "fail": 0,
       "error": 2,
       "no_result": 3,
@@ -5260,19 +5343,19 @@
       "roles": [
         "red"
       ],
-      "tasks": 3,
-      "accepted": 3,
-      "known": 3,
-      "runs": 25,
-      "pass": 14,
+      "tasks": 5,
+      "accepted": 4,
+      "known": 5,
+      "runs": 29,
+      "pass": 16,
       "fail": 4,
-      "error": 6,
+      "error": 8,
       "no_result": 1,
       "first_round": {
         "value": null,
         "n": 0
       },
-      "mean_rework": 5.666666667,
+      "mean_rework": 4.4,
       "escapes": 0
     },
     {
@@ -5287,10 +5370,10 @@
       "tasks": 2,
       "accepted": 1,
       "known": 1,
-      "runs": 25,
+      "runs": 26,
       "pass": 5,
       "fail": 0,
-      "error": 20,
+      "error": 21,
       "no_result": 0,
       "first_round": {
         "value": null,
@@ -5452,10 +5535,10 @@
       "tasks": 1,
       "accepted": 0,
       "known": null,
-      "runs": 13,
+      "runs": 14,
       "pass": 1,
       "fail": 3,
-      "error": 5,
+      "error": 8,
       "no_result": 1,
       "first_round": {
         "value": null,
@@ -5496,19 +5579,19 @@
         "coder",
         "green"
       ],
-      "tasks": 2,
-      "accepted": 0,
-      "known": null,
-      "runs": 26,
-      "pass": 13,
+      "tasks": 9,
+      "accepted": 3,
+      "known": 6,
+      "runs": 36,
+      "pass": 19,
       "fail": 1,
       "error": 10,
-      "no_result": 1,
+      "no_result": 2,
       "first_round": {
         "value": null,
         "n": 0
       },
-      "mean_rework": 2,
+      "mean_rework": 0.777777778,
       "escapes": 0
     },
     {
@@ -5711,7 +5794,7 @@
       "accepted": 0,
       "known": null,
       "runs": 22,
-      "pass": 8,
+      "pass": 9,
       "fail": 0,
       "error": 13,
       "no_result": 0,
@@ -5736,7 +5819,7 @@
       "runs": 3,
       "pass": 1,
       "fail": 0,
-      "error": 1,
+      "error": 2,
       "no_result": 0,
       "first_round": {
         "value": null,
@@ -5751,12 +5834,13 @@
       "variant": "high",
       "role_type": "build",
       "roles": [
+        "coder",
         "green"
       ],
-      "tasks": 0,
+      "tasks": 1,
       "accepted": 0,
       "known": null,
-      "runs": 12,
+      "runs": 13,
       "pass": 5,
       "fail": 0,
       "error": 5,
@@ -5765,7 +5849,7 @@
         "value": null,
         "n": 0
       },
-      "mean_rework": null,
+      "mean_rework": 0,
       "escapes": 0
     },
     {
@@ -5827,9 +5911,9 @@
       "accepted": 0,
       "known": null,
       "runs": 8,
-      "pass": 3,
+      "pass": 4,
       "fail": 0,
-      "error": 2,
+      "error": 3,
       "no_result": 1,
       "first_round": {
         "value": null,
@@ -5852,7 +5936,7 @@
       "runs": 15,
       "pass": 2,
       "fail": 1,
-      "error": 11,
+      "error": 12,
       "no_result": 0,
       "first_round": {
         "value": null,
@@ -5913,15 +5997,16 @@
       "variant": null,
       "role_type": "build",
       "roles": [
+        "coder",
         "green"
       ],
       "tasks": 2,
       "accepted": 1,
-      "known": 2,
-      "runs": 9,
+      "known": null,
+      "runs": 11,
       "pass": 0,
       "fail": 1,
-      "error": 7,
+      "error": 9,
       "no_result": 1,
       "first_round": {
         "value": null,
@@ -6011,10 +6096,10 @@
       "tasks": 2,
       "accepted": 0,
       "known": null,
-      "runs": 30,
+      "runs": 31,
       "pass": 6,
       "fail": 9,
-      "error": 11,
+      "error": 12,
       "no_result": 4,
       "first_round": {
         "value": null,
@@ -6058,10 +6143,10 @@
       "tasks": 1,
       "accepted": 1,
       "known": 1,
-      "runs": 3,
+      "runs": 4,
       "pass": 0,
       "fail": 1,
-      "error": 2,
+      "error": 3,
       "no_result": 0,
       "first_round": {
         "value": null,
@@ -6082,10 +6167,10 @@
       "tasks": 1,
       "accepted": 0,
       "known": null,
-      "runs": 9,
+      "runs": 10,
       "pass": 2,
       "fail": 2,
-      "error": 4,
+      "error": 5,
       "no_result": 1,
       "first_round": {
         "value": null,
@@ -6126,19 +6211,19 @@
       "roles": [
         "red"
       ],
-      "tasks": 0,
+      "tasks": 1,
       "accepted": 0,
-      "known": null,
-      "runs": 3,
+      "known": 1,
+      "runs": 4,
       "pass": 0,
-      "fail": 0,
+      "fail": 1,
       "error": 3,
       "no_result": 0,
       "first_round": {
         "value": null,
         "n": 0
       },
-      "mean_rework": null,
+      "mean_rework": 2,
       "escapes": 0
     },
     {
@@ -6224,10 +6309,10 @@
       "tasks": 3,
       "accepted": 1,
       "known": 1,
-      "runs": 22,
-      "pass": 0,
+      "runs": 24,
+      "pass": 1,
       "fail": 2,
-      "error": 20,
+      "error": 21,
       "no_result": 0,
       "first_round": {
         "value": null,
@@ -6315,14 +6400,14 @@
         "coder",
         "green"
       ],
-      "tasks": 1,
+      "tasks": 3,
       "accepted": 0,
       "known": null,
-      "runs": 11,
-      "pass": 7,
+      "runs": 14,
+      "pass": 8,
       "fail": 0,
       "error": 4,
-      "no_result": 0,
+      "no_result": 1,
       "first_round": {
         "value": null,
         "n": 0
@@ -6447,6 +6532,26 @@
       }
     },
     {
+      "route": "claude-agent/claude-fable-5-2#high",
+      "model": "claude-agent/claude-fable-5-2",
+      "variant": "high",
+      "role_type": "acceptance",
+      "roles": [
+        "acceptance",
+        "final-acceptance"
+      ],
+      "runs": 0,
+      "pass": 0,
+      "fail": 0,
+      "error": 0,
+      "no_result": 9,
+      "escapes": 0,
+      "pass_rate": {
+        "value": null,
+        "n": 0
+      }
+    },
+    {
       "route": "claude-agent/opus#high",
       "model": "claude-agent/opus",
       "variant": "high",
@@ -6494,15 +6599,15 @@
         "final-acceptance",
         "phase-acceptance"
       ],
-      "runs": 197,
-      "pass": 173,
-      "fail": 24,
-      "error": 37,
-      "no_result": 15,
+      "runs": 206,
+      "pass": 177,
+      "fail": 29,
+      "error": 38,
+      "no_result": 19,
       "escapes": 0,
       "pass_rate": {
-        "value": 0.8781725888324873,
-        "n": 197
+        "value": 0.8592233009708737,
+        "n": 206
       }
     },
     {
@@ -6852,15 +6957,15 @@
         "final-acceptance",
         "phase-acceptance"
       ],
-      "runs": 254,
-      "pass": 147,
-      "fail": 107,
+      "runs": 258,
+      "pass": 148,
+      "fail": 110,
       "error": 22,
       "no_result": 10,
       "escapes": 0,
       "pass_rate": {
-        "value": 0.5787401574803149,
-        "n": 254
+        "value": 0.5736434108527132,
+        "n": 258
       }
     },
     {
@@ -7113,8 +7218,8 @@
       "kind": "producer",
       "pick": {
         "model": "openai/gpt-6-luna",
-        "rate": 0.5,
-        "count": 9,
+        "rate": 0.3333333333333333,
+        "count": 7,
         "net_score": -12.8
       }
     },
@@ -7124,8 +7229,8 @@
       "kind": "producer",
       "pick": {
         "model": "claude-agent/sonnet",
-        "rate": 0.8,
-        "count": 33,
+        "rate": 0.75,
+        "count": 26,
         "net_score": 18.73
       }
     },
@@ -7141,8 +7246,8 @@
       "kind": "gate",
       "pick": {
         "model": "claude-agent/opus",
-        "rate": 0.7329545454545454,
-        "count": 176,
+        "rate": 0.7385321100917431,
+        "count": 218,
         "net_score": 42.37
       }
     },
@@ -7163,8 +7268,8 @@
       "kind": "gate",
       "pick": {
         "model": "claude-agent/opus",
-        "rate": 0.9130434782608695,
-        "count": 23,
+        "rate": 0.9375,
+        "count": 32,
         "net_score": 39.77
       }
     },
@@ -7174,8 +7279,8 @@
       "kind": "gate",
       "pick": {
         "model": "claude-agent/opus",
-        "rate": 0.4,
-        "count": 25,
+        "rate": 0.3888888888888889,
+        "count": 36,
         "net_score": 42.37
       }
     },
@@ -7191,8 +7296,8 @@
       "kind": "gate",
       "pick": {
         "model": "openai/gpt-6.2-sol",
-        "rate": 0.5714285714285714,
-        "count": 245,
+        "rate": 0.5662650602409639,
+        "count": 249,
         "net_score": 38.3
       }
     },
@@ -7219,15 +7324,15 @@
         "roles": [
           "red"
         ],
-        "tasks": 9,
-        "accepted": 8,
+        "tasks": 7,
+        "accepted": 6,
         "first_round": {
-          "value": 0.5,
-          "n": 8
+          "value": 0.3333333333333333,
+          "n": 6
         },
-        "mean_rework": 1.1111111111111112,
-        "cleanup_share": 0.22668543644525022,
-        "tokens_per_accepted": 1577293.25,
+        "mean_rework": 1.4285714285714286,
+        "cleanup_share": 0.2781284637539301,
+        "tokens_per_accepted": 1710465.8333333333,
         "runs": 36,
         "pass": 23,
         "fail": 2,
@@ -7243,7 +7348,7 @@
         "allowed": true,
         "not_for_verdicts": true,
         "rank": 1,
-        "rate_count": 9
+        "rate_count": 7
       },
       {
         "model": "claude-agent/sonnet",
@@ -7254,31 +7359,31 @@
         "roles": [
           "red"
         ],
-        "tasks": 52,
-        "accepted": 40,
+        "tasks": 58,
+        "accepted": 45,
         "first_round": {
-          "value": 0.325,
-          "n": 40
+          "value": 0.3333333333333333,
+          "n": 45
         },
-        "mean_rework": 1.9423076923076923,
-        "cleanup_share": 0.8785245486649507,
-        "tokens_per_accepted": 373807.525,
-        "runs": 115,
-        "pass": 87,
+        "mean_rework": 1.8448275862068966,
+        "cleanup_share": 0.8673761847832459,
+        "tokens_per_accepted": 341002.7111111111,
+        "runs": 126,
+        "pass": 94,
         "fail": 0,
         "error": 21,
-        "no_result": 6,
+        "no_result": 10,
         "blocking_findings": 0,
         "escapes": 0,
         "pass_rate": {
-          "value": 0.8055555555555556,
-          "n": 108
+          "value": 0.8173913043478261,
+          "n": 115
         },
         "net_score": 18.73,
         "allowed": true,
         "not_for_verdicts": false,
         "rank": 2,
-        "rate_count": 52
+        "rate_count": 58
       },
       {
         "model": "deepseek/deepseek-flash",
@@ -7290,14 +7395,14 @@
           "red"
         ],
         "tasks": 32,
-        "accepted": 23,
+        "accepted": 24,
         "first_round": {
-          "value": 0.2608695652173913,
-          "n": 23
+          "value": 0.25,
+          "n": 24
         },
         "mean_rework": 0.9375,
         "cleanup_share": 0.5257383214627255,
-        "tokens_per_accepted": 291491.3043478261,
+        "tokens_per_accepted": 288700.5416666667,
         "runs": 94,
         "pass": 66,
         "fail": 1,
@@ -7640,14 +7745,14 @@
           "red"
         ],
         "tasks": 5,
-        "accepted": 1,
+        "accepted": 3,
         "first_round": {
           "value": null,
           "n": 0
         },
         "mean_rework": 0.2,
         "cleanup_share": 0.05189697558153948,
-        "tokens_per_accepted": 49870,
+        "tokens_per_accepted": 61381.666666666664,
         "runs": 7,
         "pass": 6,
         "fail": 0,
@@ -7876,6 +7981,41 @@
         "rate_count": 0
       },
       {
+        "model": "opencode-go/subq-savant-1.4-free",
+        "kind": "producer",
+        "routes": [
+          "opencode-go/subq-savant-1.4-free"
+        ],
+        "roles": [
+          "red"
+        ],
+        "tasks": 0,
+        "accepted": 0,
+        "first_round": {
+          "value": null,
+          "n": 0
+        },
+        "mean_rework": null,
+        "cleanup_share": null,
+        "tokens_per_accepted": null,
+        "runs": 1,
+        "pass": 0,
+        "fail": 0,
+        "error": 0,
+        "no_result": 0,
+        "blocking_findings": 0,
+        "escapes": 0,
+        "pass_rate": {
+          "value": null,
+          "n": 0
+        },
+        "net_score": null,
+        "allowed": true,
+        "not_for_verdicts": true,
+        "rank": null,
+        "rate_count": 0
+      },
+      {
         "model": "opencode/big-pickle",
         "kind": "producer",
         "routes": [
@@ -8024,31 +8164,31 @@
         "roles": [
           "red"
         ],
-        "tasks": 3,
-        "accepted": 3,
+        "tasks": 5,
+        "accepted": 4,
         "first_round": {
           "value": null,
           "n": 0
         },
-        "mean_rework": 5.666666666666667,
-        "cleanup_share": 0.7488996386951255,
-        "tokens_per_accepted": 766112,
-        "runs": 25,
-        "pass": 14,
+        "mean_rework": 4.4,
+        "cleanup_share": 0.7113513495087078,
+        "tokens_per_accepted": 826175.25,
+        "runs": 29,
+        "pass": 16,
         "fail": 4,
-        "error": 6,
+        "error": 8,
         "no_result": 1,
         "blocking_findings": 0,
         "escapes": 0,
         "pass_rate": {
-          "value": 0.5833333333333334,
-          "n": 24
+          "value": 0.5714285714285714,
+          "n": 28
         },
         "net_score": null,
         "allowed": true,
         "not_for_verdicts": true,
         "rank": null,
-        "rate_count": 3
+        "rate_count": 5
       },
       {
         "model": "opencode/mimo-v2.6-flash-free",
@@ -8246,13 +8386,13 @@
         "runs": 3,
         "pass": 1,
         "fail": 0,
-        "error": 1,
+        "error": 2,
         "no_result": 0,
         "blocking_findings": 0,
         "escapes": 0,
         "pass_rate": {
-          "value": 0.5,
-          "n": 2
+          "value": 0.3333333333333333,
+          "n": 3
         },
         "net_score": null,
         "allowed": false,
@@ -8383,16 +8523,16 @@
         "mean_rework": 2,
         "cleanup_share": 0.4525194558121789,
         "tokens_per_accepted": 573993,
-        "runs": 3,
+        "runs": 4,
         "pass": 0,
         "fail": 1,
-        "error": 2,
+        "error": 3,
         "no_result": 0,
         "blocking_findings": 0,
         "escapes": 0,
         "pass_rate": {
           "value": 0,
-          "n": 3
+          "n": 4
         },
         "net_score": null,
         "allowed": true,
@@ -8409,31 +8549,31 @@
         "roles": [
           "red"
         ],
-        "tasks": 0,
+        "tasks": 1,
         "accepted": 0,
         "first_round": {
           "value": null,
           "n": 0
         },
-        "mean_rework": null,
-        "cleanup_share": null,
+        "mean_rework": 2,
+        "cleanup_share": 0.1472202915163055,
         "tokens_per_accepted": null,
-        "runs": 3,
+        "runs": 4,
         "pass": 0,
-        "fail": 0,
+        "fail": 1,
         "error": 3,
         "no_result": 0,
         "blocking_findings": 0,
         "escapes": 0,
         "pass_rate": {
           "value": 0,
-          "n": 3
+          "n": 4
         },
         "net_score": null,
         "allowed": true,
         "not_for_verdicts": true,
         "rank": null,
-        "rate_count": 0
+        "rate_count": 1
       },
       {
         "model": "openrouter/stealth/tinsel-alpha",
@@ -8551,31 +8691,31 @@
         "roles": [
           "green"
         ],
-        "tasks": 33,
-        "accepted": 15,
+        "tasks": 26,
+        "accepted": 12,
         "first_round": {
-          "value": 0.8,
-          "n": 15
+          "value": 0.75,
+          "n": 12
         },
-        "mean_rework": 0.7575757575757576,
-        "cleanup_share": 0.2820727151191457,
-        "tokens_per_accepted": 121988.13333333333,
-        "runs": 244,
-        "pass": 193,
+        "mean_rework": 0.9615384615384616,
+        "cleanup_share": 0.33030081102340847,
+        "tokens_per_accepted": 123535.41666666667,
+        "runs": 247,
+        "pass": 195,
         "fail": 5,
         "error": 30,
-        "no_result": 16,
+        "no_result": 17,
         "blocking_findings": 0,
         "escapes": 0,
         "pass_rate": {
-          "value": 0.8464912280701754,
-          "n": 228
+          "value": 0.8478260869565217,
+          "n": 230
         },
         "net_score": 18.73,
         "allowed": true,
         "not_for_verdicts": false,
         "rank": 1,
-        "rate_count": 33
+        "rate_count": 26
       },
       {
         "model": "deepseek/deepseek-flash",
@@ -8586,31 +8726,31 @@
         "roles": [
           "green"
         ],
-        "tasks": 28,
+        "tasks": 27,
         "accepted": 11,
         "first_round": {
           "value": 0.7272727272727273,
           "n": 11
         },
-        "mean_rework": 0.2857142857142857,
+        "mean_rework": 0.3333333333333333,
         "cleanup_share": 0,
         "tokens_per_accepted": 185977.45454545456,
-        "runs": 155,
-        "pass": 113,
+        "runs": 157,
+        "pass": 115,
         "fail": 5,
         "error": 20,
         "no_result": 17,
         "blocking_findings": 0,
         "escapes": 0,
         "pass_rate": {
-          "value": 0.8188405797101449,
-          "n": 138
+          "value": 0.8214285714285714,
+          "n": 140
         },
         "net_score": 1.53,
         "allowed": true,
         "not_for_verdicts": false,
         "rank": 2,
-        "rate_count": 28
+        "rate_count": 27
       },
       {
         "model": "claude-agent/haiku",
@@ -8623,19 +8763,19 @@
           "green"
         ],
         "tasks": 20,
-        "accepted": 10,
+        "accepted": 11,
         "first_round": {
-          "value": 0.6,
-          "n": 10
+          "value": 0.5454545454545454,
+          "n": 11
         },
-        "mean_rework": 0.65,
-        "cleanup_share": 0.598873937659511,
-        "tokens_per_accepted": 71256.6,
-        "runs": 98,
+        "mean_rework": 0.7,
+        "cleanup_share": 0.6005290504966119,
+        "tokens_per_accepted": 74947.45454545454,
+        "runs": 101,
         "pass": 59,
         "fail": 5,
         "error": 32,
-        "no_result": 2,
+        "no_result": 5,
         "blocking_findings": 0,
         "escapes": 0,
         "pass_rate": {
@@ -8938,31 +9078,31 @@
         "roles": [
           "green"
         ],
-        "tasks": 0,
+        "tasks": 1,
         "accepted": 0,
         "first_round": {
           "value": null,
           "n": 0
         },
-        "mean_rework": null,
-        "cleanup_share": null,
+        "mean_rework": 0,
+        "cleanup_share": 0,
         "tokens_per_accepted": null,
-        "runs": 75,
-        "pass": 50,
+        "runs": 76,
+        "pass": 51,
         "fail": 9,
         "error": 11,
         "no_result": 5,
         "blocking_findings": 0,
         "escapes": 0,
         "pass_rate": {
-          "value": 0.7142857142857143,
-          "n": 70
+          "value": 0.7183098591549296,
+          "n": 71
         },
         "net_score": -12.8,
         "allowed": true,
         "not_for_verdicts": true,
         "rank": null,
-        "rate_count": 0
+        "rate_count": 1
       },
       {
         "model": "openai/gpt-6.3-astra",
@@ -9195,13 +9335,13 @@
         "runs": 49,
         "pass": 39,
         "fail": 1,
-        "error": 2,
+        "error": 3,
         "no_result": 6,
         "blocking_findings": 0,
         "escapes": 0,
         "pass_rate": {
-          "value": 0.9285714285714286,
-          "n": 42
+          "value": 0.9069767441860465,
+          "n": 43
         },
         "net_score": -10.83,
         "allowed": true,
@@ -9227,8 +9367,8 @@
         "mean_rework": null,
         "cleanup_share": null,
         "tokens_per_accepted": null,
-        "runs": 1,
-        "pass": 1,
+        "runs": 2,
+        "pass": 2,
         "fail": 0,
         "error": 0,
         "no_result": 0,
@@ -9236,7 +9376,7 @@
         "escapes": 0,
         "pass_rate": {
           "value": 1,
-          "n": 1
+          "n": 2
         },
         "net_score": null,
         "allowed": true,
@@ -9294,19 +9434,19 @@
           "value": null,
           "n": 0
         },
-        "mean_rework": 14,
-        "cleanup_share": 0.6933246811968166,
-        "tokens_per_accepted": 4706352,
-        "runs": 10,
-        "pass": 8,
+        "mean_rework": 19,
+        "cleanup_share": 0.7463483987750816,
+        "tokens_per_accepted": 5690175,
+        "runs": 12,
+        "pass": 11,
         "fail": 0,
         "error": 1,
         "no_result": 0,
         "blocking_findings": 0,
         "escapes": 0,
         "pass_rate": {
-          "value": 0.8888888888888888,
-          "n": 9
+          "value": 0.9166666666666666,
+          "n": 12
         },
         "net_score": null,
         "allowed": true,
@@ -9441,7 +9581,7 @@
         "pass": 0,
         "fail": 2,
         "error": 3,
-        "no_result": 0,
+        "no_result": 1,
         "blocking_findings": 0,
         "escapes": 0,
         "pass_rate": {
@@ -9534,31 +9674,31 @@
         "roles": [
           "green"
         ],
-        "tasks": 2,
-        "accepted": 1,
+        "tasks": 3,
+        "accepted": 2,
         "first_round": {
           "value": null,
           "n": 0
         },
-        "mean_rework": 1.5,
-        "cleanup_share": 0.371369435501048,
-        "tokens_per_accepted": 198894,
-        "runs": 8,
-        "pass": 6,
+        "mean_rework": 1.3333333333333333,
+        "cleanup_share": 0.3462637532302848,
+        "tokens_per_accepted": 170585,
+        "runs": 10,
+        "pass": 8,
         "fail": 0,
         "error": 2,
         "no_result": 0,
         "blocking_findings": 0,
         "escapes": 0,
         "pass_rate": {
-          "value": 0.75,
-          "n": 8
+          "value": 0.8,
+          "n": 10
         },
         "net_score": null,
         "allowed": true,
         "not_for_verdicts": true,
         "rank": null,
-        "rate_count": 2
+        "rate_count": 3
       },
       {
         "model": "opencode/mimo-v2.6-flash-free",
@@ -9578,16 +9718,16 @@
         "mean_rework": 10,
         "cleanup_share": 0.9199706994308874,
         "tokens_per_accepted": 1414307,
-        "runs": 10,
+        "runs": 11,
         "pass": 3,
         "fail": 0,
-        "error": 7,
+        "error": 8,
         "no_result": 0,
         "blocking_findings": 0,
         "escapes": 0,
         "pass_rate": {
-          "value": 0.3,
-          "n": 10
+          "value": 0.2727272727272727,
+          "n": 11
         },
         "net_score": -10.83,
         "allowed": true,
@@ -9648,7 +9788,7 @@
         "mean_rework": null,
         "cleanup_share": null,
         "tokens_per_accepted": null,
-        "runs": 9,
+        "runs": 10,
         "pass": 0,
         "fail": 3,
         "error": 5,
@@ -9674,31 +9814,31 @@
         "roles": [
           "green"
         ],
-        "tasks": 2,
-        "accepted": 0,
+        "tasks": 5,
+        "accepted": 3,
         "first_round": {
           "value": null,
           "n": 0
         },
-        "mean_rework": 2,
-        "cleanup_share": 0.3534703938289176,
-        "tokens_per_accepted": null,
-        "runs": 15,
-        "pass": 9,
+        "mean_rework": 1.4,
+        "cleanup_share": 0.32187497785111696,
+        "tokens_per_accepted": 340979.6666666667,
+        "runs": 19,
+        "pass": 13,
         "fail": 1,
         "error": 3,
         "no_result": 1,
         "blocking_findings": 0,
         "escapes": 0,
         "pass_rate": {
-          "value": 0.6923076923076923,
-          "n": 13
+          "value": 0.7647058823529411,
+          "n": 17
         },
         "net_score": null,
         "allowed": true,
         "not_for_verdicts": true,
         "rank": null,
-        "rate_count": 2
+        "rate_count": 5
       },
       {
         "model": "opencode/tinsel-alpha-free",
@@ -9859,15 +9999,15 @@
         "cleanup_share": null,
         "tokens_per_accepted": null,
         "runs": 19,
-        "pass": 5,
+        "pass": 6,
         "fail": 0,
         "error": 13,
         "no_result": 0,
         "blocking_findings": 0,
         "escapes": 0,
         "pass_rate": {
-          "value": 0.2777777777777778,
-          "n": 18
+          "value": 0.3157894736842105,
+          "n": 19
         },
         "net_score": null,
         "allowed": false,
@@ -9931,13 +10071,13 @@
         "runs": 7,
         "pass": 3,
         "fail": 0,
-        "error": 2,
+        "error": 3,
         "no_result": 1,
         "blocking_findings": 0,
         "escapes": 0,
         "pass_rate": {
-          "value": 0.6,
-          "n": 5
+          "value": 0.5,
+          "n": 6
         },
         "net_score": null,
         "allowed": false,
@@ -9966,13 +10106,13 @@
         "runs": 15,
         "pass": 2,
         "fail": 1,
-        "error": 11,
+        "error": 12,
         "no_result": 0,
         "blocking_findings": 0,
         "escapes": 0,
         "pass_rate": {
-          "value": 0.14285714285714285,
-          "n": 14
+          "value": 0.13333333333333333,
+          "n": 15
         },
         "net_score": null,
         "allowed": false,
@@ -10033,16 +10173,16 @@
         "mean_rework": 3.5,
         "cleanup_share": 1,
         "tokens_per_accepted": 143836,
-        "runs": 9,
+        "runs": 10,
         "pass": 0,
         "fail": 1,
-        "error": 7,
+        "error": 8,
         "no_result": 1,
         "blocking_findings": 0,
         "escapes": 0,
         "pass_rate": {
           "value": 0,
-          "n": 8
+          "n": 9
         },
         "net_score": null,
         "allowed": true,
@@ -10103,16 +10243,16 @@
         "mean_rework": null,
         "cleanup_share": null,
         "tokens_per_accepted": null,
-        "runs": 15,
+        "runs": 16,
         "pass": 3,
         "fail": 1,
-        "error": 9,
+        "error": 10,
         "no_result": 2,
         "blocking_findings": 0,
         "escapes": 0,
         "pass_rate": {
-          "value": 0.23076923076923078,
-          "n": 13
+          "value": 0.21428571428571427,
+          "n": 14
         },
         "net_score": null,
         "allowed": true,
@@ -10138,16 +10278,16 @@
         "mean_rework": null,
         "cleanup_share": null,
         "tokens_per_accepted": null,
-        "runs": 3,
+        "runs": 4,
         "pass": 0,
         "fail": 0,
-        "error": 3,
+        "error": 4,
         "no_result": 0,
         "blocking_findings": 0,
         "escapes": 0,
         "pass_rate": {
           "value": 0,
-          "n": 3
+          "n": 4
         },
         "net_score": null,
         "allowed": true,
@@ -10208,16 +10348,16 @@
         "mean_rework": 2,
         "cleanup_share": 1,
         "tokens_per_accepted": 142085,
-        "runs": 9,
-        "pass": 0,
+        "runs": 11,
+        "pass": 1,
         "fail": 1,
-        "error": 8,
+        "error": 9,
         "no_result": 0,
         "blocking_findings": 0,
         "escapes": 0,
         "pass_rate": {
-          "value": 0,
-          "n": 9
+          "value": 0.09090909090909091,
+          "n": 11
         },
         "net_score": 6.03,
         "allowed": true,
@@ -10342,7 +10482,7 @@
         "roles": [
           "coder"
         ],
-        "tasks": 20,
+        "tasks": 23,
         "accepted": 0,
         "first_round": {
           "value": null,
@@ -10351,22 +10491,22 @@
         "mean_rework": 0,
         "cleanup_share": 0,
         "tokens_per_accepted": null,
-        "runs": 86,
-        "pass": 61,
+        "runs": 94,
+        "pass": 65,
         "fail": 9,
         "error": 7,
-        "no_result": 8,
+        "no_result": 13,
         "blocking_findings": 0,
         "escapes": 0,
         "pass_rate": {
-          "value": 0.7922077922077922,
-          "n": 77
+          "value": 0.8024691358024691,
+          "n": 81
         },
         "net_score": 12.3,
         "allowed": true,
         "not_for_verdicts": false,
         "rank": null,
-        "rate_count": 20
+        "rate_count": 23
       },
       {
         "model": "claude-agent/sonnet",
@@ -10377,31 +10517,31 @@
         "roles": [
           "coder"
         ],
-        "tasks": 32,
+        "tasks": 35,
         "accepted": 1,
         "first_round": {
           "value": null,
           "n": 0
         },
-        "mean_rework": 0.09375,
-        "cleanup_share": 0.36843080579500975,
+        "mean_rework": 0.08571428571428572,
+        "cleanup_share": 0.3612057140495216,
         "tokens_per_accepted": 65165,
-        "runs": 95,
-        "pass": 68,
+        "runs": 104,
+        "pass": 69,
         "fail": 2,
-        "error": 10,
-        "no_result": 15,
+        "error": 11,
+        "no_result": 20,
         "blocking_findings": 0,
         "escapes": 0,
         "pass_rate": {
-          "value": 0.85,
-          "n": 80
+          "value": 0.8414634146341463,
+          "n": 82
         },
         "net_score": 18.73,
         "allowed": true,
         "not_for_verdicts": false,
         "rank": null,
-        "rate_count": 32
+        "rate_count": 35
       },
       {
         "model": "claude-code/claude-sonnet-5-5",
@@ -10482,31 +10622,31 @@
         "roles": [
           "coder"
         ],
-        "tasks": 0,
+        "tasks": 1,
         "accepted": 0,
         "first_round": {
           "value": null,
           "n": 0
         },
-        "mean_rework": null,
-        "cleanup_share": null,
+        "mean_rework": 0,
+        "cleanup_share": 0,
         "tokens_per_accepted": null,
-        "runs": 5,
-        "pass": 1,
+        "runs": 6,
+        "pass": 2,
         "fail": 0,
         "error": 1,
         "no_result": 3,
         "blocking_findings": 0,
         "escapes": 0,
         "pass_rate": {
-          "value": 0.5,
-          "n": 2
+          "value": 0.6666666666666666,
+          "n": 3
         },
         "net_score": null,
         "allowed": true,
         "not_for_verdicts": true,
         "rank": null,
-        "rate_count": 0
+        "rate_count": 1
       },
       {
         "model": "minimax-cn-coding-plan/DeepSeek-Flash",
@@ -10667,15 +10807,15 @@
         "cleanup_share": 0,
         "tokens_per_accepted": null,
         "runs": 79,
-        "pass": 55,
+        "pass": 56,
         "fail": 1,
         "error": 4,
         "no_result": 18,
         "blocking_findings": 0,
         "escapes": 0,
         "pass_rate": {
-          "value": 0.9166666666666666,
-          "n": 60
+          "value": 0.9180327868852459,
+          "n": 61
         },
         "net_score": null,
         "allowed": true,
@@ -10902,7 +11042,7 @@
         "roles": [
           "coder"
         ],
-        "tasks": 1,
+        "tasks": 3,
         "accepted": 0,
         "first_round": {
           "value": null,
@@ -10911,22 +11051,22 @@
         "mean_rework": 0,
         "cleanup_share": 0,
         "tokens_per_accepted": null,
-        "runs": 3,
-        "pass": 2,
+        "runs": 5,
+        "pass": 3,
         "fail": 0,
-        "error": 0,
+        "error": 1,
         "no_result": 0,
         "blocking_findings": 0,
         "escapes": 0,
         "pass_rate": {
-          "value": 1,
-          "n": 2
+          "value": 0.75,
+          "n": 4
         },
         "net_score": null,
         "allowed": true,
         "not_for_verdicts": true,
         "rank": null,
-        "rate_count": 1
+        "rate_count": 3
       },
       {
         "model": "opencode-go/muse-spark-1.3-contributor",
@@ -10981,16 +11121,16 @@
         "mean_rework": null,
         "cleanup_share": null,
         "tokens_per_accepted": null,
-        "runs": 4,
+        "runs": 5,
         "pass": 0,
         "fail": 0,
-        "error": 4,
+        "error": 5,
         "no_result": 0,
         "blocking_findings": 0,
         "escapes": 0,
         "pass_rate": {
           "value": 0,
-          "n": 4
+          "n": 5
         },
         "net_score": null,
         "allowed": true,
@@ -11147,7 +11287,7 @@
         "roles": [
           "coder"
         ],
-        "tasks": 8,
+        "tasks": 13,
         "accepted": 0,
         "first_round": {
           "value": null,
@@ -11156,22 +11296,22 @@
         "mean_rework": 0,
         "cleanup_share": 0,
         "tokens_per_accepted": null,
-        "runs": 54,
-        "pass": 12,
-        "fail": 7,
+        "runs": 60,
+        "pass": 16,
+        "fail": 8,
         "error": 23,
-        "no_result": 12,
+        "no_result": 13,
         "blocking_findings": 0,
         "escapes": 0,
         "pass_rate": {
-          "value": 0.2857142857142857,
-          "n": 42
+          "value": 0.3404255319148936,
+          "n": 47
         },
         "net_score": null,
         "allowed": true,
         "not_for_verdicts": true,
         "rank": null,
-        "rate_count": 8
+        "rate_count": 13
       },
       {
         "model": "opencode/mimo-v2.6-flash-free",
@@ -11299,13 +11439,13 @@
         "runs": 4,
         "pass": 1,
         "fail": 0,
-        "error": 0,
+        "error": 3,
         "no_result": 0,
         "blocking_findings": 0,
         "escapes": 0,
         "pass_rate": {
-          "value": 1,
-          "n": 1
+          "value": 0.25,
+          "n": 4
         },
         "net_score": null,
         "allowed": true,
@@ -11322,31 +11462,31 @@
         "roles": [
           "coder"
         ],
-        "tasks": 0,
+        "tasks": 4,
         "accepted": 0,
         "first_round": {
           "value": null,
           "n": 0
         },
-        "mean_rework": null,
-        "cleanup_share": null,
+        "mean_rework": 0,
+        "cleanup_share": 0,
         "tokens_per_accepted": null,
-        "runs": 11,
-        "pass": 4,
+        "runs": 17,
+        "pass": 6,
         "fail": 0,
         "error": 7,
-        "no_result": 0,
+        "no_result": 1,
         "blocking_findings": 0,
         "escapes": 0,
         "pass_rate": {
-          "value": 0.36363636363636365,
-          "n": 11
+          "value": 0.46153846153846156,
+          "n": 13
         },
         "net_score": null,
         "allowed": true,
         "not_for_verdicts": true,
         "rank": null,
-        "rate_count": 0
+        "rate_count": 4
       },
       {
         "model": "opencode/tinsel-alpha-free",
@@ -11454,10 +11594,10 @@
         "rate_count": 3
       },
       {
-        "model": "openkodo/deepseek-v4.1-flash-economy",
+        "model": "openkodo/deepseek-v4.1-flash-1214",
         "kind": "producer",
         "routes": [
-          "openkodo/deepseek-v4.1-flash-economy#high"
+          "openkodo/deepseek-v4.1-flash-1214#high"
         ],
         "roles": [
           "coder"
@@ -11482,11 +11622,81 @@
           "value": null,
           "n": 0
         },
+        "net_score": 0.7,
+        "allowed": true,
+        "not_for_verdicts": false,
+        "rank": null,
+        "rate_count": 1
+      },
+      {
+        "model": "openkodo/deepseek-v4.1-flash-economy",
+        "kind": "producer",
+        "routes": [
+          "openkodo/deepseek-v4.1-flash-economy#high"
+        ],
+        "roles": [
+          "coder"
+        ],
+        "tasks": 1,
+        "accepted": 0,
+        "first_round": {
+          "value": null,
+          "n": 0
+        },
+        "mean_rework": 0,
+        "cleanup_share": 0,
+        "tokens_per_accepted": null,
+        "runs": 1,
+        "pass": 1,
+        "fail": 0,
+        "error": 0,
+        "no_result": 0,
+        "blocking_findings": 0,
+        "escapes": 0,
+        "pass_rate": {
+          "value": 1,
+          "n": 1
+        },
         "net_score": null,
         "allowed": false,
         "not_for_verdicts": true,
         "rank": null,
         "rate_count": 1
+      },
+      {
+        "model": "openrouter/google/gemma-4-31b-it:free",
+        "kind": "producer",
+        "routes": [
+          "openrouter/google/gemma-4-31b-it:free"
+        ],
+        "roles": [
+          "coder"
+        ],
+        "tasks": 0,
+        "accepted": 0,
+        "first_round": {
+          "value": null,
+          "n": 0
+        },
+        "mean_rework": null,
+        "cleanup_share": null,
+        "tokens_per_accepted": null,
+        "runs": 1,
+        "pass": 0,
+        "fail": 0,
+        "error": 1,
+        "no_result": 0,
+        "blocking_findings": 0,
+        "escapes": 0,
+        "pass_rate": {
+          "value": 0,
+          "n": 1
+        },
+        "net_score": null,
+        "allowed": true,
+        "not_for_verdicts": true,
+        "rank": null,
+        "rate_count": 0
       },
       {
         "model": "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free",
@@ -11637,7 +11847,7 @@
         "roles": [
           "coder"
         ],
-        "tasks": 1,
+        "tasks": 3,
         "accepted": 0,
         "first_round": {
           "value": null,
@@ -11646,22 +11856,22 @@
         "mean_rework": 0,
         "cleanup_share": 0,
         "tokens_per_accepted": null,
-        "runs": 2,
-        "pass": 1,
+        "runs": 5,
+        "pass": 2,
         "fail": 0,
         "error": 1,
-        "no_result": 0,
+        "no_result": 1,
         "blocking_findings": 0,
         "escapes": 0,
         "pass_rate": {
-          "value": 0.5,
-          "n": 2
+          "value": 0.6666666666666666,
+          "n": 3
         },
         "net_score": 0.67,
         "allowed": true,
         "not_for_verdicts": false,
         "rank": null,
-        "rate_count": 1
+        "rate_count": 3
       }
     ],
     "review-a": [
@@ -11705,24 +11915,24 @@
         "roles": [
           "review-a"
         ],
-        "runs": 176,
-        "pass": 129,
-        "fail": 47,
+        "runs": 218,
+        "pass": 161,
+        "fail": 57,
         "error": 17,
-        "no_result": 6,
-        "blocking_findings": 421,
-        "escapes": 23,
-        "findings": 421,
-        "findings_per_run": 2.3920454545454546,
+        "no_result": 11,
+        "blocking_findings": 566,
+        "escapes": 50,
+        "findings": 566,
+        "findings_per_run": 2.596330275229358,
         "pass_rate": {
-          "value": 0.7329545454545454,
-          "n": 176
+          "value": 0.7385321100917431,
+          "n": 218
         },
         "net_score": 42.37,
         "allowed": true,
         "not_for_verdicts": false,
         "rank": 2,
-        "rate_count": 176
+        "rate_count": 218
       },
       {
         "model": "openai/gpt-6.1-sol",
@@ -11818,24 +12028,24 @@
         "roles": [
           "review-a"
         ],
-        "runs": 22,
+        "runs": 23,
         "pass": 13,
-        "fail": 9,
-        "error": 2,
+        "fail": 10,
+        "error": 3,
         "no_result": 1,
-        "blocking_findings": 127,
+        "blocking_findings": 135,
         "escapes": 0,
-        "findings": 127,
-        "findings_per_run": 5.7727272727272725,
+        "findings": 135,
+        "findings_per_run": 5.869565217391305,
         "pass_rate": {
-          "value": 0.5909090909090909,
-          "n": 22
+          "value": 0.5652173913043478,
+          "n": 23
         },
         "net_score": 20.6,
         "allowed": true,
         "not_for_verdicts": false,
         "rank": 6,
-        "rate_count": 22
+        "rate_count": 23
       },
       {
         "model": "claude-code/claude-sonnet-5-5",
@@ -12273,10 +12483,10 @@
         "fail": 77,
         "error": 22,
         "no_result": 7,
-        "blocking_findings": 430,
-        "escapes": 15,
-        "findings": 430,
-        "findings_per_run": 3.6440677966101696,
+        "blocking_findings": 432,
+        "escapes": 28,
+        "findings": 432,
+        "findings_per_run": 3.6610169491525424,
         "pass_rate": {
           "value": 0.3474576271186441,
           "n": 118
@@ -12316,62 +12526,6 @@
         "rate_count": 13
       },
       {
-        "model": "openrouter/recursive/flint-v1.1:free",
-        "kind": "gate",
-        "routes": [
-          "openrouter/recursive/flint-v1.1:free"
-        ],
-        "roles": [
-          "review-a"
-        ],
-        "runs": 6,
-        "pass": 4,
-        "fail": 2,
-        "error": 4,
-        "no_result": 0,
-        "blocking_findings": 15,
-        "escapes": 0,
-        "findings": 15,
-        "findings_per_run": 2.5,
-        "pass_rate": {
-          "value": 0.6666666666666666,
-          "n": 6
-        },
-        "net_score": null,
-        "allowed": true,
-        "not_for_verdicts": true,
-        "rank": 24,
-        "rate_count": 6
-      },
-      {
-        "model": "opencode/iceman-free",
-        "kind": "gate",
-        "routes": [
-          "opencode/iceman-free"
-        ],
-        "roles": [
-          "review-a"
-        ],
-        "runs": 20,
-        "pass": 14,
-        "fail": 6,
-        "error": 4,
-        "no_result": 1,
-        "blocking_findings": 42,
-        "escapes": 0,
-        "findings": 42,
-        "findings_per_run": 2.1,
-        "pass_rate": {
-          "value": 0.7,
-          "n": 20
-        },
-        "net_score": null,
-        "allowed": true,
-        "not_for_verdicts": true,
-        "rank": 25,
-        "rate_count": 20
-      },
-      {
         "model": "opencode/subq-savant-1.4-free",
         "kind": "gate",
         "routes": [
@@ -12396,8 +12550,64 @@
         "net_score": null,
         "allowed": true,
         "not_for_verdicts": true,
-        "rank": 26,
+        "rank": 24,
         "rate_count": 6
+      },
+      {
+        "model": "opencode/iceman-free",
+        "kind": "gate",
+        "routes": [
+          "opencode/iceman-free"
+        ],
+        "roles": [
+          "review-a"
+        ],
+        "runs": 22,
+        "pass": 16,
+        "fail": 6,
+        "error": 4,
+        "no_result": 1,
+        "blocking_findings": 43,
+        "escapes": 0,
+        "findings": 43,
+        "findings_per_run": 1.9545454545454546,
+        "pass_rate": {
+          "value": 0.7272727272727273,
+          "n": 22
+        },
+        "net_score": null,
+        "allowed": true,
+        "not_for_verdicts": true,
+        "rank": 25,
+        "rate_count": 22
+      },
+      {
+        "model": "openrouter/recursive/flint-v1.1:free",
+        "kind": "gate",
+        "routes": [
+          "openrouter/recursive/flint-v1.1:free"
+        ],
+        "roles": [
+          "review-a"
+        ],
+        "runs": 9,
+        "pass": 7,
+        "fail": 2,
+        "error": 4,
+        "no_result": 1,
+        "blocking_findings": 17,
+        "escapes": 0,
+        "findings": 17,
+        "findings_per_run": 1.8888888888888888,
+        "pass_rate": {
+          "value": 0.7777777777777778,
+          "n": 9
+        },
+        "net_score": null,
+        "allowed": true,
+        "not_for_verdicts": true,
+        "rank": 26,
+        "rate_count": 9
       },
       {
         "model": "kimi-code-plan-cn/kimi-for-coding",
@@ -12440,7 +12650,7 @@
         "runs": 6,
         "pass": 4,
         "fail": 2,
-        "error": 6,
+        "error": 7,
         "no_result": 0,
         "blocking_findings": 7,
         "escapes": 13,
@@ -12914,24 +13124,24 @@
         "roles": [
           "review-a"
         ],
-        "runs": 1,
-        "pass": 1,
+        "runs": 2,
+        "pass": 2,
         "fail": 0,
         "error": 3,
         "no_result": 0,
-        "blocking_findings": 0,
+        "blocking_findings": 2,
         "escapes": 0,
-        "findings": 0,
-        "findings_per_run": 0,
+        "findings": 2,
+        "findings_per_run": 1,
         "pass_rate": {
           "value": 1,
-          "n": 1
+          "n": 2
         },
         "net_score": null,
         "allowed": false,
         "not_for_verdicts": true,
         "rank": null,
-        "rate_count": 1
+        "rate_count": 2
       },
       {
         "model": "openrouter/google/gemma-4-31b-it:free",
@@ -13286,11 +13496,11 @@
         "pass": 78,
         "fail": 18,
         "error": 7,
-        "no_result": 2,
-        "blocking_findings": 267,
-        "escapes": 6,
-        "findings": 267,
-        "findings_per_run": 2.78125,
+        "no_result": 8,
+        "blocking_findings": 275,
+        "escapes": 45,
+        "findings": 275,
+        "findings_per_run": 2.8645833333333335,
         "pass_rate": {
           "value": 0.8125,
           "n": 96
@@ -13422,24 +13632,24 @@
         "roles": [
           "review-b"
         ],
-        "runs": 45,
-        "pass": 37,
+        "runs": 56,
+        "pass": 48,
         "fail": 8,
         "error": 12,
         "no_result": 2,
-        "blocking_findings": 54,
-        "escapes": 25,
-        "findings": 54,
-        "findings_per_run": 1.2,
+        "blocking_findings": 74,
+        "escapes": 64,
+        "findings": 74,
+        "findings_per_run": 1.3214285714285714,
         "pass_rate": {
-          "value": 0.8222222222222222,
-          "n": 45
+          "value": 0.8571428571428571,
+          "n": 56
         },
         "net_score": 1.53,
         "allowed": true,
         "not_for_verdicts": false,
         "rank": 14,
-        "rate_count": 45
+        "rate_count": 56
       },
       {
         "model": "opencode/deepseek-v4.1-flash-free",
@@ -13507,24 +13717,24 @@
         "roles": [
           "review-b"
         ],
-        "runs": 53,
-        "pass": 34,
+        "runs": 56,
+        "pass": 37,
         "fail": 19,
         "error": 3,
         "no_result": 0,
-        "blocking_findings": 69,
+        "blocking_findings": 77,
         "escapes": 3,
-        "findings": 69,
-        "findings_per_run": 1.3018867924528301,
+        "findings": 77,
+        "findings_per_run": 1.375,
         "pass_rate": {
-          "value": 0.6415094339622641,
-          "n": 53
+          "value": 0.6607142857142857,
+          "n": 56
         },
         "net_score": -5.5,
         "allowed": true,
         "not_for_verdicts": true,
         "rank": 17,
-        "rate_count": 53
+        "rate_count": 56
       },
       {
         "model": "opencode-go/mimo-v2.6-flash",
@@ -13535,24 +13745,24 @@
         "roles": [
           "review-b"
         ],
-        "runs": 21,
-        "pass": 18,
+        "runs": 22,
+        "pass": 19,
         "fail": 3,
         "error": 3,
         "no_result": 2,
-        "blocking_findings": 29,
+        "blocking_findings": 30,
         "escapes": 0,
-        "findings": 29,
-        "findings_per_run": 1.380952380952381,
+        "findings": 30,
+        "findings_per_run": 1.3636363636363635,
         "pass_rate": {
-          "value": 0.8571428571428571,
-          "n": 21
+          "value": 0.8636363636363636,
+          "n": 22
         },
         "net_score": -10.83,
         "allowed": true,
         "not_for_verdicts": true,
         "rank": 18,
-        "rate_count": 21
+        "rate_count": 22
       },
       {
         "model": "opencode/mimo-v2.6-flash-free",
@@ -13583,6 +13793,34 @@
         "rate_count": 5
       },
       {
+        "model": "openai/gpt-6.3-astra",
+        "kind": "gate",
+        "routes": [
+          "openai/gpt-6.3-astra#high"
+        ],
+        "roles": [
+          "review-b"
+        ],
+        "runs": 7,
+        "pass": 0,
+        "fail": 7,
+        "error": 5,
+        "no_result": 2,
+        "blocking_findings": 15,
+        "escapes": 0,
+        "findings": 15,
+        "findings_per_run": 2.142857142857143,
+        "pass_rate": {
+          "value": 0,
+          "n": 7
+        },
+        "net_score": null,
+        "allowed": true,
+        "not_for_verdicts": true,
+        "rank": 20,
+        "rate_count": 7
+      },
+      {
         "model": "opencode/beam-free",
         "kind": "gate",
         "routes": [
@@ -13607,36 +13845,8 @@
         "net_score": null,
         "allowed": false,
         "not_for_verdicts": true,
-        "rank": 20,
-        "rate_count": 35
-      },
-      {
-        "model": "openai/gpt-6.3-astra",
-        "kind": "gate",
-        "routes": [
-          "openai/gpt-6.3-astra#high"
-        ],
-        "roles": [
-          "review-b"
-        ],
-        "runs": 6,
-        "pass": 0,
-        "fail": 6,
-        "error": 5,
-        "no_result": 2,
-        "blocking_findings": 8,
-        "escapes": 0,
-        "findings": 8,
-        "findings_per_run": 1.3333333333333333,
-        "pass_rate": {
-          "value": 0,
-          "n": 6
-        },
-        "net_score": null,
-        "allowed": true,
-        "not_for_verdicts": true,
         "rank": 21,
-        "rate_count": 6
+        "rate_count": 35
       },
       {
         "model": "kimi-code-plan-cn/kimi-for-coding",
@@ -13676,24 +13886,24 @@
         "roles": [
           "review-b"
         ],
-        "runs": 10,
-        "pass": 10,
+        "runs": 11,
+        "pass": 11,
         "fail": 0,
         "error": 0,
         "no_result": 1,
-        "blocking_findings": 11,
+        "blocking_findings": 12,
         "escapes": 0,
-        "findings": 11,
-        "findings_per_run": 1.1,
+        "findings": 12,
+        "findings_per_run": 1.0909090909090908,
         "pass_rate": {
           "value": 1,
-          "n": 10
+          "n": 11
         },
         "net_score": null,
         "allowed": true,
         "not_for_verdicts": true,
         "rank": 23,
-        "rate_count": 10
+        "rate_count": 11
       },
       {
         "model": "opencode-go/hy4-flash-free",
@@ -13872,24 +14082,24 @@
         "roles": [
           "review-b"
         ],
-        "runs": 1,
-        "pass": 1,
+        "runs": 2,
+        "pass": 2,
         "fail": 0,
         "error": 8,
         "no_result": 0,
-        "blocking_findings": 0,
+        "blocking_findings": 1,
         "escapes": 0,
-        "findings": 0,
-        "findings_per_run": 0,
+        "findings": 1,
+        "findings_per_run": 0.5,
         "pass_rate": {
           "value": 1,
-          "n": 1
+          "n": 2
         },
         "net_score": null,
         "allowed": false,
         "not_for_verdicts": true,
         "rank": null,
-        "rate_count": 1
+        "rate_count": 2
       },
       {
         "model": "openkodo/deepseek-v4.1-flash-1214",
@@ -13900,24 +14110,24 @@
         "roles": [
           "review-b"
         ],
-        "runs": 3,
-        "pass": 1,
+        "runs": 4,
+        "pass": 2,
         "fail": 2,
         "error": 3,
         "no_result": 0,
-        "blocking_findings": 3,
+        "blocking_findings": 4,
         "escapes": 0,
-        "findings": 3,
+        "findings": 4,
         "findings_per_run": 1,
         "pass_rate": {
-          "value": 0.3333333333333333,
-          "n": 3
+          "value": 0.5,
+          "n": 4
         },
         "net_score": 0.7,
         "allowed": true,
         "not_for_verdicts": false,
         "rank": null,
-        "rate_count": 3
+        "rate_count": 4
       },
       {
         "model": "openkodo/deepseek-v4.1-flash-economy",
@@ -14127,24 +14337,24 @@
         "roles": [
           "review-c"
         ],
-        "runs": 23,
-        "pass": 21,
+        "runs": 32,
+        "pass": 30,
         "fail": 2,
         "error": 0,
-        "no_result": 1,
-        "blocking_findings": 56,
-        "escapes": 13,
-        "findings": 56,
-        "findings_per_run": 2.4347826086956523,
+        "no_result": 7,
+        "blocking_findings": 98,
+        "escapes": 39,
+        "findings": 98,
+        "findings_per_run": 3.0625,
         "pass_rate": {
-          "value": 0.9130434782608695,
-          "n": 23
+          "value": 0.9375,
+          "n": 32
         },
         "net_score": 39.77,
         "allowed": true,
         "not_for_verdicts": false,
         "rank": 2,
-        "rate_count": 23
+        "rate_count": 32
       },
       {
         "model": "openai/gpt-6.2-sol",
@@ -14211,24 +14421,24 @@
         "roles": [
           "review-c"
         ],
-        "runs": 72,
-        "pass": 61,
-        "fail": 11,
-        "error": 27,
-        "no_result": 1,
-        "blocking_findings": 426,
-        "escapes": 1,
-        "findings": 426,
-        "findings_per_run": 5.916666666666667,
+        "runs": 81,
+        "pass": 69,
+        "fail": 12,
+        "error": 28,
+        "no_result": 7,
+        "blocking_findings": 470,
+        "escapes": 14,
+        "findings": 470,
+        "findings_per_run": 5.802469135802469,
         "pass_rate": {
-          "value": 0.8472222222222222,
-          "n": 72
+          "value": 0.8518518518518519,
+          "n": 81
         },
         "net_score": 20.6,
         "allowed": true,
         "not_for_verdicts": false,
         "rank": 5,
-        "rate_count": 72
+        "rate_count": 81
       },
       {
         "model": "claude-code/claude-sonnet-5-5",
@@ -14331,10 +14541,10 @@
         "fail": 14,
         "error": 1,
         "no_result": 0,
-        "blocking_findings": 117,
+        "blocking_findings": 118,
         "escapes": 0,
-        "findings": 117,
-        "findings_per_run": 2.1666666666666665,
+        "findings": 118,
+        "findings_per_run": 2.185185185185185,
         "pass_rate": {
           "value": 0.7407407407407407,
           "n": 54
@@ -14354,24 +14564,24 @@
         "roles": [
           "review-c"
         ],
-        "runs": 40,
+        "runs": 41,
         "pass": 30,
-        "fail": 10,
+        "fail": 11,
         "error": 3,
         "no_result": 1,
         "blocking_findings": 56,
         "escapes": 20,
         "findings": 56,
-        "findings_per_run": 1.4,
+        "findings_per_run": 1.3658536585365855,
         "pass_rate": {
-          "value": 0.75,
-          "n": 40
+          "value": 0.7317073170731707,
+          "n": 41
         },
         "net_score": 1.53,
         "allowed": true,
         "not_for_verdicts": false,
         "rank": 10,
-        "rate_count": 40
+        "rate_count": 41
       },
       {
         "model": "opencode/deepseek-v4.1-flash",
@@ -14466,24 +14676,24 @@
         "roles": [
           "review-c"
         ],
-        "runs": 41,
-        "pass": 31,
+        "runs": 42,
+        "pass": 32,
         "fail": 10,
         "error": 2,
         "no_result": 0,
-        "blocking_findings": 127,
+        "blocking_findings": 131,
         "escapes": 11,
-        "findings": 127,
-        "findings_per_run": 3.097560975609756,
+        "findings": 131,
+        "findings_per_run": 3.119047619047619,
         "pass_rate": {
-          "value": 0.7560975609756098,
-          "n": 41
+          "value": 0.7619047619047619,
+          "n": 42
         },
         "net_score": -6.4,
         "allowed": true,
         "not_for_verdicts": true,
         "rank": 14,
-        "rate_count": 41
+        "rate_count": 42
       },
       {
         "model": "opencode-go/mimo-v2.6-flash",
@@ -14499,10 +14709,10 @@
         "fail": 9,
         "error": 5,
         "no_result": 1,
-        "blocking_findings": 70,
+        "blocking_findings": 71,
         "escapes": 1,
-        "findings": 70,
-        "findings_per_run": 1.5909090909090908,
+        "findings": 71,
+        "findings_per_run": 1.6136363636363635,
         "pass_rate": {
           "value": 0.7954545454545454,
           "n": 44
@@ -14583,10 +14793,10 @@
         "fail": 11,
         "error": 4,
         "no_result": 0,
-        "blocking_findings": 73,
-        "escapes": 0,
-        "findings": 73,
-        "findings_per_run": 4.294117647058823,
+        "blocking_findings": 75,
+        "escapes": 13,
+        "findings": 75,
+        "findings_per_run": 4.411764705882353,
         "pass_rate": {
           "value": 0.35294117647058826,
           "n": 17
@@ -14691,24 +14901,24 @@
         "roles": [
           "review-c"
         ],
-        "runs": 13,
-        "pass": 12,
+        "runs": 14,
+        "pass": 13,
         "fail": 1,
         "error": 2,
         "no_result": 1,
         "blocking_findings": 12,
         "escapes": 0,
         "findings": 12,
-        "findings_per_run": 0.9230769230769231,
+        "findings_per_run": 0.8571428571428571,
         "pass_rate": {
-          "value": 0.9230769230769231,
-          "n": 13
+          "value": 0.9285714285714286,
+          "n": 14
         },
         "net_score": null,
         "allowed": true,
         "not_for_verdicts": true,
         "rank": 22,
-        "rate_count": 13
+        "rate_count": 14
       },
       {
         "model": "opencode/hy4-flash-free",
@@ -15112,24 +15322,24 @@
         "roles": [
           "review-c"
         ],
-        "runs": 1,
-        "pass": 1,
+        "runs": 2,
+        "pass": 2,
         "fail": 0,
         "error": 7,
         "no_result": 0,
-        "blocking_findings": 0,
+        "blocking_findings": 5,
         "escapes": 0,
-        "findings": 0,
-        "findings_per_run": 0,
+        "findings": 5,
+        "findings_per_run": 2.5,
         "pass_rate": {
           "value": 1,
-          "n": 1
+          "n": 2
         },
         "net_score": null,
         "allowed": false,
         "not_for_verdicts": true,
         "rank": null,
-        "rate_count": 1
+        "rate_count": 2
       },
       {
         "model": "openkodo/subq-savant-1.4",
@@ -15199,7 +15409,7 @@
         "runs": 4,
         "pass": 4,
         "fail": 0,
-        "error": 2,
+        "error": 3,
         "no_result": 0,
         "blocking_findings": 4,
         "escapes": 0,
@@ -15224,24 +15434,24 @@
         "roles": [
           "review-c"
         ],
-        "runs": 0,
-        "pass": 0,
+        "runs": 2,
+        "pass": 2,
         "fail": 0,
         "error": 1,
-        "no_result": 0,
+        "no_result": 1,
         "blocking_findings": 0,
         "escapes": 0,
         "findings": 0,
         "findings_per_run": 0,
         "pass_rate": {
-          "value": null,
-          "n": 0
+          "value": 1,
+          "n": 2
         },
         "net_score": null,
         "allowed": true,
         "not_for_verdicts": true,
         "rank": null,
-        "rate_count": 0
+        "rate_count": 2
       },
       {
         "model": "openrouter/z-ai/glm-5.3:free",
@@ -15305,29 +15515,30 @@
         "model": "claude-agent/opus",
         "kind": "gate",
         "routes": [
-          "claude-agent/opus#high"
+          "claude-agent/opus#high",
+          "claude-agent/opus#medium"
         ],
         "roles": [
           "adversarial"
         ],
-        "runs": 25,
-        "pass": 10,
-        "fail": 15,
+        "runs": 36,
+        "pass": 14,
+        "fail": 22,
         "error": 3,
-        "no_result": 0,
-        "blocking_findings": 49,
-        "escapes": 7,
-        "findings": 49,
-        "findings_per_run": 1.96,
+        "no_result": 4,
+        "blocking_findings": 81,
+        "escapes": 20,
+        "findings": 81,
+        "findings_per_run": 2.25,
         "pass_rate": {
-          "value": 0.4,
-          "n": 25
+          "value": 0.3888888888888889,
+          "n": 36
         },
         "net_score": 42.37,
         "allowed": true,
         "not_for_verdicts": false,
         "rank": 1,
-        "rate_count": 25
+        "rate_count": 36
       },
       {
         "model": "openai/gpt-6.1-sol",
@@ -15423,24 +15634,24 @@
         "roles": [
           "adversarial"
         ],
-        "runs": 49,
+        "runs": 50,
         "pass": 38,
-        "fail": 11,
+        "fail": 12,
         "error": 10,
         "no_result": 1,
-        "blocking_findings": 159,
+        "blocking_findings": 165,
         "escapes": 0,
-        "findings": 159,
-        "findings_per_run": 3.2448979591836733,
+        "findings": 165,
+        "findings_per_run": 3.3,
         "pass_rate": {
-          "value": 0.7755102040816326,
-          "n": 49
+          "value": 0.76,
+          "n": 50
         },
         "net_score": 20.6,
         "allowed": true,
         "not_for_verdicts": false,
         "rank": 5,
-        "rate_count": 49
+        "rate_count": 50
       },
       {
         "model": "claude-code/claude-sonnet-5-5",
@@ -15508,24 +15719,24 @@
         "roles": [
           "adversarial"
         ],
-        "runs": 28,
-        "pass": 16,
-        "fail": 12,
+        "runs": 30,
+        "pass": 17,
+        "fail": 13,
         "error": 0,
         "no_result": 0,
-        "blocking_findings": 34,
+        "blocking_findings": 38,
         "escapes": 0,
-        "findings": 34,
-        "findings_per_run": 1.2142857142857142,
+        "findings": 38,
+        "findings_per_run": 1.2666666666666666,
         "pass_rate": {
-          "value": 0.5714285714285714,
-          "n": 28
+          "value": 0.5666666666666667,
+          "n": 30
         },
         "net_score": 1.53,
         "allowed": true,
         "not_for_verdicts": false,
         "rank": 8,
-        "rate_count": 28
+        "rate_count": 30
       },
       {
         "model": "opencode-go/deepseek-v4.1-flash",
@@ -15564,24 +15775,24 @@
         "roles": [
           "adversarial"
         ],
-        "runs": 41,
-        "pass": 30,
+        "runs": 42,
+        "pass": 31,
         "fail": 11,
         "error": 2,
         "no_result": 1,
-        "blocking_findings": 166,
+        "blocking_findings": 169,
         "escapes": 0,
-        "findings": 166,
-        "findings_per_run": 4.048780487804878,
+        "findings": 169,
+        "findings_per_run": 4.023809523809524,
         "pass_rate": {
-          "value": 0.7317073170731707,
-          "n": 41
+          "value": 0.7380952380952381,
+          "n": 42
         },
         "net_score": -6.4,
         "allowed": true,
         "not_for_verdicts": true,
         "rank": 10,
-        "rate_count": 41
+        "rate_count": 42
       },
       {
         "model": "opencode/minimax-m3.1-flash-free",
@@ -15977,6 +16188,34 @@
         "rate_count": 3
       },
       {
+        "model": "opencode-go/hy4-flash",
+        "kind": "gate",
+        "routes": [
+          "opencode-go/hy4-flash#high"
+        ],
+        "roles": [
+          "adversarial"
+        ],
+        "runs": 1,
+        "pass": 1,
+        "fail": 0,
+        "error": 0,
+        "no_result": 0,
+        "blocking_findings": 0,
+        "escapes": 0,
+        "findings": 0,
+        "findings_per_run": 0,
+        "pass_rate": {
+          "value": 1,
+          "n": 1
+        },
+        "net_score": null,
+        "allowed": true,
+        "not_for_verdicts": true,
+        "rank": null,
+        "rate_count": 1
+      },
+      {
         "model": "opencode-go/hy4-preview",
         "kind": "gate",
         "routes": [
@@ -16314,6 +16553,34 @@
         "not_for_verdicts": false,
         "rank": null,
         "rate_count": 1
+      },
+      {
+        "model": "claude-agent/claude-fable-5-2",
+        "kind": "gate",
+        "routes": [
+          "claude-agent/claude-fable-5-2#high"
+        ],
+        "roles": [
+          "acceptance"
+        ],
+        "runs": 0,
+        "pass": 0,
+        "fail": 0,
+        "error": 0,
+        "no_result": 5,
+        "blocking_findings": 0,
+        "escapes": 0,
+        "findings": 0,
+        "findings_per_run": 0,
+        "pass_rate": {
+          "value": null,
+          "n": 0
+        },
+        "net_score": 64.03,
+        "allowed": true,
+        "not_for_verdicts": false,
+        "rank": null,
+        "rate_count": 0
       },
       {
         "model": "claude-agent/opus",
@@ -16859,24 +17126,24 @@
         "roles": [
           "phase-acceptance"
         ],
-        "runs": 245,
-        "pass": 140,
-        "fail": 105,
+        "runs": 249,
+        "pass": 141,
+        "fail": 108,
         "error": 19,
         "no_result": 4,
-        "blocking_findings": 781,
+        "blocking_findings": 797,
         "escapes": 0,
-        "findings": 781,
-        "findings_per_run": 3.1877551020408164,
+        "findings": 797,
+        "findings_per_run": 3.2008032128514055,
         "pass_rate": {
-          "value": 0.5714285714285714,
-          "n": 245
+          "value": 0.5662650602409639,
+          "n": 249
         },
         "net_score": 38.3,
         "allowed": true,
         "not_for_verdicts": false,
         "rank": 4,
-        "rate_count": 245
+        "rate_count": 249
       },
       {
         "model": "claude-code/claude-sonnet-5-5",
@@ -16974,24 +17241,24 @@
         "roles": [
           "phase-acceptance"
         ],
-        "runs": 202,
-        "pass": 178,
-        "fail": 24,
-        "error": 28,
-        "no_result": 11,
-        "blocking_findings": 808,
+        "runs": 211,
+        "pass": 182,
+        "fail": 29,
+        "error": 29,
+        "no_result": 15,
+        "blocking_findings": 858,
         "escapes": 0,
-        "findings": 808,
-        "findings_per_run": 4,
+        "findings": 858,
+        "findings_per_run": 4.0663507109004735,
         "pass_rate": {
-          "value": 0.8811881188118812,
-          "n": 202
+          "value": 0.8625592417061612,
+          "n": 211
         },
         "net_score": 20.6,
         "allowed": true,
         "not_for_verdicts": false,
         "rank": 8,
-        "rate_count": 202
+        "rate_count": 211
       },
       {
         "model": "nvidia/stepfun-ai/step-5-preview",
@@ -17639,6 +17906,34 @@
         "not_for_verdicts": false,
         "rank": null,
         "rate_count": 2
+      },
+      {
+        "model": "claude-agent/claude-fable-5-2",
+        "kind": "gate",
+        "routes": [
+          "claude-agent/claude-fable-5-2#high"
+        ],
+        "roles": [
+          "final-acceptance"
+        ],
+        "runs": 0,
+        "pass": 0,
+        "fail": 0,
+        "error": 0,
+        "no_result": 4,
+        "blocking_findings": 0,
+        "escapes": 0,
+        "findings": 0,
+        "findings_per_run": 0,
+        "pass_rate": {
+          "value": null,
+          "n": 0
+        },
+        "net_score": 64.03,
+        "allowed": true,
+        "not_for_verdicts": false,
+        "rank": null,
+        "rate_count": 0
       },
       {
         "model": "claude-code/claude-fable-5-2",

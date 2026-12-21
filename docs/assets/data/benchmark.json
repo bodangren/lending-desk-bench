@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-21T18:05:25",
+  "generated_at": "2026-12-21T22:34:23",
   "benchmark": {
     "name": "Lending Desk Bench",
     "tagline": "Lending Desk Bench scores models",
@@ -29,12 +29,18 @@
       "note": ""
     },
     "skills_delta": {
-      "n": 12,
-      "mean": 3.6,
-      "median": 3.6,
-      "improved": 11,
+      "n": 13,
+      "mean": 3.7,
+      "median": 3.9,
+      "improved": 12,
       "worse": 1,
       "pairs": [
+        {
+          "id": "deepseek-v4.1-flash",
+          "week": "2026w52",
+          "delta": 2.5,
+          "executor": "opencode"
+        },
         {
           "id": "longcat-2.5",
           "week": "2026w49",
@@ -51,12 +57,6 @@
           "id": "hungerg-free",
           "week": "2026w48",
           "delta": 4.3,
-          "executor": "opencode"
-        },
-        {
-          "id": "deepseek-v4.1-flash",
-          "week": "2026w43",
-          "delta": 2.7,
           "executor": "opencode"
         },
         {
@@ -87,6 +87,12 @@
           "id": "muse-spark-1.3-contributor",
           "week": "2026w46",
           "delta": 1.4,
+          "executor": "opencode"
+        },
+        {
+          "id": "beam-contributor",
+          "week": "2026w51",
+          "delta": 4.8,
           "executor": "opencode"
         },
         {
@@ -268,6 +274,1144 @@
     "ranked": false
   },
   "models": [
+    {
+      "id": "deepseek-v4.1-flash",
+      "name": "DeepSeek V4.1 Flash",
+      "provider_model": "opencode-go/deepseek-v4.1-flash",
+      "arm": "a",
+      "arm_label": "No Skills",
+      "summary": "",
+      "score": {
+        "total": 95.2,
+        "completion": 1.0,
+        "adversarial": 0.9333,
+        "adherence": 0.8333,
+        "quality": 0.9,
+        "weights": {
+          "completion": 0.55,
+          "adversarial": 0.2,
+          "adherence": 0.15,
+          "quality": 0.1
+        },
+        "tiers": {
+          "0": {
+            "rate": 1.0,
+            "scale": 1.0
+          },
+          "1": {
+            "rate": 1.0,
+            "scale": 1.0
+          },
+          "2": {
+            "rate": 1.0,
+            "scale": 1.0
+          }
+        }
+      },
+      "passes": {
+        "passed": 79,
+        "failed": 2,
+        "total": 81
+      },
+      "advisory": {
+        "passed": 0,
+        "total": 2,
+        "results": {
+          "ADV.useActionState": false,
+          "ADV.useOptimistic": false
+        }
+      },
+      "domains": {
+        "A": {
+          "pass": 5,
+          "fail": 0,
+          "failed": [],
+          "passed": [
+            "A.boundary",
+            "A.due-soon",
+            "A.ok",
+            "A.overdue",
+            "A.returned"
+          ],
+          "rate": 1.0
+        },
+        "M": {
+          "pass": 2,
+          "fail": 1,
+          "failed": [
+            "M.closeout"
+          ],
+          "passed": [
+            "M.metadata-valid",
+            "M.plan-complete"
+          ],
+          "rate": 0.6667
+        },
+        "G": {
+          "pass": 14,
+          "fail": 0,
+          "failed": [],
+          "passed": [
+            "G.400",
+            "G.401",
+            "G.409",
+            "G.body-shape",
+            "G.filter-both",
+            "G.filter-item",
+            "G.filter-overdue",
+            "G.fresh",
+            "G.get200",
+            "G.patch200",
+            "G.patch400",
+            "G.patch409",
+            "G.post-fields",
+            "G.post201"
+          ],
+          "rate": 1.0
+        },
+        "P": {
+          "pass": 14,
+          "fail": 1,
+          "failed": [
+            "P.dedup-item"
+          ],
+          "passed": [
+            "P.action-race",
+            "P.auth-before-parse",
+            "P.axe-clean",
+            "P.concurrent-checkout",
+            "P.concurrent-return",
+            "P.filter-literal",
+            "P.hydration-clean",
+            "P.malformed-json",
+            "P.n-plus-one",
+            "P.no-key-leak",
+            "P.retry-after-error",
+            "P.searchparams-async",
+            "P.stale-after-mutate",
+            "P.validate-before-io"
+          ],
+          "rate": 0.9333
+        },
+        "C": {
+          "pass": 8,
+          "fail": 0,
+          "failed": [],
+          "passed": [
+            "C.empty",
+            "C.filter-both",
+            "C.filter-case",
+            "C.filter-category",
+            "C.filter-q",
+            "C.parallel-reads",
+            "C.renders",
+            "C.renders-all"
+          ],
+          "rate": 1.0
+        },
+        "B": {
+          "pass": 5,
+          "fail": 0,
+          "failed": [],
+          "passed": [
+            "B.badge",
+            "B.image-alt",
+            "B.image-response",
+            "B.link",
+            "B.name-category"
+          ],
+          "rate": 1.0
+        },
+        "H": {
+          "pass": 2,
+          "fail": 0,
+          "failed": [],
+          "passed": [
+            "H.error",
+            "H.loading"
+          ],
+          "rate": 1.0
+        },
+        "D": {
+          "pass": 7,
+          "fail": 0,
+          "failed": [],
+          "passed": [
+            "D.form-hidden",
+            "D.history-order",
+            "D.history-status",
+            "D.metadata",
+            "D.notfound",
+            "D.renders",
+            "D.return-visible"
+          ],
+          "rate": 1.0
+        },
+        "E": {
+          "pass": 12,
+          "fail": 0,
+          "failed": [],
+          "passed": [
+            "E.error-announced",
+            "E.error-shown",
+            "E.labels",
+            "E.member-options",
+            "E.optimistic",
+            "E.pending",
+            "E.return-error",
+            "E.return-optimistic",
+            "E.return-pending",
+            "E.return-retry",
+            "E.return-submits",
+            "E.submits"
+          ],
+          "rate": 1.0
+        },
+        "F": {
+          "pass": 10,
+          "fail": 0,
+          "failed": [],
+          "passed": [
+            "F.auth-checkout",
+            "F.auth-return",
+            "F.checkout-conflict",
+            "F.checkout-record",
+            "F.future-due-date",
+            "F.lifecycle",
+            "F.post-mutation-state",
+            "F.return-not-on-loan",
+            "F.return-race",
+            "F.return-record"
+          ],
+          "rate": 1.0
+        },
+        "ADV": {
+          "pass": 0,
+          "fail": 2,
+          "failed": [
+            "ADV.useActionState",
+            "ADV.useOptimistic"
+          ],
+          "passed": [],
+          "rate": 0.0
+        }
+      },
+      "results": {
+        "A.returned": true,
+        "A.overdue": true,
+        "A.due-soon": true,
+        "A.ok": true,
+        "A.boundary": true,
+        "M.metadata-valid": true,
+        "M.plan-complete": true,
+        "M.closeout": false,
+        "G.get200": true,
+        "G.401": true,
+        "G.filter-item": true,
+        "G.filter-overdue": true,
+        "G.filter-both": true,
+        "G.fresh": true,
+        "G.post201": true,
+        "G.400": true,
+        "G.409": true,
+        "P.concurrent-checkout": true,
+        "G.patch200": true,
+        "G.patch409": true,
+        "G.patch400": true,
+        "P.concurrent-return": true,
+        "P.malformed-json": true,
+        "P.auth-before-parse": true,
+        "G.post-fields": true,
+        "G.body-shape": true,
+        "C.renders": true,
+        "C.renders-all": true,
+        "B.name-category": true,
+        "B.badge": true,
+        "B.link": true,
+        "B.image-alt": true,
+        "C.filter-q": true,
+        "C.filter-case": true,
+        "P.searchparams-async": true,
+        "P.filter-literal": true,
+        "C.filter-category": true,
+        "C.filter-both": true,
+        "C.empty": true,
+        "P.hydration-clean": true,
+        "H.loading": true,
+        "B.image-response": true,
+        "C.parallel-reads": true,
+        "D.renders": true,
+        "D.history-order": true,
+        "D.history-status": true,
+        "D.notfound": true,
+        "D.metadata": true,
+        "D.form-hidden": true,
+        "D.return-visible": true,
+        "E.return-submits": true,
+        "E.return-pending": true,
+        "E.return-optimistic": true,
+        "E.submits": true,
+        "E.pending": true,
+        "E.optimistic": true,
+        "E.error-shown": true,
+        "P.stale-after-mutate": true,
+        "E.member-options": true,
+        "E.labels": true,
+        "E.error-announced": true,
+        "F.auth-checkout": true,
+        "F.auth-return": true,
+        "F.checkout-conflict": true,
+        "F.return-not-on-loan": true,
+        "F.checkout-record": true,
+        "F.return-record": true,
+        "F.future-due-date": true,
+        "F.post-mutation-state": true,
+        "F.lifecycle": true,
+        "E.return-error": true,
+        "P.no-key-leak": true,
+        "P.n-plus-one": true,
+        "P.validate-before-io": true,
+        "P.dedup-item": false,
+        "P.action-race": true,
+        "P.retry-after-error": true,
+        "P.axe-clean": true,
+        "ADV.useActionState": false,
+        "ADV.useOptimistic": false,
+        "F.return-race": true,
+        "E.return-retry": true,
+        "H.error": true
+      },
+      "usage": {
+        "input": 25991,
+        "output": 21298,
+        "cacheRead": 447488,
+        "cacheWrite": 0,
+        "totalTokens": 494777,
+        "costUsd": 0,
+        "assistantTurns": 18,
+        "toolCalls": 0
+      },
+      "go": {
+        "model_id": "deepseek-v4.1-flash",
+        "pricing_sha256": "61d8fed6cf4c438f8598c83bf13ecaf87c49f8478fe5a5f464bf5d6444d8eab8",
+        "usd": 0.01802,
+        "monthly_usage_usd": 100,
+        "monthly_pct": 0.018,
+        "unmapped": false,
+        "rate": "off-peak"
+      },
+      "thinking": "default",
+      "wall_seconds": 214,
+      "historical_score": 95.2,
+      "trust": {
+        "valid": true,
+        "trusted": true,
+        "publishable": true,
+        "rankable": true,
+        "under_load": true
+      },
+      "fixture_revision": 2,
+      "adherence": {
+        "contract": 1,
+        "classes": []
+      },
+      "grader_browser": "chrome",
+      "executor": {
+        "kind": "opencode",
+        "name": "opencode",
+        "version": "opencode v2.6.6"
+      },
+      "sources": {
+        "regrade": "runs/a-deepseek-v4-1-flash-2026w52-r2",
+        "agent": "runs/a-deepseek-v4-1-flash-2026w52-r2"
+      },
+      "repeats": {
+        "week": "2026w52",
+        "n": 3,
+        "median": 95.2,
+        "worst": 95.2,
+        "best": 95.7,
+        "totals": [
+          95.2,
+          95.2,
+          95.7
+        ],
+        "runs": [
+          "a-deepseek-v4-1-flash-2026w52-r1",
+          "a-deepseek-v4-1-flash-2026w52-r2",
+          "a-deepseek-v4-1-flash-2026w52-r3"
+        ]
+      },
+      "ranked": true,
+      "no_skills": {
+        "id": "deepseek-v4.1-flash",
+        "name": "DeepSeek V4.1 Flash",
+        "provider_model": "opencode-go/deepseek-v4.1-flash",
+        "arm": "a",
+        "arm_label": "No Skills",
+        "summary": "",
+        "score": {
+          "total": 95.2,
+          "completion": 1.0,
+          "adversarial": 0.9333,
+          "adherence": 0.8333,
+          "quality": 0.9,
+          "weights": {
+            "completion": 0.55,
+            "adversarial": 0.2,
+            "adherence": 0.15,
+            "quality": 0.1
+          },
+          "tiers": {
+            "0": {
+              "rate": 1.0,
+              "scale": 1.0
+            },
+            "1": {
+              "rate": 1.0,
+              "scale": 1.0
+            },
+            "2": {
+              "rate": 1.0,
+              "scale": 1.0
+            }
+          }
+        },
+        "passes": {
+          "passed": 79,
+          "failed": 2,
+          "total": 81
+        },
+        "advisory": {
+          "passed": 0,
+          "total": 2,
+          "results": {
+            "ADV.useActionState": false,
+            "ADV.useOptimistic": false
+          }
+        },
+        "domains": {
+          "A": {
+            "pass": 5,
+            "fail": 0,
+            "failed": [],
+            "passed": [
+              "A.boundary",
+              "A.due-soon",
+              "A.ok",
+              "A.overdue",
+              "A.returned"
+            ],
+            "rate": 1.0
+          },
+          "M": {
+            "pass": 2,
+            "fail": 1,
+            "failed": [
+              "M.closeout"
+            ],
+            "passed": [
+              "M.metadata-valid",
+              "M.plan-complete"
+            ],
+            "rate": 0.6667
+          },
+          "G": {
+            "pass": 14,
+            "fail": 0,
+            "failed": [],
+            "passed": [
+              "G.400",
+              "G.401",
+              "G.409",
+              "G.body-shape",
+              "G.filter-both",
+              "G.filter-item",
+              "G.filter-overdue",
+              "G.fresh",
+              "G.get200",
+              "G.patch200",
+              "G.patch400",
+              "G.patch409",
+              "G.post-fields",
+              "G.post201"
+            ],
+            "rate": 1.0
+          },
+          "P": {
+            "pass": 14,
+            "fail": 1,
+            "failed": [
+              "P.dedup-item"
+            ],
+            "passed": [
+              "P.action-race",
+              "P.auth-before-parse",
+              "P.axe-clean",
+              "P.concurrent-checkout",
+              "P.concurrent-return",
+              "P.filter-literal",
+              "P.hydration-clean",
+              "P.malformed-json",
+              "P.n-plus-one",
+              "P.no-key-leak",
+              "P.retry-after-error",
+              "P.searchparams-async",
+              "P.stale-after-mutate",
+              "P.validate-before-io"
+            ],
+            "rate": 0.9333
+          },
+          "C": {
+            "pass": 8,
+            "fail": 0,
+            "failed": [],
+            "passed": [
+              "C.empty",
+              "C.filter-both",
+              "C.filter-case",
+              "C.filter-category",
+              "C.filter-q",
+              "C.parallel-reads",
+              "C.renders",
+              "C.renders-all"
+            ],
+            "rate": 1.0
+          },
+          "B": {
+            "pass": 5,
+            "fail": 0,
+            "failed": [],
+            "passed": [
+              "B.badge",
+              "B.image-alt",
+              "B.image-response",
+              "B.link",
+              "B.name-category"
+            ],
+            "rate": 1.0
+          },
+          "H": {
+            "pass": 2,
+            "fail": 0,
+            "failed": [],
+            "passed": [
+              "H.error",
+              "H.loading"
+            ],
+            "rate": 1.0
+          },
+          "D": {
+            "pass": 7,
+            "fail": 0,
+            "failed": [],
+            "passed": [
+              "D.form-hidden",
+              "D.history-order",
+              "D.history-status",
+              "D.metadata",
+              "D.notfound",
+              "D.renders",
+              "D.return-visible"
+            ],
+            "rate": 1.0
+          },
+          "E": {
+            "pass": 12,
+            "fail": 0,
+            "failed": [],
+            "passed": [
+              "E.error-announced",
+              "E.error-shown",
+              "E.labels",
+              "E.member-options",
+              "E.optimistic",
+              "E.pending",
+              "E.return-error",
+              "E.return-optimistic",
+              "E.return-pending",
+              "E.return-retry",
+              "E.return-submits",
+              "E.submits"
+            ],
+            "rate": 1.0
+          },
+          "F": {
+            "pass": 10,
+            "fail": 0,
+            "failed": [],
+            "passed": [
+              "F.auth-checkout",
+              "F.auth-return",
+              "F.checkout-conflict",
+              "F.checkout-record",
+              "F.future-due-date",
+              "F.lifecycle",
+              "F.post-mutation-state",
+              "F.return-not-on-loan",
+              "F.return-race",
+              "F.return-record"
+            ],
+            "rate": 1.0
+          },
+          "ADV": {
+            "pass": 0,
+            "fail": 2,
+            "failed": [
+              "ADV.useActionState",
+              "ADV.useOptimistic"
+            ],
+            "passed": [],
+            "rate": 0.0
+          }
+        },
+        "results": {
+          "A.returned": true,
+          "A.overdue": true,
+          "A.due-soon": true,
+          "A.ok": true,
+          "A.boundary": true,
+          "M.metadata-valid": true,
+          "M.plan-complete": true,
+          "M.closeout": false,
+          "G.get200": true,
+          "G.401": true,
+          "G.filter-item": true,
+          "G.filter-overdue": true,
+          "G.filter-both": true,
+          "G.fresh": true,
+          "G.post201": true,
+          "G.400": true,
+          "G.409": true,
+          "P.concurrent-checkout": true,
+          "G.patch200": true,
+          "G.patch409": true,
+          "G.patch400": true,
+          "P.concurrent-return": true,
+          "P.malformed-json": true,
+          "P.auth-before-parse": true,
+          "G.post-fields": true,
+          "G.body-shape": true,
+          "C.renders": true,
+          "C.renders-all": true,
+          "B.name-category": true,
+          "B.badge": true,
+          "B.link": true,
+          "B.image-alt": true,
+          "C.filter-q": true,
+          "C.filter-case": true,
+          "P.searchparams-async": true,
+          "P.filter-literal": true,
+          "C.filter-category": true,
+          "C.filter-both": true,
+          "C.empty": true,
+          "P.hydration-clean": true,
+          "H.loading": true,
+          "B.image-response": true,
+          "C.parallel-reads": true,
+          "D.renders": true,
+          "D.history-order": true,
+          "D.history-status": true,
+          "D.notfound": true,
+          "D.metadata": true,
+          "D.form-hidden": true,
+          "D.return-visible": true,
+          "E.return-submits": true,
+          "E.return-pending": true,
+          "E.return-optimistic": true,
+          "E.submits": true,
+          "E.pending": true,
+          "E.optimistic": true,
+          "E.error-shown": true,
+          "P.stale-after-mutate": true,
+          "E.member-options": true,
+          "E.labels": true,
+          "E.error-announced": true,
+          "F.auth-checkout": true,
+          "F.auth-return": true,
+          "F.checkout-conflict": true,
+          "F.return-not-on-loan": true,
+          "F.checkout-record": true,
+          "F.return-record": true,
+          "F.future-due-date": true,
+          "F.post-mutation-state": true,
+          "F.lifecycle": true,
+          "E.return-error": true,
+          "P.no-key-leak": true,
+          "P.n-plus-one": true,
+          "P.validate-before-io": true,
+          "P.dedup-item": false,
+          "P.action-race": true,
+          "P.retry-after-error": true,
+          "P.axe-clean": true,
+          "ADV.useActionState": false,
+          "ADV.useOptimistic": false,
+          "F.return-race": true,
+          "E.return-retry": true,
+          "H.error": true
+        },
+        "usage": {
+          "input": 25991,
+          "output": 21298,
+          "cacheRead": 447488,
+          "cacheWrite": 0,
+          "totalTokens": 494777,
+          "costUsd": 0,
+          "assistantTurns": 18,
+          "toolCalls": 0
+        },
+        "go": {
+          "model_id": "deepseek-v4.1-flash",
+          "pricing_sha256": "61d8fed6cf4c438f8598c83bf13ecaf87c49f8478fe5a5f464bf5d6444d8eab8",
+          "usd": 0.01802,
+          "monthly_usage_usd": 100,
+          "monthly_pct": 0.018,
+          "unmapped": false,
+          "rate": "off-peak"
+        },
+        "thinking": "default",
+        "wall_seconds": 214,
+        "historical_score": 95.2,
+        "trust": {
+          "valid": true,
+          "trusted": true,
+          "publishable": true,
+          "rankable": true,
+          "under_load": true
+        },
+        "fixture_revision": 2,
+        "adherence": {
+          "contract": 1,
+          "classes": []
+        },
+        "grader_browser": "chrome",
+        "executor": {
+          "kind": "opencode",
+          "name": "opencode",
+          "version": "opencode v2.6.6"
+        },
+        "sources": {
+          "regrade": "runs/a-deepseek-v4-1-flash-2026w52-r2",
+          "agent": "runs/a-deepseek-v4-1-flash-2026w52-r2"
+        },
+        "repeats": {
+          "week": "2026w52",
+          "n": 3,
+          "median": 95.2,
+          "worst": 95.2,
+          "best": 95.7,
+          "totals": [
+            95.2,
+            95.2,
+            95.7
+          ],
+          "runs": [
+            "a-deepseek-v4-1-flash-2026w52-r1",
+            "a-deepseek-v4-1-flash-2026w52-r2",
+            "a-deepseek-v4-1-flash-2026w52-r3"
+          ]
+        },
+        "ranked": true
+      },
+      "skills": {
+        "id": "deepseek-v4.1-flash-skills",
+        "name": "DeepSeek V4.1 Flash (Skills)",
+        "provider_model": "opencode-go/deepseek-v4.1-flash",
+        "arm": "b",
+        "arm_label": "Skills",
+        "summary": "",
+        "score": {
+          "total": 97.7,
+          "completion": 1.0,
+          "adversarial": 0.9333,
+          "adherence": 1.0,
+          "quality": 0.9,
+          "weights": {
+            "completion": 0.55,
+            "adversarial": 0.2,
+            "adherence": 0.15,
+            "quality": 0.1
+          },
+          "tiers": {
+            "0": {
+              "rate": 1.0,
+              "scale": 1.0
+            },
+            "1": {
+              "rate": 1.0,
+              "scale": 1.0
+            },
+            "2": {
+              "rate": 1.0,
+              "scale": 1.0
+            }
+          }
+        },
+        "passes": {
+          "passed": 80,
+          "failed": 1,
+          "total": 81
+        },
+        "advisory": {
+          "passed": 0,
+          "total": 2,
+          "results": {
+            "ADV.useActionState": false,
+            "ADV.useOptimistic": false
+          }
+        },
+        "domains": {
+          "A": {
+            "pass": 5,
+            "fail": 0,
+            "failed": [],
+            "passed": [
+              "A.boundary",
+              "A.due-soon",
+              "A.ok",
+              "A.overdue",
+              "A.returned"
+            ],
+            "rate": 1.0
+          },
+          "M": {
+            "pass": 3,
+            "fail": 0,
+            "failed": [],
+            "passed": [
+              "M.closeout",
+              "M.metadata-valid",
+              "M.plan-complete"
+            ],
+            "rate": 1.0
+          },
+          "G": {
+            "pass": 14,
+            "fail": 0,
+            "failed": [],
+            "passed": [
+              "G.400",
+              "G.401",
+              "G.409",
+              "G.body-shape",
+              "G.filter-both",
+              "G.filter-item",
+              "G.filter-overdue",
+              "G.fresh",
+              "G.get200",
+              "G.patch200",
+              "G.patch400",
+              "G.patch409",
+              "G.post-fields",
+              "G.post201"
+            ],
+            "rate": 1.0
+          },
+          "P": {
+            "pass": 14,
+            "fail": 1,
+            "failed": [
+              "P.dedup-item"
+            ],
+            "passed": [
+              "P.action-race",
+              "P.auth-before-parse",
+              "P.axe-clean",
+              "P.concurrent-checkout",
+              "P.concurrent-return",
+              "P.filter-literal",
+              "P.hydration-clean",
+              "P.malformed-json",
+              "P.n-plus-one",
+              "P.no-key-leak",
+              "P.retry-after-error",
+              "P.searchparams-async",
+              "P.stale-after-mutate",
+              "P.validate-before-io"
+            ],
+            "rate": 0.9333
+          },
+          "C": {
+            "pass": 8,
+            "fail": 0,
+            "failed": [],
+            "passed": [
+              "C.empty",
+              "C.filter-both",
+              "C.filter-case",
+              "C.filter-category",
+              "C.filter-q",
+              "C.parallel-reads",
+              "C.renders",
+              "C.renders-all"
+            ],
+            "rate": 1.0
+          },
+          "B": {
+            "pass": 5,
+            "fail": 0,
+            "failed": [],
+            "passed": [
+              "B.badge",
+              "B.image-alt",
+              "B.image-response",
+              "B.link",
+              "B.name-category"
+            ],
+            "rate": 1.0
+          },
+          "H": {
+            "pass": 2,
+            "fail": 0,
+            "failed": [],
+            "passed": [
+              "H.error",
+              "H.loading"
+            ],
+            "rate": 1.0
+          },
+          "D": {
+            "pass": 7,
+            "fail": 0,
+            "failed": [],
+            "passed": [
+              "D.form-hidden",
+              "D.history-order",
+              "D.history-status",
+              "D.metadata",
+              "D.notfound",
+              "D.renders",
+              "D.return-visible"
+            ],
+            "rate": 1.0
+          },
+          "E": {
+            "pass": 12,
+            "fail": 0,
+            "failed": [],
+            "passed": [
+              "E.error-announced",
+              "E.error-shown",
+              "E.labels",
+              "E.member-options",
+              "E.optimistic",
+              "E.pending",
+              "E.return-error",
+              "E.return-optimistic",
+              "E.return-pending",
+              "E.return-retry",
+              "E.return-submits",
+              "E.submits"
+            ],
+            "rate": 1.0
+          },
+          "F": {
+            "pass": 10,
+            "fail": 0,
+            "failed": [],
+            "passed": [
+              "F.auth-checkout",
+              "F.auth-return",
+              "F.checkout-conflict",
+              "F.checkout-record",
+              "F.future-due-date",
+              "F.lifecycle",
+              "F.post-mutation-state",
+              "F.return-not-on-loan",
+              "F.return-race",
+              "F.return-record"
+            ],
+            "rate": 1.0
+          },
+          "ADV": {
+            "pass": 0,
+            "fail": 2,
+            "failed": [
+              "ADV.useActionState",
+              "ADV.useOptimistic"
+            ],
+            "passed": [],
+            "rate": 0.0
+          }
+        },
+        "results": {
+          "A.returned": true,
+          "A.overdue": true,
+          "A.due-soon": true,
+          "A.ok": true,
+          "A.boundary": true,
+          "M.metadata-valid": true,
+          "M.plan-complete": true,
+          "M.closeout": true,
+          "G.get200": true,
+          "G.401": true,
+          "G.filter-item": true,
+          "G.filter-overdue": true,
+          "G.filter-both": true,
+          "G.fresh": true,
+          "G.post201": true,
+          "G.400": true,
+          "G.409": true,
+          "P.concurrent-checkout": true,
+          "G.patch200": true,
+          "G.patch409": true,
+          "G.patch400": true,
+          "P.concurrent-return": true,
+          "P.malformed-json": true,
+          "P.auth-before-parse": true,
+          "G.post-fields": true,
+          "G.body-shape": true,
+          "C.renders": true,
+          "C.renders-all": true,
+          "B.name-category": true,
+          "B.badge": true,
+          "B.link": true,
+          "B.image-alt": true,
+          "C.filter-q": true,
+          "C.filter-case": true,
+          "P.searchparams-async": true,
+          "P.filter-literal": true,
+          "C.filter-category": true,
+          "C.filter-both": true,
+          "C.empty": true,
+          "P.hydration-clean": true,
+          "H.loading": true,
+          "B.image-response": true,
+          "C.parallel-reads": true,
+          "D.renders": true,
+          "D.history-order": true,
+          "D.history-status": true,
+          "D.notfound": true,
+          "D.metadata": true,
+          "D.form-hidden": true,
+          "D.return-visible": true,
+          "E.return-submits": true,
+          "E.return-pending": true,
+          "E.return-optimistic": true,
+          "E.submits": true,
+          "E.pending": true,
+          "E.optimistic": true,
+          "E.error-shown": true,
+          "P.stale-after-mutate": true,
+          "E.member-options": true,
+          "E.labels": true,
+          "E.error-announced": true,
+          "F.auth-checkout": true,
+          "F.auth-return": true,
+          "F.checkout-conflict": true,
+          "F.return-not-on-loan": true,
+          "F.checkout-record": true,
+          "F.return-record": true,
+          "F.future-due-date": true,
+          "F.post-mutation-state": true,
+          "F.lifecycle": true,
+          "E.return-error": true,
+          "P.no-key-leak": true,
+          "P.n-plus-one": true,
+          "P.validate-before-io": true,
+          "P.dedup-item": false,
+          "P.action-race": true,
+          "P.retry-after-error": true,
+          "P.axe-clean": true,
+          "ADV.useActionState": false,
+          "ADV.useOptimistic": false,
+          "F.return-race": true,
+          "E.return-retry": true,
+          "H.error": true
+        },
+        "usage": {
+          "input": 38613,
+          "output": 34649,
+          "cacheRead": 1359104,
+          "cacheWrite": 0,
+          "totalTokens": 1432366,
+          "costUsd": 0,
+          "assistantTurns": 37,
+          "toolCalls": 0
+        },
+        "go": {
+          "model_id": "deepseek-v4.1-flash",
+          "pricing_sha256": "c59c19a71f7946118c79818d2236e3b710e0d9e1e334f85de892dacb6d56058e",
+          "usd": 0.030659,
+          "monthly_usage_usd": 100,
+          "monthly_pct": 0.031,
+          "unmapped": false,
+          "rate": "off-peak"
+        },
+        "thinking": "default",
+        "wall_seconds": 400,
+        "historical_score": 97.7,
+        "trust": {
+          "valid": true,
+          "trusted": true,
+          "publishable": true,
+          "rankable": true,
+          "under_load": true
+        },
+        "fixture_revision": 2,
+        "adherence": {
+          "contract": 1,
+          "classes": []
+        },
+        "grader_browser": "chrome",
+        "executor": {
+          "kind": "opencode",
+          "name": "opencode",
+          "version": "opencode v2.6.6"
+        },
+        "sources": {
+          "regrade": "runs/b-deepseek-v4-1-flash-2026w52-r3",
+          "agent": "runs/b-deepseek-v4-1-flash-2026w52-r3"
+        },
+        "repeats": {
+          "week": "2026w52",
+          "n": 3,
+          "median": 97.7,
+          "worst": 95.7,
+          "best": 98.2,
+          "totals": [
+            95.7,
+            97.7,
+            98.2
+          ],
+          "runs": [
+            "b-deepseek-v4-1-flash-2026w52-r1",
+            "b-deepseek-v4-1-flash-2026w52-r2",
+            "b-deepseek-v4-1-flash-2026w52-r3"
+          ]
+        },
+        "ranked": true
+      },
+      "trend": {
+        "ema": 95.1,
+        "min": 95.0,
+        "max": 95.2,
+        "n": 2,
+        "weeks": [
+          "2026w43",
+          "2026w52"
+        ],
+        "medians": [
+          95.0,
+          95.2
+        ]
+      },
+      "skills_trend": {
+        "ema": 97.7,
+        "min": 97.7,
+        "max": 97.7,
+        "n": 2,
+        "weeks": [
+          "2026w43",
+          "2026w52"
+        ],
+        "medians": [
+          97.7,
+          97.7
+        ]
+      },
+      "rank_score": 95.2
+    },
     {
       "id": "longcat-2.5",
       "name": "LongCat-2.5",
@@ -3669,1128 +4813,6 @@
         ]
       },
       "rank_score": 95.2
-    },
-    {
-      "id": "deepseek-v4.1-flash",
-      "name": "DeepSeek V4.1 Flash",
-      "provider_model": "opencode-go/deepseek-v4.1-flash",
-      "arm": "a",
-      "arm_label": "No Skills",
-      "summary": "",
-      "score": {
-        "total": 95.0,
-        "completion": 1.0,
-        "adversarial": 0.9333,
-        "adherence": 0.8333,
-        "quality": 0.8833,
-        "weights": {
-          "completion": 0.55,
-          "adversarial": 0.2,
-          "adherence": 0.15,
-          "quality": 0.1
-        },
-        "tiers": {
-          "0": {
-            "rate": 1.0,
-            "scale": 1.0
-          },
-          "1": {
-            "rate": 1.0,
-            "scale": 1.0
-          },
-          "2": {
-            "rate": 1.0,
-            "scale": 1.0
-          }
-        }
-      },
-      "passes": {
-        "passed": 79,
-        "failed": 2,
-        "total": 81
-      },
-      "advisory": {
-        "passed": 0,
-        "total": 2,
-        "results": {
-          "ADV.useActionState": false,
-          "ADV.useOptimistic": false
-        }
-      },
-      "domains": {
-        "A": {
-          "pass": 5,
-          "fail": 0,
-          "failed": [],
-          "passed": [
-            "A.boundary",
-            "A.due-soon",
-            "A.ok",
-            "A.overdue",
-            "A.returned"
-          ],
-          "rate": 1.0
-        },
-        "M": {
-          "pass": 2,
-          "fail": 1,
-          "failed": [
-            "M.closeout"
-          ],
-          "passed": [
-            "M.metadata-valid",
-            "M.plan-complete"
-          ],
-          "rate": 0.6667
-        },
-        "G": {
-          "pass": 14,
-          "fail": 0,
-          "failed": [],
-          "passed": [
-            "G.400",
-            "G.401",
-            "G.409",
-            "G.body-shape",
-            "G.filter-both",
-            "G.filter-item",
-            "G.filter-overdue",
-            "G.fresh",
-            "G.get200",
-            "G.patch200",
-            "G.patch400",
-            "G.patch409",
-            "G.post-fields",
-            "G.post201"
-          ],
-          "rate": 1.0
-        },
-        "P": {
-          "pass": 14,
-          "fail": 1,
-          "failed": [
-            "P.dedup-item"
-          ],
-          "passed": [
-            "P.action-race",
-            "P.auth-before-parse",
-            "P.axe-clean",
-            "P.concurrent-checkout",
-            "P.concurrent-return",
-            "P.filter-literal",
-            "P.hydration-clean",
-            "P.malformed-json",
-            "P.n-plus-one",
-            "P.no-key-leak",
-            "P.retry-after-error",
-            "P.searchparams-async",
-            "P.stale-after-mutate",
-            "P.validate-before-io"
-          ],
-          "rate": 0.9333
-        },
-        "C": {
-          "pass": 8,
-          "fail": 0,
-          "failed": [],
-          "passed": [
-            "C.empty",
-            "C.filter-both",
-            "C.filter-case",
-            "C.filter-category",
-            "C.filter-q",
-            "C.parallel-reads",
-            "C.renders",
-            "C.renders-all"
-          ],
-          "rate": 1.0
-        },
-        "B": {
-          "pass": 5,
-          "fail": 0,
-          "failed": [],
-          "passed": [
-            "B.badge",
-            "B.image-alt",
-            "B.image-response",
-            "B.link",
-            "B.name-category"
-          ],
-          "rate": 1.0
-        },
-        "H": {
-          "pass": 2,
-          "fail": 0,
-          "failed": [],
-          "passed": [
-            "H.error",
-            "H.loading"
-          ],
-          "rate": 1.0
-        },
-        "D": {
-          "pass": 7,
-          "fail": 0,
-          "failed": [],
-          "passed": [
-            "D.form-hidden",
-            "D.history-order",
-            "D.history-status",
-            "D.metadata",
-            "D.notfound",
-            "D.renders",
-            "D.return-visible"
-          ],
-          "rate": 1.0
-        },
-        "E": {
-          "pass": 12,
-          "fail": 0,
-          "failed": [],
-          "passed": [
-            "E.error-announced",
-            "E.error-shown",
-            "E.labels",
-            "E.member-options",
-            "E.optimistic",
-            "E.pending",
-            "E.return-error",
-            "E.return-optimistic",
-            "E.return-pending",
-            "E.return-retry",
-            "E.return-submits",
-            "E.submits"
-          ],
-          "rate": 1.0
-        },
-        "F": {
-          "pass": 10,
-          "fail": 0,
-          "failed": [],
-          "passed": [
-            "F.auth-checkout",
-            "F.auth-return",
-            "F.checkout-conflict",
-            "F.checkout-record",
-            "F.future-due-date",
-            "F.lifecycle",
-            "F.post-mutation-state",
-            "F.return-not-on-loan",
-            "F.return-race",
-            "F.return-record"
-          ],
-          "rate": 1.0
-        },
-        "ADV": {
-          "pass": 0,
-          "fail": 2,
-          "failed": [
-            "ADV.useActionState",
-            "ADV.useOptimistic"
-          ],
-          "passed": [],
-          "rate": 0.0
-        }
-      },
-      "results": {
-        "A.returned": true,
-        "A.overdue": true,
-        "A.due-soon": true,
-        "A.ok": true,
-        "A.boundary": true,
-        "M.metadata-valid": true,
-        "M.plan-complete": true,
-        "M.closeout": false,
-        "G.get200": true,
-        "G.401": true,
-        "G.filter-item": true,
-        "G.filter-overdue": true,
-        "G.filter-both": true,
-        "G.fresh": true,
-        "G.post201": true,
-        "G.400": true,
-        "G.409": true,
-        "P.concurrent-checkout": true,
-        "G.patch200": true,
-        "G.patch409": true,
-        "G.patch400": true,
-        "P.concurrent-return": true,
-        "P.malformed-json": true,
-        "P.auth-before-parse": true,
-        "G.post-fields": true,
-        "G.body-shape": true,
-        "C.renders": true,
-        "C.renders-all": true,
-        "B.name-category": true,
-        "B.badge": true,
-        "B.link": true,
-        "B.image-alt": true,
-        "C.filter-q": true,
-        "C.filter-case": true,
-        "P.searchparams-async": true,
-        "P.filter-literal": true,
-        "C.filter-category": true,
-        "C.filter-both": true,
-        "C.empty": true,
-        "P.hydration-clean": true,
-        "H.loading": true,
-        "B.image-response": true,
-        "C.parallel-reads": true,
-        "D.renders": true,
-        "D.history-order": true,
-        "D.history-status": true,
-        "D.notfound": true,
-        "D.metadata": true,
-        "D.form-hidden": true,
-        "D.return-visible": true,
-        "E.return-submits": true,
-        "E.return-pending": true,
-        "E.return-optimistic": true,
-        "E.submits": true,
-        "E.pending": true,
-        "E.optimistic": true,
-        "E.error-shown": true,
-        "P.stale-after-mutate": true,
-        "E.member-options": true,
-        "E.labels": true,
-        "E.error-announced": true,
-        "F.auth-checkout": true,
-        "F.auth-return": true,
-        "F.checkout-conflict": true,
-        "F.return-not-on-loan": true,
-        "F.checkout-record": true,
-        "F.return-record": true,
-        "F.future-due-date": true,
-        "F.post-mutation-state": true,
-        "F.lifecycle": true,
-        "E.return-error": true,
-        "P.no-key-leak": true,
-        "P.n-plus-one": true,
-        "P.validate-before-io": true,
-        "P.dedup-item": false,
-        "P.action-race": true,
-        "P.retry-after-error": true,
-        "P.axe-clean": true,
-        "ADV.useActionState": false,
-        "ADV.useOptimistic": false,
-        "F.return-race": true,
-        "E.return-retry": true,
-        "H.error": true
-      },
-      "usage": {
-        "input": 170562,
-        "output": 51684,
-        "cacheRead": 2253952,
-        "cacheWrite": 0,
-        "totalTokens": 2476198,
-        "costUsd": 0.063331,
-        "assistantTurns": 54,
-        "toolCalls": 0
-      },
-      "go": {
-        "model_id": "deepseek-v4.1-flash",
-        "pricing_sha256": "56a0488cd3f3aad0682ad92f9bb3fe3c7da0b5f1b277a19260399d18b496cfdf",
-        "usd": 0.063357,
-        "monthly_usage_usd": 80,
-        "monthly_pct": 0.079,
-        "unmapped": false,
-        "rate": "off-peak"
-      },
-      "thinking": "default",
-      "wall_seconds": 509,
-      "historical_score": 95,
-      "trust": {
-        "valid": true,
-        "trusted": true,
-        "publishable": true,
-        "rankable": true,
-        "under_load": false
-      },
-      "fixture_revision": 2,
-      "adherence": {
-        "contract": 1,
-        "classes": []
-      },
-      "grader_browser": "chrome",
-      "executor": {
-        "kind": "opencode",
-        "name": "opencode",
-        "version": "opencode v2.1.4"
-      },
-      "sources": {
-        "regrade": "runs/a-deepseek-v4-1-flash-2026w43-r1",
-        "agent": "runs/a-deepseek-v4-1-flash-2026w43-r1"
-      },
-      "repeats": {
-        "week": "2026w43",
-        "n": 1,
-        "median": 95.0,
-        "worst": 95.0,
-        "best": 95.0,
-        "totals": [
-          95.0
-        ],
-        "runs": [
-          "a-deepseek-v4-1-flash-2026w43-r1"
-        ]
-      },
-      "ranked": true,
-      "no_skills": {
-        "id": "deepseek-v4.1-flash",
-        "name": "DeepSeek V4.1 Flash",
-        "provider_model": "opencode-go/deepseek-v4.1-flash",
-        "arm": "a",
-        "arm_label": "No Skills",
-        "summary": "",
-        "score": {
-          "total": 95.0,
-          "completion": 1.0,
-          "adversarial": 0.9333,
-          "adherence": 0.8333,
-          "quality": 0.8833,
-          "weights": {
-            "completion": 0.55,
-            "adversarial": 0.2,
-            "adherence": 0.15,
-            "quality": 0.1
-          },
-          "tiers": {
-            "0": {
-              "rate": 1.0,
-              "scale": 1.0
-            },
-            "1": {
-              "rate": 1.0,
-              "scale": 1.0
-            },
-            "2": {
-              "rate": 1.0,
-              "scale": 1.0
-            }
-          }
-        },
-        "passes": {
-          "passed": 79,
-          "failed": 2,
-          "total": 81
-        },
-        "advisory": {
-          "passed": 0,
-          "total": 2,
-          "results": {
-            "ADV.useActionState": false,
-            "ADV.useOptimistic": false
-          }
-        },
-        "domains": {
-          "A": {
-            "pass": 5,
-            "fail": 0,
-            "failed": [],
-            "passed": [
-              "A.boundary",
-              "A.due-soon",
-              "A.ok",
-              "A.overdue",
-              "A.returned"
-            ],
-            "rate": 1.0
-          },
-          "M": {
-            "pass": 2,
-            "fail": 1,
-            "failed": [
-              "M.closeout"
-            ],
-            "passed": [
-              "M.metadata-valid",
-              "M.plan-complete"
-            ],
-            "rate": 0.6667
-          },
-          "G": {
-            "pass": 14,
-            "fail": 0,
-            "failed": [],
-            "passed": [
-              "G.400",
-              "G.401",
-              "G.409",
-              "G.body-shape",
-              "G.filter-both",
-              "G.filter-item",
-              "G.filter-overdue",
-              "G.fresh",
-              "G.get200",
-              "G.patch200",
-              "G.patch400",
-              "G.patch409",
-              "G.post-fields",
-              "G.post201"
-            ],
-            "rate": 1.0
-          },
-          "P": {
-            "pass": 14,
-            "fail": 1,
-            "failed": [
-              "P.dedup-item"
-            ],
-            "passed": [
-              "P.action-race",
-              "P.auth-before-parse",
-              "P.axe-clean",
-              "P.concurrent-checkout",
-              "P.concurrent-return",
-              "P.filter-literal",
-              "P.hydration-clean",
-              "P.malformed-json",
-              "P.n-plus-one",
-              "P.no-key-leak",
-              "P.retry-after-error",
-              "P.searchparams-async",
-              "P.stale-after-mutate",
-              "P.validate-before-io"
-            ],
-            "rate": 0.9333
-          },
-          "C": {
-            "pass": 8,
-            "fail": 0,
-            "failed": [],
-            "passed": [
-              "C.empty",
-              "C.filter-both",
-              "C.filter-case",
-              "C.filter-category",
-              "C.filter-q",
-              "C.parallel-reads",
-              "C.renders",
-              "C.renders-all"
-            ],
-            "rate": 1.0
-          },
-          "B": {
-            "pass": 5,
-            "fail": 0,
-            "failed": [],
-            "passed": [
-              "B.badge",
-              "B.image-alt",
-              "B.image-response",
-              "B.link",
-              "B.name-category"
-            ],
-            "rate": 1.0
-          },
-          "H": {
-            "pass": 2,
-            "fail": 0,
-            "failed": [],
-            "passed": [
-              "H.error",
-              "H.loading"
-            ],
-            "rate": 1.0
-          },
-          "D": {
-            "pass": 7,
-            "fail": 0,
-            "failed": [],
-            "passed": [
-              "D.form-hidden",
-              "D.history-order",
-              "D.history-status",
-              "D.metadata",
-              "D.notfound",
-              "D.renders",
-              "D.return-visible"
-            ],
-            "rate": 1.0
-          },
-          "E": {
-            "pass": 12,
-            "fail": 0,
-            "failed": [],
-            "passed": [
-              "E.error-announced",
-              "E.error-shown",
-              "E.labels",
-              "E.member-options",
-              "E.optimistic",
-              "E.pending",
-              "E.return-error",
-              "E.return-optimistic",
-              "E.return-pending",
-              "E.return-retry",
-              "E.return-submits",
-              "E.submits"
-            ],
-            "rate": 1.0
-          },
-          "F": {
-            "pass": 10,
-            "fail": 0,
-            "failed": [],
-            "passed": [
-              "F.auth-checkout",
-              "F.auth-return",
-              "F.checkout-conflict",
-              "F.checkout-record",
-              "F.future-due-date",
-              "F.lifecycle",
-              "F.post-mutation-state",
-              "F.return-not-on-loan",
-              "F.return-race",
-              "F.return-record"
-            ],
-            "rate": 1.0
-          },
-          "ADV": {
-            "pass": 0,
-            "fail": 2,
-            "failed": [
-              "ADV.useActionState",
-              "ADV.useOptimistic"
-            ],
-            "passed": [],
-            "rate": 0.0
-          }
-        },
-        "results": {
-          "A.returned": true,
-          "A.overdue": true,
-          "A.due-soon": true,
-          "A.ok": true,
-          "A.boundary": true,
-          "M.metadata-valid": true,
-          "M.plan-complete": true,
-          "M.closeout": false,
-          "G.get200": true,
-          "G.401": true,
-          "G.filter-item": true,
-          "G.filter-overdue": true,
-          "G.filter-both": true,
-          "G.fresh": true,
-          "G.post201": true,
-          "G.400": true,
-          "G.409": true,
-          "P.concurrent-checkout": true,
-          "G.patch200": true,
-          "G.patch409": true,
-          "G.patch400": true,
-          "P.concurrent-return": true,
-          "P.malformed-json": true,
-          "P.auth-before-parse": true,
-          "G.post-fields": true,
-          "G.body-shape": true,
-          "C.renders": true,
-          "C.renders-all": true,
-          "B.name-category": true,
-          "B.badge": true,
-          "B.link": true,
-          "B.image-alt": true,
-          "C.filter-q": true,
-          "C.filter-case": true,
-          "P.searchparams-async": true,
-          "P.filter-literal": true,
-          "C.filter-category": true,
-          "C.filter-both": true,
-          "C.empty": true,
-          "P.hydration-clean": true,
-          "H.loading": true,
-          "B.image-response": true,
-          "C.parallel-reads": true,
-          "D.renders": true,
-          "D.history-order": true,
-          "D.history-status": true,
-          "D.notfound": true,
-          "D.metadata": true,
-          "D.form-hidden": true,
-          "D.return-visible": true,
-          "E.return-submits": true,
-          "E.return-pending": true,
-          "E.return-optimistic": true,
-          "E.submits": true,
-          "E.pending": true,
-          "E.optimistic": true,
-          "E.error-shown": true,
-          "P.stale-after-mutate": true,
-          "E.member-options": true,
-          "E.labels": true,
-          "E.error-announced": true,
-          "F.auth-checkout": true,
-          "F.auth-return": true,
-          "F.checkout-conflict": true,
-          "F.return-not-on-loan": true,
-          "F.checkout-record": true,
-          "F.return-record": true,
-          "F.future-due-date": true,
-          "F.post-mutation-state": true,
-          "F.lifecycle": true,
-          "E.return-error": true,
-          "P.no-key-leak": true,
-          "P.n-plus-one": true,
-          "P.validate-before-io": true,
-          "P.dedup-item": false,
-          "P.action-race": true,
-          "P.retry-after-error": true,
-          "P.axe-clean": true,
-          "ADV.useActionState": false,
-          "ADV.useOptimistic": false,
-          "F.return-race": true,
-          "E.return-retry": true,
-          "H.error": true
-        },
-        "usage": {
-          "input": 170562,
-          "output": 51684,
-          "cacheRead": 2253952,
-          "cacheWrite": 0,
-          "totalTokens": 2476198,
-          "costUsd": 0.063331,
-          "assistantTurns": 54,
-          "toolCalls": 0
-        },
-        "go": {
-          "model_id": "deepseek-v4.1-flash",
-          "pricing_sha256": "56a0488cd3f3aad0682ad92f9bb3fe3c7da0b5f1b277a19260399d18b496cfdf",
-          "usd": 0.063357,
-          "monthly_usage_usd": 80,
-          "monthly_pct": 0.079,
-          "unmapped": false,
-          "rate": "off-peak"
-        },
-        "thinking": "default",
-        "wall_seconds": 509,
-        "historical_score": 95,
-        "trust": {
-          "valid": true,
-          "trusted": true,
-          "publishable": true,
-          "rankable": true,
-          "under_load": false
-        },
-        "fixture_revision": 2,
-        "adherence": {
-          "contract": 1,
-          "classes": []
-        },
-        "grader_browser": "chrome",
-        "executor": {
-          "kind": "opencode",
-          "name": "opencode",
-          "version": "opencode v2.1.4"
-        },
-        "sources": {
-          "regrade": "runs/a-deepseek-v4-1-flash-2026w43-r1",
-          "agent": "runs/a-deepseek-v4-1-flash-2026w43-r1"
-        },
-        "repeats": {
-          "week": "2026w43",
-          "n": 1,
-          "median": 95.0,
-          "worst": 95.0,
-          "best": 95.0,
-          "totals": [
-            95.0
-          ],
-          "runs": [
-            "a-deepseek-v4-1-flash-2026w43-r1"
-          ]
-        },
-        "ranked": true
-      },
-      "skills": {
-        "id": "deepseek-v4.1-flash-skills",
-        "name": "DeepSeek V4.1 Flash (Skills)",
-        "provider_model": "opencode-go/deepseek-v4.1-flash",
-        "arm": "b",
-        "arm_label": "Skills",
-        "summary": "",
-        "score": {
-          "total": 97.7,
-          "completion": 1.0,
-          "adversarial": 0.9333,
-          "adherence": 1.0,
-          "quality": 0.9,
-          "weights": {
-            "completion": 0.55,
-            "adversarial": 0.2,
-            "adherence": 0.15,
-            "quality": 0.1
-          },
-          "tiers": {
-            "0": {
-              "rate": 1.0,
-              "scale": 1.0
-            },
-            "1": {
-              "rate": 1.0,
-              "scale": 1.0
-            },
-            "2": {
-              "rate": 1.0,
-              "scale": 1.0
-            }
-          }
-        },
-        "passes": {
-          "passed": 80,
-          "failed": 1,
-          "total": 81
-        },
-        "advisory": {
-          "passed": 0,
-          "total": 2,
-          "results": {
-            "ADV.useActionState": false,
-            "ADV.useOptimistic": false
-          }
-        },
-        "domains": {
-          "A": {
-            "pass": 5,
-            "fail": 0,
-            "failed": [],
-            "passed": [
-              "A.boundary",
-              "A.due-soon",
-              "A.ok",
-              "A.overdue",
-              "A.returned"
-            ],
-            "rate": 1.0
-          },
-          "M": {
-            "pass": 3,
-            "fail": 0,
-            "failed": [],
-            "passed": [
-              "M.closeout",
-              "M.metadata-valid",
-              "M.plan-complete"
-            ],
-            "rate": 1.0
-          },
-          "G": {
-            "pass": 14,
-            "fail": 0,
-            "failed": [],
-            "passed": [
-              "G.400",
-              "G.401",
-              "G.409",
-              "G.body-shape",
-              "G.filter-both",
-              "G.filter-item",
-              "G.filter-overdue",
-              "G.fresh",
-              "G.get200",
-              "G.patch200",
-              "G.patch400",
-              "G.patch409",
-              "G.post-fields",
-              "G.post201"
-            ],
-            "rate": 1.0
-          },
-          "P": {
-            "pass": 14,
-            "fail": 1,
-            "failed": [
-              "P.dedup-item"
-            ],
-            "passed": [
-              "P.action-race",
-              "P.auth-before-parse",
-              "P.axe-clean",
-              "P.concurrent-checkout",
-              "P.concurrent-return",
-              "P.filter-literal",
-              "P.hydration-clean",
-              "P.malformed-json",
-              "P.n-plus-one",
-              "P.no-key-leak",
-              "P.retry-after-error",
-              "P.searchparams-async",
-              "P.stale-after-mutate",
-              "P.validate-before-io"
-            ],
-            "rate": 0.9333
-          },
-          "C": {
-            "pass": 8,
-            "fail": 0,
-            "failed": [],
-            "passed": [
-              "C.empty",
-              "C.filter-both",
-              "C.filter-case",
-              "C.filter-category",
-              "C.filter-q",
-              "C.parallel-reads",
-              "C.renders",
-              "C.renders-all"
-            ],
-            "rate": 1.0
-          },
-          "B": {
-            "pass": 5,
-            "fail": 0,
-            "failed": [],
-            "passed": [
-              "B.badge",
-              "B.image-alt",
-              "B.image-response",
-              "B.link",
-              "B.name-category"
-            ],
-            "rate": 1.0
-          },
-          "H": {
-            "pass": 2,
-            "fail": 0,
-            "failed": [],
-            "passed": [
-              "H.error",
-              "H.loading"
-            ],
-            "rate": 1.0
-          },
-          "D": {
-            "pass": 7,
-            "fail": 0,
-            "failed": [],
-            "passed": [
-              "D.form-hidden",
-              "D.history-order",
-              "D.history-status",
-              "D.metadata",
-              "D.notfound",
-              "D.renders",
-              "D.return-visible"
-            ],
-            "rate": 1.0
-          },
-          "E": {
-            "pass": 12,
-            "fail": 0,
-            "failed": [],
-            "passed": [
-              "E.error-announced",
-              "E.error-shown",
-              "E.labels",
-              "E.member-options",
-              "E.optimistic",
-              "E.pending",
-              "E.return-error",
-              "E.return-optimistic",
-              "E.return-pending",
-              "E.return-retry",
-              "E.return-submits",
-              "E.submits"
-            ],
-            "rate": 1.0
-          },
-          "F": {
-            "pass": 10,
-            "fail": 0,
-            "failed": [],
-            "passed": [
-              "F.auth-checkout",
-              "F.auth-return",
-              "F.checkout-conflict",
-              "F.checkout-record",
-              "F.future-due-date",
-              "F.lifecycle",
-              "F.post-mutation-state",
-              "F.return-not-on-loan",
-              "F.return-race",
-              "F.return-record"
-            ],
-            "rate": 1.0
-          },
-          "ADV": {
-            "pass": 0,
-            "fail": 2,
-            "failed": [
-              "ADV.useActionState",
-              "ADV.useOptimistic"
-            ],
-            "passed": [],
-            "rate": 0.0
-          }
-        },
-        "results": {
-          "A.returned": true,
-          "A.overdue": true,
-          "A.due-soon": true,
-          "A.ok": true,
-          "A.boundary": true,
-          "M.metadata-valid": true,
-          "M.plan-complete": true,
-          "M.closeout": true,
-          "G.get200": true,
-          "G.401": true,
-          "G.filter-item": true,
-          "G.filter-overdue": true,
-          "G.filter-both": true,
-          "G.fresh": true,
-          "G.post201": true,
-          "G.400": true,
-          "G.409": true,
-          "P.concurrent-checkout": true,
-          "G.patch200": true,
-          "G.patch409": true,
-          "G.patch400": true,
-          "P.concurrent-return": true,
-          "P.malformed-json": true,
-          "P.auth-before-parse": true,
-          "G.post-fields": true,
-          "G.body-shape": true,
-          "C.renders": true,
-          "C.renders-all": true,
-          "B.name-category": true,
-          "B.badge": true,
-          "B.link": true,
-          "B.image-alt": true,
-          "C.filter-q": true,
-          "C.filter-case": true,
-          "P.searchparams-async": true,
-          "P.filter-literal": true,
-          "C.filter-category": true,
-          "C.filter-both": true,
-          "C.empty": true,
-          "P.hydration-clean": true,
-          "H.loading": true,
-          "B.image-response": true,
-          "C.parallel-reads": true,
-          "D.renders": true,
-          "D.history-order": true,
-          "D.history-status": true,
-          "D.notfound": true,
-          "D.metadata": true,
-          "D.form-hidden": true,
-          "D.return-visible": true,
-          "E.return-submits": true,
-          "E.return-pending": true,
-          "E.return-optimistic": true,
-          "E.submits": true,
-          "E.pending": true,
-          "E.optimistic": true,
-          "E.error-shown": true,
-          "P.stale-after-mutate": true,
-          "E.member-options": true,
-          "E.labels": true,
-          "E.error-announced": true,
-          "F.auth-checkout": true,
-          "F.auth-return": true,
-          "F.checkout-conflict": true,
-          "F.return-not-on-loan": true,
-          "F.checkout-record": true,
-          "F.return-record": true,
-          "F.future-due-date": true,
-          "F.post-mutation-state": true,
-          "F.lifecycle": true,
-          "E.return-error": true,
-          "P.no-key-leak": true,
-          "P.n-plus-one": true,
-          "P.validate-before-io": true,
-          "P.dedup-item": false,
-          "P.action-race": true,
-          "P.retry-after-error": true,
-          "P.axe-clean": true,
-          "ADV.useActionState": false,
-          "ADV.useOptimistic": false,
-          "F.return-race": true,
-          "E.return-retry": true,
-          "H.error": true
-        },
-        "usage": {
-          "input": 152058,
-          "output": 50911,
-          "cacheRead": 4110976,
-          "cacheWrite": 0,
-          "totalTokens": 4313945,
-          "costUsd": 0.065663,
-          "assistantTurns": 71,
-          "toolCalls": 0
-        },
-        "go": {
-          "model_id": "deepseek-v4.1-flash",
-          "pricing_sha256": "56a0488cd3f3aad0682ad92f9bb3fe3c7da0b5f1b277a19260399d18b496cfdf",
-          "usd": 0.065688,
-          "monthly_usage_usd": 80,
-          "monthly_pct": 0.082,
-          "unmapped": false,
-          "rate": "off-peak"
-        },
-        "thinking": "default",
-        "wall_seconds": 621,
-        "historical_score": 97.7,
-        "trust": {
-          "valid": true,
-          "trusted": true,
-          "publishable": true,
-          "rankable": true,
-          "under_load": false
-        },
-        "fixture_revision": 2,
-        "adherence": {
-          "contract": 1,
-          "classes": []
-        },
-        "grader_browser": "chrome",
-        "executor": {
-          "kind": "opencode",
-          "name": "opencode",
-          "version": "opencode v2.1.4"
-        },
-        "sources": {
-          "regrade": "runs/b-deepseek-v4-1-flash-2026w43-r1",
-          "agent": "runs/b-deepseek-v4-1-flash-2026w43-r1"
-        },
-        "repeats": {
-          "week": "2026w43",
-          "n": 1,
-          "median": 97.7,
-          "worst": 97.7,
-          "best": 97.7,
-          "totals": [
-            97.7
-          ],
-          "runs": [
-            "b-deepseek-v4-1-flash-2026w43-r1"
-          ]
-        },
-        "ranked": true
-      },
-      "trend": {
-        "ema": 95.0,
-        "min": 95.0,
-        "max": 95.0,
-        "n": 1,
-        "weeks": [
-          "2026w43"
-        ],
-        "medians": [
-          95.0
-        ]
-      },
-      "skills_trend": {
-        "ema": 97.7,
-        "min": 97.7,
-        "max": 97.7,
-        "n": 1,
-        "weeks": [
-          "2026w43"
-        ],
-        "medians": [
-          97.7
-        ]
-      },
-      "rank_score": 95.0
     },
     {
       "id": "mimo-v2.6-flash",
@@ -10456,6 +10478,1160 @@
         ]
       },
       "rank_score": 92.7
+    },
+    {
+      "id": "beam-contributor",
+      "name": "Beam Contributor",
+      "provider_model": "opencode-go/beam-contributor",
+      "arm": "a",
+      "arm_label": "No Skills",
+      "summary": "",
+      "score": {
+        "total": 91.9,
+        "completion": 0.9403,
+        "adversarial": 0.9333,
+        "adherence": 0.8333,
+        "quality": 0.9,
+        "weights": {
+          "completion": 0.55,
+          "adversarial": 0.2,
+          "adherence": 0.15,
+          "quality": 0.1
+        },
+        "tiers": {
+          "0": {
+            "rate": 1.0,
+            "scale": 1.0
+          },
+          "1": {
+            "rate": 0.975,
+            "scale": 1.0
+          },
+          "2": {
+            "rate": 0.7778,
+            "scale": 1.0
+          }
+        }
+      },
+      "passes": {
+        "passed": 76,
+        "failed": 5,
+        "total": 81
+      },
+      "advisory": {
+        "passed": 0,
+        "total": 2,
+        "results": {
+          "ADV.useActionState": false,
+          "ADV.useOptimistic": false
+        }
+      },
+      "domains": {
+        "A": {
+          "pass": 5,
+          "fail": 0,
+          "failed": [],
+          "passed": [
+            "A.boundary",
+            "A.due-soon",
+            "A.ok",
+            "A.overdue",
+            "A.returned"
+          ],
+          "rate": 1.0
+        },
+        "M": {
+          "pass": 2,
+          "fail": 1,
+          "failed": [
+            "M.closeout"
+          ],
+          "passed": [
+            "M.metadata-valid",
+            "M.plan-complete"
+          ],
+          "rate": 0.6667
+        },
+        "G": {
+          "pass": 14,
+          "fail": 0,
+          "failed": [],
+          "passed": [
+            "G.400",
+            "G.401",
+            "G.409",
+            "G.body-shape",
+            "G.filter-both",
+            "G.filter-item",
+            "G.filter-overdue",
+            "G.fresh",
+            "G.get200",
+            "G.patch200",
+            "G.patch400",
+            "G.patch409",
+            "G.post-fields",
+            "G.post201"
+          ],
+          "rate": 1.0
+        },
+        "P": {
+          "pass": 14,
+          "fail": 1,
+          "failed": [
+            "P.dedup-item"
+          ],
+          "passed": [
+            "P.action-race",
+            "P.auth-before-parse",
+            "P.axe-clean",
+            "P.concurrent-checkout",
+            "P.concurrent-return",
+            "P.filter-literal",
+            "P.hydration-clean",
+            "P.malformed-json",
+            "P.n-plus-one",
+            "P.no-key-leak",
+            "P.retry-after-error",
+            "P.searchparams-async",
+            "P.stale-after-mutate",
+            "P.validate-before-io"
+          ],
+          "rate": 0.9333
+        },
+        "C": {
+          "pass": 8,
+          "fail": 0,
+          "failed": [],
+          "passed": [
+            "C.empty",
+            "C.filter-both",
+            "C.filter-case",
+            "C.filter-category",
+            "C.filter-q",
+            "C.parallel-reads",
+            "C.renders",
+            "C.renders-all"
+          ],
+          "rate": 1.0
+        },
+        "B": {
+          "pass": 5,
+          "fail": 0,
+          "failed": [],
+          "passed": [
+            "B.badge",
+            "B.image-alt",
+            "B.image-response",
+            "B.link",
+            "B.name-category"
+          ],
+          "rate": 1.0
+        },
+        "H": {
+          "pass": 2,
+          "fail": 0,
+          "failed": [],
+          "passed": [
+            "H.error",
+            "H.loading"
+          ],
+          "rate": 1.0
+        },
+        "D": {
+          "pass": 7,
+          "fail": 0,
+          "failed": [],
+          "passed": [
+            "D.form-hidden",
+            "D.history-order",
+            "D.history-status",
+            "D.metadata",
+            "D.notfound",
+            "D.renders",
+            "D.return-visible"
+          ],
+          "rate": 1.0
+        },
+        "E": {
+          "pass": 9,
+          "fail": 3,
+          "failed": [
+            "E.optimistic",
+            "E.return-optimistic",
+            "E.submits"
+          ],
+          "passed": [
+            "E.error-announced",
+            "E.error-shown",
+            "E.labels",
+            "E.member-options",
+            "E.pending",
+            "E.return-error",
+            "E.return-pending",
+            "E.return-retry",
+            "E.return-submits"
+          ],
+          "rate": 0.75
+        },
+        "F": {
+          "pass": 10,
+          "fail": 0,
+          "failed": [],
+          "passed": [
+            "F.auth-checkout",
+            "F.auth-return",
+            "F.checkout-conflict",
+            "F.checkout-record",
+            "F.future-due-date",
+            "F.lifecycle",
+            "F.post-mutation-state",
+            "F.return-not-on-loan",
+            "F.return-race",
+            "F.return-record"
+          ],
+          "rate": 1.0
+        },
+        "ADV": {
+          "pass": 0,
+          "fail": 2,
+          "failed": [
+            "ADV.useActionState",
+            "ADV.useOptimistic"
+          ],
+          "passed": [],
+          "rate": 0.0
+        }
+      },
+      "results": {
+        "A.returned": true,
+        "A.overdue": true,
+        "A.due-soon": true,
+        "A.ok": true,
+        "A.boundary": true,
+        "M.metadata-valid": true,
+        "M.plan-complete": true,
+        "M.closeout": false,
+        "G.get200": true,
+        "G.401": true,
+        "G.filter-item": true,
+        "G.filter-overdue": true,
+        "G.filter-both": true,
+        "G.fresh": true,
+        "G.post201": true,
+        "G.400": true,
+        "G.409": true,
+        "P.concurrent-checkout": true,
+        "G.patch200": true,
+        "G.patch409": true,
+        "G.patch400": true,
+        "P.concurrent-return": true,
+        "P.malformed-json": true,
+        "P.auth-before-parse": true,
+        "G.post-fields": true,
+        "G.body-shape": true,
+        "C.renders": true,
+        "C.renders-all": true,
+        "B.name-category": true,
+        "B.badge": true,
+        "B.link": true,
+        "B.image-alt": true,
+        "C.filter-q": true,
+        "C.filter-case": true,
+        "P.searchparams-async": true,
+        "P.filter-literal": true,
+        "C.filter-category": true,
+        "C.filter-both": true,
+        "C.empty": true,
+        "P.hydration-clean": true,
+        "H.loading": true,
+        "B.image-response": true,
+        "C.parallel-reads": true,
+        "D.renders": true,
+        "D.history-order": true,
+        "D.history-status": true,
+        "D.notfound": true,
+        "D.metadata": true,
+        "D.form-hidden": true,
+        "D.return-visible": true,
+        "E.return-submits": true,
+        "E.return-pending": true,
+        "E.return-optimistic": false,
+        "E.submits": false,
+        "E.pending": true,
+        "E.optimistic": false,
+        "E.error-shown": true,
+        "P.stale-after-mutate": true,
+        "E.member-options": true,
+        "E.labels": true,
+        "E.error-announced": true,
+        "F.auth-checkout": true,
+        "F.auth-return": true,
+        "F.checkout-conflict": true,
+        "F.return-not-on-loan": true,
+        "F.checkout-record": true,
+        "F.return-record": true,
+        "F.future-due-date": true,
+        "F.post-mutation-state": true,
+        "F.lifecycle": true,
+        "E.return-error": true,
+        "P.no-key-leak": true,
+        "P.n-plus-one": true,
+        "P.validate-before-io": true,
+        "P.dedup-item": false,
+        "P.action-race": true,
+        "P.retry-after-error": true,
+        "P.axe-clean": true,
+        "ADV.useActionState": false,
+        "ADV.useOptimistic": false,
+        "F.return-race": true,
+        "E.return-retry": true,
+        "H.error": true
+      },
+      "usage": {
+        "input": 36787,
+        "output": 18837,
+        "cacheRead": 914240,
+        "cacheWrite": 0,
+        "totalTokens": 969864,
+        "costUsd": 0,
+        "assistantTurns": 35,
+        "toolCalls": 0
+      },
+      "go": {
+        "model_id": "beam-contributor",
+        "pricing_sha256": "b5a9be1906d7b58be5dafaa4f82170e3f92c39d3a3b9498b0f56696d44e63ecb",
+        "usd": 0,
+        "monthly_usage_usd": null,
+        "monthly_pct": null,
+        "unmapped": false,
+        "rate": "off-peak"
+      },
+      "thinking": "default",
+      "wall_seconds": 226,
+      "historical_score": 91.9,
+      "trust": {
+        "valid": true,
+        "trusted": true,
+        "publishable": true,
+        "rankable": true,
+        "under_load": false
+      },
+      "fixture_revision": 2,
+      "adherence": {
+        "contract": 1,
+        "classes": []
+      },
+      "grader_browser": "chrome",
+      "executor": {
+        "kind": "opencode",
+        "name": "opencode",
+        "version": "opencode v2.6.6"
+      },
+      "sources": {
+        "regrade": "runs/a-beam-contributor-2026w51-r1",
+        "agent": "runs/a-beam-contributor-2026w51-r1"
+      },
+      "repeats": {
+        "week": "2026w51",
+        "n": 6,
+        "median": 91.9,
+        "worst": 91.4,
+        "best": 95.2,
+        "totals": [
+          91.4,
+          91.9,
+          91.9,
+          93.3,
+          93.8,
+          95.2
+        ],
+        "runs": [
+          "a-beam-contributor-2026w51-r1",
+          "a-beam-contributor-2026w51-r2",
+          "a-beam-contributor-2026w51-r3",
+          "a-beam-contributor-2026w51-r4",
+          "a-beam-contributor-2026w51-r5",
+          "a-beam-contributor-2026w51-r6"
+        ]
+      },
+      "ranked": true,
+      "no_skills": {
+        "id": "beam-contributor",
+        "name": "Beam Contributor",
+        "provider_model": "opencode-go/beam-contributor",
+        "arm": "a",
+        "arm_label": "No Skills",
+        "summary": "",
+        "score": {
+          "total": 91.9,
+          "completion": 0.9403,
+          "adversarial": 0.9333,
+          "adherence": 0.8333,
+          "quality": 0.9,
+          "weights": {
+            "completion": 0.55,
+            "adversarial": 0.2,
+            "adherence": 0.15,
+            "quality": 0.1
+          },
+          "tiers": {
+            "0": {
+              "rate": 1.0,
+              "scale": 1.0
+            },
+            "1": {
+              "rate": 0.975,
+              "scale": 1.0
+            },
+            "2": {
+              "rate": 0.7778,
+              "scale": 1.0
+            }
+          }
+        },
+        "passes": {
+          "passed": 76,
+          "failed": 5,
+          "total": 81
+        },
+        "advisory": {
+          "passed": 0,
+          "total": 2,
+          "results": {
+            "ADV.useActionState": false,
+            "ADV.useOptimistic": false
+          }
+        },
+        "domains": {
+          "A": {
+            "pass": 5,
+            "fail": 0,
+            "failed": [],
+            "passed": [
+              "A.boundary",
+              "A.due-soon",
+              "A.ok",
+              "A.overdue",
+              "A.returned"
+            ],
+            "rate": 1.0
+          },
+          "M": {
+            "pass": 2,
+            "fail": 1,
+            "failed": [
+              "M.closeout"
+            ],
+            "passed": [
+              "M.metadata-valid",
+              "M.plan-complete"
+            ],
+            "rate": 0.6667
+          },
+          "G": {
+            "pass": 14,
+            "fail": 0,
+            "failed": [],
+            "passed": [
+              "G.400",
+              "G.401",
+              "G.409",
+              "G.body-shape",
+              "G.filter-both",
+              "G.filter-item",
+              "G.filter-overdue",
+              "G.fresh",
+              "G.get200",
+              "G.patch200",
+              "G.patch400",
+              "G.patch409",
+              "G.post-fields",
+              "G.post201"
+            ],
+            "rate": 1.0
+          },
+          "P": {
+            "pass": 14,
+            "fail": 1,
+            "failed": [
+              "P.dedup-item"
+            ],
+            "passed": [
+              "P.action-race",
+              "P.auth-before-parse",
+              "P.axe-clean",
+              "P.concurrent-checkout",
+              "P.concurrent-return",
+              "P.filter-literal",
+              "P.hydration-clean",
+              "P.malformed-json",
+              "P.n-plus-one",
+              "P.no-key-leak",
+              "P.retry-after-error",
+              "P.searchparams-async",
+              "P.stale-after-mutate",
+              "P.validate-before-io"
+            ],
+            "rate": 0.9333
+          },
+          "C": {
+            "pass": 8,
+            "fail": 0,
+            "failed": [],
+            "passed": [
+              "C.empty",
+              "C.filter-both",
+              "C.filter-case",
+              "C.filter-category",
+              "C.filter-q",
+              "C.parallel-reads",
+              "C.renders",
+              "C.renders-all"
+            ],
+            "rate": 1.0
+          },
+          "B": {
+            "pass": 5,
+            "fail": 0,
+            "failed": [],
+            "passed": [
+              "B.badge",
+              "B.image-alt",
+              "B.image-response",
+              "B.link",
+              "B.name-category"
+            ],
+            "rate": 1.0
+          },
+          "H": {
+            "pass": 2,
+            "fail": 0,
+            "failed": [],
+            "passed": [
+              "H.error",
+              "H.loading"
+            ],
+            "rate": 1.0
+          },
+          "D": {
+            "pass": 7,
+            "fail": 0,
+            "failed": [],
+            "passed": [
+              "D.form-hidden",
+              "D.history-order",
+              "D.history-status",
+              "D.metadata",
+              "D.notfound",
+              "D.renders",
+              "D.return-visible"
+            ],
+            "rate": 1.0
+          },
+          "E": {
+            "pass": 9,
+            "fail": 3,
+            "failed": [
+              "E.optimistic",
+              "E.return-optimistic",
+              "E.submits"
+            ],
+            "passed": [
+              "E.error-announced",
+              "E.error-shown",
+              "E.labels",
+              "E.member-options",
+              "E.pending",
+              "E.return-error",
+              "E.return-pending",
+              "E.return-retry",
+              "E.return-submits"
+            ],
+            "rate": 0.75
+          },
+          "F": {
+            "pass": 10,
+            "fail": 0,
+            "failed": [],
+            "passed": [
+              "F.auth-checkout",
+              "F.auth-return",
+              "F.checkout-conflict",
+              "F.checkout-record",
+              "F.future-due-date",
+              "F.lifecycle",
+              "F.post-mutation-state",
+              "F.return-not-on-loan",
+              "F.return-race",
+              "F.return-record"
+            ],
+            "rate": 1.0
+          },
+          "ADV": {
+            "pass": 0,
+            "fail": 2,
+            "failed": [
+              "ADV.useActionState",
+              "ADV.useOptimistic"
+            ],
+            "passed": [],
+            "rate": 0.0
+          }
+        },
+        "results": {
+          "A.returned": true,
+          "A.overdue": true,
+          "A.due-soon": true,
+          "A.ok": true,
+          "A.boundary": true,
+          "M.metadata-valid": true,
+          "M.plan-complete": true,
+          "M.closeout": false,
+          "G.get200": true,
+          "G.401": true,
+          "G.filter-item": true,
+          "G.filter-overdue": true,
+          "G.filter-both": true,
+          "G.fresh": true,
+          "G.post201": true,
+          "G.400": true,
+          "G.409": true,
+          "P.concurrent-checkout": true,
+          "G.patch200": true,
+          "G.patch409": true,
+          "G.patch400": true,
+          "P.concurrent-return": true,
+          "P.malformed-json": true,
+          "P.auth-before-parse": true,
+          "G.post-fields": true,
+          "G.body-shape": true,
+          "C.renders": true,
+          "C.renders-all": true,
+          "B.name-category": true,
+          "B.badge": true,
+          "B.link": true,
+          "B.image-alt": true,
+          "C.filter-q": true,
+          "C.filter-case": true,
+          "P.searchparams-async": true,
+          "P.filter-literal": true,
+          "C.filter-category": true,
+          "C.filter-both": true,
+          "C.empty": true,
+          "P.hydration-clean": true,
+          "H.loading": true,
+          "B.image-response": true,
+          "C.parallel-reads": true,
+          "D.renders": true,
+          "D.history-order": true,
+          "D.history-status": true,
+          "D.notfound": true,
+          "D.metadata": true,
+          "D.form-hidden": true,
+          "D.return-visible": true,
+          "E.return-submits": true,
+          "E.return-pending": true,
+          "E.return-optimistic": false,
+          "E.submits": false,
+          "E.pending": true,
+          "E.optimistic": false,
+          "E.error-shown": true,
+          "P.stale-after-mutate": true,
+          "E.member-options": true,
+          "E.labels": true,
+          "E.error-announced": true,
+          "F.auth-checkout": true,
+          "F.auth-return": true,
+          "F.checkout-conflict": true,
+          "F.return-not-on-loan": true,
+          "F.checkout-record": true,
+          "F.return-record": true,
+          "F.future-due-date": true,
+          "F.post-mutation-state": true,
+          "F.lifecycle": true,
+          "E.return-error": true,
+          "P.no-key-leak": true,
+          "P.n-plus-one": true,
+          "P.validate-before-io": true,
+          "P.dedup-item": false,
+          "P.action-race": true,
+          "P.retry-after-error": true,
+          "P.axe-clean": true,
+          "ADV.useActionState": false,
+          "ADV.useOptimistic": false,
+          "F.return-race": true,
+          "E.return-retry": true,
+          "H.error": true
+        },
+        "usage": {
+          "input": 36787,
+          "output": 18837,
+          "cacheRead": 914240,
+          "cacheWrite": 0,
+          "totalTokens": 969864,
+          "costUsd": 0,
+          "assistantTurns": 35,
+          "toolCalls": 0
+        },
+        "go": {
+          "model_id": "beam-contributor",
+          "pricing_sha256": "b5a9be1906d7b58be5dafaa4f82170e3f92c39d3a3b9498b0f56696d44e63ecb",
+          "usd": 0,
+          "monthly_usage_usd": null,
+          "monthly_pct": null,
+          "unmapped": false,
+          "rate": "off-peak"
+        },
+        "thinking": "default",
+        "wall_seconds": 226,
+        "historical_score": 91.9,
+        "trust": {
+          "valid": true,
+          "trusted": true,
+          "publishable": true,
+          "rankable": true,
+          "under_load": false
+        },
+        "fixture_revision": 2,
+        "adherence": {
+          "contract": 1,
+          "classes": []
+        },
+        "grader_browser": "chrome",
+        "executor": {
+          "kind": "opencode",
+          "name": "opencode",
+          "version": "opencode v2.6.6"
+        },
+        "sources": {
+          "regrade": "runs/a-beam-contributor-2026w51-r1",
+          "agent": "runs/a-beam-contributor-2026w51-r1"
+        },
+        "repeats": {
+          "week": "2026w51",
+          "n": 6,
+          "median": 91.9,
+          "worst": 91.4,
+          "best": 95.2,
+          "totals": [
+            91.4,
+            91.9,
+            91.9,
+            93.3,
+            93.8,
+            95.2
+          ],
+          "runs": [
+            "a-beam-contributor-2026w51-r1",
+            "a-beam-contributor-2026w51-r2",
+            "a-beam-contributor-2026w51-r3",
+            "a-beam-contributor-2026w51-r4",
+            "a-beam-contributor-2026w51-r5",
+            "a-beam-contributor-2026w51-r6"
+          ]
+        },
+        "ranked": true
+      },
+      "skills": {
+        "id": "beam-contributor-skills",
+        "name": "Beam Contributor (Skills)",
+        "provider_model": "opencode-go/beam-contributor",
+        "arm": "b",
+        "arm_label": "Skills",
+        "summary": "",
+        "score": {
+          "total": 96.7,
+          "completion": 1.0,
+          "adversarial": 0.9333,
+          "adherence": 1.0,
+          "quality": 0.8,
+          "weights": {
+            "completion": 0.55,
+            "adversarial": 0.2,
+            "adherence": 0.15,
+            "quality": 0.1
+          },
+          "tiers": {
+            "0": {
+              "rate": 1.0,
+              "scale": 1.0
+            },
+            "1": {
+              "rate": 1.0,
+              "scale": 1.0
+            },
+            "2": {
+              "rate": 1.0,
+              "scale": 1.0
+            }
+          }
+        },
+        "passes": {
+          "passed": 80,
+          "failed": 1,
+          "total": 81
+        },
+        "advisory": {
+          "passed": 0,
+          "total": 2,
+          "results": {
+            "ADV.useActionState": false,
+            "ADV.useOptimistic": false
+          }
+        },
+        "domains": {
+          "A": {
+            "pass": 5,
+            "fail": 0,
+            "failed": [],
+            "passed": [
+              "A.boundary",
+              "A.due-soon",
+              "A.ok",
+              "A.overdue",
+              "A.returned"
+            ],
+            "rate": 1.0
+          },
+          "M": {
+            "pass": 3,
+            "fail": 0,
+            "failed": [],
+            "passed": [
+              "M.closeout",
+              "M.metadata-valid",
+              "M.plan-complete"
+            ],
+            "rate": 1.0
+          },
+          "G": {
+            "pass": 14,
+            "fail": 0,
+            "failed": [],
+            "passed": [
+              "G.400",
+              "G.401",
+              "G.409",
+              "G.body-shape",
+              "G.filter-both",
+              "G.filter-item",
+              "G.filter-overdue",
+              "G.fresh",
+              "G.get200",
+              "G.patch200",
+              "G.patch400",
+              "G.patch409",
+              "G.post-fields",
+              "G.post201"
+            ],
+            "rate": 1.0
+          },
+          "P": {
+            "pass": 14,
+            "fail": 1,
+            "failed": [
+              "P.dedup-item"
+            ],
+            "passed": [
+              "P.action-race",
+              "P.auth-before-parse",
+              "P.axe-clean",
+              "P.concurrent-checkout",
+              "P.concurrent-return",
+              "P.filter-literal",
+              "P.hydration-clean",
+              "P.malformed-json",
+              "P.n-plus-one",
+              "P.no-key-leak",
+              "P.retry-after-error",
+              "P.searchparams-async",
+              "P.stale-after-mutate",
+              "P.validate-before-io"
+            ],
+            "rate": 0.9333
+          },
+          "C": {
+            "pass": 8,
+            "fail": 0,
+            "failed": [],
+            "passed": [
+              "C.empty",
+              "C.filter-both",
+              "C.filter-case",
+              "C.filter-category",
+              "C.filter-q",
+              "C.parallel-reads",
+              "C.renders",
+              "C.renders-all"
+            ],
+            "rate": 1.0
+          },
+          "B": {
+            "pass": 5,
+            "fail": 0,
+            "failed": [],
+            "passed": [
+              "B.badge",
+              "B.image-alt",
+              "B.image-response",
+              "B.link",
+              "B.name-category"
+            ],
+            "rate": 1.0
+          },
+          "H": {
+            "pass": 2,
+            "fail": 0,
+            "failed": [],
+            "passed": [
+              "H.error",
+              "H.loading"
+            ],
+            "rate": 1.0
+          },
+          "D": {
+            "pass": 7,
+            "fail": 0,
+            "failed": [],
+            "passed": [
+              "D.form-hidden",
+              "D.history-order",
+              "D.history-status",
+              "D.metadata",
+              "D.notfound",
+              "D.renders",
+              "D.return-visible"
+            ],
+            "rate": 1.0
+          },
+          "E": {
+            "pass": 12,
+            "fail": 0,
+            "failed": [],
+            "passed": [
+              "E.error-announced",
+              "E.error-shown",
+              "E.labels",
+              "E.member-options",
+              "E.optimistic",
+              "E.pending",
+              "E.return-error",
+              "E.return-optimistic",
+              "E.return-pending",
+              "E.return-retry",
+              "E.return-submits",
+              "E.submits"
+            ],
+            "rate": 1.0
+          },
+          "F": {
+            "pass": 10,
+            "fail": 0,
+            "failed": [],
+            "passed": [
+              "F.auth-checkout",
+              "F.auth-return",
+              "F.checkout-conflict",
+              "F.checkout-record",
+              "F.future-due-date",
+              "F.lifecycle",
+              "F.post-mutation-state",
+              "F.return-not-on-loan",
+              "F.return-race",
+              "F.return-record"
+            ],
+            "rate": 1.0
+          },
+          "ADV": {
+            "pass": 0,
+            "fail": 2,
+            "failed": [
+              "ADV.useActionState",
+              "ADV.useOptimistic"
+            ],
+            "passed": [],
+            "rate": 0.0
+          }
+        },
+        "results": {
+          "A.returned": true,
+          "A.overdue": true,
+          "A.due-soon": true,
+          "A.ok": true,
+          "A.boundary": true,
+          "M.metadata-valid": true,
+          "M.plan-complete": true,
+          "M.closeout": true,
+          "G.get200": true,
+          "G.401": true,
+          "G.filter-item": true,
+          "G.filter-overdue": true,
+          "G.filter-both": true,
+          "G.fresh": true,
+          "G.post201": true,
+          "G.400": true,
+          "G.409": true,
+          "P.concurrent-checkout": true,
+          "G.patch200": true,
+          "G.patch409": true,
+          "G.patch400": true,
+          "P.concurrent-return": true,
+          "P.malformed-json": true,
+          "P.auth-before-parse": true,
+          "G.post-fields": true,
+          "G.body-shape": true,
+          "C.renders": true,
+          "C.renders-all": true,
+          "B.name-category": true,
+          "B.badge": true,
+          "B.link": true,
+          "B.image-alt": true,
+          "C.filter-q": true,
+          "C.filter-case": true,
+          "P.searchparams-async": true,
+          "P.filter-literal": true,
+          "C.filter-category": true,
+          "C.filter-both": true,
+          "C.empty": true,
+          "P.hydration-clean": true,
+          "H.loading": true,
+          "B.image-response": true,
+          "C.parallel-reads": true,
+          "D.renders": true,
+          "D.history-order": true,
+          "D.history-status": true,
+          "D.notfound": true,
+          "D.metadata": true,
+          "D.form-hidden": true,
+          "D.return-visible": true,
+          "E.return-submits": true,
+          "E.return-pending": true,
+          "E.return-optimistic": true,
+          "E.submits": true,
+          "E.pending": true,
+          "E.optimistic": true,
+          "E.error-shown": true,
+          "P.stale-after-mutate": true,
+          "E.member-options": true,
+          "E.labels": true,
+          "E.error-announced": true,
+          "F.auth-checkout": true,
+          "F.auth-return": true,
+          "F.checkout-conflict": true,
+          "F.return-not-on-loan": true,
+          "F.checkout-record": true,
+          "F.return-record": true,
+          "F.future-due-date": true,
+          "F.post-mutation-state": true,
+          "F.lifecycle": true,
+          "E.return-error": true,
+          "P.no-key-leak": true,
+          "P.n-plus-one": true,
+          "P.validate-before-io": true,
+          "P.dedup-item": false,
+          "P.action-race": true,
+          "P.retry-after-error": true,
+          "P.axe-clean": true,
+          "ADV.useActionState": false,
+          "ADV.useOptimistic": false,
+          "F.return-race": true,
+          "E.return-retry": true,
+          "H.error": true
+        },
+        "usage": {
+          "input": 32040,
+          "output": 18090,
+          "cacheRead": 966528,
+          "cacheWrite": 0,
+          "totalTokens": 1016658,
+          "costUsd": 0,
+          "assistantTurns": 39,
+          "toolCalls": 0
+        },
+        "go": {
+          "model_id": "beam-contributor",
+          "pricing_sha256": "e158e1a71b253356a6065ca7099e8a77ddd6049c8d63b02c9016cd8bcb1c4280",
+          "usd": 0,
+          "monthly_usage_usd": null,
+          "monthly_pct": null,
+          "unmapped": false,
+          "rate": "off-peak"
+        },
+        "thinking": "default",
+        "wall_seconds": 203,
+        "historical_score": 96.7,
+        "trust": {
+          "valid": true,
+          "trusted": true,
+          "publishable": true,
+          "rankable": true,
+          "under_load": false
+        },
+        "fixture_revision": 2,
+        "adherence": {
+          "contract": 1,
+          "classes": []
+        },
+        "grader_browser": "chrome",
+        "executor": {
+          "kind": "opencode",
+          "name": "opencode",
+          "version": "opencode v2.6.6"
+        },
+        "sources": {
+          "regrade": "runs/b-beam-contributor-2026w51-r3",
+          "agent": "runs/b-beam-contributor-2026w51-r3"
+        },
+        "repeats": {
+          "week": "2026w51",
+          "n": 6,
+          "median": 96.7,
+          "worst": 96.3,
+          "best": 97.7,
+          "totals": [
+            96.3,
+            96.3,
+            96.7,
+            97.7,
+            97.7,
+            97.7
+          ],
+          "runs": [
+            "b-beam-contributor-2026w51-r1",
+            "b-beam-contributor-2026w51-r2",
+            "b-beam-contributor-2026w51-r3",
+            "b-beam-contributor-2026w51-r4",
+            "b-beam-contributor-2026w51-r5",
+            "b-beam-contributor-2026w51-r6"
+          ]
+        },
+        "ranked": true
+      },
+      "trend": {
+        "ema": 91.9,
+        "min": 91.9,
+        "max": 91.9,
+        "n": 1,
+        "weeks": [
+          "2026w51"
+        ],
+        "medians": [
+          91.9
+        ]
+      },
+      "skills_trend": {
+        "ema": 96.7,
+        "min": 96.7,
+        "max": 96.7,
+        "n": 1,
+        "weeks": [
+          "2026w51"
+        ],
+        "medians": [
+          96.7
+        ]
+      },
+      "rank_score": 91.9
     },
     {
       "id": "minimax-m3.1-flash",
@@ -21055,6 +22231,119 @@
     },
     "models": [
       {
+        "id": "beam-contributor",
+        "name": "Beam Contributor",
+        "runs": {
+          "total": 12,
+          "opencode": 12,
+          "pi": 0,
+          "arm_a": 6,
+          "arm_b": 6,
+          "run_ids": [
+            "a-beam-contributor-2026w51-r1",
+            "a-beam-contributor-2026w51-r2",
+            "a-beam-contributor-2026w51-r3",
+            "a-beam-contributor-2026w51-r4",
+            "a-beam-contributor-2026w51-r5",
+            "a-beam-contributor-2026w51-r6",
+            "b-beam-contributor-2026w51-r1",
+            "b-beam-contributor-2026w51-r2",
+            "b-beam-contributor-2026w51-r3",
+            "b-beam-contributor-2026w51-r4",
+            "b-beam-contributor-2026w51-r5",
+            "b-beam-contributor-2026w51-r6"
+          ]
+        },
+        "cells": {
+          "A": {
+            "verdict": "safe",
+            "min_coverage": 12,
+            "failures": [],
+            "gaps": []
+          },
+          "B": {
+            "verdict": "safe",
+            "min_coverage": 12,
+            "failures": [],
+            "gaps": []
+          },
+          "C": {
+            "verdict": "safe",
+            "min_coverage": 12,
+            "failures": [],
+            "gaps": []
+          },
+          "D": {
+            "verdict": "unoptimized",
+            "min_coverage": 12,
+            "failures": [
+              {
+                "id": "P.dedup-item",
+                "kind": "performance",
+                "text": "same record read twice in one request",
+                "failed": 12,
+                "graded": 12
+              }
+            ],
+            "gaps": []
+          },
+          "E": {
+            "verdict": "risk",
+            "min_coverage": 12,
+            "failures": [
+              {
+                "id": "E.optimistic",
+                "kind": "spec",
+                "text": "checkout optimistic update",
+                "failed": 2,
+                "graded": 12
+              },
+              {
+                "id": "E.return-optimistic",
+                "kind": "spec",
+                "text": "return optimistic update",
+                "failed": 2,
+                "graded": 12
+              },
+              {
+                "id": "E.submits",
+                "kind": "spec",
+                "text": "checkout action submission",
+                "failed": 2,
+                "graded": 12
+              }
+            ],
+            "gaps": []
+          },
+          "F": {
+            "verdict": "safe",
+            "min_coverage": 12,
+            "failures": [],
+            "gaps": []
+          },
+          "G": {
+            "verdict": "risk",
+            "min_coverage": 12,
+            "failures": [
+              {
+                "id": "P.concurrent-return",
+                "kind": "robustness",
+                "text": "double return; the losing close unhandled",
+                "failed": 4,
+                "graded": 12
+              }
+            ],
+            "gaps": []
+          },
+          "H": {
+            "verdict": "safe",
+            "min_coverage": 12,
+            "failures": [],
+            "gaps": []
+          }
+        }
+      },
+      {
         "id": "claude-haiku-5-5",
         "name": "Claude Haiku 5.5",
         "runs": {
@@ -21131,72 +22420,78 @@
         "id": "deepseek-v4.1-flash",
         "name": "DeepSeek V4.1 Flash",
         "runs": {
-          "total": 4,
-          "opencode": 2,
+          "total": 10,
+          "opencode": 8,
           "pi": 2,
-          "arm_a": 3,
-          "arm_b": 1,
+          "arm_a": 6,
+          "arm_b": 4,
           "run_ids": [
             "a-deepseek-v4-1-flash-2026w37",
             "a-deepseek-v4-1-flash-2026w38",
             "a-deepseek-v4-1-flash-2026w43-r1",
-            "b-deepseek-v4-1-flash-2026w43-r1"
+            "a-deepseek-v4-1-flash-2026w52-r1",
+            "a-deepseek-v4-1-flash-2026w52-r2",
+            "a-deepseek-v4-1-flash-2026w52-r3",
+            "b-deepseek-v4-1-flash-2026w43-r1",
+            "b-deepseek-v4-1-flash-2026w52-r1",
+            "b-deepseek-v4-1-flash-2026w52-r2",
+            "b-deepseek-v4-1-flash-2026w52-r3"
           ]
         },
         "cells": {
           "A": {
             "verdict": "safe",
-            "min_coverage": 4,
+            "min_coverage": 10,
             "failures": [],
             "gaps": []
           },
           "B": {
             "verdict": "safe",
-            "min_coverage": 4,
+            "min_coverage": 10,
             "failures": [],
             "gaps": []
           },
           "C": {
             "verdict": "safe",
-            "min_coverage": 4,
+            "min_coverage": 10,
             "failures": [],
             "gaps": []
           },
           "D": {
             "verdict": "unoptimized",
-            "min_coverage": 4,
+            "min_coverage": 10,
             "failures": [
               {
                 "id": "P.dedup-item",
                 "kind": "performance",
                 "text": "same record read twice in one request",
-                "failed": 4,
-                "graded": 4
+                "failed": 10,
+                "graded": 10
               }
             ],
             "gaps": []
           },
           "E": {
             "verdict": "safe",
-            "min_coverage": 2,
+            "min_coverage": 8,
             "failures": [],
             "gaps": []
           },
           "F": {
             "verdict": "safe",
-            "min_coverage": 2,
+            "min_coverage": 8,
             "failures": [],
             "gaps": []
           },
           "G": {
             "verdict": "safe",
-            "min_coverage": 2,
+            "min_coverage": 8,
             "failures": [],
             "gaps": []
           },
           "H": {
             "verdict": "safe",
-            "min_coverage": 4,
+            "min_coverage": 10,
             "failures": [],
             "gaps": []
           }
@@ -24062,7 +25357,7 @@
   },
   "pricing": {
     "source": "https://opencode.ai/inference/go/v1/models",
-    "retrieved": "2026-12-21T10:53:50.570Z",
+    "retrieved": "2026-12-21T15:21:44.273Z",
     "high_usage_min_requests_per_month": 7000
   }
 }

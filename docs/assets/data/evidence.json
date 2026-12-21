@@ -1,28 +1,28 @@
 {
   "schema": "bench-evidence/1",
-  "revision": 39,
-  "published_at": "2026-12-21T11:06:43Z",
-  "bench_commit": "2ede975b002390fc753830672238fdeb51c4ee93",
+  "revision": 45,
+  "published_at": "2026-12-21T15:34:48Z",
+  "bench_commit": "df8e8a98e97a1188574a5a32a7dee2ae9c015400",
   "suites": [
     {
       "id": "build",
       "revision": 2,
-      "hash": "1fe91e402d17817fea55d6fc61a275857f87907c35abbaf3b7c355114f030186"
+      "hash": "7c7f0a399d4b0c6f0a0d91175bc9317ed11ea873cca09d590d682413096d535b"
     },
     {
       "id": "bugfix",
       "revision": 2,
-      "hash": "54aab59b06615ccac3f7ad0c5f872007f6ea29dae703fd5f39efaf4828223e6a"
+      "hash": "5fb3dabaa8431d707747d4c86d9c5e3c5eb276f15045266affeffd953302752c"
     },
     {
       "id": "tests",
       "revision": 2,
-      "hash": "410446c17d6c79918b2eacd00b5f3b7fc3585a17ddabeb8c2a7c41b863920fd1"
+      "hash": "adcc572383a5bd1ed60272154e68feeec4aec4ec2dfe4f83aab4dd7ab5321830"
     },
     {
       "id": "change",
       "revision": 2,
-      "hash": "89da8f1bdad37db65ea7a38e805a2cd8709533d9b3085d2f4e70dbfbc8c65432"
+      "hash": "d5b922c8347beb4b666ad177619ba59e0aec3fbf157e561567d9c849ba3575bb"
     },
     {
       "id": "review",
@@ -36,6 +36,76 @@
     }
   ],
   "rows": [
+    {
+      "model": {
+        "key": "deepseek-v4.1-flash",
+        "canonical_id": null,
+        "family": "DeepSeek Flash"
+      },
+      "effort": "default",
+      "role_type": "build",
+      "area": "batch",
+      "suite": {
+        "id": "build",
+        "revision": 2
+      },
+      "evidence_date": "2026-12-21",
+      "routes": [
+        "opencode-go/deepseek-v4.1-flash"
+      ],
+      "counted": true,
+      "not_counted_reason": null,
+      "runs": [
+        {
+          "run_id": "a-deepseek-v4-1-flash-2026w52-r1",
+          "arm": "a",
+          "date": "2026-12-21",
+          "score": 95.2,
+          "state": "counted",
+          "tokens": {
+            "input": 25991,
+            "output": 21298,
+            "cache_read": 447488,
+            "cache_write": 0
+          }
+        },
+        {
+          "run_id": "a-deepseek-v4-1-flash-2026w52-r2",
+          "arm": "a",
+          "date": "2026-12-21",
+          "score": 95.2,
+          "state": "counted",
+          "tokens": {
+            "input": 25991,
+            "output": 21298,
+            "cache_read": 447488,
+            "cache_write": 0
+          }
+        },
+        {
+          "run_id": "a-deepseek-v4-1-flash-2026w52-r3",
+          "arm": "a",
+          "date": "2026-12-21",
+          "score": 95.7,
+          "state": "counted",
+          "tokens": {
+            "input": 25991,
+            "output": 21298,
+            "cache_read": 447488,
+            "cache_write": 0
+          }
+        }
+      ],
+      "n": 3,
+      "worst": 95.2,
+      "median": 95.2,
+      "tokens": {
+        "input": 25991,
+        "output": 21298,
+        "cache_read": 447488,
+        "cache_write": 0
+      }
+    },
     {
       "model": {
         "key": "longcat-2.5",
@@ -243,50 +313,6 @@
         "input": 135721,
         "output": 30432,
         "cache_read": 1542144,
-        "cache_write": 0
-      }
-    },
-    {
-      "model": {
-        "key": "deepseek-v4.1-flash",
-        "canonical_id": null,
-        "family": "DeepSeek Flash"
-      },
-      "effort": "default",
-      "role_type": "build",
-      "area": "batch",
-      "suite": {
-        "id": "build",
-        "revision": 2
-      },
-      "evidence_date": "2026-10-24",
-      "routes": [
-        "opencode-go/deepseek-v4.1-flash"
-      ],
-      "counted": true,
-      "not_counted_reason": null,
-      "runs": [
-        {
-          "run_id": "a-deepseek-v4-1-flash-2026w43-r1",
-          "arm": "a",
-          "date": "2026-10-24",
-          "score": 95.0,
-          "state": "counted",
-          "tokens": {
-            "input": 170562,
-            "output": 51684,
-            "cache_read": 2253952,
-            "cache_write": 0
-          }
-        }
-      ],
-      "n": 1,
-      "worst": 95.0,
-      "median": 95.0,
-      "tokens": {
-        "input": 170562,
-        "output": 51684,
-        "cache_read": 2253952,
         "cache_write": 0
       }
     },
@@ -616,6 +642,115 @@
     },
     {
       "model": {
+        "key": "beam-contributor",
+        "canonical_id": null,
+        "family": null
+      },
+      "effort": "default",
+      "role_type": "build",
+      "area": "batch",
+      "suite": {
+        "id": "build",
+        "revision": 2
+      },
+      "evidence_date": "2026-12-21",
+      "routes": [
+        "opencode-go/beam-contributor"
+      ],
+      "counted": true,
+      "not_counted_reason": null,
+      "runs": [
+        {
+          "run_id": "a-beam-contributor-2026w51-r1",
+          "arm": "a",
+          "date": "2026-12-21",
+          "score": 91.4,
+          "state": "counted",
+          "tokens": {
+            "input": 36787,
+            "output": 18837,
+            "cache_read": 914240,
+            "cache_write": 0
+          }
+        },
+        {
+          "run_id": "a-beam-contributor-2026w51-r2",
+          "arm": "a",
+          "date": "2026-12-21",
+          "score": 91.9,
+          "state": "counted",
+          "tokens": {
+            "input": 36787,
+            "output": 18837,
+            "cache_read": 914240,
+            "cache_write": 0
+          }
+        },
+        {
+          "run_id": "a-beam-contributor-2026w51-r3",
+          "arm": "a",
+          "date": "2026-12-21",
+          "score": 91.9,
+          "state": "counted",
+          "tokens": {
+            "input": 36787,
+            "output": 18837,
+            "cache_read": 914240,
+            "cache_write": 0
+          }
+        },
+        {
+          "run_id": "a-beam-contributor-2026w51-r4",
+          "arm": "a",
+          "date": "2026-12-21",
+          "score": 93.3,
+          "state": "counted",
+          "tokens": {
+            "input": 36787,
+            "output": 18837,
+            "cache_read": 914240,
+            "cache_write": 0
+          }
+        },
+        {
+          "run_id": "a-beam-contributor-2026w51-r5",
+          "arm": "a",
+          "date": "2026-12-21",
+          "score": 93.8,
+          "state": "counted",
+          "tokens": {
+            "input": 36787,
+            "output": 18837,
+            "cache_read": 914240,
+            "cache_write": 0
+          }
+        },
+        {
+          "run_id": "a-beam-contributor-2026w51-r6",
+          "arm": "a",
+          "date": "2026-12-21",
+          "score": 95.2,
+          "state": "counted",
+          "tokens": {
+            "input": 36787,
+            "output": 18837,
+            "cache_read": 914240,
+            "cache_write": 0
+          }
+        }
+      ],
+      "n": 6,
+      "worst": 91.4,
+      "median": 92.6,
+      "tokens": {
+        "input": 36787,
+        "output": 18837,
+        "cache_read": 914240,
+        "cache_write": 0
+      }
+    },
+    {
+      "model": {
         "key": "minimax-m3.1-flash",
         "canonical_id": null,
         "family": null
@@ -774,6 +909,48 @@
     },
     {
       "model": {
+        "key": "beam-contributor",
+        "canonical_id": null,
+        "family": null
+      },
+      "effort": "default",
+      "role_type": "build",
+      "area": "batch",
+      "suite": {
+        "id": "bugfix",
+        "revision": 2
+      },
+      "evidence_date": "2026-12-21",
+      "routes": [
+        "opencode-go/beam-contributor"
+      ],
+      "counted": true,
+      "not_counted_reason": null,
+      "runs": [
+        {
+          "run_id": "bf-a-beam-contributor-2026w51-r1",
+          "arm": "a",
+          "date": "2026-12-21",
+          "score": 100.0,
+          "state": "counted",
+          "tokens": null
+        },
+        {
+          "run_id": "bf-b-beam-contributor-2026w51-r1",
+          "arm": "b",
+          "date": "2026-12-21",
+          "score": 94.8,
+          "state": "counted",
+          "tokens": null
+        }
+      ],
+      "n": 2,
+      "worst": 94.8,
+      "median": 97.4,
+      "tokens": null
+    },
+    {
+      "model": {
         "key": "beam-free",
         "canonical_id": null,
         "family": null
@@ -810,6 +987,64 @@
         }
       ],
       "n": 2,
+      "worst": 100.0,
+      "median": 100.0,
+      "tokens": null
+    },
+    {
+      "model": {
+        "key": "deepseek-v4.1-flash",
+        "canonical_id": null,
+        "family": "DeepSeek Flash"
+      },
+      "effort": "default",
+      "role_type": "build",
+      "area": "batch",
+      "suite": {
+        "id": "bugfix",
+        "revision": 2
+      },
+      "evidence_date": "2026-12-21",
+      "routes": [
+        "opencode-go/deepseek-v4.1-flash"
+      ],
+      "counted": true,
+      "not_counted_reason": null,
+      "runs": [
+        {
+          "run_id": "bf-a-deepseek-v4-1-flash-2026w52-r1",
+          "arm": "a",
+          "date": "2026-12-21",
+          "score": 100.0,
+          "state": "counted",
+          "tokens": null
+        },
+        {
+          "run_id": "bf-a-deepseek-v4-1-flash-2026w52-r2",
+          "arm": "a",
+          "date": "2026-12-21",
+          "score": 100.0,
+          "state": "counted",
+          "tokens": null
+        },
+        {
+          "run_id": "bf-b-deepseek-v4-1-flash-2026w52-r1",
+          "arm": "b",
+          "date": "2026-12-21",
+          "score": 100.0,
+          "state": "counted",
+          "tokens": null
+        },
+        {
+          "run_id": "bf-b-deepseek-v4-1-flash-2026w52-r2",
+          "arm": "b",
+          "date": "2026-12-21",
+          "score": 100.0,
+          "state": "counted",
+          "tokens": null
+        }
+      ],
+      "n": 4,
       "worst": 100.0,
       "median": 100.0,
       "tokens": null
@@ -1152,6 +1387,48 @@
     },
     {
       "model": {
+        "key": "deepseek-v4.1-flash",
+        "canonical_id": null,
+        "family": "DeepSeek Flash"
+      },
+      "effort": "default",
+      "role_type": "tests",
+      "area": "batch",
+      "suite": {
+        "id": "tests",
+        "revision": 2
+      },
+      "evidence_date": "2026-12-21",
+      "routes": [
+        "opencode-go/deepseek-v4.1-flash"
+      ],
+      "counted": true,
+      "not_counted_reason": null,
+      "runs": [
+        {
+          "run_id": "tt-b-deepseek-v4-1-flash-2026w52-r1",
+          "arm": "b",
+          "date": "2026-12-21",
+          "score": 99.8,
+          "state": "counted",
+          "tokens": null
+        },
+        {
+          "run_id": "tt-a-deepseek-v4-1-flash-2026w52-r1",
+          "arm": "a",
+          "date": "2026-12-21",
+          "score": 99.2,
+          "state": "counted",
+          "tokens": null
+        }
+      ],
+      "n": 2,
+      "worst": 99.2,
+      "median": 99.5,
+      "tokens": null
+    },
+    {
+      "model": {
         "key": "claude-haiku-5-5",
         "canonical_id": null,
         "family": null
@@ -1266,40 +1543,6 @@
       "n": 2,
       "worst": 0.0,
       "median": 49.05,
-      "tokens": null
-    },
-    {
-      "model": {
-        "key": "deepseek-v4.1-flash",
-        "canonical_id": null,
-        "family": "DeepSeek Flash"
-      },
-      "effort": "default",
-      "role_type": "tests",
-      "area": "batch",
-      "suite": {
-        "id": "tests",
-        "revision": 2
-      },
-      "evidence_date": "2026-10-24",
-      "routes": [
-        "opencode-go/deepseek-v4.1-flash"
-      ],
-      "counted": true,
-      "not_counted_reason": null,
-      "runs": [
-        {
-          "run_id": "tt-b-deepseek-v4-1-flash-2026w43-r1",
-          "arm": "b",
-          "date": "2026-10-24",
-          "score": 98.0,
-          "state": "counted",
-          "tokens": null
-        }
-      ],
-      "n": 1,
-      "worst": 98.0,
-      "median": 98.0,
       "tokens": null
     },
     {
@@ -1502,6 +1745,40 @@
       "n": 2,
       "worst": 0.0,
       "median": 48.0,
+      "tokens": null
+    },
+    {
+      "model": {
+        "key": "beam-contributor",
+        "canonical_id": null,
+        "family": null
+      },
+      "effort": "default",
+      "role_type": "tests",
+      "area": "batch",
+      "suite": {
+        "id": "tests",
+        "revision": 2
+      },
+      "evidence_date": "2026-12-21",
+      "routes": [
+        "opencode-go/beam-contributor"
+      ],
+      "counted": true,
+      "not_counted_reason": null,
+      "runs": [
+        {
+          "run_id": "tt-a-beam-contributor-2026w51-r1",
+          "arm": "a",
+          "date": "2026-12-21",
+          "score": 94.9,
+          "state": "counted",
+          "tokens": null
+        }
+      ],
+      "n": 1,
+      "worst": 94.9,
+      "median": 94.9,
       "tokens": null
     },
     {
@@ -1760,6 +2037,48 @@
     },
     {
       "model": {
+        "key": "beam-contributor",
+        "canonical_id": null,
+        "family": null
+      },
+      "effort": "default",
+      "role_type": "build",
+      "area": "batch",
+      "suite": {
+        "id": "change",
+        "revision": 2
+      },
+      "evidence_date": "2026-12-21",
+      "routes": [
+        "opencode-go/beam-contributor"
+      ],
+      "counted": true,
+      "not_counted_reason": null,
+      "runs": [
+        {
+          "run_id": "ch-a-beam-contributor-2026w51-r1",
+          "arm": "a",
+          "date": "2026-12-21",
+          "score": 100.0,
+          "state": "counted",
+          "tokens": null
+        },
+        {
+          "run_id": "ch-b-beam-contributor-2026w51-r1",
+          "arm": "b",
+          "date": "2026-12-21",
+          "score": 100.0,
+          "state": "counted",
+          "tokens": null
+        }
+      ],
+      "n": 2,
+      "worst": 100.0,
+      "median": 100.0,
+      "tokens": null
+    },
+    {
+      "model": {
         "key": "beam-free",
         "canonical_id": null,
         "family": null
@@ -1790,6 +2109,48 @@
           "run_id": "ch-b-beam-free-2026w46-r1",
           "arm": "b",
           "date": "2026-11-15",
+          "score": 100.0,
+          "state": "counted",
+          "tokens": null
+        }
+      ],
+      "n": 2,
+      "worst": 100.0,
+      "median": 100.0,
+      "tokens": null
+    },
+    {
+      "model": {
+        "key": "deepseek-v4.1-flash",
+        "canonical_id": null,
+        "family": "DeepSeek Flash"
+      },
+      "effort": "default",
+      "role_type": "build",
+      "area": "batch",
+      "suite": {
+        "id": "change",
+        "revision": 2
+      },
+      "evidence_date": "2026-12-21",
+      "routes": [
+        "opencode-go/deepseek-v4.1-flash"
+      ],
+      "counted": true,
+      "not_counted_reason": null,
+      "runs": [
+        {
+          "run_id": "ch-a-deepseek-v4-1-flash-2026w52-r1",
+          "arm": "a",
+          "date": "2026-12-21",
+          "score": 100.0,
+          "state": "counted",
+          "tokens": null
+        },
+        {
+          "run_id": "ch-b-deepseek-v4-1-flash-2026w52-r1",
+          "arm": "b",
+          "date": "2026-12-21",
           "score": 100.0,
           "state": "counted",
           "tokens": null
@@ -2733,12 +3094,12 @@
         "from": "2026-12-21",
         "to": "2026-12-21"
       },
-      "tasks": 40,
-      "known": 37,
-      "accepted": 10,
+      "tasks": 43,
+      "known": 40,
+      "accepted": 11,
       "first_round_accepted": 6,
-      "rework_rounds": 13,
-      "gate_runs": 166,
+      "rework_rounds": 14,
+      "gate_runs": 177,
       "escapes": 0,
       "provider_errors": 29,
       "tokens": null,
@@ -2857,14 +3218,14 @@
         "from": "2026-12-21",
         "to": "2026-12-21"
       },
-      "tasks": 65,
-      "known": 64,
-      "accepted": 16,
-      "first_round_accepted": 13,
+      "tasks": 61,
+      "known": 61,
+      "accepted": 13,
+      "first_round_accepted": 10,
       "rework_rounds": 28,
-      "gate_runs": 339,
+      "gate_runs": 351,
       "escapes": 0,
-      "provider_errors": 40,
+      "provider_errors": 41,
       "tokens": null,
       "tokens_note": "real-work source has no four-class producer-round split"
     },
@@ -2893,7 +3254,7 @@
       "accepted": 0,
       "first_round_accepted": null,
       "rework_rounds": null,
-      "gate_runs": 131,
+      "gate_runs": 143,
       "escapes": 0,
       "provider_errors": 55,
       "tokens": null,
@@ -2919,12 +3280,12 @@
         "from": "2026-12-21",
         "to": "2026-12-21"
       },
-      "tasks": 52,
-      "known": 51,
-      "accepted": 40,
-      "first_round_accepted": 13,
-      "rework_rounds": 101,
-      "gate_runs": 115,
+      "tasks": 58,
+      "known": 56,
+      "accepted": 45,
+      "first_round_accepted": 15,
+      "rework_rounds": 107,
+      "gate_runs": 126,
       "escapes": 0,
       "provider_errors": 21,
       "tokens": null,
@@ -3074,12 +3435,12 @@
         "from": "2026-12-21",
         "to": "2026-12-21"
       },
-      "tasks": 31,
-      "known": 30,
+      "tasks": 30,
+      "known": 29,
       "accepted": 11,
       "first_round_accepted": 8,
-      "rework_rounds": 8,
-      "gate_runs": 212,
+      "rework_rounds": 9,
+      "gate_runs": 214,
       "escapes": 0,
       "provider_errors": 37,
       "tokens": null,
@@ -3138,7 +3499,7 @@
       },
       "tasks": 32,
       "known": 32,
-      "accepted": 23,
+      "accepted": 24,
       "first_round_accepted": 6,
       "rework_rounds": 30,
       "gate_runs": 94,
@@ -3193,17 +3554,17 @@
         "kimi-code-plan-cn/kimi-for-coding"
       ],
       "counted": false,
-      "not_counted_reason": "tasks 3 below MIN_COUNT 5",
+      "not_counted_reason": "tasks 4 below MIN_COUNT 5",
       "window": {
         "from": "2026-12-21",
         "to": "2026-12-21"
       },
-      "tasks": 3,
-      "known": null,
+      "tasks": 4,
+      "known": 4,
       "accepted": 1,
       "first_round_accepted": null,
       "rework_rounds": 0,
-      "gate_runs": 23,
+      "gate_runs": 24,
       "escapes": 0,
       "provider_errors": 2,
       "tokens": null,
@@ -3627,17 +3988,17 @@
         "openai/gpt-6-luna#high"
       ],
       "counted": false,
-      "not_counted_reason": "tasks 0 below MIN_COUNT 5",
+      "not_counted_reason": "tasks 1 below MIN_COUNT 5",
       "window": {
         "from": "2026-12-21",
         "to": "2026-12-21"
       },
-      "tasks": 0,
+      "tasks": 1,
       "known": null,
       "accepted": 0,
       "first_round_accepted": null,
-      "rework_rounds": null,
-      "gate_runs": 90,
+      "rework_rounds": 0,
+      "gate_runs": 91,
       "escapes": 0,
       "provider_errors": 15,
       "tokens": null,
@@ -3694,10 +4055,10 @@
         "from": "2026-12-21",
         "to": "2026-12-21"
       },
-      "tasks": 9,
-      "known": 9,
-      "accepted": 8,
-      "first_round_accepted": 4,
+      "tasks": 7,
+      "known": 7,
+      "accepted": 6,
+      "first_round_accepted": 2,
       "rework_rounds": 10,
       "gate_runs": 36,
       "escapes": 0,
@@ -3820,7 +4181,7 @@
       },
       "tasks": 5,
       "known": 4,
-      "accepted": 1,
+      "accepted": 3,
       "first_round_accepted": null,
       "rework_rounds": 1,
       "gate_runs": 7,
@@ -4290,7 +4651,7 @@
       "rework_rounds": 9,
       "gate_runs": 56,
       "escapes": 0,
-      "provider_errors": 2,
+      "provider_errors": 3,
       "tokens": null,
       "tokens_note": "real-work source has no four-class producer-round split"
     },
@@ -4371,19 +4732,19 @@
         "opencode-go/muse-ember-1.1#high"
       ],
       "counted": false,
-      "not_counted_reason": "tasks 1 below MIN_COUNT 5",
+      "not_counted_reason": "tasks 3 below MIN_COUNT 5",
       "window": {
         "from": "2026-12-21",
         "to": "2026-12-21"
       },
-      "tasks": 1,
+      "tasks": 3,
       "known": null,
       "accepted": 0,
       "first_round_accepted": null,
       "rework_rounds": 0,
-      "gate_runs": 4,
+      "gate_runs": 7,
       "escapes": 0,
-      "provider_errors": 0,
+      "provider_errors": 1,
       "tokens": null,
       "tokens_note": "real-work source has no four-class producer-round split"
     },
@@ -4535,10 +4896,41 @@
       "known": null,
       "accepted": 1,
       "first_round_accepted": null,
-      "rework_rounds": 14,
-      "gate_runs": 14,
+      "rework_rounds": 19,
+      "gate_runs": 17,
       "escapes": 0,
-      "provider_errors": 5,
+      "provider_errors": 6,
+      "tokens": null,
+      "tokens_note": "real-work source has no four-class producer-round split"
+    },
+    {
+      "model": {
+        "key": "subq-savant-1.4-free",
+        "canonical_id": null,
+        "family": null
+      },
+      "effort": "default",
+      "role_type": "tests",
+      "area": "real_work",
+      "suite": null,
+      "evidence_date": "2026-12-21",
+      "routes": [
+        "opencode-go/subq-savant-1.4-free"
+      ],
+      "counted": false,
+      "not_counted_reason": "tasks 0 below MIN_COUNT 5",
+      "window": {
+        "from": "2026-12-21",
+        "to": "2026-12-21"
+      },
+      "tasks": 0,
+      "known": null,
+      "accepted": 0,
+      "first_round_accepted": null,
+      "rework_rounds": null,
+      "gate_runs": 1,
+      "escapes": 0,
+      "provider_errors": 0,
       "tokens": null,
       "tokens_note": "real-work source has no four-class producer-round split"
     },
@@ -5058,12 +5450,12 @@
         "from": "2026-12-21",
         "to": "2026-12-21"
       },
-      "tasks": 10,
-      "known": 10,
-      "accepted": 1,
+      "tasks": 16,
+      "known": 15,
+      "accepted": 2,
       "first_round_accepted": null,
-      "rework_rounds": 3,
-      "gate_runs": 62,
+      "rework_rounds": 4,
+      "gate_runs": 70,
       "escapes": 0,
       "provider_errors": 25,
       "tokens": null,
@@ -5094,7 +5486,7 @@
       "accepted": 0,
       "first_round_accepted": null,
       "rework_rounds": null,
-      "gate_runs": 20,
+      "gate_runs": 24,
       "escapes": 0,
       "provider_errors": 2,
       "tokens": null,
@@ -5120,14 +5512,14 @@
         "from": "2026-12-21",
         "to": "2026-12-21"
       },
-      "tasks": 3,
-      "known": 3,
-      "accepted": 3,
+      "tasks": 5,
+      "known": 5,
+      "accepted": 4,
       "first_round_accepted": null,
-      "rework_rounds": 17,
-      "gate_runs": 25,
+      "rework_rounds": 22,
+      "gate_runs": 29,
       "escapes": 0,
-      "provider_errors": 6,
+      "provider_errors": 8,
       "tokens": null,
       "tokens_note": "real-work source has no four-class producer-round split"
     },
@@ -5156,9 +5548,9 @@
       "accepted": 1,
       "first_round_accepted": null,
       "rework_rounds": 10,
-      "gate_runs": 25,
+      "gate_runs": 26,
       "escapes": 0,
-      "provider_errors": 20,
+      "provider_errors": 21,
       "tokens": null,
       "tokens_note": "real-work source has no four-class producer-round split"
     },
@@ -5373,9 +5765,9 @@
       "accepted": 0,
       "first_round_accepted": null,
       "rework_rounds": 0,
-      "gate_runs": 13,
+      "gate_runs": 14,
       "escapes": 0,
-      "provider_errors": 5,
+      "provider_errors": 8,
       "tokens": null,
       "tokens_note": "real-work source has no four-class producer-round split"
     },
@@ -5424,18 +5816,18 @@
       "routes": [
         "opencode/subq-savant-1.4-free"
       ],
-      "counted": false,
-      "not_counted_reason": "tasks 2 below MIN_COUNT 5",
+      "counted": true,
+      "not_counted_reason": null,
       "window": {
         "from": "2026-12-21",
         "to": "2026-12-21"
       },
-      "tasks": 2,
-      "known": null,
-      "accepted": 0,
+      "tasks": 9,
+      "known": 6,
+      "accepted": 3,
       "first_round_accepted": null,
-      "rework_rounds": 4,
-      "gate_runs": 26,
+      "rework_rounds": 7,
+      "gate_runs": 36,
       "escapes": 0,
       "provider_errors": 10,
       "tokens": null,
@@ -5747,7 +6139,7 @@
       "rework_rounds": null,
       "gate_runs": 3,
       "escapes": 0,
-      "provider_errors": 1,
+      "provider_errors": 2,
       "tokens": null,
       "tokens_note": "real-work source has no four-class producer-round split"
     },
@@ -5766,17 +6158,17 @@
         "openkodo/deepseek-v4.1-flash-1214#high"
       ],
       "counted": false,
-      "not_counted_reason": "tasks 0 below MIN_COUNT 5",
+      "not_counted_reason": "tasks 1 below MIN_COUNT 5",
       "window": {
         "from": "2026-12-21",
         "to": "2026-12-21"
       },
-      "tasks": 0,
+      "tasks": 1,
       "known": null,
       "accepted": 0,
       "first_round_accepted": null,
-      "rework_rounds": null,
-      "gate_runs": 12,
+      "rework_rounds": 0,
+      "gate_runs": 13,
       "escapes": 0,
       "provider_errors": 5,
       "tokens": null,
@@ -5871,7 +6263,7 @@
       "rework_rounds": 0,
       "gate_runs": 8,
       "escapes": 0,
-      "provider_errors": 2,
+      "provider_errors": 3,
       "tokens": null,
       "tokens_note": "real-work source has no four-class producer-round split"
     },
@@ -5902,7 +6294,7 @@
       "rework_rounds": null,
       "gate_runs": 15,
       "escapes": 0,
-      "provider_errors": 11,
+      "provider_errors": 12,
       "tokens": null,
       "tokens_note": "real-work source has no four-class producer-round split"
     },
@@ -5989,13 +6381,13 @@
         "to": "2026-12-21"
       },
       "tasks": 2,
-      "known": 2,
+      "known": null,
       "accepted": 1,
       "first_round_accepted": null,
       "rework_rounds": 7,
-      "gate_runs": 9,
+      "gate_runs": 11,
       "escapes": 0,
-      "provider_errors": 7,
+      "provider_errors": 9,
       "tokens": null,
       "tokens_note": "real-work source has no four-class producer-round split"
     },
@@ -6117,9 +6509,9 @@
       "accepted": 0,
       "first_round_accepted": null,
       "rework_rounds": 0,
-      "gate_runs": 30,
+      "gate_runs": 31,
       "escapes": 0,
-      "provider_errors": 11,
+      "provider_errors": 12,
       "tokens": null,
       "tokens_note": "real-work source has no four-class producer-round split"
     },
@@ -6179,9 +6571,9 @@
       "accepted": 1,
       "first_round_accepted": null,
       "rework_rounds": 2,
-      "gate_runs": 3,
+      "gate_runs": 4,
       "escapes": 0,
-      "provider_errors": 2,
+      "provider_errors": 3,
       "tokens": null,
       "tokens_note": "real-work source has no four-class producer-round split"
     },
@@ -6210,9 +6602,9 @@
       "accepted": 0,
       "first_round_accepted": null,
       "rework_rounds": 0,
-      "gate_runs": 9,
+      "gate_runs": 10,
       "escapes": 0,
-      "provider_errors": 4,
+      "provider_errors": 5,
       "tokens": null,
       "tokens_note": "real-work source has no four-class producer-round split"
     },
@@ -6262,17 +6654,17 @@
         "openrouter/recursive/flint-v1.1:free"
       ],
       "counted": false,
-      "not_counted_reason": "tasks 0 below MIN_COUNT 5",
+      "not_counted_reason": "tasks 1 below MIN_COUNT 5",
       "window": {
         "from": "2026-12-21",
         "to": "2026-12-21"
       },
-      "tasks": 0,
-      "known": null,
+      "tasks": 1,
+      "known": 1,
       "accepted": 0,
       "first_round_accepted": null,
-      "rework_rounds": null,
-      "gate_runs": 3,
+      "rework_rounds": 2,
+      "gate_runs": 4,
       "escapes": 0,
       "provider_errors": 3,
       "tokens": null,
@@ -6396,9 +6788,9 @@
       "accepted": 1,
       "first_round_accepted": null,
       "rework_rounds": 2,
-      "gate_runs": 22,
+      "gate_runs": 24,
       "escapes": 0,
-      "provider_errors": 20,
+      "provider_errors": 21,
       "tokens": null,
       "tokens_note": "real-work source has no four-class producer-round split"
     },
@@ -6510,17 +6902,17 @@
         "volcengine-agent-plan/glm-5.3-flash#high"
       ],
       "counted": false,
-      "not_counted_reason": "tasks 1 below MIN_COUNT 5",
+      "not_counted_reason": "tasks 3 below MIN_COUNT 5",
       "window": {
         "from": "2026-12-21",
         "to": "2026-12-21"
       },
-      "tasks": 1,
+      "tasks": 3,
       "known": null,
       "accepted": 0,
       "first_round_accepted": null,
       "rework_rounds": 0,
-      "gate_runs": 11,
+      "gate_runs": 14,
       "escapes": 0,
       "provider_errors": 4,
       "tokens": null,
@@ -6683,6 +7075,37 @@
     },
     {
       "model": {
+        "key": "claude-fable-5-2",
+        "canonical_id": null,
+        "family": null
+      },
+      "effort": "high",
+      "role_type": "acceptance",
+      "area": "real_work",
+      "suite": null,
+      "evidence_date": "2026-12-21",
+      "routes": [
+        "claude-agent/claude-fable-5-2#high"
+      ],
+      "counted": false,
+      "not_counted_reason": "runs 0 below MIN_COUNT 5",
+      "window": {
+        "from": "2026-12-21",
+        "to": "2026-12-21"
+      },
+      "tasks": null,
+      "known": null,
+      "accepted": null,
+      "first_round_accepted": null,
+      "rework_rounds": null,
+      "gate_runs": 0,
+      "escapes": 0,
+      "provider_errors": 0,
+      "tokens": null,
+      "tokens_note": "real-work source has no four-class producer-round split"
+    },
+    {
+      "model": {
         "key": "opus",
         "canonical_id": null,
         "family": null
@@ -6768,9 +7191,9 @@
       "accepted": null,
       "first_round_accepted": null,
       "rework_rounds": null,
-      "gate_runs": 197,
+      "gate_runs": 206,
       "escapes": 0,
-      "provider_errors": 37,
+      "provider_errors": 38,
       "tokens": null,
       "tokens_note": "real-work source has no four-class producer-round split"
     },
@@ -7326,7 +7749,7 @@
       "accepted": null,
       "first_round_accepted": null,
       "rework_rounds": null,
-      "gate_runs": 254,
+      "gate_runs": 258,
       "escapes": 0,
       "provider_errors": 22,
       "tokens": null,
@@ -7727,12 +8150,12 @@
         "from": "2026-10-28",
         "to": "2026-12-21"
       },
-      "decided": 220,
+      "decided": 222,
       "runs_checked": 36,
-      "runs_unchecked": 184,
-      "pass": 156,
+      "runs_unchecked": 186,
+      "pass": 158,
       "fail": 64,
-      "pass_rate": 0.7091,
+      "pass_rate": 0.7117,
       "roles": [
         "adversarial",
         "review-a",
@@ -7881,12 +8304,12 @@
         "from": "2026-10-26",
         "to": "2026-12-20"
       },
-      "decided": 55,
+      "decided": 58,
       "runs_checked": 13,
-      "runs_unchecked": 42,
-      "pass": 37,
+      "runs_unchecked": 45,
+      "pass": 40,
       "fail": 18,
-      "pass_rate": 0.6727,
+      "pass_rate": 0.6897,
       "roles": [
         "adversarial",
         "review-a",
@@ -7919,12 +8342,12 @@
         "from": "2026-11-01",
         "to": "2026-12-21"
       },
-      "decided": 147,
+      "decided": 148,
       "runs_checked": 17,
-      "runs_unchecked": 130,
-      "pass": 115,
+      "runs_unchecked": 131,
+      "pass": 116,
       "fail": 32,
-      "pass_rate": 0.7823,
+      "pass_rate": 0.7838,
       "roles": [
         "adversarial",
         "review-a",
@@ -8038,12 +8461,12 @@
         "from": "2026-10-29",
         "to": "2026-12-21"
       },
-      "decided": 170,
-      "runs_checked": 54,
-      "runs_unchecked": 116,
-      "pass": 123,
-      "fail": 47,
-      "pass_rate": 0.7235,
+      "decided": 183,
+      "runs_checked": 62,
+      "runs_unchecked": 121,
+      "pass": 135,
+      "fail": 48,
+      "pass_rate": 0.7377,
       "roles": [
         "adversarial",
         "review-a",
@@ -9109,12 +9532,12 @@
         "from": "2026-11-24",
         "to": "2026-12-21"
       },
-      "decided": 193,
-      "runs_checked": 72,
-      "runs_unchecked": 121,
-      "pass": 132,
-      "fail": 61,
-      "pass_rate": 0.6839,
+      "decided": 231,
+      "runs_checked": 82,
+      "runs_unchecked": 149,
+      "pass": 157,
+      "fail": 74,
+      "pass_rate": 0.6797,
       "roles": [
         "adversarial",
         "review-a",
@@ -9183,12 +9606,12 @@
         "from": "2026-11-24",
         "to": "2026-12-21"
       },
-      "decided": 271,
-      "runs_checked": 88,
-      "runs_unchecked": 183,
-      "pass": 202,
-      "fail": 69,
-      "pass_rate": 0.7454,
+      "decided": 282,
+      "runs_checked": 91,
+      "runs_unchecked": 191,
+      "pass": 210,
+      "fail": 72,
+      "pass_rate": 0.7447,
       "roles": [
         "adversarial",
         "review-a",
@@ -9257,12 +9680,12 @@
         "from": "2026-11-28",
         "to": "2026-12-21"
       },
-      "decided": 42,
+      "decided": 43,
       "runs_checked": 9,
-      "runs_unchecked": 33,
-      "pass": 37,
+      "runs_unchecked": 34,
+      "pass": 38,
       "fail": 5,
-      "pass_rate": 0.881,
+      "pass_rate": 0.8837,
       "roles": [
         "adversarial",
         "review-a",
@@ -9294,10 +9717,10 @@
         "from": "2026-12-02",
         "to": "2026-12-21"
       },
-      "decided": 87,
-      "runs_checked": 57,
+      "decided": 94,
+      "runs_checked": 64,
       "runs_unchecked": 30,
-      "pass": 87,
+      "pass": 94,
       "fail": 0,
       "pass_rate": 1.0,
       "roles": [
@@ -9329,10 +9752,10 @@
         "from": "2026-12-02",
         "to": "2026-12-21"
       },
-      "decided": 32,
-      "runs_checked": 9,
-      "runs_unchecked": 23,
-      "pass": 32,
+      "decided": 36,
+      "runs_checked": 11,
+      "runs_unchecked": 25,
+      "pass": 36,
       "fail": 0,
       "pass_rate": 1.0,
       "roles": [
@@ -9546,12 +9969,12 @@
         "from": "2026-12-07",
         "to": "2026-12-21"
       },
-      "decided": 31,
-      "runs_checked": 18,
-      "runs_unchecked": 13,
-      "pass": 28,
-      "fail": 3,
-      "pass_rate": 0.9032,
+      "decided": 55,
+      "runs_checked": 25,
+      "runs_unchecked": 30,
+      "pass": 48,
+      "fail": 7,
+      "pass_rate": 0.8727,
       "roles": [
         "review-a",
         "review-c"
@@ -9655,12 +10078,12 @@
         "from": "2026-12-12",
         "to": "2026-12-21"
       },
-      "decided": 167,
+      "decided": 168,
       "runs_checked": 72,
-      "runs_unchecked": 95,
+      "runs_unchecked": 96,
       "pass": 61,
-      "fail": 106,
-      "pass_rate": 0.3653,
+      "fail": 107,
+      "pass_rate": 0.3631,
       "roles": [
         "adversarial",
         "review-a",
@@ -9783,6 +10206,42 @@
     },
     {
       "model": {
+        "key": "recursive/flint-v1.1:free",
+        "canonical_id": null,
+        "family": null
+      },
+      "effort": "default",
+      "role_type": "review",
+      "area": "real_work",
+      "suite": null,
+      "evidence_date": "2026-12-21",
+      "routes": [
+        "openrouter/recursive/flint-v1.1:free"
+      ],
+      "providers": [
+        "openrouter"
+      ],
+      "counted": true,
+      "not_counted_reason": null,
+      "window": {
+        "from": "2026-12-18",
+        "to": "2026-12-21"
+      },
+      "decided": 11,
+      "runs_checked": 2,
+      "runs_unchecked": 9,
+      "pass": 9,
+      "fail": 2,
+      "pass_rate": 0.8182,
+      "roles": [
+        "review-a",
+        "review-c"
+      ],
+      "tokens": null,
+      "tokens_note": "outcome database holds no token counts"
+    },
+    {
+      "model": {
         "key": "iceman-free",
         "canonical_id": null,
         "family": null
@@ -9804,12 +10263,12 @@
         "from": "2026-12-18",
         "to": "2026-12-21"
       },
-      "decided": 17,
-      "runs_checked": 16,
+      "decided": 19,
+      "runs_checked": 18,
       "runs_unchecked": 1,
-      "pass": 13,
+      "pass": 15,
       "fail": 4,
-      "pass_rate": 0.7647,
+      "pass_rate": 0.7895,
       "roles": [
         "red"
       ],
@@ -9839,12 +10298,12 @@
         "from": "2026-12-18",
         "to": "2026-12-21"
       },
-      "decided": 33,
-      "runs_checked": 13,
-      "runs_unchecked": 20,
-      "pass": 26,
+      "decided": 36,
+      "runs_checked": 15,
+      "runs_unchecked": 21,
+      "pass": 29,
       "fail": 7,
-      "pass_rate": 0.7879,
+      "pass_rate": 0.8056,
       "roles": [
         "review-a",
         "review-c"
@@ -9875,10 +10334,10 @@
         "from": "2026-12-18",
         "to": "2026-12-21"
       },
-      "decided": 15,
-      "runs_checked": 3,
-      "runs_unchecked": 12,
-      "pass": 15,
+      "decided": 19,
+      "runs_checked": 5,
+      "runs_unchecked": 14,
+      "pass": 19,
       "fail": 0,
       "pass_rate": 1.0,
       "roles": [
@@ -11575,26 +12034,6 @@
         "family": null
       },
       "effort": "unrecorded",
-      "role_type": "review",
-      "area": "batch",
-      "suite": null,
-      "evidence_date": null,
-      "routes": [],
-      "counted": false,
-      "not_counted_reason": "no evidence",
-      "runs": [],
-      "n": 0,
-      "worst": null,
-      "median": null,
-      "tokens": null
-    },
-    {
-      "model": {
-        "key": "recursive/flint-v1.1:free",
-        "canonical_id": null,
-        "family": null
-      },
-      "effort": "unrecorded",
       "role_type": "acceptance",
       "area": "batch",
       "suite": null,
@@ -12636,46 +13075,6 @@
       },
       "effort": "unrecorded",
       "role_type": "strategy",
-      "area": "batch",
-      "suite": null,
-      "evidence_date": null,
-      "routes": [],
-      "counted": false,
-      "not_counted_reason": "no evidence",
-      "runs": [],
-      "n": 0,
-      "worst": null,
-      "median": null,
-      "tokens": null
-    },
-    {
-      "model": {
-        "key": "beam-contributor",
-        "canonical_id": null,
-        "family": null
-      },
-      "effort": "unrecorded",
-      "role_type": "build",
-      "area": "batch",
-      "suite": null,
-      "evidence_date": null,
-      "routes": [],
-      "counted": false,
-      "not_counted_reason": "no evidence",
-      "runs": [],
-      "n": 0,
-      "worst": null,
-      "median": null,
-      "tokens": null
-    },
-    {
-      "model": {
-        "key": "beam-contributor",
-        "canonical_id": null,
-        "family": null
-      },
-      "effort": "unrecorded",
-      "role_type": "tests",
       "area": "batch",
       "suite": null,
       "evidence_date": null,
@@ -13995,6 +14394,12 @@
       "reason": "next routine run"
     },
     {
+      "id": "deepseek-v4.1-flash|high|tests",
+      "state": "scheduled",
+      "date": "2026-12-22",
+      "reason": "next routine run"
+    },
+    {
       "id": "flint-v1.1-free|unrecorded|build",
       "state": "skipped",
       "date": null,
@@ -14139,12 +14544,6 @@
       "reason": "counted row with newer evidence_date"
     },
     {
-      "id": "gpt-6.3-astra|low|build",
-      "state": "scored",
-      "date": "2026-12-21",
-      "reason": "counted row with newer evidence_date"
-    },
-    {
       "id": "gpt-6.3-astra|low|record",
       "state": "skipped",
       "date": null,
@@ -14161,12 +14560,6 @@
       "state": "skipped",
       "date": null,
       "reason": "no batch path for this provider"
-    },
-    {
-      "id": "gpt-6.3-astra|low|tests",
-      "state": "scored",
-      "date": "2026-12-21",
-      "reason": "counted row with newer evidence_date"
     },
     {
       "id": "haiku|unrecorded|build",
@@ -14547,12 +14940,6 @@
       "reason": "no batch path for this provider"
     },
     {
-      "id": "sonnet|high|record",
-      "state": "scored",
-      "date": "2026-12-21",
-      "reason": "counted row with newer evidence_date"
-    },
-    {
       "id": "sonnet|high|strategy",
       "state": "skipped",
       "date": null,
@@ -14670,19 +15057,94 @@
   "ratings": [
     {
       "model": {
+        "key": "beam-1.0-contributor"
+      },
+      "effort": "high",
+      "role_type": "build",
+      "free": true,
+      "rating": 0.128,
+      "low": -0.053,
+      "high": 0.345,
+      "duels": 11,
+      "provisional": true,
+      "cost": {
+        "accepted": 11,
+        "tokens_in": 687383,
+        "tokens_out": 178807,
+        "tokens_cache_read": 38129792,
+        "runs": 8,
+        "runs_with_cost": 7,
+        "coverage": 0.875,
+        "points_total": null,
+        "points_runs": 0,
+        "points_per_accepted": null,
+        "money_total": 0.0,
+        "money_runs": 7,
+        "usd_per_accepted": null
+      },
+      "window": {
+        "from": "2026-09-22",
+        "to": "2026-12-21"
+      }
+    },
+    {
+      "model": {
+        "key": "deepseek-flash"
+      },
+      "effort": "default",
+      "role_type": "build",
+      "free": false,
+      "rating": 0.287,
+      "low": 0.073,
+      "high": 0.465,
+      "duels": 4,
+      "provisional": true,
+      "cost": {
+        "accepted": 4,
+        "tokens_in": null,
+        "tokens_out": null,
+        "tokens_cache_read": null,
+        "runs": 1,
+        "runs_with_cost": 0,
+        "coverage": 0.0,
+        "points_total": null,
+        "points_runs": 0,
+        "points_per_accepted": null,
+        "money_total": null,
+        "money_runs": 0,
+        "usd_per_accepted": null
+      },
+      "window": {
+        "from": "2026-09-22",
+        "to": "2026-12-21"
+      }
+    },
+    {
+      "model": {
         "key": "deepseek-flash"
       },
       "effort": "high",
       "role_type": "build",
       "free": false,
-      "rating": 0.612,
-      "low": 0.349,
-      "high": 0.883,
-      "duels": 35,
+      "rating": 0.501,
+      "low": 0.229,
+      "high": 0.725,
+      "duels": 33,
+      "provisional": false,
       "cost": {
-        "accepted": 35,
-        "tokens_in": null,
-        "tokens_out": null
+        "accepted": 33,
+        "tokens_in": 59401,
+        "tokens_out": 14733,
+        "tokens_cache_read": 1025664,
+        "runs": 10,
+        "runs_with_cost": 1,
+        "coverage": 0.1,
+        "points_total": null,
+        "points_runs": 0,
+        "points_per_accepted": null,
+        "money_total": 0.020827,
+        "money_runs": 1,
+        "usd_per_accepted": null
       },
       "window": {
         "from": "2026-09-22",
@@ -14696,14 +15158,25 @@
       "effort": "default",
       "role_type": "build",
       "free": false,
-      "rating": 0.501,
-      "low": 0.274,
-      "high": 0.741,
+      "rating": 0.454,
+      "low": 0.224,
+      "high": 0.706,
       "duels": 23,
+      "provisional": false,
       "cost": {
         "accepted": 23,
         "tokens_in": null,
-        "tokens_out": null
+        "tokens_out": null,
+        "tokens_cache_read": null,
+        "runs": 6,
+        "runs_with_cost": 0,
+        "coverage": 0.0,
+        "points_total": null,
+        "points_runs": 0,
+        "points_per_accepted": null,
+        "money_total": null,
+        "money_runs": 0,
+        "usd_per_accepted": null
       },
       "window": {
         "from": "2026-09-22",
@@ -14717,14 +15190,25 @@
       "effort": "high",
       "role_type": "build",
       "free": false,
-      "rating": 0.254,
-      "low": -0.029,
-      "high": 0.599,
+      "rating": 0.252,
+      "low": -0.018,
+      "high": 0.577,
       "duels": 16,
+      "provisional": false,
       "cost": {
         "accepted": 16,
-        "tokens_in": null,
-        "tokens_out": null
+        "tokens_in": 117519,
+        "tokens_out": 69368,
+        "tokens_cache_read": 4145670,
+        "runs": 5,
+        "runs_with_cost": 1,
+        "coverage": 0.2,
+        "points_total": null,
+        "points_runs": 0,
+        "points_per_accepted": null,
+        "money_total": null,
+        "money_runs": 0,
+        "usd_per_accepted": null
       },
       "window": {
         "from": "2026-09-22",
@@ -14738,14 +15222,25 @@
       "effort": "default",
       "role_type": "build",
       "free": false,
-      "rating": 0.491,
-      "low": 0.253,
-      "high": 0.728,
+      "rating": 0.442,
+      "low": 0.241,
+      "high": 0.64,
       "duels": 25,
+      "provisional": false,
       "cost": {
         "accepted": 25,
         "tokens_in": null,
-        "tokens_out": null
+        "tokens_out": null,
+        "tokens_cache_read": null,
+        "runs": 7,
+        "runs_with_cost": 0,
+        "coverage": 0.0,
+        "points_total": null,
+        "points_runs": 0,
+        "points_per_accepted": null,
+        "money_total": null,
+        "money_runs": 0,
+        "usd_per_accepted": null
       },
       "window": {
         "from": "2026-09-22",
@@ -14759,14 +15254,57 @@
       "effort": "high",
       "role_type": "build",
       "free": false,
-      "rating": -0.094,
-      "low": -0.41,
-      "high": 0.15,
+      "rating": -0.083,
+      "low": -0.388,
+      "high": 0.207,
       "duels": 16,
+      "provisional": false,
       "cost": {
         "accepted": 13,
+        "tokens_in": 151422,
+        "tokens_out": 50145,
+        "tokens_cache_read": 6674432,
+        "runs": 5,
+        "runs_with_cost": 1,
+        "coverage": 0.2,
+        "points_total": null,
+        "points_runs": 0,
+        "points_per_accepted": null,
+        "money_total": null,
+        "money_runs": 0,
+        "usd_per_accepted": null
+      },
+      "window": {
+        "from": "2026-09-22",
+        "to": "2026-12-21"
+      }
+    },
+    {
+      "model": {
+        "key": "glm-5.3-flash"
+      },
+      "effort": "default",
+      "role_type": "build",
+      "free": false,
+      "rating": -0.369,
+      "low": -1.042,
+      "high": 0.122,
+      "duels": 11,
+      "provisional": true,
+      "cost": {
+        "accepted": 7,
         "tokens_in": null,
-        "tokens_out": null
+        "tokens_out": null,
+        "tokens_cache_read": null,
+        "runs": 3,
+        "runs_with_cost": 0,
+        "coverage": 0.0,
+        "points_total": null,
+        "points_runs": 0,
+        "points_per_accepted": null,
+        "money_total": null,
+        "money_runs": 0,
+        "usd_per_accepted": null
       },
       "window": {
         "from": "2026-09-22",
@@ -14780,14 +15318,89 @@
       "effort": "default",
       "role_type": "build",
       "free": false,
-      "rating": -0.557,
-      "low": -1.115,
-      "high": -0.048,
+      "rating": -0.582,
+      "low": -1.081,
+      "high": -0.099,
       "duels": 15,
+      "provisional": false,
       "cost": {
         "accepted": 7,
         "tokens_in": null,
-        "tokens_out": null
+        "tokens_out": null,
+        "tokens_cache_read": null,
+        "runs": 4,
+        "runs_with_cost": 0,
+        "coverage": 0.0,
+        "points_total": null,
+        "points_runs": 0,
+        "points_per_accepted": null,
+        "money_total": null,
+        "money_runs": 0,
+        "usd_per_accepted": null
+      },
+      "window": {
+        "from": "2026-09-22",
+        "to": "2026-12-21"
+      }
+    },
+    {
+      "model": {
+        "key": "gpt-6-luna"
+      },
+      "effort": "high",
+      "role_type": "build",
+      "free": false,
+      "rating": 0.299,
+      "low": 0.097,
+      "high": 0.601,
+      "duels": 4,
+      "provisional": true,
+      "cost": {
+        "accepted": 4,
+        "tokens_in": null,
+        "tokens_out": null,
+        "tokens_cache_read": null,
+        "runs": 1,
+        "runs_with_cost": 0,
+        "coverage": 0.0,
+        "points_total": null,
+        "points_runs": 0,
+        "points_per_accepted": null,
+        "money_total": null,
+        "money_runs": 0,
+        "usd_per_accepted": null
+      },
+      "window": {
+        "from": "2026-09-22",
+        "to": "2026-12-21"
+      }
+    },
+    {
+      "model": {
+        "key": "gpt-6.3-astra"
+      },
+      "effort": "low",
+      "role_type": "build",
+      "free": false,
+      "rating": 0.188,
+      "low": -0.081,
+      "high": 0.564,
+      "duels": 4,
+      "provisional": true,
+      "cost": {
+        "accepted": 4,
+        "tokens_in": 164114,
+        "tokens_out": 26172,
+        "tokens_cache_read": 5091335,
+        "runs": 4,
+        "runs_with_cost": 4,
+        "coverage": 1.0,
+        "points_total": null,
+        "points_runs": 0,
+        "points_per_accepted": null,
+        "money_total": null,
+        "money_runs": 0,
+        "usd_per_accepted": null
       },
       "window": {
         "from": "2026-09-22",
@@ -14801,14 +15414,25 @@
       "effort": "default",
       "role_type": "build",
       "free": false,
-      "rating": 0.117,
-      "low": -0.159,
-      "high": 0.366,
-      "duels": 43,
+      "rating": 0.099,
+      "low": -0.151,
+      "high": 0.359,
+      "duels": 46,
+      "provisional": false,
       "cost": {
-        "accepted": 35,
-        "tokens_in": null,
-        "tokens_out": null
+        "accepted": 38,
+        "tokens_in": 502,
+        "tokens_out": 403703,
+        "tokens_cache_read": 31744983,
+        "runs": 18,
+        "runs_with_cost": 7,
+        "coverage": 0.389,
+        "points_total": null,
+        "points_runs": 0,
+        "points_per_accepted": null,
+        "money_total": null,
+        "money_runs": 0,
+        "usd_per_accepted": null
       },
       "window": {
         "from": "2026-09-22",
@@ -14822,14 +15446,25 @@
       "effort": "high",
       "role_type": "build",
       "free": false,
-      "rating": -0.052,
-      "low": -0.294,
-      "high": 0.145,
+      "rating": -0.072,
+      "low": -0.317,
+      "high": 0.131,
       "duels": 39,
+      "provisional": false,
       "cost": {
         "accepted": 28,
         "tokens_in": null,
-        "tokens_out": null
+        "tokens_out": null,
+        "tokens_cache_read": null,
+        "runs": 11,
+        "runs_with_cost": 0,
+        "coverage": 0.0,
+        "points_total": null,
+        "points_runs": 0,
+        "points_per_accepted": null,
+        "money_total": null,
+        "money_runs": 0,
+        "usd_per_accepted": null
       },
       "window": {
         "from": "2026-09-22",
@@ -14843,14 +15478,89 @@
       "effort": "high",
       "role_type": "build",
       "free": true,
-      "rating": 0.079,
-      "low": -0.251,
-      "high": 0.376,
+      "rating": 0.042,
+      "low": -0.313,
+      "high": 0.304,
       "duels": 33,
+      "provisional": false,
       "cost": {
         "accepted": 26,
         "tokens_in": null,
-        "tokens_out": null
+        "tokens_out": null,
+        "tokens_cache_read": null,
+        "runs": 9,
+        "runs_with_cost": 0,
+        "coverage": 0.0,
+        "points_total": null,
+        "points_runs": 0,
+        "points_per_accepted": null,
+        "money_total": null,
+        "money_runs": 0,
+        "usd_per_accepted": null
+      },
+      "window": {
+        "from": "2026-09-22",
+        "to": "2026-12-21"
+      }
+    },
+    {
+      "model": {
+        "key": "iceman-free"
+      },
+      "effort": "default",
+      "role_type": "build",
+      "free": true,
+      "rating": -0.046,
+      "low": -0.388,
+      "high": 0.189,
+      "duels": 7,
+      "provisional": true,
+      "cost": {
+        "accepted": 6,
+        "tokens_in": 652010,
+        "tokens_out": 140674,
+        "tokens_cache_read": 15230464,
+        "runs": 7,
+        "runs_with_cost": 7,
+        "coverage": 1.0,
+        "points_total": null,
+        "points_runs": 0,
+        "points_per_accepted": null,
+        "money_total": 0.0,
+        "money_runs": 7,
+        "usd_per_accepted": 0.0
+      },
+      "window": {
+        "from": "2026-09-22",
+        "to": "2026-12-21"
+      }
+    },
+    {
+      "model": {
+        "key": "kimi-for-coding"
+      },
+      "effort": "default",
+      "role_type": "build",
+      "free": false,
+      "rating": -0.152,
+      "low": -0.518,
+      "high": 0.058,
+      "duels": 4,
+      "provisional": true,
+      "cost": {
+        "accepted": 4,
+        "tokens_in": null,
+        "tokens_out": null,
+        "tokens_cache_read": null,
+        "runs": 1,
+        "runs_with_cost": 0,
+        "coverage": 0.0,
+        "points_total": null,
+        "points_runs": 0,
+        "points_per_accepted": null,
+        "money_total": null,
+        "money_runs": 0,
+        "usd_per_accepted": null
       },
       "window": {
         "from": "2026-09-22",
@@ -14864,14 +15574,25 @@
       "effort": "default",
       "role_type": "build",
       "free": false,
-      "rating": -1.394,
-      "low": -1.843,
-      "high": -0.984,
+      "rating": -1.429,
+      "low": -1.981,
+      "high": -1.008,
       "duels": 27,
+      "provisional": false,
       "cost": {
         "accepted": 4,
         "tokens_in": null,
-        "tokens_out": null
+        "tokens_out": null,
+        "tokens_cache_read": null,
+        "runs": 7,
+        "runs_with_cost": 0,
+        "coverage": 0.0,
+        "points_total": null,
+        "points_runs": 0,
+        "points_per_accepted": null,
+        "money_total": null,
+        "money_runs": 0,
+        "usd_per_accepted": null
       },
       "window": {
         "from": "2026-09-22",
@@ -14885,14 +15606,217 @@
       "effort": "high",
       "role_type": "build",
       "free": false,
-      "rating": -0.486,
-      "low": -0.851,
-      "high": -0.111,
-      "duels": 15,
+      "rating": -0.428,
+      "low": -0.797,
+      "high": -0.105,
+      "duels": 17,
+      "provisional": false,
       "cost": {
-        "accepted": 8,
+        "accepted": 10,
+        "tokens_in": 146809,
+        "tokens_out": 24504,
+        "tokens_cache_read": 3110964,
+        "runs": 7,
+        "runs_with_cost": 2,
+        "coverage": 0.286,
+        "points_total": 0.010448,
+        "points_runs": 2,
+        "points_per_accepted": null,
+        "money_total": 0.004179,
+        "money_runs": 2,
+        "usd_per_accepted": null
+      },
+      "window": {
+        "from": "2026-09-22",
+        "to": "2026-12-21"
+      }
+    },
+    {
+      "model": {
+        "key": "sonnet"
+      },
+      "effort": "high",
+      "role_type": "build",
+      "free": false,
+      "rating": 0.247,
+      "low": -0.002,
+      "high": 0.646,
+      "duels": 4,
+      "provisional": true,
+      "cost": {
+        "accepted": 4,
+        "tokens_in": 240,
+        "tokens_out": 135918,
+        "tokens_cache_read": 19038319,
+        "runs": 4,
+        "runs_with_cost": 3,
+        "coverage": 0.75,
+        "points_total": null,
+        "points_runs": 0,
+        "points_per_accepted": null,
+        "money_total": null,
+        "money_runs": 0,
+        "usd_per_accepted": null
+      },
+      "window": {
+        "from": "2026-09-22",
+        "to": "2026-12-21"
+      }
+    },
+    {
+      "model": {
+        "key": "subq-savant-1.4"
+      },
+      "effort": "high",
+      "role_type": "build",
+      "free": true,
+      "rating": 0.237,
+      "low": -0.003,
+      "high": 0.626,
+      "duels": 4,
+      "provisional": true,
+      "cost": {
+        "accepted": 4,
         "tokens_in": null,
-        "tokens_out": null
+        "tokens_out": null,
+        "tokens_cache_read": null,
+        "runs": 1,
+        "runs_with_cost": 0,
+        "coverage": 0.0,
+        "points_total": null,
+        "points_runs": 0,
+        "points_per_accepted": null,
+        "money_total": null,
+        "money_runs": 0,
+        "usd_per_accepted": null
+      },
+      "window": {
+        "from": "2026-09-22",
+        "to": "2026-12-21"
+      }
+    },
+    {
+      "model": {
+        "key": "subq-savant-1.4-free"
+      },
+      "effort": "default",
+      "role_type": "build",
+      "free": true,
+      "rating": -0.029,
+      "low": -0.161,
+      "high": 0.099,
+      "duels": 5,
+      "provisional": true,
+      "cost": {
+        "accepted": 5,
+        "tokens_in": 1686888,
+        "tokens_out": 204507,
+        "tokens_cache_read": 47180032,
+        "runs": 5,
+        "runs_with_cost": 5,
+        "coverage": 1.0,
+        "points_total": null,
+        "points_runs": 0,
+        "points_per_accepted": null,
+        "money_total": 0.0,
+        "money_runs": 5,
+        "usd_per_accepted": 0.0
+      },
+      "window": {
+        "from": "2026-09-22",
+        "to": "2026-12-21"
+      }
+    },
+    {
+      "model": {
+        "key": "iceman-free"
+      },
+      "effort": "default",
+      "role_type": "review",
+      "free": true,
+      "rating": -0.012,
+      "low": -0.041,
+      "high": 0.0,
+      "duels": 6,
+      "provisional": true,
+      "cost": {
+        "accepted": 4,
+        "tokens_in": 348561,
+        "tokens_out": 105997,
+        "tokens_cache_read": 6583296,
+        "runs": 6,
+        "runs_with_cost": 4,
+        "coverage": 0.667,
+        "points_total": null,
+        "points_runs": 0,
+        "points_per_accepted": null,
+        "money_total": 0.0,
+        "money_runs": 4,
+        "usd_per_accepted": null
+      },
+      "window": {
+        "from": "2026-09-22",
+        "to": "2026-12-21"
+      }
+    },
+    {
+      "model": {
+        "key": "opus"
+      },
+      "effort": "high",
+      "role_type": "review",
+      "free": false,
+      "rating": -0.105,
+      "low": -0.262,
+      "high": 0.0,
+      "duels": 16,
+      "provisional": true,
+      "cost": {
+        "accepted": 10,
+        "tokens_in": 1086,
+        "tokens_out": 613149,
+        "tokens_cache_read": 61842994,
+        "runs": 16,
+        "runs_with_cost": 16,
+        "coverage": 1.0,
+        "points_total": null,
+        "points_runs": 0,
+        "points_per_accepted": null,
+        "money_total": null,
+        "money_runs": 0,
+        "usd_per_accepted": null
+      },
+      "window": {
+        "from": "2026-09-22",
+        "to": "2026-12-21"
+      }
+    },
+    {
+      "model": {
+        "key": "iceman-free"
+      },
+      "effort": "default",
+      "role_type": "tests",
+      "free": true,
+      "rating": -0.434,
+      "low": -0.836,
+      "high": 0.0,
+      "duels": 4,
+      "provisional": true,
+      "cost": {
+        "accepted": 2,
+        "tokens_in": 785524,
+        "tokens_out": 178253,
+        "tokens_cache_read": 36724224,
+        "runs": 4,
+        "runs_with_cost": 4,
+        "coverage": 1.0,
+        "points_total": null,
+        "points_runs": 0,
+        "points_per_accepted": null,
+        "money_total": 0.0,
+        "money_runs": 4,
+        "usd_per_accepted": 0.0
       },
       "window": {
         "from": "2026-09-22",
