@@ -108,4 +108,18 @@ describe("duel history", () => {
     expect(s.publish(...args).status).toBe(0);
     expect(s.read(out).revision).toBeGreaterThan(60);
   });
+
+  it("stamps a --local fit with its own publish time and keeps it while the content is equal", () => {
+    const s = setup(PUBLISHED);
+    const out = join(s.dir, "local.json");
+    const roles = join(s.dir, "roles.json");
+    writeFileSync(roles, JSON.stringify({ roleTypes: { coder: "build" } }));
+    const args = ["--local", "--history", join(s.dir, "history"), "--role-types", roles, "--out", out];
+    const published = s.read(s.evidence).published_at ?? "";
+    expect(s.publish(...args).status).toBe(0);
+    const first = s.read(out);
+    expect(first.published_at > published).toBe(true);
+    expect(s.publish(...args).status).toBe(0);
+    expect(s.read(out)).toEqual(first);
+  });
 });

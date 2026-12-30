@@ -355,6 +355,22 @@ def next_revision(doc, previous):
     return max(revisions) + 1
 
 
+def stamp_local(doc, previous):
+    """A local fit is a publication of its own: its published_at is the time
+    its content last changed, so a reader does not judge it by the age of the
+    published file it was built from. The rows keep their own dates."""
+    def content(item):
+        return {key: value for key, value in item.items()
+                if key not in ("revision", "published_at")}
+    old = previous.get("published_at")
+    if (content(doc) == content(previous) and isinstance(old, str)
+            and old > str(doc.get("published_at") or "")):
+        doc["published_at"] = old
+        return
+    doc["published_at"] = datetime.datetime.now(
+        datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
 def batch_scores(doc):
     """The largest counted build batch median per model key."""
     scores = {}
@@ -775,6 +791,8 @@ def cmd_publish(argv):
                 "publish refused: this input drops duel history; add --history. "
                 "%d entries, first: %s" % (len(lost), "; ".join(lost[:3])))
         doc = with_ratings(evidence_doc, ratings, window)
+        if args.local:
+            stamp_local(doc, previous)
         revision = next_revision(doc, previous)
         if revision is not None:
             doc["revision"] = revision
