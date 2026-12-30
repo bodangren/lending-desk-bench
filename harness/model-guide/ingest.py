@@ -41,7 +41,7 @@ AXIS_RE = re.compile(r"[a-z][a-z0-9_-]{0,40}")
 AA_LINK_RE = re.compile(r"https://artificialanalysis\.ai/\S*")
 DATE_RE = re.compile(r"\d{4}-\d{2}-\d{2}")
 
-JOBS_DEFAULT = "/home/daniebo/Desktop/advantage-pr/scripts/jobs"
+JOBS_DEFAULT = os.path.expanduser("~/Desktop/advantage-pr/scripts/jobs")
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 DATA_DIR = os.path.join(SCRIPT_DIR, "data")
 REFERENCE = os.path.join(DATA_DIR, "ra-outcomes-2026-11-17.json")

@@ -162,7 +162,7 @@ function fixture(): Fixture {
   writeMeminfo(meminfo, HIGH_KB);
 
   const cronSource = readFileSync(join(HARNESS, "cron-daily.sh"), "utf8")
-    .replaceAll("/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh", join(root, "missing-real-heavy.sh"));
+    .replaceAll("$HOME/Desktop/advantage-pr/scripts/jobs/heavy-run.sh", join(root, "missing-real-heavy.sh"));
   writeFileSync(join(repo, "harness/cron-daily.sh"), cronSource, { mode: 0o755 });
   copyFileSync(join(HARNESS, "opencode-host.sh"), join(repo, "harness/opencode-host.sh"));
   for (const name of ["daily-pick.ts", "go-cost.ts", "candidate-contract.ts", "package.json", "toolchain.sh"])

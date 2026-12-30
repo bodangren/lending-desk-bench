@@ -8,8 +8,9 @@
 # Do not install these units in this track.
 # The timer runs every night at 01:00 local time. Each day is a UTC date.
 # The job commits only docs/ and pushes main as a fast-forward (D16). A guard
-# stop with zero runs still publishes the site data (D15). A pinned skip day
-# still writes the day record and runs the watch, the export, and the
+# stop with zero runs still publishes the site data (D15). A machine that lacks
+# a run of the published board skips before any call, export, or publish. A
+# pinned skip day still writes the day record and runs the watch, the export, and the
 # publication; it exits 3, or 0 after a push (FR-25).
 # Exit codes of a live run (D19): 0 for a full day with a passed push, 3 for a
 # skip, and 1, 2, 130, or 143 for a failure. A live run sends one line to the
@@ -264,7 +265,7 @@ try {
     echo "DAILY NOTIFY failed: no pmSession in the PM config"
     return 0
   fi
-  timeout 30 openchamber session send --session "$pm" --dir /home/daniebo/Desktop/advantage-pr --prompt "$line" >/dev/null 2>&1 || send_rc=$?
+  timeout 30 openchamber session send --session "$pm" --dir "$HOME/Desktop/advantage-pr" --prompt "$line" >/dev/null 2>&1 || send_rc=$?
   if [ "$send_rc" -eq 124 ]; then
     echo "DAILY NOTIFY failed: the send timed out"
   elif [ "$send_rc" -ne 0 ]; then
@@ -673,6 +674,37 @@ if [ "$DRY_RUN" != "1" ] && [ "$PUBLISH" != "0" ]; then
   fi
 fi
 
+# ---- Data gate ------------------------------------------------------------------
+# The export rebuilds the public data from the run folders. A machine that lacks
+# a run of the published board would publish less than the site holds now.
+# A runs folder from the caller has no tie to the board of this checkout.
+MISSING_RUNS=""
+if [ -z "${BENCH_RUNS_ROOT:-}" ] || [ -n "${BENCH_DAILY_BOARD:-}" ]; then
+  MISSING_RUNS="$(node -e '
+const fs = require("node:fs");
+const path = require("node:path");
+let board;
+try { board = JSON.parse(fs.readFileSync(process.argv[1], "utf8")); } catch { process.exit(0); }
+const ids = new Set();
+const walk = (value) => {
+  if (typeof value === "string") {
+    if (/^[a-z]-[A-Za-z0-9._-]+-\d{4}w\d{2}-r\d+$/.test(value)) ids.add(value);
+  } else if (value !== null && typeof value === "object") {
+    Object.values(value).forEach(walk);
+  }
+};
+walk(board);
+const missing = [...ids].filter((id) => !fs.existsSync(path.join(process.argv[2], id)));
+if (missing.length) process.stdout.write(missing.length + " of " + ids.size);
+' "${BENCH_DAILY_BOARD:-$ROOT/docs/assets/data/benchmark.json}" "$RUNS_ROOT")"
+fi
+if [ -n "$MISSING_RUNS" ]; then
+  SKIP_REASON="data: $MISSING_RUNS published runs are not on this machine"
+  echo "DAILY SKIP $SKIP_REASON"
+  echo "DAILY END $(date -Is)"
+  exit "$SKIP_RC"
+fi
+
 # ---- Unit start gate (D28) ------------------------------------------------------
 # A Lending batch unit starts only when MemAvailable is over the start limit.
 # The D9 lock above already gives one cron-daily.sh at a time for every unit
@@ -756,7 +788,7 @@ if [ -n "${BENCH_DAILY_HEAVY:-}" ]; then
 elif [ -n "${VITEST:-}" ]; then
   HEAVY=""
 else
-  HEAVY="/home/daniebo/Desktop/advantage-pr/scripts/jobs/heavy-run.sh"
+  HEAVY="$HOME/Desktop/advantage-pr/scripts/jobs/heavy-run.sh"
 fi
 export BENCH_HEAVY="$HEAVY"
 export BENCH_MEM_FLOOR_MB=1500
@@ -979,6 +1011,30 @@ process.stdout.write("within");
   if [ "$comparison_rc" -ne 0 ] || [ "$comparison" != "within" ]; then
     echo "DAILY SKIP go-guard: read failed"
     GUARD_STOP="read failed"
+    return 1
+  fi
+  # The month stays under its even pace. The reserve is the cost of one model
+  # day, in percent points of the month.
+  local pace=""
+  pace="$(printf '%s' "$raw" | DAILY_PACE_RESERVE="${BENCH_DAILY_PACE_RESERVE:-2}" node -e '
+let s = ""; process.stdin.on("data", c => s += c); process.stdin.on("end", () => {
+  const m = JSON.parse(s).usage.windows.monthly;
+  if (typeof m.resetAt !== "number") { process.stderr.write("DAILY PACE not checked: no reset time\n"); return; }
+  const end = new Date(m.resetAt);
+  const start = new Date(end);
+  start.setUTCMonth(end.getUTCMonth() - 1);
+  if (start.getUTCDate() !== end.getUTCDate()) start.setUTCDate(0);
+  const even = (Date.now() - start) / (end - start) * 100;
+  const reserve = Number(process.env.DAILY_PACE_RESERVE);
+  if (!(m.usedPercent + (Number.isFinite(reserve) ? reserve : 2) <= even)) {
+    process.stdout.write("monthly used " + m.usedPercent.toFixed(1) + " percent plus reserve " + reserve +
+      " is over the even pace " + even.toFixed(1) + " percent");
+  }
+});
+')" || pace="pace read failed"
+  if [ -n "$pace" ]; then
+    echo "DAILY SKIP go-guard: $pace"
+    GUARD_STOP="$pace"
     return 1
   fi
   echo "DAILY GO-GUARD weekly=$weekly_value monthly=$monthly_value"

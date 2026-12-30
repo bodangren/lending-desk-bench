@@ -1700,7 +1700,7 @@ exec /usr/bin/python3 "$@"
     expect(existsSync(tmr), `6.5.22: missing ${D11}`).toBe(true);
     const service = readFileSync(svc, "utf8").split(/\r?\n/);
     const timer = readFileSync(tmr, "utf8").split(/\r?\n/);
-    for (const line of ["Type=oneshot", "WorkingDirectory=/home/daniebo/Desktop/lending-desk-bench", "ExecStart=/home/daniebo/Desktop/lending-desk-bench/harness/cron-daily.sh", "StandardOutput=append:/home/daniebo/Desktop/lending-desk-bench/reports/cron-daily.log", "StandardError=append:/home/daniebo/Desktop/lending-desk-bench/reports/cron-daily.log"]) {
+    for (const line of ["Type=oneshot", "WorkingDirectory=%h/Desktop/lending-desk-bench", "ExecStart=%h/Desktop/lending-desk-bench/harness/cron-daily.sh", "StandardOutput=append:%h/Desktop/lending-desk-bench/reports/cron-daily.log", "StandardError=append:%h/Desktop/lending-desk-bench/reports/cron-daily.log"]) {
       expect(service, `6.5.22: missing ${D11} service line ${line}`).toContain(line);
     }
     for (const line of ["OnCalendar=*-*-* 01:00:00", "Persistent=false", "Unit=lending-desk-daily.service", "WantedBy=timers.target"]) {

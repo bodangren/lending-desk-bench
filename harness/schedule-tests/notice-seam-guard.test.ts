@@ -193,7 +193,7 @@ describe("notice seam guard", () => {
     const sent = sentLines(f);
     expect(sent.length, `${D20}: the timer unit must send one line`).toBe(1);
     expect(sent[0], `${D20}: the send must name the PM session`).toContain("session send --session ses_test");
-    expect(sent[0], `${D20}: the send must name the PM folder`).toContain("--dir /home/daniebo/Desktop/advantage-pr");
+    expect(sent[0], `${D20}: the send must name the PM folder`).toContain(`--dir ${f.home}/Desktop/advantage-pr`);
     expect(sent[0], `${D20}: the timer line must start with the job name`).toContain("--prompt lending-desk-daily FAIL ");
   });
 

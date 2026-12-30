@@ -3,9 +3,11 @@ Description=Lending Desk daily duel ratings publish
 
 [Service]
 Type=oneshot
-Environment=PATH=%h/.local/share/pnpm/bin:%h/.local/bin:%h/.nvm/versions/node/v24.19.0/bin:/usr/local/bin:/usr/bin:/bin
+Environment=PATH=%h/.local/share/pnpm/bin:%h/.local/bin:%h/.local/share/fnm/aliases/default/bin:%h/.nvm/versions/node/v24.19.0/bin:/usr/local/bin:/usr/bin:/bin
 TimeoutStartSec=300
-WorkingDirectory=/home/daniebo/Desktop/lending-desk-bench
-ExecStart=/usr/bin/python3 /home/daniebo/Desktop/lending-desk-bench/harness/duel_ratings.py publish
-StandardOutput=append:/home/daniebo/Desktop/lending-desk-bench/reports/duel-ratings.log
-StandardError=append:/home/daniebo/Desktop/lending-desk-bench/reports/duel-ratings.log
+# A machine with a short duel database sets BENCH_RATINGS_ARGS=--local here.
+EnvironmentFile=-%h/.config/lending-desk-bench/env
+WorkingDirectory=%h/Desktop/lending-desk-bench
+ExecStart=/usr/bin/python3 %h/Desktop/lending-desk-bench/harness/duel_ratings.py publish $BENCH_RATINGS_ARGS
+StandardOutput=append:%h/Desktop/lending-desk-bench/reports/duel-ratings.log
+StandardError=append:%h/Desktop/lending-desk-bench/reports/duel-ratings.log

@@ -144,7 +144,7 @@ describe("daily schedule Green regressions", () => {
   it("bounds the service and live quota commands", () => {
     const service = readFileSync(join(HARNESS, "systemd/lending-desk-daily.service"), "utf8");
     const scriptText = readFileSync(join(HARNESS, "cron-daily.sh"), "utf8");
-    expect(service).toContain("Environment=PATH=%h/.local/share/pnpm/bin:%h/.local/bin:%h/.nvm/versions/node/v24.19.0/bin:/usr/local/bin:/usr/bin:/bin");
+    expect(service).toContain("Environment=PATH=%h/.local/share/pnpm/bin:%h/.local/bin:%h/.local/share/fnm/aliases/default/bin:%h/.nvm/versions/node/v24.19.0/bin:/usr/local/bin:/usr/bin:/bin");
     expect(service).toContain("TimeoutStartSec=16h");
     expect(scriptText).toContain("timeout 10s openchamber status --json");
     expect(scriptText).toContain("curl --max-time 10 --noproxy '*' -fsS");

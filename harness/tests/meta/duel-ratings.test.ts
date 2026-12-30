@@ -1252,7 +1252,7 @@ describe("ratings timer units", () => {
       expect(service).toMatch(/^\[Service\]$/m);
       expect(service).toMatch(/^Type=oneshot$/m);
       expect(service).toMatch(/^ExecStart=.*python3 .*\/harness\/duel_ratings\.py publish\b/m);
-      expect(service, "the unit uses this repo path as the daily unit does").toContain("/home/daniebo/Desktop/lending-desk-bench");
+      expect(service, "the unit uses this repo path as the daily unit does").toContain("%h/Desktop/lending-desk-bench");
       const timer = readFileSync(timerPath, "utf8");
       expect(timer).toMatch(/^\[Timer\]$/m);
       expect(timer).toMatch(/^OnCalendar=daily$/m);
