@@ -2,7 +2,7 @@
 
 ## Tracks in progress
 
-- [~] **Track: Duel ratings and nightly job on a second machine** — history guard, data gate, pace gate, portable unit files
+- [x] **Track: Duel ratings and nightly job on a second machine** — history guard, data gate, pace gate, portable unit files
   *Link: [./tracks/office_machine_jobs_20261230/](./tracks/office_machine_jobs_20261230/)*
 
 ## All tracks
