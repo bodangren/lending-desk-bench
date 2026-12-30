@@ -897,6 +897,7 @@ const CARRIED = [
   },
 ];
 const CARRIED_WINDOW = { from: "2026-09-01", to: "2026-11-30" };
+const AGED_WINDOW = { from: "2026-05-01", to: "2026-07-31" };
 
 /** A first export of the fixture inputs, memoized: the evidence file that `publish` works on. */
 let BASE_EVIDENCE: Json | null = null;
@@ -1006,8 +1007,9 @@ function publishDir(duelFile: string | Json = DUEL_EXPORT, options: { stale?: bo
   const doc = baseEvidence();
   doc.rows[0].model.family = "Alpha é";
   if (options.stale !== false) {
-    doc.ratings = CARRIED;
-    doc.ratings_window = CARRIED_WINDOW;
+    // Aged out of every window below: publish may replace it (the history guard keeps younger ones).
+    doc.ratings = CARRIED.map((entry) => ({ ...entry, window: AGED_WINDOW }));
+    doc.ratings_window = AGED_WINDOW;
   }
   const evidence = join(dir, "evidence.json");
   writeJson(evidence, doc);

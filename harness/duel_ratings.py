@@ -14,6 +14,10 @@ bootstrap of 200 resamples with a seed from the export date.
 A free duel stays out of the paid entries. An entry needs 12 duels and 3
 opponents for publication. Its cost block counts pass verdicts and sums the
 run tokens only when every run id is in the token map.
+
+--history adds duel results from other files or folders, so a machine with a
+short duel database keeps the older duels. A publish refuses to replace
+published ratings when its input does not hold their duels.
 """
 
 import argparse
@@ -36,6 +40,9 @@ MIN_OPPONENTS = 3
 BOOTSTRAP_SAMPLES = 200
 PRIOR_WINS = 2.0
 PRIOR_LOSSES = 2.0
+LOCAL_PROVISIONAL_MIN = 4
+LOCAL_STATE = os.path.join("~", ".local", "state", "ra-quota", "duels")
+LOCAL_ROLE_TYPES = os.path.join("~", ".config", "ra-quota", "cost-order.json")
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 
 
@@ -211,6 +218,143 @@ def load_tokens(path):
     return table
 
 
+def load_history(paths):
+    """The rows of the history files. A folder gives its JSON files."""
+    rows = []
+    for path in paths:
+        if os.path.isdir(path):
+            names = sorted(name for name in os.listdir(path)
+                           if name.endswith(".json"))
+            files = [os.path.join(path, name) for name in names]
+        else:
+            files = [path]
+        for name in files:
+            rows.extend(load_duel_results(name)["results"])
+    return rows
+
+
+def duel_identity(duel):
+    sides = [duel.get(name) if isinstance(duel.get(name), dict) else {}
+             for name in ("a", "b")]
+    return json.dumps(
+        [duel.get("id"), str(duel.get("date"))[:10]]
+        + [side.get("run_id") for side in sides], sort_keys=True)
+
+
+def merge_results(primary, history):
+    """Each duel once. The primary row wins. A history row is marked, because
+    its run ids do not belong to the local token database."""
+    merged = []
+    seen = set()
+    for rows, old in ((primary, False), (history, True)):
+        for duel in rows:
+            if not isinstance(duel, dict):
+                continue
+            identity = duel_identity(duel)
+            if identity in seen:
+                continue
+            seen.add(identity)
+            merged.append(dict(duel, history=True) if old else duel)
+    return merged
+
+
+def load_role_types(path):
+    """{role: role type} from the roleTypes key of the picker data file."""
+    doc = load_json(path, "role types")
+    groups = doc.get("roleTypes") if isinstance(doc, dict) else None
+    if not isinstance(groups, dict):
+        raise RatingsError("role types: need a roleTypes object in %s" % path)
+    table = {}
+    for role_type, roles in groups.items():
+        if isinstance(roles, list):
+            for role in roles:
+                if isinstance(role, str):
+                    table[role] = role_type
+    return table
+
+
+def apply_role_types(rows, table):
+    result = []
+    for duel in rows:
+        if isinstance(duel, dict) and duel.get("role") in table:
+            duel = dict(duel, role_type=table[duel["role"]])
+        result.append(duel)
+    return result
+
+
+def entry_identity(entry):
+    model = entry.get("model") if isinstance(entry, dict) else None
+    if not isinstance(model, dict):
+        return None
+    identity = (entry.get("role_type"), model.get("key"), entry.get("effort"))
+    return identity if all(isinstance(part, str) for part in identity) else None
+
+
+def history_loss(published, rows, ratings, window):
+    """One line for each published rating that the input cannot account for.
+
+    An input that reaches back to the start of the new window is complete.
+    A shorter input must hold, inside the window of each published entry, as
+    many duels as the entry counts, and may not leave out an entry that still
+    has them."""
+    dates = [str(row.get("date"))[:10] for row in rows
+             if isinstance(row, dict) and isinstance(row.get("date"), str)]
+    if dates and min(dates) <= window["from"]:
+        return []
+    fitted = {entry_identity(entry) for entry in ratings}
+    held = {}
+    for row in rows:
+        if not isinstance(row, dict):
+            continue
+        sides = [row.get("a"), row.get("b")]
+        if not all(isinstance(side, dict) for side in sides):
+            continue
+        keys = [side_key(side) for side in sides]
+        if keys[0] == keys[1]:
+            continue
+        for key in keys:
+            identity = (row.get("role_type"),) + key
+            if all(isinstance(part, str) for part in identity):
+                held.setdefault(identity, []).append(
+                    (str(row.get("date"))[:10], row.get("counted") is True))
+    lost = []
+    for entry in published:
+        identity = entry_identity(entry)
+        count = entry.get("duels") if identity else None
+        if not isinstance(count, int):
+            continue
+        span = entry.get("window")
+        span = span if isinstance(span, dict) else {}
+        if isinstance(span.get("to"), str) and span["to"] < window["from"]:
+            continue
+        seen = [item for item in held.get(identity, [])
+                if (span.get("from") or "") <= item[0]
+                <= (span.get("to") or window["to"])]
+        counted = sum(1 for day, used in seen
+                      if used and day >= window["from"])
+        if len(seen) < count or (identity not in fitted and counted >= count):
+            lost.append("%s %s#%s (%d published, %d here)"
+                        % (identity + (count, len(seen))))
+    return lost
+
+
+def same_content(left, right):
+    return ({key: value for key, value in left.items() if key != "revision"}
+            == {key: value for key, value in right.items() if key != "revision"})
+
+
+def next_revision(doc, previous):
+    """A reader refuses the same revision with other content (cost-order,
+    2026-12-17) and a lower revision, so a changed file goes above both."""
+    revisions = [item.get("revision") for item in (doc, previous)
+                 if isinstance(item.get("revision"), int)]
+    if not revisions:
+        return None
+    if same_content(doc, previous):
+        return previous.get("revision")
+    return max(revisions) + 1
+
+
 def batch_scores(doc):
     """The largest counted build batch median per model key."""
     scores = {}
@@ -355,10 +499,13 @@ def collect_cost(selected, role_entries, tokens):
                 continue
             if side.get("verdict") == "pass":
                 record["accepted"] += 1
-            if tokens is None:
-                record["missing"] = True
-                continue
-            entry = tokens.get(str(side.get("run_id")))
+            entry = side.get("tokens")
+            if not (isinstance(entry, dict)
+                    and type(entry.get("input")) is int
+                    and type(entry.get("output")) is int):
+                entry = None
+                if tokens is not None and not item["duel"].get("history"):
+                    entry = tokens.get(str(side.get("run_id")))
             if entry is None:
                 record["missing"] = True
                 continue
@@ -366,7 +513,7 @@ def collect_cost(selected, role_entries, tokens):
             record["output"] += entry["output"]
     result = {}
     for key, record in totals.items():
-        if tokens is None or record["missing"]:
+        if record["missing"]:
             tokens_in = None
             tokens_out = None
         else:
@@ -380,7 +527,8 @@ def collect_cost(selected, role_entries, tokens):
     return result
 
 
-def fit_ratings(results, export_date, batch_scores=None, seed=None, tokens=None):
+def fit_ratings(results, export_date, batch_scores=None, seed=None, tokens=None,
+                provisional_min=None):
     """Return the published rating entries for the counted duels in the window."""
     start_text, end_text = window_of(export_date)
     if batch_scores is None:
@@ -434,9 +582,12 @@ def fit_ratings(results, export_date, batch_scores=None, seed=None, tokens=None)
                 if item["duel"].get(side, {}).get("free") is True:
                     free_keys.add(item[side])
 
+        full = {index for index in range(size)
+                if counts[index] >= MIN_DUELS
+                and len(opponents[index]) >= MIN_OPPONENTS}
         published = [index for index in range(size)
-                     if counts[index] >= MIN_DUELS
-                     and len(opponents[index]) >= MIN_OPPONENTS]
+                     if index in full or (provisional_min is not None
+                                          and counts[index] >= provisional_min)]
         samples = {index: [] for index in published}
         if published and duels:
             for _ in range(BOOTSTRAP_SAMPLES):
@@ -474,6 +625,8 @@ def fit_ratings(results, export_date, batch_scores=None, seed=None, tokens=None)
                 "cost": cost_blocks[cost_key],
                 "window": {"from": start_text, "to": end_text},
             })
+            if provisional_min is not None:
+                output[-1]["provisional"] = index not in full
 
     output.sort(key=lambda entry: (
         entry["role_type"], entry["model"]["key"], entry["effort"]))
@@ -559,12 +712,28 @@ def cmd_publish(argv):
     parser.add_argument("--evidence", default=None)
     parser.add_argument("--tokens", default=None)
     parser.add_argument("--export-date", default=None)
+    parser.add_argument("--history", action="append", default=None,
+                        help="more duel results: a file or a folder")
+    parser.add_argument("--out", default=None,
+                        help="write here and leave the evidence file as it is")
+    parser.add_argument("--role-types", default=None,
+                        help="take each role type from this picker data file")
+    parser.add_argument("--provisional-min", type=int, default=None)
+    parser.add_argument("--local", action="store_true",
+                        help="keep a local fit beside the published file")
     args = parser.parse_args(argv)
+    if args.local:
+        args.out = args.out or os.path.join(LOCAL_STATE, "evidence-local.json")
+        args.history = args.history or [os.path.join(LOCAL_STATE, "history")]
+        args.role_types = args.role_types or LOCAL_ROLE_TYPES
+        if args.provisional_min is None:
+            args.provisional_min = LOCAL_PROVISIONAL_MIN
     home = os.environ.get("HOME") or os.path.expanduser("~")
     duel_path = args.duel_results if args.duel_results is not None else os.path.join(
         home, "Desktop", "advantage-pr", "measure", "reports", "duel-results.json")
     evidence_path = args.evidence if args.evidence is not None else os.path.join(
         default_repo_root(), "docs", "assets", "data", "evidence.json")
+    out_path = os.path.expanduser(args.out) if args.out else evidence_path
     export_text = args.export_date if args.export_date is not None \
         else datetime.date.today().isoformat()
     try:
@@ -582,19 +751,34 @@ def cmd_publish(argv):
             except (RatingsError, OSError, sqlite3.Error) as exc:
                 note = one_line(str(exc))
                 tokens = None
+        history = load_history(
+            [os.path.expanduser(path) for path in args.history or []])
+        rows = merge_results(duel_doc["results"], history)
+        if args.role_types:
+            rows = apply_role_types(rows, load_role_types(
+                os.path.expanduser(args.role_types)))
         scores = batch_scores(evidence_doc)
         ratings = fit_ratings(
-            duel_doc["results"], export_text, scores, tokens=tokens)
+            rows, export_text, scores, tokens=tokens,
+            provisional_min=args.provisional_min)
         start_text, end_text = window_of(export_text)
         window = {"from": start_text, "to": end_text}
-        before = (evidence_doc.get("ratings"), evidence_doc.get("ratings_window"))
-        evidence_doc = with_ratings(evidence_doc, ratings, window)
-        after = (evidence_doc.get("ratings"), evidence_doc.get("ratings_window"))
-        if after != before and isinstance(evidence_doc.get("revision"), int):
-            # A reader refuses the same revision with other content
-            # (cost-order, 2026-12-17), so a changed fit raises it by 1.
-            evidence_doc["revision"] = evidence_doc["revision"] + 1
-        write_text_atomic(evidence_path, evidence_text(evidence_doc))
+        previous = evidence_doc
+        published = list(evidence_doc.get("ratings") or [])
+        if os.path.abspath(out_path) != os.path.abspath(evidence_path) \
+                and os.path.exists(out_path):
+            previous = load_evidence(out_path)
+            published += previous.get("ratings") or []
+        lost = history_loss(published, rows, ratings, window)
+        if lost:
+            raise RatingsError(
+                "publish refused: this input drops duel history; add --history. "
+                "%d entries, first: %s" % (len(lost), "; ".join(lost[:3])))
+        doc = with_ratings(evidence_doc, ratings, window)
+        revision = next_revision(doc, previous)
+        if revision is not None:
+            doc["revision"] = revision
+        write_text_atomic(out_path, evidence_text(doc))
         if note is not None:
             print(note, file=sys.stderr)
     except RatingsError as exc:
