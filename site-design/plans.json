@@ -27,7 +27,7 @@
     ]
    ],
    "first": "In a long session, the 5-hour limit stops you first. Two full weeks use all of the month.",
-   "data": {"train": "Paid models that train on your prompts are blocked by default. The Contributor models, Beam and Iceman, train on them.", "keep": "30 days for Claude Haiku, GPT Luna, Muse Ember and Beam. 0 days for GLM, Kimi, MiniMax and Hy4. For DeepSeek, the zero-retention term of the vendor is dated to 31 Dec 2026.", "src": "opencode.ai/docs/go", "date": "2026-12-31"},
+   "data": {"train": "Paid models that train on your prompts are blocked by default. The Contributor models, Beam and Iceman, train on them.", "keep": "30 days for Claude Haiku, GPT Luna, Muse Ember and Beam. 0 days for GLM, Kimi, MiniMax and Hy4. For DeepSeek, the vendor renews its zero-retention agreement each month; the current one runs to 31 Dec 2026.", "src": "opencode.ai/docs/go", "date": "2026-12-31"},
    "limitKind": "published",
    "limitSrc": "opencode.ai/docs/go",
    "note": "The page gives an amount for each model: $100 of DeepSeek V4.1 Flash, but $15 of Kimi K3.2 Flash."
@@ -58,7 +58,7 @@
     ]
    ],
    "first": "In a long session, the 5-hour limit stops you first. Two full weeks use all of the month.",
-   "data": {"train": "Paid models that train on your prompts are blocked by default. The Contributor models, Beam and Iceman, train on them.", "keep": "30 days for Claude Haiku, GPT Luna, Muse Ember and Beam. 0 days for GLM, Kimi, MiniMax and Hy4. For DeepSeek, the zero-retention term of the vendor is dated to 31 Dec 2026.", "src": "opencode.ai/docs/go", "date": "2026-12-31"},
+   "data": {"train": "Paid models that train on your prompts are blocked by default. The Contributor models, Beam and Iceman, train on them.", "keep": "30 days for Claude Haiku, GPT Luna, Muse Ember and Beam. 0 days for GLM, Kimi, MiniMax and Hy4. For DeepSeek, the vendor renews its zero-retention agreement each month; the current one runs to 31 Dec 2026.", "src": "opencode.ai/docs/go", "date": "2026-12-31"},
    "limitKind": "published",
    "limitSrc": "opencode.ai/docs/go",
    "note": "Four times the price of Go. It gives two times the DeepSeek V4.1 Flash, and four times the Kimi K3.2 Flash."
