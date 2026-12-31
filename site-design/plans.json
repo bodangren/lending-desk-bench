@@ -27,6 +27,7 @@
     ]
    ],
    "first": "In a long session, the 5-hour limit stops you first. Two full weeks use all of the month.",
+   "data": {"train": "Paid models that train on your prompts are blocked by default. The Contributor models, Beam and Iceman, train on them.", "keep": "30 days for Claude Haiku, GPT Luna, Muse Ember and Beam. 0 days for GLM, Kimi, MiniMax and Hy4. For DeepSeek, the zero-retention term of the vendor is dated to 31 Dec 2026.", "src": "opencode.ai/docs/go", "date": "2026-12-31"},
    "limitKind": "published",
    "limitSrc": "opencode.ai/docs/go",
    "note": "The page gives an amount for each model: $100 of DeepSeek V4.1 Flash, but $15 of Kimi K3.2 Flash."
@@ -57,6 +58,7 @@
     ]
    ],
    "first": "In a long session, the 5-hour limit stops you first. Two full weeks use all of the month.",
+   "data": {"train": "Paid models that train on your prompts are blocked by default. The Contributor models, Beam and Iceman, train on them.", "keep": "30 days for Claude Haiku, GPT Luna, Muse Ember and Beam. 0 days for GLM, Kimi, MiniMax and Hy4. For DeepSeek, the zero-retention term of the vendor is dated to 31 Dec 2026.", "src": "opencode.ai/docs/go", "date": "2026-12-31"},
    "limitKind": "published",
    "limitSrc": "opencode.ai/docs/go",
    "note": "Four times the price of Go. It gives two times the DeepSeek V4.1 Flash, and four times the Kimi K3.2 Flash."
@@ -89,6 +91,7 @@
     ]
    ],
    "first": "In a long session, the 5-hour limit stops you first. Four full weeks reach the month limit.",
+   "data": {"train": "OpenDesign does not train its own models on your requests. The terms of each model provider apply.", "keep": "Not stated for prompts.", "src": "open-design.ai/privacy", "date": "2026-12-31"},
    "limitKind": "published",
    "limitSrc": "open-design.ai/zh/model-credits",
    "note": "The advertised dollars hold for one model only. See the chart below."
@@ -125,6 +128,7 @@
     ]
    ],
    "first": "In a long session, the 5-hour limit stops you first. Four full weeks use all of the month.",
+   "data": {"train": "No training on customer data.", "keep": "OpenKodo stores no prompts or answers. Its Claude and GPT suppliers keep them up to 30 days.", "src": "openkodo.ai/docs/privacy", "date": "2026-12-31"},
    "limitKind": "published",
    "limitSrc": "openkodo.ai/pricing",
    "note": "MiniMax M4 and Claude Haiku are not in this plan."
@@ -164,6 +168,7 @@
     ]
    ],
    "first": "In a long session, the 5-hour limit stops you first. Four full weeks use all of the month.",
+   "data": {"train": "No training on customer data.", "keep": "OpenKodo stores no prompts or answers. Its Claude and GPT suppliers keep them up to 30 days.", "src": "openkodo.ai/docs/privacy", "date": "2026-12-31"},
    "limitKind": "published",
    "limitSrc": "openkodo.ai/pricing",
    "note": "The amount is lower for other models: $100 of Kimi K3.2 Flash, $50 of Claude Haiku."
@@ -194,6 +199,7 @@
     ]
    ],
    "first": "The weekly limit stops you first.",
+   "data": {"train": "Yes, unless you turn it off in your account settings.", "keep": "30 days, or 5 years if you allow training. Flagged content is kept longer.", "src": "code.claude.com/docs/en/data-usage", "date": "2026-12-31"},
    "limitKind": "published",
    "limitSrc": "claude.com/pricing",
    "note": "Claude Sonnet is not a low-cost model."
@@ -223,6 +229,7 @@
     ]
    ],
    "first": "The weekly limit stops you first, when it applies.",
+   "data": {"train": "May train, unless you turn it off in your data controls.", "keep": "Chats stay until you delete them.", "src": "help.openai.com/en/articles/8983778-chat-and-file-retention-policies-in-chatgpt", "date": "2026-12-31"},
    "limitKind": "published",
    "limitSrc": "learn.chatgpt.com/docs/pricing",
    "note": ""
@@ -253,11 +260,13 @@
     ]
    ],
    "first": "No limit stops you. The price of each token does.",
+   "data": {"train": "May train. You can opt out.", "keep": "No fixed period.", "src": "cdn.deepseek.com/policies/en-US/deepseek-privacy-policy.html", "date": "2026-12-31"},
    "limitKind": "published",
    "limitSrc": "api-docs.deepseek.com",
    "note": "No subscription. You pay for each task."
   }
  ],
+ "untested": [{"name": "Command Code", "src": "commandcode.ai/docs/resources/pricing-limits", "date": "2026-12-31", "tiers": [["Go, $1 a month", "Up to $10 of credits a month. $3 in 5 hours, $6 a week."], ["GOAT, $10 a month", "Up to $100 a month. Up to $20 in 5 hours, up to $50 a week."], ["Pro, $20 a month", "Up to $110 a month. Up to $22 in 5 hours, up to $55 a week."]], "note": "A processing fee is added. Some models have their own cap."}, {"name": "Vercel Token Pass", "src": "vercel.com/docs/ai-gateway/token-pass", "date": "2026-12-31", "tiers": [["$5 a month for a team", "Up to $100 of use a month at list price. 20% of it in 5 hours."], ["Plus, $20 a month for a team", "Up to $200 a month. No 5-hour limit."]], "note": "The amount depends on the model."}],
  "included": {
   "beam-1.0-contributor": {"plans": ["go", "goplus", "kodolite", "kodopro"], "date": "2026-12-31", "src": "opencode.ai/go, openkodo.ai/pricing"}
  },

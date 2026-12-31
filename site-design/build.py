@@ -145,7 +145,7 @@ SPEED_PLANS = {'opencode-go': ('go',), 'opendesign': ('opendesign',), 'openkodo'
 plans = []
 for p in P['plans']:
     if p.get('legacy'): continue
-    q = {k: p.get(k) for k in ('id', 'name', 'price', 'priceKind', 'priceDate', 'src', 'budgetKind', 'limits', 'first', 'limitSrc', 'note', 'payg')}
+    q = {k: p.get(k) for k in ('id', 'name', 'price', 'priceKind', 'priceDate', 'src', 'budgetKind', 'limits', 'first', 'data', 'limitSrc', 'note', 'payg')}
     q['std'] = p['std']; q['models'] = {}
     for k in ('deepseek-v4.1-flash-1214', 'deepseek-v4.1-flash-eco-1214', 'k3.2-flash', 'haiku', 'sonnet', 'opus', 'mimo-v2.6-flash', 'glm-5.3', 'minimax-m4', 'hy4-flash'):
         pm = plan_model(p, k); c = cost('building', k, None, 'all')
@@ -214,7 +214,8 @@ atom = ''.join('<entry><title>%s: %d change%s</title><id>%s#%s</id><link href="%
     e['date'], len(e['lines']), '' if len(e['lines']) == 1 else 's', HOME, e['date'], HOME, e['date'], escape('\n'.join(e['lines']))) for e in log)
 open(OUT + '/feed.xml', 'w').write('<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom"><title>%s</title><id>%s</id><link href="%s"/><link rel="self" href="%sfeed.xml"/><author><name>%s</name></author><updated>%sT00:00:00Z</updated>%s</feed>\n' % (SITE, HOME, HOME, HOME, SITE, updated, atom))
 checked = min(p['priceDate'] for p in SELL if p['id'] in SURE)
-data = {'incl': {'src': ', '.join(sorted({v['src'] for v in P['included'].values()})), 'date': min(v['date'] for v in P['included'].values())}, 'today': d['today'], 'updated': updated, 'checked': checked, 'log': [{'date': e['date'], 'lines': e['lines'][:12]} for e in log[:3]], 'free': free_now, 'new': new, 'window': d['window'], 'models': M, 'mult': mult, 'picks': picks, 'plans': plans, 'names': {k: NAME[k] for q in plans for k in q['models']}}
+untested = [u for u in P['untested'] if (dt.date.fromisoformat(d['today']) - dt.date.fromisoformat(u['date'])).days <= 14]   # an old price is not shown
+data = {'untested': untested, 'incl': {'src': ', '.join(sorted({v['src'] for v in P['included'].values()})), 'date': min(v['date'] for v in P['included'].values())}, 'today': d['today'], 'updated': updated, 'checked': checked, 'log': [{'date': e['date'], 'lines': e['lines'][:12]} for e in log[:3]], 'free': free_now, 'new': new, 'window': d['window'], 'models': M, 'mult': mult, 'picks': picks, 'plans': plans, 'names': {k: NAME[k] for q in plans for k in q['models']}}
 font = base64.b64encode(open('tools/font.woff2', 'rb').read()).decode()
 css = open('site.css').read().replace('FONT64', font); js = open('site.js').read()
 blob = json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
