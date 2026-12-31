@@ -1,8 +1,8 @@
 {
   "schema": "bench-evidence/1",
-  "revision": 49,
-  "published_at": "2026-12-31T18:30:10Z",
-  "bench_commit": "3d7798b6fffaf4791d7ce2b2a959953837182a30",
+  "revision": 50,
+  "published_at": "2026-12-31T20:38:23Z",
+  "bench_commit": "595626d54eac12ef8589e75bebd407a2c5aeb2dc",
   "suites": [
     {
       "id": "build",
@@ -14231,141 +14231,6 @@
     },
     {
       "model": {
-        "key": "mimo-v2.6-flash",
-        "canonical_id": null,
-        "family": "Go"
-      },
-      "effort": "unrecorded",
-      "role_type": "review",
-      "area": "batch",
-      "suite": {
-        "id": "review",
-        "revision": null
-      },
-      "evidence_date": null,
-      "routes": [
-        "opencode-go/mimo-v2.6-flash"
-      ],
-      "counted": false,
-      "not_counted_reason": "route state is not complete",
-      "runs": [],
-      "n": 0,
-      "worst": null,
-      "median": null,
-      "tokens": null
-    },
-    {
-      "model": {
-        "key": "deepseek-v4.1-flash-1214",
-        "canonical_id": null,
-        "family": null
-      },
-      "effort": "high",
-      "role_type": "review",
-      "area": "real_work",
-      "suite": null,
-      "evidence_date": "2026-12-30",
-      "routes": [
-        "openkodo/deepseek-v4.1-flash-1214#high"
-      ],
-      "providers": [
-        "openkodo"
-      ],
-      "counted": true,
-      "not_counted_reason": null,
-      "window": {
-        "from": "2026-12-21",
-        "to": "2026-12-30"
-      },
-      "decided": 35,
-      "runs_checked": 21,
-      "runs_unchecked": 14,
-      "pass": 30,
-      "fail": 5,
-      "pass_rate": 0.8571,
-      "roles": [
-        "adversarial",
-        "review-a",
-        "review-b",
-        "review-c"
-      ],
-      "tokens": null,
-      "tokens_note": "outcome database holds no token counts"
-    },
-    {
-      "model": {
-        "key": "deepseek-flash",
-        "canonical_id": null,
-        "family": null
-      },
-      "effort": "default",
-      "role_type": "record",
-      "area": "real_work",
-      "suite": null,
-      "evidence_date": "2026-12-31",
-      "routes": [
-        "minimax-cn-coding-plan/DeepSeek-Flash"
-      ],
-      "providers": [
-        "minimax-cn-coding-plan"
-      ],
-      "counted": true,
-      "not_counted_reason": null,
-      "window": {
-        "from": "2026-12-26",
-        "to": "2026-12-31"
-      },
-      "decided": 37,
-      "runs_checked": 28,
-      "runs_unchecked": 9,
-      "pass": 37,
-      "fail": 0,
-      "pass_rate": 1.0,
-      "roles": [
-        "record",
-        "small"
-      ],
-      "tokens": null,
-      "tokens_note": "outcome database holds no token counts"
-    },
-    {
-      "model": {
-        "key": "longcat-2.5",
-        "canonical_id": null,
-        "family": null
-      },
-      "effort": "default",
-      "role_type": "review",
-      "area": "real_work",
-      "suite": null,
-      "evidence_date": "2026-12-29",
-      "routes": [
-        "opencode-go/longcat-2.5"
-      ],
-      "providers": [
-        "opencode-go"
-      ],
-      "counted": true,
-      "not_counted_reason": null,
-      "window": {
-        "from": "2026-12-28",
-        "to": "2026-12-29"
-      },
-      "decided": 11,
-      "runs_checked": 10,
-      "runs_unchecked": 1,
-      "pass": 9,
-      "fail": 2,
-      "pass_rate": 0.8182,
-      "roles": [
-        "review-a",
-        "review-b"
-      ],
-      "tokens": null,
-      "tokens_note": "outcome database holds no token counts"
-    },
-    {
-      "model": {
         "key": "k3.2-flash",
         "canonical_id": null,
         "family": null
@@ -14663,6 +14528,141 @@
       "worst": null,
       "median": null,
       "tokens": null
+    },
+    {
+      "model": {
+        "key": "mimo-v2.6-flash",
+        "canonical_id": null,
+        "family": "Go"
+      },
+      "effort": "unrecorded",
+      "role_type": "review",
+      "area": "batch",
+      "suite": {
+        "id": "review",
+        "revision": null
+      },
+      "evidence_date": null,
+      "routes": [
+        "opencode-go/mimo-v2.6-flash"
+      ],
+      "counted": false,
+      "not_counted_reason": "route state is not complete",
+      "runs": [],
+      "n": 0,
+      "worst": null,
+      "median": null,
+      "tokens": null
+    },
+    {
+      "model": {
+        "key": "deepseek-v4.1-flash-1214",
+        "canonical_id": null,
+        "family": null
+      },
+      "effort": "high",
+      "role_type": "review",
+      "area": "real_work",
+      "suite": null,
+      "evidence_date": "2026-12-30",
+      "routes": [
+        "openkodo/deepseek-v4.1-flash-1214#high"
+      ],
+      "providers": [
+        "openkodo"
+      ],
+      "counted": true,
+      "not_counted_reason": null,
+      "window": {
+        "from": "2026-12-21",
+        "to": "2026-12-30"
+      },
+      "decided": 35,
+      "runs_checked": 21,
+      "runs_unchecked": 14,
+      "pass": 30,
+      "fail": 5,
+      "pass_rate": 0.8571,
+      "roles": [
+        "adversarial",
+        "review-a",
+        "review-b",
+        "review-c"
+      ],
+      "tokens": null,
+      "tokens_note": "outcome database holds no token counts"
+    },
+    {
+      "model": {
+        "key": "deepseek-flash",
+        "canonical_id": null,
+        "family": null
+      },
+      "effort": "default",
+      "role_type": "record",
+      "area": "real_work",
+      "suite": null,
+      "evidence_date": "2026-12-31",
+      "routes": [
+        "minimax-cn-coding-plan/DeepSeek-Flash"
+      ],
+      "providers": [
+        "minimax-cn-coding-plan"
+      ],
+      "counted": true,
+      "not_counted_reason": null,
+      "window": {
+        "from": "2026-12-26",
+        "to": "2026-12-31"
+      },
+      "decided": 38,
+      "runs_checked": 29,
+      "runs_unchecked": 9,
+      "pass": 38,
+      "fail": 0,
+      "pass_rate": 1.0,
+      "roles": [
+        "record",
+        "small"
+      ],
+      "tokens": null,
+      "tokens_note": "outcome database holds no token counts"
+    },
+    {
+      "model": {
+        "key": "longcat-2.5",
+        "canonical_id": null,
+        "family": null
+      },
+      "effort": "default",
+      "role_type": "review",
+      "area": "real_work",
+      "suite": null,
+      "evidence_date": "2026-12-29",
+      "routes": [
+        "opencode-go/longcat-2.5"
+      ],
+      "providers": [
+        "opencode-go"
+      ],
+      "counted": true,
+      "not_counted_reason": null,
+      "window": {
+        "from": "2026-12-28",
+        "to": "2026-12-29"
+      },
+      "decided": 11,
+      "runs_checked": 10,
+      "runs_unchecked": 1,
+      "pass": 9,
+      "fail": 2,
+      "pass_rate": 0.8182,
+      "roles": [
+        "review-a",
+        "review-b"
+      ],
+      "tokens": null,
+      "tokens_note": "outcome database holds no token counts"
     }
   ],
   "requests": [
