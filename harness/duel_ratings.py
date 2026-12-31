@@ -282,11 +282,26 @@ def apply_role_types(rows, table):
     return result
 
 
+# One model under several names, with one list price (checked 2026-12-31).
+# DeepSeek serves deepseek-flash with V4.1-Flash-1214. The eco and economy
+# offers have other prices and stay apart. resultrank.MODEL_ALIASES of the
+# picker holds the same model.
+MODEL_ALIASES = dict.fromkeys((
+    "deepseek-v4.1-flash", "deepseek-v4.1-flash-1214",
+    "deepseek-v4.1-flash-free", "deepseek-ai/deepseek-v4.1-flash"),
+    "deepseek-flash")
+
+
+def canonical(key):
+    return MODEL_ALIASES.get(key, key) if isinstance(key, str) else key
+
+
 def entry_identity(entry):
     model = entry.get("model") if isinstance(entry, dict) else None
     if not isinstance(model, dict):
         return None
-    identity = (entry.get("role_type"), model.get("key"), entry.get("effort"))
+    identity = (entry.get("role_type"), canonical(model.get("key")),
+                entry.get("effort"))
     return identity if all(isinstance(part, str) for part in identity) else None
 
 
@@ -310,13 +325,19 @@ def history_loss(published, rows, ratings, window):
         if not all(isinstance(side, dict) for side in sides):
             continue
         keys = [side_key(side) for side in sides]
-        if keys[0] == keys[1]:
-            continue
+        same = keys[0] == keys[1]
+        if same:
+            if sides[0].get("model_key") == sides[1].get("model_key"):
+                continue
+            # Two names of one model: the fit leaves this duel out, but a
+            # published entry of one name counted it. Hold it once.
+            keys = keys[:1]
         for key in keys:
             identity = (row.get("role_type"),) + key
             if all(isinstance(part, str) for part in identity):
                 held.setdefault(identity, []).append(
-                    (str(row.get("date"))[:10], row.get("counted") is True))
+                    (str(row.get("date"))[:10],
+                     row.get("counted") is True and not same))
     lost = []
     for entry in published:
         identity = entry_identity(entry)
@@ -393,7 +414,7 @@ def batch_scores(doc):
         model = row.get("model")
         if not isinstance(model, dict):
             continue
-        key = model.get("key")
+        key = canonical(model.get("key"))
         if not isinstance(key, str):
             continue
         if key not in scores or median > scores[key]:
@@ -402,7 +423,7 @@ def batch_scores(doc):
 
 
 def side_key(side):
-    return side.get("model_key"), side.get("effort")
+    return canonical(side.get("model_key")), side.get("effort")
 
 
 def select_duels(results, start_text, end_text):
@@ -595,7 +616,9 @@ def fit_ratings(results, export_date, batch_scores=None, seed=None, tokens=None,
         free_keys = set()
         for item in by_role[role_type]:
             for side in ("a", "b"):
-                if item["duel"].get(side, {}).get("free") is True:
+                got = item["duel"].get(side, {})
+                if got.get("free") is True and got.get("model_key") \
+                        not in MODEL_ALIASES:
                     free_keys.add(item[side])
 
         full = {index for index in range(size)
@@ -643,6 +666,15 @@ def fit_ratings(results, export_date, batch_scores=None, seed=None, tokens=None,
             })
             if provisional_min is not None:
                 output[-1]["provisional"] = index not in full
+
+    # The picker finds a rating by the model name of a route, so a pooled
+    # entry goes out once more under each other name that the duels hold.
+    names = {item["duel"][side]["model_key"]
+             for item in selected for side in ("a", "b")}
+    output += [dict(entry, model={"key": name}, alias_of=entry["model"]["key"])
+               for entry in list(output)
+               for name in sorted(names & set(MODEL_ALIASES))
+               if MODEL_ALIASES[name] == entry["model"]["key"]]
 
     output.sort(key=lambda entry: (
         entry["role_type"], entry["model"]["key"], entry["effort"]))

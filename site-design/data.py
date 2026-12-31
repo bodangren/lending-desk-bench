@@ -20,6 +20,10 @@ def key_of(route):
     base, _, eff = route.partition('#'); prov, _, m = base.partition('/')
     m = m.split('/')[-1].lower().replace(':free', '-free')
     return m, eff or 'default'
+def duel_key(route):   # the name of the duel ratings: one for the two names of one model
+    m, eff = key_of(route)
+    return D.canonical(m), eff
+def listed(fit): return [rate(r) for r in fit if r['role_type'] in RATING_JOB and 'alias_of' not in r]
 
 ev = json.load(open(Q + '/duels/evidence-local.json'))
 out = {'made': dt.datetime.now().astimezone().isoformat(timespec='minutes'), 'today': TODAY,
@@ -28,11 +32,11 @@ out = {'made': dt.datetime.now().astimezone().isoformat(timespec='minutes'), 'to
 # --- ratings now, and the ratings at the start of the week by the same fit
 def rate(r): return {'job': RATING_JOB[r['role_type']], 'key': r['model']['key'], 'effort': r['effort'], 'rating': r['rating'],
                      'low': r['low'], 'high': r['high'], 'duels': r['duels'], 'free': r['free'], 'firm': not r['provisional'], 'accepted': r['cost']['accepted']}
-out['ratings'] = [rate(r) for r in ev['ratings'] if r['role_type'] in RATING_JOB]
+out['ratings'] = listed(ev['ratings'])
 hist = [r for f in sorted(glob.glob(Q + '/duels/history/duel-results-*.json')) for r in json.load(open(f))['results']]
 rt = D.load_role_types(CFG + '/cost-order.json')
 old = D.fit_ratings(D.apply_role_types(D.merge_results([], hist), rt), '2026-12-24', D.batch_scores(ev), provisional_min=EARLY)
-out['before'] = [rate(r) for r in old if r['role_type'] in RATING_JOB]
+out['before'] = listed(old)
 
 # --- duels since 25 December
 c = ro(Q + '/duels/duels.sqlite'); c.row_factory = sqlite3.Row
@@ -105,7 +109,7 @@ for r in rows:
     if not j or not all(x is not None and x['pure'] == 1 and x['binding'] == 'bound' and x['child'] for x in s): continue
     if r['a_verdict'] not in ('pass', 'fail') or r['b_verdict'] not in ('pass', 'fail'): continue
     (ta, na), (tb, nb) = (model_time(x['child']) for x in s)
-    a, b = key_of(r['a_route']), key_of(r['b_route'])
+    a, b = duel_key(r['a_route']), duel_key(r['b_route'])
     if na >= 3 and nb >= 3 and ta > 0 and tb > 0 and a != b: pairs[j].append((a, b, math.log(ta / tb)))
 def fit_time(P):
     m = {k: 0.0 for p in P for k in p[:2]}; of = {k: [p for p in P if k in p[:2]] for k in m}
@@ -155,10 +159,10 @@ for r in rows:
     ok = all(sides.get((r['id'], s)) is not None and sides[(r['id'], s)]['binding'] == 'bound' and sides[(r['id'], s)]['pure'] == 1 for s in 'ab')
     live.append({'id': r['id'], 'date': r['created_at'][:10], 'role': r['role'], 'role_type': rt.get(r['role']), 'outcome': r['outcome'], 'counted': ok, **s2})
 wk = D.fit_ratings(live, TODAY, D.batch_scores(ev), provisional_min=EARLY)
-out['weekfit'] = [rate(r) for r in wk if r['role_type'] in RATING_JOB]
+out['weekfit'] = listed(wk)
 both = D.fit_ratings(D.apply_role_types(D.merge_results(live, hist), rt), ev['ratings_window']['to'], D.batch_scores(ev), provisional_min=EARLY)
 now = {(r['job'], r['key'], r['effort']): (r['rating'], r['duels']) for r in out['ratings']}
-mine = {(RATING_JOB[r['role_type']], r['model']['key'], r['effort']): (r['rating'], r['duels']) for r in both if r['role_type'] in RATING_JOB}
+mine = {(RATING_JOB[r['role_type']], r['model']['key'], r['effort']): (r['rating'], r['duels']) for r in both if r['role_type'] in RATING_JOB and 'alias_of' not in r}
 out['refit_equal'] = now == mine
 print('refit from sqlite + history equals the stored ratings:', out['refit_equal'], [(k, now.get(k), mine.get(k)) for k in now if now[k] != mine.get(k)][:5])
 
@@ -179,7 +183,7 @@ for role, date, routes in past:
     j = RATING_JOB.get(rt.get(role))
     if not j or not date or not ev['ratings_window']['from'] <= date[:10] <= ev['ratings_window']['to']: continue
     for route in filter(None, routes):
-        t = tested.setdefault('|'.join((j,) + key_of(route)), {'via': set(), 'to': ''})
+        t = tested.setdefault('|'.join((j,) + duel_key(route)), {'via': set(), 'to': ''})
         t['via'].add(route.partition('/')[0]); t['to'] = max(t['to'], date[:10])
 out['tested'] = {k: {'via': sorted(v['via']), 'to': v['to']} for k, v in tested.items()}
 

@@ -91,7 +91,7 @@ def scores(rows):
     for r in sorted(rows, key=lambda r: -r['duels']):
         if r['job'] not in ('building', 'reviewing', 'tests'): continue
         rc = d['records'].get('|'.join((r['job'], r['key'], r['effort'])), {})
-        x = {'s': elo(r['rating']), 'lo': elo(r['low']), 'hi': elo(r['high']), 'n': r['duels'], 'firm': r['firm'], 'id': r['key'] + '|' + r['effort'], 'close': d['close'].get('|'.join((r['job'], r['key'], r['effort'])), []), 'set': ('free offer, ' if r['key'] == 'subq-savant-1.4-free' else NAME[canon(r['key'])] + ', ' if ROW(r['key']) != canon(r['key']) else '') + EFF[r['effort']],
+        x = {'s': elo(r['rating']), 'lo': elo(r['low']), 'hi': elo(r['high']), 'n': r['duels'], 'firm': r['firm'], 'id': r['key'] + '|' + r['effort'], 'close': d['close'].get('|'.join((r['job'], r['key'], r['effort'])), []), 'set': ('free offer, ' if r['key'] == 'subq-savant-1.4-free' else '') + EFF[r['effort']],
              'w': sum(v[0] for v in rc.values()), 't': sum(v[1] for v in rc.values()), 'l': sum(v[2] for v in rc.values())}
         assert x['w'] + x['t'] + x['l'] == x['n'], (r, x)
         seen = d['tested'].get('|'.join((r['job'], r['key'], r['effort'])))
