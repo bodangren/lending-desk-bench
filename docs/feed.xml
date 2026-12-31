@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom"><title>What a Task Costs</title><id>https://bodangren.github.io/what-a-task-costs/</id><link href="https://bodangren.github.io/what-a-task-costs/"/><link rel="self" href="https://bodangren.github.io/what-a-task-costs/feed.xml"/><author><name>What a Task Costs</name></author><updated>2026-12-31T00:00:00Z</updated><entry><title>2026-12-31: 9 changes</title><id>https://bodangren.github.io/what-a-task-costs/#2026-12-31</id><link href="https://bodangren.github.io/what-a-task-costs/"/><updated>2026-12-31T00:00:00Z</updated><content type="text">First publication of What a Task Costs.
+<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom"><title>What a Task Costs</title><id>https://bodangren.github.io/what-a-task-costs/</id><link href="https://bodangren.github.io/what-a-task-costs/"/><link rel="self" href="https://bodangren.github.io/what-a-task-costs/feed.xml"/><author><name>What a Task Costs</name></author><updated>2026-12-31T00:00:00Z</updated><entry><title>2026-12-31: 29 changes</title><id>https://bodangren.github.io/what-a-task-costs/#2026-12-31</id><link href="https://bodangren.github.io/what-a-task-costs/"/><updated>2026-12-31T00:00:00Z</updated><content type="text">First publication of What a Task Costs.
 Beam 1.0, reviewing: score 1522, was 1508
 Claude Opus, reviewing: score 1503, was 1502
 Claude Sonnet, reviewing: score 1553, was 1552
@@ -6,4 +6,24 @@ DeepSeek V4.1 Flash Eco, reviewing: score 1516, was 1515
 GLM-5.3, reviewing: score 1449, was 1451
 Kimi K3.2 Flash, reviewing: score 1504, was 1503
 Kimi for Coding, reviewing: score 1495, was 1493
-Muse Ember 1.1, reviewing: score 1473, was 1472</content></entry></feed>
+Muse Ember 1.1, reviewing: score 1473, was 1472
+Beam 1.0, building: score 1458, was 1457
+Beam 1.0, reviewing: score 1530, was 1522
+Claude Haiku, building: score 1527, was 1526
+Claude Sonnet, building: score 1591, was 1585
+Claude Sonnet, reviewing: score 1554, was 1553
+DeepSeek V4.1 Flash Eco, building: score 1578, was 1577
+DeepSeek V4.1 Flash, building: score 1589, was 1588
+GLM-5.3 Flash, building: score 1435, was 1434
+GLM-5.3, reviewing: score 1448, was 1449
+Hy4.1 Flash, building: score 1507, was 1506
+Iceman, building: score 1486, was 1499
+Iceman, reviewing: score 1491, was 1490
+Iceman, tests: score 1403, was 1390
+Kimi K3.2 Flash, building: score 1501, was 1498
+Kimi K3.2 Flash, reviewing: score 1505, was 1504
+Kimi for Coding, reviewing: score 1497, was 1495
+MiniMax M3.1 Flash, building: score 1252, was 1251
+MiniMax M4, reviewing: score 1477, was 1478
+Muse Ember 1.1, reviewing: score 1474, was 1473
+SubQ Savant 1.4, building: score 1480, was 1484</content></entry></feed>
