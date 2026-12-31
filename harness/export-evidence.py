@@ -15,6 +15,7 @@ input, a failed read, or a dirty tree; 1 means an internal error.
 
 import argparse
 import hashlib
+import importlib.util
 import json
 import math
 import os
@@ -24,6 +25,16 @@ import subprocess
 import sys
 import tempfile
 from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+_HERE = Path(__file__).resolve().parent
+keep = None
+if (_HERE / "keep_published.py").is_file():
+    _spec = importlib.util.spec_from_file_location("keep_published", _HERE / "keep_published.py")
+    keep = importlib.util.module_from_spec(_spec)
+    _spec.loader.exec_module(keep)
+elif (_HERE / "generate-model-pages.py").is_file():
+    raise SystemExit("harness/keep_published.py is required for a full export")
 
 SCHEMA = "bench-evidence/1"
 SUITE_IDS = ("build", "bugfix", "tests", "change", "review", "docs-and-ops")
@@ -989,10 +1000,12 @@ def benchmark_defect(entry):
     return None
 
 
-def benchmark_rows(models, catalog, prev_rows_list, current_rev, runs_dir):
+def benchmark_rows(models, catalog, prev_rows_list, current_rev, runs_dir, protected=None):
     rows = []
     for entry in models:
         if not isinstance(entry, dict):
+            continue
+        if protected and protected.intersection(keep.run_ids(entry)):
             continue
         route = entry.get("provider_model")
         if not isinstance(route, str) or route == "":
@@ -1075,7 +1088,7 @@ def tracks_defect(entry):
     return None
 
 
-def tracks_rows(tracks_doc, catalog, prev_rows_list, current_rev, runs_dir):
+def tracks_rows(tracks_doc, catalog, prev_rows_list, current_rev, runs_dir, protected=None):
     rows = []
     tracks = tracks_doc.get("tracks")
     if not isinstance(tracks, dict):
@@ -1095,6 +1108,8 @@ def tracks_rows(tracks_doc, catalog, prev_rows_list, current_rev, runs_dir):
             raise Fail("tracks: wrong shape in suite %s" % suite_id)
         for entry in models:
             if not isinstance(entry, dict):
+                continue
+            if protected and protected.intersection(keep.run_ids(entry)):
                 continue
             route = entry.get("model")
             if not isinstance(route, str) or route == "":
@@ -2593,11 +2608,17 @@ def build_document(args, script_harness, repo, home):
         else:
             real_doc = require_dict(load_json_file(real_work_path, "real-work"), "real-work")
 
+    protected = set()
+    if keep:
+        for row in prev_rows_list:
+            if row.get("area") == "batch" and keep.kept(row, Path(runs_dir)):
+                protected.update(keep.run_ids(row))
+
     batch = []
     batch.extend(benchmark_rows(benchmark_doc.get("models", []), catalog,
-                                prev_rows_list, current_rev, runs_dir))
+                                prev_rows_list, current_rev, runs_dir, protected))
     batch.extend(tracks_rows(tracks_doc, catalog, prev_rows_list, current_rev,
-                             runs_dir))
+                             runs_dir, protected))
     batch.extend(review_rows(review_doc, catalog, prev_rows_list))
     real_rows, _window = real_work_rows(real_doc, catalog, prev_rows_list, family_routes)
 
@@ -2608,7 +2629,9 @@ def build_document(args, script_harness, repo, home):
 
     if len(routed) == 0:
         force_no_evidence(rows)
-    else:
+    if keep and prev_rows_list:
+        rows = keep.merge_evidence(prev_rows_list, rows, runs_dir)
+    if routed:
         rows.extend(coverage_rows(rows, routed, catalog))
 
     weights = {}

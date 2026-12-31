@@ -8,9 +8,8 @@
 # Do not install these units in this track.
 # The timer runs every night at 01:00 local time. Each day is a UTC date.
 # The job commits only docs/ and pushes main as a fast-forward (D16). A guard
-# stop with zero runs still publishes the site data (D15). A machine that lacks
-# a run of the published board skips before any call, export, or publish. A
-# pinned skip day still writes the day record and runs the watch, the export, and the
+# stop with zero runs still publishes the site data (D15). A pinned skip day
+# still writes the day record and runs the watch, the export, and the
 # publication; it exits 3, or 0 after a push (FR-25).
 # Exit codes of a live run (D19): 0 for a full day with a passed push, 3 for a
 # skip, and 1, 2, 130, or 143 for a failure. A live run sends one line to the
@@ -221,9 +220,20 @@ daily_notify() {
     return 0
   fi
   line="${line:0:300}"
+  local last_skip="$DAYS_DIR/last-skip" skip=""
+  if [ "$rc" -eq 3 ] && [ -n "$SKIP_REASON" ]; then
+    skip="$SKIP_REASON"
+    if [ -f "$last_skip" ] && [ "$(cat "$last_skip")" = "$skip" ]; then
+      echo "DAILY NOTIFY skipped: same reason"
+      return 0
+    fi
+  else
+    rm -f "$last_skip"
+  fi
   if [ -n "${BENCH_DAILY_NOTIFY_CMD:-}" ]; then
     echo "DAILY NOTIFY $line"
     "$BENCH_DAILY_NOTIFY_CMD" "$line" >/dev/null 2>&1 || send_rc=$?
+    if [ "$send_rc" -eq 0 ] && [ -n "$skip" ]; then mkdir -p "$DAYS_DIR" && printf '%s\n' "$skip" > "$last_skip"; fi
     if [ "$send_rc" -ne 0 ]; then echo "DAILY NOTIFY failed: the notice command exited $send_rc"; fi
     return 0
   fi
@@ -265,6 +275,8 @@ try {
     echo "DAILY NOTIFY failed: the send timed out"
   elif [ "$send_rc" -ne 0 ]; then
     echo "DAILY NOTIFY failed: openchamber exited $send_rc"
+  elif [ -n "$skip" ]; then
+    mkdir -p "$DAYS_DIR" && printf '%s\n' "$skip" > "$last_skip"
   fi
   return 0
 }
@@ -404,9 +416,19 @@ publication_scan() {
   return 0
 }
 
-# Stage the allowlisted files, commit them, and check the complete outgoing
-# range. Exit 2 means no generated file changed; exit 3 means a leak; exit 1
-# means a failed check.
+publication_keep() {
+  local published="$PUBLISH_SCAN/published" name path files
+  mkdir -p "$published" || return 1
+  files="$(git ls-tree --name-only "$PUBLISH_BASE" -- docs/assets/data/)" || return 1
+  for name in benchmark tracks bugfix evidence real-work review model-guide; do
+    path="docs/assets/data/$name.json"
+    if grep -Fxq "$path" <<< "$files"; then
+      git show "$PUBLISH_BASE:$path" > "$published/$name.json" || return 1
+    fi
+  done
+  python3 "$H/check-kept.py" "$published" "$PUB_WT/docs/assets/data" --runs "$RUNS_ROOT"
+}
+
 publication_prepare() {
   local rc
   if ! publication_build "$PUBLISH_BASE"; then return 1; fi
@@ -424,6 +446,7 @@ publication_prepare() {
   publication_scan "$PUBLISH_BASE" "$DOCS_SHA"
   rc=$?
   if [ "$rc" -ne 0 ]; then return "$rc"; fi
+  publication_keep || return 4
   return 0
 }
 
@@ -597,37 +620,6 @@ if [ "$DRY_RUN" != "1" ] && [ "$PUBLISH" != "0" ]; then
     echo "DAILY END $(date -Is)"
     exit 1
   fi
-fi
-
-# ---- Data gate ------------------------------------------------------------------
-# The export rebuilds the public data from the run folders. A machine that lacks
-# a run of the published board would publish less than the site holds now.
-# A runs folder from the caller has no tie to the board of this checkout.
-MISSING_RUNS=""
-if [ -z "${BENCH_RUNS_ROOT:-}" ] || [ -n "${BENCH_DAILY_BOARD:-}" ]; then
-  MISSING_RUNS="$(node -e '
-const fs = require("node:fs");
-const path = require("node:path");
-let board;
-try { board = JSON.parse(fs.readFileSync(process.argv[1], "utf8")); } catch { process.exit(0); }
-const ids = new Set();
-const walk = (value) => {
-  if (typeof value === "string") {
-    if (/^[a-z]-[A-Za-z0-9._-]+-\d{4}w\d{2}-r\d+$/.test(value)) ids.add(value);
-  } else if (value !== null && typeof value === "object") {
-    Object.values(value).forEach(walk);
-  }
-};
-walk(board);
-const missing = [...ids].filter((id) => !fs.existsSync(path.join(process.argv[2], id)));
-if (missing.length) process.stdout.write(missing.length + " of " + ids.size);
-' "${BENCH_DAILY_BOARD:-$ROOT/docs/assets/data/benchmark.json}" "$RUNS_ROOT")"
-fi
-if [ -n "$MISSING_RUNS" ]; then
-  SKIP_REASON="data: $MISSING_RUNS published runs are not on this machine"
-  echo "DAILY SKIP $SKIP_REASON"
-  echo "DAILY END $(date -Is)"
-  exit "$SKIP_RC"
 fi
 
 # ---- Unit start gate (D28) ------------------------------------------------------
@@ -1144,7 +1136,10 @@ fs.writeFileSync(process.argv[2], JSON.stringify(pick, null, 2) + "\n");
     cd "$H"
     WEEK="$WEEK" ./rescore-doctor.sh
     ./recost.sh
-    python3 "$H/export-site-data.py"
+    if ! python3 "$H/export-site-data.py"; then
+      daily_fail "site: export failed"
+      exit 1
+    fi
     ./cleanup.sh
   fi
 
@@ -1426,7 +1421,7 @@ fi
 publication_prepare
 PREP_RC=$?
 if [ "$PREP_RC" -eq 2 ]; then publish_none_exit; fi
-if [ "$PREP_RC" -eq 3 ] && [ "$INGEST_PUBLISH" -eq 1 ] && [ "${#BENCH_PATHS[@]}" -gt 0 ]; then
+if { [ "$PREP_RC" -eq 3 ] || [ "$PREP_RC" -eq 4 ]; } && [ "$INGEST_PUBLISH" -eq 1 ] && [ "${#BENCH_PATHS[@]}" -gt 0 ]; then
   echo "DAILY INGEST SKIPPED"
   INGEST_PUBLISH=0
   PUBLISH_PATHS=("${BENCH_PATHS[@]}")
@@ -1437,6 +1432,8 @@ if [ "$PREP_RC" -eq 2 ]; then publish_none_exit; fi
 if [ "$PREP_RC" -ne 0 ]; then
   if [ "$PREP_RC" -eq 3 ]; then
     daily_fail "publish: leak in the publication candidate"
+  elif [ "$PREP_RC" -eq 4 ]; then
+    daily_fail "publish: published row check failed"
   else
     daily_fail "publish: candidate construction failed"
   fi

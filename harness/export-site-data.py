@@ -47,6 +47,14 @@ elif _FULL_HARNESS_MARKER.is_file():
         "refusing to write an export without the domain trust block"
     )
 
+keep = None
+if (_HERE / "keep_published.py").is_file():
+    _spec = importlib.util.spec_from_file_location("keep_published", _HERE / "keep_published.py")
+    keep = importlib.util.module_from_spec(_spec)
+    _spec.loader.exec_module(keep)
+elif _FULL_HARNESS_MARKER.is_file():
+    raise SystemExit("harness/keep_published.py is required for a full export")
+
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "docs" / "assets" / "data" / "benchmark.json"
 GATE = 0.9
@@ -742,7 +750,7 @@ TRACK_PREFIXES = {"bugfix": "bf-", "tests": "tt-", "change": "ch-", "docs-and-op
 TRACK_EVIDENCE = {"bugfix": "repair", "tests": "mutation", "change": "change", "docs-and-ops": "docs_ops"}
 
 
-def load_track_rows(track: str, series: str = RANKED_SERIES) -> list[dict]:
+def load_track_rows(track: str, series: str = RANKED_SERIES, excluded=()) -> list[dict]:
     """Rows for one variant track: the latest week per model and arm, repeats grouped.
 
     The default series is the ranked one. The legacy Pi series is loaded as
@@ -755,7 +763,7 @@ def load_track_rows(track: str, series: str = RANKED_SERIES) -> list[dict]:
     grouped: dict[tuple[str, str], list[Path]] = {}
     for path in runs_dir.iterdir():
         match = pattern.match(path.name)
-        if match and (path / "artifacts" / "score.json").exists():
+        if match and path.name not in excluded and (path / "artifacts" / "score.json").exists():
             grouped.setdefault((match.group(2), match.group(1)), []).append(path)
     rows = []
     for (slug, arm), paths in sorted(grouped.items()):
@@ -884,6 +892,24 @@ def domain_trust_block(pricing: dict) -> dict:
 
 
 def main() -> None:
+    tracks_out = OUT.parent / "tracks.json"
+    bugfix_out = OUT.parent / "bugfix.json"
+    previous = {}
+    excluded = set()
+    for path in (OUT, tracks_out, bugfix_out):
+        if keep and path.is_file():
+            previous[path] = json.loads(path.read_text(encoding="utf8"))
+            for group in keep.site_groups(previous[path]):
+                for row in group:
+                    if keep.kept(row, ROOT / "runs"):
+                        excluded.update(keep.run_ids(row))
+
+    def write(path, data):
+        if keep:
+            keep.write_site(path, data, previous.get(path, {}), ROOT / "runs")
+        else:
+            path.write_text(json.dumps(data, indent=2) + "\n", encoding="utf8")
+
     pricing = load_go_pricing()
     snapshot_source = newest_snapshot_source()
     models = []
@@ -891,8 +917,8 @@ def main() -> None:
     for model_id, spec in batch_models(pricing):
         slug = slugify(model_id)
         arm_runs = {
-            "a": find_arm_runs("a", slug),
-            "b": find_arm_runs("b", slug),
+            arm: [run for run in find_arm_runs(arm, slug) if run.name not in excluded]
+            for arm in ("a", "b")
         }
         # The ranking holds the OpenCode series only (spec FR-8).
         ranked_runs = {arm: series_runs(runs, RANKED_SERIES) for arm, runs in arm_runs.items()}
@@ -1022,7 +1048,7 @@ def main() -> None:
     }
 
     OUT.parent.mkdir(parents=True, exist_ok=True)
-    OUT.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf8")
+    write(OUT, payload)
     print(f"wrote {OUT}")
     track_weights = {
         "bugfix": {"repair": 0.45, "regression": 0.2, "robustness": 0.15, "adherence": 0.1, "quality": 0.1},
@@ -1030,10 +1056,9 @@ def main() -> None:
         "change": {"change": 0.45, "regression": 0.25, "robustness": 0.1, "adherence": 0.1, "quality": 0.1},
         "docs-and-ops": {"documentation": 0.4, "operations": 0.4, "adherence": 0.1, "quality": 0.1},
     }
-    tracks = {track: load_track_rows(track) for track in TRACK_PREFIXES}
-    track_history = {track: load_track_rows(track, EXECUTOR_PI) for track in TRACK_PREFIXES}
-    tracks_out = OUT.parent / "tracks.json"
-    tracks_out.write_text(json.dumps({
+    tracks = {track: load_track_rows(track, excluded=excluded) for track in TRACK_PREFIXES}
+    track_history = {track: load_track_rows(track, EXECUTOR_PI, excluded) for track in TRACK_PREFIXES}
+    write(tracks_out, {
         "schema": 1,
         "generated_at": time.strftime("%Y-%m-%dT%H:%M:%S"),
         "executor": {
@@ -1054,11 +1079,10 @@ def main() -> None:
                 for track, rows in track_history.items()
             },
         },
-    }, indent=2) + "\n", encoding="utf8")
+    })
     print(f"wrote {tracks_out} ({', '.join(f'{t}={len(r)}' for t, r in tracks.items())})")
     # bugfix.json keeps its schema-1 shape for existing readers.
-    bugfix_out = OUT.parent / "bugfix.json"
-    bugfix_out.write_text(json.dumps({
+    write(bugfix_out, {
         "schema": 1,
         "track": "bugfix",
         "generated_at": time.strftime("%Y-%m-%dT%H:%M:%S"),
@@ -1073,7 +1097,7 @@ def main() -> None:
             "label": "History: Pi executor (not ranked)",
             "models": track_history["bugfix"],
         },
-    }, indent=2) + "\n", encoding="utf8")
+    })
     for m in models:
         go = m.get("go") or {}
         pct = go.get("monthly_pct")

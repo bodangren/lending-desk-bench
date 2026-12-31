@@ -439,6 +439,16 @@ describe("publish and notice", () => {
     expect(sent[0], `${D18}: the SKIP line must name the monthly reason`).toContain("go-guard monthly used 100 percent");
   });
 
+  caseOf("repeated skips send one notice until a failure", f => {
+    const env = { BENCH_MEM_WAIT_S: "0", BENCH_DAILY_MEM_START_MB: "20000" };
+    expect(runJob(f, { env }).status).toBe(3);
+    expect(runJob(f, { env }).stdout).toContain("DAILY NOTIFY skipped: same reason");
+    expect(sinkLines(f)).toHaveLength(1);
+    expect(runJob(f, { env: { BENCH_MEMINFO: join(f.root, "absent") } }).status).toBe(1);
+    expect(runJob(f, { env }).status).toBe(3);
+    expect(sinkLines(f)).toHaveLength(3);
+  });
+
   caseOf("N16 weekly 80.0001: the day still stops with the weekly reason", f => {
     writeQuota(f, 80.0001, 10);
     const r = runJob(f);

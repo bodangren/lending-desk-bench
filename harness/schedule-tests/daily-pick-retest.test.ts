@@ -812,6 +812,8 @@ function jobFixture(): JobFixture {
   copyFileSync(join(HARNESS, "opencode-host.sh"), join(repo, "harness/opencode-host.sh"));
   mkdirSync(join(repo, "harness/model-guide"), { recursive: true });
   copyFileSync(join(HARNESS, "model-guide/leak-check.ts"), join(repo, "harness/model-guide/leak-check.ts"));
+  for (const name of ["check-kept.py", "keep_published.py"])
+    copyFileSync(join(HARNESS, name), join(repo, "harness", name));
   for (const name of ["daily-pick.ts", "go-cost.ts", "candidate-contract.ts", "package.json", "toolchain.sh"])
     symlinkSync(join(HARNESS, name), join(repo, "harness", name));
   symlinkSync(join(HARNESS, "node_modules"), join(repo, "harness/node_modules"));

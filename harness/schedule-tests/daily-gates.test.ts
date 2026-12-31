@@ -1,4 +1,3 @@
-// The data gate and the pace gate of the nightly job.
 import { spawnSync } from "node:child_process";
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -24,14 +23,13 @@ function job(name: string, env: Record<string, string>) {
   });
 }
 
-describe("data gate", () => {
-  it("skips before any call when a published run is missing here", () => {
+describe("published data", () => {
+  it("continues when a published run is missing here", () => {
     const board = join(ROOT, "board.json");
     writeFileSync(board, JSON.stringify({ models: [{ id: "model-one", repeats: { runs: [RUN] } }] }));
-    const run = job("missing", { BENCH_DAILY_BOARD: board });
-    expect(run.stdout).toContain("DAILY SKIP data: 1 of 1 published runs are not on this machine");
-    expect(run.stdout).not.toContain("DAILY OPENCODE_HOME");
-    expect(run.stdout).not.toContain("DAILY CATCHUP");
+    const run = job("missing", { BENCH_DAILY_BOARD: board, BENCH_MEMINFO: join(ROOT, "missing-memory") });
+    expect(run.stdout).not.toContain("DAILY SKIP data:");
+    expect(run.stderr).toContain("DAILY FAIL memory:");
   });
 });
 

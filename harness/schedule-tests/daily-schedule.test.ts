@@ -54,6 +54,8 @@ afterAll(() => {
 
 function json(path: string, value: unknown) { writeFileSync(path, JSON.stringify(value) + "\n"); }
 function copyRoutineScripts(repo: string) {
+  for (const name of ["check-kept.py", "keep_published.py"])
+    copyFileSync(join(HARNESS, name), join(repo, "harness", name));
   copyFileSync(join(HARNESS, "watch-catalog.py"), join(repo, "harness/watch-catalog.py"));
   writeFileSync(join(repo, "harness/export-evidence.py"), "import sys\nsys.exit(0)\n");
 }
