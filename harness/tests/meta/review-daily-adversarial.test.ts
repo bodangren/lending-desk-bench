@@ -538,6 +538,8 @@ function jobFixture(): Job {
   copyFileSync(join(HARNESS, "opencode-host.sh"), join(repo, "harness/opencode-host.sh"));
   copyFileSync(join(HARNESS, "ark-provider.sh"), join(repo, "harness/ark-provider.sh"));
   copyFileSync(join(HARNESS, "model-guide/leak-check.ts"), join(repo, "harness/model-guide/leak-check.ts"));
+  for (const name of ["check-kept.py", "keep_published.py"])
+    copyFileSync(join(HARNESS, name), join(repo, "harness", name));
   for (const name of ["daily-pick.ts", "go-cost.ts", "candidate-contract.ts", "package.json", "toolchain.sh"]) {
     symlinkSync(join(HARNESS, name), join(repo, "harness", name));
   }
@@ -547,7 +549,7 @@ function jobFixture(): Job {
   script(join(repo, "harness/model-guide/review-set.ts"), REVIEW_STUB);
   mkdirSync(join(repo, DATA), { recursive: true });
   writeFileSync(join(repo, "docs/index.html"), "<html></html>\n");
-  writeFileSync(join(repo, `${DATA}/evidence.json`), `${JSON.stringify({ schema: "bench-evidence/1", revision: 1 })}\n`);
+  writeFileSync(join(repo, `${DATA}/evidence.json`), `${JSON.stringify({ schema: "bench-evidence/1", revision: 1, rows: [] })}\n`);
   const j = {
     root, repo, origin, home, bin, runs, days, pricing, catalog, served,
     quota: join(root, "quota.cjs"), batch: join(root, "batch.cjs"), notify: join(root, "notify.sh"),

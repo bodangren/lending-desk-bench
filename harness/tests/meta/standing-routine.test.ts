@@ -431,7 +431,7 @@ if mode == "exit2":
     print("SR_STUB_EXPORT_FAIL catalog", file=sys.stderr)
     sys.exit(2)
 if mode == "write":
-    write_doc({"schema": "bench-evidence/1", "revision": 99, "stub": "SR_STUB_WRITE"})
+    write_doc({"schema": "bench-evidence/1", "revision": 99, "rows": [], "stub": "SR_STUB_WRITE"})
 elif mode == "same":
     # A clean exporter that reports no content change and writes no byte.
     sys.exit(0)
@@ -496,6 +496,8 @@ function fixture(): Fixture {
   copyFileSync(join(HARNESS, "opencode-host.sh"), join(repo, "harness/opencode-host.sh"));
   copyFileSync(join(HARNESS, "ark-provider.sh"), join(repo, "harness/ark-provider.sh"));
   copyFileSync(join(HARNESS, "model-guide/leak-check.ts"), join(repo, "harness/model-guide/leak-check.ts"));
+  for (const name of ["check-kept.py", "keep_published.py"])
+    copyFileSync(join(HARNESS, name), join(repo, "harness", name));
   for (const name of ["daily-pick.ts", "go-cost.ts", "candidate-contract.ts", "package.json", "toolchain.sh"])
     symlinkSync(join(HARNESS, name), join(repo, "harness", name));
   symlinkSync(join(HARNESS, "node_modules"), join(repo, "harness/node_modules"));
@@ -506,7 +508,7 @@ function fixture(): Fixture {
   script(join(repo, "harness/model-guide/review-set.ts"), REVIEW_STUB);
   mkdirSync(join(repo, "docs/assets/data"), { recursive: true });
   writeFileSync(join(repo, "docs/index.html"), "<html></html>\n");
-  writeFileSync(join(repo, "docs/assets/data/evidence.json"), JSON.stringify({ schema: "bench-evidence/1", revision: 1 }) + "\n");
+  writeFileSync(join(repo, "docs/assets/data/evidence.json"), JSON.stringify({ schema: "bench-evidence/1", revision: 1, rows: [] }) + "\n");
 
   git(["init", "-q", "-b", "main", repo], root, home);
   git(["init", "-q", "--bare", "-b", "main", origin], root, home);
