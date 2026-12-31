@@ -581,7 +581,7 @@ function originHead(j: Job): string {
 function runJob(j: Job): JobResult {
   const env: Record<string, string> = {
     PATH: `${j.bin}:${dirname(process.execPath)}:/usr/bin:/bin`,
-    HOME: j.home, TMPDIR: j.root, TSX_DISABLE_CACHE: "1", _BENCH_ENV_LOADED: "1",
+    HOME: j.home, TMPDIR: j.root, TSX_DISABLE_CACHE: "1", _BENCH_ENV_LOADED: "1", VITEST: "1",
     GIT_CONFIG_GLOBAL: "/dev/null", GIT_CONFIG_SYSTEM: "/dev/null",
     BENCH_RUNS_ROOT: j.runs, BENCH_PRICING_PATH: j.pricing, BENCH_DAILY_DIR: j.days,
     BENCH_DAILY_DATE: DATE, BENCH_DAILY_LOCAL_DATE: DATE, BENCH_DAILY_NOW: "01:00",
@@ -800,6 +800,7 @@ function runRealDay(
 ): { r: JobResult; argv: string[][]; before: string } {
   if (opts.cronText !== undefined) writeFileSync(join(j.repo, "harness/cron-daily.sh"), opts.cronText);
   copyFileSync(EXPORTER, join(j.repo, "harness/export-evidence-real.py"));
+  cpSync(RUNS_FIXTURE, j.runs, { recursive: true });
   copyFileSync(join(HARNESS, "model-guide/real-work.ts"), join(j.repo, "harness/model-guide/real-work.ts"));
   copyFileSync(join(HARNESS, "revisions.ts"), join(j.repo, "harness/revisions.ts"));
   const inputs: Record<string, string> = {
@@ -816,7 +817,7 @@ function runRealDay(
   mkdirSync(join(j.home, ".config/ra-quota"), { recursive: true });
   copyFileSync(join(FIX, "routes.json"), join(j.home, ".config/ra-quota/routes.json"));
   for (const rel of [`${DATA}/bugfix.json`, `${DATA}/model-guide.json`]) {
-    if (!existsSync(join(j.repo, rel))) writeFileSync(join(j.repo, rel), "{}\n");
+    if (!existsSync(join(j.repo, rel))) writeFileSync(join(j.repo, rel), rel.endsWith("model-guide.json") ? '{"rows":[]}\n' : "{}\n");
   }
   writeFileSync(join(j.repo, UNRELATED_TXT), "unrelated tracked text\n");
   realIngest(j, join(j.root, "ingest-log.txt"), opts.rewriteReview);

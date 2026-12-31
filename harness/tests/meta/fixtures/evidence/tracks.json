@@ -9,6 +9,7 @@
       "models": [
         {
           "slug": "alpha-1",
+          "arm": "a",
           "model": "opencode-go/alpha-1#high",
           "total": 88,
           "fixture_revision": 2,
@@ -35,6 +36,7 @@
       "models": [
         {
           "slug": "alpha-1",
+          "arm": "a",
           "model": "opencode-go/alpha-1#high",
           "total": 92,
           "fixture_revision": 2,
@@ -59,6 +61,7 @@
       "models": [
         {
           "slug": "beta-2",
+          "arm": "a",
           "model": "opencode-go/beta-2",
           "total": 75,
           "fixture_revision": 2,
@@ -83,6 +86,7 @@
       "models": [
         {
           "slug": "gamma-3",
+          "arm": "a",
           "model": "claude-agent/gamma-3#high",
           "total": 70,
           "fixture_revision": 2,

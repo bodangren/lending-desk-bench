@@ -44,8 +44,9 @@ const EXPORTER = resolve(HARNESS, "export-evidence.py");
 const REAL_WORK_TS = resolve(HARNESS, "model-guide/real-work.ts");
 const INGEST_PY = resolve(HARNESS, "model-guide/ingest.py");
 const REFERENCE = resolve(HARNESS, "model-guide/data/ra-outcomes-2026-11-17.json");
-// The one external checkout path. The Red test passes it through the env seam.
-const JOBS = "/home/daniebo/Desktop/advantage-pr/scripts/jobs";
+const JOBS = process.env.INGEST_OUTCOMES_JOBS || spawnSync("python3", [
+  "-I", "-c", "import runpy, sys; print(runpy.run_path(sys.argv[1])['JOBS_DEFAULT'])", INGEST_PY,
+], { encoding: "utf8" }).stdout.trim();
 const CLOCK: string = (JSON.parse(readFileSync(join(FIX, "expected.json"), "utf8")) as Json).clock;
 const FIVE_COLUMNS = ["id", "result", "role", "route", "started_at"];
 
@@ -671,7 +672,7 @@ describe("ADV-PC-8 the accepted count beside the known count through the real in
     const routes = join(root, "routes.json");
     const out = join(root, "out");
     // The child env holds no BENCH_TRACK and no NODE_OPTIONS (A11).
-    const env = childEnv(root, { TMPDIR: process.env.TMPDIR ?? "/tmp", NO_COLOR: "1" });
+    const env = childEnv(root, { TMPDIR: process.env.TMPDIR ?? "/tmp", NO_COLOR: "1", PYTHONDONTWRITEBYTECODE: "1" });
     const newOutcomesDb = spawnSync("python3", ["-c", [
       "import sys",
       "sys.path.insert(0, sys.argv[2])",

@@ -391,6 +391,8 @@ const TOP_KEYS = ["schema", "revision", "published_at", "bench_commit", "suites"
 const ALLOWED_KEYS = [...TOP_KEYS, "ratings_window", "real_work_filter"];
 const RATING_KEYS = ["cost", "duels", "effort", "free", "high", "low", "model", "rating", "role_type", "window"];
 const COST_KEYS = ["accepted", "tokens_in", "tokens_out"];
+const LOCAL_COST_KEYS = [...COST_KEYS, "tokens_cache_read", "runs", "runs_with_cost", "coverage",
+  "points_total", "points_runs", "points_per_accepted", "money_total", "money_runs", "usd_per_accepted"].sort();
 const SUITE_IDS = ["build", "bugfix", "tests", "change", "review", "docs-and-ops"];
 
 function validDateText(value: unknown): boolean {
@@ -426,7 +428,10 @@ function validateRatingsShape(value: unknown, bad: string[]): void {
       continue;
     }
     const entry = raw as Json;
-    if (JSON.stringify(Object.keys(entry).sort()) !== JSON.stringify(RATING_KEYS)) bad.push("rating keys");
+    const local = "provisional" in entry;
+    const keys = local ? [...RATING_KEYS, "provisional"].sort() : RATING_KEYS;
+    if (JSON.stringify(Object.keys(entry).sort()) !== JSON.stringify(keys)) bad.push("rating keys");
+    if (local && typeof entry.provisional !== "boolean") bad.push("rating provisional");
     const model = entry.model;
     if (model === null || typeof model !== "object" || Array.isArray(model)) {
       bad.push("rating model");
@@ -446,15 +451,25 @@ function validateRatingsShape(value: unknown, bad: string[]): void {
         && (entry.low > entry.rating || entry.rating > entry.high)) {
       bad.push("rating interval");
     }
-    if (!Number.isInteger(entry.duels) || entry.duels < 12) bad.push("rating duels");
+    if (!Number.isInteger(entry.duels) || entry.duels < (entry.provisional === true ? 4 : 12)) bad.push("rating duels");
     const cost = entry.cost;
     if (cost === null || typeof cost !== "object" || Array.isArray(cost)) {
       bad.push("rating cost");
     } else {
       const costDoc = cost as Json;
-      if (JSON.stringify(Object.keys(costDoc).sort()) !== JSON.stringify(COST_KEYS)) bad.push("rating cost keys");
+      const extended = local && "runs" in costDoc;
+      if (JSON.stringify(Object.keys(costDoc).sort()) !== JSON.stringify(extended ? LOCAL_COST_KEYS : COST_KEYS)) bad.push("rating cost keys");
+      if (extended) {
+        for (const field of ["runs", "runs_with_cost", "points_runs", "money_runs"]) {
+          if (!Number.isInteger(costDoc[field]) || costDoc[field] < 0 || costDoc[field] > costDoc.runs) bad.push(`rating cost ${field}`);
+        }
+        if (!Number.isFinite(costDoc.coverage) || costDoc.coverage < 0 || costDoc.coverage > 1) bad.push("rating cost coverage");
+        for (const field of ["points_total", "points_per_accepted", "money_total", "usd_per_accepted"]) {
+          if (costDoc[field] !== null && (!Number.isFinite(costDoc[field]) || costDoc[field] < 0)) bad.push(`rating cost ${field}`);
+        }
+      }
       if (!Number.isInteger(costDoc.accepted) || costDoc.accepted < 0) bad.push("rating cost accepted");
-      for (const field of ["tokens_in", "tokens_out"]) {
+      for (const field of extended ? ["tokens_in", "tokens_out", "tokens_cache_read"] : ["tokens_in", "tokens_out"]) {
         const tokenValue = costDoc[field];
         if (!(tokenValue === null || (Number.isInteger(tokenValue) && tokenValue >= 0))) {
           bad.push(`rating cost ${field}`);
@@ -3141,6 +3156,9 @@ describe("guards that pass at Red", () => {
         ["rating above high", (d) => { d.ratings[0].high = 0.4; }],
         ["rating duels type", (d) => { d.ratings[0].duels = 12.5; }],
         ["rating duels floor", (d) => { d.ratings[0].duels = 11; }],
+        ["provisional duels floor", (d) => { Object.assign(d.ratings[0], { provisional: true, duels: 3 }); }],
+        ["confirmed duels floor", (d) => { Object.assign(d.ratings[0], { provisional: false, duels: 11 }); }],
+        ["provisional type", (d) => { d.ratings[0].provisional = "true"; }],
         ["rating cost keys", (d) => { d.ratings[0].cost.extra = 1; }],
         ["rating cost not object", (d) => { d.ratings[0].cost = null; }],
         ["rating cost accepted", (d) => { d.ratings[0].cost.accepted = -1; }],
@@ -3158,7 +3176,7 @@ describe("guards that pass at Red", () => {
         ["ratings_window to", (d) => { d.ratings_window.to = "2026-9-20"; }],
         ["ratings_window order", (d) => { d.ratings_window.from = "2026-12-20"; }],
       ];
-      expect(badCopies.length).toBe(41);
+      expect(badCopies.length).toBe(44);
       for (const [label, mutate] of badCopies) {
         const copy = JSON.parse(JSON.stringify(good)) as Json;
         mutate(copy);

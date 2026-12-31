@@ -14,7 +14,7 @@ import { parseHistoryRows } from "../e2e/_scenario";
 let browser: Browser;
 
 beforeAll(async () => {
-  browser = await chromium.launch();
+  browser = await chromium.launch({ channel: "chrome" });
 }, 60_000);
 
 afterAll(async () => {

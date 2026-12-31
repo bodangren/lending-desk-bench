@@ -543,7 +543,7 @@ process.stdout.write(JSON.stringify({usage:{windows:{weekly:{usedPercent:81},mon
 function runJob(f: Fixture, mode: string, opts: { args?: string[]; env?: Record<string, string> } = {}): JobResult {
   const env: Record<string, string> = {
     PATH: `${f.bin}:${dirname(process.execPath)}:/usr/bin:/bin`,
-    HOME: f.home, TMPDIR: f.root, TSX_DISABLE_CACHE: "1", _BENCH_ENV_LOADED: "1",
+    HOME: f.home, TMPDIR: f.root, TSX_DISABLE_CACHE: "1", _BENCH_ENV_LOADED: "1", VITEST: "1",
     GIT_CONFIG_GLOBAL: "/dev/null", GIT_CONFIG_SYSTEM: "/dev/null",
     BENCH_RUNS_ROOT: f.runs, BENCH_PRICING_PATH: f.pricing, BENCH_DAILY_DIR: f.days,
     BENCH_DAILY_DATE: DATE, BENCH_DAILY_CATALOG: f.catalog, BENCH_DAILY_SERVED: f.served,
@@ -1543,6 +1543,7 @@ function installRealExporter(f: Fixture): void {
   copyFileSync(join(HARNESS, "model-guide/real-work.ts"), join(f.repo, "harness/model-guide/real-work.ts"));
   copyFileSync(join(HARNESS, "revisions.ts"), join(f.repo, "harness/revisions.ts"));
   cpSync(join(EVIDENCE_FIX, "runs"), join(f.repo, "runs"), { recursive: true });
+  cpSync(join(EVIDENCE_FIX, "runs"), f.runs, { recursive: true });
   const inputs: Record<string, string> = {
     "docs/assets/data/benchmark.json": "benchmark.json",
     "docs/assets/data/tracks.json": "tracks.json",
@@ -1595,7 +1596,7 @@ function seedRealEvidenceRepo(f: Fixture, localCommit: boolean): void {
   ingestRealRewriteStub(join(f.root, "advdt-ingest-log.txt"), f.repo);
   // The live tree tracks two more ingest outputs than the evidence fixtures hold.
   for (const rel of ["docs/assets/data/bugfix.json", "docs/assets/data/model-guide.json"]) {
-    if (!existsSync(join(f.repo, rel))) writeFileSync(join(f.repo, rel), "{}\n");
+    if (!existsSync(join(f.repo, rel))) writeFileSync(join(f.repo, rel), rel.endsWith("model-guide.json") ? '{"rows":[]}\n' : "{}\n");
   }
   git(["add", "-A"], f.repo, f.home);
   git(["commit", "-qm", "seed real evidence inputs"], f.repo, f.home);
@@ -1752,7 +1753,7 @@ PY
     installRealExporter(f);
     ingestDailyRewriteStub(join(f.root, "advdt-daily-ingest-log.txt"), f.repo);
     for (const rel of ["docs/assets/data/bugfix.json", "docs/assets/data/model-guide.json"]) {
-      if (!existsSync(join(f.repo, rel))) writeFileSync(join(f.repo, rel), "{}\n");
+      if (!existsSync(join(f.repo, rel))) writeFileSync(join(f.repo, rel), rel.endsWith("model-guide.json") ? '{"rows":[]}\n' : "{}\n");
     }
     for (const rel of extraTracked) writeFileSync(join(f.repo, rel), "seed\n");
     git(["add", "-A"], f.repo, f.home);

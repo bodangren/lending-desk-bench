@@ -130,13 +130,18 @@ describe("run.sh Go preflight wiring", () => {
     const logDir = makeTempTree();
     const fetchLog = join(logDir, "fetch.log");
     const fixture = prepareOpencodeRun("b");
+    const week = `test-${fixture.id}`;
+    const served = join(HARNESS, "..", "reports", `go-served-${week}.txt`);
     try {
       Object.assign(fixture.env, goPreflightEnv({ fetchLog }));
       delete fixture.env.BENCH_GO_SERVED_FILE;
+      fixture.env.WEEK = week;
+      writeFileSync(served, readFileSync(SERVED_FILE), { flag: "wx" });
       const result = fixture.execute();
       expect(result.status).toBeDefined();
       expect(readFetchLog(fetchLog).length, "the seam must not skip the preflight").toBeGreaterThanOrEqual(1);
     } finally {
+      rmSync(served, { force: true });
       fixture.cleanup();
       rmSync(logDir, { recursive: true, force: true });
     }
