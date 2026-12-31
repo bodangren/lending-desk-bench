@@ -80,3 +80,5 @@ footer summary{cursor:pointer;color:var(--ink);font-weight:600;padding:8px 0}foo
 .news .cols{display:grid;grid-template-columns:1fr 1fr;gap:0 34px}.news .plist li span:last-child{text-align:right}
 @media(max-width:700px){.answer,.news .cols{grid-template-columns:1fr}.answer section{padding:10px 14px}}
 .answer a{color:var(--ink)}
+.st th .th{display:block;min-height:42px;padding:4px 0;line-height:1.15;font-size:15px;color:var(--mut)}@media(max-width:820px){.st th .th{font-size:13.5px;font-stretch:78%}}
+@media(max-width:820px){.st.timed col.a{width:30%}.st.timed thead button,.st.timed th .th{font-size:12.5px;font-stretch:70%}.st.timed td,.st.timed th{padding-right:5px}.st.timed .v{font-size:19px}.st.timed .sm{font-size:12px}}

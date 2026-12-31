@@ -84,6 +84,66 @@ f = [x for x in f if x.startswith('2026')][-1]
 t = json.load(open(Q + '/cost/tariffs/' + f))
 out['go'] = {m: {'allow': v['allowance'], 'rates': v['rates'], 'tiers': v['tiers'], 'free': v['free']} for m, v in t['models'].items()}; out['go_read'] = t['valid_from'][:10]
 
+# --- task time and reply speed, from the session database. Only totals leave this block: no text, project or path.
+import math, random, statistics as S, time
+db = ro(os.environ.get('OPENCODE_DB') or H + '/.local/share/opencode/opencode.db')
+def model_time(session):
+    """Seconds that the model worked in the first turn, and its reply count. Command and test time is left out:
+    it depends on our machine, its load and the lock that lets one heavy test run at a time."""
+    total = n = 0
+    for typ, data in db.execute('select type,data from session_message where session_id=? order by seq', (session,)):
+        if n and typ in ('user', 'idle'): break
+        if typ != 'assistant': continue
+        t = json.loads(data).get('time', {})
+        if not t.get('completed'): continue
+        if not t.get('streamed'): return None, 0
+        total += t['streamed'] - t['created']; n += 1
+    return total / 1000, n
+pairs = C.defaultdict(list)   # job -> (side a, side b, log of the time ratio); both sides did the same task
+for r in rows:
+    j = JOB.get(r['role']); s = [sides.get((r['id'], x)) for x in 'ab']
+    if not j or not all(x is not None and x['pure'] == 1 and x['binding'] == 'bound' and x['child'] for x in s): continue
+    if r['a_verdict'] not in ('pass', 'fail') or r['b_verdict'] not in ('pass', 'fail'): continue
+    (ta, na), (tb, nb) = (model_time(x['child']) for x in s)
+    a, b = key_of(r['a_route']), key_of(r['b_route'])
+    if na >= 3 and nb >= 3 and ta > 0 and tb > 0 and a != b: pairs[j].append((a, b, math.log(ta / tb)))
+def fit_time(P):
+    m = {k: 0.0 for p in P for k in p[:2]}; of = {k: [p for p in P if k in p[:2]] for k in m}
+    for _ in range(100):
+        for k in m:
+            v = [p[2] + m[p[1]] if p[0] == k else m[p[0]] - p[2] for p in of[k]]
+            m[k] = sum(v) / (len(v) + .5)
+    return m
+out['task_time'] = {}
+for j, P in pairs.items():
+    n = C.Counter(k for p in P for k in p[:2]); shown = [k for k in n if n[k] >= 5]
+    if len(shown) < 2: continue
+    rnd = random.Random(1); m = fit_time(P); ref = S.mean(m[k] for k in shown); samples = C.defaultdict(list)
+    for _ in range(150):
+        b = fit_time([rnd.choice(P) for _ in P]); r0 = S.mean(b.get(k, 0) for k in shown)
+        for k in shown:
+            if k in b: samples[k].append(b[k] - r0)
+    for k in shown:
+        z = sorted(samples[k])
+        out['task_time']['|'.join((j,) + k)] = {'x': math.exp(m[k] - ref), 'lo': math.exp(z[len(z) // 10]), 'hi': math.exp(z[len(z) * 9 // 10]), 'n': n[k]}
+SPEED_DAYS = 30
+replies = C.defaultdict(lambda: C.defaultdict(lambda: ([], [])))   # (provider, model) -> day -> first token seconds, tokens a second
+for data, in db.execute("select data from session_message where type='assistant' and time_created>?", ((time.time() - SPEED_DAYS * 86400) * 1000,)):
+    if '"firstToken"' not in data: continue
+    x = json.loads(data); t = x.get('time', {}); k = x.get('tokens'); m = x.get('model', {})
+    if not k or x.get('error') or not t.get('firstToken') or not t.get('streamed'): continue
+    first, speed = replies[m.get('providerID'), m.get('id')][dt.date.fromtimestamp(t['created'] / 1000).isoformat()]
+    first.append((t['firstToken'] - t['created']) / 1000)
+    size, gen = k.get('output', 0) + k.get('reasoning', 0), (t['streamed'] - t['firstToken']) / 1000
+    if size >= 300 and gen >= 1: speed.append(size / gen)
+out['speed'] = []
+for (prov, model), days in sorted(replies.items(), key=lambda z: (str(z[0][0]), str(z[0][1]))):
+    full = {d: v for d, v in days.items() if len(v[0]) >= 100 and len(v[1]) >= 20}   # a day with few replies says little
+    if sum(len(v[0]) for v in full.values()) < 200: continue
+    ft = [S.median(v[0]) for v in full.values()]
+    out['speed'].append({'via': prov, 'key': model.lower().replace(':free', '-free'), 'first': S.median(ft), 'lo': min(ft), 'hi': max(ft),
+                         'tps': S.median(S.median(v[1]) for v in full.values()), 'from': min(full), 'to': max(full), 'days': len(full)})
+
 # --- ratings from the duels of this week only, for the period filter
 when = lambda t: dt.datetime.fromisoformat(t.replace('Z', '+00:00'))
 live = []

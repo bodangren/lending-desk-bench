@@ -96,6 +96,8 @@ def scores(rows):
         assert x['w'] + x['t'] + x['l'] == x['n'], (r, x)
         seen = d['tested'].get('|'.join((r['job'], r['key'], r['effort'])))
         if seen: x['via'], x['to'] = sorted({VIA[v] for v in seen['via'] if v in VIA}), seen['to']
+        took = d.get('task_time', {}).get('|'.join((r['job'], r['key'], r['effort'])))
+        if took: x['time'] = {'x': round(took['x'], 2), 'lo': round(took['lo'], 2), 'hi': round(took['hi'], 2), 'n': took['n']}
         dim = out[ROW(r['key'])]
         if r['job'] in dim: dim[r['job']]['more'].append(x)
         else: dim[r['job']] = dict(x, more=[])
@@ -138,6 +140,8 @@ def pick(job):
     return {'key': (paid or free)['key'], 'alt': alt and alt['key'], 'dear': dear['key'], 'unit': unit}
 picks = {j: pick(j) for j in ('building', 'reviewing', 'tests')}
 
+# the plans that a provider of our replies stands for
+SPEED_PLANS = {'opencode-go': ('go',), 'opendesign': ('opendesign',), 'openkodo': ('kodolite', 'kodopro'), 'claude-agent': ('claude',), 'openai': ('codex',), 'deepseek': ('deepseek',)}
 plans = []
 for p in P['plans']:
     if p.get('legacy'): continue
@@ -155,6 +159,9 @@ for p in P['plans']:
         for m in M:
             if p['id'] in m['where'] and m['key'] in NAME: q['models'].setdefault(cost_id(m['key']), {'ten': None, 'month': None, 'n': 0, 'budget': None})
     else: pass
+    speed = [{'name': NAME[cost_id(v['key'])], 'first': round(v['first'], 1), 'lo': round(v['lo'], 1), 'hi': round(v['hi'], 1), 'tps': round(v['tps']), 'from': v['from'], 'to': v['to']}
+             for v in d.get('speed', []) if p['id'] in SPEED_PLANS.get(v['via'], ()) and cost_id(v['key']) in NAME and cost_id(v['key']) in q['models']]
+    if speed: q['speed'] = sorted(speed, key=lambda v: (cost_id(p['std'] or '') and v['name'] != NAME.get(p['std']), v['name']))
     plans.append(q)
 om = P['opendesign_multipliers']; wk = d['budget']['opendesign']['usd']
 mult = {'adv': om['adv'], 'src': om['src'], 'date': om['date'], 'week': wk, 'rows': [[n, m, wk / m] for n, m in om['rows']]}

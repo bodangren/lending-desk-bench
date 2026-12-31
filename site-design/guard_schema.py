@@ -80,8 +80,9 @@ def schema(plan_ids):
     score = {'s': Num(0, 4000, True), 'lo': Num(-4000, 8000, True), 'hi': Num(-4000, 8000, True),
              'n': Num(4, integer=True), 'firm': Bool(), 'id': Str(RATED), 'close': Lst(Str(RATED)),
              'set': Str(), 'w': count, 't': count, 'l': count,
-             'via': Lst(Str()), 'to': Str(DATE)}
-    dim = Obj(dict(score, more=Lst(Obj(score, optional=('via', 'to')))), optional=('via', 'to'))
+             'via': Lst(Str()), 'to': Str(DATE),
+             'time': Obj({'x': Num(0, 100), 'lo': Num(0, 100), 'hi': Num(0, 100), 'n': count})}
+    dim = Obj(dict(score, more=Lst(Obj(score, optional=('via', 'to', 'time')))), optional=('via', 'to', 'time'))
     tasks = Obj({'n': count, 'firm': Bool(), 'api': Opt(amount), 'by': Map(plan, amount), 'best': Opt(plan)})
     model = Obj({'key': Str(MODEL), 'name': Str(), 'fam': one_of(FAMILIES), 'free': Bool(),
                  'where': Lst(plan), 'from': Opt(amount),                  # null: no plan with a confirmed price
@@ -94,11 +95,11 @@ def schema(plan_ids):
     plan_row = Obj({'id': plan, 'name': Str(),
                     'price': Opt(amount), 'priceKind': Str(r'[a-z ]+'),       # unconfirmed: price is null
                     'priceDate': Str(DATE), 'src': Str(LINK), 'budgetKind': one_of(('published', 'measured', 'estimate', 'none')),
-                    'limits': Lst(Tup(Str(), Str())), 'first': Str(), 'limitSrc': Str(LINK), 'note': Str(empty=True), 'payg': Opt(Bool()),
+                    'limits': Lst(Tup(Str(), Str())), 'first': Str(), 'speed': Lst(Obj({'name': Str(), 'first': Num(0, 600), 'lo': Num(0, 600), 'hi': Num(0, 600), 'tps': Num(0, 100000), 'from': Str(DATE), 'to': Str(DATE)})), 'limitSrc': Str(LINK), 'note': Str(empty=True), 'payg': Opt(Bool()),
                     'std': Opt(Str(MODEL)), 'models': Map(MODEL, in_plan),
                     # The budget of a plan that we measured. A published part of the approved design.
                     'window': one_of(('weekly', '7d', 'monthly', '5h')), 'windowUsd': amount, 'budgetDate': Str(DATE)},
-                   optional=('window', 'windowUsd', 'first'))
+                   optional=('window', 'windowUsd', 'first', 'speed'))
     # A model of the public list of OpenCode: new, or free now. `released` and `since` can be unknown.
     listed = Obj({'id': Str(ROUTE_MODEL), 'name': Str(), 'released': Opt(Str(DATE)), 'since': Opt(Str(DATE)),
                   'score': Map('|'.join(JOBS), Tup(Num(0, 4000, True), Bool())), 'duels': count, 'key': Opt(Str(MODEL))})
