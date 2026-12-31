@@ -93,6 +93,7 @@ function news(){const names=Object.fromEntries(ALL),score=e=>{const s=Object.ent
  const a=$('section','news',$('h2','','New and free models'),$('div','cols',$('div','',list('Free in OpenCode today',D.free.filter(e=>Object.keys(e.score).length)),bare.length?$('p','sm','Also free: '+bare.join(', ')+'.'):''),list('New models with a score',D.new,true)),incl,train.length?$('p','sm',`${train.join(' and ')}: a limited-time offer that uses your prompts for training.${train.includes('Beam 1.0')?' Beam 1.0 is not available in some regions.':''}`):'',$('p','sm mut','A free offer has limits and can stop at any time. Some free offers train on your prompts.'),$('p','sm mut',`Free list: opencode.ai/inference/v1/models, ${day(D.today)}.`));a.id='new';
  const c=$('section','news',$('h2','','What changed'),D.log.map(e=>$('details','',$('summary','',`${day(e.date)} ${e.date.slice(0,4)}`),$('ul','',e.lines.map(x=>$('li','',x))))),$('p','sm',link(UP+'feed.xml','Feed of changes')));c.id='changes';c.querySelector('details').open=true;M.append(a,c)}
 
+const tok=v=>v>=1e9?about(v/1e8)/10+' billion':about(v/1e6)+' million';
 const speed=p=>$('details','more',$('summary','',`Speed of ${p.speed[0].name}: first token after ${p.speed[0].first} s, ${p.speed[0].tps} tokens a second`),$('ul','plist',p.speed.map(v=>$('li','',$('span','',v.name),$('span','',`${v.first} s${v.lo<v.hi?` (${v.lo} to ${v.hi} by day)`:''}, ${v.tps} tokens a second`)))),
  $('p','sm mut',kind('measured'),` through ${p.id.startsWith('kodo')?'OpenKodo':pn(p.id)}, ${day(p.speed[0].from)} to ${day(p.speed[0].to)}. The typical day; speed changes with the load of the server.`));
 
@@ -110,6 +111,7 @@ function subs(){let f=store.get();const show=f.show;delete f.show;
      !p.payg&&D.models.some(x=>x.where.includes(p.id))?$('p','go',link(UP+'index.html#plan='+p.id,'See the scores of its models')):''),
     m?$('div','',$('p','',$('b','',about(m.ten)+' tasks for $10'),' with '+D.names[mn]),bar(m.ten/mx*100,mn==='sonnet'?' dear':''),
       $('p','',m.month&&!p.payg?`About ${about(m.month)} tasks a month. `:'',m.n<12?`Early: only ${m.n} measured tasks. `:'',kind('estimate')),
+      !f.model&&p.volume?$('p','sm',$('b','',`About ${tok(p.volume.month)} tokens a month`),`, if ${p.volume.cache}% of the input comes from the cache. `,kind('estimate')):'',
       m.budget?$('p','sm','Budget: ',$('b','',p.window&&p.window!=='monthly'?`$${nf(p.windowUsd)} a week`:`$${nf(m.budget)} a month`),p.window?(p.id==='opendesign'?' at the 1x rate. ':'. '):` of ${D.names[mn]}. `,kind(p.budgetKind),` ${day(p.budgetDate)}`):'',
       others.length?$('details','more',$('summary','','Also in this plan: '+others.map(([k])=>D.names[k]).join(', ')),$('ul','plist',others.map(([k,v])=>$('li','',$('span','',D.names[k]),$('span','',v.month?`about ${about(v.month)} tasks a month${v.n<12?', early':''}`:'not measured'))))):'')
      :$('div','empty',$('b','',sure(p)?'Not measured. ':'Not ranked. '),!sure(p)?'We have not confirmed this price on the page of the vendor.':f.model?`No task count for ${D.names[f.model]} in this plan.`:'No task count for this plan.'),

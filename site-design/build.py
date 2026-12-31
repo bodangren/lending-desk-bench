@@ -159,6 +159,10 @@ for p in P['plans']:
         for m in M:
             if p['id'] in m['where'] and m['key'] in NAME: q['models'].setdefault(cost_id(m['key']), {'ten': None, 'month': None, 'n': 0, 'budget': None})
     else: pass
+    std = p['std'] and q['models'].get(p['std'])
+    pm = not p.get('payg') and p['std'] and plan_model(p, p['std'])
+    if pm and std and std.get('month') and p['priceKind'] == 'published':   # tokens of a typical building task, as many times as the month budget pays for it
+        q['volume'] = {'month': pm[1] / usd(typ, pm[0]) * sum(typ), 'cache': round(100 * typ[2] / (typ[0] + typ[2] + typ[3]))}
     speed = [{'name': NAME[cost_id(v['key'])], 'first': round(v['first'], 1), 'lo': round(v['lo'], 1), 'hi': round(v['hi'], 1), 'tps': round(v['tps']), 'from': v['from'], 'to': v['to']}
              for v in d.get('speed', []) if p['id'] in SPEED_PLANS.get(v['via'], ()) and cost_id(v['key']) in NAME and cost_id(v['key']) in q['models']]
     if speed: q['speed'] = sorted(speed, key=lambda v: (cost_id(p['std'] or '') and v['name'] != NAME.get(p['std']), v['name']))
