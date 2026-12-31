@@ -1,8 +1,8 @@
 {
   "schema": "bench-evidence/1",
-  "revision": 48,
-  "published_at": "2026-12-21T21:09:31Z",
-  "bench_commit": "8db1fc711bc9961580b48ff8f359f37052994ade",
+  "revision": 49,
+  "published_at": "2026-12-31T18:30:10Z",
+  "bench_commit": "3d7798b6fffaf4791d7ce2b2a959953837182a30",
   "suites": [
     {
       "id": "build",
@@ -2933,31 +2933,6 @@
       "n": 1,
       "worst": 76.6,
       "median": 76.6,
-      "tokens": null
-    },
-    {
-      "model": {
-        "key": "mimo-v2.6-flash",
-        "canonical_id": null,
-        "family": "Go"
-      },
-      "effort": "unrecorded",
-      "role_type": "review",
-      "area": "batch",
-      "suite": {
-        "id": "review",
-        "revision": null
-      },
-      "evidence_date": null,
-      "routes": [
-        "opencode-go/mimo-v2.6-flash"
-      ],
-      "counted": false,
-      "not_counted_reason": "route state is not complete",
-      "runs": [],
-      "n": 0,
-      "worst": null,
-      "median": null,
       "tokens": null
     },
     {
@@ -14253,6 +14228,441 @@
       "worst": null,
       "median": null,
       "tokens": null
+    },
+    {
+      "model": {
+        "key": "mimo-v2.6-flash",
+        "canonical_id": null,
+        "family": "Go"
+      },
+      "effort": "unrecorded",
+      "role_type": "review",
+      "area": "batch",
+      "suite": {
+        "id": "review",
+        "revision": null
+      },
+      "evidence_date": null,
+      "routes": [
+        "opencode-go/mimo-v2.6-flash"
+      ],
+      "counted": false,
+      "not_counted_reason": "route state is not complete",
+      "runs": [],
+      "n": 0,
+      "worst": null,
+      "median": null,
+      "tokens": null
+    },
+    {
+      "model": {
+        "key": "deepseek-v4.1-flash-1214",
+        "canonical_id": null,
+        "family": null
+      },
+      "effort": "high",
+      "role_type": "review",
+      "area": "real_work",
+      "suite": null,
+      "evidence_date": "2026-12-30",
+      "routes": [
+        "openkodo/deepseek-v4.1-flash-1214#high"
+      ],
+      "providers": [
+        "openkodo"
+      ],
+      "counted": true,
+      "not_counted_reason": null,
+      "window": {
+        "from": "2026-12-21",
+        "to": "2026-12-30"
+      },
+      "decided": 35,
+      "runs_checked": 21,
+      "runs_unchecked": 14,
+      "pass": 30,
+      "fail": 5,
+      "pass_rate": 0.8571,
+      "roles": [
+        "adversarial",
+        "review-a",
+        "review-b",
+        "review-c"
+      ],
+      "tokens": null,
+      "tokens_note": "outcome database holds no token counts"
+    },
+    {
+      "model": {
+        "key": "deepseek-flash",
+        "canonical_id": null,
+        "family": null
+      },
+      "effort": "default",
+      "role_type": "record",
+      "area": "real_work",
+      "suite": null,
+      "evidence_date": "2026-12-31",
+      "routes": [
+        "minimax-cn-coding-plan/DeepSeek-Flash"
+      ],
+      "providers": [
+        "minimax-cn-coding-plan"
+      ],
+      "counted": true,
+      "not_counted_reason": null,
+      "window": {
+        "from": "2026-12-26",
+        "to": "2026-12-31"
+      },
+      "decided": 37,
+      "runs_checked": 28,
+      "runs_unchecked": 9,
+      "pass": 37,
+      "fail": 0,
+      "pass_rate": 1.0,
+      "roles": [
+        "record",
+        "small"
+      ],
+      "tokens": null,
+      "tokens_note": "outcome database holds no token counts"
+    },
+    {
+      "model": {
+        "key": "longcat-2.5",
+        "canonical_id": null,
+        "family": null
+      },
+      "effort": "default",
+      "role_type": "review",
+      "area": "real_work",
+      "suite": null,
+      "evidence_date": "2026-12-29",
+      "routes": [
+        "opencode-go/longcat-2.5"
+      ],
+      "providers": [
+        "opencode-go"
+      ],
+      "counted": true,
+      "not_counted_reason": null,
+      "window": {
+        "from": "2026-12-28",
+        "to": "2026-12-29"
+      },
+      "decided": 11,
+      "runs_checked": 10,
+      "runs_unchecked": 1,
+      "pass": 9,
+      "fail": 2,
+      "pass_rate": 0.8182,
+      "roles": [
+        "review-a",
+        "review-b"
+      ],
+      "tokens": null,
+      "tokens_note": "outcome database holds no token counts"
+    },
+    {
+      "model": {
+        "key": "k3.2-flash",
+        "canonical_id": null,
+        "family": null
+      },
+      "effort": "unrecorded",
+      "role_type": "build",
+      "area": "batch",
+      "suite": null,
+      "evidence_date": null,
+      "routes": [],
+      "counted": false,
+      "not_counted_reason": "no evidence",
+      "runs": [],
+      "n": 0,
+      "worst": null,
+      "median": null,
+      "tokens": null
+    },
+    {
+      "model": {
+        "key": "k3.2-flash",
+        "canonical_id": null,
+        "family": null
+      },
+      "effort": "unrecorded",
+      "role_type": "tests",
+      "area": "batch",
+      "suite": null,
+      "evidence_date": null,
+      "routes": [],
+      "counted": false,
+      "not_counted_reason": "no evidence",
+      "runs": [],
+      "n": 0,
+      "worst": null,
+      "median": null,
+      "tokens": null
+    },
+    {
+      "model": {
+        "key": "k3.2-flash",
+        "canonical_id": null,
+        "family": null
+      },
+      "effort": "unrecorded",
+      "role_type": "review",
+      "area": "batch",
+      "suite": null,
+      "evidence_date": null,
+      "routes": [],
+      "counted": false,
+      "not_counted_reason": "no evidence",
+      "runs": [],
+      "n": 0,
+      "worst": null,
+      "median": null,
+      "tokens": null
+    },
+    {
+      "model": {
+        "key": "k3.2-flash",
+        "canonical_id": null,
+        "family": null
+      },
+      "effort": "unrecorded",
+      "role_type": "acceptance",
+      "area": "batch",
+      "suite": null,
+      "evidence_date": null,
+      "routes": [],
+      "counted": false,
+      "not_counted_reason": "no evidence",
+      "runs": [],
+      "n": 0,
+      "worst": null,
+      "median": null,
+      "tokens": null
+    },
+    {
+      "model": {
+        "key": "k3.2-flash",
+        "canonical_id": null,
+        "family": null
+      },
+      "effort": "unrecorded",
+      "role_type": "record",
+      "area": "batch",
+      "suite": null,
+      "evidence_date": null,
+      "routes": [],
+      "counted": false,
+      "not_counted_reason": "no evidence",
+      "runs": [],
+      "n": 0,
+      "worst": null,
+      "median": null,
+      "tokens": null
+    },
+    {
+      "model": {
+        "key": "k3.2-flash",
+        "canonical_id": null,
+        "family": null
+      },
+      "effort": "unrecorded",
+      "role_type": "strategy",
+      "area": "batch",
+      "suite": null,
+      "evidence_date": null,
+      "routes": [],
+      "counted": false,
+      "not_counted_reason": "no evidence",
+      "runs": [],
+      "n": 0,
+      "worst": null,
+      "median": null,
+      "tokens": null
+    },
+    {
+      "model": {
+        "key": "subq-savant-1.4",
+        "canonical_id": null,
+        "family": null
+      },
+      "effort": "unrecorded",
+      "role_type": "review",
+      "area": "batch",
+      "suite": null,
+      "evidence_date": null,
+      "routes": [],
+      "counted": false,
+      "not_counted_reason": "no evidence",
+      "runs": [],
+      "n": 0,
+      "worst": null,
+      "median": null,
+      "tokens": null
+    },
+    {
+      "model": {
+        "key": "subq-savant-1.4",
+        "canonical_id": null,
+        "family": null
+      },
+      "effort": "unrecorded",
+      "role_type": "acceptance",
+      "area": "batch",
+      "suite": null,
+      "evidence_date": null,
+      "routes": [],
+      "counted": false,
+      "not_counted_reason": "no evidence",
+      "runs": [],
+      "n": 0,
+      "worst": null,
+      "median": null,
+      "tokens": null
+    },
+    {
+      "model": {
+        "key": "subq-savant-1.4",
+        "canonical_id": null,
+        "family": null
+      },
+      "effort": "unrecorded",
+      "role_type": "record",
+      "area": "batch",
+      "suite": null,
+      "evidence_date": null,
+      "routes": [],
+      "counted": false,
+      "not_counted_reason": "no evidence",
+      "runs": [],
+      "n": 0,
+      "worst": null,
+      "median": null,
+      "tokens": null
+    },
+    {
+      "model": {
+        "key": "subq-savant-1.4",
+        "canonical_id": null,
+        "family": null
+      },
+      "effort": "unrecorded",
+      "role_type": "strategy",
+      "area": "batch",
+      "suite": null,
+      "evidence_date": null,
+      "routes": [],
+      "counted": false,
+      "not_counted_reason": "no evidence",
+      "runs": [],
+      "n": 0,
+      "worst": null,
+      "median": null,
+      "tokens": null
+    },
+    {
+      "model": {
+        "key": "deepseek-v4.1-flash-eco-1214",
+        "canonical_id": null,
+        "family": null
+      },
+      "effort": "unrecorded",
+      "role_type": "tests",
+      "area": "batch",
+      "suite": null,
+      "evidence_date": null,
+      "routes": [],
+      "counted": false,
+      "not_counted_reason": "no evidence",
+      "runs": [],
+      "n": 0,
+      "worst": null,
+      "median": null,
+      "tokens": null
+    },
+    {
+      "model": {
+        "key": "deepseek-v4.1-flash-eco-1214",
+        "canonical_id": null,
+        "family": null
+      },
+      "effort": "unrecorded",
+      "role_type": "review",
+      "area": "batch",
+      "suite": null,
+      "evidence_date": null,
+      "routes": [],
+      "counted": false,
+      "not_counted_reason": "no evidence",
+      "runs": [],
+      "n": 0,
+      "worst": null,
+      "median": null,
+      "tokens": null
+    },
+    {
+      "model": {
+        "key": "deepseek-v4.1-flash-eco-1214",
+        "canonical_id": null,
+        "family": null
+      },
+      "effort": "unrecorded",
+      "role_type": "acceptance",
+      "area": "batch",
+      "suite": null,
+      "evidence_date": null,
+      "routes": [],
+      "counted": false,
+      "not_counted_reason": "no evidence",
+      "runs": [],
+      "n": 0,
+      "worst": null,
+      "median": null,
+      "tokens": null
+    },
+    {
+      "model": {
+        "key": "deepseek-v4.1-flash-eco-1214",
+        "canonical_id": null,
+        "family": null
+      },
+      "effort": "unrecorded",
+      "role_type": "record",
+      "area": "batch",
+      "suite": null,
+      "evidence_date": null,
+      "routes": [],
+      "counted": false,
+      "not_counted_reason": "no evidence",
+      "runs": [],
+      "n": 0,
+      "worst": null,
+      "median": null,
+      "tokens": null
+    },
+    {
+      "model": {
+        "key": "deepseek-v4.1-flash-eco-1214",
+        "canonical_id": null,
+        "family": null
+      },
+      "effort": "unrecorded",
+      "role_type": "strategy",
+      "area": "batch",
+      "suite": null,
+      "evidence_date": null,
+      "routes": [],
+      "counted": false,
+      "not_counted_reason": "no evidence",
+      "runs": [],
+      "n": 0,
+      "worst": null,
+      "median": null,
+      "tokens": null
     }
   ],
   "requests": [
@@ -14281,16 +14691,10 @@
       "reason": "no batch path for this provider"
     },
     {
-      "id": "claude-fable-5-2|high|acceptance",
-      "state": "scored",
-      "date": "2026-12-21",
-      "reason": "counted row with newer evidence_date"
-    },
-    {
       "id": "deepseek-flash|high|acceptance",
-      "state": "scored",
-      "date": "2026-12-21",
-      "reason": "counted row with newer evidence_date"
+      "state": "skipped",
+      "date": null,
+      "reason": "no batch path for this provider"
     },
     {
       "id": "deepseek-flash|high|record",
@@ -14377,33 +14781,45 @@
       "reason": "no batch path for this provider"
     },
     {
+      "id": "deepseek-v4.1-flash-eco-1214|unrecorded|build",
+      "state": "skipped",
+      "date": null,
+      "reason": "no batch path for this provider"
+    },
+    {
+      "id": "deepseek-v4.1-flash-eco-1214|unrecorded|tests",
+      "state": "skipped",
+      "date": null,
+      "reason": "no batch path for this provider"
+    },
+    {
       "id": "deepseek-v4.1-flash|high|acceptance",
-      "state": "scored",
-      "date": "2026-12-21",
-      "reason": "counted row with newer evidence_date"
+      "state": "scheduled",
+      "date": "2027-01-01",
+      "reason": "next routine run"
     },
     {
       "id": "deepseek-v4.1-flash|high|build",
       "state": "scheduled",
-      "date": "2026-12-22",
+      "date": "2027-01-01",
       "reason": "next routine run"
     },
     {
       "id": "deepseek-v4.1-flash|high|record",
       "state": "scheduled",
-      "date": "2026-12-22",
+      "date": "2027-01-01",
       "reason": "next routine run"
     },
     {
       "id": "deepseek-v4.1-flash|high|strategy",
       "state": "scheduled",
-      "date": "2026-12-22",
+      "date": "2027-01-01",
       "reason": "next routine run"
     },
     {
       "id": "deepseek-v4.1-flash|high|tests",
       "state": "scheduled",
-      "date": "2026-12-22",
+      "date": "2027-01-01",
       "reason": "next routine run"
     },
     {
@@ -14432,63 +14848,63 @@
     },
     {
       "id": "glm-5.3-flash|high|acceptance",
-      "state": "skipped",
-      "date": null,
-      "reason": "no batch path for this provider"
+      "state": "scheduled",
+      "date": "2027-01-01",
+      "reason": "next routine run"
     },
     {
       "id": "glm-5.3-flash|high|build",
-      "state": "skipped",
-      "date": null,
-      "reason": "no batch path for this provider"
+      "state": "scheduled",
+      "date": "2027-01-01",
+      "reason": "next routine run"
     },
     {
       "id": "glm-5.3-flash|high|record",
-      "state": "skipped",
-      "date": null,
-      "reason": "no batch path for this provider"
+      "state": "scheduled",
+      "date": "2027-01-01",
+      "reason": "next routine run"
     },
     {
       "id": "glm-5.3-flash|high|tests",
-      "state": "skipped",
-      "date": null,
-      "reason": "no batch path for this provider"
+      "state": "scheduled",
+      "date": "2027-01-01",
+      "reason": "next routine run"
     },
     {
       "id": "glm-5.3|high|acceptance",
-      "state": "scored",
-      "date": "2026-12-21",
-      "reason": "counted row with newer evidence_date"
+      "state": "scheduled",
+      "date": "2027-01-01",
+      "reason": "next routine run"
     },
     {
       "id": "glm-5.3|high|build",
       "state": "scheduled",
-      "date": "2026-12-22",
+      "date": "2027-01-01",
       "reason": "next routine run"
     },
     {
       "id": "glm-5.3|high|record",
       "state": "scheduled",
-      "date": "2026-12-22",
+      "date": "2027-01-01",
       "reason": "next routine run"
     },
     {
       "id": "glm-5.3|high|strategy",
       "state": "scheduled",
-      "date": "2026-12-22",
+      "date": "2027-01-01",
       "reason": "next routine run"
     },
     {
       "id": "glm-5.3|high|tests",
       "state": "scheduled",
-      "date": "2026-12-22",
+      "date": "2027-01-01",
       "reason": "next routine run"
     },
     {
       "id": "glm-5.4|high|acceptance",
-      "state": "skipped",
-      "date": null,
-      "reason": "no batch path for this provider"
+      "state": "scheduled",
+      "date": "2027-01-01",
+      "reason": "next routine run"
     },
     {
       "id": "google/gemma-4-31b-it:free|unrecorded|build",
@@ -14516,27 +14932,33 @@
     },
     {
       "id": "gpt-6-luna|high|acceptance",
-      "state": "skipped",
-      "date": null,
-      "reason": "no batch path for this provider"
+      "state": "scheduled",
+      "date": "2027-01-01",
+      "reason": "next routine run"
     },
     {
       "id": "gpt-6-luna|high|build",
-      "state": "skipped",
-      "date": null,
-      "reason": "no batch path for this provider"
+      "state": "scheduled",
+      "date": "2027-01-01",
+      "reason": "next routine run"
     },
     {
       "id": "gpt-6-luna|high|record",
-      "state": "skipped",
-      "date": null,
-      "reason": "no batch path for this provider"
+      "state": "scheduled",
+      "date": "2027-01-01",
+      "reason": "next routine run"
+    },
+    {
+      "id": "gpt-6-luna|high|review",
+      "state": "scheduled",
+      "date": "2027-01-01",
+      "reason": "next routine run"
     },
     {
       "id": "gpt-6-luna|high|strategy",
-      "state": "skipped",
-      "date": null,
-      "reason": "no batch path for this provider"
+      "state": "scheduled",
+      "date": "2027-01-01",
+      "reason": "next routine run"
     },
     {
       "id": "gpt-6.1-terra|high|review",
@@ -14546,9 +14968,9 @@
     },
     {
       "id": "gpt-6.2-sol|high|acceptance",
-      "state": "scored",
-      "date": "2026-12-21",
-      "reason": "counted row with newer evidence_date"
+      "state": "skipped",
+      "date": null,
+      "reason": "no batch path for this provider"
     },
     {
       "id": "gpt-6.3-astra|low|record",
@@ -14588,38 +15010,50 @@
     },
     {
       "id": "hy4-flash-free|high|build",
-      "state": "skipped",
-      "date": null,
-      "reason": "no batch path for this provider"
+      "state": "scheduled",
+      "date": "2027-01-01",
+      "reason": "next routine run"
+    },
+    {
+      "id": "hy4-flash-free|high|record",
+      "state": "scheduled",
+      "date": "2027-01-01",
+      "reason": "next routine run"
+    },
+    {
+      "id": "hy4-flash-free|high|tests",
+      "state": "scheduled",
+      "date": "2027-01-01",
+      "reason": "next routine run"
     },
     {
       "id": "hy4-flash|high|build",
       "state": "scheduled",
-      "date": "2026-12-22",
+      "date": "2027-01-01",
       "reason": "next routine run"
     },
     {
       "id": "hy4-flash|high|record",
       "state": "scheduled",
-      "date": "2026-12-22",
+      "date": "2027-01-01",
       "reason": "next routine run"
     },
     {
       "id": "hy4-flash|high|review",
       "state": "scheduled",
-      "date": "2026-12-22",
+      "date": "2027-01-01",
       "reason": "next routine run"
     },
     {
       "id": "hy4-flash|high|strategy",
       "state": "scheduled",
-      "date": "2026-12-22",
+      "date": "2027-01-01",
       "reason": "next routine run"
     },
     {
       "id": "hy4-flash|high|tests",
       "state": "scheduled",
-      "date": "2026-12-22",
+      "date": "2027-01-01",
       "reason": "next routine run"
     },
     {
@@ -14648,24 +15082,42 @@
     },
     {
       "id": "k3.1-pro|high|acceptance",
-      "state": "scored",
-      "date": "2026-12-21",
-      "reason": "counted row with newer evidence_date"
+      "state": "skipped",
+      "date": null,
+      "reason": "no batch path for this provider"
+    },
+    {
+      "id": "k3.2-flash|high|acceptance",
+      "state": "skipped",
+      "date": null,
+      "reason": "no batch path for this provider"
+    },
+    {
+      "id": "k3.2-flash|high|build",
+      "state": "skipped",
+      "date": null,
+      "reason": "no batch path for this provider"
+    },
+    {
+      "id": "k3.2-flash|high|record",
+      "state": "skipped",
+      "date": null,
+      "reason": "no batch path for this provider"
+    },
+    {
+      "id": "k3.2-flash|high|review",
+      "state": "skipped",
+      "date": null,
+      "reason": "no batch path for this provider"
+    },
+    {
+      "id": "k3.2-flash|high|tests",
+      "state": "skipped",
+      "date": null,
+      "reason": "no batch path for this provider"
     },
     {
       "id": "kimi-for-coding|unrecorded|acceptance",
-      "state": "skipped",
-      "date": null,
-      "reason": "no batch path for this provider"
-    },
-    {
-      "id": "kimi-for-coding|unrecorded|build",
-      "state": "skipped",
-      "date": null,
-      "reason": "no batch path for this provider"
-    },
-    {
-      "id": "kimi-for-coding|unrecorded|record",
       "state": "skipped",
       "date": null,
       "reason": "no batch path for this provider"
@@ -14678,12 +15130,6 @@
     },
     {
       "id": "kimi-for-coding|unrecorded|strategy",
-      "state": "skipped",
-      "date": null,
-      "reason": "no batch path for this provider"
-    },
-    {
-      "id": "kimi-for-coding|unrecorded|tests",
       "state": "skipped",
       "date": null,
       "reason": "no batch path for this provider"
@@ -14733,91 +15179,43 @@
     {
       "id": "mimo-v2.6-flash|unrecorded|acceptance",
       "state": "scheduled",
-      "date": "2026-12-22",
-      "reason": "next routine run"
-    },
-    {
-      "id": "mimo-v2.6-flash|unrecorded|build",
-      "state": "scheduled",
-      "date": "2026-12-22",
+      "date": "2027-01-01",
       "reason": "next routine run"
     },
     {
       "id": "mimo-v2.6-flash|unrecorded|record",
       "state": "scheduled",
-      "date": "2026-12-22",
+      "date": "2027-01-01",
       "reason": "next routine run"
     },
     {
       "id": "mimo-v2.6-flash|unrecorded|review",
       "state": "scheduled",
-      "date": "2026-12-22",
+      "date": "2027-01-01",
       "reason": "next routine run"
     },
     {
       "id": "mimo-v2.6-flash|unrecorded|strategy",
       "state": "scheduled",
-      "date": "2026-12-22",
+      "date": "2027-01-01",
       "reason": "next routine run"
-    },
-    {
-      "id": "mimo-v2.6-flash|unrecorded|tests",
-      "state": "scheduled",
-      "date": "2026-12-22",
-      "reason": "next routine run"
-    },
-    {
-      "id": "minimax-m3.1-flash|unrecorded|acceptance",
-      "state": "skipped",
-      "date": null,
-      "reason": "no batch path for this provider"
-    },
-    {
-      "id": "minimax-m3.1-flash|unrecorded|build",
-      "state": "skipped",
-      "date": null,
-      "reason": "no batch path for this provider"
-    },
-    {
-      "id": "minimax-m3.1-flash|unrecorded|record",
-      "state": "skipped",
-      "date": null,
-      "reason": "no batch path for this provider"
-    },
-    {
-      "id": "minimax-m3.1-flash|unrecorded|strategy",
-      "state": "skipped",
-      "date": null,
-      "reason": "no batch path for this provider"
-    },
-    {
-      "id": "minimax-m3.1-flash|unrecorded|tests",
-      "state": "skipped",
-      "date": null,
-      "reason": "no batch path for this provider"
-    },
-    {
-      "id": "minimax-m3|high|acceptance",
-      "state": "skipped",
-      "date": null,
-      "reason": "no batch path for this provider"
     },
     {
       "id": "muse-ember-1.1|high|build",
       "state": "scheduled",
-      "date": "2026-12-22",
+      "date": "2027-01-01",
       "reason": "next routine run"
     },
     {
       "id": "muse-ember-1.1|high|record",
       "state": "scheduled",
-      "date": "2026-12-22",
+      "date": "2027-01-01",
       "reason": "next routine run"
     },
     {
       "id": "muse-ember-1.1|high|tests",
       "state": "scheduled",
-      "date": "2026-12-22",
+      "date": "2027-01-01",
       "reason": "next routine run"
     },
     {
@@ -14947,6 +15345,12 @@
       "reason": "no batch path for this provider"
     },
     {
+      "id": "sonnet|high|review",
+      "state": "skipped",
+      "date": null,
+      "reason": "no batch path for this provider"
+    },
+    {
       "id": "sonnet|high|strategy",
       "state": "skipped",
       "date": null,
@@ -14972,27 +15376,27 @@
     },
     {
       "id": "subq-savant-1.4-free|unrecorded|build",
-      "state": "skipped",
-      "date": null,
-      "reason": "no batch path for this provider"
+      "state": "scheduled",
+      "date": "2027-01-01",
+      "reason": "next routine run"
     },
     {
       "id": "subq-savant-1.4-free|unrecorded|record",
-      "state": "skipped",
-      "date": null,
-      "reason": "no batch path for this provider"
+      "state": "scheduled",
+      "date": "2027-01-01",
+      "reason": "next routine run"
     },
     {
       "id": "subq-savant-1.4-free|unrecorded|review",
-      "state": "skipped",
-      "date": null,
-      "reason": "no batch path for this provider"
+      "state": "scheduled",
+      "date": "2027-01-01",
+      "reason": "next routine run"
     },
     {
       "id": "subq-savant-1.4-free|unrecorded|tests",
-      "state": "skipped",
-      "date": null,
-      "reason": "no batch path for this provider"
+      "state": "scheduled",
+      "date": "2027-01-01",
+      "reason": "next routine run"
     },
     {
       "id": "tidepool-alpha-free|unrecorded|build",
