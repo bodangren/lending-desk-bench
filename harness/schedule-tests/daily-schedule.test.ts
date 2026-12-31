@@ -1437,7 +1437,8 @@ function runCopied(w: Work, repo: string, reachPush: boolean, extra: Record<stri
     BENCH_DAILY_PUBLISH: "1", BENCH_DAILY_LOCK: join(w.root, "publish.lock"),
     BENCH_DAILY_NOTIFY_CMD: notifySink(w.root),
     STUB_LOG: join(w.root, "stub.jsonl"), STUB_DOCS_DIR: join(repo, "docs"),
-    BENCH_MEMINFO: w.meminfo, ...extra,
+    // The job takes no heavy wrapper under a test; the sandbox HOME has none.
+    BENCH_MEMINFO: w.meminfo, VITEST: "1", ...extra,
   };
   // HEAD still runs BENCH_DAILY_RUNNER. Set it only when the case must reach the push.
   if (reachPush) env.BENCH_DAILY_RUNNER = stub;
@@ -1596,7 +1597,9 @@ describe("O1 conditions", () => {
     expect(git(["log", "-1", "--format=%s"], origin), `6.5.15: the remote tip must be the publication`).toMatch(/^Publish daily /);
     expect(git(["log", "--format=%s", "main"], origin), `6.5.15: no local commit may leave`).not.toContain("other local");
     expect(git(["ls-tree", "-r", "--name-only", "main"], origin), `6.5.15: no local path may leave`).not.toContain("note.txt");
-    expect(git(["rev-parse", "HEAD"]), `6.5.15: local main keeps its own commit`).toBe(parent);
+    expect(git(["rev-parse", "HEAD^1"]), `6.5.15: local main keeps its own commit`).toBe(parent);
+    expect(git(["rev-parse", "HEAD^2"]), `6.5.15: local main takes the published data`).toBe(tip);
+    expect(git(["status", "--porcelain", "docs"]), `6.5.15: no generated file stays modified`).toBe("");
     expect(lines(result, "DAILY PUBLISH ")[0], `6.5.15: missing ${D16} DAILY PUBLISH`).toBe(`DAILY PUBLISH ${git(["rev-parse", "--short", tip])}`);
   });
   caseOf("6.5.16 origin/main moved: the publication starts at the fresh remote", w => {

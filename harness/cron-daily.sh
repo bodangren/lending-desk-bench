@@ -222,7 +222,8 @@ daily_notify() {
   line="${line:0:300}"
   local last_skip="$DAYS_DIR/last-skip" skip=""
   if [ "$rc" -eq 3 ] && [ -n "$SKIP_REASON" ]; then
-    skip="$SKIP_REASON"
+    # A reason with live numbers is the same reason on the next night.
+    skip="$(printf '%s' "$SKIP_REASON" | tr -d '0-9.')"
     if [ -f "$last_skip" ] && [ "$(cat "$last_skip")" = "$skip" ]; then
       echo "DAILY NOTIFY skipped: same reason"
       return 0
@@ -1454,12 +1455,18 @@ if [ -z "$PUSHED" ]; then
   exit 1
 fi
 publication_worktree_remove
-# A normal fetch and fast-forward brings local main up to date when it has no
-# local commits of its own. Otherwise local main stays as it was.
+# Bring local main up to the published data, so the next export starts from the
+# live rows. The generated files in the work tree are published or refused by
+# now, and they would block the merge. Local commits stay local.
 git fetch origin >/dev/null 2>&1 || true
-CURRENT_REMOTE="$(git rev-parse --verify origin/main 2>/dev/null || true)"
-if [ -n "$CURRENT_REMOTE" ] && git merge-base --is-ancestor HEAD "$CURRENT_REMOTE"; then
-  git merge --ff-only "$CURRENT_REMOTE" >/dev/null 2>&1 || true
+for rel in "${PUBLISH_ALLOW[@]}"; do
+  # A file that is new in this publication is still untracked here.
+  git checkout -q HEAD -- "$rel" 2>/dev/null ||
+    { git cat-file -e "origin/main:$rel" 2>/dev/null && rm -f -- "$rel"; }
+done
+if ! git merge -q --no-edit origin/main >/dev/null 2>&1; then
+  git merge --abort >/dev/null 2>&1 || true
+  echo "DAILY SYNC failed: local main does not hold the published data"
 fi
 PUSH_OLD="$(git rev-parse --short "$PUBLISH_BASE")"
 PUSH_NEW="$(git rev-parse --short "$DOCS_SHA")"

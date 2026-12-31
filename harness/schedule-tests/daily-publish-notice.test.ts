@@ -449,6 +449,14 @@ describe("publish and notice", () => {
     expect(sinkLines(f)).toHaveLength(3);
   });
 
+  caseOf("a skip that differs only in its numbers is the same reason", f => {
+    writeQuota(f, 81);
+    expect(runJob(f, { env: { VITEST: "1" } }).status).toBe(3);
+    writeQuota(f, 82);
+    expect(runJob(f, { env: { VITEST: "1" } }).stdout).toContain("DAILY NOTIFY skipped: same reason");
+    expect(sinkLines(f)).toHaveLength(1);
+  });
+
   caseOf("N16 weekly 80.0001: the day still stops with the weekly reason", f => {
     writeQuota(f, 80.0001, 10);
     const r = runJob(f);
