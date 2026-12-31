@@ -1,6 +1,6 @@
 {
  "updated": "2026-12-31",
- "digest": "34179f7126354283a3612cc6c631156685ef9fe1488530b3b931756420b063cb",
+ "digest": "9282ce77ff771ff812d2544d38d6265b66c00e1897052838ac0b3c9eaaee6f0c",
  "numbers": {
   "score": {
    "Claude Haiku, building": 1527,
@@ -41,7 +41,7 @@
    "Claude Haiku in OpenCode Go": 22,
    "Claude Haiku in OpenCode Go Plus": 22,
    "Claude Haiku in OpenKodo Pro": 37,
-   "Claude Sonnet in Claude Ultra": 190,
+   "Claude Sonnet in Claude Ultra": 200,
    "DeepSeek V4.1 Flash in OpenCode Go": 750,
    "DeepSeek V4.1 Flash in OpenCode Go Plus": 370,
    "DeepSeek V4.1 Flash in OpenDesign Go": 530,
@@ -107,7 +107,8 @@
     "MiniMax M3.1 Flash, building: score 1252, was 1251",
     "MiniMax M4, reviewing: score 1477, was 1478",
     "Muse Ember 1.1, reviewing: score 1474, was 1473",
-    "SubQ Savant 1.4, building: score 1480, was 1484"
+    "SubQ Savant 1.4, building: score 1480, was 1484",
+    "Claude Sonnet in Claude Ultra: tasks for $10 about 200, was about 190"
    ]
   }
  ]
