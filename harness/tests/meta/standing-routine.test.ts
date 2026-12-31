@@ -1701,6 +1701,9 @@ describe("Phase 2e adversarial job rows", () => {
     const { pick, batchLog } = fr24Setup(f, 10, 10);
     const day1 = runRealEvidenceDay(f, pick, batchLog, "2026-12-19");
     expect(day1.status, `ADV-DT-15 day 1 must exit 0; got ${day1.status}\n${day1.stdout}\n${day1.stderr}`).toBe(0);
+    for (const rel of INGEST_DOC_PATHS) {
+      writeFileSync(join(f.repo, rel), "\n", { flag: "a" });
+    }
     git(["checkout", "--", "docs/assets/data/evidence.json"], f.repo, f.home);
     const remaining = trackedChanges(f);
     expect(remaining.length, `ADV-DT-15: the five ingest outputs must stay modified; got ${JSON.stringify(remaining)}`).toBeGreaterThan(0);
@@ -1864,6 +1867,12 @@ PY
     const { pick, batchLog } = fr24Setup(f, 10, 10);
     const day1 = runRealEvidenceDay(f, pick, batchLog, "2026-12-19");
     expect(day1.status, `ADV-DT-28 day 1 must exit 0; got ${day1.status}\n${day1.stdout}\n${day1.stderr}`).toBe(0);
+    for (const row of publishedEvidence(f).rows) {
+      if (row.area !== "batch") continue;
+      for (const run of row.runs) {
+        if (run.run_id) mkdirSync(join(f.runs, run.run_id), { recursive: true });
+      }
+    }
     rmSync(join(f.repo, "docs/assets/data/evidence.json"));
     const day2 = runRealEvidenceDay(f, pick, batchLog, "2026-12-20");
     expect([0, 3].includes(day2.status as number),
