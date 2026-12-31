@@ -1,39 +1,39 @@
 {
  "updated": "2026-12-31",
- "digest": "32d1f9a48fec7140c656afcdc7d2a6d431dd5bf7c8020cb55698f69cb5b508ab",
+ "digest": "69906cbd5101840fe7404f515b131c2170a453e3e545ebf03f7f477c1666a271",
  "numbers": {
   "score": {
    "Claude Haiku, building": 1526,
    "Claude Sonnet, building": 1585,
-   "Claude Sonnet, reviewing": 1552,
+   "Claude Sonnet, reviewing": 1553,
    "Hy4.1 Flash, building": 1506,
    "DeepSeek V4.1 Flash, building": 1588,
    "DeepSeek V4.1 Flash, reviewing": 1466,
    "DeepSeek V4.1 Flash, tests": 1565,
    "MiniMax M3.1 Flash, building": 1251,
    "DeepSeek V4.1 Flash Eco, building": 1577,
-   "DeepSeek V4.1 Flash Eco, reviewing": 1515,
+   "DeepSeek V4.1 Flash Eco, reviewing": 1516,
    "Iceman, reviewing": 1490,
    "Iceman, building": 1499,
    "Iceman, tests": 1390,
    "Beam 1.0, building": 1457,
-   "Beam 1.0, reviewing": 1508,
+   "Beam 1.0, reviewing": 1522,
    "Muse Ember 1.1, building": 1425,
-   "Muse Ember 1.1, reviewing": 1472,
-   "Claude Opus, reviewing": 1502,
+   "Muse Ember 1.1, reviewing": 1473,
+   "Claude Opus, reviewing": 1503,
    "DeepSeek V4.1 Flash Economy, building": 1490,
    "GLM-5.4, building": 1401,
    "GPT-6.3 Astra, reviewing": 1513,
    "GPT-6.3 Astra, building": 1544,
    "GLM-5.3 Flash, building": 1434,
    "GPT-6.2 Sol, reviewing": 1532,
-   "GLM-5.3, reviewing": 1451,
-   "Kimi for Coding, reviewing": 1493,
+   "GLM-5.3, reviewing": 1449,
+   "Kimi for Coding, reviewing": 1495,
    "Kimi for Coding, building": 1475,
    "LongCat 2.5, reviewing": 1404,
    "MiniMax M4, reviewing": 1478,
    "SubQ Savant 1.4, building": 1484,
-   "Kimi K3.2 Flash, reviewing": 1503,
+   "Kimi K3.2 Flash, reviewing": 1504,
    "Kimi K3.2 Flash, building": 1498,
    "GPT-6 Luna, building": 1559
   },
@@ -79,7 +79,15 @@
   {
    "date": "2026-12-31",
    "lines": [
-    "First publication of What a Task Costs."
+    "First publication of What a Task Costs.",
+    "Beam 1.0, reviewing: score 1522, was 1508",
+    "Claude Opus, reviewing: score 1503, was 1502",
+    "Claude Sonnet, reviewing: score 1553, was 1552",
+    "DeepSeek V4.1 Flash Eco, reviewing: score 1516, was 1515",
+    "GLM-5.3, reviewing: score 1449, was 1451",
+    "Kimi K3.2 Flash, reviewing: score 1504, was 1503",
+    "Kimi for Coding, reviewing: score 1495, was 1493",
+    "Muse Ember 1.1, reviewing: score 1473, was 1472"
    ]
   }
  ]

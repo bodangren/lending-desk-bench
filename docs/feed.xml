@@ -1,1 +1,9 @@
-<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom"><title>What a Task Costs</title><id>https://bodangren.github.io/what-a-task-costs/</id><link href="https://bodangren.github.io/what-a-task-costs/"/><link rel="self" href="https://bodangren.github.io/what-a-task-costs/feed.xml"/><author><name>What a Task Costs</name></author><updated>2026-12-31T00:00:00Z</updated><entry><title>2026-12-31: 1 change</title><id>https://bodangren.github.io/what-a-task-costs/#2026-12-31</id><link href="https://bodangren.github.io/what-a-task-costs/"/><updated>2026-12-31T00:00:00Z</updated><content type="text">First publication of What a Task Costs.</content></entry></feed>
+<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom"><title>What a Task Costs</title><id>https://bodangren.github.io/what-a-task-costs/</id><link href="https://bodangren.github.io/what-a-task-costs/"/><link rel="self" href="https://bodangren.github.io/what-a-task-costs/feed.xml"/><author><name>What a Task Costs</name></author><updated>2026-12-31T00:00:00Z</updated><entry><title>2026-12-31: 9 changes</title><id>https://bodangren.github.io/what-a-task-costs/#2026-12-31</id><link href="https://bodangren.github.io/what-a-task-costs/"/><updated>2026-12-31T00:00:00Z</updated><content type="text">First publication of What a Task Costs.
+Beam 1.0, reviewing: score 1522, was 1508
+Claude Opus, reviewing: score 1503, was 1502
+Claude Sonnet, reviewing: score 1553, was 1552
+DeepSeek V4.1 Flash Eco, reviewing: score 1516, was 1515
+GLM-5.3, reviewing: score 1449, was 1451
+Kimi K3.2 Flash, reviewing: score 1504, was 1503
+Kimi for Coding, reviewing: score 1495, was 1493
+Muse Ember 1.1, reviewing: score 1473, was 1472</content></entry></feed>
