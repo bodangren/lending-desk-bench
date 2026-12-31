@@ -17,9 +17,9 @@ const REPO = resolve(import.meta.dirname, "../..");
 const HARNESS = resolve(REPO, "harness");
 const EXPORT_SCRIPT = resolve(HARNESS, "export-site-data.py");
 const DOMAIN_TRUST_SRC = resolve(HARNESS, "domain_trust.py");
-const RESULTS_HTML = resolve(REPO, "docs/results.html");
-const METHODOLOGY_HTML = resolve(REPO, "docs/methodology.html");
-const SITE_JS = resolve(REPO, "docs/assets/js/site.js");
+const RESULTS_HTML = resolve(REPO, "docs/archive/results.html");
+const METHODOLOGY_HTML = resolve(REPO, "docs/archive/methodology.html");
+const SITE_JS = resolve(REPO, "docs/archive/assets/js/site.js");
 const PUBLISHED = resolve(REPO, "docs/assets/data/benchmark.json");
 const PREVIEW = JSON.parse(readFileSync(resolve(REPO, "measure/tracks/domain_trust/preview.json"), "utf8")) as {
   n_min: number;

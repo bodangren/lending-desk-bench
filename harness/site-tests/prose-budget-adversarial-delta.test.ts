@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 
-const page = new URL("../../docs/results.html", import.meta.url);
+const page = new URL("../../docs/archive/results.html", import.meta.url);
 const html = readFileSync(page, "utf8");
 const script = html.match(/<script type="module">([\s\S]*?)<\/script>/)?.[1];
 if (!script) throw new Error("Results page has no inline module");

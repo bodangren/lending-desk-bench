@@ -2,8 +2,8 @@
   "schema": 1,
   "generated_at": "2026-12-22T04:09:12",
   "benchmark": {
-    "name": "Lending Desk Bench",
-    "tagline": "Lending Desk Bench scores models",
+    "name": "What a Task Costs",
+    "tagline": "Cost vs score",
     "purpose": "for real implementation work",
     "arms": {
       "a": "",

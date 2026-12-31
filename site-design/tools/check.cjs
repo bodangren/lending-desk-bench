@@ -1,0 +1,15 @@
+// Opens each page at both sizes, uses each view, filter, sort, detail and link, and looks for faults.
+const {chromium}=require('../../harness/node_modules/playwright-core');
+(async()=>{const b=await chromium.launch({executablePath:'/usr/bin/google-chrome'});let err=0;const U='file://'+require('path').resolve(process.env.SITE_OUT||require('path').join(__dirname,'..'))+'/',bad=(...x)=>{err++;console.log('BAD',...x)};
+for(const w of [390,1280]){const p=await b.newPage({viewport:{width:w,height:844}});p.on('console',m=>bad(m.text()));p.on('pageerror',e=>bad(e.message));p.on('request',r=>{if(!/^(file|data):/.test(r.url()))bad('EXT',r.url())});
+const ok=async n=>{const t=await p.innerText('main');if(/NaN|undefined|Infinity|\bnull\b|\[object/.test(t))bad(w,n,'text');if(/API/.test(t.replace(/Show API prices|Show pay-as-you-go API/g,''))&&!/api/.test(p.url()))bad(w,n,'API shown');if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))bad(w,n,'wide')};
+await p.goto(U+'hidden/which-model.html');await ok('front');
+await p.goto(U+'index.html');await ok('scores');
+for(const t of await p.$$eval('.views button',x=>x.map(e=>e.textContent))){await p.click(`.views button:text-is("${t}")`);await ok(t);if(w===390)console.log(t,new URL(p.url()).hash,'|',(await p.$$eval('.st tr.m',x=>x.slice(0,4).map(e=>[...e.children].map(q=>q.textContent).join(' ')))).join(' ; '),await p.$$eval('.msg',x=>x.map(e=>e.textContent).join()));await p.click(`.views button:text-is("${t}")`)}
+for(const t of ['Reviewing','Tasks for $10','Building']){await p.click(`.st thead button:text-is("${t}")`);await ok('sort '+t)}
+await p.click('text=/Show all/');for(let i=0,n=await p.$$eval('.nmb',x=>x.length);i<n;i++)await p.locator('.nmb').nth(i).click();await ok('details');
+await p.click('summary:has-text("Filters")');const n=await p.$$eval('.filters select',x=>x.length);for(let i=0;i<n;i++){const vs=await p.$$eval('.filters select',(x,i)=>[...x[i].options].map(o=>o.value),i);for(const v of [...vs,vs[0]]){await p.locator('.filters select').nth(i).selectOption(v);await ok('filter '+i+v)}}
+await p.locator('.chk input').check();await ok('api on');
+await p.goto('about:blank');await p.goto(U+'subscriptions.html');await ok('subs');for(const l of await p.$$eval('.go a',x=>x.map(a=>a.getAttribute('href')))){await p.goto('about:blank');await p.goto(U+l);await ok(l);const r=await p.$$eval('.st tr.m',x=>x.length);if(!r)bad(l,'no models');const k=await p.getAttribute('.st .a a','href');await p.goto('about:blank');await p.goto(U+k);const y=await p.evaluate(()=>{const e=document.getElementById('p-'+(new URLSearchParams(location.hash.slice(1)).get('show')));return e&&e.getBoundingClientRect().top});if(y==null||y<-5||y>844)bad(k,'link place',y)}
+await p.goto('about:blank');await p.goto(U+'subscriptions.html');for(let i=0;i<3;i++){const vs=await p.$$eval('.fgrid select',(x,i)=>[...x[i].options].map(o=>o.value),i);for(const v of [...vs,vs[0]]){await p.locator('.fgrid select').nth(i).selectOption(v);await ok('subs '+i+v)}}await p.locator('.chk input').check();await ok('subs api');await p.close()}
+console.log('faults',err);await b.close()})()

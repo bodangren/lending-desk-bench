@@ -107,7 +107,6 @@ done
 WEEK="$WEEK" ./rescore-doctor.sh
 ./recost.sh
 python3 "$H/export-site-data.py"
-python3 "$H/generate-model-pages.py"
 # Published: drain past weeks' regenerable runtime trees (node_modules etc.).
 # artifacts/ and the candidate task files stay for rescore/regrade/audit.
 ./cleanup.sh

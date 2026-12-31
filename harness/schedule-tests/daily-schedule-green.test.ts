@@ -13,7 +13,7 @@ const HARNESS = join(ROOT, "harness");
 const REAL_NODE = process.execPath;
 const DAILY_SCRIPT = process.env.BENCH_GREEN_CRON_DAILY ?? join(HARNESS, "cron-daily.sh");
 const DAY = "2026-10-26";
-const STEPS = ["rescore-all", "guard-10", "batch-build", "guard-81", "rescore-week", "recost-2", "python-export-site-data.py", "python-generate-model-pages.py", "cleanup"];
+const STEPS = ["rescore-all", "guard-10", "batch-build", "guard-81", "rescore-week", "recost-2", "python-export-site-data.py", "cleanup"];
 
 type Fixture = { root: string; repo: string; log: string; home: string; bin: string; runs: string; days: string; pricing: string; catalog: string; served: string; chrome: string; meminfo: string };
 

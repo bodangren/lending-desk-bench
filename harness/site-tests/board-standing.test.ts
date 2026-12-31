@@ -4,7 +4,7 @@
 import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
-import { boardStanding, BOARD_FROZEN_NOTE } from "../../docs/assets/js/site.js";
+import { boardStanding, BOARD_FROZEN_NOTE } from "../../docs/archive/assets/js/site.js";
 
 const ROOT = resolve(import.meta.dirname, "../..");
 
@@ -81,7 +81,7 @@ describe("BOARD_FROZEN_NOTE", () => {
   });
 
   it("is imported by both pages", () => {
-    for (const page of ["docs/results.html", "docs/index.html"]) {
+    for (const page of ["docs/archive/results.html", "docs/archive/index.html"]) {
       const html = readFileSync(resolve(ROOT, page), "utf8");
       expect(html).toContain("boardStanding");
       expect(html).toContain("BOARD_FROZEN_NOTE");

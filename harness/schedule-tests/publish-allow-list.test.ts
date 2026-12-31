@@ -4,8 +4,8 @@
 // with awk and run them on a throwaway git repo under .tmp/publish-red.
 //
 // The contract:
-//   A. The allow check accepts docs/assets/data/bugfix.json and the model page
-//      docs/models/<id>.html. It keeps every other path out.
+//   A. The allow check accepts docs/assets/data/bugfix.json. It keeps every page,
+//      model pages too, and every other path out.
 //   B. The publish path set is a shell function `publication_path_set`. It
 //      prints one path per line, reads PUBLISH_ALLOW, INGEST_ALLOW and
 //      INGEST_PUBLISH, and runs in the repo root.
@@ -234,7 +234,7 @@ function allowCheck(w: Work, repo: string, base: string, commit: string, crafted
 }
 
 describe("publish allow-list", () => {
-  caseOf("A1 the allow check accepts the bugfix data and a new model page", () => {
+  caseOf("A1 the allow check rejects a new model page next to the bugfix data", () => {
     const w = workspace();
     try {
       const { repo, base } = newRepo(w, BASE_FILES);
@@ -244,7 +244,8 @@ describe("publish allow-list", () => {
       });
       const commit = commitAll(w, repo, "the daily site data");
       const result = allowCheck(w, repo, base, commit, "");
-      expect(result.allowed, `A1: the bugfix data and the model page must publish; ${result.stderr}`).toBe(true);
+      expect(result.allowed, "A1: a model page must stay out of the publish").toBe(false);
+      expect(result.stderr, "A1: the refusal must name the path").toContain(NEW_MODEL_PAGE);
     } finally { rmSync(w.root, { recursive: true, force: true }); }
   });
 
@@ -318,15 +319,14 @@ describe("publish allow-list", () => {
     } finally { rmSync(w.root, { recursive: true, force: true }); }
   });
 
-  caseOf("B1 the publish path set holds the bugfix data and the model pages, and drops the ingest paths", () => {
+  caseOf("B1 the publish path set holds the bugfix data and no page, and drops the ingest paths", () => {
     const w = workspace();
     try {
       const { repo } = newRepo(w, { ...BASE_FILES, [NEW_MODEL_PAGE]: "<html></html>\n" });
       const set = pathSet(w, repo, "0");
       expect(new Set(set).size, "B1: the path set must print one path per line, with no repeat").toBe(set.length);
       expect(set, "B1: the bugfix data must be in the publish path set").toContain("docs/assets/data/bugfix.json");
-      expect(set, "B1: the new model page must be in the publish path set").toContain(NEW_MODEL_PAGE);
-      expect(set, "B1: the model page of a board model must be in the publish path set").toContain("docs/models/existing-model.html");
+      expect(set.filter((path) => path.endsWith(".html")), "B1: no page may be in the publish path set").toEqual([]);
       for (const path of ingestAllow(w)) {
         expect(set, `B1: ${path} is an ingest path and must stay out of the benchmark path set`).not.toContain(path);
       }
@@ -342,7 +342,7 @@ describe("publish allow-list", () => {
         expect(set, `B2: ${path} must be in the publish path set when the ingest publishes`).toContain(path);
       }
       expect(set, "B2: the bugfix data must be in the publish path set").toContain("docs/assets/data/bugfix.json");
-      expect(set, "B2: the new model page must be in the publish path set").toContain(NEW_MODEL_PAGE);
+      expect(set.filter((path) => path.endsWith(".html")), "B2: no page may be in the publish path set").toEqual([]);
     } finally { rmSync(w.root, { recursive: true, force: true }); }
   });
 
@@ -435,13 +435,12 @@ describe("publish allow-list", () => {
     } finally { rmSync(w.root, { recursive: true, force: true }); }
   });
 
-  caseOf("D6 the publish path set holds the page of a new board model and the page of a history model", () => {
+  caseOf("D6 the publish path set holds no page of a board model or a history model", () => {
     const w = workspace();
     try {
       const { repo } = newRepo(w, { ...FIXTURE_FILES, [NEW_MODEL_PAGE]: "<html></html>\n" });
       const set = pathSet(w, repo, "0");
-      expect(set, "D6: the page of a new board model must be in the publish path set").toContain(NEW_MODEL_PAGE);
-      expect(set, "D6: the page of a history model must be in the publish path set").toContain("docs/models/history-model.html");
+      expect(set.filter((path) => path.startsWith("docs/models/")), "D6: no model page may be in the publish path set").toEqual([]);
     } finally { rmSync(w.root, { recursive: true, force: true }); }
   });
 });

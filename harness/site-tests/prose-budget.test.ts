@@ -14,7 +14,8 @@ import { pathToFileURL } from "node:url";
 import { describe, expect, it } from "vitest";
 
 const ROOT = resolve(import.meta.dirname, "../..");
-const DOCS = join(ROOT, "docs");
+const DOCS = join(ROOT, "docs", "archive");
+const DATA = join(ROOT, "docs", "assets", "data");
 const HARNESS = join(ROOT, "harness");
 const FIXTURE_PATH = join(HARNESS, "site-tests", "fixtures", "prose-budget.json");
 const FIXTURE: any = JSON.parse(readFileSync(FIXTURE_PATH, "utf8"));
@@ -86,7 +87,7 @@ function valueAt(root: unknown, path: string): unknown {
 }
 
 function benchmark(): any {
-  return JSON.parse(readFileSync(join(DOCS, "assets", "data", "benchmark.json"), "utf8"));
+  return JSON.parse(readFileSync(join(DATA, "benchmark.json"), "utf8"));
 }
 
 function fixtureDataValue(path: string): unknown {
@@ -102,6 +103,7 @@ function fixtureDataValue(path: string): unknown {
 
 function stripExcluded(html: string): string {
   let text = html;
+  text = text.replace(/<div class="archived wrap">[\s\S]*?<\/div>/g, " ");
   text = text.replace(/<script[\s\S]*?<\/script>/gi, " ");
   text = text.replace(/<style[\s\S]*?<\/style>/gi, " ");
   text = text.replace(/<nav[\s\S]*?<\/nav>/gi, " ");
@@ -602,7 +604,7 @@ describe("export contract (FR-4, FR-5, FR-9, test strategy 7.1)", () => {
   it("keeps the five export keys with string values", () => {
     const bench = benchmark();
     const tracks = JSON.parse(
-      readFileSync(join(DOCS, "assets", "data", "tracks.json"), "utf8"),
+      readFileSync(join(DATA, "tracks.json"), "utf8"),
     );
     const keys: [string, unknown][] = [
       ["benchmark.arms.a", valueAt(bench, "benchmark.arms.a")],

@@ -978,8 +978,8 @@ def main() -> None:
         "schema": 1,
         "generated_at": time.strftime("%Y-%m-%dT%H:%M:%S"),
         "benchmark": {
-            "name": "Lending Desk Bench",
-            "tagline": "Lending Desk Bench scores models",
+            "name": "What a Task Costs",
+            "tagline": "Cost vs score",
             "purpose": "for real implementation work",
             "arms": {
                 "a": "",

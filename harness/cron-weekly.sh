@@ -57,7 +57,7 @@ export BENCH_SELFCHECK="${BENCH_SELFCHECK:-logic}"
 } 2>&1 | tee "$LOG"
 
 cd "$ROOT"
-git add docs/
+git add docs/assets/data/
 if git diff --cached --quiet; then
   echo "CRON END $(date -Is) week=$WEEK — no site data changes to publish"
   exit 0

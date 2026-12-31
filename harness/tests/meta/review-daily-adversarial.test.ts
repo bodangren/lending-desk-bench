@@ -65,6 +65,9 @@ const BASE_SEVEN = [
   "docs/index.html",
 ];
 const EIGHT = [...BASE_SEVEN.slice(0, 5), REVIEW, ...BASE_SEVEN.slice(5)];
+// The job publishes data files only, so its own lists hold no page.
+const JOB_BASE = BASE_SEVEN.filter((path) => path !== "docs/index.html");
+const JOB_PATHS = EIGHT.filter((path) => path !== "docs/index.html");
 
 // The exporter reads run records (dates and efforts) from this directory and
 // never writes into it. Every scratch repository and job copy points at the
@@ -635,18 +638,18 @@ function caseListEntries(text: string): { line: string; entries: string[] } {
   return { line, entries: [...line.matchAll(/"([^"]+)"/g)].map((m) => m[1]) };
 }
 
-const SIX_INGEST = [
+const FIVE_INGEST = [
   `${DATA}/benchmark.json`, `${DATA}/bugfix.json`, `${DATA}/model-guide.json`,
-  `${DATA}/real-work.json`, `${DATA}/tracks.json`, "docs/index.html",
+  `${DATA}/real-work.json`, `${DATA}/tracks.json`,
 ];
 
-/** One picked day with an argv logging exporter stub. The ingest rewrites the six ingest outputs. */
+/** One picked day with an argv logging exporter stub. The ingest rewrites the five ingest outputs. */
 function runStubDay(j: Job, cronText?: string): { r: JobResult; argv: string[][]; before: string } {
   if (cronText !== undefined) writeFileSync(join(j.repo, "harness/cron-daily.sh"), cronText);
   const argvLog = join(j.root, "export-argv.txt");
   writeFileSync(argvLog, "");
   script(join(j.repo, "harness/model-guide/ingest.sh"), `#!/usr/bin/env bash
-for rel in ${SIX_INGEST.map((rel) => JSON.stringify(rel)).join(" ")}; do
+for rel in ${FIVE_INGEST.map((rel) => JSON.stringify(rel)).join(" ")}; do
   mkdir -p "$(dirname ${JSON.stringify(j.repo)}/$rel)"
   printf '{"ingested": true}\\n' > ${JSON.stringify(j.repo)}/"$rel"
 done
@@ -659,7 +662,7 @@ with open(${JSON.stringify(argvLog)}, "a", encoding="utf-8") as handle:
 print("no content change: SR_STUB_NO_CHANGE")
 sys.exit(3)
 `);
-  for (const rel of SIX_INGEST) writeFileSync(join(j.repo, rel), "{}\n");
+  for (const rel of FIVE_INGEST) writeFileSync(join(j.repo, rel), "{}\n");
   commitAll(j, "seed ingest outputs and job stubs");
   const before = originHead(j);
   const r = runJob(j);
@@ -679,11 +682,11 @@ function flagSet(argv: string[], label: string): string[] {
 
 describe("J: the --job-output case list of the job copy", () => {
   // J0 is a source reading and only a complement of J1 to J3, which run the job.
-  it("J0 the case list holds the eight literal paths and no glob, and PUBLISH_ALLOW holds each of them", () => {
+  it("J0 the case list holds the seven literal paths and no glob, and PUBLISH_ALLOW holds each of them", () => {
     const text = readFileSync(CRON, "utf8");
     const { line, entries } = caseListEntries(text);
-    expect([...entries].sort(), `J0: the case list must hold exactly the eight paths; got ${JSON.stringify(entries)}`)
-      .toEqual([...EIGHT].sort());
+    expect([...entries].sort(), `J0: the case list must hold exactly the seven paths; got ${JSON.stringify(entries)}`)
+      .toEqual([...JOB_PATHS].sort());
     expect(entries.filter((entry) => entry === REVIEW).length, "J0: review.json once in the case list").toBe(1);
     expect(line.replace(/"[^"]*"/g, "").replace(/[\s|)]/g, ""), `J0: the case list must hold only quoted literals; got ${line}`).toBe("");
     const allow = /PUBLISH_ALLOW=\(([^)]*)\)/.exec(text);
@@ -692,7 +695,7 @@ describe("J: the --job-output case list of the job copy", () => {
     for (const entry of entries) expect(allowed, `J0: ${entry} must come from PUBLISH_ALLOW`).toContain(entry);
   });
 
-  it("J1 one picked day passes the seven base paths unchanged and in order, plus review.json once", () => {
+  it("J1 one picked day passes the six base paths unchanged and in order, plus review.json once", () => {
     const j = jobFixture();
     const { r, argv } = runStubDay(j);
     expect(argv.length, `J1: the exporter must run once\n${r.text}`).toBe(1);
@@ -700,22 +703,22 @@ describe("J: the --job-output case list of the job copy", () => {
     expect([...new Set(flagSet(args, "J1"))].sort(), "J1: the flag set must be --catalog, --job-output, --out").toEqual(["--catalog", "--job-output", "--out"]);
     expect(args[args.indexOf("--out") + 1]?.endsWith(`/${DATA}/evidence.json`), "J1: --out must name evidence.json").toBe(true);
     const values = jobOutputValues(args);
-    expect(values, `J1: the eight paths in PUBLISH_ALLOW order; got ${JSON.stringify(values)}`).toEqual(EIGHT);
+    expect(values, `J1: the seven paths in PUBLISH_ALLOW order; got ${JSON.stringify(values)}`).toEqual(JOB_PATHS);
     expect(values.filter((value) => value === REVIEW).length, "J1: review.json exactly once").toBe(1);
-    expect(values.filter((value) => value !== REVIEW), "J1: the seven other paths unchanged and in order").toEqual(BASE_SEVEN);
+    expect(values.filter((value) => value !== REVIEW), "J1: the six other paths unchanged and in order").toEqual(JOB_BASE);
     expect([0, 3].includes(r.status as number), `J1: the job must exit 0 or 3; got ${r.status}\n${r.text}`).toBe(true);
   });
 
   // J2 falsified by: a case list that passes review.json whether or not
   // PUBLISH_ALLOW names it (a hard-coded flag).
-  it("J2 PUBLISH_ALLOW without review.json: the job passes seven paths and no review.json", () => {
+  it("J2 PUBLISH_ALLOW without review.json: the job passes six paths and no review.json", () => {
     const j = jobFixture();
     const { r, argv } = runStubDay(j, mutateAllow(readFileSync(CRON, "utf8"), null));
     expect(caseListEntries(readFileSync(join(j.repo, "harness/cron-daily.sh"), "utf8")).entries, "J2: the case list still names review.json")
       .toContain(REVIEW);
     expect(argv.length, `J2: the exporter must run once\n${r.text}`).toBe(1);
     const values = jobOutputValues(argv[0] ?? []);
-    expect(values, `J2: the seven base paths only; got ${JSON.stringify(values)}`).toEqual(BASE_SEVEN);
+    expect(values, `J2: the six base paths only; got ${JSON.stringify(values)}`).toEqual(JOB_BASE);
     expect(values, "J2: no review.json").not.toContain(REVIEW);
     expect([0, 3].includes(r.status as number), `J2: the job must exit 0 or 3; got ${r.status}\n${r.text}`).toBe(true);
   });
@@ -728,7 +731,7 @@ describe("J: the --job-output case list of the job copy", () => {
       const { r, argv } = runStubDay(j, mutateAllow(readFileSync(CRON, "utf8"), variant));
       expect(argv.length, `J3 ${variant}: the exporter must run once\n${r.text}`).toBe(1);
       const values = jobOutputValues(argv[0] ?? []);
-      expect(values, `J3 ${variant}: the seven base paths only; got ${JSON.stringify(values)}`).toEqual(BASE_SEVEN);
+      expect(values, `J3 ${variant}: the six base paths only; got ${JSON.stringify(values)}`).toEqual(JOB_BASE);
       expect(values, `J3 ${variant}: the variant must not reach the exporter`).not.toContain(variant);
       expect(values, `J3 ${variant}: the exact path must not reach the exporter either`).not.toContain(REVIEW);
       expect([0, 3].includes(r.status as number), `J3 ${variant}: the job must exit 0 or 3; got ${r.status}\n${r.text}`).toBe(true);
@@ -784,8 +787,6 @@ for rel in rels:
             text = handle.read()
     with open(full, "w", encoding="utf-8") as handle:
         handle.write(text.rstrip("\\n") + "\\n\\n")
-with open(os.path.join(repo, "docs/index.html"), "a", encoding="utf-8") as handle:
-    handle.write("<!-- ingest -->\\n")
 PY
 `);
 }
@@ -846,7 +847,7 @@ describe("JR: the job copy with the real exporter", () => {
     const { r, argv, before } = runRealDay(j, { rewriteReview: true, unrelatedDirty: true });
     expect(argv.length, `JR1: the exporter must run once\n${r.text}`).toBe(1);
     const values = jobOutputValues(argv[0] ?? []);
-    expect(values, "JR1: the job passes the eight paths").toEqual(EIGHT);
+    expect(values, "JR1: the job passes the seven paths").toEqual(JOB_PATHS);
     expect(values, "JR1: the unrelated path stays out of the list").not.toContain(UNRELATED_TXT);
     expect(readFileSync(join(j.root, "ingest-log.txt"), "utf8"), `JR1: precondition, the ingest that rewrites review.json must have run\n${r.text}`)
       .toContain("ingest");
@@ -861,7 +862,7 @@ describe("JR: the job copy with the real exporter", () => {
     const j = jobFixture();
     const { r, argv, before } = runRealDay(j, { rewriteReview: true, unrelatedDirty: false });
     expect(argv.length, `JR2: the exporter must run once\n${r.text}`).toBe(1);
-    expect(jobOutputValues(argv[0] ?? []), "JR2: the job passes the eight paths").toEqual(EIGHT);
+    expect(jobOutputValues(argv[0] ?? []), "JR2: the job passes the seven paths").toEqual(JOB_PATHS);
     expect(r.status, `JR2: the job must exit 0; got ${r.status}\n${r.text}`).toBe(0);
     expect(r.text, "JR2: no dirty-tree text").not.toContain("dirty tree");
     const head = originHead(j);
@@ -869,7 +870,7 @@ describe("JR: the job copy with the real exporter", () => {
     const files = commitFiles(j, head);
     expect(files, `JR2: the publish commit must list review.json; got ${JSON.stringify(files)}`).toContain(REVIEW);
     for (const file of files) {
-      expect(EIGHT.includes(file) || /^docs\/models\/[^/]+\.html$/.test(file), `JR2: ${file} must be an allowed publish path`).toBe(true);
+      expect(JOB_PATHS.includes(file), `JR2: ${file} must be an allowed publish path`).toBe(true);
     }
     expect(files, "JR2: the unrelated path must not enter the commit").not.toContain(UNRELATED_TXT);
   });
@@ -881,7 +882,7 @@ describe("JR: the job copy with the real exporter", () => {
     const { r, argv, before } = runRealDay(j, { rewriteReview: true, unrelatedDirty: false, cronText: mutateAllow(readFileSync(CRON, "utf8"), null) });
     expect(argv.length, `JR3: the exporter must run once\n${r.text}`).toBe(1);
     const values = jobOutputValues(argv[0] ?? []);
-    expect(values, "JR3: the job passes the seven base paths").toEqual(BASE_SEVEN);
+    expect(values, "JR3: the job passes the six base paths").toEqual(JOB_BASE);
     expect(r.status, `JR3: the job must exit 2; got ${r.status}\n${r.text}`).toBe(2);
     expect(r.text, "JR3: the exporter must give the dirty-tree reason").toContain(DIRTY);
     expect(originHead(j), "JR3: origin must stay unchanged").toBe(before);

@@ -1,7 +1,7 @@
 /**
  * One header on every public page.
  *
- * The test reads each published page under docs/. It checks the nav labels,
+ * The test reads each archived page under docs/archive/. It checks the nav labels,
  * the link order, the link targets, and the header block. The active link and
  * the path prefix may differ. The generator templates must use the same set.
  */
@@ -10,7 +10,7 @@ import { dirname, join, resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 
 const ROOT = resolve(import.meta.dirname, "../..");
-const DOCS = join(ROOT, "docs");
+const DOCS = join(ROOT, "docs", "archive");
 const HARNESS = join(ROOT, "harness");
 const LABELS = ["Overview", "Methodology", "Results", "Models", "Tracks"];
 const ROOT_HREFS = [
@@ -59,7 +59,7 @@ describe("one nav on every public page", () => {
       const nav = navOf(html);
       expect(linkParts(nav).labels, `${rel}: nav labels`).toEqual(LABELS);
       expect(nav, `${rel}: brand link`).toContain(
-        `<a class="brand" href="${rel.startsWith("models/") ? "../" : "./"}"><span class="brand-mark"></span> Lending Desk Bench</a>`,
+        `<a class="brand" href="${rel.startsWith("models/") ? "../" : "./"}"><span class="brand-mark"></span> What a Task Costs</a>`,
       );
       expect(nav.match(/class="active"/g)?.length, `${rel}: one active link`).toBe(1);
     }

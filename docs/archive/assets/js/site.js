@@ -1,5 +1,5 @@
 /**
- * Shared utilities for Lending Desk Bench Pages site.
+ * Shared utilities for What a Task Costs Pages site.
  */
 export const COLORS = [
   "#5b9fd4",
@@ -20,7 +20,7 @@ let _tracksPromise = null;
 /** Rows for the bugfix, tests, and change tracks (tracks.json). */
 export function loadTracks() {
   if (!_tracksPromise) {
-    _tracksPromise = fetch(new URL("../data/tracks.json", import.meta.url), { cache: "no-cache" })
+    _tracksPromise = fetch(new URL("../../../assets/data/tracks.json", import.meta.url), { cache: "no-cache" })
       .then((r) => {
         if (!r.ok) throw new Error(`Failed to load tracks.json (${r.status})`);
         return r.json();
@@ -109,7 +109,7 @@ export function boardStanding(repeats, generatedAt) {
 
 export function loadData() {
   if (!_dataPromise) {
-    _dataPromise = fetch(new URL("../data/benchmark.json", import.meta.url), { cache: "no-cache" })
+    _dataPromise = fetch(new URL("../../../assets/data/benchmark.json", import.meta.url), { cache: "no-cache" })
       .then((r) => {
         if (!r.ok) throw new Error(`Failed to load benchmark.json (${r.status})`);
         return r.json();

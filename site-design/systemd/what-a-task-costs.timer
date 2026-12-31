@@ -1,0 +1,11 @@
+[Unit]
+Description=Rebuild What a Task Costs each night, after the duel ratings
+
+[Timer]
+OnCalendar=*-*-* 00:20:00
+# A late start could take the lock at 01:00, and the nightly job would then skip.
+Persistent=false
+Unit=what-a-task-costs.service
+
+[Install]
+WantedBy=timers.target

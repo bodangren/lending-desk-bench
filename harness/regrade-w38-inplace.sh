@@ -89,8 +89,6 @@ echo "=== recost ==="
 ./recost.sh
 echo "=== export-site-data ==="
 python3 ./export-site-data.py
-echo "=== generate-model-pages ==="
-python3 ./generate-model-pages.py
 echo "=== publish docs ==="
 cd "$ROOT"
 git add docs/

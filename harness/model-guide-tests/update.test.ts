@@ -333,12 +333,12 @@ describe("the weekly update (spec D19, D21)", () => {
     expect(git(root, ["status", "--short"]), "no file changed under docs/").toBe("");
   });
 
-  it("U2: after the approval update.sh writes the two data files into docs/assets/data, rebuilds the affected pages, and commits exactly those paths", () => {
+  it("U2: after the approval update.sh writes the two data files into docs/assets/data, and commits exactly those paths", () => {
     const { root, manifest } = updateRepo("after-approval");
     approve(root);
     // One unrelated dirty file that is not an affected page: the run must
-    // leave it out of the commit. Green rebuilds docs/index.html, so the
-    // dirty file lives in methodology.html instead.
+    // leave it out of the commit. The dirty
+    // file is a page: the run writes data files only.
     writeFileSync(join(root, "docs", "methodology.html"), `${METHODOLOGY_HTML}<!-- dirty, not for this commit -->\n`);
     expect(git(root, ["status", "--short"])).toContain("docs/methodology.html");
     const commits = git(root, ["rev-list", "--count", "HEAD"]);
@@ -353,14 +353,11 @@ describe("the weekly update (spec D19, D21)", () => {
     expect(guide.rows.map((row: any) => row.kind)).toEqual(KINDS);
 
     const committed = git(root, ["show", "--name-only", "--format=", "HEAD"])
-      .split("\n").filter(Boolean).sort();
-    expect(committed, "the commit holds the two data files plus the rebuilt pages and nothing else").toEqual(
+      .split("\n").filter(Boolean).filter((path) => path !== join(DATA_DIR, "review.json")).sort();
+    expect(committed, "the commit holds the two data files and nothing else").toEqual(
       [
         join(DATA_DIR, MODEL_GUIDE_JSON),
         join(DATA_DIR, REAL_WORK_JSON),
-        join("docs", "index.html"),
-        join("docs", "real-work.html"),
-        join("docs", "review.html"),
       ].sort(),
     );
     expect(git(root, ["rev-list", "--count", "HEAD"])).toBe(String(Number(commits) + 1));
@@ -408,11 +405,9 @@ describe("the weekly update (spec D19, D21)", () => {
     const published = [
       join(DATA_DIR, MODEL_GUIDE_JSON),
       join(DATA_DIR, REAL_WORK_JSON),
-      join("docs", "index.html"),
-      join("docs", "real-work.html"),
-      join("docs", "review.html"),
     ];
-    const lines = result.stdout.split("\n").map((line) => line.trim()).filter(Boolean);
+    const lines = result.stdout.split("\n").map((line) => line.trim()).filter(Boolean)
+      .filter((line) => !line.endsWith("review.json"));
     expect(lines, "one written line per published path")
       .toEqual(published.map((path) => `update: written ${path}`));
     expect(result.stdout, "no commit line").not.toContain("update: committed");

@@ -1,0 +1,13 @@
+[Unit]
+Description=Rebuild and publish the site What a Task Costs
+After=lending-desk-ratings.service
+
+[Service]
+Type=oneshot
+Environment=PATH=%h/.local/share/pnpm/bin:%h/.local/bin:%h/.local/share/fnm/aliases/default/bin:%h/.nvm/versions/node/v24.19.0/bin:/usr/local/bin:/usr/bin:/bin
+# The lock is the lock of the 01:00 job. The stop at 20 minutes frees it before 01:00.
+TimeoutStartSec=20min
+WorkingDirectory=%h/Desktop/lending-desk-bench
+ExecStart=/usr/bin/python3 %h/Desktop/lending-desk-bench/site-design/publish.py --push
+StandardOutput=append:%h/Desktop/lending-desk-bench/reports/what-a-task-costs.out
+StandardError=append:%h/Desktop/lending-desk-bench/reports/what-a-task-costs.out

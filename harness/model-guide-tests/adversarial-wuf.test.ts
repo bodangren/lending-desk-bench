@@ -231,10 +231,11 @@ function injectCandidate(root: string, rel: string, line: string): void {
 describe("weekly update adversarial boundary tests", () => {
   it("refuses a symlinked public candidate before changing its target", () => {
     const { root, manifest } = repo("symlink");
-    const outside = join(temp("outside"), "index.html");
+    const outside = join(temp("outside"), "model-guide.json");
     writeFileSync(outside, "outside remains unchanged\n");
-    rmSync(join(root, "docs", "index.html"));
-    symlinkSync(outside, join(root, "docs", "index.html"));
+    const candidate = join(root, "docs", "assets", "data", "model-guide.json");
+    rmSync(candidate, { force: true });
+    symlinkSync(outside, candidate);
     const before = readFileSync(outside, "utf8");
     const result = run(root, manifest);
     expect(result.status).toBe(2);
@@ -378,7 +379,7 @@ describe("weekly update adversarial boundary tests", () => {
     const result = run(root, manifest, link);
     expect(result.status, `${result.stdout}\n${result.stderr}`).toBe(0);
     expect(commits(root)).toBe("2");
-    expect(git(root, ["show", "--name-only", "--format=", "HEAD"])).toContain("docs/index.html");
+    expect(git(root, ["show", "--name-only", "--format=", "HEAD"])).toContain("docs/assets/data/model-guide.json");
     expect(readFileSync(join(root, "docs", "index.html"), "utf8")).not.toContain(seed.line);
   });
 

@@ -18,10 +18,11 @@ import { afterAll, describe, expect, it } from "vitest";
  * New contract:
  *   - `harness/model-guide/update.sh` carries mode `100755` in the index,
  *     so the README command runs as written (no `bash` prefix).
+ *   - The developer guide holds these sections (the README of this contract).
  *   - The README weekly-update section states the preview-only branch and
  *     the docs branch (`--docs`) separately.
- *   - The README commit claim names the two data files plus the rebuilt
- *     pages. The old "only those two paths" claim is gone.
+ *   - The README commit claim names the two data files and no page. The
+ *     old "only those two paths" claim is gone.
  *   - The README weekly-update section holds the PM weekly refresh rule:
  *     its three conditions and the page-look sentence.
  *
@@ -32,7 +33,7 @@ import { afterAll, describe, expect, it } from "vitest";
 const HARNESS = resolve(import.meta.dirname, "..");
 const ROOT = resolve(HARNESS, "..");
 const SOURCE = join(HARNESS, "model-guide");
-const README = join(ROOT, "README.md");
+const README = join(ROOT, "DEVELOPING.md");
 const SECTION_HEAD = "## Model guide weekly update";
 
 const roots: string[] = [];
@@ -89,17 +90,16 @@ describe("the weekly update executable bit and README wording (spec FR-5)", () =
     expect(section, "the docs branch flag is named").toContain("--docs");
   });
 
-  it("E4: the README commit claim names the two data files plus the rebuilt pages", () => {
+  it("E4: the README commit claim names the two data files and no page", () => {
     const section = weeklySection();
     expect(section, "the old two-path claim is gone").not.toContain("only those two paths");
     for (const path of [
       "docs/assets/data/real-work.json",
       "docs/assets/data/model-guide.json",
-      "docs/index.html",
-      "docs/real-work.html",
     ]) {
       expect(section, `the claim names ${path}`).toContain(path);
     }
+    expect(section, "the claim names no page").not.toContain("docs/index.html");
   });
 
   it("E6: the README holds the PM weekly refresh rule", () => {

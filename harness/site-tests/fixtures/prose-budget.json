@@ -53,8 +53,8 @@
       "elements": [
         {
           "kind": "section",
-          "label": "Lending Desk Bench",
-          "owner": "<h1 id=\"hero-title\">Lending Desk Bench</h1>"
+          "label": "What a Task Costs",
+          "owner": "<h1 id=\"hero-title\">What a Task Costs</h1>"
         },
         {
           "kind": "card",

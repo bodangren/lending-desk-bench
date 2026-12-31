@@ -7,7 +7,7 @@
 #   WEEKS="2026w37 2026w38 2026w39" ./regrade-all.sh
 #   ONLY="bf-" WEEKS=2026w37 ./regrade-all.sh      # one track prefix
 #
-# Then refresh the site: python3 export-site-data.py && python3 generate-model-pages.py
+# Then refresh the site: python3 export-site-data.py
 set -uo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"; H="$ROOT/harness"
 WEEKS="${WEEKS:?set WEEKS, e.g. WEEKS=\"2026w37 2026w38\"}"

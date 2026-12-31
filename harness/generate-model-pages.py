@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate docs/models/<id>.html pages from benchmark.json model ids.
+"""Generate docs/archive/models/<id>.html pages from benchmark.json model ids.
 
 A model page shows the ranked OpenCode row and, when the model has one, a
 labeled history block with the legacy Pi rows. The history block is never
@@ -12,24 +12,25 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "docs" / "assets" / "data" / "benchmark.json"
-OUT_DIR = ROOT / "docs" / "models"
+OUT_DIR = ROOT / "docs" / "archive" / "models"
 
 TEMPLATE = """<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>{name} · Lending Desk Bench</title>
+  <title>{name} · What a Task Costs</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,600;9..40,700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../assets/css/site.css" />
   <script src="../assets/js/chart.umd.min.js"></script>
+  <meta name="robots" content="noindex" />
 </head>
 <body>
   <nav class="site-nav">
     <div class="wrap inner">
-      <a class="brand" href="../"><span class="brand-mark"></span> Lending Desk Bench</a>
+      <a class="brand" href="../"><span class="brand-mark"></span> What a Task Costs</a>
       <div class="nav-links">
         <a href="../">Overview</a>
         <a href="../methodology.html">Methodology</a>
@@ -39,6 +40,7 @@ TEMPLATE = """<!DOCTYPE html>
       </div>
     </div>
   </nav>
+  <div class="archived wrap"><strong>No longer updated.</strong> <a href="../../">Current site</a></div>
 
   <header class="hero hero-model wrap">
     <p class="kicker" id="kicker"></p>
@@ -120,7 +122,7 @@ TEMPLATE = """<!DOCTYPE html>
       }};
 
       const title = m ? m.name : historyEntry.name;
-      document.title = title + " · Lending Desk Bench";
+      document.title = title + " · What a Task Costs";
       document.getElementById("name").textContent = title;
       document.getElementById("kicker").textContent = m ? "Model · No Skills" : "Model · History (not ranked)";
       document.getElementById("summary").textContent = m

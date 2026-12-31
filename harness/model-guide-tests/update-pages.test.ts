@@ -366,10 +366,10 @@ const DATA_PATHS = [
   join(DATA_DIR, MODEL_GUIDE_JSON),
   join(DATA_DIR, REAL_WORK_JSON),
 ].sort();
-const PAGE_PATHS = [join("docs", "index.html")].sort();
+const PAGE_PATHS: string[] = [];
 
 describe("the weekly update page refresh (spec FR-3)", () => {
-  it("P1: the approved run commits the two data files plus index.html and no removed page", () => {
+  it("P1: the approved run commits the two data files and no page", () => {
     const { root, manifest } = updateRepo("pages-commit");
     approve(root);
     const commits = git(root, ["rev-list", "--count", "HEAD"]);
@@ -383,17 +383,15 @@ describe("the weekly update page refresh (spec FR-3)", () => {
     expect(git(root, ["rev-list", "--count", "HEAD"])).toBe(String(Number(commits) + 1));
   });
 
-  it("P3: the rebuild runs through preview.sh and guide.ts, so fixture data reaches the pages", () => {
+  it("P3: the run writes no HTML page", () => {
     const { root, manifest } = updateRepo("pages-marker");
     approve(root);
+    const index = readFileSync(join(root, "docs", "index.html"), "utf8");
 
     const result = runDocsUpdate(root, manifest);
     expect(result.status, `${result.stdout}\n${result.stderr}`).toBe(0);
 
-    const index = readFileSync(join(root, "docs", "index.html"), "utf8");
-    expect(index, "the overview section from guide.ts output is in index.html").toContain(
-      'id="model-guide"',
-    );
+    expect(readFileSync(join(root, "docs", "index.html"), "utf8"), "index.html keeps its bytes").toBe(index);
     expect(existsSync(join(root, "docs", "real-work.html")), "no removed page is rebuilt").toBe(false);
     expect(existsSync(join(root, "docs", "review.html")), "no removed page is rebuilt").toBe(false);
   });
@@ -428,19 +426,6 @@ describe("the weekly update page refresh (spec FR-3)", () => {
       [...DATA_PATHS, ...PAGE_PATHS].sort(),
     );
     expect(git(root, ["status", "--short"])).toBe(" M docs/methodology.html");
-  });
-
-  it("F7: a missing overview template refuses before any commit", () => {
-    const { root, manifest } = updateRepo("pages-no-overview");
-    approve(root);
-    rmSync(join(root, "harness", "model-guide", "pages", "guide-section.html"));
-    const before = treeHashes(root);
-    const commits = git(root, ["rev-list", "--count", "HEAD"]);
-
-    const result = runDocsUpdate(root, manifest);
-    expect(result.status, `${result.stdout}\n${result.stderr}`).toBe(2);
-    expect(treeHashes(root), "no file of the repo changes").toEqual(before);
-    expect(git(root, ["rev-list", "--count", "HEAD"]), "no commit").toBe(commits);
   });
 
   it("F9a: a commit prints one update: committed line per committed path", () => {
@@ -542,9 +527,7 @@ describe("the weekly update page refresh (spec FR-3)", () => {
     expect(result.status, `${result.stdout}\n${result.stderr}`).toBe(0);
     expect(existsSync(join(root, "docs", "review.html"))).toBe(false);
     expect(existsSync(join(root, "docs", "real-work.html"))).toBe(false);
-    expect(commitPaths(root).filter((path) => path.endsWith(".html"))).toEqual([
-      join("docs", "index.html"),
-    ]);
+    expect(commitPaths(root).filter((path) => path.endsWith(".html"))).toEqual([]);
   });
 
   it("R6: the exporter reads the path written by the refresh", () => {

@@ -1,0 +1,295 @@
+{
+ "note": "Vendor facts, read on the vendor page on the date in each row.",
+ "plans": [
+  {
+   "id": "go",
+   "name": "OpenCode Go",
+   "price": 10,
+   "priceKind": "published",
+   "priceDate": "2026-12-31",
+   "src": "opencode.ai/go",
+   "budgetKind": "published",
+   "basis": "go",
+   "tier": "go",
+   "std": "deepseek-v4.1-flash-1214",
+   "limits": [
+    [
+     "5 hours",
+     "20% of the month"
+    ],
+    [
+     "Week",
+     "50% of the month"
+    ],
+    [
+     "Month",
+     "A different amount for each model"
+    ]
+   ],
+   "first": "In a long session, the 5-hour limit stops you first. Two full weeks use all of the month.",
+   "limitKind": "published",
+   "limitSrc": "opencode.ai/docs/go",
+   "note": "The page gives an amount for each model: $100 of DeepSeek V4.1 Flash, but $15 of Kimi K3.2 Flash."
+  },
+  {
+   "id": "goplus",
+   "name": "OpenCode Go Plus",
+   "price": 40,
+   "priceKind": "published",
+   "priceDate": "2026-12-31",
+   "src": "opencode.ai/go",
+   "budgetKind": "published",
+   "basis": "go",
+   "tier": "go-plus",
+   "std": "deepseek-v4.1-flash-1214",
+   "limits": [
+    [
+     "5 hours",
+     "20% of the month"
+    ],
+    [
+     "Week",
+     "50% of the month"
+    ],
+    [
+     "Month",
+     "A different amount for each model"
+    ]
+   ],
+   "first": "In a long session, the 5-hour limit stops you first. Two full weeks use all of the month.",
+   "limitKind": "published",
+   "limitSrc": "opencode.ai/docs/go",
+   "note": "Four times the price of Go. It gives two times the DeepSeek V4.1 Flash, and four times the Kimi K3.2 Flash."
+  },
+  {
+   "id": "opendesign",
+   "name": "OpenDesign Go",
+   "price": 10,
+   "priceKind": "published",
+   "priceDate": "2026-12-31",
+   "src": "open-design.ai/pricing",
+   "budgetKind": "measured",
+   "basis": "meter",
+   "meter": "opendesign",
+   "excludes": ["glm-5.4", "muse-ember-1.1"],
+   "weeks": 4,
+   "std": "deepseek-v4.1-flash-1214",
+   "limits": [
+    [
+     "5 hours",
+     "$18 advertised"
+    ],
+    [
+     "Week",
+     "$55 advertised"
+    ],
+    [
+     "Month",
+     "$220 advertised"
+    ]
+   ],
+   "first": "In a long session, the 5-hour limit stops you first. Four full weeks reach the month limit.",
+   "limitKind": "published",
+   "limitSrc": "open-design.ai/zh/model-credits",
+   "note": "The advertised dollars hold for one model only. See the chart below."
+  },
+  {
+   "id": "kodolite",
+   "name": "OpenKodo Lite",
+   "price": 4.9,
+   "priceKind": "published",
+   "priceDate": "2026-12-31",
+   "src": "openkodo.ai/pricing",
+   "budgetKind": "published",
+   "basis": "kodo",
+   "allow": {
+    "deepseek-v4.1-flash-1214": 40,
+    "k3.2-flash": 20,
+    "glm-5.3": 35,
+    "glm-5.3-flash": 40,
+    "hy4-flash": 5
+   },
+   "std": "deepseek-v4.1-flash-1214",
+   "limits": [
+    [
+     "5 hours",
+     "10% of the month"
+    ],
+    [
+     "Week",
+     "25% of the month"
+    ],
+    [
+     "Month",
+     "$40"
+    ]
+   ],
+   "first": "In a long session, the 5-hour limit stops you first. Four full weeks use all of the month.",
+   "limitKind": "published",
+   "limitSrc": "openkodo.ai/pricing",
+   "note": "MiniMax M4 and Claude Haiku are not in this plan."
+  },
+  {
+   "id": "kodopro",
+   "name": "OpenKodo Pro",
+   "price": 19.9,
+   "priceKind": "published",
+   "priceDate": "2026-12-31",
+   "src": "openkodo.ai/pricing",
+   "budgetKind": "published",
+   "basis": "kodo",
+   "allow": {
+    "deepseek-v4.1-flash-1214": 200,
+    "k3.2-flash": 100,
+    "glm-5.3": 150,
+    "minimax-m4": 80,
+    "haiku": 50,
+    "glm-5.3-flash": 180,
+    "muse-ember-1.1": 40,
+    "hy4-flash": 20
+   },
+   "std": "deepseek-v4.1-flash-1214",
+   "limits": [
+    [
+     "5 hours",
+     "10% of the month"
+    ],
+    [
+     "Week",
+     "25% of the month"
+    ],
+    [
+     "Month",
+     "$200"
+    ]
+   ],
+   "first": "In a long session, the 5-hour limit stops you first. Four full weeks use all of the month.",
+   "limitKind": "published",
+   "limitSrc": "openkodo.ai/pricing",
+   "note": "The amount is lower for other models: $100 of Kimi K3.2 Flash, $50 of Claude Haiku."
+  },
+  {
+   "id": "claude",
+   "name": "Claude Ultra",
+   "price": 200,
+   "priceKind": "published",
+   "priceDate": "2026-12-31",
+   "src": "claude.com/pricing",
+   "budgetKind": "measured",
+   "basis": "meter",
+   "meter": "claude",
+   "std": "sonnet",
+   "limits": [
+    [
+     "5 hours",
+     "No limit for verified accounts"
+    ],
+    [
+     "Week",
+     "Yes, amount not published"
+    ],
+    [
+     "Month",
+     "Not published"
+    ]
+   ],
+   "first": "The weekly limit stops you first.",
+   "limitKind": "published",
+   "limitSrc": "claude.com/pricing",
+   "note": "Claude Sonnet is not a low-cost model."
+  },
+  {
+   "id": "codex",
+   "name": "ChatGPT Pro with Codex",
+   "price": 100,
+   "priceKind": "published",
+   "priceDate": "2026-12-31",
+   "src": "learn.chatgpt.com/docs/pricing",
+   "budgetKind": "none",
+   "basis": "none",
+   "std": null,
+   "limits": [
+    [
+     "5 hours",
+     "No limit now"
+    ],
+    [
+     "Week",
+     "May apply, amount not published"
+    ],
+    [
+     "Month",
+     "Not published"
+    ]
+   ],
+   "first": "The weekly limit stops you first, when it applies.",
+   "limitKind": "published",
+   "limitSrc": "learn.chatgpt.com/docs/pricing",
+   "note": ""
+  },
+  {
+   "id": "deepseek",
+   "name": "DeepSeek API",
+   "price": 0,
+   "payg": true,
+   "priceKind": "published",
+   "priceDate": "2026-12-31",
+   "src": "api-docs.deepseek.com",
+   "budgetKind": "none",
+   "basis": "payg",
+   "std": "deepseek-v4.1-flash-1214",
+   "limits": [
+    [
+     "5 hours",
+     "No limit"
+    ],
+    [
+     "Week",
+     "No limit"
+    ],
+    [
+     "Month",
+     "You pay for each token"
+    ]
+   ],
+   "first": "No limit stops you. The price of each token does.",
+   "limitKind": "published",
+   "limitSrc": "api-docs.deepseek.com",
+   "note": "No subscription. You pay for each task."
+  }
+ ],
+ "included": {
+  "beam-1.0-contributor": {"plans": ["go", "goplus", "kodolite", "kodopro"], "date": "2026-12-31", "src": "opencode.ai/go, openkodo.ai/pricing"}
+ },
+ "opendesign_multipliers": {
+  "src": "open-design.ai/zh/model-credits",
+  "date": "2026-12-31",
+  "adv": 55,
+  "rows": [
+   [
+    "DeepSeek V4.1 Flash Eco",
+    0.27
+   ],
+   [
+    "DeepSeek V4.1 Flash",
+    0.42
+   ],
+   [
+    "Kimi K3.2 Flash Eco",
+    0.42
+   ],
+   [
+    "Kimi K3.2 Flash",
+    0.6
+   ],
+   [
+    "MiniMax M4",
+    1
+   ],
+   [
+    "Claude Haiku",
+    4
+   ]
+  ]
+ }
+}

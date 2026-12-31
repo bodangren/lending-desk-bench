@@ -31,7 +31,7 @@ const HARNESS = resolve(ROOT, "harness");
 const FIX = resolve(HARNESS, "tests/meta/fixtures/standing");
 const ROUTINE = resolve(HARNESS, "standing-routine.md");
 const CRON = resolve(HARNESS, "cron-daily.sh");
-const README = resolve(ROOT, "README.md");
+const README = resolve(ROOT, "DEVELOPING.md");
 const DATE = "2026-10-26";
 const MODEL = "glm-5.2";
 
@@ -1240,12 +1240,12 @@ describe("FR-24 U3 monthly 80 percent stop table", () => {
 });
 
 const U4_ROWS: Array<{ id: string; claim: string; path: string; fileName: string; fragment: string; present: boolean }> = [
-  { id: "R-U4-1", claim: "nightly timer calendar", path: README, fileName: "README.md", fragment: "OnCalendar=*-*-* 01:00:00", present: true },
-  { id: "R-U4-2", claim: "freeze attributed to the job guard", path: README, fileName: "README.md", fragment: "The daily job guard starts no new Go batch run until 2026-12-18.", present: true },
-  { id: "R-U4-3", claim: "go price-copy paragraph restored unchanged", path: README, fileName: "README.md", fragment: "When a day record lists an unpriced model, add its price to `harness/go-pricing.json`. Copy the price from `https://opencode.ai/docs/go/`. The model then becomes an untested candidate.", present: true },
-  { id: "R-U4-4", claim: "eighty percent stop on either window in README", path: README, fileName: "README.md", fragment: "It stops batches above 80 percent on either window.", present: true },
+  { id: "R-U4-1", claim: "nightly timer calendar", path: README, fileName: "DEVELOPING.md", fragment: "OnCalendar=*-*-* 01:00:00", present: true },
+  { id: "R-U4-2", claim: "freeze attributed to the job guard", path: README, fileName: "DEVELOPING.md", fragment: "The daily job guard starts no new Go batch run until 2026-12-18.", present: true },
+  { id: "R-U4-3", claim: "go price-copy paragraph restored unchanged", path: README, fileName: "DEVELOPING.md", fragment: "When a day record lists an unpriced model, add its price to `harness/go-pricing.json`. Copy the price from `https://opencode.ai/docs/go/`. The model then becomes an untested candidate.", present: true },
+  { id: "R-U4-4", claim: "eighty percent stop on either window in README", path: README, fileName: "DEVELOPING.md", fragment: "It stops batches above 80 percent on either window.", present: true },
   { id: "R-U4-5", claim: "eighty percent stop on either window in routine", path: ROUTINE, fileName: "harness/standing-routine.md", fragment: "Stop batches above 80 percent on either the Go weekly or monthly window.", present: true },
-  { id: "R-U4-6", claim: "no old timer calendar in README", path: README, fileName: "README.md", fragment: "OnCalendar=Wed,Sun", present: false },
+  { id: "R-U4-6", claim: "no old timer calendar in README", path: README, fileName: "DEVELOPING.md", fragment: "OnCalendar=Wed,Sun", present: false },
 ];
 
 describe("FR-24 U4 README and routine text claims", () => {
@@ -1263,27 +1263,26 @@ describe("FR-24 U4 README and routine text claims", () => {
 
 // ---------- FR-26 job-output rows (plan task 2.31) ----------
 
-// The six tracked paths the ingest rewrites before the export (FR-26).
+// The five tracked paths the ingest rewrites before the export (FR-26).
 const INGEST_DOC_PATHS = [
   "docs/assets/data/benchmark.json",
   "docs/assets/data/bugfix.json",
   "docs/assets/data/model-guide.json",
   "docs/assets/data/real-work.json",
   "docs/assets/data/tracks.json",
-  "docs/index.html",
 ];
 
 // The published review score file. The model-guide update refreshes it (spec
 // FR-1), so the job passes it to the exporter (spec FR-4, amendment A1).
 const REVIEW_JSON_PATH = "docs/assets/data/review.json";
 
-// The eight --job-output paths of FR-26 and amendment A1: the six ingest
+// The seven --job-output paths of FR-26 and amendment A1: the five ingest
 // outputs, the refreshed review.json, and the exporter's own output, which the
 // job overwrites on every publish day.
 const JOB_OUTPUT_PATHS = [...INGEST_DOC_PATHS, REVIEW_JSON_PATH, "docs/assets/data/evidence.json"];
 
 /**
- * Commit the six ingest outputs and the job's own harness stubs, so the ingest
+ * Commit the five ingest outputs and the job's own harness stubs, so the ingest
  * later makes the only tracked change. A path in `extra` is committed clean,
  * so a case can dirty it after the commit.
  */
@@ -1301,7 +1300,7 @@ function seedIngestOutputs(f: Fixture, extra: string[] = []): void {
 }
 
 /**
- * Ingest hook: logs the call and rewrites the six tracked docs paths, and each
+ * Ingest hook: logs the call and rewrites the five tracked docs paths, and each
  * path in `extra` (a committed review.json for the RJ-D rows).
  */
 function ingestRewriteStub(path: string, log: string, repo: string, extra: string[] = []): void {
@@ -1358,7 +1357,7 @@ sys.exit(3)
 }
 
 /**
- * Run one picked day whose ingest rewrites the six tracked docs paths. With
+ * Run one picked day whose ingest rewrites the five tracked docs paths. With
  * `rewriteReview`, a committed review.json is rewritten too, as a refresh of
  * the review score file leaves it (RJ-D4, RJ-D5).
  */
@@ -1373,7 +1372,7 @@ function runIngestJob(f: Fixture, opts: { unrelatedDirtyPath?: string; rewriteRe
   script(join(f.repo, "harness/export-evidence.py"), exportArgvStub(argvLog, f.repo));
   seedIngestOutputs(f, [...reviewRows, ...(opts.unrelatedDirtyPath ? [opts.unrelatedDirtyPath] : [])]);
   if (opts.unrelatedDirtyPath) {
-    // A tracked change outside the six outputs must still fail the export.
+    // A tracked change outside the five outputs must still fail the export.
     writeFileSync(join(f.repo, opts.unrelatedDirtyPath), "unrelated change at export time\n");
   }
   const r = runJob(f, "write", { env: fr24Env(f, pick, batchLog, "2026-12-19", true) });
@@ -1388,12 +1387,12 @@ describe("FR-26 job-output rows", () => {
     expect(callLog(f), `R-DT-5: watch then export once; stdout=${r.stdout} stderr=${r.stderr}`).toEqual(["watch", "export"]);
     expect(argv.length, `R-DT-5: the exporter stub must run once\n${r.stdout}\n${r.stderr}`).toBe(1);
     // The stub logs exactly the --job-output values it parses, so this list is
-    // the eight paths the job passed. ADV-DT-11 proves the --job-output flags
+    // the seven paths the job passed. ADV-DT-11 proves the --job-output flags
     // in the full argv.
     const passed = argv[0] ?? [];
-    expect(passed.length, `R-DT-5: the exporter must receive the eight --job-output paths; stdout=${r.stdout} stderr=${r.stderr}`)
+    expect(passed.length, `R-DT-5: the exporter must receive the seven --job-output paths; stdout=${r.stdout} stderr=${r.stderr}`)
       .toBe(JOB_OUTPUT_PATHS.length);
-    expect([...passed].sort(), `R-DT-5: the list must equal the six ingest outputs plus review.json and evidence.json; stdout=${r.stdout} stderr=${r.stderr}`)
+    expect([...passed].sort(), `R-DT-5: the list must equal the five ingest outputs plus review.json and evidence.json; stdout=${r.stdout} stderr=${r.stderr}`)
       .toEqual([...JOB_OUTPUT_PATHS].sort());
     expect(new Set(passed).size, `R-DT-5: the list must hold no duplicate path; stdout=${r.stdout} stderr=${r.stderr}`)
       .toBe(JOB_OUTPUT_PATHS.length);
@@ -1404,7 +1403,7 @@ describe("FR-26 job-output rows", () => {
   jobCase("R-DT-5b an unrelated tracked change fails the job with the list passed", (f) => {
     const { r, argv } = runIngestJob(f, { unrelatedDirtyPath: "docs/assets/data/unrelated.txt" });
     expect(argv.length, `R-DT-5b: the exporter stub must run once\n${r.stdout}\n${r.stderr}`).toBe(1);
-    expect(argv[0]?.length ?? 0, `R-DT-5b: the exporter must receive the eight paths; stdout=${r.stdout} stderr=${r.stderr}`)
+    expect(argv[0]?.length ?? 0, `R-DT-5b: the exporter must receive the seven paths; stdout=${r.stdout} stderr=${r.stderr}`)
       .toBe(JOB_OUTPUT_PATHS.length);
     expect(r.status, `R-DT-5b: an unlisted tracked path must fail the job with exit 2; got ${r.status}\n${r.stdout}\n${r.stderr}`)
       .toBe(2);
@@ -1452,7 +1451,7 @@ describe("FR-26 job-output rows", () => {
 
   // RJ-D5 guard (passes at HEAD): a tracked change outside the list still
   // fails the job when review.json is changed too. R-DT-5b holds the count of
-  // eight; this case adds that the unrelated path never joins the list.
+  // seven; this case adds that the unrelated path never joins the list.
   jobCase("RJ-D5 a changed review.json plus an unrelated tracked change still fails with exit 2", (f) => {
     const unrelated = "docs/assets/data/unrelated.txt";
     const { r, argv } = runIngestJob(f, { rewriteReview: true, unrelatedDirtyPath: unrelated });
@@ -1465,7 +1464,7 @@ describe("FR-26 job-output rows", () => {
       .toContain("dirty tree: the repository has uncommitted changes");
   });
 
-  it("R-DT-6 the job-output list equals the six ingest outputs plus review.json and evidence.json and no other path", async () => {
+  it("R-DT-6 the job-output list equals the five ingest outputs plus review.json and evidence.json and no other path", async () => {
     await check("R-DT-6 job-output list contents", () => {
       const f = fixture();
       try {
@@ -1477,8 +1476,8 @@ describe("FR-26 job-output rows", () => {
         const allow = [...(match as RegExpExecArray)[1].matchAll(/"([^"]+)"/g)].map((m) => m[1]);
         expect(argv.length, "R-DT-6: the exporter stub must run once").toBe(1);
         const passed = argv[0] ?? [];
-        expect(passed.length, `R-DT-6: the list must hold eight paths; got ${JSON.stringify(passed)}`).toBe(JOB_OUTPUT_PATHS.length);
-        expect([...passed].sort(), "R-DT-6: the list must equal the six ingest outputs plus review.json and evidence.json").toEqual([...JOB_OUTPUT_PATHS].sort());
+        expect(passed.length, `R-DT-6: the list must hold seven paths; got ${JSON.stringify(passed)}`).toBe(JOB_OUTPUT_PATHS.length);
+        expect([...passed].sort(), "R-DT-6: the list must equal the five ingest outputs plus review.json and evidence.json").toEqual([...JOB_OUTPUT_PATHS].sort());
         for (const rel of passed) {
           expect(allow, `R-DT-6: ${rel} must come from PUBLISH_ALLOW`).toContain(rel);
           expect(rel.endsWith("/"), `R-DT-6: ${rel} must name a file, not a directory`).toBe(false);
@@ -1555,7 +1554,7 @@ function installRealExporter(f: Fixture): void {
 }
 
 /**
- * Ingest hook for the real-exporter days: it rewrites the six tracked docs
+ * Ingest hook for the real-exporter days: it rewrites the five tracked docs
  * paths and changes one benchmark score, so the evidence content changes.
  */
 function ingestRealRewriteStub(log: string, repo: string): void {
@@ -1580,8 +1579,6 @@ for rel in ["docs/assets/data/bugfix.json", "docs/assets/data/model-guide.json",
             text = handle.read()
     with open(full, "w", encoding="utf-8") as handle:
         handle.write(text.rstrip("\\n") + "\\n\\n")
-with open(os.path.join(repo, "docs/index.html"), "a", encoding="utf-8") as handle:
-    handle.write("<!-- ingest -->\\n")
 PY
 `);
 }
@@ -1632,7 +1629,7 @@ describe("Phase 2e adversarial job rows", () => {
     { name: "list mode picked day", picked: true, listMode: true },
     { name: "list mode skip day", picked: false, listMode: true },
   ]) {
-    jobCase(`ADV-DT-11 the job passes the eight paths and no other value: ${row.name}`, (f) => {
+    jobCase(`ADV-DT-11 the job passes the seven paths and no other value: ${row.name}`, (f) => {
       const { r, argv } = runArgvDay(f, row);
       expect(argv.length, `ADV-DT-11 ${row.name}: the exporter must run once\n${r.stdout}\n${r.stderr}`).toBe(1);
       const args = argv[0] ?? [];
@@ -1644,8 +1641,8 @@ describe("Phase 2e adversarial job rows", () => {
       // Every argument is a flag and a value. The flag set holds --out, --catalog, and --job-output only.
       expect([...new Set(flags)].sort(), `ADV-DT-11 ${row.name}: the flag set must add only --job-output`).toEqual(["--catalog", "--job-output", "--out"]);
       const values = jobOutputValues(args);
-      expect(values.length, `ADV-DT-11 ${row.name}: eight --job-output values, one for each path`).toBe(JOB_OUTPUT_PATHS.length);
-      expect([...values].sort(), `ADV-DT-11 ${row.name}: the list must equal the six ingest outputs plus review.json and evidence.json`).toEqual([...JOB_OUTPUT_PATHS].sort());
+      expect(values.length, `ADV-DT-11 ${row.name}: seven --job-output values, one for each path`).toBe(JOB_OUTPUT_PATHS.length);
+      expect([...values].sort(), `ADV-DT-11 ${row.name}: the list must equal the five ingest outputs plus review.json and evidence.json`).toEqual([...JOB_OUTPUT_PATHS].sort());
       expect(new Set(values).size, `ADV-DT-11 ${row.name}: no duplicate value`).toBe(values.length);
       for (const value of values) {
         expect(value.endsWith("/"), `ADV-DT-11 ${row.name}: ${value} must name a file`).toBe(false);
@@ -1694,16 +1691,16 @@ describe("Phase 2e adversarial job rows", () => {
   });
 
   // Control for ADV-DT-13 and ADV-DT-14: when only the exporter's own output
-  // file is restored after day 1, the six ingest outputs alone do not block
+  // file is restored after day 1, the five ingest outputs alone do not block
   // the day-2 export.
-  jobCase("ADV-DT-15 with evidence.json restored after day 1, day 2 exports through the six listed paths", (f) => {
+  jobCase("ADV-DT-15 with evidence.json restored after day 1, day 2 exports through the five listed paths", (f) => {
     seedRealEvidenceRepo(f, false);
     const { pick, batchLog } = fr24Setup(f, 10, 10);
     const day1 = runRealEvidenceDay(f, pick, batchLog, "2026-12-19");
     expect(day1.status, `ADV-DT-15 day 1 must exit 0; got ${day1.status}\n${day1.stdout}\n${day1.stderr}`).toBe(0);
     git(["checkout", "--", "docs/assets/data/evidence.json"], f.repo, f.home);
     const remaining = trackedChanges(f);
-    expect(remaining.length, `ADV-DT-15: the six ingest outputs must stay modified; got ${JSON.stringify(remaining)}`).toBeGreaterThan(0);
+    expect(remaining.length, `ADV-DT-15: the five ingest outputs must stay modified; got ${JSON.stringify(remaining)}`).toBeGreaterThan(0);
     expect(remaining.some((line) => line.includes("docs/assets/data/evidence.json")), "ADV-DT-15: evidence.json must be clean").toBe(false);
     const day2 = runRealEvidenceDay(f, pick, batchLog, "2026-12-20");
     expect([0, 3].includes(day2.status as number), `ADV-DT-15 day 2 must exit 0 or 3; got ${day2.status}\n${day2.stdout}\n${day2.stderr}`).toBe(true);
@@ -1712,7 +1709,7 @@ describe("Phase 2e adversarial job rows", () => {
   // ---------- Phase 2e adversarial job rows, second round (ADV-DT-23 to ADV-DT-26) ----------
 
   /**
-   * Ingest hook for the multi-day rows: it rewrites the six tracked docs paths
+   * Ingest hook for the multi-day rows: it rewrites the five tracked docs paths
    * and sets a benchmark score that changes with the day, so every day changes
    * the evidence content and the export writes a new revision.
    */
@@ -1740,8 +1737,6 @@ for rel in ["docs/assets/data/bugfix.json", "docs/assets/data/model-guide.json",
             text = handle.read()
     with open(full, "w", encoding="utf-8") as handle:
         handle.write(text.rstrip("\\n") + "\\n")
-with open(os.path.join(repo, "docs/index.html"), "a", encoding="utf-8") as handle:
-    handle.write("<!-- ingest -->\\n")
 PY
 `);
   }
@@ -1835,7 +1830,7 @@ PY
 
   // ADV-DT-26 falsified by: a day that passes fewer or more paths, or a
   // repeated value.
-  jobCase("ADV-DT-26 every export call of a three-day run passes exactly eight paths", (f) => {
+  jobCase("ADV-DT-26 every export call of a three-day run passes exactly seven paths", (f) => {
     const { pick, batchLog } = fr24Setup(f, 10, 10);
     const argvLog = join(f.root, "advdt26-export-argv.txt");
     writeFileSync(argvLog, "");
@@ -1852,8 +1847,8 @@ PY
     expect(argv.length, "ADV-DT-26: the exporter must run once on each of the three days").toBe(3);
     for (const args of argv) {
       const values = jobOutputValues(args);
-      expect(values.length, "ADV-DT-26: every export call must pass eight paths").toBe(JOB_OUTPUT_PATHS.length);
-      expect([...values].sort(), "ADV-DT-26: the list must equal the six ingest outputs plus review.json and evidence.json")
+      expect(values.length, "ADV-DT-26: every export call must pass seven paths").toBe(JOB_OUTPUT_PATHS.length);
+      expect([...values].sort(), "ADV-DT-26: the list must equal the five ingest outputs plus review.json and evidence.json")
         .toEqual([...JOB_OUTPUT_PATHS].sort());
       expect(new Set(values).size, "ADV-DT-26: the list must hold no duplicate value").toBe(values.length);
     }

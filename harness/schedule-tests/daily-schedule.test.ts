@@ -1034,9 +1034,10 @@ exit 0`]);
   });
   caseOf("6.4.7 post steps: cron-daily.sh names the steps after the four batches", () => {
     const cron = readFileSync(join(HARNESS, "cron-daily.sh"), "utf8");
-    for (const name of ["rescore-doctor.sh", "recost.sh", "export-site-data.py", "generate-model-pages.py", "cleanup.sh"]) {
+    for (const name of ["rescore-doctor.sh", "recost.sh", "export-site-data.py", "cleanup.sh"]) {
       expect(cron, `${JOB}: missing D12 post step ${name}`).toContain(name);
     }
+    expect(cron, `${JOB}: the job must not rebuild the archived model pages`).not.toContain("generate-model-pages.py");
   });
 });
 

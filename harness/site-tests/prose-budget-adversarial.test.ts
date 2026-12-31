@@ -7,7 +7,7 @@ import { describe, expect, it } from "vitest";
 
 const HERE = import.meta.dirname;
 const ROOT = resolve(HERE, "../..");
-const RESULTS = "docs/results.html";
+const RESULTS = "docs/archive/results.html";
 const BENCHMARK = "docs/assets/data/benchmark.json";
 const TRACKS = "docs/assets/data/tracks.json";
 const FIXTURE = "harness/site-tests/fixtures/prose-budget.json";
@@ -102,12 +102,12 @@ describe("adversarial prose budget (FR-1, FR-3, FR-9)", () => {
 
   it("counts prose in a table body cell even when the headers are excluded", () => {
     const original = '<td>Code review</td>';
-    const index = replaceOnce(read("docs/index.html"), original, "<td>Code review needs context</td>");
-    expectOverBudget({ "docs/index.html": index }, 2);
+    const index = replaceOnce(read("docs/archive/index.html"), original, "<td>Code review needs context</td>");
+    expectOverBudget({ "docs/archive/index.html": index }, 2);
   });
 
   it("rejects a two-word title extension even after a recount", () => {
-    const path = "docs/models/hy3.html";
+    const path = "docs/archive/models/hy3.html";
     const html = read(path);
     const title = html.match(/<title>([^<]+)<\/title>/)?.[1];
     expect(title).toBeTruthy();
@@ -184,10 +184,10 @@ describe("adversarial note shape and label ownership (FR-2, FR-9, A1, A2)", () =
   });
 
   it("rejects a renamed Bug fix card even though its old note still names it", () => {
-    const page = read("docs/tracks.html");
+    const page = read("docs/archive/tracks.html");
     const changed = replaceOnce(page, 'title: "Bug fix"', 'title: "Repairs"');
     expect(changed).toContain('lede: "Bug fix axes:');
-    expect(exercise({ "docs/tracks.html": changed }).check(ownership)).toThrow('tracks.html: card bugfix heading holds no label "Bug fix"');
+    expect(exercise({ "docs/archive/tracks.html": changed }).check(ownership)).toThrow('tracks.html: card bugfix heading holds no label "Bug fix"');
   });
 
   it("rejects a fixture label found only in the document title", () => {
@@ -259,7 +259,7 @@ describe("adversarial export and removal contracts (FR-4 to FR-6, FR-10 to FR-16
       const nav = html.match(/<nav class="site-nav">[\s\S]*?<\/nav>/)?.[0] ?? "";
       const hrefs = [...nav.matchAll(/<a\b[^>]*\bhref="([^"]+)"/g)].map(([, href]) => href);
       expect(hrefs.length).toBeGreaterThanOrEqual(5);
-      return hrefs.filter((href) => !fs.existsSync(resolve(ROOT, "docs", href)));
+      return hrefs.filter((href) => !fs.existsSync(resolve(ROOT, "docs/archive", href)));
     }
     expect(deadTargets(results)).toEqual([]);
     const changed = replaceOnce(results, 'href="./tracks.html"', 'href="./review.html"');

@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>What a Task Costs</title>
+  <meta name="description" content="Agents finish a real Next.js App Router feature. A hidden harness grades the result." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,600;0,9..40,700;1,9..40,400&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./assets/css/site.css" />
+  <script src="./assets/js/chart.umd.min.js"></script>
+  <meta name="robots" content="noindex" />
+</head>
+<body>
+  <nav class="site-nav">
+    <div class="wrap inner">
+      <a class="brand" href="./"><span class="brand-mark"></span> What a Task Costs</a>
+      <div class="nav-links">
+        <a class="active" aria-current="page" href="./">Overview</a>
+        <a href="./methodology.html">Methodology</a>
+        <a href="./results.html">Results</a>
+        <a href="./models/">Models</a>
+        <a href="./tracks.html">Tracks</a>
+      </div>
+    </div>
+  </nav>
+  <div class="archived wrap"><strong>No longer updated.</strong> <a href="../">Current site</a></div>
+
+<header class="hero wrap">
+    <h1 id="hero-title">What a Task Costs</h1>
+    <p class="lede" id="hero-lede">Loading…</p>
+    <div class="chips" id="hero-chips"></div>
+  </header>
+<section class="wrap" id="model-guide" aria-labelledby="model-guide-title">
+  <div class="card">
+    <h2 id="model-guide-title">For this kind of work, use this model</h2>
+    <p class="section-lede">For this kind of work, use this model, with evidence</p>
+    
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Model guide table"><table>
+      <thead><tr>
+        <th scope="col">Kind of work</th>
+        <th scope="col">Use this model</th>
+        <th scope="col">Second choice</th>
+        <th scope="col">Evidence</th>
+        <th scope="col">Evidence date</th>
+      </tr></thead>
+      <tbody>
+<tr><td>Code review</td><td>Claude Sonnet 5.5</td><td>gpt-6.2-sol</td><td>track A: worst 77.0 (n=3)</td><td>2026-11-27</td></tr>
+<tr><td>app code</td><td>DeepSeek V4.1 Flash<br><span class="muted">base line 95.2</span></td><td>hungerg-free</td><td>build routes: Claude Sonnet=claude-agent/sonnet#high; MiniMax M3.1 Flash=opencode-go/minimax-m3.1-flash 91.1; DeepSeek Flash=opencode-go/deepseek-v4.1-flash 95.2; Hy=opencode-go/hy4-flash-free#high 93.0; Go=opencode-go/mimo-v2.6-flash 95.0; Hungerg=opencode-go/hungerg-free 95.2; GPT Sol=openai/gpt-6.2-sol#high</td><td>2026-12-22</td></tr>
+<tr><td>test writing</td><td>Claude Sonnet 5.5<br><span class="muted">base line 99.8</span></td><td>DeepSeek Flash</td><td>page B producer: accept 37 %, 61 tasks</td><td>2026-12-21</td></tr>
+<tr><td>docs and ops</td><td>hungerg-free<br><span class="muted">base line 100.0</span></td><td>hy4-flash-free</td><td>track A: total 100.0 (n=1)</td><td>2026-12-22</td></tr>
+<tr><td>print-book audit</td><td>Claude Sonnet 5.5</td><td>Kimi K3.1 Pro</td><td>print-audit: 13 of 13 (n=13)</td><td>2026-12-21</td></tr>
+<tr><td>tooling</td><td>no pick yet: not enough evidence</td><td>none</td><td>no pick yet</td><td>2026-12-21</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</section>
+
+
+  <main class="wrap stack">
+    <section class="grid-2" id="kpis">
+      <div class="kpi loading">…</div>
+    </section>
+
+    <section class="card">
+      <h2>Cost vs score</h2>
+      <p class="section-lede mb-0">Cost vs score plots score against usage</p>
+      <div class="chart-box tall mt-1"><canvas id="scatter-cost-score"></canvas></div>
+    </section>
+
+    <section class="grid-2">
+      <article class="card">
+        <h2>What we test</h2>
+        <p class="muted" style="margin:0.5rem 0 0">What we test is real implementation work</p>
+      </article>
+    </section>
+
+    <section class="card">
+      <h2>Leaderboard snapshot</h2>
+      <p class="section-lede">Leaderboard snapshot shows latest scores</p>
+      <p class="section-lede board-frozen" id="board-frozen-note">This board is frozen. The current task no longer separates the top models. A harder test on real code from our own repositories will replace it.</p>
+      <div class="table-wrap">
+        <table class="data" id="leaderboard">
+          <thead>
+            <tr>
+              <th class="num">#</th>
+              <th>Model</th>
+              <th class="num">No Skills</th>
+              <th class="num">Skills</th>
+              <th class="num">Passes</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p class="muted" style="margin:0.9rem 0 0">Leaderboard snapshot flags provisional models</p>
+    </section>
+
+    <section class="card" id="history-section" hidden></section>
+  </main>
+
+  <footer class="site-footer wrap"></footer>
+
+  <script type="module">
+    import {
+      loadData, fmtTokens, fmtUsd, fmtMonthlyPct, modelColor, chartDefaults, mountError, setActiveNav, escapeHtml,
+      boardStanding, BOARD_FROZEN_NOTE,
+    } from "./assets/js/site.js";
+
+    setActiveNav();
+    const root = document.getElementById("kpis");
+
+    try {
+      const data = await loadData();
+      const b = data.benchmark;
+      const models = data.models || [];
+      const historyModels = data.history?.models || [];
+
+      document.getElementById("hero-title").textContent = b.name;
+      document.getElementById("hero-lede").textContent = b.tagline + " " + b.purpose;
+      document.getElementById("board-frozen-note").textContent = BOARD_FROZEN_NOTE;
+
+      document.getElementById("hero-chips").innerHTML = `
+        <span class="chip">Last updated <strong>${data.generated_at}</strong></span>
+        <span class="chip">Scored checks <strong>${b.scoring.scored_checks}</strong></span>
+        <span class="chip">Models <strong>${models.length + historyModels.length}</strong></span>
+      `;
+
+      const top = models[0];
+      root.style.gridTemplateColumns = "1fr";
+      root.innerHTML = top ? `
+        <div class="kpi"><div class="label">Top model</div><div class="value" style="font-size:1.25rem">${top.name}</div><div class="hint">${top.score.total} soft score · ${top.passes.passed}/${top.passes.total} passes</div></div>
+      ` : `<div class="kpi"><div class="label">No Skills runs</div><div class="value">None yet</div><div class="hint">Run harness/weekly.sh on a quiet host.</div></div>`;
+
+      const tbody = document.querySelector("#leaderboard tbody");
+      tbody.innerHTML = models.map((m, i) => {
+        // The board is frozen. A row with too few runs or an old run week is
+        // provisional: it does not stand next to rows with three fresh runs.
+        const standing = boardStanding(m.repeats, data.generated_at);
+        return `
+        <tr${standing.provisional ? ' class="provisional-row"' : ""}>
+          <td class="num">${i + 1}</td>
+          <td>
+            <a class="model-link" href="./models/${m.id}.html">${m.name}</a>
+            <div class="subline">${m.provider_model}</div>
+          </td>
+          <td class="num score">${m.no_skills ? m.no_skills.score.total.toFixed(1) : "—"}${
+            standing.provisional
+              ? `<span class="provisional" title="Provisional: ${escapeHtml(standing.reason)}. Not compared on equal terms.">provisional</span>`
+              : ""
+          }</td>
+          <td class="num">${m.skills ? m.skills.score.total.toFixed(1) : "—"}</td>
+          <td class="num">${m.passes.passed}/${m.passes.total}</td>
+        </tr>
+      `;
+      }).join("");
+
+      const historySection = document.getElementById("history-section");
+      const formatScore = (row) => row?.score?.total == null ? "—" : Number(row.score.total).toFixed(1);
+      const formatPasses = (row) => row?.passes ? `${row.passes.passed}/${row.passes.total}` : "—";
+      if (historyModels.length) {
+        historySection.innerHTML = `
+          <h2>${escapeHtml(data.history?.label || "History")}</h2>
+          <p class="muted">${escapeHtml(data.history?.note || "")}</p>
+          <div class="table-wrap">
+            <table class="data" id="history-leaderboard">
+              <thead>
+                <tr>
+                  <th>Model</th>
+                  <th class="num">No Skills</th>
+                  <th class="num">Skills</th>
+                  <th class="num">Passes</th>
+                  <th class="num">% monthly</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${historyModels.map((m) => {
+                  const primary = m.no_skills || m.skills;
+                  return `
+                    <tr>
+                      <td>
+                        <a class="model-link" href="./models/${escapeHtml(m.id)}.html">${escapeHtml(m.name)}</a>
+                        <div class="subline">${escapeHtml(m.provider_model)}</div>
+                      </td>
+                      <td class="num score">${formatScore(m.no_skills)}</td>
+                      <td class="num">${formatScore(m.skills)}</td>
+                      <td class="num">${formatPasses(primary)}</td>
+                      <td class="num">${escapeHtml(fmtMonthlyPct(primary?.go?.monthly_pct))}</td>
+                    </tr>
+                  `;
+                }).join("")}
+              </tbody>
+            </table>
+          </div>
+        `;
+        historySection.hidden = false;
+      }
+
+      if (models.length && typeof Chart !== "undefined") {
+        const { grid } = chartDefaults();
+        const points = models.map((m, i) => ({
+        x: m.go?.monthly_pct || 0,
+        y: m.score.total,
+        r: Math.max(6, Math.min(28, Math.sqrt((m.usage.output || 0) / 800))),
+        model: m,
+        color: modelColor(i),
+      }));
+
+      new Chart(document.getElementById("scatter-cost-score"), {
+        type: "bubble",
+        data: {
+          datasets: [{
+            label: "Models",
+            data: points,
+            backgroundColor: points.map((p) => p.color + "cc"),
+            borderColor: points.map((p) => p.color),
+            borderWidth: 2,
+          }],
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                label(ctx) {
+                  const p = ctx.raw;
+                  const m = p.model;
+                  return [
+                    ` ${m.name}`,
+                    ` Score: ${m.score.total}`,
+                     ` Monthly usage: ${fmtMonthlyPct(m.go?.monthly_pct)}`,
+                    ` Out tokens: ${fmtTokens(m.usage.output)}`,
+                    ` Passes: ${m.passes.passed}/${m.passes.total}`,
+                  ];
+                },
+              },
+            },
+          },
+          scales: {
+            x: {
+              title: { display: true, text: "% of monthly Go usage", color: "#e8eef6" },
+              beginAtZero: true,
+              grid: { color: grid },
+            },
+            y: {
+              title: { display: true, text: "Soft score (0–100)", color: "#e8eef6" },
+              min: 0,
+              max: 100,
+              grid: { color: grid },
+            },
+          },
+        },
+      });
+      }
+    } catch (err) {
+      const lede = document.getElementById("hero-lede");
+      if (lede) lede.textContent = "Could not load results.";
+      mountError(document.querySelector("main"), err);
+    }
+  </script>
+</body>
+</html>

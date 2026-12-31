@@ -84,7 +84,7 @@ def main() -> None:
 
     # Markdown report
     lines: list[str] = []
-    lines.append(f"# Lending Desk Bench — Report {stamp}")
+    lines.append(f"# What a Task Costs — Report {stamp}")
     lines.append("")
     lines.append(f"Generated: {time.strftime('%Y-%m-%d %H:%M:%S')}")
     lines.append("")

@@ -20,18 +20,17 @@
 # overrides it.
 #
 # A docs run builds the full candidate set in a staging folder: the two data
-# files, index.html, and the review score when the consumed score differs from
+# files and the review score when the consumed score differs from
 # the published baseline (D1 of review_json_refresh_20261212: with no published
-# baseline, a complete route puts the score file in the commit set). It renders
-# through preview.sh and guide.ts. A missing overview template refuses before any
-# write. leak-check.ts scans exactly the candidate files. Only after the render
-# and leak checks pass does the script copy candidates into docs/. A refusal
-# leaves docs/ byte-identical and makes no commit.
+# baseline, a complete route puts the score file in the commit set). It writes
+# no HTML page. leak-check.ts scans exactly the candidate files. Only after the
+# leak check passes does the script copy candidates into docs/. A refusal leaves
+# docs/ byte-identical and makes no commit.
 #
 # --no-commit needs --docs. It writes and leak-checks the same candidates,
 # prints `update: written <path>` per file, and makes no git commit and no push.
 # The daily job uses it so that its own publish block owns the commit.
-# One git commit holds the data files plus the rebuilt pages, staged with
+# One git commit holds the data files, staged with
 # explicit paths. An unrelated dirty file stays uncommitted. The script never
 # pushes. A commit prints `update: committed <path>` per committed path; a
 # no-op prints `update: no change` and exits 0.
@@ -73,7 +72,6 @@ APPROVAL="$ROOT/harness/model-guide/publish-approval.md"
 REAL_WORK_OUT="$ROOT/docs/assets/data/real-work.json"
 MODEL_GUIDE_OUT="$ROOT/docs/assets/data/model-guide.json"
 REVIEW_JSON_OUT="$ROOT/docs/assets/data/review.json"
-INDEX_OUT="$ROOT/docs/index.html"
 PRIVATE_DIR="${MODEL_GUIDE_PRIVATE_DIR:-$HOME/.local/share/lending-desk-bench/model-guide}"
 
 # The newest review score file wins. The whole-path comparison keeps a name
@@ -118,16 +116,13 @@ PY
 # the new result worth publishing (D1 of review_json_refresh_20261212: the
 # score file itself goes into the commit set in this case too, or no
 # publication would ever happen).
-PUBLISH_REVIEW=0
 PUBLISH_SCORE=0
 if [ -n "$SCORES" ]; then
   if [ -f "$REVIEW_JSON_OUT" ]; then
     if ! cmp -s "$SCORES" "$REVIEW_JSON_OUT"; then
-      PUBLISH_REVIEW=1
       PUBLISH_SCORE=1
     fi
   elif score_has_complete_route "$SCORES"; then
-    PUBLISH_REVIEW=1
     PUBLISH_SCORE=1
   fi
 fi
@@ -180,8 +175,8 @@ raise SystemExit(1)
 PY
 }
 
-# A docs write needs the consent record, a real private input, and the guide
-# section template. Refuse before any write.
+# A docs write needs the consent record and a real private input. Refuse
+# before any write.
 if [ "$DOCS" -eq 1 ] && [ ! -f "$APPROVAL" ]; then
   echo "update: no approval record"
   exit 2
@@ -198,10 +193,6 @@ if [ "$DOCS" -eq 1 ] && ! private_has_seeded_input "$PRIVATE_DIR"; then
   echo "update: no private input"
   exit 2
 fi
-if [ "$DOCS" -eq 1 ] && [ ! -f "$SCRIPT_DIR/pages/guide-section.html" ]; then
-  echo "update: no overview template"
-  exit 2
-fi
 # Refuse a symlink on any path this script writes through, before any write.
 PREVIEW_CHAIN=()
 NEXT="$PREVIEW_ABS"
@@ -210,7 +201,7 @@ while [ "$NEXT" != "$ROOT" ] && [ "$NEXT" != "/" ] && [ "$NEXT" != "." ]; do
   NEXT="${NEXT%/*}"
 done
 for path in "$ROOT/docs" "$ROOT/docs/assets" "$DATA_ABS" "$REAL_WORK_OUT" \
-  "$MODEL_GUIDE_OUT" "$REVIEW_JSON_OUT" "$INDEX_OUT" \
+  "$MODEL_GUIDE_OUT" "$REVIEW_JSON_OUT" \
   "${PREVIEW_CHAIN[@]}" "$PREVIEW_ABS/real-work.json" \
   "$PREVIEW_ABS/model-guide.json"; do
   if [ -L "$path" ]; then
@@ -259,48 +250,16 @@ if [ "$DOCS" -eq 0 ]; then
   exit 0
 fi
 
-# Render the full candidate set in staging. preview.sh writes only there.
-PAGES_PREVIEW="$STAGING/preview"
-set +e
-bash "$SCRIPT_DIR/preview.sh" --manifest "$MANIFEST_ABS" --preview "$PAGES_PREVIEW"
-PREVIEW_STATUS=$?
-set -e
-if [ "$PREVIEW_STATUS" -ne 0 ]; then
-  exit "$PREVIEW_STATUS"
-fi
-# A second preview over a built index leaves blank lines before the section.
-python3 - "$PAGES_PREVIEW/index.html" <<'PY'
-import re
-import sys
-
-path = sys.argv[1]
-with open(path, encoding="utf-8") as handle:
-    text = handle.read()
-text = re.sub(
-    r'\n(?:[ \t]*\n)+(?=<section[^>]*id="model-guide")',
-    '\n',
-    text,
-)
-with open(path, "w", encoding="utf-8") as handle:
-    handle.write(text)
-PY
-if ! grep -q 'id="model-guide"' "$PAGES_PREVIEW/index.html"; then
-  echo "update: no overview template"
-  exit 2
-fi
-
 CAND="$STAGING/candidates"
 mkdir -p "$CAND/docs/assets/data"
 cp "$STAGING/real-work.json" "$CAND/docs/assets/data/real-work.json"
 cp "$STAGING/model-guide.json" "$CAND/docs/assets/data/model-guide.json"
-cp "$PAGES_PREVIEW/index.html" "$CAND/docs/index.html"
 if [ "$PUBLISH_SCORE" -eq 1 ]; then
   cp "$SCORES" "$CAND/docs/assets/data/review.json"
 fi
 COMMIT_REL=(
   "docs/assets/data/model-guide.json"
   "docs/assets/data/real-work.json"
-  "docs/index.html"
 )
 if [ "$PUBLISH_SCORE" -eq 1 ]; then
   COMMIT_REL+=("docs/assets/data/review.json")

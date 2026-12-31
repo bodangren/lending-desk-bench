@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Build a presentation-oriented HTML brief for Lending Desk Bench.
+Build a presentation-oriented HTML brief for What a Task Costs.
 
   python3 harness/build-html-report.py
   → reports/index.html
@@ -676,7 +676,7 @@ new Chart(document.getElementById('radar-{i}'), {{
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>Lending Desk Bench — Evaluation brief</title>
+<title>What a Task Costs — Evaluation brief</title>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.6/dist/chart.umd.min.js"></script>
 <style>
   :root {{
@@ -802,7 +802,7 @@ new Chart(document.getElementById('radar-{i}'), {{
 <div class="wrap">
   <header class="hero">
     <p class="kicker">Reading Advantage · Agent evaluation</p>
-    <h1>Lending Desk Bench</h1>
+    <h1>What a Task Costs</h1>
     <p class="lede">
       A hermetic benchmark for whether a coding agent can finish a real App Router feature
       the way we ship work in the Reading Advantage monorepo: strict TypeScript contracts,
