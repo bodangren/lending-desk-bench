@@ -212,9 +212,12 @@ NEED = 3; firm_picks = sum(p is not None for p in picks.values())
 PG = [('index.html', 'scores', 'Scores'), ('subscriptions.html', 'subs', 'Subscriptions')]
 WHICH = ('which-model.html', 'front', 'Which model')
 if firm_picks >= NEED: PG.append(WHICH)
+HEAD = {'scores': ('AI coding models and plans, compared', 'Scores of AI coding models from real coding tasks, and the plan that finishes the most tasks for $10 and $20.'),
+ 'subs': ('AI coding models: what a plan buys', 'Plans for AI coding models: price, limits and finished coding tasks for $10.'),
+ 'front': ('Which AI coding model should I use?', 'Which AI coding model to use for each job, and what a task costs.')}
 def page(path, page_, title, up=''):
     nav = ''.join('<a href="%s"%s>%s</a>' % (up + h, ' aria-current="page"' if p == page_ else '', t) for h, p, t in PG)
-    open(OUT + '/' + path, 'w').write('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><link rel="icon" href="data:,"><link rel="alternate" type="application/atom+xml" title="Changes" href="%sfeed.xml"><title>%s - %s</title><style>%s</style></head><body data-page="%s"><header class="top"><a class="site" href="%sindex.html">%s</a><nav aria-label="Pages">%s</nav></header><main id="main"></main><script>const UP="%s",D=%s;\n%s</script></body></html>' % (up, title, SITE, css, page_, up, SITE, nav, up, blob, js))
+    open(OUT + '/' + path, 'w').write('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><link rel="icon" href="data:,"><link rel="alternate" type="application/atom+xml" title="Changes" href="%sfeed.xml"><meta name="description" content="%s"><title>%s - %s</title><style>%s</style></head><body data-page="%s"><header class="top"><a class="site" href="%sindex.html">%s</a><nav aria-label="Pages">%s</nav></header><main id="main"></main><script>const UP="%s",D=%s;\n%s</script></body></html>' % (up, HEAD[page_][1], HEAD[page_][0], SITE, css, page_, up, SITE, nav, up, blob, js))
 for f, p, t in PG: page(f, p, t)
 if firm_picks < NEED: os.makedirs(OUT + '/hidden', exist_ok=True); page('hidden/' + WHICH[0], WHICH[1], WHICH[2], '../')
 if __name__ == '__main__':

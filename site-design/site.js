@@ -43,7 +43,7 @@ function scores(){
  const VIEWS=[['On a $5 plan',{max:'5'}],['On a $10 plan',{max:'10'}],['On a $20 plan',{max:'20'}],['Free models',{cls:'free'}],['No early scores',{cert:'firm'}],['Most tasks for $10',{sort:'tasks'}]];
  const same=(a,b)=>JSON.stringify(Object.entries(a).sort())===JSON.stringify(Object.entries(b).sort());
  let f=store.get(),open=false,more=false;const shown=new Set,head=$('div'),box=$('div');
- const B=D.picks.building,R=D.picks.reviewing;M.append($('h1','','How good is each model?'));
+ const B=D.picks.building,R=D.picks.reviewing;M.append($('h1','','AI coding models and plans, compared'));
  if(B){const m=by[B.key],y=by[B.dear],T=x=>x.tasks.by[x.tasks.best],near=m.dims.building.close.includes(y.dims.building.id),plan=max=>Object.entries(m.tasks.by).filter(([p])=>PL[p].price<=max).map(([p,t])=>[p,t*PL[p].price/10]).sort((a,b)=>b[1]-a[1])[0];
   M.append($('div','answer',[10,20].map(x=>{const q=plan(x);return q&&$('section','',$('h2','',`Best value for $${x} a month`),$('p','big',link(UP+'subscriptions.html#show='+q[0],PL[q[0]].name)),$('p','',`${money(PL[q[0]].price)} a month. To build, use `,$('b','',m.name),`, ${m.dims.building.set.split(', ').pop()}.`),$('p','',$('b','',`About ${about(q[1])} tasks`),' a month'))})),
    $('p','sm mut',`Of the plans that we measured, for building tasks. For reviews, sort by the Reviewing column. `,near?`Its building score is too close to call against ${y.name}, and $10 buys about ${Math.round(T(m)/T(y))} times as many tasks. `:'',kind('estimate')))}
@@ -94,7 +94,7 @@ function news(){const names=Object.fromEntries(ALL),score=e=>{const s=Object.ent
 /* ---------- subscriptions: the approved design ---------- */
 function subs(){let f=store.get();const show=f.show;delete f.show;
  const T=[['','Main model'],['deepseek-v4.1-flash-1214','DeepSeek V4.1 Flash'],['k3.2-flash','Kimi K3.2 Flash'],['haiku','Claude Haiku']],go1=PL.go.models['deepseek-v4.1-flash-1214'];
- M.append($('h1','','What does a monthly price buy?'),$('p','lede',`A plan sells a budget, not tasks. We count how many coding tasks that budget finishes. OpenCode Go at $10 a month finishes about ${about(go1.month)} tasks with DeepSeek V4.1 Flash.`));
+ M.append($('h1','','AI coding models: what does a plan buy?'),$('p','lede',`A plan sells a budget, not tasks. We count how many coding tasks that budget finishes. OpenCode Go at $10 a month finishes about ${about(go1.month)} tasks with DeepSeek V4.1 Flash.`));
  const box=$('div'),top=$('div','fgrid');M.append(top,$('p','key',$('span','',kind('published'),'from the vendor'),$('span','',kind('measured'),'from our meter'),$('span','',kind('estimate'),'calculated from the other two')),box);
  const go=()=>{store.set(f);draw()};
  const draw=()=>{const s=menu(f,go);top.replaceChildren(s('model','Count tasks with',T),s('max','Monthly price',PRICES),s('sort','Sort by',[['','Tasks for $10'],['price','Monthly price'],['tasks','Tasks in a month']]),check(f,go,'api','Show pay-as-you-go API'));
