@@ -11,6 +11,14 @@ Python 3 standard library only. No network call.
 Exit codes: 0 means a new revision was written; 3 means no content
 change, nothing written, reason on stdout; 2 means a usage error, a bad
 input, a failed read, or a dirty tree; 1 means an internal error.
+
+The optional --job-output flag is repeatable and accepts one path per use.
+Each value must be a safe repo-relative path.
+An absolute path or a path that holds a ".." segment is a usage error.
+With the flag, the clean-tree check ignores a tracked change at exactly a
+listed path (FR-26).
+Any other tracked change still gives exit 2.
+Without the flag, the dirty-tree rule is unchanged.
 """
 
 import argparse
@@ -69,9 +77,23 @@ DATE_RE = re.compile(r"^(\d{4})-(\d{2})-(\d{2})$")
 NAMED_EFFORTS = ("high", "medium", "low", "xhigh")
 
 
+def safe_run_id(run_id):
+    if not isinstance(run_id, str) or run_id == "":
+        return False
+    if run_id in (".", "..") or ".." in run_id:
+        return False
+    if "/" in run_id or "\\" in run_id:
+        return False
+    if os.path.isabs(run_id):
+        return False
+    if len(run_id) >= 2 and run_id[0].isalpha() and run_id[1] == ":":
+        return False
+    return True
+
+
 def run_record_date(runs_dir, run_id):
     """Return the UTC session date of a run, or None when unreadable."""
-    if not isinstance(run_id, str) or run_id == "":
+    if not safe_run_id(run_id):
         return None
     if not isinstance(runs_dir, str) or runs_dir == "":
         return None
@@ -129,7 +151,7 @@ def run_record_effort(runs_dir, run_id):
     missing variant field, an unconfirmed variant, or a missing session
     export gives no effort.
     """
-    if not isinstance(run_id, str) or run_id == "":
+    if not safe_run_id(run_id):
         return None
     if not isinstance(runs_dir, str) or runs_dir == "":
         return None
@@ -287,12 +309,23 @@ ALL_WITHDRAWN = "all runs withdrawn"
 MIXED_EFFORT = "mixed run effort"
 
 
+MAX_FINITE_INT = int(sys.float_info.max)
+
+
 def is_number(value):
     return isinstance(value, (int, float)) and not isinstance(value, bool)
 
 
+def finite_integer(value):
+    return -MAX_FINITE_INT <= value <= MAX_FINITE_INT
+
+
 def finite_number(value):
-    return is_number(value) and math.isfinite(value)
+    if not is_number(value):
+        return False
+    if type(value) is int and not finite_integer(value):
+        return False
+    return math.isfinite(value)
 
 
 def finite_or_none(value):
@@ -396,10 +429,20 @@ def parse_args(argv):
     parser.add_argument("--outcomes-input", default=None)
     parser.add_argument("--outcomes-db", default=None)
     parser.add_argument("--runs-dir", default=None)
-    parser.add_argument("--job-output", action="append", default=None)
+    parser.add_argument(
+        "--job-output",
+        action="append",
+        default=None,
+        metavar="PATH",
+        help=(
+            "Repeatable safe repo-relative path. The clean-tree check "
+            "ignores a tracked change at exactly this path (FR-26). "
+            "Absolute paths and paths that hold a \"..\" segment are usage errors."
+        ),
+    )
     args = parser.parse_args(argv)
     for path in args.job_output or []:
-        if os.path.isabs(path) or ".." in path:
+        if os.path.isabs(path) or ".." in path.split("/"):
             parser.error("--job-output must be a safe repo-relative path")
     return args
 
@@ -444,7 +487,7 @@ def find_repo():
     return result.stdout.strip()
 
 
-def check_clean_tree(repo, job_outputs=None):
+def check_clean_tree(repo, job_outputs=None, input_paths=None):
     def is_measure_path(path):
         return (
             not os.path.isabs(path)
@@ -501,6 +544,8 @@ def check_clean_tree(repo, job_outputs=None):
         raise Fail("dirty tree: git status failed")
     entries = result.stdout.split(b"\0")
     allowed = set(job_outputs)
+    protected = set() if input_paths is None else set(input_paths)
+    unmerged = (b"DD", b"AU", b"UD", b"UA", b"DU", b"AA", b"UU")
     index = 0
     while index < len(entries):
         entry = entries[index]
@@ -518,6 +563,9 @@ def check_clean_tree(repo, job_outputs=None):
                 raise Fail("dirty tree: git status failed")
             paths.append(os.fsdecode(entries[index]))
             index += 1
+        if b"T" in status or status in unmerged:
+            if any(path in allowed and path in protected for path in paths):
+                raise Fail("dirty tree: the repository has uncommitted changes")
         if any(path not in allowed and not is_measure_path(path) for path in paths):
             raise Fail("dirty tree: the repository has uncommitted changes")
 
@@ -527,6 +575,20 @@ def head_commit(repo):
     if result.returncode != 0:
         raise Fail("cannot read HEAD")
     return result.stdout.strip()
+
+
+def repo_relative_path(repo, path):
+    if not isinstance(path, str) or path == "":
+        return None
+    try:
+        repo_abs = os.path.abspath(repo)
+        path_abs = os.path.abspath(path)
+        rel = os.path.relpath(path_abs, repo_abs)
+    except (OSError, ValueError):
+        return None
+    if rel in (os.curdir, os.pardir) or rel.startswith(os.pardir + os.sep) or os.path.isabs(rel):
+        return None
+    return rel.replace(os.sep, "/")
 
 
 def parse_clock(value):
@@ -576,7 +638,7 @@ def load_json_file(path, source):
 
 
 def require_regular_file(path, source):
-    if not os.path.isfile(path):
+    if os.path.islink(path) or not os.path.isfile(path):
         raise Fail("%s: not a regular file: %s" % (source, path))
     try:
         if os.path.getsize(path) == 0:
@@ -670,7 +732,7 @@ def usage_defect(usage):
         if field not in usage or not is_number(usage[field]):
             return "missing usage"
         value = usage[field]
-        if not math.isfinite(value):
+        if not finite_number(value):
             return "non-finite usage.%s" % field
         if type(value) is not int or value < 0:
             return "invalid usage"
@@ -1258,6 +1320,8 @@ def route_row_identity(entry, catalog, prev_rows_list, family_routes):
     route = entry.get("route")
     if not isinstance(route, str) or route == "":
         return None
+    if route.strip() == "x/y":
+        return None
     key, _route_effort = derive_route(route)
     canonical, family = catalog_identity(catalog, route)
     roles = entry.get("roles")
@@ -1311,12 +1375,13 @@ def route_producer_row(entry, identity, window, evidence_date):
     mean_rework_value = entry.get("mean_rework")
     if finite_number(mean_rework_value):
         mean_rework, rework_defect = mean_rework_value, None
-    elif is_number(mean_rework_value) and not math.isfinite(mean_rework_value):
+    elif is_number(mean_rework_value):
         mean_rework, rework_defect = None, "non-finite mean_rework"
     else:
         mean_rework, rework_defect = None, "missing mean_rework"
     defects = (known_defect, task_defect, accepted_defect, pass_defect,
                fail_defect, error_defect, escapes_defect, runs_defect,
+               rate_defect if rate_defect != "null rate" else None,
                rework_defect)
     defect = next((item for item in defects if item is not None), None)
     first_round_accepted = (round_int(rate * accepted)
@@ -1327,7 +1392,7 @@ def route_producer_row(entry, identity, window, evidence_date):
                      else None)
     role = identity["role"]
     counted = tasks is not None and tasks >= MIN_COUNT
-    if tasks is None or tasks < MIN_COUNT:
+    if task_defect != "non-finite tasks" and (tasks is None or tasks < MIN_COUNT):
         counted = False
         reason = "tasks %d below MIN_COUNT %d" % (
             0 if tasks is None else tasks, MIN_COUNT)
@@ -1336,8 +1401,7 @@ def route_producer_row(entry, identity, window, evidence_date):
         reason = defect
     else:
         reason = None
-    if (counted and role == "build"
-            and not (accepted <= known <= tasks)):
+    if counted and not (accepted <= known <= tasks):
         counted = False
         reason = "accepted, known and tasks out of order"
     if identity["effort_reason"] is not None:
@@ -1430,9 +1494,9 @@ def route_checker_row(entry, identity, window, evidence_date):
 
 def integer_value(entry, field):
     value = real_value(entry, field)
-    if type(value) is int and value >= 0:
+    if type(value) is int and value >= 0 and finite_integer(value):
         return value, None
-    if isinstance(value, (int, float)) and not math.isfinite(value):
+    if is_number(value) and not finite_number(value):
         return None, "non-finite %s" % field
     return None, "missing %s" % field
 
@@ -1441,7 +1505,7 @@ def rate_value(entry, field):
     value = real_value(entry, field)
     if finite_number(value):
         return value, None
-    if isinstance(value, (int, float)) and not math.isfinite(value):
+    if is_number(value) and not finite_number(value):
         return None, "non-finite %s" % field
     return None, "null rate"
 
@@ -1471,7 +1535,7 @@ def real_work_rows(real_doc, catalog, prev_rows_list, family_routes):
     if isinstance(producer_routes, list):
         checker_routes = real_doc.get("checker_routes")
         if not isinstance(checker_routes, list):
-            checker_routes = []
+            raise Fail("real-work: renamed envelope: need the checker_routes list")
         for entry in producer_routes:
             if not isinstance(entry, dict):
                 continue
@@ -1537,7 +1601,7 @@ def real_work_rows(real_doc, catalog, prev_rows_list, family_routes):
         mean_rework_value = entry.get("mean_rework")
         if finite_number(mean_rework_value):
             mean_rework, rework_defect = mean_rework_value, None
-        elif isinstance(mean_rework_value, (int, float)) and not math.isfinite(mean_rework_value):
+        elif is_number(mean_rework_value):
             mean_rework, rework_defect = None, "non-finite mean_rework"
         else:
             mean_rework, rework_defect = None, "missing mean_rework"
@@ -1722,22 +1786,20 @@ def apply_stored_identity(rows, catalog, prev_rows_list, family_routes):
                     break
 
 
-def apply_left_catalog_effect(rows, routed, catalog):
-    """Mark counted rows for routed Go models absent from a usable catalog."""
+def apply_left_catalog_effect(rows, catalog):
+    """Mark counted rows for Go models absent from a usable catalog."""
     if not catalog:
         return
-    left_bases = {
-        catalog_base(route)
-        for route in routed
-        if route_provider(route) == "opencode-go"
-        and catalog_base(route) not in catalog
-        and catalog_base(route).split("/", 1)[1] not in catalog
-    }
     for row in rows:
         if row.get("counted") is not True:
             continue
-        if any(catalog_base(route) in left_bases
-               for route in row.get("routes", [])):
+        if any(
+            isinstance(route, str)
+            and route_provider(route) == "opencode-go"
+            and catalog_base(route) not in catalog
+            and catalog_base(route).split("/", 1)[1] not in catalog
+            for route in row.get("routes", [])
+        ):
             row["counted"] = False
             row["not_counted_reason"] = "model left the public catalog"
 
@@ -1797,6 +1859,8 @@ def merge_row_groups(rows):
                         target["_review_missing_field"] = row["_review_missing_field"]
             target.setdefault("_giving_efforts", []).extend(
                 row.get("_giving_efforts", []))
+            if defects[group_key] is None:
+                defects[group_key] = source_defect(row)
             existing_ids = {run.get("run_id"): index
                             for index, run in enumerate(target.get("runs", []))
                             if isinstance(run, dict)}
@@ -1812,8 +1876,6 @@ def merge_row_groups(rows):
                 old = target["runs"][index]
                 if run_wins(run, old):
                     target["runs"][index] = run
-                if defects[group_key] is None:
-                    defects[group_key] = source_defect(row)
     for group_key in merged_keys:
         target = grouped[group_key]
         if not (group_key[4] == "batch" and group_key[5] in SUITE_IDS):
@@ -1918,15 +1980,247 @@ def force_no_evidence(rows):
         row["not_counted_reason"] = "no evidence"
 
 
-def load_previous(path):
-    if path is None or not os.path.exists(path):
+PREVIOUS_COUNT_FIELDS = (
+    "tasks", "known", "accepted", "first_round_accepted", "rework_rounds",
+    "gate_runs", "escapes", "provider_errors",
+)
+PREVIOUS_INT_FIELDS = (
+    "decided", "runs_checked", "runs_unchecked", "pass", "fail",
+)
+PREVIOUS_NUMBER_FIELDS = ("worst", "median")
+PREVIOUS_RUN_NUMBER_FIELDS = ("score", "blocker_recall", "false_claims")
+PREVIOUS_RATING_NUMBER_FIELDS = ("rating", "low", "high")
+PREVIOUS_COST_INT_FIELDS = (
+    "runs", "runs_with_cost", "points_runs", "money_runs",
+)
+PREVIOUS_COST_NULLABLE_INT_FIELDS = (
+    "tokens_in", "tokens_out", "tokens_cache_read",
+)
+PREVIOUS_COST_NULLABLE_NUMBER_FIELDS = (
+    "points_total", "points_per_accepted", "money_total", "usd_per_accepted",
+)
+
+
+def numeric_value_defect(value, path):
+    if isinstance(value, bool):
         return None
-    doc = load_json_file(path, "previous")
-    require_dict(doc, "previous")
+    if isinstance(value, float):
+        if not math.isfinite(value):
+            return "bad numeric %s" % path
+        return None
+    if isinstance(value, int):
+        if not finite_integer(value):
+            return "bad numeric %s" % path
+        return None
+    if isinstance(value, dict):
+        for key, item in value.items():
+            child = "%s.%s" % (path, key) if path else str(key)
+            defect = numeric_value_defect(item, child)
+            if defect is not None:
+                return defect
+        return None
+    if isinstance(value, list):
+        for index, item in enumerate(value):
+            defect = numeric_value_defect(item, "%s[%d]" % (path, index))
+            if defect is not None:
+                return defect
+    return None
+
+
+def previous_int_defect(value, label, nullable=True):
+    if value is None:
+        return None if nullable else "bad numeric %s" % label
+    if type(value) is not int or value < 0 or not finite_integer(value):
+        return "bad numeric %s" % label
+    return None
+
+
+def previous_number_defect(value, label, nullable=True):
+    if value is None:
+        return None if nullable else "bad numeric %s" % label
+    if not finite_number(value):
+        return "bad numeric %s" % label
+    return None
+
+
+def previous_tokens_defect(tokens, label):
+    if tokens is None:
+        return None
+    if not isinstance(tokens, dict):
+        return "bad numeric %s" % label
+    for key, value in tokens.items():
+        defect = previous_int_defect(value, "%s.%s" % (label, key), nullable=True)
+        if defect is not None:
+            return defect
+    return None
+
+
+def previous_row_defect(row):
+    if not isinstance(row, dict):
+        return "wrong row shape"
+    if "n" in row:
+        defect = previous_int_defect(row.get("n"), "row.n", nullable=False)
+        if defect is not None:
+            return defect
+    for field in PREVIOUS_NUMBER_FIELDS:
+        if field in row:
+            defect = previous_number_defect(row.get(field), "row.%s" % field)
+            if defect is not None:
+                return defect
+    for field in PREVIOUS_COUNT_FIELDS:
+        if field in row:
+            defect = previous_int_defect(row.get(field), "row.%s" % field)
+            if defect is not None:
+                return defect
+    for field in PREVIOUS_INT_FIELDS:
+        if field in row:
+            defect = previous_int_defect(row.get(field), "row.%s" % field,
+                                         nullable=False)
+            if defect is not None:
+                return defect
+    if "pass_rate" in row:
+        defect = previous_number_defect(row.get("pass_rate"), "row.pass_rate",
+                                        nullable=False)
+        if defect is not None:
+            return defect
+    defect = previous_tokens_defect(row.get("tokens"), "row.tokens")
+    if defect is not None:
+        return defect
+    runs = row.get("runs")
+    if isinstance(runs, list):
+        for run in runs:
+            if not isinstance(run, dict):
+                continue
+            for field in PREVIOUS_RUN_NUMBER_FIELDS:
+                if field in run:
+                    defect = previous_number_defect(
+                        run.get(field), "run.%s" % field)
+                    if defect is not None:
+                        return defect
+            defect = previous_tokens_defect(run.get("tokens"), "run.tokens")
+            if defect is not None:
+                return defect
+    suite = row.get("suite")
+    if isinstance(suite, dict) and "revision" in suite:
+        defect = previous_int_defect(suite.get("revision"),
+                                     "row.suite.revision")
+        if defect is not None:
+            return defect
+    return None
+
+
+def previous_rating_defect(rating):
+    if not isinstance(rating, dict):
+        return "wrong rating shape"
+    for field in PREVIOUS_RATING_NUMBER_FIELDS:
+        if field not in rating:
+            return "missing numeric rating.%s" % field
+        defect = previous_number_defect(rating.get(field),
+                                        "rating.%s" % field, nullable=False)
+        if defect is not None:
+            return defect
+    if "duels" not in rating:
+        return "missing numeric rating.duels"
+    defect = previous_int_defect(rating.get("duels"), "rating.duels",
+                                 nullable=False)
+    if defect is not None:
+        return defect
+    cost = rating.get("cost")
+    if not isinstance(cost, dict):
+        return "wrong rating.cost shape"
+    for field in ("accepted", "tokens_in", "tokens_out"):
+        if field not in cost:
+            return "missing numeric rating.cost.%s" % field
+    defect = previous_int_defect(cost.get("accepted"), "rating.cost.accepted",
+                                 nullable=False)
+    if defect is not None:
+        return defect
+    for field in PREVIOUS_COST_NULLABLE_INT_FIELDS:
+        if field in cost:
+            defect = previous_int_defect(cost.get(field),
+                                         "rating.cost.%s" % field)
+            if defect is not None:
+                return defect
+    for field in PREVIOUS_COST_INT_FIELDS:
+        if field in cost:
+            defect = previous_int_defect(cost.get(field),
+                                         "rating.cost.%s" % field,
+                                         nullable=False)
+            if defect is not None:
+                return defect
+    if "coverage" in cost:
+        value = cost.get("coverage")
+        if (not finite_number(value) or value < 0 or value > 1):
+            return "bad numeric rating.cost.coverage"
+    for field in PREVIOUS_COST_NULLABLE_NUMBER_FIELDS:
+        if field in cost:
+            value = cost.get(field)
+            if value is not None and (not finite_number(value) or value < 0):
+                return "bad numeric rating.cost.%s" % field
+    return None
+
+
+def previous_defect(doc):
+    if not isinstance(doc, dict):
+        return "wrong shape: need a JSON object"
+    if doc.get("schema") != SCHEMA:
+        return "bad schema"
     revision = doc.get("revision")
-    if isinstance(revision, bool) or not isinstance(revision, int) or revision < 1:
-        raise Fail("previous: bad revision")
+    if type(revision) is not int or revision < 1 or not finite_integer(revision):
+        return "bad revision"
+    defect = numeric_value_defect(doc, "")
+    if defect is not None:
+        return defect
+    rows = doc.get("rows")
+    if rows is not None:
+        if not isinstance(rows, list):
+            return "wrong rows shape"
+        for row in rows:
+            defect = previous_row_defect(row)
+            if defect is not None:
+                return defect
+    ratings = doc.get("ratings")
+    if ratings is not None:
+        if not isinstance(ratings, list):
+            return "wrong ratings shape"
+        for rating in ratings:
+            defect = previous_rating_defect(rating)
+            if defect is not None:
+                return defect
+    suites = doc.get("suites")
+    if isinstance(suites, list):
+        for suite in suites:
+            if isinstance(suite, dict) and "revision" in suite:
+                defect = previous_int_defect(suite.get("revision"),
+                                             "suite.revision")
+                if defect is not None:
+                    return defect
+    return None
+
+
+def read_previous_document(path, source, allow_placeholder=False):
+    doc = load_json_file(path, source)
+    if allow_placeholder and doc == {}:
+        return None
+    require_dict(doc, source)
+    defect = previous_defect(doc)
+    if defect is not None:
+        raise Fail("%s: %s" % (source, defect))
     return doc
+
+
+def load_previous(path):
+    if path is None or not os.path.lexists(path):
+        return None
+    if os.path.islink(path):
+        raise Fail("previous: not a regular file: %s" % path)
+    return read_previous_document(path, "previous")
+
+
+def load_working_previous(path):
+    if not os.path.exists(path) or os.path.islink(path) or not os.path.isfile(path):
+        return None
+    return read_previous_document(path, "previous", allow_placeholder=True)
 
 
 def request_date(value):
@@ -2511,8 +2805,6 @@ def build_document(args, script_harness, repo, home):
     if not valid_commit(commit):
         raise Fail("bench-commit: need 40 lowercase hex")
 
-    check_clean_tree(repo, args.job_output)
-
     benchmark_path = pick(args.benchmark, "BENCH_EVIDENCE_BENCHMARK",
                           os.path.join(repo, "docs", "assets", "data", "benchmark.json"))
     tracks_path = pick(args.tracks, "BENCH_EVIDENCE_TRACKS",
@@ -2537,6 +2829,16 @@ def build_document(args, script_harness, repo, home):
                                          "outcomes.sqlite"))
     runs_dir = pick(getattr(args, "runs_dir", None), "BENCH_EVIDENCE_RUNS",
                     os.path.join(repo, "runs"))
+    input_paths = {
+        rel for rel in (
+            repo_relative_path(repo, path)
+            for path in (benchmark_path, tracks_path, review_path,
+                         real_work_path, routes_path, catalog_path,
+                         requests_path, run_check_path, outcomes_db_path,
+                         previous_path)
+        ) if rel is not None
+    }
+    check_clean_tree(repo, args.job_output, input_paths)
 
     for source, path in (("benchmark", benchmark_path), ("tracks", tracks_path),
                          ("review", review_path), ("real-work", real_work_path),
@@ -2566,23 +2868,16 @@ def build_document(args, script_harness, repo, home):
                              os.path.join(home, *DEFAULT_REQUESTS))
 
     prev_doc = load_previous(previous_path)
+    previous_failure = None
+    if prev_doc is None:
+        try:
+            prev_doc = load_working_previous(out_path)
+        except Fail as exc:
+            previous_failure = exc
+            prev_doc = None
     prev_rows_list = prev_doc.get("rows", []) if prev_doc else []
     if not isinstance(prev_rows_list, list):
         prev_rows_list = []
-    if prev_doc is None and os.path.exists(out_path):
-        try:
-            with open(out_path, encoding="utf-8") as handle:
-                candidate = json.load(handle)
-            if isinstance(candidate, dict):
-                revision = candidate.get("revision")
-                if type(revision) is int and revision >= 1:
-                    prev_doc = candidate
-                    prev_rows_list = candidate.get("rows", [])
-                    if not isinstance(prev_rows_list, list):
-                        prev_rows_list = []
-        except (OSError, UnicodeDecodeError, json.JSONDecodeError):
-            prev_doc = None
-            prev_rows_list = []
 
     current_rev = current_fixture_revision(script_harness, benchmark_doc, tracks_doc)
 
@@ -2627,10 +2922,13 @@ def build_document(args, script_harness, repo, home):
     batch.extend(review_rows(review_doc, catalog, prev_rows_list))
     real_rows, _window = real_work_rows(real_doc, catalog, prev_rows_list, family_routes)
 
+    if previous_failure is not None:
+        raise previous_failure
+
     rows = merge_row_groups(batch + real_rows + fresh_rows)
     guard_counted_aggregates(rows)
     apply_stored_identity(rows, catalog, prev_rows_list, family_routes)
-    apply_left_catalog_effect(rows, routed, catalog)
+    apply_left_catalog_effect(rows, catalog)
 
     if len(routed) == 0:
         force_no_evidence(rows)

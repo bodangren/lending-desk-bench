@@ -23,7 +23,7 @@ import {
   writeFileSync,
 } from "node:fs";
 import { tmpdir } from "node:os";
-import { dirname, join, relative, resolve } from "node:path";
+import { dirname, join, relative, resolve, sep } from "node:path";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 
 const ROOT = resolve(import.meta.dirname, "../../..");
@@ -340,6 +340,66 @@ function catalogArg(): string {
   return join(FIX, "catalog.json");
 }
 
+function collectGoBasesFromText(text: string, bases: Set<string>): void {
+  const matches = text.matchAll(/opencode-go\/[A-Za-z0-9._/-]+/g);
+  for (const match of matches) {
+    const base = match[0].replace(/\/+$/, "");
+    if (base.length > "opencode-go/".length) bases.add(base);
+  }
+}
+
+function collectGoBasesFromDir(dir: string, bases: Set<string>): void {
+  if (!existsSync(dir)) return;
+  for (const name of readdirSync(dir).sort()) {
+    const full = join(dir, name);
+    let isDir = false;
+    try {
+      isDir = statSync(full).isDirectory();
+    } catch {
+      continue;
+    }
+    if (isDir) {
+      collectGoBasesFromDir(full, bases);
+      continue;
+    }
+    if (!name.endsWith(".json")) continue;
+    try {
+      collectGoBasesFromText(readFileSync(full, "utf8"), bases);
+    } catch {
+      // An unreadable input in the scratch area contributes no route bases.
+    }
+  }
+}
+
+function catalogForScratch(scratch: Scratch, name = "catalog-scratch.json"): string {
+  const entries = [...(readJson(join(FIX, "catalog.json")).data as Json[])];
+  const bases = new Set<string>();
+  for (const file of ["benchmark.json", "tracks.json", "review.json", "real-work.json"]) {
+    const path = join(scratch.repo, "docs/assets/data", file);
+    if (!existsSync(path)) continue;
+    try {
+      collectGoBasesFromText(readFileSync(path, "utf8"), bases);
+    } catch {
+      // A source that cannot be read contributes no route bases here.
+    }
+  }
+  const routesPath = join(scratch.home, ".config/ra-quota/routes.json");
+  if (existsSync(routesPath)) {
+    try {
+      collectGoBasesFromText(readFileSync(routesPath, "utf8"), bases);
+    } catch {
+      // A missing or bad routes input keeps the fixture catalog only.
+    }
+  }
+  collectGoBasesFromDir(scratch.inputs, bases);
+  for (const baseId of [...bases].sort()) {
+    if (!entries.some((entry) => entry.id === baseId)) entries.push({ id: baseId });
+  }
+  const path = join(scratch.inputs, name);
+  writeJson(path, { object: "list", data: entries });
+  return path;
+}
+
 function previousArg(): string {
   return join(FIX, "previous.json");
 }
@@ -348,7 +408,7 @@ function previousArg(): string {
 function goodRun(scratch: Scratch, extraArgs: string[] = [], envExtra: Record<string, string> = {}): { result: RunResult; doc: Json } {
   const result = runExporter(
     scratch,
-    ["--clock", String(EXPECTED.clock), "--bench-commit", scratch.head, "--catalog", catalogArg(), ...extraArgs],
+    ["--clock", String(EXPECTED.clock), "--bench-commit", scratch.head, "--catalog", catalogForScratch(scratch), ...extraArgs],
     envExtra,
   );
   const doc = expectGood(result, "control run");
@@ -1132,6 +1192,27 @@ describe("EV-1 to EV-11 file shape and publication", () => {
     });
   });
 
+  // ADV-DT-6b falsified by: a substring ".." check that rejects a name like
+  // "a..b.json", or a segment check that accepts "docs/../x".
+  it("ADV-DT-6b a double-dot inside a name is allowed and a double-dot segment exits 2", async () => {
+    await check("ADV-DT-6b double-dot segment rule", () => {
+      const scratch = makeScratch();
+      const inner = "docs/a..b.json";
+      commitPaths(scratch, [inner]);
+      touchTracked(scratch, inner);
+      touchTracked(scratch, "docs/index.html");
+      const allowed = advRun(scratch, "evidence-advdt6b-allowed.json", [...INGEST_OUTPUTS, inner]);
+      expect(allowed.status, `ADV-DT-6b ${inner}: must exit 0; stdout=${allowed.stdout} stderr=${allowed.stderr}`).toBe(0);
+      expect(existsSync(allowed.out), `ADV-DT-6b ${inner}: must write the evidence file`).toBe(true);
+      for (const value of ["docs/../x", "docs/..", "..", "../x"]) {
+        const refused = advRun(scratch, "evidence-advdt6b-refused.json", [value]);
+        expect(refused.status, `ADV-DT-6b ${value}: must exit 2; stdout=${refused.stdout} stderr=${refused.stderr}`).toBe(2);
+        expect(refused.stderr, `ADV-DT-6b ${value}: the message must name the flag`).toContain("--job-output");
+        expect(existsSync(refused.out), `ADV-DT-6b ${value}: must write no evidence file`).toBe(false);
+      }
+    });
+  });
+
   // ADV-DT-7 falsified by: a quoted-path parser, a split on " -> ", or a
   // byte decoder that changes a name.
   it("ADV-DT-7 a dirty path with a space, a quote, or a non-ASCII byte is decided by its exact name", async () => {
@@ -1710,11 +1791,11 @@ describe("EV-1 to EV-11 file shape and publication", () => {
       const scratch = makeScratch();
       const first = goodRun(scratch);
       const bytes1 = readFileSync(first.result.out);
-      const clockOnly = runExporter(scratch, ["--clock", String(EXPECTED.clock_alt), "--bench-commit", scratch.head, "--catalog", catalogArg()]);
+      const clockOnly = runExporter(scratch, ["--clock", String(EXPECTED.clock_alt), "--bench-commit", scratch.head, "--catalog", catalogForScratch(scratch)]);
       expect(clockOnly.status, `EV-9 clock-only run must exit 3: ${clockOnly.stdout} ${clockOnly.stderr}`).toBe(3);
       expect(clockOnly.stdout.trim().length).toBeGreaterThan(0);
       expect(readFileSync(clockOnly.out).equals(bytes1)).toBe(true);
-      const commitOnly = runExporter(scratch, ["--clock", String(EXPECTED.clock), "--bench-commit", String(EXPECTED.bench_commit_override), "--catalog", catalogArg()]);
+      const commitOnly = runExporter(scratch, ["--clock", String(EXPECTED.clock), "--bench-commit", String(EXPECTED.bench_commit_override), "--catalog", catalogForScratch(scratch)]);
       expect(commitOnly.status, "EV-9 commit-only run must exit 3").toBe(3);
       expect(readFileSync(commitOnly.out).equals(bytes1)).toBe(true);
 
@@ -2240,7 +2321,7 @@ function copyOutcomes(scratch: Scratch): string {
 function filteredRunArgs(scratch: Scratch, outcomesDir: string, extra: string[] = []): string[] {
   return [
     "--clock", String(EXPECTED.clock), "--bench-commit", scratch.head,
-    "--catalog", catalogArg(), "--outcomes-input", outcomesDir, ...extra,
+    "--catalog", catalogForScratch(scratch), "--outcomes-input", outcomesDir, ...extra,
   ];
 }
 
@@ -3239,7 +3320,7 @@ function runFr13(
 ): { result: RunResult; doc: Json } {
   const result = runExporter(
     scratch,
-    ["--clock", String(EXPECTED.clock), "--bench-commit", scratch.head, "--catalog", catalogArg(), ...extraArgs],
+    ["--clock", String(EXPECTED.clock), "--bench-commit", scratch.head, "--catalog", catalogForScratch(scratch), ...extraArgs],
     { BENCH_EVIDENCE_RUNS: RUNS_FIX },
     outName,
   );
@@ -3758,7 +3839,7 @@ function runOutcomes(
   const flagArgs = dbPath === null ? [] : ["--outcomes-db", dbPath];
   const result = runExporter(
     scratch,
-    ["--clock", String(EXPECTED.clock), "--bench-commit", scratch.head, "--catalog", catalogArg(), ...flagArgs, ...extraArgs],
+    ["--clock", String(EXPECTED.clock), "--bench-commit", scratch.head, "--catalog", catalogForScratch(scratch), ...flagArgs, ...extraArgs],
     envExtra,
     `evidence-fr15-${OUT_COUNTER}.json`,
   );
@@ -3783,6 +3864,7 @@ function outcomesScratch(runs: OutcomeRunInput[], name = "outcomes.sqlite"): { s
   const scratch = makeScratch();
   const dbPath = join(scratch.inputs, name);
   buildOutcomesDb(dbPath, runs);
+  writeJson(join(scratch.inputs, "outcomes-routes.json"), runs.map((run) => run.route));
   return { scratch, dbPath };
 }
 
@@ -6996,7 +7078,7 @@ describe("EV-170 to EV-179 FR-22 revision 10 hardening round", () => {
         wanted.set(key, { pub: "", token: null, reason: combo.reason, counted: false, valids: combo.tokens as Json });
       }
       const scratch = makeScratch({ overrideText: { "docs/assets/data/benchmark.json": fr22Text({ schema: 1, models: entries }) } });
-      const result = runExporter(scratch, ["--clock", String(EXPECTED.clock), "--bench-commit", scratch.head, "--catalog", catalogArg()], {}, "evidence-fr22-170.json");
+      const result = runExporter(scratch, ["--clock", String(EXPECTED.clock), "--bench-commit", scratch.head, "--catalog", catalogForScratch(scratch)], {}, "evidence-fr22-170.json");
       const doc = fr20LooseDoc(result);
       for (const [key, want] of wanted) {
         const isCombo = /^fr22-s1-c[0-9]/.test(key);
@@ -7104,7 +7186,7 @@ describe("EV-170 to EV-179 FR-22 revision 10 hardening round", () => {
       const benchEntries = benchRows.map((r) => fr22BenchEntry(`fr22-${r.name.toLowerCase()}`, r.mutate));
       benchEntries.push(fr22BenchEntry("fr22-b-control"));
       const benchScratch = makeScratch({ overrideText: { "docs/assets/data/benchmark.json": fr22Text({ schema: 1, models: benchEntries }) } });
-      const benchResult = runExporter(benchScratch, ["--clock", String(EXPECTED.clock), "--bench-commit", benchScratch.head, "--catalog", catalogArg()], {}, "evidence-fr22-171-benchmark.json");
+      const benchResult = runExporter(benchScratch, ["--clock", String(EXPECTED.clock), "--bench-commit", benchScratch.head, "--catalog", catalogForScratch(benchScratch)], {}, "evidence-fr22-171-benchmark.json");
       const benchDoc = fr20LooseDoc(benchResult);
       for (const row of benchRows) {
         const key = `fr22-${row.name.toLowerCase()}`;
@@ -7169,7 +7251,7 @@ describe("EV-170 to EV-179 FR-22 revision 10 hardening round", () => {
         fr22TracksEntry("fr22-t-control"),
       ];
       const trackScratch = makeScratch({ overrideText: { "docs/assets/data/tracks.json": fr22Text(tracksDoc) } });
-      const trackResult = runExporter(trackScratch, ["--clock", String(EXPECTED.clock), "--bench-commit", trackScratch.head, "--catalog", catalogArg()], {}, "evidence-fr22-171-tracks.json");
+      const trackResult = runExporter(trackScratch, ["--clock", String(EXPECTED.clock), "--bench-commit", trackScratch.head, "--catalog", catalogForScratch(trackScratch)], {}, "evidence-fr22-171-tracks.json");
       const trackDoc = fr20LooseDoc(trackResult);
       for (const row of trackRows) {
         const key = `fr22-${row.name.toLowerCase()}`;
@@ -7188,7 +7270,7 @@ describe("EV-170 to EV-179 FR-22 revision 10 hardening round", () => {
   it("EV-172 S2 review, producer and checker tables give first-defect reasons and derived nulls", async () => {
     await check("EV-172 S2 review and real-work tables", () => {
       const failures: string[] = [];
-      const baseArgs = (scratch: Scratch): string[] => ["--clock", String(EXPECTED.clock), "--bench-commit", scratch.head, "--catalog", catalogArg()];
+      const baseArgs = (scratch: Scratch): string[] => ["--clock", String(EXPECTED.clock), "--bench-commit", scratch.head, "--catalog", catalogForScratch(scratch)];
 
       fr22Attempt(failures, "EV-172 review table", () => {
         const passRows: Array<{ name: string; mutate: (p: Json) => void; field: string; want: number | null }> = [
@@ -8591,13 +8673,17 @@ describe("EV-180 to EV-184 FR-23 Part A final fix round", () => {
 
 /* FR-24 U2 left-model effect. Fixture copies only; scratch HOME and isolated git config via makeScratch. */
 
-describe("EV-185 to EV-186 FR-24 U2 left-model effect", () => {
-  interface Fr24Kind { id: string; route: string; base: string; key: string; canon: string; family: string }
+describe("EV-185, EV-186 and EV-188 FR-24 U2 left-model effect", () => {
+  interface Fr24Kind { id: string; route: string; base: string; key: string; canon: string; family: string; routed: boolean; go: boolean }
   const FR24_KINDS: Fr24Kind[] = [
-    { id: "go", route: "opencode-go/fr24-go#high", base: "opencode-go/fr24-go", key: "fr24-go", canon: "acme/fr24-go", family: "FR24Go" },
-    { id: "claude", route: "claude-agent/fr24-cl#high", base: "claude-agent/fr24-cl", key: "fr24-cl", canon: "acme/fr24-cl", family: "FR24Cl" },
-    { id: "local", route: "local/fr24-lo#high", base: "local/fr24-lo", key: "fr24-lo", canon: "acme/fr24-lo", family: "FR24Lo" },
-    { id: "ark", route: "volcengine-agent-plan/fr24-ak#high", base: "volcengine-agent-plan/fr24-ak", key: "fr24-ak", canon: "acme/fr24-ak", family: "FR24Ak" },
+    { id: "go", route: "opencode-go/fr24-go#high", base: "opencode-go/fr24-go", key: "fr24-go", canon: "acme/fr24-go", family: "FR24Go", routed: true, go: true },
+    { id: "claude", route: "claude-agent/fr24-cl#high", base: "claude-agent/fr24-cl", key: "fr24-cl", canon: "acme/fr24-cl", family: "FR24Cl", routed: true, go: false },
+    { id: "local", route: "local/fr24-lo#high", base: "local/fr24-lo", key: "fr24-lo", canon: "acme/fr24-lo", family: "FR24Lo", routed: true, go: false },
+    { id: "ark", route: "volcengine-agent-plan/fr24-ak#high", base: "volcengine-agent-plan/fr24-ak", key: "fr24-ak", canon: "acme/fr24-ak", family: "FR24Ak", routed: true, go: false },
+    { id: "go-nonrouted", route: "opencode-go/fr24-go-nonrouted#high", base: "opencode-go/fr24-go-nonrouted", key: "fr24-go-nonrouted", canon: "acme/fr24-go-nonrouted", family: "FR24GoNonrouted", routed: false, go: true },
+    { id: "claude-nonrouted", route: "claude-agent/fr24-cl-nonrouted#high", base: "claude-agent/fr24-cl-nonrouted", key: "fr24-cl-nonrouted", canon: "acme/fr24-cl-nonrouted", family: "FR24ClNonrouted", routed: false, go: false },
+    { id: "local-nonrouted", route: "local/fr24-lo-nonrouted#high", base: "local/fr24-lo-nonrouted", key: "fr24-lo-nonrouted", canon: "acme/fr24-lo-nonrouted", family: "FR24LoNonrouted", routed: false, go: false },
+    { id: "ark-nonrouted", route: "volcengine-agent-plan/fr24-ak-nonrouted#high", base: "volcengine-agent-plan/fr24-ak-nonrouted", key: "fr24-ak-nonrouted", canon: "acme/fr24-ak-nonrouted", family: "FR24AkNonrouted", routed: false, go: false },
   ];
   const FR24_STATES = ["lists", "omits", "missing", "unparseable", "renamed", "empty"] as const;
   type Fr24State = (typeof FR24_STATES)[number];
@@ -8626,7 +8712,7 @@ describe("EV-185 to EV-186 FR-24 U2 left-model effect", () => {
       checker: [] as Json[],
     };
     return makeScratch({
-      homeRoutesRoutes: FR24_KINDS.map((k) => k.route),
+      homeRoutesRoutes: FR24_KINDS.filter((k) => k.routed).map((k) => k.route),
       overrides: {
         "docs/assets/data/benchmark.json": benchmark,
         "docs/assets/data/tracks.json": tracks,
@@ -8708,7 +8794,7 @@ describe("EV-185 to EV-186 FR-24 U2 left-model effect", () => {
             const doc = docs[state];
             expect(doc, `${id}: the export doc must exist`).not.toBeNull();
             const row = fr24Row(doc as Json, kind, "counted");
-            if (kind.id === "go" && state === "omits") {
+            if (kind.go && state === "omits") {
               expect(row.counted, `${id}: a marked counted row takes counted false`).toBe(false);
               expect(rowReason(row), `${id}: a marked counted row reason`).toBe("model left the public catalog");
             } else {
@@ -8741,9 +8827,13 @@ describe("EV-185 to EV-186 FR-24 U2 left-model effect", () => {
       const omitsPrev = runExporter(scratch, fr24Args(scratch, catalogs.omits, prevPath), {}, "evidence-fr24-186-omits-prev.json");
       const missingRun = runExporter(scratch, fr24Args(scratch, null), {}, "evidence-fr24-186-missing.json");
       const emptyRun = runExporter(scratch, fr24Args(scratch, catalogs.empty), {}, "evidence-fr24-186-empty.json");
+      const prevOmitPath = join(scratch.inputs, "fr24-prev-omit.json");
+      writeText(prevOmitPath, existsSync(omitsPrev.out) ? readFileSync(omitsPrev.out, "utf8") : "");
+      const returnRun = runExporter(scratch, fr24Args(scratch, catalogs.lists, prevOmitPath), {}, "evidence-fr24-186-return.json");
       const docOmits = fr24Doc(omitsPrev);
       const docMissing = fr24Doc(missingRun);
       const docEmpty = fr24Doc(emptyRun);
+      const docReturn = fr24Doc(returnRun);
       let n = 24;
       const nextId = (slug: string): string => {
         n += 1;
@@ -8777,13 +8867,14 @@ describe("EV-185 to EV-186 FR-24 U2 left-model effect", () => {
         expect(fr24Scores(row), `${id}: run scores kept`).toEqual(fr24Scores(base));
       };
 
-      for (const rowkind of ["counted", "uncounted", "noevidence"] as Fr24RowKind[]) {
-        const id = nextId(`omits-go-${rowkind}`);
-        const kind = FR24_KINDS[0];
-        fr23Attempt(failures, id, () => {
-          expect(omitsPrev.status, `${id}: the marked omits run must exit 0; stdout=${omitsPrev.stdout} stderr=${omitsPrev.stderr}`).toBe(0);
-          expectRow(id, docOmits, kind, rowkind, true, true);
-        });
+      for (const kind of FR24_KINDS.filter((k) => k.go)) {
+        for (const rowkind of ["counted", "uncounted", "noevidence"] as Fr24RowKind[]) {
+          const id = nextId(`omits-${kind.id}-${rowkind}`);
+          fr23Attempt(failures, id, () => {
+            expect(omitsPrev.status, `${id}: the marked omits run must exit 0; stdout=${omitsPrev.stdout} stderr=${omitsPrev.stderr}`).toBe(0);
+            expectRow(id, docOmits, kind, rowkind, true, true);
+          });
+        }
       }
       fr23Attempt(failures, nextId("omits-go-revision-marked"), () => {
         const id = `R-U2-${n}-omits-go-revision-marked`;
@@ -8822,14 +8913,23 @@ describe("EV-185 to EV-186 FR-24 U2 left-model effect", () => {
       ];
       for (const cell of crossed) {
         for (const kind of FR24_KINDS) {
-          if (cell.state === "omits" && kind.id === "go") continue;
+          if (cell.state === "omits" && kind.go) continue;
           for (const rowkind of ["counted", "uncounted", "noevidence"] as Fr24RowKind[]) {
             const id = nextId(`${cell.state}-${kind.id}-${rowkind}`);
             fr23Attempt(failures, id, () => expectRow(id, cell.doc, kind, rowkind, false, cell.withIdentity));
           }
         }
       }
-      for (const [slug, result] of [["lists", listsRun], ["omits-prev", omitsPrev], ["missing", missingRun], ["empty", emptyRun]] as Array<[string, RunResult]>) {
+      for (const kind of FR24_KINDS) {
+        for (const rowkind of ["counted", "uncounted", "noevidence"] as Fr24RowKind[]) {
+          const id = nextId(`return-${kind.id}-${rowkind}`);
+          fr23Attempt(failures, id, () => {
+            expect(returnRun.status, `${id}: a row returns when the catalog lists the base; stdout=${returnRun.stdout} stderr=${returnRun.stderr}`).toBe(0);
+            expectRow(id, docReturn, kind, rowkind, false, true);
+          });
+        }
+      }
+      for (const [slug, result] of [["lists", listsRun], ["omits-prev", omitsPrev], ["missing", missingRun], ["empty", emptyRun], ["return", returnRun]] as Array<[string, RunResult]>) {
         const id = nextId(`strict-json-${slug}`);
         fr23Attempt(failures, id, () => {
           if (result.status !== 0) throw new Error(`${id}: run must exit 0 first; stdout=${result.stdout} stderr=${result.stderr}`);
@@ -8837,6 +8937,468 @@ describe("EV-185 to EV-186 FR-24 U2 left-model effect", () => {
         });
       }
       fr23Finish(failures, "EV-186");
+    });
+  });
+
+  // EV-188 falsified by: a non-routed Go base staying counted, a changed request answer,
+  // or a marked row staying marked when the catalog lists the base again.
+  it("EV-188 U2 non-routed Go base marks, restores on return and changes the request state", async () => {
+    await check("EV-188 U2 non-routed Go base and request answer state", () => {
+      const goRoute = "opencode-go/fr24-req-go#high";
+      const goBase = "opencode-go/fr24-req-go";
+      const controlRoute = "opencode-go/fr24-req-control#high";
+      const controlBase = "opencode-go/fr24-req-control";
+      const claudeRoute = "claude-agent/fr24-req-go#high";
+      const claudeBase = "claude-agent/fr24-req-go";
+      const passList = (route: string): Json[] => [
+        fr17Pass(route, 1, "complete", "2026-12-03", 90),
+        fr17Pass(route, 2, "provisional", "2026-12-04", 80),
+        fr17Pass(route, 3, "provisional", "2026-12-05", 70),
+      ];
+      const goPasses = passList(goRoute);
+      const controlPasses = passList(controlRoute);
+      const review = {
+        set_id: "fixture-fr24-req",
+        passes: [...goPasses, ...controlPasses],
+        routes: [
+          fr17Route(goRoute, "complete", goPasses),
+          fr17Route(controlRoute, "complete", controlPasses),
+          fr17Route(claudeRoute, "complete", []),
+        ],
+      };
+      const scratch = makeScratch({
+        homeRoutesRoutes: [claudeRoute, controlRoute],
+        overrides: {
+          "docs/assets/data/benchmark.json": { schema: 1, models: [] },
+          "docs/assets/data/tracks.json": { tracks: {} },
+          "docs/assets/data/real-work.json": {
+            schema: "model-guide-real-work/2",
+            source: { read_date: "2026-12-01", export_date: "2026-12-05" },
+            producer: [] as Json[],
+            checker: [] as Json[],
+          },
+          "docs/assets/data/review.json": review,
+        },
+      });
+      const requestPath = join(scratch.inputs, "requests-fr24-req.json");
+      writeJson(requestPath, [
+        { id: "fr24-req-go", model_key: "fr24-req-go", effort: "high", role_type: "review", requested_at: "2026-12-01" },
+        { id: "fr24-req-control", model_key: "fr24-req-control", effort: "high", role_type: "review", requested_at: "2026-12-01" },
+      ]);
+      const listsPath = join(scratch.inputs, "fr24-req-catalog-lists.json");
+      writeJson(listsPath, {
+        object: "list",
+        data: [
+          { id: goBase, canonical_id: "acme/fr24-req-go", family: "FR24ReqGo" },
+          { id: controlBase, canonical_id: "acme/fr24-req-control", family: "FR24ReqControl" },
+          { id: claudeBase, canonical_id: "anthropic/fr24-req-go", family: "FR24ReqClaude" },
+        ],
+      });
+      const omitsPath = join(scratch.inputs, "fr24-req-catalog-omits.json");
+      writeJson(omitsPath, {
+        object: "list",
+        data: [
+          { id: controlBase, canonical_id: "acme/fr24-req-control", family: "FR24ReqControl" },
+          { id: "opencode-go/fr24-req-dummy", canonical_id: "acme/fr24-req-dummy", family: "FR24ReqDummy" },
+          { id: claudeBase, canonical_id: "anthropic/fr24-req-go", family: "FR24ReqClaude" },
+        ],
+      });
+      const runWith = (catalogPath: string, prevPath: string | undefined, name: string): RunResult =>
+        runExporter(scratch, [...fr24Args(scratch, catalogPath, prevPath), "--requests", requestPath], {}, name);
+      const rowOf = (doc: Json, route: string, label: string): Row =>
+        oneRow(doc, (r) => rowSuiteId(r) === "review" && rowRoutes(r).includes(route), label);
+      const answerMap = (doc: Json): Record<string, Json> =>
+        Object.fromEntries((doc.requests as Json[]).map((a) => [String(a.id), a]));
+
+      const listsRun = runWith(listsPath, undefined, "evidence-fr24-188-lists.json");
+      const docLists = expectGood(listsRun, "EV-188 lists run");
+      const listsGo = rowOf(docLists, goRoute, "EV-188 lists go row");
+      const listsControl = rowOf(docLists, controlRoute, "EV-188 lists control row");
+      expect(listsGo.counted, "EV-188 lists go row counted").toBe(true);
+      expect(rowReason(listsGo) || null, "EV-188 lists go row reason").toBeNull();
+      expect(listsControl.counted, "EV-188 lists control row counted").toBe(true);
+      const listsAnswers = answerMap(docLists);
+      expect(listsAnswers["fr24-req-go"]?.state, "EV-188 lists go request state").toBe("scored");
+      expect(listsAnswers["fr24-req-go"]?.date, "EV-188 lists go request date").toBe("2026-12-05");
+      expect(listsAnswers["fr24-req-control"]?.state, "EV-188 lists control request state").toBe("scored");
+
+      const prevListsPath = join(scratch.inputs, "fr24-req-prev-lists.json");
+      writeText(prevListsPath, readFileSync(listsRun.out, "utf8"));
+      const omitsRun = runWith(omitsPath, prevListsPath, "evidence-fr24-188-omits.json");
+      const docOmits = expectGood(omitsRun, "EV-188 omits run");
+      const omitsGo = rowOf(docOmits, goRoute, "EV-188 omits go row");
+      const omitsControl = rowOf(docOmits, controlRoute, "EV-188 omits control row");
+      expect(omitsGo.counted, "EV-188 omits non-routed go row counted").toBe(false);
+      expect(rowReason(omitsGo), "EV-188 omits non-routed go row reason").toBe("model left the public catalog");
+      expect(omitsGo.model?.canonical_id, "EV-188 omits non-routed go canonical_id kept").toBe("acme/fr24-req-go");
+      expect(omitsGo.model?.family, "EV-188 omits non-routed go family kept").toBe("FR24ReqGo");
+      expect(omitsGo.n, "EV-188 omits non-routed go n kept").toBe(listsGo.n);
+      expect(fr24Scores(omitsGo), "EV-188 omits non-routed go scores kept").toEqual(fr24Scores(listsGo));
+      expect(omitsGo.tokens ?? null, "EV-188 omits non-routed go tokens kept").toEqual(listsGo.tokens ?? null);
+      expect(omitsControl.counted, "EV-188 omits control row counted").toBe(true);
+      const omitsAnswers = answerMap(docOmits);
+      expect(omitsAnswers["fr24-req-go"]?.state, "EV-188 omits go request state changes to scheduled").toBe("scheduled");
+      expect(omitsAnswers["fr24-req-go"]?.date, "EV-188 omits go request routine date").toBe("2027-01-16");
+      expect(omitsAnswers["fr24-req-control"]?.state, "EV-188 omits control request state stays scored").toBe("scored");
+      expect(omitsAnswers["fr24-req-control"]?.date, "EV-188 omits control request date stays scored").toBe("2026-12-05");
+      expect(
+        (Object.keys(listsAnswers) as string[]).filter((id) => listsAnswers[id].state !== omitsAnswers[id].state),
+        "EV-188 exactly one request changes state on the left mark",
+      ).toEqual(["fr24-req-go"]);
+
+      const prevOmitsPath = join(scratch.inputs, "fr24-req-prev-omits.json");
+      writeText(prevOmitsPath, readFileSync(omitsRun.out, "utf8"));
+      const returnRun = runWith(listsPath, prevOmitsPath, "evidence-fr24-188-return.json");
+      const docReturn = expectGood(returnRun, "EV-188 return run");
+      const returnGo = rowOf(docReturn, goRoute, "EV-188 return go row");
+      expect(returnGo.counted, "EV-188 return non-routed go row counted").toBe(true);
+      expect(rowReason(returnGo) || null, "EV-188 return non-routed go row reason").toBeNull();
+      expect(returnGo.model?.canonical_id, "EV-188 return non-routed go canonical_id").toBe("acme/fr24-req-go");
+      expect(returnGo.model?.family, "EV-188 return non-routed go family").toBe("FR24ReqGo");
+      expect(fr24Scores(returnGo), "EV-188 return non-routed go scores kept").toEqual(fr24Scores(listsGo));
+      const returnAnswers = answerMap(docReturn);
+      expect(returnAnswers["fr24-req-go"]?.state, "EV-188 return go request state").toBe("scored");
+      expect(returnAnswers["fr24-req-go"]?.date, "EV-188 return go request date").toBe("2026-12-05");
+      expect(returnAnswers["fr24-req-control"]?.state, "EV-188 return control request state").toBe("scored");
+      for (const [label, run] of [["lists", listsRun], ["omits", omitsRun], ["return", returnRun]] as Array<[string, RunResult]>) {
+        fr20AssertStrictJson(run.out, `EV-188 ${label}`);
+      }
+    });
+  });
+});
+
+describe("EV-187 export evidence source integer range", () => {
+  const HUGE_TOKEN = "__FRTECH_HUGE_INT__";
+  const HUGE_INT = "1" + "0".repeat(400);
+  const BOUNDARY_TOKEN = "__FRTECH_BOUNDARY_INT__";
+  const BOUNDARY_INT = (2n ** 1023n).toString();
+
+  function textWithInt(value: unknown, token: string, literal: string): string {
+    return JSON.stringify(value).replaceAll(`"${token}"`, literal);
+  }
+
+  function runSourceInt(token: string, literal: string, outName: string): { result: RunResult; doc: Json } {
+    const benchmark = readJson(join(FIX, "benchmark.json"));
+    const benchEntry = JSON.parse(JSON.stringify(benchmark.models[0])) as Json;
+    benchEntry.id = "frtech-bench";
+    benchEntry.name = "frtech-bench";
+    benchEntry.provider_model = "opencode-go/frtech-bench#high";
+    benchEntry.score.total = token;
+    benchmark.models = [...benchmark.models, benchEntry];
+
+    const tracks = readJson(join(FIX, "tracks.json"));
+    const trackEntry = JSON.parse(JSON.stringify(tracks.tracks.bugfix.models[0])) as Json;
+    trackEntry.slug = "frtech-total";
+    trackEntry.model = "opencode-go/frtech-total#high";
+    trackEntry.total = token;
+    tracks.tracks.bugfix.models = [...tracks.tracks.bugfix.models, trackEntry];
+
+    const route = "prov/frtech-score#high";
+    const badPass = fr17Pass(route, 2, "provisional", "2026-12-02", 80);
+    badPass.score = token;
+    const passes = [
+      fr17Pass(route, 1, "complete", "2026-12-01", 70),
+      badPass,
+      fr17Pass(route, 3, "provisional", "2026-12-03", 90),
+    ];
+    const review = {
+      set_id: "frtech-review",
+      passes,
+      routes: [fr17Route(route, "complete", passes)],
+    };
+
+    const producer = fr17Producer("opencode-go/frtech-tasks", ["opencode-go/frtech-tasks#high"], 6);
+    producer.tasks = token;
+    const realDoc = {
+      schema: "model-guide-real-work/2",
+      source: { read_date: "2026-12-01", export_date: "2026-12-05" },
+      producer: [producer],
+      checker: [],
+    };
+
+    const scratch = makeScratch({
+      overrideText: {
+        "docs/assets/data/benchmark.json": textWithInt(benchmark, token, literal),
+        "docs/assets/data/tracks.json": textWithInt(tracks, token, literal),
+        "docs/assets/data/review.json": textWithInt(review, token, literal),
+        "docs/assets/data/real-work.json": textWithInt(realDoc, token, literal),
+      },
+    });
+    const result = runExporter(
+      scratch,
+      ["--clock", String(EXPECTED.clock), "--bench-commit", scratch.head, "--catalog", catalogForScratch(scratch)],
+      {},
+      outName,
+    );
+    const doc = expectGood(result, `EV-187 ${outName}`);
+    return { result, doc };
+  }
+
+  // EV-187 falsified by: a 401-digit source integer exiting 1 with OverflowError.
+  it("EV-187 401-digit source integers take the non-finite rule in all four fields", async () => {
+    await check("EV-187 huge source integers", () => {
+      const { result, doc } = runSourceInt(HUGE_TOKEN, HUGE_INT, "evidence-frtech-huge.json");
+      expect(`${result.stdout}${result.stderr}`, "EV-187 huge integers must not raise OverflowError").not.toContain("OverflowError");
+      expect(result.stderr, "EV-187 huge integers must not take the internal-error exit").not.toContain("internal error");
+
+      const benchRow = oneRow(doc, (r) => rowKey(r) === "frtech-bench" && rowSuiteId(r) === "build", "EV-187 benchmark row");
+      expect(benchRow.counted, "EV-187 huge score.total must not count").toBe(false);
+      expect(rowReason(benchRow), "EV-187 huge score.total reason").toBe("non-finite score.total");
+
+      const trackRow = oneRow(doc, (r) => rowKey(r) === "frtech-total" && rowSuiteId(r) === "bugfix", "EV-187 tracks row");
+      expect(trackRow.counted, "EV-187 huge total must not count").toBe(false);
+      expect(rowReason(trackRow), "EV-187 huge total reason").toBe("non-finite total");
+
+      const reviewRow = fr17ReviewRow(doc, "frtech-score");
+      expect(reviewRow.counted, "EV-187 huge review score must not count").toBe(false);
+      expect(rowReason(reviewRow), "EV-187 huge review score reason").toBe("pass 2 non-finite score");
+
+      const rwRow = oneRow(
+        doc,
+        (r) => r.area === "real_work" && r.role_type === "build" && rowKey(r) === "frtech-tasks",
+        "EV-187 real-work row",
+      );
+      expect(rwRow.counted, "EV-187 huge tasks must not count").toBe(false);
+      expect(rowReason(rwRow), "EV-187 huge tasks reason").toBe("non-finite tasks");
+      expect(rwRow.tasks ?? null, "EV-187 huge tasks must publish null").toBeNull();
+
+      fr20AssertStrictJson(result.out, "EV-187 huge");
+    });
+  });
+
+  // EV-187 falsified by: a finite integer boundary value rejected as non-finite.
+  it("EV-187 finite integer boundary values stay valid in all four fields", async () => {
+    await check("EV-187 finite boundary integers", () => {
+      const { result, doc } = runSourceInt(BOUNDARY_TOKEN, BOUNDARY_INT, "evidence-frtech-boundary.json");
+
+      const benchRow = oneRow(doc, (r) => rowKey(r) === "frtech-bench" && rowSuiteId(r) === "build", "EV-187 boundary benchmark row");
+      expect(benchRow.counted, "EV-187 boundary score.total must count").toBe(true);
+      expect(rowReason(benchRow) || null, "EV-187 boundary score.total has no defect").toBeNull();
+
+      const trackRow = oneRow(doc, (r) => rowKey(r) === "frtech-total" && rowSuiteId(r) === "bugfix", "EV-187 boundary tracks row");
+      expect(trackRow.counted, "EV-187 boundary total must count").toBe(true);
+      expect(rowReason(trackRow) || null, "EV-187 boundary total has no defect").toBeNull();
+
+      const reviewRow = fr17ReviewRow(doc, "frtech-score");
+      expect(reviewRow.counted, "EV-187 boundary review score must count").toBe(true);
+      expect(rowReason(reviewRow) || null, "EV-187 boundary review score has no defect").toBeNull();
+
+      const rwRow = oneRow(
+        doc,
+        (r) => r.area === "real_work" && r.role_type === "build" && rowKey(r) === "frtech-tasks",
+        "EV-187 boundary real-work row",
+      );
+      expect(rwRow.counted, "EV-187 boundary tasks must count").toBe(true);
+      expect(rowReason(rwRow) || null, "EV-187 boundary tasks has no defect").toBeNull();
+      expect(typeof rwRow.tasks, "EV-187 boundary tasks publishes a number").toBe("number");
+      expect(Number.isFinite(rwRow.tasks as number), "EV-187 boundary tasks stays finite").toBe(true);
+
+      fr20AssertStrictJson(result.out, "EV-187 boundary");
+    });
+  });
+});
+
+describe("TD-1.2 run record path input validation", () => {
+  const GOOD_DATE = "2026-12-03";
+  const GOOD_CREATED = Date.UTC(2026, 11, 3, 12, 0, 0);
+
+  function writeRunArtifacts(dir: string, created: number, variant: string): void {
+    writeJson(join(dir, "artifacts/executor/session-export.json"), {
+      info: { time: { created }, model: { variant } },
+    });
+    writeJson(join(dir, "artifacts/execution-identity.json"), {
+      variant,
+      model_ref: "prov/model",
+      cli_flags: { "--model": "prov/model#high" },
+    });
+  }
+
+  const driver = [
+    "import builtins, importlib.util, json, sys",
+    "exporter, runs_dir, cases_path = sys.argv[1], sys.argv[2], sys.argv[3]",
+    "spec = importlib.util.spec_from_file_location('export_evidence', exporter)",
+    "mod = importlib.util.module_from_spec(spec)",
+    "spec.loader.exec_module(mod)",
+    "with open(cases_path, encoding='utf-8') as handle:",
+    "    cases = json.load(handle)",
+    "reads = []",
+    "real_open = builtins.open",
+    "def spy(path, *args, **kwargs):",
+    "    reads.append(str(path))",
+    "    return real_open(path, *args, **kwargs)",
+    "builtins.open = spy",
+    "results = []",
+    "for value in cases['unsafe']:",
+    "    reads.clear()",
+    "    date = mod.run_record_date(runs_dir, value)",
+    "    effort = mod.run_record_effort(runs_dir, value)",
+    "    results.append({'value': value, 'date': date, 'effort': effort, 'reads': list(reads)})",
+    "good = []",
+    "for value in cases['good']:",
+    "    reads.clear()",
+    "    date = mod.run_record_date(runs_dir, value)",
+    "    effort = mod.run_record_effort(runs_dir, value)",
+    "    good.append({'value': value, 'date': date, 'effort': effort, 'reads': list(reads)})",
+    "print(json.dumps({'unsafe': results, 'good': good}))",
+  ].join("\n");
+
+  // TD-1.2 falsified by: a traversal id reading a synthetic file outside runs_dir.
+  it("TD-1.2 run_record_date and run_record_effort reject unsafe run ids without a read", async () => {
+    await check("TD-1.2 unsafe run ids", () => {
+      const root = mkdtempSync(join(tmpdir(), "bench-evidence-run-id-"));
+      try {
+        const runsDir = join(root, "runs");
+        const goodIds = ["a-alpha1-r1", "bf-a-solo-r1", "run_ok-2"];
+        for (const id of goodIds) writeRunArtifacts(join(runsDir, id), GOOD_CREATED, "high");
+        writeRunArtifacts(join(runsDir, "..", "outside"), Date.UTC(2026, 11, 5, 12, 0, 0), "high");
+        writeRunArtifacts(runsDir, GOOD_CREATED, "high");
+        writeRunArtifacts(root, Date.UTC(2026, 11, 4, 12, 0, 0), "high");
+
+        const unsafeIds: unknown[] = [
+          null, 123, 4.5, true, [], {}, { run_id: "a-alpha1-r1" },
+          "",
+          ".",
+          "..",
+          "../outside",
+          "..\\outside",
+          "run/../outside",
+          "run\\..\\outside",
+          "run/sub",
+          "run\\sub",
+          "a/",
+          "a\\",
+          join(root, "outside"),
+          "C:\\outside\\run",
+          "C:/outside/run",
+          "\\\\server\\share\\run",
+          "//server/share/run",
+          "C:outside",
+          "run..outside",
+        ];
+
+        const casesPath = join(root, "cases.json");
+        writeJson(casesPath, { unsafe: unsafeIds, good: goodIds });
+        const res = spawnSync("python3", ["-I", "-c", driver, EXPORTER, runsDir, casesPath], {
+          encoding: "utf8",
+          timeout: 60_000,
+        });
+        expect(res.status, `TD-1.2 driver must exit 0; stderr=${res.stderr}`).toBe(0);
+        const out = JSON.parse(String(res.stdout)) as {
+          unsafe: Array<{ date: string | null; effort: string | null; reads: string[] }>;
+          good: Array<{ value: string; date: string | null; effort: string | null; reads: string[] }>;
+        };
+
+        expect(out.unsafe.length, "TD-1.2 every unsafe case runs").toBe(unsafeIds.length);
+        for (let index = 0; index < unsafeIds.length; index += 1) {
+          const entry = out.unsafe[index];
+          const label = `TD-1.2 unsafe ${JSON.stringify(unsafeIds[index])}`;
+          expect(entry.date, `${label} date must be None`).toBeNull();
+          expect(entry.effort, `${label} effort must be None`).toBeNull();
+          expect(entry.reads, `${label} must not read any file`).toEqual([]);
+        }
+
+        expect(out.good.map((entry) => entry.value), "TD-1.2 good run ids stay ordered").toEqual(goodIds);
+        for (const entry of out.good) {
+          const label = `TD-1.2 good ${entry.value}`;
+          expect(entry.date, `${label} date`).toBe(GOOD_DATE);
+          expect(entry.effort, `${label} effort`).toBe("high");
+          expect(entry.reads.length, `${label} reads its run record`).toBeGreaterThan(0);
+          for (const readPath of entry.reads) {
+            const resolved = resolve(readPath);
+            expect(resolved.startsWith(resolve(runsDir) + sep), `${label} reads only inside runs_dir: ${readPath}`).toBe(true);
+          }
+        }
+      } finally {
+        rmSync(root, { recursive: true, force: true });
+      }
+    });
+  });
+});
+
+describe("TD-1.12 merged tracks entries keep source defects", () => {
+  const trackEntry = (runId: string, score: number, mutate?: (entry: Json) => void): Json => {
+    const entry: Json = {
+      slug: "td112-track",
+      model: "opencode-go/td112-track#high",
+      total: score,
+      fixture_revision: 2,
+      run_id: runId,
+      repeats: { n: 1, runs: [runId], totals: [score], median: score, worst: score },
+      evidence_date: "2026-12-02",
+    };
+    mutate?.(entry);
+    return entry;
+  };
+
+  // TD-1.12 falsified by: the second tracks entry defect evaluated only on a repeated run id.
+  it("TD-1.12 every merged tracks entry contributes its defect with distinct run ids", async () => {
+    await check("TD-1.12 merged tracks entry defects", () => {
+      const cases: Array<{
+        name: string;
+        entries: Json[];
+        reason: string;
+        runIds: string[];
+        scores: number[];
+        worst: number;
+        median: number;
+      }> = [
+        {
+          name: "second malformed",
+          entries: [
+            trackEntry("tt-a-td112-r1", 90),
+            trackEntry("tt-b-td112-r2", 80, (entry) => { delete entry.total; }),
+          ],
+          reason: "missing total",
+          runIds: ["tt-a-td112-r1", "tt-b-td112-r2"],
+          scores: [90, 80],
+          worst: 80,
+          median: 85,
+        },
+        {
+          name: "third malformed",
+          entries: [
+            trackEntry("tt-a-td112-t1", 90),
+            trackEntry("tt-b-td112-t2", 80),
+            trackEntry("tt-b-td112-t3", 70, (entry) => { delete entry.total; }),
+          ],
+          reason: "missing total",
+          runIds: ["tt-a-td112-t1", "tt-b-td112-t2", "tt-b-td112-t3"],
+          scores: [90, 80, 70],
+          worst: 70,
+          median: 80,
+        },
+        {
+          name: "earlier defect kept",
+          entries: [
+            trackEntry("tt-a-td112-e1", 90, (entry) => { delete entry.total; }),
+            trackEntry("tt-b-td112-e2", 80),
+          ],
+          reason: "missing total",
+          runIds: ["tt-a-td112-e1", "tt-b-td112-e2"],
+          scores: [90, 80],
+          worst: 80,
+          median: 85,
+        },
+      ];
+      for (const testCase of cases) {
+        const tracksDoc = readJson(join(FIX, "tracks-two-arms.json"));
+        tracksDoc.tracks.tests.models = testCase.entries;
+        const scratch = makeScratch({ overrides: { "docs/assets/data/tracks.json": tracksDoc } });
+        const { doc } = goodRun(scratch);
+        const row = oneRow(
+          doc,
+          (r) => rowKey(r) === "td112-track" && rowSuiteId(r) === "tests",
+          `TD-1.12 ${testCase.name}`,
+        );
+        expect(row.counted, `TD-1.12 ${testCase.name}: row must not count`).toBe(false);
+        expect(rowReason(row), `TD-1.12 ${testCase.name}: reason`).toBe(testCase.reason);
+        expect(row.n, `TD-1.12 ${testCase.name}: n keeps all runs`).toBe(testCase.runIds.length);
+        expect(row.worst, `TD-1.12 ${testCase.name}: worst keeps live scores`).toBe(testCase.worst);
+        expect(row.median, `TD-1.12 ${testCase.name}: median keeps live scores`).toBe(testCase.median);
+        const runs = (row.runs as Json[]) ?? [];
+        expect(runs.map((run) => run.run_id), `TD-1.12 ${testCase.name}: run ids`).toEqual(testCase.runIds);
+        expect(runs.map((run) => run.score), `TD-1.12 ${testCase.name}: run scores`).toEqual(testCase.scores);
+      }
     });
   });
 });

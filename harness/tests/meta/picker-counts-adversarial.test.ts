@@ -766,7 +766,7 @@ describe("ADV-PC-9 the exporter on a build row where accepted is above known", (
       mean_rework: 0,
       escapes: 0,
     });
-    return { ...doc, producer_routes: [entry("pc-order", knownOrder), entry("pc-order-ok", knownControl)] };
+    return { ...doc, producer_routes: [entry("pc-order", knownOrder), entry("pc-order-ok", knownControl)], checker_routes: [] };
   }
 
   function buildRow(doc: Json, key: string): Row {

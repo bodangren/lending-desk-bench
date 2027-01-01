@@ -197,8 +197,8 @@ function childEnv(scratch: Scratch): Record<string, string> {
   };
 }
 
-/** Run the exporter on the scratch repo and return the published document. */
-function runExporter(scratch: Scratch, outName = "evidence.json"): Json {
+/** Run the exporter on the scratch repo and return the child result. */
+function runExporterRaw(scratch: Scratch, outName = "evidence.json") {
   const out = join(scratch.outDir, outName);
   const res = spawnSync(
     "python3",
@@ -215,6 +215,12 @@ function runExporter(scratch: Scratch, outName = "evidence.json"): Json {
     ],
     { cwd: scratch.repo, env: childEnv(scratch), encoding: "utf8", timeout: 120_000 },
   );
+  return { res, out };
+}
+
+/** Run the exporter on the scratch repo and return the published document. */
+function runExporter(scratch: Scratch, outName = "evidence.json"): Json {
+  const { res, out } = runExporterRaw(scratch, outName);
   expect(res.status, `the exporter must exit 0; stdout=${res.stdout} stderr=${res.stderr}`).toBe(0);
   expect(existsSync(out), `the output file must exist`).toBe(true);
   return readJson(out);
@@ -855,6 +861,81 @@ describe("FR-4 and FR-5: the exporter reads the real-work route tables", () => {
     });
   });
 
+  it("FR-1: the literal route x/y is excluded while similar routes stay eligible", async () => {
+    await check("FR-1 the literal x/y route is excluded", () => {
+      const routes = realProducerRoutes();
+      routes.push(
+        producerRoute({
+          route: "x/y",
+          model: "x/y",
+          variant: null,
+          roleType: "build",
+          roles: ["green"],
+          tasks: 0,
+          accepted: 0,
+          runs: 4,
+          pass: 0,
+          fail: 0,
+          error: 4,
+          noResult: 0,
+          rate: null,
+          rateN: 0,
+          rework: null,
+          escapes: 0,
+        }),
+        producerRoute({
+          route: "x/y2#high",
+          model: "x/y2",
+          variant: "high",
+          roleType: "build",
+          roles: ["green"],
+          tasks: 12,
+          accepted: 4,
+          known: 6,
+          runs: 20,
+          pass: 10,
+          fail: 2,
+          error: 0,
+          noResult: 1,
+          rate: 0.5,
+          rateN: 4,
+          rework: 0.25,
+          escapes: 0,
+        }),
+      );
+      const checkers = realCheckerRoutes();
+      checkers.push(
+        checkerRoute({
+          route: "x/y",
+          model: "x/y",
+          variant: null,
+          roleType: "acceptance",
+          roles: ["acceptance"],
+          runs: 4,
+          pass: 0,
+          fail: 0,
+          error: 4,
+          noResult: 0,
+          escapes: 0,
+          rate: 0,
+          rateN: 4,
+        }),
+      );
+      const doc = runExporter(makeScratch(realDoc(routes, checkers)));
+      expect(
+        realRows(doc).some((row) => rowRoutes(row).includes("x/y")),
+        "no route table row may publish the literal route x/y",
+      ).toBe(false);
+      expect(
+        realRows(doc).some((row) => rowKey(row) === "y"),
+        "the placeholder route x/y must not publish a y row",
+      ).toBe(false);
+      const similar = oneBuildRow(doc, "x/y2#high");
+      expect(rowKey(similar), "the model key of the similar route x/y2#high").toBe("y2");
+      expect(similar.counted, "the similar route x/y2#high counts").toBe(true);
+    });
+  });
+
   it("FR-2: the checker rows publish one row per route with the role type of the source", async () => {
     await check("FR-2 the checker route rows", () => {
       const doc = runExporter(makeScratch(realDoc(realProducerRoutes(), realCheckerRoutes())));
@@ -919,6 +1000,46 @@ describe("FR-4 and FR-5: the exporter reads the real-work route tables", () => {
       expect(tests[0].known, "the known count of the tests row").toBe(5);
       expect(tests[0].accepted, "the accepted count of the tests row").toBe(2);
       expect(tests[0].counted, "the tests row counts").toBe(true);
+    });
+  });
+
+  it("FR-4: producer_routes requires a checker_routes list", async () => {
+    await check("FR-4 checker_routes is required with producer_routes", () => {
+      const base = realDoc(realProducerRoutes(), realCheckerRoutes());
+      const clone = (): Json => JSON.parse(JSON.stringify(base)) as Json;
+      const cases: Array<[string, Json]> = [];
+      const missing = clone();
+      delete missing.checker_routes;
+      cases.push(["missing checker_routes", missing]);
+      for (const value of [null, {}, "not a list", 3]) {
+        const invalid = clone();
+        invalid.checker_routes = value;
+        cases.push([`checker_routes ${JSON.stringify(value)}`, invalid]);
+      }
+      const good = runExporter(makeScratch(base), "evidence-existing.json");
+      expect(realRows(good).length, "the good run publishes real-work rows").toBeGreaterThan(0);
+      for (const [label, doc] of cases) {
+        const scratch = makeScratch(doc);
+        const first = runExporterRaw(scratch);
+        expect(first.res.status, `${label}: exit 2; stderr=${first.res.stderr}`).toBe(2);
+        expect(first.res.stderr, `${label}: clear renamed-envelope reason`).toContain(
+          "real-work: renamed envelope: need the checker_routes list",
+        );
+        expect(existsSync(first.out), `${label}: a failed run writes no file`).toBe(false);
+        writeJson(first.out, good);
+        const before = readFileSync(first.out, "utf8");
+        const second = runExporterRaw(scratch);
+        expect(second.res.status, `${label}: exit 2 with an existing output; stderr=${second.res.stderr}`).toBe(2);
+        expect(second.res.stderr, `${label}: clear renamed-envelope reason with an existing output`).toContain(
+          "real-work: renamed envelope: need the checker_routes list",
+        );
+        expect(readFileSync(first.out, "utf8"), `${label}: existing output is preserved`).toBe(before);
+      }
+      const empty = runExporter(makeScratch(realDoc(realProducerRoutes(), [])), "evidence-empty-checkers.json");
+      expect(
+        realRows(empty).filter((row) => row?.role_type !== "build").length,
+        "an empty checker list stays valid and publishes no checker rows",
+      ).toBe(0);
     });
   });
 

@@ -31,6 +31,18 @@
       "id": "claude-agent/gamma-3",
       "canonical_id": "anthropic/gamma-3",
       "family": "Gamma"
+    },
+    {
+      "id": "opencode-go/delta-4[1m]"
+    },
+    {
+      "id": "opencode-go/eta-7"
+    },
+    {
+      "id": "opencode-go/theta-8"
+    },
+    {
+      "id": "opencode-go/zeta-6"
     }
   ]
 }

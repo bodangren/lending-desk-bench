@@ -70,11 +70,6 @@ function readJson(path: string): Json {
   return JSON.parse(readFileSync(path, "utf8")) as Json;
 }
 
-function writeJson(path: string, value: unknown): void {
-  mkdirSync(dirname(path), { recursive: true });
-  writeFileSync(path, `${JSON.stringify(value, null, 2)}\n`);
-}
-
 /** The real-work rows of one published evidence document. */
 function realRows(doc: Json): Json[] {
   const rows = Array.isArray(doc?.rows) ? (doc.rows as Json[]) : [];
@@ -133,7 +128,7 @@ function git(repo: string, args: string[]): string {
 }
 
 /** Build a clean scratch repo with the fixture copies at the default paths. */
-function makeScratch(realWork: Json | null): Scratch {
+function makeScratch(realWork: Json | null, rawReplace: Array<[string, string]> = []): Scratch {
   const root = mkdtempSync(join(tmpdir(), "bench-evidence-counted-"));
   const repo = join(root, "repo");
   const home = join(root, "home");
@@ -162,7 +157,13 @@ function makeScratch(realWork: Json | null): Scratch {
     "harness/model-guide/routes.json": join(FIX, "model-guide-routes.json"),
   };
   for (const [rel, src] of Object.entries(defaults)) cpSync(src, join(repo, rel));
-  if (realWork !== null) writeJson(join(repo, "docs/assets/data/real-work.json"), realWork);
+  if (realWork !== null) {
+    const realWorkPath = join(repo, "docs/assets/data/real-work.json");
+    let text = `${JSON.stringify(realWork, null, 2)}\n`;
+    for (const [from, to] of rawReplace) text = text.replaceAll(from, to);
+    mkdirSync(dirname(realWorkPath), { recursive: true });
+    writeFileSync(realWorkPath, text);
+  }
   cpSync(join(FIX, "routes.json"), join(home, ".config/ra-quota/routes.json"));
 
   git(repo, ["init", "-q"]);
@@ -194,6 +195,26 @@ function childEnv(scratch: Scratch): Record<string, string> {
   };
 }
 
+function catalogForScratch(scratch: Scratch): string {
+  const entries = [...(readJson(join(FIX, "catalog.json")).data as Json[])];
+  const bases = new Set<string>();
+  for (const rel of ["benchmark.json", "tracks.json", "review.json", "real-work.json"]) {
+    const path = join(scratch.repo, "docs/assets/data", rel);
+    if (!existsSync(path)) continue;
+    const matches = readFileSync(path, "utf8").matchAll(/opencode-go\/[A-Za-z0-9._/-]+/g);
+    for (const match of matches) {
+      const base = match[0].replace(/\/+$/, "");
+      if (base.length > "opencode-go/".length) bases.add(base);
+    }
+  }
+  for (const base of [...bases].sort()) {
+    if (!entries.some((entry) => entry.id === base)) entries.push({ id: base });
+  }
+  const path = join(scratch.root, "catalog-scratch.json");
+  writeFileSync(path, `${JSON.stringify({ object: "list", data: entries }, null, 2)}\n`);
+  return path;
+}
+
 /** Run the exporter on the scratch repo and return the published document. */
 function runExporter(scratch: Scratch, outName = "evidence.json"): Json {
   const out = join(scratch.outDir, outName);
@@ -208,7 +229,7 @@ function runExporter(scratch: Scratch, outName = "evidence.json"): Json {
       "--bench-commit",
       scratch.head,
       "--catalog",
-      join(FIX, "catalog.json"),
+      catalogForScratch(scratch),
     ],
     { cwd: scratch.repo, env: childEnv(scratch), encoding: "utf8", timeout: 120_000 },
   );
@@ -529,6 +550,49 @@ describe("FR-4 amended: a producer route row counts on its task counts alone", (
     });
   });
 
+  it("TD-1.10: a build row with accepted 6 and known 6 counts with a null rate; accepted 6 above known 5 is rejected", async () => {
+    await check("task 1.10 build row with null rate, accepted 6, known 6", () => {
+      const row = (variant: string, known: number): Json =>
+        producerRoute({
+          route: `openai/gpt-6-luna#${variant}`,
+          model: "openai/gpt-6-luna",
+          variant,
+          roleType: "build",
+          roles: ["green"],
+          tasks: 6,
+          accepted: 6,
+          known,
+          runs: 6,
+          pass: 1,
+          fail: 0,
+          error: 0,
+          noResult: 5,
+          rate: null,
+          rateN: 0,
+          rework: 0,
+          escapes: 0,
+        });
+      const routes = [row("high", 6), row("medium", 5)];
+      const doc = runExporter(makeScratch(realDoc(routes, [])));
+      const eligible = oneBuildRow(doc, "openai/gpt-6-luna#high");
+      expect(eligible.counted, `the eligible build row (reason ${rowReason(eligible)})`).toBe(true);
+      expect(eligible.not_counted_reason, "the reason of the eligible build row").toBeNull();
+      expect(eligible.first_round_accepted, "the first-round count with a null rate").toBeNull();
+      expect(eligible.tasks, "the source task count").toBe(6);
+      expect(eligible.accepted, "the source accepted count").toBe(6);
+      expect(eligible.known, "the source known count, not pass + fail").toBe(6);
+      const rejected = oneBuildRow(doc, "openai/gpt-6-luna#medium");
+      expect(rejected.counted, "a row with accepted above known is not counted").toBe(false);
+      expect(rowReason(rejected), "the order reason").toBe(
+        "accepted, known and tasks out of order",
+      );
+      expect(rejected.tasks, "the source task count").toBe(6);
+      expect(rejected.accepted, "the source accepted count").toBe(6);
+      expect(rejected.known, "the source known count").toBe(5);
+      expect(rejected.first_round_accepted, "the first-round count with a null rate").toBeNull();
+    });
+  });
+
   it("FR-4 amended: a tests row and a record row with a null rate count on their task counts", async () => {
     await check("FR-4 tests and record rows without a rate", () => {
       const routes = [
@@ -625,6 +689,93 @@ describe("FR-4 amended: a producer route row counts on its task counts alone", (
       expect(row.counted, "a missing known is not counted").toBe(false);
       expect(rowReason(row), "the missing known reason").toBe("missing known");
       expect(row.known, "the known count of a source without the field").toBeNull();
+    });
+  });
+
+  it("TD-1.9: non-finite rate defects reject every producer route role", async () => {
+    await check("task 1.9 non-finite producer route rate", () => {
+      const roles: Array<[string, string[]]> = [
+        ["build", ["green"]],
+        ["tests", ["red"]],
+        ["record", ["small"]],
+        ["acceptance", ["acceptance"]],
+      ];
+      const routes = roles.map(([roleType, roleNames]) => {
+        const row = nullRateRow({
+          route: "openai/gpt-6-luna#medium",
+          model: "openai/gpt-6-luna",
+          variant: "medium",
+          roleType,
+          roles: roleNames,
+          tasks: 10,
+          known: 6,
+          accepted: 3,
+        });
+        row.first_round.value = "__NONFINITE_RATE__";
+        return row;
+      });
+      const doc = runExporter(
+        makeScratch(realDoc(routes, []), [['"__NONFINITE_RATE__"', "1e309"]]),
+      );
+      for (const [roleType] of roles) {
+        const rows = realRows(doc).filter(
+          (row) =>
+            row?.role_type === roleType &&
+            rowRoutes(row).includes("openai/gpt-6-luna#medium"),
+        );
+        expect(rows.length, `one ${roleType} row`).toBe(1);
+        expect(rows[0].counted, `the counted flag of the ${roleType} row`).toBe(false);
+        expect(rowReason(rows[0]), `the reason of the ${roleType} row`).toBe(
+          "non-finite first_round.value",
+        );
+        expect(rows[0].first_round_accepted, `the first-round count of the ${roleType} row`).toBeNull();
+      }
+    });
+  });
+
+  it("TD-1.9: task order rejects every producer route role", async () => {
+    await check("task 1.9 producer route order", () => {
+      const roles: Array<[string, string[]]> = [
+        ["build", ["green"]],
+        ["tests", ["red"]],
+        ["record", ["small"]],
+        ["acceptance", ["acceptance"]],
+      ];
+      const routes = roles.map(([roleType, roleNames]) =>
+        producerRoute({
+          route: "openai/gpt-6-luna#medium",
+          model: "openai/gpt-6-luna",
+          variant: "medium",
+          roleType,
+          roles: roleNames,
+          tasks: 10,
+          accepted: 3,
+          known: 12,
+          runs: 20,
+          pass: 8,
+          fail: 4,
+          error: 0,
+          noResult: 0,
+          rate: 0.5,
+          rateN: 3,
+          rework: 0.5,
+          escapes: 0,
+        }),
+      );
+      const doc = runExporter(makeScratch(realDoc(routes, [])));
+      for (const [roleType] of roles) {
+        const rows = realRows(doc).filter(
+          (row) =>
+            row?.role_type === roleType &&
+            rowRoutes(row).includes("openai/gpt-6-luna#medium"),
+        );
+        expect(rows.length, `one ${roleType} row`).toBe(1);
+        expect(rows[0].counted, `the counted flag of the ${roleType} row`).toBe(false);
+        expect(rowReason(rows[0]), `the reason of the ${roleType} row`).toBe(
+          "accepted, known and tasks out of order",
+        );
+        expect(rows[0].known, `the known count of the ${roleType} row`).toBe(12);
+      }
     });
   });
 
