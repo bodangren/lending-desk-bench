@@ -44,7 +44,7 @@ fi
 
 list_tests() (
   cd "$1"
-  find tests/meta -type f -name '*.test.ts' -printf '%s %p\n' |
+  find tests/meta -type f -regextype posix-extended -regex '.*\.(test|spec)\.[cm]?[jt]sx?$' -printf '%s %p\n' |
     sort -k1,1nr -k2,2 |
     sed 's/^[0-9][0-9]* //' |
     while IFS= read -r path; do
@@ -119,7 +119,10 @@ else
   expected_files=("${all_tests[@]}")
   vitest_targets=(tests/meta)
 fi
-VITEST_MAX_WORKERS=1 BENCH_META=1 node_modules/.bin/vitest run "${vitest_targets[@]}" --maxWorkers=1 \
+report_file="$scratch/vitest-report.json"
+rm -f -- "$report_file"
+RESULT_FILE="$report_file" VITEST_MAX_WORKERS=1 BENCH_META=1 node_modules/.bin/vitest run "${vitest_targets[@]}" --maxWorkers=1 \
+  --reporter=default --reporter=json --outputFile.json="$report_file" \
   --exclude 'tests/meta/runtime-isolation*.ts' --exclude 'tests/meta/run-executor-provenance.test.ts' "${passthrough[@]}"
 expected_report="$scratch/expected-files.txt"
 printf '%s\n' "${expected_files[@]}" | LC_ALL=C sort > "$expected_report"
@@ -145,4 +148,4 @@ if (JSON.stringify(actual) !== JSON.stringify(expected)) {
   console.error("actual:   " + JSON.stringify(actual));
   process.exit(1);
 }
-' "$expected_report" "${RESULT_FILE:-results.json}" || { echo "test-meta-logic.sh: the meta suite did not run the expected files" >&2; exit 1; }
+' "$expected_report" "$report_file" || { echo "test-meta-logic.sh: the meta suite did not run the expected files" >&2; exit 1; }

@@ -7,10 +7,13 @@ const ROOT = resolve(import.meta.dirname, "../../..");
 const HARNESS = join(ROOT, "harness");
 const SCRIPT = join(HARNESS, "test-meta-logic.sh");
 
-function metaTestFiles(): string[] {
-  return readdirSync(join(HARNESS, "tests/meta"), { withFileTypes: true })
-    .filter((entry) => entry.isFile() && entry.name.endsWith(".test.ts"))
-    .map((entry) => `tests/meta/${entry.name}`)
+function metaTestFiles(dir = join(HARNESS, "tests/meta"), prefix = "tests/meta"): string[] {
+  return readdirSync(dir, { withFileTypes: true })
+    .flatMap((entry) => {
+      const path = `${prefix}/${entry.name}`;
+      if (entry.isDirectory()) return metaTestFiles(join(dir, entry.name), path);
+      return entry.isFile() && /\.(test|spec)\.[cm]?[jt]sx?$/.test(entry.name) ? [path] : [];
+    })
     .filter((path) => !/^tests\/meta\/runtime-isolation.*\.ts$/.test(path))
     .filter((path) => path !== "tests/meta/run-executor-provenance.test.ts")
     .sort();
@@ -43,6 +46,17 @@ describe("test-meta-logic bounded parts", () => {
     expect(parts.every((part) => part.length > 0), "no part may be empty").toBe(true);
     expect(parts.flat().sort(), "the parts must cover every non-excluded meta test file").toEqual(expected);
     expect(new Set(parts.flat()).size, "each meta test file must appear in one part only").toBe(expected.length);
+  });
+
+  it("validates a fresh private JSON report from the same run and keeps the default reporter", () => {
+    const script = readFileSync(SCRIPT, "utf8");
+    expect(script, "the logic self-check must render the default reporter").toContain("--reporter=default");
+    expect(script, "the logic self-check must render the JSON reporter").toContain("--reporter=json");
+    expect(script, "the JSON report must use a private path from the same run").toMatch(/--outputFile\.json="\$report_file"/);
+    expect(script, "the JSON report path must live inside the private scratch tree").toContain('report_file="$scratch/vitest-report.json"');
+    expect(script, "the script must remove any prior report before the run").toContain('rm -f -- "$report_file"');
+    expect(script, "the script must not read a shared or stale results.json").not.toContain("${RESULT_FILE:-results.json}");
+    expect(script, "the coverage check must read the private report").toContain('"$expected_report" "$report_file"');
   });
 
   it("rejects a malformed or out-of-range part instead of running the full suite", () => {

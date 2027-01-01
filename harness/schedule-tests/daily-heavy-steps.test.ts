@@ -320,7 +320,7 @@ describe("the D24 heavy steps", () => {
       .toContain("harness self-check failed: heavy-run exited 124");
   });
 
-  caseOf("H6 the logic self-check runs sequential bounded parts under heavy-run", f => {
+  caseOf("H8 the logic self-check runs sequential bounded parts under heavy-run", f => {
     installBatchRunFake(f);
     const result = runBatch(f, { BENCH_SELFCHECK: "logic", BENCH_HEAVY: f.heavy });
     expect(result.status, `the logic batch must pass\n${result.stdout}\n${result.stderr}`).toBe(0);
@@ -345,7 +345,7 @@ describe("the D24 heavy steps", () => {
     }
   });
 
-  caseOf("H7 a failure in a later logic self-check part stops and leaves the marker absent", f => {
+  caseOf("H9 a failure in a later logic self-check part stops and leaves the marker absent", f => {
     installBatchRunFake(f);
     const marker = join(f.root, "selfcheck.marker");
     const result = runBatch(f, {
@@ -363,7 +363,7 @@ describe("the D24 heavy steps", () => {
     expect(calls.some(call => call.command.includes("run.sh")), "the canary must not start after a failed part").toBe(false);
   });
 
-  caseOf("H8 the self-check marker covers all parts and an existing marker skips every part", f => {
+  caseOf("H10 the self-check marker covers all parts and an existing marker skips every part", f => {
     installBatchRunFake(f);
     const marker = join(f.root, "selfcheck.marker");
     const env = { BENCH_SELFCHECK: "logic", BENCH_HEAVY: f.heavy, BENCH_SELFCHECK_MARKER: marker };
