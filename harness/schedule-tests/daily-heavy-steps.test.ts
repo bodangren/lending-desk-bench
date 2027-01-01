@@ -320,6 +320,70 @@ describe("the D24 heavy steps", () => {
       .toContain("harness self-check failed: heavy-run exited 124");
   });
 
+  caseOf("H6 the logic self-check runs sequential bounded parts under heavy-run", f => {
+    installBatchRunFake(f);
+    const result = runBatch(f, { BENCH_SELFCHECK: "logic", BENCH_HEAVY: f.heavy });
+    expect(result.status, `the logic batch must pass\n${result.stdout}\n${result.stderr}`).toBe(0);
+    const calls = heavyCalls(f);
+    const selfChecks = calls.filter(call => call.command.includes("npm") && call.command.includes("test:meta:logic"));
+    expect(selfChecks.length, "the logic self-check must run as several bounded parts").toBeGreaterThanOrEqual(2);
+    const selectors = selfChecks.map(call => {
+      const match = call.command.match(/--part\s+(\d+)\/(\d+)/);
+      expect(match, `missing --part selector in ${call.command}`).not.toBeNull();
+      return match ? `${match[1]}/${match[2]}` : "";
+    });
+    const total = Number(selectors[0]?.split("/")[1] ?? "0");
+    expect(total, "the part count must be at least two").toBeGreaterThanOrEqual(2);
+    expect(selectors, "the logic self-check must run every part in order").toEqual(
+      Array.from({ length: total }, (_, index) => `${index + 1}/${total}`),
+    );
+    expect(calls[calls.length - 1]?.command, "the canary runs after every logic part").toContain("run.sh");
+    for (const call of calls) {
+      expect(call.minAvailableMb, "heavy-run must receive HEAVY_MIN_AVAIL_MB=1500").toBe("1500");
+      expect(call.priority, "heavy-run must receive HEAVY_PRIORITY=p2").toBe("p2");
+      expect(call.timeoutSeconds, "heavy-run must receive HEAVY_RUN_TIMEOUT_S=1800").toBe("1800");
+    }
+  });
+
+  caseOf("H7 a failure in a later logic self-check part stops and leaves the marker absent", f => {
+    installBatchRunFake(f);
+    const marker = join(f.root, "selfcheck.marker");
+    const result = runBatch(f, {
+      BENCH_SELFCHECK: "logic", BENCH_HEAVY: f.heavy, BENCH_SELFCHECK_MARKER: marker,
+      HEAVY_FAIL_MATCH: "--part 2/", HEAVY_FAIL_CODE: "124",
+    });
+    expect(result.status, "a failed later part must fail the batch with exit 3").toBe(3);
+    expect(lines(result), "the self-check failure must name the heavy-run exit code")
+      .toContain("harness self-check failed: heavy-run exited 124");
+    expect(existsSync(marker), "a failed self-check must not write the pass marker").toBe(false);
+    const calls = heavyCalls(f);
+    const selfChecks = calls.filter(call => call.command.includes("npm") && call.command.includes("test:meta:logic"));
+    expect(selfChecks.length, "the self-check must stop at the failing part").toBe(2);
+    expect(selfChecks[1]?.command, "part 2 is the failing part").toContain("--part 2/");
+    expect(calls.some(call => call.command.includes("run.sh")), "the canary must not start after a failed part").toBe(false);
+  });
+
+  caseOf("H8 the self-check marker covers all parts and an existing marker skips every part", f => {
+    installBatchRunFake(f);
+    const marker = join(f.root, "selfcheck.marker");
+    const env = { BENCH_SELFCHECK: "logic", BENCH_HEAVY: f.heavy, BENCH_SELFCHECK_MARKER: marker };
+    const first = runBatch(f, env);
+    expect(first.status, `the logic batch must pass\n${first.stdout}\n${first.stderr}`).toBe(0);
+    expect(existsSync(marker), "a passing self-check must write the pass marker").toBe(true);
+    const firstParts = heavyCalls(f).filter(call => call.command.includes("npm") && call.command.includes("test:meta:logic"));
+    expect(firstParts.length, "the first batch must run every logic part").toBeGreaterThanOrEqual(2);
+    writeFileSync(f.heavyLog, "");
+    const second = runBatch(f, env);
+    expect(second.status, `the marked batch must pass\n${second.stdout}\n${second.stderr}`).toBe(0);
+    expect(lines(second), "an existing marker must report the earlier pass")
+      .toContain(`SELF-CHECK already passed in this weekly session (${marker})`);
+    const secondCalls = heavyCalls(f);
+    expect(secondCalls.some(call => call.command.includes("npm") && call.command.includes("test:meta:logic")),
+      "no logic part may run with an existing marker").toBe(false);
+    expect(secondCalls.filter(call => call.command.includes("run.sh")), "the canary still runs with an existing marker").toHaveLength(1);
+    expect(existsSync(marker), "the existing marker must stay in place").toBe(true);
+  });
+
   caseOf("H3 the batch canary failure names the heavy-run exit code", f => {
     installBatchRunFake(f);
     const result = runBatch(f, {

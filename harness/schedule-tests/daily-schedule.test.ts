@@ -692,7 +692,7 @@ describe("artifacts", () => {
     const batch = readFileSync(join(HARNESS, "batch.sh"), "utf8");
     const invocations = batch.split(/\r?\n/).filter(line => line.includes('npm run --silent "$meta_script"'));
     expect(invocations, `${PIN}: self-check must retain BENCH_TRACK and repeat scrubbing`).toEqual([
-      '  if ! env -u BENCH_TRACK -u REPS -u REPS_BUILD -u REPS_BUGFIX -u REPS_TESTS -u REPS_CHANGE npm run --silent "$meta_script" > "meta-selfcheck.log" 2>&1; then',
+      '    if ! env -u BENCH_TRACK -u REPS -u REPS_BUILD -u REPS_BUGFIX -u REPS_TESTS -u REPS_CHANGE -u REPS_DOCS_AND_OPS npm run --silent "$meta_script" "${meta_args[@]}" >> "meta-selfcheck.log" 2>&1; then',
     ]);
   });
   caseOf("6.4.3 publish scope: cron-daily.sh commits only docs/", () => {
