@@ -1,6 +1,6 @@
 {
  "updated": "2027-01-02",
- "digest": "c41c0f7a49c2d06ca6642ca2c978f020087e554287439e6769db4e3a7aead7b7",
+ "digest": "29ab5217caf3521656615c685d14fcf7666c9b8f727cc2b4d379e19ddcb340b5",
  "numbers": {
   "score": {
    "DeepSeek V4.1 Flash, building": 1629,
@@ -37,14 +37,16 @@
    "Hy4 Flash, building": 1527,
    "MiniMax M4, reviewing": 1491,
    "SubQ Savant 1.4, building": 1492,
+   "Iceman Contributor, reviewing": 1515,
+   "Beam Contributor, reviewing": 1314,
    "MiMo V2.6 Flash, reviewing": 1589
   },
   "tasks": {
-   "DeepSeek V4.1 Flash in OpenCode Go": 670,
-   "DeepSeek V4.1 Flash in OpenCode Go Plus": 340,
-   "DeepSeek V4.1 Flash in OpenDesign Go": 440,
-   "DeepSeek V4.1 Flash in OpenKodo Lite": 550,
-   "DeepSeek V4.1 Flash in OpenKodo Pro": 670,
+   "DeepSeek V4.1 Flash in OpenCode Go": 690,
+   "DeepSeek V4.1 Flash in OpenCode Go Plus": 350,
+   "DeepSeek V4.1 Flash in OpenDesign Go": 450,
+   "DeepSeek V4.1 Flash in OpenKodo Lite": 570,
+   "DeepSeek V4.1 Flash in OpenKodo Pro": 700,
    "Claude Sonnet in Claude Ultra": 180,
    "Claude Haiku in OpenCode Go": 22,
    "Claude Haiku in OpenCode Go Plus": 22,
@@ -124,7 +126,14 @@
     "Kimi K3.2 Flash in OpenCode Go: tasks for $10 about 31, was about 32",
     "Kimi K3.2 Flash in OpenCode Go Plus: tasks for $10 about 31, was about 32",
     "Kimi K3.2 Flash in OpenDesign Go: tasks for $10 about 190, was about 210",
-    "Kimi K3.2 Flash in OpenKodo Lite: tasks for $10 about 85, was about 88"
+    "Kimi K3.2 Flash in OpenKodo Lite: tasks for $10 about 85, was about 88",
+    "Beam Contributor, reviewing: score now 1314",
+    "Iceman Contributor, reviewing: score now 1515",
+    "DeepSeek V4.1 Flash in OpenCode Go: tasks for $10 about 690, was about 670",
+    "DeepSeek V4.1 Flash in OpenCode Go Plus: tasks for $10 about 350, was about 340",
+    "DeepSeek V4.1 Flash in OpenDesign Go: tasks for $10 about 450, was about 440",
+    "DeepSeek V4.1 Flash in OpenKodo Lite: tasks for $10 about 570, was about 550",
+    "DeepSeek V4.1 Flash in OpenKodo Pro: tasks for $10 about 700, was about 670"
    ]
   },
   {
