@@ -208,9 +208,9 @@ esac
 export BENCH_TRACK="$TRACK"
 REPS="${REPS:-$TRACK_REPS}"
 [[ "$REPS" =~ ^[1-9]$ ]] || { echo "REPS must be an integer from 1 to 9" >&2; exit 2; }
-# The preflight load report is advisory: a busy host sets under_load and proceeds.
-# An explicit caller value can request a bounded settle wait. run.sh/preflight.sh read this.
-export BENCH_WAIT_FOR_IDLE="${BENCH_WAIT_FOR_IDLE:-0}"
+# A busy host voids the timing-sensitive assertions, so wait for it to settle rather
+# than burning the whole queue on preflight failures. run.sh/preflight.sh read this.
+export BENCH_WAIT_FOR_IDLE="${BENCH_WAIT_FOR_IDLE:-1800}"
 
 is_current_trusted_score() {
   local score="$1"

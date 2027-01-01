@@ -87,16 +87,23 @@ describe("self-check environment hermeticity", () => {
     });
   });
 
-  it("defaults the batch advisory idle wait to 0 and keeps a caller override", async () => {
-    await check("batch advisory idle wait defaults to 0 with explicit override", () => {
+  it("scopes the zero advisory idle wait to the nightly job with explicit overrides", async () => {
+    await check("nightly advisory idle wait defaults to 0 while batch and weekly keep 1800", () => {
       const batch = readFileSync(resolve(HARNESS, "batch.sh"), "utf8");
-      const lines = batch.split(/\r?\n/).filter((line) => line.startsWith("export BENCH_WAIT_FOR_IDLE="));
-      expect(lines, "batch.sh must export BENCH_WAIT_FOR_IDLE once").toEqual([
+      const batchLines = batch.split(/\r?\n/).filter((line) => line.startsWith("export BENCH_WAIT_FOR_IDLE="));
+      expect(batchLines, "batch.sh must keep the standard 1800 s idle wait default").toEqual([
+        'export BENCH_WAIT_FOR_IDLE="${BENCH_WAIT_FOR_IDLE:-1800}"',
+      ]);
+      const weekly = readFileSync(resolve(HARNESS, "weekly.sh"), "utf8");
+      const weeklyLines = weekly.split(/\r?\n/).filter((line) => line.startsWith("export BENCH_WAIT_FOR_IDLE="));
+      expect(weeklyLines, "weekly.sh must keep the standard 1800 s idle wait default").toEqual([
+        'export BENCH_WAIT_FOR_IDLE="${BENCH_WAIT_FOR_IDLE:-1800}"',
+      ]);
+      const nightly = readFileSync(resolve(HARNESS, "cron-daily.sh"), "utf8");
+      const nightlyLines = nightly.split(/\r?\n/).filter((line) => line.startsWith("export BENCH_WAIT_FOR_IDLE="));
+      expect(nightlyLines, "cron-daily.sh must default the nightly idle wait to 0 with a caller override").toEqual([
         'export BENCH_WAIT_FOR_IDLE="${BENCH_WAIT_FOR_IDLE:-0}"',
       ]);
-      expect(batch, "batch.sh must not force a 1800 s idle wait default").not.toContain("BENCH_WAIT_FOR_IDLE:-1800");
-      const weekly = readFileSync(resolve(HARNESS, "weekly.sh"), "utf8");
-      expect(weekly, "weekly.sh must not force a 1800 s idle wait default").toContain('export BENCH_WAIT_FOR_IDLE="${BENCH_WAIT_FOR_IDLE:-0}"');
       const preflight = readFileSync(resolve(HARNESS, "preflight.sh"), "utf8");
       expect(preflight, "preflight.sh must default the advisory idle wait to 0").toContain('WAIT_FOR="${BENCH_WAIT_FOR_IDLE:-0}"');
       expect(preflight, "preflight.sh must keep the host load report").toContain("[$LABEL] host ok:");

@@ -24,7 +24,7 @@ trap 'exit 143' TERM
 WEEK="${WEEK:-$(date -u +%Gw%V)}"
 export WEEK
 export ARMS="${ARMS:-a b}"
-export BENCH_WAIT_FOR_IDLE="${BENCH_WAIT_FOR_IDLE:-0}"
+export BENCH_WAIT_FOR_IDLE="${BENCH_WAIT_FOR_IDLE:-1800}"
 mkdir -p "$ROOT/reports"
 echo "WEEKLY START $(date -Is) week=$WEEK"
 # Fail closed if the system Chrome is missing — otherwise every B/C/D/E/F
