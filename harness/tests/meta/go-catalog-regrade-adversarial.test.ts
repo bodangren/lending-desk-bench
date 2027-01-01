@@ -282,7 +282,7 @@ describe("exported snapshot metadata and loader parity", () => {
     } finally { removeTree(root); }
   }, 60_000);
 
-  it("reads the same snapshot through a linked run path component", async () => {
+  it("reads the snapshot through a linked run path in the loader and skips a linked run directory in the exporter", async () => {
     const root = mkdtempSync(join(tmpdir(), "go-export-link-"));
     try {
       const target = join(root, "target", "artifacts");
@@ -291,7 +291,7 @@ describe("exported snapshot metadata and loader parity", () => {
       mkdirSync(join(root, "runs"));
       symlinkSync(resolve(target, ".."), join(root, "runs", "one"));
       expect((await loadRunSnapshot(join(root, "runs", "one", "artifacts")))?.sha256).toBe(createHash("sha256").update(RUN_CATALOG_BODY).digest("hex"));
-      expect(exportPricing(root)).toEqual(expectedSource);
+      expect(exportPricing(root)).toEqual(frozenSource);
     } finally { removeTree(root); }
   }, 60_000);
 });

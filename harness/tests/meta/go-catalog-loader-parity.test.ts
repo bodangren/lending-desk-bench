@@ -65,6 +65,7 @@ type FixtureSpec = {
   fetchedAt: string;
   rawBody: string;
   envelope: string;
+  envelopeBytes?: Buffer;
 };
 
 function spec(
@@ -72,13 +73,14 @@ function spec(
   expected: "accept" | "reject",
   rawBody: string,
   envelope: string,
-  opts: { fileName?: string; fetchedAt?: string } = {},
+  opts: { fileName?: string; fetchedAt?: string; envelopeBytes?: Buffer } = {},
 ): FixtureSpec {
   return {
     label,
     expected,
     rawBody,
     envelope,
+    envelopeBytes: opts.envelopeBytes,
     fileName: opts.fileName ?? NAME,
     fetchedAt: opts.fetchedAt ?? DATE,
   };
@@ -86,6 +88,27 @@ function spec(
 
 const RAW_ADV = withNote(`"note":"${LONE}"`);
 const RAW_ESCAPED = withNote('"note":"\\ud800"');
+
+function invalidUtf8SourceSpec(): FixtureSpec {
+  const marker = "BAD_UTF8_SOURCE_BYTES_7f3a";
+  const rawWithMarker = withNote(`"note":"${marker}"`);
+  const decodedBody = withNote('"note":"\ufffd"');
+  const text = envelopeText(rawWithMarker, { sha256: nodeSha(decodedBody) });
+  const markerAt = text.indexOf(marker);
+  if (markerAt < 0) throw new Error("the invalid-byte fixture lost its marker");
+  const bytes = Buffer.concat([
+    Buffer.from(text.slice(0, markerAt), "utf8"),
+    Buffer.from([0xff]),
+    Buffer.from(text.slice(markerAt + marker.length), "utf8"),
+  ]);
+  return spec(
+    "extra invalid UTF-8 source bytes: a snapshot file with an invalid UTF-8 byte is rejected by both readers",
+    "reject",
+    decodedBody,
+    text,
+    { envelopeBytes: bytes },
+  );
+}
 
 const FIXTURES: FixtureSpec[] = [
   // Parity table row 1. The raw body holds an actual lone surrogate code
@@ -98,6 +121,9 @@ const FIXTURES: FixtureSpec[] = [
     RAW_ADV,
     envelopeText(RAW_ADV),
   ),
+  // Extra form: the snapshot file itself carries an invalid UTF-8 byte.
+  // Node must decode the source bytes strictly, like the Python exporter.
+  invalidUtf8SourceSpec(),
   // Parity table row 2, in the body.
   spec(
     "table NaN constant in raw_body is rejected by both readers",
@@ -212,7 +238,7 @@ type ExporterVerdict = {
 function runLoader(spec: FixtureSpec, root: string): LoaderVerdict {
   const artifacts = join(root, "runs", "one", "artifacts");
   mkdirSync(artifacts, { recursive: true });
-  writeFileSync(join(artifacts, spec.fileName), spec.envelope);
+  writeFileSync(join(artifacts, spec.fileName), spec.envelopeBytes ?? spec.envelope);
   const prior = {
     model: `opencode-go/${MODEL}`,
     usage: { input: 100000 },

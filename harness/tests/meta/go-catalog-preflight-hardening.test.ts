@@ -277,6 +277,23 @@ describe("export-site-data snapshot validity (RB-2)", () => {
     }
   }, 120_000);
 
+  it("ignores a symlinked run directory so the frozen fallback holds", () => {
+    const dir = makeTempTree("go-esd-symlink-run-");
+    try {
+      const outside = join(dir, "outside-run");
+      const artifacts = join(outside, "artifacts");
+      mkdirSync(artifacts, { recursive: true });
+      writeFileSync(join(artifacts, "go-catalog-2026-12-04.json"), VALID);
+      mkdirSync(join(dir, "runs"), { recursive: true });
+      symlinkSync(outside, join(dir, "runs", "run-link"));
+      const { value, error } = callNewestSnapshotSource(dir);
+      expect(error, `the exporter helper failed: ${error}`).toBeNull();
+      expect(value, "a symlinked run directory must not feed pricing.source").toBeNull();
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  }, 120_000);
+
   const INVALID: Array<[string, (dir: string) => void]> = [
     ["a noncanonical url", (dir) => writeRunSnapshot(dir, "run-a", "go-catalog-2026-12-04.json",
       `${JSON.stringify({ ...JSON.parse(VALID), url: "https://example.invalid/v1/models" }, null, 2)}\n`)],

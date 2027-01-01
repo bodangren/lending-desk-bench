@@ -2,8 +2,9 @@ import { randomBytes } from "node:crypto";
 import { closeSync, constants, existsSync, lstatSync, mkdirSync, openSync, readdirSync, readFileSync, readlinkSync, renameSync, rmSync, writeFileSync } from "node:fs";
 import type { Stats } from "node:fs";
 import { dirname, join, resolve, sep } from "node:path";
+import { TextDecoder } from "node:util";
 import { fileURLToPath } from "node:url";
-import { fetchPublicCatalog, GO_CATALOG_URL, pricingSha256, recostUsage } from "./go-cost";
+import { fetchPublicCatalog, GO_CATALOG_URL, loadPricing, pricingSha256, recostUsage } from "./go-cost";
 import type { GoCost, GoRates, GoRunPricing, TokenUsage } from "./go-cost";
 
 export type GoRunModel = {
@@ -272,6 +273,32 @@ function utcDate(timestamp: string): string {
   return new Date(timestamp).toISOString().slice(0, 10);
 }
 
+type CatalogEnvelope = {
+  fetched_at: string;
+  raw_body: string;
+  sha256: string;
+};
+
+/** Validates the envelope that the snapshot loader and cached report reader share. */
+function validateCatalogEnvelope(
+  envelope: unknown,
+  label: string,
+  fail: (message: string) => Error,
+): CatalogEnvelope {
+  if (!isRecord(envelope) || Object.keys(envelope).sort().join(",") !== SNAPSHOT_KEYS.join(",")) {
+    throw fail(`${label} does not hold the keys url, fetched_at, sha256, and raw_body`);
+  }
+  if (envelope.url !== GO_CATALOG_URL) throw fail(`${label} does not come from the public catalog url`);
+  const fetchedAt = envelope.fetched_at;
+  if (!isUtcTimestamp(fetchedAt)) throw fail(`${label} has a fetched_at that is not a UTC timestamp`);
+  const rawBody = envelope.raw_body;
+  if (typeof rawBody !== "string") throw fail(`${label} has an invalid raw_body`);
+  if (hasLoneSurrogate(rawBody)) throw fail(`${label} has a raw_body that cannot be encoded as UTF-8`);
+  const sha256 = pricingSha256(rawBody);
+  if (envelope.sha256 !== sha256) throw fail(`${label} has a sha256 that does not match raw_body`);
+  return { fetched_at: fetchedAt, raw_body: rawBody, sha256 };
+}
+
 /** Every file that claims to be a run snapshot, with a well-formed name or not. */
 function snapshotCandidates(runDir: string): string[] {
   return readdirSync(runDir)
@@ -426,6 +453,23 @@ function writeExclusiveFile(path: string, content: string): void {
   }
 }
 
+function writeAtomically(target: string, temporary: string, content: string): void {
+  let created = false;
+  const handle = openSync(temporary, constants.O_CREAT | constants.O_EXCL | constants.O_WRONLY | NO_FOLLOW, 0o600);
+  created = true;
+  try {
+    try {
+      writeFileSync(handle, content, "utf8");
+    } finally {
+      closeSync(handle);
+    }
+    renameSync(temporary, target);
+    created = false;
+  } finally {
+    if (created) rmSync(temporary, { force: true });
+  }
+}
+
 /** The run directory of a write. */
 type PinnedDirectory = {
   /** The descriptor of the open directory. */
@@ -536,33 +580,25 @@ export async function loadRunSnapshot(
   requireRegularFile(runDir, name);
   let envelope: unknown;
   try {
-    envelope = JSON.parse(readFileSync(join(runDir, name), "utf8"));
+    const source = readFileSync(join(runDir, name));
+    const text = new TextDecoder("utf-8", { fatal: true, ignoreBOM: true }).decode(source);
+    envelope = JSON.parse(text);
   } catch (error) {
     throw new GoSnapshotError(`${name} is not readable JSON: ${(error as Error).message}`);
   }
-  if (!isRecord(envelope) || Object.keys(envelope).sort().join(",") !== SNAPSHOT_KEYS.join(",")) {
-    throw new GoSnapshotError(`${name} does not hold the keys url, fetched_at, sha256, and raw_body`);
-  }
-  if (envelope.url !== GO_CATALOG_URL) throw new GoSnapshotError(`${name} does not come from the public catalog url`);
-  if (!isUtcTimestamp(envelope.fetched_at)) throw new GoSnapshotError(`${name} has a fetched_at that is not a UTC timestamp`);
-  if (utcDate(envelope.fetched_at) !== nameDate) {
+  const valid = validateCatalogEnvelope(envelope, name, (message) => new GoSnapshotError(message));
+  if (utcDate(valid.fetched_at) !== nameDate) {
     throw new GoSnapshotError(`${name} does not hold the UTC date of its fetched_at`);
   }
-  if (typeof envelope.raw_body !== "string") throw new GoSnapshotError(`${name} has an invalid raw_body`);
-  if (hasLoneSurrogate(envelope.raw_body)) {
-    throw new GoSnapshotError(`${name} has a raw_body that cannot be encoded as UTF-8`);
-  }
-  const sha256 = pricingSha256(envelope.raw_body);
-  if (envelope.sha256 !== sha256) throw new GoSnapshotError(`${name} has a sha256 that does not match raw_body`);
+  const sha256 = valid.sha256;
   let catalog: NormalizedGoCatalog;
   try {
-    catalog = parsePublicCatalog(envelope.raw_body);
+    catalog = parsePublicCatalog(valid.raw_body);
   } catch (error) {
     throw new GoSnapshotError(`${name} holds an invalid catalog: ${(error as Error).message}`);
   }
-  return { source: "snapshot", pricing: { models: catalog.models, deepseek_rate: "off-peak" }, sha256 };
+  return { source: "snapshot", pricing: { models: catalog.models, deepseek_rate: loadPricing().pricing.deepseek_rate }, sha256 };
 }
-
 /** A cost rule failure of a run. The CLI maps `exitCode` to the process exit. */
 export class GoCostError extends Error {
   readonly code: "GO_SNAPSHOT_ERROR" | "GO_SNAPSHOT_REQUIRED" | "GO_LEGACY_COST_MISSING";
@@ -678,14 +714,13 @@ export function readPublicCatalogFile(path: string, opts: { quiet?: boolean } = 
   } catch {
     throw new Error(`the public catalog file ${path} is not JSON`);
   }
-  if (!isRecord(envelope) || typeof envelope.raw_body !== "string" || typeof envelope.sha256 !== "string") {
-    throw new Error(`the public catalog file ${path} is not a catalog envelope`);
-  }
-  if (pricingSha256(envelope.raw_body) !== envelope.sha256) {
-    throw new Error(`the public catalog file ${path} has a sha256 that does not match raw_body`);
-  }
-  const catalog = parsePublicCatalog(envelope.raw_body, opts.quiet ? () => {} : undefined);
-  const parsed = JSON.parse(envelope.raw_body) as { data: unknown[] };
+  const valid = validateCatalogEnvelope(
+    envelope,
+    `the public catalog file ${path}`,
+    (message) => new Error(message),
+  );
+  const catalog = parsePublicCatalog(valid.raw_body, opts.quiet ? () => {} : undefined);
+  const parsed = JSON.parse(valid.raw_body) as { data: unknown[] };
   const live: string[] = [];
   for (const item of parsed.data) {
     if (isRecord(item) && item.type === "chat" && typeof item.id === "string") live.push(item.id);
@@ -752,14 +787,9 @@ async function runPublicList(argv: string[]): Promise<void> {
     if (Object.keys(catalog.models).length + catalog.rejected.length === 0) {
       throw new Error("the public catalog holds no chat model");
     }
-    mkdirSync(dirname(resolve(output)), { recursive: true });
-    const temporary = `${output}.tmp-${process.pid}`;
-    try {
-      writeFileSync(temporary, `${JSON.stringify(publicCatalogEnvelope(rawBody, fetchedAt), null, 2)}\n`);
-      renameSync(temporary, output);
-    } finally {
-      rmSync(temporary, { force: true });
-    }
+    const target = resolve(output);
+    mkdirSync(dirname(target), { recursive: true });
+    writeAtomically(target, `${target}.tmp-${process.pid}`, `${JSON.stringify(publicCatalogEnvelope(rawBody, fetchedAt), null, 2)}\n`);
   } catch (error) {
     console.error(`go-catalog: public-list failed: ${error instanceof Error ? error.message : String(error)}`);
     process.exit(1);
@@ -850,7 +880,13 @@ async function runRecostScore(argv: string[]): Promise<number> {
   } else {
     score.go = recostUsage(usage, model, snapshot);
   }
-  writeFileSync(scorePath, JSON.stringify(score, null, 2) + "\n");
+  const target = resolve(scorePath);
+  try {
+    writeAtomically(target, `${target}.tmp-${process.pid}`, JSON.stringify(score, null, 2) + "\n");
+  } catch (error) {
+    console.error(`go-catalog: recost-score failed: ${error instanceof Error ? error.message : String(error)}`);
+    return 1;
+  }
   return 0;
 }
 

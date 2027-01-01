@@ -275,7 +275,7 @@ def newest_snapshot_source() -> tuple[str, str] | None:
     best: tuple[str, str] | None = None
     best_key: tuple[datetime.datetime, str] | None = None
     try:
-        runs = sorted(path for path in (ROOT / "runs").iterdir() if path.is_dir())
+        runs = sorted(path for path in (ROOT / "runs").iterdir() if not path.is_symlink() and path.is_dir())
     except OSError:
         return None
     for run in runs:

@@ -294,6 +294,13 @@ export async function fetchCatalogIds(
   return (payload.data ?? []).map((row) => row.id).filter((id): id is string => typeof id === "string");
 }
 
+function isRedirectError(error: unknown): boolean {
+  if (!(error instanceof Error)) return false;
+  if (/redirect/i.test(error.message)) return true;
+  const cause = (error as { cause?: unknown }).cause;
+  return cause instanceof Error && /redirect/i.test(cause.message);
+}
+
 async function fetchWithCatalogRetry(
   request: (url: string) => Promise<Response>,
   delaysSeconds: number[],
@@ -304,7 +311,8 @@ async function fetchWithCatalogRetry(
     let response: Response;
     try {
       response = await request(GO_CATALOG_URL);
-    } catch {
+    } catch (error) {
+      if (isRedirectError(error)) throw new Error("Go catalog redirect refused");
       console.error(`go-cost: catalog attempt ${attempt}/${calls} failed: network error`);
       if (attempt === calls) throw new Error("Go catalog network error");
       await wait(delaysSeconds[attempt - 1] ?? 0);
@@ -324,6 +332,89 @@ async function fetchWithCatalogRetry(
 /** Each public catalog attempt aborts after this many milliseconds (spec FR-5). */
 export const PUBLIC_CATALOG_TIMEOUT_MS = 10_000;
 
+/** The largest public catalog body that fetchPublicCatalog accepts, in bytes. */
+export const PUBLIC_CATALOG_MAX_BODY_BYTES = 1024 * 1024;
+
+function bodyTooLargeError(): Error {
+  return new Error(`Go catalog body exceeds ${PUBLIC_CATALOG_MAX_BODY_BYTES} bytes`);
+}
+
+function assertIntendedHttpsUrl(url: string): void {
+  let parsed: URL;
+  try {
+    parsed = new URL(url);
+  } catch {
+    throw new Error("Go catalog destination is not the intended HTTPS URL");
+  }
+  if (parsed.protocol !== "https:" || parsed.href !== GO_CATALOG_URL) {
+    throw new Error("Go catalog destination is not the intended HTTPS URL");
+  }
+}
+
+/**
+ * The public fetch refuses every redirect and accepts only a response from the
+ * intended HTTPS catalog URL. Trusted local test stubs leave `url` empty and
+ * `redirected` unset.
+ */
+function assertPublicCatalogResponse(response: Response): void {
+  if (response.redirected === true || response.type === "opaqueredirect") {
+    throw new Error("Go catalog redirect refused");
+  }
+  if (response.status >= 300 && response.status <= 399) {
+    throw new Error(`Go catalog HTTP ${response.status}`);
+  }
+  const responseUrl = typeof response.url === "string" ? response.url : "";
+  if (responseUrl !== "") assertIntendedHttpsUrl(responseUrl);
+}
+
+function declaredContentLength(response: Response): number | null {
+  const headers = response.headers;
+  if (!headers || typeof headers.get !== "function") return null;
+  const raw = headers.get("content-length");
+  if (raw === null) return null;
+  const trimmed = raw.trim();
+  if (!/^\d+$/.test(trimmed)) return null;
+  const length = Number(trimmed);
+  return Number.isFinite(length) ? length : null;
+}
+
+async function readBoundedCatalogBody(response: Response): Promise<string> {
+  const declared = declaredContentLength(response);
+  if (declared !== null && declared > PUBLIC_CATALOG_MAX_BODY_BYTES) throw bodyTooLargeError();
+  const body = response.body as ReadableStream<Uint8Array> | null | undefined;
+  if (body === undefined || (body !== null && typeof (body as ReadableStream<Uint8Array>).getReader !== "function")) {
+    const text = await response.text();
+    if (new TextEncoder().encode(text).byteLength > PUBLIC_CATALOG_MAX_BODY_BYTES) throw bodyTooLargeError();
+    return text;
+  }
+  if (body === null) return "";
+  const reader = body.getReader();
+  const chunks: Uint8Array[] = [];
+  let total = 0;
+  try {
+    for (;;) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      if (!(value instanceof Uint8Array)) continue;
+      total += value.byteLength;
+      if (total > PUBLIC_CATALOG_MAX_BODY_BYTES) {
+        await reader.cancel().catch(() => undefined);
+        throw bodyTooLargeError();
+      }
+      chunks.push(value);
+    }
+  } finally {
+    reader.releaseLock();
+  }
+  const bytes = new Uint8Array(total);
+  let offset = 0;
+  for (const chunk of chunks) {
+    bytes.set(chunk, offset);
+    offset += chunk.byteLength;
+  }
+  return new TextDecoder().decode(bytes);
+}
+
 export async function fetchPublicCatalog(
   fetchImpl: typeof fetch = fetch,
   delaysSeconds: number[] = [5, 15],
@@ -341,9 +432,14 @@ export async function fetchPublicCatalog(
     });
     return Promise.race([work(controller.signal), expired]).finally(() => clearTimeout(timer));
   };
+  assertIntendedHttpsUrl(GO_CATALOG_URL);
   // One attempt covers the request. The body read gets the same limit.
-  const response = await fetchWithCatalogRetry((url) => withTimeout((signal) => fetchImpl(url, { signal })), delaysSeconds);
-  const rawBody = await withTimeout(() => response.text());
+  const response = await fetchWithCatalogRetry(
+    (url) => withTimeout((signal) => fetchImpl(url, { signal, redirect: "error" })),
+    delaysSeconds,
+  );
+  assertPublicCatalogResponse(response);
+  const rawBody = await withTimeout(() => readBoundedCatalogBody(response));
   return { rawBody, fetchedAt: new Date().toISOString() };
 }
 

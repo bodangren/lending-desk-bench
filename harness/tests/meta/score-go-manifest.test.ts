@@ -82,16 +82,18 @@ function scanValueEnd(text: string, start: number): number {
 }
 
 /**
- * The exact source bytes of the top-level `go` object, or null when the
- * root object has no `go` key. The scan walks only the root members, so a
- * nested `usage.go` or `gate.go` key is skipped with its parent value.
+ * The exact source bytes of the last top-level `go` object, or null when the
+ * root object has no `go` key or its last `go` value is not an object. The
+ * scan walks only the root members, so a nested `usage.go` or `gate.go` key
+ * is skipped with its parent value.
  */
 function extractTopLevelGoSpan(text: string): string | null {
   let i = skipWhitespace(text, 0);
   if (text.charAt(i) !== "{") return null;
   i = skipWhitespace(text, i + 1);
+  let span: string | null = null;
   while (i < text.length) {
-    if (text.charAt(i) === "}") return null;
+    if (text.charAt(i) === "}") return span;
     if (text.charAt(i) !== "\"") throw new Error(`expected a root key at offset ${i}`);
     const keyEnd = scanStringEnd(text, i);
     const key = JSON.parse(text.slice(i, keyEnd)) as string;
@@ -100,14 +102,14 @@ function extractTopLevelGoSpan(text: string): string | null {
     const valueStart = skipWhitespace(text, i + 1);
     const valueEnd = scanValueEnd(text, valueStart);
     if (key === "go") {
-      return text.charAt(valueStart) === "{" ? text.slice(valueStart, valueEnd) : null;
+      span = text.charAt(valueStart) === "{" ? text.slice(valueStart, valueEnd) : null;
     }
     i = skipWhitespace(text, valueEnd);
     if (text.charAt(i) === ",") {
       i = skipWhitespace(text, i + 1);
       continue;
     }
-    if (text.charAt(i) === "}") return null;
+    if (text.charAt(i) === "}") return span;
     throw new Error(`expected a comma or close at offset ${i}`);
   }
   throw new Error("unterminated root object");

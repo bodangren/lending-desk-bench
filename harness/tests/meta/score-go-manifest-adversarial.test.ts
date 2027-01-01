@@ -137,6 +137,61 @@ describe("score-go-manifest adversarial", () => {
   });
 
   it.each([
+    ["bare NaN in go", '{"go":{"usd":NaN}}'],
+    ["bare Infinity in go", '{"go":{"usd":Infinity}}'],
+    ["bare -Infinity in go", '{"go":{"usd":-Infinity}}'],
+    ["bare NaN outside go", '{"total":NaN,"go":{"usd":1}}'],
+    ["bare Infinity outside go", '{"total":Infinity,"go":{"usd":1}}'],
+    ["bare -Infinity outside go", '{"total":-Infinity,"go":{"usd":1}}'],
+  ] as const)("rejects nonstandard constant: %s", (_name, content) => {
+    expect(() => JSON.parse(content)).toThrow();
+    const path = file("score.json", content);
+    expect(manifest([path])).toBe(line(path, "INVALID_JSON"));
+  });
+
+  it("matches JSON.parse by hashing the last duplicate top-level go key", () => {
+    const first = '{"usd":1}';
+    const last = '{"usd":2,"rate":"off-peak"}';
+    const text = `{"go":${first},"go":${last}}`;
+    expect((JSON.parse(text) as { go: unknown }).go).toEqual(JSON.parse(last));
+    expect(hash(last)).not.toBe(hash(first));
+    const path = file("score.json", text);
+    expect(manifest([path])).toBe(line(path, hash(last)));
+  });
+
+  it.each([
+    ['{"go":null,"go":{"usd":3}}', '{"usd":3}'],
+    ['{"go":{"usd":3},"go":null}', "MISSING_GO"],
+    ['{"go":{"usd":3},"go":7,"go":{"usd":4}}', '{"usd":4}'],
+    ['{"go":{"usd":5},"g\\u006f":{"usd":6}}', '{"usd":6}'],
+  ] as const)("uses the last duplicate go value when the type changes: %s", (text, expected) => {
+    const path = file("score.json", text);
+    expect(manifest([path])).toBe(
+      line(path, expected === "MISSING_GO" ? expected : hash(expected)),
+    );
+  });
+
+  it("accepts valid huge integers inside and outside go as JSON.parse does", () => {
+    const digits = "9".repeat(10_000);
+    const span = `{"usd":${digits},"negative":-${digits}}`;
+    const text = `{"total":${digits},"go":${span}}`;
+    expect(() => JSON.parse(text)).not.toThrow();
+    const path = file("score.json", text);
+    expect(manifest([path])).toBe(line(path, hash(span)));
+  });
+
+  it("escapes newlines in paths so each path prints one line", () => {
+    const nested = file("line\nbreak.json", '{"go":{"usd":1}}');
+    const plain = file("plain.json", '{"go":{"usd":2}}');
+    const output = manifest([plain, nested]);
+    expect(output.split("\n")).toHaveLength(3);
+    expect(output).toBe(
+      line(`${dir}/line\\nbreak.json`, hash('{"usd":1}')) +
+        line(plain, hash('{"usd":2}')),
+    );
+  });
+
+  it.each([
     ['extra bytes after a valid root', '{"go":{}} junk'],
     ['trailing comma in a later field', '{"go":{},"later":[1,]}'],
     ['invalid escape in a later string', String.raw`{"go":{},"later":"\q"}`],

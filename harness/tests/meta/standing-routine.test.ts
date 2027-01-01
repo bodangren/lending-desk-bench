@@ -1241,10 +1241,25 @@ describe("FR-24 U3 monthly 80 percent stop table", () => {
   }
 });
 
-const U4_ROWS: Array<{ id: string; claim: string; path: string; fileName: string; fragment: string; present: boolean }> = [
+const U4_ROWS: Array<{
+  id: string;
+  claim: string;
+  path: string;
+  fileName: string;
+  fragment: string;
+  present: boolean;
+  also?: Array<{ fragment: string; present: boolean }>;
+}> = [
   { id: "R-U4-1", claim: "nightly timer calendar", path: README, fileName: "DEVELOPING.md", fragment: "OnCalendar=*-*-* 01:00:00", present: true },
   { id: "R-U4-2", claim: "freeze attributed to the job guard", path: README, fileName: "DEVELOPING.md", fragment: "The daily job guard starts no new Go batch run until 2026-12-18.", present: true },
-  { id: "R-U4-3", claim: "go price-copy paragraph restored unchanged", path: README, fileName: "DEVELOPING.md", fragment: "When a day record lists an unpriced model, add its price to `harness/go-pricing.json`. Copy the price from `https://opencode.ai/docs/go/`. The model then becomes an untested candidate.", present: true },
+  {
+    id: "R-U4-3", claim: "served unpriced model stays a candidate and price fields stay frozen", path: README, fileName: "DEVELOPING.md",
+    fragment: "A served model with no valid public price stays a candidate.", present: true,
+    also: [
+      { fragment: "The price table `harness/go-pricing.json` stays frozen. Do not edit its price fields.", present: true },
+      { fragment: "When a day record lists an unpriced model, add its price to `harness/go-pricing.json`. Copy the price from `https://opencode.ai/docs/go/`. The model then becomes an untested candidate.", present: false },
+    ],
+  },
   { id: "R-U4-4", claim: "eighty percent stop on either window in README", path: README, fileName: "DEVELOPING.md", fragment: "It stops batches above 80 percent on either window.", present: true },
   { id: "R-U4-5", claim: "eighty percent stop on either window in routine", path: ROUTINE, fileName: "harness/standing-routine.md", fragment: "Stop batches above 80 percent on either the Go weekly or monthly window.", present: true },
   { id: "R-U4-6", claim: "no old timer calendar in README", path: README, fileName: "DEVELOPING.md", fragment: "OnCalendar=Wed,Sun", present: false },
@@ -1256,8 +1271,10 @@ describe("FR-24 U4 README and routine text claims", () => {
       await check(`${row.id} ${row.claim}`, () => {
         const text = textIfExists(row.path);
         expect(text, `${row.id} ${row.claim}: ${row.fileName} must exist`).not.toBeNull();
-        expect((text as string).includes(row.fragment),
-          `${row.id} ${row.claim}: ${row.fileName} must hold exact fragment present=${row.present}: "${row.fragment}"`).toBe(row.present);
+        for (const item of [{ fragment: row.fragment, present: row.present }, ...(row.also ?? [])]) {
+          expect((text as string).includes(item.fragment),
+            `${row.id} ${row.claim}: ${row.fileName} must hold exact fragment present=${item.present}: "${item.fragment}"`).toBe(item.present);
+        }
       });
     });
   }
