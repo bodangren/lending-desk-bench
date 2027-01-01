@@ -231,6 +231,15 @@ describe("plan-aware daily pick", () => {
     expect(out.reason).toBe("untested");
   }, 120_000);
 
+  it("does not resume today's OpenCode Go pick while the Go plan has no room", () => {
+    const f = makeFixture();
+    writeFileSync(join(f.days, `${DATE}.json`), JSON.stringify({ date: DATE, model: "go-model-a", run_ids: [] }));
+    expect(pick(f).reason).toBe("resume");
+    const out = pick(f, ["--skip-plan", "opencode-go"]);
+    expect(out.reason).toBe("widen");
+    expect(out.route).toBe("opencode/mimo-v2.6-flash-free");
+  }, 120_000);
+
   it("counts the same model on another plan as its own untested row", () => {
     const f = makeFixture({
       board: {

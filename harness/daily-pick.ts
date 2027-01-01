@@ -753,7 +753,17 @@ function selection(args: Args): never {
   const today = records.find((record) => record.date === date);
   // D26: the selector resumes from the day record only when the exclude list
   // is empty. A day record with a non-empty exclude list gives a new choice.
-  if (today && excluded.size === 0) {
+  // A saved pick resumes only while its plan has room. Else the day takes another plan.
+  const hasRoom = (record: DayRecord): boolean => {
+    if (planLoaded === null) return true;
+    const { config, status, skipPlans } = planLoaded.input;
+    const plan = record.plan ?? routePlan(record.route ?? `opencode-go/${record.model}`, config);
+    if (plan === null) return false;
+    const canonical = planInfo(plan, config)?.canonical ?? plan;
+    const entry = status[plan] ?? status[canonical];
+    return isRecord(entry) && entry.state === "GO" && !skipPlans.has(plan) && !skipPlans.has(canonical);
+  };
+  if (today && excluded.size === 0 && hasRoom(today)) {
     const resume: Record<string, unknown> = { schema: 1, date, week, model: today.model, reason: "resume" };
     if (today.route !== undefined) resume.route = today.route;
     if (today.plan !== undefined) resume.plan = today.plan;
