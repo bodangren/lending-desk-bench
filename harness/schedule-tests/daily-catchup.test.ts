@@ -104,17 +104,26 @@ fs.appendFileSync(process.env.BATCH_LOG, JSON.stringify({
   heavyPath: process.env.BENCH_HEAVY ?? '',
   memoryFloorMb: process.env.BENCH_MEM_FLOOR_MB ?? '',
 }) + '\\n');
-function plantRun() {
-  const artifacts = path.join(process.env.BENCH_RUNS_ROOT, 'a-' + model.replaceAll('.', '-') + '-' + track + '-' + process.env.WEEK + '-r1', 'artifacts');
+function plantRun(fault = false) {
+  const id = 'a-' + model.replaceAll('.', '-') + '-' + track + '-' + process.env.WEEK + '-r1';
+  const artifacts = path.join(process.env.BENCH_RUNS_ROOT, id, 'artifacts');
   fs.mkdirSync(artifacts, {recursive:true});
   fs.writeFileSync(path.join(artifacts, 'provenance.json'), JSON.stringify({
-    executor: {kind: 'opencode'}, model: 'opencode-go/' + model, arm: 'a', track,
+    schema: 7, track, run_id: id, executor: {kind: 'opencode'}, model: 'opencode-go/' + model, arm: 'a', mode: 'agent',
   }));
+  if (fault) {
+    fs.writeFileSync(path.join(artifacts, 'score.json'), JSON.stringify({
+      schema: 3, track, valid: false, trusted: false, publishable: false, rankable: false,
+      total: null, invalid_reasons: ['agent emitted no output tokens'],
+      invalid: 'agent emitted no output tokens', model: 'opencode-go/' + model, arm: 'a',
+    }));
+    fs.writeFileSync(path.join(artifacts, 'session.err'), 'Error: free usage limit reached\\n');
+  }
 }
 // D27 harness-level failure: a non-zero exit with no run id of the model.
 if (process.env.BATCH_HARNESS_FAIL === '1' && !args.includes('--dry-run')) process.exit(1);
-// D27 model-level failure: a non-zero exit with run ids of the model.
-if (process.env.BATCH_FAIL_MODEL === model && !args.includes('--dry-run')) { plantRun(); process.exit(1); }
+// D27 model-level failure: a non-zero exit with a real-shaped invalid run of the model.
+if (process.env.BATCH_FAIL_MODEL === model && !args.includes('--dry-run')) { plantRun(true); process.exit(1); }
 if (!args.includes('--dry-run')) plantRun();
 if (process.env.STUB_UPDATE_BOARD === '1') {
   const board = JSON.parse(fs.readFileSync(process.env.STUB_BOARD_PATH, 'utf8'));
@@ -275,6 +284,7 @@ function setBoard(f: Fixture, count: number, history: string[] = []): void {
   git(["add", "docs/assets/data/benchmark.json"], f);
   if (git(["diff", "--cached", "--name-only"], f) !== "") {
     git(["commit", "-q", "-m", "board fixture"], f);
+    git(["push", "-q", "origin", "main"], f);
   }
 }
 

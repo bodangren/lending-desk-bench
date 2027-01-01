@@ -533,87 +533,268 @@ classify_model_cycle() {
   node -e '
 const fs = require("node:fs");
 const path = require("node:path");
+const zlib = require("node:zlib");
 const idsPath = process.argv[1];
 const runsRoot = process.argv[2];
 const runnerExit = Number(process.argv[3]);
 let ids = [];
 try { ids = JSON.parse(fs.readFileSync(idsPath, "utf8")); } catch { ids = []; }
-const harnessPatterns = [
-  "browser unavailable",
-  "browser failed during the e2e pass",
-  "browser was unavailable",
-  "required local executable is unavailable",
-  "api server did not become ready",
-  "collection failed or raw reports were missing",
-  "tests-track grading failed",
-  "docs-and-ops grading failed",
-  "candidate provenance could not be written",
-  "unable to create private candidate dependencies",
-  "overlay could not be applied",
-  "overlay execution identity could not be resolved",
-  "no candidate at",
-  "ark plan quota does not cover",
-  "provider credential does not cover",
-  "console credential does not cover",
-  "credential leak scan failed",
-  "session export is unusable",
-  "react-doctor baseline",
-  "local react-doctor did not produce",
-  "gate.json",
-  "collection.json",
-  "provenance.json",
-  "results.json",
-  "missing collected criteria",
-  "orphan collected criteria",
-  "go_snapshot",
-  "go_legacy_cost_missing",
-];
+
+function isRecord(value) {
+  return typeof value === "object" && value !== null && !Array.isArray(value);
+}
+
+const modelReasons = new Map([
+  ["agent emitted no output tokens", "agent emitted no output tokens"],
+  ["agent produced no changes", "agent produced no changes"],
+  ["candidate violates the filesystem contract", "candidate filesystem contract failed"],
+  ["candidate filesystem contract failed", "candidate filesystem contract failed"],
+]);
+
+function modelBaseReason(reason) {
+  if (modelReasons.has(reason)) return modelReasons.get(reason);
+  if (reason.startsWith("candidate filesystem contract: ")) return "candidate filesystem contract failed";
+  return null;
+}
+
+function readArtifactText(file) {
+  try {
+    const bytes = fs.readFileSync(file);
+    const gzipped = bytes.length >= 2 && bytes[0] === 0x1f && bytes[1] === 0x8b;
+    if (file.endsWith(".gz") || gzipped) {
+      try { return { text: zlib.gunzipSync(bytes).toString("utf8"), corrupt: false }; }
+      catch { return { text: null, corrupt: true }; }
+    }
+    return { text: bytes.toString("utf8"), corrupt: false };
+  } catch {
+    return { text: null, corrupt: true };
+  }
+}
+
+const errorKeys = new Set([
+  "error", "errormessage", "error_message", "errorname", "error_name",
+  "errordata", "error_data", "errorreason", "error_reason", "cause",
+  "exception", "failure", "failurereason", "failure_reason",
+]);
+
+function collectErrorStrings(value, context, out, depth) {
+  if (depth > 16) return;
+  if (Array.isArray(value)) {
+    for (const item of value) collectErrorStrings(item, context, out, depth + 1);
+    return;
+  }
+  if (!isRecord(value)) return;
+  const typeValue = typeof value.type === "string" ? value.type.toLowerCase() : "";
+  const reasonValue = typeof value.reason === "string" ? value.reason.toLowerCase() : "";
+  const nameValue = typeof value.name === "string" ? value.name.toLowerCase() : "";
+  const outcomeValue = typeof value.outcome === "string" ? value.outcome.toLowerCase() : "";
+  const isError = context
+    || typeValue.includes("error") || typeValue.includes("fail")
+    || reasonValue === "error" || reasonValue === "timeout" || reasonValue === "aborted"
+    || nameValue.includes("error") || nameValue.includes("timeout") || nameValue.includes("limit")
+    || outcomeValue === "error" || outcomeValue === "failed" || outcomeValue === "timeout"
+    || outcomeValue === "aborted" || outcomeValue === "cancelled" || outcomeValue === "canceled"
+    || outcomeValue === "interrupted";
+  for (const [key, entryValue] of Object.entries(value)) {
+    const lower = key.toLowerCase();
+    const errorKey = errorKeys.has(lower);
+    if (typeof entryValue === "string") {
+      if (errorKey || isError) out.push(entryValue);
+    } else if (typeof entryValue === "number") {
+      if ((errorKey || isError) && /status|code/i.test(lower)) out.push(String(entryValue));
+    } else if (entryValue && typeof entryValue === "object") {
+      collectErrorStrings(entryValue, isError || errorKey, out, depth + 1);
+    }
+  }
+}
+
+function classifyKnown(texts) {
+  const joined = texts.join("\n");
+  if (!joined.trim()) return null;
+  if (/free[\s_-]*(?:model|tier|usage|plan)?[\s_-]*(?:limit|quota|cap|exhaust|remain)|(?:limit|quota|cap)[^\n]{0,40}\bfree\b|\bfree\b[^\n]{0,60}\b(?:limit|quota|exceeded|cap|remaining)\b/i.test(joined)) {
+    return "free limit";
+  }
+  if (/\brate[\s_-]*limit\b|\b429\b|too many requests|secondary rate limit|throttl|requests? per (?:minute|second|hour)|(?:usage|request|daily|weekly|monthly)[\s_-]*limit\b|limit (?:reached|exceeded)|quota (?:reached|exceeded)|exceeded (?:your|the) (?:limit|quota)/i.test(joined)) {
+    return "rate limit";
+  }
+  if (/\btime(?:d)?[\s_-]*out\b|\btimeout\b|etimedout|deadline exceeded|time limit|messageabortederror|\babort(?:ed|ing)?\b|\bcancel(?:led|ed)?\b|\binterrupted\b/i.test(joined)) {
+    return "timeout";
+  }
+  if (/\bmodel\b[^\n]{0,60}(?:not found|unavailable|does not exist|unknown|disabled|unsupported|deprecated)|unknown model|provider error|service unavailable|internal server error|bad gateway|\b50[0-9]\b|overloaded|\bapi error\b/i.test(joined)) {
+    return "provider error";
+  }
+  return null;
+}
+
+function addTextCategories(found, texts, allowGeneric) {
+  const category = classifyKnown(texts);
+  if (category !== null) found.add(category);
+  else if (allowGeneric && texts.some((text) => text.trim() !== "")) found.add("provider error");
+}
+
+function scanSessionStream(file, found) {
+  const read = readArtifactText(file);
+  if (read.corrupt) return true;
+  const text = read.text;
+  const finalNewline = text.endsWith("\n") || text.endsWith("\r");
+  const lines = text.split(/\r?\n/);
+  let corrupt = false;
+  for (let index = 0; index < lines.length; index += 1) {
+    const line = lines[index];
+    if (!line.trim()) continue;
+    let event;
+    try { event = JSON.parse(line); } catch {
+      const trailing = lines.slice(index + 1).every((rest) => !rest.trim());
+      if (trailing && !finalNewline) continue;
+      corrupt = true;
+      continue;
+    }
+    if (!isRecord(event)) {
+      corrupt = true;
+      continue;
+    }
+    const texts = [];
+    collectErrorStrings(event, false, texts, 0);
+    addTextCategories(found, texts, true);
+  }
+  return corrupt;
+}
+
+function scanSessionExport(file, found) {
+  const read = readArtifactText(file);
+  if (read.corrupt) return true;
+  let doc;
+  try { doc = JSON.parse(read.text); } catch { return true; }
+  if (!isRecord(doc)) return true;
+  const texts = [];
+  if (isRecord(doc.info)) {
+    if (typeof doc.info.outcome === "string" && doc.info.outcome.trim() !== "") {
+      const outcome = doc.info.outcome.trim().toLowerCase();
+      if (!["completed", "complete", "ok", "success"].includes(outcome)) texts.push(doc.info.outcome);
+    }
+    collectErrorStrings(doc.info, false, texts, 0);
+  }
+  collectErrorStrings(doc.messages, false, texts, 0);
+  addTextCategories(found, texts, true);
+  return false;
+}
+
+function scanRunSession(artifactsDir) {
+  const found = new Set();
+  let corrupt = false;
+  const errPath = path.join(artifactsDir, "session.err");
+  if (fs.existsSync(errPath)) {
+    const read = readArtifactText(errPath);
+    if (read.corrupt) corrupt = true;
+    else {
+      const category = classifyKnown([read.text]);
+      if (category !== null) found.add(category);
+    }
+  }
+  for (const name of ["session.json", "session.json.gz"]) {
+    const file = path.join(artifactsDir, name);
+    if (!fs.existsSync(file)) continue;
+    if (scanSessionStream(file, found)) corrupt = true;
+    break;
+  }
+  const exportDir = path.join(artifactsDir, "executor");
+  for (const name of ["session-export.json", "session-export.json.gz"]) {
+    const file = path.join(exportDir, name);
+    if (!fs.existsSync(file)) continue;
+    if (scanSessionExport(file, found)) corrupt = true;
+    break;
+  }
+  return { found, corrupt };
+}
+
 let scored = 0;
 let artifacts = 0;
 let scoreFiles = 0;
-const reasons = [];
+let positiveRuns = 0;
+let corrupt = false;
+let indeterminate = false;
+const categories = new Set();
+const baseReasons = [];
 for (const id of Array.isArray(ids) ? ids : []) {
   if (typeof id !== "string" || id.includes("/") || id.includes("\\") || id.includes("..")) continue;
   const artifactsDir = path.join(runsRoot, id, "artifacts");
   if (!fs.existsSync(path.join(artifactsDir, "provenance.json"))) continue;
   artifacts += 1;
   const scorePath = path.join(artifactsDir, "score.json");
-  if (!fs.existsSync(scorePath)) continue;
+  if (!fs.existsSync(scorePath)) {
+    corrupt = true;
+    continue;
+  }
   scoreFiles += 1;
   let score = null;
-  try { score = JSON.parse(fs.readFileSync(scorePath, "utf8")); } catch {
-    reasons.push("score.json is not JSON");
+  let readText = null;
+  try { readText = fs.readFileSync(scorePath, "utf8"); } catch { corrupt = true; continue; }
+  try { score = JSON.parse(readText); } catch { corrupt = true; continue; }
+  if (!isRecord(score) || typeof score.valid !== "boolean") {
+    corrupt = true;
     continue;
   }
-  if (score && score.valid === true && typeof score.total === "number" && Number.isFinite(score.total)) {
-    scored += 1;
+  if (score.valid === true) {
+    if (typeof score.total === "number" && Number.isFinite(score.total)) scored += 1;
+    else corrupt = true;
     continue;
   }
-  const found = [];
-  if (Array.isArray(score?.invalid_reasons)) {
-    for (const reason of score.invalid_reasons) if (typeof reason === "string" && reason !== "") found.push(reason);
+  let reasons = [];
+  if (Object.hasOwn(score, "invalid_reasons")) {
+    if (!Array.isArray(score.invalid_reasons) || !score.invalid_reasons.every((item) => typeof item === "string")) {
+      corrupt = true;
+      continue;
+    }
+    reasons = score.invalid_reasons.filter((item) => item !== "");
+  } else if (typeof score.invalid === "string" && score.invalid !== "") {
+    reasons = [score.invalid];
+  } else {
+    corrupt = true;
+    continue;
   }
-  if (typeof score?.invalid === "string" && score.invalid !== "") found.push(score.invalid);
-  if (found.length === 0) reasons.push("produced no valid score");
-  else for (const reason of found) reasons.push(reason);
+  if (reasons.length === 0) {
+    corrupt = true;
+    continue;
+  }
+  const runBaseReasons = [];
+  let unknown = false;
+  for (const reason of reasons) {
+    const mapped = modelBaseReason(reason);
+    if (mapped === null) unknown = true;
+    else runBaseReasons.push(mapped);
+  }
+  const session = scanRunSession(artifactsDir);
+  if (session.corrupt) corrupt = true;
+  const runCategories = new Set(session.found);
+  if (score.agent_exit === 124) runCategories.add("timeout");
+  if (runCategories.size > 0) {
+    for (const category of runCategories) categories.add(category);
+    positiveRuns += 1;
+  } else if (unknown) {
+    indeterminate = true;
+  } else {
+    for (const reason of runBaseReasons) baseReasons.push(reason);
+    positiveRuns += 1;
+  }
 }
 let cycle = "no-artifacts";
 if (scored > 0) cycle = "scored";
 else if (artifacts === 0) cycle = "no-artifacts";
-else if (scoreFiles === 0) cycle = runnerExit !== 0 ? "fault" : "no-score";
-else {
-  const harness = reasons.some((reason) => {
-    const lower = String(reason).toLowerCase();
-    return harnessPatterns.some((pattern) => lower.includes(pattern));
-  });
-  cycle = harness ? "harness" : "fault";
+else if (scoreFiles === 0) cycle = runnerExit !== 0 ? "harness" : "no-score";
+else if (corrupt || indeterminate || positiveRuns !== artifacts) cycle = "harness";
+else if (positiveRuns > 0) cycle = "fault";
+else cycle = "harness";
+let reason = "";
+if (cycle === "fault") {
+  for (const category of ["free limit", "rate limit", "timeout", "provider error"]) {
+    if (categories.has(category)) { reason = category; break; }
+  }
+  if (reason === "" && baseReasons.length > 0) reason = baseReasons[0];
+  if (reason === "") reason = "model failure";
 }
-const reason = (reasons[0] ?? (runnerExit !== 0 ? "produced no valid run" : "produced no valid score"))
-  .replace(/[\t\r\n]+/g, " ").slice(0, 200);
 process.stdout.write([cycle, String(scored), String(artifacts), reason].join("\t") + "\n");
 ' "$1" "$2" "$3"
 }
-
 # ---- Night rule helpers (D22, D26) ----------------------------------------------
 # The board length: the length of `models` in the board file. A missing board
 # counts as zero, as does a board without a models array.
