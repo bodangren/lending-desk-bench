@@ -96,6 +96,12 @@ EXCLUDED=""
 EXCLUDED_ROUTES=""
 SKIP_PLANS=""
 MODELS_RAN=0
+MODEL_FAULT=0
+HARNESS_FAIL=0
+FAULT_REASON=""
+CYCLE="ok"
+CYCLE_SCORED=0
+CYCLE_ARTIFACTS=0
 # FR-25: 1 on a pinned skip day; the job then refreshes the evidence file.
 SKIP_DAY=0
 NOTICE_SENT=0
@@ -105,6 +111,7 @@ WATCH_EXPORT_DONE=0
 INGEST_PUBLISH=0
 PUBLISH_SCAN=""
 PUB_WT=""
+DATA_BACKUP=""
 # Only these generated paths may enter a publish commit.
 PUBLISH_ALLOW=(
   "docs/assets/data/benchmark.json"
@@ -307,6 +314,7 @@ daily_exit() {
   local rc=$?
   rm -f "$PICK_OUT" "$PLAN_STATUS_FILE" "$PROVIDER_READINESS_FILE" "$RUNLIST_OUT" "$CATALOG_TMP" "$SERVED_TMP" "$MSG_FILE" "$RECORD_TMP" "$SELFCHECK_MARKER" "$PUBLISH_DIFF" 2>/dev/null
 rm -rf "$PUBLISH_SCAN"
+if [ -n "$DATA_BACKUP" ]; then rm -rf "$DATA_BACKUP" 2>/dev/null; fi
   publication_worktree_remove
   opencode_host_cleanup
   daily_notify "$rc"
@@ -478,6 +486,315 @@ publish_none_exit() {
   exit 3
 }
 
+restore_data_backup() {
+  [ -n "$DATA_BACKUP" ] || return 0
+  local name
+  for name in benchmark tracks bugfix evidence real-work review model-guide; do
+    if [ -f "$DATA_BACKUP/$name.json" ]; then
+      mkdir -p "$ROOT/docs/assets/data" || return 1
+      cp -p -- "$DATA_BACKUP/$name.json" "$ROOT/docs/assets/data/$name.json" || return 1
+    fi
+  done
+  return 0
+}
+
+data_export_safe() {
+  node -e '
+const fs = require("node:fs");
+const path = require("node:path");
+const backup = process.argv[1];
+const root = process.argv[2];
+const previousPath = path.join(backup, "benchmark.json");
+if (!fs.existsSync(previousPath)) process.exit(0);
+let previous;
+try { previous = JSON.parse(fs.readFileSync(previousPath, "utf8")); } catch { process.exit(0); }
+const hasSite = (doc) => Boolean(doc && (
+  (Array.isArray(doc.models) && doc.models.length > 0)
+  || (doc.history && Array.isArray(doc.history.models) && doc.history.models.length > 0)
+  || (doc.tracks && Object.values(doc.tracks).some((track) => track && Array.isArray(track.models) && track.models.length > 0))
+));
+if (!hasSite(previous)) process.exit(0);
+const currentPath = path.join(root, "docs/assets/data/benchmark.json");
+let current = null;
+try { current = JSON.parse(fs.readFileSync(currentPath, "utf8")); } catch { process.exit(1); }
+if (!current) process.exit(1);
+const previousModels = Array.isArray(previous.models) ? previous.models.length : 0;
+const currentModels = Array.isArray(current.models) ? current.models.length : 0;
+const previousHistory = previous.history && Array.isArray(previous.history.models) ? previous.history.models.length : 0;
+const currentHistory = current.history && Array.isArray(current.history.models) ? current.history.models.length : 0;
+if (previousModels > 0 && currentModels === 0) process.exit(1);
+if (previousHistory > 0 && currentHistory === 0) process.exit(1);
+if (!hasSite(current)) process.exit(1);
+process.exit(0);
+' "$1" "$ROOT"
+}
+
+classify_model_cycle() {
+  node -e '
+const fs = require("node:fs");
+const path = require("node:path");
+const zlib = require("node:zlib");
+const idsPath = process.argv[1];
+const runsRoot = process.argv[2];
+const runnerExit = Number(process.argv[3]);
+let ids = [];
+try { ids = JSON.parse(fs.readFileSync(idsPath, "utf8")); } catch { ids = []; }
+
+function isRecord(value) {
+  return typeof value === "object" && value !== null && !Array.isArray(value);
+}
+
+const modelReasons = new Map([
+  ["agent emitted no output tokens", "agent emitted no output tokens"],
+  ["agent produced no changes", "agent produced no changes"],
+  ["candidate violates the filesystem contract", "candidate filesystem contract failed"],
+  ["candidate filesystem contract failed", "candidate filesystem contract failed"],
+]);
+
+function modelBaseReason(reason) {
+  if (modelReasons.has(reason)) return modelReasons.get(reason);
+  if (reason.startsWith("candidate filesystem contract: ")) return "candidate filesystem contract failed";
+  return null;
+}
+
+function readArtifactText(file) {
+  try {
+    const bytes = fs.readFileSync(file);
+    const gzipped = bytes.length >= 2 && bytes[0] === 0x1f && bytes[1] === 0x8b;
+    if (file.endsWith(".gz") || gzipped) {
+      try { return { text: zlib.gunzipSync(bytes).toString("utf8"), corrupt: false }; }
+      catch { return { text: null, corrupt: true }; }
+    }
+    return { text: bytes.toString("utf8"), corrupt: false };
+  } catch {
+    return { text: null, corrupt: true };
+  }
+}
+
+const errorKeys = new Set([
+  "error", "errormessage", "error_message", "errorname", "error_name",
+  "errordata", "error_data", "errorreason", "error_reason", "cause",
+  "exception", "failure", "failurereason", "failure_reason",
+]);
+
+function collectErrorStrings(value, context, out, depth) {
+  if (depth > 16) return;
+  if (Array.isArray(value)) {
+    for (const item of value) collectErrorStrings(item, context, out, depth + 1);
+    return;
+  }
+  if (!isRecord(value)) return;
+  const typeValue = typeof value.type === "string" ? value.type.toLowerCase() : "";
+  const reasonValue = typeof value.reason === "string" ? value.reason.toLowerCase() : "";
+  const nameValue = typeof value.name === "string" ? value.name.toLowerCase() : "";
+  const outcomeValue = typeof value.outcome === "string" ? value.outcome.toLowerCase() : "";
+  const isError = context
+    || typeValue.includes("error") || typeValue.includes("fail")
+    || reasonValue === "error" || reasonValue === "timeout" || reasonValue === "aborted"
+    || nameValue.includes("error") || nameValue.includes("timeout") || nameValue.includes("limit")
+    || outcomeValue === "error" || outcomeValue === "failed" || outcomeValue === "timeout"
+    || outcomeValue === "aborted" || outcomeValue === "cancelled" || outcomeValue === "canceled"
+    || outcomeValue === "interrupted";
+  for (const [key, entryValue] of Object.entries(value)) {
+    const lower = key.toLowerCase();
+    const errorKey = errorKeys.has(lower);
+    if (typeof entryValue === "string") {
+      if (errorKey || isError) out.push(entryValue);
+    } else if (typeof entryValue === "number") {
+      if ((errorKey || isError) && /status|code/i.test(lower)) out.push(String(entryValue));
+    } else if (entryValue && typeof entryValue === "object") {
+      collectErrorStrings(entryValue, isError || errorKey, out, depth + 1);
+    }
+  }
+}
+
+function classifyKnown(texts) {
+  const joined = texts.join("\n");
+  if (!joined.trim()) return null;
+  if (/free[\s_-]*(?:model|tier|usage|plan)?[\s_-]*(?:limit|quota|cap|exhaust|remain)|(?:limit|quota|cap)[^\n]{0,40}\bfree\b|\bfree\b[^\n]{0,60}\b(?:limit|quota|exceeded|cap|remaining)\b/i.test(joined)) {
+    return "free limit";
+  }
+  if (/\brate[\s_-]*limit\b|\b429\b|too many requests|secondary rate limit|throttl|requests? per (?:minute|second|hour)|(?:usage|request|daily|weekly|monthly)[\s_-]*limit\b|limit (?:reached|exceeded)|quota (?:reached|exceeded)|exceeded (?:your|the) (?:limit|quota)/i.test(joined)) {
+    return "rate limit";
+  }
+  if (/\btime(?:d)?[\s_-]*out\b|\btimeout\b|etimedout|deadline exceeded|time limit|messageabortederror|\babort(?:ed|ing)?\b|\bcancel(?:led|ed)?\b|\binterrupted\b/i.test(joined)) {
+    return "timeout";
+  }
+  if (/\bmodel\b[^\n]{0,60}(?:not found|unavailable|does not exist|unknown|disabled|unsupported|deprecated)|unknown model|provider error|service unavailable|internal server error|bad gateway|\b50[0-9]\b|overloaded|\bapi error\b/i.test(joined)) {
+    return "provider error";
+  }
+  return null;
+}
+
+function addTextCategories(found, texts, allowGeneric) {
+  const category = classifyKnown(texts);
+  if (category !== null) found.add(category);
+  else if (allowGeneric && texts.some((text) => text.trim() !== "")) found.add("provider error");
+}
+
+function scanSessionStream(file, found) {
+  const read = readArtifactText(file);
+  if (read.corrupt) return true;
+  const text = read.text;
+  const finalNewline = text.endsWith("\n") || text.endsWith("\r");
+  const lines = text.split(/\r?\n/);
+  let corrupt = false;
+  for (let index = 0; index < lines.length; index += 1) {
+    const line = lines[index];
+    if (!line.trim()) continue;
+    let event;
+    try { event = JSON.parse(line); } catch {
+      const trailing = lines.slice(index + 1).every((rest) => !rest.trim());
+      if (trailing && !finalNewline) continue;
+      corrupt = true;
+      continue;
+    }
+    if (!isRecord(event)) {
+      corrupt = true;
+      continue;
+    }
+    const texts = [];
+    collectErrorStrings(event, false, texts, 0);
+    addTextCategories(found, texts, true);
+  }
+  return corrupt;
+}
+
+function scanSessionExport(file, found) {
+  const read = readArtifactText(file);
+  if (read.corrupt) return true;
+  let doc;
+  try { doc = JSON.parse(read.text); } catch { return true; }
+  if (!isRecord(doc)) return true;
+  const texts = [];
+  if (isRecord(doc.info)) {
+    if (typeof doc.info.outcome === "string" && doc.info.outcome.trim() !== "") {
+      const outcome = doc.info.outcome.trim().toLowerCase();
+      if (!["completed", "complete", "ok", "success"].includes(outcome)) texts.push(doc.info.outcome);
+    }
+    collectErrorStrings(doc.info, false, texts, 0);
+  }
+  collectErrorStrings(doc.messages, false, texts, 0);
+  addTextCategories(found, texts, true);
+  return false;
+}
+
+function scanRunSession(artifactsDir) {
+  const found = new Set();
+  let corrupt = false;
+  const errPath = path.join(artifactsDir, "session.err");
+  if (fs.existsSync(errPath)) {
+    const read = readArtifactText(errPath);
+    if (read.corrupt) corrupt = true;
+    else {
+      const category = classifyKnown([read.text]);
+      if (category !== null) found.add(category);
+    }
+  }
+  for (const name of ["session.json", "session.json.gz"]) {
+    const file = path.join(artifactsDir, name);
+    if (!fs.existsSync(file)) continue;
+    if (scanSessionStream(file, found)) corrupt = true;
+    break;
+  }
+  const exportDir = path.join(artifactsDir, "executor");
+  for (const name of ["session-export.json", "session-export.json.gz"]) {
+    const file = path.join(exportDir, name);
+    if (!fs.existsSync(file)) continue;
+    if (scanSessionExport(file, found)) corrupt = true;
+    break;
+  }
+  return { found, corrupt };
+}
+
+let scored = 0;
+let artifacts = 0;
+let scoreFiles = 0;
+let positiveRuns = 0;
+let corrupt = false;
+let indeterminate = false;
+const categories = new Set();
+const baseReasons = [];
+for (const id of Array.isArray(ids) ? ids : []) {
+  if (typeof id !== "string" || id.includes("/") || id.includes("\\") || id.includes("..")) continue;
+  const artifactsDir = path.join(runsRoot, id, "artifacts");
+  if (!fs.existsSync(path.join(artifactsDir, "provenance.json"))) continue;
+  artifacts += 1;
+  const scorePath = path.join(artifactsDir, "score.json");
+  if (!fs.existsSync(scorePath)) {
+    corrupt = true;
+    continue;
+  }
+  scoreFiles += 1;
+  let score = null;
+  let readText = null;
+  try { readText = fs.readFileSync(scorePath, "utf8"); } catch { corrupt = true; continue; }
+  try { score = JSON.parse(readText); } catch { corrupt = true; continue; }
+  if (!isRecord(score) || typeof score.valid !== "boolean") {
+    corrupt = true;
+    continue;
+  }
+  if (score.valid === true) {
+    if (typeof score.total === "number" && Number.isFinite(score.total)) scored += 1;
+    else corrupt = true;
+    continue;
+  }
+  let reasons = [];
+  if (Object.hasOwn(score, "invalid_reasons")) {
+    if (!Array.isArray(score.invalid_reasons) || !score.invalid_reasons.every((item) => typeof item === "string")) {
+      corrupt = true;
+      continue;
+    }
+    reasons = score.invalid_reasons.filter((item) => item !== "");
+  } else if (typeof score.invalid === "string" && score.invalid !== "") {
+    reasons = [score.invalid];
+  } else {
+    corrupt = true;
+    continue;
+  }
+  if (reasons.length === 0) {
+    corrupt = true;
+    continue;
+  }
+  const runBaseReasons = [];
+  let unknown = false;
+  for (const reason of reasons) {
+    const mapped = modelBaseReason(reason);
+    if (mapped === null) unknown = true;
+    else runBaseReasons.push(mapped);
+  }
+  const session = scanRunSession(artifactsDir);
+  if (session.corrupt) corrupt = true;
+  const runCategories = new Set(session.found);
+  if (score.agent_exit === 124) runCategories.add("timeout");
+  if (runCategories.size > 0) {
+    for (const category of runCategories) categories.add(category);
+    positiveRuns += 1;
+  } else if (unknown) {
+    indeterminate = true;
+  } else {
+    for (const reason of runBaseReasons) baseReasons.push(reason);
+    positiveRuns += 1;
+  }
+}
+let cycle = "no-artifacts";
+if (scored > 0) cycle = "scored";
+else if (artifacts === 0) cycle = "no-artifacts";
+else if (scoreFiles === 0) cycle = runnerExit !== 0 ? "harness" : "no-score";
+else if (corrupt || indeterminate || positiveRuns !== artifacts) cycle = "harness";
+else if (positiveRuns > 0) cycle = "fault";
+else cycle = "harness";
+let reason = "";
+if (cycle === "fault") {
+  for (const category of ["free limit", "rate limit", "timeout", "provider error"]) {
+    if (categories.has(category)) { reason = category; break; }
+  }
+  if (reason === "" && baseReasons.length > 0) reason = baseReasons[0];
+  if (reason === "") reason = "model failure";
+}
+process.stdout.write([cycle, String(scored), String(artifacts), reason].join("\t") + "\n");
+' "$1" "$2" "$3"
+}
 # ---- Night rule helpers (D22, D26) ----------------------------------------------
 # The board length: the length of `models` in the board file. A missing board
 # counts as zero, as does a board without a models array.
@@ -1130,6 +1447,37 @@ try {
 ' "$ROUTES_CONFIG" "$route" 2>/dev/null
 }
 
+# ---- Same-day faults -------------------------------------------------------------
+# A faulted route and plan stay out for the rest of the day. The picker also
+# reads the day record faults; this keeps a selector seam from repeating one.
+if [ "$LIST_MODE" = "1" ] && [ -f "$RECORD" ]; then
+  while IFS=$'\t' read -r _fault_model _fault_route _fault_plan; do
+    [ -n "$_fault_model" ] || [ -n "$_fault_route" ] || continue
+    if [ "$PLAN_MODE" = "1" ] && [ -n "$_fault_route" ]; then
+      case ",$EXCLUDED_ROUTES," in
+        *",$_fault_route,"*) ;;
+        *) EXCLUDED_ROUTES="${EXCLUDED_ROUTES:+$EXCLUDED_ROUTES,}$_fault_route" ;;
+      esac
+    elif [ -n "$_fault_model" ]; then
+      case ",$EXCLUDED," in
+        *",$_fault_model,"*) ;;
+        *) EXCLUDED="${EXCLUDED:+$EXCLUDED,}$_fault_model" ;;
+      esac
+    fi
+  done < <(node -e '
+const fs = require("node:fs");
+let rec;
+try { rec = JSON.parse(fs.readFileSync(process.argv[1], "utf8")); } catch { process.exit(0); }
+for (const fault of Array.isArray(rec && rec.faults) ? rec.faults : []) {
+  if (!fault || typeof fault !== "object") continue;
+  const model = typeof fault.model === "string" ? fault.model : "";
+  const route = typeof fault.route === "string" ? fault.route : "";
+  const plan = typeof fault.plan === "string" ? fault.plan : "";
+  if (model !== "" || route !== "") process.stdout.write([model, route, plan].join("\t") + "\n");
+}
+' "$RECORD" 2>/dev/null || true)
+fi
+
 # ---- The catch-up loop (D22, D26, D27) -------------------------------------------
 # One job run repeats the model cycle while a new list model exists, the guard
 # passes before the model, the local time is before the last start, and fewer
@@ -1138,6 +1486,12 @@ while :; do
   ROUTE=""
   PLAN=""
   PICK_REASON=""
+  MODEL_FAULT=0
+  HARNESS_FAIL=0
+  FAULT_REASON=""
+  CYCLE="ok"
+  CYCLE_SCORED=0
+  CYCLE_ARTIFACTS=0
   select_model
   print_unavailable
   SKIP_DAY=0
@@ -1368,18 +1722,6 @@ fs.writeFileSync(process.argv[2], JSON.stringify(pick, null, 2) + "\n");
   done
   echo "DAILY RUNNER exit=$RUNNER_EXIT"
 
-  # ---- Post-batch steps (D12 steps 5 to 9) --------------------------------------
-  if [ "$POST" != "0" ]; then
-    cd "$H"
-    WEEK="$WEEK" ./rescore-doctor.sh
-    ./recost.sh
-    if ! python3 "$H/export-site-data.py"; then
-      daily_fail "site: export failed"
-      exit 1
-    fi
-    ./cleanup.sh
-  fi
-
   # ---- Run list ------------------------------------------------------------------
   RL_RC=0
   RUNLIST_REF="$MODEL"
@@ -1394,6 +1736,36 @@ fs.writeFileSync(process.argv[2], JSON.stringify(pick, null, 2) + "\n");
   N_RUNS="$(node -e 'process.stdout.write(String(JSON.parse(require("node:fs").readFileSync(process.argv[1], "utf8")).length));' "$RUNLIST_OUT")"
   echo "DAILY RUNS $N_RUNS"
 
+  # ---- Model cycle classification (D27) ------------------------------------------
+  RECORD_MODE="model"
+  if [ "$LIST_MODE" = "1" ]; then
+    CYCLE_INFO="$(classify_model_cycle "$RUNLIST_OUT" "$RUNS_ROOT" "$RUNNER_EXIT")" || CYCLE_INFO=$'harness\t0\t0\tmodel cycle check failed'
+    IFS=$'\t' read -r CYCLE CYCLE_SCORED CYCLE_ARTIFACTS FAULT_REASON <<< "$CYCLE_INFO"
+    case "$CYCLE" in
+      fault)
+        if [ -z "$GUARD_STOP" ]; then
+          MODEL_FAULT=1
+          RECORD_MODE="fault"
+        fi
+        ;;
+      harness)
+        HARNESS_FAIL=1
+        RECORD_MODE="harness"
+        ;;
+      scored)
+        if [ "$RUNNER_EXIT" -ne 0 ]; then HARNESS_FAIL=1; fi
+        ;;
+      no-artifacts)
+        if [ "$RUNNER_EXIT" -ne 0 ]; then
+          HARNESS_FAIL=1
+          RECORD_MODE="harness"
+        fi
+        ;;
+      *)
+        ;;
+    esac
+  fi
+
   # ---- Day record after the batches ----------------------------------------------
   node -e '
 const fs = require("node:fs");
@@ -1401,46 +1773,117 @@ const rec = JSON.parse(fs.readFileSync(process.argv[1], "utf8"));
 const ids = JSON.parse(fs.readFileSync(process.argv[2], "utf8"));
 const exitText = process.argv[3];
 const guardText = process.argv[4] || null;
+const listMode = process.argv[6] === "1";
+const mode = process.argv[8] || "model";
+const faultReason = process.argv[9] || "model fault";
 rec.runner_exit = Number(exitText);
 rec.go_guard_stop = guardText;
-if (process.argv[6] === "1") {
-  const pick = JSON.parse(fs.readFileSync(process.argv[7], "utf8"));
-  const reason = pick.reason === "resume" ? (rec.reason ?? null) : (pick.reason ?? null);
-  const entry = { model: pick.model ?? rec.model ?? null, reason,
-    route: pick.route ?? rec.route ?? null, plan: pick.plan ?? rec.plan ?? null,
-    run_ids: ids,
-    runner_exit: Number(exitText), go_guard_stop: guardText };
+if (listMode) {
   const models = Array.isArray(rec.models) ? rec.models.slice() : [];
-  const last = models.length - 1;
-  if (last >= 0 && models[last].model === entry.model) { models[last] = entry; } else { models.push(entry); }
-  rec.models = models;
+  const faults = Array.isArray(rec.faults) ? rec.faults.slice() : [];
+  const pick = JSON.parse(fs.readFileSync(process.argv[7], "utf8"));
+  if (mode === "fault") {
+    const entry = {
+      model: pick.model ?? rec.model ?? null,
+      route: pick.route ?? rec.route ?? null,
+      plan: pick.plan ?? rec.plan ?? null,
+      reason: faultReason,
+      run_ids: ids,
+      runner_exit: Number(exitText),
+    };
+    const last = faults.length - 1;
+    const same = last >= 0 && faults[last].model === entry.model
+      && faults[last].route === entry.route && faults[last].plan === entry.plan;
+    if (same) faults[last] = entry; else faults.push(entry);
+  } else if (mode === "model") {
+    const reason = pick.reason === "resume" ? (rec.reason ?? null) : (pick.reason ?? null);
+    const entry = { model: pick.model ?? rec.model ?? null, reason,
+      route: pick.route ?? rec.route ?? null, plan: pick.plan ?? rec.plan ?? null,
+      run_ids: ids,
+      runner_exit: Number(exitText), go_guard_stop: guardText };
+    const last = models.length - 1;
+    if (last >= 0 && models[last].model === entry.model) { models[last] = entry; } else { models.push(entry); }
+  }
+  if (models.length > 0) rec.models = models;
+  if (faults.length > 0) rec.faults = faults; else delete rec.faults;
   const all = [];
-  for (const row of models) {
+  for (const row of [...models, ...faults]) {
     for (const id of (Array.isArray(row.run_ids) ? row.run_ids : [])) {
       if (!all.includes(id)) all.push(id);
     }
   }
-  rec.run_ids = all;
+  rec.run_ids = all.length > 0 || mode !== "harness" ? all : ids;
 } else {
   rec.run_ids = ids;
 }
 fs.writeFileSync(process.argv[5], JSON.stringify(rec, null, 2) + "\n");
-' "$RECORD" "$RUNLIST_OUT" "$RUNNER_EXIT" "$GUARD_STOP" "$RECORD_TMP" "$LIST_MODE" "$PICK_OUT" && mv "$RECORD_TMP" "$RECORD"
+' "$RECORD" "$RUNLIST_OUT" "$RUNNER_EXIT" "$GUARD_STOP" "$RECORD_TMP" "$LIST_MODE" "$PICK_OUT" "$RECORD_MODE" "$FAULT_REASON" && mv "$RECORD_TMP" "$RECORD"
+
+  # ---- Post-batch steps (D12 steps 5 to 9) --------------------------------------
+  POST_OK=1
+  if [ "$RUNNER_EXIT" -ne 0 ] || [ "$MODEL_FAULT" = "1" ] || [ "$HARNESS_FAIL" = "1" ]; then
+    POST_OK=0
+  fi
+  if [ "$POST" != "0" ] && [ "$POST_OK" = "1" ]; then
+    cd "$H"
+    DATA_BACKUP="$TMP_DIR/daily-data-backup-$$"
+    rm -rf "$DATA_BACKUP"
+    mkdir -p "$DATA_BACKUP"
+    for name in benchmark tracks bugfix evidence real-work review model-guide; do
+      if [ -f "$ROOT/docs/assets/data/$name.json" ]; then
+        cp -p -- "$ROOT/docs/assets/data/$name.json" "$DATA_BACKUP/$name.json" || exit 1
+      fi
+    done
+    WEEK="$WEEK" ./rescore-doctor.sh
+    ./recost.sh
+    if ! python3 "$H/export-site-data.py"; then
+      restore_data_backup
+      daily_fail "site: export failed"
+      echo "DAILY PUBLISH none"
+      echo "DAILY END $(date -Is)"
+      exit 1
+    fi
+    if ! data_export_safe "$DATA_BACKUP"; then
+      restore_data_backup
+      daily_fail "site: export produced an empty benchmark"
+      echo "DAILY PUBLISH none"
+      echo "DAILY END $(date -Is)"
+      exit 1
+    fi
+    ./cleanup.sh
+  fi
 
   # ---- Failure and skip decisions (D19, D27) -------------------------------------
-  if [ "$RUNNER_EXIT" -ne 0 ]; then
-    if [ "$LIST_MODE" = "1" ] && [ "$N_RUNS" -gt 0 ]; then
-      # A model-level failure: one FAIL notice, and the loop goes on.
-      daily_fail "model: $MODEL produced no valid run"
-      echo "DAILY PUBLISH none"
-      send_notice "$RUNNER_EXIT"
-      after_model
-      continue
+  if [ "$LIST_MODE" = "1" ] && [ "$MODEL_FAULT" = "1" ]; then
+    daily_fail "model: $MODEL produced no valid run"
+    echo "DAILY FAULT route=${ROUTE:-} plan=${PLAN:-} model=$MODEL reason=${FAULT_REASON:-model fault}"
+    echo "DAILY PUBLISH none"
+    if [ -n "$ROUTE" ]; then
+      case ",$EXCLUDED_ROUTES," in
+        *",$ROUTE,"*) ;;
+        *) EXCLUDED_ROUTES="${EXCLUDED_ROUTES:+$EXCLUDED_ROUTES,}$ROUTE" ;;
+      esac
+    else
+      case ",$EXCLUDED," in
+        *",$MODEL,"*) ;;
+        *) EXCLUDED="${EXCLUDED:+$EXCLUDED,}$MODEL" ;;
+      esac
+    fi
+    FAULT_RC="$RUNNER_EXIT"
+    if [ "$FAULT_RC" -eq 0 ]; then FAULT_RC=1; fi
+    send_notice "$FAULT_RC"
+    continue
+  fi
+  if [ "$RUNNER_EXIT" -ne 0 ] || [ "$HARNESS_FAIL" = "1" ]; then
+    HARNESS_RC="$RUNNER_EXIT"
+    if [ "$HARNESS_RC" -eq 0 ]; then HARNESS_RC=1; fi
+    if [ "$HARNESS_FAIL" = "1" ] && [ -z "$LAST_FAIL" ]; then
+      daily_fail "runner: the runner produced no scored run"
     fi
     echo "DAILY PUBLISH none"
     if [ "$LIST_MODE" = "1" ]; then
       # A harness-level failure: one FAIL notice and the job stops.
-      send_notice "$RUNNER_EXIT"
+      send_notice "$HARNESS_RC"
       echo "DAILY END $(date -Is)"
       exit 1
     fi
