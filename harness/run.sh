@@ -25,12 +25,13 @@ case "$ARM" in a|b) ;; *) echo "arm must be a or b" >&2; exit 2 ;; esac
 # shellcheck source=ark-provider.sh
 source "$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/ark-provider.sh"
 # The Ark Agent Plan runs the same OpenCode container path as opencode-go, but
-# only the glm-5.3-flash route is allowed. `local` keeps the overlay/calibration
-# path; runtime probes are harness checks, not agent runs.
-if [ "$PROVIDER" != "opencode-go" ] && [ "$PROVIDER" != "local" ] && \
+# only the glm-5.3-flash route is allowed. The `opencode` provider carries the
+# free routes of the same Console credential. `local` keeps the overlay and
+# calibration path; runtime probes are harness checks, not agent runs.
+if [ "$PROVIDER" != "opencode-go" ] && [ "$PROVIDER" != "opencode" ] && [ "$PROVIDER" != "local" ] && \
    ! ark_is_route "$PROVIDER" "$MODEL" && \
    [ "${AGENT_SKIP:-0}" != "1" ] && [ -z "${BENCH_RUNTIME_PROBE:-}" ]; then
-  echo "unsupported agent provider: $PROVIDER (only opencode-go runs agents)" >&2
+  echo "unsupported agent provider: $PROVIDER (only opencode-go, opencode, and the Ark route run agents)" >&2
   exit 2
 fi
 
@@ -93,7 +94,7 @@ source "$H/opencode-host.sh"
 WORK="$ROOT/runs/$RUN_ID"
 OUT="$WORK/artifacts"
 CAND="$WORK/candidate"
-if [ "$PROVIDER" = "opencode-go" ] || ark_is_route "$PROVIDER" "$MODEL"; then
+if [ "$PROVIDER" = "opencode-go" ] || [ "$PROVIDER" = "opencode" ] || ark_is_route "$PROVIDER" "$MODEL"; then
   # O1: the run uses the model's default variant; THINKING never reaches the agent.
   THINKING="default"
 else
@@ -836,6 +837,106 @@ function feed(chunk, final) {
     pending = pending.subarray(index + 1);
   }
 }
+const vm = require("node:vm");
+function modernCatalog(path) {
+  const marker = Buffer.from("{\"chat-completions\":{");
+  const scan = Buffer.alloc(65536);
+  let offset = -1;
+  let fd;
+  try {
+    fd = fs.openSync(path, "r");
+    let pos = 0;
+    let carry = Buffer.alloc(0);
+    while (offset < 0) {
+      const n = fs.readSync(fd, scan, 0, scan.length, pos);
+      if (n <= 0) break;
+      const chunk = carry.length ? Buffer.concat([carry, scan.subarray(0, n)]) : scan.subarray(0, n);
+      const index = chunk.indexOf(marker);
+      if (index >= 0) { offset = pos - carry.length + index; break; }
+      carry = Buffer.from(chunk.subarray(Math.max(0, chunk.length - (marker.length - 1))));
+      pos += n;
+    }
+  } catch {
+    fail("cannot read OpenCode binary");
+  } finally {
+    if (fd !== undefined) fs.closeSync(fd);
+  }
+  if (offset < 0) return null;
+  const object = Buffer.alloc(65536);
+  const parts = [];
+  let total = 0;
+  let depth = 0;
+  let opened = false;
+  let inString = false;
+  let escaped = false;
+  let done = false;
+  fd = fs.openSync(path, "r");
+  try {
+    let pos = offset;
+    while (!done) {
+      const n = fs.readSync(fd, object, 0, object.length, pos);
+      if (n <= 0) break;
+      let start = 0;
+      for (let i = 0; i < n; i++) {
+        const byte = object[i];
+        if (!opened) {
+          if (byte !== 123) continue;
+          opened = true;
+          start = i;
+        }
+        if (inString) {
+          if (escaped) escaped = false;
+          else if (byte === 92) escaped = true;
+          else if (byte === 34) inString = false;
+          continue;
+        }
+        if (byte === 34) { inString = true; continue; }
+        if (byte === 123) { depth++; continue; }
+        if (byte === 125) {
+          depth--;
+          if (depth === 0) {
+            parts.push(Buffer.from(object.subarray(start, i + 1)));
+            total += i + 1 - start;
+            done = true;
+            break;
+          }
+        }
+      }
+      if (!done) {
+        if (start < n) {
+          parts.push(Buffer.from(object.subarray(start, n)));
+          total += n - start;
+        }
+        if (total > maxObject) fail("OpenCode catalog object exceeds the size limit");
+        pos += n;
+      }
+    }
+  } finally {
+    fs.closeSync(fd);
+  }
+  if (!done) fail("OpenCode catalog is truncated");
+  if (total > maxObject) fail("OpenCode catalog object exceeds the size limit");
+  let doc;
+  try {
+    doc = vm.runInNewContext("(" + Buffer.concat(parts).toString("utf8") + ")", Object.create(null), { timeout: 1000 });
+  } catch {
+    fail("OpenCode catalog is malformed");
+  }
+  if (!plain(doc)) fail("OpenCode catalog is malformed");
+  const categories = Object.values(doc);
+  if (categories.length === 0) fail("OpenCode catalog is malformed");
+  const models = new Set();
+  for (const category of categories) {
+    if (!plain(category)) fail("OpenCode catalog is malformed");
+    for (const [id, entry] of Object.entries(category)) {
+      if (!plain(entry)) fail("OpenCode catalog is malformed");
+      models.add(id);
+    }
+  }
+  return models;
+}
+const modern = modernCatalog(process.env.OPENCODE_BIN_PATH);
+if (modern !== null) process.exit(provider === "opencode" && modern.has(modelID) ? 0 : 1);
 const stream = fs.createReadStream(process.env.OPENCODE_BIN_PATH, { highWaterMark: 65536 });
 stream.on("error", () => fail("cannot read OpenCode binary"));
 stream.on("data", (chunk) => {

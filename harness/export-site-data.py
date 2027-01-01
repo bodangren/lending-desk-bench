@@ -302,7 +302,17 @@ def batch_models(pricing: dict) -> list[tuple[str, dict]]:
     return rows
 
 
-def find_arm_runs(arm: str, slug: str) -> list[Path]:
+def provenance_route(run: Path) -> str | None:
+    try:
+        provenance = json.loads((run / "artifacts" / "provenance.json").read_text(encoding="utf8"))
+    except (OSError, json.JSONDecodeError):
+        return None
+    model = provenance.get("model") if isinstance(provenance, dict) else None
+    return model if isinstance(model, str) and model != "" else None
+
+
+def find_arm_runs(arm: str, slug: str, model_id: str | None = None,
+                  route: str | None = None) -> list[Path]:
     runs_dir = ROOT / "runs"
     if not runs_dir.exists():
         return []
@@ -310,11 +320,23 @@ def find_arm_runs(arm: str, slug: str) -> list[Path]:
     # prefix match would also collect sibling slugs such as mimo-v2-5-pro or
     # deepseek-v4-flash-vision-exp, so require the week token boundary.
     # Batch runs end in -<week>-r<N> since bench_v2; older runs end in -<week>.
+    # A run of another plan never fills an OpenCode Go row: its provenance
+    # route names another provider. A row for one exact route holds only runs
+    # whose provenance names that route.
     run_id = re.compile(rf"^{re.escape(arm)}-{re.escape(slug)}-\d{{4}}w\d{{2}}(-r\d+)?$")
     found = []
     for path in runs_dir.iterdir():
-        if run_id.match(path.name) and (path / "artifacts" / "score.json").exists():
-            found.append(path)
+        if not run_id.match(path.name) or not (path / "artifacts" / "score.json").exists():
+            continue
+        if route is not None:
+            run_route = provenance_route(path)
+            if run_route is not None and run_route.split("#")[0] != route:
+                continue
+        elif model_id is not None:
+            run_route = provenance_route(path)
+            if run_route is not None and "/" in run_route and not run_route.startswith("opencode-go/"):
+                continue
+        found.append(path)
     return sorted(found, key=lambda p: p.name)
 
 
@@ -663,10 +685,11 @@ def load_entry(spec: dict) -> dict | None:
 
 def spec_for(model_id: str, spec: dict, arm: str, run: Path) -> dict:
     rel = str(run.relative_to(ROOT))
+    row_id = spec.get("row_id", model_id)
     return {
-        "id": model_id if arm == "a" else f"{model_id}-skills",
+        "id": row_id if arm == "a" else f"{row_id}-skills",
         "name": spec["name"] if arm == "a" else f"{spec['name']} (Skills)",
-        "provider_model": f"opencode-go/{model_id}",
+        "provider_model": spec.get("provider_model", f"opencode-go/{model_id}"),
         "arm": arm,
         "regrade": rel,
         "agent": rel,
@@ -781,7 +804,12 @@ def load_track_rows(track: str, series: str = RANKED_SERIES, excluded=()) -> lis
         score = load_score(run) or {}
         host = score.get("host") or {}
         evidence = score.get(TRACK_EVIDENCE[track]) or {}
-        rows.append({
+        model_ref = score.get("model")
+        plan = None
+        if isinstance(model_ref, str) and "/" in model_ref and not model_ref.startswith("opencode-go/"):
+            meta = plan_run_meta(run)
+            plan = meta[3] if meta is not None else model_ref.split("/", 1)[0]
+        row = {
             "run_id": score.get("run_id") or run.name,
             "model": score.get("model"),
             "slug": slug,
@@ -813,7 +841,10 @@ def load_track_rows(track: str, series: str = RANKED_SERIES, excluded=()) -> lis
                 "rankable": bool(score.get("rankable")),
                 "under_load": bool(host.get("under_load")),
             },
-        })
+        }
+        if plan is not None:
+            row["plan"] = plan
+        rows.append(row)
     rows.sort(key=lambda row: row["total"], reverse=True)
     return rows
 
@@ -828,7 +859,7 @@ def trust_records(pricing: dict) -> dict[str, list[dict]]:
     for model_id, spec in batch_models(pricing):
         slug = slugify(model_id)
         for arm in ("a", "b"):
-            for run in find_arm_runs(arm, slug):
+            for run in find_arm_runs(arm, slug, model_id):
                 score = load_score(run)
                 if not score or score.get("valid") is not True:
                     continue
@@ -891,6 +922,91 @@ def domain_trust_block(pricing: dict) -> dict:
     }
 
 
+BUILD_RUN_ID = re.compile(r"^([ab])-(.+)-(\d{4}w\d{2})(?:-r\d+)?$")
+
+
+def plan_run_meta(run: Path) -> tuple[str, str, str, str] | None:
+    route = provenance_route(run)
+    if route is None or "/" not in route:
+        return None
+    route = route.split("#")[0]
+    provider, model = route.split("/", 1)
+    if provider == "opencode-go" or model == "":
+        return None
+    match = BUILD_RUN_ID.match(run.name)
+    if not match:
+        return None
+    arm = match.group(1)
+    rest = match.group(2)
+    base_slug = model.replace(".", "-")
+    if rest == base_slug:
+        plan = provider
+    elif rest.startswith(base_slug + "-"):
+        plan = rest[len(base_slug) + 1:]
+    else:
+        return None
+    if plan == "":
+        plan = provider
+    return route, provider, model, plan
+
+
+def plan_model_rows(pricing: dict, excluded: set[str]) -> list[dict]:
+    runs_dir = ROOT / "runs"
+    if not runs_dir.exists():
+        return []
+    grouped: dict[tuple[str, str, str], dict[str, list[Path]]] = {}
+    for path in runs_dir.iterdir():
+        if path.name in excluded or not (path / "artifacts" / "score.json").exists():
+            continue
+        meta = plan_run_meta(path)
+        if meta is None:
+            continue
+        route, _provider, model, plan = meta
+        arm = BUILD_RUN_ID.match(path.name).group(1)
+        grouped.setdefault((route, plan, model), {"a": [], "b": []})[arm].append(path)
+    names = {
+        model_id: spec.get("name", model_id)
+        for model_id, spec in pricing.get("models", {}).items()
+        if isinstance(spec, dict)
+    }
+    rows = []
+    for (route, plan, model), arm_paths in sorted(grouped.items()):
+        row_id = f"{plan}/{model}"
+        spec = {
+            "name": names.get(model, model),
+            "provider_model": route,
+            "row_id": row_id,
+            "plan": plan,
+        }
+        arm_rows = {}
+        for arm in ("a", "b"):
+            ranked_runs = series_runs(sorted(arm_paths[arm]), RANKED_SERIES)
+            arm_rows[arm] = (ranked_runs, latest_week_entry(model, spec, arm, ranked_runs))
+        a_row = arm_rows["a"][1]
+        b_row = arm_rows["b"][1]
+        if a_row is None and b_row is None:
+            continue
+        primary = a_row or b_row
+        if a_row is not None:
+            a_row["ranked"] = True
+        if b_row is not None:
+            b_row["ranked"] = True
+        rows.append({
+            **primary,
+            "id": row_id,
+            "name": spec["name"],
+            "provider_model": route,
+            "plan": plan,
+            "no_skills": a_row,
+            "skills": b_row,
+            "trend": trend_for(arm_rows["a"][0]),
+            "skills_trend": trend_for(arm_rows["b"][0]),
+            "rank_score": primary["score"]["total"],
+            "ranked": True,
+        })
+    return rows
+
+
 def main() -> None:
     tracks_out = OUT.parent / "tracks.json"
     bugfix_out = OUT.parent / "bugfix.json"
@@ -917,7 +1033,7 @@ def main() -> None:
     for model_id, spec in batch_models(pricing):
         slug = slugify(model_id)
         arm_runs = {
-            arm: [run for run in find_arm_runs(arm, slug) if run.name not in excluded]
+            arm: [run for run in find_arm_runs(arm, slug, model_id) if run.name not in excluded]
             for arm in ("a", "b")
         }
         # The ranking holds the OpenCode series only (spec FR-8).
@@ -932,7 +1048,7 @@ def main() -> None:
                 b_row["ranked"] = True
             row = {
                 **primary,
-                "id": model_id,
+                "id": spec.get("row_id", model_id),
                 "name": spec["name"],
                 "no_skills": a_row,
                 "skills": b_row,
@@ -960,6 +1076,7 @@ def main() -> None:
                 "no_skills": pi_a,
                 "skills": pi_b,
             })
+    models.extend(plan_model_rows(pricing, excluded))
     models.sort(key=lambda m: m["rank_score"], reverse=True)
 
     # The newest build canary is the reference calibration: it must score 100.

@@ -9,6 +9,9 @@
 //     tsx daily-pick.ts --public-catalog <file> --served <file> --date <YYYY-MM-DD>
 //        [--runs-root <dir>] [--pricing <file>] [--day-dir <dir>]
 //        [--board <benchmark.json>] [--exclude <id1,id2,...>]
+//        [--routes <routes.json>] [--quota <ra-quota-status.json>]
+//        [--skip-plan <plan1,plan2,...>] [--exclude-route <route1,route2,...>]
+//        [--now <ISO timestamp>]
 //     Defaults: <repo>/runs, harness/go-pricing.json, <repo>/reports/daily.
 //   Run-list mode:
 //     tsx daily-pick.ts --day-runs <id> --week <YYYYwWW>
@@ -83,7 +86,8 @@ function parseArgs(argv: string[]): Args {
     }
     if (arg === "--public-catalog" || arg === "--served" || arg === "--date" || arg === "--runs-root"
       || arg === "--pricing" || arg === "--day-dir" || arg === "--day-runs" || arg === "--week"
-      || arg === "--board" || arg === "--exclude") {
+      || arg === "--board" || arg === "--exclude" || arg === "--routes" || arg === "--quota"
+      || arg === "--skip-plan" || arg === "--exclude-route" || arg === "--now") {
       pending = arg.slice(2).replaceAll("-", "_");
       continue;
     }
@@ -133,7 +137,10 @@ function requireDir(value: string | undefined, label: string, fallback: string):
 // ids (`history.models[].id`). A board that does not exist yet counts as
 // empty, so the job can pass the file before the first publish (D23).
 type BoardEntry = { route?: string; runs: Map<string, string> };
-type Board = { ranked: Set<string>; history: Set<string>; entries: Map<string, BoardEntry> };
+type Board = {
+  ranked: Set<string>; history: Set<string>; entries: Map<string, BoardEntry>;
+  routes: Map<string, BoardEntry>;
+};
 
 // The date of a published run id: the Sunday of its ISO week, else the zero
 // date. The board holds run ids in `repeats.runs` and in `sources`.
@@ -148,10 +155,15 @@ function boardRunId(value: string): string {
   return value.startsWith("runs/") ? value.slice(5) : value;
 }
 
-function loadBoard(value: string | undefined): Board | null {
+function routeKey(route: string): string {
+  return route.split("#")[0];
+}
+
+function loadBoard(value: string | undefined, provider = "opencode-go"): Board | null {
   if (value === undefined || value === "") return null;
   const board: Board = {
     ranked: new Set<string>(), history: new Set<string>(), entries: new Map<string, BoardEntry>(),
+    routes: new Map<string, BoardEntry>(),
   };
   if (!existsSync(value)) return board;
   let parsed: unknown;
@@ -182,10 +194,15 @@ function loadBoard(value: string | undefined): Board | null {
         }
       }
     }
-    board.entries.set(id, {
-      route: typeof entry.provider_model === "string" ? entry.provider_model : undefined,
+    const route = typeof entry.provider_model === "string"
+      ? routeKey(entry.provider_model)
+      : `${provider}/${id}`;
+    const row: BoardEntry = {
+      route,
       runs,
-    });
+    };
+    board.entries.set(id, row);
+    if (route !== "") board.routes.set(route, row);
   }
   const history = isRecord(parsed.history) ? parsed.history.models : undefined;
   const historyModels = Array.isArray(history) ? history : [];
@@ -230,7 +247,7 @@ function oldestBoardEntry(
   return rows[0] ?? null;
 }
 
-type DayRecord = { date: string; model?: string; run_ids: string[] };
+type DayRecord = { date: string; model?: string; route?: string; plan?: string; run_ids: string[] };
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
@@ -256,7 +273,13 @@ function loadDayRecords(dayDir: string): DayRecord[] {
       || !rec.run_ids.every((id) => typeof id === "string")) {
       fault(`day record ${name} has no date string or run_ids array`);
     }
-    records.push({ date: rec.date, model: rec.model as string | undefined, run_ids: rec.run_ids as string[] });
+    records.push({
+      date: rec.date,
+      model: rec.model as string | undefined,
+      route: typeof rec.route === "string" ? rec.route : undefined,
+      plan: typeof rec.plan === "string" ? rec.plan : undefined,
+      run_ids: rec.run_ids as string[],
+    });
   }
   return records;
 }
@@ -268,12 +291,19 @@ type RunScan = {
   last: Map<string, string>;
   weeks: Map<string, Set<string>>;
   byModel: Map<string, Map<string, string>>;
+  lastRoute: Map<string, string>;
+  weeksRoute: Map<string, Set<string>>;
+  runsByRoute: Map<string, Map<string, string>>;
 };
 
 function scanRuns(runsRoot: string, pricing: GoPricing, rundate: Map<string, string>): RunScan {
   const last = new Map<string, string>();
   const weeks = new Map<string, Set<string>>();
   const byModel = new Map<string, Map<string, string>>();
+  const lastRoute = new Map<string, string>();
+  const weeksRoute = new Map<string, Set<string>>();
+  const runsByRoute = new Map<string, Map<string, string>>();
+  const goProvider = String(pricing.provider ?? "opencode-go");
   for (const name of readdirSync(runsRoot).sort(byteOrder)) {
     const provenancePath = join(runsRoot, name, "artifacts", "provenance.json");
     if (!existsSync(provenancePath) || !statSync(provenancePath).isFile()) continue;
@@ -286,8 +316,27 @@ function scanRuns(runsRoot: string, pricing: GoPricing, rundate: Map<string, str
     if (!isRecord(provenance)) continue;
     const executor = provenance.executor;
     if (!isRecord(executor) || executor.kind !== "opencode") continue;
-    const model = typeof provenance.model === "string" ? resolveGoModelId(provenance.model, pricing) : null;
-    if (model === null) continue;
+    if (typeof provenance.model !== "string" || provenance.model === "") continue;
+    const rawModel = routeKey(provenance.model);
+    let route: string;
+    let model: string | null;
+    if (rawModel.includes("/")) {
+      route = rawModel;
+      const separator = route.indexOf("/");
+      const routeProvider = route.slice(0, separator);
+      const bare = route.slice(separator + 1);
+      if (routeProvider === goProvider) {
+        model = resolveGoModelId(bare, pricing) ?? resolveGoModelId(rawModel, pricing);
+        if (model === null) continue;
+      } else {
+        model = bare;
+      }
+    } else {
+      model = resolveGoModelId(rawModel, pricing);
+      if (model === null) continue;
+      route = `${goProvider}/${model}`;
+    }
+    if (model === "" || route === "") continue;
     if (provenance.arm !== "a" && provenance.arm !== "b") continue;
     if (typeof provenance.track !== "string" || !BENCH_TRACKS.includes(provenance.track as never)) continue;
     const token = WEEK_TOKEN.exec(name);
@@ -299,18 +348,31 @@ function scanRuns(runsRoot: string, pricing: GoPricing, rundate: Map<string, str
     } else {
       date = "0000-00-00";
     }
-    const previous = last.get(model) ?? "";
-    if (date > previous) last.set(model, date);
-    const runs = byModel.get(model) ?? new Map<string, string>();
-    runs.set(name, date);
-    byModel.set(model, runs);
+    const routeProvider = route.slice(0, route.indexOf("/"));
+    if (routeProvider === goProvider) {
+      const previous = last.get(model) ?? "";
+      if (date > previous) last.set(model, date);
+      const runs = byModel.get(model) ?? new Map<string, string>();
+      runs.set(name, date);
+      byModel.set(model, runs);
+      if (token) {
+        const set = weeks.get(model) ?? new Set<string>();
+        set.add(`${token[1]}w${token[2]}`);
+        weeks.set(model, set);
+      }
+    }
+    const previousRoute = lastRoute.get(route) ?? "";
+    if (date > previousRoute) lastRoute.set(route, date);
+    const routeRuns = runsByRoute.get(route) ?? new Map<string, string>();
+    routeRuns.set(name, date);
+    runsByRoute.set(route, routeRuns);
     if (token) {
-      const set = weeks.get(model) ?? new Set<string>();
+      const set = weeksRoute.get(route) ?? new Set<string>();
       set.add(`${token[1]}w${token[2]}`);
-      weeks.set(model, set);
+      weeksRoute.set(route, set);
     }
   }
-  return { last, weeks, byModel };
+  return { last, weeks, byModel, lastRoute, weeksRoute, runsByRoute };
 }
 
 // Run-list mode: the sorted run ids of the OpenCode runs of one model in one
@@ -339,8 +401,14 @@ function runList(args: Args): never {
     if (!isRecord(provenance)) continue;
     const executor = provenance.executor;
     if (!isRecord(executor) || executor.kind !== "opencode") continue;
-    const model = typeof provenance.model === "string" ? resolveGoModelId(provenance.model, pricing) : null;
-    if (model !== args.day_runs) continue;
+    const ref = args.day_runs ?? "";
+    if (typeof provenance.model !== "string") continue;
+    if (ref.includes("/")) {
+      if (routeKey(provenance.model) !== routeKey(ref)) continue;
+    } else {
+      const model = resolveGoModelId(provenance.model, pricing);
+      if (model !== ref) continue;
+    }
     if (provenance.arm !== "a" && provenance.arm !== "b") continue;
     if (typeof provenance.track !== "string" || !BENCH_TRACKS.includes(provenance.track as never)) continue;
     const token = WEEK_TOKEN.exec(name);
@@ -349,6 +417,279 @@ function runList(args: Args): never {
   ids.sort(byteOrder);
   console.log(JSON.stringify(ids));
   process.exit(0);
+}
+
+const ARK_ROUTE = "volcengine-agent-plan/glm-5.3-flash";
+const CLAUDE_RESET_MS = Date.parse("2027-01-05T15:00:00+07:00");
+const BATCH_MODEL_RE = /^[a-z0-9][a-z0-9.-]*$/;
+
+type PlanRouteConfig = {
+  allowedRoutes: string[];
+  routeToPlan: Record<string, string>;
+  planSources: Record<string, string>;
+};
+
+type PlanInput = {
+  config: PlanRouteConfig;
+  status: Record<string, unknown>;
+  skipPlans: Set<string>;
+  excludeRoutes: Set<string>;
+};
+
+type PlanCtx = {
+  input: PlanInput;
+  live: Set<string>;
+  served: Set<string>;
+  publicPriced: (id: string) => boolean;
+  board: Board | null;
+  excluded: Set<string>;
+  week: string;
+  weeksRoute: Map<string, Set<string>>;
+  runsByRoute: Map<string, Map<string, string>>;
+  lastRoute: Map<string, string>;
+  nowMs: number;
+};
+
+type PlanVerdict = {
+  ok: boolean;
+  reason: string;
+  plan: string;
+  canonical: string;
+  source: string;
+};
+
+function splitRoute(route: string): { provider: string; model: string } | null {
+  const base = routeKey(route);
+  const separator = base.indexOf("/");
+  if (separator < 1 || separator === base.length - 1) return null;
+  return { provider: base.slice(0, separator), model: base.slice(separator + 1) };
+}
+
+function routePlan(route: string, config: PlanRouteConfig): string | null {
+  const table = config.routeToPlan;
+  if (typeof table[route] === "string") return table[route];
+  let best = "";
+  for (const key of Object.keys(table)) {
+    if (key.endsWith("/") && route.startsWith(key) && key.length > best.length) best = key;
+  }
+  return best === "" ? null : table[best];
+}
+
+function planInfo(plan: string, config: PlanRouteConfig): { source: string; canonical: string } | null {
+  let source: unknown = config.planSources[plan];
+  let canonical = plan;
+  const seen = new Set<string>([plan]);
+  while (typeof source === "string" && source.startsWith("alias:")) {
+    canonical = source.slice(6);
+    if (seen.has(canonical)) return null;
+    seen.add(canonical);
+    source = config.planSources[canonical];
+  }
+  if (typeof source !== "string" || source === "") return null;
+  return { source, canonical };
+}
+
+function isBannedMiniMaxM3(model: string): boolean {
+  const normalized = model.toLowerCase().replaceAll("_", "-");
+  return normalized === "minimax-m3" || normalized === "minimaxm3";
+}
+
+function isClaudeModel(model: string): boolean {
+  return /claude/i.test(model);
+}
+
+function executorSkipReason(route: string, provider: string): string | null {
+  if (provider === "opencode-go" || provider === "opencode") return null;
+  if (provider === "volcengine-agent-plan") return route === ARK_ROUTE ? null : "unsupported-provider";
+  if (provider === "minimax-cn-coding-plan") return "missing-provider-config";
+  if (provider === "openkodo") return "missing-credential";
+  if (provider === "kimi-code-plan-cn") return "missing-credential";
+  if (provider === "openai") return "credential-expired";
+  if (provider === "opendesign") return "missing-credential";
+  return "unsupported-provider";
+}
+
+function loadPlanInput(args: Args): { input: PlanInput; nowMs: number } | null {
+  if (args.routes === undefined && args.quota === undefined) return null;
+  const routesPath = requireFile(args.routes, "routes");
+  const quotaPath = requireFile(args.quota, "quota");
+  let rawConfig: unknown;
+  let rawStatus: unknown;
+  try {
+    rawConfig = JSON.parse(readFileSync(routesPath, "utf8"));
+  } catch {
+    fault(`the routes file ${routesPath} is not JSON`);
+  }
+  try {
+    rawStatus = JSON.parse(readFileSync(quotaPath, "utf8"));
+  } catch {
+    fault(`the quota file ${quotaPath} is not JSON`);
+  }
+  if (!isRecord(rawConfig)) fault("the routes file must be a JSON object");
+  if (!isRecord(rawStatus)) fault("the quota file must be a JSON object");
+  const allowedRaw = rawConfig.allowedRoutes;
+  const allowedRoutes = Array.isArray(allowedRaw)
+    ? allowedRaw.filter((value): value is string => typeof value === "string")
+    : [];
+  const routeToPlan = isRecord(rawConfig.routeToPlan)
+    ? Object.fromEntries(Object.entries(rawConfig.routeToPlan)
+      .filter(([, value]) => typeof value === "string")) as Record<string, string>
+    : {};
+  const planSources = isRecord(rawConfig.planSources)
+    ? Object.fromEntries(Object.entries(rawConfig.planSources)
+      .filter(([, value]) => typeof value === "string")) as Record<string, string>
+    : {};
+  const splitList = (value: string | undefined): Set<string> => new Set(
+    (value ?? "").split(",").map((entry) => entry.trim()).filter((entry) => entry !== ""),
+  );
+  const now = args.now ?? "0000-01-01T00:00:00Z";
+  return {
+    input: {
+      config: { allowedRoutes, routeToPlan, planSources },
+      status: rawStatus,
+      skipPlans: splitList(args.skip_plan),
+      excludeRoutes: new Set([...splitList(args.exclude_route)].map((route) => routeKey(route))),
+    },
+    nowMs: Date.parse(now),
+  };
+}
+
+function planVerdict(route: string, ctx: PlanCtx, allowTested = false): PlanVerdict {
+  const base = routeKey(route);
+  const parts = splitRoute(base);
+  const fallbackPlan = parts === null ? "" : routePlan(base, ctx.input.config) ?? "";
+  if (parts === null) return { ok: false, reason: "bad-route", plan: fallbackPlan, canonical: "", source: "" };
+  const { provider, model } = parts;
+  const plan = routePlan(base, ctx.input.config);
+  if (isBannedMiniMaxM3(model)) {
+    return { ok: false, reason: "minimax-m3-banned", plan: plan ?? "", canonical: "", source: "" };
+  }
+  const info = plan === null ? null : planInfo(plan, ctx.input.config);
+  const canonical = info?.canonical ?? plan ?? "";
+  const source = info?.source ?? "";
+  const claudePlan = plan !== null && /^claude(?:-|$)/.test(plan);
+  if ((isClaudeModel(model) || claudePlan) && !(Number.isFinite(ctx.nowMs) && ctx.nowMs >= CLAUDE_RESET_MS)) {
+    return { ok: false, reason: "claude-reset", plan: plan ?? "", canonical, source };
+  }
+  if (plan === null) return { ok: false, reason: "no-plan", plan: "", canonical: "", source: "" };
+  if (info === null) return { ok: false, reason: "no-plan-source", plan, canonical, source: "" };
+  const executorReason = executorSkipReason(base, provider);
+  if (executorReason !== null) return { ok: false, reason: executorReason, plan, canonical, source };
+  if (!BATCH_MODEL_RE.test(model)) return { ok: false, reason: "bad-model", plan, canonical, source };
+  if (provider === "opencode" && source !== "free") {
+    return { ok: false, reason: "unsupported-plan", plan, canonical, source };
+  }
+  const statusEntry = isRecord(ctx.input.status[plan])
+    ? ctx.input.status[plan]
+    : isRecord(ctx.input.status[canonical]) ? ctx.input.status[canonical] : null;
+  if (!isRecord(statusEntry)) return { ok: false, reason: "plan-unknown", plan, canonical, source };
+  if (statusEntry.state !== "GO") {
+    return { ok: false, reason: statusEntry.state === "WAIT" ? "plan-wait" : "plan-unknown", plan, canonical, source };
+  }
+  if (source !== "free" && (ctx.input.skipPlans.has(plan) || ctx.input.skipPlans.has(canonical))) {
+    return { ok: false, reason: canonical === "opencode-go" ? "go-guard" : "plan-skipped", plan, canonical, source };
+  }
+  if (provider === "opencode-go") {
+    if (!ctx.live.has(model)) return { ok: false, reason: "not-in-catalog", plan, canonical, source };
+    if (!ctx.served.has(base)) return { ok: false, reason: "not-served", plan, canonical, source };
+    if (!ctx.publicPriced(model)) return { ok: false, reason: "unpriced", plan, canonical, source };
+  } else if (provider === "opencode") {
+    if (!ctx.served.has(base)) return { ok: false, reason: "not-served", plan, canonical, source };
+  }
+  if (ctx.input.excludeRoutes.has(base) || ctx.excluded.has(model)) {
+    return { ok: false, reason: "excluded", plan, canonical, source };
+  }
+  if (ctx.weeksRoute.get(base)?.has(ctx.week)) {
+    return { ok: false, reason: "this-week", plan, canonical, source };
+  }
+  if (!allowTested && (ctx.board?.routes.has(base) || ctx.runsByRoute.has(base))) {
+    return { ok: false, reason: "tested", plan, canonical, source };
+  }
+  return { ok: true, reason: "ok", plan, canonical, source };
+}
+
+type WidenRow = { route: string; model: string; plan: string; decision: "pick" | "skip"; reason?: string };
+type PlanPick = { route: string; model: string; plan: string; source: string };
+
+function routeDue(route: string, ctx: PlanCtx): boolean {
+  const base = routeKey(route);
+  const parts = splitRoute(base);
+  if (parts === null) return false;
+  const { provider, model } = parts;
+  if (!BATCH_MODEL_RE.test(model)) return false;
+  if (executorSkipReason(base, provider) !== null) return false;
+  if (ctx.board?.routes.has(base) || ctx.runsByRoute.has(base)) return false;
+  if (ctx.input.excludeRoutes.has(base) || ctx.excluded.has(model)) return false;
+  if (ctx.weeksRoute.get(base)?.has(ctx.week)) return false;
+  const plan = routePlan(base, ctx.input.config);
+  if (plan === null) return false;
+  const info = planInfo(plan, ctx.input.config);
+  if (info === null) return false;
+  if (provider === "opencode" && info.source !== "free") return false;
+  if (provider === "opencode-go") {
+    if (!ctx.live.has(model) || !ctx.served.has(base) || !ctx.publicPriced(model)) return false;
+  } else if (provider === "opencode") {
+    if (!ctx.served.has(base)) return false;
+  } else {
+    return false;
+  }
+  return true;
+}
+
+function widenCandidates(ctx: PlanCtx): { rows: WidenRow[]; pick: PlanPick | null; due: boolean } {
+  const routes: string[] = [];
+  for (const raw of ctx.input.config.allowedRoutes) {
+    const route = routeKey(raw);
+    if (route !== "" && !routes.includes(route)) routes.push(route);
+  }
+  const rows: WidenRow[] = [];
+  let pick: PlanPick | null = null;
+  let due = false;
+  for (const route of routes) {
+    const parts = splitRoute(route);
+    const model = parts?.model ?? "";
+    const plan = planForRouteOrEmpty(route, ctx.input.config);
+    if (routeDue(route, ctx)) due = true;
+    const verdict = planVerdict(route, ctx);
+    if (verdict.ok) {
+      if (pick === null) pick = { route, model, plan: verdict.plan, source: verdict.source };
+      rows.push({ route, model, plan: verdict.plan, decision: "pick" });
+    } else {
+      rows.push({ route, model, plan, decision: "skip", reason: verdict.reason });
+    }
+  }
+  return { rows, pick, due };
+}
+
+function planForRouteOrEmpty(route: string, config: PlanRouteConfig): string {
+  return routePlan(route, config) ?? "";
+}
+
+function oldestPlanEntry(ctx: PlanCtx, provider: string): { model: string; route: string; date: string } | null {
+  if (ctx.board === null) return null;
+  const rows: Array<{ model: string; route: string; date: string }> = [];
+  for (const [id, entry] of ctx.board.entries) {
+    const route = routeKey(entry.route ?? `${provider}/${id}`);
+    const verdict = planVerdict(route, ctx, true);
+    if (!verdict.ok) continue;
+    let date = ctx.lastRoute.get(route) ?? "0000-00-00";
+    for (const [runId, published] of entry.runs) {
+      const runDate = ctx.runsByRoute.get(route)?.get(runId) ?? published;
+      if (runDate > date) date = runDate;
+    }
+    for (const [runId, runDate] of ctx.runsByRoute.get(route) ?? []) {
+      if (runDate > date) date = runDate;
+    }
+    if (date === "0000-00-00") continue;
+    const parts = splitRoute(route);
+    rows.push({ model: parts?.model ?? id, route, date });
+  }
+  rows.sort((a, b) => {
+    if (a.date !== b.date) return a.date < b.date ? -1 : 1;
+    const modelOrder = byteOrder(a.model, b.model);
+    return modelOrder !== 0 ? modelOrder : byteOrder(a.route, b.route);
+  });
+  return rows[0] ?? null;
 }
 
 function selection(args: Args): never {
@@ -360,6 +701,7 @@ function selection(args: Args): never {
   const excluded = new Set(
     (args.exclude ?? "").split(",").map((id) => id.trim()).filter((id) => id !== ""),
   );
+  const planLoaded = loadPlanInput(args);
 
   let pricing: GoPricing;
   try {
@@ -412,7 +754,9 @@ function selection(args: Args): never {
   // D26: the selector resumes from the day record only when the exclude list
   // is empty. A day record with a non-empty exclude list gives a new choice.
   if (today && excluded.size === 0) {
-    const resume = { schema: 1, date, week, model: today.model, reason: "resume" };
+    const resume: Record<string, unknown> = { schema: 1, date, week, model: today.model, reason: "resume" };
+    if (today.route !== undefined) resume.route = today.route;
+    if (today.plan !== undefined) resume.plan = today.plan;
     console.log(JSON.stringify(resume));
     console.error(`DAILY_PICK date=${date} model=${today.model} reason=resume`);
     process.exit(0);
@@ -426,7 +770,21 @@ function selection(args: Args): never {
     }
   }
 
-  const { last, weeks, byModel } = scanRuns(runsRoot, pricing, rundate);
+  const { last, weeks, byModel, lastRoute, weeksRoute, runsByRoute } = scanRuns(runsRoot, pricing, rundate);
+  const board = loadBoard(args.board, provider);
+  const planCtx: PlanCtx | null = planLoaded === null ? null : {
+    input: planLoaded.input,
+    live: new Set(live),
+    served,
+    publicPriced,
+    board,
+    excluded,
+    week,
+    weeksRoute,
+    runsByRoute,
+    lastRoute,
+    nowMs: planLoaded.nowMs,
+  };
 
   // A served model matches an exact line <provider>/<id>; a substring is a
   // defect (case 6.1.11). The excluded lists sort in byte order.
@@ -543,14 +901,17 @@ function selection(args: Args): never {
     return byteOrder(a, b);
   };
 
-  const board = loadBoard(args.board);
   const candidates = priced.filter((id) => onList(id) && onHighUse(id));
   const thisWeek = candidates.filter((id) => weeks.get(id)?.has(week)).sort(byteOrder);
   // Newness of D26: not in `models[].id` of the board. A history model counts
   // as new. Without the board flag every list candidate counts as new.
   const newCandidates = (board === null ? candidates : candidates.filter((id) => !board.ranked.has(id)))
     .filter((id) => !excluded.has(id));
-  const eligible = newCandidates.filter((id) => !weeks.get(id)?.has(week));
+  const eligibleBeforePlan = newCandidates.filter((id) => !weeks.get(id)?.has(week));
+  let eligible = eligibleBeforePlan;
+  if (planCtx !== null) {
+    eligible = eligible.filter((id) => planVerdict(`${provider}/${id}`, planCtx).ok);
+  }
   eligible.sort(byListKey);
   const untested = eligible.filter((id) => !last.has(id));
 
@@ -570,17 +931,30 @@ function selection(args: Args): never {
   const blocked = new Set([
     ...excluded, ...unpriced, ...gone, ...unservable, ...thisWeek, ...retestThisWeek,
   ]);
-  const retest = pick === null
-    ? oldestBoardEntry(board, provider, freeModel, blocked, rundate, byModel)
-    : null;
-  const selected = pick ?? retest?.model ?? null;
+  const widen = planCtx !== null && pick === null
+    ? widenCandidates(planCtx)
+    : { rows: [] as WidenRow[], pick: null as PlanPick | null, due: false };
+  const widenPick = widen.pick;
+  const retest = planCtx !== null
+    ? pick === null && widenPick === null ? oldestPlanEntry(planCtx, provider) : null
+    : pick === null ? oldestBoardEntry(board, provider, freeModel, blocked, rundate, byModel) : null;
+  const selected = pick ?? widenPick?.model ?? retest?.model ?? null;
+  const route = pick !== null
+    ? `${provider}/${pick}`
+    : widenPick?.route ?? retest?.route ?? null;
+  let plan: string | null = widenPick?.plan ?? null;
+  if (plan === null && planCtx !== null && route !== null) {
+    const verdict = planVerdict(route, planCtx, true);
+    plan = verdict.plan === "" ? null : verdict.plan;
+  }
   const reason = pick !== null
     ? (last.has(pick) ? "stalest" : "untested")
-    : retest !== null ? "retest" : "none";
+    : widenPick !== null ? "widen" : retest !== null ? "retest" : "none";
   const lastTest = retest !== null ? retest.date : pick !== null ? last.get(pick) ?? null : null;
+  const rowOnBoard = selected !== null && board !== null && reason !== "widen" && board.ranked.has(selected);
   const group = selected === null || board === null
     ? 0
-    : board.ranked.has(selected) ? 3 : board.history.has(selected) ? 2 : 1;
+    : rowOnBoard ? 3 : board.history.has(selected) ? 2 : 1;
   const isNew = group === 1 || group === 2;
   const output: Record<string, unknown> = {
     schema: 1,
@@ -597,13 +971,27 @@ function selection(args: Args): never {
     output.group = group;
     output.new = isNew;
   }
-  if (retest !== null) output.route = retest.route;
+  if (planCtx !== null) {
+    if (route !== null) output.route = route;
+    if (plan !== null) output.plan = plan;
+    output.widen = widen.rows;
+    if (selected === null) {
+      const due = widen.due || eligibleBeforePlan.length > 0;
+      output.plan_reason = due ? "no-plan-room" : "nothing-due";
+    }
+  } else if (retest !== null) {
+    output.route = retest.route;
+  }
   console.log(JSON.stringify(output));
   let line = `DAILY_PICK date=${date} model=${selected ?? "none"} reason=${reason}`
     + ` last_test=${lastTest ?? "none"} candidates=${candidates.length}`
     + ` eligible=${eligible.length} untested=${untested.length}`;
   if (board !== null && selected !== null) {
     line += ` group=${group} new=${isNew ? "yes" : "no"}`;
+  }
+  if (planCtx !== null) {
+    if (route !== null) line += ` route=${route}`;
+    if (plan !== null) line += ` plan=${plan}`;
   }
   console.error(line);
   process.exit(selected === null ? 3 : 0);

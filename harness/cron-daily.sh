@@ -21,7 +21,10 @@
 # BENCH_DAILY_PUBLISH, BENCH_DAILY_LOCK, BENCH_DAILY_QUOTA_CMD,
 # BENCH_DAILY_BATCH, BENCH_DAILY_POST, BENCH_DAILY_SELECT,
 # BENCH_DAILY_NOTIFY_CMD, BENCH_DAILY_PM_CONFIG, BENCH_DAILY_CGROUP_FILE, and
-# BENCH_DAILY_NOTIFY_LIVE. BENCH_DAILY_NOTIFY_CMD names an executable. The job
+# BENCH_DAILY_NOTIFY_LIVE, BENCH_DAILY_ROUTES_CONFIG,
+# BENCH_DAILY_PLAN_STATUS_CMD, BENCH_DAILY_RA_QUOTA_BIN,
+# BENCH_DAILY_CHECK_NOW, and BENCH_DAILY_PLAN_MODE.
+# BENCH_DAILY_NOTIFY_CMD names an executable. The job
 # runs it with the notice line as its only argument. Without it, the real send
 # runs only in the timer unit (the cgroup file holds lending-desk-daily.service)
 # or with BENCH_DAILY_NOTIFY_LIVE=1, which marks the line HAND (D20).
@@ -77,13 +80,19 @@ if [ "$DRY_RUN" = "1" ]; then SKIP_RC=0; fi
 # Otherwise the job keeps the single-model flow and the notice fields of
 # Phase 6, so the older tests stay byte-for-byte.
 LIST_MODE=0
+PLAN_MODE=0
 MODEL=""
+ROUTE=""
+PLAN=""
+PICK_REASON=""
 NEW_FLAG="no"
 BOARD=""
 BOARD_NEW=0
 DUE=0
 LOCAL_DATE=""
 EXCLUDED=""
+EXCLUDED_ROUTES=""
+SKIP_PLANS=""
 MODELS_RAN=0
 # FR-25: 1 on a pinned skip day; the job then refreshes the evidence file.
 SKIP_DAY=0
@@ -175,6 +184,7 @@ mkdir -p "$TMP_DIR"
 PUBLISH_DIR="$TMP_DIR/daily-publication"
 PUBLISH_DIFF="$TMP_DIR/daily-publish-diff-$$"
 PICK_OUT="$TMP_DIR/daily-pick-$$"
+PLAN_STATUS_FILE="$TMP_DIR/daily-plan-status-$$"
 RUNLIST_OUT="$TMP_DIR/daily-runlist-$$"
 CATALOG_TMP="$TMP_DIR/daily-catalog-$$"
 WATCH_TMP="$TMP_DIR/daily-watch-$$"
@@ -199,7 +209,13 @@ daily_notify() {
   # with the model. The list mode appends them; Phase 6 lines stay as they were.
   if [ "$LIST_MODE" = "1" ]; then
     BOARD_NEW="$(board_count "$BOARD")"
-    fields=" model=${MODEL:-none} new=$NEW_FLAG board=$BOARD_NEW due=$DUE"
+    fields=""
+    if [ -n "${ROUTE:-}" ]; then fields=" route=$ROUTE"; fi
+    if [ -n "${PLAN:-}" ]; then fields+=" plan=$PLAN"; fi
+    fields+=" model=${MODEL:-none} new=$NEW_FLAG board=$BOARD_NEW due=$DUE"
+    case "$PICK_REASON" in
+      widen|retest) fields+=" reason=$PICK_REASON" ;;
+    esac
   fi
   if [ "$rc" -eq 0 ] && [ "$PUSH_DONE" = "1" ]; then
     line="lending-desk-daily PUBLISH $DAY $PUSH_NEW range=$PUSH_OLD..$PUSH_NEW commits=$PUSH_COMMITS rows=$rows$fields"
@@ -286,7 +302,7 @@ try {
 # so a signal stop sends its line too.
 daily_exit() {
   local rc=$?
-  rm -f "$PICK_OUT" "$RUNLIST_OUT" "$CATALOG_TMP" "$SERVED_TMP" "$MSG_FILE" "$RECORD_TMP" "$SELFCHECK_MARKER" "$PUBLISH_DIFF" 2>/dev/null
+  rm -f "$PICK_OUT" "$PLAN_STATUS_FILE" "$RUNLIST_OUT" "$CATALOG_TMP" "$SERVED_TMP" "$MSG_FILE" "$RECORD_TMP" "$SELFCHECK_MARKER" "$PUBLISH_DIFF" 2>/dev/null
 rm -rf "$PUBLISH_SCAN"
   publication_worktree_remove
   opencode_host_cleanup
@@ -539,6 +555,7 @@ send_notice() {
 after_model() {
   MODELS_RAN=$((MODELS_RAN + 1))
   if [ -n "$MODEL" ]; then EXCLUDED="${EXCLUDED:+$EXCLUDED,}$MODEL"; fi
+  if [ -n "$ROUTE" ]; then EXCLUDED_ROUTES="${EXCLUDED_ROUTES:+$EXCLUDED_ROUTES,}$ROUTE"; fi
   if [ "$LIST_MODE" = "1" ] && [ "$MODELS_RAN" -ge "$MAX_MODELS" ]; then
     echo "DAILY STOP max-models $MODELS_RAN"
     echo "DAILY END $(date -Is)"
@@ -557,8 +574,23 @@ no_model_end() {
     exit 0
   fi
   if [ "$LIST_MODE" = "1" ]; then
-    echo "DAILY SKIP no high-use model"
-    SKIP_REASON="no high-use model"
+    local plan_reason=""
+    plan_reason="$(node -e '
+try {
+  const pick = JSON.parse(require("node:fs").readFileSync(process.argv[1], "utf8"));
+  if (pick && typeof pick.plan_reason === "string") process.stdout.write(pick.plan_reason);
+} catch {}
+' "$PICK_OUT" 2>/dev/null || true)"
+    if [ "$PLAN_MODE" = "1" ] && [ "$plan_reason" = "nothing-due" ]; then
+      echo "DAILY SKIP nothing due"
+      SKIP_REASON="nothing due"
+    elif [ "$PLAN_MODE" = "1" ] && [ "$plan_reason" = "no-plan-room" ]; then
+      echo "DAILY SKIP no plan has room"
+      SKIP_REASON="no plan has room"
+    else
+      echo "DAILY SKIP no high-use model"
+      SKIP_REASON="no high-use model"
+    fi
   else
     echo "DAILY SKIP no eligible model"
     SKIP_REASON="no eligible model"
@@ -776,6 +808,64 @@ elif [ ! -s "$SERVED" ]; then
   exit 1
 fi
 
+# ---- Plan room (ra-quota status) -----------------------------------------------
+# The picker takes the next due route whose plan is GO. The tests that set a
+# selector seam without a plan seam keep the older selector contract.
+ROUTES_CONFIG="${BENCH_DAILY_ROUTES_CONFIG:-$HOME/.config/ra-quota/routes.json}"
+PLAN_FAKE=0
+if [ -n "${BENCH_DAILY_SELECT:-}" ] || [ -n "${VITEST:-}" ]; then
+  if [ -z "${BENCH_DAILY_PLAN_STATUS_CMD:-}" ] && [ -z "${BENCH_DAILY_ROUTES_CONFIG:-}" ] \
+    && [ "${BENCH_DAILY_PLAN_MODE:-}" != "1" ]; then
+    PLAN_FAKE=1
+  fi
+fi
+if [ "$PLAN_FAKE" -eq 0 ]; then
+  if [ ! -r "$ROUTES_CONFIG" ]; then
+    daily_fail "plan status: the routes file $ROUTES_CONFIG is missing"
+    echo "DAILY END $(date -Is)"
+    exit 1
+  fi
+  if ! node -e '
+const fs = require("node:fs");
+try {
+  const doc = JSON.parse(fs.readFileSync(process.argv[1], "utf8"));
+  if (!doc || typeof doc !== "object" || Array.isArray(doc)) process.exit(1);
+} catch { process.exit(1); }
+' "$ROUTES_CONFIG" 2>/dev/null; then
+    daily_fail "plan status: the routes file $ROUTES_CONFIG is not valid JSON"
+    echo "DAILY END $(date -Is)"
+    exit 1
+  fi
+  PLAN_RC=0
+  if [ -n "${BENCH_DAILY_PLAN_STATUS_CMD:-}" ]; then
+    "$BENCH_DAILY_PLAN_STATUS_CMD" > "$PLAN_STATUS_FILE" 2>/dev/null || PLAN_RC=$?
+  else
+    RA_QUOTA_BIN="${BENCH_DAILY_RA_QUOTA_BIN:-$(command -v ra-quota || true)}"
+    if [ -n "$RA_QUOTA_BIN" ] && [ -x "$RA_QUOTA_BIN" ]; then
+      timeout 90 "$RA_QUOTA_BIN" --fresh status --json > "$PLAN_STATUS_FILE" 2>/dev/null || PLAN_RC=$?
+    else
+      PLAN_RC=127
+    fi
+  fi
+  if [ "$PLAN_RC" -ne 0 ] || [ ! -s "$PLAN_STATUS_FILE" ]; then
+    daily_fail "plan status: the quota read failed"
+    echo "DAILY END $(date -Is)"
+    exit 1
+  fi
+  if ! node -e '
+const fs = require("node:fs");
+try {
+  const doc = JSON.parse(fs.readFileSync(process.argv[1], "utf8"));
+  if (!doc || typeof doc !== "object" || Array.isArray(doc)) process.exit(1);
+} catch { process.exit(1); }
+' "$PLAN_STATUS_FILE" 2>/dev/null; then
+    daily_fail "plan status: the quota answer is not valid JSON"
+    echo "DAILY END $(date -Is)"
+    exit 1
+  fi
+  PLAN_MODE=1
+fi
+
 # ---- Selection -----------------------------------------------------------------
 # A selector seam supports exit-code tests. Production uses daily-pick.ts. The
 # job always passes the board file (D23), and the tried models as the exclude
@@ -786,6 +876,12 @@ select_model() {
     --runs-root "$RUNS_ROOT" --pricing "$PRICING" --day-dir "$DAYS_DIR")
   if [ -n "$BOARD" ]; then pick_args+=(--board "$BOARD"); fi
   if [ -n "$EXCLUDED" ]; then pick_args+=(--exclude "$EXCLUDED"); fi
+  if [ "$PLAN_MODE" -eq 1 ]; then
+    pick_args+=(--routes "$ROUTES_CONFIG" --quota "$PLAN_STATUS_FILE"
+      --now "${BENCH_DAILY_CHECK_NOW:-$(date -Is)}")
+    if [ -n "$SKIP_PLANS" ]; then pick_args+=(--skip-plan "$SKIP_PLANS"); fi
+    if [ -n "$EXCLUDED_ROUTES" ]; then pick_args+=(--exclude-route "$EXCLUDED_ROUTES"); fi
+  fi
   if [ -n "${BENCH_DAILY_SELECT:-}" ]; then
     "$BENCH_DAILY_SELECT" "${pick_args[@]}" > "$PICK_OUT" || SELECT_RC=$?
   else
@@ -797,6 +893,8 @@ select_model() {
 # Read from the seam or from the OpenChamber local endpoint. A live read uses
 # only the first instance port and only GET /api/quota/opencode-go.
 guard_read() {
+  local quiet="${1:-0}"
+  guard_note() { [ "$quiet" = "1" ] || echo "$1"; }
   local raw="" rc=0 port="" parse="" weekly_state="" weekly_value="" monthly_state="" monthly_value="" comparison="" comparison_rc=0
   if [ -n "${BENCH_DAILY_QUOTA_CMD:-}" ]; then
     raw="$("$BENCH_DAILY_QUOTA_CMD")" || rc=$?
@@ -820,7 +918,7 @@ let s = ""; process.stdin.on("data", c => s += c); process.stdin.on("end", () =>
     fi
   fi
   if [ "$rc" -ne 0 ] || [ -z "${raw//[[:space:]]/}" ]; then
-    echo "DAILY SKIP go-guard: read failed"
+    guard_note "DAILY SKIP go-guard: read failed"
     GUARD_STOP="read failed"
     return 1
   fi
@@ -843,7 +941,7 @@ let s = ""; process.stdin.on("data", c => s += c); process.stdin.on("end", () =>
 ')" || parse="read-failed"
   case "$parse" in
     read-failed)
-      echo "DAILY SKIP go-guard: read failed"
+      guard_note "DAILY SKIP go-guard: read failed"
       GUARD_STOP="read failed"
       return 1
       ;;
@@ -851,18 +949,18 @@ let s = ""; process.stdin.on("data", c => s += c); process.stdin.on("end", () =>
   IFS=$'\t' read -r weekly_state weekly_value monthly_state monthly_value <<< "$parse"
   case "$weekly_state" in
     missing)
-      echo "DAILY SKIP go-guard: missing field"
+      guard_note "DAILY SKIP go-guard: missing field"
       GUARD_STOP="missing field"
       return 1
       ;;
     invalid)
-      echo "DAILY SKIP go-guard: not a number"
+      guard_note "DAILY SKIP go-guard: not a number"
       GUARD_STOP="not a number"
       return 1
       ;;
     valid) ;;
     *)
-      echo "DAILY SKIP go-guard: read failed"
+      guard_note "DAILY SKIP go-guard: read failed"
       GUARD_STOP="read failed"
       return 1
       ;;
@@ -876,34 +974,34 @@ if (n > 80) { process.stdout.write("above-80"); process.exit(2); }
 process.stdout.write("within");
 ' )" || comparison_rc=$?
   if [ "$comparison_rc" -eq 1 ] && [ "$comparison" = "below-zero" ]; then
-    echo "DAILY SKIP go-guard: weekly value $weekly_value is below 0"
+    guard_note "DAILY SKIP go-guard: weekly value $weekly_value is below 0"
     GUARD_STOP="weekly value $weekly_value is below 0"
     return 1
   fi
   if [ "$comparison_rc" -eq 2 ] && [ "$comparison" = "above-80" ]; then
-    echo "DAILY SKIP go-guard: weekly used $weekly_value percent"
+    guard_note "DAILY SKIP go-guard: weekly used $weekly_value percent"
     GUARD_STOP="weekly used $weekly_value percent"
     return 1
   fi
   if [ "$comparison_rc" -ne 0 ] || [ "$comparison" != "within" ]; then
-    echo "DAILY SKIP go-guard: read failed"
+    guard_note "DAILY SKIP go-guard: read failed"
     GUARD_STOP="read failed"
     return 1
   fi
   case "$monthly_state" in
     missing)
-      echo "DAILY SKIP go-guard: monthly missing field"
+      guard_note "DAILY SKIP go-guard: monthly missing field"
       GUARD_STOP="monthly missing field"
       return 1
       ;;
     invalid)
-      echo "DAILY SKIP go-guard: monthly not a number"
+      guard_note "DAILY SKIP go-guard: monthly not a number"
       GUARD_STOP="monthly not a number"
       return 1
       ;;
     valid) ;;
     *)
-      echo "DAILY SKIP go-guard: read failed"
+      guard_note "DAILY SKIP go-guard: read failed"
       GUARD_STOP="read failed"
       return 1
       ;;
@@ -917,17 +1015,17 @@ if (n > 80) { process.stdout.write("above-80"); process.exit(2); }
 process.stdout.write("within");
 ' )" || comparison_rc=$?
   if [ "$comparison_rc" -eq 1 ] && [ "$comparison" = "below-zero" ]; then
-    echo "DAILY SKIP go-guard: monthly value $monthly_value is below 0"
+    guard_note "DAILY SKIP go-guard: monthly value $monthly_value is below 0"
     GUARD_STOP="monthly value $monthly_value is below 0"
     return 1
   fi
   if [ "$comparison_rc" -eq 2 ] && [ "$comparison" = "above-80" ]; then
-    echo "DAILY SKIP go-guard: monthly used $monthly_value percent"
+    guard_note "DAILY SKIP go-guard: monthly used $monthly_value percent"
     GUARD_STOP="monthly used $monthly_value percent"
     return 1
   fi
   if [ "$comparison_rc" -ne 0 ] || [ "$comparison" != "within" ]; then
-    echo "DAILY SKIP go-guard: read failed"
+    guard_note "DAILY SKIP go-guard: read failed"
     GUARD_STOP="read failed"
     return 1
   fi
@@ -951,12 +1049,53 @@ let s = ""; process.stdin.on("data", c => s += c); process.stdin.on("end", () =>
 });
 ')" || pace="pace read failed"
   if [ -n "$pace" ]; then
-    echo "DAILY SKIP go-guard: $pace"
+    guard_note "DAILY SKIP go-guard: $pace"
     GUARD_STOP="$pace"
     return 1
   fi
-  echo "DAILY GO-GUARD weekly=$weekly_value monthly=$monthly_value"
+  guard_note "DAILY GO-GUARD weekly=$weekly_value monthly=$monthly_value"
   return 0
+}
+
+plan_is_paid_go() {
+  local plan="$1"
+  [ -n "$plan" ] || return 1
+  [ "$PLAN_MODE" -eq 1 ] || return 1
+  node -e '
+const fs = require("node:fs");
+try {
+  const cfg = JSON.parse(fs.readFileSync(process.argv[1], "utf8"));
+  const sources = cfg && typeof cfg.planSources === "object" && !Array.isArray(cfg.planSources) ? cfg.planSources : {};
+  let canonical = process.argv[2];
+  let source = sources[canonical];
+  const seen = new Set([canonical]);
+  while (typeof source === "string" && source.startsWith("alias:")) {
+    canonical = source.slice(6);
+    if (seen.has(canonical)) process.exit(1);
+    seen.add(canonical);
+    source = sources[canonical];
+  }
+  process.exit(source === "quota" && canonical === "opencode-go" ? 0 : 1);
+} catch { process.exit(1); }
+' "$ROUTES_CONFIG" "$plan" 2>/dev/null
+}
+
+plan_of_route() {
+  local route="$1"
+  node -e '
+const fs = require("node:fs");
+try {
+  const cfg = JSON.parse(fs.readFileSync(process.argv[1], "utf8"));
+  const table = cfg && typeof cfg.routeToPlan === "object" && !Array.isArray(cfg.routeToPlan) ? cfg.routeToPlan : {};
+  const route = process.argv[2].split("#")[0];
+  if (typeof table[route] === "string") { process.stdout.write(table[route]); process.exit(0); }
+  let best = "";
+  for (const key of Object.keys(table)) {
+    if (key.endsWith("/") && route.startsWith(key) && key.length > best.length) best = key;
+  }
+  if (best !== "" && typeof table[best] === "string") process.stdout.write(table[best]);
+} catch {}
+' "$ROUTES_CONFIG" "$route" 2>/dev/null
 }
 
 # ---- The catch-up loop (D22, D26, D27) -------------------------------------------
@@ -964,6 +1103,9 @@ let s = ""; process.stdin.on("data", c => s += c); process.stdin.on("end", () =>
 # passes before the model, the local time is before the last start, and fewer
 # than the maximum number of models ran.
 while :; do
+  ROUTE=""
+  PLAN=""
+  PICK_REASON=""
   select_model
   SKIP_DAY=0
   if [ "$SELECT_RC" -eq 3 ]; then
@@ -983,6 +1125,52 @@ process.stdout.write(JSON.parse(require("node:fs").readFileSync(process.argv[1],
   PICK_REASON="$(node -e '
 process.stdout.write(String(JSON.parse(require("node:fs").readFileSync(process.argv[1], "utf8")).reason ?? ""));
 ' "$PICK_OUT")"
+  if [ "$PLAN_MODE" -eq 1 ]; then
+    ROUTE="$(node -e '
+process.stdout.write(String(JSON.parse(require("node:fs").readFileSync(process.argv[1], "utf8")).route ?? ""));
+' "$PICK_OUT")"
+    PLAN="$(node -e '
+process.stdout.write(String(JSON.parse(require("node:fs").readFileSync(process.argv[1], "utf8")).plan ?? ""));
+' "$PICK_OUT")"
+    if [ -z "$ROUTE" ] && [ -n "$MODEL" ]; then
+      PICK_PROVIDER="$(node -e '
+const p = JSON.parse(require("node:fs").readFileSync(process.argv[1], "utf8"));
+process.stdout.write(String(p.provider || "opencode-go"));
+' "$PRICING" 2>/dev/null || true)"
+      ROUTE="${PICK_PROVIDER:-opencode-go}/$MODEL"
+    fi
+    if [ -z "$PLAN" ] && [ -n "$ROUTE" ]; then
+      PLAN="$(plan_of_route "$ROUTE")"
+    fi
+    if [ -n "$ROUTE" ]; then
+      case "$ROUTE" in
+        */"$MODEL") ;;
+        *)
+          echo "DAILY SKIP invalid selection: route model mismatch"
+          SKIP_REASON="invalid selection: route model mismatch"
+          echo "DAILY END $(date -Is)"
+          exit "$SKIP_RC"
+          ;;
+      esac
+      if [ -n "$PLAN" ] && plan_is_paid_go "$PLAN"; then
+        case ",$SKIP_PLANS," in
+          *",$PLAN,"*) ;;
+          *)
+            if ! guard_read 1; then
+              GUARD_STOP=""
+              if [ -z "$SKIP_PLANS" ]; then SKIP_PLANS="$PLAN"; else SKIP_PLANS="$SKIP_PLANS,$PLAN"; fi
+              case ",$SKIP_PLANS," in
+                *",opencode-go,"*) ;;
+                *) SKIP_PLANS="$SKIP_PLANS,opencode-go" ;;
+              esac
+              echo "DAILY PLAN wait plan=$PLAN reason=go-guard"
+              continue
+            fi
+            ;;
+        esac
+      fi
+    fi
+  fi
   if [ -z "$MODEL" ]; then
     daily_fail "pick: the selector returned no model with exit 0"
     exit 2
@@ -993,11 +1181,22 @@ process.stdout.write(String(JSON.parse(require("node:fs").readFileSync(process.a
     echo "DAILY GO FROZEN until $GO_FREEZE_END"
   fi
   NOTICE_SENT=0
+  BATCH_MODEL="$MODEL"
+  BATCH_PLAN_ARGS=()
+  if [ "$PLAN_MODE" -eq 1 ] && [ -n "$ROUTE" ]; then
+    BATCH_MODEL="$ROUTE"
+    if [ -n "$PLAN" ]; then BATCH_PLAN_ARGS=(--plan "$PLAN"); fi
+  fi
   # The safety net of D26: a pick that ignores the exclude list never runs a
   # model twice in one job run.
   case ",$EXCLUDED," in
     *",$MODEL,"*) no_model_end ;;
   esac
+  if [ "$PLAN_MODE" -eq 1 ] && [ -n "$ROUTE" ]; then
+    case ",$EXCLUDED_ROUTES," in
+      *",$ROUTE,"*) no_model_end ;;
+    esac
+  fi
   fi
   if [ "$SKIP_DAY" -eq 0 ]; then
   if [ "$LIST_MODE" = "1" ]; then
@@ -1013,8 +1212,8 @@ process.stdout.write(String(JSON.parse(require("node:fs").readFileSync(process.a
       exit 0
     fi
     # D26: the chosen model must be on the pick list. The job never falls back
-    # to a model outside the list.
-    if [ "$PICK_REASON" != "retest" ] && ! model_on_list "$MODEL"; then
+    # to a model outside the list, except a validated route pick on another plan.
+    if [ "$PICK_REASON" != "retest" ] && [ "$PICK_REASON" != "widen" ] && ! model_on_list "$MODEL"; then
       echo "DAILY SKIP not high-use: $MODEL"
       SKIP_REASON="not high-use: $MODEL"
       echo "DAILY END $(date -Is)"
@@ -1031,7 +1230,9 @@ process.stdout.write(String(JSON.parse(require("node:fs").readFileSync(process.a
   # One guard read precedes the four planned batch dry runs. It never calls a model.
   if [ "$DRY_RUN" = "1" ]; then
     GUARD_STOP=""
-    if ! guard_read; then
+    NEED_GO_GUARD=1
+    if [ "$PLAN_MODE" -eq 1 ] && ! plan_is_paid_go "$PLAN"; then NEED_GO_GUARD=0; fi
+    if [ "$NEED_GO_GUARD" -eq 1 ] && ! guard_read; then
       echo "DAILY DRY-RUN planned=0"
       echo "DAILY END $(date -Is)"
       exit 0
@@ -1043,7 +1244,7 @@ process.stdout.write(String(JSON.parse(require("node:fs").readFileSync(process.a
     fi
     PLANNED=0
     for track in build bugfix tests change; do
-      track_out="$(BENCH_TRACK="$track" "$BATCH" --dry-run --model "$MODEL" 2>&1)" || {
+      track_out="$(BENCH_TRACK="$track" "$BATCH" --dry-run --model "$BATCH_MODEL" "${BATCH_PLAN_ARGS[@]}" 2>&1)" || {
         daily_fail "dry-run: the $track batch dry run failed"
         exit 1
       }
@@ -1112,14 +1313,16 @@ fs.writeFileSync(process.argv[2], JSON.stringify(pick, null, 2) + "\n");
   export BENCH_SELFCHECK_MARKER="$SELFCHECK_MARKER"
   rm -f "$BENCH_SELFCHECK_MARKER"
   for track in build bugfix tests change; do
-    if ! guard_read; then
-      break
+    if [ "$PLAN_MODE" -eq 0 ] || plan_is_paid_go "$PLAN"; then
+      if ! guard_read; then
+        break
+      fi
     fi
     if [ "$GO_FROZEN" = "1" ]; then
       GUARD_STOP="frozen until $GO_FREEZE_END"
       break
     fi
-    BENCH_TRACK="$track" "$BATCH" --model "$MODEL"
+    BENCH_TRACK="$track" "$BATCH" --model "$BATCH_MODEL" "${BATCH_PLAN_ARGS[@]}"
     BATCH_RC=$?
     if [ "$BATCH_RC" -ne 0 ] && [ "$RUNNER_EXIT" -eq 0 ]; then
       RUNNER_EXIT="$BATCH_RC"
@@ -1146,8 +1349,10 @@ fs.writeFileSync(process.argv[2], JSON.stringify(pick, null, 2) + "\n");
 
   # ---- Run list ------------------------------------------------------------------
   RL_RC=0
+  RUNLIST_REF="$MODEL"
+  if [ "$PLAN_MODE" -eq 1 ] && [ -n "$ROUTE" ]; then RUNLIST_REF="$ROUTE"; fi
   "$H/node_modules/.bin/tsx" "$H/daily-pick.ts" \
-    --day-runs "$MODEL" --week "$WEEK" --runs-root "$RUNS_ROOT" --pricing "$PRICING" \
+    --day-runs "$RUNLIST_REF" --week "$WEEK" --runs-root "$RUNS_ROOT" --pricing "$PRICING" \
     > "$RUNLIST_OUT" || RL_RC=$?
   if [ "$RL_RC" -ne 0 ]; then
     daily_fail "run-list: the run list exited $RL_RC"
@@ -1168,7 +1373,9 @@ rec.go_guard_stop = guardText;
 if (process.argv[6] === "1") {
   const pick = JSON.parse(fs.readFileSync(process.argv[7], "utf8"));
   const reason = pick.reason === "resume" ? (rec.reason ?? null) : (pick.reason ?? null);
-  const entry = { model: pick.model ?? rec.model ?? null, reason, run_ids: ids,
+  const entry = { model: pick.model ?? rec.model ?? null, reason,
+    route: pick.route ?? rec.route ?? null, plan: pick.plan ?? rec.plan ?? null,
+    run_ids: ids,
     runner_exit: Number(exitText), go_guard_stop: guardText };
   const models = Array.isArray(rec.models) ? rec.models.slice() : [];
   const last = models.length - 1;
@@ -1388,13 +1595,15 @@ const bare = model.slice(model.lastIndexOf("/") + 1);
 if (!labels.includes(bare)) labels.push(bare);
 }
 const label = labels.length ? labels.join(", ") : pick.model;
-const lines = ["Publish daily " + record.date + " OpenCode Go results: " + label + " (" + reason + ").", ""];
+const series = process.argv[8] === "1" ? "plan results" : "OpenCode Go results";
+const planNote = process.argv[8] === "1" && typeof pick.plan === "string" && pick.plan !== "" ? " on " + pick.plan : "";
+const lines = ["Publish daily " + record.date + " " + series + ": " + label + planNote + " (" + reason + ").", ""];
 const ex = record.excluded ?? {};
 for (const key of ["unpriced", "gone", "unservable"]) {
 if ((ex[key] ?? []).length) lines.push(key.charAt(0).toUpperCase() + key.slice(1) + ": " + ex[key].join(", "));
 }
 fs.writeFileSync(process.argv[3], lines.join("\n") + "\n");
-' "$RECORD" "$PICK_OUT" "$MSG_FILE" "$N_RUNS" "$GUARD_STOP" "$RUNLIST_OUT" "$RUNS_ROOT"
+' "$RECORD" "$PICK_OUT" "$MSG_FILE" "$N_RUNS" "$GUARD_STOP" "$RUNLIST_OUT" "$RUNS_ROOT" "$PLAN_MODE"
 fi
 
 # Fetch before the worktree, so the publication starts at origin/main and no

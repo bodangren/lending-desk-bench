@@ -1008,13 +1008,15 @@ def benchmark_rows(models, catalog, prev_rows_list, current_rev, runs_dir, prote
         if protected and protected.intersection(keep.run_ids(entry)):
             continue
         route = entry.get("provider_model")
-        if not isinstance(route, str) or route == "":
-            key = str(entry.get("id", "unknown")).lower()
-            effort = "unrecorded"
-            routes = []
-        else:
+        key = str(entry.get("id", "unknown")).lower()
+        effort = "unrecorded"
+        routes = []
+        if isinstance(route, str) and route != "":
             key, effort = derive_route(route)
             routes = [route]
+            plan = entry.get("plan")
+            if isinstance(plan, str) and plan != "" and not route.startswith("opencode-go/"):
+                key = (plan + "/" + key).lower()
         canonical, family = catalog_identity(catalog, route) if routes else (None, None)
         usage = entry.get("usage")
         row_tokens = tokens_of(usage) if "usage" in entry else None
@@ -1120,6 +1122,9 @@ def tracks_rows(tracks_doc, catalog, prev_rows_list, current_rev, runs_dir, prot
             else:
                 key, effort = derive_route(route)
                 routes = [route]
+                plan = entry.get("plan")
+                if isinstance(plan, str) and plan != "" and not route.startswith("opencode-go/"):
+                    key = (plan + "/" + key).lower()
             canonical, family = catalog_identity(catalog, route) if routes else (None, None)
             row = make_batch_row(key, canonical, family, effort, role,
                                  suite_id, current_rev, None, routes)

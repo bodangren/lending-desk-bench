@@ -79,24 +79,46 @@ esac
 # (the meta tests inherit the environment; anti-pattern A11).
 PIN_MODEL=""
 PIN_MODEL_SET=0
+PIN_PLAN=""
+PIN_PLAN_SET=0
 _pin_prev=""
+_plan_prev=""
 for _arg in "$@"; do
   if [ "$_pin_prev" = "1" ]; then
     PIN_MODEL="$_arg"
     PIN_MODEL_SET=1
     _pin_prev=""
+  elif [ "$_plan_prev" = "1" ]; then
+    PIN_PLAN="$_arg"
+    PIN_PLAN_SET=1
+    _plan_prev=""
   elif [ "$_arg" = "--model" ]; then
     _pin_prev="1"
+  elif [ "$_arg" = "--plan" ]; then
+    _plan_prev="1"
   fi
 done
 if [ -n "$_pin_prev" ]; then
   echo "--model requires a value" >&2
   exit 2
 fi
+if [ -n "$_plan_prev" ]; then
+  echo "--plan requires a value" >&2
+  exit 2
+fi
 # The flag decides, not the value: an empty value is a fault, not "no pin".
 # Otherwise --model "" plans the whole work list (spec FR-7, fail closed).
-if [ "$PIN_MODEL_SET" = "1" ] && ! ark_is_ref "$PIN_MODEL" && ! [[ "$PIN_MODEL" =~ ^[a-z0-9][a-z0-9.-]*$ ]]; then
-  echo "--model must match ^[a-z0-9][a-z0-9.-]*\$, got: $PIN_MODEL" >&2
+if [ "$PIN_MODEL_SET" = "1" ]; then
+  if ark_is_ref "$PIN_MODEL" || [[ "$PIN_MODEL" =~ ^(opencode-go|opencode)/[a-z0-9][a-z0-9.-]*$ ]] \
+    || [[ "$PIN_MODEL" =~ ^[a-z0-9][a-z0-9.-]*$ ]]; then
+    :
+  else
+    echo "--model must match ^[a-z0-9][a-z0-9.-]*\$, got: $PIN_MODEL" >&2
+    exit 2
+  fi
+fi
+if [ "$PIN_PLAN_SET" = "1" ] && ! [[ "$PIN_PLAN" =~ ^[a-z0-9][a-z0-9.-]*$ ]]; then
+  echo "--plan must match ^[a-z0-9][a-z0-9.-]*\$, got: $PIN_PLAN" >&2
   exit 2
 fi
 
@@ -170,6 +192,19 @@ if [ -n "$PIN_MODEL" ]; then
     provider="${PIN_MODEL%%/*}"
     pinned_model="${PIN_MODEL#*/}"
     slug="${pinned_model//./-}"
+    if [ "$PIN_PLAN_SET" = "1" ] && [ -n "$PIN_PLAN" ]; then
+      slug="${slug}-${PIN_PLAN//./-}"
+    fi
+    MODELS=("$provider|$pinned_model|$slug")
+    echo "PINNED ROUTE $PIN_MODEL"
+  elif [[ "$PIN_MODEL" == */* ]]; then
+    provider="${PIN_MODEL%%/*}"
+    pinned_model="${PIN_MODEL#*/}"
+    slug="${pinned_model//./-}"
+    if [ "$PIN_PLAN_SET" = "1" ] && [ -n "$PIN_PLAN" ] \
+      && [ "$PIN_PLAN" != "opencode-go" ] && [ "$PIN_PLAN" != "opencode-go-bulk" ]; then
+      slug="${slug}-${PIN_PLAN//./-}"
+    fi
     MODELS=("$provider|$pinned_model|$slug")
     echo "PINNED ROUTE $PIN_MODEL"
   else
