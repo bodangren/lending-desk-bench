@@ -88,6 +88,11 @@ fs.appendFileSync(${JSON.stringify(resolve(temp, "podman-calls.jsonl"))},JSON.st
 fs.writeFileSync(${JSON.stringify(resolve(temp, "stdin-payload"))},stdin);
 fs.writeFileSync(${JSON.stringify(resolve(temp, "podman-started"))},"started");
 if(control.mode !== "entry") {
+  if(Array.isArray(control.files)) for(const file of control.files) {
+    const target = require("node:path").resolve(out, file.path);
+    fs.mkdirSync(require("node:path").dirname(target),{recursive:true});
+    fs.writeFileSync(target, file.content);
+  }
   if(control.mode === "leak") {
     fs.mkdirSync(out+"/executor",{recursive:true});
     fs.writeFileSync(out+"/executor/session-export.json",JSON.stringify({info:{tokens:{output:211}},messages:[{text:"CANARY-ACCESS-1 CANARY-REFRESH-1 org_CANARY1"}]}));
@@ -96,6 +101,7 @@ if(control.mode !== "entry") {
     console.error("CANARY-ACCESS-1 CANARY-REFRESH-1 org_CANARY1");
   }
   if(control.mode === "hold") setTimeout(()=>{},60000);
+  else if(typeof control.exitCode === "number") process.exitCode = control.exitCode;
   else process.exitCode = control.mode === "failure" ? 17 : control.mode === "timeout" ? 124 : 0;
 } else {
 const entry = mounts.find(mount => mount.dst === "/entry/opencode-entry.sh");

@@ -1,10 +1,54 @@
 import { createHash } from "node:crypto";
-import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import { spawnSync } from "node:child_process";
 import { resolve } from "node:path";
 import { once } from "node:events";
 import { describe, expect, it } from "vitest";
-import { captureOpencodeRun, jsonIfPresent, prepareOpencodeRun } from "./opencode-run-fixtures";
+import { captureOpencodeRun, HARNESS, jsonIfPresent, prepareOpencodeRun } from "./opencode-run-fixtures";
 import { calls, CANARIES, leakHits, prepareCredentialBatch, REASON, setExports } from "./opencode-credential-fixtures";
+
+
+const FREE_LIMIT = "Free usage limit reached";
+const REDACTED = "[REDACTED-CONSOLE-CREDENTIAL]";
+
+function freeLimitBody(org: string, extra: Record<string, unknown> = {}) {
+  return JSON.stringify({
+    error: { message: FREE_LIMIT, type: "free_limit" },
+    organization: { id: org },
+    metadata: { organization_id: org },
+    ...extra,
+  });
+}
+
+function freeLimitArtifacts(org = "org_CANARY1", opts: { nested?: boolean; extra?: Record<string, unknown> } = {}) {
+  const body = freeLimitBody(org, opts.extra);
+  const data = opts.nested
+    ? { message: FREE_LIMIT, statusCode: 429, response: { status: 429, body } }
+    : { message: FREE_LIMIT, statusCode: 429, responseBody: body };
+  const event = {
+    type: "error", timestamp: 1792294417504, sessionID: "session-free-limit",
+    error: { name: "APIError", data },
+  };
+  const exported = {
+    info: {
+      id: "session-free-limit",
+      model: { id: "free-model", providerID: "opencode" }, cost: 0,
+      tokens: { input: 0, output: 0, reasoning: 0, cache: { read: 0, write: 0 } },
+      outcome: "error", error: { name: "APIError", data },
+    },
+    messages: [],
+  };
+  return [
+    { path: "session.json", content: JSON.stringify(event) + "\n" },
+    { path: "executor/session-export.json", content: JSON.stringify(exported) + "\n" },
+  ];
+}
+
+function syntheticRun(options: { files: Array<{ path: string; content: string }> }) {
+  const run = prepareOpencodeRun("a");
+  writeFileSync(run.podmanControl, JSON.stringify({ mode: "success", exitCode: 0, ...options }));
+  return run;
+}
 
 describe("OpenCode credential delivery", () => {
   it("streams only the selected Console access payload to Podman stdin, with an inert refresh", () => {
@@ -170,6 +214,130 @@ describe("OpenCode credential delivery", () => {
       } finally { run.cleanup(); }
     }, 60_000);
   }
+
+  it("redacts an organization ID in the known free-limit response without a credential-leak refusal", () => {
+    const run = syntheticRun({ files: freeLimitArtifacts() });
+    try {
+      const result = run.execute(), score = jsonIfPresent(resolve(run.out, "score.json"));
+      expect.soft(score?.valid, "the free-limit response must leave the run a model fault").toBe(false);
+      expect.soft(score?.invalid_reasons ?? [], "the empty output fault must remain").toContain("agent emitted no output tokens");
+      expect.soft(score?.invalid_reasons ?? [], "the organization ID alone must not raise the credential-leak reason").not.toContain("Console credential reached run output");
+      expect.soft(`${result.stdout}${result.stderr}`).not.toContain("Console credential reached run output");
+      expect.soft(leakHits(run, result), "the organization ID must still be redacted everywhere").toEqual([]);
+      const session = readFileSync(resolve(run.out, "session.json"), "utf8");
+      const sessionExport = readFileSync(resolve(run.out, "executor/session-export.json"), "utf8");
+      for (const text of [session, sessionExport]) {
+        expect.soft(text, "the organization ID must remain redacted").not.toContain("org_CANARY1");
+        expect.soft(text.match(new RegExp(REDACTED.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "g")) ?? []).toHaveLength(2);
+        expect.soft(text, "the real provider fault must stay in the artifact").toContain(FREE_LIMIT);
+      }
+      expect.soft(() => JSON.parse(session.trim())).not.toThrow();
+      expect.soft(() => JSON.parse(sessionExport)).not.toThrow();
+    } finally { run.cleanup(); }
+  }, 30_000);
+
+  it("redacts an organization ID in a nested response.body free-limit error", () => {
+    const run = syntheticRun({ files: freeLimitArtifacts("org_CANARY1", { nested: true }) });
+    try {
+      const result = run.execute(), score = jsonIfPresent(resolve(run.out, "score.json"));
+      expect.soft(score?.invalid_reasons ?? [], "a known nested response.body must not raise the credential-leak reason").not.toContain("Console credential reached run output");
+      expect.soft(leakHits(run, result), "the nested response organization ID must still be redacted everywhere").toEqual([]);
+      for (const path of ["session.json", "executor/session-export.json"]) {
+        const text = readFileSync(resolve(run.out, path), "utf8");
+        expect.soft(text, path).not.toContain("org_CANARY1");
+        expect.soft(text, path).toContain(REDACTED);
+        expect.soft(text, path).toContain(FREE_LIMIT);
+      }
+    } finally { run.cleanup(); }
+  }, 30_000);
+
+  it("invalidates an organization ID outside the known error response", () => {
+    const run = syntheticRun({ files: [
+      ...freeLimitArtifacts(),
+      { path: "session.err", content: `diagnostic org_CANARY1\n` },
+    ] });
+    try {
+      const result = run.execute(), score = jsonIfPresent(resolve(run.out, "score.json"));
+      expect.soft(score?.valid, "an organization ID outside the known response must fail closed").toBe(false);
+      expect.soft(score?.invalid_reasons ?? [], "the reason must name the credential leak").toContain("Console credential reached run output");
+      expect.soft(`${result.stdout}${result.stderr}`).toContain("Console credential reached run output");
+      expect.soft(leakHits(run, result), "the outside organization ID must be redacted everywhere").toEqual([]);
+      expect.soft(readFileSync(resolve(run.out, "session.err"), "utf8")).not.toContain("org_CANARY1");
+    } finally { run.cleanup(); }
+  }, 30_000);
+
+  it("invalidates an access token mixed into the known free-limit response", () => {
+    const run = syntheticRun({ files: freeLimitArtifacts("org_CANARY1", { extra: { token: "CANARY-ACCESS-1" } }) });
+    try {
+      const result = run.execute(), score = jsonIfPresent(resolve(run.out, "score.json"));
+      expect.soft(score?.valid, "a real access token inside the response must fail closed").toBe(false);
+      expect.soft(score?.invalid_reasons ?? [], "the reason must name the credential leak").toContain("Console credential reached run output");
+      expect.soft(leakHits(run, result), "both the token and the organization ID must be redacted everywhere").toEqual([]);
+    } finally { run.cleanup(); }
+  }, 30_000);
+
+  it("keeps short scan values fail closed", () => {
+    const run = prepareOpencodeRun("a");
+    try {
+      const auth = structuredClone(run.fake.auth);
+      auth[0].value.access = "^^";
+      setExports(run, [JSON.stringify(auth)]);
+      writeFileSync(run.podmanControl, JSON.stringify({ mode: "success", exitCode: 0, files: [
+        ...freeLimitArtifacts(),
+        { path: "session.err", content: "short token ^^\n" },
+      ] }));
+      const result = run.execute(), score = jsonIfPresent(resolve(run.out, "score.json"));
+      expect.soft(score?.valid, "a short access token must fail closed").toBe(false);
+      expect.soft(score?.invalid_reasons ?? [], "the short token must raise the credential-leak reason").toContain("Console credential reached run output");
+      expect.soft(leakHits(run, result, ["^^", ...CANARIES]), "the short token must be redacted everywhere").toEqual([]);
+    } finally { run.cleanup(); }
+  }, 30_000);
+
+  it("fails closed when scan values are empty", () => {
+    const run = prepareOpencodeRun("a");
+    try {
+      const auth = structuredClone(run.fake.auth);
+      auth[0].value.access = "";
+      auth[0].value.refresh = "inert";
+      auth[0].value.metadata.orgID = "";
+      setExports(run, [JSON.stringify(auth)]);
+      const result = run.execute(), score = jsonIfPresent(resolve(run.out, "score.json"));
+      expect.soft(result.status, "an empty scan must stop the run").not.toBe(0);
+      expect.soft(existsSync(run.podmanCapture), "an empty scan must stop before the agent").toBe(false);
+      expect.soft(score?.valid, "an empty scan must leave the run invalid").toBe(false);
+      expect.soft(`${result.stdout}${result.stderr}`).toContain("scan values are unavailable");
+    } finally { run.cleanup(); }
+  }, 30_000);
+
+  it("keeps an already refused credential-leak run out of published benchmark rows", () => {
+    const temp = mkdtempSync("/tmp/opencode/refused-publish-");
+    try {
+      const refused = resolve(temp, "a-refused-2027w01-r1");
+      const kept = resolve(temp, "a-kept-2027w01-r1");
+      mkdirSync(resolve(refused, "artifacts"), { recursive: true });
+      mkdirSync(resolve(kept, "artifacts"), { recursive: true });
+      writeFileSync(resolve(refused, "artifacts", "score.json"), JSON.stringify({
+        schema: 3, valid: false, trusted: false, publishable: false, rankable: false,
+        invalid_reasons: ["Console credential reached run output"], total: null,
+      }));
+      writeFileSync(resolve(kept, "artifacts", "score.json"), JSON.stringify({
+        schema: 3, valid: true, trusted: true, publishable: true, rankable: true,
+        invalid_reasons: [], total: 77,
+      }));
+      const code = [
+        "import importlib.util, json, sys",
+        "from pathlib import Path",
+        "spec = importlib.util.spec_from_file_location('export_site_data', sys.argv[1])",
+        "mod = importlib.util.module_from_spec(spec)",
+        "spec.loader.exec_module(mod)",
+        "rows = mod.weekly_repeats([Path(sys.argv[2]), Path(sys.argv[3])])",
+        "print(json.dumps({week: sorted(run.name for run, _ in runs) for week, runs in rows.items()}))",
+      ].join("\n");
+      const result = spawnSync("python3", ["-c", code, resolve(HARNESS, "export-site-data.py"), refused, kept], { encoding: "utf8" });
+      expect(result.status, result.stderr).toBe(0);
+      expect(JSON.parse(result.stdout), "a refused run must not enter a published week").toEqual({ "2027w01": ["a-kept-2027w01-r1"] });
+    } finally { rmSync(temp, { recursive: true, force: true }); }
+  }, 30_000);
 
   it("redacts a canary from session output and the export and records an invalid credential-leak reason", () => {
     const run = prepareOpencodeRun("a");

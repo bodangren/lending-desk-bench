@@ -590,26 +590,164 @@ fs.writeFileSync(src, text.slice(0, bi) + (afterEnd === -1 ? "" : after.slice(af
 # makes the run invalid. Paths are printed; values never are.
 scan_credential_leak() {
   local hits
-  if ! hits="$(SCAN_VALUES_JSON="$1" node -e '
-const fs = require("node:fs"), path = require("path");
+  if ! hits="$(SCAN_VALUES_JSON="$1" SCAN_ORG_VALUES_JSON="${2:-[]}" node -e '
+const fs = require("node:fs"), path = require("node:path");
 const root = process.argv[1];
-const values = JSON.parse(process.env.SCAN_VALUES_JSON)
+const all = JSON.parse(process.env.SCAN_VALUES_JSON)
   .filter((value) => typeof value === "string" && value.length > 0);
+if (all.length === 0) process.exit(2);
+const values = [...new Set(all)];
+const orgValues = new Set(
+  JSON.parse(process.env.SCAN_ORG_VALUES_JSON || "[]")
+    .filter((value) => typeof value === "string" && value.length > 0 && values.includes(value))
+);
 const label = "[REDACTED-CONSOLE-CREDENTIAL]";
 const hits = [];
+
+function countIn(text, needle) {
+  let count = 0, at = 0;
+  while (true) {
+    const found = text.indexOf(needle, at);
+    if (found === -1) return count;
+    count += 1;
+    at = found + needle.length;
+  }
+}
+
+function statusOf(obj) {
+  for (const candidate of [
+    obj.statusCode, obj.status,
+    obj.response && obj.response.statusCode, obj.response && obj.response.status,
+  ]) {
+    if (typeof candidate === "number" && Number.isInteger(candidate)) return candidate;
+    if (typeof candidate === "string" && /^\d{3}$/.test(candidate)) return Number(candidate);
+  }
+  return null;
+}
+
+function bodyText(value) {
+  if (typeof value === "string") return value;
+  if (value && typeof value === "object") { try { return JSON.stringify(value); } catch { return ""; } }
+  return "";
+}
+
+function statusFromBody(text) {
+  try {
+    const stack = [JSON.parse(text)];
+    while (stack.length > 0) {
+      const item = stack.pop();
+      if (!item || typeof item !== "object") continue;
+      for (const key of ["statusCode", "status"]) {
+        if (item[key] === 429 || item[key] === "429") return 429;
+      }
+      for (const child of Object.values(item)) {
+        if (child && typeof child === "object") stack.push(child);
+      }
+    }
+  } catch {}
+  return /(?:^|[^0-9])429(?:[^0-9]|$)/.test(text) ? 429 : null;
+}
+
+function collectKnownBodies(node, out, seen, inheritedStatus = null) {
+  if (!node || typeof node !== "object" || seen.has(node)) return;
+  seen.add(node);
+  if (Array.isArray(node)) {
+    for (const item of node) collectKnownBodies(item, out, seen, inheritedStatus);
+    return;
+  }
+  const hasOwnBody = Object.hasOwn(node, "responseBody");
+  const ownBody = hasOwnBody ? node.responseBody : null;
+  const response = node.response && typeof node.response === "object" && !Array.isArray(node.response)
+    ? node.response : null;
+  const hasResponseBody = Boolean(response && Object.hasOwn(response, "body"));
+  const responseBody = hasResponseBody ? response.body : null;
+  const hasBareBody = !hasOwnBody && !hasResponseBody && Object.hasOwn(node, "body");
+  const bareBody = hasBareBody ? node.body : null;
+  const status = statusOf(node) ?? inheritedStatus;
+  for (const candidate of [ownBody, responseBody, bareBody]) {
+    if (candidate === null || candidate === undefined) continue;
+    const text = bodyText(candidate);
+    if (!text) continue;
+    if ((status === 429 || (status === null && statusFromBody(text) === 429))
+      && text.includes("Free usage limit reached")) out.push(text);
+  }
+  for (const [key, child] of Object.entries(node)) {
+    if (key === "responseBody") continue;
+    if (response && child === response) {
+      for (const [rkey, rchild] of Object.entries(response)) {
+        if (rkey === "body") continue;
+        if (rchild && typeof rchild === "object") collectKnownBodies(rchild, out, seen, status);
+      }
+      continue;
+    }
+    if ((hasOwnBody || hasResponseBody) && key === "body") continue;
+    if (child && typeof child === "object") collectKnownBodies(child, out, seen, status);
+  }
+}
+
+function sessionBodies(text) {
+  const out = [], seen = new Set();
+  for (const line of text.split(/\r?\n/)) {
+    if (!line.trim()) continue;
+    let event;
+    try { event = JSON.parse(line); } catch { continue; }
+    if (!event || typeof event !== "object" || Array.isArray(event)) continue;
+    if (!event.error || typeof event.error !== "object") continue;
+    collectKnownBodies(event.error, out, seen);
+  }
+  return out;
+}
+
+function exportErrorBodies(doc) {
+  const out = [], seenVisited = new Set(), seenBodies = new Set();
+  const visit = (node) => {
+    if (!node || typeof node !== "object" || seenVisited.has(node)) return;
+    seenVisited.add(node);
+    if (Array.isArray(node)) { for (const item of node) visit(item); return; }
+    for (const [key, child] of Object.entries(node)) {
+      if (child && typeof child === "object") {
+        if (key.toLowerCase() === "error") collectKnownBodies(child, out, seenBodies);
+        visit(child);
+      }
+    }
+  };
+  visit(doc);
+  return out;
+}
+
+function allowedBodiesFor(relative, data) {
+  try {
+    if (relative === "artifacts/session.json") return sessionBodies(data.toString("utf8"));
+    if (relative === "artifacts/executor/session-export.json") return exportErrorBodies(JSON.parse(data.toString("utf8")));
+  } catch {}
+  return [];
+}
+
 const walk = (dir) => {
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
     const full = path.join(dir, entry.name);
     if (entry.isDirectory()) { walk(full); continue; }
     if (!entry.isFile()) continue;
     let data = fs.readFileSync(full);
-    let changed = false;
+    const relative = path.relative(root, full).split(path.sep).join("/");
+    const allowedBodies = allowedBodiesFor(relative, data);
+    const original = data.toString("binary");
+    let changed = false, leak = false;
     for (const value of values) {
-      if (!data.includes(value)) continue;
+      const occurrences = countIn(original, value);
+      if (!occurrences) continue;
       changed = true;
-      data = Buffer.from(data.toString("binary").split(value).join(label), "binary");
+      if (!orgValues.has(value)) { leak = true; continue; }
+      let allowed = 0;
+      for (const body of allowedBodies) allowed += countIn(body, value);
+      if (occurrences > allowed) leak = true;
     }
-    if (changed) { fs.writeFileSync(full, data); hits.push(full); }
+    if (changed) {
+      let updated = original;
+      for (const value of values) updated = updated.split(value).join(label);
+      if (updated !== original) fs.writeFileSync(full, Buffer.from(updated, "binary"));
+    }
+    if (leak) hits.push(full);
   }
 };
 walk(root);
@@ -632,8 +770,8 @@ run_agent_container() {
   local arm_a_agents_backup="" agent_rc=0 skill
   local opencode_bin opencode_real opencode_version opencode_sha256
   local rg_src rg_sha256="" rg_version="" rg_out="$OUT/rg"
-  local runtime_base staging payload runtime_flags_json cli_flags_json scan_values_json
-  local -a podman_args scan_values
+  local runtime_base staging payload runtime_flags_json cli_flags_json scan_values_json scan_org_values_json="[]"
+  local -a podman_args scan_values scan_org_values
 
   command -v podman >/dev/null || { echo "podman is required for isolated agent runs" >&2; return 2; }
   [ -d "$ROOT/fixture/node_modules" ] || { echo "fixture node_modules is unavailable" >&2; return 2; }
@@ -1145,6 +1283,29 @@ fs.writeFileSync(process.env.CONFIG_TMP, JSON.stringify(config, null, 2) + "\n")
     return 2
   fi
   scan_values_json=$(json_array "${scan_values[@]}")
+  if ! ark_is_route "$PROVIDER" "$MODEL" && ! provider_is_generic "$PROVIDER"; then
+    mapfile -t scan_org_values < <(CREDENTIAL_PAYLOAD="$payload" node -e '
+const fs = require("node:fs");
+let data;
+try { data = JSON.parse(fs.readFileSync(process.env.CREDENTIAL_PAYLOAD, "utf8")); } catch { process.exit(0); }
+if (!Array.isArray(data)) process.exit(0);
+const seen = new Set();
+for (const entry of data) {
+  const value = entry && entry.value;
+  if (!value || typeof value !== "object") continue;
+  const metadata = value.metadata;
+  const org = metadata && metadata.orgID;
+  if (typeof org !== "string" || org.length === 0) continue;
+  const secrets = [value.access, value.refresh, value.key]
+    .filter((item) => typeof item === "string" && item.length > 0);
+  if (secrets.includes(org)) continue;
+  if (!seen.has(org)) { seen.add(org); process.stdout.write(org + "\n"); }
+}
+')
+    if [ "${#scan_org_values[@]}" -gt 0 ]; then
+      scan_org_values_json=$(json_array "${scan_org_values[@]}")
+    fi
+  fi
 
 
   # Arm B mounts a per-run skill snapshot; the host folders are never mounted.
@@ -1264,7 +1425,7 @@ fs.writeFileSync(process.env.CONFIG_TMP, JSON.stringify(config, null, 2) + "\n")
 
   extract_session_export
   leak_rc=0
-  scan_credential_leak "$scan_values_json" || leak_rc=$?
+  scan_credential_leak "$scan_values_json" "$scan_org_values_json" || leak_rc=$?
   if [ "$leak_rc" -eq 1 ]; then
     # The scan redacted every hit. The run still records its provenance, then
     # the score gate marks it invalid (NFR-1).
