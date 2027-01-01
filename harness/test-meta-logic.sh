@@ -101,6 +101,20 @@ for dir in harness/node_modules fixture/node_modules harness/skills-arm-b/next-b
   cp -a "$dir/." "$scratch/repo/$dir"
 done
 cd "$scratch/repo/harness"
+scrub_outer_job_env() {
+  local name
+  while IFS= read -r name; do
+    case "$name" in
+      BENCH_HEAVY|BENCH_MEM_FLOOR_MB|BENCH_SELFCHECK|BENCH_SELFCHECK_MARKER|BENCH_WAIT_FOR_IDLE|\
+      BENCH_OPENCODE_HOME|BENCH_OPENCODE_JOB|BENCH_MODEL_API_BASE|BENCH_SKILL_ROOT|BENCH_SKILL_PINS|\
+      BENCH_TRACK|REPS|REPS_BUILD|REPS_BUGFIX|REPS_TESTS|REPS_CHANGE|REPS_DOCS_AND_OPS|\
+      BENCH_DAILY_*|HEAVY_*|TOWER_HEAVY_*)
+        unset "$name"
+        ;;
+    esac
+  done < <(compgen -e)
+}
+scrub_outer_job_env
 mapfile -t all_tests < <(list_tests "$PWD")
 if [ "${#all_tests[@]}" -eq 0 ]; then
   echo "test-meta-logic.sh: no meta test files found" >&2

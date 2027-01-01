@@ -87,6 +87,22 @@ describe("self-check environment hermeticity", () => {
     });
   });
 
+  it("defaults the batch advisory idle wait to 0 and keeps a caller override", async () => {
+    await check("batch advisory idle wait defaults to 0 with explicit override", () => {
+      const batch = readFileSync(resolve(HARNESS, "batch.sh"), "utf8");
+      const lines = batch.split(/\r?\n/).filter((line) => line.startsWith("export BENCH_WAIT_FOR_IDLE="));
+      expect(lines, "batch.sh must export BENCH_WAIT_FOR_IDLE once").toEqual([
+        'export BENCH_WAIT_FOR_IDLE="${BENCH_WAIT_FOR_IDLE:-0}"',
+      ]);
+      expect(batch, "batch.sh must not force a 1800 s idle wait default").not.toContain("BENCH_WAIT_FOR_IDLE:-1800");
+      const weekly = readFileSync(resolve(HARNESS, "weekly.sh"), "utf8");
+      expect(weekly, "weekly.sh must not force a 1800 s idle wait default").toContain('export BENCH_WAIT_FOR_IDLE="${BENCH_WAIT_FOR_IDLE:-0}"');
+      const preflight = readFileSync(resolve(HARNESS, "preflight.sh"), "utf8");
+      expect(preflight, "preflight.sh must default the advisory idle wait to 0").toContain('WAIT_FOR="${BENCH_WAIT_FOR_IDLE:-0}"');
+      expect(preflight, "preflight.sh must keep the host load report").toContain("[$LABEL] host ok:");
+    });
+  });
+
   it("keeps a build score trusted when ambient BENCH_TRACK is poisoned", async () => {
     await check("build score remains trusted with BENCH_TRACK=change", async () => {
       const previousTrack = process.env.BENCH_TRACK;
