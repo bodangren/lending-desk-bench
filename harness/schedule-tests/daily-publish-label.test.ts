@@ -358,7 +358,7 @@ describe("publish label from the run models", () => {
     const subjects = publishSubjects(f);
     expect(subjects.length, `${D15}: the zero-run guard stop must publish once`).toBe(1);
     expect(subjects[0], `${D15}: the one-line message must stay`)
-      .toBe(`Publish daily ${DATE} site data: no new runs (go-guard: weekly used 81 percent).`);
+      .toBe(`Publish daily ${DATE} site data: no new runs (go-guard: budget limit).`);
   });
 
   caseOf("L4 a resume keeps the resume reason and the excluded body lines", f => {

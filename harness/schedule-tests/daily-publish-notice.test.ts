@@ -241,7 +241,7 @@ describe("publish and notice", () => {
     const docs = git(["rev-parse", "HEAD"], f.repo, f.home);
     const docsShort = short(docs, f);
     expect(git(["log", "-1", "--format=%s"], f.repo, f.home), `${D15}: the commit message must name the day and the guard reason`)
-      .toBe(`Publish daily ${DATE} site data: no new runs (go-guard: ${STOP}).`);
+      .toBe(`Publish daily ${DATE} site data: no new runs (go-guard: budget limit).`);
     expect(git(["show", "--name-only", "--format=", "HEAD"], f.repo, f.home).split("\n").filter(Boolean),
       `${D15}: the commit must hold only docs/`).toEqual(["docs/assets/data/benchmark.json"]);
     expect(git(["rev-parse", "main"], f.origin, f.home), `${D15}: origin/main must equal the docs commit`).toBe(docs);

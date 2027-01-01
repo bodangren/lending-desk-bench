@@ -1571,7 +1571,7 @@ fi
 # with zero runs gets the one-line message of D15. A FR-25 skip day has no run
 # list; its message names the skip reason.
 if [ "$SKIP_DAY" -eq 1 ]; then
-  printf 'Publish daily %s site data: no new runs (%s).\n' "$DAY" "$SKIP_REASON" > "$MSG_FILE"
+  printf 'Publish daily %s site data: no new runs (%s).\n' "$DAY" "$(printf '%s' "$SKIP_REASON" | sed 's/^go-guard.*/go-guard: budget limit/')" > "$MSG_FILE"
 else
 node -e '
 const fs = require("node:fs");
@@ -1579,7 +1579,7 @@ const path = require("node:path");
 const record = JSON.parse(fs.readFileSync(process.argv[1], "utf8"));
 const pick = JSON.parse(fs.readFileSync(process.argv[2], "utf8"));
 if (Number(process.argv[4]) === 0 && process.argv[5]) {
-fs.writeFileSync(process.argv[3], "Publish daily " + record.date + " site data: no new runs (go-guard: " + process.argv[5] + ").\n");
+fs.writeFileSync(process.argv[3], "Publish daily " + record.date + " site data: no new runs (go-guard: budget limit).\n");
 process.exit(0);
 }
 const reason = pick.reason === "resume" ? "resume" : record.reason;
