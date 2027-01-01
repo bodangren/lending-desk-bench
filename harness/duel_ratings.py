@@ -6,14 +6,19 @@ The DUEL_RATINGS_COST_DB environment variable selects the cost database
 path for tests.
 
 The fit uses counted duels of the last 90 days. It fits one Bradley-Terry
-rating per entry. An entry is a model key, an effort and a role type. A tie
-adds half a win to each side. The batch score gives the start value. The
-start value is a prior worth 4 pseudo-duels. The interval is a 95 percent
-bootstrap of 200 resamples with a seed from the export date.
+rating per entry. An entry is a canonical model key, an effort and a role
+type. A tie adds half a win to each side. The batch score gives the start
+value. The start value is a prior worth 4 pseudo-duels. The interval is a 95
+percent bootstrap of 200 resamples with a seed from the export date and the
+role type.
 
-A free duel stays out of the paid entries. An entry needs 12 duels and 3
-opponents for publication. Its cost block counts pass verdicts and sums the
-run tokens only when every run id is in the token map.
+Free and paid duels pool in one entry. The fit counts both free and paid
+duels. The `free` flag is true when any counted in-window duel of the entry
+has a side whose `free` field is the Boolean true. An alias model key does
+not set the flag. An entry needs 12 duels and 3 opponents for publication.
+The cost block counts pass verdicts and sums tokens from all counted
+in-window duels, free and paid. Token sums are null when a run id lacks
+tokens.
 
 --history adds duel results from other files or folders, so a machine with a
 short duel database keeps the older duels. A publish refuses to replace
@@ -52,6 +57,21 @@ class RatingsError(Exception):
 
 def one_line(text):
     return " ".join(str(text).split())
+
+
+class RatingsArgumentParser(argparse.ArgumentParser):
+    """Report usage errors as a one-line RatingsError."""
+
+    def error(self, message):
+        raise RatingsError("%s: error: %s" % (self.prog, message))
+
+
+def parse_cli(parser, argv):
+    try:
+        return parser.parse_args(argv)
+    except RatingsError as exc:
+        print(one_line(str(exc)), file=sys.stderr)
+        return None
 
 
 def round3(value):
@@ -442,9 +462,12 @@ def select_duels(results, start_text, end_text):
         if not isinstance(side_a, dict) or not isinstance(side_b, dict):
             continue
         date_text = duel.get("date")
-        if not isinstance(date_text, str):
+        if not isinstance(date_text, str) or DATE_RE.fullmatch(date_text) is None:
             continue
-        day = date_text[:10]
+        try:
+            day = datetime.date.fromisoformat(date_text).isoformat()
+        except ValueError:
+            continue
         if day < start_text or day > end_text:
             continue
         outcome = duel.get("outcome")
@@ -515,8 +538,15 @@ def seed_from_date(export_text):
     return int.from_bytes(digest[:8], "big")
 
 
+def seed_for_role(base_seed, role_type):
+    digest = hashlib.sha256(
+        ("%d:%s" % (base_seed, role_type)).encode("utf-8")).digest()
+    return int.from_bytes(digest[:8], "big")
+
+
 def collect_cost(selected, role_entries, tokens):
-    """Count pass verdicts and sum tokens per entry from the paid duels."""
+    """Count pass verdicts and sum tokens per entry from all selected
+    duels, free and paid."""
     totals = {}
     for role_type, entry_map in role_entries.items():
         for entry_key in entry_map:
@@ -588,7 +618,6 @@ def fit_ratings(results, export_date, batch_scores=None, seed=None, tokens=None,
     cost_blocks = collect_cost(selected, role_entries, tokens)
 
     base_seed = seed_from_date(end_text) if seed is None else int(seed)
-    rng = random.Random(base_seed)
 
     output = []
     for role_type in sorted(role_entries):
@@ -627,6 +656,7 @@ def fit_ratings(results, export_date, batch_scores=None, seed=None, tokens=None,
         published = [index for index in range(size)
                      if index in full or (provisional_min is not None
                                           and counts[index] >= provisional_min)]
+        rng = random.Random(seed_for_role(base_seed, role_type))
         samples = {index: [] for index in published}
         if published and duels:
             for _ in range(BOOTSTRAP_SAMPLES):
@@ -648,9 +678,6 @@ def fit_ratings(results, export_date, batch_scores=None, seed=None, tokens=None,
                 high_value = rating
             low = min(low_value, rating)
             high = max(high_value, rating)
-            if low == high:
-                low = round3(low - 0.001)
-                high = round3(high + 0.001)
             cost_key = (role_type,) + key
             output.append({
                 "model": {"key": key[0]},
@@ -755,7 +782,7 @@ def with_ratings(doc, ratings, window):
 
 
 def cmd_publish(argv):
-    parser = argparse.ArgumentParser(prog="duel_ratings.py publish")
+    parser = RatingsArgumentParser(prog="duel_ratings.py publish")
     parser.add_argument("--duel-results", default=None)
     parser.add_argument("--evidence", default=None)
     parser.add_argument("--tokens", default=None)
@@ -769,7 +796,9 @@ def cmd_publish(argv):
     parser.add_argument("--provisional-min", type=int, default=None)
     parser.add_argument("--local", action="store_true",
                         help="keep a local fit beside the published file")
-    args = parser.parse_args(argv)
+    args = parse_cli(parser, argv)
+    if args is None:
+        return 2
     if args.local:
         args.out = args.out or os.path.join(LOCAL_STATE, "evidence-local.json")
         args.history = args.history or [os.path.join(LOCAL_STATE, "history")]
@@ -884,10 +913,12 @@ def read_run_tokens(db_path):
 
 
 def cmd_tokens(argv):
-    parser = argparse.ArgumentParser(prog="duel_ratings.py tokens")
+    parser = RatingsArgumentParser(prog="duel_ratings.py tokens")
     parser.add_argument("--out", required=True)
     parser.add_argument("--db", default=None)
-    args = parser.parse_args(argv)
+    args = parse_cli(parser, argv)
+    if args is None:
+        return 2
     db_path = args.db if args.db is not None else default_cost_db()
     try:
         table = read_run_tokens(db_path)

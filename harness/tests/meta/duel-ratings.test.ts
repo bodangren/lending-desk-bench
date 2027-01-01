@@ -757,6 +757,111 @@ describe("duel ratings fit", () => {
       expect(freeEntry!.cost).toEqual({ accepted, tokens_in: tokensIn, tokens_out: tokensOut });
     });
   });
+
+  it("DR-18 each role type has its own reproducible bootstrap stream", async () => {
+    await check("DR-18 role stream independence", () => {
+      const reviewOnly = fit(reviewResults()).filter((e) => e.role_type === "review");
+      const merged = fit([...reviewResults(), ...buildResults()]).filter((e) => e.role_type === "review");
+      expect(merged.length).toBe(reviewOnly.length);
+      expect(merged.length).toBeGreaterThan(0);
+      expect(merged).toEqual(reviewOnly);
+      expect(JSON.stringify(fit([...reviewResults(), ...buildResults()]).filter((e) => e.role_type === "review")))
+        .toBe(JSON.stringify(merged));
+
+      const extra = series("build", ["m-alpha", "high"], ["m-delta", "high"], ["a", "a"], "indep");
+      const changed = fit([...reviewResults(), ...buildResults(), ...extra]).filter((e) => e.role_type === "review");
+      expect(changed).toEqual(reviewOnly);
+      for (const entry of reviewOnly) {
+        expect(entry.low, entryKey(entry)).toBeLessThanOrEqual(entry.rating);
+        expect(entry.rating, entryKey(entry)).toBeLessThanOrEqual(entry.high);
+      }
+    });
+  });
+
+  it("DR-19 equal bootstrap bounds publish equal", async () => {
+    await check("DR-19 equal bounds", () => {
+      const models: Who[] = [["tie-a", "high"], ["tie-b", "high"], ["tie-c", "high"], ["tie-d", "high"]];
+      const results: Json[] = [];
+      for (let i = 0; i < models.length; i += 1) {
+        for (let j = i + 1; j < models.length; j += 1) {
+          results.push(...series("build", models[i], models[j], ["tie", "tie", "tie", "tie"], "equal"));
+        }
+      }
+      const entries = fit(results);
+      expect(entries.length).toBe(4);
+      for (const entry of entries) {
+        expect(entry.rating, entryKey(entry)).toBe(0);
+        expect(entry.low, `${entryKey(entry)} low equals rating`).toBe(entry.rating);
+        expect(entry.high, `${entryKey(entry)} high equals rating`).toBe(entry.rating);
+        expect(entry.low, `${entryKey(entry)} equal bounds`).toBe(entry.high);
+      }
+    });
+  });
+
+  it("DR-23 duel dates need a full valid calendar date inside the window", async () => {
+    await check("DR-23 duel date validation", () => {
+      const moved = (date: string): Json[] => {
+        const results = buildResults();
+        const target = results.find((d) => d.a.model_key === "m-alpha" && d.b.model_key === "m-beta");
+        expect(target, "fixture holds an alpha and beta duel").toBeDefined();
+        target!.date = date;
+        return results;
+      };
+      const start = addDays(EXPORT_DATE, -90);
+      const end = EXPORT_DATE;
+      expect(find(fit(moved(start)), "build", "m-alpha").duels).toBe(12);
+      expect(find(fit(moved(end)), "build", "m-alpha").duels).toBe(12);
+      for (const date of [addDays(start, -1), addDays(end, 1)]) {
+        const entries = fit(moved(date));
+        expect(keys(entries), date).not.toContain("build/m-alpha/high");
+        expect(keys(entries), date).not.toContain("build/m-beta/high");
+        expect(keys(entries), date).toContain("build/m-gamma/high");
+      }
+      const invalid = [
+        "2026-1",
+        "2026-11-2",
+        "2026-1-20",
+        "2026-11",
+        "2026-11-31",
+        "2026-09-31",
+        "2026-02-30",
+        "2026-02-29",
+        "2026-13-01",
+        "2026/11/20",
+        "not-a-date",
+        "2026-11-20T00:00:00Z",
+        "2026-11-20extra",
+      ];
+      for (const date of invalid) {
+        const entries = fit(moved(date));
+        expect(keys(entries), date).not.toContain("build/m-alpha/high");
+        expect(keys(entries), date).not.toContain("build/m-beta/high");
+        expect(keys(entries), date).toContain("build/m-gamma/high");
+      }
+    });
+  });
+
+  it("DR-24 the free flag accepts only Boolean true", async () => {
+    await check("DR-24 strict Boolean free flag", () => {
+      const o1: Who = ["paid-1", "high"];
+      const o2: Who = ["paid-2", "high"];
+      const o3: Who = ["paid-3", "high"];
+      const mix: Outcome[] = ["a", "tie", "b", "a"];
+      const make = (model: string, free: unknown): Json[] => {
+        const a: Who = [model, "high"];
+        return [
+          ...series("build", a, o1, mix, model),
+          ...series("build", a, o2, mix, model),
+          ...series("build", a, o3, mix, model),
+        ].map((duel) => ({ ...duel, a: { ...duel.a, free } }));
+      };
+      const loose = fit([...make("number-free", 1), ...make("string-free", "true")]);
+      expect(find(loose, "build", "number-free").free).toBe(false);
+      expect(find(loose, "build", "string-free").free).toBe(false);
+      const strict = fit(make("boolean-free", true));
+      expect(find(strict, "build", "boolean-free").free).toBe(true);
+    });
+  });
 });
 
 /* ------------------------------------------------------------------ */
@@ -1232,6 +1337,29 @@ describe("publish command", () => {
       expect(existsSync(MODULE), "harness/duel_ratings.py must exist").toBe(true);
       const source = readFileSync(MODULE, "utf8");
       expect(source, "the module opens no network").not.toMatch(/\b(urllib|requests|socket|http\.client|httpx|aiohttp|ftplib|smtplib)\b/);
+    });
+  });
+
+  it("DR-37 argparse usage errors exit 2 as one line and --help still works", async () => {
+    await check("DR-37 argparse errors", () => {
+      const bad = publish(["--no-such-flag"]);
+      expect(bad.status, `bad flag: ${bad.stderr}`).toBe(2);
+      expect(bad.stdout, "a usage error writes nothing to stdout").toBe("");
+      const lines = bad.stderr.trim().split("\n");
+      expect(lines.length, `bad flag: one stderr line, got: ${bad.stderr}`).toBe(1);
+      expect(lines[0]).toContain("--no-such-flag");
+      expect(bad.stderr).not.toContain("Traceback");
+
+      const badValue = publish(["--provisional-min", "abc"]);
+      expect(badValue.status, `bad int: ${badValue.stderr}`).toBe(2);
+      const valueLines = badValue.stderr.trim().split("\n");
+      expect(valueLines.length, `bad int: one stderr line, got: ${badValue.stderr}`).toBe(1);
+      expect(badValue.stderr).not.toContain("Traceback");
+
+      const help = publish(["--help"]);
+      expect(help.status, `publish --help: ${help.stderr}`).toBe(0);
+      expect(help.stdout).toContain("usage:");
+      expect(help.stderr, "help writes nothing to stderr").toBe("");
     });
   });
 });

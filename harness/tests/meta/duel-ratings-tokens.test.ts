@@ -72,13 +72,16 @@ db.commit()
   if (res.status !== 0) throw new Error(`sqlite setup failed: ${res.stderr}`);
 }
 
-function runTokens(args: string[], env: Record<string, string> = baseEnv()): { status: number | null; stderr: string } {
+function runTokens(
+  args: string[],
+  env: Record<string, string> = baseEnv(),
+): { status: number | null; stderr: string; stdout: string } {
   const res = spawnSync("python3", ["-I", "-B", MODULE, "tokens", ...args], {
     encoding: "utf8",
     timeout: 30_000,
     env,
   });
-  return { status: res.status, stderr: String(res.stderr) };
+  return { status: res.status, stderr: String(res.stderr ?? ""), stdout: String(res.stdout ?? "") };
 }
 
 function runPublish(
@@ -305,6 +308,30 @@ describe("duel ratings token helper", () => {
     expect(entry.cost.accepted).toBe(expectedCost(results, "m-alpha", "high").accepted);
     expect(entry.cost.tokens_in).toBe(12 * 7);
     expect(entry.cost.tokens_out).toBe(12 * 3);
+  });
+
+  it("TR-9 tokens usage errors exit 2 as one line and --help still works", () => {
+    const dir = scratchDir();
+    const out = join(dir, "tokens.json");
+    const bad = runTokens(["--out", out, "--no-such-flag"]);
+    expect(bad.status, `bad flag: ${bad.stderr}`).toBe(2);
+    expect(bad.stdout, "a usage error writes nothing to stdout").toBe("");
+    const lines = bad.stderr.trim().split("\n");
+    expect(lines.length, `bad flag: one stderr line, got: ${bad.stderr}`).toBe(1);
+    expect(lines[0]).toContain("--no-such-flag");
+    expect(bad.stderr).not.toContain("Traceback");
+    expect(existsSync(out)).toBe(false);
+
+    const missing = runTokens([]);
+    expect(missing.status, `missing --out: ${missing.stderr}`).toBe(2);
+    const missingLines = missing.stderr.trim().split("\n");
+    expect(missingLines.length, `missing --out: one stderr line, got: ${missing.stderr}`).toBe(1);
+    expect(missingLines[0]).toContain("--out");
+
+    const help = runTokens(["--help"]);
+    expect(help.status, `tokens --help: ${help.stderr}`).toBe(0);
+    expect(help.stdout).toContain("usage:");
+    expect(help.stderr, "help writes nothing to stderr").toBe("");
   });
 });
 
