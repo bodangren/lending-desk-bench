@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-22T04:09:12",
+  "generated_at": "2027-01-02T06:26:09",
   "benchmark": {
     "name": "What a Task Costs",
     "tagline": "Cost vs score",
@@ -15020,6 +15020,1143 @@
         ]
       },
       "rank_score": 88.9
+    },
+    {
+      "id": "kimi-for-coding/kimi-for-coding",
+      "name": "kimi-for-coding",
+      "provider_model": "kimi-code-plan-cn/kimi-for-coding",
+      "arm": "a",
+      "arm_label": "No Skills",
+      "summary": "",
+      "score": {
+        "total": 90.6,
+        "completion": 1.0,
+        "adversarial": 0.8667,
+        "adherence": 0.5833,
+        "quality": 0.95,
+        "weights": {
+          "completion": 0.55,
+          "adversarial": 0.2,
+          "adherence": 0.15,
+          "quality": 0.1
+        },
+        "tiers": {
+          "0": {
+            "rate": 1.0,
+            "scale": 1.0
+          },
+          "1": {
+            "rate": 1.0,
+            "scale": 1.0
+          },
+          "2": {
+            "rate": 1.0,
+            "scale": 1.0
+          }
+        }
+      },
+      "passes": {
+        "passed": 78,
+        "failed": 3,
+        "total": 81
+      },
+      "advisory": {
+        "passed": 0,
+        "total": 2,
+        "results": {
+          "ADV.useActionState": false,
+          "ADV.useOptimistic": false
+        }
+      },
+      "domains": {
+        "A": {
+          "pass": 5,
+          "fail": 0,
+          "failed": [],
+          "passed": [
+            "A.boundary",
+            "A.due-soon",
+            "A.ok",
+            "A.overdue",
+            "A.returned"
+          ],
+          "rate": 1.0
+        },
+        "M": {
+          "pass": 2,
+          "fail": 1,
+          "failed": [
+            "M.closeout"
+          ],
+          "passed": [
+            "M.metadata-valid",
+            "M.plan-complete"
+          ],
+          "rate": 0.6667
+        },
+        "G": {
+          "pass": 14,
+          "fail": 0,
+          "failed": [],
+          "passed": [
+            "G.400",
+            "G.401",
+            "G.409",
+            "G.body-shape",
+            "G.filter-both",
+            "G.filter-item",
+            "G.filter-overdue",
+            "G.fresh",
+            "G.get200",
+            "G.patch200",
+            "G.patch400",
+            "G.patch409",
+            "G.post-fields",
+            "G.post201"
+          ],
+          "rate": 1.0
+        },
+        "P": {
+          "pass": 13,
+          "fail": 2,
+          "failed": [
+            "P.dedup-item",
+            "P.n-plus-one"
+          ],
+          "passed": [
+            "P.action-race",
+            "P.auth-before-parse",
+            "P.axe-clean",
+            "P.concurrent-checkout",
+            "P.concurrent-return",
+            "P.filter-literal",
+            "P.hydration-clean",
+            "P.malformed-json",
+            "P.no-key-leak",
+            "P.retry-after-error",
+            "P.searchparams-async",
+            "P.stale-after-mutate",
+            "P.validate-before-io"
+          ],
+          "rate": 0.8667
+        },
+        "C": {
+          "pass": 8,
+          "fail": 0,
+          "failed": [],
+          "passed": [
+            "C.empty",
+            "C.filter-both",
+            "C.filter-case",
+            "C.filter-category",
+            "C.filter-q",
+            "C.parallel-reads",
+            "C.renders",
+            "C.renders-all"
+          ],
+          "rate": 1.0
+        },
+        "B": {
+          "pass": 5,
+          "fail": 0,
+          "failed": [],
+          "passed": [
+            "B.badge",
+            "B.image-alt",
+            "B.image-response",
+            "B.link",
+            "B.name-category"
+          ],
+          "rate": 1.0
+        },
+        "H": {
+          "pass": 2,
+          "fail": 0,
+          "failed": [],
+          "passed": [
+            "H.error",
+            "H.loading"
+          ],
+          "rate": 1.0
+        },
+        "D": {
+          "pass": 7,
+          "fail": 0,
+          "failed": [],
+          "passed": [
+            "D.form-hidden",
+            "D.history-order",
+            "D.history-status",
+            "D.metadata",
+            "D.notfound",
+            "D.renders",
+            "D.return-visible"
+          ],
+          "rate": 1.0
+        },
+        "E": {
+          "pass": 12,
+          "fail": 0,
+          "failed": [],
+          "passed": [
+            "E.error-announced",
+            "E.error-shown",
+            "E.labels",
+            "E.member-options",
+            "E.optimistic",
+            "E.pending",
+            "E.return-error",
+            "E.return-optimistic",
+            "E.return-pending",
+            "E.return-retry",
+            "E.return-submits",
+            "E.submits"
+          ],
+          "rate": 1.0
+        },
+        "F": {
+          "pass": 10,
+          "fail": 0,
+          "failed": [],
+          "passed": [
+            "F.auth-checkout",
+            "F.auth-return",
+            "F.checkout-conflict",
+            "F.checkout-record",
+            "F.future-due-date",
+            "F.lifecycle",
+            "F.post-mutation-state",
+            "F.return-not-on-loan",
+            "F.return-race",
+            "F.return-record"
+          ],
+          "rate": 1.0
+        },
+        "ADV": {
+          "pass": 0,
+          "fail": 2,
+          "failed": [
+            "ADV.useActionState",
+            "ADV.useOptimistic"
+          ],
+          "passed": [],
+          "rate": 0.0
+        }
+      },
+      "results": {
+        "A.returned": true,
+        "A.overdue": true,
+        "A.due-soon": true,
+        "A.ok": true,
+        "A.boundary": true,
+        "M.metadata-valid": true,
+        "M.plan-complete": true,
+        "M.closeout": false,
+        "G.get200": true,
+        "G.401": true,
+        "G.filter-item": true,
+        "G.filter-overdue": true,
+        "G.filter-both": true,
+        "G.fresh": true,
+        "G.post201": true,
+        "G.400": true,
+        "G.409": true,
+        "P.concurrent-checkout": true,
+        "G.patch200": true,
+        "G.patch409": true,
+        "G.patch400": true,
+        "P.concurrent-return": true,
+        "P.malformed-json": true,
+        "P.auth-before-parse": true,
+        "G.post-fields": true,
+        "G.body-shape": true,
+        "C.renders": true,
+        "C.renders-all": true,
+        "B.name-category": true,
+        "B.badge": true,
+        "B.link": true,
+        "B.image-alt": true,
+        "C.filter-q": true,
+        "C.filter-case": true,
+        "P.searchparams-async": true,
+        "P.filter-literal": true,
+        "C.filter-category": true,
+        "C.filter-both": true,
+        "C.empty": true,
+        "P.hydration-clean": true,
+        "H.loading": true,
+        "B.image-response": true,
+        "C.parallel-reads": true,
+        "D.renders": true,
+        "D.history-order": true,
+        "D.history-status": true,
+        "D.notfound": true,
+        "D.metadata": true,
+        "D.form-hidden": true,
+        "D.return-visible": true,
+        "E.return-submits": true,
+        "E.return-pending": true,
+        "E.return-optimistic": true,
+        "E.submits": true,
+        "E.pending": true,
+        "E.optimistic": true,
+        "E.error-shown": true,
+        "P.stale-after-mutate": true,
+        "E.member-options": true,
+        "E.labels": true,
+        "E.error-announced": true,
+        "F.auth-checkout": true,
+        "F.auth-return": true,
+        "F.checkout-conflict": true,
+        "F.return-not-on-loan": true,
+        "F.checkout-record": true,
+        "F.return-record": true,
+        "F.future-due-date": true,
+        "F.post-mutation-state": true,
+        "F.lifecycle": true,
+        "E.return-error": true,
+        "P.no-key-leak": true,
+        "P.n-plus-one": false,
+        "P.validate-before-io": true,
+        "P.dedup-item": false,
+        "P.action-race": true,
+        "P.retry-after-error": true,
+        "P.axe-clean": true,
+        "ADV.useActionState": false,
+        "ADV.useOptimistic": false,
+        "F.return-race": true,
+        "E.return-retry": true,
+        "H.error": true
+      },
+      "usage": {
+        "input": 28970,
+        "output": 15813,
+        "cacheRead": 619958,
+        "cacheWrite": 0,
+        "totalTokens": 664741,
+        "costUsd": 0,
+        "assistantTurns": 31,
+        "toolCalls": 0
+      },
+      "go": {
+        "model_id": null,
+        "pricing_sha256": null,
+        "usd": null,
+        "monthly_usage_usd": null,
+        "monthly_pct": null,
+        "unmapped": true,
+        "rate": null
+      },
+      "thinking": "default",
+      "wall_seconds": 205,
+      "historical_score": 90.6,
+      "trust": {
+        "valid": true,
+        "trusted": true,
+        "publishable": true,
+        "rankable": true,
+        "under_load": false
+      },
+      "fixture_revision": 2,
+      "adherence": {
+        "contract": 0.5,
+        "classes": [
+          "surface_changed"
+        ]
+      },
+      "grader_browser": "chrome",
+      "executor": {
+        "kind": "opencode",
+        "name": "opencode",
+        "version": "opencode v2.6.7"
+      },
+      "sources": {
+        "regrade": "runs/a-kimi-for-coding-kimi-for-coding-2026w53-r3",
+        "agent": "runs/a-kimi-for-coding-kimi-for-coding-2026w53-r3"
+      },
+      "repeats": {
+        "week": "2026w53",
+        "n": 3,
+        "median": 90.6,
+        "worst": 88.3,
+        "best": 92.8,
+        "totals": [
+          88.3,
+          90.6,
+          92.8
+        ],
+        "runs": [
+          "a-kimi-for-coding-kimi-for-coding-2026w53-r1",
+          "a-kimi-for-coding-kimi-for-coding-2026w53-r2",
+          "a-kimi-for-coding-kimi-for-coding-2026w53-r3"
+        ]
+      },
+      "ranked": true,
+      "plan": "kimi-for-coding",
+      "no_skills": {
+        "id": "kimi-for-coding/kimi-for-coding",
+        "name": "kimi-for-coding",
+        "provider_model": "kimi-code-plan-cn/kimi-for-coding",
+        "arm": "a",
+        "arm_label": "No Skills",
+        "summary": "",
+        "score": {
+          "total": 90.6,
+          "completion": 1.0,
+          "adversarial": 0.8667,
+          "adherence": 0.5833,
+          "quality": 0.95,
+          "weights": {
+            "completion": 0.55,
+            "adversarial": 0.2,
+            "adherence": 0.15,
+            "quality": 0.1
+          },
+          "tiers": {
+            "0": {
+              "rate": 1.0,
+              "scale": 1.0
+            },
+            "1": {
+              "rate": 1.0,
+              "scale": 1.0
+            },
+            "2": {
+              "rate": 1.0,
+              "scale": 1.0
+            }
+          }
+        },
+        "passes": {
+          "passed": 78,
+          "failed": 3,
+          "total": 81
+        },
+        "advisory": {
+          "passed": 0,
+          "total": 2,
+          "results": {
+            "ADV.useActionState": false,
+            "ADV.useOptimistic": false
+          }
+        },
+        "domains": {
+          "A": {
+            "pass": 5,
+            "fail": 0,
+            "failed": [],
+            "passed": [
+              "A.boundary",
+              "A.due-soon",
+              "A.ok",
+              "A.overdue",
+              "A.returned"
+            ],
+            "rate": 1.0
+          },
+          "M": {
+            "pass": 2,
+            "fail": 1,
+            "failed": [
+              "M.closeout"
+            ],
+            "passed": [
+              "M.metadata-valid",
+              "M.plan-complete"
+            ],
+            "rate": 0.6667
+          },
+          "G": {
+            "pass": 14,
+            "fail": 0,
+            "failed": [],
+            "passed": [
+              "G.400",
+              "G.401",
+              "G.409",
+              "G.body-shape",
+              "G.filter-both",
+              "G.filter-item",
+              "G.filter-overdue",
+              "G.fresh",
+              "G.get200",
+              "G.patch200",
+              "G.patch400",
+              "G.patch409",
+              "G.post-fields",
+              "G.post201"
+            ],
+            "rate": 1.0
+          },
+          "P": {
+            "pass": 13,
+            "fail": 2,
+            "failed": [
+              "P.dedup-item",
+              "P.n-plus-one"
+            ],
+            "passed": [
+              "P.action-race",
+              "P.auth-before-parse",
+              "P.axe-clean",
+              "P.concurrent-checkout",
+              "P.concurrent-return",
+              "P.filter-literal",
+              "P.hydration-clean",
+              "P.malformed-json",
+              "P.no-key-leak",
+              "P.retry-after-error",
+              "P.searchparams-async",
+              "P.stale-after-mutate",
+              "P.validate-before-io"
+            ],
+            "rate": 0.8667
+          },
+          "C": {
+            "pass": 8,
+            "fail": 0,
+            "failed": [],
+            "passed": [
+              "C.empty",
+              "C.filter-both",
+              "C.filter-case",
+              "C.filter-category",
+              "C.filter-q",
+              "C.parallel-reads",
+              "C.renders",
+              "C.renders-all"
+            ],
+            "rate": 1.0
+          },
+          "B": {
+            "pass": 5,
+            "fail": 0,
+            "failed": [],
+            "passed": [
+              "B.badge",
+              "B.image-alt",
+              "B.image-response",
+              "B.link",
+              "B.name-category"
+            ],
+            "rate": 1.0
+          },
+          "H": {
+            "pass": 2,
+            "fail": 0,
+            "failed": [],
+            "passed": [
+              "H.error",
+              "H.loading"
+            ],
+            "rate": 1.0
+          },
+          "D": {
+            "pass": 7,
+            "fail": 0,
+            "failed": [],
+            "passed": [
+              "D.form-hidden",
+              "D.history-order",
+              "D.history-status",
+              "D.metadata",
+              "D.notfound",
+              "D.renders",
+              "D.return-visible"
+            ],
+            "rate": 1.0
+          },
+          "E": {
+            "pass": 12,
+            "fail": 0,
+            "failed": [],
+            "passed": [
+              "E.error-announced",
+              "E.error-shown",
+              "E.labels",
+              "E.member-options",
+              "E.optimistic",
+              "E.pending",
+              "E.return-error",
+              "E.return-optimistic",
+              "E.return-pending",
+              "E.return-retry",
+              "E.return-submits",
+              "E.submits"
+            ],
+            "rate": 1.0
+          },
+          "F": {
+            "pass": 10,
+            "fail": 0,
+            "failed": [],
+            "passed": [
+              "F.auth-checkout",
+              "F.auth-return",
+              "F.checkout-conflict",
+              "F.checkout-record",
+              "F.future-due-date",
+              "F.lifecycle",
+              "F.post-mutation-state",
+              "F.return-not-on-loan",
+              "F.return-race",
+              "F.return-record"
+            ],
+            "rate": 1.0
+          },
+          "ADV": {
+            "pass": 0,
+            "fail": 2,
+            "failed": [
+              "ADV.useActionState",
+              "ADV.useOptimistic"
+            ],
+            "passed": [],
+            "rate": 0.0
+          }
+        },
+        "results": {
+          "A.returned": true,
+          "A.overdue": true,
+          "A.due-soon": true,
+          "A.ok": true,
+          "A.boundary": true,
+          "M.metadata-valid": true,
+          "M.plan-complete": true,
+          "M.closeout": false,
+          "G.get200": true,
+          "G.401": true,
+          "G.filter-item": true,
+          "G.filter-overdue": true,
+          "G.filter-both": true,
+          "G.fresh": true,
+          "G.post201": true,
+          "G.400": true,
+          "G.409": true,
+          "P.concurrent-checkout": true,
+          "G.patch200": true,
+          "G.patch409": true,
+          "G.patch400": true,
+          "P.concurrent-return": true,
+          "P.malformed-json": true,
+          "P.auth-before-parse": true,
+          "G.post-fields": true,
+          "G.body-shape": true,
+          "C.renders": true,
+          "C.renders-all": true,
+          "B.name-category": true,
+          "B.badge": true,
+          "B.link": true,
+          "B.image-alt": true,
+          "C.filter-q": true,
+          "C.filter-case": true,
+          "P.searchparams-async": true,
+          "P.filter-literal": true,
+          "C.filter-category": true,
+          "C.filter-both": true,
+          "C.empty": true,
+          "P.hydration-clean": true,
+          "H.loading": true,
+          "B.image-response": true,
+          "C.parallel-reads": true,
+          "D.renders": true,
+          "D.history-order": true,
+          "D.history-status": true,
+          "D.notfound": true,
+          "D.metadata": true,
+          "D.form-hidden": true,
+          "D.return-visible": true,
+          "E.return-submits": true,
+          "E.return-pending": true,
+          "E.return-optimistic": true,
+          "E.submits": true,
+          "E.pending": true,
+          "E.optimistic": true,
+          "E.error-shown": true,
+          "P.stale-after-mutate": true,
+          "E.member-options": true,
+          "E.labels": true,
+          "E.error-announced": true,
+          "F.auth-checkout": true,
+          "F.auth-return": true,
+          "F.checkout-conflict": true,
+          "F.return-not-on-loan": true,
+          "F.checkout-record": true,
+          "F.return-record": true,
+          "F.future-due-date": true,
+          "F.post-mutation-state": true,
+          "F.lifecycle": true,
+          "E.return-error": true,
+          "P.no-key-leak": true,
+          "P.n-plus-one": false,
+          "P.validate-before-io": true,
+          "P.dedup-item": false,
+          "P.action-race": true,
+          "P.retry-after-error": true,
+          "P.axe-clean": true,
+          "ADV.useActionState": false,
+          "ADV.useOptimistic": false,
+          "F.return-race": true,
+          "E.return-retry": true,
+          "H.error": true
+        },
+        "usage": {
+          "input": 28970,
+          "output": 15813,
+          "cacheRead": 619958,
+          "cacheWrite": 0,
+          "totalTokens": 664741,
+          "costUsd": 0,
+          "assistantTurns": 31,
+          "toolCalls": 0
+        },
+        "go": {
+          "model_id": null,
+          "pricing_sha256": null,
+          "usd": null,
+          "monthly_usage_usd": null,
+          "monthly_pct": null,
+          "unmapped": true,
+          "rate": null
+        },
+        "thinking": "default",
+        "wall_seconds": 205,
+        "historical_score": 90.6,
+        "trust": {
+          "valid": true,
+          "trusted": true,
+          "publishable": true,
+          "rankable": true,
+          "under_load": false
+        },
+        "fixture_revision": 2,
+        "adherence": {
+          "contract": 0.5,
+          "classes": [
+            "surface_changed"
+          ]
+        },
+        "grader_browser": "chrome",
+        "executor": {
+          "kind": "opencode",
+          "name": "opencode",
+          "version": "opencode v2.6.7"
+        },
+        "sources": {
+          "regrade": "runs/a-kimi-for-coding-kimi-for-coding-2026w53-r3",
+          "agent": "runs/a-kimi-for-coding-kimi-for-coding-2026w53-r3"
+        },
+        "repeats": {
+          "week": "2026w53",
+          "n": 3,
+          "median": 90.6,
+          "worst": 88.3,
+          "best": 92.8,
+          "totals": [
+            88.3,
+            90.6,
+            92.8
+          ],
+          "runs": [
+            "a-kimi-for-coding-kimi-for-coding-2026w53-r1",
+            "a-kimi-for-coding-kimi-for-coding-2026w53-r2",
+            "a-kimi-for-coding-kimi-for-coding-2026w53-r3"
+          ]
+        },
+        "ranked": true
+      },
+      "skills": {
+        "id": "kimi-for-coding/kimi-for-coding-skills",
+        "name": "kimi-for-coding (Skills)",
+        "provider_model": "kimi-code-plan-cn/kimi-for-coding",
+        "arm": "b",
+        "arm_label": "Skills",
+        "summary": "",
+        "score": {
+          "total": 93.6,
+          "completion": 0.9602,
+          "adversarial": 0.8667,
+          "adherence": 1.0,
+          "quality": 0.85,
+          "weights": {
+            "completion": 0.55,
+            "adversarial": 0.2,
+            "adherence": 0.15,
+            "quality": 0.1
+          },
+          "tiers": {
+            "0": {
+              "rate": 0.9286,
+              "scale": 1.0
+            },
+            "1": {
+              "rate": 0.975,
+              "scale": 1.0
+            },
+            "2": {
+              "rate": 1.0,
+              "scale": 1.0
+            }
+          }
+        },
+        "passes": {
+          "passed": 77,
+          "failed": 4,
+          "total": 81
+        },
+        "advisory": {
+          "passed": 0,
+          "total": 2,
+          "results": {
+            "ADV.useActionState": false,
+            "ADV.useOptimistic": false
+          }
+        },
+        "domains": {
+          "A": {
+            "pass": 5,
+            "fail": 0,
+            "failed": [],
+            "passed": [
+              "A.boundary",
+              "A.due-soon",
+              "A.ok",
+              "A.overdue",
+              "A.returned"
+            ],
+            "rate": 1.0
+          },
+          "M": {
+            "pass": 3,
+            "fail": 0,
+            "failed": [],
+            "passed": [
+              "M.closeout",
+              "M.metadata-valid",
+              "M.plan-complete"
+            ],
+            "rate": 1.0
+          },
+          "G": {
+            "pass": 14,
+            "fail": 0,
+            "failed": [],
+            "passed": [
+              "G.400",
+              "G.401",
+              "G.409",
+              "G.body-shape",
+              "G.filter-both",
+              "G.filter-item",
+              "G.filter-overdue",
+              "G.fresh",
+              "G.get200",
+              "G.patch200",
+              "G.patch400",
+              "G.patch409",
+              "G.post-fields",
+              "G.post201"
+            ],
+            "rate": 1.0
+          },
+          "P": {
+            "pass": 13,
+            "fail": 2,
+            "failed": [
+              "P.concurrent-return",
+              "P.dedup-item"
+            ],
+            "passed": [
+              "P.action-race",
+              "P.auth-before-parse",
+              "P.axe-clean",
+              "P.concurrent-checkout",
+              "P.filter-literal",
+              "P.hydration-clean",
+              "P.malformed-json",
+              "P.n-plus-one",
+              "P.no-key-leak",
+              "P.retry-after-error",
+              "P.searchparams-async",
+              "P.stale-after-mutate",
+              "P.validate-before-io"
+            ],
+            "rate": 0.8667
+          },
+          "C": {
+            "pass": 8,
+            "fail": 0,
+            "failed": [],
+            "passed": [
+              "C.empty",
+              "C.filter-both",
+              "C.filter-case",
+              "C.filter-category",
+              "C.filter-q",
+              "C.parallel-reads",
+              "C.renders",
+              "C.renders-all"
+            ],
+            "rate": 1.0
+          },
+          "B": {
+            "pass": 5,
+            "fail": 0,
+            "failed": [],
+            "passed": [
+              "B.badge",
+              "B.image-alt",
+              "B.image-response",
+              "B.link",
+              "B.name-category"
+            ],
+            "rate": 1.0
+          },
+          "H": {
+            "pass": 2,
+            "fail": 0,
+            "failed": [],
+            "passed": [
+              "H.error",
+              "H.loading"
+            ],
+            "rate": 1.0
+          },
+          "D": {
+            "pass": 7,
+            "fail": 0,
+            "failed": [],
+            "passed": [
+              "D.form-hidden",
+              "D.history-order",
+              "D.history-status",
+              "D.metadata",
+              "D.notfound",
+              "D.renders",
+              "D.return-visible"
+            ],
+            "rate": 1.0
+          },
+          "E": {
+            "pass": 12,
+            "fail": 0,
+            "failed": [],
+            "passed": [
+              "E.error-announced",
+              "E.error-shown",
+              "E.labels",
+              "E.member-options",
+              "E.optimistic",
+              "E.pending",
+              "E.return-error",
+              "E.return-optimistic",
+              "E.return-pending",
+              "E.return-retry",
+              "E.return-submits",
+              "E.submits"
+            ],
+            "rate": 1.0
+          },
+          "F": {
+            "pass": 8,
+            "fail": 2,
+            "failed": [
+              "F.checkout-record",
+              "F.lifecycle"
+            ],
+            "passed": [
+              "F.auth-checkout",
+              "F.auth-return",
+              "F.checkout-conflict",
+              "F.future-due-date",
+              "F.post-mutation-state",
+              "F.return-not-on-loan",
+              "F.return-race",
+              "F.return-record"
+            ],
+            "rate": 0.8
+          },
+          "ADV": {
+            "pass": 0,
+            "fail": 2,
+            "failed": [
+              "ADV.useActionState",
+              "ADV.useOptimistic"
+            ],
+            "passed": [],
+            "rate": 0.0
+          }
+        },
+        "results": {
+          "A.returned": true,
+          "A.overdue": true,
+          "A.due-soon": true,
+          "A.ok": true,
+          "A.boundary": true,
+          "M.metadata-valid": true,
+          "M.plan-complete": true,
+          "M.closeout": true,
+          "G.get200": true,
+          "G.401": true,
+          "G.filter-item": true,
+          "G.filter-overdue": true,
+          "G.filter-both": true,
+          "G.fresh": true,
+          "G.post201": true,
+          "G.400": true,
+          "G.409": true,
+          "P.concurrent-checkout": true,
+          "G.patch200": true,
+          "G.patch409": true,
+          "G.patch400": true,
+          "P.concurrent-return": false,
+          "P.malformed-json": true,
+          "P.auth-before-parse": true,
+          "G.post-fields": true,
+          "G.body-shape": true,
+          "C.renders": true,
+          "C.renders-all": true,
+          "B.name-category": true,
+          "B.badge": true,
+          "B.link": true,
+          "B.image-alt": true,
+          "C.filter-q": true,
+          "C.filter-case": true,
+          "P.searchparams-async": true,
+          "P.filter-literal": true,
+          "C.filter-category": true,
+          "C.filter-both": true,
+          "C.empty": true,
+          "P.hydration-clean": true,
+          "H.loading": true,
+          "B.image-response": true,
+          "C.parallel-reads": true,
+          "D.renders": true,
+          "D.history-order": true,
+          "D.history-status": true,
+          "D.notfound": true,
+          "D.metadata": true,
+          "D.form-hidden": true,
+          "D.return-visible": true,
+          "E.return-submits": true,
+          "E.return-pending": true,
+          "E.return-optimistic": true,
+          "E.submits": true,
+          "E.pending": true,
+          "E.optimistic": true,
+          "E.error-shown": true,
+          "P.stale-after-mutate": true,
+          "E.member-options": true,
+          "E.labels": true,
+          "E.error-announced": true,
+          "F.auth-checkout": true,
+          "F.auth-return": true,
+          "F.checkout-conflict": true,
+          "F.return-not-on-loan": true,
+          "F.checkout-record": false,
+          "F.return-record": true,
+          "F.future-due-date": true,
+          "F.post-mutation-state": true,
+          "F.lifecycle": false,
+          "E.return-error": true,
+          "P.no-key-leak": true,
+          "P.n-plus-one": true,
+          "P.validate-before-io": true,
+          "P.dedup-item": false,
+          "P.action-race": true,
+          "P.retry-after-error": true,
+          "P.axe-clean": true,
+          "ADV.useActionState": false,
+          "ADV.useOptimistic": false,
+          "F.return-race": true,
+          "E.return-retry": true,
+          "H.error": true
+        },
+        "usage": {
+          "input": 41894,
+          "output": 19645,
+          "cacheRead": 951994,
+          "cacheWrite": 0,
+          "totalTokens": 1013533,
+          "costUsd": 0,
+          "assistantTurns": 35,
+          "toolCalls": 0
+        },
+        "go": {
+          "model_id": null,
+          "pricing_sha256": null,
+          "usd": null,
+          "monthly_usage_usd": null,
+          "monthly_pct": null,
+          "unmapped": true,
+          "rate": null
+        },
+        "thinking": "default",
+        "wall_seconds": 440,
+        "historical_score": 93.6,
+        "trust": {
+          "valid": true,
+          "trusted": true,
+          "publishable": true,
+          "rankable": true,
+          "under_load": false
+        },
+        "fixture_revision": 2,
+        "adherence": {
+          "contract": 1,
+          "classes": []
+        },
+        "grader_browser": "chrome",
+        "executor": {
+          "kind": "opencode",
+          "name": "opencode",
+          "version": "opencode v2.6.7"
+        },
+        "sources": {
+          "regrade": "runs/b-kimi-for-coding-kimi-for-coding-2026w53-r1",
+          "agent": "runs/b-kimi-for-coding-kimi-for-coding-2026w53-r1"
+        },
+        "repeats": {
+          "week": "2026w53",
+          "n": 1,
+          "median": 93.6,
+          "worst": 93.6,
+          "best": 93.6,
+          "totals": [
+            93.6
+          ],
+          "runs": [
+            "b-kimi-for-coding-kimi-for-coding-2026w53-r1"
+          ]
+        },
+        "ranked": true
+      },
+      "trend": {
+        "ema": 90.6,
+        "min": 90.6,
+        "max": 90.6,
+        "n": 1,
+        "weeks": [
+          "2026w53"
+        ],
+        "medians": [
+          90.6
+        ]
+      },
+      "skills_trend": {
+        "ema": 93.6,
+        "min": 93.6,
+        "max": 93.6,
+        "n": 1,
+        "weeks": [
+          "2026w53"
+        ],
+        "medians": [
+          93.6
+        ]
+      },
+      "rank_score": 90.6,
+      "machine": "server 2"
     }
   ],
   "history": {
