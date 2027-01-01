@@ -86,7 +86,7 @@ out['plan_rates'] = {p: {m: x['rates'] for m, x in v.get('models', {}).items()} 
 f = sorted(os.listdir(Q + '/cost/tariffs'))
 f = [x for x in f if x.startswith('2026')][-1]
 t = json.load(open(Q + '/cost/tariffs/' + f))
-out['go'] = {m: {'allow': v['allowance'], 'rates': v['rates'], 'tiers': v['tiers'], 'free': v['free']} for m, v in t['models'].items()}; out['go_read'] = t['valid_from'][:10]
+out['go'] = {m: {'allow': v['allowance'], 'rates': v['rates'], 'tiers': v['tiers'], 'free': v.get('free') is True} for m, v in t['models'].items()}; out['go_read'] = t['valid_from'][:10]
 
 # --- task time and reply speed, from the session database. Only totals leave this block: no text, project or path.
 import math, random, statistics as S, time
@@ -211,7 +211,7 @@ for role in sorted({x['role_type'] for x in sel}):
 LIST = 'https://opencode.ai/inference/v1/models'
 with urllib.request.urlopen(urllib.request.Request(LIST, headers={'User-Agent': 'site-build/1'}), timeout=60) as h: models = json.load(h)['data']
 def nothing(c): t = (c or {}).get('text') or {}; return bool(t) and not (t.get('input') or {}).get('price') and not (t.get('output') or {}).get('price')
-out['public'] = [{'id': m['id'], 'name': m['name'], 'released': m.get('release_date'), 'free': nothing(m.get('cost'))} for m in models if m.get('type') == 'chat']
+out['public'] = [{'id': m['id'], 'name': m['name'], 'released': m.get('release_date'), 'free': nothing(m.get('cost')), 'family': m.get('family') if isinstance(m.get('family'), str) else None} for m in models if m.get('type') == 'chat']
 assert any(m['free'] for m in out['public']), 'the public model list holds no free model: the format changed'
 # --- the first day that a model was on trial here: stage history and duel dates, no other stage text
 first = {}; stages = {}
@@ -219,7 +219,8 @@ def seen(route, day):
     k = key_of(route)[0]; first[k] = min(day, first.get(k, day))
 for route, v in json.load(open(CFG + '/stages.json'))['routes'].items():
     k = key_of(route)[0]; rec = stages.setdefault(k, {'family': '', 'free': False})
-    rec['family'] = rec['family'] or v.get('family') or ''; rec['free'] = rec['free'] or bool(v.get('free'))
+    rec['family'] = rec['family'] or (v.get('family') if isinstance(v.get('family'), str) else '')
+    rec['free'] = rec['free'] or v.get('free') is True
     for h in v.get('history', []): seen(route, h['at'][:10])
 for r in rows: seen(r['a_route'], r['created_at'][:10]); seen(r['b_route'], r['created_at'][:10])
 out['first_seen'] = first; out['stages'] = stages

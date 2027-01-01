@@ -16,12 +16,22 @@ NAME = {'sonnet': 'Claude Sonnet', 'opus': 'Claude Opus', 'haiku': 'Claude Haiku
  'minimax-m3.1-flash': 'MiniMax M3.1 Flash', 'minimax-m4': 'MiniMax M4', 'muse-ember-1.1': 'Muse Ember 1.1', 'subq-savant-1.4': 'SubQ Savant 1.4', 'subq-savant-1.4-free': 'SubQ Savant 1.4', 'beam-1.0-contributor': 'Beam 1.0', 'longcat-2.5': 'LongCat 2.5',
  'mimo-v2.6-flash': 'MiMo V2.6 Flash', 'flint-v1.1-free': 'Flint 1.1 (free offer)', 'big-pickle': 'Big Pickle (free offer)'}
 FAM = [('claude', ('sonnet', 'opus', 'haiku')), ('deepseek', ('deepseek',)), ('kimi', ('k3', 'kimi')), ('glm', ('glm',)), ('gpt', ('gpt',)), ('minimax', ('minimax',))]
-FAM_OK = {f for f, _ in FAM}
+FAM_OK = {f for f, _ in FAM} | {'other'}
 # Free today = the public list of OpenCode holds the model at no cost. A name alone never makes a model free.
-PUB = {m['id']: m for m in d['public']}
+PUB = {m['id']: m for m in d['public'] if isinstance(m, dict) and isinstance(m.get('id'), str)}
+def public_free(m):
+    return isinstance(m, dict) and m.get('free') is True
 OFFER = {k for k, v in NAME.items() if 'free offer' in v}
-FREE = {k for k in OFFER if PUB.get(k, {}).get('free')}
+FREE = {k for k in OFFER if public_free(PUB.get(k))}
 canon = lambda k: {'kimi-k3.2-flash': 'k3.2-flash'}.get(k, k)
+def family_of(v):
+    if not isinstance(v, str): return ''
+    s = v.strip().lower()
+    if not s: return ''
+    if s == 'other': return 'other'
+    for f, ps in FAM:
+        if f in FAM_OK and (s == f or s.startswith(f + '-') or s.startswith(f + '_') or any(s.startswith(p) for p in ps)): return f
+    return ''
 def stage_rec(k):
     for source in (d.get('stages'), d.get('stage'), d.get('families'), d.get('model_families')):
         if not isinstance(source, dict): continue
@@ -37,11 +47,7 @@ def stage_family(k):
     return v.lower() if isinstance(v, str) and v else ''
 def stage_free(k):
     v = stage_rec(k)
-    return bool(v.get('free')) if isinstance(v, dict) else False
-def fam(k):
-    sf = stage_family(k)
-    if sf in FAM_OK: return sf
-    return next((f for f, ps in FAM if canon(k).startswith(ps)), 'other')
+    return v.get('free') is True if isinstance(v, dict) else False
 cost_id = lambda k: {'deepseek-flash': 'deepseek-v4.1-flash-1214', 'deepseek-v4.1-flash': 'deepseek-v4.1-flash-1214'}.get(canon(k), canon(k))   # DeepSeek serves both names with one model (api-docs.deepseek.com, 2026-12-31)
 G, R = d['go'], d['plan_rates']
 API = {'sonnet': R['claude']['sonnet'], 'opus': R['claude']['opus'], 'haiku': G['claude-haiku-5-5']['rates'], 'deepseek-v4.1-flash-1214': R['deepseek']['deepseek-flash'], 'deepseek-v4-pro': G['deepseek-v4-pro']['rates'],
@@ -64,7 +70,7 @@ def plan_model(p, k):
     if k in P['included'] and p['id'] in P['included'][k]['plans']: return None
     if b == 'go':
         g = G.get(GOID.get(k, k))
-        if not g or g['free'] or not g['allow']: return None
+        if not isinstance(g, dict) or g.get('free') is True or not g.get('allow'): return None
         return g['rates'], g['allow'][p['tier']]
     if b == 'kodo': return (API[k], p['allow'][k]) if k in p['allow'] else None
     if b == 'meter':
@@ -103,11 +109,22 @@ elo = lambda v: round(1500 + ELO * v)
 ROW = lambda k: {'deepseek-flash': 'deepseek-v4.1-flash-1214', 'subq-savant-1.4-free': 'subq-savant-1.4'}.get(k, canon(k))
 AUTO_NAME = {}
 def pub_entry(k):
-    for x in (k, ROW(k), k.removesuffix('-free'), ROW(k).removesuffix('-free')):
+    for x in (k, ROW(k)):
         if x in PUB: return PUB[x]
     return None
 def go_entry(k):
     return G.get(k) or G.get(GOID.get(k, k))
+def fam(k):
+    p = pub_entry(k)
+    if isinstance(p, dict) and isinstance(p.get('family'), str) and p['family'].strip():
+        return family_of(p['family']) or 'other'
+    for x in (k, ROW(k)):
+        sf = stage_family(x)
+        if sf: return family_of(sf) or 'other'
+    return next((f for f, ps in FAM if canon(k).startswith(ps)), 'other')
+def clean_name(s):
+    s = ' '.join(s.split())
+    return re.sub(r'\s+Free$', '', s, flags=re.I).strip()
 def humanized(k):
     s = k.rsplit('/', 1)[-1]
     s = re.sub(r'[-_]free$', '', s, flags=re.I)
@@ -115,22 +132,25 @@ def humanized(k):
 def auto_display(k, row):
     p = pub_entry(k) or pub_entry(row)
     if p and isinstance(p.get('name'), str) and p['name'].strip():
-        return re.sub(r'\s+Free$', '', p['name'].strip(), flags=re.I)
+        name = clean_name(p['name'])
+        if name: return name
     if p or go_entry(k) or go_entry(row) or has_stage(k) or has_stage(row):
-        return humanized(row)
+        return humanized(row) or None
     return None
 def auto_free(k, row):
     p = pub_entry(k) or pub_entry(row)
-    if p is not None: return bool(p.get('free'))
+    if p is not None: return isinstance(p, dict) and p.get('free') is True
     g = go_entry(k) or go_entry(row)
-    if g is not None: return bool(g.get('free'))
+    if g is not None: return isinstance(g, dict) and g.get('free') is True
     return stage_free(k) or stage_free(row)
 def display_name(k):
+    return NAME[k] if k in NAME else AUTO_NAME[k]
+def model_name(k):
     return NAME[k].replace(' (free offer)', '') if k in NAME else AUTO_NAME[k]
 def known_name(k):
     return k in NAME or k in AUTO_NAME
 def is_free(k):
-    return k in FREE if k in NAME else bool(auto_free(k, k))
+    return k in FREE if k in NAME else auto_free(k, k)
 UNKNOWN = set()
 def known_row(k):
     row = ROW(k)
@@ -187,7 +207,7 @@ def models(rows):
         ws = where(k); free = is_free(k); T10 = tasks('building', k)
         incl = [p for p in P['included'].get(k, {}).get('plans', []) if p in SURE]
         price = 0 if free else min((PLAN[p]['price'] for p in ws if p in SURE), default=None)
-        out.append({'key': k, 'name': display_name(k), 'fam': fam(k), 'free': free, 'ended': k in OFFER and not free, 'incl': incl, 'where': ws, 'from': price, 'dims': dims,
+        out.append({'key': k, 'name': model_name(k), 'fam': fam(k), 'free': free, 'ended': k in OFFER and not free, 'incl': incl, 'where': ws, 'from': price, 'dims': dims,
                     'tasks': None if free or not T10['by'] else T10, 'reviews': None if free else tasks('reviewing', k), 'api': None if free else T10['api']})
     return out
 M = models(RATINGS)
@@ -240,10 +260,12 @@ def entry(m):
     seen = [d['first_seen'][x] for x in (k, m['id']) if x in d['first_seen']]
     score = {j: [x['s'], x['firm']] for j, x in row['dims'].items()} if row else {}
     n = sum(x['n'] for x in row['dims'].values()) if row else 0
-    return {'id': m['id'], 'name': row['name'] if row else m['name'].removesuffix(' Free'), 'released': m['released'], 'since': min(seen, default=None), 'score': score, 'duels': n, 'key': row['key'] if row else None}
+    public_name = m.get('name') if isinstance(m.get('name'), str) else str(m.get('id', ''))
+    name = row['name'] if row else (clean_name(public_name) or str(m.get('id', '')))
+    return {'id': m['id'], 'name': name, 'released': m['released'], 'since': min(seen, default=None), 'score': score, 'duels': n, 'key': row['key'] if row else None}
 recent = lambda day: day and 0 <= (dt.date.fromisoformat(d['today']) - dt.date.fromisoformat(day)).days <= 45
-free_now = sorted((entry(m) for m in d['public'] if m['free']), key=lambda e: (-e['duels'], e['name']))
-new = sorted((e for e in (entry(m) for m in d['public'] if not m['free'] and recent(m['released'])) if e['score']), key=lambda e: e['released'], reverse=True)
+free_now = sorted((entry(m) for m in d['public'] if public_free(m)), key=lambda e: (-e['duels'], e['name']))
+new = sorted((e for e in (entry(m) for m in d['public'] if not public_free(m) and recent(m['released'])) if e['score']), key=lambda e: e['released'], reverse=True)
 
 also = {e['key'] for e in free_now if e['key']}
 for m in M: m['offer'] = not m['free'] and m['key'] in also
@@ -282,7 +304,7 @@ untested = [u for u in P['untested'] if (dt.date.fromisoformat(d['today']) - dt.
 data = {'untested': untested, 'incl': {'src': ', '.join(sorted({v['src'] for v in P['included'].values()})), 'date': min(v['date'] for v in P['included'].values())}, 'today': d['today'], 'updated': updated, 'checked': checked, 'log': [{'date': e['date'], 'lines': e['lines'][:12]} for e in log[:3]], 'free': free_now, 'new': new, 'window': d['window'], 'models': M, 'mult': mult, 'picks': picks, 'plans': plans, 'names': {k: display_name(k) for q in plans for k in q['models'] if known_name(k)}}
 font = base64.b64encode(open('tools/font.woff2', 'rb').read()).decode()
 css = open('site.css').read().replace('FONT64', font); js = open('site.js').read()
-blob = json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
+blob = json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('&', '\\u0026').replace('<', '\\u003c').replace('>', '\\u003e')
 # The page 'Which model' is hidden until 3 jobs have a firm pick. It is still built, in hidden/.
 NEED = 3; firm_picks = sum(p is not None for p in picks.values())
 PG = [('index.html', 'scores', 'Scores'), ('subscriptions.html', 'subs', 'Subscriptions')]
