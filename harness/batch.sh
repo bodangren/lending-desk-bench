@@ -337,6 +337,7 @@ fi
 HEAVY_MEM_FLOOR_MB="1500"
 HEAVY_PRIORITY_TOKEN="p2"
 HEAVY_TIMEOUT_S="1800"
+SELFCHECK_LOGIC_PARTS="4"
 SELFCHECK_HEAVY=""
 SELFCHECK_HEAVY_RC=0
 # The policed self-check line of case 6.4.2 calls `env`, so the wrap lives in a
@@ -388,7 +389,23 @@ else
   # The repeat-count variables are scrubbed for the same reason: the suite
   # asserts the default repeat counts.
   if [ -n "${BENCH_HEAVY:-}" ]; then SELFCHECK_HEAVY=1; fi
-  if ! env -u BENCH_TRACK -u REPS -u REPS_BUILD -u REPS_BUGFIX -u REPS_TESTS -u REPS_CHANGE -u REPS_DOCS_AND_OPS npm run --silent "$meta_script" > "meta-selfcheck.log" 2>&1; then
+  meta_parts=1
+  if [ "$SELFCHECK" = logic ]; then meta_parts="$SELFCHECK_LOGIC_PARTS"; fi
+  : > "meta-selfcheck.log"
+  meta_rc=0
+  for part in $(seq 1 "$meta_parts"); do
+    meta_args=()
+    if [ "$meta_parts" -gt 1 ]; then
+      meta_args=(-- --part "$part/$meta_parts")
+      echo "SELF-CHECK $(date -Is) — $meta_script part $part/$meta_parts"
+      echo "SELF-CHECK $(date -Is) — $meta_script part $part/$meta_parts" >> "meta-selfcheck.log"
+    fi
+    if ! env -u BENCH_TRACK -u REPS -u REPS_BUILD -u REPS_BUGFIX -u REPS_TESTS -u REPS_CHANGE -u REPS_DOCS_AND_OPS npm run --silent "$meta_script" "${meta_args[@]}" >> "meta-selfcheck.log" 2>&1; then
+      meta_rc=1
+      break
+    fi
+  done
+  if [ "$meta_rc" -ne 0 ]; then
     if [ -n "${BENCH_HEAVY:-}" ]; then
       echo "harness self-check failed: heavy-run exited $SELFCHECK_HEAVY_RC" >&2
     else
