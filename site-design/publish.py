@@ -27,6 +27,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 SITE_FILES = ('index.html', 'subscriptions.html', 'feed.xml', 'site-data.json')   # all that may enter docs/
 LOG = []
+LEFT_OUT = []
 
 
 class Fail(Exception):
@@ -83,6 +84,109 @@ def digest(folder):
         return None
 
 
+def left_out_models(out):
+    keys = set()
+    prefix = 'left out models: '
+    for line in out.splitlines():
+        if line.startswith(prefix):
+            keys.update(k.strip() for k in line[len(prefix):].split(',') if k.strip())
+    return sorted(keys)
+
+
+def log_path(common):
+    return os.environ.get('SITE_LOG') or (common and os.path.join(os.path.dirname(common), 'reports', 'what-a-task-costs.log'))
+
+
+def notify_left_out(common, dry):
+    try:
+        _notify_left_out(common, dry)
+    except Exception as e:
+        LOG.append('notice failed: %s' % type(e).__name__)
+
+
+def _notify_left_out(common, dry):
+    models = sorted(set(LEFT_OUT))
+    if dry or not models:
+        return
+    key = ','.join(models)
+    lp = log_path(common)
+    state = (lp + '.left-out') if lp else None
+    if state:
+        try:
+            if open(state, encoding='utf-8').read().strip() == key:
+                LOG.append('notice skipped: same models')
+                return
+        except OSError:
+            pass
+    line = 'what-a-task-costs LEFT_OUT %s models=%s' % (dt.date.today().isoformat(), key)
+    def save():
+        if not state: return
+        try:
+            folder = os.path.dirname(state)
+            if folder: os.makedirs(folder, exist_ok=True)
+            with open(state, 'w', encoding='utf-8') as f:
+                f.write(key + '\n')
+        except OSError:
+            pass
+    cmd = os.environ.get('BENCH_DAILY_NOTIFY_CMD') or ''
+    if cmd:
+        LOG.append('notice: ' + line)
+        try:
+            r = subprocess.run([cmd, line], capture_output=True, text=True, timeout=30)
+        except subprocess.TimeoutExpired:
+            LOG.append('notice failed: the send timed out')
+            return
+        except OSError as e:
+            LOG.append('notice failed: the notice command cannot start: %s' % e.strerror)
+            return
+        if r.returncode:
+            LOG.append('notice failed: the notice command exited %d' % r.returncode)
+        else:
+            save()
+        return
+    if os.environ.get('VITEST'):
+        LOG.append('notice skipped: test')
+        return
+    cgroup_file = os.environ.get('BENCH_DAILY_CGROUP_FILE') or '/proc/self/cgroup'
+    try:
+        cgroup = open(cgroup_file, encoding='utf-8').read()
+    except OSError:
+        cgroup = ''
+    if '/what-a-task-costs.service' not in cgroup:
+        if os.environ.get('BENCH_DAILY_NOTIFY_LIVE') != '1':
+            LOG.append('notice skipped: not the timer unit')
+            return
+        line = 'what-a-task-costs HAND LEFT_OUT %s models=%s' % (dt.date.today().isoformat(), key)
+    LOG.append('notice: ' + line)
+    pm_config = os.environ.get('BENCH_DAILY_PM_CONFIG') or os.path.expanduser('~/.config/ra-slots/config.json')
+    if not os.path.isfile(pm_config):
+        LOG.append('notice failed: no PM config file')
+        return
+    try:
+        pm = json.load(open(pm_config, encoding='utf-8')).get('pmSession')
+    except (OSError, ValueError, AttributeError):
+        pm = None
+    if not isinstance(pm, str) or not pm:
+        LOG.append('notice failed: no pmSession in the PM config')
+        return
+    try:
+        r = subprocess.run(['openchamber', 'session', 'send', '--session', pm,
+                            '--dir', os.path.expanduser('~/Desktop/advantage-pr'), '--prompt', line],
+                           capture_output=True, text=True, timeout=30)
+    except subprocess.TimeoutExpired:
+        LOG.append('notice failed: the send timed out')
+        return
+    except OSError as e:
+        LOG.append('notice failed: openchamber cannot start: %s' % e.strerror)
+        return
+    if r.returncode == 124:
+        LOG.append('notice failed: the send timed out')
+    elif r.returncode:
+        LOG.append('notice failed: openchamber exited %d' % r.returncode)
+    else:
+        save()
+
+
 def publish(tmp, push, dry, force):
     staging, tree = os.path.join(tmp, 'site'), os.path.join(tmp, 'tree')
     os.mkdir(staging)
@@ -96,7 +200,7 @@ def publish(tmp, push, dry, force):
     if os.path.isfile(os.path.join(docs, 'site-data.json')):
         env['SITE_PREVIOUS'] = os.path.join(docs, 'site-data.json')
     run('data', [sys.executable, os.path.join(HERE, 'data.py')], env)
-    run('build', [sys.executable, os.path.join(HERE, 'build.py')], env)
+    LEFT_OUT[:] = left_out_models(run('build', [sys.executable, os.path.join(HERE, 'build.py')], env))
     if not os.path.isfile(os.path.join(staging, 'index.html')):
         raise Fail('build: no index.html in SITE_OUT')
     run('guard', [sys.executable, os.path.join(HERE, 'guard.py'), staging], env)
@@ -146,6 +250,7 @@ def main(argv):
         return 1
     signal.signal(signal.SIGTERM, lambda *a: sys.exit('publish: FAILED: stopped by a signal; the last good pages stay'))
     tmp, common = None, None
+    LEFT_OUT.clear()
     try:
         load_env()
         common = git('rev-parse', '--path-format=absolute', '--git-common-dir')
@@ -169,12 +274,13 @@ def main(argv):
         line = 'FAILED: %s; the last good pages stay' % (e if isinstance(e, Fail) else type(e).__name__)
         print('publish: ' + ' '.join(line.replace(os.path.expanduser('~'), '~').split())[:400])
         code = 1
+    notify_left_out(common, '--dry-run' in argv)
     write_log(common, line)
     return code
 
 
 def write_log(common, line):
-    path = os.environ.get('SITE_LOG') or (common and os.path.join(os.path.dirname(common), 'reports', 'what-a-task-costs.log'))
+    path = log_path(common)
     if not path:
         return
     try:

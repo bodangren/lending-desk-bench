@@ -21,6 +21,8 @@ out = os.environ['SITE_OUT']
 for name, key in (('index.html', 'page'), ('subscriptions.html', 'page'), ('feed.xml', 'feed'), ('site-data.json', 'json')):
     open(os.path.join(out, name), 'w').write(d[key])
 open(os.path.join(out, 'notes.html'), 'w').write(d['page'])   # not a site file: it must not reach docs/
+if os.environ.get('FAKE_LEFT_OUT'):
+    print('left out models: ' + os.environ['FAKE_LEFT_OUT'])
 `;
 
 function publish(data: any, args: string[] = ["--push"], env: Record<string, string> = {}) {
@@ -130,5 +132,105 @@ describe("publish", () => {
     } finally {
       process.kill(-holder.pid!);
     }
+  });
+
+  function notifyScript(name: string, sink: string, exitCode = 0) {
+    const path = join(BOX, name);
+    const write = exitCode ? "" : `printf '%s\\n' "$1" >> ${JSON.stringify(sink)}\n`;
+    writeFileSync(path, `#!/usr/bin/env bash\n${write}exit ${exitCode}\n`, { mode: 0o755 });
+    return path;
+  }
+  const sinkLines = (sink: string) => existsSync(sink) ? readFileSync(sink, "utf8").split(/\r?\n/).filter(Boolean) : [];
+
+  it("names left-out models in the build log and sends nothing on a dry run", () => {
+    const d = siteData(today);
+    d.models[0].dims.building.s = 1601;
+    const sink = join(BOX, "notify-dry.txt"), log = join(BOX, "log-dry");
+    const r = publish(d, ["--dry-run"], {
+      FAKE_LEFT_OUT: "invented-contributor-free", SITE_LOG: log,
+      BENCH_DAILY_NOTIFY_CMD: notifyScript("notify-dry.sh", sink),
+    });
+    expect(r.code).toBe(0);
+    expect(r.out).toContain("dry run: a number changed");
+    expect(readFileSync(log, "utf8")).toContain("left out models: invented-contributor-free");
+    expect(existsSync(sink)).toBe(false);
+    expect(existsSync(log + ".left-out")).toBe(false);
+  });
+
+  it("sends one notice naming left-out models and does not repeat the same set", () => {
+    const d = siteData(today);
+    d.models[0].dims.building.s = 1602;
+    const sink = join(BOX, "notify-sink.txt"), log = join(BOX, "log-notify");
+    const env = {
+      FAKE_LEFT_OUT: "invented-z-free,invented-a-free", SITE_LOG: log,
+      BENCH_DAILY_NOTIFY_CMD: notifyScript("notify-ok.sh", sink),
+    };
+    expect(publish(d, ["--push"], env).code).toBe(0);
+    expect(sinkLines(sink)).toEqual([
+      `what-a-task-costs LEFT_OUT ${today} models=invented-a-free,invented-z-free`,
+    ]);
+    expect(publish(d, ["--push"], env).code).toBe(0);
+    expect(sinkLines(sink)).toHaveLength(1);
+  });
+
+  it("keeps publishing when the notice fails and retries the same set", () => {
+    const d = siteData(today);
+    d.models[0].dims.building.s = 1603;
+    const sink = join(BOX, "notify-fail-sink.txt"), log = join(BOX, "log-notify-fail");
+    const fail = notifyScript("notify-bad.sh", sink, 3), good = notifyScript("notify-good.sh", sink);
+    const base = { FAKE_LEFT_OUT: "invented-contributor-free", SITE_LOG: log };
+    const bad = publish(d, ["--push"], { ...base, BENCH_DAILY_NOTIFY_CMD: fail });
+    expect(bad.code).toBe(0);
+    expect(bad.out).toContain("publish: published");
+    expect(readFileSync(log, "utf8")).toContain("notice failed: the notice command exited 3");
+    expect(existsSync(log + ".left-out")).toBe(false);
+    const retry = publish(d, ["--push"], { ...base, BENCH_DAILY_NOTIFY_CMD: good });
+    expect(retry.code).toBe(0);
+    expect(sinkLines(sink)).toEqual([
+      `what-a-task-costs LEFT_OUT ${today} models=invented-contributor-free`,
+    ]);
+  });
+
+  it("skips the notice under a test without the seam", () => {
+    const d = siteData(today);
+    d.models[0].dims.building.s = 1604;
+    const log = join(BOX, "log-notify-test");
+    const r = publish(d, ["--push"], {
+      FAKE_LEFT_OUT: "invented-contributor-free", SITE_LOG: log, VITEST: "1",
+      BENCH_DAILY_NOTIFY_CMD: "", BENCH_DAILY_NOTIFY_LIVE: "",
+    });
+    expect(r.code).toBe(0);
+    expect(readFileSync(log, "utf8")).toContain("notice skipped: test");
+    expect(existsSync(log + ".left-out")).toBe(false);
+  });
+
+  it("skips the notice from an agent shell without the seam", () => {
+    const d = siteData(today);
+    d.models[0].dims.building.s = 1605;
+    const cgroup = join(BOX, "cgroup-agent"), log = join(BOX, "log-notify-agent");
+    writeFileSync(cgroup, "0::/user.slice/user-1000.slice/user@1000.service/app.slice/agent.service\n");
+    const r = publish(d, ["--push"], {
+      FAKE_LEFT_OUT: "invented-contributor-free", SITE_LOG: log, VITEST: "",
+      BENCH_DAILY_NOTIFY_CMD: "", BENCH_DAILY_NOTIFY_LIVE: "", BENCH_DAILY_CGROUP_FILE: cgroup,
+    });
+    expect(r.code).toBe(0);
+    expect(readFileSync(log, "utf8")).toContain("notice skipped: not the timer unit");
+    expect(existsSync(log + ".left-out")).toBe(false);
+  });
+
+  it("attempts the notice from what-a-task-costs.service and ignores a send failure", () => {
+    const d = siteData(today);
+    d.models[0].dims.building.s = 1606;
+    const cgroup = join(BOX, "cgroup-service"), log = join(BOX, "log-notify-service");
+    writeFileSync(cgroup, "0::/system.slice/what-a-task-costs.service\n");
+    const r = publish(d, ["--push"], {
+      FAKE_LEFT_OUT: "invented-contributor-free", SITE_LOG: log, VITEST: "",
+      BENCH_DAILY_NOTIFY_CMD: "", BENCH_DAILY_NOTIFY_LIVE: "", BENCH_DAILY_CGROUP_FILE: cgroup,
+      BENCH_DAILY_PM_CONFIG: join(BOX, "no-pm.json"),
+    });
+    expect(r.code).toBe(0);
+    expect(r.out).toContain("publish: published");
+    expect(readFileSync(log, "utf8")).toContain("notice failed: no PM config file");
+    expect(existsSync(log + ".left-out")).toBe(false);
   });
 });

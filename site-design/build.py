@@ -79,16 +79,26 @@ ELO = 400 / math.log(10)
 assert abs(1 / (1 + 10 ** (-100 / 400)) - 1 / (1 + math.exp(-100 / ELO))) < 1e-12
 EFF = {'default': 'standard effort', 'low': 'low effort', 'medium': 'medium effort', 'high': 'high effort', 'xhigh': 'extra high effort'}
 elo = lambda v: round(1500 + ELO * v)
-for job in ('building', 'reviewing'):
-    l = [r['rating'] for r in d['ratings'] if r['job'] == job]; assert abs(ELO * sum(l) / len(l)) < 40, 'the average is not 1500'   # the fit centres all entries; those under 4 duels are not listed, so the listed mean drifts a little
 # one row for the two names of one DeepSeek model, and for a model whose free offer is now part of a paid plan
 ROW = lambda k: {'deepseek-flash': 'deepseek-v4.1-flash-1214', 'subq-savant-1.4-free': 'subq-savant-1.4'}.get(k, canon(k))
+UNKNOWN = set()
+def known_row(k):
+    row = ROW(k)
+    if row in NAME: return row
+    UNKNOWN.add(k)
+    return None
+RATINGS = [r for r in d['ratings'] if known_row(r['key']) is not None]
+for job in ('building', 'reviewing'):
+    l = [r['rating'] for r in RATINGS if r['job'] == job]
+    if l: assert abs(ELO * sum(l) / len(l)) < 40, 'the average is not 1500'   # the fit centres all entries; those under 4 duels are not listed, so the listed mean drifts a little
 VIA = {'claude-agent': 'Claude subscription', 'openai': 'ChatGPT subscription', 'opendesign': 'OpenDesign', 'openkodo': 'OpenKodo', 'opencode': 'OpenCode', 'opencode-go': 'OpenCode Go',
  'minimax-cn-coding-plan': 'MiniMax Coding Plan', 'kimi-code-plan-cn': 'Kimi Code', 'deepseek': 'DeepSeek', 'openrouter': 'OpenRouter', 'volcengine-agent-plan': 'Volcengine Agent Plan'}
 def scores(rows):
     """One row for each model. The shown score is the setting with the most duels; the detail view lists each setting."""
     out = C.defaultdict(dict)
     for r in sorted(rows, key=lambda r: -r['duels']):
+        row = known_row(r['key'])
+        if row is None: continue
         if r['job'] not in ('building', 'reviewing', 'tests'): continue
         rc = d['records'].get('|'.join((r['job'], r['key'], r['effort'])), {})
         x = {'s': elo(r['rating']), 'lo': elo(r['low']), 'hi': elo(r['high']), 'n': r['duels'], 'firm': r['firm'], 'id': r['key'] + '|' + r['effort'], 'close': d['close'].get('|'.join((r['job'], r['key'], r['effort'])), []), 'set': ('free offer, ' if r['key'] == 'subq-savant-1.4-free' else '') + EFF[r['effort']],
@@ -98,7 +108,7 @@ def scores(rows):
         if seen: x['via'], x['to'] = sorted({VIA[v] for v in seen['via'] if v in VIA}), seen['to']
         took = d.get('task_time', {}).get('|'.join((r['job'], r['key'], r['effort'])))
         if took: x['time'] = {'x': round(took['x'], 2), 'lo': round(took['lo'], 2), 'hi': round(took['hi'], 2), 'n': took['n']}
-        dim = out[ROW(r['key'])]
+        dim = out[row]
         if r['job'] in dim: dim[r['job']]['more'].append(x)
         else: dim[r['job']] = dict(x, more=[])
     return out
@@ -126,7 +136,7 @@ def models(rows):
         out.append({'key': k, 'name': NAME[k].replace(' (free offer)', ''), 'fam': fam(k), 'free': free, 'ended': k in OFFER and not free, 'incl': incl, 'where': ws, 'from': price, 'dims': dims,
                     'tasks': None if free or not T10['by'] else T10, 'reviews': None if free else tasks('reviewing', k), 'api': None if free else T10['api']})
     return out
-M = models(d['ratings'])
+M = models(RATINGS)
 by = {m['key']: m for m in M}
 # --- the pick of a job: a firm score, free or in a plan up to 20 dollars, and a range that reaches the range of the best firm score. Paid: most tasks for 10 dollars.
 def pick(job):
@@ -233,6 +243,7 @@ def page(path, page_, title, up=''):
 for f, p, t in PG: page(f, p, t)
 if firm_picks < NEED: os.makedirs(OUT + '/hidden', exist_ok=True); page('hidden/' + WHICH[0], WHICH[1], WHICH[2], '../')
 if __name__ == '__main__':
+    if UNKNOWN: print('left out models: ' + ','.join(sorted(UNKNOWN)))
     for j in ('building', 'reviewing', 'tests'):
         print(j, 'pick', picks[j]); [print('  ', m['name'], 'free' if m['free'] else m['from'], m['dims'][j]) for m in sorted((m for m in M if j in m['dims']), key=lambda m: -m['dims'][j]['s'])]
     for m in M: print(m['name'], 'T', m['tasks'] and (m['tasks']['n'], m['tasks']['best'], {k: round(v) for k, v in m['tasks']['by'].items()}), 'R', m['reviews'] and (m['reviews']['n'], m['reviews']['best'], {k: round(v) for k, v in m['reviews']['by'].items()}))
