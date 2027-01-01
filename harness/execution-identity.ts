@@ -15,6 +15,7 @@ import { createHash } from "node:crypto";
 import { lstatSync, readdirSync, readFileSync } from "node:fs";
 import { join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { isGenericProvider } from "./provider-capabilities.js";
 
 const armBSkillsJson: unknown = JSON.parse(
   readFileSync(new URL("./arm-b-skills.json", import.meta.url), "utf8"),
@@ -51,7 +52,8 @@ type AgentIdentity = {
   cli_flags_sha256: string;
   credential:
     | { integration: "opencode"; method: "oauth"; refresh_token_delivered: false }
-    | { integration: "volcengine-agent-plan"; method: "standalone"; refresh_token_delivered: false };
+    | { integration: "volcengine-agent-plan"; method: "standalone"; refresh_token_delivered: false }
+    | { integration: string; method: "standalone"; refresh_token_delivered: false };
 };
 type NotInvokedIdentity = {
   schema: 2;
@@ -257,7 +259,9 @@ function validateOpencodeIdentity(identity: JsonRecord, expected: { runId: strin
   const credential = isRecord(identity.credential) ? identity.credential : undefined;
   const credentialKnown = credential !== undefined && (
     (credential.integration === "opencode" && credential.method === "oauth") ||
-    (credential.integration === "volcengine-agent-plan" && credential.method === "standalone")
+    (credential.integration === "volcengine-agent-plan" && credential.method === "standalone") ||
+    (typeof credential.integration === "string" && isGenericProvider(credential.integration) &&
+      credential.method === "standalone")
   );
   if (!credential || !credentialKnown || credential.refresh_token_delivered !== false) {
     errors.push("execution credential descriptor is invalid");

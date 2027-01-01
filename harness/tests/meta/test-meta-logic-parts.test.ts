@@ -59,6 +59,31 @@ describe("test-meta-logic bounded parts", () => {
     expect(script, "the coverage check must read the private report").toContain('"$expected_report" "$report_file"');
   });
 
+  it("scrubs outer batch and heavy-run job variables but keeps BENCH_TRACK for direct tracks", () => {
+    const script = readFileSync(SCRIPT, "utf8");
+    const start = script.indexOf("scrub_outer_job_env() {");
+    const end = script.indexOf("\n}\nscrub_outer_job_env", start);
+    expect(start, "test-meta-logic.sh must define scrub_outer_job_env").toBeGreaterThan(-1);
+    expect(end, "test-meta-logic.sh must close scrub_outer_job_env").toBeGreaterThan(start);
+    const scrub = script.slice(start, end);
+    expect(scrub, "test-meta-logic.sh must scrub the inherited outer job variables").toContain("unset");
+    expect(scrub, "test-meta-logic.sh must inspect the exported environment").toContain("compgen -e");
+    for (const name of [
+      "BENCH_HEAVY",
+      "BENCH_MEM_FLOOR_MB",
+      "BENCH_SELFCHECK",
+      "BENCH_SELFCHECK_MARKER",
+      "BENCH_WAIT_FOR_IDLE",
+      "BENCH_OPENCODE_HOME",
+      "BENCH_MODEL_API_BASE",
+      "BENCH_DAILY_*",
+      "HEAVY_*",
+    ]) {
+      expect(scrub, `test-meta-logic.sh must scrub ${name} from the isolated suite`).toContain(name);
+    }
+    expect(scrub, "test-meta-logic.sh must keep BENCH_TRACK so a direct change gate stays meaningful").not.toContain("BENCH_TRACK");
+  });
+
   it("rejects a malformed or out-of-range part instead of running the full suite", () => {
     const script = readFileSync(SCRIPT, "utf8");
     expect(script, "test-meta-logic.sh must support --list-files for coverage checks").toContain("--list-files");

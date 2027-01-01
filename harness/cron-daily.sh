@@ -58,6 +58,7 @@ POST="${BENCH_DAILY_POST:-1}"
 # The daily self-check is the logic meta suite by default (spec D9), the same
 # as cron-weekly.sh. An explicit caller value stays.
 export BENCH_SELFCHECK="${BENCH_SELFCHECK:-logic}"
+export BENCH_WAIT_FOR_IDLE="${BENCH_WAIT_FOR_IDLE:-0}"
 DRY_RUN=0
 case " $* " in
   *" --dry-run "*) DRY_RUN=1 ;;

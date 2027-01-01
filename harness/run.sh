@@ -1163,7 +1163,7 @@ process.stdout.write(JSON.stringify(entry) + "\n");
   if provider_is_generic "$PROVIDER"; then
     provider_meta_file="$OUT/executor/provider-config.json"
     PROVIDER_ID="$PROVIDER" OUT_META="$provider_meta_file" \
-      BENCH_OPENCODE_CONFIG="${BENCH_OPENCODE_CONFIG:-$HOME/.config/opencode/opencode.json}" \
+      BENCH_OPENCODE_CONFIG="${BENCH_OPENCODE_CONFIG:-${XDG_CONFIG_HOME:-$HOME/.config}/opencode/opencode.json}" \
       "$H/node_modules/.bin/tsx" "$H/provider-config-meta.ts" > "$provider_meta_file" \
       || { rm -f "$provider_meta_file"; provider_meta_file=""; }
   fi
@@ -1389,6 +1389,7 @@ for (const entry of data) {
     --env OPENCODE_DISABLE_CLAUDE_CODE_SKILLS=1
     --env OPENCODE_DISABLE_AUTOUPDATE=1
     --env OPENCODE_DISABLE_MODELS_FETCH=1
+    --env "AGENT_TIMEOUT=${AGENT_TIMEOUT:-3600}"
     --workdir /workspace
     "$opencode_image"
     /entry/opencode-entry.sh)
