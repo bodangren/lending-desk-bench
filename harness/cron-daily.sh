@@ -1460,6 +1460,9 @@ try {
 # selection loop with the route excluded. Any other exit is a harness failure.
 record_preflight_fault() {
   local cause="$1"
+  if ! mkdir -p "$DAYS_DIR"; then
+    return 1
+  fi
   if ! node -e '
 const fs = require("node:fs");
 let rec;
@@ -1737,7 +1740,13 @@ process.stdout.write(String(p.provider || "opencode-go"));
   # A resume keeps the original selection facts. Only run_ids and runner_exit
   # change during the run; go_guard_stop records the current day's stop reason.
   # The D27 models array keeps one entry per model of the day.
-  mkdir -p "$DAYS_DIR"
+  if ! mkdir -p "$DAYS_DIR" || [ -d "$RECORD" ]; then
+    daily_fail "record: cannot write $RECORD before the batch"
+    echo "DAILY PUBLISH none"
+    if [ "$LIST_MODE" = "1" ]; then send_notice 1; fi
+    echo "DAILY END $(date -Is)"
+    exit 2
+  fi
   if [ -f "$RECORD" ]; then
     if ! node -e '
 const fs = require("node:fs");

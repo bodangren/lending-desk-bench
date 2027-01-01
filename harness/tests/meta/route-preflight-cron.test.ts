@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
+import { chmodSync, copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { spawnSync } from "node:child_process";
@@ -280,6 +280,64 @@ describe("cron daily route preflight", () => {
     ]);
     expect((doc.models ?? []).map((entry) => entry.model)).toEqual(["MiniMax-M3.1-Flash"]);
     expect((doc.run_ids ?? []).every((id) => id.includes("MiniMax-M3-1-Flash"))).toBe(true);
+  }, 120_000);
+
+  it("creates the day directory before recording an HTTP 401 fault and runs the next route", () => {
+    const f = makeFixture();
+    rmSync(f.days, { recursive: true, force: true });
+    mapPreflight(f, { [FREE_ROUTE]: 41 });
+    const r = runCron(f);
+    expect(r.status, `${r.stdout}\n${r.stderr}`).toBe(0);
+    expect(preflightCalls(f)).toEqual([FREE_ROUTE, MINIMAX_ROUTE]);
+    const calls = batchCalls(f);
+    expect(calls.map((call) => `${call.track}:${call.model}:${call.plan}`)).toEqual([
+      `build:${MINIMAX_ROUTE}:${MINIMAX_PLAN}`,
+      `bugfix:${MINIMAX_ROUTE}:${MINIMAX_PLAN}`,
+      `tests:${MINIMAX_ROUTE}:${MINIMAX_PLAN}`,
+      `change:${MINIMAX_ROUTE}:${MINIMAX_PLAN}`,
+    ]);
+    expect(lines(r, "DAILY FAULT ")).toEqual([
+      `DAILY FAULT route=${FREE_ROUTE} plan=${FREE_PLAN} model=${FREE_MODEL} reason=HTTP 401`,
+    ]);
+    expect(notices(f).some((line) => line.includes("FAIL") && line.includes(FREE_ROUTE) && line.includes("HTTP 401"))).toBe(true);
+    const doc = record(f);
+    expect(doc.faults).toEqual([
+      expect.objectContaining({
+        model: FREE_MODEL, route: FREE_ROUTE, plan: FREE_PLAN, reason: "HTTP 401",
+        run_ids: [], runner_exit: null,
+      }),
+    ]);
+    expect((doc.models ?? []).map((entry) => entry.model)).toEqual(["MiniMax-M3.1-Flash"]);
+    expect(doc.run_ids).toHaveLength(2);
+    expect((doc.run_ids ?? []).every((id) => id.includes("MiniMax-M3-1-Flash"))).toBe(true);
+  }, 120_000);
+
+  it("fails closed before batches when the day record destination is unwritable", () => {
+    const blocked = makeFixture();
+    chmodSync(blocked.days, 0o555);
+    try {
+      const blockedRun = runCron(blocked);
+      expect(blockedRun.status, `${blockedRun.stdout}\n${blockedRun.stderr}`).toBe(2);
+      expect(batchCalls(blocked)).toEqual([]);
+      expect(lines(blockedRun, "DAILY FAIL record:")).toHaveLength(1);
+      expect(notices(blocked).some((line) => line.includes("FAIL") && line.includes("record:"))).toBe(true);
+    } finally {
+      chmodSync(blocked.days, 0o755);
+    }
+
+    const faulted = makeFixture();
+    mapPreflight(faulted, { [FREE_ROUTE]: 41 });
+    chmodSync(faulted.days, 0o555);
+    try {
+      const faultRun = runCron(faulted);
+      expect(faultRun.status, `${faultRun.stdout}\n${faultRun.stderr}`).toBe(2);
+      expect(preflightCalls(faulted)).toEqual([FREE_ROUTE]);
+      expect(batchCalls(faulted)).toEqual([]);
+      expect(notices(faulted).some((line) => line.includes("FAIL") && line.includes(FREE_ROUTE)
+        && line.includes("cannot write the fault record"))).toBe(true);
+    } finally {
+      chmodSync(faulted.days, 0o755);
+    }
   }, 120_000);
 
   it.each([
