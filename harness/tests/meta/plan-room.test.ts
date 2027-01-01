@@ -456,6 +456,36 @@ describe("plan-aware daily pick", () => {
     expect(out.plan).toBe("minimax-cn-coding-plan");
   }, 120_000);
 
+  it("does not resume or select a route faulted earlier the same day", () => {
+    const f = makeFixture({
+      routes: ["opencode/mimo-v2.6-flash-free", "opencode/hy4-flash-free"],
+      board: { models: [], history: { models: [] } },
+    });
+    expect(pick(f, ["--skip-plan", "opencode-go"]).model).toBe("mimo-v2.6-flash-free");
+    writeFileSync(join(f.days, `${DATE}.json`), JSON.stringify({
+      date: DATE,
+      model: "mimo-v2.6-flash-free",
+      route: "opencode/mimo-v2.6-flash-free",
+      plan: "opencode-free-mimo",
+      run_ids: [],
+      faults: [
+        {
+          model: "mimo-v2.6-flash-free",
+          route: "opencode/mimo-v2.6-flash-free",
+          plan: "opencode-free-mimo",
+          reason: "free model limit",
+        },
+      ],
+    }));
+    const out = pick(f, ["--skip-plan", "opencode-go"]);
+    expect(out.reason).not.toBe("resume");
+    expect(out.model).toBe("hy4-flash-free");
+    expect(out.route).toBe("opencode/hy4-flash-free");
+    expect(out.plan).toBe("opencode-free-hy");
+    expect(out.widen?.find((row) => row.route === "opencode/mimo-v2.6-flash-free"))
+      .toMatchObject({ decision: "skip", reason: "faulted" });
+  }, 120_000);
+
   it("refuses a malformed provider readiness file as an input fault", () => {
     const f = makeFixture();
     writeFileSync(f.providers, "{not json");

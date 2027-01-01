@@ -252,7 +252,11 @@ function oldestBoardEntry(
   return rows[0] ?? null;
 }
 
-type DayRecord = { date: string; model?: string; route?: string; plan?: string; run_ids: string[] };
+type DayFault = { model?: string; route?: string; plan?: string; reason?: string };
+type DayRecord = {
+  date: string; model?: string; route?: string; plan?: string; run_ids: string[];
+  faults?: DayFault[];
+};
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
@@ -278,12 +282,21 @@ function loadDayRecords(dayDir: string): DayRecord[] {
       || !rec.run_ids.every((id) => typeof id === "string")) {
       fault(`day record ${name} has no date string or run_ids array`);
     }
+    const faults = Array.isArray(rec.faults)
+      ? rec.faults.filter(isRecord).map((entry) => ({
+        model: typeof entry.model === "string" ? entry.model : undefined,
+        route: typeof entry.route === "string" ? entry.route : undefined,
+        plan: typeof entry.plan === "string" ? entry.plan : undefined,
+        reason: typeof entry.reason === "string" ? entry.reason : undefined,
+      }))
+      : [];
     records.push({
       date: rec.date,
       model: rec.model as string | undefined,
       route: typeof rec.route === "string" ? rec.route : undefined,
       plan: typeof rec.plan === "string" ? rec.plan : undefined,
       run_ids: rec.run_ids as string[],
+      ...(faults.length > 0 ? { faults } : {}),
     });
   }
   return records;
@@ -448,6 +461,7 @@ type PlanCtx = {
   publicPriced: (id: string) => boolean;
   board: Board | null;
   excluded: Set<string>;
+  faultRoutes: Set<string>;
   week: string;
   weeksRoute: Map<string, Set<string>>;
   runsByRoute: Map<string, Map<string, string>>;
@@ -478,6 +492,46 @@ function routePlan(route: string, config: PlanRouteConfig): string | null {
     if (key.endsWith("/") && route.startsWith(key) && key.length > best.length) best = key;
   }
   return best === "" ? null : table[best];
+}
+
+function recordFaultRoute(
+  fault: DayFault, record: DayRecord, config: PlanRouteConfig | null,
+): string | null {
+  if (typeof fault.route === "string" && fault.route !== "") return routeKey(fault.route);
+  if (config === null || typeof fault.model !== "string" || fault.model === "") return null;
+  for (const raw of config.allowedRoutes) {
+    const route = routeKey(raw);
+    const parts = splitRoute(route);
+    if (parts === null || parts.model !== fault.model) continue;
+    if (typeof fault.plan === "string" && fault.plan !== "" && routePlan(route, config) !== fault.plan) continue;
+    return route;
+  }
+  if (typeof record.route === "string" && record.route !== "") return routeKey(record.route);
+  return null;
+}
+
+function todayFaults(
+  record: DayRecord | undefined, config: PlanRouteConfig | null,
+): { routes: Set<string>; models: Set<string> } {
+  const routes = new Set<string>();
+  const models = new Set<string>();
+  if (record === undefined || !Array.isArray(record.faults)) return { routes, models };
+  for (const fault of record.faults) {
+    if (typeof fault.model === "string" && fault.model !== "") models.add(fault.model);
+    if (typeof fault.route === "string" && fault.route !== "") {
+      routes.add(routeKey(fault.route));
+      const bare = splitRoute(fault.route)?.model;
+      if (bare !== undefined && bare !== "") models.add(bare);
+      continue;
+    }
+    const route = recordFaultRoute(fault, record, config);
+    if (route !== null) {
+      routes.add(route);
+      const bare = splitRoute(route)?.model;
+      if (bare !== undefined && bare !== "") models.add(bare);
+    }
+  }
+  return { routes, models };
 }
 
 function planInfo(plan: string, config: PlanRouteConfig): { source: string; canonical: string } | null {
@@ -604,6 +658,7 @@ function planVerdict(route: string, ctx: PlanCtx, options: VerdictOptions = {}):
   if (plan === null) return { ok: false, reason: "no-plan", plan: "", canonical: "", source: "" };
   if (info === null) return { ok: false, reason: "no-plan-source", plan, canonical, source: "" };
   if (!MODEL_RE.test(model)) return { ok: false, reason: "bad-model", plan, canonical, source };
+  if (ctx.faultRoutes.has(base)) return { ok: false, reason: "faulted", plan, canonical, source };
   const executorReason = executorSkipReason(base, provider, ctx.input);
   if (executorReason !== null) return { ok: false, reason: executorReason, plan, canonical, source };
   if (provider === "opencode" && source !== "free") {
@@ -643,7 +698,7 @@ type PlanPick = { route: string; model: string; plan: string; source: string };
 
 type UnavailableRow = { route: string; model: string; plan: string; reason: string };
 
-function routeEligible(route: string, ctx: PlanCtx, checkReadiness: boolean): boolean {
+function routeEligible(route: string, ctx: PlanCtx, checkReadiness: boolean, checkFaults = true): boolean {
   const base = routeKey(route);
   const parts = splitRoute(base);
   if (parts === null) return false;
@@ -656,6 +711,7 @@ function routeEligible(route: string, ctx: PlanCtx, checkReadiness: boolean): bo
     && !(Number.isFinite(ctx.nowMs) && ctx.nowMs >= CLAUDE_RESET_MS)) return false;
   if (!isSupportedRouteProvider(base)) return false;
   if (checkReadiness && executorSkipReason(base, provider, ctx.input) !== null) return false;
+  if (checkFaults && ctx.faultRoutes.has(base)) return false;
   if (ctx.board?.routes.has(base) || ctx.runsByRoute.has(base)) return false;
   if (ctx.input.excludeRoutes.has(base) || ctx.excluded.has(model)) return false;
   if (ctx.weeksRoute.get(base)?.has(ctx.week)) return false;
@@ -672,7 +728,7 @@ function routeEligible(route: string, ctx: PlanCtx, checkReadiness: boolean): bo
 }
 
 function routeDue(route: string, ctx: PlanCtx): boolean {
-  return routeEligible(route, ctx, true);
+  return routeEligible(route, ctx, true, false);
 }
 
 function widenCandidates(ctx: PlanCtx): {
@@ -800,11 +856,23 @@ function selection(args: Args): never {
 
   const records = loadDayRecords(dayDir);
   const today = records.find((record) => record.date === date);
+  const faultInfo = todayFaults(today, planLoaded === null ? null : planLoaded.input.config);
+  const todayModelFaulted = (today?.faults ?? []).some((fault) => {
+    const faultModel = typeof fault.model === "string" ? fault.model : undefined;
+    const faultRoute = typeof fault.route === "string" ? routeKey(fault.route) : undefined;
+    if (today?.model && faultModel === today.model) return true;
+    if (today?.route && faultRoute && routeKey(today.route) === faultRoute) return true;
+    if (today?.model && faultRoute && splitRoute(faultRoute)?.model === today.model) return true;
+    return false;
+  });
+  const excludedAll = planLoaded === null
+    ? new Set([...excluded, ...faultInfo.models])
+    : excluded;
   // D26: the selector resumes from the day record only when the exclude list
   // is empty. It resumes only while every pick restriction still passes: the
   // plan has room, the model is not banned, the Claude gate is open, and the
   // executor and credential are available. Else the day takes another plan.
-  if (today && excluded.size === 0 && planLoaded === null) {
+  if (today && excluded.size === 0 && planLoaded === null && !todayModelFaulted) {
     const resume: Record<string, unknown> = { schema: 1, date, week, model: today.model, reason: "resume" };
     if (today.route !== undefined) resume.route = today.route;
     if (today.plan !== undefined) resume.plan = today.plan;
@@ -830,6 +898,7 @@ function selection(args: Args): never {
     publicPriced,
     board,
     excluded,
+    faultRoutes: faultInfo.routes,
     week,
     weeksRoute,
     runsByRoute,
@@ -889,7 +958,7 @@ function selection(args: Args): never {
     // token has the zero date. That candidate competes in the stalest set only.
     const candidates = priced;
     const thisWeek = candidates.filter((id) => weeks.get(id)?.has(week)).sort(byteOrder);
-    const eligible = candidates.filter((id) => !weeks.get(id)?.has(week) && !excluded.has(id));
+    const eligible = candidates.filter((id) => !weeks.get(id)?.has(week) && !excludedAll.has(id));
     const untested = eligible.filter((id) => !last.has(id));
     const tested = eligible.filter((id) => last.has(id));
     untested.sort(byRequests);
@@ -973,7 +1042,7 @@ function selection(args: Args): never {
   // Newness of D26: not in `models[].id` of the board. A history model counts
   // as new. Without the board flag every list candidate counts as new.
   const newCandidates = (board === null ? candidates : candidates.filter((id) => !board.ranked.has(id)))
-    .filter((id) => !excluded.has(id));
+    .filter((id) => !excludedAll.has(id));
   const eligibleBeforePlan = newCandidates.filter((id) => !weeks.get(id)?.has(week));
   let eligible = eligibleBeforePlan;
   if (planCtx !== null) {
@@ -996,7 +1065,7 @@ function selection(args: Args): never {
     if (modelWeeks.has(week)) retestThisWeek.add(model);
   }
   const blocked = new Set([
-    ...excluded, ...unpriced, ...gone, ...unservable, ...thisWeek, ...retestThisWeek,
+    ...excludedAll, ...unpriced, ...gone, ...unservable, ...thisWeek, ...retestThisWeek,
   ]);
   const widen = planCtx !== null && pick === null
     ? widenCandidates(planCtx)

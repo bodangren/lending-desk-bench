@@ -96,6 +96,12 @@ EXCLUDED=""
 EXCLUDED_ROUTES=""
 SKIP_PLANS=""
 MODELS_RAN=0
+MODEL_FAULT=0
+HARNESS_FAIL=0
+FAULT_REASON=""
+CYCLE="ok"
+CYCLE_SCORED=0
+CYCLE_ARTIFACTS=0
 # FR-25: 1 on a pinned skip day; the job then refreshes the evidence file.
 SKIP_DAY=0
 NOTICE_SENT=0
@@ -105,6 +111,7 @@ WATCH_EXPORT_DONE=0
 INGEST_PUBLISH=0
 PUBLISH_SCAN=""
 PUB_WT=""
+DATA_BACKUP=""
 # Only these generated paths may enter a publish commit.
 PUBLISH_ALLOW=(
   "docs/assets/data/benchmark.json"
@@ -307,6 +314,7 @@ daily_exit() {
   local rc=$?
   rm -f "$PICK_OUT" "$PLAN_STATUS_FILE" "$PROVIDER_READINESS_FILE" "$RUNLIST_OUT" "$CATALOG_TMP" "$SERVED_TMP" "$MSG_FILE" "$RECORD_TMP" "$SELFCHECK_MARKER" "$PUBLISH_DIFF" 2>/dev/null
 rm -rf "$PUBLISH_SCAN"
+if [ -n "$DATA_BACKUP" ]; then rm -rf "$DATA_BACKUP" 2>/dev/null; fi
   publication_worktree_remove
   opencode_host_cleanup
   daily_notify "$rc"
@@ -476,6 +484,134 @@ publish_none_exit() {
   if [ "$LIST_MODE" = "1" ]; then send_notice 3; fi
   echo "DAILY END $(date -Is)"
   exit 3
+}
+
+restore_data_backup() {
+  [ -n "$DATA_BACKUP" ] || return 0
+  local name
+  for name in benchmark tracks bugfix evidence real-work review model-guide; do
+    if [ -f "$DATA_BACKUP/$name.json" ]; then
+      mkdir -p "$ROOT/docs/assets/data" || return 1
+      cp -p -- "$DATA_BACKUP/$name.json" "$ROOT/docs/assets/data/$name.json" || return 1
+    fi
+  done
+  return 0
+}
+
+data_export_safe() {
+  node -e '
+const fs = require("node:fs");
+const path = require("node:path");
+const backup = process.argv[1];
+const root = process.argv[2];
+const previousPath = path.join(backup, "benchmark.json");
+if (!fs.existsSync(previousPath)) process.exit(0);
+let previous;
+try { previous = JSON.parse(fs.readFileSync(previousPath, "utf8")); } catch { process.exit(0); }
+const hasSite = (doc) => Boolean(doc && (
+  (Array.isArray(doc.models) && doc.models.length > 0)
+  || (doc.history && Array.isArray(doc.history.models) && doc.history.models.length > 0)
+  || (doc.tracks && Object.values(doc.tracks).some((track) => track && Array.isArray(track.models) && track.models.length > 0))
+));
+if (!hasSite(previous)) process.exit(0);
+const currentPath = path.join(root, "docs/assets/data/benchmark.json");
+let current = null;
+try { current = JSON.parse(fs.readFileSync(currentPath, "utf8")); } catch { process.exit(1); }
+if (!current) process.exit(1);
+const previousModels = Array.isArray(previous.models) ? previous.models.length : 0;
+const currentModels = Array.isArray(current.models) ? current.models.length : 0;
+const previousHistory = previous.history && Array.isArray(previous.history.models) ? previous.history.models.length : 0;
+const currentHistory = current.history && Array.isArray(current.history.models) ? current.history.models.length : 0;
+if (previousModels > 0 && currentModels === 0) process.exit(1);
+if (previousHistory > 0 && currentHistory === 0) process.exit(1);
+if (!hasSite(current)) process.exit(1);
+process.exit(0);
+' "$1" "$ROOT"
+}
+
+classify_model_cycle() {
+  node -e '
+const fs = require("node:fs");
+const path = require("node:path");
+const idsPath = process.argv[1];
+const runsRoot = process.argv[2];
+const runnerExit = Number(process.argv[3]);
+let ids = [];
+try { ids = JSON.parse(fs.readFileSync(idsPath, "utf8")); } catch { ids = []; }
+const harnessPatterns = [
+  "browser unavailable",
+  "browser failed during the e2e pass",
+  "browser was unavailable",
+  "required local executable is unavailable",
+  "api server did not become ready",
+  "collection failed or raw reports were missing",
+  "tests-track grading failed",
+  "docs-and-ops grading failed",
+  "candidate provenance could not be written",
+  "unable to create private candidate dependencies",
+  "overlay could not be applied",
+  "overlay execution identity could not be resolved",
+  "no candidate at",
+  "ark plan quota does not cover",
+  "provider credential does not cover",
+  "console credential does not cover",
+  "credential leak scan failed",
+  "session export is unusable",
+  "react-doctor baseline",
+  "local react-doctor did not produce",
+  "gate.json",
+  "collection.json",
+  "provenance.json",
+  "results.json",
+  "missing collected criteria",
+  "orphan collected criteria",
+  "go_snapshot",
+  "go_legacy_cost_missing",
+];
+let scored = 0;
+let artifacts = 0;
+let scoreFiles = 0;
+const reasons = [];
+for (const id of Array.isArray(ids) ? ids : []) {
+  if (typeof id !== "string" || id.includes("/") || id.includes("\\") || id.includes("..")) continue;
+  const artifactsDir = path.join(runsRoot, id, "artifacts");
+  if (!fs.existsSync(path.join(artifactsDir, "provenance.json"))) continue;
+  artifacts += 1;
+  const scorePath = path.join(artifactsDir, "score.json");
+  if (!fs.existsSync(scorePath)) continue;
+  scoreFiles += 1;
+  let score = null;
+  try { score = JSON.parse(fs.readFileSync(scorePath, "utf8")); } catch {
+    reasons.push("score.json is not JSON");
+    continue;
+  }
+  if (score && score.valid === true && typeof score.total === "number" && Number.isFinite(score.total)) {
+    scored += 1;
+    continue;
+  }
+  const found = [];
+  if (Array.isArray(score?.invalid_reasons)) {
+    for (const reason of score.invalid_reasons) if (typeof reason === "string" && reason !== "") found.push(reason);
+  }
+  if (typeof score?.invalid === "string" && score.invalid !== "") found.push(score.invalid);
+  if (found.length === 0) reasons.push("produced no valid score");
+  else for (const reason of found) reasons.push(reason);
+}
+let cycle = "no-artifacts";
+if (scored > 0) cycle = "scored";
+else if (artifacts === 0) cycle = "no-artifacts";
+else if (scoreFiles === 0) cycle = runnerExit !== 0 ? "fault" : "no-score";
+else {
+  const harness = reasons.some((reason) => {
+    const lower = String(reason).toLowerCase();
+    return harnessPatterns.some((pattern) => lower.includes(pattern));
+  });
+  cycle = harness ? "harness" : "fault";
+}
+const reason = (reasons[0] ?? (runnerExit !== 0 ? "produced no valid run" : "produced no valid score"))
+  .replace(/[\t\r\n]+/g, " ").slice(0, 200);
+process.stdout.write([cycle, String(scored), String(artifacts), reason].join("\t") + "\n");
+' "$1" "$2" "$3"
 }
 
 # ---- Night rule helpers (D22, D26) ----------------------------------------------
@@ -1130,6 +1266,37 @@ try {
 ' "$ROUTES_CONFIG" "$route" 2>/dev/null
 }
 
+# ---- Same-day faults -------------------------------------------------------------
+# A faulted route and plan stay out for the rest of the day. The picker also
+# reads the day record faults; this keeps a selector seam from repeating one.
+if [ "$LIST_MODE" = "1" ] && [ -f "$RECORD" ]; then
+  while IFS=$'\t' read -r _fault_model _fault_route _fault_plan; do
+    [ -n "$_fault_model" ] || [ -n "$_fault_route" ] || continue
+    if [ "$PLAN_MODE" = "1" ] && [ -n "$_fault_route" ]; then
+      case ",$EXCLUDED_ROUTES," in
+        *",$_fault_route,"*) ;;
+        *) EXCLUDED_ROUTES="${EXCLUDED_ROUTES:+$EXCLUDED_ROUTES,}$_fault_route" ;;
+      esac
+    elif [ -n "$_fault_model" ]; then
+      case ",$EXCLUDED," in
+        *",$_fault_model,"*) ;;
+        *) EXCLUDED="${EXCLUDED:+$EXCLUDED,}$_fault_model" ;;
+      esac
+    fi
+  done < <(node -e '
+const fs = require("node:fs");
+let rec;
+try { rec = JSON.parse(fs.readFileSync(process.argv[1], "utf8")); } catch { process.exit(0); }
+for (const fault of Array.isArray(rec && rec.faults) ? rec.faults : []) {
+  if (!fault || typeof fault !== "object") continue;
+  const model = typeof fault.model === "string" ? fault.model : "";
+  const route = typeof fault.route === "string" ? fault.route : "";
+  const plan = typeof fault.plan === "string" ? fault.plan : "";
+  if (model !== "" || route !== "") process.stdout.write([model, route, plan].join("\t") + "\n");
+}
+' "$RECORD" 2>/dev/null || true)
+fi
+
 # ---- The catch-up loop (D22, D26, D27) -------------------------------------------
 # One job run repeats the model cycle while a new list model exists, the guard
 # passes before the model, the local time is before the last start, and fewer
@@ -1138,6 +1305,12 @@ while :; do
   ROUTE=""
   PLAN=""
   PICK_REASON=""
+  MODEL_FAULT=0
+  HARNESS_FAIL=0
+  FAULT_REASON=""
+  CYCLE="ok"
+  CYCLE_SCORED=0
+  CYCLE_ARTIFACTS=0
   select_model
   print_unavailable
   SKIP_DAY=0
@@ -1368,18 +1541,6 @@ fs.writeFileSync(process.argv[2], JSON.stringify(pick, null, 2) + "\n");
   done
   echo "DAILY RUNNER exit=$RUNNER_EXIT"
 
-  # ---- Post-batch steps (D12 steps 5 to 9) --------------------------------------
-  if [ "$POST" != "0" ]; then
-    cd "$H"
-    WEEK="$WEEK" ./rescore-doctor.sh
-    ./recost.sh
-    if ! python3 "$H/export-site-data.py"; then
-      daily_fail "site: export failed"
-      exit 1
-    fi
-    ./cleanup.sh
-  fi
-
   # ---- Run list ------------------------------------------------------------------
   RL_RC=0
   RUNLIST_REF="$MODEL"
@@ -1394,6 +1555,36 @@ fs.writeFileSync(process.argv[2], JSON.stringify(pick, null, 2) + "\n");
   N_RUNS="$(node -e 'process.stdout.write(String(JSON.parse(require("node:fs").readFileSync(process.argv[1], "utf8")).length));' "$RUNLIST_OUT")"
   echo "DAILY RUNS $N_RUNS"
 
+  # ---- Model cycle classification (D27) ------------------------------------------
+  RECORD_MODE="model"
+  if [ "$LIST_MODE" = "1" ]; then
+    CYCLE_INFO="$(classify_model_cycle "$RUNLIST_OUT" "$RUNS_ROOT" "$RUNNER_EXIT")" || CYCLE_INFO=$'harness\t0\t0\tmodel cycle check failed'
+    IFS=$'\t' read -r CYCLE CYCLE_SCORED CYCLE_ARTIFACTS FAULT_REASON <<< "$CYCLE_INFO"
+    case "$CYCLE" in
+      fault)
+        if [ -z "$GUARD_STOP" ]; then
+          MODEL_FAULT=1
+          RECORD_MODE="fault"
+        fi
+        ;;
+      harness)
+        HARNESS_FAIL=1
+        RECORD_MODE="harness"
+        ;;
+      scored)
+        if [ "$RUNNER_EXIT" -ne 0 ]; then HARNESS_FAIL=1; fi
+        ;;
+      no-artifacts)
+        if [ "$RUNNER_EXIT" -ne 0 ]; then
+          HARNESS_FAIL=1
+          RECORD_MODE="harness"
+        fi
+        ;;
+      *)
+        ;;
+    esac
+  fi
+
   # ---- Day record after the batches ----------------------------------------------
   node -e '
 const fs = require("node:fs");
@@ -1401,46 +1592,117 @@ const rec = JSON.parse(fs.readFileSync(process.argv[1], "utf8"));
 const ids = JSON.parse(fs.readFileSync(process.argv[2], "utf8"));
 const exitText = process.argv[3];
 const guardText = process.argv[4] || null;
+const listMode = process.argv[6] === "1";
+const mode = process.argv[8] || "model";
+const faultReason = process.argv[9] || "model fault";
 rec.runner_exit = Number(exitText);
 rec.go_guard_stop = guardText;
-if (process.argv[6] === "1") {
-  const pick = JSON.parse(fs.readFileSync(process.argv[7], "utf8"));
-  const reason = pick.reason === "resume" ? (rec.reason ?? null) : (pick.reason ?? null);
-  const entry = { model: pick.model ?? rec.model ?? null, reason,
-    route: pick.route ?? rec.route ?? null, plan: pick.plan ?? rec.plan ?? null,
-    run_ids: ids,
-    runner_exit: Number(exitText), go_guard_stop: guardText };
+if (listMode) {
   const models = Array.isArray(rec.models) ? rec.models.slice() : [];
-  const last = models.length - 1;
-  if (last >= 0 && models[last].model === entry.model) { models[last] = entry; } else { models.push(entry); }
-  rec.models = models;
+  const faults = Array.isArray(rec.faults) ? rec.faults.slice() : [];
+  const pick = JSON.parse(fs.readFileSync(process.argv[7], "utf8"));
+  if (mode === "fault") {
+    const entry = {
+      model: pick.model ?? rec.model ?? null,
+      route: pick.route ?? rec.route ?? null,
+      plan: pick.plan ?? rec.plan ?? null,
+      reason: faultReason,
+      run_ids: ids,
+      runner_exit: Number(exitText),
+    };
+    const last = faults.length - 1;
+    const same = last >= 0 && faults[last].model === entry.model
+      && faults[last].route === entry.route && faults[last].plan === entry.plan;
+    if (same) faults[last] = entry; else faults.push(entry);
+  } else if (mode === "model") {
+    const reason = pick.reason === "resume" ? (rec.reason ?? null) : (pick.reason ?? null);
+    const entry = { model: pick.model ?? rec.model ?? null, reason,
+      route: pick.route ?? rec.route ?? null, plan: pick.plan ?? rec.plan ?? null,
+      run_ids: ids,
+      runner_exit: Number(exitText), go_guard_stop: guardText };
+    const last = models.length - 1;
+    if (last >= 0 && models[last].model === entry.model) { models[last] = entry; } else { models.push(entry); }
+  }
+  if (models.length > 0) rec.models = models;
+  if (faults.length > 0) rec.faults = faults; else delete rec.faults;
   const all = [];
-  for (const row of models) {
+  for (const row of [...models, ...faults]) {
     for (const id of (Array.isArray(row.run_ids) ? row.run_ids : [])) {
       if (!all.includes(id)) all.push(id);
     }
   }
-  rec.run_ids = all;
+  rec.run_ids = all.length > 0 || mode !== "harness" ? all : ids;
 } else {
   rec.run_ids = ids;
 }
 fs.writeFileSync(process.argv[5], JSON.stringify(rec, null, 2) + "\n");
-' "$RECORD" "$RUNLIST_OUT" "$RUNNER_EXIT" "$GUARD_STOP" "$RECORD_TMP" "$LIST_MODE" "$PICK_OUT" && mv "$RECORD_TMP" "$RECORD"
+' "$RECORD" "$RUNLIST_OUT" "$RUNNER_EXIT" "$GUARD_STOP" "$RECORD_TMP" "$LIST_MODE" "$PICK_OUT" "$RECORD_MODE" "$FAULT_REASON" && mv "$RECORD_TMP" "$RECORD"
+
+  # ---- Post-batch steps (D12 steps 5 to 9) --------------------------------------
+  POST_OK=1
+  if [ "$RUNNER_EXIT" -ne 0 ] || [ "$MODEL_FAULT" = "1" ] || [ "$HARNESS_FAIL" = "1" ]; then
+    POST_OK=0
+  fi
+  if [ "$POST" != "0" ] && [ "$POST_OK" = "1" ]; then
+    cd "$H"
+    DATA_BACKUP="$TMP_DIR/daily-data-backup-$$"
+    rm -rf "$DATA_BACKUP"
+    mkdir -p "$DATA_BACKUP"
+    for name in benchmark tracks bugfix evidence real-work review model-guide; do
+      if [ -f "$ROOT/docs/assets/data/$name.json" ]; then
+        cp -p -- "$ROOT/docs/assets/data/$name.json" "$DATA_BACKUP/$name.json" || exit 1
+      fi
+    done
+    WEEK="$WEEK" ./rescore-doctor.sh
+    ./recost.sh
+    if ! python3 "$H/export-site-data.py"; then
+      restore_data_backup
+      daily_fail "site: export failed"
+      echo "DAILY PUBLISH none"
+      echo "DAILY END $(date -Is)"
+      exit 1
+    fi
+    if ! data_export_safe "$DATA_BACKUP"; then
+      restore_data_backup
+      daily_fail "site: export produced an empty benchmark"
+      echo "DAILY PUBLISH none"
+      echo "DAILY END $(date -Is)"
+      exit 1
+    fi
+    ./cleanup.sh
+  fi
 
   # ---- Failure and skip decisions (D19, D27) -------------------------------------
-  if [ "$RUNNER_EXIT" -ne 0 ]; then
-    if [ "$LIST_MODE" = "1" ] && [ "$N_RUNS" -gt 0 ]; then
-      # A model-level failure: one FAIL notice, and the loop goes on.
-      daily_fail "model: $MODEL produced no valid run"
-      echo "DAILY PUBLISH none"
-      send_notice "$RUNNER_EXIT"
-      after_model
-      continue
+  if [ "$LIST_MODE" = "1" ] && [ "$MODEL_FAULT" = "1" ]; then
+    daily_fail "model: $MODEL produced no valid run"
+    echo "DAILY FAULT route=${ROUTE:-} plan=${PLAN:-} model=$MODEL reason=${FAULT_REASON:-model fault}"
+    echo "DAILY PUBLISH none"
+    if [ -n "$ROUTE" ]; then
+      case ",$EXCLUDED_ROUTES," in
+        *",$ROUTE,"*) ;;
+        *) EXCLUDED_ROUTES="${EXCLUDED_ROUTES:+$EXCLUDED_ROUTES,}$ROUTE" ;;
+      esac
+    else
+      case ",$EXCLUDED," in
+        *",$MODEL,"*) ;;
+        *) EXCLUDED="${EXCLUDED:+$EXCLUDED,}$MODEL" ;;
+      esac
+    fi
+    FAULT_RC="$RUNNER_EXIT"
+    if [ "$FAULT_RC" -eq 0 ]; then FAULT_RC=1; fi
+    send_notice "$FAULT_RC"
+    continue
+  fi
+  if [ "$RUNNER_EXIT" -ne 0 ] || [ "$HARNESS_FAIL" = "1" ]; then
+    HARNESS_RC="$RUNNER_EXIT"
+    if [ "$HARNESS_RC" -eq 0 ]; then HARNESS_RC=1; fi
+    if [ "$HARNESS_FAIL" = "1" ] && [ -z "$LAST_FAIL" ]; then
+      daily_fail "runner: the runner produced no scored run"
     fi
     echo "DAILY PUBLISH none"
     if [ "$LIST_MODE" = "1" ]; then
       # A harness-level failure: one FAIL notice and the job stops.
-      send_notice "$RUNNER_EXIT"
+      send_notice "$HARNESS_RC"
       echo "DAILY END $(date -Is)"
       exit 1
     fi
