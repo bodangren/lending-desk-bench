@@ -21,6 +21,7 @@ type Readiness = {
 function fixture(opts: {
   probe: Record<string, { present: boolean; type?: string; expires?: number; reason?: string }>;
   config?: Record<string, unknown>;
+  rawConfig?: string;
   routes?: string[];
 }) {
   const root = mkdtempSync(join(tmpdir(), "plan-ready-"));
@@ -39,7 +40,7 @@ function fixture(opts: {
     ],
   }));
   const config = join(root, "opencode.json");
-  writeFileSync(config, JSON.stringify(opts.config ?? {
+  writeFileSync(config, opts.rawConfig ?? JSON.stringify(opts.config ?? {
     providers: {
       openkodo: {
         package: "@opencode/ai/providers/openai-compatible",
@@ -105,7 +106,7 @@ describe("provider readiness metadata", () => {
     const out = readiness(f);
     expect(out.providers["minimax-cn-coding-plan"]).toMatchObject({ state: "ready", reason: "" });
     expect(out.providers["openkodo"]).toMatchObject({ state: "unavailable", reason: "missing-credential" });
-    expect(out.providers["kimi-code-plan-cn"]).toMatchObject({ state: "unavailable", reason: "missing-provider-config" });
+    expect(out.providers["kimi-code-plan-cn"]).toMatchObject({ state: "unavailable", reason: "missing-credential" });
     expect(out.providers["openai"]).toMatchObject({ state: "ready", reason: "" });
     expect(out.providers["opencode-go"]).toMatchObject({ state: "ready" });
     expect(out.providers["opencode"]).toMatchObject({ state: "ready" });
@@ -124,8 +125,69 @@ describe("provider readiness metadata", () => {
     });
     const out = readiness(f);
     expect(out.providers["openai"]).toMatchObject({ state: "unavailable", reason: "credential-expired" });
-    expect(out.providers["kimi-code-plan-cn"]).toMatchObject({ state: "unavailable", reason: "missing-provider-config" });
+    expect(out.providers["kimi-code-plan-cn"]).toMatchObject({ state: "ready" });
     expect(out.providers["openkodo"]).toMatchObject({ state: "ready" });
+  }, 120_000);
+
+  it("accepts V2 OpenKodo settings and the built-in Kimi settings.apiKey without package or endpoint", () => {
+    const f = fixture({
+      config: {
+        providers: {
+          openkodo: {
+            package: "@opencode/ai/providers/openai-compatible",
+            settings: { baseURL: "https://api.openkodo.ai/v1", apiKey: SECRET },
+          },
+          "kimi-code-plan-cn": { settings: { apiKey: SECRET } },
+        },
+      },
+      probe: {
+        openkodo: { present: true, type: "key" },
+        "kimi-code-plan-cn": { present: true, type: "key" },
+      },
+    });
+    const out = readiness(f);
+    expect(out.providers.openkodo).toMatchObject({ state: "ready", reason: "" });
+    expect(out.providers["kimi-code-plan-cn"]).toMatchObject({ state: "ready", reason: "" });
+  }, 120_000);
+
+  it("fails closed on missing fields, unsafe endpoints, and malformed provider config", () => {
+    const cases: Array<[string, Record<string, unknown>, string]> = [
+      ["openkodo without package", {
+        providers: { openkodo: { settings: { baseURL: "https://api.openkodo.ai/v1", apiKey: SECRET } } },
+      }, "openkodo"],
+      ["openkodo with an unsafe endpoint", {
+        providers: {
+          openkodo: {
+            package: "@opencode/ai/providers/openai-compatible",
+            settings: { baseURL: "https://user:pass@api.openkodo.ai/v1", apiKey: SECRET },
+          },
+        },
+      }, "openkodo"],
+      ["kimi with a non-string key", {
+        providers: { "kimi-code-plan-cn": { settings: { apiKey: 42 } } },
+      }, "kimi-code-plan-cn"],
+    ];
+    for (const [label, config, provider] of cases) {
+      const f = fixture({
+        config,
+        probe: {
+          openkodo: { present: true, type: "key" },
+          "kimi-code-plan-cn": { present: true, type: "key" },
+        },
+      });
+      const out = readiness(f);
+      expect(out.providers[provider], label).toMatchObject({ state: "unavailable", reason: "missing-provider-config" });
+    }
+    const malformed = fixture({
+      rawConfig: `{not json "${SECRET}"`,
+      probe: {
+        openkodo: { present: true, type: "key" },
+        "kimi-code-plan-cn": { present: true, type: "key" },
+      },
+    });
+    const out = readiness(malformed);
+    expect(out.providers.openkodo).toMatchObject({ state: "unavailable", reason: "missing-provider-config" });
+    expect(out.providers["kimi-code-plan-cn"]).toMatchObject({ state: "unavailable", reason: "missing-provider-config" });
   }, 120_000);
 
   it("reports a failed probe as unavailable instead of treating the provider as ready", () => {

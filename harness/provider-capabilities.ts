@@ -22,6 +22,7 @@ export const BUILTIN_PROVIDER_SET: ReadonlySet<string> = new Set([
   "openai",
   "minimax-cn-coding-plan",
   "kimi-for-coding",
+  "kimi-code-plan-cn",
 ]);
 
 export function isBannedMiniMaxM3(model: string): boolean {

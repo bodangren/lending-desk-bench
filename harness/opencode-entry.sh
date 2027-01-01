@@ -10,13 +10,55 @@ mkdir -p /tmp /tmp/home /tmp/config /tmp/data /tmp/state /tmp/cache
 
 # 1. Read the standard input (the access-only payload) into a temporary file.
 CRED_FILE="$(mktemp /tmp/opencode-credential.XXXXXX)"
+RUNTIME_CONFIG=""
 chmod 600 "$CRED_FILE"
-trap 'rm -f "$CRED_FILE" /tmp/opencode-session-export.json' EXIT
+trap 'rm -f "$CRED_FILE" /tmp/opencode-session-export.json; if [ -n "$RUNTIME_CONFIG" ]; then rm -f "$RUNTIME_CONFIG"; fi' EXIT
 cat > "$CRED_FILE"
-# 2. Import the credential into the empty isolated store. No file argument:
-# the payload file provides the standard input.
-opencode auth import < "$CRED_FILE"
-rm -f "$CRED_FILE"
+PAYLOAD_KIND="$(CREDENTIAL_FILE="$CRED_FILE" node -e '
+const fs = require("node:fs");
+try {
+  const doc = JSON.parse(fs.readFileSync(process.env.CREDENTIAL_FILE, "utf8"));
+  if (doc && typeof doc === "object" && !Array.isArray(doc) && doc.kind === "provider-config") process.stdout.write("config");
+  else process.stdout.write("auth");
+} catch {
+  process.stdout.write("auth");
+}
+')"
+# 2. Import the credential into the empty isolated store, or merge a V2
+# provider settings.apiKey into a private runtime config on the tmpfs.
+if [ "$PAYLOAD_KIND" = "config" ]; then
+  RUNTIME_CONFIG="$(mktemp /tmp/opencode-config.XXXXXX)"
+  chmod 600 "$RUNTIME_CONFIG"
+  CREDENTIAL_FILE="$CRED_FILE" CONFIG_SOURCE=/config/opencode.json CONFIG_TARGET="$RUNTIME_CONFIG" node -e '
+try {
+  const fs = require("node:fs");
+  const payload = JSON.parse(fs.readFileSync(process.env.CREDENTIAL_FILE, "utf8"));
+  const provider = payload.provider;
+  const settings = payload.settings;
+  if (typeof provider !== "string" || provider === "") process.exit(2);
+  if (!settings || typeof settings !== "object" || Array.isArray(settings)) process.exit(2);
+  if (typeof settings.apiKey !== "string" || settings.apiKey === "") process.exit(2);
+  let config = {};
+  try { config = JSON.parse(fs.readFileSync(process.env.CONFIG_SOURCE, "utf8")); } catch { config = {}; }
+  if (!config || typeof config !== "object" || Array.isArray(config)) config = {};
+  if (!config.providers || typeof config.providers !== "object" || Array.isArray(config.providers)) config.providers = {};
+  const existing = config.providers[provider] && typeof config.providers[provider] === "object" && !Array.isArray(config.providers[provider])
+    ? config.providers[provider] : {};
+  const prior = existing.settings && typeof existing.settings === "object" && !Array.isArray(existing.settings) ? existing.settings : {};
+  config.providers[provider] = { ...existing, settings: { ...prior, apiKey: settings.apiKey } };
+  fs.writeFileSync(process.env.CONFIG_TARGET, JSON.stringify(config, null, 2) + "\n", { mode: 0o600 });
+} catch {
+  process.exit(2);
+}
+' || { echo "opencode-entry: the provider config credential could not be applied" >&2; exit 2; }
+  OPENCODE_CONFIG_PATH="$RUNTIME_CONFIG"
+  rm -f "$CRED_FILE"
+else
+  opencode auth import < "$CRED_FILE"
+  rm -f "$CRED_FILE"
+  OPENCODE_CONFIG_PATH="/config/opencode.json"
+fi
+export OPENCODE_CONFIG="$OPENCODE_CONFIG_PATH"
 
 # 3. Select the track prompt by probing the candidate tree, then run the agent.
 # The prompt text mirrors harness/run.sh verbatim.

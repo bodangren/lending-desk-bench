@@ -6,6 +6,11 @@
 #   provider-credential.sh scan-values <provider>
 #   provider-credential.sh probe <provider>
 #
+# When the shared V2 config holds `providers.<provider>.settings.apiKey` (or a
+# legacy `provider`/`options` entry), that key is the selected credential. The
+# store path stays the fallback. `export` prints a `provider-config` payload for
+# the executor isolated home. The config source reads no other provider key.
+#
 # `seed` reads the shared store with one `opencode auth export` call, retried
 # on a transient failure with the waits of `BENCH_CREDENTIAL_SEED_DELAYS`
 # (default `5 15 30 60`), and imports the one active entry whose
@@ -103,6 +108,73 @@ if ! [[ "$SEED_DELAYS" =~ ^[0-9]+( [0-9]+)*$ ]]; then
 fi
 read -r -a SEED_WAITS <<< "$SEED_DELAYS"
 SEED_ATTEMPTS=$(( ${#SEED_WAITS[@]} + 1 ))
+
+CONFIG_FILE="${BENCH_OPENCODE_CONFIG:-${XDG_CONFIG_HOME:-$HOME/.config}/opencode/opencode.json}"
+
+# Reads the one selected provider's V2 settings.apiKey from the shared config.
+# Exit 0 on a match, 3 when the config has no key for the provider, 4 when the
+# config is malformed. The mode decides what stdout carries: check nothing,
+# probe presence metadata, export the container payload, scan the key line.
+config_credential() {
+  local mode="$1"
+  CONFIG_FILE="$CONFIG_FILE" MG_PROVIDER="$PROVIDER" MG_CONFIG_MODE="$mode" node -e '
+const fs = require("node:fs");
+const fail = (code) => process.exit(code);
+try {
+  const path = process.env.CONFIG_FILE || "";
+  const provider = process.env.MG_PROVIDER || "";
+  const mode = process.env.MG_CONFIG_MODE || "";
+  const plain = (value) => value !== null && typeof value === "object" && !Array.isArray(value);
+  if (!fs.existsSync(path)) fail(3);
+  let raw;
+  try { raw = fs.readFileSync(path, "utf8"); } catch { fail(4); }
+  let doc;
+  try { doc = JSON.parse(raw); } catch { fail(4); }
+  if (!plain(doc)) fail(4);
+  for (const field of ["providers", "provider"]) {
+    if (Object.hasOwn(doc, field) && !plain(doc[field])) fail(4);
+  }
+  const tables = [doc.providers, doc.provider].filter(plain);
+  let found = false;
+  let entry = null;
+  for (const table of tables) {
+    if (!Object.hasOwn(table, provider)) continue;
+    found = true;
+    entry = table[provider];
+    break;
+  }
+  if (!found) fail(3);
+  if (!plain(entry)) fail(4);
+  let settings = {};
+  if (Object.hasOwn(entry, "settings")) {
+    if (!plain(entry.settings)) fail(4);
+    settings = entry.settings;
+  } else if (Object.hasOwn(entry, "options")) {
+    if (!plain(entry.options)) fail(4);
+    settings = entry.options;
+  }
+  if (!Object.hasOwn(settings, "apiKey")) fail(3);
+  const apiKey = settings.apiKey;
+  if (typeof apiKey !== "string" || apiKey.trim() === "" || /[\r\n\0]/.test(apiKey)) fail(4);
+  if (mode === "check") process.exit(0);
+  if (mode === "probe") {
+    process.stdout.write(JSON.stringify({ provider, present: true, type: "key" }) + "\n");
+    process.exit(0);
+  }
+  if (mode === "export") {
+    process.stdout.write(JSON.stringify({ schema: 1, kind: "provider-config", provider, settings: { apiKey } }) + "\n");
+    process.exit(0);
+  }
+  if (mode === "scan") {
+    process.stdout.write(apiKey + "\n");
+    process.exit(0);
+  }
+  process.exit(4);
+} catch {
+  fail(4);
+}
+'
+}
 
 mkdir -p "$FOLDER/tmp"
 ERR_FILE="$FOLDER/tmp/provider-credential-export.$$.err"
@@ -245,6 +317,12 @@ if [ "$MODE" = "probe" ]; then
   # Metadata only: presence, type, and expiry of the one active entry. No
   # secret value reaches stdout, stderr, or a file. The shared export path and
   # its isolation are the seed path's own.
+  config_rc=0
+  config_out="$(config_credential probe)" || config_rc=$?
+  if [ "$config_rc" -eq 0 ]; then
+    printf '%s\n' "$config_out"
+    exit 0
+  fi
   probe_rc=0
   payload="$(read_seed_payload)" || probe_rc=$?
   if [ "$probe_rc" -ne 0 ]; then
@@ -253,6 +331,9 @@ if [ "$MODE" = "probe" ]; then
       reason="ambiguous"
     elif grep -qi "holds no active entry of provider\|holds no value" "$SEL_FILE" 2>/dev/null; then
       reason="missing-entry"
+    fi
+    if [ "$config_rc" -eq 4 ] && [ "$reason" = "missing-entry" ]; then
+      reason="probe-failed"
     fi
     MG_PROVIDER="$PROVIDER" MG_REASON="$reason" node -e '
 process.stdout.write(JSON.stringify({
@@ -290,11 +371,19 @@ process.stdin.on("end", () => {
 fi
 
 if [ "$MODE" = "seed" ]; then
+  config_rc=0
+  config_credential check >/dev/null || config_rc=$?
+  if [ "$config_rc" -eq 0 ]; then
+    exit 0
+  fi
   seed_rc=0
   payload="$(read_seed_payload)" || seed_rc=$?
   if [ "$seed_rc" -ne 0 ]; then
     if grep -qi "ambiguous" "$SEL_FILE" 2>/dev/null; then
       refuse "the store holds two active entries of provider $PROVIDER: ambiguous"
+    fi
+    if [ "$config_rc" -eq 4 ]; then
+      refuse "the provider config is malformed"
     fi
     # A fixed store state names its reason: no active entry, or an entry
     # with no value (task 4.15, Review B SR1/SR2). The export made one call
@@ -312,6 +401,20 @@ if [ "$MODE" = "seed" ]; then
 fi
 
 # The job-store read below serves both export and scan-values.
+config_rc=0
+if [ "$MODE" = "export" ]; then
+  config_payload="$(config_credential export)" || config_rc=$?
+  if [ "$config_rc" -eq 0 ]; then
+    printf '%s\n' "$config_payload"
+    exit 0
+  fi
+else
+  config_values="$(config_credential scan)" || config_rc=$?
+  if [ "$config_rc" -eq 0 ]; then
+    printf '%s\n' "$config_values"
+    exit 0
+  fi
+fi
 rc=0
 out="$(run_opencode auth export --standalone 2>"$ERR_FILE")" || rc=$?
 if [ "$rc" -ne 0 ]; then
@@ -324,6 +427,9 @@ if [ "$MODE" = "export" ]; then
     if grep -qi "ambiguous" "$SEL_FILE" 2>/dev/null; then
       refuse "the store holds two active entries of provider $PROVIDER: ambiguous"
     fi
+    if [ "$config_rc" -eq 4 ]; then
+      refuse "the provider config is malformed"
+    fi
     refuse "the store holds no active entry of provider $PROVIDER"
   fi
   printf '%s\n' "$payload"
@@ -335,6 +441,9 @@ values="$(printf '%s\n' "$out" | MG_PROVIDER="$PROVIDER" MG_MODE=scan node -e "$
 if [ "$sel_rc" -ne 0 ]; then
   if grep -qi "ambiguous" "$SEL_FILE" 2>/dev/null; then
     refuse "the store holds two active entries of provider $PROVIDER: ambiguous"
+  fi
+  if [ "$config_rc" -eq 4 ]; then
+    refuse "the provider config is malformed"
   fi
   refuse "the store holds no entry of provider $PROVIDER"
 fi

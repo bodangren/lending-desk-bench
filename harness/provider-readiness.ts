@@ -8,7 +8,9 @@ import {
 } from "./provider-capabilities.js";
 
 const HARNESS = resolve(fileURLToPath(import.meta.url), "..");
-const DEFAULT_CONFIG = join(homedir(), ".config", "opencode", "opencode.json");
+const DEFAULT_CONFIG = process.env.XDG_CONFIG_HOME
+  ? join(process.env.XDG_CONFIG_HOME, "opencode", "opencode.json")
+  : join(homedir(), ".config", "opencode", "opencode.json");
 const DEFAULT_PROBE = join(HARNESS, "model-guide", "provider-credential.sh");
 const PROBE_TIMEOUT_MS = 120_000;
 
@@ -57,38 +59,82 @@ function loadRoutes(value: string | undefined): string[] {
   return raw.filter((entry): entry is string => typeof entry === "string" && entry.includes("/"));
 }
 
-function loadConfig(value: string | undefined): unknown {
-  const path = value ?? process.env.BENCH_OPENCODE_CONFIG ?? DEFAULT_CONFIG;
-  if (!existsSync(path)) return null;
+type LoadedConfig = { state: "ok" | "missing" | "malformed"; doc: unknown };
+
+function loadConfig(path: string): LoadedConfig {
+  if (!existsSync(path)) return { state: "missing", doc: null };
   try {
-    return JSON.parse(readFileSync(path, "utf8"));
+    const doc: unknown = JSON.parse(readFileSync(path, "utf8"));
+    if (!isRecord(doc)) return { state: "malformed", doc: null };
+    return { state: "ok", doc };
   } catch {
-    return null;
+    return { state: "malformed", doc: null };
   }
 }
 
-function hasProviderConfig(provider: string, config: unknown): boolean {
-  if (BUILTIN_PROVIDER_SET.has(provider)) return true;
-  if (!isRecord(config)) return false;
-  const tables = [config.providers, config.provider].filter(isRecord);
-  for (const table of tables) {
-    const entry = table[provider];
-    if (!isRecord(entry)) continue;
-    const pkg = (typeof entry.package === "string" && entry.package.trim() !== "")
-      || (typeof entry.npm === "string" && entry.npm.trim() !== "");
-    const settings = isRecord(entry.settings) ? entry.settings
-      : isRecord(entry.options) ? entry.options : {};
-    const endpoint = (typeof settings.baseURL === "string" && settings.baseURL.trim() !== "")
-      || (typeof settings.baseUrl === "string" && settings.baseUrl.trim() !== "")
-      || (typeof settings.api === "string" && settings.api.trim() !== "")
-      || (typeof entry.api === "string" && entry.api.trim() !== "");
-    if (pkg && endpoint) return true;
+function usableText(value: unknown): value is string {
+  return typeof value === "string" && value.trim() !== "" && !/[\r\n\0]/.test(value);
+}
+
+function validEndpoint(value: unknown): boolean {
+  if (!usableText(value)) return false;
+  let url: URL;
+  try {
+    url = new URL(value);
+  } catch {
+    return false;
   }
-  return false;
+  if (url.protocol !== "https:" && url.protocol !== "http:") return false;
+  return url.username === "" && url.password === "" && url.search === "" && url.hash === "";
+}
+
+function validateProviderEntry(provider: string, entry: unknown): boolean {
+  if (!isRecord(entry)) return false;
+  for (const field of ["package", "npm"] as const) {
+    if (Object.hasOwn(entry, field) && !usableText(entry[field])) return false;
+  }
+  if (Object.hasOwn(entry, "api") && !validEndpoint(entry.api)) return false;
+  let settings: Record<string, unknown> = {};
+  if (Object.hasOwn(entry, "settings")) {
+    if (!isRecord(entry.settings)) return false;
+    settings = entry.settings;
+  } else if (Object.hasOwn(entry, "options")) {
+    if (!isRecord(entry.options)) return false;
+    settings = entry.options;
+  }
+  for (const field of ["baseURL", "baseUrl", "api"] as const) {
+    if (Object.hasOwn(settings, field) && !validEndpoint(settings[field])) return false;
+  }
+  if (Object.hasOwn(settings, "apiKey") && !usableText(settings.apiKey)) return false;
+  if (BUILTIN_PROVIDER_SET.has(provider)) return true;
+  const pkg = usableText(entry.package) || usableText(entry.npm);
+  const endpoint = validEndpoint(settings.baseURL) || validEndpoint(settings.baseUrl)
+    || validEndpoint(settings.api) || validEndpoint(entry.api);
+  return Boolean(pkg && endpoint);
+}
+
+function hasProviderConfig(provider: string, config: LoadedConfig): boolean {
+  if (config.state === "malformed") return false;
+  if (config.state === "missing") return BUILTIN_PROVIDER_SET.has(provider);
+  if (!isRecord(config.doc)) return false;
+  const doc = config.doc;
+  if (Object.hasOwn(doc, "providers") && !isRecord(doc.providers)) return false;
+  if (Object.hasOwn(doc, "provider") && !isRecord(doc.provider)) return false;
+  const tables = [doc.providers, doc.provider].filter(isRecord);
+  let found = false;
+  let entry: unknown = null;
+  for (const table of tables) {
+    if (!Object.hasOwn(table, provider)) continue;
+    found = true;
+    entry = table[provider];
+    break;
+  }
+  if (!found) return BUILTIN_PROVIDER_SET.has(provider);
+  return validateProviderEntry(provider, entry);
 }
 
 function runProbe(
-  provider: string, probeCmd: string | undefined,
+  provider: string, probeCmd: string | undefined, configPath: string,
 ): { present: boolean; reason: string; type?: string; expires?: number } {
   const args = probeCmd === undefined ? ["probe", provider] : [provider];
   const command = probeCmd ?? DEFAULT_PROBE;
@@ -96,7 +142,7 @@ function runProbe(
   try {
     result = spawnSync(command, args, {
       encoding: "utf8",
-      env: process.env,
+      env: { ...process.env, BENCH_OPENCODE_CONFIG: configPath },
       timeout: PROBE_TIMEOUT_MS,
       maxBuffer: 1024 * 1024,
     });
@@ -131,7 +177,8 @@ function runProbe(
 function main(): void {
   const args = parseArgs(process.argv.slice(2));
   const routes = loadRoutes(args.routes);
-  const config = loadConfig(args.opencode_config);
+  const configPath = args.opencode_config ?? process.env.BENCH_OPENCODE_CONFIG ?? DEFAULT_CONFIG;
+  const config = loadConfig(configPath);
   const nowMs = args.now === undefined ? Date.now() : Date.parse(args.now);
   if (!Number.isFinite(nowMs)) fault("--now is not a valid timestamp");
   const providers: string[] = [];
@@ -157,7 +204,7 @@ function main(): void {
     if (!hasProviderConfig(provider, config)) blockers.push("missing-provider-config");
     let probe = probed.get(provider);
     if (probe === undefined) {
-      probe = runProbe(provider, args.probe_cmd);
+      probe = runProbe(provider, args.probe_cmd, configPath);
       probed.set(provider, probe);
     }
     if (!probe.present) {
