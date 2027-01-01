@@ -456,6 +456,33 @@ describe("plan-aware daily pick", () => {
     expect(out.plan).toBe("minimax-cn-coding-plan");
   }, 120_000);
 
+  it("does not resume a mapped route that allowedRoutes no longer lists", () => {
+    const f = makeFixture({
+      routes: ["minimax-cn-coding-plan/MiniMax-M3.1-Flash"],
+      status: {
+        "opencode-go": { state: "WAIT" },
+        "minimax-cn-coding-plan": { state: "GO" },
+        "openkodo": { state: "GO" },
+      },
+    });
+    setProviders(f, {
+      "minimax-cn-coding-plan": { state: "ready" },
+      "openkodo": { state: "ready" },
+    });
+    writeFileSync(join(f.days, `${DATE}.json`), JSON.stringify({
+      date: DATE,
+      model: "muse-ember-1.1",
+      route: "openkodo/muse-ember-1.1",
+      plan: "openkodo",
+      run_ids: [],
+    }));
+    const out = pick(f, withProviders(["--skip-plan", "opencode-go"], f));
+    expect(out.reason).not.toBe("resume");
+    expect(out.model).toBe("MiniMax-M3.1-Flash");
+    expect(out.route).toBe("minimax-cn-coding-plan/MiniMax-M3.1-Flash");
+    expect(out.plan).toBe("minimax-cn-coding-plan");
+  }, 120_000);
+
   it("does not resume or select a route faulted earlier the same day", () => {
     const f = makeFixture({
       routes: ["opencode/mimo-v2.6-flash-free", "opencode/hy4-flash-free"],

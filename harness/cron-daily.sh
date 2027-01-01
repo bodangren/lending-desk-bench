@@ -106,6 +106,7 @@ CYCLE_ARTIFACTS=0
 # FR-25: 1 on a pinned skip day; the job then refreshes the evidence file.
 SKIP_DAY=0
 NOTICE_SENT=0
+PREFLIGHT_FAULT=0
 # The ingest runs at most once per live job, before the first publish commit.
 INGEST_DONE=0
 WATCH_EXPORT_DONE=0
@@ -948,13 +949,18 @@ let rec = null;
 try { rec = JSON.parse(fs.readFileSync(process.argv[1], "utf8")); } catch {}
 if (rec === null || typeof rec !== "object" || Array.isArray(rec)) rec = {};
 if (typeof rec.date !== "string") rec.date = process.argv[5];
-rec.reason = process.argv[3];
-rec.run_ids = [];
-rec.runner_exit = null;
-rec.go_guard_stop = null;
-if (process.argv[4] === "1") rec.models = [];
+const priorScored = process.argv[6] === "1"
+  && ((Array.isArray(rec.models) && rec.models.length > 0)
+    || (Array.isArray(rec.run_ids) && rec.run_ids.length > 0));
+if (!priorScored) {
+  rec.reason = process.argv[3];
+  rec.run_ids = [];
+  rec.runner_exit = null;
+  rec.go_guard_stop = null;
+  if (process.argv[4] === "1") rec.models = [];
+}
 fs.writeFileSync(process.argv[2], JSON.stringify(rec, null, 2) + "\n");
-' "$src" "$RECORD_TMP" "$SKIP_REASON" "$LIST_MODE" "$DAY" && mv "$RECORD_TMP" "$RECORD"
+' "$src" "$RECORD_TMP" "$SKIP_REASON" "$LIST_MODE" "$DAY" "$PREFLIGHT_FAULT" && mv "$RECORD_TMP" "$RECORD"
 }
 
 # ---- Lock ----------------------------------------------------------------------
@@ -1454,10 +1460,21 @@ try {
 # selection loop with the route excluded. Any other exit is a harness failure.
 record_preflight_fault() {
   local cause="$1"
-  [ -f "$RECORD" ] || return 1
   if ! node -e '
 const fs = require("node:fs");
-const rec = JSON.parse(fs.readFileSync(process.argv[1], "utf8"));
+let rec;
+try {
+  if (fs.existsSync(process.argv[1])) {
+    rec = JSON.parse(fs.readFileSync(process.argv[1], "utf8"));
+  } else {
+    rec = JSON.parse(fs.readFileSync(process.argv[7], "utf8"));
+    rec.run_ids = [];
+    rec.runner_exit = null;
+    rec.go_guard_stop = null;
+    if (process.argv[8] === "1") rec.models = [];
+  }
+} catch { process.exit(1); }
+if (rec === null || typeof rec !== "object" || Array.isArray(rec)) process.exit(1);
 const faults = Array.isArray(rec.faults) ? rec.faults.slice() : [];
 const entry = {
   model: process.argv[4] || rec.model || null,
@@ -1473,10 +1490,10 @@ const same = last >= 0 && faults[last].model === entry.model
 if (same) faults[last] = entry; else faults.push(entry);
 rec.faults = faults;
 fs.writeFileSync(process.argv[2], JSON.stringify(rec, null, 2) + "\n");
-' "$RECORD" "$RECORD_TMP" "$cause" "$MODEL" "$ROUTE" "$PLAN"; then
+' "$RECORD" "$RECORD_TMP" "$cause" "$MODEL" "$ROUTE" "$PLAN" "$PICK_OUT" "$LIST_MODE"; then
     return 1
   fi
-  mv "$RECORD_TMP" "$RECORD"
+  mv "$RECORD_TMP" "$RECORD" || return 1
 }
 
 # ---- Same-day faults -------------------------------------------------------------
@@ -1676,33 +1693,6 @@ process.stdout.write(String(p.provider || "opencode-go"));
     exit 0
   fi
 
-  # ---- Day record before the first batch (FR-6, D12) ----------------------------
-  # A resume keeps the original selection facts. Only run_ids and runner_exit
-  # change during the run; go_guard_stop records the current day's stop reason.
-  # The D27 models array keeps one entry per model of the day.
-  mkdir -p "$DAYS_DIR"
-  if [ -f "$RECORD" ]; then
-    node -e '
-const fs = require("node:fs");
-const rec = JSON.parse(fs.readFileSync(process.argv[1], "utf8"));
-rec.run_ids = [];
-rec.runner_exit = null;
-rec.go_guard_stop = null;
-if (process.argv[3] === "1" && !Array.isArray(rec.models)) rec.models = [];
-fs.writeFileSync(process.argv[2], JSON.stringify(rec, null, 2) + "\n");
-' "$RECORD" "$RECORD_TMP" "$LIST_MODE" && mv "$RECORD_TMP" "$RECORD"
-  else
-    node -e '
-const fs = require("node:fs");
-const pick = JSON.parse(fs.readFileSync(process.argv[1], "utf8"));
-pick.run_ids = [];
-pick.runner_exit = null;
-pick.go_guard_stop = null;
-if (process.argv[3] === "1") pick.models = [];
-fs.writeFileSync(process.argv[2], JSON.stringify(pick, null, 2) + "\n");
-' "$PICK_OUT" "$RECORD_TMP" "$LIST_MODE" && mv "$RECORD_TMP" "$RECORD"
-  fi
-
   # ---- Route preflight (live plan mode) ------------------------------------------
   if [ "$PLAN_MODE" -eq 1 ] && [ -n "$ROUTE" ] && [ "$DRY_RUN" != "1" ] && [ "$GO_FROZEN" != "1" ]; then
     PREFLIGHT_RC=0
@@ -1723,6 +1713,7 @@ fs.writeFileSync(process.argv[2], JSON.stringify(pick, null, 2) + "\n");
           echo "DAILY END $(date -Is)"
           exit 2
         fi
+        PREFLIGHT_FAULT=1
         case ",$EXCLUDED_ROUTES," in
           *",$ROUTE,"*) ;;
           *) EXCLUDED_ROUTES="${EXCLUDED_ROUTES:+$EXCLUDED_ROUTES,}$ROUTE" ;;
@@ -1739,6 +1730,45 @@ fs.writeFileSync(process.argv[2], JSON.stringify(pick, null, 2) + "\n");
       if [ "$LIST_MODE" = "1" ]; then send_notice 1; fi
       echo "DAILY END $(date -Is)"
       exit 1
+    fi
+  fi
+
+  # ---- Day record before the first batch (FR-6, D12) ----------------------------
+  # A resume keeps the original selection facts. Only run_ids and runner_exit
+  # change during the run; go_guard_stop records the current day's stop reason.
+  # The D27 models array keeps one entry per model of the day.
+  mkdir -p "$DAYS_DIR"
+  if [ -f "$RECORD" ]; then
+    if ! node -e '
+const fs = require("node:fs");
+const rec = JSON.parse(fs.readFileSync(process.argv[1], "utf8"));
+rec.run_ids = [];
+rec.runner_exit = null;
+rec.go_guard_stop = null;
+if (process.argv[3] === "1" && !Array.isArray(rec.models)) rec.models = [];
+fs.writeFileSync(process.argv[2], JSON.stringify(rec, null, 2) + "\n");
+' "$RECORD" "$RECORD_TMP" "$LIST_MODE" || ! mv "$RECORD_TMP" "$RECORD"; then
+      daily_fail "record: cannot write $RECORD before the batch"
+      echo "DAILY PUBLISH none"
+      if [ "$LIST_MODE" = "1" ]; then send_notice 1; fi
+      echo "DAILY END $(date -Is)"
+      exit 2
+    fi
+  else
+    if ! node -e '
+const fs = require("node:fs");
+const pick = JSON.parse(fs.readFileSync(process.argv[1], "utf8"));
+pick.run_ids = [];
+pick.runner_exit = null;
+pick.go_guard_stop = null;
+if (process.argv[3] === "1") pick.models = [];
+fs.writeFileSync(process.argv[2], JSON.stringify(pick, null, 2) + "\n");
+' "$PICK_OUT" "$RECORD_TMP" "$LIST_MODE" || ! mv "$RECORD_TMP" "$RECORD"; then
+      daily_fail "record: cannot write $RECORD before the batch"
+      echo "DAILY PUBLISH none"
+      if [ "$LIST_MODE" = "1" ]; then send_notice 1; fi
+      echo "DAILY END $(date -Is)"
+      exit 2
     fi
   fi
 

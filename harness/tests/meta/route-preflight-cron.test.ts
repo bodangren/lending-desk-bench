@@ -334,6 +334,48 @@ describe("cron daily route preflight", () => {
     expect(preflightCalls(f)).toEqual([]);
   }, 120_000);
 
+  it("keeps prior scored record facts across HTTP 401 then exhaustion", () => {
+    const f = makeFixture();
+    const priorRuns = ["a-go-model-a-2026w53-r1", "b-go-model-a-2026w53-r1"];
+    const priorModels = [{
+      model: "go-model-a", reason: "untested",
+      route: "opencode-go/go-model-a", plan: "opencode-go",
+      run_ids: priorRuns, runner_exit: 0, go_guard_stop: null,
+    }];
+    writeFileSync(join(f.days, `${DATE}.json`), JSON.stringify({
+      schema: 1, date: DATE, week: "2026w53",
+      model: "go-model-a", reason: "untested",
+      route: "opencode-go/go-model-a", plan: "opencode-go",
+      run_ids: priorRuns, runner_exit: 0, go_guard_stop: null,
+      models: priorModels,
+    }, null, 2) + "\n");
+    const quota = JSON.parse(readFileSync(f.quota, "utf8")) as Record<string, Record<string, unknown>>;
+    quota["opencode-go"] = { ...quota["opencode-go"], state: "WAIT" };
+    writeFileSync(f.quota, JSON.stringify(quota));
+    mapPreflight(f, { [FREE_ROUTE]: 41, [MINIMAX_ROUTE]: 49 });
+    const r = runCron(f);
+    expect(r.status, `${r.stdout}\n${r.stderr}`).toBe(3);
+    expect(preflightCalls(f)).toEqual([FREE_ROUTE, MINIMAX_ROUTE]);
+    expect(batchCalls(f)).toEqual([]);
+    const doc = JSON.parse(readFileSync(join(f.days, `${DATE}.json`), "utf8")) as {
+      model?: string; reason?: string; route?: string; plan?: string;
+      run_ids?: string[]; runner_exit?: number | null; go_guard_stop?: unknown;
+      models?: Array<Record<string, unknown>>; faults?: Array<Record<string, unknown>>;
+    };
+    expect(doc.model).toBe("go-model-a");
+    expect(doc.reason).toBe("untested");
+    expect(doc.route).toBe("opencode-go/go-model-a");
+    expect(doc.plan).toBe("opencode-go");
+    expect(doc.run_ids).toEqual(priorRuns);
+    expect(doc.runner_exit).toBe(0);
+    expect(doc.go_guard_stop).toBeNull();
+    expect(doc.models).toEqual(priorModels);
+    expect((doc.faults ?? []).map((fault) => `${fault.route}:${fault.reason}`)).toEqual([
+      `${FREE_ROUTE}:HTTP 401`,
+      `${MINIMAX_ROUTE}:HTTP 429`,
+    ]);
+  }, 120_000);
+
   it("does not resume a route excluded by a preflight fault on a same-day resume", () => {
     const f = makeFixture();
     mapPreflight(f, { [FREE_ROUTE]: 41 });

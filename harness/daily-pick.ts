@@ -534,6 +534,11 @@ function todayFaults(
   return { routes, models };
 }
 
+function planAllowsRoute(route: string, config: PlanRouteConfig): boolean {
+  const base = routeKey(route);
+  return config.allowedRoutes.some((raw) => routeKey(raw) === base);
+}
+
 function planInfo(plan: string, config: PlanRouteConfig): { source: string; canonical: string } | null {
   let source: unknown = config.planSources[plan];
   let canonical = plan;
@@ -908,7 +913,7 @@ function selection(args: Args): never {
 
   if (today && excluded.size === 0 && planCtx !== null && today.model) {
     const route = today.route ?? `${provider}/${today.model}`;
-    const verdict = route.includes("/")
+    const verdict = route.includes("/") && planAllowsRoute(route, planCtx.input.config)
       ? planVerdict(route, planCtx, { allowTested: true, allowThisWeek: true })
       : { ok: false, reason: "bad-route", plan: "", canonical: "", source: "" };
     if (verdict.ok) {
