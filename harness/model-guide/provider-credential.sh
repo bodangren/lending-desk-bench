@@ -323,6 +323,16 @@ if [ "$MODE" = "probe" ]; then
     printf '%s\n' "$config_out"
     exit 0
   fi
+  if [ "$config_rc" -eq 4 ]; then
+    MG_PROVIDER="$PROVIDER" node -e '
+process.stdout.write(JSON.stringify({
+  provider: process.env.MG_PROVIDER,
+  present: false,
+  reason: "probe-failed",
+}) + "\n");
+'
+    exit 0
+  fi
   probe_rc=0
   payload="$(read_seed_payload)" || probe_rc=$?
   if [ "$probe_rc" -ne 0 ]; then
@@ -376,6 +386,9 @@ if [ "$MODE" = "seed" ]; then
   if [ "$config_rc" -eq 0 ]; then
     exit 0
   fi
+  if [ "$config_rc" -eq 4 ]; then
+    refuse "the provider config is malformed"
+  fi
   seed_rc=0
   payload="$(read_seed_payload)" || seed_rc=$?
   if [ "$seed_rc" -ne 0 ]; then
@@ -414,6 +427,9 @@ else
     printf '%s\n' "$config_values"
     exit 0
   fi
+fi
+if [ "$config_rc" -eq 4 ]; then
+  refuse "the provider config is malformed"
 fi
 rc=0
 out="$(run_opencode auth export --standalone 2>"$ERR_FILE")" || rc=$?

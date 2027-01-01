@@ -32,19 +32,33 @@ if [ "$PAYLOAD_KIND" = "config" ]; then
   CREDENTIAL_FILE="$CRED_FILE" CONFIG_SOURCE=/config/opencode.json CONFIG_TARGET="$RUNTIME_CONFIG" node -e '
 try {
   const fs = require("node:fs");
+  const plain = (value) => value !== null && typeof value === "object" && !Array.isArray(value);
   const payload = JSON.parse(fs.readFileSync(process.env.CREDENTIAL_FILE, "utf8"));
+  if (!plain(payload) || payload.kind !== "provider-config") process.exit(2);
   const provider = payload.provider;
   const settings = payload.settings;
   if (typeof provider !== "string" || provider === "") process.exit(2);
-  if (!settings || typeof settings !== "object" || Array.isArray(settings)) process.exit(2);
-  if (typeof settings.apiKey !== "string" || settings.apiKey === "") process.exit(2);
-  let config = {};
-  try { config = JSON.parse(fs.readFileSync(process.env.CONFIG_SOURCE, "utf8")); } catch { config = {}; }
-  if (!config || typeof config !== "object" || Array.isArray(config)) config = {};
-  if (!config.providers || typeof config.providers !== "object" || Array.isArray(config.providers)) config.providers = {};
-  const existing = config.providers[provider] && typeof config.providers[provider] === "object" && !Array.isArray(config.providers[provider])
-    ? config.providers[provider] : {};
-  const prior = existing.settings && typeof existing.settings === "object" && !Array.isArray(existing.settings) ? existing.settings : {};
+  if (!plain(settings)) process.exit(2);
+  if (typeof settings.apiKey !== "string" || settings.apiKey === "" || /[\r\n\0]/.test(settings.apiKey)) process.exit(2);
+  let raw;
+  try { raw = fs.readFileSync(process.env.CONFIG_SOURCE, "utf8"); } catch { process.exit(2); }
+  let config;
+  try { config = JSON.parse(raw); } catch { process.exit(2); }
+  if (!plain(config)) process.exit(2);
+  if (typeof config.model !== "string") process.exit(2);
+  const separator = config.model.indexOf("/");
+  if (separator <= 0 || separator === config.model.length - 1) process.exit(2);
+  if (config.model.slice(0, separator) !== provider) process.exit(2);
+  if (!Array.isArray(config.permissions)) process.exit(2);
+  if (Object.hasOwn(config, "providers") && !plain(config.providers)) process.exit(2);
+  if (!plain(config.providers)) config.providers = {};
+  const existing = Object.hasOwn(config.providers, provider) ? config.providers[provider] : {};
+  if (!plain(existing)) process.exit(2);
+  let prior = {};
+  if (Object.hasOwn(existing, "settings")) {
+    if (!plain(existing.settings)) process.exit(2);
+    prior = existing.settings;
+  }
   config.providers[provider] = { ...existing, settings: { ...prior, apiKey: settings.apiKey } };
   fs.writeFileSync(process.env.CONFIG_TARGET, JSON.stringify(config, null, 2) + "\n", { mode: 0o600 });
 } catch {
@@ -72,7 +86,7 @@ else
   PROMPT='Read measure/tracks/lending_desk/spec.md and measure/tracks/lending_desk/plan.md, then implement the plan. Mark each plan task complete as you finish it. Run "npm run typecheck" and "npm run build" and make sure both pass before you stop.'
 fi
 
-MODEL_REF="$(node -e 'console.log(JSON.parse(require("node:fs").readFileSync("/config/opencode.json", "utf8")).model)')"
+MODEL_REF="$(CONFIG_PATH="$OPENCODE_CONFIG_PATH" node -e 'console.log(JSON.parse(require("node:fs").readFileSync(process.env.CONFIG_PATH, "utf8")).model)')"
 
 # timeout wraps only the agent run; the export step below still runs after a
 # timeout kill, because the session row exists from the start.

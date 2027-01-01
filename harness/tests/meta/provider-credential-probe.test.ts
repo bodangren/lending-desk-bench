@@ -200,6 +200,26 @@ describe("V2 provider config credentials", () => {
     expect(calls(f).some((args) => args[0] === "auth" && args[1] === "export")).toBe(true);
   }, 30_000);
 
+  it("fails closed on malformed V2 config instead of selecting another store key", () => {
+    const f = fixture();
+    const malformedPath = writeConfig(f, `{"providers":{"minimax-cn-coding-plan":{"settings":{"apiKey":"${SECRET}"}`);
+    const env = { BENCH_OPENCODE_CONFIG: malformedPath };
+    const probeResult = probe(f, "minimax-cn-coding-plan", env);
+    expect(probeResult.status, `${probeResult.stdout}\n${probeResult.stderr}`).toBe(0);
+    expect(probeResult.stdout + probeResult.stderr).not.toContain(SECRET);
+    expect(JSON.parse(probeResult.stdout)).toMatchObject({
+      provider: "minimax-cn-coding-plan", present: false, reason: "probe-failed",
+    });
+    for (const mode of ["seed", "export", "scan-values"]) {
+      const result = runHelper(f, [mode, "minimax-cn-coding-plan"], env);
+      expect(result.status, `${mode}: ${result.stdout}\n${result.stderr}`).toBe(2);
+      expect(result.stdout).toBe("");
+      expect(result.stderr.trim()).toBe("provider-credential: the provider config is malformed");
+      expect(result.stderr).not.toContain(SECRET);
+    }
+    expect(calls(f), "a malformed V2 config must not read the store fallback").toEqual([]);
+  }, 30_000);
+
   it("fails closed without a leak on missing or malformed config when the store has no entry", () => {
     const missing = fixture();
     const missingPath = join(missing.root, "missing-config.json");
