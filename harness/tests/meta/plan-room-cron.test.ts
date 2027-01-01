@@ -242,7 +242,6 @@ function runCron(f: CronFixture, opts: { args?: string[]; env?: Record<string, s
     BENCH_DAILY_QUOTA_CMD: join(f.root, "quota.cjs"),
     BENCH_DAILY_CHECK_NOW: "2027-01-01T09:00:00+07:00",
     BENCH_DAILY_PLAN_MODE: "1",
-    BENCH_DAILY_NOW: "02:00",
     BENCH_MEMINFO: f.meminfo,
     PLAN_BATCH_LOG: f.batchLog,
     PLAN_STUB_LOG: join(f.root, "stub-calls.txt"),
